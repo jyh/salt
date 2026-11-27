@@ -11497,7 +11497,7 @@ FarClose's §0 helpers are PRIVATE (its report claimed public; struck).
 New traps: gcongr splits numeric coefficients across a division (produced a
 FALSE goal — div_le_div_iff₀ + nlinarith instead); the √L−1 log-majorant
 too lossy for 8logL ≤ L (use log s ≤ s/e); Tstar_eq_pin needs trailing rfl
-after the rw chain; window_grade_pos (LambdaMass:521) is the public
+after the rw chain; window_grade_pos (LambdaMass:499) is the public
 nonnegativity for the min-factors. STATION STATUS: every analytic socket of
 hSup is now DISCHARGED; remaining = the four JointIntegrableAt plumbing
 sockets (PLUMB-WAVE next) + the assembly (t₁-per-X wiring + the two-M

@@ -25,7 +25,7 @@ end-to-end, `(log k)^4` enters at exactly TWO places, and NEITHER is structural:
 
 1. **the `S1′` representation** — `LambdaMass.prop21_uniform_at_scale_absC` is invoked at
    the pin.  But that stone is itself a thin instance of `prop21_unconditional_uniform_absC`
-   (`LambdaMass` :243), which is **already free in `y`**: its whole `y`-page is
+   (`LambdaMass` :221), which is **already free in `y`**: its whole `y`-page is
    `10 ≤ y`, `y ≤ √X`, `√(log X) ≤ y`, `η = 1/log y`, `0 < c₀ − 2η`.  Skipping the pinned
    instance and calling the free stone directly is the entire fix for leg 1.  (This is the
    same observation `PinFamily`'s §3 makes at `y₂`; here it is made ONCE, generically.)
