@@ -211,81 +211,11 @@ theorem one_le_t0dC1 {Cb : ℝ} (hc1 : 2 * (1 / (2 * Real.exp 1)) < 1) (hCb0 : 0
   rw [hcs]
   linarith
 
-/-! ### The four `Y`-gates at the corpus pin, re-derived
+/-! ### The four `Y`-gates at the corpus pin
 
-`SPartStation.ypin4_gates_sp` and `StationHoist.ypin4_gates_hs` are both `private`; the page is
-re-derived here verbatim, suffixed `_t0d`.  The binding gate is the fourth,
+`SPartStation.ypin4_gates_sp` supplies them (public since O13-e; until then this page re-derived
+it verbatim, suffixed `_t0d`).  The binding gate is the fourth,
 `log(Y k) = 4 log L ≤ √L`, i.e. `8 log s ≤ s` at `s = √L`, which needs `L ≥ 4096`. -/
-
-/-- `8·log Lv ≤ Lv` at `64 ≤ Lv` (private): `log Lv = 2·log √Lv ≤ 2√Lv/e ≤ √Lv`
-(`Real.log_le_sub_one_of_pos` at `√Lv/e`, `e ≥ 2`), and `8√Lv ≤ √Lv·√Lv = Lv` since `√Lv ≥ 8`
-(`nlinarith`) — the elementary step both exponential gates of `ypin4_gates_t0d` turn on. Read
-twice in this file. -/
-private lemma eight_log_le_self_t0d {Lv : ℝ} (h : 64 ≤ Lv) : 8 * Real.log Lv ≤ Lv := by
-  have hL0 : (0 : ℝ) < Lv := by linarith
-  have hs0 : (0 : ℝ) < Real.sqrt Lv := Real.sqrt_pos.mpr hL0
-  have hs8 : (8 : ℝ) ≤ Real.sqrt Lv := by
-    have h64 : Real.sqrt 64 = 8 := by
-      rw [show (64 : ℝ) = 8 ^ 2 from by norm_num, Real.sqrt_sq (by norm_num)]
-    rw [← h64]
-    exact Real.sqrt_le_sqrt h
-  have hsq : Real.sqrt Lv * Real.sqrt Lv = Lv := Real.mul_self_sqrt hL0.le
-  have he2 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
-  have hlog : Real.log (Real.sqrt Lv) ≤ Real.sqrt Lv / Real.exp 1 := by
-    have h1 : Real.log (Real.sqrt Lv / Real.exp 1) ≤ Real.sqrt Lv / Real.exp 1 - 1 :=
-      Real.log_le_sub_one_of_pos (by positivity)
-    rw [Real.log_div hs0.ne' (Real.exp_ne_zero 1), Real.log_exp] at h1
-    linarith
-  have hhalf : Real.log (Real.sqrt Lv) = Real.log Lv / 2 := Real.log_sqrt hL0.le
-  have hdiv : Real.sqrt Lv / Real.exp 1 ≤ Real.sqrt Lv / 2 :=
-    div_le_div_of_nonneg_left hs0.le (by norm_num) he2
-  rw [hhalf] at hlog
-  nlinarith only [hs0, hs8, hdiv, hlog, hsq]
-
-/-- `exp 4096 ≤ k` yields the four gates of the pin `y = (log k)⁴`: `10 ≤ y`,
-`y ≤ √k`, `√(log k) ≤ y` and `log y ≤ √(log k)`. With `L = log k ≥ 4096`: `y ≥ L ≥ 10`;
-`log y = 4·log L ≤ √L` and `y = e^{4 log L} ≤ e^{L/2} = √k` both through `eight_log_le_self_t0d`
-(at `√L ≥ 64` and at `L`); `√L ≤ L ≤ L⁴`. Read eight times in this file and in
-`M4RowLinear`. -/
-lemma ypin4_gates_t0d {k : ℝ} (hk : Real.exp 4096 ≤ k) :
-    10 ≤ Real.log k ^ 4 ∧ Real.log k ^ 4 ≤ Real.sqrt k
-      ∧ Real.sqrt (Real.log k) ≤ Real.log k ^ 4
-      ∧ Real.log (Real.log k ^ 4) ≤ Real.sqrt (Real.log k) := by
-  have hk0 : (0 : ℝ) < k := lt_of_lt_of_le (Real.exp_pos _) hk
-  have hL : (4096 : ℝ) ≤ Real.log k := le_log_of_exp_le hk
-  have hL0 : (0 : ℝ) < Real.log k := by linarith
-  have hL1 : (1 : ℝ) ≤ Real.log k := by linarith
-  have hL4 : Real.log k ≤ Real.log k ^ 4 := le_self_pow₀ hL1 (by norm_num)
-  have hsqL0 : (0 : ℝ) < Real.sqrt (Real.log k) := Real.sqrt_pos.mpr hL0
-  have hsqLsq : Real.sqrt (Real.log k) * Real.sqrt (Real.log k) = Real.log k :=
-    Real.mul_self_sqrt hL0.le
-  have hsqL64 : (64 : ℝ) ≤ Real.sqrt (Real.log k) := by
-    have h64 : Real.sqrt 4096 = 64 := by
-      rw [show (4096 : ℝ) = 64 ^ 2 from by norm_num, Real.sqrt_sq (by norm_num)]
-    rw [← h64]
-    exact Real.sqrt_le_sqrt hL
-  have hsqLle : Real.sqrt (Real.log k) ≤ Real.log k := by nlinarith
-  have hlogpow : Real.log (Real.log k ^ 4) = 4 * Real.log (Real.log k) := by
-    rw [Real.log_pow]; push_cast; ring
-  have hbind : 4 * Real.log (Real.log k) ≤ Real.sqrt (Real.log k) := by
-    have h8 := eight_log_le_self_t0d hsqL64
-    have hhalf : Real.log (Real.sqrt (Real.log k)) = Real.log (Real.log k) / 2 :=
-      Real.log_sqrt hL0.le
-    rw [hhalf] at h8
-    linarith
-  have hg2 : Real.log k ^ 4 ≤ Real.sqrt k := by
-    have hsk : Real.sqrt k = Real.exp (Real.log k * (1 / 2)) := by
-      rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hk0]
-    have hp4 : Real.log k ^ 4 = Real.exp (4 * Real.log (Real.log k)) := by
-      rw [← hlogpow]
-      exact (Real.exp_log (by positivity)).symm
-    rw [hsk, hp4]
-    refine Real.exp_le_exp.mpr ?_
-    have h8 := eight_log_le_self_t0d (le_trans (by norm_num) hL)
-    linarith
-  refine ⟨by linarith only [hL4, hL], hg2, le_trans hsqLle hL4, ?_⟩
-  rw [hlogpow]
-  exact hbind
 
 /-! ## §1 — THE PER-PIECE `hRHS`, PRICED AT THE BOX FLOOR
 
@@ -520,10 +450,10 @@ theorem m4_t0band_discharged (Q : ℕ) :
     linarith
   refine hwide χ M Xd (2 * Xd) D X Xw (t0dB X Cb) (t0dC1 Cb) (t0dM0 X)
     hX3 hXd (by omega) le_rfl (one_le_t0dC1 hc1 hCb0) hX₀ hsqXw hB0 hD hDgate
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).1)
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).2.1)
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).2.2.1)
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).2.2.2)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.2.1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.2.2)
     ?_ hgrade hErr
   intro 𝒥 h𝒥 t ht k hkXw hk2X
   have hgt : |t| + Tstar (2 * X) (Real.log (2 * X)) ≤ 3 * X := by linarith
@@ -1089,10 +1019,10 @@ theorem m4_t0band_discharged_gk (K : ℕ) (Q : ℕ) :
     linarith
   refine hwide χ M Xd (2 * Xd) D X Xw (t0dB X Cb) (t0dC1 Cb) (t0dM0 X)
     hX3 hXd (by omega) le_rfl (one_le_t0dC1 hc1 hCb0) hX₀ hsqXw hB0 hD hDgate
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).1)
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).2.1)
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).2.2.1)
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).2.2.2)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.2.1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.2.2)
     ?_ hgrade hErr
   intro 𝒥 h𝒥 t ht k hkXw hk2X
   have hgt : |t| + Tstar (2 * X) (Real.log (2 * X)) ≤ 3 * X := by linarith

@@ -619,7 +619,7 @@ discharged at the CORPUS PIN `Y x = (log x)^4` from a single scale gate `e^{4096
 binding one being `4 log L ≤ √L`, i.e. `8 log s ≤ s` at `s = √L ≥ 64`. -/
 
 /-- `8·log L ≤ L` for `L ≥ 64` (`FarStar.eight_log_le_selfT`, re-derived — `private` there). -/
-private lemma eight_log_le_self_sp {Lv : ℝ} (h : 64 ≤ Lv) : 8 * Real.log Lv ≤ Lv := by
+lemma eight_log_le_self_sp {Lv : ℝ} (h : 64 ≤ Lv) : 8 * Real.log Lv ≤ Lv := by
   have hL0 : (0 : ℝ) < Lv := by linarith
   have hs0 : (0 : ℝ) < Real.sqrt Lv := Real.sqrt_pos.mpr hL0
   have hs8 : (8 : ℝ) ≤ Real.sqrt Lv := by
@@ -645,7 +645,7 @@ private lemma eight_log_le_self_sp {Lv : ℝ} (h : 64 ≤ Lv) : 8 * Real.log Lv 
 `8 log s ≤ s` at `s = √L`; it needs `√L ≥ 64`, i.e. `L ≥ 4096`.  (`SupplyGeneric`'s
 `ypin2_gates_Y` is the same page at the OTHER pin `y₂ = exp(L^{2/5})`, where the gate is
 `2/5 < 1/2`.) -/
-private lemma ypin4_gates_sp {k : ℝ} (hk : Real.exp 4096 ≤ k) :
+lemma ypin4_gates_sp {k : ℝ} (hk : Real.exp 4096 ≤ k) :
     10 ≤ Real.log k ^ 4 ∧ Real.log k ^ 4 ≤ Real.sqrt k
       ∧ Real.sqrt (Real.log k) ≤ Real.log k ^ 4
       ∧ Real.log (Real.log k ^ 4) ≤ Real.sqrt (Real.log k) := by
@@ -690,7 +690,7 @@ private lemma ypin4_gates_sp {k : ℝ} (hk : Real.exp 4096 ≤ k) :
 
 /-- The floor of a real quotient dominates any `z` one unit below it: if `z + 1 ≤ k/d` then
 `z ≤ ⌊k/d⌋` (Nat division).  The dissection's window arithmetic. -/
-private lemma le_natDiv_of_le {k d : ℕ} {z : ℝ} (hd : 1 ≤ d)
+lemma le_natDiv_of_le {k d : ℕ} {z : ℝ} (hd : 1 ≤ d)
     (h : z + 1 ≤ (k : ℝ) / (d : ℝ)) : z ≤ ((k / d : ℕ) : ℝ) := by
   have hd0 : (0 : ℝ) < (d : ℝ) := by exact_mod_cast hd
   have hmod : (d : ℝ) * ((k / d : ℕ) : ℝ) + ((k % d : ℕ) : ℝ) = (k : ℝ) := by
