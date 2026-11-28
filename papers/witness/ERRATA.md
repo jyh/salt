@@ -109,3 +109,27 @@ says the minimum "is NOT effective in `q`: that, and only that, is where Siegel'
 Siegel's theorem itself enters the corollary elsewhere: `xiCarveWidth_of_siegel` (`Salt/MR/PortClose.lean:76`)
 obtains `siegel_real_carve` (`Salt/MR/PortAssembly.lean:1211`), which obtains `Salt.SW.siegel_theorem`. The
 sentence holds only inside its own paragraph. Found by math's reach census, salt #525.)
+
+**W6. :949, Table tab:dials, the $\delta_0$ row**. The row:
+```text
+$\delta_0$ & the spine's budget decrement & $\tfrac{1}{838400}\le\delta_0$, attained exactly & exported witness \\
+```
+
+Corrected:
+```text
+$\delta_0$ & the spine's budget decrement & $\tfrac{1}{838400}\le\delta_0$, true at $\tfrac{1}{837783}$ & exported witness \\
+```
+
+(`logChowla2_witnessed_scale_flat_L_v2` (`Salt/MR/S16FlatFinal.lean:131`), Theorem thm:pearl, states only the lower
+bound `1/838400 ≤ δ₀`. The witness its proof exports is the head's mint `δ₀ = cD3/(16·C)·ε/4`
+(`Salt/Entropy/Chowla/HloExportFlat.lean:271`) at `cD3 = 1/4` (`Salt/Entropy/Chowla/HeadPinLeaves.lean:74`),
+`C = 1 + 2·(2·log 4) = 1 + 8·log 2 ≈ 6.5452` (`HeadPinLeaves.lean:142`, called at `HloExportFlat.lean:247`) and
+`ε = 1/500`, which is `1/(128000·(1 + 8·log 2)) ≈ 1/837782.7`, above the pin by 0.074 %. The pin is that mint's floor
+at `1/4 ≤ cD3` and the cap `C ≤ 655/100`: `eps500_pin_facts` (`Salt/Entropy/Chowla/HeadPinEps.lean:30`) proves
+`1/838400 ≤ cD3/(16·C)·ε/4` under those bounds. At `h`, `hδ₀le` (`Salt/MR/StridePairReceipt.lean:1865`) bounds the
+same mint above by `1/(837782·h²)`. The $\varepsilon$ row's "attained exactly" holds: `eps500_pin_facts` gives
+`ε = 1/500`. Found by kent's non-author read of salt's O88 records, 2026-11-28.)
+
+(Copies, measured 2026-11-28: "attained exactly" stands only at :946 and :949 of `main.tex`; the abstract,
+`pi-overview-draft.md`, `ARXIV-PACKAGE.md` and the description of the Zenodo record 10.5281/zenodo.22942698 do not
+state δ₀'s pin.)
