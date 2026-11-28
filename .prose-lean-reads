@@ -1406,3 +1406,4 @@ o88-2026-11-28-020	papers/witness/main.tex	3d30bbb23e0f	Salt/Entropy/Chowla/Towe
 o88-2026-11-28-021	papers/witness/main.tex	5f7fb8baed06	Salt/MR/S16FlatFinal.lean::logChowla2_witnessed_scale_flat_L_v2	6285b2967c71	paper	kent	2026-11-28
 o88-2026-11-28-022	papers/witness/main.tex	40d7a7ac2e51	Salt/MR/S16FlatFinal.lean::logChowla2_witnessed_scale_flat_L_v2	6285b2967c71	paper	kent	2026-11-28
 o88-2026-11-28-023	papers/witness/main.tex	63c47abb2c02	Salt/MR/S16FlatFinal.lean::logChowla2_witnessed_scale_flat_L_v2	6285b2967c71	paper	kent	2026-11-28
+o88-2026-11-28-024	papers/witness/main.tex	63c47abb2c02	Salt/MR/RegisterCompose.lean::logChowla2_ineffective_v6	a18a2f890585	paper	kent	2026-11-28
