@@ -13,11 +13,15 @@ THE RECORD  .prose-lean-reads, one claim per line, TAB-separated:
   claim-sha12 = sha256 of the whitespace-flattened sentence, first 12 hex.
   lean-decl   = <tracked .lean path>::<declaration name>  (unambiguous by construction), OR cite:<bibkey> for a sentence
                 about ANOTHER system's result (O88 change 2): the key names exactly one entry across the tracked .bib files.
+                OR result:<tracked .md path>#<anchor> for a sentence about OUR OWN result that has no Lean statement (a
+                Verus run, a RESULT file's figure; O88 change 3): the anchor is one heading's md_slug in that file.
   stmt-sha12  = sha256 of the flattened declaration statement, first 12 hex: for a theorem or lemma from its
                 keyword to the first ':=' or ' where'; for a def, abbrev, structure, class, inductive or instance
                 THROUGH ITS BODY (the body cut, 2026-11-28). A docstring is not part of it. For cite:<bibkey>, sha256 of the flattened bib
                 entry, so an edit to the entry stales the read. A cite record attests a read against the CITATION's
-                entry, never the cited work, and never an x86lean statement.
+                entry, never the cited work, and never an x86lean statement. For result:, sha256 of the flattened
+                section, from its heading to the next heading of the same or a higher level: an edit inside it stales
+                the read, one outside it does not; it attests a read against the RECORD, never that the run was right.
   author, reader = names; date = YYYY-MM-DD.
 
 THE BASELINE  .prose-lean-baseline, one accepted-debt claim per line: claim-sha12 TAB path TAB class.
@@ -416,6 +420,45 @@ def decl_statement(repo, spec):
 _BIB_HEAD = re.compile(r"@\w+\s*\{\s*([^,\s]+)\s*,")
 
 
+_MD_HEADING = re.compile(r"^(#{1,6})[ \t]+(.*?)[ \t#]*$")
+_MD_FENCE = re.compile(r"^[ \t]*(```|~~~)")
+
+
+def md_slug(text):
+    """A heading's anchor: lowercased, every run of characters that are not letters or digits replaced by one hyphen,
+    hyphens trimmed at both ends ("## 6.1 The cap, **sits**" -> "6-1-the-cap-sits")."""
+    return re.sub(r"[\W_]+", "-", text.lower()).strip("-")
+
+
+def result_statement(repo, spec):
+    """'result:<path>#<anchor>' -> (state, section text). O88 change 3 (the helm, 2026-11-28): a sentence that reports
+    OUR OWN result, with no Lean statement behind it (a Verus run, a RESULT file's figure), is read against one SECTION
+    of the tracked Markdown file that records it. The section is the ATX heading whose md_slug is <anchor>, through the
+    line before the next heading of the same or a higher level, else the end of the file; headings inside a fenced block
+    do not count. The section's flattened text is what is hashed, so an edit inside it stales the read and an edit
+    outside it does not. It attests a read against the RECORD, never that the run itself was right."""
+    path, _, anchor = spec.partition("#")
+    if not anchor or path not in repo.fileset or not path.endswith(".md"):
+        return "missing", None
+    lines = aan.read(repo.root, path).split("\n")
+    heads, fenced = [], False
+    for i, ln in enumerate(lines):
+        if _MD_FENCE.match(ln):
+            fenced = not fenced
+            continue
+        m = None if fenced else _MD_HEADING.match(ln)
+        if m:
+            heads.append((i, len(m.group(1)), md_slug(m.group(2))))
+    hits = [h for h in heads if h[2] == anchor]
+    if not hits:
+        return "missing", None
+    if len(hits) > 1:
+        return "ambiguous", None
+    start, level, _ = hits[0]
+    end = next((i for i, lv, _ in heads if i > start and lv <= level), len(lines))
+    return "found", flat("\n".join(lines[start:end]))
+
+
 def cite_statement(repo, key):
     """'cite:<bibkey>' -> (state, entry text): the one entry with that key across the tracked .bib files, flattened.
     O88 change 2 (paper's word, 2026-11-15): a sentence about ANOTHER system's result has no Lean statement here, so its
@@ -760,19 +803,29 @@ def scan(root):
         if not nr or nr == na or nr.split("-")[0] == na.split("-")[0]:
             findings.append((READS_FILE, i, "SELF-READ", f"{rid}: reader {reader!r} is the author {author!r}"))
             continue
-        is_cite = decl.startswith("cite:")
-        state, stmt = cite_statement(repo, decl[len("cite:"):]) if is_cite else decl_statement(repo, decl)
-        if is_cite and state == "found":
-            stats["cite_records"] = stats.get("cite_records", 0) + 1
+        is_cite, is_result = decl.startswith("cite:"), decl.startswith("result:")
+        if is_cite:
+            state, stmt = cite_statement(repo, decl[len("cite:"):])
+        elif is_result:
+            state, stmt = result_statement(repo, decl[len("result:"):])
+        else:
+            state, stmt = decl_statement(repo, decl)
+        if state == "found" and (is_cite or is_result):
+            key = "cite_records" if is_cite else "result_records"
+            stats[key] = stats.get(key, 0) + 1
         if state == "ambiguous":
-            findings.append((READS_FILE, i, "AMBIGUOUS", (f"{rid}: {decl} names more than one entry across the tracked .bib files" if is_cite else f"{rid}: {decl} matches more than one declaration in its file -- qualify it with its namespace")))
+            findings.append((READS_FILE, i, "AMBIGUOUS", (f"{rid}: {decl} names more than one entry across the tracked .bib files" if is_cite else
+                             f"{rid}: {decl} names more than one heading with that anchor" if is_result else
+                             f"{rid}: {decl} matches more than one declaration in its file -- qualify it with its namespace")))
             continue
         if state != "found":
-            findings.append((READS_FILE, i, "NO-STATEMENT", (f"{rid}: {decl} names no entry in a tracked .bib file" if is_cite else f"{rid}: {decl} is not declared in code in a tracked .lean file (a comment or string does not count)")))
+            findings.append((READS_FILE, i, "NO-STATEMENT", (f"{rid}: {decl} names no entry in a tracked .bib file" if is_cite else
+                             f"{rid}: {decl} names no heading outside a code fence in a tracked .md file" if is_result else
+                             f"{rid}: {decl} is not declared in code in a tracked .lean file (a comment or string does not count)")))
             continue
         if sha12(stmt) != ssha:
-            findings.append((READS_FILE, i, "STALE-STATEMENT",
-                             f"{rid}: {decl} now hashes {sha12(stmt)}, the read was of {ssha} -- the {'citation entry' if is_cite else 'Lean'} moved"))
+            moved = "citation entry" if is_cite else "result section" if is_result else "Lean"
+            findings.append((READS_FILE, i, "STALE-STATEMENT", f"{rid}: {decl} now hashes {sha12(stmt)}, the read was of {ssha} -- the {moved} moved"))
             continue
         if (path, csha) not in sentences:
             findings.append((READS_FILE, i, "STALE-CLAIM", f"{rid}: no sentence in {path} hashes {csha} -- the prose moved"))
@@ -919,6 +972,9 @@ def limits(stats, ledgers):
         "STILL MATCHED: a \\section, \\paragraph or \\item glued to a sentence (the splitter does not cut there; fixing it moves hashes)",
         f"  CITE RECORDS: {stats.get('cite_records', 0)} record(s) name cite:<bibkey> in place of a Lean declaration: each attests a non-author's "
         "read of the sentence against that bib entry's TEXT (hashed), never the cited work itself and never a Lean statement",
+        f"  RESULT RECORDS: {stats.get('result_records', 0)} record(s) name result:<path>#<anchor>: each attests a non-author's read of "
+        "the sentence against one SECTION of a tracked Markdown result file (hashed, from its heading to the next of the same or a higher "
+        "level), never that the run itself was right; an anchor is the heading's md_slug, and a heading inside a code fence is not one",
         "  NOT checked: that anyone read (the reader is a name, differing from the author); that the named statement is the RIGHT one "
         "(only that it exists and is unchanged since the read); a definition a theorem's statement NAMES (the theorem's hash covers "
         "the name, not that definition's body); a claim in words outside the lexicon; a sentence the splitter cut differently",
@@ -1684,6 +1740,40 @@ def _self_test(scratch):
     expect("O88-C5 a cite record still refuses a self-read", {**c_base, READS_FILE: crec("c5", reader="author-a")}, ["SELF-READ", "UNREAD"])
     expect("O88-C6 with no .bib in the tree a cite key names nothing", {"papers/main.tex": tex_of(s_other), READS_FILE: crec("c6")},
            ["NO-STATEMENT", "UNREAD"])
+    # ---- O88 change 3 (the helm, 2026-11-28, STATUS-paper row 267): a record may name result:<path>#<anchor>, read against
+    # one SECTION of a tracked Markdown result file, as cite: is read against a bib entry. Each arm a mutant.
+    RES = ("# Result\n\nPreamble.\n\n## 6.1 The cap sits in the shoulder\n\nThe measured 9 is a LOWER BOUND under a raised cap.\n\n"
+           "### a sub-note\n\nOne obligation short.\n\n## 6.2 Search dominates\n\n81 % of tokens before the first clean run.\n\n"
+           "```\n## 6.9 not a heading inside a fence\n```\n")
+    r_spec = "result:RESULT-x.md#6-1-the-cap-sits-in-the-shoulder"
+    r_sec = flat("## 6.1 The cap sits in the shoulder\n\nThe measured 9 is a LOWER BOUND under a raised cap.\n\n### a sub-note\n\nOne obligation short.\n")
+    r_base = {"papers/main.tex": tex_of(s_other), "RESULT-x.md": RES}
+    def rrec(rid, spec=r_spec, ss=None, author="author-a", reader="reader-b"):
+        return "\t".join([rid, "papers/main.tex", sha12(flat(s_other)), spec, ss or sha12(r_sec), author, reader, "2026-11-28"]) + "\n"
+    expect("O88-R1 a result record over its anchored section clears the sentence", {**r_base, READS_FILE: rrec("r1")}, [])
+    arms += 1
+    _, _, str_, _ = scan(build({**r_base, READS_FILE: rrec("r1")}))
+    if str_.get("result_records") != 1:
+        fails.append(f"O88-R1 the result record must be counted beside the verdict, saw {str_.get('result_records')}")
+    expect("O88-R2 an edit inside the anchored section is STALE-STATEMENT",
+           {**r_base, READS_FILE: rrec("r2"), "RESULT-x.md": RES.replace("LOWER BOUND", "lower bound")}, ["STALE-STATEMENT", "UNREAD"])
+    expect("O88-R3 an edit in a subsection of the anchored section is STALE-STATEMENT",
+           {**r_base, READS_FILE: rrec("r3"), "RESULT-x.md": RES.replace("One obligation short.", "Two obligations short.")},
+           ["STALE-STATEMENT", "UNREAD"])
+    expect("O88-R4 an edit outside the anchored section is not",
+           {**r_base, READS_FILE: rrec("r4"), "RESULT-x.md": RES.replace("81 %", "82 %").replace("Preamble.", "Preamble, edited.")}, [])
+    expect("O88-R5 a missing anchor is NO-STATEMENT", {**r_base, READS_FILE: rrec("r5", spec="result:RESULT-x.md#6-3-absent")},
+           ["NO-STATEMENT", "UNREAD"])
+    expect("O88-R6 a heading inside a code fence is not an anchor",
+           {**r_base, READS_FILE: rrec("r6", spec="result:RESULT-x.md#6-9-not-a-heading-inside-a-fence")}, ["NO-STATEMENT", "UNREAD"])
+    expect("O88-R7 two headings with one slug are AMBIGUOUS",
+           {**r_base, READS_FILE: rrec("r7"), "RESULT-x.md": RES + "\n## 6.1 The cap sits in the shoulder!\n\nA copy.\n"}, ["AMBIGUOUS", "UNREAD"])
+    expect("O88-R8 an untracked result file names nothing",
+           {"papers/main.tex": tex_of(s_other), READS_FILE: rrec("r8")}, ["NO-STATEMENT", "UNREAD"])
+    expect("O88-R9 a result record still refuses a self-read", {**r_base, READS_FILE: rrec("r9", reader="author-a")}, ["SELF-READ", "UNREAD"])
+    expect("O88-R10 a result record names a Markdown file, never a .lean or .tex one",
+           {**r_base, "Salt/A.lean": "/-! ## 6.1 The cap sits in the shoulder -/\ntheorem a : True := trivial\n",
+            READS_FILE: rrec("r10", spec="result:Salt/A.lean#6-1-the-cap-sits-in-the-shoulder")}, ["NO-STATEMENT", "UNREAD"])
     if fails:
         print("check_prose_lean --self-test: FAIL")
         print("\n".join("  " + x for x in fails))
