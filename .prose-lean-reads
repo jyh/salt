@@ -1392,3 +1392,5 @@ o88-2026-10-29-s07	docs/priority-survey-2026-08-11.md	3a980d14e204	Salt/MR/A4FMi
 o88-2026-10-29-s08	docs/priority-survey-2026-08-11.md	3a980d14e204	Salt/Entropy/Chowla/MRTDoor.lean::MRTUniformity	59b2c0af9a2f	paper	math	2026-10-29
 o88-2026-10-29-s09	docs/priority-survey-2026-08-11.md	3a980d14e204	Salt/LS/AnalyticLS.lean::analytic_LS	90ca82d9bf41	paper	math	2026-10-29
 o88-2026-10-29-s10	docs/priority-survey-2026-08-11.md	3a980d14e204	Salt/Weil/Descent.lean::norm_kloosterman_le_two_sqrt	afd381b3c627	paper	math	2026-10-29
+o88-2026-11-28-010	Salt/Maynard/Tuple.lean	588bb411fe93	Salt/Maynard/Tuple.lean::TupleChoice	6f381e6465a8	paper	kent	2026-11-28
+o88-2026-11-28-011	Salt/Tactic/All.lean	1afe9947f57b	Salt/Tactic/DyadicRec.lean::dyadic_interval_rec	6d55799b66fe	paper	kent	2026-11-28
