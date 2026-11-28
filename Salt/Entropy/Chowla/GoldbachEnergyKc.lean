@@ -31,9 +31,9 @@ declaration and without a full-corpus rebuild:
   `C ≤ 2^539` as one extra conjunct.  THIS IS THE COMPOSE PASS'S HOOK.
 
 ⟦THE ARITHMETIC, HONEST⟧ `exp 40 ≤ 3^40` (from `Real.exp_one_lt_d9`), so the
-exported ceiling is at most `2^5 · 3^40 · 2^70 · 500^10 ≈ 4.5·10^68 = 2^228.2`
+exported ceiling is at most `2^5 · 3^40 · 2^70 · 500^10 ≈ 4.5·10^68 ≤ 2^228.2`
 — against the asked `2^539` that is ~310 bits of room.  (The sharp figure with
-`exp 40 ≈ 2.35·10^17` is `2^221.7`; the `3^40` slack costs 6.5 bits and buys a
+`exp 40 ≈ 2.35·10^17` is `2^222.4`; the `3^40` slack costs 5.7 bits and buys a
 one-line `norm_num`.)
 
 No `sorry`, no `native_decide`, no new axioms.
@@ -183,7 +183,7 @@ theorem hFac2_lcm_sum_le_bounded :
 /-! ## §2 — the count at the pinned `ε`, with a numeric constant -/
 
 /-- `exp 40 ≤ 3^40` — the one-line coarsening that makes the ceiling a
-`norm_num` (true value `2.354·10^17` against `1.216·10^19`, 6.5 bits given
+`norm_num` (true value `2.354·10^17` against `1.216·10^19`, 5.7 bits given
 away against 310 bits of room). -/
 theorem exp_forty_le_pow40 : Real.exp 40 ≤ 3 ^ 40 := by
   have h1 : Real.exp 1 ≤ 3 := le_of_lt (lt_trans Real.exp_one_lt_d9 (by norm_num))
