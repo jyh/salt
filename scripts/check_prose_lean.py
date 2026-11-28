@@ -336,8 +336,10 @@ TOP_COMMAND = re.compile(r"(?m)^(?:#[A-Za-z_]+|example\b|open\b|set_option\b|att
                          r"syntax\b|elab\b|export\b|omit\b|include\b|deriving[ \t]+instance\b|initialize\b|@\[)")
 # A column-0 `open … in` or `set_option … in` is a command modifier when what follows it is a declaration or another
 # command, and a TERM inside the body otherwise (`def F : Nat :=` / `open Nat in` / `succ 1`): only the first ends a
-# body (kent's read of 847d4175, LOW).
-IN_MODIFIER = re.compile(r"(?:open|set_option)\b[^\n]*\bin[ \t]*$")
+# body (kent's read of 847d4175, LOW). The one-line form `open Nat in succ 1` is read the same way from the text after
+# `in` on its own line: a declaration or command there makes it a modifier, anything else a term (kent's read of
+# fce7762a, LOW).
+IN_MODIFIER = re.compile(r"(?:open|set_option)\b[^\n]*?\bin\b[ \t]*([^\n]*)$")
 
 
 def decl_kind(code, start):
@@ -366,10 +368,16 @@ def body_end(code, start):
             break
         eol = code.find("\n", nxt.start())
         eol = len(code) if eol < 0 else eol
-        if IN_MODIFIER.match(code, nxt.start(), eol):
-            nb = len(code) - len(code[eol:].lstrip())          # the next non-blank character after the modifier
-            ls = code.rfind("\n", 0, nb) + 1                    # its line's start, for the ^-anchored heads
-            if nb < len(code) and not any(rx.match(code, ls) for rx in (DECL_HEAD, NS_LINE, TOP_COMMAND)):
+        mod = IN_MODIFIER.match(code, nxt.start(), eol)
+        if mod:
+            rest = mod.group(1).strip()
+            if rest:                                            # the one-line form: what follows `in` decides
+                term = not any(rx.match(rest) for rx in (DECL_HEAD, NS_LINE, TOP_COMMAND))
+            else:
+                nb = len(code) - len(code[eol:].lstrip())      # the next non-blank character after the modifier
+                ls = code.rfind("\n", 0, nb) + 1                # its line's start, for the ^-anchored heads
+                term = nb < len(code) and not any(rx.match(code, ls) for rx in (DECL_HEAD, NS_LINE, TOP_COMMAND))
+            if term:
                 pos = eol                                       # a term-level `open … in` inside the body
                 continue
         ends.append(nxt.start())
@@ -1074,6 +1082,24 @@ def _self_test(scratch):
            {**mbase, READS_FILE: mrecs, "Salt/Mods.lean": MODS.replace("open Nat in\ntheorem t2", "open List in\ntheorem t2")}, [])
     expect("BODY the next declaration's own-line attribute is outside a def's hash",
            {**mbase, READS_FILE: mrecs, "Salt/Mods.lean": MODS.replace("@[simp]\ntheorem t3", "@[simp, reducible]\ntheorem t3")}, [])
+    # kent's read of fce7762a: the ONE-LINE form, `open Nat in succ 1` at column 0, is a term inside the body, and
+    # `open Nat in theorem …` on one line is the next declaration's modifier
+    ONE = ("def L : Nat :=\nopen Nat in succ 1\n\n"
+           "def P : Nat := 3\n\nopen Nat in theorem t5 : P = P := rfl\n")
+    obase = {**base, "Salt/One.lean": ONE}
+    orepo = aan.Repo(build(obase))
+    l_now, p_now = (decl_statement(orepo, f"Salt/One.lean::{n}")[1] for n in "LP")
+    arms += 1
+    if (l_now, p_now) != ("def L : Nat := open Nat in succ 1", "def P : Nat := 3"):
+        fails.append(f"BODY one-line modifier spans: L {l_now!r}, P {p_now!r}")
+    orecs = (rec("r1", "papers/main.tex", sent_weakest, "Salt/One.lean::L", sha12(l_now)) +
+             rec("r2", "papers/main.tex", sent_strong, "Salt/One.lean::P", sha12(p_now)) +
+             rec("r3", "papers/main.tex", sent_chowla) + rec("r4", "docs/RESULTS.md", sent_vmvt))
+    expect("BODY one-line modifier reads are green", {**obase, READS_FILE: orecs}, [])
+    expect("BODY a one-line term-level `open … in` stays in its hash",
+           {**obase, READS_FILE: orecs, "Salt/One.lean": ONE.replace("in succ 1", "in succ 5")}, ["STALE-STATEMENT", "UNREAD"])
+    expect("BODY a one-line `open … in theorem` is outside the def before it",
+           {**obase, READS_FILE: orecs, "Salt/One.lean": ONE.replace("open Nat in theorem t5", "open List in theorem t5")}, [])
     # the baseline ratchet
     bl = "".join(f"{sha12(flat(s))}\t{p}\tcensus\n" for p, s in [("papers/main.tex", sent_weakest), ("papers/main.tex", sent_strong),
                                                               ("papers/main.tex", sent_chowla), ("docs/RESULTS.md", sent_vmvt)])
