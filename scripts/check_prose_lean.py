@@ -394,6 +394,126 @@ def decl_end(code, start):
     return body_end(code, start) if decl_kind(code, start) in BODY_KINDS else stmt_end(code, start)
 
 
+# ---- THE DRIFT REPORT (the helm, 2026-11-28, STATUS-paper row 267): NOT A GATE. A theorem record hashes its statement,
+# and a statement that NAMES an in-repo definition hashes the name, not the definition's body. Hashing named bodies into
+# every theorem record would re-stale most of the ledger at each edit of a shared definition, so instead this report
+# lists, beside the verdict, each theorem record whose statement names an in-repo definition whose body has changed
+# since the commit that introduced the record's line. It never changes the verdict or the exit code.
+_BINDER = re.compile(r"(?:[(\[{⦃]|∀|∃|fun|λ)[ \t]*([^:,()\[\]{}⦃⦄=\n]*?)[ \t]*(?::|,|=>)")
+_IDENT = re.compile(r"[^\W\d][\w'.]*")
+
+
+def _git(root, *args):
+    r = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def _named(stmt, own):
+    """Bare identifiers a statement names, without its binders, its own name and names of one or two characters."""
+    head = stmt.split(None, 2)
+    body = head[2] if len(head) > 2 else ""
+    bound = {w for g in _BINDER.findall(body) for w in g.split()}
+    out = set()
+    for t in _IDENT.findall(body):
+        parts = t.split(".")
+        if parts[0] in bound or len(parts[-1]) <= 2:
+            continue
+        out.add(parts[-1])
+    return out - {own}
+
+
+def _def_span(text, name):
+    """-> sha12 of the flattened body-cut span of the single in-file definition with bare or qualified `name`, or None."""
+    code, stmt_code = lean_mask(text), lean_mask(text, strings=False)
+    hits = [d for d in lean_decls(code) if name in (d[0], d[1], d[1].split(".")[-1]) and decl_kind(code, d[2]) in BODY_KINDS]
+    return sha12(flat(stmt_code[hits[0][2]:decl_end(code, hits[0][2])])) if len(hits) == 1 else None
+
+
+def drift_report(root, limit=20):
+    """-> printable lines. For each record on a theorem or lemma: the in-repo definitions its statement names (a bare name
+    that resolves to exactly one definition across the tracked .lean files) whose body-cut hash at the commit that
+    introduced the record's current line differs from the hash now."""
+    log = _git(root, "log", "--reverse", "--format=commit %H", "-p", "--unified=0", "--", READS_FILE)
+    if not log:
+        return ["  DRIFT REPORT (not a gate): UNMEASURED: no git history for " + READS_FILE + " here"]
+    mint, cur = {}, None
+    for ln in log.split("\n"):
+        if ln.startswith("commit "):
+            cur = ln[7:].strip()
+        elif ln.startswith("+") and not ln.startswith("+++") and cur:
+            mint.setdefault(ln[1:], cur)
+    repo = aan.Repo(root)
+    defs = {}
+    for rel in sorted(repo.fileset):
+        if not rel.endswith(".lean"):
+            continue
+        raw = aan.read(root, rel)
+        for m in DECL_HEAD.finditer(raw):
+            if decl_kind(raw, m.start()) in BODY_KINDS:
+                defs.setdefault(m.group(1).split(".")[-1], set()).add(rel)
+    todo, unminted = [], 0
+    for line in open(os.path.join(root, READS_FILE), encoding="utf-8").read().split("\n"):
+        cols = line.split("\t")
+        if len(cols) != 8 or "::" not in cols[3] or cols[3].startswith(("cite:", "result:")):
+            continue
+        st, stmt = decl_statement(repo, cols[3])
+        kinds = DECL_KIND.findall(stmt[:300]) if st == "found" else []
+        if not kinds or kinds[0] not in ("theorem", "lemma"):
+            continue                                            # a definition's own record already hashes its body
+        c = mint.get(line)
+        if not c:
+            unminted += 1
+            continue
+        for nm in sorted(_named(stmt, cols[3].split("::", 1)[1].split(".")[-1])):
+            files = defs.get(nm, set())
+            if len(files) == 1:
+                todo.append((cols[0], cols[3], c, next(iter(files)), nm))
+    # one batched object lookup for every (mint commit, file) the pairs need, and one for the files as they are now
+    keys = sorted({(c, rel) for _, _, c, rel, _ in todo})
+    r = subprocess.run(["git", "-C", root, "cat-file", "--batch-check=%(objectname)"], input="".join(f"{c}:{rel}\n" for c, rel in keys),
+                       capture_output=True, text=True)
+    then = dict(zip(keys, (ln.split()[0] if ln and not ln.endswith("missing") else "" for ln in r.stdout.split("\n"))))
+    rels = sorted({rel for _, _, _, rel, _ in todo})
+    r = subprocess.run(["git", "-C", root, "hash-object", "--", *rels], capture_output=True, text=True) if rels else None
+    now = dict(zip(rels, r.stdout.split())) if r and r.returncode == 0 else {}
+    rows, cache = [], {}
+    for rid, decl, c, rel, nm in todo:
+        tb = then.get((c, rel), "")
+        if not tb or tb == now.get(rel):
+            continue
+        for key, get in (((tb, nm), lambda: _git(root, "cat-file", "blob", tb)), (("NOW:" + rel, nm), lambda: aan.read(root, rel))):
+            if key not in cache:
+                t = get()
+                cache[key] = _def_span(t, nm) if t is not None else None
+        h0, h1 = cache[(tb, nm)], cache[("NOW:" + rel, nm)]
+        if h0 and h1 and h0 != h1:
+            rows.append(f"    {rid}: {decl} names {rel}::{nm}, body {h0} at {c[:10]}, {h1} now")
+    pairs = len(todo)
+    out = [f"  DRIFT REPORT (not a gate): {len(rows)} (theorem record, named definition) pair(s) of {pairs} followed: the "
+           "definition's body changed after the record's line was written; re-read the sentence against it"]
+    out += rows[:limit] + ([f"    ... and {len(rows) - limit} more"] if len(rows) > limit else [])
+    out.append(f"  DRIFT LIMITS: a name is followed only when it resolves to ONE in-repo definition (bare-identifier match, binders "
+               f"and 1-2 character names skipped); notation or coercions that unfold to a definition are not seen; {unminted} "
+               "record line(s) have no introducing commit here (uncommitted or rewritten) and are not followed; a definition's body "
+               "includes any proof inside it, so a proof-only edit to a tactic-built definition is reported too (re-read, then move on)")
+    return out
+
+
+_MASKED = {}
+
+
+def _masked(root, path):
+    """-> (code, stmt_code, decls) of a tracked .lean file, computed once per (root, path) in a run: masking is the gate's
+    main cost, and every record on a file used to mask it twice again. A file is never edited during one scan."""
+    key = (os.path.realpath(root), path)
+    if key not in _MASKED:
+        raw = aan.read(root, path)
+        code = lean_mask(raw)                        # for FINDING declarations: no comments, no strings
+        stmt_code = lean_mask(raw, strings=False)    # for HASHING one: a string inside a statement is part of it
+        _MASKED[key] = (code, stmt_code, lean_decls(code))
+    return _MASKED[key]
+
+
 def decl_statement(repo, spec):
     """'<path>::<name>' -> (state, statement). state: 'found' | 'missing' | 'ambiguous'.
     The name may be bare or namespace-qualified; a bare name matching more than one declaration in its file is
@@ -404,11 +524,9 @@ def decl_statement(repo, spec):
     path, name = spec.split("::", 1)
     if path not in repo.fileset or not path.endswith(".lean"):
         return "missing", None
-    raw = aan.read(repo.root, path)
-    code = lean_mask(raw)                        # for FINDING declarations: no comments, no strings
-    stmt_code = lean_mask(raw, strings=False)    # for HASHING one: a string inside a statement is part of it
-    exact = [d for d in lean_decls(code) if d[0] == name]
-    hits = exact or [d for d in lean_decls(code) if d[1] == name]
+    code, stmt_code, decls = _masked(repo.root, path)
+    exact = [d for d in decls if d[0] == name]
+    hits = exact or [d for d in decls if d[1] == name]
     if not hits:
         return "missing", None
     if len(hits) > 1:
@@ -978,6 +1096,8 @@ def limits(stats, ledgers):
         "  NOT checked: that anyone read (the reader is a name, differing from the author); that the named statement is the RIGHT one "
         "(only that it exists and is unchanged since the read); a definition a theorem's statement NAMES (the theorem's hash covers "
         "the name, not that definition's body); a claim in words outside the lexicon; a sentence the splitter cut differently",
+        "  THE BODY CUT hashes a definition's WHOLE body, proofs included: a definition built in tactic mode (`: ChowlaRegime := by ...`) "
+        "or carrying proof fields re-stales its record on a proof-only edit (the safe side: a re-read, never a false green)",
     ]
 
 
@@ -1011,6 +1131,10 @@ def main(argv=None):
     if a.verbose:
         for kind, path, csha in oc:
             print(f"  OVER-COVER {kind} {path} {csha}")
+    try:
+        print("\n".join(drift_report(a.root)))
+    except Exception as e:                                     # never a gate: a crash in the report is printed, not fatal
+        print(f"  DRIFT REPORT (not a gate): ERROR {type(e).__name__}: {e}; the verdict above stands")
     print("\n".join(limits(stats, ledgers)))
     return 1 if findings else 0
 
@@ -1740,6 +1864,41 @@ def _self_test(scratch):
     expect("O88-C5 a cite record still refuses a self-read", {**c_base, READS_FILE: crec("c5", reader="author-a")}, ["SELF-READ", "UNREAD"])
     expect("O88-C6 with no .bib in the tree a cite key names nothing", {"papers/main.tex": tex_of(s_other), READS_FILE: crec("c6")},
            ["NO-STATEMENT", "UNREAD"])
+    # ---- THE DRIFT REPORT (row 267, not a gate): a planted body change to a definition a theorem record NAMES shows in the
+    # report, the verdict does not move, and a definition the statement does not name stays out of it
+    DR = ("def Dweak (n : Nat) : Prop :=\n  n = n\n\ndef Eother (n : Nat) : Prop :=\n  n = n\n\n"
+          "theorem uses_D (n : Nat) : Dweak n := rfl\n")
+    dfiles = {**base, "Salt/Dr.lean": DR}
+    dd = build(dfiles)
+    u_stmt = decl_statement(aan.Repo(dd), "Salt/Dr.lean::uses_D")[1]
+    with open(os.path.join(dd, READS_FILE), "w", encoding="utf-8") as fh:
+        fh.write(rec("d1", "papers/main.tex", sent_weakest, "Salt/Dr.lean::uses_D", sha12(u_stmt)) +
+                 rec("d2", "papers/main.tex", sent_strong) + rec("d3", "papers/main.tex", sent_chowla) + rec("d4", "docs/RESULTS.md", sent_vmvt))
+    git(dd, "add", "-A")
+    arms += 1
+    if not any("UNMEASURED" in x for x in drift_report(dd)):
+        fails.append("DRIFT with no commit the report must say UNMEASURED")
+    git(dd, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "mint")
+    arms += 1
+    if any("::Dweak," in x for x in drift_report(dd)):
+        fails.append("DRIFT an unchanged named definition must not be reported")
+    with open(os.path.join(dd, "Salt/Dr.lean"), "w", encoding="utf-8") as fh:
+        fh.write(DR.replace("def Eother (n : Nat) : Prop :=\n  n = n", "def Eother (n : Nat) : Prop :=\n  n = n + 0"))
+    arms += 1
+    if any("::Eother," in x for x in drift_report(dd)):
+        fails.append("DRIFT a definition the statement does not name must not be reported")
+    with open(os.path.join(dd, "Salt/Dr.lean"), "w", encoding="utf-8") as fh:
+        fh.write(DR.replace("def Dweak (n : Nat) : Prop :=\n  n = n", "def Dweak (n : Nat) : Prop :=\n  n = n + 0"))
+    _MASKED.clear()
+    rep = drift_report(dd)
+    arms += 1
+    if not any("d1: Salt/Dr.lean::uses_D names Salt/Dr.lean::Dweak," in x for x in rep):
+        fails.append(f"DRIFT a planted body change to a NAMED definition must be reported: {rep[:2]}")
+    arms += 1
+    f_after, _, _, _ = scan(dd)
+    if f_after:
+        fails.append(f"DRIFT the report must never move the verdict: {[m[:80] for *_, m in f_after]}")
+    _MASKED.clear()
     # ---- O88 change 3 (the helm, 2026-11-28, STATUS-paper row 267): a record may name result:<path>#<anchor>, read against
     # one SECTION of a tracked Markdown result file, as cite: is read against a bib entry. Each arm a mutant.
     RES = ("# Result\n\nPreamble.\n\n## 6.1 The cap sits in the shoulder\n\nThe measured 9 is a LOWER BOUND under a raised cap.\n\n"
