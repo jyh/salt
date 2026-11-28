@@ -110,6 +110,10 @@ Siegel's theorem itself enters the corollary elsewhere: `xiCarveWidth_of_siegel`
 obtains `siegel_real_carve` (`Salt/MR/PortAssembly.lean:1211`), which obtains `Salt.SW.siegel_theorem`. The
 sentence holds only inside its own paragraph. Found by math's reach census, salt #525.)
 
+(The record over this sentence, measured 2026-11-28: `o88-2026-10-25-98` in `.prose-lean-reads` hashes one span,
+because the claim splitter does not cut after `\leanname{…}`: the sentence before this one (the extreme-value
+minimum, which holds) and this one. Its read stands for the first sentence; this entry governs the second.)
+
 **W6. :949, Table tab:dials, the $\delta_0$ row**. The row:
 ```text
 $\delta_0$ & the spine's budget decrement & $\tfrac{1}{838400}\le\delta_0$, attained exactly & exported witness \\
