@@ -137,3 +137,22 @@ same mint above by `1/(837782·h²)`. The $\varepsilon$ row's "attained exactly"
 (Copies, measured 2026-11-28: "attained exactly" stands only at :946 and :949 of `main.tex`; the abstract,
 `pi-overview-draft.md`, `ARXIV-PACKAGE.md` and the description of the Zenodo record 10.5281/zenodo.22942698 do not
 state δ₀'s pin.)
+
+**W7. :271–275, introduction (W3's own corrected text)**. W3 kept the count from the sentence it corrected:
+```text
+the eight riders are six ceilings on constants the theorem itself produces and two windows of Siegel genre.
+```
+
+Corrected (in the manuscript's sentence and in W3's corrected text alike):
+```text
+the eight riders are four ceilings and two floors on constants the theorem itself produces, and two windows of
+Siegel genre.
+```
+
+(`logChowla2_witnessed_scale_flat_L_v2`, `Salt/MR/S16FlatFinal.lean:131`, has eight rider arrows: the ceilings `Kc ≤ 2 ^ 539`,
+`Ct ≤ 2 ^ 23`, `T₀ ≤ Real.exp (Real.exp 100)` and `Kq ≤ Real.exp 100`; the floors `Real.exp (-100) ≤ cs` and
+`Real.exp (-100) ≤ Ks`; and the two windows on `x₀` and `H_opq`. W3's corrected text itself names the floor
+`e^{-100} \le K_s`. Found by a read of the paper's baselined claim sentences against their statements, 2026-11-28.)
+
+(Copies, measured 2026-11-28: "six ceilings" stands at :272 of `main.tex` and in W3; the abstract, `pi-overview-draft.md`,
+`ARXIV-PACKAGE.md` and the Zenodo record's description do not state the riders' kinds.)
