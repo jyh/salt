@@ -572,3 +572,54 @@ carry a `Co-Authored-By` line naming Claude; 173 carry none, 67 of them from Jul
 
 (The manuscript's own Appendix A, :1155–1157, already says *"no declaration in the corpus asserts the minimality
 claimed for it in §sec:fulcrum"*; F1, F3, F7, F8 and F10 are where the body contradicts it.)
+
+**F34. :161–162 (abstract), :220–221 (overview), :287–288 (§ how do we know), the corpus size**. The sentences:
+```text
+The corpus is $324{,}724$ lines of Lean across $751$ files, ...
+The corpus is $324{,}724$ lines of Lean~4 over \textsf{mathlib} \cite{mathlib}, in $751$ files, built by $1034$ commits; ...
+```
+
+Corrected, at the manuscript's own key:
+```text
+The corpus is $633{,}618$ lines of Lean across $1{,}109$ files (at the key commit 244ba62; 666,378 lines across 1,167
+files at the submitted commit 514fd3c5), ...
+The corpus is $633{,}618$ lines of Lean~4 over \textsf{mathlib} \cite{mathlib}, in $1{,}109$ files, built by $1{,}855$
+commits (at the key commit 244ba62; 666,378 lines, 1,167 files and 2,141 commits at the submitted commit 514fd3c5); ...
+```
+
+(Counted 2026-11-28 by `git archive <commit> Salt | tar -x` and `wc -l` over the `.lean` files under `Salt/`, and
+again by a second script; the commits by `git rev-list --count <commit>`, which gives 1,034 at the parent of 3f551ee6,
+and 1,035 at 3f551ee6 itself. The printed figures are exact at 3f551ee6, 2026-07-20, whose commit message includes
+"number-refresh 324724 ln/751 files/1034 commits/255 catches"; they were not refreshed for 244ba62 or for submission,
+although the staleness was recorded before submission (at 514fd3c5: docs/exploration/pi-prep-0731.md:399, item G6,
+"MISSING (refresh)", and docs/exploration/pi-package-0803.md:298, 1,847 commits then). The "256 numbered entries"
+beside them, :221–222 with copies at :274 and :920, is the ledger's highest catch number rather than a count;
+CAMPAIGNS.md at 244ba62 says 255, and later catches reuse numbers below 256. Copies: the three places above and the
+Zenodo record 10.5281/zenodo.23106948's description, which quotes 324,724 and 751 and gives no commit count; the
+record is his to change.)
+
+**F35. :306–309, how do we know**. The sentence:
+```text
+The kernel itself is the one residual mechanical trust, and it is checkable: before submission every declaration is
+replayed through \texttt{leanchecker}, the toolchain's standalone proof checker, independently of the elaborator and
+build cache that produced it.
+```
+
+Corrected:
+```text
+The kernel itself is the one residual mechanical trust, and it is checkable: on 2026-08-02 the corpus's 1,097 content
+modules were replayed through \texttt{leanchecker}, the toolchain's standalone checker, with no rejection. The replay
+of \texttt{Salt.Maynard} ran out of memory, so its declarations were checked by the build's kernel and not replayed by
+\texttt{leanchecker}; the root module, which declares nothing, also ran out of memory. The re-run at the submitted
+commit is not recorded.
+```
+
+(At salt 514fd3c5: docs/blueprints/flags.md:18960 ("1097/1097 content modules PASS") and :19459 (the Salt-root and
+Maynard solo replays "OOM-killed AGAIN"); docs/exploration/pi-package-0803.md:397 lists the posting-head re-run as a
+step to do; docs/reports/lean4checker-local-1.md:76 says default-mode `leanchecker <module>` replays only the
+declarations the module itself adds, so the 10 declarations of Salt/Maynard.lean were not replayed, and the replays of
+the modules that import it do not replay them either. flags.md:19459 records Salt.Maynard as validated "TRANSITIVELY"
+because its importers' replays passed; by lean4checker-local-1.md:76 that reading does not hold. Salt/Maynard.lean is
+unchanged since 2026-07-07 (`git log`), so its 10 declarations are the same at the replay and at submission; Salt.lean
+has no line but its header comment and its imports. No workflow or script under .github/ or scripts/ runs leanchecker
+on this corpus. Copies: :308 only; the Zenodo description does not mention leanchecker.)
