@@ -408,13 +408,13 @@ def _git(root, *args):
 
 
 _OPEN, _CLOSE = "([{⦃", ")]}⦄"
-_QUANT = re.compile(r"∀|∃!?|(?<![\w'])fun(?![\w'])|λ|∑|∏|⋃|⋂")
+_QUANT = re.compile(r"∀ᶠ|∃ᶠ|∀|∃!?|(?<![\w'])fun(?![\w'])|λ|∑|∏|⋃|⋂")
 _HEAD_RX = re.compile(r"\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable)\s+)*(?:theorem|lemma)\s+\S+")
 
 
 def _bound_names(stmt):
     """Names BOUND in a theorem statement: the signature's binder groups (before the statement's own top-level ':') and
-    the variables after a quantifier (∀ ∃ fun λ ∑ ∏ ⋃ ⋂) up to its ',' '=>' or ':'. A parenthesised `(e : T)` anywhere
+    the variables after a quantifier (∀ ∃ ∀ᶠ ∃ᶠ fun λ ∑ ∏ ⋃ ⋂) up to its ',' '=>' ':' or `in`. A parenthesised `(e : T)` anywhere
     else is a type ascription, and its words are uses (kent's read of 46ae4bcd: the first rule dropped them)."""
     n, bound = len(stmt), set()
 
@@ -446,7 +446,7 @@ def _bound_names(stmt):
                 take(opener, inside)
             elif quant and i < n:
                 m = _IDENT.match(stmt, i)
-                if not m:
+                if not m or m.group(0) == "in":     # `∀ᶠ m in F,` / `∑ x in s,`: what follows `in` is a USE (kent, 00da31d4)
                     return i
                 bound.add(m.group(0))
                 i = m.end()
@@ -468,10 +468,12 @@ def _named(stmt, own):
     bound = _bound_names(stmt)
     out = set()
     for t in _IDENT.findall(body):
-        parts = t.split(".")
-        if parts[0] in bound or len(parts[-1]) <= 2:
+        parts = [x for x in t.split(".") if x]
+        if not parts or parts[0] in bound:
             continue
-        out.add(parts[-1])
+        # every component is a candidate: `Salt.X.f` names f, and `Dfilt.succ` (dot notation on a value) names Dfilt;
+        # only a component that resolves to ONE in-repo definition is followed, so a namespace part costs nothing
+        out.update(x for x in parts if len(x) > 2)
     return out - {own}
 
 
@@ -607,6 +609,7 @@ _BIB_HEAD = re.compile(r"@\w+\s*\{\s*([^,\s]+)\s*,")
 _MD_HEADING = re.compile(r"^(#{1,6})[ \t]+(.*?)[ \t#]*$")
 _MD_FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 _MD_FENCE_CLOSE = re.compile(r"^ {0,3}(`{3,}|~{3,})[ \t]*$")
+_MD_RAW_OPEN = re.compile(r"^ {0,3}<(pre|script|style|textarea)(?=[\s>]|$)", re.I)   # CommonMark HTML block type 1
 
 
 def md_slug(text):
@@ -626,26 +629,42 @@ def result_statement(repo, spec):
     if not anchor or path not in repo.fileset or not path.endswith(".md"):
         return "missing", None
     lines = aan.read(repo.root, path).split("\n")
-    heads, fence, comment = [], None, False
+    heads, fence, comment, raw_block = [], None, False, None
+
+    def comment_after(ln, state):                   # the comment state at the END of a line, read left to right
+        pos = 0
+        while True:
+            k = ln.find("-->" if state else "<!--", pos)
+            if k < 0:
+                return state
+            pos, state = k + (3 if state else 4), not state
+
     for i, ln in enumerate(lines):
         if fence:                                   # CommonMark: only the SAME character, at least as long, no info string
             m = _MD_FENCE_CLOSE.match(ln)
             if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= fence[1]:
                 fence = None
             continue
-        if comment:                                 # an HTML comment block holds no heading
-            comment = "-->" not in ln
+        if raw_block:                               # an HTML <pre>/<script>/<style>/<textarea> block holds no heading
+            if raw_block in ln.lower():
+                raw_block = None
+            continue
+        if comment:                                 # a line that STARTS inside an HTML comment is no heading
+            comment = comment_after(ln, True)
             continue
         m = _MD_FENCE_OPEN.match(ln)
         if m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
             fence = (m.group(1)[0], len(m.group(1)))
             continue
+        r = _MD_RAW_OPEN.match(ln)
+        if r:
+            close = "</" + r.group(1).lower() + ">"
+            raw_block = None if close in ln.lower()[r.end():] else close
+            continue
         h = _MD_HEADING.match(ln)
         if h:
             heads.append((i, len(h.group(1)), md_slug(h.group(2))))
-        k = ln.find("<!--")
-        if k >= 0 and "-->" not in ln[k + 4:]:
-            comment = True
+        comment = comment_after(ln, False)
     hits = [h for h in heads if h[2] == anchor]
     if not hits:
         return "missing", None
@@ -2005,6 +2024,30 @@ def _self_test(scratch):
     arms += 1
     if not any("a1: Salt/Da.lean::uses_Da names Salt/Da.lean::Dweak," in x for x in rep):
         fails.append(f"DRIFT a named definition inside a type ascription must be followed: {rep[:2]}")
+    # kent's read of 00da31d4 (LOW): in `∀ᶠ m in F, …` only m is bound; F is a USE
+    DF = ("def Dfilt : Nat := 7\n\n"
+          "theorem uses_Df (n : Nat) : ∀ᶠ m in Dfilt, m = m := sorry\n\n"
+          "theorem uses_Dg (n : Nat) : Dfilt.succ = 8 := rfl\n")
+    df = build({**base, "Salt/Df.lean": DF})
+    uf = decl_statement(aan.Repo(df), "Salt/Df.lean::uses_Df")[1]
+    ug = decl_statement(aan.Repo(df), "Salt/Df.lean::uses_Dg")[1]
+    with open(os.path.join(df, READS_FILE), "w", encoding="utf-8") as fh:
+        fh.write(rec("f1", "papers/main.tex", sent_weakest, "Salt/Df.lean::uses_Df", sha12(uf)) +
+                 rec("f2", "papers/main.tex", sent_strong, "Salt/Df.lean::uses_Dg", sha12(ug)) +
+                 rec("f3", "papers/main.tex", sent_chowla) + rec("f4", "docs/RESULTS.md", sent_vmvt))
+    git(df, "add", "-A")
+    git(df, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "mint")
+    with open(os.path.join(df, "Salt/Df.lean"), "w", encoding="utf-8") as fh:
+        fh.write(DF.replace("def Dfilt : Nat := 7", "def Dfilt : Nat := 8"))
+    _MASKED.clear()
+    rep = drift_report(df)
+    arms += 1
+    if not any("f1: Salt/Df.lean::uses_Df names Salt/Df.lean::Dfilt," in x for x in rep):
+        fails.append(f"DRIFT the filter of a ∀ᶠ … in F must be followed, not bound: {rep[:2]}")
+    arms += 1
+    if not any("f2: Salt/Df.lean::uses_Dg names Salt/Df.lean::Dfilt," in x for x in rep):
+        fails.append(f"DRIFT a definition used with dot notation (Dfilt.succ) must be followed: {rep[:3]}")
+    _MASKED.clear()
     _MASKED.clear()
     # ---- O88 change 3 (the helm, 2026-11-28, STATUS-paper row 267): a record may name result:<path>#<anchor>, read against
     # one SECTION of a tracked Markdown result file, as cite: is read against a bib entry. Each arm a mutant.
@@ -2045,7 +2088,11 @@ def _self_test(scratch):
     for tag, construct in (("4-backtick fence holding a 3-backtick block", "````\n```\n## fake inside\n```\n````\n"),
                            ("backtick fence holding a ~~~ line", "```\n~~~\n## fake inside\n~~~\n```\n"),
                            ("a fence line with an info string does not close", "```\n```python\n## fake inside\n```\n"),
-                           ("an HTML comment holding a # line", "<!--\n## fake inside\n-->\n")):
+                           ("an HTML comment holding a # line", "<!--\n## fake inside\n-->\n"),
+                           # kent's read of 00da31d4 (LOW): three rarer shapes
+                           ("a closed comment, then an unclosed one on the same line", "<!-- a --> x <!-- b\n## fake inside\n-->\n"),
+                           ("a --> line that reopens a comment", "<!--\nc\n--> <!--\n## fake inside\n-->\n"),
+                           ("a <pre> block holding a # line", "<pre>\n## fake inside\n</pre>\n")):
         RES2 = "# Result\n\n## Anchor\n\nHead text.\n\n" + construct + "\nTail text.\n\n## Next\n\nOther.\n"
         sec2 = flat(RES2[RES2.index("## Anchor"):RES2.index("## Next")])
         r2 = "\t".join(["rk", "papers/main.tex", sha12(flat(s_other)), "result:RESULT-z.md#anchor", sha12(sec2),
