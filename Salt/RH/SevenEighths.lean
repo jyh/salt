@@ -17,8 +17,12 @@ implication is not monotonicity alone. The proof splits at `re s = 1`:
 * for `1 ≤ re s`, Mathlib's `DirichletCharacter.LFunction_ne_zero_of_one_le_re` gives
   nonvanishing away from that pole.
 
-Each `*_of_sevenEighths` theorem in this repository then holds under `GRHDirichlet`, by
-composition with `sevenEighths_of_GRH`; `noSiegelZeros_of_GRH` below is one such composition.
+Each `*_of_sevenEighths` theorem in this repository then has its `DirichletSevenEighths`
+hypothesis discharged by `GRHDirichlet`, by composition with `sevenEighths_of_GRH`. What remains
+is that theorem's own conclusion, and some of those conclusions are still conditional: on the MRT
+door, on a band or supply hypothesis, or on side conditions about the witnesses they choose. So
+"GRH suffices" holds only for a theorem whose conclusion is unconditional.
+`noSiegelZeros_of_GRH` below is one such composition, and its conclusion is unconditional.
 -/
 
 namespace Salt.RH
