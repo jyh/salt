@@ -24,9 +24,10 @@ import Salt.Tactic.AuditAxioms
 
 Consequences of the Riemann hypothesis and of GRH for Dirichlet `L`-functions. The target
 statements are the `Prop`s of `Salt/RH/Targets.lean`. Each theorem below takes Mathlib's
-`RiemannHypothesis` or `Salt.RH.GRHDirichlet` as a named hypothesis, except
-`grhDirichlet_iff_primitive` (an equivalence of two forms of GRH) and `millerAlgebraic`, which
-take none. Nothing in this track assumes either hypothesis as an axiom.
+`RiemannHypothesis` or `Salt.RH.GRHDirichlet` as a named hypothesis, except three:
+`grhDirichlet_iff_primitive` (an equivalence of two forms of GRH) and `millerAlgebraic` take
+none, and `deterministicMR_of_smallNonMember` takes `SmallNonMember C` (GRH reaches it only
+through that hypothesis). Nothing in this track assumes either hypothesis as an axiom.
 -/
 
 #audit_axioms Salt.RH.riemannHypothesis_of_GRHDirichlet
@@ -36,8 +37,10 @@ take none. Nothing in this track assumes either hypothesis as an axiom.
   Salt.RH.piLi2_two_of_RH
   Salt.RH.cramerGap_three_of_RH
   Salt.RH.millerAlgebraic
+  Salt.RH.deterministicMR_of_smallNonMember
   Salt.RH.psiTwist_le_of_GRH
   Salt.RH.psiTwist_le_fine_of_GRH
+  Salt.RH.psiTwist_le_halfint
   Salt.RH.smallNonMemberLog_six_of_GRH
   Salt.RH.deterministicMRLog_six_of_GRH
   Salt.RH.smallNonMemberLog_three_of_GRH
