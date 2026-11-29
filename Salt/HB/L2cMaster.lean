@@ -20,7 +20,7 @@ import Salt.HB.L2cERTsw
 This file assembles the exact-overshoot surgery, conditional on two residuals named below (both
 discharged in `L2cMasterUncond.lean`): the theorem of `hb_lemma2`'s conclusion shape, proven
 *directly* from `S⁽²⁾ − S⁽¹⁾ = Σ_{n∈W} overshootExact χ n` (`L2cCore.S2_sub_S1_eq`) and the
-eleven landed `E_L`/`E_R` rows.  No `τ`-crude majorant (`hres`) is consumed.
+thirteen `E_L`/`E_R` rows (`r12` through `hcount`).  No `τ`-crude majorant (`hres`) is consumed.
 
 ## The assembly ladder
 

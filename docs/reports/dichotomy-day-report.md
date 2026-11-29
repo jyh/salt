@@ -28,7 +28,7 @@ every one of ~35 commits.**
    The corpus census (9 headliners) sits kernel-checked inside the
    cone. (Salt/Parity/, audit ✓)
 2. **hb_l2c_master_final** — the Horn A keystone on the exact
-   overshoot identity, eleven family rows + a kernel-checked
+   overshoot identity, eleven family rows [2026-11-28: thirteen row bounds and three class bounds; flagship ERRATA F36] + a kernel-checked
    complete cover, at ONE residual (CHI-SIEVE, two sibling counts,
    one shape). The hres slot of the classical route is recorded
    as an over-reduction (#251); c₀ = 1/126848 kernel-certified.
