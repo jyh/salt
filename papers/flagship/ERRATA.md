@@ -636,28 +636,31 @@ The cover of the eleven families is itself a kernel-checked theorem---no case ca
 Corrected:
 ```text
 Formalization exposed that the classical route's $\tau$-crude majorant cannot be shown sufficient at the needed
-generality (ledger entry \#251, a provability-level argument: its concentration pattern is unexcludable by
-pattern-blind tools), so the corpus proves the required conclusion directly on an exact identity: [...] its support is
-classified, and thirteen row estimates and three class bounds (each with explicit absolute constants) price every
-class.
-The cover of those thirteen rows and three classes is itself a kernel-checked theorem---no case can have been
+generality by pattern-blind tools (ledger entry \#251, a provability-level argument: those tools cannot exclude its
+worst concentration pattern), so the corpus proves the required conclusion directly on an exact identity: [...] its
+support is classified, and thirteen row estimates and three class bounds (each with explicit absolute constants) price
+every class.
+The cover of those thirteen rows and three classes is itself kernel-checked---no case can have been
 forgotten---[...]
 ```
 
 (Read 2026-11-28 at salt main `9a14110f`, where `main.tex` is byte-identical to the submitted `514fd3c5`. The proof of
 `hb_l2c_master_unconditional` (`Salt/HB/L2cMasterUncond.lean:85`) consumes thirteen row estimates, `r1` to `r13`, and
 `EL_uncov_bound_unconditional`, which bounds the `E_L` residual over the cover `ELodd_cover'` by three class bounds
-(`EL_TmirrorT2_bound`, `L2cMid_bound`, `cPairSum_bound_unconditional`). The covers are `ELodd_cover` and `E_R_cover`,
-with `ELodd_cover'` for the residual. Each of the sixteen bounds states a numeral constant (in `EL_T1_bound` it is
-`T1Cmain`, defined as `2 ^ 30`). The "eleven" was already stale when the master landed: the landing commit `ff33b1d1`
-(2026-07-19) says "from all eleven rows", and its proof consumes thirteen. Two of the thirteen were added by amendment
-that day: `r13` (`ER_wJunk_bound`) and `r7` (`EL_evenCorner_bound`). By the arithmetic that closes, the eleven are the
-freeze's §S4 table (`docs/exploration/l2c-freeze.md:58`) without its T2-mirror row, which never landed as a row; no
-record states this. The "nine landed at first attempt" clause counts within those eleven, and it is dropped here rather
-than re-measured. No Lean statement asserts that the majorant is insufficient. Ledger entry \#251
-(`docs/blueprints/flags.md:11542`) calls its argument "provability-level". The freeze's wording guard
-(`l2c-freeze.md:146`) calls such claims "worst-pattern PROVABILITY claims, not truth-level lower bounds" and allows
-"no strengthening"; the emphasised *provably* reads as a proof of insufficiency. Not affected: the theorem's
-statement, its constants and every Lean name. Copies: :643–644 and :667 here. `Salt/HB/L2cMaster.lean:23` ("the eleven
-landed `E_L`/`E_R` rows") and `docs/reports/dichotomy-day-report.md:31` ("eleven family rows") are corrected by a
-separate change. The facts are from math's read of 2026-11-28; the author of this entry checked each at the object.)
+(`EL_TmirrorT2_bound`, `L2cMid_bound`, `cPairSum_bound_unconditional`). The cover is three lemmas, `ELodd_cover`,
+`E_R_cover` and `ELodd_cover'` (for the residual), with the parity split `EL_le_ELodd_add_even`, which routes the even
+class to `r7`; hence "kernel-checked" in place of "a kernel-checked theorem". Each of the sixteen bounds states a
+numeral constant (in `EL_T1_bound` it is `T1Cmain`, defined as `2 ^ 30`). The "eleven" was already stale when the master
+landed: the landing commit `ff33b1d1` (2026-07-19) says "from all eleven rows", and its proof consumes thirteen. Two of
+the thirteen were added by amendment that day: `r13` (`ER_wJunk_bound`) and `r7` (`EL_evenCorner_bound`). By the
+arithmetic that closes, the eleven are the freeze's §S4 table (`docs/exploration/l2c-freeze.md:58`) without its
+T2-mirror row, which never landed as a row; no record states this. The "nine landed at first attempt" clause counts
+within those eleven, and it is dropped here rather than re-measured. No Lean statement asserts that the majorant is
+insufficient. Ledger entry \#251 (`docs/blueprints/flags.md:11542`) calls its argument "provability-level". The freeze's
+wording guard (`l2c-freeze.md:146`) calls such claims "worst-pattern PROVABILITY claims, not truth-level lower bounds"
+and allows "no strengthening", and it records that the Siegel pattern's existence is open. The emphasised *provably*
+reads as a proof of insufficiency, and a main clause without the tools' scope reads as one too, so the scope sits in the
+main clause. Not affected: the theorem's statement, its constants and every Lean name. Copies: :643–644 and :667 here.
+`Salt/HB/L2cMaster.lean:23` ("the eleven landed `E_L`/`E_R` rows") and `docs/reports/dichotomy-day-report.md:31`
+("eleven family rows") are corrected by a separate change. The facts are from math's read of 2026-11-28; the author of
+this entry checked each at the object.)
