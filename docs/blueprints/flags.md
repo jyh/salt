@@ -1668,7 +1668,7 @@ grinding; the next Fable wave opens by draining this list.
     fact as its own atom); (b) **the S2-collision total
     `Σ_m Δπ/φW'·(Qdiag − s2CompatForm)` (folded into `errEH`) needs an
     S2-collision estimate** — the `s2_collision_le_QdiagW`/`S2InnerBoundQ`
-    compat↔full-form passage (`S2Collision.lean:805`), not landed for `yF Fstar1`
+    compat↔full-form passage (`S2Collision.lean:806`), not landed for `yF Fstar1`
     (the S2 analog of Node B; `¬` cleanly in the landed free-`W'` `herr` chain,
     which is compat-pairs-only). Both are budgeted-vanishing per the design's
     error sheet (`Dstar` budget + `∀ᶠ`), so `hslackEv` is TRUE; only its Lean
@@ -1715,7 +1715,7 @@ grinding; the next Fable wave opens by draining this list.
     structural layer — `compat_moebius_expansion_M`/`inner_collision_expand_M`/
     `inner_exact_S2`/`s2_diag_lam_restricted` were already free-W).
   - `s2_collision_le_QdiagW` — the free-`(D,W')` mirror of `s2_collision_le_Qdiag`
-    (`S2Collision.lean:818`): `|s2CollisionForm| ≤ (Cs·k²/D)·Qdiag_gv`, CONDITIONAL
+    (`S2Collision.lean:819`): `|s2CollisionForm| ≤ (Cs·k²/D)·Qdiag_gv`, CONDITIONAL
     on the abstract atom `S2InnerBoundQ k R W' m y` (exactly as the landed W k
     version is). Proof = landed body with 3 swaps: no `subst hW`;
     `inner_collision_zero_MW`; `euler_tailW` (free-D). The vestigial tensor
@@ -1738,7 +1738,7 @@ grinding; the next Fable wave opens by draining this list.
     `|∑_u ∏g(uᵢ)·V(u∨σ)·V(u∨τ)| ≤ 3^ω·∏(p−1)⁻²·Qdiag_gv`, `V = lamPhiContractM y`.
     **The design's "dominate by ONE / monotone in |y|" shortcut is INVALID for the
     S₂ side** — two concrete corrections for the next Fable pass:
-    (1) `s2_inner_bound_N` (`S2Collision.lean:2104`) does NOT discharge
+    (1) `s2_inner_bound_N` (`S2Collision.lean:2098`) does NOT discharge
     `S2InnerBoundQ`: it proves a DIFFERENT bound (RHS `Ndiag`/`(p−2)⁻²`, not
     `Qdiag_gv`/`(p−1)⁻²`), and only for the tensor `yTensor`, via `fTilde`-
     antitonicity + `Gdiag`/`B1` machinery. There is no `f₀≡1` free slot-in.
@@ -1746,7 +1746,7 @@ grinding; the next Fable wave opens by draining this list.
     quadratic form `yᵀMy` bounded by the quadratic form `yᵀNy = Qdiag_gv` — a
     SPECTRAL statement (`−cN ⪯ M ⪯ cN`), NOT monotone in `|y|` and NOT reducible
     to the single vector `y=ONE` (the forced side does not collapse — the
-    documented `PORT-BLOCKER` at `S2Collision.lean:470,792`). So `S2InnerBoundQ
+    documented `PORT-BLOCKER` at `S2Collision.lean:471,793`). So `S2InnerBoundQ
     yF ≤ S2InnerBoundQ ONE` is FALSE as a route.
     **Real content:** a weighted Cauchy–Schwarz shift bound `∑_u ∏g·V(u∨σ)² ≤
     ∏_{p|σ}(…)·Qdiag_gv` (design open-question (c), "the full double-sieve
@@ -1940,7 +1940,7 @@ Quot.sound]`, builds with 0 warnings, 0 sorry/native_decide/admit, 0 new axioms.
   (`slot` maps `Q` into `univ.erase m`) + `gMult_cast` + `Nat.primeFactors_prod`.
   ~110 lines.
 - **`S2InnerBoundQC`** (deliverable 2) — the CF-slotted atom. LHS verified
-  **BYTE-IDENTICAL** to `S2InnerBoundQ` (`S2Collision.lean:805`) modulo the
+  **BYTE-IDENTICAL** to `S2InnerBoundQ` (`S2Collision.lean:806`) modulo the
   binder name `W`/`W'` (compiler-confirmed: `s2_collision_le_QdiagW_C`
   typechecks against `inner_exact_S2`'s output). RHS gains the `CF` slot:
   `≤ 3^ω(s)·(∏_{p|s}(p−1)⁻²)·CF·Qdiag_gv`.
@@ -1953,7 +1953,7 @@ Quot.sound]`, builds with 0 warnings, 0 sorry/native_decide/admit, 0 new axioms.
 **FLAGGED — `s2_inner_yF` (deliverable 4): NOT landed (would require sorry).**
 This is the termwise + contamination-partition + qdiag-conversion discharge of
 the *signed, non-collapsing* S2 inner form — the previously-open analytic core
-(the `S2Collision.lean:792` PORT-BLOCKER, `CollisionYF_S2.lean` header's "open
+(the `S2Collision.lean:793` PORT-BLOCKER, `CollisionYF_S2.lean` header's "open
 Cauchy–Schwarz shift"), whose S1 mirror (NC-1 `inner_abs_le`) is **also not yet
 landed**. The full proof is ~500–900 lines of new intricate Finset/contamination
 work; it did not fit this session's budget. All INPUTS it needs are in place:
@@ -1984,7 +1984,7 @@ the shared contamination-partition helper FIRST, then porting to the g/V S2 side
 
 Round-1's partition blocker was resolved (NC-1 `s1_inner_bounded`/`box_marked_moment`
 landed). Porting that S₁ structure to the g/V side surfaced a **constant-shape
-inconsistency in the frozen `S2InnerBoundQ`** (`S2Collision.lean:805`).
+inconsistency in the frozen `S2InnerBoundQ`** (`S2Collision.lean:806`).
 
 **The finding (high confidence, verified against the LANDED S₁ discharge).**
 In the PROVED `s1_inner_bounded`, the moment weight is `1/∏φ` and the atom
@@ -13991,7 +13991,7 @@ audit block :3595-3596 + prose :3573-3579); (3) hEP2 sites are FIVE
 e^{u/5} ≥ u/5); (5) rcases m BEFORE the agreement law in the
 band/puncture proofs (the m=0 absurdity precedes the rw); (6) sibling
 discipline LOAD-BEARING — editing the landed ramP2*MR defs breaks
-SmallStones:387-462; (7) `hend` name-collides with the unrelated
+SmallStones:374-449; (7) `hend` name-collides with the unrelated
 cofactor endpoint charge in eight files — NO name-based sweeps; (8)
 the ∨-filter Σ-half splits by subset-sum (over-counting the overlap
 is an upper bound); the else-branch needs one Nat.cast_injective step
@@ -18921,7 +18921,7 @@ Build: full `lake build` **EXIT 0** taken from `$?` through redirection (NEVER a
 
 ## () THE NEXT-STEP RECON FIRES (four read-only scouts, for the 8/3 fleet meeting): FULCRUM-ROAD (the consuming node + T-BAL-BUDGET dossier + the dichotomy road priced end-to-end, both horns); MRT-ROAD (the door byte-read + the prose-proof-to-assets map + campaign skeleton); PARITY-RECON (the barrier survey: TwinBar as landed wall-piece, the bite map, candidate barrier-theorem shapes -- map not design); MR-CENSUS (the Captain's second sworn-memory sweep: the staged Matomaki-Radziwill program's true landed extent + the price of the rest -- the HB lesson applied: dates not file order). Also ruled in discussion: the MINE lane concept (fulcrum-method-broadly as a standing survey lane); mathlib staging = controlled series not detonation; HB standalone-paper question -> the results census. The ceremony grinds beneath (1100 modules).
 
-## () ALL FOUR RECON SCOUTS HOME + THE MEETING BRIEF COMPOSED (docs/exploration/fleet-meeting-0803-brief.md): (1) FULCRUM-ROAD: consuming node NAMED (Salt.HB.PretenseSum, TransferFull:183 = HB Lemma 3); the not-F horn DONE since 7/19 (fulcrum_dichotomy); T-BAL-BUDGET reduced to a bounded audit (the 7/19 T4 ledger already ruled the grade absorbable); road N0-N12 priced 40-70k ln / 15-35M honest; go/no-go = N5 the dim-4 Rosser-Iwaniec design ruling (open since 7/20). (2) MRT-ROAD: **THE DOOR IS CROSSED** -- the live terminal names no MRTUniformity*; every prose stage of Matomaki-Radziwill(-Tao) is LANDED (Ramare repaired-weight, 8.3 pins verbatim, both Halasz rows incl chi-twisted, pretentious floor at 1/4, MULT-SHIU, bigXiArcTight_twelve arc supply); the 7/24 D-risk dead (RbdSupply:527); residue = the register (W1 supplier instantiation B, W2 base cap, W3 riders; bracket [1.8k, 5.6k, 12k+] w/ the 15-20x calibration caveat); the honest wall = Ks (Siegel-genre) + K_vt (ours, unattempted); fallback ladder already publishable (the door-only reduction = first machine-checked reduction of 2-point log-Chowla to one quoted MR-circle input). (3) PARITY-RECON: the foundation is OURS (four kernel walls + wall_or_door + Z<->TPC + the first RI linear-sieve formalization); the three uncharted statements C1/C2/C5 mapped; laws bound (R4 tripwire; 2log2 never "the parity constant"). (4) MR-CENSUS: the road ~95% walked; Salt/MR = 292,258 ln = 47% of the corpus; S0-S11 12-for-12 + S12-S16; THE FORGETTING MECHANISM: the ledger never once says "Matomaki" (absence of the search term -- worse than inversion); S7 date corrected to 7/26; CAMPAIGNS.md stale since 7/20 (hygiene queued). THE CAPTAIN THREE-FOR-THREE on sworn memory. Recommended allocation in the brief S6: B-small-first, A-the-next-campaign (two gates), C-parallel-design-frontier, MINE+SEARCH standing.
+## () ALL FOUR RECON SCOUTS HOME + THE MEETING BRIEF COMPOSED (docs/exploration/fleet-meeting-0803-brief.md): (1) FULCRUM-ROAD: consuming node NAMED (Salt.HB.PretenseSum, TransferFull:183 = HB Lemma 3); the not-F horn DONE since 7/19 (fulcrum_dichotomy); T-BAL-BUDGET reduced to a bounded audit (the 7/19 T4 ledger already ruled the grade absorbable); road N0-N12 priced 40-70k ln / 15-35M honest; go/no-go = N5 the dim-4 Rosser-Iwaniec design ruling (open since 7/20). (2) MRT-ROAD: **THE DOOR IS CROSSED** -- the live terminal names no MRTUniformity*; every prose stage of Matomaki-Radziwill(-Tao) is LANDED (Ramare repaired-weight, 8.3 pins verbatim, both Halasz rows incl chi-twisted, pretentious floor at 1/4, MULT-SHIU, bigXiArcTight_twelve arc supply); the 7/24 D-risk dead (RbdSupply:523); residue = the register (W1 supplier instantiation B, W2 base cap, W3 riders; bracket [1.8k, 5.6k, 12k+] w/ the 15-20x calibration caveat); the honest wall = Ks (Siegel-genre) + K_vt (ours, unattempted); fallback ladder already publishable (the door-only reduction = first machine-checked reduction of 2-point log-Chowla to one quoted MR-circle input). (3) PARITY-RECON: the foundation is OURS (four kernel walls + wall_or_door + Z<->TPC + the first RI linear-sieve formalization); the three uncharted statements C1/C2/C5 mapped; laws bound (R4 tripwire; 2log2 never "the parity constant"). (4) MR-CENSUS: the road ~95% walked; Salt/MR = 292,258 ln = 47% of the corpus; S0-S11 12-for-12 + S12-S16; THE FORGETTING MECHANISM: the ledger never once says "Matomaki" (absence of the search term -- worse than inversion); S7 date corrected to 7/26; CAMPAIGNS.md stale since 7/20 (hygiene queued). THE CAPTAIN THREE-FOR-THREE on sworn memory. Recommended allocation in the brief S6: B-small-first, A-the-next-campaign (two gates), C-parallel-design-frontier, MINE+SEARCH standing.
 
 ## (2026-08-02 12:00 PDT) **THE TROPHY ROOM — `docs/RESULTS.md` + `scripts/results_lint.py`: the amnesia countermeasure lands, 66 rows over 9 arcs, lint green, EIGHT audit-surface gaps surfaced** (TROPHY)
 
@@ -18981,7 +18981,7 @@ Build: full `lake build` **EXIT 0** taken from `$?` through redirection (NEVER a
 
 **W1 -- THE EXIT.** `cofkL_capFreeFloor_at_socket (K Qm) : exists K_vt >= 0, forall (socket instance) chi, ... -> forall J subset Icc 1 2, CapFreeFloor3 (pieceDatum chi J (calP (AdoorL M) (s13GK K M)) (calQK (AdoorL M) (s13GK K M) M)) ((A+s : R))`. **This closes the ONLY anchor-reading and the ONLY character-reading binder of `m4_supplier_all_chi`.** What remains of `S16CofactorSupply_L_gk` reads neither `AdoorL` nor `s13GK` nor `chi`.
 
-**STOPPED LOUDLY -- THE BULK (W1 parts (c)+(d)), NOT ATTEMPTED, GAP NAMED EXACTLY.** The residual binders of `m4_supplier_all_chi` (`RbdSupply.lean:190`) at `Pseq := calP (AdoorL M) (s13GK K M)`, `Qseq := calQK ... M`, `J := 2`, `Ps := 1`, `H := H83 X theta293`, `N := 2(A+s)`, `Xd := A+s`, `P := s13BandP (A+s)`, `Q := s13BandQ (A+s)`, `Tann := 2T`, `X := (A+s : R)`, `theta := theta293`: (i) the ladder bundle `Mt`/`kk`/`Dd`/`Xa` with its ten per-block laws; (ii) `TLBlockGates34` (17 conjuncts/block, `USetGradedPrice.lean:809`); (iii) the `c`/`Cb`/`ShortIntervalDatum`/`Rrad` head; (iv) the `S`/`Rbar0` grading and the `CR` register (`4*Rbar0 <= CR*(log X)^{-rho293}`, `1728*Cq*CR^2 <= (log X)^{2 theta293}`). PRECEDENT AND EVIDENCE THAT THIS IS TRANSCRIPTION, NOT MATHEMATICS: `M4RowLinear.DoorRowCarried_L_gk` (:5600) is this very bundle at the linear anchor and the lever, ~98 conjuncts, **CARRIED (never discharged) at BOTH doors** -- consistent with COFK-L section 4 ("the BULK is anchor-blind and unbuilt at both doors; the L re-cut adds ZERO to it"). Honest price for the bulk: a `CofactorBulk_L` register (~150 ln) + the ~35-binder instantiation (~150 ln), one wave, class B, no new mathematics. NOT started tonight -- the W2 finding changed the accounting and deserved the report first.
+**STOPPED LOUDLY -- THE BULK (W1 parts (c)+(d)), NOT ATTEMPTED, GAP NAMED EXACTLY.** The residual binders of `m4_supplier_all_chi` (`RbdSupply.lean:191`) at `Pseq := calP (AdoorL M) (s13GK K M)`, `Qseq := calQK ... M`, `J := 2`, `Ps := 1`, `H := H83 X theta293`, `N := 2(A+s)`, `Xd := A+s`, `P := s13BandP (A+s)`, `Q := s13BandQ (A+s)`, `Tann := 2T`, `X := (A+s : R)`, `theta := theta293`: (i) the ladder bundle `Mt`/`kk`/`Dd`/`Xa` with its ten per-block laws; (ii) `TLBlockGates34` (17 conjuncts/block, `USetGradedPrice.lean:809`); (iii) the `c`/`Cb`/`ShortIntervalDatum`/`Rrad` head; (iv) the `S`/`Rbar0` grading and the `CR` register (`4*Rbar0 <= CR*(log X)^{-rho293}`, `1728*Cq*CR^2 <= (log X)^{2 theta293}`). PRECEDENT AND EVIDENCE THAT THIS IS TRANSCRIPTION, NOT MATHEMATICS: `M4RowLinear.DoorRowCarried_L_gk` (:5600) is this very bundle at the linear anchor and the lever, ~98 conjuncts, **CARRIED (never discharged) at BOTH doors** -- consistent with COFK-L section 4 ("the BULK is anchor-blind and unbuilt at both doors; the L re-cut adds ZERO to it"). Honest price for the bulk: a `CofactorBulk_L` register (~150 ln) + the ~35-binder instantiation (~150 ln), one wave, class B, no new mathematics. NOT started tonight -- the W2 finding changed the accounting and deserved the report first.
 
 **K_vt, HONEST (mission item (e)).** No effective bound was traced -- `capFreeFloor3_margin_all_chi_vt`'s witness remains symbolic, as COFK-L banked. The K-free law is threaded instead: `cofkL_threshold_at_socket` and `cofkL_capFreeFloor_at_socket` carry `K_vt` under the single explicit cushion `32*K_vt + 32*D <= log H+/4`. At the terminal's regime `log H+ >= e^{518}`, so the cushion admits `K_vt <= e^{518}/128 ~ 10^{222}` -- the traced-shape verification COFK-L asked for, now a kernel-checked hypothesis rather than a doc claim.
 
@@ -20352,7 +20352,7 @@ itself, and pushing its coefficient below `2` is precisely the optimized-radius 
 argument — i.e. the disc count, sharpened enough to prove simplicity, ceases to be a disc count.
 
 ⟦AND IT WAS ALREADY IN THE KERNEL — a third VK-forgetting, caught before the spend⟧
-`Salt.SW.landau_one_exceptional_at` (`Salt/SW/LandauPage.lean:195`, landed with the S3e wave)
+`Salt.SW.landau_one_exceptional_at` (`Salt/SW/LandauPage.lean:196`, landed with the S3e wave)
 evaluates the partial fraction at `σ = 1 + (3/5000)/log(4q)` — the radius tuned so a double
 zero's kept term `2/(σ−β₀) ≥ 2500·log(4q)` overruns the whole budget
 `1/(σ−1) + 1 + 720·log(4q)` — and returns `analyticOrderAt (LFunction χ) β₀ = 1` for **any**
