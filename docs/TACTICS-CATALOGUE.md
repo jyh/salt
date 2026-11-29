@@ -1,8 +1,8 @@
 # THE TACTICS CATALOGUE — by machine (O13 item 4)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/tactics_catalogue.py` · staleness gate: `python3 scripts/tactics_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `94204de2` · source digest `0e08d35f23a4d63c` (the same digest as items 1–3).
-> Receipt: files 1415 · decls 23372 · with_body 23372 · tactic_lines 298429 · runs 35250 · blocks 1106.
+> Base: last commit touching `Salt/` = `ecd3ebcb` · source digest `1570cc89b7a002ac` (the same digest as items 1–3).
+> Receipt: files 1415 · decls 23371 · with_body 23371 · tactic_lines 298427 · runs 35250 · blocks 1106.
 
 ## LIMITS (read before any number below)
 
@@ -100,12 +100,12 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 
 ## 2. Tactic usage (first token of each tactic line)
 
-298429 tactic lines. Top 30:
+298427 tactic lines. Top 30:
 
 | # | tactic | lines | share |
 |---:|---|---:|---:|
 | 1 | `have` | 129757 | 43.5% |
-| 2 | `rw` | 48302 | 16.2% |
+| 2 | `rw` | 48301 | 16.2% |
 | 3 | `exact` | 17288 | 5.8% |
 | 4 | `intro` | 13872 | 4.6% |
 | 5 | `refine` | 12687 | 4.3% |
@@ -116,7 +116,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | 10 | `simp` | 5060 | 1.7% |
 | 11 | `apply` | 4439 | 1.5% |
 | 12 | `nlinarith` | 3252 | 1.1% |
-| 13 | `unfold` | 2611 | 0.9% |
+| 13 | `unfold` | 2610 | 0.9% |
 | 14 | `exact_mod_cast` | 2339 | 0.8% |
 | 15 | `rcases` | 2097 | 0.7% |
 | 16 | `ring` | 2041 | 0.7% |
@@ -142,7 +142,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | circle method / Fourier | 2670 | `have` 941, `rw` 582, `refine` 201, `exact` 153, `intro` 135, `ring` 79, `simp` 72, `calc` 62 |
 | entropy decrement | 14749 | `have` 5861, `rw` 2610, `exact` 977, `intro` 565, `refine` 511, `simp` 463, `linarith` 425, `obtain` 364 |
 | large sieve | 1719 | `have` 560, `rw` 379, `intro` 108, `refine` 104, `exact` 101, `simp` 56, `apply` 53, `calc` 48 |
-| Selberg/Brun sieve | 69854 | `have` 30026, `rw` 12008, `exact` 3776, `intro` 3235, `apply` 2281, `calc` 2265, `refine` 1682, `obtain` 1447 |
+| Selberg/Brun sieve | 69852 | `have` 30026, `rw` 12007, `exact` 3776, `intro` 3235, `apply` 2281, `calc` 2265, `refine` 1682, `obtain` 1447 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 34648 | `have` 15436, `rw` 6432, `exact` 1866, `intro` 1430, `refine` 1413, `linarith` 1096, `calc` 1076, `set` 852 |
 | zero-density / zero-free regions | 13545 | `have` 6218, `rw` 2378, `exact` 694, `intro` 612, `linarith` 569, `refine` 438, `set` 408, `calc` 379 |
 | character sums / L-functions | 62305 | `have` 26078, `rw` 9856, `exact` 4044, `refine` 3587, `intro` 3331, `obtain` 2398, `linarith` 2117, `calc` 1437 |
