@@ -110,9 +110,15 @@ info: ✓ Nat.mul_comm [0 axioms]
 #audit_axioms Nat.add_comm Nat.mul_comm
 
 -- Failure path A: a declaration depending on a non-whitelisted axiom. We name
--- the reflection axiom `Lean.ofReduceBool` (introduced by `native_decide`)
--- directly — it is an axiom, so it depends on itself (plus `Lean.trustCompiler`)
--- and is not whitelisted.
+-- the reflection axiom `Lean.ofReduceBool` directly: it is an axiom, so it
+-- depends on itself (plus `Lean.trustCompiler`) and is not whitelisted.
+-- `native_decide` no longer uses it on this toolchain (it is deprecated since
+-- 2026-02-01): each `native_decide` proof adds its own fresh axiom, which the
+-- closed whitelist refuses in the same way.
+-- LIMIT: no self-test here exercises that per-use axiom. A probe would need a
+-- `native_decide` proof in `Salt/`, which this repository forbids (CLAUDE.md,
+-- iron rule 3), so the path was driven once in an uncommitted scratch file
+-- instead.
 /--
 error: #audit_axioms: 'Lean.ofReduceBool' depends on non-whitelisted axiom(s): Lean.ofReduceBool, Lean.trustCompiler. Allowed: propext, Classical.choice, Quot.sound. Extend `Salt.Tactic.auditWhitelist` deliberately if this is intended.
 -/
