@@ -1,7 +1,7 @@
 # THE TACTICS CATALOGUE — by machine (O13 item 4)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/tactics_catalogue.py` · staleness gate: `python3 scripts/tactics_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `d4423ad8` · source digest `c8e6a0e86eba8898` (the same digest as items 1–3).
+> Base: last commit touching `Salt/` = `9288f1a6` · source digest `580fd99cd8e3da98` (the same digest as items 1–3).
 > Receipt: files 1429 · decls 23496 · with_body 23496 · tactic_lines 300838 · runs 35446 · blocks 1109.
 
 ## LIMITS (read before any number below)
