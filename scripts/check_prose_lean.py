@@ -13,8 +13,9 @@ THE RECORD  .prose-lean-reads, one claim per line, TAB-separated:
   claim-sha12 = sha256 of the whitespace-flattened sentence, first 12 hex.
   lean-decl   = <tracked .lean path>::<declaration name>  (unambiguous by construction), OR cite:<bibkey> for a sentence
                 about ANOTHER system's result (O88 change 2): the key names exactly one entry across the tracked .bib files.
-  stmt-sha12  = sha256 of the flattened declaration statement (from its keyword to the first ':=' or
-                ' where'), first 12 hex. A docstring is not part of it. For cite:<bibkey>, sha256 of the flattened bib
+  stmt-sha12  = sha256 of the flattened declaration statement, first 12 hex: for a theorem or lemma from its
+                keyword to the first ':=' or ' where'; for a def, abbrev, structure, class, inductive or instance
+                THROUGH ITS BODY (the body cut, 2026-11-28). A docstring is not part of it. For cite:<bibkey>, sha256 of the flattened bib
                 entry, so an edit to the entry stales the read. A cite record attests a read against the CITATION's
                 entry, never the cited work, and never an x86lean statement.
   author, reader = names; date = YYYY-MM-DD.
@@ -318,10 +319,82 @@ def stmt_end(code, start):
     return min(n, start + 2000)
 
 
+# ---- THE BODY CUT (desk O88, STATUS-paper row 265, 2026-11-28). A theorem's hash is its statement, cut at the first depth-0
+# ':=' or 'where' (the proof is the kernel's business). A DEFINITION's meaning is its body, and the same cut hashed
+# `def FulcrumQualityMin (C : ℝ) : Prop` and `structure ChowlaRegime` alone, so a recorded read of what a definition
+# MEANS could never go stale (the mutant: Completion's body changed, its hash stayed 483380e43763). From this cut a
+# def, abbrev, structure, class, inductive or instance hashes THROUGH ITS BODY: to the next declaration head, the next
+# namespace/section/mutual/end line, or the next top-level command at column 0, whichever comes first, else the end of
+# the file. Theorem and lemma hashes do not move (a self-test arm, and the migration's census over every record).
+# NOT covered, declared: a theorem whose statement NAMES a definition (`core32bus_refinesE : RefinesE core32bus`) still
+# hashes the name, not the definition's body; a read of such a theorem goes stale when the definition's own record does
+# only if the definition has one.
+BODY_KINDS = frozenset({"def", "abbrev", "structure", "class", "inductive", "instance"})
+DECL_KIND = re.compile(r"(theorem|lemma|def|abbrev|structure|class|inductive|instance)[ \t]")
+TOP_COMMAND = re.compile(r"(?m)^(?:#[A-Za-z_]+|example\b|open\b|set_option\b|attribute\b|variable\b|universe\b|"
+                         r"noncomputable[ \t]+section\b|notation\b|infixl?r?\b|prefix\b|postfix\b|macro\b|macro_rules\b|"
+                         r"syntax\b|elab\b|export\b|omit\b|include\b|deriving[ \t]+instance\b|initialize\b|@\[)")
+# A column-0 `open … in` or `set_option … in` is a command modifier when what follows it is a declaration or another
+# command, and a TERM inside the body otherwise (`def F : Nat :=` / `open Nat in` / `succ 1`): only the first ends a
+# body (kent's read of 847d4175, LOW). The one-line form `open Nat in succ 1` is read the same way from the text after
+# `in` on its own line: a declaration or command there makes it a modifier, anything else a term (kent's read of
+# fce7762a, LOW).
+IN_MODIFIER = re.compile(r"(?:open|set_option)\b[^\n]*?\bin\b[ \t]*([^\n]*)$")
+
+
+def decl_kind(code, start):
+    """-> the keyword of the declaration whose head starts at `start` ('def', 'theorem', ...), or None."""
+    m = DECL_HEAD.match(code, start)
+    if not m:
+        return None
+    kinds = DECL_KIND.findall(m.group(0))
+    return kinds[-1] if kinds else None
+
+
+def body_end(code, start):
+    """Offset where the declaration whose head starts at `start` ends: the next declaration head, namespace/section/
+    mutual/end line, or top-level command after its own head, else the end of the file."""
+    m = DECL_HEAD.match(code, start)
+    after = m.end() if m else start + 1
+    ends = [len(code)]
+    for rx in (DECL_HEAD, NS_LINE):
+        nxt = rx.search(code, after)
+        if nxt:
+            ends.append(nxt.start())
+    pos = after
+    while True:
+        nxt = TOP_COMMAND.search(code, pos)
+        if not nxt or nxt.start() >= min(ends):
+            break
+        eol = code.find("\n", nxt.start())
+        eol = len(code) if eol < 0 else eol
+        mod = IN_MODIFIER.match(code, nxt.start(), eol)
+        if mod:
+            rest = mod.group(1).strip()
+            if rest:                                            # the one-line form: what follows `in` decides
+                term = not any(rx.match(rest) for rx in (DECL_HEAD, NS_LINE, TOP_COMMAND))
+            else:
+                nb = len(code) - len(code[eol:].lstrip())      # the next non-blank character after the modifier
+                ls = code.rfind("\n", 0, nb) + 1                # its line's start, for the ^-anchored heads
+                term = nb < len(code) and not any(rx.match(code, ls) for rx in (DECL_HEAD, NS_LINE, TOP_COMMAND))
+            if term:
+                pos = eol                                       # a term-level `open … in` inside the body
+                continue
+        ends.append(nxt.start())
+        break
+    return min(ends)
+
+
+def decl_end(code, start):
+    """The hashed span's end: through the body for BODY_KINDS, the statement cut (stmt_end) for everything else."""
+    return body_end(code, start) if decl_kind(code, start) in BODY_KINDS else stmt_end(code, start)
+
+
 def decl_statement(repo, spec):
     """'<path>::<name>' -> (state, statement). state: 'found' | 'missing' | 'ambiguous'.
     The name may be bare or namespace-qualified; a bare name matching more than one declaration in its file is
-    AMBIGUOUS (the record must then qualify it)."""
+    AMBIGUOUS (the record must then qualify it). A theorem's statement is cut at its ':='; a definition's runs through its
+    body (THE BODY CUT, above)."""
     if "::" not in spec:
         return "missing", None
     path, name = spec.split("::", 1)
@@ -337,7 +410,7 @@ def decl_statement(repo, spec):
     if len(hits) > 1:
         return "ambiguous", None
     start = hits[0][2]
-    return "found", flat(stmt_code[start:stmt_end(code, start)])
+    return "found", flat(stmt_code[start:decl_end(code, start)])
 
 
 _BIB_HEAD = re.compile(r"@\w+\s*\{\s*([^,\s]+)\s*,")
@@ -847,7 +920,8 @@ def limits(stats, ledgers):
         f"  CITE RECORDS: {stats.get('cite_records', 0)} record(s) name cite:<bibkey> in place of a Lean declaration: each attests a non-author's "
         "read of the sentence against that bib entry's TEXT (hashed), never the cited work itself and never a Lean statement",
         "  NOT checked: that anyone read (the reader is a name, differing from the author); that the named statement is the RIGHT one "
-        "(only that it exists and is unchanged since the read); a claim in words outside the lexicon; a sentence the splitter cut differently",
+        "(only that it exists and is unchanged since the read); a definition a theorem's statement NAMES (the theorem's hash covers "
+        "the name, not that definition's body); a claim in words outside the lexicon; a sentence the splitter cut differently",
     ]
 
 
@@ -958,6 +1032,74 @@ def _self_test(scratch):
     expect("prose moved", prose_moved, ["STALE-CLAIM", "UNREAD"])
     expect("bad record", {**base, READS_FILE: "r1\tonly-two\n"}, ["BAD-RECORD", "UNREAD"])
     expect("bad date", {**base, READS_FILE: allrecs.replace("2026-10-20", "yesterday", 1)}, ["BAD-RECORD", "UNREAD"])
+    # ---- THE BODY CUT (row 265): a definition's BODY is in its hash, a theorem's PROOF is not. Each arm a mutant.
+    DEFS = ("def F (n : Nat) : Prop :=\n  n = n\n\n"
+            "structure S where\n  a : Nat\n\n"
+            "theorem uses_F : F 0 := rfl\n\n#print axioms uses_F\n")
+    dbase = {**base, "Salt/Defs.lean": DEFS}
+    f_now = decl_statement(aan.Repo(build(dbase)), "Salt/Defs.lean::F")[1]
+    s_now = decl_statement(aan.Repo(build(dbase)), "Salt/Defs.lean::S")[1]
+    arms += 1
+    if f_now != "def F (n : Nat) : Prop := n = n" or s_now != "structure S where a : Nat":
+        fails.append(f"BODY cut spans: F {f_now!r}, S {s_now!r}")
+    arms += 1
+    if stmt != flat(LEAN[:LEAN.index(":=")]):
+        fails.append(f"BODY cut moved a theorem's hash: {stmt!r}")
+    drecs = (rec("r1", "papers/main.tex", sent_weakest, "Salt/Defs.lean::F", sha12(f_now)) +
+             rec("r2", "papers/main.tex", sent_strong, "Salt/Defs.lean::S", sha12(s_now)) +
+             rec("r3", "papers/main.tex", sent_chowla) + rec("r4", "docs/RESULTS.md", sent_vmvt))
+    expect("BODY def and structure reads are green", {**dbase, READS_FILE: drecs}, [])
+    expect("BODY a def's body moved", {**dbase, READS_FILE: drecs, "Salt/Defs.lean": DEFS.replace("  n = n\n", "  n = n + 0\n")},
+           ["STALE-STATEMENT", "UNREAD"])
+    expect("BODY a structure gained a field", {**dbase, READS_FILE: drecs, "Salt/Defs.lean": DEFS.replace("  a : Nat\n", "  a : Nat\n  b : Nat\n")},
+           ["STALE-STATEMENT", "UNREAD"])
+    expect("BODY a comment in a def's body does not move it",
+           {**dbase, READS_FILE: drecs, "Salt/Defs.lean": DEFS.replace("  n = n\n", "  n = n -- the diagonal\n")}, [])
+    expect("BODY the next declaration is outside a def's hash",
+           {**dbase, READS_FILE: drecs, "Salt/Defs.lean": DEFS.replace("theorem uses_F : F 0 := rfl", "theorem uses_F : F 1 := rfl")}, [])
+    expect("BODY a top-level command after a def is outside its hash",
+           {**dbase, READS_FILE: drecs, "Salt/Defs.lean": DEFS.replace("#print axioms uses_F", "#print axioms F")}, [])
+    expect("BODY a theorem's proof is still outside its hash",
+           {**base, READS_FILE: allrecs, "Salt/Fulcrum.lean": LEAN.replace(":= rfl", ":= by rfl")}, [])
+    # kent's LOWs on 847d4175: a column-0 `open … in` is a TERM inside a body unless a declaration follows it, and an
+    # own-line attribute belongs to the declaration after it
+    MODS = ("def G : Nat :=\nopen Nat in\nsucc 1\n\n"
+            "def H : Nat := 1\n\nopen Nat in\ntheorem t2 : H = H := rfl\n\n"
+            "def K : Nat := 2\n\n@[simp]\ntheorem t3 : K = K := rfl\n")
+    mbase = {**base, "Salt/Mods.lean": MODS}
+    mrepo = aan.Repo(build(mbase))
+    g_now, h_now, k_now = (decl_statement(mrepo, f"Salt/Mods.lean::{n}")[1] for n in "GHK")
+    arms += 1
+    if (g_now, h_now, k_now) != ("def G : Nat := open Nat in succ 1", "def H : Nat := 1", "def K : Nat := 2"):
+        fails.append(f"BODY modifier spans: G {g_now!r}, H {h_now!r}, K {k_now!r}")
+    mrecs = (rec("r1", "papers/main.tex", sent_weakest, "Salt/Mods.lean::G", sha12(g_now)) +
+             rec("r2", "papers/main.tex", sent_strong, "Salt/Mods.lean::H", sha12(h_now)) +
+             rec("r3", "papers/main.tex", sent_chowla, "Salt/Mods.lean::K", sha12(k_now)) + rec("r4", "docs/RESULTS.md", sent_vmvt))
+    expect("BODY modifier reads are green", {**mbase, READS_FILE: mrecs}, [])
+    expect("BODY a term-level `open … in` inside a body stays in its hash",
+           {**mbase, READS_FILE: mrecs, "Salt/Mods.lean": MODS.replace("succ 1", "succ 3")}, ["STALE-STATEMENT", "UNREAD"])
+    expect("BODY an `open … in` before the next declaration is outside a def's hash",
+           {**mbase, READS_FILE: mrecs, "Salt/Mods.lean": MODS.replace("open Nat in\ntheorem t2", "open List in\ntheorem t2")}, [])
+    expect("BODY the next declaration's own-line attribute is outside a def's hash",
+           {**mbase, READS_FILE: mrecs, "Salt/Mods.lean": MODS.replace("@[simp]\ntheorem t3", "@[simp, reducible]\ntheorem t3")}, [])
+    # kent's read of fce7762a: the ONE-LINE form, `open Nat in succ 1` at column 0, is a term inside the body, and
+    # `open Nat in theorem …` on one line is the next declaration's modifier
+    ONE = ("def L : Nat :=\nopen Nat in succ 1\n\n"
+           "def P : Nat := 3\n\nopen Nat in theorem t5 : P = P := rfl\n")
+    obase = {**base, "Salt/One.lean": ONE}
+    orepo = aan.Repo(build(obase))
+    l_now, p_now = (decl_statement(orepo, f"Salt/One.lean::{n}")[1] for n in "LP")
+    arms += 1
+    if (l_now, p_now) != ("def L : Nat := open Nat in succ 1", "def P : Nat := 3"):
+        fails.append(f"BODY one-line modifier spans: L {l_now!r}, P {p_now!r}")
+    orecs = (rec("r1", "papers/main.tex", sent_weakest, "Salt/One.lean::L", sha12(l_now)) +
+             rec("r2", "papers/main.tex", sent_strong, "Salt/One.lean::P", sha12(p_now)) +
+             rec("r3", "papers/main.tex", sent_chowla) + rec("r4", "docs/RESULTS.md", sent_vmvt))
+    expect("BODY one-line modifier reads are green", {**obase, READS_FILE: orecs}, [])
+    expect("BODY a one-line term-level `open … in` stays in its hash",
+           {**obase, READS_FILE: orecs, "Salt/One.lean": ONE.replace("in succ 1", "in succ 5")}, ["STALE-STATEMENT", "UNREAD"])
+    expect("BODY a one-line `open … in theorem` is outside the def before it",
+           {**obase, READS_FILE: orecs, "Salt/One.lean": ONE.replace("open Nat in theorem t5", "open List in theorem t5")}, [])
     # the baseline ratchet
     bl = "".join(f"{sha12(flat(s))}\t{p}\tcensus\n" for p, s in [("papers/main.tex", sent_weakest), ("papers/main.tex", sent_strong),
                                                               ("papers/main.tex", sent_chowla), ("docs/RESULTS.md", sent_vmvt)])
