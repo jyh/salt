@@ -1,8 +1,8 @@
 # THE TACTICS CATALOGUE — by machine (O13 item 4)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/tactics_catalogue.py` · staleness gate: `python3 scripts/tactics_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `f4c77513` · source digest `bcddb24db9487946` (the same digest as items 1–3).
-> Receipt: files 1415 · decls 23371 · with_body 23371 · tactic_lines 298427 · runs 35250 · blocks 1106.
+> Base: last commit touching `Salt/` = `23a7f94e` · source digest `267d6ded76513d7d` (the same digest as items 1–3).
+> Receipt: files 1415 · decls 23370 · with_body 23370 · tactic_lines 298422 · runs 35249 · blocks 1106.
 
 ## LIMITS (read before any number below)
 
@@ -100,16 +100,16 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 
 ## 2. Tactic usage (first token of each tactic line)
 
-298427 tactic lines. Top 30:
+298422 tactic lines. Top 30:
 
 | # | tactic | lines | share |
 |---:|---|---:|---:|
-| 1 | `have` | 129757 | 43.5% |
-| 2 | `rw` | 48301 | 16.2% |
+| 1 | `have` | 129754 | 43.5% |
+| 2 | `rw` | 48300 | 16.2% |
 | 3 | `exact` | 17288 | 5.8% |
 | 4 | `intro` | 13872 | 4.6% |
 | 5 | `refine` | 12687 | 4.3% |
-| 6 | `linarith` | 10115 | 3.4% |
+| 6 | `linarith` | 10114 | 3.4% |
 | 7 | `obtain` | 9184 | 3.1% |
 | 8 | `calc` | 7688 | 2.6% |
 | 9 | `set` | 5411 | 1.8% |
@@ -150,7 +150,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | Mertens / PNT-type | 3297 | `have` 1530, `rw` 557, `exact` 173, `linarith` 147, `intro` 127, `refine` 103, `apply` 93, `simp` 73 |
 | certificates / explicit numerics | 129 | `exact` 22, `rw` 22, `have` 13, `obtain` 10, `simp` 10, `refine` 8, `intro` 6, `rintro` 6 |
 | explog/lognum numeral tactic | 106 | `have` 33, `rw` 20, `exact` 15, `intro` 6, `filter_upwards` 5, `refine` 5, `nlinarith` 4, `calc` 3 |
-| Matomaki-Radziwill / Halasz (short intervals) | 112974 | `have` 51011, `rw` 15603, `exact` 6635, `refine` 6507, `intro` 5635, `linarith` 5090, `obtain` 5009, `calc` 2185 |
+| Matomaki-Radziwill / Halasz (short intervals) | 112969 | `have` 51008, `rw` 15602, `exact` 6635, `refine` 6507, `intro` 5635, `linarith` 5089, `obtain` 5009, `calc` 2185 |
 | (no family) | 27306 | `have` 10558, `rw` 4844, `exact` 1684, `intro` 1499, `obtain` 957, `refine` 948, `set` 850, `calc` 798 |
 
 ## 3. Macro candidates (repeated normalised tactic blocks)
