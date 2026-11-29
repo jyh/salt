@@ -19,10 +19,11 @@ implication is not monotonicity alone. The proof splits at `re s = 1`:
 
 Each `*_of_sevenEighths` theorem in this repository then has its `DirichletSevenEighths`
 hypothesis discharged by `GRHDirichlet`, by composition with `sevenEighths_of_GRH`. What remains
-is that theorem's own conclusion, and some of those conclusions are still conditional: on the MRT
+is that theorem's other hypotheses and its conclusion, and some are still conditional: on the MRT
 door, on a band or supply hypothesis, or on side conditions about the witnesses they choose. So
-"GRH suffices" holds only for a theorem whose conclusion is unconditional.
-`noSiegelZeros_of_GRH` below is one such composition, and its conclusion is unconditional.
+"GRH suffices" holds only where the other hypotheses are parameter ranges and the conclusion is
+unconditional. `noSiegelZeros_of_GRH` below is one such composition, and its conclusion is
+unconditional.
 -/
 
 namespace Salt.RH
