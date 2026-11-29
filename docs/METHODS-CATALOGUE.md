@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `11fecb0e` · source digest `dbe55c4588a17522` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `02c526f7` · source digest `70e71ea66e9a2c5e` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 23366 · with a proof/definition body: 23366 · direct corpus references (edges): 85872 · audited results: 9147 · corpus Prop-valued names: 691.
+Declarations indexed: 23361 · with a proof/definition body: 23361 · direct corpus references (edges): 85868 · audited results: 9147 · corpus Prop-valued names: 691.
 
 ## Hypothesis status (Deliverable A)
 
@@ -993,7 +993,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | Selberg/Brun sieve | 5685 | 952 | 3761 | 1357 | 65 | 94 | 0 | 5277 | 4410 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 1606 | 748 | 1515 | 719 | 4 | 19 | 0 | 2257 | 1607 |
 | zero-density / zero-free regions | 729 | 295 | 1022 | 749 | 2 | 20 | 0 | 1793 | 1539 |
-| character sums / L-functions | 4325 | 2196 | 1825 | 853 | 81 | 99 | 0 | 2858 | 966 |
+| character sums / L-functions | 4320 | 2196 | 1825 | 853 | 81 | 99 | 0 | 2858 | 966 |
 | exponential sums | 592 | 223 | 799 | 619 | 31 | 33 | 0 | 1482 | 1297 |
 | Mertens / PNT-type | 255 | 67 | 883 | 792 | 4 | 16 | 0 | 1695 | 1638 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
@@ -1180,7 +1180,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | certificates / explicit numerics | 0 | 32 | 50 |
 | Matomaki-Radziwill / Halasz (short intervals) | 73 | 5426 | 9821 |
 | entropy decrement | 650 | 534 | 1412 |
-| character sums / L-functions | 966 | 2196 | 4325 |
+| character sums / L-functions | 966 | 2196 | 4320 |
 | circle method / Fourier | 1171 | 83 | 184 |
 | exponential sums | 1297 | 223 | 592 |
 | large sieve | 1326 | 18 | 136 |
