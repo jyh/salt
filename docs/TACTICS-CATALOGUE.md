@@ -1,8 +1,8 @@
 # THE TACTICS CATALOGUE — by machine (O13 item 4)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/tactics_catalogue.py` · staleness gate: `python3 scripts/tactics_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `c49f7610` · source digest `b647a52f6076fa30` (the same digest as items 1–3).
-> Receipt: files 1415 · decls 23368 · with_body 23368 · tactic_lines 298416 · runs 35247 · blocks 1105.
+> Base: last commit touching `Salt/` = `11fecb0e` · source digest `dbe55c4588a17522` (the same digest as items 1–3).
+> Receipt: files 1415 · decls 23366 · with_body 23366 · tactic_lines 298402 · runs 35244 · blocks 1105.
 
 ## LIMITS (read before any number below)
 
@@ -100,16 +100,16 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 
 ## 2. Tactic usage (first token of each tactic line)
 
-298416 tactic lines. Top 30:
+298402 tactic lines. Top 30:
 
 | # | tactic | lines | share |
 |---:|---|---:|---:|
-| 1 | `have` | 129754 | 43.5% |
-| 2 | `rw` | 48300 | 16.2% |
+| 1 | `have` | 129747 | 43.5% |
+| 2 | `rw` | 48298 | 16.2% |
 | 3 | `exact` | 17286 | 5.8% |
 | 4 | `intro` | 13872 | 4.6% |
 | 5 | `refine` | 12687 | 4.3% |
-| 6 | `linarith` | 10114 | 3.4% |
+| 6 | `linarith` | 10113 | 3.4% |
 | 7 | `obtain` | 9184 | 3.1% |
 | 8 | `calc` | 7688 | 2.6% |
 | 9 | `set` | 5411 | 1.8% |
@@ -123,8 +123,8 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | 17 | `push_cast` | 1917 | 0.6% |
 | 18 | `field_simp` | 1852 | 0.6% |
 | 19 | `by_cases` | 1630 | 0.5% |
-| 20 | `rwa` | 1538 | 0.5% |
-| 21 | `norm_num` | 1464 | 0.5% |
+| 20 | `rwa` | 1537 | 0.5% |
+| 21 | `norm_num` | 1463 | 0.5% |
 | 22 | `show` | 1254 | 0.4% |
 | 23 | `classical` | 1232 | 0.4% |
 | 24 | `omega` | 1230 | 0.4% |
@@ -145,7 +145,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | Selberg/Brun sieve | 69849 | `have` 30026, `rw` 12007, `exact` 3775, `intro` 3235, `apply` 2281, `calc` 2265, `refine` 1682, `obtain` 1447 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 34648 | `have` 15436, `rw` 6432, `exact` 1866, `intro` 1430, `refine` 1413, `linarith` 1096, `calc` 1076, `set` 852 |
 | zero-density / zero-free regions | 13545 | `have` 6218, `rw` 2378, `exact` 694, `intro` 612, `linarith` 569, `refine` 438, `set` 408, `calc` 379 |
-| character sums / L-functions | 62305 | `have` 26078, `rw` 9856, `exact` 4044, `refine` 3587, `intro` 3331, `obtain` 2398, `linarith` 2117, `calc` 1437 |
+| character sums / L-functions | 62291 | `have` 26071, `rw` 9854, `exact` 4044, `refine` 3587, `intro` 3331, `obtain` 2398, `linarith` 2116, `calc` 1437 |
 | exponential sums | 8289 | `have` 3157, `rw` 1694, `exact` 503, `intro` 409, `refine` 391, `linarith` 232, `set` 228, `simp` 209 |
 | Mertens / PNT-type | 3297 | `have` 1530, `rw` 557, `exact` 173, `linarith` 147, `intro` 127, `refine` 103, `apply` 93, `simp` 73 |
 | certificates / explicit numerics | 129 | `exact` 22, `rw` 22, `have` 13, `obtain` 10, `simp` 10, `refine` 8, `intro` 6, `rintro` 6 |
