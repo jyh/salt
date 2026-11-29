@@ -1,7 +1,7 @@
 # THE FULCRUM-SHAPE CENSUS — by machine (O13 item 3, first cut)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/fulcrum_census.py` · staleness gate: `python3 scripts/fulcrum_census.py --check` · self-test: `python3 scripts/fulcrum_census.py --self-test`.
-> Base: last commit touching `Salt/` = `cca8e30f` · source digest `30682cee2d6fc6c4` (item 1's digest: sha256 over every `Salt/**/*.lean`, sorted by path). Built on `scripts/results_catalogue.py` + `scripts/methods_catalogue.py` (imported).
+> Base: last commit touching `Salt/` = `0ce10b84` · source digest `6dc8c4f22236dc55` (item 1's digest: sha256 over every `Salt/**/*.lean`, sorted by path). Built on `scripts/results_catalogue.py` + `scripts/methods_catalogue.py` (imported).
 
 ⚠️ **Nothing here bears on twin primes until it does.** This is a CENSUS of candidates for the fulcrum sweep (QUEUE item 15 lane (a)); the seat prices each by class (A–D) before any Lean. A shape is not a result.
 
@@ -22,7 +22,7 @@
 
 | declarations indexed | corpus Prop-valued names | consumer declarations scanned | audited results | FULCRUM-SHAPED | HALF-SHAPED SOCKETS | HALF-SHAPED FRAMES | neither | disjunction/case-split sites |
 |---|---|---|---|---|---|---|---|---|
-| 23493 | 704 | 22778 | 9148 | 13 | 297 | 40 | 354 | 84 |
+| 23493 | 704 | 22778 | 9163 | 13 | 297 | 40 | 354 | 84 |
 
 Per-polarity totals over the 704 Props: with F-consumers 543 · with ¬F-consumers 21 · with F-producers (any kind) 459 · with ¬F-producers (any kind) 59.
 
@@ -69,7 +69,7 @@ Counts: F-cons = F-consumers (direct/engine) · ¬F-cons = ¬F-consumers (direct
 | 17 | `Salt.MR.A2Frame` | Salt/MR/ThmA2.lean:710 | OPEN | 17 (17/0) | 9 | - | 1 | 0 | 0 | `Salt.MR.A2Frame.box_at` (Salt/MR/ThmA2.lean:751), `Salt.MR.A2Frame.ksGate_at` (Salt/MR/ThmA2.lean:759), `Salt.MR.a2Rows_of_cap` (Salt/MR/ThmA2Rows.lean:455) +14 |
 | 18 | `Salt.MR.S16BandLaneCBoundedL` | Salt/MR/S16FlatTerminalLinear.lean:58 | OPEN | 17 (17/0) | 17 | - | 0 | 0 | 0 | `Salt.MR.flat_capstone_uniform` (Salt/MR/S16Uniform.lean:819), `Salt.MR.flat_capstone_uniform_kwide` (Salt/MR/S16Uniform.lean:535), `Salt.MR.flat_conditional_uniform` (Salt/MR/S16Uniform.lean:927) +14 |
 | 19 | `Salt.MR.DoorFuseFrame_L` | Salt/MR/M4RowLinear.lean:172 | OPEN | 16 (16/0) | 8 | - | 0 | 0 | 0 | `Salt.MR.m4_arith_door_exit_of_delta_L` (Salt/MR/M4ArithRhoLinear.lean:132), `Salt.MR.m4_arith_door_exit_rho_L` (Salt/MR/M4ArithRhoLinear.lean:94), `Salt.MR.m4_chiSummedFreeRow_of_doorArithRho_L` (Salt/MR/M4ArithRhoLinear.lean:57) +13 |
-| 20 | `Salt.RH.GRHDirichlet` | Salt/RH/Targets.lean:39 | OPEN | 16 (16/0) | 0 | - | 0 | 0 | 0 | `Salt.RH.LFunction_logDeriv_near_half` (Salt/RH/GRHLogDeriv.lean:130), `Salt.RH.LFunction_ne_zero_of_half_lt` (Salt/RH/GRHLogDeriv.lean:119), `Salt.RH.LFunction_zero_re_half` (Salt/RH/GRHLogDeriv.lean:111) +13 |
+| 20 | `Salt.RH.GRHDirichlet` | Salt/RH/Targets.lean:39 | OPEN | 16 (16/0) | 9 | - | 0 | 0 | 0 | `Salt.RH.LFunction_logDeriv_near_half` (Salt/RH/GRHLogDeriv.lean:130), `Salt.RH.LFunction_ne_zero_of_half_lt` (Salt/RH/GRHLogDeriv.lean:119), `Salt.RH.LFunction_zero_re_half` (Salt/RH/GRHLogDeriv.lean:111) +13 |
 | 21 | `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` | Salt/Entropy/Chowla/StridePair.lean:359 | OPEN | 15 (14/2) | 17 | `Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride` (Salt/MR/StridePairReceipt.lean:2088), `Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride_g` (Salt/MR/StridePairReceiptG.lean:1075) +4 | 5 | 4 | 0 | `Salt.Entropy.Chowla.gradedAffHeadAt_g12b_of_at_regime` (Salt/Entropy/Chowla/StrideShellBand.lean:369), `Salt.Entropy.Chowla.log_chowla_aff_of_door` (Salt/Entropy/Chowla/StrideShell.lean:655), `Salt.Entropy.Chowla.log_chowla_aff_of_door_K` (Salt/Entropy/Chowla/StrideShell.lean:407) +12 |
 | 22 | `HasLevel` | Salt/Maynard/Level.lean:28 | OPEN | 14 (14/0) | 1 | - | 7 | 0 | 0 | `HasLevel_antitone` (Salt/Maynard/Level.lean:44), `Salt.Maynard.S2m_ge_compatMain_lod_uniform` (Salt/Maynard/LevelConsume.lean:331), `Salt.Maynard.analyticFrontier_lod` (Salt/Maynard/LevelConsume.lean:493) +11 |
 | 23 | `Salt.MR.DoorRowZeroBase_L` | Salt/MR/M4RowLinear.lean:357 | OPEN | 14 (14/0) | 7 | - | 0 | 0 | 0 | `Salt.MR.m4_chiSummedFreeRow_of_doorArith_zero_L` (Salt/MR/M4ArithZeroLinear.lean:439), `Salt.MR.m4_chiSummedFreeRow_of_doorAssembly_pool_zero'_L` (Salt/MR/M4RowsChiPrimeLinear.lean:361), `Salt.MR.m4_chiSummedFreeRow_of_doorAssembly_pool_zero'_gated_L` (Salt/MR/M4ClosureRepairLinear.lean:335) +11 |
