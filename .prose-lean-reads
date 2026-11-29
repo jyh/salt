@@ -1394,3 +1394,5 @@ o88-2026-10-29-s09	docs/priority-survey-2026-08-11.md	3a980d14e204	Salt/LS/Analy
 o88-2026-10-29-s10	docs/priority-survey-2026-08-11.md	3a980d14e204	Salt/Weil/Descent.lean::norm_kloosterman_le_two_sqrt	afd381b3c627	paper	math	2026-10-29
 o88-2026-11-28-016	README.md	3bff725495d2	SaltC1/Cert54/Forms.lean::cert54	9cf574040bc4	paper	kent	2026-11-28
 o88-2026-11-28-017	README.md	a7f5377f416f	cite:SawinShusterman2022	4551e8023ec7	paper	kent	2026-11-28
+o88-2026-11-28-034	papers/flagship/main.tex	31b257b7b467	Salt/Tactic/AuditAxioms.lean::auditWhitelist	e0756d9a473c	paper	kent	2026-11-28
+o88-2026-11-28-035	papers/flagship/main.tex	c55eb97d6046	Salt/Tactic/AuditAxioms.lean::auditWhitelist	e0756d9a473c	paper	kent	2026-11-28
