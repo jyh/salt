@@ -13,11 +13,15 @@ THE RECORD  .prose-lean-reads, one claim per line, TAB-separated:
   claim-sha12 = sha256 of the whitespace-flattened sentence, first 12 hex.
   lean-decl   = <tracked .lean path>::<declaration name>  (unambiguous by construction), OR cite:<bibkey> for a sentence
                 about ANOTHER system's result (O88 change 2): the key names exactly one entry across the tracked .bib files.
+                OR result:<tracked .md path>#<anchor> for a sentence about OUR OWN result that has no Lean statement (a
+                Verus run, a RESULT file's figure; O88 change 3): the anchor is one heading's md_slug in that file.
   stmt-sha12  = sha256 of the flattened declaration statement, first 12 hex: for a theorem or lemma from its
                 keyword to the first ':=' or ' where'; for a def, abbrev, structure, class, inductive or instance
                 THROUGH ITS BODY (the body cut, 2026-11-28). A docstring is not part of it. For cite:<bibkey>, sha256 of the flattened bib
                 entry, so an edit to the entry stales the read. A cite record attests a read against the CITATION's
-                entry, never the cited work, and never an x86lean statement.
+                entry, never the cited work, and never an x86lean statement. For result:, sha256 of the flattened
+                section, from its heading to the next heading of the same or a higher level: an edit inside it stales
+                the read, one outside it does not; it attests a read against the RECORD, never that the run was right.
   author, reader = names; date = YYYY-MM-DD.
 
 THE BASELINE  .prose-lean-baseline, one accepted-debt claim per line: claim-sha12 TAB path TAB class.
@@ -390,6 +394,194 @@ def decl_end(code, start):
     return body_end(code, start) if decl_kind(code, start) in BODY_KINDS else stmt_end(code, start)
 
 
+# ---- THE DRIFT REPORT (the helm, 2026-11-28, STATUS-paper row 267): NOT A GATE. A theorem record hashes its statement,
+# and a statement that NAMES an in-repo definition hashes the name, not the definition's body. Hashing named bodies into
+# every theorem record would re-stale most of the ledger at each edit of a shared definition, so instead this report
+# lists, beside the verdict, each theorem record whose statement names an in-repo definition whose body has changed
+# since the commit that introduced the record's line. It never changes the verdict or the exit code.
+_IDENT = re.compile(r"[^\W\d][\w'.]*")
+
+
+def _git(root, *args):
+    r = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+_OPEN, _CLOSE = "([{⦃", ")]}⦄"
+_QUANT = re.compile(r"∀ᶠ|∃ᶠ|∀|∃!?|(?<![\w'])fun(?![\w'])|λ|∑|∏|⋃|⋂")
+_HEAD_RX = re.compile(r"\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable)\s+)*(?:theorem|lemma)\s+\S+")
+
+
+def _bound_names(stmt):
+    """Names BOUND in a theorem statement: the signature's binder groups (before the statement's own top-level ':') and
+    the variables after a quantifier (∀ ∃ ∀ᶠ ∃ᶠ fun λ ∑ ∏ ⋃ ⋂) up to its ',' '=>' ':' or `in`. A parenthesised `(e : T)` anywhere
+    else is a type ascription, and its words are uses (kent's read of 46ae4bcd: the first rule dropped them)."""
+    n, bound = len(stmt), set()
+
+    def group(i):                                   # stmt[i] opens a group -> (its inside, the index after its closer)
+        depth, j = 0, i
+        while j < n:
+            if stmt[j] in _OPEN:
+                depth += 1
+            elif stmt[j] in _CLOSE:
+                depth -= 1
+                if depth == 0:
+                    return stmt[i + 1:j], j + 1
+            j += 1
+        return stmt[i + 1:], n
+
+    def take(opener, inside):
+        if ":" in inside:
+            bound.update(_IDENT.findall(inside.split(":", 1)[0]))
+        elif opener in "{⦃":                        # `{x}` and `⦃x⦄` bind with no type; `[Foo α]` binds nothing
+            bound.update(_IDENT.findall(inside))
+
+    def binders(i, quant):                          # read binder groups (and, after a quantifier, bare names) from i
+        while i < n:
+            while i < n and stmt[i].isspace():
+                i += 1
+            if i < n and stmt[i] in _OPEN:
+                opener = stmt[i]
+                inside, i = group(i)
+                take(opener, inside)
+            elif quant and i < n:
+                m = _IDENT.match(stmt, i)
+                if not m or m.group(0) == "in":     # `∀ᶠ m in F,` / `∑ x in s,`: what follows `in` is a USE (kent, 00da31d4)
+                    return i
+                bound.add(m.group(0))
+                i = m.end()
+            else:
+                return i
+        return i
+
+    m = _HEAD_RX.match(stmt)
+    binders(m.end() if m else 0, False)
+    for q in _QUANT.finditer(stmt):
+        binders(q.end(), True)
+    return bound
+
+
+def _named(stmt, own):
+    """Bare identifiers a statement names, without its binders, its own name and names of one or two characters."""
+    head = stmt.split(None, 2)
+    body = head[2] if len(head) > 2 else ""
+    bound = _bound_names(stmt)
+    out = set()
+    for t in _IDENT.findall(body):
+        parts = [x for x in t.split(".") if x]
+        if not parts or parts[0] in bound:
+            continue
+        # every component is a candidate: `Salt.X.f` names f, and `Dfilt.succ` (dot notation on a value) names Dfilt;
+        # only a component that resolves to ONE in-repo definition is followed, so a namespace part costs nothing
+        out.update(x for x in parts if len(x) > 2)
+    return out - {own}
+
+
+def _def_span(text, name):
+    """-> sha12 of the flattened body-cut span of the single in-file definition with bare or qualified `name`, or None."""
+    code, stmt_code = lean_mask(text), lean_mask(text, strings=False)
+    hits = [d for d in lean_decls(code) if name in (d[0], d[1], d[1].split(".")[-1]) and decl_kind(code, d[2]) in BODY_KINDS]
+    return sha12(flat(stmt_code[hits[0][2]:decl_end(code, hits[0][2])])) if len(hits) == 1 else None
+
+
+def drift_report(root, limit=20):
+    """-> printable lines. For each record on a theorem or lemma: the in-repo definitions its statement names (a bare name
+    that resolves to exactly one definition across the tracked .lean files) whose body-cut hash at the commit that
+    introduced the record's current line differs from the hash now."""
+    if (_git(root, "rev-parse", "--is-shallow-repository") or "").strip() == "true":
+        return ["  DRIFT REPORT (not a gate): UNMEASURED: a shallow clone holds no minting history (CI needs fetch-depth: 0)"]
+    log = _git(root, "log", "--reverse", "--format=commit %H", "-p", "--unified=0", "--", READS_FILE)
+    if not log:
+        return ["  DRIFT REPORT (not a gate): UNMEASURED: no git history for " + READS_FILE + " here"]
+    mint, cur = {}, None
+    for ln in log.split("\n"):
+        if ln.startswith("commit "):
+            cur = ln[7:].strip()
+        elif ln.startswith("+") and not ln.startswith("+++") and cur:
+            mint.setdefault(ln[1:], cur)
+    repo = aan.Repo(root)
+    defs = {}
+    for rel in sorted(repo.fileset):
+        if not rel.endswith(".lean"):
+            continue
+        raw = aan.read(root, rel)
+        for m in DECL_HEAD.finditer(raw):
+            if decl_kind(raw, m.start()) in BODY_KINDS:
+                defs.setdefault(m.group(1).split(".")[-1], set()).add(rel)
+    todo, unminted, multi = [], 0, 0
+    for line in open(os.path.join(root, READS_FILE), encoding="utf-8").read().split("\n"):
+        cols = line.split("\t")
+        if len(cols) != 8 or "::" not in cols[3] or cols[3].startswith(("cite:", "result:")):
+            continue
+        st, stmt = decl_statement(repo, cols[3])
+        kinds = DECL_KIND.findall(stmt[:300]) if st == "found" else []
+        if not kinds or kinds[0] not in ("theorem", "lemma"):
+            continue                                            # a definition's own record already hashes its body
+        c = mint.get(line)
+        if not c:
+            unminted += 1
+            continue
+        for nm in sorted(_named(stmt, cols[3].split("::", 1)[1].split(".")[-1])):
+            files = defs.get(nm, set())
+            if len(files) == 1:
+                todo.append((cols[0], cols[3], c, next(iter(files)), nm))
+            elif len(files) > 1:
+                multi += 1
+    # one batched object lookup for every (mint commit, file) the pairs need, and one for the files as they are now
+    keys = sorted({(c, rel) for _, _, c, rel, _ in todo})
+    r = subprocess.run(["git", "-C", root, "cat-file", "--batch-check=%(objectname)"], input="".join(f"{c}:{rel}\n" for c, rel in keys),
+                       capture_output=True, text=True)
+    then = dict(zip(keys, (ln.split()[0] if ln and not ln.endswith("missing") else "" for ln in r.stdout.split("\n"))))
+    rels = sorted({rel for _, _, _, rel, _ in todo})
+    r = subprocess.run(["git", "-C", root, "hash-object", "--", *rels], capture_output=True, text=True) if rels else None
+    now = dict(zip(rels, r.stdout.split())) if r and r.returncode == 0 else {}
+    rows, cache, absent, same = [], {}, 0, 0
+    for rid, decl, c, rel, nm in todo:
+        tb = then.get((c, rel), "")
+        if not tb:
+            absent += 1                                 # the file did not exist at the mint commit (moved or new): not compared
+            continue
+        if tb == now.get(rel):
+            same += 1
+            continue
+        for key, get in (((tb, nm), lambda: _git(root, "cat-file", "blob", tb)), (("NOW:" + rel, nm), lambda: aan.read(root, rel))):
+            if key not in cache:
+                t = get()
+                cache[key] = _def_span(t, nm) if t is not None else None
+        h0, h1 = cache[(tb, nm)], cache[("NOW:" + rel, nm)]
+        if not (h0 and h1):
+            absent += 1                                 # the definition is not found in one of the two versions: not compared
+        elif h0 == h1:
+            same += 1
+        else:
+            rows.append(f"    {rid}: {decl} names {rel}::{nm}, body {h0} at {c[:10]}, {h1} now")
+    out = [f"  DRIFT REPORT (not a gate): {len(rows)} (theorem record, named definition) pair(s) moved, of {len(rows) + same} "
+           f"compared ({same} unchanged); {absent} pair(s) NOT COMPARED (the file or the definition is absent at the record's "
+           f"minting commit: moved, renamed or new); {multi} name use(s) NOT FOLLOWED (the bare name is defined in more than one "
+           "file); a moved pair's definition changed after the record's line was written: re-read the sentence against it"]
+    out += rows[:limit] + ([f"    ... and {len(rows) - limit} more"] if len(rows) > limit else [])
+    out.append(f"  DRIFT LIMITS: a name is followed only when it resolves to ONE in-repo definition (bare-identifier match; the "
+               f"signature's binders, quantifier variables and 1-2 character names skipped; a type ascription's words are uses); notation or coercions that unfold to a definition are not seen; {unminted} "
+               "record line(s) have no introducing commit here (uncommitted or rewritten) and are not followed; a definition's body "
+               "includes any proof inside it, so a proof-only edit to a tactic-built definition is reported too (re-read, then move on)")
+    return out
+
+
+_MASKED = {}
+
+
+def _masked(root, path):
+    """-> (code, stmt_code, decls) of a tracked .lean file, computed once per (root, path) in a run: masking is the gate's
+    main cost, and every record on a file used to mask it twice again. A file is never edited during one scan."""
+    key = (os.path.realpath(root), path)
+    if key not in _MASKED:
+        raw = aan.read(root, path)
+        code = lean_mask(raw)                        # for FINDING declarations: no comments, no strings
+        stmt_code = lean_mask(raw, strings=False)    # for HASHING one: a string inside a statement is part of it
+        _MASKED[key] = (code, stmt_code, lean_decls(code))
+    return _MASKED[key]
+
+
 def decl_statement(repo, spec):
     """'<path>::<name>' -> (state, statement). state: 'found' | 'missing' | 'ambiguous'.
     The name may be bare or namespace-qualified; a bare name matching more than one declaration in its file is
@@ -400,11 +592,9 @@ def decl_statement(repo, spec):
     path, name = spec.split("::", 1)
     if path not in repo.fileset or not path.endswith(".lean"):
         return "missing", None
-    raw = aan.read(repo.root, path)
-    code = lean_mask(raw)                        # for FINDING declarations: no comments, no strings
-    stmt_code = lean_mask(raw, strings=False)    # for HASHING one: a string inside a statement is part of it
-    exact = [d for d in lean_decls(code) if d[0] == name]
-    hits = exact or [d for d in lean_decls(code) if d[1] == name]
+    code, stmt_code, decls = _masked(repo.root, path)
+    exact = [d for d in decls if d[0] == name]
+    hits = exact or [d for d in decls if d[1] == name]
     if not hits:
         return "missing", None
     if len(hits) > 1:
@@ -414,6 +604,75 @@ def decl_statement(repo, spec):
 
 
 _BIB_HEAD = re.compile(r"@\w+\s*\{\s*([^,\s]+)\s*,")
+
+
+_MD_HEADING = re.compile(r"^(#{1,6})[ \t]+(.*?)[ \t#]*$")
+_MD_FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+_MD_FENCE_CLOSE = re.compile(r"^ {0,3}(`{3,}|~{3,})[ \t]*$")
+_MD_RAW_OPEN = re.compile(r"^ {0,3}<(pre|script|style|textarea)(?=[\s>]|$)", re.I)   # CommonMark HTML block type 1
+
+
+def md_slug(text):
+    """A heading's anchor: lowercased, every run of characters that are not letters or digits replaced by one hyphen,
+    hyphens trimmed at both ends ("## 6.1 The cap, **sits**" -> "6-1-the-cap-sits")."""
+    return re.sub(r"[\W_]+", "-", text.lower()).strip("-")
+
+
+def result_statement(repo, spec):
+    """'result:<path>#<anchor>' -> (state, section text). O88 change 3 (the helm, 2026-11-28): a sentence that reports
+    OUR OWN result, with no Lean statement behind it (a Verus run, a RESULT file's figure), is read against one SECTION
+    of the tracked Markdown file that records it. The section is the ATX heading whose md_slug is <anchor>, through the
+    line before the next heading of the same or a higher level, else the end of the file; headings inside a fenced block
+    do not count. The section's flattened text is what is hashed, so an edit inside it stales the read and an edit
+    outside it does not. It attests a read against the RECORD, never that the run itself was right."""
+    path, _, anchor = spec.partition("#")
+    if not anchor or path not in repo.fileset or not path.endswith(".md"):
+        return "missing", None
+    lines = aan.read(repo.root, path).split("\n")
+    heads, fence, comment, raw_block = [], None, False, None
+
+    def comment_after(ln, state):                   # the comment state at the END of a line, read left to right
+        pos = 0
+        while True:
+            k = ln.find("-->" if state else "<!--", pos)
+            if k < 0:
+                return state
+            pos, state = k + (3 if state else 4), not state
+
+    for i, ln in enumerate(lines):
+        if fence:                                   # CommonMark: only the SAME character, at least as long, no info string
+            m = _MD_FENCE_CLOSE.match(ln)
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= fence[1]:
+                fence = None
+            continue
+        if raw_block:                               # an HTML <pre>/<script>/<style>/<textarea> block holds no heading
+            if raw_block in ln.lower():
+                raw_block = None
+            continue
+        if comment:                                 # a line that STARTS inside an HTML comment is no heading
+            comment = comment_after(ln, True)
+            continue
+        m = _MD_FENCE_OPEN.match(ln)
+        if m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
+            fence = (m.group(1)[0], len(m.group(1)))
+            continue
+        r = _MD_RAW_OPEN.match(ln)
+        if r:
+            close = "</" + r.group(1).lower() + ">"
+            raw_block = None if close in ln.lower()[r.end():] else close
+            continue
+        h = _MD_HEADING.match(ln)
+        if h:
+            heads.append((i, len(h.group(1)), md_slug(h.group(2))))
+        comment = comment_after(ln, False)
+    hits = [h for h in heads if h[2] == anchor]
+    if not hits:
+        return "missing", None
+    if len(hits) > 1:
+        return "ambiguous", None
+    start, level, _ = hits[0]
+    end = next((i for i, lv, _ in heads if i > start and lv <= level), len(lines))
+    return "found", flat("\n".join(lines[start:end]))
 
 
 def cite_statement(repo, key):
@@ -760,19 +1019,33 @@ def scan(root):
         if not nr or nr == na or nr.split("-")[0] == na.split("-")[0]:
             findings.append((READS_FILE, i, "SELF-READ", f"{rid}: reader {reader!r} is the author {author!r}"))
             continue
-        is_cite = decl.startswith("cite:")
-        state, stmt = cite_statement(repo, decl[len("cite:"):]) if is_cite else decl_statement(repo, decl)
-        if is_cite and state == "found":
-            stats["cite_records"] = stats.get("cite_records", 0) + 1
+        is_cite, is_result = decl.startswith("cite:"), decl.startswith("result:")
+        if is_result and decl[len("result:"):].partition("#")[0] == path:
+            findings.append((READS_FILE, i, "BAD-RECORD", f"{rid}: {decl} names the sentence's own file -- a result record reads a "
+                             "sentence against ANOTHER file's record of the run, never against itself"))
+            continue
+        if is_cite:
+            state, stmt = cite_statement(repo, decl[len("cite:"):])
+        elif is_result:
+            state, stmt = result_statement(repo, decl[len("result:"):])
+        else:
+            state, stmt = decl_statement(repo, decl)
+        if state == "found" and (is_cite or is_result):
+            key = "cite_records" if is_cite else "result_records"
+            stats[key] = stats.get(key, 0) + 1
         if state == "ambiguous":
-            findings.append((READS_FILE, i, "AMBIGUOUS", (f"{rid}: {decl} names more than one entry across the tracked .bib files" if is_cite else f"{rid}: {decl} matches more than one declaration in its file -- qualify it with its namespace")))
+            findings.append((READS_FILE, i, "AMBIGUOUS", (f"{rid}: {decl} names more than one entry across the tracked .bib files" if is_cite else
+                             f"{rid}: {decl} names more than one heading with that anchor" if is_result else
+                             f"{rid}: {decl} matches more than one declaration in its file -- qualify it with its namespace")))
             continue
         if state != "found":
-            findings.append((READS_FILE, i, "NO-STATEMENT", (f"{rid}: {decl} names no entry in a tracked .bib file" if is_cite else f"{rid}: {decl} is not declared in code in a tracked .lean file (a comment or string does not count)")))
+            findings.append((READS_FILE, i, "NO-STATEMENT", (f"{rid}: {decl} names no entry in a tracked .bib file" if is_cite else
+                             f"{rid}: {decl} names no heading outside a code fence in a tracked .md file" if is_result else
+                             f"{rid}: {decl} is not declared in code in a tracked .lean file (a comment or string does not count)")))
             continue
         if sha12(stmt) != ssha:
-            findings.append((READS_FILE, i, "STALE-STATEMENT",
-                             f"{rid}: {decl} now hashes {sha12(stmt)}, the read was of {ssha} -- the {'citation entry' if is_cite else 'Lean'} moved"))
+            moved = "citation entry" if is_cite else "result section" if is_result else "Lean"
+            findings.append((READS_FILE, i, "STALE-STATEMENT", f"{rid}: {decl} now hashes {sha12(stmt)}, the read was of {ssha} -- the {moved} moved"))
             continue
         if (path, csha) not in sentences:
             findings.append((READS_FILE, i, "STALE-CLAIM", f"{rid}: no sentence in {path} hashes {csha} -- the prose moved"))
@@ -919,9 +1192,14 @@ def limits(stats, ledgers):
         "STILL MATCHED: a \\section, \\paragraph or \\item glued to a sentence (the splitter does not cut there; fixing it moves hashes)",
         f"  CITE RECORDS: {stats.get('cite_records', 0)} record(s) name cite:<bibkey> in place of a Lean declaration: each attests a non-author's "
         "read of the sentence against that bib entry's TEXT (hashed), never the cited work itself and never a Lean statement",
+        f"  RESULT RECORDS: {stats.get('result_records', 0)} record(s) name result:<path>#<anchor>: each attests a non-author's read of "
+        "the sentence against one SECTION of a tracked Markdown result file (hashed, from its heading to the next of the same or a higher "
+        "level), never that the run itself was right; an anchor is the heading's md_slug, and a heading inside a code fence is not one",
         "  NOT checked: that anyone read (the reader is a name, differing from the author); that the named statement is the RIGHT one "
         "(only that it exists and is unchanged since the read); a definition a theorem's statement NAMES (the theorem's hash covers "
         "the name, not that definition's body); a claim in words outside the lexicon; a sentence the splitter cut differently",
+        "  THE BODY CUT hashes a definition's WHOLE body, proofs included: a definition built in tactic mode (`: ChowlaRegime := by ...`) "
+        "or carrying proof fields re-stales its record on a proof-only edit (the safe side: a re-read, never a false green)",
     ]
 
 
@@ -955,6 +1233,10 @@ def main(argv=None):
     if a.verbose:
         for kind, path, csha in oc:
             print(f"  OVER-COVER {kind} {path} {csha}")
+    try:
+        print("\n".join(drift_report(a.root)))
+    except Exception as e:                                     # never a gate: a crash in the report is printed, not fatal
+        print(f"  DRIFT REPORT (not a gate): ERROR {type(e).__name__}: {e}; the verdict above stands")
     print("\n".join(limits(stats, ledgers)))
     return 1 if findings else 0
 
@@ -1684,6 +1966,145 @@ def _self_test(scratch):
     expect("O88-C5 a cite record still refuses a self-read", {**c_base, READS_FILE: crec("c5", reader="author-a")}, ["SELF-READ", "UNREAD"])
     expect("O88-C6 with no .bib in the tree a cite key names nothing", {"papers/main.tex": tex_of(s_other), READS_FILE: crec("c6")},
            ["NO-STATEMENT", "UNREAD"])
+    # ---- THE DRIFT REPORT (row 267, not a gate): a planted body change to a definition a theorem record NAMES shows in the
+    # report, the verdict does not move, and a definition the statement does not name stays out of it
+    DR = ("def Dweak (n : Nat) : Prop :=\n  n = n\n\ndef Eother (n : Nat) : Prop :=\n  n = n\n\n"
+          "theorem uses_D (n : Nat) : Dweak n := rfl\n")
+    dfiles = {**base, "Salt/Dr.lean": DR}
+    dd = build(dfiles)
+    u_stmt = decl_statement(aan.Repo(dd), "Salt/Dr.lean::uses_D")[1]
+    with open(os.path.join(dd, READS_FILE), "w", encoding="utf-8") as fh:
+        fh.write(rec("d1", "papers/main.tex", sent_weakest, "Salt/Dr.lean::uses_D", sha12(u_stmt)) +
+                 rec("d2", "papers/main.tex", sent_strong) + rec("d3", "papers/main.tex", sent_chowla) + rec("d4", "docs/RESULTS.md", sent_vmvt))
+    git(dd, "add", "-A")
+    arms += 1
+    if not any("UNMEASURED" in x for x in drift_report(dd)):
+        fails.append("DRIFT with no commit the report must say UNMEASURED")
+    git(dd, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "mint")
+    arms += 1
+    if any("::Dweak," in x for x in drift_report(dd)):
+        fails.append("DRIFT an unchanged named definition must not be reported")
+    with open(os.path.join(dd, "Salt/Dr.lean"), "w", encoding="utf-8") as fh:
+        fh.write(DR.replace("def Eother (n : Nat) : Prop :=\n  n = n", "def Eother (n : Nat) : Prop :=\n  n = n + 0"))
+    arms += 1
+    if any("::Eother," in x for x in drift_report(dd)):
+        fails.append("DRIFT a definition the statement does not name must not be reported")
+    with open(os.path.join(dd, "Salt/Dr.lean"), "w", encoding="utf-8") as fh:
+        fh.write(DR.replace("def Dweak (n : Nat) : Prop :=\n  n = n", "def Dweak (n : Nat) : Prop :=\n  n = n + 0"))
+    _MASKED.clear()
+    rep = drift_report(dd)
+    arms += 1
+    if not any("d1: Salt/Dr.lean::uses_D names Salt/Dr.lean::Dweak," in x for x in rep):
+        fails.append(f"DRIFT a planted body change to a NAMED definition must be reported: {rep[:2]}")
+    arms += 1
+    f_after, _, _, _ = scan(dd)
+    if f_after:
+        fails.append(f"DRIFT the report must never move the verdict: {[m[:80] for *_, m in f_after]}")
+    _MASKED.clear()
+    # kent's read of 46ae4bcd (MED): a parenthesised `(e : T)` that is a type ASCRIPTION is a use, not a binder; and (LOW) a
+    # shallow clone has no minting history, so the report must say UNMEASURED rather than read 0
+    DA = ("def Dweak (n : Nat) : Prop :=\n  n = n\n\n"
+          "theorem uses_Da (n : Nat) {m : Nat} [inst : Inhabited Nat] : ∀ k : Nat, (Dweak k : Prop) := fun _ => rfl\n")
+    da = build({**base, "Salt/Da.lean": DA})
+    ua = decl_statement(aan.Repo(da), "Salt/Da.lean::uses_Da")[1]
+    with open(os.path.join(da, READS_FILE), "w", encoding="utf-8") as fh:
+        fh.write(rec("a1", "papers/main.tex", sent_weakest, "Salt/Da.lean::uses_Da", sha12(ua)) +
+                 rec("a2", "papers/main.tex", sent_strong) + rec("a3", "papers/main.tex", sent_chowla) + rec("a4", "docs/RESULTS.md", sent_vmvt))
+    git(da, "add", "-A")
+    git(da, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "mint")
+    shallow = os.path.join(scratch, "prose-lean-shallow-" + os.path.basename(da))
+    subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + da, shallow], check=True, capture_output=True)
+    arms += 1
+    if not any("UNMEASURED" in x for x in drift_report(shallow)):
+        fails.append(f"DRIFT a shallow clone must read UNMEASURED: {drift_report(shallow)[:1]}")
+    with open(os.path.join(da, "Salt/Da.lean"), "w", encoding="utf-8") as fh:
+        fh.write(DA.replace("  n = n\n", "  n = n + 0\n"))
+    _MASKED.clear()
+    rep = drift_report(da)
+    arms += 1
+    if not any("a1: Salt/Da.lean::uses_Da names Salt/Da.lean::Dweak," in x for x in rep):
+        fails.append(f"DRIFT a named definition inside a type ascription must be followed: {rep[:2]}")
+    # kent's read of 00da31d4 (LOW): in `∀ᶠ m in F, …` only m is bound; F is a USE
+    DF = ("def Dfilt : Nat := 7\n\n"
+          "theorem uses_Df (n : Nat) : ∀ᶠ m in Dfilt, m = m := sorry\n\n"
+          "theorem uses_Dg (n : Nat) : Dfilt.succ = 8 := rfl\n")
+    df = build({**base, "Salt/Df.lean": DF})
+    uf = decl_statement(aan.Repo(df), "Salt/Df.lean::uses_Df")[1]
+    ug = decl_statement(aan.Repo(df), "Salt/Df.lean::uses_Dg")[1]
+    with open(os.path.join(df, READS_FILE), "w", encoding="utf-8") as fh:
+        fh.write(rec("f1", "papers/main.tex", sent_weakest, "Salt/Df.lean::uses_Df", sha12(uf)) +
+                 rec("f2", "papers/main.tex", sent_strong, "Salt/Df.lean::uses_Dg", sha12(ug)) +
+                 rec("f3", "papers/main.tex", sent_chowla) + rec("f4", "docs/RESULTS.md", sent_vmvt))
+    git(df, "add", "-A")
+    git(df, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "mint")
+    with open(os.path.join(df, "Salt/Df.lean"), "w", encoding="utf-8") as fh:
+        fh.write(DF.replace("def Dfilt : Nat := 7", "def Dfilt : Nat := 8"))
+    _MASKED.clear()
+    rep = drift_report(df)
+    arms += 1
+    if not any("f1: Salt/Df.lean::uses_Df names Salt/Df.lean::Dfilt," in x for x in rep):
+        fails.append(f"DRIFT the filter of a ∀ᶠ … in F must be followed, not bound: {rep[:2]}")
+    arms += 1
+    if not any("f2: Salt/Df.lean::uses_Dg names Salt/Df.lean::Dfilt," in x for x in rep):
+        fails.append(f"DRIFT a definition used with dot notation (Dfilt.succ) must be followed: {rep[:3]}")
+    _MASKED.clear()
+    _MASKED.clear()
+    # ---- O88 change 3 (the helm, 2026-11-28, STATUS-paper row 267): a record may name result:<path>#<anchor>, read against
+    # one SECTION of a tracked Markdown result file, as cite: is read against a bib entry. Each arm a mutant.
+    RES = ("# Result\n\nPreamble.\n\n## 6.1 The cap sits in the shoulder\n\nThe measured 9 is a LOWER BOUND under a raised cap.\n\n"
+           "### a sub-note\n\nOne obligation short.\n\n## 6.2 Search dominates\n\n81 % of tokens before the first clean run.\n\n"
+           "```\n## 6.9 not a heading inside a fence\n```\n")
+    r_spec = "result:RESULT-x.md#6-1-the-cap-sits-in-the-shoulder"
+    r_sec = flat("## 6.1 The cap sits in the shoulder\n\nThe measured 9 is a LOWER BOUND under a raised cap.\n\n### a sub-note\n\nOne obligation short.\n")
+    r_base = {"papers/main.tex": tex_of(s_other), "RESULT-x.md": RES}
+    def rrec(rid, spec=r_spec, ss=None, author="author-a", reader="reader-b"):
+        return "\t".join([rid, "papers/main.tex", sha12(flat(s_other)), spec, ss or sha12(r_sec), author, reader, "2026-11-28"]) + "\n"
+    expect("O88-R1 a result record over its anchored section clears the sentence", {**r_base, READS_FILE: rrec("r1")}, [])
+    arms += 1
+    _, _, str_, _ = scan(build({**r_base, READS_FILE: rrec("r1")}))
+    if str_.get("result_records") != 1:
+        fails.append(f"O88-R1 the result record must be counted beside the verdict, saw {str_.get('result_records')}")
+    expect("O88-R2 an edit inside the anchored section is STALE-STATEMENT",
+           {**r_base, READS_FILE: rrec("r2"), "RESULT-x.md": RES.replace("LOWER BOUND", "lower bound")}, ["STALE-STATEMENT", "UNREAD"])
+    expect("O88-R3 an edit in a subsection of the anchored section is STALE-STATEMENT",
+           {**r_base, READS_FILE: rrec("r3"), "RESULT-x.md": RES.replace("One obligation short.", "Two obligations short.")},
+           ["STALE-STATEMENT", "UNREAD"])
+    expect("O88-R4 an edit outside the anchored section is not",
+           {**r_base, READS_FILE: rrec("r4"), "RESULT-x.md": RES.replace("81 %", "82 %").replace("Preamble.", "Preamble, edited.")}, [])
+    expect("O88-R5 a missing anchor is NO-STATEMENT", {**r_base, READS_FILE: rrec("r5", spec="result:RESULT-x.md#6-3-absent")},
+           ["NO-STATEMENT", "UNREAD"])
+    expect("O88-R6 a heading inside a code fence is not an anchor",
+           {**r_base, READS_FILE: rrec("r6", spec="result:RESULT-x.md#6-9-not-a-heading-inside-a-fence")}, ["NO-STATEMENT", "UNREAD"])
+    expect("O88-R7 two headings with one slug are AMBIGUOUS",
+           {**r_base, READS_FILE: rrec("r7"), "RESULT-x.md": RES + "\n## 6.1 The cap sits in the shoulder!\n\nA copy.\n"}, ["AMBIGUOUS", "UNREAD"])
+    expect("O88-R8 an untracked result file names nothing (the file is present, and ignored)",
+           {**r_base, ".gitignore": "RESULT-x.md\n", READS_FILE: rrec("r8")}, ["NO-STATEMENT", "UNREAD"])
+    expect("O88-R8b a result record over the sentence's OWN file is refused",
+           {"RESULT-y.md": "# R\n\n## Sec\n\n" + s_other + "\n",
+            READS_FILE: "\t".join(["r8b", "RESULT-y.md", sha12(flat(s_other)), "result:RESULT-y.md#sec",
+                                   sha12(flat("## Sec\n\n" + s_other + "\n")), "author-a", "reader-b", "2026-11-28"]) + "\n"},
+           ["BAD-RECORD"])                          # a non-headline .md: the sentence is not itself a claim here
+    # kent's read of 7accdb8b (MED): four shapes that cut the section short at a FAKE heading, so an edit inside read CLEAN
+    for tag, construct in (("4-backtick fence holding a 3-backtick block", "````\n```\n## fake inside\n```\n````\n"),
+                           ("backtick fence holding a ~~~ line", "```\n~~~\n## fake inside\n~~~\n```\n"),
+                           ("a fence line with an info string does not close", "```\n```python\n## fake inside\n```\n"),
+                           ("an HTML comment holding a # line", "<!--\n## fake inside\n-->\n"),
+                           # kent's read of 00da31d4 (LOW): three rarer shapes
+                           ("a closed comment, then an unclosed one on the same line", "<!-- a --> x <!-- b\n## fake inside\n-->\n"),
+                           ("a --> line that reopens a comment", "<!--\nc\n--> <!--\n## fake inside\n-->\n"),
+                           ("a <pre> block holding a # line", "<pre>\n## fake inside\n</pre>\n")):
+        RES2 = "# Result\n\n## Anchor\n\nHead text.\n\n" + construct + "\nTail text.\n\n## Next\n\nOther.\n"
+        sec2 = flat(RES2[RES2.index("## Anchor"):RES2.index("## Next")])
+        r2 = "\t".join(["rk", "papers/main.tex", sha12(flat(s_other)), "result:RESULT-z.md#anchor", sha12(sec2),
+                        "author-a", "reader-b", "2026-11-28"]) + "\n"
+        z = {"papers/main.tex": tex_of(s_other), "RESULT-z.md": RES2, READS_FILE: r2}
+        expect(f"O88-R11 {tag}: the read clears", z, [])
+        expect(f"O88-R11 {tag}: an edit after it, inside the section, is STALE",
+               {**z, "RESULT-z.md": RES2.replace("Tail text.", "Tail text, edited.")}, ["STALE-STATEMENT", "UNREAD"])
+    expect("O88-R9 a result record still refuses a self-read", {**r_base, READS_FILE: rrec("r9", reader="author-a")}, ["SELF-READ", "UNREAD"])
+    expect("O88-R10 a result record names a Markdown file, never a .lean or .tex one",
+           {**r_base, "Salt/A.lean": "/-! ## 6.1 The cap sits in the shoulder -/\ntheorem a : True := trivial\n",
+            READS_FILE: rrec("r10", spec="result:Salt/A.lean#6-1-the-cap-sits-in-the-shoulder")}, ["NO-STATEMENT", "UNREAD"])
     if fails:
         print("check_prose_lean --self-test: FAIL")
         print("\n".join("  " + x for x in fails))
