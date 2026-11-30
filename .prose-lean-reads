@@ -1396,3 +1396,5 @@ o88-2026-11-28-016	README.md	3bff725495d2	SaltC1/Cert54/Forms.lean::cert54	9cf57
 o88-2026-11-28-017	README.md	a7f5377f416f	cite:SawinShusterman2022	4551e8023ec7	paper	kent	2026-11-28
 o88-2026-11-28-034	papers/flagship/main.tex	31b257b7b467	Salt/Tactic/AuditAxioms.lean::auditWhitelist	e0756d9a473c	paper	kent	2026-11-28
 o88-2026-11-28-035	papers/flagship/main.tex	c55eb97d6046	Salt/Tactic/AuditAxioms.lean::auditWhitelist	e0756d9a473c	paper	kent	2026-11-28
+o88-2026-11-28-010	Salt/Maynard/Tuple.lean	588bb411fe93	Salt/Maynard/Tuple.lean::TupleChoice	a076c2d1d0cf	paper	kent	2026-11-28
+o88-2026-11-28-011	Salt/Tactic/All.lean	1afe9947f57b	Salt/Tactic/DyadicRec.lean::dyadic_interval_rec	6d55799b66fe	paper	kent	2026-11-28

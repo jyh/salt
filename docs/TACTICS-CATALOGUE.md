@@ -1,8 +1,8 @@
 # THE TACTICS CATALOGUE — by machine (O13 item 4)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/tactics_catalogue.py` · staleness gate: `python3 scripts/tactics_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `2d16570a` · source digest `016a07f46fe8329e` (the same digest as items 1–3).
-> Receipt: files 1430 · decls 23453 · with_body 23453 · tactic_lines 300585 · runs 35408 · blocks 1101.
+> Base: last commit touching `Salt/` = `5f17d9df` · source digest `f8449d5322085e58` (the same digest as items 1–3).
+> Receipt: files 1430 · decls 23452 · with_body 23452 · tactic_lines 300580 · runs 35407 · blocks 1101.
 
 ## LIMITS (read before any number below)
 
@@ -100,12 +100,12 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 
 ## 2. Tactic usage (first token of each tactic line)
 
-300585 tactic lines. Top 30:
+300580 tactic lines. Top 30:
 
 | # | tactic | lines | share |
 |---:|---|---:|---:|
 | 1 | `have` | 130866 | 43.5% |
-| 2 | `rw` | 48601 | 16.2% |
+| 2 | `rw` | 48598 | 16.2% |
 | 3 | `exact` | 17381 | 5.8% |
 | 4 | `intro` | 13933 | 4.6% |
 | 5 | `refine` | 12714 | 4.2% |
@@ -116,13 +116,13 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | 10 | `simp` | 5099 | 1.7% |
 | 11 | `apply` | 4445 | 1.5% |
 | 12 | `nlinarith` | 3298 | 1.1% |
-| 13 | `unfold` | 2633 | 0.9% |
+| 13 | `unfold` | 2632 | 0.9% |
 | 14 | `exact_mod_cast` | 2350 | 0.8% |
 | 15 | `rcases` | 2117 | 0.7% |
 | 16 | `ring` | 2052 | 0.7% |
 | 17 | `push_cast` | 1926 | 0.6% |
 | 18 | `field_simp` | 1864 | 0.6% |
-| 19 | `by_cases` | 1635 | 0.5% |
+| 19 | `by_cases` | 1634 | 0.5% |
 | 20 | `rwa` | 1552 | 0.5% |
 | 21 | `norm_num` | 1469 | 0.5% |
 | 22 | `show` | 1255 | 0.4% |
@@ -150,7 +150,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | Mertens / PNT-type | 3297 | `have` 1530, `rw` 557, `exact` 173, `linarith` 147, `intro` 127, `refine` 103, `apply` 93, `simp` 73 |
 | certificates / explicit numerics | 129 | `exact` 22, `rw` 22, `have` 13, `obtain` 10, `simp` 10, `refine` 8, `intro` 6, `rintro` 6 |
 | explog/lognum numeral tactic | 106 | `have` 33, `rw` 20, `exact` 15, `intro` 6, `filter_upwards` 5, `refine` 5, `nlinarith` 4, `calc` 3 |
-| Matomaki-Radziwill / Halasz (short intervals) | 112832 | `have` 50965, `rw` 15590, `exact` 6613, `refine` 6489, `intro` 5629, `linarith` 5086, `obtain` 5009, `calc` 2185 |
+| Matomaki-Radziwill / Halasz (short intervals) | 112827 | `have` 50965, `rw` 15587, `exact` 6613, `refine` 6489, `intro` 5629, `linarith` 5086, `obtain` 5009, `calc` 2185 |
 | (no family) | 28881 | `have` 11352, `rw` 5061, `exact` 1752, `intro` 1542, `obtain` 992, `refine` 978, `set` 911, `calc` 814 |
 
 ## 3. Macro candidates (repeated normalised tactic blocks)
