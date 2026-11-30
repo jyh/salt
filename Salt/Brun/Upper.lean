@@ -55,19 +55,26 @@ lemma sum_support_ite (M z : ℕ) (p : ℕ → Prop) [DecidablePred p] :
 
 /-! ## The remainder -/
 
-/-- The `n < M` with `d ∣ n(n+2)` number `M ρ(d)/d` up to `ρ(d)`: each of the `ρ(d)` residue
-classes mod `d` with `x(x+2) = 0` meets `[0, M)` in `⌊M/d⌋` or `⌊M/d⌋ + 1` points. -/
+/-- The `n < M` with `d ∣ n(n+2)` number `M ρ(d)/d` up to `ρ(d)`: they fall into the `ρ(d)`
+residue classes `x` mod `d` with `x(x+2) = 0`, and each class meets `[0, M)` in `⌊M/d⌋` or
+`⌊M/d⌋ + 1` points, which is `M/d` up to `1`. -/
 lemma count_dvd_twinProd (d M : ℕ) (hd : d ≠ 0) :
     |(#{n ∈ range M | d ∣ n * (n + 2)} : ℝ) - M * rho d / d| ≤ rho d := by
   haveI : NeZero d := ⟨hd⟩
   have hdvd : ∀ n : ℕ, d ∣ n * (n + 2) ↔ (n : ZMod d) * (n + 2) = 0 := fun n => by
     rw [← ZMod.natCast_eq_zero_iff, Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat]
-  have hclass : ∀ x : ZMod d,
-      #{n ∈ range M | ((n : ℕ) : ZMod d) = x} = M / d + if x.val % d < M % d then 1 else 0 := by
+  have hclass : ∀ x : ZMod d, |(#{n ∈ range M | ((n : ℕ) : ZMod d) = x} : ℝ) - M / d| ≤ 1 := by
     intro x
-    rw [← Nat.count_modEq_card M (Nat.pos_of_ne_zero hd), Nat.count_eq_card_filter_range]
-    exact congrArg card (filter_congr fun n _ => by
-      rw [← ZMod.natCast_eq_natCast_iff, ZMod.natCast_zmod_val])
+    have h : #{n ∈ range M | ((n : ℕ) : ZMod d) = x}
+        = ⌊(M : ℝ) / d⌋₊ + if x.val % d < M % d then 1 else 0 := by
+      rw [Nat.floor_div_eq_div, ← Nat.count_modEq_card M (Nat.pos_of_ne_zero hd),
+        Nat.count_eq_card_filter_range]
+      exact congrArg card (filter_congr fun n _ => by
+        rw [← ZMod.natCast_eq_natCast_iff, ZMod.natCast_zmod_val])
+    have h1 := Nat.floor_le (by positivity : (0 : ℝ) ≤ M / d)
+    have h2 := Nat.lt_floor_add_one ((M : ℝ) / d)
+    rw [h, abs_le]
+    split_ifs <;> push_cast <;> constructor <;> linarith
   have hsum : #{n ∈ range M | d ∣ n * (n + 2)} = ∑ x ∈ univ.filter (fun x : ZMod d =>
       x * (x + 2) = 0), #{n ∈ range M | ((n : ℕ) : ZMod d) = x} := by
     rw [card_eq_sum_card_fiberwise (f := fun n : ℕ => (n : ZMod d))
@@ -77,27 +84,11 @@ lemma count_dvd_twinProd (d M : ℕ) (hd : d ≠ 0) :
     refine sum_congr rfl fun x hx => congrArg card ?_
     rw [filter_filter]
     exact filter_congr fun n _ => ⟨And.right, fun h => ⟨(hdvd n).2 (by simpa [h] using hx), h⟩⟩
-  have hlo : rho d * (M / d) ≤ #{n ∈ range M | d ∣ n * (n + 2)} := by
-    rw [hsum, rho_pos hd, ← smul_eq_mul, ← sum_const]
-    exact sum_le_sum fun x _ => by rw [hclass]; omega
-  have hhi : #{n ∈ range M | d ∣ n * (n + 2)} ≤ rho d * (M / d) + rho d := by
-    rw [hsum, rho_pos hd, ← mul_add_one, ← smul_eq_mul, ← sum_const]
-    exact sum_le_sum fun x _ => by rw [hclass]; split_ifs <;> omega
-  have hd' : (0 : ℝ) < d := by exact_mod_cast Nat.pos_of_ne_zero hd
-  have hq1 : ((M / d : ℕ) : ℝ) * d ≤ M := by exact_mod_cast Nat.div_mul_le_self M d
-  have hq2' : M ≤ (M / d + 1) * d := by
-    rw [add_mul, one_mul]; exact (Nat.lt_div_mul_add (Nat.pos_of_ne_zero hd)).le
-  have hq2 : (M : ℝ) ≤ ((M / d : ℕ) + 1) * d := by exact_mod_cast hq2'
-  have hlo' : (rho d : ℝ) * (M / d : ℕ) ≤ #{n ∈ range M | d ∣ n * (n + 2)} := by
-    exact_mod_cast hlo
-  have hhi' : (#{n ∈ range M | d ∣ n * (n + 2)} : ℝ) ≤ rho d * (M / d : ℕ) + rho d := by
-    exact_mod_cast hhi
-  have hρ : (0 : ℝ) ≤ rho d := Nat.cast_nonneg _
-  have h1 : (M : ℝ) * rho d / d ≤ rho d * (M / d : ℕ) + rho d := by
-    rw [div_le_iff₀ hd']; nlinarith
-  have h2 : (rho d : ℝ) * (M / d : ℕ) ≤ M * rho d / d := by rw [le_div_iff₀ hd']; nlinarith
-  rw [abs_le]
-  constructor <;> linarith
+  have hR : (M : ℝ) * #(univ.filter fun x : ZMod d => x * (x + 2) = 0) / d
+      = ∑ x ∈ univ.filter (fun x : ZMod d => x * (x + 2) = 0), (M : ℝ) / d := by
+    rw [sum_const, nsmul_eq_mul]; ring
+  rw [hsum, Nat.cast_sum, rho_pos hd, hR, ← sum_sub_distrib]
+  exact (abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun x _ => hclass x).trans (by simp))
 
 /-- `ρ(d) ≤ d`: `ρ(d)` counts residues mod `d`. -/
 lemma rho_le (d : ℕ) : rho d ≤ d := by
@@ -127,34 +118,30 @@ lemma three_pow_omega_le_sq {d : ℕ} (hd : Squarefree d) : 3 ^ ω d ≤ d ^ 2 :
 lemma errSum_le (M z : ℕ) :
     ∑ d ∈ (twinSelberg M z).prodPrimes.divisors, (if (d : ℝ) ≤ (twinSelberg M z).level then
       (3 : ℝ) ^ ω d * |(twinSelberg M z).rem d| else 0) ≤ ((z : ℝ) + 1) ^ 8 := by
-  set w := z + 1 with hw
-  have hterm : ∀ d ∈ (primorial z).divisors, (if (d : ℝ) ≤ (twinSelberg M z).level then
-      (3 : ℝ) ^ ω d * |(twinSelberg M z).rem d| else 0) ≤ if d ≤ w ^ 2 then (w : ℝ) ^ 6 else 0 := by
-    intro d hd
-    have hiff : (d : ℝ) ≤ (twinSelberg M z).level ↔ d ≤ w ^ 2 := by
-      change (d : ℝ) ≤ ((z : ℝ) + 1) ^ 2 ↔ _; rw [hw]; exact_mod_cast Iff.rfl
-    by_cases h : d ≤ w ^ 2
-    · rw [if_pos (hiff.2 h), if_pos h]
-      have h' : (d : ℝ) ≤ (w : ℝ) ^ 2 := by exact_mod_cast h
-      have hsq : (3 : ℝ) ^ ω d ≤ (d : ℝ) ^ 2 := by
-        exact_mod_cast three_pow_omega_le_sq
-          ((Salt.M5Assembly.primorial_squarefree z).squarefree_of_dvd (Nat.dvd_of_mem_divisors hd))
-      calc (3 : ℝ) ^ ω d * |(twinSelberg M z).rem d| ≤ (d : ℝ) ^ 2 * d :=
-            mul_le_mul hsq (abs_rem_le M z (Nat.ne_of_gt (Nat.pos_of_mem_divisors hd)))
-              (abs_nonneg _) (by positivity)
-        _ ≤ ((w : ℝ) ^ 2) ^ 2 * (w : ℝ) ^ 2 := by gcongr
-        _ = (w : ℝ) ^ 6 := by ring
-    · rw [if_neg (mt hiff.1 h), if_neg h]
-  refine (sum_le_sum hterm).trans ?_
-  rw [← sum_filter, sum_const, nsmul_eq_mul]
-  have hsub : (primorial z).divisors.filter (· ≤ w ^ 2) ⊆ Icc 1 (w ^ 2) := fun d hd => by
+  rw [← sum_filter]
+  change ∑ d ∈ (primorial z).divisors.filter (fun d : ℕ => (d : ℝ) ≤ ((z : ℝ) + 1) ^ 2), _ ≤ _
+  have hD : (primorial z).divisors.filter (fun d : ℕ => (d : ℝ) ≤ ((z : ℝ) + 1) ^ 2)
+      ⊆ Icc 1 ((z + 1) ^ 2) := fun d hd => by
     simp only [mem_filter, Nat.mem_divisors, mem_Icc] at hd ⊢
-    exact ⟨Nat.pos_of_dvd_of_pos hd.1.1 (primorial_pos z), hd.2⟩
-  have hcard : (#((primorial z).divisors.filter (· ≤ w ^ 2)) : ℝ) ≤ (w : ℝ) ^ 2 := by
-    exact_mod_cast (card_le_card hsub).trans (by simp)
-  calc (#((primorial z).divisors.filter (· ≤ w ^ 2)) : ℝ) * (w : ℝ) ^ 6
-      ≤ (w : ℝ) ^ 2 * (w : ℝ) ^ 6 := by gcongr
-    _ = ((z : ℝ) + 1) ^ 8 := by rw [hw]; push_cast; ring
+    exact ⟨Nat.pos_of_dvd_of_pos hd.1.1 (primorial_pos z), by exact_mod_cast hd.2⟩
+  calc _ ≤ ∑ d ∈ (primorial z).divisors.filter (fun d : ℕ => (d : ℝ) ≤ ((z : ℝ) + 1) ^ 2),
+        ((z : ℝ) + 1) ^ 6 := by
+        refine sum_le_sum fun d hd => ?_
+        have hdP := Nat.dvd_of_mem_divisors (mem_filter.1 hd).1
+        have hsq : (3 : ℝ) ^ ω d ≤ (d : ℝ) ^ 2 := by
+          exact_mod_cast three_pow_omega_le_sq
+            ((Salt.M5Assembly.primorial_squarefree z).squarefree_of_dvd hdP)
+        have hdz : (d : ℝ) ≤ ((z : ℝ) + 1) ^ 2 := (mem_filter.1 hd).2
+        calc (3 : ℝ) ^ ω d * |(twinSelberg M z).rem d| ≤ (d : ℝ) ^ 2 * d :=
+              mul_le_mul hsq (abs_rem_le M z (Nat.pos_of_dvd_of_pos hdP (primorial_pos z)).ne')
+                (abs_nonneg _) (by positivity)
+          _ ≤ (((z : ℝ) + 1) ^ 2) ^ 2 * ((z : ℝ) + 1) ^ 2 := by gcongr
+          _ = ((z : ℝ) + 1) ^ 6 := by ring
+    _ ≤ ((z : ℝ) + 1) ^ 2 * ((z : ℝ) + 1) ^ 6 := by
+        rw [sum_const, nsmul_eq_mul]
+        gcongr
+        exact_mod_cast (card_le_card hD).trans (by simp)
+    _ = ((z : ℝ) + 1) ^ 8 := by ring
 
 /-! ## The main term -/
 

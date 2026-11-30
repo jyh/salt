@@ -26,13 +26,8 @@ open ArithmeticFunction Finset
 namespace Salt.TwinSieve
 
 /-- `n ↦ n(n+2)` is injective on ℕ (from strict monotonicity, N2.5). -/
-lemma twinProd_injective : Function.Injective (fun n : ℕ => n * (n + 2)) := by
-  intro a b h
-  simp only at h
-  rcases lt_trichotomy a b with hab | hab | hab
-  · exact absurd h (by have := twinProd_strictMono a b hab; omega)
-  · exact hab
-  · exact absurd h (by have := twinProd_strictMono b a hab; omega)
+lemma twinProd_injective : Function.Injective (fun n : ℕ => n * (n + 2)) :=
+  StrictMono.injective fun _ _ h => Nat.mul_lt_mul'' h (Nat.add_lt_add_right h 2)
 
 /-- N2.6: the density `ν d = ρ(d)/d` as an arithmetic function (`ν 0 = 0`). -/
 noncomputable def nu : ArithmeticFunction ℝ :=
@@ -55,13 +50,11 @@ lemma nu_mult : nu.IsMultiplicative := by
 
 /-- `0 < ν(p)` for prime `p` (from N2.3: `ρ(p) ≥ 1`). -/
 lemma nu_pos_of_prime (p : ℕ) (hp : p.Prime) : 0 < nu p := by
+  have := hp.pos
   rw [nu_apply]
-  have hp0 : 0 < (p : ℝ) := by exact_mod_cast hp.pos
-  have hrho : 0 < (rho p : ℝ) := by
-    rcases eq_or_ne p 2 with rfl | hodd
-    · rw [rho_two]; norm_num
-    · rw [rho_odd_prime hp hodd]; norm_num
-  positivity
+  rcases eq_or_ne p 2 with rfl | hodd
+  · rw [rho_two]; norm_num
+  · rw [rho_odd_prime hp hodd]; positivity
 
 /-- `ν(p) < 1` for prime `p` (from N2.3: `ρ(2)/2 = 1/2`, `ρ(p)/p = 2/p ≤ 2/3`
 for odd `p`). -/
