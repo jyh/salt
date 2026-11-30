@@ -1394,5 +1394,5 @@ o88-2026-10-29-s09	docs/priority-survey-2026-08-11.md	3a980d14e204	Salt/LS/Analy
 o88-2026-10-29-s10	docs/priority-survey-2026-08-11.md	3a980d14e204	Salt/Weil/Descent.lean::norm_kloosterman_le_two_sqrt	afd381b3c627	paper	math	2026-10-29
 o88-2026-11-28-016	README.md	3bff725495d2	SaltC1/Cert54/Forms.lean::cert54	9cf574040bc4	paper	kent	2026-11-28
 o88-2026-11-28-017	README.md	a7f5377f416f	cite:SawinShusterman2022	4551e8023ec7	paper	kent	2026-11-28
-o88-2026-11-28-010	Salt/Maynard/Tuple.lean	588bb411fe93	Salt/Maynard/Tuple.lean::TupleChoice	6f381e6465a8	paper	kent	2026-11-28
+o88-2026-11-28-010	Salt/Maynard/Tuple.lean	588bb411fe93	Salt/Maynard/Tuple.lean::TupleChoice	a076c2d1d0cf	paper	kent	2026-11-28
 o88-2026-11-28-011	Salt/Tactic/All.lean	1afe9947f57b	Salt/Tactic/DyadicRec.lean::dyadic_interval_rec	6d55799b66fe	paper	kent	2026-11-28
