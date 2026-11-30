@@ -2080,6 +2080,29 @@ def self_test():
         check("GONE (5b): a wrong hand re-key of a cleared cite's member is printed and the run is not stale (rc 0)",
               rc == 0 and "  BARE      barewrong.md: `W.helper` (:10 … :25 -> :24  [" in out
               and "  GONE      barewrong.md: `W.helper` (:10 -> (not cited at HEAD)" in out)
+    with tempfile.TemporaryDirectory() as d:             # (5b) two guards of the print a second non-author read found unarmed
+        bm = "see `W.helper` (:10) and :25 (_main)\n"
+        cite_repo(d, {"Salt/W.lean": (w40, w40.replace("r10\n", "").replace("r25\n", "r25 edited\n"))},   # row 25 EDITED too
+                  {"bareedit.md": bm},
+                  {"bareedit.md": "see `W` — :24 (_main)\n"})    # the member re-keyed to where its edited line now sits
+        e, rows, cls = census(d, "HEAD~1", "HEAD")
+        _, out = printed(lambda: report(e, rows, cls, False))
+        check("GONE (5b): a member whose OWN line was edited has no re-key this tool can name: it is always printed "
+              "(`read by hand`), whatever number HEAD carries",
+              sorted((r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == "bareedit.md")
+              == [("`W.helper` (:10", "GONE", None), ("`W.helper` (:10 … :25", "BARE", None)]
+              and "  BARE      bareedit.md: `W.helper` (:10 … :25 -> (read by hand)  [" in out
+              and "a re-key this tool can name" in out)
+    with tempfile.TemporaryDirectory() as d:
+        bm = "see `W.helper` (:10) and :25 (_main)\n"
+        cite_repo(d, {"Salt/W.lean": (w40, w40.replace("r10\n", ""))},
+                  {"barebase.md": bm + "\nelsewhere :24 (_aux) stands\n"},              # an unrelated `:24` already at BASE
+                  {"barebase.md": "see `W` — :23 (_main)\n\nelsewhere :24 (_aux) stands\n"})   # a WRONG re-key; that `:24` kept
+        e, rows, cls = census(d, "HEAD~1", "HEAD")
+        check("GONE (5b): the vouching count is HEAD's SURPLUS over BASE: a `:24` BASE already carried elsewhere does not "
+              "vouch for a wrong re-key, which is printed",
+              sorted((r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == "barebase.md")
+              == [("`W.helper` (:10", "GONE", None), ("`W.helper` (:10 … :25", "BARE", ":24")])
 
     print("rekey_cites self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
