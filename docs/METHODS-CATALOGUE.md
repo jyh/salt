@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `55399e78` · source digest `820eab5a4788b8de` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `3b6acd7f` · source digest `6cc6345256df16a7` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 23344 · with a proof/definition body: 23344 · direct corpus references (edges): 85852 · audited results: 9147 · corpus Prop-valued names: 691.
+Declarations indexed: 23332 · with a proof/definition body: 23332 · direct corpus references (edges): 85844 · audited results: 9147 · corpus Prop-valued names: 691.
 
 ## Hypothesis status (Deliverable A)
 
