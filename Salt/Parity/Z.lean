@@ -45,9 +45,9 @@ def twinRho (d : ℕ) : ℕ :=
   ((Finset.range d).filter (fun r => d ∣ r * (r + 2))).card
 
 /-- The (n,n+2) Type-I congruence sum of weight `a` at level `d`, window `x`.
-    NOTE: this is the ONLY functional through which the class reads `a` —
-    pure Type-I is pinned by the TYPE, so Type-II bilinear data (M5 knob,
-    fulcrum-pass2.md:82) is structurally inexpressible, not merely excluded. -/
+    NOTE: apart from its pointwise sign condition `0 ≤ a n`, the class reads `a` only
+    through this functional — pure Type-I is pinned by the TYPE, so Type-II bilinear data
+    (M5 knob, fulcrum-pass2.md:82) is structurally inexpressible, not merely excluded. -/
 noncomputable def typeISum (a : ℕ → ℝ) (d x : ℕ) : ℝ :=
   ∑ n ∈ Finset.Icc 1 x, if d ∣ n * (n + 2) then a n else 0
 
