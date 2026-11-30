@@ -63,7 +63,10 @@ cite is classed:
              the next named cite (a capitalised `Word :N` only when Word is a tracked `.lean` stem); one HEAD already
              carries re-keyed after the same words is not printed (h2c on
              salt #636, #641, #642: the cycle moved the head cite and left these, so a sentence cited one file at
-             two trees). The author keys each by the name beside it or by its writing commit.
+             two trees). The author keys each by the name beside it or by its writing commit. After a cite read
+             GONE, a moved member that no longer stands as written is printed too, unless HEAD's citing file carries
+             its re-key more often than BASE did (by counts: the cleared sentence is not read again, so a member
+             re-keyed by hand to a wrong number would otherwise pass unprinted).
 
 A DECLARED PIN (the helm's XF ruling, 2026-11-05) pins part of any text page: a row of `.rekey-pins` names the page, a
 phrase that must occur exactly once in it (whitespace-flattened), a scope (`page`, `below` the phrase, or the
@@ -145,7 +148,12 @@ LIMITS = ("LIMITS: .lean targets only; forms Leaf.lean:N and :N–M / :N-M, and 
           "checked by COUNT, a text heuristic: the cite stays REPORTED while HEAD's citing file carries that moved "
           "`:N` more often than BASE did less the cleared cites that carried it, so the same `:N` removed elsewhere in "
           "the file can clear it, one written fresh elsewhere can hold it, and a member kept in a form BARE does not "
-          "read (prose `line N`) is not seen.")
+          "read (prose `line N`) is not seen; a moved member of a cleared cite that those counts read as not standing "
+          "never holds the run, re-keyed by hand right or wrong: it is PRINTED as a BARE row unless HEAD's citing file "
+          "carries its re-key more often than BASE did, by COUNT again, so a sentence deleted whole prints it too (and "
+          "so do the two cleared cases just named: the same `:N` removed elsewhere, the member kept as prose), a "
+          "re-key of the same number written elsewhere in the file hides it, and a member whose own line was edited "
+          "is always printed.")
 
 
 LAST = {}                     # the last --apply's record verdicts (read by the self-test)
@@ -571,7 +579,8 @@ def census(root, base, head, published=PUBLISHED):
                 nest = c in ("KEPT", "RE-KEYED") and any((f, n) in via for n in range(lo, hi + 1))
                 cls[c] += 1
                 cls["NESTED"] += nest
-                rows.append(dict(src=src, target=f, cite=mt.group(0), cls=c, new=rep, nested=nest, runon=runon, img=img))
+                rows.append(dict(src=src, target=f, cite=mt.group(0), cls=c, new=rep, nested=nest, runon=runon, img=img,
+                                 span=(mt.start(), mt.end())))
                 if c == "REPORTED":                       # for mark_gone: (place in BASE, member, its re-key or None)
                     rows[-1]["bare"] = [(mt.end() + bm.start(), bm.group(0), newm) for bm, _, newm
                                         in bare_moved(maps[f], nbase[f], text, mt, stems)[1]]
@@ -659,9 +668,11 @@ def mark_gone(root, base, head, rows, cls, renamed=()):
           next census reads stale), a range image HEAD carries more often than one hand re-key explains (a non-author
           re-read of salt #831).
     Then, per citing file, (3): no bare member of a cleared cite's sentence (a later `:N`, as BARE reads it) whose
-    line this edit moved or edited still stands. A cleared cite never has its members printed as BARE, so the cite
-    dropped and the member kept would leave a moved number unread. Decided by counts, like (1): if HEAD carries the
+    line this edit moved or edited still stands. A cleared cite's sentence is not read again, so the cite dropped
+    and the member kept would leave a moved number unread. Decided by counts, like (1): if HEAD carries the
     member text more often than BASE did less the cleared cites that carried it, none of those cites is cleared.
+    And (4), printing only: a moved member of a cleared cite that no longer stands as written is appended as a BARE
+    row unless HEAD carries its re-key more often than BASE did (the comment at its loop says why).
     A citing file DELETED at HEAD is left REPORTED: a rename reads the same from here. Rows REPORTED for a broken pin
     or a run-on KEPT head (they carry a `why`) are not this class's, and neither is ANY row whose list runs on: the
     head text gone says nothing of the members this tool never read, one of which may have moved and still stand as
@@ -712,6 +723,35 @@ def mark_gone(root, base, head, rows, cls, renamed=()):
                      "this tool did not vouch for: not stale")
             cls["REPORTED"] -= 1
             cls["GONE"] += 1
+        # (4) the moved members of the cites just cleared. None stands as written (3), so each went with its sentence
+        # or was re-keyed by hand, and a cleared cite's sentence is never read again: a member re-keyed to a WRONG
+        # number would pass unprinted, where after a KEPT cite the same member is a BARE row (a non-author read of
+        # salt #875). By counts, like (3): the members that map to one number are vouched for only when HEAD carries
+        # that number at least that many times more often than BASE did; the rest are printed, never stale. A `:N`
+        # that is another cite's own number (`A.x` (:10) and `A.y` (:20): the region runs through the second cite)
+        # is that cite's row, not a member.
+        spans = [x["span"] for x in rows if x["src"] == src and x.get("span")]
+        seen, owed = set(), {}
+        for r in rs:
+            if r["cls"] == "GONE":
+                for at, t, newm in r.get("bare") or ():
+                    if (at, t) not in seen and not any(s <= at < e for s, e in spans):
+                        seen.add((at, t))
+                        owed.setdefault(newm, []).append((r, t))
+        for newm, ms in owed.items():
+            if newm and nh[newm] - nb[newm] >= len(ms):
+                continue
+            for r, t in ms:
+                cls["BARE"] += 1
+                rows.append(dict(src=src, target=r["target"], cite=f"{r['cite']} … {t}", cls="BARE", new=newm,
+                                 why="a bare member after a cite HEAD's citing file no longer carries (GONE): by "
+                                     "counts it does not stand there as written, and HEAD does not carry "
+                                     + (f"its re-key {newm} more often than BASE did" if newm
+                                        else "a re-key this tool can name (its line was edited)")
+                                     + f"; IF it means {r['target']}: its sentence went with the cite, or the member "
+                                     "was re-keyed by hand to another number, or it stands in a form or a place the "
+                                     "counts do not see: read it there",
+                                 nested=False, runon=False))
 
 
 def mark_done(root, base, head, rows, cls):
@@ -1942,6 +1982,9 @@ def self_test():
         cite_repo(d, {"Salt/W.lean": (w40, w40.replace("r10\n", ""))},      # row 10 deleted; rows 11.. move up one
                   {"bare.md": bm, "baredel.md": bm, "barefix.md": bm, "bareup.md": "see `W.helper` (:10) and :5 (_main)\n",
                    "baretwo.md": two, "baretwodel.md": two, "bareboth.md": both, "barebothdel.md": both,
+                   "barewrong.md": bm, "barewrong2.md": bm, "baretwofix.md": two,
+                   "bareelse.md": bm + "\nelsewhere :25 (_aux) stands\n", "bareprose.md": bm, "barehid.md": bm,
+                   "bareshare.md": both + "\nelsewhere :25 (_aux) stays\n", "bareglued.md": "see W.lean:10:25 here\n",
                    "shift.md": "p W.lean:10 x\nq W.lean:20 y\n"},
                   {"bare.md": "see `W` — :25 (_main)\n",          # the cite dropped, its moved member kept
                    "baredel.md": "nothing here\n",                # CONTROL: the member went with the sentence
@@ -1951,9 +1994,18 @@ def self_test():
                    "baretwodel.md": "nothing here\n",             # CONTROL: both went
                    "bareboth.md": "a `W` then :25 (_x)\n",        # one member after two dropped cites, kept
                    "barebothdel.md": "nothing here\n",            # CONTROL: it went (one member is counted once)
+                   "barewrong.md": "see `W` — :23 (_main)\n",     # the member re-keyed by hand to a WRONG number (below)
+                   "barewrong2.md": "see `W` — :26 (_main)\n",    # ... and above the right one
+                   "baretwofix.md": "see `W` — :24 (_main)\n",    # two members moved to :24, one `:24` at HEAD
+                   "bareelse.md": "see `W` — :25 (_main)\n",      # LIMITS' blind side: the member stands, a `:25` went elsewhere
+                   "bareprose.md": "see `W` — line 25 (_main)\n", # LIMITS' blind side: the member kept as prose
+                   "barehid.md": "see `W` — :23 (_main)\n\nfresh :24 (_aux) here\n",   # a wrong re-key, a fresh `:24` elsewhere
+                   "bareshare.md": "gone\n\nelsewhere :25 (_aux) stays\n",   # the shared member went, another `:25` stays
+                   "bareglued.md": "gone\n",                      # the region read a `:25` the whole-text count refuses
                    "shift.md": "nothing left\n"})                 # (6) a deleted sentence citing an edited AND a shifted line
         e, rows, cls = census(d, "HEAD~1", "HEAD")
-        per = lambda s: sorted((r["cite"], r["cls"]) for r in rows if r["src"] == s)
+        per = lambda s: sorted((r["cite"], r["cls"]) for r in rows if r["src"] == s and r["cls"] != "BARE")
+        mem = lambda s: sorted((r["cite"], r["new"]) for r in rows if r["src"] == s and r["cls"] == "BARE")
         check("GONE (5): the cite dropped and a bare member of its sentence kept (`:25`, now row 24) stays REPORTED",
               per("bare.md") == [("`W.helper` (:10", "REPORTED")])
         check("GONE (5): CONTROL: the member gone with the sentence reads GONE", per("baredel.md") == [("`W.helper` (:10", "GONE")])
@@ -1969,16 +2021,65 @@ def self_test():
               per("bareboth.md") == [("`W.helper` (:10", "REPORTED"), ("`W.other` (:10", "REPORTED")])
         check("GONE (5): CONTROL: ... and gone with them it clears both (a member two cites share is counted once)",
               per("barebothdel.md") == [("`W.helper` (:10", "GONE"), ("`W.other` (:10", "GONE")])
+        check("GONE (5): a member two cleared cites share is counted ONCE: gone with its sentence while another `:25` "
+              "stays elsewhere, both read GONE (a double count would hold them)",
+              per("bareshare.md") == [("`W.helper` (:10", "GONE"), ("`W.other` (:10", "GONE")])
+        check("GONE (5): a `:25` glued to the cite (`W.lean:10:25`), which the region reads and the whole-text count "
+              "refuses, cannot hold a deleted sentence (the count is floored at 0)",
+              per("bareglued.md") == [("W.lean:10", "GONE")])
         _, out = printed(lambda: report(e, rows, cls, False))
         check("GONE (5): the PRINTED row names the member that still stands",
               "  REPORTED  bare.md: `W.helper` (:10 -> (read by hand)  [" in out
               and ":25" in ([r.get("why") or "" for r in rows if r["src"] == "bare.md"] + [""])[0])
+        # (5b) a moved member of a CLEARED cite that no longer stands as written (a non-author read of salt #875): the
+        # cite is cleared whatever number replaced it, so the member is PRINTED as BARE unless HEAD carries its re-key
+        check("GONE (5b): the member re-keyed by hand to a WRONG number (`:23`, the right one is `:24`) clears the cite "
+              "and is PRINTED as BARE with the number it maps to",
+              per("barewrong.md") == [("`W.helper` (:10", "GONE")] and mem("barewrong.md") == [("`W.helper` (:10 … :25", ":24")])
+        check("GONE (5b): ... and so is one re-keyed past it (`:26`)",
+              per("barewrong2.md") == [("`W.helper` (:10", "GONE")] and mem("barewrong2.md") == [("`W.helper` (:10 … :25", ":24")])
+        check("GONE (5b): CONTROL: the member re-keyed RIGHT (`:24` at HEAD, more often than at BASE) prints nothing",
+              mem("barefix.md") == [])
+        check("GONE (5b): CONTROL: a kept member whose line did not move prints nothing", mem("bareup.md") == [])
+        check("GONE (5b): CONTROL: a member that still STANDS holds the cite REPORTED and is named there, not as BARE",
+              mem("bare.md") == [] and mem("baretwo.md") == [] and mem("bareboth.md") == [])
+        check("GONE (5b): a sentence deleted WHOLE prints its moved member too (counts cannot tell it from a wrong "
+              "number: declared in LIMITS)", mem("baredel.md") == [("`W.helper` (:10 … :25", ":24")])
+        check("GONE (5b): two members moved to `:24` and ONE `:24` at HEAD: neither is vouched for, both are printed",
+              per("baretwofix.md") == [("`W.helper` (:10", "GONE"), ("`W.other` (:10", "GONE")]
+              and mem("baretwofix.md") == [("`W.helper` (:10 … :25", ":24"), ("`W.other` (:10 … :25", ":24")])
+        check("GONE (5b): a member two cleared cites share is printed ONCE",
+              mem("barebothdel.md") == [("`W.helper` (:10 … :25", ":24")]
+              and mem("bareshare.md") == [("`W.helper` (:10 … :25", ":24")])
+        check("GONE (5b): the two blind sides LIMITS names for the count (the same `:25` removed elsewhere while the "
+              "member stands; the member kept as prose `line 25`) still clear the cite, and now PRINT the member",
+              all(per(s) == [("`W.helper` (:10", "GONE")] and mem(s) == [("`W.helper` (:10 … :25", ":24")]
+                  for s in ("bareelse.md", "bareprose.md")))
+        check("GONE (5b): DECLARED blind side: a wrong re-key beside a fresh `:24` written elsewhere prints nothing",
+              per("barehid.md") == [("`W.helper` (:10", "GONE")] and mem("barehid.md") == [])
+        check("GONE (5b): the PRINTED row says the cite is gone and what to read",
+              "  BARE      barewrong.md: `W.helper` (:10 … :25 -> :24  [" in out
+              and all("no longer carries" in (r.get("why") or "") for r in rows
+                      if r["src"] == "barewrong.md" and r["cls"] == "BARE"))
+        check("GONE (5b): the summary's BARE count is the printed BARE rows",
+              cls["BARE"] == sum(r["cls"] == "BARE" for r in rows) == out.count("\n  BARE "))
         check("GONE (6): a deleted sentence that also cites a SHIFTED line is cleared only for its edited-line cite: "
               "the shifted one stays RE-KEYED, stale (declared in LIMITS, conservative)",
               per("shift.md") == [("W.lean:10", "GONE"), ("W.lean:20", "RE-KEYED")] and "SHIFTED" in LIMITS)
         check("LIMITS (printed beside every verdict) declares GONE's bare-member heuristic and that a run-on list is "
               "never cleared", "bare member" in LIMITS.split("a GONE cite is", 1)[-1]
               and "runs on" in LIMITS.split("a GONE cite is", 1)[-1])
+        check("LIMITS declares that a hand re-key of a cleared cite's member, right or wrong, never holds the run, and "
+              "the two blind sides of the row that prints it",
+              all(s in LIMITS.split("a GONE cite is", 1)[-1] for s in
+                  ("right or wrong", "deleted whole prints", "written elsewhere in the file hides")))
+    with tempfile.TemporaryDirectory() as d:             # (5b) alone in a repo: printed, and still not stale
+        cite_repo(d, {"Salt/W.lean": (w40, w40.replace("r10\n", ""))},
+                  {"barewrong.md": "see `W.helper` (:10) and :25 (_main)\n"}, {"barewrong.md": "see `W` — :23 (_main)\n"})
+        rc, out = printed(lambda: main_rc(d, ["HEAD~1", "HEAD"]))
+        check("GONE (5b): a wrong hand re-key of a cleared cite's member is printed and the run is not stale (rc 0)",
+              rc == 0 and "  BARE      barewrong.md: `W.helper` (:10 … :25 -> :24  [" in out
+              and "  GONE      barewrong.md: `W.helper` (:10 -> (not cited at HEAD)" in out)
 
     print("rekey_cites self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
