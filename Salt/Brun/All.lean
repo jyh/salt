@@ -15,3 +15,4 @@ import Salt.Brun.M6
 import Salt.Brun.N6
 import Salt.Brun.SelbergPort
 import Salt.Brun.Sieve
+import Salt.Brun.Upper

@@ -66,19 +66,11 @@ lemma nu_pos_of_prime (p : ℕ) (hp : p.Prime) : 0 < nu p := by
 /-- `ν(p) < 1` for prime `p` (from N2.3: `ρ(2)/2 = 1/2`, `ρ(p)/p = 2/p ≤ 2/3`
 for odd `p`). -/
 lemma nu_lt_one_of_prime (p : ℕ) (hp : p.Prime) : nu p < 1 := by
-  rw [nu_apply]
-  have hp0 : 0 < (p : ℝ) := by exact_mod_cast hp.pos
-  rw [div_lt_one hp0]
+  rw [nu_apply, div_lt_one (by exact_mod_cast hp.pos)]
   rcases eq_or_ne p 2 with rfl | hodd
   · rw [rho_two]; norm_num
   · rw [rho_odd_prime hp hodd]
-    have h3 : 3 ≤ p := by
-      have h2 := hp.two_le
-      rcases hp.eq_two_or_odd' with h | h
-      · exact absurd h hodd
-      · rcases h with ⟨k, hk⟩; omega
-    have : (3 : ℝ) ≤ p := by exact_mod_cast h3
-    push_cast; linarith
+    exact_mod_cast (by have := hp.two_le; omega : 2 < p)
 
 /-- **N2.6**: the `BoundingSieve` for twin primes up to `N`, sifting by the
 primes dividing the squarefree modulus `P`. -/
@@ -196,14 +188,9 @@ lemma twin_count_le_siftedSum {z : ℕ} (hPz : ∀ q, q.Prime → q ∣ P → q 
 lemma selbergTerms_odd_prime_eq (p : ℕ) (hp : p.Prime) (hodd : p ≠ 2) :
     (sieve N P hP).selbergTerms p = 2 / ((p:ℝ) - 2) := by
   rw [selbergTerms_prime p hp, nu_apply, rho_odd_prime hp hodd]
+  have hp2 : (2 : ℝ) < p := by exact_mod_cast (by have := hp.two_le; omega : 2 < p)
+  rw [show (1 : ℝ) - (2 : ℕ) / p = (p - 2) / p by push_cast; field_simp, inv_div]
   push_cast
-  have h3 : 3 ≤ p := by
-    have h2 := hp.two_le
-    rcases hp.eq_two_or_odd' with h | h
-    · exact absurd h hodd
-    · rcases h with ⟨k, hk⟩; omega
-  have hpR : (3:ℝ) ≤ p := by exact_mod_cast h3
-  rw [show (1:ℝ) - 2/p = (p-2)/p by field_simp, inv_div]
   field_simp
 
 /-- `selbergTerms` decomposes as a product over prime factors, for any
