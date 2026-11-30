@@ -219,7 +219,7 @@ open Salt.Tactic in
 
 `L N d` is the Liouville sum over the twin values `n(n+2)`, `n ∈ [1,N]`, that `d` divides.
 `rem_split` reads the twisted sieve's remainder as the LANDED twin remainder
-`_root_.rem d N` (Brun/M2.lean:245) minus the Liouville discrepancy `L N d − ν(d)·L N 1` — for
+`_root_.rem d N` (Brun/M2.lean:198) minus the Liouville discrepancy `L N d − ν(d)·L N 1` — for
 EVERY `d`, with no side condition.  The `d = 0` atom is not a special case: `ν 0 = 0`,
 `L N 0 = 0` and `rem 0 N = 0`, and the proof's final `ring` closes uniformly because
 `(d : ℝ)⁻¹` is an atom to it.  `twinParitySieve_multSum` and `L_one` are its two readings.
@@ -272,7 +272,7 @@ open Salt.Tactic in
 
 The remainder majorant and the assembly.  `Btwin lvl = ⌊lvl⌋₊·(1 + log ⌊lvl⌋₊)` is the
 EXPLICIT, unconditional bound for the untwisted half of `rem_split`: `twinRem_sum_le` runs
-`rem_abs_le` (Brun/M2.lean:250, `|rem d| ≤ ρ(d)`) → `rho_squarefree_le` (Brun/M2.lean:215, `ρ ≤ 2^ω`
+`rem_abs_le` (Brun/M2.lean:203, `|rem d| ≤ ρ(d)`) → `rho_squarefree_le` (Brun/M2.lean:168, `ρ ≤ 2^ω`
 on the squarefree `d ∣ P`) → the M5Assembly.lean:218-248 re-index (`Finset.sum_filter`, then
 `Finset.sum_le_sum_of_subset_of_nonneg` onto `Finset.Icc 1 ⌊lvl⌋₊`) → `sum_two_pow_omega_le`
 (GehPp2.lean:113 — a ROOT-level declaration; that file carries no `namespace`).  The `3^ω`

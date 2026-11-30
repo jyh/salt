@@ -14,7 +14,7 @@ The landed top-level results of this repository, one theorem each. Each statemen
 
 **Brun's theorem**: the sum of reciprocals of the twin primes converges.
 
-`Salt/Brun/N6.lean:231` · commit `9091e405` · 2026-07-07 · ledger `scripts/blueprint_lint.py:57 (HEADLINERS)`
+`Salt/Brun/N6.lean:45` · commit `9091e405` · 2026-07-07 · ledger `scripts/blueprint_lint.py:57 (HEADLINERS)`
 
 ```lean
 theorem N6_2 : BrunStatement

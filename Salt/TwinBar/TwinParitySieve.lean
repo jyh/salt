@@ -242,8 +242,8 @@ contribution is the OTHER half of the split, and it is named, not bounded. -/
 noncomputable def Btwin (lvl : ℝ) : ℝ := (⌊lvl⌋₊ : ℝ) * (1 + Real.log (⌊lvl⌋₊ : ℝ))
 
 /-- **B3**: the landed twin remainder, summed over `d ∣ P` below the level, is at most
-`Btwin lvl`.  The chain is `rem_abs_le` (`Salt/Brun/M2.lean:250`, `|rem d| ≤ ρ(d)`) →
-`rho_squarefree_le` (`:215`, `ρ(d) ≤ 2^ω(d)` for squarefree `d`, and every `d ∣ P` is
+`Btwin lvl`.  The chain is `rem_abs_le` (`Salt/Brun/M2.lean:203`, `|rem d| ≤ ρ(d)`) →
+`rho_squarefree_le` (`:168`, `ρ(d) ≤ 2^ω(d)` for squarefree `d`, and every `d ∣ P` is
 squarefree) → the re-index of `Salt/Brun/M5Assembly.lean:218-248` (`Finset.sum_filter`, then
 `Finset.sum_le_sum_of_subset_of_nonneg` onto the level's initial segment) →
 `sum_two_pow_omega_le`.  The `2^ω` route replaces that idiom's `3^ω` constant; the N4.2 `y⁴`
