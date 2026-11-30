@@ -1,26 +1,26 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `3b6acd7f` · source digest `6cc6345256df16a7` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `2d16570a` · source digest `016a07f46fe8329e` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
 | ledgers read | ledgers with audit commands | names parsed | distinct names | resolved | unresolved | audited in 2+ ledgers | repeat mentions folded |
 |---|---|---|---|---|---|---|---|
-| 26 | 24 | 9204 | 9149 | 9147 | 2 | 0 | 55 |
+| 27 | 25 | 9221 | 9166 | 9164 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 23332 · corpus Prop-valued names (the hypothesis universe): 691.
+Declarations indexed across the tree: 23453 · corpus Prop-valued names (the hypothesis universe): 704.
 
 ## KIND × OBJECT (counts; a name with several objects counts once in each object column)
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| unconditional | 6803 | 296 | 2095 | 4636 | 376 | 425 | 41 |
-| conditional | 1656 | 26 | 215 | 1435 | 103 | 24 | 15 |
+| unconditional | 6809 | 296 | 2095 | 4636 | 376 | 425 | 47 |
+| conditional | 1667 | 26 | 215 | 1438 | 103 | 24 | 23 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 476 | 0 | 69 | 366 | 48 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| **all** | 9149 | 322 | 2384 | 6636 | 538 | 466 | 57 |
+| **all** | 9166 | 322 | 2384 | 6639 | 538 | 466 | 71 |
 
 ## LIMITS — read these beside every count above
 
@@ -164,6 +164,7 @@ Declarations indexed across the tree: 23332 · corpus Prop-valued names (the hyp
 | `Salt.MR.LevelGates` | 11 |
 | `Salt.MR.M4ChiSummedFreeRowH_L_gk` | 10 |
 | `Salt.MR.S16BandLaneCBoundedL_win` | 10 |
+| `Salt.RH.GRHDirichlet` | 10 |
 | `Salt.Twelve.PhiUpperAtom` | 10 |
 | `Salt.BV.SiegelWalfisz` | 9 |
 | `Salt.Entropy.Chowla.StrideScale` | 9 |
@@ -470,6 +471,7 @@ Declarations indexed across the tree: 23332 · corpus Prop-valued names (the hyp
 | `Salt.MR.XCeilGateAt` | 1 |
 | `Salt.MR.mrtGate` | 1 |
 | `Salt.Parity.Z` | 1 |
+| `Salt.RH.SmallNonMember` | 1 |
 | `Salt.SW.EstermannInterface` | 1 |
 | `Salt.Twelve.WinFrontierM` | 1 |
 | `Salt.TwinBar.Admissible` | 1 |
@@ -492,7 +494,7 @@ Declarations indexed across the tree: 23332 · corpus Prop-valued names (the hyp
 | `¬Salt.MR.WindowSmooth` | 1 |
 | `¬Salt.Parity.Completion` | 1 |
 
-## unconditional (6803)
+## unconditional (6809)
 
 | name | file:line | objects |
 |---|---|---|
@@ -6092,6 +6094,12 @@ Declarations indexed across the tree: 23332 · corpus Prop-valued names (the hyp
 | `Salt.Parity.twinMass_oneWeight_unbounded_iff` | Salt/Parity/Z.lean:152 | sieves |
 | `Salt.Parity.oneWeight_mem` | Salt/Parity/Z.lean:463 | sieves |
 | `Salt.Parity.twinFree_mem` | Salt/Parity/Z.lean:621 | sieves |
+| `Salt.RH.cramerGap_three_of_RH` | Salt/RH/Cramer.lean:163 | other |
+| `Salt.RH.millerAlgebraic` | Salt/RH/MillerAlgebraic.lean:195 | other |
+| `Salt.RH.piLi2_three_of_RH` | Salt/RH/PiLi.lean:235 | other |
+| `Salt.RH.piLi2_two_of_RH` | Salt/RH/PiLi.lean:304 | other |
+| `Salt.RH.grhDirichlet_iff_primitive` | Salt/RH/Targets.lean:222 | other |
+| `Salt.RH.vonKochPsi_three_of_RH` | Salt/RH/VonKochFinal.lean:271 | other |
 | `Salt.SW.norm_logDeriv_sub_sum_of_blaschke` | Salt/SW/BCBound.lean:153 | sieves |
 | `Salt.SW.LFunction_norm_logDeriv_sub_sum` | Salt/SW/BCBound.lean:357 | sieves, characters |
 | `Salt.SW.neg_re_logDeriv_le` | Salt/SW/BCBound.lean:403 | sieves |
@@ -7300,7 +7308,7 @@ Declarations indexed across the tree: 23332 · corpus Prop-valued names (the hyp
 | `Salt.Weil.stepanov_one_sided_card_le` | Salt/Weil/StepanovSolve.lean:254 | exponential sums |
 | `Salt.Weil.weil_stepanov` | Salt/Weil/WeilStepanov.lean:77 | exponential sums |
 
-## conditional (1656)
+## conditional (1667)
 
 | name | file:line | objects | hypotheses |
 |---|---|---|---|
@@ -8895,6 +8903,17 @@ Declarations indexed across the tree: 23332 · corpus Prop-valued names (the hyp
 | `Salt.Parity.TPC_implies_Z` | Salt/Parity/Z.lean:219 | sieves | `TwinPrimeConjecture` |
 | `Salt.Parity.sufficient_true_not_parityInv` | Salt/Parity/Z.lean:681 | sieves | `Salt.Parity.TwinSufficient` |
 | `Salt.Parity.Z_implies_TPC` | Salt/Parity/Z.lean:696 | sieves | `Salt.Parity.Z` |
+| `Salt.RH.smallNonMemberLog_six_of_GRH` | Salt/RH/GRHMiller.lean:136 | other | `Salt.RH.GRHDirichlet` |
+| `Salt.RH.deterministicMRLog_six_of_GRH` | Salt/RH/GRHMiller.lean:255 | other | `Salt.RH.GRHDirichlet` |
+| `Salt.RH.smallNonMemberLog_three_of_GRH` | Salt/RH/GRHMiller.lean:284 | other | `Salt.RH.GRHDirichlet` |
+| `Salt.RH.deterministicMRLog_three_of_GRH` | Salt/RH/GRHMiller.lean:439 | other | `Salt.RH.GRHDirichlet` |
+| `Salt.RH.psiTwist_le_halfint` | Salt/RH/GRHPsi.lean:423 | characters | `Salt.RH.GRHDirichlet` |
+| `Salt.RH.psiTwist_le_fine_of_GRH` | Salt/RH/GRHPsi.lean:447 | characters | `Salt.RH.GRHDirichlet` |
+| `Salt.RH.psiTwist_le_of_GRH` | Salt/RH/GRHPsi.lean:553 | characters | `Salt.RH.GRHDirichlet` |
+| `Salt.RH.deterministicMR_of_smallNonMember` | Salt/RH/MillerRabin.lean:21 | other | `Salt.RH.SmallNonMember` |
+| `Salt.RH.sevenEighths_of_GRH` | Salt/RH/SevenEighths.lean:36 | other | `Salt.RH.GRHDirichlet` |
+| `Salt.RH.noSiegelZeros_of_GRH` | Salt/RH/SevenEighths.lean:45 | other | `Salt.RH.GRHDirichlet` |
+| `Salt.RH.riemannHypothesis_of_GRHDirichlet` | Salt/RH/Targets.lean:201 | other | `Salt.RH.GRHDirichlet` |
 | `Salt.SW.estermannPositivity_of_interface` | Salt/SW/Estermann.lean:288 | sieves | `Salt.SW.EstermannInterface` |
 | `Salt.SW.bounded_gaps_of_standoff` | Salt/SW/GapsStandoff.lean:33 | sieves | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.SW.card_system_le_rpow` | Salt/SW/JutilaRatio.lean:347 | sieves, characters | `Salt.SW.WellSpacedAt` |
