@@ -196,8 +196,6 @@ e9b60128e242	Salt/Entropy/Chowla/SpineFinal.lean	docstring
 04d13682e8ca	Salt/HB/CrownTheorem1.lean	docstring-cited
 92f369ee03f3	Salt/HB/Lemma10.lean	docstring
 16f1625511de	Salt/HB/TailShells.lean	docstring
-29923bec9bf4	Salt/Maynard/Tuple.lean	docstring
-95dbd4fd49b0	Salt/Tactic/All.lean	docstring
 400427ce433f	Salt/Tactic/ExpLogNum.lean	docstring
 ed186fb73c53	Salt/Tactic/LogNum.lean	docstring
 e94318c381d7	Salt/Twelve/FrontierM.lean	docstring
