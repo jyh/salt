@@ -1,8 +1,8 @@
 # THE TACTICS CATALOGUE — by machine (O13 item 4)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/tactics_catalogue.py` · staleness gate: `python3 scripts/tactics_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `02c526f7` · source digest `70e71ea66e9a2c5e` (the same digest as items 1–3).
-> Receipt: files 1415 · decls 23361 · with_body 23361 · tactic_lines 298383 · runs 35239 · blocks 1104.
+> Base: last commit touching `Salt/` = `55399e78` · source digest `820eab5a4788b8de` (the same digest as items 1–3).
+> Receipt: files 1415 · decls 23344 · with_body 23344 · tactic_lines 298249 · runs 35222 · blocks 1099.
 
 ## LIMITS (read before any number below)
 
@@ -100,23 +100,23 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 
 ## 2. Tactic usage (first token of each tactic line)
 
-298383 tactic lines. Top 30:
+298249 tactic lines. Top 30:
 
 | # | tactic | lines | share |
 |---:|---|---:|---:|
-| 1 | `have` | 129747 | 43.5% |
-| 2 | `rw` | 48289 | 16.2% |
-| 3 | `exact` | 17281 | 5.8% |
-| 4 | `intro` | 13872 | 4.6% |
-| 5 | `refine` | 12682 | 4.3% |
-| 6 | `linarith` | 10113 | 3.4% |
+| 1 | `have` | 129704 | 43.5% |
+| 2 | `rw` | 48277 | 16.2% |
+| 3 | `exact` | 17260 | 5.8% |
+| 4 | `intro` | 13866 | 4.6% |
+| 5 | `refine` | 12664 | 4.2% |
+| 6 | `linarith` | 10110 | 3.4% |
 | 7 | `obtain` | 9184 | 3.1% |
 | 8 | `calc` | 7688 | 2.6% |
 | 9 | `set` | 5411 | 1.8% |
-| 10 | `simp` | 5059 | 1.7% |
-| 11 | `apply` | 4439 | 1.5% |
+| 10 | `simp` | 5053 | 1.7% |
+| 11 | `apply` | 4433 | 1.5% |
 | 12 | `nlinarith` | 3252 | 1.1% |
-| 13 | `unfold` | 2610 | 0.9% |
+| 13 | `unfold` | 2605 | 0.9% |
 | 14 | `exact_mod_cast` | 2339 | 0.8% |
 | 15 | `rcases` | 2095 | 0.7% |
 | 16 | `ring` | 2041 | 0.7% |
@@ -131,7 +131,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | 25 | `rintro` | 1130 | 0.4% |
 | 26 | `congr` | 917 | 0.3% |
 | 27 | `simpa` | 871 | 0.3% |
-| 28 | `positivity` | 780 | 0.3% |
+| 28 | `positivity` | 775 | 0.3% |
 | 29 | `constructor` | 644 | 0.2% |
 | 30 | `haveI` | 544 | 0.2% |
 
@@ -150,12 +150,12 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | Mertens / PNT-type | 3297 | `have` 1530, `rw` 557, `exact` 173, `linarith` 147, `intro` 127, `refine` 103, `apply` 93, `simp` 73 |
 | certificates / explicit numerics | 129 | `exact` 22, `rw` 22, `have` 13, `obtain` 10, `simp` 10, `refine` 8, `intro` 6, `rintro` 6 |
 | explog/lognum numeral tactic | 106 | `have` 33, `rw` 20, `exact` 15, `intro` 6, `filter_upwards` 5, `refine` 5, `nlinarith` 4, `calc` 3 |
-| Matomaki-Radziwill / Halasz (short intervals) | 112966 | `have` 51008, `rw` 15602, `exact` 6634, `refine` 6507, `intro` 5635, `linarith` 5089, `obtain` 5009, `calc` 2185 |
+| Matomaki-Radziwill / Halasz (short intervals) | 112832 | `have` 50965, `rw` 15590, `exact` 6613, `refine` 6489, `intro` 5629, `linarith` 5086, `obtain` 5009, `calc` 2185 |
 | (no family) | 27306 | `have` 10558, `rw` 4844, `exact` 1684, `intro` 1499, `obtain` 957, `refine` 948, `set` 850, `calc` 798 |
 
 ## 3. Macro candidates (repeated normalised tactic blocks)
 
-Blocks of 3–20 consecutive tactic lines, repeated ≥ 5 times (non-overlapping) in ≥ 3 files, maximal only (a block is dropped when a one-line-longer block has exactly its occurrences). `$n` = a local name (numbered by first appearance, so equal blocks bind alike), `#` = a numeral. 1104 candidates; top 25 by the UPPER-BOUND saving.
+Blocks of 3–20 consecutive tactic lines, repeated ≥ 5 times (non-overlapping) in ≥ 3 files, maximal only (a block is dropped when a one-line-longer block has exactly its occurrences). `$n` = a local name (numbered by first appearance, so equal blocks bind alike), `#` = a numeral. 1099 candidates; top 25 by the UPPER-BOUND saving.
 
 ⚠️ **Lines saved is an UPPER bound, never a price:** a macro call is ≥ 1 line; sites whose placeholders bind differently may not share a macro; generic blocks may cost more to name than to repeat.
 
