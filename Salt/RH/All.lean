@@ -26,8 +26,9 @@ Consequences of the Riemann hypothesis and of GRH for Dirichlet `L`-functions. T
 statements are the `Prop`s of `Salt/RH/Targets.lean`. Each theorem below takes Mathlib's
 `RiemannHypothesis` or `Salt.RH.GRHDirichlet` as a named hypothesis, except three:
 `grhDirichlet_iff_primitive` (an equivalence of two forms of GRH) and `millerAlgebraic` take
-none, and `deterministicMR_of_smallNonMember` takes `SmallNonMember C` (GRH reaches it only
-through that hypothesis). Nothing in this track assumes either hypothesis as an axiom.
+none, and `deterministicMR_of_smallNonMember` takes `SmallNonMember C`, which this track does
+not prove: from GRH it reaches the `log³` forms instead, `smallNonMemberLog_three_of_GRH` and
+`deterministicMRLog_three_of_GRH`. Nothing in this track assumes either hypothesis as an axiom.
 -/
 
 #audit_axioms Salt.RH.riemannHypothesis_of_GRHDirichlet
