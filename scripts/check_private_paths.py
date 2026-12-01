@@ -725,12 +725,13 @@ def is_shallow() -> bool:
 
 
 # ---------------------------------------------------------------- the self-test's git environment
-# A git hook runs with GIT_DIR exported (a commit hook with GIT_INDEX_FILE too), and a `git init`, `add`, `commit` or
-# `config` that inherits them acts on THAT repository, whatever directory it was pointed at. So the self-test runs with
-# every GIT_* variable dropped except the identity ones, and proves the drop on a victim: a scratch repository is planted
-# in GIT_DIR and GIT_INDEX_FILE before the drop and must be byte-identical after the body. The functions under test are
-# not changed: outside the self-test a caller's GIT_DIR is honoured as before. (This block is the same text in every
-# script that carries it.)
+# git hands a hook GIT_* variables: every commit hook gets GIT_INDEX_FILE (an absolute path under `git commit -a` and in
+# a linked worktree), and in a linked worktree GIT_DIR as well; any caller can export either. A `git init`, `add`,
+# `commit` or `config` that inherits them acts on THAT repository or index, whatever directory it was pointed at. So the
+# self-test runs with every GIT_* variable dropped except the identity ones, and proves the drop on a victim: a scratch
+# repository is planted in GIT_DIR and GIT_INDEX_FILE before the drop and must be byte-identical after the body. The
+# functions under test are not changed: outside the self-test a caller's GIT_DIR is honoured as before. (This block is
+# the same text in every script that carries it.)
 _GIT_IDENTITY = ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_AUTHOR_DATE",
                  "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "GIT_COMMITTER_DATE")
 

@@ -137,13 +137,15 @@ cleanup() {
 trap cleanup EXIT
 
 # ---- the prover's git environment --------------------------------------------
-# A git hook runs with GIT_DIR exported (a commit hook with GIT_INDEX_FILE too),
-# and `git -C <sandbox>` does not override them: every init, config, commit and
-# push below would act on the repository the hook named. So every GIT_* variable
-# but the identity ones is dropped before the first git call, and the drop is
-# proven on a victim: a scratch repository is planted in GIT_DIR and
-# GIT_INDEX_FILE, the drop runs again, and the victim must be byte-identical at
-# the verdict. (This block is the same text in both provers.)
+# git hands a hook GIT_* variables: every commit hook gets GIT_INDEX_FILE (an
+# absolute path under `git commit -a` and in a linked worktree), and in a linked
+# worktree GIT_DIR as well; any caller can export either. `git -C <sandbox>`
+# does not override them: every init, config, commit and push below would act
+# on THAT repository or index. So every GIT_* variable but the identity ones is
+# dropped before the first git call, and the drop is proven on a victim: a
+# scratch repository is planted in GIT_DIR and GIT_INDEX_FILE, the drop runs
+# again, and the victim must be byte-identical at the verdict. (This block is
+# the same text in both provers.)
 drop_git_env() {
   for _gv in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do
     case "$_gv" in
