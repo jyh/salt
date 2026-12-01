@@ -13,8 +13,8 @@ The Maynard track's admissible `k`-tuple. The chain downstream of this file uses
 through the lemmas stated here (injectivity, membership, cardinality, admissibility, the `D₀`
 bounds), so the tuple is a **choice**: the class `TupleChoice` carries it, and the default instance
 `stdTuple` is the standard one, the first `k` primes strictly greater than `k`. A statement proved
-under `[TupleChoice]` holds for every admissible choice; a caller with no other instance in scope
-gets `stdTuple`.
+under `[TupleChoice]` holds for every choice the class admits (injective, admissible, largest
+element `≤ k ^ 3` once `20 ≤ k`); a caller with no other instance in scope gets `stdTuple`.
 
 Reproves the fixed-`W`-trick's existence statement (`exists_nu0`) via a genuine (if small) CRT
 construction over the finite set of primes dividing `W k`.
