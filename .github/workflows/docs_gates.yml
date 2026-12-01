@@ -57,6 +57,15 @@ jobs:
           python scripts/rekey_cites.py --self-test
           python scripts/headline_theorems.py --self-test
           python scripts/check_twin_verbatim.py --self-test
+          python scripts/results_lint.py --self-test
+      # docs/RESULTS.md says "Every row is lint-verified"; this step is what makes that
+      # sentence true of every push. Needs the full history checked out above: the lint's
+      # fourth arm resolves each row's commit and compares its author date with the row's.
+      # --require-commits makes that need a check: in a shallow checkout the fourth arm
+      # cannot run, and the step reds (rc 2) instead of passing with NOT CHECKED.
+      - name: every docs/RESULTS.md row names a real file, declaration and commit (results_lint)
+        if: ${{ !cancelled() }}
+        run: python scripts/results_lint.py --require-commits
       # One step per page, so a red names the stale page in the step list.
       - name: docs/CATALOGUE.md is current
         if: ${{ !cancelled() }}

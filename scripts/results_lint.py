@@ -26,8 +26,12 @@ true". Axiom-cleanliness is certified by the `#audit_axioms` ledgers cited in th
 Axioms column and by scripts/blueprint_lint.py — deliberately NOT re-run here,
 because this script must stay cheap enough to run on every commit.
 
-Usage: python3 scripts/results_lint.py   (from anywhere)
-Exit code 0 = all rows pass; nonzero on any violation.
+Usage: python3 scripts/results_lint.py [--require-commits]   (from anywhere)
+       python3 scripts/results_lint.py --self-test
+Exit code 0 = all rows pass; 1 on any violation; 2 when --require-commits is given
+and arm 4 cannot run here (a shallow clone, no git). Without the flag that case is
+rc 0 with "NOT CHECKED" inside the OK line, which a CI step cannot tell from a
+full pass, so CI passes the flag (a non-author read of #873, LOW-1).
 """
 
 from __future__ import annotations
@@ -123,7 +127,15 @@ def split_row(line: str) -> list[str]:
     return cells
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    unknown = [a for a in argv if a not in ("--require-commits", "--self-test")]
+    if unknown:
+        print(f"results_lint: unknown argument(s) {unknown}; see the usage in the docstring")
+        return 2
+    if "--self-test" in argv:
+        return self_test()
+    require_commits = "--require-commits" in argv
     if not os.path.isfile(RESULTS):
         print(f"FAIL  docs/RESULTS.md missing at {RESULTS}")
         return 1
@@ -238,12 +250,109 @@ def main() -> int:
             print(f"  FAIL  {v}")
         return 1
 
+    if require_commits and no_git is not None:
+        print(f"results_lint: REFUSED — arm 4 (commit resolves) cannot run here: {no_git}; "
+              f"--require-commits makes that an error ({checked} rows passed arms 1-3)")
+        return 2
     arm4 = ("commit resolves, dated as the row" if no_git is None
             else f"commit resolution NOT CHECKED: {no_git}")
     print(f"results_lint: OK — {checked} rows, all verified "
           f"(file exists, declaration exists, date + commit well-formed; {arm4})")
     return 0
 
+
+
+def self_test() -> int:
+    """Each arm is driven red on a synthetic tree, beside a control that must stay green.
+
+    A temporary git repository holds one Lean file and a RESULTS.md with one row. The
+    control row passes all four arms; each mutant breaks exactly one claim and must read
+    rc 1 with one FAIL line. A depth-1 clone of the same repository cannot run arm 4: it
+    must read rc 0 with NOT CHECKED by default, and rc 2 under --require-commits.
+    """
+    import contextlib
+    import io
+    import shutil
+    import tempfile
+
+    global ROOT, RESULTS
+    saved = (ROOT, RESULTS)
+    tmp = tempfile.mkdtemp(prefix="results_lint_selftest_")
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
+               GIT_COMMITTER_EMAIL="t@t", GIT_AUTHOR_DATE="2026-01-02T12:00:00",
+               GIT_COMMITTER_DATE="2026-01-02T12:00:00")
+    ok = True
+
+    def git(*args: str, cwd: str) -> str:
+        return subprocess.run(["git", *args], cwd=cwd, env=env, check=True,
+                              capture_output=True, text=True).stdout.strip()
+
+    def write(root: str, rel: str, text: str) -> None:
+        os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
+        with open(os.path.join(root, rel), "w", encoding="utf-8") as fh:
+            fh.write(text)
+
+    def run(root: str, row: str, argv: list[str]) -> tuple[int, str]:
+        global ROOT, RESULTS
+        ROOT, RESULTS = root, os.path.join(root, "docs", "RESULTS.md")
+        header = ("| Theorem | Plain statement | File:line | Date landed | Commit | Axioms |\n"
+                  "|---|---|---|---|---|---|\n")
+        write(root, "docs/RESULTS.md", "## T\n\n" + header + row + "\n")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = main(argv)
+        return rc, buf.getvalue()
+
+    def check(name: str, got: tuple[int, str], want_rc: int, want_text: str, fails: int) -> None:
+        nonlocal ok
+        rc, out = got
+        good = rc == want_rc and want_text in out and out.count("FAIL  ") == fails
+        ok &= good
+        print(f"  {'ok ' if good else 'BAD'}  {name}: rc {rc}, {out.count('FAIL  ')} FAIL line(s)")
+
+    try:
+        repo = os.path.join(tmp, "full")
+        os.makedirs(repo)
+        git("init", "-q", cwd=repo)
+        write(repo, "Salt/T.lean", "theorem good_thm : True := trivial\n")
+        git("add", "-A", cwd=repo)
+        git("commit", "-q", "-m", "one", cwd=repo)
+        sha = git("rev-parse", "--short=9", "HEAD", cwd=repo)
+        write(repo, "Salt/U.lean", "theorem later_thm : True := trivial\n")
+        git("add", "-A", cwd=repo)
+        git("commit", "-q", "-m", "two", cwd=repo)
+
+        def row(name="good_thm", loc="Salt/T.lean:1", date="2026-01-02", commit=sha):
+            return f"| `{name}` | s | `{loc}` | {date} | `{commit}` | std |"
+
+        print("results_lint --self-test:")
+        check("CONTROL, all four arms pass", run(repo, row(), []), 0, "commit resolves", 0)
+        check("CONTROL, --require-commits on a full clone", run(repo, row(), ["--require-commits"]),
+              0, "commit resolves", 0)
+        check("arm 1: no such file", run(repo, row(loc="Salt/Nope.lean:1"), []), 1, "file not found", 1)
+        check("arm 2: a name the file does not declare", run(repo, row(name="other_thm"), []), 1,
+              "no declaration", 1)
+        check("arm 3: a date not ISO", run(repo, row(date="2026/01/02"), []), 1, "not ISO", 1)
+        check("arm 3: a commit not hex", run(repo, row(commit="zzzzzzz"), []), 1, "not a 7-40", 1)
+        check("arm 4: a commit that resolves nowhere", run(repo, row(commit="deadbee"), []), 1,
+              "does not resolve", 1)
+        check("arm 4: a commit dated another day", run(repo, row(date="2026-01-03"), []), 1,
+              "is dated 2026-01-02", 1)
+
+        shallow = os.path.join(tmp, "shallow")
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + repo, shallow],
+                       env=env, check=True, capture_output=True)
+        if git("rev-parse", "--is-shallow-repository", cwd=shallow) != "true":
+            ok = False
+            print("  BAD  the depth-1 clone is not shallow, so the arm below tests nothing")
+        check("shallow, default: NOT CHECKED, rc 0", run(shallow, row(), []), 0, "NOT CHECKED", 0)
+        check("shallow, --require-commits: REFUSED, rc 2", run(shallow, row(), ["--require-commits"]),
+              2, "REFUSED", 0)
+    finally:
+        ROOT, RESULTS = saved
+        shutil.rmtree(tmp, ignore_errors=True)
+    print("results_lint --self-test: " + ("PASS" if ok else "FAIL"))
+    return 0 if ok else 1
 
 if __name__ == "__main__":
     sys.exit(main())

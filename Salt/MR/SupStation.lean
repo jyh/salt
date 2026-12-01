@@ -240,7 +240,7 @@ option-(A) exit implies the `M(f;X)` one — stated here at an arbitrary lower b
 `𝔻²(·; X)` on `|v| ≤ X`, of which `M(f;X)` is the greatest. -/
 
 /-- `8·(log X)⁴ ≤ √X` eventually (`isLittleO_log_rpow_rpow_atTop` at exponents `4` and `1/2`,
-as in `HExit`'s private clone, with the constant the station needs). -/
+as in `HExit`'s `logpow4_le_sqrt_eventually`, with the constant the station needs). -/
 private lemma eight_logpow4_le_sqrt_st :
     ∃ X₁ : ℝ, ∀ X : ℝ, X₁ ≤ X → 8 * (Real.log X) ^ 4 ≤ Real.sqrt X := by
   have hlo : (fun x : ℝ => Real.log x ^ (4 : ℝ)) =o[Filter.atTop]
