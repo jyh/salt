@@ -1,7 +1,7 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `57055919` · source digest `7d51b5cef99b801c` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `67feb3df` · source digest `fbb0317840aa7293` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|---|---|
 | 27 | 25 | 9221 | 9166 | 9164 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 23439 · corpus Prop-valued names (the hypothesis universe): 704.
+Declarations indexed across the tree: 23438 · corpus Prop-valued names (the hypothesis universe): 704.
 
 ## KIND × OBJECT (counts; a name with several objects counts once in each object column)
 
@@ -4785,21 +4785,21 @@ Declarations indexed across the tree: 23439 · corpus Prop-valued names (the hyp
 | `Salt.MR.width_pin_gates_pin2` | Salt/MR/PinFamily.lean:285 | characters |
 | `Salt.MR.width_pin_gate_bandwidth_fails_pin2` | Salt/MR/PinFamily.lean:323 | characters |
 | `Salt.MR.prop21_uniform_at_scale_pin2` | Salt/MR/PinFamily.lean:395 | characters |
-| `Salt.MR.far_window_mass_le2` | Salt/MR/PinFamily.lean:517 | characters |
-| `Salt.MR.far_kernel_bound_T2` | Salt/MR/PinFamily.lean:555 | characters |
-| `Salt.MR.far_kernel_bound_star2` | Salt/MR/PinFamily.lean:613 | characters |
-| `Salt.MR.two_mul_pow_four_le_ypin2` | Salt/MR/PinFamily.lean:629 | characters |
-| `Salt.MR.far_kfar_star2_le` | Salt/MR/PinFamily.lean:673 | characters |
-| `Salt.MR.hfar_star2` | Salt/MR/PinFamily.lean:842 | characters |
-| `Salt.MR.joint_supF_pin_at2` | Salt/MR/PinFamily.lean:928 | characters |
-| `Salt.MR.far_supF_bound2` | Salt/MR/PinFamily.lean:981 | characters |
-| `Salt.MR.log_Tstar2_self` | Salt/MR/PinFamily.lean:1022 | characters |
-| `Salt.MR.farErr34_local_closes_of_gate` | Salt/MR/PinFamily.lean:1104 | characters |
-| `Salt.MR.three_twentieths_gap` | Salt/MR/PinFamily.lean:1198 | characters |
-| `Salt.MR.farErr34_local_closes` | Salt/MR/PinFamily.lean:1220 | characters |
-| `Salt.MR.E_slot_pin2_le` | Salt/MR/PinFamily.lean:1257 | characters |
-| `Salt.MR.E_slot_pin2_closes` | Salt/MR/PinFamily.lean:1278 | characters |
-| `Salt.MR.cofactor_Rbd34_assembled` | Salt/MR/PinFamily.lean:1310 | characters |
+| `Salt.MR.far_window_mass_le2` | Salt/MR/PinFamily.lean:478 | characters |
+| `Salt.MR.far_kernel_bound_T2` | Salt/MR/PinFamily.lean:516 | characters |
+| `Salt.MR.far_kernel_bound_star2` | Salt/MR/PinFamily.lean:574 | characters |
+| `Salt.MR.two_mul_pow_four_le_ypin2` | Salt/MR/PinFamily.lean:590 | characters |
+| `Salt.MR.far_kfar_star2_le` | Salt/MR/PinFamily.lean:634 | characters |
+| `Salt.MR.hfar_star2` | Salt/MR/PinFamily.lean:804 | characters |
+| `Salt.MR.joint_supF_pin_at2` | Salt/MR/PinFamily.lean:890 | characters |
+| `Salt.MR.far_supF_bound2` | Salt/MR/PinFamily.lean:943 | characters |
+| `Salt.MR.log_Tstar2_self` | Salt/MR/PinFamily.lean:984 | characters |
+| `Salt.MR.farErr34_local_closes_of_gate` | Salt/MR/PinFamily.lean:1066 | characters |
+| `Salt.MR.three_twentieths_gap` | Salt/MR/PinFamily.lean:1160 | characters |
+| `Salt.MR.farErr34_local_closes` | Salt/MR/PinFamily.lean:1182 | characters |
+| `Salt.MR.E_slot_pin2_le` | Salt/MR/PinFamily.lean:1219 | characters |
+| `Salt.MR.E_slot_pin2_closes` | Salt/MR/PinFamily.lean:1240 | characters |
+| `Salt.MR.cofactor_Rbd34_assembled` | Salt/MR/PinFamily.lean:1272 | characters |
 | `Salt.MR.pow_four_le_ypin2` | Salt/MR/PinFamily2.lean:113 | characters |
 | `Salt.MR.width_pin_gates_pin2_old_A` | Salt/MR/PinFamily2.lean:129 | characters |
 | `Salt.MR.width_pin_gates_pin2_at_pin` | Salt/MR/PinFamily2.lean:165 | characters |
