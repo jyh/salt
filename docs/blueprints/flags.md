@@ -25674,3 +25674,14 @@ composes `hErrSum_final` only: its main-energy bound is the named hypothesis `hM
 and `hPerE`, as the entry's own `general_BV_final` bullet already lists. The docstrings of
 `PerEEngine.lean` (module header and theorem), `ErrFold.lean` and `ConductorDescent.lean` now say
 so (O88).
+
+## ROUTE 1 -- `Kc`'s sharp figure is for `exp(4π²)`, not `exp 40` (2026-11-30)
+
+The 2026-08-02 10:49 PDT entry above (ROUTE 1 — `Kc`) says the product is "`≈ 4.49·10^68 = 2^228.2`"
+and that "the sharp figure, with `exp 40 ≈ 2.354·10^17`, is `2^221.7`; the `3^40` slack costs 6.5
+bits". With `K = exp 40`, as that sentence says, `32·exp 40·(2^35)²·500^10` is `2^222.37`, and the
+`3^40` slack is 5.69 bits (`exp 40 = 2^57.71`, `3^40 = 2^63.40`). `2^221.7` is the figure for
+`K = exp(4π²) = e^39.478`, the witness of the 10:22 entry above (`2^221.61`); the sentence carried it onto
+`exp 40`. The product `2^5·3^40·2^70·500^10` is `4.485·10^68 = 2^228.06`, so `2^228.2` holds as a ceiling,
+310.9 bits under `2^539`. The module comment of `Salt/Entropy/Chowla/GoldbachEnergyKc.lean` gives the
+computed figures since salt #871 (O88). Found in h2c's read of #871.

@@ -664,3 +664,30 @@ main clause. Not affected: the theorem's statement, its constants and every Lean
 `Salt/HB/L2cMaster.lean:23` ("the eleven landed `E_L`/`E_R` rows") and `docs/reports/dichotomy-day-report.md:31`
 ("eleven family rows") are corrected by a separate change. The facts are from math's read of 2026-11-28; the author of
 this entry checked each at the object.)
+
+**F37. :1364–1369, the appendix's reading of Definition~\ref{def:z}**. The sentence:
+```text
+Two features claimed in \S\ref{sec:parity} are checkable here by inspection: \leaninline{typeISum} is the only
+functional through which \leaninline{Completion} reads the weighting, so no bilinear datum is expressible in the class;
+and \leaninline{twinRho} is a fixed function, not a quantified one, so every completion carries the same main term.
+```
+
+Corrected:
+```text
+Two features claimed in \S\ref{sec:parity} are checkable here by inspection: apart from its pointwise sign condition
+$a(n) \ge 0$, \leaninline{Completion} reads the weighting only through \leaninline{typeISum}, so no bilinear datum is
+expressible in the class; and \leaninline{twinRho} is a fixed function, not a quantified one, so every completion
+carries the same main term.
+```
+
+(Read 2026-11-30 at salt main `225dfee9`, where `main.tex` is byte-identical to the submitted `514fd3c5`.
+`Completion` (`Salt/Parity/Z.lean:61`) is the conjunction of `∀ n, 0 ≤ a n` and a bound on `typeIError`, whose body
+reads `a` only through `typeISum`. The first conjunct reads the weighting at every `n` and passes through no
+`typeISum`. Evaluation at `n` is a functional, and the appendix invites the check by inspection directly above the
+definition that shows the conjunct, so "the only functional" says more than the definition does. What the sentence
+concludes still holds: the sign condition is pointwise and not bilinear, so the class's definition carries no bilinear
+datum, and `twinRho` is a closed definition. §sec:parity's own statement is not affected, because it defines the class
+as the nonnegative weightings (:755–758). Copies: the docstring of `typeISum` (`Salt/Parity/Z.lean:48`) said the same
+and is corrected in the same change, with its line count kept. `docs/exploration/wall3-d4-ratified.md:300` quotes that
+docstring as it stood in a dated design record and is left as written. Found by kent's read of a proposed read record
+for this sentence; the record was dropped, and the sentence stays baselined.)
