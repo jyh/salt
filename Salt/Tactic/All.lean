@@ -20,7 +20,7 @@ Project tactics per the ledger `docs/blueprints/tactics.md`. Landed:
 `eventually_budget` macro); `DyadicRec` (T6/T9 — the dyadic-assembly
 schema: `dyadic_cover_sum_le(_range)` fibering, the `geom_sum_le_top/bot`
 domination quartet, and the `dyadic_interval_rec` eliminator;
-verified against four landed consumers); `ExpLogNum` (T3 first cut, rung (a) —
+checked against four landed proofs it could replace); `ExpLogNum` (T3 first cut, rung (a) —
 seven lemmas closing numeral `exp`/`log` bounds at integer exponent in one line each, with
 red-first selftests and refusal arms; first consumer `Salt.MR.s13_smallGradeFits_h_L`, from the
 O15 census of 2026-09-24); `LogNum` (T3 cut 2, rung (a) — five lemmas closing base-2 decimal

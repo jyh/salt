@@ -103,7 +103,6 @@ df239336d1bc	papers/flagship/floor-chen-seed.tex	lexicon-e2
 22b462e79185	papers/flagship/main.tex	lexicon-e2
 2d898fc26994	papers/flagship/main.tex	lexicon-e2
 2e2afa01ac51	papers/flagship/main.tex	lexicon-e2
-31b257b7b467	papers/flagship/main.tex	lexicon-e2
 3ad8b4a1b263	papers/flagship/main.tex	lexicon-e2
 41c8c75455bd	papers/flagship/main.tex	lexicon-e2
 460ffe53cbf9	papers/flagship/main.tex	lexicon-e2
@@ -116,7 +115,6 @@ df239336d1bc	papers/flagship/floor-chen-seed.tex	lexicon-e2
 aa8e62d434f4	papers/flagship/main.tex	lexicon-e2
 ab1b47ade601	papers/flagship/main.tex	lexicon-e2
 c1d8959ecde5	papers/flagship/main.tex	lexicon-e2
-c55eb97d6046	papers/flagship/main.tex	lexicon-e2
 c975809c0c5a	papers/flagship/main.tex	lexicon-e2
 cbcd8d6e71d5	papers/flagship/main.tex	lexicon-e2
 cbcee3319840	papers/flagship/main.tex	lexicon-e2
@@ -168,7 +166,5 @@ fc67cdd8c5c9	papers/witness/main.tex	lexicon-e2
 feca86efa07d	papers/witness/main.tex	lexicon-e2
 65287af30509	papers/witness/pi-overview-draft.md	lexicon-e2
 # lexicon epoch 3 (R2, council 2026-10-22 item 3): Lean docstring claim sentences, gated from epoch 3 and accepted as debt by the WIDENING arm; class docstring-cited marks a declaration a public carrier names (read those first).
-29923bec9bf4	Salt/Maynard/Tuple.lean	docstring
-95dbd4fd49b0	Salt/Tactic/All.lean	docstring
 400427ce433f	Salt/Tactic/ExpLogNum.lean	docstring
 ed186fb73c53	Salt/Tactic/LogNum.lean	docstring
