@@ -589,7 +589,8 @@ commits (at the key commit 244ba62; 666,378 lines, 1,167 files and 2,141 commits
 
 (Counted 2026-11-28 by `git archive <commit> Salt | tar -x` and `wc -l` over the `.lean` files under `Salt/`, and
 again by a second script; the commits by `git rev-list --count <commit>`, which gives 1,034 at the parent of 3f551ee6,
-and 1,035 at 3f551ee6 itself. The printed figures are exact at 3f551ee6, 2026-07-20, whose commit message includes
+and 1,035 at 3f551ee6 itself. The key commit is 244ba622907f8824f9326a074b05320f65efdf2a, which is not on main's history.
+The printed figures are exact at 3f551ee6, 2026-07-20, whose commit message includes
 "number-refresh 324724 ln/751 files/1034 commits/255 catches"; they were not refreshed for 244ba62 or for submission,
 although the staleness was recorded before submission (at 514fd3c5: docs/exploration/pi-prep-0731.md:399, item G6,
 "MISSING (refresh)", and docs/exploration/pi-package-0803.md:298, 1,847 commits then). The "256 numbered entries"
@@ -619,8 +620,9 @@ Maynard solo replays "OOM-killed AGAIN"); docs/exploration/pi-package-0803.md:39
 step to do; docs/reports/lean4checker-local-1.md:76 says default-mode `leanchecker <module>` replays only the
 declarations the module itself adds, so the 10 declarations of Salt/Maynard.lean were not replayed, and the replays of
 the modules that import it do not replay them either. flags.md:19459 records Salt.Maynard as validated "TRANSITIVELY"
-because its importers' replays passed; by lean4checker-local-1.md:76 that reading does not hold. Salt/Maynard.lean is
-unchanged since 2026-07-07 (`git log`), so its 10 declarations are the same at the replay and at submission; Salt.lean
+because its importers' replays passed; by lean4checker-local-1.md:76 that reading does not hold. At the submitted commit
+514fd3c5, Salt/Maynard.lean was last changed on 2026-07-07 (`git log 514fd3c5 -- Salt/Maynard.lean`; main has changed it
+since, on 2026-10-26), so its 10 declarations are the same at the replay and at submission; Salt.lean
 has no line but its header comment and its imports. No workflow or script under .github/ or scripts/ runs leanchecker
 on this corpus. Copies: :308 only; the Zenodo description does not mention leanchecker.)
 
