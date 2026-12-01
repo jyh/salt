@@ -447,7 +447,7 @@ private lemma far_ratio_calc2 {X s Q : ℝ} (hX : 0 < X) (hs : 0 < s) (hQ : 0 < 
   have hQ' : Q ≠ 0 := ne_of_gt hQ
   field_simp
 
-/-- The pin's scale factor `(k+h)^{c₀} ≤ 9·k` (`GradeConst`'s private `pin_rpow_scale`,
+/-- The pin's scale factor `(k+h)^{c₀} ≤ 9·k` (`GradeConst`'s `pin_rpow_scale`,
 re-derived at the pin-2 gate). -/
 private lemma pin_rpow_scale2 {k h L c₀ : ℝ} (hk : pin2Gate ≤ k) (hL : L = Real.log k)
     (hh : h = k / Real.sqrt L) (hc₀ : c₀ = 1 + 1 / L) :
