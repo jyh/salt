@@ -165,7 +165,7 @@ stated on abstract sequences — it holds for EVERY tower design, not just `chow
 
 **THE ONE LINE:** the tower converts the register's window budget into a ceiling on `logloglog H`; the budget floor is a floor on the same `logloglog H`. `7.94` vs `270270` — **34043×**, definitional. At the fired `ε = 1/500`: `budgetX ≥ 6.5·10¹⁹`, window floor `5.9·10¹⁹`, deficit `8.2·10¹⁸×`.
 
-**Structural note (analysis, NOT kernel — flagged):** `budget_facts` fact 4 (`BudgetCore.lean:143`, the `(β/4)²` line) has numerator `H/(log H·logloglog H)` — *literally the headline threshold* — over the D3 energy `ε⁶H/(36 log4·log H)`. So the floor's real content is `g ≥ 576·log4/(ε⁶β²)` where `g` is the headline's THIRD FACTOR; and the tower floor is `λ₊−λ₋ ≥ 0.45·g`. **The third factor cancels**: `λ₊ − λ₋ ≥ 259/(ε⁶β²)`, a window floor mentioning only `ε` and `β`. Weakening or strengthening the headline's `logloglog H` moves both sides identically. This is why no reshaping of the threshold (the obvious next idea) can help — verify before spending on it.
+**Structural note (analysis, NOT kernel — flagged):** `budget_facts` fact 4 (`BudgetCore.lean:138`, the `(β/4)²` line) has numerator `H/(log H·logloglog H)` — *literally the headline threshold* — over the D3 energy `ε⁶H/(36 log4·log H)`. So the floor's real content is `g ≥ 576·log4/(ε⁶β²)` where `g` is the headline's THIRD FACTOR; and the tower floor is `λ₊−λ₋ ≥ 0.45·g`. **The third factor cancels**: `λ₊ − λ₋ ≥ 259/(ε⁶β²)`, a window floor mentioning only `ε` and `β`. Weakening or strengthening the headline's `logloglog H` moves both sides identically. This is why no reshaping of the threshold (the obvious next idea) can help — verify before spending on it.
 
 ## (4) THE MINIMAL TOWER — THE BUILDER DOES NOT OVERSHOOT
 
