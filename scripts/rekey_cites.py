@@ -62,7 +62,8 @@ cite is classed:
              file named earlier. Read through the cite's line and up to 3 more lines of its paragraph, stopping at
              the next named cite (a capitalised `Word :N` only when Word is a tracked `.lean` stem); it belongs to
              the LAST cite this run matched before it, so it is printed ONCE, by that cite, and only if that cite reads
-             members (a REPORTED, PINNED or AMBIGUOUS cite and a run-on list read none), and never when it is that
+             members (a REPORTED or PINNED cite and a run-on list read none; an AMBIGUOUS cite reads them on each
+             candidate file this edit touched, `IF it means` that file), and never when it is that
              cite's own number (the cite's row carries it); one HEAD already
              carries re-keyed after the same words is not printed (h2c on
              salt #636, #641, #642: the cycle moved the head cite and left these, so a sentence cited one file at
@@ -139,9 +140,9 @@ LIMITS = ("LIMITS: .lean targets only; forms Leaf.lean:N and :N–M / :N-M, and 
           "gives: salt #636, QUEUE-ARCHIVE :5654 and :1586); a BARE member is printed, never rewritten, read only through "
           "its paragraph's next 3 lines and only up to the next named cite (a `Word :N` stops it only when Word is a .lean stem), "
           "owned by the LAST cite this run matched before it: never printed when it is that cite's own number, printed once "
-          "when that cite lists it, and not printed when that cite reads no members (a cite read REPORTED, PINNED or "
-          "AMBIGUOUS and a run-on list read none: the cite's own row or its pin carries the sentence, and a kept AMBIGUOUS "
-          "cite prints nothing, so a member after it is not read at all; a cite of a file "
+          "when that cite lists it, and not printed when that cite reads no members (a cite read REPORTED or PINNED "
+          "and a run-on list read none: the cite's own row or its pin carries the sentence; an AMBIGUOUS cite reads its members "
+          "on each candidate file this edit touched that kept or moved the cite's own line, one row per such file; a cite of a file "
           "this edit did not touch still lends its number and the members after it to the cite before it), and mapped on the cite's file whatever "
           "file the sentence means (a member already wrong at BASE prints its moved line, not the name's: salt #641, "
           ":6062 _gk_kwide); a HAND range is checked at its two endpoints only, never its interior; an INTERIOR "
@@ -576,6 +577,15 @@ def census(root, base, head, published=PUBLISHED):
                         rows.append(dict(src=src, target=f, cite=mt.group(0), cls="AMBIGUOUS", new=rep,
                                          why=f"bare leaf shared by {leaves[leaf]} files; IF it means {f}: {c}; "
                                              f"write the path and it is read", nested=False, runon=False))
+                    if c in ("KEPT", "RE-KEYED", "INTERIOR"):   # its members, read on THIS candidate file like its own
+                        if head_src is None:                    # number (owning them and reading none left a moved
+                            head_src = show(root, head, src)    # member on no file: the second read of salt #876)
+                        for at, mem, mc, newm in bare_members(maps[f], nbase[f], text, mt, head_src, rep, stems):
+                            bare.append(dict(src=src, target=f, cite=f"{mt.group(0)} … {mem}", cls="BARE", new=newm,
+                                             why=f"a bare member after a cite of a bare leaf shared by {leaves[leaf]} files; "
+                                                 f"IF it means {f}: {mc}; write the path, and key the member by its "
+                                                 "name or its writing commit", nested=False, runon=False, at=at,
+                                             owner=mt.end()))
                     continue
                 c, rep = resolve(maps[f], nbase[f], mt)
                 runon = bool(RUNON.match(text, mt.end()))
@@ -616,7 +626,7 @@ def census(root, base, head, published=PUBLISHED):
     # carries it, or it is PINNED, or it is an AMBIGUOUS cite whose line this edit kept. (b) a member AFTER a later
     # matched cite is that cite's, so it is printed only if THAT cite lists it: once, and not at all when that cite's
     # file keeps the line (before: printed under the farther cite with the farther file's re-key), or when that cite
-    # reads no members (REPORTED, PINNED, AMBIGUOUS or a run-on list: its own row or its pin carries the sentence).
+    # reads no members (REPORTED, PINNED or a run-on list: its own row or its pin carries the sentence).
     # (b) holds the older rule "printed once, under the nearest cite that lists it": every lister is a matched cite.
     # A cite this run does not match at all (its file is not edited) owns nothing here: the row stays (LIMITS).
     bare = [r for r in bare
@@ -2214,7 +2224,7 @@ def self_test():
         check("NEAREST CITE: the own number of a later AMBIGUOUS cite is that cite's, whether its line is kept (no row) "
               "or moved (its AMBIGUOUS row alone)",
               got("amb.md") == [] and got("ambmoved.md") == [("`A.thing` (:33", "AMBIGUOUS", "`A.thing` (:32")])
-        check("NEAREST CITE: DECLARED: a member after an AMBIGUOUS cite is that cite's, which reads no members: no row",
+        check("NEAREST CITE: a member after an AMBIGUOUS cite is that cite's: no row when its candidate file keeps the line",
               got("ambmember.md") == [])
         check("NEAREST CITE: the own number of a later cite whose list runs on is that cite's (its REPORTED row alone)",
               got("runon.md") == [("`V.thing` (:20", "REPORTED", None)])
@@ -2253,6 +2263,39 @@ def self_test():
               got("g5.md") == [held])
         check("NEAREST CITE (GONE): the own number of a later AMBIGUOUS cite, changed by hand at HEAD, is not printed as a "
               "moved member of the cleared cite (before: a BARE row with the cleared cite's re-key)", got("g7.md") == [gone])
+    with tempfile.TemporaryDirectory() as d:             # an AMBIGUOUS cite reads its members (the second read of salt #876)
+        files = {"am1.md": "see `W.helper` (:5) and `A.thing` (:20) and then :33 here\n",   # the member moves in ONE candidate
+                 "am2.md": "see `W.helper` (:5) and `A.thing` (:20) and then :30 here\n",   # ... in neither
+                 "am3.md": "see `A.thing` (:20) and then :38 here\n",                       # ... in both, to different lines
+                 "am4.md": "see `A.thing` (:36) and then :38 here\n"}                       # the cite's own line is deleted in one
+        cite_repo(d, {"Salt/W.lean": (w40, w40.replace("r10\n", "")),               # W loses row 10: rows 11.. move up
+                      "Salt/One/A.lean": (w40, w40.replace("r31\n", "")),           # rows 32.. move up by one
+                      "Salt/Two/A.lean": (w40, w40.replace("r36\n", "").replace("r37\n", ""))},   # rows 38.. move up by two
+                  files, files)
+        e, rows, cls = census(d, "HEAD~1", "HEAD")
+        _, out = printed(lambda: report(e, rows, cls, False))
+        mem = lambda s: sorted((r["target"], r["cite"], r["new"]) for r in rows if r["src"] == s and r["cls"] == "BARE")
+        amb = lambda s: sorted((r["target"], r["new"]) for r in rows if r["src"] == s and r["cls"] == "AMBIGUOUS")
+        check("AMBIGUOUS MEMBER: the plant: the cite of am4.md is RE-KEYED on one candidate file and REPORTED on the other, "
+              "and the other three cites keep their line on both",
+              amb("am4.md") == [("Salt/One/A.lean", "`A.thing` (:35"), ("Salt/Two/A.lean", None)]
+              and amb("am1.md") == amb("am2.md") == amb("am3.md") == [] and cls["AMBIGUOUS"] == 8)
+        check("AMBIGUOUS MEMBER: a member after an AMBIGUOUS cite that MOVED in a candidate file is printed by that cite, "
+              "on that file (before: on no file, and before salt #876 under the cite before it)",
+              mem("am1.md") == [("Salt/One/A.lean", "`A.thing` (:20 … :33", ":32")])
+        check("AMBIGUOUS MEMBER: ... CONTROL: a member no candidate file moved prints nothing", mem("am2.md") == [])
+        check("AMBIGUOUS MEMBER: a member that moved in BOTH candidate files prints once per file, each with that file's "
+              "own line and `IF it means` that file",
+              mem("am3.md") == [("Salt/One/A.lean", "`A.thing` (:20 … :38", ":37"),
+                                ("Salt/Two/A.lean", "`A.thing` (:20 … :38", ":36")]
+              and "shared by 2 files; IF it means Salt/Two/A.lean" in out)
+        check("AMBIGUOUS MEMBER: a candidate file that EDITED the cite's own line reads no members, like any REPORTED cite: "
+              "the member prints for the other candidate alone",
+              mem("am4.md") == [("Salt/One/A.lean", "`A.thing` (:36 … :38", ":37")])
+        check("AMBIGUOUS MEMBER: these rows are BARE rows: counted as printed, and never stale (the run's only stale row "
+              "would be a REPORTED one, and there is none)",
+              cls["BARE"] == sum(r["cls"] == "BARE" for r in rows) == out.count("\n  BARE ") == 4 and cls["REPORTED"] == 0
+              and "an AMBIGUOUS cite reads its members" in LIMITS)
 
     print("rekey_cites self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
