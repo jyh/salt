@@ -23,7 +23,7 @@ take to cross it.
 
 The docs' "H-glue" is the CHEN assembly glue (docs/blueprints/chen.md:461-470:
 discharge map for `chen_of_hypotheses`'s H). It LANDED: `chen_headline :
-{p | p.Prime ∧ IsP2 2 (p+2)}.Infinite` — Salt/Chen/ChenTheorem.lean:32,
+{p | p.Prime ∧ IsP2 2 (p+2)}.Infinite` — Salt/Chen/ChenTheorem.lean:38,
 sorry-free, axioms audited (docstring :24-26). Relevance to the fulcrum: (a) the
 H-glue's `∀X ∃ operating point` plumbing (Chen/Assembly.lean:434-449 →
 `Set.infinite_of_forall_exists_gt`) is EXACTLY the WP7 windowed-door shape HB needs;
@@ -148,7 +148,7 @@ CONSTRAINTS the designers must respect:
    binder on a countable quality sequence.
 4. F must stay CHARACTER-SIGHTED (a statement about zeros of L(·,χ)). The TwinBar
    walls kill every tolerant route: `no_parity_beating_certificate_unconditional`
-   (TwinBar/WallUnconditional.lean:44-52, unconditional) and the enlarged
+   (TwinBar/WallUnconditional.lean:56-62, unconditional) and the enlarged
    second-moment bar J₁+J₂ ≤ 2log2·I₂ with 2log2 < 2
    (Enlarged.lean:160, Impossibility.lean:161). Non-contradiction triple:
    SiegelTwin.lean:29-48 (blindness vs sight; MmuRate ζ-governed stays true;
@@ -163,7 +163,7 @@ CONSTRAINTS the designers must respect:
 
 ## 5. Substitute/supplement artillery at the glue layer (inventory)
 
-- `chen_headline` (Chen/ChenTheorem.lean:32, UNCONDITIONAL): assembly-plumbing
+- `chen_headline` (Chen/ChenTheorem.lean:38, UNCONDITIONAL): assembly-plumbing
   template + parity-wall escape proof-of-life. Cannot substitute for the twin door
   (P₂ ≠ prime).
 - `twin_almost_prime` (BrunLower/TwinInstance.lean:789): Ω(n(n+2)) ≤ 20 i.o.,

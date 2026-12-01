@@ -294,7 +294,7 @@ for the `BoundingSieve`/`TruncSieve` API + `Salt.TwinBar.SiegelCorrStrong` for
 signed); (2) `nu_pos_of_prime` AND `nu_lt_one_of_prime` (any ν built to carry
 the χ-sign is signed / can exceed 1 — the positivity that the corpus's
 `nuChen = 1/φ` gets ANALYTICALLY is here COMBINATORIAL, the recon's headline);
-(3) `abs_lam_le_one` (`LinearSieve.lean:146`) — `|λ_χ(d)| ≤ τ(d)`, NOT `≤ 1`;
+(3) `abs_lam_le_one` (`LinearSieve.lean:149`) — `|λ_χ(d)| ≤ τ(d)`, NOT `≤ 1`;
 (4) `TruncSieve.isLowerMoebius` — λ_χ is not a Möbius truncation `μ·[P]`, so
 the whole `linear_sieve_lower` (`LinearSieve.lean:351`) closure is unavailable.
 
