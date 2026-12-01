@@ -1540,7 +1540,7 @@ open Salt.Tactic in
   Salt.MR.rpow_neg_anti
   Salt.MR.H0mrt_pos
   Salt.MR.HplusStar_pos
-  Salt.MR.log_le_two_sqrt
+  Salt.SW.log_le_two_sqrt
   Salt.MR.mrt_middle_le_of_H0mrt
   Salt.MR.mrt_tail_le_of_HplusStar
   Salt.MR.HplusStar70
@@ -1759,7 +1759,7 @@ open Salt.Tactic in
   Salt.MR.Ah_containment
   Salt.MR.calFrameK_satisfiable_Ah
   Salt.MR.levelGates_calibrated_Ah
-  Salt.MR.log_nat_nonneg
+  Real.log_natCast_nonneg
   Salt.MR.log_nat_mono
   Salt.MR.log_nat_monotone
   Salt.MR.dist₁_neg_zero
@@ -3973,7 +3973,7 @@ right-hand side (and no `moment_split5` exists).  Instead:
   take `haH` ALONE: `ha0` and `hend` both DROP, the `m = 0` case dying by absurdity;
 * the released endpoint cofactors are FUSED into the `p²` row, whose inner filter is enlarged
   to `p ∣ m ∨ p·m = X` (`RamareP2End`'s `ramP2domEndMR`/`ramP2corrEndMR`/`ramP2coeffEndMR`,
-  NEW siblings — the landed `ramP2*MR` defs are byte-untouched, `SmallStones`:387-462 reads
+  NEW siblings — the landed `ramP2*MR` defs are byte-untouched, `SmallStones`:374-449 reads
   them).  The split stays at FOUR rows; `moment_split4` and `M4ErrRewire.err_grade_fit`'s
   `4·520 ≤ 2160` are untouched.
 

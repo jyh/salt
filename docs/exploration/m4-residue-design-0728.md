@@ -26,7 +26,7 @@ support is imposed.
 replace the E_priced route with `ramErr_moment_split_mr_windowed`:
 - the ONE missing stone: the sharp p²-mass at `ramP2domMR` (the window
   in the index filter, NO hwin) — the Σ-half is landed
-  (SmallStones:464–466, 8/P); the max-half is a ~30-line port of
+  (SmallStones:451–453, 8/P); the max-half is a ~30-line port of
   ramP2coeff_norm_div_le with the by_cases replaced by the ramHonMR
   membership read. Target 16·log₂(2X)/(X·P).
 - witEP2's 4/3 bump (the split's prefactor 4 vs E_priced's 3), rippling
@@ -151,7 +151,7 @@ M4MeanSq ×1 + the def). The pre-3X twins are OFF the chain — untouched.
 **THE ISOLATED REMAINDER — the socket's supplier at the door's b
 (= 1_𝒮(P·)·λχ̄):** prod_one_sub_gJ reduces it to 4 COMPLETELY
 MULTIPLICATIVE pieces λχ̄·g_𝒥 (each meets Transfer34's binder shape);
-the CASE-A supply chain is ellLin-shaped from CaseASocket:877 down —
+the CASE-A supply chain is ellLin-shaped from CaseASocket:812 down —
 the question CASEA-GENERICITY now scopes: is the ENGINE underneath
 (prop21_unconditional_uniform_absC — GHS prop 2.1, classically stated
 at general multiplicative f) already general, with only the supply
