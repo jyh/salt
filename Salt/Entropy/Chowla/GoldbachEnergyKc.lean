@@ -207,7 +207,7 @@ theorem bigXi_bounded_500_explicit40 :
 EXACT shape at the pinned `ε = 1/500`, with the terminal's first inner rider
 `Kc ≤ 2^539` carried as ONE extra conjunct.
 
-`32·exp 40·(2^35)²·500^10 ≤ 2^5·3^40·2^70·500^10 ≈ 2^228.2 ≤ 2^539`. -/
+`32·exp 40·(2^35)²·500^10 ≤ 2^5·3^40·2^70·500^10 ≤ 2^228.2 ≤ 2^539`. -/
 theorem bigXi_bounded_500_ceiling :
     ∃ C : ℝ, 0 < C ∧ C ≤ 2 ^ 539 ∧ ∃ H₀ : ℕ, 2 ≤ H₀ ∧ ∀ (H : ℕ) [NeZero H], H₀ ≤ H →
       ((bigXi (1 / 500) H).card : ℝ) ≤ C := by
