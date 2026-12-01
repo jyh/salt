@@ -639,12 +639,6 @@ theorem norm_MmuGrChi_le_split {q : ℕ} (χ : DirichletCharacter ℂ q) (t : �
       _ ≤ (y : ℝ) * ε := mul_le_mul_of_nonneg_left htail hy0
       _ = ε * (y : ℝ) := by ring
 
-/-- `log y → ∞` along ℕ, in eventual form (the twin of `LambdaRateTwisted`'s private one). -/
-private lemma eventually_log_ge' (c : ℝ) : ∀ᶠ y : ℕ in Filter.atTop, c ≤ Real.log y := by
-  have h : Filter.Tendsto (fun y : ℕ => Real.log (y : ℝ)) Filter.atTop Filter.atTop :=
-    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
-  exact h.eventually_ge_atTop c
-
 /-- **⟦O6⟧ THE DELIVERABLE — the damped twisted Möbius rate.**
 
 From the twisted μ-rate slot `MmuChiRate` (**NOT LANDED** — it is the port's obligations O4 +
@@ -696,7 +690,7 @@ theorem MmuGrChi_rate (hMmu : MmuChiRate) (A : ℝ) (hA : 0 < A) {M : ℝ} (hM :
                 ≤ 1 / (Real.log y) ^ A →
             ‖MmuGrChi χ t P Q r y‖ ≤ (C * (4 : ℝ) ^ A * M + 1) * y / (Real.log y) ^ A := by
     filter_upwards [Filter.eventually_ge_atTop 16, Filter.eventually_ge_atTop (x₀mu ^ 2),
-        eventually_log_ge' ((4 : ℝ) ^ (12 : ℕ))] with y hy16 hyx0 hlog4
+        eventually_log_ge ((4 : ℝ) ^ (12 : ℕ))] with y hy16 hyx0 hlog4
     intro q _ χ hq t ht P Q r hr0 hr1 hmass htail
     have hLpos : 0 < Real.log y := lt_of_lt_of_le (by positivity) hlog4
     have hL0 : (0 : ℝ) ≤ Real.log y := hLpos.le

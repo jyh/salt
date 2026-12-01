@@ -1151,7 +1151,7 @@ lemma gradeAbsConst_nonneg {Cb : ℝ} (hCb0 : 0 ≤ Cb) : 0 ≤ gradeAbsConst Cb
 
 /-- The pin's scale factor: `(k+h)^{c₀} ≤ 9·k` at `h = k/√L`, `c₀ = 1+1/L`, `L = log k ≥ 64`.
 (`k+h ≤ (9/8)k` and `(k+h)^{1/L} ≤ e² ≤ 8`.) -/
-private lemma pin_rpow_scale {k h L c₀ : ℝ} (hk : Real.exp 64 ≤ k) (hL : L = Real.log k)
+lemma pin_rpow_scale {k h L c₀ : ℝ} (hk : Real.exp 64 ≤ k) (hL : L = Real.log k)
     (hh : h = k / Real.sqrt L) (hc₀ : c₀ = 1 + 1 / L) :
     (k + h) ^ c₀ ≤ 9 * k := by
   have hk0 : (0 : ℝ) < k := lt_of_lt_of_le (Real.exp_pos 64) hk

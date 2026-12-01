@@ -7163,10 +7163,10 @@ theorem m4_t0band_discharged_L (Q : ℕ) :
     linarith
   refine hwide χ M Xd (2 * Xd) D X Xw (t0dB X Cb) (t0dC1_L Cb) (t0dM0 X)
     hX3 hXd (by omega) le_rfl (one_le_t0dC1_L hc1 hCb0) hX₀ hsqXw hB0 hD hDgate
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).1)
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).2.1)
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).2.2.1)
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).2.2.2)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.2.1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.2.2)
     ?_ hgrade hErr
   intro 𝒥 h𝒥 t ht k hkXw hk2X
   have hgt : |t| + Tstar (2 * X) (Real.log (2 * X)) ≤ 3 * X := by linarith
@@ -7659,10 +7659,10 @@ theorem m4_t0band_discharged_L_gk (K : ℕ) (Q : ℕ) :
     linarith
   refine hwide χ M Xd (2 * Xd) D X Xw (t0dB X Cb) (t0dC1_L Cb) (t0dM0 X)
     hX3 hXd (by omega) le_rfl (one_le_t0dC1_L hc1 hCb0) hX₀ hsqXw hB0 hD hDgate
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).1)
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).2.1)
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).2.2.1)
-    (fun k h _ => (ypin4_gates_t0d (hk4096 k h)).2.2.2)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.2.1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.2.2)
     ?_ hgrade hErr
   intro 𝒥 h𝒥 t ht k hkXw hk2X
   have hgt : |t| + Tstar (2 * X) (Real.log (2 * X)) ≤ 3 * X := by linarith

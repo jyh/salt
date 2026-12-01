@@ -660,7 +660,7 @@ joint_supF_pinC (RHSGrade:253) [B,120]; W4-3 beta_integral_pin_constC
 rhs_grade_at_scale in WINDOW-FLOOR form (GradeConst:1033 + SupClose:264;
 hMwin replaces hmin/hgate) [C,300]; W4-5 JointIntegrableAtC + the JointPlumb
 clone (30 sites; σ^{2c−1} integrable at c > 0) [B,250–350]; W4-6
-center_halasz_supply B-ABSTRACT (CenterSupply:293; the exponent opaque —
+center_halasz_supply B-ABSTRACT (CenterSupply:266; the exponent opaque —
 c-free forever after) [B,150]. C-FREE VERBATIM (do NOT clone): the whole
 amplitude side (crossKer_width_sigma_bound_uniform, widthKamp,
 rhsAgradeConst/gradeAbsConst chains), the FarClose/FarStar far arm,
@@ -890,7 +890,7 @@ SmallStones:154 as sources); **R2 [C; THE JYH GATE] the y re-pin
 log y = L^{2/5}** — parallel pin family RECOMMENDED (~1500–3000; in-place =
 statement changes on landed binders, Fable/JYH tier, NOT recommended — the
 hSup station rides the same pin and must not move). The re-pin is mostly
-RE-INSTANTIATION: LambdaMass:243's S1′ is ALREADY free-y (gates hold at
+RE-INSTANTIATION: LambdaMass:221's S1′ is ALREADY free-y (gates hold at
 exp(L^{2/5})); FarStar's far_mass_cancel residual is e^{−2} at ANY y;
 widthKampBr IMPROVES. R1+R3 alone leave farErr divergent (the certificate
 pair, not the closure); R2 closes: farErr ≈ 8C′·L^{−3/20} ≤ L^{−2θ} at

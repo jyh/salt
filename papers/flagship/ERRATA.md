@@ -589,7 +589,8 @@ commits (at the key commit 244ba62; 666,378 lines, 1,167 files and 2,141 commits
 
 (Counted 2026-11-28 by `git archive <commit> Salt | tar -x` and `wc -l` over the `.lean` files under `Salt/`, and
 again by a second script; the commits by `git rev-list --count <commit>`, which gives 1,034 at the parent of 3f551ee6,
-and 1,035 at 3f551ee6 itself. The printed figures are exact at 3f551ee6, 2026-07-20, whose commit message includes
+and 1,035 at 3f551ee6 itself. The key commit is 244ba622907f8824f9326a074b05320f65efdf2a, which is not on main's history.
+The printed figures are exact at 3f551ee6, 2026-07-20, whose commit message includes
 "number-refresh 324724 ln/751 files/1034 commits/255 catches"; they were not refreshed for 244ba62 or for submission,
 although the staleness was recorded before submission (at 514fd3c5: docs/exploration/pi-prep-0731.md:399, item G6,
 "MISSING (refresh)", and docs/exploration/pi-package-0803.md:298, 1,847 commits then). The "256 numbered entries"
@@ -619,8 +620,9 @@ Maynard solo replays "OOM-killed AGAIN"); docs/exploration/pi-package-0803.md:39
 step to do; docs/reports/lean4checker-local-1.md:76 says default-mode `leanchecker <module>` replays only the
 declarations the module itself adds, so the 10 declarations of Salt/Maynard.lean were not replayed, and the replays of
 the modules that import it do not replay them either. flags.md:19459 records Salt.Maynard as validated "TRANSITIVELY"
-because its importers' replays passed; by lean4checker-local-1.md:76 that reading does not hold. Salt/Maynard.lean is
-unchanged since 2026-07-07 (`git log`), so its 10 declarations are the same at the replay and at submission; Salt.lean
+because its importers' replays passed; by lean4checker-local-1.md:76 that reading does not hold. At the submitted commit
+514fd3c5, Salt/Maynard.lean was last changed on 2026-07-07 (`git log 514fd3c5 -- Salt/Maynard.lean`; main has changed it
+since, on 2026-10-26), so its 10 declarations are the same at the replay and at submission; Salt.lean
 has no line but its header comment and its imports. No workflow or script under .github/ or scripts/ runs leanchecker
 on this corpus. Copies: :308 only; the Zenodo description does not mention leanchecker.)
 
@@ -664,3 +666,30 @@ main clause. Not affected: the theorem's statement, its constants and every Lean
 `Salt/HB/L2cMaster.lean:23` ("the eleven landed `E_L`/`E_R` rows") and `docs/reports/dichotomy-day-report.md:31`
 ("eleven family rows") are corrected by a separate change. The facts are from math's read of 2026-11-28; the author of
 this entry checked each at the object.)
+
+**F37. :1364–1369, the appendix's reading of Definition~\ref{def:z}**. The sentence:
+```text
+Two features claimed in \S\ref{sec:parity} are checkable here by inspection: \leaninline{typeISum} is the only
+functional through which \leaninline{Completion} reads the weighting, so no bilinear datum is expressible in the class;
+and \leaninline{twinRho} is a fixed function, not a quantified one, so every completion carries the same main term.
+```
+
+Corrected:
+```text
+Two features claimed in \S\ref{sec:parity} are checkable here by inspection: apart from its pointwise sign condition
+$a(n) \ge 0$, \leaninline{Completion} reads the weighting only through \leaninline{typeISum}, so no bilinear datum is
+expressible in the class; and \leaninline{twinRho} is a fixed function, not a quantified one, so every completion
+carries the same main term.
+```
+
+(Read 2026-11-30 at salt main `225dfee9`, where `main.tex` is byte-identical to the submitted `514fd3c5`.
+`Completion` (`Salt/Parity/Z.lean:61`) is the conjunction of `∀ n, 0 ≤ a n` and a bound on `typeIError`, whose body
+reads `a` only through `typeISum`. The first conjunct reads the weighting at every `n` and passes through no
+`typeISum`. Evaluation at `n` is a functional, and the appendix invites the check by inspection directly above the
+definition that shows the conjunct, so "the only functional" says more than the definition does. What the sentence
+concludes still holds: the sign condition is pointwise and not bilinear, so the class's definition carries no bilinear
+datum, and `twinRho` is a closed definition. §sec:parity's own statement is not affected, because it defines the class
+as the nonnegative weightings (:755–758). Copies: the docstring of `typeISum` (`Salt/Parity/Z.lean:48`) said the same
+and is corrected in the same change, with its line count kept. `docs/exploration/wall3-d4-ratified.md:300` quotes that
+docstring as it stood in a dated design record and is left as written. Found by kent's read of a proposed read record
+for this sentence; the record was dropped, and the sentence stays baselined.)

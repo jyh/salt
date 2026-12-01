@@ -522,13 +522,6 @@ theorem norm_MlamGrChiMask_le_split {q : ℕ} (χ : DirichletCharacter ℂ q) (t
       _ ≤ (y : ℝ) * ε := mul_le_mul_of_nonneg_left htail hy0
       _ = ε * (y : ℝ) := by ring
 
-/-- `log y → ∞` along ℕ, in eventual form. -/
-private lemma eventually_log_ge_lamMask (c : ℝ) :
-    ∀ᶠ y : ℕ in Filter.atTop, c ≤ Real.log y := by
-  have h : Filter.Tendsto (fun y : ℕ => Real.log (y : ℝ)) Filter.atTop Filter.atTop :=
-    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
-  exact h.eventually_ge_atTop c
-
 /-- **⟦D3⟧ THE DELIVERABLE — the damped twisted LIOUVILLE rate AT AN ARBITRARY MASK.**
 
 From the twisted μ-rate slot `MmuChiRate` through the landed fold `MlambdaChi_rate`, plus the
@@ -576,7 +569,7 @@ theorem MlamGrChiMask_rate (hMmu : MmuChiRate) (A : ℝ) (hA : 0 < A) {M : ℝ} 
               ‖MlamGrChiMask χ t mask r y‖
                 ≤ (C * (4 : ℝ) ^ A * M + 1) * y / (Real.log y) ^ A := by
     filter_upwards [Filter.eventually_ge_atTop 16, Filter.eventually_ge_atTop (x₀lam ^ 2),
-        eventually_log_ge_lamMask ((4 : ℝ) ^ (11 : ℕ))] with y hy16 hyx0 hlog4
+        eventually_log_ge ((4 : ℝ) ^ (11 : ℕ))] with y hy16 hyx0 hlog4
     intro q _ χ hq t ht mask r hr0 hr1 hmass htail
     have hLpos : 0 < Real.log y := lt_of_lt_of_le (by positivity) hlog4
     have hL0 : (0 : ℝ) ≤ Real.log y := hLpos.le
@@ -726,7 +719,7 @@ theorem MlamGrChiMask_rate_split (hMmu : MmuChiRate) (A : ℝ) (hA : 0 < A) :
               ‖MlamGrChiMask χ t mask r y‖
                 ≤ (C * (4 : ℝ) ^ A * M + 1) * y / (Real.log y) ^ A := by
     filter_upwards [Filter.eventually_ge_atTop 16, Filter.eventually_ge_atTop (x₀lam ^ 2),
-        eventually_log_ge_lamMask ((4 : ℝ) ^ (11 : ℕ))] with y hy16 hyx0 hlog4
+        eventually_log_ge ((4 : ℝ) ^ (11 : ℕ))] with y hy16 hyx0 hlog4
     intro M hM q _ χ hq t ht mask r hr0 hr1 hmass htail
     have hLpos : 0 < Real.log y := lt_of_lt_of_le (by positivity) hlog4
     have hL0 : (0 : ℝ) ≤ Real.log y := hLpos.le
@@ -849,7 +842,7 @@ theorem MlamGrChiMask_rate_split_graded (hMmu : MmuChiRate) (A : ℝ) (hA : 0 < 
               ‖MlamGrChiMask χ t mask r y‖
                 ≤ (C * (4 : ℝ) ^ A * M + 1) * y / (Real.log y) ^ A := by
     filter_upwards [Filter.eventually_ge_atTop 16, Filter.eventually_ge_atTop (x₀lam ^ 2),
-        eventually_log_ge_lamMask ((4 : ℝ) ^ (11 : ℕ))] with y hy16 hyx0 hlog4
+        eventually_log_ge ((4 : ℝ) ^ (11 : ℕ))] with y hy16 hyx0 hlog4
     intro M hM q _ χ hq t ht mask r hr0 hr1 hmass htail
     have hLpos : 0 < Real.log y := lt_of_lt_of_le (by positivity) hlog4
     have hL0 : (0 : ℝ) ≤ Real.log y := hLpos.le

@@ -1422,3 +1422,5 @@ o88-2026-11-28-030	papers/flagship/main.tex	ba61ee8f0387	Salt/Fulcrum/ChenCoroll
 o88-2026-11-28-031	papers/flagship/main.tex	ba61ee8f0387	Salt/BrunLower/TwinInstance.lean::twin_almost_prime	e36b69f9408c	paper	kent	2026-11-28
 o88-2026-11-28-032	papers/flagship/main.tex	2fbf1d59203c	Salt/Vk/GrowthPow.lean::zeta_zero_free_region_pow	a5e20f6fe2a1	paper	kent	2026-11-28
 o88-2026-11-28-033	papers/flagship/main.tex	83efe99e80fe	Salt/Fulcrum/Basic.lean::fulcrum_zero_real	41272d6ed85c	paper	kent	2026-11-28
+o88-2026-11-30-001	papers/witness/pi-overview-draft.md	65287af30509	Salt/Entropy/Chowla/BudgetCore.lean::budgetFloor	16544b0440c9	paper	kent	2026-11-30
+o88-2026-11-30-001	papers/witness/pi-overview-draft.md	65287af30509	Salt/Entropy/Chowla/BudgetFlat.lean::budgetFloorFlat	527bd65374bd	paper	kent	2026-11-30

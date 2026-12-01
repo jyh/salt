@@ -528,7 +528,7 @@ def LambdaChiSummatory (A : ℝ) : Prop :=
         ‖MlambdaChi χ t y‖ ≤ C * y / (Real.log y) ^ A
 
 /-- `log y → ∞` along ℕ, in eventual form. -/
-private lemma eventually_log_ge (c : ℝ) : ∀ᶠ y : ℕ in Filter.atTop, c ≤ Real.log y := by
+lemma eventually_log_ge (c : ℝ) : ∀ᶠ y : ℕ in Filter.atTop, c ≤ Real.log y := by
   have h : Filter.Tendsto (fun y : ℕ => Real.log (y : ℝ)) Filter.atTop Filter.atTop :=
     Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
   exact h.eventually_ge_atTop c

@@ -55,7 +55,7 @@ which discharges every `y₂`-gate the §8.3 chain asks for (`10 ≤ y₂`, `131
   gate lemmas).  `log_le_rpow_fifth` is the one growth fact the family needs.
 * **§3 — the `S1′` re-instantiation** (`prop21_uniform_at_scale_pin2`): `LambdaMass`'s
   `prop21_unconditional_uniform_absC` is ALREADY free-`y`; the pin-2 gates discharge its
-  three `y`-hypotheses EXACTLY (no `logpow4_le_sqrt_ev'` asymptotic is needed — `y₂ ≤ √X` is
+  three `y`-hypotheses EXACTLY (no `logpow4_le_sqrt_eventually` asymptotic is needed — `y₂ ≤ √X` is
   a numeral fact at the gate).  RE-INSTANTIATED, not cloned.
 * **§4 — FarStar at `y₂`, whole** (`farKfarStar2`, `far_kernel_bound_star2`,
   `far_mass_cancel2`, `far_kfar_star2_le`, `far_supF_bound2`, `hfar_star2`).  The exact
@@ -206,7 +206,7 @@ single hypothesis `exp 32768 ≤ k`:
 `η₂ ≤ 1/64`, `1/L < η₂`, `e ≤ y₂`, `131072 ≤ y₂`, `y₂ ≤ √k`, `√L ≤ y₂`, `y₂ ≤ k`.
 
 Compare `GradeConst.pin_basic64_strict`, whose `y = L⁴` analogues these replace verbatim in shape.
-The two that the old pin got only asymptotically — `y ≤ √X` (`logpow4_le_sqrt_ev'`) and
+The two that the old pin got only asymptotically — `y ≤ √X` (`logpow4_le_sqrt_eventually`) and
 `√(log X) ≤ y` — are NUMERAL facts here. -/
 theorem pin2_basic {k L : ℝ} (hk : pin2Gate ≤ k) (hL : L = Real.log k) :
     0 < k ∧ 32768 ≤ L ∧ 64 ≤ L ^ ((2 : ℝ) / 5) ∧ Real.log (ypin2 L) = L ^ ((2 : ℝ) / 5)
@@ -391,7 +391,7 @@ with the SAME `(C_E, C_R)` as the corpus pin — they are supplied by
 now literally `(log X)^{2/5}` (this is the E-slot of §6).
 
 Twin of `LambdaMass.prop21_uniform_at_scale_absC`; the ONLY differences are the pin and the
-fact that `y₂ ≤ √X` is a numeral fact here, so `logpow4_le_sqrt_ev'` is not needed. -/
+fact that `y₂ ≤ √X` is a numeral fact here, so `logpow4_le_sqrt_eventually` is not needed. -/
 theorem prop21_uniform_at_scale_pin2 :
     ∃ X₀ C_E C_R : ℝ, 0 ≤ C_E ∧ 0 ≤ C_R ∧
       ∀ (g : ℕ → ℂ), (∀ p, p.Prime → ‖g p‖ ≤ 1) → ∀ (t₀ : ℝ), ∀ X : ℝ, X₀ ≤ X →
@@ -446,45 +446,6 @@ private lemma far_ratio_calc2 {X s Q : ℝ} (hX : 0 < X) (hs : 0 < s) (hQ : 0 < 
   have hs' : s ≠ 0 := ne_of_gt hs
   have hQ' : Q ≠ 0 := ne_of_gt hQ
   field_simp
-
-/-- The pin's scale factor `(k+h)^{c₀} ≤ 9·k` (`GradeConst`'s private `pin_rpow_scale`,
-re-derived at the pin-2 gate). -/
-private lemma pin_rpow_scale2 {k h L c₀ : ℝ} (hk : pin2Gate ≤ k) (hL : L = Real.log k)
-    (hh : h = k / Real.sqrt L) (hc₀ : c₀ = 1 + 1 / L) :
-    (k + h) ^ c₀ ≤ 9 * k := by
-  obtain ⟨hk0, hL32, -, -, -, -, -, -, -, -, -, -, -⟩ := pin2_basic hk hL
-  have hkexp : Real.exp 32768 ≤ k := hk
-  have hL0 : (0 : ℝ) < L := by linarith
-  have hs0 : (0 : ℝ) < Real.sqrt L := Real.sqrt_pos.mpr hL0
-  have hs8 : (8 : ℝ) ≤ Real.sqrt L := by
-    have h64 : Real.sqrt 64 = 8 := by
-      rw [show (64 : ℝ) = 8 ^ 2 from by norm_num, Real.sqrt_sq (by norm_num)]
-    rw [← h64]; exact Real.sqrt_le_sqrt (by linarith)
-  have hh0 : (0 : ℝ) < h := by rw [hh]; positivity
-  have hkh0 : (0 : ℝ) < k + h := by linarith
-  have hk65 : (65 : ℝ) ≤ k := by linarith [Real.add_one_le_exp (32768 : ℝ)]
-  have hhk : h ≤ k / 8 := by
-    rw [hh, div_le_div_iff₀ hs0 (by norm_num)]; nlinarith
-  have hkh98 : k + h ≤ 9 / 8 * k := by linarith
-  have hlogkh : Real.log (k + h) ≤ 2 * L := by
-    have hsq : k + h ≤ k * k := by nlinarith
-    have h1 : Real.log (k + h) ≤ Real.log (k * k) := Real.log_le_log hkh0 hsq
-    rw [Real.log_mul hk0.ne' hk0.ne', ← hL] at h1
-    linarith
-  have he2 : Real.exp 2 ≤ 8 := by
-    exact_mod_cast Salt.Tactic.exp_nat_le_of_pow_le 2 (c := 8) (by norm_num)
-  have hfrac : (k + h) ^ (1 / L : ℝ) ≤ 8 := by
-    rw [Real.rpow_def_of_pos hkh0]
-    have hexp : Real.log (k + h) * (1 / L) ≤ 2 := by
-      rw [mul_one_div, div_le_iff₀ hL0]; linarith
-    calc Real.exp (Real.log (k + h) * (1 / L)) ≤ Real.exp 2 := Real.exp_le_exp.mpr hexp
-      _ ≤ 8 := he2
-  have hsplit : (k + h) ^ c₀ = (k + h) * (k + h) ^ (1 / L : ℝ) := by
-    rw [hc₀, Real.rpow_add hkh0, Real.rpow_one]
-  rw [hsplit]
-  calc (k + h) * (k + h) ^ (1 / L : ℝ) ≤ (9 / 8 * k) * 8 :=
-        mul_le_mul hkh98 hfrac (Real.rpow_nonneg hkh0.le _) (by linarith)
-    _ = 9 * k := by ring
 
 /-- **THE EXACT CANCELLATION AT `y₂` (`far_mass_cancel2`).**
 
@@ -735,7 +696,8 @@ theorem far_kfar_star2_le {d : ℕ → ℂ} (hd : ∀ p, p.Prime → ‖d p‖ �
   -- the amplitude × tail factor
   have hfac : (k + k / Real.sqrt L) ^ (1 + 1 / L) * (4 * (Real.sqrt L + 1) / Tstar2 k L)
       ≤ 9 * k * (8 * Real.sqrt L / (ypin2 L * k ^ eta2 L)) := by
-    have hsc : (k + k / Real.sqrt L) ^ (1 + 1 / L) ≤ 9 * k := pin_rpow_scale2 hk hL rfl rfl
+    have hsc : (k + k / Real.sqrt L) ^ (1 + 1 / L) ≤ 9 * k :=
+      pin_rpow_scale ((Real.exp_le_exp.mpr (by norm_num : (64 : ℝ) ≤ 32768)).trans hk) hL rfl rfl
     have hrat : 4 * (Real.sqrt L + 1) / Tstar2 k L
         ≤ 8 * Real.sqrt L / (ypin2 L * k ^ eta2 L) := by
       have hTeq : Tstar2 k L = ypin2 L * k ^ eta2 L := rfl
