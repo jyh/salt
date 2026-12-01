@@ -696,7 +696,7 @@ open scoped BigOperators
 /-- **The `log⁴ = o(√X)` threshold (∃-packaged).**  There is an `X₁` beyond which
 `(log X)⁴ ≤ √X/2` — the growth fact behind the middle window condition (b), obtained
 from `isLittleO_log_rpow_rpow_atTop` at exponents `4` and `1/2`. -/
-private lemma logpow4_le_sqrt_eventually :
+lemma logpow4_le_sqrt_eventually :
     ∃ X₁ : ℝ, ∀ X : ℝ, X₁ ≤ X → (Real.log X) ^ 4 ≤ Real.sqrt X / 2 := by
   have hlo : (fun x : ℝ => Real.log x ^ (4 : ℝ)) =o[atTop] fun x : ℝ => x ^ (1 / 2 : ℝ) :=
     isLittleO_log_rpow_rpow_atTop 4 (by norm_num : (0 : ℝ) < 1 / 2)

@@ -13932,10 +13932,10 @@ Against δ₀/2 ≈ 10⁻⁴⁹ the gap is ~10¹¹⁴. Ccc is exported only as
 0 < Ccc (from m4_door_meansq_carried) — no spine can rely on it small.
 Stronger than WALL A: no H-dependence at all.
 
-**THE NAMED REPAIR (the pivot: M4T0Discharge:716-718 vs Salt/MR/M4T0Discharge.lean:723 — the
+**THE NAMED REPAIR (the pivot: M4T0Discharge:646-648 vs Salt/MR/M4T0Discharge.lean:653 — the
 assembly capping each a2Mrow piece by the same (log X)^{-1/500}):** one
 factor of 1/M in the envelope's summand (or a strictly smaller exponent
-at Salt/MR/M4T0Discharge.lean:718 than Salt/MR/M4T0Discharge.lean:723) turns B·M ≥ K into B·M² ≥ K, whence
+at Salt/MR/M4T0Discharge.lean:648 than Salt/MR/M4T0Discharge.lean:653) turns B·M ≥ K into B·M² ≥ K, whence
 G² ≥ 2^38·18·K/log₂H → 0 — the wall becomes a FLOOR ON H, i.e. it
 CLOSES. **UNVERIFIED: whether the supply side can DELIVER the
 1/M-strengthened threshold** — a2RowsSum's honest magnitude in M and
@@ -15222,7 +15222,7 @@ VK-forgetting-class miss, now fenced: §6's header carries the counter-wave poin
 route (`thm_a2'` + `capFreeFloor3`) pays `q`-linear thresholds at TWO places:
 `m4_meansq_per_chi_gen`'s `32·((1/8)·log q + (1/4)·q + …) < loglog X`
 (`M4MeanSq.lean:671-675`) and the T₀-band's coefficient-700 twin
-(`M4T0Discharge.lean:316/:448/:580`).  At `q ≤ arcDen 12 H = (log H)^{12}` that IS
+(`M4T0Discharge.lean:246/:378/:510`).  At `q ≤ arcDen 12 H = (log H)^{12}` that IS
 F5 (fails ×9.79e4 at its best point; F4 repairs only the `(1/4)q` half of ONE of
 the two).  The erratum to the A4 STOP entry above: replace "meets M4DoorRow's two
 walls" with "meets the F5/F4 q-linear gates" — which is precisely the route the
@@ -18590,7 +18590,7 @@ THE PIN (honest): any SINGLE covering window must contain block 1
 (M4T0DatumDischarge:656/:579) whose left edge 𝒫₁ is K-invariant —
 no single-window instantiation is K-free.  THE PIVOT: the mask's
 (P,Q) is a DEVICE for two rows; the mass budget M is a free abstract
-parameter (LambdaChiMask:827's top-block C is K-free) — price the
+parameter (LambdaChiMask:820's top-block C is K-free) — price the
 mask PER BLOCK and the cover dissolves.  THE REPRICE, kernel (P6):
 windowMassConst 𝒫₁ 𝒬₁ · windowMassConst 𝒫₂ 𝒬₂ ≤ e^{52.5}·4^{1.05}·
 M^{2.1} — K-FREE (P1/P2: the loglog gaps are log(4M) and log M at
@@ -24084,7 +24084,7 @@ at all.**  My routing ask named objects the arc does not use.
 *scope to where the ANSWER lives, not the SUBJECT.*)
 
 **② WHERE `c` IS ACTUALLY CHOSEN — two sites, identical, and both DISCHARGE `hce` rather than
-assume it:** `StationHoist:195` and `SPartStation:773`, `set c : ℝ := 1 / (2 * Real.exp 1)`.
+assume it:** `StationHoist:112` and `SPartStation:773`, `set c : ℝ := 1 / (2 * Real.exp 1)`.
 **The station takes EXACTLY HALF the cap** (`c = (1/2)·(1/e)`), so cap and choice move together.
 📌 Of ~40 `hce : c ≤ 1/e` sites across 18 files, these two are the only ones that discharge it —
 ⇒ ***THE NUMERAL LIVES WHERE A HYPOTHESIS IS DISCHARGED, NOT WHERE IT IS DECLARED***, and grepping
@@ -25674,3 +25674,14 @@ composes `hErrSum_final` only: its main-energy bound is the named hypothesis `hM
 and `hPerE`, as the entry's own `general_BV_final` bullet already lists. The docstrings of
 `PerEEngine.lean` (module header and theorem), `ErrFold.lean` and `ConductorDescent.lean` now say
 so (O88).
+
+## ROUTE 1 -- `Kc`'s sharp figure is for `exp(4π²)`, not `exp 40` (2026-11-30)
+
+The 2026-08-02 10:49 PDT entry above (ROUTE 1 — `Kc`) says the product is "`≈ 4.49·10^68 = 2^228.2`"
+and that "the sharp figure, with `exp 40 ≈ 2.354·10^17`, is `2^221.7`; the `3^40` slack costs 6.5
+bits". With `K = exp 40`, as that sentence says, `32·exp 40·(2^35)²·500^10` is `2^222.37`, and the
+`3^40` slack is 5.69 bits (`exp 40 = 2^57.71`, `3^40 = 2^63.40`). `2^221.7` is the figure for
+`K = exp(4π²) = e^39.478`, the witness of the 10:22 entry above (`2^221.61`); the sentence carried it onto
+`exp 40`. The product `2^5·3^40·2^70·500^10` is `4.485·10^68 = 2^228.06`, so `2^228.2` holds as a ceiling,
+310.9 bits under `2^539`. The module comment of `Salt/Entropy/Chowla/GoldbachEnergyKc.lean` gives the
+computed figures since salt #871 (O88). Found in h2c's read of #871.
