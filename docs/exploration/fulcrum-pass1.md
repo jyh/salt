@@ -62,7 +62,7 @@ L6 ASSEMBLY + POSITIVITY (WP7, unbuilt): κS₁·(L′/L)² = x𝔖C(α) — the
 
 L7 QUANTITY CASH-OUT (WP7): each witness q > Q yields a twin pair > q^300/2 > Q via twin_survivor_of_pos (TwinDoor.lean:204-223, LANDED, consumes NO Siegel input) + the unbuilt B-class ∀n∃x door lemma (template: Chen H-glue, Salt/Chen/Assembly.lean:434-449 → Set.infinite_of_forall_exists_gt; chen_headline is the plumbing proof-of-life, ChenTheorem.lean:38) + the carrier bridge S⁽³⁾ → p1PrimeSum. F's ∀Q∃q>Q is consumed HERE and nowhere else. The retired TwinTypeII door (TwinDoor.lean:182-184, :270) is NOT used — HB supply is windowed (glue L2 :51-53). Slack: extraction is per-window, needs exactly the floor quantity.
 
-WALLS (non-contradiction): F is character-sighted; the TwinBar walls (WallUnconditional.lean:56-62, tolerant-Φ genre; 2log2 < 2 bar) are inapplicable by the non-contradiction triple (SiegelTwin.lean:29-48, incl. the ZFR carve-out at :44-48) — verified by both refuters at file grade.
+WALLS (non-contradiction): F is character-sighted; the TwinBar walls (WallUnconditional.lean:56-64, tolerant-Φ genre; 2log2 < 2 bar) are inapplicable by the non-contradiction triple (SiegelTwin.lean:29-48, incl. the ZFR carve-out at :44-48) — verified by both refuters at file grade.
 
 COMPARISON PATH (not sufficiency): IMSZ ⟹ F needs the compactness gadget (refuter R2, unwritten, load-bearing twice). A T-BAL failure degrades 'strictly weaker' bookkeeping, never sufficiency of F itself — but see risk 1 for the honest coupled-failure phrasing.
 

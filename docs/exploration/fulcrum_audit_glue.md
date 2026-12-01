@@ -148,7 +148,7 @@ CONSTRAINTS the designers must respect:
    binder on a countable quality sequence.
 4. F must stay CHARACTER-SIGHTED (a statement about zeros of L(·,χ)). The TwinBar
    walls kill every tolerant route: `no_parity_beating_certificate_unconditional`
-   (TwinBar/WallUnconditional.lean:56-62, unconditional) and the enlarged
+   (TwinBar/WallUnconditional.lean:56-64, unconditional) and the enlarged
    second-moment bar J₁+J₂ ≤ 2log2·I₂ with 2log2 < 2
    (Enlarged.lean:160, Impossibility.lean:161). Non-contradiction triple:
    SiegelTwin.lean:29-48 (blindness vs sight; MmuRate ζ-governed stays true;
