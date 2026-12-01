@@ -369,20 +369,6 @@ threshold, four data.  The dilated window is entered as in
 `SPartStation.seam_ball_leg_station_M_gen` — the gate `D·(X_w+1) ≤ X−1` puts every `⌊k/d⌋`
 above the wide window's floor `X_w ≥ √X`. -/
 
-/-- The floor of a real quotient dominates any `z` one unit below it (Nat division) — the
-dissection's window arithmetic.  A private clone of `SPartStation`'s own (`private` there). -/
-private lemma t0d_le_natDiv_of_le {k d : ℕ} {z : ℝ} (hd : 1 ≤ d)
-    (h : z + 1 ≤ (k : ℝ) / (d : ℝ)) : z ≤ ((k / d : ℕ) : ℝ) := by
-  have hd0 : (0 : ℝ) < (d : ℝ) := by exact_mod_cast hd
-  have hmod : (d : ℝ) * ((k / d : ℕ) : ℝ) + ((k % d : ℕ) : ℝ) = (k : ℝ) := by
-    exact_mod_cast Nat.div_add_mod k d
-  have hlt : ((k % d : ℕ) : ℝ) < (d : ℝ) := by
-    exact_mod_cast Nat.mod_lt k (show 0 < d by omega)
-  have h2 : (k : ℝ) / (d : ℝ) - 1 < ((k / d : ℕ) : ℝ) := by
-    rw [sub_lt_iff_lt_add, div_lt_iff₀ hd0]
-    nlinarith
-  linarith
-
 /-- **THE PIECE'S CENTRE BOUND, FULLY REDUCED** (`piece_center_of_wide`).  §4 ∘ the hoisted
 wide supply: at every scale `k` above `X−1` and below `N`, the piece's twisted partial sum is
 
@@ -438,7 +424,7 @@ theorem piece_center_of_wide (Y : ℝ → ℝ) :
   have hdD' : (d : ℝ) ≤ (D : ℝ) := by exact_mod_cast hdD
   have hd0 : (0 : ℝ) < (d : ℝ) := by exact_mod_cast hd1
   have hulow : Xw ≤ ((k / d : ℕ) : ℝ) := by
-    refine t0d_le_natDiv_of_le hd1 ?_
+    refine le_natDiv_of_le hd1 ?_
     rw [le_div_iff₀ hd0]
     have h1 : (Xw + 1) * (d : ℝ) ≤ (Xw + 1) * (D : ℝ) :=
       mul_le_mul_of_nonneg_left hdD' (by linarith)

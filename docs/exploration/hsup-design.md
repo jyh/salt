@@ -890,7 +890,7 @@ SmallStones:154 as sources); **R2 [C; THE JYH GATE] the y re-pin
 log y = L^{2/5}** — parallel pin family RECOMMENDED (~1500–3000; in-place =
 statement changes on landed binders, Fable/JYH tier, NOT recommended — the
 hSup station rides the same pin and must not move). The re-pin is mostly
-RE-INSTANTIATION: LambdaMass:243's S1′ is ALREADY free-y (gates hold at
+RE-INSTANTIATION: LambdaMass:221's S1′ is ALREADY free-y (gates hold at
 exp(L^{2/5})); FarStar's far_mass_cancel residual is e^{−2} at ANY y;
 widthKampBr IMPROVES. R1+R3 alone leave farErr divergent (the certificate
 pair, not the closure); R2 closes: farErr ≈ 8C′·L^{−3/20} ≤ L^{−2θ} at
