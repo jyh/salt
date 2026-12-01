@@ -205,28 +205,6 @@ theorem mult_shiu_MS_EXIT_const :
 
 /-! ### THE STONE — the S1′ representation with the constants BEFORE the datum -/
 
-/-- **The `log⁴ = o(√X)` threshold (∃-packaged)** — `Prop21Uniform`'s private helper
-`logpow4_le_sqrt_ev`, re-stated verbatim here (a `private` declaration is not visible
-across modules).  There is an `X₁` beyond which `(log X)⁴ ≤ √X/2`. -/
-private lemma logpow4_le_sqrt_ev' :
-    ∃ X₁ : ℝ, ∀ X : ℝ, X₁ ≤ X → (Real.log X) ^ 4 ≤ Real.sqrt X / 2 := by
-  have hlo : (fun x : ℝ => Real.log x ^ (4 : ℝ)) =o[Filter.atTop] fun x : ℝ => x ^ (1 / 2 : ℝ) :=
-    isLittleO_log_rpow_rpow_atTop 4 (by norm_num : (0 : ℝ) < 1 / 2)
-  have hbound := hlo.bound (show (0 : ℝ) < 1 / 2 by norm_num)
-  rw [Filter.eventually_atTop] at hbound
-  obtain ⟨a, ha⟩ := hbound
-  refine ⟨max a 1, fun X hX => ?_⟩
-  have hXa : a ≤ X := le_trans (le_max_left _ _) hX
-  have hX1 : (1 : ℝ) ≤ X := le_trans (le_max_right _ _) hX
-  have hlogXnn : (0 : ℝ) ≤ Real.log X := Real.log_nonneg hX1
-  have hkey := ha X hXa
-  have h1nn : (0 : ℝ) ≤ Real.log X ^ (4 : ℝ) := Real.rpow_nonneg hlogXnn 4
-  have h2nn : (0 : ℝ) ≤ X ^ (1 / 2 : ℝ) := Real.rpow_nonneg (by linarith) _
-  rw [Real.norm_of_nonneg h1nn, Real.norm_of_nonneg h2nn,
-    show (4 : ℝ) = ((4 : ℕ) : ℝ) by norm_num, Real.rpow_natCast,
-    ← Real.sqrt_eq_rpow] at hkey
-  linarith [hkey]
-
 /-- **A-7b (ii) — `prop21_unconditional_uniform_absC`: the S1′ representation with the
 E-constants outside the `X`-quantifier AND outside the datum.**  The A-9-ready form of
 `prop21_unconditional_uniform`: ONE triple `(X₀, C_E, C_R)` valid for EVERY 1-bounded
@@ -252,7 +230,7 @@ theorem prop21_unconditional_uniform_absC :
           + C_R * (X / Real.log X) * Real.log y := by
   -- ALL THREE constants are obtained BEFORE the datum and before any scale is named
   obtain ⟨Cc, hCc0, hCbound⟩ := shortInterval_vonMangoldt_le
-  obtain ⟨X₁, hX₁⟩ := logpow4_le_sqrt_ev'
+  obtain ⟨X₁, hX₁⟩ := logpow4_le_sqrt_eventually
   obtain ⟨C_E, hCEall⟩ := mult_shiu_MS_EXIT_const
   refine ⟨max X₁ 17179869184, max C_E 0, 32 * Cc, le_max_right _ _, by linarith, ?_⟩
   intro g hg t₀ X h c₀ y η hXlb hh hc₀ hη hc' hy10 hyX hygate
@@ -330,7 +308,7 @@ theorem prop21_uniform_at_scale_absC :
               / Real.log (X + X / Real.sqrt (Real.log X))) * Real.log (Real.log X ^ 4)
           + C_R * (X / Real.log X) * Real.log (Real.log X ^ 4) := by
   obtain ⟨X₀, C_E, C_R, hCE0, hCR0, hbound⟩ := prop21_unconditional_uniform_absC
-  obtain ⟨X₁, hX₁⟩ := logpow4_le_sqrt_ev'
+  obtain ⟨X₁, hX₁⟩ := logpow4_le_sqrt_eventually
   refine ⟨max (max X₀ X₁) (Real.exp 2), C_E, C_R, hCE0, hCR0, ?_⟩
   intro g hg t₀ X hXlb
   have hX₀ : X₀ ≤ X := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hXlb
