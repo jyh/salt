@@ -70,7 +70,7 @@ open Finset
 /-! ## Part A — the self-improvement engine (pure `ℝ`) -/
 
 /-- **The self-improvement engine.**  If a nonnegative `J` satisfies the
-strictly-sublinear self-bound `J ≤ 4K · J^{1−θ}` with `0 < θ ≤ 1` and `4K ≥ 1`,
+strictly-sublinear self-bound `J ≤ 4K · J^{1−θ}` with `0 < θ` and `4K ≥ 1`,
 then `J` is bounded by the **`x`-free constant** `(4K)^{1/θ}`.  This is the exact
 mechanism of Vaughan's `S₂ ≥ S₁` case: `J ≤ 4S₂ ≤ 4K·J^{1−θ}` forces
 `J^θ ≤ 4K`, i.e. `J ≤ (4K)^{1/θ}`. -/

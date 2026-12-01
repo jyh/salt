@@ -207,6 +207,14 @@ correctness actually lives in a classical proof, and show that the
 marginal cost of full verification has fallen from person-years to
 person-days of attention. Two challenges remain: …"*
 
+<!-- Note, 2026-11-30 (O88): this sample was written before the taxonomy
+(docs/writeup/taxonomy.md, 2026-07-15) and the priority surveys. "Essentially
+all at the interfaces between subsystems" does not survive the taxonomy: 43 of
+the 78 catches are interface catches; the integration phase is 21 of 23 and the
+build phase 22 of 55. "Essentially never done" carries no date; the 2026-08-11
+survey's row 4 fences any sieve-theory priority sentence. The same sample sits
+in papers/flagship/floor-chen-seed.tex, which carries the same note. -->
+
 Calibration rules for both: state up front that no new theorems were proven
 (the frontier claim is about *method*, not results); anchor every speed
 claim to cost-of-attention (person-days of human decision points, tokens,

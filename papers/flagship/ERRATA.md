@@ -572,3 +572,124 @@ carry a `Co-Authored-By` line naming Claude; 173 carry none, 67 of them from Jul
 
 (The manuscript's own Appendix A, :1155–1157, already says *"no declaration in the corpus asserts the minimality
 claimed for it in §sec:fulcrum"*; F1, F3, F7, F8 and F10 are where the body contradicts it.)
+
+**F34. :161–162 (abstract), :220–221 (overview), :287–288 (§ how do we know), the corpus size**. The sentences:
+```text
+The corpus is $324{,}724$ lines of Lean across $751$ files, ...
+The corpus is $324{,}724$ lines of Lean~4 over \textsf{mathlib} \cite{mathlib}, in $751$ files, built by $1034$ commits; ...
+```
+
+Corrected, at the manuscript's own key:
+```text
+The corpus is $633{,}618$ lines of Lean across $1{,}109$ files (at the key commit 244ba62; 666,378 lines across 1,167
+files at the submitted commit 514fd3c5), ...
+The corpus is $633{,}618$ lines of Lean~4 over \textsf{mathlib} \cite{mathlib}, in $1{,}109$ files, built by $1{,}855$
+commits (at the key commit 244ba62; 666,378 lines, 1,167 files and 2,141 commits at the submitted commit 514fd3c5); ...
+```
+
+(Counted 2026-11-28 by `git archive <commit> Salt | tar -x` and `wc -l` over the `.lean` files under `Salt/`, and
+again by a second script; the commits by `git rev-list --count <commit>`, which gives 1,034 at the parent of 3f551ee6,
+and 1,035 at 3f551ee6 itself. The key commit is 244ba622907f8824f9326a074b05320f65efdf2a, which is not on main's history.
+The printed figures are exact at 3f551ee6, 2026-07-20, whose commit message includes
+"number-refresh 324724 ln/751 files/1034 commits/255 catches"; they were not refreshed for 244ba62 or for submission,
+although the staleness was recorded before submission (at 514fd3c5: docs/exploration/pi-prep-0731.md:399, item G6,
+"MISSING (refresh)", and docs/exploration/pi-package-0803.md:298, 1,847 commits then). The "256 numbered entries"
+beside them, :221–222 with copies at :274 and :920, is the ledger's highest catch number rather than a count;
+CAMPAIGNS.md at 244ba62 says 255, and later catches reuse numbers below 256. Copies: the three places above and the
+Zenodo record 10.5281/zenodo.23106948's description, which quotes 324,724 and 751 and gives no commit count; the
+record is his to change.)
+
+**F35. :306–309, how do we know**. The sentence:
+```text
+The kernel itself is the one residual mechanical trust, and it is checkable: before submission every declaration is
+replayed through \texttt{leanchecker}, the toolchain's standalone proof checker, independently of the elaborator and
+build cache that produced it.
+```
+
+Corrected:
+```text
+The kernel itself is the one residual mechanical trust, and it is checkable: on 2026-08-02 the corpus's 1,097 content
+modules were replayed through \texttt{leanchecker}, the toolchain's standalone checker, with no rejection. The replay
+of \texttt{Salt.Maynard} ran out of memory, so its declarations were checked by the build's kernel and not replayed by
+\texttt{leanchecker}; the root module, which declares nothing, also ran out of memory. The re-run at the submitted
+commit is not recorded.
+```
+
+(At salt 514fd3c5: docs/blueprints/flags.md:18960 ("1097/1097 content modules PASS") and :19459 (the Salt-root and
+Maynard solo replays "OOM-killed AGAIN"); docs/exploration/pi-package-0803.md:397 lists the posting-head re-run as a
+step to do; docs/reports/lean4checker-local-1.md:76 says default-mode `leanchecker <module>` replays only the
+declarations the module itself adds, so the 10 declarations of Salt/Maynard.lean were not replayed, and the replays of
+the modules that import it do not replay them either. flags.md:19459 records Salt.Maynard as validated "TRANSITIVELY"
+because its importers' replays passed; by lean4checker-local-1.md:76 that reading does not hold. At the submitted commit
+514fd3c5, Salt/Maynard.lean was last changed on 2026-07-07 (`git log 514fd3c5 -- Salt/Maynard.lean`; main has changed it
+since, on 2026-10-26), so its 10 declarations are the same at the replay and at submission; Salt.lean
+has no line but its header comment and its imports. No workflow or script under .github/ or scripts/ runs leanchecker
+on this corpus. Copies: :308 only; the Zenodo description does not mention leanchecker.)
+
+**F36. :637–639, :643–644 and :667, the master estimate's inputs**. The sentences:
+```text
+Formalization exposed that the classical route's $\tau$-crude majorant is \emph{provably} insufficient at the needed
+generality (its concentration pattern is unexcludable by pattern-blind tools; ledger entry \#251), so the corpus proves
+the required conclusion directly on an exact identity: [...] its support is classified, and eleven family estimates
+(each with explicit absolute constants; nine landed at first attempt) price every class.
+The cover of the eleven families is itself a kernel-checked theorem---no case can have been forgotten---[...]
+```
+
+Corrected:
+```text
+Formalization exposed that the classical route's $\tau$-crude majorant cannot be shown sufficient at the needed
+generality by pattern-blind tools (ledger entry \#251, a provability-level argument: those tools cannot exclude its
+worst concentration pattern), so the corpus proves the required conclusion directly on an exact identity: [...] its
+support is classified, and thirteen row estimates and three class bounds (each with explicit absolute constants) price
+every class.
+The cover of those thirteen rows and three classes is itself kernel-checked---no case can have been
+forgotten---[...]
+```
+
+(Read 2026-11-28 at salt main `9a14110f`, where `main.tex` is byte-identical to the submitted `514fd3c5`. The proof of
+`hb_l2c_master_unconditional` (`Salt/HB/L2cMasterUncond.lean:85`) consumes thirteen row estimates, `r1` to `r13`, and
+`EL_uncov_bound_unconditional`, which bounds the `E_L` residual over the cover `ELodd_cover'` by three class bounds
+(`EL_TmirrorT2_bound`, `L2cMid_bound`, `cPairSum_bound_unconditional`). The cover is three lemmas, `ELodd_cover`,
+`E_R_cover` and `ELodd_cover'` (for the residual), with the parity split `EL_le_ELodd_add_even`, which routes the even
+class to `r7`; hence "kernel-checked" in place of "a kernel-checked theorem". Each of the sixteen bounds states a
+numeral constant (in `EL_T1_bound` it is `T1Cmain`, defined as `2 ^ 30`). The "eleven" was already stale when the master
+landed: the landing commit `ff33b1d1` (2026-07-19) says "from all eleven rows", and its proof consumes thirteen. Two of
+the thirteen were added by amendment that day: `r13` (`ER_wJunk_bound`) and `r7` (`EL_evenCorner_bound`). By the
+arithmetic that closes, the eleven are the freeze's §S4 table (`docs/exploration/l2c-freeze.md:58`) without its
+T2-mirror row, which never landed as a row; no record states this. The "nine landed at first attempt" clause counts
+within those eleven, and it is dropped here rather than re-measured. No Lean statement asserts that the majorant is
+insufficient. Ledger entry \#251 (`docs/blueprints/flags.md:11542`) calls its argument "provability-level". The freeze's
+wording guard (`l2c-freeze.md:146`) calls such claims "worst-pattern PROVABILITY claims, not truth-level lower bounds"
+and allows "no strengthening", and it records that the Siegel pattern's existence is open. The emphasised *provably*
+reads as a proof of insufficiency, and a main clause without the tools' scope reads as one too, so the scope sits in the
+main clause. Not affected: the theorem's statement, its constants and every Lean name. Copies: :643–644 and :667 here.
+`Salt/HB/L2cMaster.lean:23` ("the eleven landed `E_L`/`E_R` rows") and `docs/reports/dichotomy-day-report.md:31`
+("eleven family rows") are corrected by a separate change. The facts are from math's read of 2026-11-28; the author of
+this entry checked each at the object.)
+
+**F37. :1364–1369, the appendix's reading of Definition~\ref{def:z}**. The sentence:
+```text
+Two features claimed in \S\ref{sec:parity} are checkable here by inspection: \leaninline{typeISum} is the only
+functional through which \leaninline{Completion} reads the weighting, so no bilinear datum is expressible in the class;
+and \leaninline{twinRho} is a fixed function, not a quantified one, so every completion carries the same main term.
+```
+
+Corrected:
+```text
+Two features claimed in \S\ref{sec:parity} are checkable here by inspection: apart from its pointwise sign condition
+$a(n) \ge 0$, \leaninline{Completion} reads the weighting only through \leaninline{typeISum}, so no bilinear datum is
+expressible in the class; and \leaninline{twinRho} is a fixed function, not a quantified one, so every completion
+carries the same main term.
+```
+
+(Read 2026-11-30 at salt main `225dfee9`, where `main.tex` is byte-identical to the submitted `514fd3c5`.
+`Completion` (`Salt/Parity/Z.lean:61`) is the conjunction of `∀ n, 0 ≤ a n` and a bound on `typeIError`, whose body
+reads `a` only through `typeISum`. The first conjunct reads the weighting at every `n` and passes through no
+`typeISum`. Evaluation at `n` is a functional, and the appendix invites the check by inspection directly above the
+definition that shows the conjunct, so "the only functional" says more than the definition does. What the sentence
+concludes still holds: the sign condition is pointwise and not bilinear, so the class's definition carries no bilinear
+datum, and `twinRho` is a closed definition. §sec:parity's own statement is not affected, because it defines the class
+as the nonnegative weightings (:755–758). Copies: the docstring of `typeISum` (`Salt/Parity/Z.lean:48`) said the same
+and is corrected in the same change, with its line count kept. `docs/exploration/wall3-d4-ratified.md:300` quotes that
+docstring as it stood in a dated design record and is left as written. Found by kent's read of a proposed read record
+for this sentence; the record was dropped, and the sentence stays baselined.)

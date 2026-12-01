@@ -42,10 +42,13 @@ cite is classed:
   GONE       a cite that would be REPORTED (its line was edited or deleted) whose citing file at HEAD no longer
              carries it: the sentence was deleted, or the number dropped for a name. Decided on HEAD's citing text:
              the exact cite text occurs 0 times there, and every cite of that target it does carry was written at
-             BASE or by this tool, so a number REPLACED by hand stays REPORTED, and so does a removal beside a cite
-             written fresh into the same target. Never a cite into a RENAMED or deleted target: that stays REPORTED.
-             Printed and counted, never stale (math's batch 23: prose deleted with the copy it described cited two
-             root lines the same edit changed)
+             BASE or vouched for by this tool's own checks (the re-key of a cite read DONE, the image of a range read
+             HAND), so a number REPLACED by hand stays REPORTED, and so does a removal beside a cite written fresh
+             into the same target, a number this tool only WOULD write included (an AMBIGUOUS cite's, a re-key still
+             owed). Never a cite into a RENAMED or deleted target, never a list that RUNS ON, and never while a bare
+             member of the cite's sentence that this edit moved still stands in the citing file (by counts): those
+             stay REPORTED. Printed and counted, never stale (math's batch 23: prose deleted with the copy it
+             described cited two root lines the same edit changed)
   AMBIGUOUS  a bare leaf shared by several files: not re-keyed, counted; one the EDITED file's map would move
              or report is PRINTED with that file and its class (`write the path and it is read`), never
              rewritten and never counted stale (h2c's census, 11-05: 27 of 98 such cites meant the moved file)
@@ -57,10 +60,17 @@ cite is classed:
              (`X.lean:5025 · :5332 _gk`), whose line this edit moved or edited: PRINTED with the number the cite's
              file maps it to (or `read by hand`), never rewritten, never counted stale, because a member can mean a
              file named earlier. Read through the cite's line and up to 3 more lines of its paragraph, stopping at
-             the next named cite (a capitalised `Word :N` only when Word is a tracked `.lean` stem); one HEAD already
+             the next named cite (a capitalised `Word :N` only when Word is a tracked `.lean` stem); it belongs to
+             the LAST cite this run matched before it, so it is printed ONCE, by that cite, and only if that cite reads
+             members (a REPORTED or PINNED cite and a run-on list read none; an AMBIGUOUS cite reads them on each
+             candidate file this edit touched, `IF it means` that file), and never when it is that
+             cite's own number (the cite's row carries it); one HEAD already
              carries re-keyed after the same words is not printed (h2c on
              salt #636, #641, #642: the cycle moved the head cite and left these, so a sentence cited one file at
-             two trees). The author keys each by the name beside it or by its writing commit.
+             two trees). The author keys each by the name beside it or by its writing commit. After a cite read
+             GONE, a moved member that no longer stands as written is printed too, unless HEAD's citing file carries
+             its re-key more often than BASE did (by counts: the cleared sentence is not read again, so a member
+             re-keyed by hand to a wrong number would otherwise pass unprinted).
 
 A DECLARED PIN (the helm's XF ruling, 2026-11-05) pins part of any text page: a row of `.rekey-pins` names the page, a
 phrase that must occur exactly once in it (whitespace-flattened), a scope (`page`, `below` the phrase, or the
@@ -128,14 +138,34 @@ LIMITS = ("LIMITS: .lean targets only; forms Leaf.lean:N and :N–M / :N-M, and 
           "changed only by this tool's re-key of a cite inside it counts as unchanged (NESTED); a cite already WRONG at "
           "BASE moves with its line and stays wrong (the map is faithful to the number, not to the name the sentence "
           "gives: salt #636, QUEUE-ARCHIVE :5654 and :1586); a BARE member is printed, never rewritten, read only through "
-          "its paragraph's next 3 lines and only up to the next named cite (a `Word :N` stops it only when Word is a .lean stem), and mapped on the cite's file whatever "
+          "its paragraph's next 3 lines and only up to the next named cite (a `Word :N` stops it only when Word is a .lean stem), "
+          "owned by the LAST cite this run matched before it: never printed when it is that cite's own number, printed once "
+          "when that cite lists it, and not printed when that cite reads no members (a cite read REPORTED or PINNED "
+          "and a run-on list read none: the cite's own row or its pin carries the sentence; an AMBIGUOUS cite reads its members "
+          "on each candidate file this edit touched that kept or moved the cite's own line, one row per such file; a cite of a file "
+          "this edit did not touch still lends its number and the members after it to the cite before it), and mapped on the cite's file whatever "
           "file the sentence means (a member already wrong at BASE prints its moved line, not the name's: salt #641, "
           ":6062 _gk_kwide); a HAND range is checked at its two endpoints only, never its interior; an INTERIOR "
           "range is not checked at all: its endpoints did not move and its interior changed, so rc 0 says nothing about "
           "whether it still spans what its sentence means (read each printed INTERIOR row by hand); a GONE cite is "
           "decided inside its own citing file only: a sentence MOVED to another file takes its stale cite with it "
           "unread (a cite written fresh at HEAD is not checked), a citing file deleted or renamed stays REPORTED, a "
-          "cite into a renamed or deleted TARGET stays REPORTED, and one of two identical cites removed stays REPORTED.")
+          "cite into a renamed or deleted TARGET stays REPORTED, one of two identical cites removed stays REPORTED, a "
+          "list that runs on (`:N, K` / `:N/:K`) is never cleared, even when its sentence was deleted whole, and a "
+          "deleted sentence that also cites a SHIFTED (not edited) line is cleared only for its edited-line cite (the "
+          "shifted one stays RE-KEYED, or REPORTED under --apply); a bare member of a cleared cite's sentence is "
+          "checked by COUNT, a text heuristic: the cite stays REPORTED while HEAD's citing file carries that moved "
+          "`:N` more often than BASE did less the cleared cites that carried it, so the same `:N` removed elsewhere in "
+          "the file can clear it, one written fresh elsewhere can hold it, and a member kept in a form BARE does not "
+          "read (prose `line N`) is not seen; the own number of a later cite this run matched is that cite's and holds "
+          "nothing, but a member AFTER such a later cite still holds the cleared cite (the nearest cite is a guess, and "
+          "this hold is not cleared on a guess), and so does the number of a later cite of a file this edit did not "
+          "touch; a moved member of a cleared cite that those counts read as not standing "
+          "never holds the run, re-keyed by hand right or wrong: it is PRINTED as a BARE row unless HEAD's citing file "
+          "carries its re-key more often than BASE did, by COUNT again, so a sentence deleted whole prints it too (and "
+          "so do the two cleared cases just named: the same `:N` removed elsewhere, the member kept as prose), a "
+          "re-key of the same number written elsewhere in the file hides it, and a member whose own line was edited "
+          "is always printed.")
 
 
 LAST = {}                     # the last --apply's record verdicts (read by the self-test)
@@ -309,10 +339,10 @@ NAMED_ANY = re.compile(r"(?:[A-Za-z0-9_./-]+\.(?:lean|md|txt|py|tex|tsv|json|yml
 BARE_LINES = 3
 
 
-def bare_members(m, nb, text, mt, head_text, rep, stems=None):
-    """[(member text, class, new member or None)] for the bare `:N` members after cite match `mt` whose line this
-    edit moved or edited (RE-KEYED / REPORTED by `span_class`). KEPT and past-the-end members are not listed, and
-    neither is a member HEAD already carries re-keyed after the same words (a hand fix: DONE)."""
+def bare_moved(m, nb, text, mt, stems=None):
+    """(region, [(match in region, class, new member or None)]): the text after cite match `mt` that bare members
+    are read from (it starts at `mt.end()`), and the bare `:N` members in it whose line this edit moved or edited
+    (RE-KEYED / REPORTED by `span_class`). KEPT and past-the-end members are not listed."""
     end = text.find("\n", mt.end())
     end = len(text) if end < 0 else end
     for _ in range(BARE_LINES):
@@ -332,6 +362,14 @@ def bare_members(m, nb, text, mt, head_text, rep, stems=None):
         c, new = span_class(m, nb, a, b, bm.group(3) is not None)
         if c in ("RE-KEYED", "REPORTED"):
             moved.append((bm, c, (":" + str(new[0]) + (f"{bm.group(3)}{new[1]}" if bm.group(3) else "")) if new else None))
+    return region, moved
+
+
+def bare_members(m, nb, text, mt, head_text, rep, stems=None):
+    """[(place in `text`, member text, class, new member or None)] for the bare `:N` members after cite match `mt`
+    whose line this edit moved or edited (`bare_moved`), less any member HEAD already carries re-keyed after the same
+    words (a hand fix: DONE). The place is the member's colon, which `census` uses to say WHOSE member it is."""
+    region, moved = bare_moved(m, nb, text, mt, stems)
 
     def rebuilt(upto):                              # region[:upto] with every moved member before it re-keyed
         out, at = [], 0
@@ -345,7 +383,7 @@ def bare_members(m, nb, text, mt, head_text, rep, stems=None):
         if newm and head_text is not None and any(h + rebuilt(bm.end()) in head_text
                                                    for h in {mt.group(0), rep or mt.group(0)}):
             continue                                # HEAD carries it re-keyed after the same words: DONE
-        out.append((bm.group(0), c, newm))
+        out.append((mt.end() + bm.start(), bm.group(0), c, newm))
     return out
 
 
@@ -492,7 +530,7 @@ def census(root, base, head, published=PUBLISHED):
     for f in renamed:
         maps[f] = {}
     via = nested_map(root, base, head, edited, maps, nbase, leaves)
-    rows, cls, bare = [], Counter(), []
+    rows, cls, bare, seen = [], Counter(), [], {}
     pins = declared_pins(root, base)
     for page in sorted(set(pins) - set(files)):          # a row for a page BASE lacks is stale: say so (h2c on #634)
         cls["REPORTED"] += 1
@@ -517,6 +555,7 @@ def census(root, base, head, published=PUBLISHED):
                 pre = mt.group(1)
                 if pre and not f.endswith(pre + leaf):
                     continue
+                seen.setdefault(src, []).append((mt.start(), mt.end()))   # every cite this run MATCHES, whatever its class
                 if road:
                     cls["PINNED"] += 1
                     rows.append(dict(src=src, target=f, cite=mt.group(0), cls="PINNED", new=None, road=road))
@@ -538,6 +577,15 @@ def census(root, base, head, published=PUBLISHED):
                         rows.append(dict(src=src, target=f, cite=mt.group(0), cls="AMBIGUOUS", new=rep,
                                          why=f"bare leaf shared by {leaves[leaf]} files; IF it means {f}: {c}; "
                                              f"write the path and it is read", nested=False, runon=False))
+                    if c in ("KEPT", "RE-KEYED", "INTERIOR"):   # its members, read on THIS candidate file like its own
+                        if head_src is None:                    # number (owning them and reading none left a moved
+                            head_src = show(root, head, src)    # member on no file: the second read of salt #876)
+                        for at, mem, mc, newm in bare_members(maps[f], nbase[f], text, mt, head_src, rep, stems):
+                            bare.append(dict(src=src, target=f, cite=f"{mt.group(0)} … {mem}", cls="BARE", new=newm,
+                                             why=f"a bare member after a cite of a bare leaf shared by {leaves[leaf]} files; "
+                                                 f"IF it means {f}: {mc}; write the path, and key the member by its "
+                                                 "name or its writing commit", nested=False, runon=False, at=at,
+                                             owner=mt.end()))
                     continue
                 c, rep = resolve(maps[f], nbase[f], mt)
                 runon = bool(RUNON.match(text, mt.end()))
@@ -554,17 +602,36 @@ def census(root, base, head, published=PUBLISHED):
                 cls[c] += 1
                 cls["NESTED"] += nest
                 rows.append(dict(src=src, target=f, cite=mt.group(0), cls=c, new=rep, nested=nest, runon=runon, img=img))
+                if c == "REPORTED":                       # for mark_gone: (place in BASE, member, its re-key or None)
+                    rows[-1]["bare"] = [(mt.end() + bm.start(), bm.group(0), newm) for bm, _, newm
+                                        in bare_moved(maps[f], nbase[f], text, mt, stems)[1]]
                 if c in ("KEPT", "RE-KEYED", "INTERIOR"):
                     if head_src is None:
                         head_src = show(root, head, src)
-                    for mem, mc, newm in bare_members(maps[f], nbase[f], text, mt, head_src, rep, stems):
-                        cls["BARE"] += 1
+                    for at, mem, mc, newm in bare_members(maps[f], nbase[f], text, mt, head_src, rep, stems):
                         bare.append(dict(src=src, target=f, cite=f"{mt.group(0)} … {mem}", cls="BARE", new=newm,
                                          why=f"a bare member after the cite; IF it means {f}: {mc}; key it by its name "
-                                             "or its writing commit", nested=False, runon=False))
+                                             "or its writing commit", nested=False, runon=False, at=at, owner=mt.end()))
+    for r in rows:                                    # a `:N` inside a matched cite is that cite's OWN number, so it is no
+        if r.get("bare"):                             # member of a REPORTED cite before it: standing at HEAD, it held the
+            r["bare"] = [x for x in r["bare"]         # cite REPORTED after HEAD dropped it (`mark_gone` (3)), rc 1
+                         if not any(s <= x[0] < e for s, e in seen.get(r["src"], ()))]
     mark_done(root, base, head, rows, cls)
     mark_hand(root, base, head, rows, cls)
     mark_gone(root, base, head, rows, cls, renamed)
+    # WHOSE MEMBER. The bare region stops at the next NAMED cite only, so it runs through a later cite of another form
+    # (the parenthesised one above all), and a number came out under a cite it does not belong to. A `:N` belongs to the
+    # LAST cite this run matched that starts before it, in the same citing file (`seen`: every match, whatever its class):
+    # (a) a `:N` inside a matched cite is that cite's OWN number and no member of the cite before it; that cite's row
+    # carries it, or it is PINNED, or it is an AMBIGUOUS cite whose line this edit kept. (b) a member AFTER a later
+    # matched cite is that cite's, so it is printed only if THAT cite lists it: once, and not at all when that cite's
+    # file keeps the line (before: printed under the farther cite with the farther file's re-key), or when that cite
+    # reads no members (REPORTED, PINNED or a run-on list: its own row or its pin carries the sentence).
+    # (b) holds the older rule "printed once, under the nearest cite that lists it": every lister is a matched cite.
+    # A cite this run does not match at all (its file is not edited) owns nothing here: the row stays (LIMITS).
+    bare = [r for r in bare
+            if not any(s <= r["at"] < e or r["owner"] < e <= r["at"] for s, e in seen.get(r["src"], ()))]
+    cls["BARE"] += len(bare)
     rows += bare
     for r in rows:
         # a list that goes on in a form this tool does not read (`:N,K` / `:N/:K`): re-keying only the members it
@@ -626,39 +693,104 @@ def mark_gone(root, base, head, rows, cls, renamed=()):
     """A REPORTED cite is GONE when the citing file no longer carries it at HEAD. Cites are read at BASE, so without
     this a sentence the edit DELETES (or a number dropped for a name) is REPORTED whatever HEAD says, and can only be
     cured by an earlier PR (math's batch 23: CenterCore's deleted prose cited two root lines the batch edits).
-    Two conditions, per citing file and target, both on HEAD's citing text:
+    Two conditions per citing file and target, and a third per citing file, all on HEAD's citing text:
       (1) the row's exact cite text occurs 0 times in it (one of two identical cites removed is not decided: counts
           cannot say which went, as in mark_hand);
-      (2) every cite of that target it carries was written at BASE or by this tool (a base cite text, a re-key, a
-          hand image). So a number REPLACED by hand (`:10` to `:11`) is not a removal and stays REPORTED, and so does
-          a removal beside a cite written FRESH into the same target, which nobody checked.
+      (2) every cite of that target it carries was written at BASE or vouched for by this tool's own checks: a base
+          cite text, the re-key of a row read DONE (HEAD carries it, by mark_done's counts), the endpoint image of a
+          row read HAND (by mark_hand's counts). So a number REPLACED by hand (`:10` to `:11`) is not a removal and
+          stays REPORTED, and so does a removal beside a cite written FRESH into the same target, which nobody
+          checked. A number this tool only WOULD write is fresh too: the re-key of an AMBIGUOUS row (printed, never
+          rewritten), the re-key a RE-KEYED row is still owed (under --apply the run would exit 0 over a tree its own
+          next census reads stale), a range image HEAD carries more often than one hand re-key explains (a non-author
+          re-read of salt #831).
+    Then, per citing file, (3): no bare member of a cleared cite's sentence (a later `:N`, as BARE reads it) whose
+    line this edit moved or edited still stands. A cleared cite's sentence is not read again, so the cite dropped
+    and the member kept would leave a moved number unread. Decided by counts, like (1): if HEAD carries the
+    member text more often than BASE did less the cleared cites that carried it, none of those cites is cleared.
+    A `:N` inside a LATER cite this run matched is that cite's own number and no member here (`census` drops it:
+    standing at HEAD, as its own cite's number must, it held the cleared cite REPORTED). A member AFTER a later cite
+    still counts as this cite's (conservative: the nearest cite is a guess, and a wrong guess here would clear a hold).
+    And (4), printing only: a moved member of a cleared cite that no longer stands as written is appended as a BARE
+    row unless HEAD carries its re-key more often than BASE did (the comment at its loop says why).
     A citing file DELETED at HEAD is left REPORTED: a rename reads the same from here. Rows REPORTED for a broken pin
-    or a run-on list (they carry a `why`) are not this class's. Nor is any cite into a RENAMED or deleted target
+    or a run-on KEPT head (they carry a `why`) are not this class's, and neither is ANY row whose list runs on: the
+    head text gone says nothing of the members this tool never read, one of which may have moved and still stand as
+    words (the hand read salt #626 and #627 forced). Nor is any cite into a RENAMED or deleted target
     (`renamed`): its hand fix is a cite of the NEW path, which condition (2) cannot see, since it reads cites of the
     old one (math's read of salt #831: `R.lean:10` rewritten to a wrong `R2.lean:33` read GONE, rc 0)."""
-    by = {}
+    by, texts, clear = {}, {}, {}
     for r in rows:
         if r["cls"] == "REPORTED" and not r.get("why") and r["src"] != PINS_FILE and r["target"] not in renamed:
             by.setdefault((r["src"], r["target"]), []).append(r)
     for (src, f), rs in by.items():
-        b, h = show(root, base, src), show(root, head, src)
+        if src not in texts:
+            texts[src] = (show(root, base, src), show(root, head, src))
+        b, h = texts[src]
         if b is None or h is None:
             continue
         gone = [r for r in rs if not occ_re(r["cite"]).findall(h)]
+        for r in gone:
+            if r.get("runon"):
+                r["why"] = ("HEAD's citing file no longer carries this cite, but at BASE the list runs on past the "
+                            "members this tool reads, and one of those may still stand: not cleared as GONE")
+        gone = [r for r in gone if not r.get("runon")]
         if not gone:
             continue
         allowed = set(target_cites(b, f))
         for r in rows:
             if r["src"] == src and r.get("target") == f:
-                allowed |= {x for x in (r.get("new"), r.get("img")) if x}
+                allowed |= {x for x in ((r.get("new") if r["cls"] == "DONE" else None),
+                                        (r.get("img") if r["cls"] == "HAND" else None)) if x}
         if any(t not in allowed for t in target_cites(h, f)):
             continue
-        for r in gone:
+        clear.setdefault(src, []).extend(gone)
+    for src, rs in clear.items():
+        b, h = texts[src]
+        nb, nh = (Counter(x.group(0) for x in BARE.finditer(t)) for t in (b, h))
+        carried = Counter(t for _, t in {(at, t) for r in rs for at, t, _ in r.get("bare") or ()})
+        for r in rs:
+            stands = sorted({(t, newm) for _, t, newm in r.get("bare") or () if nh[t] > max(nb[t] - carried[t], 0)})
+            if stands:
+                r["why"] = ("HEAD's citing file no longer carries this cite, but a bare member of its sentence still "
+                            "stands there and this edit moved or edited its line ("
+                            + ", ".join(f"{t} -> {newm or 'read by hand'}" for t, newm in stands)
+                            + f", IF it means {r['target']}): not cleared as GONE; key the member by its name or its "
+                            "writing commit")
+                continue
             r.update(cls="GONE", why="its cited line was edited, and HEAD's citing file no longer carries this cite "
-                     "(sentence deleted or number dropped) nor any cite of the target that BASE or this tool did "
-                     "not write: not stale")
-        cls["REPORTED"] -= len(gone)
-        cls["GONE"] += len(gone)
+                     "(sentence deleted or number dropped) nor any cite of the target that BASE did not carry and "
+                     "this tool did not vouch for: not stale")
+            cls["REPORTED"] -= 1
+            cls["GONE"] += 1
+        # (4) the moved members of the cites just cleared. None stands as written (3), so each went with its sentence
+        # or was re-keyed by hand, and a cleared cite's sentence is never read again: a member re-keyed to a WRONG
+        # number would pass unprinted, where after a KEPT cite the same member is a BARE row (a non-author read of
+        # salt #875). By counts, like (3): the members that map to one number are vouched for only when HEAD carries
+        # that number at least that many times more often than BASE did; the rest are printed, never stale. A `:N`
+        # that is another cite's own number (`A.x` (:10) and `A.y` (:20): the region runs through the second cite)
+        # is that cite's, not a member: `census` dropped it from `bare` before (3) read it.
+        seen, owed = set(), {}
+        for r in rs:
+            if r["cls"] == "GONE":
+                for at, t, newm in r.get("bare") or ():
+                    if (at, t) not in seen:
+                        seen.add((at, t))
+                        owed.setdefault(newm, []).append((r, t))
+        for newm, ms in owed.items():
+            if newm and nh[newm] - nb[newm] >= len(ms):
+                continue
+            for r, t in ms:
+                cls["BARE"] += 1
+                rows.append(dict(src=src, target=r["target"], cite=f"{r['cite']} … {t}", cls="BARE", new=newm,
+                                 why="a bare member after a cite HEAD's citing file no longer carries (GONE): by "
+                                     "counts it does not stand there as written, and HEAD does not carry "
+                                     + (f"its re-key {newm} more often than BASE did" if newm
+                                        else "a re-key this tool can name (its line was edited)")
+                                     + f"; IF it means {r['target']}: its sentence went with the cite, or the member "
+                                     "was re-keyed by hand to another number, or it stands in a form or a place the "
+                                     "counts do not see: read it there",
+                                 nested=False, runon=False))
 
 
 def mark_done(root, base, head, rows, cls):
@@ -1773,6 +1905,397 @@ def self_test():
         g = gone_repo(d, {"del.md": "intro\nthe bound is W.lean:10 here\n"})
         gone_head(d, g, {"del.md": "intro\nthe bound is W.lean:10 here\nmore\n"})
         check("GONE: CONTROL: the same cite left standing at HEAD is stale (rc 1)", main_rc(d, ["HEAD~1", "HEAD"]) == 1)
+
+    # A non-author re-read of the GONE change (salt #831): condition (2) admitted texts this tool's own checks had
+    # refused, a run-on list was cleared on its head text, a bare member was left unread after a cleared cite, and no
+    # arm read the print. Each input below stands beside a control that differs only in the property it names.
+    import io, contextlib
+    w40 = "".join(f"r{i}\n" for i in range(1, 41))
+    w10 = w40.replace("r10\n", "r10 EDITED\n")               # row 10 edited in place: a cite of it is REPORTED
+
+    def cite_repo(d, lean, base, head):
+        """A two-commit repo. `lean` is {path: (base text, head text)}; `base` and `head` are the citing files."""
+        g = lambda *a: git(d, *a)
+        g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+        for msg, files in (("base", {**{p: t[0] for p, t in lean.items()}, **base}),
+                           ("head", {**{p: t[1] for p, t in lean.items()}, **head})):
+            for p, text in files.items():
+                os.makedirs(os.path.dirname(os.path.join(d, p)), exist_ok=True)
+                open(os.path.join(d, p), "w", encoding="utf-8").write(text)
+            g("add", "-A"); g("commit", "-q", "--allow-empty", "-m", msg)
+
+    def printed(fn):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = fn()
+        return rc, buf.getvalue()
+
+    with tempfile.TemporaryDirectory() as d:             # the PRINT of a GONE row (no arm read it)
+        g = gone_repo(d, {"del.md": "intro\nthe bound is W.lean:10 here\n", "name.md": "see `W.thm` (:10) for it\n"})
+        rows, cls = gone_head(d, g, {"del.md": "intro\n", "name.md": "see `W.thm` for it\n"})
+        _, out = printed(lambda: report(["Salt/W.lean"], rows, cls, False))
+        check("GONE: the PRINTED report carries each GONE row, with `(not cited at HEAD)` where a new number would stand "
+              "(an arm on rows is not one on the print)",
+              "  GONE      del.md: W.lean:10 -> (not cited at HEAD)  [its cited line was edited" in out
+              and "  GONE      name.md: `W.thm` (:10 -> (not cited at HEAD)  [its cited line was edited" in out)
+        check("GONE: ... exactly the two rows, and the printed count says 2",
+              out.count("\n  GONE ") == 2 and "printed, not stale) 2\n" in out and cls["GONE"] == 2)
+    with tempfile.TemporaryDirectory() as d:             # (2a) a range image mark_hand REFUSED is not a vouched text
+        rng = "see W.lean:5-20 here\n"
+        cite_repo(d, {"Salt/W.lean": (w40, "top\n" + w10)},                 # +1 above, row 10 edited: 5-20 -> 6-21
+                  {"twice.md": rng, "once.md": rng, "other.md": rng, "vouch.md": "a W.lean:5-20 x\nb W.lean:9-15 y\n"},
+                  {"twice.md": "see W.lean:6-21 here\nand fresh W.lean:6-21 there\n",   # the image TWICE: not HAND
+                   "once.md": "see W.lean:6-21 here\n",                                  # the image once: HAND
+                   "other.md": "and fresh W.lean:7-21 there\n",                          # one fresh cite, not the image
+                   "vouch.md": "a W.lean:6-21 x\n"})                                     # a: HAND · b: sentence deleted
+        _, rows, _ = census(d, "HEAD~1", "HEAD")
+        per = lambda s: sorted((r["cite"], r["cls"]) for r in rows if r["src"] == s)
+        check("GONE (2a): a range whose image HEAD carries TWICE (HAND refused it) stays REPORTED: a refused image is "
+              "not a text this tool vouched for", per("twice.md") == [("W.lean:5-20", "REPORTED")])
+        check("GONE (2a): CONTROL: the image carried once reads HAND", per("once.md") == [("W.lean:5-20", "HAND")])
+        check("GONE (2a): CONTROL: the cite removed beside one fresh cite that is NOT the image stays REPORTED",
+              per("other.md") == [("W.lean:5-20", "REPORTED")])
+        check("GONE (2a): CONTROL: an image this tool read HAND is admitted: a second range deleted beside it reads GONE",
+              per("vouch.md") == [("W.lean:5-20", "HAND"), ("W.lean:9-15", "GONE")])
+    with tempfile.TemporaryDirectory() as d:             # (2b) the number an AMBIGUOUS row would take is never written
+        amb = "see Salt/X/W.lean:10 here\nother W.lean:20 stays\n"
+        cite_repo(d, {"Salt/X/W.lean": (w40, "p1\np2\n" + w10), "Salt/Y/W.lean": (w40, w40)},   # X: +2, row 10 edited
+                  {"amb.md": amb, "amb23.md": amb, "ambdel.md": amb},
+                  {"amb.md": "see W.lean:22 here\nother W.lean:20 stays\n",     # a WRONG hand number: 22 is old row 20's place
+                   "amb23.md": "see W.lean:23 here\nother W.lean:20 stays\n",   # a wrong hand number no row names
+                   "ambdel.md": "gone\nother W.lean:20 stays\n"})               # the sentence deleted, the bare cite as written
+        _, rows, _ = census(d, "HEAD~1", "HEAD")
+        one = lambda s: [r["cls"] for r in rows if r["src"] == s and r["cite"] == "Salt/X/W.lean:10"]
+        check("GONE (2b): a hand number equal to what an AMBIGUOUS cite WOULD re-key to stays REPORTED (an AMBIGUOUS "
+              "row is printed, never rewritten: its number is not a text this tool wrote)", one("amb.md") == ["REPORTED"])
+        check("GONE (2b): CONTROL: a hand number no row names stays REPORTED", one("amb23.md") == ["REPORTED"])
+        check("GONE (2b): CONTROL: the sentence deleted beside the AMBIGUOUS cite left as written reads GONE",
+              one("ambdel.md") == ["GONE"])
+    app = "p W.lean:10 x\nq W.lean:20 y\n"
+    with tempfile.TemporaryDirectory() as d:             # (2c) the number a RE-KEYED row is still OWED
+        cite_repo(d, {"Salt/W.lean": (w40, "p1\np2\n" + w10)},              # +2 above, row 10 edited: 20 -> 22
+                  {"app.md": app}, {"app.md": "p W.lean:22 x\nq W.lean:20 y\n"})   # a WRONG hand number, = the owed re-key
+        _, rows, _ = census(d, "HEAD~1", "HEAD")
+        check("GONE (2c): a hand number equal to the re-key another cite is still OWED stays REPORTED (a re-key is "
+              "this tool's only once HEAD carries it: DONE)",
+              sorted((r["cite"], r["cls"]) for r in rows) == [("W.lean:10", "REPORTED"), ("W.lean:20", "RE-KEYED")])
+        rc, _ = printed(lambda: main_rc(d, ["HEAD~1", "HEAD"], applied=True))
+        check("GONE (2c): ... so --apply exits 1 on it, never 0 over a tree its own next census reads stale", rc == 1)
+    with tempfile.TemporaryDirectory() as d:             # (2c) CONTROLS: the sentence deleted; a re-key HEAD carries
+        cite_repo(d, {"Salt/W.lean": (w40, "p1\np2\n" + w10)}, {"app.md": app, "done.md": app},
+                  {"app.md": "gone x\nq W.lean:20 y\n", "done.md": "gone x\nq W.lean:22 y\n"})
+        _, rows, _ = census(d, "HEAD~1", "HEAD")
+        per = lambda s: sorted((r["cite"], r["cls"]) for r in rows if r["src"] == s)
+        check("GONE (2c): CONTROL: the sentence deleted beside a cite still owed its re-key reads GONE",
+              per("app.md") == [("W.lean:10", "GONE"), ("W.lean:20", "RE-KEYED")])
+        check("GONE (2c): CONTROL: a re-key HEAD already carries (DONE) is admitted: the sentence deleted beside it "
+              "reads GONE", per("done.md") == [("W.lean:10", "GONE"), ("W.lean:20", "DONE")])
+        rc, _ = printed(lambda: main_rc(d, ["HEAD~1", "HEAD"], applied=True))
+        check("GONE (2c): CONTROL: ... and --apply on that tree exits 0 and writes the owed re-key",
+              rc == 0 and open(os.path.join(d, "app.md")).read() == "gone x\nq W.lean:22 y\n")
+    with tempfile.TemporaryDirectory() as d:             # (4) a list that runs on is never GONE
+        run = "see W.lean:10, 25 here\n"
+        cite_repo(d, {"Salt/W.lean": (w40, w10.replace("r20\n", "r20\nins\n"))},   # row 10 edited; rows 21.. move down one
+                  {"run.md": run, "runp.md": run, "runs.md": "see W.lean:10/:25 here\n",
+                   "norun.md": "see W.lean:10 then 25 here\n"},
+                  {"run.md": "see line 25 here\n",                 # the head cite dropped, the unread member kept as words
+                   "runp.md": "see W.lean (:25) here\n",           # ... kept in a form this tool does not read
+                   "runs.md": "see line 25 here\n",                # the `/:K` run-on form
+                   "norun.md": "see line 25 here\n"})              # CONTROL: `then 25` is prose, not a list running on
+        e, rows, cls = census(d, "HEAD~1", "HEAD")
+        per = lambda s: sorted((r["cite"], r["cls"]) for r in rows if r["src"] == s)
+        check("GONE (4): a cite whose list RUNS ON (`:10, 25`) is never GONE: its unread member moved and still "
+              "stands as words", per("run.md") == [("W.lean:10", "REPORTED")])
+        check("GONE (4): ... nor when the member is kept as `W.lean (:25)`", per("runp.md") == [("W.lean:10", "REPORTED")])
+        check("GONE (4): ... nor in the `/:K` form", per("runs.md") == [("W.lean:10", "REPORTED")])
+        check("GONE (4): CONTROL: the same edit where the base list does not run on (`:10 then 25`) reads GONE",
+              per("norun.md") == [("W.lean:10", "GONE")])
+        _, out = printed(lambda: report(e, rows, cls, False))
+        check("GONE (4): the PRINTED row says why it was not cleared",
+              "  REPORTED  run.md: W.lean:10 -> (read by hand)  [" in out
+              and all("runs on" in (r.get("why") or "") for r in rows if r["src"] in ("run.md", "runp.md", "runs.md")))
+    with tempfile.TemporaryDirectory() as d:             # (5) a bare member of the cleared cite's sentence still stands
+        bm = "see `W.helper` (:10) and :25 (_main)\n"
+        two = bm + "\nalso `W.other` (:10) and :25 (_aux)\n"
+        both = "a `W.helper` (:10) and `W.other` (:10) then :25 (_x)\n"    # ONE member, read after both cites
+        cite_repo(d, {"Salt/W.lean": (w40, w40.replace("r10\n", ""))},      # row 10 deleted; rows 11.. move up one
+                  {"bare.md": bm, "baredel.md": bm, "barefix.md": bm, "bareup.md": "see `W.helper` (:10) and :5 (_main)\n",
+                   "baretwo.md": two, "baretwodel.md": two, "bareboth.md": both, "barebothdel.md": both,
+                   "barewrong.md": bm, "barewrong2.md": bm, "baretwofix.md": two,
+                   "bareelse.md": bm + "\nelsewhere :25 (_aux) stands\n", "bareprose.md": bm, "barehid.md": bm,
+                   "bareshare.md": both + "\nelsewhere :25 (_aux) stays\n", "bareglued.md": "see W.lean:10:25 here\n",
+                   "shift.md": "p W.lean:10 x\nq W.lean:20 y\n"},
+                  {"bare.md": "see `W` — :25 (_main)\n",          # the cite dropped, its moved member kept
+                   "baredel.md": "nothing here\n",                # CONTROL: the member went with the sentence
+                   "barefix.md": "see `W` — :24 (_main)\n",       # CONTROL: the member no longer stands as written
+                   "bareup.md": "see `W` — :5 (_main)\n",         # CONTROL: the member kept is of a line that did not move
+                   "baretwo.md": "see `W` — :25 (_main)\n",       # two sentences carried `:25`; one member stands
+                   "baretwodel.md": "nothing here\n",             # CONTROL: both went
+                   "bareboth.md": "a `W` then :25 (_x)\n",        # one member after two dropped cites, kept
+                   "barebothdel.md": "nothing here\n",            # CONTROL: it went (one member is counted once)
+                   "barewrong.md": "see `W` — :23 (_main)\n",     # the member re-keyed by hand to a WRONG number (below)
+                   "barewrong2.md": "see `W` — :26 (_main)\n",    # ... and above the right one
+                   "baretwofix.md": "see `W` — :24 (_main)\n",    # two members moved to :24, one `:24` at HEAD
+                   "bareelse.md": "see `W` — :25 (_main)\n",      # LIMITS' blind side: the member stands, a `:25` went elsewhere
+                   "bareprose.md": "see `W` — line 25 (_main)\n", # LIMITS' blind side: the member kept as prose
+                   "barehid.md": "see `W` — :23 (_main)\n\nfresh :24 (_aux) here\n",   # a wrong re-key, a fresh `:24` elsewhere
+                   "bareshare.md": "gone\n\nelsewhere :25 (_aux) stays\n",   # the shared member went, another `:25` stays
+                   "bareglued.md": "gone\n",                      # the region read a `:25` the whole-text count refuses
+                   "shift.md": "nothing left\n"})                 # (6) a deleted sentence citing an edited AND a shifted line
+        e, rows, cls = census(d, "HEAD~1", "HEAD")
+        per = lambda s: sorted((r["cite"], r["cls"]) for r in rows if r["src"] == s and r["cls"] != "BARE")
+        mem = lambda s: sorted((r["cite"], r["new"]) for r in rows if r["src"] == s and r["cls"] == "BARE")
+        check("GONE (5): the cite dropped and a bare member of its sentence kept (`:25`, now row 24) stays REPORTED",
+              per("bare.md") == [("`W.helper` (:10", "REPORTED")])
+        check("GONE (5): CONTROL: the member gone with the sentence reads GONE", per("baredel.md") == [("`W.helper` (:10", "GONE")])
+        check("GONE (5): CONTROL: the member no longer standing as written (`:24` at HEAD) reads GONE",
+              per("barefix.md") == [("`W.helper` (:10", "GONE")])
+        check("GONE (5): CONTROL: a kept member whose line did not move (`:5`) reads GONE",
+              per("bareup.md") == [("`W.helper` (:10", "GONE")])
+        check("GONE (5): two cleared cites carried the member and one copy of it stands: neither is decided (counts "
+              "cannot say whose went)", per("baretwo.md") == [("`W.helper` (:10", "REPORTED"), ("`W.other` (:10", "REPORTED")])
+        check("GONE (5): CONTROL: ... and both members gone reads GONE, both",
+              per("baretwodel.md") == [("`W.helper` (:10", "GONE"), ("`W.other` (:10", "GONE")])
+        check("GONE (5): ONE member read after two dropped cites and kept holds both",
+              per("bareboth.md") == [("`W.helper` (:10", "REPORTED"), ("`W.other` (:10", "REPORTED")])
+        check("GONE (5): CONTROL: ... and gone with them it clears both (a member two cites share is counted once)",
+              per("barebothdel.md") == [("`W.helper` (:10", "GONE"), ("`W.other` (:10", "GONE")])
+        check("GONE (5): a member two cleared cites share is counted ONCE: gone with its sentence while another `:25` "
+              "stays elsewhere, both read GONE (a double count would hold them)",
+              per("bareshare.md") == [("`W.helper` (:10", "GONE"), ("`W.other` (:10", "GONE")])
+        check("GONE (5): a `:25` glued to the cite (`W.lean:10:25`), which the region reads and the whole-text count "
+              "refuses, cannot hold a deleted sentence (the count is floored at 0)",
+              per("bareglued.md") == [("W.lean:10", "GONE")])
+        _, out = printed(lambda: report(e, rows, cls, False))
+        check("GONE (5): the PRINTED row names the member that still stands",
+              "  REPORTED  bare.md: `W.helper` (:10 -> (read by hand)  [" in out
+              and ":25" in ([r.get("why") or "" for r in rows if r["src"] == "bare.md"] + [""])[0])
+        # (5b) a moved member of a CLEARED cite that no longer stands as written (a non-author read of salt #875): the
+        # cite is cleared whatever number replaced it, so the member is PRINTED as BARE unless HEAD carries its re-key
+        check("GONE (5b): the member re-keyed by hand to a WRONG number (`:23`, the right one is `:24`) clears the cite "
+              "and is PRINTED as BARE with the number it maps to",
+              per("barewrong.md") == [("`W.helper` (:10", "GONE")] and mem("barewrong.md") == [("`W.helper` (:10 … :25", ":24")])
+        check("GONE (5b): ... and so is one re-keyed past it (`:26`)",
+              per("barewrong2.md") == [("`W.helper` (:10", "GONE")] and mem("barewrong2.md") == [("`W.helper` (:10 … :25", ":24")])
+        check("GONE (5b): CONTROL: the member re-keyed RIGHT (`:24` at HEAD, more often than at BASE) prints nothing",
+              mem("barefix.md") == [])
+        check("GONE (5b): CONTROL: a kept member whose line did not move prints nothing", mem("bareup.md") == [])
+        check("GONE (5b): CONTROL: a member that still STANDS holds the cite REPORTED and is named there, not as BARE",
+              mem("bare.md") == [] and mem("baretwo.md") == [] and mem("bareboth.md") == [])
+        check("GONE (5b): a sentence deleted WHOLE prints its moved member too (counts cannot tell it from a wrong "
+              "number: declared in LIMITS)", mem("baredel.md") == [("`W.helper` (:10 … :25", ":24")])
+        check("GONE (5b): two members moved to `:24` and ONE `:24` at HEAD: neither is vouched for, both are printed",
+              per("baretwofix.md") == [("`W.helper` (:10", "GONE"), ("`W.other` (:10", "GONE")]
+              and mem("baretwofix.md") == [("`W.helper` (:10 … :25", ":24"), ("`W.other` (:10 … :25", ":24")])
+        check("GONE (5b): a member two cleared cites share is printed ONCE",
+              mem("barebothdel.md") == [("`W.helper` (:10 … :25", ":24")]
+              and mem("bareshare.md") == [("`W.helper` (:10 … :25", ":24")])
+        check("GONE (5b): the two blind sides LIMITS names for the count (the same `:25` removed elsewhere while the "
+              "member stands; the member kept as prose `line 25`) still clear the cite, and now PRINT the member",
+              all(per(s) == [("`W.helper` (:10", "GONE")] and mem(s) == [("`W.helper` (:10 … :25", ":24")]
+                  for s in ("bareelse.md", "bareprose.md")))
+        check("GONE (5b): DECLARED blind side: a wrong re-key beside a fresh `:24` written elsewhere prints nothing",
+              per("barehid.md") == [("`W.helper` (:10", "GONE")] and mem("barehid.md") == [])
+        check("GONE (5b): the PRINTED row says the cite is gone and what to read",
+              "  BARE      barewrong.md: `W.helper` (:10 … :25 -> :24  [" in out
+              and all("no longer carries" in (r.get("why") or "") for r in rows
+                      if r["src"] == "barewrong.md" and r["cls"] == "BARE"))
+        check("GONE (5b): the summary's BARE count is the printed BARE rows",
+              cls["BARE"] == sum(r["cls"] == "BARE" for r in rows) == out.count("\n  BARE "))
+        check("GONE (6): a deleted sentence that also cites a SHIFTED line is cleared only for its edited-line cite: "
+              "the shifted one stays RE-KEYED, stale (declared in LIMITS, conservative)",
+              per("shift.md") == [("W.lean:10", "GONE"), ("W.lean:20", "RE-KEYED")] and "SHIFTED" in LIMITS)
+        check("LIMITS (printed beside every verdict) declares GONE's bare-member heuristic and that a run-on list is "
+              "never cleared", "bare member" in LIMITS.split("a GONE cite is", 1)[-1]
+              and "runs on" in LIMITS.split("a GONE cite is", 1)[-1])
+        check("LIMITS declares that a hand re-key of a cleared cite's member, right or wrong, never holds the run, and "
+              "the two blind sides of the row that prints it",
+              all(s in LIMITS.split("a GONE cite is", 1)[-1] for s in
+                  ("right or wrong", "deleted whole prints", "written elsewhere in the file hides")))
+    with tempfile.TemporaryDirectory() as d:             # (5b) alone in a repo: printed, and still not stale
+        cite_repo(d, {"Salt/W.lean": (w40, w40.replace("r10\n", ""))},
+                  {"barewrong.md": "see `W.helper` (:10) and :25 (_main)\n"}, {"barewrong.md": "see `W` — :23 (_main)\n"})
+        rc, out = printed(lambda: main_rc(d, ["HEAD~1", "HEAD"]))
+        check("GONE (5b): a wrong hand re-key of a cleared cite's member is printed and the run is not stale (rc 0)",
+              rc == 0 and "  BARE      barewrong.md: `W.helper` (:10 … :25 -> :24  [" in out
+              and "  GONE      barewrong.md: `W.helper` (:10 -> (not cited at HEAD)" in out)
+    with tempfile.TemporaryDirectory() as d:             # (5b) two guards of the print a second non-author read found unarmed
+        bm = "see `W.helper` (:10) and :25 (_main)\n"
+        cite_repo(d, {"Salt/W.lean": (w40, w40.replace("r10\n", "").replace("r25\n", "r25 edited\n"))},   # row 25 EDITED too
+                  {"bareedit.md": bm},
+                  {"bareedit.md": "see `W` — :24 (_main)\n"})    # the member re-keyed to where its edited line now sits
+        e, rows, cls = census(d, "HEAD~1", "HEAD")
+        _, out = printed(lambda: report(e, rows, cls, False))
+        check("GONE (5b): a member whose OWN line was edited has no re-key this tool can name: it is always printed "
+              "(`read by hand`), whatever number HEAD carries",
+              sorted((r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == "bareedit.md")
+              == [("`W.helper` (:10", "GONE", None), ("`W.helper` (:10 … :25", "BARE", None)]
+              and "  BARE      bareedit.md: `W.helper` (:10 … :25 -> (read by hand)  [" in out
+              and "a re-key this tool can name" in out)
+    with tempfile.TemporaryDirectory() as d:
+        bm = "see `W.helper` (:10) and :25 (_main)\n"
+        cite_repo(d, {"Salt/W.lean": (w40, w40.replace("r10\n", ""))},
+                  {"barebase.md": bm + "\nelsewhere :24 (_aux) stands\n"},              # an unrelated `:24` already at BASE
+                  {"barebase.md": "see `W` — :23 (_main)\n\nelsewhere :24 (_aux) stands\n"})   # a WRONG re-key; that `:24` kept
+        e, rows, cls = census(d, "HEAD~1", "HEAD")
+        check("GONE (5b): the vouching count is HEAD's SURPLUS over BASE: a `:24` BASE already carried elsewhere does not "
+              "vouch for a wrong re-key, which is printed",
+              sorted((r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == "barebase.md")
+              == [("`W.helper` (:10", "GONE", None), ("`W.helper` (:10 … :25", "BARE", ":24")])
+    with tempfile.TemporaryDirectory() as d:             # WHOSE MEMBER: one number, one row (after salt #875)
+        own = "see `W.helper` (:5) and `W.other` (:20) here\n"
+        k = own.index(":20")
+        pre, pre2 = "see `W.helper` (:5) and", "notes `W.other` (:7) and"
+        plain, plain2 = (p + " " * (k - len(p)) + ":20 here\n" for p in (pre, pre2))
+        files = {"own.md": own,                                                    # a later cite's OWN number
+                 "ownlean.md": "see W.lean:5 and `W.other` (:20) here\n",           # ... after a cite in the .lean form
+                 "twice.md": "see `W.helper` (:5) and `W.other` (:7) and then :20 here\n",    # one member, two cites before it
+                 "before.md": "see `W.helper` (:5) and :30 and `W.other` (:20) here\n",       # a member BEFORE the later cite
+                 "after.md": "see `W.helper` (:5) and `W.other` (:20) and then :30 here\n",   # a member AFTER the later cite
+                 "plain.md": plain, "plain2.md": plain2,                            # a true member at own.md's very place
+                 "other.md": "see `W.helper` (:5) and `V.thing` (:20) here\n",      # the later cite is of ANOTHER edited file
+                 "unread.md": "see `W.helper` (:5) and `U.thing` (:20) here\n"}     # ... of a file this edit did not touch
+        cite_repo(d, {"Salt/W.lean": (w40, w40.replace("r10\n", "")),               # W loses row 10: rows 11.. move up
+                      "Salt/V.lean": (w40, w40.replace("r30\n", "r30 EDITED\n")),   # V is edited, and its row 20 stays
+                      "Salt/U.lean": ("u\n", "u\n")}, files, files)
+        e, rows, cls = census(d, "HEAD~1", "HEAD")
+        _, out = printed(lambda: report(e, rows, cls, False))
+        got = lambda s: sorted((r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == s and r["cls"] != "KEPT")
+        rk = ("`W.other` (:20", "RE-KEYED", "`W.other` (:19")
+        check("WHOSE MEMBER: the plant: the three members stand at one place in their files",
+              k == plain.index(":20") == plain2.index(":20") and len(pre) != len(pre2))
+        check("WHOSE MEMBER: a later parenthesised cite's own number is that cite's row and no bare member of the cite "
+              "before it (printed twice before: once RE-KEYED, once BARE)", got("own.md") == [rk] == got("ownlean.md"))
+        check("WHOSE MEMBER: ... CONTROL: a true member at the same place of another file, after the same cite, is printed "
+              "(a span is its own citing file's)", got("plain.md") == [("`W.helper` (:5 … :20", "BARE", ":19")])
+        check("WHOSE MEMBER: one member after two read cites is printed ONCE, under the nearest",
+              got("twice.md") == [("`W.other` (:7 … :20", "BARE", ":19")])
+        check("WHOSE MEMBER: ... CONTROL: a member at the same place of another file keeps its own cite (the nearest is "
+              "taken per citing file)", got("plain2.md") == [("`W.other` (:7 … :20", "BARE", ":19")]
+              and got("plain.md") == [("`W.helper` (:5 … :20", "BARE", ":19")])
+        check("WHOSE MEMBER: a member BEFORE the later cite stays the first cite's; the later cite's number does not",
+              got("before.md") == [("`W.helper` (:5 … :30", "BARE", ":29"), rk])
+        check("WHOSE MEMBER: a member AFTER the later cite is that cite's alone",
+              got("after.md") == [rk, ("`W.other` (:20 … :30", "BARE", ":29")])
+        check("WHOSE MEMBER: the own number of a cite of ANOTHER edited file is read on that file (KEPT there): no row",
+              got("other.md") == [])
+        check("WHOSE MEMBER: DECLARED blind side: a later cite of a file this edit did not touch is not read, so its "
+              "number still prints as a member of the cite before it (LIMITS says so)",
+              got("unread.md") == [("`W.helper` (:5 … :20", "BARE", ":19")] and "did not touch still lends" in LIMITS)
+        check("WHOSE MEMBER: the summary's BARE count is the printed BARE rows, and own.md prints none",
+              cls["BARE"] == sum(r["cls"] == "BARE" for r in rows) == out.count("\n  BARE ") == 6
+              and "  BARE      own.md" not in out)
+    with tempfile.TemporaryDirectory() as d:             # NEAREST CITE: a member is the last matched cite's (after salt #876)
+        pin = "pinned.md\tPINNED-AT-TREE\tbelow\tnumbers\n"
+        files = {"far.md": "see `W.helper` (:5) and `V.thing` (:20) and then :30 here\n",     # V keeps its row 30: V lists nothing
+                 "near.md": "see `W.helper` (:5) and `X.thing` (:20) and then :30 here\n",    # X edits its row 30: X lists it
+                 "rep.md": "see `W.helper` (:5) and `X.thing` (:30) and then :32 here\n",     # the nearer cite is REPORTED
+                 "amb.md": "see `W.helper` (:5) and `A.thing` (:20) here\n",                  # a later AMBIGUOUS cite, its line kept
+                 "ambmoved.md": "see `W.helper` (:5) and `A.thing` (:33) here\n",             # ... its line moved
+                 "ambmember.md": "see `W.helper` (:5) and `A.thing` (:20) and then :30 here\n",   # a member after an AMBIGUOUS cite
+                 "runon.md": "see `W.helper` (:5) and `V.thing` (:20,35) here\n",             # a later cite whose list runs on
+                 "pinned.md": "see `W.helper` (:5) and\n(the numbers below are PINNED-AT-TREE)\n`V.thing` (:20) here\n",
+                 "unread2.md": "see `W.helper` (:5) and `U.thing` (:20) and then :30 here\n", # a cite this run does not match
+                 PINS_FILE: pin}
+        cite_repo(d, {"Salt/W.lean": (w40, w40.replace("r10\n", "")),               # W loses row 10: rows 11.. move up
+                      "Salt/V.lean": (w40, w40.replace("r35\n", "r35 EDITED\n")),   # V is edited at row 35 only
+                      "Salt/X.lean": (w40, w40.replace("r30\n", "r30 EDITED\n")),   # X is edited at row 30 only
+                      "Salt/One/A.lean": (w40, w40.replace("r31\n", "")),           # A is a leaf two files share;
+                      "Salt/Two/A.lean": (w40, w40),                                # this edit touches one of them
+                      "Salt/U.lean": ("u\n", "u\n")}, files, files)
+        e, rows, cls = census(d, "HEAD~1", "HEAD")
+        _, out = printed(lambda: report(e, rows, cls, False))
+        got = lambda s: sorted((r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == s and r["cls"] != "KEPT")
+        kept = lambda s: sorted(r["cite"] for r in rows if r["src"] == s and r["cls"] == "KEPT")
+        check("NEAREST CITE: the plant: every cite of the nine files is matched as the arm means (KEPT rows by file)",
+              kept("far.md") == ["`V.thing` (:20", "`W.helper` (:5"]
+              and kept("near.md") == ["`W.helper` (:5", "`X.thing` (:20"]
+              and all(kept(s) == ["`W.helper` (:5"] for s in ("rep.md", "amb.md", "ambmoved.md", "ambmember.md",
+                                                               "runon.md", "pinned.md", "unread2.md"))
+              and cls["AMBIGUOUS"] == 3 and cls["PINNED"] == 1)
+        check("NEAREST CITE: a member after two matched cites is the NEARER cite's: when that cite's file keeps the line, "
+              "nothing is printed (before: printed under the farther cite, with the farther file's re-key)",
+              got("far.md") == [])
+        check("NEAREST CITE: ... CONTROL: when the nearer cite's file edits that line, the nearer cite prints it, once",
+              got("near.md") == [("`X.thing` (:20 … :30", "BARE", None)])
+        check("NEAREST CITE: a member after a nearer cite read REPORTED is not the farther cite's: the REPORTED row "
+              "carries the sentence (LIMITS says members after such a cite are not read)",
+              got("rep.md") == [("`X.thing` (:30", "REPORTED", None)] and "reads no members" in LIMITS)
+        check("NEAREST CITE: the own number of a later AMBIGUOUS cite is that cite's, whether its line is kept (no row) "
+              "or moved (its AMBIGUOUS row alone)",
+              got("amb.md") == [] and got("ambmoved.md") == [("`A.thing` (:33", "AMBIGUOUS", "`A.thing` (:32")])
+        check("NEAREST CITE: a member after an AMBIGUOUS cite is that cite's: no row when its candidate file keeps the line",
+              got("ambmember.md") == [])
+        check("NEAREST CITE: the own number of a later cite whose list runs on is that cite's (its REPORTED row alone)",
+              got("runon.md") == [("`V.thing` (:20", "REPORTED", None)])
+        check("NEAREST CITE: the own number of a later PINNED cite (a declared pin below the first cite's line) is that "
+              "cite's: its PINNED row alone", got("pinned.md") == [("`V.thing` (:20", "PINNED", None)])
+        check("NEAREST CITE: ... CONTROL, the DECLARED blind side: a later cite of a file this edit did not touch is not "
+              "matched, so its number and the member after it still print under the cite before it",
+              got("unread2.md") == [("`W.helper` (:5 … :20", "BARE", ":19"), ("`W.helper` (:5 … :30", "BARE", ":29")])
+        check("NEAREST CITE: the summary's BARE count is the printed BARE rows: one of near.md, two of unread2.md",
+              cls["BARE"] == sum(r["cls"] == "BARE" for r in rows) == out.count("\n  BARE ") == 3)
+    with tempfile.TemporaryDirectory() as d:             # NEAREST CITE on the GONE path: whose number holds a cleared cite
+        base = {"g1.md": "see `W.helper` (:10) and `V.thing` (:20) here\n",                # a later cite's own number stands
+                "g2.md": "see `W.helper` (:10) and `V.thing` (:20) and then :30 here\n",   # a member AFTER the later cite stands
+                "g3.md": "see `W.helper` (:10) and :30 and `V.thing` (:20) here\n",        # the cleared cite's own member stands
+                "g5.md": "see `W.helper` (:10) and `U.thing` (:20) here\n",                # the later cite is not matched
+                "g7.md": "see `W.helper` (:10) and `A.thing` (:20) here\n"}                # a later AMBIGUOUS cite, edited by hand
+        head = {k: v.replace("`W.helper` (:10)", "`W`") for k, v in base.items()}          # HEAD drops the edited line's cite
+        head["g7.md"] = head["g7.md"].replace("(:20)", "(:21)")
+        cite_repo(d, {"Salt/W.lean": (w40, w40.replace("r10\n", "")),               # W loses row 10: its cite is REPORTED
+                      "Salt/V.lean": (w40, w40.replace("r35\n", "r35 EDITED\n")),   # V is edited at row 35 only
+                      "Salt/One/A.lean": (w40, w40.replace("r31\n", "")), "Salt/Two/A.lean": (w40, w40),
+                      "Salt/U.lean": ("u\n", "u\n")}, base, head)
+        e, rows, cls = census(d, "HEAD~1", "HEAD")
+        rc, _ = printed(lambda: main_rc(d, ["HEAD~1", "HEAD"]))
+        got = lambda s: sorted((r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == s and r["cls"] != "KEPT")
+        gone, held = ("`W.helper` (:10", "GONE", None), ("`W.helper` (:10", "REPORTED", None)
+        check("NEAREST CITE (GONE): the plant: HEAD carries none of the five cleared cites, and the run is held (rc 1) by "
+              "the three files the arms below name", rc == 1 and cls["REPORTED"] == 3 and cls["GONE"] == 2
+              and not any("`W.helper`" in t for t in head.values()))
+        check("NEAREST CITE (GONE): a later cite's OWN number, standing at HEAD as it must, does not hold the cleared cite "
+              "before it REPORTED (before: rc 1, `a bare member of its sentence still stands`)", got("g1.md") == [gone])
+        check("NEAREST CITE (GONE): ... CONTROL: the cleared cite's own member, standing, holds it", got("g3.md") == [held])
+        check("NEAREST CITE (GONE): DECLARED conservative: a member AFTER a later cite still holds the cleared cite (the "
+              "nearest cite is a guess; LIMITS says so)", got("g2.md") == [held] and "still holds the cleared cite" in LIMITS)
+        check("NEAREST CITE (GONE): DECLARED blind side: the number of a later cite this run does not match holds it too",
+              got("g5.md") == [held])
+        check("NEAREST CITE (GONE): the own number of a later AMBIGUOUS cite, changed by hand at HEAD, is not printed as a "
+              "moved member of the cleared cite (before: a BARE row with the cleared cite's re-key)", got("g7.md") == [gone])
+    with tempfile.TemporaryDirectory() as d:             # an AMBIGUOUS cite reads its members (the second read of salt #876)
+        files = {"am1.md": "see `W.helper` (:5) and `A.thing` (:20) and then :33 here\n",   # the member moves in ONE candidate
+                 "am2.md": "see `W.helper` (:5) and `A.thing` (:20) and then :30 here\n",   # ... in neither
+                 "am3.md": "see `A.thing` (:20) and then :38 here\n",                       # ... in both, to different lines
+                 "am4.md": "see `A.thing` (:36) and then :38 here\n"}                       # the cite's own line is deleted in one
+        cite_repo(d, {"Salt/W.lean": (w40, w40.replace("r10\n", "")),               # W loses row 10: rows 11.. move up
+                      "Salt/One/A.lean": (w40, w40.replace("r31\n", "")),           # rows 32.. move up by one
+                      "Salt/Two/A.lean": (w40, w40.replace("r36\n", "").replace("r37\n", ""))},   # rows 38.. move up by two
+                  files, files)
+        e, rows, cls = census(d, "HEAD~1", "HEAD")
+        _, out = printed(lambda: report(e, rows, cls, False))
+        mem = lambda s: sorted((r["target"], r["cite"], r["new"]) for r in rows if r["src"] == s and r["cls"] == "BARE")
+        amb = lambda s: sorted((r["target"], r["new"]) for r in rows if r["src"] == s and r["cls"] == "AMBIGUOUS")
+        check("AMBIGUOUS MEMBER: the plant: the cite of am4.md is RE-KEYED on one candidate file and REPORTED on the other, "
+              "and the other three cites keep their line on both",
+              amb("am4.md") == [("Salt/One/A.lean", "`A.thing` (:35"), ("Salt/Two/A.lean", None)]
+              and amb("am1.md") == amb("am2.md") == amb("am3.md") == [] and cls["AMBIGUOUS"] == 8)
+        check("AMBIGUOUS MEMBER: a member after an AMBIGUOUS cite that MOVED in a candidate file is printed by that cite, "
+              "on that file (before: on no file, and before salt #876 under the cite before it)",
+              mem("am1.md") == [("Salt/One/A.lean", "`A.thing` (:20 … :33", ":32")])
+        check("AMBIGUOUS MEMBER: ... CONTROL: a member no candidate file moved prints nothing", mem("am2.md") == [])
+        check("AMBIGUOUS MEMBER: a member that moved in BOTH candidate files prints once per file, each with that file's "
+              "own line and `IF it means` that file",
+              mem("am3.md") == [("Salt/One/A.lean", "`A.thing` (:20 … :38", ":37"),
+                                ("Salt/Two/A.lean", "`A.thing` (:20 … :38", ":36")]
+              and "shared by 2 files; IF it means Salt/Two/A.lean" in out)
+        check("AMBIGUOUS MEMBER: a candidate file that EDITED the cite's own line reads no members, like any REPORTED cite: "
+              "the member prints for the other candidate alone",
+              mem("am4.md") == [("Salt/One/A.lean", "`A.thing` (:36 … :38", ":37")])
+        check("AMBIGUOUS MEMBER: these rows are BARE rows: counted as printed, and never stale (the run's only stale row "
+              "would be a REPORTED one, and there is none)",
+              cls["BARE"] == sum(r["cls"] == "BARE" for r in rows) == out.count("\n  BARE ") == 4 and cls["REPORTED"] == 0
+              and "an AMBIGUOUS cite reads its members" in LIMITS)
 
     print("rekey_cites self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1

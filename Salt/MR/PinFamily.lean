@@ -55,7 +55,7 @@ which discharges every `y₂`-gate the §8.3 chain asks for (`10 ≤ y₂`, `131
   gate lemmas).  `log_le_rpow_fifth` is the one growth fact the family needs.
 * **§3 — the `S1′` re-instantiation** (`prop21_uniform_at_scale_pin2`): `LambdaMass`'s
   `prop21_unconditional_uniform_absC` is ALREADY free-`y`; the pin-2 gates discharge its
-  three `y`-hypotheses EXACTLY (no `logpow4_le_sqrt_ev'` asymptotic is needed — `y₂ ≤ √X` is
+  three `y`-hypotheses EXACTLY (no `logpow4_le_sqrt_eventually` asymptotic is needed — `y₂ ≤ √X` is
   a numeral fact at the gate).  RE-INSTANTIATED, not cloned.
 * **§4 — FarStar at `y₂`, whole** (`farKfarStar2`, `far_kernel_bound_star2`,
   `far_mass_cancel2`, `far_kfar_star2_le`, `far_supF_bound2`, `hfar_star2`).  The exact
@@ -206,7 +206,7 @@ single hypothesis `exp 32768 ≤ k`:
 `η₂ ≤ 1/64`, `1/L < η₂`, `e ≤ y₂`, `131072 ≤ y₂`, `y₂ ≤ √k`, `√L ≤ y₂`, `y₂ ≤ k`.
 
 Compare `GradeConst.pin_basic64_strict`, whose `y = L⁴` analogues these replace verbatim in shape.
-The two that the old pin got only asymptotically — `y ≤ √X` (`logpow4_le_sqrt_ev'`) and
+The two that the old pin got only asymptotically — `y ≤ √X` (`logpow4_le_sqrt_eventually`) and
 `√(log X) ≤ y` — are NUMERAL facts here. -/
 theorem pin2_basic {k L : ℝ} (hk : pin2Gate ≤ k) (hL : L = Real.log k) :
     0 < k ∧ 32768 ≤ L ∧ 64 ≤ L ^ ((2 : ℝ) / 5) ∧ Real.log (ypin2 L) = L ^ ((2 : ℝ) / 5)
@@ -391,7 +391,7 @@ with the SAME `(C_E, C_R)` as the corpus pin — they are supplied by
 now literally `(log X)^{2/5}` (this is the E-slot of §6).
 
 Twin of `LambdaMass.prop21_uniform_at_scale_absC`; the ONLY differences are the pin and the
-fact that `y₂ ≤ √X` is a numeral fact here, so `logpow4_le_sqrt_ev'` is not needed. -/
+fact that `y₂ ≤ √X` is a numeral fact here, so `logpow4_le_sqrt_eventually` is not needed. -/
 theorem prop21_uniform_at_scale_pin2 :
     ∃ X₀ C_E C_R : ℝ, 0 ≤ C_E ∧ 0 ≤ C_R ∧
       ∀ (g : ℕ → ℂ), (∀ p, p.Prime → ‖g p‖ ≤ 1) → ∀ (t₀ : ℝ), ∀ X : ℝ, X₀ ≤ X →
@@ -447,7 +447,7 @@ private lemma far_ratio_calc2 {X s Q : ℝ} (hX : 0 < X) (hs : 0 < s) (hQ : 0 < 
   have hQ' : Q ≠ 0 := ne_of_gt hQ
   field_simp
 
-/-- The pin's scale factor `(k+h)^{c₀} ≤ 9·k` (`GradeConst`'s private `pin_rpow_scale`,
+/-- The pin's scale factor `(k+h)^{c₀} ≤ 9·k` (`GradeConst`'s `pin_rpow_scale`,
 re-derived at the pin-2 gate). -/
 private lemma pin_rpow_scale2 {k h L c₀ : ℝ} (hk : pin2Gate ≤ k) (hL : L = Real.log k)
     (hh : h = k / Real.sqrt L) (hc₀ : c₀ = 1 + 1 / L) :

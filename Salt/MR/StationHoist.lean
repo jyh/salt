@@ -42,7 +42,7 @@ quantifier obstruction of item 2 — the threshold now precedes the centre, so a
 holding `X₀ ≤ √X` may apply the supply at a centre produced later in its own proof.
 
 Three helpers of `SPartStation` §4 (`eight_log_le_self_sp`, `ypin4_gates_sp`,
-`le_natDiv_of_le`) are `private` there; they are re-derived here verbatim, suffixed `_hs`.
+`le_natDiv_of_le`) are read from there (§1), public since O13-e.
 -/
 
 noncomputable section
@@ -52,91 +52,8 @@ namespace Salt.MR
 open Complex MeasureTheory Set
 open scoped BigOperators LSeries.notation
 
-/-! ## §1 — the three `private` helpers of `SPartStation` §4, re-derived -/
-
-/-- `8·log L ≤ L` for `L ≥ 64` (`FarStar.eight_log_le_selfT`, re-derived — `private` there). -/
-private lemma eight_log_le_self_hs {Lv : ℝ} (h : 64 ≤ Lv) : 8 * Real.log Lv ≤ Lv := by
-  have hL0 : (0 : ℝ) < Lv := by linarith
-  have hs0 : (0 : ℝ) < Real.sqrt Lv := Real.sqrt_pos.mpr hL0
-  have hs8 : (8 : ℝ) ≤ Real.sqrt Lv := by
-    have h64 : Real.sqrt 64 = 8 := by
-      rw [show (64 : ℝ) = 8 ^ 2 from by norm_num, Real.sqrt_sq (by norm_num)]
-    rw [← h64]
-    exact Real.sqrt_le_sqrt h
-  have hsq : Real.sqrt Lv * Real.sqrt Lv = Lv := Real.mul_self_sqrt hL0.le
-  have he2 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
-  have hlog : Real.log (Real.sqrt Lv) ≤ Real.sqrt Lv / Real.exp 1 := by
-    have h1 : Real.log (Real.sqrt Lv / Real.exp 1) ≤ Real.sqrt Lv / Real.exp 1 - 1 :=
-      Real.log_le_sub_one_of_pos (by positivity)
-    rw [Real.log_div hs0.ne' (Real.exp_ne_zero 1), Real.log_exp] at h1
-    linarith
-  have hhalf : Real.log (Real.sqrt Lv) = Real.log Lv / 2 := Real.log_sqrt hL0.le
-  have hdiv : Real.sqrt Lv / Real.exp 1 ≤ Real.sqrt Lv / 2 :=
-    div_le_div_of_nonneg_left hs0.le (by norm_num) he2
-  rw [hhalf] at hlog
-  nlinarith only [hs0, hs8, hdiv, hlog, hsq]
-
-/-- **The four `Y`-gates at the corpus pin `Y x = (log x)^4`**, from the single scale gate
-`e^{4096} ≤ k`.  The binding one is the fourth, `log (Y k) = 4 log L ≤ √L`, which is
-`8 log s ≤ s` at `s = √L`; it needs `√L ≥ 64`, i.e. `L ≥ 4096`.  (`SupplyGeneric`'s
-`ypin2_gates_Y` is the same page at the OTHER pin `y₂ = exp(L^{2/5})`, where the gate is
-`2/5 < 1/2`.) -/
-private lemma ypin4_gates_hs {k : ℝ} (hk : Real.exp 4096 ≤ k) :
-    10 ≤ Real.log k ^ 4 ∧ Real.log k ^ 4 ≤ Real.sqrt k
-      ∧ Real.sqrt (Real.log k) ≤ Real.log k ^ 4
-      ∧ Real.log (Real.log k ^ 4) ≤ Real.sqrt (Real.log k) := by
-  have hk0 : (0 : ℝ) < k := lt_of_lt_of_le (Real.exp_pos _) hk
-  have hL : (4096 : ℝ) ≤ Real.log k := le_log_of_exp_le hk
-  have hL0 : (0 : ℝ) < Real.log k := by linarith
-  have hL1 : (1 : ℝ) ≤ Real.log k := by linarith
-  have hL4 : Real.log k ≤ Real.log k ^ 4 := le_self_pow₀ hL1 (by norm_num)
-  have hsqL0 : (0 : ℝ) < Real.sqrt (Real.log k) := Real.sqrt_pos.mpr hL0
-  have hsqLsq : Real.sqrt (Real.log k) * Real.sqrt (Real.log k) = Real.log k :=
-    Real.mul_self_sqrt hL0.le
-  have hsqL64 : (64 : ℝ) ≤ Real.sqrt (Real.log k) := by
-    have h64 : Real.sqrt 4096 = 64 := by
-      rw [show (4096 : ℝ) = 64 ^ 2 from by norm_num, Real.sqrt_sq (by norm_num)]
-    rw [← h64]
-    exact Real.sqrt_le_sqrt hL
-  have hsqLle : Real.sqrt (Real.log k) ≤ Real.log k := by nlinarith
-  -- the log-power identity
-  have hlogpow : Real.log (Real.log k ^ 4) = 4 * Real.log (Real.log k) := by
-    rw [Real.log_pow]; push_cast; ring
-  -- the binding gate: `4 log L ≤ √L`
-  have hbind : 4 * Real.log (Real.log k) ≤ Real.sqrt (Real.log k) := by
-    have h8 := eight_log_le_self_hs hsqL64
-    have hhalf : Real.log (Real.sqrt (Real.log k)) = Real.log (Real.log k) / 2 :=
-      Real.log_sqrt hL0.le
-    rw [hhalf] at h8
-    linarith
-  -- gate 2: `L^4 ≤ √k`
-  have hg2 : Real.log k ^ 4 ≤ Real.sqrt k := by
-    have hsk : Real.sqrt k = Real.exp (Real.log k * (1 / 2)) := by
-      rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hk0]
-    have hp4 : Real.log k ^ 4 = Real.exp (4 * Real.log (Real.log k)) := by
-      rw [← hlogpow]
-      exact (Real.exp_log (by positivity)).symm
-    rw [hsk, hp4]
-    refine Real.exp_le_exp.mpr ?_
-    have h8 := eight_log_le_self_hs (le_trans (by norm_num) hL)
-    linarith
-  refine ⟨by linarith only [hL4, hL], hg2, le_trans hsqLle hL4, ?_⟩
-  rw [hlogpow]
-  exact hbind
-
-/-- The floor of a real quotient dominates any `z` one unit below it: if `z + 1 ≤ k/d` then
-`z ≤ ⌊k/d⌋` (Nat division).  The dissection's window arithmetic. -/
-private lemma le_natDiv_of_le_hs {k d : ℕ} {z : ℝ} (hd : 1 ≤ d)
-    (h : z + 1 ≤ (k : ℝ) / (d : ℝ)) : z ≤ ((k / d : ℕ) : ℝ) := by
-  have hd0 : (0 : ℝ) < (d : ℝ) := by exact_mod_cast hd
-  have hmod : (d : ℝ) * ((k / d : ℕ) : ℝ) + ((k % d : ℕ) : ℝ) = (k : ℝ) := by
-    exact_mod_cast Nat.div_add_mod k d
-  have hlt : ((k % d : ℕ) : ℝ) < (d : ℝ) := by
-    exact_mod_cast Nat.mod_lt k (show 0 < d by omega)
-  have h2 : (k : ℝ) / (d : ℝ) - 1 < ((k / d : ℕ) : ℝ) := by
-    rw [sub_lt_iff_lt_add, div_lt_iff₀ hd0]
-    linarith only [hlt, hmod]
-  linarith
+/-! ## §1 — the three helpers of `SPartStation` §4 (`eight_log_le_self_sp`, `ypin4_gates_sp`,
+`le_natDiv_of_le`), read there: public since O13-e -/
 
 /-! ## §2 — the hoisted twin -/
 
@@ -303,10 +220,10 @@ theorem seam_ball_leg_station_M_hoisted {F : ℕ → ℂ}
     linarith
   -- §1 AT EVERY DILATED SCALE
   have hSupplyAt := hsupply t₁ X Xd B hX1lb hsqXd hB0
-    (fun k h _ => (ypin4_gates_hs (hk4096 k h)).1)
-    (fun k h _ => (ypin4_gates_hs (hk4096 k h)).2.1)
-    (fun k h _ => (ypin4_gates_hs (hk4096 k h)).2.2.1)
-    (fun k h _ => (ypin4_gates_hs (hk4096 k h)).2.2.2)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.2.1)
+    (fun k h _ => (ypin4_gates_sp (hk4096 k h)).2.2.2)
     hRHSb
   -- §3: the dissected centre bound, i.e. `ball_sup_of_center`'s `hCenter`
   set S : ℝ := B + 4 * Real.log X ^ (-(1 : ℝ) / 2 + 1 / 1000) with hSdef
@@ -334,7 +251,7 @@ theorem seam_ball_leg_station_M_hoisted {F : ℕ → ℂ}
     have hdD' : (d : ℝ) ≤ (D : ℝ) := by exact_mod_cast hdD
     have hd0 : (0 : ℝ) < (d : ℝ) := by exact_mod_cast hd1
     have hulow : Xd ≤ ((k / d : ℕ) : ℝ) := by
-      refine le_natDiv_of_le_hs hd1 ?_
+      refine le_natDiv_of_le hd1 ?_
       rw [le_div_iff₀ hd0]
       have h1 : (Xd + 1) * (d : ℝ) ≤ (Xd + 1) * (D : ℝ) :=
         mul_le_mul_of_nonneg_left hdD' (by linarith)
