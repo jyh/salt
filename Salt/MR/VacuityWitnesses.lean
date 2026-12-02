@@ -17,6 +17,9 @@ import Salt.Parity.Z
 import Salt.BV.AbelCore
 import Salt.SW.Gate
 import Salt.HB.CrownAssembly
+import Salt.BrunLower.Defs
+import Salt.TwinBar.WallUnconditional
+import Salt.MR.GradeWindowC
 
 /-!
 # Witnesses for seven MR hypothesis bundles (O114, Tier A)
@@ -148,6 +151,27 @@ theorem isAdditiveOn_witness : Salt.HB.IsAdditiveOn 6 (fun n => Real.log n) := b
   simp only [Nat.cast_mul]
   exact Real.log_mul hd0 he0
 
+/-- `chi` holds: `chi_prime` at the prime `2` (`Λ = 1`, `z = 2`, side 1, `b = 1`). -/
+theorem chi_witness : Salt.BrunLower.chi 1 2 1 1 2 :=
+  Salt.BrunLower.chi_prime 1 2 Nat.prime_two le_rfl (by norm_num)
+
+/-- `chi_witness` at `n = 1`, where its hidden hypothesis `1 ≤ n` holds. -/
+theorem chi_witness_at :
+    (Salt.BrunLower.bigOmegaGe 1 2 1 2 : ℤ) ≤ Salt.BrunLower.blockBound 1 1 1 :=
+  chi_witness 1 le_rfl
+
+/-- `LambdaSummatory` holds at `A = 1`: `lambdaSummatory_holds`. -/
+theorem lambdaSummatory_witness : Salt.TwinBar.LambdaSummatory 1 :=
+  Salt.TwinBar.lambdaSummatory_holds 1 one_pos
+
+/-- `JointIntegrableAtC` holds: `jointIntegrableAtC_pin_free` with `g = 1`, `c = 1`,
+`t₀' = M = 0`, at `k = ⌈e^64⌉`. -/
+theorem jointIntegrableAtC_witness :
+    ∃ (c : ℝ) (d : ℕ → ℂ) (t₀' M k L c₀ y η h : ℝ), JointIntegrableAtC c d t₀' M k L c₀ y η h :=
+  ⟨_, _, _, _, _, _, _, _, _, _,
+    jointIntegrableAtC_pin_free (g := fun _ => 1) (fun _ _ => by simp) 1 0 0
+      (k := ⌈Real.exp 64⌉₊) (Nat.le_ceil _)⟩
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -159,3 +183,5 @@ end Salt.MR
 #audit_axioms Salt.MR.seamCoefWS_witness_at Salt.MR.blockLive_witness_at
 #audit_axioms Salt.MR.phiUpperAtom_witness Salt.MR.completion_witness Salt.MR.hasLevel_witness
 #audit_axioms Salt.MR.hasLevel_witness_at Salt.MR.isAdditiveOn_witness
+#audit_axioms Salt.MR.chi_witness Salt.MR.chi_witness_at Salt.MR.lambdaSummatory_witness
+#audit_axioms Salt.MR.jointIntegrableAtC_witness
