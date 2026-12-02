@@ -32,3 +32,4 @@ import Salt.Certs.All
 import Salt.MaynardK.All
 import Salt.ThreePrimes.All
 import Salt.RH.All
+import Salt.MR.VacuityWitnesses

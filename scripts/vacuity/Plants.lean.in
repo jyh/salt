@@ -1,0 +1,137 @@
+/-! ### O114 planted controls (spliced in by `vacuity_census.py plants`; never part of `Salt`)
+
+Each plant's DESIGNED verdict is in `vacuity_census.py` (`PLANT_EXPECT`), written before any run.
+The plants import nothing from `Salt`, so `plants` can run with or without `import Salt`. -/
+
+-- TIER B: a new conditional theorem must be used (a witness is a use).
+theorem vacPlant_orphan (x : Nat) (h : x < 0) : x = 5 := absurd h (Nat.not_lt_zero x)
+theorem vacPlant_witnessed (x : Nat) (h : 0 < x) : 1 ≤ x := h
+theorem vacPlant_witnessed_w : (1 : Nat) ≤ 3 := vacPlant_witnessed 3 (by decide)
+theorem vacPlant_exampleOnly (x : Nat) (h : 0 < x) : 0 < x + 1 := Nat.succ_pos x
+example : (0 : Nat) < 4 := vacPlant_exampleOnly 3 (by decide)
+theorem vacPlant_renameBase (x : Nat) (h : x < 0) : x = 6 := absurd h (Nat.not_lt_zero x)
+theorem vacPlant_renamed (x : Nat) (h : x < 0) : x = 6 := absurd h (Nat.not_lt_zero x)
+theorem vacPlant_changed (x : Nat) (h : x < 0) : x = 7 := absurd h (Nat.not_lt_zero x)
+private theorem vacPlant_privOrphan (x : Nat) (h : x < 0) : x = 8 := absurd h (Nat.not_lt_zero x)
+theorem vacPlant_subOrphan (x : {n : Nat // n < 0}) : x.1 = 5 := absurd x.2 (Nat.not_lt_zero _)
+def VacPlantHidden : Prop := ∀ x : Nat, x < 0 → x = 5
+theorem vacPlant_hidden : VacPlantHidden := fun x h => absurd h (Nat.not_lt_zero x)
+theorem vacPlant_closed : (2 : Nat) + 2 = 4 := rfl
+theorem vacPlant_ref (x : Nat) (h : x < 0) : False := absurd h (Nat.not_lt_zero x)
+
+-- TIER A: a bundle used as a hypothesis needs an inhabitant, a DECLARED-OPEN row, or a baseline row;
+-- and no refutation may match a use at its parameters.
+def VacBunSat (n : Nat) : Prop := 0 < n
+theorem vacBun_satInh : VacBunSat 1 := by unfold VacBunSat; decide
+theorem vacBun_useSat (n : Nat) (h : VacBunSat n) : 0 < n + 1 := Nat.succ_pos n
+def VacBunOpen (n : Nat) : Prop := n < 0
+theorem vacBun_useOpen (n : Nat) (h : VacBunOpen n) : n = 7 := absurd h (Nat.not_lt_zero n)
+def VacBunDeclared (n : Nat) : Prop := n < 0
+theorem vacBun_useDeclared (n : Nat) (h : VacBunDeclared n) : n = 9 := absurd h (Nat.not_lt_zero n)
+def VacBunOld (n : Nat) : Prop := n < 0
+theorem vacBun_useOld (n : Nat) (h : VacBunOld n) : n = 10 := absurd h (Nat.not_lt_zero n)
+def VacBunRef (n : Nat) : Prop := n < 0
+theorem vacBun_ref3 : ¬ VacBunRef 3 := Nat.not_lt_zero 3
+theorem vacBun_useRef3 (h : VacBunRef 3) : (0 : Nat) = 1 := absurd h (Nat.not_lt_zero 3)
+theorem vacBun_useRef4 (h : VacBunRef 4) : (0 : Nat) = 2 := absurd h (Nat.not_lt_zero 4)
+theorem vacBun_useRefOpen (n : Nat) (h : VacBunRef n) : n = 11 := absurd h (Nat.not_lt_zero n)
+theorem vacBun_useRefAll (h : ∀ q : Nat, VacBunRef q) : (0 : Nat) = 3 := absurd (h 0) (Nat.not_lt_zero 0)
+def VacBunEmpty (n : Nat) : Prop := n < 0
+theorem vacBun_empty (n : Nat) : ¬ VacBunEmpty n := Nat.not_lt_zero n
+theorem vacBun_useEmpty (n : Nat) (h : VacBunEmpty n) : n = 12 := absurd h (Nat.not_lt_zero n)
+def VacBunImp : Prop := (0 : Nat) = 1
+theorem vacBun_imp (h : VacBunImp) : False := absurd h (by unfold VacBunImp; decide)
+theorem vacBun_useImp (h : VacBunImp) : (1 : Nat) = 4 := absurd h (by unfold VacBunImp; decide)
+def VacBunEx (n : Nat) : Prop := 0 < n
+theorem vacBun_exInh : ∃ n : Nat, VacBunEx n ∧ n = 1 := ⟨1, by unfold VacBunEx; decide, rfl⟩
+theorem vacBun_useEx (n : Nat) (h : VacBunEx n) : 0 < n + 2 := Nat.succ_pos _
+def VacBunOr (n : Nat) : Prop := n < 0
+theorem vacBun_orInh : ∃ n : Nat, VacBunOr n ∨ n = 1 := ⟨1, Or.inr rfl⟩
+theorem vacBun_useOr (n : Nat) (h : VacBunOr n) : n = 13 := absurd h (Nat.not_lt_zero n)
+
+-- PROOF-CARRYING STRUCTURES (h2c's F1 on #892): a binder of an uninhabited one is a hypothesis; an
+-- inhabited one (a closed declaration, `∃ x : S`, or through another inhabited one) is data.
+structure VacStrEmpty where
+  n : Nat
+  hn : n < 0
+theorem vacPlant_strOrphan (s : VacStrEmpty) : s.n = 5 := absurd s.hn (Nat.not_lt_zero _)
+def VacBunStrOnly (n : Nat) : Prop := n < 0
+theorem vacBun_strInh (s : VacStrEmpty) : VacBunStrOnly s.n := s.hn
+theorem vacBun_useStrOnly (n : Nat) (h : VacBunStrOnly n) : n = 14 := absurd h (Nat.not_lt_zero n)
+structure VacStrOk where
+  n : Nat
+  hn : 0 < n
+def vacStrOk_one : VacStrOk := ⟨1, by decide⟩
+theorem vacPlant_strOk (s : VacStrOk) : 0 < s.n + 1 := Nat.succ_pos _
+structure VacStrExt extends VacStrOk where
+  m : Nat
+theorem vacStrExt_exists : ∃ s : VacStrExt, s.m = 0 := ⟨{ n := 1, hn := by decide, m := 0 }, rfl⟩
+theorem vacPlant_strExt (s : VacStrExt) : s.m + 0 = s.m := Nat.add_zero _
+structure VacStrWrap where
+  r : VacStrOk
+def vacStrWrap_of (r : VacStrOk) : VacStrWrap := ⟨r⟩
+theorem vacPlant_strWrap (w : VacStrWrap) : w.r.n + 0 = w.r.n := Nat.add_zero _
+-- a Prop-valued structure is a bundle (kind PSTR); its projection `VacPStr.lt` is generated
+structure VacPStr (n : Nat) : Prop where
+  lt : n < 0
+theorem vacBun_usePStr (n : Nat) (h : VacPStr n) : n = 15 := absurd h.lt (Nat.not_lt_zero n)
+
+-- GENERATED theorems (F2): VacStrEmpty's inj, injEq and sizeOf_spec (made eagerly) read nothing, and
+-- neither do a congr_simp and an eq_def REALIZED by a declaration that names them (a `#check` leaves
+-- nothing in the environment, so it would test nothing).
+def vacF (n : Nat) (_h : 0 < n) : Nat := n
+def vacG (n : Nat) (_h : 0 < n) : Nat := n
+def vacHoldCongr := @vacF.congr_simp
+def vacHoldEq := @vacG.eq_def
+
+-- THE TELESCOPE (F5): an `abbrev` and a leading `let` hide a hypothesis.
+abbrev VacAbbrevCond : Prop := ∀ x : Nat, x < 0 → x = 16
+theorem vacPlant_abbrev : VacAbbrevCond := fun x h => absurd h (Nat.not_lt_zero x)
+theorem vacPlant_let : let m := 3; m < 0 → m = 17 := by
+  intro m h
+  exact absurd h (Nat.not_lt_zero m)
+
+-- THE BUNDLE LIST PINS A BODY (F4): `plants` lists VacBunMoved with a body hash that is not its own,
+-- so it reads RED A1 as changed since the baseline; VacBunOld is listed with its own hash and fewer uses (GROWN).
+def VacBunMoved (n : Nat) : Prop := n < 0
+theorem vacBun_useMoved (n : Nat) (h : VacBunMoved n) : n = 18 := absurd h (Nat.not_lt_zero n)
+
+-- THE TELESCOPE CHAINS (the read of 8d0b20fd, P1): `A := B` with `B := ∀ …` reaches the `∀`.
+def VacP1B : Prop := ∀ x : Nat, x < 0 → x = 19
+def VacP1A : Prop := VacP1B
+theorem vacPlant_chain : VacP1A := fun x h => absurd h (Nat.not_lt_zero x)
+
+-- ARMS WITH NO PLANT until now (P3): an inhabitant through `Nonempty`; a structure whose proof sits in
+-- a `Subtype` field; a refutation stated over an uninhabited structure (dropped).
+structure VacStrNe where
+  n : Nat
+  hn : 0 < n
+theorem vacStrNe_nonempty : Nonempty VacStrNe := ⟨⟨1, by decide⟩⟩
+theorem vacPlant_strNe (s : VacStrNe) : s.n + 0 = s.n := Nat.add_zero _
+structure VacStrSub where
+  x : {n : Nat // n < 0}
+theorem vacPlant_strSub (s : VacStrSub) : s.x.1 = 5 := absurd s.x.2 (Nat.not_lt_zero _)
+def VacBunRefStr (n : Nat) : Prop := n < 0
+theorem vacBun_refStr (_s : VacStrEmpty) (n : Nat) : ¬ VacBunRefStr n := Nat.not_lt_zero n
+theorem vacBun_useRefStr (h : VacBunRefStr 3) : (0 : Nat) = 6 := absurd h (Nat.not_lt_zero 3)
+
+-- ROUND 4 (h2c's U3): an inhabitant through `Inhabited`, an instance (a theorem cannot state it).
+structure VacStrInh where
+  n : Nat
+  hn : 0 < n
+instance : Inhabited VacStrInh := ⟨⟨1, by decide⟩⟩
+theorem vacPlant_strInh (s : VacStrInh) : s.n + 0 = s.n := Nat.add_zero _
+
+-- THE TELESCOPE'S DEPTH (round 4, U3): it stops after 8 unfolding steps. Behind a chain of 8
+-- definitions the hypothesis is read (`vacPlant_deep8`); behind 9 it is not (`vacPlant_deep9`).
+def VacDp9 : Prop := ∀ x : Nat, x < 0 → x = 21
+def VacDp8 : Prop := VacDp9
+def VacDp7 : Prop := VacDp8
+def VacDp6 : Prop := VacDp7
+def VacDp5 : Prop := VacDp6
+def VacDp4 : Prop := VacDp5
+def VacDp3 : Prop := VacDp4
+def VacDp2 : Prop := VacDp3
+def VacDp1 : Prop := VacDp2
+theorem vacPlant_deep8 : VacDp2 := fun x h => absurd h (Nat.not_lt_zero x)
+theorem vacPlant_deep9 : VacDp1 := fun x h => absurd h (Nat.not_lt_zero x)
