@@ -141,7 +141,7 @@ D3 (`:115-119`) restates W3's exit as the **achieved pair**, not (7.1) verbatim:
 Three differences; **only one is a loss**, and it is a real one:
 
 - **`2^{v₂(k)/2}` is extra**, a consequence of D2 deleting W2 (the 2-adic stationary phase): the
-  2-part is served by the crude placeholder `norm_kloosterman_two_pow` (`CompositeTail.lean:73`,
+  2-part is served by the crude placeholder `norm_kloosterman_two_pow` (`CompositeTail.lean:76`,
   `‖S‖ ≤ 2^κ`), which sits `2^{κ/2}` above the target `√(2^κ)`. **At general `k` this factor is
   unbounded — up to `√k` — so the W3 exit is a genuinely weaker theorem than (7.1).**
 - `θ = 0` on the odd part: matches (7.1) exactly. This is what D1's budget bought.
@@ -206,7 +206,7 @@ Note also D2's own inequality `v₂(k) ≤ v₂(α₂)+3` (`:99-100`) is loose/g
 
 ### 4a. Kloosterman [KERNEL unless marked]
 `kloosterman` (`Kloosterman.lean:49`, modulus need not be prime) · `norm_kloosterman_le_modulus`
-(`CompositeTail.lean:65`) · `norm_kloosterman_two_pow` (`:73`, the crude 2-part) ·
+(`CompositeTail.lean:68`) · `norm_kloosterman_two_pow` (`:76`, the crude 2-part) ·
 `norm_kloosterman_le_two_sqrt(')` (`Descent.lean:210/:226`, Weil, `2√p`) ·
 `norm_kloosterman_prime_pow_even` (`Salt/Weil/PrimePower.lean:231`) · `norm_kloosterman_prime_pow_ge_two`
 (`CompositeFull.lean:234`) · `norm_kloosterman_prime_pow_odd` (`:303`, crude, `√p` above sharp) ·
