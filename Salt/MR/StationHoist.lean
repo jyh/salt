@@ -42,7 +42,7 @@ quantifier obstruction of item 2 — the threshold now precedes the centre, so a
 holding `X₀ ≤ √X` may apply the supply at a centre produced later in its own proof.
 
 Three helpers of `SPartStation` §4 (`eight_log_le_self_sp`, `ypin4_gates_sp`,
-`le_natDiv_of_le`) are `private` there; they are re-derived here verbatim, suffixed `_hs`.
+`le_natDiv_of_le`) are read from there (§1), public since O13-e.
 -/
 
 noncomputable section

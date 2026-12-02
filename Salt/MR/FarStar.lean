@@ -78,11 +78,11 @@ namespace Salt.MR
 open Complex MeasureTheory Set
 open scoped BigOperators
 
-/-! ## §0 — the pin's arithmetic, re-derived
+/-! ## §0 — the pin's arithmetic
 
-`GradeConst`'s `pin_rpow_scale` is `private`; re-derived verbatim, plus the new `8·log L ≤ L`
-(which is what the `ℓ¹` shift `η − 1/L ≥ 1/(8 log L)` needs) and the `x/log x` monotonicity of
-FS-1m.  The pin's arithmetic is `GradeConst`'s public `pin_basic64_strict`. -/
+`GradeConst`'s `pin_rpow_scale` is read from there (public since O13-e).  New here: the
+`8·log L ≤ L` (which is what the `ℓ¹` shift `η − 1/L ≥ 1/(8 log L)` needs) and the `x/log x`
+monotonicity of FS-1m.  The pin's arithmetic is `GradeConst`'s public `pin_basic64_strict`. -/
 
 /-- **`8·log L ≤ L` for `L ≥ 64`** — the sharper self-bound the `ℓ¹` shift needs.  The
 `√L − 1` majorant of `four_log_le_self` is too lossy here (it needs `√L ≥ 14.9`); the
@@ -107,46 +107,6 @@ private lemma eight_log_le_selfT {L : ℝ} (h : 64 ≤ L) : 8 * Real.log L ≤ L
     div_le_div_of_nonneg_left hs0.le (by norm_num) he2
   rw [hhalf] at hlog
   nlinarith only [hs0, hs8, hdiv, hlog, hsq]
-
-/-- The pin's scale factor `(k+h)^{c₀} ≤ 9·k` (`GradeConst`'s private `pin_rpow_scale`). -/
-private lemma pin_rpow_scaleT {k h L c₀ : ℝ} (hk : Real.exp 64 ≤ k) (hL : L = Real.log k)
-    (hh : h = k / Real.sqrt L) (hc₀ : c₀ = 1 + 1 / L) :
-    (k + h) ^ c₀ ≤ 9 * k := by
-  have hk0 : (0 : ℝ) < k := lt_of_lt_of_le (Real.exp_pos 64) hk
-  have hL64 : (64 : ℝ) ≤ L := by
-    rw [hL, ← Real.log_exp 64]; exact Real.log_le_log (Real.exp_pos 64) hk
-  have hL0 : (0 : ℝ) < L := by linarith
-  have hs0 : (0 : ℝ) < Real.sqrt L := Real.sqrt_pos.mpr hL0
-  have hs8 : (8 : ℝ) ≤ Real.sqrt L := by
-    have h64 : Real.sqrt 64 = 8 := by
-      rw [show (64 : ℝ) = 8 ^ 2 from by norm_num, Real.sqrt_sq (by norm_num)]
-    rw [← h64]; exact Real.sqrt_le_sqrt hL64
-  have hh0 : (0 : ℝ) < h := by rw [hh]; positivity
-  have hkh0 : (0 : ℝ) < k + h := by linarith
-  have hk65 : (65 : ℝ) ≤ k := by linarith [Real.add_one_le_exp (64 : ℝ)]
-  have hk1 : (1 : ℝ) ≤ k := by linarith
-  have hhk : h ≤ k / 8 := by
-    rw [hh, div_le_div_iff₀ hs0 (by norm_num)]; nlinarith only [hk0, hs8]
-  have hkh98 : k + h ≤ 9 / 8 * k := by linarith
-  have hlogkh : Real.log (k + h) ≤ 2 * L := by
-    have hsq : k + h ≤ k * k := by nlinarith only [hk0, hk65, hhk]
-    have h1 : Real.log (k + h) ≤ Real.log (k * k) := Real.log_le_log hkh0 hsq
-    rw [Real.log_mul hk0.ne' hk0.ne', ← hL] at h1
-    linarith
-  have he2 : Real.exp 2 ≤ 8 := by
-    exact_mod_cast Salt.Tactic.exp_nat_le_of_pow_le 2 (c := 8) (by norm_num)
-  have hfrac : (k + h) ^ (1 / L : ℝ) ≤ 8 := by
-    rw [Real.rpow_def_of_pos hkh0]
-    have hexp : Real.log (k + h) * (1 / L) ≤ 2 := by
-      rw [mul_one_div, div_le_iff₀ hL0]; linarith
-    calc Real.exp (Real.log (k + h) * (1 / L)) ≤ Real.exp 2 := Real.exp_le_exp.mpr hexp
-      _ ≤ 8 := he2
-  have hsplit : (k + h) ^ c₀ = (k + h) * (k + h) ^ (1 / L : ℝ) := by
-    rw [hc₀, Real.rpow_add hkh0, Real.rpow_one]
-  rw [hsplit]
-  calc (k + h) * (k + h) ^ (1 / L : ℝ) ≤ (9 / 8 * k) * 8 :=
-        mul_le_mul hkh98 hfrac (Real.rpow_nonneg hkh0.le _) (by linarith)
-    _ = 9 * k := by ring
 
 /-- **`x/log x` is increasing on `x ≥ e`** — FS-1m's analytic content, derivative-free:
 `log M − log L = log(M/L) ≤ M/L − 1`, so `L·log M ≤ L·log L + (M−L) ≤ M·log L` exactly when
@@ -384,7 +344,7 @@ theorem far_kfar_star_le {d : ℕ → ℂ} (hd : ∀ p, p.Prime → ‖d p‖ �
   -- the amplitude × tail factor
   have hfac : (k + k / Real.sqrt L) ^ (1 + 1 / L) * (4 * (Real.sqrt L + 1) / Tstar k L)
       ≤ 9 * k * (8 * Real.sqrt L / (L ^ 4 * k ^ (1 / (4 * Real.log L)))) := by
-    have hsc : (k + k / Real.sqrt L) ^ (1 + 1 / L) ≤ 9 * k := pin_rpow_scaleT hk hL rfl rfl
+    have hsc : (k + k / Real.sqrt L) ^ (1 + 1 / L) ≤ 9 * k := pin_rpow_scale hk hL rfl rfl
     have hrat : 4 * (Real.sqrt L + 1) / Tstar k L
         ≤ 8 * Real.sqrt L / (L ^ 4 * k ^ (1 / (4 * Real.log L))) := by
       have hTeq : Tstar k L = L ^ 4 * k ^ (1 / (4 * Real.log L)) := rfl

@@ -436,8 +436,8 @@ lemma gradeAbsConstC_nonneg {c Cb : ℝ} (hc1 : 2 * c < 1) (hCb0 : 0 ≤ Cb) :
 
 /-- The `c`-FREE content of `GradeConst.rhsAgradeConst_le`: at the corpus pin the width
 amplitude itself obeys `widthKamp ≤ 1580544·(1+Cb)·k`.  Recovered from the landed statement
-by cancelling its (positive, `c = 1/(2e)`) front factor — the `pin_rpow_scale` page is
-`private` there and is NOT re-derived. -/
+by cancelling its (positive, `c = 1/(2e)`) front factor, not through the `pin_rpow_scale`
+page. -/
 private lemma widthKamp_pin_le {Cb k L y h c₀ : ℝ} (hCb0 : 0 ≤ Cb) (hk : Real.exp 64 ≤ k)
     (hL : L = Real.log k) (hy : y = L ^ 4) (hh : h = k / Real.sqrt L) (hc₀ : c₀ = 1 + 1 / L) :
     widthKamp Cb k h y c₀ ≤ 1580544 * (1 + Cb) * k := by

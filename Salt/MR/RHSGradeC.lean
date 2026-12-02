@@ -38,7 +38,7 @@ here carry no route commitment — the caller's `hc0`/`hce`/`hc1` are the whole 
 
 `widthKamp_nonneg` is read from its public root (`GradeConst`) since O13-e (this file never used
 `continuous_rpow_neg`); the two integrability pages are re-derived here at the freed exponent
-under a `GC` suffix (the house's re-derivation convention, cf. `FarStar`'s `pin_rpow_scaleT`).
+under a `GC` suffix (the house's re-derivation convention).
 `GradeConst`'s `pin_basic64` is public.
 -/
 
