@@ -76,9 +76,13 @@ structure VacPStr (n : Nat) : Prop where
   lt : n < 0
 theorem vacBun_usePStr (n : Nat) (h : VacPStr n) : n = 15 := absurd h.lt (Nat.not_lt_zero n)
 
--- GENERATED theorems (F2): VacStrEmpty's inj, injEq and sizeOf_spec (made eagerly) read nothing. A name
--- REALIZED in this file (a congr_simp, an eq_def) never reaches `env.constants`, so no plant here can
--- test those arms; the corpus census does, by its printed count of skipped generated theorems by kind.
+-- GENERATED theorems (F2): VacStrEmpty's inj, injEq and sizeOf_spec (made eagerly) read nothing, and
+-- neither do a congr_simp and an eq_def REALIZED by a declaration that names them (a `#check` leaves
+-- nothing in the environment, so it would test nothing).
+def vacF (n : Nat) (_h : 0 < n) : Nat := n
+def vacG (n : Nat) (_h : 0 < n) : Nat := n
+def vacHoldCongr := @vacF.congr_simp
+def vacHoldEq := @vacG.eq_def
 
 -- THE TELESCOPE (F5): an `abbrev` and a leading `let` hide a hypothesis.
 abbrev VacAbbrevCond : Prop := ∀ x : Nat, x < 0 → x = 16

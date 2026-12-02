@@ -418,7 +418,7 @@ PLANT_EXPECT = {
                "vacPlant_strOk", "vacPlant_strExt", "vacPlant_strWrap", "vacStrExt_exists",
                # generated theorems
                "VacStrEmpty.mk.inj", "VacStrEmpty.mk.injEq", "VacStrEmpty.mk.sizeOf_spec",
-               "VacStrEmpty.hn", "VacPStr.lt",
+               "VacStrEmpty.hn", "VacPStr.lt", "vacF.congr_simp", "vacG.eq_def",
                # inhabited through `Nonempty`
                "vacPlant_strNe", "vacStrNe_nonempty"},
     "uses": {"vacPlant_witnessed": 1, "vacPlant_exampleOnly": 0},
