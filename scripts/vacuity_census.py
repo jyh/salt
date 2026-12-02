@@ -72,7 +72,9 @@ LIMITS = """LIMITS (printed with every verdict):
     open compound argument (`¬ B (n + 1)`) is not matched. A binder repeated in a refutation
     (`¬ R n n`) is read as two wildcards, so it matches `R 3 4` too: a false RED A2, never a missed one.
   - The telescope unfolds `Salt` definitions (an `abbrev` included) and a leading `let`, never a core
-    or mathlib definition: `s ⊆ t` reads as a conclusion.
+    or mathlib definition: `s ⊆ t` reads as a conclusion. It stops after 8 unfolding steps: a
+    hypothesis behind a chain of 9 definitions is not read, and the theorem is judged by the binders
+    found before it (planted at 8 and at 9).
   - Bundles are `Salt` definitions, structures and classes whose type ends in `Prop`, and `Salt`
     structures and classes with a proof field; a `Prop` inductive that is not a structure is not
     counted, and a proof-carrying structure has no refutation form (`IsEmpty S` is not read).
@@ -85,7 +87,9 @@ LIMITS = """LIMITS (printed with every verdict):
     rename, or the same statement again) is exempt with that statement.
   - A listed bundle is exempt while its body hash is the listed one, and the ratchet refuses a
     re-pinned or blanked hash (`--allow-repin REASON` for a toolchain regeneration, printed per
-    row); more uses of it are printed (GROWN), not gated.
+    row) and a list without the `bodyHash` column when the base's list has it (not lifted by
+    --allow-repin); more uses of it are printed (GROWN), not gated. That a pull request did not
+    re-pin a hash or drop the column is the ratchet's, so only a run with --base-ref checks it.
   - Without --base, NEW is read against the baseline files alone: a theorem landed after the
     baseline commit that later loses its last use reads NEW.
   - "Not vacuous, but practically so" has no gate (his ruling, 2026-12-01): an instance goes to him."""
@@ -224,7 +228,13 @@ def ratchet(base_ref: str, paths: tuple[str, str] = (BL_THMS, BL_BUNS), allow_re
             olines = [ln for ln in p.stdout.splitlines() if ln.strip() and not ln.startswith("#")]
             ohdr = olines[0].split("\t") if olines else []
             nhdr = new[0].split("\t") if new else []
-            if "bodyHash" in ohdr and "bodyHash" in nhdr:
+            # the PIN'S COLUMN is part of the pin: a list that drops or renames it reads every row as
+            # unpinned, so when the base list has the column, a read list with any row must have it too
+            # (exact name); --allow-repin does not lift this, since a regeneration writes the column
+            if "bodyHash" in ohdr and "bodyHash" not in nhdr and len(new) > 1:
+                added.append(f"{shown}: the bodyHash column is gone (the list at {base_ref} has it; the header "
+                             f"read is {'|'.join(nhdr)[:120]}), so every pin would read as unpinned")
+            elif "bodyHash" in ohdr and "bodyHash" in nhdr:
                 oi, ni = ohdr.index("bodyHash"), nhdr.index("bodyHash")
                 pins = {c[0]: c[oi] for c in (ln.split("\t") for ln in olines[1:]) if len(c) > oi}
                 for c in (ln.split("\t") for ln in new[1:]):
@@ -409,9 +419,9 @@ PLANT_EXPECT = {
     "class": {"vacPlant_orphan": "H", "vacPlant_subOrphan": "SUB", "vacPlant_hidden": "H",
               "vacPlant_privOrphan": "H", "vacPlant_witnessed": "H", "vacPlant_strOrphan": "STR",
               "vacBun_strInh": "STR", "vacPlant_abbrev": "H", "vacPlant_let": "H", "vacPlant_chain": "H",
-              "vacPlant_strSub": "STR", "vacBun_refStr": "STR"},
+              "vacPlant_strSub": "STR", "vacBun_refStr": "STR", "vacPlant_deep8": "H"},
     "hidden": {"vacPlant_hidden": 2, "vacPlant_abbrev": 2, "vacPlant_let": 1, "vacPlant_orphan": 0,
-               "vacPlant_chain": 2},
+               "vacPlant_chain": 2, "vacPlant_deep8": 2},
     "absent": {"vacPlant_closed", "vacPlant_ref", "vacPlant_witnessed_w", "vacBun_satInh", "vacBun_imp",
                "vacBun_exInh", "vacBun_orInh",
                # a binder of an INHABITED proof-carrying structure is data
@@ -419,13 +429,16 @@ PLANT_EXPECT = {
                # generated theorems
                "VacStrEmpty.mk.inj", "VacStrEmpty.mk.injEq", "VacStrEmpty.mk.sizeOf_spec",
                "VacStrEmpty.hn", "VacPStr.lt", "vacF.congr_simp", "vacG.eq_def",
-               # inhabited through `Nonempty`
-               "vacPlant_strNe", "vacStrNe_nonempty"},
+               # inhabited through `Nonempty`, and through an `Inhabited` instance (round 4)
+               "vacPlant_strNe", "vacStrNe_nonempty", "vacPlant_strInh",
+               # behind a chain of 9 definitions the telescope stops (round 4): no hypothesis is read
+               "vacPlant_deep9"},
     "uses": {"vacPlant_witnessed": 1, "vacPlant_exampleOnly": 0},
     "kind": {"VacStrEmpty": "STR", "VacStrOk": "STR", "VacStrExt": "STR", "VacStrWrap": "STR",
-             "VacPStr": "PSTR", "VacBunOpen": "DEF", "VacStrSub": "STR", "VacStrNe": "STR"},
+             "VacPStr": "PSTR", "VacBunOpen": "DEF", "VacStrSub": "STR", "VacStrNe": "STR",
+             "VacStrInh": "STR"},
     # inhabited: VacStrOk by a closed def, VacStrExt by `∃ s : VacStrExt`, VacStrWrap only through VacStrOk
-    "inhabited": {"VacStrOk", "VacStrExt", "VacStrWrap", "VacStrNe"},
+    "inhabited": {"VacStrOk", "VacStrExt", "VacStrWrap", "VacStrNe", "VacStrInh"},
     # a refutation stated over an uninhabited structure is not unconditional, so it is not recorded
     "refU": {"VacBunRefStr": 0, "VacBunEmpty": 1},
     "conditional_only": {"VacBunStrOnly"},
@@ -677,9 +690,45 @@ def cmd_selftest(_a) -> int:
                 with contextlib.redirect_stdout(io.StringIO()):
                     if ratchet("HEAD", (BL_THMS, cp), allow_repin="selftest"):
                         fails.append("ratchet: --allow-repin did not let a re-pin through")
-            nratchet += 4
+            # --allow-repin lifts a re-pin, never an ADDED key (round 4, U3)
+            with tempfile.TemporaryDirectory() as td:
+                cp = os.path.join(td, "bundles.tsv")
+                with open(cp, "w", encoding="utf-8") as f:
+                    f.write("".join(blines).replace(old_row, "\t".join(first[:hi] + ["12345"] + first[hi + 1:]), 1)
+                            + "selftest-bundle\tDEF\t1\t0\t1\n")
+                with contextlib.redirect_stdout(io.StringIO()):
+                    got_k = ratchet("HEAD", (BL_THMS, cp), allow_repin="selftest")
+                if not any("selftest-bundle" in ln for ln in got_k):
+                    fails.append(f"ratchet: --allow-repin let an added key through ({got_k})")
+            nratchet += 5
         else:
-            print("vacuity selftest: SKIP the re-pin arms (the committed bundle list has no body hash)")
+            print("vacuity selftest: SKIP the re-pin arms (the committed bundle list's first row has no body hash)")
+        if hi >= 0:
+            # the pin's COLUMN (round 4, U1): dropped (header and cells) or renamed, it is RED, and
+            # --allow-repin does not lift it
+            def drop_col(t: str) -> str:
+                out = []
+                for ln in t.splitlines(keepends=True):
+                    if ln.strip() and not ln.startswith("#"):
+                        c = ln.rstrip("\n").split("\t")
+                        ln = "\t".join(c[:hi] + c[hi + 1:]) + "\n"
+                    out.append(ln)
+                return "".join(out)
+            hdr_old = blines[hdr_i]
+            hdr_new = hdr_old.replace("bodyHash", "bodyhash", 1)
+            for edit, what, allow in ((drop_col, "dropped", None), (lambda t: t.replace(hdr_old, hdr_new, 1), "renamed", None),
+                                      (drop_col, "dropped under --allow-repin", "selftest")):
+                with tempfile.TemporaryDirectory() as td:
+                    cp = os.path.join(td, "bundles.tsv")
+                    with open(cp, "w", encoding="utf-8") as f:
+                        f.write(edit("".join(blines)))
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        got_c = ratchet("HEAD", (BL_THMS, cp), allow_repin=allow)
+                if not any("bodyHash column is gone" in ln for ln in got_c):
+                    fails.append(f"ratchet: the bodyHash column {what} stayed green ({got_c[:2]})")
+            nratchet += 3
+        else:
+            print("vacuity selftest: SKIP the column arms (the committed bundle list has no bodyHash column)")
     else:
         print("vacuity selftest: SKIP the ratchet arms (the theorem list is not committed at HEAD here)")
     for f in fails:

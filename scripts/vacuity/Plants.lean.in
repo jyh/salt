@@ -114,3 +114,24 @@ theorem vacPlant_strSub (s : VacStrSub) : s.x.1 = 5 := absurd s.x.2 (Nat.not_lt_
 def VacBunRefStr (n : Nat) : Prop := n < 0
 theorem vacBun_refStr (_s : VacStrEmpty) (n : Nat) : ¬ VacBunRefStr n := Nat.not_lt_zero n
 theorem vacBun_useRefStr (h : VacBunRefStr 3) : (0 : Nat) = 6 := absurd h (Nat.not_lt_zero 3)
+
+-- ROUND 4 (h2c's U3): an inhabitant through `Inhabited`, an instance (a theorem cannot state it).
+structure VacStrInh where
+  n : Nat
+  hn : 0 < n
+instance : Inhabited VacStrInh := ⟨⟨1, by decide⟩⟩
+theorem vacPlant_strInh (s : VacStrInh) : s.n + 0 = s.n := Nat.add_zero _
+
+-- THE TELESCOPE'S DEPTH (round 4, U3): it stops after 8 unfolding steps. Behind a chain of 8
+-- definitions the hypothesis is read (`vacPlant_deep8`); behind 9 it is not (`vacPlant_deep9`).
+def VacDp9 : Prop := ∀ x : Nat, x < 0 → x = 21
+def VacDp8 : Prop := VacDp9
+def VacDp7 : Prop := VacDp8
+def VacDp6 : Prop := VacDp7
+def VacDp5 : Prop := VacDp6
+def VacDp4 : Prop := VacDp5
+def VacDp3 : Prop := VacDp4
+def VacDp2 : Prop := VacDp3
+def VacDp1 : Prop := VacDp2
+theorem vacPlant_deep8 : VacDp2 := fun x h => absurd h (Nat.not_lt_zero x)
+theorem vacPlant_deep9 : VacDp1 := fun x h => absurd h (Nat.not_lt_zero x)
