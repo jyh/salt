@@ -73,6 +73,13 @@ cite is classed:
              GONE, a moved member that no longer stands as written is printed too, unless HEAD's citing file carries
              its re-key more often than BASE did (by counts: the cleared sentence is not read again, so a member
              re-keyed by hand to a wrong number would otherwise pass unprinted).
+             THE MEMBER'S FILE is the one its NAME gives, when a backticked token stands right before it
+             (`` `NumeralKq.thm` (:448) `` after a cite of another file): a token ending in `.lean` is that file; else
+             the file its qualified stem gives, the cite's file, the citing file, or the one file that declares its last
+             component, in that order, read from the declaration lines of the tracked `.lean` files at BASE. The row
+             names that file and carries ITS number: where that file kept the line, or this edit did not touch it, the
+             row reads `stands as written` and carries none. A name no file (or more than one) declares prints `file
+             unresolved` and keeps the cite's file as an IF, as a member with no token before it does.
 
 A DECLARED PIN (the helm's XF ruling, 2026-11-05) pins part of any text page: a row of `.rekey-pins` names the page, a
 phrase that must occur exactly once in it (whitespace-flattened), a scope (`page`, `below` the phrase, or the
@@ -212,7 +219,17 @@ LIMITS = ("LIMITS: .lean targets only; forms Leaf.lean:N and :N–M / :N-M, and 
           "carries its re-key more often than BASE did, by COUNT again, so a sentence deleted whole prints it too (and "
           "so do the two cleared cases just named: the same `:N` removed elsewhere, the member kept as prose), a "
           "re-key of the same number written elsewhere in the file hides it, and a member whose own line was edited "
-          "is always printed.")
+          "is always printed; a BARE member's file is the one its NAME gives: the ONE backticked token right before it "
+          "(the line above counts), a file when it ends in .lean, else matched by its last dotted component against the "
+          "declaration lines of the tracked .lean files at BASE (the keyword first on its line; a `have`, a structure "
+          "field and a name the sentence gives in words are not seen): the file its qualified stem gives if that file "
+          "declares it, else the cite's file, else the citing file, else the one file that declares it, else `file "
+          "unresolved` with the cite's file as an IF; a resolved member is classed on ITS file's map, and reads `stands "
+          "as written`, with no number, where that file kept the line or this edit did not touch it (a file past whose "
+          "end it points is not checked then); the name decides the FILE only: nothing checks that the number is a line "
+          "of that declaration; a member with no such token, a member after an AMBIGUOUS cite and a moved member of a "
+          "GONE cite are mapped on the cite's file as before; and a member with no head cite of an edited file within "
+          "3 lines above it is read by no run, whatever its own file did.")
 
 
 LAST = {}                     # the last --apply's record verdicts (read by the self-test)
@@ -413,10 +430,9 @@ NAMED_ANY = re.compile(r"(?:[A-Za-z0-9_./-]+\.(?:lean|md|txt|py|tex|tsv|json|yml
 BARE_LINES = 3
 
 
-def bare_moved(m, nb, text, mt, stems=None):
-    """(region, [(match in region, class, new member or None)]): the text after cite match `mt` that bare members
-    are read from (it starts at `mt.end()`), and the bare `:N` members in it whose line this edit moved or edited
-    (RE-KEYED / REPORTED by `span_class`). KEPT and past-the-end members are not listed."""
+def bare_region(text, mt, stems=None):
+    """The text after cite match `mt` that bare members are read from: from `mt.end()` through the rest of the cite's
+    line and up to BARE_LINES more lines of its paragraph, cut at the next NAMED cite."""
     end = text.find("\n", mt.end())
     end = len(text) if end < 0 else end
     for _ in range(BARE_LINES):
@@ -430,6 +446,14 @@ def bare_moved(m, nb, text, mt, stems=None):
         if stop.group(1) is None or stems is None or stop.group(1) in stems:   # (paper on #643: `Lemma :15`, `C :17`)
             region = region[:stop.start()]
             break
+    return region
+
+
+def bare_moved(m, nb, text, mt, stems=None):
+    """(region, [(match in region, class, new member or None)]): the text after cite match `mt` that bare members
+    are read from (it starts at `mt.end()`), and the bare `:N` members in it whose line this edit moved or edited
+    (RE-KEYED / REPORTED by `span_class`). KEPT and past-the-end members are not listed."""
+    region = bare_region(text, mt, stems)
     moved = []                                      # (match, class, new member or None)
     for bm in BARE.finditer(region):
         a = int(bm.group(2)); b = int(bm.group(4)) if bm.group(4) else a
@@ -458,6 +482,130 @@ def bare_members(m, nb, text, mt, head_text, rep, stems=None):
                                                    for h in {mt.group(0), rep or mt.group(0)}):
             continue                                # HEAD carries it re-keyed after the same words: DONE
         out.append((mt.end() + bm.start(), bm.group(0), c, newm))
+    return out
+
+
+# THE MEMBER'S FILE. A bare member carries no file, and the cite before it is only the nearest one: a census of the
+# bare members in Lean comments at salt main f6a31934 (h2c, 2026-12-01) found 36 of 221 numbers to be lines of a file
+# that is NOT that cite's (the citing file itself 21, a file a qualified name gives 8, the one file declaring the name
+# 7). For such a member the BARE row offered a number of the wrong file: at 36948511..e11a0c8a, Salt/MR/V7A.lean:35's
+# `(:448)`, the keyword line of a NumeralKq.lean theorem named right before it, printed `-> :437` on ZeroFreeReal.lean's
+# map (the hand re-key wrote 242, the theorem's line, against the row). The sentence usually NAMES what the number is a
+# line of: a backticked token right before it. So a member with such a token is classed on the file the token gives,
+# and the row says which file that is and why.
+DECL = re.compile(r"\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)\s+)*"
+                  r"(?:theorem|lemma|def|abbrev|instance|structure|inductive|class|axiom|opaque)\s+([^\s:({\[⦃]+)")
+DECL_GREP = "(theorem|lemma|def|abbrev|instance|structure|inductive|class|axiom|opaque)[[:space:]]"
+
+
+def declared_names(root, rev):
+    """{last dotted component of a declared name: {file, ...}} over the tracked `.lean` files at `rev`, from one
+    `git grep` of declaration lines (DECL: the keyword at the line's start, after modifiers and one attribute block).
+    A name declared inside a `namespace` block is known by its last component only, which is how a member's name is
+    matched too. Not read: a declaration whose keyword is not first on its line, `have` names, structure fields."""
+    r = subprocess.run(["git", "-C", root, "grep", "-I", "-z", "-E", "-e", DECL_GREP, rev, "--", "*.lean"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode not in (0, 1):                  # 1: no line matched
+        raise RuntimeError(f"git grep (declared names): {r.stderr.strip()}")
+    out = {}
+    for ln in r.stdout.split("\n"):
+        path, sep, body = ln.partition("\0")
+        dm = DECL.match(body) if sep and path.startswith(rev + ":") else None
+        name = dm.group(1).split(".{")[0].rstrip(".") if dm else ""
+        if name:
+            out.setdefault(name.rsplit(".", 1)[-1], set()).add(path[len(rev) + 1:])
+    return out
+
+
+def name_before(lead):
+    """The backticked token right before a bare member, or None. `lead` is the region's text up to the member: it is
+    flattened (so the token may end the line above the member) with `--` comment leaders dropped. Read: a closed token
+    at most six characters of space, `(` or backtick before the member (`` `X.decl` (:N) ``, `` `X.decl`:N ``), or the
+    one token of a backtick still open (`` `X.decl :N` ``). ONE token, and never one holding a colon, a comma or a
+    parenthesis (a cite, a list, a signature)."""
+    lead = " ".join(re.sub(r"(?m)^\s*--+", " ", lead).split())
+    t = re.search(r"`([^`]+)$", lead) if lead.count("`") % 2 == 1 else None
+    if not (t and " " not in t.group(1)):
+        t = re.search(r"`([^`\s]+)`[ (`]{0,6}$", lead)
+    name = t.group(1) if t else ""
+    return name if re.fullmatch(r"[^\s`(),;:]+", name) and re.search(r"[A-Za-z_]", name) else None
+
+
+def member_file(name, f, src, decls, lean_files, by_stem):
+    """(file, clause) for the file the NAME before a bare member gives, or (None, clause) when it gives none. `f` is
+    the file of the cite before the member, `src` the citing file. In order: a token ending in `.lean` is that file
+    (one tracked file of that path or leaf); a qualified name `Stem.x` whose stem is ONE tracked file that declares
+    `x`; the cite's file, if it declares the last component; the citing file, if it does; the one file that does."""
+    raw = name.lstrip("…").rstrip(".")
+    if raw.endswith(".lean"):
+        c = [x for x in lean_files if x == raw or x.endswith("/" + raw)]
+        return (c[0], f"`{raw}` is the file {c[0]}") if len(c) == 1 else (None, f"{len(c)} tracked files are `{raw}`")
+    last = raw.rsplit(".", 1)[-1]
+    files = decls.get(last, set())
+    if "." in raw:
+        q = by_stem.get(raw.rsplit(".", 1)[0].rsplit(".", 1)[-1], ())
+        if len(q) == 1 and q[0] in files:
+            return q[0], f"`{raw}` is declared in {q[0]} (the file its qualified name gives)"
+    if f in files:
+        return f, f"`{last}` is declared in {f} (the cite's file)"
+    if src in files:
+        return src, f"`{last}` is declared in {src} (the citing file)"
+    if len(files) == 1:
+        g = next(iter(files))
+        return g, f"`{last}` is declared in {g} (the one file that declares it)"
+    return None, (f"{len(files)} files declare `{last}`" if files else f"no tracked .lean file declares `{last}`")
+
+
+def bare_by_name(f, src, maps, nbase, text, mt, head_text, rep, stems, whose):
+    """The BARE rows of a cite `mt` of file `f` standing in citing file `src`, each member classed on the file its
+    NAME gives: [(place in `text`, member text, file, new member or None, stands, why)]. `whose(name, f, src)` is
+    `member_file` over the declared names at BASE. A member is listed when the cite's file OR its own file moved or
+    edited its line:
+      no name before it, or a name that gives no file: the cite's file, as `bare_members` reads it (an IF);
+      a name that gives the cite's file: the same row, with the reason;
+      a name that gives ANOTHER file: that file's class and number. Where that file kept the line, or this edit did
+        not touch the file, the row reads `stands as written` and carries NO number: the cite's file moved a line of
+        that number, and the member is not that line.
+    A member HEAD already carries re-keyed (to the number printed here) after the same words is not listed: DONE."""
+    region = bare_region(text, mt, stems)
+    live, cand = ("RE-KEYED", "REPORTED"), []
+    for bm in BARE.finditer(region):
+        a = int(bm.group(2)); b = int(bm.group(4)) if bm.group(4) else a
+        ranged = bm.group(3) is not None
+        member = lambda new: (":" + str(new[0]) + (f"{bm.group(3)}{new[1]}" if ranged else "")) if new else None
+        cf, newf = span_class(maps[f], nbase[f], a, b, ranged)
+        name = name_before(region[:bm.start()])
+        g, clause = whose(name, f, src) if name else (None, None)
+        if g is None or g == f:
+            if cf in live:
+                why = ("a bare member after the cite; "
+                       + ("" if name is None else f"file unresolved: {clause}; " if g is None else f"{clause}: {cf}; ")
+                       + (f"IF it means {f}: {cf}; " if g is None else "") + "key it by its name or its writing commit")
+                cand.append((bm, f, member(newf), False, why))
+            continue
+        cg, newg = span_class(maps[g], nbase[g], a, b, ranged) if g in maps else ("UNTOUCHED", None)
+        if cf not in live and cg not in live:
+            continue
+        there = {"RE-KEYED": "RE-KEYED there", "REPORTED": "its line there was edited: read by hand",
+                 "INTERIOR": "a range edited inside there: read by hand",
+                 "PRE-STALE": "past that file's end at BASE: read by hand", "KEPT": "it stands as written there",
+                 "UNTOUCHED": "this edit did not touch that file, so it stands as written"}[cg]
+        cand.append((bm, g, member(newg) if cg == "RE-KEYED" else None, cg in ("KEPT", "UNTOUCHED"),
+                     f"a bare member after a cite of {f}, but {clause}: a line of {g}, {there}; never key it on {f}'s map"))
+
+    def rebuilt(upto):                              # region[:upto] with every listed member before it re-keyed
+        out, at = [], 0
+        for bm, _, newm, _, _ in cand:
+            if bm.end() > upto:
+                break
+            out += [region[at:bm.start()], newm or bm.group(0)]; at = bm.end()
+        return "".join(out) + region[at:upto]
+    out = []
+    for bm, g, newm, stands, why in cand:
+        if newm and head_text is not None and any(h + rebuilt(bm.end()) in head_text
+                                                   for h in {mt.group(0), rep or mt.group(0)}):
+            continue                                # HEAD carries it re-keyed after the same words: DONE
+        out.append((mt.end() + bm.start(), bm.group(0), g, newm, stands, why))
     return out
 
 
@@ -599,6 +747,14 @@ def census(root, base, head, published=PUBLISHED):
     files = git(root, "ls-tree", "-r", "--name-only", base).split()
     leaves = Counter(f.rsplit("/", 1)[-1] for f in files if f.endswith(".lean"))
     stems = {lf[:-len(".lean")] for lf in leaves}
+    lean_files, by_stem, names = [x for x in files if x.endswith(".lean")], {}, {}
+    for x in lean_files:
+        by_stem.setdefault(x.rsplit("/", 1)[-1][:-len(".lean")], []).append(x)
+
+    def whose(name, f, src):                          # the file a bare member's NAME gives (`member_file`); the declared
+        if "at base" not in names:                    # names are read once, and only if a member carries a name
+            names["at base"] = declared_names(root, base)
+        return member_file(name, f, src, names["at base"], lean_files, by_stem)
     maps = {f: line_map(show(root, base, f), show(root, head, f)) for f in edited}
     nbase = {f: show(root, base, f).count("\n") + 1 for f in edited + renamed}
     for f in renamed:
@@ -696,10 +852,10 @@ def census(root, base, head, published=PUBLISHED):
                 if c in ("KEPT", "RE-KEYED", "INTERIOR"):
                     if head_src is None:
                         head_src = show(root, head, src)
-                    for at, mem, mc, newm in bare_members(maps[f], nbase[f], text, mt, head_src, rep, stems):
-                        bare.append(dict(src=src, target=f, cite=f"{mt.group(0)} … {mem}", cls="BARE", new=newm,
-                                         why=f"a bare member after the cite; IF it means {f}: {mc}; key it by its name "
-                                             "or its writing commit", nested=False, runon=False, at=at, owner=mt.end()))
+                    for at, mem, mf, newm, stands, why in bare_by_name(f, src, maps, nbase, text, mt, head_src, rep,
+                                                                       stems, whose):
+                        bare.append(dict(src=src, target=mf, cite=f"{mt.group(0)} … {mem}", cls="BARE", new=newm,
+                                         why=why, stands=stands, nested=False, runon=False, at=at, owner=mt.end()))
     for r in rows:                                    # a `:N` inside a matched cite is that cite's OWN number, so it is no
         if r.get("bare"):                             # member of a REPORTED cite before it: standing at HEAD, it held the
             r["bare"] = [x for x in r["bare"]         # cite REPORTED after HEAD dropped it (`mark_gone` (3)), rc 1
@@ -1104,7 +1260,7 @@ def report(edited, rows, cls, applied):
         print(f"  FOREIGN cites ({len(fgn)}): " + ", ".join(f"{s}: {c}" for s, c in fgn))
     for r in rows:
         if r["cls"] in ("RE-KEYED", "REPORTED", "PRE-STALE", "AMBIGUOUS", "BARE", "HAND", "INTERIOR", "GONE"):
-            print(f"  {r['cls']:9s} {r['src']}: {r['cite']} -> {r['new'] or ('(not cited at HEAD)' if r['cls'] == 'GONE' else '(read by hand)' if r.get('why') else '(no head line: read by hand)')}"
+            print(f"  {r['cls']:9s} {r['src']}: {r['cite']} -> {r['new'] or ('(stands as written)' if r.get('stands') else '(not cited at HEAD)' if r['cls'] == 'GONE' else '(read by hand)' if r.get('why') else '(no head line: read by hand)')}"
                   + (f"  [{r['why']}]" if r.get("why") else ""))
     print(LIMITS)
 
@@ -2657,6 +2813,91 @@ def _self_test_inner():
               "would be a REPORTED one, and there is none)",
               cls["BARE"] == sum(r["cls"] == "BARE" for r in rows) == out.count("\n  BARE ") == 4 and cls["REPORTED"] == 0
               and "an AMBIGUOUS cite reads its members" in LIMITS)
+    with tempfile.TemporaryDirectory() as d:             # THE MEMBER'S FILE: a bare member is a line of the file its NAME gives
+        rows40 = [f"h{i}" for i in range(1, 41)]
+
+        def lean40(decls):                               # 40 lines, a declaration planted on each given line
+            return "\n".join(decls.get(i + 1, t) for i, t in enumerate(rows40)) + "\n"
+        hb = lean40({15: "theorem helper_h : True := trivial", 30: "theorem shared : True := trivial"})
+        nb_ = lean40({20: "@[simp] theorem Deep.bounded_twin : True := trivial", 30: "lemma shared : True := trivial"})
+        ub = lean40({5: "noncomputable def only_in_u := 1"})
+        cb = lean40({1: "/-- see H.lean:12 and `local_thing` (:13) here -/", 13: "private theorem local_thing : True := trivial",
+                     2: "-- H.lean:12 with `twice`", 3: "-- (:14) here", 14: "theorem twice : True := trivial"})
+        d1 = "def dup := 1\ntheorem twice : True := trivial\n"
+        files = {"q.md": "see H.lean:12 and the twin `N.bounded_twin`\n(:20) pins it\n",   # the name is of ANOTHER file (V7A.lean:35)
+                 "hd.md": "H.lean:12 and `helper_h` (:15) too\n",                  # the cite's own file declares the name
+                 "uq.md": "H.lean:12 and `only_in_u` (:5) too\n",                  # ONE file declares it, and this edit moved it THERE
+                 "un.md": "H.lean:12 and `nowhere_declared` (:15) too\n",          # no file declares it
+                 "many.md": "H.lean:12 and `dup` (:15) too\n",                     # two files declare it, neither the cite's
+                 "nn.md": "H.lean:12 · :16 _gk\n",                                 # no backticked name before the member
+                 "leaf.md": "H.lean:12 and `N.lean` (:20) too\n",                  # the token is a file
+                 "qwins.md": "H.lean:12 and `N.shared` (:30) too\n",               # a qualified name beats the cite's file
+                 "hsh.md": "H.lean:12 and `shared` (:30) too\n",                   # ... CONTROL: unqualified, the cite's file has it
+                 "qform.md": "H.lean:12 and `U.only_in_u`:5 too\n",                # the form `Stem.decl`:N, read as a member of Stem
+                 "done.md": "H.lean:12 and `only_in_u` (:5) done\n"}               # the same member, re-keyed by hand at HEAD
+        cite_repo(d, {"Salt/H.lean": (hb, hb.replace("h10\n", "")),                 # H loses row 10: rows 11.. move up by one
+                      "Salt/N.lean": (nb_, nb_),                                    # N is not touched
+                      "Salt/U.lean": (ub, "top\n" + ub),                            # U gains a first line: every row moves down
+                      "Salt/D1.lean": (d1, d1),                                     # D1 and D2 both declare `dup` at BASE;
+                      "Salt/D2.lean": ("def dup := 2\n", "def other := 2\n"),       # at HEAD only D1 does (names are read at BASE)
+                      "Salt/C.lean": (cb, cb)},                                     # C and D1 both declare `twice`
+                  files, {**files, "done.md": files["done.md"].replace("(:5)", "(:6)")})
+        e, rows, cls = census(d, "HEAD~1", "HEAD")
+        _, out = printed(lambda: report(e, rows, cls, False))
+        mem = lambda s: sorted((r["target"], r["cite"], r["new"]) for r in rows if r["src"] == s and r["cls"] == "BARE")
+        why = lambda s: " ".join(r.get("why") or "" for r in rows if r["src"] == s and r["cls"] == "BARE")
+        check("MEMBER FILE: the plant: each of the thirteen head cites `H.lean:12` is RE-KEYED to 11, H keeps row 5 and moves "
+              "rows 13 to 30 up by one, U moves row 5 to 6, D2 loses its `dup`, and N, D1 and C are not edited",
+              sorted(e) == ["Salt/D2.lean", "Salt/H.lean", "Salt/U.lean"] and cls["RE-KEYED"] == 13 and cls["REPORTED"] == 0
+              and all(r["new"] == "H.lean:11" for r in rows if r["cls"] == "RE-KEYED"))
+        check("MEMBER FILE: a member whose NAME is qualified by another file's stem is a line of THAT file, on the next line "
+              "of the sentence too: the row names it and offers no number of the cite's file (before: `-> :19`, H's map, "
+              "as salt's V7A.lean:35 was offered a ZeroFreeReal.lean number for a NumeralKq.lean line)",
+              mem("q.md") == [("Salt/N.lean", "H.lean:12 … :20", None)] and "is declared in Salt/N.lean" in why("q.md")
+              and "  BARE      q.md: H.lean:12 … :20 -> (stands as written)  [" in out)
+        check("MEMBER FILE: CONTROL: a name the cite's own file declares keeps that file's number",
+              mem("hd.md") == [("Salt/H.lean", "H.lean:12 … :15", ":14")] and "is declared in Salt/H.lean" in why("hd.md"))
+        check("MEMBER FILE: a name the CITING file declares is a line of the citing file (the `X_L` docstring habit)",
+              ("Salt/C.lean", "H.lean:12 … :13", None) in mem("Salt/C.lean")
+              and "  BARE      Salt/C.lean: H.lean:12 … :13 -> (stands as written)  [" in out)
+        check("MEMBER FILE: ... and the citing file wins over another file that declares the name too; the name may end "
+              "the `--` comment line above the member",
+              mem("Salt/C.lean") == [("Salt/C.lean", "H.lean:12 … :13", None), ("Salt/C.lean", "H.lean:12 … :14", None)])
+        check("MEMBER FILE: a name ONE file declares is a line of that file, and when this edit moved it THERE the row "
+              "carries that file's number, though the cite's file keeps the line (before: no row)",
+              mem("uq.md") == [("Salt/U.lean", "H.lean:12 … :5", ":6")])
+        check("MEMBER FILE: the form `Stem.decl`:N is read as a member of Stem's file (before: no row)",
+              mem("qform.md") == [("Salt/U.lean", "H.lean:12 … :5", ":6")])
+        check("MEMBER FILE: a name NO file declares prints `file unresolved` and keeps the cite's file as an IF",
+              mem("un.md") == [("Salt/H.lean", "H.lean:12 … :15", ":14")] and "file unresolved" in why("un.md")
+              and "no tracked .lean file declares `nowhere_declared`" in why("un.md") and "IF it means Salt/H.lean" in why("un.md"))
+        check("MEMBER FILE: a name SEVERAL files declare at BASE, none of them the cite's or the citing file, is unresolved "
+              "too (at HEAD one file declares it: the names are read where the cites are, at BASE)",
+              mem("many.md") == [("Salt/H.lean", "H.lean:12 … :15", ":14")] and "file unresolved" in why("many.md")
+              and "2 files declare `dup`" in why("many.md"))
+        check("MEMBER FILE: a member with NO backticked name before it reads exactly as before",
+              mem("nn.md") == [("Salt/H.lean", "H.lean:12 … :16", ":15")]
+              and why("nn.md") == "a bare member after the cite; IF it means Salt/H.lean: RE-KEYED; key it by its name or "
+                                  "its writing commit")
+        check("MEMBER FILE: a backticked FILE before the member (`N.lean` (:20), N not edited) is that file",
+              mem("leaf.md") == [("Salt/N.lean", "H.lean:12 … :20", None)])
+        check("MEMBER FILE: a qualified name beats the cite's file when both declare the last component",
+              mem("qwins.md") == [("Salt/N.lean", "H.lean:12 … :30", None)])
+        check("MEMBER FILE: ... CONTROL: the same name unqualified is the cite's file's, by that rule and not as an "
+              "unresolved name (two files declare it)",
+              mem("hsh.md") == [("Salt/H.lean", "H.lean:12 … :30", ":29")] and "file unresolved" not in why("hsh.md")
+              and "`shared` is declared in Salt/H.lean (the cite's file)" in why("hsh.md"))
+        check("MEMBER FILE: a member re-keyed by hand at HEAD to its OWN file's number reads DONE (not listed)",
+              mem("done.md") == [])
+        check("MEMBER FILE: the summary's BARE count is the printed BARE rows: the twelve above",
+              cls["BARE"] == sum(r["cls"] == "BARE" for r in rows) == out.count("\n  BARE ") == 12)
+        check("MEMBER FILE: LIMITS says how a member's file is found and what is not resolved",
+              "a BARE member's file is the one its NAME gives" in LIMITS and "no head cite of an edited file" in LIMITS)
+        check("MEMBER FILE: --apply writes no member (rc 0: the head cites alone are re-keyed)",
+              printed(lambda: main_rc(d, ["HEAD~1", "HEAD"], applied=True))[0] == 0
+              and open(os.path.join(d, "q.md")).read() == files["q.md"].replace("H.lean:12", "H.lean:11")
+              and open(os.path.join(d, "uq.md")).read() == files["uq.md"].replace("H.lean:12", "H.lean:11")
+              and open(os.path.join(d, "Salt/C.lean")).read() == cb.replace("H.lean:12", "H.lean:11"))
 
     print("rekey_cites self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
