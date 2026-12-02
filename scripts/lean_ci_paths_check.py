@@ -54,6 +54,8 @@ FIXTURES = [  # (files, expected)
     (["lakefile.lean"], "RUN"), (["lakefile.toml"], "RUN"), (["lake-manifest.json"], "RUN"), (["lean-toolchain"], "RUN"),
     (["docs/blueprints/brun-guide.md"], "RUN"),
     (["scripts/blueprint_lint.py"], "RUN"),
+    (["scripts/vacuity_census.py"], "RUN"), (["scripts/vacuity/baseline-theorems.tsv"], "RUN"),
+    (["scripts/vacuity/Census.lean.in"], "RUN"), (["scripts/vacuity_helper.py"], "SKIP"),
     ([".github/workflows/lean_action_ci.yml"], "RUN"),
     ([".github/workflows/scrub.yml"], "SKIP"),
     (["README.md", "LICENSE"], "SKIP"),
@@ -70,11 +72,19 @@ def self_test(path=WF):
     got, _ = decide(["Salt/MaynardK/MvJGen.lean"], mut)
     ok = got == "SKIP"; fails += (not ok)
     print(f"{'PASS' if ok else 'FAIL'}  MUTANT: without '**/*.lean' a Lean file reads {got} (must be SKIP, so the arm is load-bearing)")
+    # MUTANT (red backwards): the list without the vacuity census's directory glob must stop seeing a baseline list.
+    mut = [p for p in pats if p != "scripts/vacuity/**"]
+    got, _ = decide(["scripts/vacuity/baseline-theorems.tsv"], mut)
+    ok = got == "SKIP"; fails += (not ok)
+    print(f"{'PASS' if ok else 'FAIL'}  MUTANT: without 'scripts/vacuity/**' a baseline list reads {got} (must be SKIP, so the arm is load-bearing)")
     # the list itself must carry the four inputs the helm named
     for must in ("**/*.lean", "lakefile.*", "lake-manifest.json", "lean-toolchain"):
         ok = must in pats; fails += (not ok); print(f"{'PASS' if ok else 'FAIL'}  list carries {must!r}")
+    # and the vacuity census's own two inputs (its tool, and its baseline lists and templates)
+    for must in ("scripts/vacuity_census.py", "scripts/vacuity/**"):
+        ok = must in pats; fails += (not ok); print(f"{'PASS' if ok else 'FAIL'}  list carries {must!r}")
     print(f"LIMITS: documented semantics reproduced, GitHub not called; `build` must stay required nowhere; push trigger unmodelled")
-    print(f"self-test: {fails} FAIL over {len(FIXTURES)+5} arms")
+    print(f"self-test: {fails} FAIL over {len(FIXTURES)+8} arms")
     return 1 if fails else 0
 
 def main():
