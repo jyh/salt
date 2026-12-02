@@ -187,8 +187,10 @@ def self_id() -> str:
 # `commit` or `config` that inherits them acts on THAT repository or index, whatever directory it was pointed at. So the
 # self-test runs with every GIT_* variable dropped except the identity ones, and proves the drop on a victim: a scratch
 # repository is planted in GIT_DIR and GIT_INDEX_FILE before the drop and must be byte-identical after the body. The
-# functions under test are not changed: outside the self-test a caller's GIT_DIR is honoured as before. (This block is
-# the same text in every script that carries it.)
+# functions under test are not changed: outside the self-test a caller's GIT_DIR is honoured as before. LIMIT: the
+# victim proves the drop for git calls that read `os.environ` while the body runs. An environment copied at import, or
+# bound as a default argument, is outside it: a git call handed one acts on the caller's GIT_DIR, the victim stays
+# byte-identical, and the self-test can stay green. (This block is the same text in every script that carries it.)
 _GIT_IDENTITY = ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_AUTHOR_DATE",
                  "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "GIT_COMMITTER_DATE")
 
