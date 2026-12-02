@@ -26,7 +26,7 @@ hyp	Salt.BV.PsiToPiTransfer	DISCHARGED	Salt/BV/PsiToPi.lean:117	2	Salt.BV.psiToP
 hyp	Salt.BV.SiegelWalfisz	DISCHARGED	Salt/BV/Defs.lean:35	9	Salt.SW.siegelWalfisz_holds				
 hyp	Salt.BrunLower.IsLowerMoebius	DISCHARGED	Salt/BrunLower/LowerMoebius.lean:36	4	Salt.BrunLower.isLowerMoebius_moebius_chiTwo!g,Salt.Chen.TruncSieve.isLowerMoebius!g,Salt.Chen.rosserSieve_isLowerMoebius!g,Salt.TwinBar.isLowerMoebius_zero!g				
 hyp	Salt.BrunLower.capPred	FRAME	Salt/BrunLower/Remainder.lean:178	0					
-hyp	Salt.BrunLower.chi	DISCHARGED	Salt/BrunLower/Defs.lean:153	8	Salt.BrunLower.chi_one!g,Salt.BrunLower.chi_prime!g,Salt.HB.mem_failSet!g				
+hyp	Salt.BrunLower.chi	DISCHARGED	Salt/BrunLower/Defs.lean:153	8	Salt.BrunLower.chi_one!g,Salt.BrunLower.chi_prime!g				
 hyp	Salt.Chen.Feasible	DISCHARGED	Salt/Chen/WeightNoGo.lean:55	4	Salt.Chen.corpus_feasible!g				
 hyp	Salt.Chen.IsE2	OPEN	Salt/Chen/TwinDeficit.lean:106	0					
 hyp	Salt.Chen.IsP2	OPEN	Salt/Chen/WeightTrivia.lean:270	0					
@@ -37,7 +37,7 @@ hyp	Salt.Chen.StepHypWP	DISCHARGED	Salt/Chen/WindowedStepP.lean:62	8	Salt.Chen.s
 hyp	Salt.Chen.StepHypWPC	DISCHARGED	Salt/Chen/WindowedStepC.lean:57	14	Salt.Chen.stepHypWPC_sharpB!g,Salt.Chen.stepHypWPC_const!g				
 hyp	Salt.Chen.TripleP	OPEN	Salt/Chen/WeightTrivia.lean:281	1					
 hyp	Salt.Chen.cwin	OPEN	Salt/Chen/BandClose.lean:74	0					
-hyp	Salt.Chen.isViolPrefix	DISCHARGED	Salt/Chen/TnInduction.lean:364	0	Salt.Chen.isViolPrefix_peel_iff!g,Salt.Chen.isViolPrefix_prefixMap!g				
+hyp	Salt.Chen.isViolPrefix	DISCHARGED	Salt/Chen/TnInduction.lean:364	0	Salt.Chen.isViolPrefix_prefixMap!g				
 hyp	Salt.Chen.lowPairPred	OPEN	Salt/Chen/BandIdent.lean:86	0					
 hyp	Salt.Chen.pairPred	OPEN	Salt/Chen/PairBijection.lean:149	0					
 hyp	Salt.Chen.rosserCond	DISCHARGED	Salt/Chen/LinearSieve.lean:510	4	Salt.Chen.rosserCond_one!g				
@@ -76,7 +76,7 @@ hyp	Salt.ExpSum.IsVdCBound	DISCHARGED	Salt/ExpSum/DerivTestK.lean:225	1	Salt.Exp
 hyp	Salt.Fulcrum.FulcrumQualityMin	OPEN	Salt/Fulcrum/Basic.lean:61	2					
 hyp	Salt.Fulcrum.SiegelModulusUnbounded	OPEN	Salt/Fulcrum/Basic.lean:73	1					
 hyp	Salt.Goldbach.goldCwin	OPEN	Salt/Goldbach/BandIdent.lean:421	0					
-hyp	Salt.HB.Admissible	DISCHARGED	Salt/HB/TwistChain.lean:103	0	Salt.HB.admissible_of_squarefree!g,Salt.HB.admissible_one!g,Salt.HB.admissible_mul!g				
+hyp	Salt.HB.Admissible	DISCHARGED	Salt/HB/TwistChain.lean:103	0	Salt.HB.admissible_of_squarefree!g,Salt.HB.admissible_one!g				
 hyp	Salt.HB.CoprimeSupport	DISCHARGED	Salt/HB/Transfer.lean:193	7	Salt.HB.l2cWindow_coprimeSupport!g,Salt.HB.coprimeSupport_window!g				
 hyp	Salt.HB.ERT2'JunkBlock	OPEN	Salt/HB/L2cERT2.lean:55	0					
 hyp	Salt.HB.ERT3'JunkBlock	OPEN	Salt/HB/L2cERT3.lean:59	0					
@@ -497,7 +497,7 @@ hyp	Salt.MR.MSelect_L	DISCHARGED	Salt/MR/S13FramesLinear.lean:362	2	Salt.MR.s13_
 hyp	Salt.MR.MSelect_L_gk	DISCHARGED	Salt/MR/S13FramesLinear.lean:378	2	Salt.MR.s13_MSelect_L_of_headroom_gk!g				
 hyp	Salt.MR.MSelect_gk	DISCHARGED	Salt/MR/S13FramesA.lean:1469	0	Salt.MR.s13_MSelect_of_headroom_gk!g				
 hyp	Salt.MR.MVHilbertUniform	DISCHARGED	Salt/MR/MVHilbert.lean:134	3	Salt.MR.mvHilbertUniform_holds				
-hyp	Salt.MR.MaskSmooth	DISCHARGED	Salt/MR/MobiusChiRamareUnion.lean:116	2	Salt.MR.lamTailWeightMask_support!g,Salt.MR.maskSmooth_one!g,Salt.MR.maskTailWeight_support!g,Salt.MR.maskTailWeight_zero_param!g				
+hyp	Salt.MR.MaskSmooth	DISCHARGED	Salt/MR/MobiusChiRamareUnion.lean:116	2	Salt.MR.lamTailWeightMask_support!g,Salt.MR.maskSmooth_one!g,Salt.MR.maskTailWeight_support!g				
 hyp	Salt.MR.MemS	OPEN	Salt/MR/Sec9Glue.lean:118	0					
 hyp	Salt.MR.MemSPunct	OPEN	Salt/MR/M4Puncture.lean:61	0					
 hyp	Salt.MR.MinorArcBound	OPEN	Salt/MR/BigXiArc.lean:179	1					
@@ -594,7 +594,7 @@ hyp	Salt.MR.V7RatedFormHG_g12b_band	OPEN	Salt/MR/TierSBand.lean:351	1
 hyp	Salt.MR.V7RatedFormU	OPEN	Salt/MR/FlatDoorUniform.lean:572	0					
 hyp	Salt.MR.VkTwistUB	DISCHARGED	Salt/MR/VkTwistClose.lean:109	7	Salt.MR.plog_socket!g,Salt.MR.vkTwistUB_of_primitive!g,Salt.MR.vkTwistUB_holds!g				
 hyp	Salt.MR.WellSpaced	STRUCTURAL	Salt/MR/LargeValues.lean:48	53					
-hyp	Salt.MR.WindowSmooth	DISCHARGED	Salt/MR/MobiusChiRamare.lean:180	3	Salt.MR.lamTailWeight_support!g,Salt.MR.windowSmooth_one!g,Salt.MR.ramTailWeight_support!g,Salt.MR.ramTailWeight_zero_param!g				
+hyp	Salt.MR.WindowSmooth	DISCHARGED	Salt/MR/MobiusChiRamare.lean:180	3	Salt.MR.lamTailWeight_support!g,Salt.MR.windowSmooth_one!g,Salt.MR.ramTailWeight_support!g				
 hyp	Salt.MR.XCeilGateAt	FRAME	Salt/MR/FlatDoorEpsRung2.lean:2815	1					
 hyp	Salt.MR.XCeilRiderAt	FRAME	Salt/MR/FlatDoorEpsRung2.lean:2822	4					
 hyp	Salt.MR.XCeilRiderStrictAt	DISCHARGED	Salt/MR/FlatDoorEpsRung2.lean:2828	2	Salt.MR.xceilRiderStrictAt_zero!g				
@@ -699,7 +699,7 @@ hyp	Salt.Vmvt.PowerSumEq	OPEN	Salt/Vmvt/Defs.lean:58	0
 hyp	Salt.Vmvt.PowerSumShiftEq	OPEN	Salt/Vmvt/Shifted.lean:50	0					
 hyp	Salt.Vmvt.VmvtBound	DISCHARGED	Salt/Vmvt/MeanValue.lean:172	1	Salt.Certs.cert_vmvt_witness!g,Salt.Vmvt.vmvt_base!g,Salt.Vmvt.vmvt_step_degen_branch!g,Salt.Vmvt.vmvt_trivial_branch!g,Salt.Vmvt.vmvt!g				
 hyp	Salt.Vmvt.blockDistinct	OPEN	Salt/Vmvt/Transversal.lean:219	0					
-hyp	Salt.Vmvt.blockDistinctMod	DISCHARGED	Salt/Vmvt/Transversal.lean:226	0	Salt.Vmvt.mem_mixBox!g,Salt.Vmvt.mem_transRestBox!g				
+hyp	Salt.Vmvt.blockDistinctMod	OPEN	Salt/Vmvt/Transversal.lean:226	0					
 hyp	Salt.Vmvt.gradedCond	OPEN	Salt/Vmvt/Transversal3.lean:397	0					
 hyp	TwinCountingBigO	DISCHARGED	Salt/Brun.lean:24	0	Salt.M5BigO.N5_3				
 hyp	TwinPrimeConjecture	DISCHARGED	Salt/Basic.lean:25	3	Salt.HB.twinPrimeConjecture_of_frequently_pos!g,Salt.HB.twinPrimeConjecture_of_frequently_S1!g				
