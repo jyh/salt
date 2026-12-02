@@ -204,6 +204,10 @@ theorem innerContractRelGen_witness : Salt.MaynardK.InnerContractRelGen 104 Salt
 theorem mvJMainSplitGen_witness : Salt.MaynardK.MvJMainSplitGen 104 Salt.MaynardK.F1 0 :=
   Salt.MaynardK.mv_J_main_split_gen 104 (by norm_num) Salt.MaynardK.F1 0
 
+/-- `NearRat` holds: the frequency `0` is the rational `0/1`, with denominator cap `1` and
+radius `0`. -/
+theorem nearRat_witness : NearRat 1 0 0 := ⟨0, 1, Nat.one_pos, by norm_num, by simp⟩
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -219,3 +223,4 @@ end Salt.MR
 #audit_axioms Salt.MR.jointIntegrableAtC_witness
 #audit_axioms Salt.MR.isP2_witness Salt.MR.gradedAffHeadAt_g12b_witness Salt.MR.sieveAgree_witness
 #audit_axioms Salt.MR.innerContractRelGen_witness Salt.MR.mvJMainSplitGen_witness
+#audit_axioms Salt.MR.nearRat_witness
