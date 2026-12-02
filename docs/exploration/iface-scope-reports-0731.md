@@ -156,7 +156,7 @@ for **every** `k ≥ 1`. Its ONLY `k`-dependence is the error `ε²log4/k`. `tow
 
 **(c) And it is then killed by S1's floor, on the SAME line.** Two independent kills:
 
-*Kill 1 — the ε-axis (the shallow road's own price).* The `k=2` step needs `ε² ≲ 1/(2·log4·log H·logloglog H)`, i.e. `ε ≲ e^{−λ₋/2}` (at `λ₋ = 277`, `ε ≤ e^{−139}`). `budgetX` (`BudgetCore.lean:21`) carries `1/ε⁶`, and its β is `cD3·ε/(144·log 4)` (`HloExport.lean:394,424`; `SpineFinal.lean:605`), making it `ε^{−8}`. KERNEL (`P3.lean:19 probe_shallow_budget_kill`): no `(λ,ε,β)` satisfies both, at **every** `λ ≥ 1` — the `ε^{−6}` alone suffices, `β` never used. KERNEL (`P3.lean:67 probe_shallow_budget_price`): the induced `budgetX ≥ 24000·e^{3λ}`, so the floor then demands `λ ≥ exp(24000·e^{3λ})`. **No fixed point, by an exponential, at every λ.**
+*Kill 1 — the ε-axis (the shallow road's own price).* The `k=2` step needs `ε² ≲ 1/(2·log4·log H·logloglog H)`, i.e. `ε ≲ e^{−λ₋/2}` (at `λ₋ = 277`, `ε ≤ e^{−139}`). `budgetX` (`BudgetCore.lean:26`) carries `1/ε⁶`, and its β is `cD3·ε/(144·log 4)` (`HloExport.lean:394,424`; `SpineFinal.lean:605`), making it `ε^{−8}`. KERNEL (`P3.lean:19 probe_shallow_budget_kill`): no `(λ,ε,β)` satisfies both, at **every** `λ ≥ 1` — the `ε^{−6}` alone suffices, `β` never used. KERNEL (`P3.lean:67 probe_shallow_budget_price`): the induced `budgetX ≥ 24000·e^{3λ}`, so the floor then demands `λ ≥ exp(24000·e^{3λ})`. **No fixed point, by an exponential, at every λ.**
 
 *Kill 2 — the design-independent one (this is the giant).* Forget `ε`. Any tower has multiplier `≥ 2` per level (`step_ineq_3_11` needs the `k`-fold block structure; `k=1` is a no-op in the telescope), and every level pays at most the landed summand `1/(2 L_j v_j)`. KERNEL (`P4.lean:49 probe_window_floor`): then
 > **`λ₊ − λ₋ ≥ (15/8)·(log 2)²·logloglog H₋ = 0.90085 · logloglog H₋`**
@@ -202,7 +202,7 @@ The register is `S15Sel''_gk` (`Salt/MR/S15Compose.lean:2421`), the live one on 
 | **gRows** | `S15Compose.lean:2430` | `242·λ₊ ≤ Adoor M` | `λ₊ ≤ 2.83965e8·(L+1)` | `faceC_gRows` ✅ |
 | **gP1** | `S15Compose.lean:2445` | `29 + log Ct + 14λ₊ ≤ Adoor M·log2 + log ρ` | `λ₊ ≤ 3.40234e9·(L+1)` (12× slack) | `faceD_gP1` ✅ |
 | **half/winFit** | `S15Compose.lean:2437`; law at `S14Compose.lean:123,295,332` | `0.7·M·Adoor M + 3log(1/ρ) ≤ (log H₋)/2` | **the ONLY M-upper**: `L+1 ≤ λ₋/log2 − 35` | `faceE_half` ✅ |
-| **cap+frame** | `S16Budget.lean:577` + `S13CapGrid.lean:201` + `SeamCalibrationK.lean:181` | `e^{λ₊} = log H₊ ≤ log𝒫₂/12 = 2^K(L+1)M·2^46·log2` | `λ₊ ≤ 1.241e8·(L+1)` — **2.25× sharper than anchor** | `faceF0_size`, `faceF_cap` ✅ |
+| **cap+frame** | `S16Budget.lean:568` + `S13CapGrid.lean:201` + `SeamCalibrationK.lean:181` | `e^{λ₊} = log H₊ ≤ log𝒫₂/12 = 2^K(L+1)M·2^46·log2` | `λ₊ ≤ 1.241e8·(L+1)` — **2.25× sharper than anchor** | `faceF0_size`, `faceF_cap` ✅ |
 | **blk** | `S15Compose.lean:2434`, def `S13FramesA.lean:1117` | `14427+64+8(L+1)+400(A·G·M)² + 1 + 18λ₊ ≤ 4⌊ε²H₊⌋` | K-upper `K ≲ e^{λ₊}/(2log2) ≳ 3.7e21` — **NOT the binder**, ~13 orders looser than the frame | analytic |
 | **rho / bfloor / mfloor / x0M** | `:2583/:2571/:2569/:2575` | `−log ρ ≤ 1e14`; `24Cg/δ₀ ≤ M`; `Mfl(=2) ≤ M`; `x₀ ≤ 2^{doorRowFloor M}` | no λ-content | — |
 
@@ -247,7 +247,7 @@ In triple-log terms: register alone `logloglog H₋ ≤ log 20048 = 9.906`; with
 
 **SELECTION-REGISTER LINES (cheap):**
 - All 12 fields of `S15Sel''_gk` (`S15Compose.lean:2421-2451`) — demands on the witness `M`, each with a named supplier. At any `λ₋ ≤ 2e4` only `anchor` and `half` are within 10× of binding.
-- `S16BaseScaleCap_gk` (`S16Budget.lean:577`) — **carried, underived**, at `/24` with a stated 1.5× margin over what `s16_budget_num` spends. Cheapest of all.
+- `S16BaseScaleCap_gk` (`S16Budget.lean:568`) — **carried, underived**, at `/24` with a stated 1.5× margin over what `s16_budget_num` spends. Cheapest of all.
 - `K ≤ 170000000` — 94 sites, kernel-proved re-cuttable (P1c).
 
 **DEFINITIONS = the real knobs:** `Adoor` (`DoorFrame.lean:84`), `doorRowFloor` (`M4DoorRow.lean:472`), `s13GK` (`GLever.lean:59`), `s13BlockExp_gk` (`S13FramesA.lean:1117`).
@@ -258,7 +258,7 @@ In triple-log terms: register alone `logloglog H₋ ≤ log 20048 = 9.906`; with
 
 **D2 — free the level-1 anchor `A` entirely (maximal).** `A` is bounded only by the window law `M·A ≤ 0.714·e^{λ₋}`; at the register's own `M`-floor (`Mfl = 2`, `S11HoistGrade.lean:332`) that permits `A ≤ e^{λ₋}/2.8`, hence `λ₊ ≤ A/246.7 ≤ e^{λ₋}/691`. Kernel: `P4.shape_probe_freeA` ✅ (`λ₋³ ≤ e^{λ₋}/1000` for all `λ₋ ≥ 200`; crossover is `λ₋ ≈ 24`, moving only like `+log M`). **Then the register imposes NO `λ₋` ceiling at all — including the budget's `e^{6.5e19}`.** **Class C** (`Adoor` becomes a parameter threaded through ~3188 symbolic sites; most are `∀`-abstract already).
 
-**D3 — re-cut the carried cap `/24 → /16`** (`S16Budget.lean:577`; the margin is stated as 1.5×). Moves 13381 → ~16389. **Class A. Does not change genre.**
+**D3 — re-cut the carried cap `/24 → /16`** (`S16Budget.lean:568`; the margin is stated as 1.5×). Moves 13381 → ~16389. **Class A. Does not change genre.**
 
 **D4 — re-cut `K ≤ 1.7e8 → 1.789e8·(log₂M+1)`.** Moves the cap-face reading from 492 to 13381. Either 94 mechanical edits, or one new M-LOWER register line `klev : (K:ℝ) ≤ 1.789e8·(log₂M+1)` beside `gRows`. **Class B, wide.** Kernel-green at the frame (P1c). *Needed anyway* if D1/D2 is taken.
 
@@ -310,7 +310,7 @@ Probes: `/private/tmp/claude-501/-Users-jyh-projects-claude-salt/ea81b992-0821-4
 - `s13GArm_gk K M δ Hhi ω = 2ω(Hhi+2) + 8ω + 4ω·s13BlockFloor_gk K M + ⌈128ω/δ⌉₊` (`S13FramesA.lean:1304`), consumed via the witness conjunct `g R.Hhi R.ω ≤ R.x` (`S15Witness.lean:1870`). `s13BlockFloor_gk = 2^{s13BlockExp_gk}` with `s13BlockExp_gk K M = 14427 + (64+8(log₂M+1)) + 400·(Adoor M·s13GK K M·M)²` (`S13FramesA.lean:1117`) — **double-exponential in K**, linear in H₊.
 - `s13GK K M = 3072·2^K·M` (`GLever.lean:59`); `Adoor M = 2^36(log₂M+1)` (`DoorFrame.lean:84`).
 
-**And the one x-CEILING:** `S16BaseScaleCap_gk` (`S16Budget.lean:577`) — `∀ H L q j A s, SocketBase R M H L q j A s → loglog(A+s) ≤ log 𝒫₂/24`. Carried, never discharged (`S16Budget.lean:97`, `:913`).
+**And the one x-CEILING:** `S16BaseScaleCap_gk` (`S16Budget.lean:568`) — `∀ H L q j A s, SocketBase R M H L q j A s → loglog(A+s) ≤ log 𝒫₂/24`. Carried, never discharged (`S16Budget.lean:97`, `:913`).
 
 **Why the base is x-scale at all** (the supply side, named): `doorLadder_ge_x_div_four_omega` (`M4SecondRoad.lean:460`) — every cover rung is ≥ ⌊x/(4ω)⌋, the window's own lower endpoint. That is the physical content of `SocketBase`'s x-scale field.
 
@@ -361,7 +361,7 @@ Second consumer, spine-side: `regime_W_headroom_of_floor` (`DoorDischarge.lean:4
 ## 4. THE WALL, IN NUMBERS (kernel probes C, F)
 
 `probe_cap_forces_logHhi`: cap + landed floor at the witness ⟹ **`log H₊ ≤ log 𝒫₂/12`**.
-`probe_wall_core`: + `budgetFloor ε β ≤ R.Hlo` (via `budget_tower`, `BudgetCore.lean:54`) ⟹ **`exp(exp(budgetX ε β)) ≤ log 𝒫₂/12`**.
+`probe_wall_core`: + `budgetFloor ε β ≤ R.Hlo` (via `budget_tower`, `BudgetCore.lean:59`) ⟹ **`exp(exp(budgetX ε β)) ≤ log 𝒫₂/12`**.
 `probe_calE_le` + `probe_wall_K_demand` (at the register's own `M = 2^355`): **`exp(budgetX ε β) + 2 ≤ (K + 414)·log 2`**.
 
 With `log 𝒫₂ = 4·Adoor M·s13GK K M·log 2 = 1.043·2^{K+413}·log 2` (exact at `M = 2^355`; the corpus's own lower twin is `s16_recut_calE_ge`, `S16Budget.lean:833`):
@@ -372,7 +372,7 @@ With `log 𝒫₂ = 4·Adoor M·s13GK K M·log 2 = 1.043·2^{K+413}·log 2` (exa
 | 3.2·10⁷ (§6 re-pin) | 2.218·10⁷ | 16.92 |
 | 1.7·10⁸ (frame ceiling) | 1.178·10⁸ | **18.58** |
 
-Budget demand: `logloglog H ≥ budgetX(1/500, cD3·ε/(144 log 4)) = 1.036·10³¹` (`BudgetCore.lean:21`; `S16Budget.lean:1032` reads the same numeral). **The gap at my face is 1.04·10³¹ vs 18.58 in the triple log** (the flags' "≤ 6.24" is the anchor face, `S15Witness.lean:48`, not this one).
+Budget demand: `logloglog H ≥ budgetX(1/500, cD3·ε/(144 log 4)) = 1.036·10³¹` (`BudgetCore.lean:26`; `S16Budget.lean:1032` reads the same numeral). **The gap at my face is 1.04·10³¹ vs 18.58 in the triple log** (the flags' "≤ 6.24" is the anchor face, `S15Witness.lean:48`, not this one).
 
 **Two corrections to the banked pre-analysis, both kernel-backed:**
 1. **The demand on K is `1.44·e^{budgetX}`, not `1.5·10³¹`.** `1.5e31 = budgetX/log 2` is the demand one gets from `λ₊ ≤ (K+413)log2` **only if the socket floor is `Λ ≥ λ₊`** — i.e. *after* the full decoupling. At the design as it stands the floor is `Λ ≥ e^{λ₊}` and the demand is `(K+414)log 2 ≥ e^{budgetX}` (probe F). The flags' number is the post-repair price; the pre-repair price is one exponential worse. Symmetrically, `S16Budget.lean:1148`'s "`budgetFloor` forces `λ₋ ≥ e^{e^{1.04·10³¹}}`" is one exponential too *many*: `budget_tower` gives `logloglog H ≥ budgetX`, i.e. `λ₋ ≥ e^{1.04·10³¹}`.
