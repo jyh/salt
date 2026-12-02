@@ -15,9 +15,9 @@ hyp	PieceObligation	OPEN	Salt/Maynard/GehVaughan.lean:275	0
 hyp	PieceObligationU	DISCHARGED	Salt/Maynard/GehVaughan.lean:419	1	tail_obligation_vP1!g,head_obligation!g				
 hyp	PpLevel	DISCHARGED	Salt/Maynard/GehBridge.lean:200	0	Salt.Maynard.ppLevel_holds!g				
 hyp	ProbabilityTheory.FiniteEntropy	OPEN	Salt/Entropy/Measure.lean:149	0					
-hyp	ProbabilityTheory.FiniteSupport	DISCHARGED	Salt/Entropy/Measure.lean:90	5	Salt.Entropy.Chowla.instFiniteSupport!g,Salt.Entropy.Chowla.finiteSupport_logMeasureAff!g,ProbabilityTheory.finiteSupport_zero!g,ProbabilityTheory.finiteSupport_of_fintype,ProbabilityTheory.finiteSupport_of_dirac!g				
+hyp	ProbabilityTheory.FiniteSupport	DISCHARGED	Salt/Entropy/Measure.lean:90	5	Salt.Entropy.Chowla.instFiniteSupport!g,Salt.Entropy.Chowla.finiteSupport_logMeasureAff!g,ProbabilityTheory.finiteSupport_zero!g,ProbabilityTheory.finiteSupport_of_fintype!g,ProbabilityTheory.finiteSupport_of_dirac!g				
 hyp	ProbabilityTheory.Kernel.AEFiniteKernelSupport	DISCHARGED	Salt/Entropy/Mathlib/KernelDisintegration.lean:695	3	ProbabilityTheory.Kernel.aefiniteKernelSupport_zero!g				
-hyp	ProbabilityTheory.Kernel.FiniteKernelSupport	DISCHARGED	Salt/Entropy/Mathlib/KernelDisintegration.lean:690	0	ProbabilityTheory.Kernel.finiteKernelSupport_zero!g,ProbabilityTheory.Kernel.finiteKernelSupport_of_finite_range,ProbabilityTheory.Kernel.FiniteKernelSupport.deterministic!g				
+hyp	ProbabilityTheory.Kernel.FiniteKernelSupport	DISCHARGED	Salt/Entropy/Mathlib/KernelDisintegration.lean:690	0	ProbabilityTheory.Kernel.finiteKernelSupport_zero!g,ProbabilityTheory.Kernel.finiteKernelSupport_of_finite_range!g,ProbabilityTheory.Kernel.FiniteKernelSupport.deterministic!g				
 hyp	SWAt	DISCHARGED	Salt/Maynard/GehDoor.lean:92	1	swat_zero_family!g				
 hyp	SWAtData	DISCHARGED	Salt/Maynard/GehDoor.lean:107	1	GehAnchor.anchorSW!g				
 hyp	Salt.BV.PsiToPiCore	OPEN	Salt/BV/Abel.lean:110	1					
