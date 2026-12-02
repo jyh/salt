@@ -20,6 +20,12 @@ import Salt.HB.CrownAssembly
 import Salt.BrunLower.Defs
 import Salt.TwinBar.WallUnconditional
 import Salt.MR.GradeWindowC
+import Salt.Chen.WeightTrivia
+import Salt.MR.StrideGradeReceipt12b
+import Salt.TwinBar.ParityWall
+import Salt.MaynardK.ICRel
+import Salt.MaynardK.JMainSplit
+import Salt.MaynardK.F1
 
 /-!
 # Witnesses for seven MR hypothesis bundles (O114, Tier A)
@@ -172,6 +178,32 @@ theorem jointIntegrableAtC_witness :
     jointIntegrableAtC_pin_free (g := fun _ => 1) (fun _ _ => by simp) 1 0 0
       (k := ⌈Real.exp 64⌉₊) (Nat.le_ceil _)⟩
 
+/-- `IsP2` holds: `3` is prime, so it is a `P₂` number at any `z`. -/
+theorem isP2_witness : Salt.Chen.IsP2 2 3 := Or.inl Nat.prime_three
+
+/-- `GradedAffHeadAt_g12b` holds: `log_chowla_aff_of_door_crowned_unslotted_g12b` at `a = 1`,
+`b = 0`, `h = 1` (`log (a h) = 0 ≤ 9`), `A₀ = 0`. -/
+theorem gradedAffHeadAt_g12b_witness : Salt.Entropy.Chowla.GradedAffHeadAt_g12b 1 0 1 0 :=
+  log_chowla_aff_of_door_crowned_unslotted_g12b 1 0 1 one_pos one_pos one_pos (by norm_num)
+    (by norm_num) 0
+
+/-- `SieveAgree` holds: `sieveAgree_pair` for the twin sieves at `x = 2`, `D = 1`, with `B` the
+larger of the two remainders. -/
+theorem sieveAgree_witness :
+    Salt.TwinBar.SieveAgree (Salt.TwinBar.sPlus 2) (Salt.TwinBar.sMinus 2) 1
+      (max (Salt.Chen.rosserRemainder (Salt.TwinBar.sPlus 2) ((1 : ℕ) : ℝ))
+        (Salt.Chen.rosserRemainder (Salt.TwinBar.sMinus 2) ((1 : ℕ) : ℝ))) :=
+  Salt.TwinBar.sieveAgree_pair 2 1 _ (le_max_left _ _) (le_max_right _ _)
+
+/-- `InnerContractRelGen` holds: `inner_contract_rel_gen` for the corpus's own `F1` (`n = 104`),
+at `m = 0`. -/
+theorem innerContractRelGen_witness : Salt.MaynardK.InnerContractRelGen 104 Salt.MaynardK.F1 0 :=
+  Salt.MaynardK.inner_contract_rel_gen 104 (by norm_num) Salt.MaynardK.F1 0
+
+/-- `MvJMainSplitGen` holds: `mv_J_main_split_gen` for `F1` (`n = 104`), at `m = 0`. -/
+theorem mvJMainSplitGen_witness : Salt.MaynardK.MvJMainSplitGen 104 Salt.MaynardK.F1 0 :=
+  Salt.MaynardK.mv_J_main_split_gen 104 (by norm_num) Salt.MaynardK.F1 0
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -185,3 +217,5 @@ end Salt.MR
 #audit_axioms Salt.MR.hasLevel_witness_at Salt.MR.isAdditiveOn_witness
 #audit_axioms Salt.MR.chi_witness Salt.MR.chi_witness_at Salt.MR.lambdaSummatory_witness
 #audit_axioms Salt.MR.jointIntegrableAtC_witness
+#audit_axioms Salt.MR.isP2_witness Salt.MR.gradedAffHeadAt_g12b_witness Salt.MR.sieveAgree_witness
+#audit_axioms Salt.MR.innerContractRelGen_witness Salt.MR.mvJMainSplitGen_witness
