@@ -19,7 +19,7 @@ It writes two tables:
 * `<out>-bundles.tsv`: one row per BUNDLE (a `Salt` definition whose type ends in `Prop`) that some
   theorem takes as a hypothesis head, or that some theorem refutes. `inhU` counts its UNCONDITIONAL
   INHABITANTS (theorems with no `Prop` or `Subtype` binder, syntactic telescope, whose conclusion's
-  head is the bundle); `inhC` its conditional ones; `refU` its unconditional refutations (`¬ B …`, or
+  head is the bundle, or names it under leading `∃` and `∧`, never `∨`); `inhC` its conditional ones; `refU` its unconditional refutations (`¬ B …`, or
   `B … → False` with no other hypothesis); `alarms` the hypothesis uses that a refutation MATCHES AT
   ITS PARAMETERS (a refutation argument that is one of its own data binders matches anything; a closed
   argument matches only an equal closed argument).
@@ -126,6 +126,20 @@ partial def hypHeadGo (t : Expr) (inner : Array Expr) : MetaM (Option (Name × A
 
 def hypHead (t : Expr) : MetaM (Option (Name × Array Expr × Array Bool)) := hypHeadGo t #[]
 
+/-- The heads a conclusion INHABITS: through leading `∃` (the witness is fixed) and every `∧`
+component, never through `∨` (a disjunction proves neither side). `∃ n, B n ∧ n = 1` inhabits `B`. -/
+partial def conclHeads (e : Expr) : MetaM (Array Name) := do
+  if e.isAppOfArity ``Exists 2 then
+    match e.appArg! with
+    | .lam n t b bi => withLocalDecl n bi t fun x => conclHeads (b.instantiate1 x)
+    | _ => return #[]
+  else if e.isAppOfArity ``And 2 then
+    return (← conclHeads e.appFn!.appArg!) ++ (← conclHeads e.appArg!)
+  else
+    match e.getAppFn.constName? with
+    | some c => return #[c]
+    | none => return #[]
+
 /-- Does a refutation pattern match a use `c args` (with `wild` marking stripped-binder args)? -/
 def patMatch (p : RefPat) (args : Array Expr) (wild : Array Bool) : Bool :=
   p.args.size == args.size &&
@@ -175,7 +189,7 @@ def run (out : String) : CoreM Unit := do
             nHyp := nHyp + 1
           else data := data.push x
         let b ← instantiateMVars body
-        let concl := b.getAppFn.constName?
+        let concl ← conclHeads b
         -- a refutation: `¬ B args`, or `B args → False` with that one hypothesis
         let refd : Option Expr :=
           if b.isAppOfArity ``Not 1 && nHyp == 0 then some b.appArg!
@@ -193,7 +207,7 @@ def run (out : String) : CoreM Unit := do
           | none => pure none
         return (nHyp, concl, pat)).run' {} {}
       let (nHyp, concl, pat) := r
-      if let some c := concl then
+      for c in concl do
         if let some row := bundles.get? c then
           if nHyp == 0 then
             let si := if row.sampleInh.isAnonymous then n else row.sampleInh

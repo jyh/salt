@@ -170,12 +170,14 @@ def ratchet(base_ref: str) -> list[str]:
             # the base is a real commit and the file is not in it: this range INTRODUCES the list
             print(f"INTRODUCED {rel}: absent at {base_ref}, so this range writes the first list (not a ratchet red)")
             continue
-        old = {ln for ln in p.stdout.splitlines() if ln and not ln.startswith("#")}
+        # the KEY is the first column (a statement hash, a bundle name); the other columns are
+        # information (uses, conditional inhabitants) and may change without the list growing
+        old = {ln.split("\t")[0] for ln in p.stdout.splitlines() if ln and not ln.startswith("#")}
         with open(path, encoding="utf-8") as f:
             new = [ln.rstrip("\n") for ln in f if ln.strip() and not ln.startswith("#")]
         for ln in new:
-            if ln not in old:
-                added.append(f"{rel}: line added since {base_ref}: {ln[:160]}")
+            if ln.split("\t")[0] not in old:
+                added.append(f"{rel}: a key added since {base_ref}: {ln[:160]}")
     return added
 
 
@@ -324,11 +326,12 @@ PLANT_NEW = {"vacPlant_orphan", "vacPlant_witnessed", "vacPlant_exampleOnly", "v
 PLANT_EXPECT = {
     "red_b": {"vacPlant_orphan", "vacPlant_exampleOnly", "vacPlant_changed", "vacPlant_privOrphan",
               "vacPlant_subOrphan", "vacPlant_hidden"},
-    "red_a1": {"VacBunOpen"},
+    "red_a1": {"VacBunOpen", "VacBunOr"},
     "red_a2": {"VacBunRef": 2, "VacBunEmpty": 1, "VacBunImp": 1},
     "class": {"vacPlant_orphan": "H", "vacPlant_subOrphan": "SUB", "vacPlant_hidden": "H",
               "vacPlant_privOrphan": "H", "vacPlant_witnessed": "H"},
-    "absent": {"vacPlant_closed", "vacPlant_ref", "vacPlant_witnessed_w", "vacBun_satInh", "vacBun_imp"},
+    "absent": {"vacPlant_closed", "vacPlant_ref", "vacPlant_witnessed_w", "vacBun_satInh", "vacBun_imp",
+               "vacBun_exInh", "vacBun_orInh"},
     "uses": {"vacPlant_witnessed": 1, "vacPlant_exampleOnly": 0},
 }
 PLANT_REGISTRY = {b: {"bundle": b, "kind": "OPEN", "source": "plant", "nondegeneracy": "plant"}

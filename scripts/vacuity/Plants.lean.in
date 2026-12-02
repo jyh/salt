@@ -42,3 +42,9 @@ theorem vacBun_useEmpty (n : Nat) (h : VacBunEmpty n) : n = 12 := absurd h (Nat.
 def VacBunImp : Prop := (0 : Nat) = 1
 theorem vacBun_imp (h : VacBunImp) : False := absurd h (by unfold VacBunImp; decide)
 theorem vacBun_useImp (h : VacBunImp) : (1 : Nat) = 4 := absurd h (by unfold VacBunImp; decide)
+def VacBunEx (n : Nat) : Prop := 0 < n
+theorem vacBun_exInh : ∃ n : Nat, VacBunEx n ∧ n = 1 := ⟨1, by unfold VacBunEx; decide, rfl⟩
+theorem vacBun_useEx (n : Nat) (h : VacBunEx n) : 0 < n + 2 := Nat.succ_pos _
+def VacBunOr (n : Nat) : Prop := n < 0
+theorem vacBun_orInh : ∃ n : Nat, VacBunOr n ∨ n = 1 := ⟨1, Or.inr rfl⟩
+theorem vacBun_useOr (n : Nat) (h : VacBunOr n) : n = 13 := absurd h (Nat.not_lt_zero n)
