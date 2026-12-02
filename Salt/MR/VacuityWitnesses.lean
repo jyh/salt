@@ -1,0 +1,124 @@
+/-
+Copyright (c) 2026 Jason Hickey. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Jason Hickey, Claude
+-/
+import Salt.MR.USetPins
+import Salt.MR.BigXiArc
+import Salt.MR.LargeValues
+import Salt.MR.USetChiTS
+import Salt.MR.M4RowsChiZero
+import Salt.MR.M4Band
+import Salt.MR.SupStation
+import Salt.MR.M4Puncture
+import Salt.Tactic.AuditAxioms
+
+/-!
+# Witnesses for seven MR hypothesis bundles (O114, Tier A)
+
+The corpus takes each bundle below as a hypothesis. The vacuity census (`scripts/vacuity_census.py`,
+Tier A) asks of such a bundle that it CAN hold: one closed declaration that inhabits it. Each
+theorem here is that declaration. Where a producing theorem exists, the witness instantiates it at a
+concrete point, so the producer's own hypotheses are discharged there:
+
+| bundle | uses | witness | producer |
+|---|---|---|---|
+| `TannGate` | 71 | `X = e^1024`, `Tann = X / log X` | `TannGate_of_row_height` |
+| `NearRatTight` | 58 | `Q = 1`, `H = 1`, `α = 0` | `nearRatTight_zero` |
+| `WellSpaced` | 47 | the set `{0, 1}` | (direct) |
+| `FibreWellSpaced` | 39 | every fibre `{0, 1}`, modulus 1 | `fibreWellSpaced_fibrePack` |
+| `SeamCoefWS` | 16 | trivial χ, `J = 1`, `Qseq = 2 < P = 3` | `memSCoeff_seamCoefWS_band_gen` |
+| `JointIntegrableAt` | 11 | `g = 1` at `k = ⌈e^64⌉` | `jointIntegrableAt_pin_free` |
+| `BlockLive` | 8 | `J = 1`, `j = 1` | `blockLive_memSCoeff` |
+
+The uses are the census's count of hypothesis sites at salt 0036977b.
+
+Four of these bundles are `∀` statements (`WellSpaced`, `FibreWellSpaced`, `SeamCoefWS`,
+`BlockLive`), so a witness of one is itself a statement with hidden hypotheses, and it could hold
+vacuously (`WellSpaced ∅` does). Each such witness is therefore USED below (`…_at`) at a point where
+those hidden hypotheses hold: two distinct points of `{0, 1}`; `p = 3`, `m = 4` in the seam window;
+`n = 3`, whose prime lies in the block `[2, 3]`. A witness shows the bundle
+holds at ONE point; whether it holds at the parameters a particular theorem uses is that theorem's
+question, and non-degeneracy stays with review (the census prints both limits).
+-/
+
+namespace Salt.MR
+
+/-- `TannGate` holds: `TannGate_of_row_height` at `X = e^1024` and `Tann = X / log X`. -/
+theorem tannGate_witness : TannGate (Real.exp 1024) (Real.exp 1024 / 1024) :=
+  TannGate_of_row_height _ _ (Real.exp_pos _) (le_of_eq (Real.log_exp 1024).symm)
+    (le_of_eq (by rw [Real.log_exp]))
+
+/-- `NearRatTight` holds: `nearRatTight_zero` at `Q = 1`, `H = 1`. -/
+theorem nearRatTight_witness : NearRatTight 1 1 0 := nearRatTight_zero le_rfl
+
+/-- `WellSpaced` holds at the two-point set `{0, 1}`. -/
+theorem wellSpaced_witness : WellSpaced ({0, 1} : Finset ℝ) := by
+  intro t ht r hr hne
+  simp only [Finset.mem_insert, Finset.mem_singleton] at ht hr
+  rcases ht with rfl | rfl <;> rcases hr with rfl | rfl <;> first | exact absurd rfl hne | norm_num
+
+/-- `FibreWellSpaced` holds: `fibreWellSpaced_fibrePack` at modulus 1, every fibre `{0, 1}`. -/
+theorem fibreWellSpaced_witness :
+    FibreWellSpaced (fibrePack (q := 1) fun _ => ({0, 1} : Finset ℝ)) :=
+  fibreWellSpaced_fibrePack _ fun _ => wellSpaced_witness
+
+/-- `SeamCoefWS` holds: `memSCoeff_seamCoefWS_band_gen` with the trivial character of modulus 1,
+`J = 1`, `Pseq = 1`, `Qseq = 2 < P = 3`, `Xd = 10`, `Q = 5`. -/
+theorem seamCoefWS_witness :
+    SeamCoefWS 10 3 5
+      (memSCoeff (fun _ => 1) (fun _ => 2) 1 (liouChi (1 : DirichletCharacter ℂ 1)))
+      (memSCoeff (fun _ => 1) (fun _ => 2) 1 (liouChi (1 : DirichletCharacter ℂ 1)))
+      (liouChi (1 : DirichletCharacter ℂ 1)) :=
+  memSCoeff_seamCoefWS_band_gen 1 (fun _ => 1) (fun _ => 2) 1 10 3 5 _
+    (fun _ _ => by norm_num) (fun _ _ _ => rfl)
+
+/-- `JointIntegrableAt` holds: `jointIntegrableAt_pin_free` with `g = 1`, `t₀' = M = 0`, at
+`k = ⌈e^64⌉`. -/
+theorem jointIntegrableAt_witness :
+    ∃ (d : ℕ → ℂ) (t₀' M k L c₀ y η h : ℝ), JointIntegrableAt d t₀' M k L c₀ y η h :=
+  ⟨_, _, _, _, _, _, _, _, _,
+    jointIntegrableAt_pin_free (g := fun _ => 1) (fun _ _ => by simp) 0 0
+      (k := ⌈Real.exp 64⌉₊) (Nat.le_ceil _)⟩
+
+/-- `BlockLive` holds: `blockLive_memSCoeff` at `J = j = 1`, `Pseq = 2`, `Qseq = 3`, `F = 1`. -/
+theorem blockLive_witness :
+    BlockLive 2 3 (memSCoeff (fun _ => 2) (fun _ => 3) 1 fun _ => 1) :=
+  blockLive_memSCoeff (fun _ => 2) (fun _ => 3) 1 (fun _ => 1) (j := 1) (by simp)
+
+/-! ### The `∀` witnesses at a point where their hidden hypotheses hold -/
+
+/-- `wellSpaced_witness` at the two distinct points `0, 1` of its set. -/
+theorem wellSpaced_witness_at : (1 : ℝ) ≤ |(0 : ℝ) - 1| :=
+  wellSpaced_witness 0 (by simp) 1 (by simp) zero_ne_one
+
+/-- `fibreWellSpaced_witness` at the pairs `(1, 0)` and `(1, 1)` of one fibre. -/
+theorem fibreWellSpaced_witness_at : (1 : ℝ) ≤ |(0 : ℝ) - 1| :=
+  fibreWellSpaced_witness ((1 : DirichletCharacter ℂ 1), 0) (by simp)
+    ((1 : DirichletCharacter ℂ 1), 1) (by simp) rfl zero_ne_one
+
+/-- `seamCoefWS_witness` at `p = 3`, `m = 4`: `3` is prime, `3 ≤ 3 ≤ 5`, `3 ∤ 4`, `10 < 12 ≤ 20`. -/
+theorem seamCoefWS_witness_at :
+    memSCoeff (fun _ => 1) (fun _ => 2) 1 (liouChi (1 : DirichletCharacter ℂ 1)) (3 * 4)
+      = memSCoeff (fun _ => 1) (fun _ => 2) 1 (liouChi (1 : DirichletCharacter ℂ 1)) 4
+        * liouChi (1 : DirichletCharacter ℂ 1) 3 :=
+  seamCoefWS_witness 3 4 Nat.prime_three le_rfl (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)
+
+/-- `blockLive_witness` at `n = 3`: the coefficient is `1` there, since `3` is a prime of the block
+`[2, 3]`. -/
+theorem blockLive_witness_at : blockOmega 2 3 3 ≠ 0 :=
+  blockLive_witness 3 (by
+    have hS : MemS (fun _ => 2) (fun _ => 3) 1 3 := fun _ _ =>
+      (blockOmega_prime_in (P := 2) (Q := 3) Nat.prime_three (by norm_num) le_rfl).ge
+    simp [memSCoeff, hS])
+
+end Salt.MR
+
+/-! ## Axiom audit (the build is the receipt) -/
+
+#audit_axioms Salt.MR.tannGate_witness Salt.MR.nearRatTight_witness Salt.MR.wellSpaced_witness
+#audit_axioms Salt.MR.fibreWellSpaced_witness Salt.MR.seamCoefWS_witness
+#audit_axioms Salt.MR.jointIntegrableAt_witness Salt.MR.blockLive_witness
+#audit_axioms Salt.MR.wellSpaced_witness_at Salt.MR.fibreWellSpaced_witness_at
+#audit_axioms Salt.MR.seamCoefWS_witness_at Salt.MR.blockLive_witness_at
