@@ -3,6 +3,17 @@
 # re-keyed (the helm's XF ruling, 2026-11-05). One TAB-separated row each: page, a phrase that occurs EXACTLY
 # ONCE in the page (whitespace-flattened), scope (page | below | next-block), tier. First list: h2c's sweep.
 # NOT here on purpose: papers/flagship/ERRATA.md names a sha for its statements and is main-keyed.
+#
+# FOREIGN cites (tier foreign): a cite of ANOTHER PROJECT'S file whose path also parses as a path of this
+# repository. One row each: page, the cite's exact text as rekey_cites prints it, the word `cite`, `foreign`.
+# Every occurrence of that text on that page is never read as a cite of this tree; the page's other cites
+# are read as usual. These three pages quote other public repositories' files while this repository has a
+# Salt/BV/Defs.lean and a Salt/Vk/Core.lean.
+docs/priority-survey-2026-08-11.md	BV/Defs.lean:368	cite	foreign
+docs/priority-survey-2026-08-17-delta.md	BV/Defs.lean:368	cite	foreign
+docs/plans/three-primes-PLAN.md	Core.lean:985	cite	foreign
+#
+# Pins:
 docs/exploration/pi-package-0803.md	Repo numbers are as of `HEAD = b828cf1`, 2026-08-03	page	numbers
 docs/exploration/pi-prep-0731.md	Repo numbers are as of HEAD = `main`, 2026-07-31	page	numbers
 docs/exploration/n7-assembly-gate-0811.md	Every pin below was re-verified against the working tree at read time, 8/11	below	numbers
