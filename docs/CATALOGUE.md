@@ -1,7 +1,7 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `6e886577` · source digest `34d59f10dc5146c1` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `9b44225b` · source digest `d479b2a052702bbd` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
@@ -6927,9 +6927,9 @@ Declarations indexed across the tree: 23449 · corpus Prop-valued names (the hyp
 | `Salt.TwinBar.tripleBar_holds` | Salt/TwinBar/ThreeBarAsm.lean:743 | sieves |
 | `Salt.TwinBar.no_triple_weight` | Salt/TwinBar/ThreeBarAsm.lean:749 | sieves |
 | `Salt.TwinBar.simplex_swap` | Salt/TwinBar/Tonelli.lean:83 | sieves |
-| `Salt.TwinBar.twinC2_multipliable` | Salt/TwinBar/TwinDoor.lean:160 | sieves |
-| `Salt.TwinBar.twinC2_pos` | Salt/TwinBar/TwinDoor.lean:171 | sieves |
-| `Salt.TwinBar.twin_survivor_of_pos` | Salt/TwinBar/TwinDoor.lean:204 | sieves |
+| `Salt.TwinBar.twinC2_multipliable` | Salt/TwinBar/TwinDoor.lean:164 | sieves |
+| `Salt.TwinBar.twinC2_pos` | Salt/TwinBar/TwinDoor.lean:175 | sieves |
+| `Salt.TwinBar.twin_survivor_of_pos` | Salt/TwinBar/TwinDoor.lean:211 | sieves |
 | `Salt.TwinBar.coprime_twinProd_iff_mod` | Salt/TwinBar/TwinParityAtomClasses.lean:92 | sieves |
 | `Salt.TwinBar.sum_twinCoprime_eq_sum_admClasses` | Salt/TwinBar/TwinParityAtomClasses.lean:112 | sieves |
 | `Salt.TwinBar.card_admClasses_eq_mul_W` | Salt/TwinBar/TwinParityAtomClasses.lean:147 | sieves, characters |
@@ -8951,9 +8951,9 @@ Declarations indexed across the tree: 23449 · corpus Prop-valued names (the hyp
 | `Salt.TwinBar.siegel_correlation_dichotomy` | Salt/TwinBar/SiegelCorr.lean:184 | sieves, characters | `Salt.TwinBar.SiegelSequence`, `Salt.TwinBar.CorrWindow` |
 | `Salt.TwinBar.siegel_correlation_strong` | Salt/TwinBar/SiegelCorrStrong.lean:270 | sieves, characters | `Salt.TwinBar.SiegelSequence`, `Salt.TwinBar.CorrWindowStrong` |
 | `Salt.TwinBar.no_triple_weight_of_tripleBar` | Salt/TwinBar/ThreeBar.lean:458 | sieves | `Salt.TwinBar.TripleBar` |
-| `Salt.TwinBar.twinTypeII_eventually_pos` | Salt/TwinBar/TwinDoor.lean:230 | sieves | `Salt.TwinBar.TwinTypeII` |
-| `Salt.TwinBar.twinB_min_implies_twins` | Salt/TwinBar/TwinDoor.lean:270 | sieves | `Salt.TwinBar.TwinB_min` |
-| `Salt.TwinBar.wall_or_door` | Salt/TwinBar/TwinDoor.lean:294 | sieves | `Salt.TwinBar.LambdaSummatory` |
+| `Salt.TwinBar.twinTypeII_eventually_pos` | Salt/TwinBar/TwinDoor.lean:236 | sieves | `Salt.TwinBar.TwinTypeII` |
+| `Salt.TwinBar.twinB_min_implies_twins` | Salt/TwinBar/TwinDoor.lean:260 | sieves | `Salt.TwinBar.TwinB_min` |
+| `Salt.TwinBar.wall_or_door` | Salt/TwinBar/TwinDoor.lean:284 | sieves | `Salt.TwinBar.LambdaSummatory` |
 | `Salt.TwinBar.class_atom_le_of_affFullRange` | Salt/TwinBar/TwinParityAtomClasses.lean:506 | sieves | `Salt.TwinBar.AffFullRangeAt` |
 | `Salt.TwinBar.atom_abs_le_of_affFullRange_classes` | Salt/TwinBar/TwinParityAtomClasses.lean:558 | sieves | `Salt.TwinBar.AffFullRangeAt` |
 | `Salt.TwinBar.twinLogWeight_support_infinite_of_affFullRange` | Salt/TwinBar/TwinParityAtomClasses.lean:635 | sieves | `Salt.TwinBar.AffFullRangeAt` |
