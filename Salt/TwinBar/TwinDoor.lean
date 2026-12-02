@@ -86,7 +86,7 @@ sum contains a genuine twin survivor `≥ x/2` (`twin_survivor_of_pos` — EASIE
 P₂ survivor endgame, since `keepR 1` already filters to primes with no prime-power
 crumb), and the threshold plumbing mirrors `Chen/Assembly.chen_of_hypotheses`.
 
-Proving `TwinB_min` itself is the class-D content: the upper→asymptotic-lower upgrade is
+Proving `TwinB_min` itself is the class-D content: both halves are open, and the lower half is
 the P₁ lower sieve, blocked at the large-sieve level-1/2 wall.  STATED-NOT-ATTEMPTED —
 this is the flagship's **Challenge 2** and the open-problems board's entry #2.  Board
 siblings, named here but NOT formalized: **TwinLambda** — fixed-shift Chowla
