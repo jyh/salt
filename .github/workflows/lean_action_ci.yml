@@ -20,7 +20,8 @@ on:
     # none of this job's inputs SKIPS this workflow. The `build` check is required nowhere (measured at the
     # branch protection: five scrub/docs contexts), so a skipped run blocks no merge; a docs-only PR
     # otherwise costs a ~3.5 h cold Salt build and a runner slot that main's own run needs. The list is
-    # the job's inputs: Lean sources, lake's files, the blueprint lint's inputs and this file.
+    # the job's inputs: Lean sources, lake's files, the blueprint lint's inputs, the vacuity census's inputs
+    # (its tool and its baseline lists) and this file.
     # Checked by `python3 scripts/lean_ci_paths_check.py --self-test` (fixtures both ways + a mutant).
     paths:
       - '**/*.lean'
@@ -29,6 +30,8 @@ on:
       - 'lean-toolchain'
       - 'docs/blueprints/**'
       - 'scripts/blueprint_lint.py'
+      - 'scripts/vacuity_census.py'
+      - 'scripts/vacuity/**'
       - '.github/workflows/lean_action_ci.yml'
   workflow_dispatch:
   schedule:
@@ -194,6 +197,45 @@ jobs:
       # elan/lake are already on PATH from lean-action.
       - name: Blueprint lint (docs↔code + axiom audit)
         run: python3 scripts/blueprint_lint.py
+      # The vacuity census and gate (scripts/vacuity_census.py; design: docs/METHODS.md §III.3 item 3).
+      # REPORT-ONLY: `continue-on-error` AND the gate's own --report-only, so this step cannot fail the job.
+      # Its verdicts are read in the step summary and the two tables are uploaded below, to be read for a
+      # false-alarm rate before the step is made binding. LIMIT, said here because it decides what "binding"
+      # can mean: this `build` job is required nowhere (see the `paths:` note above: a skipped run reports no
+      # check), so a red verdict from this step blocks nothing even once --report-only is dropped; a gate that
+      # binds needs a context that always reports. It runs AFTER the build and the lint because the census
+      # elaborates against the built oleans (`lake env lean`, no rebuild). Measured 2026-12-01 on a 64 GB
+      # workstation: about 2.5 min and 7.5 GiB peak; `ubuntu-latest` is not measured here. No --base yet:
+      # until a main run has uploaded its tables, NEW is read against the baseline lists alone (the tool says so).
+      - name: Vacuity census and gate (report-only)
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          set -o pipefail   # the gate's own rc (2 = an input it cannot read) must survive the `| tee` below
+          P="$RUNNER_TEMP/vacuity"; mkdir -p "$P"
+          git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
+          python3 scripts/vacuity_census.py selftest
+          python3 scripts/vacuity_census.py plants
+          python3 scripts/vacuity_census.py census --out "$P/head"
+          # A census that read nothing (a wrong tree, no rows) must not read as a green gate. The head's table lists the
+          # corpus's theorems that carry a hypothesis and the baseline list is, row for row, a census of main; the baseline
+          # can fall behind (a listed theorem deleted) but not by half. The one-half is TYPED, a sanity floor and not a measurement.
+          H=$(wc -l < "$P/head-theorems.tsv"); B=$(wc -l < scripts/vacuity/baseline-theorems.tsv)
+          if [ "$H" -lt $((B / 2)) ]; then
+            echo "VACUITY CENSUS TOO SMALL: $H theorem rows against a baseline list of $B (a census that read nothing is not a green gate)" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          python3 scripts/vacuity_census.py gate --head "$P/head" --base-ref origin/main --report-only | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload the vacuity census tables
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: vacuity-census-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/vacuity/head-theorems.tsv
+            ${{ runner.temp }}/vacuity/head-bundles.tsv
+          retention-days: 7
+          if-no-files-found: warn
       # The save half of the split above. Default branch only, and AFTER the build so
       # it stores what the build produced. `actions/cache@v4` has no conditional save,
       # which is the whole reason restore and save are separate steps.
