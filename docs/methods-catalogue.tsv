@@ -15,9 +15,9 @@ hyp	PieceObligation	OPEN	Salt/Maynard/GehVaughan.lean:275	0
 hyp	PieceObligationU	DISCHARGED	Salt/Maynard/GehVaughan.lean:419	1	tail_obligation_vP1!g,head_obligation!g				
 hyp	PpLevel	DISCHARGED	Salt/Maynard/GehBridge.lean:200	0	Salt.Maynard.ppLevel_holds!g				
 hyp	ProbabilityTheory.FiniteEntropy	OPEN	Salt/Entropy/Measure.lean:149	0					
-hyp	ProbabilityTheory.FiniteSupport	DISCHARGED	Salt/Entropy/Measure.lean:90	5	Salt.Entropy.Chowla.instFiniteSupport!g,Salt.Entropy.Chowla.finiteSupport_logMeasureAff!g,ProbabilityTheory.finiteSupport_zero!g,ProbabilityTheory.finiteSupport_of_fintype,ProbabilityTheory.finiteSupport_of_dirac!g				
+hyp	ProbabilityTheory.FiniteSupport	DISCHARGED	Salt/Entropy/Measure.lean:90	5	Salt.Entropy.Chowla.instFiniteSupport!g,Salt.Entropy.Chowla.finiteSupport_logMeasureAff!g,ProbabilityTheory.finiteSupport_zero!g,ProbabilityTheory.finiteSupport_of_fintype!g,ProbabilityTheory.finiteSupport_of_dirac!g				
 hyp	ProbabilityTheory.Kernel.AEFiniteKernelSupport	DISCHARGED	Salt/Entropy/Mathlib/KernelDisintegration.lean:695	3	ProbabilityTheory.Kernel.aefiniteKernelSupport_zero!g				
-hyp	ProbabilityTheory.Kernel.FiniteKernelSupport	DISCHARGED	Salt/Entropy/Mathlib/KernelDisintegration.lean:690	0	ProbabilityTheory.Kernel.finiteKernelSupport_zero!g,ProbabilityTheory.Kernel.finiteKernelSupport_of_finite_range,ProbabilityTheory.Kernel.FiniteKernelSupport.deterministic!g				
+hyp	ProbabilityTheory.Kernel.FiniteKernelSupport	DISCHARGED	Salt/Entropy/Mathlib/KernelDisintegration.lean:690	0	ProbabilityTheory.Kernel.finiteKernelSupport_zero!g,ProbabilityTheory.Kernel.finiteKernelSupport_of_finite_range!g,ProbabilityTheory.Kernel.FiniteKernelSupport.deterministic!g				
 hyp	SWAt	DISCHARGED	Salt/Maynard/GehDoor.lean:92	1	swat_zero_family!g				
 hyp	SWAtData	DISCHARGED	Salt/Maynard/GehDoor.lean:107	1	GehAnchor.anchorSW!g				
 hyp	Salt.BV.PsiToPiCore	OPEN	Salt/BV/Abel.lean:110	1					
@@ -26,7 +26,7 @@ hyp	Salt.BV.PsiToPiTransfer	DISCHARGED	Salt/BV/PsiToPi.lean:117	2	Salt.BV.psiToP
 hyp	Salt.BV.SiegelWalfisz	DISCHARGED	Salt/BV/Defs.lean:35	9	Salt.SW.siegelWalfisz_holds				
 hyp	Salt.BrunLower.IsLowerMoebius	DISCHARGED	Salt/BrunLower/LowerMoebius.lean:36	4	Salt.BrunLower.isLowerMoebius_moebius_chiTwo!g,Salt.Chen.TruncSieve.isLowerMoebius!g,Salt.Chen.rosserSieve_isLowerMoebius!g,Salt.TwinBar.isLowerMoebius_zero!g				
 hyp	Salt.BrunLower.capPred	FRAME	Salt/BrunLower/Remainder.lean:178	0					
-hyp	Salt.BrunLower.chi	DISCHARGED	Salt/BrunLower/Defs.lean:153	8	Salt.BrunLower.chi_one!g,Salt.BrunLower.chi_prime!g,Salt.HB.mem_failSet!g				
+hyp	Salt.BrunLower.chi	DISCHARGED	Salt/BrunLower/Defs.lean:153	8	Salt.BrunLower.chi_one!g,Salt.BrunLower.chi_prime!g				
 hyp	Salt.Chen.Feasible	DISCHARGED	Salt/Chen/WeightNoGo.lean:55	4	Salt.Chen.corpus_feasible!g				
 hyp	Salt.Chen.IsE2	OPEN	Salt/Chen/TwinDeficit.lean:106	0					
 hyp	Salt.Chen.IsP2	OPEN	Salt/Chen/WeightTrivia.lean:270	0					
@@ -37,7 +37,7 @@ hyp	Salt.Chen.StepHypWP	DISCHARGED	Salt/Chen/WindowedStepP.lean:62	8	Salt.Chen.s
 hyp	Salt.Chen.StepHypWPC	DISCHARGED	Salt/Chen/WindowedStepC.lean:57	14	Salt.Chen.stepHypWPC_sharpB!g,Salt.Chen.stepHypWPC_const!g				
 hyp	Salt.Chen.TripleP	OPEN	Salt/Chen/WeightTrivia.lean:281	1					
 hyp	Salt.Chen.cwin	OPEN	Salt/Chen/BandClose.lean:74	0					
-hyp	Salt.Chen.isViolPrefix	DISCHARGED	Salt/Chen/TnInduction.lean:364	0	Salt.Chen.isViolPrefix_peel_iff!g,Salt.Chen.isViolPrefix_prefixMap!g				
+hyp	Salt.Chen.isViolPrefix	DISCHARGED	Salt/Chen/TnInduction.lean:364	0	Salt.Chen.isViolPrefix_prefixMap!g				
 hyp	Salt.Chen.lowPairPred	OPEN	Salt/Chen/BandIdent.lean:86	0					
 hyp	Salt.Chen.pairPred	OPEN	Salt/Chen/PairBijection.lean:149	0					
 hyp	Salt.Chen.rosserCond	DISCHARGED	Salt/Chen/LinearSieve.lean:510	4	Salt.Chen.rosserCond_one!g				
@@ -76,7 +76,7 @@ hyp	Salt.ExpSum.IsVdCBound	DISCHARGED	Salt/ExpSum/DerivTestK.lean:225	1	Salt.Exp
 hyp	Salt.Fulcrum.FulcrumQualityMin	OPEN	Salt/Fulcrum/Basic.lean:61	2					
 hyp	Salt.Fulcrum.SiegelModulusUnbounded	OPEN	Salt/Fulcrum/Basic.lean:73	1					
 hyp	Salt.Goldbach.goldCwin	OPEN	Salt/Goldbach/BandIdent.lean:421	0					
-hyp	Salt.HB.Admissible	DISCHARGED	Salt/HB/TwistChain.lean:103	0	Salt.HB.admissible_of_squarefree!g,Salt.HB.admissible_one!g,Salt.HB.admissible_mul!g				
+hyp	Salt.HB.Admissible	DISCHARGED	Salt/HB/TwistChain.lean:103	0	Salt.HB.admissible_of_squarefree!g,Salt.HB.admissible_one!g				
 hyp	Salt.HB.CoprimeSupport	DISCHARGED	Salt/HB/Transfer.lean:193	7	Salt.HB.l2cWindow_coprimeSupport!g,Salt.HB.coprimeSupport_window!g				
 hyp	Salt.HB.ERT2'JunkBlock	OPEN	Salt/HB/L2cERT2.lean:55	0					
 hyp	Salt.HB.ERT3'JunkBlock	OPEN	Salt/HB/L2cERT3.lean:59	0					
@@ -219,11 +219,11 @@ hyp	Salt.MR.FlatHeadForm	DISCHARGED	Salt/MR/DoorReceipt.lean:98	3	Salt.MR.flat_d
 hyp	Salt.MR.FlatHeadFormEps	DISCHARGED	Salt/MR/FlatDoorEpsChain.lean:140	2	Salt.MR.flat_head_uniform_xceil_eps!g				
 hyp	Salt.MR.FlatHeadFormEpsW	DISCHARGED	Salt/MR/FlatDoorEpsRung2.lean:4403	4	Salt.MR.flat_head_uniform_xceil_epsW!g				
 hyp	Salt.MR.FlatHeadFormEpsW_band	DISCHARGED	Salt/MR/FlatDoorAllGradesBand.lean:146	3	Salt.MR.flat_head_uniform_xceil_epsW_band!g				
-hyp	Salt.MR.FlatHeadFormH	OPEN	Salt/MR/StridePairReceipt.lean:918	3					
-hyp	Salt.MR.FlatHeadFormHG	OPEN	Salt/MR/StridePairReceiptG.lean:104	3					
-hyp	Salt.MR.FlatHeadFormHG_Z	OPEN	Salt/MR/StrideDoorAllGrades.lean:83	3					
-hyp	Salt.MR.FlatHeadFormHG_g12b	OPEN	Salt/MR/StridePairReceiptG12b.lean:53	2					
-hyp	Salt.MR.FlatHeadFormHG_g12b_band	OPEN	Salt/MR/TierSBand.lean:107	3					
+hyp	Salt.MR.FlatHeadFormH	DISCHARGED	Salt/MR/StridePairReceipt.lean:918	3	Salt.MR.flat_door_head_xceil_h_14!g,Salt.MR.flat_door_head_xceil_h!g				
+hyp	Salt.MR.FlatHeadFormHG	DISCHARGED	Salt/MR/StridePairReceiptG.lean:104	3	Salt.MR.flat_door_head_xceil_h_g!g,Salt.MR.flat_door_head_xceil_h_g14!g				
+hyp	Salt.MR.FlatHeadFormHG_Z	DISCHARGED	Salt/MR/StrideDoorAllGrades.lean:83	3	Salt.MR.flat_door_head_xceil_h_Z!g				
+hyp	Salt.MR.FlatHeadFormHG_g12b	DISCHARGED	Salt/MR/StridePairReceiptG12b.lean:53	2	Salt.MR.flat_door_head_xceil_h_g12b!g				
+hyp	Salt.MR.FlatHeadFormHG_g12b_band	DISCHARGED	Salt/MR/TierSBand.lean:107	3	Salt.MR.flat_door_head_xceil_h_g12b_band!g				
 hyp	Salt.MR.FlatHeadFormU	DISCHARGED	Salt/MR/FlatDoorUniform.lean:293	3	Salt.MR.flatHeadFormU_trivial!g				
 hyp	Salt.MR.FlatKswinForm	OPEN	Salt/MR/DoorReceipt.lean:661	2					
 hyp	Salt.MR.FlatKswinFormEps	OPEN	Salt/MR/FlatDoorEpsChain.lean:362	1					
@@ -497,7 +497,7 @@ hyp	Salt.MR.MSelect_L	DISCHARGED	Salt/MR/S13FramesLinear.lean:362	2	Salt.MR.s13_
 hyp	Salt.MR.MSelect_L_gk	DISCHARGED	Salt/MR/S13FramesLinear.lean:378	2	Salt.MR.s13_MSelect_L_of_headroom_gk!g				
 hyp	Salt.MR.MSelect_gk	DISCHARGED	Salt/MR/S13FramesA.lean:1469	0	Salt.MR.s13_MSelect_of_headroom_gk!g				
 hyp	Salt.MR.MVHilbertUniform	DISCHARGED	Salt/MR/MVHilbert.lean:134	3	Salt.MR.mvHilbertUniform_holds				
-hyp	Salt.MR.MaskSmooth	DISCHARGED	Salt/MR/MobiusChiRamareUnion.lean:116	2	Salt.MR.lamTailWeightMask_support!g,Salt.MR.maskSmooth_one!g,Salt.MR.maskTailWeight_support!g,Salt.MR.maskTailWeight_zero_param!g				
+hyp	Salt.MR.MaskSmooth	DISCHARGED	Salt/MR/MobiusChiRamareUnion.lean:116	2	Salt.MR.lamTailWeightMask_support!g,Salt.MR.maskSmooth_one!g,Salt.MR.maskTailWeight_support!g				
 hyp	Salt.MR.MemS	OPEN	Salt/MR/Sec9Glue.lean:118	0					
 hyp	Salt.MR.MemSPunct	OPEN	Salt/MR/M4Puncture.lean:61	0					
 hyp	Salt.MR.MinorArcBound	OPEN	Salt/MR/BigXiArc.lean:179	1					
@@ -594,12 +594,11 @@ hyp	Salt.MR.V7RatedFormHG_g12b_band	OPEN	Salt/MR/TierSBand.lean:351	1
 hyp	Salt.MR.V7RatedFormU	OPEN	Salt/MR/FlatDoorUniform.lean:572	0					
 hyp	Salt.MR.VkTwistUB	DISCHARGED	Salt/MR/VkTwistClose.lean:109	7	Salt.MR.plog_socket!g,Salt.MR.vkTwistUB_of_primitive!g,Salt.MR.vkTwistUB_holds!g				
 hyp	Salt.MR.WellSpaced	STRUCTURAL	Salt/MR/LargeValues.lean:48	53					
-hyp	Salt.MR.WindowSmooth	DISCHARGED	Salt/MR/MobiusChiRamare.lean:180	3	Salt.MR.lamTailWeight_support!g,Salt.MR.windowSmooth_one!g,Salt.MR.ramTailWeight_support!g,Salt.MR.ramTailWeight_zero_param!g				
+hyp	Salt.MR.WindowSmooth	DISCHARGED	Salt/MR/MobiusChiRamare.lean:180	3	Salt.MR.lamTailWeight_support!g,Salt.MR.windowSmooth_one!g,Salt.MR.ramTailWeight_support!g				
 hyp	Salt.MR.XCeilGateAt	FRAME	Salt/MR/FlatDoorEpsRung2.lean:2815	1					
 hyp	Salt.MR.XCeilRiderAt	FRAME	Salt/MR/FlatDoorEpsRung2.lean:2822	4					
 hyp	Salt.MR.XCeilRiderStrictAt	DISCHARGED	Salt/MR/FlatDoorEpsRung2.lean:2828	2	Salt.MR.xceilRiderStrictAt_zero!g				
 hyp	Salt.MR.XiCarveWidth	DISCHARGED	Salt/MR/MobiusChiRateClose.lean:1104	7	Salt.MR.xiCarveWidth_of_half!g				
-hyp	Salt.MR.XiFamily	DISCHARGED	Salt/MR/StridePairReceipt.lean:161	28	Salt.MR.bigXiAffU				
 hyp	Salt.MR.ZetaInvShallowVk	DISCHARGED	Salt/MR/MobiusChiRateClose.lean:1496	3	Salt.MR.zetaInvShallowVk_holds				
 hyp	Salt.MR.collisionGate	DISCHARGED	Salt/MR/CofactorDist.lean:474	29	Salt.MR.collisionGate_discharged!g,Salt.MR.collisionGate_of_five!g				
 hyp	Salt.MR.m4SmallGradeFits	DISCHARGED	Salt/MR/M4Maximal.lean:754	23	Salt.MR.door_smallGrade_fits!g,Salt.MR.m4SmallGradeFits_of_threshold!g,Salt.MR.G2Scaffold.door_smallGrade_fits_L!g,Salt.MR.s13_smallGradeFits!g,Salt.MR.s13_smallGradeFits_h_b9!g,Salt.MR.s13_smallGradeFits_of_halfWindow_L_gk_h_b9!g,Salt.MR.s13_smallGradeFits_h_L!g,Salt.MR.s13_smallGradeFits_of_halfWindow_L_gk_h_L!g				
@@ -699,7 +698,7 @@ hyp	Salt.Vmvt.PowerSumEq	OPEN	Salt/Vmvt/Defs.lean:58	0
 hyp	Salt.Vmvt.PowerSumShiftEq	OPEN	Salt/Vmvt/Shifted.lean:50	0					
 hyp	Salt.Vmvt.VmvtBound	DISCHARGED	Salt/Vmvt/MeanValue.lean:172	1	Salt.Certs.cert_vmvt_witness!g,Salt.Vmvt.vmvt_base!g,Salt.Vmvt.vmvt_step_degen_branch!g,Salt.Vmvt.vmvt_trivial_branch!g,Salt.Vmvt.vmvt!g				
 hyp	Salt.Vmvt.blockDistinct	OPEN	Salt/Vmvt/Transversal.lean:219	0					
-hyp	Salt.Vmvt.blockDistinctMod	DISCHARGED	Salt/Vmvt/Transversal.lean:226	0	Salt.Vmvt.mem_mixBox!g,Salt.Vmvt.mem_transRestBox!g				
+hyp	Salt.Vmvt.blockDistinctMod	OPEN	Salt/Vmvt/Transversal.lean:226	0					
 hyp	Salt.Vmvt.gradedCond	OPEN	Salt/Vmvt/Transversal3.lean:397	0					
 hyp	TwinCountingBigO	DISCHARGED	Salt/Brun.lean:24	0	Salt.M5BigO.N5_3				
 hyp	TwinPrimeConjecture	DISCHARGED	Salt/Basic.lean:25	3	Salt.HB.twinPrimeConjecture_of_frequently_pos!g,Salt.HB.twinPrimeConjecture_of_frequently_S1!g				
@@ -3564,7 +3563,7 @@ result	Salt.MR.beta_integral_pin_const2	conditional	Salt/MR/PinFamily2.lean:414	
 result	Salt.MR.beta_integral_pin_const2C	conditional	Salt/MR/CaseASocket.lean:389	190	12	F12	F12	F04,F05,F09,F11,F12	Salt.MR.pin2_basic,Salt.MR.widthKamp,Salt.MR.widthKamp_nonneg,Salt.MR.crossKer,Salt.MR.crossKer_width_pin_const2,Salt.MR.rhsFboundC,Salt.MR.rhsFboundC_nonneg,Salt.MR.rhs_sigma_div_integrableGC,+4
 result	Salt.MR.beta_integral_pin_constC	conditional	Salt/MR/RHSGradeC.lean:245	45	13	F12	F12	F04,F05,F09,F11,F12	Salt.MR.pin_basic64,Salt.MR.pin_width_gates,Salt.MR.widthKamp,Salt.MR.widthKamp_nonneg,Salt.MR.crossKer,Salt.MR.crossKer_width_pin_const,Salt.MR.rhsFboundC,Salt.MR.rhsFboundC_nonneg,+5
 result	Salt.MR.bigXiAffD_subset_bigXiAffU	unconditional	Salt/MR/TierSBandU.lean:63	5	2	F12	F02,F12	F01,F02,F08,F12	Salt.MR.bigXiAffU,Salt.Entropy.Chowla.bigXiAffD
-result	Salt.MR.bigXiAffU	unconditional	Salt/MR/TierSBandU.lean:58	9	1	F12	F02	F01,F02,F08	Salt.Entropy.Chowla.bigXiAffD
+result	Salt.MR.bigXiAffU	infrastructure	Salt/MR/TierSBandU.lean:58	9	1	F12	F02	F01,F02,F08	Salt.Entropy.Chowla.bigXiAffD
 result	Salt.MR.bigXiAffU_bounded_ceiling_of_pin_b9	unconditional	Salt/MR/TierSBandU.lean:74	6	9	F12	F01,F02,F12	F01,F02,F04,F08,F11,F12	Salt.Entropy.Chowla.h_le_8103_of_log_le_nine,Salt.Entropy.Chowla.bigXi_bounded_explicit,Salt.Entropy.Chowla.hFac2_lcm_sum_le_exp40,Salt.Entropy.Chowla.hpt_holds_500h_b9,Salt.Entropy.Chowla.exp_forty_le_pow40,Salt.MR.bigXiAffU,Salt.Entropy.Chowla.bigXi,Salt.Entropy.Chowla.bigXiAffD_card_le,+1
 result	Salt.MR.bigXiArcTight_mono	conditional	Salt/MR/BigXiArc.lean:782	0	2	F12	F12	F12	Salt.MR.nearRatTight_mono,Salt.MR.arcDen_mono
 result	Salt.MR.bigXiArcTight_of_minorArcTight	conditional	Salt/MR/BigXiArc.lean:736	260	3	F12	F12	F12	Salt.MR.NearRatTight,Salt.MR.arcDen,Salt.MR.nearRatTight_neg
@@ -4930,13 +4929,13 @@ result	Salt.MR.flat_doorL2_uniform_ceiling_khoist	conditional	Salt/MR/S16Compose
 result	Salt.MR.flat_doorL2_uniform_xceil_khoist	conditional	Salt/MR/XThread.lean:697	19	17	F12	F01,F02,F04,F12	F01,F02,F03,F04,F05,F06,F07,F08,F09,F11,F12	Salt.MR.parseval_insert_budget_door_bounded,Salt.MR.flat_socket_uniform_xceil,Salt.MR.AdoorL,Salt.MR.one_le_AdoorL,Salt.MR.s13GK,Salt.MR.one_le_s13GK,Salt.MR.memSCoeff,Salt.MR.calP,+9
 result	Salt.MR.flat_doorL2_uniform_xceil_khoist_of_standoff	conditional	Salt/MR/V7SiegelFree.lean:235	18	17	F12	F01,F02,F04,F12	F01,F02,F03,F04,F05,F06,F07,F08,F09,F11,F12	Salt.MR.parseval_insert_budget_door_bounded,Salt.MR.flat_socket_uniform_xceil_of_standoff,Salt.MR.AdoorL,Salt.MR.one_le_AdoorL,Salt.MR.s13GK,Salt.MR.one_le_s13GK,Salt.MR.memSCoeff,Salt.MR.calP,+9
 result	Salt.MR.flat_door_head_xceil	unconditional	Salt/MR/DoorReceipt.lean:841	7	6	F12	F02,F12	F01,F02,F04,F08,F12	Salt.MR.FlatHeadForm,Salt.Entropy.Chowla.bigXi_bounded_ceiling_of_pin,Salt.Entropy.Chowla.budgetFloorFlat,Salt.Entropy.Chowla.flatDesignFloor,Salt.Entropy.Chowla.chowlaRegimeFlat_exists_param_head_xceil,Salt.Entropy.Chowla.uniformCap_shuffle
-result	Salt.MR.flat_door_head_xceil_h	conditional	Salt/MR/StridePairReceipt.lean:1928	6	1	F12	F12	F02,F04,F08,F12	Salt.MR.flat_door_head_xceil_h_14
-result	Salt.MR.flat_door_head_xceil_h_14	conditional	Salt/MR/StridePairReceipt.lean:1840	7	7	F12	F02,F04,F12	F02,F04,F08,F12	Salt.MR.FlatHeadFormH,Salt.MR.stride_pin_facts,Salt.Entropy.Chowla.budgetFloorFlat,Salt.Entropy.Chowla.flatDesignFloor,Salt.MR.chowlaRegimeFlat_exists_param_head_xceil_mul_b9,omega,Salt.Entropy.Chowla.flatCapH_shuffle
-result	Salt.MR.flat_door_head_xceil_h_Z	conditional	Salt/MR/StrideDoorAllGrades.lean:673	4	6	F12	F02,F12	F02,F04,F08,F12	Salt.MR.FlatHeadFormHG_Z,Salt.MR.flat_mint_at_charge,Salt.Entropy.Chowla.budgetFloorFlat,Salt.Entropy.Chowla.flatDesignFloor,Salt.MR.chowlaRegimeFlat_exists_param_head_xceil_mul_at_L,Salt.Entropy.Chowla.flatCapH_shuffle
-result	Salt.MR.flat_door_head_xceil_h_g	conditional	Salt/MR/StridePairReceiptG.lean:888	7	7	F12	F02,F04,F12	F02,F04,F08,F12	Salt.MR.FlatHeadFormHG,Salt.MR.stride_pin_facts,Salt.Entropy.Chowla.budgetFloorFlat,Salt.Entropy.Chowla.flatDesignFloor,Salt.MR.chowlaRegimeFlat_exists_param_head_xceil_mul_b9,omega,Salt.Entropy.Chowla.flatCapH_shuffle
-result	Salt.MR.flat_door_head_xceil_h_g12b	conditional	Salt/MR/StridePairReceiptG12b.lean:841	8	6	F12	F02,F12	F02,F04,F08,F12	Salt.MR.FlatHeadFormHG_g12b,Salt.MR.stride_pin_facts,Salt.Entropy.Chowla.budgetFloorFlat,Salt.Entropy.Chowla.flatDesignFloor,Salt.MR.chowlaRegimeFlat_exists_param_head_xceil_mul_b9,Salt.Entropy.Chowla.flatCapH_shuffle
-result	Salt.MR.flat_door_head_xceil_h_g12b_band	conditional	Salt/MR/TierSBand.lean:664	10	9	F12	F02,F12	F02,F04,F08,F12	Salt.MR.FlatHeadFormHG_g12b_band,Salt.MR.stride_pin_facts,Salt.Entropy.Chowla.budgetFloorFlat,Salt.Entropy.Chowla.flatDesignFloor,Salt.MR.chowlaRegimeFlat_exists_param_head_xceil_mul_b9_tight,Salt.Entropy.Chowla.flatCapH_shuffle,Salt.MR.regimeEnlargeX_eps,Salt.MR.regimeEnlargeX_Hlo,+1
-result	Salt.MR.flat_door_head_xceil_h_g14	conditional	Salt/MR/StridePairReceiptG.lean:1235	0	7	F12	F02,F04,F12	F02,F04,F08,F12	Salt.MR.FlatHeadFormHG,Salt.MR.stride_pin_facts,Salt.Entropy.Chowla.budgetFloorFlat,Salt.Entropy.Chowla.flatDesignFloor,Salt.MR.chowlaRegimeFlat_exists_param_head_xceil_mul_b9,omega,Salt.Entropy.Chowla.flatCapH_shuffle
+result	Salt.MR.flat_door_head_xceil_h	unconditional	Salt/MR/StridePairReceipt.lean:1928	6	1	F12	F12	F02,F04,F08,F12	Salt.MR.flat_door_head_xceil_h_14
+result	Salt.MR.flat_door_head_xceil_h_14	unconditional	Salt/MR/StridePairReceipt.lean:1840	7	7	F12	F02,F04,F12	F02,F04,F08,F12	Salt.MR.FlatHeadFormH,Salt.MR.stride_pin_facts,Salt.Entropy.Chowla.budgetFloorFlat,Salt.Entropy.Chowla.flatDesignFloor,Salt.MR.chowlaRegimeFlat_exists_param_head_xceil_mul_b9,omega,Salt.Entropy.Chowla.flatCapH_shuffle
+result	Salt.MR.flat_door_head_xceil_h_Z	unconditional	Salt/MR/StrideDoorAllGrades.lean:673	4	6	F12	F02,F12	F02,F04,F08,F12	Salt.MR.FlatHeadFormHG_Z,Salt.MR.flat_mint_at_charge,Salt.Entropy.Chowla.budgetFloorFlat,Salt.Entropy.Chowla.flatDesignFloor,Salt.MR.chowlaRegimeFlat_exists_param_head_xceil_mul_at_L,Salt.Entropy.Chowla.flatCapH_shuffle
+result	Salt.MR.flat_door_head_xceil_h_g	unconditional	Salt/MR/StridePairReceiptG.lean:888	7	7	F12	F02,F04,F12	F02,F04,F08,F12	Salt.MR.FlatHeadFormHG,Salt.MR.stride_pin_facts,Salt.Entropy.Chowla.budgetFloorFlat,Salt.Entropy.Chowla.flatDesignFloor,Salt.MR.chowlaRegimeFlat_exists_param_head_xceil_mul_b9,omega,Salt.Entropy.Chowla.flatCapH_shuffle
+result	Salt.MR.flat_door_head_xceil_h_g12b	unconditional	Salt/MR/StridePairReceiptG12b.lean:841	8	6	F12	F02,F12	F02,F04,F08,F12	Salt.MR.FlatHeadFormHG_g12b,Salt.MR.stride_pin_facts,Salt.Entropy.Chowla.budgetFloorFlat,Salt.Entropy.Chowla.flatDesignFloor,Salt.MR.chowlaRegimeFlat_exists_param_head_xceil_mul_b9,Salt.Entropy.Chowla.flatCapH_shuffle
+result	Salt.MR.flat_door_head_xceil_h_g12b_band	unconditional	Salt/MR/TierSBand.lean:664	10	9	F12	F02,F12	F02,F04,F08,F12	Salt.MR.FlatHeadFormHG_g12b_band,Salt.MR.stride_pin_facts,Salt.Entropy.Chowla.budgetFloorFlat,Salt.Entropy.Chowla.flatDesignFloor,Salt.MR.chowlaRegimeFlat_exists_param_head_xceil_mul_b9_tight,Salt.Entropy.Chowla.flatCapH_shuffle,Salt.MR.regimeEnlargeX_eps,Salt.MR.regimeEnlargeX_Hlo,+1
+result	Salt.MR.flat_door_head_xceil_h_g14	unconditional	Salt/MR/StridePairReceiptG.lean:1235	0	7	F12	F02,F04,F12	F02,F04,F08,F12	Salt.MR.FlatHeadFormHG,Salt.MR.stride_pin_facts,Salt.Entropy.Chowla.budgetFloorFlat,Salt.Entropy.Chowla.flatDesignFloor,Salt.MR.chowlaRegimeFlat_exists_param_head_xceil_mul_b9,omega,Salt.Entropy.Chowla.flatCapH_shuffle
 result	Salt.MR.flat_exp_ge_lin	unconditional	Salt/MR/S15SelLinearWide.lean:50	1	0	F12	-	-	
 result	Salt.MR.flat_exp_ge_quartic	unconditional	Salt/MR/S15SelLinear.lean:224	174	1	F12	F12	F12	Salt.MR.exp_ge_quartic
 result	Salt.MR.flat_exp_half_ge	unconditional	Salt/MR/S15SelLinear.lean:207	204	0	F12	-	-	
