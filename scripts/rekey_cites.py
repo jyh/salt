@@ -56,6 +56,8 @@ cite is classed:
              re-key, counted beside the verdict
   PINNED     the citing file says its citations refer to an ARCHIVED snapshot (a published
              manuscript): its cites are correct against the archive, so never re-keyed; counted
+  FOREIGN    a `.rekey-pins` row of tier `foreign` declares the cite to be of ANOTHER PROJECT'S file (its path
+             also parses as a path here): never read as a cite of this tree, never rewritten; counted, never stale
   BARE       not a cite class: a `:N` (or `:N–M`) LATER in a KEPT or RE-KEYED cite's sentence, after other words
              (`X.lean:5025 · :5332 _gk`), whose line this edit moved or edited: PRINTED with the number the cite's
              file maps it to (or `read by hand`), never rewritten, never counted stale, because a member can mean a
@@ -78,6 +80,15 @@ phrase that must occur exactly once in it (whitespace-flattened), a scope (`page
 the tree it was read at). A cite in scope is PINNED and never re-keyed. A row whose phrase is absent or repeated is a
 BROKEN pin, and every cite on that page is REPORTED until the page is read again. Rows are read at BASE, so a pin
 added in the same diff does not yet bind.
+
+A FOREIGN CITE is declared in the same file by a row of tier `foreign`: the page, the cite's EXACT TEXT as this tool
+prints it (`BV/Defs.lean:368`), the scope word `cite`, and `foreign`. It says the cite is of ANOTHER PROJECT'S file whose
+path also parses as a path of this repository. Every occurrence of that text on that page is FOREIGN: never re-keyed,
+never REPORTED, never PRE-STALE, counted and named in the report. It is not a pin: the page's other cites are read as
+usual, and a page may carry several foreign rows and a pin row. A foreign row whose cite stands nowhere on its page at
+BASE is REPORTED (fix or remove the row). Without a row such a cite reads PRE-STALE only while the file here is shorter
+than the foreign number; once the file grows past it, an edit above that line would re-key another project's number.
+LIMIT: the key is (page, cite text), so a cite of THIS repository with the same text on the same page is FOREIGN too.
 
 --apply edits a citing file only where the same cite text is present at HEAD, in its base order;
 a citing file whose cite occurrences differ between BASE and HEAD is REPORTED for that cite.
@@ -128,6 +139,7 @@ PUBLISHED = ("papers/witness/main.tex",    # Zenodo snapshot; "citations refer t
 PIN_PHRASE = "citations refer to the archived snapshot"
 ERRATA_PHRASES = ("kept as published", "kept as submitted")
 PINS_FILE = ".rekey-pins"   # declared pins, one TAB-separated row each: page, phrase, scope, tier (XF, 11-05)
+FOREIGN_TIER = "foreign"    # a row of this tier declares a cite of another project's file: page, cite text, `cite`, foreign
 TEXT = (".lean", ".md", ".tex", ".tsv", ".py", ".txt", ".yml")
 LIMITS = ("LIMITS: .lean targets only; forms Leaf.lean:N and :N–M / :N-M, and a list Leaf.lean:N, :K as ONE cite; "
           "the short form Leaf:N / `Leaf`:N / `Leaf` :N for a unique leaf (not Leaf :N, not Dir/Leaf:N); "
@@ -235,12 +247,27 @@ def pin_road(root, rev, src, text, published):
 
 
 def declared_pins(root, rev):
-    """{page: (phrase, scope, tier)} from PINS_FILE at rev ('#' lines and blank lines skipped)."""
+    """{page: (phrase, scope, tier)} from PINS_FILE at rev ('#' lines and blank lines skipped). A row of tier
+    `foreign` is not a pin and is not returned here (`declared_foreign` reads those)."""
     out = {}
     for ln in (show(root, rev, PINS_FILE) or "").split("\n"):
         if ln.strip() and not ln.startswith("#"):
             page, phrase, scope, tier = ln.split("\t")
-            out[page] = (phrase, scope, tier)
+            if tier != FOREIGN_TIER:
+                out[page] = (phrase, scope, tier)
+    return out
+
+
+def declared_foreign(root, rev):
+    """{page: {cite text, ...}} from the PINS_FILE rows of tier `foreign` at rev: cites of ANOTHER PROJECT'S file
+    that parse as a path of this repository. The second cell is the cite's exact text as this tool prints it
+    (`BV/Defs.lean:368`), the third cell is `cite`. A page may carry several such rows, and a pin row as well."""
+    out = {}
+    for ln in (show(root, rev, PINS_FILE) or "").split("\n"):
+        if ln.strip() and not ln.startswith("#"):
+            page, cite, _scope, tier = ln.split("\t")
+            if tier == FOREIGN_TIER:
+                out.setdefault(page, set()).add(cite)
     return out
 
 
@@ -532,7 +559,8 @@ def census(root, base, head, published=PUBLISHED):
     via = nested_map(root, base, head, edited, maps, nbase, leaves)
     rows, cls, bare, seen = [], Counter(), [], {}
     pins = declared_pins(root, base)
-    for page in sorted(set(pins) - set(files)):          # a row for a page BASE lacks is stale: say so (h2c on #634)
+    foreign = declared_foreign(root, base)
+    for page in sorted((set(pins) | set(foreign)) - set(files)):   # a row for a page BASE lacks is stale: say so (h2c on #634)
         cls["REPORTED"] += 1
         rows.append(dict(src=PINS_FILE, target=page, cite=page, cls="REPORTED", new=None,
                          why="declared pin's page is absent at BASE: fix or remove the row", nested=False, runon=False))
@@ -549,6 +577,12 @@ def census(root, base, head, published=PUBLISHED):
                 scope = pin_scope(text, pins[src][0], pins[src][1])
             except ValueError as e:
                 broken = f"declared pin broken ({PINS_FILE}): {e}; read the page again"
+        for fc in sorted(foreign.get(src, ())):           # a foreign row must name a cite the page carries at BASE
+            if not occ_re(fc).search(text):
+                cls["REPORTED"] += 1
+                rows.append(dict(src=PINS_FILE, target=src, cite=fc, cls="REPORTED", new=None,
+                                 why="declared foreign cite stands nowhere on its page at BASE: fix or remove the row",
+                                 nested=False, runon=False))
         for f in edited + renamed:
             leaf = f.rsplit("/", 1)[-1]
             for mt in (m for pat in cite_res(leaf) for m in pat.finditer(text)):
@@ -556,6 +590,12 @@ def census(root, base, head, published=PUBLISHED):
                 if pre and not f.endswith(pre + leaf):
                     continue
                 seen.setdefault(src, []).append((mt.start(), mt.end()))   # every cite this run MATCHES, whatever its class
+                if mt.group(0) in foreign.get(src, ()):   # declared another project's file: never a cite of this tree
+                    cls["FOREIGN"] += 1
+                    rows.append(dict(src=src, target=f, cite=mt.group(0), cls="FOREIGN", new=None,
+                                     why=f"declared foreign ({PINS_FILE}): another project's file", nested=False,
+                                     runon=False))
+                    continue
                 if road:
                     cls["PINNED"] += 1
                     rows.append(dict(src=src, target=f, cite=mt.group(0), cls="PINNED", new=None, road=road))
@@ -981,6 +1021,7 @@ def report(edited, rows, cls, applied):
           f"PRE-STALE (past the base file's end, not this edit's) {cls['PRE-STALE']} · "
           f"AMBIGUOUS (bare leaf, not read) {cls['AMBIGUOUS']} · "
           f"PINNED (an archived manuscript's or a declared pin's, never re-keyed) {cls['PINNED']} · "
+          f"FOREIGN (declared another project's file: never read as a cite of this tree) {cls['FOREIGN']} · "
           f"NESTED (KEPT/RE-KEYED through a nested re-key) {cls['NESTED']} · "
           f"BARE (a later `:N` in the cite's sentence that this edit moved: printed, never rewritten) {cls['BARE']} · "
           f"HAND (a REPORTED range HEAD already carries at its endpoint image: printed, not stale) {cls['HAND']} · "
@@ -993,6 +1034,9 @@ def report(edited, rows, cls, applied):
     for s, w in pins:
         if w not in ("declared",) and not w.startswith("declared pin"):   # a .rekey-pins row IS a declaration
             print(f"  UNDECLARED {s}: pinned by its {w}; add it to PUBLISHED")
+    fgn = sorted({(r["src"], r["cite"]) for r in rows if r["cls"] == "FOREIGN"})
+    if fgn:
+        print(f"  FOREIGN cites ({len(fgn)}): " + ", ".join(f"{s}: {c}" for s, c in fgn))
     for r in rows:
         if r["cls"] in ("RE-KEYED", "REPORTED", "PRE-STALE", "AMBIGUOUS", "BARE", "HAND", "INTERIOR", "GONE"):
             print(f"  {r['cls']:9s} {r['src']}: {r['cite']} -> {r['new'] or ('(not cited at HEAD)' if r['cls'] == 'GONE' else '(read by hand)' if r.get('why') else '(no head line: read by hand)')}"
@@ -1677,6 +1721,77 @@ def _self_test_inner():
         check("... and once the row is at BASE the cite is PINNED, and the report never calls a declared pin UNDECLARED",
               [(r["cite"], r["cls"]) for r in r2 if r["src"] == "docs/late.md"] == [("P.lean:5", "PINNED")]
               and "UNDECLARED" not in buf.getvalue() and "declared pin (numbers)" in buf.getvalue())
+    # FOREIGN CITES: a cite of ANOTHER PROJECT'S file can parse as a path of this repository (a survey page quotes
+    # another repository's `BV/Defs.lean:368`, and this repository has a `Salt/BV/Defs.lean`). While the file here is
+    # shorter than the foreign number the cite reads PRE-STALE; once the file grows past it, an edit above that line
+    # RE-KEYS another project's line number. A `.rekey-pins` row of tier `foreign` (page, the cite's exact text, scope
+    # `cite`) declares it: every occurrence of that cite on that page is FOREIGN, never rewritten and never stale; the
+    # page's other cites are read as usual; a row whose cite stands nowhere on its page is REPORTED.
+    with tempfile.TemporaryDirectory() as d:
+        import io, contextlib
+        g = lambda *a: git(d, *a)
+        g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+        os.makedirs(os.path.join(d, "Salt/BV")); os.makedirs(os.path.join(d, "docs"))
+        open(os.path.join(d, "Salt/BV/P.lean"), "w").write("".join(f"line {i}\n" for i in range(1, 21)))
+        pages = {
+            "docs/undeclared.md": "their `BV/P.lean:12 theorem X` and ours BV/P.lean:5\n",
+            "docs/declared.md": "their `BV/P.lean:12 theorem X` (again: BV/P.lean:12) and ours BV/P.lean:5\n",
+            "docs/absent.md": "ours BV/P.lean:5, and a longer number that is not the row's cite: BV/P.lean:777\n",
+        }
+        for k, v in pages.items():
+            open(os.path.join(d, k), "w").write(v)
+        open(os.path.join(d, PINS_FILE), "w").write(
+            "# page\tphrase\tscope\ttier\n"
+            "docs/declared.md\tBV/P.lean:12\tcite\tforeign\n"
+            "docs/absent.md\tBV/P.lean:77\tcite\tforeign\n"
+            "docs/gone.md\tBV/P.lean:12\tcite\tforeign\n")
+        g("add", "-A"); g("commit", "-q", "-m", "base")
+        open(os.path.join(d, "Salt/BV/P.lean"), "w").write("new top\n" + "".join(f"line {i}\n" for i in range(1, 21)))
+        g("commit", "-q", "-am", "head")
+        ef, rf, cf = census(d, "HEAD~1", "HEAD")
+        per = lambda src: sorted((r["cite"], r["cls"]) for r in rf if r["src"] == src)
+        check("FOREIGN, the control: with no row, another project's cite that fits the file here is RE-KEYED like any cite",
+              per("docs/undeclared.md") == [("BV/P.lean:12", "RE-KEYED"), ("BV/P.lean:5", "RE-KEYED")])
+        check("FOREIGN: a cite a `foreign` row declares is FOREIGN at every occurrence; the page's other cites are read "
+              "as usual", per("docs/declared.md") == [("BV/P.lean:12", "FOREIGN"), ("BV/P.lean:12", "FOREIGN"),
+                                                       ("BV/P.lean:5", "RE-KEYED")] and cf["FOREIGN"] == 2)
+        check("FOREIGN: a row whose cite stands nowhere on its page (a longer number is not it) is REPORTED, and that "
+              "page is read as usual",
+              [(r["cite"], r["cls"]) for r in rf if r["src"] == PINS_FILE and r["target"] == "docs/absent.md"]
+              == [("BV/P.lean:77", "REPORTED")]
+              and per("docs/absent.md") == [("BV/P.lean:5", "RE-KEYED"), ("BV/P.lean:777", "PRE-STALE")])
+        check("FOREIGN: a row whose page is absent at BASE is REPORTED",
+              [(r["cite"], r["cls"]) for r in rf if r["src"] == PINS_FILE and r["target"] == "docs/gone.md"]
+              == [("docs/gone.md", "REPORTED")])
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            report(ef, rf, cf, False)
+        check("FOREIGN: the report counts the class and names each declared cite with its page",
+              "never read as a cite of this tree) 2 ·" in buf.getvalue()
+              and "  FOREIGN cites (1): docs/declared.md: BV/P.lean:12\n" in buf.getvalue())
+        apply(d, "HEAD~1", "HEAD", rf)
+        check("FOREIGN: --apply leaves the declared cite as written and re-keys the cite beside it",
+              open(os.path.join(d, "docs/declared.md")).read()
+              == pages["docs/declared.md"].replace("BV/P.lean:5", "BV/P.lean:6"))
+    # ... and a foreign row is read at BASE like a pin row: one ADDED in the same diff does not bind yet.
+    with tempfile.TemporaryDirectory() as d:
+        g = lambda *a: git(d, *a)
+        g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+        os.makedirs(os.path.join(d, "Salt/BV")); os.makedirs(os.path.join(d, "docs"))
+        open(os.path.join(d, "Salt/BV/P.lean"), "w").write("".join(f"line {i}\n" for i in range(1, 21)))
+        open(os.path.join(d, "docs/late.md"), "w").write("their BV/P.lean:12\n")
+        g("add", "-A"); g("commit", "-q", "-m", "base")
+        open(os.path.join(d, "Salt/BV/P.lean"), "w").write("new top\n" + "".join(f"line {i}\n" for i in range(1, 21)))
+        open(os.path.join(d, PINS_FILE), "w").write("docs/late.md\tBV/P.lean:12\tcite\tforeign\n")
+        g("add", "-A"); g("commit", "-q", "-m", "head")
+        _, rl2, _ = census(d, "HEAD~1", "HEAD")
+        check("FOREIGN: a row ADDED in the same diff does not bind yet (rows are read at BASE)",
+              [(r["cite"], r["cls"]) for r in rl2 if r["src"] == "docs/late.md"] == [("BV/P.lean:12", "RE-KEYED")])
+        open(os.path.join(d, "Salt/BV/P.lean"), "w").write("top 2\nnew top\n" + "".join(f"line {i}\n" for i in range(1, 21)))
+        g("commit", "-q", "-am", "move again")
+        _, rl3, _ = census(d, "HEAD~1", "HEAD")
+        check("FOREIGN: ... and once the row is at BASE the cite is FOREIGN",
+              [(r["cite"], r["cls"]) for r in rl3 if r["src"] == "docs/late.md"] == [("BV/P.lean:12", "FOREIGN")])
     # AMBIGUOUS MADE READABLE (h2c's census, 11-05: 27 of 98 shared-leaf cites meant the file a merge moved and
     # went stale unseen). A bare leaf two files share is still not read as a re-key, but when the edited file's
     # map would move or report it, it is PRINTED with that file's class; never rewritten, and the rc is unchanged
