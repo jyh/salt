@@ -5,14 +5,15 @@ executor node after the gate. The registered intent: the minimal
 parity-breaking input for twins, precisely stated; the implication as
 the stretch; the deep gap stated-not-attempted.*
 
-*Note, 2026-12-02. Two things below no longer describe the code. (1) The premise asks no
+*Note, 2026-12-02. Three things below no longer describe the code. (1) The premise asks no
 saving: `TwinTypeII` is the bare asymptotic (for every ε > 0, eventually
 `|p1PrimeSum x 1 − twinC2·x/log x| ≤ ε·x/log x`). The every-saving form frozen here fails at
 every `A > 2` under a Hardy–Littlewood with error `o(x/(log x)²)` (`docs/blueprints/flags.md`,
 TWIN DOOR), so D4 item 5's "with explicit saving" is history. (2) D4 item 2 is wrong as
 written: `windowed_bilinear_BV_sqrtD` bounds a bilinear AP discrepancy, not the twin sum. No
-landed theorem bounds `p1PrimeSum` above, so both halves of the premise are open. The text
-below is the design as frozen on 2026-07-15.*
+landed theorem bounds `p1PrimeSum` above, so both halves of the premise are open. (3) For the
+same reason D5's "the upper→asymptotic-lower upgrade" is wrong: there is no upper half in
+hand to upgrade. The text below is the design as frozen on 2026-07-15.*
 
 ## D1 — the two Props (the door) — POST-GATE (C1/C2/C4 applied)
 
