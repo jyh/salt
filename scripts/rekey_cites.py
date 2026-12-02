@@ -90,6 +90,15 @@ BASE is REPORTED (fix or remove the row). Without a row such a cite reads PRE-ST
 than the foreign number; once the file grows past it, an edit above that line would re-key another project's number.
 LIMIT: the key is (page, cite text), so a cite of THIS repository with the same text on the same page is FOREIGN too.
 
+THE PIN QUESTION is asked by this tool. A `.md` page that NAMES A TREE (a line the tree needles hit: `HEAD = <sha>`,
+`read at main <sha>`, `as of commit`, `branch main`, `working tree`, `Base at freeze: <sha>`; read with backticks removed
+and each line joined with the next) may be stating the tree its numbers belong to. A cite this run would RE-KEY on such
+a page is REPORTED, with the page's first such line quoted, unless the pins file holds a row for the page at BASE: a pin
+row, or a row of tier `not-a-pin` (page, the reason in a few words, the scope word `page`, `not-a-pin`) recording that
+the page was read and is not a pin. Only a cite the run would re-key is reported; KEPT cites and other files are read
+as before. LIMITS: a needle hit is a question, not a pin; a page that states its tree in other words is not seen; a
+`not-a-pin` row is not re-opened when the page later gains another tree-naming line.
+
 --apply edits a citing file only where the same cite text is present at HEAD, in its base order;
 a citing file whose cite occurrences differ between BASE and HEAD is REPORTED for that cite.
 A file is PINNED when it is a DECLARED published manuscript (PUBLISHED), or when, whitespace
@@ -140,6 +149,32 @@ PIN_PHRASE = "citations refer to the archived snapshot"
 ERRATA_PHRASES = ("kept as published", "kept as submitted")
 PINS_FILE = ".rekey-pins"   # declared pins, one TAB-separated row each: page, phrase, scope, tier (XF, 11-05)
 FOREIGN_TIER = "foreign"    # a row of this tier declares a cite of another project's file: page, cite text, `cite`, foreign
+NOT_PIN_TIER = "not-a-pin"  # a row of this tier records a page that names a tree, was read, and is NOT a pin: page, reason, `page`, not-a-pin
+# THE TREE NEEDLES: a line of a `.md` page that NAMES A TREE. Run on the line with backticks, asterisks and underscores
+# removed and whitespace flattened, JOINED WITH THE NEXT LINE (a hard wrap must not hide a phrase); a match counts for the
+# line it starts on. A hit is a QUESTION, not a pin: a page can name a sha for something other than its numbers.
+_SHA = r"[0-9a-f]{7,40}\b"
+TREE_NEEDLES = [re.compile(p, re.I) for p in (
+    r"\bHEAD\b.{0,12}?\b" + _SHA,                                    # HEAD = <sha>, HEAD `<sha>`
+    r"(?:@|\bat|\bbranch)\s+(?:salt\s+)?main\b",                    # @ main, at main, branch main
+    r"\bas of\s+(?:HEAD|commit|" + _SHA + ")",                      # as of HEAD, as of commit, as of <sha>
+    r"\b(?:current|valid)\s+(?:at|against)\s+(?:HEAD|main)\b",      # (line numbers) current at HEAD: a pinned page says this
+    r"\b(?:read|verified|re-verified|scouted|harvested|checked|pinned|taken|measured)\s+(?:at|against)\s+"
+    r"(?:salt\s+)?(?:main\s+|HEAD\s+|commit\s+)?" + _SHA,            # read at (salt) (main) <sha>
+    r"\bbase\b[^.]{0,60}?\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,12}\b",   # Base (commit) at freeze: <sha>
+    r"(?=.*\b(?:tree|read|scout|harvest|verified|numbers)\b).*\b(?:commit|at)\s+" + _SHA,
+    r"\bworking tree\b",
+    r"\bAFTER\s+" + _SHA + r"\s+LANDED")]
+
+
+def tree_line(text):
+    """(1-based line, its flattened text) of the FIRST line of `text` a tree needle hits, or None."""
+    L = [" ".join(re.sub(r"[`*_]", "", ln).split()) for ln in (text or "").split("\n")]
+    for i, ln in enumerate(L):
+        s = ln + " " + (L[i + 1] if i + 1 < len(L) else "")
+        if any(m.start() < max(1, len(ln)) for p in TREE_NEEDLES for m in p.finditer(s)):
+            return i + 1, ln
+    return None
 TEXT = (".lean", ".md", ".tex", ".tsv", ".py", ".txt", ".yml")
 LIMITS = ("LIMITS: .lean targets only; forms Leaf.lean:N and :N–M / :N-M, and a list Leaf.lean:N, :K as ONE cite; "
           "the short form Leaf:N / `Leaf`:N / `Leaf` :N for a unique leaf (not Leaf :N, not Dir/Leaf:N); "
@@ -248,13 +283,25 @@ def pin_road(root, rev, src, text, published):
 
 def declared_pins(root, rev):
     """{page: (phrase, scope, tier)} from PINS_FILE at rev ('#' lines and blank lines skipped). A row of tier
-    `foreign` is not a pin and is not returned here (`declared_foreign` reads those)."""
+    `foreign` or `not-a-pin` is not a pin and is not returned here (`declared_foreign`, `declared_not_pins`)."""
     out = {}
     for ln in (show(root, rev, PINS_FILE) or "").split("\n"):
         if ln.strip() and not ln.startswith("#"):
             page, phrase, scope, tier = ln.split("\t")
-            if tier != FOREIGN_TIER:
+            if tier not in (FOREIGN_TIER, NOT_PIN_TIER):
                 out[page] = (phrase, scope, tier)
+    return out
+
+
+def declared_not_pins(root, rev):
+    """{page: reason} from the PINS_FILE rows of tier `not-a-pin` at rev: pages that name a tree, were read, and are
+    not pins (the second cell is the reason, free text; the third cell is `page`)."""
+    out = {}
+    for ln in (show(root, rev, PINS_FILE) or "").split("\n"):
+        if ln.strip() and not ln.startswith("#"):
+            page, reason, _scope, tier = ln.split("\t")
+            if tier == NOT_PIN_TIER:
+                out[page] = reason
     return out
 
 
@@ -560,7 +607,8 @@ def census(root, base, head, published=PUBLISHED):
     rows, cls, bare, seen = [], Counter(), [], {}
     pins = declared_pins(root, base)
     foreign = declared_foreign(root, base)
-    for page in sorted((set(pins) | set(foreign)) - set(files)):   # a row for a page BASE lacks is stale: say so (h2c on #634)
+    notpin = declared_not_pins(root, base)
+    for page in sorted((set(pins) | set(foreign) | set(notpin)) - set(files)):   # a row for a page BASE lacks is stale: say so (h2c on #634)
         cls["REPORTED"] += 1
         rows.append(dict(src=PINS_FILE, target=page, cite=page, cls="REPORTED", new=None,
                          why="declared pin's page is absent at BASE: fix or remove the row", nested=False, runon=False))
@@ -679,6 +727,23 @@ def census(root, base, head, published=PUBLISHED):
         # already fixed by hand still reads DONE.
         if r["cls"] == "RE-KEYED" and r["runon"]:
             r.update(cls="REPORTED", new=None, why="the list runs on past the members this tool reads")
+            cls["RE-KEYED"] -= 1
+            cls["REPORTED"] += 1
+    # THE PIN QUESTION. A `.md` page that names a tree may be stating the tree its line numbers belong to; re-keying it
+    # would make its numbers wrong against that tree. A cite this run would re-key on such a page is REPORTED unless
+    # the pins file already holds a row for the page: a pin (then only the cites outside its scope reach here) or a
+    # `not-a-pin` row (read and ruled out). After mark_done, so a cite already carried at HEAD still reads DONE.
+    tree_at = {}
+    for r in rows:
+        src = r["src"]
+        if r["cls"] != "RE-KEYED" or not src.endswith(".md") or src in pins or src in notpin:
+            continue
+        if src not in tree_at:
+            tree_at[src] = tree_line(show(root, base, src))
+        if tree_at[src]:
+            n, ln = tree_at[src]
+            r.update(cls="REPORTED", new=None,
+                     why=f"this page names a tree (line {n}: {ln[:90]}): pin it or say why not ({PINS_FILE})")
             cls["RE-KEYED"] -= 1
             cls["REPORTED"] += 1
     return edited, rows, cls
@@ -1365,6 +1430,13 @@ def _self_test_inner():
     word = sorted(f for f, w in roads.items() if w)
     check(f"in this repo, the {len(word)} manuscript(s) a word road pins are all DECLARED, and the list "
           "names no file the tree lacks", word and set(word) <= set(PUBLISHED) and set(PUBLISHED) <= set(roads))
+    # the live repo: the tree needles see every page this repository has ALREADY ruled a pin (the pins file at HEAD).
+    # A pinned page the needles cannot see is a shape the pin question would miss on the next page written like it:
+    # add a needle for it. (Whole-page: a needle hit anywhere on the page counts, not only on the pin phrase's line.)
+    lp = declared_pins(here, "HEAD")
+    blind = sorted(p for p in lp if show(here, "HEAD", p) is not None and not tree_line(show(here, "HEAD", p)))
+    check(f"in this repo, the tree needles see each of the {len(lp)} pinned page(s) (not seen: {', '.join(blind) or 'none'})",
+          bool(lp) and not blind)
     # CHAINS: one cite's new number is another's old one (paper-free find, 10-27, a 168-cite batch)
     for direction, edit in (("down", lambda t: t[1:]), ("up", lambda t: ["ins"] + t)):
         with tempfile.TemporaryDirectory() as d:
@@ -1721,8 +1793,10 @@ def _self_test_inner():
         open(os.path.join(d, PINS_FILE), "w").write("docs/late.md\tRepo numbers are as of HEAD = abc.\tpage\tnumbers\n")
         g("add", "-A"); g("commit", "-q", "-m", "head")
         _, rl, _ = census(d, "HEAD~1", "HEAD")
-        check("a pin row ADDED in the same diff does not bind yet (rows are read at BASE)",
-              [(r["cite"], r["cls"]) for r in rl if r["src"] == "docs/late.md"] == [("P.lean:5", "RE-KEYED")])
+        # (Until the pin question this cite read RE-KEYED here: the page was re-keyed once before its own pin bound.
+        # The page names a tree and has no row at BASE, so the cite is now REPORTED; a row read at HEAD would say PINNED.)
+        check("a pin row ADDED in the same diff does not bind yet (rows are read at BASE): the cite is REPORTED, not PINNED",
+              [(r["cite"], r["cls"]) for r in rl if r["src"] == "docs/late.md"] == [("P.lean:5", "REPORTED")])
         open(os.path.join(d, PINS_FILE), "a").write("docs/gone.md\tany phrase\tpage\tnumbers\n")
         g("commit", "-q", "-am", "a row for a page the tree lacks")
         g("commit", "-q", "--allow-empty", "-m", "noop2")
@@ -1811,6 +1885,81 @@ def _self_test_inner():
         _, rl3, _ = census(d, "HEAD~1", "HEAD")
         check("FOREIGN: ... and once the row is at BASE the cite is FOREIGN",
               [(r["cite"], r["cls"]) for r in rl3 if r["src"] == "docs/late.md"] == [("BV/P.lean:12", "FOREIGN")])
+    # THE PIN QUESTION, ASKED BY THE TOOL. A `.md` page that NAMES A TREE (a line the tree needles hit: `HEAD = <sha>`,
+    # `read at main <sha>`, `as of commit`, `working tree`, ...) may be stating the tree its line numbers belong to. The
+    # pins file used to be only as good as the last hand sweep: pages of that shape were re-keyed for weeks before a
+    # sweep found them. Now a cite this run would RE-KEY on such a page, when the page has NO row in the pins file, is
+    # REPORTED with the line quoted: pin the page, or record that it was read and is not a pin (tier `not-a-pin`).
+    with tempfile.TemporaryDirectory() as d:
+        import io, contextlib
+        g = lambda *a: git(d, *a)
+        g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+        os.makedirs(os.path.join(d, "Salt")); os.makedirs(os.path.join(d, "docs"))
+        open(os.path.join(d, "Salt/P.lean"), "w").write("".join(f"line {i}\n" for i in range(1, 11)))
+        head_line = "scout: read-only, HEAD = `abc1234` (clean)\n"
+        pages = {
+            "docs/names.md": head_line + "see P.lean:8\n",
+            "docs/pinned.md": head_line + "see P.lean:8\n",
+            "docs/ruled.md": head_line + "see P.lean:8\n",
+            "docs/plain.md": "a page that names no tree\nsee P.lean:8\n",
+            "docs/wrapped.md": "every number below was read at salt\nmain `abc1234`, by hand\nsee P.lean:8\n",
+            "docs/unmoved.md": head_line + "see P.lean:2\n",
+            "docs/names.txt": head_line + "see P.lean:8\n",
+        }
+        for k, v in pages.items():
+            open(os.path.join(d, k), "w").write(v)
+        open(os.path.join(d, PINS_FILE), "w").write(
+            "docs/pinned.md\tHEAD = `abc1234`\tpage\tread-at\n"
+            "docs/ruled.md\tthe sha dates the scout run; the numbers are kept current\tpage\tnot-a-pin\n"
+            "docs/gone.md\tany reason\tpage\tnot-a-pin\n")
+        g("add", "-A"); g("commit", "-q", "-m", "base")
+        open(os.path.join(d, "Salt/P.lean"), "w").write(
+            "".join(f"line {i}\n" for i in range(1, 7)) + "new middle\n" + "".join(f"line {i}\n" for i in range(7, 11)))
+        g("commit", "-q", "-am", "head")
+        et, rt, ct = census(d, "HEAD~1", "HEAD")
+        per = lambda src: sorted((r["cite"], r["cls"]) for r in rt if r["src"] == src)
+        why = lambda src: " ".join(r.get("why") or "" for r in rt if r["src"] == src)
+        check("PIN QUESTION, the control: a page that names no tree is RE-KEYED as before",
+              per("docs/plain.md") == [("P.lean:8", "RE-KEYED")])
+        check("PIN QUESTION: a `.md` page that names a tree and has no row: its moved cite is REPORTED with the line "
+              "quoted, never re-keyed", per("docs/names.md") == [("P.lean:8", "REPORTED")]
+              and "names a tree (line 1: scout: read-only, HEAD = abc1234 (clean))" in why("docs/names.md"))
+        check("PIN QUESTION: ... a tree named across a hard wrap is seen (a needle reads a line joined with the next)",
+              per("docs/wrapped.md") == [("P.lean:8", "REPORTED")] and "names a tree (line 1:" in why("docs/wrapped.md"))
+        check("PIN QUESTION: ... the same page with a pin row is PINNED",
+              per("docs/pinned.md") == [("P.lean:8", "PINNED")])
+        check("PIN QUESTION: ... the same page with a `not-a-pin` row is RE-KEYED: it was read and ruled out",
+              per("docs/ruled.md") == [("P.lean:8", "RE-KEYED")])
+        check("PIN QUESTION: ... a cite this edit did not move is KEPT: only a cite the run would re-key is reported",
+              per("docs/unmoved.md") == [("P.lean:2", "KEPT")])
+        check("PIN QUESTION: ... a file that is not a `.md` page is read as before",
+              per("docs/names.txt") == [("P.lean:8", "RE-KEYED")])
+        check("PIN QUESTION: a `not-a-pin` row whose page is absent at BASE is REPORTED",
+              [(r["cite"], r["cls"]) for r in rt if r["src"] == PINS_FILE and r["target"] == "docs/gone.md"]
+              == [("docs/gone.md", "REPORTED")])
+        apply(d, "HEAD~1", "HEAD", rt)
+        check("PIN QUESTION: --apply leaves the reported page as written and re-keys the ruled-out one",
+              open(os.path.join(d, "docs/names.md")).read() == pages["docs/names.md"]
+              and open(os.path.join(d, "docs/ruled.md")).read() == pages["docs/ruled.md"].replace("P.lean:8", "P.lean:9"))
+    # ... and a `not-a-pin` row is read at BASE like every row: one ADDED in the same diff does not bind yet.
+    with tempfile.TemporaryDirectory() as d:
+        g = lambda *a: git(d, *a)
+        g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+        os.makedirs(os.path.join(d, "Salt")); os.makedirs(os.path.join(d, "docs"))
+        open(os.path.join(d, "Salt/P.lean"), "w").write("".join(f"line {i}\n" for i in range(1, 11)))
+        open(os.path.join(d, "docs/late.md"), "w").write("scout: HEAD = `abc1234`\nsee P.lean:5\n")
+        g("add", "-A"); g("commit", "-q", "-m", "base")
+        open(os.path.join(d, "Salt/P.lean"), "w").write("new top\n" + "".join(f"line {i}\n" for i in range(1, 11)))
+        open(os.path.join(d, PINS_FILE), "w").write("docs/late.md\tthe sha dates the run\tpage\tnot-a-pin\n")
+        g("add", "-A"); g("commit", "-q", "-m", "head")
+        _, rq, _ = census(d, "HEAD~1", "HEAD")
+        check("PIN QUESTION: a `not-a-pin` row ADDED in the same diff does not bind yet (rows are read at BASE)",
+              [(r["cite"], r["cls"]) for r in rq if r["src"] == "docs/late.md"] == [("P.lean:5", "REPORTED")])
+        open(os.path.join(d, "Salt/P.lean"), "w").write("top 2\nnew top\n" + "".join(f"line {i}\n" for i in range(1, 11)))
+        g("commit", "-q", "-am", "move again")
+        _, rq2, _ = census(d, "HEAD~1", "HEAD")
+        check("PIN QUESTION: ... and once the row is at BASE the cite is RE-KEYED",
+              [(r["cite"], r["cls"]) for r in rq2 if r["src"] == "docs/late.md"] == [("P.lean:5", "RE-KEYED")])
     # AMBIGUOUS MADE READABLE (h2c's census, 11-05: 27 of 98 shared-leaf cites meant the file a merge moved and
     # went stale unseen). A bare leaf two files share is still not read as a re-key, but when the edited file's
     # map would move or report it, it is PRINTED with that file's class; never rewritten, and the rc is unchanged
