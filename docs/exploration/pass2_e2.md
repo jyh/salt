@@ -76,7 +76,7 @@ diameter); the current ineffectivity is invisible in the headline statement.
 
 ## §2 — SALT/CHEN: the keystones' demand
 
-**Status.** `chen_headline` (Salt/Chen/ChenTheorem.lean:32-33) is UNCONDITIONAL and
+**Status.** `chen_headline` (Salt/Chen/ChenTheorem.lean:38-39) is UNCONDITIONAL and
 landed: infinitely many p prime with p+2 prime or a product of two primes
 (`IsP2`, Salt/Chen/WeightTrivia.lean:270-271).
 
