@@ -153,3 +153,8 @@ theorem vacBun_triInh : VacBunTri 0 0 1 := Nat.zero_ne_one
 theorem vacBun_refTri (n m : Nat) : ¬ VacBunTri n m n := fun h => h rfl
 theorem vacBun_useTri (h : VacBunTri 1 7 1) : (0 : Nat) = 24 := False.elim (h rfl)
 theorem vacBun_useTriOff (h : VacBunTri 1 1 2) : (2 : Nat) = 1 + 1 := rfl
+-- THE TYPE LIST (h2c's read of 7f878faa): over UInt8, `0` and `256` are EQUAL, so the use is refuted and alarms
+def VacBunU (a b : UInt8) : Prop := a ≠ b
+theorem vacBun_uInh : VacBunU 0 1 := (by decide : (0 : UInt8) ≠ 1)
+theorem vacBun_refU (n : UInt8) : ¬ VacBunU n n := fun h => h rfl
+theorem vacBun_useU (h : VacBunU 0 256) : (0 : Nat) = 25 := False.elim (h (by decide))

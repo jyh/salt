@@ -233,7 +233,8 @@ partial def conclHeads (e : Expr) : MetaM (Array Name) := do
     | none => return #[]
 
 /-- The type and value of a numeral of a characteristic-zero type (`ℕ`, `ℤ`, `ℚ`, `ℝ`, `ℂ`), if `e` is one.
-A numeral of any other type (`ZMod n`, `Fin n`) is not read: there `0` and `3` can be equal. -/
+A numeral whose type is an application (`ZMod n`, `Fin n`) is never read (the type is not a constant); a
+constant type off the list (`UInt8`, where `0` and `256` are equal) is not read either. -/
 def charZeroNumeral? (e : Expr) : Option (Name × Nat) :=
   match e.consumeMData with
   | .lit (.natVal n) => some (`Nat, n)
