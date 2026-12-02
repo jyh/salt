@@ -468,6 +468,20 @@ def prop_shaped(typ: str, ns, opens, propdefs) -> bool:
     return False
 
 
+# A `∀` body whose final codomain is headed by one of these is a TYPE (a family of data), not a Prop.
+TYPE_FORMERS = ("Finset", "Set", "Multiset", "List", "Fin", "ZMod", "Option", "Matrix", "Polynomial", "Type",
+                "Sort", "ℕ", "ℤ", "ℚ", "ℝ", "ℂ", "Bool", "ENNReal", "NNReal", "ℝ≥0", "ℝ≥0∞")
+
+
+def type_codomain(body: str) -> bool:
+    """`∀ (H : ℕ), Finset (ZMod H)` is a type; `∀ q, P q` is not (an `∃` body is always a Prop)."""
+    b = " ".join(body.split())
+    if not b.startswith("∀"): return False
+    final = strip_parens(arrow_parts(b)[-1])
+    head = final.split()[0].strip("(") if final else ""
+    return head in TYPE_FORMERS
+
+
 def build_propdefs(decls: dict) -> set[str]:
     """Every corpus-declared Prop-valued name (whole tree, not only the audited ones)."""
     props: set[str] = set()
@@ -485,7 +499,7 @@ def build_propdefs(decls: dict) -> set[str]:
                     props.add(name); continue
             if d.kw in ("def", "abbrev") and concl is None:
                 b = d.body
-                if b.startswith(("∀", "∃")) or (b and prop_shaped(b.split("\n")[0], d.ns, d.opens, props)
+                if (b.startswith(("∀", "∃")) and not type_codomain(b)) or (b and prop_shaped(b.split("\n")[0], d.ns, d.opens, props)
                                                   and not b.startswith(("fun", "λ", "by", "⟨", "{"))):
                     props.add(name)
     return props
@@ -686,7 +700,8 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
              "ANTECEDENT (`¬ P → Q`) is not walked — the hypothesis there is Q. A hypothesis whose head is a mathlib or infix Prop (`2 ≤ x`, `Tendsto …`, `Squarefree P`) "
              "does not make a result conditional. The Prop-valued set is itself heuristic: `: Prop` / `: … → Prop` "
              "ascriptions, structures/classes all of whose fields look Prop-shaped, and untyped defs whose body is "
-             "`∀`/`∃`/relational.")
+             "`∀`/`∃`/relational, except a `∀` whose codomain is headed by a type former (`Finset`, `Set`, `ℕ`, … on "
+             "the script's `TYPE_FORMERS` list): that is a family of data, not a Prop.")
     L.append("- **Mixed data+Prop bundles are DATA.** A corpus structure carrying both data and Prop fields "
              "(e.g. `ChowlaRegime`, `HBForms`, `TruncSieve`) is not Prop-valued, so a binder of that type does "
              "NOT make a result conditional — the constraints inside a regime bundle are invisible to this column.")
@@ -771,6 +786,9 @@ structure Bundle where
 structure Data where
   x : ℕ
   y : ℝ
+abbrev TypeFam := ∀ (H : ℕ), Finset (ZMod H)
+def ForallHyp := ∀ q : ℕ, SWHyp q
+def ForallOpaque := ∀ q : ℕ, Zorp q
 def weight (n : ℕ) : ℝ := n
 theorem weight_eq (n : ℕ) : weight n = n := rfl
 end Salt.Fx
@@ -790,6 +808,9 @@ theorem cond_neg (h : ¬ SWHyp 4) : True := trivial
 theorem cond_negfalse (h : SWHyp 4 → False) : True := trivial
 /-- docstring naming SWHyp must not matter -/
 theorem ident_rfl (n : ℕ) : weight n = (n : ℝ) := rfl
+theorem uncond_typefam (U : TypeFam) : True := trivial
+theorem cond_forallhyp (h : ForallHyp) : True := trivial
+theorem cond_forallopaque (h : ForallOpaque) : True := trivial
 end Salt.Fx
 ''',
     "Salt/Fx/All.lean": '''
@@ -803,6 +824,8 @@ import Salt.Fx.Main
 #audit_axioms Salt.Fx.uncond_named Salt.Fx.uncond_plain Salt.Fx.ident_rfl
 #audit_axioms Salt.Fx.weight_eq Salt.Fx.missing_name
 #audit_axioms Salt.Fx.cond_neg Salt.Fx.cond_negfalse
+#audit_axioms Salt.Fx.TypeFam Salt.Fx.ForallHyp Salt.Fx.uncond_typefam Salt.Fx.cond_forallhyp
+#audit_axioms Salt.Fx.ForallOpaque Salt.Fx.cond_forallopaque
 namespace Salt.Fx
 #print axioms cond_simple
 end Salt.Fx
@@ -817,10 +840,17 @@ EXPECT = {
     "Salt.Fx.uncond_named": "unconditional", "Salt.Fx.uncond_plain": "unconditional",
     "Salt.Fx.missing_name": "unresolved",
     "Salt.Fx.cond_neg": "conditional", "Salt.Fx.cond_negfalse": "conditional",
+    # a `∀` family of DATA is not a Prop (D4); a `∀` of Props is
+    "Salt.Fx.TypeFam": "infrastructure", "Salt.Fx.ForallHyp": "statement-only",
+    "Salt.Fx.uncond_typefam": "unconditional", "Salt.Fx.cond_forallhyp": "conditional",
+    # in the Prop set by the `∀` arm alone (its codomain head is not Prop-shaped to item 1): F2
+    "Salt.Fx.ForallOpaque": "statement-only", "Salt.Fx.cond_forallopaque": "conditional",
 }
 EXPECT_HYPS = {"Salt.Fx.cond_simple": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_forall": ["Salt.Fx.SWHyp"],
                "Salt.Fx.cond_bundle": ["Salt.Fx.Bundle"], "Salt.Fx.cond_premise": ["Salt.Fx.PairHyp"],
-               "Salt.Fx.cond_neg": ["¬Salt.Fx.SWHyp"], "Salt.Fx.cond_negfalse": ["¬Salt.Fx.SWHyp"]}
+               "Salt.Fx.cond_neg": ["¬Salt.Fx.SWHyp"], "Salt.Fx.cond_negfalse": ["¬Salt.Fx.SWHyp"],
+               "Salt.Fx.uncond_typefam": [], "Salt.Fx.cond_forallhyp": ["Salt.Fx.ForallHyp"],
+               "Salt.Fx.cond_forallopaque": ["Salt.Fx.ForallOpaque"]}
 
 
 def check_fixture(fx) -> list[str]:
@@ -835,7 +865,7 @@ def check_fixture(fx) -> list[str]:
         if n in got and got[n]["hyps"] != hs: errs.append("%s: hyps %s, want %s" % (n, got[n]["hyps"], hs))
     extra = set(got) - set(EXPECT)
     if extra: errs.append("unexpected names %s" % sorted(extra))
-    if rc["parsed"] != 17 or rc["distinct"] != 16 or rc["repeats"] != 1:
+    if rc["parsed"] != 23 or rc["distinct"] != 22 or rc["repeats"] != 1:
         errs.append("receipt %s" % {k: rc[k] for k in ("parsed", "distinct", "repeats")})
     if got.get("Salt.Fx.cond_simple", {}).get("line") != 6: errs.append("cond_simple line %s" %
                                                                          got.get("Salt.Fx.cond_simple", {}).get("line"))
@@ -864,6 +894,12 @@ MUTANTS = [
      "(h : ¬ SWHyp 4)", "(h : ¬ 4 ≤ 5)"),
     ("negative-polarity arm (→ False): cond_negfalse's False becomes True", "Salt/Fx/Main.lean",
      "SWHyp 4 → False", "SWHyp 4 → True"),
+    ("Prop-set type-codomain arm: TypeFam's codomain made a Prop", "Salt/Fx/Defs.lean",
+     "abbrev TypeFam := ∀ (H : ℕ), Finset (ZMod H)", "abbrev TypeFam := ∀ (H : ℕ), H ≤ H"),
+    ("Prop-set ∀ arm: ForallHyp's codomain made a type", "Salt/Fx/Defs.lean",
+     "def ForallHyp := ∀ q : ℕ, SWHyp q", "def ForallHyp := ∀ q : ℕ, Finset (Fin q)"),
+    ("Prop-set ∀ arm alone: ForallOpaque's codomain made a type", "Salt/Fx/Defs.lean",
+     "def ForallOpaque := ∀ q : ℕ, Zorp q", "def ForallOpaque := ∀ q : ℕ, Finset (Fin q)"),
     ("unresolved arm: missing_name gets a declaration", "Salt/Fx/Main.lean",
      "end Salt.Fx", "theorem missing_name : True := trivial\nend Salt.Fx"),
     ("comment stripping: the commented decl is un-commented", "Salt/Fx/Main.lean",
