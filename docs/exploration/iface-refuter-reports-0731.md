@@ -14,7 +14,7 @@ Probes: `/private/tmp/claude-501/-Users-jyh-projects-claude-salt/ea81b992-0821-4
 `budget_facts`' four height-1 facts route through `hcore` (`BudgetCore.lean:192-197`); the largest is D_iv's `c = 2304·log2·log4/(β²ε⁶)` (`:223-235`), needing `4c ≤ log H`. At `ε = 1/500`, `β = cD3·ε/(144·log4) = 2.5047e-6` (`SpineFinal.lean:622`, `cD3 = 1/4` `WindowMertensLower.lean:254`):
 
 - **`p1_demand_ge` + `p1b_lambda_floor`**: `log H₋ ≥ 2^104 = 2.2057e31` ⟹ **λ₋ ≥ 72.17**.
-- **`p1c_budgetX_route`**: via `4·budgetX` (`BudgetCore.lean:21`, the shape S1 says `budgetFloor` collapses to) `4X = 4.1434e31` ⟹ λ₋ ≥ 72.80.
+- **`p1c_budgetX_route`**: via `4·budgetX` (`BudgetCore.lean:26`, the shape S1 says `budgetFloor` collapses to) `4X = 4.1434e31` ⟹ λ₋ ≥ 72.80.
 
 S1's "2.2·10³¹-genre, height 1" is exact. λ₋ is a **logarithm** of the demand, so this is robust: a demand of 10⁵⁰ still gives λ₋ = 115. That half of CLAIM 1 stands.
 
@@ -46,7 +46,7 @@ At λ₋ = 448.98 the landed tower gives λ₊ = λ₋^3.7436 = **8.489·10⁹**
 
 ## 5. CLAIM 3 — REFUTED (a category error, both branches)
 
-CLAIM 3 compares the socket floor `Λ ≥ e^{λ₊}` against `K ≤ 1.79e8·(L+1) ≈ 2e10` **as numbers**. But K enters the ceiling as `2^K`: `log 𝒫₂ = 4·Adoor M·s13GK K M·log 2` (`S16Budget.lean` `s16_logP2`, `s16_recut_calE_ge`), and the face `log H₊ ≤ log 𝒫₂/12` (S4 `probe_cap_forces_logHhi`, = `s13CapGrid_Lambda_sharp` `S13CapGrid.lean:201` composed with `S16BaseScaleCap_gk` `S16Budget.lean:577`, the `/24`). The demand is therefore
+CLAIM 3 compares the socket floor `Λ ≥ e^{λ₊}` against `K ≤ 1.79e8·(L+1) ≈ 2e10` **as numbers**. But K enters the ceiling as `2^K`: `log 𝒫₂ = 4·Adoor M·s13GK K M·log 2` (`S16Budget.lean` `s16_logP2`, `s16_recut_calE_ge`), and the face `log H₊ ≤ log 𝒫₂/12` (S4 `probe_cap_forces_logHhi`, = `s13CapGrid_Lambda_sharp` `S13CapGrid.lean:201` composed with `S16BaseScaleCap_gk` `S16Budget.lean:568`, the `/24`). The demand is therefore
 
 **K ≥ 1.4427·λ₊ − (48 + log₂M + log₂(3(L+1)) − 3.6)**, not `K ≈ e^{λ₊}`.
 
@@ -146,7 +146,7 @@ Probes: `/private/tmp/claude-501/-Users-jyh-projects-claude-salt/ea81b992-0821-4
 
 ## 1. THE REDUCTION, AT THE BYTES (catch #100 applied to the freeze)
 
-The cap is `S16BaseScaleCap_gk` (`Salt/MR/S16Budget.lean:577`): `loglog(A+s) ≤ log 𝒫₂ / 24`, and `log 𝒫₂ = 4·(Adoor M · s13GK K M)·log 2` (`s16_logP2`, `S16Budget.lean:120`). At `M = 2^L` this is `12288·(L+1)·2^{36+K+L}·log 2` (kernel: `r3_logP2_ge`). Composing with the landed socket floor `Λ ≥ ½·log H` (`s13CapGrid_Lambda_sharp`, `S13CapGrid.lean:201`, `log H₊ = e^{λ₊}`):
+The cap is `S16BaseScaleCap_gk` (`Salt/MR/S16Budget.lean:568`): `loglog(A+s) ≤ log 𝒫₂ / 24`, and `log 𝒫₂ = 4·(Adoor M · s13GK K M)·log 2` (`s16_logP2`, `S16Budget.lean:120`). At `M = 2^L` this is `12288·(L+1)·2^{36+K+L}·log 2` (kernel: `r3_logP2_ge`). Composing with the landed socket floor `Λ ≥ ½·log H` (`s13CapGrid_Lambda_sharp`, `S13CapGrid.lean:201`, `log H₊ = e^{λ₊}`):
 
 > **the cap's ceiling on `λ₊` is `(49 + K + log₂M)·log 2 + log(log₂M+1) − 2.85`** — kernel: `r3_cap_fit`. LINEAR in `K`; each unit of `K` buys `log 2 = 0.693` of `λ₊`.
 

@@ -7,7 +7,7 @@ Read-only pass, salt @ `main` (`fb44672`). Every claim below is file:line. Numer
 ## 0. HEADLINE (three findings that re-price tomorrow's block)
 
 **F1 — Mask (b) is not a wall at all. It is already covered by a landed theorem.**
-`Salt/SW/ZetaLowerShallow.lean:323` `zeta_lower_shallow` carries **no upper bound on σ and no upper bound on |t|** — only `2 ≤ |t|` and `1 − c₄/log(|t|+2)⁹ ≤ σ`. `Salt/MR/ZetaLowerAllT.lean:44`'s compact-min box is `Re ∈ [1,2]`, `3 ≤ |t| ≤ T₁` — every point satisfies both hypotheses. `ε₀ := c/log(T₁+2)⁷` discharges it outright. **~15 lines, class A/B, zero new analysis.** The 3-4-1 route's `2 ≤ |t|` gate — which is exactly why it cannot serve mask (a) — is *satisfied* on mask (b). The two masks were mis-fused.
+`Salt/SW/ZetaLowerShallow.lean:328` `zeta_lower_shallow` carries **no upper bound on σ and no upper bound on |t|** — only `2 ≤ |t|` and `1 − c₄/log(|t|+2)⁹ ≤ σ`. `Salt/MR/ZetaLowerAllT.lean:44`'s compact-min box is `Re ∈ [1,2]`, `3 ≤ |t| ≤ T₁` — every point satisfies both hypotheses. `ε₀ := c/log(T₁+2)⁷` discharges it outright. **~15 lines, class A/B, zero new analysis.** The 3-4-1 route's `2 ≤ |t|` gate — which is exactly why it cannot serve mask (a) — is *satisfied* on mask (b). The two masks were mis-fused.
 
 **F2 — `zeta_pow_lower_far`'s `2 ≤ |t|` is a false gate.**
 `Salt/MR/ZetaPowLower.lean:198` `zeta_horiz_lower` uses `ht : 2 ≤ |t|` at **exactly one place** — inside `hzne1`, to derive `(v:ℂ)+(t:ℂ)*I ≠ 1`, i.e. it only needs `t ≠ 0` (the closing tactic is `rw [him] at ht; norm_num at ht` with `him : t = 0`). `zeta_pow_lower_far` (`:247`) uses `ht` only to call `zeta_horiz_lower`. **So `d'/32 ≤ ‖ζ((1+d')+it)‖` holds for every `t ≠ 0`** — the argument is pure Dirichlet series (`zeta_dirichlet_re_le` `:104`, valid for `u > 1`, any `t`) plus the `Re = 2` anchor plus the real-axis pole bound. Nothing in it knows about height. This is a free ~60-line generalisation and it **cuts the shared stone's constant by 715 nats** (see §3).
@@ -176,7 +176,7 @@ Where the EPSILON-SHARP separation buys: `sep` enters as `N·log(1/sep)`, i.e. `
 ### 3.6 Effectivity twins owed (the EPSPIN genre, no new analysis)
 
 - `zeta_log_bound_explicit` — `ZetaLogBound.lean:126` already writes `refine ⟨36, …⟩`; a 3-line de-existentialisation.
-- `zeta_lower_shallow_of_logBound (C₁) (hC₁ : 1 ≤ C₁) (hlog : …)` — refactor `ZetaLowerShallow.lean:323` into the hypothesis-taking genre; then `c₄ = b⁴`, `c = b³/(4C₁)` with `b = 1/(8C₁P)`, `P = 6C₁+54` are literals. At `C₁ = 36`: `b = 1/77760`, **`c₄ = 2.735e−20`, `c = 1.477e−17`**. Both the landed existential form and the explicit one become one-liners. *(This is also what pins `η ≈ 7.4e−19` in the table.)*
+- `zeta_lower_shallow_of_logBound (C₁) (hC₁ : 1 ≤ C₁) (hlog : …)` — refactor `ZetaLowerShallow.lean:328` into the hypothesis-taking genre; then `c₄ = b⁴`, `c = b³/(4C₁)` with `b = 1/(8C₁P)`, `P = 6C₁+54` are literals. At `C₁ = 36`: `b = 1/77760`, **`c₄ = 2.735e−20`, `c = 1.477e−17`**. Both the landed existential form and the explicit one become one-liners. *(This is also what pins `η ≈ 7.4e−19` in the table.)*
 
 ---
 

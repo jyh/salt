@@ -108,7 +108,7 @@ L-functions, with zero twin content on its own.
 ## 3. Route: Chen's theorem with effective SW
 
 - In-repo: `chen_headline : {p | p.Prime ∧ IsP2 2 (p+2)}.Infinite` LANDED unconditional
-  (GROUNDED Salt/Chen/ChenTheorem.lean:32), fed by the landed SW gate. ¬F adds nothing in-kernel
+  (GROUNDED Salt/Chen/ChenTheorem.lean:38), fed by the landed SW gate. ¬F adds nothing in-kernel
   (bare-∃ constants). An explicit-constants Chen (effective x₀, effective density ≫ x/log²x) becomes
   writable under ¬F + Q₀ witness — MEMORY: no such explicit Chen is landed anywhere in the literature
   without a Siegel-zero caveat (explicit BV variants, e.g. Akbary–Hambrook, carry exceptional-modulus
@@ -142,7 +142,7 @@ SIEVE-ONLY (Type-I-fed, parity-capped):
 - Brun upper bound track (Salt/Brun/) — upper bounds; parity-immune but twin-lower-bound-empty.
 - `twin_almost_prime : {n | Ω(n(n+2)) ≤ 20}.Infinite` (Salt/BrunLower/TwinInstance.lean:16,771) —
   lower-bound almost-prime sieve; parity caps any refinement strictly above "both prime".
-- `chen_headline` (Salt/Chen/ChenTheorem.lean:32) — capped at P₂ (the parity-exact ceiling).
+- `chen_headline` (Salt/Chen/ChenTheorem.lean:38) — capped at P₂ (the parity-exact ceiling).
 - BV+Maynard chain: `bounded_gaps_of_siegelWalfisz` (Salt/BV/AbelCore.lean:757),
   `bounded_gaps_unconditional` (Salt/SW/Gate.lean:376) — parity does NOT block bounded gaps, but blocks
   gap-2; ¬F leaves the gap constant untouched (level 1/2 is large-sieve-limited).

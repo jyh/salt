@@ -37,7 +37,7 @@ division).
 ## 3. The A-window (the consumer's honest tolerance)
 
 `log Cband ≤ 40` is spent at exactly ONE site (S11HoistGrade.lean:473 →
-Mfl ≤ 2³⁵⁵ → FlatFloorBump.lean:124's `flatDoorM_ge_pow355`). Solving
+Mfl ≤ 2³⁵⁵ → FlatFloorBump.lean:113's `flatDoorM_ge_pow355`). Solving
 against flatDoorM A = ⌊e^{1.6A}/310301⌋:
 
 > **log Cband ≤ 0.64·A₀ − 4.2** — at the design floor A₀ = 162 the true
