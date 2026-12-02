@@ -197,6 +197,15 @@ jobs:
       # elan/lake are already on PATH from lean-action.
       - name: Blueprint lint (docs↔code + axiom audit)
         run: python3 scripts/blueprint_lint.py
+      # The save half of the split above. Default branch only, and AFTER the build so
+      # it stores what the build produced. `actions/cache@v4` has no conditional save,
+      # which is the whole reason restore and save are separate steps.
+      - name: Save salt build cache (default branch only)
+        if: ${{ github.ref == 'refs/heads/main' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .lake/build
+          key: salt-lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
       # The vacuity census and gate (scripts/vacuity_census.py; design: docs/METHODS.md §III.3 item 3).
       # REPORT-ONLY: `continue-on-error` AND the gate's own --report-only, so this step cannot fail the job.
       # Its verdicts are read in the step summary and the two tables are uploaded below, to be read for a
@@ -205,8 +214,12 @@ jobs:
       # check), so a red verdict from this step blocks nothing even once --report-only is dropped; a gate that
       # binds needs a context that always reports. It runs AFTER the build and the lint because the census
       # elaborates against the built oleans (`lake env lean`, no rebuild). Measured 2026-12-01 on a 64 GB
-      # workstation: about 2.5 min and 7.5 GiB peak; `ubuntu-latest` is not measured here. No --base yet:
-      # until a main run has uploaded its tables, NEW is read against the baseline lists alone (the tool says so).
+      # workstation: about 2.5 min and 7.5 GiB peak; on `ubuntu-latest`, in the run of the pull request that added
+      # this step: 315 s wall and 9.23 GiB peak by the tool's own line (the runner's total memory is not in the log).
+      # No --base yet: until a main run has uploaded its tables, NEW is read against the baseline lists alone (the
+      # tool says so). THESE TWO STEPS SIT BELOW THE CACHE SAVE ON PURPOSE: the save carries an implicit success(),
+      # so a step above it that failed or hung (a failed upload, a 30-minute timeout, a runner lost at 9 GiB) would
+      # skip the save and cost main its cache seed; below it, nothing they do can.
       - name: Vacuity census and gate (report-only)
         continue-on-error: true
         timeout-minutes: 30
@@ -228,6 +241,7 @@ jobs:
           python3 scripts/vacuity_census.py gate --head "$P/head" --base-ref origin/main --report-only | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Upload the vacuity census tables
         if: ${{ always() }}
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: vacuity-census-${{ github.sha }}
@@ -236,15 +250,6 @@ jobs:
             ${{ runner.temp }}/vacuity/head-bundles.tsv
           retention-days: 7
           if-no-files-found: warn
-      # The save half of the split above. Default branch only, and AFTER the build so
-      # it stores what the build produced. `actions/cache@v4` has no conditional save,
-      # which is the whole reason restore and save are separate steps.
-      - name: Save salt build cache (default branch only)
-        if: ${{ github.ref == 'refs/heads/main' }}
-        uses: actions/cache/save@v4
-        with:
-          path: .lake/build
-          key: salt-lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
       # ⛔ REMOVED 2026-08-28: `- uses: leanprover-community/docgen-action@v1`
       #    IT WAS GREEN ONLY WHEN IT DID NOTHING. The action sees this repo's `docs/`
       #    folder, sets DOCS_EXISTS=true, and tries to build a JEKYLL site from it —
