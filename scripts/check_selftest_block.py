@@ -20,26 +20,38 @@ This gate reads the scripts as TEXT (it runs no git and imports nothing it scans
 WHAT IT CHECKS
   python  every .py under scripts/ or .githooks/ that defines `_git_free_self_test` carries the
           block byte-equal to every other copy (BLOCK-DRIFT), can be cut at its two markers
-          (BLOCK-UNREADABLE), and routes `self_test` through it (BLOCK-UNWIRED); every such file
-          that has a self-test AND passes a writing verb to git carries it (UNCOVERED).
+          (BLOCK-UNREADABLE), and routes `self_test` through it (BLOCK-UNWIRED): read from the
+          syntax tree, the file has exactly one module-level `self_test`, its body is exactly
+          the wire, and the inner body is named nowhere else. Every such file that has a
+          self-test AND passes a writing verb to git carries the block (UNCOVERED).
   shell   every .sh under scripts/ or .githooks/, and every file there with no suffix whose first
           line is a shell `#!` (a hook), that runs `git init` or `git clone` defines
-          `drop_git_env`, calls it at least twice, and takes and compares both `victim_sum` (the
-          proof of the second drop) and `outer_sum` (the proof of the first) (UNCOVERED-SH).
+          `drop_git_env`, calls it at least twice with no line that runs git before the first
+          call, and takes and compares both `victim_sum` (the proof of the second drop) and
+          `outer_sum` (the proof of the first) (UNCOVERED-SH).
 
 LIMITS, printed beside every verdict
   - "Writes through git" is a TEXT test: a quoted writing verb in a file that also quotes the
     program name.
-    A verb built at run time, or a call made by a helper in another file, is not seen.
+    A verb built at run time, a call made by a helper in another file, or a command written
+    as ONE string ("<program> init -q x") is not seen.
+  - The wiring is read by name: a use of the inner body through a computed name (`getattr`,
+    `globals()`), or a renamed copy of it, is not seen.
   - Equality is of the block's bytes between its markers, not of what the block does.
   - The shell test counts the uses of the two sums; a comparison that is present and can never
     fail (`if false`) is not seen, and the shell files' blocks are not compared with each other.
+  - The shell test counts the drop's CALLS and their place relative to the first git line. It
+    does not read the drop's body, and a call inside a branch that never runs still counts. The
+    two hook provers catch both at run time, in the job that runs this gate;
+    `scripts/audit_gate_test.sh` is run by no workflow, so for it this text test is all CI has.
+  - A file with no suffix that is not shell by its first line is read by neither walk.
   - A file named in EXEMPT is skipped; each is printed with its reason.
   - The victim arm inside the block is the proof that a self-test's drop works; this gate only
     proves the arm is the same arm everywhere and that a writer has one.
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 import os
 import re
@@ -56,6 +68,8 @@ END = "        shutil.rmtree(tmp, ignore_errors=True)\n"
 DEF = "def _git_free_" + "self_test("                # split: this file must not read as a carrier to itself
 WIRE = "return _git_free_" + "self_test(_self_test_inner)"
 INNER = "def _self_test_" + "inner("
+INNER_NAME = "_self_test_" + "inner"
+WIRE_STMT = WIRE                                    # the one statement self_test may hold, as ast.unparse prints it
 
 # A file here is skipped, and printed with its reason at every verdict. path -> reason.
 EXEMPT = {
@@ -73,6 +87,7 @@ _QUOTED_VERB = re.compile(r"""["'](""" + "|".join(re.escape(v) for v in _WRITE_V
 # Both spellings in use here: `--self-test` / `def self_test` (the checkers) and `selftest` / `def cmd_selftest` (a subcommand).
 _HAS_SELF_TEST = re.compile(r"--self-?test|def (_|cmd_)?self_?test")
 _SH_MAKES_REPO = re.compile(r"(^|[\s;&|(])" + _G + r"\b[^\n#;&|]*\s(init|clone)(\s|$)")
+_SH_RUNS_GIT = re.compile(r"(^|[\s;&|(`$])" + _G + r"(\s|$)")      # the program as a word of a command line
 
 
 def _walk(root: str, dirs, keep):
@@ -107,6 +122,37 @@ def sh_makes_repo(text: str) -> bool:
     return any(_SH_MAKES_REPO.search(line) for line in text.split("\n") if not line.lstrip().startswith("#"))
 
 
+def sh_git_before_first_drop(text: str) -> int:
+    """How many lines run git before the first call of the drop (every such line when there is no call)."""
+    lines = text.split("\n")
+    first = next((i for i, line in enumerate(lines) if re.match(r"^drop_git_env\s*$", line)), len(lines))
+    return sum(1 for line in lines[:first] if not line.lstrip().startswith("#") and _SH_RUNS_GIT.search(line))
+
+
+def unwired_reason(text: str):
+    """None when the file runs its self-test through the block and nothing else can run the body; else why not.
+    Read from the syntax tree, so a wire that stands in a comment or in a function nobody calls is not a wire."""
+    try:
+        mod = ast.parse(text)
+    except (SyntaxError, ValueError) as e:
+        return f"does not parse ({type(e).__name__}), so its wiring cannot be read"
+    tops = [n for n in mod.body if isinstance(n, ast.FunctionDef) and n.name == "self_test"]
+    if len(tops) != 1:
+        return f"has {len(tops)} module-level self_test definition(s), want 1"
+    body = tops[0].body
+    if (body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant)
+            and isinstance(body[0].value.value, str)):
+        body = body[1:]                               # a docstring is not a statement of the body
+    if len(body) != 1 or ast.unparse(body[0]) != WIRE_STMT:
+        return "self_test's body is not exactly the wire"
+    if not any(isinstance(n, ast.FunctionDef) and n.name == INNER_NAME for n in mod.body):
+        return "defines no module-level " + INNER_NAME
+    uses = sum(1 for n in ast.walk(mod) if isinstance(n, ast.Name) and n.id == INNER_NAME)
+    if uses != 1:
+        return f"names {INNER_NAME} {uses} times outside its definition, want 1 (the wire): something else can run the body"
+    return None
+
+
 def scan(root: str, exempt=None):
     """(findings, facts). findings: [(kind, path, detail)]. facts: what was scanned, for the verdict line."""
     exempt = EXEMPT if exempt is None else exempt
@@ -127,8 +173,9 @@ def scan(root: str, exempt=None):
                 findings.append(("BLOCK-UNREADABLE", rel, "defines the block but its two markers do not cut it exactly once"))
             else:
                 blocks[rel] = hashlib.sha256(blk.encode("utf-8", "surrogateescape")).hexdigest()[:16]
-            if WIRE not in text or INNER not in text:
-                findings.append(("BLOCK-UNWIRED", rel, "carries the block but self_test does not run _self_test_inner through it"))
+            why = unwired_reason(text)
+            if why is not None:
+                findings.append(("BLOCK-UNWIRED", rel, "carries the block but self_test does not run _self_test_inner through it: " + why))
         elif w:
             findings.append(("UNCOVERED", rel, "its self-test passes a writing verb to git and the file has no _git_free_self_test"))
     if blocks:
@@ -153,11 +200,13 @@ def scan(root: str, exempt=None):
         calls = len(re.findall(r"^drop_git_env\s*$", text, flags=re.M))
         victim = text.count("$(victim_sum)")              # taken once before the body and compared once at the verdict
         outer = text.count("$(outer_sum)")                # the same two uses, for the repository planted before the FIRST drop
-        if "drop_git_env() {" in text and calls >= 2 and victim >= 2 and outer >= 2:
+        early = sh_git_before_first_drop(text)            # a repository made before the first drop is outside both proofs
+        if "drop_git_env() {" in text and calls >= 2 and victim >= 2 and outer >= 2 and early == 0:
             sh_cov.append(rel)
         else:
             findings.append(("UNCOVERED-SH", rel, f"runs {_G} init or clone without the drop and its two proofs "
-                             f"(drop_git_env calls: {calls}, want 2; victim_sum uses: {victim}, want 2; outer_sum uses: {outer}, want 2)"))
+                             f"(drop_git_env calls: {calls}, want 2; victim_sum uses: {victim}, want 2; outer_sum uses: {outer}, want 2; "
+                             f"lines running {_G} before the first drop: {early}, want 0)"))
     facts = {"py": py_n, "sh": sh_n, "carriers": carriers, "writers": writers, "sh_covered": sh_cov,
              "block_shas": sorted(set(blocks.values())), "exempt": sorted(exempt)}
     return findings, facts
@@ -172,9 +221,12 @@ def report(root: str) -> int:
         print(f"FAIL {kind} {rel}: {detail}")
     for rel, why in sorted(EXEMPT.items()):
         print(f"  EXEMPT {rel}: {why}")
-    print("  LIMITS: a TEXT test (a quoted writing verb beside a quoted git; a verb built at run time or a call in another "
-          "file is not seen); block equality is of bytes between the markers, not of behaviour; the shell test counts the "
-          "uses of the two sums and does not see a comparison that can never fail; exempt files are skipped.")
+    print("  LIMITS: a TEXT test (a quoted writing verb beside a quoted git; a verb built at run time, a call in another "
+          "file or a command written as one string is not seen); the wiring is read by name (a computed name or a renamed "
+          "copy of the body is not seen); block equality is of bytes between the markers, not of behaviour; the shell test "
+          "counts the drop's calls, their place before the first git line and the uses of the two sums: it does not read "
+          "the drop's body, a call in a branch that never runs or a comparison that can never fail, and "
+          "scripts/audit_gate_test.sh is run by no workflow; exempt files are skipped.")
     verdict = "FAIL" if findings else "OK"
     print(f"check_selftest_block: {verdict} ({facts['py']} python and {facts['sh']} shell files read; "
           f"{len(facts['carriers'])} carry the block, sha256/16 {facts['block_shas']}; "
@@ -249,6 +301,20 @@ def self_test() -> int:
     # 5. UNWIRED: the block is there and self_test does not go through it.
     k, _ = kinds({"scripts/a.py": call + flag + block + "\n\ndef self_test():\n    return 0\n"})
     expect("the block unwired", k, [("BLOCK-UNWIRED", "scripts/a.py")])
+    # 5b. UNWIRED, the three shapes a string test let through (the reader's FINDING-1), and a file that does not parse.
+    direct = block + "\n\ndef self_test():\n    return " + INNER_NAME + "()\n\n\n" + INNER + "):\n    return 0\n"
+    k, _ = kinds({"scripts/a.py": call + flag + direct + "# " + WIRE + "\n"})
+    expect("the wire kept as a comment", k, [("BLOCK-UNWIRED", "scripts/a.py")])
+    k, _ = kinds({"scripts/a.py": call + flag + direct + "\n\ndef _unused():\n    " + WIRE + "\n"})
+    expect("the wire inside a function nobody calls", k, [("BLOCK-UNWIRED", "scripts/a.py")])
+    k, _ = kinds({"scripts/a.py": call + flag + wired + "\n\ndef main():\n    return " + INNER_NAME + "()\n"})
+    expect("main calls the inner body beside a wired self_test", k, [("BLOCK-UNWIRED", "scripts/a.py")])
+    k, _ = kinds({"scripts/a.py": call + flag + wired + "\n\ndef self_test():\n    return 0\n"})
+    expect("a second module-level self_test", k, [("BLOCK-UNWIRED", "scripts/a.py")])
+    k, _ = kinds({"scripts/a.py": call + flag + wired + "\ndef broken(:\n"})
+    expect("a carrier that does not parse", k, [("BLOCK-UNWIRED", "scripts/a.py")])
+    k, _ = kinds({"scripts/a.py": call + flag + wired.replace("def self_test():\n", "def self_test():\n    \"\"\"doc\"\"\"\n")})
+    expect("a docstring in self_test is not a second statement", k, [])
     # 6. UNREADABLE: the def without its end marker.
     k, _ = kinds({"scripts/a.py": call + flag + wired.replace(END, "        pass\n")})
     expect("the block without its end marker", k, [("BLOCK-UNREADABLE", "scripts/a.py")])
@@ -266,6 +332,12 @@ def self_test() -> int:
     expect("a shell file whose victim sum is taken and never compared", k, [("UNCOVERED-SH", "scripts/t.sh")])
     k, _ = kinds({"scripts/t.sh": "# " + _G + " init -q \"$W\"\necho hello\n"})
     expect("a shell comment is not a call", k, [])
+    # 7a. ORDER (the reader's FINDING-2): a repository made BEFORE the first drop, with both calls and both sums present.
+    early = sh_ok.replace("OUTER_BEFORE=$(outer_sum)\n", _G + " init -q \"$EARLY\"\nOUTER_BEFORE=$(outer_sum)\n")
+    k, _ = kinds({"scripts/t.sh": early})
+    expect("a repository made before the first drop", k, [("UNCOVERED-SH", "scripts/t.sh")])
+    k, _ = kinds({"scripts/t.sh": sh_ok.replace("OUTER_BEFORE=$(outer_sum)\n", "# " + _G + " init -q x\nGIT_DIR=\"$O/." + _G + "\"\nOUTER_BEFORE=$(outer_sum)\n")})
+    expect("a comment and a .git path before the first drop are not git lines", k, [])
     # 7b. the hooks directory: a python writer there, a hook with no suffix, and a suffixless file that is not a script.
     k, _ = kinds({".githooks/w.py": call + flag})
     expect("a python writer under .githooks", k, [("UNCOVERED", ".githooks/w.py")])
@@ -295,8 +367,8 @@ def self_test() -> int:
             print("SELF-TEST FAIL:", x)
         return 1
     print(f"check_selftest_block SELF-TEST: OK (empty scan fatal proven FIRST; drift, an uncovered writer, an unwired "
-          f"block, an unreadable block, six shell shapes, a hook with no suffix and a python writer under .githooks "
-          f"each caught; this repository clean with "
+          f"block in six shapes, an unreadable block, seven shell shapes, a hook with no suffix and a python writer "
+          f"under .githooks each caught; this repository clean with "
           f"{len(facts['carriers'])} carrier(s) and {len(facts['sh_covered'])} covered shell file(s))")
     return 0
 
