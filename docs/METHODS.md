@@ -307,8 +307,13 @@ cost visibly dropped and the frontier became two enumerable leaves):
    read is a gate, `scripts/vacuity_census.py` (O114): a new theorem
    with a hypothesis must be used by a NAMED declaration (a witness
    is one; an `example` leaves nothing in the environment, so it does
-   not count), and a hypothesis bundle needs an unconditional
-   inhabitant or a reviewed row in `scripts/vacuity/DECLARED-OPEN.tsv`.
+   not count), and a hypothesis bundle (a `Prop`-valued definition or
+   structure, or a structure that carries a proof field) needs an
+   unconditional inhabitant or a reviewed row in
+   `scripts/vacuity/DECLARED-OPEN.tsv`. The bundles and statements
+   that stood when the gate was introduced are listed in
+   `scripts/vacuity/baseline-*.tsv` and exempt; those lists only
+   shrink, and a listed bundle whose body changes is gated again.
    Joint inhabitability of several bundles, and non-degeneracy, stay
    with review; the tool prints its limits beside every verdict.
 4. Fill bundles by parallel library waves against the frozen,

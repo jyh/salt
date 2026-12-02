@@ -48,3 +48,46 @@ theorem vacBun_useEx (n : Nat) (h : VacBunEx n) : 0 < n + 2 := Nat.succ_pos _
 def VacBunOr (n : Nat) : Prop := n < 0
 theorem vacBun_orInh : ∃ n : Nat, VacBunOr n ∨ n = 1 := ⟨1, Or.inr rfl⟩
 theorem vacBun_useOr (n : Nat) (h : VacBunOr n) : n = 13 := absurd h (Nat.not_lt_zero n)
+
+-- PROOF-CARRYING STRUCTURES (h2c's F1 on #892): a binder of an uninhabited one is a hypothesis; an
+-- inhabited one (a closed declaration, `∃ x : S`, or through another inhabited one) is data.
+structure VacStrEmpty where
+  n : Nat
+  hn : n < 0
+theorem vacPlant_strOrphan (s : VacStrEmpty) : s.n = 5 := absurd s.hn (Nat.not_lt_zero _)
+def VacBunStrOnly (n : Nat) : Prop := n < 0
+theorem vacBun_strInh (s : VacStrEmpty) : VacBunStrOnly s.n := s.hn
+theorem vacBun_useStrOnly (n : Nat) (h : VacBunStrOnly n) : n = 14 := absurd h (Nat.not_lt_zero n)
+structure VacStrOk where
+  n : Nat
+  hn : 0 < n
+def vacStrOk_one : VacStrOk := ⟨1, by decide⟩
+theorem vacPlant_strOk (s : VacStrOk) : 0 < s.n + 1 := Nat.succ_pos _
+structure VacStrExt extends VacStrOk where
+  m : Nat
+theorem vacStrExt_exists : ∃ s : VacStrExt, s.m = 0 := ⟨{ n := 1, hn := by decide, m := 0 }, rfl⟩
+theorem vacPlant_strExt (s : VacStrExt) : s.m + 0 = s.m := Nat.add_zero _
+structure VacStrWrap where
+  r : VacStrOk
+def vacStrWrap_of (r : VacStrOk) : VacStrWrap := ⟨r⟩
+theorem vacPlant_strWrap (w : VacStrWrap) : w.r.n + 0 = w.r.n := Nat.add_zero _
+-- a Prop-valued structure is a bundle (kind PSTR); its projection `VacPStr.lt` is generated
+structure VacPStr (n : Nat) : Prop where
+  lt : n < 0
+theorem vacBun_usePStr (n : Nat) (h : VacPStr n) : n = 15 := absurd h.lt (Nat.not_lt_zero n)
+
+-- GENERATED theorems (F2): a realized congr_simp, and VacStrEmpty's injEq and sizeOf_spec, read nothing.
+def vacF (n : Nat) (_h : 0 < n) : Nat := n
+#check @vacF.congr_simp
+
+-- THE TELESCOPE (F5): an `abbrev` and a leading `let` hide a hypothesis.
+abbrev VacAbbrevCond : Prop := ∀ x : Nat, x < 0 → x = 16
+theorem vacPlant_abbrev : VacAbbrevCond := fun x h => absurd h (Nat.not_lt_zero x)
+theorem vacPlant_let : let m := 3; m < 0 → m = 17 := by
+  intro m h
+  exact absurd h (Nat.not_lt_zero m)
+
+-- THE BUNDLE LIST PINS A BODY (F4): `plants` lists VacBunMoved with a body hash that is not its own,
+-- so it reads RED A1 as changed since the baseline; VacBunOld is listed with its own hash and fewer uses (GROWN).
+def VacBunMoved (n : Nat) : Prop := n < 0
+theorem vacBun_useMoved (n : Nat) (h : VacBunMoved n) : n = 18 := absurd h (Nat.not_lt_zero n)
