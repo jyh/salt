@@ -172,6 +172,8 @@ A refutation with an argument that is neither (an open compound term) is not rec
 structure RefPat where
   thm : Name
   args : Array (Option Expr)
+  /-- per argument: 0 for a closed argument, else 1 + the index of the refutation's data binder it is -/
+  bind : Array Nat := #[]
 
 structure BRow where
   kind : String := "DEF"
@@ -233,10 +235,15 @@ partial def conclHeads (e : Expr) : MetaM (Array Name) := do
 /-- Does a refutation pattern match a use `c args` (with `wild` marking stripped-binder args)? -/
 def patMatch (p : RefPat) (args : Array Expr) (wild : Array Bool) : Bool :=
   p.args.size == args.size &&
-    (List.range args.size).all fun i =>
+    ((List.range args.size).all fun i =>
       match p.args[i]! with
       | none => true
-      | some e => wild[i]! || (!args[i]!.hasFVar && args[i]! == e)
+      | some e => wild[i]! || (!args[i]!.hasFVar && args[i]! == e)) &&
+    -- a binder repeated in the refutation (`¬ R n n`): two of its positions whose use arguments are both CLOSED
+    -- must be equal (`R 3 4` is not refuted); an open argument there still matches (a false alarm, never a missed one)
+    ((List.range args.size).all fun i => (List.range args.size).all fun j =>
+      decide (j ≤ i) || p.bind.getD i 0 == 0 || p.bind.getD i 0 != p.bind.getD j 0 ||
+        wild[i]! || wild[j]! || args[i]!.hasFVar || args[j]!.hasFVar || args[i]! == args[j]!)
 
 structure TRow where
   cls : String := "U"
@@ -253,7 +260,7 @@ structure SynRow where
   nPS : Nat
   pcsHeads : Array Name
   concl : Array Name
-  pat : Option (Name × Array (Option Expr))
+  pat : Option (Name × Array (Option Expr) × Array Nat)
 
 def run (out : String) : CoreM Unit := do
   let env ← getEnv
@@ -331,13 +338,14 @@ def run (out : String) : CoreM Unit := do
           if b.isAppOfArity ``Not 1 && nHyp == 0 then some b.appArg!
           else if b.isConstOf ``False && nHyp == 1 && hypTys.size == 1 then some hypTys[0]!
           else none
-        let pat : Option (Name × Array (Option Expr)) ← match refd with
+        let pat : Option (Name × Array (Option Expr) × Array Nat) ← match refd with
           | some r =>
             match r.getAppFn.constName? with
             | some c =>
               let args := r.getAppArgs
               let ok := args.all fun (a : Expr) => !a.hasFVar || data.contains a
-              if ok then pure (some (c, args.map fun (a : Expr) => if a.hasFVar then (none : Option Expr) else some a))
+              if ok then pure (some (c, args.map (fun (a : Expr) => if a.hasFVar then (none : Option Expr) else some a),
+                args.map fun (a : Expr) => if a.hasFVar then ((data.findIdx? (· == a)).getD 0) + 1 else 0))
               else pure none
             | none => pure none
           | none => pure none
@@ -367,12 +375,12 @@ def run (out : String) : CoreM Unit := do
           bundles := bundles.insert c { row with inhU := row.inhU + 1, sampleInh := si }
         else
           bundles := bundles.insert c { row with inhC := row.inhC + 1 }
-    if let some (c, args) := r.pat then
+    if let some (c, args, bind) := r.pat then
       if open_.isEmpty then
         if let some row := bundles.get? c then
           let sr := if row.sampleRef.isAnonymous then r.n else row.sampleRef
           bundles := bundles.insert c { row with refU := row.refU + 1, sampleRef := sr }
-          refs := refs.insert c ((refs.getD c #[]).push { thm := r.n, args := args })
+          refs := refs.insert c ((refs.getD c #[]).push { thm := r.n, args := args, bind := bind })
   let t1 ← IO.monoMsNow
   IO.println s!"VAC syntactic pass: decls={decls.size} theorems={thms.size} generated-theorems-skipped={nGen} (congr {genKind "congr"}, ctor {genKind "ctor"}, eqn {genKind "eqn"}, proj {genKind "proj"}) bundles={bundles.size} proof-carrying-structures={pcs.size} inhabited={inh.size} refuted-bundles={refs.size} fail={nSynFail} ms={t1 - t0}"
   -- 3. the unfolding pass: class, hypothesis counts, bundle uses, alarms

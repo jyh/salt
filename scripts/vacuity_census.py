@@ -70,7 +70,8 @@ LIMITS = """LIMITS (printed with every verdict):
     jointly empty (`B₁ x ∧ B₂ x`) pass; that case stays with review.
   - A refutation matches only by its own data binders (wildcards) and equal closed arguments; an
     open compound argument (`¬ B (n + 1)`) is not matched. A binder repeated in a refutation
-    (`¬ R n n`) is read as two wildcards, so it matches `R 3 4` too: a false RED A2, never a missed one.
+    (`¬ R n n`) does not match a use whose arguments there are closed and unequal (`R 3 4`); with an
+    open argument there (`R x y`) it still matches: a false RED A2, never a missed one.
   - The telescope unfolds `Salt` definitions (an `abbrev` included) and a leading `let`, never a core
     or mathlib definition: `s ⊆ t` reads as a conclusion. It stops after 8 unfolding steps: a
     hypothesis behind a chain of 9 definitions is not read, and the theorem is judged by the binders
@@ -415,7 +416,7 @@ PLANT_EXPECT = {
               "vacPlant_subOrphan", "vacPlant_hidden", "vacPlant_strOrphan", "vacPlant_abbrev", "vacPlant_let",
               "vacPlant_chain"},
     "red_a1": {"VacBunOpen", "VacBunOr", "VacStrEmpty", "VacBunStrOnly", "VacPStr", "VacBunMoved", "VacStrSub"},
-    "red_a2": {"VacBunRef": 2, "VacBunEmpty": 1, "VacBunImp": 1},
+    "red_a2": {"VacBunRef": 2, "VacBunEmpty": 1, "VacBunImp": 1, "VacBunNe": 1},
     "class": {"vacPlant_orphan": "H", "vacPlant_subOrphan": "SUB", "vacPlant_hidden": "H",
               "vacPlant_privOrphan": "H", "vacPlant_witnessed": "H", "vacPlant_strOrphan": "STR",
               "vacBun_strInh": "STR", "vacPlant_abbrev": "H", "vacPlant_let": "H", "vacPlant_chain": "H",
@@ -440,7 +441,7 @@ PLANT_EXPECT = {
     # inhabited: VacStrOk by a closed def, VacStrExt by `∃ s : VacStrExt`, VacStrWrap only through VacStrOk
     "inhabited": {"VacStrOk", "VacStrExt", "VacStrWrap", "VacStrNe", "VacStrInh"},
     # a refutation stated over an uninhabited structure is not unconditional, so it is not recorded
-    "refU": {"VacBunRefStr": 0, "VacBunEmpty": 1},
+    "refU": {"VacBunRefStr": 0, "VacBunEmpty": 1, "VacBunNe": 1},
     "conditional_only": {"VacBunStrOnly"},
     "grown": {"VacBunOld"},
 }

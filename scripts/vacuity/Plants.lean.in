@@ -135,3 +135,11 @@ def VacDp2 : Prop := VacDp3
 def VacDp1 : Prop := VacDp2
 theorem vacPlant_deep8 : VacDp2 := fun x h => absurd h (Nat.not_lt_zero x)
 theorem vacPlant_deep9 : VacDp1 := fun x h => absurd h (Nat.not_lt_zero x)
+
+-- A REPEATED BINDER IN A REFUTATION (row 417, h2c's P2): `¬ VacBunNe n n` refutes only the diagonal. The closed
+-- use at (3, 4) is not refuted (no alarm); the closed use at (5, 5) is (one alarm). VacBunNe is inhabited.
+def VacBunNe (a b : Nat) : Prop := a ≠ b
+theorem vacBun_neInh : VacBunNe 0 1 := Nat.zero_ne_one
+theorem vacBun_refNe (n : Nat) : ¬ VacBunNe n n := fun h => h rfl
+theorem vacBun_useNe (h : VacBunNe 3 4) : (0 : Nat) = 0 + 0 := rfl
+theorem vacBun_useNeDiag (h : VacBunNe 5 5) : (0 : Nat) = 22 := False.elim (h rfl)
