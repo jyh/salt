@@ -4,7 +4,7 @@ import Lean
 /-! # The O114 vacuity census (template; `scripts/vacuity_census.py` fills it in and runs it)
 
 Read by `scripts/vacuity_census.py census`, which writes a scratch copy at the repository root with
-`--@PLANTS@` replaced by the planted controls (or by nothing), `@OUT@` replaced by the output prefix,
+the PLANTS marker line replaced by the planted controls (or by nothing), the output marker replaced by the output prefix,
 and elaborates it against the BUILT `Salt` environment. It never enters the `Salt` library.
 
 It writes two tables:
@@ -89,7 +89,7 @@ def isGenerated (env : Environment) (n : Name) : Bool :=
       match env.find? p with
       | some (.ctorInfo _) => true
       | _ => false
-    else if s == "eq_def" || s == "eq_unfold" || isNumbered "eq_" s then
+    else if s == "eq_def" || s == "eq_unfold" then
       match env.find? p with
       | some (.defnInfo _) => true
       | _ => false
@@ -104,6 +104,7 @@ def headOurs (env : Environment) (e : Expr) : Bool :=
 
 /-- The unfolding telescope: leading binders, continued through an OURS definition whose body
 `whnfR`-unfolds to a `∀` (an `abbrev` unfolds at `whnfR` itself), and through a leading `let`.
+Every unfolding continues while `fuel` remains, so a chain of definitions reaches its `∀`.
 `hidden` counts the binders found only by unfolding. -/
 partial def tele {α} [Inhabited α] (env : Environment) (ty : Expr) (fuel : Nat) (unfolded : Bool) (acc : Array Expr)
     (hidden : Nat) (k : Array Expr → Expr → Nat → MetaM α) : MetaM α :=
@@ -121,8 +122,8 @@ partial def tele {α} [Inhabited α] (env : Environment) (ty : Expr) (fuel : Nat
         | some (.defnInfo _) =>
           match ← unfoldDefinition? b with
           | some b' =>
-            let b'' ← whnfR b'
-            if b''.isForall then tele env b'' (fuel - 1) true acc hidden k else k acc body hidden
+            -- continue whatever the unfolding is: `def A := B` with `def B := ∀ …` reaches the `∀`
+            tele env (← whnfR b') (fuel - 1) true acc hidden k
           | none => k acc body hidden
         | _ => k acc body hidden
       else k acc body hidden
@@ -259,7 +260,16 @@ def run (out : String) : CoreM Unit := do
   let t0 ← IO.monoMsNow
   let ours := env.constants.fold (init := (#[] : Array (Name × ConstantInfo))) fun acc n ci =>
     if isOurs env n then acc.push (n, ci) else acc
-  let nGen := (ours.filter fun (n, ci) => ci matches .thmInfo _ && !internalish env n && isGenerated env n).size
+  let gen := ours.filter fun (n, ci) => ci matches .thmInfo _ && !internalish env n && isGenerated env n
+  let genKind (k : String) : Nat := (gen.filter fun (n, _) =>
+    match n with
+    | .str _ s =>
+      if env.isProjectionFn n then k == "proj"
+      else if s == "congr_simp" || isNumbered "hcongr_" s then k == "congr"
+      else if s == "eq_def" || s == "eq_unfold" then k == "eqn"
+      else k == "ctor"
+    | _ => false).size
+  let nGen := gen.size
   let thms := ours.filter fun (n, ci) =>
     match ci with
     | .thmInfo _ => !internalish env n && !isGenerated env n
@@ -364,7 +374,7 @@ def run (out : String) : CoreM Unit := do
           bundles := bundles.insert c { row with refU := row.refU + 1, sampleRef := sr }
           refs := refs.insert c ((refs.getD c #[]).push { thm := r.n, args := args })
   let t1 ← IO.monoMsNow
-  IO.println s!"VAC syntactic pass: decls={decls.size} theorems={thms.size} generated-theorems-skipped={nGen} bundles={bundles.size} proof-carrying-structures={pcs.size} inhabited={inh.size} refuted-bundles={refs.size} fail={nSynFail} ms={t1 - t0}"
+  IO.println s!"VAC syntactic pass: decls={decls.size} theorems={thms.size} generated-theorems-skipped={nGen} (congr {genKind "congr"}, ctor {genKind "ctor"}, eqn {genKind "eqn"}, proj {genKind "proj"}) bundles={bundles.size} proof-carrying-structures={pcs.size} inhabited={inh.size} refuted-bundles={refs.size} fail={nSynFail} ms={t1 - t0}"
   -- 3. the unfolding pass: class, hypothesis counts, bundle uses, alarms
   let mut trows : Std.HashMap Name TRow := {}
   for (n, ci) in thms do

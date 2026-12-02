@@ -76,9 +76,9 @@ structure VacPStr (n : Nat) : Prop where
   lt : n < 0
 theorem vacBun_usePStr (n : Nat) (h : VacPStr n) : n = 15 := absurd h.lt (Nat.not_lt_zero n)
 
--- GENERATED theorems (F2): a realized congr_simp, and VacStrEmpty's injEq and sizeOf_spec, read nothing.
-def vacF (n : Nat) (_h : 0 < n) : Nat := n
-#check @vacF.congr_simp
+-- GENERATED theorems (F2): VacStrEmpty's inj, injEq and sizeOf_spec (made eagerly) read nothing. A name
+-- REALIZED in this file (a congr_simp, an eq_def) never reaches `env.constants`, so no plant here can
+-- test those arms; the corpus census does, by its printed count of skipped generated theorems by kind.
 
 -- THE TELESCOPE (F5): an `abbrev` and a leading `let` hide a hypothesis.
 abbrev VacAbbrevCond : Prop := ∀ x : Nat, x < 0 → x = 16
@@ -91,3 +91,22 @@ theorem vacPlant_let : let m := 3; m < 0 → m = 17 := by
 -- so it reads RED A1 as changed since the baseline; VacBunOld is listed with its own hash and fewer uses (GROWN).
 def VacBunMoved (n : Nat) : Prop := n < 0
 theorem vacBun_useMoved (n : Nat) (h : VacBunMoved n) : n = 18 := absurd h (Nat.not_lt_zero n)
+
+-- THE TELESCOPE CHAINS (the read of 8d0b20fd, P1): `A := B` with `B := ∀ …` reaches the `∀`.
+def VacP1B : Prop := ∀ x : Nat, x < 0 → x = 19
+def VacP1A : Prop := VacP1B
+theorem vacPlant_chain : VacP1A := fun x h => absurd h (Nat.not_lt_zero x)
+
+-- ARMS WITH NO PLANT until now (P3): an inhabitant through `Nonempty`; a structure whose proof sits in
+-- a `Subtype` field; a refutation stated over an uninhabited structure (dropped).
+structure VacStrNe where
+  n : Nat
+  hn : 0 < n
+theorem vacStrNe_nonempty : Nonempty VacStrNe := ⟨⟨1, by decide⟩⟩
+theorem vacPlant_strNe (s : VacStrNe) : s.n + 0 = s.n := Nat.add_zero _
+structure VacStrSub where
+  x : {n : Nat // n < 0}
+theorem vacPlant_strSub (s : VacStrSub) : s.x.1 = 5 := absurd s.x.2 (Nat.not_lt_zero _)
+def VacBunRefStr (n : Nat) : Prop := n < 0
+theorem vacBun_refStr (_s : VacStrEmpty) (n : Nat) : ¬ VacBunRefStr n := Nat.not_lt_zero n
+theorem vacBun_useRefStr (h : VacBunRefStr 3) : (0 : Nat) = 6 := absurd h (Nat.not_lt_zero 3)
