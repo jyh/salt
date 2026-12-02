@@ -28,7 +28,7 @@ import Salt.MaynardK.JMainSplit
 import Salt.MaynardK.F1
 
 /-!
-# Witnesses for seven MR hypothesis bundles (O114, Tier A)
+# Witnesses for hypothesis bundles (O114, Tier A)
 
 The corpus takes each bundle below as a hypothesis. The vacuity census (`scripts/vacuity_census.py`,
 Tier A) asks of such a bundle that it CAN hold: one closed declaration that inhabits it. Each
@@ -45,7 +45,8 @@ concrete point, so the producer's own hypotheses are discharged there:
 | `JointIntegrableAt` | 11 | `g = 1` at `k = ⌈e^64⌉` | `jointIntegrableAt_pin_free` |
 | `BlockLive` | 8 | `J = 1`, `j = 1` | `blockLive_memSCoeff` |
 
-The uses are the census's count of hypothesis sites at salt 0036977b.
+The uses are the census's count of hypothesis sites at salt 0036977b. The table is batch 1's (seven
+`Salt.MR` bundles); batch 2, below, adds thirteen, eleven of them from other namespaces.
 
 Four of these bundles are `∀` statements (`WellSpaced`, `FibreWellSpaced`, `SeamCoefWS`,
 `BlockLive`), so a witness of one is itself a statement with hidden hypotheses, and it could hold
@@ -127,7 +128,10 @@ theorem blockLive_witness_at : blockOmega 2 3 3 ≠ 0 :=
       (blockOmega_prime_in (P := 2) (Q := 3) Nat.prime_three (by norm_num) le_rfl).ge
     simp [memSCoeff, hS])
 
-/-! ### Batch 2 (row 415): three more bundles, each at a non-degenerate point -/
+/-! ### Batch 2 (row 415): thirteen more bundles
+
+The first three sit at a non-degenerate point. Of the rest, the docstrings say where the point is
+degenerate or the family's trivial member. -/
 
 /-- `PhiUpperAtom` holds: `phiUpperAtom_final` at `W' = 6`. -/
 theorem phiUpperAtom_witness : Salt.Twelve.PhiUpperAtom 6 :=
@@ -138,7 +142,8 @@ theorem completion_witness : Salt.Parity.Completion (1 / 4) 2 Salt.Parity.twinFr
   Salt.Parity.twinFree_mem (by norm_num) (by norm_num) le_rfl
 
 /-- `HasLevel` holds: level `1/2`, from Siegel–Walfisz (`siegelWalfisz_holds`) through
-`hasLevel_half_of_siegelWalfisz`. -/
+`hasLevel_half_of_siegelWalfisz`. The corpus also takes `HasLevel (3999/4000)` as a hypothesis; that
+level stays open, and this witness says nothing about it. -/
 theorem hasLevel_witness : HasLevel (1 / 2) :=
   Salt.BV.hasLevel_half_of_siegelWalfisz Salt.SW.siegelWalfisz_holds
 
@@ -182,13 +187,15 @@ theorem jointIntegrableAtC_witness :
 theorem isP2_witness : Salt.Chen.IsP2 2 3 := Or.inl Nat.prime_three
 
 /-- `GradedAffHeadAt_g12b` holds: `log_chowla_aff_of_door_crowned_unslotted_g12b` at `a = 1`,
-`b = 0`, `h = 1` (`log (a h) = 0 ≤ 9`), `A₀ = 0`. -/
+`b = 0`, `h = 1` (`log (a h) = 0 ≤ 9`), `A₀ = 0`. The analytic content is the producer's; the point
+is the family's trivial member (`a = 1`, `b = 0` is the identity map). -/
 theorem gradedAffHeadAt_g12b_witness : Salt.Entropy.Chowla.GradedAffHeadAt_g12b 1 0 1 0 :=
   log_chowla_aff_of_door_crowned_unslotted_g12b 1 0 1 one_pos one_pos one_pos (by norm_num)
     (by norm_num) 0
 
 /-- `SieveAgree` holds: `sieveAgree_pair` for the twin sieves at `x = 2`, `D = 1`, with `B` the
-larger of the two remainders. -/
+larger of the two remainders. So the two bounds hold by construction; the content shown is the three
+equalities at that point, not the grade its consumer uses. -/
 theorem sieveAgree_witness :
     Salt.TwinBar.SieveAgree (Salt.TwinBar.sPlus 2) (Salt.TwinBar.sMinus 2) 1
       (max (Salt.Chen.rosserRemainder (Salt.TwinBar.sPlus 2) ((1 : ℕ) : ℝ))
@@ -204,8 +211,43 @@ theorem innerContractRelGen_witness : Salt.MaynardK.InnerContractRelGen 104 Salt
 theorem mvJMainSplitGen_witness : Salt.MaynardK.MvJMainSplitGen 104 Salt.MaynardK.F1 0 :=
   Salt.MaynardK.mv_J_main_split_gen 104 (by norm_num) Salt.MaynardK.F1 0
 
+/-- The hidden hypotheses of `InnerContractRelGen` and `MvJMainSplitGen` (under their `∃ A`) hold
+together at `W' = 6`, `D = 3`: `6` is squarefree and positive, `PhiUpperAtom 6` is
+`phiUpperAtom_witness`, and every prime not dividing `6` exceeds `3`. -/
+theorem maynardK_hyps_six :
+    Squarefree (6 : ℕ) ∧ 0 < (6 : ℕ) ∧ Salt.Twelve.PhiUpperAtom 6 ∧ (3 : ℕ) ≤ 3 ∧
+      ∀ p : ℕ, p.Prime → ¬p ∣ 6 → 3 < p := by
+  refine ⟨?_, by norm_num, phiUpperAtom_witness, le_rfl, ?_⟩
+  · have h := (Nat.squarefree_mul (m := 2) (n := 3) (by norm_num)).2
+      ⟨Nat.prime_two.prime.squarefree, Nat.prime_three.prime.squarefree⟩
+    simpa using h
+  · intro p hp hnd
+    by_contra h
+    replace h : p ≤ 3 := not_lt.mp h
+    interval_cases p
+    · exact absurd hp (by norm_num)
+    · exact absurd hp (by norm_num)
+    · exact absurd (by norm_num : (2 : ℕ) ∣ 6) hnd
+    · exact absurd (by norm_num : (3 : ℕ) ∣ 6) hnd
+
+/-- `innerContractRelGen_witness` USED at `W' = 6`, `D = 3`, where its hidden hypotheses hold
+(`maynardK_hyps_six`). The statement is only the existence of the constant `c` it supplies there;
+the content is that the kernel accepts the use. -/
+theorem innerContractRelGen_witness_at : ∃ c : ℝ, 0 ≤ c := by
+  obtain ⟨_, _, h⟩ := innerContractRelGen_witness
+  obtain ⟨h1, h2, h3, h4, h5⟩ := maynardK_hyps_six
+  obtain ⟨c, hc, -⟩ := h 6 3 h1 h2 h3 h4 h5
+  exact ⟨c, hc⟩
+
+/-- `mvJMainSplitGen_witness` USED at `W' = 6`, `D = 3`, as `innerContractRelGen_witness_at`. -/
+theorem mvJMainSplitGen_witness_at : ∃ c : ℝ, 0 ≤ c := by
+  obtain ⟨_, _, h⟩ := mvJMainSplitGen_witness
+  obtain ⟨h1, h2, h3, h4, h5⟩ := maynardK_hyps_six
+  obtain ⟨c, hc, -⟩ := h 6 3 h1 h2 h3 h4 h5
+  exact ⟨c, hc⟩
+
 /-- `NearRat` holds: the frequency `0` is the rational `0/1`, with denominator cap `1` and
-radius `0`. -/
+radius `0`, a degenerate point of a predicate of data. -/
 theorem nearRat_witness : NearRat 1 0 0 := ⟨0, 1, Nat.one_pos, by norm_num, by simp⟩
 
 end Salt.MR
@@ -224,3 +266,5 @@ end Salt.MR
 #audit_axioms Salt.MR.isP2_witness Salt.MR.gradedAffHeadAt_g12b_witness Salt.MR.sieveAgree_witness
 #audit_axioms Salt.MR.innerContractRelGen_witness Salt.MR.mvJMainSplitGen_witness
 #audit_axioms Salt.MR.nearRat_witness
+#audit_axioms Salt.MR.maynardK_hyps_six Salt.MR.innerContractRelGen_witness_at
+#audit_axioms Salt.MR.mvJMainSplitGen_witness_at
