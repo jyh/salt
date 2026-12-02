@@ -606,8 +606,9 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
              "a producer at SPECIFIC arguments (`theorem : P 3`) or under side conditions is marked GUARDED and still "
              "counts as DISCHARGED — read the producer before relying on it. The specific-argument mark reads "
              "source text: a bound name under a type ascription (`P (x : ℝ)`), passed as a named argument "
-             "(`P (q := k)`), or bound by a section `variable` reads as specific, so the mark can be one too many, "
-             "never one too few.")
+             "(`P (q := k)`), or bound by a section `variable` reads as specific, so among the arguments as written "
+             "the mark can be one too many, never one too few; an argument fixed by elaboration and not written (an "
+             "inferred type or instance) is not read.")
     L.append("- **An `∃`-headed conclusion never discharges** (its head is `∃`); `∃ w, … ∧ P w` is reported as an "
              "∃-WITNESS producer beside the OPEN row instead. Whether it discharges a given consumer depends on how the "
              "consumer quantifies P's parameters — a question this parser does not answer.")
