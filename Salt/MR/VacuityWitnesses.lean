@@ -16,6 +16,7 @@ import Salt.Twelve.PhiUpperReindex
 import Salt.Parity.Z
 import Salt.BV.AbelCore
 import Salt.SW.Gate
+import Salt.HB.CrownAssembly
 
 /-!
 # Witnesses for seven MR hypothesis bundles (O114, Tier A)
@@ -138,6 +139,15 @@ theorem hasLevel_witness_at : ∃ (B C : ℝ), 0 ≤ B ∧ ∀ x : ℕ, 2 ≤ x 
       ≤ C * (x : ℝ) / (Real.log x) ^ (1 : ℝ) :=
   hasLevel_witness 1 one_pos
 
+/-- `IsAdditiveOn` holds: `Real.log` on the divisors of `6` (log 1 = 0, and log is additive on the
+nonzero divisors). -/
+theorem isAdditiveOn_witness : Salt.HB.IsAdditiveOn 6 (fun n => Real.log n) := by
+  refine ⟨by simp, fun d e hd he _ => ?_⟩
+  have hd0 : (d : ℝ) ≠ 0 := by exact_mod_cast (Nat.pos_of_dvd_of_pos hd (by norm_num)).ne'
+  have he0 : (e : ℝ) ≠ 0 := by exact_mod_cast (Nat.pos_of_dvd_of_pos he (by norm_num)).ne'
+  simp only [Nat.cast_mul]
+  exact Real.log_mul hd0 he0
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -148,4 +158,4 @@ end Salt.MR
 #audit_axioms Salt.MR.wellSpaced_witness_at Salt.MR.fibreWellSpaced_witness_at
 #audit_axioms Salt.MR.seamCoefWS_witness_at Salt.MR.blockLive_witness_at
 #audit_axioms Salt.MR.phiUpperAtom_witness Salt.MR.completion_witness Salt.MR.hasLevel_witness
-#audit_axioms Salt.MR.hasLevel_witness_at
+#audit_axioms Salt.MR.hasLevel_witness_at Salt.MR.isAdditiveOn_witness
