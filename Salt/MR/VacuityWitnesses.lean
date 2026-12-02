@@ -12,6 +12,10 @@ import Salt.MR.M4Band
 import Salt.MR.SupStation
 import Salt.MR.M4Puncture
 import Salt.Tactic.AuditAxioms
+import Salt.Twelve.PhiUpperReindex
+import Salt.Parity.Z
+import Salt.BV.AbelCore
+import Salt.SW.Gate
 
 /-!
 # Witnesses for seven MR hypothesis bundles (O114, Tier A)
@@ -113,6 +117,27 @@ theorem blockLive_witness_at : blockOmega 2 3 3 ≠ 0 :=
       (blockOmega_prime_in (P := 2) (Q := 3) Nat.prime_three (by norm_num) le_rfl).ge
     simp [memSCoeff, hS])
 
+/-! ### Batch 2 (row 415): three more bundles, each at a non-degenerate point -/
+
+/-- `PhiUpperAtom` holds: `phiUpperAtom_final` at `W' = 6`. -/
+theorem phiUpperAtom_witness : Salt.Twelve.PhiUpperAtom 6 :=
+  Salt.Twelve.phiUpperAtom_final 6 (by norm_num)
+
+/-- `Completion` holds: `twinFree_mem` at `θ = 1/4`, `A₀ = 2`, for the twin-free weight. -/
+theorem completion_witness : Salt.Parity.Completion (1 / 4) 2 Salt.Parity.twinFree :=
+  Salt.Parity.twinFree_mem (by norm_num) (by norm_num) le_rfl
+
+/-- `HasLevel` holds: level `1/2`, from Siegel–Walfisz (`siegelWalfisz_holds`) through
+`hasLevel_half_of_siegelWalfisz`. -/
+theorem hasLevel_witness : HasLevel (1 / 2) :=
+  Salt.BV.hasLevel_half_of_siegelWalfisz Salt.SW.siegelWalfisz_holds
+
+/-- `hasLevel_witness` at `A = 1`, where its hidden hypothesis `0 < A` holds. -/
+theorem hasLevel_witness_at : ∃ (B C : ℝ), 0 ≤ B ∧ ∀ x : ℕ, 2 ≤ x →
+    (∑ q ∈ Finset.Icc 1 ⌊(x : ℝ) ^ (1 / 2 : ℝ) / (Real.log x) ^ B⌋₊, maxDiscrepancy x q)
+      ≤ C * (x : ℝ) / (Real.log x) ^ (1 : ℝ) :=
+  hasLevel_witness 1 one_pos
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -122,3 +147,5 @@ end Salt.MR
 #audit_axioms Salt.MR.jointIntegrableAt_witness Salt.MR.blockLive_witness
 #audit_axioms Salt.MR.wellSpaced_witness_at Salt.MR.fibreWellSpaced_witness_at
 #audit_axioms Salt.MR.seamCoefWS_witness_at Salt.MR.blockLive_witness_at
+#audit_axioms Salt.MR.phiUpperAtom_witness Salt.MR.completion_witness Salt.MR.hasLevel_witness
+#audit_axioms Salt.MR.hasLevel_witness_at
