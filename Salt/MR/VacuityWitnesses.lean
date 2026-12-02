@@ -11,6 +11,7 @@ import Salt.MR.M4RowsChiZero
 import Salt.MR.M4Band
 import Salt.MR.SupStation
 import Salt.MR.M4Puncture
+import Salt.Tactic.AuditAxioms
 
 /-!
 # Witnesses for seven MR hypothesis bundles (O114, Tier A)
@@ -27,7 +28,7 @@ concrete point, so the producer's own hypotheses are discharged there:
 | `WellSpaced` | 47 | the set `{0, 1}` | (direct) |
 | `FibreWellSpaced` | 39 | every fibre `{0, 1}`, modulus 1 | `fibreWellSpaced_fibrePack` |
 | `SeamCoefWS` | 16 | trivial χ, `J = 1`, `Qseq = 2 < P = 3` | `memSCoeff_seamCoefWS_band_gen` |
-| `JointIntegrableAt` | 11 | `g = 0` at `k = ⌈e^64⌉` | `jointIntegrableAt_pin_free` |
+| `JointIntegrableAt` | 11 | `g = 1` at `k = ⌈e^64⌉` | `jointIntegrableAt_pin_free` |
 | `BlockLive` | 8 | `J = 1`, `j = 1` | `blockLive_memSCoeff` |
 
 The uses are the census's count of hypothesis sites at salt 0036977b.
@@ -72,12 +73,12 @@ theorem seamCoefWS_witness :
   memSCoeff_seamCoefWS_band_gen 1 (fun _ => 1) (fun _ => 2) 1 10 3 5 _
     (fun _ _ => by norm_num) (fun _ _ _ => rfl)
 
-/-- `JointIntegrableAt` holds: `jointIntegrableAt_pin_free` with `g = 0`, `t₀' = M = 0`, at
+/-- `JointIntegrableAt` holds: `jointIntegrableAt_pin_free` with `g = 1`, `t₀' = M = 0`, at
 `k = ⌈e^64⌉`. -/
 theorem jointIntegrableAt_witness :
     ∃ (d : ℕ → ℂ) (t₀' M k L c₀ y η h : ℝ), JointIntegrableAt d t₀' M k L c₀ y η h :=
   ⟨_, _, _, _, _, _, _, _, _,
-    jointIntegrableAt_pin_free (g := fun _ => 0) (fun _ _ => by simp) 0 0
+    jointIntegrableAt_pin_free (g := fun _ => 1) (fun _ _ => by simp) 0 0
       (k := ⌈Real.exp 64⌉₊) (Nat.le_ceil _)⟩
 
 /-- `BlockLive` holds: `blockLive_memSCoeff` at `J = j = 1`, `Pseq = 2`, `Qseq = 3`, `F = 1`. -/
@@ -113,3 +114,11 @@ theorem blockLive_witness_at : blockOmega 2 3 3 ≠ 0 :=
     simp [memSCoeff, hS])
 
 end Salt.MR
+
+/-! ## Axiom audit (the build is the receipt) -/
+
+#audit_axioms Salt.MR.tannGate_witness Salt.MR.nearRatTight_witness Salt.MR.wellSpaced_witness
+#audit_axioms Salt.MR.fibreWellSpaced_witness Salt.MR.seamCoefWS_witness
+#audit_axioms Salt.MR.jointIntegrableAt_witness Salt.MR.blockLive_witness
+#audit_axioms Salt.MR.wellSpaced_witness_at Salt.MR.fibreWellSpaced_witness_at
+#audit_axioms Salt.MR.seamCoefWS_witness_at Salt.MR.blockLive_witness_at
