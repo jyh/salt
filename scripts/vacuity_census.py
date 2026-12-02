@@ -60,7 +60,9 @@ BL_BUNS = os.path.join(VDIR, "baseline-bundles.tsv")
 
 LIMITS = """LIMITS (printed with every verdict):
   - Satisfiability at one point, not non-degeneracy: a witness at a degenerate point passes. The
-    SINGLE lines below name the bundles whose only producer is one inhabitant at one point.
+    SINGLE lines below name the bundles whose only producer is one inhabitant at one point, each
+    with how many of its uses are at closed arguments: a closed use names its point, which a reader
+    can compare with the inhabitant's; the gate does not compare them.
   - Data binders are assumed inhabited, except a `Salt` structure or class with a proof field, whose
     inhabitation is MEASURED (a closed declaration of it, `∃ x : S, …`, `Nonempty S`, or through
     another inhabited one). An empty data type of any other origin (an inductive with no constructor,
@@ -194,7 +196,7 @@ def evaluate(head_thms, head_buns, ref_hashes, registry, bl_bundles):
             stale_bl.append((name, f"now inhabited ({b['sampleInh']})"))
     # a parametrised bundle used as a hypothesis whose ONLY producer is one unconditional inhabitant: Tier A
     # read that one point for it and nothing else (disclosed with the verdict, never gated; no degeneracy judged)
-    single = sorted((b["bundle"], b["module"], b["sampleInh"]) for b in head_buns
+    single = sorted((b["bundle"], b["module"], b["sampleInh"], b["usesClosed"], b["uses"]) for b in head_buns
                     if b["arity"] > 0 and b["uses"] > 0 and b["inhU"] == 1 and b["inhC"] == 0)
     return {"red_b": red_b, "unread": unread, "red_a1": red_a1, "red_a2": red_a2,
             "stale_reg": stale_reg, "stale_bl": stale_bl, "grown": grown, "single": single}
@@ -319,8 +321,8 @@ def cmd_gate(a) -> int:
     print(LIMITS)
     print(f"  - MEASURED at this head: {len(v['single'])} parametrised bundle(s) used as hypotheses are green by"
           f" ONE unconditional inhabitant and no conditional producer, so Tier A read one point for each:")
-    for name, mod, inh in v["single"]:
-        print(f"SINGLE {name} ({mod}): its one producer is {inh}")
+    for name, mod, inh, closed, uses in v["single"]:
+        print(f"SINGLE {name} ({mod}): its one producer is {inh}; {closed} of its {uses} uses are at closed arguments")
     verdict = "RED" if nred else "GREEN"
     nr = nred - len(v["red_b"]) - len(v["red_a1"]) - len(v["red_a2"]) - len(v["unread"])
     print(f"vacuity gate: {verdict}: B={len(v['red_b'])} A1={len(v['red_a1'])} A2={len(v['red_a2'])}"
@@ -565,7 +567,7 @@ def cmd_selftest(_a) -> int:
             "unread": {"unread"}, "grown": {"Grew"}, "single": {"Inh"}}
     got = {"red_b": {r["user"] for r in v["red_b"]}, "red_a1": {b["bundle"] for b in v["red_a1"]},
            "red_a2": {b["bundle"] for b in v["red_a2"]}, "unread": {r["user"] for r in v["unread"]},
-           "grown": {n for n, _, _ in v["grown"]}, "single": {n for n, _, _ in v["single"]}}
+           "grown": {n for n, _, _ in v["grown"]}, "single": {s[0] for s in v["single"]}}
     for k in want:
         if want[k] != got[k]:
             fails.append(f"{k}: expected {sorted(want[k])}, read {sorted(got[k])}")
@@ -645,8 +647,14 @@ def cmd_selftest(_a) -> int:
         fails.append("gate: a full census with nothing new did not read GREEN (rc 0)")
     gout: list = []
     gate_rc([row("H", "1"), row("H", "2")], ["1", "2"], out=gout)
-    if "SINGLE Inh (M): its one producer is i" not in "".join(gout):
+    if "SINGLE Inh (M): its one producer is i; 0 of its 1 uses are at closed arguments\n" not in "".join(gout):
         fails.append("gate: the SINGLE line for Inh (one inhabitant, no conditional producer) was not printed")
+    # the closed-use count is read from the bundle row, not fixed: 2 of 3 in this row
+    gout = []
+    gate_rc([row("H", "1"), row("H", "2")], ["1", "2"], out=gout,
+            bundle_rows="Inh\tDEF\tM\t1\t3\t2\t1\t0\t0\t0\t7\tu\ti\t\t\n")
+    if "SINGLE Inh (M): its one producer is i; 2 of its 3 uses are at closed arguments\n" not in "".join(gout):
+        fails.append("gate: the SINGLE line did not print the row's closed uses (2 of 3)")
     if gate_rc([row("H", "1"), row("H", "2"), row("FAIL", "9")], ["1", "2"]) != 1:
         fails.append("gate: an UNREAD row did not read RED (rc 1)")
     orphan = f"o\to\tM\tH\t1\t0\t0\t0\t0\t77\n"
@@ -759,7 +767,7 @@ def cmd_selftest(_a) -> int:
         print("vacuity selftest: SKIP the ratchet arms (the theorem list is not committed at HEAD here)")
     for f in fails:
         print(f"SELFTEST FAIL {f}")
-    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (7 arms, 8 mutants, coverage, 11 gate exits, the SINGLE line, "
+    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (7 arms, 8 mutants, coverage, 11 gate exits, the SINGLE line and its closed uses, "
           f"{nratchet} ratchet arms)")
     return 0 if not fails else 1
 
