@@ -1,0 +1,11 @@
+# O114 DECLARED-OPEN registry: the hypothesis bundles whose truth IS the open question (RH, GRH, a
+# conjectured door), so they can have no inhabitant. A row here stands in for an inhabitant in the
+# vacuity gate's Tier A (scripts/vacuity_census.py). Each row is READ BY REVIEW: the gate checks only
+# that the bundle is used as a hypothesis and that the row has a source and a non-degeneracy note.
+#   bundle          the full Lean name
+#   kind            OPEN
+#   source          where the statement comes from (a paper, a conjecture's standard form, a design note)
+#   nondegeneracy   why the family is not empty in disguise: a weaker parameter where it IS a theorem
+#                   (name it), or a known consequence it implies
+# A row whose bundle gains an inhabitant, or stops being used, is reported STALE: delete it.
+bundle	kind	source	nondegeneracy
