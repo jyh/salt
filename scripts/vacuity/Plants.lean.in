@@ -1,0 +1,44 @@
+/-! ### O114 planted controls (spliced in by `vacuity_census.py plants`; never part of `Salt`)
+
+Each plant's DESIGNED verdict is in `vacuity_census.py` (`PLANT_EXPECT`), written before any run.
+The plants import nothing from `Salt`, so `plants` can run with or without `import Salt`. -/
+
+-- TIER B: a new conditional theorem must be used (a witness is a use).
+theorem vacPlant_orphan (x : Nat) (h : x < 0) : x = 5 := absurd h (Nat.not_lt_zero x)
+theorem vacPlant_witnessed (x : Nat) (h : 0 < x) : 1 ≤ x := h
+theorem vacPlant_witnessed_w : (1 : Nat) ≤ 3 := vacPlant_witnessed 3 (by decide)
+theorem vacPlant_exampleOnly (x : Nat) (h : 0 < x) : 0 < x + 1 := Nat.succ_pos x
+example : (0 : Nat) < 4 := vacPlant_exampleOnly 3 (by decide)
+theorem vacPlant_renameBase (x : Nat) (h : x < 0) : x = 6 := absurd h (Nat.not_lt_zero x)
+theorem vacPlant_renamed (x : Nat) (h : x < 0) : x = 6 := absurd h (Nat.not_lt_zero x)
+theorem vacPlant_changed (x : Nat) (h : x < 0) : x = 7 := absurd h (Nat.not_lt_zero x)
+private theorem vacPlant_privOrphan (x : Nat) (h : x < 0) : x = 8 := absurd h (Nat.not_lt_zero x)
+theorem vacPlant_subOrphan (x : {n : Nat // n < 0}) : x.1 = 5 := absurd x.2 (Nat.not_lt_zero _)
+def VacPlantHidden : Prop := ∀ x : Nat, x < 0 → x = 5
+theorem vacPlant_hidden : VacPlantHidden := fun x h => absurd h (Nat.not_lt_zero x)
+theorem vacPlant_closed : (2 : Nat) + 2 = 4 := rfl
+theorem vacPlant_ref (x : Nat) (h : x < 0) : False := absurd h (Nat.not_lt_zero x)
+
+-- TIER A: a bundle used as a hypothesis needs an inhabitant, a DECLARED-OPEN row, or a baseline row;
+-- and no refutation may match a use at its parameters.
+def VacBunSat (n : Nat) : Prop := 0 < n
+theorem vacBun_satInh : VacBunSat 1 := by unfold VacBunSat; decide
+theorem vacBun_useSat (n : Nat) (h : VacBunSat n) : 0 < n + 1 := Nat.succ_pos n
+def VacBunOpen (n : Nat) : Prop := n < 0
+theorem vacBun_useOpen (n : Nat) (h : VacBunOpen n) : n = 7 := absurd h (Nat.not_lt_zero n)
+def VacBunDeclared (n : Nat) : Prop := n < 0
+theorem vacBun_useDeclared (n : Nat) (h : VacBunDeclared n) : n = 9 := absurd h (Nat.not_lt_zero n)
+def VacBunOld (n : Nat) : Prop := n < 0
+theorem vacBun_useOld (n : Nat) (h : VacBunOld n) : n = 10 := absurd h (Nat.not_lt_zero n)
+def VacBunRef (n : Nat) : Prop := n < 0
+theorem vacBun_ref3 : ¬ VacBunRef 3 := Nat.not_lt_zero 3
+theorem vacBun_useRef3 (h : VacBunRef 3) : (0 : Nat) = 1 := absurd h (Nat.not_lt_zero 3)
+theorem vacBun_useRef4 (h : VacBunRef 4) : (0 : Nat) = 2 := absurd h (Nat.not_lt_zero 4)
+theorem vacBun_useRefOpen (n : Nat) (h : VacBunRef n) : n = 11 := absurd h (Nat.not_lt_zero n)
+theorem vacBun_useRefAll (h : ∀ q : Nat, VacBunRef q) : (0 : Nat) = 3 := absurd (h 0) (Nat.not_lt_zero 0)
+def VacBunEmpty (n : Nat) : Prop := n < 0
+theorem vacBun_empty (n : Nat) : ¬ VacBunEmpty n := Nat.not_lt_zero n
+theorem vacBun_useEmpty (n : Nat) (h : VacBunEmpty n) : n = 12 := absurd h (Nat.not_lt_zero n)
+def VacBunImp : Prop := (0 : Nat) = 1
+theorem vacBun_imp (h : VacBunImp) : False := absurd h (by unfold VacBunImp; decide)
+theorem vacBun_useImp (h : VacBunImp) : (1 : Nat) = 4 := absurd h (by unfold VacBunImp; decide)

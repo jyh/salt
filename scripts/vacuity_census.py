@@ -1,0 +1,466 @@
+#!/usr/bin/env python3
+"""O114: the vacuity census and gate for salt.
+
+A theorem is VACUOUS when its hypotheses can never all hold; the kernel accepts it like any other.
+This tool measures the corpus and gates new work in two tiers (design: METHODS §III.3 item 3, and
+the O114 design note):
+
+  TIER B, at the theorem: a NEW theorem that carries a hypothesis (a `Prop` binder, or a `Subtype`
+    binder) must be USED by some other declaration. A witness is such a use:
+        theorem T_witness : <T's conclusion at x₀> := T x₀ (by norm_num) (by decide)
+    An `example` is not a witness: it leaves nothing in the environment.
+  TIER A, at the definition: every BUNDLE (a `Salt` definition whose type ends in `Prop`) used as a
+    hypothesis head must have an unconditional inhabitant (`theorem B_sat : B p₀`), or a row in
+    `scripts/vacuity/DECLARED-OPEN.tsv`, or a row in the baseline list; and no unconditional
+    refutation (`¬ B p₁`) may match a hypothesis use at its parameters.
+
+Subcommands:
+  census --out PREFIX [--plants] [--no-salt]
+      Elaborate `scripts/vacuity/Census.lean.in` against the built environment; write
+      PREFIX-theorems.tsv and PREFIX-bundles.tsv. Locally through ../saltbuild.sh (the fleet lock);
+      in CI through `lake env lean`. The route is printed.
+  gate --head PREFIX [--base PREFIX] [--report-only] [--base-ref REF]
+      Read a census at the head and print every verdict. NEW = a statement hash absent from the
+      reference set: the base census (--base, main's table for the PR's base commit) united with
+      scripts/vacuity/baseline-theorems.tsv. Exit 1 on a RED (0 under --report-only), 2 when an
+      input cannot be read.
+  baseline --from PREFIX --commit SHA
+      Write the baseline files from a census at main. The 2026-12-01 ruling exempts the
+      existing corpus; after that the files only SHRINK (the gate's --base-ref arm checks it).
+  plants [--with-salt]
+      Red first: census the planted controls (scripts/vacuity/Plants.lean.in) and gate them against
+      a constructed base; every designed verdict must come back, each RED at its own plant.
+  selftest
+      The gate's logic on synthetic tables, no Lean: each red arm fires on its plant, and a mutant
+      of each arm is caught.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import os
+import re
+import resource
+import subprocess
+import time
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VDIR = os.path.join(ROOT, "scripts", "vacuity")
+TEMPLATE = os.path.join(VDIR, "Census.lean.in")
+PLANTS = os.path.join(VDIR, "Plants.lean.in")
+REGISTRY = os.path.join(VDIR, "DECLARED-OPEN.tsv")
+BL_THMS = os.path.join(VDIR, "baseline-theorems.tsv")
+BL_BUNS = os.path.join(VDIR, "baseline-bundles.tsv")
+
+LIMITS = """LIMITS (printed with every verdict):
+  - Satisfiability at one point, not non-degeneracy: a witness at a degenerate point passes.
+  - Data binders are assumed inhabited: an empty data type other than a Subtype is unseen.
+  - "Used" is not "satisfiable": a vacuous theorem used by another vacuous theorem passes Tier B;
+    Tier A cuts that chain at the bundles.
+  - Tier A reads a hypothesis's HEAD (after leading data binders): two satisfiable bundles that are
+    jointly empty (`B₁ x ∧ B₂ x`) pass; that case stays with review.
+  - A refutation matches only by its own data binders (wildcards) and equal closed arguments; an
+    open compound argument (`¬ B (n + 1)`) is not matched.
+  - The telescope unfolds `Salt` definitions only, never core or mathlib.
+  - Bundles are `Prop`-valued definitions; `Prop` structures and classes are not counted.
+  - The statement hash is `Expr.hash`, 32 bits: a renamed constant inside a statement changes it; a
+    toolchain change may change every hash (regenerate the baseline files then); and a new statement
+    whose hash collides with one of the ~16,000 baselined ones reads as not new (about 1 in 270,000).
+  - Without --base, NEW is read against the baseline files alone: a theorem landed after the
+    baseline commit that later loses its last use reads NEW.
+  - "Not vacuous, but practically so" has no gate (his ruling, 2026-12-01): an instance goes to him."""
+
+
+# ---------------------------------------------------------------- reading tables
+
+def read_tsv(path: str) -> list[dict[str, str]]:
+    with open(path, encoding="utf-8") as f:
+        lines = [ln for ln in f if ln.strip() and not ln.startswith("#")]
+    return list(csv.DictReader(lines, delimiter="\t"))
+
+
+def read_census(prefix: str) -> tuple[list[dict], list[dict]]:
+    thms = read_tsv(prefix + "-theorems.tsv")
+    buns = read_tsv(prefix + "-bundles.tsv")
+    for r in thms:
+        for k in ("nProp", "nSub", "hidden", "uses"):
+            r[k] = int(r[k])
+    for r in buns:
+        for k in ("arity", "uses", "usesClosed", "inhU", "inhC", "refU", "alarms"):
+            r[k] = int(r[k])
+    return thms, buns
+
+
+def read_registry(path: str) -> dict[str, dict]:
+    if not os.path.exists(path):
+        return {}
+    rows = read_tsv(path)
+    out = {}
+    for r in rows:
+        b = (r.get("bundle") or "").strip()
+        if not b:
+            continue
+        if not (r.get("source") or "").strip() or not (r.get("nondegeneracy") or "").strip():
+            raise SystemExit(f"vacuity: DECLARED-OPEN row for {b} lacks a source or a non-degeneracy note")
+        out[b] = r
+    return out
+
+
+def read_bl_theorems(path: str) -> set[str]:
+    if not os.path.exists(path):
+        return set()
+    return {r["tyHash"] for r in read_tsv(path)}
+
+
+def read_bl_bundles(path: str) -> set[str]:
+    if not os.path.exists(path):
+        return set()
+    return {r["bundle"] for r in read_tsv(path)}
+
+
+# ---------------------------------------------------------------- the gate
+
+def evaluate(head_thms, head_buns, ref_hashes, registry, bl_bundles):
+    """Pure verdict logic. Returns a dict of lists; every list is printed by the caller."""
+    red_b, unread = [], []
+    for r in head_thms:
+        if r["class"] == "FAIL":
+            unread.append(r)
+        elif r["class"] in ("H", "SUB") and r["uses"] == 0 and r["tyHash"] not in ref_hashes:
+            red_b.append(r)
+    red_a1, red_a2, stale_reg, stale_bl = [], [], [], []
+    used = {}
+    for b in head_buns:
+        used[b["bundle"]] = b
+        if b["alarms"] > 0:
+            red_a2.append(b)
+        if b["uses"] > 0 and b["inhU"] == 0 and b["bundle"] not in registry and b["bundle"] not in bl_bundles:
+            red_a1.append(b)
+    for name in sorted(registry):
+        b = used.get(name)
+        if b is None or b["uses"] == 0:
+            stale_reg.append((name, "not used as a hypothesis at the head"))
+        elif b["inhU"] > 0:
+            stale_reg.append((name, f"now inhabited ({b['sampleInh']})"))
+    for name in sorted(bl_bundles):
+        b = used.get(name)
+        if b is None or b["uses"] == 0:
+            stale_bl.append((name, "not used as a hypothesis at the head"))
+        elif b["inhU"] > 0:
+            stale_bl.append((name, f"now inhabited ({b['sampleInh']})"))
+    return {"red_b": red_b, "unread": unread, "red_a1": red_a1, "red_a2": red_a2,
+            "stale_reg": stale_reg, "stale_bl": stale_bl}
+
+
+def ratchet(base_ref: str) -> list[str]:
+    """The baseline files only shrink: lines present now and absent at base_ref are RED."""
+    added = []
+    for path in (BL_THMS, BL_BUNS):
+        rel = os.path.relpath(path, ROOT)
+        ok = subprocess.run(["git", "-C", ROOT, "rev-parse", "--verify", "--quiet", f"{base_ref}^{{commit}}"],
+                            capture_output=True, text=True)
+        if ok.returncode != 0:
+            added.append(f"{rel}: the base ref {base_ref} does not resolve")
+            continue
+        p = subprocess.run(["git", "-C", ROOT, "show", f"{base_ref}:{rel}"], capture_output=True, text=True)
+        if p.returncode != 0:
+            # the base is a real commit and the file is not in it: this range INTRODUCES the list
+            print(f"INTRODUCED {rel}: absent at {base_ref}, so this range writes the first list (not a ratchet red)")
+            continue
+        old = {ln for ln in p.stdout.splitlines() if ln and not ln.startswith("#")}
+        with open(path, encoding="utf-8") as f:
+            new = [ln.rstrip("\n") for ln in f if ln.strip() and not ln.startswith("#")]
+        for ln in new:
+            if ln not in old:
+                added.append(f"{rel}: line added since {base_ref}: {ln[:160]}")
+    return added
+
+
+def witness_template(r: dict) -> str:
+    u = r["user"].split(".")[-1]
+    return f"theorem {u}_witness : <its conclusion at a concrete point> := {r['user']} <args> (by norm_num)"
+
+
+def cmd_gate(a) -> int:
+    try:
+        head_thms, head_buns = read_census(a.head)
+        ref = read_bl_theorems(a.baseline_theorems)
+        reference = f"baseline ({len(ref)} statement hashes, {os.path.relpath(a.baseline_theorems, ROOT)})"
+        if a.base:
+            base_thms, _ = read_census(a.base)
+            ref |= {r["tyHash"] for r in base_thms}
+            reference += f" + base census {a.base} ({len(base_thms)} rows)"
+        else:
+            reference += " ONLY (no --base: see the last limit)"
+        registry = read_registry(a.registry)
+        bl_buns = read_bl_bundles(a.baseline_bundles)
+    except (OSError, KeyError, ValueError) as e:
+        print(f"vacuity gate: UNMEASURED: cannot read an input: {e}")
+        return 2
+    v = evaluate(head_thms, head_buns, ref, registry, bl_buns)
+    print(f"vacuity gate: head {a.head}; reference: {reference}")
+    print(f"vacuity gate: {len(head_thms)} theorem rows, {len(head_buns)} bundle rows, "
+          f"{len(registry)} DECLARED-OPEN rows, {len(bl_buns)} baselined bundles")
+    for r in v["red_b"]:
+        print(f"RED B  {r['user']} ({r['module']}): a new {r['class']} theorem with no use. Add a witness, e.g.\n"
+              f"         {witness_template(r)}")
+    for b in v["red_a1"]:
+        print(f"RED A1 {b['bundle']} ({b['module']}): used as a hypothesis {b['uses']}x (e.g. {b['sampleUse']}), "
+              f"no unconditional inhabitant, no DECLARED-OPEN row. Add `theorem …_sat : {b['bundle']} <p₀>` "
+              f"or a row in {os.path.relpath(a.registry, ROOT)}")
+    for b in v["red_a2"]:
+        print(f"RED A2 {b['bundle']} ({b['module']}): {b['alarms']} hypothesis use(s) refuted AT THEIR PARAMETERS "
+              f"(e.g. {b['sampleAlarm']} against {b['sampleRef']}): every theorem on such a use is vacuous")
+    for r in v["unread"]:
+        print(f"UNREAD {r['user']} ({r['module']}): the census could not read its telescope (not judged)")
+    for name, why in v["stale_reg"]:
+        print(f"STALE  DECLARED-OPEN {name}: {why}")
+    for name, why in v["stale_bl"]:
+        print(f"STALE  baseline bundle {name}: {why} (prune the row: the list only shrinks)")
+    nred = len(v["red_b"]) + len(v["red_a1"]) + len(v["red_a2"])
+    if a.base_ref:
+        added = ratchet(a.base_ref)
+        for ln in added:
+            print(f"RED R  {ln}")
+        nred += len(added)
+    print(LIMITS)
+    verdict = "RED" if nred else "GREEN"
+    print(f"vacuity gate: {verdict}: B={len(v['red_b'])} A1={len(v['red_a1'])} A2={len(v['red_a2'])}"
+          f"{' R=' + str(nred - len(v['red_b']) - len(v['red_a1']) - len(v['red_a2'])) if a.base_ref else ''}"
+          f" unread={len(v['unread'])} stale={len(v['stale_reg']) + len(v['stale_bl'])}"
+          f"{' (REPORT-ONLY: exit 0)' if a.report_only and nred else ''}")
+    return 0 if (nred == 0 or a.report_only) else 1
+
+
+# ---------------------------------------------------------------- running the census
+
+def run_census(out: str, plants: bool, salt: bool, root: str = ROOT) -> int:
+    with open(TEMPLATE, encoding="utf-8") as f:
+        src = f.read()
+    plant_src = ""
+    if plants:
+        with open(PLANTS, encoding="utf-8") as f:
+            plant_src = f.read()
+    if "--@PLANTS@" not in src or '"@OUT@"' not in src:
+        print("vacuity census: the template lost a marker (--@PLANTS@ or @OUT@)")
+        return 2
+    src = src.replace("--@PLANTS@", plant_src).replace('"@OUT@"', '"' + os.path.abspath(out) + '"')
+    if not salt:
+        src = src.replace("import Salt\n", "", 1)
+    fd, scratch = tempfile.mkstemp(prefix="ScratchVacuity", suffix=".lean", dir=root)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(src)
+    # Every Lean invocation on a fleet box goes through ../saltbuild.sh (the fleet lock and caps); CI
+    # has no wrapper and runs lake directly. The route is printed, as blueprint_lint does.
+    wrapper = os.path.normpath(os.path.join(root, os.pardir, "saltbuild.sh"))
+    if os.access(wrapper, os.X_OK):
+        cmd = [wrapper, os.path.basename(scratch)]
+        print(f"vacuity census: via {wrapper} in {root}")
+    else:
+        lake = os.path.expanduser("~/.elan/bin/lake")
+        cmd = [lake if os.path.exists(lake) else "lake", "env", "lean", os.path.basename(scratch)]
+        print(f"vacuity census: via bare {cmd[0]} (no ../saltbuild.sh here; expected in CI)")
+    t0 = time.monotonic()
+    try:
+        p = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
+    finally:
+        os.unlink(scratch)
+    secs = time.monotonic() - t0
+    # ru_maxrss of the largest waited-for descendant: bytes on macOS, KiB on Linux
+    rss = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+    gib = rss / 2**30 if sys.platform == "darwin" else rss / 2**20
+    text = p.stdout + p.stderr
+    for ln in text.splitlines():
+        if ln.startswith("VAC ") or "saltbuild EXIT=" in ln or re.search(r":[0-9]+:[0-9]+: error(\([^)]*\))?:|^error: .*:[0-9]+:[0-9]+:", ln):
+            print(ln)
+    tagged = len(re.findall(r":[0-9]+:[0-9]+: error(\([^)]*\))?:|^error: .*:[0-9]+:[0-9]+:", text, re.M))
+    m = re.search(r"saltbuild EXIT=(\d+)", text)
+    rc = int(m.group(1)) if m else p.returncode
+    print(f"vacuity census: rc={rc} tagged-errors={tagged} (plain 'error' lines: {text.count('error')}); "
+          f"wall {secs:.0f} s, peak child RSS {gib:.2f} GiB (the largest process the run waited for)")
+    ok = rc == 0 and tagged == 0 and os.path.exists(out + "-theorems.tsv") and os.path.exists(out + "-bundles.tsv")
+    if not ok:
+        print("vacuity census: FAILED (the tables were not written by a clean run)")
+        print(text[-4000:])
+    return 0 if ok else 1
+
+
+def cmd_census(a) -> int:
+    return run_census(a.out, a.plants, not a.no_salt, os.path.abspath(a.root))
+
+
+def cmd_baseline(a) -> int:
+    thms, buns = read_census(a.src)
+    planted = sum(1 for r in thms if r["module"] == "PLANTS") + sum(1 for b in buns if b["module"] == "PLANTS")
+    thms = [r for r in thms if r["module"] != "PLANTS"]
+    buns = [b for b in buns if b["module"] != "PLANTS"]
+    if planted:
+        print(f"vacuity baseline: {planted} PLANTS rows left out")
+    hdr = (f"# O114 baseline list, from the vacuity census at salt {a.commit}. It ONLY SHRINKS:\n"
+           f"# the gate's --base-ref arm refuses an added line. Regenerate it only on a toolchain change.\n"
+           + "".join(f"# {n}\n" for n in (a.note or [])))
+    rows = sorted({(r["tyHash"], r["user"]) for r in thms if r["class"] in ("H", "SUB")}, key=lambda t: (t[1], t[0]))
+    with open(BL_THMS, "w", encoding="utf-8") as f:
+        f.write(hdr + "tyHash\tname\n")
+        for h, n in rows:
+            f.write(f"{h}\t{n}\n")
+    brows = sorted((b for b in buns if b["uses"] > 0 and b["inhU"] == 0), key=lambda b: b["bundle"])
+    with open(BL_BUNS, "w", encoding="utf-8") as f:
+        f.write(hdr + "bundle\tuses\tinhC\n")
+        for b in brows:
+            f.write(f"{b['bundle']}\t{b['uses']}\t{b['inhC']}\n")
+    print(f"vacuity baseline: {len(rows)} theorem rows, {len(brows)} bundle rows, at {a.commit}")
+    return 0
+
+
+# ---------------------------------------------------------------- red first
+
+# The DESIGNED verdicts of the plants, written before any run (scripts/vacuity/Plants.lean.in).
+PLANT_NEW = {"vacPlant_orphan", "vacPlant_witnessed", "vacPlant_exampleOnly", "vacPlant_renamed",
+             "vacPlant_changed", "vacPlant_privOrphan", "vacPlant_subOrphan", "vacPlant_hidden"}
+PLANT_EXPECT = {
+    "red_b": {"vacPlant_orphan", "vacPlant_exampleOnly", "vacPlant_changed", "vacPlant_privOrphan",
+              "vacPlant_subOrphan", "vacPlant_hidden"},
+    "red_a1": {"VacBunOpen"},
+    "red_a2": {"VacBunRef": 2, "VacBunEmpty": 1, "VacBunImp": 1},
+    "class": {"vacPlant_orphan": "H", "vacPlant_subOrphan": "SUB", "vacPlant_hidden": "H",
+              "vacPlant_privOrphan": "H", "vacPlant_witnessed": "H"},
+    "absent": {"vacPlant_closed", "vacPlant_ref", "vacPlant_witnessed_w", "vacBun_satInh", "vacBun_imp"},
+    "uses": {"vacPlant_witnessed": 1, "vacPlant_exampleOnly": 0},
+}
+PLANT_REGISTRY = {b: {"bundle": b, "kind": "OPEN", "source": "plant", "nondegeneracy": "plant"}
+                  for b in ("VacBunDeclared", "VacBunRef", "VacBunEmpty", "VacBunImp")}
+PLANT_BL_BUNDLES = {"VacBunOld"}
+
+
+def check_plants(thms, buns) -> list[str]:
+    """Gate the plants against a CONSTRUCTED base and compare with PLANT_EXPECT. Returns failures."""
+    pt = [r for r in thms if r["module"] == "PLANTS"]
+    pb = [b for b in buns if b["module"] == "PLANTS"]
+    byuser = {r["user"]: r for r in pt}
+    bad = []
+    for n, c in PLANT_EXPECT["class"].items():
+        if byuser.get(n, {}).get("class") != c:
+            bad.append(f"class {n}: expected {c}, read {byuser.get(n, {}).get('class')}")
+    for n in PLANT_EXPECT["absent"]:
+        if n in byuser:
+            bad.append(f"{n} should not be a table row (class {byuser[n]['class']})")
+    for n, u in PLANT_EXPECT["uses"].items():
+        if byuser.get(n, {}).get("uses") != u:
+            bad.append(f"uses {n}: expected {u}, read {byuser.get(n, {}).get('uses')}")
+    rb = byuser.get("vacPlant_renameBase")
+    if rb is None or byuser.get("vacPlant_renamed", {}).get("tyHash") != rb["tyHash"]:
+        bad.append("the rename pair does not share a statement hash: the rename plant tests nothing")
+    # the base: every plant except the NEW ones; the rename's old name; the changed theorem's old hash
+    base = {r["tyHash"] for r in pt if r["user"] not in PLANT_NEW}
+    head = [r for r in pt if r["user"] != "vacPlant_renameBase"]
+    if byuser.get("vacPlant_changed", {}).get("tyHash") in base:
+        bad.append("vacPlant_changed's hash is in the base: the changed-statement plant tests nothing")
+    v = evaluate(head, pb, base, PLANT_REGISTRY, PLANT_BL_BUNDLES)
+    got_b = {r["user"] for r in v["red_b"]}
+    if got_b != PLANT_EXPECT["red_b"]:
+        bad.append(f"RED B: expected {sorted(PLANT_EXPECT['red_b'])}, read {sorted(got_b)}")
+    got_a1 = {b["bundle"] for b in v["red_a1"]}
+    if got_a1 != PLANT_EXPECT["red_a1"]:
+        bad.append(f"RED A1: expected {sorted(PLANT_EXPECT['red_a1'])}, read {sorted(got_a1)}")
+    got_a2 = {b["bundle"]: b["alarms"] for b in v["red_a2"]}
+    if got_a2 != PLANT_EXPECT["red_a2"]:
+        bad.append(f"RED A2: expected {PLANT_EXPECT['red_a2']}, read {got_a2}")
+    print(f"vacuity plants: RED B {sorted(got_b)}; RED A1 {sorted(got_a1)}; RED A2 {got_a2}; "
+          f"stale {v['stale_reg'] + v['stale_bl']}")
+    return bad
+
+
+def cmd_plants(a) -> int:
+    if a.src:
+        out = a.src  # a census already run with --plants: judge its PLANTS rows
+    else:
+        out = os.path.join(tempfile.mkdtemp(prefix="vacuity-plants-"), "plants")
+        rc = run_census(out, plants=True, salt=a.with_salt)
+        if rc != 0:
+            return rc
+    thms, buns = read_census(out)
+    bad = check_plants(thms, buns)
+    for b in bad:
+        print(f"PLANT FAIL {b}")
+    print(f"vacuity plants: {'PASS' if not bad else 'FAIL'} ({len(bad)} failures); tables at {out}-*.tsv")
+    return 0 if not bad else 1
+
+
+def cmd_selftest(_a) -> int:
+    """Each arm on a synthetic table, then a mutant of each arm: the arm must fire, the mutant must not."""
+    T = lambda u, c, uses, h: {"user": u, "name": u, "module": "M", "class": c, "nProp": 1, "nSub": 0,
+                               "hidden": 0, "uses": uses, "tyHash": h}
+    B = lambda n, uses, inh, alarms: {"bundle": n, "module": "M", "arity": 1, "uses": uses, "usesClosed": 0,
+                                      "inhU": inh, "inhC": 0, "refU": 1 if alarms else 0, "alarms": alarms,
+                                      "sampleUse": "u", "sampleInh": "i" if inh else "", "sampleRef": "r",
+                                      "sampleAlarm": "a" if alarms else ""}
+    thms = [T("new_orphan", "H", 0, "1"), T("old_orphan", "H", 0, "2"), T("new_used", "H", 3, "3"),
+            T("sub_orphan", "SUB", 0, "4"), T("unread", "FAIL", 0, "5")]
+    buns = [B("Open", 2, 0, 0), B("Inh", 2, 1, 0), B("Decl", 1, 0, 0), B("Old", 1, 0, 0), B("Refd", 1, 0, 1),
+            B("GoneDecl", 0, 0, 0)]
+    reg = {"Decl": {}, "Refd": {}, "GoneDecl": {}}
+    v = evaluate(thms, buns, {"2"}, reg, {"Old"})
+    fails = []
+    want = {"red_b": {"new_orphan", "sub_orphan"}, "red_a1": {"Open"}, "red_a2": {"Refd"}, "unread": {"unread"}}
+    got = {"red_b": {r["user"] for r in v["red_b"]}, "red_a1": {b["bundle"] for b in v["red_a1"]},
+           "red_a2": {b["bundle"] for b in v["red_a2"]}, "unread": {r["user"] for r in v["unread"]}}
+    for k in want:
+        if want[k] != got[k]:
+            fails.append(f"{k}: expected {sorted(want[k])}, read {sorted(got[k])}")
+    if [n for n, _ in v["stale_reg"]] != ["GoneDecl"]:
+        fails.append(f"stale registry: expected ['GoneDecl'], read {v['stale_reg']}")
+    # mutants: drop the reference set (old_orphan must turn RED), the registry (Decl must), the baseline (Old must)
+    m1 = evaluate(thms, buns, set(), reg, {"Old"})
+    if "old_orphan" not in {r["user"] for r in m1["red_b"]}:
+        fails.append("mutant 1 (empty reference): old_orphan stayed green")
+    m2 = evaluate(thms, buns, {"2"}, {}, {"Old"})
+    if "Decl" not in {b["bundle"] for b in m2["red_a1"]}:
+        fails.append("mutant 2 (empty registry): Decl stayed green")
+    m3 = evaluate(thms, buns, {"2"}, reg, set())
+    if "Old" not in {b["bundle"] for b in m3["red_a1"]}:
+        fails.append("mutant 3 (empty baseline): Old stayed green")
+    for f in fails:
+        print(f"SELFTEST FAIL {f}")
+    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (4 arms, 3 mutants)")
+    return 0 if not fails else 1
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    c = sp.add_parser("census")
+    c.add_argument("--out", required=True)
+    c.add_argument("--plants", action="store_true")
+    c.add_argument("--no-salt", action="store_true")
+    c.add_argument("--root", default=ROOT, help="the salt tree whose BUILT environment is read (default: this one)")
+    c.set_defaults(fn=cmd_census)
+    g = sp.add_parser("gate")
+    g.add_argument("--head", required=True)
+    g.add_argument("--base")
+    g.add_argument("--registry", default=REGISTRY)
+    g.add_argument("--baseline-theorems", default=BL_THMS)
+    g.add_argument("--baseline-bundles", default=BL_BUNS)
+    g.add_argument("--report-only", action="store_true")
+    g.add_argument("--base-ref")
+    g.set_defaults(fn=cmd_gate)
+    f = sp.add_parser("baseline")
+    f.add_argument("--from", dest="src", required=True)
+    f.add_argument("--commit", required=True)
+    f.add_argument("--note", action="append", help="a header line (repeatable): what the commit is, relative to main")
+    f.set_defaults(fn=cmd_baseline)
+    p = sp.add_parser("plants")
+    p.add_argument("--with-salt", action="store_true")
+    p.add_argument("--from", dest="src", help="judge the PLANTS rows of a census already run with --plants")
+    p.set_defaults(fn=cmd_plants)
+    s = sp.add_parser("selftest")
+    s.set_defaults(fn=cmd_selftest)
+    a = ap.parse_args()
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
