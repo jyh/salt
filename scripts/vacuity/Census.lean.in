@@ -232,6 +232,26 @@ partial def conclHeads (e : Expr) : MetaM (Array Name) := do
     | some c => return #[c]
     | none => return #[]
 
+/-- The type and value of a numeral of a characteristic-zero type (`ℕ`, `ℤ`, `ℚ`, `ℝ`, `ℂ`), if `e` is one.
+A numeral of any other type (`ZMod n`, `Fin n`) is not read: there `0` and `3` can be equal. -/
+def charZeroNumeral? (e : Expr) : Option (Name × Nat) :=
+  match e.consumeMData with
+  | .lit (.natVal n) => some (`Nat, n)
+  | e =>
+    if e.isAppOfArity ``OfNat.ofNat 3 then
+      match e.getAppArgs[0]!.consumeMData.constName?, e.getAppArgs[1]!.consumeMData with
+      | some ty, .lit (.natVal n) =>
+        if [`Nat, `Int, `Rat, `Real, `Complex].contains ty then some (ty, n) else none
+      | _, _ => none
+    else none
+
+/-- Two use arguments that are PROVABLY different: numerals of one characteristic-zero type with
+different values. Anything else (`3` and `2 + 1`, two binders, a `ZMod` numeral) is not decided. -/
+def provablyDifferent (a b : Expr) : Bool :=
+  match charZeroNumeral? a, charZeroNumeral? b with
+  | some (t, m), some (u, n) => t == u && m != n
+  | _, _ => false
+
 /-- Does a refutation pattern match a use `c args` (with `wild` marking stripped-binder args)? -/
 def patMatch (p : RefPat) (args : Array Expr) (wild : Array Bool) : Bool :=
   p.args.size == args.size &&
@@ -239,11 +259,11 @@ def patMatch (p : RefPat) (args : Array Expr) (wild : Array Bool) : Bool :=
       match p.args[i]! with
       | none => true
       | some e => wild[i]! || (!args[i]!.hasFVar && args[i]! == e)) &&
-    -- a binder repeated in the refutation (`¬ R n n`): two of its positions whose use arguments are both CLOSED
-    -- must be equal (`R 3 4` is not refuted); an open argument there still matches (a false alarm, never a missed one)
+    -- a binder repeated in the refutation (`¬ R n n`): the match is declined only when two of its positions
+    -- hold PROVABLY different use arguments (`R 3 4`); anything undecided matches (a false alarm, never a missed one)
     ((List.range args.size).all fun i => (List.range args.size).all fun j =>
       decide (j ≤ i) || p.bind.getD i 0 == 0 || p.bind.getD i 0 != p.bind.getD j 0 ||
-        wild[i]! || wild[j]! || args[i]!.hasFVar || args[j]!.hasFVar || args[i]! == args[j]!)
+        !provablyDifferent args[i]! args[j]!)
 
 structure TRow where
   cls : String := "U"

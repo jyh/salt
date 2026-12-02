@@ -143,3 +143,13 @@ theorem vacBun_neInh : VacBunNe 0 1 := Nat.zero_ne_one
 theorem vacBun_refNe (n : Nat) : ¬ VacBunNe n n := fun h => h rfl
 theorem vacBun_useNe (h : VacBunNe 3 4) : (0 : Nat) = 0 + 0 := rfl
 theorem vacBun_useNeDiag (h : VacBunNe 5 5) : (0 : Nat) = 22 := False.elim (h rfl)
+-- G1: a closed pair written differently but equal is on the diagonal, so it alarms
+theorem vacBun_useNeSum (h : VacBunNe 3 (2 + 1)) : (0 : Nat) = 23 := False.elim (h rfl)
+-- G3: an open use is not decided, so it alarms (a false alarm, never a missed one)
+theorem vacBun_useNeOpen (x y : Nat) (h : VacBunNe x y) : x + 0 = x := Nat.add_zero x
+-- G2: two DIFFERENT binders stay independent: `¬ VacBunTri n m n` refutes (1, 7, 1), not (1, 1, 2)
+def VacBunTri (a b c : Nat) : Prop := a ≠ c
+theorem vacBun_triInh : VacBunTri 0 0 1 := Nat.zero_ne_one
+theorem vacBun_refTri (n m : Nat) : ¬ VacBunTri n m n := fun h => h rfl
+theorem vacBun_useTri (h : VacBunTri 1 7 1) : (0 : Nat) = 24 := False.elim (h rfl)
+theorem vacBun_useTriOff (h : VacBunTri 1 1 2) : (2 : Nat) = 1 + 1 := rfl
