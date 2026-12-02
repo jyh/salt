@@ -25708,7 +25708,7 @@ A number beside the derivation, from a sieve to `10^8` (the same sieve gives `π
 `440312` twin pairs below `10^8`). At `x = 10^8` the sum is `3,643,903.6`; `twinC2·x/log x` is
 `3,583,807.9`; the integral gives `3,644,954.0`. The sum is `60,095.7` above the first, about 7.3 times
 `log x·√(pairs in the window)`, and `1,050.4` below the second, about 0.13 times. At `x = 3·10^7` the
-three are `1,170,329.2`, `1,150,327.6` and `1,171,362.5`. Five points bound no limit: the finding
+three are `1,170,329.2`, `1,150,327.6` and `1,171,362.5`. Two points bound no limit: the finding
 stands on the conjecture's second-order term, and the table only shows which curve the data sit on.
 
 What stood and what changed. The two implications were and are kernel-checked, and their proof used

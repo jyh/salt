@@ -97,10 +97,10 @@ the same `N(T)` zero-density stack and does not route through the sieve interfac
 
 ## Anti-vacuity (Part III discipline)
 
-`twinC2_pos` closes the zero-main-term alarm AND the C2 junk-default trap.  The error
-half of `TwinTypeII` is not vacuously false: the landed upper bound
-`windowed_bilinear_BV_sqrtD` (`Chen/WindowedBVStatement.lean`) already controls the
-`‖·‖` side, so the NEW content is strictly the asymptotic-lower main term.  R4 (the
+`twinC2_pos` closes the zero-main-term alarm AND the C2 junk-default trap.  Both halves
+of `TwinTypeII` are open.  No landed theorem bounds `p1PrimeSum` above: the landed
+`windowed_bilinear_BV_sqrtD` (`Chen/WindowedBVStatement.lean`) bounds a bilinear AP
+discrepancy, another object; a sieve bound is a constant multiple of the main term.  R4 (the
 too-good-to-be-true tripwire): `TwinB_min` is a DISTRIBUTIONAL premise (a two-sided
 asymptotic for the carrier, with no saving asked), never a raw "`p1PrimeSum` is large";
 nothing here proves it, and the landed carrier is inhabited only at a toy point
