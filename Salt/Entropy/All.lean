@@ -391,7 +391,7 @@ open Salt.Tactic in
 replayed verbatim here (its per-prime machinery reached with `open private`, so
 `GoldbachEnergyHsq2` is untouched) against the numeral `exp 40`, via mathlib's
 `hasSum_zeta_two` and `Real.pi_lt_d6`.  The exported ceiling is
-`32·exp 40·(2^35)²·500^10 ≤ 2^5·3^40·2^70·500^10 ≈ 2^228.2` — ~310 bits under the rider. -/
+`32·exp 40·(2^35)²·500^10 ≤ 2^5·3^40·2^70·500^10 ≤ 2^228.2` — ~310 bits under the rider. -/
 open Salt.Tactic in
 #audit_axioms Salt.Entropy.Chowla.hFac2_lcm_sum_le_exp40
   Salt.Entropy.Chowla.hFac2_lcm_sum_le_bounded
