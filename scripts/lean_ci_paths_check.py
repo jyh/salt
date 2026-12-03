@@ -56,6 +56,8 @@ FIXTURES = [  # (files, expected)
     (["scripts/blueprint_lint.py"], "RUN"),
     (["scripts/vacuity_census.py"], "RUN"), (["scripts/vacuity/baseline-theorems.tsv"], "RUN"),
     (["scripts/vacuity/Census.lean.in"], "RUN"), (["scripts/vacuity_helper.py"], "SKIP"),
+    # the free-constant gate is a TEXT check run by the Docs gates: an edit of its baseline or its script starts no Lean build
+    (["scripts/free_constants_baseline.tsv"], "SKIP"), (["scripts/check_free_constants.py"], "SKIP"),
     ([".github/workflows/lean_action_ci.yml"], "RUN"),
     ([".github/workflows/scrub.yml"], "SKIP"),
     (["README.md", "LICENSE"], "SKIP"),
