@@ -97,6 +97,8 @@ import Salt.MaynardK.WinCore105
 import Salt.Maynard.GehWindowPnt
 import Salt.Twelve.InnerS1
 import Salt.Twelve.FstarNorm
+import Salt.Chen.TripleCount
+import Salt.Twelve.WindowPNTDischarge
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -2596,6 +2598,119 @@ theorem s1InnerBoundM_witness_at (R : ℕ) :
 
 end S1InnerWitness
 
+/-! ## Batch 27: `PiAsymp`, the prime number theorem, from the corpus's own `ψ` bound
+
+`PiAsymp` is a hypothesis of `windowPNT_of_piAsymp` and `gaps_le_twelve_of_piAsymp`. Its witness
+assembles parts that already exist. The corpus's `psiTot_pnt` (unconditional, from the
+Siegel–Walfisz gate) gives `ψ(x) − x = o(x)`. Mathlib's `isBigO_psi_sub_theta_sqrt` moves that to
+`θ`. Mathlib's `primeCounting_sub_theta_div_log_isBigO` gives `π(x) − θ(x)/log x = O(x / log² x)`,
+which is `o(x / log x)`. The use is `windowPNT_of_piAsymp`, whose only hypothesis is this one. -/
+
+section PiAsympWitness
+
+open Asymptotics Filter
+
+/-- Mathlib's `ψ` at a real `x` is the corpus's `psiTot` at `⌊x⌋₊`. -/
+theorem chebyshevPsi_eq_psiTot (x : ℝ) : Chebyshev.psi x = Salt.LS.psiTot ⌊x⌋₊ := by
+  have h : Finset.Ioc 0 ⌊x⌋₊ = Finset.Icc 1 ⌊x⌋₊ := by
+    ext n
+    simp only [Finset.mem_Ioc, Finset.mem_Icc]
+    omega
+  rw [Chebyshev.psi, Salt.LS.psiTot, h]
+
+/-- `ψ(x) − x = o(x)`, from the corpus's `psiTot_pnt`. -/
+theorem chebyshevPsi_sub_isLittleO :
+    (fun x : ℝ => Chebyshev.psi x - x) =o[atTop] (fun x : ℝ => x) := by
+  obtain ⟨K, hK0, hK⟩ := Salt.Chen.psiTot_pnt
+  rw [isLittleO_iff]
+  intro ε hε
+  have hεne : ε ≠ 0 := hε.ne'
+  have hεL : ε / 2 * (2 * (K + 1) / ε) = K + 1 := by field
+  have hε2 : ε / 2 * (2 / ε) = 1 := by field
+  filter_upwards [eventually_ge_atTop (Real.exp (2 * (K + 1) / ε) + 1),
+    eventually_ge_atTop (2 / ε), eventually_ge_atTop (4 : ℝ)] with x hxL hx2 hx4
+  have hx0 : 0 ≤ x := by linarith
+  have hn3 : 3 ≤ ⌊x⌋₊ := Nat.le_floor (by norm_num; linarith)
+  have hnle : (⌊x⌋₊ : ℝ) ≤ x := Nat.floor_le hx0
+  have hngt : x - 1 < (⌊x⌋₊ : ℝ) := Nat.sub_one_lt_floor x
+  have hx1pos : 0 < x - 1 := by linarith
+  have hlogx1 : 2 * (K + 1) / ε ≤ Real.log (x - 1) := by
+    rw [Real.le_log_iff_exp_le hx1pos]
+    linarith
+  have hKpos : 0 < 2 * (K + 1) / ε := div_pos (by linarith) hε
+  have hlogpos : 0 < Real.log (x - 1) := lt_of_lt_of_le hKpos hlogx1
+  have hlogn : Real.log (x - 1) ≤ Real.log ⌊x⌋₊ := Real.log_le_log hx1pos hngt.le
+  have hlnpos : 0 < Real.log ⌊x⌋₊ := lt_of_lt_of_le hlogpos hlogn
+  have hpsi := hK ⌊x⌋₊ hn3
+  have hb1 : K * ⌊x⌋₊ / Real.log ⌊x⌋₊ ≤ K * x / Real.log (x - 1) := by
+    rw [div_le_div_iff₀ hlnpos hlogpos]
+    have h1 : K * ⌊x⌋₊ * Real.log (x - 1) ≤ K * x * Real.log (x - 1) :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hnle hK0) hlogpos.le
+    have h2 : K * x * Real.log (x - 1) ≤ K * x * Real.log ⌊x⌋₊ :=
+      mul_le_mul_of_nonneg_left hlogn (mul_nonneg hK0 hx0)
+    exact le_trans h1 h2
+  have hb2 : K * x / Real.log (x - 1) ≤ ε / 2 * x := by
+    rw [div_le_iff₀ hlogpos]
+    have h3 : K + 1 ≤ ε / 2 * Real.log (x - 1) := by
+      calc K + 1 = ε / 2 * (2 * (K + 1) / ε) := hεL.symm
+        _ ≤ ε / 2 * Real.log (x - 1) := mul_le_mul_of_nonneg_left hlogx1 (by linarith)
+    linarith [mul_le_mul_of_nonneg_right h3 hx0]
+  have hb3 : 1 ≤ ε / 2 * x := by
+    calc (1 : ℝ) = ε / 2 * (2 / ε) := hε2.symm
+      _ ≤ ε / 2 * x := mul_le_mul_of_nonneg_left hx2 (by linarith)
+  rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hx0, chebyshevPsi_eq_psiTot]
+  obtain ⟨h1, h2⟩ := abs_le.mp hpsi
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- `θ(x) − x = o(x)`: the previous step and Mathlib's `ψ − θ = O(√x)`. -/
+theorem chebyshevTheta_sub_isLittleO :
+    (fun x : ℝ => Chebyshev.theta x - x) =o[atTop] (fun x : ℝ => x) := by
+  have hsqrt : Real.sqrt =o[atTop] (fun x : ℝ => x) := by
+    rw [isLittleO_iff]
+    intro ε hε
+    filter_upwards [eventually_ge_atTop (1 / ε ^ 2), eventually_gt_atTop (0 : ℝ)] with x hx hx0
+    rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg x), abs_of_pos hx0]
+    have hs : 1 / ε ≤ Real.sqrt x := by
+      rw [show 1 / ε = Real.sqrt ((1 / ε) ^ 2) by rw [Real.sqrt_sq (one_div_pos.mpr hε).le]]
+      exact Real.sqrt_le_sqrt (by rwa [div_pow, one_pow])
+    have h1 : 1 ≤ ε * Real.sqrt x := by
+      rw [div_le_iff₀ hε] at hs
+      linarith
+    have hsq : Real.sqrt x * Real.sqrt x = x := Real.mul_self_sqrt hx0.le
+    calc Real.sqrt x = Real.sqrt x * 1 := (mul_one _).symm
+      _ ≤ Real.sqrt x * (ε * Real.sqrt x) := mul_le_mul_of_nonneg_left h1 (Real.sqrt_nonneg x)
+      _ = ε * (Real.sqrt x * Real.sqrt x) := by ring
+      _ = ε * x := by rw [hsq]
+  have h1 : (fun x : ℝ => Chebyshev.psi x - Chebyshev.theta x) =o[atTop] (fun x : ℝ => x) :=
+    Chebyshev.isBigO_psi_sub_theta_sqrt.trans_isLittleO hsqrt
+  exact (chebyshevPsi_sub_isLittleO.sub h1).congr (fun x => by ring) (fun _ => rfl)
+
+/-- **`PiAsymp` holds**: `π(⌊x⌋₊) ~ x / log x`. -/
+theorem piAsymp_witness : Salt.Twelve.PiAsymp := by
+  have hsq : (fun x : ℝ => x / Real.log x ^ 2) =o[atTop] (fun x : ℝ => x / Real.log x) := by
+    refine isLittleO_iff_tendsto' (by simp) |>.mpr ?_
+    refine Tendsto.congr' (f₁ := fun x ↦ (Real.log x)⁻¹) ?_
+      Real.tendsto_log_atTop.inv_tendsto_atTop
+    filter_upwards [eventually_gt_atTop 0] with x _
+    field
+  have hA : (fun x : ℝ => (Nat.primeCounting ⌊x⌋₊ : ℝ) - Chebyshev.theta x / Real.log x)
+      =o[atTop] (fun x : ℝ => x / Real.log x) :=
+    Chebyshev.primeCounting_sub_theta_div_log_isBigO.trans_isLittleO hsq
+  have hB : (fun x : ℝ => (Chebyshev.theta x - x) / Real.log x)
+      =o[atTop] (fun x : ℝ => x / Real.log x) :=
+    (chebyshevTheta_sub_isLittleO.mul_isBigO
+      (isBigO_refl (fun x : ℝ => (Real.log x)⁻¹) atTop)).congr
+      (fun x => (div_eq_mul_inv _ _).symm) (fun x => (div_eq_mul_inv _ _).symm)
+  unfold Salt.Twelve.PiAsymp Asymptotics.IsEquivalent
+  exact (hA.add hB).congr (fun x => by simp only [Pi.sub_apply]; ring) (fun _ => rfl)
+
+/-- The witness used through its consumer: the long-window prime count `WindowPNT`. -/
+theorem piAsymp_witness_at : WindowPNT :=
+  Salt.Twelve.windowPNT_of_piAsymp piAsymp_witness
+
+end PiAsympWitness
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -2714,3 +2829,6 @@ end Salt.MR
 #audit_axioms Salt.MR.corrWindow_witness Salt.MR.corrWindow_witness_at
 #audit_axioms Salt.MR.winFrontierMW105_witness Salt.MR.winFrontierMW105_witness_at
 #audit_axioms Salt.MR.s1InnerBoundM_witness Salt.MR.s1InnerBoundM_witness_at
+#audit_axioms Salt.MR.chebyshevPsi_eq_psiTot Salt.MR.chebyshevPsi_sub_isLittleO
+#audit_axioms Salt.MR.chebyshevTheta_sub_isLittleO Salt.MR.piAsymp_witness
+#audit_axioms Salt.MR.piAsymp_witness_at
