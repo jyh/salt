@@ -20,7 +20,7 @@ two forms only:
   BARE   `Name` (`:N`) or `Name` (:N)  in the rest of the line of a `File.lean:N` cite (named or not) and the 3
          lines after it, up to a blank line or the next `File.lean:N`; it belongs to that cite's file.
          A PAIR `A` / `B` (`:N` / `:M`) is two members, A at N and B at M.
-The cited file is the one tracked file whose path ends with the path as written; a BARE leaf (no directory)
+The cited file is the one `.lean` file under the root (in CI: the tracked ones) whose path ends with the path as written; a BARE leaf (no directory)
 with no such file is the one file with that leaf name, else (several) the one of them that declares the name. A
 path written with directories that no tracked file ends with is another project's. A declaration line begins, after attributes and modifiers, with
 theorem, lemma, def, abbrev, structure, class, instance, inductive, opaque or axiom, and does not start inside a
@@ -52,7 +52,10 @@ THE RATCHET (--base REV): the pins file may not have MORE rows than at REV. A ne
 If REV has no pins file the ratchet starts here.
 
 LIMITS, printed beside every verdict: a plain `File.lean:N` with no backticked name is not read, nor is a range
-or a list inside the parentheses, nor a cite wrapped anywhere but between the name and the parenthesis; names outside [A-Za-z0-9_.'!?] and the
+or a list inside the parentheses, nor a REMARK after the number (`Name` (`File.lean:N`, a remark): a cite of that
+shape can stand off its declaration unseen), nor a cite wrapped anywhere but between the name and the parenthesis.
+Every `Name` (`File.lean:N` on one line whose parenthesis does not close right after the number is COUNTED and
+printed above the verdict (`not read: K`; with --verbose one line each); none is classified. Names outside [A-Za-z0-9_.'!?] and the
 subscript digits are not read; the not-judged cites are counted and not examined; a row traded for another keeps
 the count and passes the ratchet (the diff of the pins file is what a reader reads); text only, no elaboration.
 The two forms and the classes follow the name-anchored census of 2026-12-02; this file's own text is not read.
@@ -75,10 +78,14 @@ NAMED = re.compile(r"`(" + NAME + r")`\s*\(`?([A-Za-z0-9_./-]+\.lean):(\d+)`?\)"
 PLAIN = re.compile(r"([A-Za-z0-9_./-]+\.lean)`?:(\d+)")
 BARE = re.compile(r"`(" + NAME + r")`\s*\(`?:(\d+)(?![0-9:])")
 CONT = re.compile(r"^\s*(?:--|>)?\s*")
+# a NAMED opening whose parenthesis does not close right after the number (a remark, a range or a list follows, or
+# the line ends): not read, counted. The lookahead spans the digits, so a shorter match of the number cannot pass it.
+UNREAD = re.compile(r"`(" + NAME + r")`\s*\(`?([A-Za-z0-9_./-]+\.lean):(\d+)(?!\d*`?\))")
 PAIR = re.compile(r"`(" + NAME + r")`\s*/\s*`(" + NAME + r")`\s*\(`?:(\d+)`?\s*/\s*`?:(\d+)(?![0-9:])")
-LIMITS = ("LIMITS: a plain `File.lean:N` without a backticked name, a range or list inside the parentheses and a "
-          "cite wrapped elsewhere than between the name and the parenthesis are not read; not-judged cites are "
-          "counted, not examined; text only")
+LIMITS = ("LIMITS: a plain `File.lean:N` without a backticked name, a range, a list or a remark after the number inside "
+          "the parentheses (`Name` (`File.lean:N`, a remark)) and a cite wrapped elsewhere than between the name and the "
+          "parenthesis are not read; the one-line cites whose parenthesis holds more than the file and line are counted "
+          "above (`not read`) and never judged; not-judged cites are counted, not examined; text only")
 
 
 def last(name):
@@ -211,6 +218,19 @@ def scan(root, skip=()):
     return rows
 
 
+def unread(root, skip=()):
+    """(citing, line, name, path as written, n): every `Name` (`File.lean:N` on one line whose parenthesis does not
+    close right after the number. Counted beside the verdict; never classified, never judged."""
+    tree, rows = Tree(root), []
+    for rel in tree.files:
+        if rel in skip:
+            continue
+        for i, line in enumerate(tree.lines(rel)):
+            for m in UNREAD.finditer(line):
+                rows.append((rel, i + 1, m.group(1), m.group(2), int(m.group(3))))
+    return rows
+
+
 def parse_pins(text):
     """(rows, errors). rows: (citing, cited, name, offset, class, note), offset an int or '*'."""
     rows, errs, seen_header = [], [], False
@@ -320,6 +340,12 @@ def run(root, pins_text, base_text=False, verbose=False, listing=False, out=prin
     if grew:
         out("RATCHET " + grew)
     bad = bool(off or errs or grew)
+    ur = unread(root, skip=("scripts/check_cite_anchor.py",))
+    if verbose:
+        for citing, ln, name, path, n in ur:
+            out(f"NOT-READ      {citing}:{ln}  `{name}` ({path}:{n} ...")
+    out(f"not read: {len(ur)} one-line cite(s) whose parenthesis holds more than the file and line "
+        f"(a remark, a range or a list after the number); none is judged")
     nj = t["NOT-DECLARED"] + t["FOREIGN"] + t["AMBIGUOUS"]
     out(f"check_cite_anchor: {'FAIL' if bad else 'OK'} -- {len(cites)} cites read: ON {t['ON']} · PINNED {len(pinned)} "
         f"· OFF {len(off)} · not judged {nj} (NOT-DECLARED {t['NOT-DECLARED']}, FOREIGN {t['FOREIGN']}, AMBIGUOUS "
@@ -384,6 +410,11 @@ def self_test():
          f"-- a whole cite `foo` (`A.lean:{kfoo}`) on a line that ends with a name `inl`",   # 23
          f"-- (`A.lean:{kinl}`).",                                                           # 24
          f"-- directories no file here has: `foo` (`Elsewhere/Dir/A.lean:{kfoo + 1}`)",      # 25
+         f"-- a remark after the number: `foo` (`A.lean:{kfoo + 1}`, the statement)",       # 26
+         f"-- a range: `foo` (`A.lean:{kfoo}–{kfoo + 2}`)",                                 # 27
+         f"-- a list: `foo` (`A.lean:{kfoo}, :{kbaz}`)",                                    # 28
+         f"-- a parenthesis left open on its line: `foo` (`A.lean:{kfoo + 1}`",             # 29
+         "--   and closed here)",                                                            # 30
          ""]
     with tempfile.TemporaryDirectory() as d:
         for rel, body in (("Salt/A.lean", a), ("Salt/B.lean", b),
@@ -479,6 +510,15 @@ def self_test():
         rc = run(d, allp, base_text=one, out=sink.append)
         check("a grown pins file is rc 1 though every cite is covered",
               rc == 1 and any(x.startswith("RATCHET") for x in sink))
+        ur = [r for r in unread(d) if r[0] == "Salt/B.lean"]
+        check("a remark, a range, a list and an open parenthesis after the number are counted as not read, on their lines",
+              [r[1] for r in ur] == [26, 27, 28, 29] and all(r[2] == "foo" for r in ur))
+        check("none of the four is read as a cite, and no closed cite is counted as not read",
+              not any(r[0] == "Salt/B.lean" and r[1] >= 26 for r in cites) and len(unread(d)) == 4)
+        sink = []
+        run(d, allp, out=sink.append)
+        check("the count of not-read cites is printed above the verdict",
+              len(sink) >= 3 and sink[-3].startswith("not read: 4 ") and sink[-2].startswith("check_cite_anchor: OK"))
     print(f"check_cite_anchor --self-test: {'FAIL' if fails else 'OK'} ({len(fails)} failed)")
     return 1 if fails else 0
 
