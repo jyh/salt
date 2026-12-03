@@ -596,7 +596,9 @@ end SocketBases
 own regime: `chowlaRegime_exists_param_head_tower45'_hloCap` at the floor `2 ^ 2 ^ 75`, with the arm
 at `ρ = 1` under its outer scale. There `log log H₋ = 75·log 2 + log log 2 ∈ [50, 52]`, so
 `log log H₊ ≤ 52 ^ (9/2) ≤ 52 ^ 5`, and the anchor holds at the door `M = 2`. The exponent is an
-`irreducible_def`, so the floor is never evaluated. -/
+`irreducible_def`, so the floor is never evaluated. The same regime serves every door
+`2 ≤ M ≤ 741455` (the socket needs `2 ^ 36 · M ² ≤ 2 ^ 75`, and the anchor's right side grows with
+`M`); the witnesses state `M = 2`. -/
 
 section DoorFrames
 
@@ -827,3 +829,5 @@ end Salt.MR
 #audit_axioms Salt.MR.doorArithFrameRho_L_witness Salt.MR.doorArithFrameRho_witness
 #audit_axioms Salt.MR.doorBaseFrame_witness
 #audit_axioms Salt.MR.norm_ramR_le_trivial Salt.MR.cofactorSocket_trivial
+#audit_axioms Salt.MR.frameRegime_exists Salt.MR.four_million_le_frameFloor Salt.MR.frame_loglog_Hlo
+#audit_axioms Salt.MR.frame_rowL_le Salt.MR.frame_row_le Salt.MR.frameFloor_le_Hhi
