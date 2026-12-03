@@ -66,6 +66,7 @@ import Salt.MR.StrideDoorAllGrades
 import Salt.Entropy.Chowla.GoldbachEnergyKcH
 import Salt.Entropy.Chowla.ShiftFork
 import Salt.Entropy.Chowla.StridePair
+import Salt.MR.XThread
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -1696,6 +1697,62 @@ theorem flatHeadFormHG_Z_witness :
 
 end FlatHeadForms
 
+/-! ## Batch 13: the outer-scale ceiling gates and riders (`XCeilGate`, `XCeilRider` and the `…At`)
+
+A gate asks three things of `(H₊, ω)`: `4000000 ≤ H₊`, a floor on `log log H₊`, and
+`log ω + ε²·H₊ ≤ (31/ε)·H₊`. At `H₊ = s15WitFloor` (`log log ≥ 50`), `ω = 1`, `ε = 1/2` all three
+hold, and the `…At` gate takes the floor `50`. A rider asks that an arm `g` fit inside the budget on
+every gate. The zero arm does (`log 0 = 0`), and the corpus uses it there itself
+(`FlatDoorUniform`'s `hg0`). A rider is a `∀` over the gate, so each rider witness is USED at the
+gate's point. -/
+
+section XCeil
+
+open Salt.Entropy.Chowla
+
+/-- The gate's budget line at `ω = 1`, `ε = 1/2`, any `H`: `0 + H/4 ≤ 62·H`. -/
+theorem xceil_budget_half (H : ℕ) :
+    Real.log ((1 : ℕ) : ℝ) + ((1 / 2 : ℚ) : ℝ) ^ 2 * ((H : ℕ) : ℝ)
+      ≤ 31 / ((1 / 2 : ℚ) : ℝ) * ((H : ℕ) : ℝ) := by
+  have hH : (0 : ℝ) ≤ ((H : ℕ) : ℝ) := Nat.cast_nonneg _
+  have hq : ((1 / 2 : ℚ) : ℝ) = 1 / 2 := by norm_num
+  rw [Nat.cast_one, Real.log_one, hq]
+  nlinarith [hH]
+
+/-- **`XCeilGate` holds** at `H₊ = s15WitFloor`, `ω = 1`, `ε = 1/2`. -/
+theorem xceilGate_witness : XCeilGate (1 / 2) s15WitFloor 1 := by
+  unfold XCeilGate
+  exact ⟨four_million_le_s15WitFloor, s15WitFloor_loglog_ge, xceil_budget_half _⟩
+
+/-- **`XCeilGateAt` holds** at the floor `50`, the same point. -/
+theorem xceilGateAt_witness : XCeilGateAt 50 (1 / 2) s15WitFloor 1 := by
+  unfold XCeilGateAt
+  exact ⟨four_million_le_s15WitFloor, s15WitFloor_loglog_ge, xceil_budget_half _⟩
+
+/-- **`XCeilRider` holds** for the zero arm at `ε = 1/2`. -/
+theorem xceilRider_witness : XCeilRider (1 / 2) (fun _ _ => 0) := by
+  intro Hhi ω _
+  simp only [Nat.cast_zero, Real.log_zero]
+  exact mul_nonneg (div_nonneg (by norm_num) (by norm_num)) (Nat.cast_nonneg _)
+
+/-- **`XCeilRiderAt` holds** for the zero arm at the floor `50`, `ε = 1/2`. -/
+theorem xceilRiderAt_witness : XCeilRiderAt 50 (1 / 2) (fun _ _ => 0) := by
+  intro Hhi ω _
+  simp only [Nat.cast_zero, Real.log_zero]
+  exact mul_nonneg (div_nonneg (by norm_num) (by norm_num)) (Nat.cast_nonneg _)
+
+/-- `xceilRider_witness` USED at the gate's point. -/
+theorem xceilRider_witness_at :
+    Real.log ((0 : ℕ) : ℝ) ≤ 31 / ((1 / 2 : ℚ) : ℝ) * ((s15WitFloor : ℕ) : ℝ) :=
+  xceilRider_witness s15WitFloor 1 xceilGate_witness
+
+/-- `xceilRiderAt_witness` USED at the gate's point. -/
+theorem xceilRiderAt_witness_at :
+    Real.log ((0 : ℕ) : ℝ) ≤ 31 / ((1 / 2 : ℚ) : ℝ) * ((s15WitFloor : ℕ) : ℝ) :=
+  xceilRiderAt_witness s15WitFloor 1 xceilGateAt_witness
+
+end XCeil
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -1777,3 +1834,6 @@ end Salt.MR
 #audit_axioms Salt.MR.log_one_nat_le Salt.MR.xiH1_count Salt.MR.flatHeadFormH_witness
 #audit_axioms Salt.MR.flatHeadFormHG_witness Salt.MR.flatHeadFormHG_g12b_witness
 #audit_axioms Salt.MR.flatHeadFormHG_g12b_band_witness Salt.MR.flatHeadFormHG_Z_witness
+#audit_axioms Salt.MR.xceil_budget_half Salt.MR.xceilGate_witness Salt.MR.xceilGateAt_witness
+#audit_axioms Salt.MR.xceilRider_witness Salt.MR.xceilRiderAt_witness
+#audit_axioms Salt.MR.xceilRider_witness_at Salt.MR.xceilRiderAt_witness_at
