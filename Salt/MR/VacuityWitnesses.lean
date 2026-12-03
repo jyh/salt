@@ -1153,6 +1153,35 @@ theorem gRowsZeroGate'''_L_witness :
 
 end GRowsGates
 
+/-! ## Batch 7 (continued): the levered gates `GRowsZeroGate'''_gk` and `GRowsZeroGate'''_L_gk`
+
+At level `j = 1` the seam's `𝒬₁` does not read its `G` argument (`calE_one`), so the lever's
+budgets are the plain door's (`calQK_L_one_gk_eq` in the corpus for the linear anchor,
+`calQK_one_gk_eq_two` here for `Adoor 2`). Both gates are inhabited at every `K`, at the point
+of `gRowsZeroGate'''_witness`. -/
+
+section GRowsGatesGk
+
+theorem calQK_one_gk_eq_two (K : ℕ) :
+    calQK (Adoor 2) (s13GK K 2) 2 1 = calQK (Adoor 2) (3072 * 2) 2 1 := by
+  rw [calQK, calE_one, calQK, calE_one]
+
+/-- **`GRowsZeroGate'''_gk` in the frame regime, at every `K`**, at the point of
+`gRowsZeroGate'''_witness`. -/
+theorem gRowsZeroGate'''_gk_witness (K : ℕ) :
+    GRowsZeroGate'''_gk K 2 (2 * frameRegime.x + 0) 0 (constPool 1 frameRegime.Hhi) :=
+  s15_gRows_const_at_socket_gk_flat K frame_loglogFloor50 frame_socket (by norm_num) one_pos
+    le_rfl frame_htow (by norm_num) (by rw [calQK_one_gk_eq_two]; exact frame_hbud)
+
+/-- **`GRowsZeroGate'''_L_gk` in the frame regime, at every `K`**, at the point of
+`gRowsZeroGate'''_L_witness`. -/
+theorem gRowsZeroGate'''_L_gk_witness (K : ℕ) :
+    GRowsZeroGate'''_L_gk K 2 (2 * frameRegime.x + 0) 0 (constPool 1 frameRegime.Hhi) :=
+  gRowsZeroGate'''_L_gk_of_budget K (by norm_num) (by have := frameRegime.hx; omega) one_pos
+    (by rw [calQK_L_one_gk_eq]; exact frame_hlvl_L) frame_hp2_L frame_hend
+
+end GRowsGatesGk
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -1202,5 +1231,7 @@ end Salt.MR
 #audit_axioms Salt.MR.frame_loglogFloor50 Salt.MR.frame_htow Salt.MR.frame_log_x Salt.MR.frame_hend
 #audit_axioms Salt.MR.frame_socket Salt.MR.frame_hbud Salt.MR.gRowsZeroGate'''_witness
 #audit_axioms Salt.MR.frame_hlvl_L Salt.MR.frame_hp2_L Salt.MR.gRowsZeroGate'''_L_witness
+#audit_axioms Salt.MR.calQK_one_gk_eq_two Salt.MR.gRowsZeroGate'''_gk_witness
+#audit_axioms Salt.MR.gRowsZeroGate'''_L_gk_witness
 #audit_axioms Salt.MR.frameRegime_exists Salt.MR.four_million_le_frameFloor Salt.MR.frame_loglog_Hlo
 #audit_axioms Salt.MR.frame_rowL_le Salt.MR.frame_row_le Salt.MR.frameFloor_le_Hhi
