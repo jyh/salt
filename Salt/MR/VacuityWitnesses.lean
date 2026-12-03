@@ -67,6 +67,7 @@ import Salt.Entropy.Chowla.GoldbachEnergyKcH
 import Salt.Entropy.Chowla.ShiftFork
 import Salt.Entropy.Chowla.StridePair
 import Salt.MR.XThread
+import Salt.Entropy.Chowla.StrideFork
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -1753,6 +1754,37 @@ theorem xceilRiderAt_witness_at :
 
 end XCeil
 
+/-! ## Batch 14: `ChowlaRegimeAff` and `CapFreeFloor`
+
+`ChowlaRegimeAff` (a regime plus an offset `b ≤ H₋`) is a proof-carrying structure, and all of its
+seventeen producers carry hypotheses. `ChowlaRegimeAff.ofRegime` at `selRegime` and `b = 0` is a
+closed one. `CapFreeFloor` is `CapFreeFloor3` on the smaller box `|v| ≤ X`
+(`capFreeFloor_of_capFreeFloor3`), so batch 7's point gives it. Like `CapFreeFloor3`, it is USED at
+`v = 0`. -/
+
+section AffFloor
+
+open Salt.Entropy.Chowla
+
+/-- **`ChowlaRegimeAff` is inhabited**: `selRegime` with the offset `b = 0`. -/
+theorem chowlaRegimeAff_nonempty : Nonempty ChowlaRegimeAff :=
+  ⟨ChowlaRegimeAff.ofRegime selRegime 0 (Nat.zero_le _)⟩
+
+theorem capX_nonneg : 0 ≤ capX := by
+  rw [capX]; positivity
+
+/-- **`CapFreeFloor` holds** at batch 7's point (`capFreeFloor_of_capFreeFloor3`). -/
+theorem capFreeFloor_witness : CapFreeFloor (Salt.MR.lamChi (1 : DirichletCharacter ℂ 1)) capX :=
+  capFreeFloor_of_capFreeFloor3 capX_nonneg capFreeFloor3_witness
+
+/-- `capFreeFloor_witness` USED at `v = 0`, inside the box `|v| ≤ capX`. -/
+theorem capFreeFloor_witness_at :
+    (1 / 32) * Real.log (Real.log capX) + 25
+      < pretDistSq (Salt.MR.lamChi (1 : DirichletCharacter ℂ 1)) (costwist 0) capX :=
+  capFreeFloor_witness 0 (by rw [abs_zero]; exact capX_nonneg)
+
+end AffFloor
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -1837,3 +1869,5 @@ end Salt.MR
 #audit_axioms Salt.MR.xceil_budget_half Salt.MR.xceilGate_witness Salt.MR.xceilGateAt_witness
 #audit_axioms Salt.MR.xceilRider_witness Salt.MR.xceilRiderAt_witness
 #audit_axioms Salt.MR.xceilRider_witness_at Salt.MR.xceilRiderAt_witness_at
+#audit_axioms Salt.MR.chowlaRegimeAff_nonempty Salt.MR.capX_nonneg Salt.MR.capFreeFloor_witness
+#audit_axioms Salt.MR.capFreeFloor_witness_at
