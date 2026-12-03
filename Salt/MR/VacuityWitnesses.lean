@@ -983,6 +983,176 @@ theorem capFreeFloor3_witness_at :
       < pretDistSq (Salt.MR.lamChi (1 : DirichletCharacter ℂ 1)) (costwist 0) capX :=
   capFreeFloor3_witness 0 (by rw [abs_zero, capX]; positivity)
 
+/-! ## Batch 7 (continued): the four-slot gates `GRowsZeroGate'''` and `GRowsZeroGate'''_L`
+
+Both are inhabited in the frame regime (batch 5) at the door `M = 2`, `ρ = 1`, `C_cc = 0`, on the
+constant pool, at `X_d = 2·x`. The linear gate's producer (`gRowsZeroGate'''_L_of_budget`) reads
+three budgets; the flat gate's (`s15_gRows_const_at_socket_flat`) reads a socket base (at `M = 2`,
+`s14_socketBase_witness`), the frame's floor and tower, and one budget. Every budget has
+`loglog Hhi ≤ 52 ^ 5` on its left (`frame_loglog_Hhi_le`) and `2 ^ 37 · log 2` on its right
+(`Adoor 2 = AdoorL 2 = 2 ^ 37`); the endpoint's `log X_d` lies above `exp (7000 · loglog Hhi)` by
+the frame's arm (`frame_hg`). Both gates are Prop structures, so no use is owed. -/
+
+section GRowsGates
+
+theorem adoor_two : Adoor 2 = 2 ^ 37 := by
+  unfold Adoor
+  rw [(Nat.log_eq_one_iff' (b := 2) (n := 2)).mpr ⟨le_rfl, by norm_num⟩]
+  norm_num
+
+theorem adoorL_two : AdoorL 2 = 2 ^ 37 := by
+  unfold AdoorL; norm_num
+
+/-- `loglog` of the seam's `Q₁` at the door `M = 2`, for an anchor `1 ≤ A ≤ 2 ^ 37`: the power
+`2 ^ (2·A)` is never evaluated. -/
+theorem loglog_calQK_two_le {A : ℕ} (hA1 : 1 ≤ A) (hA : A ≤ 2 ^ 37) :
+    Real.log (Real.log ((calQK A (3072 * 2) 2 1 : ℕ) : ℝ)) ≤ 38 := by
+  have hk : calQK A (3072 * 2) 2 1 = 2 ^ (2 * A) := by
+    rw [calQK, calE]; norm_num [Nat.factorial]
+  have hl2 := Real.log_two_gt_d9
+  have hl2' := Real.log_two_lt_d9
+  have hApos : (1 : ℝ) ≤ (A : ℝ) := by exact_mod_cast hA1
+  have hAle : (A : ℝ) ≤ 2 ^ 37 := by exact_mod_cast hA
+  have hlog : Real.log ((calQK A (3072 * 2) 2 1 : ℕ) : ℝ) = 2 * (A : ℝ) * Real.log 2 := by
+    rw [hk, Nat.cast_pow, Nat.cast_ofNat, Real.log_pow, Nat.cast_mul, Nat.cast_ofNat]
+  rw [hlog]
+  have hpos : (0 : ℝ) < 2 * (A : ℝ) * Real.log 2 := by positivity
+  have hle : 2 * (A : ℝ) * Real.log 2 ≤ (2 : ℝ) ^ 38 := by nlinarith
+  calc Real.log (2 * (A : ℝ) * Real.log 2) ≤ Real.log ((2 : ℝ) ^ 38) := Real.log_le_log hpos hle
+    _ = 38 * Real.log 2 := by rw [Real.log_pow]; norm_num
+    _ ≤ 38 := by linarith
+
+/-- The budgets' right side at the door `M = 2`: `(1/12)·2 ^ 37·log 2 ≥ 7.9·10⁹`. -/
+theorem budget_rhs_two {A : ℕ} (hA : A = 2 ^ 37) :
+    (7900000000 : ℝ) ≤ (1 / 12) * ((A : ℕ) : ℝ) * Real.log 2 := by
+  have hl2 := Real.log_two_gt_d9
+  rw [hA]
+  push_cast
+  nlinarith
+
+/-- The frame regime's `H`-floor clears `loglogFloor50`. -/
+theorem frame_loglogFloor50 : loglogFloor50 ≤ frameRegime.Hlo := by
+  have h50 : (50 : ℝ) ≤ Real.log (Real.log ((frameRegime.Hlo : ℕ) : ℝ)) := by
+    rw [frame_loglog_Hlo]; exact frame_L_bounds.1
+  have h4 : (4000000 : ℝ) ≤ ((frameRegime.Hlo : ℕ) : ℝ) := by
+    exact_mod_cast frameRegime.hHlo_floor
+  have hH : (0 : ℝ) < ((frameRegime.Hlo : ℕ) : ℝ) := by linarith
+  have hlog : 0 < Real.log ((frameRegime.Hlo : ℕ) : ℝ) := Real.log_pos (by linarith)
+  unfold loglogFloor50
+  rw [Nat.ceil_le]
+  calc Real.exp (Real.exp 50)
+      ≤ Real.exp (Real.exp (Real.log (Real.log ((frameRegime.Hlo : ℕ) : ℝ)))) :=
+        Real.exp_le_exp.mpr (Real.exp_le_exp.mpr h50)
+    _ = ((frameRegime.Hlo : ℕ) : ℝ) := by rw [Real.exp_log hlog, Real.exp_log hH]
+
+/-- The frame regime's tower: `loglog Hhi ≤ 52 ^ 5 ≤ e ^ 25 ≤ e ^ (loglog Hlo / 2)`. -/
+theorem frame_htow :
+    Real.log (Real.log ((frameRegime.Hhi : ℕ) : ℝ))
+      ≤ Real.exp (Real.log (Real.log ((frameRegime.Hlo : ℕ) : ℝ)) / 2) := by
+  have hH := frame_loglog_Hhi_le
+  rw [frame_loglog_Hlo]
+  have hb := frame_L_bounds.1
+  have h25 : Real.exp 25 ≤ Real.exp ((75 * Real.log 2 + Real.log (Real.log 2)) / 2) :=
+    Real.exp_le_exp.mpr (by linarith)
+  have hexp : (380204032 : ℝ) ≤ Real.exp 25 := by
+    have he := Real.exp_one_gt_d9
+    have h : Real.exp 25 = Real.exp 1 ^ 25 := by rw [← Real.exp_nat_mul]; norm_num
+    rw [h]
+    calc (380204032 : ℝ) ≤ (27 / 10 : ℝ) ^ 25 := by norm_num
+      _ ≤ Real.exp 1 ^ 25 := pow_le_pow_left₀ (by norm_num) (by linarith) 25
+  linarith
+
+/-- The frame's arm puts `log x` above `exp (7000 · loglog Hhi + 6600)`. -/
+theorem frame_log_x :
+    Real.exp (7000 * Real.log (Real.log ((frameRegime.Hhi : ℕ) : ℝ)) + 6600)
+      ≤ Real.log ((frameRegime.x : ℕ) : ℝ) := by
+  have hω : (2 : ℝ) ≤ (frameRegime.ω : ℝ) := by exact_mod_cast frameRegime.hω
+  have harc : (1 : ℝ) ≤ arcDen 12 frameRegime.Hhi := one_le_arcDen_of_regime frameRegime.hHlohi
+  have hmax : 16 * (frameRegime.ω : ℝ) * arcDen 12 frameRegime.Hhi
+      * Real.exp (Real.exp (7000 * Real.log (Real.log ((frameRegime.Hhi : ℕ) : ℝ)) + 6600))
+      ≤ (frameRegime.x : ℝ) := by
+    refine le_trans ?_ frame_hg
+    unfold gArmDoorRho
+    simp only [div_one, Real.log_one, mul_zero, add_zero]
+    exact le_max_right _ _
+  have h1 : (1 : ℝ) ≤ 16 * (frameRegime.ω : ℝ) * arcDen 12 frameRegime.Hhi := by nlinarith
+  have hx : Real.exp (Real.exp (7000 * Real.log (Real.log ((frameRegime.Hhi : ℕ) : ℝ)) + 6600))
+      ≤ (frameRegime.x : ℝ) :=
+    le_trans (le_mul_of_one_le_left (Real.exp_pos _).le h1) hmax
+  have := Real.log_le_log (Real.exp_pos _) hx
+  rwa [Real.log_exp] at this
+
+/-- The endpoint budget at `ρ = 1`, `X_d = 2·x`. -/
+theorem frame_hend :
+    26 + 14 * Real.log (Real.log ((frameRegime.Hhi : ℕ) : ℝ)) + (-Real.log 1)
+      ≤ Real.log (((2 * frameRegime.x + 0 : ℕ)) : ℝ) := by
+  have hLL := frame_hHreg.2
+  have hlx := frame_log_x
+  have hexp :=
+    Real.add_one_le_exp (7000 * Real.log (Real.log ((frameRegime.Hhi : ℕ) : ℝ)) + 6600)
+  have hx2 : (2 : ℝ) ≤ ((frameRegime.x : ℕ) : ℝ) := by exact_mod_cast frameRegime.hx
+  have hmono :
+      Real.log ((frameRegime.x : ℕ) : ℝ) ≤ Real.log (((2 * frameRegime.x + 0 : ℕ)) : ℝ) :=
+    Real.log_le_log (by linarith) (by push_cast; linarith)
+  rw [Real.log_one]
+  linarith
+
+/-- The socket base in the frame regime, at the door `M = 2`. -/
+theorem frame_socket :
+    SocketBase frameRegime 2 frameRegime.Hhi frameRegime.Hhi 1 (doorRowFloor 2)
+      (2 * frameRegime.x) 0 :=
+  s14_socketBase_witness
+    (le_trans (Nat.pow_le_pow_right (by norm_num) frame_row_le) frameFloor_le_Hhi)
+
+/-- The flat gate's budget at the door `M = 2`, `ρ = 1`. -/
+theorem frame_hbud :
+    26 + 14 * Real.log (Real.log ((frameRegime.Hhi : ℕ) : ℝ))
+        + (1 / 3) * Real.log (Real.log ((calQK (Adoor 2) (3072 * 2) 2 1 : ℕ) : ℝ))
+        + (-Real.log 1)
+      ≤ (1 / 12) * ((Adoor 2 : ℕ) : ℝ) * Real.log 2 := by
+  have hH := frame_loglog_Hhi_le
+  have hQ := loglog_calQK_two_le (A := Adoor 2) (by rw [adoor_two]; norm_num) (by rw [adoor_two])
+  have hR := budget_rhs_two adoor_two
+  rw [Real.log_one]
+  linarith
+
+/-- **`GRowsZeroGate'''` in the frame regime**, at `M = 2`, `X_d = 2·x`, `C_cc = 0`, the
+constant pool at `ρ = 1`. -/
+theorem gRowsZeroGate'''_witness :
+    GRowsZeroGate''' 2 (2 * frameRegime.x + 0) 0 (constPool 1 frameRegime.Hhi) :=
+  s15_gRows_const_at_socket_flat frame_loglogFloor50 frame_socket (by norm_num) one_pos le_rfl
+    frame_htow (by norm_num) frame_hbud
+
+/-- The linear gate's level-1 budget at the door `M = 2`, `ρ = 1`. -/
+theorem frame_hlvl_L :
+    26 + 14 * Real.log (Real.log (frameRegime.Hhi : ℝ))
+        + (1 / 3) * Real.log (Real.log ((calQK (AdoorL 2) (3072 * 2) 2 1 : ℕ) : ℝ))
+      ≤ (1 / 12) * ((AdoorL 2 : ℕ) : ℝ) * Real.log 2 + Real.log 1 := by
+  have hH := frame_loglog_Hhi_le
+  have hQ :=
+    loglog_calQK_two_le (A := AdoorL 2) (by rw [adoorL_two]; norm_num) (by rw [adoorL_two])
+  have hR := budget_rhs_two adoorL_two
+  rw [Real.log_one]
+  linarith
+
+/-- The linear gate's `p²` budget at the door `M = 2`, `ρ = 1`. -/
+theorem frame_hp2_L :
+    27 + 14 * Real.log (Real.log (frameRegime.Hhi : ℝ))
+      ≤ ((AdoorL 2 : ℕ) : ℝ) * Real.log 2 + Real.log 1 := by
+  have hH := frame_loglog_Hhi_le
+  have hR := budget_rhs_two adoorL_two
+  rw [Real.log_one]
+  nlinarith
+
+/-- **`GRowsZeroGate'''_L` in the frame regime**, at `M = 2`, `X_d = 2·x`, `C_cc = 0`, the
+constant pool at `ρ = 1`. -/
+theorem gRowsZeroGate'''_L_witness :
+    GRowsZeroGate'''_L 2 (2 * frameRegime.x + 0) 0 (constPool 1 frameRegime.Hhi) :=
+  gRowsZeroGate'''_L_of_budget (by norm_num) (by have := frameRegime.hx; omega) one_pos
+    frame_hlvl_L frame_hp2_L frame_hend
+
+end GRowsGates
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -1027,5 +1197,10 @@ end Salt.MR
 #audit_axioms Salt.MR.doorGateRegime_gk_exists Salt.MR.m4DoorGates_gk_witness
 #audit_axioms Salt.MR.capX_loglog Salt.MR.capX_ge Salt.MR.capX_scale
 #audit_axioms Salt.MR.capFreeFloor3_witness Salt.MR.capFreeFloor3_witness_at
+#audit_axioms Salt.MR.adoor_two Salt.MR.adoorL_two Salt.MR.loglog_calQK_two_le
+#audit_axioms Salt.MR.budget_rhs_two
+#audit_axioms Salt.MR.frame_loglogFloor50 Salt.MR.frame_htow Salt.MR.frame_log_x Salt.MR.frame_hend
+#audit_axioms Salt.MR.frame_socket Salt.MR.frame_hbud Salt.MR.gRowsZeroGate'''_witness
+#audit_axioms Salt.MR.frame_hlvl_L Salt.MR.frame_hp2_L Salt.MR.gRowsZeroGate'''_L_witness
 #audit_axioms Salt.MR.frameRegime_exists Salt.MR.four_million_le_frameFloor Salt.MR.frame_loglog_Hlo
 #audit_axioms Salt.MR.frame_rowL_le Salt.MR.frame_row_le Salt.MR.frameFloor_le_Hhi
