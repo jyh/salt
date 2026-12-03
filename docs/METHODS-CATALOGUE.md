@@ -7,6 +7,8 @@
 
 Declarations indexed: 23483 · with a proof/definition body: 23483 · direct corpus references (edges): 86138 · audited results: 9164 · corpus Prop-valued names: 703.
 
+Free-constant baseline (`scripts/vacuity/baseline-free-constants.tsv`, O114): 60 lines of a marked class (`free`, `unread`) · declarations matched: 60 · lines matching no indexed declaration: 0 · audited results carrying the mark: 41 (unconditional 40, conditional 1) · marked names in a producers list: 0.
+
 ## Hypothesis status (Deliverable A)
 
 | status | corpus Props | hung on >= 1 audited conditional result | audited conditional results hanging on them |
@@ -32,6 +34,7 @@ FRAME overlap (the FRAME rule is evaluated on EVERY corpus Prop, status-blind; p
 - **Hang counts are over AUDITED conditional results only**, as in item 1's payoff table.
 - **References are TOKENS in the proof body** that resolve in item 1's name index with item 1's namespace/`open` resolution. Dot/field notation (`h.foo`, `(x).bar`), notation, `simp` sets named by attribute, instance resolution and elaboration-time references are INVISIBLE; a local variable that shares a corpus declaration's name is a FALSE edge. mathlib is outside the graph.
 - **Transitive closure is STRICT** (a result's own family is reported separately as `own`) and within the corpus only. The family map is a CHOICE (below); a declaration may sit in several families or none. Transitive in-degree = number of AUDITED results whose strict closure contains the declaration.
+- **A `·free-constant` suffix on a KIND is O114's baseline, read as data, not this parser's reading.** A result whose path and written name are a line of `scripts/vacuity/baseline-free-constants.tsv` carries the suffix of its class (`free`: `·free-constant`, `unread`: `·free-constant-unread`): its real constant is chosen after its variables, so its KIND says it has no hypothesis bundle and does NOT say its bound has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's other classes (`positivity`, `probe`, `ordinary`) are not marked. The mark is DISPLAY ONLY: every count on this page uses item 1's KIND (Families × KIND counts a marked `unconditional` result as unconditional), and no status reads it; the Receipt prints how many marked names stand in a producers list. A line is matched by path AND name, so a name declared twice in one file (two namespaces) is marked at both. A baselined theorem that is not an audited result has no result row; the section `Free-constant statements` lists every marked line, audited or not.
 - **Per-result rows on this page are CAPPED at 300** (the most depended-upon audited results); every audited result is in `docs/methods-catalogue.tsv` (direct references listed up to 8 per row, the count always full).
 
 <details><summary>STRUCTURAL rule (data in the script)</summary>
@@ -1193,6 +1196,73 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | Bombieri-Vinogradov / Siegel-Walfisz | 1618 | 748 | 1606 |
 | Mertens / PNT-type | 1649 | 67 | 255 |
 | Selberg/Brun sieve | 4424 | 952 | 5685 |
+
+## Free-constant statements — O114's baseline, the marked classes (60)
+
+Every declaration that a line of `scripts/vacuity/baseline-free-constants.tsv` of a marked class names, by path and name. Each is a theorem whose real constant is chosen after its variables (class `free`), or one the nested rule lists and no person has read yet (class `unread`). Read the statement before citing one as a bound.
+
+| statement | baseline class | KIND | in-degree | file:line |
+|---|---|---|---|---|
+| `Salt.Chen.tripleSum_le_cbar_final` | free | unconditional·free-constant | 1 | Salt/Chen/CountFinal.lean:555 |
+| `Salt.Chen.tripleSum_le_cbar_final_W` | unread | unconditional·free-constant-unread | 0 | Salt/Chen/CountW.lean:693 |
+| `Salt.Chen.tripleSum_le_weighted_pairSum` | free | unconditional·free-constant | 0 | Salt/Chen/WeightedCount.lean:325 |
+| `Salt.Chen.tripleSum_le_weighted_pairSum'` | free | unconditional·free-constant | 2 | Salt/Chen/CountFinal.lean:172 |
+| `Salt.Chen.triple_count_le` | free | unconditional·free-constant | 0 | Salt/Chen/TripleCount.lean:516 |
+| `Salt.Chen.twinA1_hBV` | free | unconditional·free-constant | 0 | Salt/Chen/BVSum.lean:318 |
+| `Salt.Chen.twinA1_hBV_W` | free | unconditional·free-constant | 0 | Salt/Chen/TwinA1W.lean:637 |
+| `Salt.Chen.twinA2_hBVagg_W` | free | unconditional·free-constant | 0 | Salt/Chen/TwinA2W.lean:710 |
+| `Salt.Goldbach.goldA2_hBVagg_W` | free | unconditional·free-constant | 0 | Salt/Goldbach/A2W.lean:417 |
+| `Salt.Goldbach.goldBVSum` | free | unconditional·free-constant | 0 | Salt/Goldbach/A1.lean:318 |
+| `Salt.Goldbach.goldBVSum_W` | free | unconditional·free-constant | 0 | Salt/Goldbach/A1W.lean:365 |
+| `Salt.Goldbach.goldTripleSum_le_cbar_final` | free | unconditional·free-constant | 0 | Salt/Goldbach/CountFinal.lean:147 |
+| `Salt.HB.S2_sub_S3_honestWindow` | free | unconditional·free-constant | 0 | Salt/HB/StarWindow.lean:432 |
+| `Salt.HB.S2_sub_S3_window` | free | — (not an audited result) | — | Salt/HB/StarWindow.lean:393 |
+| `Salt.HB.hstar_honestWindow` | free | — (not an audited result) | — | Salt/HB/StarWindow.lean:422 |
+| `Salt.HB.hstar_window` | free | unconditional·free-constant | 1 | Salt/HB/StarWindow.lean:288 |
+| `Salt.HB.psiDefect_norm_le_rangeA` | unread | unconditional·free-constant-unread | 0 | Salt/HB/Lemma7EF.lean:760 |
+| `Salt.MR.T1_head_supplied_joint` | unread | unconditional·free-constant-unread | 0 | Salt/MR/HExit.lean:1419 |
+| `Salt.MR.T1_head_wire` | unread | unconditional·free-constant-unread | 1 | Salt/MR/HExit.lean:892 |
+| `Salt.MR.crossKer_grade_decayed` | free | unconditional·free-constant | 0 | Salt/MR/HeadGrade.lean:2271 |
+| `Salt.MR.crossKer_width_sigma_bound` | free | unconditional·free-constant | 1 | Salt/MR/WidthGrade.lean:1037 |
+| `Salt.MR.crossKer_width_sigma_pin` | free | unconditional·free-constant | 0 | Salt/MR/WidthGrade.lean:1277 |
+| `Salt.MR.dist_split_A4_N2_final` | unread | unconditional·free-constant-unread | 0 | Salt/MR/DistWindow.lean:595 |
+| `Salt.MR.dist_split_A4_N2_windowed` | free | unconditional·free-constant | 1 | Salt/MR/DistWindow.lean:356 |
+| `Salt.MR.head_second_moment_grade` | free | unconditional·free-constant | 1 | Salt/MR/HeadGrade.lean:1269 |
+| `Salt.MR.head_second_moment_grade_low` | free | unconditional·free-constant | 1 | Salt/MR/HeadGrade.lean:2122 |
+| `Salt.MR.head_second_moment_grade_low_width` | free | unconditional·free-constant | 0 | Salt/MR/WidthGrade.lean:280 |
+| `Salt.MR.head_second_moment_grade_width` | free | unconditional·free-constant | 0 | Salt/MR/WidthGrade.lean:145 |
+| `Salt.MR.line_moment_grade_low_width` | free | unconditional·free-constant | 2 | Salt/MR/WidthGrade.lean:933 |
+| `Salt.MR.line_moment_grade_width` | free | unconditional·free-constant | 2 | Salt/MR/WidthGrade.lean:908 |
+| `Salt.MR.logChowla2_conditional` | unread | — (not an audited result) | — | Salt/MR/S15Compose.lean:887 |
+| `Salt.MR.logChowla2_conditional_gk` | unread | — (not an audited result) | — | Salt/MR/S15Compose.lean:1930 |
+| `Salt.MR.lowerTail_le` | free | — (not an audited result) | — | Salt/MR/DistWindow.lean:189 |
+| `Salt.MR.mrtA4ii_far_mid34_unconditional` | free | unconditional·free-constant | 0 | Salt/MR/A4FMidRange.lean:465 |
+| `Salt.MR.mrtA4ii_far_mid_unconditional` | free | unconditional·free-constant | 0 | Salt/MR/A4FMidRange.lean:449 |
+| `Salt.MR.mrtA4ii_far_of_named_splitting` | free | conditional·free-constant | 1 | Salt/MR/MRTPropA3.lean:3883 |
+| `Salt.MR.offdiag_widthA_final` | free | unconditional·free-constant | 6 | Salt/MR/HeadGrade.lean:1222 |
+| `Salt.MR.offdiag_widthA_final_low` | free | unconditional·free-constant | 6 | Salt/MR/HeadGrade.lean:2084 |
+| `Salt.MR.out_of_window_mass_le` | free | unconditional·free-constant | 2 | Salt/MR/DistWindow.lean:267 |
+| `Salt.MR.pretDistSq_principal_eval` | free | unconditional·free-constant | 0 | Salt/MR/Dist.lean:95 |
+| `Salt.MR.prop21_unconditional` | free | unconditional·free-constant | 4 | Salt/MR/HalaszIdentity.lean:2064 |
+| `Salt.MR.prop21_unconditional_clean` | unread | unconditional·free-constant-unread | 2 | Salt/MR/HExit.lean:729 |
+| `Salt.MR.prop21_unconditional_final` | free | unconditional·free-constant | 3 | Salt/MR/HExit.lean:620 |
+| `Salt.MR.rampSliverMass_bound_unconditional` | free | unconditional·free-constant | 4 | Salt/MR/ShortIntervalPsi.lean:600 |
+| `Salt.MR.ramp_sliver_bound` | free | unconditional·free-constant | 5 | Salt/MR/RampSliver.lean:138 |
+| `Salt.MR.socket_nonvacuous` | unread | unconditional·free-constant-unread | 0 | Salt/MR/PortNonVacuous.lean:157 |
+| `Salt.Maynard.S1_trivial_error_le'` | free | — (not an audited result) | — | Salt/Maynard/S1Bound.lean:332 |
+| `Salt.Maynard.S1_upper` | free | — (not an audited result) | — | Salt/Maynard/S1Bound.lean:345 |
+| `Salt.Maynard.S1_upperW` | free | — (not an audited result) | — | Salt/Maynard/S1Bound.lean:587 |
+| `Salt.Maynard.S1_upper_A1` | free | — (not an audited result) | — | Salt/Maynard/Endgame.lean:130 |
+| `Salt.Maynard.S1_upper_of` | free | — (not an audited result) | — | Salt/Maynard/CollisionQuantW.lean:122 |
+| `Salt.Maynard.S1_upper_tensor` | free | — (not an audited result) | — | Salt/Maynard/Endgame.lean:36 |
+| `Salt.Maynard.abs_S2m_sub_compatMain_le_disc` | free | — (not an audited result) | — | Salt/Maynard/S2CompatEH.lean:149 |
+| `Salt.Maynard.abs_mainSum_le` | free | — (not an audited result) | — | Salt/Maynard/Lemma53.lean:572 |
+| `Salt.Maynard.lemma53` | free | — (not an audited result) | — | Salt/Maynard/Lemma53.lean:1099 |
+| `Salt.Maynard.lemma53_rel` | free | — (not an audited result) | — | Salt/Maynard/Lemma53Rel.lean:58 |
+| `Salt.Maynard.s2CompatFormM_ge_cheb` | free | — (not an audited result) | — | Salt/Maynard/Endgame.lean:234 |
+| `Salt.Maynard.s2CompatFormM_ge_sixteenth` | free | — (not an audited result) | — | Salt/Maynard/Endgame.lean:263 |
+| `Salt.Maynard.s2main_lower` | free | — (not an audited result) | — | Salt/Maynard/S2MainLower.lean:49 |
+| `Salt.Maynard.s2main_lower_rel` | free | — (not an audited result) | — | Salt/Maynard/S2MainLowerRel.lean:216 |
 
 ## Audited results — the 300 most depended-upon (cap; all rows in `docs/methods-catalogue.tsv`)
 
