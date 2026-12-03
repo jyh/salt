@@ -62,7 +62,9 @@ LIMITS = """LIMITS (printed with every verdict):
   - Satisfiability at one point, not non-degeneracy: a witness at a degenerate point passes. The
     SINGLE lines below name the bundles whose only producer is one inhabitant at one point, each
     with how many of its uses are at closed arguments: a closed use names its point, which a reader
-    can compare with the inhabitant's; the gate does not compare them.
+    can compare with the inhabitant's; the gate does not compare them. The ONE-POINT lines name the
+    bundles green by one unconditional inhabitant that ALSO have conditional producers: the census
+    does not discharge those producers' hypotheses, so Tier A read one point there too.
   - Data binders are assumed inhabited, except a `Salt` structure or class with a proof field, whose
     inhabitation is MEASURED (a closed declaration of it, `∃ x : S, …`, `Nonempty S`, or through
     another inhabited one). An empty data type of any other origin (an inductive with no constructor,
@@ -198,8 +200,14 @@ def evaluate(head_thms, head_buns, ref_hashes, registry, bl_bundles):
     # read that one point for it and nothing else (disclosed with the verdict, never gated; no degeneracy judged)
     single = sorted((b["bundle"], b["module"], b["sampleInh"], b["usesClosed"], b["uses"]) for b in head_buns
                     if b["arity"] > 0 and b["uses"] > 0 and b["inhU"] == 1 and b["inhC"] == 0)
+    # the same, where conditional producers exist too: their hypotheses are not discharged by the census,
+    # so the one inhabitant is still the only point Tier A read (disclosed, never gated)
+    one_point = sorted((b["bundle"], b["module"], b["sampleInh"], b["inhC"], b["usesClosed"], b["uses"])
+                       for b in head_buns
+                       if b["arity"] > 0 and b["uses"] > 0 and b["inhU"] == 1 and b["inhC"] > 0)
     return {"red_b": red_b, "unread": unread, "red_a1": red_a1, "red_a2": red_a2,
-            "stale_reg": stale_reg, "stale_bl": stale_bl, "grown": grown, "single": single}
+            "stale_reg": stale_reg, "stale_bl": stale_bl, "grown": grown, "single": single,
+            "one_point": one_point}
 
 
 def ratchet(base_ref: str, paths: tuple[str, str] = (BL_THMS, BL_BUNS), allow_repin: str | None = None) -> list[str]:
@@ -323,6 +331,11 @@ def cmd_gate(a) -> int:
           f" ONE unconditional inhabitant and no conditional producer, so Tier A read one point for each:")
     for name, mod, inh, closed, uses in v["single"]:
         print(f"SINGLE {name} ({mod}): its one producer is {inh}; {closed} of its {uses} uses are at closed arguments")
+    print(f"  - MEASURED at this head: {len(v['one_point'])} more are green by ONE unconditional inhabitant beside"
+          f" conditional producers whose hypotheses the census does not discharge:")
+    for name, mod, inh, ncond, closed, uses in v["one_point"]:
+        print(f"ONE-POINT {name} ({mod}): its one unconditional inhabitant is {inh}, beside {ncond} conditional"
+              f" producer(s); {closed} of its {uses} uses are at closed arguments")
     verdict = "RED" if nred else "GREEN"
     nr = nred - len(v["red_b"]) - len(v["red_a1"]) - len(v["red_a2"]) - len(v["unread"])
     print(f"vacuity gate: {verdict}: B={len(v['red_b'])} A1={len(v['red_a1'])} A2={len(v['red_a2'])}"
@@ -557,17 +570,19 @@ def cmd_selftest(_a) -> int:
     thms = [T("new_orphan", "H", 0, "1"), T("old_orphan", "H", 0, "2"), T("new_used", "H", 3, "3"),
             T("sub_orphan", "SUB", 0, "4"), T("unread", "FAIL", 0, "5"), T("str_orphan", "STR", 0, "6")]
     buns = [B("Open", 2, 0, 0), B("Inh", 2, 1, 0), B("Decl", 1, 0, 0), B("Old", 1, 0, 0), B("Refd", 1, 0, 1),
-            B("GoneDecl", 0, 0, 0), B("Moved", 1, 0, 0, bh="8"), B("Grew", 5, 0, 0)]
+            B("GoneDecl", 0, 0, 0), B("Moved", 1, 0, 0, bh="8"), B("Grew", 5, 0, 0),
+            dict(B("Pt", 2, 1, 0), inhC=2)]
     reg = {"Decl": {}, "Refd": {}, "GoneDecl": {}}
     bl = {"Old": {"uses": "1", "bodyHash": "7"}, "Moved": {"uses": "1", "bodyHash": "7"},
           "Grew": {"uses": "2", "bodyHash": "7"}}
     v = evaluate(thms, buns, {"2"}, reg, bl)
     fails = []
     want = {"red_b": {"new_orphan", "sub_orphan", "str_orphan"}, "red_a1": {"Open", "Moved"}, "red_a2": {"Refd"},
-            "unread": {"unread"}, "grown": {"Grew"}, "single": {"Inh"}}
+            "unread": {"unread"}, "grown": {"Grew"}, "single": {"Inh"}, "one_point": {"Pt"}}
     got = {"red_b": {r["user"] for r in v["red_b"]}, "red_a1": {b["bundle"] for b in v["red_a1"]},
            "red_a2": {b["bundle"] for b in v["red_a2"]}, "unread": {r["user"] for r in v["unread"]},
-           "grown": {n for n, _, _ in v["grown"]}, "single": {s[0] for s in v["single"]}}
+           "grown": {n for n, _, _ in v["grown"]}, "single": {s[0] for s in v["single"]},
+           "one_point": {s[0] for s in v["one_point"]}}
     for k in want:
         if want[k] != got[k]:
             fails.append(f"{k}: expected {sorted(want[k])}, read {sorted(got[k])}")
@@ -593,6 +608,12 @@ def cmd_selftest(_a) -> int:
         mb = [dict(b, **{k: val}) if b["bundle"] == "Inh" else b for b in buns]
         if evaluate(thms, mb, {"2"}, reg, bl)["single"]:
             fails.append(f"mutant SINGLE ({k} = {val}): Inh stayed on the SINGLE list")
+    # and of the ONE-POINT arm's: no conditional producer (it belongs to SINGLE then), a second inhabitant,
+    # no parameter, no use; each must take Pt off the list
+    for k, val in (("inhC", 0), ("inhU", 2), ("arity", 0), ("uses", 0)):
+        mb = [dict(b, **{k: val}) if b["bundle"] == "Pt" else b for b in buns]
+        if "Pt" in {s[0] for s in evaluate(thms, mb, {"2"}, reg, bl)["one_point"]}:
+            fails.append(f"mutant ONE-POINT ({k} = {val}): Pt stayed on the ONE-POINT list")
     # coverage: a census of nothing, and one of another tree, hold too few of the listed statements
     if coverage([], {"1", "2"}) != (0, 2) or coverage(thms, {"1", "2", "x", "y", "z"}) != (2, 5):
         fails.append("coverage: wrong count")
@@ -655,6 +676,14 @@ def cmd_selftest(_a) -> int:
             bundle_rows="Inh\tDEF\tM\t1\t3\t2\t1\t0\t0\t0\t7\tu\ti\t\t\n")
     if "SINGLE Inh (M): its one producer is i; 2 of its 3 uses are at closed arguments\n" not in "".join(gout):
         fails.append("gate: the SINGLE line did not print the row's closed uses (2 of 3)")
+    # a ONE-POINT row (inhU 1, inhC 3) prints its line, with its counts read from the row, and no SINGLE line
+    gout = []
+    if gate_rc([row("H", "1"), row("H", "2")], ["1", "2"], out=gout,
+               bundle_rows="Pt\tDEF\tM\t1\t4\t1\t1\t3\t0\t0\t7\tu\tp\t\t\n") != 0:
+        fails.append("gate: a ONE-POINT row turned the verdict RED (it is disclosed, never gated)")
+    if ("ONE-POINT Pt (M): its one unconditional inhabitant is p, beside 3 conditional producer(s); "
+            "1 of its 4 uses are at closed arguments\n") not in "".join(gout) or "SINGLE Pt" in "".join(gout):
+        fails.append("gate: the ONE-POINT line for Pt (inhU 1, inhC 3, 1 of 4 closed) was not printed alone")
     if gate_rc([row("H", "1"), row("H", "2"), row("FAIL", "9")], ["1", "2"]) != 1:
         fails.append("gate: an UNREAD row did not read RED (rc 1)")
     orphan = f"o\to\tM\tH\t1\t0\t0\t0\t0\t77\n"
@@ -767,7 +796,7 @@ def cmd_selftest(_a) -> int:
         print("vacuity selftest: SKIP the ratchet arms (the theorem list is not committed at HEAD here)")
     for f in fails:
         print(f"SELFTEST FAIL {f}")
-    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (7 arms, 8 mutants, coverage, 11 gate exits, the SINGLE line and its closed uses, "
+    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (7 arms, 8 mutants, coverage, 11 gate exits, the SINGLE line and its closed uses, the ONE-POINT line and 4 mutants, "
           f"{nratchet} ratchet arms)")
     return 0 if not fails else 1
 
