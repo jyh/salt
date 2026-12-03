@@ -793,6 +793,15 @@ theorem cofactorSocket_trivial (H : ℝ) (N Xd P Q : ℕ) (Tann Rrad t₁ : ℝ)
     CofactorSocket H N Xd P Q Tann Rrad t₁ (∑ m ∈ Finset.Icc 1 N, ‖b m‖) b :=
   fun j _ t _ _ => norm_ramR_le_trivial H N Xd P Q j b t
 
+/-- `cofactorSocket_trivial` USED where its three antecedents hold together: the block
+`j = ⌊H · log P⌋₊` at `Q = P` (then `ramI` is that one block), and `t = t₁ + Rrad` on the annulus
+of height `|t₁ + Rrad|`. -/
+theorem cofactorSocket_trivial_at (H : ℝ) (N Xd P : ℕ) (Rrad t₁ : ℝ) (b : ℕ → ℂ) :
+    ‖ramR H N Xd P P ⌊H * Real.log (P : ℝ)⌋₊ b (t₁ + Rrad)‖ ≤ ∑ m ∈ Finset.Icc 1 N, ‖b m‖ :=
+  cofactorSocket_trivial H N Xd P P |t₁ + Rrad| Rrad t₁ b ⌊H * Real.log (P : ℝ)⌋₊
+    (Finset.mem_Icc.mpr ⟨le_rfl, le_rfl⟩) (t₁ + Rrad) le_rfl
+    (by rw [add_sub_cancel_left]; exact le_abs_self Rrad)
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -829,5 +838,6 @@ end Salt.MR
 #audit_axioms Salt.MR.doorArithFrameRho_L_witness Salt.MR.doorArithFrameRho_witness
 #audit_axioms Salt.MR.doorBaseFrame_witness
 #audit_axioms Salt.MR.norm_ramR_le_trivial Salt.MR.cofactorSocket_trivial
+#audit_axioms Salt.MR.cofactorSocket_trivial_at
 #audit_axioms Salt.MR.frameRegime_exists Salt.MR.four_million_le_frameFloor Salt.MR.frame_loglog_Hlo
 #audit_axioms Salt.MR.frame_rowL_le Salt.MR.frame_row_le Salt.MR.frameFloor_le_Hhi
