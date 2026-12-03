@@ -22,7 +22,8 @@ WHAT IT CHECKS
           block byte-equal to every other copy (BLOCK-DRIFT), can be cut at its two markers
           (BLOCK-UNREADABLE), and routes `self_test` through it (BLOCK-UNWIRED): read from the
           syntax tree, the file has exactly one module-level `self_test`, its body is exactly
-          the wire, and the inner body is named nowhere else. Every such file that has a
+          the wire, the inner body is named nowhere else, and neither name is bound a second
+          time (an assignment, a nested def, an import). Every such file that has a
           self-test AND passes a writing verb to git carries the block (UNCOVERED).
   shell   every .sh under scripts/ or .githooks/, and every file there with no suffix whose first
           line is a shell `#!` (a hook), that runs `git init` or `git clone` defines
@@ -35,8 +36,8 @@ LIMITS, printed beside every verdict
     program name.
     A verb built at run time, a call made by a helper in another file, or a command written
     as ONE string ("<program> init -q x") is not seen.
-  - The wiring is read by name: a use of the inner body through a computed name (`getattr`,
-    `globals()`), or a renamed copy of it, is not seen.
+  - The wiring is read by name: a use or a rebinding through a computed name (`getattr`,
+    `setattr`, `globals()`), or a renamed copy of the body, is not seen.
   - Equality is of the block's bytes between its markers, not of what the block does.
   - The shell test counts the uses of the two sums; a comparison that is present and can never
     fail (`if false`) is not seen, and the shell files' blocks are not compared with each other.
@@ -86,8 +87,10 @@ _QUOTED_GIT = re.compile(r"""["']""" + _G + r"""["']""")
 _QUOTED_VERB = re.compile(r"""["'](""" + "|".join(re.escape(v) for v in _WRITE_VERBS) + r""")["']""")
 # Both spellings in use here: `--self-test` / `def self_test` (the checkers) and `selftest` / `def cmd_selftest` (a subcommand).
 _HAS_SELF_TEST = re.compile(r"--self-?test|def (_|cmd_)?self_?test")
-_SH_MAKES_REPO = re.compile(r"(^|[\s;&|(])" + _G + r"\b[^\n#;&|]*\s(init|clone)(\s|$)")
-_SH_RUNS_GIT = re.compile(r"(^|[\s;&|(`$])" + _G + r"(\s|$)")      # the program as a word of a command line
+# The program as a word of a command line: bare, behind a path (/usr/bin/…) or inside quotes.
+_SH_WORD = r"""(^|[\s;&|(`$/"'])""" + _G + r"""["']?"""
+_SH_MAKES_REPO = re.compile(_SH_WORD + r"(?=[\s])[^\n#;&|]*\s(init|clone)(\s|$)")
+_SH_RUNS_GIT = re.compile(_SH_WORD + r"(\s|$)")
 
 
 def _walk(root: str, dirs, keep):
@@ -147,6 +150,19 @@ def unwired_reason(text: str):
         return "self_test's body is not exactly the wire"
     if not any(isinstance(n, ast.FunctionDef) and n.name == INNER_NAME for n in mod.body):
         return "defines no module-level " + INNER_NAME
+    names = ("self_test", INNER_NAME)
+    binds = 0                                         # every place either name is bound, at any depth
+    for n in ast.walk(mod):
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.name in names:
+            binds += 1
+        elif isinstance(n, ast.Name) and n.id in names and isinstance(n.ctx, (ast.Store, ast.Del)):
+            binds += 1
+        elif isinstance(n, ast.alias) and (n.asname or n.name.split(".")[0]) in names:
+            binds += 1
+        elif isinstance(n, (ast.Global, ast.Nonlocal)) and any(x in names for x in n.names):
+            binds += 1
+    if binds != 2:
+        return f"binds self_test or {INNER_NAME} {binds} times, want 2 (the two defs): a rebound name runs something else"
     uses = sum(1 for n in ast.walk(mod) if isinstance(n, ast.Name) and n.id == INNER_NAME)
     if uses != 1:
         return f"names {INNER_NAME} {uses} times outside its definition, want 1 (the wire): something else can run the body"
@@ -222,7 +238,7 @@ def report(root: str) -> int:
     for rel, why in sorted(EXEMPT.items()):
         print(f"  EXEMPT {rel}: {why}")
     print("  LIMITS: a TEXT test (a quoted writing verb beside a quoted git; a verb built at run time, a call in another "
-          "file or a command written as one string is not seen); the wiring is read by name (a computed name or a renamed "
+          "file or a command written as one string is not seen); the wiring is read by name (a use or a rebinding through a computed name, or a renamed "
           "copy of the body is not seen); block equality is of bytes between the markers, not of behaviour; the shell test "
           "counts the drop's calls, their place before the first git line and the uses of the two sums: it does not read "
           "the drop's body, a call in a branch that never runs or a comparison that can never fail, and "
@@ -311,6 +327,13 @@ def self_test() -> int:
     expect("main calls the inner body beside a wired self_test", k, [("BLOCK-UNWIRED", "scripts/a.py")])
     k, _ = kinds({"scripts/a.py": call + flag + wired + "\n\ndef self_test():\n    return 0\n"})
     expect("a second module-level self_test", k, [("BLOCK-UNWIRED", "scripts/a.py")])
+    k, _ = kinds({"scripts/a.py": call + flag + wired + "\n\nself_test = (lambda: 0)\n"})
+    expect("self_test rebound by an assignment after its def", k, [("BLOCK-UNWIRED", "scripts/a.py")])
+    k, _ = kinds({"scripts/a.py": call + flag + wired + "\n\ndef main():\n    def self_test():\n        return 0\n    return self_test()\n"})
+    expect("a nested def of self_test", k, [("BLOCK-UNWIRED", "scripts/a.py")])
+    nested = block + "\n\nclass K:\n    def self_test():\n        " + WIRE + "\n\n\n" + INNER + "):\n    return 0\n"
+    k, _ = kinds({"scripts/a.py": call + flag + nested})
+    expect("self_test defined only inside a class", k, [("BLOCK-UNWIRED", "scripts/a.py")])
     k, _ = kinds({"scripts/a.py": call + flag + wired + "\ndef broken(:\n"})
     expect("a carrier that does not parse", k, [("BLOCK-UNWIRED", "scripts/a.py")])
     k, _ = kinds({"scripts/a.py": call + flag + wired.replace("def self_test():\n", "def self_test():\n    \"\"\"doc\"\"\"\n")})
@@ -336,6 +359,11 @@ def self_test() -> int:
     early = sh_ok.replace("OUTER_BEFORE=$(outer_sum)\n", _G + " init -q \"$EARLY\"\nOUTER_BEFORE=$(outer_sum)\n")
     k, _ = kinds({"scripts/t.sh": early})
     expect("a repository made before the first drop", k, [("UNCOVERED-SH", "scripts/t.sh")])
+    for spelt in ("/usr/bin/" + _G + " init -q \"$EARLY\"\n", "\"" + _G + "\" init -q \"$EARLY\"\n", "command " + _G + " commit -q -m x\n"):
+        k, _ = kinds({"scripts/t.sh": sh_ok.replace("OUTER_BEFORE=$(outer_sum)\n", spelt + "OUTER_BEFORE=$(outer_sum)\n")})
+        expect("a git line before the first drop, spelt " + spelt.split()[0].replace(_G, "<program>"), k, [("UNCOVERED-SH", "scripts/t.sh")])
+    k, _ = kinds({"scripts/t.sh": "/usr/bin/" + _G + " init -q \"$W\"\n"})
+    expect("a repository made through a path to the program, with no drop", k, [("UNCOVERED-SH", "scripts/t.sh")])
     k, _ = kinds({"scripts/t.sh": sh_ok.replace("OUTER_BEFORE=$(outer_sum)\n", "# " + _G + " init -q x\nGIT_DIR=\"$O/." + _G + "\"\nOUTER_BEFORE=$(outer_sum)\n")})
     expect("a comment and a .git path before the first drop are not git lines", k, [])
     # 7b. the hooks directory: a python writer there, a hook with no suffix, and a suffixless file that is not a script.
@@ -367,7 +395,7 @@ def self_test() -> int:
             print("SELF-TEST FAIL:", x)
         return 1
     print(f"check_selftest_block SELF-TEST: OK (empty scan fatal proven FIRST; drift, an uncovered writer, an unwired "
-          f"block in six shapes, an unreadable block, seven shell shapes, a hook with no suffix and a python writer "
+          f"block in nine shapes, an unreadable block, eleven shell shapes, a hook with no suffix and a python writer "
           f"under .githooks each caught; this repository clean with "
           f"{len(facts['carriers'])} carrier(s) and {len(facts['sh_covered'])} covered shell file(s))")
     return 0
