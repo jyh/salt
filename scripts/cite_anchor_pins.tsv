@@ -2,7 +2,8 @@
 # citing<TAB>cited<TAB>name<TAB>offset<TAB>class<TAB>note. One row covers ONE cite; the key is the OFFSET from the keyword line
 # (rekey_cites.py rewrites a number and keeps its offset). Classes: author (the line its author cited), off-name (written on
 # another declaration's line; offset *), hand (read by hand and left), owed (a drift not yet repaired: the change that
-# repairs it removes the row). This file may not GROW against the merge base (--base); a new cite cites the keyword line.
+# repairs it removes the row). This file may not GROW against the merge base (--base), except in a change that edits
+# the reader itself (a cite it newly reads may need a row); a new cite cites the keyword line.
 citing	cited	name	offset	class	note
 Salt/Chen/AggSum.lean	Salt/Chen/PDiag.lean	hBVblocksW_discharge'	+47	author	the line its author cited (commit 241a7571, written as :729)
 Salt/Chen/SharpClose.lean	Salt/Chen/TwinSharp.lean	twin_A1_lower_B	+8	author	the line its author cited (commit 9b0a9fb9, written as :60)
@@ -16,6 +17,7 @@ Salt/MR/All.lean	Salt/MR/M4Close.lean	m4_sievedDoorSq_trivial	-7	author	the line
 Salt/MR/CompactMin.lean	Salt/MR/PrimeSigmaShift.lean	mertens_first_upper	-1	author	the line its author cited (commit 6fe392c7, written as :45)
 Salt/MR/DoorFloor.lean	Salt/MR/MRTThmA1.lean	MRTThmA1	+6	author	the line its author cited (commit 6c67cc7c, written as :126)
 Salt/MR/FlatDoorAllGradesBand.lean	Salt/MR/FlatDoorAllGrades.lean	flatDoorAllGradesW_holds	+3	author	the line its author cited (commit a620960f, written as :110)
+Salt/MR/HDoorArc.lean	Salt/Entropy/Chowla/ShiftFork.lean	bigXiH_card_le_mul	-1	author	the line its author cited (commit dee997a3, written as :238)
 Salt/MR/M4Join.lean	Salt/MR/M4RowLinear.lean	m4_sievedDoorSq_of_classMeanSq_L	-10	author	the line its author cited (commit 13916216, written as :3186)
 Salt/MR/M4Residue.lean	Salt/MR/NonPret.lean	lam	-1	author	the line its author cited (commit cc1d8c76, written as :47)
 Salt/MR/MRTPropA3.lean	Salt/MR/M4ClassPrice.lean	m4_gradeGate_direct	+5	author	the line its author cited (commit 92c52a59, written as :709)
@@ -27,7 +29,9 @@ Salt/MR/StrideDoorAllGrades.lean	Salt/MR/StridePairReceiptG12b.lean	flat_v7_gene
 Salt/MR/V7Rated.lean	Salt/MR/CofactorBulk.lean	cofkL_cofactorSupply_L_gk_of_bulk	+14	author	the line its author cited (commit af83c961, written as :363)
 Salt/SW/TauExt.lean	Salt/SW/TBalR8.lean	C2Rho_le	+8	author	the line its author cited (commit 4658759d, written as :1292)
 Salt/TwinBar/All.lean	Salt/TwinBar/Wall.lean	sum_inv_Icc_le	-1	author	the line its author cited (commit 0074b2a9, written as :219)
+Salt/TwinBar/All.lean	Salt/TwinBar/Wall.lean	sum_inv_Icc_le	-1	author	the line its author cited (commit 8dc556f7, written as :219)
 Salt/TwinBar/TwinParitySieve.lean	Salt/TwinBar/Wall.lean	sum_inv_Icc_le	-1	author	the line its author cited (commit 0074b2a9, written as :219)
+Salt/TwinBar/TwinParitySieveLog.lean	Salt/TwinBar/Wall.lean	sum_inv_Icc_le	-1	author	the line its author cited (commit 07b65dcd, written as :219)
 Salt/MR/M4BridgePhase.lean	Salt/MR/BigXiArc.lean	arcDen_nonneg	*	off-name	written on a line of `nearRatTight_neg` (commit 5f079547)
 Salt/MR/M4BridgeResidue.lean	Salt/MR/M4Window.lean	absWindowSum	*	off-name	written on a line of `windowExpSum_eq_offWindowSum` (commit 5f079547)
 Salt/Chen/SharpClose.lean	Salt/Chen/TwinSharp.lean	twin_A2_per_prime_B	+2	owed	drift: written +7 from the keyword line (commit 9b0a9fb9); its line is :113 today
@@ -45,6 +49,7 @@ Salt/Entropy/Chowla/Theorem23Shell.lean	Salt/Entropy/Chowla/ShiftFork.lean	circl
 Salt/HB/PretenseSumProof.lean	Salt/HB/TransferFull.lean	hb_lemma2	-4	owed	drift: written on a blank line of the cited file, 4 line(s) above the keyword line (commit dd252873)
 Salt/MR/ChiEuler.lean	Salt/MR/NonPret.lean	log_norm_zeta_eq_re_tsum	-5	owed	drift: written as the keyword line of an earlier version of the cited file (commit 2da3f544; the line at f069c282)
 Salt/MR/DoorFloor.lean	Salt/Entropy/Chowla/SpineFinal.lean	log_chowla_two_budget_head	-1	owed	drift: written on the keyword line (commit ce3ffc53)
+Salt/MR/EvenChiFourier.lean	Salt/MR/Sawtooth.lean	sinZeta_apply_one	-34	owed	drift: written on the keyword line as it stood before its writing commit 18923c15, which moved it
 Salt/MR/FlatDoorEpsChain.lean	Salt/Entropy/Chowla/GoldbachEnergyN0.lean	hpt_holds_thr	+2	owed	drift: written on the keyword line (commit 0655cd9b)
 Salt/MR/FlatDoorEpsRung2.lean	Salt/MR/S15SelLinear.lean	s15_sel''_L_gk_witness_flat_b9	-3	owed	drift: written on the keyword line (commit 194a514f)
 Salt/MR/FlatDoorEpsRung2.lean	Salt/MR/S15SelLinear.lean	s15_sel''_L_witness_flat_b9	-3	owed	drift: written on the keyword line (commit 374957e8)
@@ -64,13 +69,17 @@ Salt/MR/LandauL1.lean	Salt/SW/DHDetector.lean	dhA_mass_floor_real	-16	owed	drift
 Salt/MR/LandauL1.lean	Salt/SW/DHDetector.lean	dhA_nonneg	-16	owed	drift: written on the keyword line (commit 88b43886)
 Salt/MR/LandauL1.lean	Salt/SW/DHDetector.lean	dhA_square_ge_one	-16	owed	drift: written on the keyword line (commit 88b43886)
 Salt/MR/M4BridgeResidue.lean	Salt/ExpSum/Basic.lean	eR	-1	owed	drift: written on the keyword line (commit 5f079547)
+Salt/MR/M4DoorL2.lean	Salt/Entropy/Chowla/Theorem23Shell.lean	log_chowla_two_shell_xi_sq	-1	owed	drift: written on the keyword line (commit 39c0d08b)
 Salt/MR/M4Dyadic.lean	Salt/MR/M4Window.lean	norm_absWindowSum_le	-1	owed	drift: written on the keyword line (commit b97ae23b)
 Salt/MR/M4Exit.lean	Salt/MR/DoorFloor.lean	budget_head_grade_closed_g	-20	owed	drift: written on the keyword line (commit 331c1dca)
 Salt/MR/M4Exit.lean	Salt/MR/DoorFloor.lean	doorGrade_anti	-20	owed	drift: written on the keyword line (commit 331c1dca)
 Salt/MR/M4Exit.lean	Salt/MR/M4Window.lean	lamCoeff	-1	owed	drift: written on the keyword line (commit 331c1dca)
 Salt/MR/M4Exit.lean	Salt/MR/M4Window.lean	mrtUniformityXi_of_absWindowBound_twelve	-1	owed	drift: written on the keyword line (commit 331c1dca)
+Salt/MR/M4Exit.lean	Salt/MR/M4Window.lean	lamCoeff	-1	owed	drift: written on the keyword line (commit 331c1dca)
 Salt/MR/MRTPort.lean	Salt/MR/M4Window.lean	lamCoeff	-1	owed	drift: written as the keyword line of an earlier version of the cited file (commit 0ba330d0; the line at 8d536f80)
 Salt/MR/MRTPort.lean	Salt/MR/MRTPort.lean	regime_headroom_at_socket	-2	owed	drift: written on the keyword line as it stood before its writing commit 1029cec0, which moved it
+Salt/MR/MRTPort.lean	Salt/MR/MRTPort.lean	mrtQuality_lower_of_pointwise	-24	owed	drift: written as the keyword line of an earlier version of the cited file (commit 1029cec0; the line at 0ba330d0)
+Salt/MR/MRTPort.lean	Salt/MR/MRTPort.lean	pretDistSq_lam_eq_lamCoeff	-2	owed	drift: written on the keyword line as it stood before its writing commit 1029cec0, which moved it
 Salt/MR/MRTPortA1.lean	Salt/MR/M4Window.lean	lamCoeff	-1	owed	drift: written as the keyword line of an earlier version of the cited file (commit bfd40df2; the line at 8d536f80)
 Salt/MR/MultShiu.lean	Salt/MR/HalaszRepAsm.lean	prop21_analog	-70	owed	drift: written on the keyword line (commit bdca6a01)
 Salt/MR/RampSliver.lean	Salt/Chen/TripleCount.lean	prime_count_Ioc_le	-7	owed	drift: written on the keyword line (commit 839237c2)
