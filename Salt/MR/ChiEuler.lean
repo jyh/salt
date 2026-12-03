@@ -102,7 +102,7 @@ theorem summable_chi_cpow {q : ℕ} (χ : DirichletCharacter ℂ q) {s : ℂ} (h
 /-- **E1 — the χ bridge down-payment (`log_norm_L_eq_re_tsum`).**  For `Re s > 1`,
 `log‖L(s,χ)‖ = ∑'_p Re(−log(1 − χ(p)·p^{−s}))`: the real part of the χ log-Euler product.
 
-Byte-parallel to the q = 1 `log_norm_zeta_eq_re_tsum` (`NonPret.lean:187`), on mathlib's
+Byte-parallel to the q = 1 `log_norm_zeta_eq_re_tsum` (`NonPret.lean:192`), on mathlib's
 `DirichletCharacter.LSeries_eulerProduct_exp_log` via `‖exp z‖ = exp(Re z)` and
 `Re ∘ ∑' = ∑' ∘ Re`.  Stated on the corpus's L-object `DirichletCharacter.LFunction` (the
 one `Salt.SW.zero_free_region_all'` quantifies over), through `LFunction_eq_LSeries`. -/

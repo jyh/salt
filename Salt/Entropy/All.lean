@@ -1088,7 +1088,7 @@ claim about Chowla, about the door's supply, or about twins is made or moved her
   -- cheaper to leave than to re-audit, and each still gates its own name transitively.)
   Salt.Entropy.Chowla.circle_method_estimate_sq_h
   -- ⭐ DESK row o (2026-09-01, math): the `L²` h-lane CONSUMER, `Theorem23Shell.lean:388` — the
-  -- cross of `log_chowla_two_shell_xi_sq` (`:362`) and `log_chowla_two_shell_xi_h` (`:488`).
+  -- cross of `log_chowla_two_shell_xi_sq` (`:516`) and `log_chowla_two_shell_xi_h` (`:595`).
   -- Registered HERE, in the same commit that lands it, because an unregistered name is invisible
   -- to this gate forever and its absence looks exactly like a name that passed (the 08/31 catch).
   -- ⛔ It is a CONSUMER: it asserts no supply for `MRTUniformityXiL2H`, which stays an open

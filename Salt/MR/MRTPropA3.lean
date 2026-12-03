@@ -893,8 +893,8 @@ earlier were all published first and corrected after.  **Fencing is cheap; retra
 
 Walked the gates down: `M4SievedDoorSq_L → M4BlockMeanSq_L → M4RowMeanSq_L`.
 `M4RowMeanSq_L` (`M4RowLinear.lean:965`) has **no producer** — established by reading **all six
-of its mentions**, not by a probe: docstring · def · a cross-ref · the `hrow` binder (`:1394`) ·
-an enumeration entry (`:2868`) · one arrow (`:2883`).
+of its mentions**, not by a probe: docstring · def · a cross-ref · the `hrow` binder (`:1366`) ·
+an enumeration entry (`:2840`) · one arrow (`:2855`).
 
 ⭐ **AND THIS TIME IT IS NOT MY INFERENCE — THE CORPUS SAYS SO AT THE DEFINITION SITE:**
 *"**THE WAVE'S REMAINING INPUT**… This predicate is the wave's ⟦RESIDUE⟧: see the module header

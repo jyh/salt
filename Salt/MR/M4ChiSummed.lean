@@ -1102,7 +1102,7 @@ row square at `chiFreeRowSq_gk`.  `J` stays `2`; every other byte of the proof t
 landed one's, with `_gk` names in place of their landed originals.
 -/
 
-/-- `chiFreeRowSq` (:154), at the lever. -/
+/-- `chiFreeRowSq` (:156), at the lever. -/
 def chiFreeRowSq_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M j X : ℕ) : ℝ :=
   1 / ((X : ℕ) : ℝ)
     * (∫ y in ((X : ℕ) : ℝ)..(2 * ((X : ℕ) : ℝ)),
@@ -1110,18 +1110,18 @@ def chiFreeRowSq_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M j X :
             * shortSum (doorChiCoeff_gk K χ M) (seamS0 (2 * X) ((X : ℕ) : ℝ)) y
                 ((2 ^ j : ℕ) : ℝ)‖ ^ 2)
 
-/-- `chiFreeRowSq_nonneg` (:162), at the lever. -/
+/-- `chiFreeRowSq_nonneg` (:164), at the lever. -/
 theorem chiFreeRowSq_nonneg_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M j : ℕ) {X : ℕ}
     (hX : 0 < X) : 0 ≤ chiFreeRowSq_gk K χ M j X := by
   have hX0 : (0 : ℝ) < ((X : ℕ) : ℝ) := by exact_mod_cast hX
   exact meanSq_nonneg (doorChiCoeff_gk K χ M) (seamS0 (2 * X) ((X : ℕ) : ℝ)) ((2 ^ j : ℕ) : ℝ) hX0
 
-/-- `chiFreeRowSq_le_four` (:169), at the lever. -/
+/-- `chiFreeRowSq_le_four` (:187), at the lever. -/
 theorem chiFreeRowSq_le_four_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M j : ℕ) {X : ℕ}
     (hX : 0 < X) : chiFreeRowSq_gk K χ M j X ≤ 4 :=
   doorRow_trivial_grade_gk K χ M j hX
 
-/-- `M4ChiSummedFreeRow` (:199), at the lever. -/
+/-- `M4ChiSummedFreeRow` (:217), at the lever. -/
 def M4ChiSummedFreeRow_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (RS : ℕ → ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
     (q : ℝ) ≤ arcDen 12 H → ∀ j ≤ Nat.log 2 L, ∀ A : ℕ, 0 < A →
@@ -1130,7 +1130,7 @@ def M4ChiSummedFreeRow_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (RS : ℕ → �
       ∀ s ≤ L,
         ∑ χ : DirichletCharacter ℂ q, chiFreeRowSq_gk K χ M j (A + s) ≤ RS j H
 
-/-- `m4_chiSummedFreeRow_trivial` (:216), at the lever. -/
+/-- `m4_chiSummedFreeRow_trivial` (:244), at the lever. -/
 theorem m4_chiSummedFreeRow_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
     M4ChiSummedFreeRow_gk K R M (fun _ H => 4 * arcDen 12 H) := by
   intro H _ _ L _ q hq hqQ j _ A hA _ _ _ _ s _
@@ -1148,7 +1148,7 @@ theorem m4_chiSummedFreeRow_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
   have hφq : (q.totient : ℝ) ≤ (q : ℝ) := by exact_mod_cast Nat.totient_le q
   linarith
 
-/-- `chiFreeRowSq_le_of_chiSummed` (:248), at the lever. -/
+/-- `chiFreeRowSq_le_of_chiSummed` (:276), at the lever. -/
 theorem chiFreeRowSq_le_of_chiSummed_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {RS : ℕ → ℕ → ℝ}
     (h : M4ChiSummedFreeRow_gk K R M RS) :
     ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
@@ -1165,7 +1165,7 @@ theorem chiFreeRowSq_le_of_chiSummed_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {
       (fun χ' _ => chiFreeRowSq_nonneg_gk K χ' M j hAs) (Finset.mem_univ χ)
   exact le_trans hle (h H hlo hhi L hLH q hq hqQ j hjL A hA hAj hAsq hAx hAcap s hsL)
 
-/-- `chiFreeShift_pointwise` (:278), at the lever. -/
+/-- `chiFreeShift_pointwise` (:380), at the lever. -/
 theorem chiFreeShift_pointwise_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M : ℕ)
     {L j s A B : ℕ} {c : ℝ} (hjL : j ≤ Nat.log 2 L) (hsL : s ≤ L) (hA : 0 < A) (hL4 : 4 ≤ L)
     (hfit : B + L ≤ 2 * A + 4) (hc : chiFreeRowSq_gk K χ M j (A + s) ≤ c) :
@@ -1174,7 +1174,7 @@ theorem chiFreeShift_pointwise_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter �
       ≤ 2 * c * ((2 ^ j : ℕ) : ℝ) ^ 2 * (A : ℝ) + (4 * c + 8) * ((2 ^ j : ℕ) : ℝ) ^ 2 :=
   chiFreeShift_pointwise_AZ (Adoor M) (s13GK K M) χ M hjL hsL hA hL4 hfit hc
 
-/-- `M4ChiSummedFreeShiftBlock` (:397), at the lever. -/
+/-- `M4ChiSummedFreeShiftBlock` (:398), at the lever. -/
 def M4ChiSummedFreeShiftBlock_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (F : ℕ → ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
     (q : ℝ) ≤ arcDen 12 H → ∀ j ≤ Nat.log 2 L, ∀ s ≤ L,
@@ -1186,7 +1186,7 @@ def M4ChiSummedFreeShiftBlock_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (F : ℕ
           ≤ F j H * ((2 ^ j : ℕ) : ℝ) ^ 2 * (A : ℝ)
             + (2 * F j H + 8 * arcDen 12 H) * ((2 ^ j : ℕ) : ℝ) ^ 2
 
-/-- `m4_chiSummedShiftBlock_trivial` (:411), at the lever. -/
+/-- `m4_chiSummedShiftBlock_trivial` (:425), at the lever. -/
 theorem m4_chiSummedShiftBlock_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
     M4ChiSummedFreeShiftBlock_gk K R M (fun _ H => arcDen 12 H) := by
   intro H _ _ L _ q hq hqQ j _ s _ A B hA _ _ _ _ hL4 hfit
@@ -1222,13 +1222,13 @@ theorem m4_chiSummedShiftBlock_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ)
     positivity
   linarith only [hmid, hsum, mul_nonneg harc0 hP0]
 
-/-- `m4_chiSummedShiftBlock_of_freeRow` (:454), at the lever. -/
+/-- `m4_chiSummedShiftBlock_of_freeRow` (:528), at the lever. -/
 theorem m4_chiSummedShiftBlock_of_freeRow_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {RS : ℕ → ℕ → ℝ}
     (hrow : M4ChiSummedFreeRow_gk K R M RS) :
     M4ChiSummedFreeShiftBlock_gk K R M (fun j H => 2 * RS j H) :=
   m4_chiSummedShiftBlock_of_freeRow_AZ (Adoor M) (s13GK K M) hrow
 
-/-- `M4ChiSummedBlockMeanSqN` (:535), at the lever. -/
+/-- `M4ChiSummedBlockMeanSqN` (:555), at the lever. -/
 def M4ChiSummedBlockMeanSqN_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → (H : ℝ) ≤ arcDen 12 H ^ 3 * (L : ℝ) →
     ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H →
@@ -1238,7 +1238,7 @@ def M4ChiSummedBlockMeanSqN_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : ℕ
         ∑ χ : DirichletCharacter ℂ q, ∑ n ∈ Finset.Ioc A B, (doorChiSup_gk K χ M L n) ^ 2
           ≤ Bcl H * (L : ℝ) ^ 2 * (A : ℝ)
 
-/-- `m4_chiSummedBlockN_trivial` (:546), at the lever. -/
+/-- `m4_chiSummedBlockN_trivial` (:577), at the lever. -/
 theorem m4_chiSummedBlockN_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
     M4ChiSummedBlockMeanSqN_gk K R M (fun H => 5 * arcDen 12 H) := by
   intro H hlo hhi L hLH hnar q hq hqQ A B hA _ _ _ _ hfit
@@ -1276,7 +1276,7 @@ theorem m4_chiSummedBlockN_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
     positivity
   linarith only [hmid, hsum]
 
-/-- `m4_chiSummedBlockN_of_shiftBlock` (:605), at the lever. -/
+/-- `m4_chiSummedBlockN_of_shiftBlock` (:1048), at the lever. -/
 theorem m4_chiSummedBlockN_of_shiftBlock_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {F : ℕ → ℕ → ℝ}
     {Fan Ftr : ℕ → ℝ} (j₀ : ℕ)
     (hFan0 : ∀ H : ℕ, 0 ≤ Fan H) (hFtr0 : ∀ H : ℕ, 0 ≤ Ftr H)
@@ -1290,7 +1290,7 @@ theorem m4_chiSummedBlockN_of_shiftBlock_gk (K : ℕ) {R : ChowlaRegime} {M : �
   m4_chiSummedBlockN_of_shiftBlock_AZ (Adoor M) (s13GK K M)
     j₀ hFan0 hFtr0 han hG1 hG2 harc8 hfix
 
-/-- `m4_chiSummedN_supplied` (:1036), at the lever. -/
+/-- `m4_chiSummedN_supplied` (:1073), at the lever. -/
 theorem m4_chiSummedN_supplied_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {RS : ℕ → ℕ → ℝ}
     {RSan RStr : ℕ → ℝ} (j₀ : ℕ)
     (hRSan0 : ∀ H : ℕ, 0 ≤ RSan H) (hRStr0 : ∀ H : ℕ, 0 ≤ RStr H)
