@@ -78,6 +78,7 @@ import Salt.MR.M4WaveLinear
 import Salt.MR.M4RowAssemblyLinear
 import Salt.MR.M4DoorClose
 import Salt.MR.M4DoorRow
+import Salt.MR.TLegKill
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -2179,6 +2180,65 @@ theorem doorArithFrame_witness :
 
 end ArithFrame
 
+/-! ## Batch 19: one cell of the `T`-leg kill, `CellGates`
+
+Every field is a numeral about the two sequences at the cell `j` and `j − 1`. At `j = 2`,
+`η = 1/10`, `Q ≡ 2^2200`, `P₁ = 2^2200`, `P₂ = 2^710000` they hold. Then
+`log Q = log P₁ = 2200·log 2 ≈ 1525`, and `log log Q ≤ 8 ≤ (log P₁ − 1)/160`
+(`2200·log 2 ≤ 2.718^8 ≤ e^8`). The second gate is
+`8·2200·log 2 + 16·log 2 = 17616·log 2 ≤ 17750·log 2 = (η/4)·log P₂`. The powers are
+`irreducible_def`s, so no `2^710000` is ever evaluated. -/
+
+section CellGatesWitness
+
+/-- `2^2200`, held irreducible. -/
+irreducible_def cellWitA : ℕ := 2 ^ 2200
+
+/-- `2^710000`, held irreducible. -/
+irreducible_def cellWitB : ℕ := 2 ^ 710000
+
+theorem log_cellWitA : Real.log ((cellWitA : ℕ) : ℝ) = 2200 * Real.log 2 := by
+  rw [cellWitA_def, Nat.cast_pow, Nat.cast_ofNat, Real.log_pow]; norm_num
+
+theorem log_cellWitB : Real.log ((cellWitB : ℕ) : ℝ) = 710000 * Real.log 2 := by
+  rw [cellWitB_def, Nat.cast_pow, Nat.cast_ofNat, Real.log_pow]; norm_num
+
+/-- The `P`-sequence of the witness cell: `P₁ = 2^2200`, every other term `2^710000`. -/
+def cellWitP (n : ℕ) : ℕ := if n = 1 then cellWitA else cellWitB
+
+/-- The `Q`-sequence of the witness cell: constant `2^2200`. -/
+def cellWitQ (_ : ℕ) : ℕ := cellWitA
+
+/-- **`CellGates` holds** at `j = 2`, `η = 1/10`, on `cellWitP`, `cellWitQ`. -/
+theorem cellGates_witness : CellGates cellWitP cellWitQ (1 / 10) 2 := by
+  have h2lo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hP1 : cellWitP (2 - 1) = cellWitA := by simp [cellWitP]
+  have hP2 : cellWitP 2 = cellWitB := by simp [cellWitP]
+  have hQ : ∀ n, cellWitQ n = cellWitA := fun _ => rfl
+  have hll : Real.log (2200 * Real.log 2) ≤ 8 := by
+    have hpos : 0 < 2200 * Real.log 2 := by linarith
+    have he : (2.718 : ℝ) < Real.exp 1 := lt_trans (by norm_num) Real.exp_one_gt_d9
+    have hE : Real.exp 8 = Real.exp 1 ^ (8 : ℕ) := by rw [← Real.exp_nat_mul]; norm_num
+    have hp : (2.718 : ℝ) ^ (8 : ℕ) ≤ Real.exp 1 ^ (8 : ℕ) :=
+      pow_le_pow_left₀ (by norm_num) he.le 8
+    have hn : (1530 : ℝ) ≤ (2.718 : ℝ) ^ (8 : ℕ) := by norm_num
+    have h2hi : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
+    have h8 : 2200 * Real.log 2 ≤ Real.exp 8 := by rw [hE]; linarith
+    calc Real.log (2200 * Real.log 2) ≤ Real.log (Real.exp 8) := Real.log_le_log hpos h8
+      _ = 8 := Real.log_exp 8
+  refine ⟨by norm_num, by norm_num, le_rfl, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hP1, log_cellWitA]; linarith
+  · rw [hP1, hQ]
+  · rw [hQ, log_cellWitA]; linarith
+  · rw [hQ, hP1, log_cellWitA, div_le_iff₀ (by linarith)]
+    push_cast
+    linarith
+  · rw [hQ, hP2, log_cellWitA, log_cellWitB]
+    push_cast
+    linarith
+
+end CellGatesWitness
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -2283,3 +2343,4 @@ end Salt.MR
 #audit_axioms Salt.MR.m4RowDatumAt_L_gk_four_at Salt.MR.m4RowDatumAtAZ_four
 #audit_axioms Salt.MR.m4RowDatumAtAZ_four_at
 #audit_axioms Salt.MR.doorArithFrame_witness
+#audit_axioms Salt.MR.log_cellWitA Salt.MR.log_cellWitB Salt.MR.cellGates_witness
