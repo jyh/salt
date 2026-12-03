@@ -25,7 +25,11 @@ Every line of those files, two forms only:
          after the number a `,` or a `;`; the remark may run on to the next line, and the cite may be wrapped
          as above. A second line number after the comma (`, :M` or `,12`, backticked or not, after any white
          space, on the line or the next) is a list, not a remark, and is not read.
-  BARE   `Name` (`:N`) or `Name` (:N)  in the rest of the line of a `File.lean:N` cite (named or not) and the 3
+         Also with the name IN THE PARENTHESIS: (`Name`, `File.lean:N`), the name first, then a `,` and the file
+         and line (the file with backticks or none); the parenthesis closes there or a `,` or a `;` opens a
+         remark, as above; the file may open the next line; printed at the name's line. Not read: a second file
+         inside the parenthesis, a name that is not first in it, two names before the file.
+  BARE  `Name` (`:N`) or `Name` (:N)  in the rest of the line of a `File.lean:N` cite (named or not) and the 3
          lines after it, up to a blank line or the next `File.lean:N`; it belongs to that cite's file.
          A PAIR `A` / `B` (`:N` / `:M`) is two members, A at N and B at M.
 The cited file is the one file read (above) whose path ends with the path as written; a BARE leaf (no directory)
@@ -78,7 +82,8 @@ Every other test stands either way.
 LIMITS, printed beside every verdict: a plain `File.lean:N` with no backticked name is not read, nor is a range
 or a list inside the parentheses, nor text after the number that no `,` or `;` opens (a dash, a colon, `'s`),
 nor a remark that begins with a digit or a `:` (it reads as a list), nor a cite wrapped anywhere but between the
-name and the parenthesis. Every `Name` (`File.lean:N` on one line whose parenthesis does not close right after the
+name and the parenthesis (or, with the name inside, after its comma). Every `Name` (`File.lean:N` and every
+(`Name`, `File.lean:N` on one line whose parenthesis does not close right after the
 number and that is not read as a cite with a remark is COUNTED and
 printed above the verdict (`not read: K`; with --verbose one line each); none is classified. Names outside [A-Za-z0-9_.'!?] and the
 subscript digits are not read; the not-judged cites are counted and not examined; a row traded for another keeps
@@ -113,10 +118,16 @@ UNREAD = re.compile(r"`(" + NAME + r")`\s*\(`?([A-Za-z0-9_./-]+\.lean):(\d+)(?!\
 # a NAMED cite with a REMARK: after the number (and its backtick) a `,` or a `;`, and what follows it is not a second
 # line number (`:M`, `` `:M` `` or a digit, after any white space: that is a list, which is not read).
 REMARK = re.compile(r"`(" + NAME + r")`\s*\(`?([A-Za-z0-9_./-]+\.lean):(\d+)`?[,;](?!\s*`?:?\d)")
+# the name INSIDE the parenthesis: (`Name`, `File.lean:N` ...). INPAREN reads it when the parenthesis closes right after
+# the number, or a `,` or a `;` opens a remark there (not a second line number: that is a list); the caller drops a
+# match whose remark holds a second file. INPAREN_OPEN is every opening of the form, for the count of those not read.
+INPAREN_OPEN = re.compile(r"\(\s*`(" + NAME + r")`\s*,\s*`?([A-Za-z0-9_./-]+\.lean):(\d+)")
+INPAREN = re.compile(INPAREN_OPEN.pattern + r"`?\s*(?:\)|[,;](?!\s*`?:?\d))")
 PAIR = re.compile(r"`(" + NAME + r")`\s*/\s*`(" + NAME + r")`\s*\(`?:(\d+)`?\s*/\s*`?:(\d+)(?![0-9:])")
 LIMITS = ("LIMITS: a plain `File.lean:N` without a backticked name, a range or a list inside the parentheses, text after "
-          "the number that no `,` or `;` opens, a remark that begins with a digit or a `:` and a cite wrapped elsewhere "
-          "than between the name and the parenthesis are not read; the one-line cites among them are counted above "
+          "the number that no `,` or `;` opens, a remark that begins with a digit or a `:`, a second file inside the "
+          "parenthesis of (`Name`, `File.lean:N`, ...) and a cite wrapped elsewhere than between the name and the "
+          "parenthesis (or after that form's comma) are not read; the one-line cites among them are counted above "
           "(`not read`) and never judged; not-judged cites are counted, not examined (those whose name another file "
           "declares are candidates only); text only")
 
@@ -220,6 +231,14 @@ def with_next(L, i):
     return head, (head + " " + nxt).rstrip()
 
 
+def inparen(head, ext):
+    """The INPAREN matches in EXT (a line and the next, as with_next gives them) that belong to the line HEAD: those
+    that start in it and whose remark, up to the next parenthesis of either kind, holds no second `.lean` file."""
+    return [m for m in INPAREN.finditer(ext)
+            if m.start() < len(head)
+            and (m.group(0).endswith(")") or ".lean" not in re.split(r"[()]", ext[m.end():], maxsplit=1)[0])]
+
+
 def scan(root, skip=(), tree=None):
     """Every cite of the two forms: (citing, line, form, name, n, status, cited file, offsets, path as written).
     Beside each, in tree.spans: the lines its text stands on (the name's line; the next one too when the file and
@@ -246,6 +265,11 @@ def scan(root, skip=(), tree=None):
                     st, f, offs = classify(tree, path, name, n)
                     add((rel, i + 1, "NAMED", name, n, st, f, offs, path),
                         (i + 1,) if m.end() <= len(head) else (i + 1, i + 2))
+            for m in inparen(head, ext):
+                name, path, n = m.group(1), m.group(2), int(m.group(3))
+                st, f, offs = classify(tree, path, name, n)
+                add((rel, i + 1, "NAMED", name, n, st, f, offs, path),
+                    (i + 1,) if m.end(3) <= len(head) else (i + 1, i + 2))
             if i + 1 < len(L) and line.rstrip().endswith("`"):
                 head = line.rstrip()
                 joined = head + " " + L[i + 1][CONT.match(L[i + 1]).end():]
@@ -293,6 +317,10 @@ def unread(root, skip=(), tree=None):
             head, ext = with_next(L, i)
             read = {m.start() for m in REMARK.finditer(ext) if m.start() < len(head)}
             for m in UNREAD.finditer(line):
+                if m.start() not in read:
+                    rows.append((rel, i + 1, m.group(1), m.group(2), int(m.group(3))))
+            read = {m.start() for m in inparen(head, ext)}
+            for m in INPAREN_OPEN.finditer(line):
                 if m.start() not in read:
                     rows.append((rel, i + 1, m.group(1), m.group(2), int(m.group(3))))
     return rows
@@ -1117,6 +1145,64 @@ def _self_test_inner():
               "first's row is waived (and the second is OFF, having no row)",
               len(second) == 1 and rc == 1 and off3 == [f"{S}:15"]
               and [x.startswith("RATCHET not applied") and f"the {n3 - 1} more" in x for x in rt] == [True])
+    # a fourth tree: the name INSIDE the parenthesis, (`Name`, `File.lean:N`)
+    ip = [f"-- in the parenthesis, on its keyword line: (`foo`, `A.lean:{kfoo}`)",                              # 1
+          f"-- off it: (`foo`, `A.lean:{kfoo + 1}`), and no backticks on the file: (`baz`, A.lean:{kbaz + 1})",  # 2
+          f"-- with a remark: (`baz`, `A.lean:{kbaz}`, the lemma) and (`N.qux`, `A.lean:{kqux + 2}`; later)",    # 3
+          "-- across the join, the file on the next line: (`foo`,",                                            # 4
+          f"--   `A.lean:{kfoo + 2}`) is read at the name's line",                                              # 5
+          f"-- a range: (`foo`, `A.lean:{kfoo}–{kfoo + 2}`) and with a hyphen (`foo`, `A.lean:{kfoo}-{kfoo + 2}`)",   # 6
+          f"-- a list: (`foo`, `A.lean:{kfoo}`, `:{kbaz}`) and with no backticks (`foo`, A.lean:{kfoo}, {kbaz})",     # 7
+          f"-- a second file inside: (`foo`, `A.lean:{kfoo + 1}`, see `A.lean:{kbaz}`)",                        # 8
+          f"-- a dash is not a remark: (`foo`, `A.lean:{kfoo + 1}` — the first result)",                        # 9
+          f"-- a name that is not first: (see `foo`, `A.lean:{kfoo + 1}`)",                                     # 10
+          f"-- white space inside the parenthesis: ( `baz` , `A.lean:{kbaz + 2}` )",                            # 11
+          f"-- two names and one file: (`foo`, `baz`, `A.lean:{kfoo + 1}`)",                                    # 12
+          f"-- the remark runs on: (`baz`, `A.lean:{kbaz + 3}`, a remark that goes",                            # 13
+          "--   on to this line)",                                                                             # 14
+          f"-- the comma ends the line: (`foo`, `A.lean:{kfoo + 3}`,",                                          # 15
+          "--   and the remark is all here)",                                                                  # 16
+          f"-- a second number on the next line is a list: (`foo`, `A.lean:{kfoo + 1}`,",                       # 17
+          f"--   `:{kbaz}`)",                                                                                   # 18
+          f"-- a name before the parenthesis too: `baz` (`foo`, `A.lean:{kfoo + 4}`)",                          # 19
+          f"-- the parenthesis closes on the next line: (`baz`, `A.lean:{kbaz + 4}`",                           # 20
+          "--   )",                                                                                             # 21
+          ""]
+    with tempfile.TemporaryDirectory() as d4:
+        for rel, body in (("Salt/A.lean", a), ("Salt/P.lean", ip)):
+            os.makedirs(os.path.dirname(os.path.join(d4, rel)), exist_ok=True)
+            with open(os.path.join(d4, rel), "w", encoding="utf-8") as fh:
+                fh.write("\n".join(body))
+        P = "Salt/P.lean"
+        tree4 = Tree(d4)
+        c4 = [x for x in scan(d4, tree=tree4) if x[0] == P]
+        got4 = sorted((x[1], last(x[3]), x[5], x[7]) for x in c4)
+        check("the name inside the parenthesis, (`Name`, `File.lean:N`), is read: on its keyword line it is ON, off "
+              "it at its offset, with backticks on the file or none, with white space inside the parenthesis, with a "
+              "remark after a `,` or a `;` that may run on, and with the file on the next line (read at the name's)",
+              got4 == sorted([(1, "foo", "ON", ()), (2, "foo", "OFFSET", (1,)), (2, "baz", "OFFSET", (1,)),
+                              (3, "baz", "ON", ()), (3, "qux", "OFFSET", (2,)), (4, "foo", "OFFSET", (2,)),
+                              (11, "baz", "OFFSET", (2,)), (13, "baz", "OFFSET", (3,)), (15, "foo", "OFFSET", (3,)),
+                              (19, "foo", "OFFSET", (4,)), (20, "baz", "OFFSET", (4,))]))
+        check("a range, a list (on the line or the next), a second file inside the parenthesis, a dash after the "
+              "number, a name that is not first and two names before one file are not read as cites",
+              not any(x[1] in (6, 7, 8, 9, 10, 12, 17, 18) for x in c4))
+        check("the cites of that form that are on one line and not read are counted as not read, each at its line "
+              "(the two of a line twice); a cite that is read is not counted",
+              [r[1] for r in unread(d4) if r[0] == P] == [6, 6, 7, 7, 8, 9, 17])
+        check("a cite of that form stands on the name's line, and on the next one too when its file is there",
+              {(x[1], last(x[3])): sorted(tree4.spans[x]) for x in c4 if x[1] in (2, 4, 13, 15, 20)}
+              == {(2, "foo"): [2], (2, "baz"): [2], (4, "foo"): [4, 5], (13, "baz"): [13], (15, "foo"): [15],
+                  (20, "baz"): [20]})
+        hdr = "\t".join(HEADER) + "\n"
+        p4 = hdr + "".join("\t".join([P, "Salt/A.lean", last(x[3]), f"{x[7][0]:+d}", "owed", "self-test"]) + "\n"
+                           for x in c4 if x[5] == "OFFSET")
+        rc, sink = gate(d4, p4)
+        check("each cite of that form off its keyword line takes one pins row, as any cite does: every one pinned "
+              "is rc 0; with no pins each is an OFF line",
+              rc == 0 and f"PINNED {sum(1 for x in c4 if x[5] == 'OFFSET')} · OFF 0" in sink[-2]
+              and sorted(x.split()[1] for x in gate(d4, hdr)[1] if x.startswith("OFF "))
+              == sorted(f"{P}:{x[1]}" for x in c4 if x[5] == "OFFSET"))
     ran = []
     git_arms(lambda what, cond: (ran.append(what), check(what, cond))[1])
     want = ("git: the fixture", "git N:", "git W:", "git C:", "git O:", "git R:", "git R-indent:", "git R-new:",
