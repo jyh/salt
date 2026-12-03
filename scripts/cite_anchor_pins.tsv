@@ -2,8 +2,9 @@
 # citing<TAB>cited<TAB>name<TAB>offset<TAB>class<TAB>note. One row covers ONE cite; the key is the OFFSET from the keyword line
 # (rekey_cites.py rewrites a number and keeps its offset). Classes: author (the line its author cited), off-name (written on
 # another declaration's line; offset *), hand (read by hand and left), owed (a drift not yet repaired: the change that
-# repairs it removes the row). This file may not GROW against the merge base (--base), except in a change that edits
-# the reader itself (a cite it newly reads may need a row); a new cite cites the keyword line.
+# repairs it removes the row). This file may not GROW against the merge base (--base), except by a row that covers a
+# cite the reader AT that base does not read (a widened reader may need rows for cites that were always there, and
+# the gate matches each such row to its cite); a new cite cites the keyword line.
 citing	cited	name	offset	class	note
 Salt/Chen/AggSum.lean	Salt/Chen/PDiag.lean	hBVblocksW_discharge'	+47	author	the line its author cited (commit 241a7571, written as :729)
 Salt/Chen/SharpClose.lean	Salt/Chen/TwinSharp.lean	twin_A1_lower_B	+8	author	the line its author cited (commit 9b0a9fb9, written as :60)
