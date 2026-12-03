@@ -22,7 +22,7 @@ DELIVERABLE B -- METHODS BY MACHINE. Each declaration's PROOF BODY (text after t
 up to the next command) is tokenised and every token that resolves in item 1's name index (with
 item 1's namespace/open resolution) is a direct reference. Families are seeded by FAMILIES (data,
 a CHOICE, printed on the page); family reach is propagated over the reference graph.
-THE FREE-CONSTANT MARK (O114). `scripts/vacuity/baseline-free-constants.tsv` lists the theorems whose real
+THE FREE-CONSTANT MARK (O114). `scripts/free_constants_baseline.tsv` lists the theorems whose real
 constant is chosen after their variables; `scripts/check_free_constants.py` reads the statements and keeps that
 file current, and its baseline reader is IMPORTED here, never forked. A declaration whose `path::name` is a line
 of a class in FREE_MARKS (data) carries a suffix on its KIND cell wherever it has a result row, and the page
