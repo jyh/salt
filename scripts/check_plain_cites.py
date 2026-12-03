@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""check_plain_cites -- A PLAIN `File.lean:N` (NO NAME): DOES LINE N STILL HOLD WHAT IT HELD WHEN THE CITE WAS WRITTEN?
+
+REPORT ONLY. It never goes red on a cite; the exit code is 0 unless the self-test fails (1) or the usage is wrong (2).
+In CI it is one continue-on-error step, so the job reads `success` whatever it printed: the receipt is the summary line.
+
+usage:  python3 scripts/check_plain_cites.py [--root DIR] [--verbose]      (--verbose also lists HOLDS and UNRESOLVED)
+        python3 scripts/check_plain_cites.py --self-test
+
+WHY: check_cite_anchor.py reads a cite that NAMES its declaration (`Name` (`File.lean:N`)). A cite that names nothing
+(`see Foo.lean:120`) is read by no gate: 491 of them in salt's .lean files at 542f14d5. Nothing about the line says what
+it pointed at. Its history does: C is the commit that last wrote the citing line (`git blame` at HEAD, so a re-key by
+rekey_cites.py resets C). At C, line N of the cited file held a text T inside a declaration D (the declaration whose doc
+block directly above its keyword holds the line, else the last keyword at or above it).
+
+CLASSES, at HEAD (one per cite):
+  HOLDS        line N is T, inside D
+  DRIFTED      T stands on another line: the one inside D if exactly one, else the only line in the file holding T.
+               Printed: the new line, and the first version of the cited file after C whose line N is not T
+  RE-HOMED     line N is T, but inside another declaration (one was added or removed above it)
+  AMBIGUOUS    T moved and stands on several lines
+  EDITED       T stands nowhere in the file: not judged (a re-worded line, or a removed one)
+  BORN-BLANK   line N was blank at C;  BORN-EOF  N was past the cited file's end at C
+  UNRESOLVED   the cited path does not exist at C (a rename, or a cite written before its file), or the locator resolves
+               to no one tracked file now (FOREIGN / AMBIGUOUS, as check_cite_anchor's resolver says)
+STALE: DRIFTED, RE-HOMED, AMBIGUOUS, BORN-BLANK, BORN-EOF.
+
+NAME, beside every class, a CHECK and never a class or a red: MATCH when the sentence holding the cite names (in
+backticks) the declaration line N was in at C; OTHER when it names declarations of the cited file and N was in none of
+them; NONE when it names none. PRECISION, measured by hand on 2026-12-03 over salt 542f14d5 and saltworks 8ce3bb47
+(38 OTHER flags): 6 born off, 2 the owner's checks, 1 already held by another census, 29 deliberate (a lemma cited
+beside its definition's name, a use site, a quoted spelling). An OTHER is read by hand.
+
+⛔ HOLDS NEVER SAYS C WAS RIGHT, and DRIFTED's new line only carries C's target forward. A cite wrong when written (or
+re-keyed faithfully while wrong) reads HOLDS, or DRIFTED to a line just as wrong (salt Tactic/DyadicRec.lean:111, which
+named `typeII_disc_reduce` and cited an `omega` line of another theorem). Only its sentence's own names can show it.
+
+FORMS READ: `File.lean:N` and a slash list `File.lean:N/M/K` (one cite per member), in a tracked .lean file (the
+citing population of check_cite_anchor's Tree). Not read: a range `:N-M`, a bare `:M` after a comma, a locator that
+check_cite_anchor already reads as NAMED or as a BARE member.
+"""
+import collections
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_cite_anchor as cca  # noqa: E402  (the resolver, DECL and the comment lexer; never edited from here)
+
+PLAIN_ONE = re.compile(r"(?<![A-Za-z0-9_./-])([A-Za-z0-9_./-]+\.lean)`?:(\d+)(?![0-9]|`?\s*[-–]\s*\d|/\d)")
+PLAIN_LIST = re.compile(r"(?<![A-Za-z0-9_./-])([A-Za-z0-9_./-]+\.lean)`?:(\d+)((?:/\d+)+)(?![0-9])")
+IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_.'!?]*")
+END = re.compile(r"[.!?][\"*_)`]*(?:\s|$)")
+CLASSES = ("HOLDS", "DRIFTED", "RE-HOMED", "AMBIGUOUS", "EDITED", "BORN-BLANK", "BORN-EOF", "UNRESOLVED")
+STALE = ("DRIFTED", "RE-HOMED", "AMBIGUOUS", "BORN-BLANK", "BORN-EOF")
+PRECISION = "38 OTHER read by hand on 2026-12-03: 6 born off, 2 owner checks, 1 held elsewhere, 29 deliberate"
+LIMITS = ("LIMITS: report only; HOLDS and DRIFTED's new line never say C was right (a cite wrong when written holds); "
+          "NAME is a check read by hand, from backtick spans in the cite's sentence only, cut at sentence ends (so a "
+          "name in an earlier table cell is not seen); C is the commit that last wrote the citing line, so a cite "
+          "written before its target took that form is judged at C; renames are not followed (UNRESOLVED); text is "
+          "compared per line after trailing spaces; EDITED is not judged; the off-at walk reads the cited file's "
+          "versions in log order after C (on a merged history it can name a side-branch version dated before C); a "
+          "range, a bare `:M` after a comma and a cite in a non-.lean file are not read; never measured after "
+          "rekey_cites on a pull request's own head, so a DRIFTED on a pull request is a report, not a finding")
+ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+
+def git(root, *a):
+    return subprocess.run(["git", "-C", root, *a], capture_output=True, env=ENV)
+
+
+class Hist:
+    """Versions of files and blame, read from the git repository at ROOT (cached)."""
+
+    def __init__(self, root):
+        self.root, self.cache = root, {}
+
+    def show(self, rev, path):
+        k = ("show", rev, path)
+        if k not in self.cache:
+            p = git(self.root, "show", f"{rev}:{path}")
+            if p.returncode:
+                self.cache[k] = None
+            else:
+                L = p.stdout.decode("utf-8", "replace").split("\n")
+                self.cache[k] = L[:-1] if L and L[-1] == "" else L
+        return self.cache[k]
+
+    def blame(self, path):
+        """final line -> (commit, author date), from `git blame --line-porcelain HEAD`."""
+        k = ("blame", path)
+        if k not in self.cache:
+            p = git(self.root, "blame", "--line-porcelain", "HEAD", "--", path)
+            res, cur = {}, None
+            if p.returncode == 0:
+                for l in p.stdout.decode("utf-8", "replace").split("\n"):
+                    if l.startswith("\t"):
+                        if cur:
+                            res[cur[1]] = (cur[0], cur[2])
+                        cur = None
+                    elif (m := re.match(r"^([0-9a-f]{40}) \d+ (\d+)", l)):
+                        cur = [m.group(1), int(m.group(2)), None]
+                    elif cur and l.startswith("author-time "):
+                        cur[2] = time.strftime("%Y-%m-%d", time.gmtime(int(l.split()[1])))
+            self.cache[k] = res
+        return self.cache[k]
+
+
+def decls_of(L):
+    """(keyword line, last name component) for every declaration outside a block comment."""
+    inside = cca.starts_in_comment(L)
+    return [(i, cca.last(m.group(1))) for i, l in enumerate(L, 1) if not inside[i - 1] and (m := cca.DECL.match(l))]
+
+
+def in_doc_above(L, N, k):
+    """Is line N inside the doc block directly above keyword line k (over blank, `@[` and `--` lines)?"""
+    skip = lambda s: not s.strip() or s.lstrip().startswith(("@[", "--"))
+    j = k - 1
+    while j >= 1 and skip(L[j - 1]):
+        j -= 1
+    if j < 1 or not L[j - 1].rstrip().endswith("-/"):
+        return N < k and all(skip(L[i - 1]) for i in range(N, k))
+    o = j
+    while o >= 1 and "/-" not in L[o - 1]:
+        o -= 1
+    return o >= 1 and o <= N < k
+
+
+def anchor(D, N, L):
+    """The declaration line N belongs to: the next one when N is in the doc block directly above its keyword, else the
+    last keyword at or above N. (keyword line, name), or (0, None)."""
+    best, nxt = (0, None), None
+    for d in D:
+        if d[0] > N:
+            nxt = d
+            break
+        best = d
+    return nxt if nxt and in_doc_above(L, N, nxt[0]) else best
+
+
+def sentence_names(S, ln, loc):
+    """Identifiers inside backtick spans in the SENTENCE holding the cite: the citing line cut at the sentence ends
+    around the locator, extended to at most 2 lines above while no sentence end is met (a blank line, `/-`, `-/` or
+    `--` alone stops it). A span holding `.lean` is skipped; each identifier by its last component, 3+ characters."""
+    line = S[ln - 1]
+    m = re.search(r"(?<![A-Za-z0-9_./-])" + re.escape(loc) + r"`?:\d", line)
+    pos = m.start() if m else 0
+    before, after = line[:pos], line[pos:]
+    ends = list(END.finditer(before))
+    if ends:
+        before = before[ends[-1].end():]
+    e = END.search(after)
+    ctx, k = before + (after[:e.start()] if e else after), ln - 1
+    while not ends and k >= 1 and k >= ln - 2:
+        prev = S[k - 1].rstrip()
+        if not prev.strip() or prev.strip() in ("/-", "-/", "--"):
+            break
+        ends = list(END.finditer(prev))
+        ctx = (prev[ends[-1].end():] if ends else prev) + " " + ctx
+        k -= 1
+    out = set()
+    for span in re.findall(r"`([^`]+)`", ctx):
+        if ".lean" not in span:
+            out |= {t.split(".")[-1] for t in IDENT.findall(span) if len(t.split(".")[-1]) >= 3}
+    return out
+
+
+def off_at(h, C, cited, n, tc, name):
+    """The first version of CITED after C (log order) whose line N is not TC, or is TC in a declaration other than
+    NAME: (sha, date), or None."""
+    p = git(h.root, "log", "--reverse", "--format=%H %ad", "--date=short", f"{C}..HEAD", "--", cited)
+    for v in p.stdout.decode().split("\n"):
+        if not v.strip():
+            continue
+        sha, date = v.split()[:2]
+        L = h.show(sha, cited)
+        if L is None or n > len(L) or L[n - 1].rstrip() != tc or anchor(decls_of(L), n, L)[1] != name:
+            return sha[:10], date
+    return None
+
+
+def cites(tree, root):
+    """(citing, line, locator, n, cited file or None) for every plain cite in the citing population."""
+    taken = {(r[0], r[1], r[4]) for r in cca.scan(root)}           # NAMED and BARE locators: check_cite_anchor's
+    out = []
+    for rel in tree.files:
+        for i, line in enumerate(tree.lines(rel)):
+            found = [(m.group(1), int(m.group(2))) for m in PLAIN_ONE.finditer(line)]
+            for m in PLAIN_LIST.finditer(line):
+                found += [(m.group(1), int(x)) for x in [m.group(2)] + m.group(3).split("/")[1:]]
+            for loc, n in found:
+                if (rel, i + 1, n) in taken:
+                    continue
+                c, f = tree.resolve(loc, "")
+                out.append((rel, i + 1, loc, n, None if c else f))
+    return out
+
+
+def judge(h, tree, row):
+    rel, ln, loc, n, cited = row
+    d = dict(citing=rel, ln=ln, loc=loc, n=n, cited=cited)
+    if cited is None:
+        return dict(d, cls="UNRESOLVED", why="no one tracked file at HEAD")
+    b = h.blame(rel).get(ln)
+    if not b:
+        return dict(d, cls="UNRESOLVED", why="no blame for the citing line")
+    C, Cdate = b[0][:10], b[1]
+    d.update(C=C, Cdate=Cdate)
+    LC = h.show(C, cited)
+    if LC is None:
+        return dict(d, cls="UNRESOLVED", why="the cited path does not exist at C")
+    if n < 1 or n > len(LC):
+        return dict(d, cls="BORN-EOF")
+    tc = LC[n - 1].rstrip()
+    DC = decls_of(LC)
+    aC = anchor(DC, n, LC)
+    d.update(aC=aC)
+    if not tc.strip():
+        return dict(d, cls="BORN-BLANK")
+    named = sentence_names(tree.lines(rel), ln, loc) & {x[1] for x in DC}
+    d.update(text=tc.strip()[:80], named=sorted(named),
+             name="NONE" if not named else "MATCH" if aC[1] in named else "OTHER")
+    LH = h.show("HEAD", cited) or []
+    DH = decls_of(LH)
+    cands = [i for i, l in enumerate(LH, 1) if l.rstrip() == tc]
+    pref = [i for i in cands if anchor(DH, i, LH)[1] == aC[1]]
+    if n <= len(LH) and LH[n - 1].rstrip() == tc:
+        if anchor(DH, n, LH)[1] == aC[1]:
+            return dict(d, cls="HOLDS")
+        return dict(d, cls="RE-HOMED", to=pref[0] if len(pref) == 1 else None, off=off_at(h, C, cited, n, tc, aC[1]))
+    if not cands:
+        cls, to = "EDITED", None
+    elif len(pref) == 1:
+        cls, to = "DRIFTED", pref[0]
+    elif not pref and len(cands) == 1:
+        cls, to = "DRIFTED", cands[0]
+    else:
+        cls, to = "AMBIGUOUS", None
+    return dict(d, cls=cls, to=to, off=off_at(h, C, cited, n, tc, aC[1]))
+
+
+def fmt(d):
+    s = f"  {d['cls']:<10} {d['citing']}:{d['ln']}  {d['loc']}:{d['n']}"
+    if d.get("C"):
+        s += f"  C {d['C']} ({d['Cdate']})"
+    if d.get("aC") and d["aC"][1]:
+        s += f"  in `{d['aC'][1]}` :{d['aC'][0]} at C"
+    if d.get("to"):
+        s += f"  text now at :{d['to']} ({d['to'] - d['n']:+d})"
+    if d.get("off"):
+        s += f"  off at {d['off'][0]} ({d['off'][1]})"
+    if d.get("why"):
+        s += f"  ({d['why']})"
+    if d.get("name") == "OTHER":
+        s += f"  NAME OTHER {d['named']}: read by hand"
+    return s
+
+
+def run(root, verbose=False, out=print):
+    t0 = time.time()
+    tree, h = cca.Tree(root), Hist(root)
+    res = [judge(h, tree, r) for r in cites(tree, root)]
+    for d in res:
+        if verbose or d["cls"] not in ("HOLDS", "UNRESOLVED") or d.get("name") == "OTHER":   # UNRESOLVED: counted
+            out(fmt(d))
+    c = collections.Counter(d["cls"] for d in res)
+    nm = collections.Counter(d.get("name", "NONE") for d in res)
+    out(f"check_plain_cites: REPORT (never red): {len(res)} plain cite(s) in {len(tree.files)} .lean file(s): "
+        + " · ".join(f"{k} {c[k]}" for k in CLASSES) + f"; STALE {sum(c[k] for k in STALE)}; "
+        f"NAME MATCH {nm['MATCH']} · OTHER {nm['OTHER']} (a check: {PRECISION}); {time.time() - t0:.1f} s")
+    out(LIMITS)
+    return res
+
+
+# ------------------------------------------------------------------------------------------------ self-test
+def self_test():
+    """A scratch repository, GIT_* stripped, plants one cite per class and arm; each expected value is the plant's own."""
+    fails, n = [], 0
+
+    def check(what, cond):
+        nonlocal n
+        n += 1
+        print(("PASS " if cond else "FAIL ") + what)
+        if not cond:
+            fails.append(what)
+
+    A1 = ["theorem alpha : True := trivial", "", "theorem beta : True := by", "  trivial", "theorem gamma : True := by",
+          "  trivial"]
+    with tempfile.TemporaryDirectory(prefix="check-plain-cites-") as t:
+        g = lambda *a: subprocess.run(["git", "-C", t, "-c", "user.name=t", "-c", "user.email=t@t", *a],
+                                      capture_output=True, text=True, env=ENV)
+        put = lambda name, lines: open(os.path.join(t, name), "w").write("\n".join(lines) + "\n")
+        commit = lambda msg: (g("add", "-A"), g("commit", "-q", "-m", msg), g("rev-parse", "--short=10", "HEAD"))[2] \
+            .stdout.strip()
+        g("init", "-q")
+        put("A.lean", A1)
+        put("R.lean", ["theorem r1 : True := by", "  trivial", "theorem r2 : True := by", "  trivial"])
+        put("E.lean", ["theorem e : 1 = 1 := rfl"])
+        put("M.lean", ["theorem m : True := by", "  trivial"])
+        put("Q.lean", ["theorem q1 : True := by", "  trivial", "theorem q3 : True := trivial"])
+        put("D.lean", ["theorem d0 : True := trivial", "/-- same -/", "theorem d1 : True := trivial", "/-- same -/",
+                       "theorem d2 : True := trivial"])
+        put("K.lean", ["theorem kk1 : True := by", "/-", "theorem fake : True := trivial", "-/", "  trivial"])
+        B1 = ["-- see A.lean:1 (alpha)", "-- see A.lean:3 (beta, re-keyed later)", "-- see A.lean:2 (a blank)",
+              "-- see A.lean:99 (past the end)", "-- see A.lean:4 (inside beta)", "-- see R.lean:2 (inside r1)",
+              "-- see E.lean:1 (e, edited later)", "-- see M.lean:2 (inside m)", "-- see N.lean:1 (not yet written)",
+              "-- see A.lean:6 (inside gamma, never moved)", "-- see Q.lean:2 (inside q1; q2 is added after it)",
+              "-- see D.lean:2 (d1's doc line; dX is added above it)",
+              "-- the sentence names `alpha` across a line", "-- break, and cites A.lean:5", "",
+              "-- `gamma` sits at A.lean:5.", "-- a list A.lean:1/3 (alpha, beta)",
+              "-- `beta` (`A.lean:3`) is NAMED, so check_cite_anchor reads it and this check does not",
+              "-- a range A.lean:3-4 is not read",
+              "-- `kk1` holds the step at K.lean:5 (a `theorem` inside a block comment is no declaration)",
+              "-- `alpha` is elsewhere. Here the cite is A.lean:5 alone"]
+        put("B.lean", B1)
+        c1 = commit("c1")
+        put("A.lean", ["-- one", "-- two"] + A1)
+        put("N.lean", ["theorem n : True := trivial"])
+        c2 = commit("c2: A.lean grows by 2 at its top")
+        B3 = list(B1)
+        B3[1] = "-- see A.lean:5 (beta, re-keyed)"
+        B3[9] = "-- see A.lean:8 (inside gamma, re-keyed)"
+        put("B.lean", B3)
+        c3 = commit("c3: two cites re-keyed by hand")
+        put("R.lean", ["theorem r0 : True := by", "  trivial", "theorem r1 : True := by", "  trivial",
+                       "theorem r2 : True := by", "  trivial"])
+        put("E.lean", ["theorem e : 2 = 2 := rfl"])
+        put("M.lean", ["-- x", "theorem m : True := by", "  trivial", "  trivial"])
+        put("Q.lean", ["-- top", "theorem q1 : True := by", "  trivial", "theorem q2 : True := by", "  trivial",
+                       "theorem q3 : True := trivial"])
+        put("D.lean", ["theorem d0 : True := trivial", "theorem dX : True := trivial", "/-- same -/",
+                       "theorem d1 : True := trivial", "/-- same -/", "theorem d2 : True := trivial"])
+        put("K.lean", ["-- top", "theorem kk1 : True := by", "  trivial"])
+        c4 = commit("c4: r0 above r1; e edited; m gains a second trivial; q2 added; dX added; K's comment gone")
+        sink = []
+        res = run(t, out=sink.append)
+        got = {(d["citing"], d["ln"], d["n"]): d for d in res}
+        want = {(1, 1): ("DRIFTED", 3, c2), (2, 5): ("HOLDS", None, None), (3, 2): ("BORN-BLANK", None, None),
+                (4, 99): ("BORN-EOF", None, None), (5, 4): ("DRIFTED", 6, c2), (6, 2): ("RE-HOMED", 4, c4),
+                (7, 1): ("EDITED", None, c4), (8, 2): ("AMBIGUOUS", None, c4), (9, 1): ("UNRESOLVED", None, None),
+                (10, 8): ("HOLDS", None, None), (11, 2): ("DRIFTED", 3, c4), (12, 2): ("DRIFTED", 3, c4),
+                (14, 5): ("DRIFTED", 7, c2), (16, 5): ("DRIFTED", 7, c2), (17, 1): ("DRIFTED", 3, c2),
+                (17, 3): ("DRIFTED", 5, c2), (20, 5): ("DRIFTED", 3, c4), (21, 5): ("DRIFTED", 7, c2)}
+        mine = sorted((ln, nn) for (f, ln, nn) in got if f == "B.lean")
+        check(f"the population is B.lean's 18 plain cites, not the NAMED one (:18) or the range (:19) (got {mine})",
+              mine == sorted(want))
+        for (ln, nn), (cls, to, off) in sorted(want.items()):
+            d = got.get(("B.lean", ln, nn), {})
+            ok = d.get("cls") == cls and d.get("to") == to and (off is None or (d.get("off") or ("",))[0] == off)
+            check(f"B.lean:{ln} :{nn} reads {cls}" + (f" to :{to}" if to else "") + (f" off at {off}" if off else "")
+                  + f" (got {d.get('cls')} to {d.get('to')} off {d.get('off')})", ok)
+        check("a re-keyed cite's C is the re-key commit c3, not c1",
+              got.get(("B.lean", 2, 5), {}).get("C") == c3 and got.get(("B.lean", 1, 1), {}).get("C") == c1)
+        check("a doc line belongs to the declaration below it (D.lean:2 at C in `d1`)",
+              (got.get(("B.lean", 12, 2), {}).get("aC") or (0, None))[1] == "d1")
+        check("NAME reads OTHER where the sentence names another declaration (B.lean:14), MATCH where it names the cited"
+              " one (:16), NONE where it names none (:1), and a sentence ended by a period lends no name to the next"
+              " (:17)", got.get(("B.lean", 14, 5), {}).get("name") == "OTHER"
+              and got.get(("B.lean", 16, 5), {}).get("name") == "MATCH"
+              and got.get(("B.lean", 1, 1), {}).get("name") == "NONE"
+              and got.get(("B.lean", 17, 1), {}).get("name") == "NONE")
+        check("a `theorem` inside a block comment is no declaration: K.lean:5 at C is in `kk1`, NAME MATCH (B.lean:20)",
+              (got.get(("B.lean", 20, 5), {}).get("aC") or (0, None))[1] == "kk1"
+              and got.get(("B.lean", 20, 5), {}).get("name") == "MATCH")
+        check("a sentence ended earlier on the citing line lends it no name (B.lean:21 names `alpha` before a period)",
+              got.get(("B.lean", 21, 5), {}).get("name") == "NONE")
+        summ = [s for s in sink if s.startswith("check_plain_cites: REPORT")]
+        check("the summary line counts 18 cites, STALE 14, NAME OTHER 1 and the measured precision, then the LIMITS",
+              len(summ) == 1 and " 18 plain cite(s) " in summ[0] and "; STALE 14;" in summ[0]
+              and " OTHER 1 (a check: " + PRECISION + ")" in summ[0] and sink[-1] == LIMITS)
+    print(f"self-test: {n - len(fails)} of {n} pass" + ("" if not fails else f"; FAILED: {fails}"))
+    return 0 if not fails else 1
+
+
+def main(argv):
+    if argv == ["--self-test"]:
+        return self_test()
+    root, verbose, i = os.path.dirname(os.path.dirname(os.path.abspath(__file__))), False, 0
+    while i < len(argv):
+        if argv[i] == "--root" and i + 1 < len(argv):
+            root, i = argv[i + 1], i + 2
+        elif argv[i] == "--verbose":
+            verbose, i = True, i + 1
+        else:
+            print(__doc__, file=sys.stderr)
+            return 2
+    run(root, verbose=verbose)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
