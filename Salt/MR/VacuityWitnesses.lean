@@ -55,6 +55,17 @@ import Salt.MR.S13FramesLinear
 import Salt.MR.S13MSelect2
 import Salt.MR.FlatDoorEpsRung2
 import Salt.MR.M4LadderLinear
+import Salt.MR.FlatDoorEpsChain
+import Salt.MR.FlatDoorAllGradesBand
+import Salt.MR.FlatDoorUniform
+import Salt.MR.StridePairReceipt
+import Salt.MR.StridePairReceiptG
+import Salt.MR.StridePairReceiptG12b
+import Salt.MR.TierSBand
+import Salt.MR.StrideDoorAllGrades
+import Salt.Entropy.Chowla.GoldbachEnergyKcH
+import Salt.Entropy.Chowla.ShiftFork
+import Salt.Entropy.Chowla.StridePair
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -1610,6 +1621,81 @@ theorem m4DoorGates_L_gk_witness (K : ℕ) :
 
 end DoorGatesL
 
+/-! ## Batch 12: the flat door-head forms (`FlatHeadForm…`, nine bundles)
+
+Each form is the conclusion of a corpus theorem whose hypotheses are numerals about `ε`, `c`, the
+shift `h` and, for the shift forms, a count ceiling on the frequency family `Xi`. The `ε`-forms take
+a payload `P`; their producers either fix `P = True` or carry one implication into `P`, which
+`P = True` meets. The shift forms run at `h = 1` on the corpus's own family `bigXiH 1`, whose count
+ceiling is `bigXiH_bounded_ceiling_of_pin`, and the `Z`-form on `bigXiAffD 1 0 1` with
+`zCount_affine`, the pair `flat_door_head_xceil_h_Z`'s own consumer uses. Throughout `ε = 1/500`,
+the largest the producers allow, and `c = 1`. -/
+
+section FlatHeadForms
+
+open Salt.Entropy.Chowla
+
+/-- **`FlatHeadFormEps` holds** at `ε = 1/500`, payload `True` (`flat_head_uniform_xceil_eps`). -/
+theorem flatHeadFormEps_witness : FlatHeadFormEps (1 / 500) (fun _ => True) :=
+  flat_head_uniform_xceil_eps (1 / 500) (by norm_num) le_rfl (by norm_num) (fun _ => True)
+    (fun _ _ _ _ => trivial)
+
+/-- **`FlatHeadFormEpsW` holds** at `ε = 1/500`, `c = 1`, payload `True`. -/
+theorem flatHeadFormEpsW_witness : FlatHeadFormEpsW (1 / 500) 1 (fun _ => True) :=
+  flat_head_uniform_xceil_epsW (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl (by norm_num)
+    (fun _ => True) (fun _ _ _ _ => trivial)
+
+/-- **`FlatHeadFormEpsW_band` holds** at `ε = 1/500`, `c = 1`
+(`flat_head_uniform_xceil_epsW_band`). -/
+theorem flatHeadFormEpsW_band_witness : FlatHeadFormEpsW_band (1 / 500) 1 (fun _ => True) :=
+  flat_head_uniform_xceil_epsW_band (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl (by norm_num)
+
+/-- **`FlatHeadFormU` holds** at `ε = 1/500`, `c = 1` (`flatHeadFormU_trivial`). -/
+theorem flatHeadFormU_witness : FlatHeadFormU (1 / 500) 1 (fun _ => True) :=
+  flatHeadFormU_trivial (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl (by norm_num)
+
+/-- The shift-`1` frequency family `bigXiH 1`, as a `XiFamily`. -/
+noncomputable def xiH1 : XiFamily := fun eps H _ => bigXiH 1 eps H
+
+theorem log_one_nat_le {b : ℝ} (hb : 0 ≤ b) : Real.log ((1 : ℕ) : ℝ) ≤ b := by
+  rw [Nat.cast_one, Real.log_one]; exact hb
+
+/-- The count ceiling of `xiH1` at `ε = 1/(500·1)` (`bigXiH_bounded_ceiling_of_pin`). -/
+theorem xiH1_count : ∃ C : ℝ, 0 < C ∧ C ≤ 2 ^ 539 ∧ ∃ H₀ : ℕ, 2 ≤ H₀ ∧
+    ∀ (H : ℕ) [NeZero H], H₀ ≤ H → ((xiH1 (1 / (500 * ((1 : ℕ) : ℚ))) H).card : ℝ) ≤ C :=
+  bigXiH_bounded_ceiling_of_pin 1 one_pos (log_one_nat_le (by norm_num)) _ rfl
+
+/-- **`FlatHeadFormH` holds** at `h = 1` on `bigXiH 1` (`flat_door_head_xceil_h_14`). -/
+theorem flatHeadFormH_witness : FlatHeadFormH 1 xiH1 (MRTDoorReceiptSet 1 xiH1) :=
+  flat_door_head_xceil_h_14 1 one_pos (log_one_nat_le (by norm_num)) xiH1 xiH1_count
+
+/-- **`FlatHeadFormHG` holds** at `h = 1` on `bigXiH 1` (`flat_door_head_xceil_h_g`). -/
+theorem flatHeadFormHG_witness : FlatHeadFormHG 1 xiH1 (MRTDoorReceiptSetG 1 xiH1) :=
+  flat_door_head_xceil_h_g 1 one_pos (log_one_nat_le (by norm_num)) xiH1 xiH1_count
+
+/-- **`FlatHeadFormHG_g12b` holds** at `h = 1` on `bigXiH 1` (`flat_door_head_xceil_h_g12b`). -/
+theorem flatHeadFormHG_g12b_witness :
+    FlatHeadFormHG_g12b 1 xiH1 (MRTDoorReceiptSetG_g12b 1 xiH1) :=
+  flat_door_head_xceil_h_g12b 1 one_pos (log_one_nat_le (by norm_num)) xiH1 xiH1_count
+
+/-- **`FlatHeadFormHG_g12b_band` holds** at `h = 1` on `bigXiH 1`. -/
+theorem flatHeadFormHG_g12b_band_witness :
+    FlatHeadFormHG_g12b_band 1 xiH1 (MRTDoorReceiptSetG_g12b 1 xiH1) :=
+  flat_door_head_xceil_h_g12b_band 1 one_pos (log_one_nat_le (by norm_num)) xiH1 xiH1_count
+
+/-- The affine family `bigXiAffD 1 0 1`, as a `XiFamily`. -/
+noncomputable def xiAff101 : XiFamily := fun eps H _ => bigXiAffD 1 0 1 eps H
+
+/-- **`FlatHeadFormHG_Z` holds** at `k = 1·1`, `ε = 1/500`, `c = 1`, `L = log k`, on
+`bigXiAffD 1 0 1` (`flat_door_head_xceil_h_Z` with `zCount_affine`, as its consumer runs it). -/
+theorem flatHeadFormHG_Z_witness :
+    FlatHeadFormHG_Z (1 * 1) (1 / 500) 1 (Real.log ((1 * 1 : ℕ) : ℝ)) xiAff101 (fun _ => True) :=
+  flat_door_head_xceil_h_Z (1 * 1) (by norm_num) (1 / 500) (by norm_num) le_rfl (by norm_num)
+    (c := 1) le_rfl (by norm_num) (Real.log_nonneg (by norm_num)) le_rfl xiAff101
+    (zCount_affine 1 0 1 one_pos one_pos (1 / 500) (by norm_num) le_rfl le_rfl (by norm_num))
+
+end FlatHeadForms
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -1686,3 +1772,8 @@ end Salt.MR
 #audit_axioms Salt.MR.m4DoorGates_L_of_arm Salt.MR.m4DoorGates_L_gk_of_arm
 #audit_axioms Salt.MR.doorGateRegimeL_exists Salt.MR.m4DoorGates_L_witness
 #audit_axioms Salt.MR.doorGateRegimeL_gk_exists Salt.MR.m4DoorGates_L_gk_witness
+#audit_axioms Salt.MR.flatHeadFormEps_witness Salt.MR.flatHeadFormEpsW_witness
+#audit_axioms Salt.MR.flatHeadFormEpsW_band_witness Salt.MR.flatHeadFormU_witness
+#audit_axioms Salt.MR.log_one_nat_le Salt.MR.xiH1_count Salt.MR.flatHeadFormH_witness
+#audit_axioms Salt.MR.flatHeadFormHG_witness Salt.MR.flatHeadFormHG_g12b_witness
+#audit_axioms Salt.MR.flatHeadFormHG_g12b_band_witness Salt.MR.flatHeadFormHG_Z_witness
