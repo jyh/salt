@@ -7,7 +7,7 @@ hyp	EH	OPEN	Salt/Maynard.lean:117	0
 hyp	EHall	OPEN	Salt/Twelve/Params.lean:33	3					
 hyp	FiniteRange	DISCHARGED	Salt/Entropy/FiniteRange.lean:26	7	Salt.Entropy.Chowla.instFiniteRangeShift!g,Salt.Entropy.Chowla.instFiniteRangeJointWindow!g,instFiniteRangeLiouvilleWindow!g,finiteRange_of_finset!g				
 hyp	GEH_min	OPEN	Salt/Maynard/GehDoor.lean:160	2					
-hyp	HasLevel	DISCHARGED	Salt/Maynard/Level.lean:28	1	Salt.MR.hasLevel_witness!g				
+hyp	HasLevel	OPEN	Salt/Maynard/Level.lean:28	1					
 hyp	LambdaLevel	OPEN	Salt/Maynard/GehVaughan.lean:60	0					
 hyp	LambdaLevelU	OPEN	Salt/Maynard/GehVaughan.lean:404	0					
 hyp	PiLevel	OPEN	Salt/Maynard/GehPiSeam.lean:58	0					
@@ -18,7 +18,7 @@ hyp	ProbabilityTheory.FiniteEntropy	OPEN	Salt/Entropy/Measure.lean:149	0
 hyp	ProbabilityTheory.FiniteSupport	DISCHARGED	Salt/Entropy/Measure.lean:90	5	Salt.Entropy.Chowla.instFiniteSupport!g,Salt.Entropy.Chowla.finiteSupport_logMeasureAff!g,ProbabilityTheory.finiteSupport_zero!g,ProbabilityTheory.finiteSupport_of_fintype!g,ProbabilityTheory.finiteSupport_of_dirac!g				
 hyp	ProbabilityTheory.Kernel.AEFiniteKernelSupport	DISCHARGED	Salt/Entropy/Mathlib/KernelDisintegration.lean:695	3	ProbabilityTheory.Kernel.aefiniteKernelSupport_zero!g				
 hyp	ProbabilityTheory.Kernel.FiniteKernelSupport	DISCHARGED	Salt/Entropy/Mathlib/KernelDisintegration.lean:690	0	ProbabilityTheory.Kernel.finiteKernelSupport_zero!g,ProbabilityTheory.Kernel.finiteKernelSupport_of_finite_range!g,ProbabilityTheory.Kernel.FiniteKernelSupport.deterministic!g				
-hyp	SWAt	DISCHARGED	Salt/Maynard/GehDoor.lean:92	1	Salt.MR.swAt_typeIIData_vanishing!g,swat_zero_family!g				
+hyp	SWAt	DISCHARGED	Salt/Maynard/GehDoor.lean:92	1	swat_zero_family!g				
 hyp	SWAtData	DISCHARGED	Salt/Maynard/GehDoor.lean:107	1	GehAnchor.anchorSW!g				
 hyp	Salt.BV.PsiToPiCore	OPEN	Salt/BV/Abel.lean:110	1					
 hyp	Salt.BV.PsiToPiCore'	DISCHARGED	Salt/BV/AbelCore.lean:436	0	Salt.BV.psiToPiCore'_holds				
@@ -26,10 +26,10 @@ hyp	Salt.BV.PsiToPiTransfer	DISCHARGED	Salt/BV/PsiToPi.lean:117	2	Salt.BV.psiToP
 hyp	Salt.BV.SiegelWalfisz	DISCHARGED	Salt/BV/Defs.lean:35	9	Salt.SW.siegelWalfisz_holds				
 hyp	Salt.BrunLower.IsLowerMoebius	DISCHARGED	Salt/BrunLower/LowerMoebius.lean:36	4	Salt.BrunLower.isLowerMoebius_moebius_chiTwo!g,Salt.Chen.TruncSieve.isLowerMoebius!g,Salt.Chen.rosserSieve_isLowerMoebius!g,Salt.TwinBar.isLowerMoebius_zero!g				
 hyp	Salt.BrunLower.capPred	FRAME	Salt/BrunLower/Remainder.lean:178	0					
-hyp	Salt.BrunLower.chi	DISCHARGED	Salt/BrunLower/Defs.lean:153	8	Salt.BrunLower.chi_one!g,Salt.BrunLower.chi_prime!g,Salt.MR.chi_witness!g				
+hyp	Salt.BrunLower.chi	DISCHARGED	Salt/BrunLower/Defs.lean:153	8	Salt.BrunLower.chi_one!g,Salt.BrunLower.chi_prime!g				
 hyp	Salt.Chen.Feasible	DISCHARGED	Salt/Chen/WeightNoGo.lean:55	4	Salt.Chen.corpus_feasible!g				
 hyp	Salt.Chen.IsE2	OPEN	Salt/Chen/TwinDeficit.lean:106	0					
-hyp	Salt.Chen.IsP2	DISCHARGED	Salt/Chen/WeightTrivia.lean:270	0	Salt.MR.isP2_witness!g				
+hyp	Salt.Chen.IsP2	OPEN	Salt/Chen/WeightTrivia.lean:270	0					
 hyp	Salt.Chen.ProductInWindow	DISCHARGED	Salt/Chen/SwitchStrip.lean:238	0	Salt.Chen.productInWindow_of_corners!g				
 hyp	Salt.Chen.StepHyp	DISCHARGED	Salt/Chen/StepBound2.lean:152	4	Salt.Chen.stepHyp_of_comparisons!g,Salt.Chen.stepHyp_sharp_of_comparisons!g				
 hyp	Salt.Chen.StepHypW	DISCHARGED	Salt/Chen/WindowedStep.lean:235	1	Salt.Chen.stepHypW_holds!g				
@@ -44,7 +44,7 @@ hyp	Salt.Chen.rosserCond	DISCHARGED	Salt/Chen/LinearSieve.lean:510	4	Salt.Chen.r
 hyp	Salt.Chen.symPairPred	OPEN	Salt/Chen/BandIdent.lean:365	0					
 hyp	Salt.Chen.windowDisjoint	STRUCTURAL	Salt/Chen/SwitchDyadic.lean:198	1					
 hyp	Salt.Entropy.Chowla.GradedAffHeadAt	DISCHARGED	Salt/Entropy/Chowla/StridePrize.lean:166	2	Salt.MR.log_chowla_aff_of_door_crowned_unslotted_g!g				
-hyp	Salt.Entropy.Chowla.GradedAffHeadAt_g12b	DISCHARGED	Salt/Entropy/Chowla/StridePrize.lean:295	1	Salt.MR.log_chowla_aff_of_door_crowned_unslotted_g12b!g,Salt.MR.gradedAffHeadAt_g12b_witness!g				
+hyp	Salt.Entropy.Chowla.GradedAffHeadAt_g12b	DISCHARGED	Salt/Entropy/Chowla/StridePrize.lean:295	1	Salt.MR.log_chowla_aff_of_door_crowned_unslotted_g12b!g				
 hyp	Salt.Entropy.Chowla.LogChowlaAffSupply	DISCHARGED	Salt/Entropy/Chowla/AffineFork.lean:96	3	Salt.MR.logChowlaAffSupply_one_zero!g				
 hyp	Salt.Entropy.Chowla.LogChowlaAffSupplyW	DISCHARGED	Salt/Entropy/Chowla/StridePrize.lean:89	2	Salt.MR.logChowlaAffSupplyW_holds!g				
 hyp	Salt.Entropy.Chowla.MIbound	OPEN	Salt/Entropy/Chowla/Endpoints.lean:82	0					
@@ -85,7 +85,7 @@ hyp	Salt.HB.FulcrumQualityPoly	OPEN	Salt/HB/CrownTheorem1.lean:6327	3
 hyp	Salt.HB.HasExcSq	OPEN	Salt/HB/StarStep.lean:71	0					
 hyp	Salt.HB.HasTwoFormGcdBound	DISCHARGED	Salt/HB/RealPrimitive.lean:153	2	Salt.HB.hasTwoFormGcdBound_of_modulus_one!g,Salt.HB.hasTwoFormGcdBound_chi4!g,Salt.HB.hasTwoFormGcdBound_chi8!g,Salt.HB.hasTwoFormGcdBound_chi8'!g,Salt.HB.hasTwoFormGcdBound_jacobiChar_prime!g,Salt.HB.hasTwoFormGcdBound_jacobiChar!g				
 hyp	Salt.HB.HeathBrownDichotomyPoly	OPEN	Salt/HB/CrownTheorem1.lean:6350	0					
-hyp	Salt.HB.IsAdditiveOn	DISCHARGED	Salt/HB/CrownAssembly.lean:175	8	Salt.MR.isAdditiveOn_witness!g				
+hyp	Salt.HB.IsAdditiveOn	OPEN	Salt/HB/CrownAssembly.lean:175	8					
 hyp	Salt.HB.IsERT3'	OPEN	Salt/HB/L2cERT3.lean:65	0					
 hyp	Salt.HB.IsERTsw	OPEN	Salt/HB/L2cERTsw.lean:76	0					
 hyp	Salt.HB.IsSignFunction	DISCHARGED	Salt/HB/SignChain.lean:39	2	Salt.HB.isSignFunction_lamR!g				
@@ -104,7 +104,7 @@ hyp	Salt.MR.A2Frame	OPEN	Salt/MR/ThmA2.lean:710	9
 hyp	Salt.MR.A2Frame3	OPEN	Salt/MR/CapFreeArm3.lean:1416	15					
 hyp	Salt.MR.BigXiArc	OPEN	Salt/MR/BigXiArc.lean:169	1					
 hyp	Salt.MR.BigXiArcTight	DISCHARGED	Salt/MR/BigXiArc.lean:653	7	Salt.MR.bigXiArcTight_twelve!g				
-hyp	Salt.MR.BlockLive	DISCHARGED	Salt/MR/M4RowsChiZero.lean:116	2	Salt.MR.blockLive_winCutH_doorCoeffU_L!g,Salt.MR.blockLive_winCutH_doorCoeffU_L_gk!g,Salt.MR.blockLive_memSCoeff!g,Salt.MR.blockLive_winCutH_doorCoeffU!g,Salt.MR.blockLive_winCutH_doorCoeffU_gk!g,Salt.MR.blockLive_witness!g				
+hyp	Salt.MR.BlockLive	DISCHARGED	Salt/MR/M4RowsChiZero.lean:116	2	Salt.MR.blockLive_winCutH_doorCoeffU_L!g,Salt.MR.blockLive_winCutH_doorCoeffU_L_gk!g,Salt.MR.blockLive_memSCoeff!g,Salt.MR.blockLive_winCutH_doorCoeffU!g,Salt.MR.blockLive_winCutH_doorCoeffU_gk!g				
 hyp	Salt.MR.BlockSmallAt	OPEN	Salt/MR/Decomp.lean:243	0					
 hyp	Salt.MR.BlockSmallG	DISCHARGED	Salt/MR/SeamGraded.lean:97	0	Salt.MR.blockSmallG_of_mem_TsetG!g				
 hyp	Salt.MR.BlockSmooth	DISCHARGED	Salt/MR/ShiuMoment.lean:47	0	Salt.MR.blockSmooth_one!g,Salt.MR.blockSmooth_blockPart!g				
@@ -116,15 +116,15 @@ hyp	Salt.MR.CaseASocket2	OPEN	Salt/MR/USetGradedPrice.lean:122	11
 hyp	Salt.MR.CaseASocketGen	DISCHARGED	Salt/MR/CofactorSupplier.lean:563	6	Salt.MR.caseASocketGen_of_inner!g				
 hyp	Salt.MR.CellGates	FRAME	Salt/MR/TLegKill.lean:383	2					
 hyp	Salt.MR.CofactorBulkL	OPEN	Salt/MR/CofactorBulk.lean:263	3					
-hyp	Salt.MR.CofactorSocket	DISCHARGED	Salt/MR/CapFreeArm3.lean:258	47	Salt.MR.cofactorSocket_trivial!g				
+hyp	Salt.MR.CofactorSocket	OPEN	Salt/MR/CapFreeArm3.lean:258	47					
 hyp	Salt.MR.DoorArithFrame	FRAME	Salt/MR/M4ArithPage.lean:307	26					
-hyp	Salt.MR.DoorArithFrameRho	DISCHARGED	Salt/MR/M4ArithRho.lean:182	16	Salt.MR.doorArithFrameRho_witness!g				
-hyp	Salt.MR.DoorArithFrameRho_L	DISCHARGED	Salt/MR/ArithPageLinear.lean:333	72	Salt.MR.doorArithFrameRho_L_witness!g				
+hyp	Salt.MR.DoorArithFrameRho	FRAME	Salt/MR/M4ArithRho.lean:182	16					
+hyp	Salt.MR.DoorArithFrameRho_L	FRAME	Salt/MR/ArithPageLinear.lean:333	72					
 hyp	Salt.MR.DoorBandBase	FRAME	Salt/MR/M4SocketDischarge.lean:262	11					
 hyp	Salt.MR.DoorBandBase_L	FRAME	Salt/MR/M4SocketLinear.lean:207	4					
 hyp	Salt.MR.DoorBandBase_L_gk	FRAME	Salt/MR/M4SocketLinear.lean:448	27					
 hyp	Salt.MR.DoorBandBase_gk	FRAME	Salt/MR/M4SocketDischarge.lean:543	3					
-hyp	Salt.MR.DoorBaseFrame	DISCHARGED	Salt/MR/M4ArithPrime.lean:110	43	Salt.MR.doorBaseFrame_witness!g				
+hyp	Salt.MR.DoorBaseFrame	FRAME	Salt/MR/M4ArithPrime.lean:110	43					
 hyp	Salt.MR.DoorCapBase	OPEN	Salt/MR/M4CapWire.lean:179	3					
 hyp	Salt.MR.DoorCapBasePerBlock	OPEN	Salt/MR/M4CapWire.lean:612	2					
 hyp	Salt.MR.DoorCapBasePerBlock_L	OPEN	Salt/MR/M4CapWireLinear.lean:350	0					
@@ -183,7 +183,7 @@ hyp	Salt.MR.DoorRowZeroBase_L	OPEN	Salt/MR/M4RowLinear.lean:357	7
 hyp	Salt.MR.DoorRowZeroBase_L_gk	OPEN	Salt/MR/M4RowSpineLinear.lean:1263	35					
 hyp	Salt.MR.DoorRowZeroBase_gk	OPEN	Salt/MR/M4RowsChiZero.lean:905	0					
 hyp	Salt.MR.ExitClose	DISCHARGED	Salt/MR/MinorArcExit.lean:885	3	Salt.MR.exitClose_twelve!g				
-hyp	Salt.MR.FibreWellSpaced	DISCHARGED	Salt/MR/HybridLargeValues.lean:90	40	Salt.MR.fibreWellSpaced_witness!g				
+hyp	Salt.MR.FibreWellSpaced	STRUCTURAL	Salt/MR/HybridLargeValues.lean:90	40					
 hyp	Salt.MR.FlatCapstoneForm	OPEN	Salt/MR/DoorReceipt.lean:318	1					
 hyp	Salt.MR.FlatCapstoneFormEps	OPEN	Salt/MR/FlatDoorEpsChain.lean:245	1					
 hyp	Salt.MR.FlatCapstoneFormEpsW	OPEN	Salt/MR/FlatDoorEpsRung2.lean:4515	1					
@@ -336,15 +336,15 @@ hyp	Salt.MR.M4ChiDyadicRowMeanSq	OPEN	Salt/MR/M4Maximal.lean:1091	4
 hyp	Salt.MR.M4ChiDyadicRowMeanSq_L	OPEN	Salt/MR/M4WaveLinear.lean:267	0					
 hyp	Salt.MR.M4ChiDyadicRowMeanSq_L_gk	OPEN	Salt/MR/M4WaveLinear.lean:281	0					
 hyp	Salt.MR.M4ChiDyadicRowMeanSq_gk	OPEN	Salt/MR/M4Maximal.lean:1411	0					
-hyp	Salt.MR.M4ChiFreeRowMeanSq	DISCHARGED	Salt/MR/M4CoprimeSupply.lean:246	4	Salt.MR.m4ChiFreeRowMeanSq_four!g				
+hyp	Salt.MR.M4ChiFreeRowMeanSq	OPEN	Salt/MR/M4CoprimeSupply.lean:246	4					
 hyp	Salt.MR.M4ChiFreeRowMeanSqAZ	OPEN	Salt/MR/M4CoprimeSupply.lean:277	0					
-hyp	Salt.MR.M4ChiFreeRowMeanSqN	DISCHARGED	Salt/MR/M4BaseNarrow.lean:860	2	Salt.MR.m4ChiFreeRowMeanSqN_four!g				
+hyp	Salt.MR.M4ChiFreeRowMeanSqN	OPEN	Salt/MR/M4BaseNarrow.lean:860	2					
 hyp	Salt.MR.M4ChiFreeRowMeanSqN_L	OPEN	Salt/MR/M4RowAssemblyLinear.lean:3603	0					
 hyp	Salt.MR.M4ChiFreeRowMeanSqN_L_gk	OPEN	Salt/MR/M4RowAssemblyLinear.lean:4003	0					
-hyp	Salt.MR.M4ChiFreeRowMeanSqN_gk	DISCHARGED	Salt/MR/M4BaseNarrow.lean:1393	0	Salt.MR.m4ChiFreeRowMeanSqN_gk_four!g				
+hyp	Salt.MR.M4ChiFreeRowMeanSqN_gk	OPEN	Salt/MR/M4BaseNarrow.lean:1393	0					
 hyp	Salt.MR.M4ChiFreeRowMeanSq_L	OPEN	Salt/MR/M4RowLinear.lean:3364	2					
 hyp	Salt.MR.M4ChiFreeRowMeanSq_L_gk	OPEN	Salt/MR/M4RowLinear.lean:3503	2					
-hyp	Salt.MR.M4ChiFreeRowMeanSq_gk	DISCHARGED	Salt/MR/M4CoprimeSupply.lean:901	0	Salt.MR.m4ChiFreeRowMeanSq_gk_four!g				
+hyp	Salt.MR.M4ChiFreeRowMeanSq_gk	OPEN	Salt/MR/M4CoprimeSupply.lean:901	0					
 hyp	Salt.MR.M4ChiFreeShiftBlockMeanSq	DISCHARGED	Salt/MR/M4CoprimeSupply.lean:296	1	Salt.MR.m4_chiFreeShiftBlock_trivial!g				
 hyp	Salt.MR.M4ChiFreeShiftBlockMeanSqAZ	OPEN	Salt/MR/M4CoprimeSupply.lean:307	0					
 hyp	Salt.MR.M4ChiFreeShiftBlockMeanSq_L	OPEN	Salt/MR/M4RowLinear.lean:3383	0					
@@ -420,11 +420,11 @@ hyp	Salt.MR.M4RowDatumAtAZ	OPEN	Salt/MR/M4BaseNarrow.lean:138	0
 hyp	Salt.MR.M4RowDatumAt_L	OPEN	Salt/MR/M4RowAssemblyLinear.lean:3495	0					
 hyp	Salt.MR.M4RowDatumAt_L_gk	OPEN	Salt/MR/M4RowAssemblyLinear.lean:3909	0					
 hyp	Salt.MR.M4RowDatumAt_gk	OPEN	Salt/MR/M4BaseNarrow.lean:1300	0					
-hyp	Salt.MR.M4RowMeanSq	DISCHARGED	Salt/MR/M4Join.lean:337	4	Salt.MR.m4RowMeanSq_four!g				
+hyp	Salt.MR.M4RowMeanSq	OPEN	Salt/MR/M4Join.lean:337	4					
 hyp	Salt.MR.M4RowMeanSqLam	OPEN	Salt/MR/MRTPortRowLam.lean:49	1					
 hyp	Salt.MR.M4RowMeanSqUnphased	OPEN	Salt/MR/M4ClassPrice.lean:895	0					
 hyp	Salt.MR.M4RowMeanSqUnphased_gk	OPEN	Salt/MR/M4ClassPrice.lean:1041	0					
-hyp	Salt.MR.M4RowMeanSq_gk	DISCHARGED	Salt/MR/M4Join.lean:684	0	Salt.MR.m4RowMeanSq_gk_four!g				
+hyp	Salt.MR.M4RowMeanSq_gk	OPEN	Salt/MR/M4Join.lean:684	0					
 hyp	Salt.MR.M4SievedDoorSq	DISCHARGED	Salt/MR/M4Close.lean:369	12	Salt.MR.m4_sievedDoorSq_trivial!g				
 hyp	Salt.MR.M4SievedDoorSqBlk	DISCHARGED	Salt/MR/M4BridgeBlock.lean:402	1	Salt.MR.m4_sievedDoorSqBlk_trivial!g				
 hyp	Salt.MR.M4SievedDoorSqBlk2	OPEN	Salt/MR/M4SecondRoad.lean:324	1					
@@ -507,8 +507,8 @@ hyp	Salt.MR.MmuChiRatePrincipal	DISCHARGED	Salt/MR/MobiusChiRateClose.lean:1326	
 hyp	Salt.MR.MmuChiRate_residue	OPEN	Salt/MR/MobiusChiRate.lean:765	0					
 hyp	Salt.MR.MmuChiRate_residue_sharp	OPEN	Salt/MR/LFunctionInvShallow.lean:1341	0					
 hyp	Salt.MR.MrtCompMultDatum	DISCHARGED	Salt/MR/MRTProp24.lean:200	0	Salt.MR.mrtCompMultDatum_lamCoeff!g				
-hyp	Salt.MR.NearRat	DISCHARGED	Salt/MR/BigXiArc.lean:144	1	Salt.MR.nearRat_zero!g,Salt.MR.nearRat_of_pos!g,Salt.MR.nearRat_arc_zero!g,Salt.MR.nearRat_witness!g				
-hyp	Salt.MR.NearRatTight	DISCHARGED	Salt/MR/BigXiArc.lean:566	44	Salt.MR.nearRatTight_zero!g,Salt.MR.nearRatTight_arc_zero!g,Salt.MR.nearRatTight_witness!g				
+hyp	Salt.MR.NearRat	DISCHARGED	Salt/MR/BigXiArc.lean:144	1	Salt.MR.nearRat_zero!g,Salt.MR.nearRat_of_pos!g,Salt.MR.nearRat_arc_zero!g				
+hyp	Salt.MR.NearRatTight	DISCHARGED	Salt/MR/BigXiArc.lean:566	44	Salt.MR.nearRatTight_zero!g,Salt.MR.nearRatTight_arc_zero!g				
 hyp	Salt.MR.PocketSocket	OPEN	Salt/MR/CapFreeArm.lean:195	8					
 hyp	Salt.MR.PocketSocket3	OPEN	Salt/MR/CapFreeArm3.lean:143	2					
 hyp	Salt.MR.PocketSocket3Gen	OPEN	Salt/MR/CofactorSupplier.lean:512	3					
@@ -566,19 +566,19 @@ hyp	Salt.MR.S4ArrowUncapped	DISCHARGED	Salt/MR/StrideSupplyAllStrides.lean:295	1
 hyp	Salt.MR.SawtoothOdd	DISCHARGED	Salt/MR/LandauOdd.lean:240	6	Salt.MR.sawtoothOdd				
 hyp	Salt.MR.SeamCoefW	DISCHARGED	Salt/MR/SeamRowWindowed.lean:122	31	Salt.MR.memSCoeff_seamCoefW_band!g,Salt.MR.doorChiCoeff_seamCoefW_band!g,Salt.MR.memSCoeff_seamCoefW_band_gen!g,Salt.MR.memSCoeff_seamCoefW_band_H!g,Salt.MR.doorChiCoeff_seamCoefW_band_H!g,Salt.MR.doorChiCoeff_seamCoefW_at_door_H!g,Salt.MR.doorChiCoeff_seamCoefW_band_gk!g,Salt.MR.doorChiCoeff_seamCoefW_band_H_gk!g,Salt.MR.doorChiCoeff_seamCoefW_at_door_H_gk!g,Salt.MR.doorChiCoeff_seamCoefW_at_door!g,Salt.MR.doorChiCoeff_seamCoefW_at_door_gk!g,Salt.MR.doorDatum_seamCoefW!g,Salt.MR.doorDatum_inhabits_err_binders!g,Salt.MR.memSCoeff_seamCoefW_punct_gen!g,Salt.MR.memSCoeff_seamCoefW_punct_H!g,Salt.MR.doorChiCoeff_seamCoefW_punct_H!g,Salt.MR.doorChiCoeff_seamCoefW_punct_H_gk!g,Salt.MR.doorChiCoeff_seamCoefW_band_L!g,Salt.MR.doorChiCoeff_seamCoefW_band_H_L!g,Salt.MR.doorChiCoeff_seamCoefW_at_door_H_L!g,Salt.MR.doorChiCoeff_seamCoefW_band_L_gk!g,Salt.MR.doorChiCoeff_seamCoefW_band_H_L_gk!g,Salt.MR.doorChiCoeff_seamCoefW_at_door_H_L_gk!g,Salt.MR.doorChiCoeff_seamCoefW_at_door_L!g,Salt.MR.doorChiCoeff_seamCoefW_at_door_L_gk!g,Salt.MR.doorChiCoeff_seamCoefW_punct_H_L!g,Salt.MR.doorChiCoeff_seamCoefW_punct_H_L_gk!g,Salt.MR.seamCoefW_of_global!g,Salt.MR.seamCoefW_winCut!g				
 hyp	Salt.MR.SeamCoefWLevels	DISCHARGED	Salt/MR/SeamRowWindowed.lean:129	0	Salt.MR.seamCoefWLevels_of_global!g				
-hyp	Salt.MR.SeamCoefWS	DISCHARGED	Salt/MR/SeamRowWindowed.lean:151	26	Salt.MR.memSCoeff_seamCoefWS_band_gen!g,Salt.MR.memSCoeff_seamCoefWS_band_H!g,Salt.MR.doorChiCoeff_seamCoefWS_band_H!g,Salt.MR.doorChiCoeff_seamCoefWS_at_door_H!g,Salt.MR.doorChiCoeff_seamCoefWS_band_H_gk!g,Salt.MR.doorChiCoeff_seamCoefWS_at_door_H_gk!g,Salt.MR.memSCoeff_seamCoefWS_punct_gen!g,Salt.MR.memSCoeff_seamCoefWS_punct_H!g,Salt.MR.doorChiCoeff_seamCoefWS_punct_H!g,Salt.MR.doorChiCoeff_seamCoefWS_punct_H_gk!g,Salt.MR.seamCoefWS_levels_of_global!g,Salt.MR.doorCoeffU_seamCoefWS_punct_H_L!g,Salt.MR.doorRowZeroBase_coefWS_witness_L!g,Salt.MR.doorCoeffU_seamCoefWS_punct_H_L_gk!g,Salt.MR.doorRowZeroBase_coefWS_witness_L_gk!g,Salt.MR.doorChiCoeff_seamCoefWS_band_H_L!g,Salt.MR.doorChiCoeff_seamCoefWS_at_door_H_L!g,Salt.MR.doorChiCoeff_seamCoefWS_band_H_L_gk!g,Salt.MR.doorChiCoeff_seamCoefWS_at_door_H_L_gk!g,Salt.MR.doorChiCoeff_seamCoefWS_punct_H_L!g,Salt.MR.doorChiCoeff_seamCoefWS_punct_H_L_gk!g,Salt.MR.memSCoeff_seamCoefWS_punct_gen_U!g,Salt.MR.doorCoeffU_seamCoefWS_punct_H!g,Salt.MR.doorRowZeroBase_coefWS_witness!g,Salt.MR.doorCoeffU_seamCoefWS_punct_H_gk!g,Salt.MR.doorRowZeroBase_coefWS_witness_gk!g,Salt.MR.doorCoeffU_seamCoefWS_band_H_L_gk!g,Salt.MR.memSCoeff_seamCoefWS_band_gen_U!g,Salt.MR.doorCoeffU_seamCoefWS_band_H!g,Salt.MR.doorCoeffU_seamCoefWS_band_H_gk!g,Salt.MR.seamCoefWS_witness!g				
+hyp	Salt.MR.SeamCoefWS	DISCHARGED	Salt/MR/SeamRowWindowed.lean:151	26	Salt.MR.memSCoeff_seamCoefWS_band_gen!g,Salt.MR.memSCoeff_seamCoefWS_band_H!g,Salt.MR.doorChiCoeff_seamCoefWS_band_H!g,Salt.MR.doorChiCoeff_seamCoefWS_at_door_H!g,Salt.MR.doorChiCoeff_seamCoefWS_band_H_gk!g,Salt.MR.doorChiCoeff_seamCoefWS_at_door_H_gk!g,Salt.MR.memSCoeff_seamCoefWS_punct_gen!g,Salt.MR.memSCoeff_seamCoefWS_punct_H!g,Salt.MR.doorChiCoeff_seamCoefWS_punct_H!g,Salt.MR.doorChiCoeff_seamCoefWS_punct_H_gk!g,Salt.MR.seamCoefWS_levels_of_global!g,Salt.MR.doorCoeffU_seamCoefWS_punct_H_L!g,Salt.MR.doorRowZeroBase_coefWS_witness_L!g,Salt.MR.doorCoeffU_seamCoefWS_punct_H_L_gk!g,Salt.MR.doorRowZeroBase_coefWS_witness_L_gk!g,Salt.MR.doorChiCoeff_seamCoefWS_band_H_L!g,Salt.MR.doorChiCoeff_seamCoefWS_at_door_H_L!g,Salt.MR.doorChiCoeff_seamCoefWS_band_H_L_gk!g,Salt.MR.doorChiCoeff_seamCoefWS_at_door_H_L_gk!g,Salt.MR.doorChiCoeff_seamCoefWS_punct_H_L!g,Salt.MR.doorChiCoeff_seamCoefWS_punct_H_L_gk!g,Salt.MR.memSCoeff_seamCoefWS_punct_gen_U!g,Salt.MR.doorCoeffU_seamCoefWS_punct_H!g,Salt.MR.doorRowZeroBase_coefWS_witness!g,Salt.MR.doorCoeffU_seamCoefWS_punct_H_gk!g,Salt.MR.doorRowZeroBase_coefWS_witness_gk!g,Salt.MR.doorCoeffU_seamCoefWS_band_H_L_gk!g,Salt.MR.memSCoeff_seamCoefWS_band_gen_U!g,Salt.MR.doorCoeffU_seamCoefWS_band_H!g,Salt.MR.doorCoeffU_seamCoefWS_band_H_gk!g				
 hyp	Salt.MR.ShortIntervalDatum	OPEN	Salt/MR/GradeConst.lean:53	98					
 hyp	Salt.MR.SieveBlockGate	DISCHARGED	Salt/MR/M4Door.lean:536	6	Salt.MR.s13_sieveBlockGate!g,Salt.MR.s13_sieveBlockGate_gk!g,Salt.MR.s13_sieveBlockGate_gen!g,Salt.MR.s13_sieveBlockGate_L!g,Salt.MR.s13_sieveBlockGate_L_gk!g				
-hyp	Salt.MR.SocketBase	DISCHARGED	Salt/MR/M4Assembly.lean:431	29	Salt.MR.s14_socketBase_witness!g,Salt.MR.socketBase_witness!g,Salt.MR.socketBase_witness_of_L!g				
-hyp	Salt.MR.SocketBaseL	DISCHARGED	Salt/MR/ArithPageLinear.lean:669	54	Salt.MR.socketBaseL_inhabited_at_twice_x!g,Salt.MR.socketBaseL_witness!g,Salt.MR.frame_socketL!g				
-hyp	Salt.MR.SocketBaseLH	DISCHARGED	Salt/MR/HDoorSupply.lean:442	163	Salt.MR.socketBaseLH_inhabited_at_twice_x!g,Salt.MR.socketBaseLH_witness!g				
+hyp	Salt.MR.SocketBase	DISCHARGED	Salt/MR/M4Assembly.lean:431	29	Salt.MR.s14_socketBase_witness!g				
+hyp	Salt.MR.SocketBaseL	DISCHARGED	Salt/MR/ArithPageLinear.lean:669	54	Salt.MR.socketBaseL_inhabited_at_twice_x!g				
+hyp	Salt.MR.SocketBaseLH	DISCHARGED	Salt/MR/HDoorSupply.lean:442	163	Salt.MR.socketBaseLH_inhabited_at_twice_x!g				
 hyp	Salt.MR.Squarefull	DISCHARGED	Salt/MR/HalaszSeam.lean:154	3	Salt.MR.squarefull_one!g,Salt.MR.squarefull_zero!g,Salt.MR.squarefull_of_sPart_ne_zero!g				
 hyp	Salt.MR.StrideDoorAllGradesW	DISCHARGED	Salt/MR/StrideDoorAllGrades.lean:370	2	Salt.MR.strideDoorAllGradesW_holds				
 hyp	Salt.MR.StrideSupplyAllStridesW	DISCHARGED	Salt/MR/StrideSupplyAllStrides.lean:290	1	Salt.MR.strideSupplyAllStridesW_holds				
 hyp	Salt.MR.TLBlockGates	OPEN	Salt/MR/USetBalance.lean:258	6					
 hyp	Salt.MR.TLBlockGates34	DISCHARGED	Salt/MR/USetGradedPrice.lean:809	37	Salt.MR.tlBlockGates34_at_witness!g,Salt.MR.blocks_at_witness!g				
 hyp	Salt.MR.TLBlockGatesLoc	OPEN	Salt/MR/USetGradedBalance.lean:335	3					
-hyp	Salt.MR.TannGate	DISCHARGED	Salt/MR/USetPins.lean:320	169	Salt.MR.TannGate_of_row_height!g,Salt.MR.tannGate_witness!g				
+hyp	Salt.MR.TannGate	DISCHARGED	Salt/MR/USetPins.lean:320	169	Salt.MR.TannGate_of_row_height!g				
 hyp	Salt.MR.TwistedWindowPrice	OPEN	Salt/MR/HalaszPrimesChi.lean:793	0					
 hyp	Salt.MR.TwistedWindowPriceGated	OPEN	Salt/MR/TwistedEdge.lean:1070	7					
 hyp	Salt.MR.UnionSmooth	OPEN	Salt/MR/MobiusChiRamareUnion.lean:756	0					
@@ -593,7 +593,7 @@ hyp	Salt.MR.V7RatedFormHG_g12b	OPEN	Salt/MR/StridePairReceiptG12b.lean:277	0
 hyp	Salt.MR.V7RatedFormHG_g12b_band	OPEN	Salt/MR/TierSBand.lean:351	1					
 hyp	Salt.MR.V7RatedFormU	OPEN	Salt/MR/FlatDoorUniform.lean:572	0					
 hyp	Salt.MR.VkTwistUB	DISCHARGED	Salt/MR/VkTwistClose.lean:109	7	Salt.MR.plog_socket!g,Salt.MR.vkTwistUB_of_primitive!g,Salt.MR.vkTwistUB_holds!g				
-hyp	Salt.MR.WellSpaced	DISCHARGED	Salt/MR/LargeValues.lean:48	53	Salt.MR.wellSpaced_witness!g				
+hyp	Salt.MR.WellSpaced	STRUCTURAL	Salt/MR/LargeValues.lean:48	53					
 hyp	Salt.MR.WindowSmooth	DISCHARGED	Salt/MR/MobiusChiRamare.lean:180	3	Salt.MR.lamTailWeight_support!g,Salt.MR.windowSmooth_one!g,Salt.MR.ramTailWeight_support!g				
 hyp	Salt.MR.XCeilGateAt	FRAME	Salt/MR/FlatDoorEpsRung2.lean:2815	1					
 hyp	Salt.MR.XCeilRiderAt	FRAME	Salt/MR/FlatDoorEpsRung2.lean:2822	4					
@@ -612,7 +612,7 @@ hyp	Salt.Maynard.S1InnerBound	OPEN	Salt/Maynard/CollisionQuant.lean:2337	0
 hyp	Salt.Maynard.S2InnerBoundQ	OPEN	Salt/Maynard/S2Collision.lean:806	0					
 hyp	Salt.Maynard.S2InnerControlled	OPEN	Salt/Maynard/S2Collision.lean:488	0					
 hyp	Salt.Maynard.ShiuCore	DISCHARGED	Salt/Maynard/ShiuBlocks.lean:292	0	Salt.Maynard.sum_tau_in_ap_le				
-hyp	Salt.Maynard.SmallQTypeII	DISCHARGED	Salt/Maynard/GehSW.lean:218	0	Salt.MR.smallQTypeII_vanishing!g				
+hyp	Salt.Maynard.SmallQTypeII	OPEN	Salt/Maynard/GehSW.lean:218	0					
 hyp	Salt.Maynard.binIV	OPEN	Salt/Maynard/ShiuIV.lean:249	0					
 hyp	Salt.Maynard.isPrimePowExp	OPEN	Salt/Maynard/PpAssembly.lean:255	0					
 hyp	Salt.Maynard.isPrimeSq	OPEN	Salt/Maynard/PpFold.lean:81	0					
@@ -625,12 +625,12 @@ hyp	Salt.Maynard.shiuClassIV	OPEN	Salt/Maynard/ShiuIV.lean:235	0
 hyp	Salt.MaynardK.BasisEvalM	DISCHARGED	Salt/MaynardK/SquareM.lean:41	0	Salt.MaynardK.basisEvalM_holds				
 hyp	Salt.MaynardK.BasisIntM	DISCHARGED	Salt/MaynardK/SquareM.lean:53	0	Salt.MaynardK.basisIntM_holds				
 hyp	Salt.MaynardK.GMOneEq	DISCHARGED	Salt/MaynardK/ControlsSquareM.lean:36	0	Salt.MaynardK.gmOneEq_holds				
-hyp	Salt.MaynardK.InnerContractRelGen	DISCHARGED	Salt/MaynardK/ICRel.lean:439	0	Salt.MR.innerContractRelGen_witness!g,Salt.MaynardK.inner_contract_rel_gen!g				
-hyp	Salt.MaynardK.MvJMainSplitGen	DISCHARGED	Salt/MaynardK/JMainSplit.lean:47	0	Salt.MR.mvJMainSplitGen_witness!g,Salt.MaynardK.mv_J_main_split_gen!g				
+hyp	Salt.MaynardK.InnerContractRelGen	DISCHARGED	Salt/MaynardK/ICRel.lean:439	0	Salt.MaynardK.inner_contract_rel_gen!g				
+hyp	Salt.MaynardK.MvJMainSplitGen	DISCHARGED	Salt/MaynardK/JMainSplit.lean:47	0	Salt.MaynardK.mv_J_main_split_gen!g				
 hyp	Salt.MaynardK.SlackEv105	OPEN	Salt/MaynardK/Capstone105.lean:41	0					
 hyp	Salt.MaynardK.WinFrontierMW105	DISCHARGED	Salt/MaynardK/Frontier105.lean:86	0	Salt.MaynardK.winFrontierMW105_of!g,Salt.MaynardK.winFrontierMW105_all!g				
 hyp	Salt.MaynardK.WinSlackM105	OPEN	Salt/MaynardK/Frontier105.lean:115	0					
-hyp	Salt.Parity.Completion	DISCHARGED	Salt/Parity/Z.lean:61	0	Salt.MR.completion_witness!g,Salt.Parity.oneWeight_mem!g,Salt.Parity.twinFree_mem!g				
+hyp	Salt.Parity.Completion	DISCHARGED	Salt/Parity/Z.lean:61	0	Salt.Parity.oneWeight_mem!g,Salt.Parity.twinFree_mem!g				
 hyp	Salt.Parity.ParityBarrier	OPEN	Salt/Parity/Z.lean:110	0					
 hyp	Salt.Parity.ParityInv	DISCHARGED	Salt/Parity/Z.lean:68	0	parityInv_S1_le_S2!g,parityInv_twin_bar!g,parityInv_twin_gate_fails!g,parityInv_no_twin_weight!g,parityInv_noSiegel_iff!g,parityInv_chen_headline!g,parityInv_twin_almost_prime!g,parityInv_N6_2!g,parityInv_N5_3!g,parityInv_chen_second!g,Salt.Parity.parityInv_of_closed!g				
 hyp	Salt.Parity.TwinSufficient	OPEN	Salt/Parity/Z.lean:77	2					
@@ -655,7 +655,7 @@ hyp	Salt.SW.NoSiegelZerosAt	OPEN	Salt/SW/StandoffGate.lean:88	90
 hyp	Salt.SW.WellSpacedAt	DISCHARGED	Salt/SW/WellSpacedAt.lean:37	2	Salt.SW.wellSpacedAt_parity_reps!g				
 hyp	Salt.SW.dhLSeries_target	OPEN	Salt/SW/DHDetector.lean:378	0					
 hyp	Salt.Twelve.IsPowerful	DISCHARGED	Salt/Twelve/PhiUpper.lean:293	0	Salt.Twelve.powPart_isPowerful!g				
-hyp	Salt.Twelve.PhiUpperAtom	DISCHARGED	Salt/Twelve/MomentAtom.lean:391	10	Salt.MR.phiUpperAtom_witness!g,Salt.Twelve.phiUpperAtom_holds!g,Salt.Twelve.phiUpperAtom_final!g				
+hyp	Salt.Twelve.PhiUpperAtom	DISCHARGED	Salt/Twelve/MomentAtom.lean:391	10	Salt.Twelve.phiUpperAtom_holds!g,Salt.Twelve.phiUpperAtom_final!g				
 hyp	Salt.Twelve.PiAsymp	OPEN	Salt/Twelve/WindowPNTDischarge.lean:40	2					
 hyp	Salt.Twelve.S1InnerBoundM	DISCHARGED	Salt/Twelve/InnerS1.lean:301	0	Salt.Twelve.s1_inner_bounded!g				
 hyp	Salt.Twelve.S2InnerBoundQC	DISCHARGED	Salt/Twelve/InnerS2.lean:61	0	Salt.MaynardK.s2_inner_y_gen!g				
@@ -676,7 +676,7 @@ hyp	Salt.TwinBar.FourBar	DISCHARGED	Salt/TwinBar/FourBar.lean:427	1	Salt.TwinBar
 hyp	Salt.TwinBar.HeathBrownDichotomy	OPEN	Salt/TwinBar/SiegelTwin.lean:97	0					
 hyp	Salt.TwinBar.HeathBrownStatement	OPEN	Salt/TwinBar/SiegelTwin.lean:92	0					
 hyp	Salt.TwinBar.InfinitelyManySiegelZeros	OPEN	Salt/TwinBar/SiegelTwin.lean:85	2					
-hyp	Salt.TwinBar.LambdaSummatory	DISCHARGED	Salt/TwinBar/LambdaRate.lean:69	5	Salt.MR.lambdaSummatory_witness!g,Salt.TwinBar.lambdaSummatory_holds!g				
+hyp	Salt.TwinBar.LambdaSummatory	DISCHARGED	Salt/TwinBar/LambdaRate.lean:69	5	Salt.TwinBar.lambdaSummatory_holds!g				
 hyp	Salt.TwinBar.LiouvilleTwinDisp	DISCHARGED	Salt/TwinBar/TwinParitySieve.lean:145	4	Salt.TwinBar.liouvilleTwinDisp_of_two_objects!g				
 hyp	Salt.TwinBar.LiouvilleTwinDispLog	OPEN	Salt/TwinBar/TwinParitySieveLog.lean:142	3					
 hyp	Salt.TwinBar.MarginalVanish	DISCHARGED	Salt/TwinBar/Constrained.lean:173	0	Salt.TwinBar.tent_marginalVanish!g				
@@ -684,7 +684,7 @@ hyp	Salt.TwinBar.MmuRate	DISCHARGED	Salt/TwinBar/LambdaRate.lean:63	2	Salt.SW.mm
 hyp	Salt.TwinBar.NoSiegelZeros	OPEN	Salt/TwinBar/SiegelTwin.lean:76	0					
 hyp	Salt.TwinBar.Sep.open_door_premise	OPEN	Salt/TwinBar/Separation.lean:270	0					
 hyp	Salt.TwinBar.SiegelSequence	OPEN	Salt/TwinBar/SiegelCorr.lean:54	3					
-hyp	Salt.TwinBar.SieveAgree	DISCHARGED	Salt/TwinBar/ParityWall.lean:434	1	Salt.MR.sieveAgree_witness!g,Salt.TwinBar.sieveAgree_pair!g				
+hyp	Salt.TwinBar.SieveAgree	DISCHARGED	Salt/TwinBar/ParityWall.lean:434	1	Salt.TwinBar.sieveAgree_pair!g				
 hyp	Salt.TwinBar.SieveAgreeCorr	OPEN	Salt/TwinBar/WallCorr.lean:87	1					
 hyp	Salt.TwinBar.TripleBar	DISCHARGED	Salt/TwinBar/ThreeBar.lean:445	1	Salt.TwinBar.tripleBar_holds				
 hyp	Salt.TwinBar.TwinB_min	OPEN	Salt/TwinBar/TwinDoor.lean:188	2					
