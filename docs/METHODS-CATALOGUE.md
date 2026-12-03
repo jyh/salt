@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `9db668a2` · source digest `bfcaebd6a6c3c67d` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `d2c21141` · source digest `d277c92965b46ef7` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 23670 · with a proof/definition body: 23670 · direct corpus references (edges): 86586 · audited results: 9164 · corpus Prop-valued names: 703.
+Declarations indexed: 23671 · with a proof/definition body: 23671 · direct corpus references (edges): 86590 · audited results: 9164 · corpus Prop-valued names: 703.
 
 ## Hypothesis status (Deliverable A)
 
@@ -445,7 +445,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.DoorArithFrameRho_L` | FRAME | 72 | — · witness `Salt.MR.doorArithFrameRho_L_witness` (Salt/MR/VacuityWitnesses.lean:778) |
 | `Salt.MR.DoorBaseFrame` | FRAME | 43 | — · witness `Salt.MR.doorBaseFrame_witness` (Salt/MR/VacuityWitnesses.lean:795) |
 | `Salt.MR.DoorBandBase_L_gk` | FRAME | 27 | — |
-| `Salt.MR.DoorArithFrame` | FRAME | 26 | — |
+| `Salt.MR.DoorArithFrame` | FRAME | 26 | — · witness `Salt.MR.doorArithFrame_witness` (Salt/MR/VacuityWitnesses.lean:2159) |
 | `Salt.Entropy.Chowla.XCeilRider` | FRAME | 16 | — · witness `Salt.MR.xceilRider_witness` (Salt/MR/VacuityWitnesses.lean:1744) |
 | `Salt.MR.DoorArithFrameRho` | FRAME | 16 | — · witness `Salt.MR.doorArithFrameRho_witness` (Salt/MR/VacuityWitnesses.lean:785) |
 | `Salt.MR.DoorBandBase` | FRAME | 11 | — |
@@ -1008,7 +1008,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | Mertens / PNT-type | 255 | 67 | 887 | 799 | 4 | 16 | 0 | 1706 | 1649 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
 | explog/lognum numeral tactic | 53 | 0 | 673 | 770 | 1 | 5 | 0 | 1449 | 1449 |
-| Matomaki-Radziwill / Halasz (short intervals) | 10021 | 5426 | 2973 | 1301 | 168 | 189 | 0 | 4631 | 84 |
+| Matomaki-Radziwill / Halasz (short intervals) | 10022 | 5426 | 2973 | 1301 | 168 | 189 | 0 | 4631 | 84 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
@@ -1188,7 +1188,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | external dependents | audited members | decls |
 |---|---|---|---|
 | certificates / explicit numerics | 0 | 32 | 50 |
-| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5426 | 10021 |
+| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5426 | 10022 |
 | entropy decrement | 650 | 534 | 1412 |
 | character sums / L-functions | 974 | 2199 | 4381 |
 | circle method / Fourier | 1179 | 83 | 184 |
