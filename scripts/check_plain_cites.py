@@ -38,10 +38,13 @@ beside its definition's name, a use site, a quoted spelling). An OTHER is read b
 re-keyed faithfully while wrong) reads HOLDS, or DRIFTED to a line just as wrong (salt Tactic/DyadicRec.lean:111, which
 named `typeII_disc_reduce` and cited an `omega` line of another theorem). Only its sentence's own names can show it.
 
-FORMS READ: `File.lean:N` and a slash list `File.lean:N/M/K` (one cite per member), in a tracked .lean file (the
-citing population of check_cite_anchor's Tree). Not read: a range `:N-M`, a bare `:M` after a comma, a locator that
-check_cite_anchor already reads as NAMED or as a BARE member, on any line that cite stands on (a cite wrapped onto
-the next line is not counted twice).
+FORMS READ: `File.lean:N` and a slash list `File.lean:N/M/K` (one cite per member), in the .lean files
+check_cite_anchor reads (its `candidates`: git's files when the root is a work tree's top level, so a scratch file git
+ignores is counted and not read; else every file under the root), named by a `files:` line as the gate's are. Not
+read: a range `:N-M`, a bare `:M` after a comma, a locator that check_cite_anchor already reads as NAMED or as a BARE
+member, judged or not (NOT-DECLARED and FOREIGN cites are the gate's too), on any line that cite stands on (a cite
+wrapped onto the next line is not counted twice). The key is the line AND the number: a plain cite of another number
+on such a line is still read.
 """
 import collections
 import os
@@ -60,7 +63,8 @@ IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_.'!?]*")
 END = re.compile(r"[.!?][\"*_)`]*(?:\s|$)")
 CLASSES = ("HOLDS", "DRIFTED", "RE-HOMED", "AMBIGUOUS", "EDITED", "BORN-BLANK", "BORN-EOF", "UNRESOLVED")
 STALE = ("DRIFTED", "RE-HOMED", "AMBIGUOUS", "BORN-BLANK", "BORN-EOF")
-PRECISION = "38 OTHER read by hand on 2026-12-03: 6 born off, 2 owner checks, 1 held elsewhere, 29 deliberate"
+PRECISION = ("38 OTHER read by hand on 2026-12-03, an earlier population (salt 542f14d5 and saltworks 8ce3bb47), not "
+             "this run's: 6 born off, 2 owner checks, 1 held elsewhere, 29 deliberate")
 LIMITS = ("LIMITS: report only; HOLDS and DRIFTED's new line never say C was right (a cite wrong when written holds); "
           "NAME is a check read by hand, from backtick spans in the cite's sentence only, cut at sentence ends (so a "
           "name in an earlier table cell is not seen); C is the commit that last wrote the citing line, so a cite "
@@ -269,13 +273,25 @@ def fmt(d):
     return s
 
 
+def files_line(tree, only, why):
+    """The gate's `files:` line, for the population this check read (check_cite_anchor's candidates)."""
+    if only is None:
+        why = why or "no list of files was given"
+        return (f"files: {len(tree.files)} .lean file(s), every one under the root ({why}: git was not asked which "
+                f"are the tree's)")
+    return (f"files: {len(tree.files)} .lean file(s) that git tracks or could add (the root is a git work tree's top "
+            f"level); {len(tree.skipped)} more under the root, which git ignores, are not read")
+
+
 def run(root, verbose=False, out=print):
     t0 = time.time()
-    tree, h = cca.Tree(root), Hist(root)
+    only, why = cca.candidates(root)                       # the gate's population, so a scratch file is not read
+    tree, h = cca.Tree(root, only), Hist(root)
     res = [judge(h, tree, r) for r in cites(tree, root)]
     for d in res:
         if verbose or d["cls"] not in ("HOLDS", "UNRESOLVED") or d.get("name") == "OTHER":   # UNRESOLVED: counted
             out(fmt(d))
+    out(files_line(tree, only, why))
     c = collections.Counter(d["cls"] for d in res)
     nm = collections.Counter(d.get("name", "NONE") for d in res)
     out(f"check_plain_cites: REPORT (never red): {len(res)} plain cite(s) in {len(tree.files)} .lean file(s): "
@@ -336,8 +352,13 @@ def self_test():
               "-- a NAMED cite wrapped after its name, `beta`",
               "-- (`A.lean:3`) stands on this line too, so this check does not read it",
               "-- and in the parenthesis (`beta`,",
-              "-- `Z.lean:3`) the same, where the gate reads that form"]
+              "-- `Z.lean:3`) the same, where the gate reads that form", "",
+              "-- `beta` (`A.lean:3`) beside a plain cite of another number, D.lean:1 (d0, never moved)", "",
+              "-- `nosuch` (`A.lean:4`) is declared nowhere and `gone` (`X9.lean:2`) is in no file here", "",
+              "-- see A.lean:5, and on the next line",
+              "-- `beta` (`:5`) is the member that reads it"]
         put("B.lean", B1)
+        put(".gitignore", ["scratch/"])
         c1 = commit("c1")
         put("A.lean", ["-- one", "-- two"] + A1)
         put("N.lean", ["theorem n : True := trivial"])
@@ -364,6 +385,9 @@ def self_test():
         put("Y.lean", ["theorem y1 : True := trivial", "theorem y2 : True := by", "  exact True.intro"])
         c4 = commit("c4: r0 above r1; e edited; m gains a second trivial; q2 added; dX added; K's comment gone;"
                     " p1 gains a line; w1 gains a twin; y1's step moves into y2")
+        os.makedirs(os.path.join(t, "scratch"))
+        S1 = ["-- see A.lean:1 (a scratch file git ignores)"]
+        put("scratch/S.lean", S1)
         sink = []
         res = run(t, out=sink.append)
         got = {(d["citing"], d["ln"], d["n"]): d for d in res}
@@ -374,9 +398,10 @@ def self_test():
                 (14, 5): ("DRIFTED", 7, c2), (16, 5): ("DRIFTED", 7, c2), (17, 1): ("DRIFTED", 3, c2),
                 (17, 3): ("DRIFTED", 5, c2), (20, 5): ("DRIFTED", 3, c4), (21, 5): ("DRIFTED", 7, c2),
                 (22, 4): ("DRIFTED", 5, c4), (23, 2): ("HOLDS", None, None), (24, 4): ("DRIFTED", 5, c4),
-                (25, 2): ("DRIFTED", 3, c4)}
+                (25, 2): ("DRIFTED", 3, c4), (31, 1): ("HOLDS", None, None)}
         mine = sorted((ln, nn) for (f, ln, nn) in got if f == "B.lean")
-        gate = cca.scan(t, tree=cca.Tree(t))
+        gt = cca.Tree(t, cca.candidates(t)[0])
+        gate = cca.scan(t, tree=gt)
         inparen = any(r[0] == "B.lean" and r[1] == 28 for r in gate)     # #924's form, read by the gate at :28
         pop = sorted(list(want) + ([] if inparen else [(29, 3)]))
         check(f"the population is B.lean's {len(pop)} plain cites, not the NAMED one (:18) or the range (:19) (got"
@@ -387,6 +412,49 @@ def self_test():
               any(r[0] == "B.lean" and r[1] == 26 for r in gate) and ("B.lean", 27, 3) not in got
               and (not inparen or ("B.lean", 29, 3) not in got)
               and all(PLAIN_ONE.search(B1[k]) for k in (26, 28)))
+        check("the key is the line AND the number: a plain cite beside a gate-read cite of another number on its line"
+              " (B.lean:31, D.lean:1 beside `beta` (`A.lean:3`)) is still read, and HOLDS",
+              any(r[0] == "B.lean" and r[1] == 31 and r[4] == 3 for r in gate)
+              and got.get(("B.lean", 31, 1), {}).get("cls") == "HOLDS")
+        check("a cite the gate reads and does not judge is the gate's too: NOT-DECLARED `nosuch` (`A.lean:4`) and"
+              " FOREIGN `gone` (`X9.lean:2`) at B.lean:33 are not plain cites; the plain finder does see both locators",
+              {(r[3], r[5]) for r in gate if r[0] == "B.lean" and r[1] == 33}
+              == {("nosuch", "NOT-DECLARED"), ("gone", "FOREIGN")}
+              and ("B.lean", 33, 4) not in got and ("B.lean", 33, 2) not in got
+              and len(PLAIN_ONE.findall(B1[32])) == 2)
+        bare = [r for r in gate if r[0] == "B.lean" and r[2] == "BARE" and r[4] == 5]
+        check("a BARE member on the line after its file cite (`beta` (`:5`) at B.lean:36, under A.lean:5 at :35) stands"
+              " on both lines, so the file cite's locator at :35, the FIRST line of that span, is not a plain cite",
+              [(r[1], sorted(gt.spans[r])) for r in bare] == [(36, [35, 36])] and ("B.lean", 35, 5) not in got
+              and PLAIN_ONE.search(B1[34]) is not None)
+        tracked = sorted(x for x in os.listdir(t) if x.endswith(".lean"))
+        check(f"the population is the gate's candidates: scratch/S.lean, which git ignores, is not read (its plain cite"
+              f" is not counted), the `files:` line says so, and the report counts the {len(tracked)} tracked files",
+              not any(k[0].startswith("scratch/") for k in got)
+              and PLAIN_ONE.search(S1[0]) is not None
+              and [x for x in sink if x.startswith("files: ")] == [files_line(gt, set(tracked), None)]
+              and "; 1 more under the root, which git ignores," in files_line(gt, set(tracked), None)
+              and any(s.startswith("check_plain_cites: REPORT") and f" in {len(tracked)} .lean file(s): " in s
+                      for s in sink))
+
+        class NoSpans:                                   # a gate from before #923: its Tree carries no spans
+            files = ["B.lean"]
+
+            def lines(self, rel):
+                return ["-- `beta` (`A.lean:3`)"]
+
+            def resolve(self, loc, name):
+                return None, "A.lean"
+        scan0, raised = cca.scan, None
+        cca.scan = lambda root, skip=(), tree=None: [("B.lean", 1, "NAMED", "beta", 3, "ON", "A.lean", (), "A.lean")]
+        try:
+            cites(NoSpans(), t)
+        except AttributeError as e:
+            raised = str(e)
+        finally:
+            cca.scan = scan0
+        check("no fallback: a gate whose Tree carries no spans raises here (it is never read as the printed line alone)",
+              raised is not None and "spans" in raised)
         for (ln, nn), (cls, to, off) in sorted(want.items()):
             d = got.get(("B.lean", ln, nn), {})
             ok = d.get("cls") == cls and d.get("to") == to and (off is None or (d.get("off") or ("",))[0] == off)
