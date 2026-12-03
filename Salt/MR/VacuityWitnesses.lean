@@ -79,6 +79,14 @@ import Salt.MR.M4RowAssemblyLinear
 import Salt.MR.M4DoorClose
 import Salt.MR.M4DoorRow
 import Salt.MR.TLegKill
+import Salt.Chen.SwitchDyadic
+import Salt.LS.AnalyticLS
+import Salt.Chen.Assembly
+import Salt.Chen.TwinDeficit
+import Salt.TwinBar.Constrained
+import Salt.MR.TierSLadder
+import Salt.Chen.WeightNoGo
+import Salt.MR.Eq26Bridge
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -2239,6 +2247,221 @@ theorem cellGates_witness : CellGates cellWitP cellWitQ (1 / 10) 2 := by
 
 end CellGatesWitness
 
+/-! ## Batch 20: `windowDisjoint` (Chen) and `Spaced` (the large sieve)
+
+`windowDisjoint x i j` holds at `x = 100`, `i = j = 1` by its second branch: the box's top
+`2^(1+1+2) = 16` sits under `x/2 + 2 = 52`, a box below the window rather than the trivial
+`x < 2^(i+j)` one. It is used at `boxCounts_zero_of_windowDisjoint`.
+
+`Spaced (1/4) α` holds for the two points `α r = r/4` on `Fin 2`: their difference is `±1/4`,
+inside `[-1/2, 1/2)`, so `round` is `0` and the circle distance is `1/4`. The consumer
+`analytic_LS` also asks `0 < δ ≤ 1/2`, which `δ = 1/4` meets. -/
+
+section WindowSpacedWitness
+
+/-- **`windowDisjoint` holds** at `x = 100`, `i = j = 1`, by its second branch. -/
+theorem windowDisjoint_witness : Salt.Chen.windowDisjoint 100 1 1 := by
+  unfold Salt.Chen.windowDisjoint
+  right
+  norm_num
+
+/-- The witness used through its consumer: both box counts vanish at `x = 100`, `i = j = 1`. -/
+theorem windowDisjoint_witness_at (z y d : ℕ) :
+    Salt.Chen.boxResCount 100 z y d 1 1 = 0 ∧ Salt.Chen.boxUnitCount 100 z y d 1 1 = 0 :=
+  Salt.Chen.boxCounts_zero_of_windowDisjoint 100 z y d 1 1 windowDisjoint_witness
+
+/-- The circle distance is the plain distance when the difference lies in `[-1/2, 1/2)`. -/
+theorem dist₁_eq_abs_of_small {x y : ℝ} (h1 : -(1 / 2) ≤ x - y) (h2 : x - y < 1 / 2) :
+    Salt.LS.dist₁ x y = |x - y| := by
+  have hr : round (x - y) = 0 := by
+    rw [round_eq, Int.floor_eq_zero_iff, Set.mem_Ico]
+    constructor <;> linarith
+  rw [Salt.LS.dist₁, hr, Int.cast_zero, sub_zero]
+
+/-- **`Spaced` holds** for the two points `0` and `1/4` at `δ = 1/4`. -/
+theorem spaced_witness : Salt.LS.Spaced (1 / 4 : ℝ) (fun r : Fin 2 => (r.val : ℝ) / 4) := by
+  intro r s hrs
+  have hne : r.val ≠ s.val := fun h => hrs (Fin.ext h)
+  have hr2 := r.isLt
+  have hs2 := s.isLt
+  have hdiff : (r.val : ℝ) / 4 - (s.val : ℝ) / 4 = ((r.val : ℝ) - (s.val : ℝ)) / 4 := by ring
+  rcases (by omega : (r.val = 0 ∧ s.val = 1) ∨ (r.val = 1 ∧ s.val = 0)) with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · have hd : ((r.val : ℝ) - (s.val : ℝ)) / 4 = -(1 / 4) := by rw [h1, h2]; norm_num
+    change (1 / 4 : ℝ) ≤ Salt.LS.dist₁ ((r.val : ℝ) / 4) ((s.val : ℝ) / 4)
+    rw [dist₁_eq_abs_of_small (x := (r.val : ℝ) / 4) (y := (s.val : ℝ) / 4)
+      (by rw [hdiff, hd]; norm_num) (by rw [hdiff, hd]; norm_num), hdiff, hd]
+    exact le_trans (by norm_num) (neg_le_abs (-(1 / 4) : ℝ))
+  · have hd : ((r.val : ℝ) - (s.val : ℝ)) / 4 = 1 / 4 := by rw [h1, h2]; norm_num
+    change (1 / 4 : ℝ) ≤ Salt.LS.dist₁ ((r.val : ℝ) / 4) ((s.val : ℝ) / 4)
+    rw [dist₁_eq_abs_of_small (x := (r.val : ℝ) / 4) (y := (s.val : ℝ) / 4)
+      (by rw [hdiff, hd]; norm_num) (by rw [hdiff, hd]; norm_num), hdiff, hd]
+    exact le_abs_self _
+
+/-- The witness used through its consumer: the analytic large sieve at the two points, `δ = 1/4`. -/
+theorem spaced_witness_at (N : ℕ) (a : ℕ → ℂ) :
+    ∑ r : Fin 2, ‖Salt.LS.expSum N a ((r.val : ℝ) / 4)‖ ^ 2
+      ≤ ((1 / 4 : ℝ)⁻¹ + 13 * (N : ℝ)) * ∑ n ∈ Finset.range N, ‖a n‖ ^ 2 :=
+  Salt.LS.analytic_LS a spaced_witness (by norm_num) (by norm_num)
+
+end WindowSpacedWitness
+
+/-! ## Batch 21: Chen's triple pattern `TripleP` and the two-factor class `IsE2`
+
+`TripleP 3 105` holds by `105 = 3·5·7` with `3 ≤ 3 < 5 ≤ 7`. It is used where its consumer
+`aCount_ge_one_of` needs all its hypotheses together: `x = 120`, `z = 3`, `P = 2`, `n = 103`.
+Then `103` is prime and lies in the window `[60, 118]`, `2` is coprime to `105`, and the one
+prime below `z = 3` divides `P = 2`, so the triple is counted and `aCount 120 3 3 103 ≥ 1`.
+
+`IsE2 5 35` holds by `35 = 5·7` with both factors at least `5`; it is used at `IsE2.not_prime`. -/
+
+section TripleE2Witness
+
+/-- **`TripleP` holds** at `y = 3`, `m = 105 = 3·5·7`. -/
+theorem tripleP_witness : Salt.Chen.TripleP 3 105 :=
+  ⟨3, 5, 7, by norm_num, by norm_num, by norm_num, by norm_num, le_refl 3, by norm_num,
+    by norm_num⟩
+
+/-- The witness used through its consumer: the twin-window point `n = 103` (prime, `n + 2 = 105`)
+at `x = 120`, `z = 3`, `P = 2` is a counted triple. -/
+theorem tripleP_witness_at : (1 : ℝ) ≤ Salt.Chen.aCount 120 3 3 103 := by
+  refine Salt.Chen.aCount_ge_one_of (P := 2) (by norm_num) ?_
+    ⟨by norm_num, (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).mpr (by norm_num)⟩ ?_
+    tripleP_witness
+  · change 103 ∈ Finset.Icc (120 / 2) (120 - 2)
+    exact Finset.mem_Icc.mpr ⟨by norm_num, by norm_num⟩
+  · intro q hq hq3
+    have h2 := hq.two_le
+    have hq2 : q = 2 := by omega
+    subst hq2
+    exact dvd_refl 2
+
+/-- **`IsE2` holds** at `z = 5`, `m = 35 = 5·7`. -/
+theorem isE2_witness : Salt.Chen.IsE2 5 35 :=
+  ⟨5, 7, by norm_num, by norm_num, by norm_num, le_refl 5, by norm_num⟩
+
+/-- The witness used through its consumer: `35` is not prime. -/
+theorem isE2_witness_at : ¬ Nat.Prime 35 :=
+  Salt.Chen.IsE2.not_prime isE2_witness
+
+end TripleE2Witness
+
+/-! ## Batch 22: the admissible weight class `Admissible` (TwinBar, Q5a)
+
+The corpus's own satisfiability certificate `admissible_witness` gives `∃ F, Admissible δ F ∧
+0 < I₂e δ F` under `0 < δ`, with the tent `tentF (t₁, t₂) = max 0 (1 - t₁ - t₂)` as its weight.
+Here the tent is named at `δ = 1/10` and used through `twin_bar_constrained`, whose one other
+hypothesis is `0 < δ`; the tent's `I₂e` is positive there, so the bound is not `0 ≤ 0`. -/
+
+section TwinBarAdmissibleWitness
+
+/-- **`Admissible` holds** for the tent weight at `δ = 1/10`. -/
+theorem twinBarAdmissible_witness : Salt.TwinBar.Admissible (1 / 10) Salt.TwinBar.tentF :=
+  ⟨Salt.TwinBar.tentF_continuous.continuousOn, Salt.TwinBar.tent_marginalVanish⟩
+
+/-- The witness used through its consumer: the constrained Cauchy–Schwarz bound for the tent. -/
+theorem twinBarAdmissible_witness_at :
+    Salt.TwinBar.J₁e (1 / 10) Salt.TwinBar.tentF + Salt.TwinBar.J₂e (1 / 10) Salt.TwinBar.tentF
+      ≤ 2 * (1 + 1 / 10) * Real.log 2 * Salt.TwinBar.I₂e (1 / 10) Salt.TwinBar.tentF :=
+  Salt.TwinBar.twin_bar_constrained (by norm_num) Salt.TwinBar.tentF twinBarAdmissible_witness
+
+end TwinBarAdmissibleWitness
+
+/-! ## Batch 23: `AffFullRangeAt`, `Feasible`, `Lemma4Datum`, each from the corpus's own producer
+
+* `AffFullRangeAt` (TwinBar): the corpus ladder `ladder_affFullRange_g12b` at `P = 6` gives an
+  infinite set `S` with the full-range bound at every `N ∈ S` and every admissible class; `5` is the
+  one admissible class mod `6`. Taking `N ∈ S` above `6·10^6 + 5` gives the bound at `a = 6`,
+  `b = 5`, `h = 2`, `ε = 1/3000`, `A = 1` and a range `M ≥ 10^6`, not a short one. It is used
+  through `affFullRangeAt_normalise`, whose `A ≤ ε·log M + 1` holds at `A = 1`.
+* `Feasible` (Chen's no-go): `corpus_feasible` at `x = 100`, `y = 4` (`100 < 5^3`), `z = 3`,
+  `P = 2`, each row cap set to the row itself. That is the corpus's own row, the point the no-go is
+  about; it is used through `impostor_feasible`.
+* `Lemma4Datum` (MR's Lemma 4): the Liouville function, as a real sequence, is completely
+  multiplicative and `±1`-valued off `0` (Mathlib's `liouville` is `0` at `0`). It is used through
+  `Lemma4Datum.gJR_mul`. -/
+
+section CorpusProducerWitness
+
+/-- **`AffFullRangeAt` holds** at `(a, b, h) = (6, 5, 2)`, `ε = 1/3000`, `A = 1`, at a range
+`M ≥ 10^6`, from the corpus ladder at `P = 6`. -/
+theorem affFullRangeAt_witness :
+    ∃ M : ℕ, 1000000 ≤ M ∧ Salt.TwinBar.AffFullRangeAt 6 5 2 (1 / (500 * 6)) 1 M := by
+  obtain ⟨ε, A, hε, hA, S, hS, hall⟩ :=
+    Salt.MR.ladder_affFullRange_g12b 6 (by norm_num) (by norm_num)
+  obtain ⟨N, hNS, hN⟩ := hS.exists_gt (6 * 1000000 + 5)
+  have h5 : 5 ∈ Salt.TwinBar.admClasses 6 := by
+    unfold Salt.TwinBar.admClasses
+    exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by norm_num), by decide⟩
+  refine ⟨(N - 5) / 6, by omega, ?_⟩
+  have h := hall N hNS 5 h5
+  rw [hε, hA] at h
+  exact_mod_cast h
+
+/-- The witness used through its consumer: the normalised form `AffFullRangeAt … (2ε) 1 M`. -/
+theorem affFullRangeAt_witness_at :
+    ∃ M : ℕ, 1000000 ≤ M ∧ Salt.TwinBar.AffFullRangeAt 6 5 2 (2 * (1 / (500 * 6))) 1 M := by
+  obtain ⟨M, hM, h⟩ := affFullRangeAt_witness
+  refine ⟨M, hM, Salt.MR.affFullRangeAt_normalise 6 5 2 _ 1 M ?_ h⟩
+  have hM1 : (1 : ℝ) ≤ (M : ℝ) := by exact_mod_cast (by omega : 1 ≤ M)
+  have h0 : 0 ≤ (1 / (500 * 6) : ℝ) * Real.log (M : ℝ) :=
+    mul_nonneg (by norm_num) (Real.log_nonneg hM1)
+  linarith
+
+/-- The one prime below `3` divides `2`. -/
+theorem primes_lt_three_dvd_two : ∀ q : ℕ, q.Prime → q < 3 → q ∣ 2 := by
+  intro q hq hq3
+  have h2 := hq.two_le
+  have hq2 : q = 2 := by omega
+  subst hq2
+  exact dvd_refl 2
+
+/-- **`Feasible` holds** at the corpus's own row: `x = 100`, `y = 4`, `z = 3`, `P = 2`, every row
+cap equal to its row. -/
+theorem feasible_witness :
+    Salt.Chen.Feasible (Salt.Chen.A1primeSum 100 2) (Salt.Chen.A1primeSum 100 2)
+      (Salt.Chen.omegaPrimeSum 100 2 4) (Salt.Chen.triplePrimeSum 100 2 4)
+      (Salt.Chen.stripPrimeSum 100 2 4) (Salt.Chen.A1primeSum 100 2)
+      (Salt.Chen.omegaPrimeSum 100 2 4) (Salt.Chen.triplePrimeSum 100 2 4)
+      (Salt.Chen.stripPrimeSum 100 2 4) (Salt.Chen.p1PrimeSum 100 2)
+      (Salt.Chen.e2PrimeSum 100 3 2) :=
+  Salt.Chen.corpus_feasible (by norm_num) (by norm_num) primes_lt_three_dvd_two le_rfl le_rfl
+    le_rfl le_rfl
+
+/-- The witness used through its consumer: the impostor row (twin mass zeroed) is feasible too. -/
+theorem feasible_witness_at :
+    Salt.Chen.Feasible (Salt.Chen.A1primeSum 100 2) (Salt.Chen.A1primeSum 100 2)
+      (Salt.Chen.omegaPrimeSum 100 2 4) (Salt.Chen.triplePrimeSum 100 2 4)
+      (Salt.Chen.stripPrimeSum 100 2 4) (Salt.Chen.A1primeSum 100 2)
+      (Salt.Chen.omegaPrimeSum 100 2 4) (Salt.Chen.triplePrimeSum 100 2 4)
+      (Salt.Chen.stripPrimeSum 100 2 4) 0
+      (Salt.Chen.p1PrimeSum 100 2 + Salt.Chen.e2PrimeSum 100 3 2) :=
+  Salt.Chen.impostor_feasible feasible_witness
+
+/-- **`Lemma4Datum` holds** for the Liouville function as a real sequence. -/
+theorem lemma4Datum_witness : Lemma4Datum (fun n => (ArithmeticFunction.liouville n : ℝ)) where
+  map_one := by
+    show ((ArithmeticFunction.liouville 1 : ℤ) : ℝ) = 1
+    rw [ArithmeticFunction.liouville_apply_one, Int.cast_one]
+  map_mul := fun m n _ _ => by
+    show ((ArithmeticFunction.liouville (m * n) : ℤ) : ℝ)
+      = ((ArithmeticFunction.liouville m : ℤ) : ℝ) * ((ArithmeticFunction.liouville n : ℤ) : ℝ)
+    rw [ArithmeticFunction.liouville_apply_mul, Int.cast_mul]
+  abs_le_one := fun n => by
+    show |((ArithmeticFunction.liouville n : ℤ) : ℝ)| ≤ 1
+    rcases eq_or_ne n 0 with rfl | hn
+    · simp
+    · have h1 : |((ArithmeticFunction.liouville n : ℤ) : ℝ)| = 1 := by
+        rw [ArithmeticFunction.liouville_apply hn, Int.cast_pow, Int.cast_neg, Int.cast_one,
+          abs_pow, abs_neg, abs_one, one_pow]
+      exact h1.le
+
+/-- The witness used through its consumer: `g_𝒥·λ` is a Lemma-4 datum for every `𝒥`. -/
+theorem lemma4Datum_witness_at (𝒥 : Finset ℕ) (Pseq Qseq : ℕ → ℕ) :
+    Lemma4Datum (fun n => gJR 𝒥 Pseq Qseq n * (ArithmeticFunction.liouville n : ℝ)) :=
+  lemma4Datum_witness.gJR_mul 𝒥 Pseq Qseq
+
+end CorpusProducerWitness
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -2344,3 +2567,11 @@ end Salt.MR
 #audit_axioms Salt.MR.m4RowDatumAtAZ_four_at
 #audit_axioms Salt.MR.doorArithFrame_witness
 #audit_axioms Salt.MR.log_cellWitA Salt.MR.log_cellWitB Salt.MR.cellGates_witness
+#audit_axioms Salt.MR.windowDisjoint_witness Salt.MR.windowDisjoint_witness_at
+#audit_axioms Salt.MR.dist₁_eq_abs_of_small Salt.MR.spaced_witness Salt.MR.spaced_witness_at
+#audit_axioms Salt.MR.tripleP_witness Salt.MR.tripleP_witness_at Salt.MR.isE2_witness
+#audit_axioms Salt.MR.isE2_witness_at
+#audit_axioms Salt.MR.twinBarAdmissible_witness Salt.MR.twinBarAdmissible_witness_at
+#audit_axioms Salt.MR.affFullRangeAt_witness Salt.MR.affFullRangeAt_witness_at
+#audit_axioms Salt.MR.primes_lt_three_dvd_two Salt.MR.feasible_witness Salt.MR.feasible_witness_at
+#audit_axioms Salt.MR.lemma4Datum_witness Salt.MR.lemma4Datum_witness_at
