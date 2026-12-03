@@ -57,10 +57,13 @@ A row that covers no cite is printed (`UNUSED`) and does not fail: the change th
 THE RATCHET (--base REV): the pins file may not have MORE rows than at REV. A new cite follows the convention
 (the keyword line); a pinned cite whose declaration grew is re-pinned by editing its row, never by a new one.
 If REV has no pins file the ratchet starts here. ONE growth is not ratcheted: a row that covers a cite, off its
-keyword line, that the reader AT REV does not read. A reader that reads more cites may need rows for cites that
-were always there; a new cite, or a cite the old reader read, buys none. When the pins file grew, the gate runs
-REV's own copy of this file over this tree (`git show REV:scripts/check_cite_anchor.py`; nothing else is run),
-matches each added row to ONE such cite by citing file, cited file, name and offset (a `*` row matches none), and
+keyword line, that STOOD AT REV and that the reader AT REV, run on this tree, does not read. A reader that reads
+more cites may need rows for cites that were always there; a new cite, or a cite the old reader read, buys none.
+When the pins file grew, the gate runs REV's own copy of this file over this tree (`git show
+REV:scripts/check_cite_anchor.py`; nothing else is run), takes the cites it does not read whose own line, stripped,
+is a line of REV's copy of the citing file (a cite on a line written or reworded in this change is a new cite; so
+is every cite of a file renamed in it), matches each added row to ONE such cite by citing file, cited file, name
+and offset (a `*` row matches none), and
 prints `RATCHET not applied` with both row counts when every row of the growth is matched; otherwise it fails and
 prints how many were. A copy at REV that cannot be read or run waives nothing; a REV with no copy read nothing.
 Every other test stands either way.
@@ -373,36 +376,48 @@ def fmt(r, tree_note=""):
 
 
 def base_reader_cites(root, rev):
-    """(SEEN, WHY): the cites the copy of this file AT REV reads on THIS tree, as a set of (citing file, line, name,
-    number). REV has no copy: (an empty set, None), it read nothing. REV has one that cannot be read or run here:
-    (None, the reason), and the caller waives nothing. Called after show_base, which has checked REV."""
+    """(SEEN, WHY, HAD). SEEN: the cites the copy of this file AT REV reads on THIS tree, as a set of (citing file,
+    line, name, number). REV has no copy: an empty set, it read nothing. REV has one that cannot be read or run
+    here: SEEN is None and WHY the reason, and the caller waives nothing. HAD(citing file, line text): is that
+    stripped text a line of REV's copy of the citing file (False when REV has no such file)? Called after show_base,
+    which has checked REV."""
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     path = "scripts/check_cite_anchor.py"
+    at_rev = {}
+
+    def had(citing, text):
+        if citing not in at_rev:
+            q = subprocess.run(["git", "-C", root, "show", f"{rev}:{citing}"], capture_output=True, env=env)
+            at_rev[citing] = ({x.strip() for x in q.stdout.decode("utf-8", "replace").split("\n")}
+                              if q.returncode == 0 else set())
+        return text in at_rev[citing]
+
     ls = subprocess.run(["git", "-C", root, "ls-tree", "--name-only", rev, "--", path], capture_output=True, env=env)
     if ls.returncode != 0:
-        return None, f"git ls-tree {rev} failed"
+        return None, f"git ls-tree {rev} failed", None
     if not ls.stdout.strip():
-        return set(), None
+        return set(), None, had
     p = subprocess.run(["git", "-C", root, "show", f"{rev}:{path}"], capture_output=True, env=env)
     if p.returncode != 0:
-        return None, f"git show {rev}:{path} failed"
+        return None, f"git show {rev}:{path} failed", None
     ns = {"__name__": "check_cite_anchor_at_base", "__file__": os.path.abspath(__file__)}
     try:
         exec(compile(p.stdout.decode("utf-8"), f"{rev}:{path}", "exec"), ns)
-        return {(r[0], r[1], r[3], r[4]) for r in ns["scan"](root)}, None
+        return {(r[0], r[1], r[3], r[4]) for r in ns["scan"](root)}, None, had
     except (Exception, SystemExit) as e:        # another version of this program: any failure of it waives nothing
-        return None, f"{type(e).__name__}: {e}"
+        return None, f"{type(e).__name__}: {e}", None
 
 
-def covered_growth(cites, head_rows, base_rows, seen):
+def covered_growth(cites, head_rows, base_rows, seen, stood):
     """(GROWTH, COVERED). GROWTH: how many more rows the pins file has than at the base. COVERED: how many of the rows
     it GAINED (a multiset of citing, cited, name, offset) are each matched to ONE cite that stands off its keyword
-    line and that the base's reader does not read (SEEN, as base_reader_cites gives it). A cite is matched once; a `*`
+    line, that the base's reader does not read (SEEN, as base_reader_cites gives it) and that STOOD at the base
+    (STOOD(cite): its own line is a line of the base's copy of the citing file). A cite is matched once; a `*`
     row is matched to none, since `*` is no cite's offset and nothing says which cite it is for."""
     key = lambda p: (p[0], p[1], p[2], p[3])
     gained = collections.Counter(map(key, head_rows))
     gained.subtract(collections.Counter(map(key, base_rows)))
-    fresh = [r for r in cites if r[5] == "OFFSET" and (r[0], r[1], r[3], r[4]) not in seen]
+    fresh = [r for r in cites if r[5] == "OFFSET" and (r[0], r[1], r[3], r[4]) not in seen and stood(r)]
     used, covered = set(), 0
     for k in sorted((k for k, n in gained.items() if n > 0), key=lambda k: tuple(map(str, k))):
         for _ in range(gained[k]):
@@ -417,7 +432,7 @@ def covered_growth(cites, head_rows, base_rows, seen):
 def run(root, pins_text, base_text=False, verbose=False, listing=False, out=print, base_read=None):
     """The gate on a tree. base_text False: no ratchet asked. base_read: what the base's reader reads here, as
     base_reader_cites returns it, or a callable that returns that (called only if the pins file grew), or the bare
-    set; None: nothing is waived. Returns the rc."""
+    set (a fixture's: every cite is then taken to have stood at the base); None: nothing is waived. Returns the rc."""
     tree = Tree(root)
     cites = scan(root, tree=tree)
     pins, errs = parse_pins(pins_text) if pins_text is not None else ([], [])
@@ -450,18 +465,22 @@ def run(root, pins_text, base_text=False, verbose=False, listing=False, out=prin
     waived, cover = False, None
     if grew and base_read is not None:
         got = base_read() if callable(base_read) else base_read
-        seen, why = got if isinstance(got, tuple) else (got, None)
+        got = got if isinstance(got, tuple) else (got, None, None)
+        seen, why, had = got[0], got[1], (got[2] if len(got) > 2 else None)
         if seen is None:
             out(f"RATCHET the reader at the base could not be run on this tree ({why}): no row is waived")
         else:
-            cover = covered_growth(cites, pins, parse_pins(base_text)[0], seen)
+            stood = (lambda r: True) if had is None else (lambda r: had(r[0], tree.lines(r[0])[r[1] - 1].strip()))
+            cover = covered_growth(cites, pins, parse_pins(base_text)[0], seen, stood)
             waived = cover[1] >= cover[0]
     if waived:
         out("RATCHET not applied: " + grew.split(":")[0] + f", and each of the {cover[0]} more covers a cite, off its "
-            "keyword line, that the reader at the base does not read. The pins diff is its reader's to read")
+            "keyword line, that stood at the base and that the reader at the base, run on this tree, does not read. "
+            "The pins diff is its reader's to read")
     elif grew:
-        out("RATCHET " + grew + ("" if cover is None else f"; {cover[1]} of the {cover[0]} more cover a cite that the "
-                                 "reader at the base does not read (a row is waived only for such a cite)"))
+        out("RATCHET " + grew + ("" if cover is None else f"; {cover[1]} of the {cover[0]} more cover a cite that "
+                                 "stood at the base and that the reader at the base does not read (a row is waived "
+                                 "only for such a cite)"))
     bad = bool(off or errs or (grew and not waived))
     ur = unread(root, tree=tree)
     if verbose:
@@ -758,6 +777,22 @@ def _self_test_inner():
               rc == 1 and any(x.startswith("RATCHET") and "1 of the 2 more" in x for x in sink))
         rc, sink = gate(d, allp, base_text=one, base_read=seen_all - {twice[0], twice[1]})
         check("one added row is covered once though two cites it could cover are newly read", rc == 0)
+        rc, sink = gate(d, allp, base_text=one, base_read=(seen_all - {twice[1]}, None, lambda citing, text: False))
+        check("a cite the base's reader does not read but whose line did NOT stand at the base is a new cite: "
+              "its row is not waived, 0 of the 1",
+              rc == 1 and any(x.startswith("RATCHET") and "0 of the 1 more" in x for x in sink))
+        asked = []
+        rc, sink = gate(d, allp, base_text=one,
+                        base_read=(seen_all - {twice[1]}, None, lambda citing, text: asked.append((citing, text)) or True))
+        check("the question asked of the base is the citing file and the cite's own line, stripped",
+              rc == 0 and len(asked) == 1 and asked[0][0] == "Salt/B.lean" and "`foo`" in asked[0][1]
+              and asked[0][1] == asked[0][1].strip())
+        rc, sink = gate(d, allp + row("Salt/B.lean", "foo", -9, "owed"),
+                        base_text=one + row("Salt/B.lean", "foo", -7, "owed"), base_read=seen_all - {twice[1]})
+        check("a TRADE beside a covered row: one row replaced by another and one row added for a newly read cite "
+              "is a growth of ONE, and it is covered (the growth is the count's difference, not the rows gained)",
+              rc == 0 and [x.startswith("RATCHET not applied") and "6 rows" in x and "had 5" in x and "the 1 more" in x
+                           for x in sink if x.startswith("RATCHET")] == [True])
         none2 = one.replace(row("Salt/B.lean", "foo", "+2", "author"), "", 1)
         rc, sink = gate(d, allp, base_text=none2, base_read=seen_all - {twice[1]})
         check("a cite is matched ONCE: two equal added rows and one newly read cite they both fit: 1 of the 2",
@@ -882,7 +917,12 @@ def _self_test_inner():
         ew = [x for x in sink if x.startswith("ELSEWHERE")]
         check("--verbose prints that cite with the file and line that declare the name, and no cite of a name "
               "that no file declares", len(ew) == 1 and f"{E}:5 " in ew[0] and "Salt/C.lean:1" in ew[0])
-    git_arms(check)
+    ran = []
+    git_arms(lambda what, cond: (ran.append(what), check(what, cond))[1])
+    want = ("git: the fixture", "git N:", "git W:", "git C:", "git O:", "git R:", "git R-indent:", "git R-new:",
+            "git R-newfile:", "git R2:", "git X:", "git Z:", "git Z-new:")
+    check("every arm that drives main() through git ran (a self-test that dropped them would read green)",
+          [w for w in want if not any(x.startswith(w) for x in ran)] == [] and len(ran) == len(want))
     print(f"check_cite_anchor --self-test: {'FAIL' if fails else 'OK'} ({len(fails)} failed)")
     return 1 if fails else 0
 
@@ -958,6 +998,25 @@ def git_arms(check):
               "is not ratcheted: rc 0, `RATCHET not applied` with 1 row against 0",
               built and rc == 0 and len(rat(sink)) == 1 and rat(sink)[0].startswith("RATCHET not applied")
               and "1 rows and had 0" in rat(sink)[0] and "ratchet NOT APPLIED" in sink[-3])
+        w = os.path.join(t, "w")
+        built = repo(w, stub_empty, [on])
+        put(w, "scripts/check_cite_anchor.py", me)
+        put(w, "Salt/B.lean", "\n".join([on, offc]) + "\n")
+        put(w, PINS, hdr + prow)
+        rc, sink = at_base(w)
+        check("git R-new: the base's reader reads no cite AND the cite is new in this change (its line does not "
+              "stand in the base's copy of the citing file): its row is refused, 0 of the 1",
+              built and rc == 1 and len(rat(sink)) == 1 and not rat(sink)[0].startswith("RATCHET not applied")
+              and "0 of the 1 more" in rat(sink)[0])
+        os.makedirs(os.path.join(w, "Salt"), exist_ok=True)
+        put(w, "Salt/B.lean", on + "\n")
+        put(w, "Salt/C.lean", offc + "\n")
+        put(w, PINS, hdr + prow.replace("Salt/B.lean", "Salt/C.lean"))
+        rc, sink = at_base(w)
+        check("git R-newfile: the same cite in a file that is NEW in this change (the base has no copy of it): "
+              "refused, 0 of the 1",
+              rc == 1 and len(rat(sink)) == 1 and not rat(sink)[0].startswith("RATCHET not applied")
+              and "0 of the 1 more" in rat(sink)[0])
         put(r, PINS, hdr + prow + prow.replace("\t-1\t", "\t-9\t"))
         rc, sink = at_base(r)
         check("git R2: two rows for that one cite: rc 1, 1 of the 2 covered",
@@ -977,6 +1036,32 @@ def git_arms(check):
         put(z, PINS, hdr + prow)
         rc, sink = at_base(z)
         check("git Z: a base with a pins file and NO reader read nothing: the row for the cite is not ratcheted",
+              built and rc == 0 and len(rat(sink)) == 1 and rat(sink)[0].startswith("RATCHET not applied"))
+        o = os.path.join(t, "o")
+        built = repo(o, me, [on, offc])
+        put(o, PINS, hdr + prow)
+        rc, sink = at_base(o)
+        check("git O: a cite that stood at the base and that the base's reader READS (the base was red by it) buys "
+              "no row either: refused, 0 of the 1",
+              built and rc == 1 and len(rat(sink)) == 1 and not rat(sink)[0].startswith("RATCHET not applied")
+              and "0 of the 1 more" in rat(sink)[0])
+        zn = os.path.join(t, "zn")
+        built = repo(zn, None, [on])
+        os.makedirs(os.path.join(zn, "scripts"), exist_ok=True)
+        put(zn, "scripts/check_cite_anchor.py", me)
+        put(zn, "Salt/B.lean", "\n".join([on, offc]) + "\n")
+        put(zn, PINS, hdr + prow)
+        rc, sink = at_base(zn)
+        check("git Z-new: a base with NO reader, and the cite is new in this change: refused all the same, 0 of the 1",
+              built and rc == 1 and len(rat(sink)) == 1 and "0 of the 1 more" in rat(sink)[0])
+        ri = os.path.join(t, "ri")
+        built = repo(ri, stub_empty, [on, "   " + offc + "  "])
+        put(ri, "scripts/check_cite_anchor.py", me)
+        put(ri, "Salt/B.lean", "\n".join([on, offc]) + "\n")
+        put(ri, PINS, hdr + prow)
+        rc, sink = at_base(ri)
+        check("git R-indent: a cite whose line stood at the base with other white space around it stood there: "
+              "its row is not ratcheted",
               built and rc == 0 and len(rat(sink)) == 1 and rat(sink)[0].startswith("RATCHET not applied"))
 
 
