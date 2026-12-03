@@ -68,6 +68,8 @@ import Salt.Entropy.Chowla.ShiftFork
 import Salt.Entropy.Chowla.StridePair
 import Salt.MR.XThread
 import Salt.Entropy.Chowla.StrideFork
+import Salt.MR.M4ArithPage
+import Salt.MR.M4Maximal
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -1785,6 +1787,43 @@ theorem capFreeFloor_witness_at :
 
 end AffFloor
 
+/-! ## Batch 15: the small-grade threshold `m4SmallGradeFits`
+
+`s13_smallGradeFits` gives the threshold from one gate,
+`(7/10)·j₀ + 3·G ≤ log H` with `G = log 9 + 84·log log H + 2·log(strataResidual H) − log ρ`,
+at the corpus's own `Fan = 2·RSanDoorRho ρ` and `Ftr = 2·rStrWitness`. At `H = s15WitFloor`
+(`log H ≥ 10^30`, `log log H ≤ 69.315`), `ρ = 1`, and the door `M = 2`'s row floor
+`j₀ = doorRowFloor 2 = 2^38`, which is not the trivial grade, the left side is at most
+`0.7·2^38 + 3·(8 + 108·69.315) < 2·10^11`. Here `strataResidual H = 1 + 12·log log H`
+(`strataResidual_eq_of_pos`) and `log x ≤ x − 1` pays both logarithms. -/
+
+section SmallGrade
+
+theorem doorRowFloor_two : doorRowFloor 2 = 2 ^ 38 := by
+  rw [doorRowFloor, adoor_two]; norm_num
+
+/-- **`m4SmallGradeFits` holds** at `j₀ = doorRowFloor 2`, `ρ = 1`, `H = s15WitFloor`. -/
+theorem m4SmallGradeFits_witness :
+    m4SmallGradeFits (doorRowFloor 2) (fun H => 2 * RSanDoorRho 1 H) (fun H => 2 * rStrWitness H)
+      s15WitFloor := by
+  refine s13_smallGradeFits (R := selRegime) one_pos le_rfl (le_of_eq selRegime_spec.2.1) ?_
+  have hL := s15WitFloor_log_ge
+  have hlam := s15WitFloor_loglog_le
+  have hlam0 := s15WitFloor_loglog_ge
+  have hLpos : 0 < Real.log ((s15WitFloor : ℕ) : ℝ) := by
+    have h0 : (0 : ℝ) < (10 : ℝ) ^ 30 := by norm_num
+    linarith
+  rw [strataResidual_eq_of_pos hLpos]
+  have hpos : 0 < 1 + 12 * Real.log (Real.log ((s15WitFloor : ℕ) : ℝ)) := by linarith
+  have h12 := Real.log_le_sub_one_of_pos hpos
+  have h9 := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 9)
+  have hj : ((doorRowFloor 2 : ℕ) : ℝ) = 2 ^ 38 := by
+    rw [doorRowFloor_two]; norm_num
+  rw [hj, Real.log_one]
+  linarith [hL, hlam, h12, h9]
+
+end SmallGrade
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -1871,3 +1910,4 @@ end Salt.MR
 #audit_axioms Salt.MR.xceilRider_witness_at Salt.MR.xceilRiderAt_witness_at
 #audit_axioms Salt.MR.chowlaRegimeAff_nonempty Salt.MR.capX_nonneg Salt.MR.capFreeFloor_witness
 #audit_axioms Salt.MR.capFreeFloor_witness_at
+#audit_axioms Salt.MR.doorRowFloor_two Salt.MR.m4SmallGradeFits_witness
