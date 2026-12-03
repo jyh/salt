@@ -114,15 +114,21 @@ jobs:
           else
             python scripts/check_cite_anchor.py
           fi
-      # REPORT ONLY (continue-on-error): a plain File.lean:N names no declaration, so the step
-      # above cannot read it. This one blames the citing line and asks whether line N still
-      # holds the text it held when the cite was written. It never goes red on a cite: its
-      # receipt is the summary line it prints (counts per class, seconds, LIMITS). It needs
-      # the history this job checks out (fetch-depth 0, above). Its self-test runs in the
-      # self-tests step, which is not continue-on-error: here a failing self-test would stop
-      # the shell and the step would still read success.
-      - name: plain File.lean:N cites, read by the text their line held when written (check_plain_cites, report only)
+      # A plain File.lean:N names no declaration, so the step above cannot read it. This one
+      # blames the citing line and asks whether line N still holds the text it held when the
+      # cite was written. On a pull request it is a DELTA against the merge-base: red only on
+      # a row STALE at the head and not STALE (or absent) at the base, so main's own stale
+      # rows never red a PR; a base it cannot read is rc 3, never green. It prints, never reds
+      # on, every NAME OTHER row on a line the PR wrote (a wrong re-key reads HOLDS). On a push
+      # it is the report, which never reds. It needs the history checked out above
+      # (fetch-depth 0). Its self-test runs in the self-tests step. If a PR reads red on a row
+      # its own diff did not make stale, restore `continue-on-error: true` here.
+      - name: no plain File.lean:N cite does this PR leave stale (check_plain_cites; on a push, a report)
         if: ${{ !cancelled() }}
-        continue-on-error: true
         run: |
-          python scripts/check_plain_cites.py
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE=$(git merge-base "${{ github.event.pull_request.base.sha }}" HEAD)
+            python scripts/check_plain_cites.py --base "$BASE"
+          else
+            python scripts/check_plain_cites.py
+          fi

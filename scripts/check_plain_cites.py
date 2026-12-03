@@ -1,13 +1,24 @@
 #!/usr/bin/env python3
 """check_plain_cites -- A PLAIN `File.lean:N` (NO NAME): DOES LINE N STILL HOLD WHAT IT HELD WHEN THE CITE WAS WRITTEN?
 
-REPORT ONLY. It never goes red on a cite; the exit code is 0 unless the self-test fails (1) or the usage is wrong (2).
-In CI the self-test runs in the job's self-tests step, which is NOT continue-on-error, so a broken self-test reds the
-job; the report runs alone in a continue-on-error step, so the job reads `success` whatever it printed: the receipt
-is the summary line.
+Two modes. The REPORT (no --base) never goes red on a cite: rc 0 unless the usage is wrong (2). The DELTA (--base REV,
+run on a pull request with REV its merge-base, as the cite gate takes it) goes red, rc 1, on a NEW STALE row: one that
+is STALE at HEAD and whose row at REV is not STALE or does not exist. Main's own stale rows never red a pull request.
+A REV git cannot read, or a REV that cannot be checked out into a temporary worktree, is NO VERDICT, rc 3: never green.
+Beside the verdict the delta prints every NAME OTHER row on a line the pull request wrote (its blame commit is in
+REV..HEAD), because a wrong re-key onto a non-blank line reads HOLDS and only NAME sees it; those never red. In CI the
+self-test runs in the job's self-tests step; the delta on a pull request and the report on a push run in one step.
 
 usage:  python3 scripts/check_plain_cites.py [--root DIR] [--verbose]      (--verbose also lists HOLDS and UNRESOLVED)
+        python3 scripts/check_plain_cites.py [--root DIR] --base REV      (the delta: rc 0, 1 on a NEW STALE row, 3)
         python3 scripts/check_plain_cites.py --self-test
+
+DELTA ROWS. A row's key is (citing file, the citing line's text, locator, N, ordinal among equal keys): the key whose
+false-positive count was measured (0 new STALE over the base and head of 23 merged pull requests whose diff changes a
+.lean file's line count, salt, read 2026-12-03); the ordinal keeps two verbatim-equal citing lines from collapsing into one row. A citing
+file git reports renamed between REV and HEAD (`git diff -M`) keys its REV rows by the new path. Rows left unpaired on
+both sides are then paired in file order within (citing file, locator, N): a citing line the pull request re-worded
+around an unchanged locator keeps its row at REV.
 
 WHY: check_cite_anchor.py reads a cite that NAMES its declaration (`Name` (`File.lean:N`)). A cite that names nothing
 (`see Foo.lean:120`) is read by no gate: 803 of them in salt's .lean files at 542f14d5 (this report). Nothing about
@@ -45,6 +56,7 @@ check_cite_anchor already reads as NAMED or as a BARE member.
 import collections
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -68,8 +80,17 @@ LIMITS = ("LIMITS: report only; HOLDS and DRIFTED's new line never say C was rig
           "versions in log order after C (on a merged history it can name a side-branch version dated before C); a "
           "range, a bare `:M` after a comma and a cite in a non-.lean file are not read; HOLDS cannot tell two copies "
           "of T inside D apart (counted as HOLDS-REPEATED); dates are UTC; the citing lines are read from the working "
-          "tree and blamed at HEAD, so run it on a clean checkout; never measured after "
-          "rekey_cites on a pull request's own head, so a DRIFTED on a pull request is a report, not a finding")
+          "tree and blamed at HEAD, so run it on a clean checkout; measured after rekey_cites at the heads of the 124 "
+          "salt pull requests merged since 2026-10-27 that re-keyed a cite (read 2026-12-03): 0 false STALE among 1,966 rows on "
+          "re-keyed lines")
+DELTA_LIMITS = ("DELTA LIMITS: REV is taken as given, so it must be the merge-base (with any other commit the other "
+                "side's edits count as this pull request's); REV is read in a temporary worktree, and a REV git cannot "
+                "read or check out is NO VERDICT (rc 3), never green; a citing file renamed between REV and HEAD is "
+                "followed only where `git diff -M` pairs it (a rename it misses reds that file's stale rows); a row the "
+                "pull request re-worded is paired with a row at REV left over in the same (citing file, locator, N), in "
+                "file order, so a stale cite deleted and another written to the same locator in one citing file reads "
+                "as the same row; NAME OTHER on lines the pull request wrote is printed and never red; a wrong re-key "
+                "onto a non-blank line reads HOLDS (C is the re-key) and only that NAME list can show it")
 ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
 
 
@@ -282,6 +303,119 @@ def run(root, verbose=False, out=print):
     return res
 
 
+# ------------------------------------------------------------------------------------------------ the delta
+def keyed(root, res, renamed=None):
+    """[(key, row)] in the report's order. key = (citing file, the citing line's text, locator, N, ordinal among equal
+    keys); RENAMED maps a citing path at REV to its path at HEAD."""
+    seen, out, text = collections.Counter(), [], {}
+    for d in res:
+        if d["citing"] not in text:
+            with open(os.path.join(root, d["citing"]), encoding="utf-8", errors="replace") as fh:
+                text[d["citing"]] = fh.read().split("\n")
+        k = ((renamed or {}).get(d["citing"], d["citing"]), text[d["citing"]][d["ln"] - 1].strip(), d["loc"], d["n"])
+        seen[k] += 1
+        out.append((k + (seen[k],), d))
+    return out
+
+
+def pair(head, base):
+    """For each HEAD row (by index), its row at REV or None: first by the full key, then the rows left on both sides in
+    file order within (citing file, locator, N)."""
+    bkey = {k: d for k, d in base}
+    part, used, left = {}, set(), []
+    for i, (k, _) in enumerate(head):
+        if k in bkey:
+            part[i] = bkey[k]
+            used.add(k)
+        else:
+            left.append(i)
+    rest = collections.defaultdict(list)
+    for k, d in base:
+        if k not in used:
+            rest[(k[0], k[2], k[3])].append(d)
+    for i in left:
+        k = head[i][0]
+        q = rest.get((k[0], k[2], k[3]))
+        part[i] = q.pop(0) if q else None
+    return part
+
+
+def renames(root, rev):
+    """{path at REV: path at HEAD} for every file `git diff -M` reports renamed between REV and HEAD."""
+    f = git(root, "diff", "--name-status", "-M", "-z", rev, "HEAD").stdout.decode("utf-8", "replace").split("\0")
+    m, i = {}, 0
+    while i < len(f) and f[i]:
+        if f[i][0] in "RC":
+            if f[i][0] == "R":
+                m[f[i + 1]] = f[i + 2]
+            i += 3
+        else:
+            i += 2
+    return m
+
+
+def delta(root, rev, verbose=False, out=print, got=None):
+    """The delta against REV: rc 0, 1 (a NEW STALE row) or 3 (NO VERDICT: REV could not be read). GOT, a dict, receives
+    the rows (for the self-test)."""
+    t0 = time.time()
+
+    def no_verdict(why):
+        out(f"check_plain_cites: NO VERDICT (rc 3, never green): --base {rev}: {why}")
+        out(LIMITS)
+        out(DELTA_LIMITS)
+        return 3
+
+    p = git(root, "rev-parse", "--verify", "--quiet", rev + "^{commit}")
+    if p.returncode:
+        return no_verdict("not a commit git can read here")
+    B = p.stdout.decode().strip()
+    hs, bs = [], []
+    head = keyed(root, run(root, verbose=verbose, out=hs.append))
+    th = time.time() - t0
+    tmp = tempfile.mkdtemp(prefix="check-plain-cites-base-")
+    wt = os.path.join(tmp, "base")
+    try:
+        p = git(root, "worktree", "add", "--quiet", "--detach", wt, B)
+        if p.returncode:
+            return no_verdict("git worktree add failed: " + p.stderr.decode("utf-8", "replace").strip()[:300])
+        base = keyed(wt, run(wt, out=bs.append), renames(root, B))
+    except Exception as e:                                                  # a crash at REV is no verdict, not green
+        return no_verdict(f"reading it raised {e!r}")
+    finally:
+        git(root, "worktree", "remove", "--force", wt)
+        shutil.rmtree(tmp, ignore_errors=True)
+    tb = time.time() - t0 - th
+    part = pair(head, base)
+    new, kept = [], set()
+    for i, (k, d) in enumerate(head):
+        if d["cls"] in STALE:
+            if part[i] is not None and part[i]["cls"] in STALE:
+                kept.add(id(part[i]))
+            else:
+                new.append((d, part[i]))
+    mine = set(git(root, "rev-list", f"{B}..HEAD").stdout.decode().split())
+    names = [d for _, d in head if d.get("name") == "OTHER" and d.get("C") in mine]
+    if got is not None:
+        got.update(new=new, names=names, head=[d for _, d in head], base=[d for _, d in base])
+    if verbose:
+        for s in hs[:-2]:                                                   # the head's rows; its summary is below
+            out(s)
+    for d, b in new:
+        out("  NEW STALE " + fmt(d)[2:] + ("  (no row at the base)" if b is None else f"  (at the base: {b['cls']})"))
+    for d in names:
+        out("  NAME OTHER ON A LINE THIS PULL REQUEST WROTE (read by hand, never red) " + fmt(d)[2:])
+    sb = sum(1 for _, d in base if d["cls"] in STALE)
+    out("  at the head: " + [s for s in hs if s.startswith("check_plain_cites: REPORT")][0])
+    out("  at the base: " + [s for s in bs if s.startswith("check_plain_cites: REPORT")][0])
+    out(f"check_plain_cites: DELTA (red on NEW STALE) against --base {B[:10]}: NEW STALE {len(new)}; STALE at the base "
+        f"{sb}, at the head {sum(1 for _, d in head if d['cls'] in STALE)}, gone {sb - len(kept)}; NAME OTHER on lines "
+        f"this pull request wrote {len(names)} (printed, never red); head {th:.1f} s, base {tb:.1f} s, "
+        f"{time.time() - t0:.1f} s in all")
+    out(LIMITS)
+    out(DELTA_LIMITS)
+    return 1 if new else 0
+
+
 # ------------------------------------------------------------------------------------------------ self-test
 def self_test():
     """A scratch repository, GIT_* stripped, plants one cite per class and arm; each expected value is the plant's own."""
@@ -398,6 +532,126 @@ def self_test():
               " then the LIMITS", len(summ) == 1 and " 22 plain cite(s) " in summ[0] and "; STALE 17;" in summ[0]
               and "; HOLDS-REPEATED 1 (" in summ[0]
               and " OTHER 1 (a check: " + PRECISION + ")" in summ[0] and sink[-1] == LIMITS)
+    # ---- THE DELTA (--base): a second scratch repository. c0 writes the cites; c1, the base, puts a blank line in z1,
+    # so three of them are STALE there. The pull request p1 changes what each arm names. Every row is the plant's own.
+    with tempfile.TemporaryDirectory(prefix="check-plain-cites-delta-") as t:
+        g = lambda *a: subprocess.run(["git", "-C", t, "-c", "user.name=t", "-c", "user.email=t@t", *a],
+                                      capture_output=True, text=True, env=ENV)
+        put = lambda name, lines: open(os.path.join(t, name), "w").write("\n".join(lines) + "\n")
+        commit = lambda msg: (g("add", "-A"), g("commit", "-q", "-m", msg), g("rev-parse", "HEAD"))[2].stdout.strip()
+        g("init", "-q")
+        X = ["theorem x1 : True := by", "  exact trivial", "theorem x2 : True := by", "  exact True.intro",
+             "theorem x3 : True := trivial"]
+        W = ["theorem w_one : True := trivial", "theorem w_two : True := trivial"]   # NAME reads 3+ characters
+        put("X.lean", X)
+        put("W.lean", W)
+        put("Z.lean", ["theorem z1 : True := by", "  trivial", "theorem z2 : True := by", "  exact z1"])
+        S = ["-- see X.lean:2 (holds at the base; the pull request puts a line atop X.lean)",
+             "-- see Z.lean:2 (stale at the base, untouched)", "-- twin X.lean:4", "-- twin X.lean:4",
+             "-- see Z.lean:2 (stale at the base; the pull request re-words this line)",
+             "-- `w_two` holds at W.lean:1 (NAME OTHER, untouched)"]
+        put("S.lean", S)
+        put("R.lean", ["-- see Z.lean:4 (stale at the base; the pull request renames this file)"])
+        Y = ["theorem y_one : True := by", "  exact trivial", "theorem y_two : True := trivial"]
+        put("Y.lean", Y)
+        put("T.lean", ["-- twin Y.lean:2"])
+        commit("c0")
+        put("Y.lean", Y[:1] + [""] + Y[1:])
+        put("T.lean", ["-- twin Y.lean:2", "-- twin Y.lean:2"])
+        commit("cA: a blank line in y_one, and T.lean's second twin written onto it (BORN-BLANK)")
+        put("Y.lean", Y)
+        put("Z.lean", ["theorem z1 : True := by", "", "  trivial", "theorem z2 : True := by", "  exact z1"])
+        c1 = commit("c1, the base: y_one restored (T.lean:1 HOLDS, T.lean:2 stays BORN-BLANK); a blank line in z1")
+        g("checkout", "-q", "-b", "pr")
+        put("X.lean", ["-- one line atop, no re-key"] + X)
+        put("Y.lean", ["-- one line atop, no re-key"] + Y)
+        g("mv", "R.lean", "R2.lean")
+        S2 = S[:4] + ["-- see Z.lean:2 (stale at the base; re-worded by the pull request)"] + S[5:] + [
+            "-- `w_two` holds at W.lean:1 (written by the pull request)",
+            "-- see Z.lean:2 (written by the pull request onto a blank line)"]
+        put("S.lean", S2)
+        commit("p1: a line atop X.lean and Y.lean; R.lean renamed; S.lean:5 re-worded; S.lean:7 and :8 written")
+
+        def drive(rev):
+            got, sink = {}, []
+            rc = delta(t, rev, out=sink.append, got=got)
+            at = lambda rows: {(d["citing"], d["ln"], d["n"]): d for d in rows}
+            return rc, sink, got, at(got.get("head", [])), at(d for d, _ in got.get("new", []))
+
+        rc, sink, got, head, new = drive(c1)
+        want = {("S.lean", 1, 2): "DRIFTED", ("S.lean", 3, 4): "DRIFTED", ("S.lean", 4, 4): "DRIFTED",
+                ("S.lean", 8, 2): "BORN-BLANK", ("T.lean", 1, 2): "DRIFTED"}
+        check(f"p1 against c1: rc 1 and NEW STALE is exactly S.lean:1, :3, :4, :8 and T.lean:1 (got rc {rc}, "
+              f"{sorted((k[0], k[1], v['cls']) for k, v in new.items())})",
+              rc == 1 and {k: v["cls"] for k, v in new.items()} == want)
+        check("the two verbatim twins S.lean:3 and :4 are BOTH new (the head's rows are a list: none is dropped)",
+              ("S.lean", 3, 4) in new and ("S.lean", 4, 4) in new)
+        tb = {(d["citing"], d["ln"]): d["cls"] for d in got.get("base", [])}
+        check(f"T.lean's verbatim twins differ at the base (got {tb.get(('T.lean', 1))}, {tb.get(('T.lean', 2))}): the "
+              "ordinal pairs each with its own row, so T.lean:1 is new and T.lean:2 (BORN-BLANK at both) is not; a key "
+              "without the ordinal pairs both with the last", tb.get(("T.lean", 1)) == "HOLDS"
+              and tb.get(("T.lean", 2)) == "BORN-BLANK" and ("T.lean", 1, 2) in new and ("T.lean", 2, 2) not in new
+              and head.get(("T.lean", 2, 2), {}).get("cls") == "BORN-BLANK")
+        keep = {("S.lean", 2, 2): "DRIFTED", ("S.lean", 5, 2): "BORN-BLANK", ("R2.lean", 1, 4): "DRIFTED"}
+        check(f"STALE at the head and at the base, so not new: S.lean:2 untouched, S.lean:5 re-worded (paired in its "
+              f"(file, locator, N)), R2.lean:1 renamed from R.lean (got {[(k, head.get(k, {}).get('cls')) for k in keep]})",
+              all(head.get(k, {}).get("cls") == c and k not in new for k, c in keep.items()))
+        check("R2.lean:1's C is c0 (blame follows the rename), so the rename arm reads a row STALE at both commits",
+              head.get(("R2.lean", 1, 4), {}).get("C") == g("rev-list", "--max-parents=0", "HEAD").stdout.strip())
+        check("NAME OTHER on a line the pull request wrote lists S.lean:7 only (S.lean:6 is NAME OTHER, not written by it)",
+              [(d["citing"], d["ln"]) for d in got.get("names", [])] == [("S.lean", 7)]
+              and head.get(("S.lean", 6, 1), {}).get("name") == "OTHER")
+        dl = [s for s in sink if s.startswith("check_plain_cites: DELTA")]
+        check("the DELTA line reads NEW STALE 5, STALE at the base 4, at the head 9, gone 0, one NAME row and the seconds,"
+              " then LIMITS and DELTA_LIMITS", len(dl) == 1 and ": NEW STALE 5; STALE at the base 4, at the head 9, gone 0;"
+              " NAME OTHER on lines this pull request wrote 1 (" in dl[0] and " s in all" in dl[0]
+              and sink[-2:] == [LIMITS, DELTA_LIMITS])
+        check("the base's temporary worktree is removed", g("worktree", "list", "--porcelain").stdout.count("worktree ") == 1)
+        # h2c's control: one line atop a cited file with no re-key reds; the same commit followed by the re-key does not.
+        g("checkout", "-q", "-b", "ctl", c1)
+        put("X.lean", ["-- one line atop, no re-key"] + X)
+        commit("k1: one line atop X.lean, no re-key")
+        rc1, _, _, _, new1 = drive(c1)
+        put("S.lean", [S[0].replace("X.lean:2", "X.lean:3"), S[1], "-- twin X.lean:5", "-- twin X.lean:5"] + S[4:])
+        commit("k2: the three cites of X.lean re-keyed")
+        rc2, _, _, head2, new2 = drive(c1)
+        check(f"CONTROL: a line atop X.lean with no re-key reds (rc {rc1}, new {sorted(k[1] for k in new1)}); the re-key "
+              f"after it does not (rc {rc2}, new {len(new2)}, S.lean:1 {head2.get(('S.lean', 1, 3), {}).get('cls')})",
+              rc1 == 1 and sorted(k[1] for k in new1) == [1, 3, 4] and rc2 == 0 and not new2
+              and head2.get(("S.lean", 1, 3), {}).get("cls") == "HOLDS")
+        # a merge of main: m1 (on main) makes S.lean:6 stale; merged into the branch, it is not the branch's.
+        g("checkout", "-q", "-b", "main2", c1)
+        put("W.lean", ["-- one line atop W.lean, on main"] + W)
+        m1 = commit("m1: on main, a line atop W.lean")
+        g("checkout", "-q", "ctl")
+        g("merge", "-q", "--no-edit", "main2")
+        rc3, _, _, head3, new3 = drive(g("merge-base", m1, "HEAD").stdout.strip())
+        rc4, _, _, _, new4 = drive(c1)
+        check(f"a merge of main against the merge-base: S.lean:6 is STALE at the head and not new (rc {rc3}, "
+              f"{head3.get(('S.lean', 6, 1), {}).get('cls')}); against the pre-merge base c1 it reads new (rc {rc4})",
+              rc3 == 0 and head3.get(("S.lean", 6, 1), {}).get("cls") == "DRIFTED" and not new3
+              and rc4 == 1 and list(new4) == [("S.lean", 6, 1)])
+        rc5, sink5, _, _, _ = drive("0" * 40)
+        rc6, _, _, _, _ = drive("no-such-rev")
+        rc7, _, _, _, new7 = drive("HEAD")
+        real = globals()["run"]
+
+        def crash_at_base(root, **kw):
+            if root != t:
+                raise OSError("planted: the read at the base fails")
+            return real(root, **kw)
+
+        globals()["run"] = crash_at_base
+        try:
+            rc8, sink8, _, _, _ = drive(c1)
+        finally:
+            globals()["run"] = real
+        check(f"a base git cannot read is NO VERDICT, rc 3, never green (rc {rc5} and {rc6}); the head against itself is "
+              f"rc 0 (rc {rc7})", rc5 == 3 and rc6 == 3 and any("NO VERDICT" in s for s in sink5)
+              and sink5[-1] == DELTA_LIMITS and rc7 == 0 and not new7)
+        check(f"a crash while the base is read is NO VERDICT, rc 3 (rc {rc8}), and its worktree is removed",
+              rc8 == 3 and any("NO VERDICT" in s and "planted" in s for s in sink8)
+              and g("worktree", "list", "--porcelain").stdout.count("worktree ") == 1)
     print(f"self-test: {n - len(fails)} of {n} pass" + ("" if not fails else f"; FAILED: {fails}"))
     return 0 if not fails else 1
 
@@ -405,15 +659,19 @@ def self_test():
 def main(argv):
     if argv == ["--self-test"]:
         return self_test()
-    root, verbose, i = os.path.dirname(os.path.dirname(os.path.abspath(__file__))), False, 0
+    root, verbose, rev, i = os.path.dirname(os.path.dirname(os.path.abspath(__file__))), False, None, 0
     while i < len(argv):
         if argv[i] == "--root" and i + 1 < len(argv):
             root, i = argv[i + 1], i + 2
+        elif argv[i] == "--base" and i + 1 < len(argv):
+            rev, i = argv[i + 1], i + 2
         elif argv[i] == "--verbose":
             verbose, i = True, i + 1
         else:
             print(__doc__, file=sys.stderr)
             return 2
+    if rev is not None:
+        return delta(root, rev, verbose=verbose)
     run(root, verbose=verbose)
     return 0
 
