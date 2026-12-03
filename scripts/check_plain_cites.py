@@ -21,7 +21,7 @@ both sides are then paired in file order within (citing file, locator, N): a cit
 around an unchanged locator keeps its row at REV.
 
 WHY: check_cite_anchor.py reads a cite that NAMES its declaration (`Name` (`File.lean:N`)). A cite that names nothing
-(`see Foo.lean:120`) is read by no gate: 803 of them in salt's .lean files at 542f14d5 (this report). Nothing about
+(`see Foo.lean:120`) is read by no gate: 574 of them in salt's .lean files at 05d8cf31 (this report). Nothing about
 the line says what it pointed at. Its history does: C is the commit that last wrote the citing line (`git blame` at
 HEAD, so a re-key by rekey_cites.py resets C). At C, line N of the cited file held a text T inside a declaration D (the
 declaration whose doc block directly above its keyword holds the line, else the last keyword at or above it).
@@ -51,7 +51,8 @@ named `typeII_disc_reduce` and cited an `omega` line of another theorem). Only i
 
 FORMS READ: `File.lean:N` and a slash list `File.lean:N/M/K` (one cite per member), in a tracked .lean file (the
 citing population of check_cite_anchor's Tree). Not read: a range `:N-M`, a bare `:M` after a comma, a locator that
-check_cite_anchor already reads as NAMED or as a BARE member.
+check_cite_anchor already reads as NAMED or as a BARE member, on any line that cite stands on (a cite wrapped onto
+the next line is not counted twice).
 """
 import collections
 import os
@@ -211,7 +212,10 @@ def off_at(h, C, cited, n, tc, name):
 
 def cites(tree, root):
     """(citing, line, locator, n, cited file or None) for every plain cite in the citing population."""
-    taken = {(r[0], r[1], r[4]) for r in cca.scan(root)}           # NAMED and BARE locators: check_cite_anchor's
+    # NAMED and BARE locators: check_cite_anchor's, on every line each one stands on (its tree.spans: the name's line,
+    # and the next one when the file and the number wrap there)
+    rows = cca.scan(root, tree=tree)
+    taken = {(r[0], ln, r[4]) for r in rows for ln in tree.spans[r]}
     out = []
     for rel in tree.files:
         for i, line in enumerate(tree.lines(rel)):
@@ -462,7 +466,11 @@ def self_test():
               "-- see P.lean:4 (inside p1; p0 above it holds the same text)",
               "-- see W.lean:2 (inside w1; gains a trailing space, then a twin)",
               "-- see W.lean:4 (inside w2; gains a trailing space, then moves down)",
-              "-- see Y.lean:2 (inside y1; the text moves into y2)"]
+              "-- see Y.lean:2 (inside y1; the text moves into y2)",
+              "-- a NAMED cite wrapped after its name, `beta`",
+              "-- (`A.lean:3`) stands on this line too, so this check does not read it",
+              "-- and in the parenthesis (`beta`,",
+              "-- `Z.lean:3`) the same, where the gate reads that form"]
         put("B.lean", B1)
         c1 = commit("c1")
         put("A.lean", ["-- one", "-- two"] + A1)
@@ -502,8 +510,17 @@ def self_test():
                 (22, 4): ("DRIFTED", 5, c4), (23, 2): ("HOLDS", None, None), (24, 4): ("DRIFTED", 5, c4),
                 (25, 2): ("DRIFTED", 3, c4)}
         mine = sorted((ln, nn) for (f, ln, nn) in got if f == "B.lean")
-        check(f"the population is B.lean's 22 plain cites, not the NAMED one (:18) or the range (:19) (got {mine})",
-              mine == sorted(want))
+        gate = cca.scan(t, tree=cca.Tree(t))
+        inparen = any(r[0] == "B.lean" and r[1] == 28 for r in gate)     # #924's form, read by the gate at :28
+        pop = sorted(list(want) + ([] if inparen else [(29, 3)]))
+        check(f"the population is B.lean's {len(pop)} plain cites, not the NAMED one (:18) or the range (:19) (got"
+              f" {mine})", mine == pop)
+        check("a cite the gate reads stands on every line of its spans, so neither the file line of a NAMED cite"
+              " wrapped after its name (B.lean:27) nor, where the gate reads that form, the file line of a wrapped"
+              " (`Name`, `File.lean:N`) (:29) is a plain cite; the plain finder does see both locators",
+              any(r[0] == "B.lean" and r[1] == 26 for r in gate) and ("B.lean", 27, 3) not in got
+              and (not inparen or ("B.lean", 29, 3) not in got)
+              and all(PLAIN_ONE.search(B1[k]) for k in (26, 28)))
         for (ln, nn), (cls, to, off) in sorted(want.items()):
             d = got.get(("B.lean", ln, nn), {})
             ok = d.get("cls") == cls and d.get("to") == to and (off is None or (d.get("off") or ("",))[0] == off)
@@ -528,8 +545,9 @@ def self_test():
         check("a sentence ended earlier on the citing line lends it no name (B.lean:21 names `alpha` before a period)",
               got.get(("B.lean", 21, 5), {}).get("name") == "NONE")
         summ = [s for s in sink if s.startswith("check_plain_cites: REPORT")]
-        check("the summary line counts 22 cites, STALE 17, HOLDS-REPEATED 1, NAME OTHER 1 and the measured precision,"
-              " then the LIMITS", len(summ) == 1 and " 22 plain cite(s) " in summ[0] and "; STALE 17;" in summ[0]
+        check(f"the summary line counts {len(pop)} cites, STALE 17, HOLDS-REPEATED 1, NAME OTHER 1 and the measured"
+              " precision, then the LIMITS", len(summ) == 1 and f" {len(pop)} plain cite(s) " in summ[0]
+              and "; STALE 17;" in summ[0]
               and "; HOLDS-REPEATED 1 (" in summ[0]
               and " OTHER 1 (a check: " + PRECISION + ")" in summ[0] and sink[-1] == LIMITS)
     # ---- THE DELTA (--base): a second scratch repository. c0 writes the cites; c1, the base, puts a blank line in z1,
