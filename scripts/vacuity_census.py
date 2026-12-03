@@ -678,8 +678,9 @@ def cmd_selftest(_a) -> int:
         fails.append("gate: the SINGLE line did not print the row's closed uses (2 of 3)")
     # a ONE-POINT row (inhU 1, inhC 3) prints its line, with its counts read from the row, and no SINGLE line
     gout = []
-    gate_rc([row("H", "1"), row("H", "2")], ["1", "2"], out=gout,
-            bundle_rows="Pt\tDEF\tM\t1\t4\t1\t1\t3\t0\t0\t7\tu\tp\t\t\n")
+    if gate_rc([row("H", "1"), row("H", "2")], ["1", "2"], out=gout,
+               bundle_rows="Pt\tDEF\tM\t1\t4\t1\t1\t3\t0\t0\t7\tu\tp\t\t\n") != 0:
+        fails.append("gate: a ONE-POINT row turned the verdict RED (it is disclosed, never gated)")
     if ("ONE-POINT Pt (M): its one unconditional inhabitant is p, beside 3 conditional producer(s); "
             "1 of its 4 uses are at closed arguments\n") not in "".join(gout) or "SINGLE Pt" in "".join(gout):
         fails.append("gate: the ONE-POINT line for Pt (inhU 1, inhC 3, 1 of 4 closed) was not printed alone")
