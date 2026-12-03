@@ -107,9 +107,11 @@ import tempfile
 PINS = "scripts/cite_anchor_pins.tsv"
 HEADER = ["citing", "cited", "name", "offset", "class", "note"]
 CLASSES = ("author", "off-name", "hand", "owed")
+# the declaration keywords, ONE list: DECL reads a keyword line with it and elsewhere() looks for a name with it
+KEYWORD = r"(?:theorem|lemma|def|abbrev|structure|class|instance|inductive|opaque|axiom)"
 DECL = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)*"
                   r"(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|scoped|local)\s+)*"
-                  r"(?:theorem|lemma|def|abbrev|structure|class|instance|inductive|opaque|axiom)\s+([^\s:({\[]+)")
+                  + KEYWORD + r"\s+([^\s:({\[]+)")
 NAME = r"[A-Za-z_][A-Za-z0-9_.'!?₀-₉]*"
 NAMED = re.compile(r"`(" + NAME + r")`\s*\(`?([A-Za-z0-9_./-]+\.lean):(\d+)`?\)")
 PLAIN = re.compile(r"([A-Za-z0-9_./-]+\.lean)`?:(\d+)")
@@ -356,7 +358,7 @@ def elsewhere(tree, cites):
     names = sorted({last(r[3]) for r in nd})
     if not names:
         return []
-    quick = re.compile(r"(?:theorem|lemma|def|abbrev|structure|class|instance|inductive|opaque|axiom)\s+"
+    quick = re.compile(KEYWORD + r"\s+"
                        r"(?:[^\s:({\[]*\.)?(?:" + "|".join(re.escape(n) for n in names) + r")(?![^\s:({\[])")
     where = collections.defaultdict(list)
     for rel in tree.files:
@@ -1062,6 +1064,23 @@ def _self_test_inner():
         ew = [x for x in sink if x.startswith("ELSEWHERE")]
         check("--verbose prints that cite with the file and line that declare the name, and no cite of a name "
               "that no file declares", len(ew) == 1 and f"{E}:5 " in ew[0] and "Salt/C.lean:1" in ew[0])
+        # a third tree: one name per declaration keyword, each declared in a file of its own (the pattern is a
+        # filter on whole files: beside a declaration under another keyword, a missing keyword would not show)
+        kws = KEYWORD[3:-1].split("|")
+        with tempfile.TemporaryDirectory() as d3:
+            for rel, body in (("Salt/A.lean", ["theorem a_one : True := trivial"]),
+                              ("Salt/Q.lean", [f"-- `k_{k}` (`A.lean:1`)" for k in kws]),
+                              *[(f"Salt/K_{k}.lean", [f"{k} k_{k} : True := trivial"]) for k in kws]):
+                os.makedirs(os.path.dirname(os.path.join(d3, rel)), exist_ok=True)
+                with open(os.path.join(d3, rel), "w", encoding="utf-8") as fh:
+                    fh.write("\n".join(body))
+            t3 = Tree(d3)
+            ew3 = elsewhere(t3, scan(d3, tree=t3))
+            check(f"a name declared in another file is found under each of the {len(kws)} declaration keywords, in a "
+                  "file that holds no other declaration (`lemma`, `abbrev`, `instance` and the rest, not only "
+                  "`theorem` and `def`)",
+                  len(kws) == 10 and sorted((r[1], r[3], w) for r, w in ew3)
+                  == [(i + 1, f"k_{k}", [(f"Salt/K_{k}.lean", [1])]) for i, k in enumerate(kws)])
         # the files that are read: every one under the root, or the candidates a caller hands in (main: git's)
         files_line = lambda sink: [x for x in sink if x.startswith("files: ")]
         every = {os.path.relpath(os.path.join(dd, f), d2).replace(os.sep, "/")
