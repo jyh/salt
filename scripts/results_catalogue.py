@@ -19,7 +19,7 @@ ledgers `Salt/*/All.lean` -- resolves each to its declaration site, and classifi
   via the two data tables PATH_OBJECTS / SYMBOL_OBJECTS below (printed on the page).
 
   THE FREE-CONSTANT MARK (O114): a name whose `path::name` is a line of class `free` or `unread`
-  in scripts/vacuity/baseline-free-constants.tsv (read through check_free_constants.load_baseline,
+  in scripts/free_constants_baseline.tsv (read through check_free_constants.load_baseline,
   imported, not forked) carries a suffix after its name on the page. DISPLAY ONLY: the KIND and
   every count are unchanged. The matcher lives here; item 2 (methods_catalogue) uses this one.
 
