@@ -28,6 +28,12 @@ import Salt.MaynardK.JMainSplit
 import Salt.MaynardK.F1
 import Salt.MR.M4CoprimeSupply
 import Salt.MR.M4BaseNarrow
+import Salt.MR.S14Compose
+import Salt.MR.TierSSocket
+import Salt.Entropy.Chowla.HloExport
+import Salt.Entropy.Chowla.TowerFlatBuilder
+import Salt.Chen.BrunEll1
+import Salt.HB.CrownWireHB
 import Salt.MR.M4Join
 import Salt.MR.M4Dyadic
 import Salt.MR.M4NonCoprime
@@ -480,6 +486,95 @@ theorem swAt_typeIIData_vanishing :
       linarith)
     (smallQTypeII_vanishing 3)
 
+/-! ### The socket bases (batch 4)
+
+`SocketBase`, `SocketBaseL` and `SocketBaseLH` take a regime `R` and a door `M`. Their producers
+(`s14_socketBase_witness`, `socketBaseL_inhabited_at_twice_x`, `socketBaseLH_inhabited_at_twice_x`)
+need the door's row floor to fit under the window's top: `2 ^ (row floor) ≤ R.Hhi`. At `M = 0` the
+floor is `0`, so every regime fits, but many consumers require `1 ≤ M` and could not use that point.
+So for each door a regime is chosen whose `H`-floor is at least `2 ^ (row floor)`
+(`chowlaRegime_exists_param_tower_45_hloCap`, at `ε = 1/2`), and each bundle is inhabited at every
+door `M + 1` there. -/
+
+section SocketBases
+
+open Salt.Entropy.Chowla
+
+/-- A regime whose `H`-floor is at least `F`, at `ε = 1/2`. -/
+noncomputable def socketRegime (F : ℕ) : ChowlaRegime :=
+  Classical.choose (chowlaRegime_exists_param_tower_45_hloCap (1 / 2) (by norm_num) (by norm_num) F)
+
+/-- The window's top of `socketRegime F` is at least `F`. -/
+theorem le_socketRegime_Hhi (F : ℕ) : F ≤ (socketRegime F).Hhi :=
+  le_trans (Classical.choose_spec
+    (chowlaRegime_exists_param_tower_45_hloCap (1 / 2) (by norm_num) (by norm_num) F)).2.1
+    (socketRegime F).hHlohi
+
+/-- **`SocketBase` at every door `M + 1`**, at `H = L = R.Hhi`, `q = 1`, `j = doorRowFloor (M + 1)`,
+`A = 2·R.x`, `s = 0`, in the regime `socketRegime (2 ^ doorRowFloor (M + 1))`. -/
+theorem socketBase_witness (M : ℕ) :
+    SocketBase (socketRegime (2 ^ doorRowFloor (M + 1))) (M + 1)
+      (socketRegime (2 ^ doorRowFloor (M + 1))).Hhi (socketRegime (2 ^ doorRowFloor (M + 1))).Hhi 1
+      (doorRowFloor (M + 1)) (2 * (socketRegime (2 ^ doorRowFloor (M + 1))).x) 0 :=
+  s14_socketBase_witness (le_socketRegime_Hhi _)
+
+/-- **`SocketBaseL` at every door `M + 1`**, at the linear row floor, in the regime
+`socketRegime (2 ^ doorRowFloorL (M + 1))`; the other arguments as for `socketBase_witness`. -/
+theorem socketBaseL_witness (M : ℕ) :
+    SocketBaseL (socketRegime (2 ^ doorRowFloorL (M + 1))) (M + 1)
+      (socketRegime (2 ^ doorRowFloorL (M + 1))).Hhi (socketRegime (2 ^ doorRowFloorL (M + 1))).Hhi
+      1 (doorRowFloorL (M + 1)) (2 * (socketRegime (2 ^ doorRowFloorL (M + 1))).x) 0 :=
+  socketBaseL_inhabited_at_twice_x (by omega) (socketRegime _).hHlohi le_rfl le_rfl one_pos
+    (by rw [Nat.cast_one]; exact one_le_arcDen_of_regime (socketRegime _).hHlohi)
+    (Nat.le_log_of_pow_le (by norm_num) (le_socketRegime_Hhi _)) le_rfl (Nat.zero_le _)
+
+/-- **`SocketBaseLH` at every inflation `h + 1` and door `M + 1`**, in the regime of
+`socketBaseL_witness`. At `h = 0` the bundle is empty (`0 < q ≤ 0`), so `h + 1` covers every `h` it
+admits. -/
+theorem socketBaseLH_witness (h M : ℕ) :
+    SocketBaseLH (h + 1) (socketRegime (2 ^ doorRowFloorL (M + 1))) (M + 1)
+      (socketRegime (2 ^ doorRowFloorL (M + 1))).Hhi (socketRegime (2 ^ doorRowFloorL (M + 1))).Hhi
+      1 (doorRowFloorL (M + 1)) (2 * (socketRegime (2 ^ doorRowFloorL (M + 1))).x) 0 :=
+  socketBaseLH_inhabited_at_twice_x (by omega) (by omega) (socketRegime _).hHlohi le_rfl le_rfl
+    one_pos
+    (by
+      have ha := one_le_arcDen_of_regime (socketRegime (2 ^ doorRowFloorL (M + 1))).hHlohi
+      have hh : (1 : ℝ) ≤ ((h + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_left 1 h
+      rw [Nat.cast_one]
+      exact one_le_mul_of_one_le_of_one_le hh ha)
+    (Nat.le_log_of_pow_le (by norm_num) (le_socketRegime_Hhi _)) le_rfl (Nat.zero_le _)
+
+/-- `socketBaseL_witness` USED through `socketBase_of_socketBaseL`, a consumer that requires
+`1 ≤ M`: the linear socket gives the landed one at the same door. -/
+theorem socketBase_witness_of_L (M : ℕ) :
+    SocketBase (socketRegime (2 ^ doorRowFloorL (M + 1))) (M + 1)
+      (socketRegime (2 ^ doorRowFloorL (M + 1))).Hhi (socketRegime (2 ^ doorRowFloorL (M + 1))).Hhi
+      1 (doorRowFloorL (M + 1)) (2 * (socketRegime (2 ^ doorRowFloorL (M + 1))).x) 0 :=
+  socketBase_of_socketBaseL (by omega) (socketBaseL_witness M)
+
+/-! ### Three structures without parameters (batch 4)
+
+Each has a constructor in the corpus with one side condition, discharged here at the point its
+consumers read. -/
+
+/-- **`ChowlaRegimeFlat` is inhabited**: a flat regime at the design floor `A = 26`, `ε = 1/2`
+(`chowlaRegimeFlat_exists_param_gen`). -/
+theorem chowlaRegimeFlat_nonempty : Nonempty ChowlaRegimeFlat :=
+  ⟨Classical.choose
+    (chowlaRegimeFlat_exists_param_gen 26 le_rfl (1 / 2) (by norm_num) (by norm_num) 0)⟩
+
+/-- **`Chen.TruncSieve` is inhabited**: the lower-bound block sieve `blockTruncSieve₂` at `b = 1`,
+whose `side` is `2`, the side `linear_sieve_lower_div` requires. -/
+theorem truncSieve_nonempty : Nonempty Salt.Chen.TruncSieve :=
+  ⟨Salt.Chen.blockTruncSieve₂ 2 2 1 le_rfl⟩
+
+/-- **`HB.HBSieveData` is inhabited**: the crown path's wire `hbDataHB` at the principal character
+mod `3` (real: its square is `1`), `z = 2`, `x = 1`. -/
+theorem hbSieveData_nonempty : Nonempty Salt.HB.HBSieveData :=
+  ⟨Salt.HB.hbDataHB (q := 3) (1 : DirichletCharacter ℂ 3) (one_pow 2) (z := 2) le_rfl 1⟩
+
+end SocketBases
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -506,3 +601,7 @@ end Salt.MR
 #audit_axioms Salt.MR.m4ChiFreeRowMeanSqN_four_at Salt.MR.m4ChiFreeRowMeanSqN_gk_four_at
 #audit_axioms Salt.MR.m4RowMeanSq_four_at Salt.MR.m4RowMeanSq_gk_four_at
 #audit_axioms Salt.MR.smallQTypeII_vanishing Salt.MR.swAt_typeIIData_vanishing
+#audit_axioms Salt.MR.le_socketRegime_Hhi Salt.MR.socketBase_witness Salt.MR.socketBaseL_witness
+#audit_axioms Salt.MR.socketBaseLH_witness Salt.MR.socketBase_witness_of_L
+#audit_axioms Salt.MR.chowlaRegimeFlat_nonempty Salt.MR.truncSieve_nonempty
+#audit_axioms Salt.MR.hbSieveData_nonempty
