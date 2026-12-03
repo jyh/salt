@@ -37,6 +37,9 @@ import Salt.HB.CrownWireHB
 import Salt.MR.S15Compose
 import Salt.MR.S16FlatTerminalLinear
 import Mathlib.Tactic.IrreducibleDef
+import Salt.MR.CapFreeArm3
+import Salt.MR.RamareWindows
+import Salt.MR.Decomp
 import Salt.MR.M4Join
 import Salt.MR.M4Dyadic
 import Salt.MR.M4NonCoprime
@@ -759,6 +762,35 @@ theorem doorBaseFrame_witness : DoorBaseFrame (2 * frameRegime.x + 0) (doorRowFl
 
 end DoorFrames
 
+/-! ### The co-factor socket (batch 6)
+
+`CofactorSocket H N Xd P Q Tann Rrad t₁ Rbar b` bounds the co-factor polynomial `ramR` by `Rbar`
+on an annulus. Its terms are `b m / m ^ (1 + it) · (ω(m) + 1)⁻¹` over `m ∈ [1, N]`, each of norm
+at most `‖b m‖`, so the socket holds at every parameter and every datum `b` with
+`Rbar = Σ_{m ∈ [1, N]} ‖b m‖`: the trivial grade. The open content is an `Rbar` with a saving, which
+no witness here touches. -/
+
+/-- The trivial bound on the co-factor polynomial: `‖R_{j,H}(1 + it)‖ ≤ Σ_{m ∈ [1, N]} ‖b m‖`. -/
+theorem norm_ramR_le_trivial (H : ℝ) (N X P Q j : ℕ) (b : ℕ → ℂ) (t : ℝ) :
+    ‖ramR H N X P Q j b t‖ ≤ ∑ m ∈ Finset.Icc 1 N, ‖b m‖ := by
+  unfold ramR ramRrange
+  refine le_trans (norm_sum_le _ _) (le_trans (Finset.sum_le_sum fun m hm => ?_)
+    (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+      (fun m _ _ => norm_nonneg _)))
+  have hm1 : 1 ≤ m := (Finset.mem_Icc.mp (Finset.mem_filter.mp hm).1).1
+  have hmR : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm1
+  have hre : ((1 : ℂ) + (t : ℂ) * Complex.I).re = 1 := by simp
+  rw [norm_mul, norm_div, Complex.norm_natCast_cpow_of_pos hm1, hre, Real.rpow_one]
+  calc ‖b m‖ / (m : ℝ) * ‖((blockOmega P Q m : ℂ) + 1)⁻¹‖ ≤ ‖b m‖ * 1 :=
+        mul_le_mul (div_le_self (norm_nonneg _) hmR) (norm_blockOmega_inv_le_one P Q m)
+          (norm_nonneg _) (norm_nonneg _)
+    _ = ‖b m‖ := mul_one _
+
+/-- **`CofactorSocket` at the trivial grade, at every parameter and every datum.** -/
+theorem cofactorSocket_trivial (H : ℝ) (N Xd P Q : ℕ) (Tann Rrad t₁ : ℝ) (b : ℕ → ℂ) :
+    CofactorSocket H N Xd P Q Tann Rrad t₁ (∑ m ∈ Finset.Icc 1 N, ‖b m‖) b :=
+  fun j _ t _ _ => norm_ramR_le_trivial H N Xd P Q j b t
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -794,3 +826,4 @@ end Salt.MR
 #audit_axioms Salt.MR.frame_hg Salt.MR.frame_hanchor_L Salt.MR.frame_hanchor Salt.MR.frame_socketL
 #audit_axioms Salt.MR.doorArithFrameRho_L_witness Salt.MR.doorArithFrameRho_witness
 #audit_axioms Salt.MR.doorBaseFrame_witness
+#audit_axioms Salt.MR.norm_ramR_le_trivial Salt.MR.cofactorSocket_trivial
