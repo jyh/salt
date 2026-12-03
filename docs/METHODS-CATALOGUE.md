@@ -7,7 +7,7 @@
 
 Declarations indexed: 23483 · with a proof/definition body: 23483 · direct corpus references (edges): 86138 · audited results: 9164 · corpus Prop-valued names: 703.
 
-Free-constant baseline (`scripts/vacuity/baseline-free-constants.tsv`, O114): 60 lines of a marked class (`free`, `unread`) · declarations matched: 60 · lines matching no indexed declaration: 0 · audited results carrying the mark: 41 (unconditional 40, conditional 1) · marked names in a producers list: 0.
+Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 60 lines of a marked class (`free`, `unread`) · declarations matched: 60 · lines matching no indexed declaration: 0 · audited results carrying the mark: 41 (unconditional 40, conditional 1) · marked names in a producers list: 0.
 
 ## Hypothesis status (Deliverable A)
 
@@ -34,7 +34,7 @@ FRAME overlap (the FRAME rule is evaluated on EVERY corpus Prop, status-blind; p
 - **Hang counts are over AUDITED conditional results only**, as in item 1's payoff table.
 - **References are TOKENS in the proof body** that resolve in item 1's name index with item 1's namespace/`open` resolution. Dot/field notation (`h.foo`, `(x).bar`), notation, `simp` sets named by attribute, instance resolution and elaboration-time references are INVISIBLE; a local variable that shares a corpus declaration's name is a FALSE edge. mathlib is outside the graph.
 - **Transitive closure is STRICT** (a result's own family is reported separately as `own`) and within the corpus only. The family map is a CHOICE (below); a declaration may sit in several families or none. Transitive in-degree = number of AUDITED results whose strict closure contains the declaration.
-- **A `·free-constant` suffix on a KIND is O114's baseline, read as data, not this parser's reading.** A result whose path and written name are a line of `scripts/vacuity/baseline-free-constants.tsv` carries the suffix of its class (`free`: `·free-constant`, `unread`: `·free-constant-unread`): its real constant is chosen after its variables, so its KIND says it has no hypothesis bundle and does NOT say its bound has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's other classes (`positivity`, `probe`, `ordinary`) are not marked. The mark is DISPLAY ONLY: every count on this page uses item 1's KIND (Families × KIND counts a marked `unconditional` result as unconditional), and no status reads it; the Receipt prints how many marked names stand in a producers list. A line is matched by path AND name, so a name declared twice in one file (two namespaces) is marked at both. A baselined theorem that is not an audited result has no result row; the section `Free-constant statements` lists every marked line, audited or not.
+- **A `·free-constant` suffix on a KIND is O114's baseline, read as data, not this parser's reading.** A result whose path and written name are a line of `scripts/free_constants_baseline.tsv` carries the suffix of its class (`free`: `·free-constant`, `unread`: `·free-constant-unread`): its real constant is chosen after its variables, so its KIND says it has no hypothesis bundle and does NOT say its bound has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's other classes (`positivity`, `probe`, `ordinary`) are not marked. The mark is DISPLAY ONLY: every count on this page uses item 1's KIND (Families × KIND counts a marked `unconditional` result as unconditional), and no status reads it; the Receipt prints how many marked names stand in a producers list. A line is matched by path AND name, so a name declared twice in one file (two namespaces) is marked at both. A baselined theorem that is not an audited result has no result row; the section `Free-constant statements` lists every marked line, audited or not.
 - **Per-result rows on this page are CAPPED at 300** (the most depended-upon audited results); every audited result is in `docs/methods-catalogue.tsv` (direct references listed up to 8 per row, the count always full).
 
 <details><summary>STRUCTURAL rule (data in the script)</summary>
@@ -1199,7 +1199,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 
 ## Free-constant statements — O114's baseline, the marked classes (60)
 
-Every declaration that a line of `scripts/vacuity/baseline-free-constants.tsv` of a marked class names, by path and name. Each is a theorem whose real constant is chosen after its variables (class `free`), or one the nested rule lists and no person has read yet (class `unread`). Read the statement before citing one as a bound.
+Every declaration that a line of `scripts/free_constants_baseline.tsv` of a marked class names, by path and name. Each is a theorem whose real constant is chosen after its variables (class `free`), or one the nested rule lists and no person has read yet (class `unread`). Read the statement before citing one as a bound.
 
 | statement | baseline class | KIND | in-degree | file:line |
 |---|---|---|---|---|
