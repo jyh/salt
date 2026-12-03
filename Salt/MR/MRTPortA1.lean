@@ -83,7 +83,7 @@ One `exact`.  Two of the three data binders are projections of the landed
 
 ⚠️ The middle right-hand term is `(log log h)^2 / (log h)^2` — **squared** denominator.
 `MRTThmA1`'s transcription was repaired to the source's form at commit `46b7a5a9`
-(`MRTThmA1.lean:94`); a statement written against the older unsquared byte will not
+(`MRTThmA1.lean:126`); a statement written against the older unsquared byte will not
 elaborate.
 
 ⛔ This is an **implication from** `MRTThmA1 C`.  `MRTThmA1` has no producer in the

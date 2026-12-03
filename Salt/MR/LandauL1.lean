@@ -81,7 +81,7 @@ Against the floor `S(x) ≥ Σ_{m≤√x} 1/m ≥ (1/2)log x` this gives
 The additive error is a fixed power of `q` while the floor grows only like `log x`; the
 optimization is therefore forced to `x = exp(Θ(√q))`.  The unweighted variant is worse: floor
 `√x`, main `x·L(1,χ)`, error `O(√(qx))` — the error DOMINATES the floor, so it yields
-nothing at all.  Pólya–Vinogradov (`Salt/BV/PolyaVinogradov.lean:234`, available) improves
+nothing at all.  Pólya–Vinogradov (`Salt/BV/PolyaVinogradov.lean:235`, available) improves
 `√q ↝ √q log q` in the wrong place and does not change the shape.
 
 This is the classical situation and not a defect of the port: **Dirichlet's hyperbola

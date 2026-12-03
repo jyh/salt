@@ -30,7 +30,7 @@ with `T = tripleSumW opQ opA x (opZ x) (opY x)` the A₃ main count factor and
 
 ## The keystone (enumerated)
 
-`CountW.tripleSum_le_cbar_final_W {A C}` (`Salt/Chen/CountW.lean:679`) delivers, for `A,C > 0`,
+`CountW.tripleSum_le_cbar_final_W {A C}` (`Salt/Chen/CountW.lean:693`) delivers, for `A,C > 0`,
 a `Ksw > 0` and threshold `N₀` such that at any AP witnesses `(Q,a,x,zN,yN)` with real carriers
 `(zR,yR)`, under
 
