@@ -17,8 +17,8 @@ each `theorem` and `lemma` from its name to its `:=`, the statement after the fi
   In both: every written type of the `∃` binders is ℝ (one is written), and SOME witness has no conjunct that bounds
   it. A conjunct bounds `v` when, at bracket depth 0, it is `v ≤ …`, `v < …`, `v = …`, `… = v`, `|v| ≤ …`, `|v| < …`,
   or an equation that mentions v; or when it is the same upper bound written the other way round, `… ≥ v`, `… > v`,
-  `… ≥ |v|`, `… > |v|`, with no `→`, `∨` or `↔` at depth 0. A sign condition or any other lower bound (`0 ≤ v`,
-  `0 < v`, `1 ≤ v`, `v ≥ 0`, `v > …`) does not bound it, and neither does `v = v`.
+  `… ≥ |v|`, `… > |v|`, with no `→`, `∨`, `↔`, `->` or `\\/` at depth 0. A sign condition or any other lower bound
+  (`0 ≤ v`, `0 < v`, `1 ≤ v`, `v ≥ 0`, `v > …`) does not bound it, and neither does `v = v`, `v ≤ v` or `v ≥ v`.
 A statement that is LAST or NESTED in this sense is FREE-SHAPED. That is a shape, not a verdict.
 
 THE BASELINE  scripts/free_constants_baseline.tsv, one free-shaped statement per line, TAB-separated:
@@ -50,7 +50,8 @@ DECLARED LIMITS (printed beside every verdict):
     or `/-` is read as a comment.
   * a free constant that is neither the last quantifier nor the innermost `∃` under a `∀` is not seen.
   * "free" assumes the constant's multiplier is positive under the statement's hypotheses. No class is kernel-checked.
-  * an equation that names a witness is taken for a bound on it, vacuous or not (`v + 0 = v`); only `v = v` is refused.
+  * an equation that names a witness, or a bound whose other side names it, is taken for a bound on it, vacuous or
+    not (`v + 0 = v`, `v + 1 ≥ v`); only `v = v`, `v ≤ v` and `v ≥ v` are refused.
   * a baselined statement edited into ANOTHER free-shaped statement keeps its line; a moved file re-keys its lines.
   * an `example` is not censused (nothing can consume one).
 
@@ -166,6 +167,22 @@ def top_has(text, chars):
     return False
 
 
+CONNECTIVES = ("→", "∨", "↔", "->", "\\/")          # at depth 0 the conjunct is no plain relation; `<->` holds `->`
+
+
+def top_holds(text, tokens):
+    """True when one of `tokens` starts outside brackets."""
+    depth = 0
+    for i, ch in enumerate(text):
+        if ch in OPEN:
+            depth += 1
+        elif ch in CLOSE:
+            depth -= 1
+        elif depth == 0 and any(text.startswith(t, i) for t in tokens):
+            return True
+    return False
+
+
 def unparen(s):
     """Strip parentheses that enclose the WHOLE text, never a leading group."""
     s = s.strip()
@@ -262,11 +279,11 @@ def bounded(v, conjuncts):
     V = re.escape(v)
     for c in conjuncts:
         c = unparen(c)
-        if re.fullmatch(rf"{V}\s*=\s*{V}", c):                      # `v = v` says nothing of v
+        if re.fullmatch(rf"{V}\s*(=|≤|≥)\s*{V}", c):                # `v = v`, `v ≤ v`, `v ≥ v` say nothing of v
             continue
         if re.match(rf"^{V}\s*(≤|<|=)", c) or re.match(rf"^\|{V}\|\s*(≤|<)", c) or re.search(rf"=\s*{V}$", c):
             return True
-        if (re.search(rf"(?<!=)(≥|>)\s*{V}$", c) or re.search(rf"(≥|>)\s*\|{V}\|$", c)) and not top_has(c, "→∨↔"):
+        if (re.search(rf"(?<!=)(≥|>)\s*{V}$", c) or re.search(rf"(≥|>)\s*\|{V}\|$", c)) and not top_holds(c, CONNECTIVES):
             return True                                             # the same bounds written the other way round
         if top_has(c, "=") and names_it(v, c) and not top_has(c, "≤<≥>→"):
             return True
@@ -352,8 +369,8 @@ LIMITS = [
     "  LIMITS: text, not elaboration (an untyped witness is not taken for ℝ; a theorem with no colon outside brackets is",
     "    not read; an `example` is not censused); a free constant that is neither the last quantifier nor the innermost",
     "    `∃` under a `∀` is not seen; `free` assumes the constant's multiplier is positive, and no class is kernel-checked;",
-    "    a baselined statement edited into another free-shaped statement keeps its line; an equation that names a witness",
-    "    is taken for a bound on it, vacuous or not (only `v = v` is refused).",
+    "    a baselined statement edited into another free-shaped statement keeps its line; an equation that names a witness,",
+    "    or a bound whose other side names it, is taken for a bound, vacuous or not (only `v = v`, `v ≤ v`, `v ≥ v` are refused).",
 ]
 
 
@@ -404,6 +421,12 @@ theorem rev_or (X : ℝ) : ∃ c : ℝ, 0 < c ∧ (X < 1 ∨ f X > c) := sorry
 theorem rev_iff (X : ℝ) : ∃ c : ℝ, 0 < c ∧ (1 ≤ X ↔ f X ≥ c) := sorry
 theorem fun_tail (X : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ Q X fun _ => C := sorry
 theorem rev_mul (X : ℝ) : ∃ c : ℝ, 0 < c ∧ f X ≥ c * g X := sorry
+theorem rev_arrow_ascii (X : ℝ) : ∃ c : ℝ, 0 < c ∧ (1 ≤ X -> f X ≥ c) := sorry
+theorem rev_or_ascii (X : ℝ) : ∃ c : ℝ, 0 < c ∧ (X < 1 \\/ f X > c) := sorry
+theorem rev_iff_ascii (X : ℝ) : ∃ c : ℝ, 0 < c ∧ (1 ≤ X <-> f X ≥ c) := sorry
+theorem rev_inner (X : ℝ) : ∃ C : ℝ, g (X ≤ 1 ∨ P X) (1 ≤ X -> Q X) ≥ C ∧ f X ≤ C := sorry
+theorem self_ge (X : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ C ≥ C ∧ f X ≤ C := sorry
+theorem self_le (X : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ C ≤ C ∧ f X ≤ C := sorry
 theorem nat_witness (N : ℕ) : ∃ p q : ℕ, N < p ∧ N < q ∧ p ≠ q := sorry
 theorem untyped (X : ℝ) : ∃ C, 0 ≤ C ∧ f X ≤ C := sorry
 theorem no_binder : ∃ C : ℝ, 0 ≤ C ∧ f 1 ≤ C := sorry
@@ -440,6 +463,7 @@ def self_test():
                                 "eq_only", "abs_only", "lt_only", "nat_witness",
                                 "rev_le", "rev_lt", "rev_abs", "rev_abs_lt", "lower_ge", "lower_gt", "self_eq",
                                 "rev_arrow", "rev_or", "rev_iff", "fun_tail", "rev_mul",
+                                "rev_arrow_ascii", "rev_or_ascii", "rev_iff_ascii", "self_ge", "self_le", "rev_inner",
                                 "untyped", "no_binder", "via_forall", "via_forall_bare", "mixed", "cut_by_comment",
                                 "nested_free", "nested_bounded", "nested_other", "nested_uniform",
                                 "nocolon", "after_example"]))
@@ -455,6 +479,10 @@ def self_test():
     arm("T5f `… ≥ v` under an arrow, a disjunction or an iff, and the `>` of `=>`, do not bound: last",
         (shapes["rev_arrow"], shapes["rev_or"], shapes["rev_iff"], shapes["fun_tail"]), ("last", "last", "last", "last"))
     arm("T5g `… ≥ v * …` is not `… ≥ v` (the witness must END the conjunct): last", shapes["rev_mul"], "last")
+    arm("T5h `… ≥ v` under the ASCII connectives `->`, `\\/`, `<->` does not bound: last",
+        (shapes["rev_arrow_ascii"], shapes["rev_or_ascii"], shapes["rev_iff_ascii"]), ("last", "last", "last"))
+    arm("T5i `v ≥ v` and `v ≤ v` are no bound: last", (shapes["self_ge"], shapes["self_le"]), ("last", "last"))
+    arm("T5j a connective INSIDE brackets does not stop the mirror: not free-shaped", shapes["rev_inner"], None)
     arm("T6 a natural-number witness, an untyped witness, a statement with no binder: not read as free", (shapes["nat_witness"], shapes["untyped"], shapes["no_binder"]), (None, None, None))
     arm("T7 a `∀` written in the conclusion is a binder, with or without an arrow after it: last",
         (shapes["via_forall"], shapes["via_forall_bare"]), ("last", "last"))
@@ -485,6 +513,8 @@ def self_test():
                 "Salt/Fx.lean::lower_ge\tlast\tfree", "Salt/Fx.lean::lower_gt\tlast\tfree", "Salt/Fx.lean::self_eq\tlast\tfree",
                 "Salt/Fx.lean::rev_arrow\tlast\tpositivity", "Salt/Fx.lean::rev_or\tlast\tpositivity", "Salt/Fx.lean::rev_iff\tlast\tordinary",
                 "Salt/Fx.lean::fun_tail\tlast\tordinary", "Salt/Fx.lean::rev_mul\tlast\tpositivity",
+                "Salt/Fx.lean::rev_arrow_ascii\tlast\tpositivity", "Salt/Fx.lean::rev_or_ascii\tlast\tpositivity",
+                "Salt/Fx.lean::rev_iff_ascii\tlast\tordinary", "Salt/Fx.lean::self_ge\tlast\tfree", "Salt/Fx.lean::self_le\tlast\tfree",
                 "Salt/Fx.lean::nested_free\tnested\tunread"]
         arm("G1 the baseline that lists exactly what is read: clean", run(good), [])
         arm("G2 a free-shaped statement with no line: NEW-FREE-SHAPED", run(good[:-1]), ["NEW-FREE-SHAPED"])
