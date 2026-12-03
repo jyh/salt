@@ -41,10 +41,16 @@ named `typeII_disc_reduce` and cited an `omega` line of another theorem). Only i
 FORMS READ: `File.lean:N` and a slash list `File.lean:N/M/K` (one cite per member), in the .lean files
 check_cite_anchor reads (its `candidates`: git's files when the root is a work tree's top level, so a scratch file git
 ignores is counted and not read; else every file under the root), named by a `files:` line as the gate's are. Not
-read: a range `:N-M`, a bare `:M` after a comma, a locator that check_cite_anchor already reads as NAMED or as a BARE
+read: a range (below), a bare `:M` after a comma, a locator that check_cite_anchor already reads as NAMED or as a BARE
 member, judged or not (NOT-DECLARED and FOREIGN cites are the gate's too), on any line that cite stands on (a cite
 wrapped onto the next line is not counted twice). The key is the line AND the number: a plain cite of another number
 on such a line is still read.
+
+RANGES, a second summary line: `File.lean:N-M` (or an en dash) and the short form `` `Leaf`:N-M `` name their file, and
+each END is judged as a plain cite of it, at the same C. A range HOLDS when both ends do; it is STALE when either end is
+DRIFTED, RE-HOMED, AMBIGUOUS or BORN-EOF; BLANK-END when an end was blank at C and the other holds (a block is often
+closed by its blank line, so this is not called stale); then EDITED, else UNRESOLVED. An end below its start
+(`:1069-79`) is ABBREV: counted, not judged. A BARE range `:N-M` names no file on its token: counted, not judged.
 """
 import collections
 import os
@@ -59,6 +65,10 @@ import check_cite_anchor as cca  # noqa: E402  (the resolver, DECL and the comme
 
 PLAIN_ONE = re.compile(r"(?<![A-Za-z0-9_./-])([A-Za-z0-9_./-]+\.lean)`?:(\d+)(?![0-9]|`?\s*[-–]\s*\d|/\d)")
 PLAIN_LIST = re.compile(r"(?<![A-Za-z0-9_./-])([A-Za-z0-9_./-]+\.lean)`?:(\d+)((?:/\d+)+)(?![0-9])")
+RANGE_FILE = re.compile(r"(?<![A-Za-z0-9_./-])([A-Za-z0-9_./-]+\.lean)`?:(\d+)`?\s*[-–]\s*`?(\d+)(?![0-9])")
+RANGE_SHORT = re.compile(r"`([A-Za-z0-9_]+)`:(\d+)\s*[-–]\s*`?(\d+)(?![0-9])")
+RANGE_BARE = re.compile(r"(?<![A-Za-z0-9_./`'-])`?:(\d+)`?\s*[-–]\s*`?(\d+)(?![0-9])")
+RANGE_CLASSES = ("HOLDS", "STALE", "BLANK-END", "EDITED", "UNRESOLVED", "ABBREV")
 IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_.'!?]*")
 END = re.compile(r"[.!?][\"*_)`]*(?:\s|$)")
 CLASSES = ("HOLDS", "DRIFTED", "RE-HOMED", "AMBIGUOUS", "EDITED", "BORN-BLANK", "BORN-EOF", "UNRESOLVED")
@@ -71,7 +81,8 @@ LIMITS = ("LIMITS: report only; HOLDS and DRIFTED's new line never say C was rig
           "written before its target took that form is judged at C; renames are not followed (UNRESOLVED); text is "
           "compared per line after trailing spaces; EDITED is not judged; the off-at walk reads the cited file's "
           "versions in log order after C (on a merged history it can name a side-branch version dated before C); a "
-          "range, a bare `:M` after a comma and a cite in a non-.lean file are not read; HOLDS cannot tell two copies "
+          "bare range and an abbreviated one are counted and not judged; a bare `:M` after a comma and a cite in a "
+          "non-.lean file are not read; HOLDS cannot tell two copies "
           "of T inside D apart (counted as HOLDS-REPEATED); dates are UTC; the citing lines are read from the working "
           "tree and blamed at HEAD, so run it on a clean checkout; never measured after "
           "rekey_cites on a pull request's own head, so a DRIFTED on a pull request is a report, not a finding")
@@ -213,6 +224,48 @@ def cites(tree, root):
     return out
 
 
+def ranges(tree):
+    """([(citing, line, form, locator, n, m, cited file or None)] for every FILE or SHORT range, BARE count)."""
+    out, bare = [], 0
+    for rel in tree.files:
+        for i, line in enumerate(tree.lines(rel)):
+            for form, rx, suffix in (("FILE", RANGE_FILE, ""), ("SHORT", RANGE_SHORT, ".lean")):
+                for m in rx.finditer(line):
+                    loc = m.group(1) + suffix
+                    c, f = tree.resolve(loc, "")
+                    out.append((rel, i + 1, form, loc, int(m.group(2)), int(m.group(3)), None if c else f))
+            bare += len(RANGE_BARE.findall(line))          # its lookbehind refuses a colon after a file or a `Leaf`
+    return out, bare
+
+
+def judge_range(h, tree, row):
+    """Both ends judged as plain cites of the range's file; the range's class from the two."""
+    rel, ln, form, loc, n, m, cited = row
+    d = dict(citing=rel, ln=ln, form=form, loc=loc, n=n, m=m, cited=cited)
+    if m < n:
+        return dict(d, cls="ABBREV")
+    ea, eb = judge(h, tree, (rel, ln, loc, n, cited)), judge(h, tree, (rel, ln, loc, m, cited))
+    ends = {ea["cls"], eb["cls"]}
+    if ends == {"HOLDS"}:
+        cls = "HOLDS"
+    elif ends & {"DRIFTED", "RE-HOMED", "AMBIGUOUS", "BORN-EOF"}:
+        cls = "STALE"
+    elif "BORN-BLANK" in ends and ends <= {"BORN-BLANK", "HOLDS"}:
+        cls = "BLANK-END"
+    elif "EDITED" in ends:
+        cls = "EDITED"
+    else:
+        cls = "UNRESOLVED"
+    return dict(d, cls=cls, ends=(ea, eb))
+
+
+def fmt_range(d):
+    s = f"{d['cls']:10s} {d['citing']}:{d['ln']}  {d['loc']}:{d['n']}-{d['m']}"
+    for e in d.get("ends", ()):
+        s += f"  [{e['cls']}" + (f" -> :{e['to']}" if e.get("to") else "") + "]"
+    return s + (f"  C {d['ends'][0]['C'][:10]}" if d.get("ends") and d["ends"][0].get("C") else "")
+
+
 def judge(h, tree, row):
     rel, ln, loc, n, cited = row
     d = dict(citing=rel, ln=ln, loc=loc, n=n, cited=cited)
@@ -298,6 +351,16 @@ def run(root, verbose=False, out=print):
         + " · ".join(f"{k} {c[k]}" for k in CLASSES) + f"; STALE {sum(c[k] for k in STALE)}; "
         f"HOLDS-REPEATED {sum(1 for d in res if d.get('repeated'))} (HOLDS where T stands more than once inside D); "
         f"NAME MATCH {nm['MATCH']} · OTHER {nm['OTHER']} (a check: {PRECISION}); {time.time() - t0:.1f} s")
+    rows, bare = ranges(tree)
+    rr = [judge_range(h, tree, r) for r in rows]
+    for d in rr:
+        if verbose or d["cls"] not in ("HOLDS", "UNRESOLVED"):
+            out(fmt_range(d))
+    rc = collections.Counter(d["cls"] for d in rr)
+    fc = collections.Counter(d["form"] for d in rr)
+    out(f"check_plain_cites: RANGES (never red): {len(rr)} range(s) that name their file (FILE {fc['FILE']} · SHORT "
+        f"{fc['SHORT']}): " + " · ".join(f"{k} {rc[k]}" for k in RANGE_CLASSES)
+        + f"; BARE {bare} (no file on the token: counted, not judged)")
     out(LIMITS)
     return res
 
@@ -356,7 +419,12 @@ def self_test():
               "-- `beta` (`A.lean:3`) beside a plain cite of another number, D.lean:1 (d0, never moved)", "",
               "-- `nosuch` (`A.lean:4`) is declared nowhere and `gone` (`X9.lean:2`) is in no file here", "",
               "-- see A.lean:5, and on the next line",
-              "-- `beta` (`:5`) is the member that reads it"]
+              "-- `beta` (`:5`) is the member that reads it", "",
+              "-- the range H.lean:1-2 holds, and `H`:1-2 is the same range in the short form",
+              "-- H.lean:1–3 ends on a blank line (an en dash)",
+              "-- a bare range (`:1-2`) names no file",
+              "-- an abbreviated end H.lean:3-1 is counted, not judged"]
+        put("H.lean", ["theorem h1 : True := by", "  trivial", "", "theorem h2 : True := trivial"])   # never changes
         put("B.lean", B1)
         put(".gitignore", ["scratch/"])
         c1 = commit("c1")
@@ -455,6 +523,39 @@ def self_test():
             cca.scan = scan0
         check("no fallback: a gate whose Tree carries no spans raises here (it is never read as the printed line alone)",
               raised is not None and "spans" in raised)
+        rrows, rbare = ranges(gt)
+        rr = {(d["citing"], d["ln"], d["form"], d["n"], d["m"]): d for d in (judge_range(Hist(t), gt, r) for r in rrows)}
+        rg = lambda ln, form, a, b: rr.get(("B.lean", ln, form, a, b), {})            # noqa: E731
+        check("a FILE range whose two ends moved reads STALE, each end with its new line (B.lean:19, A.lean:3-4 -> 5-6)",
+              rg(19, "FILE", 3, 4).get("cls") == "STALE"
+              and [e.get("to") for e in rg(19, "FILE", 3, 4).get("ends", ())] == [5, 6])
+        check("a FILE range that holds, and the same range in the SHORT form `H`:1-2, read HOLDS (B.lean:38)",
+              rg(38, "FILE", 1, 2).get("cls") == "HOLDS" and rg(38, "SHORT", 1, 2).get("cls") == "HOLDS")
+        check("a range whose end was blank at C while its start holds reads BLANK-END, not STALE (B.lean:39, H.lean:1–3,"
+              " written with an en dash)",
+              rg(39, "FILE", 1, 3).get("cls") == "BLANK-END"
+              and [e.get("cls") for e in rg(39, "FILE", 1, 3).get("ends", ())] == ["HOLDS", "BORN-BLANK"])
+        check("an abbreviated end (B.lean:41, H.lean:3-1) is ABBREV and not judged; the BARE range at :40 is counted, not"
+              " read; no range is a plain cite",
+              rg(41, "FILE", 3, 1).get("cls") == "ABBREV" and "ends" not in rg(41, "FILE", 3, 1) and rbare == 1
+              and not any(k[1] == 40 for k in rr) and not any(ln in (19, 38, 39, 40, 41) for (f, ln, nn) in got))
+        check("the RANGES line counts the plants (FILE 4 · SHORT 1: HOLDS 2 · STALE 1 · BLANK-END 1 · ABBREV 1; BARE 1)"
+              " and the LIMITS line stays last",
+              [s for s in sink if s.startswith("check_plain_cites: RANGES")]
+              == ["check_plain_cites: RANGES (never red): 5 range(s) that name their file (FILE 4 · SHORT 1): HOLDS 2 ·"
+                  " STALE 1 · BLANK-END 1 · EDITED 0 · UNRESOLVED 0 · ABBREV 1; BARE 1 (no file on the token: counted,"
+                  " not judged)"] and sink[-1] == LIMITS)
+        same = []
+        for only_, why_ in ((cca.candidates(t)[0], None), (None, "a reason the caller gives")):
+            gs = []
+            try:                                   # a raise in either branch is this arm's FAIL, not a crash
+                cca.run(t, "", out=gs.append, only=only_, why=why_)
+                same.append([x for x in gs if x.startswith("files: ")]
+                            == [files_line(cca.Tree(t, only_), only_, why_)])
+            except Exception as e:  # noqa: BLE001
+                same.append(f"raised {type(e).__name__}")
+        check("files_line() prints the gate's own `files:` line byte for byte, run on this fixture in BOTH branches (git's"
+              " files, and every file with the caller's reason)", same == [True, True])
         for (ln, nn), (cls, to, off) in sorted(want.items()):
             d = got.get(("B.lean", ln, nn), {})
             ok = d.get("cls") == cls and d.get("to") == to and (off is None or (d.get("off") or ("",))[0] == off)
