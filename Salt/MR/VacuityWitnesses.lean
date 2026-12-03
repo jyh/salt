@@ -1182,6 +1182,39 @@ theorem gRowsZeroGate'''_L_gk_witness (K : ℕ) :
 
 end GRowsGatesGk
 
+/-! ## Batch 10: the three-slot gates `GRowsZeroGate''` and its lever and linear forms
+
+Each four-slot gate at `C_cc = 0` implies its three-slot form on a nonnegative pool
+(`gRowsZeroGate''_of_gate'''` and its `_gk`, `_L`, `_L_gk` copies: the shares only shrink). The
+constant pool is nonnegative, so the four witnesses above give these four at the same point. -/
+
+section GRowsGatesTwo
+
+theorem constPool_one_nonneg (H : ℕ) : 0 ≤ constPool 1 H := by
+  unfold constPool; positivity
+
+/-- **`GRowsZeroGate''` in the frame regime**, at the point of `gRowsZeroGate'''_witness`. -/
+theorem gRowsZeroGate''_witness :
+    GRowsZeroGate'' 2 (2 * frameRegime.x + 0) (constPool 1 frameRegime.Hhi) :=
+  gRowsZeroGate''_of_gate''' (constPool_one_nonneg _) gRowsZeroGate'''_witness
+
+/-- **`GRowsZeroGate''_gk` in the frame regime, at every `K`.** -/
+theorem gRowsZeroGate''_gk_witness (K : ℕ) :
+    GRowsZeroGate''_gk K 2 (2 * frameRegime.x + 0) (constPool 1 frameRegime.Hhi) :=
+  gRowsZeroGate''_of_gate'''_gk (constPool_one_nonneg _) (gRowsZeroGate'''_gk_witness K)
+
+/-- **`GRowsZeroGate''_L` in the frame regime.** -/
+theorem gRowsZeroGate''_L_witness :
+    GRowsZeroGate''_L 2 (2 * frameRegime.x + 0) (constPool 1 frameRegime.Hhi) :=
+  gRowsZeroGate''_of_gate'''_L (constPool_one_nonneg _) gRowsZeroGate'''_L_witness
+
+/-- **`GRowsZeroGate''_L_gk` in the frame regime, at every `K`.** -/
+theorem gRowsZeroGate''_L_gk_witness (K : ℕ) :
+    GRowsZeroGate''_L_gk K 2 (2 * frameRegime.x + 0) (constPool 1 frameRegime.Hhi) :=
+  gRowsZeroGate''_of_gate'''_L_gk (constPool_one_nonneg _) (gRowsZeroGate'''_L_gk_witness K)
+
+end GRowsGatesTwo
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -1233,5 +1266,8 @@ end Salt.MR
 #audit_axioms Salt.MR.frame_hlvl_L Salt.MR.frame_hp2_L Salt.MR.gRowsZeroGate'''_L_witness
 #audit_axioms Salt.MR.calQK_one_gk_eq_two Salt.MR.gRowsZeroGate'''_gk_witness
 #audit_axioms Salt.MR.gRowsZeroGate'''_L_gk_witness
+#audit_axioms Salt.MR.constPool_one_nonneg Salt.MR.gRowsZeroGate''_witness
+#audit_axioms Salt.MR.gRowsZeroGate''_gk_witness Salt.MR.gRowsZeroGate''_L_witness
+#audit_axioms Salt.MR.gRowsZeroGate''_L_gk_witness
 #audit_axioms Salt.MR.frameRegime_exists Salt.MR.four_million_le_frameFloor Salt.MR.frame_loglog_Hlo
 #audit_axioms Salt.MR.frame_rowL_le Salt.MR.frame_row_le Salt.MR.frameFloor_le_Hhi
