@@ -91,6 +91,10 @@ import Salt.MR.Sec9Glue
 import Salt.Chen.TnInduction
 import Salt.HB.StarStep
 import Salt.TwinBar.SiegelCorr
+import Salt.MaynardK.Slack105
+import Salt.MaynardK.Tuple105
+import Salt.MaynardK.WinCore105
+import Salt.Maynard.GehWindowPnt
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -2532,6 +2536,32 @@ theorem corrWindow_witness_at : ∃ x β₁ : ℝ, 9 / 10 ≤ β₁ ∧ β₁ < 
 
 end MemSCorrWindowWitness
 
+/-! ## Batch 25: the MaynardK window frontier `WinFrontierMW105`
+
+`winFrontierMW105_all` gives a threshold `D₀` past which the frontier holds at every `D`, from the
+standard tuple's bound `hSeq 105 i ≤ 743` (`hSeq_105_le_743`). The witness takes `D` at least
+`12·105²`, the floor its consumer `gaps_le_of_frontier105` also asks. The use runs that consumer
+with the corpus's `windowPNT_holds`, the level `hasLevel_witness` above, and the tuple's diameter
+`636` (`hSeq_diam_le_636`); it re-derives the corpus's `gaps_le_636` by this route. -/
+
+section WinFrontierWitness
+
+/-- **`WinFrontierMW105` holds** at some `D ≥ 12·105²`, for the standard tuple. -/
+theorem winFrontierMW105_witness :
+    ∃ D : ℕ, 12 * 105 ^ 2 ≤ D ∧ Salt.MaynardK.WinFrontierMW105 D := by
+  obtain ⟨D₀, _, hall⟩ := Salt.MaynardK.winFrontierMW105_all Salt.MaynardK.hSeq_105_le_743
+  exact ⟨max D₀ (12 * 105 ^ 2), le_max_right _ _, hall _ (le_max_left _ _)⟩
+
+/-- The witness used through its consumer: prime pairs at distance at most `636` past every `N`. -/
+theorem winFrontierMW105_witness_at : ∀ N : ℕ, ∃ p q : ℕ, N < p ∧ N < q ∧ p ≠ q ∧ p.Prime ∧
+    q.Prime ∧ (q : ℤ) - (p : ℤ) ∈ Set.Icc (-636 : ℤ) 636 := by
+  obtain ⟨D, hD, hF⟩ := winFrontierMW105_witness
+  exact Salt.MaynardK.gaps_le_of_frontier105 D (le_trans (by norm_num) hD) hD
+    Salt.MaynardK.hSeq_105_le_743 636 Salt.MaynardK.hSeq_diam_le_636
+    Salt.Maynard.windowPNT_holds hasLevel_witness hF
+
+end WinFrontierWitness
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -2648,3 +2678,4 @@ end Salt.MR
 #audit_axioms Salt.MR.memS_witness Salt.MR.memS_witness_at Salt.MR.rlist_two
 #audit_axioms Salt.MR.isViolPrefix_witness Salt.MR.hasExcSq_witness
 #audit_axioms Salt.MR.corrWindow_witness Salt.MR.corrWindow_witness_at
+#audit_axioms Salt.MR.winFrontierMW105_witness Salt.MR.winFrontierMW105_witness_at
