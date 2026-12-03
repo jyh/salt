@@ -95,6 +95,8 @@ import Salt.MaynardK.Slack105
 import Salt.MaynardK.Tuple105
 import Salt.MaynardK.WinCore105
 import Salt.Maynard.GehWindowPnt
+import Salt.Twelve.InnerS1
+import Salt.Twelve.FstarNorm
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -2562,6 +2564,38 @@ theorem winFrontierMW105_witness_at : ∀ N : ℕ, ∃ p q : ℕ, N < p ∧ N < 
 
 end WinFrontierWitness
 
+/-! ## Batch 26: the inner `S₁` bound `S1InnerBoundM`
+
+The corpus's `s1_inner_bounded` gives the bound for every weight `y` that is `1`-bounded and
+vanishes off the sieve index. The witness takes `y` the index's own indicator, at every `k`, `R`,
+`W'`. It is used through `collision_lower_orderW_ofM` at `k = 2`, `D = 48 = 12·2²` and
+`W' = primorial 48`, where the corpus's `primorial_hDlt` supplies the prime condition. -/
+
+section S1InnerWitness
+
+/-- **`S1InnerBoundM` holds** for the sieve index's indicator, at every `k`, `R`, `W'`. -/
+theorem s1InnerBoundM_witness (k R W' : ℕ) :
+    Salt.Twelve.S1InnerBoundM k R W'
+      (fun r => if r ∈ Salt.Maynard.kSieveIndex k R W' then 1 else 0)
+      (∑ r ∈ Salt.Maynard.kSieveIndex k R W', 1 / ∏ i, (Nat.totient (r i) : ℝ)) :=
+  Salt.Twelve.s1_inner_bounded k R W' _ (fun r => by split_ifs <;> simp) (fun _ hr => if_neg hr)
+
+/-- The witness used through its consumer: the collision form's bound at `k = 2`, `D = 48`. -/
+theorem s1InnerBoundM_witness_at (R : ℕ) :
+    |Salt.Maynard.s1CollisionForm 2 R (primorial 48)
+        (fun r => if r ∈ Salt.Maynard.kSieveIndex 2 R (primorial 48) then 1 else 0)|
+      ≤ 12 * ((2 : ℕ) : ℝ) ^ 2 / ((48 : ℕ) : ℝ) *
+        ∑ r ∈ Salt.Maynard.kSieveIndex 2 R (primorial 48), 1 / ∏ i, (Nat.totient (r i) : ℝ) := by
+  refine Salt.Twelve.collision_lower_orderW_ofM 2 R (primorial 48) 48 _ _ ?_ ?_
+    (s1InnerBoundM_witness 2 R (primorial 48)) (Salt.Twelve.primorial_hDlt 48) (by norm_num)
+    (by norm_num)
+  · exact Finset.sum_nonneg fun r _ =>
+      div_nonneg zero_le_one (Finset.prod_nonneg fun i _ => Nat.cast_nonneg _)
+  · intro r hr
+    exact if_neg hr
+
+end S1InnerWitness
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -2679,3 +2713,4 @@ end Salt.MR
 #audit_axioms Salt.MR.isViolPrefix_witness Salt.MR.hasExcSq_witness
 #audit_axioms Salt.MR.corrWindow_witness Salt.MR.corrWindow_witness_at
 #audit_axioms Salt.MR.winFrontierMW105_witness Salt.MR.winFrontierMW105_witness_at
+#audit_axioms Salt.MR.s1InnerBoundM_witness Salt.MR.s1InnerBoundM_witness_at
