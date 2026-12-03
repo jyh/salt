@@ -539,9 +539,9 @@ def run(root, pins_text, base_text=False, verbose=False, listing=False, out=prin
     if grew and base_read is not None:
         got = base_read() if callable(base_read) else base_read
         got = got if isinstance(got, tuple) else (got, None, None)
-        seen, why, had = got[0], got[1], (got[2] if len(got) > 2 else None)
+        seen, bwhy, had = got[0], got[1], (got[2] if len(got) > 2 else None)
         if seen is None:
-            out(f"RATCHET the reader at the base could not be run on this tree ({why}): no row is waived")
+            out(f"RATCHET the reader at the base could not be run on this tree ({bwhy}): no row is waived")
         else:
             stood = (lambda r: True) if had is None else standing(
                 tree, [r for r in cites if r[5] == "OFFSET" and (r[0], r[1], r[3], r[4]) not in seen], had)
@@ -902,6 +902,12 @@ def _self_test_inner():
         check("a base reader that cannot be run waives nothing, and the gate says why",
               rc == 1 and any(x.startswith("RATCHET") and "could not be run" in x and "it raised" in x for x in sink)
               and not any(x.startswith("RATCHET not applied") for x in sink))
+        rc, sink = gate(d, allp, base_text=one, base_read=lambda: (None, "it raised"), why="the caller's reason")
+        check("the reason the base's reader could not be run stays on the RATCHET line: it does not replace, on the "
+              "`files:` line, the reason every file was read",
+              any(x.startswith("RATCHET") and "it raised" in x and "the caller's reason" not in x for x in sink)
+              and [("the caller's reason" in x and "it raised" not in x) for x in sink if x.startswith("files: ")]
+              == [True])
         minus1 = [k for k in seen_all if k[0] == "Salt/B.lean" and k[2] == "foo" and k[3] == kfoo - 1]
         rc, sink = gate(d, one, base_text=one.replace(row("Salt/B.lean", "foo", -1, "author"), "", 1),
                         base_read=seen_all - set(minus1))
@@ -909,6 +915,12 @@ def _self_test_inner():
               "(`RATCHET not applied`) an OFF cite is still rc 1",
               len(minus1) == 1 and rc == 1 and sum(1 for x in sink if x.startswith("OFF ")) == 1
               and [x.startswith("RATCHET not applied") for x in sink if x.startswith("RATCHET")] == [True])
+        rc, sink = gate(d, one, base_text=one.replace(row("Salt/B.lean", "foo", -1, "author"), "", 1),
+                        base_read=seen_all - set(minus1), why="the caller's reason")
+        check("nor does a base reader that RAN replace it: beside `RATCHET not applied` the `files:` line still gives "
+              "the reason every file was read",
+              [x.startswith("RATCHET not applied") for x in sink if x.startswith("RATCHET")] == [True]
+              and [("the caller's reason" in x) for x in sink if x.startswith("files: ")] == [True])
         check("a remark after the number does not hide the cite: it is read", st(26, "NAMED", "foo") == "ON")
         ur = [r for r in unread(d) if r[0] == "Salt/B.lean"]
         check("a range, a list and an open parenthesis after the number are counted as not read, on their lines",
@@ -1122,7 +1134,7 @@ def _self_test_inner():
     want = ("git: the fixture", "git N:", "git W:", "git C:", "git O:", "git R:", "git R-indent:", "git R-new:",
             "git R-newfile:", "git R2:", "git X:", "git Z:", "git Z-new:", "git R-indent-head:", "git WS:", "git WR:",
             "git WR-first:", "git DUP:", "git DUP-2:", "git P:", "git P-ignored:", "git P-env:", "git P-untracked:",
-            "git P-leaf:", "git P-nested:", "git P-nogit:", "git P-nopath:", "git P-index:")
+            "git P-leaf:", "git P-nested:", "git P-nested-base:", "git P-nogit:", "git P-nopath:", "git P-index:")
     check("every arm that drives main() through git ran (a self-test that dropped them would read green)",
           [w for w in want if not any(x.startswith(w) for x in ran)] == [] and len(ran) == len(want))
     print(f"check_cite_anchor --self-test: {'FAIL' if fails else 'OK'} ({len(fails)} failed)")
@@ -1380,6 +1392,14 @@ def git_arms(check):
               "its keyword line is rc 1, not a tree of 0 cites), and the line says git was not asked",
               q.returncode == 1 and [x.split()[1] for x in sink if x.startswith("OFF ")] == ["Salt/B.lean:2"]
               and [("every one under the root" in x and x.split(" ")[1:2] == ["2"]) for x in fl(sink)] == [True])
+        put(snap, PINS, hdr + prow)
+        rc, sink = at_base(snap)
+        check("git P-nested-base: the same copy with `--base HEAD` and a pins file grown by one row: the base's "
+              "reader is run for the ratchet (a RATCHET line), and the `files:` line still says why every file was "
+              "read (not the top level), not the base reader's reason or none",
+              len(rat(sink)) == 1 and [("every one under the root" in x and "is not its top level" in x
+                                        and "no list of files was given" not in x) for x in fl(sink)] == [True])
+        put(snap, PINS, hdr)
 
         def bare_run(top, **kw):
             """The copy of this file in TOP with no base: (rc, the lines, the one files line or '')."""
