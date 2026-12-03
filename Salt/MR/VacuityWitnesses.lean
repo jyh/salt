@@ -87,6 +87,10 @@ import Salt.TwinBar.Constrained
 import Salt.MR.TierSLadder
 import Salt.Chen.WeightNoGo
 import Salt.MR.Eq26Bridge
+import Salt.MR.Sec9Glue
+import Salt.Chen.TnInduction
+import Salt.HB.StarStep
+import Salt.TwinBar.SiegelCorr
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -2462,6 +2466,72 @@ theorem lemma4Datum_witness_at (𝒥 : Finset ℕ) (Pseq Qseq : ℕ → ℕ) :
 
 end CorpusProducerWitness
 
+/-! ## Batch 24: `MemS`, `isViolPrefix`, `HasExcSq`, `CorrWindow`
+
+* `MemS` (MR §9): at `J = 1` with the block `[2, 3]` and `n = 3`, the one block holds the prime
+  `3`, so `ω(3; 2, 3) = 1`. It is used through `memSPunct_of_memS`.
+* `isViolPrefix` (Chen, BJS (28)): at `c = 2`, `side = 1`, `D = 8`, the one position is checked
+  and `c · 2² = 8 ≥ D`: the smallest violating prefix.
+* `HasExcSq` (HB): `101²` has the square prime `101 ≥ z = 100`, for every character.
+* `CorrWindow` (TwinBar): at `q = 3`, `β = 999/1000` and `x = e^{16(log 3 + 2)²}`, from
+  `log 3 ≤ 2` and `log(3/2) ≥ 1/3`. It is used through `residue_lower`, whose `9/10 ≤ β < 1` holds
+  at the same `β`. -/
+
+section MemSCorrWindowWitness
+
+/-- **`MemS` holds** at `J = 1`, block `[2, 3]`, `n = 3`. -/
+theorem memS_witness : MemS (fun _ => 2) (fun _ => 3) 1 3 := by
+  intro j _
+  have hpf : (3 : ℕ).primeFactors = {3} := Nat.Prime.primeFactors Nat.prime_three
+  change 1 ≤ (BlockPrimeDivs 2 3 3).card
+  exact Finset.card_pos.mpr ⟨3, by simp [BlockPrimeDivs, hpf]⟩
+
+/-- The witness used through its consumer: the punctured membership at every `j`. -/
+theorem memS_witness_at (j : ℕ) : MemSPunct (fun _ => 2) (fun _ => 3) 1 j 3 :=
+  memSPunct_of_memS memS_witness
+
+/-- The descending prime-factor list of `2`. -/
+theorem rlist_two : Salt.Chen.rlist 2 = [2] := by
+  rw [Salt.Chen.rlist, Nat.Prime.primeFactors Nat.prime_two, Finset.sort_singleton]
+
+/-- **`isViolPrefix` holds** at `side = 1`, `D = 8`, `c = 2`. -/
+theorem isViolPrefix_witness : Salt.Chen.isViolPrefix 1 8 2 := by
+  unfold Salt.Chen.isViolPrefix Salt.Chen.rprefix Salt.Chen.relem
+  rw [rlist_two]
+  refine ⟨by simp, by simp, by simp, ?_⟩
+  intro m hm1 hm2 _
+  simp only [List.length_singleton] at hm2
+  omega
+
+/-- **`HasExcSq` holds** at `z = 100`, `m = 101²`, for every character. -/
+theorem hasExcSq_witness {q : ℕ} (χ : DirichletCharacter ℂ q) :
+    Salt.HB.HasExcSq χ 100 (101 ^ 2) :=
+  ⟨101, by norm_num, dvd_refl _, fun h => absurd h.1 (by norm_num)⟩
+
+/-- **`CorrWindow` holds** at `q = 3`, `β = 999/1000`, `x = e^{16(log 3 + 2)²}`. -/
+theorem corrWindow_witness :
+    Salt.TwinBar.CorrWindow 3 (999 / 1000) (Real.exp (16 * (Real.log 3 + 2) ^ 2)) := by
+  have hl3 : Real.log 3 ≤ 2 := by
+    have h := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 3)
+    linarith
+  have hl3' : 0 ≤ Real.log 3 := Real.log_nonneg (by norm_num)
+  have hl15 : (1 : ℝ) / 3 ≤ Real.log (3 / 2) := by
+    have h := Real.one_sub_inv_le_log_of_pos (by norm_num : (0 : ℝ) < 3 / 2)
+    norm_num at h ⊢
+    linarith
+  have hsq : (Real.log 3 + 2) ^ 2 ≤ 16 := by nlinarith
+  refine ⟨by norm_num, ?_⟩
+  rw [Real.log_exp]
+  linarith
+
+/-- The witness used through its consumer: the residue's lower bound at the window. -/
+theorem corrWindow_witness_at : ∃ x β₁ : ℝ, 9 / 10 ≤ β₁ ∧ β₁ < 1 ∧
+    x ^ 2 / 3 ≤ ‖(x : ℂ) ^ ((β₁ : ℂ) + 1) / ((β₁ : ℂ) * ((β₁ : ℂ) + 1))‖ :=
+  ⟨_, 999 / 1000, by norm_num, by norm_num,
+    Salt.TwinBar.residue_lower (by norm_num) (by norm_num) corrWindow_witness⟩
+
+end MemSCorrWindowWitness
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -2575,3 +2645,6 @@ end Salt.MR
 #audit_axioms Salt.MR.affFullRangeAt_witness Salt.MR.affFullRangeAt_witness_at
 #audit_axioms Salt.MR.primes_lt_three_dvd_two Salt.MR.feasible_witness Salt.MR.feasible_witness_at
 #audit_axioms Salt.MR.lemma4Datum_witness Salt.MR.lemma4Datum_witness_at
+#audit_axioms Salt.MR.memS_witness Salt.MR.memS_witness_at Salt.MR.rlist_two
+#audit_axioms Salt.MR.isViolPrefix_witness Salt.MR.hasExcSq_witness
+#audit_axioms Salt.MR.corrWindow_witness Salt.MR.corrWindow_witness_at
