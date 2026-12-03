@@ -570,7 +570,7 @@ def self_test():
             "-- `w_two` holds at W.lean:1 (written by the pull request)",
             "-- see Z.lean:2 (written by the pull request onto a blank line)"]
         put("S.lean", S2)
-        commit("p1: a line atop X.lean and Y.lean; R.lean renamed; S.lean:5 re-worded; S.lean:7 and :8 written")
+        p1 = commit("p1: a line atop X.lean and Y.lean; R.lean renamed; S.lean:5 re-worded; S.lean:7 and :8 written")
 
         def drive(rev):
             got, sink = {}, []
@@ -607,6 +607,9 @@ def self_test():
               " NAME OTHER on lines this pull request wrote 1 (" in dl[0] and " s in all" in dl[0]
               and sink[-2:] == [LIMITS, DELTA_LIMITS])
         check("the base's temporary worktree is removed", g("worktree", "list", "--porcelain").stdout.count("worktree ") == 1)
+        check("the caller's checkout is never moved: HEAD is still p1 and the tree is clean after the run (the base is read"
+              " in its own worktree, not by a checkout another process could race)",
+              g("rev-parse", "HEAD").stdout.strip() == p1 and g("status", "--porcelain").stdout == "")
         # h2c's control: one line atop a cited file with no re-key reds; the same commit followed by the re-key does not.
         g("checkout", "-q", "-b", "ctl", c1)
         put("X.lean", ["-- one line atop, no re-key"] + X)
