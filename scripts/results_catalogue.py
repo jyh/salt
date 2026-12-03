@@ -627,18 +627,26 @@ FREE_MARKS = {"free": "free-constant", "unread": "free-constant-unread"}
 FREE_SEP = "·"
 
 
+class AmbiguousBaselineKey(Exception):
+    """A baseline key of a marked class names more than one indexed declaration."""
+
+
 def free_marks(decls, rows):
     """(full name -> baseline class, baseline keys of a marked class that match no indexed declaration).
     `rows` is check_free_constants.load_baseline's dict. A key is `<path>::<name as written>`: a declaration
-    matches by its path AND that name, never by the name alone."""
+    matches by its path AND that name, never by the name alone. A marked key that names MORE than one
+    declaration (one short name in two namespaces of one file) raises AmbiguousBaselineKey: the key cannot say
+    which of them the reader classed, and marking both would mark a statement nobody read."""
     by_key = defaultdict(list)
     for n, d in decls.items(): by_key["%s::%s" % (d.path, d.short)].append(n)
-    marked, unmatched = {}, []
+    marked, unmatched, twice = {}, [], []
     for key in sorted(rows):
         cls = rows[key][1]
         if cls not in FREE_MARKS: continue
         if key not in by_key: unmatched.append(key)
+        elif len(by_key[key]) > 1: twice.append("%s is %s" % (key, " and ".join(sorted(by_key[key]))))
         for n in by_key.get(key, ()): marked[n] = cls
+    if twice: raise AmbiguousBaselineKey("; ".join(twice))
     return marked, unmatched
 
 
@@ -1055,6 +1063,25 @@ def self_test() -> int:
         status = "KILLED" if e else "SURVIVED"
         killed += bool(e)
         print("  mutant %-62s %s%s" % (label[:62], status, (" (" + e[0][:60] + ")") if e else ""))
+    # the twin arm: a marked key whose short name is declared twice in its file (two namespaces) refuses the build
+    fx = dict(FIXTURE)
+    fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_c : True := trivial\nend Salt.Fy\n"
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    try:
+        build(fx, sorted(q for q in fx if q.endswith("All.lean")), base)
+        twin = "NOT REFUSED"
+    except AmbiguousBaselineKey as e:
+        twin = str(e)
+    twin_ok = twin == "Salt/Fx/Main.lean::free_c is Salt.Fx.free_c and Salt.Fy.free_c"
+    print("twin arm: %s" % ("ok" if twin_ok else "FAIL (%s)" % twin))
+    # an UNMARKED class may name two declarations: nothing is marked from it, so nothing is refused
+    fx = dict(FIXTURE)
+    fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_o : True := trivial\nend Salt.Fy\n"
+    try:
+        untwin_ok = not check_fixture(fx)
+    except AmbiguousBaselineKey:
+        untwin_ok = False
+    print("twin arm, a class that is not marked: %s" % ("ok" if untwin_ok else "FAIL"))
     # object arm
     oerrs = []
     if objects_for("Salt/Entropy/X.lean", "") != ["entropy"]: oerrs.append("path entropy")
@@ -1063,12 +1090,21 @@ def self_test() -> int:
     if "zeros" in objects_for("Salt/Fx/X.lean", "x ≤ y"): oerrs.append("object mutant: zeros from nothing")
     print("object arm: %s" % ("ok" if not oerrs else oerrs))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
-    return 0 if killed == len(MUTANTS) and not oerrs else 1
+    return 0 if killed == len(MUTANTS) and not oerrs and twin_ok and untwin_ok else 1
+
+
+def refuse_ambiguous(who: str, e) -> int:
+    print("%s: %s: a line of a marked class names more than one declaration (%s) — the page is not generated: "
+          "the key `path::name` cannot tell them apart" % (who, fc.BASELINE, e), file=sys.stderr)
+    return 2
 
 
 def main(argv):
     if "--self-test" in argv: return self_test()
-    page, rows, rc = generate()
+    try:
+        page, rows, rc = generate()
+    except AmbiguousBaselineKey as e:
+        return refuse_ambiguous("results_catalogue", e)
     if "--check" in argv:
         try:
             cur = open(os.path.join(REPO, PAGE), encoding="utf-8").read()

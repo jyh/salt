@@ -1171,7 +1171,10 @@ def self_test() -> int:
 
 def main(argv):
     if "--self-test" in argv: return self_test()
-    page, tsv, B = generate()
+    try:
+        page, tsv, B = generate()
+    except rc.AmbiguousBaselineKey as e:
+        return rc.refuse_ambiguous("methods_catalogue", e)
     if "--check" in argv:
         bad = []
         for P, want in CONTROLS:
