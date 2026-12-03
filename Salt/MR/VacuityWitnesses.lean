@@ -2145,6 +2145,40 @@ theorem m4RowDatumAtAZ_four_at (Ad zd : ℕ) (M : ℕ) :
 
 end RowFamilies
 
+/-! ## Batch 18: the ratified arithmetic frame `DoorArithFrame`
+
+Every field is a numeral about `(M, H, j, X, C₁, M₀, K)`. At `H = s15WitFloor`
+(`50 ≤ log log H ≤ 69.315`), `X = e^(e^700000)` (`log log X = 700000`), `M = 1`, `K = C₁ = 0`,
+`M₀ = 60000`, `j = 2000` they hold with room. The arm is `7000·69.315 + 125000 ≤ 700000`, the
+anchor `1240 ≤ 3.9·10⁹`, the window `e·16774 ≤ 60000`, and the floor `1824 ≤ 2000`. -/
+
+section ArithFrame
+
+/-- **`DoorArithFrame` holds** at `M = 1`, `H = s15WitFloor`, `j = 2000`, `X = e^(e^700000)`,
+`C₁ = 0`, `M₀ = 60000`, `K = 0`. -/
+theorem doorArithFrame_witness :
+    DoorArithFrame 1 s15WitFloor 2000 (Real.exp (Real.exp 700000)) 0 60000 0 := by
+  have hlam0 := s15WitFloor_loglog_ge
+  have hlam := s15WitFloor_loglog_le
+  have hL := s15WitFloor_log_ge
+  have hXX : Real.log (Real.log (Real.exp (Real.exp 700000))) = 700000 := by
+    rw [Real.log_exp, Real.log_exp]
+  have he : Real.exp 1 < 3 := lt_trans Real.exp_one_lt_d9 (by norm_num)
+  refine ⟨le_rfl, ?_, ?_, hlam0, le_rfl, ?_, ?_, le_rfl, ?_, ?_⟩
+  · rw [Real.log_exp]; exact (Real.exp_pos _).le
+  · have h0 : (0 : ℝ) ≤ (10 : ℝ) ^ 30 := by norm_num
+    linarith
+  · rw [hXX]; linarith
+  · rw [Nat.log_one_right]; push_cast; linarith
+  · rw [hXX, zero_add, Real.log_one]
+    have hS0 :
+        0 ≤ 700000 / 45 + 14 * Real.log (Real.log ((s15WitFloor : ℕ) : ℝ)) + 2 * 0 + 248 := by
+      linarith
+    nlinarith [mul_le_mul_of_nonneg_right he.le hS0]
+  · push_cast; linarith
+
+end ArithFrame
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -2248,3 +2282,4 @@ end Salt.MR
 #audit_axioms Salt.MR.m4RowDatumAt_L_four_at Salt.MR.m4RowDatumAt_L_gk_four
 #audit_axioms Salt.MR.m4RowDatumAt_L_gk_four_at Salt.MR.m4RowDatumAtAZ_four
 #audit_axioms Salt.MR.m4RowDatumAtAZ_four_at
+#audit_axioms Salt.MR.doorArithFrame_witness
