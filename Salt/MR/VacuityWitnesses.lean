@@ -26,6 +26,13 @@ import Salt.TwinBar.ParityWall
 import Salt.MaynardK.ICRel
 import Salt.MaynardK.JMainSplit
 import Salt.MaynardK.F1
+import Salt.MR.M4CoprimeSupply
+import Salt.MR.M4BaseNarrow
+import Salt.MR.M4Join
+import Salt.MR.M4Dyadic
+import Salt.MR.M4NonCoprime
+import Salt.MR.M4WaveClosed
+import Salt.Maynard.GehSW
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -250,6 +257,229 @@ theorem mvJMainSplitGen_witness_at : ∃ c : ℝ, 0 ≤ c := by
 radius `0`, a degenerate point of a predicate of data. -/
 theorem nearRat_witness : NearRat 1 0 0 := ⟨0, 1, Nat.one_pos, by norm_num, by simp⟩
 
+/-! ### Batch 3 (row 423): the estimate leaves
+
+Six `M4` row families bound a normalised short-sum mean square by a grade `MS`. Each holds at EVERY
+regime with the trivial grade `MS = 4`, from 1-bounded coefficients alone
+(`meanSq_shortSum_le_four`), so these witnesses are not at a degenerate parameter. What the corpus
+leaves open is a grade below that, the saving its consumers need; no witness here says anything
+about it. Each witness is used (`…_at`) at the regime's own floor `H = Hlo`, where its hidden
+hypotheses hold at every regime.
+
+`SmallQTypeII` is different: its content is a `(log x)^(-A)` saving at every `A`, which has no
+trivial grade. Its witness sits where the Type-II datum vanishes (`V x = 2x`, so no divisor of a
+block element exceeds `V x`), the corpus's own route for `SWAt` (`swat_zero_family`). That point is
+degenerate. The open case, `V x` below the block's top `2 M x`, is the flagged Siegel–Walfisz
+floor of `Salt/Maynard/GehSW.lean`. The witness is used (`swAt_typeIIData_vanishing`) through its
+one consumer, whose other hypotheses all hold there. -/
+
+section EstimateLeaves
+
+open MeasureTheory Salt.Entropy.Chowla
+
+/-- **The trivial grade**: the normalised mean square over `[X, 2X]` of a 1-bounded datum's short
+sums of integer length `h` is at most `4`, since `‖shortSum‖ ≤ h + 1 ≤ 2h` (`norm_shortSum_le`).
+At `h = 0` and at `X = 0` the normalisers are `0` in Lean and the bound is `0 ≤ 4`. -/
+theorem meanSq_shortSum_le_four {a : ℕ → ℂ} (ha : ∀ m, ‖a m‖ ≤ 1) (s0 : Finset ℕ) {X : ℝ}
+    (hX : 0 ≤ X) (h : ℕ) :
+    1 / X * (∫ y in X..(2 * X), ‖((1 / (h : ℝ) : ℝ) : ℂ) * shortSum a s0 y (h : ℝ)‖ ^ 2) ≤ 4 := by
+  have hpt : ∀ y ∈ Set.uIoc X (2 * X),
+      ‖‖((1 / (h : ℝ) : ℝ) : ℂ) * shortSum a s0 y (h : ℝ)‖ ^ 2‖ ≤ 4 := by
+    intro y hy
+    rw [Set.uIoc_of_le (by linarith)] at hy
+    have hy0 : 0 ≤ y := le_trans hX (le_of_lt hy.1)
+    rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), norm_mul]
+    rcases Nat.eq_zero_or_pos h with rfl | hpos
+    · simp
+    · have hh : (1 : ℝ) ≤ h := by exact_mod_cast hpos
+      have hS := norm_shortSum_le ha s0 hy0 (Nat.cast_nonneg h)
+      have hn : ‖((1 / (h : ℝ) : ℝ) : ℂ)‖ = 1 / (h : ℝ) := by
+        rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+      rw [hn]
+      have hb : 1 / (h : ℝ) * ‖shortSum a s0 y (h : ℝ)‖ ≤ 2 := by
+        rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ (by linarith)]
+        linarith
+      have h0 : 0 ≤ 1 / (h : ℝ) * ‖shortSum a s0 y (h : ℝ)‖ := by positivity
+      nlinarith
+  have hint := intervalIntegral.norm_integral_le_of_norm_le_const hpt
+  rw [show 2 * X - X = X by ring, abs_of_nonneg hX] at hint
+  set I := ∫ y in X..(2 * X), ‖((1 / (h : ℝ) : ℝ) : ℂ) * shortSum a s0 y (h : ℝ)‖ ^ 2
+  have hle : I ≤ 4 * X := le_trans (le_abs_self I) (by rwa [← Real.norm_eq_abs])
+  rcases eq_or_lt_of_le hX with h0 | hpos
+  · rw [← h0]; simp
+  · calc 1 / X * I ≤ 1 / X * (4 * X) := mul_le_mul_of_nonneg_left hle (by positivity)
+      _ = 4 := by field_simp
+
+/-- The door's phased datum is 1-bounded when its coefficients are: `e(αm)` has norm `1`. -/
+theorem norm_doorCoeffPhase_le_one {c : ℕ → ℂ} (hc : ∀ m, ‖c m‖ ≤ 1) (α : ℝ) (m : ℕ) :
+    ‖doorCoeffPhase c α m‖ ≤ 1 := by
+  simp only [doorCoeffPhase]
+  have he : ‖Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (α : ℂ) * ((m : ℕ) : ℂ))‖ = 1 := by
+    rw [show 2 * (Real.pi : ℂ) * Complex.I * (α : ℂ) * ((m : ℕ) : ℂ)
+        = ((2 * Real.pi * α * m : ℝ) : ℂ) * Complex.I by push_cast; ring]
+    exact Complex.norm_exp_ofReal_mul_I _
+  rw [norm_mul, he, mul_one]
+  exact hc m
+
+/-- `M4ChiFreeRowMeanSq` holds at every regime and every `M`, at the trivial grade `4`. -/
+theorem m4ChiFreeRowMeanSq_four (R : ChowlaRegime) (M : ℕ) :
+    M4ChiFreeRowMeanSq R M (fun _ _ => 4) := by
+  intro H _ _ L _ q _ _ χ j _ A _ s _
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one χ M) _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `M4ChiFreeRowMeanSq_gk` holds at every lever, regime and `M`, at the trivial grade `4`. -/
+theorem m4ChiFreeRowMeanSq_gk_four (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
+    M4ChiFreeRowMeanSq_gk K R M (fun _ _ => 4) := by
+  intro H _ _ L _ q _ _ χ j _ A _ s _
+  exact meanSq_shortSum_le_four (fun m => norm_memSCoeff_le_one (norm_liouChi_le_one χ) _ _ 2 m)
+    _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `M4ChiFreeRowMeanSqN` holds at every regime, `M` and base floor `Φ`, at the trivial grade
+`4`. -/
+theorem m4ChiFreeRowMeanSqN_four (R : ChowlaRegime) (M : ℕ) (Φ : ℕ → ℝ) :
+    M4ChiFreeRowMeanSqN R M (fun _ _ => 4) Φ := by
+  intro H _ _ L _ q _ _ χ j _ A _ _ s _
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one χ M) _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `M4ChiFreeRowMeanSqN_gk` holds at every lever, regime, `M` and `Φ`, at the trivial grade `4`. -/
+theorem m4ChiFreeRowMeanSqN_gk_four (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Φ : ℕ → ℝ) :
+    M4ChiFreeRowMeanSqN_gk K R M (fun _ _ => 4) Φ := by
+  intro H _ _ L _ q _ _ χ j _ A _ _ s _
+  exact meanSq_shortSum_le_four (fun m => norm_memSCoeff_le_one (norm_liouChi_le_one χ) _ _ 2 m)
+    _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `M4RowMeanSq` holds at every regime, `M` and ladder depth `k`, at the trivial grade `4`. -/
+theorem m4RowMeanSq_four (R : ChowlaRegime) (M k : ℕ) : M4RowMeanSq R M k (fun _ => 4) := by
+  intro H _ _ α _ i _
+  exact meanSq_shortSum_le_four
+    (norm_doorCoeffPhase_le_one (norm_doorSievedCoeff_le_one M) α) _ (Nat.cast_nonneg _) H
+
+/-- `M4RowMeanSq_gk` holds at every lever, regime, `M` and `k`, at the trivial grade `4`. -/
+theorem m4RowMeanSq_gk_four (K : ℕ) (R : ChowlaRegime) (M k : ℕ) :
+    M4RowMeanSq_gk K R M k (fun _ => 4) := by
+  intro H _ _ α _ i _
+  exact meanSq_shortSum_le_four
+    (norm_doorCoeffPhase_le_one (norm_doorSievedCoeff_le_one_gk K M) α) _ (Nat.cast_nonneg _) H
+
+/-- `m4ChiFreeRowMeanSq_four` USED at the regime's floor: `H = Hlo`, `L = 0`, the trivial character
+of modulus `1` (`1 ≤ arcDen 12 Hlo`, `one_le_arcDen_of_regime`), `j = 0`, `A = 1`, `s = 0`. -/
+theorem m4ChiFreeRowMeanSq_four_at (R : ChowlaRegime) (M : ℕ) :
+    1 / ((1 + 0 : ℕ) : ℝ)
+        * (∫ y in ((1 + 0 : ℕ) : ℝ)..(2 * ((1 + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (1 + 0)) ((1 + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4ChiFreeRowMeanSq_four R M R.Hlo le_rfl R.hHlohi 0 (Nat.zero_le _) 1 one_pos
+    (by exact_mod_cast one_le_arcDen_of_regime (R := R) le_rfl) 1 0 (by simp) 1 one_pos 0 le_rfl
+
+/-- `m4ChiFreeRowMeanSq_gk_four` USED at the same point, lever `K = 0`. -/
+theorem m4ChiFreeRowMeanSq_gk_four_at (R : ChowlaRegime) (M : ℕ) :
+    1 / ((1 + 0 : ℕ) : ℝ)
+        * (∫ y in ((1 + 0 : ℕ) : ℝ)..(2 * ((1 + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff_gk 0 (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (1 + 0)) ((1 + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4ChiFreeRowMeanSq_gk_four 0 R M R.Hlo le_rfl R.hHlohi 0 (Nat.zero_le _) 1 one_pos
+    (by exact_mod_cast one_le_arcDen_of_regime (R := R) le_rfl) 1 0 (by simp) 1 one_pos 0 le_rfl
+
+/-- `m4ChiFreeRowMeanSqN_four` USED at the same point, for every `Φ`: the narrowing
+`Φ Hlo · 0 ≤ 1` holds since `L = 0`. -/
+theorem m4ChiFreeRowMeanSqN_four_at (R : ChowlaRegime) (M : ℕ) (Φ : ℕ → ℝ) :
+    1 / ((1 + 0 : ℕ) : ℝ)
+        * (∫ y in ((1 + 0 : ℕ) : ℝ)..(2 * ((1 + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (1 + 0)) ((1 + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4ChiFreeRowMeanSqN_four R M Φ R.Hlo le_rfl R.hHlohi 0 (Nat.zero_le _) 1 one_pos
+    (by exact_mod_cast one_le_arcDen_of_regime (R := R) le_rfl) 1 0 (by simp) 1 one_pos
+    (by simp) 0 le_rfl
+
+/-- `m4ChiFreeRowMeanSqN_gk_four` USED at the same point, lever `K = 0`, for every `Φ`. -/
+theorem m4ChiFreeRowMeanSqN_gk_four_at (R : ChowlaRegime) (M : ℕ) (Φ : ℕ → ℝ) :
+    1 / ((1 + 0 : ℕ) : ℝ)
+        * (∫ y in ((1 + 0 : ℕ) : ℝ)..(2 * ((1 + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff_gk 0 (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (1 + 0)) ((1 + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4ChiFreeRowMeanSqN_gk_four 0 R M Φ R.Hlo le_rfl R.hHlohi 0 (Nat.zero_le _) 1 one_pos
+    (by exact_mod_cast one_le_arcDen_of_regime (R := R) le_rfl) 1 0 (by simp) 1 one_pos
+    (by simp) 0 le_rfl
+
+/-- `m4RowMeanSq_four` USED at the regime's floor `H = Hlo`, frequency `α = 0` (near the rational
+`0/1`: `nearRatTight_zero`), depth `k = 1`, block `i = 0`. -/
+theorem m4RowMeanSq_four_at (R : ChowlaRegime) (M : ℕ) :
+    1 / (doorLadder R.x R.Hlo (0 + 1) : ℝ)
+        * (∫ y in (doorLadder R.x R.Hlo (0 + 1) : ℝ)..(2 * (doorLadder R.x R.Hlo (0 + 1) : ℝ)),
+            ‖((1 / (R.Hlo : ℝ) : ℝ) : ℂ)
+                * shortSum (doorCoeffPhase (doorSievedCoeff M) 0)
+                    (seamS0 (2 * doorLadder R.x R.Hlo (0 + 1))
+                      (doorLadder R.x R.Hlo (0 + 1) : ℝ)) y (R.Hlo : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4RowMeanSq_four R M 1 R.Hlo le_rfl R.hHlohi 0
+    (nearRatTight_zero (one_le_arcDen_of_regime (R := R) le_rfl)) 0 one_pos
+
+/-- `m4RowMeanSq_gk_four` USED at the same point, lever `K = 0`. -/
+theorem m4RowMeanSq_gk_four_at (R : ChowlaRegime) (M : ℕ) :
+    1 / (doorLadder R.x R.Hlo (0 + 1) : ℝ)
+        * (∫ y in (doorLadder R.x R.Hlo (0 + 1) : ℝ)..(2 * (doorLadder R.x R.Hlo (0 + 1) : ℝ)),
+            ‖((1 / (R.Hlo : ℝ) : ℝ) : ℂ)
+                * shortSum (doorCoeffPhase (doorSievedCoeff_gk 0 M) 0)
+                    (seamS0 (2 * doorLadder R.x R.Hlo (0 + 1))
+                      (doorLadder R.x R.Hlo (0 + 1) : ℝ)) y (R.Hlo : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4RowMeanSq_gk_four 0 R M 1 R.Hlo le_rfl R.hHlohi 0
+    (nearRatTight_zero (one_le_arcDen_of_regime (R := R) le_rfl)) 0 one_pos
+
+end EstimateLeaves
+
+/-- `SmallQTypeII` holds where the Type-II datum vanishes: `M x = x`, `V x = 2x`. Every element `n`
+of the block `(x, 2x]` has its divisors `≤ n ≤ 2x`, so none exceeds `V x` and `typeIIData` is `0`
+there; the discrepancy of the zero weight is `0` (`seqDiscrepancy_const_zero`), so `K = 0` serves at
+every `A`. A degenerate point: the open case is `V x < 2 M x`. -/
+theorem smallQTypeII_vanishing (j : ℕ) :
+    Salt.Maynard.SmallQTypeII (fun x => x) (fun x => 2 * x) j := by
+  intro A _
+  refine ⟨0, le_rfl, fun x r q _ _ _ _ _ => ?_⟩
+  have hz : (fun n => if Nat.Coprime n r then
+        (if n ∈ Finset.Ioc x (2 * x) then Salt.LS.typeIIData (2 * x) n else 0) else 0)
+      = fun _ => (0 : ℝ) := by
+    funext n
+    by_cases hc : Nat.Coprime n r
+    · by_cases hn : n ∈ Finset.Ioc x (2 * x)
+      · rw [if_pos hc, if_pos hn]
+        unfold Salt.LS.typeIIData
+        refine Finset.sum_eq_zero fun c hcd => ?_
+        simp only [Finset.mem_filter, Nat.mem_divisors] at hcd
+        rw [Finset.mem_Ioc] at hn
+        have hcn : c ≤ n := Nat.le_of_dvd (by omega) hcd.1.1
+        exfalso
+        omega
+      · rw [if_pos hc, if_neg hn]
+    · rw [if_neg hc]
+  beta_reduce
+  rw [hz, seqDiscrepancy_const_zero]
+  simp
+
+/-- `smallQTypeII_vanishing` USED through its one consumer, `swAt_typeIIData`, at `ε₀ = 1`: the
+window `x^1 ≤ x ≤ x` and the threshold `x^(1/3) ≤ x ≤ 2x` hold at every `x ≥ 2`. -/
+theorem swAt_typeIIData_vanishing :
+    SWAt (fun x m => if m ∈ Finset.Ioc x (2 * x) then Salt.LS.typeIIData (2 * x) m else 0)
+      (fun x => x) :=
+  Salt.Maynard.swAt_typeIIData (fun x => x) (fun x => 2 * x) (ε₀ := 1) one_pos
+    (fun x _ => by simp) (fun x _ => le_rfl)
+    (fun x hx => by
+      have hx1 : (1 : ℝ) ≤ (x : ℝ) := by exact_mod_cast (show 1 ≤ x by omega)
+      have h13 : (x : ℝ) ^ ((1 : ℝ) / 3) ≤ (x : ℝ) ^ (1 : ℝ) :=
+        Real.rpow_le_rpow_of_exponent_le hx1 (by norm_num)
+      rw [Real.rpow_one] at h13
+      push_cast
+      linarith)
+    (smallQTypeII_vanishing 3)
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -268,3 +498,11 @@ end Salt.MR
 #audit_axioms Salt.MR.nearRat_witness
 #audit_axioms Salt.MR.maynardK_hyps_six Salt.MR.innerContractRelGen_witness_at
 #audit_axioms Salt.MR.mvJMainSplitGen_witness_at
+#audit_axioms Salt.MR.meanSq_shortSum_le_four Salt.MR.norm_doorCoeffPhase_le_one
+#audit_axioms Salt.MR.m4ChiFreeRowMeanSq_four Salt.MR.m4ChiFreeRowMeanSq_gk_four
+#audit_axioms Salt.MR.m4ChiFreeRowMeanSqN_four Salt.MR.m4ChiFreeRowMeanSqN_gk_four
+#audit_axioms Salt.MR.m4RowMeanSq_four Salt.MR.m4RowMeanSq_gk_four
+#audit_axioms Salt.MR.m4ChiFreeRowMeanSq_four_at Salt.MR.m4ChiFreeRowMeanSq_gk_four_at
+#audit_axioms Salt.MR.m4ChiFreeRowMeanSqN_four_at Salt.MR.m4ChiFreeRowMeanSqN_gk_four_at
+#audit_axioms Salt.MR.m4RowMeanSq_four_at Salt.MR.m4RowMeanSq_gk_four_at
+#audit_axioms Salt.MR.smallQTypeII_vanishing Salt.MR.swAt_typeIIData_vanishing
