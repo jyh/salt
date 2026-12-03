@@ -16,7 +16,10 @@ WHAT IS READ. Every `.lean` file under the root (directories whose name starts w
 two forms only:
   NAMED  `Name` (`File.lean:N`)      a backticked name, then a parenthesised file and line; also WRAPPED: the
          name ends its line and the parenthesis opens the next one (after a leading `--` or `>`); printed at
-         the name's line
+         the name's line. Also with a REMARK: `Name` (`File.lean:N`, a remark) or (`File.lean:N`; a remark):
+         after the number a `,` or a `;`; the remark may run on to the next line, and the cite may be wrapped
+         as above. A second line number after the comma (`, :M` or `,12`, backticked or not, after any white
+         space, on the line or the next) is a list, not a remark, and is not read.
   BARE   `Name` (`:N`) or `Name` (:N)  in the rest of the line of a `File.lean:N` cite (named or not) and the 3
          lines after it, up to a blank line or the next `File.lean:N`; it belongs to that cite's file.
          A PAIR `A` / `B` (`:N` / `:M`) is two members, A at N and B at M.
@@ -33,8 +36,12 @@ THE TEST. With K a keyword line of the name in the cited file:
   OFF      neither: rc 1. Fix the number, or pin the cite if its author meant that line.
   not judged: the file is another project's (a path with directories that no file here ends with, or a leaf
            no file here has), several files share a bare leaf and not exactly one declares the name, or no
-           declaration line of the cited file has the name (a structure field, a binder, a suffix, a rename).
-           Counted, never OFF.
+           declaration line of the cited file has the name (NOT-DECLARED: a structure field, a binder, a
+           suffix, a rename; another project's file cited by a bare leaf that a file here shares; a member
+           that belongs to another file than the last one cited before it; a word before the parenthesis
+           that is not the cite's subject). Counted, never OFF. A NOT-DECLARED cite whose name another file
+           here declares is counted beside it and printed by --verbose (`ELSEWHERE`, with that file and
+           line): a candidate for a reader, not a verdict, since a field or a binder can share a name.
 
 THE PINS FILE (scripts/cite_anchor_pins.tsv; tab-separated; `#` lines are comments):
   citing <TAB> cited <TAB> name <TAB> offset <TAB> class <TAB> note
@@ -49,15 +56,27 @@ THE PINS FILE (scripts/cite_anchor_pins.tsv; tab-separated; `#` lines are commen
 A row that covers no cite is printed (`UNUSED`) and does not fail: the change that paid it may be another one.
 THE RATCHET (--base REV): the pins file may not have MORE rows than at REV. A new cite follows the convention
 (the keyword line); a pinned cite whose declaration grew is re-pinned by editing its row, never by a new one.
-If REV has no pins file the ratchet starts here.
+If REV has no pins file the ratchet starts here. ONE growth is not ratcheted: a row that covers a cite, off its
+keyword line, that STOOD AT REV and that the reader AT REV, run on this tree, does not read. A reader that reads
+more cites may need rows for cites that were always there; a new cite, or a cite the old reader read, buys none.
+When the pins file grew, the gate runs REV's own copy of this file over this tree (`git show
+REV:scripts/check_cite_anchor.py`; nothing else is run), takes the cites it does not read whose own line, stripped,
+is a line of REV's copy of the citing file (a cite on a line written or reworded in this change is a new cite; so
+is every cite of a file renamed in it), matches each added row to ONE such cite by citing file, cited file, name
+and offset (a `*` row matches none), and
+prints `RATCHET not applied` with both row counts when every row of the growth is matched; otherwise it fails and
+prints how many were. A copy at REV that cannot be read or run waives nothing; a REV with no copy read nothing.
+Every other test stands either way.
 
 LIMITS, printed beside every verdict: a plain `File.lean:N` with no backticked name is not read, nor is a range
-or a list inside the parentheses, nor a REMARK after the number (`Name` (`File.lean:N`, a remark): a cite of that
-shape can stand off its declaration unseen), nor a cite wrapped anywhere but between the name and the parenthesis.
-Every `Name` (`File.lean:N` on one line whose parenthesis does not close right after the number is COUNTED and
+or a list inside the parentheses, nor text after the number that no `,` or `;` opens (a dash, a colon, `'s`),
+nor a remark that begins with a digit or a `:` (it reads as a list), nor a cite wrapped anywhere but between the
+name and the parenthesis. Every `Name` (`File.lean:N` on one line whose parenthesis does not close right after the
+number and that is not read as a cite with a remark is COUNTED and
 printed above the verdict (`not read: K`; with --verbose one line each); none is classified. Names outside [A-Za-z0-9_.'!?] and the
 subscript digits are not read; the not-judged cites are counted and not examined; a row traded for another keeps
-the count and passes the ratchet (the diff of the pins file is what a reader reads); text only, no elaboration.
+the count and passes the ratchet, and a growth that is not ratcheted is matched by key, never by reading the
+sentence (either way the diff of the pins file is what a reader reads); text only, no elaboration.
 The two forms and the classes follow the name-anchored census of 2026-12-02; this file's own text is not read.
 """
 import collections
@@ -78,14 +97,19 @@ NAMED = re.compile(r"`(" + NAME + r")`\s*\(`?([A-Za-z0-9_./-]+\.lean):(\d+)`?\)"
 PLAIN = re.compile(r"([A-Za-z0-9_./-]+\.lean)`?:(\d+)")
 BARE = re.compile(r"`(" + NAME + r")`\s*\(`?:(\d+)(?![0-9:])")
 CONT = re.compile(r"^\s*(?:--|>)?\s*")
-# a NAMED opening whose parenthesis does not close right after the number (a remark, a range or a list follows, or
-# the line ends): not read, counted. The lookahead spans the digits, so a shorter match of the number cannot pass it.
+# a NAMED opening whose parenthesis does not close right after the number (a range, a list or other text follows, or
+# the line ends): counted as not read unless REMARK reads it. The lookahead spans the digits, so a shorter match of
+# the number cannot pass it.
 UNREAD = re.compile(r"`(" + NAME + r")`\s*\(`?([A-Za-z0-9_./-]+\.lean):(\d+)(?!\d*`?\))")
+# a NAMED cite with a REMARK: after the number (and its backtick) a `,` or a `;`, and what follows it is not a second
+# line number (`:M`, `` `:M` `` or a digit, after any white space: that is a list, which is not read).
+REMARK = re.compile(r"`(" + NAME + r")`\s*\(`?([A-Za-z0-9_./-]+\.lean):(\d+)`?[,;](?!\s*`?:?\d)")
 PAIR = re.compile(r"`(" + NAME + r")`\s*/\s*`(" + NAME + r")`\s*\(`?:(\d+)`?\s*/\s*`?:(\d+)(?![0-9:])")
-LIMITS = ("LIMITS: a plain `File.lean:N` without a backticked name, a range, a list or a remark after the number inside "
-          "the parentheses (`Name` (`File.lean:N`, a remark)) and a cite wrapped elsewhere than between the name and the "
-          "parenthesis are not read; the one-line cites whose parenthesis holds more than the file and line are counted "
-          "above (`not read`) and never judged; not-judged cites are counted, not examined; text only")
+LIMITS = ("LIMITS: a plain `File.lean:N` without a backticked name, a range or a list inside the parentheses, text after "
+          "the number that no `,` or `;` opens, a remark that begins with a digit or a `:` and a cite wrapped elsewhere "
+          "than between the name and the parenthesis are not read; the one-line cites among them are counted above "
+          "(`not read`) and never judged; not-judged cites are counted, not examined (those whose name another file "
+          "declares are candidates only); text only")
 
 
 def last(name):
@@ -173,9 +197,17 @@ def classify(tree, path, name, n):
     return "OFFSET", f, tuple(sorted(n - k for k in ks))
 
 
-def scan(root, skip=()):
+def with_next(L, i):
+    """(head, ext): line i without its trailing white space, and the same followed by a space and the next line
+    (its leading `--` or `>` dropped). A REMARK match in ext belongs to line i when it STARTS inside head."""
+    head = L[i].rstrip()
+    nxt = L[i + 1][CONT.match(L[i + 1]).end():] if i + 1 < len(L) else ""
+    return head, (head + " " + nxt).rstrip()
+
+
+def scan(root, skip=(), tree=None):
     """Every cite of the two forms: (citing, line, form, name, n, status, cited file, offsets, path as written)."""
-    tree, rows = Tree(root), []
+    tree, rows = tree or Tree(root), []
     for rel in tree.files:
         if rel in skip:
             continue
@@ -185,6 +217,12 @@ def scan(root, skip=()):
                 name, path, n = m.group(1), m.group(2), int(m.group(3))
                 st, f, offs = classify(tree, path, name, n)
                 rows.append((rel, i + 1, "NAMED", name, n, st, f, offs, path))
+            head, ext = with_next(L, i)
+            for m in REMARK.finditer(ext):
+                if m.start() < len(head):
+                    name, path, n = m.group(1), m.group(2), int(m.group(3))
+                    st, f, offs = classify(tree, path, name, n)
+                    rows.append((rel, i + 1, "NAMED", name, n, st, f, offs, path))
             if i + 1 < len(L) and line.rstrip().endswith("`"):
                 head = line.rstrip()
                 joined = head + " " + L[i + 1][CONT.match(L[i + 1]).end():]
@@ -218,17 +256,42 @@ def scan(root, skip=()):
     return rows
 
 
-def unread(root, skip=()):
+def unread(root, skip=(), tree=None):
     """(citing, line, name, path as written, n): every `Name` (`File.lean:N` on one line whose parenthesis does not
-    close right after the number. Counted beside the verdict; never classified, never judged."""
-    tree, rows = Tree(root), []
+    close right after the number and that is not read as a cite with a remark. Counted beside the verdict; never
+    classified, never judged."""
+    tree, rows = tree or Tree(root), []
     for rel in tree.files:
         if rel in skip:
             continue
-        for i, line in enumerate(tree.lines(rel)):
+        L = tree.lines(rel)
+        for i, line in enumerate(L):
+            head, ext = with_next(L, i)
+            read = {m.start() for m in REMARK.finditer(ext) if m.start() < len(head)}
             for m in UNREAD.finditer(line):
-                rows.append((rel, i + 1, m.group(1), m.group(2), int(m.group(3))))
+                if m.start() not in read:
+                    rows.append((rel, i + 1, m.group(1), m.group(2), int(m.group(3))))
     return rows
+
+
+def elsewhere(tree, cites):
+    """[(cite, [(file, keyword lines), ...])]: each NOT-DECLARED cite whose name (last component) some OTHER file
+    under the root declares. Counted beside NOT-DECLARED; never judged (a field or a binder can share a name)."""
+    nd = [r for r in cites if r[5] == "NOT-DECLARED"]
+    names = sorted({last(r[3]) for r in nd})
+    if not names:
+        return []
+    quick = re.compile(r"(?:theorem|lemma|def|abbrev|structure|class|instance|inductive|opaque|axiom)\s+"
+                       r"(?:[^\s:({\[]*\.)?(?:" + "|".join(re.escape(n) for n in names) + r")(?![^\s:({\[])")
+    where = collections.defaultdict(list)
+    for rel in tree.files:
+        if quick.search("\n".join(tree.lines(rel))):
+            d = tree.decls(rel)
+            for n in names:
+                if n in d:
+                    where[n].append((rel, d[n]))
+    # the cited file itself is never among them: NOT-DECLARED says it has no keyword line of the name
+    return [(r, where[last(r[3])]) for r in nd if where.get(last(r[3]))]
 
 
 def parse_pins(text):
@@ -312,9 +375,66 @@ def fmt(r, tree_note=""):
     return f"{citing}:{ln}  {form} `{name}` ({where}:{n}){tail}{tree_note}"
 
 
-def run(root, pins_text, base_text=False, verbose=False, listing=False, out=print):
-    """The gate on a tree. base_text False: no ratchet asked. Returns the rc."""
-    cites = scan(root, skip=("scripts/check_cite_anchor.py",))
+def base_reader_cites(root, rev):
+    """(SEEN, WHY, HAD). SEEN: the cites the copy of this file AT REV reads on THIS tree, as a set of (citing file,
+    line, name, number). REV has no copy: an empty set, it read nothing. REV has one that cannot be read or run
+    here: SEEN is None and WHY the reason, and the caller waives nothing. HAD(citing file, line text): is that
+    stripped text a line of REV's copy of the citing file (False when REV has no such file)? Called after show_base,
+    which has checked REV."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    path = "scripts/check_cite_anchor.py"
+    at_rev = {}
+
+    def had(citing, text):
+        if citing not in at_rev:
+            q = subprocess.run(["git", "-C", root, "show", f"{rev}:{citing}"], capture_output=True, env=env)
+            at_rev[citing] = ({x.strip() for x in q.stdout.decode("utf-8", "replace").split("\n")}
+                              if q.returncode == 0 else set())
+        return text in at_rev[citing]
+
+    ls = subprocess.run(["git", "-C", root, "ls-tree", "--name-only", rev, "--", path], capture_output=True, env=env)
+    if ls.returncode != 0:
+        return None, f"git ls-tree {rev} failed", None
+    if not ls.stdout.strip():
+        return set(), None, had
+    p = subprocess.run(["git", "-C", root, "show", f"{rev}:{path}"], capture_output=True, env=env)
+    if p.returncode != 0:
+        return None, f"git show {rev}:{path} failed", None
+    ns = {"__name__": "check_cite_anchor_at_base", "__file__": os.path.abspath(__file__)}
+    try:
+        exec(compile(p.stdout.decode("utf-8"), f"{rev}:{path}", "exec"), ns)
+        return {(r[0], r[1], r[3], r[4]) for r in ns["scan"](root)}, None, had
+    except (Exception, SystemExit) as e:        # another version of this program: any failure of it waives nothing
+        return None, f"{type(e).__name__}: {e}", None
+
+
+def covered_growth(cites, head_rows, base_rows, seen, stood):
+    """(GROWTH, COVERED). GROWTH: how many more rows the pins file has than at the base. COVERED: how many of the rows
+    it GAINED (a multiset of citing, cited, name, offset) are each matched to ONE cite that stands off its keyword
+    line, that the base's reader does not read (SEEN, as base_reader_cites gives it) and that STOOD at the base
+    (STOOD(cite): its own line is a line of the base's copy of the citing file). A cite is matched once; a `*`
+    row is matched to none, since `*` is no cite's offset and nothing says which cite it is for."""
+    key = lambda p: (p[0], p[1], p[2], p[3])
+    gained = collections.Counter(map(key, head_rows))
+    gained.subtract(collections.Counter(map(key, base_rows)))
+    fresh = [r for r in cites if r[5] == "OFFSET" and (r[0], r[1], r[3], r[4]) not in seen and stood(r)]
+    used, covered = set(), 0
+    for k in sorted((k for k, n in gained.items() if n > 0), key=lambda k: tuple(map(str, k))):
+        for _ in range(gained[k]):
+            j = next((j for j, r in enumerate(fresh)
+                      if j not in used and (r[0], r[6], last(r[3])) == k[:3] and k[3] in r[7]), None)
+            if j is not None:
+                used.add(j)
+                covered += 1
+    return len(head_rows) - len(base_rows), covered
+
+
+def run(root, pins_text, base_text=False, verbose=False, listing=False, out=print, base_read=None):
+    """The gate on a tree. base_text False: no ratchet asked. base_read: what the base's reader reads here, as
+    base_reader_cites returns it, or a callable that returns that (called only if the pins file grew), or the bare
+    set (a fixture's: every cite is then taken to have stood at the base); None: nothing is waived. Returns the rc."""
+    tree = Tree(root)
+    cites = scan(root, tree=tree)
     pins, errs = parse_pins(pins_text) if pins_text is not None else ([], [])
     off, pinned, unused = judge(cites, pins)
     t = collections.Counter(r[5] for r in cites)
@@ -333,37 +453,169 @@ def run(root, pins_text, base_text=False, verbose=False, listing=False, out=prin
         for r in cites:
             if r[5] in ("NOT-DECLARED", "FOREIGN", "AMBIGUOUS"):
                 out(f"{r[5]:13s} " + fmt(r))
+    ew = elsewhere(tree, cites)
+    if verbose:
+        for r, hits in ew:
+            out("ELSEWHERE     " + fmt(r) + "  declared at " + "; ".join(
+                f"{rel}:{','.join(map(str, ks))}" for rel, ks in hits[:3]) + (" ..." if len(hits) > 3 else ""))
     for (citing, cited, name, o), n in unused:
         out(f"UNUSED  pins row covers no cite ({n}x): {citing} -> {cited} `{name}` offset "
             f"{o if o == '*' else format(o, '+d')}: remove it")
     grew = ratchet(base_text, pins_text or "") if base_text is not False else None
-    if grew:
-        out("RATCHET " + grew)
-    bad = bool(off or errs or grew)
-    ur = unread(root, skip=("scripts/check_cite_anchor.py",))
+    waived, cover = False, None
+    if grew and base_read is not None:
+        got = base_read() if callable(base_read) else base_read
+        got = got if isinstance(got, tuple) else (got, None, None)
+        seen, why, had = got[0], got[1], (got[2] if len(got) > 2 else None)
+        if seen is None:
+            out(f"RATCHET the reader at the base could not be run on this tree ({why}): no row is waived")
+        else:
+            stood = (lambda r: True) if had is None else (lambda r: had(r[0], tree.lines(r[0])[r[1] - 1].strip()))
+            cover = covered_growth(cites, pins, parse_pins(base_text)[0], seen, stood)
+            waived = cover[1] >= cover[0]
+    if waived:
+        out("RATCHET not applied: " + grew.split(":")[0] + f", and each of the {cover[0]} more covers a cite, off its "
+            "keyword line, that stood at the base and that the reader at the base, run on this tree, does not read. "
+            "The pins diff is its reader's to read")
+    elif grew:
+        out("RATCHET " + grew + ("" if cover is None else f"; {cover[1]} of the {cover[0]} more cover a cite that "
+                                 "stood at the base and that the reader at the base does not read (a row is waived "
+                                 "only for such a cite)"))
+    bad = bool(off or errs or (grew and not waived))
+    ur = unread(root, tree=tree)
     if verbose:
         for citing, ln, name, path, n in ur:
             out(f"NOT-READ      {citing}:{ln}  `{name}` ({path}:{n} ...")
-    out(f"not read: {len(ur)} one-line cite(s) whose parenthesis holds more than the file and line "
-        f"(a remark, a range or a list after the number); none is judged")
+    out(f"not read: {len(ur)} one-line cite(s) whose parenthesis holds more than the file, the line and a remark "
+        f"(a range, a list, or text after the number that no `,` or `;` opens); none is judged")
     nj = t["NOT-DECLARED"] + t["FOREIGN"] + t["AMBIGUOUS"]
     out(f"check_cite_anchor: {'FAIL' if bad else 'OK'} -- {len(cites)} cites read: ON {t['ON']} · PINNED {len(pinned)} "
-        f"· OFF {len(off)} · not judged {nj} (NOT-DECLARED {t['NOT-DECLARED']}, FOREIGN {t['FOREIGN']}, AMBIGUOUS "
+        f"· OFF {len(off)} · not judged {nj} (NOT-DECLARED {t['NOT-DECLARED']}, {len(ew)} of them declared in another "
+        f"file here; FOREIGN {t['FOREIGN']}, AMBIGUOUS "
         f"{t['AMBIGUOUS']}); pins rows {len(pins)}, unused {sum(n for _k, n in unused)}"
-        + ("" if base_text is False else "; ratchet " + ("GREW" if grew else "held" if base_text is not None
-                                                          else "starts here (no pins file at the base)")))
+        + ("" if base_text is False else "; ratchet " + (
+            "NOT APPLIED (each added row covers a cite the base's reader does not read)" if waived
+            else "GREW" if grew else "held" if base_text is not None
+            else "starts here (no pins file at the base)")))
     out(LIMITS)
     return 1 if bad else 0
 
 
+# ---------------------------------------------------------------- the self-test's git environment
+# git hands a hook GIT_* variables: every commit hook gets GIT_INDEX_FILE (an absolute path under `git commit -a` and in
+# a linked worktree), and in a linked worktree GIT_DIR as well; any caller can export either. A `git init`, `add`,
+# `commit` or `config` that inherits them acts on THAT repository or index, whatever directory it was pointed at. So the
+# self-test runs with every GIT_* variable dropped except the identity ones, and proves the drop on a victim: a scratch
+# repository is planted in GIT_DIR and GIT_INDEX_FILE before the drop and must be byte-identical after the body. The
+# victim's own build is proven the same way: an OUTER repository, written by hand (no git call, so no guard of its own), is
+# planted in GIT_DIR first and must be byte-identical too, so that deleting the build's guard (env=clean) writes it and reds
+# the self-test, with no caller of CI's own. GIT_INDEX_FILE is planted beside it only to shadow the caller's index. The
+# functions under test are not changed: outside the self-test a caller's GIT_DIR is honoured as before. LIMIT: the
+# victim proves the drop for git calls that read `os.environ` while the body runs. An environment copied at import, or
+# bound as a default argument, is outside it: a git call handed one acts on the caller's GIT_DIR, the victim stays
+# byte-identical, and the self-test can stay green. (This block is the same text in every script that carries it.)
+_GIT_IDENTITY = ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_AUTHOR_DATE",
+                 "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "GIT_COMMITTER_DATE")
+
+
+def _git_free_self_test(body):
+    """Run `body()` (a self-test) with no caller GIT_* variable but the identity ones; red if the planted victim changed."""
+    import hashlib
+    import os
+    import shutil
+    import subprocess
+    import tempfile
+
+    def digest(top):
+        h = hashlib.sha256()
+        for d, dirs, files in os.walk(top):
+            dirs.sort()
+            for f in sorted(files):
+                p = os.path.join(d, f)
+                h.update(os.path.relpath(p, top).replace(os.sep, "/").encode("utf-8", "surrogateescape") + b"\0")
+                with open(p, "rb") as fh:
+                    h.update(hashlib.sha256(fh.read()).digest())
+        return h.hexdigest()
+
+    clean = {k: v for k, v in os.environ.items() if not k.startswith("GIT_") or k in _GIT_IDENTITY}
+    saved = {k: v for k, v in os.environ.items() if k.startswith("GIT_")}
+    tmp = tempfile.mkdtemp(prefix="selftest-victim-")
+    try:
+        outer = os.path.join(tmp, "outer")
+        os.makedirs(os.path.join(outer, ".git", "objects"))
+        os.makedirs(os.path.join(outer, ".git", "refs", "heads"))
+        with open(os.path.join(outer, ".git", "HEAD"), "w", encoding="utf-8") as fh:
+            fh.write("ref: refs/heads/main\n")
+        outer_before = digest(outer)
+        os.environ["GIT_DIR"] = os.path.join(outer, ".git")
+        os.environ["GIT_INDEX_FILE"] = os.path.join(outer, ".git", "index")
+        victim = os.path.join(tmp, "victim")
+        os.makedirs(victim)
+        with open(os.path.join(victim, "precious.txt"), "w", encoding="utf-8") as fh:
+            fh.write("the victim's one file\n")
+        g = ["git", "-C", victim, "-c", "user.name=victim", "-c", "user.email=victim@example.invalid",
+             "-c", "commit.gpgsign=false"]
+        for a in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "the victim's only commit"]):
+            r = subprocess.run(g + a, env=clean, capture_output=True)
+            if r.returncode != 0:
+                print("SELF-TEST FAIL: the victim repository could not be built (git " + a[0] + " rc "
+                      + str(r.returncode) + "), so the self-test's git environment is unproven")
+                return 1
+        before = digest(victim)
+        os.environ["GIT_DIR"] = os.path.join(victim, ".git")
+        os.environ["GIT_INDEX_FILE"] = os.path.join(victim, ".git", "index")
+        dropped = [k for k in os.environ if k.startswith("GIT_") and k not in _GIT_IDENTITY]
+        for k in dropped:
+            del os.environ[k]
+        print("self-test git environment: " + str(len(dropped)) + " GIT_* variable(s) dropped, a victim's GIT_DIR and "
+              "GIT_INDEX_FILE among them; the victim is compared after the body", flush=True)
+        changed = True
+        try:
+            rc = body()
+        finally:
+            changed = digest(victim) != before
+            wrote_outer = digest(outer) != outer_before
+            for k in [k for k in os.environ if k.startswith("GIT_")]:
+                del os.environ[k]
+            os.environ.update(saved)
+            if changed:
+                print("SELF-TEST FAIL: the self-test WROTE to the repository GIT_DIR named (the planted victim is not "
+                      "byte-identical after the body): a git call of the self-test inherited the caller's GIT_* variables",
+                      flush=True)
+            if wrote_outer:
+                print("SELF-TEST FAIL: the self-test WROTE to the OUTER repository planted before the victim's build "
+                      "(not byte-identical after the body): a git call of the victim's build inherited the caller's "
+                      "GIT_* variables", flush=True)
+        return (rc or 1) if changed or wrote_outer else rc
+    finally:
+        for k in [k for k in os.environ if k.startswith("GIT_")]:
+            del os.environ[k]
+        os.environ.update(saved)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def self_test():
-    """Git-free: fixture trees in a temporary directory. Expected line numbers are derived from the fixture text."""
+    return _git_free_self_test(_self_test_inner)
+
+
+def _self_test_inner():
+    """Fixture trees in a temporary directory; expected line numbers are derived from the fixture text. The arms of
+    `git_arms` build scratch repositories and run THIS file's main() in them, as CI does (--base)."""
     fails = []
 
     def check(what, cond):
         print(("ok   " if cond else "FAIL ") + what)
         if not cond:
             fails.append(what)
+
+    def gate(root, pins_text, **kw):
+        """run() on a fixture tree: (rc, the lines it printed). A crash is rc None and three lines, the last one
+        `CRASH ...`, so the arm that asked goes red by its own test and the arms after it still run."""
+        sink = []
+        try:
+            return run(root, pins_text, out=sink.append, **kw), sink
+        except Exception as e:
+            return None, ["", "", f"CRASH {type(e).__name__}: {e}"]
 
     a = ["/-- The first result.",
          "second docstring line. -/",
@@ -410,7 +662,7 @@ def self_test():
          f"-- a whole cite `foo` (`A.lean:{kfoo}`) on a line that ends with a name `inl`",   # 23
          f"-- (`A.lean:{kinl}`).",                                                           # 24
          f"-- directories no file here has: `foo` (`Elsewhere/Dir/A.lean:{kfoo + 1}`)",      # 25
-         f"-- a remark after the number: `foo` (`A.lean:{kfoo + 1}`, the statement)",       # 26
+         f"-- a remark after the number: `foo` (`A.lean:{kfoo}`, the statement)",           # 26
          f"-- a range: `foo` (`A.lean:{kfoo}–{kfoo + 2}`)",                                 # 27
          f"-- a list: `foo` (`A.lean:{kfoo}, :{kbaz}`)",                                    # 28
          f"-- a parenthesis left open on its line: `foo` (`A.lean:{kfoo + 1}`",             # 29
@@ -466,25 +718,20 @@ def self_test():
         allp = (hdr + row("Salt/B.lean", "foo", -1, "author") + row("Salt/B.lean", "foo", "+2", "author")
                 + row("Salt/B.lean", "foo", "+2", "author") + row("Salt/B.lean", "baz", "*", "off-name")
                 + row("Salt/B.lean", "N.qux", 99 - kqux, "hand"))
-        sink = []
-        rc = run(d, allp, out=sink.append)
+        rc, sink = gate(d, allp)
         check("every off cite pinned: rc 0, 5 PINNED, 0 OFF", rc == 0 and "PINNED 5 · OFF 0" in sink[-2])
-        sink = []
-        rc = run(d, hdr, out=sink.append)
+        rc, sink = gate(d, hdr)
         check("no pins: rc 1 and one OFF line per off cite",
               rc == 1 and sum(1 for x in sink if x.startswith("OFF ")) == 5)
         one = allp.replace(row("Salt/B.lean", "foo", "+2", "author"), "", 1)
-        sink = []
-        rc = run(d, one, out=sink.append)
+        rc, sink = gate(d, one)
         check("a cite written twice needs its row twice: one row leaves one OFF",
               rc == 1 and sum(1 for x in sink if x.startswith("OFF ")) == 1 and "B.lean:15" in "".join(sink))
-        sink = []
-        rc = run(d, allp.replace("\t-1\t", "\t-2\t"), out=sink.append)
+        rc, sink = gate(d, allp.replace("\t-1\t", "\t-2\t"))
         check("a pin at another offset does not cover the cite, and is printed UNUSED",
               rc == 1 and any(x.startswith("OFF ") and "B.lean:2 " in x for x in sink)
               and any(x.startswith("UNUSED") for x in sink))
-        sink = []
-        rc = run(d, allp + row("Salt/B.lean", "foo", -7, "owed"), out=sink.append)
+        rc, sink = gate(d, allp + row("Salt/B.lean", "foo", -7, "owed"))
         check("a row that covers no cite is UNUSED and does not fail",
               rc == 0 and sum(1 for x in sink if x.startswith("UNUSED")) == 1)
         for what, text in (("offset 0", allp + row("Salt/B.lean", "foo", 0, "author")),
@@ -492,35 +739,330 @@ def self_test():
                            ("an unknown class", allp + row("Salt/B.lean", "foo", -3, "fine")),
                            ("a short row", allp + "Salt/B.lean\tSalt/A.lean\tfoo\t-3\n"),
                            ("a wrong header", allp.replace("citing\t", "page\t", 1))):
-            sink = []
-            rc = run(d, text, out=sink.append)
-            check(f"a malformed pins file ({what}) is rc 1", rc == 1 and any(x.startswith("MALFORMED") for x in sink))
-        sink = []
-        rc = run(d, allp, listing=True, out=sink.append)
+            rc, sink = gate(d, text)
+            check(f"a malformed pins file ({what}) is rc 1, by a MALFORMED line and not by a crash",
+                  rc == 1 and any(x.startswith("MALFORMED") for x in sink))
+        rc, sink = gate(d, allp, listing=True)
         check("--list prints nothing but the header when every cite is pinned", rc == 0 and len(sink) == 1)
-        sink = []
-        run(d, hdr, listing=True, out=sink.append)
+        _rc, sink = gate(d, hdr, listing=True)
         relist = "\n".join(sink) + "\n"
-        check("the rows --list prints, used as the pins file, make the gate green", run(d, relist, out=lambda _x: None) == 0)
+        check("the rows --list prints, used as the pins file, make the gate green", gate(d, relist)[0] == 0)
         check("the ratchet: no pins file at the base starts it", ratchet(None, allp) is None)
         check("the ratchet: the same number of rows holds", ratchet(allp, allp.replace("\t-1\t", "\t-2\t")) is None)
         check("the ratchet: fewer rows holds", ratchet(allp, one) is None)
         check("the ratchet: one more row is refused", ratchet(one, allp) is not None)
-        sink = []
-        rc = run(d, allp, base_text=one, out=sink.append)
+        rc, sink = gate(d, allp, base_text=one)
         check("a grown pins file is rc 1 though every cite is covered",
               rc == 1 and any(x.startswith("RATCHET") for x in sink))
+        seen_all = {(r[0], r[1], r[3], r[4]) for r in cites}
+        twice = sorted(k for k in seen_all if k[0] == "Salt/B.lean" and k[2] == "foo" and k[3] == kfoo + 2)
+        twice = twice if len(twice) == 2 else [None, None]      # not the fixture assumed: the arms below go red
+        rc, sink = gate(d, allp, base_text=one, base_read=seen_all)
+        check("a grown pins file is refused when the base's reader reads every cite here: the row is for no cite "
+              "it newly reads, and the gate says how many of the added rows are covered",
+              rc == 1 and [x for x in sink if x.startswith("RATCHET")] != []
+              and not any(x.startswith("RATCHET not applied") for x in sink)
+              and any(x.startswith("RATCHET") and "0 of the 1 more" in x for x in sink))
+        rc, sink = gate(d, allp, base_text=one, base_read=seen_all - {twice[1]})
+        check("a row that covers a cite the base's reader does not read is not ratcheted: rc 0, and the gate says "
+              "so with both row counts",
+              twice[1] is not None and rc == 0
+              and [x.startswith("RATCHET not applied") and "5 rows" in x and "had 4" in x
+                   for x in sink if x.startswith("RATCHET")] == [True]
+              and "ratchet NOT APPLIED" in sink[-2])
+        rc, sink = gate(d, allp + row("Salt/B.lean", "foo", -7, "owed"), base_text=one,
+                        base_read=seen_all - {twice[1]})
+        check("two added rows and one newly read cite: refused, 1 of the 2 covered (a row that covers no cite "
+              "is not waived)",
+              rc == 1 and any(x.startswith("RATCHET") and "1 of the 2 more" in x for x in sink))
+        rc, sink = gate(d, allp, base_text=one, base_read=seen_all - {twice[0], twice[1]})
+        check("one added row is covered once though two cites it could cover are newly read", rc == 0)
+        rc, sink = gate(d, allp, base_text=one, base_read=(seen_all - {twice[1]}, None, lambda citing, text: False))
+        check("a cite the base's reader does not read but whose line did NOT stand at the base is a new cite: "
+              "its row is not waived, 0 of the 1",
+              rc == 1 and any(x.startswith("RATCHET") and "0 of the 1 more" in x for x in sink))
+        asked = []
+        rc, sink = gate(d, allp, base_text=one,
+                        base_read=(seen_all - {twice[1]}, None, lambda citing, text: asked.append((citing, text)) or True))
+        check("the question asked of the base is the citing file and the cite's own line, stripped",
+              rc == 0 and len(asked) == 1 and asked[0][0] == "Salt/B.lean" and "`foo`" in asked[0][1]
+              and asked[0][1] == asked[0][1].strip())
+        rc, sink = gate(d, allp + row("Salt/B.lean", "foo", -9, "owed"),
+                        base_text=one + row("Salt/B.lean", "foo", -7, "owed"), base_read=seen_all - {twice[1]})
+        check("a TRADE beside a covered row: one row replaced by another and one row added for a newly read cite "
+              "is a growth of ONE, and it is covered (the growth is the count's difference, not the rows gained)",
+              rc == 0 and [x.startswith("RATCHET not applied") and "6 rows" in x and "had 5" in x and "the 1 more" in x
+                           for x in sink if x.startswith("RATCHET")] == [True])
+        none2 = one.replace(row("Salt/B.lean", "foo", "+2", "author"), "", 1)
+        rc, sink = gate(d, allp, base_text=none2, base_read=seen_all - {twice[1]})
+        check("a cite is matched ONCE: two equal added rows and one newly read cite they both fit: 1 of the 2",
+              rc == 1 and any(x.startswith("RATCHET") and "1 of the 2 more" in x for x in sink))
+        rc, sink = gate(d, allp + row("Salt/B.lean", "foo", -7, "owed"), base_text=allp,
+                        base_read=seen_all - {twice[1]})
+        check("a row at ANOTHER OFFSET than the newly read cite's is not matched to it: 0 of the 1",
+              rc == 1 and any(x.startswith("RATCHET") and "0 of the 1 more" in x for x in sink))
+        rc, sink = gate(d, allp + row("Salt/Zed.lean", "foo", "+2", "author"), base_text=allp,
+                        base_read=seen_all - {twice[1]})
+        check("a row for ANOTHER CITING FILE than the newly read cite's is not matched to it: 0 of the 1",
+              rc == 1 and any(x.startswith("RATCHET") and "0 of the 1 more" in x for x in sink))
+        star = allp + row("Salt/B.lean", "baz", "*", "off-name")
+        rc, sink = gate(d, star, base_text=allp, base_read=set())
+        check("an added `*` row is never waived, though the base's reader reads nothing",
+              rc == 1 and any(x.startswith("RATCHET") and "0 of the 1 more" in x for x in sink))
+
+        def never():
+            raise AssertionError("the base's reader was run though the pins file did not grow")
+
+        rc, sink = gate(d, allp, base_text=allp, base_read=never)
+        check("when the pins file did not grow the base's reader is not run, and the ratchet reads `held`",
+              rc == 0 and "ratchet held" in sink[-2] and not any(x.startswith("RATCHET") for x in sink))
+        rc, sink = gate(d, allp, base_text=one, base_read=lambda: (None, "it raised"))
+        check("a base reader that cannot be run waives nothing, and the gate says why",
+              rc == 1 and any(x.startswith("RATCHET") and "could not be run" in x and "it raised" in x for x in sink)
+              and not any(x.startswith("RATCHET not applied") for x in sink))
+        minus1 = [k for k in seen_all if k[0] == "Salt/B.lean" and k[2] == "foo" and k[3] == kfoo - 1]
+        rc, sink = gate(d, one, base_text=one.replace(row("Salt/B.lean", "foo", -1, "author"), "", 1),
+                        base_read=seen_all - set(minus1))
+        check("the waiver lifts the ratchet only: beside a grown pins file whose one added row is covered "
+              "(`RATCHET not applied`) an OFF cite is still rc 1",
+              len(minus1) == 1 and rc == 1 and sum(1 for x in sink if x.startswith("OFF ")) == 1
+              and [x.startswith("RATCHET not applied") for x in sink if x.startswith("RATCHET")] == [True])
+        check("a remark after the number does not hide the cite: it is read", st(26, "NAMED", "foo") == "ON")
         ur = [r for r in unread(d) if r[0] == "Salt/B.lean"]
-        check("a remark, a range, a list and an open parenthesis after the number are counted as not read, on their lines",
-              [r[1] for r in ur] == [26, 27, 28, 29] and all(r[2] == "foo" for r in ur))
-        check("none of the four is read as a cite, and no closed cite is counted as not read",
-              not any(r[0] == "Salt/B.lean" and r[1] >= 26 for r in cites) and len(unread(d)) == 4)
-        sink = []
-        run(d, allp, out=sink.append)
+        check("a range, a list and an open parenthesis after the number are counted as not read, on their lines",
+              [r[1] for r in ur] == [27, 28, 29] and all(r[2] == "foo" for r in ur))
+        check("none of the three is read as a cite, and no cite that is read is counted as not read",
+              not any(r[0] == "Salt/B.lean" and r[1] >= 27 for r in cites) and len(unread(d)) == 3)
+        _rc, sink = gate(d, allp)
         check("the count of not-read cites is printed above the verdict",
-              len(sink) >= 3 and sink[-3].startswith("not read: 4 ") and sink[-2].startswith("check_cite_anchor: OK"))
+              len(sink) >= 3 and sink[-3].startswith("not read: 3 ") and sink[-2].startswith("check_cite_anchor: OK"))
+    # a second tree: the remark shape, the lists it must not swallow, nested comments, an exact row beside a `*`
+    # row, and a name the cited file does not declare while another file does
+    dn = ["/- an outer comment",
+          "/- an inner one -/",
+          "theorem nested : True := trivial",
+          "the outer one closes here -/",
+          "theorem after_nested : True := trivial",
+          ""]
+    knest, kafter = dn.index("theorem nested : True := trivial") + 1, dn.index("theorem after_nested : True := trivial") + 1
+    rm = [f"-- a remark off the keyword line: `foo` (`A.lean:{kfoo - 1}`, the docstring's last line)",       # 1
+         f"-- a semicolon opens a remark too: `baz` (`A.lean:{kbaz}`; the lemma)",                           # 2
+         f"-- no backticks in the parenthesis: `foo` (A.lean:{kfoo}, body from :{kfoo + 1})",                # 3
+         f"-- the remark runs to the next line: `N.qux` (`A.lean:{kqux + 1}`,",                              # 4
+         "--   the line after the definition) and is read at the name's line",                              # 5
+         f"-- a list is not a remark: `foo` (`A.lean:{kfoo}`, `:{kbaz}`)",                                   # 6
+         f"-- nor is a list without backticks: `foo` (A.lean:{kfoo}, :{kbaz})",                              # 7
+         f"-- nor a list whose second member is on the next line: `foo` (`A.lean:{kfoo}`,",                  # 8
+         f"--   `:{kbaz}`)",                                                                                 # 9
+         f"-- a second number right after the comma: `foo` (`A.lean:{kfoo},{kbaz}`)",                        # 10
+         "-- wrapped between the name and the parenthesis, with a remark: `baz`",                            # 11
+         f"-- (`A.lean:{kbaz - 1}`, its attribute line)",                                                    # 12
+         f"-- a dash is not a remark: `foo` (`A.lean:{kfoo}` — the first result)",                           # 13
+         f"-- two spaces before a second number: `foo` (`A.lean:{kfoo}`,  :{kbaz})",                         # 14
+         f"-- the paragraph ends on the comma: `baz` (`A.lean:{kbaz}`,",                                     # 15
+         ""]
+    ex = [f"-- at the pinned offset: `foo` (`A.lean:{kfoo + 1}`)",                                            # 1
+         f"-- at another offset: `foo` (`A.lean:{kfoo + 2}`)",                                               # 2
+         f"-- a declaration-shaped line inside a nested comment: `nested` (`D.lean:{knest}`)",               # 3
+         f"-- the declaration after it: `after_nested` (`D.lean:{kafter}`)",                                 # 4
+         "-- the cited file does not declare it, another file does: `c_only` (`A.lean:1`)",                 # 5
+         "-- no file declares it: `hbinder` (`A.lean:3`)",                                                  # 6
+         ""]
+    with tempfile.TemporaryDirectory() as d2:
+        for rel, body in (("Salt/A.lean", a), ("Salt/R.lean", rm), ("Salt/E.lean", ex), ("Salt/D.lean", dn),
+                          ("Salt/C.lean", ["theorem c_only : True := trivial"])):
+            os.makedirs(os.path.dirname(os.path.join(d2, rel)), exist_ok=True)
+            with open(os.path.join(d2, rel), "w", encoding="utf-8") as fh:
+                fh.write("\n".join(body))
+        cites2 = scan(d2)
+        by2 = {(x[0], x[1], x[3]): x for x in cites2}
+        st2 = lambda f, ln, name: by2.get((f, ln, name), [None] * 9)[5]
+        offs2 = lambda f, ln, name: by2.get((f, ln, name), [None] * 9)[7]
+        R, E = "Salt/R.lean", "Salt/E.lean"
+        check("a cite with a remark after the number is read: off its keyword line it is at its offset",
+              st2(R, 1, "foo") == "OFFSET" and offs2(R, 1, "foo") == (-1,))
+        check("a semicolon opens a remark too", st2(R, 2, "baz") == "ON")
+        check("a remark cite without backticks in the parenthesis is read, and its remark may hold a line number",
+              st2(R, 3, "foo") == "ON")
+        check("a remark that runs to the next line is read, at the name's line", offs2(R, 4, "N.qux") == (1,))
+        check("a cite whose comma ends its paragraph is read", st2(R, 15, "baz") == "ON")
+        check("a cite wrapped between the name and the parenthesis is read with its remark, at the name's line",
+              offs2(R, 11, "baz") == (-1,))
+        check("a second line number after the comma (on the line or the next, with backticks or none, after one "
+              "space, two or none) and a dash are not remarks: none is read as a cite",
+              not any(x[0] == R and x[1] in (6, 7, 8, 9, 10, 13, 14) for x in cites2))
+        check("each of those six is counted as not read, a path without backticks included, and no cite that is "
+              "read is", [x[1] for x in unread(d2) if x[0] == R] == [6, 7, 8, 10, 13, 14] and len(unread(d2)) == 6)
+        check("block comments nest: a declaration-shaped line after an inner comment closes is still inside the "
+              "outer one, and the declaration after the outer one closes is read",
+              st2(E, 3, "nested") == "NOT-DECLARED" and st2(E, 4, "after_nested") == "ON")
+        hdr = "\t".join(HEADER) + "\n"
+        row2 = lambda citing, name, off, cls: "\t".join([citing, "Salt/A.lean", name, str(off), cls, "self-test"]) + "\n"
+        p2 = (hdr + row2(R, "foo", -1, "author") + row2(R, "N.qux", "+1", "hand") + row2(R, "baz", -1, "owed")
+              + row2(E, "foo", "+1", "author") + row2(E, "foo", "*", "off-name"))
+        rc, sink = gate(d2, p2)
+        check("an exact row is spent before a `*` row: a cite at the pinned offset and one elsewhere are both "
+              "covered, and no row is left", rc == 0 and "PINNED 5 · OFF 0" in sink[-2] and "unused 0" in sink[-2]
+              and not any(x.startswith("UNUSED") for x in sink))
+        check("the remark cites that are read leave the not-read count at six",
+              len(sink) >= 3 and sink[-3].startswith("not read: 6 "))
+        check("a name the cited file does not declare while another file here does is counted beside NOT-DECLARED, "
+              "and printed only on request", "NOT-DECLARED 3, 1 of them declared in another file here" in sink[-2]
+              and not any(x.startswith("ELSEWHERE") for x in sink))
+        rc, sink = gate(d2, hdr)
+        check("without pins every remark cite off its keyword line is OFF",
+              rc == 1 and sorted(x.split()[1] for x in sink if x.startswith("OFF ")) ==
+              sorted([f"{E}:1", f"{E}:2", f"{R}:1", f"{R}:11", f"{R}:4"]))
+        _rc, sink = gate(d2, p2, verbose=True)
+        ew = [x for x in sink if x.startswith("ELSEWHERE")]
+        check("--verbose prints that cite with the file and line that declare the name, and no cite of a name "
+              "that no file declares", len(ew) == 1 and f"{E}:5 " in ew[0] and "Salt/C.lean:1" in ew[0])
+    ran = []
+    git_arms(lambda what, cond: (ran.append(what), check(what, cond))[1])
+    want = ("git: the fixture", "git N:", "git W:", "git C:", "git O:", "git R:", "git R-indent:", "git R-new:",
+            "git R-newfile:", "git R2:", "git X:", "git Z:", "git Z-new:")
+    check("every arm that drives main() through git ran (a self-test that dropped them would read green)",
+          [w for w in want if not any(x.startswith(w) for x in ran)] == [] and len(ran) == len(want))
     print(f"check_cite_anchor --self-test: {'FAIL' if fails else 'OK'} ({len(fails)} failed)")
     return 1 if fails else 0
+
+
+def git_arms(check):
+    """main() through git: each arm is a scratch repository with one commit (the base) and a changed working tree,
+    and runs the copy of this file in it with `--base HEAD`. The fixture cites `baz` one line above its keyword."""
+    with open(os.path.abspath(__file__), "rb") as fh:
+        me = fh.read()
+    a = ["/-- doc. -/", "theorem foo : True := trivial", "", "/-- doc. -/", "theorem baz : True := trivial", ""]
+    kfoo, kbaz = a.index("theorem foo : True := trivial") + 1, a.index("theorem baz : True := trivial") + 1
+    on = f"-- on its keyword line: `foo` (`A.lean:{kfoo}`)"
+    offc = f"-- one line above it: `baz` (`A.lean:{kbaz - 1}`)"
+    hdr = "\t".join(HEADER) + "\n"
+    prow = "\t".join(["Salt/B.lean", "Salt/A.lean", "baz", "-1", "author", "self-test"]) + "\n"
+    stub_empty = b"def scan(root, skip=()):\n    return []\n"
+    stub_raises = b"raise RuntimeError('the base reader of the self-test')\n"
+
+    def repo(top, reader, b_lines):
+        """A repository at TOP whose one commit holds READER (bytes, or None for no reader), a header-only pins
+        file, Salt/A.lean and Salt/B.lean; False if git could not build it."""
+        files = {"Salt/A.lean": "\n".join(a).encode(), "Salt/B.lean": ("\n".join(b_lines) + "\n").encode(),
+                 PINS: hdr.encode()}
+        if reader is not None:
+            files["scripts/check_cite_anchor.py"] = reader
+        for rel, body in files.items():
+            os.makedirs(os.path.dirname(os.path.join(top, rel)), exist_ok=True)
+            with open(os.path.join(top, rel), "wb") as fh:
+                fh.write(body)
+        g = ["git", "-C", top, "-c", "user.name=self-test", "-c", "user.email=self-test@example.invalid",
+             "-c", "commit.gpgsign=false"]
+        return all(subprocess.run(g + c, capture_output=True).returncode == 0
+                   for c in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "the base"]))
+
+    def put(top, rel, body):
+        with open(os.path.join(top, rel), "wb") as fh:
+            fh.write(body if isinstance(body, bytes) else body.encode())
+
+    def at_base(top):
+        p = subprocess.run([sys.executable, os.path.join(top, "scripts", "check_cite_anchor.py"), "--base", "HEAD"],
+                           capture_output=True, text=True, encoding="utf-8")
+        return p.returncode, p.stdout.split("\n")
+
+    rat = lambda sink: [x for x in sink if x.startswith("RATCHET")]
+    with tempfile.TemporaryDirectory() as t:
+        n = os.path.join(t, "n")
+        built = repo(n, me, [on])
+        rc, sink = at_base(n)
+        check("git: the fixture repository is built, the base itself is green and its ratchet holds",
+              built and rc == 0 and "ratchet held" in sink[-3])
+        put(n, "Salt/B.lean", "\n".join([on, offc]) + "\n")
+        put(n, PINS, hdr + prow)
+        rc, sink = at_base(n)
+        check("git N: a NEW cite off its keyword line with a pins row, the reader untouched: rc 1, RATCHET, 0 of 1",
+              rc == 1 and len(rat(sink)) == 1 and not rat(sink)[0].startswith("RATCHET not applied")
+              and "0 of the 1 more" in rat(sink)[0])
+        put(n, "scripts/check_cite_anchor.py", me + b"\n# one comment line\n")
+        rc, sink = at_base(n)
+        check("git W: the same with ONE COMMENT LINE appended to the reader is refused the same way (an edit of "
+              "the reader buys no row: the base's reader reads that cite)",
+              rc == 1 and len(rat(sink)) == 1 and not rat(sink)[0].startswith("RATCHET not applied")
+              and "0 of the 1 more" in rat(sink)[0])
+        put(n, PINS, hdr)
+        rc, sink = at_base(n)
+        check("git C: W's reader edit with no row: rc 1 by an OFF line, and no RATCHET line",
+              rc == 1 and any(x.startswith("OFF ") for x in sink) and not rat(sink))
+        r = os.path.join(t, "r")
+        built = repo(r, stub_empty, [on, offc])
+        put(r, "scripts/check_cite_anchor.py", me)
+        put(r, PINS, hdr + prow)
+        rc, sink = at_base(r)
+        check("git R: the base's reader reads no cite, this one reads the cite that was always there, and its row "
+              "is not ratcheted: rc 0, `RATCHET not applied` with 1 row against 0",
+              built and rc == 0 and len(rat(sink)) == 1 and rat(sink)[0].startswith("RATCHET not applied")
+              and "1 rows and had 0" in rat(sink)[0] and "ratchet NOT APPLIED" in sink[-3])
+        w = os.path.join(t, "w")
+        built = repo(w, stub_empty, [on])
+        put(w, "scripts/check_cite_anchor.py", me)
+        put(w, "Salt/B.lean", "\n".join([on, offc]) + "\n")
+        put(w, PINS, hdr + prow)
+        rc, sink = at_base(w)
+        check("git R-new: the base's reader reads no cite AND the cite is new in this change (its line does not "
+              "stand in the base's copy of the citing file): its row is refused, 0 of the 1",
+              built and rc == 1 and len(rat(sink)) == 1 and not rat(sink)[0].startswith("RATCHET not applied")
+              and "0 of the 1 more" in rat(sink)[0])
+        os.makedirs(os.path.join(w, "Salt"), exist_ok=True)
+        put(w, "Salt/B.lean", on + "\n")
+        put(w, "Salt/C.lean", offc + "\n")
+        put(w, PINS, hdr + prow.replace("Salt/B.lean", "Salt/C.lean"))
+        rc, sink = at_base(w)
+        check("git R-newfile: the same cite in a file that is NEW in this change (the base has no copy of it): "
+              "refused, 0 of the 1",
+              rc == 1 and len(rat(sink)) == 1 and not rat(sink)[0].startswith("RATCHET not applied")
+              and "0 of the 1 more" in rat(sink)[0])
+        put(r, PINS, hdr + prow + prow.replace("\t-1\t", "\t-9\t"))
+        rc, sink = at_base(r)
+        check("git R2: two rows for that one cite: rc 1, 1 of the 2 covered",
+              rc == 1 and len(rat(sink)) == 1 and "1 of the 2 more" in rat(sink)[0])
+        x = os.path.join(t, "x")
+        built = repo(x, stub_raises, [on, offc])
+        put(x, "scripts/check_cite_anchor.py", me)
+        put(x, PINS, hdr + prow)
+        rc, sink = at_base(x)
+        check("git X: a base reader that raises waives nothing: rc 1, and the gate names the failure",
+              built and rc == 1 and any("could not be run" in y and "RuntimeError" in y for y in rat(sink))
+              and not any(y.startswith("RATCHET not applied") for y in rat(sink)))
+        z = os.path.join(t, "z")
+        built = repo(z, None, [on, offc])
+        os.makedirs(os.path.join(z, "scripts"), exist_ok=True)
+        put(z, "scripts/check_cite_anchor.py", me)
+        put(z, PINS, hdr + prow)
+        rc, sink = at_base(z)
+        check("git Z: a base with a pins file and NO reader read nothing: the row for the cite is not ratcheted",
+              built and rc == 0 and len(rat(sink)) == 1 and rat(sink)[0].startswith("RATCHET not applied"))
+        o = os.path.join(t, "o")
+        built = repo(o, me, [on, offc])
+        put(o, PINS, hdr + prow)
+        rc, sink = at_base(o)
+        check("git O: a cite that stood at the base and that the base's reader READS (the base was red by it) buys "
+              "no row either: refused, 0 of the 1",
+              built and rc == 1 and len(rat(sink)) == 1 and not rat(sink)[0].startswith("RATCHET not applied")
+              and "0 of the 1 more" in rat(sink)[0])
+        zn = os.path.join(t, "zn")
+        built = repo(zn, None, [on])
+        os.makedirs(os.path.join(zn, "scripts"), exist_ok=True)
+        put(zn, "scripts/check_cite_anchor.py", me)
+        put(zn, "Salt/B.lean", "\n".join([on, offc]) + "\n")
+        put(zn, PINS, hdr + prow)
+        rc, sink = at_base(zn)
+        check("git Z-new: a base with NO reader, and the cite is new in this change: refused all the same, 0 of the 1",
+              built and rc == 1 and len(rat(sink)) == 1 and "0 of the 1 more" in rat(sink)[0])
+        ri = os.path.join(t, "ri")
+        built = repo(ri, stub_empty, [on, "   " + offc + "  "])
+        put(ri, "scripts/check_cite_anchor.py", me)
+        put(ri, "Salt/B.lean", "\n".join([on, offc]) + "\n")
+        put(ri, PINS, hdr + prow)
+        rc, sink = at_base(ri)
+        check("git R-indent: a cite whose line stood at the base with other white space around it stood there: "
+              "its row is not ratcheted",
+              built and rc == 0 and len(rat(sink)) == 1 and rat(sink)[0].startswith("RATCHET not applied"))
 
 
 def main(argv):
@@ -547,7 +1089,8 @@ def main(argv):
         with open(p, encoding="utf-8") as fh:
             pins_text = fh.read()
     base_text = show_base(root, base) if base is not False else False
-    return run(root, pins_text, base_text=base_text, verbose=verbose, listing=listing)
+    base_read = (lambda: base_reader_cites(root, base)) if base is not False else None
+    return run(root, pins_text, base_text=base_text, verbose=verbose, listing=listing, base_read=base_read)
 
 
 if __name__ == "__main__":
