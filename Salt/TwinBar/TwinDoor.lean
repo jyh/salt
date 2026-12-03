@@ -54,10 +54,14 @@ the von Mangoldt weight, its main term is one logarithm UP from the naive twin c
 `twinMainTerm x = twinC2 · x / log x`, NOT `𝔖 · x/(log x)²`.  The gate checked this, outside Lean,
 against the landed witness `p1_carrier_inhabited` (the `n = 17` term is `log 17`, not
 `1`).  The classical Hardy–Littlewood constant `𝔖 = 2·twinC2` is the *unweighted*-count
-constant; the window `[x/2, x−2]` halves it to `twinC2`.  `TwinTypeII` demands the
-two-sided asymptotic `|p1PrimeSum x 1 − twinMainTerm x| ≤ C·x/(log x)^A` for every
-saving `A > 0` — an honest error term, matching the shape of the landed distributional
-conventions (`LambdaSummatory`, `HasLevel`).
+constant; the window `[x/2, x−2]` halves it to `twinC2`.  `TwinTypeII` is the bare
+asymptotic: for every `ε > 0`, eventually `|p1PrimeSum x 1 − twinMainTerm x| ≤ ε·x/log x`.
+It asks no saving.  The Hardy–Littlewood main term for this sum is
+`2·twinC2·∫_{x/2}^{x} dt/log t`, which exceeds `twinC2·x/log x` by
+`twinC2·(1 − log 2)·x/(log x)²` to first order, so `twinMainTerm` is right to first order
+only: a saving of `(log x)²` holds under a quantitative form of the conjecture, a larger one
+under none, and the door needs neither (`docs/blueprints/flags.md`, the TWIN DOOR entry of
+2026-12-02).
 
 GATE CORRECTION C2 (the constant must be genuine).  `twinC2` is the honest Euler
 product `∏_{p>2} (1 − (p−1)⁻²)`, backed by a `Multipliable` witness
@@ -76,13 +80,13 @@ at signed resolution) likewise lives here in prose, not as a second `Prop`.
 ## What lands, and what does NOT (D5)
 
 `twinB_min_implies_twins : TwinB_min → TwinPrimeConjecture` is the stretch and it LANDS
-(class B): the main term `twinC2·x/log x` eventually dominates the error `C·x/(log x)²`
-(at `A = 2`), forcing `p1PrimeSum x 1 > 0` for large `x`; a positive Λ-weighted twin
+(class B): at `ε = twinC2/2` the sum is eventually at least half the main term
+`twinC2·x/log x`, forcing `p1PrimeSum x 1 > 0` for large `x`; a positive Λ-weighted twin
 sum contains a genuine twin survivor `≥ x/2` (`twin_survivor_of_pos` — EASIER than the
 P₂ survivor endgame, since `keepR 1` already filters to primes with no prime-power
 crumb), and the threshold plumbing mirrors `Chen/Assembly.chen_of_hypotheses`.
 
-Proving `TwinB_min` itself is the class-D content: the upper→asymptotic-lower upgrade is
+Proving `TwinB_min` itself is the class-D content: both halves are open, and the lower half is
 the P₁ lower sieve, blocked at the large-sieve level-1/2 wall.  STATED-NOT-ATTEMPTED —
 this is the flagship's **Challenge 2** and the open-problems board's entry #2.  Board
 siblings, named here but NOT formalized: **TwinLambda** — fixed-shift Chowla
@@ -93,12 +97,12 @@ the same `N(T)` zero-density stack and does not route through the sieve interfac
 
 ## Anti-vacuity (Part III discipline)
 
-`twinC2_pos` closes the zero-main-term alarm AND the C2 junk-default trap.  The error
-half of `TwinTypeII` is not vacuously false: the landed upper bound
-`windowed_bilinear_BV_sqrtD` (`Chen/WindowedBVStatement.lean`) already controls the
-`‖·‖` side, so the NEW content is strictly the asymptotic-lower main term.  R4 (the
-too-good-to-be-true tripwire): `TwinB_min` is a DISTRIBUTIONAL premise (a level-θ
-asymptotic with an explicit `(log x)^A` saving), never a raw "`p1PrimeSum` is large";
+`twinC2_pos` closes the zero-main-term alarm AND the C2 junk-default trap.  Both halves
+of `TwinTypeII` are open.  No landed theorem bounds `p1PrimeSum` above: the landed
+`windowed_bilinear_BV_sqrtD` (`Chen/WindowedBVStatement.lean`) bounds a bilinear AP
+discrepancy, another object; a sieve bound is a constant multiple of the main term.  R4 (the
+too-good-to-be-true tripwire): `TwinB_min` is a DISTRIBUTIONAL premise (a two-sided
+asymptotic for the carrier, with no saving asked), never a raw "`p1PrimeSum` is large";
 nothing here proves it, and the landed carrier is inhabited only at a toy point
 (`p1_carrier_inhabited`, the twin pair `(17,19)`), carrying no twin-prime content.
 -/
@@ -174,14 +178,17 @@ theorem twinC2_pos : 0 < twinC2 := by
 
 /-! ## D1b — the door Props (GATE CORRECTIONS C1/C4) -/
 
-/-- **The Λ-weighted, window-correct main term** `twinC2 · x / log x` (C1). -/
+/-- **The Λ-weighted main term on the window, to first order**: `twinC2 · x / log x` (C1).  The
+Hardy–Littlewood term is `2·twinC2·∫_{x/2}^{x} dt/log t`, larger by `twinC2·(1 − log 2)·x/(log x)²`
+to first order. -/
 noncomputable def twinMainTerm (x : ℕ) : ℝ := twinC2 * (x : ℝ) / Real.log x
 
-/-- **`TwinTypeII`** — the level-θ two-sided twin type-II asymptotic for the Λ-weighted
-carrier: for every saving `A > 0`, `|p1PrimeSum x 1 − twinMainTerm x| ≤ C·x/(log x)^A`. -/
+/-- **`TwinTypeII`** — the two-sided twin asymptotic for the Λ-weighted carrier: for every
+`ε > 0`, eventually `|p1PrimeSum x 1 − twinMainTerm x| ≤ ε·x/log x`.  This is the
+Hardy–Littlewood asymptotic `∼` on the window, with the log weight; no error term is asked. -/
 def TwinTypeII : Prop :=
-  ∀ A : ℝ, 0 < A → ∃ C : ℝ, ∀ x : ℕ, 2 ≤ x →
-    |p1PrimeSum x 1 - twinMainTerm x| ≤ C * (x : ℝ) / (Real.log x) ^ A
+  ∀ ε : ℝ, 0 < ε → ∀ᶠ x : ℕ in atTop,
+    |p1PrimeSum x 1 - twinMainTerm x| ≤ ε * (x : ℝ) / Real.log x
 
 /-- **`TwinB_min`** — the minimal parity-breaking distributional input for twins (C4:
 `θ` is commentary, not a binder). -/
@@ -223,42 +230,25 @@ theorem twin_survivor_of_pos {x : ℕ} (hpos : 0 < p1PrimeSum x 1) :
   exact ⟨n, hlo, hprime, hnp⟩
 
 /-- **Step 1 (main term dominates).**  Under `TwinTypeII`, there is a threshold `x₀` past
-which the Λ-weighted twin sum is strictly positive: at saving `A = 2` the error
-`C·x/(log x)²` is eventually below the main term `twinC2·x/log x`, which is positive by
-`twinC2_pos`.  The threshold is `exp(C/twinC2)`, realised as a natural via
-`exists_nat_gt`. -/
+which the Λ-weighted twin sum is strictly positive: at `ε = twinC2/2` the error is at
+most half the main term `twinC2·x/log x`, which is positive by `twinC2_pos`.  The threshold
+is the one the `∀ᶠ` gives, raised to `2`. -/
 theorem twinTypeII_eventually_pos (h : TwinTypeII) :
     ∃ x₀ : ℕ, ∀ x : ℕ, x₀ ≤ x → 0 < p1PrimeSum x 1 := by
-  obtain ⟨C, hC⟩ := h 2 (by norm_num)
-  obtain ⟨m, hm⟩ := exists_nat_gt (Real.exp (C / twinC2))
+  have hC2 : 0 < twinC2 := twinC2_pos
+  obtain ⟨m, hm⟩ := Filter.eventually_atTop.mp (h (twinC2 / 2) (half_pos hC2))
   refine ⟨max m 2, fun x hx => ?_⟩
   have hx2 : 2 ≤ x := le_trans (le_max_right _ _) hx
   have hxm : m ≤ x := le_trans (le_max_left _ _) hx
-  have hbound := hC x hx2
-  have hC2 : 0 < twinC2 := twinC2_pos
+  have hbound := hm x hxm
   have hL : 0 < Real.log x := Real.log_pos (by exact_mod_cast (show 1 < x by omega))
   have hxpos : (0 : ℝ) < (x : ℝ) := by exact_mod_cast (show 0 < x by omega)
-  have hm0 : (0 : ℝ) < (m : ℝ) := lt_trans (Real.exp_pos _) hm
-  have hlogm : C / twinC2 < Real.log m := by
-    have := Real.log_lt_log (Real.exp_pos (C / twinC2)) hm
-    rwa [Real.log_exp] at this
-  have hlogx : C / twinC2 < Real.log x := by
-    have hmx : Real.log m ≤ Real.log x := Real.log_le_log hm0 (by exact_mod_cast hxm)
-    linarith
-  have hkey : C < twinC2 * Real.log x := by
-    have hml := mul_lt_mul_of_pos_right hlogx hC2
-    have he : C / twinC2 * twinC2 = C := by field_simp
-    rw [he] at hml
-    rw [mul_comm]; exact hml
-  have hLsq : (Real.log x) ^ (2 : ℝ) = (Real.log x) ^ 2 := Real.rpow_two _
-  rw [hLsq] at hbound
   have htm : twinMainTerm x = twinC2 * (x : ℝ) / Real.log x := rfl
-  have hgap : 0 < twinC2 * (x : ℝ) / Real.log x - C * (x : ℝ) / (Real.log x) ^ 2 := by
-    have heq : twinC2 * (x : ℝ) / Real.log x - C * (x : ℝ) / (Real.log x) ^ 2
-        = (x : ℝ) * (twinC2 * Real.log x - C) / (Real.log x) ^ 2 := by
-      field_simp
+  have hgap : 0 < twinC2 * (x : ℝ) / Real.log x - twinC2 / 2 * (x : ℝ) / Real.log x := by
+    have heq : twinC2 * (x : ℝ) / Real.log x - twinC2 / 2 * (x : ℝ) / Real.log x
+        = twinC2 / 2 * (x : ℝ) / Real.log x := by ring
     rw [heq]
-    exact div_pos (mul_pos hxpos (by linarith [hkey])) (pow_pos hL 2)
+    exact div_pos (mul_pos (half_pos hC2) hxpos) hL
   have h1 := (abs_le.mp hbound).1
   rw [htm] at h1
   linarith [h1, hgap]
