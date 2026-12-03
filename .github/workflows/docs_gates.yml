@@ -55,6 +55,7 @@ jobs:
           python scripts/tactics_catalogue.py --self-test
           python scripts/fulcrum_census.py --self-test
           python scripts/rekey_cites.py --self-test
+          python scripts/check_cite_anchor.py --self-test
           python scripts/headline_theorems.py --self-test
           python scripts/check_twin_verbatim.py --self-test
           python scripts/results_lint.py --self-test
@@ -99,3 +100,16 @@ jobs:
         run: |
           BASE=$(git merge-base "${{ github.event.pull_request.base.sha }}" HEAD)
           python scripts/rekey_cites.py "$BASE" HEAD
+      # A cite that NAMES a declaration lands on its keyword line, or at an offset pinned in
+      # scripts/cite_anchor_pins.tsv (the line its author cited). The step above follows an
+      # EDIT; this one reads the TREE, so a cite that was already off its declaration is seen
+      # (salt #886). On a pull request the pins file may not grow against the merge base.
+      - name: every line cite that names a declaration lands on it (check_cite_anchor)
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE=$(git merge-base "${{ github.event.pull_request.base.sha }}" HEAD)
+            python scripts/check_cite_anchor.py --base "$BASE"
+          else
+            python scripts/check_cite_anchor.py
+          fi

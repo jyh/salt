@@ -33,7 +33,7 @@ The `δ₀`-hypothesis of the door-floor arm moves `6250000^{-5/4} ≈ 3·10⁻�
 
 * §2 `W_second_arm` — Prop 2.4's OTHER arm, `W ≤ H^{1/250}`, which at `B₅ = 12` is exactly
   the gate `3000·loglog H ≤ log H` (law #253: the gate is in-statement).
-* §3 the parametric-`w` LandauL1 variants.  `logq_absorbed` (`LandauL1.lean:189`) is already
+* §3 the parametric-`w` LandauL1 variants.  `logq_absorbed` (`LandauL1.lean:197`) is already
   `w`-general; the three consumers below it pinned `w = 5` IN-STATEMENT, so the sweep needs
   `w`-parametric twins (`door_L1_absorbed_w`, `door_L1_debit_absorbed_w`,
   `chi_floor_real_door_w`) and their `w := 12` corollaries.
@@ -280,13 +280,13 @@ theorem W_second_arm_of_scale {H : ℝ} (hHpos : 0 < H) (hbig : 36000000 ≤ Rea
 
 /-! ## §3 — the parametric-`w` LandauL1 variants
 
-`logq_absorbed` (`LandauL1.lean:189`) is already stated at a free `w`; its three consumers
+`logq_absorbed` (`LandauL1.lean:197`) is already stated at a free `w`; its three consumers
 pinned `w = 5` in-statement.  These are their `w`-parametric twins, plus the `w := 12`
 corollaries the `B₅ = 12` door reads.  The landed `w = 5` forms are untouched. -/
 
 /-- **W-4a — `door_L1_absorbed` at a free door width.**  At a door pinned
 `q ≤ (loglog X)^w` and a polynomial slot `L₁ = c·q^{−A}`, the cost `log(1/L₁)` is below
-`ε·loglog X` past an explicit gate `G` (law #253).  `LandauL1.lean:241` is the `w = 5`
+`ε·loglog X` past an explicit gate `G` (law #253).  `LandauL1.lean:249` is the `w = 5`
 instance. -/
 theorem door_L1_absorbed_w {c A ε w : ℝ} (hc : 0 < c) (hA : 0 ≤ A) (hw : 0 ≤ w) (hε : 0 < ε) :
     ∃ G : ℝ, 0 < G ∧ ∀ (X : ℝ) (q : ℕ), 1 ≤ q →
