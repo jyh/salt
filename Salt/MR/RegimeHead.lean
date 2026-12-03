@@ -55,7 +55,7 @@ missing lever.
 
 ## The S10a hand-off (B-3)
 
-`regime_W_headroom_of_H0door` (`Salt/MR/DoorFloor.lean:214`) has two binders the
+`regime_W_headroom_of_H0door` (`Salt/MR/DoorFloor.lean:234`) has two binders the
 head can now discharge from its own floor slot: `H0door δ₀ ≤ R.Hhi` (demand it of
 `Hlo₀`) and the `ε`-arm `log(1/(4·log2·ε²)) + 3 ≤ log H₊ / 2` (demand `epsFloor eps`
 of `Hlo₀` as well — `epsFloor` is exactly the exponential that turns that arm into a
@@ -66,7 +66,7 @@ regime, the door floor, the `g`-clearance, and Tao's W-constraint
 ## The S11 boundary (why this file stops where it does)
 
 The `g`-clearance CANNOT be bolted onto `budget_head_grade_closed`
-(`Salt/MR/DoorFloor.lean:244`) from outside: that theorem's regime is chosen inside
+(`Salt/MR/DoorFloor.lean:264`) from outside: that theorem's regime is chosen inside
 `log_chowla_two_budget_head`, and its payload `MRTUniformityXi R δ →
 ¬ logChowla2Fails R.eps R.x R.ω` mentions `R.x` on BOTH sides (through
 `logMeasure R.x R.ω`).  Enlarging `x` after the fact therefore produces a DIFFERENT
@@ -336,7 +336,7 @@ theorem mrThreshold_le_x {M0 : ℝ} {X0MR : ℕ → ℕ} {R : ChowlaRegime}
 
 /-! ### Section 6 — the S10a threshold hand-off (B-3) -/
 
-/-- **The `ε`-arm floor.**  `regime_W_headroom_of_H0door` (`DoorFloor.lean:214`)
+/-- **The `ε`-arm floor.**  `regime_W_headroom_of_H0door` (`DoorFloor.lean:234`)
 carries the binder `log(1/(4·log2·ε²)) + 3 ≤ log H₊ / 2`, which is a demand on the
 window endpoint stated in terms of `ε` alone.  `epsFloor ε` is the natural number
 that turns it into a FLOOR demand — and floors are precisely what the head's `Hlo₀`
