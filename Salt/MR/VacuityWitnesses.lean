@@ -49,6 +49,12 @@ import Salt.Chen.SharpClose
 import Salt.Brun.Sieve
 import Salt.MR.S13FramesA
 import Salt.MR.CapFreeAssembly
+import Salt.MR.S15Witness
+import Salt.MR.S15SelLinear
+import Salt.MR.S13FramesLinear
+import Salt.MR.S13MSelect2
+import Salt.MR.FlatDoorEpsRung2
+import Salt.MR.M4LadderLinear
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -1215,6 +1221,395 @@ theorem gRowsZeroGate''_L_gk_witness (K : ℕ) :
 
 end GRowsGatesTwo
 
+/-! ## Batch 11: the `M`-selection registers and the systems they supply
+
+`S15Witness` discharges `S15Sel'` and `S15Sel''` (and their levers) at any regime with `ε ≥ 1/2^9`
+and two facts about its range (`s15_sel'_witness`: `log H₋ ≥ 10^30`, `log log H₊ ≤ 2·10^8`;
+`s15_sel''_witness`: `log H₋ ≥ 2^400`, `log log H₊ ≤ 9.87·10^10`). Both hold under the head tower
+(`log log H₊ ≤ (log log H₋)^(9/2)`) at the corpus's own floors `s15WitFloor = ⌈e^(10^30)⌉` and
+`s15WitFloor2 = ⌈e^(2^400)⌉` (`s15w_tower_bound`, `s15w2_tower_bound`). Each regime below is
+`chowlaRegime_exists_param_head_tower45'_hloCap` at one of those floors, `ε = 1/2`, the zero arm.
+
+The second regime also carries the linear register `S15Sel''_L` at the flat design point `A = 26`
+(`s15_sel''_L_witness_flat`): there `e^(3.2A) = e^83.2 ≤ 2^400` and `9.87·10^10 ≤ 2·e^(1.6A)`.
+Each register then supplies its selection system (`s13_MSelect'_of_halfWindow`,
+`MSelect'_L_of_S15Sel''_L` and the lever copies), so `MSelect'` and `MSelect'_L` are witnessed at
+`Λ = log log H₊` of the same regime; the linear register also gives its tower-relative charge form
+(`S15Sel''_L_T`, `S15Sel''_L_gk_T`, through `.toT`).
+
+The opaque constants are all `1` (`Cg`, `δ₀`, `Ct`, `K`, `x₀`, `Mfl`, and the shift `c`), inside
+every window the producers ask for. The levers are stated at their cap `K = 170000000`. -/
+
+section SelRegisters
+
+open Salt.Entropy.Chowla
+
+/-- `4000000 ≤ s15WitFloor`, through `arcFloor36 = 10^138`. -/
+theorem four_million_le_s15WitFloor : 4000000 ≤ s15WitFloor :=
+  le_trans (by unfold arcFloor36; norm_num) s15WitFloor_arc
+
+/-- `4000000 ≤ s15WitFloor2`, through `arcFloor36 = 10^138`. -/
+theorem four_million_le_s15WitFloor2 : 4000000 ≤ s15WitFloor2 :=
+  le_trans (by unfold arcFloor36; norm_num) s15WitFloor2_arc
+
+/-- The `max` in `chowlaRegime_exists_param_head_tower45'_hloCap` at `ε = 1/2` is the floor
+itself, once the floor is at least `4000000`. -/
+theorem hloCap_half_eq {F : ℕ} (hF : 4000000 ≤ F) :
+    max 4000000 (max F (4 * ⌈(1 / (1 / 2) : ℚ)⌉₊ ^ 4)) = F := by
+  have hc : ⌈(1 / (1 / 2) : ℚ)⌉₊ ≤ 2 := Nat.ceil_le.mpr (by norm_num)
+  have h64 : 4 * ⌈(1 / (1 / 2) : ℚ)⌉₊ ^ 4 ≤ F := by
+    calc 4 * ⌈(1 / (1 / 2) : ℚ)⌉₊ ^ 4 ≤ 4 * 2 ^ 4 := by gcongr
+      _ ≤ 4000000 := by norm_num
+      _ ≤ F := hF
+  rw [max_eq_left h64, max_eq_right hF]
+
+theorem selRegime_exists : ∃ R : ChowlaRegime, R.eps = 1 / 2 ∧ R.Hlo = s15WitFloor ∧
+    (50 ≤ Real.log (Real.log (R.Hlo : ℝ)) →
+      Real.log (Real.log (R.Hhi : ℝ)) ≤ Real.log (Real.log (R.Hlo : ℝ)) ^ ((9 : ℝ) / 2)) := by
+  obtain ⟨R, he, -, -, htow, hcap⟩ :=
+    chowlaRegime_exists_param_head_tower45'_hloCap (1 / 2) (by norm_num) (by norm_num)
+      s15WitFloor (fun _ _ => 0)
+  exact ⟨R, he, hcap.trans (hloCap_half_eq four_million_le_s15WitFloor), htow⟩
+
+/-- The regime of `S15Sel'` and `MSelect'`: floor `s15WitFloor`, `ε = 1/2`. -/
+noncomputable def selRegime : ChowlaRegime := Classical.choose selRegime_exists
+
+theorem selRegime_spec : selRegime.eps = 1 / 2 ∧ selRegime.Hlo = s15WitFloor ∧
+    (50 ≤ Real.log (Real.log (selRegime.Hlo : ℝ)) →
+      Real.log (Real.log (selRegime.Hhi : ℝ))
+        ≤ Real.log (Real.log (selRegime.Hlo : ℝ)) ^ ((9 : ℝ) / 2)) :=
+  Classical.choose_spec selRegime_exists
+
+theorem selRegime_log_Hlo : (10 : ℝ) ^ 30 ≤ Real.log ((selRegime.Hlo : ℕ) : ℝ) := by
+  rw [selRegime_spec.2.1]; exact s15WitFloor_log_ge
+
+theorem selRegime_loglog_Hhi : Real.log (Real.log ((selRegime.Hhi : ℕ) : ℝ)) ≤ 2 * 10 ^ 8 := by
+  obtain ⟨-, hHlo, htow⟩ := selRegime_spec
+  have h50 : (50 : ℝ) ≤ Real.log (Real.log ((selRegime.Hlo : ℕ) : ℝ)) := by
+    rw [hHlo]; exact s15WitFloor_loglog_ge
+  have hlam : Real.log (Real.log ((selRegime.Hlo : ℕ) : ℝ)) ≤ 69315 / 1000 := by
+    rw [hHlo]; exact s15WitFloor_loglog_le
+  exact le_trans (htow h50) (s15w_tower_bound (by linarith) hlam)
+
+/-- `0 ≤ log log H₊` from `log H₋ ≥ 1` (any regime). -/
+theorem loglog_Hhi_nonneg_of_log_Hlo {R : ChowlaRegime}
+    (h : 1 ≤ Real.log ((R.Hlo : ℕ) : ℝ)) : 0 ≤ Real.log (Real.log ((R.Hhi : ℕ) : ℝ)) := by
+  have hpos : (0 : ℝ) < ((R.Hlo : ℕ) : ℝ) :=
+    Nat.cast_pos.mpr (lt_of_lt_of_le (by norm_num) R.hHlo_floor)
+  have hmono : Real.log ((R.Hlo : ℕ) : ℝ) ≤ Real.log ((R.Hhi : ℕ) : ℝ) :=
+    Real.log_le_log hpos (by exact_mod_cast R.hHlohi)
+  exact Real.log_nonneg (by linarith)
+
+theorem selRegime_loglog_Hhi_nonneg : 0 ≤ Real.log (Real.log ((selRegime.Hhi : ℕ) : ℝ)) :=
+  loglog_Hhi_nonneg_of_log_Hlo (le_trans (by norm_num) selRegime_log_Hlo)
+
+theorem selRegime_eps : (1 : ℚ) / 2 ^ 9 ≤ selRegime.eps := by
+  rw [selRegime_spec.1]; norm_num
+
+/-- **`S15Sel'` holds** (`s15_sel'_witness`) in `selRegime`, every constant `1`. -/
+theorem s15Sel'_witness_reg :
+    S15Sel' 1 1 1 (doorRhoOfDelta (s12DeltaSock 1 1)) 1 1 selRegime (s15WitM 1 1 1 1) :=
+  s15_sel'_witness (by norm_num) one_pos (by norm_num) one_pos (by norm_num) one_pos
+    (by norm_num) (by norm_num) (by norm_num) selRegime_eps selRegime_log_Hlo selRegime_loglog_Hhi
+
+/-- **`S15Sel'_gk` holds** (`s15_sel'_witness_gk`) at the lever's cap `K = 170000000`. -/
+theorem s15Sel'_gk_witness_reg :
+    S15Sel'_gk 170000000 1 1 1 (doorRhoOfDelta (s12DeltaSock 1 1)) 1 1 selRegime
+      (s15WitM 1 1 1 1) :=
+  s15_sel'_witness_gk 170000000 le_rfl (by norm_num) one_pos (by norm_num) one_pos (by norm_num)
+    one_pos (by norm_num) (by norm_num) (by norm_num) selRegime_eps selRegime_log_Hlo
+    selRegime_loglog_Hhi
+
+theorem selRegime_loglogFloor50 : loglogFloor50 ≤ selRegime.Hlo := by
+  rw [selRegime_spec.2.1]; exact s15WitFloor_ll
+
+/-- **`MSelect'` holds**: `S15Sel'` supplies it (`s13_MSelect'_of_halfWindow`), at
+`Λ = log log H₊`. -/
+theorem mSelect'_witness :
+    MSelect' 1 1 (Real.log (Real.log ((selRegime.Hhi : ℕ) : ℝ)))
+      (doorRhoOfDelta (s12DeltaSock 1 1)) selRegime (s15WitM 1 1 1 1) :=
+  s13_MSelect'_of_halfWindow selRegime_loglogFloor50 s15Sel'_witness_reg.bfloor
+    s15Sel'_witness_reg.gRows s15Sel'_witness_reg.half
+    (s15Sel'_witness_reg.head selRegime_loglog_Hhi_nonneg)
+
+/-- **`MSelect'_gk` holds** at `K = 170000000`, from `S15Sel'_gk`. -/
+theorem mSelect'_gk_witness :
+    MSelect'_gk 170000000 1 1 (Real.log (Real.log ((selRegime.Hhi : ℕ) : ℝ)))
+      (doorRhoOfDelta (s12DeltaSock 1 1)) selRegime (s15WitM 1 1 1 1) :=
+  s13_MSelect'_of_halfWindow_gk 170000000 selRegime_loglogFloor50 s15Sel'_gk_witness_reg.bfloor
+    s15Sel'_gk_witness_reg.gRows s15Sel'_gk_witness_reg.half
+    (s15Sel'_gk_witness_reg.head selRegime_loglog_Hhi_nonneg)
+
+theorem selRegime2_exists : ∃ R : ChowlaRegime, R.eps = 1 / 2 ∧ R.Hlo = s15WitFloor2 ∧
+    (50 ≤ Real.log (Real.log (R.Hlo : ℝ)) →
+      Real.log (Real.log (R.Hhi : ℝ)) ≤ Real.log (Real.log (R.Hlo : ℝ)) ^ ((9 : ℝ) / 2)) := by
+  obtain ⟨R, he, -, -, htow, hcap⟩ :=
+    chowlaRegime_exists_param_head_tower45'_hloCap (1 / 2) (by norm_num) (by norm_num)
+      s15WitFloor2 (fun _ _ => 0)
+  exact ⟨R, he, hcap.trans (hloCap_half_eq four_million_le_s15WitFloor2), htow⟩
+
+/-- The regime of `S15Sel''`, `S15Sel''_L` and `MSelect'_L`: floor `s15WitFloor2`, `ε = 1/2`. -/
+noncomputable def selRegime2 : ChowlaRegime := Classical.choose selRegime2_exists
+
+theorem selRegime2_spec : selRegime2.eps = 1 / 2 ∧ selRegime2.Hlo = s15WitFloor2 ∧
+    (50 ≤ Real.log (Real.log (selRegime2.Hlo : ℝ)) →
+      Real.log (Real.log (selRegime2.Hhi : ℝ))
+        ≤ Real.log (Real.log (selRegime2.Hlo : ℝ)) ^ ((9 : ℝ) / 2)) :=
+  Classical.choose_spec selRegime2_exists
+
+theorem selRegime2_log_Hlo : (2 : ℝ) ^ 400 ≤ Real.log ((selRegime2.Hlo : ℕ) : ℝ) := by
+  rw [selRegime2_spec.2.1]; exact s15WitFloor2_log_ge
+
+theorem selRegime2_loglog_Hhi :
+    Real.log (Real.log ((selRegime2.Hhi : ℕ) : ℝ)) ≤ 987 * 10 ^ 8 := by
+  obtain ⟨-, hHlo, htow⟩ := selRegime2_spec
+  have h50 : (50 : ℝ) ≤ Real.log (Real.log ((selRegime2.Hlo : ℕ) : ℝ)) := by
+    rw [hHlo]; exact s15WitFloor2_loglog_ge
+  have hlam : Real.log (Real.log ((selRegime2.Hlo : ℕ) : ℝ)) ≤ 2772589 / 10000 := by
+    rw [hHlo]; exact s15WitFloor2_loglog_le
+  exact le_trans (htow h50) (s15w2_tower_bound (by linarith) hlam)
+
+theorem selRegime2_loglog_Hhi_nonneg : 0 ≤ Real.log (Real.log ((selRegime2.Hhi : ℕ) : ℝ)) :=
+  loglog_Hhi_nonneg_of_log_Hlo (le_trans (one_le_pow₀ (by norm_num)) selRegime2_log_Hlo)
+
+theorem selRegime2_eps : (1 : ℚ) / 2 ^ 9 ≤ selRegime2.eps := by
+  rw [selRegime2_spec.1]; norm_num
+
+theorem selRegime2_loglogFloor50 : loglogFloor50 ≤ selRegime2.Hlo := by
+  rw [selRegime2_spec.2.1]; exact s15WitFloor2_ll
+
+/-- `24·1/1 ≤ 2^355`, by `2^5 ≤ 2^355` (no `2^355` is evaluated). -/
+theorem bfloor_one_le_pow355 : 24 * (1 : ℝ) / 1 ≤ 2 ^ 355 := by
+  rw [mul_one, div_one]
+  calc (24 : ℝ) ≤ 2 ^ 5 := by norm_num
+    _ ≤ 2 ^ 355 := pow_le_pow_right₀ (by norm_num) (by norm_num)
+
+theorem one_le_exp_exp_275 : ((1 : ℕ) : ℝ) ≤ Real.exp (Real.exp 275) := by
+  rw [Nat.cast_one]; exact Real.one_le_exp (Real.exp_pos _).le
+
+set_option exponentiation.threshold 400 in
+-- `Mfl = 1 ≤ 2^355` is closed by `Nat.one_le_two_pow`, whose check evaluates `2^355` (107 digits)
+/-- **`S15Sel''` holds** (`s15_sel''_witness`) in `selRegime2`, at its door `M = 2^355`. -/
+theorem s15Sel''_witness_reg2 :
+    S15Sel'' 1 1 1 (doorRhoOfDelta (s12DeltaSock 1 1)) 1 1 selRegime2 (2 ^ 355) :=
+  s15_sel''_witness one_pos (by norm_num) one_pos (by norm_num) one_pos (by norm_num)
+    bfloor_one_le_pow355 Nat.one_le_two_pow one_le_exp_exp_275 selRegime2_eps selRegime2_log_Hlo
+    selRegime2_loglog_Hhi
+
+set_option exponentiation.threshold 400 in
+-- as `s15Sel''_witness_reg2`: the `Mfl` step evaluates `2^355`
+/-- **`S15Sel''_gk` holds** (`s15_sel''_witness_gk`) at the lever's cap `K = 170000000`. -/
+theorem s15Sel''_gk_witness_reg2 :
+    S15Sel''_gk 170000000 1 1 1 (doorRhoOfDelta (s12DeltaSock 1 1)) 1 1 selRegime2 (2 ^ 355) :=
+  s15_sel''_witness_gk 170000000 le_rfl one_pos (by norm_num) one_pos (by norm_num) one_pos
+    (by norm_num) bfloor_one_le_pow355 Nat.one_le_two_pow one_le_exp_exp_275 selRegime2_eps
+    selRegime2_log_Hlo selRegime2_loglog_Hhi
+
+/-- `e^(3.2·26) ≤ 2^400`: `e^83.2 ≤ e^84 = (e^1)^84 ≤ 3^84`. -/
+theorem exp_flat26_le : Real.exp (3.2 * 26) ≤ (2 : ℝ) ^ 400 := by
+  have he : Real.exp 1 ≤ 3 := le_of_lt (lt_trans Real.exp_one_lt_d9 (by norm_num))
+  have h84 : Real.exp (3.2 * 26) ≤ Real.exp 84 := Real.exp_le_exp.mpr (by norm_num)
+  have hE : Real.exp 84 = Real.exp 1 ^ (84 : ℕ) := by rw [← Real.exp_nat_mul]; norm_num
+  have hp : Real.exp 1 ^ (84 : ℕ) ≤ (3 : ℝ) ^ (84 : ℕ) :=
+    pow_le_pow_left₀ (Real.exp_pos 1).le he 84
+  have hn : (3 : ℝ) ^ (84 : ℕ) ≤ (2 : ℝ) ^ 400 :=
+    calc (3 : ℝ) ^ (84 : ℕ) ≤ 2 ^ 200 := by norm_num
+      _ ≤ 2 ^ 400 := pow_le_pow_right₀ (by norm_num) (by norm_num)
+  rw [hE] at h84
+  exact h84.trans (hp.trans hn)
+
+/-- `24 ≤ flatDoorM 26`: `flatDoorM_ge` with `e^41.6 ≥ 10^17` (`flat_exp_half_ge`). -/
+theorem flatDoorM_26_ge : (24 : ℝ) ≤ ((flatDoorM 26 : ℕ) : ℝ) := by
+  have h := flatDoorM_ge 26
+  have he : (10 : ℝ) ^ 17 ≤ Real.exp (3.2 * 26 / 2) := flat_exp_half_ge le_rfl
+  have hd : (25 : ℝ) ≤ Real.exp (3.2 * 26 / 2) / 310301 := by
+    rw [le_div_iff₀ (by norm_num)]; linarith
+  linarith
+
+theorem selRegime2_flat_hlo : Real.exp (3.2 * 26) ≤ Real.log ((selRegime2.Hlo : ℕ) : ℝ) :=
+  le_trans exp_flat26_le selRegime2_log_Hlo
+
+theorem selRegime2_flat_hhi :
+    Real.log (Real.log ((selRegime2.Hhi : ℕ) : ℝ)) ≤ 2 * Real.exp (3.2 * 26 / 2) := by
+  have he : (10 : ℝ) ^ 17 ≤ Real.exp (3.2 * 26 / 2) := flat_exp_half_ge le_rfl
+  have h := selRegime2_loglog_Hhi
+  linarith
+
+theorem selRegime2_flat_eps : (1 : ℚ) / (2 ^ 9 * ((1 : ℕ) : ℚ)) ≤ selRegime2.eps := by
+  rw [selRegime2_spec.1]; norm_num
+
+theorem one_le_exp_flat26 : ((1 : ℕ) : ℝ) ≤ Real.exp (Real.exp (3.2 * 26) / 10) := by
+  rw [Nat.cast_one]; exact Real.one_le_exp (by positivity)
+
+theorem flat26_bfloor : 24 * (1 : ℝ) / 1 ≤ ((flatDoorM 26 : ℕ) : ℝ) := by
+  rw [mul_one, div_one]; exact flatDoorM_26_ge
+
+/-- **`S15Sel''_L` holds** (`s15_sel''_L_witness_flat` at `A = 26`, `c = 1`) in `selRegime2`. -/
+theorem s15Sel''_L_witness_reg2 :
+    S15Sel''_L 1 1 1 (doorRhoOfDelta (s12DeltaSock 1 1)) 1 1 selRegime2 (flatDoorM 26) :=
+  s15_sel''_L_witness_flat (A := 26) le_rfl (c := 1) le_rfl (by norm_num) one_pos (by norm_num)
+    one_pos (by norm_num) one_pos (by norm_num) flat26_bfloor (flatDoorM_one_le le_rfl)
+    one_le_exp_flat26 selRegime2_flat_eps selRegime2_flat_hlo selRegime2_flat_hhi
+
+/-- **`S15Sel''_L_gk` holds** at `Klev = 170000000` (inside `170000000 · flatDoorM 26`). -/
+theorem s15Sel''_L_gk_witness_reg2 :
+    S15Sel''_L_gk 170000000 1 1 1 (doorRhoOfDelta (s12DeltaSock 1 1)) 1 1 selRegime2
+      (flatDoorM 26) :=
+  s15_sel''_L_gk_witness_flat (A := 26) le_rfl 170000000
+    (by have := flatDoorM_one_le (A := 26) le_rfl; omega) (c := 1) le_rfl (by norm_num)
+    one_pos (by norm_num) one_pos (by norm_num) one_pos (by norm_num) flat26_bfloor
+    (flatDoorM_one_le le_rfl) one_le_exp_flat26 selRegime2_flat_eps selRegime2_flat_hlo
+    selRegime2_flat_hhi
+
+/-- **`MSelect'_L` holds**: `S15Sel''_L` supplies it (`MSelect'_L_of_S15Sel''_L`). -/
+theorem mSelect'_L_witness :
+    MSelect'_L 1 1 (Real.log (Real.log ((selRegime2.Hhi : ℕ) : ℝ)))
+      (doorRhoOfDelta (s12DeltaSock 1 1)) selRegime2 (flatDoorM 26) :=
+  MSelect'_L_of_S15Sel''_L selRegime2_loglogFloor50 selRegime2_loglog_Hhi_nonneg
+    s15Sel''_L_witness_reg2 s15Sel''_L_witness_reg2.gRows
+
+/-- **`MSelect'_L_gk` holds** at `K = 170000000`, from `S15Sel''_L_gk`. -/
+theorem mSelect'_L_gk_witness :
+    MSelect'_L_gk 170000000 1 1 (Real.log (Real.log ((selRegime2.Hhi : ℕ) : ℝ)))
+      (doorRhoOfDelta (s12DeltaSock 1 1)) selRegime2 (flatDoorM 26) :=
+  MSelect'_L_gk_of_S15Sel''_L_gk selRegime2_loglogFloor50 selRegime2_loglog_Hhi_nonneg
+    s15Sel''_L_gk_witness_reg2 s15Sel''_L_gk_witness_reg2.gRows
+
+theorem selRegime2_loglog_Hlo : 50 ≤ Real.log (Real.log ((selRegime2.Hlo : ℕ) : ℝ)) := by
+  rw [selRegime2_spec.2.1]; exact s15WitFloor2_loglog_ge
+
+/-- **`S15Sel''_L_T` holds**: the linear register at the tower-relative charge
+(`S15Sel''_L.toT`, which asks `log log H₋ ≥ 50`). -/
+theorem s15Sel''_L_T_witness_reg2 :
+    S15Sel''_L_T 1 1 1 (doorRhoOfDelta (s12DeltaSock 1 1)) 1 1 selRegime2 (flatDoorM 26) :=
+  s15Sel''_L_witness_reg2.toT selRegime2_loglog_Hlo
+
+/-- **`S15Sel''_L_gk_T` holds** at `K = 170000000` (`S15Sel''_L_gk.toT`). -/
+theorem s15Sel''_L_gk_T_witness_reg2 :
+    S15Sel''_L_gk_T 170000000 1 1 1 (doorRhoOfDelta (s12DeltaSock 1 1)) 1 1 selRegime2
+      (flatDoorM 26) :=
+  s15Sel''_L_gk_witness_reg2.toT selRegime2_loglog_Hlo
+
+end SelRegisters
+
+/-! ## Batch 11 (continued): the linear door-glue registers `M4DoorGates_L` and `M4DoorGates_L_gk`
+
+The corpus has no producer for these two (7 and 6 uses): `s13_doorGates_of_arm` (`S13FramesA`)
+has no linear twin. Its proof reads the block floor in one place, `s13_sieveBlockGate`; at the
+linear door that step is `s13_sieveBlockGate_L` (`_L_gk`), so it ports with the arm's block
+summand at `s13BlockFloor_L` and nothing else changed. The gates do not read the endpoint summand
+`⌈128·ω/δ⌉₊`, so the linear arm drops it. The witnesses then take batch 7's form: the capstone's
+constants `(CgExpr, s13Delta0, s13M)`, and a regime whose `x` sits above the arm. -/
+
+section DoorGatesL
+
+open Salt.Entropy.Chowla
+
+/-- The linear door-glue arm: `s13GArm`'s first three summands at the linear block floor. -/
+def doorArmL (M : ℕ) : ℕ → ℕ → ℕ := fun Hhi ω =>
+  2 * ω * (Hhi + 2) + 8 * ω + 4 * ω * s13BlockFloor_L M
+
+/-- `s13_doorGates_of_arm` at the linear door. -/
+theorem m4DoorGates_L_of_arm {Cg δ : ℝ} {R : ChowlaRegime} {M : ℕ}
+    (hM : 1 ≤ M) (hδ : 0 < δ) (hMδ : 24 * Cg / δ ≤ (M : ℝ))
+    (harm : doorArmL M R.Hhi R.ω ≤ R.x) :
+    M4DoorGates_L Cg R M (doorCount R.ω) δ := by
+  have hω1 : 1 ≤ R.ω := by have := R.hω; omega
+  have hcount : ((doorCount R.ω : ℕ) : ℝ) ≤ Real.log (R.ω : ℝ) / Real.log 2 + 2 :=
+    doorCount_le hω1
+  have harm1 : 2 * R.ω * (R.Hhi + 2) ≤ R.x := by rw [doorArmL] at harm; omega
+  have harm2 : 8 * R.ω ≤ R.x := by rw [doorArmL] at harm; omega
+  have harm3 : 4 * R.ω * s13BlockFloor_L M ≤ R.x := by rw [doorArmL] at harm; omega
+  refine ⟨hM, hδ, hMδ, s13_logOmega_ge R, ?_, hcount, ?_, ?_⟩
+  · have h4 : 2 ^ (doorCount R.ω) ≤ 4 * R.ω :=
+      two_pow_le_four_mul_of_count R.hω hcount
+    have : 2 ^ (doorCount R.ω + 1) = 2 ^ (doorCount R.ω) * 2 := by rw [pow_succ]
+    omega
+  · intro H hlo hhi
+    have hbig : 2 * (R.ω : ℝ) * ((H : ℝ) + 2) ≤ (R.x : ℝ) := by
+      have hHle : (H : ℝ) ≤ (R.Hhi : ℝ) := by exact_mod_cast hhi
+      have hω0 : (0 : ℝ) ≤ (R.ω : ℝ) := Nat.cast_nonneg _
+      have h1 : ((2 * R.ω * (R.Hhi + 2) : ℕ) : ℝ) ≤ (R.x : ℝ) := by exact_mod_cast harm1
+      push_cast at h1
+      nlinarith
+    exact (doorCount_gates hω1 hbig).1
+  · intro H hlo hhi i hik
+    have hmid : s13BlockFloor_L M ≤ R.x / (4 * R.ω) := by
+      rw [Nat.le_div_iff_mul_le (by omega)]
+      calc s13BlockFloor_L M * (4 * R.ω) = 4 * R.ω * s13BlockFloor_L M := by ring
+        _ ≤ R.x := harm3
+    exact s13_sieveBlockGate_L hM
+      (le_trans hmid (doorLadder_ge_x_div_four_omega (H := H) R.hω hcount (by omega)))
+
+/-- The linear door-glue arm at the lever. -/
+def doorArmL_gk (K M : ℕ) : ℕ → ℕ → ℕ := fun Hhi ω =>
+  2 * ω * (Hhi + 2) + 8 * ω + 4 * ω * s13BlockFloor_L_gk K M
+
+/-- `m4DoorGates_L_of_arm` at the lever. -/
+theorem m4DoorGates_L_gk_of_arm (K : ℕ) {Cg δ : ℝ} {R : ChowlaRegime} {M : ℕ}
+    (hM : 1 ≤ M) (hδ : 0 < δ) (hMδ : 24 * Cg / δ ≤ (M : ℝ))
+    (harm : doorArmL_gk K M R.Hhi R.ω ≤ R.x) :
+    M4DoorGates_L_gk K Cg R M (doorCount R.ω) δ := by
+  have hω1 : 1 ≤ R.ω := by have := R.hω; omega
+  have hcount : ((doorCount R.ω : ℕ) : ℝ) ≤ Real.log (R.ω : ℝ) / Real.log 2 + 2 :=
+    doorCount_le hω1
+  have harm1 : 2 * R.ω * (R.Hhi + 2) ≤ R.x := by rw [doorArmL_gk] at harm; omega
+  have harm2 : 8 * R.ω ≤ R.x := by rw [doorArmL_gk] at harm; omega
+  have harm3 : 4 * R.ω * s13BlockFloor_L_gk K M ≤ R.x := by rw [doorArmL_gk] at harm; omega
+  refine ⟨hM, hδ, hMδ, s13_logOmega_ge R, ?_, hcount, ?_, ?_⟩
+  · have h4 : 2 ^ (doorCount R.ω) ≤ 4 * R.ω :=
+      two_pow_le_four_mul_of_count R.hω hcount
+    have : 2 ^ (doorCount R.ω + 1) = 2 ^ (doorCount R.ω) * 2 := by rw [pow_succ]
+    omega
+  · intro H hlo hhi
+    have hbig : 2 * (R.ω : ℝ) * ((H : ℝ) + 2) ≤ (R.x : ℝ) := by
+      have hHle : (H : ℝ) ≤ (R.Hhi : ℝ) := by exact_mod_cast hhi
+      have hω0 : (0 : ℝ) ≤ (R.ω : ℝ) := Nat.cast_nonneg _
+      have h1 : ((2 * R.ω * (R.Hhi + 2) : ℕ) : ℝ) ≤ (R.x : ℝ) := by exact_mod_cast harm1
+      push_cast at h1
+      nlinarith
+    exact (doorCount_gates hω1 hbig).1
+  · intro H hlo hhi i hik
+    have hmid : s13BlockFloor_L_gk K M ≤ R.x / (4 * R.ω) := by
+      rw [Nat.le_div_iff_mul_le (by omega)]
+      calc s13BlockFloor_L_gk K M * (4 * R.ω) = 4 * R.ω * s13BlockFloor_L_gk K M := by ring
+        _ ≤ R.x := harm3
+    exact s13_sieveBlockGate_L_gk hM
+      (le_trans hmid (doorLadder_ge_x_div_four_omega (H := H) R.hω hcount (by omega)))
+
+theorem doorGateRegimeL_exists : ∃ R : ChowlaRegime, doorArmL s13M R.Hhi R.ω ≤ R.x := by
+  obtain ⟨R, -, -, h, -, -⟩ := chowlaRegime_exists_param_head_tower45'_hloCap (1 / 2) (by norm_num)
+    (by norm_num) 0 (doorArmL s13M)
+  exact ⟨R, h⟩
+
+/-- The regime of the linear door-glue witness. -/
+noncomputable def doorGateRegimeL : ChowlaRegime := Classical.choose doorGateRegimeL_exists
+
+/-- **`M4DoorGates_L` at the capstone's constants**, at `k = doorCount ω`. -/
+theorem m4DoorGates_L_witness :
+    M4DoorGates_L CgExpr doorGateRegimeL s13M (doorCount doorGateRegimeL.ω) s13Delta0 :=
+  m4DoorGates_L_of_arm s13M_pos s13Delta0_pos s13_b_floor_cert
+    (Classical.choose_spec doorGateRegimeL_exists)
+
+theorem doorGateRegimeL_gk_exists (K : ℕ) :
+    ∃ R : ChowlaRegime, doorArmL_gk K s13M R.Hhi R.ω ≤ R.x := by
+  obtain ⟨R, -, -, h, -, -⟩ := chowlaRegime_exists_param_head_tower45'_hloCap (1 / 2) (by norm_num)
+    (by norm_num) 0 (doorArmL_gk K s13M)
+  exact ⟨R, h⟩
+
+/-- The regime of the levered linear door-glue witness at grade family `K`. -/
+noncomputable def doorGateRegimeLGk (K : ℕ) : ChowlaRegime :=
+  Classical.choose (doorGateRegimeL_gk_exists K)
+
+/-- **`M4DoorGates_L_gk` at the capstone's constants, at every `K`**, at `k = doorCount ω`. -/
+theorem m4DoorGates_L_gk_witness (K : ℕ) :
+    M4DoorGates_L_gk K CgExpr (doorGateRegimeLGk K) s13M (doorCount (doorGateRegimeLGk K).ω)
+      s13Delta0 :=
+  m4DoorGates_L_gk_of_arm K s13M_pos s13Delta0_pos s13_b_floor_cert
+    (Classical.choose_spec (doorGateRegimeL_gk_exists K))
+
+end DoorGatesL
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -1271,3 +1666,23 @@ end Salt.MR
 #audit_axioms Salt.MR.gRowsZeroGate''_L_gk_witness
 #audit_axioms Salt.MR.frameRegime_exists Salt.MR.four_million_le_frameFloor Salt.MR.frame_loglog_Hlo
 #audit_axioms Salt.MR.frame_rowL_le Salt.MR.frame_row_le Salt.MR.frameFloor_le_Hhi
+#audit_axioms Salt.MR.four_million_le_s15WitFloor Salt.MR.four_million_le_s15WitFloor2
+#audit_axioms Salt.MR.hloCap_half_eq Salt.MR.selRegime_exists Salt.MR.selRegime_spec
+#audit_axioms Salt.MR.selRegime_log_Hlo Salt.MR.selRegime_loglog_Hhi
+#audit_axioms Salt.MR.loglog_Hhi_nonneg_of_log_Hlo Salt.MR.selRegime_loglog_Hhi_nonneg
+#audit_axioms Salt.MR.selRegime_eps Salt.MR.s15Sel'_witness_reg Salt.MR.s15Sel'_gk_witness_reg
+#audit_axioms Salt.MR.selRegime_loglogFloor50 Salt.MR.mSelect'_witness Salt.MR.mSelect'_gk_witness
+#audit_axioms Salt.MR.selRegime2_exists Salt.MR.selRegime2_spec Salt.MR.selRegime2_log_Hlo
+#audit_axioms Salt.MR.selRegime2_loglog_Hhi Salt.MR.selRegime2_loglog_Hhi_nonneg
+#audit_axioms Salt.MR.selRegime2_eps Salt.MR.selRegime2_loglogFloor50 Salt.MR.bfloor_one_le_pow355
+#audit_axioms Salt.MR.one_le_exp_exp_275 Salt.MR.s15Sel''_witness_reg2
+#audit_axioms Salt.MR.s15Sel''_gk_witness_reg2 Salt.MR.exp_flat26_le Salt.MR.flatDoorM_26_ge
+#audit_axioms Salt.MR.selRegime2_flat_hlo Salt.MR.selRegime2_flat_hhi Salt.MR.selRegime2_flat_eps
+#audit_axioms Salt.MR.one_le_exp_flat26 Salt.MR.flat26_bfloor Salt.MR.s15Sel''_L_witness_reg2
+#audit_axioms Salt.MR.s15Sel''_L_gk_witness_reg2 Salt.MR.mSelect'_L_witness
+#audit_axioms Salt.MR.mSelect'_L_gk_witness
+#audit_axioms Salt.MR.selRegime2_loglog_Hlo Salt.MR.s15Sel''_L_T_witness_reg2
+#audit_axioms Salt.MR.s15Sel''_L_gk_T_witness_reg2
+#audit_axioms Salt.MR.m4DoorGates_L_of_arm Salt.MR.m4DoorGates_L_gk_of_arm
+#audit_axioms Salt.MR.doorGateRegimeL_exists Salt.MR.m4DoorGates_L_witness
+#audit_axioms Salt.MR.doorGateRegimeL_gk_exists Salt.MR.m4DoorGates_L_gk_witness
