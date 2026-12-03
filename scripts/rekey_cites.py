@@ -12,7 +12,10 @@ is the same by construction; a base line in a replaced or deleted block has NO h
 (a) a MOVED line, whose text occurs exactly once in each file and is at least MOVE_MIN (16) characters
 stripped: it maps to that one head line (salt #629: a body moved above its docstring), and (b) a NESTED
 re-key: a line whose head text is its base text with this tool's own re-keys applied to the cites inside
-it maps as equal (h2c, salt #567: a re-key inside a cited range never poisons the range).
+it maps as equal (h2c, salt #567: a re-key inside a cited range never poisons the range), and (c) a REPAIRED
+self cite: a line whose only change is a self cite `name` (:N) that HEAD carries on the keyword line of the one
+declaration of that name in its file maps as equal, whatever number it carried at BASE (a cite repaired by hand
+to its declaration; any other hand number is an edit and the line has no head line).
 
 A cite is read from each tracked text file AS IT IS AT BASE, in the forms `Leaf.lean:N`,
 `Leaf.lean:N–M` and `Leaf.lean:N-M`, with or without a directory prefix, and a LIST `Leaf.lean:N, :K–L, :J`
@@ -58,6 +61,8 @@ cite is classed:
              rewritten and never counted stale (h2c's census, 11-05: 27 of 98 such cites meant the moved file)
   NESTED     not a class: KEPT or RE-KEYED cites whose line(s) mapped only through a nested
              re-key, counted beside the verdict
+  REPAIRED   not a class: KEPT or RE-KEYED cites whose line(s) mapped only through a self cite
+             repaired to its declaration's keyword line, counted beside the verdict
   PINNED     the citing file says its citations refer to an ARCHIVED snapshot (a published
              manuscript): its cites are correct against the archive, so never re-keyed; counted
   FOREIGN    a `.rekey-pins` row of tier `foreign` declares the cite to be of ANOTHER PROJECT'S file (its path
@@ -132,7 +137,8 @@ baseline row, so it needs a record (read by hand).
 LIMITS, printed with every verdict: only `.lean` targets; cites in other forms (a list member
 without its colon or slash, `:N, M`; "line N" prose) are not read; a cite written fresh at HEAD is not checked; content equality is per
 line, so a cite of a line whose MEANING moved while its text stayed is KEPT or RE-KEYED as text;
-a line that changed only by this tool's own re-key of a cite inside it counts as unchanged (NESTED);
+a line that changed only by this tool's own re-key of a cite inside it counts as unchanged (NESTED), and so does
+a line whose only change is a self cite repaired to its declaration's keyword line at HEAD (REPAIRED);
 a cite already WRONG at BASE moves with its line and stays wrong: the map is faithful to the number,
 never to the declaration the sentence names (h2c's hand read of salt #636).
 """
@@ -193,7 +199,9 @@ LIMITS = ("LIMITS: .lean targets only; forms Leaf.lean:N and :N–M / :N-M, and 
           "a slash list Leaf.lean:N/K too; a list member without its colon or slash and prose line numbers are not read; this tool's own source is not read (its cites are quotations); a cite written fresh at HEAD is not checked; content equality is "
           "per line (a line whose meaning moved but whose text did not is not caught); a record is re-hashed only "
           "under --apply (a re-key made by hand, read DONE, leaves its records to the prose check); a line "
-          "changed only by this tool's re-key of a cite inside it counts as unchanged (NESTED); a cite already WRONG at "
+          "changed only by this tool's re-key of a cite inside it counts as unchanged (NESTED), and so does a line whose "
+          "only change is a self cite `name` (:N) repaired to the keyword line of the one declaration of that name in "
+          "its file at HEAD (REPAIRED; any other hand number is an edit); a cite already WRONG at "
           "BASE moves with its line and stays wrong (the map is faithful to the number, not to the name the sentence "
           "gives: salt #636, QUEUE-ARCHIVE :5654 and :1586); a BARE member is printed, never rewritten, read only through "
           "its paragraph's next 3 lines and only up to the next named cite (a `Word :N` stops it only when Word is a .lean stem), "
@@ -739,8 +747,27 @@ def resolve(m, nb, mt):
     return "RE-KEYED", "".join(out)
 
 
-def nested_map(root, base, head, edited, maps, nbase, leaves, kws=None):
+def self_blank(line, kh, at_head):
+    """`line` with the number of every single SELF cite of a name the file declares exactly ONCE at HEAD (`kh`) written
+    as `@`: in a BASE line whatever the number is (a repair may replace any number), in a HEAD line (`at_head`) only
+    when the number IS that declaration's keyword line. A range, a list, a name declared twice or not at all, and a
+    HEAD number that is not the keyword line stand as written. So a BASE line and a HEAD line blank to the same text
+    exactly when they differ at most in self cites that HEAD carries on their declarations."""
+    def sub(mt):
+        k = kh.get(self_last(mt), [])
+        if mt.group(3) or mt.group(5) or len(k) != 1 or (at_head and int(mt.group(2)) != k[0]):
+            return mt.group(0)
+        return mt.group(0).rsplit(":", 1)[0] + ":@"
+    return SELF_RE.sub(sub, line)
+
+
+def nested_map(root, base, head, edited, maps, nbase, leaves, kws=None, repaired=None):
     """Extend `maps` (in place) through NESTED re-keys and return the (file, base line) pairs so mapped.
+    A line that is still unmapped maps as REPAIRED (its pair is added to the set `repaired`, when one is given) if its
+    head line is its base line with every self cite `name` (:N) standing ON the keyword line of the one declaration
+    of that name at HEAD, whatever number it carried at BASE (`self_blank`): a cite repaired by hand to the line of
+    the declaration it names leaves its sentence the line that was read. A hand number that is not that keyword line
+    is an edit, as before (LOW 1 stands).
 
     A base line in a `replace` block maps to a head line when the head line equals the base line with every
     cite in it rewritten as this tool rewrites it (KEPT or RE-KEYED by `resolve`). So a line that changed ONLY
@@ -788,6 +815,19 @@ def nested_map(root, base, head, edited, maps, nbase, leaves, kws=None):
                             maps[f][n] = j1 + q1 + k + 1
                             via.add((f, n))
                             grew = True
+                if not kws or f not in kws:
+                    continue
+                sa, sb = [self_blank(x, kws[f][1], False) for x in ra], [self_blank(x, kws[f][1], True) for x in b[j1:j2]]
+                for tag, p1, p2, q1, _ in difflib.SequenceMatcher(None, sa, sb, autojunk=False).get_opcodes():
+                    if tag != "equal":
+                        continue
+                    for k in range(p2 - p1):
+                        n = i1 + p1 + k + 1
+                        if n not in maps[f] and ra[p1 + k] != b[j1 + q1 + k]:
+                            maps[f][n] = j1 + q1 + k + 1
+                            if repaired is not None:
+                                repaired.add((f, n))
+                            grew = True
     return via
 
 
@@ -814,7 +854,8 @@ def census(root, base, head, published=PUBLISHED):
     for f in renamed:
         maps[f] = {}
     kws = {f: (decl_lines(show(root, base, f)), decl_lines(show(root, head, f))) for f in edited}   # for the SELF cites
-    via = nested_map(root, base, head, edited, maps, nbase, leaves, kws)
+    fixed = set()
+    via = nested_map(root, base, head, edited, maps, nbase, leaves, kws, fixed)
     rows, cls, bare, seen = [], Counter(), [], {}
     pins = declared_pins(root, base)
     foreign = declared_foreign(root, base)
@@ -936,9 +977,12 @@ def census(root, base, head, published=PUBLISHED):
             lo = int(mt.group(2)); hi = int(mt.group(4)) if mt.group(4) else lo
             img = hand_image(maps[f], mt) if c == "REPORTED" and not runon else None
             nest = c in ("KEPT", "RE-KEYED") and any((f, n) in via for n in range(lo, hi + 1))
+            rpd = c in ("KEPT", "RE-KEYED") and any((f, n) in fixed for n in range(lo, hi + 1))
             cls[c] += 1
             cls["NESTED"] += nest
-            rows.append(dict(src=src, target=f, cite=mt.group(0), cls=c, new=rep, nested=nest, runon=runon, img=img))
+            cls["REPAIRED"] += rpd
+            rows.append(dict(src=src, target=f, cite=mt.group(0), cls=c, new=rep, nested=nest, runon=runon, img=img,
+                             repaired=rpd))
             if c == "REPORTED":                       # for mark_gone: (place in BASE, member, its re-key or None)
                 rows[-1]["bare"] = [(mt.end() + bm.start(), bm.group(0), newm) for bm, _, newm
                                     in bare_moved(maps[f], nbase[f], text, mt, stems)[1]]
@@ -1337,6 +1381,8 @@ def report(edited, rows, cls, applied):
           f"PINNED (an archived manuscript's or a declared pin's, never re-keyed) {cls['PINNED']} · "
           f"FOREIGN (declared another project's file: never read as a cite of this tree) {cls['FOREIGN']} · "
           f"NESTED (KEPT/RE-KEYED through a nested re-key) {cls['NESTED']} · "
+          f"REPAIRED (KEPT/RE-KEYED through a line whose only change is a self cite repaired to the keyword line) "
+          f"{cls['REPAIRED']} · "
           f"BARE (a later `:N` in the cite's sentence that this edit moved: printed, never rewritten) {cls['BARE']} · "
           f"HAND (a REPORTED range HEAD already carries at its endpoint image: printed, not stale) {cls['HAND']} · "
           f"INTERIOR (a range edited inside whose endpoints did not move: printed, read by hand, not stale) "
@@ -1374,7 +1420,8 @@ def main_rc(root, args, applied=False, published=PUBLISHED):
         log = {}
         apply(root, base, head, rows, log)
         cls = Counter(r["cls"] for r in rows) + Counter({"AMBIGUOUS": cls["AMBIGUOUS"], "SELF-OFF": cls["SELF-OFF"],
-                                                         "NESTED": sum(bool(r.get("nested")) for r in rows)})
+                                                         "NESTED": sum(bool(r.get("nested")) for r in rows),
+                                                         "REPAIRED": sum(bool(r.get("repaired")) for r in rows)})
         recs = LAST["recs"] = rehash_records(root, base, log)
     report(edited, rows, cls, applied)
     if recs is not None:
@@ -3081,6 +3128,49 @@ def _self_test_inner():
               "this tool's self re-key is KEPT through the nested map (not REPORTED)",
               [r["cls"] for r in rows2 if r["cite"] == "`alpha` (:10"] == ["DONE", "DONE"]
               and by2["S.lean:3"]["cls"] == "KEPT" and by2["S.lean:3"]["nested"])
+    with tempfile.TemporaryDirectory() as d:             # A SELF CITE REPAIRED BY HAND: is its line still the line read?
+        thm = lambda n: f"theorem {n} : True := trivial"
+        plan = {2: "/-- `alpha` (:3) is off its declaration, and a repair writes its keyword line -/",
+                4: "/-- `beta` (:3) is off too, and its repair writes a line that is not the keyword line -/",
+                6: "/-- `gamma` (:3) is off, and its repair also rewords the sentence -/",
+                8: "/-- `twice` (:3) is declared twice, so no line is its line -/",
+                9: "/-- `alpha` (:3–4) is a range, which the rule does not read -/",
+                11: "/-- `alpha` (:3) is off, and its repair names another declaration -/",
+                10: thm("alpha"), 12: thm("beta"), 14: thm("gamma"), 16: thm("twice"), 18: thm("twice")}
+        bl = [plan.get(i, f"r{i}") for i in range(1, 21)]
+        kw = lambda n: bl.index(thm(n)) + 1                                 # a keyword line, from the text
+        hl = list(bl)
+        hl[1] = bl[1].replace("(:3)", f"(:{kw('alpha')})")                  # the repair: the keyword line
+        hl[3] = bl[3].replace("(:3)", f"(:{kw('beta') - 1})")               # one line short of it
+        hl[5] = bl[5].replace("(:3)", f"(:{kw('gamma')})").replace("the sentence", "the sentence, here")
+        hl[7] = bl[7].replace("(:3)", f"(:{kw('twice')})")
+        hl[8] = bl[8].replace("(:3–4)", f"(:{kw('alpha')}–{kw('alpha') + 1})")
+        hl[10] = bl[10].replace("`alpha` (:3)", f"`gamma` (:{kw('gamma')})")
+        cit = {"m.md": "S.lean:2 · S.lean:4 · S.lean:6 · S.lean:8 · S.lean:9 · S.lean:11 · S.lean:1–3\n"}
+        cite_repo(d, {"Salt/S.lean": ("\n".join(bl) + "\n", "\n".join(hl) + "\n")}, cit, cit)
+        e, rows, cls = census(d, "HEAD~1", "HEAD")
+        _, out = printed(lambda: report(e, rows, cls, False))
+        bm = {r["cite"]: r for r in rows if r["src"] == "m.md"}
+        check("SELF REPAIR: the plant: six docstring lines of S.lean change, each in a self cite that was off its "
+              "declaration at BASE (one of them a range), and no declaration moves",
+              sorted(e) == ["Salt/S.lean"] and [i + 1 for i in range(20) if bl[i] != hl[i]] == [2, 4, 6, 8, 9, 11]
+              and kw("alpha") == 10 and cls["SELF-OFF"] == 6)
+        check("SELF REPAIR: a cite of a line whose ONLY change is a self cite repaired to the keyword line of the "
+              "declaration it names is KEPT (before: REPORTED, an edited line), and so is a range around it",
+              bm["S.lean:2"]["cls"] == "KEPT" and bm["S.lean:1–3"]["cls"] == "KEPT")
+        check("SELF REPAIR: ... counted apart, so the verdict says it",
+              cls["REPAIRED"] == 2 and bm["S.lean:2"].get("repaired") and "REPAIRED (" in out and cls["NESTED"] == 0)
+        check("SELF REPAIR: a hand number that is NOT the declaration's keyword line is an edit: REPORTED (LOW 1 stands)",
+              bm["S.lean:4"]["cls"] == "REPORTED")
+        check("SELF REPAIR: a repair that also changes the sentence is an edit: REPORTED",
+              bm["S.lean:6"]["cls"] == "REPORTED")
+        check("SELF REPAIR: a name declared twice at HEAD has no line of its own: REPORTED",
+              bm["S.lean:8"]["cls"] == "REPORTED")
+        check("SELF REPAIR: a self cite that is a RANGE is not read by the rule: its line edited is REPORTED",
+              bm["S.lean:9"]["cls"] == "REPORTED")
+        check("SELF REPAIR: a repair that changes the NAME with the number is an edit, though the new number is the new "
+              "name's keyword line: REPORTED", bm["S.lean:11"]["cls"] == "REPORTED")
+        check("SELF REPAIR: LIMITS names the rule", "repaired to the keyword line" in LIMITS)
 
     print("rekey_cites self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
