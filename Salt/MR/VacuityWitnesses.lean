@@ -45,6 +45,10 @@ import Salt.MR.M4Dyadic
 import Salt.MR.M4NonCoprime
 import Salt.MR.M4WaveClosed
 import Salt.Maynard.GehSW
+import Salt.Chen.SharpClose
+import Salt.Brun.Sieve
+import Salt.MR.S13FramesA
+import Salt.MR.CapFreeAssembly
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -802,6 +806,183 @@ theorem cofactorSocket_trivial_at (H : ℝ) (N Xd P : ℕ) (Rrad t₁ : ℝ) (b 
     (Finset.mem_Icc.mpr ⟨le_rfl, le_rfl⟩) (t₁ + Rrad) le_rfl
     (by rw [add_sub_cancel_left]; exact le_abs_self Rrad)
 
+/-! ## Batch 7: the Chen windowed step contracts
+
+`StepHypWPC` (14 uses) and `StepHypWP` (8) are the per-step contracts of the windowed Buchstab
+induction. Each has a producer whose only hypotheses are bounds on `ε`, so a witness instantiates
+it at `ε = 1/1000`: `StepHypWPC` at the sharp coefficients the twin carriers take
+(`stepHypWPC_sharpB`), `StepHypWP` at the absolute constants and every `τ` (`stepHypWP_const`).
+
+Both contracts unfold to a `∀` with antecedents, so each witness is USED (`…_at`) at one point
+where all of them hold: the sieve with no sifting primes (`TwinSieve.sieve 1 1`), cutoff `z = 2`,
+level `D' = 4` (so `logRatio 2 4 = 2`), side `2`, depth `n = 1`. For `StepHypWPC` the
+`τ`-recursion there is the sharp sequence's own (`tauSharpB_hτrec`); for `StepHypWP` it is a
+sequence that is `0` up to depth 1 and closes the depth-1 recursion with equality (`chenWitTau`).
+The sum on the left is then empty: the use shows the antecedents hold together, nothing more. -/
+
+section ChenStep
+open Salt.Chen
+
+/-- `logRatio 2 4 = log 4 / log 2 = 2`. -/
+theorem logRatio_two_four : logRatio 2 4 = 2 := by
+  have h2 : Real.log 2 ≠ 0 := (Real.log_pos (by norm_num)).ne'
+  have h4 : Real.log 4 = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num
+  simp only [logRatio, Nat.cast_ofNat, h4]
+  rw [mul_div_assoc, div_self h2, mul_one]
+
+/-- A `τ` for `StepHypWP`'s `_at` use: `0` up to depth 1, then the value that closes the depth-1
+recursion `c_f(1) + ε e² c_h(1) τ(1) ≤ ε e² τ(2)` with equality, at `ε = 1/1000`. -/
+noncomputable def chenWitTau (k : ℕ) : ℝ :=
+  if k ≤ 1 then 0 else cf_const 1 (1 / 1000) / (1 / 1000 * Real.exp 2)
+
+theorem chenWitTau_rec :
+    cf_const 1 (1 / 1000) + 1 / 1000 * Real.exp 2 * ch_const 1 (1 / 1000) * chenWitTau 1
+      ≤ 1 / 1000 * Real.exp 2 * chenWitTau (1 + 1) := by
+  have hpos : (0 : ℝ) < 1 / 1000 * Real.exp 2 := by positivity
+  have h1 : chenWitTau 1 = 0 := by simp [chenWitTau]
+  have h2 : chenWitTau (1 + 1) = cf_const 1 (1 / 1000) / (1 / 1000 * Real.exp 2) := by
+    simp [chenWitTau]
+  refine le_of_eq ?_
+  rw [h1, h2, mul_zero, add_zero, ← mul_div_assoc, mul_div_cancel_left₀ _ hpos.ne']
+
+/-- **`StepHypWPC` at `ε = 1/1000`, at the sharp coefficients** the twin carriers' `hstepWPC` slot
+takes (`TwinSharp.twin_A1_lower_B`, `twin_A2_per_prime_B`). -/
+theorem stepHypWPC_witness :
+    StepHypWPC (fun n => cfSharpB n (1 / 1000)) (fun _ => chSharpB (1 / 1000)) (1 / 1000)
+      (tauSharpB (1 / 1000)) :=
+  stepHypWPC_sharpB _ (by norm_num) le_rfl
+
+/-- **`StepHypWP` at `ε = 1/1000`, at the absolute constants, for every `τ`.** -/
+theorem stepHypWP_witness (tau : ℕ → ℝ) :
+    StepHypWP (fun n => cf_const n (1 / 1000)) (fun n => ch_const n (1 / 1000)) (1 / 1000) tau :=
+  stepHypWP_const _ (by norm_num) tau
+
+/-- `stepHypWPC_witness` USED where its twelve antecedents hold together (the point above). -/
+theorem stepHypWPC_witness_at :
+    (∑ p ∈ (Salt.TwinSieve.sieve 1 1 squarefree_one).prodPrimes.primeFactors.filter
+          (fun p => 2 % 2 = 1 → p ^ 3 < 4),
+        (Salt.TwinSieve.sieve 1 1 squarefree_one).nu p *
+          fseqBound' logRatio (1 / 1000) (tauSharpB (1 / 1000))
+            (sieveBelow (Salt.TwinSieve.sieve 1 1 squarefree_one) p) p (3 - 2) (cdiv 4 p) 1)
+      ≤ fseqBound' logRatio (1 / 1000) (tauSharpB (1 / 1000))
+          (Salt.TwinSieve.sieve 1 1 squarefree_one) 2 2 4 (1 + 1) :=
+  stepHypWPC_witness _ 2 2 4 1 (Or.inr rfl) (by norm_num) le_rfl
+    (tauSharpB_nonneg (by norm_num) 1)
+    (by simp) (by simp)
+    (by simp)
+    (by rw [logRatio_two_four]; norm_num) (by rw [logRatio_two_four]; norm_num)
+    (by rw [logRatio_two_four]; norm_num [loBnd]) (by decide)
+    (tauSharpB_hτrec 1)
+
+/-- `stepHypWP_witness` USED where its ten antecedents hold together (the point above, with
+`τ = chenWitTau`). -/
+theorem stepHypWP_witness_at :
+    (∑ p ∈ (Salt.TwinSieve.sieve 1 1 squarefree_one).prodPrimes.primeFactors.filter
+          (fun p => 2 % 2 = 1 → p ^ 3 < 4),
+        (Salt.TwinSieve.sieve 1 1 squarefree_one).nu p *
+          fseqBound' logRatio (1 / 1000) chenWitTau
+            (sieveBelow (Salt.TwinSieve.sieve 1 1 squarefree_one) p) p (3 - 2) (cdiv 4 p) 1)
+      ≤ fseqBound' logRatio (1 / 1000) chenWitTau
+          (Salt.TwinSieve.sieve 1 1 squarefree_one) 2 2 4 (1 + 1) :=
+  stepHypWP_witness chenWitTau _ 2 2 4 1 (Or.inr rfl) (by norm_num) le_rfl
+    (by simp [chenWitTau])
+    (by simp) (by simp)
+    (by simp)
+    (by rw [logRatio_two_four]; norm_num) (by rw [logRatio_two_four]; norm_num)
+    chenWitTau_rec
+
+end ChenStep
+
+/-! ## Batch 7 (continued): the door-glue registers `M4DoorGates` and `M4DoorGates_gk`
+
+Each register (11 and 7 uses) has a producer, `s13_doorGates_of_arm` (`_gk`), whose hypotheses are
+`1 ≤ M`, `0 < δ`, the `b`-floor `24·Cg/δ ≤ M` and one arm `s13GArm … ≤ x`. At the capstone's own
+constants `(CgExpr, s13Delta0, s13M)` the first three are `s13M_pos`, `s13Delta0_pos` and
+`s13_b_floor_cert`; the arm is placed under `x` by the regime existence lemma, which takes the arm
+as its `g`. The `_gk` witness holds at every `K`, with a regime per `K`. -/
+
+section DoorGates
+
+open Salt.Entropy.Chowla
+
+theorem doorGateRegime_exists : ∃ R : ChowlaRegime, s13GArm s13M s13Delta0 R.Hhi R.ω ≤ R.x := by
+  obtain ⟨R, -, -, h, -, -⟩ := chowlaRegime_exists_param_head_tower45'_hloCap (1 / 2) (by norm_num)
+    (by norm_num) 0 (s13GArm s13M s13Delta0)
+  exact ⟨R, h⟩
+
+/-- The regime of the door-glue witness: one whose `x` sits above the arm at the capstone's
+constants. -/
+noncomputable def doorGateRegime : ChowlaRegime := Classical.choose doorGateRegime_exists
+
+/-- **`M4DoorGates` at the capstone's constants**, at `k = doorCount ω`. -/
+theorem m4DoorGates_witness :
+    M4DoorGates CgExpr doorGateRegime s13M (doorCount doorGateRegime.ω) s13Delta0 :=
+  s13_doorGates_of_arm s13M_pos s13Delta0_pos s13_b_floor_cert
+    (Classical.choose_spec doorGateRegime_exists)
+
+theorem doorGateRegime_gk_exists (K : ℕ) :
+    ∃ R : ChowlaRegime, s13GArm_gk K s13M s13Delta0 R.Hhi R.ω ≤ R.x := by
+  obtain ⟨R, -, -, h, -, -⟩ := chowlaRegime_exists_param_head_tower45'_hloCap (1 / 2) (by norm_num)
+    (by norm_num) 0 (s13GArm_gk K s13M s13Delta0)
+  exact ⟨R, h⟩
+
+/-- The regime of the `_gk` door-glue witness at grade family `K`. -/
+noncomputable def doorGateRegimeGk (K : ℕ) : ChowlaRegime :=
+  Classical.choose (doorGateRegime_gk_exists K)
+
+/-- **`M4DoorGates_gk` at the capstone's constants, at every `K`**, at `k = doorCount ω`. -/
+theorem m4DoorGates_gk_witness (K : ℕ) :
+    M4DoorGates_gk K CgExpr (doorGateRegimeGk K) s13M (doorCount (doorGateRegimeGk K).ω)
+      s13Delta0 :=
+  s13_doorGates_of_arm_gk K s13M_pos s13Delta0_pos s13_b_floor_cert
+    (Classical.choose_spec (doorGateRegime_gk_exists K))
+
+end DoorGates
+
+/-! ## Batch 7 (continued): the cap-free floor at the `3X` box (`CapFreeFloor3`, 10 uses)
+
+`cffK_spec Q` gives `CapFreeFloor3 (lamChi χ) X` for every character of modulus `q ≤ Q` once
+`40·logloglog X + capC < loglog X`, where the constant `capC` holds the chosen `cffK`. At
+`Q = q = 1` (the trivial character) the witness takes `loglog X = (81 + |capC|)²`: then
+`40·log((81 + |capC|)²) ≤ 80·(80 + |capC|)`, which the square beats. `CapFreeFloor3` is a `∀`
+over the box `|v| ≤ 3X`, so the witness is USED at `v = 0`. -/
+
+/-- The constant of `cffK_spec 1`'s scale condition at `q = 1`. -/
+noncomputable def capC : ℝ :=
+  32 * ((1 / 8) * Real.log ((1 : ℕ) : ℝ) + (1 / 4) * ((1 : ℕ) : ℝ)
+    + vkDebitConst (vkEulerCorr 1 * vkTwistConst 1) + vkMidDebit 1 + cffK 1 + 25)
+
+/-- The witness scale: `loglog capX = (81 + |capC|)²`. -/
+noncomputable def capX : ℝ := Real.exp (Real.exp ((81 + |capC|) ^ 2))
+
+theorem capX_loglog : Real.log (Real.log capX) = (81 + |capC|) ^ 2 := by
+  simp only [capX, Real.log_exp]
+
+theorem capX_ge : Real.exp (Real.exp 1) ≤ capX := by
+  have h1 : (1 : ℝ) ≤ (81 + |capC|) ^ 2 := by nlinarith [abs_nonneg capC]
+  exact Real.exp_le_exp.mpr (Real.exp_le_exp.mpr h1)
+
+theorem capX_scale :
+    40 * Real.log (Real.log (Real.log capX)) + capC < Real.log (Real.log capX) := by
+  have ha := abs_nonneg capC
+  have hC := le_abs_self capC
+  have hs : (0 : ℝ) < 81 + |capC| := by linarith
+  have hlog : Real.log (81 + |capC|) ≤ (81 + |capC|) - 1 := Real.log_le_sub_one_of_pos hs
+  rw [capX_loglog, Real.log_pow]
+  push_cast
+  nlinarith [sq_nonneg |capC|]
+
+/-- **`CapFreeFloor3` at the trivial character, at the scale `capX`.** -/
+theorem capFreeFloor3_witness : CapFreeFloor3 (Salt.MR.lamChi (1 : DirichletCharacter ℂ 1)) capX :=
+  cffK_spec 1 1 1 capX le_rfl capX_ge capX_scale
+
+/-- `capFreeFloor3_witness` USED at `v = 0`, inside the box `|v| ≤ 3·capX`. -/
+theorem capFreeFloor3_witness_at :
+    (1 / 32) * Real.log (Real.log capX) + 25
+      < pretDistSq (Salt.MR.lamChi (1 : DirichletCharacter ℂ 1)) (costwist 0) capX :=
+  capFreeFloor3_witness 0 (by rw [abs_zero, capX]; positivity)
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -839,5 +1020,12 @@ end Salt.MR
 #audit_axioms Salt.MR.doorBaseFrame_witness
 #audit_axioms Salt.MR.norm_ramR_le_trivial Salt.MR.cofactorSocket_trivial
 #audit_axioms Salt.MR.cofactorSocket_trivial_at
+#audit_axioms Salt.MR.logRatio_two_four Salt.MR.chenWitTau_rec
+#audit_axioms Salt.MR.stepHypWPC_witness Salt.MR.stepHypWP_witness
+#audit_axioms Salt.MR.stepHypWPC_witness_at Salt.MR.stepHypWP_witness_at
+#audit_axioms Salt.MR.doorGateRegime_exists Salt.MR.m4DoorGates_witness
+#audit_axioms Salt.MR.doorGateRegime_gk_exists Salt.MR.m4DoorGates_gk_witness
+#audit_axioms Salt.MR.capX_loglog Salt.MR.capX_ge Salt.MR.capX_scale
+#audit_axioms Salt.MR.capFreeFloor3_witness Salt.MR.capFreeFloor3_witness_at
 #audit_axioms Salt.MR.frameRegime_exists Salt.MR.four_million_le_frameFloor Salt.MR.frame_loglog_Hlo
 #audit_axioms Salt.MR.frame_rowL_le Salt.MR.frame_row_le Salt.MR.frameFloor_le_Hhi
