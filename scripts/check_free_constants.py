@@ -19,7 +19,7 @@ each `theorem` and `lemma` from its name to its `:=`, the statement after the fi
   or an equation that mentions v. A sign condition (`0 ≤ v`, `0 < v`, `1 ≤ v`) does not bound it.
 A statement that is LAST or NESTED in this sense is FREE-SHAPED. That is a shape, not a verdict.
 
-THE BASELINE  scripts/vacuity/baseline-free-constants.tsv, one free-shaped statement per line, TAB-separated:
+THE BASELINE  scripts/free_constants_baseline.tsv, one free-shaped statement per line, TAB-separated:
     <tracked .lean path>::<declaration name>  shape  class
   shape: `last` or `nested`. class, assigned by a reader at the census of 2026-12-03:
     free        the unbounded constant stands on the slack side of the statement's one inequality, or its size can
@@ -29,6 +29,8 @@ THE BASELINE  scripts/vacuity/baseline-free-constants.tsv, one free-shaped state
     ordinary    a witness with two-sided bounds, a threshold handed to a named predicate, a limit;
     unread      free-shaped by the nested rule, not yet read by a person.
   The file is the census of main at its birth. It shrinks when a statement is re-stated with its constant outside.
+  It sits beside the other text gates' baselines and NOT under scripts/vacuity/: the Lean workflow's path filter
+  watches that directory, and an edit of this file needs no Lean build (scripts/lean_ci_paths_check.py holds the arm).
 
 REFUSALS (each printed with its class; exit 1):
   NEW-FREE-SHAPED  a free-shaped statement with no baseline line. Re-state it with the constant outside the
@@ -65,7 +67,7 @@ import subprocess
 import sys
 import tempfile
 
-BASELINE = "scripts/vacuity/baseline-free-constants.tsv"
+BASELINE = "scripts/free_constants_baseline.tsv"
 DIRS = ("Salt", "SaltC1")
 SHAPES = ("last", "nested")
 CLASSES = ("free", "positivity", "probe", "ordinary", "unread")
@@ -438,7 +440,7 @@ def self_test():
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         git = lambda *a: subprocess.run(["git", "-C", scratch, *a], capture_output=True, text=True, env=env, check=True)
         os.makedirs(os.path.join(scratch, "Salt"))
-        os.makedirs(os.path.join(scratch, "scripts", "vacuity"))
+        os.makedirs(os.path.dirname(os.path.join(scratch, BASELINE)))
         src, base = os.path.join(scratch, "Salt", "Fx.lean"), os.path.join(scratch, BASELINE)
         open(src, "w", encoding="utf-8").write(FIXTURE)
         git("init", "-q")
