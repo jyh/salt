@@ -8,7 +8,13 @@ DELIVERABLE A -- HYPOTHESIS STATUS. For every corpus Prop-valued name P (item 1'
   DISCHARGED  some declaration anywhere in `Salt/` whose item-1 KIND is `unconditional` has a
               conclusion whose HEAD SYMBOL is P -- after walking leading ∀/→ and ONE level of
               top-level ∧ (`P`, `P args`, `∀ x, P x`, `P ∧ Q`). `↔` and definitional unfolding are
-              NOT followed. A producer carrying non-corpus Prop premises (`2 ≤ q → P q`) is GUARDED.
+              NOT followed, and a conclusion with a top-level `↔`, `∨` or `if … then … else` produces
+              nothing: each binds looser than `∧`, so the split would read inside it (`a ↔ b ∧ P`
+              is `a ↔ (b ∧ P)`). `=` binds tighter, so `a = b ∧ P` still produces P. A producer
+              carrying non-corpus Prop premises (`2 ≤ q → P q`, `(hRH : RiemannHypothesis)`,
+              `(hp : p.Prime)`) is GUARDED, and so
+              is one that instantiates P at an argument that is not a name it binds (`theorem : P 3`,
+              `theorem (n) : P (n + 1)`, `theorem : P chi4`): it shows P at those arguments only.
   STRUCTURAL  (HEURISTIC, rule printed as data) P hangs as a binder head on >= 1 audited
               conditional result AND P's definition body passes STRUCTURAL_RULE.
   OPEN        neither.
@@ -182,17 +188,95 @@ def load_corpus(files: dict, ledgers: list):
 
 
 # ---------------------------------------------------------------- deliverable A
+_OPEN_A, _CLOSE_A = "([{⟨⦃", ")]}⟩⦄"
+_ATOM_IDENT = re.compile(r"^[^\s()\[\]{}⟨⟩⦃⦄,:]+$")
+
+
+def _top_atoms(s: str) -> list:
+    """The top-level application arguments of `s` (whitespace-separated, brackets kept whole)."""
+    out, depth, cur = [], 0, ""
+    for ch in s:
+        if ch in _OPEN_A: depth += 1
+        elif ch in _CLOSE_A: depth -= 1
+        if ch.isspace() and depth == 0:
+            if cur: out.append(cur); cur = ""
+        else:
+            cur += ch
+    if cur: out.append(cur)
+    return out
+
+
+def _forall_names(t: str) -> set:
+    """Names bound by every `∀ …,` in `t` (bracketed or bare)."""
+    names: set = set()
+    for m in re.finditer("∀", t):
+        rest = t[m.end():]
+        c = rc.find_top(rest, lambda s, i: s[i] == ",")
+        if c < 0: continue
+        bnd = rest[:c].strip()
+        bs, _ = rc.parse_binders(bnd)
+        if bs:
+            for _, ns, _ in bs: names |= set(ns)
+        else:
+            k = bnd.find(":")
+            names |= set((bnd[:k] if k >= 0 else bnd).split())
+    return names
+
+
+# Premises item 1's `prop_shaped` does not see (a CHOICE, printed in the page's limits): a Prop CONSTANT, and a
+# predicate written with dot notation or bare (`p.Prime`, `χ.IsPrimitive`, `[Finite S]`).
+PREMISE_CONSTS = ("RiemannHypothesis", "GeneralizedRiemannHypothesis")
+PREMISE_PREDS = ("Prime", "IsPrimitive", "IsMultiplicative", "IsQuadratic", "Odd", "Even", "Coprime", "Monic",
+                 "Finite", "Infinite", "Nonempty", "Squarefree", "IsUnit", "Injective", "Surjective", "Bijective")
+
+
+def _premise_like(t: str, d, props) -> bool:
+    if rc.prop_shaped(t, d.ns, d.opens, props): return True
+    return any(h.rsplit(".", 1)[-1] in PREMISE_CONSTS + PREMISE_PREDS for h in rc.heads(t))
+
+
+_BINDERS = ("∃", "∀", "fun ", "λ")
+
+
+def _conjuncts(final: str) -> list:
+    """The top-level conjuncts of `final`. A conjunct that starts with a binder (`∃`, `∀`, `fun`, `λ`), or with
+    `¬` before one, runs to the end, so the `∧`s after it are under the binder: `a ∧ ∃ y, b ∧ P y` and
+    `a ∧ ¬ ∃ y, b ∧ P y` have two conjuncts, not three."""
+    parts = rc.split_top(final, "∧")
+    for k, c in enumerate(parts):
+        if c.strip().lstrip("¬ ").startswith(_BINDERS):
+            return parts[:k] + [" ∧ ".join(x.strip() for x in parts[k:])]
+    return parts
+
+
+def _looser_than_and(final: str) -> bool:
+    """A top-level `↔`, `∨` or `if`: the conclusion is not a conjunction, whatever `∧` it holds."""
+    if final.startswith("if "): return True
+    return any(rc.find_top(final, lambda s, i, t=t: s.startswith(t, i)) >= 0 for t in (" if ", "↔", "∨"))
+
+
+def _at_specific_args(s: str, head: str, bound: set) -> bool:
+    """`head a₁ … aₙ` with some aᵢ that is not a bound name (or `_`): P at specific arguments."""
+    for a in _top_atoms(s.lstrip("@").strip()[len(head):]):
+        a = rc.strip_parens(a)
+        if a != "_" and not (_ATOM_IDENT.match(a) and a in bound):
+            return True
+    return False
+
+
 def producer_heads(d, props):
     """(corpus Prop names this declaration's conclusion produces, guarded?)."""
     bs, concl = rc.split_decl(d)
     if concl is None: return [], False
     parts = rc.arrow_parts(concl)
-    guarded = any(op in ("(", "[") and t and rc.prop_shaped(t, d.ns, d.opens, props) for op, _, t in bs) \
+    guarded = any(op in ("(", "[") and t and _premise_like(t, d, props) for op, _, t in bs) \
         or len(parts) > 1
     final = rc.strip_parens(parts[-1])
+    bound = {n for _, ns, _ in bs for n in ns} | _forall_names(concl)
     out = []
     if final.startswith(("∃", "¬")): return [], guarded       # head is ∃ / ¬, never P
-    for c in rc.split_top(final, "∧"):                   # ONE level of conjunction
+    if _looser_than_and(final): return [], guarded         # `a ↔ b ∧ P`, `if c ∧ P then …`, `P ∧ Q ∨ R`
+    for c in _conjuncts(final):                          # ONE level of conjunction; a binder runs to the end
         cp = rc.arrow_parts(c)
         if len(cp) > 1:
             if any(rc.resolve(h, d.ns, d.opens, props) for t in cp[:-1] for h in rc.heads(t)): continue
@@ -203,6 +287,8 @@ def producer_heads(d, props):
         hs = rc.heads(s)
         if len(hs) != 1: continue
         r = rc.resolve(hs[0], d.ns, d.opens, props)
+        if r and _at_specific_args(s, hs[0], bound):
+            guarded = True                               # P at specific arguments: shown there only
         if r and r not in out: out.append(r)
     return out, guarded
 
@@ -552,10 +638,20 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("- **Everything item 1's LIMITS say applies** (source-level parse, no elaboration; macros/`alias`/"
              "`to_additive`/`simps` invisible; implicit binders not walked; the Prop-valued set is itself heuristic).")
     L.append("- **DISCHARGED is a SOURCE-LEVEL head match.** A producer's conclusion head (after ∀/→ and ONE level "
-             "of top-level ∧) must resolve to P. `↔`, definitional unfolding, `.mp`/`.1` projections, anonymous "
+             "of top-level ∧) must resolve to P; a conclusion with a top-level `↔`, `∨` or `if … then … else` produces "
+             "nothing, since each binds looser than `∧`, and a conjunct that starts with `∃`, `∀` or `fun` runs to the "
+             "end of the conclusion, with or without a `¬` before it (`a ∧ ∃ y, b ∧ P y` produces nothing). `↔`, definitional unfolding, `.mp`/`.1` projections, anonymous "
              "`instance : P`, and producers generated by macros are NOT seen — so OPEN may over-count. `P args` counts: "
              "a producer at SPECIFIC arguments (`theorem : P 3`) or under side conditions is marked GUARDED and still "
-             "counts as DISCHARGED — read the producer before relying on it.")
+             "counts as DISCHARGED — read the producer before relying on it. A premise is a binder that item 1 reads "
+             "as Prop-shaped, or whose head is `RiemannHypothesis` or `GeneralizedRiemannHypothesis`, or ends in a "
+             "predicate on the script's `PREMISE_PREDS` list (`Prime`, `IsPrimitive`, `Finite`, `Coprime`, …): a "
+             "CHOICE, so another Prop constant or predicate written as a binder is missed. The specific-argument "
+             "mark reads "
+             "source text: a bound name under a type ascription (`P (x : ℝ)`), passed as a named argument "
+             "(`P (q := k)`), or bound by a section `variable` reads as specific, so among the arguments as written "
+             "the mark can be one too many, never one too few; an argument fixed by elaboration and not written (an "
+             "inferred type or instance) is not read.")
     L.append("- **An `∃`-headed conclusion never discharges** (its head is `∃`); `∃ w, … ∧ P w` is reported as an "
              "∃-WITNESS producer beside the OPEN row instead. Whether it discharges a given consumer depends on how the "
              "consumer quantifies P's parameters — a question this parser does not answer.")
@@ -739,6 +835,11 @@ FIXTURE = {
     "Salt/Fx/Defs.lean": '''
 namespace Salt.Fx
 def HDis (n : ℕ) : Prop := ∀ m, m ≤ n → m ≤ n
+def HLoose (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n
+def HRH (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 2
+def HPr (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 3
+def HEqConj (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 1
+def HPt (n : ℕ) : Prop := ∀ m, m ≤ n → m ≤ n
 def HConj : Prop := ∀ x : ℕ, x = x
 def HIff : Prop := ∀ x : ℕ, x = x
 def HCondProd : Prop := ∀ x : ℕ, 0 ≤ x
@@ -779,6 +880,16 @@ theorem top_c (h : HStruct 3 ∅) : True := trivial
 theorem top_d (h : HOpen) : True := trivial
 theorem top_e (h : HOpen) (h2 : HNested) : True := trivial
 theorem hdis_holds : ∀ n, HDis n := fun n m h => h
+theorem hpt_three : HPt 3 := fun m h => h
+theorem hpt_bound (k : ℕ) : HPt k := fun m h => h
+theorem hrh_cond (hRH : RiemannHypothesis) (k : ℕ) : HRH k := fun x => ⟨x + 1, by omega⟩
+theorem hpr_cond (p : ℕ) (hp : p.Prime) : HPr p := fun x => ⟨x + 1, by omega⟩
+theorem loose_iff (n : ℕ) : n = n ↔ True ∧ HLoose n := by simp
+theorem loose_ite (n : ℕ) : fxw n = if n ≠ 0 ∧ HLoose n then 1 else 0 := by simp
+theorem loose_or (n : ℕ) : HLoose n ∧ True ∨ n = n := Or.inr rfl
+theorem loose_ex (n : ℕ) : n = n ∧ ∃ y, y = n ∧ HLoose y := ⟨rfl, n, rfl, fun x => ⟨x + 1, by omega⟩⟩
+theorem loose_neg (n : ℕ) : n = n ∧ ¬ ∃ y, y < n ∧ HLoose y := ⟨rfl, fun ⟨y, h, _⟩ => by omega⟩
+theorem eqconj_holds (n : ℕ) : fxw n = n ∧ HEqConj n := ⟨rfl, fun x => ⟨x + 1, by omega⟩⟩
 theorem conj_holds : HConj ∧ 1 ≤ 2 := ⟨fun x => rfl, by norm_num⟩
 theorem iff_only : HIff ↔ True := by simp [HIff]
 theorem cp (h : HOpen) : HCondProd := fun x => Nat.zero_le x
@@ -791,7 +902,10 @@ end Salt.Fx
 #audit_axioms Salt.Entropy.ent_uses_ls Salt.LS.ls_core Salt.Entropy.ent_core Salt.Fx.hdis_holds
 ''',
 }
-EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HConj": "DISCHARGED", "Salt.Fx.HIff": "FRAME",
+EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HPt": "DISCHARGED",
+                 # a top-level ↔ / if / ∨ produces nothing (OPEN); `=` binds tighter than ∧ (DISCHARGED)
+                 "Salt.Fx.HLoose": "OPEN", "Salt.Fx.HEqConj": "DISCHARGED",
+                 "Salt.Fx.HRH": "DISCHARGED", "Salt.Fx.HPr": "DISCHARGED", "Salt.Fx.HConj": "DISCHARGED", "Salt.Fx.HIff": "FRAME",
                  "Salt.Fx.HCondProd": "FRAME", "Salt.Fx.HOpen": "OPEN", "Salt.Fx.HStruct": "STRUCTURAL",
                  "Salt.Fx.HNested": "FRAME", "Salt.Fx.HWit": "FRAME",
                  # FRAME (O13): a structure frame by fixpoint through a gate, and a socket that must NOT be FRAME
@@ -810,8 +924,15 @@ def check_fixture(fx, families=None) -> list:
     errs = []
     for P, s in EXPECT_STATUS.items():
         if B["status"].get(P) != s: errs.append("%s: status %s, want %s" % (P, B["status"].get(P), s))
-    if [n for n, _ in B["producers"].get("Salt.Fx.HDis", [])] != ["Salt.Fx.hdis_holds"]:
+    if B["producers"].get("Salt.Fx.HDis", []) != [("Salt.Fx.hdis_holds", False)]:
         errs.append("HDis producers %s" % B["producers"].get("Salt.Fx.HDis"))
+    # GUARDED by a premise item 1 does not read: a Prop constant, a dotted predicate
+    for P, n in (("Salt.Fx.HRH", "Salt.Fx.hrh_cond"), ("Salt.Fx.HPr", "Salt.Fx.hpr_cond")):
+        if B["producers"].get(P, []) != [(n, True)]:
+            errs.append("%s producers %s" % (P, B["producers"].get(P)))
+    # GUARDED at specific arguments: `HPt 3` is, `(k) : HPt k` is not
+    if sorted(B["producers"].get("Salt.Fx.HPt", [])) != [("Salt.Fx.hpt_bound", False), ("Salt.Fx.hpt_three", True)]:
+        errs.append("HPt producers %s" % B["producers"].get("Salt.Fx.HPt"))
     if B["condp"].get("Salt.Fx.HCondProd") != ["Salt.Fx.cp"]: errs.append("HCondProd cond producers")
     if B["witness"].get("Salt.Fx.HWit") != ["Salt.Fx.wit"]: errs.append("HWit witness %s" % B["witness"].get("Salt.Fx.HWit"))
     if len(B["hang"].get("Salt.Fx.HOpen", [])) != 2: errs.append("HOpen hang %s" % B["hang"].get("Salt.Fx.HOpen"))
@@ -840,6 +961,22 @@ MUTANTS = [
      "hdis_holds : ∀ n, HDis n", "hdis_holds : ∀ n, n ≤ n", None),
     ("A ∧ arm: conjunct producer loses P", "Salt/Fx/Main.lean",
      "conj_holds : HConj ∧ 1 ≤ 2", "conj_holds : 1 ≤ 1 ∧ 1 ≤ 2", None),
+    ("A GUARDED (premise): the RiemannHypothesis binder removed", "Salt/Fx/Main.lean",
+     "hrh_cond (hRH : RiemannHypothesis) (k : ℕ) : HRH k", "hrh_cond (k : ℕ) : HRH k", None),
+    ("A GUARDED (premise): the dotted p.Prime binder removed", "Salt/Fx/Main.lean",
+     "hpr_cond (p : ℕ) (hp : p.Prime) : HPr p", "hpr_cond (p : ℕ) : HPr p", None),
+    ("A top-level ↔: the iff's right side made the whole conclusion", "Salt/Fx/Main.lean",
+     "loose_iff (n : ℕ) : n = n ↔ True ∧ HLoose n", "loose_iff (n : ℕ) : True ∧ HLoose n", None),
+    ("A top-level if: the condition made the conclusion", "Salt/Fx/Main.lean",
+     "loose_ite (n : ℕ) : fxw n = if n ≠ 0 ∧ HLoose n then 1 else 0", "loose_ite (n : ℕ) : n ≠ 0 ∧ HLoose n", None),
+    ("A binder conjunct: the ∃ dropped, its last conjunct made a producer", "Salt/Fx/Main.lean",
+     "loose_ex (n : ℕ) : n = n ∧ ∃ y, y = n ∧ HLoose y", "loose_ex (n : ℕ) : n = n ∧ n = n ∧ HLoose n", None),
+    ("A negated binder conjunct: the ¬ ∃ dropped, its last conjunct made a producer", "Salt/Fx/Main.lean",
+     "loose_neg (n : ℕ) : n = n ∧ ¬ ∃ y, y < n ∧ HLoose y", "loose_neg (n : ℕ) : n = n ∧ n < n ∧ HLoose n", None),
+    ("A top-level ∨: the disjunction made its left side", "Salt/Fx/Main.lean",
+     "loose_or (n : ℕ) : HLoose n ∧ True ∨ n = n", "loose_or (n : ℕ) : HLoose n ∧ True", None),
+    ("A `=` conjunct: the conjunction made a disjunction", "Salt/Fx/Main.lean",
+     "eqconj_holds (n : ℕ) : fxw n = n ∧ HEqConj n", "eqconj_holds (n : ℕ) : fxw n = n ∨ HEqConj n", None),
     ("A ↔ exclusion: iff producer becomes a direct producer", "Salt/Fx/Main.lean",
      "iff_only : HIff ↔ True := by simp [HIff]", "iff_only : HIff := fun x => rfl", None),
     ("A one-level ∧: nested producer flattened", "Salt/Fx/Main.lean",
@@ -864,6 +1001,12 @@ MUTANTS = [
      "4 ≤ 2 ^ j ∧ j ≠ 0", "4 ≤ 2 ^ j ∧ Nat.Prime j", None),
     ("A FRAME socket: its corpus call removed (becomes a frame)", "Salt/Fx/Defs.lean",
      "fxw (b n) ≤ R", "b n ≤ R", None),
+    ("A GUARDED (specific args): the producer at 3 binds its argument", "Salt/Fx/Main.lean",
+     "hpt_three : HPt 3", "hpt_three (j : ℕ) : HPt j", None),
+    ("A GUARDED (specific args): the bound producer at k + 1", "Salt/Fx/Main.lean",
+     "hpt_bound (k : ℕ) : HPt k", "hpt_bound (k : ℕ) : HPt (k + 1)", None),
+    ("A GUARDED (specific args): a ∀-bound argument made a constant", "Salt/Fx/Main.lean",
+     "hdis_holds : ∀ n, HDis n := fun n m h => h", "hdis_holds : ∀ n, HDis 0 := fun n m h => h", None),
     ("B direct-ref arm: top_b's reference removed", "Salt/Fx/Main.lean",
      "top_b : 2 ≤ 3 := Salt.Entropy.ent_core", "top_b : 2 ≤ 3 := by norm_num", None),
     ("B open-resolution arm: `open` dropped", "Salt/Fx/Main.lean", "open Salt.Entropy\n", "\n", None),

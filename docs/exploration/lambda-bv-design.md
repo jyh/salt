@@ -39,7 +39,7 @@ either direction and is struck.**
 ## R3 — THE REGIME-A BRANCH IS **ALREADY BUILT**, and §3 called it "specified, unbuilt"
 `mmuRate_holds` (`Salt/SW/MobiusRateClose.lean:1062`, no hypotheses) · `Mlambda_rate`
 (`Salt/TwinBar/LambdaRate.lean:454`) · `rosserRemainder_sPlus_le` (`Salt/TwinBar/Wall.lean:356`),
-composed into **`parity_wall_unconditional`** (`Salt/TwinBar/WallUnconditional.lean:31`).
+composed into **`parity_wall_unconditional`** (`Salt/TwinBar/WallUnconditional.lean:43`).
 ⇒ **A regime-A verdict does not produce a two-node bridge; it produces NOTHING TO BUILD.**
 ⛔ **And `Salt/MR/LambdaRateTwisted.lean:131` records this exact stale "unbuilt" claim having been
 STRUCK ONCE ALREADY. This block re-imported a struck claim** — the failure mode is not that I
@@ -76,7 +76,7 @@ boundary, not P1's, and the wave stops and reports.
 
 ## §0 — THE OBJECTS, exactly as the corpus states them
 
-From `Mathlib/NumberTheory/SelbergSieve.lean` (`multSum`, `rem`) and **from salt's own `Salt/Chen/LinearSieve.lean:309` (`rosserRemainder` — NOT a mathlib object; this block filed all three under one mathlib heading and two of them belong there)**:
+From `Mathlib/NumberTheory/SelbergSieve.lean` (`multSum`, `rem`) and **from salt's own `Salt/Chen/LinearSieve.lean:312` (`rosserRemainder` — NOT a mathlib object; this block filed all three under one mathlib heading and two of them belong there)**:
 
 ```
 multSum d      = Σ_{n ∈ s.support}  [d ∣ n] · s.weights n

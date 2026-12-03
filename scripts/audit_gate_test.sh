@@ -46,6 +46,52 @@ echo
 echo "AUDIT-SIDE ARMS (hermetic fixture repo, no salt history):"
 GATE="$(cd "$(dirname "$0")" && pwd)/audit_gate.sh"
 FIX=$(mktemp -d); trap 'rm -rf "$FIX"' EXIT
+# ---- the fixture's git environment --------------------------------------------
+# `git -C "$FIX"` and absolute paths (below) cannot miss by a shell slip, but they do NOT override
+# GIT_DIR or GIT_INDEX_FILE: git hands a commit hook GIT_INDEX_FILE (an absolute path under
+# `git commit -a` and in a linked worktree) and, in a linked worktree, GIT_DIR; any caller can
+# export either; and then every init, config, add and commit below acts on THAT repository or
+# index. So every GIT_* variable but the identity ones is dropped before the first git call, and
+# the drop is proven on a victim: a scratch repository is planted in GIT_DIR and GIT_INDEX_FILE,
+# the drop runs again, and the victim must be byte-identical at the verdict. The FIRST drop,
+# which guards the victim's own build, is proven the same way: an OUTER repository, written by
+# hand (no git call, so no guard of its own), is exported in GIT_DIR and GIT_INDEX_FILE before it
+# and must be byte-identical at the verdict too (GIT_INDEX_FILE is exported only to shadow the
+# caller's index). (The same arm as the two provers', .githooks/prove_*.sh; `outer_sum` is their
+# function, byte for byte.)
+drop_git_env() {
+  for _gv in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do
+    case "$_gv" in
+      GIT_AUTHOR_NAME|GIT_AUTHOR_EMAIL|GIT_AUTHOR_DATE) ;;
+      GIT_COMMITTER_NAME|GIT_COMMITTER_EMAIL|GIT_COMMITTER_DATE) ;;
+      *) unset "$_gv" ;;
+    esac
+  done
+}
+victim_sum() {
+  (cd "$VICTIM" && find . -type f | LC_ALL=C sort | while IFS= read -r _vf; do
+     printf '%s ' "$_vf"; cksum < "$_vf"; done) | cksum
+}
+OUTER=$(mktemp -d); trap 'rm -rf "$FIX" "$OUTER"' EXIT
+mkdir -p "$OUTER/.git/objects" "$OUTER/.git/refs/heads" && printf 'ref: refs/heads/main\n' > "$OUTER/.git/HEAD" \
+  || { echo "FAIL: the OUTER repository could not be written, so the first drop is unproven"; exit 1; }
+outer_sum() {
+  (cd "$OUTER" && find . | LC_ALL=C sort | while IFS= read -r _of; do
+     printf '%s ' "$_of"; if [ -f "$_of" ]; then cksum < "$_of"; else echo; fi; done) | cksum
+}
+OUTER_BEFORE=$(outer_sum)
+GIT_DIR="$OUTER/.git"; GIT_INDEX_FILE="$OUTER/.git/index"
+export GIT_DIR GIT_INDEX_FILE
+drop_git_env
+VICTIM=$(mktemp -d); trap 'rm -rf "$FIX" "$VICTIM" "$OUTER"' EXIT
+git init -q "$VICTIM" \
+  && git -C "$VICTIM" -c user.name=victim -c user.email=victim@example.invalid -c commit.gpgsign=false \
+       commit -q --allow-empty -m "the victim's only commit" \
+  || { echo "FAIL: the victim repository could not be built, so the fixture's git environment is unproven"; exit 1; }
+VICTIM_BEFORE=$(victim_sum)
+GIT_DIR="$VICTIM/.git"; GIT_INDEX_FILE="$VICTIM/.git/index"
+export GIT_DIR GIT_INDEX_FILE
+drop_git_env
 # ⛔⛔ EVERY GIT CALL BELOW IS `git -C "$FIX"` AND EVERY PATH IS ABSOLUTE, AND THAT IS NOT STYLE.
 # 2026-08-29: an earlier version of this block opened a `( cd "$FIX" && ... )` subshell and I
 # left a stray `)` in it while adding arms 11-12. Bash reported the syntax error -- AND HAD
@@ -86,6 +132,15 @@ a2 "9  continuation + qualified  -> NO false positives" "$F1" 0
 a2 "10 genuine miss (incl. prefixed) -> STILL FLAGGED"  "$F2" 3
 a2 "11 APPEND to an EXISTING block -> NO false positive" "$F3" 0
 a2 "12 NEG: bare name OUTSIDE any block -> FLAGGED"      "$F4" 1
+# The victim planted beside the fixture must be untouched (see "the fixture's git environment").
+if [ "$(victim_sum)" != "$VICTIM_BEFORE" ]; then
+  echo "  FAIL  the test WROTE to the repository GIT_DIR named (the planted victim changed): a git call inherited the caller's GIT_* variables"
+  fail=$((fail+1))
+fi
+if [ "$(outer_sum)" != "$OUTER_BEFORE" ]; then
+  echo "  FAIL  the test WROTE to the OUTER repository planted before the first drop: a git call before the victim's export inherited GIT_*"
+  fail=$((fail+1))
+fi
 echo
 echo "TOTAL: $fail failure(s)"
 [ "$fail" -eq 0 ] || exit 1

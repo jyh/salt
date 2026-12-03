@@ -1,8 +1,8 @@
 # THE TACTICS CATALOGUE — by machine (O13 item 4)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/tactics_catalogue.py` · staleness gate: `python3 scripts/tactics_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `6a74c7f6` · source digest `75bbb4c7fd532d69` (the same digest as items 1–3).
-> Receipt: files 1430 · decls 23439 · with_body 23439 · tactic_lines 300394 · runs 35391 · blocks 1099.
+> Base: last commit touching `Salt/` = `247706b1` · source digest `7a40367caf2a97fa` (the same digest as items 1–3).
+> Receipt: files 1431 · decls 23467 · with_body 23467 · tactic_lines 300407 · runs 35395 · blocks 1099.
 
 ## LIMITS (read before any number below)
 
@@ -36,7 +36,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 
 | module | T | surface name | sites | forms | files |
 |---|---|---|---:|---|---|
-| `AuditAxioms.lean` | T5 | `#audit_axioms` | 464 | command 464 | `MR/All.lean` 203, `HB/All.lean` 133, `Entropy/All.lean` 34, `TwinBar/All.lean` 29 (+22 files) |
+| `AuditAxioms.lean` | T5 | `#audit_axioms` | 478 | command 478 | `MR/All.lean` 203, `HB/All.lean` 133, `Entropy/All.lean` 34, `TwinBar/All.lean` 29 (+23 files) |
 | `CertEval.lean` | T1 | `Salt.CertEval.CMono` | 0 | - | - |
 | `CertEval.lean` | T1 | `Salt.CertEval.CPoly` | 0 | - | - |
 | `CertEval.lean` | T1 | `Salt.CertEval.Exp5` | 0 | - | - |
@@ -72,7 +72,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | `EventuallyBudget.lean` | T2 | `Salt.Tactic.exists_forall_ge_of_eventually` | 0 | - | - |
 | `EventuallyBudget.lean` | T2 | `eventually_budget` | 0 | - | - |
 | `ExpLogNum.lean` | T3 | `Salt.Tactic.exp_nat_eq_pow` | 0 | - | - |
-| `ExpLogNum.lean` | T3 | `Salt.Tactic.exp_nat_le_of_pow_le` | 23 | qualified 23 | `MR/FarStar.lean` 3, `MR/StrideDoorAllGrades.lean` 3, `Entropy/Chowla/Step.lean` 2, `Entropy/Chowla/StrideDecrement.lean` 2 (+11 files) |
+| `ExpLogNum.lean` | T3 | `Salt.Tactic.exp_nat_le_of_pow_le` | 22 | qualified 22 | `MR/FarStar.lean` 3, `MR/StrideDoorAllGrades.lean` 3, `Entropy/Chowla/Step.lean` 2, `Entropy/Chowla/StrideDecrement.lean` 2 (+10 files) |
 | `ExpLogNum.lean` | T3 | `Salt.Tactic.exp_nat_lt_of_pow_lt` | 9 | qualified 9 | `Entropy/Chowla/GoldbachEnergyKcH.lean` 3, `MR/MultShiu.lean` 2, `MR/S16ProducersH.lean` 2, `HB/L2cELT1.lean` 1 (+1 files) |
 | `ExpLogNum.lean` | T3 | `Salt.Tactic.le_exp_nat_of_le_pow` | 43 | qualified 43 | `MR/StrideDoorAllGrades.lean` 8, `MR/RegisterRepair.lean` 4, `MR/S13CapEps.lean` 4, `MR/S13CapGateLinearLH.lean` 4 (+19 files) |
 | `ExpLogNum.lean` | T3 | `Salt.Tactic.log_le_nat_of_le_pow` | 33 | qualified 33 | `HB/CrownTheorem1.lean` 3, `Goldbach/RowsLive.lean` 2, `MR/LFunctionInvShallow.lean` 2, `MR/M4ClosureRepair.lean` 2 (+19 files) |
@@ -85,7 +85,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | `LogNum.lean` | T3 | `Salt.Tactic.LogNum.lt_log_two_pow` | 0 | - | - |
 | `NlinarithSuggest.lean` | T3 | `nlinarith?` | 0 | - | - |
 
-`#audit_axioms` in detail: **464 commands auditing 9228 identifiers** across 26 files; in the `All.lean` ledgers **457 commands, 9221 identifiers**.
+`#audit_axioms` in detail: **478 commands auditing 9257 identifiers** across 27 files; in the `All.lean` ledgers **457 commands, 9221 identifiers**.
 
 **Landed surface with ZERO call sites outside `Salt/Tactic/` (36) — each is a finding, not a defect of the count:** `Salt.CertEval.CMono`, `Salt.CertEval.CPoly`, `Salt.CertEval.Exp5`, `Salt.CertEval.FstarC`, `Salt.CertEval.J_Fstar_0_reflective`, `Salt.CertEval.cJD`, `Salt.CertEval.cJD_eq`, `Salt.CertEval.evalJcal`, `Salt.CertEval.evalJcal_FstarC_0`, `Salt.CertEval.evalJcal_eq`, `Salt.CertEval.toE`, `Salt.CertEval.toPoly`, `Salt.CertEval.toPoly_FstarC`, `Salt.Tactic.dyadic_cover_sum_le_range`, `Salt.Tactic.dyadic_interval_rec`, `Salt.Tactic.geom_half_range_le`, `Salt.Tactic.geom_inv_sqrt_two_le`, `Salt.Tactic.geom_sqrt_two_pow_le`, `Salt.Tactic.geom_sum_le_bot`, `Salt.Tactic.geom_sum_le_top`, `Salt.Tactic.eventually_add_le`, `Salt.Tactic.eventually_finset_sum_le`, `Salt.Tactic.eventually_ge_of_tendsto_gt`, `Salt.Tactic.eventually_le_of_eventually_le_const`, `Salt.Tactic.eventually_le_of_tendsto_zero`, `Salt.Tactic.eventually_lt_of_eventually_le_const`, `Salt.Tactic.eventually_sum_lt_of_pieces`, `Salt.Tactic.exists_forall_ge_of_eventually`, `eventually_budget`, `Salt.Tactic.exp_nat_eq_pow`, `Salt.Tactic.LogNum.le_log_two_pow`, `Salt.Tactic.LogNum.log_eq_nat_mul_log`, `Salt.Tactic.LogNum.log_two_pow_le`, `Salt.Tactic.LogNum.log_two_pow_lt`, `Salt.Tactic.LogNum.lt_log_two_pow`, `nlinarith?`
 
@@ -94,43 +94,43 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | name | at base (seat, lines) | here: qualified tokens | here: all forms |
 |---|---:|---:|---:|
 | `Salt.Tactic.le_exp_nat_of_le_pow` | 11 | 43 | 43 |
-| `Salt.Tactic.exp_nat_le_of_pow_le` | 4 | 23 | 23 |
+| `Salt.Tactic.exp_nat_le_of_pow_le` | 4 | 22 | 22 |
 | `Salt.Tactic.log_le_nat_of_le_pow` | 5 | 33 | 33 |
 | `Salt.Tactic.nat_le_log_of_pow_le` | 4 | 21 | 21 |
 
 ## 2. Tactic usage (first token of each tactic line)
 
-300394 tactic lines. Top 30:
+300407 tactic lines. Top 30:
 
 | # | tactic | lines | share |
 |---:|---|---:|---:|
-| 1 | `have` | 130763 | 43.5% |
-| 2 | `rw` | 48559 | 16.2% |
-| 3 | `exact` | 17369 | 5.8% |
-| 4 | `intro` | 13933 | 4.6% |
-| 5 | `refine` | 12708 | 4.2% |
-| 6 | `linarith` | 10214 | 3.4% |
-| 7 | `obtain` | 9225 | 3.1% |
-| 8 | `calc` | 7713 | 2.6% |
+| 1 | `have` | 130750 | 43.5% |
+| 2 | `rw` | 48552 | 16.2% |
+| 3 | `exact` | 17376 | 5.8% |
+| 4 | `intro` | 13935 | 4.6% |
+| 5 | `refine` | 12710 | 4.2% |
+| 6 | `linarith` | 10213 | 3.4% |
+| 7 | `obtain` | 9230 | 3.1% |
+| 8 | `calc` | 7711 | 2.6% |
 | 9 | `set` | 5502 | 1.8% |
-| 10 | `simp` | 5099 | 1.7% |
+| 10 | `simp` | 5107 | 1.7% |
 | 11 | `apply` | 4445 | 1.5% |
 | 12 | `nlinarith` | 3295 | 1.1% |
 | 13 | `unfold` | 2632 | 0.9% |
-| 14 | `exact_mod_cast` | 2345 | 0.8% |
-| 15 | `rcases` | 2117 | 0.7% |
+| 14 | `exact_mod_cast` | 2344 | 0.8% |
+| 15 | `rcases` | 2118 | 0.7% |
 | 16 | `ring` | 2052 | 0.7% |
 | 17 | `push_cast` | 1926 | 0.6% |
 | 18 | `field_simp` | 1864 | 0.6% |
 | 19 | `by_cases` | 1634 | 0.5% |
 | 20 | `rwa` | 1552 | 0.5% |
-| 21 | `norm_num` | 1469 | 0.5% |
+| 21 | `norm_num` | 1478 | 0.5% |
 | 22 | `show` | 1253 | 0.4% |
 | 23 | `omega` | 1237 | 0.4% |
 | 24 | `classical` | 1233 | 0.4% |
 | 25 | `rintro` | 1138 | 0.4% |
 | 26 | `congr` | 917 | 0.3% |
-| 27 | `simpa` | 885 | 0.3% |
+| 27 | `simpa` | 886 | 0.3% |
 | 28 | `positivity` | 781 | 0.3% |
 | 29 | `constructor` | 647 | 0.2% |
 | 30 | `haveI` | 556 | 0.2% |
@@ -145,12 +145,12 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | Selberg/Brun sieve | 69849 | `have` 30026, `rw` 12007, `exact` 3775, `intro` 3235, `apply` 2281, `calc` 2265, `refine` 1682, `obtain` 1447 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 34648 | `have` 15436, `rw` 6432, `exact` 1866, `intro` 1430, `refine` 1413, `linarith` 1096, `calc` 1076, `set` 852 |
 | zero-density / zero-free regions | 13545 | `have` 6218, `rw` 2378, `exact` 694, `intro` 612, `linarith` 569, `refine` 438, `set` 408, `calc` 379 |
-| character sums / L-functions | 63033 | `have` 26439, `rw` 9952, `exact` 4092, `refine` 3602, `intro` 3355, `obtain` 2406, `linarith` 2146, `calc` 1448 |
+| character sums / L-functions | 63035 | `have` 26439, `rw` 9952, `exact` 4092, `refine` 3602, `intro` 3355, `obtain` 2406, `linarith` 2146, `calc` 1448 |
 | exponential sums | 8289 | `have` 3157, `rw` 1694, `exact` 503, `intro` 409, `refine` 391, `linarith` 232, `set` 228, `simp` 209 |
 | Mertens / PNT-type | 3297 | `have` 1530, `rw` 557, `exact` 173, `linarith` 147, `intro` 127, `refine` 103, `apply` 93, `simp` 73 |
 | certificates / explicit numerics | 129 | `exact` 22, `rw` 22, `have` 13, `obtain` 10, `simp` 10, `refine` 8, `intro` 6, `rintro` 6 |
 | explog/lognum numeral tactic | 106 | `have` 33, `rw` 20, `exact` 15, `intro` 6, `filter_upwards` 5, `refine` 5, `nlinarith` 4, `calc` 3 |
-| Matomaki-Radziwill / Halasz (short intervals) | 112641 | `have` 50862, `rw` 15548, `exact` 6601, `refine` 6483, `intro` 5629, `linarith` 5074, `obtain` 5007, `calc` 2183 |
+| Matomaki-Radziwill / Halasz (short intervals) | 112654 | `have` 50849, `rw` 15541, `exact` 6608, `refine` 6485, `intro` 5631, `linarith` 5073, `obtain` 5012, `calc` 2181 |
 | (no family) | 28881 | `have` 11352, `rw` 5061, `exact` 1752, `intro` 1542, `obtain` 992, `refine` 978, `set` 911, `calc` 814 |
 
 ## 3. Macro candidates (repeated normalised tactic blocks)

@@ -412,6 +412,24 @@ _END_ROOT = (rf"(?:(?:~|\.\.?|{_PSEG}:~?)(?:{_SEP}{_PSEG})*|{_PSEG}{_SEP}{_PSEG}
              rf"{_SEP}(?:{_ROOT_ALT}){_END_NAME}(?!{_SEP}[A-Za-z0-9_.-])"
              rf"|(?<=[A-Za-z0-9>_-]):(?:{_ROOT_ALT}){_END_NAME}")
 
+# CUT NAMES (2026-11-30, saltbench #500): a receipt line cut by a column limit ended INSIDE a private tree's name, under a
+#   worktree directory, so no whole-name rule matched and this gate read it clean. Refused now: a LINE THAT ENDS in a PROPER
+#   PREFIX of a private tree's name under the fleet parent (any directories between, or the dashed per-project slug form),
+#   and a line that ends inside a runtime config directory's name. A prefix that a PUBLIC name also begins with passes: it
+#   names nothing private. LIMITS: a name cut in the MIDDLE of a line (cut, then joined to later text) is not seen; a cut
+#   shorter than two characters is not seen; the public list is a hand copy of the fleet map's.
+_PUBLIC_NAMES = ["salt", "saltworks", "saltbench", "x86lean", "jas", "jas-spec", "vir", "libmojave", "metaprl", "omake",
+                 "mandelbrot", "jacobian-gist", "dinitz-gist", "jacobian-verify", "dinitz-verify", "fleet-guide", "seats",
+                 "tt-neural-dataflow-fabric", "tt-verified-banyan-switch"]
+_CUT_PREFIXES = sorted({n[:k] for n in _ROOTS + _LOCALONLY + _BAREONLY + _FAMILY for k in range(2, len(n))
+                        if not any(p.startswith(n[:k]) for p in _PUBLIC_NAMES)}, key=lambda s: (-len(s), s))
+# bench's read of #501: a cut is usually WRITTEN with a mark (an ellipsis, two or more dots) or inside delimiters, so any run
+#   of those may stand between the cut and the line end. A dot run is taken whole (the lookahead), so it cannot be split.
+_CUT_TAIL = "(?:[ \t]*(?:" + chr(0x2026) + r"|\.\.+(?!\.)|[\"'`)\]}>*|]))*[ \t\r]*$"
+_CUT_NAME = (rf"(?<![A-Za-z0-9_])projects(?:{_SEP}claude{_SEP}(?:{_PSEG}{_SEP})*|-claude-(?:[A-Za-z0-9_]+-)*?)"
+             rf"(?:{'|'.join(re.escape(p) for p in _CUT_PREFIXES)})" + _CUT_TAIL)
+_CUT_CFG = r"\.claude-(?:ac|acc|acco|accou|accoun|account|acct)-?" + _CUT_TAIL
+
 FORBIDDEN = [
     (re.compile(_INTO),
      "a path into a private-record repo"),
@@ -438,6 +456,10 @@ FORBIDDEN = [
     (re.compile(_ROOTLESS_INTO),
      "a rootless path into the private record ("
      + _ROOTLESS[0] + "-/" + _ROOTLESS[1] + "-shape)"),
+    (re.compile(_CUT_NAME, re.M),
+     "a line that ends inside a private tree's name (a cut path)"),
+    (re.compile(_CUT_CFG, re.M),
+     "a line that ends inside a runtime config directory's name (a cut path)"),
 ]
 
 # Named so a future reader does not "tidy" these into the forbidden list.
@@ -724,7 +746,104 @@ def is_shallow() -> bool:
     return out.stdout.strip() == "true"
 
 
+# ---------------------------------------------------------------- the self-test's git environment
+# git hands a hook GIT_* variables: every commit hook gets GIT_INDEX_FILE (an absolute path under `git commit -a` and in
+# a linked worktree), and in a linked worktree GIT_DIR as well; any caller can export either. A `git init`, `add`,
+# `commit` or `config` that inherits them acts on THAT repository or index, whatever directory it was pointed at. So the
+# self-test runs with every GIT_* variable dropped except the identity ones, and proves the drop on a victim: a scratch
+# repository is planted in GIT_DIR and GIT_INDEX_FILE before the drop and must be byte-identical after the body. The
+# victim's own build is proven the same way: an OUTER repository, written by hand (no git call, so no guard of its own), is
+# planted in GIT_DIR first and must be byte-identical too, so that deleting the build's guard (env=clean) writes it and reds
+# the self-test, with no caller of CI's own. GIT_INDEX_FILE is planted beside it only to shadow the caller's index. The
+# functions under test are not changed: outside the self-test a caller's GIT_DIR is honoured as before. LIMIT: the
+# victim proves the drop for git calls that read `os.environ` while the body runs. An environment copied at import, or
+# bound as a default argument, is outside it: a git call handed one acts on the caller's GIT_DIR, the victim stays
+# byte-identical, and the self-test can stay green. (This block is the same text in every script that carries it.)
+_GIT_IDENTITY = ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_AUTHOR_DATE",
+                 "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "GIT_COMMITTER_DATE")
+
+
+def _git_free_self_test(body):
+    """Run `body()` (a self-test) with no caller GIT_* variable but the identity ones; red if the planted victim changed."""
+    import hashlib
+    import os
+    import shutil
+    import subprocess
+    import tempfile
+
+    def digest(top):
+        h = hashlib.sha256()
+        for d, dirs, files in os.walk(top):
+            dirs.sort()
+            for f in sorted(files):
+                p = os.path.join(d, f)
+                h.update(os.path.relpath(p, top).replace(os.sep, "/").encode("utf-8", "surrogateescape") + b"\0")
+                with open(p, "rb") as fh:
+                    h.update(hashlib.sha256(fh.read()).digest())
+        return h.hexdigest()
+
+    clean = {k: v for k, v in os.environ.items() if not k.startswith("GIT_") or k in _GIT_IDENTITY}
+    saved = {k: v for k, v in os.environ.items() if k.startswith("GIT_")}
+    tmp = tempfile.mkdtemp(prefix="selftest-victim-")
+    try:
+        outer = os.path.join(tmp, "outer")
+        os.makedirs(os.path.join(outer, ".git", "objects"))
+        os.makedirs(os.path.join(outer, ".git", "refs", "heads"))
+        with open(os.path.join(outer, ".git", "HEAD"), "w", encoding="utf-8") as fh:
+            fh.write("ref: refs/heads/main\n")
+        outer_before = digest(outer)
+        os.environ["GIT_DIR"] = os.path.join(outer, ".git")
+        os.environ["GIT_INDEX_FILE"] = os.path.join(outer, ".git", "index")
+        victim = os.path.join(tmp, "victim")
+        os.makedirs(victim)
+        with open(os.path.join(victim, "precious.txt"), "w", encoding="utf-8") as fh:
+            fh.write("the victim's one file\n")
+        g = ["git", "-C", victim, "-c", "user.name=victim", "-c", "user.email=victim@example.invalid",
+             "-c", "commit.gpgsign=false"]
+        for a in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "the victim's only commit"]):
+            r = subprocess.run(g + a, env=clean, capture_output=True)
+            if r.returncode != 0:
+                print("SELF-TEST FAIL: the victim repository could not be built (git " + a[0] + " rc "
+                      + str(r.returncode) + "), so the self-test's git environment is unproven")
+                return 1
+        before = digest(victim)
+        os.environ["GIT_DIR"] = os.path.join(victim, ".git")
+        os.environ["GIT_INDEX_FILE"] = os.path.join(victim, ".git", "index")
+        dropped = [k for k in os.environ if k.startswith("GIT_") and k not in _GIT_IDENTITY]
+        for k in dropped:
+            del os.environ[k]
+        print("self-test git environment: " + str(len(dropped)) + " GIT_* variable(s) dropped, a victim's GIT_DIR and "
+              "GIT_INDEX_FILE among them; the victim is compared after the body", flush=True)
+        changed = True
+        try:
+            rc = body()
+        finally:
+            changed = digest(victim) != before
+            wrote_outer = digest(outer) != outer_before
+            for k in [k for k in os.environ if k.startswith("GIT_")]:
+                del os.environ[k]
+            os.environ.update(saved)
+            if changed:
+                print("SELF-TEST FAIL: the self-test WROTE to the repository GIT_DIR named (the planted victim is not "
+                      "byte-identical after the body): a git call of the self-test inherited the caller's GIT_* variables",
+                      flush=True)
+            if wrote_outer:
+                print("SELF-TEST FAIL: the self-test WROTE to the OUTER repository planted before the victim's build "
+                      "(not byte-identical after the body): a git call of the victim's build inherited the caller's "
+                      "GIT_* variables", flush=True)
+        return (rc or 1) if changed or wrote_outer else rc
+    finally:
+        for k in [k for k in os.environ if k.startswith("GIT_")]:
+            del os.environ[k]
+        os.environ.update(saved)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def self_test() -> int:
+    return _git_free_self_test(_self_test_inner)
+
+
+def _self_test_inner() -> int:
     """BOTH ARMS DRIVEN BEFORE TRUST. A planted path must FAIL; a role-worded
     message must PASS. The fixtures are the three real instances that were
     measured in this repository after the ruling — not invented shapes."""
@@ -863,6 +982,22 @@ def self_test() -> int:
         ("r-rl-bs", "see " + _ROOTLESS[1] + chr(92) + "DESK.tsv"),
         # desk AHE: one planted path PER MEMBER, generated, so a member added later is armed by construction.
         *[(f"r-rl-each-{i}", "see " + w + "/x-1.md for the run") for i, w in enumerate(_ROOTLESS)],
+        # CUT NAMES (2026-11-30, saltbench #500): a receipt line cut by a column limit ended INSIDE a private tree's name,
+        #   under a worktree directory, and every whole-name rule read it clean. Plants are synthetic and split differently.
+        ("cut-wt", "ran tasks from /Users/x/projects/clau" + "de/wt/" + "saltbench-s" + "ys"),
+        ("cut-direct", "ran tasks from /Users/x/projects/clau" + "de/" + "saltbench-sy" + "st"),
+        ("cut-direct-nl", "head\ntasks from /Users/x/projects/clau" + "de/" + "saltbench-sy" + "ste\ntail line"),
+        ("cut-crlf", "tasks from /Users/x/projects/clau" + "de/" + "saltbench-" + chr(13)),
+        ("cut-slug", "in /Users/x/.cfg/projects/-Users-x-projects-clau" + "de-" + "saltbench-sy" + "ste"),
+        ("cut-bs", "at C:" + chr(92) + "u" + chr(92) + "projects" + chr(92) + "clau" + "de" + chr(92) + "saltbench-sy" + "s"),
+        ("cut-employer", "see /Users/x/projects/clau" + "de/" + "pcc-" + "bi"),
+        ("cut-cfg", "config in ~/.claude-" + "acco" + "u"),
+        ("cut-cfg-dash", "config in /Users/x/.claude-" + "ac" + "ct-"),
+        # bench's read of #501 (2026-11-30): a cut is usually WRITTEN with a mark or inside delimiters (MED-1); the 2-character bound (LOW-1).
+        *[(f"cut-mark-{i}", "see /Users/x/projects/clau" + "de/wt/" + "saltbench-sy" + "s" + m)
+          for i, m in enumerate([chr(0x2026), "...", "..", "`", '"', "'", ")", "]", "}", ">", "**", " |", "`)", chr(0x2026) + "`", "...  "])],
+        ("cut-mark-cfg", "config in ~/.claude-" + "acco" + "u" + chr(0x2026)),
+        ("cut-two", "see /Users/x/projects/clau" + "de/" + "l" + "o"),
     ]
     if len(_ROOTLESS) != 7:
         failures.append(f"the rootless list has {len(_ROOTLESS)} members, expected 7 (desk AHE): a change to it is a change to this arm")
@@ -931,6 +1066,21 @@ def self_test() -> int:
         # desk AHE: the left guard, per member: a mid-path component and a bare name stay clean.
         *[(f"c-rl-mid-{i}", "docs/" + w + "/x.md nests a PUBLIC dir") for i, w in enumerate(_ROOTLESS)],
         *[(f"c-rl-bare-{i}", "the " + w + " directory holds the record") for i, w in enumerate(_ROOTLESS)],
+        # CUT NAMES, the controls: a PUBLIC name or its prefix at a line end passes, and so does a private prefix that is
+        #   not at a line end (the declared limit) or not under the fleet parent.
+        ("cut-c-salt", "the clone at /Users/x/projects/claude/salt"),
+        ("cut-c-saltb", "the clone at /Users/x/projects/claude/saltbench"),
+        ("cut-c-saltpre", "cut at /Users/x/projects/claude/saltb"),
+        ("cut-c-seats", "under /Users/x/projects/claude/se"),
+        ("cut-c-child", "see /Users/x/projects/claude/saltbench/evidence/x.md"),
+        ("cut-c-midline", "/Users/x/projects/clau" + "de/" + "saltbench-sy" + " then more words"),
+        ("cut-c-noparent", "the ratio is " + "saltbench-" + "s"),
+        ("cut-c-cfgdir", "settings live in ~/.claude"),
+        ("cut-c-cfgfile", "see ~/.claude-code"),
+        ("cut-c-mark-public", "the clone at /Users/x/projects/claude/salt" + chr(0x2026)),
+        ("cut-c-mark-ticks", "see `/Users/x/projects/claude/saltbench`"),
+        ("cut-c-mark-paren", "(the dirs are under projects/claude/seats)"),
+        ("cut-c-sentence", "the tree is not projects/claude/saltworks."),
     ]
     for ident, text in clean:
         got = scan([(ident, text)])

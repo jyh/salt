@@ -1,0 +1,504 @@
+import Salt
+import Lean
+
+/-! # The O114 vacuity census (template; `scripts/vacuity_census.py` fills it in and runs it)
+
+Read by `scripts/vacuity_census.py census`, which writes a scratch copy at the repository root with
+the PLANTS marker line replaced by the planted controls (or by nothing), the output marker replaced by the output prefix,
+and elaborates it against the BUILT `Salt` environment. It never enters the `Salt` library.
+
+It writes two tables:
+
+* `<out>-theorems.tsv`: one row per user-named theorem that carries a HYPOTHESIS (class `H`: a
+  `Prop`-typed binder; class `SUB`: a `Subtype` binder and no `Prop` binder; class `STR`: a binder of
+  an UNINHABITED proof-carrying structure, below, and neither of the others), and one per theorem the
+  census could not read (class `FAIL`). A theorem with no hypothesis binder (`U`), or whose conclusion
+  is `False` (`REF`), is counted but not written. The TELESCOPE is the stated type's leading `∀`/`→`,
+  continued through a `Salt` definition whose body is a `∀` (an `abbrev` included) and through a
+  leading `let` (so `theorem t : MyCond` with `def MyCond := ∀ x, P x → Q x` is conditional); a core or
+  mathlib definition is never unfolded (`s ⊆ t` reads as a conclusion). `uses` counts the OTHER
+  declarations whose value or type mentions the theorem. `tyHash` is `Expr.hash` of the stated type.
+  GENERATED theorems are not censused: `congr_simp` and `hcongr_<n>`, a constructor's `inj`, `injEq`
+  and `sizeOf_spec`, a definition's equation lemmas, and structure projections (a projection's
+  hypothesis is its structure, which Tier A reads).
+* `<out>-bundles.tsv`: one row per BUNDLE that some theorem takes as a hypothesis head, or that some
+  theorem refutes. A bundle is of one of three kinds:
+  - `DEF`: a `Salt` definition whose type ends in `Prop`;
+  - `PSTR`: a `Salt` structure or class whose type ends in `Prop`;
+  - `STR`: a PROOF-CARRYING structure: a `Salt` structure or class whose type does not end in `Prop`
+    and that has a field whose type is a `Prop` or a `Subtype`, or a field (a parent it extends
+    included) whose type is another proof-carrying structure (a fixpoint).
+  `inhU` counts its UNCONDITIONAL INHABITANTS: declarations of any kind (theorem, definition,
+  instance) with no hypothesis binder whose conclusion's head is the bundle, or names it under
+  leading `∃` and `∧` (never `∨`), or is `∃ x : B …`, `Nonempty (B …)` or `Inhabited (B …)`. A binder
+  of a proof-carrying structure is a hypothesis unless that structure is itself inhabited; the
+  inhabited set is computed as a fixpoint, so a structure inhabited through another counts. `inhC`
+  counts its conditional inhabitants; `refU` its unconditional refutations (`¬ B …`, or `B … → False`
+  with no other hypothesis); `alarms` the hypothesis uses that a refutation MATCHES AT ITS PARAMETERS
+  (a refutation argument that is one of its own data binders matches anything; a closed argument
+  matches only an equal closed argument). `bodyHash` mixes the hashes of the bundle's type and its
+  body (a definition's value; a structure's constructor type).
+
+A `private` theorem is censused: `Name.isInternal` is true for every `_private` name, so internality
+is read from the user name. Limits are printed beside the verdicts by the driver.
+-/
+
+--@PLANTS@
+
+open Lean Meta
+
+namespace SaltVacuity
+
+/-- The tool's own declarations, never censused. -/
+def isTool (n : Name) : Bool := (`SaltVacuity).isPrefixOf n
+
+/-- OURS: declared in a module under `Salt`, or in the file being elaborated (the plants). -/
+def isOurs (env : Environment) (n : Name) : Bool :=
+  match env.getModuleIdxFor? n with
+  | some i => (`Salt).isPrefixOf (env.header.moduleNames[i]!)
+  | none => !isTool n && !(privateToUserName n).isInternal
+
+def modOf (env : Environment) (n : Name) : Name :=
+  match env.getModuleIdxFor? n with
+  | some i => env.header.moduleNames[i]!
+  | none => `PLANTS
+
+/-- The name the user wrote: a `private` name's `_private.<module>.0.` prefix removed. -/
+def userName (n : Name) : Name := privateToUserName n
+
+/-- Auxiliary declarations the elaborator makes. Read from the USER name, so `private` is not auxiliary. -/
+def internalish (env : Environment) (n : Name) : Bool :=
+  let u := userName n
+  u.isAnonymous || u.isInternal || u.isInternalDetail || isAuxRecursor env n || isNoConfusion env n
+    || Meta.isMatcherCore env n
+
+/-- `s` is `<pre>` followed by one or more digits. -/
+def isNumbered (pre : String) (s : String) : Bool :=
+  let p := pre.toList
+  let t := s.toList
+  t.take p.length == p && t.length > p.length && (t.drop p.length).all Char.isDigit
+
+/-- GENERATED theorems: nobody wrote them, so neither tier reads them. Each name shape is checked
+against the object it is generated from (the RAW name's prefix, so a `private` one resolves). -/
+def isGenerated (env : Environment) (n : Name) : Bool :=
+  env.isProjectionFn n ||
+  match n with
+  | .str p s =>
+    if s == "congr_simp" || isNumbered "hcongr_" s then true
+    else if s == "inj" || s == "injEq" || s == "sizeOf_spec" then
+      match env.find? p with
+      | some (.ctorInfo _) => true
+      | _ => false
+    else if s == "eq_def" || s == "eq_unfold" then
+      match env.find? p with
+      | some (.defnInfo _) => true
+      | _ => false
+    else false
+  | _ => false
+
+/-- The head constant of `e`, under metadata. -/
+def headOurs (env : Environment) (e : Expr) : Bool :=
+  match e.consumeMData.getAppFn.constName? with
+  | some c => isOurs env c
+  | none => false
+
+/-- The unfolding telescope: leading binders, continued through an OURS definition whose body
+`whnfR`-unfolds to a `∀` (an `abbrev` unfolds at `whnfR` itself), and through a leading `let`.
+Every unfolding continues while `fuel` remains, so a chain of definitions reaches its `∀`.
+`hidden` counts the binders found only by unfolding. -/
+partial def tele {α} [Inhabited α] (env : Environment) (ty : Expr) (fuel : Nat) (unfolded : Bool) (acc : Array Expr)
+    (hidden : Nat) (k : Array Expr → Expr → Nat → MetaM α) : MetaM α :=
+  forallTelescope ty fun xs body => do
+    let acc := acc ++ xs
+    let hidden := if unfolded then hidden + xs.size else hidden
+    if fuel == 0 then return ← k acc body hidden
+    let b ← whnfR body
+    if b.isForall && (body.consumeMData.isLet || headOurs env body) then
+      return ← tele env b (fuel - 1) true acc hidden k
+    match b.getAppFn.constName? with
+    | some c =>
+      if isOurs env c then
+        match env.find? c with
+        | some (.defnInfo _) =>
+          match ← unfoldDefinition? b with
+          | some b' =>
+            -- continue whatever the unfolding is: `def A := B` with `def B := ∀ …` reaches the `∀`
+            tele env (← whnfR b') (fuel - 1) true acc hidden k
+          | none => k acc body hidden
+        | _ => k acc body hidden
+      else k acc body hidden
+    | none => k acc body hidden
+
+/-- A definition bundle's arity, if `ci` is a definition whose type, after its binders, is `Prop`. -/
+def bundleArity? (ci : ConstantInfo) : MetaM (Option Nat) := do
+  match ci with
+  | .defnInfo _ =>
+    forallTelescope ci.type fun xs body => do
+      if body.isProp then return some xs.size else return none
+  | _ => return none
+
+/-- The PROOF-CARRYING structures among `structs` (structures whose type does not end in `Prop`): a
+field whose type is a `Prop` or a `Subtype`, or a field whose type's head is another proof-carrying
+structure (a parent it extends included), as a fixpoint. -/
+def proofCarrying (env : Environment) (structs : Array Name) : MetaM (Std.HashSet Name) := do
+  let mut pcs : Std.HashSet Name := {}
+  let mut deps : Array (Name × Array Name) := #[]
+  for s in structs do
+    let ctor := getStructureCtor env s
+    let (d, hs) ← forallTelescope ctor.type fun ys _ => do
+      let mut d := false
+      let mut hs : Array Name := #[]
+      for i in [ctor.numParams:ys.size] do
+        let t ← inferType ys[i]!
+        if ← isProp t then d := true
+        else
+          let tw ← whnfR t
+          if tw.isAppOf ``Subtype then d := true
+          else if let some c := tw.getAppFn.constName? then hs := hs.push c
+      return (d, hs)
+    if d then pcs := pcs.insert s else deps := deps.push (s, hs)
+  let mut changed := true
+  while changed do
+    changed := false
+    for (s, hs) in deps do
+      if !pcs.contains s && hs.any pcs.contains then
+        pcs := pcs.insert s
+        changed := true
+  return pcs
+
+/-- A refutation pattern: the refuting theorem, and per argument either `none` (one of the
+refutation's own data binders: matches anything) or `some e` (a closed argument: matches only `e`).
+A refutation with an argument that is neither (an open compound term) is not recorded. -/
+structure RefPat where
+  thm : Name
+  args : Array (Option Expr)
+  /-- per argument: 0 for a closed argument, else 1 + the index of the refutation's data binder it is -/
+  bind : Array Nat := #[]
+
+structure BRow where
+  kind : String := "DEF"
+  arity : Nat := 0
+  uses : Nat := 0
+  usesClosed : Nat := 0
+  inhU : Nat := 0
+  inhC : Nat := 0
+  refU : Nat := 0
+  alarms : Nat := 0
+  bodyHash : UInt64 := 0
+  sampleUse : Name := .anonymous
+  sampleInh : Name := .anonymous
+  sampleRef : Name := .anonymous
+  sampleAlarm : Name := .anonymous
+deriving Inhabited
+
+/-- Strip the leading DATA binders of a hypothesis type (`∀ q : ℕ, B q` reads as a use of `B`), stop at
+the first `Prop` binder. Returns the head constant, the arguments, and which arguments are those
+stripped binders (they match anything: `∀ q, B q` is refuted by `¬ B 3`). -/
+partial def hypHeadGo (t : Expr) (inner : Array Expr) : MetaM (Option (Name × Array Expr × Array Bool)) := do
+  match t with
+  | .forallE n d b bi =>
+    if ← isProp d then return none
+    withLocalDecl n bi d fun x => hypHeadGo (b.instantiate1 x) (inner.push x)
+  | _ =>
+    match t.getAppFn.constName? with
+    | some c =>
+      let args := t.getAppArgs
+      return some (c, args, args.map fun (a : Expr) => inner.contains a)
+    | none => return none
+
+def hypHead (t : Expr) : MetaM (Option (Name × Array Expr × Array Bool)) := hypHeadGo t #[]
+
+/-- The heads a conclusion INHABITS: through leading `∃` (the witness is fixed, and its TYPE is
+inhabited) and every `∧` component, never through `∨` (a disjunction proves neither side);
+`Nonempty T` and `Inhabited T` inhabit `T`'s head. `∃ n, B n ∧ n = 1` inhabits `B`;
+`∃ R : S, R.a = 1` inhabits `S`. -/
+partial def conclHeads (e : Expr) : MetaM (Array Name) := do
+  let e := e.consumeMData
+  if e.isAppOfArity ``Exists 2 then
+    let dom : Array Name := match e.appFn!.appArg!.getAppFn.constName? with
+      | some c => #[c]
+      | none => #[]
+    match e.appArg! with
+    | .lam n t b bi => withLocalDecl n bi t fun x => return dom ++ (← conclHeads (b.instantiate1 x))
+    | _ => return dom
+  else if e.isAppOfArity ``And 2 then
+    return (← conclHeads e.appFn!.appArg!) ++ (← conclHeads e.appArg!)
+  else if e.isAppOfArity ``Nonempty 1 || e.isAppOfArity ``Inhabited 1 then
+    match e.appArg!.getAppFn.constName? with
+    | some c => return #[c]
+    | none => return #[]
+  else
+    match e.getAppFn.constName? with
+    | some c => return #[c]
+    | none => return #[]
+
+/-- The type and value of a numeral of a characteristic-zero type (`ℕ`, `ℤ`, `ℚ`, `ℝ`, `ℂ`), if `e` is one.
+A numeral whose type is an application (`ZMod n`, `Fin n`) is never read (the type is not a constant); a
+constant type off the list (`UInt8`, where `0` and `256` are equal) is not read either. -/
+def charZeroNumeral? (e : Expr) : Option (Name × Nat) :=
+  match e.consumeMData with
+  | .lit (.natVal n) => some (`Nat, n)
+  | e =>
+    if e.isAppOfArity ``OfNat.ofNat 3 then
+      match e.getAppArgs[0]!.consumeMData.constName?, e.getAppArgs[1]!.consumeMData with
+      | some ty, .lit (.natVal n) =>
+        if [`Nat, `Int, `Rat, `Real, `Complex].contains ty then some (ty, n) else none
+      | _, _ => none
+    else none
+
+/-- Two use arguments that are PROVABLY different: numerals of one characteristic-zero type with
+different values. Anything else (`3` and `2 + 1`, two binders, a `ZMod` numeral) is not decided. -/
+def provablyDifferent (a b : Expr) : Bool :=
+  match charZeroNumeral? a, charZeroNumeral? b with
+  | some (t, m), some (u, n) => t == u && m != n
+  | _, _ => false
+
+/-- Does a refutation pattern match a use `c args` (with `wild` marking stripped-binder args)? -/
+def patMatch (p : RefPat) (args : Array Expr) (wild : Array Bool) : Bool :=
+  p.args.size == args.size &&
+    ((List.range args.size).all fun i =>
+      match p.args[i]! with
+      | none => true
+      | some e => wild[i]! || (!args[i]!.hasFVar && args[i]! == e)) &&
+    -- a binder repeated in the refutation (`¬ R n n`): the match is declined only when two of its positions
+    -- hold PROVABLY different use arguments (`R 3 4`); anything undecided matches (a false alarm, never a missed one)
+    ((List.range args.size).all fun i => (List.range args.size).all fun j =>
+      decide (j ≤ i) || p.bind.getD i 0 == 0 || p.bind.getD i 0 != p.bind.getD j 0 ||
+        !provablyDifferent args[i]! args[j]!)
+
+structure TRow where
+  cls : String := "U"
+  nProp : Nat := 0
+  nSub : Nat := 0
+  nStr : Nat := 0
+  hidden : Nat := 0
+deriving Inhabited
+
+/-- One declaration's syntactic reading: its `Prop`/`Subtype` binder count, the proof-carrying
+structures among its other binders, the heads its conclusion inhabits, and a refutation pattern. -/
+structure SynRow where
+  n : Name
+  nPS : Nat
+  pcsHeads : Array Name
+  concl : Array Name
+  pat : Option (Name × Array (Option Expr) × Array Nat)
+
+def run (out : String) : CoreM Unit := do
+  let env ← getEnv
+  let t0 ← IO.monoMsNow
+  let ours := env.constants.fold (init := (#[] : Array (Name × ConstantInfo))) fun acc n ci =>
+    if isOurs env n then acc.push (n, ci) else acc
+  let gen := ours.filter fun (n, ci) => ci matches .thmInfo _ && !internalish env n && isGenerated env n
+  let genKind (k : String) : Nat := (gen.filter fun (n, _) =>
+    match n with
+    | .str _ s =>
+      if env.isProjectionFn n then k == "proj"
+      else if s == "congr_simp" || isNumbered "hcongr_" s then k == "congr"
+      else if s == "eq_def" || s == "eq_unfold" then k == "eqn"
+      else k == "ctor"
+    | _ => false).size
+  let nGen := gen.size
+  let thms := ours.filter fun (n, ci) =>
+    match ci with
+    | .thmInfo _ => !internalish env n && !isGenerated env n
+    | _ => false
+  -- the declarations that can INHABIT a bundle: theorems, definitions (instances are definitions), opaques
+  let decls := ours.filter fun (n, ci) =>
+    (match ci with
+     | .thmInfo _ | .defnInfo _ | .opaqueInfo _ => true
+     | _ => false) && !internalish env n && !isGenerated env n
+  -- 1. bundles: Prop-valued definitions and structures, and proof-carrying structures
+  let mut bundles : Std.HashMap Name BRow := {}
+  let mut structsT : Array (Name × Nat) := #[]
+  for (n, ci) in ours do
+    if internalish env n then continue
+    try
+      match ci with
+      | .defnInfo dv =>
+        if let some k ← (bundleArity? ci).run' {} {} then
+          bundles := bundles.insert n { kind := "DEF", arity := k, bodyHash := mixHash ci.type.hash dv.value.hash }
+      | .inductInfo _ =>
+        if isStructure env n then
+          let (k, isP) ← ((forallTelescope ci.type fun xs body => return (xs.size, body.isProp) : MetaM (Nat × Bool))).run' {} {}
+          let h := mixHash ci.type.hash (getStructureCtor env n).type.hash
+          if isP then bundles := bundles.insert n { kind := "PSTR", arity := k, bodyHash := h }
+          else structsT := structsT.push (n, k)
+      | _ => pure ()
+    catch _ => pure ()
+  let pcs ← (proofCarrying env (structsT.map (·.1))).run' {} {}
+  for (n, k) in structsT do
+    if pcs.contains n then
+      if let some ci := env.find? n then
+        bundles := bundles.insert n
+          { kind := "STR", arity := k, bodyHash := mixHash ci.type.hash (getStructureCtor env n).type.hash }
+  -- 2. the syntactic pass: binders, conclusion heads, refutation patterns
+  let mut syn : Array SynRow := #[]
+  let mut nSynFail := 0
+  for (n, ci) in decls do
+    try
+      let r ← (forallTelescope ci.type fun xs body => do
+        let mut nHyp := 0
+        let mut hypTys : Array Expr := #[]
+        let mut data : Array Expr := #[]
+        let mut pcsHeads : Array Name := #[]
+        for x in xs do
+          let t ← instantiateMVars (← inferType x)
+          if ← isProp t then
+            nHyp := nHyp + 1; hypTys := hypTys.push t
+          else
+            let tw ← whnfR t
+            if tw.isAppOf ``Subtype then nHyp := nHyp + 1
+            else
+              data := data.push x
+              if let some c := tw.getAppFn.constName? then
+                if pcs.contains c then pcsHeads := pcsHeads.push c
+        let b ← instantiateMVars body
+        let concl ← conclHeads b
+        -- a refutation: `¬ B args`, or `B args → False` with that one hypothesis
+        let refd : Option Expr :=
+          if b.isAppOfArity ``Not 1 && nHyp == 0 then some b.appArg!
+          else if b.isConstOf ``False && nHyp == 1 && hypTys.size == 1 then some hypTys[0]!
+          else none
+        let pat : Option (Name × Array (Option Expr) × Array Nat) ← match refd with
+          | some r =>
+            match r.getAppFn.constName? with
+            | some c =>
+              let args := r.getAppArgs
+              let ok := args.all fun (a : Expr) => !a.hasFVar || data.contains a
+              if ok then pure (some (c, args.map (fun (a : Expr) => if a.hasFVar then (none : Option Expr) else some a),
+                args.map fun (a : Expr) => if a.hasFVar then ((data.findIdx? (· == a)).getD 0) + 1 else 0))
+              else pure none
+            | none => pure none
+          | none => pure none
+        return { n, nPS := nHyp, pcsHeads, concl, pat : SynRow }).run' {} {}
+      syn := syn.push r
+    catch _ => nSynFail := nSynFail + 1
+  -- 2b. which proof-carrying structures are INHABITED: a fixpoint over the closed declarations
+  let mut inh : Std.HashSet Name := {}
+  let mut changed := true
+  while changed do
+    changed := false
+    for r in syn do
+      if r.nPS == 0 && r.pcsHeads.all inh.contains then
+        for c in r.concl do
+          if pcs.contains c && !inh.contains c then
+            inh := inh.insert c
+            changed := true
+  -- 2c. inhabitants and refutations, a binder of an UNINHABITED proof-carrying structure counted as a hypothesis
+  let mut refs : Std.HashMap Name (Array RefPat) := {}
+  for r in syn do
+    let open_ := r.pcsHeads.filter fun c => !inh.contains c
+    let nHyp := r.nPS + open_.size
+    for c in r.concl do
+      if let some row := bundles.get? c then
+        if nHyp == 0 then
+          let si := if row.sampleInh.isAnonymous then r.n else row.sampleInh
+          bundles := bundles.insert c { row with inhU := row.inhU + 1, sampleInh := si }
+        else
+          bundles := bundles.insert c { row with inhC := row.inhC + 1 }
+    if let some (c, args, bind) := r.pat then
+      if open_.isEmpty then
+        if let some row := bundles.get? c then
+          let sr := if row.sampleRef.isAnonymous then r.n else row.sampleRef
+          bundles := bundles.insert c { row with refU := row.refU + 1, sampleRef := sr }
+          refs := refs.insert c ((refs.getD c #[]).push { thm := r.n, args := args, bind := bind })
+  let t1 ← IO.monoMsNow
+  IO.println s!"VAC syntactic pass: decls={decls.size} theorems={thms.size} generated-theorems-skipped={nGen} (congr {genKind "congr"}, ctor {genKind "ctor"}, eqn {genKind "eqn"}, proj {genKind "proj"}) bundles={bundles.size} proof-carrying-structures={pcs.size} inhabited={inh.size} refuted-bundles={refs.size} fail={nSynFail} ms={t1 - t0}"
+  -- 3. the unfolding pass: class, hypothesis counts, bundle uses, alarms
+  let mut trows : Std.HashMap Name TRow := {}
+  for (n, ci) in thms do
+    try
+      let (row, sites) ← (tele env ci.type 8 false #[] 0 fun xs body hidden => do
+        let mut row : TRow := { hidden := hidden }
+        let mut sites : Array (Name × Bool × Bool) := #[]  -- (bundle, closed, alarm)
+        for x in xs do
+          let t ← instantiateMVars (← inferType x)
+          if ← isProp t then
+            row := { row with nProp := row.nProp + 1 }
+            if let some (c, args, wild) ← hypHead t then
+              if bundles.contains c then
+                let alarm := (refs.getD c #[]).any fun p => patMatch p args wild
+                sites := sites.push (c, !t.hasFVar, alarm)
+          else
+            let tw ← whnfR t
+            if tw.isAppOf ``Subtype then
+              row := { row with nSub := row.nSub + 1 }
+            else if let some c := tw.getAppFn.constName? then
+              if pcs.contains c then
+                if !inh.contains c then row := { row with nStr := row.nStr + 1 }
+                sites := sites.push (c, !t.hasFVar, false)
+        let bw ← whnfR body
+        let cls :=
+          if row.nProp == 0 && row.nSub == 0 && row.nStr == 0 then "U"
+          else if bw.isConstOf ``False then "REF"
+          else if row.nProp > 0 then "H"
+          else if row.nSub > 0 then "SUB"
+          else "STR"
+        return ({ row with cls := cls }, sites)).run' {} {}
+      trows := trows.insert n row
+      -- a REF theorem's hypotheses are its subject (their joint unsatisfiability is the theorem):
+      -- they are not uses, or a refutation `B → False` would raise an alarm on itself
+      let sites := if row.cls == "REF" then #[] else sites
+      for (c, closed, alarm) in sites do
+        if let some b := bundles.get? c then
+          let su := if b.sampleUse.isAnonymous then n else b.sampleUse
+          let sa := if alarm && b.sampleAlarm.isAnonymous then n else b.sampleAlarm
+          bundles := bundles.insert c { b with
+            uses := b.uses + 1, usesClosed := b.usesClosed + (if closed then 1 else 0),
+            alarms := b.alarms + (if alarm then 1 else 0), sampleUse := su, sampleAlarm := sa }
+    catch _ =>
+      trows := trows.insert n { cls := "FAIL" }
+  let t2 ← IO.monoMsNow
+  IO.println s!"VAC unfolding pass: ms={t2 - t1}"
+  -- 4. uses: the OTHER declarations whose value or type mentions a theorem
+  let mut uses : Std.HashMap Name Nat := {}
+  for (n, ci) in ours do
+    let mut cs : Std.HashSet Name := {}
+    for c in ci.type.getUsedConstants do cs := cs.insert c
+    if let some v := ci.value? (allowOpaque := true) then
+      for c in v.getUsedConstants do cs := cs.insert c
+    let un := userName n
+    for c in cs do
+      if c == n then continue
+      if !trows.contains c then continue
+      -- a declaration's own auxiliaries (`T.proof_1`, …) are not a use of `T`
+      if internalish env n && (userName c).isPrefixOf un then continue
+      uses := uses.insert c ((uses.getD c 0) + 1)
+  let t3 ← IO.monoMsNow
+  IO.println s!"VAC use pass: ms={t3 - t2}"
+  -- 5. write
+  let mut nU := 0; let mut nH := 0; let mut nSub := 0; let mut nStr := 0; let mut nRef := 0; let mut nFail := 0
+  let mut nOrphan := 0; let mut nPriv := 0
+  let mut tl : Array String := #["name\tuser\tmodule\tclass\tnProp\tnSub\tnStr\thidden\tuses\ttyHash"]
+  for (n, ci) in thms do
+    let r := trows.getD n { cls := "FAIL" }
+    if isPrivateName n then nPriv := nPriv + 1
+    match r.cls with
+    | "U" => nU := nU + 1
+    | "REF" => nRef := nRef + 1
+    | "H" => nH := nH + 1
+    | "SUB" => nSub := nSub + 1
+    | "STR" => nStr := nStr + 1
+    | _ => nFail := nFail + 1
+    if r.cls == "H" || r.cls == "SUB" || r.cls == "STR" || r.cls == "FAIL" then
+      let u := uses.getD n 0
+      if u == 0 && r.cls != "FAIL" then nOrphan := nOrphan + 1
+      tl := tl.push s!"{n}\t{userName n}\t{modOf env n}\t{r.cls}\t{r.nProp}\t{r.nSub}\t{r.nStr}\t{r.hidden}\t{u}\t{ci.type.hash}"
+  IO.FS.writeFile s!"{out}-theorems.tsv" ("\n".intercalate tl.toList ++ "\n")
+  let used := bundles.toList.filter fun (_, r) => r.uses > 0 || r.refU > 0
+  let used := used.toArray.qsort fun a b => a.1.toString < b.1.toString
+  let mut bl : Array String :=
+    #["bundle\tkind\tmodule\tarity\tuses\tusesClosed\tinhU\tinhC\trefU\talarms\tbodyHash\tsampleUse\tsampleInh\tsampleRef\tsampleAlarm"]
+  for (n, r) in used do
+    bl := bl.push s!"{n}\t{r.kind}\t{modOf env n}\t{r.arity}\t{r.uses}\t{r.usesClosed}\t{r.inhU}\t{r.inhC}\t{r.refU}\t{r.alarms}\t{r.bodyHash}\t{r.sampleUse}\t{r.sampleInh}\t{r.sampleRef}\t{r.sampleAlarm}"
+  IO.FS.writeFile s!"{out}-bundles.tsv" ("\n".intercalate bl.toList ++ "\n")
+  let hb := used.filter fun (_, r) => r.uses > 0
+  let byKind (k : String) := (hb.filter fun (_, r) => r.kind == k).size
+  IO.println s!"VAC theorems={thms.size} (private={nPriv}) U={nU} H={nH} SUB={nSub} STR={nStr} REF={nRef} FAIL={nFail} orphans(H+SUB+STR, uses 0)={nOrphan}"
+  IO.println s!"VAC bundles used as a hypothesis head={hb.size} (DEF {byKind "DEF"}, PSTR {byKind "PSTR"}, STR {byKind "STR"}; sites {hb.foldl (fun s (_, r) => s + r.uses) 0}); with an unconditional inhabitant={(hb.filter fun (_, r) => r.inhU > 0).size}; refuted={(used.filter fun (_, r) => r.refU > 0).size}; alarms={used.foldl (fun s (_, r) => s + r.alarms) 0}"
+  IO.println s!"VAC END ms={t3 - t0 + ((← IO.monoMsNow) - t3)} out={out}"
+
+end SaltVacuity
+
+set_option maxHeartbeats 0 in
+#eval SaltVacuity.run "@OUT@"
