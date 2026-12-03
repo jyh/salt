@@ -70,6 +70,9 @@ import Salt.MR.XThread
 import Salt.Entropy.Chowla.StrideFork
 import Salt.MR.M4ArithPage
 import Salt.MR.M4Maximal
+import Salt.SW.WellSpacedAt
+import Salt.Vmvt.Linnik
+import Salt.Vmvt.Defs
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -1824,6 +1827,36 @@ theorem m4SmallGradeFits_witness :
 
 end SmallGrade
 
+/-! ## Batch 16: three finite statements (`WellSpacedAt`, `DistinctModP`, `PowerSumEq`)
+
+Each holds at a small explicit point that is not degenerate. `WellSpacedAt 1 {0, 1}` is batch 1's
+`WellSpaced` at an explicit spacing, and it is USED at its two points. `DistinctModP` holds at
+`m = (0, 1)` in `ZMod 9`, which are distinct mod `3`. `PowerSumEq 2 3` holds at the
+Prouhet–Tarry–Escott pair `{1, 5, 6}`, `{2, 3, 7}`: sums `12 = 12`, squares `62 = 62`. -/
+
+section FiniteStatements
+
+/-- **`WellSpacedAt` holds** at spacing `1` on the set `{0, 1}`. -/
+theorem wellSpacedAt_witness : Salt.SW.WellSpacedAt 1 ({0, 1} : Finset ℝ) := by
+  intro t ht r hr hne
+  simp only [Finset.mem_insert, Finset.mem_singleton] at ht hr
+  rcases ht with rfl | rfl <;> rcases hr with rfl | rfl <;> first | exact absurd rfl hne | norm_num
+
+/-- `wellSpacedAt_witness` at the two distinct points `0, 1` of its set. -/
+theorem wellSpacedAt_witness_at : (1 : ℝ) ≤ |(0 : ℝ) - 1| :=
+  wellSpacedAt_witness 0 (by simp) 1 (by simp) zero_ne_one
+
+/-- **`DistinctModP` holds** at `p = 3`, `k = 2`, `m = (0, 1)` in `ZMod 9`. -/
+theorem distinctModP_witness :
+    Salt.Vmvt.DistinctModP (p := 3) (k := 2) ![(0 : ZMod (3 ^ 2)), 1] := by
+  decide
+
+/-- **`PowerSumEq` holds** at the Prouhet–Tarry–Escott pair `{1, 5, 6}`, `{2, 3, 7}` of degree 2. -/
+theorem powerSumEq_witness : Salt.Vmvt.PowerSumEq 2 3 ![1, 5, 6] ![2, 3, 7] := by
+  decide
+
+end FiniteStatements
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -1911,3 +1944,5 @@ end Salt.MR
 #audit_axioms Salt.MR.chowlaRegimeAff_nonempty Salt.MR.capX_nonneg Salt.MR.capFreeFloor_witness
 #audit_axioms Salt.MR.capFreeFloor_witness_at
 #audit_axioms Salt.MR.doorRowFloor_two Salt.MR.m4SmallGradeFits_witness
+#audit_axioms Salt.MR.wellSpacedAt_witness Salt.MR.wellSpacedAt_witness_at
+#audit_axioms Salt.MR.distinctModP_witness Salt.MR.powerSumEq_witness
