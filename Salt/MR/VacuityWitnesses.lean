@@ -73,6 +73,11 @@ import Salt.MR.M4Maximal
 import Salt.SW.WellSpacedAt
 import Salt.Vmvt.Linnik
 import Salt.Vmvt.Defs
+import Salt.MR.M4RowLinear
+import Salt.MR.M4WaveLinear
+import Salt.MR.M4RowAssemblyLinear
+import Salt.MR.M4DoorClose
+import Salt.MR.M4DoorRow
 
 /-!
 # Witnesses for hypothesis bundles (O114, Tier A)
@@ -1857,6 +1862,289 @@ theorem powerSumEq_witness : Salt.Vmvt.PowerSumEq 2 3 ![1, 5, 6] ![2, 3, 7] := b
 
 end FiniteStatements
 
+/-! ## Batch 17: the remaining short-sum row families, at the trivial grade `4`
+
+Fourteen row bundles bound a normalised short-sum mean square of a door coefficient: the linear
+`M4ChiFreeRowMeanSq_L` (`_gk`), the block rows `M4ChiRowMeanSq` (`_gk`, `_L`), the dyadic rows
+`M4ChiDyadicRowMeanSq` (`_gk`, `_L`, `_L_gk`), and the row data `M4RowDatumAt` (`_gk`, `_L`,
+`_L_gk`, `AZ`). Every coefficient is a `memSCoeff` of `liouChi χ`, so it is 1-bounded
+(`norm_doorChiCoeff_le_one` and its `_gk`, `_L`, `_L_gk`, `AZ` copies). The grade `4` then holds at
+every parameter, by batch 3's `meanSq_shortSum_le_four`. That grade is not a degenerate point, and
+the saving the consumers need stays open. Each witness is USED (`…_at`): the regime families at the
+regime's floor `H = Hlo`, the row data at `L = 0`, in both cases with the trivial character of
+modulus `1`, `j = 0` and `s = 0`, and for the block rows depth `k = 1`, `i = 0`. Levers are at
+`K = 0`. -/
+
+section RowFamilies
+
+open Salt.Entropy.Chowla
+
+/-- `M4ChiFreeRowMeanSq_L` holds at every regime and `M`, at the trivial grade `4`. -/
+theorem m4ChiFreeRowMeanSq_L_four (R : ChowlaRegime) (M : ℕ) :
+    M4ChiFreeRowMeanSq_L R M (fun _ _ => 4) := by
+  intro H _ _ L _ q _ _ χ j _ A _ s _
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one_L χ M) _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `m4ChiFreeRowMeanSq_L_four` USED at the regime's floor. -/
+theorem m4ChiFreeRowMeanSq_L_four_at (R : ChowlaRegime) (M : ℕ) :
+    1 / ((1 + 0 : ℕ) : ℝ)
+        * (∫ y in ((1 + 0 : ℕ) : ℝ)..(2 * ((1 + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff_L (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (1 + 0)) ((1 + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4ChiFreeRowMeanSq_L_four R M R.Hlo le_rfl R.hHlohi 0 (Nat.zero_le _) 1 one_pos
+    (by exact_mod_cast one_le_arcDen_of_regime (R := R) le_rfl) 1 0 (by simp) 1 one_pos 0 le_rfl
+
+/-- `M4ChiFreeRowMeanSq_L_gk` holds at every lever, regime and `M`, at the trivial grade `4`. -/
+theorem m4ChiFreeRowMeanSq_L_gk_four (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
+    M4ChiFreeRowMeanSq_L_gk K R M (fun _ _ => 4) := by
+  intro H _ _ L _ q _ _ χ j _ A _ s _
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one_L_gk K χ M) _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `m4ChiFreeRowMeanSq_L_gk_four` USED at the regime's floor. -/
+theorem m4ChiFreeRowMeanSq_L_gk_four_at (R : ChowlaRegime) (M : ℕ) :
+    1 / ((1 + 0 : ℕ) : ℝ)
+        * (∫ y in ((1 + 0 : ℕ) : ℝ)..(2 * ((1 + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff_L_gk 0 (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (1 + 0)) ((1 + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4ChiFreeRowMeanSq_L_gk_four 0 R M R.Hlo le_rfl R.hHlohi 0 (Nat.zero_le _) 1 one_pos
+    (by exact_mod_cast one_le_arcDen_of_regime (R := R) le_rfl) 1 0 (by simp) 1 one_pos 0 le_rfl
+
+/-- `M4ChiRowMeanSq` holds at every regime, `M` and depth `k`,
+at the trivial grade `4`. -/
+theorem m4ChiRowMeanSq_four (R : ChowlaRegime) (M k : ℕ) :
+    M4ChiRowMeanSq R M k (fun _ => 4) := by
+  intro H _ _ q _ _ i _ χ
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one χ M) _ (Nat.cast_nonneg _) H
+
+/-- `m4ChiRowMeanSq_four` USED at the regime's floor, depth `k = 1`, block `i = 0`. -/
+theorem m4ChiRowMeanSq_four_at (R : ChowlaRegime) (M : ℕ) :
+    1 / (doorLadder R.x R.Hlo (0 + 1) : ℝ)
+        * (∫ y in (doorLadder R.x R.Hlo (0 + 1) : ℝ)..(2 * (doorLadder R.x R.Hlo (0 + 1) : ℝ)),
+            ‖((1 / (R.Hlo : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * doorLadder R.x R.Hlo (0 + 1))
+                      (doorLadder R.x R.Hlo (0 + 1) : ℝ)) y (R.Hlo : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4ChiRowMeanSq_four R M 1 R.Hlo le_rfl R.hHlohi 1 one_pos
+    (by exact_mod_cast one_le_arcDen_of_regime (R := R) le_rfl) 0 one_pos 1
+
+/-- `M4ChiRowMeanSq_gk` holds at every lever, regime, `M` and depth `k`,
+at the trivial grade `4`. -/
+theorem m4ChiRowMeanSq_gk_four (K : ℕ) (R : ChowlaRegime) (M k : ℕ) :
+    M4ChiRowMeanSq_gk K R M k (fun _ => 4) := by
+  intro H _ _ q _ _ i _ χ
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one_gk K χ M) _ (Nat.cast_nonneg _) H
+
+/-- `m4ChiRowMeanSq_gk_four` USED at the regime's floor, depth `k = 1`, block `i = 0`. -/
+theorem m4ChiRowMeanSq_gk_four_at (R : ChowlaRegime) (M : ℕ) :
+    1 / (doorLadder R.x R.Hlo (0 + 1) : ℝ)
+        * (∫ y in (doorLadder R.x R.Hlo (0 + 1) : ℝ)..(2 * (doorLadder R.x R.Hlo (0 + 1) : ℝ)),
+            ‖((1 / (R.Hlo : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff_gk 0 (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * doorLadder R.x R.Hlo (0 + 1))
+                      (doorLadder R.x R.Hlo (0 + 1) : ℝ)) y (R.Hlo : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4ChiRowMeanSq_gk_four 0 R M 1 R.Hlo le_rfl R.hHlohi 1 one_pos
+    (by exact_mod_cast one_le_arcDen_of_regime (R := R) le_rfl) 0 one_pos 1
+
+/-- `M4ChiRowMeanSq_L` holds at every regime, `M` and depth `k`,
+at the trivial grade `4`. -/
+theorem m4ChiRowMeanSq_L_four (R : ChowlaRegime) (M k : ℕ) :
+    M4ChiRowMeanSq_L R M k (fun _ => 4) := by
+  intro H _ _ q _ _ i _ χ
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one_L χ M) _ (Nat.cast_nonneg _) H
+
+/-- `m4ChiRowMeanSq_L_four` USED at the regime's floor, depth `k = 1`, block `i = 0`. -/
+theorem m4ChiRowMeanSq_L_four_at (R : ChowlaRegime) (M : ℕ) :
+    1 / (doorLadder R.x R.Hlo (0 + 1) : ℝ)
+        * (∫ y in (doorLadder R.x R.Hlo (0 + 1) : ℝ)..(2 * (doorLadder R.x R.Hlo (0 + 1) : ℝ)),
+            ‖((1 / (R.Hlo : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff_L (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * doorLadder R.x R.Hlo (0 + 1))
+                      (doorLadder R.x R.Hlo (0 + 1) : ℝ)) y (R.Hlo : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4ChiRowMeanSq_L_four R M 1 R.Hlo le_rfl R.hHlohi 1 one_pos
+    (by exact_mod_cast one_le_arcDen_of_regime (R := R) le_rfl) 0 one_pos 1
+
+/-- `M4ChiDyadicRowMeanSq` holds at every regime, `M` and depth `k`,
+at the trivial grade `4`. -/
+theorem m4ChiDyadicRowMeanSq_four (R : ChowlaRegime) (M k : ℕ) :
+    M4ChiDyadicRowMeanSq R M k (fun _ _ => 4) := by
+  intro H _ _ q _ _ i _ χ j _ s _
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one χ M) _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `m4ChiDyadicRowMeanSq_four` USED at the regime's floor,
+`k = 1`, `i = 0`, `j = 0`, `s = 0`. -/
+theorem m4ChiDyadicRowMeanSq_four_at (R : ChowlaRegime) (M : ℕ) :
+    1 / ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)
+        * (∫ y in ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)..(2
+              * ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (doorLadder R.x R.Hlo (0 + 1) + 0))
+                      ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4ChiDyadicRowMeanSq_four R M 1 R.Hlo le_rfl R.hHlohi 1 one_pos
+    (by exact_mod_cast one_le_arcDen_of_regime (R := R) le_rfl) 0 one_pos 1 0 (Nat.zero_le _) 0
+    (Nat.zero_le _)
+
+/-- `M4ChiDyadicRowMeanSq_gk` holds at every lever, regime, `M` and depth `k`,
+at the trivial grade `4`. -/
+theorem m4ChiDyadicRowMeanSq_gk_four (K : ℕ) (R : ChowlaRegime) (M k : ℕ) :
+    M4ChiDyadicRowMeanSq_gk K R M k (fun _ _ => 4) := by
+  intro H _ _ q _ _ i _ χ j _ s _
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one_gk K χ M) _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `m4ChiDyadicRowMeanSq_gk_four` USED at the regime's floor,
+`k = 1`, `i = 0`, `j = 0`, `s = 0`. -/
+theorem m4ChiDyadicRowMeanSq_gk_four_at (R : ChowlaRegime) (M : ℕ) :
+    1 / ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)
+        * (∫ y in ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)..(2
+              * ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff_gk 0 (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (doorLadder R.x R.Hlo (0 + 1) + 0))
+                      ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4ChiDyadicRowMeanSq_gk_four 0 R M 1 R.Hlo le_rfl R.hHlohi 1 one_pos
+    (by exact_mod_cast one_le_arcDen_of_regime (R := R) le_rfl) 0 one_pos 1 0 (Nat.zero_le _) 0
+    (Nat.zero_le _)
+
+/-- `M4ChiDyadicRowMeanSq_L` holds at every regime, `M` and depth `k`,
+at the trivial grade `4`. -/
+theorem m4ChiDyadicRowMeanSq_L_four (R : ChowlaRegime) (M k : ℕ) :
+    M4ChiDyadicRowMeanSq_L R M k (fun _ _ => 4) := by
+  intro H _ _ q _ _ i _ χ j _ s _
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one_L χ M) _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `m4ChiDyadicRowMeanSq_L_four` USED at the regime's floor,
+`k = 1`, `i = 0`, `j = 0`, `s = 0`. -/
+theorem m4ChiDyadicRowMeanSq_L_four_at (R : ChowlaRegime) (M : ℕ) :
+    1 / ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)
+        * (∫ y in ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)..(2
+              * ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff_L (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (doorLadder R.x R.Hlo (0 + 1) + 0))
+                      ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4ChiDyadicRowMeanSq_L_four R M 1 R.Hlo le_rfl R.hHlohi 1 one_pos
+    (by exact_mod_cast one_le_arcDen_of_regime (R := R) le_rfl) 0 one_pos 1 0 (Nat.zero_le _) 0
+    (Nat.zero_le _)
+
+/-- `M4ChiDyadicRowMeanSq_L_gk` holds at every lever, regime, `M` and depth `k`,
+at the trivial grade `4`. -/
+theorem m4ChiDyadicRowMeanSq_L_gk_four (K : ℕ) (R : ChowlaRegime) (M k : ℕ) :
+    M4ChiDyadicRowMeanSq_L_gk K R M k (fun _ _ => 4) := by
+  intro H _ _ q _ _ i _ χ j _ s _
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one_L_gk K χ M) _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `m4ChiDyadicRowMeanSq_L_gk_four` USED at the regime's floor,
+`k = 1`, `i = 0`, `j = 0`, `s = 0`. -/
+theorem m4ChiDyadicRowMeanSq_L_gk_four_at (R : ChowlaRegime) (M : ℕ) :
+    1 / ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)
+        * (∫ y in ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)..(2
+              * ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff_L_gk 0 (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (doorLadder R.x R.Hlo (0 + 1) + 0))
+                      ((doorLadder R.x R.Hlo (0 + 1) + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4ChiDyadicRowMeanSq_L_gk_four 0 R M 1 R.Hlo le_rfl R.hHlohi 1 one_pos
+    (by exact_mod_cast one_le_arcDen_of_regime (R := R) le_rfl) 0 one_pos 1 0 (Nat.zero_le _) 0
+    (Nat.zero_le _)
+
+/-- `M4RowDatumAt` holds at every `M`, window and character,
+at the trivial grade `4`. -/
+theorem m4RowDatumAt_four (M H L : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (A : ℕ) :
+    M4RowDatumAt M (fun _ _ => 4) H L χ A := by
+  intro j _ s _
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one χ M) _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `m4RowDatumAt_four` USED at `L = 0`, `A = 1`, `j = 0`, `s = 0`. -/
+theorem m4RowDatumAt_four_at (M : ℕ) :
+    1 / ((1 + 0 : ℕ) : ℝ)
+        * (∫ y in ((1 + 0 : ℕ) : ℝ)..(2 * ((1 + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (1 + 0)) ((1 + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4RowDatumAt_four M 0 0 (1 : DirichletCharacter ℂ 1) 1 0 (by simp) 0 le_rfl
+
+/-- `M4RowDatumAt_gk` holds at every lever, `M`, window and character,
+at the trivial grade `4`. -/
+theorem m4RowDatumAt_gk_four (K : ℕ) (M H L : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (A : ℕ) :
+    M4RowDatumAt_gk K M (fun _ _ => 4) H L χ A := by
+  intro j _ s _
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one_gk K χ M) _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `m4RowDatumAt_gk_four` USED at `L = 0`, `A = 1`, `j = 0`, `s = 0`. -/
+theorem m4RowDatumAt_gk_four_at (M : ℕ) :
+    1 / ((1 + 0 : ℕ) : ℝ)
+        * (∫ y in ((1 + 0 : ℕ) : ℝ)..(2 * ((1 + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff_gk 0 (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (1 + 0)) ((1 + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4RowDatumAt_gk_four 0 M 0 0 (1 : DirichletCharacter ℂ 1) 1 0 (by simp) 0 le_rfl
+
+/-- `M4RowDatumAt_L` holds at every `M`, window and character,
+at the trivial grade `4`. -/
+theorem m4RowDatumAt_L_four (M H L : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (A : ℕ) :
+    M4RowDatumAt_L M (fun _ _ => 4) H L χ A := by
+  intro j _ s _
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one_L χ M) _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `m4RowDatumAt_L_four` USED at `L = 0`, `A = 1`, `j = 0`, `s = 0`. -/
+theorem m4RowDatumAt_L_four_at (M : ℕ) :
+    1 / ((1 + 0 : ℕ) : ℝ)
+        * (∫ y in ((1 + 0 : ℕ) : ℝ)..(2 * ((1 + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff_L (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (1 + 0)) ((1 + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4RowDatumAt_L_four M 0 0 (1 : DirichletCharacter ℂ 1) 1 0 (by simp) 0 le_rfl
+
+/-- `M4RowDatumAt_L_gk` holds at every lever, `M`, window and character,
+at the trivial grade `4`. -/
+theorem m4RowDatumAt_L_gk_four (K : ℕ) (M H L : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (A : ℕ) :
+    M4RowDatumAt_L_gk K M (fun _ _ => 4) H L χ A := by
+  intro j _ s _
+  exact meanSq_shortSum_le_four (norm_doorChiCoeff_le_one_L_gk K χ M) _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `m4RowDatumAt_L_gk_four` USED at `L = 0`, `A = 1`, `j = 0`, `s = 0`. -/
+theorem m4RowDatumAt_L_gk_four_at (M : ℕ) :
+    1 / ((1 + 0 : ℕ) : ℝ)
+        * (∫ y in ((1 + 0 : ℕ) : ℝ)..(2 * ((1 + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeff_L_gk 0 (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (1 + 0)) ((1 + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4RowDatumAt_L_gk_four 0 M 0 0 (1 : DirichletCharacter ℂ 1) 1 0 (by simp) 0 le_rfl
+
+/-- `M4RowDatumAtAZ` holds at every door parameter pair, `M`, window and character,
+at the trivial grade `4`. -/
+theorem m4RowDatumAtAZ_four (Ad zd : ℕ) (M H L : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (A : ℕ) :
+    M4RowDatumAtAZ Ad zd M (fun _ _ => 4) H L χ A := by
+  intro j _ s _
+  exact meanSq_shortSum_le_four (norm_doorChiCoeffAZ_le_one Ad zd χ M) _ (Nat.cast_nonneg _) (2 ^ j)
+
+/-- `m4RowDatumAtAZ_four` USED at `L = 0`, `A = 1`, `j = 0`, `s = 0`. -/
+theorem m4RowDatumAtAZ_four_at (Ad zd : ℕ) (M : ℕ) :
+    1 / ((1 + 0 : ℕ) : ℝ)
+        * (∫ y in ((1 + 0 : ℕ) : ℝ)..(2 * ((1 + 0 : ℕ) : ℝ)),
+            ‖((1 / ((2 ^ 0 : ℕ) : ℝ) : ℝ) : ℂ)
+                * shortSum (doorChiCoeffAZ Ad zd (1 : DirichletCharacter ℂ 1) M)
+                    (seamS0 (2 * (1 + 0)) ((1 + 0 : ℕ) : ℝ)) y ((2 ^ 0 : ℕ) : ℝ)‖ ^ 2)
+      ≤ 4 :=
+  m4RowDatumAtAZ_four Ad zd M 0 0 (1 : DirichletCharacter ℂ 1) 1 0 (by simp) 0 le_rfl
+
+end RowFamilies
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -1946,3 +2234,17 @@ end Salt.MR
 #audit_axioms Salt.MR.doorRowFloor_two Salt.MR.m4SmallGradeFits_witness
 #audit_axioms Salt.MR.wellSpacedAt_witness Salt.MR.wellSpacedAt_witness_at
 #audit_axioms Salt.MR.distinctModP_witness Salt.MR.powerSumEq_witness
+#audit_axioms Salt.MR.m4ChiFreeRowMeanSq_L_four Salt.MR.m4ChiFreeRowMeanSq_L_four_at
+#audit_axioms Salt.MR.m4ChiFreeRowMeanSq_L_gk_four Salt.MR.m4ChiFreeRowMeanSq_L_gk_four_at
+#audit_axioms Salt.MR.m4ChiRowMeanSq_four Salt.MR.m4ChiRowMeanSq_four_at
+#audit_axioms Salt.MR.m4ChiRowMeanSq_gk_four Salt.MR.m4ChiRowMeanSq_gk_four_at
+#audit_axioms Salt.MR.m4ChiRowMeanSq_L_four Salt.MR.m4ChiRowMeanSq_L_four_at
+#audit_axioms Salt.MR.m4ChiDyadicRowMeanSq_four Salt.MR.m4ChiDyadicRowMeanSq_four_at
+#audit_axioms Salt.MR.m4ChiDyadicRowMeanSq_gk_four Salt.MR.m4ChiDyadicRowMeanSq_gk_four_at
+#audit_axioms Salt.MR.m4ChiDyadicRowMeanSq_L_four Salt.MR.m4ChiDyadicRowMeanSq_L_four_at
+#audit_axioms Salt.MR.m4ChiDyadicRowMeanSq_L_gk_four Salt.MR.m4ChiDyadicRowMeanSq_L_gk_four_at
+#audit_axioms Salt.MR.m4RowDatumAt_four Salt.MR.m4RowDatumAt_four_at Salt.MR.m4RowDatumAt_gk_four
+#audit_axioms Salt.MR.m4RowDatumAt_gk_four_at Salt.MR.m4RowDatumAt_L_four
+#audit_axioms Salt.MR.m4RowDatumAt_L_four_at Salt.MR.m4RowDatumAt_L_gk_four
+#audit_axioms Salt.MR.m4RowDatumAt_L_gk_four_at Salt.MR.m4RowDatumAtAZ_four
+#audit_axioms Salt.MR.m4RowDatumAtAZ_four_at
