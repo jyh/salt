@@ -265,7 +265,7 @@ theorem sharp_S1_upperW (k K₀ N R W' ν₀ D : ℕ) (y : (Fin k → ℕ) → �
 
 W5-3 deferred this to the endgame; it is landed here.  It is the free-`W'`,
 `|y| ≤ 1` mirror of `Salt.Maynard.S2m_ge_compatMain_lod_uniform`
-(`LevelConsume.lean:326`), consuming `lod_error_pow_theta` (W5-2) at level
+(`LevelConsume.lean:331`), consuming `lod_error_pow_theta` (W5-2) at level
 `θ₊ = 3999/4000`, `abs_S2mW_sub_compatMainW_le_disc_R_uniform` and
 `compat_pair_fiber_leW` (W5-3), with `range_haircut_mono_theta` (W5-2). -/
 /-- **The coupled-EH lemma at level `θ₊ = 3999/4000`**, the free-`W'`, `|y| ≤ 1` mirror of
