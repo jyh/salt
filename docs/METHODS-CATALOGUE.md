@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `409b40e5` · source digest `714124c69e7267b2` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `084c891f` · source digest `710940153664eefd` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 23492 · with a proof/definition body: 23492 · direct corpus references (edges): 86160 · audited results: 9164 · corpus Prop-valued names: 703.
+Declarations indexed: 23483 · with a proof/definition body: 23483 · direct corpus references (edges): 86138 · audited results: 9164 · corpus Prop-valued names: 703.
 
 ## Hypothesis status (Deliverable A)
 
@@ -193,7 +193,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | 101 | `Salt.Parity.TwinSufficient` | 2 | 0 | — | Salt/Parity/Z.lean:77 |
 | 102 | `Salt.Twelve.PiAsymp` | 2 | 0 | — | Salt/Twelve/WindowPNTDischarge.lean:40 |
 | 103 | `Salt.TwinBar.InfinitelyManySiegelZeros` | 2 | 1 | — | Salt/TwinBar/SiegelTwin.lean:85 |
-| 104 | `Salt.TwinBar.TwinB_min` | 2 | 0 | — | Salt/TwinBar/TwinDoor.lean:188 |
+| 104 | `Salt.TwinBar.TwinB_min` | 2 | 0 | — | Salt/TwinBar/TwinDoor.lean:195 |
 | 105 | `Salt.BV.PsiToPiCore` | 1 | 0 | — | Salt/BV/Abel.lean:110 |
 | 106 | `Salt.Chen.TripleP` | 1 | 0 | — | Salt/Chen/WeightTrivia.lean:281 |
 | 107 | `Salt.Entropy.Chowla.MRTUniformityXiAff` | 1 | 0 | — | Salt/Entropy/Chowla/StrideFork.lean:577 |
@@ -271,26 +271,26 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | 179 | `Salt.TwinBar.Admissible` | 1 | 0 | — | Salt/TwinBar/Constrained.lean:179 |
 | 180 | `Salt.TwinBar.DirichletRealZeroGap` | 1 | 0 | — | Salt/TwinBar/RealZeroGapClaim.lean:51 |
 | 181 | `Salt.TwinBar.SieveAgreeCorr` | 1 | 0 | — | Salt/TwinBar/WallCorr.lean:87 |
-| 182 | `Salt.TwinBar.TwinTypeII` | 1 | 0 | — | Salt/TwinBar/TwinDoor.lean:182 |
+| 182 | `Salt.TwinBar.TwinTypeII` | 1 | 0 | — | Salt/TwinBar/TwinDoor.lean:189 |
 | 183 | `Salt.Vmvt.PairEqFracBound` | 1 | 0 | — | Salt/Vmvt/Holder.lean:199 |
 
 ## Item 1's payoff table, re-ranked by status
 
 | hypothesis | status | hang count | producer(s) |
 |---|---|---|---|
-| `Salt.MR.TannGate` | DISCHARGED | 169 | `Salt.MR.TannGate_of_row_height` ✓audited GUARDED (Salt/MR/USetPins.lean:345) · `Salt.MR.tannGate_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:76) |
-| `Salt.MR.SocketBaseLH` | DISCHARGED | 163 | `Salt.MR.socketBaseLH_inhabited_at_twice_x` ✓audited GUARDED (Salt/MR/TierSSocket.lean:120) · `Salt.MR.socketBaseLH_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:534) |
+| `Salt.MR.TannGate` | DISCHARGED | 169 | `Salt.MR.TannGate_of_row_height` ✓audited GUARDED (Salt/MR/USetPins.lean:345) · `Salt.MR.tannGate_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:70) |
+| `Salt.MR.SocketBaseLH` | DISCHARGED | 163 | `Salt.MR.socketBaseLH_inhabited_at_twice_x` ✓audited GUARDED (Salt/MR/TierSSocket.lean:120) |
 | `Salt.MR.M4DoorGates` | DISCHARGED | 55 | `Salt.MR.s13_doorGates_of_arm` ✓audited GUARDED (Salt/MR/S13FramesA.lean:379) · `Salt.MR.s13_doorGates_of_arm'` ✓audited GUARDED (Salt/MR/S13FramesA.lean:861) |
-| `Salt.MR.SocketBaseL` | DISCHARGED | 54 | `Salt.MR.socketBaseL_inhabited_at_twice_x` ✓audited GUARDED (Salt/MR/TierSSocket.lean:99) · `Salt.MR.socketBaseL_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:523) |
-| `Salt.MR.WellSpaced` | DISCHARGED | 53 | `Salt.MR.wellSpaced_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:84) |
+| `Salt.MR.SocketBaseL` | DISCHARGED | 54 | `Salt.MR.socketBaseL_inhabited_at_twice_x` ✓audited GUARDED (Salt/MR/TierSSocket.lean:99) |
+| `Salt.MR.WellSpaced` | DISCHARGED | 53 | `Salt.MR.wellSpaced_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:78) |
 | `Salt.MR.MmuChiRate` | DISCHARGED | 51 | `Salt.MR.mmuChiRate_holds_gated` ✓audited (Salt/MR/PortClose.lean:157) |
 | `Salt.MR.M4DoorGates_L_gk` | DISCHARGED | 50 | `Salt.MR.s13_doorGates_of_arm'_L_gk` ✓audited GUARDED (Salt/MR/S16FlatTerminalLinear.lean:941) |
-| `Salt.MR.NearRatTight` | DISCHARGED | 44 | `Salt.MR.nearRatTight_zero` ✓audited GUARDED (Salt/MR/BigXiArc.lean:634) · `Salt.MR.nearRatTight_arc_zero` ✓audited GUARDED (Salt/MR/BigXiArc.lean:773) · `Salt.MR.nearRatTight_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:81) |
-| `Salt.MR.FibreWellSpaced` | DISCHARGED | 40 | `Salt.MR.fibreWellSpaced_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:90) |
+| `Salt.MR.NearRatTight` | DISCHARGED | 44 | `Salt.MR.nearRatTight_zero` ✓audited GUARDED (Salt/MR/BigXiArc.lean:634) · `Salt.MR.nearRatTight_arc_zero` ✓audited GUARDED (Salt/MR/BigXiArc.lean:773) · `Salt.MR.nearRatTight_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:75) |
+| `Salt.MR.FibreWellSpaced` | DISCHARGED | 40 | `Salt.MR.fibreWellSpaced_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:84) |
 | `Salt.MR.TLBlockGates34` | DISCHARGED | 37 | `Salt.MR.tlBlockGates34_at_witness` ✓audited GUARDED (Salt/MR/FrameWitness.lean:421) · `Salt.MR.blocks_at_witness` ✓audited GUARDED (Salt/MR/FrameWitness.lean:526) |
 | `Salt.MR.GRowsZeroGate'''_L_gk` | DISCHARGED | 33 | `Salt.MR.gRowsZeroGate'''_L_gk_of_budget` ✓audited GUARDED (Salt/MR/S16FlatTerminalLinear.lean:1009) |
 | `Salt.MR.SeamCoefW` | DISCHARGED | 31 | `Salt.MR.memSCoeff_seamCoefW_band` ✓audited GUARDED (Salt/MR/M4Band.lean:138) · `Salt.MR.doorChiCoeff_seamCoefW_band` ✓audited GUARDED (Salt/MR/M4Band.lean:169) · `Salt.MR.memSCoeff_seamCoefW_band_gen` ✓audited GUARDED (Salt/MR/M4Band.lean:235) · +26 |
-| `Salt.MR.SocketBase` | DISCHARGED | 29 | `Salt.MR.s14_socketBase_witness` GUARDED (Salt/MR/S14Compose.lean:295) · `Salt.MR.socketBase_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:515) · `Salt.MR.socketBase_witness_of_L` GUARDED (Salt/MR/VacuityWitnesses.lean:549) |
+| `Salt.MR.SocketBase` | DISCHARGED | 29 | `Salt.MR.s14_socketBase_witness` GUARDED (Salt/MR/S14Compose.lean:295) |
 | `Salt.MR.collisionGate` | DISCHARGED | 29 | `Salt.MR.collisionGate_discharged` ✓audited GUARDED (Salt/MR/CofactorBall.lean:674) · `Salt.MR.collisionGate_of_five` ✓audited GUARDED (Salt/MR/CofactorDist.lean:605) |
 | `Salt.MR.SeamCoefWS` | DISCHARGED | 26 | `Salt.MR.memSCoeff_seamCoefWS_band_gen` ✓audited GUARDED (Salt/MR/M4Band.lean:284) · `Salt.MR.memSCoeff_seamCoefWS_band_H` ✓audited GUARDED (Salt/MR/M4Band.lean:307) · `Salt.MR.doorChiCoeff_seamCoefWS_band_H` ✓audited GUARDED (Salt/MR/M4Band.lean:314) · +28 |
 | `Salt.Entropy.Chowla.MRTUniformityXiL2` | DISCHARGED | 25 | `Salt.MR.crownK6_not_every_grade` ✓audited GUARDED (Salt/MR/FlatDoorParityFloor.lean:177) · `Salt.MR.crownK6_flat_order_forced` ✓audited GUARDED (Salt/MR/FlatDoorParityFloor.lean:189) |
@@ -306,13 +306,13 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.M4SievedDoorSq` | DISCHARGED | 12 | `Salt.MR.m4_sievedDoorSq_trivial` ✓audited GUARDED (Salt/MR/M4Close.lean:385) |
 | `Salt.MR.LevelGates` | DISCHARGED | 11 | `Salt.MR.levelGates_calibrated_door` ✓audited GUARDED (Salt/MR/DoorFrame.lean:245) · `Salt.MR.levelGates_calibrated_door_gk` GUARDED (Salt/MR/DoorFrame.lean:415) · `Salt.MR.levelGates_calibrated_doorH1` ✓audited GUARDED (Salt/MR/DoorFrameH1.lean:299) · +7 |
 | `Salt.MR.M4ChiSummedFreeRowH_L_gk` | DISCHARGED | 10 | `Salt.MR.m4_chiSummedFreeRow_trivialH_L_gk` ✓audited GUARDED (Salt/MR/S16FlatTerminalLinearH.lean:439) |
-| `Salt.Twelve.PhiUpperAtom` | DISCHARGED | 10 | `Salt.MR.phiUpperAtom_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:150) · `Salt.Twelve.phiUpperAtom_holds` GUARDED (Salt/Twelve/PhiUpper.lean:531) · `Salt.Twelve.phiUpperAtom_final` ✓audited GUARDED (Salt/Twelve/PhiUpperReindex.lean:499) |
+| `Salt.Twelve.PhiUpperAtom` | DISCHARGED | 10 | `Salt.MR.phiUpperAtom_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:144) · `Salt.Twelve.phiUpperAtom_holds` GUARDED (Salt/Twelve/PhiUpper.lean:531) · `Salt.Twelve.phiUpperAtom_final` ✓audited GUARDED (Salt/Twelve/PhiUpperReindex.lean:499) |
 | `Salt.BV.SiegelWalfisz` | DISCHARGED | 9 | `Salt.SW.siegelWalfisz_holds` ✓audited (Salt/SW/Gate.lean:150) |
 | `Salt.Entropy.Chowla.StrideScale` | DISCHARGED | 9 | `Salt.Entropy.Chowla.strideScale_one` ✓audited GUARDED (Salt/Entropy/Chowla/StridePair.lean:84) |
-| `Salt.BrunLower.chi` | DISCHARGED | 8 | `Salt.BrunLower.chi_one` ✓audited GUARDED (Salt/BrunLower/Defs.lean:191) · `Salt.BrunLower.chi_prime` ✓audited GUARDED (Salt/BrunLower/Defs.lean:218) · `Salt.MR.chi_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:179) |
+| `Salt.BrunLower.chi` | DISCHARGED | 8 | `Salt.BrunLower.chi_one` ✓audited GUARDED (Salt/BrunLower/Defs.lean:191) · `Salt.BrunLower.chi_prime` ✓audited GUARDED (Salt/BrunLower/Defs.lean:218) · `Salt.MR.chi_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:173) |
 | `Salt.Chen.StepHypWP` | DISCHARGED | 8 | `Salt.Chen.stepHypWP_const` ✓audited GUARDED (Salt/Chen/WindowedStepP.lean:78) |
 | `Salt.Entropy.Chowla.PairCollapse` | DISCHARGED | 8 | `Salt.Entropy.Chowla.slack_witness_twinDetecting` ✓audited GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:102) · `Salt.Entropy.Chowla.delta1w_pairCollapse` ✓audited GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:330) · `Salt.Entropy.Chowla.chi4w_pairCollapse` ✓audited GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:359) · +1 |
-| `Salt.HB.IsAdditiveOn` | DISCHARGED | 8 | `Salt.MR.isAdditiveOn_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:171) |
+| `Salt.HB.IsAdditiveOn` | DISCHARGED | 8 | `Salt.MR.isAdditiveOn_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:165) |
 | `Salt.MR.M4ChiSummedFreeRow_L_gk` | DISCHARGED | 8 | `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_L_gk` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:342) · `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_pool_L_gk` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:3434) · `Salt.MR.m4_chiSummedFreeRow_trivial_L_gk` GUARDED (Salt/MR/M4RowLinear.lean:6063) |
 | `FiniteRange` | DISCHARGED | 7 | `Salt.Entropy.Chowla.instFiniteRangeShift` GUARDED (Salt/Entropy/Chowla/Invariance.lean:54) · `Salt.Entropy.Chowla.instFiniteRangeJointWindow` GUARDED (Salt/Entropy/Chowla/InvarianceHead.lean:61) · `instFiniteRangeLiouvilleWindow` GUARDED (Salt/Entropy/Chowla/Windows.lean:55) · +1 |
 | `Salt.Entropy.Chowla.PmNormalized` | DISCHARGED | 7 | `Salt.Entropy.Chowla.slack_witness_twinDetecting` ✓audited GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:102) · `Salt.Entropy.Chowla.const_satisfies_slots` GUARDED (Salt/Entropy/Chowla/TransportWall.lean:116) |
@@ -337,7 +337,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.S16BaseScaleCap96_LH_gk` | DISCHARGED | 5 | `Salt.MR.s16_baseScaleCap96_LH_at_klevF_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:178) · `Salt.MR.s16_baseScaleCap96_LH_at_klevF_b9` ✓audited GUARDED (Salt/MR/V7RatedH.lean:1168) |
 | `Salt.MR.S16CofactorSupply_LH_gk` | DISCHARGED | 5 | `Salt.MR.cofkR_cofactorSupply_L_gk_rated_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:1485) · `Salt.MR.cofkR_cofactorSupply_L_gk_rated_h_b9` ✓audited GUARDED (Salt/MR/V7RatedH.lean:478) |
 | `Salt.MR.S16CofactorSupply_L_gk` | DISCHARGED | 5 | `Salt.MR.cofkR_cofactorSupply_L_gk` ✓audited GUARDED (Salt/MR/RegisterRepair.lean:480) · `Salt.MR.cofkR_cofactorSupply_L_gk_rated` ✓audited GUARDED (Salt/MR/V7Rated.lean:164) |
-| `Salt.TwinBar.LambdaSummatory` | DISCHARGED | 5 | `Salt.MR.lambdaSummatory_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:188) · `Salt.TwinBar.lambdaSummatory_holds` ✓audited GUARDED (Salt/TwinBar/WallUnconditional.lean:37) |
+| `Salt.TwinBar.LambdaSummatory` | DISCHARGED | 5 | `Salt.MR.lambdaSummatory_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:182) · `Salt.TwinBar.lambdaSummatory_holds` ✓audited GUARDED (Salt/TwinBar/WallUnconditional.lean:37) |
 | `Salt.BrunLower.IsLowerMoebius` | DISCHARGED | 4 | `Salt.BrunLower.isLowerMoebius_moebius_chiTwo` ✓audited GUARDED (Salt/BrunLower/Pointwise.lean:305) · `Salt.Chen.TruncSieve.isLowerMoebius` ✓audited GUARDED (Salt/Chen/LinearSieve.lean:287) · `Salt.Chen.rosserSieve_isLowerMoebius` ✓audited GUARDED (Salt/Chen/LinearSieve.lean:602) · +1 |
 | `Salt.Chen.Feasible` | DISCHARGED | 4 | `Salt.Chen.corpus_feasible` ✓audited GUARDED (Salt/Chen/WeightNoGo.lean:126) |
 | `Salt.Chen.StepHyp` | DISCHARGED | 4 | `Salt.Chen.stepHyp_of_comparisons` ✓audited GUARDED (Salt/Chen/AbelStep.lean:271) · `Salt.Chen.stepHyp_sharp_of_comparisons` ✓audited GUARDED (Salt/Chen/TauSharp.lean:280) |
@@ -347,10 +347,10 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.FlatHeadFormEpsW` | DISCHARGED | 4 | `Salt.MR.flat_head_uniform_xceil_epsW` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:4740) |
 | `Salt.MR.HalaszPrimesChi` | DISCHARGED | 4 | `Salt.MR.halaszPrimesChi_pointwise_of_gates_bounded` GUARDED (Salt/MR/NumeralKq.lean:290) · `Salt.MR.halaszPrimesChi_pointwise_of_gates` ✓audited GUARDED (Salt/MR/PortClose.lean:230) · `Salt.MR.halaszPrimesChi_pointwise_of_gates_bounded_cs` ✓audited GUARDED (Salt/MR/V7B.lean:284) |
 | `Salt.MR.M4BlockMeanSq` | DISCHARGED | 4 | `Salt.MR.m4_blockMeanSq_trivial` ✓audited GUARDED (Salt/MR/M4BridgeCover.lean:421) |
-| `Salt.MR.M4ChiFreeRowMeanSq` | DISCHARGED | 4 | `Salt.MR.m4ChiFreeRowMeanSq_four` GUARDED (Salt/MR/VacuityWitnesses.lean:331) |
+| `Salt.MR.M4ChiFreeRowMeanSq` | DISCHARGED | 4 | `Salt.MR.m4ChiFreeRowMeanSq_four` GUARDED (Salt/MR/VacuityWitnesses.lean:325) |
 | `Salt.MR.M4CoprimeBlockMeanSq` | DISCHARGED | 4 | `Salt.MR.m4_coprimeBlockMeanSq_trivial` ✓audited GUARDED (Salt/MR/M4NonCoprime.lean:366) |
 | `Salt.MR.M4DoorGates_gk` | DISCHARGED | 4 | `Salt.MR.s13_doorGates_of_arm_gk` GUARDED (Salt/MR/S13FramesA.lean:1308) · `Salt.MR.s13_doorGates_of_arm'_gk` GUARDED (Salt/MR/S13FramesA.lean:1372) |
-| `Salt.MR.M4RowMeanSq` | DISCHARGED | 4 | `Salt.MR.m4RowMeanSq_four` GUARDED (Salt/MR/VacuityWitnesses.lean:358) |
+| `Salt.MR.M4RowMeanSq` | DISCHARGED | 4 | `Salt.MR.m4RowMeanSq_four` GUARDED (Salt/MR/VacuityWitnesses.lean:352) |
 | `Salt.TwinBar.LiouvilleTwinDisp` | DISCHARGED | 4 | `Salt.TwinBar.liouvilleTwinDisp_of_two_objects` ✓audited GUARDED (Salt/TwinBar/TwinParitySieve.lean:812) |
 | `WindowPNT` | DISCHARGED | 4 | `Salt.Maynard.windowPNT_holds` ✓audited (Salt/Maynard/GehWindowPnt.lean:271) |
 | `ProbabilityTheory.Kernel.AEFiniteKernelSupport` | DISCHARGED | 3 | `ProbabilityTheory.Kernel.aefiniteKernelSupport_zero` GUARDED (Salt/Entropy/Mathlib/KernelDisintegration.lean:714) |
@@ -387,7 +387,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.BlockLive` | DISCHARGED | 2 | `Salt.MR.blockLive_winCutH_doorCoeffU_L` GUARDED (Salt/MR/M4RowSpineLinear.lean:1096) · `Salt.MR.blockLive_winCutH_doorCoeffU_L_gk` GUARDED (Salt/MR/M4RowSpineLinear.lean:1253) · `Salt.MR.blockLive_memSCoeff` GUARDED (Salt/MR/M4RowsChiZero.lean:121) · +3 |
 | `Salt.MR.FlatHeadFormEps` | DISCHARGED | 2 | `Salt.MR.flat_head_uniform_xceil_eps` ✓audited GUARDED (Salt/MR/FlatDoorEpsChain.lean:561) |
 | `Salt.MR.FlatHeadFormHG_g12b` | DISCHARGED | 2 | `Salt.MR.flat_door_head_xceil_h_g12b` ✓audited GUARDED (Salt/MR/StridePairReceiptG12b.lean:841) |
-| `Salt.MR.M4ChiFreeRowMeanSqN` | DISCHARGED | 2 | `Salt.MR.m4ChiFreeRowMeanSqN_four` GUARDED (Salt/MR/VacuityWitnesses.lean:345) |
+| `Salt.MR.M4ChiFreeRowMeanSqN` | DISCHARGED | 2 | `Salt.MR.m4ChiFreeRowMeanSqN_four` GUARDED (Salt/MR/VacuityWitnesses.lean:339) |
 | `Salt.MR.M4ChiSummedBlockMeanSqN` | DISCHARGED | 2 | `Salt.MR.m4_chiSummedBlockN_trivial` ✓audited GUARDED (Salt/MR/M4ChiSummed.lean:577) |
 | `Salt.MR.M4ChiSummedFreeRow_L` | DISCHARGED | 2 | `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_L` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:118) · `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_pool_L` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:3245) · `Salt.MR.m4_chiSummedFreeRow_trivial_L` GUARDED (Salt/MR/M4RowLinear.lean:5889) |
 | `Salt.MR.M4ClassBlockMeanSqH` | DISCHARGED | 2 | `Salt.MR.m4_classBlockMeanSqH_trivial` ✓audited GUARDED (Salt/MR/HDoorClose.lean:323) |
@@ -406,12 +406,12 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.SW.EstermannPositivity` | DISCHARGED | 2 | `Salt.SW.estermannPositivity` ✓audited (Salt/SW/EstermannInterface.lean:473) |
 | `Salt.SW.WellSpacedAt` | DISCHARGED | 2 | `Salt.SW.wellSpacedAt_parity_reps` ✓audited GUARDED (Salt/SW/DensityLogfree.lean:389) |
 | `Salt.TwinBar.MmuRate` | DISCHARGED | 2 | `Salt.SW.mmuRate_of_smoothed` GUARDED (Salt/SW/MobiusRateClose.lean:927) · `Salt.SW.mmuRate_holds` ✓audited (Salt/SW/MobiusRateClose.lean:1062) |
-| `HasLevel` | DISCHARGED | 1 | `Salt.MR.hasLevel_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:160) |
+| `HasLevel` | DISCHARGED | 1 | `Salt.MR.hasLevel_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:154) |
 | `PieceObligationU` | DISCHARGED | 1 | `tail_obligation_vP1` ✓audited GUARDED (Salt/Maynard/GehTail.lean:510) · `head_obligation` GUARDED (Salt/Maynard/GehTypeI.lean:289) |
-| `SWAt` | DISCHARGED | 1 | `Salt.MR.swAt_typeIIData_vanishing` GUARDED (Salt/MR/VacuityWitnesses.lean:475) · `swat_zero_family` GUARDED (Salt/Maynard/GehDoor.lean:256) |
+| `SWAt` | DISCHARGED | 1 | `Salt.MR.swAt_typeIIData_vanishing` GUARDED (Salt/MR/VacuityWitnesses.lean:469) · `swat_zero_family` GUARDED (Salt/Maynard/GehDoor.lean:256) |
 | `SWAtData` | DISCHARGED | 1 | `GehAnchor.anchorSW` GUARDED (Salt/Maynard/GehAnchor.lean:263) |
 | `Salt.Chen.StepHypW` | DISCHARGED | 1 | `Salt.Chen.stepHypW_holds` ✓audited GUARDED (Salt/Chen/WindowedStep.lean:250) |
-| `Salt.Entropy.Chowla.GradedAffHeadAt_g12b` | DISCHARGED | 1 | `Salt.MR.log_chowla_aff_of_door_crowned_unslotted_g12b` ✓audited GUARDED (Salt/MR/StrideGradeReceipt12b.lean:40) · `Salt.MR.gradedAffHeadAt_g12b_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:205) |
+| `Salt.Entropy.Chowla.GradedAffHeadAt_g12b` | DISCHARGED | 1 | `Salt.MR.log_chowla_aff_of_door_crowned_unslotted_g12b` ✓audited GUARDED (Salt/MR/StrideGradeReceipt12b.lean:40) · `Salt.MR.gradedAffHeadAt_g12b_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:199) |
 | `Salt.Entropy.Chowla.TwinDetecting` | DISCHARGED | 1 | `Salt.Entropy.Chowla.slack_witness_twinDetecting` ✓audited GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:102) · `Salt.Entropy.Chowla.chi4w_detecting` ✓audited GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:307) |
 | `Salt.ExpSum.IsVdCBound` | DISCHARGED | 1 | `Salt.ExpSum.isVdCBound_two` GUARDED (Salt/ExpSum/DerivTestK.lean:236) · `Salt.ExpSum.isVdCBound_16` ✓audited GUARDED (Salt/ExpSum/Strip.lean:182) |
 | `Salt.MR.FlatDoorAllGradesBandW` | DISCHARGED | 1 | `Salt.MR.flatDoorAllGradesBandW_holds` ✓audited (Salt/MR/FlatDoorAllGradesBand.lean:1550) |
@@ -435,7 +435,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.mrtGate` | DISCHARGED | 1 | `Salt.MR.mrtGate_of_sq_le` ✓audited GUARDED (Salt/MR/M4Exit.lean:173) · `Salt.MR.mrtGate_transfer` ✓audited GUARDED (Salt/MR/M4Exit.lean:212) |
 | `Salt.SW.EstermannInterface` | DISCHARGED | 1 | `Salt.SW.estermannInterface` ✓audited (Salt/SW/EstermannInterface.lean:468) |
 | `Salt.TwinBar.FourBar` | DISCHARGED | 1 | `Salt.TwinBar.fourBar_holds` ✓audited (Salt/TwinBar/FourBarAsm.lean:494) |
-| `Salt.TwinBar.SieveAgree` | DISCHARGED | 1 | `Salt.MR.sieveAgree_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:212) · `Salt.TwinBar.sieveAgree_pair` ✓audited GUARDED (Salt/TwinBar/ParityWall.lean:442) |
+| `Salt.TwinBar.SieveAgree` | DISCHARGED | 1 | `Salt.MR.sieveAgree_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:206) · `Salt.TwinBar.sieveAgree_pair` ✓audited GUARDED (Salt/TwinBar/ParityWall.lean:442) |
 | `Salt.TwinBar.TripleBar` | DISCHARGED | 1 | `Salt.TwinBar.tripleBar_holds` ✓audited (Salt/TwinBar/ThreeBarAsm.lean:743) |
 | `Salt.Vk.ZetaGrowthPow` | DISCHARGED | 1 | `Salt.Vk.zeta_growth_pow` ✓audited (Salt/Vk/GrowthPow.lean:358) |
 | `Salt.Vmvt.VmvtBound` | DISCHARGED | 1 | `Salt.Certs.cert_vmvt_witness` ✓audited GUARDED (Salt/Certs/Vmvt.lean:157) · `Salt.Vmvt.vmvt_base` ✓audited GUARDED (Salt/Vmvt/MeanValue.lean:260) · `Salt.Vmvt.vmvt_step_degen_branch` GUARDED (Salt/Vmvt/Step.lean:213) · +2 |
@@ -658,7 +658,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `PpLevel` | DISCHARGED | `Salt.Maynard.ppLevel_holds` ✓audited GUARDED (Salt/Maynard/PpAssembly.lean:928) |
 | `ProbabilityTheory.Kernel.FiniteKernelSupport` | DISCHARGED | `ProbabilityTheory.Kernel.finiteKernelSupport_zero` GUARDED (Salt/Entropy/Mathlib/KernelDisintegration.lean:708) · `ProbabilityTheory.Kernel.finiteKernelSupport_of_finite_range` GUARDED (Salt/Entropy/Mathlib/KernelDisintegration.lean:852) · `ProbabilityTheory.Kernel.FiniteKernelSupport.deterministic` GUARDED (Salt/Entropy/Mathlib/KernelDisintegration.lean:859) |
 | `Salt.BV.PsiToPiCore'` | DISCHARGED | `Salt.BV.psiToPiCore'_holds` (Salt/BV/AbelCore.lean:448) |
-| `Salt.Chen.IsP2` | DISCHARGED | `Salt.MR.isP2_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:200) |
+| `Salt.Chen.IsP2` | DISCHARGED | `Salt.MR.isP2_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:194) |
 | `Salt.Chen.ProductInWindow` | DISCHARGED | `Salt.Chen.productInWindow_of_corners` ✓audited GUARDED (Salt/Chen/SwitchStrip.lean:247) |
 | `Salt.Chen.isViolPrefix` | DISCHARGED | `Salt.Chen.isViolPrefix_prefixMap` GUARDED (Salt/Chen/TnInduction.lean:377) |
 | `Salt.Entropy.Chowla.PairCollapseShift2` | DISCHARGED | `Salt.Entropy.Chowla.const_satisfies_shift2` GUARDED (Salt/Entropy/Chowla/TransportWall.lean:124) |
@@ -676,8 +676,8 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.M4BlockMeanSqSupQ_gk` | DISCHARGED | `Salt.MR.m4_blockMeanSqSupQ_of_classPrice_gk` GUARDED (Salt/MR/M4ClassPrice.lean:1002) |
 | `Salt.MR.M4BlockMeanSqSup_gk` | DISCHARGED | `Salt.MR.m4_blockMeanSqSup_trivial_gk` GUARDED (Salt/MR/M4Join.lean:657) |
 | `Salt.MR.M4BlockMeanSq_gk` | DISCHARGED | `Salt.MR.m4_blockMeanSq_trivial_gk` GUARDED (Salt/MR/M4BridgeCover.lean:606) |
-| `Salt.MR.M4ChiFreeRowMeanSqN_gk` | DISCHARGED | `Salt.MR.m4ChiFreeRowMeanSqN_gk_four` GUARDED (Salt/MR/VacuityWitnesses.lean:351) |
-| `Salt.MR.M4ChiFreeRowMeanSq_gk` | DISCHARGED | `Salt.MR.m4ChiFreeRowMeanSq_gk_four` GUARDED (Salt/MR/VacuityWitnesses.lean:337) |
+| `Salt.MR.M4ChiFreeRowMeanSqN_gk` | DISCHARGED | `Salt.MR.m4ChiFreeRowMeanSqN_gk_four` GUARDED (Salt/MR/VacuityWitnesses.lean:345) |
+| `Salt.MR.M4ChiFreeRowMeanSq_gk` | DISCHARGED | `Salt.MR.m4ChiFreeRowMeanSq_gk_four` GUARDED (Salt/MR/VacuityWitnesses.lean:331) |
 | `Salt.MR.M4ChiFreeShiftBlockMeanSq_gk` | DISCHARGED | `Salt.MR.m4_chiFreeShiftBlock_trivial_gk` GUARDED (Salt/MR/M4CoprimeSupply.lean:925) |
 | `Salt.MR.M4ChiShiftBlockMeanSq_gk` | DISCHARGED | `Salt.MR.m4_chiShiftBlock_trivial_gk` GUARDED (Salt/MR/M4Maximal.lean:1362) |
 | `Salt.MR.M4ChiSummedBlockMeanSqN_gk` | DISCHARGED | `Salt.MR.m4_chiSummedBlockN_trivial_gk` GUARDED (Salt/MR/M4ChiSummed.lean:1242) |
@@ -690,7 +690,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.M4CoprimeBlockMeanSqN_gk` | DISCHARGED | `Salt.MR.m4_coprimeBlockMeanSqN_trivial_gk` GUARDED (Salt/MR/M4NonCoprime.lean:792) |
 | `Salt.MR.M4CoprimeBlockMeanSq_gk` | DISCHARGED | `Salt.MR.m4_coprimeBlockMeanSq_trivial_gk` GUARDED (Salt/MR/M4NonCoprime.lean:742) |
 | `Salt.MR.M4CoprimeChiBlockMeanSqN_gk` | DISCHARGED | `Salt.MR.m4_coprimeChiBlockMeanSqN_trivial_gk` GUARDED (Salt/MR/M4CoprimeSupply.lean:849) |
-| `Salt.MR.M4RowMeanSq_gk` | DISCHARGED | `Salt.MR.m4RowMeanSq_gk_four` GUARDED (Salt/MR/VacuityWitnesses.lean:364) |
+| `Salt.MR.M4RowMeanSq_gk` | DISCHARGED | `Salt.MR.m4RowMeanSq_gk_four` GUARDED (Salt/MR/VacuityWitnesses.lean:358) |
 | `Salt.MR.M4SievedDoorSqBlk_gk` | DISCHARGED | `Salt.MR.m4_sievedDoorSqBlk_trivial_gk` GUARDED (Salt/MR/M4BridgeBlock.lean:660) |
 | `Salt.MR.M4SievedDoorSqSup_gk` | DISCHARGED | `Salt.MR.m4_sievedDoorSqSup_trivial_gk` GUARDED (Salt/MR/M4BridgePhase.lean:579) |
 | `Salt.MR.M4SievedDoorSq_gk` | DISCHARGED | `Salt.MR.m4_sievedDoorSq_trivial_gk` GUARDED (Salt/MR/M4Close.lean:851) |
@@ -710,14 +710,14 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.Maynard.CompatFrontier` | DISCHARGED | `Salt.Maynard.compatFrontier_holds` GUARDED (Salt/Maynard/Complete.lean:1444) |
 | `Salt.Maynard.CrossCollisionControlled` | DISCHARGED | `Salt.Maynard.crossCollisionControlled_holds` GUARDED (Salt/Maynard/CollisionQuant.lean:2110) · `Salt.Maynard.crossCollisionControlled_holdsW` GUARDED (Salt/Maynard/CollisionQuant.lean:2599) |
 | `Salt.Maynard.ShiuCore` | DISCHARGED | `Salt.Maynard.sum_tau_in_ap_le` (Salt/Maynard/ShiuS5b.lean:628) |
-| `Salt.Maynard.SmallQTypeII` | DISCHARGED | `Salt.MR.smallQTypeII_vanishing` GUARDED (Salt/MR/VacuityWitnesses.lean:449) |
+| `Salt.Maynard.SmallQTypeII` | DISCHARGED | `Salt.MR.smallQTypeII_vanishing` GUARDED (Salt/MR/VacuityWitnesses.lean:443) |
 | `Salt.MaynardK.BasisEvalM` | DISCHARGED | `Salt.MaynardK.basisEvalM_holds` (Salt/MaynardK/BridgeM.lean:21) |
 | `Salt.MaynardK.BasisIntM` | DISCHARGED | `Salt.MaynardK.basisIntM_holds` (Salt/MaynardK/BridgeM.lean:25) |
 | `Salt.MaynardK.GMOneEq` | DISCHARGED | `Salt.MaynardK.gmOneEq_holds` (Salt/MaynardK/BridgeM.lean:31) |
-| `Salt.MaynardK.InnerContractRelGen` | DISCHARGED | `Salt.MR.innerContractRelGen_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:220) · `Salt.MaynardK.inner_contract_rel_gen` GUARDED (Salt/MaynardK/ICRel.lean:455) |
-| `Salt.MaynardK.MvJMainSplitGen` | DISCHARGED | `Salt.MR.mvJMainSplitGen_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:224) · `Salt.MaynardK.mv_J_main_split_gen` GUARDED (Salt/MaynardK/JMainSplit.lean:404) |
+| `Salt.MaynardK.InnerContractRelGen` | DISCHARGED | `Salt.MR.innerContractRelGen_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:214) · `Salt.MaynardK.inner_contract_rel_gen` GUARDED (Salt/MaynardK/ICRel.lean:455) |
+| `Salt.MaynardK.MvJMainSplitGen` | DISCHARGED | `Salt.MR.mvJMainSplitGen_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:218) · `Salt.MaynardK.mv_J_main_split_gen` GUARDED (Salt/MaynardK/JMainSplit.lean:404) |
 | `Salt.MaynardK.WinFrontierMW105` | DISCHARGED | `Salt.MaynardK.winFrontierMW105_of` GUARDED (Salt/MaynardK/Frontier105.lean:147) · `Salt.MaynardK.winFrontierMW105_all` GUARDED (Salt/MaynardK/Slack105.lean:757) |
-| `Salt.Parity.Completion` | DISCHARGED | `Salt.MR.completion_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:154) · `Salt.Parity.oneWeight_mem` ✓audited GUARDED (Salt/Parity/Z.lean:463) · `Salt.Parity.twinFree_mem` ✓audited GUARDED (Salt/Parity/Z.lean:621) |
+| `Salt.Parity.Completion` | DISCHARGED | `Salt.MR.completion_witness` GUARDED (Salt/MR/VacuityWitnesses.lean:148) · `Salt.Parity.oneWeight_mem` ✓audited GUARDED (Salt/Parity/Z.lean:463) · `Salt.Parity.twinFree_mem` ✓audited GUARDED (Salt/Parity/Z.lean:621) |
 | `Salt.Parity.ParityInv` | DISCHARGED | `parityInv_S1_le_S2` ✓audited GUARDED (Salt/Parity/Instances.lean:37) · `parityInv_twin_bar` ✓audited GUARDED (Salt/Parity/Instances.lean:45) · `parityInv_twin_gate_fails` ✓audited GUARDED (Salt/Parity/Instances.lean:53) · +8 |
 | `Salt.RH.CramerGap` | DISCHARGED | `Salt.RH.cramerGap_three_of_RH` ✓audited GUARDED (Salt/RH/Cramer.lean:163) |
 | `Salt.RH.MillerAlgebraic` | DISCHARGED | `Salt.RH.millerAlgebraic` ✓audited (Salt/RH/MillerAlgebraic.lean:195) |
@@ -1002,7 +1002,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | Mertens / PNT-type | 255 | 67 | 887 | 799 | 4 | 16 | 0 | 1706 | 1649 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
 | explog/lognum numeral tactic | 53 | 0 | 673 | 770 | 1 | 5 | 0 | 1449 | 1449 |
-| Matomaki-Radziwill / Halasz (short intervals) | 9843 | 5426 | 2973 | 1301 | 168 | 189 | 0 | 4631 | 84 |
+| Matomaki-Radziwill / Halasz (short intervals) | 9834 | 5426 | 2973 | 1301 | 168 | 189 | 0 | 4631 | 84 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
@@ -1182,7 +1182,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | external dependents | audited members | decls |
 |---|---|---|---|
 | certificates / explicit numerics | 0 | 32 | 50 |
-| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5426 | 9843 |
+| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5426 | 9834 |
 | entropy decrement | 650 | 534 | 1412 |
 | character sums / L-functions | 974 | 2199 | 4358 |
 | circle method / Fourier | 1179 | 83 | 184 |

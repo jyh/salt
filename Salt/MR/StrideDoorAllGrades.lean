@@ -5223,7 +5223,7 @@ theorem flat_chain_generic_h_Z (h : ℕ) (hh : 0 < h) (ε : ℚ) (c : ℕ) (L : 
 the cap-free leaf `bigXi_bounded_ceiling_eps` (`FlatDoorEpsRung2.lean:2222`, `C ≤ 2^283·c^20`)
 through `bigXiAffD_card_le` (`StridePair.lean:318`) and `bigXiAff_card_le_mul`
 (`StrideFork.lean:379`) with the constant `(a·h)·C ≤ 2^283·c^20·(a·h)`.  G12b's
-`mrtUniformityXiL2AffSet_holds_flat_floor_g12b` `hcount` block (`:1127–1133`) with its capped pin
+`mrtUniformityXiL2AffSet_holds_flat_floor_g12b` `hcount` block (`:1010–1015`) with its capped pin
 leaf replaced by the cap-free one (the freeze's row K). -/
 theorem zCount_affine (a b h : ℕ) (ha : 0 < a) (hh : 0 < h) (ε : ℚ) (hε0 : 0 < ε)
     (hε : ε ≤ 1 / 500) {c : ℕ} (hc1 : 1 ≤ c) (hcε : (1 : ℚ) / (500 * (c : ℚ)) ≤ ε) :
