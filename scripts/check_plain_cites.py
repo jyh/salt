@@ -35,8 +35,8 @@ them; NONE when it names none. PRECISION, measured by hand on 2026-12-03 over sa
 beside its definition's name, a use site, a quoted spelling). An OTHER is read by hand.
 
 ⛔ HOLDS NEVER SAYS C WAS RIGHT, and DRIFTED's new line only carries C's target forward. A cite wrong when written (or
-re-keyed faithfully while wrong) reads HOLDS, or DRIFTED to a line just as wrong (salt Tactic/DyadicRec.lean:111, which
-named `typeII_disc_reduce` and cited an `omega` line of another theorem). Only its sentence's own names can show it.
+re-keyed faithfully while wrong) reads HOLDS, or DRIFTED to a line just as wrong (salt's `dyadic_cover_sum_le` docstring
+named `typeII_disc_reduce` but cited another theorem's `omega` line until #922). Only its sentence's names can show it.
 
 FORMS READ: `File.lean:N` and a slash list `File.lean:N/M/K` (one cite per member), in the .lean files
 check_cite_anchor reads (its `candidates`: git's files when the root is a work tree's top level, so a scratch file git
