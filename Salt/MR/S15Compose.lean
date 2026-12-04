@@ -1674,7 +1674,7 @@ theorem s15_socketBase_inhabited'' {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ} {R : 
 
 /-! ## §GK — the G-lever twin -/
 
-/-- `s15_log_calQK_one` (:161) TRANSPORTED to the lever — LEVEL 1 is K-INVARIANT. -/
+/-- `s15_log_calQK_one` (:164) TRANSPORTED to the lever — LEVEL 1 is K-INVARIANT. -/
 theorem s15_log_calQK_one_gk (K M : ℕ) :
     Real.log ((calQK (Adoor M) (s13GK K M) M 1 : ℕ) : ℝ)
       = ((doorRowFloor M : ℕ) : ℝ) * Real.log 2 := by
@@ -1693,7 +1693,7 @@ theorem s15_loglogQ1_nonneg_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :
   rw [calQK_gk_one_eq]
   exact s15_loglogQ1_nonneg hM
 
-/-- `s15_a2Level1_exp` (:192) TRANSPORTED to the lever — `a2Level1` is LEVEL 1. -/
+/-- `s15_a2Level1_exp` (:205) TRANSPORTED to the lever — `a2Level1` is LEVEL 1. -/
 theorem s15_a2Level1_exp_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :
     a2Level1 M = Real.exp ((1 / 3) * Real.log (Real.log
         ((calQK (Adoor M) (s13GK K M) M 1 : ℕ) : ℝ))
@@ -1701,7 +1701,7 @@ theorem s15_a2Level1_exp_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :
   rw [calQK_gk_one_eq]
   exact s15_a2Level1_exp hM
 
-/-- `s15_level1_of_budget` (:247) TRANSPORTED — the conclusion is `G`-FREE and the budget's
+/-- `s15_level1_of_budget` (:218) TRANSPORTED — the conclusion is `G`-FREE and the budget's
 only `G`-read is LEVEL 1. -/
 theorem s15_level1_of_budget_gk (K : ℕ) {M Hhi : ℕ} {ρ : ℝ} (hM : 1 ≤ M) (hρ : 0 < ρ)
     (hbudget : 26 + 14 * Real.log (Real.log (Hhi : ℝ))
@@ -1711,7 +1711,7 @@ theorem s15_level1_of_budget_gk (K : ℕ) {M Hhi : ℕ} {ρ : ℝ} (hM : 1 ≤ M
   rw [calQK_gk_one_eq] at hbudget
   exact s15_level1_of_budget hM hρ hbudget
 
-/-- `s15_gP1_of_budget` (:278) TRANSPORTED — `𝒫₁` is LEVEL 1, so the budget line does not
+/-- `s15_gP1_of_budget` (:291) TRANSPORTED — `𝒫₁` is LEVEL 1, so the budget line does not
 move under the lever. -/
 theorem s15_gP1_of_budget_gk (K : ℕ) {M Hhi : ℕ} {Cs ρ : ℝ} (hCs : 0 < Cs) (hρ : 0 < ρ)
     (hbudget : 29 + Real.log Cs + 14 * Real.log (Real.log (Hhi : ℝ))
@@ -1748,7 +1748,7 @@ theorem s15_calP_one_le_two_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :
   rw [calP, calP]
   exact Nat.pow_le_pow_right (by norm_num) hE
 
-/-- `s15_p2_of_budget` (:206) at the lever.  `1/𝒫₂` only SHRINKS under the
+/-- `s15_p2_of_budget` (:344) at the lever.  `1/𝒫₂` only SHRINKS under the
 lever, and the proof drops it anyway. -/
 theorem s15_p2_of_budget_gk (K : ℕ) {M Hhi : ℕ} {ρ : ℝ} (hM : 1 ≤ M) (hρ : 0 < ρ)
     (hbudget : 27 + 14 * Real.log (Real.log (Hhi : ℝ))
@@ -1902,7 +1902,7 @@ theorem s15_bandGate_of_grade_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ : ℕ} {
     intro H L q j A s hb
     exact s15_block_at_socket_gk K hb (regime_Hfloor_of_loglogFloor50 (le_trans hfl hb.1)) hsel.blk
 
-/-- `S15CrossingBound` (:799) at the lever — the crossing-bound bytes at the
+/-- `S15CrossingBound` (:845) at the lever — the crossing-bound bytes at the
 levered `𝒫`/`𝒬K`; `calH (H1door M)` is LEVEL 1 and stays. -/
 def S15CrossingBound_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) : Prop :=
   ∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
@@ -2221,7 +2221,7 @@ theorem s15_bandGate'_of_grade_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : �
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §5 and §8: the twin's residue re-elaborates against the instantiated prefix.
-/-- `logChowla2_conditional_sharp` (:1290) at the lever, UNIFORM IN `K` — the pin
+/-- `logChowla2_conditional_sharp` (:1294) at the lever, UNIFORM IN `K` — the pin
 `K := 500000` is taken one declaration below, in `logChowla2_conditional_sharp_gk`. -/
 theorem logChowla2_conditional_sharp_atK_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),
@@ -2295,7 +2295,7 @@ theorem logChowla2_conditional_sharp_atK_gk (K : ℕ) (hK : K ≤ 170000000) :
       (hgarm R.Hhi R.hHlohi le_rfl) harith hgate)
     harith
 
-/-- **⟦THE PIN⟧** (`logChowla2_conditional_sharp_gk`) — `logChowla2_conditional_sharp` (:1290)
+/-- **⟦THE PIN⟧** (`logChowla2_conditional_sharp_gk`) — `logChowla2_conditional_sharp` (:1294)
 at the lever, with `K` MOVED INTO THE ∃-PREFIX and instantiated at the working value
 `K = 500000` (which clears `DoorFrame`'s `A_gate_logK` side condition `K ≤ 1.7·10⁸` by ~340×,
 discharged here by `norm_num`).  The ℝ-valued constant the landed statement called `K` is
@@ -2399,8 +2399,8 @@ theorem logChowla2_witnessed_scale_sharp_gk (K : ℕ) (hK : K ≤ 170000000) :
 section is that twin, at the same discipline: `(K : ℕ)` first, `s13BlockExp_gk`/`s13GK` in
 place of their landed readings, and every other byte the landed §10's.
 
-⟦WHAT IS **NOT** TWINNED HERE, AND WHY⟧ `s15_doorArithFrameRho_at_socket''` (:1462) and
-`s15_doorArithFrameRho_family''` (:1518) are `G`-FREE: their statement names
+⟦WHAT IS **NOT** TWINNED HERE, AND WHY⟧ `s15_doorArithFrameRho_at_socket''` (:1445) and
+`s15_doorArithFrameRho_family''` (:1499) are `G`-FREE: their statement names
 `DoorArithFrameRho M H j …`, `SocketBase R M H L q j A s`, `gArmDoorRho` and `s13BandM0`, and
 their proof reads only `Adoor M` / `doorRowFloor M` — no ladder above level 1, no `3072·M`
 anywhere (`M4ArithRho`'s own `§GK` records the whole `DoorArithFrameRho` block as
@@ -2481,7 +2481,7 @@ set_option maxHeartbeats 1000000 in
 -- Same cause as §5, §8, §9 and the landed §10: the twin's residue re-elaborates against the
 -- instantiated prefix.
 /-- **⟦THE CAPSTONE, FIRED ON THE RE-CUT REGISTER, AT THE LEVER⟧**
-(`logChowla2_conditional_sharp2_atK_gk`) — `logChowla2_conditional_sharp2` (:1608) at the
+(`logChowla2_conditional_sharp2_atK_gk`) — `logChowla2_conditional_sharp2` (:1589) at the
 lever, UNIFORM IN `K`.  The pin `K := 500000` is taken one declaration below.
 
 ⟦WHAT IS CARRIED⟧ `S15Sel''_gk K` and `S15CrossingBound_gk K`.  Nothing else. -/
@@ -2579,7 +2579,7 @@ theorem logChowla2_conditional_sharp2_gk :
 
 /-! ### §GK.10-PINNED — ⟦REF-REPAIR (b)⟧ THE SAME COMPOSE ON THE PINNED CAPSTONE
 
-`logChowla2_conditional_sharp2_atK_gk` (:2628) with its capstone call redirected to
+`logChowla2_conditional_sharp2_atK_gk` (:2488) with its capstone call redirected to
 `S12ConstCompose.logChowla2_capstone_final_const'_graded_gk_pinned` — the twin that consumes
 `HloExportMR.m4_second_road_L2_hloCap_pinned_gk`.  The proof is BYTE-IDENTICAL; the statement
 gains the three EPSPIN conjuncts at the end of its `∃`-prefix, where the witness page turns
