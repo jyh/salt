@@ -794,7 +794,7 @@ move at `CircleMethod.lean:771`; `Complex.abs_ofReal` does not exist) and expand
 close with `C = h(1 + 2C₀)`.  Degenerate `H = 1`, for EVERY `a` and `b` (no `b = 0`, no `a = 1`
 needed): `j = 0` and `1 ≤ p·h` (`Nat.mul_pos … hh`), so `windowVal H x1 (j + p·h) = 0` by
 `dif_neg` and both `if`-arms are `0` — `split_ifs <;> simp`, `Finset.sum_eq_zero` — the `h`-core's
-branch (`:1479-1496`).  `a ∣ H` is consumed terminally at `classFilter_expand` (the lift, N2a) and
+branch (`:1468-1485`).  `a ∣ H` is consumed terminally at `classFilter_expand` (the lift, N2a) and
 at `xiEta_translate_mem_bigXiAff` (the cast, N7) — nowhere else (K8); `hgcd` terminally at N7,
 threaded through N8b.  `a` is bound OUTSIDE the `∃ C`: the constant is `a`-free IN THE KERNEL
 (K12) — and the cap conjunct is the certificate. -/
