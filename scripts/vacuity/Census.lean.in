@@ -228,7 +228,7 @@ partial def looseHeadsGo (t : Expr) (sawProp sawConn : Bool) : MetaM (Array (Nam
     withLocalDecl n bi d fun x => looseHeadsGo (b.instantiate1 x) (sawProp || p) sawConn
   | t =>
     if t.isAppOfArity ``Exists 2 then
-      match t.appArg! with
+      match t.appArg!.consumeMData with
       | .lam n d b bi => withLocalDecl n bi d fun x => looseHeadsGo (b.instantiate1 x) sawProp true
       | _ => return #[]
     else if t.isAppOfArity ``And 2 then
