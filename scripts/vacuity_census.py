@@ -552,7 +552,9 @@ PLANT_EXPECT = {
                # inhabited through `Nonempty`, and through an `Inhabited` instance (round 4)
                "vacPlant_strNe", "vacStrNe_nonempty", "vacPlant_strInh",
                # behind a chain of 9 definitions the telescope stops (round 4): no hypothesis is read
-               "vacPlant_deep9"},
+               "vacPlant_deep9",
+               # an ∃ over a TYPE with the antecedent's binder typed by that witness: read in scope, no FAIL row
+               "vacPlant_nestedFvar", "vacPlant_gatedFvar"},
     "uses": {"vacPlant_witnessed": 1, "vacPlant_exampleOnly": 0},
     "kind": {"VacStrEmpty": "STR", "VacStrOk": "STR", "VacStrExt": "STR", "VacStrWrap": "STR",
              "VacPStr": "PSTR", "VacBunOpen": "DEF", "VacStrSub": "STR", "VacStrNe": "STR",
@@ -636,8 +638,8 @@ def check_plants(thms, buns) -> list[str]:
     # the nested arm (report-only): exactly the two nested plants are NEW, and exactly the refuted one ALARMS
     if any("usesNested" in b for b in pb):
         nv = nested_report(pb, {}, {})
-        if {x[0] for x in nv["new"]} != {"VacBunNested", "VacBunNestedEmpty"}:
-            bad.append(f"nested NEW: expected VacBunNested, VacBunNestedEmpty; read {sorted(x[0] for x in nv['new'])}")
+        if {x[0] for x in nv["new"]} != {"VacBunNested", "VacBunNestedEmpty", "VacBunTy"}:
+            bad.append(f"nested NEW: expected VacBunNested, VacBunNestedEmpty, VacBunTy; read {sorted(x[0] for x in nv['new'])}")
         if {x[0] for x in nv["alarms"]} != {"VacBunNestedEmpty"}:
             bad.append(f"nested ALARM: expected VacBunNestedEmpty; read {sorted(x[0] for x in nv['alarms'])}")
     else:
@@ -646,8 +648,8 @@ def check_plants(thms, buns) -> list[str]:
     # only gated and is not NEW
     if any("usesGated" in b for b in pb):
         gv = gated_report(pb, {}, {})
-        if {x[0] for x in gv["new"]} != {"VacBunGatedBin", "VacBunGated", "VacBunGatedEx"}:
-            bad.append(f"gated NEW: expected VacBunGatedBin, VacBunGated, VacBunGatedEx; read {sorted(x[0] for x in gv['new'])}")
+        if {x[0] for x in gv["new"]} != {"VacBunGatedBin", "VacBunGated", "VacBunGatedEx", "VacBunTyG"}:
+            bad.append(f"gated NEW: expected VacBunGatedBin, VacBunGated, VacBunGatedEx, VacBunTyG; read {sorted(x[0] for x in gv['new'])}")
         gi = [b for b in pb if b["bundle"] == "VacBunGatedInh"]
         if not gi or gi[0].get("usesGated", 0) == 0 or gi[0]["inhU"] == 0:
             bad.append(f"gated: VacBunGatedInh should be used gated and inhabited, read {gi}")
@@ -656,9 +658,14 @@ def check_plants(thms, buns) -> list[str]:
     return bad
 
 
+def read_bl_gated(path: str) -> dict[str, dict] | None:
+    """The gated arm's baseline (bundle -> row), or None when the file does not exist (the nested reader's rule)."""
+    return read_bl_nested(path)
+
+
 def print_gated(head_buns, registry, path) -> None:
     """The gated arm's lines, printed beside the verdict and never part of it (report-only)."""
-    bl = read_bl_nested(path)
+    bl = read_bl_gated(path)
     if not any("usesGated" in b for b in head_buns):
         print("vacuity gate: GATED (report-only): UNMEASURED: the head census has no usesGated column "
               "(a census older than the arm)")

@@ -166,6 +166,10 @@ def VacBunNestedEmpty (n : Nat) : Prop := n < 0
 theorem vacBun_refNestedEmpty (n : Nat) : ¬ VacBunNestedEmpty n := Nat.not_lt_zero n
 theorem vacPlant_nestedAlarm : ∃ c : Nat, c = c ∧ ((∀ m : Nat, VacBunNestedEmpty m) → c = 0) :=
   ⟨0, rfl, fun _ => rfl⟩
+-- An ∃ whose witness is a TYPE (kent's LOW on #932): the antecedent's binder type is that witness, so its head must
+-- be read INSIDE the witness's scope; read outside it, `isProp` met an unknown free variable and the theorem read FAIL.
+def VacBunTy {T : Type} (x : T) : Prop := False
+theorem vacPlant_nestedFvar : ∃ T : Type, T = T ∧ ((∀ x : T, VacBunTy x) → True) := ⟨Nat, rfl, fun _ => trivial⟩
 -- THE GATED ARM (report-only, O114 row 464): a hypothesis asserts a bundle behind a Prop binder or under ∃/∧, so
 -- hypHead reads no head. VacBunGatedBin (a binder; its theorem sits in the plants' base, so Tier B is silent),
 -- VacBunGated (nested, behind a Prop binder) and VacBunGatedEx (nested, behind a Prop binder and then ∃) are
@@ -182,3 +186,6 @@ def VacBunGatedInh (n : Nat) : Prop := n = n
 theorem vacBun_gatedInh : VacBunGatedInh 0 := rfl
 theorem vacPlant_gatedInh : ∃ k : Nat, k = k ∧ ((∀ n : Nat, 0 < n → VacBunGatedInh n) → k = 0) :=
   ⟨0, rfl, fun _ => rfl⟩
+-- The same exists-over-a-TYPE shape on the gated arm: read in scope, VacBunTyG is GATED-NEW and the theorem is no FAIL row.
+def VacBunTyG {T : Type} (x : T) : Prop := False
+theorem vacPlant_gatedFvar : ∃ T : Type, T = T ∧ ((∀ x : T, 0 < 1 → VacBunTyG x) → True) := ⟨Nat, rfl, fun _ => trivial⟩

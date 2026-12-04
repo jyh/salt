@@ -222,12 +222,11 @@ body) and `∧` (both sides), never `∨` (a disjunction asserts neither side). 
 flags: a `Prop` binder was crossed, a connective was crossed. A head reached with neither flag is the one
 `hypHead` already reads. A premise inside the hypothesis (`P x` above) is not asserted and is not returned. -/
 partial def looseHeadsGo (t : Expr) (sawProp sawConn : Bool) : MetaM (Array (Name × Bool × Bool)) := do
-  match t with
+  match t.consumeMData with
   | .forallE n d b bi =>
     let p ← isProp d
     withLocalDecl n bi d fun x => looseHeadsGo (b.instantiate1 x) (sawProp || p) sawConn
-  | _ =>
-    let t := t.consumeMData
+  | t =>
     if t.isAppOfArity ``Exists 2 then
       match t.appArg! with
       | .lam n d b bi => withLocalDecl n bi d fun x => looseHeadsGo (b.instantiate1 x) sawProp true
@@ -248,23 +247,26 @@ def gatedHeads (bundles : Std.HashMap Name BRow) (t : Expr) : MetaM (Array Name)
 reached through a leading `∃`, a top-level `∧`, or a data binder below one of them. The theorem's own binders
 are not walked here (they are the census's ordinary hypotheses); `under` turns true at the first `∃` or `∧`.
 `∃ C, … ∧ ((∀ R, P R) → Q)` yields `∀ R, P R`, whose head `hypHead` reads as `P`. A dependent `Prop` binder is
-walked as data; `¬ B` is not an antecedent. -/
-partial def nestedAntsGo (e : Expr) (under : Bool) : MetaM (Array Expr) := do
+walked as data; `¬ B` is not an antecedent. Each antecedent is READ by `f` INSIDE the scope of the binders above
+it: an antecedent can mention an `∃` witness (`∃ T : Type, (∀ x : T, B x) → …`), and reading it after that scope
+closes meets an unknown free variable (kent's read of #932). -/
+partial def nestedAntsGo {α} (e : Expr) (under : Bool) (f : Expr → MetaM α) : MetaM (Array α) := do
   let e ← whnfR e
   match e with
   | .forallE n d b bi =>
     if (← isProp d) && !b.hasLooseBVars then
-      let rest ← nestedAntsGo b under
-      return (if under then #[d] else #[]) ++ rest
+      let mut here : Array α := #[]
+      if under then here := here.push (← f d)
+      return here ++ (← nestedAntsGo b under f)
     else
-      withLocalDecl n bi d fun x => nestedAntsGo (b.instantiate1 x) under
+      withLocalDecl n bi d fun x => nestedAntsGo (b.instantiate1 x) under f
   | _ =>
     if e.isAppOfArity ``Exists 2 then
       match e.appArg! with
-      | .lam n d b bi => withLocalDecl n bi d fun x => nestedAntsGo (b.instantiate1 x) true
+      | .lam n d b bi => withLocalDecl n bi d fun x => nestedAntsGo (b.instantiate1 x) true f
       | _ => return #[]
     else if e.isAppOfArity ``And 2 then
-      return (← nestedAntsGo e.appFn!.appArg! true) ++ (← nestedAntsGo e.appArg! true)
+      return (← nestedAntsGo e.appFn!.appArg! true f) ++ (← nestedAntsGo e.appArg! true f)
     else return #[]
 
 /-- The heads a conclusion INHABITS: through leading `∃` (the witness is fixed, and its TYPE is
@@ -489,11 +491,11 @@ def run (out : String) : CoreM Unit := do
               if pcs.contains c then
                 if !inh.contains c then row := { row with nStr := row.nStr + 1 }
                 sites := sites.push (c, !t.hasFVar, false)
-        for t in ← nestedAntsGo body false do
-          if let some (c, args, wild) ← hypHead t then
+        for (h?, gh) in ← nestedAntsGo body false (fun t => return (← hypHead t, ← gatedHeads bundles t)) do
+          if let some (c, args, wild) := h? then
             if bundles.contains c then
               nsites := nsites.push (c, (refs.getD c #[]).any fun p => patMatch p args wild)
-          gsites := gsites ++ (← gatedHeads bundles t)
+          gsites := gsites ++ gh
         let bw ← whnfR body
         let cls :=
           if row.nProp == 0 && row.nSub == 0 && row.nStr == 0 then "U"
