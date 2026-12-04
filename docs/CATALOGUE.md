@@ -1,7 +1,7 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `084c891f` · source digest `710940153664eefd` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `d03150e8` · source digest `93057f7f60e03583` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|---|---|
 | 27 | 25 | 9221 | 9166 | 9164 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 23483 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 23489 · corpus Prop-valued names (the hypothesis universe): 703.
 
 ## KIND × OBJECT (counts; a name with several objects counts once in each object column)
 
@@ -658,7 +658,7 @@ Declarations indexed across the tree: 23483 · corpus Prop-valued names (the hyp
 | `Salt.Chen.sum_inv_totient_le_Winv` | Salt/Chen/BVSum.lean:116 | sieves |
 | `Salt.Chen.rosserRemainder_le_split` | Salt/Chen/BVSum.lean:207 | sieves |
 | `Salt.Chen.convSum_le` | Salt/Chen/BVSum.lean:255 | sieves |
-| `Salt.Chen.twinA1_hBV` | Salt/Chen/BVSum.lean:318 | sieves |
+| `Salt.Chen.twinA1_hBV` | Salt/Chen/BVSum.lean:322 | sieves |
 | `Salt.Chen.symCard_two_mul` | Salt/Chen/BandClose.lean:155 | sieves |
 | `Salt.Chen.bandCard_split` | Salt/Chen/BandClose.lean:212 | sieves |
 | `Salt.Chen.bandDisc_eq_three` | Salt/Chen/BandClose.lean:344 | sieves |
@@ -1152,7 +1152,7 @@ Declarations indexed across the tree: 23483 · corpus Prop-valued names (the hyp
 | `Salt.Chen.twin_A2_upper` | Salt/Chen/TwinA2.lean:218 | sieves |
 | `Salt.Chen.twinA2W_rem_eq` | Salt/Chen/TwinA2W.lean:228 | sieves |
 | `Salt.Chen.twinA2W_hcoef` | Salt/Chen/TwinA2W.lean:413 | sieves |
-| `Salt.Chen.twinA2_hBVagg_W` | Salt/Chen/TwinA2W.lean:710 | sieves |
+| `Salt.Chen.twinA2_hBVagg_W` | Salt/Chen/TwinA2W.lean:714 | sieves |
 | `Salt.Chen.p2PrimeSum_split` | Salt/Chen/TwinDeficit.lean:179 | sieves |
 | `Salt.Chen.heavy_semiprime_obstruction` | Salt/Chen/TwinDeficit.lean:238 | sieves |
 | `Salt.Chen.p1_razor_reduction` | Salt/Chen/TwinDeficit.lean:299 | sieves |
@@ -2480,8 +2480,8 @@ Declarations indexed across the tree: 23483 · corpus Prop-valued names (the hyp
 | `Salt.MR.mrt_mid_range_parametric` | Salt/MR/A4FMidRange.lean:95 | characters |
 | `Salt.MR.mrtShortSegmentSplitting_holds` | Salt/MR/A4FMidRange.lean:410 | characters |
 | `Salt.MR.mrt_mid_range_34` | Salt/MR/A4FMidRange.lean:424 | characters |
-| `Salt.MR.mrtA4ii_far_mid_unconditional` | Salt/MR/A4FMidRange.lean:449 | characters |
-| `Salt.MR.mrtA4ii_far_mid34_unconditional` | Salt/MR/A4FMidRange.lean:465 | characters |
+| `Salt.MR.mrtA4ii_far_mid_unconditional` | Salt/MR/A4FMidRange.lean:453 | characters |
+| `Salt.MR.mrtA4ii_far_mid34_unconditional` | Salt/MR/A4FMidRange.lean:473 | characters |
 | `Salt.MR.mrtA4ii_far34_C` | Salt/MR/A4FThreshold.lean:42 | characters |
 | `Salt.MR.far34_threshold_close` | Salt/MR/A4FThreshold.lean:75 | characters |
 | `Salt.MR.mrtLemmaA4iiFixed34T_mid` | Salt/MR/A4FThreshold.lean:165 | characters |
@@ -2746,11 +2746,11 @@ Declarations indexed across the tree: 23483 · corpus Prop-valued names (the hyp
 | `Salt.MR.dist_split_A4` | Salt/MR/DistSplit.lean:174 | characters |
 | `Salt.MR.dist_split_fgJ` | Salt/MR/DistSplit.lean:201 | characters |
 | `Salt.MR.dist_window_restrict` | Salt/MR/DistWindow.lean:94 | characters |
-| `Salt.MR.out_of_window_mass_le` | Salt/MR/DistWindow.lean:267 | characters |
-| `Salt.MR.dist_split_A4_N2` | Salt/MR/DistWindow.lean:329 | characters |
-| `Salt.MR.dist_split_A4_N2_windowed` | Salt/MR/DistWindow.lean:356 | characters |
-| `Salt.MR.upper_tail_le` | Salt/MR/DistWindow.lean:491 | characters |
-| `Salt.MR.dist_split_A4_N2_final` | Salt/MR/DistWindow.lean:595 | characters |
+| `Salt.MR.out_of_window_mass_le` | Salt/MR/DistWindow.lean:270 | characters |
+| `Salt.MR.dist_split_A4_N2` | Salt/MR/DistWindow.lean:332 | characters |
+| `Salt.MR.dist_split_A4_N2_windowed` | Salt/MR/DistWindow.lean:359 | characters |
+| `Salt.MR.upper_tail_le` | Salt/MR/DistWindow.lean:494 | characters |
+| `Salt.MR.dist_split_A4_N2_final` | Salt/MR/DistWindow.lean:598 | characters |
 | `Salt.MR.regime_W_headroom_of_floor` | Salt/MR/DoorDischarge.lean:42 | characters |
 | `Salt.MR.regime_W_cap_of_floor` | Salt/MR/DoorDischarge.lean:189 | characters |
 | `Salt.MR.rpow_neg_anti` | Salt/MR/DoorFloor.lean:115 | characters |
@@ -3291,17 +3291,17 @@ Declarations indexed across the tree: 23483 · corpus Prop-valued names (the hyp
 | `Salt.MR.capFreeFloor3_pieceDatum_arcDen_rated_h_b9` | Salt/MR/HDoorSupply.lean:1018 | characters |
 | `Salt.MR.pieceFloor_vt_threshold_of_loglog_rated_two` | Salt/MR/HDoorSupply.lean:1586 | characters |
 | `Salt.MR.capFreeFloor3_pieceDatum_arcDen_rated_two` | Salt/MR/HDoorSupply.lean:1623 | characters |
-| `Salt.MR.prop21_unconditional_final` | Salt/MR/HExit.lean:620 | characters |
-| `Salt.MR.prop21_unconditional_clean` | Salt/MR/HExit.lean:729 | characters |
-| `Salt.MR.T1_head_wire` | Salt/MR/HExit.lean:892 | characters |
-| `Salt.MR.norm_windowSum_le_mass` | Salt/MR/HExit.lean:957 | characters |
-| `Salt.MR.prop21RHS_le_head` | Salt/MR/HExit.lean:984 | characters |
-| `Salt.MR.kernel_L1_mass` | Salt/MR/HExit.lean:1120 | characters |
-| `Salt.MR.kernel_mass_ledger` | Salt/MR/HExit.lean:1175 | characters |
-| `Salt.MR.sigma_cutoff` | Salt/MR/HExit.lean:1226 | characters |
-| `Salt.MR.hRHS_discharged_joint` | Salt/MR/HExit.lean:1401 | characters |
-| `Salt.MR.T1_head_supplied_joint` | Salt/MR/HExit.lean:1419 | characters |
-| `Salt.MR.T1_decay_conditional_final` | Salt/MR/HExit.lean:1458 | characters |
+| `Salt.MR.prop21_unconditional_final` | Salt/MR/HExit.lean:624 | characters |
+| `Salt.MR.prop21_unconditional_clean` | Salt/MR/HExit.lean:736 | characters |
+| `Salt.MR.T1_head_wire` | Salt/MR/HExit.lean:899 | characters |
+| `Salt.MR.norm_windowSum_le_mass` | Salt/MR/HExit.lean:964 | characters |
+| `Salt.MR.prop21RHS_le_head` | Salt/MR/HExit.lean:991 | characters |
+| `Salt.MR.kernel_L1_mass` | Salt/MR/HExit.lean:1127 | characters |
+| `Salt.MR.kernel_mass_ledger` | Salt/MR/HExit.lean:1182 | characters |
+| `Salt.MR.sigma_cutoff` | Salt/MR/HExit.lean:1233 | characters |
+| `Salt.MR.hRHS_discharged_joint` | Salt/MR/HExit.lean:1408 | characters |
+| `Salt.MR.T1_head_supplied_joint` | Salt/MR/HExit.lean:1426 | characters |
+| `Salt.MR.T1_decay_conditional_final` | Salt/MR/HExit.lean:1465 | characters |
 | `Salt.MR.s15_sel''_L_gk_witness_flat_bumped_win_h` | Salt/MR/HSeamCheck.lean:92 | characters |
 | `Salt.MR.cos_int_pair` | Salt/MR/HalaszContour.lean:356 | characters |
 | `Salt.MR.dirichlet_plancherel` | Salt/MR/HalaszContour.lean:463 | characters |
