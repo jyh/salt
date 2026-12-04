@@ -64,10 +64,10 @@ here by the explicit constant `5/2`.
 **Corpus reuse (the VK-forgetting lesson, `flags.md:21016`).**  The analytic core is already in
 the corpus and is *not* re-proved here:
 
-* `Salt.MR.tendsto_sum_sin_div_nat` (`Salt/MR/Sawtooth.lean:365`) — the sawtooth Fourier series
+* `Salt.MR.tendsto_sum_sin_div_nat` (`Salt/MR/Sawtooth.lean:399`) — the sawtooth Fourier series
   `∑_{n≥1} sin(2πnx)/n → π(1/2 − x)` on `(0,1)`, the conditionally convergent identity mathlib
   lacks (it was landed for the Hurwitz-zeta `k = 0` case of `LandauOdd`);
-* `Salt.MR.abs_sum_sin_le` (`:329`) — `|∑_{n<N} sin(2πnx)| ≤ 1/sin(πx)`;
+* `Salt.MR.abs_sum_sin_le` (`:336`) — `|∑_{n<N} sin(2πnx)| ≤ 1/sin(πx)`;
 * `Salt.MR.abs_sum_shift_mul_le_of_bounded` (`:100`) — Abel's inequality in tail form.
 
 What is new here is only the *rate*: the tail `∑_{n>K}` is Abel-summed against `1/n`, giving
