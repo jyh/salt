@@ -4,7 +4,6 @@
 # main f6a31934 is 6a0daf73 plus #888 (the private pin_rpow_scale2 deleted), and main ed9aecba has the same Salt/ tree as f6a31934,
 # so this list covers main's statement hashes, with one more row (pin_rpow_scale2's) that matches nothing there. Regenerated from main's CI table once one exists.
 bundle	kind	uses	inhC	bodyHash
-GEH_min	DEF	10	1	12387852391847081801
 LambdaLevelU	DEF	3	3	912069049134886031
 PiLevel	DEF	1	1	2182795750111341503
 PieceObligation	DEF	4	0	17770340788439534118
@@ -320,8 +319,6 @@ Salt.MaynardK.SlackEv105	DEF	4	0	6544086330033447893
 Salt.MaynardK.WinFrontierMW105	DEF	1	2	9930136691082721821
 Salt.Parity.TwinSufficient	DEF	2	0	1115550581173644988
 Salt.Parity.Z	DEF	1	2	12974408579387818575
-Salt.RH.SmallNonMember	DEF	1	0	15113787190640421453
-Salt.RH.SmallNonMemberLog	DEF	1	2	5812436272176141044
 Salt.SW.NoSiegelZerosAt	DEF	90	2	1205732093739136741
 Salt.SW.WellSpacedAt	DEF	2	1	12528057978682679773
 Salt.Twelve.PiAsymp	DEF	2	0	15164829485632618634
