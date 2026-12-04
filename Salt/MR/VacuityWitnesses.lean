@@ -1881,6 +1881,11 @@ theorem distinctModP_witness :
 theorem powerSumEq_witness : Salt.Vmvt.PowerSumEq 2 3 ![1, 5, 6] ![2, 3, 7] := by
   decide
 
+/-- `powerSumEq_witness` used at degree `j = 2`: `1² + 5² + 6² = 2² + 3² + 7²` (both `62`). -/
+theorem powerSumEq_witness_deg_two :
+    ∑ q, (![1, 5, 6] : Fin 3 → ℤ) q ^ 2 = ∑ q, (![2, 3, 7] : Fin 3 → ℤ) q ^ 2 :=
+  powerSumEq_witness 2 (by simp)
+
 end FiniteStatements
 
 /-! ## Batch 17: the remaining short-sum row families, at the trivial grade `4`
@@ -2498,6 +2503,11 @@ theorem memS_witness : MemS (fun _ => 2) (fun _ => 3) 1 3 := by
 theorem memS_witness_at (j : ℕ) : MemSPunct (fun _ => 2) (fun _ => 3) 1 j 3 :=
   memSPunct_of_memS memS_witness
 
+/-- `memS_witness_at` used at `j = 0` and block `i = 1`: the block `[2, 3]` holds a prime divisor
+of `3`. -/
+theorem memS_witness_at_use : 1 ≤ blockOmega 2 3 3 :=
+  memS_witness_at 0 1 (by simp) (by decide)
+
 /-- The descending prime-factor list of `2`. -/
 theorem rlist_two : Salt.Chen.rlist 2 = [2] := by
   rw [Salt.Chen.rlist, Nat.Prime.primeFactors Nat.prime_two, Finset.sort_singleton]
@@ -2800,6 +2810,7 @@ end Salt.MR
 #audit_axioms Salt.MR.doorRowFloor_two Salt.MR.m4SmallGradeFits_witness
 #audit_axioms Salt.MR.wellSpacedAt_witness Salt.MR.wellSpacedAt_witness_at
 #audit_axioms Salt.MR.distinctModP_witness Salt.MR.powerSumEq_witness
+#audit_axioms Salt.MR.powerSumEq_witness_deg_two
 #audit_axioms Salt.MR.m4ChiFreeRowMeanSq_L_four Salt.MR.m4ChiFreeRowMeanSq_L_four_at
 #audit_axioms Salt.MR.m4ChiFreeRowMeanSq_L_gk_four Salt.MR.m4ChiFreeRowMeanSq_L_gk_four_at
 #audit_axioms Salt.MR.m4ChiRowMeanSq_four Salt.MR.m4ChiRowMeanSq_four_at
@@ -2825,6 +2836,7 @@ end Salt.MR
 #audit_axioms Salt.MR.primes_lt_three_dvd_two Salt.MR.feasible_witness Salt.MR.feasible_witness_at
 #audit_axioms Salt.MR.lemma4Datum_witness Salt.MR.lemma4Datum_witness_at
 #audit_axioms Salt.MR.memS_witness Salt.MR.memS_witness_at Salt.MR.rlist_two
+#audit_axioms Salt.MR.memS_witness_at_use
 #audit_axioms Salt.MR.isViolPrefix_witness Salt.MR.hasExcSq_witness
 #audit_axioms Salt.MR.corrWindow_witness Salt.MR.corrWindow_witness_at
 #audit_axioms Salt.MR.winFrontierMW105_witness Salt.MR.winFrontierMW105_witness_at
