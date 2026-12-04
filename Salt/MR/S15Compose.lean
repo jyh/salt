@@ -997,8 +997,8 @@ theorem no_bound_on_all_pos (E : ℝ) : ¬ ∀ C' : ℝ, 0 < C' → 8 * C' ≤ E
   have h3 := abs_nonneg E
   linarith
 
-/-- `S15Supply` has no inhabitant, at any constants and any regime: its third conjunct asks `8 * C' ≤ E` of
-every positive `C'` at one real `E`. -/
+/-- `S15Supply` has no inhabitant, at any constants and any regime: its third conjunct asks
+`8 * C' ≤ E` of every positive `C'` at one real `E`. -/
 theorem S15Supply_empty (Cg δ₀ Ct ρ : ℝ) (x₀ : ℕ) (R : ChowlaRegime) :
     ¬ S15Supply Cg δ₀ Ct ρ x₀ R := by
   rintro ⟨M, -, -, h⟩
@@ -2046,8 +2046,8 @@ theorem logChowla2_conditional_gk (K : ℕ) (hK : K ≤ 170000000) :
 
 /-- `S15Supply (:954)` at the lever.
 
-**⟦SUPERSEDED, AND EMPTY⟧** Superseded by `S15SupplyGraded_gk`; no inhabitant at any lever, constants
-and regime (`S15Supply_gk_empty`). -/
+**⟦SUPERSEDED, AND EMPTY⟧** Superseded by `S15SupplyGraded_gk`; no inhabitant at any lever,
+constants and regime (`S15Supply_gk_empty`). -/
 def S15Supply_gk (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ : ℕ) (R : ChowlaRegime) : Prop :=
   ∃ M : ℕ, S15Sel_gk K Cg δ₀ Ct ρ x₀ R M ∧ S15CrossingBound_gk K R M ∧
     ∀ C' : ℝ, 0 < C' → 8 * C' ≤ (Real.log 2 * ((doorRowFloor M : ℕ) : ℝ))
