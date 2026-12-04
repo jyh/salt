@@ -30,17 +30,18 @@ integrated over the arc, what is left after the arithmetic is the **singular int
   `0 < |β| ≤ 1/2`, and then `∫_{δ ≤ |β| ≤ 1/2} |v|³ ≤ 1/(8δ²)`. With `δ = P/N` this is
   `O(N²/P²)`, smaller than the main term `N²/2` by the factor `P²`.
 
-The bridge lemma `LS_e_eq_eR` says that the two names this corpus uses for `x ↦ exp(2πix)` (one
-from the large-sieve files, one from the exponential-sum files) are the same function, so the
-orthogonality proved for one serves the other.
+The bridge lemma `LS_e_eq_eR` says that two of the names this corpus uses for `x ↦ exp(2πix)`
+(`Salt.LS.e` from the large-sieve files, `Salt.ExpSum.eR` from the exponential-sum files) are the
+same function, so the orthogonality proved for one serves the other. A third name,
+`Salt.ExpSum.eK` (`ExpSum/Kusmin.lean`), has the same definition and is not used in this file.
 -/
 
 namespace Salt.ThreePrimes
 
 open Salt.ExpSum (eR norm_eR)
 
-/-- The two spellings of `e(x) = exp(2πix)` in this corpus, `Salt.LS.e` and `Salt.ExpSum.eR`, are
-the same function. -/
+/-- Two of the spellings of `e(x) = exp(2πix)` in this corpus, `Salt.LS.e` and `Salt.ExpSum.eR`,
+are the same function (a third, `Salt.ExpSum.eK`, is not used here). -/
 theorem LS_e_eq_eR (x : ℝ) : Salt.LS.e x = eR x := rfl
 
 /-- **The unweighted exponential sum** `v(β) = Σ_{1 ≤ n ≤ N} e(nβ)`. -/
