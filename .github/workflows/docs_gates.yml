@@ -59,6 +59,7 @@ jobs:
           python scripts/headline_theorems.py --self-test
           python scripts/check_twin_verbatim.py --self-test
           python scripts/results_lint.py --self-test
+          python scripts/check_free_constants.py --self-test
       # docs/RESULTS.md says "Every row is lint-verified"; this step is what makes that
       # sentence true of every push. Needs the full history checked out above: the lint's
       # fourth arm resolves each row's commit and compares its author date with the row's.
@@ -90,6 +91,18 @@ jobs:
       - name: every STANDOFF TWIN that claims verbatim token-equals its source
         if: ${{ !cancelled() }}
         run: python scripts/check_twin_verbatim.py
+      # O114: a theorem whose real constant is its LAST quantifier (`∀ X, ∃ C, A X ≤ B X + C`)
+      # says nothing of order 1, because C may depend on X; the vacuity census reads hypothesis
+      # bundles and cannot see it. scripts/free_constants_baseline.tsv lists the corpus's
+      # free-shaped statements at the census of 2026-12-03, each with a class; a NEW one, or a
+      # line gone stale, reds this step. REPORT-ONLY: continue-on-error keeps the job green while
+      # the text reader is watched for false positives on honest new statements. Dropping that
+      # line is the flip, and it is a later decision. A text check: it runs here, on every push,
+      # and not after the Lean build.
+      - name: no NEW theorem with a free constant as its last quantifier (report-only)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python scripts/check_free_constants.py
       # The helm's fifth condition for an edit to merged proofs: no hand-written
       # `File.lean:N` cite that this PR moves is left pointing at the wrong line, and no
       # published manuscript is edited (rc 3). Measured from the MERGE-BASE, because a diff
