@@ -120,9 +120,11 @@ def read_census(prefix: str) -> tuple[list[dict], list[dict]]:
     for r in buns:
         for k in ("arity", "uses", "usesClosed", "inhU", "inhC", "refU", "alarms"):
             r[k] = int(r[k])
-        # the nested arm's columns (absent from a census older than the arm: read as 0)
+        # the nested arm's columns: a census older than the arm has none, and the key stays ABSENT so the arm
+        # reads UNMEASURED there (a reader takes 0 by .get); a present column reads as an int
         for k in ("usesNested", "alarmsNested"):
-            r[k] = int(r.get(k) or 0)
+            if k in r:
+                r[k] = int(r[k] or 0)
     return thms, buns
 
 
@@ -915,9 +917,26 @@ def cmd_selftest(_a) -> int:
     nm3 = nested_report([dict(b, usesNested=0, alarmsNested=0) for b in nbuns], {"NestReg": {}}, {"NestBl": {}})
     if nm3["new"] or nm3["alarms"]:
         fails.append(f"nested mutant 3 (no nested column values): still reported {nm3['new']} {nm3['alarms']}")
+    # the arm's ABSENCE: a census older than the arm (no nested columns) must read UNMEASURED, never a count;
+    # read_census must leave the column absent for that line to be reachable
+    with tempfile.TemporaryDirectory() as td:
+        pre = os.path.join(td, "old")
+        with open(pre + "-theorems.tsv", "w", encoding="utf-8") as f:
+            f.write("name\tuser\tmodule\tclass\tnProp\tnSub\tnStr\thidden\tuses\ttyHash\n")
+        with open(pre + "-bundles.tsv", "w", encoding="utf-8") as f:
+            f.write("bundle\tkind\tmodule\tarity\tuses\tusesClosed\tinhU\tinhC\trefU\talarms\tbodyHash"
+                    "\tsampleUse\tsampleInh\tsampleRef\tsampleAlarm\n"
+                    "Old\tDEF\tM\t1\t1\t0\t0\t0\t0\t0\t7\tu\t[anonymous]\t[anonymous]\t[anonymous]\n")
+        _, obuns = read_census(pre)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            print_nested(obuns, {}, os.path.join(td, "absent.tsv"))
+        if "UNMEASURED" not in out.getvalue():
+            fails.append(f"nested absent column: a census older than the arm read "
+                         f"{out.getvalue().strip()[:70]!r}, not UNMEASURED")
     for f in fails:
         print(f"SELFTEST FAIL {f}")
-    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (nested arm: 3 arms + 3 mutants; 7 arms, 8 mutants, coverage, 11 gate exits, the SINGLE line and its closed uses, the ONE-POINT line and 4 mutants, "
+    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (nested arm: 3 arms + 3 mutants + the absent column; 7 arms, 8 mutants, coverage, 11 gate exits, the SINGLE line and its closed uses, the ONE-POINT line and 4 mutants, "
           f"{nratchet} ratchet arms)")
     return 0 if not fails else 1
 
