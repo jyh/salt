@@ -30,6 +30,9 @@ Subcommands:
   baseline --from PREFIX --commit SHA
       Write the baseline files from a census at main. The 2026-12-01 ruling exempts the
       existing corpus; after that the files only SHRINK (the gate's --base-ref arm checks it).
+  nested-baseline / gated-baseline --from PREFIX --commit SHA
+      Write a report-only arm's baseline from a census, born green: the nested arm (bundles used only
+      inside a conclusion) and the gated arm (bundles asserted only behind a Prop binder or under ∃/∧).
   plants [--with-salt]
       Red first: census the planted controls (scripts/vacuity/Plants.lean.in) and gate them against
       a constructed base; every designed verdict must come back, each RED at its own plant.
@@ -58,6 +61,7 @@ REGISTRY = os.path.join(VDIR, "DECLARED-OPEN.tsv")
 BL_THMS = os.path.join(VDIR, "baseline-theorems.tsv")
 BL_BUNS = os.path.join(VDIR, "baseline-bundles.tsv")
 BL_NESTED = os.path.join(VDIR, "baseline-nested.tsv")
+BL_GATED = os.path.join(VDIR, "baseline-gated.tsv")
 
 LIMITS = """LIMITS (printed with every verdict):
   - Satisfiability at one point, not non-degeneracy: a witness at a degenerate point passes. The
@@ -125,6 +129,9 @@ def read_census(prefix: str) -> tuple[list[dict], list[dict]]:
         for k in ("usesNested", "alarmsNested"):
             if k in r:
                 r[k] = int(r[k] or 0)
+        # the gated arm's column, by the same rule: absent stays absent (the arm reads UNMEASURED there)
+        if "usesGated" in r:
+            r["usesGated"] = int(r["usesGated"] or 0)
     return thms, buns
 
 
@@ -160,6 +167,31 @@ def nested_report(head_buns, registry, bl_nested):
         elif b["inhU"] > 0 and b.get("alarmsNested", 0) == 0:
             stale.append((name, f"now inhabited ({b['sampleInh']})"))
     return {"only": len(only), "new": new, "listed": listed, "alarms": alarms, "stale": stale}
+
+
+def gated_report(head_buns, registry, bl_gated):
+    """THE GATED ARM (O114 row 464, helm ledger 123), REPORT-ONLY: `hypHead` reads a hypothesis's head through its
+    leading DATA binders only, so a bundle asserted behind a Prop binder (`∀ x, P x → B x`) or under `∃`/`∧`
+    (`∃ y, B y`), binder or nested, is asked for nothing. Listed: NEW = a bundle whose EVERY hypothesis use is gated
+    (no direct use, no nested use), with no unconditional inhabitant, no DECLARED-OPEN row and no baseline row;
+    STALE = a baseline row whose bundle is inhabited, now read directly or nested, or no longer gated. No alarm: a
+    refutation of `B` refutes `∀ x, P x → B x` only where `P` holds. Never gates."""
+    bl = bl_gated or {}
+    only = [b for b in head_buns if b.get("usesGated", 0) > 0 and b["uses"] == 0 and b.get("usesNested", 0) == 0]
+    new = sorted((b["bundle"], b["usesGated"], b.get("sampleGated", "")) for b in only
+                 if b["inhU"] == 0 and b["bundle"] not in registry and b["bundle"] not in bl)
+    listed = sorted(b["bundle"] for b in only if b["bundle"] in bl)
+    by = {b["bundle"]: b for b in head_buns}
+    stale = []
+    for name in sorted(bl):
+        b = by.get(name)
+        if b is None or b.get("usesGated", 0) == 0:
+            stale.append((name, "no gated use at the head"))
+        elif b["uses"] > 0 or b.get("usesNested", 0) > 0:
+            stale.append((name, "now also read directly or nested: Tier A or the nested arm reads it"))
+        elif b["inhU"] > 0:
+            stale.append((name, f"now inhabited ({b['sampleInh']})"))
+    return {"only": len(only), "new": new, "listed": listed, "stale": stale}
 
 
 def read_registry(path: str) -> dict[str, dict]:
@@ -383,6 +415,7 @@ def cmd_gate(a) -> int:
           f" stale={len(v['stale_reg']) + len(v['stale_bl'])} grown={len(v['grown'])}"
           f"{' (REPORT-ONLY: exit 0)' if a.report_only and nred else ''}")
     print_nested(head_buns, registry, getattr(a, "baseline_nested", BL_NESTED))
+    print_gated(head_buns, registry, getattr(a, "baseline_gated", BL_GATED))
     return 0 if (nred == 0 or a.report_only) else 1
 
 
@@ -521,7 +554,7 @@ PLANT_EXPECT = {
                # behind a chain of 9 definitions the telescope stops (round 4): no hypothesis is read
                "vacPlant_deep9",
                # an ∃ over a TYPE with the antecedent's binder typed by that witness: read in scope, no FAIL row
-               "vacPlant_nestedFvar"},
+               "vacPlant_nestedFvar", "vacPlant_gatedFvar"},
     "uses": {"vacPlant_witnessed": 1, "vacPlant_exampleOnly": 0},
     "kind": {"VacStrEmpty": "STR", "VacStrOk": "STR", "VacStrExt": "STR", "VacStrWrap": "STR",
              "VacPStr": "PSTR", "VacBunOpen": "DEF", "VacStrSub": "STR", "VacStrNe": "STR",
@@ -611,7 +644,69 @@ def check_plants(thms, buns) -> list[str]:
             bad.append(f"nested ALARM: expected VacBunNestedEmpty; read {sorted(x[0] for x in nv['alarms'])}")
     else:
         bad.append("the census has no usesNested column: the nested plants test nothing")
+    # the gated arm (report-only): exactly the three uninhabited gated plants are NEW; the inhabited one is used
+    # only gated and is not NEW
+    if any("usesGated" in b for b in pb):
+        gv = gated_report(pb, {}, {})
+        if {x[0] for x in gv["new"]} != {"VacBunGatedBin", "VacBunGated", "VacBunGatedEx", "VacBunTyG"}:
+            bad.append(f"gated NEW: expected VacBunGatedBin, VacBunGated, VacBunGatedEx, VacBunTyG; read {sorted(x[0] for x in gv['new'])}")
+        gi = [b for b in pb if b["bundle"] == "VacBunGatedInh"]
+        if not gi or gi[0].get("usesGated", 0) == 0 or gi[0]["inhU"] == 0:
+            bad.append(f"gated: VacBunGatedInh should be used gated and inhabited, read {gi}")
+    else:
+        bad.append("the census has no usesGated column: the gated plants test nothing")
     return bad
+
+
+def read_bl_gated(path: str) -> dict[str, dict] | None:
+    """The gated arm's baseline (bundle -> row), or None when the file does not exist (the nested reader's rule)."""
+    return read_bl_nested(path)
+
+
+def print_gated(head_buns, registry, path) -> None:
+    """The gated arm's lines, printed beside the verdict and never part of it (report-only)."""
+    bl = read_bl_gated(path)
+    if not any("usesGated" in b for b in head_buns):
+        print("vacuity gate: GATED (report-only): UNMEASURED: the head census has no usesGated column "
+              "(a census older than the arm)")
+        return
+    g = gated_report(head_buns, registry, bl)
+    for name, k, sample in g["new"]:
+        print(f"GATED-NEW {name}: asserted by {k} hypothesis use(s) ONLY behind a Prop binder or under ∃/∧ "
+              f"(e.g. {sample}), no unconditional inhabitant, no DECLARED-OPEN row, no gated baseline row (report-only)")
+    for name, why in g["stale"]:
+        print(f"GATED-STALE {name}: {why} (report-only)")
+    src = "baseline ABSENT" if bl is None else f"baseline {len(bl)} rows ({os.path.relpath(path, ROOT)})"
+    print(f"vacuity gate: GATED (report-only, never in the exit code): {g['only']} bundle(s) used only gated; "
+          f"new={len(g['new'])} stale={len(g['stale'])} listed={len(g['listed'])}; {src}")
+
+
+def cmd_gated_baseline(a) -> int:
+    """Born green: the gated arm's baseline is the census's own list at one commit."""
+    try:
+        _, buns = read_census(a.src)
+    except (OSError, KeyError, ValueError) as e:
+        print(f"vacuity gated-baseline: cannot read the census: {e}")
+        return 2
+    if not any("usesGated" in b for b in buns):
+        print("vacuity gated-baseline: the census has no usesGated column (run the census with the arm)")
+        return 2
+    g = gated_report(buns, read_registry(REGISTRY), {})
+    names = sorted(x[0] for x in g["new"])
+    by = {b["bundle"]: b for b in buns}
+    lines = ["# O114 gated arm baseline (REPORT-ONLY; row 464, helm ledger 123): bundles asserted by a hypothesis ONLY",
+             "# behind a Prop binder or under an exists/and, with no unconditional inhabitant and no DECLARED-OPEN row.",
+             "# Born from the census of " + a.commit + "; it shrinks as witnesses land. Written by",
+             "# `vacuity_census.py gated-baseline`.",
+             "bundle\tusesGated\tsampleGated"]
+    for name in names:
+        b = by[name]
+        lines.append(f"{name}\t{b['usesGated']}\t{b.get('sampleGated', '')}")
+    with open(BL_GATED, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"vacuity gated-baseline: wrote {len(names)} rows to {os.path.relpath(BL_GATED, ROOT)} "
+          f"({g['only']} bundle(s) used only gated)")
+    return 0
 
 
 def cmd_nested_baseline(a) -> int:
@@ -919,6 +1014,31 @@ def cmd_selftest(_a) -> int:
     nm3 = nested_report([dict(b, usesNested=0, alarmsNested=0) for b in nbuns], {"NestReg": {}}, {"NestBl": {}})
     if nm3["new"] or nm3["alarms"]:
         fails.append(f"nested mutant 3 (no nested column values): still reported {nm3['new']} {nm3['alarms']}")
+    # the gated arm (report-only): a bundle used ONLY gated with no inhabitant is NEW; a registry row, a baseline row
+    # or an inhabitant silences it; a direct or nested use takes it off the arm; a baseline row whose bundle is now
+    # read directly is STALE. Each mutant must flip its own arm.
+    GB = lambda n, uses, inh, un, ug: dict(B(n, uses, inh, 0), usesNested=un, alarmsNested=0, sampleNested="s",
+                                           usesGated=ug, sampleGated="g")
+    gbuns = [GB("GateOnly", 0, 0, 0, 2), GB("GateInh", 0, 1, 0, 1), GB("GateReg", 0, 0, 0, 1),
+             GB("GateBl", 0, 0, 0, 3), GB("GateAlsoDirect", 1, 0, 0, 1), GB("GateAlsoNested", 0, 0, 1, 1),
+             GB("GateNowDirect", 1, 0, 0, 2), GB("Plain", 2, 0, 0, 0)]
+    gv = gated_report(gbuns, {"GateReg": {}}, {"GateBl": {}, "GateNowDirect": {}})
+    gwant = {"new": {"GateOnly"}, "listed": {"GateBl"}, "stale": {"GateNowDirect"}}
+    ggot = {"new": {x[0] for x in gv["new"]}, "listed": set(gv["listed"]), "stale": {x[0] for x in gv["stale"]}}
+    for k in gwant:
+        if gwant[k] != ggot[k]:
+            fails.append(f"gated {k}: expected {sorted(gwant[k])}, read {sorted(ggot[k])}")
+    if gv["only"] != 4:
+        fails.append(f"gated only: expected 4, read {gv['only']}")
+    gm1 = gated_report(gbuns, {}, {"GateBl": {}, "GateNowDirect": {}})
+    if "GateReg" not in {x[0] for x in gm1["new"]}:
+        fails.append("gated mutant 1 (empty registry): GateReg stayed silent")
+    gm2 = gated_report(gbuns, {"GateReg": {}}, {})
+    if "GateBl" not in {x[0] for x in gm2["new"]}:
+        fails.append("gated mutant 2 (empty baseline): GateBl stayed silent")
+    gm3 = gated_report([dict(b, usesGated=0) for b in gbuns], {"GateReg": {}}, {"GateBl": {}})
+    if gm3["new"] or gm3["only"]:
+        fails.append(f"gated mutant 3 (no gated column values): still reported {gm3['new']}")
     # the arm's ABSENCE: a census older than the arm (no nested columns) must read UNMEASURED, never a count;
     # read_census must leave the column absent for that line to be reachable
     with tempfile.TemporaryDirectory() as td:
@@ -936,9 +1056,15 @@ def cmd_selftest(_a) -> int:
         if "UNMEASURED" not in out.getvalue():
             fails.append(f"nested absent column: a census older than the arm read "
                          f"{out.getvalue().strip()[:70]!r}, not UNMEASURED")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            print_gated(obuns, {}, os.path.join(td, "absent.tsv"))
+        if "UNMEASURED" not in out.getvalue():
+            fails.append(f"gated absent column: a census older than the arm read "
+                         f"{out.getvalue().strip()[:70]!r}, not UNMEASURED")
     for f in fails:
         print(f"SELFTEST FAIL {f}")
-    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (nested arm: 3 arms + 3 mutants + the absent column; 7 arms, 8 mutants, coverage, 11 gate exits, the SINGLE line and its closed uses, the ONE-POINT line and 4 mutants, "
+    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (gated arm: 3 arms + 3 mutants + the absent column; nested arm: 3 arms + 3 mutants + the absent column; 7 arms, 8 mutants, coverage, 11 gate exits, the SINGLE line and its closed uses, the ONE-POINT line and 4 mutants, "
           f"{nratchet} ratchet arms)")
     return 0 if not fails else 1
 
@@ -959,6 +1085,7 @@ def main() -> int:
     g.add_argument("--baseline-theorems", default=BL_THMS)
     g.add_argument("--baseline-bundles", default=BL_BUNS)
     g.add_argument("--baseline-nested", default=BL_NESTED)
+    g.add_argument("--baseline-gated", default=BL_GATED)
     g.add_argument("--report-only", action="store_true")
     g.add_argument("--base-ref")
     g.add_argument("--allow-repin", metavar="REASON",
@@ -975,6 +1102,12 @@ def main() -> int:
     nb.add_argument("--from", dest="src", required=True)
     nb.add_argument("--commit", required=True)
     nb.set_defaults(fn=cmd_nested_baseline)
+    gb = sp.add_parser("gated-baseline",
+                       help="write the gated arm's baseline from a census (every bundle asserted only behind a Prop "
+                            "binder or under exists/and, uninhabited and unregistered)")
+    gb.add_argument("--from", dest="src", required=True)
+    gb.add_argument("--commit", required=True)
+    gb.set_defaults(fn=cmd_gated_baseline)
     p = sp.add_parser("plants")
     p.add_argument("--with-salt", action="store_true")
     p.add_argument("--from", dest="src", help="judge the PLANTS rows of a census already run with --plants")
