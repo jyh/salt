@@ -1,7 +1,7 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `239fb096` · source digest `6034f9836fab592a` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `d5a50fb5` · source digest `4f8d5684446a55a0` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|---|---|
 | 27 | 25 | 9221 | 9166 | 9164 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 23537 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 23545 · corpus Prop-valued names (the hypothesis universe): 703.
 
 ## KIND × OBJECT (counts; a name with several objects counts once in each object column)
 
