@@ -37,6 +37,9 @@ import Salt.HB.CrownWireHB
 import Salt.MR.S15Compose
 import Salt.MR.S16FlatTerminalLinear
 import Mathlib.Tactic.IrreducibleDef
+import Salt.MR.CapFreeArm3
+import Salt.MR.RamareWindows
+import Salt.MR.Decomp
 import Salt.MR.M4Join
 import Salt.MR.M4Dyadic
 import Salt.MR.M4NonCoprime
@@ -593,7 +596,9 @@ end SocketBases
 own regime: `chowlaRegime_exists_param_head_tower45'_hloCap` at the floor `2 ^ 2 ^ 75`, with the arm
 at `ρ = 1` under its outer scale. There `log log H₋ = 75·log 2 + log log 2 ∈ [50, 52]`, so
 `log log H₊ ≤ 52 ^ (9/2) ≤ 52 ^ 5`, and the anchor holds at the door `M = 2`. The exponent is an
-`irreducible_def`, so the floor is never evaluated. -/
+`irreducible_def`, so the floor is never evaluated. The same regime serves every door
+`2 ≤ M ≤ 741455` (the socket needs `2 ^ 36 · M ² ≤ 2 ^ 75`, and the anchor's right side grows with
+`M`); the witnesses state `M = 2`. -/
 
 section DoorFrames
 
@@ -759,6 +764,44 @@ theorem doorBaseFrame_witness : DoorBaseFrame (2 * frameRegime.x + 0) (doorRowFl
 
 end DoorFrames
 
+/-! ### The co-factor socket (batch 6)
+
+`CofactorSocket H N Xd P Q Tann Rrad t₁ Rbar b` bounds the co-factor polynomial `ramR` by `Rbar`
+on an annulus. Its terms are `b m / m ^ (1 + it) · (ω(m) + 1)⁻¹` over `m ∈ [1, N]`, each of norm
+at most `‖b m‖`, so the socket holds at every parameter and every datum `b` with
+`Rbar = Σ_{m ∈ [1, N]} ‖b m‖`: the trivial grade. The open content is an `Rbar` with a saving, which
+no witness here touches. -/
+
+/-- The trivial bound on the co-factor polynomial: `‖R_{j,H}(1 + it)‖ ≤ Σ_{m ∈ [1, N]} ‖b m‖`. -/
+theorem norm_ramR_le_trivial (H : ℝ) (N X P Q j : ℕ) (b : ℕ → ℂ) (t : ℝ) :
+    ‖ramR H N X P Q j b t‖ ≤ ∑ m ∈ Finset.Icc 1 N, ‖b m‖ := by
+  unfold ramR ramRrange
+  refine le_trans (norm_sum_le _ _) (le_trans (Finset.sum_le_sum fun m hm => ?_)
+    (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+      (fun m _ _ => norm_nonneg _)))
+  have hm1 : 1 ≤ m := (Finset.mem_Icc.mp (Finset.mem_filter.mp hm).1).1
+  have hmR : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm1
+  have hre : ((1 : ℂ) + (t : ℂ) * Complex.I).re = 1 := by simp
+  rw [norm_mul, norm_div, Complex.norm_natCast_cpow_of_pos hm1, hre, Real.rpow_one]
+  calc ‖b m‖ / (m : ℝ) * ‖((blockOmega P Q m : ℂ) + 1)⁻¹‖ ≤ ‖b m‖ * 1 :=
+        mul_le_mul (div_le_self (norm_nonneg _) hmR) (norm_blockOmega_inv_le_one P Q m)
+          (norm_nonneg _) (norm_nonneg _)
+    _ = ‖b m‖ := mul_one _
+
+/-- **`CofactorSocket` at the trivial grade, at every parameter and every datum.** -/
+theorem cofactorSocket_trivial (H : ℝ) (N Xd P Q : ℕ) (Tann Rrad t₁ : ℝ) (b : ℕ → ℂ) :
+    CofactorSocket H N Xd P Q Tann Rrad t₁ (∑ m ∈ Finset.Icc 1 N, ‖b m‖) b :=
+  fun j _ t _ _ => norm_ramR_le_trivial H N Xd P Q j b t
+
+/-- `cofactorSocket_trivial` USED where its three antecedents hold together: the block
+`j = ⌊H · log P⌋₊` at `Q = P` (then `ramI` is that one block), and `t = t₁ + Rrad` on the annulus
+of height `|t₁ + Rrad|`. -/
+theorem cofactorSocket_trivial_at (H : ℝ) (N Xd P : ℕ) (Rrad t₁ : ℝ) (b : ℕ → ℂ) :
+    ‖ramR H N Xd P P ⌊H * Real.log (P : ℝ)⌋₊ b (t₁ + Rrad)‖ ≤ ∑ m ∈ Finset.Icc 1 N, ‖b m‖ :=
+  cofactorSocket_trivial H N Xd P P |t₁ + Rrad| Rrad t₁ b ⌊H * Real.log (P : ℝ)⌋₊
+    (Finset.mem_Icc.mpr ⟨le_rfl, le_rfl⟩) (t₁ + Rrad) le_rfl
+    (by rw [add_sub_cancel_left]; exact le_abs_self Rrad)
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -794,3 +837,7 @@ end Salt.MR
 #audit_axioms Salt.MR.frame_hg Salt.MR.frame_hanchor_L Salt.MR.frame_hanchor Salt.MR.frame_socketL
 #audit_axioms Salt.MR.doorArithFrameRho_L_witness Salt.MR.doorArithFrameRho_witness
 #audit_axioms Salt.MR.doorBaseFrame_witness
+#audit_axioms Salt.MR.norm_ramR_le_trivial Salt.MR.cofactorSocket_trivial
+#audit_axioms Salt.MR.cofactorSocket_trivial_at
+#audit_axioms Salt.MR.frameRegime_exists Salt.MR.four_million_le_frameFloor Salt.MR.frame_loglog_Hlo
+#audit_axioms Salt.MR.frame_rowL_le Salt.MR.frame_row_le Salt.MR.frameFloor_le_Hhi
