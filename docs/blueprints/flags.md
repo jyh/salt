@@ -21012,7 +21012,7 @@ audited at `Salt/MR/All.lean:1733`) is Montgomery p.40 eq.(2) with the `‖0‖`
 by `minTerm` (`:271`), and `dist₁` (`Salt/LS/Dist.lean:34`) is literally HB §7's `‖·‖`. The
 restricted sum reindexes as `n = b + qm` ⟹ `e(−sb/k)·Σ_m e((−sq/k)·m)`, i.e. **exactly
 `geom_phase_bound` at `θ = −sq/k`**. Also landed: the exact sawtooth Fourier series
-(`Salt/MR/Sawtooth.lean:365`), `abs_sum_sin_le` (`:329`), Abel (`:65`), Jordan
+(`Salt/MR/Sawtooth.lean:399`), `abs_sum_sin_le` (`:336`), Abel (`:65`), Jordan
 (`MinorArcVaughan.lean:136`), and the `Salt/BV/Completion.lean` kit with its `2 + log H` L¹ mass —
 none of which the WEIL-TRIO dossier's supply table names. **If this holds, W5 is not the class-C
 block it was priced at.**
@@ -21238,7 +21238,7 @@ test-fired:
    with `c = (A−b)/q`, `t = ((B−b)/q − (A−b)/q).toNat` (Euclidean division, `filter_Ioc_dvd_
    eq_image`). The ⚠️ SHAPE-MATCH caveat at `:21027` is **discharged**.
 2. **The sawtooth Fourier series was already in the kernel.** `Salt.MR.tendsto_sum_sin_div_nat`
-   (`Salt/MR/Sawtooth.lean:365`) — landed for the Hurwitz-zeta `k = 0` case of `LandauOdd`, and
+   (`Salt/MR/Sawtooth.lean:399`) — landed for the Hurwitz-zeta `k = 0` case of `LandauOdd`, and
    the one thing mathlib genuinely lacks (`ZetaValues.hasSum_one_div_nat_pow_mul_sin` needs
    exponent `≥ 3`; the `AddCircle` inversion needs summable coefficients). Without it, (7.2)'s
    sharp arm needs either Abel's limit theorem at `e(θ) ≠ 1` plus a `log(1−z)` argument
@@ -25685,3 +25685,41 @@ bits". With `K = exp 40`, as that sentence says, `32·exp 40·(2^35)²·500^10` 
 `exp 40`. The product `2^5·3^40·2^70·500^10` is `4.485·10^68 = 2^228.06`, so `2^228.2` holds as a ceiling,
 310.9 bits under `2^539`. The module comment of `Salt/Entropy/Chowla/GoldbachEnergyKc.lean` gives the
 computed figures since salt #871 (O88). Found in h2c's read of #871.
+
+## TWIN DOOR -- `TwinTypeII` asked every saving; Hardy–Littlewood allows `(log x)²` and no more (2026-12-02)
+
+Node: `Salt.TwinBar.TwinTypeII` (`Salt/TwinBar/TwinDoor.lean`), the premise of the door
+`twinB_min_implies_twins : TwinB_min → TwinPrimeConjecture` and of `Sep.input_breaks_wall`.
+
+As landed on 2026-07-15 the definition asked, for every `A > 0`, a `C` with
+`|p1PrimeSum x 1 − twinC2·x/log x| ≤ C·x/(log x)^A` for all `x ≥ 2`. `p1PrimeSum x 1` is the sum of
+`log p` over the primes `p` in `[x/2, x−2]` with `p + 2` prime.
+
+What was wrong. The Hardy–Littlewood density of twin primes at `t` is `2·twinC2/(log t)²`, so with the
+`log` weight the conjectured main term of the sum is `2·twinC2·∫_{x/2}^{x} dt/log t`. With `t = x·u`,
+`2·∫_{x/2}^{x} dt/log t = x/log x + (1 − log 2)·x/(log x)² + O(x/(log x)³)`, because
+`−∫_{1/2}^{1} log u du = (1 − log 2)/2`. The conjectured sum therefore exceeds `twinC2·x/log x` by
+`twinC2·(1 − log 2)·x/(log x)²`, about `0.2026·x/(log x)²`. Under Hardy–Littlewood with any error
+`o(x/(log x)²)` the landed statement is false at every `A > 2` and true at `A ≤ 2`. Gate correction
+C1 fixed the main term's first order (the `log` weight, the halved window); nobody looked at the
+second.
+
+A number beside the derivation, from a sieve to `10^8` (the same sieve gives `π(10^6) = 78498` and
+`440312` twin pairs below `10^8`). At `x = 10^8` the sum is `3,643,903.6`; `twinC2·x/log x` is
+`3,583,807.9`; the integral gives `3,644,954.0`. The sum is `60,095.7` above the first, about 7.3 times
+`log x·√(pairs in the window)`, and `1,050.4` below the second, about 0.13 times. At `x = 3·10^7` the
+three are `1,170,329.2`, `1,150,327.6` and `1,171,362.5`. Two points bound no limit: the finding
+stands on the conjecture's second-order term, and the table only shows which curve the data sit on.
+
+What stood and what changed. The two implications were and are kernel-checked, and their proof used
+`A = 2` only. The premise is now the bare asymptotic: for every `ε > 0`, eventually
+`|p1PrimeSum x 1 − twinMainTerm x| ≤ ε·x/log x`. That is what the 1923 conjecture states (an asymptotic
+equivalence) on the window with the log weight. It is weaker than a one-saving form `C·x/(log x)²`,
+which a quantitative Hardy–Littlewood (relative error `O(1/log x)`) would give, and both are weaker
+than the landed every-`A` form, so the theorems are stronger. The door is re-proved at `ε = twinC2/2`.
+Nothing refutes the old form unconditionally (that would need the twin asymptotic itself), so no
+kernel theorem records its failure.
+
+Not done: the full conjecture as a named statement (every `A`, with the integral, or
+`2·twinC2·Σ 1/log n` over the window, as its main term). Found in h2c's read of the declared-open
+list of the vacuity gate (O114); the expansion was derived a second time, by hand, at the helm.

@@ -172,6 +172,8 @@ A refutation with an argument that is neither (an open compound term) is not rec
 structure RefPat where
   thm : Name
   args : Array (Option Expr)
+  /-- per argument: 0 for a closed argument, else 1 + the index of the refutation's data binder it is -/
+  bind : Array Nat := #[]
 
 structure BRow where
   kind : String := "DEF"
@@ -230,13 +232,39 @@ partial def conclHeads (e : Expr) : MetaM (Array Name) := do
     | some c => return #[c]
     | none => return #[]
 
+/-- The type and value of a numeral of a characteristic-zero type (`ℕ`, `ℤ`, `ℚ`, `ℝ`, `ℂ`), if `e` is one.
+A numeral whose type is an application (`ZMod n`, `Fin n`) is never read (the type is not a constant); a
+constant type off the list (`UInt8`, where `0` and `256` are equal) is not read either. -/
+def charZeroNumeral? (e : Expr) : Option (Name × Nat) :=
+  match e.consumeMData with
+  | .lit (.natVal n) => some (`Nat, n)
+  | e =>
+    if e.isAppOfArity ``OfNat.ofNat 3 then
+      match e.getAppArgs[0]!.consumeMData.constName?, e.getAppArgs[1]!.consumeMData with
+      | some ty, .lit (.natVal n) =>
+        if [`Nat, `Int, `Rat, `Real, `Complex].contains ty then some (ty, n) else none
+      | _, _ => none
+    else none
+
+/-- Two use arguments that are PROVABLY different: numerals of one characteristic-zero type with
+different values. Anything else (`3` and `2 + 1`, two binders, a `ZMod` numeral) is not decided. -/
+def provablyDifferent (a b : Expr) : Bool :=
+  match charZeroNumeral? a, charZeroNumeral? b with
+  | some (t, m), some (u, n) => t == u && m != n
+  | _, _ => false
+
 /-- Does a refutation pattern match a use `c args` (with `wild` marking stripped-binder args)? -/
 def patMatch (p : RefPat) (args : Array Expr) (wild : Array Bool) : Bool :=
   p.args.size == args.size &&
-    (List.range args.size).all fun i =>
+    ((List.range args.size).all fun i =>
       match p.args[i]! with
       | none => true
-      | some e => wild[i]! || (!args[i]!.hasFVar && args[i]! == e)
+      | some e => wild[i]! || (!args[i]!.hasFVar && args[i]! == e)) &&
+    -- a binder repeated in the refutation (`¬ R n n`): the match is declined only when two of its positions
+    -- hold PROVABLY different use arguments (`R 3 4`); anything undecided matches (a false alarm, never a missed one)
+    ((List.range args.size).all fun i => (List.range args.size).all fun j =>
+      decide (j ≤ i) || p.bind.getD i 0 == 0 || p.bind.getD i 0 != p.bind.getD j 0 ||
+        !provablyDifferent args[i]! args[j]!)
 
 structure TRow where
   cls : String := "U"
@@ -253,7 +281,7 @@ structure SynRow where
   nPS : Nat
   pcsHeads : Array Name
   concl : Array Name
-  pat : Option (Name × Array (Option Expr))
+  pat : Option (Name × Array (Option Expr) × Array Nat)
 
 def run (out : String) : CoreM Unit := do
   let env ← getEnv
@@ -331,13 +359,14 @@ def run (out : String) : CoreM Unit := do
           if b.isAppOfArity ``Not 1 && nHyp == 0 then some b.appArg!
           else if b.isConstOf ``False && nHyp == 1 && hypTys.size == 1 then some hypTys[0]!
           else none
-        let pat : Option (Name × Array (Option Expr)) ← match refd with
+        let pat : Option (Name × Array (Option Expr) × Array Nat) ← match refd with
           | some r =>
             match r.getAppFn.constName? with
             | some c =>
               let args := r.getAppArgs
               let ok := args.all fun (a : Expr) => !a.hasFVar || data.contains a
-              if ok then pure (some (c, args.map fun (a : Expr) => if a.hasFVar then (none : Option Expr) else some a))
+              if ok then pure (some (c, args.map (fun (a : Expr) => if a.hasFVar then (none : Option Expr) else some a),
+                args.map fun (a : Expr) => if a.hasFVar then ((data.findIdx? (· == a)).getD 0) + 1 else 0))
               else pure none
             | none => pure none
           | none => pure none
@@ -367,12 +396,12 @@ def run (out : String) : CoreM Unit := do
           bundles := bundles.insert c { row with inhU := row.inhU + 1, sampleInh := si }
         else
           bundles := bundles.insert c { row with inhC := row.inhC + 1 }
-    if let some (c, args) := r.pat then
+    if let some (c, args, bind) := r.pat then
       if open_.isEmpty then
         if let some row := bundles.get? c then
           let sr := if row.sampleRef.isAnonymous then r.n else row.sampleRef
           bundles := bundles.insert c { row with refU := row.refU + 1, sampleRef := sr }
-          refs := refs.insert c ((refs.getD c #[]).push { thm := r.n, args := args })
+          refs := refs.insert c ((refs.getD c #[]).push { thm := r.n, args := args, bind := bind })
   let t1 ← IO.monoMsNow
   IO.println s!"VAC syntactic pass: decls={decls.size} theorems={thms.size} generated-theorems-skipped={nGen} (congr {genKind "congr"}, ctor {genKind "ctor"}, eqn {genKind "eqn"}, proj {genKind "proj"}) bundles={bundles.size} proof-carrying-structures={pcs.size} inhabited={inh.size} refuted-bundles={refs.size} fail={nSynFail} ms={t1 - t0}"
   -- 3. the unfolding pass: class, hypothesis counts, bundle uses, alarms

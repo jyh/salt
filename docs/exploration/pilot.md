@@ -1126,7 +1126,7 @@ decisions per question.
   parity-blind — the wall) OR a signed-weights reader (the door)**;
   anti-vacuity incl. the twinSingularSeries > 0 obligation (the
   F≡1 alarm: a zero main term must not satisfy the Prop) and the
-  R4 discipline (a level-θ asymptotic with explicit saving, never
+  R4 discipline (a level-θ asymptotic with explicit saving [the saving was dropped 2026-12-02: flags.md, TWIN DOOR], never
   a raw lower bound). The deep D-gap (proving TwinB_min) is
   STATED-NOT-ATTEMPTED = flagship Challenge 2 + board entry #2.
   Est. in-sprint total ~430–630k (gate + one B/C executor).
