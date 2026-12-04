@@ -21,3 +21,13 @@ docs/exploration/n4-n8-obligation-trace-0806.md	Re-verified by name (line number
 docs/exploration/leg1-evidence-0805.md	Harvest state: branch `main`, HEAD `127de71`	page	read-at
 docs/exploration/weil-trio-audit-0806.md	**Scope:** committed tree only, at HEAD `f6e0c12`.	page	read-at
 docs/exploration/n6-scout-dossier-0805.md	READ-ONLY scout, salt @ main (working tree untouched). 2026-08-05.	page	read-at
+docs/exploration/tau-sharp-scout-dossier-0805.md	HEAD = bcefe3f (working tree clean w.r.t. Salt/)	page	read-at
+docs/exploration/one-wall-scout-dossier-0805.md	Read-only pass, salt @ `main` (`fb44672`). Every claim below is file:line.	page	read-at
+docs/exploration/wip/ts2-dispatch-prompt-0806.md	ALL LINE NUMBERS BELOW ARE POST-TS-1 AND WERE RE-VERIFIED AGAINST THE BYTES	below	numbers
+docs/exploration/summit-dossier-0802.md	composed at 73d02e6 (the bar-2 done-state)	page	read-at
+docs/exploration/spine-budget-freeze.md	LINE-ANCHOR DRIFT: all anchors verified at commit f37a35b	page	read-at
+docs/exploration/o13-rung4-census-2026-10-24.md	One uncommitted scratch through `../saltbuild.sh`, at main `8b3cb9b2`	page	read-at
+docs/exploration/wave-b-scout-0906.md	Every `file:line` below was read at salt main `4deb0c32`	below	read-at
+docs/exploration/closing-wave-briefs-0728.md	Base commit at freeze: a926c2e	page	numbers
+docs/exploration/band-wave-brief-0728.md	Base at freeze: 1bab8e3	page	numbers
+scripts/readability/CALIBRATION.md	Object: the nine files of `Salt/ThreePrimes/` at `f63df7c9`	below	numbers

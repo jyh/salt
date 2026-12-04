@@ -135,3 +135,26 @@ def VacDp2 : Prop := VacDp3
 def VacDp1 : Prop := VacDp2
 theorem vacPlant_deep8 : VacDp2 := fun x h => absurd h (Nat.not_lt_zero x)
 theorem vacPlant_deep9 : VacDp1 := fun x h => absurd h (Nat.not_lt_zero x)
+
+-- A REPEATED BINDER IN A REFUTATION (row 417, h2c's P2): `¬ VacBunNe n n` refutes only the diagonal. The closed
+-- use at (3, 4) is not refuted (no alarm); the closed use at (5, 5) is (one alarm). VacBunNe is inhabited.
+def VacBunNe (a b : Nat) : Prop := a ≠ b
+theorem vacBun_neInh : VacBunNe 0 1 := Nat.zero_ne_one
+theorem vacBun_refNe (n : Nat) : ¬ VacBunNe n n := fun h => h rfl
+theorem vacBun_useNe (h : VacBunNe 3 4) : (0 : Nat) = 0 + 0 := rfl
+theorem vacBun_useNeDiag (h : VacBunNe 5 5) : (0 : Nat) = 22 := False.elim (h rfl)
+-- G1: a closed pair written differently but equal is on the diagonal, so it alarms
+theorem vacBun_useNeSum (h : VacBunNe 3 (2 + 1)) : (0 : Nat) = 23 := False.elim (h rfl)
+-- G3: an open use is not decided, so it alarms (a false alarm, never a missed one)
+theorem vacBun_useNeOpen (x y : Nat) (h : VacBunNe x y) : x + 0 = x := Nat.add_zero x
+-- G2: two DIFFERENT binders stay independent: `¬ VacBunTri n m n` refutes (1, 7, 1), not (1, 1, 2)
+def VacBunTri (a b c : Nat) : Prop := a ≠ c
+theorem vacBun_triInh : VacBunTri 0 0 1 := Nat.zero_ne_one
+theorem vacBun_refTri (n m : Nat) : ¬ VacBunTri n m n := fun h => h rfl
+theorem vacBun_useTri (h : VacBunTri 1 7 1) : (0 : Nat) = 24 := False.elim (h rfl)
+theorem vacBun_useTriOff (h : VacBunTri 1 1 2) : (2 : Nat) = 1 + 1 := rfl
+-- THE TYPE LIST (h2c's read of 7f878faa): over UInt8, `0` and `256` are EQUAL, so the use is refuted and alarms
+def VacBunU (a b : UInt8) : Prop := a ≠ b
+theorem vacBun_uInh : VacBunU 0 1 := (by decide : (0 : UInt8) ≠ 1)
+theorem vacBun_refU (n : UInt8) : ¬ VacBunU n n := fun h => h rfl
+theorem vacBun_useU (h : VacBunU 0 256) : (0 : Nat) = 25 := False.elim (h (by decide))

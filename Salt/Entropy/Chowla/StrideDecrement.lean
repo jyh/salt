@@ -170,7 +170,7 @@ theorem joint_l1_le_aff (R : ChowlaRegime) (H j : ℕ) (hdvd : R.a ∣ H) :
 /-! ## F4-D2 — the reduction spine and the Fannes bridge at the stride measure -/
 
 /-- **F4-D2a (class A).**  `condEntropy_shift_reduction` (`InvarianceHead.lean:116`) with the
-measure renamed: its only `logMeasure` use is the probability instance (`:114`), supplied here
+measure renamed: its only `logMeasure` use is the probability instance (`:122`), supplied here
 by `haveI : IsProbabilityMeasure (logMeasure R.x R.ω) := isProbabilityMeasure_logMeasure R.hx
 R.hω` and the instance `isProbabilityMeasure_logMeasureAff`; the body (`chain_rule`,
 `jointWindow_zero`, `entropy_comp_of_injective` + `jointRelabel_injective`,

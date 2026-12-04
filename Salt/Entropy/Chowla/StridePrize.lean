@@ -112,7 +112,7 @@ theorem gcd_dvd_two_of_coprime {P r : ℕ} (hcop : Nat.Coprime (r * (r + 2)) P) 
 
 /-- **F5-P3 (class B) — the consumer at the sibling supply.** 
 `zRough_oddOmega_infinite_of_affSupply`
-(`AffineFork.lean:302`) with ONE line changed: where the landed proof does `rw [← hHloeq]; exact
+(`AffineFork.lean:308`) with ONE line changed: where the landed proof does `rw [← hHloeq]; exact
 le_trans R.hHlohi R.hheadroom` to obtain `flatDesignBase A ≤ R.x / R.ω`, use `le_trans hHlole
 (le_trans R.hHlohi R.hheadroom)`.  Everything else verbatim (`Set.infinite_of_not_bddAbove`,
 `flatDesignBase_unbounded`, `exists_affSurvivor_of_not_failsAff hP hnf`,
@@ -146,7 +146,7 @@ theorem zRough_oddOmega_infinite_of_affSupplyW {P r : ℕ} (hP : 0 < P)
 /-- **F5-P4 (class A) — at the primorial.**  `zRough_oddOmega_infinite_of_affSupplyW (primorial_pos
 z)
 hcop hsup` under `Set.Infinite.mono` with `rough_of_coprime_primorial` — the landed
-`zRough_oddOmega_infinite_of_affSupply_primorial` (`AffineFork.lean:335`) at the sibling. -/
+`zRough_oddOmega_infinite_of_affSupply_primorial` (`AffineFork.lean:345`) at the sibling. -/
 theorem zRough_oddOmega_infinite_of_affSupplyW_primorial {z r : ℕ}
     (hcop : Nat.Coprime (r * (r + 2)) (primorial z))
     (hsup : LogChowlaAffSupplyW (primorial z) r 2) :

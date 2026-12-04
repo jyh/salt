@@ -22,7 +22,7 @@ brief; they are not the maestro's or this executor's paraphrase.
 
 Together they carry MRT Theorem A.1 (`MRTThmA1`, `MRTThmA1.lean:88`) from its universally
 quantified 1-bounded multiplicative datum to the **one** coefficient sequence the port
-needs, `lamCoeff` (`M4Window.lean:73`), and reconcile A.1's quality quantity `mrtM` with
+needs, `lamCoeff` (`M4Window.lean:74`), and reconcile A.1's quality quantity `mrtM` with
 the spelling `lam` in which the landed λ-quality supply `mrtM_lam_lower`
 (`MRTQualityLam.lean:75`) states its lower bound.
 

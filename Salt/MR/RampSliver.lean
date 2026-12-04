@@ -59,7 +59,7 @@ is the one analytic ingredient with no unconditional in-corpus route:
   FULL sum to `K`; differencing two of them gives `ψ(a+H)−ψ(a)` bounded by the
   mismatched Chebyshev upper/lower constants (`≈5.4` vs `≈0.69`), yielding
   `(upper−lower)·a ≫ H`, not `C·H`.  FAILS.
-* `Chen.prime_count_Ioc_le` (`TripleCount.lean:118`) IS a sharp short-interval prime
+* `Chen.prime_count_Ioc_le` (`TripleCount.lean:125`) IS a sharp short-interval prime
   count, but it CARRIES A PNT HYPOTHESIS `|psiTot x − x| ≤ K·x/log x` (ζ-theory) —
   forbidden in Part 1 (`h5-v5-design.md` corner ledger: "No ζ-theory in Part 1").
 
