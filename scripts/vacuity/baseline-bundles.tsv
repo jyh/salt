@@ -27,15 +27,12 @@ Salt.Entropy.Chowla.ChowlaRegimeFlat	STR	29	17	2106795363347900890
 Salt.Entropy.Chowla.GradedAffHeadAt	DEF	2	1	5519446602549219194
 Salt.Entropy.Chowla.LogChowlaAffSupply	DEF	3	1	18148251118245394453
 Salt.Entropy.Chowla.LogChowlaAffSupplyW	DEF	2	3	3648512975250891689
-Salt.Entropy.Chowla.MRTUniformity	DEF	6	0	2219461454329657403
 Salt.Entropy.Chowla.MRTUniformityXiL2Aff	DEF	1	0	1980436426396935168
 Salt.Entropy.Chowla.MRTUniformityXiL2AffW	DEF	1	19	13339901362018522408
 Salt.Entropy.Chowla.MRTUniformityXiL2H	DEF	1	4	7400685751132545094
 Salt.Entropy.Chowla.MRTUniformityXiL2Set	DEF	5	2	5889948937474678921
 Salt.Entropy.Chowla.XCeilGate	DEF	2	0	11184829465533676138
 Salt.Entropy.Chowla.XCeilRider	DEF	3	1	12727548275458830066
-Salt.Entropy.Chowla.logChowla2Fails	DEF	3	0	7543995531394494121
-Salt.Entropy.Chowla.logChowlaFails	DEF	1	0	432265388027374890
 Salt.Entropy.Chowla.logChowlaFailsAff	DEF	3	0	15552783647146123221
 Salt.Fulcrum.FulcrumQualityMin	DEF	2	2	11058508167020197263
 Salt.Fulcrum.SiegelModulusUnbounded	DEF	1	0	16237675466144320382
