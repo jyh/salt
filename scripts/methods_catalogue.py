@@ -314,7 +314,7 @@ def witness_heads(d, props):
 PRODUCER_KWS = ("theorem", "lemma", "def", "abbrev", "instance", "opaque", "irreducible_def")
 # Files whose unconditional producers are INHABITANTS, never discharges (data, a CHOICE): O114's vacuity
 # witnesses show a bundle satisfiable at a point chosen for that purpose, not at any consumer's arguments.
-INHABITANT_FILES = ("Salt/MR/VacuityWitnesses.lean",)
+INHABITANT_FILES = ("Salt/MR/VacuityWitnesses.lean", "Salt/MR/GatedWitnesses.lean")
 
 
 def def_body(d, decls):
