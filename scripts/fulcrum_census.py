@@ -12,7 +12,8 @@ set) it counts, over EVERY declaration in `Salt/` (not only audited ones):
                     engine  P is a premise of a hypothesised implication `(hEngine : P x → Q)`
   ¬F-consumers    the same with P under `¬` / `Not` / `… → False`       `(h : ¬ P x)`, `(h : P x → False)`
   F-producers     item 2's producers of P, kinds kept apart: unconditional (DISCHARGED; `!g` = guarded),
-                  conditional, ∃-witness
+                  conditional, witness (an `∃ w, … P w` conclusion, or an inhabitant in item 2's
+                  INHABITANT_FILES: P at a chosen point, never a discharge)
   ¬F-producers    a result concluding `¬ P …` (unconditional / conditional on another corpus Prop), or
                   concluding `False` with P among its premises (a refutation, `via False`)
   disjunction     a theorem whose conclusion is a top-level `∨` with P or ¬P as a disjunct, or a Prop
@@ -274,7 +275,8 @@ def render(B, base: str, digest: str) -> str:
     A("- **Consumers are counted over EVERY declaration in `Salt/`** (theorem/lemma/def/abbrev/instance/opaque, "
       "not Prop-valued definitions themselves), not only audited results. Item 2's `hang` column (audited "
       "conditional results only) is carried beside it.")
-    A("- **F-producers are item 2's, verbatim** (unconditional = DISCHARGED, `!g` guarded; conditional; ∃-witness). "
+    A("- **F-producers are item 2's, verbatim** (unconditional = DISCHARGED, `!g` guarded; conditional; witness = an `∃ w, … P w` "
+      "conclusion or an inhabitant in item 2's INHABITANT files, never a discharge). "
       "¬F-producers are this script's: `¬ P` conclusions (one level of `∧` under the `¬`), unconditional unless "
       "another corpus Prop sits as a direct positive binder.")
     A("- **Disjunction sites are VISIBLE ONLY:** a theorem conclusion that is a top-level `∨`, or a Prop-def body "
@@ -319,7 +321,7 @@ def render(B, base: str, digest: str) -> str:
     A("## FULCRUM-SHAPED (%d) — both polarities consumed" % len(fl))
     A("")
     A("Counts: F-cons = F-consumers (direct/engine) · ¬F-cons = ¬F-consumers (direct/engine) · F-prod = "
-      "unconditional/conditional/∃-witness · ¬F-prod = unconditional/conditional/via False · sites = "
+      "unconditional/conditional/witness · ¬F-prod = unconditional/conditional/via False · sites = "
       "disjunction/case-split.")
     A("")
     A("| P | defined at | status | F-cons | ¬F-cons | F-prod | ¬F-prod | sites | ¬F-consumer examples | F-consumer examples |")
@@ -337,7 +339,7 @@ def render(B, base: str, digest: str) -> str:
     A("## HALF-SHAPED SOCKETS — top %d of %d by F-consumer count (status OPEN, not FRAME, no ¬F-consumer: "
       "*what would ¬P give?*)" % (min(HALF_TOP, len(hl)), len(hl)))
     A("")
-    A("| # | P | defined at | status | F-cons (direct/engine) | audited hang (item 2) | ∃-witness producers "
+    A("| # | P | defined at | status | F-cons (direct/engine) | audited hang (item 2) | witnesses (∃ / inhabitant) "
       "| cond. producers | ¬F-prod | sites | F-consumer examples |")
     A("|---|---|---|---|---|---|---|---|---|---|---|")
     for i, P in enumerate(hl[:HALF_TOP], 1):
