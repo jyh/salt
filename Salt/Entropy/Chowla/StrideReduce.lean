@@ -740,11 +740,11 @@ forms.**  The error budget with the main term pinned at the literal `(H/a)/p` pe
 form: the consumer `StrideBridge.lean:591` carries `H/a` OUTSIDE the sum, and R6a's `hSPH` bridges
 the two spellings — v1.1, verdict A8(iii)).  THE FIVE SLICES (module
 header): dilation+swap `(H/a + 1)·Σ_p (2·log p + 8)/(pZ) ≤ (1/8)·SP·(H/a)·ε + (1/8)·SP·ε` from
-`hωbig` (the `h`-lane's `hT1`, `:1246`, per surviving index; `card_class_range_le`); shift
+`hωbig` (the `h`-lane's `hT1`, `:1271`, per surviving index; `card_class_range_le`); shift
 `(H/a + 1)·Σ_p (1/p + H/p²)·S ≤ (1/16)·SP·(H/a)·ε + (1/16)·SP·ε` from `hxbig` and
-`strideWindow_sum_inv_sq` (`hT2`, `:1322`); boundary `Σ_p (p·h)·(1/p)·|X_aff| ≤ |𝒫_H|·h ≤
+`strideWindow_sum_inv_sq` (`hT2`, `:1347`); boundary `Σ_p (p·h)·(1/p)·|X_aff| ≤ |𝒫_H|·h ≤
 (1/32)·SP·(H/a)·ε` from THE GATE `ε·a·h ≤ c/(64·log 4)` and `primeWindow_card_le_of_regime`
-(`hT3`, `:1341`, with `64` for `32`); the `±1` class count `Σ_p |#J(p) − H/a|·(1/p)·|X_aff| ≤
+(`hT3`, `:1366`, with `64` for `32`); the `±1` class count `Σ_p |#J(p) − H/a|·(1/p)·|X_aff| ≤
 SP ≤ (1/64)·SP·(H/a)·ε` from `64·a ≤ ε·H` (`card_class_range_ge`/`_le`, `absXaff_le_one`);
 the two `+1` leftovers `(3/16)·SP·ε ≤ (1/64)·SP·(H/a)·ε` from `12·a ≤ H` (implied by
 `64·a ≤ ε·H`, `ε² ≤ 1`).  Assembly: `IF_unfold_aff`, the main term as
