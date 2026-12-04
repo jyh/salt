@@ -590,7 +590,7 @@ def fams_str(mask, families, codes=False) -> str:
 
 # ---------------------------------------------------------------- render
 CONTROLS = (("Salt.MR.FlatDoorAllGradesW", "DISCHARGED"), ("Salt.MR.MRTDoorAllGrades", "OPEN"),
-            ("Salt.MR.DoorBaseFrame", "FRAME"), ("Salt.MR.DoorArithFrameRho_L", "FRAME"),
+            ("Salt.MR.DoorArithFrame", "FRAME"), ("Salt.MR.DoorBandBase_L_gk", "FRAME"),
             ("Salt.MR.CofactorSocket", "OPEN"), ("Salt.Fulcrum.FulcrumQualityMin", "OPEN"))
 
 

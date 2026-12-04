@@ -34,6 +34,9 @@ import Salt.Entropy.Chowla.HloExport
 import Salt.Entropy.Chowla.TowerFlatBuilder
 import Salt.Chen.BrunEll1
 import Salt.HB.CrownWireHB
+import Salt.MR.S15Compose
+import Salt.MR.S16FlatTerminalLinear
+import Mathlib.Tactic.IrreducibleDef
 import Salt.MR.M4Join
 import Salt.MR.M4Dyadic
 import Salt.MR.M4NonCoprime
@@ -494,7 +497,9 @@ need the door's row floor to fit under the window's top: `2 ^ (row floor) ≤ R.
 floor is `0`, so every regime fits, but many consumers require `1 ≤ M` and could not use that point.
 So for each door a regime is chosen whose `H`-floor is at least `2 ^ (row floor)`
 (`chowlaRegime_exists_param_tower_45_hloCap`, at `ε = 1/2`), and each bundle is inhabited at every
-door `M + 1` there. -/
+door `M + 1` there. No single regime serves every door: in a fixed regime the socket is empty at
+every door whose row floor exceeds `log₂ R.Hhi`, so these witnesses say nothing to a consumer that
+fixes its regime first. -/
 
 section SocketBases
 
@@ -554,8 +559,11 @@ theorem socketBase_witness_of_L (M : ℕ) :
 
 /-! ### Three structures without parameters (batch 4)
 
-Each has a constructor in the corpus with one side condition, discharged here at the point its
-consumers read. -/
+Each comes from a corpus constructor whose side conditions are discharged here: the flat regime's
+three (`26 ≤ A`, `0 < ε`, `ε ≤ 1/2`) at `A = 26`, `ε = 1/2`; the block sieve's one (`1 ≤ b`) at
+`b = 1`, whose side `2` is the one `linear_sieve_lower_div` requires; the HB wire's two
+(`χ ^ 2 = 1`, `2 ≤ z`) at the principal character mod `3`, `z = 2`, `x = 1`, the family's smallest
+member. -/
 
 /-- **`ChowlaRegimeFlat` is inhabited**: a flat regime at the design floor `A = 26`, `ε = 1/2`
 (`chowlaRegimeFlat_exists_param_gen`). -/
@@ -574,6 +582,182 @@ theorem hbSieveData_nonempty : Nonempty Salt.HB.HBSieveData :=
   ⟨Salt.HB.hbDataHB (q := 3) (1 : DirichletCharacter ℂ 3) (one_pow 2) (z := 2) le_rfl 1⟩
 
 end SocketBases
+
+/-! ### The door frames (batch 5)
+
+`DoorArithFrameRho_L`, `DoorArithFrameRho` and `DoorBaseFrame` are produced from a socket
+(`s15_doorArithFrameRho_L_at_socket''`, `s15_doorArithFrameRho_at_socket''`,
+`doorBaseFrame_at_socket_L`), but those producers also need the regime's top bounded ABOVE:
+`14·log log R.Hhi + log(1/ρ) + 33 ≤ 3.9·10⁹·M` (the anchor), with `log log H ≥ 50` and the arm
+`gArmDoorRho 0 0 ω ρ H ≤ x`. `socketRegime` bounds the top only from below, so the frames use their
+own regime: `chowlaRegime_exists_param_head_tower45'_hloCap` at the floor `2 ^ 2 ^ 75`, with the arm
+at `ρ = 1` under its outer scale. There `log log H₋ = 75·log 2 + log log 2 ∈ [50, 52]`, so
+`log log H₊ ≤ 52 ^ (9/2) ≤ 52 ^ 5`, and the anchor holds at the door `M = 2`. The exponent is an
+`irreducible_def`, so the floor is never evaluated. -/
+
+section DoorFrames
+
+open Salt.Entropy.Chowla
+
+/-- The exponent of the frame regime's floor. -/
+irreducible_def frameExp : ℕ := 2 ^ 75
+
+/-- The frame regime's floor, `2 ^ 2 ^ 75`. -/
+def frameFloor : ℕ := 2 ^ frameExp
+
+/-- The `ρ`-frame's arm at `ρ = 1`, as a natural ceiling. -/
+noncomputable def frameArm (H ω : ℕ) : ℕ := ⌈gArmDoorRho 0 0 (ω : ℝ) 1 H⌉₊
+
+theorem frameRegime_exists : ∃ R : ChowlaRegime, R.eps = 1 / 2 ∧ frameFloor ≤ R.Hlo ∧
+    frameArm R.Hhi R.ω ≤ R.x ∧
+    (50 ≤ Real.log (Real.log (R.Hlo : ℝ)) →
+      Real.log (Real.log (R.Hhi : ℝ)) ≤ Real.log (Real.log (R.Hlo : ℝ)) ^ ((9 : ℝ) / 2)) ∧
+    R.Hlo = max 4000000 (max frameFloor (4 * ⌈(1 / (1 / 2) : ℚ)⌉₊ ^ 4)) :=
+  chowlaRegime_exists_param_head_tower45'_hloCap (1 / 2) (by norm_num) (by norm_num) frameFloor
+    frameArm
+
+/-- The regime of the door frames. -/
+noncomputable def frameRegime : ChowlaRegime := Classical.choose frameRegime_exists
+
+theorem frameRegime_spec : frameRegime.eps = 1 / 2 ∧ frameFloor ≤ frameRegime.Hlo ∧
+    frameArm frameRegime.Hhi frameRegime.ω ≤ frameRegime.x ∧
+    (50 ≤ Real.log (Real.log (frameRegime.Hlo : ℝ)) →
+      Real.log (Real.log (frameRegime.Hhi : ℝ))
+        ≤ Real.log (Real.log (frameRegime.Hlo : ℝ)) ^ ((9 : ℝ) / 2)) ∧
+    frameRegime.Hlo = max 4000000 (max frameFloor (4 * ⌈(1 / (1 / 2) : ℚ)⌉₊ ^ 4)) :=
+  Classical.choose_spec frameRegime_exists
+
+theorem four_million_le_frameFloor : 4000000 ≤ frameFloor :=
+  le_trans (by norm_num : (4000000 : ℕ) ≤ 2 ^ 22)
+    (Nat.pow_le_pow_right (by norm_num) (by rw [frameExp_def]; norm_num : 22 ≤ frameExp))
+
+/-- The floor is exactly `frameFloor`: the other two arms of the `max` are below it. -/
+theorem frameRegime_Hlo : frameRegime.Hlo = frameFloor := by
+  obtain ⟨-, hge, -, -, heq⟩ := frameRegime_spec
+  refine le_antisymm ?_ hge
+  rw [heq]
+  refine max_le four_million_le_frameFloor (max_le le_rfl ?_)
+  have hc : ⌈(1 / (1 / 2) : ℚ)⌉₊ ≤ 2 := Nat.ceil_le.mpr (by norm_num)
+  calc 4 * ⌈(1 / (1 / 2) : ℚ)⌉₊ ^ 4 ≤ 4 * 2 ^ 4 := by gcongr
+    _ ≤ 4000000 := by norm_num
+    _ ≤ frameFloor := four_million_le_frameFloor
+
+theorem loglog_frameFloor :
+    Real.log (Real.log (frameFloor : ℝ)) = 75 * Real.log 2 + Real.log (Real.log 2) := by
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have h1 : ((frameFloor : ℕ) : ℝ) = (2 : ℝ) ^ frameExp := by
+    rw [frameFloor, Nat.cast_pow, Nat.cast_ofNat]
+  have h3 : ((frameExp : ℕ) : ℝ) = (2 : ℝ) ^ (75 : ℕ) := by
+    rw [frameExp_def, Nat.cast_pow, Nat.cast_ofNat]
+  rw [h1, Real.log_pow, h3, Real.log_mul (by positivity) hl2.ne', Real.log_pow]
+  norm_num
+
+theorem frame_L_bounds :
+    50 ≤ 75 * Real.log 2 + Real.log (Real.log 2) ∧
+      75 * Real.log 2 + Real.log (Real.log 2) ≤ 52 := by
+  have hlo := Real.log_two_gt_d9
+  have hhi := Real.log_two_lt_d9
+  have hl2 : 0 < Real.log 2 := by linarith
+  have hneg : Real.log (Real.log 2) ≤ 0 := Real.log_nonpos hl2.le (by linarith)
+  have hinv := Real.one_sub_inv_le_log_of_pos hl2
+  have hmul : (Real.log 2)⁻¹ * Real.log 2 = 1 := inv_mul_cancel₀ hl2.ne'
+  have hy : 0 < (Real.log 2)⁻¹ := inv_pos.mpr hl2
+  constructor
+  · nlinarith [mul_pos hy (sub_pos.mpr hlo)]
+  · linarith
+
+theorem frame_loglog_Hlo :
+    Real.log (Real.log (frameRegime.Hlo : ℝ)) = 75 * Real.log 2 + Real.log (Real.log 2) := by
+  rw [frameRegime_Hlo]; exact loglog_frameFloor
+
+/-- `log log` of the frame regime's top is at most `52 ^ 5`. -/
+theorem frame_loglog_Hhi_le : Real.log (Real.log (frameRegime.Hhi : ℝ)) ≤ 380204032 := by
+  have hb := frame_L_bounds
+  have hcap := frameRegime_spec.2.2.2.1 (by rw [frame_loglog_Hlo]; exact hb.1)
+  rw [frame_loglog_Hlo] at hcap
+  have h1 : (75 * Real.log 2 + Real.log (Real.log 2)) ^ ((9 : ℝ) / 2) ≤ (52 : ℝ) ^ ((9 : ℝ) / 2) :=
+    Real.rpow_le_rpow (by linarith [hb.1]) hb.2 (by norm_num)
+  have h2 : (52 : ℝ) ^ ((9 : ℝ) / 2) ≤ (52 : ℝ) ^ ((5 : ℕ) : ℝ) :=
+    Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
+  rw [Real.rpow_natCast] at h2
+  have h3 : (52 : ℝ) ^ (5 : ℕ) = 380204032 := by norm_num
+  linarith
+
+theorem frame_hHreg :
+    0 ≤ Real.log (frameRegime.Hhi : ℝ) ∧ 50 ≤ Real.log (Real.log (frameRegime.Hhi : ℝ)) := by
+  have hle : (frameRegime.Hlo : ℝ) ≤ (frameRegime.Hhi : ℝ) := by exact_mod_cast frameRegime.hHlohi
+  have h4 : (4000000 : ℝ) ≤ (frameRegime.Hlo : ℝ) := by exact_mod_cast frameRegime.hHlo_floor
+  have hlogpos : 0 < Real.log (frameRegime.Hlo : ℝ) := Real.log_pos (by linarith)
+  have hlogle : Real.log (frameRegime.Hlo : ℝ) ≤ Real.log (frameRegime.Hhi : ℝ) :=
+    Real.log_le_log (by linarith) hle
+  have hL : 50 ≤ Real.log (Real.log (frameRegime.Hlo : ℝ)) := by
+    rw [frame_loglog_Hlo]; exact frame_L_bounds.1
+  exact ⟨by linarith, le_trans hL (Real.log_le_log hlogpos hlogle)⟩
+
+theorem frame_hg : gArmDoorRho 0 0 (frameRegime.ω : ℝ) 1 frameRegime.Hhi ≤ (frameRegime.x : ℝ) := by
+  have h : frameArm frameRegime.Hhi frameRegime.ω ≤ frameRegime.x := frameRegime_spec.2.2.1
+  have hc : gArmDoorRho 0 0 (frameRegime.ω : ℝ) 1 frameRegime.Hhi
+      ≤ (frameArm frameRegime.Hhi frameRegime.ω : ℝ) := Nat.le_ceil _
+  exact le_trans hc (by exact_mod_cast h)
+
+/-- The linear anchor at the door `M = 2`, `ρ = 1`. -/
+theorem frame_hanchor_L :
+    14 * Real.log (Real.log ((frameRegime.Hhi : ℕ) : ℝ)) + Real.log (1 / (1 : ℝ)) + 33
+      ≤ 39 * 10 ^ 8 * ((2 : ℕ) : ℝ) := by
+  have h := frame_loglog_Hhi_le
+  norm_num
+  linarith
+
+/-- The anchor at the door `M = 2`, `ρ = 1`, where `log₂ 2 + 1 = 2`. -/
+theorem frame_hanchor :
+    14 * Real.log (Real.log ((frameRegime.Hhi : ℕ) : ℝ)) + Real.log (1 / (1 : ℝ)) + 33
+      ≤ 39 * 10 ^ 8 * ((Nat.log 2 2 + 1 : ℕ) : ℝ) := by
+  rw [(Nat.log_eq_one_iff' (b := 2) (n := 2)).mpr ⟨le_rfl, by norm_num⟩]
+  exact frame_hanchor_L
+
+theorem frame_rowL_le : doorRowFloorL 2 ≤ frameExp := by
+  rw [frameExp_def]; unfold doorRowFloorL AdoorL; norm_num
+
+theorem frame_row_le : doorRowFloor 2 ≤ frameExp := by
+  rw [frameExp_def]; unfold doorRowFloor Adoor
+  rw [(Nat.log_eq_one_iff' (b := 2) (n := 2)).mpr ⟨le_rfl, by norm_num⟩]; norm_num
+
+theorem frameFloor_le_Hhi : frameFloor ≤ frameRegime.Hhi :=
+  le_trans (le_of_eq frameRegime_Hlo.symm) frameRegime.hHlohi
+
+/-- The linear socket in the frame regime, at the door `M = 2`. -/
+theorem frame_socketL :
+    SocketBaseL frameRegime 2 frameRegime.Hhi frameRegime.Hhi 1 (doorRowFloorL 2)
+      (2 * frameRegime.x) 0 :=
+  socketBaseL_inhabited_at_twice_x (by norm_num) frameRegime.hHlohi le_rfl le_rfl one_pos
+    (by rw [Nat.cast_one]; exact one_le_arcDen_of_regime frameRegime.hHlohi)
+    (Nat.le_log_of_pow_le (by norm_num)
+      (le_trans (Nat.pow_le_pow_right (by norm_num) frame_rowL_le) frameFloor_le_Hhi))
+    le_rfl (Nat.zero_le _)
+
+/-- **`DoorArithFrameRho_L` is inhabited**, in the frame regime at the door `M = 2`, `ρ = 1`,
+`C₁ = 0`, from the linear socket. -/
+theorem doorArithFrameRho_L_witness :
+    DoorArithFrameRho_L 2 frameRegime.Hhi (doorRowFloorL 2) (((2 * frameRegime.x + 0 : ℕ)) : ℝ) 0
+      (s13BandM0 frameRegime 1 (fun _ => 0) (2 * frameRegime.x + 0)) 0 1 :=
+  s15_doorArithFrameRho_L_at_socket'' (C₁ := fun _ => 0) (by norm_num) one_pos le_rfl
+    frame_hanchor_L frame_hHreg frame_hg le_rfl frame_socketL
+
+/-- **`DoorArithFrameRho` is inhabited**, likewise, from the landed socket. -/
+theorem doorArithFrameRho_witness :
+    DoorArithFrameRho 2 frameRegime.Hhi (doorRowFloor 2) (((2 * frameRegime.x + 0 : ℕ)) : ℝ) 0
+      (s13BandM0 frameRegime 1 (fun _ => 0) (2 * frameRegime.x + 0)) 0 1 :=
+  s15_doorArithFrameRho_at_socket'' (C₁ := fun _ => 0) (by norm_num) one_pos le_rfl
+    frame_hanchor frame_hHreg frame_hg le_rfl
+    (s14_socketBase_witness
+      (le_trans (Nat.pow_le_pow_right (by norm_num) frame_row_le) frameFloor_le_Hhi))
+
+/-- **`DoorBaseFrame` is inhabited**: the linear socket and its `ρ`-frame give the base frame at
+`X_d = 2·x`, `j = doorRowFloorL 2` (`doorBaseFrame_at_socket_L`). -/
+theorem doorBaseFrame_witness : DoorBaseFrame (2 * frameRegime.x + 0) (doorRowFloorL 2) :=
+  doorBaseFrame_at_socket_L frame_socketL doorArithFrameRho_L_witness
+
+end DoorFrames
 
 end Salt.MR
 
@@ -605,3 +789,8 @@ end Salt.MR
 #audit_axioms Salt.MR.socketBaseLH_witness Salt.MR.socketBase_witness_of_L
 #audit_axioms Salt.MR.chowlaRegimeFlat_nonempty Salt.MR.truncSieve_nonempty
 #audit_axioms Salt.MR.hbSieveData_nonempty
+#audit_axioms Salt.MR.frameRegime_spec Salt.MR.frameRegime_Hlo Salt.MR.loglog_frameFloor
+#audit_axioms Salt.MR.frame_L_bounds Salt.MR.frame_loglog_Hhi_le Salt.MR.frame_hHreg
+#audit_axioms Salt.MR.frame_hg Salt.MR.frame_hanchor_L Salt.MR.frame_hanchor Salt.MR.frame_socketL
+#audit_axioms Salt.MR.doorArithFrameRho_L_witness Salt.MR.doorArithFrameRho_witness
+#audit_axioms Salt.MR.doorBaseFrame_witness
