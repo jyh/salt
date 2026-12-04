@@ -48,8 +48,10 @@ on such a line is still read.
 
 RANGES, a second summary line: `File.lean:N-M` (or an en dash) and the short form `` `Leaf`:N-M `` name their file, and
 each END is judged as a plain cite of it, at the same C. A range HOLDS when both ends do; it is STALE when either end is
-DRIFTED, RE-HOMED, AMBIGUOUS or BORN-EOF; BLANK-END when an end was blank at C and the other holds (a block is often
-closed by its blank line, so this is not called stale); then EDITED, else UNRESOLVED. A range with an end blank at C
+DRIFTED, RE-HOMED, AMBIGUOUS or BORN-EOF, or both ends were blank at C (it anchors nothing; a plain BORN-BLANK cite is
+STALE too); BLANK-END when one end was blank at C and the other holds (a block is often closed by its blank line, so
+this is not called stale); then EDITED, else UNRESOLVED. A backtick before the end (`File.lean:N-`M``) is the same
+range, and its start is not a plain cite. A range with an end blank at C
 is read again at C's FIRST PARENT: when the parent's same numbers held a block whose first line is not blank (its last
 may be the blank line that closes it, as BLANK-END allows), and that block stands exactly once at C, at other numbers,
 the cite was written from the parent's numbering in the commit that moved its block. It reads STALE-VIEW, with the
@@ -68,7 +70,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_cite_anchor as cca  # noqa: E402  (the resolver, DECL and the comment lexer; never edited from here)
 
-PLAIN_ONE = re.compile(r"(?<![A-Za-z0-9_./-])([A-Za-z0-9_./-]+\.lean)`?:(\d+)(?![0-9]|`?\s*[-–]\s*\d|/\d)")
+PLAIN_ONE = re.compile(r"(?<![A-Za-z0-9_./-])([A-Za-z0-9_./-]+\.lean)`?:(\d+)(?![0-9]|`?\s*[-–]\s*`?\d|/\d)")
 PLAIN_LIST = re.compile(r"(?<![A-Za-z0-9_./-])([A-Za-z0-9_./-]+\.lean)`?:(\d+)((?:/\d+)+)(?![0-9])")
 RANGE_FILE = re.compile(r"(?<![A-Za-z0-9_./-])([A-Za-z0-9_./-]+\.lean)`?:(\d+)`?\s*[-–]\s*`?(\d+)(?![0-9])")
 RANGE_SHORT = re.compile(r"`([A-Za-z0-9_]+)`:(\d+)\s*[-–]\s*`?(\d+)(?![0-9])")
@@ -170,12 +172,13 @@ def anchor(D, N, L):
     return nxt if nxt and in_doc_above(L, N, nxt[0]) else best
 
 
-def sentence_names(S, ln, loc):
+def sentence_names(S, ln, loc, needle=None):
     """Identifiers inside backtick spans in the SENTENCE holding the cite: the citing line cut at the sentence ends
     around the locator, extended to at most 2 lines above while no sentence end is met (a blank line, `/-`, `-/` or
-    `--` alone stops it). A span holding `.lean` is skipped; each identifier by its last component, 3+ characters."""
+    `--` alone stops it). A span holding `.lean` is skipped; each identifier by its last component, 3+ characters.
+    The locator is found by `needle` when one is given (a SHORT range's `` `Leaf`:N `` holds no `Leaf.lean`)."""
     line = S[ln - 1]
-    m = re.search(r"(?<![A-Za-z0-9_./-])" + re.escape(loc) + r"`?:\d", line)
+    m = re.search(needle or r"(?<![A-Za-z0-9_./-])" + re.escape(loc) + r"`?:\d", line)
     pos = m.start() if m else 0
     before, after = line[:pos], line[pos:]
     ends = list(END.finditer(before))
@@ -260,9 +263,9 @@ def judge_range(h, tree, row):
             return dict(d, cls="STALE-VIEW", ends=(ea, eb), view=v)
     if ends == {"HOLDS"}:
         cls = "HOLDS"
-    elif ends & {"DRIFTED", "RE-HOMED", "AMBIGUOUS", "BORN-EOF"}:
+    elif ends & {"DRIFTED", "RE-HOMED", "AMBIGUOUS", "BORN-EOF"} or ends == {"BORN-BLANK"}:
         cls = "STALE"
-    elif "BORN-BLANK" in ends and ends <= {"BORN-BLANK", "HOLDS"}:
+    elif ends == {"BORN-BLANK", "HOLDS"}:
         cls = "BLANK-END"
     elif "EDITED" in ends:
         cls = "EDITED"
@@ -276,7 +279,7 @@ def parent_view(h, tree, row, C):
     lines at C and today (None where it does not stand once), the declarations whose keyword line is in it, and NAME.
     None when there is no such view."""
     rel, ln, form, loc, n, m, cited = row
-    if not C or cited is None:
+    if not C or cited is None or n < 1:
         return None
     LP, LC = h.show(C + "^", cited), h.show(C, cited)
     if not LP or LC is None or m > len(LP) or not LP[n - 1].strip():
@@ -292,7 +295,8 @@ def parent_view(h, tree, row, C):
         return None
     sh = at(h.show("HEAD", cited) or [])
     declared = sorted({x[1] for x in decls_of(LP) if n <= x[0] <= m})
-    named = sentence_names(tree.lines(rel), ln, loc)
+    needle = "`" + re.escape(loc[:-len(".lean")]) + r"`:\d" if form == "SHORT" else None
+    named = sentence_names(tree.lines(rel), ln, loc, needle)
     return dict(atC=(sc[0], sc[0] + k - 1), to=(sh[0], sh[0] + k - 1) if len(sh) == 1 else None, decls=declared,
                 name="NONE" if not named else "MATCH" if named & set(declared) else "OTHER")
 
@@ -569,6 +573,7 @@ def _self_test_inner():
         put("V.lean", V1)
         put("U.lean", ["theorem u1 : True := by", "  trivial", "", "theorem u2 : True := trivial"])
         put("T.lean", ["theorem t1 : True := by", "  trivial"])
+        put("G.lean", ["theorem g1 : True := trivial", "", "", "theorem g2 : True := trivial"])   # never changes
         put("B.lean", B1)
         put(".gitignore", ["scratch/"])
         c1 = commit("c1")
@@ -581,12 +586,13 @@ def _self_test_inner():
         B3[9] = "-- see A.lean:8 (inside gamma, re-keyed)"
         put("B.lean", B3)
         c3 = commit("c3: two cites re-keyed by hand")
-        put("B.lean", B3 + ["-- `vee1` was read at V.lean:1-2 in the parent of the commit that moves it down by 2",
-                            "-- U.lean:3-4 (the parent's same numbers start on a blank line)",
-                            "-- T.lean:1-2 (the parent's block stands twice in this commit)",
-                            "-- H.lean:1-2 holds, written where a parent exists",
-                            "-- `vee1` sits at V.lean:3-4, written in the commit that moved it there",
-                            "-- H.lean:1-3, written where a parent exists (its block never moved)"])
+        B3b = B3 + ["-- `vee1` was read at V.lean:1-2 in the parent of the commit that moves it down by 2",
+                    "-- U.lean:3-4 (the parent's same numbers start on a blank line)",
+                    "-- T.lean:1-2 (the parent's block stands twice in this commit)",
+                    "-- H.lean:1-2 holds, written where a parent exists",
+                    "-- `vee1` sits at V.lean:3-4, written in the commit that moved it there",
+                    "-- H.lean:1-3, written where a parent exists (its block never moved)"]
+        put("B.lean", B3b)
         put("V.lean", ["-- v", ""] + V1)
         put("U.lean", ["-- u", "theorem u1 : True := by", "  trivial", "", "theorem u2 : True := trivial"])
         put("T.lean", ["-- t", "", "theorem t1 : True := by", "  trivial", "theorem t1 : True := by", "  trivial"])
@@ -606,8 +612,12 @@ def _self_test_inner():
                        "  exact trivial "])
         put("Y.lean", ["theorem y1 : True := trivial", "theorem y2 : True := by", "  exact True.intro"])
         put("V.lean", ["-- v", "-- w", ""] + V1)
+        put("B.lean", B3b + ["-- G.lean:2-3 has both ends blank at C, and its parent's same numbers are blank too.",
+                             "-- First `vee2` is here. Then `V`:3-4 reads `vee1`, written in the commit that moves it",
+                             "-- H.lean:1-`2` holds, with a backtick before its end"])
         c4 = commit("c4: r0 above r1; e edited; m gains a second trivial; q2 added; dX added; K's comment gone;"
-                    " p1 gains a line; w1 gains a twin; y1's step moves into y2; V.lean gains a line at its top")
+                    " p1 gains a line; w1 gains a twin; y1's step moves into y2; V.lean gains a line at its top;"
+                    " B.lean gains three range cites")
         os.makedirs(os.path.join(t, "scratch"))
         S1 = ["-- see A.lean:1 (a scratch file git ignores)"]
         put("scratch/S.lean", S1)
@@ -694,7 +704,7 @@ def _self_test_inner():
               " read; no range is a plain cite",
               rg(41, "FILE", 3, 1).get("cls") == "ABBREV" and "ends" not in rg(41, "FILE", 3, 1) and rbare == 1
               and not any(k[1] == 40 for k in rr)
-              and not any(ln in (19, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47) for (f, ln, nn) in got))
+              and not any(ln in (19, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50) for (f, ln, nn) in got))
         v42 = rg(42, "FILE", 1, 2)
         check("a range written from its parent's numbering in the commit that moved its block reads STALE-VIEW: V.lean:1-2"
               " (B.lean:42) held vee1 at c3, stands once at c3b at 3-4, and today at 4-5 (c4 adds a line above); C is c3b; the"
@@ -722,11 +732,39 @@ def _self_test_inner():
               " c3b (B.lean:45) reads HOLDS, with no view",
               rg(45, "FILE", 1, 2).get("cls") == "HOLDS" and "view" not in rg(45, "FILE", 1, 2)
               and rg(45, "FILE", 1, 2)["ends"][0].get("C", "")[:10] == c3b)
-        check("the RANGES line counts the plants (FILE 10 · SHORT 1: HOLDS 3 · STALE 2 · STALE-VIEW 1 · BLANK-END 4 ·"
+        check("a range with BOTH ends blank at C anchors nothing and reads STALE, not BLANK-END (G.lean:2-3, B.lean:48;"
+              " its parent's same numbers are blank too, so there is no view)",
+              rg(48, "FILE", 2, 3).get("cls") == "STALE" and "view" not in rg(48, "FILE", 2, 3)
+              and [e.get("cls") for e in rg(48, "FILE", 2, 3).get("ends", ())] == ["BORN-BLANK", "BORN-BLANK"])
+        v49 = rg(49, "SHORT", 3, 4)
+        check("a SHORT range's STALE-VIEW reads NAME from the sentence holding its own token: `V`:3-4 (B.lean:49,"
+              " written at c4, which moves vee1 from 3-4 to 4-5) follows a sentence naming `vee2`, and its own names"
+              " `vee1`: NAME MATCH",
+              v49.get("cls") == "STALE-VIEW"
+              and v49.get("view") == dict(atC=(4, 5), to=(4, 5), decls=["vee1"], name="MATCH")
+              and v49["ends"][0].get("C", "")[:10] == c4)
+        check("a backtick before a range's end does not make its start a plain cite: H.lean:1-`2` (B.lean:50) is one"
+              " FILE range, HOLDS, and no plain cite",
+              rg(50, "FILE", 1, 2).get("cls") == "HOLDS" and not any(k[1] == 50 for k in got))
+
+        class ZHist:                                     # C^ and C of a file whose parent's LAST line moves down at C
+            def show(self, rev, path):
+                z = ["theorem z1 : True := trivial", "", "theorem z2 : True := trivial"]
+                return z if rev == "cz^" else ["-- top"] + z
+
+        class ZTree:
+            def lines(self, rel):
+                return ["-- Z.lean:0-3 and Z.lean:3-3"]
+        zrow = lambda a, b: ("B.lean", 1, "FILE", "Z.lean", a, b, "Z.lean")          # noqa: E731
+        check("parent_view reads no line 0: a range from :0 (Z.lean:0-3) has no view, where index -1 would read the"
+              " parent's LAST line, which stands once at C at other numbers; the control :3-3 on the same stub does",
+              parent_view(ZHist(), ZTree(), zrow(0, 3), "cz") is None
+              and (parent_view(ZHist(), ZTree(), zrow(3, 3), "cz") or {}).get("atC") == (4, 4))
+        check("the RANGES line counts the plants (FILE 12 · SHORT 2: HOLDS 4 · STALE 3 · STALE-VIEW 2 · BLANK-END 4 ·"
               " ABBREV 1; BARE 1) and the LIMITS line stays last",
               [s for s in sink if s.startswith("check_plain_cites: RANGES")]
-              == ["check_plain_cites: RANGES (never red): 11 range(s) that name their file (FILE 10 · SHORT 1): HOLDS"
-                  " 3 · STALE 2 · STALE-VIEW 1 · BLANK-END 4 · EDITED 0 · UNRESOLVED 0 · ABBREV 1; BARE 1 (no file on the"
+              == ["check_plain_cites: RANGES (never red): 14 range(s) that name their file (FILE 12 · SHORT 2): HOLDS"
+                  " 4 · STALE 3 · STALE-VIEW 2 · BLANK-END 4 · EDITED 0 · UNRESOLVED 0 · ABBREV 1; BARE 1 (no file on the"
                   " token: counted, not judged)"] and sink[-1] == LIMITS)
         same = []
         for only_, why_ in ((cca.candidates(t)[0], None), (None, "a reason the caller gives")):
