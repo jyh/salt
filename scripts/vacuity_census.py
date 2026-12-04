@@ -57,6 +57,7 @@ PLANTS = os.path.join(VDIR, "Plants.lean.in")
 REGISTRY = os.path.join(VDIR, "DECLARED-OPEN.tsv")
 BL_THMS = os.path.join(VDIR, "baseline-theorems.tsv")
 BL_BUNS = os.path.join(VDIR, "baseline-bundles.tsv")
+BL_NESTED = os.path.join(VDIR, "baseline-nested.tsv")
 
 LIMITS = """LIMITS (printed with every verdict):
   - Satisfiability at one point, not non-degeneracy: a witness at a degenerate point passes. The
@@ -119,7 +120,44 @@ def read_census(prefix: str) -> tuple[list[dict], list[dict]]:
     for r in buns:
         for k in ("arity", "uses", "usesClosed", "inhU", "inhC", "refU", "alarms"):
             r[k] = int(r[k])
+        # the nested arm's columns (absent from a census older than the arm: read as 0)
+        for k in ("usesNested", "alarmsNested"):
+            r[k] = int(r.get(k) or 0)
     return thms, buns
+
+
+def read_bl_nested(path: str) -> dict[str, dict] | None:
+    """The nested arm's baseline (bundle -> row), or None when the file does not exist."""
+    if not os.path.exists(path):
+        return None
+    return {r["bundle"]: r for r in read_tsv(path)}
+
+
+def nested_report(head_buns, registry, bl_nested):
+    """THE NESTED ARM (O114, helm XF 2026-12-03), REPORT-ONLY: a bundle used as a hypothesis ONLY inside a
+    theorem's conclusion (an antecedent under a leading `∃` or a top-level `∧`) is asked for nothing by Tier A,
+    which reads binders. Listed: NEW = such a bundle with no unconditional inhabitant, no DECLARED-OPEN row and no
+    baseline row; ALARM = a nested use that a refutation matches at its parameters (the vacuous shape, e.g. an
+    empty supply); STALE = a baseline row whose bundle is inhabited, used as a binder, or no longer nested.
+    Never gates: the caller prints it beside the verdict and the exit code ignores it."""
+    bl = bl_nested or {}
+    only = [b for b in head_buns if b.get("usesNested", 0) > 0 and b["uses"] == 0]
+    new = sorted((b["bundle"], b["usesNested"], b.get("sampleNested", "")) for b in only
+                 if b["inhU"] == 0 and b["bundle"] not in registry and b["bundle"] not in bl)
+    listed = sorted(b["bundle"] for b in only if b["bundle"] in bl)
+    alarms = sorted((b["bundle"], b["alarmsNested"], b.get("sampleNested", "")) for b in head_buns
+                    if b.get("alarmsNested", 0) > 0 and b["bundle"] not in bl)
+    by = {b["bundle"]: b for b in head_buns}
+    stale = []
+    for name in sorted(bl):
+        b = by.get(name)
+        if b is None or b.get("usesNested", 0) == 0:
+            stale.append((name, "no nested use at the head"))
+        elif b["uses"] > 0:
+            stale.append((name, "now also used as a binder: Tier A reads it"))
+        elif b["inhU"] > 0 and b.get("alarmsNested", 0) == 0:
+            stale.append((name, f"now inhabited ({b['sampleInh']})"))
+    return {"only": len(only), "new": new, "listed": listed, "alarms": alarms, "stale": stale}
 
 
 def read_registry(path: str) -> dict[str, dict]:
@@ -342,7 +380,28 @@ def cmd_gate(a) -> int:
           f" U={len(v['unread'])}{' R=' + str(nr) if a.base_ref else ''}"
           f" stale={len(v['stale_reg']) + len(v['stale_bl'])} grown={len(v['grown'])}"
           f"{' (REPORT-ONLY: exit 0)' if a.report_only and nred else ''}")
+    print_nested(head_buns, registry, getattr(a, "baseline_nested", BL_NESTED))
     return 0 if (nred == 0 or a.report_only) else 1
+
+
+def print_nested(head_buns, registry, path) -> None:
+    """The nested arm's lines, printed beside the verdict and never part of it (report-only)."""
+    bl = read_bl_nested(path)
+    if not any("usesNested" in b for b in head_buns):
+        print("vacuity gate: NESTED (report-only): UNMEASURED: the head census has no usesNested column "
+              "(a census older than the arm)")
+        return
+    n = nested_report(head_buns, registry, bl)
+    for name, k, sample in n["new"]:
+        print(f"NESTED-NEW {name}: used as a hypothesis {k}x ONLY inside a conclusion (e.g. {sample}), no "
+              f"unconditional inhabitant, no DECLARED-OPEN row, no nested baseline row (report-only)")
+    for name, k, sample in n["alarms"]:
+        print(f"NESTED-ALARM {name}: {k} nested use(s) refuted AT THEIR PARAMETERS (e.g. {sample}) (report-only)")
+    for name, why in n["stale"]:
+        print(f"NESTED-STALE {name}: {why} (report-only)")
+    src = "baseline ABSENT" if bl is None else f"baseline {len(bl)} rows ({os.path.relpath(path, ROOT)})"
+    print(f"vacuity gate: NESTED (report-only, never in the exit code): {n['only']} bundle(s) used only nested; "
+          f"new={len(n['new'])} alarm={len(n['alarms'])} stale={len(n['stale'])} listed={len(n['listed'])}; {src}")
 
 
 # ---------------------------------------------------------------- running the census
@@ -539,7 +598,44 @@ def check_plants(thms, buns) -> list[str]:
         bad.append(f"GROWN: expected {sorted(PLANT_EXPECT['grown'])}, read {sorted(got_g)}")
     print(f"vacuity plants: RED B {sorted(got_b)}; RED A1 {sorted(got_a1)}; RED A2 {got_a2}; "
           f"GROWN {sorted(got_g)}; stale {v['stale_reg'] + v['stale_bl']}")
+    # the nested arm (report-only): exactly the two nested plants are NEW, and exactly the refuted one ALARMS
+    if any("usesNested" in b for b in pb):
+        nv = nested_report(pb, {}, {})
+        if {x[0] for x in nv["new"]} != {"VacBunNested", "VacBunNestedEmpty"}:
+            bad.append(f"nested NEW: expected VacBunNested, VacBunNestedEmpty; read {sorted(x[0] for x in nv['new'])}")
+        if {x[0] for x in nv["alarms"]} != {"VacBunNestedEmpty"}:
+            bad.append(f"nested ALARM: expected VacBunNestedEmpty; read {sorted(x[0] for x in nv['alarms'])}")
+    else:
+        bad.append("the census has no usesNested column: the nested plants test nothing")
     return bad
+
+
+def cmd_nested_baseline(a) -> int:
+    """Born green: the nested arm's baseline is the census's own list at one commit."""
+    try:
+        _, buns = read_census(a.src)
+    except (OSError, KeyError, ValueError) as e:
+        print(f"vacuity nested-baseline: cannot read the census: {e}")
+        return 2
+    if not any("usesNested" in b for b in buns):
+        print("vacuity nested-baseline: the census has no usesNested column (run the census with the arm)")
+        return 2
+    n = nested_report(buns, read_registry(REGISTRY), {})
+    names = sorted({x[0] for x in n["new"]} | {x[0] for x in n["alarms"]})
+    by = {b["bundle"]: b for b in buns}
+    lines = ["# O114 nested arm baseline (REPORT-ONLY; helm XF 2026-12-03): bundles used as a hypothesis ONLY",
+             "# inside a theorem's conclusion with no unconditional inhabitant and no DECLARED-OPEN row, and bundles",
+             "# with a nested use refuted at its parameters. Born from the census of " + a.commit + "; it shrinks as",
+             "# witnesses land. Written by `vacuity_census.py nested-baseline`.",
+             "bundle	usesNested	alarmsNested	sampleNested"]
+    for name in names:
+        b = by[name]
+        lines.append(f"{name}	{b['usesNested']}	{b['alarmsNested']}	{b.get('sampleNested', '')}")
+    with open(BL_NESTED, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"vacuity nested-baseline: wrote {len(names)} rows to {os.path.relpath(BL_NESTED, ROOT)} "
+          f"({len(n['new'])} uninhabited only-nested, {len(n['alarms'])} with a nested alarm)")
+    return 0
 
 
 def cmd_plants(a) -> int:
@@ -794,9 +890,34 @@ def cmd_selftest(_a) -> int:
             print("vacuity selftest: SKIP the column arms (the committed bundle list has no bodyHash column)")
     else:
         print("vacuity selftest: SKIP the ratchet arms (the theorem list is not committed at HEAD here)")
+    # the nested arm (report-only): an only-nested bundle with no inhabitant is NEW; a baseline row, a registry row
+    # or an inhabitant silences it; a nested alarm is listed; a baseline row whose bundle became a binder is STALE.
+    # Each mutant must flip its own arm.
+    NB = lambda n, uses, inh, un, an: dict(B(n, uses, inh, 0), usesNested=un, alarmsNested=an, sampleNested="s")
+    nbuns = [NB("NestOnly", 0, 0, 2, 0), NB("NestInh", 0, 1, 1, 0), NB("NestReg", 0, 0, 1, 0),
+             NB("NestBl", 0, 0, 3, 0), NB("NestAlarm", 0, 0, 2, 2), NB("NestNowBinder", 1, 0, 1, 0),
+             NB("Plain", 2, 0, 0, 0)]
+    nv = nested_report(nbuns, {"NestReg": {}}, {"NestBl": {}, "NestNowBinder": {}})
+    nwant = {"new": {"NestOnly", "NestAlarm"}, "alarms": {"NestAlarm"}, "stale": {"NestNowBinder"}}
+    ngot = {"new": {x[0] for x in nv["new"]}, "alarms": {x[0] for x in nv["alarms"]},
+            "stale": {x[0] for x in nv["stale"]}}
+    for k in nwant:
+        if nwant[k] != ngot[k]:
+            fails.append(f"nested {k}: expected {sorted(nwant[k])}, read {sorted(ngot[k])}")
+    if nv["only"] != 5:
+        fails.append(f"nested only: expected 5, read {nv['only']}")
+    nm1 = nested_report(nbuns, {}, {"NestBl": {}, "NestNowBinder": {}})
+    if "NestReg" not in {x[0] for x in nm1["new"]}:
+        fails.append("nested mutant 1 (empty registry): NestReg stayed silent")
+    nm2 = nested_report(nbuns, {"NestReg": {}}, {})
+    if "NestBl" not in {x[0] for x in nm2["new"]}:
+        fails.append("nested mutant 2 (empty baseline): NestBl stayed silent")
+    nm3 = nested_report([dict(b, usesNested=0, alarmsNested=0) for b in nbuns], {"NestReg": {}}, {"NestBl": {}})
+    if nm3["new"] or nm3["alarms"]:
+        fails.append(f"nested mutant 3 (no nested column values): still reported {nm3['new']} {nm3['alarms']}")
     for f in fails:
         print(f"SELFTEST FAIL {f}")
-    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (7 arms, 8 mutants, coverage, 11 gate exits, the SINGLE line and its closed uses, the ONE-POINT line and 4 mutants, "
+    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (nested arm: 3 arms + 3 mutants; 7 arms, 8 mutants, coverage, 11 gate exits, the SINGLE line and its closed uses, the ONE-POINT line and 4 mutants, "
           f"{nratchet} ratchet arms)")
     return 0 if not fails else 1
 
@@ -816,6 +937,7 @@ def main() -> int:
     g.add_argument("--registry", default=REGISTRY)
     g.add_argument("--baseline-theorems", default=BL_THMS)
     g.add_argument("--baseline-bundles", default=BL_BUNS)
+    g.add_argument("--baseline-nested", default=BL_NESTED)
     g.add_argument("--report-only", action="store_true")
     g.add_argument("--base-ref")
     g.add_argument("--allow-repin", metavar="REASON",
@@ -826,6 +948,12 @@ def main() -> int:
     f.add_argument("--commit", required=True)
     f.add_argument("--note", action="append", help="a header line (repeatable): what the commit is, relative to main")
     f.set_defaults(fn=cmd_baseline)
+    nb = sp.add_parser("nested-baseline",
+                       help="write the nested arm's baseline from a census (every bundle used only nested, "
+                            "uninhabited and unregistered, and every nested alarm)")
+    nb.add_argument("--from", dest="src", required=True)
+    nb.add_argument("--commit", required=True)
+    nb.set_defaults(fn=cmd_nested_baseline)
     p = sp.add_parser("plants")
     p.add_argument("--with-salt", action="store_true")
     p.add_argument("--from", dest="src", help="judge the PLANTS rows of a census already run with --plants")

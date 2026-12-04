@@ -158,3 +158,11 @@ def VacBunU (a b : UInt8) : Prop := a ≠ b
 theorem vacBun_uInh : VacBunU 0 1 := (by decide : (0 : UInt8) ≠ 1)
 theorem vacBun_refU (n : UInt8) : ¬ VacBunU n n := fun h => h rfl
 theorem vacBun_useU (h : VacBunU 0 256) : (0 : Nat) = 25 := False.elim (h (by decide))
+-- THE NESTED ARM (report-only, O114 2026-12-03): a bundle used ONLY inside a conclusion is asked for nothing by
+-- Tier A; the arm lists it NEW. VacBunNestedEmpty is also refuted at every parameter, so its nested use ALARMS.
+def VacBunNested (n : Nat) : Prop := n < 0
+theorem vacPlant_nestedOnly : ∃ k : Nat, VacBunNested k → k = k := ⟨0, fun _ => rfl⟩
+def VacBunNestedEmpty (n : Nat) : Prop := n < 0
+theorem vacBun_refNestedEmpty (n : Nat) : ¬ VacBunNestedEmpty n := Nat.not_lt_zero n
+theorem vacPlant_nestedAlarm : ∃ c : Nat, c = c ∧ ((∀ m : Nat, VacBunNestedEmpty m) → c = 0) :=
+  ⟨0, rfl, fun _ => rfl⟩

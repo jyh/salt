@@ -189,6 +189,9 @@ structure BRow where
   sampleInh : Name := .anonymous
   sampleRef : Name := .anonymous
   sampleAlarm : Name := .anonymous
+  usesNested : Nat := 0
+  alarmsNested : Nat := 0
+  sampleNested : Name := .anonymous
 deriving Inhabited
 
 /-- Strip the leading DATA binders of a hypothesis type (`∀ q : ℕ, B q` reads as a use of `B`), stop at
@@ -207,6 +210,29 @@ partial def hypHeadGo (t : Expr) (inner : Array Expr) : MetaM (Option (Name × A
     | none => return none
 
 def hypHead (t : Expr) : MetaM (Option (Name × Array Expr × Array Bool)) := hypHeadGo t #[]
+
+/-- The antecedents NESTED in a conclusion (O114, the nested arm, report-only): an implication's antecedent
+reached through a leading `∃`, a top-level `∧`, or a data binder below one of them. The theorem's own binders
+are not walked here (they are the census's ordinary hypotheses); `under` turns true at the first `∃` or `∧`.
+`∃ C, … ∧ ((∀ R, P R) → Q)` yields `∀ R, P R`, whose head `hypHead` reads as `P`. A dependent `Prop` binder is
+walked as data; `¬ B` is not an antecedent. -/
+partial def nestedAntsGo (e : Expr) (under : Bool) : MetaM (Array Expr) := do
+  let e ← whnfR e
+  match e with
+  | .forallE n d b bi =>
+    if (← isProp d) && !b.hasLooseBVars then
+      let rest ← nestedAntsGo b under
+      return (if under then #[d] else #[]) ++ rest
+    else
+      withLocalDecl n bi d fun x => nestedAntsGo (b.instantiate1 x) under
+  | _ =>
+    if e.isAppOfArity ``Exists 2 then
+      match e.appArg! with
+      | .lam n d b bi => withLocalDecl n bi d fun x => nestedAntsGo (b.instantiate1 x) true
+      | _ => return #[]
+    else if e.isAppOfArity ``And 2 then
+      return (← nestedAntsGo e.appFn!.appArg! true) ++ (← nestedAntsGo e.appArg! true)
+    else return #[]
 
 /-- The heads a conclusion INHABITS: through leading `∃` (the witness is fixed, and its TYPE is
 inhabited) and every `∧` component, never through `∨` (a disjunction proves neither side);
@@ -408,9 +434,10 @@ def run (out : String) : CoreM Unit := do
   let mut trows : Std.HashMap Name TRow := {}
   for (n, ci) in thms do
     try
-      let (row, sites) ← (tele env ci.type 8 false #[] 0 fun xs body hidden => do
+      let (row, sites, nsites) ← (tele env ci.type 8 false #[] 0 fun xs body hidden => do
         let mut row : TRow := { hidden := hidden }
         let mut sites : Array (Name × Bool × Bool) := #[]  -- (bundle, closed, alarm)
+        let mut nsites : Array (Name × Bool) := #[]  -- the nested arm: (bundle, alarm)
         for x in xs do
           let t ← instantiateMVars (← inferType x)
           if ← isProp t then
@@ -427,6 +454,10 @@ def run (out : String) : CoreM Unit := do
               if pcs.contains c then
                 if !inh.contains c then row := { row with nStr := row.nStr + 1 }
                 sites := sites.push (c, !t.hasFVar, false)
+        for t in ← nestedAntsGo body false do
+          if let some (c, args, wild) ← hypHead t then
+            if bundles.contains c then
+              nsites := nsites.push (c, (refs.getD c #[]).any fun p => patMatch p args wild)
         let bw ← whnfR body
         let cls :=
           if row.nProp == 0 && row.nSub == 0 && row.nStr == 0 then "U"
@@ -434,7 +465,7 @@ def run (out : String) : CoreM Unit := do
           else if row.nProp > 0 then "H"
           else if row.nSub > 0 then "SUB"
           else "STR"
-        return ({ row with cls := cls }, sites)).run' {} {}
+        return ({ row with cls := cls }, sites, nsites)).run' {} {}
       trows := trows.insert n row
       -- a REF theorem's hypotheses are its subject (their joint unsatisfiability is the theorem):
       -- they are not uses, or a refutation `B → False` would raise an alarm on itself
@@ -446,6 +477,13 @@ def run (out : String) : CoreM Unit := do
           bundles := bundles.insert c { b with
             uses := b.uses + 1, usesClosed := b.usesClosed + (if closed then 1 else 0),
             alarms := b.alarms + (if alarm then 1 else 0), sampleUse := su, sampleAlarm := sa }
+      if row.cls != "REF" then
+        for (c, alarm) in nsites do
+          if let some b := bundles.get? c then
+            let sn := if b.sampleNested.isAnonymous then n else b.sampleNested
+            bundles := bundles.insert c { b with
+              usesNested := b.usesNested + 1, alarmsNested := b.alarmsNested + (if alarm then 1 else 0),
+              sampleNested := sn }
     catch _ =>
       trows := trows.insert n { cls := "FAIL" }
   let t2 ← IO.monoMsNow
@@ -485,12 +523,12 @@ def run (out : String) : CoreM Unit := do
       if u == 0 && r.cls != "FAIL" then nOrphan := nOrphan + 1
       tl := tl.push s!"{n}\t{userName n}\t{modOf env n}\t{r.cls}\t{r.nProp}\t{r.nSub}\t{r.nStr}\t{r.hidden}\t{u}\t{ci.type.hash}"
   IO.FS.writeFile s!"{out}-theorems.tsv" ("\n".intercalate tl.toList ++ "\n")
-  let used := bundles.toList.filter fun (_, r) => r.uses > 0 || r.refU > 0
+  let used := bundles.toList.filter fun (_, r) => r.uses > 0 || r.refU > 0 || r.usesNested > 0
   let used := used.toArray.qsort fun a b => a.1.toString < b.1.toString
   let mut bl : Array String :=
-    #["bundle\tkind\tmodule\tarity\tuses\tusesClosed\tinhU\tinhC\trefU\talarms\tbodyHash\tsampleUse\tsampleInh\tsampleRef\tsampleAlarm"]
+    #["bundle\tkind\tmodule\tarity\tuses\tusesClosed\tinhU\tinhC\trefU\talarms\tbodyHash\tsampleUse\tsampleInh\tsampleRef\tsampleAlarm\tusesNested\talarmsNested\tsampleNested"]
   for (n, r) in used do
-    bl := bl.push s!"{n}\t{r.kind}\t{modOf env n}\t{r.arity}\t{r.uses}\t{r.usesClosed}\t{r.inhU}\t{r.inhC}\t{r.refU}\t{r.alarms}\t{r.bodyHash}\t{r.sampleUse}\t{r.sampleInh}\t{r.sampleRef}\t{r.sampleAlarm}"
+    bl := bl.push s!"{n}\t{r.kind}\t{modOf env n}\t{r.arity}\t{r.uses}\t{r.usesClosed}\t{r.inhU}\t{r.inhC}\t{r.refU}\t{r.alarms}\t{r.bodyHash}\t{r.sampleUse}\t{r.sampleInh}\t{r.sampleRef}\t{r.sampleAlarm}\t{r.usesNested}\t{r.alarmsNested}\t{r.sampleNested}"
   IO.FS.writeFile s!"{out}-bundles.tsv" ("\n".intercalate bl.toList ++ "\n")
   let hb := used.filter fun (_, r) => r.uses > 0
   let byKind (k : String) := (hb.filter fun (_, r) => r.kind == k).size
