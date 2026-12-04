@@ -59,6 +59,7 @@ jobs:
           python scripts/headline_theorems.py --self-test
           python scripts/check_twin_verbatim.py --self-test
           python scripts/results_lint.py --self-test
+          python scripts/check_plain_cites.py --self-test
       # docs/RESULTS.md says "Every row is lint-verified"; this step is what makes that
       # sentence true of every push. Needs the full history checked out above: the lint's
       # fourth arm resolves each row's commit and compares its author date with the row's.
@@ -113,3 +114,15 @@ jobs:
           else
             python scripts/check_cite_anchor.py
           fi
+      # REPORT ONLY (continue-on-error): a plain File.lean:N names no declaration, so the step
+      # above cannot read it. This one blames the citing line and asks whether line N still
+      # holds the text it held when the cite was written. It never goes red on a cite: its
+      # receipt is the summary line it prints (counts per class, seconds, LIMITS). It needs
+      # the history this job checks out (fetch-depth 0, above). Its self-test runs in the
+      # self-tests step, which is not continue-on-error: here a failing self-test would stop
+      # the shell and the step would still read success.
+      - name: plain File.lean:N cites, read by the text their line held when written (check_plain_cites, report only)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          python scripts/check_plain_cites.py
