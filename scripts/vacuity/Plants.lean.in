@@ -158,3 +158,15 @@ def VacBunU (a b : UInt8) : Prop := a ≠ b
 theorem vacBun_uInh : VacBunU 0 1 := (by decide : (0 : UInt8) ≠ 1)
 theorem vacBun_refU (n : UInt8) : ¬ VacBunU n n := fun h => h rfl
 theorem vacBun_useU (h : VacBunU 0 256) : (0 : Nat) = 25 := False.elim (h (by decide))
+-- THE NESTED ARM (report-only, O114 2026-12-03): a bundle used ONLY inside a conclusion is asked for nothing by
+-- Tier A; the arm lists it NEW. VacBunNestedEmpty is also refuted at every parameter, so its nested use ALARMS.
+def VacBunNested (n : Nat) : Prop := n < 0
+theorem vacPlant_nestedOnly : ∃ k : Nat, VacBunNested k → k = k := ⟨0, fun _ => rfl⟩
+def VacBunNestedEmpty (n : Nat) : Prop := n < 0
+theorem vacBun_refNestedEmpty (n : Nat) : ¬ VacBunNestedEmpty n := Nat.not_lt_zero n
+theorem vacPlant_nestedAlarm : ∃ c : Nat, c = c ∧ ((∀ m : Nat, VacBunNestedEmpty m) → c = 0) :=
+  ⟨0, rfl, fun _ => rfl⟩
+-- An ∃ whose witness is a TYPE (kent's LOW on #932): the antecedent's binder type is that witness, so its head must
+-- be read INSIDE the witness's scope; read outside it, `isProp` met an unknown free variable and the theorem read FAIL.
+def VacBunTy {T : Type} (x : T) : Prop := False
+theorem vacPlant_nestedFvar : ∃ T : Type, T = T ∧ ((∀ x : T, VacBunTy x) → True) := ⟨Nat, rfl, fun _ => trivial⟩
