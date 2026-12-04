@@ -519,7 +519,9 @@ PLANT_EXPECT = {
                # inhabited through `Nonempty`, and through an `Inhabited` instance (round 4)
                "vacPlant_strNe", "vacStrNe_nonempty", "vacPlant_strInh",
                # behind a chain of 9 definitions the telescope stops (round 4): no hypothesis is read
-               "vacPlant_deep9"},
+               "vacPlant_deep9",
+               # an ∃ over a TYPE with the antecedent's binder typed by that witness: read in scope, no FAIL row
+               "vacPlant_nestedFvar"},
     "uses": {"vacPlant_witnessed": 1, "vacPlant_exampleOnly": 0},
     "kind": {"VacStrEmpty": "STR", "VacStrOk": "STR", "VacStrExt": "STR", "VacStrWrap": "STR",
              "VacPStr": "PSTR", "VacBunOpen": "DEF", "VacStrSub": "STR", "VacStrNe": "STR",
@@ -603,8 +605,8 @@ def check_plants(thms, buns) -> list[str]:
     # the nested arm (report-only): exactly the two nested plants are NEW, and exactly the refuted one ALARMS
     if any("usesNested" in b for b in pb):
         nv = nested_report(pb, {}, {})
-        if {x[0] for x in nv["new"]} != {"VacBunNested", "VacBunNestedEmpty"}:
-            bad.append(f"nested NEW: expected VacBunNested, VacBunNestedEmpty; read {sorted(x[0] for x in nv['new'])}")
+        if {x[0] for x in nv["new"]} != {"VacBunNested", "VacBunNestedEmpty", "VacBunTy"}:
+            bad.append(f"nested NEW: expected VacBunNested, VacBunNestedEmpty, VacBunTy; read {sorted(x[0] for x in nv['new'])}")
         if {x[0] for x in nv["alarms"]} != {"VacBunNestedEmpty"}:
             bad.append(f"nested ALARM: expected VacBunNestedEmpty; read {sorted(x[0] for x in nv['alarms'])}")
     else:

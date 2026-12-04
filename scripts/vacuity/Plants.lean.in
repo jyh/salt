@@ -166,3 +166,7 @@ def VacBunNestedEmpty (n : Nat) : Prop := n < 0
 theorem vacBun_refNestedEmpty (n : Nat) : ¬ VacBunNestedEmpty n := Nat.not_lt_zero n
 theorem vacPlant_nestedAlarm : ∃ c : Nat, c = c ∧ ((∀ m : Nat, VacBunNestedEmpty m) → c = 0) :=
   ⟨0, rfl, fun _ => rfl⟩
+-- An ∃ whose witness is a TYPE (kent's LOW on #932): the antecedent's binder type is that witness, so its head must
+-- be read INSIDE the witness's scope; read outside it, `isProp` met an unknown free variable and the theorem read FAIL.
+def VacBunTy {T : Type} (x : T) : Prop := False
+theorem vacPlant_nestedFvar : ∃ T : Type, T = T ∧ ((∀ x : T, VacBunTy x) → True) := ⟨Nat, rfl, fun _ => trivial⟩
