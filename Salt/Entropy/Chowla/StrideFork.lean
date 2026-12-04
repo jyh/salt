@@ -621,7 +621,7 @@ theorem mrtUniformityXiH_eq_xiAff_one_zero (h : ℕ) (R : ChowlaRegime) (hR1 : R
     exact hk
 
 /-- **F1-D4 (class B) — the `(1, 0)` compat for the `L²` door.**  As F1-D3 with
-`MRTUniformityXiL2H` (`ShiftFork.lean:538`). -/
+`MRTUniformityXiL2H` (`ShiftFork.lean:545`). -/
 theorem mrtUniformityXiL2H_eq_xiL2Aff_one_zero (h : ℕ) (R : ChowlaRegime) (hR1 : R.a = 1)
     (ρ : ℝ) :
     MRTUniformityXiL2H h R ρ

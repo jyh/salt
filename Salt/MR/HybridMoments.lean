@@ -44,7 +44,7 @@ majorant `shiu_moment_sq` byte-matches KMT's `g`) — are **character-blind** an
 consumed verbatim at the twisted data.  What the twist needs is exactly one algebraic
 fact: `χ̄` is completely multiplicative, so twisting commutes with the `ℓ`-fold
 Dirichlet convolution.  That law is wave P-1's `pmul_mul_of_twist`
-(`LambdaRateTwisted.lean:153`), and §2 instantiates it (`chiBarAf`, `pmul_pow_of_twist`,
+(`LambdaRateTwisted.lean:205`), and §2 instantiates it (`chiBarAf`, `pmul_pow_of_twist`,
 `multShiuCoeff_chiBar`).
 
 **The `(ℓ+1)!²` route taken: the sharper `ℓ!²`.**  KMT's printed factor is `(ℓ+1)!²`;
