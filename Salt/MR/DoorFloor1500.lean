@@ -26,7 +26,7 @@ and the scale arithmetic behind the threshold moves with it:
 The `δ₀`-hypothesis of the door-floor arm moves `6250000^{-5/4} ≈ 3·10⁻⁹` ↦
 `36000000^{-5/4} ≈ 3.6·10⁻¹⁰`, still ~39 orders above the spine's `δ₀ ≈ 2·10⁻⁴⁹`.
 
-**Everything here is ADDITIVE.**  The landed `B₅ = 5` forms (`DoorFloor.lean:180/200/214`,
+**Everything here is ADDITIVE.**  The landed `B₅ = 5` forms (`DoorFloor.lean:200/220/234`,
 `DoorDischarge.lean:42`, `RegimeHead.lean:369`, and `LandauL1.lean`'s three in-statement
 `w = 5` sites) are untouched and stay as the historical record; this file adds their
 `B₅ = 12` twins, plus two stones the sweep newly needs:

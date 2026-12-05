@@ -108,7 +108,7 @@ cutoff in `TypeII`), the whole sum is bounded by the per-block sum over
 `Icc lo (Nat.log 2 (b-1))`, given a per-block bound `hblock` (the motive hole).
 
 `TypeII.typeII_disc_reduce`'s inner `sum_fiberwise_of_maps_to hmaps` into
-`Icc imin I` (`Salt/BV/TypeII.lean:411`) is exactly this, with `lo = imin`. -/
+`Icc imin I` (`Salt/BV/TypeII.lean:464`) is exactly this, with `lo = imin`. -/
 theorem dyadic_cover_sum_le {S : Finset ℕ} {a b lo : ℕ} (hS : S ⊆ Finset.Icc a b)
     (hlo : ∀ f ∈ S, lo ≤ Nat.log 2 (f - 1)) (g : ℕ → ℝ) (B : ℕ → ℝ)
     (hblock : ∀ i ∈ Finset.Icc lo (Nat.log 2 (b - 1)),
