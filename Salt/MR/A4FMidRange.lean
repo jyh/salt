@@ -445,7 +445,11 @@ theorem mrt_mid_range_34 :
 /-! ## The far-arm wiring through the landed Y-parametric composer -/
 
 /-- **The θ = 2/3 far arm, UNCONDITIONAL** — `mrtA4ii_far_of_named_splitting` with its named
-hypothesis discharged. -/
+hypothesis discharged.
+
+**⟦FREE CONSTANT⟧** The `∃ C` stands after every variable, so this conclusion alone bounds nothing:
+any `C ≥ M − 2·D` meets `(1/2)·(M − C) ≤ D`. The estimate with its constant outside the
+quantifiers is `mrtShortSegmentSplitting_holds`. -/
 theorem mrtA4ii_far_mid_unconditional
     (f : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (𝒥 : Finset ℕ) (X t t₁ ε : ℝ)
     (hf : ∀ n, ‖f n‖ ≤ 1) (hε : 0 < ε) (hXe : Real.exp 1 ≤ X)
@@ -461,7 +465,11 @@ theorem mrtA4ii_far_mid_unconditional
     hf hε hXe hlo hhi hmin
 
 /-- **The θ = 3/4 far arm, UNCONDITIONAL** — the 3/4 instance through the landed
-`Y`-parametric composer `mrtA4ii_far_of_either_estimate`. -/
+`Y`-parametric composer `mrtA4ii_far_of_either_estimate`.
+
+**⟦FREE CONSTANT⟧** The `∃ C` stands after every variable, so this conclusion alone bounds nothing:
+any `C ≥ M − 2·D` meets `(1/2)·(M − C) ≤ D`. The far arm with `C` outside the quantifiers is
+`mrtA4ii_far34_C` (`A4FThreshold.lean`). -/
 theorem mrtA4ii_far_mid34_unconditional
     (f : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (𝒥 : Finset ℕ) (X t t₁ ε : ℝ)
     (hf : ∀ n, ‖f n‖ ≤ 1) (hε : 0 < ε) (hXe : Real.exp 1 ≤ X)

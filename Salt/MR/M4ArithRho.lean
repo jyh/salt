@@ -927,7 +927,7 @@ therefore now a duplicate; being private it cannot collide, and removing it is a
 call, not an executor's — nothing downstream reads it but this file. -/
 
 set_option linter.unusedVariables false in
-/-- `doorGrade_summand2_priced_rho` (:283), at the lever.  `a2Level1 M` is LEVEL 1, so the
+/-- `doorGrade_summand2_priced_rho` (:308), at the lever.  `a2Level1 M` is LEVEL 1, so the
 statement does not move; the twin exists for uniformity of the family's shape. -/
 theorem doorGrade_summand2_priced_rho_gk (K : ℕ) {M H : ℕ} {ρ : ℝ} (hρ : 0 < ρ) (hM : 1 ≤ M)
     (hanchor : 14 * Real.log (Real.log (H : ℝ)) + Real.log (1 / ρ) + 33
@@ -935,7 +935,7 @@ theorem doorGrade_summand2_priced_rho_gk (K : ℕ) {M H : ℕ} {ρ : ℝ} (hρ :
     1787702400 * a2Level1 M * Real.exp (14 * Real.log (Real.log (H : ℝ))) ≤ ρ / 8 :=
   doorGrade_summand2_priced_rho hρ hM hanchor
 
-/-- `a2DoorGrade_priced_rho` (:470), at the lever.  `a2DoorGrade_gk` is the landed grade under
+/-- `a2DoorGrade_priced_rho` (:495), at the lever.  `a2DoorGrade_gk` is the landed grade under
 a levered name (`M4Assembly.a2DoorGrade_gk_eq`), so the pricing carries over unchanged. -/
 theorem a2DoorGrade_priced_rho_gk (K : ℕ) {M H j : ℕ} {X C₁ M₀ Kar ρ : ℝ}
     (hfr : DoorArithFrameRho M H j X C₁ M₀ Kar ρ) :
@@ -943,7 +943,7 @@ theorem a2DoorGrade_priced_rho_gk (K : ℕ) {M H j : ℕ} {X C₁ M₀ Kar ρ : 
   rw [a2DoorGrade_gk_eq]
   exact a2DoorGrade_priced_rho hfr
 
-/-- `m4_arith_henv_rho` (:518), at the lever. -/
+/-- `m4_arith_henv_rho` (:543), at the lever. -/
 theorem m4_arith_henv_rho_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {C₁ M₀ : ℕ → ℝ} {Kar ρ : ℝ}
     (harith : ∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
       DoorArithFrameRho M H j (((A + s : ℕ)) : ℝ) (C₁ (A + s)) (M₀ (A + s)) Kar ρ) :
@@ -982,7 +982,7 @@ private theorem doorGradeGated_bridge_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} 
   refine le_trans (mul_le_mul_of_nonneg_right hφarc hG0) ?_
   exact henv H L q j A s hb
 
-/-- `m4_chiSummedFreeRow_of_doorArithRho` (:617), at the lever. -/
+/-- `m4_chiSummedFreeRow_of_doorArithRho` (:651), at the lever. -/
 theorem m4_chiSummedFreeRow_of_doorArithRho_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
     {Cs Ccc C₁ M₀ ε : ℕ → ℝ} {Kar ρ : ℝ}
     (hM : 1 ≤ M)
@@ -1017,7 +1017,7 @@ theorem m4_chiSummedFreeRow_of_doorArithRho_gk (K : ℕ) {R : ChowlaRegime} {M :
     hF.ceil5 (hrows H L q j A s hbb) (hband H L q j A s hbb) hF.gP1 hF.gRows
     ⟨hF.eps_lo, hF.eps_hi⟩ hF.L4096
 
-/-- `m4_arith_door_exit_rho` (:793), at the lever.  ⟦ii⟧ and ⟦iii⟧ are `G`-FREE and are the
+/-- `m4_arith_door_exit_rho` (:827), at the lever.  ⟦ii⟧ and ⟦iii⟧ are `G`-FREE and are the
 landed statements verbatim; only ⟦i⟧ moves. -/
 theorem m4_arith_door_exit_rho_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
     {Cs Ccc C₁ M₀ ε : ℕ → ℝ} {Kar ρ δ₀ : ℝ}
@@ -1054,7 +1054,7 @@ theorem m4_arith_door_exit_rho_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
   obtain ⟨hL0, hlam⟩ := hHreg H hlo hhi
   exact m4_arith_rs_ceiling_met_rho hρ hρδ hL0 hlam
 
-/-- `m4_arith_door_exit_of_delta` (:831), at the lever. -/
+/-- `m4_arith_door_exit_of_delta` (:865), at the lever. -/
 theorem m4_arith_door_exit_of_delta_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
     {Cs Ccc C₁ M₀ ε : ℕ → ℝ} {Kar δ₀ : ℝ}
     (hM : 1 ≤ M) (hδ₀ : 0 < δ₀)

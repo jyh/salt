@@ -868,7 +868,7 @@ the ⟦PROVISIONAL⟧ tag below is DISCHARGED: these three are the canonical min
 back into `M4Assembly` is a one-commit maestro decision, not an executor's; nothing
 downstream is missing either way.
 
-⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_end` (:824) was banked BLOCKED on
+⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_end` (:815) was banked BLOCKED on
 `M4Assembly.DoorFuseFrame_gk` and `M4Assembly.m4_chiFreeRowSq_sum_at_door_gk`.  Both exist
 now, and the twin is landed in `§GK.wire` below — one `exact`, as predicted.
 (`DoorFuseFrame` moves ONLY through its `gRows` field, `ThmA2.a2RowsSum M Xd`; its `gP1`
@@ -1091,7 +1091,7 @@ with those names substituted.  `hK : K ≤ 1.7·10⁸` is the slot supplier's fr
 condition, inherited. -/
 
 /-- **⟦ITEM 11⟧ AT THE ASSEMBLY WIRE, AT THE LEVER** —
-`m4_chiSummedFreeRow_of_doorAssembly_end` (:824). -/
+`m4_chiSummedFreeRow_of_doorAssembly_end` (:815). -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_end_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Ct Cp : ℝ, 0 < Ct ∧ 0 < Cp ∧
       ∀ (R : ChowlaRegime) (M : ℕ) (C₁ M₀ ε : ℕ → ℝ) (RSbig : ℕ → ℕ → ℝ)

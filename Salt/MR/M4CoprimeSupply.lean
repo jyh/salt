@@ -822,13 +822,13 @@ ONE deviation, forced by the import graph: `M4DoorRow.norm_doorChiCoeff_le_one`'
 -/
 
 /-- A sieved χ-twisted window sum at the lever is bounded by its window length —
-`norm_sum_doorSievedWindow_le` (:105). -/
+`norm_sum_doorSievedWindow_le` (:125). -/
 theorem norm_sum_doorSievedWindow_le_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M Kw n : ℕ) :
     ‖∑ m ∈ doorSievedWindow_gk K M Kw n, liouChi χ m‖ ≤ (Kw : ℝ) :=
   norm_sum_doorWinAZ_le (Adoor M) (s13GK K M) χ M Kw n
 
 /-- The levered χ-twisted sub-window sup is bounded by the window length —
-`doorChiSup_le_len` (:123). -/
+`doorChiSup_le_len` (:131). -/
 theorem doorChiSup_le_len_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M L n : ℕ) :
     doorChiSup_gk K χ M L n ≤ (L : ℝ) := by
   unfold doorChiSup_gk
@@ -837,7 +837,7 @@ theorem doorChiSup_le_len_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q)
     (by exact_mod_cast (Finset.mem_Icc.mp hK).2)
 
 /-- **THE χ-UNIFORM FREE BLOCK MEAN SQUARE, NARROWED, AT THE LEVER** —
-`M4CoprimeChiBlockMeanSqN` (:142). -/
+`M4CoprimeChiBlockMeanSqN` (:150). -/
 def M4CoprimeChiBlockMeanSqN_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → (H : ℝ) ≤ arcDen 12 H * (L : ℝ) →
     ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H → ∀ χ : DirichletCharacter ℂ q,
@@ -845,7 +845,7 @@ def M4CoprimeChiBlockMeanSqN_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : �
         ∑ n ∈ Finset.Ioc A B, (doorChiSup_gk K χ M L n) ^ 2 ≤ Bcl H * (L : ℝ) ^ 2 * (A : ℝ)
 
 /-- **THE ANTI-VACUITY WITNESS AT THE LEVER** —
-`m4_coprimeChiBlockMeanSqN_trivial` (:152). -/
+`m4_coprimeChiBlockMeanSqN_trivial` (:168). -/
 theorem m4_coprimeChiBlockMeanSqN_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
     M4CoprimeChiBlockMeanSqN_gk K R M (fun _ => 5) := by
   intro _ _ _ L _ _ q _ _ χ A B hA hfit
@@ -868,7 +868,7 @@ theorem m4_coprimeChiBlockMeanSqN_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : �
   nlinarith only [hc, hsum, sq_nonneg ↑L]
 
 /-- **⟦W2⟧ THE χ-REDUCTION AT THE FREE BLOCK, AT THE LEVER** —
-`m4_coprimeMeanSqN_of_chiMeanSqN` (:178). -/
+`m4_coprimeMeanSqN_of_chiMeanSqN` (:194). -/
 theorem m4_coprimeMeanSqN_of_chiMeanSqN_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {Bcl : ℕ → ℝ}
     (hchi : M4CoprimeChiBlockMeanSqN_gk K R M Bcl) : M4CoprimeBlockMeanSqN_gk K R M Bcl := by
   intro H hlo hhi L hLH hnar q hq hqQ r _ hcop A B hA hfit
@@ -897,7 +897,7 @@ theorem m4_coprimeMeanSqN_of_chiMeanSqN_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ
   refine hstep1.trans ?_
   exact inv_totient_sum_le (fun χ => hchi H hlo hhi L hLH hnar q hq hqQ χ A B hA hfit)
 
-/-- **THE FREE-BASE ROW INPUT AT THE LEVER** — `M4ChiFreeRowMeanSq` (:230). -/
+/-- **THE FREE-BASE ROW INPUT AT THE LEVER** — `M4ChiFreeRowMeanSq` (:246). -/
 def M4ChiFreeRowMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (MS : ℕ → ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
     (q : ℝ) ≤ arcDen 12 H → ∀ χ : DirichletCharacter ℂ q, ∀ j ≤ Nat.log 2 L,
@@ -910,7 +910,7 @@ def M4ChiFreeRowMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (MS : ℕ → �
           ≤ MS j H
 
 /-- **THE FREE SHIFTED FIXED-LENGTH DATUM AT THE LEVER** —
-`M4ChiFreeShiftBlockMeanSq` (:249). -/
+`M4ChiFreeShiftBlockMeanSq` (:296). -/
 def M4ChiFreeShiftBlockMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (F : ℕ → ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
     (q : ℝ) ≤ arcDen 12 H → ∀ χ : DirichletCharacter ℂ q, ∀ j ≤ Nat.log 2 L, ∀ s ≤ L,
@@ -921,7 +921,7 @@ def M4ChiFreeShiftBlockMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (F : ℕ
             + (2 * F j H + 8) * ((2 ^ j : ℕ) : ℝ) ^ 2
 
 /-- **ANTI-VACUITY** for the levered free shifted family —
-`m4_chiFreeShiftBlock_trivial` (:262). -/
+`m4_chiFreeShiftBlock_trivial` (:320). -/
 theorem m4_chiFreeShiftBlock_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
     M4ChiFreeShiftBlockMeanSq_gk K R M (fun _ _ => 1) := by
   intro _ _ _ L _ q _ _ χ j _ s _ A B hA hL4 hfit
@@ -940,14 +940,14 @@ theorem m4_chiFreeShiftBlock_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
   nlinarith only [hcast, sq_nonneg ↑(2 ^ j), sq_nonneg ↑(2 ^ j)]
 
 /-- **⟦W3⟧ THE FREE SHIFTED BRIDGE AT THE LEVER** —
-`m4_chiFreeShiftBlock_of_freeRow` (:291). -/
+`m4_chiFreeShiftBlock_of_freeRow` (:424). -/
 theorem m4_chiFreeShiftBlock_of_freeRow_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {MS : ℕ → ℕ → ℝ}
     (hrow : M4ChiFreeRowMeanSq_gk K R M MS) :
     M4ChiFreeShiftBlockMeanSq_gk K R M (fun j H => 2 * MS j H) :=
   m4_chiFreeShiftBlock_of_freeRow_AZ (Adoor M) (s13GK K M) hrow
 
 /-- **⟦W4⟧ THE FREE MAXIMAL STEP AT THE LEVER** —
-`m4_coprimeChiN_of_freeShiftBlock` (:422). -/
+`m4_coprimeChiN_of_freeShiftBlock` (:765). -/
 theorem m4_coprimeChiN_of_freeShiftBlock_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {F : ℕ → ℕ → ℝ}
     {Fan Ftr : ℕ → ℝ} (j₀ : ℕ)
     (hFan0 : ∀ H : ℕ, 0 ≤ Fan H) (hFtr0 : ∀ H : ℕ, 0 ≤ Ftr H)
@@ -960,7 +960,7 @@ theorem m4_coprimeChiN_of_freeShiftBlock_gk (K : ℕ) {R : ChowlaRegime} {M : �
   m4_coprimeChiN_of_freeShiftBlock_AZ (Adoor M) (s13GK K M)
     j₀ hFan0 hFtr0 han hG1 hG2 harc8 hfix
 
-/-- **THE COPRIME-SUPPLY ARM, SUPPLIED, AT THE LEVER** — `m4_coprimeN_supplied` (:760). -/
+/-- **THE COPRIME-SUPPLY ARM, SUPPLIED, AT THE LEVER** — `m4_coprimeN_supplied` (:792). -/
 theorem m4_coprimeN_supplied_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {MS : ℕ → ℕ → ℝ}
     {MSan MStr : ℕ → ℝ} (j₀ : ℕ)
     (hMSan0 : ∀ H : ℕ, 0 ≤ MSan H) (hMStr0 : ∀ H : ℕ, 0 ≤ MStr H)

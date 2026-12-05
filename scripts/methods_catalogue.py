@@ -15,6 +15,8 @@ DELIVERABLE A -- HYPOTHESIS STATUS. For every corpus Prop-valued name P (item 1'
               `(hp : p.Prime)`) is GUARDED, and so
               is one that instantiates P at an argument that is not a name it binds (`theorem : P 3`,
               `theorem (n) : P (n + 1)`, `theorem : P chi4`): it shows P at those arguments only.
+              A declaration in an INHABITANT file (`INHABITANT_FILES`: O114's vacuity witnesses) never
+              discharges: it is listed as a WITNESS of P (P holds at a point chosen to be satisfiable).
   STRUCTURAL  (HEURISTIC, rule printed as data) P hangs as a binder head on >= 1 audited
               conditional result AND P's definition body passes STRUCTURAL_RULE.
   OPEN        neither.
@@ -318,6 +320,9 @@ def witness_heads(d, props):
 
 
 PRODUCER_KWS = ("theorem", "lemma", "def", "abbrev", "instance", "opaque", "irreducible_def")
+# Files whose unconditional producers are INHABITANTS, never discharges (data, a CHOICE): O114's vacuity
+# witnesses show a bundle satisfiable at a point chosen for that purpose, not at any consumer's arguments.
+INHABITANT_FILES = ("Salt/MR/VacuityWitnesses.lean",)
 
 
 def def_body(d, decls):
@@ -457,7 +462,10 @@ def hypothesis_status(decls, props, audited, kinds, hyps):
             for P in ws: witness[P].append(n)
         for P in hs:
             if P == n: continue
-            if k == "unconditional": producers[P].append((n, guarded))
+            if k == "unconditional":
+                if d.path in INHABITANT_FILES:                 # an inhabitant: a witness, never a discharge
+                    if n not in witness[P]: witness[P].append(n)
+                else: producers[P].append((n, guarded))
             elif k == "conditional": cond_producers[P].append(n)
     hang = defaultdict(list)
     for n in audited:
@@ -716,6 +724,11 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("- **An `∃`-headed conclusion never discharges** (its head is `∃`); `∃ w, … ∧ P w` is reported as an "
              "∃-WITNESS producer beside the OPEN row instead. Whether it discharges a given consumer depends on how the "
              "consumer quantifies P's parameters — a question this parser does not answer.")
+    L.append("- **A declaration in an INHABITANT file never discharges** (%s, a CHOICE: O114's vacuity witnesses). "
+             "It shows P satisfiable at a point chosen for that purpose, not at any consumer's arguments, so it is "
+             "listed as a WITNESS of P (the same column as the `∃`-witness producers) and P keeps the status its other "
+             "producers give it. A file is matched by its path; a witness moved to another file discharges again."
+             % ", ".join("`%s`" % f for f in INHABITANT_FILES))
     L.append("- **A producer's own KIND is item 1's classifier:** a theorem with a corpus-Prop binder is conditional "
              "and does NOT discharge (it is listed as a conditional producer: a REDUCTION, not a proof).")
     L.append("- **STRUCTURAL is a HEURISTIC** (rule below, as data). It only separates benign predicates "
@@ -792,7 +805,12 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
 
     def prod_cell(P):
         ps = prod.get(P, [])
-        if not ps: return "—"
+        if not ps:                                   # no producer: name a witness (∃ / inhabitant) if one exists
+            ws = B["witness"].get(P, [])
+            if not ws: return "—"
+            d = decls[ws[0]]
+            return rc.md_escape("— · witness `%s` (%s:%d)%s" % (ws[0], d.path, d.line,
+                                                                 " +%d" % (len(ws) - 1) if len(ws) > 1 else ""))
         out = []
         for n, g in ps[:3]:
             d = decls[n]
@@ -804,11 +822,11 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("## THE O2 PAYOFF TABLE — OPEN hypotheses ranked by hang-count")
     L.append("")
     L.append("Which single unproved Prop, if proved, unlocks the most audited results. `cond. producers` = corpus "
-             "theorems that REDUCE it to other hypotheses. `∃-witness producers` = unconditional theorems proving "
-             "`∃ w, … P w …`: P holds at SOME parameter, which is not a discharge under the head rule — read them "
-             "before ranking P as unproved.")
+             "theorems that REDUCE it to other hypotheses. `witnesses (∃ / inhabitant)` = unconditional theorems proving "
+             "`∃ w, … P w …`, or an inhabitant `P args` declared in an INHABITANT file: P holds at SOME parameter, "
+             "which is not a discharge — read them before ranking P as unproved.")
     L.append("")
-    L.append("| rank | hypothesis | hang count | cond. producers | ∃-witness producers | defined at |")
+    L.append("| rank | hypothesis | hang count | cond. producers | witnesses (∃ / inhabitant) | defined at |")
     L.append("|---|---|---|---|---|---|")
     opens = sorted((P for P in st if st[P] == "OPEN" and hang.get(P)), key=lambda P: (-len(hang[P]), P))
     for i, P in enumerate(opens, 1):
@@ -959,6 +977,7 @@ structure HFrame (X j : ℕ) : Prop where
   h_four : 4 ≤ 2 ^ j ∧ j ≠ 0
   gate : HGate (X : ℝ) (2 * (X : ℝ))
 def HSock (b : ℕ → ℕ) (R : ℕ) : Prop := ∀ n : ℕ, n ≤ R → fxw (b n) ≤ R
+def HInh (c : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + c
 end Salt.Fx
 ''',
     "Salt/LS/Fx.lean": '''
@@ -1008,6 +1027,11 @@ theorem free_o (n : ℕ) : ∃ c : ℝ, 0 < c ∧ c * 0 ≤ (n : ℝ) := ⟨1, o
 theorem free_u (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C + 1 := ⟨n, Nat.cast_nonneg n, by linarith⟩
 end Salt.Fx
 ''',
+    "Salt/MR/VacuityWitnesses.lean": '''
+namespace Salt.Fx
+theorem hinh_at : HInh 0 := fun x => ⟨x + 1, by omega⟩
+end Salt.Fx
+''',
     "Salt/Fx/All.lean": '''
 #audit_axioms Salt.Fx.top_a Salt.Fx.top_b Salt.Fx.top_c Salt.Fx.top_d Salt.Fx.top_e
 #audit_axioms Salt.Entropy.ent_uses_ls Salt.LS.ls_core Salt.Entropy.ent_core Salt.Fx.hdis_holds
@@ -1032,7 +1056,9 @@ EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HPt": "DISCHARGED",
                  "Salt.Fx.HCondProd": "FRAME", "Salt.Fx.HOpen": "OPEN", "Salt.Fx.HStruct": "STRUCTURAL",
                  "Salt.Fx.HNested": "FRAME", "Salt.Fx.HWit": "FRAME",
                  # FRAME (O13): a structure frame by fixpoint through a gate, and a socket that must NOT be FRAME
-                 "Salt.Fx.HGate": "FRAME", "Salt.Fx.HFrame": "FRAME", "Salt.Fx.HSock": "OPEN"}
+                 "Salt.Fx.HGate": "FRAME", "Salt.Fx.HFrame": "FRAME", "Salt.Fx.HSock": "OPEN",
+                 # an inhabitant in an INHABITANT file (O114's witnesses) is a witness, never a discharge
+                 "Salt.Fx.HInh": "OPEN"}
 FI = {f: i for i, (f, _) in enumerate(FAMILIES)}
 ENT, LS = 1 << FI["entropy decrement"], 1 << FI["large sieve"]
 EXPECT_GRAPH = {  # name -> (direct family mask, transitive family mask, transitive in-degree)
@@ -1088,6 +1114,10 @@ def check_fixture(fx, families=None) -> list:
         errs.append("HPt producers %s" % B["producers"].get("Salt.Fx.HPt"))
     if B["condp"].get("Salt.Fx.HCondProd") != ["Salt.Fx.cp"]: errs.append("HCondProd cond producers")
     if B["witness"].get("Salt.Fx.HWit") != ["Salt.Fx.wit"]: errs.append("HWit witness %s" % B["witness"].get("Salt.Fx.HWit"))
+    if B["witness"].get("Salt.Fx.HInh") != ["Salt.Fx.hinh_at"]: errs.append("HInh witness %s" % B["witness"].get("Salt.Fx.HInh"))
+    page, _ = render(B, "fixture", "fixture")       # the witness is NAMED on the page where no producer is
+    if "| `Salt.Fx.HInh` | OPEN | — · witness `Salt.Fx.hinh_at` (Salt/MR/VacuityWitnesses.lean:" not in page:
+        errs.append("HInh row does not name its witness")
     if len(B["hang"].get("Salt.Fx.HOpen", [])) != 2: errs.append("HOpen hang %s" % B["hang"].get("Salt.Fx.HOpen"))
     for n, (dm, tm, deg) in EXPECT_GRAPH.items():
         r = B["results"].get(n)
@@ -1140,6 +1170,8 @@ MUTANTS = [
      "end Salt.Fx", "theorem hopen_holds : HOpen := fun x => ⟨x + 1, Nat.lt_succ_self x⟩\nend Salt.Fx", None),
     ("A STRUCTURAL body rule: quantifier unbounded", "Salt/Fx/Defs.lean",
      "∀ n ∈ A, n ≠ 0", "∀ n, n ∈ A → n ≠ 0 ∧ ∃ m, m < n", None),
+    ("A INHABITANT file: the same inhabitant declared in an ordinary module", "Salt/Fx/Main.lean",
+     "end Salt.Fx", "theorem hinh_main : HInh 0 := fun x => ⟨x + 1, by omega⟩\nend Salt.Fx", None),
     ("A ∃ exclusion: witness producer becomes direct", "Salt/Fx/Main.lean",
      "wit : ∃ c : ℕ, 0 ≤ c ∧ HWit c", "wit : HWit 0", None),
     ("A STRUCTURAL (vi): body calls a corpus function", "Salt/Fx/Defs.lean",
