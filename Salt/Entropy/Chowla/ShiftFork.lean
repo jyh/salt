@@ -18,7 +18,7 @@ here edits a landed statement; the compat lemmas pin the landed objects as the
   `one_mul` rewrite.
 * `MRTUniformityXiH h` — the `Ξ`-restricted MRT door over `bigXiH h`, with the
   door's frequency `α` **UNTWISTED**: the seam consumes the surviving DFT factor
-  at `−ξ.val/H` (`Theorem23Shell.lean:188-193`), so the twist lives ONLY in the
+  at `−ξ.val/H` (`Theorem23Shell.lean:189-194`), so the twist lives ONLY in the
   membership predicate of `bigXiH`.  Twisting the door's `α` would be a silent
   statement error that survives elaboration and kills the terminal at assembly.
 * `bigXiH_card_le_gcd_mul` / `bigXiH_bounded` — the fiber bound
@@ -79,7 +79,7 @@ theorem logChowla2Fails_eq_logChowlaFails_one :
 
 THE TWIST LIVES HERE AND ONLY HERE.  At shift `h` only WHICH frequencies are
 large-spectrum moves; the DFT factor that survives the circle-method estimate
-stays at the untwisted `ξ` (`Theorem23Shell.lean:188-193`).  The twist is spelled
+stays at the untwisted `ξ` (`Theorem23Shell.lean:189-194`).  The twist is spelled
 in `ZMod H` — `(h : ZMod H) * ξ` — so that `mem_bigXiH_iff` is a definitional
 unfolding rather than a periodicity argument.
 
@@ -396,7 +396,7 @@ theorem bigXiH_eq_twistFilter (h : ℕ) (eps : ℚ) (H : ℕ) [NeZero H] :
 Every byte of the conclusion matches the landed estimate's except two: the correlation's
 offset is `p·h` rather than `p`, and the Fourier mass is summed over `bigXiH h eps H`
 rather than `bigXi eps H`.  The DFT factor itself stays at the UNTWISTED `ξ` — that is the
-seam's spelling (`Theorem23Shell.lean:188-193`), and it is why the twist can live in the
+seam's spelling (`Theorem23Shell.lean:189-194`), and it is why the twist can live in the
 membership predicate alone.
 
 The constant is `h·(1 + 2·C₀)` and `0 < h` is consumed for it (and, at `H = 1`, for the
@@ -564,7 +564,7 @@ theorem mrtUniformityXiL2_eq_xiL2H_one (R : ChowlaRegime) (ρ : ℝ) :
     exact hd H hlo hhi
 
 /-- **The Ξ-summed `L²` MRT seam at shift `h`** — the clone of
-`contradiction_of_mrtDoorXiL2` (`MRTDoor.lean:200-208`) with the summation set swapped for
+`contradiction_of_mrtDoorXiL2` (`MRTDoor.lean:205-213`) with the summation set swapped for
 `bigXiH h R.eps H`.  The chain is unchanged: `c₀ε ≤ (the summed L² door object) ≤ ρ < c₀ε`.
 
 Absent here exactly as in the landed `L²` seam: no `K`, no `|Ξ| ≤ K` hypothesis, no

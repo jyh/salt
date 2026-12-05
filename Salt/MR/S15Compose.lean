@@ -47,7 +47,7 @@ its SIXTEEN residue binders as the landed supply allows, naming every survivor e
 | 6 | `hbf` | `doorBaseFrame_at_socket` | `M4AssemblyFrames.lean` |
 | 7 | `hgP1` | `s15_gP1_of_budget` (CONST-VERDICT §C) | §1 below |
 | 8 | `hgRows` | `s15_gRows_const_at_socket` (CONST-VERDICT §H) | §1 below |
-| 9 | `hthr` | `s12c_eps_threshold_at_socket` | `S12ConstCompose.lean:247` |
+| 9 | `hthr` | `s12c_eps_threshold_at_socket` | `S12ConstCompose.lean:259` |
 | 10 | `_heps293` | `s15_heps293_at_socket` (CONST-VERDICT §F) | §1 below |
 | 11 | `hband4096` | `s15_hband4096_at_socket` (CONST-VERDICT §F) | §1 below |
 | 12 | `_hepsr` | `s13_theta293_margin_lo` + `le_rfl` | `S13MSelect2.lean:66` |
@@ -883,7 +883,11 @@ keeps the road's own `g R.Hhi R.ω ≤ R.x` conjunct — which is what §6 needs
 `S15Sel` is a statement about a scale the CALLER chose, not about an opaque one.
 
 ⟦WHAT IS CARRIED⟧ `S15Sel` (§4) and `S13BandGate` (`S13BandBase.lean:481`) — nine plus five
-explicit inequalities — and `S15CrossingBound`.  Nothing else. -/
+explicit inequalities — and `S15CrossingBound`.  Nothing else.
+
+**⟦SUPERSEDED⟧** Superseded by `logChowla2_conditional_graded`. Here `C'` is chosen after `M` and
+stands in the antecedent, and the supply that meets that antecedent at every `C'` is empty
+(`S15Supply_empty`). -/
 theorem logChowla2_conditional :
     ∃ (ε : ℚ) (Cg K δ₀ Ct : ℝ) (x₀ Hcap : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < K ∧ 0 < δ₀ ∧ 0 < Ct ∧
@@ -975,15 +979,50 @@ band register at EVERY positive `C'`.
 cover whatever `C'` the band wire then produces.  `S11HoistGrade.s11_grade_absorption` closes
 exactly this at the GRADED wire (`m4_fuse_hband_of_bandBase_graded`, `C' ≤ Cb·M^{2.1}`, `Cb`
 in the top block) — which the landed const twin does not consume.  A const twin re-cut at the
-graded wire would remove this `∀ C'` and nothing else. -/
+graded wire would remove this `∀ C'` and nothing else.
+
+**⟦SUPERSEDED, AND EMPTY⟧** Superseded by `S15SupplyGraded`. This supply has no inhabitant at any
+constants and any regime (`S15Supply_empty`): the third conjunct asks `8 * C' ≤ E` of every
+positive `C'` at one real `E`. -/
 def S15Supply (Cg δ₀ Ct ρ : ℝ) (x₀ : ℕ) (R : ChowlaRegime) : Prop :=
   ∃ M : ℕ, S15Sel Cg δ₀ Ct ρ x₀ R M ∧ S15CrossingBound R M ∧
     ∀ C' : ℝ, 0 < C' → 8 * C' ≤ (Real.log 2 * ((doorRowFloor M : ℕ) : ℝ))
       ^ (s13Aexp + (-(1 : ℝ) / 2 + 1 / 1000))
 
+/-- No real number is at least `8 * C'` for every positive `C'`. -/
+theorem no_bound_on_all_pos (E : ℝ) : ¬ ∀ C' : ℝ, 0 < C' → 8 * C' ≤ E := by
+  intro h
+  have h1 := h (|E| + 1) (by positivity)
+  have h2 := le_abs_self E
+  have h3 := abs_nonneg E
+  linarith
+
+/-- `S15Supply` has no inhabitant, at any constants and any regime: its third conjunct asks
+`8 * C' ≤ E` of every positive `C'` at one real `E`. -/
+theorem S15Supply_empty (Cg δ₀ Ct ρ : ℝ) (x₀ : ℕ) (R : ChowlaRegime) :
+    ¬ S15Supply Cg δ₀ Ct ρ x₀ R := by
+  rintro ⟨M, -, -, h⟩
+  exact no_bound_on_all_pos _ h
+
+/-- A regime exists: the one `logChowla2_conditional` returns at its own floor. -/
+theorem chowlaRegime_nonempty : Nonempty ChowlaRegime := by
+  obtain ⟨_, _, _, _, _, _, Hcap, -, -, -, -, -, hbody⟩ := logChowla2_conditional
+  obtain ⟨R, -⟩ := hbody (max Hcap (max arcFloor36 loglogFloor50)) (fun _ _ => 0) le_rfl
+  exact ⟨R⟩
+
+/-- The hypothesis of `logChowla2_witnessed_scale_conditional` is false at every constant:
+`S15Supply_empty` at the regime `chowlaRegime_nonempty` gives. -/
+theorem S15Supply_not_forall (Cg δ₀ Ct ρ : ℝ) (x₀ : ℕ) :
+    ¬ ∀ R : ChowlaRegime, S15Supply Cg δ₀ Ct ρ x₀ R := fun h =>
+  S15Supply_empty Cg δ₀ Ct ρ x₀ chowlaRegime_nonempty.some (h _)
+
 /-- **⟦THE WITNESSED-SCALE STATEMENT, ON THE REGISTER⟧**
 (`logChowla2_witnessed_scale_conditional`) — `LogChowla2WitnessedScale` follows from the
-register supply alone, at the road's own constants. -/
+register supply alone, at the road's own constants.
+
+**⟦SUPERSEDED, AND VACUOUS⟧** Superseded by `logChowla2_witnessed_scale_conditional_graded`. The
+hypothesis `∀ R, S15Supply … R` is false at every constant (`S15Supply_not_forall`), so this
+implication carries nothing. -/
 theorem logChowla2_witnessed_scale_conditional :
     ∃ (Cg K δ₀ Ct : ℝ) (x₀ : ℕ), 1 ≤ Cg ∧ 0 < K ∧ 0 < δ₀ ∧ 0 < Ct ∧
       ((∀ R : ChowlaRegime, S15Supply Cg δ₀ Ct (doorRhoOfDelta (s12DeltaSock δ₀ K)) x₀ R) →
@@ -1926,7 +1965,10 @@ def S15CrossingBound_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) : Prop :=
 set_option maxHeartbeats 1000000 in
 -- Same cause as `S12ConstCompose` §4: the twin's sixteen-binder residue re-elaborates against
 -- the instantiated prefix.
-/-- `logChowla2_conditional (:841)` at the lever. -/
+/-- `logChowla2_conditional (:841)` at the lever.
+
+**⟦SUPERSEDED⟧** Superseded by `logChowla2_conditional_graded_gk`; the supply that meets its
+antecedent at every `C'` is empty (`S15Supply_gk_empty`). -/
 theorem logChowla2_conditional_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧
@@ -2002,13 +2044,31 @@ theorem logChowla2_conditional_gk (K : ℕ) (hK : K ≤ 170000000) :
     (doorBandBase_family_gk K hsel.hM harith hgate)
     harith
 
-/-- `S15Supply (:954)` at the lever. -/
+/-- `S15Supply (:954)` at the lever.
+
+**⟦SUPERSEDED, AND EMPTY⟧** Superseded by `S15SupplyGraded_gk`; no inhabitant at any lever,
+constants and regime (`S15Supply_gk_empty`). -/
 def S15Supply_gk (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ : ℕ) (R : ChowlaRegime) : Prop :=
   ∃ M : ℕ, S15Sel_gk K Cg δ₀ Ct ρ x₀ R M ∧ S15CrossingBound_gk K R M ∧
     ∀ C' : ℝ, 0 < C' → 8 * C' ≤ (Real.log 2 * ((doorRowFloor M : ℕ) : ℝ))
       ^ (s13Aexp + (-(1 : ℝ) / 2 + 1 / 1000))
 
-/-- `logChowla2_witnessed_scale_conditional (:962)` at the lever. -/
+/-- `S15Supply_gk` has no inhabitant, at any lever, constants and regime. -/
+theorem S15Supply_gk_empty (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ : ℕ) (R : ChowlaRegime) :
+    ¬ S15Supply_gk K Cg δ₀ Ct ρ x₀ R := by
+  rintro ⟨M, -, -, h⟩
+  exact no_bound_on_all_pos _ h
+
+/-- The hypothesis of `logChowla2_witnessed_scale_conditional_gk` is false at every lever and
+constant. -/
+theorem S15Supply_gk_not_forall (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ : ℕ) :
+    ¬ ∀ R : ChowlaRegime, S15Supply_gk K Cg δ₀ Ct ρ x₀ R := fun h =>
+  S15Supply_gk_empty K Cg δ₀ Ct ρ x₀ chowlaRegime_nonempty.some (h _)
+
+/-- `logChowla2_witnessed_scale_conditional (:962)` at the lever.
+
+**⟦SUPERSEDED, AND VACUOUS⟧** Superseded by `logChowla2_witnessed_scale_conditional_graded_gk`; its
+hypothesis is false at every lever and constant (`S15Supply_gk_not_forall`). -/
 theorem logChowla2_witnessed_scale_conditional_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (Cg Kc δ₀ Ct : ℝ) (x₀ : ℕ), 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧
       ((∀ R : ChowlaRegime, S15Supply_gk K Cg δ₀ Ct (doorRhoOfDelta (s12DeltaSock δ₀ Kc)) x₀ R) →

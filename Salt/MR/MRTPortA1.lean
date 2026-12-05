@@ -20,7 +20,7 @@ brief; they are not the maestro's or this executor's paraphrase.
 | **D3** | `lamCoeff_mul_coprime` |
 | **D4** | `mrtThmA1_at_lamCoeff` |
 
-Together they carry MRT Theorem A.1 (`MRTThmA1`, `MRTThmA1.lean:88`) from its universally
+Together they carry MRT Theorem A.1 (`MRTThmA1`, `MRTThmA1.lean:120`) from its universally
 quantified 1-bounded multiplicative datum to the **one** coefficient sequence the port
 needs, `lamCoeff` (`M4Window.lean:74`), and reconcile A.1's quality quantity `mrtM` with
 the spelling `lam` in which the landed λ-quality supply `mrtM_lam_lower`
@@ -83,7 +83,7 @@ One `exact`.  Two of the three data binders are projections of the landed
 
 ⚠️ The middle right-hand term is `(log log h)^2 / (log h)^2` — **squared** denominator.
 `MRTThmA1`'s transcription was repaired to the source's form at commit `46b7a5a9`
-(`MRTThmA1.lean:94`); a statement written against the older unsquared byte will not
+(`MRTThmA1.lean:126`); a statement written against the older unsquared byte will not
 elaborate.
 
 ⛔ This is an **implication from** `MRTThmA1 C`.  `MRTThmA1` has no producer in the

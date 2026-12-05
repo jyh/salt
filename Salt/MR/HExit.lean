@@ -616,7 +616,11 @@ supplied, not weakened.  The per-window regime `hreg` is carried as the honest u
 short-interval Chebyshev bound, `ShortIntervalPsi`).
 
 Provenance: P21-2X → P21-3K → V5-0 → the v5 collapse (`aligned_collapse_assembled`) →
-this stone. -/
+this stone.
+
+**⟦FREE CONSTANTS⟧** `C_E` and `C_R` are chosen after `X` with no sign or size on either, so this
+bound alone says nothing about the difference. The form with the pair fixed before `X` is
+`prop21_unconditional_uniform` (`Prop21Uniform.lean`). -/
 theorem prop21_unconditional_final (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1) (t₀ : ℝ)
     {X h c₀ y η : ℝ} (hX : Real.exp 1 ≤ X) (hh : h = X / Real.sqrt (Real.log X))
     (hc₀ : 1 < c₀) (hη : η = 1 / Real.log y) (hc' : 0 < c₀ - 2 * η)
@@ -725,7 +729,10 @@ gates — the `h`-pin, `1 < c₀`, the `η`-pin, `0 < c₀ − 2η`, `10 ≤ y �
       + C_R·(X/log X)·log y`.
 
 The window regime is derived internally (`l ≤ 2√X ⟹ X/l ≥ √X/2`, then `√X/2 ≥ 65536`
-and `√X/2 ≥ (log X)⁴` at large `X`), so the only hypotheses are the outer regime. -/
+and `√X/2 ≥ (log X)⁴` at large `X`), so the only hypotheses are the outer regime.
+
+**⟦FREE CONSTANTS⟧** As in `prop21_unconditional_final`, `C_E` and `C_R` are chosen after `X` with
+no sign or size; the form with the pair fixed before `X` is `prop21_unconditional_uniform`. -/
 theorem prop21_unconditional_clean (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1) (t₀ : ℝ) :
     ∃ X₀ : ℝ, ∀ {X h c₀ y η : ℝ}, X₀ ≤ X →
         h = X / Real.sqrt (Real.log X) → 1 < c₀ → η = 1 / Real.log y →

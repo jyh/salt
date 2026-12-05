@@ -235,7 +235,7 @@ report, byte-compatible with BallSup:488 at f := seamCoeff (ellLin g) 1 t0
 general multiplicative f has NO supply and must not be instantiated).
 The y-pin free in the gates; y = (logX)^4 recommended (E/X = (logX)^{-1+o(1)},
 margin 0.99 powers), e^{sqrt L} the fallback if the eta-box tightens.
-X0 is g/t0-independent (HExit:737 -- recorded, nobody re-derives it).
+X0 is g/t0-independent (HExit:744 -- recorded, nobody re-derives it).
 
 **REFUTERS on this freeze** (2, firing): SHAPE-REF (the A-5 honest-target
 page + the A-9 binder byte-compat + the datum gate) + GRADE-REF (the full
