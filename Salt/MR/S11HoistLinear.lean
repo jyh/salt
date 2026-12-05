@@ -399,7 +399,7 @@ theorem m4_socket_discharged_fused_split_graded_L (hMmu : MmuChiRate) (Aexp : �
 
 /-! ## §GK — the `G`-lever twins, at the LINEAR door -/
 
-/-- `s11_windowMassConst_door_le_L` (:523), at the lever.  The ratio `log 𝒬₂ / log 𝒫₁` is
+/-- `s11_windowMassConst_door_le_L` (:59), at the lever.  The ratio `log 𝒬₂ / log 𝒫₁` is
 EXACTLY `49152·2^K·M²`, so the lever's whole cost to the band constant is the absolute factor
 `2^{1.05K}`; the `M`-slope stays `M^{2.1}`.
 
@@ -537,7 +537,7 @@ theorem s11_windowMassConst_door_prod_le_L_gk (K M : ℕ) (hM : 1 ≤ M) :
     _ = Real.exp 52.5 * (4 : ℝ) ^ (1.05 : ℝ) * (M : ℝ) ^ (2.1 : ℝ) := by
         rw [hsplit4, ← he, ← hMsum]; ring
 
-/-- `m4_hband_at_door_slot_hoisted_L` (:58), at the lever. -/
+/-- `m4_hband_at_door_slot_hoisted_L` (:114), at the lever. -/
 theorem m4_hband_at_door_slot_hoisted_L_gk (K : ℕ) (hMmu : MmuChiRate) (Aexp : ℝ)
     (hAexp : 0 < Aexp) (M : ℕ) (hM : 1 ≤ M) :
     ∃ (C' : ℝ) (x₀ : ℕ), 0 < C' ∧
@@ -635,7 +635,7 @@ theorem m4_socket_discharged_fused_hoisted_L_gk_kwide (K : ℕ)
     hframe (hslot Cp hCp R M ε cU bU t₁ hM hKw hb1 hc1 hbase hcap)
     (hbandslot R C₁ M₀ hbandbase) harith
 
-/-- `m4_socket_discharged_fused_hoisted_L` (:92), at the lever. -/
+/-- `m4_socket_discharged_fused_hoisted_L` (:144), at the lever. -/
 theorem m4_socket_discharged_fused_hoisted_L_gk (K : ℕ) (hK : K ≤ 170000000)
     (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ Ct : ℝ, 0 < Ct ∧
@@ -687,7 +687,7 @@ theorem m4_socket_discharged_fused_hoisted_L_gk (K : ℕ) (hK : K ≤ 170000000)
   intro Cp e1 M hM
   exact hw Cp e1 M hM (by omega)
 
-/-- `m4_hband_at_door_slot_split_L` (:307), at the lever. -/
+/-- `m4_hband_at_door_slot_split_L` (:201), at the lever. -/
 theorem m4_hband_at_door_slot_split_L_gk (K : ℕ) (hMmu : MmuChiRate) (Aexp : ℝ)
     (hAexp : 0 < Aexp) :
     ∃ x₀ : ℕ, ∀ (M : ℕ), 1 ≤ M →
@@ -781,7 +781,7 @@ theorem m4_socket_discharged_fused_split_L_gk_kwide (K : ℕ) (hMmu : MmuChiRate
     hframe (hslot Cp hCp R M ε cU bU t₁ hM hKw hb1 hc1 hbase hcap)
     (hbandslot R C₁ M₀ hbandbase) harith
 
-/-- `m4_socket_discharged_fused_split_L` (:341), at the lever. -/
+/-- `m4_socket_discharged_fused_split_L` (:233), at the lever. -/
 theorem m4_socket_discharged_fused_split_L_gk (K : ℕ) (hK : K ≤ 170000000) (hMmu : MmuChiRate)
     (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Ct : ℝ) (x₀ : ℕ), 0 < Ct ∧
@@ -895,7 +895,7 @@ theorem m4_hband_at_door_slot_split_graded_L_gk_uniform (hMmu : MmuChiRate) (Aex
     exact hband q χ M (A + s) (2 * (A + s)) rfl hD.X400 (by omega) le_rfl hD.C₁_one
       hD.x₀_le h16 hD.qfit hcovP hcovQ hcovB hD.gHalf hD.gO1 hD.gWin hD.grade hD.err
 
-/-- `m4_hband_at_door_slot_split_graded_L` (:582), at the lever — ⟦THE SEPARATION POINT⟧.  The
+/-- `m4_hband_at_door_slot_split_graded_L` (:293), at the lever — ⟦THE SEPARATION POINT⟧.  The
 `M`-slope is UNCHANGED (`M^{2.1}`).
 
 ⟦LEVEL2-PROD, 2026-07-31 — THE RE-WITNESS⟧ the `∃`-witness for `Cb` is now the PER-BLOCK
@@ -986,7 +986,7 @@ theorem m4_socket_discharged_fused_split_graded_L_gk_kwide (K : ℕ)
     hframe (hslot Cp hCp R M ε cU bU t₁ hM hKw hb1 hc1 hbase hcap)
     (hbandslot R C₁ M₀ hbandbase) harith
 
-/-- `m4_socket_discharged_fused_split_graded_L` (:634), at the lever. -/
+/-- `m4_socket_discharged_fused_split_graded_L` (:343), at the lever. -/
 theorem m4_socket_discharged_fused_split_graded_L_gk (K : ℕ) (hK : K ≤ 170000000)
     (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Ct Cb : ℝ) (x₀ : ℕ), 0 < Ct ∧ 0 < Cb ∧

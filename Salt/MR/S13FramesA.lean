@@ -1111,19 +1111,19 @@ theorem s13_loglogHhi_le_tight {R : ChowlaRegime}
 
 /-! ## §GK — the G-lever twin -/
 
-/-- `s13BlockExp` (:128) at the lever.  RE-DERIVED numeral: the third summand is QUADRATIC in
+/-- `s13BlockExp` (:132) at the lever.  RE-DERIVED numeral: the third summand is QUADRATIC in
 the base, so `400·(A·G·M)²` reads `G = s13GK K M` and the exponent grows like `2^{2K}`.  The
 first two summands are `G`-free. -/
 def s13BlockExp_gk (K M : ℕ) : ℕ :=
   14427 + (64 + 8 * (Nat.log 2 M + 1)) + 400 * (Adoor M * s13GK K M * M) ^ 2
 
-/-- `s13BlockFloor` (:132) at the lever. -/
+/-- `s13BlockFloor` (:136) at the lever. -/
 def s13BlockFloor_gk (K M : ℕ) : ℕ := 2 ^ s13BlockExp_gk K M
 
 set_option maxHeartbeats 1000000 in
 -- the four analytic conjuncts are re-elaborated at the LEVERED exponent `400*(A*G*M)^2`;
 -- the symbolic `nlinarith`/`positivity` chain is the landed one and needs the same budget
-/-- `s13_sieveBlockGate` (:145) at the lever.  Statement verbatim at `G := s13GK K M`; the
+/-- `s13_sieveBlockGate` (:149) at the lever.  Statement verbatim at `G := s13GK K M`; the
 only proof diffs are `1 ≤ G` (now `one_le_s13GK`) and the regularity gate, which is proved
 symbolically in `G` and therefore never touched the literal. -/
 theorem s13_sieveBlockGate_gk (K : ℕ) {M X : ℕ} (hM : 1 ≤ M) (hX : s13BlockFloor_gk K M ≤ X) :
@@ -1300,11 +1300,11 @@ theorem s13_sieveBlockGate_gk (K : ℕ) {M X : ℕ} (hM : 1 ≤ M) (hX : s13Bloc
       _ ≤ Real.sqrt X := hsqrtX
   exact ⟨hX0, hbig, hregj, herrj⟩
 
-/-- `s13GArm` (:340) at the lever — the third summand reads the levered block floor. -/
+/-- `s13GArm` (:344) at the lever — the third summand reads the levered block floor. -/
 def s13GArm_gk (K M : ℕ) (δ : ℝ) : ℕ → ℕ → ℕ := fun Hhi ω =>
   2 * ω * (Hhi + 2) + 8 * ω + 4 * ω * s13BlockFloor_gk K M + ⌈128 * (ω : ℝ) / δ⌉₊
 
-/-- `s13_doorGates_of_arm` (:375) at the lever. -/
+/-- `s13_doorGates_of_arm` (:379) at the lever. -/
 theorem s13_doorGates_of_arm_gk (K : ℕ) {Cg δ : ℝ} {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M) (hδ : 0 < δ) (hMδ : 24 * Cg / δ ≤ (M : ℝ))
     (harm : s13GArm_gk K M δ R.Hhi R.ω ≤ R.x) :
@@ -1337,7 +1337,7 @@ theorem s13_doorGates_of_arm_gk (K : ℕ) {Cg δ : ℝ} {R : ChowlaRegime} {M : 
     exact s13_sieveBlockGate_gk K hM
       (le_trans hmid (doorLadder_ge_x_div_four_omega (H := H) R.hω hcount (by omega)))
 
-/-- `s13_endpoint_of_arm` (:414) at the lever.  The endpoint share never read the base. -/
+/-- `s13_endpoint_of_arm` (:418) at the lever.  The endpoint share never read the base. -/
 theorem s13_endpoint_of_arm_gk (K : ℕ) {δ : ℝ} {R : ChowlaRegime} {M : ℕ} (hδ : 0 < δ)
     (harm : s13GArm_gk K M δ R.Hhi R.ω ≤ R.x) :
     8 * 2 ^ (doorCount R.ω) / (R.x : ℝ) ≤ δ / 4 := by
@@ -1362,13 +1362,13 @@ theorem s13_endpoint_of_arm_gk (K : ℕ) {δ : ℝ} {R : ChowlaRegime} {M : ℕ}
     linarith
   linarith
 
-/-- `s13GArm'_le` (:851) at the lever.  `s13GArm'` is `M`- and `G`-free, so only the right
+/-- `s13GArm'_le` (:855) at the lever.  `s13GArm'` is `M`- and `G`-free, so only the right
 side moves. -/
 theorem s13GArm'_le_gk (K M : ℕ) (δ : ℝ) (Hhi ω : ℕ) :
     s13GArm' δ Hhi ω ≤ s13GArm_gk K M δ Hhi ω := by
   rw [s13GArm', s13GArm_gk]; omega
 
-/-- `s13_doorGates_of_arm'` (:857) at the lever. -/
+/-- `s13_doorGates_of_arm'` (:861) at the lever. -/
 theorem s13_doorGates_of_arm'_gk (K : ℕ) {Cg δ : ℝ} {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M) (hδ : 0 < δ) (hMδ : 24 * Cg / δ ≤ (M : ℝ))
     (harm : s13GArm' δ R.Hhi R.ω ≤ R.x)
@@ -1400,7 +1400,7 @@ theorem s13_doorGates_of_arm'_gk (K : ℕ) {Cg δ : ℝ} {R : ChowlaRegime} {M :
     exact s13_sieveBlockGate_gk K hM
       (le_trans hmid (doorLadder_ge_x_div_four_omega (H := H) R.hω hcount (by omega)))
 
-/-- `s13_calQK_door_two` (:749) at the lever.  RE-DERIVED numeral: `𝒬₂ = 2^{16·A·G·M}` with
+/-- `s13_calQK_door_two` (:753) at the lever.  RE-DERIVED numeral: `𝒬₂ = 2^{16·A·G·M}` with
 `G = s13GK K M`, i.e. the landed exponent times `2^K`. -/
 theorem s13_calQK_door_two_gk (K : ℕ) : ∀ M : ℕ,
     calQK (Adoor M) (s13GK K M) M 2 = 2 ^ (16 * (Adoor M * s13GK K M * M)) := by
@@ -1408,7 +1408,7 @@ theorem s13_calQK_door_two_gk (K : ℕ) : ∀ M : ℕ,
   rw [calQK, calE_two]
   ring_nf
 
-/-- `s13_doorRowZeroBase_five` (:761) at the lever.  `calQK … 1` is LEVEL 1 and therefore
+/-- `s13_doorRowZeroBase_five` (:765) at the lever.  `calQK … 1` is LEVEL 1 and therefore
 K-INVARIANT — `s13_calQK_door_one` is reused verbatim through `calQK_gk_one_eq`. -/
 theorem s13_doorRowZeroBase_five_gk (K : ℕ) {M Xd j : ℕ} (hM : 1 ≤ M)
     (hXd : s13BlockFloor_gk K M ≤ Xd) (hj : doorRowFloor M ≤ j) :
@@ -1465,7 +1465,7 @@ theorem s13_doorRowZeroBase_five_gk (K : ℕ) {M Xd j : ℕ} (hM : 1 ≤ M)
     have h : (2 : ℕ) ^ doorRowFloor M ≤ 2 ^ j := Nat.pow_le_pow_right (by norm_num) hjfl
     exact_mod_cast h
 
-/-- `MSelect` (:951) at the lever — only field ⟦5⟧ moves, and it moves to the levered floor. -/
+/-- `MSelect` (:955) at the lever — only field ⟦5⟧ moves, and it moves to the levered floor. -/
 structure MSelect_gk (K : ℕ) (Cg δ₀ Λ : ℝ) (R : ChowlaRegime) (M : ℕ) : Prop where
   /-- ⟦1⟧ the `b`-floor — `M4DoorGates.hMδ`. -/
   bfloor : 24 * Cg / δ₀ ≤ (M : ℝ)
@@ -1488,7 +1488,7 @@ theorem MSelect.to_gk0 {Cg δ₀ Λ : ℝ} {R : ChowlaRegime} {M : ℕ}
       simpa only [s13BlockFloor_gk, s13BlockExp_gk, s13GK_zero,
         s13BlockFloor, s13BlockExp] using h.blockCeil }
 
-/-- `s13_gate8_of_MSelect` (:983) at the lever.  The conclusion is `Adoor`-only, hence
+/-- `s13_gate8_of_MSelect` (:987) at the lever.  The conclusion is `Adoor`-only, hence
 K-free; only the hypothesis moves. -/
 theorem s13_gate8_of_MSelect_gk (K : ℕ) {Cg δ₀ Λ : ℝ} {R : ChowlaRegime} {M : ℕ} (hΛ : 0 < Λ)
     (hS : MSelect_gk K Cg δ₀ Λ R M) : 12 * Λ < (Adoor M : ℝ) * Real.log 2 := by
@@ -1496,7 +1496,7 @@ theorem s13_gate8_of_MSelect_gk (K : ℕ) {Cg δ₀ Λ : ℝ} {R : ChowlaRegime}
   have h := hS.gRows
   nlinarith [hΛ, h, hlog2]
 
-/-- `s13_g2_jfloor_of_MSelect` (:992) at the lever. -/
+/-- `s13_g2_jfloor_of_MSelect` (:1516) at the lever. -/
 theorem s13_g2_jfloor_of_MSelect_gk (K : ℕ) {Cg δ₀ Λ : ℝ} {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M) (hΛ : 1 ≤ Λ) (hS : MSelect_gk K Cg δ₀ Λ R M) :
     4 * Real.log 263 + 48 * Λ ≤ ((doorRowFloor M : ℕ) : ℝ) := by
@@ -1518,7 +1518,7 @@ theorem s13_g2_jfloor_of_MSelect {Cg δ₀ Λ : ℝ} {R : ChowlaRegime} {M : ℕ
     4 * Real.log 263 + 48 * Λ ≤ ((doorRowFloor M : ℕ) : ℝ) := by
   exact s13_g2_jfloor_of_MSelect_gk 0 hM hΛ hS.to_gk0
 
-/-- `s13_MSelect_of_headroom` (:1014) at the lever.  The headroom comparison is unchanged in
+/-- `s13_MSelect_of_headroom` (:1018) at the lever.  The headroom comparison is unchanged in
 shape; it is now read against the LEVERED exponent `s13BlockExp_gk K M`, which is what the
 `4·⌊ε²H₊⌋₊ + 1` hypothesis must clear. -/
 theorem s13_MSelect_of_headroom_gk (K : ℕ) {Cg δ₀ Λ : ℝ} {R : ChowlaRegime} {M : ℕ}
@@ -1545,7 +1545,7 @@ theorem s13_MSelect_of_headroom_gk (K : ℕ) {Cg δ₀ Λ : ℝ} {R : ChowlaRegi
     nlinarith [hcast, hfield, hω0]
   exact_mod_cast hchain
 
-/-- `s13_doorGates_of_MSelect` (:1043) at the lever. -/
+/-- `s13_doorGates_of_MSelect` (:1047) at the lever. -/
 theorem s13_doorGates_of_MSelect_gk (K : ℕ) {Cg δ Λ : ℝ} {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M) (hδ : 0 < δ) (hS : MSelect_gk K Cg δ Λ R M)
     (harm : s13GArm' δ R.Hhi R.ω ≤ R.x) :
