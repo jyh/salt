@@ -33,7 +33,9 @@ integrated over the arc, what is left after the arithmetic is the **singular int
 The bridge lemma `LS_e_eq_eR` says that two of the names this corpus uses for `x ↦ exp(2πix)`
 (`Salt.LS.e` from the large-sieve files, `Salt.ExpSum.eR` from the exponential-sum files) are the
 same function, so the orthogonality proved for one serves the other. A third name,
-`Salt.ExpSum.eK` (`ExpSum/Kusmin.lean`), has the same definition and is not used in this file.
+`Salt.ExpSum.eK` (`ExpSum/Kusmin.lean`), is the same function, though `rfl` does not close it (its
+body casts the real product to `ℂ`; `eR_eq_eK` closes it by `push_cast; ring`), and is not used in
+this file.
 -/
 
 namespace Salt.ThreePrimes
