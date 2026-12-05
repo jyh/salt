@@ -30,7 +30,7 @@ The last stone of the MRT §4 port (`docs/exploration/s9-freeze-0726.md`,
    The gate is stated SYMBOLICALLY — `C_MRT` is a parameter, never a numeral —
    and is discharged from a plain scale demand `C_MRT² ≤ log H`
    (`mrtGate_of_sq_le`, the genre of `log_scale_threshold`/`regime_hthr_of_scale`
-   at `DoorFloor.lean:180/200`: `log L ≤ L` absorbed by one half-power of `L`).
+   at `DoorFloor.lean:200/220`: `log L ≤ L` absorbed by one half-power of `L`).
    The scale demand transfers UP the window range for free (`log` is monotone),
    which is `mrtGate_transfer`; a floor `H0scale C_MRT = ⌈exp(C_MRT²)⌉₊`, in the
    `H0door` genre, makes it a regime-floor demand.
@@ -167,7 +167,7 @@ private lemma rpow_three_halves {L : ℝ} (hL : 0 < L) : L ^ (3 / 2 : ℝ) = L *
   rw [h, Real.rpow_one, ← Real.sqrt_eq_rpow]
 
 /-- **The gate's arithmetic, at the raised floor** (genre: `log_scale_threshold`,
-`DoorFloor.lean:180`).  A plain scale demand `C² ≤ log H` discharges the gate:
+`DoorFloor.lean:200`).  A plain scale demand `C² ≤ log H` discharges the gate:
 `log L ≤ L` costs nothing, and the remaining `C·L ≤ L^{3/2} = L·√L` is
 `C ≤ √L`. -/
 theorem mrtGate_of_sq_le {C : ℝ} {H : ℕ} (hC : 0 ≤ C) (hL : 0 < Real.log (H : ℝ))
@@ -188,7 +188,7 @@ theorem mrtGate_of_sq_le {C : ℝ} {H : ℕ} (hC : 0 ≤ C) (hL : 0 < Real.log (
   rw [rpow_three_halves hL]
   linarith
 
-/-- **The gate floor** `⌈exp(C²)⌉₊`, in the `H0door` genre (`DoorFloor.lean:86`):
+/-- **The gate floor** `⌈exp(C²)⌉₊`, in the `H0door` genre (`DoorFloor.lean:106`):
 the least window length at which the scale demand `C² ≤ log H` holds.  SHAPE, NOT
 NUMERAL — it is never evaluated, only compared. -/
 def H0scale (C : ℝ) : ℕ := ⌈Real.exp (C ^ 2)⌉₊
@@ -198,7 +198,7 @@ theorem H0scale_pos (C : ℝ) : 0 < H0scale C :=
   Nat.ceil_pos.mpr (Real.exp_pos _)
 
 /-- **The defining property of `H0scale`**: above the floor the scale demand
-holds (mirrors `log_ge_of_H0door_le`, `DoorFloor.lean:136`). -/
+holds (mirrors `log_ge_of_H0door_le`, `DoorFloor.lean:156`). -/
 theorem sq_le_log_of_H0scale_le {C : ℝ} {H : ℕ} (h : H0scale C ≤ H) :
     C ^ 2 ≤ Real.log (H : ℝ) := by
   have hcast : ((H0scale C : ℕ) : ℝ) ≤ (H : ℝ) := by exact_mod_cast h
@@ -252,7 +252,7 @@ theorem mrtDeliveredGrade_le_pin (R : ChowlaRegime) {C : ℝ} {H : ℕ} (hC : 0 
 /-- **The `hbd` weakening.**  The per-`(H, α)` M4 bound, delivered at MRT's own
 per-`H` grade, weakened to the single pinned `δ = doorGrade R.Hlo`.  Binder shape
 is byte-matched to `mrtUniformityXi_of_absWindowBound`'s `hbd`
-(`M4Window.lean:246–248`): `∀ H, ∀ [NeZero H], R.Hlo ≤ H → H ≤ R.Hhi → ∀ α, …`,
+(`M4Window.lean:247–249`): `∀ H, ∀ [NeZero H], R.Hlo ≤ H → H ≤ R.Hhi → ∀ α, …`,
 with `α` OUTSIDE the integral and no `sup` anywhere. -/
 theorem absWindowBound_le_pin (R : ChowlaRegime) (C : ℝ) {B₅ : ℝ} (hC : 0 ≤ C)
     (hgate : C ^ 2 ≤ Real.log (R.Hlo : ℝ))
