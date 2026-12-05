@@ -61,7 +61,7 @@ the S8 arc.  Nothing here instantiates `thm_a2'` (that is M4-5), closes the arit
 on a set of multiples.  What is new here is the *window transport* — the statement that the
 image of the window `(y·d, (y+h)·d]` under `n ↦ n/d` is the window `(y, y+h]`, i.e. the
 change of variables itself (`image_div_window_dilate`, `sum_window_dilate`).  Likewise the
-trivial bound `norm_absWindowSum_le` (`M4Window.lean:194`) is consumed for the cut, never
+trivial bound `norm_absWindowSum_le` (`M4Window.lean:195`) is consumed for the cut, never
 re-proved.
 
 ## Contents

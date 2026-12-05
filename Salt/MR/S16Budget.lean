@@ -965,7 +965,7 @@ that is flagged per rider.
 
 Seventeen hops, every one a verbatim pass-through except the one marked:
 `final'` ← `S15Witness.logChowla2_conditional_sharp2_nonvacuous_gk'`
-← `S15Compose.logChowla2_conditional_sharp2_atK_gk_pinned` (:2593)
+← `S15Compose.logChowla2_conditional_sharp2_atK_gk_pinned` (:2653)
 ← `S12ConstCompose.logChowla2_capstone_final_const'_graded_gk_pinned` (:1284)
 ← `S12ConstCompose.m4_closure_fuse_zero'_const_nonneg_gk` (:852)
 ← `M4RowsChiZeroPrime.m4_hrowsSlot_at_door_zero'_gk` (:819)
@@ -995,8 +995,8 @@ hloCap_pinned_gk` (:572) ← `…m4_exit_socket_split_sq_arc_hloCap_pinned` (:25
 `HloExport.log_chowla_two_budget_head_g_sq_count_hloCap_pinned` (:492), where it is minted as
 `bigXi_bounded`'s `∃`-constant (`GoldbachEnergyFinal` :502) — the large-spectrum `L²` count.
 `ConstantsExposed.KExpr` (:345) IS that constant's closed form at the same `ε`-pin; the two
-landed numerals about it are `KExpr_le : KExpr ≤ 12·10^{161}` (:355) and
-`S15Witness.s15w_KExpr_ge : 12·10^{65} ≤ KExpr` (:693).  The LOWER one settles the rider:
+landed numerals about it are `KExpr_le : KExpr ≤ 12·10^{161}` (:362) and
+`S15Witness.s15w_KExpr_ge : 12·10^{65} ≤ KExpr` (:712).  The LOWER one settles the rider:
 `Kc ≳ 2^{219}` at the closed form, `≈ 2^{538}` at the full tower — `2^20` is out by 199–518
 bits.  (`bigXi_bounded_500`, the variant with the count in its statement, is NOT on this
 chain and lands at `2^{221.6}` anyway.)
@@ -1795,7 +1795,7 @@ theorem logChowla2_capstone_final_const'_graded_gk_pinned_Mfl (K : ℕ)
 set_option maxHeartbeats 1000000 in
 -- ⟦HOP 4⟧ same cause as the landed §GK.10-PINNED: the residue re-elaborates against the prefix
 /-- **⟦HOP 4⟧** (`logChowla2_conditional_sharp2_atK_gk_pinned_Mfl`) —
-`S15Compose.logChowla2_conditional_sharp2_atK_gk_pinned` (:2593) reading HOP 3's twin, so the
+`S15Compose.logChowla2_conditional_sharp2_atK_gk_pinned` (:2653) reading HOP 3's twin, so the
 `∃`-prefix carries `Mfl ≤ 2^355` one level higher.  Proof: the landed one, with `hMflb`
 threaded through the `obtain`/`refine`. -/
 theorem logChowla2_conditional_sharp2_atK_gk_pinned_Mfl (K : ℕ) (hK : K ≤ 170000000)

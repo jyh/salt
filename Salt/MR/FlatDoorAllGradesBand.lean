@@ -489,7 +489,7 @@ THREE conjuncts move, and they are the whole reason this twin exists:
   by the enlargement — and `hRxtight` (`log R.x ≤ xTightCeil eps R.Hhi`) is carried through the
   enlargement `x ↦ max x (g Hhi ω)` into the MAX shape by the two `rcases` on `le_total`, exactly
   as the landed B2 does it (`TierSBand.lean:583`), minus the stride's division by `a`.
-* `hll` (`lam0 ≤ log (log R.Hhi)`, the source's own `:2917`) is EXPORTED as the last conjunct
+* `hll` (`lam0 ≤ log (log R.Hhi)`, the source's own `:2903`) is EXPORTED as the last conjunct
   instead of being spent silently at the rider gate.  The five tier-A band forms of §2 carry it
   and HALF 2's conditional hop spends it; it reads `Hhi` only, so the enlargement does not move
   it.  At `lam0 = 50` the hypothesis `hlamA` is `50 ≤ 3.2·A`, which `hA : 26 ≤ A` already gives
