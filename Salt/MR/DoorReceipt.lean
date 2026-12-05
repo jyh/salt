@@ -1030,7 +1030,7 @@ regime at that `ε` carries the `L¹` door at grade `δ`.
 Design choices, each a claim (the EM freeze §4, repaired at refuter R7):
 * `∀ δ ∀ ε ∃ H₀ ∀ R` — the corpus's own non-vacuity idiom
   (`mrtUniformityXi_of_absWindowBound_twelve`,
-  M4Window.lean:267, puts `∃ H₀` BEFORE `∀ R`; `∃ H₀, H₀ ≤ R.Hlo → …` for a GIVEN `R` is vacuous).
+  M4Window.lean:268, puts `∃ H₀` BEFORE `∀ R`; `∃ H₀, H₀ ≤ R.Hlo → …` for a GIVEN `R` is vacuous).
   `ε` enters the STATEMENT through the index set `bigXi R.eps H` and the PROOF through the arc floor
   `H₀(ε)`, so `H₀` may depend on `(δ, ε)`; the smallness is driven by `H₀ → ∞` alone (the proof's
   input is `≪ loglog H / log H`), so that permission is slack, not a hole.

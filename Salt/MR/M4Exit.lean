@@ -252,7 +252,7 @@ theorem mrtDeliveredGrade_le_pin (R : ChowlaRegime) {C : ℝ} {H : ℕ} (hC : 0 
 /-- **The `hbd` weakening.**  The per-`(H, α)` M4 bound, delivered at MRT's own
 per-`H` grade, weakened to the single pinned `δ = doorGrade R.Hlo`.  Binder shape
 is byte-matched to `mrtUniformityXi_of_absWindowBound`'s `hbd`
-(`M4Window.lean:246–248`): `∀ H, ∀ [NeZero H], R.Hlo ≤ H → H ≤ R.Hhi → ∀ α, …`,
+(`M4Window.lean:247–249`): `∀ H, ∀ [NeZero H], R.Hlo ≤ H → H ≤ R.Hhi → ∀ α, …`,
 with `α` OUTSIDE the integral and no `sup` anywhere. -/
 theorem absWindowBound_le_pin (R : ChowlaRegime) (C : ℝ) {B₅ : ℝ} (hC : 0 ≤ C)
     (hgate : C ^ 2 ≤ Real.log (R.Hlo : ℝ))
