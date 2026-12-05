@@ -223,7 +223,7 @@ theorem hcount_Lval_rows (N₀ : ℕ) :
 
 /-! ## Deliverable 2 — HCOUNT-CORR: the Abel-error / boundary-prime pieces
 
-The keystone's `CORR` sum (`CountW.lean:700`) is
+The keystone's `CORR` sum (`CountW.lean:714`) is
 
   `CORR = Ifun x yR zN/zN + Ifun x yR yN/yN + (21/log zR)·Ifun x yR zR
         + Σ_{p₁∈S1set} (1/p₁)·(hbjs x p₁ ⌊√(x/p₁)⌋/⌊√(x/p₁)⌋ + (21/log yR)·hbjs x p₁ √(x/p₁))`.
