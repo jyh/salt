@@ -46,10 +46,11 @@ through twin_survivor_of_pos, replacing twinB_min_implies_twins." WP7 spec at
 a NEW arbitrarily-large-x door lemma; retire the TwinTypeII target)."
 Consumes: QUANTITY — unboundedly many moduli q at the FIXED quality η ≥ C^{(1)}
 (each window [q^250,q^500] yields ≥1 twin ≥ x/2; q→∞ gives infinitude).
-- `twin_survivor_of_pos` LANDED (TwinBar/TwinDoor.lean:204-223): 0 < p1PrimeSum x 1
+- `twin_survivor_of_pos` LANDED (TwinBar/TwinDoor.lean:211-230): 0 < p1PrimeSum x 1
   → twin pair ≥ x/2. Consumes NO Siegel input.
-- `twinB_min_implies_twins` (TwinDoor.lean:270) consumes `TwinTypeII`
-  (TwinDoor.lean:182-184): an ALL-x, EVERY-saving asymptotic. HB's supply is
+- `twinB_min_implies_twins` (TwinDoor.lean:260) consumes `TwinTypeII`
+  (its definition in TwinDoor.lean): an ALL-x, EVERY-saving asymptotic when this was
+  written; since 2026-12-02 the bare asymptotic (flags.md, TWIN DOOR). HB's supply is
   WINDOWED — this door is RETIRED for the HB route (design :821, :870).
 - UNBUILT glue: (i) the B-class arbitrarily-large-x door lemma
   `(∀n, ∃x ≥ n, 0 < p1PrimeSum x 1) → TwinPrimeConjecture`; (ii) the CARRIER BRIDGE

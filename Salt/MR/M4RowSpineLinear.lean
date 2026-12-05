@@ -496,7 +496,7 @@ theorem m4_second_road_rs_ceiling_L {R : ChowlaRegime} {δ₀ δ : ℝ} {RSan RS
     _ ≤ Braw H := hd
     _ ≤ δ₀ ^ 2 := hBrawδ
 
-/-- `M4SievedDoorSqBlk2_L` (:291), at the lever. -/
+/-- `M4SievedDoorSqBlk2_L` (:48), at the lever. -/
 def M4SievedDoorSqBlk2_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (ℓ : ℕ → ℕ → ℕ)
     (Bblk : ℕ → ℝ) : Prop :=
   M4BandTransport →
@@ -507,7 +507,7 @@ def M4SievedDoorSqBlk2_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (ℓ : ℕ �
             ∂(logMeasure R.x R.ω))
           ≤ Bblk H * (numBlocks H (ℓ H q) : ℝ) * (ℓ H q : ℝ) ^ 2
 
-/-- `m4_sievedDoorSq_of_blk2_L` (:303), at the lever. -/
+/-- `m4_sievedDoorSq_of_blk2_L` (:60), at the lever. -/
 theorem m4_sievedDoorSq_of_blk2_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {ℓ : ℕ → ℕ → ℕ}
     {Bblk Braw : ℕ → ℝ}
     (hB0 : ∀ H : ℕ, 0 ≤ Bblk H)
@@ -555,7 +555,7 @@ theorem m4_sievedDoorSq_of_blk2_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {ℓ
     exact le_trans hmono (mul_le_mul_of_nonneg_left hsupply hfac0)
   exact blocked_close_of_step hN (by omega) (hB0 H) (hgrade H hlo hhi) hstep
 
-/-- `M4BlockMeanSqBlk2_L` (:372), at the lever. -/
+/-- `M4BlockMeanSqBlk2_L` (:107), at the lever. -/
 def M4BlockMeanSqBlk2_L_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (ℓ : ℕ → ℕ → ℕ)
     (Bblk : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ (b : ℤ) (q : ℕ), 0 < q → (q : ℝ) ≤ arcDen 12 H →
@@ -566,7 +566,7 @@ def M4BlockMeanSqBlk2_L_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (ℓ : ℕ �
         ≤ Bblk H * (numBlocks H (ℓ H q) : ℝ) * (ℓ H q : ℝ) ^ 2
             * (doorLadder R.x H (i + 1) : ℝ)
 
-/-- `m4_cover_assembly_blk2_L` (:383), at the lever. -/
+/-- `m4_cover_assembly_blk2_L` (:118), at the lever. -/
 theorem m4_cover_assembly_blk2_L_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime} {M k : ℕ} {δ : ℝ}
     {ℓ : ℕ → ℕ → ℕ} {Bblk : ℕ → ℝ}
     (hgates : M4DoorGates_L_gk K Cg R M k δ) (hB0 : ∀ H : ℕ, 0 ≤ Bblk H)
@@ -589,7 +589,7 @@ set_option maxHeartbeats 1200000 in
 -- the block sum is re-associated over the drift blocks and then over the ladder block, and
 -- the stratified bound is instantiated once per drift block; every arithmetic step is
 -- `linarith`/`nlinarith` with hints
-/-- `m4_blockMeanSqBlk2_of_chiSummed_L` (:485), at the lever. -/
+/-- `m4_blockMeanSqBlk2_of_chiSummed_L` (:148), at the lever. -/
 theorem m4_blockMeanSqBlk2_of_chiSummed_L_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} {Bcl : ℕ → ℝ}
     (hM : 1 ≤ M) (hBcl0 : ∀ H : ℕ, 0 ≤ Bcl H)
     (hgate : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
@@ -673,7 +673,7 @@ theorem m4_blockMeanSqBlk2_of_chiSummed_L_gk (K : ℕ) {R : ChowlaRegime} {M k :
   refine le_of_eq ?_
   ring
 
-/-- `m4_second_road_L` (:683), at the lever. -/
+/-- `m4_second_road_L` (:296), at the lever. -/
 theorem m4_second_road_L_gk (K : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ : ℝ), 1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
       ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),
@@ -732,7 +732,7 @@ theorem m4_second_road_L_gk (K : ℕ) :
     have hB := hBcl0 H
     linarith only [h]
 
-/-- `stratum_sq_le_chiSummed_at_truncD_L` (:848), at the lever. -/
+/-- `stratum_sq_le_chiSummed_at_truncD_L` (:420), at the lever. -/
 theorem stratum_sq_le_chiSummed_at_truncD_L_gk (K : ℕ) {M Kw n q d Lw : ℕ} {δ₀ : ℝ} (hM : 1 ≤ M)
     (hq : 0 < q) (hd0 : 0 < d) (hdq : d ∣ q) (hdD : (d : ℝ) ≤ ((truncD_L δ₀ : ℕ) : ℝ))
     (hgate : ((truncD_L δ₀ : ℕ) : ℝ) < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ)) (b : ℤ)
@@ -805,7 +805,7 @@ theorem calQK_door_one_at_lever_L (K M : ℕ) :
   norm_num
 
 /-- **⟦THE GATED SOCKET⟧ AT THE LEVER** — `m4_chiSummedFreeRowBig_of_doorGradeGated_L`
-(:662). -/
+(:763). -/
 theorem m4_chiSummedFreeRowBig_of_doorGradeGated_L_gk (Klev : ℕ) {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M)
     {C₁ M₀ : ℕ → ℝ}
@@ -975,7 +975,7 @@ theorem m4_chiSummedFreeRow_of_doorAssembly_pool'_L {R : ChowlaRegime} {M : ℕ}
     hF.ceil5 (hrows H L q j A s hb) (hband H L q j A s hb) hF.gP1 hF.gRows hF.eps_pool
     hF.band_pool
 
-/-- `DoorFuseFrame_pool'_L` (:75), at the lever.  Two of the ten fields move: `gP1`'s `𝒫₁` is
+/-- `DoorFuseFrame_pool'_L` (:844), at the lever.  Two of the ten fields move: `gP1`'s `𝒫₁` is
 written at the levered base and `gRows` reads `ThmA2Prime.a2RowsSum'_gk`. -/
 structure DoorFuseFrame_pool'_L_gk (K : ℕ) (M Xd j : ℕ) (Cs Ccc ε π₀ : ℝ) : Prop where
   /-- `e ≤ X_d` — the frozen interface's lower scale pin. -/
@@ -1001,7 +1001,7 @@ structure DoorFuseFrame_pool'_L_gk (K : ℕ) (M Xd j : ℕ) (Cs Ccc ε π₀ : �
   /-- **THE BAND ABSORPTION, POOLED**. -/
   band_pool : 4096 * (Real.log ((Xd : ℕ) : ℝ)) ^ (-(1 : ℝ) + 1 / 500) ≤ π₀
 
-/-- `m4_chiFreeRowSq_sum_at_door_pool'_L` (:151), at the lever. -/
+/-- `m4_chiFreeRowSq_sum_at_door_pool'_L` (:880), at the lever. -/
 theorem m4_chiFreeRowSq_sum_at_door_pool'_L_gk (K : ℕ) {q : ℕ} [NeZero q] {M Xd j : ℕ}
     {Cs Ccc C₁ M₀ ε π₀ : ℝ}
     (hM : 1 ≤ M)
@@ -1051,7 +1051,7 @@ theorem m4_chiFreeRowSq_sum_at_door_pool'_L_gk (K : ℕ) {q : ℕ} [NeZero q] {M
   unfold a2DoorGrade_pool_L_gk
   ring
 
-/-- `m4_chiSummedFreeRow_of_doorAssembly_pool'_L` (:218), at the lever — **THE EXIT**, levered. -/
+/-- `m4_chiSummedFreeRow_of_doorAssembly_pool'_L` (:942), at the lever — **THE EXIT**, levered. -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_pool'_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
     {Cs Ccc C₁ M₀ ε π₀ : ℕ → ℝ} {RSbig : ℕ → ℕ → ℝ}
     (hM : 1 ≤ M)
@@ -1518,7 +1518,7 @@ theorem m4_chiSummedFreeRow_of_doorAssembly_zero_L_gk_kwide (K : ℕ) :
     (hslot Cp hCp R M ε cU bU t₁ hM hKw hb1 hc1 hbase hcap) hband henv
 
 /-- **⟦ITEM 11⟧ AT THE ASSEMBLY WIRE, DENSITY-FREE, AT THE LEVER** —
-`m4_chiSummedFreeRow_of_doorAssembly_zero_L` (:868). -/
+`m4_chiSummedFreeRow_of_doorAssembly_zero_L` (:1209). -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_zero_L_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Ct : ℝ, 0 < Ct ∧
       ∀ (Cp : ℝ), 0 ≤ Cp →
@@ -1608,7 +1608,7 @@ theorem m4_register_forces_endpoint_interval_L
   simpa using hz
 
 /-- **THE REGISTER PINS THE ENDPOINT, AT THE LEVER** — `doorRowCarriedT0_endpoint_L`
-(:563). -/
+(:1572). -/
 theorem doorRowCarriedT0_endpoint_L_gk (K : ℕ) {Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ}
     {q : ℕ} {χ : DirichletCharacter ℂ q} {M Xd j : ℕ} {B : ℝ}
     (hreg : DoorRowCarriedT0_L_gk K Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail χ M Xd j B) :
@@ -1618,7 +1618,7 @@ theorem doorRowCarriedT0_endpoint_L_gk (K : ℕ) {Kbox X₀w Cq cq T₀ Xcap Cs 
   repeat (first | exact hc.1 | replace hc := hc.2)
 
 /-- **THE REGISTER FORCES THE WHOLE INTERVAL, AT THE LEVER** —
-`m4_register_forces_endpoint_interval_L` (:578). -/
+`m4_register_forces_endpoint_interval_L` (:1587). -/
 theorem m4_register_forces_endpoint_interval_L_gk (K : ℕ)
     {R : ChowlaRegime} {M k : ℕ} {MS : ℕ → ℕ → ℝ}
     {Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ}
