@@ -274,7 +274,7 @@ UNTWISTED**.  Both are load-bearing and neither is policed by the kernel:
   OPEN; moving the quantifier silently downgrades a theorem-door (Prop 2.4,
   PROVEN from Matomäki–Radziwiłł–Tao, arXiv:1503.05121) into an open conjecture;
 * the frequency — the circle-method estimate's surviving factor is the DFT at the
-  UNTWISTED `ξ` (`Theorem23Shell.lean:188-193`; the `−hξ/H` of Tao's `Ξ_H` lives
+  UNTWISTED `ξ` (`Theorem23Shell.lean:189-194`; the `−hξ/H` of Tao's `Ξ_H` lives
   in the membership predicate of `bigXiH`, `chowla.txt:1296-1300`).  A door
   stated at `−(h·ξ.val)/H` elaborates fine and then fails to compose at the seam.
 
