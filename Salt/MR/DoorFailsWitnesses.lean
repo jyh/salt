@@ -7,6 +7,7 @@ import Salt.Entropy.Chowla.ChowlaFailure
 import Salt.Entropy.Chowla.ShiftFork
 import Salt.Entropy.Chowla.MRTDoor
 import Salt.MR.M4Window
+import Salt.Entropy.Chowla.Diverge
 
 /-!
 # O114 witnesses: the Chowla failure Props and the MRT door
@@ -25,7 +26,8 @@ statement about concrete numbers, so each has one:
 * `MRTUniformity R δ` at `δ = 1` is the trivial bound, at every regime: a window sum of `H`
   terms of modulus at most one, integrated against a probability measure. The door's content
   is a small `δ`; this point only shows the family is not empty. It is used through
-  `mrtUniformity_implies_xi`.
+  `mrtUniformity_implies_xi`, and that consequence is used in turn at the unconditional regime
+  `chowlaRegime_exists` gives.
 -/
 
 namespace Salt.MR
@@ -117,5 +119,11 @@ theorem mrtUniformity_one (R : ChowlaRegime) : MRTUniformity R 1 := by
 /-- **Witness, used through its consumer.** `mrtUniformity_implies_xi` at `δ = 1`. -/
 theorem mrtUniformityXi_one (R : ChowlaRegime) : MRTUniformityXi R 1 :=
   mrtUniformity_implies_xi R 1 (mrtUniformity_one R)
+
+/-- **Witness, used.** `mrtUniformityXi_one` at the unconditional regime `chowlaRegime_exists`
+gives. -/
+theorem mrtUniformityXi_one_witness : ∃ R : ChowlaRegime, MRTUniformityXi R 1 := by
+  obtain ⟨R, -⟩ := chowlaRegime_exists
+  exact ⟨R, mrtUniformityXi_one R⟩
 
 end Salt.MR
