@@ -11,7 +11,7 @@
 
 Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hypothesis universe): 703.
 
-Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 60 lines of a marked class (`free`, `unread`) · declarations matched: 60 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 41 (unconditional 40, conditional 1).
+Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 39 (unconditional 38, conditional 1).
 
 ## KIND × OBJECT (counts; a name with several objects counts once in each object column)
 
@@ -739,7 +739,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 60 lines o
 | `Salt.Chen.weightedPairSum'_le_cbar` | Salt/Chen/CountFinal.lean:399 | sieves |
 | `Salt.Chen.tripleSum_le_cbar_final` ·free-constant | Salt/Chen/CountFinal.lean:555 | sieves |
 | `Salt.Chen.tripleSumW_equidist` | Salt/Chen/CountW.lean:635 | sieves |
-| `Salt.Chen.tripleSum_le_cbar_final_W` ·free-constant-unread | Salt/Chen/CountW.lean:693 | sieves |
+| `Salt.Chen.tripleSum_le_cbar_final_W` ·free-constant | Salt/Chen/CountW.lean:693 | sieves |
 | `Salt.Chen.hBJS_antitone` | Salt/Chen/DecayMass.lean:51 | sieves |
 | `Salt.Chen.prime_tail_mass_le` | Salt/Chen/DecayMass.lean:135 | sieves |
 | `Salt.Chen.decay_mass_le` | Salt/Chen/DecayMass.lean:269 | sieves |
@@ -2167,7 +2167,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 60 lines o
 | `Salt.HB.re_le_repulsionCeiling_of_ne` | Salt/HB/Lemma7EF.lean:673 | characters |
 | `Salt.HB.exists_repulsion_ceiling_of_ne` | Salt/HB/Lemma7EF.lean:708 | characters |
 | `Salt.HB.re_le_of_zeroFree_of_ne` | Salt/HB/Lemma7EF.lean:734 | characters |
-| `Salt.HB.psiDefect_norm_le_rangeA` ·free-constant-unread | Salt/HB/Lemma7EF.lean:760 | characters |
+| `Salt.HB.psiDefect_norm_le_rangeA` | Salt/HB/Lemma7EF.lean:760 | characters |
 | `Salt.HB.two_le_efT0` | Salt/HB/Lemma7EF.lean:813 | characters |
 | `Salt.HB.efH_pos` | Salt/HB/Lemma7EF.lean:826 | characters |
 | `Salt.HB.psiDefect_norm_le_envelope` | Salt/HB/Lemma7EF.lean:854 | characters |
@@ -2753,7 +2753,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 60 lines o
 | `Salt.MR.dist_split_A4_N2` | Salt/MR/DistWindow.lean:332 | characters |
 | `Salt.MR.dist_split_A4_N2_windowed` ·free-constant | Salt/MR/DistWindow.lean:359 | characters |
 | `Salt.MR.upper_tail_le` | Salt/MR/DistWindow.lean:494 | characters |
-| `Salt.MR.dist_split_A4_N2_final` ·free-constant-unread | Salt/MR/DistWindow.lean:598 | characters |
+| `Salt.MR.dist_split_A4_N2_final` ·free-constant | Salt/MR/DistWindow.lean:598 | characters |
 | `Salt.MR.regime_W_headroom_of_floor` | Salt/MR/DoorDischarge.lean:42 | characters |
 | `Salt.MR.regime_W_cap_of_floor` | Salt/MR/DoorDischarge.lean:189 | characters |
 | `Salt.MR.rpow_neg_anti` | Salt/MR/DoorFloor.lean:115 | characters |
@@ -3295,15 +3295,15 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 60 lines o
 | `Salt.MR.pieceFloor_vt_threshold_of_loglog_rated_two` | Salt/MR/HDoorSupply.lean:1586 | characters |
 | `Salt.MR.capFreeFloor3_pieceDatum_arcDen_rated_two` | Salt/MR/HDoorSupply.lean:1623 | characters |
 | `Salt.MR.prop21_unconditional_final` ·free-constant | Salt/MR/HExit.lean:624 | characters |
-| `Salt.MR.prop21_unconditional_clean` ·free-constant-unread | Salt/MR/HExit.lean:736 | characters |
-| `Salt.MR.T1_head_wire` ·free-constant-unread | Salt/MR/HExit.lean:899 | characters |
+| `Salt.MR.prop21_unconditional_clean` ·free-constant | Salt/MR/HExit.lean:736 | characters |
+| `Salt.MR.T1_head_wire` ·free-constant | Salt/MR/HExit.lean:899 | characters |
 | `Salt.MR.norm_windowSum_le_mass` | Salt/MR/HExit.lean:964 | characters |
 | `Salt.MR.prop21RHS_le_head` | Salt/MR/HExit.lean:991 | characters |
 | `Salt.MR.kernel_L1_mass` | Salt/MR/HExit.lean:1127 | characters |
 | `Salt.MR.kernel_mass_ledger` | Salt/MR/HExit.lean:1182 | characters |
 | `Salt.MR.sigma_cutoff` | Salt/MR/HExit.lean:1233 | characters |
 | `Salt.MR.hRHS_discharged_joint` | Salt/MR/HExit.lean:1408 | characters |
-| `Salt.MR.T1_head_supplied_joint` ·free-constant-unread | Salt/MR/HExit.lean:1426 | characters |
+| `Salt.MR.T1_head_supplied_joint` ·free-constant | Salt/MR/HExit.lean:1426 | characters |
 | `Salt.MR.T1_decay_conditional_final` | Salt/MR/HExit.lean:1465 | characters |
 | `Salt.MR.s15_sel''_L_gk_witness_flat_bumped_win_h` | Salt/MR/HSeamCheck.lean:92 | characters |
 | `Salt.MR.cos_int_pair` | Salt/MR/HalaszContour.lean:356 | characters |
@@ -4835,7 +4835,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 60 lines o
 | `Salt.MR.halaszPrimesChi_pointwise_of_gates` | Salt/MR/PortClose.lean:230 | characters |
 | `Salt.MR.usetChi_window_meansq_gated` | Salt/MR/PortClose.lean:386 | characters |
 | `Salt.MR.gates_jointly_satisfiable` | Salt/MR/PortNonVacuous.lean:75 | characters |
-| `Salt.MR.socket_nonvacuous` ·free-constant-unread | Salt/MR/PortNonVacuous.lean:157 | characters |
+| `Salt.MR.socket_nonvacuous` | Salt/MR/PortNonVacuous.lean:157 | characters |
 | `Salt.MR.mmuChiRate_instantiated` | Salt/MR/PortNonVacuous.lean:176 | characters |
 | `Salt.MR.smooth_euler_product` | Salt/MR/PretSupply.lean:183 | characters |
 | `Salt.MR.head_dist_floor_gen` | Salt/MR/PretSupply.lean:272 | zeros, characters |
