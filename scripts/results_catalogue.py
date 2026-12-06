@@ -34,7 +34,9 @@ Usage (from anywhere):
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
 import os
 import re
 import shutil
@@ -1074,6 +1076,20 @@ def self_test() -> int:
         twin = str(e)
     twin_ok = twin == "Salt/Fx/Main.lean::free_c is Salt.Fx.free_c and Salt.Fy.free_c"
     print("twin arm: %s" % ("ok" if twin_ok else "FAIL (%s)" % twin))
+    # the same twin on the OTHER marked class (`unread`): the repository's baseline has no `unread` line today,
+    # so only this arm reaches that class (kent's read of #946: a refusal kept to `free` survived every other arm)
+    fx = dict(FIXTURE)
+    fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_k : True := trivial\nend Salt.Fy\n"
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    try:
+        build(fx, sorted(q for q in fx if q.endswith("All.lean")), base)
+        twin = "NOT REFUSED"
+    except AmbiguousBaselineKey as e:
+        twin = str(e)
+    utwin_ok = twin == "Salt/Fx/Main.lean::free_k is Salt.Fx.free_k and Salt.Fy.free_k"
+    print("twin arm, the `unread` class: %s" % ("ok" if utwin_ok else "FAIL (%s)" % twin))
+    main_ok, why = main_refuses_twin(main, sys.modules[__name__], "results_catalogue")
+    print("main arm (--check on a twin): %s" % ("ok" if main_ok else "FAIL (%s)" % why))
     # an UNMARKED class may name two declarations: nothing is marked from it, so nothing is refused
     fx = dict(FIXTURE)
     fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_o : True := trivial\nend Salt.Fy\n"
@@ -1090,7 +1106,34 @@ def self_test() -> int:
     if "zeros" in objects_for("Salt/Fx/X.lean", "x ≤ y"): oerrs.append("object mutant: zeros from nothing")
     print("object arm: %s" % ("ok" if not oerrs else oerrs))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
-    return 0 if killed == len(MUTANTS) and not oerrs and twin_ok and untwin_ok else 1
+    return 0 if killed == len(MUTANTS) and not oerrs and twin_ok and untwin_ok and utwin_ok and main_ok else 1
+
+
+def main_refuses_twin(main_fn, mod, who: str):
+    """The generator's OWN `main(["--check"])` on the fixture with a twin of a marked key: (ok, why). `mod` is the
+    module whose `load_repo` and `load_free_baseline` that generator's `generate` calls; both are stubbed to the
+    fixture for the call and restored after it. `--check` writes nothing, so a mutant here cannot touch the tree.
+    ok = rc 2 and the refusal names the key: a `main` that lets the exception out, or a refusal that returns 0,
+    fails this arm (both survived every command CI ran before it)."""
+    fx = dict(FIXTURE)
+    fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_c : True := trivial\nend Salt.Fy\n"
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    ledgers = sorted(q for q in fx if q.endswith("All.lean"))
+    saved = mod.load_repo, mod.load_free_baseline
+    mod.load_repo = lambda: (dict(fx), list(ledgers), "fixture")
+    mod.load_free_baseline = lambda *a, **k: base
+    err = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(err):
+            code = main_fn(["--check"])
+    except AmbiguousBaselineKey as e:
+        return False, "the exception left main: %s" % e
+    finally:
+        mod.load_repo, mod.load_free_baseline = saved
+    if code != 2: return False, "rc %s, want 2" % code
+    if "%s: " % who not in err.getvalue() or "Salt/Fx/Main.lean::free_c" not in err.getvalue():
+        return False, "the refusal does not name %s and the key: %r" % (who, err.getvalue()[:120])
+    return True, ""
 
 
 def refuse_ambiguous(who: str, e) -> int:
