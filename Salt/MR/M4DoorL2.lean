@@ -351,7 +351,7 @@ theorem m4_doorL2_grade_split {R : ChowlaRegime} {c₀ε K δ δsock δ₀' : �
 
 Two things change on the `L²` route, and only these two:
 
-1. **the `√` is GONE** — the Cauchy–Schwarz descent of `m4_hbd_of_live` (`:494`) is DELETED,
+1. **the `√` is GONE** — the Cauchy–Schwarz descent of `m4_hbd_of_live` (`:465`) is DELETED,
    because the socket is natively `L²` and the door is now read at the squared scale;
 2. **the target is `c₀ε`, strictly** — the collision `contradiction_of_mrtDoorXiL2`
    (`MRTDoor.lean:205`) is `K`-free and asks for `ρ < c₀·ε` directly, so no `δ₀` and no
