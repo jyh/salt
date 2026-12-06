@@ -40,9 +40,7 @@ from __future__ import annotations
 
 import os
 import re
-import shutil
 import sys
-import tempfile
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -484,43 +482,16 @@ def hypothesis_status(decls, props, audited, kinds, hyps):
     return status, producers, cond_producers, hang, witness, frame
 
 
-# ---------------------------------------------------------------- FREE-CONSTANT MARK (DATA -- A CHOICE, O114)
-# baseline class -> the suffix a marked result's KIND cell carries. The baseline's other classes (positivity,
-# probe, ordinary) are not marked: by their reader's class those statements say more than "a witness exists".
-FREE_MARKS = {"free": "free-constant", "unread": "free-constant-unread"}
-FREE_SEP = "·"
-
-
-def free_marks(decls, rows):
-    """(full name -> baseline class, baseline keys of a marked class that match no indexed declaration).
-    `rows` is check_free_constants.load_baseline's dict. A key is `<path>::<name as written>`: a declaration
-    matches by its path AND that name, never by the name alone."""
-    by_key = defaultdict(list)
-    for n, d in decls.items(): by_key["%s::%s" % (d.path, d.short)].append(n)
-    marked, unmatched = {}, []
-    for key in sorted(rows):
-        cls = rows[key][1]
-        if cls not in FREE_MARKS: continue
-        if key not in by_key: unmatched.append(key)
-        for n in by_key.get(key, ()): marked[n] = cls
-    return marked, unmatched
+# ---------------------------------------------------------------- FREE-CONSTANT MARK (O114)
+# The marked classes, the matcher and the baseline readers are item 1's (results_catalogue): one matcher for
+# both pages, imported and not forked. Here the suffix goes on a result's KIND cell.
+FREE_MARKS, FREE_SEP = rc.FREE_MARKS, rc.FREE_SEP
+free_marks, baseline_rows = rc.free_marks, rc.baseline_rows
 
 
 def kind_cell(r) -> str:
     """Item 1's KIND, with the free-constant suffix when the baseline lists the result under a marked class."""
     return r["kind"] + (FREE_SEP + FREE_MARKS[r["free"]] if r.get("free") else "")
-
-
-def baseline_rows(text: str):
-    """check_free_constants.load_baseline on a baseline given as TEXT (the fixture's): (rows, bad lines)."""
-    scratch = tempfile.mkdtemp(prefix="methods-catalogue-baseline-")
-    try:
-        p = os.path.join(scratch, fc.BASELINE)
-        os.makedirs(os.path.dirname(p))
-        with open(p, "w", encoding="utf-8") as fh: fh.write(text)
-        return fc.load_baseline(scratch)
-    finally:
-        shutil.rmtree(scratch, ignore_errors=True)
 
 
 # ---------------------------------------------------------------- deliverable B
@@ -933,20 +904,9 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     return page, "\n".join(T) + "\n"
 
 
-def load_free_baseline():
-    """The repository's free-constant baseline. A file that is missing or does not parse stops the generation:
-    a page marked from half a baseline would read as a page with fewer marks."""
-    rows, bad = fc.load_baseline(REPO)
-    if bad:
-        print("methods_catalogue: %s line %d: %s — the page is not generated from a baseline that does not parse"
-              % (fc.BASELINE, bad[0][0], bad[0][1]), file=sys.stderr)
-        sys.exit(2)
-    return rows
-
-
 def generate():
     files, ledgers, digest = rc.load_repo()
-    B = build(files, ledgers, baseline=load_free_baseline())
+    B = build(files, ledgers, baseline=rc.load_free_baseline("methods_catalogue"))
     base = rc.git("log", "-1", "--format=%h", "--", "Salt") or "unknown"
     page, tsv = render(B, base, digest)
     return page, tsv, B
