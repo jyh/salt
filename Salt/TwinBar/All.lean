@@ -569,7 +569,7 @@ one named equation rather than a step buried in a longer proof.
 
 Both halves were landed in `BrunLower/Lemma3.lean` and only needed composing:
 `sum_divisors_eq_sum_powerset` (`:107`) with `sum_powerset_prod_neg_nu` (`:151`, the leading Euler
-term), `moebius_nu_prod_eq` (`:141`) folding `μ`'s sign into the density product setwise.
+term), `moebius_nu_prod_eq` (`:144`) folding `μ`'s sign into the density product setwise.
 `…_twinNu_eq_W` spells it at `twinParitySieve`, where `ν` is the landed twin density
 definitionally. -/
 open Salt.Tactic in

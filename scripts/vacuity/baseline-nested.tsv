@@ -23,9 +23,6 @@ Salt.MR.DoorRowCarriedT0Pool_gk	1	0	Salt.MR.doorRowCarried_of_t0free_pool_gk
 Salt.MR.DoorRowCarried_L	1	0	Salt.MR.m4_door_meansq_carried_L
 Salt.MR.DoorRowCarried_L_gk	2	0	Salt.MR.m4_door_meansq_carried_L_gk_kwide
 Salt.MR.DoorRowCarried_gk	1	0	Salt.MR.m4_door_meansq_carried_gk
-Salt.MR.FlatClassW	2	0	Salt.MR.nextHopU_of_crown
-Salt.MR.M4DoorL2HeadDemand	2	0	Salt.MR.m4_doorL2_feeds_head_split
-Salt.MR.M4DoorL2HeadDemand_gk	2	0	Salt.MR.m4_doorL2_feeds_head_gk
 Salt.MR.M4GradeGate	19	0	Salt.MR.m4_hbd_of_live
 Salt.MR.M4SievedDoorSq_L	5	0	Salt.MR.m4_door_contradiction_of_live_split_tower_L
 Salt.MR.M4SievedDoorSq_L_gk	16	0	Salt.MR.m4_doorL2_close_split_sq_gk_flatRoot_L

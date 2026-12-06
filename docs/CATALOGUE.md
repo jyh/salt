@@ -1,7 +1,7 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `8fdbb287` · source digest `7eed188ac2179c1c` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `8d7b09d8` · source digest `fa1d103d58c9c1bd` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
@@ -9,7 +9,9 @@
 |---|---|---|---|---|---|---|---|
 | 27 | 25 | 9221 | 9166 | 9164 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 23757 · corpus Prop-valued names (the hypothesis universe): 703.
+
+Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 39 (unconditional 38, conditional 1).
 
 ## KIND × OBJECT (counts; a name with several objects counts once in each object column)
 
@@ -30,6 +32,7 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 - **Mixed data+Prop bundles are DATA.** A corpus structure carrying both data and Prop fields (e.g. `ChowlaRegime`, `HBForms`, `TruncSieve`) is not Prop-valued, so a binder of that type does NOT make a result conditional — the constraints inside a regime bundle are invisible to this column.
 - **The infrastructure split for theorems is a HEURISTIC:** a theorem/lemma whose conclusion is `=`/`↔` and whose proof is `rfl`, `Iff.rfl`, `Eq.refl …`, `by rfl`, `by unfold …`, `by delta …` or `by exact rfl`. Every other identity lemma is classed by its binders.
 - **A `def` whose type is a proposition** (not `Prop` itself) is classed as a theorem, by its binders.
+- **A `·free-constant` suffix after a name is O114's baseline, read as data, not this parser's reading.** A name whose path and written name are a line of `scripts/free_constants_baseline.tsv` carries the suffix of its class (`free`: `·free-constant`, `unread`: `·free-constant-unread`): its real constant is chosen after its variables, so `unconditional` says it has no hypothesis bundle and does NOT say its bound has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's other classes (`positivity`, `probe`, `ordinary`) are not marked. DISPLAY ONLY: the KIND, the section a name is listed in and every count on this page are unchanged. A baselined theorem that is not audited is not on this page; `docs/METHODS-CATALOGUE.md` lists every marked line.
 - **The object map is a CHOICE**, reproduced verbatim below. `characters` includes multiplicative twists (`liouville`, `moebius`); symbol tags are plain substrings of the statement.
 
 <details><summary>Object map (data in the script)</summary>
@@ -658,7 +661,7 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.Chen.sum_inv_totient_le_Winv` | Salt/Chen/BVSum.lean:116 | sieves |
 | `Salt.Chen.rosserRemainder_le_split` | Salt/Chen/BVSum.lean:207 | sieves |
 | `Salt.Chen.convSum_le` | Salt/Chen/BVSum.lean:255 | sieves |
-| `Salt.Chen.twinA1_hBV` | Salt/Chen/BVSum.lean:322 | sieves |
+| `Salt.Chen.twinA1_hBV` ·free-constant | Salt/Chen/BVSum.lean:322 | sieves |
 | `Salt.Chen.symCard_two_mul` | Salt/Chen/BandClose.lean:155 | sieves |
 | `Salt.Chen.bandCard_split` | Salt/Chen/BandClose.lean:212 | sieves |
 | `Salt.Chen.bandDisc_eq_three` | Salt/Chen/BandClose.lean:344 | sieves |
@@ -732,11 +735,11 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.Chen.S2set_subset_primesInWindow` | Salt/Chen/CountClose.lean:66 | sieves |
 | `Salt.Chen.S1set_subset_insert` | Salt/Chen/CountClose.lean:91 | sieves |
 | `Salt.Chen.tail187_integral_le` | Salt/Chen/CountClose.lean:129 | sieves |
-| `Salt.Chen.tripleSum_le_weighted_pairSum'` | Salt/Chen/CountFinal.lean:172 | sieves |
+| `Salt.Chen.tripleSum_le_weighted_pairSum'` ·free-constant | Salt/Chen/CountFinal.lean:172 | sieves |
 | `Salt.Chen.weightedPairSum'_le_cbar` | Salt/Chen/CountFinal.lean:399 | sieves |
-| `Salt.Chen.tripleSum_le_cbar_final` | Salt/Chen/CountFinal.lean:555 | sieves |
+| `Salt.Chen.tripleSum_le_cbar_final` ·free-constant | Salt/Chen/CountFinal.lean:555 | sieves |
 | `Salt.Chen.tripleSumW_equidist` | Salt/Chen/CountW.lean:635 | sieves |
-| `Salt.Chen.tripleSum_le_cbar_final_W` | Salt/Chen/CountW.lean:693 | sieves |
+| `Salt.Chen.tripleSum_le_cbar_final_W` ·free-constant | Salt/Chen/CountW.lean:693 | sieves |
 | `Salt.Chen.hBJS_antitone` | Salt/Chen/DecayMass.lean:51 | sieves |
 | `Salt.Chen.prime_tail_mass_le` | Salt/Chen/DecayMass.lean:135 | sieves |
 | `Salt.Chen.decay_mass_le` | Salt/Chen/DecayMass.lean:269 | sieves |
@@ -1137,7 +1140,7 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.Chen.subblocked_box_price_reduced` | Salt/Chen/TransposedBV.lean:258 | sieves |
 | `Salt.Chen.prime_count_Ioc_le` | Salt/Chen/TripleCount.lean:125 | sieves |
 | `Salt.Chen.chen_switch_const_lt` | Salt/Chen/TripleCount.lean:153 | sieves |
-| `Salt.Chen.triple_count_le` | Salt/Chen/TripleCount.lean:516 | sieves |
+| `Salt.Chen.triple_count_le` ·free-constant | Salt/Chen/TripleCount.lean:516 | sieves |
 | `Salt.Chen.twinA1_hnu` | Salt/Chen/TwinA1.lean:198 | sieves |
 | `Salt.Chen.twinA1_hguard` | Salt/Chen/TwinA1.lean:205 | sieves |
 | `Salt.Chen.twinA1_rem_eq` | Salt/Chen/TwinA1.lean:336 | sieves |
@@ -1145,14 +1148,14 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.Chen.twin_A1_lower` | Salt/Chen/TwinA1.lean:388 | sieves |
 | `Salt.Chen.crt_class_coprime` | Salt/Chen/TwinA1W.lean:225 | sieves |
 | `Salt.Chen.twinA1W_rem_eq` | Salt/Chen/TwinA1W.lean:309 | sieves |
-| `Salt.Chen.twinA1_hBV_W` | Salt/Chen/TwinA1W.lean:637 | sieves |
+| `Salt.Chen.twinA1_hBV_W` ·free-constant | Salt/Chen/TwinA1W.lean:637 | sieves |
 | `Salt.Chen.A1primeSumW_bridge` | Salt/Chen/TwinA1W.lean:809 | sieves |
 | `Salt.Chen.twin_A2_per_prime` | Salt/Chen/TwinA2.lean:97 | sieves |
 | `Salt.Chen.A2grid_le_envelope` | Salt/Chen/TwinA2.lean:146 | sieves |
 | `Salt.Chen.twin_A2_upper` | Salt/Chen/TwinA2.lean:218 | sieves |
 | `Salt.Chen.twinA2W_rem_eq` | Salt/Chen/TwinA2W.lean:228 | sieves |
 | `Salt.Chen.twinA2W_hcoef` | Salt/Chen/TwinA2W.lean:413 | sieves |
-| `Salt.Chen.twinA2_hBVagg_W` | Salt/Chen/TwinA2W.lean:714 | sieves |
+| `Salt.Chen.twinA2_hBVagg_W` ·free-constant | Salt/Chen/TwinA2W.lean:714 | sieves |
 | `Salt.Chen.p2PrimeSum_split` | Salt/Chen/TwinDeficit.lean:179 | sieves |
 | `Salt.Chen.heavy_semiprime_obstruction` | Salt/Chen/TwinDeficit.lean:238 | sieves |
 | `Salt.Chen.p1_razor_reduction` | Salt/Chen/TwinDeficit.lean:299 | sieves |
@@ -1206,7 +1209,7 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.Chen.stripSum_le` | Salt/Chen/WeightTrivia.lean:188 | sieves |
 | `Salt.Chen.chen_weight_le_indicator` | Salt/Chen/WeightTrivia.lean:373 | sieves |
 | `Salt.Chen.per_pair_weighted_le` | Salt/Chen/WeightedCount.lean:121 | sieves |
-| `Salt.Chen.tripleSum_le_weighted_pairSum` | Salt/Chen/WeightedCount.lean:325 | sieves |
+| `Salt.Chen.tripleSum_le_weighted_pairSum` ·free-constant | Salt/Chen/WeightedCount.lean:325 | sieves |
 | `Salt.Chen.cbar_inner_integral` | Salt/Chen/WeightedCount.lean:377 | sieves |
 | `Salt.Chen.cbar_eq_double_integral` | Salt/Chen/WeightedCount.lean:441 | sieves |
 | `Salt.Chen.apDiscBilinCutoff_orthogonality` | Salt/Chen/WindowBV.lean:106 | sieves, characters |
@@ -1691,15 +1694,15 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.Fulcrum.chen_omega_prod_le_three` | Salt/Fulcrum/ChenCorollary.lean:34 | other |
 | `Salt.Fulcrum.siegel_zeros_isolated_below` | Salt/Fulcrum/Gadget.lean:93 | characters |
 | `Salt.Goldbach.gold_A1_lower` | Salt/Goldbach/A1.lean:195 | sieves |
-| `Salt.Goldbach.goldBVSum` | Salt/Goldbach/A1.lean:318 | sieves |
+| `Salt.Goldbach.goldBVSum` ·free-constant | Salt/Goldbach/A1.lean:318 | sieves |
 | `Salt.Goldbach.W_goldA1_ge` | Salt/Goldbach/A1.lean:369 | sieves |
 | `Salt.Goldbach.gold_A1_lower_W` | Salt/Goldbach/A1W.lean:227 | sieves |
 | `Salt.Goldbach.goldRosserRemainderW_le_split` | Salt/Goldbach/A1W.lean:329 | sieves |
-| `Salt.Goldbach.goldBVSum_W` | Salt/Goldbach/A1W.lean:365 | sieves |
+| `Salt.Goldbach.goldBVSum_W` ·free-constant | Salt/Goldbach/A1W.lean:365 | sieves |
 | `Salt.Goldbach.goldApSumW_eq_psiAP` | Salt/Goldbach/A2W.lean:99 | sieves |
 | `Salt.Goldbach.goldA2W_rem_eq` | Salt/Goldbach/A2W.lean:225 | sieves |
 | `Salt.Goldbach.goldRosserRemainderW2_le_split` | Salt/Goldbach/A2W.lean:361 | sieves |
-| `Salt.Goldbach.goldA2_hBVagg_W` | Salt/Goldbach/A2W.lean:417 | sieves |
+| `Salt.Goldbach.goldA2_hBVagg_W` ·free-constant | Salt/Goldbach/A2W.lean:417 | sieves |
 | `Salt.Goldbach.gold_log_absorb` | Salt/Goldbach/Agg.lean:52 | sieves |
 | `Salt.Goldbach.gold_hSum_at_op` | Salt/Goldbach/Agg.lean:77 | sieves |
 | `Salt.Goldbach.gold_mainA3_of_block_remainders_W` | Salt/Goldbach/Agg2.lean:53 | sieves |
@@ -1773,7 +1776,7 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.Goldbach.goldCard_le_pairSum` | Salt/Goldbach/Count.lean:94 | sieves |
 | `Salt.Goldbach.goldTripleSum_le_pairSum` | Salt/Goldbach/Count.lean:144 | sieves |
 | `Salt.Goldbach.goldCount_bound_uniformK` | Salt/Goldbach/CountFinal.lean:67 | sieves |
-| `Salt.Goldbach.goldTripleSum_le_cbar_final` | Salt/Goldbach/CountFinal.lean:147 | sieves |
+| `Salt.Goldbach.goldTripleSum_le_cbar_final` ·free-constant | Salt/Goldbach/CountFinal.lean:147 | sieves |
 | `Salt.Goldbach.gold_d0_window_annulus` | Salt/Goldbach/D0Win.lean:65 | sieves |
 | `Salt.Goldbach.gold_kfloor_live_annulus` | Salt/Goldbach/D0Win.lean:104 | sieves |
 | `Salt.Goldbach.gold_box_price_engine_at_live_annulus` | Salt/Goldbach/D0Win.lean:175 | sieves |
@@ -2377,8 +2380,8 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.HB.hbSiftSet_chiReChar` | Salt/HB/SieveWire.lean:106 | sieves, characters |
 | `Salt.HB.hbData_fl_sandwich` | Salt/HB/SieveWire.lean:155 | sieves, characters |
 | `Salt.HB.LamTildeGen_lamR_eq_vonMangoldt` | Salt/HB/SignLiouville.lean:93 | characters |
-| `Salt.HB.hstar_window` | Salt/HB/StarWindow.lean:288 | characters |
-| `Salt.HB.S2_sub_S3_honestWindow` | Salt/HB/StarWindow.lean:432 | characters |
+| `Salt.HB.hstar_window` ·free-constant | Salt/HB/StarWindow.lean:288 | characters |
+| `Salt.HB.S2_sub_S3_honestWindow` ·free-constant | Salt/HB/StarWindow.lean:432 | characters |
 | `Salt.HB.n9B2_spec` | Salt/HB/TailShells.lean:50 | zeros, characters |
 | `Salt.HB.efZeroSumM_norm_le_termwise` | Salt/HB/TailShells.lean:57 | characters |
 | `Salt.HB.zeroSum_shells_le` | Salt/HB/TailShells.lean:137 | characters |
@@ -2480,8 +2483,8 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.MR.mrt_mid_range_parametric` | Salt/MR/A4FMidRange.lean:95 | characters |
 | `Salt.MR.mrtShortSegmentSplitting_holds` | Salt/MR/A4FMidRange.lean:410 | characters |
 | `Salt.MR.mrt_mid_range_34` | Salt/MR/A4FMidRange.lean:424 | characters |
-| `Salt.MR.mrtA4ii_far_mid_unconditional` | Salt/MR/A4FMidRange.lean:453 | characters |
-| `Salt.MR.mrtA4ii_far_mid34_unconditional` | Salt/MR/A4FMidRange.lean:473 | characters |
+| `Salt.MR.mrtA4ii_far_mid_unconditional` ·free-constant | Salt/MR/A4FMidRange.lean:453 | characters |
+| `Salt.MR.mrtA4ii_far_mid34_unconditional` ·free-constant | Salt/MR/A4FMidRange.lean:473 | characters |
 | `Salt.MR.mrtA4ii_far34_C` | Salt/MR/A4FThreshold.lean:42 | characters |
 | `Salt.MR.far34_threshold_close` | Salt/MR/A4FThreshold.lean:75 | characters |
 | `Salt.MR.mrtLemmaA4iiFixed34T_mid` | Salt/MR/A4FThreshold.lean:165 | characters |
@@ -2738,7 +2741,7 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.MR.b_floor_cert` | Salt/MR/ConstantsExposed.lean:416 | characters |
 | `Salt.MR.ramare_weight_sum` | Salt/MR/Decomp.lean:143 | characters |
 | `Salt.MR.ramare_decomp` | Salt/MR/Decomp.lean:214 | characters |
-| `Salt.MR.pretDistSq_principal_eval` | Salt/MR/Dist.lean:95 | characters |
+| `Salt.MR.pretDistSq_principal_eval` ·free-constant | Salt/MR/Dist.lean:95 | characters |
 | `Salt.MR.prime_power_tail_le` | Salt/MR/Dist.lean:129 | characters |
 | `Salt.MR.dist_one_floor_pow` | Salt/MR/DistHalasz.lean:177 | characters |
 | `Salt.MR.Mrange_one_floor` | Salt/MR/DistHalasz.lean:273 | characters |
@@ -2746,11 +2749,11 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.MR.dist_split_A4` | Salt/MR/DistSplit.lean:174 | characters |
 | `Salt.MR.dist_split_fgJ` | Salt/MR/DistSplit.lean:201 | characters |
 | `Salt.MR.dist_window_restrict` | Salt/MR/DistWindow.lean:94 | characters |
-| `Salt.MR.out_of_window_mass_le` | Salt/MR/DistWindow.lean:270 | characters |
+| `Salt.MR.out_of_window_mass_le` ·free-constant | Salt/MR/DistWindow.lean:270 | characters |
 | `Salt.MR.dist_split_A4_N2` | Salt/MR/DistWindow.lean:332 | characters |
-| `Salt.MR.dist_split_A4_N2_windowed` | Salt/MR/DistWindow.lean:359 | characters |
+| `Salt.MR.dist_split_A4_N2_windowed` ·free-constant | Salt/MR/DistWindow.lean:359 | characters |
 | `Salt.MR.upper_tail_le` | Salt/MR/DistWindow.lean:494 | characters |
-| `Salt.MR.dist_split_A4_N2_final` | Salt/MR/DistWindow.lean:598 | characters |
+| `Salt.MR.dist_split_A4_N2_final` ·free-constant | Salt/MR/DistWindow.lean:598 | characters |
 | `Salt.MR.regime_W_headroom_of_floor` | Salt/MR/DoorDischarge.lean:42 | characters |
 | `Salt.MR.regime_W_cap_of_floor` | Salt/MR/DoorDischarge.lean:189 | characters |
 | `Salt.MR.rpow_neg_anti` | Salt/MR/DoorFloor.lean:115 | characters |
@@ -3291,16 +3294,16 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.MR.capFreeFloor3_pieceDatum_arcDen_rated_h_b9` | Salt/MR/HDoorSupply.lean:1018 | characters |
 | `Salt.MR.pieceFloor_vt_threshold_of_loglog_rated_two` | Salt/MR/HDoorSupply.lean:1586 | characters |
 | `Salt.MR.capFreeFloor3_pieceDatum_arcDen_rated_two` | Salt/MR/HDoorSupply.lean:1623 | characters |
-| `Salt.MR.prop21_unconditional_final` | Salt/MR/HExit.lean:624 | characters |
-| `Salt.MR.prop21_unconditional_clean` | Salt/MR/HExit.lean:736 | characters |
-| `Salt.MR.T1_head_wire` | Salt/MR/HExit.lean:899 | characters |
+| `Salt.MR.prop21_unconditional_final` ·free-constant | Salt/MR/HExit.lean:624 | characters |
+| `Salt.MR.prop21_unconditional_clean` ·free-constant | Salt/MR/HExit.lean:736 | characters |
+| `Salt.MR.T1_head_wire` ·free-constant | Salt/MR/HExit.lean:899 | characters |
 | `Salt.MR.norm_windowSum_le_mass` | Salt/MR/HExit.lean:964 | characters |
 | `Salt.MR.prop21RHS_le_head` | Salt/MR/HExit.lean:991 | characters |
 | `Salt.MR.kernel_L1_mass` | Salt/MR/HExit.lean:1127 | characters |
 | `Salt.MR.kernel_mass_ledger` | Salt/MR/HExit.lean:1182 | characters |
 | `Salt.MR.sigma_cutoff` | Salt/MR/HExit.lean:1233 | characters |
 | `Salt.MR.hRHS_discharged_joint` | Salt/MR/HExit.lean:1408 | characters |
-| `Salt.MR.T1_head_supplied_joint` | Salt/MR/HExit.lean:1426 | characters |
+| `Salt.MR.T1_head_supplied_joint` ·free-constant | Salt/MR/HExit.lean:1426 | characters |
 | `Salt.MR.T1_decay_conditional_final` | Salt/MR/HExit.lean:1465 | characters |
 | `Salt.MR.s15_sel''_L_gk_witness_flat_bumped_win_h` | Salt/MR/HSeamCheck.lean:92 | characters |
 | `Salt.MR.cos_int_pair` | Salt/MR/HalaszContour.lean:356 | characters |
@@ -3338,7 +3341,7 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.MR.joint_support_untruncation` | Salt/MR/HalaszIdentity.lean:1124 | characters |
 | `Salt.MR.aligned_collapse_assembled` | Salt/MR/HalaszIdentity.lean:1575 | characters |
 | `Salt.MR.endpoint_reconciliation_full` | Salt/MR/HalaszIdentity.lean:1719 | characters |
-| `Salt.MR.prop21_unconditional` | Salt/MR/HalaszIdentity.lean:2064 | characters |
+| `Salt.MR.prop21_unconditional` ·free-constant | Salt/MR/HalaszIdentity.lean:2064 | characters |
 | `Salt.MR.exp_sum_decay` | Salt/MR/HalaszIntegers.lean:302 | characters |
 | `Salt.MR.dualPoly_diagonal` | Salt/MR/HalaszIntegers.lean:394 | characters |
 | `Salt.MR.card_chars_totient_real` | Salt/MR/HalaszIntegersChiClose.lean:152 | characters |
@@ -3397,8 +3400,8 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.MR.kernel_tail_mass` | Salt/MR/HeadGrade.lean:842 | characters |
 | `Salt.MR.tail_band_sum` | Salt/MR/HeadGrade.lean:895 | characters |
 | `Salt.MR.hband_discharge` | Salt/MR/HeadGrade.lean:1067 | sieves, characters |
-| `Salt.MR.offdiag_widthA_final` | Salt/MR/HeadGrade.lean:1222 | sieves, characters |
-| `Salt.MR.head_second_moment_grade` | Salt/MR/HeadGrade.lean:1269 | sieves, characters |
+| `Salt.MR.offdiag_widthA_final` ·free-constant | Salt/MR/HeadGrade.lean:1222 | sieves, characters |
+| `Salt.MR.head_second_moment_grade` ·free-constant | Salt/MR/HeadGrade.lean:1269 | sieves, characters |
 | `Salt.MR.crossKer_head_tail_grade` | Salt/MR/HeadGrade.lean:1426 | characters |
 | `Salt.MR.kernel_head_mass` | Salt/MR/HeadGrade.lean:1466 | characters |
 | `Salt.MR.head_integral_discharged` | Salt/MR/HeadGrade.lean:1497 | characters |
@@ -3408,9 +3411,9 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.MR.head_sharp_socket` | Salt/MR/HeadGrade.lean:1736 | characters |
 | `Salt.MR.crossKer_grade_sharp` | Salt/MR/HeadGrade.lean:1860 | characters |
 | `Salt.MR.offdiag_widthA_sharp_low` | Salt/MR/HeadGrade.lean:2008 | characters |
-| `Salt.MR.offdiag_widthA_final_low` | Salt/MR/HeadGrade.lean:2084 | sieves, characters |
-| `Salt.MR.head_second_moment_grade_low` | Salt/MR/HeadGrade.lean:2122 | sieves, characters |
-| `Salt.MR.crossKer_grade_decayed` | Salt/MR/HeadGrade.lean:2271 | characters |
+| `Salt.MR.offdiag_widthA_final_low` ·free-constant | Salt/MR/HeadGrade.lean:2084 | sieves, characters |
+| `Salt.MR.head_second_moment_grade_low` ·free-constant | Salt/MR/HeadGrade.lean:2122 | sieves, characters |
+| `Salt.MR.crossKer_grade_decayed` ·free-constant | Salt/MR/HeadGrade.lean:2271 | characters |
 | `Salt.MR.exists_charFibre` | Salt/MR/HybridLargeValues.lean:99 | characters |
 | `Salt.MR.hasDerivAt_dpolyChi` | Salt/MR/HybridLargeValues.lean:157 | characters |
 | `Salt.MR.deriv_dpolyChi` | Salt/MR/HybridLargeValues.lean:174 | characters |
@@ -4922,7 +4925,7 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.MR.lemma12_meansq` | Salt/MR/RamareWindows.lean:671 | characters |
 | `Salt.MR.lemma12_meansq_pretty` | Salt/MR/RamareWindows.lean:723 | characters |
 | `Salt.MR.rampSliverMass_eq_zero_of_gap` | Salt/MR/RampSliver.lean:104 | characters |
-| `Salt.MR.ramp_sliver_bound` | Salt/MR/RampSliver.lean:138 | sieves, characters |
+| `Salt.MR.ramp_sliver_bound` ·free-constant | Salt/MR/RampSliver.lean:138 | sieves, characters |
 | `Salt.MR.s5_spec` | Salt/MR/RegimeHead.lean:179 | characters |
 | `Salt.MR.s5_spec_of_le` | Salt/MR/RegimeHead.lean:188 | characters |
 | `Salt.MR.anchor_le_gJoin` | Salt/MR/RegimeHead.lean:231 | sieves, characters |
@@ -5397,7 +5400,7 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.MR.seven_eighths_bound_primes` | Salt/MR/SevenEighths.lean:406 | characters |
 | `Salt.MR.shiu_moment_sq` | Salt/MR/ShiuMoment.lean:451 | characters |
 | `Salt.MR.shortInterval_vonMangoldt_le` | Salt/MR/ShortIntervalPsi.lean:422 | sieves, characters |
-| `Salt.MR.rampSliverMass_bound_unconditional` | Salt/MR/ShortIntervalPsi.lean:600 | characters |
+| `Salt.MR.rampSliverMass_bound_unconditional` ·free-constant | Salt/MR/ShortIntervalPsi.lean:600 | characters |
 | `Salt.MR.LFunction_band_lower` | Salt/MR/SiegelArm.lean:172 | characters |
 | `Salt.MR.eulerFactor_prod_lower` | Salt/MR/SiegelArm.lean:188 | characters |
 | `Salt.MR.LFunction_band_lower_principal` | Salt/MR/SiegelArm.lean:242 | characters |
@@ -5987,17 +5990,17 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.MR.vk_char_strip_growth` | Salt/MR/VkTwistStrip.lean:271 | characters |
 | `Salt.MR.vk_char_box_growth` | Salt/MR/VkTwistStrip.lean:376 | characters |
 | `Salt.MR.band_second_moment_width` | Salt/MR/WidthGrade.lean:75 | characters |
-| `Salt.MR.head_second_moment_grade_width` | Salt/MR/WidthGrade.lean:145 | sieves, characters |
-| `Salt.MR.head_second_moment_grade_low_width` | Salt/MR/WidthGrade.lean:280 | sieves, characters |
+| `Salt.MR.head_second_moment_grade_width` ·free-constant | Salt/MR/WidthGrade.lean:145 | sieves, characters |
+| `Salt.MR.head_second_moment_grade_low_width` ·free-constant | Salt/MR/WidthGrade.lean:280 | sieves, characters |
 | `Salt.MR.tail_lorentz_core` | Salt/MR/WidthGrade.lean:437 | characters |
 | `Salt.MR.tail_lorentz_grade` | Salt/MR/WidthGrade.lean:541 | characters |
 | `Salt.MR.band_weight_le_lorentz` | Salt/MR/WidthGrade.lean:622 | characters |
 | `Salt.MR.crossKer_grade_width` | Salt/MR/WidthGrade.lean:679 | characters |
-| `Salt.MR.line_moment_grade_width` | Salt/MR/WidthGrade.lean:908 | sieves, characters |
-| `Salt.MR.line_moment_grade_low_width` | Salt/MR/WidthGrade.lean:933 | sieves, characters |
-| `Salt.MR.crossKer_width_sigma_bound` | Salt/MR/WidthGrade.lean:1037 | characters |
+| `Salt.MR.line_moment_grade_width` ·free-constant | Salt/MR/WidthGrade.lean:908 | sieves, characters |
+| `Salt.MR.line_moment_grade_low_width` ·free-constant | Salt/MR/WidthGrade.lean:933 | sieves, characters |
+| `Salt.MR.crossKer_width_sigma_bound` ·free-constant | Salt/MR/WidthGrade.lean:1037 | characters |
 | `Salt.MR.width_pin_gates` | Salt/MR/WidthGrade.lean:1247 | characters |
-| `Salt.MR.crossKer_width_sigma_pin` | Salt/MR/WidthGrade.lean:1277 | characters |
+| `Salt.MR.crossKer_width_sigma_pin` ·free-constant | Salt/MR/WidthGrade.lean:1277 | characters |
 | `Salt.MR.window_mass_product` | Salt/MR/WindowBridge.lean:143 | characters |
 | `Salt.MR.window_bridge_shifted` | Salt/MR/WindowBridge.lean:227 | characters |
 | `Salt.MR.window_bridge` | Salt/MR/WindowBridge.lean:322 | characters |
@@ -8194,7 +8197,7 @@ Declarations indexed across the tree: 23730 · corpus Prop-valued names (the hyp
 | `Salt.MR.mrtPropA3_in_bridge_shape` | Salt/MR/MRTPropA3.lean:2786 | characters | `Salt.MR.MRTPropA3`, `Salt.MR.MRTBands`, `Salt.MR.MRTBandCount`, `Salt.MR.MRTPropA3Ambient` |
 | `Salt.MR.mrtA3_ambient_excludes_degeneracies` | Salt/MR/MRTPropA3.lean:3003 | characters | `Salt.MR.MRTPropA3Ambient` |
 | `Salt.MR.mrtA3_band_bound_of_A6` | Salt/MR/MRTPropA3.lean:3028 | characters | `Salt.MR.MRTLemmaA6` |
-| `Salt.MR.mrtA4ii_far_of_named_splitting` | Salt/MR/MRTPropA3.lean:3883 | characters | `Salt.MR.MRTShortSegmentSplitting` |
+| `Salt.MR.mrtA4ii_far_of_named_splitting` ·free-constant | Salt/MR/MRTPropA3.lean:3883 | characters | `Salt.MR.MRTShortSegmentSplitting` |
 | `Salt.MR.mrtThmA1_of_mrtThmA1GJ_empty` | Salt/MR/MRTPropA3.lean:4035 | characters | `Salt.MR.MRTThmA1GJ` |
 | `Salt.MR.mrtThmA1Statement_of_constantMatch` | Salt/MR/MRTPropA3.lean:4124 | characters | `Salt.MR.MRTParsevalConstantMatch` |
 | `Salt.MR.mrtThmA1_of_mrtThmA1GJ_empty_34` | Salt/MR/MRTPropA3.lean:4607 | characters | `Salt.MR.MRTThmA1GJ_34` |
