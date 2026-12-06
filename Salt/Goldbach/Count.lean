@@ -37,7 +37,7 @@ discharged for the leading term — `weightedPairSum'` is `𝔖_N`-free).
 structural break (the pilot brief's flagged risk).  The twin prices the per-pair `p₃`-count over
 a *dyadic* interval `(Lfun x q, Ufun x q] = (x/(2p₁p₂), x/(p₁p₂)]` (ratio 2); on a dyadic
 interval `log(lower) ≈ log(upper) ≈ logND`, so `prime_count_Ioc_le`'s interval-mass bound
-`#{p ∈ (L,U]} ≤ (U − L + …)/log L` (`TripleCount.lean:118`) already carries the sharp `logND`
+`#{p ∈ (L,U]} ≤ (U − L + …)/log L` (`TripleCount.lean:125`) already carries the sharp `logND`
 weight.  The lower endpoint `Lfun` is FORCED by the twin's LOWER product bound `x/2+2 ≤ prod`
 (`card_tripleSet_le_pairSum'`, `CountFinal.lean:143` — the `L < p₃` step derives `2·prod > x`).
 

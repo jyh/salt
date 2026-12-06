@@ -15,7 +15,7 @@ PART 3, refuter-repaired). This file lands:
 ## T-0b — the SHARP diagonal (`k4_plan_le_diag_sharp`, MANDATORY)
 
 TERM-REF's power-counting kill made T-0b **mandatory**: the wired head's crude
-diagonal `k4_plan_le_diag` (`HalaszSeam.lean:498`) bounds the Plancherel integral
+diagonal `k4_plan_le_diag` (`HalaszSeam.lean:512`) bounds the Plancherel integral
 by `(π/c)·(∑_{n∈F}‖bₙ‖)²`, which has ZERO decay in `n` — `crude/sharp ~ (X/y)²`,
 so no `supF` can rescue the `e^{-M}` main term. The sharpening RETAINS the `n^{-c}`
 decay that the crude proof discards (`HalaszSeam.lean:510`, `(mn)^{-c} ≤ 1`):
@@ -42,7 +42,7 @@ M-dependence power-count (the `(mn)^{−c}` decay alone kills the `(X/y)²`).
 ## T-0 PREPARATION — the fgJ-instantiated ball-decay scaffolding
 
 The T-0 assembly (Lift Step 3) discharges `halasz_ball_decay`'s three binders
-(`HalaszCore.lean:404-406`) `hsplit`/`hhead`/`htail` at the concrete seam data,
+(`HalaszCore.lean:444-446`) `hsplit`/`hhead`/`htail` at the concrete seam data,
 producing `halasz_ball_decay_unconditional` ⟹ `T1_pointwise_decay` unconditional.
 The `hhead` binder awaits Part 1's `prop21_unconditional` (H-EXIT); it is NOT
 available yet.  This file lands the pieces that consume ONLY landed inputs:
@@ -226,7 +226,7 @@ theorem k4_plan_le_diag_sharp {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc :
         rw [mul_one, mul_inv]; ring
 
 /-- **T-0b — the sharp wired head (`contour_A13_A14_head_sharp`).**  The K4′
-reconciliation `contour_A13_A14_head_wired` (`HalaszSeam.lean:542`) with the crude
+reconciliation `contour_A13_A14_head_wired` (`HalaszSeam.lean:556`) with the crude
 coefficient-mass² diagonal `(π/c)·((log 4+4)·b)²` REPLACED by the sharp
 `n^{−c}`-weighted diagonal `(π/c)·(∑_{n∈window} ‖lambdaLin g n‖/nᶜ)²`.  The CS cross
 bound (`k4_cross_CS`) and both diagonal bounds (`k4_plan_le_diag_sharp`) are

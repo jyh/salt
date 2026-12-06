@@ -23,8 +23,8 @@ count both land in the master's `J1` row through the frozen unconditional engine
   `cPairSum_bound_unconditional` — now with the class-(c) budget in `J1` (`2^21·(x/z₀)`)
   rather than under `hLz0`.
 * **`hb_l2c_master_unconditional`** — the master conclusion, **character-for-character** the
-  landed `hb_l2c_master_of_count` conclusion (`L2cMaster.lean:377-382`).  Its proof mirrors
-  `L2cMaster.lean:383-454`: the same structural chain, the same five cover lemmas, the same
+  landed `hb_l2c_master_of_count` conclusion (`L2cMaster.lean:379-384`).  Its proof mirrors
+  `L2cMaster.lean:385-456`: the same structural chain, the same five cover lemmas, the same
   public rows `r1`–`r11`, `r13`; `r12` becomes `ER_Tsw'_bound_unconditional` and `hEL_uncov`
   becomes `EL_uncov_bound_unconditional`.  The `J1` tally is `2^30 + 4 + 2^22 < 2^31`.
 
@@ -79,8 +79,8 @@ open Classical in
     discharged by the χ-blind engine route of Wave 1 (`ER_Tsw'_bound_unconditional` for the
     `E_R` swap count, `EL_uncov_bound_unconditional` for the `E_L` mop-up), landing in `J1`
     and `PretenseSum`-free.  The conclusion is **character-for-character** the landed
-    `hb_l2c_master_of_count` conclusion (`L2cMaster.lean:377-382`); the proof mirrors
-    `L2cMaster.lean:383-454`, with `r12 := ER_Tsw'_bound_unconditional` and
+    `hb_l2c_master_of_count` conclusion (`L2cMaster.lean:379-384`); the proof mirrors
+    `L2cMaster.lean:385-456`, with `r12 := ER_Tsw'_bound_unconditional` and
     `hEL_uncov := EL_uncov_bound_unconditional`.  The `J1` tally is `2^30 + 4 + 2^22 < 2^31`. -/
 theorem hb_l2c_master_unconditional (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : ℕ}
     (hz100 : 100 ^ 16 ≤ z) (hz8 : Lwin x ^ 8 ≤ z) (hzx : (z : ℝ) ^ 3 ≤ x) :
