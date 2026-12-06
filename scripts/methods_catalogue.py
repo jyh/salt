@@ -24,6 +24,11 @@ DELIVERABLE B -- METHODS BY MACHINE. Each declaration's PROOF BODY (text after t
 up to the next command) is tokenised and every token that resolves in item 1's name index (with
 item 1's namespace/open resolution) is a direct reference. Families are seeded by FAMILIES (data,
 a CHOICE, printed on the page); family reach is propagated over the reference graph.
+THE FREE-CONSTANT MARK (O114). `scripts/free_constants_baseline.tsv` lists the theorems whose real
+constant is chosen after their variables; `scripts/check_free_constants.py` reads the statements and keeps that
+file current, and its baseline reader is IMPORTED here, never forked. A declaration whose `path::name` is a line
+of a class in FREE_MARKS (data) carries a suffix on its KIND cell wherever it has a result row, and the page
+lists every such line. DISPLAY ONLY: KIND stays item 1's in every count, and no status reads the mark.
 
 Usage:
   python3 scripts/methods_catalogue.py              write docs/METHODS-CATALOGUE.md + docs/methods-catalogue.tsv
@@ -40,6 +45,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import results_catalogue as rc  # noqa: E402  (item 1: the parser is reused, not forked)
+import check_free_constants as fc  # noqa: E402  (O114: the free-constant baseline's reader, reused, not forked)
 
 REPO = rc.REPO
 PAGE = os.path.join("docs", "METHODS-CATALOGUE.md")
@@ -477,6 +483,18 @@ def hypothesis_status(decls, props, audited, kinds, hyps):
     return status, producers, cond_producers, hang, witness, frame
 
 
+# ---------------------------------------------------------------- FREE-CONSTANT MARK (O114)
+# The marked classes, the matcher and the baseline readers are item 1's (results_catalogue): one matcher for
+# both pages, imported and not forked. Here the suffix goes on a result's KIND cell.
+FREE_MARKS, FREE_SEP = rc.FREE_MARKS, rc.FREE_SEP
+free_marks, baseline_rows = rc.free_marks, rc.baseline_rows
+
+
+def kind_cell(r) -> str:
+    """Item 1's KIND, with the free-constant suffix when the baseline lists the result under a marked class."""
+    return r["kind"] + (FREE_SEP + FREE_MARKS[r["free"]] if r.get("free") else "")
+
+
 # ---------------------------------------------------------------- deliverable B
 def build_graph(decls):
     cache: dict = {}
@@ -547,13 +565,15 @@ def propagate(names, succ, fam, audited_idx):
 
 
 # ---------------------------------------------------------------- the build
-def build(files: dict, ledgers: list, families=None):
+def build(files: dict, ledgers: list, families=None, baseline=None):
+    """`baseline`: check_free_constants.load_baseline's rows (None: nothing is marked)."""
     global FAMILIES
     saved = FAMILIES
     if families is not None: FAMILIES = families
     try:
         decls, props, audited, kinds, hyps = load_corpus(files, ledgers)
         status, producers, condp, hang, witness, frame = hypothesis_status(decls, props, audited, kinds, hyps)
+        free, free_unmatched = free_marks(decls, baseline or {})
         names, idx, succ = build_graph(decls)
         fam = [family_of(decls[nm]) for nm in names]
         aud_list = sorted(audited)
@@ -564,7 +584,7 @@ def build(files: dict, ledgers: list, families=None):
             v = idx[a]
             dfam = 0
             for w in succ[v]: dfam |= famask[w]
-            results[a] = dict(kind=kinds[a], path=decls[a].path, line=decls[a].line,
+            results[a] = dict(kind=kinds[a], free=free.get(a), path=decls[a].path, line=decls[a].line,
                               refs=[names[w] for w in succ[v]], own=famask[v], direct=dfam,
                               trans=reach[v], indeg=bin(anc[v]).count("1"))
         nfam = len(FAMILIES)
@@ -586,7 +606,9 @@ def build(files: dict, ledgers: list, families=None):
         receipt = dict(decls=len(decls), props=len(props), audited=len(audited),
                        edges=sum(len(s) for s in succ), with_body=sum(1 for d in decls.values() if d.proof.strip()))
         return dict(decls=decls, props=props, status=status, frame=frame, producers=producers, condp=condp, hang=hang, witness=witness,
-                    results=results, fstats=fstats, receipt=receipt, audited=audited, families=list(FAMILIES))
+                    results=results, fstats=fstats, receipt=receipt, audited=audited, families=list(FAMILIES),
+                    free=free, free_unmatched=free_unmatched,
+                    free_lines=sum(1 for r in (baseline or {}).values() if r[1] in FREE_MARKS))
     finally:
         FAMILIES = saved
 
@@ -619,6 +641,16 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("Declarations indexed: %d · with a proof/definition body: %d · direct corpus references (edges): %d · "
              "audited results: %d · corpus Prop-valued names: %d." % (rcp["decls"], rcp["with_body"], rcp["edges"],
                                                                      rcp["audited"], rcp["props"]))
+    L.append("")
+    fm, f_un = B["free"], B["free_unmatched"]
+    f_res = sorted(a for a in res if res[a]["free"])
+    f_prod = sorted({n for ps in prod.values() for n, _ in ps if n in fm})
+    L.append("Free-constant baseline (`%s`, O114): %d lines of a marked class (%s) · declarations matched: %d · lines "
+             "matching no indexed declaration: %d · audited results carrying the mark: %d (%s) · marked names in a "
+             "producers list: %d."
+             % (fc.BASELINE, B["free_lines"], ", ".join("`%s`" % c for c in FREE_MARKS), len(fm), len(f_un), len(f_res),
+                ", ".join("%s %d" % (k, sum(1 for a in f_res if res[a]["kind"] == k)) for k in rc.KINDS
+                          if any(res[a]["kind"] == k for a in f_res)) or "none", len(f_prod)))
     L.append("")
     L.append("## Hypothesis status (Deliverable A)")
     L.append("")
@@ -689,6 +721,19 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("- **Transitive closure is STRICT** (a result's own family is reported separately as `own`) and "
              "within the corpus only. The family map is a CHOICE (below); a declaration may sit in several families "
              "or none. Transitive in-degree = number of AUDITED results whose strict closure contains the declaration.")
+    L.append("- **A `%s%s` suffix on a KIND is O114's baseline, read as data, not this parser's reading.** A result "
+             "whose path and written name are a line of `%s` carries the suffix of its class (%s): its real constant "
+             "is chosen after its variables, so its KIND says it has no hypothesis bundle and does NOT say its bound "
+             "has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads "
+             "the statements and refuses a line gone stale. The baseline's other classes (%s) are not marked. The mark "
+             "is DISPLAY ONLY: every count on this page uses item 1's KIND (Families × KIND counts a marked "
+             "`unconditional` result as unconditional), and no status reads it; the Receipt prints how many marked "
+             "names stand in a producers list. A line is matched by path AND name, so a name declared twice in one "
+             "file (two namespaces) is marked at both. A baselined theorem that is not an audited result has no "
+             "result row; the section `Free-constant statements` lists every marked line, audited or not."
+             % (FREE_SEP, FREE_MARKS["free"], fc.BASELINE,
+                ", ".join("`%s`: `%s%s`" % (c, FREE_SEP, s) for c, s in FREE_MARKS.items()),
+                ", ".join("`%s`" % c for c in fc.CLASSES if c not in FREE_MARKS)))
     L.append("- **Per-result rows on this page are CAPPED at %d** (the most depended-upon audited results); every "
              "audited result is in `%s` (direct references listed up to %d per row, the count always full)."
              % (RESULT_ROW_CAP, TSV, REF_CAP_TSV))
@@ -810,6 +855,23 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     for i in sorted(range(len(families)), key=lambda i: (fs[i]["external"], families[i][0])):
         L.append("| %s | %d | %d | %d |" % (families[i][0], fs[i]["external"], fs[i]["amembers"], fs[i]["members"]))
     L.append("")
+    L.append("## Free-constant statements — O114's baseline, the marked classes (%d)" % len(fm))
+    L.append("")
+    L.append("Every declaration that a line of `%s` of a marked class names, by path and name. Each is a theorem whose "
+             "real constant is chosen after its variables (class `free`), or one the nested rule lists and no person "
+             "has read yet (class `unread`). Read the statement before citing one as a bound." % fc.BASELINE)
+    L.append("")
+    L.append("| statement | baseline class | KIND | in-degree | file:line |")
+    L.append("|---|---|---|---|---|")
+    for n in sorted(fm):
+        r = res.get(n)
+        L.append("| `%s` | %s | %s | %s | %s:%d |" % (rc.md_escape(n), fm[n], kind_cell(r) if r else "— (not an audited result)",
+                                                    r["indeg"] if r else "—", decls[n].path, decls[n].line))
+    L.append("")
+    if f_un:
+        L.append("Baseline lines of a marked class that match NO indexed declaration (%d; this catalogue indexes "
+                 "`Salt/` only): %s." % (len(f_un), ", ".join("`%s`" % k for k in f_un)))
+        L.append("")
     L.append("## Audited results — the %d most depended-upon (cap; all rows in `%s`)" % (RESULT_ROW_CAP, TSV))
     L.append("")
     L.append("| result | kind | in-degree | direct refs | own family | direct families | transitive families |")
@@ -817,14 +879,16 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     top = sorted(res, key=lambda a: (-res[a]["indeg"], a))[:RESULT_ROW_CAP]
     for a in top:
         r = res[a]
-        L.append("| `%s` | %s | %d | %d | %s | %s | %s |" % (rc.md_escape(a), r["kind"], r["indeg"], len(r["refs"]),
+        L.append("| `%s` | %s | %d | %d | %s | %s | %s |" % (rc.md_escape(a), kind_cell(r), r["indeg"], len(r["refs"]),
                                                             fams_str(r["own"], families), fams_str(r["direct"], families),
                                                             fams_str(r["trans"], families)))
     L.append("")
     page = "\n".join(L) + "\n"
     T = ["# GENERATED by `%s` — base %s · digest %s. record=hyp: status/hang/producers (!g = GUARDED); "
-         "record=result: methods. Family codes: %s" % (COMMAND, base, digest,
-                                                     " · ".join("F%02d=%s" % (i + 1, f) for i, (f, _) in enumerate(families))),
+         "record=result: methods; a result's kind ends in %s when %s lists it (O114: its constant is chosen after "
+         "its variables). Family codes: %s" % (COMMAND, base, digest,
+                                             " or ".join("`%s%s`" % (FREE_SEP, s) for s in FREE_MARKS.values()), fc.BASELINE,
+                                             " · ".join("F%02d=%s" % (i + 1, f) for i, (f, _) in enumerate(families))),
          "record\tname\tstatus_or_kind\tfile:line\thang_or_indeg\tproducers_or_refcount\town\tdirect_families"
          "\ttransitive_families\trefs"]
     for P in sorted(st):
@@ -835,7 +899,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
         refs = r["refs"][:REF_CAP_TSV]
         more = len(r["refs"]) - len(refs)
         T.append("result\t%s\t%s\t%s:%d\t%d\t%d\t%s\t%s\t%s\t%s" % (
-            a, r["kind"], r["path"], r["line"], r["indeg"], len(r["refs"]), fams_str(r["own"], families, True),
+            a, kind_cell(r), r["path"], r["line"], r["indeg"], len(r["refs"]), fams_str(r["own"], families, True),
             fams_str(r["direct"], families, True), fams_str(r["trans"], families, True),
             ",".join(refs) + (",+%d" % more if more > 0 else "")))
     return page, "\n".join(T) + "\n"
@@ -843,7 +907,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
 
 def generate():
     files, ledgers, digest = rc.load_repo()
-    B = build(files, ledgers)
+    B = build(files, ledgers, baseline=rc.load_free_baseline("methods_catalogue"))
     base = rc.git("log", "-1", "--format=%h", "--", "Salt") or "unknown"
     page, tsv = render(B, base, digest)
     return page, tsv, B
@@ -880,6 +944,7 @@ end Salt.Fx
     "Salt/LS/Fx.lean": '''
 namespace Salt.LS
 theorem ls_core : 1 ≤ 2 := by norm_num
+theorem free_c : 1 ≤ 3 := by norm_num
 end Salt.LS
 ''',
     "Salt/Entropy/Fx.lean": '''
@@ -915,6 +980,12 @@ theorem iff_only : HIff ↔ True := by simp [HIff]
 theorem cp (h : HOpen) : HCondProd := fun x => Nat.zero_le x
 theorem wit : ∃ c : ℕ, 0 ≤ c ∧ HWit c := ⟨0, le_rfl, fun x => le_rfl⟩
 theorem nested : (HNested ∧ True) ∧ True := ⟨⟨fun x => Nat.le_succ x, trivial⟩, trivial⟩
+theorem free_c (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat.cast_nonneg n, le_rfl⟩
+theorem free_k (h : HNested) (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat.cast_nonneg n, le_rfl⟩
+theorem free_n (n : ℕ) : ∃ X₀ : ℝ, ∀ X : ℝ, X₀ ≤ X → ∃ C : ℝ, 0 ≤ C ∧ X ≤ (n : ℝ) + C :=
+  ⟨0, fun X hX => ⟨X, hX, by linarith [Nat.cast_nonneg (α := ℝ) n]⟩⟩
+theorem free_o (n : ℕ) : ∃ c : ℝ, 0 < c ∧ c * 0 ≤ (n : ℝ) := ⟨1, one_pos, by simp⟩
+theorem free_u (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C + 1 := ⟨n, Nat.cast_nonneg n, by linarith⟩
 end Salt.Fx
 ''',
     "Salt/MR/VacuityWitnesses.lean": '''
@@ -925,7 +996,19 @@ end Salt.Fx
     "Salt/Fx/All.lean": '''
 #audit_axioms Salt.Fx.top_a Salt.Fx.top_b Salt.Fx.top_c Salt.Fx.top_d Salt.Fx.top_e
 #audit_axioms Salt.Entropy.ent_uses_ls Salt.LS.ls_core Salt.Entropy.ent_core Salt.Fx.hdis_holds
+#audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_n Salt.Fx.free_o Salt.LS.free_c
 ''',
+    # O114's free-constant baseline for the fixture (check_fixture takes it out before the corpus is indexed):
+    # a marked line on an unconditional and on a conditional result, a nested `unread` line, a class that is not
+    # marked, a marked theorem that is not audited, and a line whose declaration is not in the corpus.
+    fc.BASELINE: "".join(ln + "\n" for ln in (
+        "# fixture",
+        "Salt/Fx/Main.lean::free_c\tlast\tfree",
+        "Salt/Fx/Main.lean::free_k\tlast\tfree",
+        "Salt/Fx/Main.lean::free_n\tnested\tunread",
+        "Salt/Fx/Main.lean::free_o\tlast\tpositivity",
+        "Salt/Fx/Main.lean::free_u\tlast\tfree",
+        "Salt/Fx/Gone.lean::free_gone\tlast\tfree")),
 }
 EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HPt": "DISCHARGED",
                  # a top-level ↔ / if / ∨ produces nothing (OPEN); `=` binds tighter than ∧ (DISCHARGED)
@@ -943,12 +1026,42 @@ EXPECT_GRAPH = {  # name -> (direct family mask, transitive family mask, transit
     "Salt.Fx.top_a": (ENT, ENT | LS, 0), "Salt.Fx.top_b": (ENT, ENT, 0),
     "Salt.Entropy.ent_uses_ls": (LS, LS, 1), "Salt.LS.ls_core": (0, 0, 2), "Salt.Entropy.ent_core": (0, 0, 1),
 }
+# the free-constant mark (O114): full name -> baseline class, for the marked classes only
+EXPECT_FREE = {"Salt.Fx.free_c": "free", "Salt.Fx.free_k": "free", "Salt.Fx.free_n": "unread", "Salt.Fx.free_u": "free"}
+EXPECT_FREE_UNMATCHED = ["Salt/Fx/Gone.lean::free_gone"]
+EXPECT_KIND_CELL = {  # the TSV's kind cell; None = no result row (not audited)
+    "Salt.Fx.free_c": "unconditional·free-constant", "Salt.Fx.free_k": "conditional·free-constant",
+    "Salt.Fx.free_n": "unconditional·free-constant-unread", "Salt.Fx.free_o": "unconditional",
+    "Salt.LS.free_c": "unconditional", "Salt.Fx.free_u": None, "Salt.Fx.top_a": "unconditional"}
+EXPECT_FREE_PAGE = [
+    "## Free-constant statements — O114's baseline, the marked classes (4)",
+    "| `Salt.Fx.free_c` | free | unconditional·free-constant | 0 | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_k` | free | conditional·free-constant | 0 | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_n` | unread | unconditional·free-constant-unread | 0 | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_u` | free | — (not an audited result) | — | Salt/Fx/Main.lean:",
+    "match NO indexed declaration (1; this catalogue indexes `Salt/` only): `Salt/Fx/Gone.lean::free_gone`.",
+    "5 lines of a marked class (`free`, `unread`) · declarations matched: 4 · lines matching no indexed declaration: 1 · "
+    "audited results carrying the mark: 3 (unconditional 2, conditional 1) · marked names in a producers list: 0.",
+    "| `Salt.Fx.free_c` | unconditional·free-constant | 0 | 0 |",       # the audited-results table carries it too
+]
 
 
 def check_fixture(fx, families=None) -> list:
+    fx = dict(fx)
+    rows, bad = baseline_rows(fx.pop(fc.BASELINE, ""))
     ledgers = sorted(p for p in fx if p.endswith("All.lean"))
-    B = build(fx, ledgers, families)
-    errs = []
+    B = build(fx, ledgers, families, rows)
+    errs = ["baseline line %d: %s" % b for b in bad]
+    if B["free"] != EXPECT_FREE: errs.append("free marks %s" % sorted(B["free"].items()))
+    if B["free_unmatched"] != EXPECT_FREE_UNMATCHED: errs.append("free unmatched %s" % B["free_unmatched"])
+    page, tsv = render(B, "fixture", "fixture")
+    cells = {c[1]: c[2] for c in (ln.split("\t") for ln in tsv.split("\n")) if c[0] == "result"}
+    for n, want in EXPECT_KIND_CELL.items():
+        if cells.get(n) != want: errs.append("%s: KIND cell %s, want %s" % (n, cells.get(n), want))
+    if any(r["kind"] not in rc.KINDS for r in B["results"].values()):
+        errs.append("a result's KIND is no longer item 1's (the mark is display only)")
+    for want in EXPECT_FREE_PAGE:
+        if want not in page: errs.append("the page lacks: %s" % want[:70])
     for P, s in EXPECT_STATUS.items():
         if B["status"].get(P) != s: errs.append("%s: status %s, want %s" % (P, B["status"].get(P), s))
     if B["producers"].get("Salt.Fx.HDis", []) != [("Salt.Fx.hdis_holds", False)]:
@@ -1051,6 +1164,22 @@ MUTANTS = [
      lambda: _fam_without("entropy decrement", "paths", "Salt/Entropy/")),
     ("B in-degree arm: an extra audited dependent", "Salt/Fx/Main.lean",
      "theorem top_d (h : HOpen) : True := trivial", "theorem top_d (h : HOpen) : True := (fun _ => trivial) Salt.LS.ls_core", None),
+    ("FREE mark: a marked line removed from the baseline", fc.BASELINE,
+     "Salt/Fx/Main.lean::free_c\tlast\tfree\n", "", None),
+    ("FREE key is path AND name: the line names the other file's free_c", fc.BASELINE,
+     "Salt/Fx/Main.lean::free_c\tlast\tfree", "Salt/LS/Fx.lean::free_c\tlast\tfree", None),
+    ("FREE classes: a class that is not marked made `free`", fc.BASELINE,
+     "free_o\tlast\tpositivity", "free_o\tlast\tfree", None),
+    ("FREE suffix by class: the `unread` line made `free`", fc.BASELINE,
+     "free_n\tnested\tunread", "free_n\tnested\tfree", None),
+    ("FREE unmatched: the line with no declaration removed", fc.BASELINE,
+     "Salt/Fx/Gone.lean::free_gone\tlast\tfree\n", "", None),
+    ("FREE baseline: one more line, with two columns (no mark changes)", fc.BASELINE,
+     "# fixture\n", "# fixture\nSalt/Fx/Main.lean::top_a\tlast\n", None),
+    ("FREE on any KIND: the conditional result loses its binder", "Salt/Fx/Main.lean",
+     "free_k (h : HNested) (n : ℕ)", "free_k (n : ℕ)", None),
+    ("FREE not audited: the unaudited theorem gains a ledger line", "Salt/Fx/All.lean",
+     "Salt.Fx.free_o Salt.LS.free_c", "Salt.Fx.free_o Salt.LS.free_c Salt.Fx.free_u", None),
 ]
 
 
@@ -1058,7 +1187,8 @@ def self_test() -> int:
     errs = check_fixture(dict(FIXTURE))
     if errs:
         print("SELF-TEST FAIL (clean fixture):"); [print("  " + e) for e in errs]; return 1
-    print("clean fixture: %d statuses + %d graph rows as expected" % (len(EXPECT_STATUS), len(EXPECT_GRAPH)))
+    print("clean fixture: %d statuses + %d graph rows + %d free-constant marks, %d KIND cells and %d page lines as expected"
+          % (len(EXPECT_STATUS), len(EXPECT_GRAPH), len(EXPECT_FREE), len(EXPECT_KIND_CELL), len(EXPECT_FREE_PAGE)))
     killed = 0
     for label, f, old, new, fam in MUTANTS:
         fx = dict(FIXTURE)
