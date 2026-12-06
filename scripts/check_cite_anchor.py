@@ -28,8 +28,12 @@ Every line of those files, two forms only:
          Also with the name IN THE PARENTHESIS: (`Name`, `File.lean:N`), the name first, then a `,` and the file
          and line (the file with backticks or none); the parenthesis closes there or a `,` or a `;` opens a
          remark, as above; the file may open the next line; printed at the name's line. Not read: a second file
-         inside the parenthesis, a name that is not first in it, two names before the file.
-  BARE  `Name` (`:N`) or `Name` (:N)  in the rest of the line of a `File.lean:N` cite (named or not) and the 3
+         inside the parenthesis (looked for up to the next parenthesis of either kind, on the cite's line and the
+         next one, and no further), a name that is not first in it, two names before the file. A Lean modifier or
+         declaration word first inside it (`private`, `theorem`, ...: MODIFIER) is a remark on the name directly
+         before the parenthesis, and that name is the cite's: `Name` (`private`, `File.lean:N`); with no name
+         there it is not read.
+  BARE   `Name` (`:N`) or `Name` (:N)  in the rest of the line of a `File.lean:N` cite (named or not) and the 3
          lines after it, up to a blank line or the next `File.lean:N`; it belongs to that cite's file.
          A PAIR `A` / `B` (`:N` / `:M`) is two members, A at N and B at M.
 The cited file is the one file read (above) whose path ends with the path as written; a BARE leaf (no directory)
@@ -103,9 +107,11 @@ import tempfile
 PINS = "scripts/cite_anchor_pins.tsv"
 HEADER = ["citing", "cited", "name", "offset", "class", "note"]
 CLASSES = ("author", "off-name", "hand", "owed")
+# the declaration keywords, ONE list: DECL reads a keyword line with it and elsewhere() looks for a name with it
+KEYWORD = r"(?:theorem|lemma|def|abbrev|structure|class|instance|inductive|opaque|axiom)"
 DECL = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)*"
                   r"(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|scoped|local)\s+)*"
-                  r"(?:theorem|lemma|def|abbrev|structure|class|instance|inductive|opaque|axiom)\s+([^\s:({\[]+)")
+                  + KEYWORD + r"\s+([^\s:({\[]+)")
 NAME = r"[A-Za-z_][A-Za-z0-9_.'!?₀-₉]*"
 NAMED = re.compile(r"`(" + NAME + r")`\s*\(`?([A-Za-z0-9_./-]+\.lean):(\d+)`?\)")
 PLAIN = re.compile(r"([A-Za-z0-9_./-]+\.lean)`?:(\d+)")
@@ -123,10 +129,17 @@ REMARK = re.compile(r"`(" + NAME + r")`\s*\(`?([A-Za-z0-9_./-]+\.lean):(\d+)`?[,
 # match whose remark holds a second file. INPAREN_OPEN is every opening of the form, for the count of those not read.
 INPAREN_OPEN = re.compile(r"\(\s*`(" + NAME + r")`\s*,\s*`?([A-Za-z0-9_./-]+\.lean):(\d+)")
 INPAREN = re.compile(INPAREN_OPEN.pattern + r"`?\s*(?:\)|[,;](?!\s*`?:?\d))")
+# Lean words that stand first in such a parenthesis as a REMARK on the name before it, never as a name: declaration
+# modifiers and declaration keywords. A word that is not here is taken as a name (and read NOT-DECLARED if it is none).
+MODIFIER = frozenset(("private", "protected", "public", "noncomputable", "partial", "unsafe", "nonrec",
+                      "theorem", "lemma", "def", "abbrev", "instance", "structure", "class", "inductive", "example",
+                      "axiom", "opaque"))
+BEFORE = re.compile(r"`(" + NAME + r")`\s*$")
 PAIR = re.compile(r"`(" + NAME + r")`\s*/\s*`(" + NAME + r")`\s*\(`?:(\d+)`?\s*/\s*`?:(\d+)(?![0-9:])")
 LIMITS = ("LIMITS: a plain `File.lean:N` without a backticked name, a range or a list inside the parentheses, text after "
           "the number that no `,` or `;` opens, a remark that begins with a digit or a `:`, a second file inside the "
-          "parenthesis of (`Name`, `File.lean:N`, ...) and a cite wrapped elsewhere than between the name and the "
+          "parenthesis of (`Name`, `File.lean:N`, ...) (looked for only up to the next parenthesis of either kind, on "
+          "the cite's line and the next one), a Lean modifier word inside it with no name before it and a cite wrapped elsewhere than between the name and the "
           "parenthesis (or after that form's comma) are not read; the one-line cites among them are counted above "
           "(`not read`) and never judged; not-judged cites are counted, not examined (those whose name another file "
           "declares are candidates only); text only")
@@ -239,6 +252,16 @@ def inparen(head, ext):
             and (m.group(0).endswith(")") or ".lean" not in re.split(r"[()]", ext[m.end():], maxsplit=1)[0])]
 
 
+def inparen_name(ext, m):
+    """The name an INPAREN match cites: its inside token, unless that is a word of MODIFIER. Then the token is a
+    remark on the name that stands directly before the parenthesis (white space only between them), and that name
+    is the cite's; with no name there, None: the match is not a cite."""
+    if m.group(1) not in MODIFIER:
+        return m.group(1)
+    b = BEFORE.search(ext[:m.start()])
+    return b.group(1) if b else None
+
+
 def scan(root, skip=(), tree=None):
     """Every cite of the two forms: (citing, line, form, name, n, status, cited file, offsets, path as written).
     Beside each, in tree.spans: the lines its text stands on (the name's line; the next one too when the file and
@@ -266,7 +289,9 @@ def scan(root, skip=(), tree=None):
                     add((rel, i + 1, "NAMED", name, n, st, f, offs, path),
                         (i + 1,) if m.end() <= len(head) else (i + 1, i + 2))
             for m in inparen(head, ext):
-                name, path, n = m.group(1), m.group(2), int(m.group(3))
+                name, path, n = inparen_name(ext, m), m.group(2), int(m.group(3))
+                if name is None:
+                    continue
                 st, f, offs = classify(tree, path, name, n)
                 add((rel, i + 1, "NAMED", name, n, st, f, offs, path),
                     (i + 1,) if m.end(3) <= len(head) else (i + 1, i + 2))
@@ -319,7 +344,7 @@ def unread(root, skip=(), tree=None):
             for m in UNREAD.finditer(line):
                 if m.start() not in read:
                     rows.append((rel, i + 1, m.group(1), m.group(2), int(m.group(3))))
-            read = {m.start() for m in inparen(head, ext)}
+            read = {m.start() for m in inparen(head, ext) if inparen_name(ext, m) is not None}
             for m in INPAREN_OPEN.finditer(line):
                 if m.start() not in read:
                     rows.append((rel, i + 1, m.group(1), m.group(2), int(m.group(3))))
@@ -333,7 +358,7 @@ def elsewhere(tree, cites):
     names = sorted({last(r[3]) for r in nd})
     if not names:
         return []
-    quick = re.compile(r"(?:theorem|lemma|def|abbrev|structure|class|instance|inductive|opaque|axiom)\s+"
+    quick = re.compile(KEYWORD + r"\s+"
                        r"(?:[^\s:({\[]*\.)?(?:" + "|".join(re.escape(n) for n in names) + r")(?![^\s:({\[])")
     where = collections.defaultdict(list)
     for rel in tree.files:
@@ -1041,6 +1066,23 @@ def _self_test_inner():
         ew = [x for x in sink if x.startswith("ELSEWHERE")]
         check("--verbose prints that cite with the file and line that declare the name, and no cite of a name "
               "that no file declares", len(ew) == 1 and f"{E}:5 " in ew[0] and "Salt/C.lean:1" in ew[0])
+        # a third tree: one name per declaration keyword, each declared in a file of its own (the pattern is a
+        # filter on whole files: beside a declaration under another keyword, a missing keyword would not show)
+        kws = KEYWORD[3:-1].split("|")
+        with tempfile.TemporaryDirectory() as d3:
+            for rel, body in (("Salt/A.lean", ["theorem a_one : True := trivial"]),
+                              ("Salt/Q.lean", [f"-- `k_{k}` (`A.lean:1`)" for k in kws]),
+                              *[(f"Salt/K_{k}.lean", [f"{k} k_{k} : True := trivial"]) for k in kws]):
+                os.makedirs(os.path.dirname(os.path.join(d3, rel)), exist_ok=True)
+                with open(os.path.join(d3, rel), "w", encoding="utf-8") as fh:
+                    fh.write("\n".join(body))
+            t3 = Tree(d3)
+            ew3 = elsewhere(t3, scan(d3, tree=t3))
+            check(f"a name declared in another file is found under each of the {len(kws)} declaration keywords, in a "
+                  "file that holds no other declaration (`lemma`, `abbrev`, `instance` and the rest, not only "
+                  "`theorem` and `def`)",
+                  len(kws) == 10 and sorted((r[1], r[3], w) for r, w in ew3)
+                  == [(i + 1, f"k_{k}", [(f"Salt/K_{k}.lean", [1])]) for i, k in enumerate(kws)])
         # the files that are read: every one under the root, or the candidates a caller hands in (main: git's)
         files_line = lambda sink: [x for x in sink if x.startswith("files: ")]
         every = {os.path.relpath(os.path.join(dd, f), d2).replace(os.sep, "/")
@@ -1217,6 +1259,46 @@ def _self_test_inner():
               rc == 0 and f"PINNED {sum(1 for x in c4 if x[5] == 'OFFSET')} · OFF 0" in sink[-2]
               and sorted(x.split()[1] for x in gate(d4, hdr)[1] if x.startswith("OFF "))
               == sorted(f"{P}:{x[1]}" for x in c4 if x[5] == "OFFSET"))
+    # a fifth tree: a Lean modifier or declaration word first inside the parenthesis, and the second-file window
+    words = sorted(MODIFIER)
+    mp = [f"-- a modifier inside is a remark on the name before it: `baz` (`private`, `A.lean:{kbaz}`)",         # 1
+          "-- the same across the join: `N.qux` (`private`,",                                                 # 2
+          f"--   `A.lean:{kqux + 1}`)",                                                                         # 3
+          f"-- a modifier with no name before the parenthesis is no cite: (`private`, `A.lean:{kfoo}`)",        # 4
+          f"-- nor with text between the name and the parenthesis: `foo` is (`theorem`, `A.lean:{kfoo}`)",      # 5
+          f"-- a name inside stays the cite's name, whatever stands before: `baz` (`foo.mono`, `A.lean:{kfoo}`)",    # 6
+          f"-- a second file past an inner parenthesis is not seen: (`foo`, `A.lean:{kfoo}`, as (i) in `A.lean:{kbaz}`)",  # 7
+          f"-- nor one that a remark reaches two lines down: (`foo`, `A.lean:{kfoo}`, a remark",                # 8
+          "--   that goes on",                                                                                 # 9
+          f"--   to `A.lean:{kbaz}`)",                                                                          # 10
+          ] + [f"-- `foo` (`{w}`, `A.lean:{kfoo}`)" for w in words] + [""]                                      # 11 ...
+    with tempfile.TemporaryDirectory() as d5:
+        for rel, body in (("Salt/A.lean", a), ("Salt/M.lean", mp)):
+            os.makedirs(os.path.dirname(os.path.join(d5, rel)), exist_ok=True)
+            with open(os.path.join(d5, rel), "w", encoding="utf-8") as fh:
+                fh.write("\n".join(body))
+        Mf = "Salt/M.lean"
+        tree5 = Tree(d5)
+        c5 = [x for x in scan(d5, tree=tree5) if x[0] == Mf]
+        got5 = sorted((x[1], x[3], x[5], x[7]) for x in c5)
+        check("a Lean modifier or declaration word first inside the parenthesis is a remark on the name that stands "
+              "directly before it: that name is the cite's (on its keyword line ON, across the join read at the "
+              "name's line at its offset)",
+              [g for g in got5 if g[0] <= 3] == [(1, "baz", "ON", ()), (2, "N.qux", "OFFSET", (1,))]
+              and sorted(tree5.spans[x] for x in c5 if x[1] == 2) == [{2, 3}])
+        check("with no name directly before the parenthesis such a word is no cite: it is not read, and on one line "
+              "it is counted as not read",
+              [g for g in got5 if g[0] in (4, 5)] == [] and [r[1] for r in unread(d5) if r[0] == Mf] == [4, 5])
+        check("a name inside the parenthesis stays the cite's name whatever stands before it (the word list does not "
+              "take names)", [g for g in got5 if g[0] == 6] == [(6, "foo.mono", "NOT-DECLARED", ())])
+        check("every word of the list, one line each, is read as a remark on `foo`: no word of it is taken as a name",
+              len(words) >= 12 and [g for g in got5 if g[0] >= 11]
+              == [(11 + k, "foo", "ON", ()) for k in range(len(words))])
+        check("the second-file filter looks only as far as the next parenthesis of either kind, on the cite's line "
+              "and the next one: a second file past an inner parenthesis, or two lines down, does not stop the cite "
+              "being read (LIMITS says so)",
+              [g for g in got5 if g[0] in (7, 8)] == [(7, "foo", "ON", ()), (8, "foo", "ON", ())]
+              and "up to the next parenthesis" in LIMITS)
     ran = []
     git_arms(lambda what, cond: (ran.append(what), check(what, cond))[1])
     want = ("git: the fixture", "git N:", "git W:", "git C:", "git O:", "git R:", "git R-indent:", "git R-new:",

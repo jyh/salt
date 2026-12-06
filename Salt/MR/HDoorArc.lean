@@ -376,7 +376,7 @@ theorem sum_bigXiH_norm_windowExpSum_sq_le_parseval (h : ℕ) (R : ChowlaRegime)
   exact hins H hlo hhi
 
 /-- ⭐⭐ **N4d** (`mrtUniformityXiL2H_of_absWindowSqBound`) — THE CLOSE ONTO THE TWISTED SUMMED
-DOOR: N4a delivered as `MRTUniformityXiL2H h R ρ` (`ShiftFork.lean:523-527`).  Clone of
+DOOR: N4a delivered as `MRTUniformityXiL2H h R ρ` (`ShiftFork.lean:545-549`).  Clone of
 `mrtUniformityXiL2_of_absWindowSqBound` (`M4Window.lean:606-627`).
 
 `hρ` is the one thing the adapter cannot supply: the door's grade `ρ` is `H`-free while the
