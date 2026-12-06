@@ -131,6 +131,8 @@ INPAREN_OPEN = re.compile(r"\(\s*`(" + NAME + r")`\s*,\s*`?([A-Za-z0-9_./-]+\.le
 INPAREN = re.compile(INPAREN_OPEN.pattern + r"`?\s*(?:\)|[,;](?!\s*`?:?\d))")
 # Lean words that stand first in such a parenthesis as a REMARK on the name before it, never as a name: declaration
 # modifiers and declaration keywords. A word that is not here is taken as a name (and read NOT-DECLARED if it is none).
+# NOT DECL's lists, on purpose: `public` and `example` are here and not in DECL (as a remark they are never a name, and
+# an `example` declares none), and DECL's `scoped` and `local` are not here. Do not unify the two without reading both.
 MODIFIER = frozenset(("private", "protected", "public", "noncomputable", "partial", "unsafe", "nonrec",
                       "theorem", "lemma", "def", "abbrev", "instance", "structure", "class", "inductive", "example",
                       "axiom", "opaque"))
