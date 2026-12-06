@@ -26,6 +26,8 @@ import Salt.MR.FlatDoorAllGradesBand
 import Salt.MR.FlatDoorUniform
 import Salt.MR.M4DoorL2
 import Salt.MR.M4ArithZeroLinear
+import Salt.MR.USetBalance
+import Salt.MR.USetGradedBalance
 
 /-!
 # Witnesses for hypothesis bundles (O114, batches b29 and b30)
@@ -700,6 +702,145 @@ theorem doorFuseFrame_L_gk_witness :
       (1 / 1000) :=
   doorFuseFrame_L_gk_of_L 1 doorFuseFrame_L_witness
 
+/-! ### The flat and localized `𝒯_L` block gates (batch b31)
+
+`TLBlockGates` (`USetBalance`) and `TLBlockGatesLoc` (`USetGradedBalance`) carry the seventeen
+conjuncts of `TLBlockGates34` with three changes: three more floors on the descent anchor `k₀`
+(`X₀ ≤ k₀`, `exp 64 ≤ k₀`, `ballMertensThreshold ≤ k₀`), the older loglog gate
+`(1/32 − θ)·loglog X_g ≤ (1/16)·loglog k₀` with the case-A floor `0 ≤ cofactorMfl X_g θ k₀`, and
+the endpoint charge read at `cofactorRbd` (ambient height `D_max + 1` in the flat bundle, the
+localized `T*(M_j, log M_j)` in `Loc`). The witnesses take `tlBlockGates34_witness`'s point and
+read its conjuncts. The three anchor floors come from C7 (`ballQuarterThreshold = exp (exp 165)`);
+the older gate is C16 at `θ₂₉₃ ≤ 1/32`; the floor is `cofactorMfl_nonneg_of_descent` at
+`log log X_g ≥ 165`; and the endpoint is the far arm alone, `farSupS ≥ 2√2 / R_rad`. -/
+
+/-- The endpoint charge at `R_rad = 1` and window bottom `B ≥ 1`: `cofactorRbd / 3` is at least
+its far arm `farSupS = 2√2 + farErr ≥ 2√2`, and `2 / B ≤ 2`. -/
+theorem two_div_le_cofactorRbd_third {c Cb X θ W Y Rmax B : ℝ} (hB : 1 ≤ B)
+    (hY : 0 ≤ Real.log Y) (hRmax : 0 ≤ Rmax) :
+    2 / B ≤ cofactorRbd c Cb X θ W Y Rmax 1 / 3 := by
+  have hfar : 2 * Real.sqrt 2 / 1 ≤ farSupS W Y Rmax 1 := by
+    have h := farErr_nonneg (W := W) hY hRmax
+    unfold farSupS
+    linarith
+  have hmax : farSupS W Y Rmax 1
+      ≤ max (2 * caseAS c Cb (cofactorMfl X θ W) W) (farSupS W Y Rmax 1) := le_max_right _ _
+  have hs2 : (1 : ℝ) ≤ Real.sqrt 2 := by
+    have h := Real.sqrt_le_sqrt (show (1 : ℝ) ≤ 2 by norm_num)
+    rwa [Real.sqrt_one] at h
+  have h2B : 2 / B ≤ 2 := div_le_self (by norm_num) hB
+  unfold cofactorRbd
+  rw [div_one] at hfar
+  linarith
+
+/-- `TLBlockGates` holds at `tlBlockGates34_witness`'s point (block `j = 2` of `ramI 1 8 8`,
+`X_n = ⌈e² · exp (exp 200)⌉₊`, `X_g = 2B`), at `X₀ = 0`, `θ = θ₂₉₃`, `D_max = 0`, `R_rad = 1`. -/
+theorem tlBlockGates_witness :
+    TLBlockGates
+      (420 * Real.log 8 * Real.log 8 ^ ((3 : ℝ) / 4) * Real.log (Real.log 8) ^ 5
+        / Real.log 8 ^ 2)
+      0 1 8 (2 * ⌈Real.exp 2 * Real.exp (Real.exp 200)⌉₊) ⌈Real.exp 2 * Real.exp (Real.exp 200)⌉₊
+      (witMt 1 ⌈Real.exp 2 * Real.exp (Real.exp 200)⌉₊)
+      (witKk 1 ⌈Real.exp 2 * Real.exp (Real.exp 200)⌉₊) (8 ^ 30) (Real.log 8) (1 / Real.exp 1)
+      1 (2 * ramRbot 1 ⌈Real.exp 2 * Real.exp (Real.exp 200)⌉₊ 2) theta293 0 1 2 := by
+  obtain ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, -⟩ :=
+    tlBlockGates34_witness
+  set Xd : ℕ := ⌈Real.exp 2 * Real.exp (Real.exp 200)⌉₊
+  set B : ℝ := ramRbot 1 Xd 2
+  set k : ℝ := ((witKk 1 Xd 2 : ℕ) : ℝ)
+  -- ⟦the anchor floors⟧ from C7, `exp (exp 165) ≤ k₀`
+  have h166 : (166 : ℝ) ≤ Real.exp 165 := by linarith [Real.add_one_le_exp (165 : ℝ)]
+  have hk : Real.exp (Real.exp 165) ≤ k := by rw [ballQuarterThreshold] at c7; exact c7
+  have hkM : ballMertensThreshold ≤ k := by
+    rw [ballMertensThreshold]
+    refine le_trans (Real.exp_le_exp.mpr (Real.exp_le_exp.mpr (by norm_num))) hk
+  have hk64 : Real.exp 64 ≤ k := le_trans (Real.exp_le_exp.mpr (by linarith)) hk
+  have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg _
+  -- ⟦the logarithms⟧ `log k₀ ≥ exp 165`, `log X_g ≥ exp 165`, `log log X_g ≥ 165`
+  have hlk : Real.exp 165 ≤ Real.log k := by
+    have h := Real.log_le_log (Real.exp_pos _) hk; rwa [Real.log_exp] at h
+  have hk2 : (2 : ℝ) ≤ k := by linarith [Real.add_one_le_exp (Real.exp 165)]
+  have hB1 : 1 < B := c11
+  have hkB : k < B := c9
+  have hBk : B ≤ k + 1 := c10
+  have hB0 : 0 < B := by linarith
+  have hkX : k ≤ 2 * B := by linarith
+  have hlX : Real.exp 165 ≤ Real.log (2 * B) := le_trans hlk (Real.log_le_log (by linarith) hkX)
+  have hu0 : 0 < Real.log (2 * B) := by linarith [Real.exp_pos 165]
+  have hllX : 165 ≤ Real.log (Real.log (2 * B)) := by
+    have h := Real.log_le_log (Real.exp_pos _) hlX; rwa [Real.log_exp] at h
+  -- ⟦θ₂₉₃⟧ `32 θ₂₉₃ = 1 / (3e + 1) ≤ 1/2`
+  have h32 : 32 * theta293 ≤ 1 / 2 := by
+    rw [thirtytwo_theta293]
+    exact one_div_le_one_div_of_le (by norm_num) (by linarith [Real.exp_one_gt_d9])
+  have hθ32 : theta293 ≤ 1 / 32 := by linarith
+  have hθ64 : theta293 ≤ 1 / 64 := by linarith
+  -- ⟦the older loglog gate⟧ from C16: `18 + LLX − LLk ≤ 32 θ LLX`
+  have hold : (1 / 32 - theta293) * Real.log (Real.log (2 * B))
+      ≤ (1 / 16) * Real.log (Real.log k) := by
+    have hp := mul_le_mul_of_nonneg_right hθ32
+      (by linarith : (0 : ℝ) ≤ Real.log (Real.log (2 * B)))
+    nlinarith [c16, hp]
+  -- ⟦the case-A floor⟧ `cofactorMfl_nonneg_of_descent` at `W = k₀`, `X = X_g = 2B`
+  have hgate : (1 - 1 / Real.log (Real.log (2 * B))) * Real.log (2 * B) ≤ Real.log k := by
+    set u := Real.log (2 * B) with hudef
+    have hlu : 2 * Real.log u ≤ u := by
+      have h4 : Real.log (u / 4) ≤ u / 4 - 1 := Real.log_le_sub_one_of_pos (by linarith)
+      rw [Real.log_div hu0.ne' (by norm_num)] at h4
+      have hl4 : Real.log (4 : ℝ) = 2 * Real.log 2 := by
+        rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; push_cast; ring
+      have hl2 : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
+      linarith
+    have hlpos : 0 < Real.log u := by linarith
+    have hdiv : 2 ≤ u / Real.log u := by rw [le_div_iff₀ hlpos]; linarith
+    have hl2 : Real.log 2 < 1 := by linarith [Real.log_two_lt_d9]
+    have hX : u = Real.log 2 + Real.log B := by
+      rw [hudef]; exact Real.log_mul (by norm_num) hB0.ne'
+    have hlBm : Real.log B - Real.log 2 ≤ Real.log k := by
+      have h := Real.log_le_log (by linarith : (0 : ℝ) < B / 2) (by linarith : B / 2 ≤ k)
+      rwa [Real.log_div hB0.ne' (by norm_num)] at h
+    have hexp : (1 - 1 / Real.log u) * u = u - u / Real.log u := by ring
+    rw [hexp]
+    linarith
+  have hbig : 4 / Real.log (Real.log (2 * B)) + 24 / Real.log k + 24 / Real.log (2 * B)
+      ≤ (1 / 64) * Real.log (Real.log (2 * B)) := by
+    have e1 : 4 / Real.log (Real.log (2 * B)) ≤ 4 / 165 :=
+      div_le_div_of_nonneg_left (by norm_num) (by norm_num) hllX
+    have e2 : 24 / Real.log k ≤ 24 / 166 :=
+      div_le_div_of_nonneg_left (by norm_num) (by norm_num) (by linarith)
+    have e3 : 24 / Real.log (2 * B) ≤ 24 / 166 :=
+      div_le_div_of_nonneg_left (by norm_num) (by norm_num) (by linarith)
+    linarith
+  have hlX2 : Real.exp 2 ≤ Real.log (2 * B) :=
+    le_trans (Real.exp_le_exp.mpr (by norm_num)) hlX
+  have hMfl : 0 ≤ cofactorMfl (2 * B) theta293 k :=
+    cofactorMfl_nonneg_of_descent hk2 hkX hlX2 hgate hθ64 hbig
+  -- ⟦the endpoint⟧ the far arm alone
+  have hend := two_div_le_cofactorRbd_third (c := 1 / Real.exp 1) (Cb := 1) (X := 2 * B)
+    (θ := theta293) (W := k) (Y := ((witMt 1 Xd 2 : ℕ) : ℝ)) (Rmax := 0 + 1) hB1.le
+    (log_natCast_nonneg _) (by norm_num)
+  exact ⟨c1, c2, c3, c4, c5, c6, hk0, hk64, hkM, c8, c9, c10, c11, c12, c13, c14, c15, hold,
+    hMfl, hend⟩
+
+/-- `TLBlockGatesLoc` holds at the same point: the localized endpoint charge reads `farErr` at the
+height `T*(M_j, log M_j) ≥ 0`, and the far arm `2√2 / R_rad` carries it as in the flat bundle. -/
+theorem tlBlockGatesLoc_witness :
+    TLBlockGatesLoc
+      (420 * Real.log 8 * Real.log 8 ^ ((3 : ℝ) / 4) * Real.log (Real.log 8) ^ 5
+        / Real.log 8 ^ 2)
+      0 1 8 (2 * ⌈Real.exp 2 * Real.exp (Real.exp 200)⌉₊) ⌈Real.exp 2 * Real.exp (Real.exp 200)⌉₊
+      (witMt 1 ⌈Real.exp 2 * Real.exp (Real.exp 200)⌉₊)
+      (witKk 1 ⌈Real.exp 2 * Real.exp (Real.exp 200)⌉₊) (8 ^ 30) (Real.log 8) (1 / Real.exp 1)
+      1 (2 * ramRbot 1 ⌈Real.exp 2 * Real.exp (Real.exp 200)⌉₊ 2) theta293 1 2 := by
+  obtain ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19,
+    -⟩ := tlBlockGates_witness
+  have hT : 0 ≤ Tstar ((witMt 1 ⌈Real.exp 2 * Real.exp (Real.exp 200)⌉₊ 2 : ℕ) : ℝ)
+      (Real.log ((witMt 1 ⌈Real.exp 2 * Real.exp (Real.exp 200)⌉₊ 2 : ℕ) : ℝ)) := by
+    unfold Tstar
+    exact mul_nonneg (by positivity) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
+  exact ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19,
+    two_div_le_cofactorRbd_third c13.le (log_natCast_nonneg _) hT⟩
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -720,3 +861,5 @@ end Salt.MR
 #audit_axioms Salt.MR.doorBaseFrame_pow Salt.MR.doorFuseFrame_L_pow
 #audit_axioms Salt.MR.doorFuseFrame_L_witness Salt.MR.doorFuseFrame_L_gk_of_L
 #audit_axioms Salt.MR.doorFuseFrame_L_gk_witness
+#audit_axioms Salt.MR.two_div_le_cofactorRbd_third
+#audit_axioms Salt.MR.tlBlockGates_witness Salt.MR.tlBlockGatesLoc_witness
