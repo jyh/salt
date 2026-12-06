@@ -263,7 +263,10 @@ two-sided-Mertens piece `Σ_{X/y≤p≤X} 1/p → 0`), the mass fits the frozen
 **Honesty (freeze's question — answered).**  The dominant tail carries coefficient
 `1`; `logloglog X ≤ logloglog(2X+16) ≤ 5·logloglog(2X+16)` (`X ≥ e`), so the slack
 absorbs it with a factor `5×` to spare.  The upper tail is the genuine o(1) residual
-(a second `mertens_second_sharp` difference), isolated in `hupper`. -/
+(a second `mertens_second_sharp` difference), isolated in `hupper`.
+
+**⟦FREE CONSTANT⟧** `C` is chosen after `X`, `y`, `A` and `Cupper`, so this bound alone says nothing
+of order one; its consumer `dist_split_A4_N2_windowed` takes it in the same order. -/
 theorem out_of_window_mass_le {X y A : ℝ} (hX : Real.exp 1 ≤ X) (hA : 0 < A)
     (hy2 : 2 ≤ y) (hyA : y ≤ (Real.log X) ^ A) (hyX : ⌊y⌋₊ ≤ ⌊X⌋₊)
     {Cupper : ℝ} (huppernn : 0 ≤ Cupper)
