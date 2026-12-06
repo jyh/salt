@@ -654,7 +654,7 @@ precedent is the landed road-exit band hop (`TierSBand.lean:743`), which merges 
 into one; these are three separate hops making the same moves, plus the capstone. -/
 
 /-- **⟦ARM R H0→H1⟧** (`flat_socket_generic_epsW_band`) — rung 2's `flat_socket_generic_epsW`
-(`:4952`) at the band forms.  The head's one estimate is re-fired at the enlarged regime: `hReps`
+(`:4886`) at the band forms.  The head's one estimate is re-fired at the enlarged regime: `hReps`
 and the `H₀` floor are transported by the `@[simp]` projections (`regimeEnlargeX_eps`,
 `regimeEnlargeX_Hlo`), and the COUNT hypothesis passes verbatim — it reads `Hlo`, `Hhi` and `eps`
 only, all carried by the enlargement. -/
@@ -687,7 +687,7 @@ theorem flat_socket_generic_epsW_band (ε : ℚ) (c : ℕ) (P : ChowlaRegime →
     hcount hins H hlo hhi) (hρ H hlo hhi)
 
 /-- **⟦ARM R H1→H2⟧** (`flat_doorL2_generic_epsW_band`) — rung 2's `flat_doorL2_generic_epsW`
-(`:4978`) at the band forms.  This is the hop whose body reads the REGIME'S OWN FIELDS (`:4995`):
+(`:4912`) at the band forms.  This is the hop whose body reads the REGIME'S OWN FIELDS (`:4995`):
 `R.hω`, `R.hheadroom`, `R.hx`, `R.hωx` feed `hHx` and the Parseval insert estimate.  All four are
 `R'`'s own fields — the enlargement weakens none of them, since every `x`-constraint of
 `ChowlaRegime` is a LOWER bound on `x` (`RegimeHead.lean:104`) — so the body runs at `R'`
@@ -734,7 +734,7 @@ theorem flat_doorL2_generic_epsW_band (ε : ℚ) (c : ℕ) (P : ChowlaRegime →
     linarith
 
 /-- **⟦ARM R H2→H3⟧** (`flat_road_generic_epsW_band`) — rung 2's `flat_road_generic_epsW`
-(`:5023`) at the band forms.  The body reads no field of the regime directly; its regime-relative
+(`:4952`) at the band forms.  The body reads no field of the regime directly; its regime-relative
 steps (`one_le_arcDen_of_regime`, `blockLen_narrow`, `blockLen_drift`) take `R'` as their named
 regime argument and are supplied the `R'`-relative floors the band block hands them. -/
 theorem flat_road_generic_epsW_band (ε : ℚ) (c : ℕ) (P : ChowlaRegime → Prop)
@@ -781,7 +781,7 @@ theorem flat_road_generic_epsW_band (ε : ℚ) (c : ℕ) (P : ChowlaRegime → P
     nlinarith [h]
 
 /-- **⟦ARM R H3→H4⟧** (`flat_capstone_generic_epsW_band`) — rung 2's
-`flat_capstone_generic_epsW` (`:5086`) at the band forms.  `Awin` and `hband` are unchanged; the
+`flat_capstone_generic_epsW` (`:4996`) at the band forms.  `Awin` and `hband` are unchanged; the
 whole spine — the constant-pool fuse, the row bundle, the share table and the four gates — runs
 at `R'`.  ONE step is not the source's token for token, and it is an instrument difference rather
 than a mathematical one: the source closes `0 < H` by `have := R.hHlo_floor; omega`, and with the
