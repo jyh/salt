@@ -648,7 +648,7 @@ theorem mrtUniformityXiL2H_eq_xiL2Aff_one_zero (h : ℕ) (R : ChowlaRegime) (hR1
     exact hk
 
 /-- **F1-D5 (class B) — THE `L¹` SEAM AT `(a, b, h)`, THE TRIPWIRE.**  The clone of
-`contradiction_of_mrtDoorXiH` (`ShiftFork.lean:338-376`) with the set and the measure swapped:
+`contradiction_of_mrtDoorXiH` (`ShiftFork.lean:345-383`) with the set and the measure swapped:
 `c₀ε ≤ Σ_{ξ∈Ξ^{aff}}(1/H)∫‖…‖ ≤ Σ(1/H)(δH) = card·δ ≤ K·δ < c₀ε`.  The termwise step fires
 the door at `ξ` and must land on the goal's summand; with the door at the untwisted
 `−ξ.val/H` the two are the same term and the `calc` closes.  Copy the landed body verbatim
@@ -687,7 +687,7 @@ theorem contradiction_of_mrtDoorXiAff (h : ℕ) (R : ChowlaRegimeAff) {δ c₀ �
   linarith [h1, hcard, hsmall]
 
 /-- **F1-D6 (class A) — THE `L²` SEAM AT `(a, b, h)`.**  The clone of
-`contradiction_of_mrtDoorXiL2H` (`ShiftFork.lean:572-582`): `have hd := hdoor H hlo hhi;
+`contradiction_of_mrtDoorXiL2H` (`ShiftFork.lean:579-589`): `have hd := hdoor H hlo hhi;
 linarith`.  No `K`, no `|Ξ| ≤ K`: the door's grade `ρ` is already the total over the set. -/
 theorem contradiction_of_mrtDoorXiL2Aff (h : ℕ) (R : ChowlaRegimeAff) {ρ c₀ ε : ℝ} {H : ℕ}
     [NeZero H] (hlo : R.Hlo ≤ H) (hhi : H ≤ R.Hhi)
