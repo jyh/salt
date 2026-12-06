@@ -35,8 +35,8 @@ them; NONE when it names none. PRECISION, measured by hand on 2026-12-03 over sa
 beside its definition's name, a use site, a quoted spelling). An OTHER is read by hand.
 
 ⛔ HOLDS NEVER SAYS C WAS RIGHT, and DRIFTED's new line only carries C's target forward. A cite wrong when written (or
-re-keyed faithfully while wrong) reads HOLDS, or DRIFTED to a line just as wrong (salt Tactic/DyadicRec.lean:111, which
-named `typeII_disc_reduce` and cited an `omega` line of another theorem). Only its sentence's own names can show it.
+re-keyed faithfully while wrong) reads HOLDS, or DRIFTED to a line just as wrong (salt's `dyadic_cover_sum_le` docstring
+named `typeII_disc_reduce` but cited another theorem's `omega` line until #922). Only its sentence's names can show it.
 
 FORMS READ: `File.lean:N` and a slash list `File.lean:N/M/K` (one cite per member), in the .lean files
 check_cite_anchor reads (its `candidates`: git's files when the root is a work tree's top level, so a scratch file git
@@ -464,8 +464,10 @@ def _git_free_self_test(body):
         os.makedirs(victim)
         with open(os.path.join(victim, "precious.txt"), "w", encoding="utf-8") as fh:
             fh.write("the victim's one file\n")
+        # gc.auto / maintenance.auto OFF: a commit otherwise starts `git maintenance run --auto --detach`, whose
+        # objects/maintenance.lock can outlive the commit and be read by `before` (a false victim red, 2026-12-04).
         g = ["git", "-C", victim, "-c", "user.name=victim", "-c", "user.email=victim@example.invalid",
-             "-c", "commit.gpgsign=false"]
+             "-c", "commit.gpgsign=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false"]
         for a in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "the victim's only commit"]):
             r = subprocess.run(g + a, env=clean, capture_output=True)
             if r.returncode != 0:

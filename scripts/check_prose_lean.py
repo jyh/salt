@@ -38,6 +38,9 @@ REFUSALS (each printed with its class):
   STALE-STATEMENT  a record whose stmt-sha12 is no longer the declaration's text (the Lean moved)
   STALE-CLAIM      a record whose claim-sha12 matches no sentence in its path (the prose moved)
   SELF-READ        reader empty, or equal to author (case-insensitive)
+  DUP-LINE         a record byte-identical to an earlier line (the later copy is refused; the first is checked)
+  DUP-ID           a record whose id is already on an earlier, different row (both rows are still checked); a
+                   half-replaced pair of copies lands here, where without this arm both copies read clean
   BAD-RECORD       a malformed line
   STALE-BASELINE   a baseline line whose sentence is gone
 
@@ -1004,11 +1007,20 @@ def scan(root):
     reads = load_tsv(repo, READS_FILE, 8)
     base = load_tsv(repo, BASELINE_FILE, 3)
     read_keys, base_keys, over = set(), set(), set()
+    seen_line, seen_id = {}, {}
     for i, cols, line in reads:
         if cols is None:
             findings.append((READS_FILE, i, "BAD-RECORD", f"expected 8 TAB columns: {line[:120]}"))
             continue
         rid, path, csha, decl, ssha, author, reader, date = cols
+        if line in seen_line:                       # row 455: one read is one row; a second copy is a second spend
+            findings.append((READS_FILE, i, "DUP-LINE", f"{rid}: byte-identical to line {seen_line[line]} -- delete this copy"))
+            continue
+        seen_line[line] = i
+        if rid in seen_id:                          # checked, not skipped: the row is still read below on its own merits
+            findings.append((READS_FILE, i, "DUP-ID", f"{rid}: the id is already on line {seen_id[rid]}, a different row -- "
+                             "give this read its own id, or make the two rows one"))
+        seen_id.setdefault(rid, i)
         if not re.fullmatch(r"\d{4}-\d\d-\d\d", date):
             findings.append((READS_FILE, i, "BAD-RECORD", f"{rid}: date {date!r} is not YYYY-MM-DD"))
             continue
@@ -1295,8 +1307,10 @@ def _git_free_self_test(body):
         os.makedirs(victim)
         with open(os.path.join(victim, "precious.txt"), "w", encoding="utf-8") as fh:
             fh.write("the victim's one file\n")
+        # gc.auto / maintenance.auto OFF: a commit otherwise starts `git maintenance run --auto --detach`, whose
+        # objects/maintenance.lock can outlive the commit and be read by `before` (a false victim red, 2026-12-04).
         g = ["git", "-C", victim, "-c", "user.name=victim", "-c", "user.email=victim@example.invalid",
-             "-c", "commit.gpgsign=false"]
+             "-c", "commit.gpgsign=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false"]
         for a in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "the victim's only commit"]):
             r = subprocess.run(g + a, env=clean, capture_output=True)
             if r.returncode != 0:
@@ -1411,6 +1425,11 @@ def _self_test(scratch):
     expect("prose moved", prose_moved, ["STALE-CLAIM", "UNREAD"])
     expect("bad record", {**base, READS_FILE: "r1\tonly-two\n"}, ["BAD-RECORD", "UNREAD"])
     expect("bad date", {**base, READS_FILE: allrecs.replace("2026-10-20", "yesterday", 1)}, ["BAD-RECORD", "UNREAD"])
+    # ---- ONE READ, ONE ROW (row 455): a byte-identical copy, and one id on two different rows (a half-replaced pair)
+    r1 = rec("r1", "papers/main.tex", sent_weakest)
+    expect("dup line", {**base, READS_FILE: allrecs + r1}, ["DUP-LINE"])
+    expect("dup id, half-replaced pair", {**base, READS_FILE: allrecs + r1.replace("\treader-b\t", "\treader-c\t")}, ["DUP-ID"])
+    expect("dup id, two sentences", {**base, READS_FILE: allrecs + rec("r1", "papers/main.tex", sent_strong)}, ["DUP-ID"])
     # ---- THE BODY CUT (row 265): a definition's BODY is in its hash, a theorem's PROOF is not. Each arm a mutant.
     DEFS = ("def F (n : Nat) : Prop :=\n  n = n\n\n"
             "structure S where\n  a : Nat\n\n"

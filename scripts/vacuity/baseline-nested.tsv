@@ -1,0 +1,45 @@
+# O114 nested arm baseline (REPORT-ONLY; helm XF 2026-12-03): bundles used as a hypothesis ONLY
+# inside a theorem's conclusion with no unconditional inhabitant and no DECLARED-OPEN row, and bundles
+# with a nested use refuted at its parameters. Born from the census of 48c4bc3f; it shrinks as
+# witnesses land. Written by `vacuity_census.py nested-baseline`.
+bundle	usesNested	alarmsNested	sampleNested
+Salt.MR.DoorRowCarried	1	0	Salt.MR.m4_door_meansq_carried
+Salt.MR.DoorRowCarriedJoin	1	0	Salt.MR.m4_door_meansq_carried_join
+Salt.MR.DoorRowCarriedJoin_L	1	0	Salt.MR.m4_door_meansq_carried_join_L
+Salt.MR.DoorRowCarriedJoin_L_gk	2	0	Salt.MR.m4_door_meansq_carried_join_L_gk
+Salt.MR.DoorRowCarriedJoin_gk	1	0	Salt.MR.m4_door_meansq_carried_join_gk
+Salt.MR.DoorRowCarriedPool	1	0	Salt.MR.m4_door_meansq_carried_pool
+Salt.MR.DoorRowCarriedPool_L	1	0	Salt.MR.m4_door_meansq_carried_pool_L
+Salt.MR.DoorRowCarriedPool_L_gk	2	0	Salt.MR.m4_door_meansq_carried_pool_L_gk_kwide
+Salt.MR.DoorRowCarriedPool_gk	1	0	Salt.MR.m4_door_meansq_carried_pool_gk
+Salt.MR.DoorRowCarriedT0Join	1	0	Salt.MR.doorRowCarried_of_t0free_join
+Salt.MR.DoorRowCarriedT0Join_L	1	0	Salt.MR.doorRowCarried_of_t0free_join_L
+Salt.MR.DoorRowCarriedT0Join_L_gk	1	0	Salt.MR.doorRowCarried_of_t0free_join_L_gk
+Salt.MR.DoorRowCarriedT0Join_gk	1	0	Salt.MR.doorRowCarried_of_t0free_join_gk
+Salt.MR.DoorRowCarriedT0Pool	1	0	Salt.MR.doorRowCarried_of_t0free_pool
+Salt.MR.DoorRowCarriedT0Pool_L	1	0	Salt.MR.doorRowCarried_of_t0free_pool_L
+Salt.MR.DoorRowCarriedT0Pool_L_gk	1	0	Salt.MR.doorRowCarried_of_t0free_pool_L_gk
+Salt.MR.DoorRowCarriedT0Pool_gk	1	0	Salt.MR.doorRowCarried_of_t0free_pool_gk
+Salt.MR.DoorRowCarried_L	1	0	Salt.MR.m4_door_meansq_carried_L
+Salt.MR.DoorRowCarried_L_gk	2	0	Salt.MR.m4_door_meansq_carried_L_gk_kwide
+Salt.MR.DoorRowCarried_gk	1	0	Salt.MR.m4_door_meansq_carried_gk
+Salt.MR.M4GradeGate	19	0	Salt.MR.m4_hbd_of_live
+Salt.MR.M4SievedDoorSq_L	5	0	Salt.MR.m4_door_contradiction_of_live_split_tower_L
+Salt.MR.M4SievedDoorSq_L_gk	16	0	Salt.MR.m4_doorL2_close_split_sq_gk_flatRoot_L
+Salt.MR.S15CrossingBound	6	0	Salt.MR.logChowla2_conditional
+Salt.MR.S15CrossingBound_LH_gk	12	0	Salt.MR.flat_conditional_uniform_win_ceiling_h
+Salt.MR.S15CrossingBound_L_gk	18	0	Salt.MR.flat_conditional_uniform_kwide
+Salt.MR.S15CrossingBound_gk	15	0	Salt.MR.logChowla2_conditional_sharp2_nonvacuous_gk'_Mfl
+Salt.MR.S15Supply	1	0	Salt.MR.logChowla2_witnessed_scale_conditional
+Salt.MR.S15SupplyGraded	1	0	Salt.MR.logChowla2_witnessed_scale_conditional_graded
+Salt.MR.S15SupplyGraded_gk	1	0	Salt.MR.logChowla2_witnessed_scale_conditional_graded_gk
+Salt.MR.S15SupplySharp	1	0	Salt.MR.logChowla2_witnessed_scale_sharp
+Salt.MR.S15SupplySharp_gk	1	0	Salt.MR.logChowla2_witnessed_scale_sharp_gk
+Salt.MR.S15Supply_gk	1	0	Salt.MR.logChowla2_witnessed_scale_conditional_gk
+Salt.MR.TLBlockGates	1	0	Salt.MR.TL_feed_of_supply
+Salt.MR.TLBlockGatesLoc	1	0	Salt.MR.TLG_feed_of_supply_local
+Salt.MR.collisionGate	38	0	Salt.MR.hU_fully_priced
+Salt.Maynard.shiuClassDeg	1	0	Salt.Maynard.shiu_class_disjoint
+Salt.Maynard.shiuClassI	1	0	Salt.Maynard.shiu_class_disjoint
+Salt.RH.StrongProbablePrime	3	0	Salt.RH.millerAlgebraic
+Salt.TwinBar.CorrWindowStrong	1	0	Salt.TwinBar.siegel_correlation_strong
