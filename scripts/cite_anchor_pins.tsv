@@ -45,8 +45,5 @@ Salt/TwinBar/TwinParitySieve.lean	Salt/TwinBar/Wall.lean	sum_inv_Icc_le	-1	autho
 Salt/TwinBar/TwinParitySieveLog.lean	Salt/TwinBar/Wall.lean	sum_inv_Icc_le	-1	author	the line its author cited (commit 07b65dcd, written as :219)
 Salt/MR/M4BridgePhase.lean	Salt/MR/BigXiArc.lean	arcDen_nonneg	*	off-name	written on a line of `nearRatTight_neg` (commit 5f079547)
 Salt/MR/M4BridgeResidue.lean	Salt/MR/M4Window.lean	absWindowSum	*	off-name	written on a line of `windowExpSum_eq_offWindowSum` (commit 5f079547)
-Salt/Entropy/Chowla/StridePrize.lean	Salt/MR/StrideEntropyReceipt.lean	log_chowla_aff_of_door_crowned_unslotted	-1	owed	drift: written as the keyword line of an earlier version of the cited file (commit ea0829f1; the line at f9f7891a)
-Salt/MR/DoorReceipt.lean	Salt/MR/M4Window.lean	mrtUniformityXi_of_absWindowBound_twelve	-1	owed	drift: written as the keyword line of an earlier version of the cited file (commit 97cd7e63; the line at 8d536f80)
 Salt/MR/M4DoorL2.lean	Salt/Entropy/Chowla/Theorem23Shell.lean	log_chowla_two_shell_xi_sq	-1	owed	drift: written on the keyword line (commit 39c0d08b)
-Salt/MR/MRTPortA1.lean	Salt/MR/MRTThmA1.lean	MRTThmA1	-32	owed	drift: written on the keyword line (commit bfd40df2)
 Salt/MR/ZetaLowerAllT.lean	Salt/SW/ZetaInvShallow.lean	Zc_patch_lower	+46	owed	drift: written +51 from the keyword line (commit f211a46d); its line is :109 today

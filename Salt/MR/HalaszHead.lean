@@ -42,7 +42,7 @@ M-dependence power-count (the `(mn)^{−c}` decay alone kills the `(X/y)²`).
 ## T-0 PREPARATION — the fgJ-instantiated ball-decay scaffolding
 
 The T-0 assembly (Lift Step 3) discharges `halasz_ball_decay`'s three binders
-(`HalaszCore.lean:404-406`) `hsplit`/`hhead`/`htail` at the concrete seam data,
+(`HalaszCore.lean:444-446`) `hsplit`/`hhead`/`htail` at the concrete seam data,
 producing `halasz_ball_decay_unconditional` ⟹ `T1_pointwise_decay` unconditional.
 The `hhead` binder awaits Part 1's `prop21_unconditional` (H-EXIT); it is NOT
 available yet.  This file lands the pieces that consume ONLY landed inputs:
