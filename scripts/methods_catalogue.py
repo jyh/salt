@@ -1199,12 +1199,18 @@ def self_test() -> int:
         killed += bool(e)
         print("  mutant %-56s %s%s" % (label[:56], "KILLED" if e else "SURVIVED", (" (" + e[0][:70] + ")") if e else ""))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
-    return 0 if killed == len(MUTANTS) else 1
+    # this generator's own main on a twin of a marked key: rc 2 by the refusal (results_catalogue's fixture)
+    main_ok, why = rc.main_refuses_twin(main, rc, "methods_catalogue")
+    print("main arm (--check on a twin): %s" % ("ok" if main_ok else "FAIL (%s)" % why))
+    return 0 if killed == len(MUTANTS) and main_ok else 1
 
 
 def main(argv):
     if "--self-test" in argv: return self_test()
-    page, tsv, B = generate()
+    try:
+        page, tsv, B = generate()
+    except rc.AmbiguousBaselineKey as e:
+        return rc.refuse_ambiguous("methods_catalogue", e)
     if "--check" in argv:
         bad = []
         for P, want in CONTROLS:
