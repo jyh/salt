@@ -54,7 +54,7 @@ namespace Salt.ExpSum
 open Real Finset
 
 /-- Private local additive character `eK x = exp(2πi x)`.  **Unify with
-`Basic.eR` at wire-in** (identical definition). -/
+`Basic.eR` at wire-in** (the same function, not by `rfl`: the real product is cast to `ℂ`). -/
 noncomputable def eK (x : ℝ) : ℂ := Complex.exp (((2 * π * x : ℝ) : ℂ) * Complex.I)
 
 /-- `‖eK x‖ = 1`. -/
