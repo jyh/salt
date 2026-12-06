@@ -36,8 +36,6 @@ Salt.MR.S15SupplyGraded_gk	1	0	Salt.MR.logChowla2_witnessed_scale_conditional_gr
 Salt.MR.S15SupplySharp	1	0	Salt.MR.logChowla2_witnessed_scale_sharp
 Salt.MR.S15SupplySharp_gk	1	0	Salt.MR.logChowla2_witnessed_scale_sharp_gk
 Salt.MR.S15Supply_gk	1	0	Salt.MR.logChowla2_witnessed_scale_conditional_gk
-Salt.MR.TLBlockGates	1	0	Salt.MR.TL_feed_of_supply
-Salt.MR.TLBlockGatesLoc	1	0	Salt.MR.TLG_feed_of_supply_local
 Salt.MR.collisionGate	38	0	Salt.MR.hU_fully_priced
 Salt.Maynard.shiuClassDeg	1	0	Salt.Maynard.shiu_class_disjoint
 Salt.Maynard.shiuClassI	1	0	Salt.Maynard.shiu_class_disjoint
