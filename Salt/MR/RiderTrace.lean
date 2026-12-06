@@ -251,7 +251,7 @@ open scoped LSeries.notation
 Body verbatim from `HalaszPrimesCore.lean:599`. -/
 
 /-- **`D₃` monotonicity** — a verbatim copy of `HalaszPrimesCore`'s `private logD3_mono`
-(:548), which the replayed body below needs and which `private` keeps out of reach. -/
+(:529), which the replayed body below needs and which `private` keeps out of reach. -/
 private lemma riderTrace_logD3_mono {t₁ t₂ : ℝ} (h1 : Real.exp 1 < t₁) (h12 : t₁ ≤ t₂) :
     (Real.log t₁) ^ ((3 : ℝ) / 4) * (Real.log (Real.log t₁)) ^ (3 : ℕ)
       ≤ (Real.log t₂) ^ ((3 : ℝ) / 4) * (Real.log (Real.log t₂)) ^ (3 : ℕ) := by

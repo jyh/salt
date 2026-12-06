@@ -8,7 +8,7 @@ F5-E, F5-P, F5-C's statement — fire on ONE Opus").**  The grade re-cut itself 
 in this file; everything here is stated so that its discharge after that re-cut is one line.
 
 THE DEMAND, at the landed object (`log_chowla_aff_of_door_crowned_unslotted`,
-`StrideEntropyReceipt.lean:73`): the door at grade `a·Zr·ρ + E` with `ρ ≤ 1/(837782·k²)`, `Zr ≤
+`StrideEntropyReceipt.lean:74`): the door at grade `a·Zr·ρ + E` with `ρ ≤ 1/(837782·k²)`, `Zr ≤
 1.02`
 beside `∀ ρ' ≤ δ₀, door ρ' → ¬ fails` with `1/(838400·k²) ≤ δ₀`, `k = a·h` — the composition
 `a·Zr·ρ + E ≤ δ₀` is MISSED by `1.020753·a`.  At the graded head (`ρ ≤ 1/(837782·2^11·k²)`) it

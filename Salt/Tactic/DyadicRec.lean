@@ -46,11 +46,11 @@ LEMMAs with a motive, applied directly or via `induction … using`.
   (`S = Icc 2 Q`, `b = Q`, `B j = (1/2^j)((2^{j+1})²+13(x+1))·SL2`).  The
   geometric close (`hgeom1`, `hgeom2`) is `geom_two_pow_range_le` (r=2, top) and
   `geom_half_range_le` (r=½, bot).
-* `TypeII.typeII_disc_reduce` (`Salt/BV/TypeII.lean:411-443`): the inner
+* `TypeII.typeII_disc_reduce` (`Salt/BV/TypeII.lean:412-444`): the inner
   `sum_fiberwise_of_maps_to hmaps` into `Icc imin I` **is exactly**
   `dyadic_cover_sum_le` (`lo = imin` from the `(log x)^C < f` cutoff, `hi = I`).
   The `Icc (2^i) (2·2^i)` block-containment (lines 434-438) is `mem_dyadic_block`.
-* `TypeIIClose.dsA/dsB/dsC/dsD` (`Salt/BV/TypeIIClose.lean:457-598`): the four
+* `TypeIIClose.dsA/dsB/dsC/dsD` (`Salt/BV/TypeIIClose.lean:459-600`): the four
   closes are `geom_sum_le_top_Icc` (dsA, r=2), `geom_sum_le_bot`/`sum_inv_sqrt_dyadic`
   (dsB, r=1/√2), `geom_sum_le_top`/`sum_sqrt_dyadic` (dsC, r=√2), and
   `geom_sum_le_bot_Icc` (dsD, r=½) — after each factors its `√U`/scale prefix.
@@ -72,7 +72,7 @@ lemma-able core already landed; a rung-(b) macro is plausible but NOT-YET
 justified** (needs a 2nd full instance to generalize the regime-labelling from).
 
 **`guard_collapse`** (vanishing-factor filter elimination — `typeII_le_sum_blocks`'s
-empty-tail `hempty`+`sum_subset` (`Salt/BV/TypeII.lean:401-412`), MulChar off-units,
+empty-tail `hempty`+`sum_subset` (`Salt/BV/TypeII.lean:402-413`), MulChar off-units,
 `lamPhiContractM` off-box): the *move* is `Finset.sum_subset`/`sum_filter_of_ne`
 with an off-set-vanishes discharge — both already mathlib lemmas.  The
 value-add would be automating the "vanishes" proof, but across the three cited
