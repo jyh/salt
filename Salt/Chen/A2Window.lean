@@ -25,8 +25,8 @@ exactness but breaks the A₂ BV level row by polylog factors, while the realist
 | `hDge2 : 2 ≤ Dtot` (:478)                 | `log Dtot > 0`          | none |
 | `hyR_lt_D : yR < Dtot` (:484)             | via `hyD`               | none |
 | **`applicationA2`→`A2weight_integral_eq`**| `∫ = (log 6)/4` EXACT   | **relative `(1+κ)`** |
-| crumb `A2weight_le_of_log_le` (:549)      | via `hyD`               | none |
-| `A2weight_top_eq` (:443)                  | not used in the bound   | none |
+| crumb `A2weight_le_of_log_le` (:443)      | via `hyD`               | none |
+| `A2weight_top_eq` (:455)                  | not used in the bound   | none |
 
 So the entire perturbation localizes to the integral evaluation.  We handle it with a **reference
 point** `Dtot0 := z⁴`, which is a genuine `ℕ` with `Real.log ((z⁴ : ℕ)) = 4·Real.log z` *exactly*

@@ -131,6 +131,8 @@ INPAREN_OPEN = re.compile(r"\(\s*`(" + NAME + r")`\s*,\s*`?([A-Za-z0-9_./-]+\.le
 INPAREN = re.compile(INPAREN_OPEN.pattern + r"`?\s*(?:\)|[,;](?!\s*`?:?\d))")
 # Lean words that stand first in such a parenthesis as a REMARK on the name before it, never as a name: declaration
 # modifiers and declaration keywords. A word that is not here is taken as a name (and read NOT-DECLARED if it is none).
+# NOT DECL's lists, on purpose: `public` and `example` are here and not in DECL (as a remark they are never a name, and
+# an `example` declares none), and DECL's `scoped` and `local` are not here. Do not unify the two without reading both.
 MODIFIER = frozenset(("private", "protected", "public", "noncomputable", "partial", "unsafe", "nonrec",
                       "theorem", "lemma", "def", "abbrev", "instance", "structure", "class", "inductive", "example",
                       "axiom", "opaque"))
@@ -688,8 +690,10 @@ def _git_free_self_test(body):
         os.makedirs(victim)
         with open(os.path.join(victim, "precious.txt"), "w", encoding="utf-8") as fh:
             fh.write("the victim's one file\n")
+        # gc.auto / maintenance.auto OFF: a commit otherwise starts `git maintenance run --auto --detach`, whose
+        # objects/maintenance.lock can outlive the commit and be read by `before` (a false victim red, 2026-12-04).
         g = ["git", "-C", victim, "-c", "user.name=victim", "-c", "user.email=victim@example.invalid",
-             "-c", "commit.gpgsign=false"]
+             "-c", "commit.gpgsign=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false"]
         for a in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "the victim's only commit"]):
             r = subprocess.run(g + a, env=clean, capture_output=True)
             if r.returncode != 0:
