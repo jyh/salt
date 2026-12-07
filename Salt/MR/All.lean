@@ -459,7 +459,6 @@ import Salt.MR.FlatDoorSevenEighths
 import Salt.MR.V7SiegelFree
 import Salt.MR.V6SiegelFree
 import Salt.MR.DoorReceiptSiegelFree
-import Salt.MR.FreeWitnesses
 
 /-!
 # The Matomäki–Radziwiłł gate track (`MR`) — aggregate import + axiom audit
