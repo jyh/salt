@@ -101,6 +101,7 @@ import Salt.Maynard.ShiuIV
 import Salt.Maynard.ShiuS5
 import Salt.Maynard.ShiuS5b
 import Salt.Maynard.GehShiuWire
+import Salt.Maynard.FreeWitnesses
 import Salt.Tactic.AuditAxioms
 
 /-! ⟦AUDIT-ROWS 0802⟧ The Maynard capstone, ledger-absent until TROPHY's

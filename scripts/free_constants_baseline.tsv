@@ -81,16 +81,24 @@ Salt/MR/WidthGrade.lean::head_second_moment_grade_low_width	last	free
 Salt/MR/WidthGrade.lean::head_second_moment_grade_width	last	free
 Salt/MR/WidthGrade.lean::line_moment_grade_low_width	last	free
 Salt/MR/WidthGrade.lean::line_moment_grade_width	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_upper_of_isFree
 Salt/Maynard/CollisionQuantW.lean::S1_upper_of	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_upper_A1_isFree
 Salt/Maynard/Endgame.lean::S1_upper_A1	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_upper_tensor_isFree
 Salt/Maynard/Endgame.lean::S1_upper_tensor	last	free
 Salt/Maynard/Endgame.lean::s2CompatFormM_ge_cheb	last	free
 Salt/Maynard/Endgame.lean::s2CompatFormM_ge_sixteenth	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::abs_mainSum_le_isFree
 Salt/Maynard/Lemma53.lean::abs_mainSum_le	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::lemma53_isFree
 Salt/Maynard/Lemma53.lean::lemma53	last	free
 Salt/Maynard/Lemma53Rel.lean::lemma53_rel	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_trivial_error_le'_isFree
 Salt/Maynard/S1Bound.lean::S1_trivial_error_le'	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_upper_isFree
 Salt/Maynard/S1Bound.lean::S1_upper	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_upperW_isFree
 Salt/Maynard/S1Bound.lean::S1_upperW	last	free
 Salt/Maynard/S2CompatEH.lean::abs_S2m_sub_compatMain_le_disc	last	free
 Salt/Maynard/S2MainLower.lean::s2main_lower	last	free
