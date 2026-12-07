@@ -55,6 +55,7 @@ import Salt.MR.Prop1Assembly
 import Salt.MR.RampSliver
 import Salt.MR.ShortIntervalPsi
 import Salt.MR.HExit
+import Salt.MR.FreeWitnessesRamp
 import Salt.MR.HeadGrade
 import Salt.MR.GrandComp
 import Salt.MR.AnnHead
