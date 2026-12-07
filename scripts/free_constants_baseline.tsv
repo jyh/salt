@@ -45,14 +45,18 @@ Salt/HB/TailShells.lean::psiDefect_norm_le_raw	last	ordinary
 Salt/MR/A4FMidRange.lean::mrtA4ii_far_mid34_unconditional	last	free
 Salt/MR/A4FMidRange.lean::mrtA4ii_far_mid_unconditional	last	free
 Salt/MR/Dist.lean::pretDistSq_principal_eval	last	free
+# kernel: free by its witnesses alone, Salt/MR/FreeWitnessesNested.lean::dist_split_A4_N2_final_isFree
 Salt/MR/DistWindow.lean::dist_split_A4_N2_final	nested	free
 Salt/MR/DistWindow.lean::dist_split_A4_N2_windowed	last	free
 Salt/MR/DistWindow.lean::lowerTail_le	last	free
 Salt/MR/DistWindow.lean::out_of_window_mass_le	last	free
 Salt/MR/FlatDoorStandoff.lean::s16_bandLaneWinL_holdsU_of_standoff	last	ordinary
 Salt/MR/FlatDoorStandoff.lean::xiCarveWidth_of_siegel_of_standoff	last	ordinary
+# kernel: free by its witnesses alone, Salt/MR/FreeWitnessesNested.lean::T1_head_supplied_joint_isFree
 Salt/MR/HExit.lean::T1_head_supplied_joint	nested	free
+# kernel: free by its witnesses alone, Salt/MR/FreeWitnessesNested.lean::T1_head_wire_isFree
 Salt/MR/HExit.lean::T1_head_wire	nested	free
+# kernel: free by its witnesses alone, Salt/MR/FreeWitnessesNested.lean::prop21_unconditional_clean_isFree
 Salt/MR/HExit.lean::prop21_unconditional_clean	nested	free
 Salt/MR/HExit.lean::prop21_unconditional_final	last	free
 Salt/MR/HalaszIdentity.lean::prop21_unconditional	last	free
