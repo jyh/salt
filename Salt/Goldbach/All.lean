@@ -67,6 +67,7 @@ import Salt.Goldbach.Ledger2
 import Salt.Goldbach.Ledger3
 import Salt.Goldbach.ChenGoldbach
 import Salt.Goldbach.SiegelFree
+import Salt.Goldbach.FreeWitnesses
 import Salt.Tactic.AuditAxioms
 
 /-!

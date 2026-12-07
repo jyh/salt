@@ -30,9 +30,13 @@ Salt/Entropy/Chowla/StrideBridge.lean::h211_aff	last	positivity
 Salt/Entropy/Chowla/StrideBridge.lean::h211_aff_one_zero	last	positivity
 Salt/Entropy/Chowla/StrideReduce.lean::consumability_probe_aff	last	probe
 Salt/ExpSum/DerivTestK.lean::vdC_kth_derivative	last	ordinary
+# kernel: free by its witness alone, Salt/Goldbach/FreeWitnesses.lean::goldBVSum_isFree
 Salt/Goldbach/A1.lean::goldBVSum	last	free
+# kernel: free by its witness alone, Salt/Goldbach/FreeWitnesses.lean::goldBVSum_W_isFree
 Salt/Goldbach/A1W.lean::goldBVSum_W	last	free
+# kernel: free by its witness alone, Salt/Goldbach/FreeWitnesses.lean::goldA2_hBVagg_W_isFree
 Salt/Goldbach/A2W.lean::goldA2_hBVagg_W	last	free
+# kernel: free by its witness alone, Salt/Goldbach/FreeWitnesses.lean::goldTripleSum_le_cbar_final_isFree
 Salt/Goldbach/CountFinal.lean::goldTripleSum_le_cbar_final	last	free
 Salt/HB/CrownTheorem1.lean::hbEulerLog_tendsto	last	ordinary
 Salt/HB/Lemma7EF.lean::psiDefect_norm_le_of_ef	last	ordinary
