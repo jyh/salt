@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `8e920fa7` · source digest `e6c1ce4281b3a724` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `636551d1` · source digest `e33feb7e97775869` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 23760 · with a proof/definition body: 23760 · direct corpus references (edges): 86814 · audited results: 9164 · corpus Prop-valued names: 703.
+Declarations indexed: 23774 · with a proof/definition body: 23774 · direct corpus references (edges): 86840 · audited results: 9164 · corpus Prop-valued names: 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited results carrying the mark: 39 (unconditional 38, conditional 1) · marked names in a producers list: 0.
 
@@ -1003,7 +1003,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | circle method / Fourier | 184 | 83 | 566 | 644 | 22 | 11 | 0 | 1243 | 1179 |
 | entropy decrement | 1412 | 534 | 531 | 457 | 78 | 39 | 0 | 1105 | 650 |
 | large sieve | 136 | 18 | 719 | 598 | 1 | 22 | 0 | 1340 | 1326 |
-| Selberg/Brun sieve | 5685 | 952 | 3773 | 1359 | 65 | 94 | 0 | 5291 | 4424 |
+| Selberg/Brun sieve | 5699 | 952 | 3773 | 1359 | 65 | 94 | 0 | 5291 | 4424 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 1606 | 748 | 1519 | 726 | 4 | 19 | 0 | 2268 | 1618 |
 | zero-density / zero-free regions | 729 | 295 | 1026 | 756 | 2 | 20 | 0 | 1804 | 1550 |
 | character sums / L-functions | 4382 | 2199 | 1829 | 860 | 81 | 99 | 0 | 2869 | 974 |
@@ -1201,7 +1201,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | zero-density / zero-free regions | 1550 | 295 | 729 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 1618 | 748 | 1606 |
 | Mertens / PNT-type | 1649 | 67 | 255 |
-| Selberg/Brun sieve | 4424 | 952 | 5685 |
+| Selberg/Brun sieve | 4424 | 952 | 5699 |
 
 ## Free-constant statements — O114's baseline, the marked classes (58)
 

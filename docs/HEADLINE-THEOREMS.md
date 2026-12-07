@@ -42,7 +42,7 @@ theorem twin_almost_prime :
 
 **Chen's theorem**, unconditional: infinitely many primes `p` with `p+2` prime or a product of two primes.
 
-`Salt/Chen/ChenTheorem.lean:38` · commit `0f946fc6` · 2026-07-15 · ledger `Salt/Chen/All.lean:400`
+`Salt/Chen/ChenTheorem.lean:38` · commit `0f946fc6` · 2026-07-15 · ledger `Salt/Chen/All.lean:401`
 
 ```lean
 theorem chen_headline : {p : ℕ | p.Prime ∧ IsP2 2 (p + 2)}.Infinite
