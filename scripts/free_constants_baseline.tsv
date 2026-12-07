@@ -7,6 +7,7 @@ Salt/Chen/BVSum.lean::twinA1_hBV	last	free
 Salt/Chen/CountFinal.lean::tripleSum_le_cbar_final	last	free
 # FINDING: NOT free by its witness alone (its multiplier is 0 at an admitted point): Salt/Chen/FreeWitnesses.lean::weightedPairSum_multiplier_vanishes_free; docs/blueprints/flags.md, O114 FREE CLASS, 2026-12-06
 Salt/Chen/CountFinal.lean::tripleSum_le_weighted_pairSum'	last	free
+# kernel: free by its witnesses alone, Salt/Chen/FreeWitnessesW.lean::tripleSum_le_cbar_final_W_isFree
 Salt/Chen/CountW.lean::tripleSum_le_cbar_final_W	nested	free
 # kernel: free by its witness alone, Salt/Chen/FreeWitnesses.lean::triple_count_le_isFree
 Salt/Chen/TripleCount.lean::triple_count_le	last	free
