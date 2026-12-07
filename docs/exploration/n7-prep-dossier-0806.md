@@ -263,7 +263,7 @@ HYPOTHESIS** · **`sum_class_eq_zero_of_isPrimitive` (`:413`) — the p.216 exit
 ### 4c. Λ* / Lemma 1 — **already supplied** [KERNEL]
 `Salt.HB.LamStar_nonneg` (`TwistChain.lean:368`, Lemma 1(a)) and
 `Salt.HB.vonMangoldt_le_LamTilde` (`:377`, Lemma 1(b)), both in the committed roll-call
-(`Salt/HB/All.lean:87-88`). **The road table's "N7 also needs Λ* positivity from Lemma 1" is
+(`Salt/HB/All.lean:88-89`). **The road table's "N7 also needs Λ* positivity from Lemma 1" is
 already discharged.**
 
 > ### ⛔ FINDING #3 — THE `Salt/MR/` SAWTOOTH KIT EXISTS AND THE WEIL-TRIO DOSSIER MISSED IT.
