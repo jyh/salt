@@ -35,3 +35,5 @@ import Salt.RH.All
 import Salt.MR.VacuityWitnesses
 import Salt.MR.DoorFailsWitnesses
 import Salt.MR.GatedWitnesses
+import Salt.MR.FreeWitnesses
+import Salt.Maynard.FreeWitnesses
