@@ -198,6 +198,7 @@ import Salt.MR.M4Residue
 import Salt.MR.M4Dyadic
 import Salt.MR.SupF
 import Salt.MR.JointHead
+import Salt.MR.FreeWitnessesCross
 import Salt.MR.M4Abel
 import Salt.MR.VkTwistClose
 import Salt.MR.VkTwistLadder

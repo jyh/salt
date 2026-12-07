@@ -56,6 +56,7 @@ Salt/MR/HExit.lean::T1_head_wire	nested	free
 Salt/MR/HExit.lean::prop21_unconditional_clean	nested	free
 Salt/MR/HExit.lean::prop21_unconditional_final	last	free
 Salt/MR/HalaszIdentity.lean::prop21_unconditional	last	free
+# kernel: free by its witnesses alone (where its multipliers are 0, crossKer is 0 by its own shape), Salt/MR/FreeWitnessesCross.lean::crossKer_grade_decayed_isFree
 Salt/MR/HeadGrade.lean::crossKer_grade_decayed	last	free
 Salt/MR/HeadGrade.lean::head_second_moment_grade	last	free
 Salt/MR/HeadGrade.lean::head_second_moment_grade_low	last	free
