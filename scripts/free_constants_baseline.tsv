@@ -68,7 +68,9 @@ Salt/MR/FlatDoorStandoff.lean::xiCarveWidth_of_siegel_of_standoff	last	ordinary
 Salt/MR/HExit.lean::T1_head_supplied_joint	nested	free
 Salt/MR/HExit.lean::T1_head_wire	nested	free
 Salt/MR/HExit.lean::prop21_unconditional_clean	nested	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnessesRamp.lean::prop21_unconditional_final_isFree
 Salt/MR/HExit.lean::prop21_unconditional_final	last	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnessesRamp.lean::prop21_unconditional_isFree
 Salt/MR/HalaszIdentity.lean::prop21_unconditional	last	free
 Salt/MR/HeadGrade.lean::crossKer_grade_decayed	last	free
 Salt/MR/HeadGrade.lean::head_second_moment_grade	last	free
@@ -81,12 +83,14 @@ Salt/MR/PortAssembly.lean::halaszPrimesChiGated_of_price	last	ordinary
 Salt/MR/PortAssembly.lean::halaszPrimesChiGated_of_price_of	last	ordinary
 Salt/MR/PortNonVacuous.lean::gates_jointly_satisfiable	last	ordinary
 Salt/MR/PortNonVacuous.lean::socket_nonvacuous	nested	ordinary
+# kernel: free by its witness alone, Salt/MR/FreeWitnessesRamp.lean::ramp_sliver_bound_isFree
 Salt/MR/RampSliver.lean::ramp_sliver_bound	last	free
 Salt/MR/S15Compose.lean::logChowla2_conditional	nested	free
 Salt/MR/S15Compose.lean::logChowla2_conditional_gk	nested	free
 Salt/MR/S16Uniform.lean::s16_bandLaneWinL_holds	last	ordinary
 Salt/MR/S16UniformLH.lean::s16_bandLaneWinLH_holds	last	ordinary
 Salt/MR/S16UniformLH.lean::s16_bandLaneWinLH_holdsU	last	ordinary
+# kernel: free by its witness alone, Salt/MR/FreeWitnessesRamp.lean::rampSliverMass_bound_unconditional_isFree
 Salt/MR/ShortIntervalPsi.lean::rampSliverMass_bound_unconditional	last	free
 Salt/MR/StrideDoorAllGrades.lean::strideDoor_zero_level_flat	last	ordinary
 Salt/MR/V7B.lean::halaszPrimesChiGated_of_price_floored	last	ordinary
