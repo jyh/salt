@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 -/
 import Salt.MR.Dist
-import Salt.MR.FreeWitnessesNested
 import Salt.MR.DoorDischarge
 import Salt.MR.L2MVT
 import Salt.MR.NonPret
