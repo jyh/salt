@@ -59,7 +59,9 @@ Salt/MR/HalaszIdentity.lean::prop21_unconditional	last	free
 Salt/MR/HeadGrade.lean::crossKer_grade_decayed	last	free
 Salt/MR/HeadGrade.lean::head_second_moment_grade	last	free
 Salt/MR/HeadGrade.lean::head_second_moment_grade_low	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own factor), Salt/MR/FreeWitnessesGrade.lean::offdiag_widthA_final_isFree
 Salt/MR/HeadGrade.lean::offdiag_widthA_final	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own factor), Salt/MR/FreeWitnessesGrade.lean::offdiag_widthA_final_low_isFree
 Salt/MR/HeadGrade.lean::offdiag_widthA_final_low	last	free
 Salt/MR/MRTPropA3.lean::mrtA4ii_far_of_named_splitting	last	free
 Salt/MR/PortAssembly.lean::halaszPrimesChiGated_of_price	last	ordinary
@@ -75,7 +77,9 @@ Salt/MR/S16UniformLH.lean::s16_bandLaneWinLH_holdsU	last	ordinary
 Salt/MR/ShortIntervalPsi.lean::rampSliverMass_bound_unconditional	last	free
 Salt/MR/StrideDoorAllGrades.lean::strideDoor_zero_level_flat	last	ordinary
 Salt/MR/V7B.lean::halaszPrimesChiGated_of_price_floored	last	ordinary
+# kernel: free by its witness alone, Salt/MR/FreeWitnessesGrade.lean::crossKer_width_sigma_bound_isFree
 Salt/MR/WidthGrade.lean::crossKer_width_sigma_bound	last	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnessesGrade.lean::crossKer_width_sigma_pin_isFree
 Salt/MR/WidthGrade.lean::crossKer_width_sigma_pin	last	free
 Salt/MR/WidthGrade.lean::head_second_moment_grade_low_width	last	free
 Salt/MR/WidthGrade.lean::head_second_moment_grade_width	last	free

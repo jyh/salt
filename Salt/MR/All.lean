@@ -99,6 +99,7 @@ import Salt.MR.CompactMin
 import Salt.MR.WidthGrade
 import Salt.MR.TruncFactor
 import Salt.MR.GradeConst
+import Salt.MR.FreeWitnessesGrade
 import Salt.MR.SupClose
 import Salt.MR.FarClose
 import Salt.MR.SeamGate
