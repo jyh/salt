@@ -34,7 +34,8 @@ The helper states no `∃`: a statement of the free shape would itself be a new 
 
 namespace Salt.HB
 
-/-- For `a, L, M > 0`, the witness `C = max 1 (|v| / (2(aL)²M) + 1)` puts `2(C·a·L)²·M` above `v`. -/
+/-- For `a, L, M > 0`, the witness `C = max 1 (|v| / (2(aL)²M) + 1)` puts `2(C·a·L)²·M`
+above `v`. -/
 theorem le_two_sq_witness_free {v a L M : ℝ} (ha : 0 < a) (hL : 0 < L) (hM : 0 < M) :
     v ≤ 2 * (max 1 (|v| / (2 * (a * L) ^ 2 * M) + 1) * a * L) ^ 2 * M := by
   have hk : 0 < 2 * (a * L) ^ 2 * M := by positivity
