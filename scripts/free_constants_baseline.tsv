@@ -42,12 +42,18 @@ Salt/HB/StarWindow.lean::S2_sub_S3_window	last	free
 Salt/HB/StarWindow.lean::hstar_honestWindow	last	free
 Salt/HB/StarWindow.lean::hstar_window	last	free
 Salt/HB/TailShells.lean::psiDefect_norm_le_raw	last	ordinary
+# kernel: free by its witness alone, Salt/MR/FreeWitnesses.lean::mrtA4ii_far_mid34_unconditional_isFree
 Salt/MR/A4FMidRange.lean::mrtA4ii_far_mid34_unconditional	last	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnesses.lean::mrtA4ii_far_mid_unconditional_isFree
 Salt/MR/A4FMidRange.lean::mrtA4ii_far_mid_unconditional	last	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnesses.lean::pretDistSq_principal_eval_isFree
 Salt/MR/Dist.lean::pretDistSq_principal_eval	last	free
 Salt/MR/DistWindow.lean::dist_split_A4_N2_final	nested	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnesses.lean::dist_split_A4_N2_windowed_isFree
 Salt/MR/DistWindow.lean::dist_split_A4_N2_windowed	last	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnesses.lean::lowerTail_le_isFree
 Salt/MR/DistWindow.lean::lowerTail_le	last	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnesses.lean::out_of_window_mass_le_isFree
 Salt/MR/DistWindow.lean::out_of_window_mass_le	last	free
 Salt/MR/FlatDoorStandoff.lean::s16_bandLaneWinL_holdsU_of_standoff	last	ordinary
 Salt/MR/FlatDoorStandoff.lean::xiCarveWidth_of_siegel_of_standoff	last	ordinary
@@ -61,6 +67,7 @@ Salt/MR/HeadGrade.lean::head_second_moment_grade	last	free
 Salt/MR/HeadGrade.lean::head_second_moment_grade_low	last	free
 Salt/MR/HeadGrade.lean::offdiag_widthA_final	last	free
 Salt/MR/HeadGrade.lean::offdiag_widthA_final_low	last	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnesses.lean::mrtA4ii_far_of_named_splitting_isFree
 Salt/MR/MRTPropA3.lean::mrtA4ii_far_of_named_splitting	last	free
 Salt/MR/PortAssembly.lean::halaszPrimesChiGated_of_price	last	ordinary
 Salt/MR/PortAssembly.lean::halaszPrimesChiGated_of_price_of	last	ordinary
