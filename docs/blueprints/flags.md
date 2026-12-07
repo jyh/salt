@@ -25723,3 +25723,24 @@ kernel theorem records its failure.
 Not done: the full conjecture as a named statement (every `A`, with the integral, or
 `2·twinC2·Σ 1/log n` over the window, as its main term). Found in h2c's read of the declared-open
 list of the vacuity gate (O114); the expansion was derived a second time, by hand, at the helm.
+
+## O114 FREE CLASS -- `tripleSum_le_weighted_pairSum` and its sharp twin are not free by their witness alone (2026-12-06)
+
+The baseline `scripts/free_constants_baseline.tsv` gives both statements the class `free`: the witness
+`K` alone satisfies the statement. Driven in the kernel for the `Salt/Chen` family
+(`Salt/Chen/FreeWitnesses.lean`), five of the family's seven `last`-shaped `free` lines hold that way:
+`twinA1_hBV`, `twinA1_hBV_W`, `twinA2_hBVagg_W`, `triple_count_le` and `tripleSum_le_cbar_final`, each
+re-proved at its own type (`type_of%`) from its hypotheses and a chosen witness. These two do not.
+
+What was wrong. Their one conclusion is
+`tripleSum ≤ (1 + 3K/L₀)(1 + W₀)(x/2)·P + |pairSet|/L₀`, with `P` the weighted pair sum. The witness
+reaches the slack side only through `P`, and the class assumes the multiplier is positive (the
+checker's declared limit says so). It is not: at `x = 120²`, `z = 2`, `y = 1` the one hypothesis
+`4 ≤ log (Lval x y)` holds (`Lval = 60`), `pairSet` and `pairSet'` are empty, `P = 0` and
+`|pairSet| = 0`, and the statement there reads `tripleSum x 2 1 ≤ 0`. No `K` helps: at that point the
+statement is its content. Kernel receipt: `weightedPairSum_multiplier_vanishes_free`.
+
+What stands. The statements are true and unchanged (no statement was altered). Where `P > 0` a large
+`K` satisfies them, so they say nothing of order 1 there; their class is "free where the pair set is
+nonempty", which none of the five classes names. The baseline lines keep `free`, with a comment line
+beside each naming this entry; the class is a reader's to change.

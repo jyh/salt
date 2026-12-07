@@ -1,13 +1,20 @@
 # Free-shaped statements at the census of 2026-12-03 (main 542f14d5): path::name, shape, class.
 # See scripts/check_free_constants.py for the shapes, the classes and the limits. The file shrinks when a
 # statement is re-stated with its constant outside the quantifiers; a new line needs a class a reader assigned.
+# kernel: free by its witness alone, Salt/Chen/FreeWitnesses.lean::twinA1_hBV_isFree
 Salt/Chen/BVSum.lean::twinA1_hBV	last	free
+# kernel: free by its witness alone, Salt/Chen/FreeWitnesses.lean::tripleSum_le_cbar_final_isFree
 Salt/Chen/CountFinal.lean::tripleSum_le_cbar_final	last	free
+# FINDING: NOT free by its witness alone (its multiplier is 0 at an admitted point): Salt/Chen/FreeWitnesses.lean::weightedPairSum_multiplier_vanishes_free; docs/blueprints/flags.md, O114 FREE CLASS, 2026-12-06
 Salt/Chen/CountFinal.lean::tripleSum_le_weighted_pairSum'	last	free
 Salt/Chen/CountW.lean::tripleSum_le_cbar_final_W	nested	free
+# kernel: free by its witness alone, Salt/Chen/FreeWitnesses.lean::triple_count_le_isFree
 Salt/Chen/TripleCount.lean::triple_count_le	last	free
+# kernel: free by its witness alone, Salt/Chen/FreeWitnesses.lean::twinA1_hBV_W_isFree
 Salt/Chen/TwinA1W.lean::twinA1_hBV_W	last	free
+# kernel: free by its witness alone, Salt/Chen/FreeWitnesses.lean::twinA2_hBVagg_W_isFree
 Salt/Chen/TwinA2W.lean::twinA2_hBVagg_W	last	free
+# FINDING: NOT free by its witness alone (its multiplier is 0 at an admitted point): Salt/Chen/FreeWitnesses.lean::weightedPairSum_multiplier_vanishes_free; docs/blueprints/flags.md, O114 FREE CLASS, 2026-12-06
 Salt/Chen/WeightedCount.lean::tripleSum_le_weighted_pairSum	last	free
 Salt/Entropy/Chowla/ChowlaFailure.lean::h211_of_logChowla2Fails	last	positivity
 Salt/Entropy/Chowla/ChowlaFailure.lean::h211_of_logChowla2Fails_h	last	positivity
