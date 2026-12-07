@@ -84,7 +84,9 @@ Salt/MR/WidthGrade.lean::line_moment_grade_width	last	free
 Salt/Maynard/CollisionQuantW.lean::S1_upper_of	last	free
 Salt/Maynard/Endgame.lean::S1_upper_A1	last	free
 Salt/Maynard/Endgame.lean::S1_upper_tensor	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the weight yTensor is 0 and both sides are 0), Salt/Maynard/FreeWitnessesS2.lean::s2CompatFormM_ge_cheb_isFree
 Salt/Maynard/Endgame.lean::s2CompatFormM_ge_cheb	last	free
+# kernel: free by its witness alone (the antecedent fails), Salt/Maynard/FreeWitnessesS2.lean::s2CompatFormM_ge_sixteenth_isFree
 Salt/Maynard/Endgame.lean::s2CompatFormM_ge_sixteenth	last	free
 Salt/Maynard/Lemma53.lean::abs_mainSum_le	last	free
 Salt/Maynard/Lemma53.lean::lemma53	last	free
@@ -94,6 +96,7 @@ Salt/Maynard/S1Bound.lean::S1_upper	last	free
 Salt/Maynard/S1Bound.lean::S1_upperW	last	free
 Salt/Maynard/S2CompatEH.lean::abs_S2m_sub_compatMain_le_disc	last	free
 Salt/Maynard/S2MainLower.lean::s2main_lower	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the weight yTensor is 0 and both sides are 0), Salt/Maynard/FreeWitnessesS2.lean::s2main_lower_rel_isFree
 Salt/Maynard/S2MainLowerRel.lean::s2main_lower_rel	last	free
 Salt/SW/DHBal.lean::zfr_harvest	last	positivity
 Salt/SW/DensityCrude.lean::psi_explicit_sharpM_perZero_unsep	last	ordinary
