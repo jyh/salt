@@ -62,7 +62,7 @@ theorem le_mul_add_four_max_mul_free {v K E D P : ℝ} (hK : 0 < K) (hD : 0 < D)
 /-- `S = ∑_{n ∈ F} ‖b n‖ / n^c ≥ 0`. -/
 theorem sum_norm_div_rpow_nonneg_moment_free {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} :
     0 ≤ ∑ n ∈ F, ‖b n‖ / (n : ℝ) ^ c :=
-  Finset.sum_nonneg fun i _ => div_nonneg (norm_nonneg _) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
+  Finset.sum_nonneg fun _ _ => div_nonneg (norm_nonneg _) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
 
 /-- If `S = 0` and every `n ∈ F` is `≥ 1`, then `b n = 0` on `F`. -/
 theorem eq_zero_of_sum_div_rpow_eq_zero_moment_free {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ}
