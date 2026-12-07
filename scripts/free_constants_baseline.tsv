@@ -37,9 +37,13 @@ Salt/Goldbach/CountFinal.lean::goldTripleSum_le_cbar_final	last	free
 Salt/HB/CrownTheorem1.lean::hbEulerLog_tendsto	last	ordinary
 Salt/HB/Lemma7EF.lean::psiDefect_norm_le_of_ef	last	ordinary
 Salt/HB/Lemma7EF.lean::psiDefect_norm_le_rangeA	nested	ordinary
+# kernel: free by its witness alone, Salt/HB/FreeWitnesses.lean::S2_sub_S3_honestWindow_isFree
 Salt/HB/StarWindow.lean::S2_sub_S3_honestWindow	last	free
+# kernel: free by its witness alone, Salt/HB/FreeWitnesses.lean::S2_sub_S3_window_isFree
 Salt/HB/StarWindow.lean::S2_sub_S3_window	last	free
+# kernel: free by its witness alone, Salt/HB/FreeWitnesses.lean::hstar_honestWindow_isFree
 Salt/HB/StarWindow.lean::hstar_honestWindow	last	free
+# kernel: free by its witness alone, Salt/HB/FreeWitnesses.lean::hstar_window_isFree
 Salt/HB/StarWindow.lean::hstar_window	last	free
 Salt/HB/TailShells.lean::psiDefect_norm_le_raw	last	ordinary
 Salt/MR/A4FMidRange.lean::mrtA4ii_far_mid34_unconditional	last	free
