@@ -68,7 +68,7 @@ theorem offdiag_sum_eq_zero_free {F : Finset ℕ} {b : ℕ → ℂ} {c a : ℝ}
 /-- The sum `∑_{n ∈ F} ‖b n‖ / n^c` is nonnegative. -/
 theorem sum_norm_div_rpow_nonneg_free {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} :
     0 ≤ ∑ n ∈ F, ‖b n‖ / (n : ℝ) ^ c :=
-  Finset.sum_nonneg fun i _ => div_nonneg (norm_nonneg _) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
+  Finset.sum_nonneg fun _ _ => div_nonneg (norm_nonneg _) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
 
 /-- `offdiag_widthA_final` (HeadGrade.lean) is satisfied by its witness alone. -/
 theorem offdiag_widthA_final_isFree : type_of% @offdiag_widthA_final := by
