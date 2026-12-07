@@ -57,7 +57,9 @@ Salt/MR/HExit.lean::prop21_unconditional_clean	nested	free
 Salt/MR/HExit.lean::prop21_unconditional_final	last	free
 Salt/MR/HalaszIdentity.lean::prop21_unconditional	last	free
 Salt/MR/HeadGrade.lean::crossKer_grade_decayed	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own shape), Salt/MR/FreeWitnessesMoment.lean::head_second_moment_grade_isFree
 Salt/MR/HeadGrade.lean::head_second_moment_grade	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own shape), Salt/MR/FreeWitnessesMoment.lean::head_second_moment_grade_low_isFree
 Salt/MR/HeadGrade.lean::head_second_moment_grade_low	last	free
 Salt/MR/HeadGrade.lean::offdiag_widthA_final	last	free
 Salt/MR/HeadGrade.lean::offdiag_widthA_final_low	last	free
@@ -77,9 +79,13 @@ Salt/MR/StrideDoorAllGrades.lean::strideDoor_zero_level_flat	last	ordinary
 Salt/MR/V7B.lean::halaszPrimesChiGated_of_price_floored	last	ordinary
 Salt/MR/WidthGrade.lean::crossKer_width_sigma_bound	last	free
 Salt/MR/WidthGrade.lean::crossKer_width_sigma_pin	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own shape), Salt/MR/FreeWitnessesMoment.lean::head_second_moment_grade_low_width_isFree
 Salt/MR/WidthGrade.lean::head_second_moment_grade_low_width	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own shape), Salt/MR/FreeWitnessesMoment.lean::head_second_moment_grade_width_isFree
 Salt/MR/WidthGrade.lean::head_second_moment_grade_width	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own shape), Salt/MR/FreeWitnessesMoment.lean::line_moment_grade_low_width_isFree
 Salt/MR/WidthGrade.lean::line_moment_grade_low_width	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own shape), Salt/MR/FreeWitnessesMoment.lean::line_moment_grade_width_isFree
 Salt/MR/WidthGrade.lean::line_moment_grade_width	last	free
 Salt/Maynard/CollisionQuantW.lean::S1_upper_of	last	free
 Salt/Maynard/Endgame.lean::S1_upper_A1	last	free
