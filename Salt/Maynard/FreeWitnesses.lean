@@ -26,7 +26,8 @@ left side (`S1`, `lam`, `yM`, the `totient` sums).
 
 | statement | the factor `C` multiplies |
 |---|---|
-| `S1_upper_of`, `S1_upper_A1`, `S1_upper_tensor`, `S1_upper`, `S1_upperW` | `R² (1 + log R)^(4k+2)` |
+| `S1_upper_of`, `S1_upper_A1`, `S1_upper_tensor` | `R² (1 + log R)^(4k+2)` |
+| `S1_upper`, `S1_upperW` | the same |
 | `S1_trivial_error_le'` | the same |
 | `abs_mainSum_le` | `log R` (and `1 ≤ C`) |
 | `lemma53` | `log R / D₀ k` |
