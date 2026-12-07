@@ -52,7 +52,7 @@ theorem chen_headline : {p : ℕ | p.Prime ∧ IsP2 2 (p + 2)}.Infinite
 
 **Chen's second theorem**, unconditional: every sufficiently large even `N` is `p + q` with `p` prime and `q` a `P₂`.
 
-`Salt/Goldbach/ChenGoldbach.lean:47` · commit `49c38b35` · 2026-07-16 · ledger `Salt/Goldbach/All.lean:242`
+`Salt/Goldbach/ChenGoldbach.lean:47` · commit `49c38b35` · 2026-07-16 · ledger `Salt/Goldbach/All.lean:243`
 
 ```lean
 theorem chen_goldbach : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N →
