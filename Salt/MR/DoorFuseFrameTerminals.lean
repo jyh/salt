@@ -26,8 +26,10 @@ floor for every `M ≤ 2^{62482}`.
 `#terminal_vacuity t` makes that a theorem per terminal, `t_antecedents_false`.  It walks `t`'s
 type through `∀`, `∃` and `∧` (a left conjunct becomes a hypothesis), up to the first frame
 binder.  There it elaborates the matching `_hframe_false_of_hHreg` kill, finding `hHreg`, `1 ≤ M`
-and `Cp ≥ 0` among the terminal's own binders by `assumption`.  The statement it adds reads
-`∀ <t's binders up to the frame>, M ≤ 2^62482 → False`, and the kernel checks it.
+and `Cp ≥ 0` among the terminal's own binders by `assumption`.  `hMk` is cleared first: it is
+the newest hypothesis, and matching a goal against `M ≤ 2^62482` can evaluate the power.  The
+statement it adds reads `∀ <t's binders up to the frame>, M ≤ 2^62482 → False`, and the kernel
+checks it.
 
 The command refuses: an elaboration error is thrown (never turned into `sorry`), and a value
 carrying `sorry` or a metavariable is refused.  Any miss fails this module's build.
@@ -74,13 +76,17 @@ def tryKill (kill : Name) (hf : Expr) (epsf? : Option Expr) : TermElabM Expr := 
   let stx ← match epsf? with
     | some ef => do
       let efS ← exprToSyntax ef
-      `(fun hMk => $killId:ident (k := 62482) (epsf := $efS) (hHreg := by assumption)
-          (hM := by assumption) (hMk := hMk) (hk := by norm_num)
-          (hCp := by first | assumption | exact le_of_lt (by assumption)) (hframe := $hfS))
-    | none =>
-      `(fun hMk => $killId:ident (k := 62482) (hHreg := by assumption) (hM := by assumption)
+      `(fun hMk => $killId:ident (k := 62482) (epsf := $efS)
+          (hHreg := by clear hMk; assumption) (hM := by clear hMk; assumption)
           (hMk := hMk) (hk := by norm_num)
-          (hCp := by first | assumption | exact le_of_lt (by assumption)) (hframe := $hfS))
+          (hCp := by clear hMk; first | assumption | exact le_of_lt (by assumption))
+          (hframe := $hfS))
+    | none =>
+      `(fun hMk => $killId:ident (k := 62482)
+          (hHreg := by clear hMk; assumption) (hM := by clear hMk; assumption)
+          (hMk := hMk) (hk := by norm_num)
+          (hCp := by clear hMk; first | assumption | exact le_of_lt (by assumption))
+          (hframe := $hfS))
   let v ← withoutErrToSorry do
     let v ← elabTerm stx none
     synthesizeSyntheticMVarsNoPostponing
