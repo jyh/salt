@@ -94,7 +94,8 @@ theorem log_two_pow_ge {e : ℕ} (he : 70 ≤ e) : (48 : ℝ) ≤ Real.log (((2 
   rw [Real.log_pow]
   nlinarith
 
-/-- One window: `Σ_{p ∈ BWP 2^e 2^(r·e) X} 1/p ≥ log r − 1/2` when `e ≥ 70`, `r ≥ 1`, `2^(r·e) ≤ X`. -/
+/-- One window: `Σ_{p ∈ BWP 2^e 2^(r·e) X} 1/p ≥ log r − 1/2` when `e ≥ 70`, `r ≥ 1` and
+`2^(r·e) ≤ X`. -/
 theorem blockWindow_ge_log {e r : ℕ} {X : ℝ} (he : 70 ≤ e) (hr : 1 ≤ r)
     (hQX : (((2 ^ (r * e) : ℕ)) : ℝ) ≤ X) :
     Real.log r - 1 / 2 ≤ ∑ p ∈ blockWindowPrimes (2 ^ e) (2 ^ (r * e)) X, (1 : ℝ) / p := by
@@ -145,8 +146,9 @@ theorem exp_ten_gt : (8681 : ℝ) < Real.exp 10 := by
   push_cast at hpow
   linarith
 
-/-- THE CORE: the ε-window, the 700 gate, the two Mertens windows and row 96 cannot hold together once
-`Kbox ≥ 0` and `Ccc ≥ 10⁻⁸`. `Λ` is `loglog X`; the two rpow's are taken in their `exp` form. -/
+/-- THE CORE: the ε-window, the 700 gate, the two Mertens windows and row 96 cannot hold
+together once `Kbox ≥ 0` and `Ccc ≥ 10⁻⁸`. `Λ` is `loglog X`; the two rpow's are taken in their
+`exp` form. -/
 theorem t0_core_false {Λ ε Dmask Kbox Ccc a2 M q S1 S2 : ℝ}
     (hε0 : 0 ≤ ε) (hεθ : ε ≤ theta293 - 1 / 500) (hε : (8640 : ℝ) ≤ Real.exp (Λ * ε))
     (hM : 1 ≤ M) (hS1 : Real.log M - 1 / 2 ≤ S1) (hS2 : Real.log (4 * M) - 1 / 2 ≤ S2)
@@ -199,7 +201,8 @@ theorem t0_core_false {Λ ε Dmask Kbox Ccc a2 M q S1 S2 : ℝ}
   norm_num at this hten
   linarith
 
-/-- **THE GLUE**: the register's own conjuncts, as they are spelled, give `t0_core_false`'s inputs. -/
+/-- **THE GLUE**: the register's own conjuncts, as they are spelled, give `t0_core_false`'s
+inputs. -/
 theorem t0_from_parts {M : ℕ} {X ε Dmask Kbox Ccc a2 : ℝ} {q : ℕ}
     (hlogX : Real.exp 2 ≤ Real.log X)
     (hQ2X : ((calQK (Adoor M) (3072 * M) M 2 : ℕ) : ℝ) ≤ X)
@@ -287,10 +290,9 @@ end Salt.MR.T0Empty
 
 namespace Salt.MR
 
-open T0Empty in
 set_option maxHeartbeats 1600000 in
--- the register is a 98-conjunct existential, destructured whole (the cause `doorRowCarried_of_t0free`
--- names); no tactic search happens below, every step is a projection
+-- the register is a 98-conjunct existential, destructured whole (the cause
+-- `doorRowCarried_of_t0free` names); no tactic search happens below, every step is a projection
 /-- **THE `T₀`-FREE DOOR REGISTER IS EMPTY** (`doorRowCarriedT0_empty`) at `Kbox ≥ 0` and
 `Ccc ≥ 10⁻⁸`, for every instance and every other constant. See the module header. -/
 theorem doorRowCarriedT0_empty {Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ}
@@ -311,11 +313,19 @@ theorem doorRowCarriedT0_empty {Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ct
     exact_mod_cast this
   have hQ2X : ((calQK (Adoor M) (3072 * M) M 2 : ℕ) : ℝ) ≤ X := by
     rw [← d1]; exact_mod_cast d14
-  exact t0_from_parts d4 hQ2X d26 d60 d61 d62 d69 g6 d96 (a2RowsSum_nonneg_pub hXd1) hK hC
+  exact T0Empty.t0_from_parts d4 hQ2X d26 d60 d61 d62 d69 g6 d96
+    (T0Empty.a2RowsSum_nonneg_pub hXd1) hK hC
+
+/-- The emptiness at one concrete point (`Kbox = 0`, `Ccc = 1`, the trivial character mod `1`): its
+two hypotheses are met there, so the lemma is not vacuous (the O114 witness). -/
+theorem doorRowCarriedT0_empty_witness :
+    ¬ DoorRowCarriedT0 0 0 0 0 0 0 0 1 0 0 0 0 (1 : DirichletCharacter ℂ 1) 1 1 0 0 :=
+  doorRowCarriedT0_empty le_rfl (by norm_num) _ _ _ _ _
 
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
 
-#audit_axioms Salt.MR.doorRowCarriedT0_empty Salt.MR.T0Empty.t0_from_parts
+#audit_axioms Salt.MR.doorRowCarriedT0_empty Salt.MR.doorRowCarriedT0_empty_witness
+  Salt.MR.T0Empty.t0_from_parts
   Salt.MR.T0Empty.t0_core_false Salt.MR.T0Empty.a2RowsSum_nonneg_pub
