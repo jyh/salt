@@ -13,7 +13,8 @@ the kernel's environment, not the text: it walks the transitive constant closure
   parse  read the log of that scratch and print, per baseline line, the headlines whose closure holds it.
          rc 0: no LIVE per-point line is OWED · rc 1: one is · rc 2: the log is not a clean run of THIS scratch
          (no single `saltbuild EXIT=0` / `flr-ci EXIT=0`, a tagged error, the control did not fire, a count that does
-         not match the manifest). With --report-only the verdict and its rc are printed and the exit is 0.
+         not match the manifest, a log or manifest that cannot be read, a bad argument: never rc 1, the OWED code).
+         With --report-only the verdict and its rc are printed and the exit is 0.
 
 A LIVE line is OWED unless (a) it is listed in NOT_PER_POINT below (read by elaborated type as not chosen per point),
 or (b) UNIFORM_REBUILD names a statement with the constant outside the variables AND that statement is in the same
@@ -291,21 +292,30 @@ def classify_log(text: str, manifest: dict, planted: bool = False):
 
 
 def parse(args):
+    # Every failure to READ (no log, no manifest, a manifest that is not JSON, a bad argument) is rc 2, never
+    # rc 1: rc 1 is the OWED code, and an instrument failure must not read as a finding (math's LOW-1 on #958).
+    usage = "free_live_reach parse: LOG [--manifest FILE] [--report-only] [--planted]"
     if not args:
-        sys.exit("free_live_reach parse: LOG [--manifest FILE] [--report-only] [--planted]")
+        print("NOT A CLEAN RUN: " + usage)
+        return 2
     log, man, report_only, planted = args[0], "FreeLiveReach.lean.json", False, False
     i = 1
     while i < len(args):
-        if args[i] == "--manifest":
+        if args[i] == "--manifest" and i + 1 < len(args):
             man = args[i + 1]; i += 2
         elif args[i] == "--report-only":
             report_only = True; i += 1
         elif args[i] == "--planted":
             planted = True; i += 1
         else:
-            sys.exit(f"free_live_reach parse: unknown argument {args[i]}")
-    rc, lines = classify_log(open(log, encoding="utf-8", errors="replace").read(),
-                             json.load(open(man, encoding="utf-8")), planted)
+            print(f"NOT A CLEAN RUN: a bad argument {args[i]!r}; " + usage)
+            return 2
+    try:
+        text = open(log, encoding="utf-8", errors="replace").read()
+        manifest = json.load(open(man, encoding="utf-8"))
+        rc, lines = classify_log(text, manifest, planted)
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        rc, lines = 2, [f"NOT A CLEAN RUN: cannot read the log or the manifest ({type(e).__name__}: {e})", LIMITS]
     print("\n".join(lines))
     print(f"free_live_reach parse{' --planted' if planted else ''}: rc {rc}"
           + (" (REPORT-ONLY: exit 0)" if report_only else ""))
@@ -371,6 +381,32 @@ def self_test():
           classify_log(good.replace("x.lean:9:0: info: FLR HEADLINE H.b closure=12\n", ""), man)[0] == 2)
     check("a TOTAL live count that disagrees reads rc 2",
           classify_log(good.replace("live=1 headlines", "live=2 headlines"), man)[0] == 2)
+    import contextlib
+    import io
+    import tempfile
+
+    def parse_rc(argv):
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc = parse(argv)
+        except BaseException as e:  # a crash or a sys.exit is this arm's FAIL, whatever its code
+            return ("crash", f"{type(e).__name__}: {e}")
+        return (rc, buf.getvalue())
+
+    with tempfile.TemporaryDirectory() as td:
+        lg, mf, bad = os.path.join(td, "flr.log"), os.path.join(td, "m.json"), os.path.join(td, "bad.json")
+        open(lg, "w", encoding="utf-8").write(good)
+        json.dump(man, open(mf, "w", encoding="utf-8"))
+        open(bad, "w", encoding="utf-8").write("{not json")
+        r = parse_rc([lg, "--manifest", mf])
+        check("parse of a clean log and manifest on disk reads rc 0", r[0] == 0)
+        nolog = os.path.join(td, "absent.log")
+        outs = [parse_rc([nolog, "--manifest", mf]), parse_rc([nolog, "--manifest", mf, "--planted"]),
+                parse_rc([lg, "--manifest", os.path.join(td, "absent.json")]), parse_rc([lg, "--manifest", bad]),
+                parse_rc([lg, "--manifest"]), parse_rc([lg, "--bogus"]), parse_rc([])]
+        check("a missing log, a missing or non-JSON manifest, or a bad argument reads rc 2 NOT A CLEAN RUN, never 1",
+              all(o[0] == 2 and "NOT A CLEAN RUN" in o[1] for o in outs))
     print("free_live_reach self-test: " + ("PASS" if not fails else f"FAIL ({len(fails)})"))
     return 1 if fails else 0
 
