@@ -328,7 +328,8 @@ INHABITANT_FILES = ("Salt/MR/VacuityWitnesses.lean", "Salt/MR/DoorFailsWitnesses
                     "Salt/MR/DoorRowCarriedW/Window.lean", "Salt/MR/DoorRowCarriedW/Exit.lean",
                     "Salt/MR/DoorRowCarriedSiblings.lean", "Salt/MR/DoorRowCarriedPoolW.lean",
                     "Salt/MR/DoorRowCarriedLW.lean", "Salt/MR/DoorRowCarriedT0W.lean",
-                    "Salt/MR/DoorBandBaseW.lean", "Salt/MR/DoorCapBasePerBlockW.lean")
+                    "Salt/MR/DoorBandBaseW.lean", "Salt/MR/DoorCapBasePerBlockW.lean",
+                    "Salt/MR/MRTPropA3Vacuity.lean")
 
 
 def def_body(d, decls):
