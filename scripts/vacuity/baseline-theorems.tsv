@@ -8391,13 +8391,11 @@ tyHash	name
 2324491045	Salt.MR.mrtA1_lamCoeff_le_const
 3958885453	Salt.MR.mrtA1_rhs_tail_le
 2237464353	Salt.MR.mrtA2_first_summand_le_of_h
-1503833083	Salt.MR.mrtA3_T0_bound_of_A6
 1006309283	Salt.MR.mrtA3_T0_integral_bound
 203175477	Salt.MR.mrtA3_T0_pointwise_sq
 602986768	Salt.MR.mrtA3_T0_setIntegral_bound
 810142797	Salt.MR.mrtA3_T0_setIntegral_bound_onT0
 424518727	Salt.MR.mrtA3_ambient_excludes_degeneracies
-184615461	Salt.MR.mrtA3_band_bound_of_A6
 2868408713	Salt.MR.mrtA3_bracket_nonneg
 2592043017	Salt.MR.mrtA3_first_summand_le_of_bands
 1222051427	Salt.MR.mrtA3_first_summand_le_of_bands_ambient
@@ -8422,7 +8420,6 @@ tyHash	name
 1283470953	Salt.MR.mrtA4ii_high_M_target34
 4004568051	Salt.MR.mrtA5_epsilon_ceiling
 2175609275	Salt.MR.mrtA5_epsilon_ceiling34
-2396967542	Salt.MR.mrtA6_at_centre
 2681956811	Salt.MR.mrtA8
 2085634703	Salt.MR.mrtA8_mvt_step
 3520908154	Salt.MR.mrtA8_of_mvt
@@ -8448,7 +8445,6 @@ tyHash	name
 748461183	Salt.MR.mrtM_le
 2747865173	Salt.MR.mrtM_nonneg
 2970291039	Salt.MR.mrtM_one_eq_zero
-51183002	Salt.MR.mrtPropA3_in_bridge_shape
 3698297942	Salt.MR.mrtQuality_lower_of_capFreeFloor
 2070192253	Salt.MR.mrtQuality_lower_of_pointwise
 1417352310	Salt.MR.mrtS_dilate
