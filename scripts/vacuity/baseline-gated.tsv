@@ -4,10 +4,6 @@
 # `vacuity_census.py gated-baseline`.
 bundle	usesGated	sampleGated
 Salt.MR.DoorCapBase	5	Salt.MR.logChowla2_capstone_conditional
-Salt.MR.DoorCapBasePerBlock	10	Salt.MR.m4_socket_discharged_capwired_perBlock
-Salt.MR.DoorCapBasePerBlock_L	1	Salt.MR.m4_hcap_at_door_perBlock_L
-Salt.MR.DoorCapBasePerBlock_L_gk	22	Salt.MR.m4_hcap_at_door_perBlock_L_gk_of_standoff
-Salt.MR.DoorCapBasePerBlock_gk	15	Salt.MR.m4_socket_discharged_capwired_ws_perBlock_gk
 Salt.MR.DoorCapBase_L	1	Salt.MR.m4_hcap_at_door_L
 Salt.MR.DoorCapBase_L_gk	1	Salt.MR.m4_hcap_at_door_L_gk
 Salt.MR.DoorCapBase_gk	5	Salt.MR.logChowla2_capstone_conditional_gk
