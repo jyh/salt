@@ -57,3 +57,5 @@ import Salt.MR.DoorFuseFrameTerminals
 import Salt.MR.S15SupplyVacuity
 import Salt.MR.MRTLemmaA6Vacuity
 import Salt.MR.MRTPropA3Vacuity
+import Salt.MR.StandaloneWitnessesB43
+import Salt.MR.StandaloneWitnessesB44
