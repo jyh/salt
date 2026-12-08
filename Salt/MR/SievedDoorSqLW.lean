@@ -5,6 +5,7 @@ Authors: Jason Hickey, Claude
 -/
 import Salt.Tactic.AuditAxioms
 import Salt.MR.M4LadderLinear
+import Salt.Entropy.Chowla.Diverge
 
 /-!
 # ⟦THE LINEAR M4-7 SOCKET IS INHABITED⟧ — `M4SievedDoorSq_L` and `_L_gk` at the trivial grade
@@ -17,7 +18,8 @@ The proofs are the landed ones with `Adoor → AdoorL`.
 What this does NOT say: the trivial grade fails every consumer's grade gate (`M4Close` :378-383
 says so of the landed twin), so no consumer chain is discharged here; all of the socket's content
 is its grade.  This file is an inhabitant file (`scripts/methods_catalogue.py`, `INHABITANT_FILES`):
-its witnesses are not producers.
+its witnesses are not producers.  Each is used at the unconditional regime `chowlaRegime_exists`
+gives (`Salt.Entropy.Chowla.Diverge`), so the regime it binds is supplied, not assumed.
 -/
 
 noncomputable section
@@ -54,6 +56,21 @@ theorem m4_sievedDoorSq_trivial_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
     (calQK (AdoorL M) (s13GK K M) M) 2 liouvilleC) H n α)
   nlinarith
 
+/-- **Witness, used.** `m4_sievedDoorSq_trivial_L` at the unconditional regime
+`chowlaRegime_exists` gives. -/
+theorem m4_sievedDoorSq_trivial_L_witness (M : ℕ) :
+    ∃ R : ChowlaRegime, M4SievedDoorSq_L R M (fun _ => 1) := by
+  obtain ⟨R, -⟩ := chowlaRegime_exists
+  exact ⟨R, m4_sievedDoorSq_trivial_L R M⟩
+
+/-- **Witness, used.** `m4_sievedDoorSq_trivial_L_gk` at the unconditional regime
+`chowlaRegime_exists` gives. -/
+theorem m4_sievedDoorSq_trivial_L_gk_witness (K M : ℕ) :
+    ∃ R : ChowlaRegime, M4SievedDoorSq_L_gk K R M (fun _ => 1) := by
+  obtain ⟨R, -⟩ := chowlaRegime_exists
+  exact ⟨R, m4_sievedDoorSq_trivial_L_gk K R M⟩
+
 end Salt.MR
 
 #audit_axioms Salt.MR.m4_sievedDoorSq_trivial_L Salt.MR.m4_sievedDoorSq_trivial_L_gk
+  Salt.MR.m4_sievedDoorSq_trivial_L_witness Salt.MR.m4_sievedDoorSq_trivial_L_gk_witness
