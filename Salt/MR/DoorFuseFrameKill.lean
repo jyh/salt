@@ -22,8 +22,9 @@ sibling gate `GRowsZeroGate'''`.
   `½·log H ≤ loglog X_d` (`s14_loglogX_ge_of_socket`, under `loglogFloor50 ≤ R.Hlo`).
   At `M ≥ 2` the three lines give `log 92160 ≤ 0`; at `M ≤ 1`, `Adoor M = 2^{36}` and the floor
   `log H ≥ e^{50} ≥ 10^{21}` gives `5·10^{20} ≤ 2^{36}·log 2`.
-* §3 the kill, its `_gk` twin (`𝒫₁` is `K`-free, `GLever.calP_gk_one_eq`), and the family
-  form: at any `(R, M)` with a socket base, the S12 chain's `hframe` antecedent is false.
+* §3 the kill and its `_gk` twin (`𝒫₁` is `K`-free, `GLever.calP_gk_one_eq`).  A frame
+  antecedent `∀ … SocketBase → DoorFuseFrame …` therefore fails at any `(R, M)` with the floor
+  and a socket base; it holds trivially where no socket base exists.
 
 Only `X_exp` and `gRows` are read; every other field and argument stays free.
 -/
@@ -176,33 +177,8 @@ theorem doorFuseFrame_gk_gRows_kill {R : ChowlaRegime} {K M H L q j A s j' : ℕ
     (le_trans s14_exp50_ge hexp50) (s14_loglogX_ge_of_socket hfl hb)
     (s14_logH_ge_of_socket hb) hp
 
-/-- **⟦THE `hframe` ANTECEDENT, REFUTED⟧** (`doorFuseFrame_hframe_false`) — the family form:
-at any `(R, M)` with `1 ≤ M`, `loglogFloor50 ≤ R.Hlo` and a socket base, the `hframe`
-antecedent of `logChowla2_capstone_conditional` (and of `m4_socket_discharged_capwired_ws`) is
-false, for every `Ct`, every `Cp ≥ 0` and every `epsf`. -/
-theorem doorFuseFrame_hframe_false {R : ChowlaRegime} {M : ℕ} {Ct Cp : ℝ} {epsf : ℕ → ℝ}
-    (hM : 1 ≤ M) (hCp : 0 ≤ Cp) (hfl : loglogFloor50 ≤ R.Hlo)
-    (hne : ∃ H L q j A s : ℕ, SocketBase R M H L q j A s) :
-    ¬ (∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-        DoorFuseFrame M (A + s) j Ct Cp (epsf (A + s))) := by
-  intro hframe
-  obtain ⟨H, L, q, j, A, s, hb⟩ := hne
-  exact doorFuseFrame_gRows_kill hM hCp hfl hb (hframe H L q j A s hb)
-
-/-- `doorFuseFrame_hframe_false`, at the lever: the `hframe` antecedent of
-`logChowla2_capstone_conditional_gk`, for every `K`. -/
-theorem doorFuseFrame_gk_hframe_false {R : ChowlaRegime} {K M : ℕ} {Ct Cp : ℝ}
-    {epsf : ℕ → ℝ} (hM : 1 ≤ M) (hCp : 0 ≤ Cp) (hfl : loglogFloor50 ≤ R.Hlo)
-    (hne : ∃ H L q j A s : ℕ, SocketBase R M H L q j A s) :
-    ¬ (∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-        DoorFuseFrame_gk K M (A + s) j Ct Cp (epsf (A + s))) := by
-  intro hframe
-  obtain ⟨H, L, q, j, A, s, hb⟩ := hne
-  exact doorFuseFrame_gk_gRows_kill hM hCp hfl hb (hframe H L q j A s hb)
-
 end Salt.MR
 
 #audit_axioms Salt.MR.door_p1_of_rowsum Salt.MR.doorFuseFrame_gRows_p1
   Salt.MR.doorFuseFrame_gk_gRows_p1 Salt.MR.doorFuseFrame_p1_arith_kill
   Salt.MR.doorFuseFrame_gRows_kill Salt.MR.doorFuseFrame_gk_gRows_kill
-  Salt.MR.doorFuseFrame_hframe_false Salt.MR.doorFuseFrame_gk_hframe_false
