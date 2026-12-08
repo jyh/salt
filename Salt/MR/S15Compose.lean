@@ -1196,7 +1196,12 @@ def S15SupplyGraded (Cg δ₀ Ct ρ : ℝ) (x₀ Mfl : ℕ) (R : ChowlaRegime) :
   ∃ M : ℕ, Mfl ≤ M ∧ S15Sel Cg δ₀ Ct ρ x₀ R M ∧ S15CrossingBound R M
 
 /-- **⟦THE WITNESSED-SCALE STATEMENT, ON THE GRADED REGISTER⟧**
-(`logChowla2_witnessed_scale_conditional_graded`) — §6's corollary at §8's compose. -/
+(`logChowla2_witnessed_scale_conditional_graded`) — §6's corollary at §8's compose.
+
+**⟦VACUOUS⟧ (2026-12-08)** The hypothesis `∀ R, S15SupplyGraded … R` is false at every constant
+tuple its `∃` could pick (`S15SupplyGraded_forall_false`,
+in `S15SupplyVacuity`: the register's `anchor` line fails at a regime with `loglog H₊` large),
+so this implication carries nothing. -/
 theorem logChowla2_witnessed_scale_conditional_graded :
     ∃ (Cg K δ₀ Ct : ℝ) (x₀ Mfl : ℕ), 1 ≤ Cg ∧ 0 < K ∧ 0 < δ₀ ∧ 0 < Ct ∧
       ((∀ R : ChowlaRegime,
@@ -1426,7 +1431,12 @@ def S15SupplySharp (Cg δ₀ Ct ρ : ℝ) (x₀ Mfl : ℕ) (R : ChowlaRegime) : 
 
 /-- **⟦THE WITNESSED-SCALE STATEMENT, SHARP⟧** (`logChowla2_witnessed_scale_sharp`) — §6's
 corollary at §9's compose.  `LogChowla2WitnessedScale` follows from the sharp register supply
-alone, at the road's own constants. -/
+alone, at the road's own constants.
+
+**⟦VACUOUS⟧ (2026-12-08)** The hypothesis `∀ R, S15SupplySharp … R` is false at every constant
+tuple its `∃` could pick (`S15SupplySharp_forall_false`,
+in `S15SupplyVacuity`: the register's `anchor` line fails at a regime with `loglog H₊` large),
+so this implication carries nothing. -/
 theorem logChowla2_witnessed_scale_sharp :
     ∃ (Cg K δ₀ Ct : ℝ) (x₀ Mfl : ℕ), 1 ≤ Cg ∧ 0 < K ∧ 0 < δ₀ ∧ 0 < Ct ∧
       ((∀ R : ChowlaRegime,
@@ -2199,7 +2209,12 @@ theorem logChowla2_conditional_graded_gk (K : ℕ) (hK : K ≤ 170000000) :
 def S15SupplyGraded_gk (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ Mfl : ℕ) (R : ChowlaRegime) : Prop :=
   ∃ M : ℕ, Mfl ≤ M ∧ S15Sel_gk K Cg δ₀ Ct ρ x₀ R M ∧ S15CrossingBound_gk K R M
 
-/-- `logChowla2_witnessed_scale_conditional_graded (:1157)` at the lever. -/
+/-- `logChowla2_witnessed_scale_conditional_graded (:1157)` at the lever.
+
+**⟦VACUOUS⟧ (2026-12-08)** The hypothesis `∀ R, S15SupplyGraded_gk K … R` is false at every constant
+tuple its `∃` could pick (`S15SupplyGraded_gk_forall_false`,
+in `S15SupplyVacuity`: the register's `anchor` line fails at a regime with `loglog H₊` large),
+so this implication carries nothing. -/
 theorem logChowla2_witnessed_scale_conditional_graded_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (Cg Kc δ₀ Ct : ℝ) (x₀ Mfl : ℕ), 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧
       ((∀ R : ChowlaRegime,
@@ -2436,7 +2451,12 @@ theorem s15_sel'_anchor_cap {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ} {R : ChowlaR
 def S15SupplySharp_gk (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ Mfl : ℕ) (R : ChowlaRegime) : Prop :=
   ∃ M : ℕ, S15Sel'_gk K Cg δ₀ Ct ρ x₀ Mfl R M ∧ S15CrossingBound_gk K R M
 
-/-- `logChowla2_witnessed_scale_sharp (:1408)` at the lever. -/
+/-- `logChowla2_witnessed_scale_sharp (:1408)` at the lever.
+
+**⟦VACUOUS⟧ (2026-12-08)** The hypothesis `∀ R, S15SupplySharp_gk K … R` is false at every constant
+tuple its `∃` could pick (`S15SupplySharp_gk_forall_false`,
+in `S15SupplyVacuity`: the register's `anchor` line fails at a regime with `loglog H₊` large),
+so this implication carries nothing. -/
 theorem logChowla2_witnessed_scale_sharp_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (Cg Kc δ₀ Ct : ℝ) (x₀ Mfl : ℕ), 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧
       ((∀ R : ChowlaRegime,
