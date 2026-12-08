@@ -48,6 +48,7 @@ import Salt.MR.FreeWitnessesRamp
 import Salt.MR.FreeWitnessesNested
 import Salt.MR.FreeWitnessesGrade
 import Salt.MR.T0RegisterEmpty
+import Salt.MR.SievedDoorSqLW
 import Salt.MR.DoorFuseFrameKill
 import Salt.MR.S12CapstoneVacuity
 import Salt.MR.DoorFuseFrameKillL
