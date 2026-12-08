@@ -47,3 +47,4 @@ import Salt.MR.FreeWitnessesRamp
 import Salt.MR.FreeWitnessesNested
 import Salt.MR.FreeWitnessesGrade
 import Salt.MR.T0RegisterEmpty
+import Salt.MR.S15SupplyVacuity
