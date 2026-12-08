@@ -150,7 +150,7 @@ private lemma capw_mem {j : ℕ} (hj : j ∈ ramI (H83 (w474Xd : ℝ) theta293) 
 
 /-- **The window is NONEMPTY** at the point: `⌊H log wP⌋ ≤ ⌊H log wQ⌋` from `wP ≤ wQ`
 (`w474_c22`). This is what makes the per-block fields non-vacuous. -/
-private lemma capw_ramI_nonempty : (ramI (H83 (w474Xd : ℝ) theta293) wP wQ).Nonempty := by
+theorem capw_ramI_nonempty : (ramI (H83 (w474Xd : ℝ) theta293) wP wQ).Nonempty := by
   have hH : (0 : ℝ) ≤ H83 (w474Xd : ℝ) theta293 := by linarith [capw_H2]
   have hP0 : (0 : ℝ) < (wP : ℝ) := by
     have h := w474_c15
@@ -669,3 +669,4 @@ end Salt.MR
 
 #audit_axioms Salt.MR.doorCapBasePerBlock_witness Salt.MR.doorCapBasePerBlock_gk_witness
 #audit_axioms Salt.MR.doorCapBasePerBlock_L_witness Salt.MR.doorCapBasePerBlock_L_gk_witness
+#audit_axioms Salt.MR.capw_ramI_nonempty
