@@ -189,3 +189,8 @@ theorem vacPlant_gatedInh : ∃ k : Nat, k = k ∧ ((∀ n : Nat, 0 < n → VacB
 -- The same exists-over-a-TYPE shape on the gated arm: read in scope, VacBunTyG is GATED-NEW and the theorem is no FAIL row.
 def VacBunTyG {T : Type} (x : T) : Prop := False
 theorem vacPlant_gatedFvar : ∃ T : Type, T = T ∧ ((∀ x : T, 0 < 1 → VacBunTyG x) → True) := ⟨Nat, rfl, fun _ => trivial⟩
+-- A PREMISE INSIDE THE CONCLUSION (h2c, row 602 on paper's row-569 pointer): `x < 0` is unsatisfiable and has no
+-- bundle head; the theorem has no binder before its colon, so it is closed to Tier B and no arm reads the premise.
+-- Designed ABSENT: the plant declares the gap (LIMITS), it does not close it.
+theorem vacPlant_conclArith : ∃ c : Nat, ∀ x : Nat, x < 0 → x = c :=
+  ⟨0, fun x h => absurd h (Nat.not_lt_zero x)⟩

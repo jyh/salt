@@ -90,6 +90,11 @@ LIMITS = """LIMITS (printed with every verdict):
   - Bundles are `Salt` definitions, structures and classes whose type ends in `Prop`, and `Salt`
     structures and classes with a proof field; a `Prop` inductive that is not a structure is not
     counted, and a proof-carrying structure has no refutation form (`IsEmpty S` is not read).
+  - A premise INSIDE a theorem's conclusion (`∃ c, ∀ x, x < 0 → …`) is not a hypothesis: Tier B reads
+    only the binders before the colon, so the theorem is closed to it. When that premise's head is a
+    `Salt` bundle, Tier A and the nested arm read the bundle; when it is not (an inequality, an
+    arithmetic residual), NO arm reads it, and an unsatisfiable one passes (planted: `vacPlant_conclArith`;
+    SpineFinal's `log_chowla_two_final(_xi)` carry one, superseded and uncited).
   - Generated theorems are not censused: `congr_simp`, `hcongr_<n>`, a constructor's `inj`, `injEq`
     and `sizeOf_spec`, a definition's equation lemmas, and structure projections.
   - The statement hash is `Expr.hash`, 32 bits: a renamed constant inside a statement changes it; a
@@ -556,6 +561,9 @@ PLANT_EXPECT = {
                "vacPlant_strNe", "vacStrNe_nonempty", "vacPlant_strInh",
                # behind a chain of 9 definitions the telescope stops (round 4): no hypothesis is read
                "vacPlant_deep9",
+               # an unsatisfiable arithmetic premise inside the conclusion (no bundle): closed to Tier B,
+               # no arm reads it (a declared gap, LIMITS)
+               "vacPlant_conclArith",
                # an ∃ over a TYPE with the antecedent's binder typed by that witness: read in scope, no FAIL row
                "vacPlant_nestedFvar", "vacPlant_gatedFvar"},
     "uses": {"vacPlant_witnessed": 1, "vacPlant_exampleOnly": 0},
