@@ -91,7 +91,7 @@ def tryKill (kill : Name) (hf : Expr) (epsf? : Option Expr) : TermElabM Expr := 
     let v ← elabTerm stx none
     synthesizeSyntheticMVarsNoPostponing
     instantiateMVars v
-  if v.hasSorry then throwError "the elaborated kill contains sorry"
+  if v.hasSorry then throwError "the elaborated kill contains `sorry`"
   if v.hasMVar then throwError "the elaborated kill has unassigned metavariables"
   return v
 
