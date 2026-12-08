@@ -156,3 +156,22 @@ Siegel genre.
 
 (Copies, measured 2026-11-28: "six ceilings" stands at :272 of `main.tex` and in W3; the abstract, `pi-overview-draft.md`,
 `ARXIV-PACKAGE.md` and the Zenodo record's description do not state the riders' kinds.)
+
+**W8. :89–91, the title footnote**. The sentence:
+```text
+This work was developed in collaboration with Claude (Anthropic's Fable~5 and Opus models); see \S\ref{sec:method} and the
+repository's commit ledger, in which every commit is co-authored.
+```
+
+Corrected:
+```text
+This work was developed in collaboration with Claude (Anthropic's Fable~5 and Opus models); see \S\ref{sec:method} and the
+repository's commit ledger, in which most commits carry a \texttt{Co-Authored-By} line naming Claude.
+```
+
+(Measured 2026-12-08 at salt `37839339`, the last commit to change `main.tex`, 2026-08-06, the Zenodo version's date:
+1,881 of the 1,987 non-merge commits carry a `Co-Authored-By` line naming Claude; 106 carry none, 67 of them from July
+and 39 from August. The same count at the flagship's `514fd3c5` reproduces its F33 figures, 1,962 of 2,135 and 173.)
+
+(Copies, measured 2026-12-08: the same sentence is the flagship's F33, corrected in the flagship's errata on 2026-10-25 and
+not carried here then; the Zenodo record's description, `pi-overview-draft.md` and `ARXIV-PACKAGE.md` do not state it.)
