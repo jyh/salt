@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `47f7aa84` · source digest `e8d4f6113e73116b` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `8aeab617` · source digest `a65e8e7e862bc80f` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 24290 · with a proof/definition body: 24290 · direct corpus references (edges): 90041 · audited results: 9164 · corpus Prop-valued names: 703.
+Declarations indexed: 24243 · with a proof/definition body: 24243 · direct corpus references (edges): 89912 · audited results: 9164 · corpus Prop-valued names: 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited results carrying the mark: 39 (unconditional 38, conditional 1) · marked names in a producers list: 0.
 
@@ -493,7 +493,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.RH.GRHDirichlet` | OPEN | 10 | — |
 | `Salt.HB.N7Exit` | OPEN | 9 | — |
 | `Salt.MR.A2Frame` | OPEN | 9 | — |
-| `Salt.MR.DoorRowCarriedT0` | OPEN | 9 | — · witness `Salt.MR.doorRowCarriedT0_witness` (Salt/MR/DoorRowCarriedT0W.lean:830) |
+| `Salt.MR.DoorRowCarriedT0` | OPEN | 9 | — · witness `Salt.MR.doorRowCarriedT0_witness` (Salt/MR/DoorRowCarriedT0W.lean:569) |
 | `Salt.HB.IsAdditiveOn` | OPEN | 8 | — · witness `Salt.MR.isAdditiveOn_witness` (Salt/MR/VacuityWitnesses.lean:231) |
 | `Salt.MR.DoorFuseFrame_L` | OPEN | 8 | — · witness `Salt.MR.doorFuseFrame_L_pow` (Salt/MR/GatedWitnesses.lean:527) +1 |
 | `Salt.MR.M4DoorGates_L` | OPEN | 8 | — · witness `Salt.MR.m4DoorGates_L_of_arm` (Salt/MR/VacuityWitnesses.lean:1557) +1 |
@@ -503,11 +503,11 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.M4SievedDoorSq_L_gk` | OPEN | 7 | — |
 | `Salt.MR.TwistedWindowPriceGated` | OPEN | 7 | — · witness `Salt.MR.twisted_window_price_gated_holds` (Salt/MR/TwistedEdge.lean:1108) |
 | `Salt.Entropy.Chowla.MRTUniformityXiL2H` | OPEN | 6 | — · witness `Salt.MR.mrtUniformityXiL2H_holds_flat` (Salt/MR/StridePairReceipt.lean:2003) +1 |
-| `Salt.MR.DoorRowCarriedT0_L` | OPEN | 6 | — · witness `Salt.MR.doorRowCarriedT0_L_witness` (Salt/MR/DoorRowCarriedT0W.lean:883) |
+| `Salt.MR.DoorRowCarriedT0_L` | OPEN | 6 | — · witness `Salt.MR.doorRowCarriedT0_L_witness` (Salt/MR/DoorRowCarriedT0W.lean:622) |
 | `Salt.MR.TLBlockGates` | OPEN | 6 | — · witness `Salt.MR.tlBlockGates_witness` (Salt/MR/GatedWitnesses.lean:738) |
 | `Salt.Entropy.Chowla.MRTUniformityXiL2Set` | OPEN | 5 | — |
-| `Salt.MR.DoorRowCarriedT0_L_gk` | OPEN | 5 | — · witness `Salt.MR.doorRowCarriedT0_L_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:994) |
-| `Salt.MR.DoorRowCarried_L_gk` | OPEN | 5 | — · witness `Salt.MR.doorRowCarried_L_gk_witness` (Salt/MR/DoorRowCarriedLW.lean:825) |
+| `Salt.MR.DoorRowCarriedT0_L_gk` | OPEN | 5 | — · witness `Salt.MR.doorRowCarriedT0_L_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:733) |
+| `Salt.MR.DoorRowCarried_L_gk` | OPEN | 5 | — · witness `Salt.MR.doorRowCarried_L_gk_witness` (Salt/MR/DoorRowCarriedLW.lean:701) |
 | `Salt.MR.DoorRowEndBase` | OPEN | 5 | — |
 | `Salt.MR.DoorRowEndBase_L` | OPEN | 5 | — · witness `Salt.MR.doorRowEndBase_L_witness` (Salt/MR/GatedWitnesses.lean:313) |
 | `Salt.MR.Lemma4Comparison` | OPEN | 5 | — |
@@ -550,9 +550,9 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.DoorCapBasePerBlock` | OPEN | 2 | — |
 | `Salt.MR.DoorFuseFrame_pool'` | OPEN | 2 | — |
 | `Salt.MR.DoorFuseFrame_pool_L` | OPEN | 2 | — |
-| `Salt.MR.DoorRowCarriedJoin_L_gk` | OPEN | 2 | — · witness `Salt.MR.doorRowCarriedJoin_L_gk_witness` (Salt/MR/DoorRowCarriedLW.lean:852) |
-| `Salt.MR.DoorRowCarriedPool_L_gk` | OPEN | 2 | — · witness `Salt.MR.doorRowCarriedPool_L_gk_witness` (Salt/MR/DoorRowCarriedLW.lean:838) |
-| `Salt.MR.DoorRowCarried_L` | OPEN | 2 | — · witness `Salt.MR.doorRowCarried_L_witness` (Salt/MR/DoorRowCarriedLW.lean:658) |
+| `Salt.MR.DoorRowCarriedJoin_L_gk` | OPEN | 2 | — · witness `Salt.MR.doorRowCarriedJoin_L_gk_witness` (Salt/MR/DoorRowCarriedLW.lean:728) |
+| `Salt.MR.DoorRowCarriedPool_L_gk` | OPEN | 2 | — · witness `Salt.MR.doorRowCarriedPool_L_gk_witness` (Salt/MR/DoorRowCarriedLW.lean:714) |
+| `Salt.MR.DoorRowCarried_L` | OPEN | 2 | — · witness `Salt.MR.doorRowCarried_L_witness` (Salt/MR/DoorRowCarriedLW.lean:534) |
 | `Salt.MR.FlatCapstoneFormHG_g12b_band` | OPEN | 2 | — |
 | `Salt.MR.FlatConditionalForm` | OPEN | 2 | — |
 | `Salt.MR.FlatConditionalFormEpsW` | OPEN | 2 | — |
@@ -738,7 +738,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `TwinCountingBigO` | DISCHARGED | `Salt.M5BigO.N5_3` (Salt/Brun/M5BigO.lean:296) |
 | `Salt.BrunLower.capPred` | FRAME | — |
 | `Salt.Entropy.Chowla.XCeilGate` | FRAME | — · witness `Salt.MR.xceilGate_witness` (Salt/MR/VacuityWitnesses.lean:1755) |
-| `Salt.MR.DoorRowT0Gates` | FRAME | — · witness `Salt.MR.doorRowT0Gates_of_scale` (Salt/MR/DoorRowCarriedT0W.lean:516) +3 |
+| `Salt.MR.DoorRowT0Gates` | FRAME | — · witness `Salt.MR.doorRowT0Gates_of_scale` (Salt/MR/DoorRowCarriedT0W.lean:252) +3 |
 | `Salt.MR.FlatClassW` | FRAME | — · witness `Salt.MR.flatClassW_witness` (Salt/MR/GatedWitnesses.lean:278) |
 | `Salt.MR.G2Scaffold.DoorBandBase_L` | FRAME | — |
 | `Salt.MR.G2Scaffold.DoorBandBase_L_gk` | FRAME | — |
@@ -803,20 +803,20 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.DoorFuseFrame_pool_L_gk` | OPEN | — · witness `Salt.MR.doorFuseFrame_pool_L_gk_witness` (Salt/MR/GatedWitnesses.lean:186) |
 | `Salt.MR.DoorFuseFrame_pool_gk` | OPEN | — |
 | `Salt.MR.DoorRowCarriedJoin` | OPEN | — · witness `Salt.MR.doorRowCarriedJoin_witness` (Salt/MR/DoorRowCarriedPoolW.lean:139) |
-| `Salt.MR.DoorRowCarriedJoin_L` | OPEN | — · witness `Salt.MR.doorRowCarriedJoin_L_witness` (Salt/MR/DoorRowCarriedLW.lean:781) |
+| `Salt.MR.DoorRowCarriedJoin_L` | OPEN | — · witness `Salt.MR.doorRowCarriedJoin_L_witness` (Salt/MR/DoorRowCarriedLW.lean:657) |
 | `Salt.MR.DoorRowCarriedJoin_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedJoin_gk_witness` (Salt/MR/DoorRowCarriedPoolW.lean:190) |
 | `Salt.MR.DoorRowCarriedPool` | OPEN | — · witness `Salt.MR.doorRowCarriedPool_witness` (Salt/MR/DoorRowCarriedPoolW.lean:79) |
-| `Salt.MR.DoorRowCarriedPool_L` | OPEN | — · witness `Salt.MR.doorRowCarriedPool_L_witness` (Salt/MR/DoorRowCarriedLW.lean:719) |
+| `Salt.MR.DoorRowCarriedPool_L` | OPEN | — · witness `Salt.MR.doorRowCarriedPool_L_witness` (Salt/MR/DoorRowCarriedLW.lean:595) |
 | `Salt.MR.DoorRowCarriedPool_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedPool_gk_witness` (Salt/MR/DoorRowCarriedPoolW.lean:177) |
-| `Salt.MR.DoorRowCarriedT0Join` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Join_witness` (Salt/MR/DoorRowCarriedT0W.lean:865) |
-| `Salt.MR.DoorRowCarriedT0Join_L` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Join_L_witness` (Salt/MR/DoorRowCarriedT0W.lean:920) |
-| `Salt.MR.DoorRowCarriedT0Join_L_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Join_L_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:1024) |
-| `Salt.MR.DoorRowCarriedT0Join_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Join_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:979) |
-| `Salt.MR.DoorRowCarriedT0Pool` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Pool_witness` (Salt/MR/DoorRowCarriedT0W.lean:847) |
-| `Salt.MR.DoorRowCarriedT0Pool_L` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Pool_L_witness` (Salt/MR/DoorRowCarriedT0W.lean:901) |
-| `Salt.MR.DoorRowCarriedT0Pool_L_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Pool_L_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:1009) |
-| `Salt.MR.DoorRowCarriedT0Pool_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Pool_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:964) |
-| `Salt.MR.DoorRowCarriedT0_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedT0_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:949) |
+| `Salt.MR.DoorRowCarriedT0Join` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Join_witness` (Salt/MR/DoorRowCarriedT0W.lean:604) |
+| `Salt.MR.DoorRowCarriedT0Join_L` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Join_L_witness` (Salt/MR/DoorRowCarriedT0W.lean:659) |
+| `Salt.MR.DoorRowCarriedT0Join_L_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Join_L_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:763) |
+| `Salt.MR.DoorRowCarriedT0Join_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Join_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:718) |
+| `Salt.MR.DoorRowCarriedT0Pool` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Pool_witness` (Salt/MR/DoorRowCarriedT0W.lean:586) |
+| `Salt.MR.DoorRowCarriedT0Pool_L` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Pool_L_witness` (Salt/MR/DoorRowCarriedT0W.lean:640) |
+| `Salt.MR.DoorRowCarriedT0Pool_L_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Pool_L_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:748) |
+| `Salt.MR.DoorRowCarriedT0Pool_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Pool_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:703) |
+| `Salt.MR.DoorRowCarriedT0_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedT0_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:688) |
 | `Salt.MR.DoorRowCarried_gk` | OPEN | — · witness `Salt.MR.doorRowCarried_gk_witness` (Salt/MR/DoorRowCarriedSiblings.lean:43) |
 | `Salt.MR.DoorRowEndBase_gk` | OPEN | — |
 | `Salt.MR.DoorRowZeroBase_gk` | OPEN | — · witness `Salt.MR.doorRowZeroBase_gk_witness` (Salt/MR/GatedWitnesses.lean:97) |
@@ -1008,10 +1008,10 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | zero-density / zero-free regions | 729 | 295 | 1026 | 756 | 2 | 20 | 0 | 1804 | 1550 |
 | character sums / L-functions | 4405 | 2199 | 1829 | 860 | 81 | 99 | 0 | 2869 | 974 |
 | exponential sums | 592 | 223 | 809 | 616 | 31 | 34 | 0 | 1490 | 1305 |
-| Mertens / PNT-type | 258 | 67 | 887 | 799 | 4 | 16 | 0 | 1706 | 1649 |
+| Mertens / PNT-type | 256 | 67 | 887 | 799 | 4 | 16 | 0 | 1706 | 1649 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
 | explog/lognum numeral tactic | 53 | 0 | 673 | 770 | 1 | 5 | 0 | 1449 | 1449 |
-| Matomaki-Radziwill / Halasz (short intervals) | 10603 | 5426 | 2973 | 1301 | 168 | 189 | 0 | 4631 | 84 |
+| Matomaki-Radziwill / Halasz (short intervals) | 10556 | 5426 | 2973 | 1301 | 168 | 189 | 0 | 4631 | 84 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
@@ -1191,7 +1191,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | external dependents | audited members | decls |
 |---|---|---|---|
 | certificates / explicit numerics | 0 | 32 | 50 |
-| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5426 | 10603 |
+| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5426 | 10556 |
 | entropy decrement | 650 | 534 | 1412 |
 | character sums / L-functions | 974 | 2199 | 4405 |
 | circle method / Fourier | 1179 | 83 | 184 |
@@ -1200,7 +1200,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | explog/lognum numeral tactic | 1449 | 0 | 53 |
 | zero-density / zero-free regions | 1550 | 295 | 729 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 1618 | 748 | 1606 |
-| Mertens / PNT-type | 1649 | 67 | 258 |
+| Mertens / PNT-type | 1649 | 67 | 256 |
 | Selberg/Brun sieve | 4424 | 952 | 5713 |
 
 ## Free-constant statements — O114's baseline, the marked classes (58)
