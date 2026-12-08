@@ -62,7 +62,15 @@ theorem mmuChiRate_of_at (h : ∀ A : ℝ, 0 < A → ∃ (C : ℝ) (x₀ : ℕ),
   obtain ⟨C, x₀, hC, hrate⟩ := h A hA
   exact ⟨C, x₀, hC, hrate⟩
 
+/-- **`MmuChiRate` is the named family** (`mmuChiRate_iff_at`): the `Prop` holds exactly when a
+named rate exists at every saving. -/
+theorem mmuChiRate_iff_at :
+    MmuChiRate ↔ ∀ A : ℝ, 0 < A → ∃ (C : ℝ) (x₀ : ℕ), 0 < C ∧ MmuChiRateAt A C x₀ := by
+  refine ⟨fun h A hA => ?_, mmuChiRate_of_at⟩
+  obtain ⟨C, x₀, hC, hrate⟩ := h A hA
+  exact ⟨C, x₀, hC, hrate⟩
+
 open Salt.Tactic in
-#audit_axioms Salt.MR.mmuChiRate_eps Salt.MR.mmuChiRate_of_at
+#audit_axioms Salt.MR.mmuChiRate_eps Salt.MR.mmuChiRate_of_at Salt.MR.mmuChiRate_iff_at
 
 end Salt.MR
