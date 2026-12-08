@@ -158,18 +158,18 @@ hyp	Salt.MR.DoorRowCarriedPool	OPEN	Salt/MR/M4DoorClosePool.lean:89	0
 hyp	Salt.MR.DoorRowCarriedPool_L	OPEN	Salt/MR/M4RowAssemblyLinear.lean:816	0					
 hyp	Salt.MR.DoorRowCarriedPool_L_gk	OPEN	Salt/MR/M4RowAssemblyLinear.lean:2060	2					
 hyp	Salt.MR.DoorRowCarriedPool_gk	OPEN	Salt/MR/M4DoorClosePool.lean:1439	0					
-hyp	Salt.MR.DoorRowCarriedT0	DISCHARGED	Salt/MR/M4T0Discharge.lean:517	9	Salt.MR.doorRowCarriedT0_witness!g				
-hyp	Salt.MR.DoorRowCarriedT0Join	DISCHARGED	Salt/MR/M4DoorClosePool.lean:1098	0	Salt.MR.doorRowCarriedT0Join_witness!g				
-hyp	Salt.MR.DoorRowCarriedT0Join_L	DISCHARGED	Salt/MR/M4RowAssemblyLinear.lean:1740	0	Salt.MR.doorRowCarriedT0Join_L_witness!g				
-hyp	Salt.MR.DoorRowCarriedT0Join_L_gk	DISCHARGED	Salt/MR/M4RowAssemblyLinear.lean:2924	0	Salt.MR.doorRowCarriedT0Join_L_gk_witness!g				
-hyp	Salt.MR.DoorRowCarriedT0Join_gk	DISCHARGED	Salt/MR/M4DoorClosePool.lean:2207	0	Salt.MR.doorRowCarriedT0Join_gk_witness!g				
-hyp	Salt.MR.DoorRowCarriedT0Pool	DISCHARGED	Salt/MR/M4DoorClosePool.lean:413	0	Salt.MR.doorRowCarriedT0Pool_witness!g				
-hyp	Salt.MR.DoorRowCarriedT0Pool_L	DISCHARGED	Salt/MR/M4RowAssemblyLinear.lean:1117	0	Salt.MR.doorRowCarriedT0Pool_L_witness!g				
-hyp	Salt.MR.DoorRowCarriedT0Pool_L_gk	DISCHARGED	Salt/MR/M4RowAssemblyLinear.lean:2404	0	Salt.MR.doorRowCarriedT0Pool_L_gk_witness!g				
-hyp	Salt.MR.DoorRowCarriedT0Pool_gk	DISCHARGED	Salt/MR/M4DoorClosePool.lean:1735	0	Salt.MR.doorRowCarriedT0Pool_gk_witness!g				
-hyp	Salt.MR.DoorRowCarriedT0_L	DISCHARGED	Salt/MR/M4RowLinear.lean:7178	6	Salt.MR.doorRowCarriedT0_L_witness!g				
-hyp	Salt.MR.DoorRowCarriedT0_L_gk	DISCHARGED	Salt/MR/M4RowLinear.lean:7431	5	Salt.MR.doorRowCarriedT0_L_gk_witness!g				
-hyp	Salt.MR.DoorRowCarriedT0_gk	DISCHARGED	Salt/MR/M4T0Discharge.lean:791	0	Salt.MR.doorRowCarriedT0_gk_witness!g				
+hyp	Salt.MR.DoorRowCarriedT0	OPEN	Salt/MR/M4T0Discharge.lean:517	9					
+hyp	Salt.MR.DoorRowCarriedT0Join	OPEN	Salt/MR/M4DoorClosePool.lean:1098	0					
+hyp	Salt.MR.DoorRowCarriedT0Join_L	OPEN	Salt/MR/M4RowAssemblyLinear.lean:1740	0					
+hyp	Salt.MR.DoorRowCarriedT0Join_L_gk	OPEN	Salt/MR/M4RowAssemblyLinear.lean:2924	0					
+hyp	Salt.MR.DoorRowCarriedT0Join_gk	OPEN	Salt/MR/M4DoorClosePool.lean:2207	0					
+hyp	Salt.MR.DoorRowCarriedT0Pool	OPEN	Salt/MR/M4DoorClosePool.lean:413	0					
+hyp	Salt.MR.DoorRowCarriedT0Pool_L	OPEN	Salt/MR/M4RowAssemblyLinear.lean:1117	0					
+hyp	Salt.MR.DoorRowCarriedT0Pool_L_gk	OPEN	Salt/MR/M4RowAssemblyLinear.lean:2404	0					
+hyp	Salt.MR.DoorRowCarriedT0Pool_gk	OPEN	Salt/MR/M4DoorClosePool.lean:1735	0					
+hyp	Salt.MR.DoorRowCarriedT0_L	OPEN	Salt/MR/M4RowLinear.lean:7178	6					
+hyp	Salt.MR.DoorRowCarriedT0_L_gk	OPEN	Salt/MR/M4RowLinear.lean:7431	5					
+hyp	Salt.MR.DoorRowCarriedT0_gk	OPEN	Salt/MR/M4T0Discharge.lean:791	0					
 hyp	Salt.MR.DoorRowCarried_L	OPEN	Salt/MR/M4RowLinear.lean:3896	2					
 hyp	Salt.MR.DoorRowCarried_L_gk	OPEN	Salt/MR/M4RowLinear.lean:4349	5					
 hyp	Salt.MR.DoorRowCarried_gk	OPEN	Salt/MR/M4DoorClose.lean:657	0					
@@ -177,7 +177,7 @@ hyp	Salt.MR.DoorRowEndBase	OPEN	Salt/MR/M4RowsChiEnd.lean:713	5
 hyp	Salt.MR.DoorRowEndBase_L	OPEN	Salt/MR/M4RowLinear.lean:310	5					
 hyp	Salt.MR.DoorRowEndBase_L_gk	OPEN	Salt/MR/M4RowAssemblyLinear.lean:4443	13					
 hyp	Salt.MR.DoorRowEndBase_gk	OPEN	Salt/MR/M4RowsChiEnd.lean:1010	0					
-hyp	Salt.MR.DoorRowT0Gates	DISCHARGED	Salt/MR/M4T0Discharge.lean:507	0	Salt.MR.doorRowT0Gates_of_scale!g,Salt.MR.t0w_gates_at!g,Salt.MR.wT0_c93!g,Salt.MR.wT0L_c93!g				
+hyp	Salt.MR.DoorRowT0Gates	FRAME	Salt/MR/M4T0Discharge.lean:507	0					
 hyp	Salt.MR.DoorRowZeroBase	OPEN	Salt/MR/M4RowsChiZero.lean:698	12					
 hyp	Salt.MR.DoorRowZeroBase_L	OPEN	Salt/MR/M4RowLinear.lean:357	7					
 hyp	Salt.MR.DoorRowZeroBase_L_gk	OPEN	Salt/MR/M4RowSpineLinear.lean:1263	35					
