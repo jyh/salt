@@ -1,7 +1,7 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `f7ef6b26` · source digest `c41b6a123fa82d6d` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `3d73b99c` · source digest `a6526828afd6ab20` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
@@ -1207,12 +1207,14 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 
 Every declaration that a line of `scripts/free_constants_baseline.tsv` of a marked class names, by path and name. Each is a theorem whose real constant is chosen after its variables (class `free`), or one the nested rule lists and no person has read yet (class `unread`). Read the statement before citing one as a bound.
 
+**A baseline line's constant is chosen per point, so it is not a uniform estimate.** Its `∃` stands after the statement's variables, so the witness may be a different number at every point, whatever the name or the docstring says. Read by elaborated type at main 2d50a299 (O114), 86 of the 90 lines are per point; the other four are `last` lines of class `ordinary` (`hbEulerLog_tendsto`, a limit inside its `∃`, and three whose `∃` mentions none of the variables before it: the two in `Salt/MR/FlatDoorStandoff.lean` and `not_fulcrum_siegelFree_SW`). A per-point statement cannot be consumed as one bound with one constant for every point. A proof that needs one constant takes it from a statement that puts the constant outside the variables or takes it as a hypothesis: the Chen count does this with `Salt.Chen.count_bound_uniformK` (`Salt/Chen/CountAtOp3.lean` §A), not with `tripleSum_le_weighted_pairSum` or its sharp twin.
+
 | statement | baseline class | KIND | in-degree | file:line |
 |---|---|---|---|---|
-| `Salt.Chen.tripleSum_le_cbar_final` | free | unconditional·free-constant | 1 | Salt/Chen/CountFinal.lean:555 |
+| `Salt.Chen.tripleSum_le_cbar_final` | free | unconditional·free-constant | 1 | Salt/Chen/CountFinal.lean:560 |
 | `Salt.Chen.tripleSum_le_cbar_final_W` | free | unconditional·free-constant | 0 | Salt/Chen/CountW.lean:693 |
-| `Salt.Chen.tripleSum_le_weighted_pairSum` | free | unconditional·free-constant | 0 | Salt/Chen/WeightedCount.lean:325 |
-| `Salt.Chen.tripleSum_le_weighted_pairSum'` | free | unconditional·free-constant | 2 | Salt/Chen/CountFinal.lean:172 |
+| `Salt.Chen.tripleSum_le_weighted_pairSum` | free | unconditional·free-constant | 0 | Salt/Chen/WeightedCount.lean:332 |
+| `Salt.Chen.tripleSum_le_weighted_pairSum'` | free | unconditional·free-constant | 2 | Salt/Chen/CountFinal.lean:177 |
 | `Salt.Chen.triple_count_le` | free | unconditional·free-constant | 0 | Salt/Chen/TripleCount.lean:516 |
 | `Salt.Chen.twinA1_hBV` | free | unconditional·free-constant | 0 | Salt/Chen/BVSum.lean:322 |
 | `Salt.Chen.twinA1_hBV_W` | free | unconditional·free-constant | 0 | Salt/Chen/TwinA1W.lean:637 |
