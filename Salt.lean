@@ -40,6 +40,7 @@ import Salt.MR.DoorRowCarriedSiblings
 import Salt.MR.DoorRowCarriedPoolW
 import Salt.MR.DoorRowCarriedLW
 import Salt.MR.DoorRowCarriedT0W
+import Salt.MR.DoorBandBaseW
 import Salt.MR.FreeWitnesses
 import Salt.Maynard.FreeWitnesses
 import Salt.MR.FreeWitnessesRamp
