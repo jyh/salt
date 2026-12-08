@@ -31,6 +31,7 @@ on:
       - 'docs/blueprints/**'
       - 'scripts/blueprint_lint.py'
       - 'scripts/vacuity_census.py'
+      - 'scripts/salt_route.py'
       - 'scripts/vacuity/**'
       - '.github/workflows/lean_action_ci.yml'
   workflow_dispatch:
@@ -195,8 +196,12 @@ jobs:
       # the lint's phase-1/phase-3 `lake env lean` invocations elaborate a tiny
       # `import Salt` scratch against those cached oleans (no full rebuild), and
       # elan/lake are already on PATH from lean-action.
+      # The Lean route the lint and the vacuity census share (scripts/salt_route.py): on a runner it reads
+      # bare lake; its self-test drives the fleet cases (a sibling wrapper, a linked worktree's main checkout).
       - name: Blueprint lint (docs↔code + axiom audit)
-        run: python3 scripts/blueprint_lint.py
+        run: |
+          python3 scripts/salt_route.py --self-test
+          python3 scripts/blueprint_lint.py
       # The save half of the split above. Default branch only, and AFTER the build so
       # it stores what the build produced. `actions/cache@v4` has no conditional save,
       # which is the whole reason restore and save are separate steps.
