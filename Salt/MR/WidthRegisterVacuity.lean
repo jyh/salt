@@ -24,6 +24,8 @@ CONSUMER-SLICE records, not global refutations.  Every consumer feeds
 and the composes that carry `S15Sel` (`logChowla2_conditional`, `logChowla2_conditional_graded`,
 `s15_compose_nonvacuous` and their `_gk` twins) return a regime with `H₋ = U1floor ≥ loglogFloor50`.
 At that regime their `∀ M, S15Sel … → …` conjunct holds vacuously (`s15Sel_doorRho_empty`).
+The graded supplies, `∃ M, Mfl ≤ M ∧ S15Sel… ∧ …`, are empty at each such regime too
+(`s15SupplyGraded_empty_of_floor`, `_gk_`).
 
 These records replace the 2026-07-30 ERR-REF probe (flags), which assumed `C₀ = 2` and `a = 1`.
 The width law of `DoorFuseFrameReach` §1 covers every regime, so neither assumption is needed.
@@ -99,6 +101,22 @@ theorem s15Sel_gk_empty_of_floor {K : ℕ} {Cg δ₀ Ct ρ : ℝ} {x₀ : ℕ} {
   have he := h.err
   linarith
 
+/-- **⟦THE GRADED SUPPLY IS EMPTY UNDER THE FLOOR⟧** (`s15SupplyGraded_empty_of_floor`) — its
+`S15Sel` conjunct is, at every `M`.  Pointwise at each regime, where `S15SupplyGraded_not_forall`
+(`S15SupplyVacuity`) refutes the `∀ R` form. -/
+theorem s15SupplyGraded_empty_of_floor {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ} {R : ChowlaRegime}
+    (hfl : loglogFloor50 ≤ R.Hlo) (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) :
+    ¬ S15SupplyGraded Cg δ₀ Ct ρ x₀ Mfl R := by
+  rintro ⟨M, -, hsel, -⟩
+  exact s15Sel_empty_of_floor hfl hρ0 hρ1 hsel
+
+/-- `s15SupplyGraded_empty_of_floor` at the lever, for every `K`. -/
+theorem s15SupplyGraded_gk_empty_of_floor {K : ℕ} {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ}
+    {R : ChowlaRegime} (hfl : loglogFloor50 ≤ R.Hlo) (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) :
+    ¬ S15SupplyGraded_gk K Cg δ₀ Ct ρ x₀ Mfl R := by
+  rintro ⟨M, -, hsel, -⟩
+  exact s15Sel_gk_empty_of_floor hfl hρ0 hρ1 hsel
+
 /-! ## §2 — THE CONSUMER FORMS, AT `ρ = doorRhoOfDelta …` -/
 
 /-- `S13BandGate` at the consumers' `ρ = doorRhoOfDelta δ`, at every `δ`: empty under the floor. -/
@@ -140,13 +158,21 @@ theorem widthRegisters_empty_witness :
       (∀ (Cg δ₀ Ct Kc : ℝ) (x₀ M : ℕ),
         ¬ S15Sel Cg δ₀ Ct (doorRhoOfDelta (s12DeltaSock δ₀ Kc)) x₀ R M) ∧
       (∀ (K : ℕ) (Cg δ₀ Ct Kc : ℝ) (x₀ M : ℕ),
-        ¬ S15Sel_gk K Cg δ₀ Ct (doorRhoOfDelta (s12DeltaSock δ₀ Kc)) x₀ R M) := by
+        ¬ S15Sel_gk K Cg δ₀ Ct (doorRhoOfDelta (s12DeltaSock δ₀ Kc)) x₀ R M) ∧
+      (∀ (Cg δ₀ Ct Kc : ℝ) (x₀ Mfl : ℕ),
+        ¬ S15SupplyGraded Cg δ₀ Ct (doorRhoOfDelta (s12DeltaSock δ₀ Kc)) x₀ Mfl R) ∧
+      (∀ (K : ℕ) (Cg δ₀ Ct Kc : ℝ) (x₀ Mfl : ℕ),
+        ¬ S15SupplyGraded_gk K Cg δ₀ Ct (doorRhoOfDelta (s12DeltaSock δ₀ Kc)) x₀ Mfl R) := by
   obtain ⟨R, hfl⟩ := chowlaRegime_exists_floor50
   exact ⟨R, hfl,
     fun δ M x₀ C' C₁ => s13BandGate_doorRho_empty δ hfl M x₀ C' C₁,
     fun K δ M x₀ C' C₁ => s13BandGate_gk_doorRho_empty K δ hfl M x₀ C' C₁,
     fun Cg δ₀ Ct Kc x₀ M => s15Sel_doorRho_empty Cg δ₀ Ct Kc x₀ hfl M,
-    fun K Cg δ₀ Ct Kc x₀ M => s15Sel_gk_doorRho_empty K Cg δ₀ Ct Kc x₀ hfl M⟩
+    fun K Cg δ₀ Ct Kc x₀ M => s15Sel_gk_doorRho_empty K Cg δ₀ Ct Kc x₀ hfl M,
+    fun _ _ _ _ _ _ =>
+      s15SupplyGraded_empty_of_floor hfl (doorRhoOfDelta_nonneg _) (doorRhoOfDelta_le_one _),
+    fun _ _ _ _ _ _ _ =>
+      s15SupplyGraded_gk_empty_of_floor hfl (doorRhoOfDelta_nonneg _) (doorRhoOfDelta_le_one _)⟩
 
 end Salt.MR
 
@@ -159,6 +185,8 @@ end
 #audit_axioms Salt.MR.s13BandGate_gk_empty_of_floor
 #audit_axioms Salt.MR.s15Sel_empty_of_floor
 #audit_axioms Salt.MR.s15Sel_gk_empty_of_floor
+#audit_axioms Salt.MR.s15SupplyGraded_empty_of_floor
+#audit_axioms Salt.MR.s15SupplyGraded_gk_empty_of_floor
 #audit_axioms Salt.MR.s13BandGate_doorRho_empty
 #audit_axioms Salt.MR.s13BandGate_gk_doorRho_empty
 #audit_axioms Salt.MR.s15Sel_doorRho_empty
