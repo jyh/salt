@@ -989,3 +989,23 @@ reads as a kernel-checked result, as F36's "provably" did. `log_chowla_two_budge
 the corrected budget, so "proven through" stands. Not affected: Theorem thm:spine and every Lean name. Copies: :925
 lists "one unsatisfiable recorded interface" among faults "caught by the layers below the kernel", which matches the
 ledger, and is not changed. The sentence falls between F16, which ends at :838, and F17, which starts at :845.)
+
+**F48. :501, Definition def:fulcrum**. The clause:
+```text
+for the single explicit constant $C^\star = \max(C^{(1)}, 2/c_0)$, where
+```
+
+Corrected:
+```text
+for the single fixed constant $C^\star = \max(C^{(1)}, 2/c_0)$, effective but not explicit
+(Remark~\ref{rem:arms}), where
+```
+
+(Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`, against
+[HB1983] (Proc. London Math. Soc. (3) 47 (1983), 193–224). Its Corollary 2 (p. 195) gives C⁽¹⁾ = C⁽¹⁾(α_i, β_i)
+as "an effectively computable positive constant", and §8 (p. 223) takes C⁽¹⁾ = exp exp{2A(𝔖C(α))⁻¹}, with A the
+implied constant of Corollary 1, which Corollary 1 (p. 195) calls effective. Neither place states a value for A, so
+C⁽¹⁾, and with it C⋆, is computable in principle but is not a stated number. Remark rem:arms (:531) already says
+that only the 2/c₀ arm is a numeral; "explicit" said more. C⋆ is not a Lean constant (:1155), and Theorem thm:dich
+is stated for every C > 0 (:544–545). Not affected: :154, :197 and :486, which call C⋆ "fixed"; Remark rem:arms;
+and every Lean name.)
