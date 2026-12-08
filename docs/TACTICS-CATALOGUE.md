@@ -1,8 +1,8 @@
 # THE TACTICS CATALOGUE — by machine (O13 item 4)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/tactics_catalogue.py` · staleness gate: `python3 scripts/tactics_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `1d83e9c9` · source digest `83adcc725cde834b` (the same digest as items 1–3).
-> Receipt: files 1453 · decls 24118 · with_body 24118 · tactic_lines 303568 · runs 35802 · blocks 1105.
+> Base: last commit touching `Salt/` = `45b76ac5` · source digest `24bd6b4c1a458bab` (the same digest as items 1–3).
+> Receipt: files 1454 · decls 24122 · with_body 24122 · tactic_lines 303571 · runs 35802 · blocks 1105.
 
 ## LIMITS (read before any number below)
 
@@ -100,7 +100,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 
 ## 2. Tactic usage (first token of each tactic line)
 
-303568 tactic lines. Top 30:
+303571 tactic lines. Top 30:
 
 | # | tactic | lines | share |
 |---:|---|---:|---:|
@@ -150,7 +150,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | Mertens / PNT-type | 3305 | `have` 1535, `rw` 558, `exact` 174, `linarith` 148, `intro` 127, `refine` 103, `apply` 93, `simp` 73 |
 | certificates / explicit numerics | 129 | `exact` 22, `rw` 22, `have` 13, `obtain` 10, `simp` 10, `refine` 8, `intro` 6, `rintro` 6 |
 | explog/lognum numeral tactic | 106 | `have` 33, `rw` 20, `exact` 15, `intro` 6, `filter_upwards` 5, `refine` 5, `nlinarith` 4, `calc` 3 |
-| Matomaki-Radziwill / Halasz (short intervals) | 115548 | `have` 52189, `rw` 15940, `exact` 6848, `refine` 6546, `intro` 5733, `linarith` 5223, `obtain` 5084, `calc` 2234 |
+| Matomaki-Radziwill / Halasz (short intervals) | 115551 | `have` 52189, `rw` 15940, `exact` 6848, `refine` 6546, `intro` 5733, `linarith` 5223, `obtain` 5084, `calc` 2234 |
 | (no family) | 28922 | `have` 11372, `rw` 5059, `exact` 1760, `intro` 1547, `obtain` 991, `refine` 983, `set` 911, `calc` 814 |
 
 ## 3. Macro candidates (repeated normalised tactic blocks)
