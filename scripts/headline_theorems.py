@@ -323,15 +323,12 @@ DIRTY = re.compile(r"dirty=(\S+)")
 
 def fleet_audit_path() -> str | None:
     """Where `../saltbuild.sh` writes its machine record: $SALTBUILD_AUDITLOG, else the default
-    the wrapper itself names (read from the wrapper, so no path is written here)."""
-    if os.environ.get("SALTBUILD_AUDITLOG"):
-        return os.environ["SALTBUILD_AUDITLOG"]
-    try:
-        w = open(os.path.join(os.path.dirname(REPO), "saltbuild.sh"), encoding="utf-8").read()
-    except OSError:
-        return None
-    m = re.search(r'SALTBUILD_AUDITLOG-([^}"]+)\}', w)
-    return m.group(1) if m else None
+    the wrapper itself names (read from the wrapper, so no path is written here). The wrapper is the
+    one the Lean route takes (`scripts/salt_route.py`): from a LINKED worktree with no wrapper beside
+    it, the main checkout's, which is where that worktree's runs are recorded."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from salt_route import audit_log_path
+    return audit_log_path(REPO)
 
 
 def fleet_records(text: str, cwd: str) -> list[dict]:
