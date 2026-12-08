@@ -6,7 +6,8 @@ Authors: Jason Hickey, Claude
 import Salt.Tactic.AuditAxioms
 import Salt.MR.ThmA2
 import Salt.MR.PinFamily2
-import Salt.MR.DoorCapBasePerBlockW
+import Salt.MR.DoorRowCarriedW.Band
+import Salt.MR.DoorRowCarriedW.Floors
 
 /-!
 # `A2Frame` is false wherever its box can be read (O114)
@@ -17,12 +18,17 @@ PURELY ADDITIVE: no landed declaration is touched.
 `j ∈ ramI (H₈₃ X θ₂₉₃) P Q`. At `t = X` that is `X + T*₂ ≤ X`, and `T*₂ > 0` at every natural
 scale (`Tstar2_pos` for `Mt j ≥ 1`; at `Mt j = 0` the rpow conventions give `T*₂ = 1`). So the
 frame has no inhabitant once `0 ≤ X` and the block window is nonempty
-(`not_a2Frame_of_nonneg`), in particular at the `DoorRowCarried` point at every `h`
-(`not_a2Frame_w474`, from `capw_ramI_nonempty`).
+(`not_a2Frame_of_nonneg`).
 
-The corpus already records the defect in prose (`CapFreeArm3`'s `A2Frame3` docstring and
-`ThmA2Rows` §6, flags `TLGATES-SCOPE` R2), and the sibling `A2Frame3`, whose box reads `≤ 3X`,
-replaced it as the satisfiable frame. These two theorems put the defect in the kernel. They
+The window is nonempty under the side conditions that `thm_a2'`, `thm_a2'_gk`, `thm_a2'_L`,
+`thm_a2'_L_gk` and `thm_a2'_L_gk_kwide` state beside their `A2Frame` premises
+(`exp 1 ≤ X`, `2 ≤ H₈₃ X θ₂₉₃`, `P₈₃ X θ₂₉₃ ≤ P`, `P ≤ Q`), so under them that premise is false
+(`not_a2Frame_of_thmA2Side`); `not_a2Frame_w474` reads it at the `DoorRowCarried` point, at
+every `h`.
+
+The corpus already records the defect in prose (`CapFreeArm3`'s `A2Frame3` docstring,
+`ThmA2Rows` §6, and the 2026-07-27 flag `TLGATES-SCOPE` R2), and the sibling `A2Frame3`, whose
+box reads `≤ 3X`, is the satisfiable frame. These theorems put the defect in the kernel. They
 add no inhabitant: `A2Frame` keeps its baseline row.
 -/
 
@@ -58,14 +64,37 @@ theorem not_a2Frame_of_nonneg {g cf a : ℕ → ℂ} {N Xd P Q A G M Jb : ℕ} {
   have hpos := tstar2_natCast_pos (Mt j)
   linarith
 
+/-- The block window `ramI H P Q` is nonempty once `0 ≤ H`, `0 < P` and `P ≤ Q`: it contains
+its own bottom `⌊H log P⌋₊`. -/
+theorem ramI_nonempty_of_le {H : ℝ} {P Q : ℕ} (hH : 0 ≤ H) (hP : 0 < (P : ℝ)) (hPQ : P ≤ Q) :
+    (ramI H P Q).Nonempty := by
+  refine ⟨⌊H * Real.log (P : ℝ)⌋₊, ?_⟩
+  unfold ramI
+  refine Finset.mem_Icc.mpr ⟨le_rfl, Nat.floor_mono ?_⟩
+  exact mul_le_mul_of_nonneg_left (Real.log_le_log hP (by exact_mod_cast hPQ)) hH
+
+/-- `A2Frame` is false under the side conditions `thm_a2'` and its four siblings state beside
+their `A2Frame` premises: `exp 1 ≤ X`, `2 ≤ H₈₃ X θ₂₉₃`, `P₈₃ X θ₂₉₃ ≤ P` and `P ≤ Q`. -/
+theorem not_a2Frame_of_thmA2Side {g cf a : ℕ → ℂ} {N Xd P Q A G M Jb : ℕ} {Ms Mt kk : ℕ → ℕ}
+    {H1 X h δ' VJ L η Cb Rrad EP2 cq T₀ : ℝ} (hX : Real.exp 1 ≤ X)
+    (hH : 2 ≤ H83 X theta293) (hP : P83 X theta293 ≤ (P : ℝ)) (hPQ : P ≤ Q) :
+    ¬ A2Frame g cf a N Xd P Q A G M Jb Ms Mt kk H1 X h δ' VJ L η Cb Rrad EP2 cq T₀ := by
+  have hP83 : 0 < P83 X theta293 := Real.exp_pos _
+  exact not_a2Frame_of_nonneg (le_trans (Real.exp_pos 1).le hX)
+    (ramI_nonempty_of_le (by linarith) (lt_of_lt_of_le hP83 hP) hPQ)
+
 /-- `A2Frame` has no inhabitant at the `DoorRowCarried` point `X = X_d = w474Xd`, `P = wP`,
-`Q = wQ`, at every `h` and every other argument (the window is `capw_ramI_nonempty`). -/
+`Q = wQ`, at every `h` and every other argument: the point meets the side conditions of
+`not_a2Frame_of_thmA2Side` (`w474_c03`, `w474_c25`, `w474_c20`, `w474_c22`). -/
 theorem not_a2Frame_w474 (g cf a : ℕ → ℂ) (N Xd A G M Jb : ℕ) (Ms Mt kk : ℕ → ℕ)
     (H1 h δ' VJ L η Cb Rrad EP2 cq T₀ : ℝ) :
     ¬ A2Frame g cf a N Xd wP wQ A G M Jb Ms Mt kk H1 (w474Xd : ℝ) h δ' VJ L η Cb Rrad EP2 cq
       T₀ :=
-  not_a2Frame_of_nonneg (Nat.cast_nonneg _) capw_ramI_nonempty
+  not_a2Frame_of_thmA2Side
+    (le_trans (Real.exp_le_exp.mpr (Real.one_le_exp zero_le_one)) w474_c03) w474_c25 w474_c20
+    w474_c22
 
 end Salt.MR
 
-#audit_axioms Salt.MR.not_a2Frame_of_nonneg Salt.MR.not_a2Frame_w474
+#audit_axioms Salt.MR.not_a2Frame_of_nonneg Salt.MR.ramI_nonempty_of_le
+  Salt.MR.not_a2Frame_of_thmA2Side Salt.MR.not_a2Frame_w474
