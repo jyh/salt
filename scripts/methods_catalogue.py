@@ -321,7 +321,10 @@ PRODUCER_KWS = ("theorem", "lemma", "def", "abbrev", "instance", "opaque", "irre
 # Files whose unconditional producers are INHABITANTS, never discharges (data, a CHOICE): O114's vacuity
 # witnesses show a bundle satisfiable at a point chosen for that purpose, not at any consumer's arguments.
 INHABITANT_FILES = ("Salt/MR/VacuityWitnesses.lean", "Salt/MR/DoorFailsWitnesses.lean",
-                    "Salt/MR/GatedWitnesses.lean")
+                    "Salt/MR/GatedWitnesses.lean", "Salt/MR/DoorRowCarriedWitness.lean",
+                    "Salt/MR/DoorRowCarriedW/Point.lean", "Salt/MR/DoorRowCarriedW/Floors.lean",
+                    "Salt/MR/DoorRowCarriedW/Band.lean", "Salt/MR/DoorRowCarriedW/Door.lean",
+                    "Salt/MR/DoorRowCarriedW/Window.lean", "Salt/MR/DoorRowCarriedW/Exit.lean")
 
 
 def def_body(d, decls):
