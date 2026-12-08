@@ -1,7 +1,7 @@
 # THE FULCRUM-SHAPE CENSUS — by machine (O13 item 3, first cut)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/fulcrum_census.py` · staleness gate: `python3 scripts/fulcrum_census.py --check` · self-test: `python3 scripts/fulcrum_census.py --self-test`.
-> Base: last commit touching `Salt/` = `588284ec` · source digest `59c9e994eb527be4` (item 1's digest: sha256 over every `Salt/**/*.lean`, sorted by path). Built on `scripts/results_catalogue.py` + `scripts/methods_catalogue.py` (imported).
+> Base: last commit touching `Salt/` = `1d83e9c9` · source digest `83adcc725cde834b` (item 1's digest: sha256 over every `Salt/**/*.lean`, sorted by path). Built on `scripts/results_catalogue.py` + `scripts/methods_catalogue.py` (imported).
 
 ⚠️ **Nothing here bears on twin primes until it does.** This is a CENSUS of candidates for the fulcrum sweep (QUEUE item 15 lane (a)); the seat prices each by class (A–D) before any Lean. A shape is not a result.
 
@@ -22,7 +22,7 @@
 
 | declarations indexed | corpus Prop-valued names | consumer declarations scanned | audited results | FULCRUM-SHAPED | HALF-SHAPED SOCKETS | HALF-SHAPED FRAMES | neither | disjunction/case-split sites |
 |---|---|---|---|---|---|---|---|---|
-| 24115 | 703 | 23401 | 9164 | 13 | 292 | 40 | 358 | 84 |
+| 24118 | 703 | 23404 | 9164 | 13 | 292 | 40 | 358 | 84 |
 
 Per-polarity totals over the 703 Props: with F-consumers 542 · with ¬F-consumers 21 · with F-producers (any kind) 500 · with ¬F-producers (any kind) 67.
 
@@ -122,8 +122,8 @@ A FRAME is a bundle of order relations over its own parameters; ¬P is 'the para
 | `Salt.Chen.ProductInWindow` | DISCHARGED | - | 0 | 2/0/0 | `Salt.Chen.not_productInWindow_of_above` (Salt/Chen/SwitchStrip.lean:275), `Salt.Chen.not_productInWindow_of_below` (Salt/Chen/SwitchStrip.lean:268) |
 | `Salt.Entropy.Chowla.MRTUniformityXiH` | OPEN | - | 0 | 0/0/2 | `Salt.Entropy.Chowla.contradiction_of_mrtDoorXiH` (Salt/Entropy/Chowla/ShiftFork.lean:345), `Salt.Entropy.Chowla.log_chowla_two_shell_xi_h` (Salt/Entropy/Chowla/Theorem23Shell.lean:595) |
 | `Salt.MR.BlockSmallG` | DISCHARGED | - | 0 | 2/0/0 | `Salt.MR.mem_UsetGChi` (Salt/MR/USetGChi.lean:110), `Salt.MR.not_blockSmallG_pred_of_mem_TsetG` (Salt/MR/TLegCover.lean:99) |
-| `Salt.MR.DoorFuseFrame_L` | OPEN | HALF | 18 | 0/0/2 | `Salt.MR.doorFuseFrame_L_gRows_kill` (Salt/MR/DoorFuseFrameKillL.lean:136), `Salt.MR.doorFuseFrame_L_hframe_false_C0_two` (Salt/MR/DoorFuseFrameReach.lean:193) |
-| `Salt.MR.DoorFuseFrame_L_gk` | OPEN | HALF | 29 | 0/0/2 | `Salt.MR.doorFuseFrame_L_gk_gRows_kill` (Salt/MR/DoorFuseFrameKillL.lean:147), `Salt.MR.doorFuseFrame_L_gk_hframe_false_C0_two` (Salt/MR/DoorFuseFrameReach.lean:205) |
+| `Salt.MR.DoorFuseFrame_L` | OPEN | HALF | 18 | 0/0/2 | `Salt.MR.doorFuseFrame_L_gRows_kill` (Salt/MR/DoorFuseFrameKillL.lean:136), `Salt.MR.doorFuseFrame_L_hframe_false_of_hHreg` (Salt/MR/DoorFuseFrameReach.lean:246) |
+| `Salt.MR.DoorFuseFrame_L_gk` | OPEN | HALF | 29 | 0/0/2 | `Salt.MR.doorFuseFrame_L_gk_gRows_kill` (Salt/MR/DoorFuseFrameKillL.lean:147), `Salt.MR.doorFuseFrame_L_gk_hframe_false_of_hHreg` (Salt/MR/DoorFuseFrameReach.lean:258) |
 | `Salt.MR.DoorRowCarriedT0_L` | OPEN | HALF | 7 | 0/0/2 | `Salt.MR.m4_wave_closed_coprime_discharged_False_L` (Salt/MR/M4RowAssemblyLinear.lean:517), `Salt.MR.m4_wave_collapsed_False_L` (Salt/MR/M4RowAssemblyLinear.lean:3862) |
 | `Salt.MR.DoorRowCarriedT0_L_gk` | OPEN | HALF | 9 | 0/0/2 | `Salt.MR.m4_wave_closed_coprime_discharged_False_L_gk` (Salt/MR/M4RowAssemblyLinear.lean:761), `Salt.MR.m4_wave_closed_coprime_discharged_False_L_gk_kwide` (Salt/MR/M4RowAssemblyLinear.lean:661) |
 | `Salt.MR.GRowsZeroGate'''` | FRAME | FRAME | 20 | 0/0/2 | `Salt.MR.s14_compose_stops_of_MSelect'` (Salt/MR/S14Compose.lean:379), `Salt.MR.s14_gRows_kill` (Salt/MR/S14Compose.lean:226) |
