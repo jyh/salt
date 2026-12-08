@@ -1,7 +1,7 @@
 # THE FULCRUM-SHAPE CENSUS — by machine (O13 item 3, first cut)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/fulcrum_census.py` · staleness gate: `python3 scripts/fulcrum_census.py --check` · self-test: `python3 scripts/fulcrum_census.py --self-test`.
-> Base: last commit touching `Salt/` = `8b83b9d7` · source digest `dc3076bb67ed46e0` (item 1's digest: sha256 over every `Salt/**/*.lean`, sorted by path). Built on `scripts/results_catalogue.py` + `scripts/methods_catalogue.py` (imported).
+> Base: last commit touching `Salt/` = `bd067964` · source digest `7f46c86e723bc6bb` (item 1's digest: sha256 over every `Salt/**/*.lean`, sorted by path). Built on `scripts/results_catalogue.py` + `scripts/methods_catalogue.py` (imported).
 
 ⚠️ **Nothing here bears on twin primes until it does.** This is a CENSUS of candidates for the fulcrum sweep (QUEUE item 15 lane (a)); the seat prices each by class (A–D) before any Lean. A shape is not a result.
 
@@ -22,7 +22,7 @@
 
 | declarations indexed | corpus Prop-valued names | consumer declarations scanned | audited results | FULCRUM-SHAPED | HALF-SHAPED SOCKETS | HALF-SHAPED FRAMES | neither | disjunction/case-split sites |
 |---|---|---|---|---|---|---|---|---|
-| 24088 | 703 | 23374 | 9164 | 13 | 292 | 40 | 358 | 84 |
+| 24086 | 703 | 23372 | 9164 | 13 | 292 | 40 | 358 | 84 |
 
 Per-polarity totals over the 703 Props: with F-consumers 542 · with ¬F-consumers 21 · with F-producers (any kind) 500 · with ¬F-producers (any kind) 63.
 
@@ -55,8 +55,8 @@ Counts: F-cons = F-consumers (direct/engine) · ¬F-cons = ¬F-consumers (direct
 | 3 | `Salt.MR.CofactorSocket` | Salt/MR/CapFreeArm3.lean:258 | OPEN | 79 (79/0) | 47 | `Salt.MR.cofactorSocket_trivial` (Salt/MR/VacuityWitnesses.lean:846) | 20 | 0 | 0 | `Salt.MR.CofactorSocket.mono` (Salt/MR/CapFreeArm3.lean:264), `Salt.MR.a2Rows_of_capfree3` (Salt/MR/ThmA2Rows.lean:872), `Salt.MR.a2Rows_of_capfree3'` (Salt/MR/A3Middle.lean:755) +76 |
 | 4 | `Salt.MR.DoorRowZeroBase_L_gk` | Salt/MR/M4RowSpineLinear.lean:1263 | OPEN | 44 (44/0) | 35 | `Salt.MR.doorRowZeroBase_L_gk_witness` (Salt/MR/GatedWitnesses.lean:119) | 0 | 0 | 0 | `Salt.MR.m4_chiSummedFreeRow_of_doorArith_zero_L_gk` (Salt/MR/M4ArithZeroLinear.lean:1090), `Salt.MR.m4_chiSummedFreeRow_of_doorArith_zero_L_gk_kwide` (Salt/MR/M4ArithZeroLinear.lean:1041), `Salt.MR.m4_chiSummedFreeRow_of_doorAssembly_pool_zero'_L_gk` (Salt/MR/M4RowsChiPrimeLinear.lean:979) +41 |
 | 5 | `Salt.HB.N9Regime` | Salt/HB/CrownTheorem1.lean:442 | OPEN | 39 (39/0) | 19 | - | 0 | 0 | 0 | `Salt.HB.chiOne_kill_at_hb_point` (Salt/HB/CrownTheorem1.lean:2196), `Salt.HB.dh_ceiling_box` (Salt/HB/CrownTheorem1.lean:1151), `Salt.HB.dh_floor_ball` (Salt/HB/CrownTheorem1.lean:1284) +36 |
-| 6 | `Salt.MR.DoorFuseFrame` | Salt/MR/M4Assembly.lean:440 | OPEN | 31 (31/0) | 21 | - | 1 | 2 | 0 | `Salt.MR.doorFuseFrame_gRows_p1` (Salt/MR/DoorFuseFrameKill.lean:80), `Salt.MR.doorFuseFrame_reEps` (Salt/MR/S12Compose.lean:637), `Salt.MR.logChowla2_capstone_conditional` (Salt/MR/S12Compose.lean:294) +28 |
-| 7 | `Salt.MR.DoorFuseFrame_gk` | Salt/MR/M4Assembly.lean:656 | OPEN | 31 (31/0) | 0 | - | 1 | 2 | 0 | `Salt.MR.doorFuseFrame_gk_gRows_p1` (Salt/MR/DoorFuseFrameKill.lean:102), `Salt.MR.doorFuseFrame_reEps_gk` (Salt/MR/S12Compose.lean:859), `Salt.MR.logChowla2_capstone_conditional_gk` (Salt/MR/S12Compose.lean:871) +28 |
+| 6 | `Salt.MR.DoorFuseFrame` | Salt/MR/M4Assembly.lean:440 | OPEN | 31 (31/0) | 21 | - | 1 | 1 | 0 | `Salt.MR.doorFuseFrame_gRows_p1` (Salt/MR/DoorFuseFrameKill.lean:81), `Salt.MR.doorFuseFrame_reEps` (Salt/MR/S12Compose.lean:637), `Salt.MR.logChowla2_capstone_conditional` (Salt/MR/S12Compose.lean:294) +28 |
+| 7 | `Salt.MR.DoorFuseFrame_gk` | Salt/MR/M4Assembly.lean:656 | OPEN | 31 (31/0) | 0 | - | 1 | 1 | 0 | `Salt.MR.doorFuseFrame_gk_gRows_p1` (Salt/MR/DoorFuseFrameKill.lean:103), `Salt.MR.doorFuseFrame_reEps_gk` (Salt/MR/S12Compose.lean:859), `Salt.MR.logChowla2_capstone_conditional_gk` (Salt/MR/S12Compose.lean:871) +28 |
 | 8 | `Salt.MR.M4DoorGates_L` | Salt/MR/M4LadderLinear.lean:1792 | OPEN | 30 (30/0) | 8 | `Salt.MR.m4DoorGates_L_of_arm` (Salt/MR/VacuityWitnesses.lean:1557), `Salt.MR.m4DoorGates_L_witness` (Salt/MR/VacuityWitnesses.lean:1633) | 0 | 2 | 0 | `Salt.MR.G2Scaffold.m4_cover_assembly_L` (Salt/MR/M4RowLinear.lean:1485), `Salt.MR.G2Scaffold.m4_cover_assembly_blk_L` (Salt/MR/M4RowLinear.lean:1507), `Salt.MR.G2Scaffold.m4_cover_assembly_supQ_L` (Salt/MR/M4RowLinear.lean:2032) +27 |
 | 9 | `Salt.MR.DoorFuseFrame_L_gk` | Salt/MR/M4RowAssemblyLinear.lean:284 | OPEN | 28 (28/0) | 18 | `Salt.MR.doorFuseFrame_L_gk_witness` (Salt/MR/GatedWitnesses.lean:700) | 1 | 0 | 0 | `Salt.MR.m4_arith_door_exit_of_delta_L_gk` (Salt/MR/M4ArithRhoLinear.lean:255), `Salt.MR.m4_arith_door_exit_rho_L_gk` (Salt/MR/M4ArithRhoLinear.lean:219), `Salt.MR.m4_chiSummedFreeRow_of_doorArithRho_L_gk` (Salt/MR/M4ArithRhoLinear.lean:186) +25 |
 | 10 | `Salt.MR.S16BandLaneCBoundedLH_winU` | Salt/MR/S16UniformLH.lean:142 | OPEN | 27 (22/5) | 22 | `Salt.MR.s16_bandLaneWinLH_holdsU` (Salt/MR/S16UniformLH.lean:301) | 0 | 0 | 0 | `Salt.MR.flat_capstone_generic_h` (Salt/MR/StridePairReceipt.lean:1352), `Salt.MR.flat_capstone_generic_h_14` (Salt/MR/StridePairReceipt.lean:1227), `Salt.MR.flat_capstone_generic_h_Z` (Salt/MR/StrideDoorAllGrades.lean:1163) +24 |
@@ -120,8 +120,6 @@ A FRAME is a bundle of order relations over its own parameters; ¬P is 'the para
 | `Salt.Chen.ProductInWindow` | DISCHARGED | - | 0 | 2/0/0 | `Salt.Chen.not_productInWindow_of_above` (Salt/Chen/SwitchStrip.lean:275), `Salt.Chen.not_productInWindow_of_below` (Salt/Chen/SwitchStrip.lean:268) |
 | `Salt.Entropy.Chowla.MRTUniformityXiH` | OPEN | - | 0 | 0/0/2 | `Salt.Entropy.Chowla.contradiction_of_mrtDoorXiH` (Salt/Entropy/Chowla/ShiftFork.lean:345), `Salt.Entropy.Chowla.log_chowla_two_shell_xi_h` (Salt/Entropy/Chowla/Theorem23Shell.lean:595) |
 | `Salt.MR.BlockSmallG` | DISCHARGED | - | 0 | 2/0/0 | `Salt.MR.mem_UsetGChi` (Salt/MR/USetGChi.lean:110), `Salt.MR.not_blockSmallG_pred_of_mem_TsetG` (Salt/MR/TLegCover.lean:99) |
-| `Salt.MR.DoorFuseFrame` | OPEN | HALF | 31 | 1/0/1 | `Salt.MR.doorFuseFrame_hframe_false` (Salt/MR/DoorFuseFrameKill.lean:183), `Salt.MR.doorFuseFrame_gRows_kill` (Salt/MR/DoorFuseFrameKill.lean:159) |
-| `Salt.MR.DoorFuseFrame_gk` | OPEN | HALF | 31 | 1/0/1 | `Salt.MR.doorFuseFrame_gk_hframe_false` (Salt/MR/DoorFuseFrameKill.lean:194), `Salt.MR.doorFuseFrame_gk_gRows_kill` (Salt/MR/DoorFuseFrameKill.lean:169) |
 | `Salt.MR.DoorRowCarriedT0_L` | OPEN | HALF | 7 | 0/0/2 | `Salt.MR.m4_wave_closed_coprime_discharged_False_L` (Salt/MR/M4RowAssemblyLinear.lean:517), `Salt.MR.m4_wave_collapsed_False_L` (Salt/MR/M4RowAssemblyLinear.lean:3862) |
 | `Salt.MR.DoorRowCarriedT0_L_gk` | OPEN | HALF | 9 | 0/0/2 | `Salt.MR.m4_wave_closed_coprime_discharged_False_L_gk` (Salt/MR/M4RowAssemblyLinear.lean:761), `Salt.MR.m4_wave_closed_coprime_discharged_False_L_gk_kwide` (Salt/MR/M4RowAssemblyLinear.lean:661) |
 | `Salt.MR.GRowsZeroGate'''` | FRAME | FRAME | 20 | 0/0/2 | `Salt.MR.s14_compose_stops_of_MSelect'` (Salt/MR/S14Compose.lean:379), `Salt.MR.s14_gRows_kill` (Salt/MR/S14Compose.lean:226) |
@@ -137,6 +135,8 @@ A FRAME is a bundle of order relations over its own parameters; ¬P is 'the para
 | `Salt.Entropy.Chowla.PmNormalized` | DISCHARGED | - | 9 | 1/0/0 | `Salt.Entropy.Chowla.delta1w_not_pmNormalized` (Salt/Entropy/Chowla/PinDichotomy.lean:343) |
 | `Salt.Entropy.Chowla.TwinDetecting'` | DISCHARGED | - | 2 | 1/0/0 | `Salt.Entropy.Chowla.slack_witness_not_twinDetecting'` (Salt/Entropy/Chowla/PinDichotomy.lean:114) |
 | `Salt.MR.BlockSmallAt` | OPEN | - | 0 | 1/0/0 | `Salt.MR.mem_UsetChi` (Salt/MR/USetChi.lean:291) |
+| `Salt.MR.DoorFuseFrame` | OPEN | HALF | 31 | 0/0/1 | `Salt.MR.doorFuseFrame_gRows_kill` (Salt/MR/DoorFuseFrameKill.lean:160) |
+| `Salt.MR.DoorFuseFrame_gk` | OPEN | HALF | 31 | 0/0/1 | `Salt.MR.doorFuseFrame_gk_gRows_kill` (Salt/MR/DoorFuseFrameKill.lean:170) |
 | `Salt.MR.DoorRowCarriedT0_gk` | OPEN | HALF | 6 | 0/0/1 | `Salt.MR.m4_wave_closed_coprime_discharged_False_gk` (Salt/MR/M4Collapse.lean:432) |
 | `Salt.MR.M4BlockMeanSq` | DISCHARGED | - | 3 | 0/0/1 | `Salt.MR.m4_door_False_of_blockMeanSq` (Salt/MR/M4BridgeCover.lean:495) |
 | `Salt.MR.M4BlockMeanSq_gk` | DISCHARGED | - | 3 | 0/0/1 | `Salt.MR.m4_door_False_of_blockMeanSq_gk` (Salt/MR/M4BridgeCover.lean:652) |
