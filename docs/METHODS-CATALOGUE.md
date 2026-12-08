@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `6792c262` · source digest `4faabae60b18407c` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `3d73b99c` · source digest `a6526828afd6ab20` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 23847 · with a proof/definition body: 23847 · direct corpus references (edges): 86944 · audited results: 9164 · corpus Prop-valued names: 703.
+Declarations indexed: 23834 · with a proof/definition body: 23834 · direct corpus references (edges): 86914 · audited results: 9164 · corpus Prop-valued names: 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited results carrying the mark: 39 (unconditional 38, conditional 1) · marked names in a producers list: 0.
 
@@ -1006,12 +1006,12 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | Selberg/Brun sieve | 5713 | 952 | 3773 | 1359 | 65 | 94 | 0 | 5291 | 4424 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 1606 | 748 | 1519 | 726 | 4 | 19 | 0 | 2268 | 1618 |
 | zero-density / zero-free regions | 729 | 295 | 1026 | 756 | 2 | 20 | 0 | 1804 | 1550 |
-| character sums / L-functions | 4390 | 2199 | 1829 | 860 | 81 | 99 | 0 | 2869 | 974 |
+| character sums / L-functions | 4388 | 2199 | 1829 | 860 | 81 | 99 | 0 | 2869 | 974 |
 | exponential sums | 592 | 223 | 809 | 616 | 31 | 34 | 0 | 1490 | 1305 |
 | Mertens / PNT-type | 255 | 67 | 887 | 799 | 4 | 16 | 0 | 1706 | 1649 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
 | explog/lognum numeral tactic | 53 | 0 | 673 | 770 | 1 | 5 | 0 | 1449 | 1449 |
-| Matomaki-Radziwill / Halasz (short intervals) | 10160 | 5426 | 2973 | 1301 | 168 | 189 | 0 | 4631 | 84 |
+| Matomaki-Radziwill / Halasz (short intervals) | 10147 | 5426 | 2973 | 1301 | 168 | 189 | 0 | 4631 | 84 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
@@ -1191,9 +1191,9 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | external dependents | audited members | decls |
 |---|---|---|---|
 | certificates / explicit numerics | 0 | 32 | 50 |
-| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5426 | 10160 |
+| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5426 | 10147 |
 | entropy decrement | 650 | 534 | 1412 |
-| character sums / L-functions | 974 | 2199 | 4390 |
+| character sums / L-functions | 974 | 2199 | 4388 |
 | circle method / Fourier | 1179 | 83 | 184 |
 | exponential sums | 1305 | 223 | 592 |
 | large sieve | 1326 | 18 | 136 |
@@ -1207,12 +1207,14 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 
 Every declaration that a line of `scripts/free_constants_baseline.tsv` of a marked class names, by path and name. Each is a theorem whose real constant is chosen after its variables (class `free`), or one the nested rule lists and no person has read yet (class `unread`). Read the statement before citing one as a bound.
 
+**A baseline line's constant is chosen per point, so it is not a uniform estimate.** Its `∃` stands after the statement's variables, so the witness may be a different number at every point, whatever the name or the docstring says. Read by elaborated type at main 2d50a299 (O114), 87 of the 90 lines are per point (one of them, `hbEulerLog_tendsto`, is a limit, so its witness is determined at each point rather than free); the other three are `last` lines of class `ordinary` whose `∃` mentions none of the variables before it: the two in `Salt/MR/FlatDoorStandoff.lean` and `not_fulcrum_siegelFree_SW`. A per-point statement cannot be consumed as one bound with one constant for every point. A proof that needs one constant takes it from a statement that puts the constant outside the variables or takes it as a hypothesis: the Chen count does this with `Salt.Chen.count_bound_uniformK` (`Salt/Chen/CountAtOp3.lean` §A), not with `tripleSum_le_weighted_pairSum` or its sharp twin.
+
 | statement | baseline class | KIND | in-degree | file:line |
 |---|---|---|---|---|
-| `Salt.Chen.tripleSum_le_cbar_final` | free | unconditional·free-constant | 1 | Salt/Chen/CountFinal.lean:555 |
+| `Salt.Chen.tripleSum_le_cbar_final` | free | unconditional·free-constant | 1 | Salt/Chen/CountFinal.lean:560 |
 | `Salt.Chen.tripleSum_le_cbar_final_W` | free | unconditional·free-constant | 0 | Salt/Chen/CountW.lean:693 |
-| `Salt.Chen.tripleSum_le_weighted_pairSum` | free | unconditional·free-constant | 0 | Salt/Chen/WeightedCount.lean:325 |
-| `Salt.Chen.tripleSum_le_weighted_pairSum'` | free | unconditional·free-constant | 2 | Salt/Chen/CountFinal.lean:172 |
+| `Salt.Chen.tripleSum_le_weighted_pairSum` | free | unconditional·free-constant | 0 | Salt/Chen/WeightedCount.lean:332 |
+| `Salt.Chen.tripleSum_le_weighted_pairSum'` | free | unconditional·free-constant | 2 | Salt/Chen/CountFinal.lean:177 |
 | `Salt.Chen.triple_count_le` | free | unconditional·free-constant | 0 | Salt/Chen/TripleCount.lean:516 |
 | `Salt.Chen.twinA1_hBV` | free | unconditional·free-constant | 0 | Salt/Chen/BVSum.lean:322 |
 | `Salt.Chen.twinA1_hBV_W` | free | unconditional·free-constant | 0 | Salt/Chen/TwinA1W.lean:637 |
