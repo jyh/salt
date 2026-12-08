@@ -17,6 +17,26 @@ import Salt.Fulcrum.Basic
 import Salt.Fulcrum.Gadget
 import Salt.Maynard.ShiuDecomp
 import Salt.Vk.Spacing
+import Salt.MR.ExitClose
+import Salt.MR.M4MeanSq
+import Salt.MR.M4Close
+import Salt.MR.M4Exit
+import Salt.MR.GatedWitnesses
+import Salt.MR.M4RowsChiEnd
+import Salt.MR.S13FramesA
+import Salt.MR.DoorFrame
+import Salt.MR.S15Compose
+import Salt.MR.VacuityWitnesses
+import Salt.MR.S16FlatTerminalLinear
+import Salt.MR.XThread
+import Salt.MR.KLever
+import Salt.MR.V7RatedH
+import Salt.MR.CaseASocket
+import Salt.MR.GradeConst
+import Salt.MR.M4Residue
+import Salt.MR.CofactorDist
+import Salt.MR.VkTwistLadder
+import Salt.MR.S16UniformLH
 
 /-!
 # O114 inhabitants: standalone bundles at their landed producers' points
@@ -205,6 +225,229 @@ theorem vkSpaced_witness : Salt.Vk.VkSpaced (Real.pi * 72 ^ 3 / 6) 72 2 2 2 0 3 
   · exact le_of_eq (by rw [div_eq_div_iff hD (by norm_num)]; push_cast; ring)
   · norm_num
 
+/-! ### Batch b35: Salt.MR rows with landed producers
+
+Sixteen `Salt.MR` bundles, each at the point its landed producer gives.
+
+| bundle | point | landed producer |
+|---|---|---|
+| `BigXiArc` | `B₅ = 12` | `bigXiArc_of_bigXiArcTight` |
+| `MinorArcBound` | `B₅ = 12` | `minorArcBound_of_minorArcBoundTight` |
+| `M4LiveAgree` | `χ = 1` mod `1`, `t₀ = 0`, `X = 2`, `N = 10`, the band datum | `m4BandDatum_eq` |
+| `mrtGate` | `C = 2`, `H = H0scale 2` | `mrtGate_of_sq_le` |
+| `DoorRowEndBase` | `M = 2`, `X_d = s13BlockFloor 2`, `j = doorRowFloor 2` | `s13_sieveBlockGate` |
+| `DoorRowEndBase_gk` | `K = 1`, `M = 2` | `s13_sieveBlockGate_gk` |
+| `LevelGates` | the door at `M = 1`, `j = 2` | `levelGates_calibrated_door` |
+| `S13BandGate'` | `selRegime`, `M = s15WitM 1 1 1 1`, `x₀ = C' = 1` | `s15_bandGate'_of_grade` |
+| `S13BandGate'_gk` | `K = 170000000`, as above | `s15_bandGate'_of_grade_gk` |
+| `S13BandGate'_L_gk` | as above, `selRegime2`, `flatDoorM 26` | `s15_bandGate''_of_grade_L_gk` |
+| `S16BaseScaleCap96_L_gk` | `K = KlevF 162`, `M = 1` | `s16_baseScaleCap96_L_at_klevF` |
+| `S16BaseScaleCap96_LH_gk` | `h = 1`, as above | `…_LH_at_klevF_b9` |
+| `CaseASocket2` | `λ`, `P = Q = 2`, `c = 1/e`, `θ₂₉₃`, `t = 0` | `caseASocket2_discharged` |
+| `VkTwistUB` | a nonprincipal `ψ` mod `3`, `X = e`, `t = exp (exp 100)` | `vkTwistUB_holds` |
+| `S16BandLaneCBoundedLH_win` | `h = 1`, every `K` | `s16_bandLaneWinLH_holds` |
+| `S16BandLaneCBoundedLH_winU` | `h = 1` | `s16_bandLaneWinLH_holdsU` |
+-/
+
+/-- **Witness.** `BigXiArc` holds at `B₅ = 12`: `bigXiArc_of_bigXiArcTight bigXiArcTight_twelve`. -/
+theorem bigXiArc_witness : BigXiArc 12 :=
+  bigXiArc_of_bigXiArcTight bigXiArcTight_twelve
+
+/-- **Witness.** `MinorArcBound` holds at `B₅ = 12`: `minorArcBound_of_minorArcBoundTight`
+at `minorArcBoundTight_twelve`. -/
+theorem minorArcBound_witness : MinorArcBound 12 :=
+  minorArcBound_of_minorArcBoundTight minorArcBoundTight_twelve
+
+/-- **Witness.** `M4LiveAgree` holds at the trivial character mod `1`, `t₀ = 0`, `X = 2`,
+`N = 10`, for the band datum `m4BandDatum`: `m4BandDatum_eq`. -/
+theorem m4LiveAgree_witness :
+    M4LiveAgree (1 : DirichletCharacter ℂ 1) 0 2 10
+      (m4BandDatum (1 : DirichletCharacter ℂ 1) 0 2) :=
+  fun n hn _ => m4BandDatum_eq _ 0 2 n hn
+
+/-- **Witness.** `mrtGate` holds at `C = 2`, `H = H0scale 2`: `mrtGate_of_sq_le`, with
+`4 ≤ log H` from `sq_le_log_of_H0scale_le`. -/
+theorem mrtGate_witness : mrtGate 2 (H0scale 2) := by
+  have h := sq_le_log_of_H0scale_le (C := 2) (H := H0scale 2) le_rfl
+  exact mrtGate_of_sq_le (by norm_num) (lt_of_lt_of_le (by norm_num) h) h
+
+/-- **Witness.** `DoorRowEndBase` holds at the door `M = 2`, `X_d = s13BlockFloor 2`,
+`j = doorRowFloor 2`: the six fields of `doorRowZeroBase_witness`, `dom` from
+`s13_sieveBlockGate`. -/
+theorem doorRowEndBase_witness :
+    DoorRowEndBase 2 (s13BlockFloor 2) (doorRowFloor 2) liouvilleC
+      (fun i => memSPunctCoeff (calP (Adoor 2) (3072 * 2)) (calQK (Adoor 2) (3072 * 2) 2) 2 i
+        liouvilleC) := by
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := doorRowZeroBase_witness
+  exact ⟨h1, h2, h3, h4,
+    (s13_sieveBlockGate (M := 2) (X := s13BlockFloor 2) (by norm_num) le_rfl).2.2.2, h5, h6⟩
+
+/-- **Witness.** `DoorRowEndBase_gk` holds at the lever `K = 1`, the door `M = 2`,
+`X_d = s13BlockFloor_gk 1 2`, `j = doorRowFloor 2`: the six fields of
+`doorRowZeroBase_gk_witness`, `dom` from `s13_sieveBlockGate_gk`. -/
+theorem doorRowEndBase_gk_witness :
+    DoorRowEndBase_gk 1 2 (s13BlockFloor_gk 1 2) (doorRowFloor 2) liouvilleC
+      (fun i => memSPunctCoeff (calP (Adoor 2) (s13GK 1 2)) (calQK (Adoor 2) (s13GK 1 2) 2) 2 i
+        liouvilleC) := by
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := doorRowZeroBase_gk_witness
+  exact ⟨h1, h2, h3, h4,
+    (s13_sieveBlockGate_gk 1 (M := 2) (X := s13BlockFloor_gk 1 2) (by norm_num) le_rfl).2.2.2,
+    h5, h6⟩
+
+/-- **Witness.** `LevelGates` holds at the door family `M = 1`, level `j = 2`:
+`levelGates_calibrated_door`. -/
+theorem levelGates_witness :
+    LevelGates (calP (Adoor 1) (3072 * 1)) (calQK (Adoor 1) (3072 * 1) 1)
+      (calH ((((calP (Adoor 1) (3072 * 1) 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 6)))) (1 / 12)
+      ((calP (Adoor 1) (3072 * 1)) 1) (calQK (Adoor 1) (3072 * 1) 1 2) 2 :=
+  levelGates_calibrated_door 1 le_rfl 2 (Finset.mem_Icc.mpr ⟨le_rfl, le_rfl⟩)
+
+/-- **Witness.** `S13BandGate'` holds at `selRegime`, `M = s15WitM 1 1 1 1`, `x₀ = 1`,
+`C' = 1`: `s15_bandGate'_of_grade` at `s15Sel'_witness_reg`; the grade line holds because
+`doorRowFloor M ≥ 2^36`. -/
+theorem s13BandGate'_witness : S13BandGate' selRegime (s15WitM 1 1 1 1) 1 1 (fun _ => 1) := by
+  have hgr : ∀ D : ℕ, 68719476736 ≤ D →
+      8 * (1 : ℝ) ≤ (Real.log 2 * ((D : ℕ) : ℝ)) ^ (s13Aexp + (-(1 : ℝ) / 2 + 1 / 1000)) := by
+    intro D hD
+    have hDr : (68719476736 : ℝ) ≤ (D : ℝ) := by exact_mod_cast hD
+    have hx : (8 : ℝ) ≤ Real.log 2 * (D : ℝ) := by
+      have h := mul_le_mul Real.log_two_gt_d9.le hDr (by norm_num) (Real.log_nonneg one_le_two)
+      linarith
+    have he : (1 : ℝ) ≤ s13Aexp + (-(1 : ℝ) / 2 + 1 / 1000) := by rw [s13Aexp]; norm_num
+    calc 8 * (1 : ℝ) ≤ Real.log 2 * (D : ℝ) := by linarith
+      _ = (Real.log 2 * (D : ℝ)) ^ (1 : ℝ) := (Real.rpow_one _).symm
+      _ ≤ _ := Real.rpow_le_rpow_of_exponent_le (by linarith) he
+  have hD : 68719476736 ≤ doorRowFloor (s15WitM 1 1 1 1) := by
+    unfold doorRowFloor Adoor
+    calc 68719476736 = 1 * (2 ^ 36 * 1) := by norm_num
+      _ ≤ _ := Nat.mul_le_mul (s15WitM_one_le 1 1 1 1) (Nat.mul_le_mul_left _ (by omega))
+  exact s15_bandGate'_of_grade selRegime_loglogFloor50 s15Sel'_witness_reg (hgr _ hD)
+
+/-- **Witness.** `S13BandGate'_gk` holds at the lever `K = 170000000`, at the point of
+`s13BandGate'_witness`: `s15_bandGate'_of_grade_gk` at `s15Sel'_gk_witness_reg`. -/
+theorem s13BandGate'_gk_witness :
+    S13BandGate'_gk 170000000 selRegime (s15WitM 1 1 1 1) 1 1 (fun _ => 1) :=
+  s15_bandGate'_of_grade_gk 170000000 selRegime_loglogFloor50 s15Sel'_gk_witness_reg
+    s13BandGate'_witness.grade
+
+/-- **Witness.** `S13BandGate'_L_gk` holds at `K = 170000000`, `selRegime2`, `M = flatDoorM 26`,
+`x₀ = 1`, `C' = 1`: `s15_bandGate''_of_grade_L_gk` at `s15Sel''_L_gk_witness_reg2`; the grade
+line holds because `doorRowFloorL M ≥ doorRowFloor M ≥ 2^36`. -/
+theorem s13BandGate'_L_gk_witness :
+    S13BandGate'_L_gk 170000000 selRegime2 (flatDoorM 26) 1 1 (fun _ => 1) := by
+  have hgr : ∀ D : ℕ, 68719476736 ≤ D →
+      8 * (1 : ℝ) ≤ (Real.log 2 * ((D : ℕ) : ℝ)) ^ (s13Aexp + (-(1 : ℝ) / 2 + 1 / 1000)) := by
+    intro D hD
+    have hDr : (68719476736 : ℝ) ≤ (D : ℝ) := by exact_mod_cast hD
+    have hx : (8 : ℝ) ≤ Real.log 2 * (D : ℝ) := by
+      have h := mul_le_mul Real.log_two_gt_d9.le hDr (by norm_num) (Real.log_nonneg one_le_two)
+      linarith
+    have he : (1 : ℝ) ≤ s13Aexp + (-(1 : ℝ) / 2 + 1 / 1000) := by rw [s13Aexp]; norm_num
+    calc 8 * (1 : ℝ) ≤ Real.log 2 * (D : ℝ) := by linarith
+      _ = (Real.log 2 * (D : ℝ)) ^ (1 : ℝ) := (Real.rpow_one _).symm
+      _ ≤ _ := Real.rpow_le_rpow_of_exponent_le (by linarith) he
+  have hM : 1 ≤ flatDoorM 26 := flatDoorM_one_le le_rfl
+  have hD : 68719476736 ≤ doorRowFloor (flatDoorM 26) := by
+    unfold doorRowFloor Adoor
+    calc 68719476736 = 1 * (2 ^ 36 * 1) := by norm_num
+      _ ≤ _ := Nat.mul_le_mul hM (Nat.mul_le_mul_left _ (by omega))
+  exact s15_bandGate''_of_grade_L_gk 170000000 selRegime2_loglogFloor50
+    s15Sel''_L_gk_witness_reg2 (hgr _ (le_trans hD (doorRowFloor_le_doorRowFloorL hM)))
+
+/-- **Witness.** `S16BaseScaleCap96_L_gk` holds at `K = KlevF 162`, `M = 1`, at a flat regime
+of `chowlaRegimeFlat_exists_param_head_xceil 162 (1/500)`, which also carries the `x`-ceiling
+and the width line `loglog H₊ ≤ 2·e^{3.2·162/2}`: `s16_baseScaleCap96_L_at_klevF`. -/
+theorem s16BaseScaleCap96_L_gk_witness :
+    ∃ R : ChowlaRegime, R.eps = 1 / 500 ∧
+      Real.log ((R.x : ℕ) : ℝ) ≤ 31 / (R.eps : ℝ) * ((R.Hhi : ℕ) : ℝ) ∧
+      Real.log (Real.log ((R.Hhi : ℕ) : ℝ)) ≤ 2 * Real.exp (3.2 * 162 / 2) ∧
+      S16BaseScaleCap96_L_gk (KlevF 162) R 1 := by
+  have hg : XCeilRider (1 / 500) (fun _ _ => 0) := fun Hhi _ _ => by
+    simp only [Nat.cast_zero, Real.log_zero]
+    positivity
+  obtain ⟨R, hReps, -, -, -, hHloEq, htow, hRx⟩ :=
+    chowlaRegimeFlat_exists_param_head_xceil 162 (by norm_num) (1 / 500) (by norm_num)
+      (by norm_num) 0 (fun _ _ => 0) hg
+  have hfd := flat_designFloor_eq_designBase (A := 162) le_rfl
+  have harm := flat_arm_eps_le (A := 162) (ε := 1 / 500) le_rfl (by norm_num) le_rfl
+  have hdb : R.Hlo = flatDesignBase 162 := by
+    rw [hHloEq, hfd]
+    omega
+  have hbase : Real.log (Real.log ((R.Hlo : ℕ) : ℝ)) ≤ 3.2 * 162 + Real.log 2 := by
+    rw [hdb]; exact flatDesignBase_loglog_le le_rfl
+  have hdes : 3.2 * (162 : ℝ) ≤ Real.log (Real.log ((R.Hlo : ℕ) : ℝ)) := by
+    rw [hdb]; exact flatDesignFloor_design hfd.le
+  have hwin : Real.log (Real.log ((R.Hhi : ℕ) : ℝ)) ≤ 2 * Real.exp (3.2 * 162 / 2) :=
+    flat_L_width_priced (A := 162) (R := R.toChowlaRegime) le_rfl hbase hdes (fun _ => htow)
+  have hx : Real.log ((R.x : ℕ) : ℝ) ≤ 31 / (R.eps : ℝ) * ((R.Hhi : ℕ) : ℝ) := by
+    rw [hReps]; exact hRx
+  exact ⟨R.toChowlaRegime, hReps, hx, hwin,
+    s16_baseScaleCap96_L_at_klevF (A := 162) (R := R.toChowlaRegime) (M := 1) (by norm_num)
+      le_rfl hReps.ge hx hwin⟩
+
+/-- **Witness.** `S16BaseScaleCap96_LH_gk` holds at `h = 1`, `K = KlevF 162`, `M = 1`, at the
+regime of `s16BaseScaleCap96_L_gk_witness`: `s16_baseScaleCap96_LH_at_klevF_b9`. -/
+theorem s16BaseScaleCap96_LH_gk_witness :
+    ∃ R : ChowlaRegime, S16BaseScaleCap96_LH_gk 1 (KlevF 162) R 1 := by
+  obtain ⟨R, hReps, hx, hwin, -⟩ := s16BaseScaleCap96_L_gk_witness
+  refine ⟨R, s16_baseScaleCap96_LH_at_klevF_b9 (h := 1) (A := 162) one_pos ?_ (by norm_num)
+    le_rfl ?_ hx hwin⟩
+  · simp
+  · rw [hReps]; norm_num
+
+/-- **Witness.** `CaseASocket2` holds at `g = λ`, `P = Q = 2`, `c = 1/e`, `θ = θ₂₉₃`, `t = 0`,
+`X = M = k₀`, at some `k₀` above the opaque floor of `caseASocket2_discharged` and above
+`pin2Gate`, and the short-interval constant of `exists_shortIntervalDatum`. -/
+theorem caseASocket2_witness :
+    ∃ (Cb : ℝ) (k₀ : ℕ),
+      CaseASocket2 liouvilleC 2 2 (1 / Real.exp 1) Cb (k₀ : ℝ) theta293 k₀ k₀ 0 := by
+  obtain ⟨X₀, -, hsock⟩ := caseASocket2_discharged
+  obtain ⟨Cb, hCb0, hCb⟩ := exists_shortIntervalDatum
+  obtain ⟨k₀, hk⟩ : ∃ k : ℕ, max X₀ pin2Gate ≤ (k : ℝ) := ⟨_, Nat.le_ceil _⟩
+  have hX₀k : X₀ ≤ (k₀ : ℝ) := le_trans (le_max_left _ _) hk
+  have hpin : pin2Gate ≤ (k₀ : ℝ) := le_trans (le_max_right _ _) hk
+  have he2 : (2 : ℝ) < Real.exp 1 := by linarith [Real.exp_one_gt_d9]
+  have hc0 : (0 : ℝ) < 1 / Real.exp 1 := by positivity
+  have hc1 : 2 * (1 / Real.exp 1) < 1 := by
+    rw [mul_one_div, div_lt_one (by linarith)]; linarith
+  have hlog : 1 ≤ Real.log (k₀ : ℝ) := by
+    have hpin' : Real.exp 32768 ≤ (k₀ : ℝ) := hpin
+    have h := Real.log_le_log (Real.exp_pos _) hpin'
+    rw [Real.log_exp] at h
+    linarith
+  have hMfl : 0 ≤ cofactorMfl (k₀ : ℝ) theta293 (k₀ : ℝ) := by
+    unfold cofactorMfl
+    simp only [sub_self, mul_zero, sub_zero]
+    exact mul_nonneg (by linarith [theta293_lt_one_div_32]) (Real.log_nonneg hlog)
+  have hk0 : (0 : ℝ) ≤ (k₀ : ℝ) := Nat.cast_nonneg _
+  exact ⟨Cb, k₀, hsock liouvilleC (fun p _ => liouvilleC_norm_le_one p) 2 2 _ Cb _ theta293 k₀ k₀
+    0 hc0 le_rfl hc1 hCb0 hCb hX₀k hpin le_rfl (by linarith) hMfl⟩
+
+/-- **Witness.** `VkTwistUB` holds at a nonprincipal character `ψ` mod `3` (there are two
+characters mod `3`), `X = e`, `t = exp (exp 100)`: `vkTwistUB_holds`. -/
+theorem vkTwistUB_witness :
+    ∃ ψ : DirichletCharacter ℂ 3, ψ ≠ 1 ∧
+      VkTwistUB (vkEulerCorr 3 * vkTwistConst 3) ψ (Real.exp 1) (Real.exp (Real.exp 100)) := by
+  have hcard : Fintype.card (DirichletCharacter ℂ 3) = 2 := by
+    rw [← Nat.card_eq_fintype_card,
+      DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity ℂ 3]
+    exact (Nat.totient_prime Nat.prime_three).trans (by norm_num)
+  obtain ⟨ψ, hψ⟩ :=
+    Fintype.exists_ne_of_one_lt_card (by rw [hcard]; norm_num) (1 : DirichletCharacter ℂ 3)
+  exact ⟨ψ, hψ, vkTwistUB_holds ψ hψ le_rfl (le_abs_self _)⟩
+
+/-- **Witness.** `S16BandLaneCBoundedLH_win` holds at `h = 1`, every lever `K`, at some
+`Awin ≥ 162`: `s16_bandLaneWinLH_holds`. -/
+theorem s16BandLaneCBoundedLH_win_witness :
+    ∀ K : ℕ, ∃ Awin : ℝ, 162 ≤ Awin ∧ S16BandLaneCBoundedLH_win 1 Awin K :=
+  fun K => s16_bandLaneWinLH_holds 1 one_pos K
+
+/-- **Witness.** `S16BandLaneCBoundedLH_winU` holds at `h = 1`, at some `Awin ≥ 162`:
+`s16_bandLaneWinLH_holdsU`. -/
+theorem s16BandLaneCBoundedLH_winU_witness :
+    ∃ Awin : ℝ, 162 ≤ Awin ∧ S16BandLaneCBoundedLH_winU 1 Awin :=
+  s16_bandLaneWinLH_holdsU 1 one_pos
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -216,3 +459,11 @@ end Salt.MR
   Salt.MR.mrtUniformityXiL2AffW_witness Salt.MR.winFrontierMW_witness
   Salt.MR.siegelModulusUnbounded_witness Salt.MR.shiuClassII_witness
   Salt.MR.vkSpaced_witness
+  Salt.MR.bigXiArc_witness Salt.MR.minorArcBound_witness
+  Salt.MR.m4LiveAgree_witness Salt.MR.mrtGate_witness
+  Salt.MR.doorRowEndBase_witness Salt.MR.doorRowEndBase_gk_witness
+  Salt.MR.levelGates_witness Salt.MR.s13BandGate'_witness
+  Salt.MR.s13BandGate'_gk_witness Salt.MR.s13BandGate'_L_gk_witness
+  Salt.MR.s16BaseScaleCap96_L_gk_witness Salt.MR.s16BaseScaleCap96_LH_gk_witness
+  Salt.MR.caseASocket2_witness Salt.MR.vkTwistUB_witness
+  Salt.MR.s16BandLaneCBoundedLH_win_witness Salt.MR.s16BandLaneCBoundedLH_winU_witness
