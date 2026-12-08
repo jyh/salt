@@ -1,5 +1,7 @@
-# O114 DECLARED-OPEN registry: the hypothesis bundles whose truth IS the open question (RH, GRH, a
-# conjectured door), so they can have no inhabitant. A row here stands in for an inhabitant in the
+# O114 DECLARED-OPEN registry: the hypothesis bundles with no inhabitant in this repository, of two
+# kinds: those whose truth IS the open question (RH, GRH, a conjectured door), which can have none,
+# and published theorems whose proof is not formalized here (the source names the paper and the
+# theorem; a row leaves when a proof lands, as STALE below). A row here stands in for an inhabitant in the
 # vacuity gate's Tier A (scripts/vacuity_census.py). Each row is READ BY REVIEW: the gate checks only
 # that the bundle is used as a hypothesis and that the row has a source and a non-degeneracy note.
 #   bundle          the full Lean name
