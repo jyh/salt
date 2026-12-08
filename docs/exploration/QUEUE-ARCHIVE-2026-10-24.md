@@ -1416,7 +1416,7 @@ RESURRECTS THEM:**
     `Salt/MR/MRTProp24.lean:327` **`mrtS_dilate`** (the membership half, an iff, no lower bound on
     `m`) and `:386` **`mrtS_indicator_mul_dilate`** (the summand form the arc consumer takes),
     landed `e0fea691` 08/27 10:29, ancestor of main since the 08/29 merge `b2340108`. **Both
-    `[propext, Classical.choice, Quot.sound]`**, audited by name at `Salt/MR/All.lean:8692-8693`.
+    `[propext, Classical.choice, Quot.sound]`**, audited by name at `Salt/MR/All.lean:8696-8697`.
     The statement act WAS performed at the proper tier: the helm drafted it, the Captain ratified it
     as drafted on all five questions, and the file's own header records that the Lean text is
     VERBATIM from that draft. **Iron rule 1 was satisfied, not bypassed.**
@@ -7149,7 +7149,7 @@ numbering is UNVERIFIED.
      `Salt/MR/All.lean`. Statements elaborated sorry-bodied BEFORE the executor and byte-identical after.
    * ⛔✅ **S-2 — CLOSED AS SUPPLIED, NOT BUILT.** The form the road consumes is already on `main`:
      **`mrtUniformityXiL2AffW_holds_flat_stride_g12b` (`Salt/MR/StridePairReceiptG12b.lean:1026`, audited
-     `Salt/MR/All.lean:10520`, landed in `e23b45c5` — β W34 H1).** It carries the `ε` pin, `162 ≤ A ∧ A₀ ≤ A`,
+     `Salt/MR/All.lean:10524`, landed in `e23b45c5` — β W34 H1).** It carries the `ε` pin, `162 ≤ A ∧ A₀ ≤ A`,
      `Ra.a = a`, `Ra.b = b`, the `ρ` cap and the transported grade `a·Zr·ρ + E` with `Zr ≤ 1.02`, `E` bounded.
      ⛔ **The `b`-UNIFORM one-regime form is UNSUPPLIED and UNNEEDED:** every landed supplier is `∀b, ∃R`
      (~~the `A` depends on `b` through the `Hopq` arm~~ — ⛔ **REFUTED AT THE WITNESS 2026-09-14 by the census
