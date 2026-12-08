@@ -706,6 +706,29 @@ theorem not_mrtPropA3Statement : ¬ MRTPropA3Statement := by
   rintro ⟨C, -, hC⟩
   exact not_mrtPropA3 C hC
 
+/-! ## Closed witnesses of the three ambient bundles
+
+The band lemmas above hold at every admissible exponent; these fix one point each, so the bundles
+`MRTBands`, `MRTBandCount` and `MRTPropA3Ambient` have a closed inhabitant (O114).  They are
+witnesses, not producers: no consumer of A.3 is discharged by them. -/
+
+/-- **Witness.** `MRTBands` holds at `X₀ = 2^4`, `η = 1/12`, `P = a3vP 576 4`, `Q = a3vQ 2 4`
+(`a3v_bands` at `c = 2`). -/
+theorem mrtBands_witness :
+    MRTBands (((2 ^ 4 : ℕ) : ℝ)) (1 / 12) (a3vP 576 4) (a3vQ 2 4) :=
+  a3v_bands (c := 2) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- **Witness.** `MRTBandCount` holds at `X₀ = 2^4`, `Q = a3vQ 2 4`, `J = 1` (`a3v_bandCount`). -/
+theorem mrtBandCount_witness : MRTBandCount (((2 ^ 4 : ℕ) : ℝ)) (a3vQ 2 4) 1 :=
+  a3v_bandCount (by norm_num) (by norm_num)
+
+/-- **Witness.** `MRTPropA3Ambient` holds at `X = 10`, `T = 1`, `Pseq ≡ 2`. -/
+theorem mrtPropA3Ambient_witness : MRTPropA3Ambient 10 1 (fun _ => 2) := by
+  refine ⟨?_, by norm_num, le_rfl⟩
+  have := Real.exp_one_lt_d9
+  linarith
+
 end Salt.MR
 
-#audit_axioms Salt.MR.not_mrtPropA3 Salt.MR.not_mrtPropA3Statement
+#audit_axioms Salt.MR.not_mrtPropA3 Salt.MR.not_mrtPropA3Statement Salt.MR.mrtBands_witness
+  Salt.MR.mrtBandCount_witness Salt.MR.mrtPropA3Ambient_witness
