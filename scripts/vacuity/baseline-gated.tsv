@@ -3,15 +3,7 @@
 # Born from the census of b3f4a41d; it shrinks as witnesses land. Written by
 # `vacuity_census.py gated-baseline`.
 bundle	usesGated	sampleGated
-Salt.MR.DoorBandBase	28	Salt.MR.logChowla2_capstone_conditional
-Salt.MR.DoorBandBase_L	10	Salt.MR.m4_socket_discharged_fused_hoisted_L
-Salt.MR.DoorBandBase_L_gk	50	Salt.MR.logChowla2_capstone_final_const'_graded_gk_pinned_Mfl_flatRoot_L_kwide
-Salt.MR.DoorBandBase_gk	35	Salt.MR.m4_socket_discharged_capwired_ws_perBlock_gk
 Salt.MR.DoorCapBase	5	Salt.MR.logChowla2_capstone_conditional
-Salt.MR.DoorCapBasePerBlock	10	Salt.MR.m4_socket_discharged_capwired_perBlock
-Salt.MR.DoorCapBasePerBlock_L	1	Salt.MR.m4_hcap_at_door_perBlock_L
-Salt.MR.DoorCapBasePerBlock_L_gk	22	Salt.MR.m4_hcap_at_door_perBlock_L_gk_of_standoff
-Salt.MR.DoorCapBasePerBlock_gk	15	Salt.MR.m4_socket_discharged_capwired_ws_perBlock_gk
 Salt.MR.DoorCapBase_L	1	Salt.MR.m4_hcap_at_door_L
 Salt.MR.DoorCapBase_L_gk	1	Salt.MR.m4_hcap_at_door_L_gk
 Salt.MR.DoorCapBase_gk	5	Salt.MR.logChowla2_capstone_conditional_gk
@@ -20,4 +12,3 @@ Salt.MR.FlatKswinFormHG	1	Salt.MR.flat_v7_generic_h_g
 Salt.MR.FlatKswinFormHG_Z	1	Salt.MR.flat_v7_generic_h_Z
 Salt.MR.FlatKswinFormHG_g12b	1	Salt.MR.flat_v7_generic_h_g12b
 Salt.MR.Lemma4Comparison	5	Salt.MR.eq26_pinned
-Salt.MR.SieveBlockGate	9	Salt.MR.m4_door_insert_mass_integral
