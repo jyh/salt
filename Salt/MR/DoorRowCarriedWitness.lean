@@ -10,9 +10,14 @@ import Salt.MR.DoorRowCarriedW.Door
 /-!
 # A witness for `DoorRowCarried` (O114)
 
-The point and its inner choices are the defs of `Salt/MR/DoorRowCarriedW/Point.lean`; each conjunct
-    is
-one lemma `w474_cNN` of the files beside it, numbered in the register's source order.
+The point and its inner choices are the defs of `Salt/MR/DoorRowCarriedW/Point.lean`; each
+conjunct is one lemma `w474_cNN` of the files beside it, numbered in the register's source order.
+
+It shows the regime arithmetic jointly satisfiable, with the two analytic carries met by
+construction: the endpoint because `X_d` is a power of 2 (no power of 2 is in `MemS` once
+`calP ≥ 4`), and the `T₀`-band integral because `C₁'` is that integral's own square root and
+`M₀ = 0`; `B` is the envelope's own left side. It says nothing about the size of `B`, nor about
+the endpoint at an `X_d` with a prime factor in the band.
 -/
 
 noncomputable section

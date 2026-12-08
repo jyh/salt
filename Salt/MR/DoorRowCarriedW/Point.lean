@@ -26,7 +26,8 @@ import Salt.MR.SieveGlue
 # The witness point for `DoorRowCarried` (O114): its defs and its scale
 
 The point: the door `M = 2^(2^115)`, the block `X_d = 2^(2^(2^150))`, `j = 0`, `q = 1`, the trivial
-character, and every free outer constant `0`. The inner choices are the defs `w…` below.
+character, and every free outer constant `0` except `cq`, which is the K6 gate's own value at the
+point (`wcq > 0`, so that gate holds with equality). The inner choices are the defs `w…` below.
 -/
 
 noncomputable section
