@@ -95,15 +95,6 @@ theorem w474L_logM : Real.log (w474LM : ℝ) = 115 * Real.log 2 := by
   rw [Nat.cast_pow, Nat.cast_ofNat, Real.log_pow]
   norm_num
 
-/-- `4 ≤ 2^(2^k)`, with the tower's exponent abstract. -/
-private lemma w474L_pow_ge (k : ℕ) (hk : 1 ≤ k) : 4 ≤ w474_pow (2 ^ k) := by
-  rw [w474L_pow_def]
-  have h1 : 2 ≤ 2 ^ k := by
-    calc 2 = 2 ^ 1 := by norm_num
-      _ ≤ 2 ^ k := Nat.pow_le_pow_right (by norm_num) hk
-  calc 4 = 2 ^ 2 := by norm_num
-    _ ≤ 2 ^ (2 ^ k) := Nat.pow_le_pow_right (by norm_num) h1
-
 attribute [local irreducible] w474LM w474Xd w474_pow
 
 /-! ## The block floor and the sieve gate at the linear door (rows 14, 27, 29) -/
