@@ -317,11 +317,18 @@ plus the `|pairSet|/log⌊x/(2y√x)⌋` remainder:
 
   `tripleSum ≤ (1 + 3K/L₀)(1 + W₀)·(x/2)·weightedPairSum + |pairSet|/L₀`,
 
-with `L₀ = log⌊x/(2y√x)⌋`, `W₀ = 4log 2/log(2⌊x/(2y√x)⌋)`, `K` the unconditional
-PNT-error constant.  This is the exact input BJS Lemma 52 (steps 3–6) consumes: the
-Abel passes bound `weightedPairSum ≤ (c̄ + slack)/log x`, giving
-`tripleSum ≤ (1 + o(1))·(c̄/2)·x/log x`.  Composes `triple_count_le_pairSum` (the
-landed Fubini+projection reduction) with `per_pair_weighted_le` (step 1). -/
+with `L₀ = log⌊x/(2y√x)⌋`, `W₀ = 4log 2/log(2⌊x/(2y√x)⌋)` and `K ≥ 0`.  This is the
+exact input BJS Lemma 52 (steps 3–6) consumes: the Abel passes bound
+`weightedPairSum ≤ (c̄ + slack)/log x`, giving `tripleSum ≤ (1 + o(1))·(c̄/2)·x/log x`.
+Composes `triple_count_le_pairSum` (the landed Fubini+projection reduction) with
+`per_pair_weighted_le` (step 1).
+
+**`K` is chosen per point, so this is not a uniform estimate.**  The `∃ K` stands after
+`x z y`, so `K` may differ at every point.  The proof takes `K` from `psiTot_pnt`, but the
+statement does not say so: wherever `weightedPairSum > 0` a large enough `K` satisfies it,
+and where the pair set is empty it reads `tripleSum ≤ 0`, which holds with no PNT (O114; the
+O114 FREE CLASS entry of `docs/blueprints/flags.md`).  A proof that needs ONE `K` for every
+point uses `count_bound_uniformK` (`CountAtOp3.lean` §A), which takes `K` as a hypothesis. -/
 theorem tripleSum_le_weighted_pairSum {x z y : ℕ}
     (hLval4 : 4 ≤ Real.log (Lval x y)) :
     ∃ K : ℝ, 0 ≤ K ∧
