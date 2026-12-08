@@ -46,3 +46,4 @@ import Salt.MR.DoorFuseFrameKill
 import Salt.MR.S12CapstoneVacuity
 import Salt.MR.DoorFuseFrameKillL
 import Salt.MR.DoorFuseFrameReach
+import Salt.MR.DoorFuseFrameTerminals
