@@ -3,7 +3,6 @@
 # with a nested use refuted at its parameters. Born from the census of 48c4bc3f; it shrinks as
 # witnesses land. Written by `vacuity_census.py nested-baseline`.
 bundle	usesNested	alarmsNested	sampleNested
-Salt.MR.DoorRowCarried	1	0	Salt.MR.m4_door_meansq_carried
 Salt.MR.DoorRowCarriedJoin	1	0	Salt.MR.m4_door_meansq_carried_join
 Salt.MR.DoorRowCarriedJoin_L	1	0	Salt.MR.m4_door_meansq_carried_join_L
 Salt.MR.DoorRowCarriedJoin_L_gk	2	0	Salt.MR.m4_door_meansq_carried_join_L_gk
