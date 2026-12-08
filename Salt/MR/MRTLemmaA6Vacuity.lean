@@ -21,9 +21,9 @@ At `X = exp (K^16)` with `K = 4|C| + 4`, the left side is `⌊X⌋₊ / X > 1/2`
 `C·(1/(1 + K) + 1/K) ≤ 2|C|/K < 1/2`.
 
 This is the class of `not_mrtLemmaA4ii` and `not_mrtLemmaA7Statement` in the same file: a statement
-whose binders differ from the source's. `MRTLemmaA6`'s two consumers in this corpus,
-`mrtA6_at_centre` and `mrtA3_T0_bound_of_A6`, take `MRTLemmaA6 C` as a hypothesis, so each holds
-vacuously.
+whose binders differ from the source's. Its three hypothesis uses in this corpus
+(`mrtA6_at_centre`, `mrtA3_T0_bound_of_A6`, `mrtA3_band_bound_of_A6`) held vacuously and are
+retired with this record (2026-12-08).
 `MRTLemmaA4iiFixed34` (same file) carries the tie `pretDistSq f (costwist t₁) X = mrtM f X`; this
 record changes no statement and decides no remedy.
 -/
