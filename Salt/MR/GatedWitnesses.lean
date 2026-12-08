@@ -841,6 +841,253 @@ theorem tlBlockGatesLoc_witness :
   exact ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19,
     two_div_le_cofactorRbd_third c13.le (log_natCast_nonneg _) hT⟩
 
+/-! ### The flat-door intermediate forms (batch b32)
+
+The five hops between the head and the `Ks`-windowed terminal (socket, door, road, capstone,
+conditional), each in its five families (plain, `Eps`, `EpsW`, `EpsW_band`, `U`). Each witness
+is the landed chain of its family's `…Kswin…` witness above, cut at the hop whose conclusion is
+the bundle, at the same point: `P = ¬ logChowla2Fails` (plain, `Eps` at `ε = 1/500`, `EpsW` at
+`ε = 1/500`, `c = 1`) or `P R = MRTUniformityXiL2 R (1/838400)` (`EpsW_band`, `U` at
+`ε = 1/500`, `c = 1`). The plain chain starts at the landed head `flat_head_uniform_xceil`, read
+as `FlatHeadForm` by unfolding. The capstone and conditional forms take `Awin` and the band
+hypothesis from `s16_bandLaneWinL_holdsU`, so those witnesses state `∃ Awin`. -/
+
+/-- `FlatSocketForm` holds at `P = ¬ logChowla2Fails`: `flat_socket_generic` on the landed head
+`flat_head_uniform_xceil`. -/
+theorem flatSocketForm_witness :
+    FlatSocketForm (fun R => ¬ logChowla2Fails R.eps R.x R.ω) :=
+  flat_socket_generic _ flat_head_uniform_xceil
+
+/-- `FlatDoorL2Form` holds at `P = ¬ logChowla2Fails`: `flat_doorL2_generic` after the socket hop
+of `flatSocketForm_witness`. -/
+theorem flatDoorL2Form_witness :
+    FlatDoorL2Form (fun R => ¬ logChowla2Fails R.eps R.x R.ω) :=
+  flat_doorL2_generic _ (flat_socket_generic _ flat_head_uniform_xceil)
+
+/-- `FlatRoadForm` holds at `P = ¬ logChowla2Fails`: `flat_road_generic` after the door hop of
+`flatDoorL2Form_witness`. -/
+theorem flatRoadForm_witness :
+    FlatRoadForm (fun R => ¬ logChowla2Fails R.eps R.x R.ω) :=
+  flat_road_generic _ (flat_doorL2_generic _ (flat_socket_generic _ flat_head_uniform_xceil))
+
+/-- `FlatCapstoneForm` holds at `P = ¬ logChowla2Fails`: `flat_capstone_generic` after the road
+hop, at the `Awin` of `s16_bandLaneWinL_holdsU`. -/
+theorem flatCapstoneForm_witness :
+    ∃ Awin : ℝ, FlatCapstoneForm (fun R => ¬ logChowla2Fails R.eps R.x R.ω) Awin := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinL_holdsU
+  exact ⟨Awin, flat_capstone_generic _ (flat_road_generic _ (flat_doorL2_generic _
+    (flat_socket_generic _ flat_head_uniform_xceil))) Awin hband⟩
+
+/-- `FlatConditionalForm` holds at `P = ¬ logChowla2Fails`: `flat_conditional_generic` after the
+capstone hop, at the `Awin` of `s16_bandLaneWinL_holdsU`. -/
+theorem flatConditionalForm_witness :
+    ∃ Awin : ℝ, FlatConditionalForm (fun R => ¬ logChowla2Fails R.eps R.x R.ω) Awin := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinL_holdsU
+  exact ⟨Awin, flat_conditional_generic _ Awin (flat_capstone_generic _ (flat_road_generic _
+    (flat_doorL2_generic _ (flat_socket_generic _ flat_head_uniform_xceil))) Awin hband)⟩
+
+/-- `FlatSocketFormEps` holds at `ε = 1/500`, `P = ¬ logChowla2Fails`: `flat_socket_generic_eps`
+on the head of `flatKswinFormEps_witness`. -/
+theorem flatSocketFormEps_witness :
+    FlatSocketFormEps (1 / 500) (fun R => ¬ logChowla2Fails R.eps R.x R.ω) :=
+  flat_socket_generic_eps _ _ (flat_head_uniform_xceil_eps (1 / 500) (by norm_num) le_rfl
+    (by norm_num) _ (fun _ _ hd hs => hs _ (by positivity) le_rfl hd))
+
+/-- `FlatDoorL2FormEps` holds at `ε = 1/500`, `P = ¬ logChowla2Fails`: `flat_doorL2_generic_eps`
+after the socket hop of `flatSocketFormEps_witness`. -/
+theorem flatDoorL2FormEps_witness :
+    FlatDoorL2FormEps (1 / 500) (fun R => ¬ logChowla2Fails R.eps R.x R.ω) :=
+  flat_doorL2_generic_eps _ _ (flat_socket_generic_eps _ _ (flat_head_uniform_xceil_eps (1 / 500)
+    (by norm_num) le_rfl (by norm_num) _ (fun _ _ hd hs => hs _ (by positivity) le_rfl hd)))
+
+/-- `FlatRoadFormEps` holds at `ε = 1/500`, `P = ¬ logChowla2Fails`: `flat_road_generic_eps`
+after the door hop of `flatDoorL2FormEps_witness`. -/
+theorem flatRoadFormEps_witness :
+    FlatRoadFormEps (1 / 500) (fun R => ¬ logChowla2Fails R.eps R.x R.ω) :=
+  flat_road_generic_eps _ _ (flat_doorL2_generic_eps _ _ (flat_socket_generic_eps _ _
+    (flat_head_uniform_xceil_eps (1 / 500) (by norm_num) le_rfl (by norm_num) _
+      (fun _ _ hd hs => hs _ (by positivity) le_rfl hd))))
+
+/-- `FlatCapstoneFormEps` holds at `ε = 1/500`, `P = ¬ logChowla2Fails`:
+`flat_capstone_generic_eps` after the road hop, at the `Awin` of `s16_bandLaneWinL_holdsU`. -/
+theorem flatCapstoneFormEps_witness :
+    ∃ Awin : ℝ, FlatCapstoneFormEps (1 / 500) (fun R => ¬ logChowla2Fails R.eps R.x R.ω) Awin := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinL_holdsU
+  exact ⟨Awin, flat_capstone_generic_eps _ _ (flat_road_generic_eps _ _ (flat_doorL2_generic_eps _ _
+    (flat_socket_generic_eps _ _ (flat_head_uniform_xceil_eps (1 / 500) (by norm_num) le_rfl
+      (by norm_num) _ (fun _ _ hd hs => hs _ (by positivity) le_rfl hd))))) Awin hband⟩
+
+/-- `FlatConditionalFormEps` holds at `ε = 1/500`, `P = ¬ logChowla2Fails`:
+`flat_conditional_generic_eps` after the capstone hop, at the `Awin` of
+`s16_bandLaneWinL_holdsU`. -/
+theorem flatConditionalFormEps_witness :
+    ∃ Awin : ℝ,
+      FlatConditionalFormEps (1 / 500) (fun R => ¬ logChowla2Fails R.eps R.x R.ω) Awin := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinL_holdsU
+  exact ⟨Awin, flat_conditional_generic_eps _ _ Awin
+    (flat_capstone_generic_eps _ _ (flat_road_generic_eps _ _ (flat_doorL2_generic_eps _ _
+      (flat_socket_generic_eps _ _ (flat_head_uniform_xceil_eps (1 / 500) (by norm_num) le_rfl
+        (by norm_num) _ (fun _ _ hd hs => hs _ (by positivity) le_rfl hd))))) Awin hband)⟩
+
+/-- `FlatSocketFormEpsW` holds at `ε = 1/500`, `c = 1`, `P = ¬ logChowla2Fails`:
+`flat_socket_generic_epsW` on the head of `flatKswinFormEpsW_witness`. -/
+theorem flatSocketFormEpsW_witness :
+    FlatSocketFormEpsW (1 / 500) 1 (fun R => ¬ logChowla2Fails R.eps R.x R.ω) :=
+  flat_socket_generic_epsW _ _ _ (flat_head_uniform_xceil_epsW (1 / 500) (by norm_num)
+    le_rfl (c := 1) le_rfl (by norm_num) _ (fun _ _ hd hs => hs _ (by positivity) le_rfl hd))
+
+/-- `FlatDoorL2FormEpsW` holds at `ε = 1/500`, `c = 1`, `P = ¬ logChowla2Fails`:
+`flat_doorL2_generic_epsW` after the socket hop of `flatSocketFormEpsW_witness`. -/
+theorem flatDoorL2FormEpsW_witness :
+    FlatDoorL2FormEpsW (1 / 500) 1 (fun R => ¬ logChowla2Fails R.eps R.x R.ω) :=
+  flat_doorL2_generic_epsW _ _ _ (flat_socket_generic_epsW _ _ _ (flat_head_uniform_xceil_epsW
+    (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl (by norm_num) _
+    (fun _ _ hd hs => hs _ (by positivity) le_rfl hd)))
+
+/-- `FlatRoadFormEpsW` holds at `ε = 1/500`, `c = 1`, `P = ¬ logChowla2Fails`:
+`flat_road_generic_epsW` after the door hop of `flatDoorL2FormEpsW_witness`. -/
+theorem flatRoadFormEpsW_witness :
+    FlatRoadFormEpsW (1 / 500) 1 (fun R => ¬ logChowla2Fails R.eps R.x R.ω) :=
+  flat_road_generic_epsW _ _ _ (flat_doorL2_generic_epsW _ _ _ (flat_socket_generic_epsW _ _ _
+    (flat_head_uniform_xceil_epsW (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl (by norm_num) _
+      (fun _ _ hd hs => hs _ (by positivity) le_rfl hd))))
+
+/-- `FlatCapstoneFormEpsW` holds at `ε = 1/500`, `c = 1`, `P = ¬ logChowla2Fails`:
+`flat_capstone_generic_epsW` after the road hop, at the `Awin` of `s16_bandLaneWinL_holdsU`. -/
+theorem flatCapstoneFormEpsW_witness :
+    ∃ Awin : ℝ,
+      FlatCapstoneFormEpsW (1 / 500) 1 (fun R => ¬ logChowla2Fails R.eps R.x R.ω) Awin := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinL_holdsU
+  exact ⟨Awin, flat_capstone_generic_epsW _ _ _ (flat_road_generic_epsW _ _ _
+    (flat_doorL2_generic_epsW _ _ _ (flat_socket_generic_epsW _ _ _ (flat_head_uniform_xceil_epsW
+      (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl (by norm_num) _
+      (fun _ _ hd hs => hs _ (by positivity) le_rfl hd))))) Awin hband⟩
+
+/-- `FlatConditionalFormEpsW` holds at `ε = 1/500`, `c = 1`, `P = ¬ logChowla2Fails`:
+`flat_conditional_generic_epsW` after the capstone hop, at the `Awin` of
+`s16_bandLaneWinL_holdsU`. -/
+theorem flatConditionalFormEpsW_witness :
+    ∃ Awin : ℝ,
+      FlatConditionalFormEpsW (1 / 500) 1 (fun R => ¬ logChowla2Fails R.eps R.x R.ω) Awin := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinL_holdsU
+  exact ⟨Awin, flat_conditional_generic_epsW _ _ _ Awin (flat_capstone_generic_epsW _ _ _
+    (flat_road_generic_epsW _ _ _ (flat_doorL2_generic_epsW _ _ _ (flat_socket_generic_epsW _ _ _
+      (flat_head_uniform_xceil_epsW (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl (by norm_num) _
+        (fun _ _ hd hs => hs _ (by positivity) le_rfl hd))))) Awin hband)⟩
+
+/-- `FlatSocketFormEpsW_band` holds at `ε = 1/500`, `c = 1`, `P R = MRTUniformityXiL2 R
+(1/838400)`: `flat_socket_generic_epsW_band` on the band head shrunk to that grade by
+`flatHeadFormEpsW_band_at_grade`. -/
+theorem flatSocketFormEpsW_band_witness :
+    FlatSocketFormEpsW_band (1 / 500) 1 (fun R => MRTUniformityXiL2 R (1 / 838400)) := by
+  have hhead := flatHeadFormEpsW_band_at_grade
+    (flat_head_uniform_xceil_epsW_band (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl
+      (by norm_num)) (ρt := 1 / 838400) (by norm_num) (by norm_num)
+  exact flat_socket_generic_epsW_band _ _ _ hhead
+
+/-- `FlatDoorL2FormEpsW_band` holds at `ε = 1/500`, `c = 1`, `P R = MRTUniformityXiL2 R
+(1/838400)`: `flat_doorL2_generic_epsW_band` after the socket hop of
+`flatSocketFormEpsW_band_witness`. -/
+theorem flatDoorL2FormEpsW_band_witness :
+    FlatDoorL2FormEpsW_band (1 / 500) 1 (fun R => MRTUniformityXiL2 R (1 / 838400)) := by
+  have hhead := flatHeadFormEpsW_band_at_grade
+    (flat_head_uniform_xceil_epsW_band (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl
+      (by norm_num)) (ρt := 1 / 838400) (by norm_num) (by norm_num)
+  exact flat_doorL2_generic_epsW_band _ _ _ (flat_socket_generic_epsW_band _ _ _ hhead)
+
+/-- `FlatRoadFormEpsW_band` holds at `ε = 1/500`, `c = 1`, `P R = MRTUniformityXiL2 R
+(1/838400)`: `flat_road_generic_epsW_band` after the door hop of
+`flatDoorL2FormEpsW_band_witness`. -/
+theorem flatRoadFormEpsW_band_witness :
+    FlatRoadFormEpsW_band (1 / 500) 1 (fun R => MRTUniformityXiL2 R (1 / 838400)) := by
+  have hhead := flatHeadFormEpsW_band_at_grade
+    (flat_head_uniform_xceil_epsW_band (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl
+      (by norm_num)) (ρt := 1 / 838400) (by norm_num) (by norm_num)
+  exact flat_road_generic_epsW_band _ _ _ (flat_doorL2_generic_epsW_band _ _ _
+    (flat_socket_generic_epsW_band _ _ _ hhead))
+
+/-- `FlatCapstoneFormEpsW_band` holds at `ε = 1/500`, `c = 1`, `P R = MRTUniformityXiL2 R
+(1/838400)`: `flat_capstone_generic_epsW_band` after the road hop, at the `Awin` of
+`s16_bandLaneWinL_holdsU`. -/
+theorem flatCapstoneFormEpsW_band_witness :
+    ∃ Awin : ℝ,
+      FlatCapstoneFormEpsW_band (1 / 500) 1 (fun R => MRTUniformityXiL2 R (1 / 838400)) Awin := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinL_holdsU
+  have hhead := flatHeadFormEpsW_band_at_grade
+    (flat_head_uniform_xceil_epsW_band (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl
+      (by norm_num)) (ρt := 1 / 838400) (by norm_num) (by norm_num)
+  exact ⟨Awin, flat_capstone_generic_epsW_band _ _ _ (flat_road_generic_epsW_band _ _ _
+    (flat_doorL2_generic_epsW_band _ _ _ (flat_socket_generic_epsW_band _ _ _ hhead))) Awin hband⟩
+
+/-- `FlatConditionalFormEpsW_band` holds at `ε = 1/500`, `c = 1`, `P R = MRTUniformityXiL2 R
+(1/838400)`: `flat_conditional_generic_epsW_band` after the capstone hop, at the `Awin` of
+`s16_bandLaneWinL_holdsU`. -/
+theorem flatConditionalFormEpsW_band_witness :
+    ∃ Awin : ℝ,
+      FlatConditionalFormEpsW_band (1 / 500) 1 (fun R => MRTUniformityXiL2 R (1 / 838400))
+        Awin := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinL_holdsU
+  have hhead := flatHeadFormEpsW_band_at_grade
+    (flat_head_uniform_xceil_epsW_band (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl
+      (by norm_num)) (ρt := 1 / 838400) (by norm_num) (by norm_num)
+  exact ⟨Awin, flat_conditional_generic_epsW_band _ _ _ Awin (flat_capstone_generic_epsW_band _ _ _
+    (flat_road_generic_epsW_band _ _ _ (flat_doorL2_generic_epsW_band _ _ _
+      (flat_socket_generic_epsW_band _ _ _ hhead))) Awin hband)⟩
+
+/-- `FlatSocketFormU` holds at `ε = 1/500`, `c = 1`, `P R = MRTUniformityXiL2 R (1/838400)`:
+`flat_socket_generic_U` on the head `flatHeadFormU_trivial` shrunk to that grade by
+`flatHeadFormU_at_grade`. -/
+theorem flatSocketFormU_witness :
+    FlatSocketFormU (1 / 500) 1 (fun R => MRTUniformityXiL2 R (1 / 838400)) := by
+  have hhead := flatHeadFormU_at_grade
+    (flatHeadFormU_trivial (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl (by norm_num))
+    (ρt := 1 / 838400) (by norm_num) (by norm_num)
+  exact flat_socket_generic_U _ _ _ hhead
+
+/-- `FlatDoorL2FormU` holds at `ε = 1/500`, `c = 1`, `P R = MRTUniformityXiL2 R (1/838400)`:
+`flat_doorL2_generic_U` after the socket hop of `flatSocketFormU_witness`. -/
+theorem flatDoorL2FormU_witness :
+    FlatDoorL2FormU (1 / 500) 1 (fun R => MRTUniformityXiL2 R (1 / 838400)) := by
+  have hhead := flatHeadFormU_at_grade
+    (flatHeadFormU_trivial (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl (by norm_num))
+    (ρt := 1 / 838400) (by norm_num) (by norm_num)
+  exact flat_doorL2_generic_U _ _ _ (flat_socket_generic_U _ _ _ hhead)
+
+/-- `FlatRoadFormU` holds at `ε = 1/500`, `c = 1`, `P R = MRTUniformityXiL2 R (1/838400)`:
+`flat_road_generic_U` after the door hop of `flatDoorL2FormU_witness`. -/
+theorem flatRoadFormU_witness :
+    FlatRoadFormU (1 / 500) 1 (fun R => MRTUniformityXiL2 R (1 / 838400)) := by
+  have hhead := flatHeadFormU_at_grade
+    (flatHeadFormU_trivial (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl (by norm_num))
+    (ρt := 1 / 838400) (by norm_num) (by norm_num)
+  exact flat_road_generic_U _ _ _ (flat_doorL2_generic_U _ _ _ (flat_socket_generic_U _ _ _ hhead))
+
+/-- `FlatCapstoneFormU` holds at `ε = 1/500`, `c = 1`, `P R = MRTUniformityXiL2 R (1/838400)`:
+`flat_capstone_generic_U` after the road hop, at the `Awin` of `s16_bandLaneWinL_holdsU`. -/
+theorem flatCapstoneFormU_witness :
+    ∃ Awin : ℝ,
+      FlatCapstoneFormU (1 / 500) 1 (fun R => MRTUniformityXiL2 R (1 / 838400)) Awin := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinL_holdsU
+  have hhead := flatHeadFormU_at_grade
+    (flatHeadFormU_trivial (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl (by norm_num))
+    (ρt := 1 / 838400) (by norm_num) (by norm_num)
+  exact ⟨Awin, flat_capstone_generic_U _ _ _ (flat_road_generic_U _ _ _ (flat_doorL2_generic_U _ _ _
+    (flat_socket_generic_U _ _ _ hhead))) Awin hband⟩
+
+/-- `FlatConditionalFormU` holds at `ε = 1/500`, `c = 1`, `P R = MRTUniformityXiL2 R
+(1/838400)`: `flat_conditional_generic_U` after the capstone hop, at the `Awin` of
+`s16_bandLaneWinL_holdsU`. -/
+theorem flatConditionalFormU_witness :
+    ∃ Awin : ℝ,
+      FlatConditionalFormU (1 / 500) 1 (fun R => MRTUniformityXiL2 R (1 / 838400)) Awin := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinL_holdsU
+  have hhead := flatHeadFormU_at_grade
+    (flatHeadFormU_trivial (1 / 500) (by norm_num) le_rfl (c := 1) le_rfl (by norm_num))
+    (ρt := 1 / 838400) (by norm_num) (by norm_num)
+  exact ⟨Awin, flat_conditional_generic_U _ _ _ Awin (flat_capstone_generic_U _ _ _
+    (flat_road_generic_U _ _ _ (flat_doorL2_generic_U _ _ _ (flat_socket_generic_U _ _ _ hhead)))
+    Awin hband)⟩
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -863,3 +1110,18 @@ end Salt.MR
 #audit_axioms Salt.MR.doorFuseFrame_L_gk_witness
 #audit_axioms Salt.MR.two_div_le_cofactorRbd_third
 #audit_axioms Salt.MR.tlBlockGates_witness Salt.MR.tlBlockGatesLoc_witness
+#audit_axioms Salt.MR.flatSocketForm_witness Salt.MR.flatDoorL2Form_witness
+#audit_axioms Salt.MR.flatRoadForm_witness Salt.MR.flatCapstoneForm_witness
+#audit_axioms Salt.MR.flatConditionalForm_witness
+#audit_axioms Salt.MR.flatSocketFormEps_witness Salt.MR.flatDoorL2FormEps_witness
+#audit_axioms Salt.MR.flatRoadFormEps_witness Salt.MR.flatCapstoneFormEps_witness
+#audit_axioms Salt.MR.flatConditionalFormEps_witness
+#audit_axioms Salt.MR.flatSocketFormEpsW_witness Salt.MR.flatDoorL2FormEpsW_witness
+#audit_axioms Salt.MR.flatRoadFormEpsW_witness Salt.MR.flatCapstoneFormEpsW_witness
+#audit_axioms Salt.MR.flatConditionalFormEpsW_witness
+#audit_axioms Salt.MR.flatSocketFormEpsW_band_witness Salt.MR.flatDoorL2FormEpsW_band_witness
+#audit_axioms Salt.MR.flatRoadFormEpsW_band_witness Salt.MR.flatCapstoneFormEpsW_band_witness
+#audit_axioms Salt.MR.flatConditionalFormEpsW_band_witness
+#audit_axioms Salt.MR.flatSocketFormU_witness Salt.MR.flatDoorL2FormU_witness
+#audit_axioms Salt.MR.flatRoadFormU_witness Salt.MR.flatCapstoneFormU_witness
+#audit_axioms Salt.MR.flatConditionalFormU_witness
