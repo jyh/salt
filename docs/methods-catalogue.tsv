@@ -443,8 +443,8 @@ hyp	Salt.MR.M4SievedDoorSqSup_gk	DISCHARGED	Salt/MR/M4BridgePhase.lean:519	0	Sal
 hyp	Salt.MR.M4SievedDoorSq_L	OPEN	Salt/MR/M4LadderLinear.lean:1774	0					
 hyp	Salt.MR.M4SievedDoorSq_L_gk	OPEN	Salt/MR/M4LadderLinear.lean:1814	7					
 hyp	Salt.MR.M4SievedDoorSq_gk	DISCHARGED	Salt/MR/M4Close.lean:840	0	Salt.MR.m4_sievedDoorSq_trivial_gk!g				
-hyp	Salt.MR.MRTBandCount	DISCHARGED	Salt/MR/MRTPropA3.lean:69	3	Salt.MR.a3v_bandCount!g				
-hyp	Salt.MR.MRTBands	DISCHARGED	Salt/MR/MRTPropA3.lean:59	8	Salt.MR.a3v_bands!g				
+hyp	Salt.MR.MRTBandCount	OPEN	Salt/MR/MRTPropA3.lean:69	3					
+hyp	Salt.MR.MRTBands	FRAME	Salt/MR/MRTPropA3.lean:59	8					
 hyp	Salt.MR.MRTDoorAllGrades	OPEN	Salt/MR/DoorReceipt.lean:1053	2					
 hyp	Salt.MR.MRTDoorReceipt	OPEN	Salt/MR/DoorReceipt.lean:91	0					
 hyp	Salt.MR.MRTDoorReceiptSet	OPEN	Salt/MR/StridePairReceipt.lean:1829	0					
