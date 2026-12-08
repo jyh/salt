@@ -5,6 +5,7 @@ Authors: Jason Hickey, Claude
 -/
 import Salt.Tactic.AuditAxioms
 import Salt.MR.DoorRowCarriedLW
+import Salt.MR.MWindowExtend
 
 /-!
 # Witnesses for the twelve `T₀`-discharged registers of the `DoorRowCarried` family (O114)
@@ -43,237 +44,30 @@ namespace Salt.MR
 
 open Salt.Entropy.Chowla
 
-/-! ## The scale of the two points
+/-! ## The row sums of the two points, at half their bound
 
-Copies, under new names, of private scale lemmas of `DoorRowCarriedW/Door.lean` and
-`DoorRowCarriedLW.lean`. The towers are read only through `w474_pow` at an abstract exponent. -/
+The scale lemmas of the two points (`w474Door_*` of `DoorRowCarriedW/Door.lean`, `w474L_*` of
+`DoorRowCarriedLW.lean`) and the masks `wDmask ≤ 2·2^116`, `wLDmask ≤ 400` are read from those
+files. The towers stay irreducible here. -/
 
 section Scale
 
-private lemma t0w_M_eq : w474M = w474_pow (2 ^ 115) := rfl
-
-private lemma t0w_log2 (k : ℕ) : Nat.log 2 (w474_pow k) = k :=
-  Nat.log_pow (by norm_num) k
-
-private lemma t0w_pow_ge (k : ℕ) (hk : 1 ≤ k) : 4 ≤ w474_pow (2 ^ k) := by
-  rw [show w474_pow (2 ^ k) = 2 ^ (2 ^ k) from rfl]
-  have h1 : 2 ≤ 2 ^ k := by
-    calc 2 = 2 ^ 1 := by norm_num
-      _ ≤ 2 ^ k := Nat.pow_le_pow_right (by norm_num) hk
-  calc 4 = 2 ^ 2 := by norm_num
-    _ ≤ 2 ^ (2 ^ k) := Nat.pow_le_pow_right (by norm_num) h1
-
-private lemma t0w_Xd_ge : 4 ≤ w474Xd := by
-  rw [w474_Xd_eq]
-  exact t0w_pow_ge (2 ^ 150) (by norm_num)
-
-private lemma t0w_L_M_pos : 1 ≤ w474LM := by unfold w474LM; norm_num
-
-private lemma t0w_L_A_eq : AdoorL w474LM = 2 ^ 151 := by unfold AdoorL w474LM; norm_num
-
-private lemma t0w_L_A_one : 1 ≤ AdoorL w474LM := by rw [t0w_L_A_eq]; norm_num
-
-private lemma t0w_L_G_one : 1 ≤ 3072 * w474LM := by unfold w474LM; norm_num
-
-private lemma t0w_L_A_real : ((AdoorL w474LM : ℕ) : ℝ) = 2 ^ 151 := by
-  rw [t0w_L_A_eq]; norm_num
-
-private lemma t0w_L_logM : Real.log (w474LM : ℝ) = 115 * Real.log 2 := by
-  unfold w474LM
-  rw [Nat.cast_pow, Nat.cast_ofNat, Real.log_pow]
-  norm_num
-
 attribute [local irreducible] w474M w474Xd w474_pow w474LM
-
-private lemma t0w_M_pos : 1 ≤ w474M := by
-  rw [t0w_M_eq]; exact w474_pow_pos _
-
-private lemma t0w_log2M : Nat.log 2 w474M = 2 ^ 115 := by
-  rw [t0w_M_eq, t0w_log2]
-
-private lemma t0w_Adoor : Adoor w474M = 2 ^ 36 * (2 ^ 115 + 1) := by
-  rw [Adoor, t0w_log2M]
-
-private lemma t0w_A_le : Adoor w474M ≤ 2 ^ 152 := by
-  rw [t0w_Adoor]; norm_num
-
-private lemma t0w_A_one : 1 ≤ Adoor w474M := le_trans (by norm_num) (Adoor_ge w474M)
-
-private lemma t0w_G_one : 1 ≤ 3072 * w474M := by
-  have := t0w_M_pos; omega
-
-private lemma t0w_Adoor_real :
-    ((Adoor w474M : ℕ) : ℝ) = 2 ^ 36 * (2 ^ 115 + 1) := by
-  norm_num [t0w_Adoor]
-
-private lemma t0w_logM : Real.log (w474M : ℝ) = (2 : ℝ) ^ 115 * Real.log 2 := by
-  rw [t0w_M_eq, w474_log_pow]; norm_num
-
-private lemma t0w_wX_ge : (4 : ℝ) ≤ wX := by
-  change (4 : ℝ) ≤ ((w474Xd : ℕ) : ℝ)
-  exact_mod_cast t0w_Xd_ge
-
-private lemma t0w_L_pos : 0 < Real.log wX :=
-  Real.log_pos (by linarith [t0w_wX_ge])
-
-private lemma t0w_L_ge : Real.log (Real.log wX) + 1 ≤ Real.log wX := by
-  have h := Real.add_one_le_exp (Real.log (Real.log wX))
-  rwa [Real.exp_log t0w_L_pos] at h
-
-private lemma t0w_logΛ : Real.log (Real.log (Real.log wX)) ≤ 405 := by
-  have hlo := w474_Λ_lo
-  have hhi := w474_Λ_hi
-  have hpos : 0 < Real.log (Real.log wX) := by linarith
-  have h10 := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 10)
-  calc Real.log (Real.log (Real.log wX)) ≤ Real.log ((10 : ℝ) ^ 45) := Real.log_le_log hpos hhi
-    _ = 45 * Real.log 10 := by have h := Real.log_pow (10 : ℝ) 45; exact_mod_cast h
-    _ ≤ 405 := by linarith
-
-/-! ### The masks: `wDmask ≤ 2·2^116`, `wLDmask ≤ 400` -/
-
-private lemma t0w_mertens_arith {m E l : ℝ} (hm : 1 ≤ m) (hE : 1 ≤ E) (hl : 0.69 ≤ l) :
-    Real.log (m * E * l) - Real.log (E * l) + 12 / (m * E * l) + 12 / (E * l) + 1 / 2
-      ≤ Real.log m + 37 := by
-  have hp : 0.69 ≤ E * l := by nlinarith
-  have hq : E * l ≤ m * E * l := by nlinarith
-  have h1 : Real.log (m * E * l) = Real.log m + Real.log (E * l) := by
-    rw [mul_assoc]
-    exact Real.log_mul (by linarith : (0 : ℝ) < m).ne' (by linarith : (0 : ℝ) < E * l).ne'
-  have h2 : 12 / (E * l) ≤ 18 := by rw [div_le_iff₀ (by linarith)]; linarith
-  have h3 : 12 / (m * E * l) ≤ 18 := by rw [div_le_iff₀ (by linarith)]; linarith
-  linarith
-
-private lemma t0w_P_le_Q (A G M i : ℕ) (hi : 1 ≤ i) (hM : 1 ≤ M) :
-    calP A G i ≤ calQK A G M i := by
-  have hm : 0 < i ^ 2 * M := mul_pos (pow_pos hi 2) hM
-  unfold calP calQK
-  exact Nat.pow_le_pow_right (by norm_num) (Nat.le_mul_of_pos_left _ hm)
-
-private lemma t0w_bwp_le (i : ℕ) (hi : i ∈ Finset.Icc 1 2) :
-    ∑ p ∈ blockWindowPrimes (calP (Adoor w474M) (3072 * w474M) i)
-        (calQK (Adoor w474M) (3072 * w474M) w474M i) wX, (1 : ℝ) / (p : ℝ) ≤ 2 ^ 116 := by
-  obtain ⟨hi1, hi2⟩ := Finset.mem_Icc.mp hi
-  have hP2 : 2 ≤ calP (Adoor w474M) (3072 * w474M) i :=
-    two_le_calP t0w_A_one t0w_G_one i
-  refine (blockWindow_mertens_abstract _ _ wX hP2 (t0w_P_le_Q _ _ _ i hi1 t0w_M_pos)).trans ?_
-  rw [log_calQK, log_calP]
-  have hE1n : 1 ≤ calE (Adoor w474M) (3072 * w474M) i := by
-    have h := calE_mono (Adoor w474M) t0w_G_one hi1
-    rw [calE_one] at h
-    exact le_trans t0w_A_one h
-  have hE1 : (1 : ℝ) ≤ ((calE (Adoor w474M) (3072 * w474M) i : ℕ) : ℝ) := by
-    exact_mod_cast hE1n
-  have hM1 : (1 : ℝ) ≤ (w474M : ℝ) := by exact_mod_cast t0w_M_pos
-  have hi1r : (1 : ℝ) ≤ (i : ℝ) := by exact_mod_cast hi1
-  have hi2r : (i : ℝ) ≤ 2 := by exact_mod_cast hi2
-  have hm1 : (1 : ℝ) ≤ (i : ℝ) ^ 2 * (w474M : ℝ) := by nlinarith
-  have hl : (0.69 : ℝ) ≤ Real.log 2 := by linarith [Real.log_two_gt_d9]
-  refine (t0w_mertens_arith hm1 hE1 hl).trans ?_
-  have hi4 : (i : ℝ) ^ 2 ≤ 4 := by nlinarith
-  have h4M : (i : ℝ) ^ 2 * (w474M : ℝ) ≤ 4 * (w474M : ℝ) :=
-    mul_le_mul_of_nonneg_right hi4 (by linarith)
-  have hlog : Real.log ((i : ℝ) ^ 2 * (w474M : ℝ)) ≤ Real.log 4 + Real.log (w474M : ℝ) := by
-    rw [← Real.log_mul (by norm_num : (4 : ℝ) ≠ 0) (by linarith : (0 : ℝ) < w474M).ne']
-    exact Real.log_le_log (by linarith) h4M
-  have h4 := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 4)
-  have h2 := Real.log_two_lt_d9
-  rw [t0w_logM] at hlog
-  linarith
-
-private lemma t0w_Dmask_le : wDmask ≤ 2 * 2 ^ 116 := by
-  unfold wDmask
-  calc _ ≤ ∑ i ∈ Finset.Icc 1 2, (2 : ℝ) ^ 116 :=
-        Finset.sum_le_sum fun i hi => t0w_bwp_le i hi
-    _ = 2 * 2 ^ 116 := by norm_num [Finset.sum_const, Nat.card_Icc]
-
-private lemma t0w_L_bwp_le (i : ℕ) (hi : i ∈ Finset.Icc 1 2) :
-    ∑ p ∈ blockWindowPrimes (calP (AdoorL w474LM) (3072 * w474LM) i)
-        (calQK (AdoorL w474LM) (3072 * w474LM) w474LM i) wX, (1 : ℝ) / (p : ℝ) ≤ 200 := by
-  obtain ⟨hi1, hi2⟩ := Finset.mem_Icc.mp hi
-  have hP2 : 2 ≤ calP (AdoorL w474LM) (3072 * w474LM) i :=
-    two_le_calP t0w_L_A_one t0w_L_G_one i
-  refine (blockWindow_mertens_abstract _ _ wX hP2 (t0w_P_le_Q _ _ _ i hi1 t0w_L_M_pos)).trans ?_
-  rw [log_calQK, log_calP]
-  have hE1n : 1 ≤ calE (AdoorL w474LM) (3072 * w474LM) i := by
-    have h := calE_mono (AdoorL w474LM) t0w_L_G_one hi1
-    rw [calE_one] at h
-    exact le_trans t0w_L_A_one h
-  have hE1 : (1 : ℝ) ≤ ((calE (AdoorL w474LM) (3072 * w474LM) i : ℕ) : ℝ) := by
-    exact_mod_cast hE1n
-  have hM1 : (1 : ℝ) ≤ (w474LM : ℝ) := by exact_mod_cast t0w_L_M_pos
-  have hi1r : (1 : ℝ) ≤ (i : ℝ) := by exact_mod_cast hi1
-  have hi2r : (i : ℝ) ≤ 2 := by exact_mod_cast hi2
-  have hm1 : (1 : ℝ) ≤ (i : ℝ) ^ 2 * (w474LM : ℝ) := by nlinarith
-  have hl : (0.69 : ℝ) ≤ Real.log 2 := by linarith [Real.log_two_gt_d9]
-  refine (t0w_mertens_arith hm1 hE1 hl).trans ?_
-  have hi4 : (i : ℝ) ^ 2 ≤ 4 := by nlinarith
-  have h4M : (i : ℝ) ^ 2 * (w474LM : ℝ) ≤ 4 * (w474LM : ℝ) :=
-    mul_le_mul_of_nonneg_right hi4 (by linarith)
-  have hlog : Real.log ((i : ℝ) ^ 2 * (w474LM : ℝ)) ≤ Real.log 4 + Real.log (w474LM : ℝ) := by
-    rw [← Real.log_mul (by norm_num : (4 : ℝ) ≠ 0) (by linarith : (0 : ℝ) < w474LM).ne']
-    exact Real.log_le_log (by linarith) h4M
-  have h4 := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 4)
-  have h2 := Real.log_two_lt_d9
-  rw [t0w_L_logM] at hlog
-  linarith
-
-private lemma t0w_L_Dmask_le : wLDmask ≤ 400 := by
-  unfold wLDmask
-  calc _ ≤ ∑ i ∈ Finset.Icc 1 2, (200 : ℝ) :=
-        Finset.sum_le_sum fun i hi => t0w_L_bwp_le i hi
-    _ = 400 := by norm_num [Finset.sum_const, Nat.card_Icc]
-
-/-! ### The row sums, at half their bound -/
-
-private lemma t0w_loglogQ1 :
-    Real.log (Real.log ((calQK (Adoor w474M) (3072 * w474M) w474M 1 : ℕ) : ℝ))
-      ≤ ((2 : ℝ) ^ 115 + 152) * Real.log 2 := by
-  rw [log_calQK_door_one]
-  have hM0 : (0 : ℝ) < (w474M : ℝ) := by
-    have := t0w_M_pos
-    exact_mod_cast this
-  have hA0 : (0 : ℝ) < ((Adoor w474M : ℕ) : ℝ) := by
-    have := t0w_A_one
-    exact_mod_cast this
-  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have hl21 : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
-  rw [Real.log_mul (mul_pos hM0 hA0).ne' hl2.ne', Real.log_mul hM0.ne' hA0.ne', t0w_logM]
-  have hlogl2 : Real.log (Real.log 2) ≤ 0 := Real.log_nonpos hl2.le hl21
-  have hAle : Real.log ((Adoor w474M : ℕ) : ℝ) ≤ 152 * Real.log 2 := by
-    have h : ((Adoor w474M : ℕ) : ℝ) ≤ (2 : ℝ) ^ 152 := by exact_mod_cast t0w_A_le
-    calc _ ≤ Real.log ((2 : ℝ) ^ 152) := Real.log_le_log hA0 h
-      _ = 152 * Real.log 2 := by have h := Real.log_pow (2 : ℝ) 152; exact_mod_cast h
-  linarith
-
-set_option exponentiation.threshold 300 in
-private lemma t0w_L_loglogQ1 :
-    Real.log (Real.log ((calQK (AdoorL w474LM) (3072 * w474LM) w474LM 1 : ℕ) : ℝ))
-      ≤ 266 * Real.log 2 := by
-  have hQ : Real.log ((calQK (AdoorL w474LM) (3072 * w474LM) w474LM 1 : ℕ) : ℝ)
-      = ((2 ^ 266 : ℕ) : ℝ) * Real.log 2 := by
-    rw [log_calQK, calE_one, t0w_L_A_eq]
-    unfold w474LM
-    push_cast
-    ring
-  rw [hQ, w474_loglog_pow 266]
-  obtain ⟨-, h⟩ := w474_loglog2
-  push_cast
-  linarith
 
 /-- The base point's rows meet half the row-sum bound. -/
 private lemma t0w_rows :
     5760 * a2RowsSum w474M w474Xd ≤ Real.log wX ^ (-(1 : ℝ) / 500) / 2 := by
-  have hM1 := t0w_M_pos
-  have hXd1 : 1 ≤ w474Xd := le_trans (by norm_num) t0w_Xd_ge
+  have hM1 := w474Door_M_pos
+  have hXd1 : 1 ≤ w474Xd := le_trans (by norm_num) w474Door_Xd_ge
   rw [a2RowsSum_door_decomp hM1 hXd1, s15_a2Level1_exp hM1]
   have hXw : ((w474Xd : ℕ) : ℝ) = wX := rfl
   rw [hXw]
   clear hXw hXd1 hM1
   have hΛlo := w474_Λ_lo
   have hΛhi := w474_Λ_hi
-  have hL0 := t0w_L_pos
-  have hLΛ := t0w_L_ge
-  have hX0 : 0 < wX := by linarith [t0w_wX_ge]
+  have hL0 := w474Door_L_pos
+  have hLΛ := w474Door_L_ge
+  have hX0 : 0 < wX := by linarith [w474Door_wX_ge]
   have hl2 := Real.log_two_gt_d9
   have hl2' := Real.log_two_lt_d9
   have he := Real.exp_one_lt_d9
@@ -284,8 +78,8 @@ private lemma t0w_rows :
       ((calQK (Adoor w474M) (3072 * w474M) w474M 1 : ℕ) : ℝ))
       - (1 / 12) * ((Adoor w474M : ℕ) : ℝ) * Real.log 2) ≤ Real.exp (-(10 : ℝ) ^ 44) := by
     apply Real.exp_le_exp.mpr
-    have hLL := t0w_loglogQ1
-    rw [t0w_Adoor_real]
+    have hLL := w474Door_loglogQ1
+    rw [w474Door_Adoor_real]
     linarith
   -- the `1/X_d` term
   have hinv : 1 / wX ≤ Real.exp (-(10 : ℝ) ^ 44) := by
@@ -300,7 +94,7 @@ private lemma t0w_rows :
     have := calP_door_one_ge w474M; linarith
   have hP12 : ((calP (Adoor w474M) (3072 * w474M) 1 : ℕ) : ℝ)
       ≤ ((calP (Adoor w474M) (3072 * w474M) 2 : ℕ) : ℝ) := by
-    exact_mod_cast calP_door_one_le_two t0w_M_pos
+    exact_mod_cast calP_door_one_le_two w474Door_M_pos
   have hinv1 : 1 / ((calP (Adoor w474M) (3072 * w474M) 1 : ℕ) : ℝ)
       = Real.exp (-(((Adoor w474M : ℕ) : ℝ) * Real.log 2)) := by
     rw [← log_calP_door_one, Real.exp_neg, Real.exp_log hP1, one_div]
@@ -316,7 +110,7 @@ private lemma t0w_rows :
   have hw : Real.log wX * Real.exp (-(((Adoor w474M : ℕ) : ℝ) * Real.log 2))
       ≤ Real.exp (-(10 : ℝ) ^ 44) := by
     have hLe : Real.log wX = Real.exp (Real.log (Real.log wX)) := (Real.exp_log hL0).symm
-    rw [hLe, ← Real.exp_add, t0w_Adoor_real]
+    rw [hLe, ← Real.exp_add, w474Door_Adoor_real]
     apply Real.exp_le_exp.mpr
     linarith
   have hS0 : (0 : ℝ) ≤ 1 / ((calP (Adoor w474M) (3072 * w474M) 1 : ℕ) : ℝ)
@@ -357,17 +151,17 @@ private lemma t0w_rows :
 /-- The linear point's rows meet half the row-sum bound. -/
 private lemma t0w_L_rows :
     5760 * a2RowsSum_L w474LM w474Xd ≤ Real.log wX ^ (-(1 : ℝ) / 500) / 2 := by
-  have hM1 := t0w_L_M_pos
-  have hXd1 : 1 ≤ w474Xd := le_trans (by norm_num) t0w_Xd_ge
+  have hM1 := w474L_M_pos
+  have hXd1 : 1 ≤ w474Xd := le_trans (by norm_num) w474Door_Xd_ge
   rw [a2RowsSum_door_decomp_L hM1 hXd1, s15_a2Level1_L_exp hM1]
   have hXw : ((w474Xd : ℕ) : ℝ) = wX := rfl
   rw [hXw]
   clear hXw hXd1
   have hΛlo := w474_Λ_lo
   have hΛhi := w474_Λ_hi
-  have hL0 := t0w_L_pos
-  have hLΛ := t0w_L_ge
-  have hX0 : 0 < wX := by linarith [t0w_wX_ge]
+  have hL0 := w474Door_L_pos
+  have hLΛ := w474Door_L_ge
+  have hX0 : 0 < wX := by linarith [w474Door_wX_ge]
   have hl2 := Real.log_two_gt_d9
   have hl2' := Real.log_two_lt_d9
   have he := Real.exp_one_lt_d9
@@ -378,8 +172,8 @@ private lemma t0w_L_rows :
       ((calQK (AdoorL w474LM) (3072 * w474LM) w474LM 1 : ℕ) : ℝ))
       - (1 / 12) * ((AdoorL w474LM : ℕ) : ℝ) * Real.log 2) ≤ Real.exp (-(10 : ℝ) ^ 44) := by
     apply Real.exp_le_exp.mpr
-    have hLL := t0w_L_loglogQ1
-    rw [t0w_L_A_real]
+    have hLL := w474L_loglogQ1
+    rw [w474L_A_real]
     linarith
   -- the `1/X_d` term
   have hinv : 1 / wX ≤ Real.exp (-(10 : ℝ) ^ 44) := by
@@ -410,7 +204,7 @@ private lemma t0w_L_rows :
   have hw : Real.log wX * Real.exp (-(((AdoorL w474LM : ℕ) : ℝ) * Real.log 2))
       ≤ Real.exp (-(10 : ℝ) ^ 44) := by
     have hLe : Real.log wX = Real.exp (Real.log (Real.log wX)) := (Real.exp_log hL0).symm
-    rw [hLe, ← Real.exp_add, t0w_L_A_real]
+    rw [hLe, ← Real.exp_add, w474L_A_real]
     apply Real.exp_le_exp.mpr
     linarith
   have hS0 : (0 : ℝ) ≤ 1 / ((calP (AdoorL w474LM) (3072 * w474LM) 1 : ℕ) : ℝ)
@@ -452,64 +246,6 @@ end Scale
 
 /-! ## The gate list, generic in `X` -/
 
-/-- `T*(2X, log 2X) ≤ X/4` once `log X ≥ 8192`: `Tstar_two_mul_le_quarter`, read at `log X`. -/
-private lemma t0w_Tstar {X : ℝ} (hXpos : 0 < X) (hlogX : (8192 : ℝ) ≤ Real.log X) :
-    Tstar (2 * X) (Real.log (2 * X)) ≤ X / 4 := by
-  have h2Xpos : (0 : ℝ) < 2 * X := by linarith
-  have hlog2pos : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
-  have hlog2lt : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
-  have hu : Real.log (2 * X) = Real.log 2 + Real.log X :=
-    Real.log_mul (by norm_num) (by linarith)
-  set u : ℝ := Real.log (2 * X) with hudef
-  have hu8192 : (8192 : ℝ) ≤ u := by rw [hu]; linarith
-  have hupos : (0 : ℝ) < u := by linarith
-  set m : ℝ := Real.log u with hmdef
-  -- `m ≥ 8`, from `e⁸ < 8192`
-  have hexp8 : Real.exp 8 < 8192 := by
-    exact_mod_cast Salt.Tactic.exp_nat_lt_of_pow_lt 8 (by norm_num)
-  have hm8 : (8 : ℝ) ≤ m := by
-    rw [hmdef, ← Real.log_exp 8]
-    exact Real.log_le_log (Real.exp_pos _) (by linarith)
-  have hmpos : (0 : ℝ) < m := by linarith
-  -- `m ≤ 2(√u − 1)` and `√u ≥ 90`
-  have hs0 : (0 : ℝ) < Real.sqrt u := Real.sqrt_pos.mpr hupos
-  have hssq : Real.sqrt u * Real.sqrt u = u := Real.mul_self_sqrt hupos.le
-  have hs90 : (90 : ℝ) ≤ Real.sqrt u := by
-    have h1 : Real.sqrt 8100 ≤ Real.sqrt u := Real.sqrt_le_sqrt (by linarith)
-    have h2 : Real.sqrt 8100 = 90 := by
-      rw [show (8100 : ℝ) = 90 ^ 2 by norm_num, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 90)]
-    linarith
-  have hmsq : m ≤ 2 * (Real.sqrt u - 1) := by
-    have h1 : Real.log (Real.sqrt u) ≤ Real.sqrt u - 1 := Real.log_le_sub_one_of_pos hs0
-    have h2 : Real.log (Real.sqrt u) = Real.log u / 2 := Real.log_sqrt hupos.le
-    rw [hmdef]; linarith [h1, h2]
-  -- the arithmetic core
-  have hdiv : u / (4 * m) ≤ u / 32 :=
-    div_le_div_of_nonneg_left hupos.le (by norm_num) (by linarith)
-  have hcore : 4 * m + u / (4 * m) ≤ u - 3 * Real.log 2 := by
-    have hquad : 8 * Real.sqrt u + 3 * 0.6931471808 ≤ (31 / 32) * u := by
-      linarith only [hssq, hu, hlog2lt, hlog2pos, hlogX, sq_nonneg (√u - 90)]
-    linarith
-  -- the exponential form of `T*`
-  have hu4 : u ^ 4 = Real.exp (4 * m) := by
-    have hlogu4 : Real.log (u ^ 4) = 4 * m := by
-      rw [Real.log_pow, hmdef]; push_cast; ring
-    rw [← hlogu4, Real.exp_log (by positivity)]
-  have hrp : (2 * X) ^ (1 / (4 * m)) = Real.exp (u * (1 / (4 * m))) := by
-    rw [Real.rpow_def_of_pos h2Xpos, ← hudef]
-  have hTs : Tstar (2 * X) u = Real.exp (4 * m + u / (4 * m)) := by
-    unfold Tstar
-    rw [← hmdef, hu4, hrp, ← Real.exp_add, mul_one_div]
-  rw [hTs]
-  have hXq : X / 4 = Real.exp (u - 3 * Real.log 2) := by
-    have hlog4 : Real.log (X / 4) = u - 3 * Real.log 2 := by
-      rw [Real.log_div (by linarith) (by norm_num), hu,
-        show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, Real.log_pow]
-      push_cast; ring
-    rw [← hlog4, Real.exp_log (by linarith)]
-  rw [hXq]
-  exact Real.exp_le_exp.mpr hcore
-
 /-- **The gate list at `Kbox = 0`, `X₀w = 1`, `q = 1`** (`doorRowT0Gates_of_scale`), with
 `Xw = √X` and `Ddis = ⌈log X⌉₊`: from `log X ≥ 8192`, `log log X ≥ 10^40`,
 `log log log X ≤ 405` and a ceiling `10^36` on the mask. -/
@@ -546,7 +282,7 @@ theorem doorRowT0Gates_of_scale {X D : ℝ} (hX : 0 < X) (hL : 8192 ≤ Real.log
     have h5 : ((1 : ℕ) : ℝ) = 1 := Nat.cast_one
     rw [h4, h5]
     linarith
-  · have hT := t0w_Tstar hX hL
+  · have hT := Tstar_two_mul_le_quarter ((Real.exp_le_exp.mpr hL).trans_eq (Real.exp_log hX))
     have hseam : seamT0 X ≤ Real.log X := by
       unfold seamT0
       calc Real.log X ^ (1 / 45 : ℝ) ≤ Real.log X ^ (1 : ℝ) :=
@@ -588,30 +324,33 @@ def wT0LCcc : ℝ := (w474LM : ℝ) * Real.log wX ^ (-(1 : ℝ) / 500) / 23040
 theorem wT0Ccc_pos : 0 < wT0Ccc := by
   have hM : 0 < w474M := by unfold w474M; exact pow_pos (by norm_num) _
   unfold wT0Ccc
-  exact div_pos (mul_pos (Nat.cast_pos.mpr hM) (Real.rpow_pos_of_pos t0w_L_pos _)) (by norm_num)
+  exact div_pos (mul_pos (Nat.cast_pos.mpr hM) (Real.rpow_pos_of_pos w474Door_L_pos _))
+    (by norm_num)
 
 /-- `Ccc` at the linear point is positive. -/
 theorem wT0LCcc_pos : 0 < wT0LCcc := by
   have hM : 0 < w474LM := by unfold w474LM; exact pow_pos (by norm_num) _
   unfold wT0LCcc
-  exact div_pos (mul_pos (Nat.cast_pos.mpr hM) (Real.rpow_pos_of_pos t0w_L_pos _)) (by norm_num)
+  exact div_pos (mul_pos (Nat.cast_pos.mpr hM) (Real.rpow_pos_of_pos w474Door_L_pos _))
+    (by norm_num)
 
 private lemma t0w_gates_at {D : ℝ} (hD : D ≤ 10 ^ 36) :
     DoorRowT0Gates 0 1 1 wT0Ddis wX wT0Xw D := by
   have hlo := w474_Λ_lo
-  have hLge := t0w_L_ge
-  exact doorRowT0Gates_of_scale (by linarith [t0w_wX_ge]) (by linarith) (by linarith) t0w_logΛ hD
+  have hLge := w474Door_L_ge
+  exact doorRowT0Gates_of_scale (by linarith [w474Door_wX_ge]) (by linarith) (by linarith)
+    w474Door_logΛ hD
 
 /-! ## The new conjuncts at the base point -/
 
 /-- The gate list at the base point (`wDmask ≤ 2·2^116`). -/
 theorem wT0_c93 : DoorRowT0Gates 0 1 1 wT0Ddis wX wT0Xw wDmask :=
-  t0w_gates_at (le_trans t0w_Dmask_le (by norm_num))
+  t0w_gates_at (le_trans w474Door_Dmask_le (by norm_num))
 
 theorem wT0_c96 : (5760 * (a2RowsSum w474M w474Xd + wT0Ccc * (2 / (w474M : ℝ)))
     ≤ (Real.log wX) ^ (-(1 : ℝ) / 500)) := by
   unfold wT0Ccc
-  exact rowSum_ccc_half (Nat.cast_pos.mpr t0w_M_pos) t0w_rows
+  exact rowSum_ccc_half (Nat.cast_pos.mpr w474Door_M_pos) t0w_rows
 
 /-- The grade of the `DoorRowCarriedT0` witness: the envelope's own left side. -/
 def wT0B : ℝ := 8448 * (cfbC₁ wX (t0dC1 wCb)) ^ 2 * Real.exp (-(1 / Real.exp 1) * t0dM0 wX)
@@ -717,12 +456,12 @@ theorem wT0Join_c99 : (8448 * (cfbC₁ wX (t0dC1 wCb)) ^ 2
 
 /-- The gate list at the linear point (`wLDmask ≤ 400`). -/
 theorem wT0L_c93 : DoorRowT0Gates 0 1 1 wT0Ddis wX wT0Xw wLDmask :=
-  t0w_gates_at (le_trans t0w_L_Dmask_le (by norm_num))
+  t0w_gates_at (le_trans w474L_Dmask_le (by norm_num))
 
 theorem wT0L_c96 : (5760 * (a2RowsSum_L w474LM w474Xd + wT0LCcc * (2 / (w474LM : ℝ)))
     ≤ (Real.log wX) ^ (-(1 : ℝ) / 500)) := by
   unfold wT0LCcc
-  exact rowSum_ccc_half (Nat.cast_pos.mpr t0w_L_M_pos) t0w_L_rows
+  exact rowSum_ccc_half (Nat.cast_pos.mpr w474L_M_pos) t0w_L_rows
 
 /-- The grade of the `DoorRowCarriedT0_L` witness: the envelope's own left side. -/
 def wT0LB : ℝ := 8448 * (cfbC₁ wX (t0dC1_L wCb)) ^ 2 * Real.exp (-(1 / Real.exp 1) * t0dM0 wX)
