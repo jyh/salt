@@ -38,6 +38,7 @@ import Salt.MR.GatedWitnesses
 import Salt.MR.DoorRowCarriedWitness
 import Salt.MR.DoorRowCarriedSiblings
 import Salt.MR.DoorRowCarriedPoolW
+import Salt.MR.DoorRowCarriedLW
 import Salt.MR.FreeWitnesses
 import Salt.Maynard.FreeWitnesses
 import Salt.MR.FreeWitnessesRamp
