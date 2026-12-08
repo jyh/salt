@@ -1,7 +1,7 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `34ecdbb9` · source digest `f223a886a90f56f7` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `a672b5b0` · source digest `908872a5c1b97a16` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
@@ -528,7 +528,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.DoorCapBase` | OPEN | 3 | — |
 | `Salt.MR.DoorCapBasePerBlock_gk` | OPEN | 3 | — |
 | `Salt.MR.DoorFuseFrame_pool'_L` | OPEN | 3 | — · witness `Salt.MR.doorFuseFrame_pool'_L_witness` (Salt/MR/GatedWitnesses.lean:173) |
-| `Salt.MR.DoorRowCarried` | OPEN | 3 | — · witness `Salt.MR.doorRowCarried_witness` (Salt/MR/DoorRowCarriedWitness.lean:25) |
+| `Salt.MR.DoorRowCarried` | OPEN | 3 | — · witness `Salt.MR.doorRowCarried_witness` (Salt/MR/DoorRowCarriedWitness.lean:30) |
 | `Salt.MR.HalaszIntegersChi` | OPEN | 3 | — |
 | `Salt.MR.M4ChiBlockMeanSq` | OPEN | 3 | — |
 | `Salt.MR.M4ChiRowMeanSq` | OPEN | 3 | — · witness `Salt.MR.m4ChiRowMeanSq_four` (Salt/MR/VacuityWitnesses.lean:1944) |
