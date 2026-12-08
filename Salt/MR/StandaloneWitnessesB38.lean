@@ -23,7 +23,7 @@ import Salt.MR.ArcRegimeWeaken
 import Salt.MR.PortClose
 
 /-!
-# O114 inhabitants, batch 38: thirteen hypothesis bundles at their producers' points
+# O114 inhabitants, batch 38: fourteen hypothesis bundles at their producers' points
 
 PURELY ADDITIVE: no landed declaration is touched.
 
@@ -102,6 +102,21 @@ theorem s16CofactorSupply_LH_gk_witness :
   · have h := le_trans (le_max_right _ _) hT2
     rw [Nat.cast_one, Real.log_one]
     linarith
+
+/-- `S16CofactorSupply_gk` holds at `K = 0`, `C_q = 1`, `M = 1`, at the regime of
+`s16CofactorSupply_L_gk_witness`. At `M = 1` the landed door is the linear door:
+`Adoor 1 = 2 ^ 36 = AdoorL 1` (`Nat.log 2 1 = 0`), so `doorRowFloor 1 = doorRowFloorL 1`, every
+`SocketBase R 1` is a `SocketBaseL R 1`, and the two co-factor blocks read the same pieces. -/
+theorem s16CofactorSupply_gk_witness :
+    ∃ R : ChowlaRegime, R.eps = 1 / 500 ∧ S16CofactorSupply_gk 0 1 R 1 := by
+  obtain ⟨R, hReps, hsup⟩ := s16CofactorSupply_L_gk_witness
+  refine ⟨R, hReps, ?_⟩
+  have hA : Adoor 1 = AdoorL 1 := by simp [Adoor, AdoorL]
+  have hF : doorRowFloor 1 = doorRowFloorL 1 := by rw [doorRowFloor, doorRowFloorL, hA]
+  intro H L q j A s hb
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := hb
+  rw [hA]
+  exact hsup H L q j A s ⟨h1, h2, h3, h4, h5, h6, hF.symm.trans_le h7, h8⟩
 
 /-! ## The `M`-selection systems at a door `M = 2 ^ k` -/
 
@@ -624,7 +639,8 @@ theorem halaszPrimesChi_witness : ∃ C c T : ℝ, 0 < C ∧ 0 < c ∧ HalaszPri
 end Salt.MR
 
 #audit_axioms Salt.MR.regime_cofactor_b38 Salt.MR.s16CofactorSupply_L_gk_witness
-  Salt.MR.s16CofactorSupply_LH_gk_witness Salt.MR.log_two_mul_le_log_b38
+  Salt.MR.s16CofactorSupply_LH_gk_witness Salt.MR.s16CofactorSupply_gk_witness
+  Salt.MR.log_two_mul_le_log_b38
   Salt.MR.log_two_pow_cast_b38
   Salt.MR.neg_one_le_loglog_two_b38 Salt.MR.absorb_of_two_pow_b38 Salt.MR.hhead_half_b38
   Salt.MR.mSelect_of_pow_b38 Salt.MR.mSelect_witness Salt.MR.mSelect_gk_witness
