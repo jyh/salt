@@ -58,9 +58,9 @@ import headline_theorems as ht  # noqa: E402
 CONTROL = "Salt.Chen.count_bound_uniformK"
 
 # Baseline lines read by elaborated type as NOT chosen per point (O114 row 566's census, main 2d50a299): the
-# constant follows no data variable, or a limit stands inside its `∃`. Each key is a baseline key, path::name.
+# `∃` mentions none of the variables before it. A limit (`∃ A, Tendsto … (𝓝 A)`) is per point and is NOT listed.
+# Each key is a baseline key, path::name.
 NOT_PER_POINT = {
-    "Salt/HB/CrownTheorem1.lean::hbEulerLog_tendsto": "a Tendsto stands inside its ∃ (uniform by a limit)",
     "Salt/MR/FlatDoorStandoff.lean::s16_bandLaneWinL_holdsU_of_standoff": "its ∃ mentions no variable before it",
     "Salt/MR/FlatDoorStandoff.lean::xiCarveWidth_of_siegel_of_standoff": "its ∃ mentions no variable before it",
     "Salt/SW/StandoffGate.lean::not_fulcrum_siegelFree_SW": "its ∃ mentions no variable before it",
