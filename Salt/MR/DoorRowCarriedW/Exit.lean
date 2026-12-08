@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 -/
 import Salt.MR.DoorRowCarriedW.Window
+import Salt.MR.DoorRowCarriedW.Generic
 
 /-!
 # `DoorRowCarried` witness, the exit conjuncts at the point (O114)
@@ -145,88 +146,6 @@ private lemma w474Exit_gate {Y : ℝ} (hY : Real.exp 250 ≤ Real.log Y) :
   rw [Real.rpow_def_of_pos hLY0]
   linarith [Real.exp_le_exp.mpr h25]
 
-/-- **THE NEW CONSTANT LEMMA** (row 91): `4·cofkRConst Cb ≤ gradeCR2 Cb` at every `Cb ≥ 0`.
-With `C₁ = gradeAbsConstC (1/e) Cb`, the left side is `1492992·C₁ + 995328·C_far*₂ + 4479036`
-and the right `6e^{13}·C₁ + 12·C_far* + 12·C_far*₂ + 60`; it closes off `e^{13} ≥ 4·10^5`,
-`C₁ ≥ 50·C_far*₂` (`e^{48/e} ≥ e^{24/e}`, `(log 4 + 4)² ≤ 36`) and `C₁ ≥ 395136`
-(`rhsCSF ≥ 1`, `π ≤ 4`). -/
-private lemma w474Exit_const {Cb : ℝ} (hCb0 : 0 ≤ Cb) : 4 * cofkRConst Cb ≤ gradeCR2 Cb := by
-  -- `rhsCSF ≥ 1`
-  have hcpeel : 0 ≤ cpeel := by
-    rw [cpeel]; exact tsum_nonneg (fun p => by positivity)
-  have hlog4e : Real.log 4 = 2 * Real.log 2 := by
-    rw [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, Real.log_pow]; norm_num
-  have hlog4 : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
-  have hlog4le : Real.log 4 ≤ 2 := by rw [hlog4e]; linarith [Real.log_two_lt_d9]
-  have hCSF : 1 ≤ rhsCSF := by
-    rw [rhsCSF]
-    have h1 : 1 ≤ Real.exp (6 * Real.exp 3 * (1 + (Real.log 4 + 4))) :=
-      Real.one_le_exp (mul_nonneg (by positivity) (by linarith))
-    have h2 : 1 ≤ Real.exp (cpeel + (Real.log 4 + cpeel)) := Real.one_le_exp (by linarith)
-    exact one_le_mul_of_one_le_of_one_le h1 h2
-  -- the exponent `c = 1/e`
-  have he27 : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
-  have ht0 : (0 : ℝ) < 1 / Real.exp 1 := by positivity
-  have hc1 : 2 * (1 / Real.exp 1) < 1 := by
-    rw [mul_one_div, div_lt_one (by linarith)]; linarith
-  have hd0 : (0 : ℝ) < 1 - 2 * (1 / Real.exp 1) := by linarith
-  have hd1 : 1 - 2 * (1 / Real.exp 1) ≤ 1 := by linarith
-  have hpi0 : (0 : ℝ) < Real.pi := Real.pi_pos
-  have hpi : Real.pi ≤ 4 := by linarith [Real.pi_lt_d2]
-  have hpiinv : (1 : ℝ) / 4 ≤ 1 / Real.pi := one_div_le_one_div_of_le hpi0 hpi
-  have hE0 : (0 : ℝ) < Real.exp (24 / Real.exp 1) := Real.exp_pos _
-  have h2448 : 24 / Real.exp 1 ≤ 1 / Real.exp 1 * 48 := by
-    have h : 24 / Real.exp 1 = 24 * (1 / Real.exp 1) := by ring
-    rw [h]; nlinarith
-  have hEw : Real.exp (24 / Real.exp 1)
-      ≤ Real.exp (1 / Real.exp 1 * 48) / (1 - 2 * (1 / Real.exp 1)) := by
-    rw [le_div_iff₀ hd0]
-    have h1 : Real.exp (24 / Real.exp 1) ≤ Real.exp (1 / Real.exp 1 * 48) :=
-      Real.exp_le_exp.mpr h2448
-    nlinarith [mul_le_mul_of_nonneg_left hd1 hE0.le]
-  have hw : (1 : ℝ) ≤ Real.exp (1 / Real.exp 1 * 48) / (1 - 2 * (1 / Real.exp 1)) :=
-    le_trans (Real.one_le_exp (by positivity)) hEw
-  have hz : (1580544 : ℝ) ≤ 1580544 * (1 + Cb) := by nlinarith
-  -- `C₁ ≥ 395136`
-  have hC₁lo : (395136 : ℝ) ≤ gradeAbsConstC (1 / Real.exp 1) Cb := by
-    unfold gradeAbsConstC
-    have h1 : 1 / 4 * 1 ≤ 1 / Real.pi * rhsCSF :=
-      mul_le_mul hpiinv hCSF (by norm_num) (by positivity)
-    have h2 : 1 / 4 * 1 * 1 ≤ 1 / Real.pi * rhsCSF
-        * (Real.exp (1 / Real.exp 1 * 48) / (1 - 2 * (1 / Real.exp 1))) :=
-      mul_le_mul h1 hw (by norm_num) (by linarith)
-    have h3 : 1 / 4 * 1 * 1 * 1580544 ≤ 1 / Real.pi * rhsCSF
-        * (Real.exp (1 / Real.exp 1 * 48) / (1 - 2 * (1 / Real.exp 1)))
-        * (1580544 * (1 + Cb)) :=
-      mul_le_mul h2 hz (by norm_num) (by linarith)
-    linarith
-  -- `C₁ ≥ 50·C_far*₂`
-  have hA : (Real.log 4 + 4) ^ 2 ≤ 36 := by nlinarith
-  have hF : 50 * farCStar2 ≤ gradeAbsConstC (1 / Real.exp 1) Cb := by
-    have hK : (0 : ℝ) ≤ 1 / Real.pi * rhsCSF := by
-      exact mul_nonneg (by positivity) rhsCSF_pos.le
-    have hin : 36000 * Real.exp (24 / Real.exp 1) * (Real.log 4 + 4) ^ 2
-        ≤ Real.exp (1 / Real.exp 1 * 48) / (1 - 2 * (1 / Real.exp 1))
-          * (1580544 * (1 + Cb)) := by
-      have h1 := mul_le_mul hEw hz (by norm_num) (by linarith)
-      nlinarith [mul_le_mul_of_nonneg_left hA hE0.le]
-    have hl : 50 * farCStar2 = 1 / Real.pi * rhsCSF
-        * (36000 * Real.exp (24 / Real.exp 1) * (Real.log 4 + 4) ^ 2) := by
-      rw [farCStar2]; ring
-    have hr : gradeAbsConstC (1 / Real.exp 1) Cb = 1 / Real.pi * rhsCSF
-        * (Real.exp (1 / Real.exp 1 * 48) / (1 - 2 * (1 / Real.exp 1))
-          * (1580544 * (1 + Cb))) := by
-      rw [gradeAbsConstC]; ring
-    rw [hl, hr]
-    exact mul_le_mul_of_nonneg_left hin hK
-  -- the comparison
-  have he13 : (400000 : ℝ) ≤ Real.exp 13 := by
-    exact_mod_cast Salt.Tactic.le_exp_nat_of_le_pow 13 (by norm_num)
-  have hC0 : (0 : ℝ) ≤ gradeAbsConstC (1 / Real.exp 1) Cb := by linarith
-  have hprod := mul_le_mul_of_nonneg_left he13 hC0
-  rw [cofkRConst, cofkRSconst, gradeCR2, cSq]
-  nlinarith [farCStar_nonneg, farCStar2_nonneg]
-
 /-! ## The conjuncts -/
 
 theorem w474_c86 : ((0 : ℝ) ≤ wSW) := by
@@ -366,7 +285,7 @@ theorem w474_c90 : ((0 : ℝ) ≤ wRbar0) := by
 theorem w474_c91 : (4 * wRbar0 ≤ gradeCR2 wCb * (Real.log wX) ^ (-rho293)) := by
   obtain ⟨-, hL, -, -⟩ := w474Exit_scale
   have hL0 : (0 : ℝ) ≤ Real.log wX := le_trans (Real.exp_pos _).le hL
-  have hk := w474Exit_const w474_c46
+  have hk := four_cofkRConst_le_gradeCR2 w474_c46
   have h := mul_le_mul_of_nonneg_right hk (Real.rpow_nonneg hL0 (-rho293))
   rw [wRbar0]
   linarith
