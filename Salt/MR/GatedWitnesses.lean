@@ -1088,6 +1088,181 @@ theorem flatConditionalFormU_witness :
     (flat_road_generic_U _ _ _ (flat_doorL2_generic_U _ _ _ (flat_socket_generic_U _ _ _ hhead)))
     Awin hband)⟩
 
+/-! ### The flat H-family forms (batch b33)
+
+The road-exit, capstone and conditional hops of the shift-`h` lane in its flat families (`H`,
+`HG`, `HG_g12b`, `HG_g12b_band`, `HG_Z`), with the band family's `Ks`-windowed form and its rated
+terminal `V7RatedFormHG_g12b_band`. Each chain starts at that family's head witness in
+`Salt/MR/VacuityWitnesses.lean`, at the same point: `h = 1` on `xiH1 = bigXiH 1` with the payload
+`MRTDoorReceiptSet 1 xiH1` (`H`), `MRTDoorReceiptSetG 1 xiH1` (`HG`) or
+`MRTDoorReceiptSetG_g12b 1 xiH1` (`HG_g12b`, `HG_g12b_band`); the charge family `HG_Z` at
+`h = 1·1`, `ε = 1/500`, `c = 1`, `L = log (1·1)` on `xiAff101 = bigXiAffD 1 0 1`, its head
+`flatHeadFormHG_Z_witness` shrunk by `flatHeadFormHG_Z_at_grade` to the payload
+`MRTDoorReceiptSetG_Z (1·1) 1 xiAff101 (1/838400)`. The road-exit hop's arc supply is
+`nearRatTight_of_bigXiArcTight_H bigXiArcTight_twelve` on `bigXiH 1` and
+`nearRatTight_of_bigXiAffD bigXiArcTight_twelve` on `bigXiAffD 1 0 1`. The capstone, conditional
+and `Ks`-windowed forms take `Awin` and the band hypothesis from `s16_bandLaneWinLH_holdsU`, so
+those witnesses state `∃ Awin`. -/
+
+/-- `FlatRoadExitFormH` holds at `h = 1`, `P = MRTDoorReceiptSet 1 xiH1`:
+`flat_roadExit_generic_h` on the head `flatHeadFormH_witness`. -/
+theorem flatRoadExitFormH_witness : FlatRoadExitFormH 1 (MRTDoorReceiptSet 1 xiH1) :=
+  flat_roadExit_generic_h 1 one_pos (log_one_nat_le (by norm_num)) xiH1
+    (fun _ heps => nearRatTight_of_bigXiArcTight_H bigXiArcTight_twelve heps one_pos) _
+    flatHeadFormH_witness
+
+/-- `FlatCapstoneFormH` holds at `h = 1`, `P = MRTDoorReceiptSet 1 xiH1`:
+`flat_capstone_generic_h` after `flatRoadExitFormH_witness`, at the `Awin` of
+`s16_bandLaneWinLH_holdsU`. -/
+theorem flatCapstoneFormH_witness :
+    ∃ Awin : ℝ, FlatCapstoneFormH 1 Awin (MRTDoorReceiptSet 1 xiH1) := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinLH_holdsU 1 one_pos
+  exact ⟨Awin, flat_capstone_generic_h 1 one_pos (log_one_nat_le (by norm_num)) Awin hband _
+    flatRoadExitFormH_witness⟩
+
+/-- `FlatConditionalFormH` holds at `h = 1`, `P = MRTDoorReceiptSet 1 xiH1`:
+`flat_conditional_generic_h` after the capstone hop, at the `Awin` of
+`s16_bandLaneWinLH_holdsU`. -/
+theorem flatConditionalFormH_witness :
+    ∃ Awin : ℝ, FlatConditionalFormH 1 Awin (MRTDoorReceiptSet 1 xiH1) := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinLH_holdsU 1 one_pos
+  exact ⟨Awin, flat_conditional_generic_h 1 one_pos (log_one_nat_le (by norm_num)) Awin hband _
+    (flat_capstone_generic_h 1 one_pos (log_one_nat_le (by norm_num)) Awin hband _
+      flatRoadExitFormH_witness)⟩
+
+/-- `FlatRoadExitFormHG` holds at `h = 1`, `P = MRTDoorReceiptSetG 1 xiH1`:
+`flat_roadExit_generic_h_g` on the head `flatHeadFormHG_witness`. -/
+theorem flatRoadExitFormHG_witness : FlatRoadExitFormHG 1 (MRTDoorReceiptSetG 1 xiH1) :=
+  flat_roadExit_generic_h_g 1 one_pos (log_one_nat_le (by norm_num)) xiH1
+    (fun _ heps => nearRatTight_of_bigXiArcTight_H bigXiArcTight_twelve heps one_pos) _
+    flatHeadFormHG_witness
+
+/-- `FlatCapstoneFormHG` holds at `h = 1`, `P = MRTDoorReceiptSetG 1 xiH1`:
+`flat_capstone_generic_h_g` after `flatRoadExitFormHG_witness`, at the `Awin` of
+`s16_bandLaneWinLH_holdsU`. -/
+theorem flatCapstoneFormHG_witness :
+    ∃ Awin : ℝ, FlatCapstoneFormHG 1 Awin (MRTDoorReceiptSetG 1 xiH1) := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinLH_holdsU 1 one_pos
+  exact ⟨Awin, flat_capstone_generic_h_g 1 one_pos (log_one_nat_le (by norm_num)) Awin hband _
+    flatRoadExitFormHG_witness⟩
+
+/-- `FlatConditionalFormHG` holds at `h = 1`, `P = MRTDoorReceiptSetG 1 xiH1`:
+`flat_conditional_generic_h_g` after the capstone hop, at the `Awin` of
+`s16_bandLaneWinLH_holdsU`. -/
+theorem flatConditionalFormHG_witness :
+    ∃ Awin : ℝ, FlatConditionalFormHG 1 Awin (MRTDoorReceiptSetG 1 xiH1) := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinLH_holdsU 1 one_pos
+  exact ⟨Awin, flat_conditional_generic_h_g 1 one_pos (log_one_nat_le (by norm_num)) Awin hband _
+    (flat_capstone_generic_h_g 1 one_pos (log_one_nat_le (by norm_num)) Awin hband _
+      flatRoadExitFormHG_witness)⟩
+
+/-- `FlatRoadExitFormHG_g12b` holds at `h = 1`, `P = MRTDoorReceiptSetG_g12b 1 xiH1`:
+`flat_roadExit_generic_h_g12b` on the head `flatHeadFormHG_g12b_witness`. -/
+theorem flatRoadExitFormHG_g12b_witness :
+    FlatRoadExitFormHG_g12b 1 (MRTDoorReceiptSetG_g12b 1 xiH1) :=
+  flat_roadExit_generic_h_g12b 1 one_pos (log_one_nat_le (by norm_num)) xiH1
+    (fun _ heps => nearRatTight_of_bigXiArcTight_H bigXiArcTight_twelve heps one_pos) _
+    flatHeadFormHG_g12b_witness
+
+/-- `FlatCapstoneFormHG_g12b` holds at `h = 1`, `P = MRTDoorReceiptSetG_g12b 1 xiH1`:
+`flat_capstone_generic_h_g12b` after `flatRoadExitFormHG_g12b_witness`, at the `Awin` of
+`s16_bandLaneWinLH_holdsU`. -/
+theorem flatCapstoneFormHG_g12b_witness :
+    ∃ Awin : ℝ, FlatCapstoneFormHG_g12b 1 Awin (MRTDoorReceiptSetG_g12b 1 xiH1) := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinLH_holdsU 1 one_pos
+  exact ⟨Awin, flat_capstone_generic_h_g12b 1 one_pos (log_one_nat_le (by norm_num)) Awin hband
+    _ flatRoadExitFormHG_g12b_witness⟩
+
+/-- `FlatConditionalFormHG_g12b` holds at `h = 1`, `P = MRTDoorReceiptSetG_g12b 1 xiH1`:
+`flat_conditional_generic_h_g12b` after the capstone hop, at the `Awin` of
+`s16_bandLaneWinLH_holdsU`. -/
+theorem flatConditionalFormHG_g12b_witness :
+    ∃ Awin : ℝ, FlatConditionalFormHG_g12b 1 Awin (MRTDoorReceiptSetG_g12b 1 xiH1) := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinLH_holdsU 1 one_pos
+  exact ⟨Awin, flat_conditional_generic_h_g12b 1 one_pos (log_one_nat_le (by norm_num)) Awin
+    hband _ (flat_capstone_generic_h_g12b 1 one_pos (log_one_nat_le (by norm_num)) Awin hband _
+      flatRoadExitFormHG_g12b_witness)⟩
+
+/-- `FlatRoadExitFormHG_g12b_band` holds at `h = 1`, `P = MRTDoorReceiptSetG_g12b 1 xiH1`:
+`flat_roadExit_generic_h_g12b_band` on the head `flatHeadFormHG_g12b_band_witness`. -/
+theorem flatRoadExitFormHG_g12b_band_witness :
+    FlatRoadExitFormHG_g12b_band 1 (MRTDoorReceiptSetG_g12b 1 xiH1) :=
+  flat_roadExit_generic_h_g12b_band 1 one_pos (log_one_nat_le (by norm_num)) xiH1
+    (fun _ heps => nearRatTight_of_bigXiArcTight_H bigXiArcTight_twelve heps one_pos) _
+    flatHeadFormHG_g12b_band_witness
+
+/-- `FlatCapstoneFormHG_g12b_band` holds at `h = 1`, `P = MRTDoorReceiptSetG_g12b 1 xiH1`:
+`flat_capstone_generic_h_g12b_band` after `flatRoadExitFormHG_g12b_band_witness`, at the `Awin`
+of `s16_bandLaneWinLH_holdsU`. -/
+theorem flatCapstoneFormHG_g12b_band_witness :
+    ∃ Awin : ℝ, FlatCapstoneFormHG_g12b_band 1 Awin (MRTDoorReceiptSetG_g12b 1 xiH1) := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinLH_holdsU 1 one_pos
+  exact ⟨Awin, flat_capstone_generic_h_g12b_band 1 one_pos (log_one_nat_le (by norm_num)) Awin
+    hband _ flatRoadExitFormHG_g12b_band_witness⟩
+
+/-- `FlatConditionalFormHG_g12b_band` holds at `h = 1`, `P = MRTDoorReceiptSetG_g12b 1 xiH1`:
+`flat_conditional_generic_h_g12b_band` after the capstone hop, at the `Awin` of
+`s16_bandLaneWinLH_holdsU`. -/
+theorem flatConditionalFormHG_g12b_band_witness :
+    ∃ Awin : ℝ, FlatConditionalFormHG_g12b_band 1 Awin (MRTDoorReceiptSetG_g12b 1 xiH1) := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinLH_holdsU 1 one_pos
+  exact ⟨Awin, flat_conditional_generic_h_g12b_band 1 one_pos (log_one_nat_le (by norm_num)) Awin
+    hband _ (flat_capstone_generic_h_g12b_band 1 one_pos (log_one_nat_le (by norm_num)) Awin
+      hband _ flatRoadExitFormHG_g12b_band_witness)⟩
+
+/-- `FlatKswinFormHG_g12b_band` holds at `h = 1`, `P = MRTDoorReceiptSetG_g12b 1 xiH1`:
+`flat_kswin_generic_h_g12b_band` after the conditional hop, at the `Awin` of
+`s16_bandLaneWinLH_holdsU`. -/
+theorem flatKswinFormHG_g12b_band_witness :
+    ∃ Awin : ℝ, FlatKswinFormHG_g12b_band 1 Awin (MRTDoorReceiptSetG_g12b 1 xiH1) := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinLH_holdsU 1 one_pos
+  exact ⟨Awin, flat_kswin_generic_h_g12b_band 1 one_pos (log_one_nat_le (by norm_num)) Awin hband
+    _ (flat_conditional_generic_h_g12b_band 1 one_pos (log_one_nat_le (by norm_num)) Awin hband _
+      (flat_capstone_generic_h_g12b_band 1 one_pos (log_one_nat_le (by norm_num)) Awin hband _
+        flatRoadExitFormHG_g12b_band_witness))⟩
+
+/-- `V7RatedFormHG_g12b_band` holds at `h = 1`, `P = MRTDoorReceiptSetG_g12b 1 xiH1`, `A₀ = 0`:
+`flat_chain_generic_h_g12b_band` on the head `flatHeadFormHG_g12b_band_witness`. -/
+theorem v7RatedFormHG_g12b_band_witness :
+    V7RatedFormHG_g12b_band 1 (MRTDoorReceiptSetG_g12b 1 xiH1) 0 :=
+  flat_chain_generic_h_g12b_band 1 one_pos (log_one_nat_le (by norm_num)) xiH1
+    (fun _ heps => nearRatTight_of_bigXiArcTight_H bigXiArcTight_twelve heps one_pos) _
+    flatHeadFormHG_g12b_band_witness 0
+
+/-- `FlatRoadExitFormHG_Z` holds at `h = 1·1`, `ε = 1/500`, `c = 1`, `L = log (1·1)`,
+`P = MRTDoorReceiptSetG_Z (1·1) 1 xiAff101 (1/838400)`: `flat_roadExit_generic_h_Z` on the head
+`flatHeadFormHG_Z_witness` shrunk to that grade by `flatHeadFormHG_Z_at_grade`. -/
+theorem flatRoadExitFormHG_Z_witness :
+    FlatRoadExitFormHG_Z (1 * 1) (1 / 500) 1 (Real.log ((1 * 1 : ℕ) : ℝ))
+      (MRTDoorReceiptSetG_Z (1 * 1) 1 xiAff101 (1 / 838400)) := by
+  have hhead := flatHeadFormHG_Z_at_grade flatHeadFormHG_Z_witness (ρt := 1 / 838400)
+    (by norm_num) (by norm_num)
+  exact flat_roadExit_generic_h_Z (1 * 1) (by norm_num) (1 / 500) 1 (Real.log ((1 * 1 : ℕ) : ℝ))
+    xiAff101
+    (fun _ heps => nearRatTight_of_bigXiAffD (a := 1) (b := 0) (h := 1) bigXiArcTight_twelve heps
+      one_pos one_pos) _ hhead
+
+/-- `FlatCapstoneFormHG_Z` holds at `h = 1·1`, `ε = 1/500`, `c = 1`, `L = log (1·1)`,
+`P = MRTDoorReceiptSetG_Z (1·1) 1 xiAff101 (1/838400)`: `flat_capstone_generic_h_Z` after
+`flatRoadExitFormHG_Z_witness`, at the `Awin` of `s16_bandLaneWinLH_holdsU`. -/
+theorem flatCapstoneFormHG_Z_witness :
+    ∃ Awin : ℝ, FlatCapstoneFormHG_Z (1 * 1) (1 / 500) 1 (Real.log ((1 * 1 : ℕ) : ℝ)) Awin
+      (MRTDoorReceiptSetG_Z (1 * 1) 1 xiAff101 (1 / 838400)) := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinLH_holdsU (1 * 1) (by norm_num)
+  exact ⟨Awin, flat_capstone_generic_h_Z (1 * 1) (by norm_num) (1 / 500) 1
+    (Real.log ((1 * 1 : ℕ) : ℝ)) Awin hband _ flatRoadExitFormHG_Z_witness⟩
+
+/-- `FlatConditionalFormHG_Z` holds at `h = 1·1`, `ε = 1/500`, `c = 1`, `L = log (1·1)`,
+`P = MRTDoorReceiptSetG_Z (1·1) 1 xiAff101 (1/838400)`: `flat_conditional_generic_h_Z` after the
+capstone hop, at the `Awin` of `s16_bandLaneWinLH_holdsU`. -/
+theorem flatConditionalFormHG_Z_witness :
+    ∃ Awin : ℝ, FlatConditionalFormHG_Z (1 * 1) (1 / 500) 1 (Real.log ((1 * 1 : ℕ) : ℝ)) Awin
+      (MRTDoorReceiptSetG_Z (1 * 1) 1 xiAff101 (1 / 838400)) := by
+  obtain ⟨Awin, -, hband⟩ := s16_bandLaneWinLH_holdsU (1 * 1) (by norm_num)
+  exact ⟨Awin, flat_conditional_generic_h_Z (1 * 1) (by norm_num) (1 / 500) 1
+    (Real.log ((1 * 1 : ℕ) : ℝ)) Awin hband _ (flat_capstone_generic_h_Z (1 * 1) (by norm_num)
+      (1 / 500) 1 (Real.log ((1 * 1 : ℕ) : ℝ)) Awin hband _ flatRoadExitFormHG_Z_witness)⟩
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -1125,3 +1300,15 @@ end Salt.MR
 #audit_axioms Salt.MR.flatSocketFormU_witness Salt.MR.flatDoorL2FormU_witness
 #audit_axioms Salt.MR.flatRoadFormU_witness Salt.MR.flatCapstoneFormU_witness
 #audit_axioms Salt.MR.flatConditionalFormU_witness
+#audit_axioms Salt.MR.flatRoadExitFormH_witness Salt.MR.flatCapstoneFormH_witness
+#audit_axioms Salt.MR.flatConditionalFormH_witness
+#audit_axioms Salt.MR.flatRoadExitFormHG_witness Salt.MR.flatCapstoneFormHG_witness
+#audit_axioms Salt.MR.flatConditionalFormHG_witness
+#audit_axioms Salt.MR.flatRoadExitFormHG_g12b_witness Salt.MR.flatCapstoneFormHG_g12b_witness
+#audit_axioms Salt.MR.flatConditionalFormHG_g12b_witness
+#audit_axioms Salt.MR.flatRoadExitFormHG_g12b_band_witness
+#audit_axioms Salt.MR.flatCapstoneFormHG_g12b_band_witness
+#audit_axioms Salt.MR.flatConditionalFormHG_g12b_band_witness
+#audit_axioms Salt.MR.flatKswinFormHG_g12b_band_witness Salt.MR.v7RatedFormHG_g12b_band_witness
+#audit_axioms Salt.MR.flatRoadExitFormHG_Z_witness Salt.MR.flatCapstoneFormHG_Z_witness
+#audit_axioms Salt.MR.flatConditionalFormHG_Z_witness
