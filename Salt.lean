@@ -54,3 +54,4 @@ import Salt.MR.DoorFuseFrameKillL
 import Salt.MR.DoorFuseFrameReach
 import Salt.MR.DoorFuseFrameTerminals
 import Salt.MR.S15SupplyVacuity
+import Salt.MR.StandaloneWitnessesB36
