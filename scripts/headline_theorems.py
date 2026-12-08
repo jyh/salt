@@ -326,7 +326,9 @@ def fleet_audit_path() -> str | None:
     the wrapper itself names (read from the wrapper, so no path is written here). The wrapper is the
     one the Lean route takes (`scripts/salt_route.py`): from a LINKED worktree with no wrapper beside
     it, the main checkout's, which is where that worktree's runs are recorded."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
     from salt_route import audit_log_path
     return audit_log_path(REPO)
 

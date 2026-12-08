@@ -264,7 +264,10 @@ def _self_test_inner() -> int:
             os.environ["SALTBUILD_AUDITLOG"] = "/set/by/env.log"
             arm("audit_log_path: $SALTBUILD_AUDITLOG overrides the wrapper's default", audit_log_path(far) == "/set/by/env.log")
             del os.environ["SALTBUILD_AUDITLOG"]
-            arm("audit_log_path: no wrapper anywhere -> None", audit_log_path(repo) is None)
+            # `deep` has no sibling wrapper and is no repository, so lean_wrapper reads None there and the
+            # `w is None` branch is the one taken (`repo`'s sibling was re-planted executable above).
+            arm("audit_log_path: no wrapper anywhere -> None (the bare branch, not a wrapper naming no default)",
+                lean_wrapper(deep) is None and audit_log_path(deep) is None)
         finally:
             os.environ.pop("SALTBUILD_AUDITLOG", None)
             if saved_al is not None:
