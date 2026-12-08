@@ -36,6 +36,7 @@ import Salt.MR.VacuityWitnesses
 import Salt.MR.DoorFailsWitnesses
 import Salt.MR.GatedWitnesses
 import Salt.MR.DoorRowCarriedWitness
+import Salt.MR.DoorRowCarriedSiblings
 import Salt.MR.FreeWitnesses
 import Salt.Maynard.FreeWitnesses
 import Salt.MR.FreeWitnessesRamp
