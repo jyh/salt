@@ -1,7 +1,7 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `fcb24c7a` · source digest `f645c1fcbf9ad02d` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `3d73b99c` · source digest `a6526828afd6ab20` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|---|---|
 | 27 | 25 | 9221 | 9166 | 9164 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 23826 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 23834 · corpus Prop-valued names (the hypothesis universe): 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 39 (unconditional 38, conditional 1).
 
@@ -735,9 +735,9 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `Salt.Chen.S2set_subset_primesInWindow` | Salt/Chen/CountClose.lean:66 | sieves |
 | `Salt.Chen.S1set_subset_insert` | Salt/Chen/CountClose.lean:91 | sieves |
 | `Salt.Chen.tail187_integral_le` | Salt/Chen/CountClose.lean:129 | sieves |
-| `Salt.Chen.tripleSum_le_weighted_pairSum'` ·free-constant | Salt/Chen/CountFinal.lean:172 | sieves |
-| `Salt.Chen.weightedPairSum'_le_cbar` | Salt/Chen/CountFinal.lean:399 | sieves |
-| `Salt.Chen.tripleSum_le_cbar_final` ·free-constant | Salt/Chen/CountFinal.lean:555 | sieves |
+| `Salt.Chen.tripleSum_le_weighted_pairSum'` ·free-constant | Salt/Chen/CountFinal.lean:177 | sieves |
+| `Salt.Chen.weightedPairSum'_le_cbar` | Salt/Chen/CountFinal.lean:404 | sieves |
+| `Salt.Chen.tripleSum_le_cbar_final` ·free-constant | Salt/Chen/CountFinal.lean:560 | sieves |
 | `Salt.Chen.tripleSumW_equidist` | Salt/Chen/CountW.lean:635 | sieves |
 | `Salt.Chen.tripleSum_le_cbar_final_W` ·free-constant | Salt/Chen/CountW.lean:693 | sieves |
 | `Salt.Chen.hBJS_antitone` | Salt/Chen/DecayMass.lean:51 | sieves |
@@ -1209,9 +1209,9 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `Salt.Chen.stripSum_le` | Salt/Chen/WeightTrivia.lean:188 | sieves |
 | `Salt.Chen.chen_weight_le_indicator` | Salt/Chen/WeightTrivia.lean:373 | sieves |
 | `Salt.Chen.per_pair_weighted_le` | Salt/Chen/WeightedCount.lean:121 | sieves |
-| `Salt.Chen.tripleSum_le_weighted_pairSum` ·free-constant | Salt/Chen/WeightedCount.lean:325 | sieves |
-| `Salt.Chen.cbar_inner_integral` | Salt/Chen/WeightedCount.lean:377 | sieves |
-| `Salt.Chen.cbar_eq_double_integral` | Salt/Chen/WeightedCount.lean:441 | sieves |
+| `Salt.Chen.tripleSum_le_weighted_pairSum` ·free-constant | Salt/Chen/WeightedCount.lean:332 | sieves |
+| `Salt.Chen.cbar_inner_integral` | Salt/Chen/WeightedCount.lean:384 | sieves |
+| `Salt.Chen.cbar_eq_double_integral` | Salt/Chen/WeightedCount.lean:448 | sieves |
 | `Salt.Chen.apDiscBilinCutoff_orthogonality` | Salt/Chen/WindowBV.lean:106 | sieves, characters |
 | `Salt.Chen.norm_apDiscBilinCutoff_le` | Salt/Chen/WindowBV.lean:184 | sieves, characters |
 | `Salt.Chen.cutoffTwist_energy_le` | Salt/Chen/WindowBV.lean:218 | sieves, characters |
