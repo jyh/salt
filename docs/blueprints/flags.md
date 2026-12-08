@@ -25760,21 +25760,26 @@ shapes. (a) Six export their constants (`∃ … Ccc … Kbox …, 0 < Ccc ∧ �
 register under a `∀` over the window lengths `H`, the moduli, the blocks `i < k`, the characters,
 the lengths `doorRowFloor M ≤ j ≤ Nat.log 2 H` and the shifts: `m4_wave_closed_coprime_discharged`
 and its `_False` twin (`M4Collapse`), `m4_wave_closed_T0_discharged` (`M4T0Discharge`),
-`m4_rowDatum_dilated`, `m4_wave_collapsed` and its `_False` twin (`M4BaseNarrow`). Their existential
-is met by `Ccc := 1`, `Kbox := 0`, so none of them promises the small `Ccc` its proof uses. At those
-constants the `∀`-hypothesis is FALSE wherever its range is inhabited and TRUE WITH NO CONTENT where
-the range is empty; it carries content nowhere. The `j`-range is inhabited only when
+`m4_rowDatum_dilated`, `m4_wave_collapsed` and its `_False` twin (`M4BaseNarrow`). Their exported
+constraints admit `Ccc := 1`, `Kbox := 0`, so none of them promises the small `Ccc` its proof uses.
+At those constants the `∀`-hypothesis is FALSE wherever its range is inhabited and TRUE WITH NO
+CONTENT where the range is empty; it carries content nowhere. The `j`-range is inhabited only when
 `Nat.log 2 H ≥ doorRowFloor M = M·Adoor M ≥ 2^36·M` for some `H` in range, and `k ≥ 1`; which
 regimes meet that, and whether another hypothesis forces it, is not read here. (b) One takes the
-same `∀` with its constants universally bound: `m4_register_forces_endpoint_interval` (`M4Spine`).
-(c) Two take the register at one instance with `Ccc` universally bound: `doorRowCarriedT0_endpoint`
-(`M4Spine`) and the bridge `doorRowCarried_of_t0free` (`M4T0Discharge`). For (b) and (c) the lemma
-says their hypothesis is empty at `Ccc ≥ 10⁻⁸` (on (b)'s inhabited ranges); below that it says
-nothing.
+dilated `∀` (`m4_rowDatum_dilated`'s form) with its constants universally bound:
+`m4_register_forces_endpoint_interval` (`M4Spine`). (c) Two take the register at one instance with
+`Ccc` universally bound: `doorRowCarriedT0_endpoint` (`M4Spine`) and the bridge
+`doorRowCarried_of_t0free` (`M4T0Discharge`). For (b) and (c) the lemma says their hypothesis is
+empty at `Kbox ≥ 0` and `Ccc ≥ 10⁻⁸` (on (b)'s inhabited ranges; `doorRowCarried_of_t0free` exports
+the first); elsewhere it says nothing.
 
-What is not covered. The `_gk`, `_L` and `_L_gk` twins of the register carry the same ε-window, row
-sum, mask and 700-threshold conjuncts by reading (the `_gk` lines by needle); this lemma does not
-prove them empty. The base register `DoorRowCarried` is not touched (its mask floor's factor is 32).
+What is not covered. Eleven other registers are T0 forms. The `_gk`, `_L` and `_L_gk` twins carry
+the same ε-window, row sum, mask and 700-threshold conjuncts by reading (the `_gk` lines by
+needle). The eight pooled and joined registers (`DoorRowCarriedT0Pool`, `DoorRowCarriedT0Join` and
+their `_gk`, `_L`, `_L_gk` forms) differ on exactly the two conjuncts this proof uses: their
+`ε`-window keeps `8640 ≤ (log X)^ε` but drops `ε ≤ θ₂₉₃ − 1/500`, and their row sum is bounded by an
+inner `π₀`, not by `(log X)^{−1/500}` (`DoorRowCarriedT0Pool`, read). The lemma proves none of the
+eleven empty. The base register `DoorRowCarried` is not touched (its mask floor's factor is 32).
 
 What stands. No statement was altered. Re-stating a consumer (a constant bound, a smaller `Ccc`, a
 different threshold) is a statement change: Fable/human tier.
