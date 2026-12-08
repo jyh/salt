@@ -161,7 +161,7 @@ theorem piLevel_witness : PiLevel (1 / 2) := by
       _ ≤ Csm * t := mul_le_mul_of_nonneg_right hsingle ht0
       _ ≤ max (C + 1) Csm * t := mul_le_mul_of_nonneg_right (le_max_right _ _) ht0
 
-/-! ## The affine log-Chowla failure Prop -/
+/-! ## The affine failure predicate at a finite window -/
 
 /-- `logChowlaFailsAff` holds at `(a, b, h, ε, x, ω) = (1, 0, 1, 1/5, 8, 8)`: at `(1, 0)` it is
 the landed shift-`1` Prop (`logChowlaFailsAff_one_zero`), the window sum is `-121/280`
