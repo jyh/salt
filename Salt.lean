@@ -55,3 +55,6 @@ import Salt.MR.DoorFuseFrameKillL
 import Salt.MR.DoorFuseFrameReach
 import Salt.MR.DoorFuseFrameTerminals
 import Salt.MR.S15SupplyVacuity
+import Salt.MR.A2FrameVacuity
+import Salt.MR.StandaloneWitnessesB39
+import Salt.MR.A2Frame3W
