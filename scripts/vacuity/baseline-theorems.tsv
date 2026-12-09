@@ -33,7 +33,6 @@ tyHash	name
 863448072	FiniteRange.zsmul
 1282042196	FiniteRange.zsmul'
 1136944093	GEH_min_antitone
-170705884	GEH_min_implies_pointwise
 3616753746	GehAnchor.anchorCoeff
 2709984212	GehAnchor.anchorSW
 87888020	GehAnchor.anchor_modulus_absorb
@@ -5924,10 +5923,6 @@ tyHash	name
 2003423940	Salt.MR.doorFuseFrame_pool'_of_gates_const_pos
 3297704525	Salt.MR.doorFuseFrame_pool'_of_gates_const_pos_L_gk
 3402707590	Salt.MR.doorFuseFrame_pool'_of_gates_const_pos_gk
-2673781972	Salt.MR.doorFuseFrame_pool'_of_gates_decay
-3563054011	Salt.MR.doorFuseFrame_pool'_of_gates_decay_L
-2404635244	Salt.MR.doorFuseFrame_pool'_of_gates_decay_L_gk
-377990623	Salt.MR.doorFuseFrame_pool'_of_gates_decay_gk
 2056632232	Salt.MR.doorFuseFrame_pool'_of_gates_gk
 4083277081	Salt.MR.doorFuseFrame_reEps
 3939641499	Salt.MR.doorFuseFrame_reEps_gk
@@ -7211,7 +7206,6 @@ tyHash	name
 2740774487	Salt.MR.lam_modEq_indicator_eq_lamChi_sum
 3146899021	Salt.MR.lambdaChiSummatory_holds_gated
 2441864334	Salt.MR.lambdaChiSummatory_of_carve
-2230923891	Salt.MR.lambdaChiSummatory_of_carve_and_principal
 3488877583	Salt.MR.lambdaChiSummatory_of_carve_and_zetaShallow
 3968091138	Salt.MR.lambdaLin_LSeriesSummable
 209075396	Salt.MR.lambdaLin_norm_le

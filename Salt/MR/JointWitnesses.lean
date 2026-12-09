@@ -1,0 +1,271 @@
+/-
+Copyright (c) 2026 Jason Hickey. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Jason Hickey, Claude
+-/
+import Salt.Tactic.AuditAxioms
+import Salt.MR.GatedWitnesses
+
+/-!
+# Joint points for six multi-bundle theorems, and `EH 0`, `GEH_min 0` (O114)
+
+Each theorem named `…_at` below USES one theorem of the corpus at a point where all of its
+hypotheses hold together, in the sense of `Salt/MR/VacuityWitnesses.lean`
+(`cofactorSocket_trivial_at`): the use shows that the hypotheses are jointly satisfiable, and
+nothing more.
+
+| theorem used | the point |
+|---|---|
+| `lambdaChiSummatory_of_carve_and_principal` | `H₀` from `xiCarveWidth_of_siegel`, `A = 1` |
+| `doorFuseFrame_pool'_of_gates_decay` ×4 | `M = 2`, `j = 2^64`, `X_d = 2^{4j}`, `C_s = ε = 0` |
+| `GEH_min_implies_pointwise` | `θ = 0`, `ε = 1/4`, `A = 1`, `k = 0`, `α = β = 0`, `N = M = 1` |
+
+The four decay rows are the plain theorem and its `_gk`, `_L` and `_L_gk` twins (at `K = 1`),
+with `j = doorRowFloorL 16384`.
+
+## Level zero
+`EH θ` sums the prime discrepancy over the moduli `q ≤ x^θ`, and `GEH_min θ` sums a sequence
+discrepancy over `q ≤ x^θ/(log x)^B`. At `θ = 0` (with `B = 0`) only `q = 1` enters. Every
+integer lies in the one residue class mod `1` and `φ(1) = 1`, so the discrepancy there is `0`
+(`maxDiscrepancy_one`, `seqDiscrepancy_one`). Hence `EH 0` and `GEH_min 0` hold with constant `0`
+(`EH_zero`, `GEH_min_zero`). They are degenerate on purpose: each shows only that its family is
+not empty, and says nothing about any positive level.
+
+## The decaying pool
+At `X_d = 2^{4j}` with `2^40 ≤ j ≤ 2^64`, `log X_d = 4j·log 2` lies in `[10^10, 2^66]`. So:
+- `decayPool X_d = e^{−θ₂₉₃·log log X_d} ≥ 1 − θ₂₉₃·66·log 2 ≥ 1/2` (`θ₂₉₃ ≤ 1/100`);
+- the endpoint slot holds (`endpt_at_decayPool`);
+- `(log X_d)^{1 − 1/500 − θ₂₉₃} ≥ (2^24)^{1/2} = 4096`.
+
+The level-1 and `p²` slots of the three-slot gate do not read `X_d`. At `M = 2` they hold for
+the constant pool `constPool 1 frameRegime.Hhi ≤ 1/2` (`gRowsZeroGate''_witness` and its
+twins), and so for any pool of at least `1/2`.
+-/
+
+namespace Salt.MR
+
+/-! ## Level zero -/
+
+/-- At `q = 1` the prime-counting discrepancy is `0`: every prime is `≡ 0 (mod 1)`, and
+`φ(1) = 1`. -/
+theorem maxDiscrepancy_one (x : ℕ) : maxDiscrepancy x 1 = 0 := by
+  refine le_antisymm ?_ (maxDiscrepancy_nonneg x 1)
+  unfold maxDiscrepancy
+  rw [dif_neg one_ne_zero]
+  refine Finset.sup'_le _ _ (fun a ha => ?_)
+  have ha0 : a = 0 := by
+    have h := (Finset.mem_filter.mp ha).1
+    rw [Finset.mem_range] at h
+    omega
+  subst ha0
+  simp
+
+/-- **`EH 0`**: the level-zero instance, with constant `0`. -/
+theorem EH_zero : EH 0 := by
+  intro A _hA
+  refine ⟨0, fun x _hx => ?_⟩
+  have hfl : ⌊(x : ℝ) ^ (0 : ℝ)⌋₊ = 1 := by
+    rw [Real.rpow_zero, Nat.floor_one]
+  rw [hfl, Finset.Icc_self, Finset.sum_singleton, maxDiscrepancy_one]
+  simp
+
+/-- At `q = 1` the sequence discrepancy is `0`, for every weight. -/
+theorem seqDiscrepancy_one (f : ℕ → ℝ) (y : ℕ) : seqDiscrepancy f y 1 = 0 := by
+  refine le_antisymm ?_ (seqDiscrepancy_nonneg f y 1)
+  unfold seqDiscrepancy
+  rw [dif_neg one_ne_zero]
+  refine Finset.sup'_le _ _ (fun a ha => ?_)
+  have ha0 : a = 0 := by
+    have h := (Finset.mem_filter.mp ha).1
+    rw [Finset.mem_range] at h
+    omega
+  subst ha0
+  simp [Nat.mod_one]
+
+/-- **`GEH_min 0`**: the level-zero instance, with haircut `B = 0` and constant `0`. -/
+theorem GEH_min_zero : GEH_min 0 := by
+  intro ε A _hε _hA k j KF
+  refine ⟨0, 0, le_refl 0, fun α β N M _ _ _ x y _hx _ _ _ _ _ _ _ => ?_⟩
+  have hfl : ⌊(x : ℝ) ^ (0 : ℝ) / Real.log x ^ (0 : ℝ)⌋₊ = 1 := by
+    rw [Real.rpow_zero, Real.rpow_zero, div_one, Nat.floor_one]
+  rw [hfl, Finset.Icc_self, Finset.sum_singleton, seqDiscrepancy_one]
+  simp
+
+/-- The zero weight family is in every coefficient class at `k = 0`. -/
+theorem coeffAt_zero (N : ℕ → ℕ) : CoeffAt (fun _ _ => 0) N 0 :=
+  fun _ _ => ⟨fun h => absurd rfl h, by simp⟩
+
+/-- `GEH_min_implies_pointwise` USED where its hypotheses hold together: `θ = 0`
+(`GEH_min_zero`), `ε = 1/4`, `A = 1`, `k = 0`, `α = β = 0`, `N = M = 1`. -/
+theorem GEH_min_implies_pointwise_at :
+    ∃ B C : ℝ, 0 ≤ B ∧ ∀ x : ℕ, 2 ≤ x →
+      (x : ℝ) ^ (1 / 4 : ℝ) ≤ ((1 : ℕ) : ℝ) → ((1 : ℕ) : ℝ) ≤ (x : ℝ) ^ (1 - 1 / 4 : ℝ) →
+      (x : ℝ) ^ (1 / 4 : ℝ) ≤ ((1 : ℕ) : ℝ) → ((1 : ℕ) : ℝ) ≤ (x : ℝ) ^ (1 - 1 / 4 : ℝ) →
+      1 * 1 ≤ x → x ≤ 4 * 1 * 1 →
+      (∑ q ∈ Finset.Icc 1 ⌊(x : ℝ) ^ (0 : ℝ) / Real.log x ^ B⌋₊,
+          seqDiscrepancy (_root_.dconv (fun _ => 0) (fun _ => 0)) (4 * 1 * 1) q)
+        ≤ C * x / Real.log x ^ (1 : ℝ) :=
+  GEH_min_implies_pointwise GEH_min_zero (1 / 4) 1 (by norm_num) one_pos 0
+    (fun _ _ => 0) (fun _ _ => 0) (fun _ => 1) (fun _ => 1)
+    (coeffAt_zero _) (coeffAt_zero _) (swat_zero_family _)
+
+/-! ## The carve-and-principal composition -/
+
+/-- `lambdaChiSummatory_of_carve_and_principal` USED where its hypotheses hold together: the
+threshold of `xiCarveWidth_of_siegel`, the principal row `mmuChiRatePrincipal_holds`, `A = 1`. -/
+theorem lambdaChiSummatory_of_carve_and_principal_at : LambdaChiSummatory 1 := by
+  obtain ⟨H₀, hH₀, hxi⟩ := xiCarveWidth_of_siegel
+  exact lambdaChiSummatory_of_carve_and_principal hH₀ hxi mmuChiRatePrincipal_holds 1 one_pos
+
+/-! ## The decaying pool at `X_d = 2^{4j}` -/
+
+/-- `log 2^{4j} = 4j·log 2`, and for `2^40 ≤ j ≤ 2^64` it lies in `[10^10, 2^66]`. -/
+theorem log_two_pow_four_mul {j : ℕ} (hj : 1099511627776 ≤ j) (hj64 : j ≤ 2 ^ 64) :
+    Real.log (((2 ^ (4 * j) : ℕ) : ℝ)) = 4 * (j : ℝ) * Real.log 2 ∧
+      (10000000000 : ℝ) ≤ 4 * (j : ℝ) * Real.log 2 ∧
+      4 * (j : ℝ) * Real.log 2 ≤ 2 ^ 66 := by
+  have hl2 : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hl2' : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
+  have hjR : (1099511627776 : ℝ) ≤ (j : ℝ) := by exact_mod_cast hj
+  have hjR' : (j : ℝ) ≤ 2 ^ 64 := by exact_mod_cast hj64
+  have hX : ((2 ^ (4 * j) : ℕ) : ℝ) = (2 : ℝ) ^ (4 * j) := by norm_num
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hX, Real.log_pow]; push_cast; ring
+  · have h := mul_le_mul hjR hl2.le (by norm_num) (Nat.cast_nonneg j)
+    linarith
+  · have h1 : (j : ℝ) * Real.log 2 ≤ (j : ℝ) :=
+      mul_le_of_le_one_right (Nat.cast_nonneg j) (by linarith)
+    have h2 : (2 : ℝ) ^ 66 = 4 * 2 ^ 64 := by norm_num
+    linarith
+
+/-- The decaying pool at `X_d = 2^{4j}`, `2^40 ≤ j ≤ 2^64`, is at least `1/2`:
+`e^{−θ₂₉₃·log log X_d} ≥ 1 − θ₂₉₃·66·log 2` and `θ₂₉₃ ≤ 1/100`. -/
+theorem decayPool_two_pow_ge_half {j : ℕ} (hj : 1099511627776 ≤ j) (hj64 : j ≤ 2 ^ 64) :
+    (1 / 2 : ℝ) ≤ decayPool (2 ^ (4 * j)) := by
+  obtain ⟨hΛ, hlo, hhi⟩ := log_two_pow_four_mul hj hj64
+  have hl2' : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
+  have hL0 : (0 : ℝ) < 4 * (j : ℝ) * Real.log 2 := by linarith
+  have hlogL : Real.log (4 * (j : ℝ) * Real.log 2) ≤ 66 * Real.log 2 := by
+    have h := Real.log_le_log hL0 hhi
+    rw [Real.log_pow] at h
+    exact_mod_cast h
+  have hlogL0 : 0 ≤ Real.log (4 * (j : ℝ) * Real.log 2) := Real.log_nonneg (by linarith)
+  have hθ0 := frames_theta293_nonneg
+  have hθ := frames_theta293_le
+  rw [decayPool_def, hΛ, Real.rpow_def_of_pos hL0]
+  have h1 := Real.add_one_le_exp (Real.log (4 * (j : ℝ) * Real.log 2) * -theta293)
+  have h2 : Real.log (4 * (j : ℝ) * Real.log 2) * theta293 ≤ 66 * Real.log 2 * (1 / 100) :=
+    mul_le_mul hlogL hθ hθ0 (by positivity)
+  have h3 : Real.log (4 * (j : ℝ) * Real.log 2) * -theta293
+      = -(Real.log (4 * (j : ℝ) * Real.log 2) * theta293) := mul_neg _ _
+  linarith
+
+/-- The band threshold at `X_d = 2^{4j}`, `2^40 ≤ j ≤ 2^64`:
+`(log X_d)^{1 − 1/500 − θ₂₉₃} ≥ (2^24)^{1/2} = 4096`. -/
+theorem band4096_two_pow {j : ℕ} (hj : 1099511627776 ≤ j) (hj64 : j ≤ 2 ^ 64) :
+    (4096 : ℝ) ≤ (Real.log (((2 ^ (4 * j) : ℕ) : ℝ))) ^ (1 - (1 : ℝ) / 500 - theta293) := by
+  obtain ⟨hΛ, hlo, -⟩ := log_two_pow_four_mul hj hj64
+  have hl2 : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hL0 : (0 : ℝ) < 4 * (j : ℝ) * Real.log 2 := by linarith
+  have hL24 : (2 : ℝ) ^ 24 ≤ 4 * (j : ℝ) * Real.log 2 := by
+    have h : (2 : ℝ) ^ 24 = 16777216 := by norm_num
+    linarith
+  have hlogL : 24 * Real.log 2 ≤ Real.log (4 * (j : ℝ) * Real.log 2) := by
+    have h := Real.log_le_log (by positivity) hL24
+    rw [Real.log_pow] at h
+    exact_mod_cast h
+  have hexp : (1 : ℝ) / 2 ≤ 1 - 1 / 500 - theta293 := by linarith [frames_theta293_le]
+  have h12 : Real.log ((2 : ℝ) ^ 12) = 12 * Real.log 2 := by
+    rw [Real.log_pow]; norm_num
+  have h4096 : Real.exp (12 * Real.log 2) = 4096 := by
+    rw [← h12, Real.exp_log (by norm_num)]; norm_num
+  rw [hΛ, Real.rpow_def_of_pos hL0, ← h4096]
+  apply Real.exp_le_exp.mpr
+  have h := mul_le_mul hlogL hexp (by norm_num) (by linarith)
+  linarith
+
+/-- The constant pool of the frame regime is at most `1/2`: `log log H₊ ≥ 50`. -/
+theorem constPool_frame_le_half : constPool 1 frameRegime.Hhi ≤ 1 / 2 := by
+  rw [constPool_def]
+  have h50 := frame_hHreg.2
+  have hexp : 1 ≤ Real.exp (14 * Real.log (Real.log (frameRegime.Hhi : ℝ))) :=
+    Real.one_le_exp (by linarith)
+  rw [div_le_iff₀ (by positivity)]
+  linarith
+
+/-- The endpoint slot at `X_d = 2^{4j}`, `2^40 ≤ j ≤ 2^64`, at a third of the decaying pool. -/
+theorem endpt_two_pow {j : ℕ} (hj : 1099511627776 ≤ j) (hj64 : j ≤ 2 ^ 64) :
+    5760 * ((2 * Real.exp 1 + 2) / ((2 ^ (4 * j) : ℕ) : ℝ))
+      ≤ 1 / 3 * decayPool (2 ^ (4 * j)) := by
+  obtain ⟨hΛ, hlo, -⟩ := log_two_pow_four_mul hj hj64
+  have h := endpt_at_decayPool (Xd := 2 ^ (4 * j)) (Nat.two_pow_pos _) (by rw [hΛ]; exact hlo)
+  have h0 := decayPool_nonneg (2 ^ (4 * j))
+  linarith
+
+/-! ## The four decay rows -/
+
+/-- `doorFuseFrame_pool'_of_gates_decay` USED where its hypotheses hold together: `M = 2`,
+`j = doorRowFloorL 16384`, `X_d = 2^{4j}`, `C_s = ε = 0`. -/
+theorem doorFuseFrame_pool'_of_gates_decay_at :
+    DoorFuseFrame_pool' 2 (2 ^ (4 * doorRowFloorL 16384)) (doorRowFloorL 16384) 0 0 0
+      (decayPool (2 ^ (4 * doorRowFloorL 16384))) := by
+  have hj : 1099511627776 ≤ doorRowFloorL 16384 := by norm_num [doorRowFloorL, AdoorL]
+  have hj64 : doorRowFloorL 16384 ≤ 2 ^ 64 := by norm_num [doorRowFloorL, AdoorL]
+  have hpool := decayPool_two_pow_ge_half hj hj64
+  have hc := constPool_frame_le_half
+  have hw := gRowsZeroGate''_witness
+  refine doorFuseFrame_pool'_of_gates_decay (doorBaseFrame_pow (le_trans (by norm_num) hj))
+    (by simp only [mul_zero, zero_mul]; exact decayPool_nonneg _)
+    ⟨by linarith [hw.level1], endpt_two_pow hj hj64, by linarith [hw.p2]⟩
+    le_rfl (by norm_num) Nat.one_le_two_pow (band4096_two_pow hj hj64)
+
+/-- `doorFuseFrame_pool'_of_gates_decay_gk` USED at the same point, `K = 1`. -/
+theorem doorFuseFrame_pool'_of_gates_decay_gk_at :
+    DoorFuseFrame_pool'_gk 1 2 (2 ^ (4 * doorRowFloorL 16384)) (doorRowFloorL 16384) 0 0 0
+      (decayPool (2 ^ (4 * doorRowFloorL 16384))) := by
+  have hj : 1099511627776 ≤ doorRowFloorL 16384 := by norm_num [doorRowFloorL, AdoorL]
+  have hj64 : doorRowFloorL 16384 ≤ 2 ^ 64 := by norm_num [doorRowFloorL, AdoorL]
+  have hpool := decayPool_two_pow_ge_half hj hj64
+  have hc := constPool_frame_le_half
+  have hw := gRowsZeroGate''_gk_witness 1
+  refine doorFuseFrame_pool'_of_gates_decay_gk 1
+    (doorBaseFrame_pow (le_trans (by norm_num) hj))
+    (by simp only [mul_zero, zero_mul]; exact decayPool_nonneg _)
+    ⟨by linarith [hw.level1], endpt_two_pow hj hj64, by linarith [hw.p2]⟩
+    le_rfl (by norm_num) Nat.one_le_two_pow (band4096_two_pow hj hj64)
+
+/-- `doorFuseFrame_pool'_of_gates_decay_L` USED at the same point. -/
+theorem doorFuseFrame_pool'_of_gates_decay_L_at :
+    DoorFuseFrame_pool'_L 2 (2 ^ (4 * doorRowFloorL 16384)) (doorRowFloorL 16384) 0 0 0
+      (decayPool (2 ^ (4 * doorRowFloorL 16384))) := by
+  have hj : 1099511627776 ≤ doorRowFloorL 16384 := by norm_num [doorRowFloorL, AdoorL]
+  have hj64 : doorRowFloorL 16384 ≤ 2 ^ 64 := by norm_num [doorRowFloorL, AdoorL]
+  have hpool := decayPool_two_pow_ge_half hj hj64
+  have hc := constPool_frame_le_half
+  have hw := gRowsZeroGate''_L_witness
+  refine doorFuseFrame_pool'_of_gates_decay_L (doorBaseFrame_pow (le_trans (by norm_num) hj))
+    (by simp only [mul_zero, zero_mul]; exact decayPool_nonneg _)
+    ⟨by linarith [hw.level1], endpt_two_pow hj hj64, by linarith [hw.p2]⟩
+    le_rfl (by norm_num) Nat.one_le_two_pow (band4096_two_pow hj hj64)
+
+/-- `doorFuseFrame_pool'_of_gates_decay_L_gk` USED at the same point, `K = 1`. -/
+theorem doorFuseFrame_pool'_of_gates_decay_L_gk_at :
+    DoorFuseFrame_pool'_L_gk 1 2 (2 ^ (4 * doorRowFloorL 16384)) (doorRowFloorL 16384) 0 0 0
+      (decayPool (2 ^ (4 * doorRowFloorL 16384))) := by
+  have hj : 1099511627776 ≤ doorRowFloorL 16384 := by norm_num [doorRowFloorL, AdoorL]
+  have hj64 : doorRowFloorL 16384 ≤ 2 ^ 64 := by norm_num [doorRowFloorL, AdoorL]
+  have hpool := decayPool_two_pow_ge_half hj hj64
+  have hc := constPool_frame_le_half
+  have hw := gRowsZeroGate''_L_gk_witness 1
+  refine doorFuseFrame_pool'_of_gates_decay_L_gk 1
+    (doorBaseFrame_pow (le_trans (by norm_num) hj))
+    (by simp only [mul_zero, zero_mul]; exact decayPool_nonneg _)
+    ⟨by linarith [hw.level1], endpt_two_pow hj hj64, by linarith [hw.p2]⟩
+    le_rfl (by norm_num) Nat.one_le_two_pow (band4096_two_pow hj hj64)
+
+end Salt.MR
+
+#audit_axioms Salt.MR.EH_zero Salt.MR.GEH_min_zero Salt.MR.GEH_min_implies_pointwise_at
+  Salt.MR.lambdaChiSummatory_of_carve_and_principal_at Salt.MR.doorFuseFrame_pool'_of_gates_decay_at
+  Salt.MR.doorFuseFrame_pool'_of_gates_decay_gk_at Salt.MR.doorFuseFrame_pool'_of_gates_decay_L_at
+  Salt.MR.doorFuseFrame_pool'_of_gates_decay_L_gk_at
