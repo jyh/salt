@@ -80,7 +80,10 @@ LIMITS = """LIMITS (printed with every verdict):
     an analytic premise, a filter predicate), or that carries its own premise (`∀ x, P x → B x`),
     is gated by no tier, for a new theorem as for a baselined one: Tier B asks only for a use, and
     a use may pass the hypothesis on. (`∀ q, B q` with `B` a bundle IS read, as a use of `B`; the
-    report-only gated arm lists a bundle reached behind a premise or a connective.)
+    report-only gated arm lists a bundle reached behind a premise or a connective.) The census
+    COUNTS the ones that carry their own premise or an `∃`, `∧`, `∨` or `↔` head (the `nUnread`
+    column and its VAC line, report-only); a relation or a non-bundle predicate is not counted, so
+    that count is a lower bound.
   - Tier A reads a hypothesis's HEAD (after leading data binders): two satisfiable bundles that are
     jointly empty (`B₁ x ∧ B₂ x`) pass; that case stays with review.
   - A refutation matches only by its own data binders (wildcards) and equal closed arguments; an
