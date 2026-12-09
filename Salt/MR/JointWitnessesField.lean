@@ -10,6 +10,10 @@ import Salt.MR.XCeil
 import Salt.MR.M4BaseNarrow
 import Salt.MR.S16FlatTerminalLinearLH
 import Salt.MR.S13FramesA
+import Salt.MR.S13FramesLinear
+import Salt.MR.S15SelLinear
+import Salt.MR.CofactorDist
+import Salt.Tactic.ExpLogNum
 import Salt.MR.JFactor
 import Salt.MR.Eq26Bridge
 import Salt.MR.Sec9Glue
@@ -417,6 +421,167 @@ theorem s13_gate8_L_at :
     (Λ := Real.log (Real.log (strideOneRegime.Hhi : ℝ))) le_rfl gate8_hgate strideOneRegime.Hlo
     le_rfl strideOneRegime.hHlohi
 
+/-! ## The four M-selections from headroom
+
+`s13_MSelect{,_gk,_L,_L_gk}_of_headroom` take `Cg = Λ = 0`, `δ₀ = 1`, a door `M ≥ exp 7500` and
+one socket regime whose `H`-floor covers `2^(row floor)` at both anchors and four times each of
+the four block exponents. The binding demand is `habs`:
+`log 8640 ≤ (θ₂₉₃ − 1/500)·log(log 2·doorRowFloor M)`. Here `θ₂₉₃ − 1/500 ≥ 0.0014`,
+`log(log 2·d) ≥ 7499` once `d ≥ exp 7500`, and `log 8640 ≤ 10`. -/
+
+theorem mselM_exists : ∃ M : ℕ, Real.exp 7500 ≤ (M : ℝ) := exists_nat_ge _
+
+/-- A door with `M ≥ exp 7500`; `Classical.choose`, never a ceiling of `exp`. -/
+noncomputable def mselM : ℕ := Classical.choose mselM_exists
+
+theorem mselM_spec : Real.exp 7500 ≤ (mselM : ℝ) := Classical.choose_spec mselM_exists
+
+theorem one_le_mselM : 1 ≤ mselM := by
+  have h : (1 : ℝ) ≤ (mselM : ℝ) := (Real.one_le_exp (by norm_num)).trans mselM_spec
+  exact_mod_cast h
+
+theorem mselFloor_exists : ∃ F : ℕ, 2 ^ doorRowFloor mselM ≤ F ∧ 2 ^ doorRowFloorL mselM ≤ F ∧
+    4 * s13BlockExp mselM ≤ F ∧ 4 * s13BlockExp_gk 0 mselM ≤ F ∧ 4 * s13BlockExp_L mselM ≤ F ∧
+      4 * s13BlockExp_L_gk 0 mselM ≤ F := by
+  generalize 2 ^ doorRowFloor mselM = A
+  generalize 2 ^ doorRowFloorL mselM = B
+  generalize s13BlockExp mselM = s₁
+  generalize s13BlockExp_gk 0 mselM = s₂
+  generalize s13BlockExp_L mselM = s₃
+  generalize s13BlockExp_L_gk 0 mselM = s₄
+  exact ⟨A + B + 4 * s₁ + 4 * s₂ + 4 * s₃ + 4 * s₄, by omega, by omega, by omega, by omega,
+    by omega, by omega⟩
+
+/-- The floor of the M-selection regime: `Classical.choose`, so no proof reduces the sum. -/
+noncomputable def mselFloor : ℕ := Classical.choose mselFloor_exists
+
+theorem mselFloor_spec : 2 ^ doorRowFloor mselM ≤ mselFloor ∧
+    2 ^ doorRowFloorL mselM ≤ mselFloor ∧ 4 * s13BlockExp mselM ≤ mselFloor ∧
+      4 * s13BlockExp_gk 0 mselM ≤ mselFloor ∧ 4 * s13BlockExp_L mselM ≤ mselFloor ∧
+        4 * s13BlockExp_L_gk 0 mselM ≤ mselFloor :=
+  Classical.choose_spec mselFloor_exists
+
+/-- The regime of the four M-selections. -/
+noncomputable def mselRegime : ChowlaRegime := socketRegime mselFloor
+
+theorem mselRegime_spec : mselRegime.eps = 1 / 2 ∧ mselFloor ≤ mselRegime.Hlo :=
+  ⟨(Classical.choose_spec
+      (chowlaRegime_exists_param_tower_45_hloCap (1 / 2) (by norm_num) (by norm_num) mselFloor)).1,
+    (Classical.choose_spec
+      (chowlaRegime_exists_param_tower_45_hloCap (1 / 2) (by norm_num) (by norm_num)
+        mselFloor)).2.1⟩
+
+theorem theta293_sub_ge : (7 / 5000 : ℝ) ≤ theta293 - 1 / 500 := by
+  have he := Real.exp_one_lt_d9
+  have hpos : 0 < 32 * (3 * Real.exp 1 + 1) := by positivity
+  have h294 : 32 * (3 * Real.exp 1 + 1) ≤ 294 := by linarith
+  have h := one_div_le_one_div_of_le hpos h294
+  unfold theta293
+  linarith [show (7 : ℝ) / 5000 ≤ 1 / 294 - 1 / 500 by norm_num]
+
+theorem msel_win {d : ℕ} (h2 : 2 ^ d ≤ mselRegime.Hlo) :
+    Real.log 2 * (d : ℝ) ≤ Real.log (mselRegime.Hlo : ℝ) := by
+  have h2' : (2 : ℝ) ^ d ≤ (mselRegime.Hlo : ℝ) := by exact_mod_cast h2
+  have h := Real.log_le_log (by positivity) h2'
+  rw [Real.log_pow] at h
+  linarith
+
+theorem msel_abs {d : ℕ} (hd : mselM ≤ d) :
+    Real.log 8640 ≤ (theta293 - 1 / 500) * Real.log (Real.log 2 * (d : ℝ)) := by
+  have hd' : Real.exp 7500 ≤ (d : ℝ) := mselM_spec.trans (by exact_mod_cast hd)
+  have he1 := Real.exp_one_gt_d9
+  have hl2 := Real.log_two_gt_d9
+  have hp := Real.exp_pos 7499
+  have he : Real.exp 7500 = Real.exp 7499 * Real.exp 1 := by
+    rw [← Real.exp_add]; norm_num
+  have hlog2 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have h1 : Real.exp 7499 ≤ Real.log 2 * (d : ℝ) := by
+    nlinarith [mul_le_mul_of_nonneg_left hd' hlog2, mul_lt_mul_of_pos_right he1 hp,
+      mul_lt_mul_of_pos_right hl2 (Real.exp_pos 7500)]
+  have hL : (7499 : ℝ) ≤ Real.log (Real.log 2 * (d : ℝ)) := by
+    rw [← Real.log_exp (7499 : ℝ)]
+    exact Real.log_le_log (Real.exp_pos _) h1
+  have h8640 : Real.log 8640 ≤ ((10 : ℕ) : ℝ) :=
+    Salt.Tactic.log_le_nat_of_le_pow 10 (by norm_num) (by norm_num)
+  have ht := theta293_sub_ge
+  have hprod : (7 / 5000 : ℝ) * 7499 ≤ (theta293 - 1 / 500) * Real.log (Real.log 2 * (d : ℝ)) :=
+    mul_le_mul ht hL (by norm_num) (by linarith)
+  push_cast at h8640
+  linarith [show (10 : ℝ) ≤ 7 / 5000 * 7499 by norm_num]
+
+theorem msel_head {s : ℕ} (hs : 4 * s ≤ mselRegime.Hhi) :
+    s ≤ 4 * ⌊mselRegime.eps ^ 2 * (mselRegime.Hhi : ℚ)⌋₊ + 1 := by
+  rw [mselRegime_spec.1]
+  have hq : ((4 * s : ℕ) : ℚ) ≤ (mselRegime.Hhi : ℚ) := by exact_mod_cast hs
+  have hfl : s ≤ ⌊(1 / 2 : ℚ) ^ 2 * (mselRegime.Hhi : ℚ)⌋₊ :=
+    Nat.le_floor (by push_cast at hq ⊢; linarith)
+  omega
+
+theorem mselFloor_le_Hhi : mselFloor ≤ mselRegime.Hhi :=
+  mselRegime_spec.2.trans mselRegime.hHlohi
+
+theorem mselM_le_doorRowFloor : mselM ≤ doorRowFloor mselM :=
+  Nat.le_mul_of_pos_right _ (by unfold Adoor; positivity)
+
+theorem mselM_le_doorRowFloorL : mselM ≤ doorRowFloorL mselM :=
+  Nat.le_mul_of_pos_right _ (by unfold AdoorL; have := one_le_mselM; positivity)
+
+theorem hbf0 {M : ℕ} : 24 * (0 : ℝ) / 1 ≤ (M : ℝ) := by
+  rw [mul_zero, zero_div]; exact Nat.cast_nonneg _
+
+theorem hgr0 {n : ℕ} : 242 * (0 : ℝ) ≤ (n : ℝ) := by
+  rw [mul_zero]; exact Nat.cast_nonneg _
+
+/-- The four row facts, named so the uses below stay short. -/
+theorem msel_row : 2 ^ doorRowFloor mselM ≤ mselRegime.Hlo :=
+  mselFloor_spec.1.trans mselRegime_spec.2
+
+theorem msel_rowL : 2 ^ doorRowFloorL mselM ≤ mselRegime.Hlo :=
+  mselFloor_spec.2.1.trans mselRegime_spec.2
+
+theorem msel_h1 : 4 * s13BlockExp mselM ≤ mselRegime.Hhi :=
+  mselFloor_spec.2.2.1.trans mselFloor_le_Hhi
+
+theorem msel_h2 : 4 * s13BlockExp_gk 0 mselM ≤ mselRegime.Hhi :=
+  mselFloor_spec.2.2.2.1.trans mselFloor_le_Hhi
+
+theorem msel_h3 : 4 * s13BlockExp_L mselM ≤ mselRegime.Hhi :=
+  mselFloor_spec.2.2.2.2.1.trans mselFloor_le_Hhi
+
+theorem msel_h4 : 4 * s13BlockExp_L_gk 0 mselM ≤ mselRegime.Hhi :=
+  mselFloor_spec.2.2.2.2.2.trans mselFloor_le_Hhi
+
+theorem s13_MSelect_of_headroom_at :
+    type_of% (s13_MSelect_of_headroom (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime) (M := mselM)
+      hbf0 (msel_win msel_row) hgr0 (msel_abs mselM_le_doorRowFloor)
+      (msel_head msel_h1)) :=
+  s13_MSelect_of_headroom (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime) (M := mselM) hbf0
+    (msel_win msel_row) hgr0 (msel_abs mselM_le_doorRowFloor) (msel_head msel_h1)
+
+theorem s13_MSelect_of_headroom_gk_at :
+    type_of% (s13_MSelect_of_headroom_gk 0 (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime)
+      (M := mselM) hbf0 (msel_win msel_row) hgr0 (msel_abs mselM_le_doorRowFloor)
+      (msel_head msel_h2)) :=
+  s13_MSelect_of_headroom_gk 0 (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime) (M := mselM)
+    hbf0 (msel_win msel_row) hgr0 (msel_abs mselM_le_doorRowFloor)
+    (msel_head msel_h2)
+
+theorem s13_MSelect_L_of_headroom_at :
+    type_of% (s13_MSelect_L_of_headroom (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime)
+      (M := mselM) one_le_mselM hbf0 (msel_win msel_rowL) hgr0
+      (msel_abs mselM_le_doorRowFloorL) (msel_head msel_h3)) :=
+  s13_MSelect_L_of_headroom (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime) (M := mselM)
+    one_le_mselM hbf0 (msel_win msel_rowL) hgr0 (msel_abs mselM_le_doorRowFloorL)
+    (msel_head msel_h3)
+
+theorem s13_MSelect_L_of_headroom_gk_at :
+    type_of% (s13_MSelect_L_of_headroom_gk 0 (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime)
+      (M := mselM) one_le_mselM hbf0 (msel_win msel_rowL) hgr0
+      (msel_abs mselM_le_doorRowFloorL) (msel_head msel_h4)) :=
+  s13_MSelect_L_of_headroom_gk 0 (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime) (M := mselM)
+    one_le_mselM hbf0 (msel_win msel_rowL) hgr0 (msel_abs mselM_le_doorRowFloorL)
+    (msel_head msel_h4)
+
 #audit_axioms Salt.MR.regimeEnlargeX_x_at Salt.MR.regimeEnlargeX_omega_at
   Salt.MR.regimeEnlargeX_eps_at Salt.MR.regimeEnlargeX_Hlo_at Salt.MR.regimeEnlargeX_Hhi_at
   Salt.MR.regimeFlatEnlargeX_Hlo_at Salt.MR.regimeFlatEnlargeX_Hhi_at
@@ -436,5 +601,7 @@ theorem s13_gate8_L_at :
   Salt.MR.bilinearS_eq_zero_of_le₁_at Salt.MR.bilinearS_eq_zero_of_le₂_at
   Salt.MR.bilinearS_eq_sum_cells_at Salt.MR.rectBI_zeta_LFunction_kernel_at
   Salt.MR.not_mem_bigXi_of_norm_lt_at Salt.MR.regime_W_cap_of_floor_at Salt.MR.s13_gate8_L_at
+  Salt.MR.s13_MSelect_of_headroom_at Salt.MR.s13_MSelect_of_headroom_gk_at
+  Salt.MR.s13_MSelect_L_of_headroom_at Salt.MR.s13_MSelect_L_of_headroom_gk_at
 
 end Salt.MR
