@@ -47,6 +47,7 @@ import Salt.Maynard.FreeWitnesses
 import Salt.MR.FreeWitnessesRamp
 import Salt.MR.FreeWitnessesNested
 import Salt.MR.FreeWitnessesGrade
+import Salt.MR.FreeWitnessesMoment
 import Salt.MR.T0RegisterEmpty
 import Salt.MR.SievedDoorSqLW
 import Salt.MR.DoorFuseFrameKill

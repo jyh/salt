@@ -49,7 +49,6 @@ import Salt.MR.LargeValueCount
 import Salt.MR.MultShiu
 import Salt.MR.HalaszPrimesCore
 import Salt.MR.HalaszIdentity
-import Salt.MR.FreeWitnessesMoment
 import Salt.MR.HalaszHead
 import Salt.MR.DistWindow
 import Salt.MR.Prop1Assembly
