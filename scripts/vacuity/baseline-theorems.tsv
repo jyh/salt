@@ -3886,7 +3886,6 @@ tyHash	name
 2925439833	Salt.HB.hb_l2c_master_of_count
 970314674	Salt.HB.hb_l2c_master_unconditional
 578223695	Salt.HB.hb_lemma2
-717537475	Salt.HB.hb_lemma2_at_hb_rate
 1103390054	Salt.HB.hb_lemma2_of_pretenseSum_le
 4256931423	Salt.HB.hb_lemma2_transfer_bound
 1455127462	Salt.HB.hb_lemma3_at_repulsion_floor
@@ -4733,10 +4732,8 @@ tyHash	name
 664898326	Salt.MR.Rbd34loc_grade_priced
 2784240367	Salt.MR.Rbd34loc_uniform
 4139857414	Salt.MR.Rbd_TannGate_floor
-2786124238	Salt.MR.Rbd_and_Cq_gates_collide
 133177170	Salt.MR.Rbd_grade_priced
 67385220	Salt.MR.Rbd_grade_priced_of_ambient
-604967084	Salt.MR.Rbd_grade_refuted
 472938363	Salt.MR.Rbd_uniform
 2727440344	Salt.MR.S15Sel''.head
 1645356244	Salt.MR.S15Sel''_L.head

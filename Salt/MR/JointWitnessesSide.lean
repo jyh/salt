@@ -34,9 +34,14 @@ import Salt.MR.M4BaseNarrow
 import Salt.MR.M4RowAssemblyLinear
 import Salt.MR.MomentsA2
 import Salt.MR.S12Compose
+import Salt.MR.USetResiduals
+import Salt.MR.BallSup
+import Salt.HB.PretenseSumProof
+import Salt.HB.Transfer
+import Salt.HB.TransferFull
 
 /-!
-# Joint points for thirty-seven theorems with side hypotheses (O114)
+# Joint points for forty theorems with side hypotheses (O114)
 
 Each theorem below takes one hypothesis bundle that the corpus already inhabits, plus one to
 four side hypotheses. Each `…_at` USES the theorem at a point where the bundle and the side
@@ -73,8 +78,11 @@ the hypotheses are jointly satisfiable, and nothing more.
 | `s13CapGrid_all` | the socket of `selRegime2`, `c_s = 1`, `T = (A + s)/2^j` |
 | `s13CapFloor_all`, `_L` | the socket of `selRegime2`, `N_d = 2x`, `T₀ = K_q = 0`, `K_s = 1` |
 | `s15_gRows_const_at_socket_flat_doorL` | the frame's linear socket, `ρ = 1` |
+| `Rbd_grade_refuted`, `Rbd_and_Cq_gates_collide` | `tannGate_witness`, `k_min = 2`, `C_q = 0` |
+| `HB.hb_lemma2_at_hb_rate` | the trivial character mod `1`, `A = ∅`, `N = 1` |
 
-The first eleven rows are O114 row 536, the next ten row 537, the last sixteen row 538. Some
+The first eleven rows are O114 row 536, the next ten row 537, the next sixteen row 538, the
+last three row 539. Some
 points are degenerate on purpose. At `N = 0` the polynomial of `hUG_balance_beats_door` is the
 empty sum. At `x = 0` the window of `neutrality_rate` is empty, so its budget reads `0 ≤ 0`. At
 `z = 1` the primorial is `1`, so the coprimality side hypothesis of
@@ -660,6 +668,69 @@ theorem s15_gRows_const_at_socket_flat_doorL_at :
     (by norm_num) one_pos le_rfl frame_htow (by norm_num)
     (by have h := frame_hlvl_L; rw [Real.log_one] at h ⊢; linarith) frame_hp2_L
 
+/-! ## Row 539: the cofactor-ball residual rows at `tannGate_witness` -/
+
+/-- `log X = 1024` at `X = e^{1024}`, and `2 ≤ X`. -/
+theorem two_le_exp1024 : (2 : ℝ) ≤ Real.exp 1024 := by
+  have := Real.add_one_le_exp 1024
+  linarith
+
+/-- `(log e^{1024})^{−ρ₂₉₃} ≠ 0`. -/
+theorem logX1024_rpow_ne : Real.log (Real.exp 1024) ^ (-rho293) ≠ 0 := by
+  rw [Real.log_exp]
+  exact (Real.rpow_pos_of_pos (by norm_num) _).ne'
+
+/-- `Rbd_grade_refuted` USED at `tannGate_witness`, `D_max = T_ann`, `Y_max = 1`, `k_min = 2`,
+`R = 1`, `C_R = 0`, `c_g = C_b = 0`. -/
+theorem Rbd_grade_refuted_at :
+    type_of% (Rbd_grade_refuted (cg := 0) (Cb := 0) (Ymax := 1) (kmin := 2) (Rrad := 1)
+      (CR := 0) tannGate_witness le_rfl le_rfl (by norm_num) two_le_exp1024 one_pos
+      (by rw [Real.log_exp]; have := ballSupC_pos; positivity)) :=
+  Rbd_grade_refuted (cg := 0) (Cb := 0) (Ymax := 1) (kmin := 2) (Rrad := 1)
+    (CR := 0) tannGate_witness le_rfl le_rfl (by norm_num) two_le_exp1024 one_pos
+    (by rw [Real.log_exp]; have := ballSupC_pos; positivity)
+
+/-- `Rbd_and_Cq_gates_collide` USED at the same point, `C_q = 0`, and `C_R` the ratio that
+makes the residual bound an equality. -/
+theorem Rbd_and_Cq_gates_collide_at :
+    type_of% (Rbd_and_Cq_gates_collide (cg := 0) (Cb := 0) (Ymax := 1) (kmin := 2) (Rrad := 1)
+      (Cq := 0)
+      (CR := cofactorRbd 0 0 (Real.exp 1024) theta293 2 1 (Real.exp 1024 / 1024 + 1) 1
+        / Real.log (Real.exp 1024) ^ (-rho293))
+      tannGate_witness le_rfl le_rfl (by norm_num) two_le_exp1024 one_pos le_rfl
+      (le_of_eq (div_mul_cancel₀ _ logX1024_rpow_ne).symm)
+      (by rw [Real.log_exp]; simp only [mul_zero, zero_mul]; positivity)) :=
+  Rbd_and_Cq_gates_collide (cg := 0) (Cb := 0) (Ymax := 1) (kmin := 2) (Rrad := 1)
+    (Cq := 0)
+    (CR := cofactorRbd 0 0 (Real.exp 1024) theta293 2 1 (Real.exp 1024 / 1024 + 1) 1
+      / Real.log (Real.exp 1024) ^ (-rho293))
+    tannGate_witness le_rfl le_rfl (by norm_num) two_le_exp1024 one_pos le_rfl
+    (le_of_eq (div_mul_cancel₀ _ logX1024_rpow_ne).symm)
+    (by rw [Real.log_exp]; simp only [mul_zero, zero_mul]; positivity)
+
+/-! ## Row 539: HB's Lemma 2 at the trivial character -/
+
+/-- The empty set has coprime support. -/
+theorem coprimeSupport_empty (q : ℕ) : Salt.HB.CoprimeSupport q ∅ := by
+  intro n hn
+  simp at hn
+
+/-- `HB.hb_lemma2_at_hb_rate` USED at the trivial character mod `1`, `A = ∅`, `N = 1`,
+`ℓ = L = 1`, `C_main = x = z₀ = A_exp = 0`; `junk` and `K` are the exact slacks. -/
+theorem hb_lemma2_at_hb_rate_at :
+    type_of% (Salt.HB.hb_lemma2_at_hb_rate (1 : DirichletCharacter ℂ 1) (one_pow 2)
+      (coprimeSupport_empty 1) 0 (N := 1) 0 0 0
+      (Salt.HB.overshootMajorant (1 : DirichletCharacter ℂ 1) ∅)
+      (Lparam := 1) (ell := 1) (K := Salt.HB.twistedMertens (1 : DirichletCharacter ℂ 1) 1 / 2)
+      le_rfl one_pos (by simp) (by simp)
+      (le_of_eq (by simp only [Nat.cast_one, Real.log_one, Real.sqrt_one]; ring))) :=
+  Salt.HB.hb_lemma2_at_hb_rate (1 : DirichletCharacter ℂ 1) (one_pow 2)
+    (coprimeSupport_empty 1) 0 (N := 1) 0 0 0
+    (Salt.HB.overshootMajorant (1 : DirichletCharacter ℂ 1) ∅)
+    (Lparam := 1) (ell := 1) (K := Salt.HB.twistedMertens (1 : DirichletCharacter ℂ 1) 1 / 2)
+    le_rfl one_pos (by simp) (by simp)
+    (le_of_eq (by simp only [Nat.cast_one, Real.log_one, Real.sqrt_one]; ring))
+
 /-! ## Row 538: the graded balance at the empty polynomial -/
 
 /-- At `N = 0` the Dirichlet polynomial is the empty sum, so the integral is `0`. -/
@@ -745,3 +816,6 @@ end Salt.MR
 #audit_axioms Salt.MR.eps_pool_const_pos_at_socket_at Salt.MR.capfloor_QTann_L_at
   Salt.MR.capfloor_kappa30Q_L_at Salt.MR.s13CapGrid_all_at Salt.MR.s13CapFloor_all_at
   Salt.MR.s13CapFloor_all_L_at Salt.MR.s15_gRows_const_at_socket_flat_doorL_at
+
+#audit_axioms Salt.MR.Rbd_grade_refuted_at Salt.MR.Rbd_and_Cq_gates_collide_at
+  Salt.MR.hb_lemma2_at_hb_rate_at
