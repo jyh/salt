@@ -36,7 +36,7 @@ import Salt.MR.MomentsA2
 import Salt.MR.S12Compose
 
 /-!
-# Joint points for thirty theorems with side hypotheses (O114)
+# Joint points for thirty-one theorems with side hypotheses (O114)
 
 Each theorem below takes one hypothesis bundle that the corpus already inhabits, plus one to
 four side hypotheses. Each `…_at` USES the theorem at a point where the bundle and the side
@@ -68,8 +68,9 @@ the hypotheses are jointly satisfiable, and nothing more.
 | `eps_pool_const_pos_at_socket_flat` | the frame socket, `ρ = 1`, `ε = θ₂₉₃ − 1/500` |
 | `hUG_balance_beats_door` | `tannGate_witness`, the empty polynomial `N = 0`, `ε = 0` |
 | `m4_freeShiftBlock_at` ×4 | the constant row datum `4`, `M = H = q = 1`, `L = A = 4`, `B = 0` |
+| `eps_pool_const_pos_at_socket` | the socket of `selRegime2` (tower cap `λ₋^{9/2}`), `ρ = 1` |
 
-The first eleven rows are O114 row 536, the next ten row 537, the last nine row 538. Some
+The first eleven rows are O114 row 536, the next ten row 537, the last ten row 538. Some
 points are degenerate on purpose. At `N = 0` the polynomial of `hUG_balance_beats_door` is the
 empty sum. At `x = 0` the window of `neutrality_rate` is empty, so its budget reads `0 ≤ 0`. At
 `z = 1` the primorial is `1`, so the coprimality side hypothesis of
@@ -494,6 +495,45 @@ theorem eps_pool_const_pos_at_socket_flat_at :
     frame_loglogFloor50 frame_socket one_pos frame_loglog_Hlo_ge frame_htow
     (by norm_num) le_rfl
 
+/-- The socket's top fits in the second selection regime: `2^{doorRowFloor 2} = 2^{2^38}` and
+`log H₋ ≥ 2^400 ≥ 2^38 · log 2`. -/
+theorem selRegime2_doorRow_le : 2 ^ doorRowFloor 2 ≤ selRegime2.Hhi := by
+  have hd : doorRowFloor 2 = 2 ^ 38 := by
+    unfold doorRowFloor
+    rw [adoor_two]
+    norm_num
+  have hpos : (0 : ℝ) < ((selRegime2.Hlo : ℕ) : ℝ) :=
+    Nat.cast_pos.mpr (lt_of_lt_of_le (by norm_num) selRegime2.hHlo_floor)
+  have h38 : (2 : ℝ) ^ 38 ≤ Real.log ((selRegime2.Hlo : ℕ) : ℝ) :=
+    le_trans (pow_le_pow_right₀ (by norm_num) (by norm_num)) selRegime2_log_Hlo
+  have hl2 := Real.log_two_lt_d9
+  have hl2' : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hreal : ((2 ^ doorRowFloor 2 : ℕ) : ℝ) ≤ ((selRegime2.Hlo : ℕ) : ℝ) := by
+    rw [← Real.log_le_log_iff (by positivity) hpos, Nat.cast_pow, Real.log_pow, hd]
+    push_cast
+    nlinarith
+  exact le_trans (Nat.cast_le.mp hreal) selRegime2.hHlohi
+
+/-- The socket in the second selection regime, at the door `M = 2`. -/
+theorem selRegime2_socket :
+    SocketBase selRegime2 2 selRegime2.Hhi selRegime2.Hhi 1 (doorRowFloor 2)
+      (2 * selRegime2.x) 0 :=
+  s14_socketBase_witness selRegime2_doorRow_le
+
+/-- `eps_pool_const_pos_at_socket` USED at the socket of `selRegime2`, whose tower cap is
+`(log log H₋)^{9/2}`, `ρ = 1`, `ε = θ₂₉₃ − 1/500`. -/
+theorem eps_pool_const_pos_at_socket_at :
+    type_of% (eps_pool_const_pos_at_socket (ρ := 1) (ε := theta293 - 1 / 500)
+      selRegime2_loglogFloor50 selRegime2_socket one_pos
+      (regime_Hfloor_of_loglogFloor50 selRegime2_loglogFloor50).2
+      (selRegime2_spec.2.2 (regime_Hfloor_of_loglogFloor50 selRegime2_loglogFloor50).2)
+      (by norm_num) le_rfl) :=
+  eps_pool_const_pos_at_socket (ρ := 1) (ε := theta293 - 1 / 500)
+    selRegime2_loglogFloor50 selRegime2_socket one_pos
+    (regime_Hfloor_of_loglogFloor50 selRegime2_loglogFloor50).2
+    (selRegime2_spec.2.2 (regime_Hfloor_of_loglogFloor50 selRegime2_loglogFloor50).2)
+    (by norm_num) le_rfl
+
 /-! ## Row 538: the graded balance at the empty polynomial -/
 
 /-- At `N = 0` the Dirichlet polynomial is the empty sum, so the integral is `0`. -/
@@ -575,3 +615,5 @@ end Salt.MR
   Salt.MR.hUG_balance_beats_door_at Salt.MR.m4_freeShiftBlock_at_at
   Salt.MR.m4_freeShiftBlock_at_gk_at Salt.MR.m4_freeShiftBlock_at_L_at
   Salt.MR.m4_freeShiftBlock_at_L_gk_at
+
+#audit_axioms Salt.MR.eps_pool_const_pos_at_socket_at
