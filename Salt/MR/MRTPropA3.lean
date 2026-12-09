@@ -716,6 +716,8 @@ restale it.  **A measurement published inside the thing it measures is stale on 
 (Captain's ruling, 17:4x — `exp 1 ≤ X`, `T ≤ X/2`, `2 ≤ Pseq 1`), which shuts all three
 degeneracies at once (`mrtA3_ambient_excludes_degeneracies`).  The one code consumer
 (`mrtPropA3_in_bridge_shape`) moved with it; the aggregate builds.
+*(2026-12-08: that consumer is retired; `MRTPropA3` is false at every `C`, `not_mrtPropA3`
+in `MRTPropA3Vacuity.lean`.)*
 
 **A.6 — vocabulary closed, strength OPEN.**  Its inner object **is** the sifted twisted sum
 (`mrtA6_inner_eq_sifted`, `mrtA6_F_sifted`), so a supplier may feed A.3's `T₀` side without
@@ -844,7 +846,10 @@ what cashing A.6's docstring pointer buys, and it is why the rewrite was worth l
 
 ⛔ Note what this does NOT do: it changes the VOCABULARY of A.6's hypothesis, not its
 STRENGTH.  The measured gap stands — the landed Halász exponent is `1/(32e)` against A.6's
-`1/16` (`landed_halasz_exponent_weaker_than_a6`), and no rewrite closes that. -/
+`1/16` (`landed_halasz_exponent_weaker_than_a6`), and no rewrite closes that.
+
+*(2026-12-08: `mrtA3_T0_bound_of_A6` is retired with its hypothesis: `MRTLemmaA6` is false at
+every `C` (`not_mrtLemmaA6`, `MRTLemmaA6Vacuity.lean`).  This identity is unaffected.)* -/
 theorem mrtA6_F_sifted (f : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (J : ℕ) (X t : ℝ) :
     ‖(1 / (X : ℂ)) * ∑ 𝒥 ∈ (Finset.Icc 1 J).powerset,
         (-1 : ℂ) ^ 𝒥.card
@@ -1590,7 +1595,12 @@ they are also the extraction steps any proof of A.6/A.7 will need.
 show A.6 is safe.** `t₁` there may still sit at the far edge `|t − t₁| =
 (log X)^{1/16}`, which minimises A.6's RHS via the `1/(1 + |t − t₁|)` factor and
 is its strongest instance. I neither refuted nor cleared that; it is named here so
-it is not absorbed. -/
+it is not absorbed.
+
+⛔ **2026-12-08: A.6's free `t₁` IS exploitable, at the far edge of the radius.**  The table
+tested `t₁ = t` only.  At `t₁ = t + (log X)^{1/16}` the hypothesis still holds, A.6's right side
+shrinks through `1/(1 + |t − t₁|)`, and the left side does not depend on `t₁`:
+`not_mrtLemmaA6` (`MRTLemmaA6Vacuity.lean`) is false at every `C`. -/
 
 /-- **`mrtT0` is empty in the high-`M` branch** — by definition, but worth a name:
 this is the guard that makes A.6/A.7's hypotheses carry low-`M` implicitly. -/
@@ -1999,37 +2009,6 @@ theorem mrtA7_factors_same_norm (t t₁ X : ℝ) :
         / (1 + (((t₁ - t : ℝ) : ℂ)) * Complex.I)‖ := by
   rw [← mrtA7_factor_conj t t₁ X, RCLike.norm_conj]
 
-/-- **MRT's display (A.9) is Lemma A.6 evaluated AT THE CENTRE.**  MRT p.25 reduce
-A.6 to
-
-  `U := (1/X)|∑_{𝒥} (−1)^{#𝒥} ∑_{n≤X} g_𝒥(n)f(n)n^{−it₁}| ≪ exp(−½M(f;X)) + (log X)^{−1/16}`
-
-and that is exactly `MRTLemmaA6` at `t := t₁`: the factor `1/(1+|t−t₁|)` becomes
-`1/(1+0) = 1`, and the two-term right-hand side is unchanged otherwise.
-
-⭐ **This is what Lemma A.7 BUYS, stated as a Lean step rather than as prose: A.7
-moves the problem from EVERY `t ∈ T₀` to the SINGLE POINT `t₁`.**  The membership
-`t₁ ∈ T₀` is immediate — `|t₁ − t₁| = 0` clears the radius — but it needs `T₀`'s
-low-`M` branch, which `mrtT0` encodes by being `∅` otherwise. -/
-theorem mrtA6_at_centre {C : ℝ} (hA6 : MRTLemmaA6 C)
-    (f : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (J : ℕ) (X t₁ : ℝ)
-    (hf : ∀ n, ‖f n‖ ≤ 1) (hX : 0 < X) (hlogX : 0 ≤ Real.log X)
-    (ht₁ : |t₁| ≤ X)
-    (hlow : ¬ ((1 / 8) * Real.log (Real.log X) ≤ mrtM f X)) :
-    ‖(1 / (X : ℂ)) * ∑ 𝒥 ∈ (Finset.Icc 1 J).powerset,
-        (-1 : ℂ) ^ 𝒥.card
-          * ∑ n ∈ Finset.Icc 1 ⌊X⌋₊, gJ 𝒥 Pseq Qseq n * f n * costwist (-t₁) n‖
-      ≤ C * (Real.exp (-(1 / 2) * mrtM f X)
-              + (Real.log X) ^ (-(1 : ℝ) / 16)) := by
-  have hmem : t₁ ∈ mrtT0 (mrtM f X) t₁ X X := by
-    unfold mrtT0
-    rw [if_neg hlow]
-    refine ⟨ht₁, ?_⟩
-    simp only [sub_self, abs_zero]
-    exact Real.rpow_nonneg hlogX _
-  have h := hA6 f Pseq Qseq J X t₁ t₁ hf hX hmem
-  simpa using h
-
 /-- **`T₀` sits inside the centred interval of radius `(log X)^{1/16}`.**  The
 third part of MRT's *"immediately implies"*, in the form an integral bound
 consumes: `abs_sub_le_of_mem_mrtT0` gives the DISTANCE, and an integral over `T₀`
@@ -2327,42 +2306,6 @@ theorem mrtT0_mono_T {M t₁ X T T' : ℝ} (h : T ≤ T') :
   split_ifs
   · exact Set.Subset.rfl
   · exact fun t ht => ⟨le_trans ht.1 h, ht.2⟩
-
-/-- **A.3's `T₀` SIDE, DERIVED FROM LEMMA A.6 RATHER THAN FROM AN ASSUMED BOUND.**
-This is the composition the chain was missing: A.6 supplies the pointwise estimate,
-`mrtA3_T0_setIntegral_bound_onT0` turns it into the integral bound, and `mrtT0_mono_T`
-carries A.6's `t ∈ mrtT0 … X X` down to the split's `t ∈ mrtT0 … X T`.
-
-⭐ **`T ≤ X` IS THE HYPOTHESIS THAT MAKES THE TRANSFER LEGAL, AND IT IS MRT's OWN.**
-Their proof opens *"Since the mean value theorem gives the bound `O(T/X + 1)`, we can
-assume `T ≤ X/2`"* (p. 23) — the large-`T` range is disposed of separately, which is
-exactly why the `T/(X/Q₁) + 1` factor stands in front of A.3's bracket.  `MRTPropA3`
-as stated quantifies `∀ T, 1 ≤ T` with **no upper bound**, so a full proof of it must
-branch: this appendix argument for `T ≤ X/2`, the mean value theorem above it. -/
-theorem mrtA3_T0_bound_of_A6 {C : ℝ} {F : ℝ → ℝ} (hC : 0 ≤ C) (hA6 : MRTLemmaA6 C)
-    (f : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (J : ℕ) {X T t₁ r : ℝ}
-    (hFdef : ∀ t : ℝ, F t = ‖(1 / (X : ℂ)) * ∑ 𝒥 ∈ (Finset.Icc 1 J).powerset,
-        (-1 : ℂ) ^ 𝒥.card
-          * ∑ n ∈ Finset.Icc 1 ⌊X⌋₊, gJ 𝒥 Pseq Qseq n * f n * costwist (-t) n‖)
-    (hf : ∀ n, ‖f n‖ ≤ 1) (hX : 0 < X) (hlogX : 0 ≤ Real.log X) (hTX : T ≤ X)
-    (hr : 0 ≤ r) (hrX : (Real.log X) ^ ((1 : ℝ) / 16) ≤ r)
-    (hint : MeasureTheory.IntegrableOn (fun t => F t ^ 2)
-      (mrtT0 (mrtM f X) t₁ X T) MeasureTheory.volume) :
-    (∫ t in mrtT0 (mrtM f X) t₁ X T, F t ^ 2)
-      ≤ 4 * (C * Real.exp (-(1 / 2) * mrtM f X)) ^ 2
-        + 4 * (C * (Real.log X) ^ (-(1 : ℝ) / 16)) ^ 2 * r := by
-  refine mrtA3_T0_setIntegral_bound_onT0 hr hrX
-    (mul_nonneg hC (Real.exp_nonneg _))
-    (mul_nonneg hC (Real.rpow_nonneg hlogX _)) hint ?_
-  intro t ht
-  have hmem : t ∈ mrtT0 (mrtM f X) t₁ X X := mrtT0_mono_T hTX ht
-  have h := hA6 f Pseq Qseq J X t t₁ hf hX hmem
-  rw [hFdef t, abs_of_nonneg (norm_nonneg _)]
-  have hring : C * (Real.exp (-(1 / 2) * mrtM f X) / (1 + |t - t₁|)
-        + (Real.log X) ^ (-(1 : ℝ) / 16))
-      = C * Real.exp (-(1 / 2) * mrtM f X) / (1 + |t - t₁|)
-        + C * (Real.log X) ^ (-(1 : ℝ) / 16) := by ring
-  linarith [h, hring.symm.le, hring.le]
 
 /-! ## MRT's OTHER branch — the mean value theorem, and it is already in the corpus
 
@@ -2710,7 +2653,10 @@ theorem mrtA3_split_bound_interval {F : ℝ → ℝ} {M t₁ X T B₀ B₁ : ℝ
 ⚠️ Each of the three bracket terms is nonnegative only under a side condition, and they
 are not the same one: the first needs `0 ≤ log Q₁` (an `rpow` of a possibly-negative base
 is not automatically nonnegative), the third needs `0 ≤ log X`, and the middle needs
-`0 ≤ M(f;X)` — which is an `sInf`, so it is a real obligation rather than a syntactic one. -/
+`0 ≤ M(f;X)` — which is an `sInf`, so it is a real obligation rather than a syntactic one.
+
+*(2026-12-08: `mrtPropA3_in_bridge_shape` is retired; `MRTPropA3` is false at every `C`
+(`not_mrtPropA3`).  The lemmas below are unaffected.)* -/
 
 /-- **`M(f;X) ≥ 0`.**  The infimum of a set of pretentious distances, each of which is a
 sum of nonnegative terms.  Nonempty via `t = 0`, bounded below by `0`. -/
@@ -2765,43 +2711,6 @@ theorem mrtA3_bracket_nonneg (f : ℕ → ℂ) {X η : ℝ} (Pseq Qseq : ℕ →
   have h3 : 0 ≤ 1 / (Real.log X) ^ ((1 : ℝ) / 50) :=
     div_nonneg zero_le_one (Real.rpow_nonneg hlogX _)
   linarith
-
-/-! ### The connector to `MRTPropA3Bridge`
-
-`Salt/MR/MRTPropA3Bridge.lean` consumes A.3 as a hand-written hypothesis
-
-    hA3 : ∀ T, 1 ≤ T → ∫_{−T}^{T} ‖dpolyA a s₀ t‖² ≤ (T/(X/h₁) + 1) * B
-
-and it does **not import `MRTPropA3`** — so nothing in Lean connected the two, and the
-bridge's notion of "A.3's shape" was free to drift from the actual definition.  It has
-not drifted: the forms agree at `h₁ := Qseq 1` and `B := C · bracket`, differing only by
-the association `C * (…) * bracket = (…) * (C * bracket)`.
-
-This is the object that says so.  *Two green pieces with no stated interface is the
-defect class this file has been finding all day; here the interface holds, and stating it
-is what turns that from a belief into a theorem.* -/
-
-/-- **A.3, RESTATED IN THE BRIDGE'S SHAPE.**  Exactly `MRTPropA3Bridge`'s `hA3`
-hypothesis, at `h₁ = Qseq 1` and `B = C · bracket`. -/
-theorem mrtPropA3_in_bridge_shape {C : ℝ} (hA3 : MRTPropA3 C)
-    (f : ℕ → ℂ) (hf : ∀ n, ‖f n‖ ≤ 1) (hf1 : f 1 = 1)
-    (hmul : ∀ m n : ℕ, Nat.Coprime m n → f (m * n) = f m * f n)
-    (X X₀ η : ℝ) (Pseq Qseq : ℕ → ℕ) (J : ℕ) (S : Finset ℕ)
-    (hη0 : 0 < η) (hη6 : η < 1 / 6)
-    (hX₀lo : Real.sqrt X ≤ X₀) (hX₀hi : X₀ ≤ X)
-    (hbands : MRTBands X₀ η Pseq Qseq) (hcount : MRTBandCount X₀ Qseq J)
-    (hS : ∀ n : ℕ, n ∈ S ↔ (X ≤ (n : ℝ) ∧ (n : ℝ) ≤ 2 * X ∧ MemS Pseq Qseq J n)) :
-    ∀ T : ℝ, 1 ≤ T → MRTPropA3Ambient X T Pseq →
-      (∫ t in (-T)..T, ‖dpolyA f S t‖ ^ 2)
-        ≤ (T / (X / (Qseq 1 : ℝ)) + 1)
-          * (C * ((Real.log (Qseq 1)) ^ ((1 : ℝ) / 3) / (Pseq 1 : ℝ) ^ ((1 : ℝ) / 6 - η)
-                + mrtM f X / Real.exp (mrtM f X)
-                + 1 / (Real.log X) ^ ((1 : ℝ) / 50))) := by
-  intro T hT hamb
-  refine le_trans
-    (hA3 f hf hf1 hmul X X₀ η Pseq Qseq J S hη0 hη6 hX₀lo hX₀hi hbands hcount hS T hT hamb)
-    (le_of_eq ?_)
-  ring
 
 /-! ### The junk-value class, swept as a SET — and one site the guard does NOT cover
 
@@ -2940,7 +2849,10 @@ comes from `MRTLemmaA6Statement`'s `∃ C > 0`, and `hT1` is carried deliberatel
 
 They are not fundamental, only unproved: the integrand is a FINITE sum of continuous
 functions of `t` (`gJ` does not depend on `t` at all; `costwist` is an exponential), and
-both `T₀` and `T₁` sit inside the compact band `[−T,T]`. -/
+both `T₀` and `T₁` sit inside the compact band `[−T,T]`.
+
+*(2026-12-08: `mrtA3_band_bound_of_A6` is retired with `MRTLemmaA6`, false at every `C`
+(`not_mrtLemmaA6`).  The integrability lemmas below are unaffected.)* -/
 
 /-- `T₀` sits inside the band, on either branch — the companion to `mrtT1_subset_Icc`. -/
 theorem mrtT0_subset_band {M t₁ X T : ℝ} : mrtT0 M t₁ X T ⊆ Set.Icc (-T) T := by
@@ -3008,41 +2920,6 @@ theorem mrtA3_ambient_excludes_degeneracies {X T : ℝ} {Pseq : ℕ → ℕ}
     exact_mod_cast Salt.Tactic.le_exp_nat_of_le_pow 1 (by norm_num)
   have hX2 : (2 : ℝ) ≤ X := le_trans h2e hXe
   refine ⟨by linarith, by omega, by linarith⟩
-
-/-- **A.3's APPENDIX BRANCH, ASSEMBLED.**  The band bound over `[−T,T]`, derived from
-Lemma A.6 on the `T₀` side and an assumed `T₁` bound, for `T ≤ X`.
-
-This composes the whole `T ≤ X/2` half of MRT's proof out of pieces that are now Lean
-objects: `mrtA3_T0_bound_of_A6` (A.6 ⟹ the `T₀` integral bound, via `mrtT0_mono_T` to
-move A.6's band radius `X` down to the split's `T`), and `mrtA3_split_bound_interval`
-(the `T₀`/`T₁` partition, delivered in `MRTPropA3`'s own `∫_{−T}^{T}` shape).
-
-⛔ **`B₁` IS CARRIED, NOT PROVED, AND THAT IS THE HONEST STATE OF A.3.**  MRT obtain the
-`T₁` bound from `[17, Proposition 1]`, and `MRTLemmaA5` as transcribed gives a *pointwise*
-bound on `‖mrtG‖` rather than an integral bound on `‖dpolyA‖²` — two gaps, of which
-`integral_sq_le_of_pointwise_on_mrtT1` closes only the first.  Naming `B₁` as a hypothesis
-is what keeps that visible: *a theorem that quietly absorbed it would read as a proof of
-A.3's branch and would not be one.*
-
-⭐ The other branch, `T > X/2`, is `mrtA3_mvt_branch` and is UNCONDITIONAL. -/
-theorem mrtA3_band_bound_of_A6 {C : ℝ} {F : ℝ → ℝ} (hC : 0 ≤ C) (hA6 : MRTLemmaA6 C)
-    (f : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (J : ℕ) {X T t₁ r B₁ : ℝ}
-    (hFdef : ∀ t : ℝ, F t = ‖(1 / (X : ℂ)) * ∑ 𝒥 ∈ (Finset.Icc 1 J).powerset,
-        (-1 : ℂ) ^ 𝒥.card
-          * ∑ n ∈ Finset.Icc 1 ⌊X⌋₊, gJ 𝒥 Pseq Qseq n * f n * costwist (-t) n‖)
-    (hf : ∀ n, ‖f n‖ ≤ 1) (hX : 0 < X) (hlogX : 0 ≤ Real.log X)
-    (hT : 0 ≤ T) (hTX : T ≤ X) (hr : 0 ≤ r)
-    (hrX : (Real.log X) ^ ((1 : ℝ) / 16) ≤ r)
-    (h0int : MeasureTheory.IntegrableOn (fun t => F t ^ 2)
-      (mrtT0 (mrtM f X) t₁ X T) MeasureTheory.volume)
-    (h1int : MeasureTheory.IntegrableOn (fun t => F t ^ 2)
-      (mrtT1 (mrtM f X) t₁ X T) MeasureTheory.volume)
-    (hT1 : (∫ t in mrtT1 (mrtM f X) t₁ X T, F t ^ 2) ≤ B₁) :
-    (∫ t in (-T)..T, F t ^ 2)
-      ≤ (4 * (C * Real.exp (-(1 / 2) * mrtM f X)) ^ 2
-          + 4 * (C * (Real.log X) ^ (-(1 : ℝ) / 16)) ^ 2 * r) + B₁ :=
-  mrtA3_split_bound_interval hT h0int h1int
-    (mrtA3_T0_bound_of_A6 hC hA6 f Pseq Qseq J hFdef hf hX hlogX hTX hr hrX h0int) hT1
 
 /-- **A.7's SIDE CONDITION, WITH `t` ELIMINATED** — `renormalise_aux` (`Renormalise.lean:779`)
 demands `hyx : (3 + |u|·(1 + log x))² ≤ x`.  At A.7's `u := t − t₁` this is a condition on
@@ -4529,7 +4406,10 @@ What moves, and what does not:
   A.6 and the `_of_A6` conditionals (A.6 stands as printed; its open half is the
   `1/(1+|t−t₁|)` factor — a FUTURE producer wave), and A.7 (resolved at `MRTLemmaA7Fixed`).
 
-⛔ Nothing here claims a PRODUCER for any slot — the ladder stays a spec layer. -/
+⛔ Nothing here claims a PRODUCER for any slot — the ladder stays a spec layer.
+
+*(2026-12-08: "A.6 stands as printed" is superseded: `MRTLemmaA6` is false at every `C`
+(`not_mrtLemmaA6`), and `mrtA3_T0_bound_of_A6` and `mrtA3_band_bound_of_A6` are retired.)* -/
 
 /-- **The A.3 ambient at θ=3/4 — the M-floor transcribed honestly.**  MRT p. 22:
 *"Since the mean value theorem gives the bound `O(T/X + 1)`, we can assume `T ≤ X/2` and
