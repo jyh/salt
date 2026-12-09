@@ -356,6 +356,7 @@ structure TRow where
   hidden : Nat := 0
   nUnread : Nat := 0
   nUnreadGated : Nat := 0
+  nUnreadErr : Nat := 0
 deriving Inhabited
 
 /-- One declaration's syntactic reading: its `Prop`/`Subtype` binder count, the proof-carrying
@@ -507,9 +508,13 @@ def run (out : String) : CoreM Unit := do
                 sites := sites.push (c, !t.hasFVar, alarm)
             let g ← gatedHeads bundles t
             gsites := gsites ++ g
-            if ← unreadWhole t then
+            -- report-only: an exception here is counted and printed, never allowed to turn the row into FAIL
+            match ← (try (some <$> unreadWhole t) catch _ => pure none) with
+            | some true =>
               row := { row with nUnread := row.nUnread + 1,
                                 nUnreadGated := row.nUnreadGated + (if g.isEmpty then 0 else 1) }
+            | some false => pure ()
+            | none => row := { row with nUnreadErr := row.nUnreadErr + 1 }
           else
             let tw ← whnfR t
             if tw.isAppOf ``Subtype then
@@ -579,7 +584,7 @@ def run (out : String) : CoreM Unit := do
   let mut nU := 0; let mut nH := 0; let mut nSub := 0; let mut nStr := 0; let mut nRef := 0; let mut nFail := 0
   let mut nOrphan := 0; let mut nPriv := 0
   -- the unread count (row 529, report-only): binders, theorems, the same among orphans, and the gated overlap
-  let mut nUB := 0; let mut nUT := 0; let mut nUBo := 0; let mut nUTo := 0; let mut nUG := 0
+  let mut nUB := 0; let mut nUT := 0; let mut nUBo := 0; let mut nUTo := 0; let mut nUG := 0; let mut nUE := 0
   let mut tl : Array String := #["name\tuser\tmodule\tclass\tnProp\tnSub\tnStr\thidden\tuses\ttyHash\tnUnread\tnUnreadGated"]
   for (n, ci) in thms do
     let r := trows.getD n { cls := "FAIL" }
@@ -594,6 +599,7 @@ def run (out : String) : CoreM Unit := do
     if r.cls == "H" || r.cls == "SUB" || r.cls == "STR" || r.cls == "FAIL" then
       let u := uses.getD n 0
       if u == 0 && r.cls != "FAIL" then nOrphan := nOrphan + 1
+      nUE := nUE + r.nUnreadErr
       if r.nUnread > 0 then
         nUB := nUB + r.nUnread
         nUT := nUT + 1
@@ -613,7 +619,7 @@ def run (out : String) : CoreM Unit := do
   let hb := used.filter fun (_, r) => r.uses > 0
   let byKind (k : String) := (hb.filter fun (_, r) => r.kind == k).size
   IO.println s!"VAC theorems={thms.size} (private={nPriv}) U={nU} H={nH} SUB={nSub} STR={nStr} REF={nRef} FAIL={nFail} orphans(H+SUB+STR, uses 0)={nOrphan}"
-  IO.println s!"VAC hypothesis binders no tier reads whole (own premise, or ∃ ∧ ∨ ↔; report-only, a lower bound: a bare relation or a non-bundle predicate is not counted)={nUB} in {nUT} theorems; in orphans (uses 0) {nUBo} in {nUTo}; of the {nUB}, {nUG} hold a bundle the gated arm reads (its inhabitation only)"
+  IO.println s!"VAC hypothesis binders no tier reads whole (own premise, or ∃ ∧ ∨ ↔; report-only, a lower bound: a bare relation or a non-bundle predicate is not counted)={nUB} in {nUT} theorems; in orphans (uses 0) {nUBo} in {nUTo}; of the {nUB}, {nUG} hold a bundle the gated arm reads (its inhabitation only); binders the count could not read={nUE}"
   IO.println s!"VAC bundles used as a hypothesis head={hb.size} (DEF {byKind "DEF"}, PSTR {byKind "PSTR"}, STR {byKind "STR"}; sites {hb.foldl (fun s (_, r) => s + r.uses) 0}); with an unconditional inhabitant={(hb.filter fun (_, r) => r.inhU > 0).size}; refuted={(used.filter fun (_, r) => r.refU > 0).size}; alarms={used.foldl (fun s (_, r) => s + r.alarms) 0}"
   IO.println s!"VAC END ms={t3 - t0 + ((← IO.monoMsNow) - t3)} out={out}"
 
