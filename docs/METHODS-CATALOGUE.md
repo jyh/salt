@@ -1,7 +1,7 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `1ed57ca2` · source digest `3ecbd26ef6ce0d9a` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `f005d6cb` · source digest `725a84917a73e3c6` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
@@ -1209,18 +1209,18 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 
 | statement | baseline class | KIND | in-degree | file:line |
 |---|---|---|---|---|
-| `Salt.Chen.tripleSum_le_cbar_final` | free | unconditional·free-constant | 1 | Salt/Chen/CountFinal.lean:560 |
+| `Salt.Chen.tripleSum_le_cbar_final` | free | unconditional·free-constant | 1 | Salt/Chen/CountFinal.lean:565 |
 | `Salt.Chen.tripleSum_le_cbar_final_W` | free | unconditional·free-constant | 0 | Salt/Chen/CountW.lean:693 |
 | `Salt.Chen.tripleSum_le_weighted_pairSum` | free | unconditional·free-constant | 0 | Salt/Chen/WeightedCount.lean:332 |
 | `Salt.Chen.tripleSum_le_weighted_pairSum'` | free | unconditional·free-constant | 2 | Salt/Chen/CountFinal.lean:177 |
-| `Salt.Chen.triple_count_le` | free | unconditional·free-constant | 0 | Salt/Chen/TripleCount.lean:516 |
+| `Salt.Chen.triple_count_le` | free | unconditional·free-constant | 0 | Salt/Chen/TripleCount.lean:521 |
 | `Salt.Chen.twinA1_hBV` | free | unconditional·free-constant | 0 | Salt/Chen/BVSum.lean:322 |
 | `Salt.Chen.twinA1_hBV_W` | free | unconditional·free-constant | 0 | Salt/Chen/TwinA1W.lean:637 |
 | `Salt.Chen.twinA2_hBVagg_W` | free | unconditional·free-constant | 0 | Salt/Chen/TwinA2W.lean:714 |
 | `Salt.Goldbach.goldA2_hBVagg_W` | free | unconditional·free-constant | 0 | Salt/Goldbach/A2W.lean:417 |
 | `Salt.Goldbach.goldBVSum` | free | unconditional·free-constant | 0 | Salt/Goldbach/A1.lean:318 |
 | `Salt.Goldbach.goldBVSum_W` | free | unconditional·free-constant | 0 | Salt/Goldbach/A1W.lean:365 |
-| `Salt.Goldbach.goldTripleSum_le_cbar_final` | free | unconditional·free-constant | 0 | Salt/Goldbach/CountFinal.lean:147 |
+| `Salt.Goldbach.goldTripleSum_le_cbar_final` | free | unconditional·free-constant | 0 | Salt/Goldbach/CountFinal.lean:150 |
 | `Salt.HB.S2_sub_S3_honestWindow` | free | unconditional·free-constant | 0 | Salt/HB/StarWindow.lean:432 |
 | `Salt.HB.S2_sub_S3_window` | free | — (not an audited result) | — | Salt/HB/StarWindow.lean:393 |
 | `Salt.HB.hstar_honestWindow` | free | — (not an audited result) | — | Salt/HB/StarWindow.lean:422 |
