@@ -2702,7 +2702,6 @@ tyHash	name
 2290919890	Salt.Entropy.Chowla.periodization_total_twist
 4069268239	Salt.Entropy.Chowla.perprime_diff_norm_le
 293369278	Salt.Entropy.Chowla.pin_iff_detecting
-2905777044	Salt.Entropy.Chowla.pin_minimal
 2663295945	Salt.Entropy.Chowla.pinned_door
 1475765074	Salt.Entropy.Chowla.pow_nine_halves_le_exp_half
 3954016759	Salt.Entropy.Chowla.primeWindow_card_le_of_regime
