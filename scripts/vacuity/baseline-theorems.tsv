@@ -5291,7 +5291,6 @@ tyHash	name
 1777802938	Salt.MR.capfloor_floor4_of_regimeWin
 3202297127	Salt.MR.capfloor_floor4_of_regimeWin_LH_L
 2961215778	Salt.MR.capfloor_floor4_of_regimeWin_LH_b9
-2854022836	Salt.MR.capfloor_floor4_of_sharp
 2792098978	Salt.MR.capfloor_floor4_sharp
 1435614752	Salt.MR.capfloor_floor4_sharp_LH_L
 2964455314	Salt.MR.capfloor_floor4_sharp_LH_b9
@@ -5484,7 +5483,6 @@ tyHash	name
 4212038164	Salt.MR.chi_floor_real_door
 3566269802	Salt.MR.chi_floor_real_door_12
 1146199159	Salt.MR.chi_floor_real_door_w
-3306823081	Salt.MR.chi_floor_real_uniform
 1161312229	Salt.MR.chi_inv_eq_conj_chi
 4224736259	Salt.MR.chi_peel_sum_bound
 1985350003	Salt.MR.chi_peel_term_bound
@@ -5993,7 +5991,6 @@ tyHash	name
 670051228	Salt.MR.door_L1_debit_absorbed
 215839235	Salt.MR.door_L1_debit_absorbed_12
 1833168424	Salt.MR.door_L1_debit_absorbed_w
-2981962532	Salt.MR.door_absWindowSum_sq_le_dyadic
 1029145088	Salt.MR.door_absWindowSum_sq_le_strata
 3341299432	Salt.MR.door_band_gate
 1150648804	Salt.MR.door_band_gate_of_log
@@ -6568,7 +6565,6 @@ tyHash	name
 1048547150	Salt.MR.flat_capstone_generic_h_g12b_band
 969665285	Salt.MR.flat_capstone_uniform
 2897982480	Salt.MR.flat_capstone_uniform_kwide
-10244585	Salt.MR.flat_capstone_uniform_win_ceiling_h
 282350987	Salt.MR.flat_capstone_uniform_win_ceiling_kwide
 3725594974	Salt.MR.flat_capstone_uniform_win_ceiling_kwide_h
 465747618	Salt.MR.flat_capstone_uniform_win_ceiling_kwide_khoist
@@ -8372,8 +8368,6 @@ tyHash	name
 424518727	Salt.MR.mrtA3_ambient_excludes_degeneracies
 2868408713	Salt.MR.mrtA3_bracket_nonneg
 2592043017	Salt.MR.mrtA3_first_summand_le_of_bands
-1222051427	Salt.MR.mrtA3_first_summand_le_of_bands_ambient
-2058798257	Salt.MR.mrtA3_first_summand_le_of_floor
 2792214529	Salt.MR.mrtA3_first_term_of_Pseq1_zero
 2607982111	Salt.MR.mrtA3_leading_factor_of_Qseq1_zero
 1117462499	Salt.MR.mrtA3_mvt_branch
@@ -8518,7 +8512,6 @@ tyHash	name
 2813555474	Salt.MR.nearBump_nonneg
 747745709	Salt.MR.nearRatTight_arc_zero
 1127111994	Salt.MR.nearRatTight_dilate
-3955460903	Salt.MR.nearRatTight_dilate_door
 554557930	Salt.MR.nearRatTight_div_nat
 3374049635	Salt.MR.nearRatTight_imp_nearRat
 3086609475	Salt.MR.nearRatTight_mono
@@ -9448,7 +9441,6 @@ tyHash	name
 2401464786	Salt.MR.s13_abs8640_at_base
 4276001035	Salt.MR.s13_abs8640_at_base_LH_L
 2634736228	Salt.MR.s13_abs8640_at_base_LH_b9
-1152584649	Salt.MR.s13_abs8640_at_exponent
 2104618117	Salt.MR.s13_abs8640_at_shift
 66677839	Salt.MR.s13_abs8640_at_shift_LH_L
 2542866502	Salt.MR.s13_abs8640_at_shift_LH_b9
@@ -9560,7 +9552,6 @@ tyHash	name
 3069417190	Salt.MR.s13_smallGradeFits_h_L
 3778565404	Salt.MR.s13_smallGradeFits_h_b9
 3971607926	Salt.MR.s13_smallGradeFits_of_MSelect'
-3715454677	Salt.MR.s13_smallGradeFits_of_MSelect'_L
 2474882550	Salt.MR.s13_smallGradeFits_of_MSelect'_L_gk
 936005215	Salt.MR.s13_smallGradeFits_of_MSelect'_gk
 978975468	Salt.MR.s13_smallGradeFits_of_halfWindow_L_gk_h_L
@@ -10101,7 +10092,6 @@ tyHash	name
 3809656173	Salt.MR.stratum_sq_le_chiSummed_gk
 2530712674	Salt.MR.strideDoorAllGradesW_holds
 491307407	Salt.MR.strideDoor_zero_level_flat
-3871043119	Salt.MR.strideDoor_zero_level_g12b
 262992161	Salt.MR.strideScale_regimeEnlargeX
 3852103464	Salt.MR.strideSupplyAllStridesW_holds
 3876762072	Salt.MR.strideSupplyAllStridesW_of_arrow

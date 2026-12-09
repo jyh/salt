@@ -18,12 +18,21 @@ import Salt.MaynardK.BridgeM
 import Salt.MR.S16ComposeLH
 import Salt.MR.S16UniformLH
 import Salt.MR.M4AssemblyFrames
+import Salt.MR.S13MSelect2
+import Salt.MR.DoorRoadCompose
+import Salt.MR.M4BridgeDilate
+import Salt.MR.LandauL1
+import Salt.MR.EvenChiDescent
+import Salt.MR.MRTSummandSupply
+import Salt.MR.MRTPropA3Vacuity
+import Salt.MR.V7A
+import Salt.MR.StrideDoorAllGrades
 
 /-!
-# Joint points for eleven theorems with side hypotheses (O114)
+# Joint points for twenty-one theorems with side hypotheses (O114)
 
 Each theorem below takes one hypothesis bundle that the corpus already inhabits, plus one to
-three side hypotheses. Each `…_at` USES the theorem at a point where the bundle and the side
+four side hypotheses. Each `…_at` USES the theorem at a point where the bundle and the side
 hypotheses hold together, in the sense of `Salt/MR/JointWitnesses.lean`: the use shows that
 the hypotheses are jointly satisfiable, and nothing more.
 
@@ -38,11 +47,21 @@ the hypotheses are jointly satisfiable, and nothing more.
 | `MaynardK.eval_FpolyM_abs_le` | `M = k = 1`, `cs = []`, `t = 0` |
 | `HB.lamTildeGen_sub_support_classification` | `f = 1`, `n = 4` |
 | the two `…_khoist_h` rows | `h = 1`, the window of `s16_bandLaneWinLH_holdsU` |
+| `flat_capstone_uniform_win_ceiling_h` | `h = K = 1`, the window of `s16_bandLaneWinLH_holds` |
+| `s13_smallGradeFits_of_MSelect'_L` | `mSelect'_L_witness`, its own `ρ` |
+| `s13_abs8640_at_exponent` | the frame socket, `B = A`, `ε_r = 2·log 8640 / log H₊` |
+| `capfloor_floor4_of_sharp` | the frame socket, `N_d = A`, `T_ann = N_d/2^j`, `K_s = 1` |
+| `door_absWindowSum_sq_le_dyadic` | `M = H = 1`, `B₅ = 0`, `α = 0`, `n = 0` |
+| `nearRatTight_dilate_door` | `H = 3`, `n = 0`, `d = 1`, `α = 0` |
+| `chi_floor_real_uniform` | `l1LowerEffective_goldenGate`: `c = log((3+√5)/2) ≤ 1`, `A = 5/2` |
+| `mrtA3_first_summand_le_of_bands_ambient`, `_of_floor` | `mrtBands_witness` (`η = 1/12`) |
+| `strideDoor_zero_level_g12b` | `strideDoorAllGradesW_holds`, `a = h = 1`, `b = 0`, `A₀ = 0` |
 
-Two of the points are degenerate on purpose. At `x = 0` the window of `neutrality_rate` is
-empty, so its budget reads `0 ≤ 0`. At `z = 1` the primorial is `1`, so the coprimality side
-hypothesis of `zRough_oddOmega_infinite_of_affSupply_primorial` holds for every `r`. Each shows
-only that the hypothesis set is not empty.
+The first eleven rows are O114 row 536, the last ten row 537. Some points are degenerate on
+purpose. At `x = 0` the window of `neutrality_rate` is empty, so its budget reads `0 ≤ 0`. At
+`z = 1` the primorial is `1`, so the coprimality side hypothesis of
+`zRough_oddOmega_infinite_of_affSupply_primorial` holds for every `r`. At `B₅ = 0` the arc
+denominator `(log H)^{B₅}` is `1`. Each shows only that the hypothesis set is not empty.
 
 At `f = 1` the sign function is the constant one, so `Λ̃_f(4) = log 4 + log 2 = 3·log 2`
 (the divisor `4` is not squarefree), while `Λ(4) = log 2`.
@@ -254,6 +273,174 @@ theorem logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_khoist_h_at :
   logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_khoist_h 1 one_pos
     log_one_nat_le_seven winUAwin winUAwin_spec.2
 
+/-! ## Row 537: the windowed capstone at `h = K = 1` -/
+
+/-- The band window at `h = K = 1`, from `s16_bandLaneWinLH_holds`. -/
+noncomputable def winLHAwin : ℝ := Classical.choose (s16_bandLaneWinLH_holds 1 one_pos 1)
+
+theorem winLHAwin_spec : 162 ≤ winLHAwin ∧ S16BandLaneCBoundedLH_win 1 winLHAwin 1 :=
+  Classical.choose_spec (s16_bandLaneWinLH_holds 1 one_pos 1)
+
+/-- `flat_capstone_uniform_win_ceiling_h` USED at `h = K = 1`, the window of
+`s16_bandLaneWinLH_holds`. -/
+theorem flat_capstone_uniform_win_ceiling_h_at :
+    type_of% (flat_capstone_uniform_win_ceiling_h 1 one_pos log_one_nat_le_seven 1
+      (by norm_num) winLHAwin winLHAwin_spec.2) :=
+  flat_capstone_uniform_win_ceiling_h 1 one_pos log_one_nat_le_seven 1
+    (by norm_num) winLHAwin winLHAwin_spec.2
+
+/-! ## Row 537: the `M`-selection register's small-grade fit -/
+
+/-- `s13_smallGradeFits_of_MSelect'_L` USED at `mSelect'_L_witness`. -/
+theorem s13_smallGradeFits_of_MSelect'_L_at :
+    type_of% (s13_smallGradeFits_of_MSelect'_L
+      (doorRhoOfDelta_pos (s12DeltaSock_pos one_pos one_pos).ne') (doorRhoOfDelta_le_one _)
+      mSelect'_L_witness) :=
+  s13_smallGradeFits_of_MSelect'_L
+    (doorRhoOfDelta_pos (s12DeltaSock_pos one_pos one_pos).ne') (doorRhoOfDelta_le_one _)
+    mSelect'_L_witness
+
+/-! ## Row 537: two socket rows at the frame socket -/
+
+/-- `log H₊ ≠ 0` in the frame regime: `log log H₊ ≥ 50`, while `log 0 = 0`. -/
+theorem frame_log_Hhi_ne_zero : Real.log (frameRegime.Hhi : ℝ) ≠ 0 := by
+  intro h0
+  have h50 := frame_hHreg.2
+  rw [h0, Real.log_zero] at h50
+  linarith
+
+/-- `s13_abs8640_at_exponent` USED at the frame socket, `B = A`, `ε_r = 2·log 8640 / log H₊`. -/
+theorem s13_abs8640_at_exponent_at :
+    type_of% (s13_abs8640_at_exponent (εr := 2 * Real.log 8640 / Real.log (frameRegime.Hhi : ℝ))
+      frame_loglogFloor50 frame_socket le_rfl
+      (le_of_eq (div_mul_cancel₀ _ frame_log_Hhi_ne_zero).symm)) :=
+  s13_abs8640_at_exponent (εr := 2 * Real.log 8640 / Real.log (frameRegime.Hhi : ℝ))
+    frame_loglogFloor50 frame_socket le_rfl
+    (le_of_eq (div_mul_cancel₀ _ frame_log_Hhi_ne_zero).symm)
+
+/-- `e^{−100} ≤ 1`. -/
+theorem exp_neg_hundred_le_one : Real.exp (-100) ≤ 1 :=
+  Real.exp_le_one_iff.mpr (by norm_num)
+
+/-- `capfloor_floor4_of_sharp` USED at the frame socket, `N_d = A`, `T_ann = N_d/2^j`,
+`K_s = 1`. -/
+theorem capfloor_floor4_of_sharp_at :
+    type_of% (capfloor_floor4_of_sharp (Ks := 1) frame_loglogFloor50 frame_socket le_rfl le_rfl
+      exp_neg_hundred_le_one) :=
+  capfloor_floor4_of_sharp (Ks := 1) frame_loglogFloor50 frame_socket le_rfl le_rfl
+    exp_neg_hundred_le_one
+
+/-! ## Row 537: the near-rational arc rows -/
+
+/-- At `B₅ = 0` the arc denominator is `1`. -/
+theorem arcDen_zero_exp (H : ℕ) : arcDen 0 H = 1 := by
+  rw [arcDen, Real.rpow_zero]
+
+/-- `1 < P₁` at the log door, `M = 1`: `P₁ = 2^{A(1)}` and `A(1) > 0`. -/
+theorem one_lt_calP_door_one :
+    (1 : ℝ) < ((calP (Adoor 1) (3072 * 1) 1 : ℕ) : ℝ) := by
+  rw [calP_door_one]
+  have hA : Adoor 1 ≠ 0 := by unfold Adoor; positivity
+  exact Nat.one_lt_cast.mpr (Nat.one_lt_two_pow hA)
+
+/-- `door_absWindowSum_sq_le_dyadic` USED at `M = H = 1`, `B₅ = 0`, `α = 0`, `n = 0`. -/
+theorem door_absWindowSum_sq_le_dyadic_at :
+    type_of% (door_absWindowSum_sq_le_dyadic (M := 1) (n := 0) (H := 1) (B₅ := 0) (α := 0)
+      le_rfl one_pos (by rw [arcDen_zero_exp]; exact one_lt_calP_door_one)
+      (nearRatTight_zero (le_of_eq (arcDen_zero_exp 1).symm))) :=
+  door_absWindowSum_sq_le_dyadic (M := 1) (n := 0) (H := 1) (B₅ := 0) (α := 0)
+    le_rfl one_pos (by rw [arcDen_zero_exp]; exact one_lt_calP_door_one)
+    (nearRatTight_zero (le_of_eq (arcDen_zero_exp 1).symm))
+
+/-- `1 ≤ (log 3)^{12}`: `log 3 ≥ 1` since `e < 3`. -/
+theorem one_le_arcDen_twelve_three : (1 : ℝ) ≤ arcDen 12 3 := by
+  have he : Real.exp 1 ≤ 3 := le_of_lt (lt_trans Real.exp_one_lt_d9 (by norm_num))
+  have h3 : (1 : ℝ) ≤ Real.log 3 :=
+    calc (1 : ℝ) = Real.log (Real.exp 1) := (Real.log_exp 1).symm
+      _ ≤ Real.log 3 := Real.log_le_log (Real.exp_pos 1) he
+  rw [arcDen]
+  push_cast
+  exact Real.one_le_rpow h3 (by norm_num)
+
+/-- `nearRatTight_dilate_door` USED at `H = 3`, `n = 0`, `d = 1`, `α = 0`. -/
+theorem nearRatTight_dilate_door_at :
+    type_of% (nearRatTight_dilate_door (H := 3) (n := 0) (d := 1) (α := 0) one_pos
+      (by norm_num) (by decide) (nearRatTight_zero one_le_arcDen_twelve_three)) :=
+  nearRatTight_dilate_door (H := 3) (n := 0) (d := 1) (α := 0) one_pos
+    (by norm_num) (by decide) (nearRatTight_zero one_le_arcDen_twelve_three)
+
+/-! ## Row 537: the real-character floor at the golden gate -/
+
+/-- `0 < log((3+√5)/2)`. -/
+theorem golden_log_pos : 0 < Real.log ((3 + Real.sqrt 5) / 2) :=
+  Real.log_pos (by have := Real.sqrt_nonneg 5; linarith)
+
+/-- `log((3+√5)/2) ≤ 1`: `√5 < 2.24`, so `(3+√5)/2 < 2.62 < e`. -/
+theorem golden_log_le_one : Real.log ((3 + Real.sqrt 5) / 2) ≤ 1 := by
+  have hs : Real.sqrt 5 < 2.24 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have he : (3 + Real.sqrt 5) / 2 ≤ Real.exp 1 := by
+    have := Real.exp_one_gt_d9
+    linarith
+  have hpos : 0 < (3 + Real.sqrt 5) / 2 := by
+    have := Real.sqrt_nonneg 5
+    linarith
+  calc Real.log ((3 + Real.sqrt 5) / 2) ≤ Real.log (Real.exp 1) := Real.log_le_log hpos he
+    _ = 1 := Real.log_exp 1
+
+/-- `chi_floor_real_uniform` USED at `l1LowerEffective_goldenGate`. -/
+theorem chi_floor_real_uniform_at :
+    type_of% (chi_floor_real_uniform golden_log_pos golden_log_le_one (by norm_num)
+      l1LowerEffective_goldenGate) :=
+  chi_floor_real_uniform golden_log_pos golden_log_le_one (by norm_num)
+    l1LowerEffective_goldenGate
+
+/-! ## Row 537: the MRT first summand at `mrtBands_witness` -/
+
+/-- The witness's first band start is `P₁ = 2^576`. -/
+theorem a3vP_one_eq : a3vP 576 4 1 = 2 ^ 576 := by
+  unfold a3vP
+  exact if_pos rfl
+
+/-- `P₁ = 2^576 ≥ 2`, in term mode (a `rw` would try `rfl` on `2 ≤ 2^576` and evaluate it). -/
+theorem a3vP_one_ge_two : 2 ≤ a3vP 576 4 1 :=
+  le_of_le_of_eq (Nat.le_self_pow (by norm_num) 2) a3vP_one_eq.symm
+
+theorem a3vP_one_rpow_pos :
+    (0 : ℝ) < ((a3vP 576 4 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 6 - 1 / 12) :=
+  Real.rpow_pos_of_pos (Nat.cast_pos.mpr (lt_of_lt_of_le two_pos a3vP_one_ge_two)) _
+
+/-- `mrtA3_first_summand_le_of_bands_ambient` USED at `mrtBands_witness`. -/
+theorem mrtA3_first_summand_le_of_bands_ambient_at :
+    type_of% (mrtA3_first_summand_le_of_bands_ambient (by norm_num) (by norm_num)
+      a3vP_one_ge_two mrtBands_witness) :=
+  mrtA3_first_summand_le_of_bands_ambient (by norm_num) (by norm_num)
+    a3vP_one_ge_two mrtBands_witness
+
+/-- `mrtA3_first_summand_le_of_floor` USED at `mrtBands_witness`, with `δ` the ratio itself. -/
+theorem mrtA3_first_summand_le_of_floor_at :
+    type_of% (mrtA3_first_summand_le_of_floor
+      (δ := Real.log (((2 ^ 4 : ℕ)) : ℝ) ^ ((1 : ℝ) / 6)
+        / ((a3vP 576 4 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 6 - 1 / 12))
+      (by norm_num) mrtBands_witness a3vP_one_rpow_pos
+      (le_of_eq (div_mul_cancel₀ _ a3vP_one_rpow_pos.ne').symm)) :=
+  mrtA3_first_summand_le_of_floor
+    (δ := Real.log (((2 ^ 4 : ℕ)) : ℝ) ^ ((1 : ℝ) / 6)
+      / ((a3vP 576 4 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 6 - 1 / 12))
+    (by norm_num) mrtBands_witness a3vP_one_rpow_pos
+    (le_of_eq (div_mul_cancel₀ _ a3vP_one_rpow_pos.ne').symm)
+
+/-! ## Row 537: the stride door at grade zero -/
+
+/-- `strideDoor_zero_level_g12b` USED at `strideDoorAllGradesW_holds`, `a = h = 1`, `b = 0`,
+`A₀ = 0`. -/
+theorem strideDoor_zero_level_g12b_at :
+    type_of% (strideDoor_zero_level_g12b strideDoorAllGradesW_holds 1 0 1 one_pos one_pos one_pos
+      (by norm_num) 0) :=
+  strideDoor_zero_level_g12b strideDoorAllGradesW_holds 1 0 1 one_pos one_pos one_pos
+    (by norm_num) 0
+
 end Salt.MR
 
 #audit_axioms Salt.MR.TannGate_mono_at Salt.MR.neutrality_rate_at
@@ -263,3 +450,10 @@ end Salt.MR
   Salt.MR.lamTildeGen_sub_support_classification_at
   Salt.MR.flat_conditional_uniform_win_ceiling_kwide_khoist_h_at
   Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_khoist_h_at
+
+#audit_axioms Salt.MR.flat_capstone_uniform_win_ceiling_h_at
+  Salt.MR.s13_smallGradeFits_of_MSelect'_L_at Salt.MR.s13_abs8640_at_exponent_at
+  Salt.MR.capfloor_floor4_of_sharp_at Salt.MR.door_absWindowSum_sq_le_dyadic_at
+  Salt.MR.nearRatTight_dilate_door_at Salt.MR.chi_floor_real_uniform_at
+  Salt.MR.mrtA3_first_summand_le_of_bands_ambient_at Salt.MR.mrtA3_first_summand_le_of_floor_at
+  Salt.MR.strideDoor_zero_level_g12b_at
