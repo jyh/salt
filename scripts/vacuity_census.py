@@ -75,7 +75,10 @@ LIMITS = """LIMITS (printed with every verdict):
     another inhabited one). An empty data type of any other origin (an inductive with no constructor,
     a structure whose only proof hides inside a function field) is unseen.
   - "Used" is not "satisfiable": a vacuous theorem used by another vacuous theorem passes Tier B;
-    Tier A cuts that chain at the bundles.
+    Tier A cuts that chain at the bundles, and only there. A hypothesis whose head is not a bundle
+    (a relation on the theorem's own binders, a connective, a quantified or analytic premise, a
+    filter predicate) is checked by no tier, for a new theorem as for a baselined one: Tier B asks
+    only for a use, and a use may pass the hypothesis on.
   - Tier A reads a hypothesis's HEAD (after leading data binders): two satisfiable bundles that are
     jointly empty (`B₁ x ∧ B₂ x`) pass; that case stays with review.
   - A refutation matches only by its own data binders (wildcards) and equal closed arguments; an
