@@ -624,6 +624,29 @@ expect_out green-tag-unpushed "commit(s) scanned"
 expect_no_out green-tag-unpushed "already an ancestor of"
 git -C "$W" reset -q --hard "$GOOD"; restore_remote
 
+# ARM 19c/19d -- THE TAG OBJECT of a tag on an UNPUSHED commit (x86lean row 221). The commit is clean
+# and only the TAG MESSAGE carries the forbidden shape: before this arm that message was read by no arm
+# of the hook (the range arms read commits), and the push landed. The words are read out of the gates.
+note "ARM 19c tag MESSAGE carries a private path, UNPUSHED clean commit expect 1"
+commit_file clean19c.txt "nothing wrong with this line" "clean: a commit the tag adds"
+git -C "$W" tag -a tag-unpushed-msg -m "the record is at $PRIVATE_PATH" HEAD
+run_push 1 red-tag-unpushed-msg origin refs/tags/tag-unpushed-msg
+expect_out red-tag-unpushed-msg "carries a forbidden shape (named above)"
+tag_not_landed red-tag-unpushed-msg tag-unpushed-msg
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+if [ -n "${INFRA_WORD:-}" ]; then
+  note "ARM 19d tag MESSAGE carries an infra name, UNPUSHED clean commit expect 1"
+  commit_file clean19d.txt "nothing wrong with this line" "clean: a commit the tag adds"
+  git -C "$W" tag -a tag-unpushed-infra -m "built on $INFRA_WORD" HEAD
+  run_push 1 red-tag-unpushed-infra origin refs/tags/tag-unpushed-infra
+  expect_out red-tag-unpushed-infra "carries a forbidden shape (named above)"
+  if grep -qF -- "$INFRA_WORD" "$OUT"; then bad "red-tag-unpushed-infra: the refusal LEAKS the name"; fi
+  tag_not_landed red-tag-unpushed-infra tag-unpushed-infra
+  git -C "$W" reset -q --hard "$GOOD"; restore_remote
+else
+  note "ARM 19d SKIPPED: this repository has no infrastructure-name gate (not covered)"
+fi
+
 # ARM 22 -- THE TAGGER HEADER IS MEASURED BY WHAT IT ADDS (found at the first real
 # push, 2026-10-15): the owner's identity is the author and committer of every public
 # commit, so a listed word in it tripped the infra-name scan of the tag object and
