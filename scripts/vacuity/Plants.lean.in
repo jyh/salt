@@ -189,3 +189,12 @@ theorem vacPlant_gatedInh : ∃ k : Nat, k = k ∧ ((∀ n : Nat, 0 < n → VacB
 -- The same exists-over-a-TYPE shape on the gated arm: read in scope, VacBunTyG is GATED-NEW and the theorem is no FAIL row.
 def VacBunTyG {T : Type} (x : T) : Prop := False
 theorem vacPlant_gatedFvar : ∃ T : Type, T = T ∧ ((∀ x : T, 0 < 1 → VacBunTyG x) → True) := ⟨Nat, rfl, fun _ => trivial⟩
+-- THE UNREAD COUNT (report-only, O114 row 529): a Prop binder that carries its own premise (a `Prop` binder after
+-- its leading data binders) or whose head is `∃`, `∧`, `∨` or `↔` is read whole by no tier, and `nUnread` counts it.
+-- A bare relation (`x < 0`, `¬ a = 0`, `a ≠ 1`) and a bundle head are NOT counted (vacPlant_orphan, vacBun_useSat,
+-- vacPlant_unreadNeg). `nUnreadGated` counts the ones whose bundle the gated arm reads (vacPlant_gatedBin above).
+theorem vacPlant_unreadPrem (f : Nat → Nat) (h : ∀ n : Nat, 0 < n → f n = n) : f 1 = 1 := h 1 (by decide)
+theorem vacPlant_unreadConn (a b : Nat) (h₁ : a ≤ b ∨ b ≤ a) (h₂ : ∃ c : Nat, a + c = b) (h₃ : a ≤ b ∧ b ≤ a)
+    (h₄ : a = b ↔ b = a) : a + b = b + a := Nat.add_comm a b
+theorem vacPlant_unreadNeg (a : Nat) (h : ¬ a = 0) (h' : a ≠ 1) : 0 < a := Nat.pos_of_ne_zero h
+theorem vacPlant_unreadDeep (h : ∀ n : Nat, ∀ m : Nat, n ≤ m → n ≤ m + 1) : (1 : Nat) = 1 := rfl
