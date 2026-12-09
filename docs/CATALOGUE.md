@@ -1,7 +1,7 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `f005d6cb` · source digest `725a84917a73e3c6` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `2adc0e61` · source digest `9945151dc9be9735` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
@@ -1774,7 +1774,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `Salt.Goldbach.goldCard_le_pairSum` | Salt/Goldbach/Count.lean:94 | sieves |
 | `Salt.Goldbach.goldTripleSum_le_pairSum` | Salt/Goldbach/Count.lean:144 | sieves |
 | `Salt.Goldbach.goldCount_bound_uniformK` | Salt/Goldbach/CountFinal.lean:67 | sieves |
-| `Salt.Goldbach.goldTripleSum_le_cbar_final` ·free-constant | Salt/Goldbach/CountFinal.lean:150 | sieves |
+| `Salt.Goldbach.goldTripleSum_le_cbar_final` ·free-constant | Salt/Goldbach/CountFinal.lean:152 | sieves |
 | `Salt.Goldbach.gold_d0_window_annulus` | Salt/Goldbach/D0Win.lean:65 | sieves |
 | `Salt.Goldbach.gold_kfloor_live_annulus` | Salt/Goldbach/D0Win.lean:104 | sieves |
 | `Salt.Goldbach.gold_box_price_engine_at_live_annulus` | Salt/Goldbach/D0Win.lean:175 | sieves |
