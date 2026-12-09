@@ -820,7 +820,11 @@ already says that b = 680 and k = 14 are proof data, not statement data; as with
 :1155–1157, the appendix does not correct the theorem's display. "With every constant explicit" (:410) is dropped for
 the same reason. A later declaration, `dh_repulsion_tall_of_floor` (`TBalTall.lean:1484`), has 680 and 14 in its
 conclusion but takes the zero-free floor as a hypothesis on each zero, and the theorem does not name it. Not
-affected: the displayed inequality and every Lean name.)
+affected: the displayed inequality and every Lean name. Copies, in dated records left as written:
+`docs/exploration/pi-prep-0731.md:585–586` lists the theorem "with every constant explicit, b = 680, k = 14";
+`docs/exploration/pi-package-0803.md:665–666` quotes :397 and calls it true of the proof; and
+`docs/exploration/o13-rung4-census-2026-10-24.md:143` quotes :410 and says only that its census does not contradict
+it.)
 
 **F42. :418–420 and :428–430 (Remark rem:repc), :1112–1116 (Appendix A)**. The sentences:
 ```text
@@ -859,7 +863,9 @@ takes two), and arms 8 to 10 are the "guard thresholds". The source calls each r
 (`Salt/SW/TBalR8.lean:2555`), arms 6, 7, 8 and 11 carry `Z₀`, as the arm table there says (`TBalR8.lean:2579`):
 `KEβ`, `KEρ` and `A₀` are defined from `Z₀`, and arm 11 is 1/(Z₀ + 1). Four arms carry it, not one; the conclusion
 that this form does not price numerically stands. Not affected: log(1/c) = 86.2267, which the arm table at
-`TBalTall.lean:1372` gives at c₀ = 1/126848; the two statements; every Lean name.)
+`TBalTall.lean:1372` gives at c₀ = 1/126848; the two statements; every Lean name. Copies, in a dated record left as
+written: `docs/exploration/pi-package-0803.md:748` ("each row's own Hölder floor") and `:838` ("TS-2's per-row Hölder
+floors").)
 
 **F43. :511–515, Theorem thm:fulcrumreal**. The theorem:
 ```text
@@ -981,14 +987,17 @@ leaving:
 
 (Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`. No Lean
 declaration proves the unsatisfiability: under `Salt/Entropy/`, "unsatisfiable" occurs only in three docstrings of
-`Salt/Entropy/Chowla/SpineFinal.lean` (:400, :494, :746), and "#249" also in a comment (`TowerDischarge.lean:90`).
+`Salt/Entropy/Chowla/SpineFinal.lean` (:400, :494, :746), and "#249" also at `TowerDischarge.lean:90`, inside the
+docstring of `log_chowla_two_of_door` (`TowerDischarge.lean:97`).
 Ledger entry \#249 (`docs/blueprints/flags.md:11540`) gives the argument: the residual of `log_chowla_two_final` and
 `log_chowla_two_final_xi` fixes c₀ = 1, and at the landed witnesses the first term alone exceeds the margin. It
 records the finding as "Confirmed independently by both panel refuters and by judge witness-extraction". "Proven"
 reads as a kernel-checked result, as F36's "provably" did. `log_chowla_two_budget_head` (`SpineFinal.lean:751`) is
 the corrected budget, so "proven through" stands. Not affected: Theorem thm:spine and every Lean name. Copies: :925
 lists "one unsatisfiable recorded interface" among faults "caught by the layers below the kernel", which matches the
-ledger, and is not changed. The sentence falls between F16, which ends at :838, and F17, which starts at :845.)
+ledger, and is not changed. The freeze record `docs/exploration/spine-budget-freeze.md` (:54, :66), a dated record
+left as written, also says "proven unsatisfiable" of the same interface. The sentence falls between F16, which ends
+at :838, and F17, which starts at :845.)
 
 **F48. :501, Definition def:fulcrum**. The clause:
 ```text
@@ -1007,5 +1016,5 @@ as "an effectively computable positive constant", and §8 (p. 223) takes C⁽¹�
 implied constant of Corollary 1, which Corollary 1 (p. 195) calls effective. Neither place states a value for A, so
 C⁽¹⁾, and with it C⋆, is computable in principle but is not a stated number. Remark rem:arms (:531) already says
 that only the 2/c₀ arm is a numeral; "explicit" said more. C⋆ is not a Lean constant (:1155), and Theorem thm:dich
-is stated for every C > 0 (:544–545). Not affected: :154, :197 and :486, which call C⋆ "fixed"; Remark rem:arms;
+is stated for every C > 0 (:544–545). Not affected: :154, :196–197 and :486, which call C⋆ "fixed"; Remark rem:arms;
 and every Lean name.)
