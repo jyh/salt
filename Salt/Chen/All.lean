@@ -152,7 +152,6 @@ import Salt.Chen.WeightEscape
 import Salt.Chen.WeightNoGo
 import Salt.Chen.BrunEll1
 import Salt.Chen.FreeWitnesses
-import Salt.Chen.FreeWitnessesW
 import Salt.Tactic.AuditAxioms
 
 /-!
