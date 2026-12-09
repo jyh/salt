@@ -32,7 +32,7 @@ per-`(α,β)` sup binder (:195)
 ```
 
 The JointHead docstring's "PENDING" note on that socket is STALE (freeze, retired herewith):
-`SupF.head_sigma_bound` (:818, σ-uniform, general `g`) and `SupF.smooth_ratio_bound` (:403,
+`SupF.head_sigma_bound` (:818, σ-uniform, general `g`) and `SupF.smooth_ratio_bound` (:404,
 ABSOLUTE constant) both landed since, so `hpret` is a **re-shape** of landed estimates, not a
 new estimate.
 

@@ -5,7 +5,7 @@ import Salt.MR.M4Maximal
 /-!
 # ⛔⛔ READ FIRST — THIS FILE IS PEDAGOGY, NOT CONTRIBUTION: THE ROAD IS ALREADY LANDED
 
-`M4RowLinear.m4_hbd_of_live_L` (`:2335`) already concludes, **unconditionally on the composition
+`M4RowLinear.m4_hbd_of_live_L` (`:2156`) already concludes, **unconditionally on the composition
 side**, exactly the door's `hbd`:
 
 ```
@@ -389,7 +389,7 @@ Following `Salt/ExpSum/Basic.lean:76`'s idiom (`map_add_right_Ioc` + `Finset.sum
 than inventing one.
 
 ⛔ **AND THE CORPUS ALREADY HAS THE REINDEXING.**  I wrote it out here and the compiler
-rejected the duplicate: `M4Maximal.sum_Ioc_shift` (`:421`) is the same statement, character for
+rejected the duplicate: `M4Maximal.sum_Ioc_shift` (`:440`) is the same statement, character for
 character, **~600 lines above `M4ChiShiftBlockMeanSq` in the file I had been reading all day**.
 Its docstring reads *"THE SHIFT IS EXACT — no overhang cell is created and none is lost"*, and
 its parameter is literally named `s` — which independently confirms that

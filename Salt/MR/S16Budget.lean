@@ -1453,7 +1453,7 @@ plumbing.
 constant** — a DIFFERENT constant from §6.4's coprime-tail `C` (which is now proven).  This
 `C` descends `M4T0DatumDischarge.m4_hT0band_at_door_discharged_split_graded_prod_gk` ←
 `m4_hpiece_at_door_split_graded_prod_gk` ← `piece_partial_sum_rate_split_graded_prod` ←
-`LambdaRateTwisted.MlambdaChi_rate` (`:711`: `refine ⟨2·C_mu·4^A + 1, …⟩`), where `C_mu` is
+`LambdaRateTwisted.MlambdaChi_rate` (`:713`: `refine ⟨2·C_mu·4^A + 1, …⟩`), where `C_mu` is
 the `∃`-witness of the slot `MmuChiRate` — a `Prop` whose constant is opaque even though the
 slot itself is LANDED (`PortClose.mmuChiRate_holds_gated`).  No theorem of the corpus bounds
 it, so it is CARRIED, and carried where the band chain's `∃` produces it: the rider is

@@ -16,7 +16,7 @@ file composes the two into the `h`-twin of `S16FlatTerminalLinear.m4_second_road
 (`:239`) — the terminal register in `¬ Fails` form, at shift `h`.
 
 ⟦WHAT THE COMPOSE COST, AND WHY (iii) IS NOT TWO LEMMAS⟧  The commission priced part (iii) as
-`h`-twins of `HloExportMRFlatRoot.m4_exit_socket_split_sq_arc_flatRoot` (`:70`) and
+`h`-twins of `HloExportMRFlatRoot.m4_exit_socket_split_sq_arc_flatRoot` (`:72`) and
 `S16FlatTerminalLinear.m4_doorL2_close_split_sq_gk_flatRoot_L`.  Those two exist at
 `h = 1` because the `h = 1` register is built in the SPLIT form (`a`/`e`, `Bsieve`/`Binsert`) and
 must be walked back to the door: the socket unfolds `MRTUniformityXiL2` into the split and the

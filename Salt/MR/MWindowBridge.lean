@@ -87,7 +87,7 @@ open scoped BigOperators
 
 /-- **The `dist_one_floor_pow` floor shape.**
 `pretFloorShape x b = loglog x − (3/4)·loglog(b+3) − 5·logloglog(b+16)` — the right-hand
-side of `DistHalasz.dist_one_floor_pow` (`:179`) with the additive constant stripped,
+side of `DistHalasz.dist_one_floor_pow` (`:177`) with the additive constant stripped,
 read as a function of the frequency height `b = |t|`.  Every floor produced below is
 `pretFloorShape X · − C` at the SAME `C` the landed stone produces. -/
 noncomputable def pretFloorShape (x b : ℝ) : ℝ :=
