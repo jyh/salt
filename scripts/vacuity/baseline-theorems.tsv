@@ -193,7 +193,6 @@ tyHash	name
 715489103	ProbabilityTheory.condEntropy_two_eq_kernel_entropy
 899552561	ProbabilityTheory.condKernel_condDistrib_ae_eq
 2169428241	ProbabilityTheory.condMutualInfo_nonneg
-734575397	ProbabilityTheory.cond_isProbabilityMeasure_of_real
 2002725844	ProbabilityTheory.cond_real_apply
 1766220781	ProbabilityTheory.entropy_comm
 598420069	ProbabilityTheory.entropy_comp_of_injective
@@ -2181,7 +2180,6 @@ tyHash	name
 3222160679	Salt.Chen.zy_floor_ge
 4024811768	Salt.Entropy.Chowla.ChowlaRegime.add_one_le_x
 4082746923	Salt.Entropy.Chowla.ChowlaRegime.width_window
-889983959	Salt.Entropy.Chowla.ChowlaRegimeAff.ofRegime_toChowlaRegime
 3656207233	Salt.Entropy.Chowla.ChowlaRegimeFlat.hA1
 132732234	Salt.Entropy.Chowla.ChowlaRegimeFlat.hApos
 2615543064	Salt.Entropy.Chowla.ChowlaRegimeFlat.hfannes
@@ -2372,7 +2370,6 @@ tyHash	name
 4184566997	Salt.Entropy.Chowla.dvd_of_coprime_factor_aff
 1005711125	Salt.Entropy.Chowla.edge_sum_le
 2447611416	Salt.Entropy.Chowla.enn_prod_inv
-2472314135	Salt.Entropy.Chowla.entropy_decrementAff_one
 2637295752	Salt.Entropy.Chowla.entropy_decrementFlat
 1656245527	Salt.Entropy.Chowla.entropy_ge_of_mass_ub
 3520001854	Salt.Entropy.Chowla.entropy_per_symbol_le
@@ -2637,13 +2634,10 @@ tyHash	name
 3422736198	Salt.Entropy.Chowla.mem_bigXiTwistFilter
 2287375719	Salt.Entropy.Chowla.mem_xiEta
 2157527379	Salt.Entropy.Chowla.monomial_le_budgetX
-2924392694	Salt.Entropy.Chowla.mrtUniformityXiH_eq_xiAff_one_zero
 2207172799	Salt.Entropy.Chowla.mrtUniformityXiL2AffW_mono
 207533936	Salt.Entropy.Chowla.mrtUniformityXiL2AffW_of_aff
 3227747032	Salt.Entropy.Chowla.mrtUniformityXiL2AffW_of_set
 3128629878	Salt.Entropy.Chowla.mrtUniformityXiL2AffW_of_set_b9
-1423411701	Salt.Entropy.Chowla.mrtUniformityXiL2AffW_one_zero_eq
-3466059230	Salt.Entropy.Chowla.mrtUniformityXiL2H_eq_xiL2Aff_one_zero
 1330716441	Salt.Entropy.Chowla.mrtUniformityXiL2_of_xi
 1341010178	Salt.Entropy.Chowla.mrtUniformity_implies_xi
 3045812098	Salt.Entropy.Chowla.mrtUniformity_implies_xiH
@@ -2717,15 +2711,8 @@ tyHash	name
 1254387867	Salt.Entropy.Chowla.prod_ite_split
 1254387867	Salt.Entropy.Chowla.prod_ite_split2
 3292154672	Salt.Entropy.Chowla.quartic_le_exp
-3912041006	Salt.Entropy.Chowla.regimeFlatEnlargeX_A
-4024856045	Salt.Entropy.Chowla.regimeFlatEnlargeX_Hhi
-510556187	Salt.Entropy.Chowla.regimeFlatEnlargeX_Hlo
-1811636398	Salt.Entropy.Chowla.regimeFlatEnlargeX_eps
-1507170635	Salt.Entropy.Chowla.regimeFlatEnlargeX_omega
-2195479173	Salt.Entropy.Chowla.regimeFlatEnlargeX_x
 232139410	Salt.Entropy.Chowla.regimeShrinkX_stride_Hlo
 3600420067	Salt.Entropy.Chowla.regimeShrinkX_stride_Hlo_b9
-1169292716	Salt.Entropy.Chowla.regimeShrinkX_stride_tower
 1943582021	Salt.Entropy.Chowla.regimeShrinkX_stride_x_b9
 1980678347	Salt.Entropy.Chowla.regime_eps_window_facts
 1612483785	Salt.Entropy.Chowla.regime_exists_of_dropSum
@@ -4722,7 +4709,6 @@ tyHash	name
 2346668795	Salt.MR.QJ_sq_le_rpow
 1083369830	Salt.MR.QJ_sq_subpoly
 4024160601	Salt.MR.QJ_succ_sq_le_rpow
-3488941669	Salt.MR.RSanDoorRhoH_le_RSanDoorRho
 1577720187	Salt.MR.RSanDoorRhoH_nonneg
 1752330296	Salt.MR.RSanDoorRho_le_rSanWitness
 1922302526	Salt.MR.RSanDoorRho_nonneg
@@ -7062,9 +7048,7 @@ tyHash	name
 3414901016	Salt.MR.jMask_htail_le
 1311677950	Salt.MR.jMask_mass_le
 1547144810	Salt.MR.jMask_mass_le_prod
-1790046009	Salt.MR.jfactor_A11_middle
 707947810	Salt.MR.jfactor_alt_sum_le
-4032810878	Salt.MR.jfactor_alt_sum_le_euler
 2903628702	Salt.MR.jointIntegrableAtC_of_gates
 24761079	Salt.MR.jointIntegrableAtC_pin2_free
 1629281114	Salt.MR.jointIntegrableAtC_pin_free
@@ -8044,7 +8028,6 @@ tyHash	name
 937298199	Salt.MR.m4_meansq_per_chi_gen_join_gk
 3117887	Salt.MR.m4_meansq_per_chi_gen_pool_L_gk
 35290869	Salt.MR.m4_meansq_per_chi_gen_pool_gk
-3424431	Salt.MR.m4_modulusCap_discharged
 3956187434	Salt.MR.m4_modulus_le
 1768579711	Salt.MR.m4_modulus_nat_le
 1605554546	Salt.MR.m4_nonCoprime_classMeanSq
@@ -8336,7 +8319,6 @@ tyHash	name
 2106135391	Salt.MR.mrAlpha_pos
 1723846439	Salt.MR.mrAlpha_pred_lt
 4240638023	Salt.MR.mrThreshold_le_gJoin
-3338725802	Salt.MR.mrThreshold_le_x
 2324491045	Salt.MR.mrtA1_lamCoeff_le_const
 3958885453	Salt.MR.mrtA1_rhs_tail_le
 2237464353	Salt.MR.mrtA2_first_summand_le_of_h
@@ -9170,11 +9152,6 @@ tyHash	name
 1271900261	Salt.MR.recenter_sq_floor
 610877356	Salt.MR.recip_side_le
 1687388500	Salt.MR.reflectChi_subset_Icc
-522382107	Salt.MR.regimeEnlargeX_Hhi
-3806642913	Salt.MR.regimeEnlargeX_Hlo
-1390294610	Salt.MR.regimeEnlargeX_eps
-796554411	Salt.MR.regimeEnlargeX_omega
-2714725571	Salt.MR.regimeEnlargeX_x
 2176573692	Salt.MR.regimeShrinkX_stride_Hlo_L
 3952841880	Salt.MR.regimeShrinkX_stride_x_L
 1285396457	Salt.MR.regime_Hfloor_of_loglogFloor50
@@ -9476,9 +9453,7 @@ tyHash	name
 2920806371	Salt.MR.s13_doorRowZeroBase_five_L_gk
 629966418	Salt.MR.s13_doorRowZeroBase_five_gen
 2128890281	Salt.MR.s13_doorRowZeroBase_five_gk
-1504227758	Salt.MR.s13_endpoint_of_arm
 1868211114	Salt.MR.s13_endpoint_of_arm'
-939425414	Salt.MR.s13_endpoint_of_arm_gk
 3853108569	Salt.MR.s13_g2_jfloor
 236085408	Salt.MR.s13_g2_jfloor_gen
 3309742404	Salt.MR.s13_g2_jfloor_of_MSelect
@@ -9796,7 +9771,6 @@ tyHash	name
 319082848	Salt.MR.s16cof_exit_decay
 3465542823	Salt.MR.s2_tail_ledger
 2770582328	Salt.MR.s4ArrowUncapped_holds
-143342209	Salt.MR.s5_at_regime
 680099354	Salt.MR.s5_spec
 232228305	Salt.MR.s5_spec_of_le
 1285169320	Salt.MR.s5x0_le_of_gJoin
@@ -9894,10 +9868,8 @@ tyHash	name
 3364824463	Salt.MR.seam_terminal_row
 1026357617	Salt.MR.seam_twist_costwist
 3415807978	Salt.MR.seam_window_datum_zero
-1459461081	Salt.MR.sec9_R_eq_zero_of_card
 1929292281	Salt.MR.sec9_eq28
 203471152	Salt.MR.sec9_eq28_const
-2769608158	Salt.MR.sec9_eq28_exit
 2598718211	Salt.MR.sec9_eq28_exit_const
 1502781714	Salt.MR.sec9_four_term
 372714787	Salt.MR.sec9_split
@@ -11627,9 +11599,6 @@ tyHash	name
 3778073465	Salt.N7.Ioc_floor_eq_empty_of_neg
 1391554237	Salt.N7.LamPrime_eq_hyperbola
 3041997526	Salt.N7.LamStar_eq_moebius_hbQ
-3567696214	Salt.N7.bilinearS_eq_sum_cells
-3892164572	Salt.N7.bilinearS_eq_zero_of_le₁
-2948437309	Salt.N7.bilinearS_eq_zero_of_le₂
 3026527233	Salt.N7.bilinearS_eq_zero_of_not_coprime_q₁
 1444028910	Salt.N7.bilinearS_eq_zero_of_not_coprime_q₂
 233552611	Salt.N7.bilinearS_eq_zero_of_not_coprime_α₁
@@ -12063,7 +12032,6 @@ tyHash	name
 3232742886	Salt.SW.dhKernR_eq
 3659559797	Salt.SW.dhKernR_eq_kernel_integral
 1763646267	Salt.SW.dhKernR_pos
-1713287513	Salt.SW.dhLSeries_identity
 3306676058	Salt.SW.dhW_detector_floor_beta0
 718876247	Salt.SW.dhW_detector_floor_rho
 1903726136	Salt.SW.dhWeightSq_one
@@ -12129,7 +12097,6 @@ tyHash	name
 1362685704	Salt.SW.efZeroSumM_spend_at_efHeight
 2029479610	Salt.SW.efZeroSumM_spend_at_repulsion
 2234368061	Salt.SW.efZeroSumM_spend_le
-3819442451	Salt.SW.emrho_perterm
 1116524726	Salt.SW.emrho_perterm_tall
 2459468195	Salt.SW.entire_norm_logDeriv_sub_sum'
 2471899223	Salt.SW.entire_zero_count_le
@@ -12259,7 +12226,6 @@ tyHash	name
 3998067365	Salt.SW.jutilaDetector_floor_at_zero
 203145096	Salt.SW.jutilaDetector_floor_half_sum
 3400283211	Salt.SW.jutilaDetector_floor_sum
-2195827142	Salt.SW.jutilaDetector_mellin
 2959812871	Salt.SW.jutilaFull_eq_add_detector
 1589865466	Salt.SW.jutilaFull_eq_tsum
 4200426664	Salt.SW.jutilaFull_mellin
@@ -12380,7 +12346,6 @@ tyHash	name
 2895284991	Salt.SW.norm_deriv_LFunction_near_one
 1072771357	Salt.SW.norm_deriv_le_of_re_le
 464968688	Salt.SW.norm_dhCoeffW_term
-781754038	Salt.SW.norm_dhDetectorShift_ge
 3619895755	Salt.SW.norm_dhDetectorShift_term
 2109136446	Salt.SW.norm_dhGlin_le
 2724943396	Salt.SW.norm_dhGpoly_le
@@ -12429,14 +12394,12 @@ tyHash	name
 2441742812	Salt.SW.norm_range_partial_at_zero_le
 2475408698	Salt.SW.norm_reflectedFactor_eq_on_sphere
 2186187940	Salt.SW.norm_resIntegrand_le
-2106129192	Salt.SW.norm_resKernel_le_div
 700615443	Salt.SW.norm_resKernel_le_log
 3702822533	Salt.SW.norm_riemannZeta_le
 192014668	Salt.SW.norm_riemannZeta_le_of_half_le
 2179590128	Salt.SW.norm_shifted_detector_mollified_le
 636136263	Salt.SW.norm_shifted_detector_unmollified_le
 3458130081	Salt.SW.norm_sub_le_of_norm_le_on_ball
-2768875277	Salt.SW.norm_sum_Icc_cpow_neg_le
 280910935	Salt.SW.norm_sum_smul_antitone_le
 3901746300	Salt.SW.norm_sum_smul_antitone_ranged_le
 4068447525	Salt.SW.norm_zeta_inv_cline_le
@@ -12827,7 +12790,6 @@ tyHash	name
 2463578432	Salt.SW.zeta_box_count_full
 728589790	Salt.SW.zeta_box_count_half
 646143038	Salt.SW.zeta_deriv_bound
-768103407	Salt.SW.zeta_fe_factor_ne_zero
 3640237148	Salt.SW.zeta_ne_zero_of_pole_dominant
 1337341710	Salt.SW.zeta_neg_re_logDeriv_le
 2396131661	Salt.SW.zeta_neg_re_logDeriv_le_keep
@@ -13823,7 +13785,6 @@ tyHash	name
 119500015	Salt.Weil.range_artinSchreier_eq_ker_trace
 294130564	Salt.Weil.reducedPoly_dvd
 2037277694	Salt.Weil.reducedPoly_eval_eq_zero_of_eval_zero
-243939996	Salt.Weil.reducedPoly_eval_on_Na
 3941486509	Salt.Weil.reducedPoly_eval_zero_of_constraint
 1530720500	Salt.Weil.root_pow_card_dvd
 2022813217	Salt.Weil.root_pow_natDegree
