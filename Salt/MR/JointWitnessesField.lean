@@ -9,6 +9,7 @@ import Salt.MR.RegimeHead
 import Salt.MR.XCeil
 import Salt.MR.M4BaseNarrow
 import Salt.MR.S16FlatTerminalLinearLH
+import Salt.MR.S16FlatTerminalLinear
 import Salt.MR.S13FramesA
 import Salt.MR.S13FramesLinear
 import Salt.MR.S15SelLinear
@@ -50,7 +51,12 @@ The points:
 - for the four theorems whose hypothesis is an ARM `g R.Hhi R.ω ≤ R.x`, the regime of the head
   export at that `g` (`armRegime g`, `chowlaRegime_exists_param_head_tower45'_hloCap`);
 - closed points in `ℂ` (`ρ = 1/2`, `s = 1/100`, `s = 2`), `ZMod 3`, the forms `HBForms.twin`,
-  and the Dirac measure on `Unit`.
+  and the Dirac measure on `Unit`;
+- for nine more, a short argument each (the sections below say which).
+
+One theorem of the class has no point here: `chowlaRegimeFlat_tower_conjunct` takes
+`R.Hhi = chowlaTowerFlat R.A 1 R.Hlo (towerFlatJmin R.A 1 R.Hlo)`, and no landed export states
+that equation for a flat regime.
 -/
 
 namespace Salt.MR
@@ -582,6 +588,90 @@ theorem s13_MSelect_L_of_headroom_gk_at :
     one_le_mselM hbf0 (msel_win msel_rowL) hgr0 (msel_abs mselM_le_doorRowFloorL)
     (msel_head msel_h4)
 
+/-! ## The flat arm's width
+
+`flat_L_width_of_flat_arm` at a socket regime with `log log H₋ ≥ 50`, where the export caps
+`log log H₊ ≤ (log log H₋)^{9/2}`, and `A = max 162 (10·log log log H₋)`: then
+`4^A ≥ (log log H₋)^{7/2}` pays for the width. -/
+
+theorem flatWFloor_exists : ∃ F : ℕ, Real.exp (Real.exp 50) ≤ (F : ℝ) := exists_nat_ge _
+
+/-- A floor with `log log F ≥ 50`; `Classical.choose`, never a ceiling of `exp`. -/
+noncomputable def flatWFloor : ℕ := Classical.choose flatWFloor_exists
+
+/-- The regime of the flat arm's width. -/
+noncomputable def flatWRegime : ChowlaRegime := socketRegime flatWFloor
+
+theorem flatWRegime_spec : flatWFloor ≤ flatWRegime.Hlo ∧
+    (50 ≤ Real.log (Real.log (flatWRegime.Hlo : ℝ)) →
+      Real.log (Real.log (flatWRegime.Hhi : ℝ))
+        ≤ Real.log (Real.log (flatWRegime.Hlo : ℝ)) ^ ((9 : ℝ) / 2)) :=
+  ⟨(Classical.choose_spec
+      (chowlaRegime_exists_param_tower_45_hloCap (1 / 2) (by norm_num) (by norm_num)
+        flatWFloor)).2.1,
+    (Classical.choose_spec
+      (chowlaRegime_exists_param_tower_45_hloCap (1 / 2) (by norm_num) (by norm_num)
+        flatWFloor)).2.2.1⟩
+
+theorem flatW_lo : 50 ≤ Real.log (Real.log (flatWRegime.Hlo : ℝ)) := by
+  have hF : Real.exp (Real.exp 50) ≤ (flatWFloor : ℝ) := Classical.choose_spec flatWFloor_exists
+  have hH : Real.exp (Real.exp 50) ≤ (flatWRegime.Hlo : ℝ) :=
+    hF.trans (by exact_mod_cast flatWRegime_spec.1)
+  have h1 : Real.exp 50 ≤ Real.log (flatWRegime.Hlo : ℝ) := by
+    rw [← Real.log_exp (Real.exp 50)]
+    exact Real.log_le_log (Real.exp_pos _) hH
+  rw [← Real.log_exp (50 : ℝ)]
+  exact Real.log_le_log (Real.exp_pos _) h1
+
+/-- The width arithmetic, for any `L ≥ 50`, `Lh ≤ L^{9/2}` and `A ≥ max 162 (10·log L)`. -/
+theorem flatW_hwid_gen {L Lh A : ℝ} (hL50 : 50 ≤ L) (hhi : Lh ≤ L ^ ((9 : ℝ) / 2))
+    (hA162 : 162 ≤ A) (hAlog : 10 * Real.log L ≤ A) :
+    flatC A + Lh ≤ (21 / 20 : ℝ) * ((4 : ℝ) ^ A * (flatC A + L)) := by
+  have hL0 : 0 < L := by linarith
+  have hlogL : 0 ≤ Real.log L := Real.log_nonneg (by linarith)
+  have hlog4 : 1 ≤ Real.log 4 := by
+    have h2 := Real.log_two_gt_d9
+    have h : Real.log 4 = 2 * Real.log 2 := by
+      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num
+    linarith
+  have h4A : L ^ ((7 : ℝ) / 2) ≤ (4 : ℝ) ^ A := by
+    rw [Real.rpow_def_of_pos hL0, Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 4)]
+    apply Real.exp_le_exp.mpr
+    nlinarith
+  have h4A1 : (1 : ℝ) ≤ (4 : ℝ) ^ A := Real.one_le_rpow (by norm_num) (by linarith)
+  have hsplit : L ^ ((9 : ℝ) / 2) = L ^ ((7 : ℝ) / 2) * L := by
+    rw [← Real.rpow_add_one hL0.ne']; norm_num
+  have hC : 0 ≤ flatC A := by
+    unfold flatC; exact Real.log_nonneg (by linarith)
+  have h1 : Lh ≤ (4 : ℝ) ^ A * L := by
+    calc Lh ≤ L ^ ((9 : ℝ) / 2) := hhi
+      _ = L ^ ((7 : ℝ) / 2) * L := hsplit
+      _ ≤ (4 : ℝ) ^ A * L := mul_le_mul_of_nonneg_right h4A hL0.le
+  have h2 : flatC A ≤ (4 : ℝ) ^ A * flatC A := le_mul_of_one_le_left hC h4A1
+  have h3 : 0 ≤ (4 : ℝ) ^ A * flatC A := mul_nonneg (by positivity) hC
+  have h4 : 0 ≤ (4 : ℝ) ^ A * L := mul_nonneg (by positivity) hL0.le
+  nlinarith
+
+/-- The arm's `A`. -/
+noncomputable def flatWA : ℝ :=
+  max 162 (10 * Real.log (Real.log (Real.log (flatWRegime.Hlo : ℝ))))
+
+theorem flatW_hbase : Real.log (Real.log (flatWRegime.Hlo : ℝ)) ≤ Real.exp (flatWA / 10) := by
+  have hL0 : 0 < Real.log (Real.log (flatWRegime.Hlo : ℝ)) := by linarith [flatW_lo]
+  have hA : 10 * Real.log (Real.log (Real.log (flatWRegime.Hlo : ℝ))) ≤ flatWA := le_max_right _ _
+  calc Real.log (Real.log (flatWRegime.Hlo : ℝ))
+      = Real.exp (Real.log (Real.log (Real.log (flatWRegime.Hlo : ℝ)))) := (Real.exp_log hL0).symm
+    _ ≤ Real.exp (flatWA / 10) := Real.exp_le_exp.mpr (by linarith)
+
+theorem flat_L_width_of_flat_arm_at :
+    type_of% (flat_L_width_of_flat_arm (A := flatWA) (R := flatWRegime) (le_max_left _ _)
+      (by linarith [flatW_lo]) flatW_hbase
+      (flatW_hwid_gen flatW_lo (flatWRegime_spec.2 flatW_lo) (le_max_left _ _)
+        (le_max_right _ _))) :=
+  flat_L_width_of_flat_arm (A := flatWA) (R := flatWRegime) (le_max_left _ _)
+    (by linarith [flatW_lo]) flatW_hbase
+    (flatW_hwid_gen flatW_lo (flatWRegime_spec.2 flatW_lo) (le_max_left _ _) (le_max_right _ _))
+
 #audit_axioms Salt.MR.regimeEnlargeX_x_at Salt.MR.regimeEnlargeX_omega_at
   Salt.MR.regimeEnlargeX_eps_at Salt.MR.regimeEnlargeX_Hlo_at Salt.MR.regimeEnlargeX_Hhi_at
   Salt.MR.regimeFlatEnlargeX_Hlo_at Salt.MR.regimeFlatEnlargeX_Hhi_at
@@ -603,5 +693,6 @@ theorem s13_MSelect_L_of_headroom_gk_at :
   Salt.MR.not_mem_bigXi_of_norm_lt_at Salt.MR.regime_W_cap_of_floor_at Salt.MR.s13_gate8_L_at
   Salt.MR.s13_MSelect_of_headroom_at Salt.MR.s13_MSelect_of_headroom_gk_at
   Salt.MR.s13_MSelect_L_of_headroom_at Salt.MR.s13_MSelect_L_of_headroom_gk_at
+  Salt.MR.flat_L_width_of_flat_arm_at
 
 end Salt.MR
