@@ -512,7 +512,12 @@ relations, `M₁ → log(8/3)`, `M₂ → log(3/2)`, and `Cₓ·M₁M₂ → 0.2
 — under the ledger line `0.363084` by `17.85%` (`chen_switch_const_lt`); the
 `|pairSet|/λ₀ = O(x^{5/6}/log x)` remainder and the `3K/λ₀ = O(1/log x)` factor
 are the o(1) terms C5 absorbs (the C0 ledger's S7 reserve). The design note's
-"genuine PNT error term" enters through `K`; Chebyshev cannot serve. -/
+"genuine PNT error term" enters through `K`; Chebyshev cannot serve.
+
+**`K` is chosen per point, so this is not a uniform estimate** (as for
+`tripleSum_le_weighted_pairSum`): the `∃ K` stands after the variables, and the proof's
+`psiTot_pnt` constant is not part of the statement.  A proof that needs ONE `K` for every
+point uses `count_bound_uniformK` (`CountAtOp3.lean` §A), which takes `K` as a hypothesis. -/
 theorem triple_count_le {x z y : ℕ}
     (hz2 : 2 ≤ z) (hzy : z ≤ y) (hy1 : 1 ≤ y) (hysx : (y : ℝ) ≤ Real.sqrt x)
     (hLval3 : 3 ≤ Lval x y) :

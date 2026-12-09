@@ -556,7 +556,12 @@ with `L₀ = log⌊x/(2y√x)⌋`, `W₀ = 4log2/log(2·⌊x/(2y√x)⌋)`, `K` 
 constant, and `Rem = (1 + 3K/L₀)(1 + W₀)·(x/2)·[corrections] + |pairSet'|/L₀ ≥ 0` the lower-order
 pieces (the two outer boundary primes, the outer/inner Abel errors, `|pairSet'|/L₀` — each
 `o(x/log x)`; see `weightedPairSum'_le_cbar`).  The operating relations are supplied by the SW4
-gate (as for the landed `triple_count_le`).  The multiplicative slack `(1 + 3K/L₀)(1 + W₀) → 1`. -/
+gate (as for the landed `triple_count_le`).  The multiplicative slack `(1 + 3K/L₀)(1 + W₀) → 1`.
+
+**`K` is chosen per point, so this is not a uniform estimate** (as for
+`tripleSum_le_weighted_pairSum`): the `∃ K` stands after the variables, and the proof's
+`psiTot_pnt` constant is not part of the statement.  A proof that needs ONE `K` for every
+point uses `count_bound_uniformK` (`CountAtOp3.lean` §A), which takes `K` as a hypothesis. -/
 theorem tripleSum_le_cbar_final {x zN yN : ℕ} {zR yR : ℝ}
     (hx1 : 1 < (x : ℝ))
     (hzR2 : 2 ≤ zR) (hzRyR : zR ≤ yR)

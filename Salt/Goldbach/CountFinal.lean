@@ -143,7 +143,10 @@ Abel identity of `goldPerPair_pi_upper` killed the piece floors), so the `Rem` h
 `o(x/log x)` Abel-error/boundary sum of `weightedPairSum'_le_cbar`.  `K` is the `psiTot_pnt`
 PNT-error constant (inner existential, as in the landed twin close).  The operating relations are
 supplied at the instance; the `hlogNz : log N ≤ 3·log yN + log zN` row is the keystone's (see the module
-header's op-tension flag). -/
+header's op-tension flag).
+
+**`K` is chosen per point, so this is not a uniform estimate**: the `∃ K` stands after the
+variables, and the proof's `psiTot_pnt` constant is not part of the statement. -/
 theorem goldTripleSum_le_cbar_final {N zN yN : ℕ} {zR yR : ℝ}
     (hy6 : 6 ≤ yN) (hlogNz : Real.log N ≤ 3 * Real.log yN + Real.log zN)
     (hx1 : 1 < (N : ℝ))

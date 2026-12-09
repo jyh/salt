@@ -1,7 +1,7 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `1ed57ca2` · source digest `3ecbd26ef6ce0d9a` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `f005d6cb` · source digest `725a84917a73e3c6` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
@@ -735,7 +735,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `Salt.Chen.tail187_integral_le` | Salt/Chen/CountClose.lean:129 | sieves |
 | `Salt.Chen.tripleSum_le_weighted_pairSum'` ·free-constant | Salt/Chen/CountFinal.lean:177 | sieves |
 | `Salt.Chen.weightedPairSum'_le_cbar` | Salt/Chen/CountFinal.lean:404 | sieves |
-| `Salt.Chen.tripleSum_le_cbar_final` ·free-constant | Salt/Chen/CountFinal.lean:560 | sieves |
+| `Salt.Chen.tripleSum_le_cbar_final` ·free-constant | Salt/Chen/CountFinal.lean:565 | sieves |
 | `Salt.Chen.tripleSumW_equidist` | Salt/Chen/CountW.lean:635 | sieves |
 | `Salt.Chen.tripleSum_le_cbar_final_W` ·free-constant | Salt/Chen/CountW.lean:693 | sieves |
 | `Salt.Chen.hBJS_antitone` | Salt/Chen/DecayMass.lean:51 | sieves |
@@ -1138,7 +1138,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `Salt.Chen.subblocked_box_price_reduced` | Salt/Chen/TransposedBV.lean:258 | sieves |
 | `Salt.Chen.prime_count_Ioc_le` | Salt/Chen/TripleCount.lean:125 | sieves |
 | `Salt.Chen.chen_switch_const_lt` | Salt/Chen/TripleCount.lean:153 | sieves |
-| `Salt.Chen.triple_count_le` ·free-constant | Salt/Chen/TripleCount.lean:516 | sieves |
+| `Salt.Chen.triple_count_le` ·free-constant | Salt/Chen/TripleCount.lean:521 | sieves |
 | `Salt.Chen.twinA1_hnu` | Salt/Chen/TwinA1.lean:198 | sieves |
 | `Salt.Chen.twinA1_hguard` | Salt/Chen/TwinA1.lean:205 | sieves |
 | `Salt.Chen.twinA1_rem_eq` | Salt/Chen/TwinA1.lean:336 | sieves |
@@ -1774,7 +1774,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `Salt.Goldbach.goldCard_le_pairSum` | Salt/Goldbach/Count.lean:94 | sieves |
 | `Salt.Goldbach.goldTripleSum_le_pairSum` | Salt/Goldbach/Count.lean:144 | sieves |
 | `Salt.Goldbach.goldCount_bound_uniformK` | Salt/Goldbach/CountFinal.lean:67 | sieves |
-| `Salt.Goldbach.goldTripleSum_le_cbar_final` ·free-constant | Salt/Goldbach/CountFinal.lean:147 | sieves |
+| `Salt.Goldbach.goldTripleSum_le_cbar_final` ·free-constant | Salt/Goldbach/CountFinal.lean:150 | sieves |
 | `Salt.Goldbach.gold_d0_window_annulus` | Salt/Goldbach/D0Win.lean:65 | sieves |
 | `Salt.Goldbach.gold_kfloor_live_annulus` | Salt/Goldbach/D0Win.lean:104 | sieves |
 | `Salt.Goldbach.gold_box_price_engine_at_live_annulus` | Salt/Goldbach/D0Win.lean:175 | sieves |
