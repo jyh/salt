@@ -18,7 +18,7 @@ tree's: it is counted and not read. An untracked file git does not ignore IS rea
 committed. Otherwise (no git, no work tree, or a copy of the tree that sits inside another work tree, where git
 lists nothing for a directory that work tree ignores): every `.lean` file under the root. Either way directories
 whose name starts with `.` are skipped, and a line `files:` above every verdict says which was read and how many.
-Every line of those files, two forms only:
+Every line of those files, three forms only:
   NAMED  `Name` (`File.lean:N`)      a backticked name, then a parenthesised file and line; also WRAPPED: the
          name ends its line and the parenthesis opens the next one (after a leading `--` or `>`); printed at
          the name's line. Also with a REMARK: `Name` (`File.lean:N`, a remark) or (`File.lean:N`; a remark):
@@ -36,6 +36,13 @@ Every line of those files, two forms only:
   BARE   `Name` (`:N`) or `Name` (:N)  in the rest of the line of a `File.lean:N` cite (named or not) and the 3
          lines after it, up to a blank line or the next `File.lean:N`; it belongs to that cite's file.
          A PAIR `A` / `B` (`:N` / `:M`) is two members, A at N and B at M.
+  LEAF   `Leaf.decl` (:N), `Leaf.decl` (`:N`) or `Leaf.decl (:N)`  the file named by the name's first component
+         (its stem: `Leaf.lean`), one space before the parenthesis, the last in the backticks; read only when the
+         tree resolves that stem to one file and the file declares the name. These are the shapes rekey_cites
+         re-keys. A range or a list after the number is not read: a digit or a `:` right after it, or a `-`, `–`,
+         `,`, `;`, `/` or `and` and then a second number; other text after it is a remark, and the number is read
+         (`(:12 or 14)` is read at 12). A LEAF cite in a BARE member region is read once, as LEAF, against its own
+         file, never as a member of the region's file.
 The cited file is the one file read (above) whose path ends with the path as written; a BARE leaf (no directory)
 with no such file is the one file with that leaf name, else (several) the one of them that declares the name. A
 path written with directories that no tracked file ends with is another project's. A declaration line begins, after attributes and modifiers, with
@@ -95,7 +102,8 @@ the count and passes the ratchet, and a growth that is not ratcheted is matched 
 sentence (either way the diff of the pins file is what a reader reads); `stood at REV` is a test of line TEXT and
 not of position: a line moved within its file stands, and of several lines of one text that hold such cites the
 first ones stand, as many as REV's copy has; text only, no elaboration.
-The two forms and the classes follow the name-anchored census of 2026-12-02; this file's own text is not read.
+The NAMED and BARE forms and the classes follow the name-anchored census of 2026-12-02, the LEAF form a census of
+2026-12-09 at main 616ce8bd (the three shapes, 147 cites, 33 off); this file's own text is not read.
 """
 import collections
 import os
@@ -138,12 +146,24 @@ MODIFIER = frozenset(("private", "protected", "public", "noncomputable", "partia
                       "axiom", "opaque"))
 BEFORE = re.compile(r"`(" + NAME + r")`\s*$")
 PAIR = re.compile(r"`(" + NAME + r")`\s*/\s*`(" + NAME + r")`\s*\(`?:(\d+)`?\s*/\s*`?:(\d+)(?![0-9:])")
+# LEAF (row 594): the file named by its stem as the name's first component, in the three shapes rekey_cites re-keys:
+# `Leaf.decl` (:N), `Leaf.decl` (`:N`) (one space before the parenthesis) and `Leaf.decl (:N)` (the parenthesis inside
+# the backticks). Group 1 the stem, 2 the rest of the name, 3 or 4 the number. A range or a list after the number is
+# not read: a digit or a `:` right after it, or LEAF_LIST (a `-`, `–`, `,`, `;`, `/` or `and`, then a second number).
+# Any other text after the number is a remark and the number is read. It is a cite of this form only when leaf_path()
+# finds the file and the file declares the name.
+LEAF_LIST = r"`?\s*(?:[,;/–-]|and\b)\s*`?:?\d"
+LEAF = re.compile(r"`([A-Z][A-Za-z0-9_]*)\.(" + NAME + r")(?:` \(`?:(\d+)(?![0-9:]|" + LEAF_LIST + r")| \(:(\d+)\)`)")
 LIMITS = ("LIMITS: a plain `File.lean:N` without a backticked name, a range or a list inside the parentheses, text after "
           "the number that no `,` or `;` opens, a remark that begins with a digit or a `:`, a second file inside the "
           "parenthesis of (`Name`, `File.lean:N`, ...) (looked for only up to the next parenthesis of either kind, on "
           "the cite's line and the next one), a Lean modifier word inside it with no name before it and a cite wrapped elsewhere than between the name and the "
           "parenthesis (or after that form's comma) are not read; the one-line cites among them are counted above "
-          "(`not read`) and never judged; not-judged cites are counted, not examined (those whose name another file "
+          "(`not read`) and never judged; a LEAF cite with a range or a list after the number (a `-`, `–`, `,`, `;`, `/` "
+          "or `and` and then a second number; any other joining word is read as a remark and the first number is "
+          "judged), two spaces before its "
+          "parenthesis, a stem several files share unless exactly one of them declares the name, or a name its leaf does not "
+          "declare is not read and not counted; not-judged cites are counted, not examined (those whose name another file "
           "declares are candidates only); text only")
 
 
@@ -238,6 +258,15 @@ def classify(tree, path, name, n):
     return "OFFSET", f, tuple(sorted(n - k for k in ks))
 
 
+def leaf_path(tree, stem, name):
+    """The path a LEAF cite names (`Stem.lean`), when the tree resolves it to one file and that file declares the
+    name's last component; else None, and the text is not a cite of this form (`Salt.MR.x` does not hide behind a
+    root `Salt.lean`)."""
+    path = stem + ".lean"
+    c, f = tree.resolve(path, name)
+    return path if c is None and last(name) in tree.decls(f) else None
+
+
 def with_next(L, i):
     """(head, ext): line i without its trailing white space, and the same followed by a space and the next line
     (its leading `--` or `>` dropped). A REMARK match in ext belongs to line i when it STARTS inside head."""
@@ -265,7 +294,7 @@ def inparen_name(ext, m):
 
 
 def scan(root, skip=(), tree=None):
-    """Every cite of the two forms: (citing, line, form, name, n, status, cited file, offsets, path as written).
+    """Every cite of the three forms: (citing, line, form, name, n, status, cited file, offsets, path as written).
     Beside each, in tree.spans: the lines its text stands on (the name's line; the next one too when the file and
     the number are there; for a BARE member the lines of the member and the line of its file cite)."""
     tree, rows = tree or Tree(root), []
@@ -305,6 +334,13 @@ def scan(root, skip=(), tree=None):
                         name, path, n = m.group(1), m.group(2), int(m.group(3))
                         st, f, offs = classify(tree, path, name, n)
                         add((rel, i + 1, "NAMED", name, n, st, f, offs, path), (i + 1, i + 2))
+            for m in LEAF.finditer(line):
+                name = m.group(1) + "." + m.group(2)
+                path = leaf_path(tree, m.group(1), name)
+                if path is not None:
+                    n = int(m.group(3) or m.group(4))
+                    st, f, offs = classify(tree, path, name, n)
+                    add((rel, i + 1, "LEAF", name, n, st, f, offs, path), (i + 1,))
             for pm in PLAIN.finditer(line):
                 region, at = line[pm.end():], [(i + 1, len(line) - pm.end())]
                 for k in range(1, 4):
@@ -321,6 +357,9 @@ def scan(root, skip=(), tree=None):
                     members.append((pr.start(2), pr.group(2), int(pr.group(4)), pr.start(), pr.end()))
                     taken.append((pr.start(), pr.end()))
                 for bm in BARE.finditer(region):
+                    lm = LEAF.match(region, bm.start())
+                    if lm and leaf_path(tree, lm.group(1), lm.group(1) + "." + lm.group(2)) is not None:
+                        continue                                   # a LEAF cite: read on its own line, above
                     if not any(s <= bm.start() < e for s, e in taken):
                         members.append((bm.start(1), bm.group(1), int(bm.group(2)), bm.start(), bm.end()))
                 where = lambda pos: next(l for l, end in at if pos <= end)
@@ -1301,6 +1340,71 @@ def _self_test_inner():
               "being read (LIMITS says so)",
               [g for g in got5 if g[0] in (7, 8)] == [(7, "foo", "ON", ()), (8, "foo", "ON", ())]
               and "up to the next parenthesis" in LIMITS)
+    # a sixth tree: the LEAF form, `Leaf.decl` (:N) in its three shapes (row 594): the file is named by its stem only
+    lf = [f"-- `A.foo` (:{kfoo}) the plain shape on its keyword line",                                  # 1
+          f"-- `A.foo` (`:{kfoo}`) the number in its own backticks",                                    # 2
+          f"-- `A.foo (:{kfoo})` the parenthesis inside the backticks",                                 # 3
+          f"-- `A.foo (:{kfoo + 2})` inside the backticks, on a proof line",                            # 4
+          f"-- `A.baz` (`:{kbaz - 1}`) the backticked number on the attribute line",                    # 5
+          f"-- `A.N.qux` (:{kqux}) a namespaced declaration",                                           # 6
+          "-- `A.nope` (:1) a name the leaf does not declare is not this form",                         # 7
+          "-- `Zed.foo` (:1) a stem no file has is not this form",                                      # 8
+          f"-- `A.foo` (:{kfoo}-{kfoo + 3}) a range is not read",                                       # 9
+          f"-- after a file cite `K.lean:1` the member `A.foo` (:{kfoo + 2}) is the leaf's, read once",  # 10
+          "",                                                                                           # 11
+          f"-- `A.foo`  (:{kfoo}) two spaces",                                                          # 12
+          f"-- `A.foo` (:{kfoo}4-{kfoo}9) a range whose number has the keyword line as a prefix",       # 13
+          f"-- `A.foo` (`:{kfoo}4–{kfoo}9`) the same with an en-dash, in backticks",                    # 14
+          f"-- `A.foo` (`:{kfoo}`, {kqux} lines) a list after a comma",                                 # 15
+          f"-- `A.foo` (:{kfoo}; :{kbaz}) a list after a semicolon",                                    # 16
+          f"-- `A.foo` (:{kfoo}/{kbaz}) a list after a slash",                                          # 17
+          f"-- `A.foo` (:{kfoo} / :{kbaz}) a slash with spaces",                                        # 18
+          f"-- `A.foo` (:{kfoo} and :{kbaz}) a list joined by and",                                     # 19
+          f"-- `A.foo` (:{kfoo} and {kbaz}) and with a bare second number",                             # 20
+          f"-- `A.foo` (:{kfoo}:4) a colon after the number",                                           # 21
+          f"-- `A.foo` (:{kfoo}, a remark) a comma remark",                                             # 22
+          f"-- `A.foo` (:{kfoo}; a remark) a semicolon remark",                                         # 23
+          f"-- `A.foo` (:{kfoo} or {kbaz}) another joining word is a remark",                           # 24
+          ""]
+    with tempfile.TemporaryDirectory() as d6:
+        for rel, body in (("Salt/A.lean", a), ("Salt/K.lean", ["theorem k1 : True := trivial", ""]), ("Salt/L.lean", lf)):
+            os.makedirs(os.path.dirname(os.path.join(d6, rel)), exist_ok=True)
+            with open(os.path.join(d6, rel), "w", encoding="utf-8") as fh:
+                fh.write("\n".join(body))
+        Lf = "Salt/L.lean"
+        c6 = [x for x in scan(d6) if x[0] == Lf]
+        got6 = sorted((x[1], x[2], x[3], x[5], x[6], x[7]) for x in c6)
+        A6 = "Salt/A.lean"
+        check("LEAF: the three shapes on the keyword line are ON, each read once, against the stem's file",
+              [g for g in got6 if g[0] <= 3] == [(k, "LEAF", "A.foo", "ON", A6, ()) for k in (1, 2, 3)])
+        check("LEAF: off the keyword line it is an OFFSET by its own offset (inside the backticks; a backticked number "
+              "on the attribute line), and a namespaced declaration is read by its last component",
+              [g for g in got6 if g[0] in (4, 5, 6)] == [(4, "LEAF", "A.foo", "OFFSET", A6, (2,)),
+                                                          (5, "LEAF", "A.baz", "OFFSET", A6, (-1,)),
+                                                          (6, "LEAF", "A.N.qux", "ON", A6, ())])
+        check("LEAF: a name the leaf does not declare, a stem no file has, a range and two spaces are not this form",
+              [g for g in got6 if g[0] in (7, 8, 9, 12)] == [])
+        check("LEAF: a range or a list after the number is not read, by any of its separators (`-`, `–`, `,`, `;`, `/`, "
+              "`and`, a `:`), with or without spaces, and never at a shorter prefix of a number that has the keyword "
+              "line as one (`:34-39` is not read at 3)",
+              [g for g in got6 if 13 <= g[0] <= 21] == [])
+        check("LEAF: a remark after a `,` or a `;`, and another joining word, are read: the cite is judged at its first "
+              "number (LIMITS says so)",
+              [g for g in got6 if g[0] in (22, 23, 24)] == [(k, "LEAF", "A.foo", "ON", A6, ()) for k in (22, 23, 24)]
+              and "any other joining word is read as a remark" in LIMITS)
+        check("LEAF: in a file cite's member region the leaf's cite is read once, as LEAF against its own file, never "
+              "as a BARE member of the region's file",
+              [g for g in got6 if g[0] == 10] == [(10, "LEAF", "A.foo", "OFFSET", A6, (2,))])
+        hdr6 = "\t".join(HEADER) + "\n"
+        p6 = hdr6 + "".join("\t".join([Lf, A6, nm, f"{o:+d}", "author", "self-test"]) + "\n"
+                            for nm, o in (("foo", 2), ("baz", -1), ("foo", 2)))
+        rc6, sink6 = gate(d6, p6)
+        check("LEAF: an off cite of the form takes one pins row like any cite (all pinned: rc 0); unpinned it is an "
+              "OFF line and rc 1",
+              rc6 == 0 and "PINNED 3 · OFF 0" in sink6[-2]
+              and gate(d6, hdr6)[0] == 1
+              and sorted(x.split()[1] for x in gate(d6, hdr6)[1] if x.startswith("OFF "))
+              == sorted([f"{Lf}:4", f"{Lf}:5", f"{Lf}:10"]))
     ran = []
     git_arms(lambda what, cond: (ran.append(what), check(what, cond))[1])
     want = ("git: the fixture", "git N:", "git W:", "git C:", "git O:", "git R:", "git R-indent:", "git R-new:",
