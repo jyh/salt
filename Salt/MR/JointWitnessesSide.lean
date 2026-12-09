@@ -36,7 +36,7 @@ import Salt.MR.MomentsA2
 import Salt.MR.S12Compose
 
 /-!
-# Joint points for thirty-one theorems with side hypotheses (O114)
+# Joint points for thirty-three theorems with side hypotheses (O114)
 
 Each theorem below takes one hypothesis bundle that the corpus already inhabits, plus one to
 four side hypotheses. Each `…_at` USES the theorem at a point where the bundle and the side
@@ -69,8 +69,9 @@ the hypotheses are jointly satisfiable, and nothing more.
 | `hUG_balance_beats_door` | `tannGate_witness`, the empty polynomial `N = 0`, `ε = 0` |
 | `m4_freeShiftBlock_at` ×4 | the constant row datum `4`, `M = H = q = 1`, `L = A = 4`, `B = 0` |
 | `eps_pool_const_pos_at_socket` | the socket of `selRegime2` (tower cap `λ₋^{9/2}`), `ρ = 1` |
+| `capfloor_QTann_L`, `capfloor_kappa30Q_L` | the socket of `selRegime2`, `N_d = A = 2x` |
 
-The first eleven rows are O114 row 536, the next ten row 537, the last ten row 538. Some
+The first eleven rows are O114 row 536, the next ten row 537, the last twelve row 538. Some
 points are degenerate on purpose. At `N = 0` the polynomial of `hUG_balance_beats_door` is the
 empty sum. At `x = 0` the window of `neutrality_rate` is empty, so its budget reads `0 ≤ 0`. At
 `z = 1` the primorial is `1`, so the coprimality side hypothesis of
@@ -534,6 +535,47 @@ theorem eps_pool_const_pos_at_socket_at :
     (selRegime2_spec.2.2 (regime_Hfloor_of_loglogFloor50 selRegime2_loglogFloor50).2)
     (by norm_num) le_rfl
 
+/-- `H₋ ≤ 2x` in the second selection regime: `H₋ ≤ H₊ ≤ x/ω ≤ x`. -/
+theorem selRegime2_Hlo_le_two_x : selRegime2.Hlo ≤ 2 * selRegime2.x :=
+  le_trans selRegime2.hHlohi (le_trans selRegime2.hheadroom
+    (le_trans (Nat.div_le_self _ _) (Nat.le_mul_of_pos_left _ two_pos)))
+
+/-- The second `Q`-level of the linear door at `M = 2` against `N_d = 2x` in `selRegime2`:
+`log Q₂ = 8·(2^37·24576)·log 2`, whose square is below `2^120 ≤ log H₋ ≤ log 2x`. -/
+theorem selRegime2_hQ2reg :
+    Real.log ((calQK (AdoorL 2) (3072 * 2) 2 2 : ℕ) : ℝ)
+      ≤ Real.sqrt (Real.log (((2 * selRegime2.x : ℕ)) : ℝ)) := by
+  have hE : calE (AdoorL 2) (3072 * 2) 2 = 2 ^ 37 * 24576 := by
+    rw [calE, adoorL_two]
+    norm_num
+  have hpos : (0 : ℝ) < ((selRegime2.Hlo : ℕ) : ℝ) :=
+    Nat.cast_pos.mpr (lt_of_lt_of_le (by norm_num) selRegime2.hHlo_floor)
+  have hlog : Real.log ((selRegime2.Hlo : ℕ) : ℝ) ≤ Real.log (((2 * selRegime2.x : ℕ)) : ℝ) :=
+    Real.log_le_log hpos (by exact_mod_cast selRegime2_Hlo_le_two_x)
+  have h120 : (2 : ℝ) ^ 120 ≤ Real.log ((selRegime2.Hlo : ℕ) : ℝ) :=
+    le_trans (pow_le_pow_right₀ (by norm_num) (by norm_num)) selRegime2_log_Hlo
+  have hl2 : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
+  have hl2' : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hL2 : Real.log 2 ^ 2 ≤ 1 := by nlinarith
+  rw [log_calQK, hE]
+  push_cast at hlog ⊢
+  apply Real.le_sqrt_of_sq_le
+  nlinarith
+
+/-- `capfloor_QTann_L` USED at the socket of `selRegime2`, `N_d = A = 2x`, `T_ann = N_d/2^j`. -/
+theorem capfloor_QTann_L_at :
+    type_of% (capfloor_QTann_L selRegime2_loglogFloor50 selRegime2_socket le_rfl (by norm_num)
+      le_rfl selRegime2_hQ2reg) :=
+  capfloor_QTann_L selRegime2_loglogFloor50 selRegime2_socket le_rfl (by norm_num)
+    le_rfl selRegime2_hQ2reg
+
+/-- `capfloor_kappa30Q_L` USED at the same point. -/
+theorem capfloor_kappa30Q_L_at :
+    type_of% (capfloor_kappa30Q_L selRegime2_loglogFloor50 selRegime2_socket le_rfl (by norm_num)
+      le_rfl selRegime2_hQ2reg) :=
+  capfloor_kappa30Q_L selRegime2_loglogFloor50 selRegime2_socket le_rfl (by norm_num)
+    le_rfl selRegime2_hQ2reg
+
 /-! ## Row 538: the graded balance at the empty polynomial -/
 
 /-- At `N = 0` the Dirichlet polynomial is the empty sum, so the integral is `0`. -/
@@ -616,4 +658,5 @@ end Salt.MR
   Salt.MR.m4_freeShiftBlock_at_gk_at Salt.MR.m4_freeShiftBlock_at_L_at
   Salt.MR.m4_freeShiftBlock_at_L_gk_at
 
-#audit_axioms Salt.MR.eps_pool_const_pos_at_socket_at
+#audit_axioms Salt.MR.eps_pool_const_pos_at_socket_at Salt.MR.capfloor_QTann_L_at
+  Salt.MR.capfloor_kappa30Q_L_at
