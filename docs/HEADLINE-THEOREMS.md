@@ -14,7 +14,7 @@ The landed top-level results of this repository, one theorem each. Each statemen
 
 **Brun's theorem**: the sum of reciprocals of the twin primes converges.
 
-`Salt/Brun/N6.lean:231` · commit `9091e405` · 2026-07-07 · ledger `scripts/blueprint_lint.py:57 (HEADLINERS)`
+`Salt/Brun/N6.lean:231` · commit `9091e405` · 2026-07-07 · ledger `scripts/blueprint_lint.py:60 (HEADLINERS)`
 
 ```lean
 theorem N6_2 : BrunStatement
@@ -52,7 +52,7 @@ theorem chen_headline : {p : ℕ | p.Prime ∧ IsP2 2 (p + 2)}.Infinite
 
 **Chen's second theorem**, unconditional: every sufficiently large even `N` is `p + q` with `p` prime and `q` a `P₂`.
 
-`Salt/Goldbach/ChenGoldbach.lean:47` · commit `49c38b35` · 2026-07-16 · ledger `Salt/Goldbach/All.lean:242`
+`Salt/Goldbach/ChenGoldbach.lean:47` · commit `49c38b35` · 2026-07-16 · ledger `Salt/Goldbach/All.lean:243`
 
 ```lean
 theorem chen_goldbach : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N →
