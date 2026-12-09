@@ -7,7 +7,7 @@ import Salt.Tactic.AuditAxioms
 import Salt.MR.GatedWitnesses
 
 /-!
-# Joint points for twenty theorems, and `EH 0`, `GEH_min 0` (O114)
+# Joint points for twenty-four theorems, and `EH 0`, `GEH_min 0` (O114)
 
 Each theorem named `…_at` below USES one theorem of the corpus at a point where all of its
 hypotheses hold together, in the sense of `Salt/MR/VacuityWitnesses.lean`
@@ -20,6 +20,7 @@ nothing more.
 | `doorFuseFrame_pool'_of_gates_decay` ×4 | `M = 2`, `j = 2^64`, `X_d = 2^{4j}`, `C_s = ε = 0` |
 | `GEH_min_implies_pointwise` | `θ = 0`, `ε = 1/4`, `A = 1`, `k = 0`, `α = β = 0`, `N = M = 1` |
 | the 14 projections of `regimeShrinkX_stride_b9` and `_L` | `ε = 1/500`, stride `a = 1` |
+| `gP1_at_socketBase` ×4 | the frame socket, `C_s = 0`, `K = 1` |
 
 The four decay rows are the plain theorem and its `_gk`, `_L` and `_L_gk` twins (at `K = 1`),
 with `j = doorRowFloorL 16384`.
@@ -353,10 +354,62 @@ theorem regimeShrinkX_stride_L_at :
 
 end StrideAtOne
 
+/-! ## The `gP1` slot at the frame socket, `C_s = 0`
+
+`gP1_at_socketBase` and its `_gk`, `_L`, `_L_gk` twins take a socket base, `1 ≤ log(A + s)` and
+the slot's demand at the top of the window. At the frame socket (`frame_socket`, `frame_socketL`:
+`M = 2`, `A = 2·x`, `s = 0`) with `C_s = 0`, the demand's left side is `0`, and
+`log(2x) ≥ 26 + 14·log log H₊ ≥ 726` (`frame_hend`, `frame_hHreg`). -/
+
+section GP1AtFrame
+
+/-- `log(2x) ≥ 1` at the frame regime. -/
+theorem frame_log_two_x_ge_one : (1 : ℝ) ≤ Real.log (((2 * frameRegime.x + 0 : ℕ)) : ℝ) := by
+  have h := frame_hend
+  have h50 := frame_hHreg.2
+  rw [Real.log_one, neg_zero, add_zero] at h
+  linarith
+
+/-- The top demand at `C_s = 0`: `0 ≤ (log 3x)^{−1/500}`. -/
+theorem frame_top_nonneg : (0 : ℝ) ≤ Real.log (3 * (frameRegime.x : ℝ)) ^ (-(1 : ℝ) / 500) := by
+  have hx : (2 : ℝ) ≤ (frameRegime.x : ℝ) := by exact_mod_cast frameRegime.hx
+  exact Real.rpow_nonneg (Real.log_nonneg (by linarith)) _
+
+/-- `gP1_at_socketBase` USED at the frame socket, `C_s = 0`. -/
+theorem gP1_at_socketBase_at :
+    374784 * (0 : ℝ) * Real.exp 3 * (1 / ((calP (Adoor 2) (3072 * 2) 1 : ℕ) : ℝ))
+      ≤ Real.log (((2 * frameRegime.x + 0 : ℕ)) : ℝ) ^ (-(1 : ℝ) / 500) :=
+  gP1_at_socketBase frame_socket frame_log_two_x_ge_one
+    (by simp only [mul_zero, zero_mul]; exact frame_top_nonneg)
+
+/-- `gP1_at_socketBase_gk` USED at the frame socket, `C_s = 0`, `K = 1`. -/
+theorem gP1_at_socketBase_gk_at :
+    374784 * (0 : ℝ) * Real.exp 3 * (1 / ((calP (Adoor 2) (s13GK 1 2) 1 : ℕ) : ℝ))
+      ≤ Real.log (((2 * frameRegime.x + 0 : ℕ)) : ℝ) ^ (-(1 : ℝ) / 500) :=
+  gP1_at_socketBase_gk 1 frame_socket frame_log_two_x_ge_one
+    (by simp only [mul_zero, zero_mul]; exact frame_top_nonneg)
+
+/-- `gP1_at_socketBase_L` USED at the linear frame socket, `C_s = 0`. -/
+theorem gP1_at_socketBase_L_at :
+    374784 * (0 : ℝ) * Real.exp 3 * (1 / ((calP (AdoorL 2) (3072 * 2) 1 : ℕ) : ℝ))
+      ≤ Real.log (((2 * frameRegime.x + 0 : ℕ)) : ℝ) ^ (-(1 : ℝ) / 500) :=
+  gP1_at_socketBase_L (by norm_num) frame_socketL frame_log_two_x_ge_one
+    (by simp only [mul_zero, zero_mul]; exact frame_top_nonneg)
+
+/-- `gP1_at_socketBase_L_gk` USED at the linear frame socket, `C_s = 0`, `K = 1`. -/
+theorem gP1_at_socketBase_L_gk_at :
+    374784 * (0 : ℝ) * Real.exp 3 * (1 / ((calP (AdoorL 2) (s13GK 1 2) 1 : ℕ) : ℝ))
+      ≤ Real.log (((2 * frameRegime.x + 0 : ℕ)) : ℝ) ^ (-(1 : ℝ) / 500) :=
+  gP1_at_socketBase_L_gk 1 (by norm_num) frame_socketL frame_log_two_x_ge_one
+    (by simp only [mul_zero, zero_mul]; exact frame_top_nonneg)
+
+end GP1AtFrame
+
 end Salt.MR
 
 #audit_axioms Salt.MR.EH_zero Salt.MR.GEH_min_zero Salt.MR.GEH_min_implies_pointwise_at
   Salt.MR.lambdaChiSummatory_of_carve_and_principal_at Salt.MR.doorFuseFrame_pool'_of_gates_decay_at
   Salt.MR.doorFuseFrame_pool'_of_gates_decay_gk_at Salt.MR.doorFuseFrame_pool'_of_gates_decay_L_at
   Salt.MR.doorFuseFrame_pool'_of_gates_decay_L_gk_at Salt.MR.regimeShrinkX_stride_b9_at
-  Salt.MR.regimeShrinkX_stride_L_at
+  Salt.MR.regimeShrinkX_stride_L_at Salt.MR.gP1_at_socketBase_at Salt.MR.gP1_at_socketBase_gk_at
+  Salt.MR.gP1_at_socketBase_L_at Salt.MR.gP1_at_socketBase_L_gk_at

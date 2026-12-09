@@ -6756,12 +6756,8 @@ tyHash	name
 396412283	Salt.MR.gJ_prime_eq_zero_iff
 3389243050	Salt.MR.gJ_prime_pow
 1994064661	Salt.MR.gJ_singleton_prime
-803844348	Salt.MR.gP1_at_socketBase
-312562683	Salt.MR.gP1_at_socketBase_L
-237461050	Salt.MR.gP1_at_socketBase_L_gk
 514062820	Salt.MR.gP1_at_socketBase_decay
 4815877	Salt.MR.gP1_at_socketBase_decay_gk
-2182629543	Salt.MR.gP1_at_socketBase_gk
 3651907664	Salt.MR.gP1_of_le
 3895403946	Salt.MR.gP1_of_le_L
 729313903	Salt.MR.gP1_of_le_L_gk
