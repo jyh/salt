@@ -693,3 +693,67 @@ as the nonnegative weightings (:755–758). Copies: the docstring of `typeISum` 
 and is corrected in the same change, with its line count kept. `docs/exploration/wall3-d4-ratified.md:300` quotes that
 docstring as it stood in a dated design record and is left as written. Found by kent's read of a proposed read record
 for this sentence; the record was dropped, and the sentence stays baselined.)
+
+**F38. :872–876, p. 10 [C1]**. The sentence:
+```text
+where $\mu_{\log}$ is the logarithmic measure of the regime --- the
+short-interval uniformity of $\lambda$ that
+Matom\"aki--Radziwi\l\l--Tao's Proposition~2.4 \cite{MRT} provides in prose
+mathematics, at finitely many frequencies only, which is all the proof
+fires.
+```
+
+Corrected:
+```text
+where $\mu_{\log}$ is the logarithmic measure of the regime. This is a short-interval uniformity of $\lambda$ at
+finitely many frequencies only, which is all the proof fires; the theorems take it, or its unrestricted form (see
+the erratum's F27), as a hypothesis at the regime. Tao's Proposition~2.4 \cite{TaoChowla}, which he proves from
+Lemma~2.2 and Theorem~2.3 of Matom\"aki--Radziwi\l\l--Tao \cite{MRT}, is a uniformity of this kind over all
+frequencies under the assumptions of his \S2, among them $\omega \le x/\log x$ and $H_-$, then $H_+$, then $\omega$
+sufficiently large, each depending on $\varepsilon$ and the ones before; it does not state the hypothesis at a given
+regime. (A later declaration removes the hypothesis at one opaque margin; see the erratum's C1.)
+```
+
+(Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`. [MRT] has
+its own Proposition 2.4 (arXiv:1503.05121v3, p. 10, "Completely multiplicative exponential sum estimate"), stated in
+this repository as `MRTProp24` (`Salt/MR/MRTProp24.lean:271`). It is a different statement: it bounds an integral over
+x of short exponential sums of a completely multiplicative function, restricted by 1_S to a set S of integers with a
+prime factor in each of a sequence of ranges (its Definition 2.1), and it takes no logarithmic average over
+x/ω < n ≤ x. The uniformity the sentence describes is Tao's Proposition 2.4 (arXiv:1509.05422v4, p. 13), which he
+proves by applying [MRT]'s Lemma 2.2 and Theorem 2.3 with W := log⁵ H, for every H₋ ≤ H ≤ H₊. It holds under the
+assumptions of Tao's §2 (pp. 11–13), among them ω ≤ x/log x and ω ≥ A, where H₋, then H₊, then A are sufficiently
+large, each depending on ε and the ones before (his a, b, h are 1, 0, 1 here), and its bound carries an implied
+constant. `Salt/Entropy/Chowla/MRTDoor.lean:7–10` says that the proposition is Tao's, proven from [MRT] (citing v2,
+p. 12); it records neither the assumptions nor the constant. `MRTUniformity` (`MRTDoor.lean:53`) and `MRTUniformityXi`
+(`MRTDoor.lean:114`) are statements about one regime's x and ω and every H in its range, and
+`log_chowla_two_door_only` (`Salt/Entropy/Chowla/SpineFinal.lean:950`) and `log_chowla_two_budget_head`
+(`SpineFinal.lean:751`) take them as hypotheses. Not affected: the display above the sentence and every Lean name.
+Copies: `docs/exploration/pi-package-0803.md:172`, a citation map in a dated design record, carries the attribution
+"Matomäki–Radziwiłł–Tao's Proposition 2.4" and is left as written. The header at `MRTDoor.lean:5` reads
+"Prop 2.4 = Matomäki–Radziwiłł–Tao" beside "Tao 1509.05422"; the lines under it (:7–10) give the proposition to Tao,
+proven from [MRT], and it is left as written.
+The clause falls between F27, which ends at :866, and F22, which starts at :876.)
+
+**F39. :1484–1486, Appendix A [C1]**. The sentence:
+```text
+The negated predicate is
+Tao's two-point statement at shift $1$: the display of \S\ref{sec:spine} is
+\leaninline{logChowla2Fails} with the inequality reversed.
+```
+
+Corrected:
+```text
+Negated, the predicate is one inequality on one window,
+$\bigl|\sum_{x/\omega<n\le x}\lambda(n)\lambda(n+1)/n\bigr| \le \varepsilon\log\omega$ at the regime's data. It is
+not Tao's two-point statement at shift $1$, which is the limit displayed in \S\ref{sec:spine} (see the erratum's
+F21) and which the corpus does not state.
+```
+
+(Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`.
+`logChowla2Fails` (`Salt/Entropy/Chowla/ChowlaFailure.lean:59`) is the strict inequality
+ε·log ω < |Σ_{x/ω < n ≤ x} λ(n)λ(n+1)/n| for one ε, x and ω; the theorems conclude its negation at the regime's data,
+which is C1's window bound. As submitted, §sec:spine displays the limit (:856–863, corrected by F21), so neither
+clause of the sentence holds: the display is not `logChowla2Fails` reversed, and the negated predicate is not Tao's
+statement. Not affected: the listings around the sentence and every Lean name. No other copy in this repository: its
+first clause, searched over every tracked text file at `64b13c7a`, occurs only here. Found by comparing the
+corrections recorded for the revised manuscript with this erratum.)
