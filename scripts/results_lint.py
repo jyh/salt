@@ -18,6 +18,17 @@ kernel:
                         nowhere, and arm 3 passed every one. In a shallow clone
                         or without git, arm 4 is reported NOT CHECKED beside the
                         verdict, never passed silently.
+  5. axioms cite lands  — every `File.lean:N` (or `:N-M`) in the Axioms column
+                        is a line that names the row's declaration, or an
+                        `#audit_axioms` line whose block (that line and the
+                        indented lines under it) names it; a range must name it
+                        somewhere in the range. Added 2026-12-08: an import line
+                        added to an `All.lean` above such a cite moved it onto
+                        `open Salt.Tactic in`, and arms 1-4 (and check_cite_anchor,
+                        whose reach stops at a plain `File.lean:N`) stayed green.
+                        LIMIT: it reads the cited line's TEXT, not the audit's
+                        output; a cite that names the row's declaration on a line
+                        that is not an audit (a docstring, a comment) passes.
 
 What this can NOT check: that the row's plain-English statement matches the Lean
 statement's meaning, that the date is the RIGHT date, or that the declaration is
@@ -102,6 +113,45 @@ def commit_date(sha: str) -> str | None:
     return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else None
 
 
+# Column 6: `(Salt/Foo/All.lean:1234)` or a range `:12-15` (an en dash too).
+AXCITE_RE = re.compile(r"([A-Za-z0-9_./\-]+\.lean):(\d+)(?:[-\u2013](\d+))?")
+# A Lean identifier character, for the token boundary around a name.
+_IDCH = r"A-Za-z0-9_'.\u2080-\u2089\u00b2\u00b3\u00b9"
+
+
+def axioms_cite_miss(rel: str, a: int, b: int | None, full_name: str, short_name: str,
+                     cache: dict[str, str]) -> str | None:
+    """Why an Axioms-column cite does not land (None when it does): the file, the line, then the name.
+
+    A single line N lands when it names the declaration, or when it is an `#audit_axioms` line and the
+    block it opens (N and the indented lines under it) names it. A range N-M lands when any line in it
+    names the declaration. The name is matched as a token: the short name, or the full name.
+    """
+    path = os.path.join(ROOT, rel)
+    if not os.path.isfile(path):
+        return "names no file here"
+    if path not in cache:
+        with open(path, encoding="utf-8") as fh:
+            cache[path] = fh.read()
+    src = cache[path].split("\n")
+    last = b if b is not None else a
+    if a < 1 or last > len(src) or last < a:
+        return f"is past the file's {len(src)} lines" if last > len(src) else "is not a line range"
+    if b is not None:
+        text = " ".join(src[a - 1:b])
+    else:
+        text = src[a - 1]
+        if "#audit_axioms" in text:
+            k = a
+            while k < len(src) and src[k][:1] in (" ", "\t") and src[k].strip():
+                text += " " + src[k]
+                k += 1
+    pat = rf"(?<![{_IDCH}])(?:{re.escape(full_name)}|{re.escape(short_name)})(?![{_IDCH}])"
+    if re.search(pat, text):
+        return None
+    return f"lands on {src[a - 1].strip()[:60]!r}, which does not name it"
+
+
 def split_row(line: str) -> list[str]:
     """Split a markdown table row into cells, honouring `\\|` escapes."""
     body = line.strip()
@@ -148,6 +198,7 @@ def main(argv: list[str] | None = None) -> int:
     section = "(preamble)"
     seen_names: dict[str, int] = {}
     source_cache: dict[str, str] = {}
+    axcites = 0
     no_git = git_ok()
 
     for lineno, raw in enumerate(lines, start=1):
@@ -218,6 +269,18 @@ def main(argv: list[str] | None = None) -> int:
                 f"of `{short_name}` in {relpath}"
             )
 
+        # (e) every Axioms-column cite lands on a line, or an audit block, naming the row's declaration
+        axioms_text = " | ".join(cells[5:])
+        for cite_rel, cite_a, cite_b in AXCITE_RE.findall(axioms_text):
+            axcites += 1
+            why = axioms_cite_miss(cite_rel, int(cite_a), int(cite_b) if cite_b else None,
+                                   full_name, short_name, source_cache)
+            if why:
+                violations.append(
+                    f"RESULTS.md:{lineno}  [{section}]  `{full_name}`: Axioms cite "
+                    f"{cite_rel}:{cite_a}{'-' + cite_b if cite_b else ''} {why}"
+                )
+
         # (c) the row has a date (and a commit that looks like one)
         if not DATE_RE.match(date_cell):
             violations.append(
@@ -257,7 +320,8 @@ def main(argv: list[str] | None = None) -> int:
     arm4 = ("commit resolves, dated as the row" if no_git is None
             else f"commit resolution NOT CHECKED: {no_git}")
     print(f"results_lint: OK — {checked} rows, all verified "
-          f"(file exists, declaration exists, date + commit well-formed; {arm4})")
+          f"(file exists, declaration exists, date + commit well-formed; {arm4}; "
+          f"{axcites} Axioms-column cite(s) each on a line or audit block naming its row)")
     return 0
 
 
@@ -414,6 +478,8 @@ def _self_test_inner() -> int:
         os.makedirs(repo)
         git("init", "-q", cwd=repo)
         write(repo, "Salt/T.lean", "theorem good_thm : True := trivial\n")
+        write(repo, "Salt/All.lean", "import Salt.T\nopen Salt.Tactic in\n#audit_axioms other_thm\n"
+              "  good_thm\n\n#audit_axioms good_thm\n#audit_axioms other_thm\n")
         git("add", "-A", cwd=repo)
         git("commit", "-q", "-m", "one", cwd=repo)
         sha = git("rev-parse", "--short=9", "HEAD", cwd=repo)
@@ -421,8 +487,8 @@ def _self_test_inner() -> int:
         git("add", "-A", cwd=repo)
         git("commit", "-q", "-m", "two", cwd=repo)
 
-        def row(name="good_thm", loc="Salt/T.lean:1", date="2026-01-02", commit=sha):
-            return f"| `{name}` | s | `{loc}` | {date} | `{commit}` | std |"
+        def row(name="good_thm", loc="Salt/T.lean:1", date="2026-01-02", commit=sha, ax="std"):
+            return f"| `{name}` | s | `{loc}` | {date} | `{commit}` | {ax} |"
 
         print("results_lint --self-test:")
         check("CONTROL, all four arms pass", run(repo, row(), []), 0, "commit resolves", 0)
@@ -437,6 +503,24 @@ def _self_test_inner() -> int:
               "does not resolve", 1)
         check("arm 4: a commit dated another day", run(repo, row(date="2026-01-03"), []), 1,
               "is dated 2026-01-02", 1)
+        check("arm 5 CONTROL: a cite on its own #audit_axioms line", run(repo, row(ax="3 (Salt/All.lean:6)"), []),
+              0, "1 Axioms-column cite(s)", 0)
+        check("arm 5 CONTROL: a cite on an audit block whose continuation names it",
+              run(repo, row(ax="3 (Salt/All.lean:3)"), []), 0, "1 Axioms-column cite(s)", 0)
+        check("arm 5 CONTROL: a cite on a continuation line that names it",
+              run(repo, row(ax="3 (Salt/All.lean:4)"), []), 0, "1 Axioms-column cite(s)", 0)
+        check("arm 5 CONTROL: a range that names it", run(repo, row(ax="3 (Salt/All.lean:3-4)"), []),
+              0, "1 Axioms-column cite(s)", 0)
+        check("arm 5: a cite moved one line up by an import (onto `open ... in`)",
+              run(repo, row(ax="3 (Salt/All.lean:2)"), []), 1, "does not name it", 1)
+        check("arm 5: a cite on a blank line", run(repo, row(ax="3 (Salt/All.lean:5)"), []), 1,
+              "does not name it", 1)
+        check("arm 5: a cite on another declaration's audit", run(repo, row(ax="3 (Salt/All.lean:7)"), []), 1,
+              "does not name it", 1)
+        check("arm 5: a cite past the file's end", run(repo, row(ax="3 (Salt/All.lean:99)"), []), 1,
+              "past the file", 1)
+        check("arm 5: a cite naming no file", run(repo, row(ax="3 (Salt/Nope.lean:1)"), []), 1,
+              "names no file", 1)
 
         shallow = os.path.join(tmp, "shallow")
         subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + repo, shallow],
