@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `8f215228` · source digest `0a8b85dd2b305652` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `e13f5724` · source digest `023fdad5265ddb42` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 24407 · with a proof/definition body: 24407 · direct corpus references (edges): 90626 · audited results: 9160 · corpus Prop-valued names: 703.
+Declarations indexed: 24449 · with a proof/definition body: 24449 · direct corpus references (edges): 90831 · audited results: 9160 · corpus Prop-valued names: 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited results carrying the mark: 39 (unconditional 38, conditional 1) · marked names in a producers list: 0.
 
@@ -176,15 +176,15 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | 80 | `Salt.MR.DoorRowCarriedJoin_L_gk` | 2 | 1 | `Salt.MR.doorRowCarriedJoin_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:2581 |
 | 81 | `Salt.MR.DoorRowCarriedPool_L_gk` | 2 | 1 | `Salt.MR.doorRowCarriedPool_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:2060 |
 | 82 | `Salt.MR.DoorRowCarried_L` | 2 | 1 | `Salt.MR.doorRowCarried_L_witness` | Salt/MR/M4RowLinear.lean:3896 |
-| 83 | `Salt.MR.FlatCapstoneFormHG_g12b_band` | 2 | 1 | — | Salt/MR/TierSBand.lean:177 |
-| 84 | `Salt.MR.FlatConditionalForm` | 2 | 1 | — | Salt/MR/DoorReceipt.lean:517 |
-| 85 | `Salt.MR.FlatConditionalFormEpsW` | 2 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4609 |
-| 86 | `Salt.MR.FlatConditionalFormHG_g12b_band` | 2 | 1 | — | Salt/MR/TierSBand.lean:285 |
+| 83 | `Salt.MR.FlatCapstoneFormHG_g12b_band` | 2 | 1 | `Salt.MR.flatCapstoneFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:177 |
+| 84 | `Salt.MR.FlatConditionalForm` | 2 | 1 | `Salt.MR.flatConditionalForm_witness` | Salt/MR/DoorReceipt.lean:517 |
+| 85 | `Salt.MR.FlatConditionalFormEpsW` | 2 | 1 | `Salt.MR.flatConditionalFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4609 |
+| 86 | `Salt.MR.FlatConditionalFormHG_g12b_band` | 2 | 1 | `Salt.MR.flatConditionalFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:285 |
 | 87 | `Salt.MR.FlatKswinForm` | 2 | 2 | `Salt.MR.flatKswinForm_witness` | Salt/MR/DoorReceipt.lean:661 |
 | 88 | `Salt.MR.FlatKswinFormEpsW` | 2 | 2 | `Salt.MR.flatKswinFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4634 |
-| 89 | `Salt.MR.FlatKswinFormHG_g12b_band` | 2 | 1 | — | Salt/MR/TierSBand.lean:315 |
-| 90 | `Salt.MR.FlatRoadExitFormH` | 2 | 2 | — | Salt/MR/StridePairReceipt.lean:943 |
-| 91 | `Salt.MR.FlatRoadExitFormHG_g12b_band` | 2 | 1 | — | Salt/MR/TierSBand.lean:133 |
+| 89 | `Salt.MR.FlatKswinFormHG_g12b_band` | 2 | 1 | `Salt.MR.flatKswinFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:315 |
+| 90 | `Salt.MR.FlatRoadExitFormH` | 2 | 2 | `Salt.MR.flatRoadExitFormH_witness` | Salt/MR/StridePairReceipt.lean:943 |
+| 91 | `Salt.MR.FlatRoadExitFormHG_g12b_band` | 2 | 1 | `Salt.MR.flatRoadExitFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:133 |
 | 92 | `Salt.MR.M4ChiFreeRowMeanSqN` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSqN_four` | Salt/MR/M4BaseNarrow.lean:860 |
 | 93 | `Salt.MR.M4ChiFreeRowMeanSq_L` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSq_L_four` | Salt/MR/M4RowLinear.lean:3364 |
 | 94 | `Salt.MR.M4ChiFreeRowMeanSq_L_gk` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSq_L_gk_four` | Salt/MR/M4RowLinear.lean:3503 |
@@ -211,27 +211,27 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | 115 | `Salt.LS.Spaced` | 1 | 0 | `Salt.MR.spaced_witness` | Salt/LS/Spacing.lean:35 |
 | 116 | `Salt.MR.BigXiArc` | 1 | 3 | — | Salt/MR/BigXiArc.lean:169 |
 | 117 | `Salt.MR.DoorCapErrWS` | 1 | 2 | — | Salt/MR/RamErrWS.lean:424 |
-| 118 | `Salt.MR.FlatCapstoneForm` | 1 | 1 | — | Salt/MR/DoorReceipt.lean:318 |
-| 119 | `Salt.MR.FlatCapstoneFormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:245 |
-| 120 | `Salt.MR.FlatCapstoneFormEpsW` | 1 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4515 |
-| 121 | `Salt.MR.FlatCapstoneFormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:286 |
-| 122 | `Salt.MR.FlatCapstoneFormH` | 1 | 2 | — | Salt/MR/StridePairReceipt.lean:983 |
-| 123 | `Salt.MR.FlatCapstoneFormHG` | 1 | 1 | — | Salt/MR/StridePairReceiptG.lean:169 |
-| 124 | `Salt.MR.FlatCapstoneFormHG_Z` | 1 | 1 | — | Salt/MR/StrideDoorAllGrades.lean:155 |
-| 125 | `Salt.MR.FlatCapstoneFormHG_g12b` | 1 | 2 | — | Salt/MR/StridePairReceiptG12b.lean:117 |
-| 126 | `Salt.MR.FlatCapstoneFormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:409 |
-| 127 | `Salt.MR.FlatConditionalFormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:338 |
-| 128 | `Salt.MR.FlatConditionalFormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:391 |
-| 129 | `Salt.MR.FlatConditionalFormH` | 1 | 1 | — | Salt/MR/StridePairReceipt.lean:1083 |
-| 130 | `Salt.MR.FlatConditionalFormHG` | 1 | 1 | — | Salt/MR/StridePairReceiptG.lean:270 |
-| 131 | `Salt.MR.FlatConditionalFormHG_Z` | 1 | 1 | — | Salt/MR/StrideDoorAllGrades.lean:261 |
-| 132 | `Salt.MR.FlatConditionalFormHG_g12b` | 1 | 2 | — | Salt/MR/StridePairReceiptG12b.lean:218 |
-| 133 | `Salt.MR.FlatConditionalFormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:507 |
-| 134 | `Salt.MR.FlatDoorL2Form` | 1 | 1 | — | Salt/MR/DoorReceipt.lean:175 |
-| 135 | `Salt.MR.FlatDoorL2FormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:188 |
-| 136 | `Salt.MR.FlatDoorL2FormEpsW` | 1 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4454 |
-| 137 | `Salt.MR.FlatDoorL2FormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:211 |
-| 138 | `Salt.MR.FlatDoorL2FormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:346 |
+| 118 | `Salt.MR.FlatCapstoneForm` | 1 | 1 | `Salt.MR.flatCapstoneForm_witness` | Salt/MR/DoorReceipt.lean:318 |
+| 119 | `Salt.MR.FlatCapstoneFormEps` | 1 | 1 | `Salt.MR.flatCapstoneFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:245 |
+| 120 | `Salt.MR.FlatCapstoneFormEpsW` | 1 | 1 | `Salt.MR.flatCapstoneFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4515 |
+| 121 | `Salt.MR.FlatCapstoneFormEpsW_band` | 1 | 1 | `Salt.MR.flatCapstoneFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:286 |
+| 122 | `Salt.MR.FlatCapstoneFormH` | 1 | 2 | `Salt.MR.flatCapstoneFormH_witness` | Salt/MR/StridePairReceipt.lean:983 |
+| 123 | `Salt.MR.FlatCapstoneFormHG` | 1 | 1 | `Salt.MR.flatCapstoneFormHG_witness` | Salt/MR/StridePairReceiptG.lean:169 |
+| 124 | `Salt.MR.FlatCapstoneFormHG_Z` | 1 | 1 | `Salt.MR.flatCapstoneFormHG_Z_witness` | Salt/MR/StrideDoorAllGrades.lean:155 |
+| 125 | `Salt.MR.FlatCapstoneFormHG_g12b` | 1 | 2 | `Salt.MR.flatCapstoneFormHG_g12b_witness` | Salt/MR/StridePairReceiptG12b.lean:117 |
+| 126 | `Salt.MR.FlatCapstoneFormU` | 1 | 1 | `Salt.MR.flatCapstoneFormU_witness` | Salt/MR/FlatDoorUniform.lean:409 |
+| 127 | `Salt.MR.FlatConditionalFormEps` | 1 | 1 | `Salt.MR.flatConditionalFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:338 |
+| 128 | `Salt.MR.FlatConditionalFormEpsW_band` | 1 | 1 | `Salt.MR.flatConditionalFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:391 |
+| 129 | `Salt.MR.FlatConditionalFormH` | 1 | 1 | `Salt.MR.flatConditionalFormH_witness` | Salt/MR/StridePairReceipt.lean:1083 |
+| 130 | `Salt.MR.FlatConditionalFormHG` | 1 | 1 | `Salt.MR.flatConditionalFormHG_witness` | Salt/MR/StridePairReceiptG.lean:270 |
+| 131 | `Salt.MR.FlatConditionalFormHG_Z` | 1 | 1 | `Salt.MR.flatConditionalFormHG_Z_witness` | Salt/MR/StrideDoorAllGrades.lean:261 |
+| 132 | `Salt.MR.FlatConditionalFormHG_g12b` | 1 | 2 | `Salt.MR.flatConditionalFormHG_g12b_witness` | Salt/MR/StridePairReceiptG12b.lean:218 |
+| 133 | `Salt.MR.FlatConditionalFormU` | 1 | 1 | `Salt.MR.flatConditionalFormU_witness` | Salt/MR/FlatDoorUniform.lean:507 |
+| 134 | `Salt.MR.FlatDoorL2Form` | 1 | 1 | `Salt.MR.flatDoorL2Form_witness` | Salt/MR/DoorReceipt.lean:175 |
+| 135 | `Salt.MR.FlatDoorL2FormEps` | 1 | 1 | `Salt.MR.flatDoorL2FormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:188 |
+| 136 | `Salt.MR.FlatDoorL2FormEpsW` | 1 | 1 | `Salt.MR.flatDoorL2FormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4454 |
+| 137 | `Salt.MR.FlatDoorL2FormEpsW_band` | 1 | 1 | `Salt.MR.flatDoorL2FormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:211 |
+| 138 | `Salt.MR.FlatDoorL2FormU` | 1 | 1 | `Salt.MR.flatDoorL2FormU_witness` | Salt/MR/FlatDoorUniform.lean:346 |
 | 139 | `Salt.MR.FlatDoorPayload` | 1 | 0 | `Salt.MR.flatDoorPayload_witness` | Salt/MR/FlatDoorEpsFamily.lean:299 |
 | 140 | `Salt.MR.FlatKswinFormEps` | 1 | 1 | `Salt.MR.flatKswinFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:362 |
 | 141 | `Salt.MR.FlatKswinFormEpsW_band` | 1 | 1 | `Salt.MR.flatKswinFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:421 |
@@ -240,19 +240,19 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | 144 | `Salt.MR.FlatKswinFormHG_Z` | 1 | 1 | — | Salt/MR/StrideDoorAllGrades.lean:293 |
 | 145 | `Salt.MR.FlatKswinFormHG_g12b` | 1 | 2 | — | Salt/MR/StridePairReceiptG12b.lean:244 |
 | 146 | `Salt.MR.FlatKswinFormU` | 1 | 1 | `Salt.MR.flatKswinFormU_witness` | Salt/MR/FlatDoorUniform.lean:537 |
-| 147 | `Salt.MR.FlatRoadExitFormHG` | 1 | 2 | — | Salt/MR/StridePairReceiptG.lean:127 |
-| 148 | `Salt.MR.FlatRoadExitFormHG_Z` | 1 | 1 | — | Salt/MR/StrideDoorAllGrades.lean:112 |
-| 149 | `Salt.MR.FlatRoadExitFormHG_g12b` | 1 | 2 | — | Salt/MR/StridePairReceiptG12b.lean:77 |
-| 150 | `Salt.MR.FlatRoadForm` | 1 | 1 | — | Salt/MR/DoorReceipt.lean:239 |
-| 151 | `Salt.MR.FlatRoadFormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:211 |
-| 152 | `Salt.MR.FlatRoadFormEpsW` | 1 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4479 |
-| 153 | `Salt.MR.FlatRoadFormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:242 |
-| 154 | `Salt.MR.FlatRoadFormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:372 |
-| 155 | `Salt.MR.FlatSocketForm` | 1 | 1 | — | Salt/MR/DoorReceipt.lean:120 |
-| 156 | `Salt.MR.FlatSocketFormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:159 |
-| 157 | `Salt.MR.FlatSocketFormEpsW` | 1 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4424 |
-| 158 | `Salt.MR.FlatSocketFormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:172 |
-| 159 | `Salt.MR.FlatSocketFormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:315 |
+| 147 | `Salt.MR.FlatRoadExitFormHG` | 1 | 2 | `Salt.MR.flatRoadExitFormHG_witness` | Salt/MR/StridePairReceiptG.lean:127 |
+| 148 | `Salt.MR.FlatRoadExitFormHG_Z` | 1 | 1 | `Salt.MR.flatRoadExitFormHG_Z_witness` | Salt/MR/StrideDoorAllGrades.lean:112 |
+| 149 | `Salt.MR.FlatRoadExitFormHG_g12b` | 1 | 2 | `Salt.MR.flatRoadExitFormHG_g12b_witness` | Salt/MR/StridePairReceiptG12b.lean:77 |
+| 150 | `Salt.MR.FlatRoadForm` | 1 | 1 | `Salt.MR.flatRoadForm_witness` | Salt/MR/DoorReceipt.lean:239 |
+| 151 | `Salt.MR.FlatRoadFormEps` | 1 | 1 | `Salt.MR.flatRoadFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:211 |
+| 152 | `Salt.MR.FlatRoadFormEpsW` | 1 | 1 | `Salt.MR.flatRoadFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4479 |
+| 153 | `Salt.MR.FlatRoadFormEpsW_band` | 1 | 1 | `Salt.MR.flatRoadFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:242 |
+| 154 | `Salt.MR.FlatRoadFormU` | 1 | 1 | `Salt.MR.flatRoadFormU_witness` | Salt/MR/FlatDoorUniform.lean:372 |
+| 155 | `Salt.MR.FlatSocketForm` | 1 | 1 | `Salt.MR.flatSocketForm_witness` | Salt/MR/DoorReceipt.lean:120 |
+| 156 | `Salt.MR.FlatSocketFormEps` | 1 | 1 | `Salt.MR.flatSocketFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:159 |
+| 157 | `Salt.MR.FlatSocketFormEpsW` | 1 | 1 | `Salt.MR.flatSocketFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4424 |
+| 158 | `Salt.MR.FlatSocketFormEpsW_band` | 1 | 1 | `Salt.MR.flatSocketFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:172 |
+| 159 | `Salt.MR.FlatSocketFormU` | 1 | 1 | `Salt.MR.flatSocketFormU_witness` | Salt/MR/FlatDoorUniform.lean:315 |
 | 160 | `Salt.MR.L2KernelUniform` | 1 | 0 | — | Salt/MR/MVCore.lean:123 |
 | 161 | `Salt.MR.M4BlockMeanSqBlk2` | 1 | 1 | — | Salt/MR/M4SecondRoad.lean:383 |
 | 162 | `Salt.MR.M4BlockMeanSqBlk2H_L_gk` | 1 | 1 | — | Salt/MR/S16FlatTerminalLinearH.lean:393 |
@@ -271,7 +271,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | 175 | `Salt.MR.MinorArcBound` | 1 | 1 | — | Salt/MR/BigXiArc.lean:179 |
 | 176 | `Salt.MR.S13BandGate'_L_gk` | 1 | 3 | — | Salt/MR/S16FlatTerminalLinear.lean:850 |
 | 177 | `Salt.MR.S15CrossingBound_gk` | 1 | 0 | `Salt.MR.s15_crossing_supplied_gk`, `Salt.MR.s15_crossing_supplied_bounded_gk` +1 | Salt/MR/S15Compose.lean:1946 |
-| 178 | `Salt.MR.V7RatedFormHG_g12b_band` | 1 | 2 | — | Salt/MR/TierSBand.lean:351 |
+| 178 | `Salt.MR.V7RatedFormHG_g12b_band` | 1 | 2 | `Salt.MR.v7RatedFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:351 |
 | 179 | `Salt.Parity.Z` | 1 | 2 | — | Salt/Parity/Z.lean:105 |
 | 180 | `Salt.RH.SmallNonMember` | 1 | 0 | — | Salt/RH/Targets.lean:104 |
 | 181 | `Salt.Twelve.WinFrontierM` | 1 | 1 | — | Salt/Twelve/GapsFinal.lean:262 |
@@ -549,15 +549,15 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.DoorRowCarriedJoin_L_gk` | OPEN | 2 | — · witness `Salt.MR.doorRowCarriedJoin_L_gk_witness` (Salt/MR/DoorRowCarriedLW.lean:719) |
 | `Salt.MR.DoorRowCarriedPool_L_gk` | OPEN | 2 | — · witness `Salt.MR.doorRowCarriedPool_L_gk_witness` (Salt/MR/DoorRowCarriedLW.lean:705) |
 | `Salt.MR.DoorRowCarried_L` | OPEN | 2 | — · witness `Salt.MR.doorRowCarried_L_witness` (Salt/MR/DoorRowCarriedLW.lean:525) |
-| `Salt.MR.FlatCapstoneFormHG_g12b_band` | OPEN | 2 | — |
-| `Salt.MR.FlatConditionalForm` | OPEN | 2 | — |
-| `Salt.MR.FlatConditionalFormEpsW` | OPEN | 2 | — |
-| `Salt.MR.FlatConditionalFormHG_g12b_band` | OPEN | 2 | — |
+| `Salt.MR.FlatCapstoneFormHG_g12b_band` | OPEN | 2 | — · witness `Salt.MR.flatCapstoneFormHG_g12b_band_witness` (Salt/MR/GatedWitnesses.lean:1197) |
+| `Salt.MR.FlatConditionalForm` | OPEN | 2 | — · witness `Salt.MR.flatConditionalForm_witness` (Salt/MR/GatedWitnesses.lean:883) |
+| `Salt.MR.FlatConditionalFormEpsW` | OPEN | 2 | — · witness `Salt.MR.flatConditionalFormEpsW_witness` (Salt/MR/GatedWitnesses.lean:969) |
+| `Salt.MR.FlatConditionalFormHG_g12b_band` | OPEN | 2 | — · witness `Salt.MR.flatConditionalFormHG_g12b_band_witness` (Salt/MR/GatedWitnesses.lean:1206) |
 | `Salt.MR.FlatKswinForm` | OPEN | 2 | — · witness `Salt.MR.flatKswinForm_witness` (Salt/MR/GatedWitnesses.lean:201) |
 | `Salt.MR.FlatKswinFormEpsW` | OPEN | 2 | — · witness `Salt.MR.flatKswinFormEpsW_witness` (Salt/MR/GatedWitnesses.lean:220) |
-| `Salt.MR.FlatKswinFormHG_g12b_band` | OPEN | 2 | — |
-| `Salt.MR.FlatRoadExitFormH` | OPEN | 2 | — |
-| `Salt.MR.FlatRoadExitFormHG_g12b_band` | OPEN | 2 | — |
+| `Salt.MR.FlatKswinFormHG_g12b_band` | OPEN | 2 | — · witness `Salt.MR.flatKswinFormHG_g12b_band_witness` (Salt/MR/GatedWitnesses.lean:1216) |
+| `Salt.MR.FlatRoadExitFormH` | OPEN | 2 | — · witness `Salt.MR.flatRoadExitFormH_witness` (Salt/MR/GatedWitnesses.lean:1109) |
+| `Salt.MR.FlatRoadExitFormHG_g12b_band` | OPEN | 2 | — · witness `Salt.MR.flatRoadExitFormHG_g12b_band_witness` (Salt/MR/GatedWitnesses.lean:1188) |
 | `Salt.MR.M4ChiFreeRowMeanSqN` | OPEN | 2 | — · witness `Salt.MR.m4ChiFreeRowMeanSqN_four` (Salt/MR/VacuityWitnesses.lean:405) |
 | `Salt.MR.M4ChiFreeRowMeanSq_L` | OPEN | 2 | — · witness `Salt.MR.m4ChiFreeRowMeanSq_L_four` (Salt/MR/VacuityWitnesses.lean:1909) |
 | `Salt.MR.M4ChiFreeRowMeanSq_L_gk` | OPEN | 2 | — · witness `Salt.MR.m4ChiFreeRowMeanSq_L_gk_four` (Salt/MR/VacuityWitnesses.lean:1926) |
@@ -584,27 +584,27 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.LS.Spaced` | OPEN | 1 | — · witness `Salt.MR.spaced_witness` (Salt/MR/VacuityWitnesses.lean:2299) |
 | `Salt.MR.BigXiArc` | OPEN | 1 | — |
 | `Salt.MR.DoorCapErrWS` | OPEN | 1 | — |
-| `Salt.MR.FlatCapstoneForm` | OPEN | 1 | — |
-| `Salt.MR.FlatCapstoneFormEps` | OPEN | 1 | — |
-| `Salt.MR.FlatCapstoneFormEpsW` | OPEN | 1 | — |
-| `Salt.MR.FlatCapstoneFormEpsW_band` | OPEN | 1 | — |
-| `Salt.MR.FlatCapstoneFormH` | OPEN | 1 | — |
-| `Salt.MR.FlatCapstoneFormHG` | OPEN | 1 | — |
-| `Salt.MR.FlatCapstoneFormHG_Z` | OPEN | 1 | — |
-| `Salt.MR.FlatCapstoneFormHG_g12b` | OPEN | 1 | — |
-| `Salt.MR.FlatCapstoneFormU` | OPEN | 1 | — |
-| `Salt.MR.FlatConditionalFormEps` | OPEN | 1 | — |
-| `Salt.MR.FlatConditionalFormEpsW_band` | OPEN | 1 | — |
-| `Salt.MR.FlatConditionalFormH` | OPEN | 1 | — |
-| `Salt.MR.FlatConditionalFormHG` | OPEN | 1 | — |
-| `Salt.MR.FlatConditionalFormHG_Z` | OPEN | 1 | — |
-| `Salt.MR.FlatConditionalFormHG_g12b` | OPEN | 1 | — |
-| `Salt.MR.FlatConditionalFormU` | OPEN | 1 | — |
-| `Salt.MR.FlatDoorL2Form` | OPEN | 1 | — |
-| `Salt.MR.FlatDoorL2FormEps` | OPEN | 1 | — |
-| `Salt.MR.FlatDoorL2FormEpsW` | OPEN | 1 | — |
-| `Salt.MR.FlatDoorL2FormEpsW_band` | OPEN | 1 | — |
-| `Salt.MR.FlatDoorL2FormU` | OPEN | 1 | — |
+| `Salt.MR.FlatCapstoneForm` | OPEN | 1 | — · witness `Salt.MR.flatCapstoneForm_witness` (Salt/MR/GatedWitnesses.lean:875) |
+| `Salt.MR.FlatCapstoneFormEps` | OPEN | 1 | — · witness `Salt.MR.flatCapstoneFormEps_witness` (Salt/MR/GatedWitnesses.lean:913) |
+| `Salt.MR.FlatCapstoneFormEpsW` | OPEN | 1 | — · witness `Salt.MR.flatCapstoneFormEpsW_witness` (Salt/MR/GatedWitnesses.lean:957) |
+| `Salt.MR.FlatCapstoneFormEpsW_band` | OPEN | 1 | — · witness `Salt.MR.flatCapstoneFormEpsW_band_witness` (Salt/MR/GatedWitnesses.lean:1012) |
+| `Salt.MR.FlatCapstoneFormH` | OPEN | 1 | — · witness `Salt.MR.flatCapstoneFormH_witness` (Salt/MR/GatedWitnesses.lean:1117) |
+| `Salt.MR.FlatCapstoneFormHG` | OPEN | 1 | — · witness `Salt.MR.flatCapstoneFormHG_witness` (Salt/MR/GatedWitnesses.lean:1143) |
+| `Salt.MR.FlatCapstoneFormHG_Z` | OPEN | 1 | — · witness `Salt.MR.flatCapstoneFormHG_Z_witness` (Salt/MR/GatedWitnesses.lean:1248) |
+| `Salt.MR.FlatCapstoneFormHG_g12b` | OPEN | 1 | — · witness `Salt.MR.flatCapstoneFormHG_g12b_witness` (Salt/MR/GatedWitnesses.lean:1170) |
+| `Salt.MR.FlatCapstoneFormU` | OPEN | 1 | — · witness `Salt.MR.flatCapstoneFormU_witness` (Salt/MR/GatedWitnesses.lean:1067) |
+| `Salt.MR.FlatConditionalFormEps` | OPEN | 1 | — · witness `Salt.MR.flatConditionalFormEps_witness` (Salt/MR/GatedWitnesses.lean:923) |
+| `Salt.MR.FlatConditionalFormEpsW_band` | OPEN | 1 | — · witness `Salt.MR.flatConditionalFormEpsW_band_witness` (Salt/MR/GatedWitnesses.lean:1025) |
+| `Salt.MR.FlatConditionalFormH` | OPEN | 1 | — · witness `Salt.MR.flatConditionalFormH_witness` (Salt/MR/GatedWitnesses.lean:1126) |
+| `Salt.MR.FlatConditionalFormHG` | OPEN | 1 | — · witness `Salt.MR.flatConditionalFormHG_witness` (Salt/MR/GatedWitnesses.lean:1152) |
+| `Salt.MR.FlatConditionalFormHG_Z` | OPEN | 1 | — · witness `Salt.MR.flatConditionalFormHG_Z_witness` (Salt/MR/GatedWitnesses.lean:1258) |
+| `Salt.MR.FlatConditionalFormHG_g12b` | OPEN | 1 | — · witness `Salt.MR.flatConditionalFormHG_g12b_witness` (Salt/MR/GatedWitnesses.lean:1179) |
+| `Salt.MR.FlatConditionalFormU` | OPEN | 1 | — · witness `Salt.MR.flatConditionalFormU_witness` (Salt/MR/GatedWitnesses.lean:1080) |
+| `Salt.MR.FlatDoorL2Form` | OPEN | 1 | — · witness `Salt.MR.flatDoorL2Form_witness` (Salt/MR/GatedWitnesses.lean:863) |
+| `Salt.MR.FlatDoorL2FormEps` | OPEN | 1 | — · witness `Salt.MR.flatDoorL2FormEps_witness` (Salt/MR/GatedWitnesses.lean:898) |
+| `Salt.MR.FlatDoorL2FormEpsW` | OPEN | 1 | — · witness `Salt.MR.flatDoorL2FormEpsW_witness` (Salt/MR/GatedWitnesses.lean:941) |
+| `Salt.MR.FlatDoorL2FormEpsW_band` | OPEN | 1 | — · witness `Salt.MR.flatDoorL2FormEpsW_band_witness` (Salt/MR/GatedWitnesses.lean:991) |
+| `Salt.MR.FlatDoorL2FormU` | OPEN | 1 | — · witness `Salt.MR.flatDoorL2FormU_witness` (Salt/MR/GatedWitnesses.lean:1049) |
 | `Salt.MR.FlatDoorPayload` | OPEN | 1 | — · witness `Salt.MR.flatDoorPayload_witness` (Salt/MR/GatedWitnesses.lean:264) |
 | `Salt.MR.FlatKswinFormEps` | OPEN | 1 | — · witness `Salt.MR.flatKswinFormEps_witness` (Salt/MR/GatedWitnesses.lean:210) |
 | `Salt.MR.FlatKswinFormEpsW_band` | OPEN | 1 | — · witness `Salt.MR.flatKswinFormEpsW_band_witness` (Salt/MR/GatedWitnesses.lean:233) |
@@ -613,19 +613,19 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.FlatKswinFormHG_Z` | OPEN | 1 | — |
 | `Salt.MR.FlatKswinFormHG_g12b` | OPEN | 1 | — |
 | `Salt.MR.FlatKswinFormU` | OPEN | 1 | — · witness `Salt.MR.flatKswinFormU_witness` (Salt/MR/GatedWitnesses.lean:248) |
-| `Salt.MR.FlatRoadExitFormHG` | OPEN | 1 | — |
-| `Salt.MR.FlatRoadExitFormHG_Z` | OPEN | 1 | — |
-| `Salt.MR.FlatRoadExitFormHG_g12b` | OPEN | 1 | — |
-| `Salt.MR.FlatRoadForm` | OPEN | 1 | — |
-| `Salt.MR.FlatRoadFormEps` | OPEN | 1 | — |
-| `Salt.MR.FlatRoadFormEpsW` | OPEN | 1 | — |
-| `Salt.MR.FlatRoadFormEpsW_band` | OPEN | 1 | — |
-| `Salt.MR.FlatRoadFormU` | OPEN | 1 | — |
-| `Salt.MR.FlatSocketForm` | OPEN | 1 | — |
-| `Salt.MR.FlatSocketFormEps` | OPEN | 1 | — |
-| `Salt.MR.FlatSocketFormEpsW` | OPEN | 1 | — |
-| `Salt.MR.FlatSocketFormEpsW_band` | OPEN | 1 | — |
-| `Salt.MR.FlatSocketFormU` | OPEN | 1 | — |
+| `Salt.MR.FlatRoadExitFormHG` | OPEN | 1 | — · witness `Salt.MR.flatRoadExitFormHG_witness` (Salt/MR/GatedWitnesses.lean:1135) |
+| `Salt.MR.FlatRoadExitFormHG_Z` | OPEN | 1 | — · witness `Salt.MR.flatRoadExitFormHG_Z_witness` (Salt/MR/GatedWitnesses.lean:1235) |
+| `Salt.MR.FlatRoadExitFormHG_g12b` | OPEN | 1 | — · witness `Salt.MR.flatRoadExitFormHG_g12b_witness` (Salt/MR/GatedWitnesses.lean:1161) |
+| `Salt.MR.FlatRoadForm` | OPEN | 1 | — · witness `Salt.MR.flatRoadForm_witness` (Salt/MR/GatedWitnesses.lean:869) |
+| `Salt.MR.FlatRoadFormEps` | OPEN | 1 | — · witness `Salt.MR.flatRoadFormEps_witness` (Salt/MR/GatedWitnesses.lean:905) |
+| `Salt.MR.FlatRoadFormEpsW` | OPEN | 1 | — · witness `Salt.MR.flatRoadFormEpsW_witness` (Salt/MR/GatedWitnesses.lean:949) |
+| `Salt.MR.FlatRoadFormEpsW_band` | OPEN | 1 | — · witness `Salt.MR.flatRoadFormEpsW_band_witness` (Salt/MR/GatedWitnesses.lean:1001) |
+| `Salt.MR.FlatRoadFormU` | OPEN | 1 | — · witness `Salt.MR.flatRoadFormU_witness` (Salt/MR/GatedWitnesses.lean:1058) |
+| `Salt.MR.FlatSocketForm` | OPEN | 1 | — · witness `Salt.MR.flatSocketForm_witness` (Salt/MR/GatedWitnesses.lean:857) |
+| `Salt.MR.FlatSocketFormEps` | OPEN | 1 | — · witness `Salt.MR.flatSocketFormEps_witness` (Salt/MR/GatedWitnesses.lean:891) |
+| `Salt.MR.FlatSocketFormEpsW` | OPEN | 1 | — · witness `Salt.MR.flatSocketFormEpsW_witness` (Salt/MR/GatedWitnesses.lean:934) |
+| `Salt.MR.FlatSocketFormEpsW_band` | OPEN | 1 | — · witness `Salt.MR.flatSocketFormEpsW_band_witness` (Salt/MR/GatedWitnesses.lean:981) |
+| `Salt.MR.FlatSocketFormU` | OPEN | 1 | — · witness `Salt.MR.flatSocketFormU_witness` (Salt/MR/GatedWitnesses.lean:1040) |
 | `Salt.MR.L2KernelUniform` | OPEN | 1 | — |
 | `Salt.MR.M4BlockMeanSqBlk2` | OPEN | 1 | — |
 | `Salt.MR.M4BlockMeanSqBlk2H_L_gk` | OPEN | 1 | — |
@@ -644,7 +644,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.MinorArcBound` | OPEN | 1 | — |
 | `Salt.MR.S13BandGate'_L_gk` | OPEN | 1 | — |
 | `Salt.MR.S15CrossingBound_gk` | OPEN | 1 | — · witness `Salt.MR.s15_crossing_supplied_gk` (Salt/MR/S16Budget.lean:697) +2 |
-| `Salt.MR.V7RatedFormHG_g12b_band` | OPEN | 1 | — |
+| `Salt.MR.V7RatedFormHG_g12b_band` | OPEN | 1 | — · witness `Salt.MR.v7RatedFormHG_g12b_band_witness` (Salt/MR/GatedWitnesses.lean:1226) |
 | `Salt.Parity.Z` | OPEN | 1 | — |
 | `Salt.RH.SmallNonMember` | OPEN | 1 | — |
 | `Salt.Twelve.WinFrontierM` | OPEN | 1 | — |
@@ -1009,7 +1009,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | Mertens / PNT-type | 256 | 67 | 887 | 799 | 4 | 16 | 0 | 1706 | 1649 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
 | explog/lognum numeral tactic | 53 | 0 | 673 | 770 | 1 | 5 | 0 | 1449 | 1449 |
-| Matomaki-Radziwill / Halasz (short intervals) | 10720 | 5422 | 2973 | 1298 | 168 | 189 | 0 | 4628 | 84 |
+| Matomaki-Radziwill / Halasz (short intervals) | 10762 | 5422 | 2973 | 1298 | 168 | 189 | 0 | 4628 | 84 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
@@ -1189,7 +1189,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | external dependents | audited members | decls |
 |---|---|---|---|
 | certificates / explicit numerics | 0 | 32 | 50 |
-| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5422 | 10720 |
+| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5422 | 10762 |
 | entropy decrement | 650 | 534 | 1412 |
 | character sums / L-functions | 974 | 2199 | 4406 |
 | circle method / Fourier | 1179 | 83 | 184 |
