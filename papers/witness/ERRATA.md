@@ -175,3 +175,39 @@ and 39 from August. The same count at the flagship's `514fd3c5` reproduces its F
 
 (Copies, measured 2026-12-08: the same sentence is the flagship's F33, corrected in the flagship's errata on 2026-10-25 and
 not carried here then; the Zenodo record's description, `pi-overview-draft.md` and `ARXIV-PACKAGE.md` do not state it.)
+
+**W9. :1457–1459, the end of §sec:limit (and W3's corrected text)**. The sentence:
+```text
+The wall the campaign met in July, and did not pass, is the only hypothesis left standing inside the statement: Siegel's
+ineffective constant, named twice.
+```
+
+Corrected:
+```text
+The wall the campaign met in July, and did not pass, is the only hypothesis left standing inside the statement: the
+Siegel obstruction, met twice, as Siegel's ineffective constant in the rider $e^{-100} \le K_s$ and as an
+extreme-value minimum, not effective in $q$, in the cushion.
+```
+
+W3's corrected text, likewise:
+```text
+\S\ref{sec:limit} removes the two windows first; what survives every removal is the Siegel obstruction, carried by
+the rider $e^{-100} \le K_s$ (Siegel's ineffective constant) and by the cushion (an extreme-value minimum not
+effective in $q$).
+```
+
+(Read 2026-12-09 at salt main `ec3185d6`. `logChowla2_ineffective_v6` (`Salt/MR/RegisterCompose.lean:322`) carries both
+as hypotheses inside its statement. `Ks` is minted at one site, `siegel_real_carve` (`Salt/MR/PortAssembly.lean:1211`),
+whose proof builds it from `Salt.SW.siegel_theorem`'s constant, obtained at :1216; the `Ks` trace in
+`Salt/MR/All.lean:7910–7911` names that site, and W5's note follows the same chain. The manuscript names
+`LFunction_band_lower` for the cushion's third leg (:1436, and the table row at :1723–1724), at `SiegelArm.lean:161`,
+its line at the manuscript's commit `37839339`; at main it is `Salt/MR/SiegelArm.lean:172`. That declaration applies the
+extreme-value theorem on a compact box and uses no Siegel input. Its docstring says the minimum "is NOT effective in
+`q`: that, and only that, is where Siegel's ineffective constant would enter". So the two places carry two different
+constants, as W5 found for :1437–1439, and "named twice" counted one constant where there are two. The abstract
+(:137–138), :297 and :1423 say "the Siegel obstruction" and "one obstruction", and they stand, because both places meet
+that obstruction; so does the row label "Siegel leg" in Appendix A (:1723). Copies, measured 2026-12-09: the "constant"
+form occurs only here and in W3's corrected text. `pi-overview-draft.md` and the Zenodo record's description carry the
+abstract's "obstruction" sentence. The dated records `docs/blueprints/flags.md` and
+`docs/exploration/summit-dossier-0802.md` say "the Siegel obstruction, named twice", and are left as written. Not
+affected: the corollary's statement, both hypotheses, and every Lean name.)
