@@ -1146,13 +1146,13 @@ S16BandLaneCBoundedL 32000000`, whose only content beyond a LANDED theorem
 unconditional `PortClose.mmuChiRate_holds_gated`) is the conjunct `log Cband ≤ 40`.
 
 CMU-HUNT walked every `∃`-hop that mints that constant and found it EFFECTIVE but far above
-`40`: `Cband = 2·C_mu·4³ + 1` with `log C_mu ≈ 22 656`, dominated by `Vk/PowRegion`'s literal
+`40`: `Cband = 2·C_mu·4³ + 1` with `log C_mu ≳ 22 656`, dominated by `Vk/PowRegion`'s literal
 double-exponential `T₀`.  So `40` is not a rider anyone can pay — but it is also not what the
 consumer needs.  The `40` is spent at exactly ONE place: `S11HoistGrade.
 s11_grade_floor_hoistCb_prod_le`, to put the graded twin's `Mfl` under the numeral pin `2^355`,
 which `FlatFloorBump.flatDoorM_Mfl_bump` then charges against `flatDoorM A` at `A ≥ 162`.  And
 `flatDoorM A = ⌊e^{1.6A}/310301⌋₊` grows without bound in a constant the terminal quantifies
-SYMBOLICALLY.
+SYMBOLICALLY.  (`22 656` is a lower estimate: witness ERRATA W10.)
 
 ⟦THE WINDOW⟧ `FlatFloorBump.flatDoorM_gradeFloor_win` prices the trade at the bytes:
 
@@ -1209,7 +1209,7 @@ theorem s16_bandLaneWinL_of_bandL (K : ℕ) {Awin : ℝ} (hAwin : 93.75 ≤ Awin
 /-- **⟦THE PRIZE, `K`-UNIFORM⟧** (`s16_bandLaneWinL_holds_uniform`) — ⟦CAP-RECUT P1⟧ the
 `∀K ∃Awin` → `∃Awin ∀K` swap.  BAND-K-PROBE's finding: `Cband = Cb/E` is minted `K`-FREE and
 `A`-FREE (the band lane reads `K` only through `s13GK`, and the LEVEL2-PROD per-block reprice of
-7/31 removed the `2^{1.05K}` recoil from the mass witness), so the same `Awin ≈ 35439` serves
+7/31 removed the `2^{1.05K}` recoil from the mass witness), so the same `Awin ≳ 35439` serves
 EVERY `K` — in particular the raised lever `KlevF A`.  Body verbatim off
 `m4_hband_at_door_slot_split_graded_L_gk_uniform`; the per-`K` original
 `s16_bandLaneWinL_holds` (below) is now its instance at `K`. -/
