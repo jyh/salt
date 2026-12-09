@@ -1,8 +1,8 @@
 # THE TACTICS CATALOGUE — by machine (O13 item 4)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/tactics_catalogue.py` · staleness gate: `python3 scripts/tactics_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `e13f5724` · source digest `023fdad5265ddb42` (the same digest as items 1–3).
-> Receipt: files 1465 · decls 24449 · with_body 24449 · tactic_lines 305098 · runs 35974 · blocks 1107.
+> Base: last commit touching `Salt/` = `8f7affdc` · source digest `bd4a8a5bb7758002` (the same digest as items 1–3).
+> Receipt: files 1465 · decls 24449 · with_body 24449 · tactic_lines 305096 · runs 35974 · blocks 1107.
 
 ## LIMITS (read before any number below)
 
@@ -100,11 +100,11 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 
 ## 2. Tactic usage (first token of each tactic line)
 
-305098 tactic lines. Top 30:
+305096 tactic lines. Top 30:
 
 | # | tactic | lines | share |
 |---:|---|---:|---:|
-| 1 | `have` | 132845 | 43.5% |
+| 1 | `have` | 132843 | 43.5% |
 | 2 | `rw` | 49202 | 16.1% |
 | 3 | `exact` | 17803 | 5.8% |
 | 4 | `intro` | 14092 | 4.6% |
@@ -150,7 +150,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | Mertens / PNT-type | 3305 | `have` 1535, `rw` 558, `exact` 174, `linarith` 148, `intro` 127, `refine` 103, `apply` 93, `simp` 73 |
 | certificates / explicit numerics | 129 | `exact` 22, `rw` 22, `have` 13, `obtain` 10, `simp` 10, `refine` 8, `intro` 6, `rintro` 6 |
 | explog/lognum numeral tactic | 106 | `have` 33, `rw` 20, `exact` 15, `intro` 6, `filter_upwards` 5, `refine` 5, `nlinarith` 4, `calc` 3 |
-| Matomaki-Radziwill / Halasz (short intervals) | 117078 | `have` 52836, `rw` 16180, `exact` 6999, `refine` 6566, `intro` 5762, `linarith` 5301, `obtain` 5140, `calc` 2269 |
+| Matomaki-Radziwill / Halasz (short intervals) | 117076 | `have` 52834, `rw` 16180, `exact` 6999, `refine` 6566, `intro` 5762, `linarith` 5301, `obtain` 5140, `calc` 2269 |
 | (no family) | 28922 | `have` 11372, `rw` 5059, `exact` 1760, `intro` 1547, `obtain` 991, `refine` 983, `set` 911, `calc` 814 |
 
 ## 3. Macro candidates (repeated normalised tactic blocks)
