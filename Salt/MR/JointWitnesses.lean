@@ -24,7 +24,7 @@ nothing more.
 | `flat_capstone_uniform_win`, `_ceiling` | `K = 1`, the window of `s16_bandLaneWinL_holds` |
 
 The four decay rows are the plain theorem and its `_gk`, `_L` and `_L_gk` twins (at `K = 1`),
-with `j = doorRowFloorL 16384`.
+with `j = doorRowFloorL 16384 = 16384·(2^36·16384) = 2^64`. The proofs use only `j ≤ 2^64`.
 
 ## Level zero
 `EH θ` sums the prime discrepancy over the moduli `q ≤ x^θ`, and `GEH_min θ` sums a sequence
@@ -33,6 +33,15 @@ integer lies in the one residue class mod `1` and `φ(1) = 1`, so the discrepanc
 (`maxDiscrepancy_one`, `seqDiscrepancy_one`). Hence `EH 0` and `GEH_min 0` hold with constant `0`
 (`EH_zero`, `GEH_min_zero`). They are degenerate on purpose: each shows only that its family is
 not empty, and says nothing about any positive level.
+
+The levels the corpus uses stay open; the two bullets below carry what the deleted
+DECLARED-OPEN rows said:
+- `EH`: every closed use is at `θ = 1/2`, which is open. Bombieri-Vinogradov reaches moduli up to
+  `x^{1/2}(log x)^{−B}`, not `x^{1/2}`. Below `1/2` it is that theorem in the literature, not
+  stated as `EH θ` here.
+- `GEH_min`: every numeric use is at `θ = 3999/4000` (`Salt/Maynard/GehClose.lean`), which is
+  open. Below `1/2` the literature proves it (Motohashi; Polymath8b Theorem 2.8); this
+  repository does not state it there.
 
 ## The decaying pool
 At `X_d = 2^{4j}` with `2^40 ≤ j ≤ 2^64`, `log X_d = 4j·log 2` lies in `[10^10, 2^66]`. So:
