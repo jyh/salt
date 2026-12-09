@@ -18,6 +18,12 @@ It writes two tables:
   leading `let` (so `theorem t : MyCond` with `def MyCond := ∀ x, P x → Q x` is conditional); a core or
   mathlib definition is never unfolded (`s ⊆ t` reads as a conclusion). `uses` counts the OTHER
   declarations whose value or type mentions the theorem. `tyHash` is `Expr.hash` of the stated type.
+  `nUnread` (report-only, O114 row 529) counts the theorem's `Prop` binders that NO TIER READS WHOLE because
+  they carry their own premise (a `Prop` binder after the leading data binders: `∀ p, p.Prime → …`) or a
+  connective (the head after the leading data binders is `∃`, `∧`, `∨` or `↔`); `nUnreadGated` counts those
+  of them in which the gated arm reaches a bundle (it reads that bundle's inhabitation, never the binder).
+  A bare relation (`a ≤ b`, `¬ P`, `a ≠ b`), a predicate that is not a bundle, and a bundle head are not
+  counted, so `nUnread` is a lower bound on the hypotheses no tier checks.
   GENERATED theorems are not censused: `congr_simp` and `hcongr_<n>`, a constructor's `inj`, `injEq`
   and `sizeOf_spec`, a definition's equation lemmas, and structure projections (a projection's
   hypothesis is its structure, which Tier A reads).
@@ -243,6 +249,21 @@ def gatedHeads (bundles : Std.HashMap Name BRow) (t : Expr) : MetaM (Array Name)
   return (← looseHeadsGo t false false).filterMap fun (c, sp, sc) =>
     if (sp || sc) && bundles.contains c then some c else none
 
+/-- THE UNREAD COUNT (O114 row 529, report-only): does a hypothesis carry its own premise or a connective? Strip
+the leading DATA binders, as `hypHead` does; a `Prop` binder met there is a premise (`∀ n, 0 < n → f n = n`), and
+a head `Exists`, `And`, `Or` or `Iff` is a connective. No tier reads such a hypothesis whole: `hypHead` returns
+no head or a connective's, and the gated arm reads only a bundle reached inside it. `Not` and `Ne` are heads
+like any relation and are not counted. -/
+partial def unreadWhole (t : Expr) : MetaM Bool := do
+  match t.consumeMData with
+  | .forallE n d b bi =>
+    if ← isProp d then return true
+    withLocalDecl n bi d fun x => unreadWhole (b.instantiate1 x)
+  | t =>
+    match t.getAppFn.constName? with
+    | some c => return c == ``Exists || c == ``And || c == ``Or || c == ``Iff
+    | none => return false
+
 /-- The antecedents NESTED in a conclusion (O114, the nested arm, report-only): an implication's antecedent
 reached through a leading `∃`, a top-level `∧`, or a data binder below one of them. The theorem's own binders
 are not walked here (they are the census's ordinary hypotheses); `under` turns true at the first `∃` or `∧`.
@@ -333,6 +354,8 @@ structure TRow where
   nSub : Nat := 0
   nStr : Nat := 0
   hidden : Nat := 0
+  nUnread : Nat := 0
+  nUnreadGated : Nat := 0
 deriving Inhabited
 
 /-- One declaration's syntactic reading: its `Prop`/`Subtype` binder count, the proof-carrying
@@ -482,7 +505,11 @@ def run (out : String) : CoreM Unit := do
               if bundles.contains c then
                 let alarm := (refs.getD c #[]).any fun p => patMatch p args wild
                 sites := sites.push (c, !t.hasFVar, alarm)
-            gsites := gsites ++ (← gatedHeads bundles t)
+            let g ← gatedHeads bundles t
+            gsites := gsites ++ g
+            if ← unreadWhole t then
+              row := { row with nUnread := row.nUnread + 1,
+                                nUnreadGated := row.nUnreadGated + (if g.isEmpty then 0 else 1) }
           else
             let tw ← whnfR t
             if tw.isAppOf ``Subtype then
@@ -551,7 +578,9 @@ def run (out : String) : CoreM Unit := do
   -- 5. write
   let mut nU := 0; let mut nH := 0; let mut nSub := 0; let mut nStr := 0; let mut nRef := 0; let mut nFail := 0
   let mut nOrphan := 0; let mut nPriv := 0
-  let mut tl : Array String := #["name\tuser\tmodule\tclass\tnProp\tnSub\tnStr\thidden\tuses\ttyHash"]
+  -- the unread count (row 529, report-only): binders, theorems, the same among orphans, and the gated overlap
+  let mut nUB := 0; let mut nUT := 0; let mut nUBo := 0; let mut nUTo := 0; let mut nUG := 0
+  let mut tl : Array String := #["name\tuser\tmodule\tclass\tnProp\tnSub\tnStr\thidden\tuses\ttyHash\tnUnread\tnUnreadGated"]
   for (n, ci) in thms do
     let r := trows.getD n { cls := "FAIL" }
     if isPrivateName n then nPriv := nPriv + 1
@@ -565,7 +594,14 @@ def run (out : String) : CoreM Unit := do
     if r.cls == "H" || r.cls == "SUB" || r.cls == "STR" || r.cls == "FAIL" then
       let u := uses.getD n 0
       if u == 0 && r.cls != "FAIL" then nOrphan := nOrphan + 1
-      tl := tl.push s!"{n}\t{userName n}\t{modOf env n}\t{r.cls}\t{r.nProp}\t{r.nSub}\t{r.nStr}\t{r.hidden}\t{u}\t{ci.type.hash}"
+      if r.nUnread > 0 then
+        nUB := nUB + r.nUnread
+        nUT := nUT + 1
+        nUG := nUG + r.nUnreadGated
+        if u == 0 then
+          nUBo := nUBo + r.nUnread
+          nUTo := nUTo + 1
+      tl := tl.push s!"{n}\t{userName n}\t{modOf env n}\t{r.cls}\t{r.nProp}\t{r.nSub}\t{r.nStr}\t{r.hidden}\t{u}\t{ci.type.hash}\t{r.nUnread}\t{r.nUnreadGated}"
   IO.FS.writeFile s!"{out}-theorems.tsv" ("\n".intercalate tl.toList ++ "\n")
   let used := bundles.toList.filter fun (_, r) => r.uses > 0 || r.refU > 0 || r.usesNested > 0 || r.usesGated > 0
   let used := used.toArray.qsort fun a b => a.1.toString < b.1.toString
@@ -577,6 +613,7 @@ def run (out : String) : CoreM Unit := do
   let hb := used.filter fun (_, r) => r.uses > 0
   let byKind (k : String) := (hb.filter fun (_, r) => r.kind == k).size
   IO.println s!"VAC theorems={thms.size} (private={nPriv}) U={nU} H={nH} SUB={nSub} STR={nStr} REF={nRef} FAIL={nFail} orphans(H+SUB+STR, uses 0)={nOrphan}"
+  IO.println s!"VAC hypothesis binders no tier reads whole (own premise, or ∃ ∧ ∨ ↔; report-only, a lower bound: a bare relation or a non-bundle predicate is not counted)={nUB} in {nUT} theorems; in orphans (uses 0) {nUBo} in {nUTo}; of the {nUB}, {nUG} hold a bundle the gated arm reads (its inhabitation only)"
   IO.println s!"VAC bundles used as a hypothesis head={hb.size} (DEF {byKind "DEF"}, PSTR {byKind "PSTR"}, STR {byKind "STR"}; sites {hb.foldl (fun s (_, r) => s + r.uses) 0}); with an unconditional inhabitant={(hb.filter fun (_, r) => r.inhU > 0).size}; refuted={(used.filter fun (_, r) => r.refU > 0).size}; alarms={used.foldl (fun s (_, r) => s + r.alarms) 0}"
   IO.println s!"VAC END ms={t3 - t0 + ((← IO.monoMsNow) - t3)} out={out}"
 
