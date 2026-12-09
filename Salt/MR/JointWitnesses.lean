@@ -7,7 +7,7 @@ import Salt.Tactic.AuditAxioms
 import Salt.MR.GatedWitnesses
 
 /-!
-# Joint points for twenty-four theorems, and `EH 0`, `GEH_min 0` (O114)
+# Joint points for twenty-six theorems, and `EH 0`, `GEH_min 0` (O114)
 
 Each theorem named `…_at` below USES one theorem of the corpus at a point where all of its
 hypotheses hold together, in the sense of `Salt/MR/VacuityWitnesses.lean`
@@ -21,6 +21,7 @@ nothing more.
 | `GEH_min_implies_pointwise` | `θ = 0`, `ε = 1/4`, `A = 1`, `k = 0`, `α = β = 0`, `N = M = 1` |
 | the 14 projections of `regimeShrinkX_stride_b9` and `_L` | `ε = 1/500`, stride `a = 1` |
 | `gP1_at_socketBase` ×4 | the frame socket, `C_s = 0`, `K = 1` |
+| `flat_capstone_uniform_win`, `_ceiling` | `K = 1`, the window of `s16_bandLaneWinL_holds` |
 
 The four decay rows are the plain theorem and its `_gk`, `_L` and `_L_gk` twins (at `K = 1`),
 with `j = doorRowFloorL 16384`.
@@ -405,6 +406,34 @@ theorem gP1_at_socketBase_L_gk_at :
 
 end GP1AtFrame
 
+/-! ## The windowed flat capstones at `K = 1`
+
+`flat_capstone_uniform_win` and `flat_capstone_uniform_win_ceiling` take `K ≤ 170000000` and the
+windowed band bundle `S16BandLaneCBoundedL_win Awin K`. At `K = 1` the window `Awin` of
+`s16_bandLaneWinL_holds` meets the bundle. The statements below are the two conclusions there,
+taken by `type_of%`. -/
+
+section CapstoneWin
+
+/-- The band window at `K = 1`, from `s16_bandLaneWinL_holds`. -/
+noncomputable def capWinAwin : ℝ := Classical.choose (s16_bandLaneWinL_holds 1)
+
+theorem capWinAwin_spec : 162 ≤ capWinAwin ∧ S16BandLaneCBoundedL_win capWinAwin 1 :=
+  Classical.choose_spec (s16_bandLaneWinL_holds 1)
+
+/-- `flat_capstone_uniform_win` USED where its hypotheses hold together: `K = 1`, the window of
+`s16_bandLaneWinL_holds`. -/
+theorem flat_capstone_uniform_win_at :
+    type_of% (flat_capstone_uniform_win 1 (by norm_num) capWinAwin capWinAwin_spec.2) :=
+  flat_capstone_uniform_win 1 (by norm_num) capWinAwin capWinAwin_spec.2
+
+/-- `flat_capstone_uniform_win_ceiling` USED at the same point. -/
+theorem flat_capstone_uniform_win_ceiling_at :
+    type_of% (flat_capstone_uniform_win_ceiling 1 (by norm_num) capWinAwin capWinAwin_spec.2) :=
+  flat_capstone_uniform_win_ceiling 1 (by norm_num) capWinAwin capWinAwin_spec.2
+
+end CapstoneWin
+
 end Salt.MR
 
 #audit_axioms Salt.MR.EH_zero Salt.MR.GEH_min_zero Salt.MR.GEH_min_implies_pointwise_at
@@ -413,3 +442,4 @@ end Salt.MR
   Salt.MR.doorFuseFrame_pool'_of_gates_decay_L_gk_at Salt.MR.regimeShrinkX_stride_b9_at
   Salt.MR.regimeShrinkX_stride_L_at Salt.MR.gP1_at_socketBase_at Salt.MR.gP1_at_socketBase_gk_at
   Salt.MR.gP1_at_socketBase_L_at Salt.MR.gP1_at_socketBase_L_gk_at
+  Salt.MR.flat_capstone_uniform_win_at Salt.MR.flat_capstone_uniform_win_ceiling_at
