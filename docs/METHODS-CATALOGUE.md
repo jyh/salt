@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `3c270533` · source digest `1e72c3c1605b543d` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `c0f5ddb9` · source digest `e506d81d39c4332c` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 24446 · with a proof/definition body: 24446 · direct corpus references (edges): 90760 · audited results: 9160 · corpus Prop-valued names: 703.
+Declarations indexed: 24469 · with a proof/definition body: 24469 · direct corpus references (edges): 90813 · audited results: 9160 · corpus Prop-valued names: 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited results carrying the mark: 39 (unconditional 38, conditional 1) · marked names in a producers list: 0.
 
@@ -13,13 +13,13 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 
 | status | corpus Props | hung on >= 1 audited conditional result | audited conditional results hanging on them |
 |---|---|---|---|
-| DISCHARGED | 235 | 159 | 1072 |
+| DISCHARGED | 236 | 160 | 1090 |
 | STRUCTURAL | 4 | 4 | 95 |
 | FRAME | 48 | 24 | 156 |
-| OPEN | 416 | 181 | 711 |
+| OPEN | 415 | 180 | 707 |
 | **all** | 703 | 368 | 1630 |
 
-Of the DISCHARGED, 197 are discharged ONLY by GUARDED producers (the producer carries non-corpus Prop premises, e.g. `2 ≤ q → P q`, or instantiates P at specific arguments).
+Of the DISCHARGED, 198 are discharged ONLY by GUARDED producers (the producer carries non-corpus Prop premises, e.g. `2 ≤ q → P q`, or instantiates P at specific arguments).
 
 FRAME overlap (the FRAME rule is evaluated on EVERY corpus Prop, status-blind; precedence then assigns one status): 77 Props pass the FRAME rule — 26 are DISCHARGED, 3 are STRUCTURAL (STRUCTURAL kept, not re-labelled), 48 carry status FRAME. STRUCTURAL Props that FAIL the FRAME rule: 1.
 
@@ -98,189 +98,188 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | 2 | `Salt.SW.NoSiegelZerosAt` | 90 | 1 | — | Salt/SW/StandoffGate.lean:88 |
 | 3 | `Salt.MR.CofactorSocket` | 47 | 20 | `Salt.MR.capw_socket`, `Salt.MR.cofactorSocket_trivial` | Salt/MR/CapFreeArm3.lean:258 |
 | 4 | `Salt.MR.DoorRowZeroBase_L_gk` | 35 | 0 | `Salt.MR.doorRowZeroBase_L_gk_witness` | Salt/MR/M4RowSpineLinear.lean:1263 |
-| 5 | `Salt.MR.S16BandLaneCBoundedLH_winU` | 22 | 0 | `Salt.MR.s16_bandLaneWinLH_holdsU` | Salt/MR/S16UniformLH.lean:142 |
-| 6 | `Salt.MR.DoorFuseFrame` | 21 | 1 | — | Salt/MR/M4Assembly.lean:440 |
-| 7 | `Salt.TwinBar.DirichletSevenEighths` | 21 | 1 | — | Salt/TwinBar/SevenEighthsClaim.lean:37 |
-| 8 | `Salt.HB.N9Regime` | 19 | 0 | — | Salt/HB/CrownTheorem1.lean:442 |
-| 9 | `Salt.MR.S16BandLaneCBoundedL_winU` | 19 | 0 | `Salt.MR.s16_bandLaneWinL_holdsU` | Salt/MR/S16ComposeV4.lean:84 |
-| 10 | `Salt.MR.DoorFuseFrame_L_gk` | 18 | 1 | `Salt.MR.doorFuseFrame_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:284 |
-| 11 | `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` | 17 | 5 | `Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride`, `Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride_g` +4 | Salt/Entropy/Chowla/StridePair.lean:359 |
-| 12 | `Salt.MR.S16BandLaneCBoundedL` | 17 | 0 | — | Salt/MR/S16FlatTerminalLinear.lean:58 |
-| 13 | `Salt.Entropy.Chowla.logChowla2Fails` | 15 | 0 | `Salt.MR.logChowla2Fails_witness` | Salt/Entropy/Chowla/ChowlaFailure.lean:59 |
-| 14 | `Salt.MR.A2Frame3` | 15 | 3 | — | Salt/MR/CapFreeArm3.lean:1416 |
-| 15 | `Salt.MR.DoorRowEndBase_L_gk` | 13 | 0 | `Salt.MR.doorRowEndBase_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:4443 |
-| 16 | `Salt.Entropy.Chowla.MRTUniformity` | 12 | 0 | `Salt.MR.mrtUniformity_one` | Salt/Entropy/Chowla/MRTDoor.lean:53 |
-| 17 | `Salt.MR.DoorRowZeroBase` | 12 | 3 | `Salt.MR.doorRowZeroBase_witness` | Salt/MR/M4RowsChiZero.lean:698 |
-| 18 | `Salt.MR.S15CrossingBound_L_gk` | 12 | 0 | `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist`, `Salt.MR.s15_crossing_supplied_L_gk_ceiling` +4 | Salt/MR/S16FlatTerminalLinear.lean:1067 |
-| 19 | `Salt.MR.CaseASocket2` | 11 | 1 | — | Salt/MR/USetGradedPrice.lean:122 |
-| 20 | `Salt.MR.DoorCapBasePerBlock_L_gk` | 11 | 1 | `Salt.MR.doorCapBasePerBlock_L_gk_witness` | Salt/MR/M4CapWireLinear.lean:836 |
-| 21 | `Salt.RH.GRHDirichlet` | 10 | 0 | — | Salt/RH/Targets.lean:39 |
-| 22 | `Salt.HB.N7Exit` | 9 | 0 | — | Salt/HB/CrownTheorem1.lean:512 |
-| 23 | `Salt.MR.A2Frame` | 9 | 1 | — | Salt/MR/ThmA2.lean:710 |
-| 24 | `Salt.MR.DoorRowCarriedT0` | 9 | 0 | `Salt.MR.doorRowCarriedT0_witness` | Salt/MR/M4T0Discharge.lean:517 |
-| 25 | `Salt.HB.IsAdditiveOn` | 8 | 0 | `Salt.MR.isAdditiveOn_witness` | Salt/HB/CrownAssembly.lean:175 |
-| 26 | `Salt.MR.DoorFuseFrame_L` | 8 | 0 | `Salt.MR.doorFuseFrame_L_pow`, `Salt.MR.doorFuseFrame_L_witness` | Salt/MR/M4RowLinear.lean:172 |
-| 27 | `Salt.MR.M4DoorGates_L` | 8 | 0 | `Salt.MR.m4DoorGates_L_of_arm`, `Salt.MR.m4DoorGates_L_witness` | Salt/MR/M4LadderLinear.lean:1792 |
-| 28 | `Salt.MR.PocketSocket` | 8 | 2 | — | Salt/MR/CapFreeArm.lean:195 |
-| 29 | `Salt.MR.DoorRowZeroBase_L` | 7 | 0 | `Salt.MR.doorRowZeroBase_L_witness` | Salt/MR/M4RowLinear.lean:357 |
-| 30 | `Salt.MR.M4SievedDoorSq_L_gk` | 7 | 8 | `Salt.MR.m4_sievedDoorSq_trivial_L_gk`, `Salt.MR.m4_sievedDoorSq_trivial_L_gk_witness` | Salt/MR/M4LadderLinear.lean:1814 |
-| 31 | `Salt.MR.TwistedWindowPriceGated` | 7 | 0 | `Salt.MR.twisted_window_price_gated_holds` | Salt/MR/TwistedEdge.lean:1070 |
-| 32 | `Salt.Entropy.Chowla.MRTUniformityXiL2H` | 6 | 12 | `Salt.MR.mrtUniformityXiL2H_holds_flat`, `Salt.MR.mrtUniformityXiL2H_holds_flat_g` | Salt/Entropy/Chowla/ShiftFork.lean:545 |
-| 33 | `Salt.MR.DoorRowCarriedT0_L` | 6 | 0 | `Salt.MR.doorRowCarriedT0_L_witness` | Salt/MR/M4RowLinear.lean:7178 |
-| 34 | `Salt.MR.TLBlockGates` | 6 | 0 | `Salt.MR.tlBlockGates_witness` | Salt/MR/USetBalance.lean:258 |
-| 35 | `Salt.Entropy.Chowla.MRTUniformityXiL2Set` | 5 | 4 | — | Salt/Entropy/Chowla/StridePair.lean:335 |
-| 36 | `Salt.MR.DoorRowCarriedT0_L_gk` | 5 | 0 | `Salt.MR.doorRowCarriedT0_L_gk_witness` | Salt/MR/M4RowLinear.lean:7431 |
-| 37 | `Salt.MR.DoorRowCarried_L_gk` | 5 | 1 | `Salt.MR.doorRowCarried_L_gk_witness` | Salt/MR/M4RowLinear.lean:4349 |
-| 38 | `Salt.MR.DoorRowEndBase` | 5 | 2 | — | Salt/MR/M4RowsChiEnd.lean:713 |
-| 39 | `Salt.MR.DoorRowEndBase_L` | 5 | 0 | `Salt.MR.doorRowEndBase_L_witness` | Salt/MR/M4RowLinear.lean:310 |
-| 40 | `Salt.MR.Lemma4Comparison` | 5 | 0 | — | Salt/MR/Sec9Glue.lean:357 |
-| 41 | `Salt.MR.M4SievedDoorSqH_L_gk` | 5 | 1 | — | Salt/MR/S16FlatTerminalLinearH.lean:419 |
-| 42 | `Salt.MR.S15CrossingBound_LH_gk` | 5 | 0 | `Salt.MR.s15_crossing_supplied_LH_gk_ceiling`, `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0` +2 | Salt/MR/S16FlatTerminalLinearLH.lean:110 |
-| 43 | `Salt.MR.S16BandLaneCBoundedLH_win` | 5 | 0 | `Salt.MR.s16_bandLaneWinLH_holds` | Salt/MR/S16UniformLH.lean:124 |
-| 44 | `Salt.TwinBar.AffFullRangeAt` | 5 | 2 | `Salt.MR.ladder_affFullRange_g12b`, `Salt.MR.affFullRangeAt_witness` +1 | Salt/TwinBar/TwinParityAtomClasses.lean:494 |
-| 45 | `Salt.Entropy.Chowla.logChowlaFailsAff` | 4 | 0 | — | Salt/Entropy/Chowla/AffineFork.lean:69 |
-| 46 | `Salt.MR.DoorFuseFrame_pool` | 4 | 0 | — | Salt/MR/M4AssemblyPool.lean:175 |
-| 47 | `Salt.MR.M4ChiDyadicRowMeanSq` | 4 | 3 | `Salt.MR.m4ChiDyadicRowMeanSq_four` | Salt/MR/M4Maximal.lean:1091 |
-| 48 | `Salt.MR.M4ChiFreeRowMeanSq` | 4 | 0 | `Salt.MR.m4ChiFreeRowMeanSq_four` | Salt/MR/M4CoprimeSupply.lean:246 |
-| 49 | `Salt.MR.M4CoprimeBlockMeanSq_L_gk` | 4 | 0 | — | Salt/MR/M4WaveLinear.lean:410 |
-| 50 | `Salt.MR.M4RowMeanSq` | 4 | 0 | `Salt.MR.m4RowMeanSq_four` | Salt/MR/M4Join.lean:337 |
-| 51 | `EHall` | 3 | 0 | — | Salt/Twelve/Params.lean:33 |
-| 52 | `Salt.HB.FulcrumQualityPoly` | 3 | 0 | — | Salt/HB/CrownTheorem1.lean:6327 |
-| 53 | `Salt.HB.Lemma5Eval` | 3 | 0 | — | Salt/HB/CrownAssembly.lean:1191 |
-| 54 | `Salt.MR.CofactorBulkL` | 3 | 0 | — | Salt/MR/CofactorBulk.lean:263 |
-| 55 | `Salt.MR.DoorCapBase` | 3 | 1 | — | Salt/MR/M4CapWire.lean:179 |
-| 56 | `Salt.MR.DoorCapBasePerBlock_gk` | 3 | 1 | `Salt.MR.doorCapBasePerBlock_gk_witness` | Salt/MR/M4CapWire.lean:1312 |
-| 57 | `Salt.MR.DoorRowCarried` | 3 | 1 | `Salt.MR.doorRowCarried_witness` | Salt/MR/M4DoorClose.lean:147 |
-| 58 | `Salt.MR.HalaszIntegersChi` | 3 | 0 | — | Salt/MR/USetChiTS.lean:124 |
-| 59 | `Salt.MR.M4ChiBlockMeanSq` | 3 | 3 | — | Salt/MR/M4WaveClosed.lean:428 |
-| 60 | `Salt.MR.M4ChiRowMeanSq` | 3 | 0 | `Salt.MR.m4ChiRowMeanSq_four` | Salt/MR/M4WaveClosed.lean:778 |
-| 61 | `Salt.MR.M4RowDatumAt` | 3 | 2 | `Salt.MR.m4RowDatumAt_four` | Salt/MR/M4BaseNarrow.lean:126 |
-| 62 | `Salt.MR.PocketSocket3Gen` | 3 | 1 | — | Salt/MR/CofactorSupplier.lean:512 |
-| 63 | `Salt.MR.S13CapGate` | 3 | 0 | — | Salt/MR/S13FramesB.lean:248 |
-| 64 | `Salt.MR.S13CapGatePerBlock_L_gk` | 3 | 0 | `Salt.MR.capw_gate_L_gk` | Salt/MR/S13CapGateLinear.lean:92 |
-| 65 | `Salt.MR.S16BandLaneCBounded` | 3 | 1 | — | Salt/MR/S16Budget.lean:1498 |
-| 66 | `Salt.MR.S16BandLaneCBoundedLH` | 3 | 0 | — | Salt/MR/S16FlatTerminalLinearLH.lean:85 |
-| 67 | `Salt.MR.TLBlockGatesLoc` | 3 | 0 | `Salt.MR.tlBlockGatesLoc_witness` | Salt/MR/USetGradedBalance.lean:335 |
-| 68 | `Salt.TwinBar.LiouvilleTwinDispLog` | 3 | 0 | — | Salt/TwinBar/TwinParitySieveLog.lean:142 |
-| 69 | `Salt.TwinBar.SiegelSequence` | 3 | 0 | — | Salt/TwinBar/SiegelCorr.lean:54 |
-| 70 | `Salt.Entropy.Chowla.MRTUniformityXiH` | 2 | 1 | — | Salt/Entropy/Chowla/ShiftFork.lean:303 |
-| 71 | `Salt.Entropy.Chowla.MRTUniformityXiL2Aff` | 2 | 0 | — | Salt/Entropy/Chowla/StrideFork.lean:585 |
-| 72 | `Salt.Fulcrum.FulcrumQualityMin` | 2 | 2 | — | Salt/Fulcrum/Basic.lean:61 |
-| 73 | `Salt.MR.DoorCapBasePerBlock` | 2 | 1 | `Salt.MR.doorCapBasePerBlock_witness` | Salt/MR/M4CapWire.lean:612 |
-| 74 | `Salt.MR.DoorFuseFrame_pool_L` | 2 | 0 | — | Salt/MR/M4RowAssemblyLinear.lean:3167 |
-| 75 | `Salt.MR.DoorRowCarriedJoin_L_gk` | 2 | 1 | `Salt.MR.doorRowCarriedJoin_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:2581 |
-| 76 | `Salt.MR.DoorRowCarriedPool_L_gk` | 2 | 1 | `Salt.MR.doorRowCarriedPool_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:2060 |
-| 77 | `Salt.MR.DoorRowCarried_L` | 2 | 1 | `Salt.MR.doorRowCarried_L_witness` | Salt/MR/M4RowLinear.lean:3896 |
-| 78 | `Salt.MR.FlatCapstoneFormHG_g12b_band` | 2 | 1 | — | Salt/MR/TierSBand.lean:177 |
-| 79 | `Salt.MR.FlatConditionalForm` | 2 | 1 | — | Salt/MR/DoorReceipt.lean:517 |
-| 80 | `Salt.MR.FlatConditionalFormEpsW` | 2 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4609 |
-| 81 | `Salt.MR.FlatConditionalFormHG_g12b_band` | 2 | 1 | — | Salt/MR/TierSBand.lean:285 |
-| 82 | `Salt.MR.FlatKswinForm` | 2 | 2 | `Salt.MR.flatKswinForm_witness` | Salt/MR/DoorReceipt.lean:661 |
-| 83 | `Salt.MR.FlatKswinFormEpsW` | 2 | 2 | `Salt.MR.flatKswinFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4634 |
-| 84 | `Salt.MR.FlatKswinFormHG_g12b_band` | 2 | 1 | — | Salt/MR/TierSBand.lean:315 |
-| 85 | `Salt.MR.FlatRoadExitFormH` | 2 | 2 | — | Salt/MR/StridePairReceipt.lean:943 |
-| 86 | `Salt.MR.FlatRoadExitFormHG_g12b_band` | 2 | 1 | — | Salt/MR/TierSBand.lean:133 |
-| 87 | `Salt.MR.M4ChiFreeRowMeanSqN` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSqN_four` | Salt/MR/M4BaseNarrow.lean:860 |
-| 88 | `Salt.MR.M4ChiFreeRowMeanSq_L` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSq_L_four` | Salt/MR/M4RowLinear.lean:3364 |
-| 89 | `Salt.MR.M4ChiFreeRowMeanSq_L_gk` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSq_L_gk_four` | Salt/MR/M4RowLinear.lean:3503 |
-| 90 | `Salt.MR.M4ChiMaximalStep` | 2 | 0 | — | Salt/MR/M4WaveClosed.lean:843 |
-| 91 | `Salt.MR.M4ChiSummedBlockMeanSqNH_L_gk` | 2 | 3 | — | Salt/MR/S16FlatTerminalLinearH.lean:382 |
-| 92 | `Salt.MR.M4CoprimeBlockMeanSq_L` | 2 | 0 | — | Salt/MR/M4WaveLinear.lean:330 |
-| 93 | `Salt.MR.M4DoorL2HeadDemand` | 2 | 0 | `Salt.MR.m4DoorL2HeadDemand_witness` | Salt/MR/M4DoorL2.lean:427 |
-| 94 | `Salt.MR.MRTBandCount` | 2 | 0 | `Salt.MR.a3v_bandCount`, `Salt.MR.mrtBandCount_witness` | Salt/MR/MRTPropA3.lean:69 |
-| 95 | `Salt.MR.MRTDoorAllGrades` | 2 | 0 | — | Salt/MR/DoorReceipt.lean:1053 |
-| 96 | `Salt.MR.MRTLargeRangeEquidistributionFixed` | 2 | 0 | — | Salt/MR/MRTPropA3.lean:4672 |
-| 97 | `Salt.MR.MRTThmA1` | 2 | 1 | — | Salt/MR/MRTThmA1.lean:120 |
-| 98 | `Salt.MR.PocketSocket3` | 2 | 1 | — | Salt/MR/CapFreeArm3.lean:143 |
-| 99 | `Salt.Parity.TwinSufficient` | 2 | 0 | — | Salt/Parity/Z.lean:77 |
-| 100 | `Salt.Twelve.PiAsymp` | 2 | 0 | `Salt.MR.piAsymp_witness` | Salt/Twelve/WindowPNTDischarge.lean:40 |
-| 101 | `Salt.TwinBar.InfinitelyManySiegelZeros` | 2 | 1 | — | Salt/TwinBar/SiegelTwin.lean:85 |
-| 102 | `Salt.TwinBar.TwinB_min` | 2 | 0 | — | Salt/TwinBar/TwinDoor.lean:195 |
-| 103 | `HasLevel` | 1 | 7 | `Salt.MR.hasLevel_witness` | Salt/Maynard/Level.lean:28 |
-| 104 | `Salt.BV.PsiToPiCore` | 1 | 0 | — | Salt/BV/Abel.lean:110 |
-| 105 | `Salt.Chen.TripleP` | 1 | 0 | `Salt.MR.tripleP_witness` | Salt/Chen/WeightTrivia.lean:281 |
-| 106 | `Salt.Entropy.Chowla.MRTUniformityXiAff` | 1 | 0 | — | Salt/Entropy/Chowla/StrideFork.lean:577 |
-| 107 | `Salt.Entropy.Chowla.logChowlaFails` | 1 | 0 | `Salt.MR.logChowlaFails_one_witness` | Salt/Entropy/Chowla/ShiftFork.lean:62 |
-| 108 | `Salt.Fulcrum.SiegelModulusUnbounded` | 1 | 0 | — | Salt/Fulcrum/Basic.lean:73 |
-| 109 | `Salt.HB.NoSiegelZerosPoly` | 1 | 2 | — | Salt/HB/CrownTheorem1.lean:6337 |
-| 110 | `Salt.LS.Spaced` | 1 | 0 | `Salt.MR.spaced_witness` | Salt/LS/Spacing.lean:35 |
-| 111 | `Salt.MR.BigXiArc` | 1 | 3 | — | Salt/MR/BigXiArc.lean:169 |
-| 112 | `Salt.MR.DoorCapErrWS` | 1 | 2 | — | Salt/MR/RamErrWS.lean:424 |
-| 113 | `Salt.MR.FlatCapstoneForm` | 1 | 1 | — | Salt/MR/DoorReceipt.lean:318 |
-| 114 | `Salt.MR.FlatCapstoneFormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:245 |
-| 115 | `Salt.MR.FlatCapstoneFormEpsW` | 1 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4515 |
-| 116 | `Salt.MR.FlatCapstoneFormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:286 |
-| 117 | `Salt.MR.FlatCapstoneFormH` | 1 | 2 | — | Salt/MR/StridePairReceipt.lean:983 |
-| 118 | `Salt.MR.FlatCapstoneFormHG` | 1 | 1 | — | Salt/MR/StridePairReceiptG.lean:169 |
-| 119 | `Salt.MR.FlatCapstoneFormHG_Z` | 1 | 1 | — | Salt/MR/StrideDoorAllGrades.lean:155 |
-| 120 | `Salt.MR.FlatCapstoneFormHG_g12b` | 1 | 2 | — | Salt/MR/StridePairReceiptG12b.lean:117 |
-| 121 | `Salt.MR.FlatCapstoneFormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:409 |
-| 122 | `Salt.MR.FlatConditionalFormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:338 |
-| 123 | `Salt.MR.FlatConditionalFormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:391 |
-| 124 | `Salt.MR.FlatConditionalFormH` | 1 | 1 | — | Salt/MR/StridePairReceipt.lean:1083 |
-| 125 | `Salt.MR.FlatConditionalFormHG` | 1 | 1 | — | Salt/MR/StridePairReceiptG.lean:270 |
-| 126 | `Salt.MR.FlatConditionalFormHG_Z` | 1 | 1 | — | Salt/MR/StrideDoorAllGrades.lean:261 |
-| 127 | `Salt.MR.FlatConditionalFormHG_g12b` | 1 | 2 | — | Salt/MR/StridePairReceiptG12b.lean:218 |
-| 128 | `Salt.MR.FlatConditionalFormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:507 |
-| 129 | `Salt.MR.FlatDoorL2Form` | 1 | 1 | — | Salt/MR/DoorReceipt.lean:175 |
-| 130 | `Salt.MR.FlatDoorL2FormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:188 |
-| 131 | `Salt.MR.FlatDoorL2FormEpsW` | 1 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4454 |
-| 132 | `Salt.MR.FlatDoorL2FormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:211 |
-| 133 | `Salt.MR.FlatDoorL2FormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:346 |
-| 134 | `Salt.MR.FlatDoorPayload` | 1 | 0 | `Salt.MR.flatDoorPayload_witness` | Salt/MR/FlatDoorEpsFamily.lean:299 |
-| 135 | `Salt.MR.FlatKswinFormEps` | 1 | 1 | `Salt.MR.flatKswinFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:362 |
-| 136 | `Salt.MR.FlatKswinFormEpsW_band` | 1 | 1 | `Salt.MR.flatKswinFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:421 |
-| 137 | `Salt.MR.FlatKswinFormH` | 1 | 1 | — | Salt/MR/StridePairReceipt.lean:1112 |
-| 138 | `Salt.MR.FlatKswinFormHG` | 1 | 1 | — | Salt/MR/StridePairReceiptG.lean:296 |
-| 139 | `Salt.MR.FlatKswinFormHG_Z` | 1 | 1 | — | Salt/MR/StrideDoorAllGrades.lean:293 |
-| 140 | `Salt.MR.FlatKswinFormHG_g12b` | 1 | 2 | — | Salt/MR/StridePairReceiptG12b.lean:244 |
-| 141 | `Salt.MR.FlatKswinFormU` | 1 | 1 | `Salt.MR.flatKswinFormU_witness` | Salt/MR/FlatDoorUniform.lean:537 |
-| 142 | `Salt.MR.FlatRoadExitFormHG` | 1 | 2 | — | Salt/MR/StridePairReceiptG.lean:127 |
-| 143 | `Salt.MR.FlatRoadExitFormHG_Z` | 1 | 1 | — | Salt/MR/StrideDoorAllGrades.lean:112 |
-| 144 | `Salt.MR.FlatRoadExitFormHG_g12b` | 1 | 2 | — | Salt/MR/StridePairReceiptG12b.lean:77 |
-| 145 | `Salt.MR.FlatRoadForm` | 1 | 1 | — | Salt/MR/DoorReceipt.lean:239 |
-| 146 | `Salt.MR.FlatRoadFormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:211 |
-| 147 | `Salt.MR.FlatRoadFormEpsW` | 1 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4479 |
-| 148 | `Salt.MR.FlatRoadFormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:242 |
-| 149 | `Salt.MR.FlatRoadFormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:372 |
-| 150 | `Salt.MR.FlatSocketForm` | 1 | 1 | — | Salt/MR/DoorReceipt.lean:120 |
-| 151 | `Salt.MR.FlatSocketFormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:159 |
-| 152 | `Salt.MR.FlatSocketFormEpsW` | 1 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4424 |
-| 153 | `Salt.MR.FlatSocketFormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:172 |
-| 154 | `Salt.MR.FlatSocketFormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:315 |
-| 155 | `Salt.MR.L2KernelUniform` | 1 | 0 | — | Salt/MR/MVCore.lean:123 |
-| 156 | `Salt.MR.M4BlockMeanSqBlk2` | 1 | 1 | — | Salt/MR/M4SecondRoad.lean:383 |
-| 157 | `Salt.MR.M4BlockMeanSqBlk2H_L_gk` | 1 | 1 | — | Salt/MR/S16FlatTerminalLinearH.lean:393 |
-| 158 | `Salt.MR.M4ChiSummedBlockMeanSqN_L` | 1 | 2 | — | Salt/MR/M4RowLinear.lean:5967 |
-| 159 | `Salt.MR.M4ChiSummedBlockMeanSqN_L_gk` | 1 | 2 | — | Salt/MR/M4RowLinear.lean:6108 |
-| 160 | `Salt.MR.M4ChiSummedFreeShiftBlockH_L_gk` | 1 | 1 | — | Salt/MR/S16FlatTerminalLinearH.lean:368 |
-| 161 | `Salt.MR.M4CoprimeBlockMeanSqN_L` | 1 | 2 | — | Salt/MR/M4WaveLinear.lean:365 |
-| 162 | `Salt.MR.M4RowMeanSqLam` | 1 | 0 | — | Salt/MR/MRTPortRowLam.lean:49 |
-| 163 | `Salt.MR.M4SievedDoorSqBlk2` | 1 | 1 | — | Salt/MR/M4SecondRoad.lean:324 |
-| 164 | `Salt.MR.M4SievedDoorSqBlk2H_L_gk` | 1 | 1 | — | Salt/MR/S16FlatTerminalLinearH.lean:405 |
-| 165 | `Salt.MR.MRTLemmaA4iiFixed34T` | 1 | 1 | — | Salt/MR/A4FThreshold.lean:62 |
-| 166 | `Salt.MR.MRTParsevalConstantMatch` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:3982 |
-| 167 | `Salt.MR.MRTParsevalConstantMatch_34` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:4495 |
-| 168 | `Salt.MR.MRTThmA1GJ` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:3890 |
-| 169 | `Salt.MR.MRTThmA1GJ_34` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:4475 |
-| 170 | `Salt.MR.MinorArcBound` | 1 | 1 | — | Salt/MR/BigXiArc.lean:179 |
-| 171 | `Salt.MR.S13BandGate'_L_gk` | 1 | 3 | — | Salt/MR/S16FlatTerminalLinear.lean:850 |
-| 172 | `Salt.MR.S15CrossingBound_gk` | 1 | 0 | `Salt.MR.s15_crossing_supplied_gk`, `Salt.MR.s15_crossing_supplied_bounded_gk` +1 | Salt/MR/S15Compose.lean:1946 |
-| 173 | `Salt.MR.V7RatedFormHG_g12b_band` | 1 | 2 | — | Salt/MR/TierSBand.lean:351 |
-| 174 | `Salt.Parity.Z` | 1 | 2 | — | Salt/Parity/Z.lean:105 |
-| 175 | `Salt.RH.SmallNonMember` | 1 | 0 | — | Salt/RH/Targets.lean:104 |
-| 176 | `Salt.Twelve.WinFrontierM` | 1 | 1 | — | Salt/Twelve/GapsFinal.lean:262 |
-| 177 | `Salt.TwinBar.Admissible` | 1 | 0 | `Salt.MR.twinBarAdmissible_witness` | Salt/TwinBar/Constrained.lean:179 |
-| 178 | `Salt.TwinBar.DirichletRealZeroGap` | 1 | 0 | — | Salt/TwinBar/RealZeroGapClaim.lean:51 |
-| 179 | `Salt.TwinBar.SieveAgreeCorr` | 1 | 0 | — | Salt/TwinBar/WallCorr.lean:87 |
-| 180 | `Salt.TwinBar.TwinTypeII` | 1 | 0 | — | Salt/TwinBar/TwinDoor.lean:189 |
-| 181 | `Salt.Vmvt.PairEqFracBound` | 1 | 0 | — | Salt/Vmvt/Holder.lean:199 |
+| 5 | `Salt.MR.DoorFuseFrame` | 21 | 1 | — | Salt/MR/M4Assembly.lean:440 |
+| 6 | `Salt.TwinBar.DirichletSevenEighths` | 21 | 1 | — | Salt/TwinBar/SevenEighthsClaim.lean:37 |
+| 7 | `Salt.HB.N9Regime` | 19 | 0 | — | Salt/HB/CrownTheorem1.lean:442 |
+| 8 | `Salt.MR.S16BandLaneCBoundedL_winU` | 19 | 0 | `Salt.MR.s16_bandLaneWinL_holdsU` | Salt/MR/S16ComposeV4.lean:84 |
+| 9 | `Salt.MR.DoorFuseFrame_L_gk` | 18 | 1 | `Salt.MR.doorFuseFrame_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:284 |
+| 10 | `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` | 17 | 5 | `Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride`, `Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride_g` +4 | Salt/Entropy/Chowla/StridePair.lean:359 |
+| 11 | `Salt.MR.S16BandLaneCBoundedL` | 17 | 0 | — | Salt/MR/S16FlatTerminalLinear.lean:58 |
+| 12 | `Salt.Entropy.Chowla.logChowla2Fails` | 15 | 0 | `Salt.MR.logChowla2Fails_witness` | Salt/Entropy/Chowla/ChowlaFailure.lean:59 |
+| 13 | `Salt.MR.A2Frame3` | 15 | 3 | — | Salt/MR/CapFreeArm3.lean:1416 |
+| 14 | `Salt.MR.DoorRowEndBase_L_gk` | 13 | 0 | `Salt.MR.doorRowEndBase_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:4443 |
+| 15 | `Salt.Entropy.Chowla.MRTUniformity` | 12 | 0 | `Salt.MR.mrtUniformity_one` | Salt/Entropy/Chowla/MRTDoor.lean:53 |
+| 16 | `Salt.MR.DoorRowZeroBase` | 12 | 3 | `Salt.MR.doorRowZeroBase_witness` | Salt/MR/M4RowsChiZero.lean:698 |
+| 17 | `Salt.MR.S15CrossingBound_L_gk` | 12 | 0 | `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist`, `Salt.MR.s15_crossing_supplied_L_gk_ceiling` +4 | Salt/MR/S16FlatTerminalLinear.lean:1067 |
+| 18 | `Salt.MR.CaseASocket2` | 11 | 1 | — | Salt/MR/USetGradedPrice.lean:122 |
+| 19 | `Salt.MR.DoorCapBasePerBlock_L_gk` | 11 | 1 | `Salt.MR.doorCapBasePerBlock_L_gk_witness` | Salt/MR/M4CapWireLinear.lean:836 |
+| 20 | `Salt.RH.GRHDirichlet` | 10 | 0 | — | Salt/RH/Targets.lean:39 |
+| 21 | `Salt.HB.N7Exit` | 9 | 0 | — | Salt/HB/CrownTheorem1.lean:512 |
+| 22 | `Salt.MR.A2Frame` | 9 | 1 | — | Salt/MR/ThmA2.lean:710 |
+| 23 | `Salt.MR.DoorRowCarriedT0` | 9 | 0 | `Salt.MR.doorRowCarriedT0_witness` | Salt/MR/M4T0Discharge.lean:517 |
+| 24 | `Salt.HB.IsAdditiveOn` | 8 | 0 | `Salt.MR.isAdditiveOn_witness` | Salt/HB/CrownAssembly.lean:175 |
+| 25 | `Salt.MR.DoorFuseFrame_L` | 8 | 0 | `Salt.MR.doorFuseFrame_L_pow`, `Salt.MR.doorFuseFrame_L_witness` | Salt/MR/M4RowLinear.lean:172 |
+| 26 | `Salt.MR.M4DoorGates_L` | 8 | 0 | `Salt.MR.m4DoorGates_L_of_arm`, `Salt.MR.m4DoorGates_L_witness` | Salt/MR/M4LadderLinear.lean:1792 |
+| 27 | `Salt.MR.PocketSocket` | 8 | 2 | — | Salt/MR/CapFreeArm.lean:195 |
+| 28 | `Salt.MR.DoorRowZeroBase_L` | 7 | 0 | `Salt.MR.doorRowZeroBase_L_witness` | Salt/MR/M4RowLinear.lean:357 |
+| 29 | `Salt.MR.M4SievedDoorSq_L_gk` | 7 | 8 | `Salt.MR.m4_sievedDoorSq_trivial_L_gk`, `Salt.MR.m4_sievedDoorSq_trivial_L_gk_witness` | Salt/MR/M4LadderLinear.lean:1814 |
+| 30 | `Salt.MR.TwistedWindowPriceGated` | 7 | 0 | `Salt.MR.twisted_window_price_gated_holds` | Salt/MR/TwistedEdge.lean:1070 |
+| 31 | `Salt.Entropy.Chowla.MRTUniformityXiL2H` | 6 | 12 | `Salt.MR.mrtUniformityXiL2H_holds_flat`, `Salt.MR.mrtUniformityXiL2H_holds_flat_g` | Salt/Entropy/Chowla/ShiftFork.lean:545 |
+| 32 | `Salt.MR.DoorRowCarriedT0_L` | 6 | 0 | `Salt.MR.doorRowCarriedT0_L_witness` | Salt/MR/M4RowLinear.lean:7178 |
+| 33 | `Salt.MR.TLBlockGates` | 6 | 0 | `Salt.MR.tlBlockGates_witness` | Salt/MR/USetBalance.lean:258 |
+| 34 | `Salt.Entropy.Chowla.MRTUniformityXiL2Set` | 5 | 4 | — | Salt/Entropy/Chowla/StridePair.lean:335 |
+| 35 | `Salt.MR.DoorRowCarriedT0_L_gk` | 5 | 0 | `Salt.MR.doorRowCarriedT0_L_gk_witness` | Salt/MR/M4RowLinear.lean:7431 |
+| 36 | `Salt.MR.DoorRowCarried_L_gk` | 5 | 1 | `Salt.MR.doorRowCarried_L_gk_witness` | Salt/MR/M4RowLinear.lean:4349 |
+| 37 | `Salt.MR.DoorRowEndBase` | 5 | 2 | — | Salt/MR/M4RowsChiEnd.lean:713 |
+| 38 | `Salt.MR.DoorRowEndBase_L` | 5 | 0 | `Salt.MR.doorRowEndBase_L_witness` | Salt/MR/M4RowLinear.lean:310 |
+| 39 | `Salt.MR.Lemma4Comparison` | 5 | 0 | — | Salt/MR/Sec9Glue.lean:357 |
+| 40 | `Salt.MR.M4SievedDoorSqH_L_gk` | 5 | 1 | — | Salt/MR/S16FlatTerminalLinearH.lean:419 |
+| 41 | `Salt.MR.S15CrossingBound_LH_gk` | 5 | 0 | `Salt.MR.s15_crossing_supplied_LH_gk_ceiling`, `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0` +2 | Salt/MR/S16FlatTerminalLinearLH.lean:110 |
+| 42 | `Salt.MR.S16BandLaneCBoundedLH_win` | 5 | 0 | `Salt.MR.s16_bandLaneWinLH_holds` | Salt/MR/S16UniformLH.lean:124 |
+| 43 | `Salt.TwinBar.AffFullRangeAt` | 5 | 2 | `Salt.MR.ladder_affFullRange_g12b`, `Salt.MR.affFullRangeAt_witness` +1 | Salt/TwinBar/TwinParityAtomClasses.lean:494 |
+| 44 | `Salt.Entropy.Chowla.logChowlaFailsAff` | 4 | 0 | — | Salt/Entropy/Chowla/AffineFork.lean:69 |
+| 45 | `Salt.MR.DoorFuseFrame_pool` | 4 | 0 | — | Salt/MR/M4AssemblyPool.lean:175 |
+| 46 | `Salt.MR.M4ChiDyadicRowMeanSq` | 4 | 3 | `Salt.MR.m4ChiDyadicRowMeanSq_four` | Salt/MR/M4Maximal.lean:1091 |
+| 47 | `Salt.MR.M4ChiFreeRowMeanSq` | 4 | 0 | `Salt.MR.m4ChiFreeRowMeanSq_four` | Salt/MR/M4CoprimeSupply.lean:246 |
+| 48 | `Salt.MR.M4CoprimeBlockMeanSq_L_gk` | 4 | 0 | — | Salt/MR/M4WaveLinear.lean:410 |
+| 49 | `Salt.MR.M4RowMeanSq` | 4 | 0 | `Salt.MR.m4RowMeanSq_four` | Salt/MR/M4Join.lean:337 |
+| 50 | `EHall` | 3 | 0 | — | Salt/Twelve/Params.lean:33 |
+| 51 | `Salt.HB.FulcrumQualityPoly` | 3 | 0 | — | Salt/HB/CrownTheorem1.lean:6327 |
+| 52 | `Salt.HB.Lemma5Eval` | 3 | 0 | — | Salt/HB/CrownAssembly.lean:1191 |
+| 53 | `Salt.MR.CofactorBulkL` | 3 | 0 | — | Salt/MR/CofactorBulk.lean:263 |
+| 54 | `Salt.MR.DoorCapBase` | 3 | 1 | — | Salt/MR/M4CapWire.lean:179 |
+| 55 | `Salt.MR.DoorCapBasePerBlock_gk` | 3 | 1 | `Salt.MR.doorCapBasePerBlock_gk_witness` | Salt/MR/M4CapWire.lean:1312 |
+| 56 | `Salt.MR.DoorRowCarried` | 3 | 1 | `Salt.MR.doorRowCarried_witness` | Salt/MR/M4DoorClose.lean:147 |
+| 57 | `Salt.MR.HalaszIntegersChi` | 3 | 0 | — | Salt/MR/USetChiTS.lean:124 |
+| 58 | `Salt.MR.M4ChiBlockMeanSq` | 3 | 3 | — | Salt/MR/M4WaveClosed.lean:428 |
+| 59 | `Salt.MR.M4ChiRowMeanSq` | 3 | 0 | `Salt.MR.m4ChiRowMeanSq_four` | Salt/MR/M4WaveClosed.lean:778 |
+| 60 | `Salt.MR.M4RowDatumAt` | 3 | 2 | `Salt.MR.m4RowDatumAt_four` | Salt/MR/M4BaseNarrow.lean:126 |
+| 61 | `Salt.MR.PocketSocket3Gen` | 3 | 1 | — | Salt/MR/CofactorSupplier.lean:512 |
+| 62 | `Salt.MR.S13CapGate` | 3 | 0 | — | Salt/MR/S13FramesB.lean:248 |
+| 63 | `Salt.MR.S13CapGatePerBlock_L_gk` | 3 | 0 | `Salt.MR.capw_gate_L_gk` | Salt/MR/S13CapGateLinear.lean:92 |
+| 64 | `Salt.MR.S16BandLaneCBounded` | 3 | 1 | — | Salt/MR/S16Budget.lean:1498 |
+| 65 | `Salt.MR.S16BandLaneCBoundedLH` | 3 | 0 | — | Salt/MR/S16FlatTerminalLinearLH.lean:85 |
+| 66 | `Salt.MR.TLBlockGatesLoc` | 3 | 0 | `Salt.MR.tlBlockGatesLoc_witness` | Salt/MR/USetGradedBalance.lean:335 |
+| 67 | `Salt.TwinBar.LiouvilleTwinDispLog` | 3 | 0 | — | Salt/TwinBar/TwinParitySieveLog.lean:142 |
+| 68 | `Salt.TwinBar.SiegelSequence` | 3 | 0 | — | Salt/TwinBar/SiegelCorr.lean:54 |
+| 69 | `Salt.Entropy.Chowla.MRTUniformityXiH` | 2 | 1 | — | Salt/Entropy/Chowla/ShiftFork.lean:303 |
+| 70 | `Salt.Entropy.Chowla.MRTUniformityXiL2Aff` | 2 | 0 | — | Salt/Entropy/Chowla/StrideFork.lean:585 |
+| 71 | `Salt.Fulcrum.FulcrumQualityMin` | 2 | 2 | — | Salt/Fulcrum/Basic.lean:61 |
+| 72 | `Salt.MR.DoorCapBasePerBlock` | 2 | 1 | `Salt.MR.doorCapBasePerBlock_witness` | Salt/MR/M4CapWire.lean:612 |
+| 73 | `Salt.MR.DoorFuseFrame_pool_L` | 2 | 0 | — | Salt/MR/M4RowAssemblyLinear.lean:3167 |
+| 74 | `Salt.MR.DoorRowCarriedJoin_L_gk` | 2 | 1 | `Salt.MR.doorRowCarriedJoin_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:2581 |
+| 75 | `Salt.MR.DoorRowCarriedPool_L_gk` | 2 | 1 | `Salt.MR.doorRowCarriedPool_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:2060 |
+| 76 | `Salt.MR.DoorRowCarried_L` | 2 | 1 | `Salt.MR.doorRowCarried_L_witness` | Salt/MR/M4RowLinear.lean:3896 |
+| 77 | `Salt.MR.FlatCapstoneFormHG_g12b_band` | 2 | 1 | — | Salt/MR/TierSBand.lean:177 |
+| 78 | `Salt.MR.FlatConditionalForm` | 2 | 1 | — | Salt/MR/DoorReceipt.lean:517 |
+| 79 | `Salt.MR.FlatConditionalFormEpsW` | 2 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4609 |
+| 80 | `Salt.MR.FlatConditionalFormHG_g12b_band` | 2 | 1 | — | Salt/MR/TierSBand.lean:285 |
+| 81 | `Salt.MR.FlatKswinForm` | 2 | 2 | `Salt.MR.flatKswinForm_witness` | Salt/MR/DoorReceipt.lean:661 |
+| 82 | `Salt.MR.FlatKswinFormEpsW` | 2 | 2 | `Salt.MR.flatKswinFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4634 |
+| 83 | `Salt.MR.FlatKswinFormHG_g12b_band` | 2 | 1 | — | Salt/MR/TierSBand.lean:315 |
+| 84 | `Salt.MR.FlatRoadExitFormH` | 2 | 2 | — | Salt/MR/StridePairReceipt.lean:943 |
+| 85 | `Salt.MR.FlatRoadExitFormHG_g12b_band` | 2 | 1 | — | Salt/MR/TierSBand.lean:133 |
+| 86 | `Salt.MR.M4ChiFreeRowMeanSqN` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSqN_four` | Salt/MR/M4BaseNarrow.lean:860 |
+| 87 | `Salt.MR.M4ChiFreeRowMeanSq_L` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSq_L_four` | Salt/MR/M4RowLinear.lean:3364 |
+| 88 | `Salt.MR.M4ChiFreeRowMeanSq_L_gk` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSq_L_gk_four` | Salt/MR/M4RowLinear.lean:3503 |
+| 89 | `Salt.MR.M4ChiMaximalStep` | 2 | 0 | — | Salt/MR/M4WaveClosed.lean:843 |
+| 90 | `Salt.MR.M4ChiSummedBlockMeanSqNH_L_gk` | 2 | 3 | — | Salt/MR/S16FlatTerminalLinearH.lean:382 |
+| 91 | `Salt.MR.M4CoprimeBlockMeanSq_L` | 2 | 0 | — | Salt/MR/M4WaveLinear.lean:330 |
+| 92 | `Salt.MR.M4DoorL2HeadDemand` | 2 | 0 | `Salt.MR.m4DoorL2HeadDemand_witness` | Salt/MR/M4DoorL2.lean:427 |
+| 93 | `Salt.MR.MRTBandCount` | 2 | 0 | `Salt.MR.a3v_bandCount`, `Salt.MR.mrtBandCount_witness` | Salt/MR/MRTPropA3.lean:69 |
+| 94 | `Salt.MR.MRTDoorAllGrades` | 2 | 0 | — | Salt/MR/DoorReceipt.lean:1053 |
+| 95 | `Salt.MR.MRTLargeRangeEquidistributionFixed` | 2 | 0 | — | Salt/MR/MRTPropA3.lean:4672 |
+| 96 | `Salt.MR.MRTThmA1` | 2 | 1 | — | Salt/MR/MRTThmA1.lean:120 |
+| 97 | `Salt.MR.PocketSocket3` | 2 | 1 | — | Salt/MR/CapFreeArm3.lean:143 |
+| 98 | `Salt.Parity.TwinSufficient` | 2 | 0 | — | Salt/Parity/Z.lean:77 |
+| 99 | `Salt.Twelve.PiAsymp` | 2 | 0 | `Salt.MR.piAsymp_witness` | Salt/Twelve/WindowPNTDischarge.lean:40 |
+| 100 | `Salt.TwinBar.InfinitelyManySiegelZeros` | 2 | 1 | — | Salt/TwinBar/SiegelTwin.lean:85 |
+| 101 | `Salt.TwinBar.TwinB_min` | 2 | 0 | — | Salt/TwinBar/TwinDoor.lean:195 |
+| 102 | `HasLevel` | 1 | 7 | `Salt.MR.hasLevel_witness` | Salt/Maynard/Level.lean:28 |
+| 103 | `Salt.BV.PsiToPiCore` | 1 | 0 | — | Salt/BV/Abel.lean:110 |
+| 104 | `Salt.Chen.TripleP` | 1 | 0 | `Salt.MR.tripleP_witness` | Salt/Chen/WeightTrivia.lean:281 |
+| 105 | `Salt.Entropy.Chowla.MRTUniformityXiAff` | 1 | 0 | — | Salt/Entropy/Chowla/StrideFork.lean:577 |
+| 106 | `Salt.Entropy.Chowla.logChowlaFails` | 1 | 0 | `Salt.MR.logChowlaFails_one_witness` | Salt/Entropy/Chowla/ShiftFork.lean:62 |
+| 107 | `Salt.Fulcrum.SiegelModulusUnbounded` | 1 | 0 | — | Salt/Fulcrum/Basic.lean:73 |
+| 108 | `Salt.HB.NoSiegelZerosPoly` | 1 | 2 | — | Salt/HB/CrownTheorem1.lean:6337 |
+| 109 | `Salt.LS.Spaced` | 1 | 0 | `Salt.MR.spaced_witness` | Salt/LS/Spacing.lean:35 |
+| 110 | `Salt.MR.BigXiArc` | 1 | 3 | — | Salt/MR/BigXiArc.lean:169 |
+| 111 | `Salt.MR.DoorCapErrWS` | 1 | 2 | — | Salt/MR/RamErrWS.lean:424 |
+| 112 | `Salt.MR.FlatCapstoneForm` | 1 | 1 | — | Salt/MR/DoorReceipt.lean:318 |
+| 113 | `Salt.MR.FlatCapstoneFormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:245 |
+| 114 | `Salt.MR.FlatCapstoneFormEpsW` | 1 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4515 |
+| 115 | `Salt.MR.FlatCapstoneFormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:286 |
+| 116 | `Salt.MR.FlatCapstoneFormH` | 1 | 2 | — | Salt/MR/StridePairReceipt.lean:983 |
+| 117 | `Salt.MR.FlatCapstoneFormHG` | 1 | 1 | — | Salt/MR/StridePairReceiptG.lean:169 |
+| 118 | `Salt.MR.FlatCapstoneFormHG_Z` | 1 | 1 | — | Salt/MR/StrideDoorAllGrades.lean:155 |
+| 119 | `Salt.MR.FlatCapstoneFormHG_g12b` | 1 | 2 | — | Salt/MR/StridePairReceiptG12b.lean:117 |
+| 120 | `Salt.MR.FlatCapstoneFormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:409 |
+| 121 | `Salt.MR.FlatConditionalFormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:338 |
+| 122 | `Salt.MR.FlatConditionalFormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:391 |
+| 123 | `Salt.MR.FlatConditionalFormH` | 1 | 1 | — | Salt/MR/StridePairReceipt.lean:1083 |
+| 124 | `Salt.MR.FlatConditionalFormHG` | 1 | 1 | — | Salt/MR/StridePairReceiptG.lean:270 |
+| 125 | `Salt.MR.FlatConditionalFormHG_Z` | 1 | 1 | — | Salt/MR/StrideDoorAllGrades.lean:261 |
+| 126 | `Salt.MR.FlatConditionalFormHG_g12b` | 1 | 2 | — | Salt/MR/StridePairReceiptG12b.lean:218 |
+| 127 | `Salt.MR.FlatConditionalFormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:507 |
+| 128 | `Salt.MR.FlatDoorL2Form` | 1 | 1 | — | Salt/MR/DoorReceipt.lean:175 |
+| 129 | `Salt.MR.FlatDoorL2FormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:188 |
+| 130 | `Salt.MR.FlatDoorL2FormEpsW` | 1 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4454 |
+| 131 | `Salt.MR.FlatDoorL2FormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:211 |
+| 132 | `Salt.MR.FlatDoorL2FormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:346 |
+| 133 | `Salt.MR.FlatDoorPayload` | 1 | 0 | `Salt.MR.flatDoorPayload_witness` | Salt/MR/FlatDoorEpsFamily.lean:299 |
+| 134 | `Salt.MR.FlatKswinFormEps` | 1 | 1 | `Salt.MR.flatKswinFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:362 |
+| 135 | `Salt.MR.FlatKswinFormEpsW_band` | 1 | 1 | `Salt.MR.flatKswinFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:421 |
+| 136 | `Salt.MR.FlatKswinFormH` | 1 | 1 | — | Salt/MR/StridePairReceipt.lean:1112 |
+| 137 | `Salt.MR.FlatKswinFormHG` | 1 | 1 | — | Salt/MR/StridePairReceiptG.lean:296 |
+| 138 | `Salt.MR.FlatKswinFormHG_Z` | 1 | 1 | — | Salt/MR/StrideDoorAllGrades.lean:293 |
+| 139 | `Salt.MR.FlatKswinFormHG_g12b` | 1 | 2 | — | Salt/MR/StridePairReceiptG12b.lean:244 |
+| 140 | `Salt.MR.FlatKswinFormU` | 1 | 1 | `Salt.MR.flatKswinFormU_witness` | Salt/MR/FlatDoorUniform.lean:537 |
+| 141 | `Salt.MR.FlatRoadExitFormHG` | 1 | 2 | — | Salt/MR/StridePairReceiptG.lean:127 |
+| 142 | `Salt.MR.FlatRoadExitFormHG_Z` | 1 | 1 | — | Salt/MR/StrideDoorAllGrades.lean:112 |
+| 143 | `Salt.MR.FlatRoadExitFormHG_g12b` | 1 | 2 | — | Salt/MR/StridePairReceiptG12b.lean:77 |
+| 144 | `Salt.MR.FlatRoadForm` | 1 | 1 | — | Salt/MR/DoorReceipt.lean:239 |
+| 145 | `Salt.MR.FlatRoadFormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:211 |
+| 146 | `Salt.MR.FlatRoadFormEpsW` | 1 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4479 |
+| 147 | `Salt.MR.FlatRoadFormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:242 |
+| 148 | `Salt.MR.FlatRoadFormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:372 |
+| 149 | `Salt.MR.FlatSocketForm` | 1 | 1 | — | Salt/MR/DoorReceipt.lean:120 |
+| 150 | `Salt.MR.FlatSocketFormEps` | 1 | 1 | — | Salt/MR/FlatDoorEpsChain.lean:159 |
+| 151 | `Salt.MR.FlatSocketFormEpsW` | 1 | 1 | — | Salt/MR/FlatDoorEpsRung2.lean:4424 |
+| 152 | `Salt.MR.FlatSocketFormEpsW_band` | 1 | 1 | — | Salt/MR/FlatDoorAllGradesBand.lean:172 |
+| 153 | `Salt.MR.FlatSocketFormU` | 1 | 1 | — | Salt/MR/FlatDoorUniform.lean:315 |
+| 154 | `Salt.MR.L2KernelUniform` | 1 | 0 | — | Salt/MR/MVCore.lean:123 |
+| 155 | `Salt.MR.M4BlockMeanSqBlk2` | 1 | 1 | — | Salt/MR/M4SecondRoad.lean:383 |
+| 156 | `Salt.MR.M4BlockMeanSqBlk2H_L_gk` | 1 | 1 | — | Salt/MR/S16FlatTerminalLinearH.lean:393 |
+| 157 | `Salt.MR.M4ChiSummedBlockMeanSqN_L` | 1 | 2 | — | Salt/MR/M4RowLinear.lean:5967 |
+| 158 | `Salt.MR.M4ChiSummedBlockMeanSqN_L_gk` | 1 | 2 | — | Salt/MR/M4RowLinear.lean:6108 |
+| 159 | `Salt.MR.M4ChiSummedFreeShiftBlockH_L_gk` | 1 | 1 | — | Salt/MR/S16FlatTerminalLinearH.lean:368 |
+| 160 | `Salt.MR.M4CoprimeBlockMeanSqN_L` | 1 | 2 | — | Salt/MR/M4WaveLinear.lean:365 |
+| 161 | `Salt.MR.M4RowMeanSqLam` | 1 | 0 | — | Salt/MR/MRTPortRowLam.lean:49 |
+| 162 | `Salt.MR.M4SievedDoorSqBlk2` | 1 | 1 | — | Salt/MR/M4SecondRoad.lean:324 |
+| 163 | `Salt.MR.M4SievedDoorSqBlk2H_L_gk` | 1 | 1 | — | Salt/MR/S16FlatTerminalLinearH.lean:405 |
+| 164 | `Salt.MR.MRTLemmaA4iiFixed34T` | 1 | 1 | — | Salt/MR/A4FThreshold.lean:62 |
+| 165 | `Salt.MR.MRTParsevalConstantMatch` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:3982 |
+| 166 | `Salt.MR.MRTParsevalConstantMatch_34` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:4495 |
+| 167 | `Salt.MR.MRTThmA1GJ` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:3890 |
+| 168 | `Salt.MR.MRTThmA1GJ_34` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:4475 |
+| 169 | `Salt.MR.MinorArcBound` | 1 | 1 | — | Salt/MR/BigXiArc.lean:179 |
+| 170 | `Salt.MR.S13BandGate'_L_gk` | 1 | 3 | — | Salt/MR/S16FlatTerminalLinear.lean:850 |
+| 171 | `Salt.MR.S15CrossingBound_gk` | 1 | 0 | `Salt.MR.s15_crossing_supplied_gk`, `Salt.MR.s15_crossing_supplied_bounded_gk` +1 | Salt/MR/S15Compose.lean:1946 |
+| 172 | `Salt.MR.V7RatedFormHG_g12b_band` | 1 | 2 | — | Salt/MR/TierSBand.lean:351 |
+| 173 | `Salt.Parity.Z` | 1 | 2 | — | Salt/Parity/Z.lean:105 |
+| 174 | `Salt.RH.SmallNonMember` | 1 | 0 | — | Salt/RH/Targets.lean:104 |
+| 175 | `Salt.Twelve.WinFrontierM` | 1 | 1 | — | Salt/Twelve/GapsFinal.lean:262 |
+| 176 | `Salt.TwinBar.Admissible` | 1 | 0 | `Salt.MR.twinBarAdmissible_witness` | Salt/TwinBar/Constrained.lean:179 |
+| 177 | `Salt.TwinBar.DirichletRealZeroGap` | 1 | 0 | — | Salt/TwinBar/RealZeroGapClaim.lean:51 |
+| 178 | `Salt.TwinBar.SieveAgreeCorr` | 1 | 0 | — | Salt/TwinBar/WallCorr.lean:87 |
+| 179 | `Salt.TwinBar.TwinTypeII` | 1 | 0 | — | Salt/TwinBar/TwinDoor.lean:189 |
+| 180 | `Salt.Vmvt.PairEqFracBound` | 1 | 0 | — | Salt/Vmvt/Holder.lean:199 |
 
 ## Item 1's payoff table, re-ranked by status
 
 | hypothesis | status | hang count | producer(s) |
 |---|---|---|---|
-| `Salt.MR.TannGate` | DISCHARGED | 169 | `Salt.MR.TannGate_of_row_height` ✓audited GUARDED (Salt/MR/USetPins.lean:345) |
+| `Salt.MR.TannGate` | DISCHARGED | 169 | `Salt.MR.TannGate_mono_at` GUARDED (Salt/MR/JointWitnessesSide.lean:58) · `Salt.MR.TannGate_of_row_height` ✓audited GUARDED (Salt/MR/USetPins.lean:345) |
 | `Salt.MR.SocketBaseLH` | DISCHARGED | 163 | `Salt.MR.socketBaseLH_inhabited_at_twice_x` ✓audited GUARDED (Salt/MR/TierSSocket.lean:120) |
 | `Salt.MR.M4DoorGates` | DISCHARGED | 55 | `Salt.MR.s13_doorGates_of_arm` ✓audited GUARDED (Salt/MR/S13FramesA.lean:379) · `Salt.MR.s13_doorGates_of_arm'` ✓audited GUARDED (Salt/MR/S13FramesA.lean:861) |
 | `Salt.MR.SocketBaseL` | DISCHARGED | 54 | `Salt.MR.chowlaRegime_socketBaseL_of_floor` GUARDED (Salt/MR/DoorFuseFrameReach.lean:190) · `Salt.MR.socketBaseL_inhabited_at_twice_x` ✓audited GUARDED (Salt/MR/TierSSocket.lean:99) |
@@ -296,6 +295,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.Entropy.Chowla.MRTUniformityXiL2` | DISCHARGED | 25 | `Salt.MR.crownK6_not_every_grade` ✓audited GUARDED (Salt/MR/FlatDoorParityFloor.lean:177) · `Salt.MR.crownK6_flat_order_forced` ✓audited GUARDED (Salt/MR/FlatDoorParityFloor.lean:189) |
 | `Salt.MR.m4SmallGradeFits` | DISCHARGED | 23 | `Salt.MR.door_smallGrade_fits` ✓audited GUARDED (Salt/MR/M4DoorRow.lean:504) · `Salt.MR.m4SmallGradeFits_of_threshold` ✓audited GUARDED (Salt/MR/M4Maximal.lean:765) · `Salt.MR.G2Scaffold.door_smallGrade_fits_L` GUARDED (Salt/MR/M4RowLinear.lean:1329) · +5 |
 | `Salt.MR.CalFrameK` | DISCHARGED | 22 | `Salt.MR.calFrameK_satisfiable_door` ✓audited GUARDED (Salt/MR/DoorFrame.lean:194) · `Salt.MR.calFrameK_satisfiable_door_gk` GUARDED (Salt/MR/DoorFrame.lean:356) · `Salt.MR.calFrameK_satisfiable_doorH1` ✓audited GUARDED (Salt/MR/DoorFrameH1.lean:275) · +18 |
+| `Salt.MR.S16BandLaneCBoundedLH_winU` | DISCHARGED | 22 | `Salt.MR.winUAwin_spec` GUARDED (Salt/MR/JointWitnessesSide.lean:236) |
 | `Salt.MR.JointIntegrableAt` | DISCHARGED | 21 | `Salt.MR.jointIntegrableAt_of_gates` ✓audited GUARDED (Salt/MR/JointPlumb.lean:513) · `Salt.MR.jointIntegrableAt_discharged` ✓audited GUARDED (Salt/MR/JointPlumb.lean:533) · `Salt.MR.jointIntegrableAt_pin` ✓audited GUARDED (Salt/MR/JointPlumb.lean:565) · +1 |
 | `Salt.MR.S15Sel''_L_gk` | DISCHARGED | 21 | `Salt.MR.s15_sel''_L_gk_witness_flat_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:3510) · `Salt.MR.s15_sel''_L_gk_witness_flat_bumped_win` ✓audited GUARDED (Salt/MR/FlatFloorBump.lean:353) · `Salt.MR.s15_sel''_L_gk_witness_flat_bumped` ✓audited GUARDED (Salt/MR/FlatFloorBump.lean:382) · +8 |
 | `Salt.Entropy.Chowla.MRTUniformityXi` | DISCHARGED | 20 | `Salt.MR.mrtUniformityXi_of_absWindowBound_twelve` ✓audited GUARDED (Salt/MR/M4Window.lean:268) |
@@ -330,7 +330,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.SawtoothOdd` | DISCHARGED | 6 | `Salt.MR.sawtoothOdd` ✓audited (Salt/MR/Sawtooth.lean:842) |
 | `Salt.MR.SieveBlockGate` | DISCHARGED | 6 | `Salt.MR.s13_sieveBlockGate` ✓audited GUARDED (Salt/MR/S13FramesA.lean:149) · `Salt.MR.s13_sieveBlockGate_gk` GUARDED (Salt/MR/S13FramesA.lean:1129) · `Salt.MR.s13_sieveBlockGate_gen` ✓audited GUARDED (Salt/MR/S13FramesLinear.lean:78) · +2 |
 | `ProbabilityTheory.FiniteSupport` | DISCHARGED | 5 | `Salt.Entropy.Chowla.instFiniteSupport` GUARDED (Salt/Entropy/Chowla/LogMeasure.lean:80) · `Salt.Entropy.Chowla.finiteSupport_logMeasureAff` ✓audited GUARDED (Salt/Entropy/Chowla/StrideDecrement.lean:63) · `ProbabilityTheory.finiteSupport_zero` GUARDED (Salt/Entropy/Measure.lean:145) · +2 |
-| `Salt.MR.GRowsZeroGate'''_L` | DISCHARGED | 5 | `Salt.MR.gRowsZeroGate'''_L_of_budget` ✓audited GUARDED (Salt/MR/ArithPageLinear.lean:875) |
+| `Salt.MR.GRowsZeroGate'''_L` | DISCHARGED | 5 | `Salt.MR.gRowsZeroGate'''_L_of_budget` ✓audited GUARDED (Salt/MR/ArithPageLinear.lean:875) · `Salt.MR.gRowsZeroGate'''_L_decay` GUARDED (Salt/MR/JointWitnessesSide.lean:126) |
 | `Salt.MR.JointIntegrableAtC` | DISCHARGED | 5 | `Salt.MR.jointIntegrableAtC_pin2_free` ✓audited GUARDED (Salt/MR/CaseASocket.lean:353) · `Salt.MR.jointIntegrableAtC_pin_free` ✓audited GUARDED (Salt/MR/GradeWindowC.lean:235) |
 | `Salt.MR.L1LowerEffective` | DISCHARGED | 5 | `Salt.MR.l1LowerEffective_goldenGate` ✓audited GUARDED (Salt/MR/EvenChiDescent.lean:248) · `Salt.MR.L1LowerEffective_descend` ✓audited GUARDED (Salt/MR/LandauDescent.lean:197) |
 | `Salt.MR.M4ChiBlockMeanSqH` | DISCHARGED | 5 | `Salt.MR.m4_chiBlockMeanSqH_trivial` ✓audited GUARDED (Salt/MR/HDoorClose.lean:351) |
@@ -384,7 +384,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.Entropy.Chowla.LogChowlaAffSupplyW` | DISCHARGED | 2 | `Salt.MR.logChowlaAffSupplyW_holds` ✓audited GUARDED (Salt/MR/StrideGradeReceipt.lean:57) |
 | `Salt.Entropy.Chowla.TwinDetecting'` | DISCHARGED | 2 | `Salt.Entropy.Chowla.liouville_pinned` ✓audited GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:270) · `Salt.Entropy.Chowla.chi4w_detecting'` ✓audited GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:303) |
 | `Salt.HB.HasTwoFormGcdBound` | DISCHARGED | 2 | `Salt.HB.hasTwoFormGcdBound_of_modulus_one` ✓audited GUARDED (Salt/HB/RealPrimitive.lean:261) · `Salt.HB.hasTwoFormGcdBound_chi4` ✓audited GUARDED (Salt/HB/RealPrimitive.lean:270) · `Salt.HB.hasTwoFormGcdBound_chi8` ✓audited GUARDED (Salt/HB/RealPrimitive.lean:276) · +3 |
-| `Salt.HB.IsSignFunction` | DISCHARGED | 2 | `Salt.HB.isSignFunction_lamR` GUARDED (Salt/HB/SignLiouville.lean:55) |
+| `Salt.HB.IsSignFunction` | DISCHARGED | 2 | `Salt.HB.isSignFunction_lamR` GUARDED (Salt/HB/SignLiouville.lean:55) · `Salt.MR.isSignFunction_const_one` GUARDED (Salt/MR/JointWitnessesSide.lean:185) |
 | `Salt.MR.BlockLive` | DISCHARGED | 2 | `Salt.MR.blockLive_winCutH_doorCoeffU_L` GUARDED (Salt/MR/M4RowSpineLinear.lean:1096) · `Salt.MR.blockLive_winCutH_doorCoeffU_L_gk` GUARDED (Salt/MR/M4RowSpineLinear.lean:1253) · `Salt.MR.blockLive_memSCoeff` GUARDED (Salt/MR/M4RowsChiZero.lean:121) · +2 |
 | `Salt.MR.DoorFuseFrame_pool'` | DISCHARGED | 2 | `Salt.MR.doorFuseFrame_pool'_of_gates_decay_at` GUARDED (Salt/MR/JointWitnesses.lean:212) |
 | `Salt.MR.FlatHeadFormEps` | DISCHARGED | 2 | `Salt.MR.flat_head_uniform_xceil_eps` ✓audited GUARDED (Salt/MR/FlatDoorEpsChain.lean:561) |
@@ -471,7 +471,6 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.SW.NoSiegelZerosAt` | OPEN | 90 | — |
 | `Salt.MR.CofactorSocket` | OPEN | 47 | — · witness `Salt.MR.capw_socket` (Salt/MR/DoorCapBasePerBlockW.lean:313) +1 |
 | `Salt.MR.DoorRowZeroBase_L_gk` | OPEN | 35 | — · witness `Salt.MR.doorRowZeroBase_L_gk_witness` (Salt/MR/GatedWitnesses.lean:119) |
-| `Salt.MR.S16BandLaneCBoundedLH_winU` | OPEN | 22 | — · witness `Salt.MR.s16_bandLaneWinLH_holdsU` (Salt/MR/S16UniformLH.lean:301) |
 | `Salt.MR.DoorFuseFrame` | OPEN | 21 | — |
 | `Salt.TwinBar.DirichletSevenEighths` | OPEN | 21 | — |
 | `Salt.HB.N9Regime` | OPEN | 19 | — |
@@ -1004,7 +1003,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | Mertens / PNT-type | 256 | 67 | 887 | 799 | 4 | 16 | 0 | 1706 | 1649 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
 | explog/lognum numeral tactic | 53 | 0 | 673 | 770 | 1 | 5 | 0 | 1449 | 1449 |
-| Matomaki-Radziwill / Halasz (short intervals) | 10759 | 5422 | 2973 | 1298 | 168 | 189 | 0 | 4628 | 84 |
+| Matomaki-Radziwill / Halasz (short intervals) | 10782 | 5422 | 2973 | 1298 | 168 | 189 | 0 | 4628 | 84 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
@@ -1184,7 +1183,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | external dependents | audited members | decls |
 |---|---|---|---|
 | certificates / explicit numerics | 0 | 32 | 50 |
-| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5422 | 10759 |
+| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5422 | 10782 |
 | entropy decrement | 650 | 534 | 1412 |
 | character sums / L-functions | 974 | 2199 | 4406 |
 | circle method / Fourier | 1179 | 83 | 184 |
