@@ -5453,8 +5453,6 @@ tyHash	name
 3242875391	Salt.MR.chiFreeRowSq_le_four_L
 1885680372	Salt.MR.chiFreeRowSq_le_four_L_gk
 2736949552	Salt.MR.chiFreeRowSq_le_four_gk
-3923422028	Salt.MR.chiFreeRowSq_le_of_chiSummed
-2191735998	Salt.MR.chiFreeRowSq_le_of_chiSummed_gk
 3385839058	Salt.MR.chiFreeRowSq_nonneg
 1014149425	Salt.MR.chiFreeRowSq_nonneg_L
 893572441	Salt.MR.chiFreeRowSq_nonneg_L_gk

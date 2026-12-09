@@ -41,7 +41,7 @@ import Salt.HB.Transfer
 import Salt.HB.TransferFull
 
 /-!
-# Joint points for forty theorems with side hypotheses (O114)
+# Joint points for forty-two theorems with side hypotheses (O114)
 
 Each theorem below takes one hypothesis bundle that the corpus already inhabits, plus one to
 four side hypotheses. Each `…_at` USES the theorem at a point where the bundle and the side
@@ -80,9 +80,14 @@ the hypotheses are jointly satisfiable, and nothing more.
 | `s15_gRows_const_at_socket_flat_doorL` | the frame's linear socket, `ρ = 1` |
 | `Rbd_grade_refuted`, `Rbd_and_Cq_gates_collide` | `tannGate_witness`, `k_min = 2`, `C_q = 0` |
 | `HB.hb_lemma2_at_hb_rate` | the trivial character mod `1`, `A = ∅`, `N = 1` |
+| `chiFreeRowSq_le_of_chiSummed`, `_gk` | `m4_chiSummedFreeRow_trivial`, the frame regime, `M = 1` |
 
 The first eleven rows are O114 row 536, the next ten row 537, the next sixteen row 538, the
-last three row 539. Some
+last five row 539.
+
+Each `…_at` discharges the premises of the theorem it uses, the binders before its colon. Where
+row 534 counted binders inside a conclusion (`∀ H, R.Hlo ≤ H → …`) as side hypotheses, a use
+leaves them to the consumer; it does not show that the conclusion's own binders can be met. Some
 points are degenerate on purpose. At `N = 0` the polynomial of `hUG_balance_beats_door` is the
 empty sum. At `x = 0` the window of `neutrality_rate` is empty, so its budget reads `0 ≤ 0`. At
 `z = 1` the primorial is `1`, so the coprimality side hypothesis of
@@ -731,6 +736,23 @@ theorem hb_lemma2_at_hb_rate_at :
     le_rfl one_pos (by simp) (by simp)
     (le_of_eq (by simp only [Nat.cast_one, Real.log_one, Real.sqrt_one]; ring))
 
+/-! ## Row 539: the χ-summed free row at its trivial grade
+
+`chiFreeRowSq_le_of_chiSummed` has one premise, the bundle. The twelve "side hypotheses" row 534
+counted are the binders of its conclusion (`∀ H, R.Hlo ≤ H → …`), which a use does not
+instantiate. -/
+
+/-- `chiFreeRowSq_le_of_chiSummed` USED at `m4_chiSummedFreeRow_trivial`, the frame regime,
+`M = 1`. -/
+theorem chiFreeRowSq_le_of_chiSummed_at :
+    type_of% (chiFreeRowSq_le_of_chiSummed (m4_chiSummedFreeRow_trivial frameRegime 1)) :=
+  chiFreeRowSq_le_of_chiSummed (m4_chiSummedFreeRow_trivial frameRegime 1)
+
+/-- `chiFreeRowSq_le_of_chiSummed_gk` USED at the same point, `K = 1`. -/
+theorem chiFreeRowSq_le_of_chiSummed_gk_at :
+    type_of% (chiFreeRowSq_le_of_chiSummed_gk 1 (m4_chiSummedFreeRow_trivial_gk 1 frameRegime 1)) :=
+  chiFreeRowSq_le_of_chiSummed_gk 1 (m4_chiSummedFreeRow_trivial_gk 1 frameRegime 1)
+
 /-! ## Row 538: the graded balance at the empty polynomial -/
 
 /-- At `N = 0` the Dirichlet polynomial is the empty sum, so the integral is `0`. -/
@@ -818,4 +840,5 @@ end Salt.MR
   Salt.MR.s13CapFloor_all_L_at Salt.MR.s15_gRows_const_at_socket_flat_doorL_at
 
 #audit_axioms Salt.MR.Rbd_grade_refuted_at Salt.MR.Rbd_and_Cq_gates_collide_at
-  Salt.MR.hb_lemma2_at_hb_rate_at
+  Salt.MR.hb_lemma2_at_hb_rate_at Salt.MR.chiFreeRowSq_le_of_chiSummed_at
+  Salt.MR.chiFreeRowSq_le_of_chiSummed_gk_at
