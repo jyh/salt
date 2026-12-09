@@ -44,6 +44,18 @@ name: Reach census
 # census of that tree. If `git rev-parse <test-merge>^{tree}` equals main's tree after the merge,
 # that run's verdict is the census of record (2026-10-31, #586: test merge 00affb32, tree
 # ec26ee57212c).
+# THE FREE-CONSTANT LIVE-REACH ARM (O114, ruled 2026-12-07): a second walk in this job, by
+# `scripts/free_live_reach.py`. Every headline of `scripts/headline_theorems.py` is walked with the same
+# closure relation, and every line of `scripts/free_constants_baseline.tsv` (a statement whose constant is
+# chosen per point) found in a headline's closure is reported; one with no uniform rebuild is OWED. Its
+# control rides the same walk: `count_bound_uniformK`, on the Chen headline's chain, is walked as a planted
+# line, which must read live, and `parse --planted` must read the same log rc 1 naming it (red-first).
+# Its walk and report run after the O13 Verdict step. The arm is REPORT-ONLY until its switch date: its step prints the verdict and what it would do, writes
+# the summary, and exits 0, so it cannot fail this job. The switch date is one week after its first
+# report-only run on main; on that date `FLR_REPORT_ONLY` below becomes 'false' and the step fails on an
+# OWED line, a planted arm that did not fire, or a walk that is not clean. Making a check required at the
+# forge is a separate act, and this job runs only on the paths below, so a required check here would
+# wait on every pull request that does not touch them.
 on:
   schedule:
     - cron: '0 11 * * *'
@@ -61,6 +73,10 @@ on:
     paths:
       - 'scripts/o13_census.py'
       - 'docs/RESULTS.md'
+      - 'scripts/free_live_reach.py'
+      - 'scripts/free_constants_baseline.tsv'
+      - 'scripts/check_free_constants.py'
+      - 'scripts/headline_theorems.py'
       - '.github/workflows/reach_census.yml'
       - 'Salt/**/*.lean'
       - 'SaltC1/**/*.lean'
@@ -80,6 +96,7 @@ jobs:
     timeout-minutes: 300
     env:
       PLANT: Salt.HB.heathBrownDichotomy_of_N7
+      FLR_REPORT_ONLY: 'true'
     steps:
       - name: Free runner disk space
         run: |
@@ -127,7 +144,9 @@ jobs:
       - name: Get mathlib cache
         run: lake exe cache get
       - name: Census self-test
-        run: python3 scripts/o13_census.py --self-test
+        run: |
+          python3 scripts/o13_census.py --self-test
+          python3 scripts/free_live_reach.py --self-test
       - name: Generate the scratch (RESULTS rows)
         env:
           DROP: ${{ github.event.inputs.drop_by_design }}
@@ -140,11 +159,12 @@ jobs:
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             python3 scripts/o13_census.py gen --drop-by-design "$PLANT" --out O13Plant.lean
           fi
+          python3 scripts/free_live_reach.py gen --out FreeLiveReach.lean
       # A scratch cannot build its own imports, so they are built first (cache hits after a green
       # main run; a stale cache rebuilds what changed).
       - name: Build the scratch's imports
         run: |
-          mods=$(sed -n 's/^import //p' O13Census.lean | tr '\n' ' ')
+          mods=$(sed -n 's/^import //p' O13Census.lean FreeLiveReach.lean | sort -u | tr '\n' ' ')
           set -o pipefail
           lake build $mods 2>&1 | tee import.log | tail -20
           # what the restored caches did NOT cover, by library (the whole log is uploaded below)
@@ -185,18 +205,6 @@ jobs:
           else
             echo 'clean walk did not finish: nothing to salvage'
           fi
-      - name: Upload the logs
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: reach-census-${{ steps.sha.outputs.sha }}
-          path: |
-            import.log
-            census.log
-            plant.log
-            O13Census.lean.json
-            O13Plant.lean.json
-          if-no-files-found: ignore
       - name: Verdict
         env:
           DROP: ${{ github.event.inputs.drop_by_design }}
@@ -223,3 +231,42 @@ jobs:
               || { echo "PLANTED ARM DID NOT FIRE (rc=$prc)"; fail=1; }
           fi
           exit $fail
+      # The live-reach walk runs AFTER the O13 Verdict, so a slow or failed walk cannot cost that verdict;
+      # it runs whatever the Verdict read (!cancelled). Its imports are built with the O13 scratch's above.
+      - name: Walk (free-constant live reach)
+        if: ${{ !cancelled() }}
+        run: |
+          rc=0; lake env lean FreeLiveReach.lean > flr.log 2>&1 || rc=$?
+          echo "flr-ci EXIT=$rc" >> flr.log
+          tail -3 flr.log
+      # REPORT-ONLY until the switch date (header): this step never fails the job while FLR_REPORT_ONLY is 'true'.
+      - name: Free-constant live reach (REPORT-ONLY until its switch date)
+        if: ${{ !cancelled() }}
+        run: |
+          rc=0; python3 scripts/free_live_reach.py parse flr.log --manifest FreeLiveReach.lean.json > flr.txt || rc=$?
+          prc=0; python3 scripts/free_live_reach.py parse flr.log --manifest FreeLiveReach.lean.json --planted > flr-plant.txt || prc=$?
+          would=0
+          [ "$rc" = 0 ] || would=1
+          [ "$prc" = 1 ] && grep -qF "OWED PLANT::" flr-plant.txt || would=1
+          { echo "## Free-constant live reach (FLR_REPORT_ONLY=$FLR_REPORT_ONLY)"; echo;
+            echo "parse rc=$rc (want 0) · parse --planted rc=$prc (want 1, naming the plant) · would fail: $would"; echo;
+            echo '```'; cat flr.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat flr.txt
+          grep -F -e 'PLANT' -e 'parse --planted' flr-plant.txt || true
+          echo "free-constant live reach: parse rc=$rc, planted rc=$prc, would fail: $would (report-only: $FLR_REPORT_ONLY)"
+          if [ "$FLR_REPORT_ONLY" != true ] && [ "$would" != 0 ]; then exit 1; fi
+          exit 0
+      - name: Upload the logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: reach-census-${{ steps.sha.outputs.sha }}
+          path: |
+            import.log
+            census.log
+            plant.log
+            O13Census.lean.json
+            O13Plant.lean.json
+            flr.log
+            FreeLiveReach.lean.json
+          if-no-files-found: ignore
