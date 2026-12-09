@@ -665,6 +665,58 @@ tag_not_landed red-tag-deep-chain tag-deep-9
 for i in 1 2 3 4 5 6 7 8 9; do git -C "$W" tag -d "tag-deep-$i" > /dev/null; done
 git -C "$W" reset -q --hard "$GOOD"; restore_remote
 
+# ARMS 19f-19j (kent's read of #978, LOW-1..3, and the walk's off-by-one): ARM 6 keys on the OBJECT, not the ref.
+note "ARM 19f a tag of a TREE whose message carries a private path        expect 1"
+git -C "$W" tag -a tag-tree -m "the record is at $PRIVATE_PATH" "HEAD^{tree}"
+run_push 1 red-tag-of-tree origin refs/tags/tag-tree
+expect_out red-tag-of-tree "the tag-object scan could NOT RUN"
+tag_not_landed red-tag-of-tree tag-tree
+git -C "$W" tag -d tag-tree > /dev/null
+
+note "ARM 19g a planted tag object pushed to a NON-tag ref (refs/review/) expect 1"
+commit_file clean19g.txt "nothing wrong with this line" "clean: a commit the tag adds"
+git -C "$W" tag -a tag-review -m "the record is at $PRIVATE_PATH" HEAD
+run_push 1 red-tag-other-ref origin refs/tags/tag-review:refs/review/x
+expect_out red-tag-other-ref "carries a forbidden shape (named above)"
+if git -C "$REMOTE" rev-parse --verify --quiet refs/review/x > /dev/null 2>&1; then
+  bad "red-tag-other-ref: THE TAG REACHED THE REMOTE as refs/review/x"
+else
+  printf '       +   %s: refs/review/x did NOT reach the remote\n' red-tag-other-ref
+fi
+git -C "$W" tag -d tag-review > /dev/null
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+
+note "ARM 19h a CLEAN tag whose message holds one non-UTF-8 byte          expect 0"
+commit_file clean19h.txt "nothing wrong with this line" "clean: a commit the tag adds"
+printf 'a clean message \377 with one stray byte\n' > "$SBX/msg19h"
+git -C "$W" tag -a tag-stray-byte -F "$SBX/msg19h" HEAD
+run_push 0 green-tag-stray-byte origin refs/tags/tag-stray-byte
+expect_out green-tag-stray-byte "+ the tag object"
+expect_no_out green-tag-stray-byte "Traceback"
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+
+note "ARM 19i the same stray byte beside a private path                   expect 1"
+commit_file clean19i.txt "nothing wrong with this line" "clean: a commit the tag adds"
+printf 'a stray byte \377 and the record is at %s\n' "$PRIVATE_PATH" > "$SBX/msg19i"
+git -C "$W" tag -a tag-stray-red -F "$SBX/msg19i" HEAD
+run_push 1 red-tag-stray-byte origin refs/tags/tag-stray-red
+expect_out red-tag-stray-byte "carries a forbidden shape (named above)"
+expect_out red-tag-stray-byte "carries a path into a private-record repo"
+expect_no_out red-tag-stray-byte "Traceback"
+tag_not_landed red-tag-stray-byte tag-stray-red
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+
+note "ARM 19j a chain of EXACTLY 8 clean tags (the walk's stated limit)  expect 0"
+commit_file clean19j.txt "nothing wrong with this line" "clean: a commit the tag adds"
+git -C "$W" tag -a tag-eight-1 -m "a clean message" HEAD
+for i in 2 3 4 5 6 7 8; do
+  git -C "$W" tag -a "tag-eight-$i" -m "a clean message" "tag-eight-$((i - 1))" 2>/dev/null
+done
+run_push 0 green-tag-eight-chain origin refs/tags/tag-eight-8
+expect_out green-tag-eight-chain "+ the tag object"
+for i in 1 2 3 4 5 6 7 8; do git -C "$W" tag -d "tag-eight-$i" > /dev/null; done
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+
 # ARM 22 -- THE TAGGER HEADER IS MEASURED BY WHAT IT ADDS (found at the first real
 # push, 2026-10-15): the owner's identity is the author and committer of every public
 # commit, so a listed word in it tripped the infra-name scan of the tag object and

@@ -71,8 +71,12 @@ def load_gate(path: str, needs: tuple):
 
 
 def git(*args: str) -> str:
+    # errors="replace" (salt #978's non-author read, LOW-3): a message with one non-UTF-8 byte raised
+    # UnicodeDecodeError here, which exited 1 (the FINDING code) through a traceback that named nothing, so a
+    # clean tag was refused for a finding it did not have. A replaced byte cannot complete a forbidden ASCII
+    # string that the raw bytes do not already hold, so every pattern still sees what it saw.
     return subprocess.run(["git", *args], capture_output=True, text=True,
-                          encoding="utf-8", check=True).stdout
+                          encoding="utf-8", errors="replace", check=True).stdout
 
 
 def show(rows, verb: str) -> None:
@@ -180,8 +184,10 @@ def tag_mode(trailers, paths, subject, infra, tag_sha: str) -> int:
     makes (found at the first real push, 2026-10-15 18:13). Such a header is left
     out of the scan and the receipt says so; any OTHER header and the message are
     scanned as before, and a tagger that the commit does not carry is scanned."""
+    # At most 8 TAG objects, then the commit: the loop's last pass is the commit test (salt #978's read: with
+    # range(8) a chain of exactly 8 tags reached the `else` below and was refused as "deeper than 8").
     seen, obj = [], tag_sha
-    for _ in range(8):
+    for _ in range(9):
         try:
             typ = git("cat-file", "-t", obj).strip()
         except subprocess.CalledProcessError as e:
@@ -298,4 +304,9 @@ if __name__ == "__main__":
         # A git call inside a gate function failed. That is "could not look",
         # and it must not read as a finding (1) any more than as a pass (0).
         print(f"gate_scan: git failed mid-scan: {e.cmd}: {(e.stderr or '').strip()}", file=sys.stderr)
+        sys.exit(2)
+    except UnicodeError as e:
+        # A text the scan could not decode is "could not look" (2), never a finding (1): an uncaught
+        # exception exits 1. git() replaces undecodable bytes, so this is the backstop for any other read.
+        print(f"gate_scan: could not decode a text mid-scan: {e}", file=sys.stderr)
         sys.exit(2)
