@@ -1594,7 +1594,7 @@ def _self_test_inner():
         ten = "".join(f"line {i}\n" for i in range(1, 11))
         open(os.path.join(d, "Salt/Q.lean"), "w").write(ten)
         base_u = ("`Q.thm` (`:3`) · `Q.ins (:4)` · `Q.alt` (`:5`) · `Q.ns.x (:6–7)` · `Q.two`  (:8) · Q.bare (:8) "
-                  "· `Q (:9)` · `Q.sp ace (:9)`\n")
+                  "· `Q (:9)` · `Q.sp ace (:9)` · `Q.sp ace` (:9) · `Q.sp ace` (`:9`)\n")
         open(os.path.join(d, "Salt/V.lean"), "w").write(base_u)
         g("add", "-A"); g("commit", "-q", "-m", "base")
         open(os.path.join(d, "Salt/Q.lean"), "w").write("a\nb\n" + ten.replace("line 5\n", "LINE FIVE\n"))
@@ -1615,7 +1615,7 @@ def _self_test_inner():
         check("--apply rewrites both shapes, keeps each backtick where it stood, and leaves the REPORTED one as written",
               open(os.path.join(d, "Salt/V.lean")).read() ==
               "`Q.thm` (`:5`) · `Q.ins (:6)` · `Q.alt` (`:5`) · `Q.ns.x (:8–9)` · `Q.two`  (:8) · Q.bare (:8) "
-              "· `Q (:9)` · `Q.sp ace (:9)`\n")
+              "· `Q (:9)` · `Q.sp ace (:9)` · `Q.sp ace` (:9) · `Q.sp ace` (`:9`)\n")
     with tempfile.TemporaryDirectory() as d:                     # DONE per group · a run-on list (salt #626's read)
         g = lambda *a: git(d, *a)
         g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
