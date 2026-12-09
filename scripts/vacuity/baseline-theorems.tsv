@@ -5286,7 +5286,6 @@ tyHash	name
 619058695	Salt.MR.capfloor_floor3_numeric_h_L
 2854022836	Salt.MR.capfloor_floor4
 3550222289	Salt.MR.capfloor_floor4_LH
-890258788	Salt.MR.capfloor_floor4_of_design
 1868670974	Salt.MR.capfloor_floor4_of_pos
 1777802938	Salt.MR.capfloor_floor4_of_regimeWin
 3202297127	Salt.MR.capfloor_floor4_of_regimeWin_LH_L
@@ -5480,8 +5479,6 @@ tyHash	name
 2047260377	Salt.MR.chi_Llower_trivial
 1157644770	Salt.MR.chi_cpow_re
 2613791618	Salt.MR.chi_euler_osc_bridge
-4212038164	Salt.MR.chi_floor_real_door
-3566269802	Salt.MR.chi_floor_real_door_12
 1146199159	Salt.MR.chi_floor_real_door_w
 1161312229	Salt.MR.chi_inv_eq_conj_chi
 4224736259	Salt.MR.chi_peel_sum_bound
@@ -6302,7 +6299,6 @@ tyHash	name
 4223358539	Salt.MR.eps_pool_at_decayPool
 3771851260	Salt.MR.eps_pool_const_pos
 476382895	Salt.MR.eps_pool_const_pos_at_socket
-3005172854	Salt.MR.eps_pool_const_pos_at_socket_flat
 3205221961	Salt.MR.eps_pool_of_threshold
 2277236321	Salt.MR.eq26
 2838143697	Salt.MR.eq26_carrier_hrange
@@ -6837,7 +6833,6 @@ tyHash	name
 2828620587	Salt.MR.hTwo_meets_kernel_binder
 1336770788	Salt.MR.hTwo_pos
 1890498297	Salt.MR.hUG_balance
-3739102771	Salt.MR.hUG_balance_beats_door
 73489917	Salt.MR.hUG_exit_of_branches
 704478667	Salt.MR.hU_balance
 4291419783	Salt.MR.hU_balance_beats_door
@@ -7932,11 +7927,7 @@ tyHash	name
 2131829158	Salt.MR.m4_freeBlockSup_of_chiSummed_L
 1524024951	Salt.MR.m4_freeBlockSup_of_chiSummed_L_gk
 1400437427	Salt.MR.m4_freeBlockSup_of_chiSummed_gk
-592054095	Salt.MR.m4_freeShiftBlock_at
 334998998	Salt.MR.m4_freeShiftBlock_at_AZ
-770936664	Salt.MR.m4_freeShiftBlock_at_L
-1325936087	Salt.MR.m4_freeShiftBlock_at_L_gk
-1244644519	Salt.MR.m4_freeShiftBlock_at_gk
 18815931	Salt.MR.m4_fuse_ceil_at_sock
 1963162407	Salt.MR.m4_fuse_gate4_at_sock
 634053922	Salt.MR.m4_fuse_hband_of_bandBase

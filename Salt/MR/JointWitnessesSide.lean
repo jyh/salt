@@ -27,9 +27,16 @@ import Salt.MR.MRTSummandSupply
 import Salt.MR.MRTPropA3Vacuity
 import Salt.MR.V7A
 import Salt.MR.StrideDoorAllGrades
+import Salt.MR.DoorFloor1500
+import Salt.MR.FlatConsumers
+import Salt.MR.USetGradedBalance
+import Salt.MR.M4BaseNarrow
+import Salt.MR.M4RowAssemblyLinear
+import Salt.MR.MomentsA2
+import Salt.MR.S12Compose
 
 /-!
-# Joint points for twenty-one theorems with side hypotheses (O114)
+# Joint points for thirty theorems with side hypotheses (O114)
 
 Each theorem below takes one hypothesis bundle that the corpus already inhabits, plus one to
 four side hypotheses. Each `…_at` USES the theorem at a point where the bundle and the side
@@ -56,9 +63,15 @@ the hypotheses are jointly satisfiable, and nothing more.
 | `chi_floor_real_uniform` | `l1LowerEffective_goldenGate`: `c = log((3+√5)/2) ≤ 1`, `A = 5/2` |
 | `mrtA3_first_summand_le_of_bands_ambient`, `_of_floor` | `mrtBands_witness` (`η = 1/12`) |
 | `strideDoor_zero_level_g12b` | `strideDoorAllGradesW_holds`, `a = h = 1`, `b = 0`, `A₀ = 0` |
+| `chi_floor_real_door`, `_12` | `l1LowerEffective_goldenGate`, `ε = 1` |
+| `capfloor_floor4_of_design` | the frame socket, `N_d = A`, `K_s = 1`, `A_d = 0` |
+| `eps_pool_const_pos_at_socket_flat` | the frame socket, `ρ = 1`, `ε = θ₂₉₃ − 1/500` |
+| `hUG_balance_beats_door` | `tannGate_witness`, the empty polynomial `N = 0`, `ε = 0` |
+| `m4_freeShiftBlock_at` ×4 | the constant row datum `4`, `M = H = q = 1`, `L = A = 4`, `B = 0` |
 
-The first eleven rows are O114 row 536, the last ten row 537. Some points are degenerate on
-purpose. At `x = 0` the window of `neutrality_rate` is empty, so its budget reads `0 ≤ 0`. At
+The first eleven rows are O114 row 536, the next ten row 537, the last nine row 538. Some
+points are degenerate on purpose. At `N = 0` the polynomial of `hUG_balance_beats_door` is the
+empty sum. At `x = 0` the window of `neutrality_rate` is empty, so its budget reads `0 ≤ 0`. At
 `z = 1` the primorial is `1`, so the coprimality side hypothesis of
 `zRough_oddOmega_infinite_of_affSupply_primorial` holds for every `r`. At `B₅ = 0` the arc
 denominator `(log H)^{B₅}` is `1`. Each shows only that the hypothesis set is not empty.
@@ -441,6 +454,105 @@ theorem strideDoor_zero_level_g12b_at :
   strideDoor_zero_level_g12b strideDoorAllGradesW_holds 1 0 1 one_pos one_pos one_pos
     (by norm_num) 0
 
+/-! ## Row 538: the real-character floor at the door, `ε = 1` -/
+
+/-- `chi_floor_real_door` USED at `l1LowerEffective_goldenGate`, `ε = 1`. -/
+theorem chi_floor_real_door_at :
+    type_of% (chi_floor_real_door (ε := 1) golden_log_pos golden_log_le_one (by norm_num) one_pos
+      l1LowerEffective_goldenGate) :=
+  chi_floor_real_door (ε := 1) golden_log_pos golden_log_le_one (by norm_num) one_pos
+    l1LowerEffective_goldenGate
+
+/-- `chi_floor_real_door_12` USED at `l1LowerEffective_goldenGate`, `ε = 1`. -/
+theorem chi_floor_real_door_12_at :
+    type_of% (chi_floor_real_door_12 (ε := 1) golden_log_pos golden_log_le_one (by norm_num)
+      one_pos l1LowerEffective_goldenGate) :=
+  chi_floor_real_door_12 (ε := 1) golden_log_pos golden_log_le_one (by norm_num)
+    one_pos l1LowerEffective_goldenGate
+
+/-! ## Row 538: two more socket rows at the frame socket -/
+
+/-- `log log H₋ ≥ 50` in the frame regime. -/
+theorem frame_loglog_Hlo_ge : 50 ≤ Real.log (Real.log ((frameRegime.Hlo : ℕ) : ℝ)) :=
+  (regime_Hfloor_of_loglogFloor50 frame_loglogFloor50).2
+
+/-- `capfloor_floor4_of_design` USED at the frame socket, `N_d = A`, `T_ann = N_d/2^j`,
+`K_s = 1`, `A_d = 0`. -/
+theorem capfloor_floor4_of_design_at :
+    type_of% (capfloor_floor4_of_design (Ks := 1) (Ad := 0) frame_loglogFloor50 frame_socket
+      le_rfl le_rfl one_pos (by linarith [frame_loglog_Hlo_ge]) (by norm_num)) :=
+  capfloor_floor4_of_design (Ks := 1) (Ad := 0) frame_loglogFloor50 frame_socket
+    le_rfl le_rfl one_pos (by linarith [frame_loglog_Hlo_ge]) (by norm_num)
+
+/-- `eps_pool_const_pos_at_socket_flat` USED at the frame socket, `ρ = 1`,
+`ε = θ₂₉₃ − 1/500`. -/
+theorem eps_pool_const_pos_at_socket_flat_at :
+    type_of% (eps_pool_const_pos_at_socket_flat (ρ := 1) (ε := theta293 - 1 / 500)
+      frame_loglogFloor50 frame_socket one_pos frame_loglog_Hlo_ge frame_htow
+      (by norm_num) le_rfl) :=
+  eps_pool_const_pos_at_socket_flat (ρ := 1) (ε := theta293 - 1 / 500)
+    frame_loglogFloor50 frame_socket one_pos frame_loglog_Hlo_ge frame_htow
+    (by norm_num) le_rfl
+
+/-! ## Row 538: the graded balance at the empty polynomial -/
+
+/-- At `N = 0` the Dirichlet polynomial is the empty sum, so the integral is `0`. -/
+theorem hUG_zero_integral :
+    (∫ t in (seamAnn (Real.exp 1024) (Real.exp 1024 / 1024) \ seamBall (Real.exp 1024) 0) ∩
+        UsetG (fun _ => (0 : ℂ)) (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) 0,
+        ‖spoly 0 (fun _ => (0 : ℂ)) t‖ ^ 2)
+      ≤ 2 * ((Real.exp 1024 / 1024 / Real.exp 1024 + 1)
+        * (Real.log (Real.exp 1024)) ^ (-theta293 + 0)) := by
+  have h0 : ∀ t : ℝ, spoly 0 (fun _ => (0 : ℂ)) t = 0 := fun t => by simp [spoly]
+  simp only [h0, norm_zero]
+  rw [Real.log_exp]
+  have hz : ∫ _t in (seamAnn (Real.exp 1024) (Real.exp 1024 / 1024) \
+      seamBall (Real.exp 1024) 0) ∩
+        UsetG (fun _ => (0 : ℂ)) (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) 0,
+        (0 : ℝ) ^ 2 = 0 := by simp
+  rw [hz]
+  positivity
+
+/-- `hUG_balance_beats_door` USED at `tannGate_witness`, the empty polynomial (`N = 0`),
+`ε = 0`. -/
+theorem hUG_balance_beats_door_at :
+    type_of% (hUG_balance_beats_door (fun _ => 0) (fun _ => 0) 0 (fun _ => 0) (fun _ => 0)
+      (fun _ => 0) (fun _ => 0) 0 (Real.exp 1024) (Real.exp 1024 / 1024) 0 0 (by norm_num)
+      (by rw [Real.log_exp]; norm_num) (Real.exp_pos 1024) tannGate_witness hUG_zero_integral) :=
+  hUG_balance_beats_door (fun _ => 0) (fun _ => 0) 0 (fun _ => 0) (fun _ => 0)
+    (fun _ => 0) (fun _ => 0) 0 (Real.exp 1024) (Real.exp 1024 / 1024) 0 0 (by norm_num)
+    (by rw [Real.log_exp]; norm_num) (Real.exp_pos 1024) tannGate_witness hUG_zero_integral
+
+/-! ## Row 538: the free shift block at the constant row datum `4` -/
+
+/-- `m4_freeShiftBlock_at` USED at `m4RowDatumAt_four`, `M = H = q = 1`, `L = A = 4`, `B = 0`. -/
+theorem m4_freeShiftBlock_at_at :
+    type_of% (m4_freeShiftBlock_at (B := 0) (by norm_num) le_rfl (by norm_num)
+      (m4RowDatumAt_four 1 1 4 (1 : DirichletCharacter ℂ 1) 4)) :=
+  m4_freeShiftBlock_at (B := 0) (by norm_num) le_rfl (by norm_num)
+    (m4RowDatumAt_four 1 1 4 (1 : DirichletCharacter ℂ 1) 4)
+
+/-- `m4_freeShiftBlock_at_gk` USED at the same point, `K = 1`. -/
+theorem m4_freeShiftBlock_at_gk_at :
+    type_of% (m4_freeShiftBlock_at_gk 1 (B := 0) (by norm_num) le_rfl (by norm_num)
+      (m4RowDatumAt_gk_four 1 1 1 4 (1 : DirichletCharacter ℂ 1) 4)) :=
+  m4_freeShiftBlock_at_gk 1 (B := 0) (by norm_num) le_rfl (by norm_num)
+    (m4RowDatumAt_gk_four 1 1 1 4 (1 : DirichletCharacter ℂ 1) 4)
+
+/-- `m4_freeShiftBlock_at_L` USED at the same point. -/
+theorem m4_freeShiftBlock_at_L_at :
+    type_of% (m4_freeShiftBlock_at_L (B := 0) (by norm_num) le_rfl (by norm_num)
+      (m4RowDatumAt_L_four 1 1 4 (1 : DirichletCharacter ℂ 1) 4)) :=
+  m4_freeShiftBlock_at_L (B := 0) (by norm_num) le_rfl (by norm_num)
+    (m4RowDatumAt_L_four 1 1 4 (1 : DirichletCharacter ℂ 1) 4)
+
+/-- `m4_freeShiftBlock_at_L_gk` USED at the same point, `K = 1`. -/
+theorem m4_freeShiftBlock_at_L_gk_at :
+    type_of% (m4_freeShiftBlock_at_L_gk 1 (B := 0) (by norm_num) le_rfl (by norm_num)
+      (m4RowDatumAt_L_gk_four 1 1 1 4 (1 : DirichletCharacter ℂ 1) 4)) :=
+  m4_freeShiftBlock_at_L_gk 1 (B := 0) (by norm_num) le_rfl (by norm_num)
+    (m4RowDatumAt_L_gk_four 1 1 1 4 (1 : DirichletCharacter ℂ 1) 4)
+
 end Salt.MR
 
 #audit_axioms Salt.MR.TannGate_mono_at Salt.MR.neutrality_rate_at
@@ -457,3 +569,9 @@ end Salt.MR
   Salt.MR.nearRatTight_dilate_door_at Salt.MR.chi_floor_real_uniform_at
   Salt.MR.mrtA3_first_summand_le_of_bands_ambient_at Salt.MR.mrtA3_first_summand_le_of_floor_at
   Salt.MR.strideDoor_zero_level_g12b_at
+
+#audit_axioms Salt.MR.chi_floor_real_door_at Salt.MR.chi_floor_real_door_12_at
+  Salt.MR.capfloor_floor4_of_design_at Salt.MR.eps_pool_const_pos_at_socket_flat_at
+  Salt.MR.hUG_balance_beats_door_at Salt.MR.m4_freeShiftBlock_at_at
+  Salt.MR.m4_freeShiftBlock_at_gk_at Salt.MR.m4_freeShiftBlock_at_L_at
+  Salt.MR.m4_freeShiftBlock_at_L_gk_at
