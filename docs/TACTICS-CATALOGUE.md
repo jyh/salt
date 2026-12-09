@@ -1,8 +1,8 @@
 # THE TACTICS CATALOGUE — by machine (O13 item 4)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/tactics_catalogue.py` · staleness gate: `python3 scripts/tactics_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `be07e1ba` · source digest `158e3797f95197ed` (the same digest as items 1–3).
-> Receipt: files 1465 · decls 24452 · with_body 24452 · tactic_lines 305114 · runs 35976 · blocks 1107.
+> Base: last commit touching `Salt/` = `8f7affdc` · source digest `bd4a8a5bb7758002` (the same digest as items 1–3).
+> Receipt: files 1465 · decls 24449 · with_body 24449 · tactic_lines 305096 · runs 35974 · blocks 1107.
 
 ## LIMITS (read before any number below)
 
@@ -100,15 +100,15 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 
 ## 2. Tactic usage (first token of each tactic line)
 
-305114 tactic lines. Top 30:
+305096 tactic lines. Top 30:
 
 | # | tactic | lines | share |
 |---:|---|---:|---:|
-| 1 | `have` | 132847 | 43.5% |
-| 2 | `rw` | 49206 | 16.1% |
-| 3 | `exact` | 17804 | 5.8% |
-| 4 | `intro` | 14093 | 4.6% |
-| 5 | `refine` | 12819 | 4.2% |
+| 1 | `have` | 132843 | 43.5% |
+| 2 | `rw` | 49202 | 16.1% |
+| 3 | `exact` | 17803 | 5.8% |
+| 4 | `intro` | 14092 | 4.6% |
+| 5 | `refine` | 12818 | 4.2% |
 | 6 | `linarith` | 10453 | 3.4% |
 | 7 | `obtain` | 9363 | 3.1% |
 | 8 | `calc` | 7802 | 2.6% |
@@ -120,11 +120,11 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | 14 | `exact_mod_cast` | 2418 | 0.8% |
 | 15 | `rcases` | 2143 | 0.7% |
 | 16 | `ring` | 2065 | 0.7% |
-| 17 | `push_cast` | 1964 | 0.6% |
+| 17 | `push_cast` | 1962 | 0.6% |
 | 18 | `field_simp` | 1866 | 0.6% |
 | 19 | `by_cases` | 1636 | 0.5% |
 | 20 | `rwa` | 1590 | 0.5% |
-| 21 | `norm_num` | 1565 | 0.5% |
+| 21 | `norm_num` | 1564 | 0.5% |
 | 22 | `omega` | 1262 | 0.4% |
 | 23 | `show` | 1258 | 0.4% |
 | 24 | `classical` | 1233 | 0.4% |
@@ -140,7 +140,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | family | tactic lines | top tactics |
 |---|---:|---|
 | circle method / Fourier | 2670 | `have` 941, `rw` 582, `refine` 201, `exact` 153, `intro` 135, `ring` 79, `simp` 72, `calc` 62 |
-| entropy decrement | 14765 | `have` 5863, `rw` 2614, `exact` 978, `intro` 566, `refine` 512, `simp` 463, `linarith` 425, `obtain` 364 |
+| entropy decrement | 14749 | `have` 5861, `rw` 2610, `exact` 977, `intro` 565, `refine` 511, `simp` 463, `linarith` 425, `obtain` 364 |
 | large sieve | 1719 | `have` 560, `rw` 379, `intro` 108, `refine` 104, `exact` 101, `simp` 56, `apply` 53, `calc` 48 |
 | Selberg/Brun sieve | 70057 | `have` 30109, `rw` 12019, `exact` 3801, `intro` 3254, `apply` 2296, `calc` 2267, `refine` 1701, `obtain` 1451 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 34648 | `have` 15436, `rw` 6432, `exact` 1866, `intro` 1430, `refine` 1413, `linarith` 1096, `calc` 1076, `set` 852 |
@@ -150,7 +150,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | Mertens / PNT-type | 3305 | `have` 1535, `rw` 558, `exact` 174, `linarith` 148, `intro` 127, `refine` 103, `apply` 93, `simp` 73 |
 | certificates / explicit numerics | 129 | `exact` 22, `rw` 22, `have` 13, `obtain` 10, `simp` 10, `refine` 8, `intro` 6, `rintro` 6 |
 | explog/lognum numeral tactic | 106 | `have` 33, `rw` 20, `exact` 15, `intro` 6, `filter_upwards` 5, `refine` 5, `nlinarith` 4, `calc` 3 |
-| Matomaki-Radziwill / Halasz (short intervals) | 117078 | `have` 52836, `rw` 16180, `exact` 6999, `refine` 6566, `intro` 5762, `linarith` 5301, `obtain` 5140, `calc` 2269 |
+| Matomaki-Radziwill / Halasz (short intervals) | 117076 | `have` 52834, `rw` 16180, `exact` 6999, `refine` 6566, `intro` 5762, `linarith` 5301, `obtain` 5140, `calc` 2269 |
 | (no family) | 28922 | `have` 11372, `rw` 5059, `exact` 1760, `intro` 1547, `obtain` 991, `refine` 983, `set` 911, `calc` 814 |
 
 ## 3. Macro candidates (repeated normalised tactic blocks)
