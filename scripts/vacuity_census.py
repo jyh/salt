@@ -461,15 +461,18 @@ def run_census(out: str, plants: bool, salt: bool, root: str = ROOT) -> int:
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         f.write(src)
     # Every Lean invocation on a fleet box goes through ../saltbuild.sh (the fleet lock and caps); CI
-    # has no wrapper and runs lake directly. The route is printed, as blueprint_lint does.
-    wrapper = os.path.normpath(os.path.join(root, os.pardir, "saltbuild.sh"))
-    if os.access(wrapper, os.X_OK):
+    # has no wrapper and runs lake directly. The route is printed, as blueprint_lint does. A LINKED
+    # WORKTREE with no wrapper beside it takes its MAIN checkout's (scripts/salt_route.py).
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from salt_route import lean_wrapper
+    wrapper = lean_wrapper(root)
+    if wrapper is not None:
         cmd = [wrapper, os.path.basename(scratch)]
         print(f"vacuity census: via {wrapper} in {root}")
     else:
         lake = os.path.expanduser("~/.elan/bin/lake")
         cmd = [lake if os.path.exists(lake) else "lake", "env", "lean", os.path.basename(scratch)]
-        print(f"vacuity census: via bare {cmd[0]} (no ../saltbuild.sh here; expected in CI)")
+        print(f"vacuity census: via bare {cmd[0]} (no ../saltbuild.sh beside this checkout or its main checkout; expected in CI)")
     t0 = time.monotonic()
     try:
         p = subprocess.run(cmd, cwd=root, capture_output=True, text=True)

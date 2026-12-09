@@ -23587,7 +23587,7 @@ and no statement was authored.**
   name grep for *A2*        finds only the S8 ladder (thm_a2', a2Level1, a2RowsSum, thm_a2_spine)
                             and ThmA2Open.lean — ⚠️ A DIFFERENT A2, the corpus's own S8 node
   A.2's distinctive term    (log h)^{1/3}/P₁^{1/6−η} appears only inside A.3's OWN statement
-                            (`MRTPropA3.lean:2816`, `:12`), never as an A.2 def
+                            (`MRTPropA3.lean:2725`, `:12`), never as an A.2 def
   the η binder              only in A.3's def (`:96`) — A.1 has none, and no third def carries it
   CONTROL                   `MRTThmA1` (`MRTThmA1.lean:120`) and `MRTPropA3` (`:92`) both resolve,
                             so the probe can find a stated spine node when one exists
@@ -23702,7 +23702,7 @@ FORM, AND IN ALL THREE CASES THE STATEMENT TYPECHECKS ANYWAY.***
 ⚖️ *Zero proof attempts spent on any of the three blocked lemmas — all priced by reading.*
 
 ### ⛔⛔⛔ CORRECTION 03:1x — **I FILED A4ii AS "CONSTANT-BLOCKED". IT IS WORSE: `MRTLemmaA4ii` IS REFUTED IN THE KERNEL.**
-`not_mrtLemmaA4ii : ¬ MRTLemmaA4ii` (`MRTPropA3.lean:1475`) — **a landed theorem**, witness `f ≡ 1`
+`not_mrtLemmaA4ii : ¬ MRTLemmaA4ii` (`MRTPropA3.lean:1480`) — **a landed theorem**, witness `f ≡ 1`
 with `t₁ = (log X)^{1/16}/2 + 1`, where `mrtM f X = 0` is attained at `s = 0` while
 `pretDistSq f (costwist t₁) X > 0`, **so that `t₁` is not a minimiser and `t₁` floats free.**
 The live object is **`MRTLemmaA4iiFixed`** (`:…`), which pins `t₁`:
@@ -24225,9 +24225,9 @@ that summand may have a different supplier, and **this seat has not censused its
 Stated so the design tier checks exactly one thing: **which term supplies the `1/50`.**
 
 ### ⚖️ AND THE HELM'S THREE ITEMS, MEASURED AT THE OBJECTS RATHER THAN QUOTED FROM MY BANK
-① `¬MRTLemmaA7` + `MRTLemmaA7Fixed` — ✅ **LANDED**: `not_mrtLemmaA7Statement` (`MRTPropA3:4187`,
-audited `Salt/MR/All.lean:8689`), `MRTLemmaA7Fixed`/`…Statement` (`:4142`/`:4152`).
-② A5 at `θ = 3/4` — ✅ **LANDED**: five constants `MRTPropA3:4316–4347`, audited `All.lean:8566–8570`.
+① `¬MRTLemmaA7` + `MRTLemmaA7Fixed` — ✅ **LANDED**: `not_mrtLemmaA7Statement` (`MRTPropA3:4064`,
+audited `Salt/MR/All.lean:8685`), `MRTLemmaA7Fixed`/`…Statement` (`:4142`/`:4152`).
+② A5 at `θ = 3/4` — ✅ **LANDED**: five constants `MRTPropA3:4193–4224`, audited `All.lean:8566–8570`.
 ③ W1-E3 port track — ✅ **WAVE B COMPLETE 08/25** (`45da8f7f`, five nodes, one attempt each). Its
 named residue is `GAP α`, `GAP A.1`, `GAP X`, the `6·MS H ≤ c` pricing line and `M4RowMeanSq_L` —
 **all class D or design-tier by the queue's own rows**, none at executor tier.
@@ -24500,7 +24500,7 @@ lands beside it. The def is not improvised; the conditional is flagged here for 
 ### 📥 09-01 — `zeta_neg_re_logDeriv_ge` is a STANDALONE DEPOSIT: true, kernel-clean, consumed by nothing
 DESK row AX, the PR #5/#6 review's second finding, recorded rather than wired — and the choice is
 the finding, not a shrug. `Salt.MR.zeta_neg_re_logDeriv_ge` (`ZetaNegLogDerivLower.lean:53`) is
-landed and audited (`Salt/MR/All.lean:8640`, `[3 axioms]`); its ONLY appearances in the corpus are
+landed and audited (`Salt/MR/All.lean:8636`, `[3 axioms]`); its ONLY appearances in the corpus are
 its own declaration and that registry row — **zero consumers, zero docs mentions** (three search
 shapes, re-run at the bytes 09-01: the fully-qualified name, the `logDeriv_ge` substring, and
 `ZetaNegLogDerivLower` as an import). ⚠️ **The import shape is not silent and the count matters:**
@@ -25744,3 +25744,42 @@ What stands. The statements are true and unchanged (no statement was altered). W
 `K` satisfies them, so they say nothing of order 1 there; their class is "free where the pair set is
 nonempty", which none of the five classes names. The baseline lines keep `free`, with a comment line
 beside each naming this entry; the class is a reader's to change.
+
+## O114 VACUITY -- `DoorRowCarriedT0` is empty at `Kbox ≥ 0` and `Ccc ≥ 10⁻⁸` (2026-12-07)
+
+What is proved. `doorRowCarriedT0_empty` (`Salt/MR/T0RegisterEmpty.lean`): for every instance
+`(q, χ, M, X_d, j, B)` and every other constant, `0 ≤ Kbox → 1/10^8 ≤ Ccc → ¬ DoorRowCarriedT0 …`.
+Four of the register's conjuncts collide (`Λ = log log X`): the `ε`-window forces `Λ ≥ 6300`; the
+row sum `5760·(a2RowsSum M X_d + Ccc·(2/M)) ≤ (log X)^{−1/500}` forces `11520·Ccc ≤ M·e^{−Λ/500}`;
+the mask conjunct, with both door windows whole and sharp Mertens-2, forces `Dmask ≥ 2·log M`;
+`DoorRowT0Gates`' 700-threshold forces `Dmask ≤ Λ/700 − 4 − Kbox`. Witness at one point:
+`doorRowCarriedT0_empty_witness`.
+
+Where it bites, and where it does not. Nine statements hypothesize `DoorRowCarriedT0`, in three
+shapes. (a) Six export their constants (`∃ … Ccc … Kbox …, 0 < Ccc ∧ … ∧ 0 ≤ Kbox ∧ …`) and take the
+register under a `∀` over the window lengths `H`, the moduli, the blocks `i < k`, the characters,
+the lengths `doorRowFloor M ≤ j ≤ Nat.log 2 H` and the shifts: `m4_wave_closed_coprime_discharged`
+and its `_False` twin (`M4Collapse`), `m4_wave_closed_T0_discharged` (`M4T0Discharge`),
+`m4_rowDatum_dilated`, `m4_wave_collapsed` and its `_False` twin (`M4BaseNarrow`). Their exported
+constraints admit `Ccc := 1`, `Kbox := 0`, so none of them promises the small `Ccc` its proof uses.
+At those constants the `∀`-hypothesis is FALSE wherever its range is inhabited and TRUE WITH NO
+CONTENT where the range is empty; it carries content nowhere. The `j`-range is inhabited only when
+`Nat.log 2 H ≥ doorRowFloor M = M·Adoor M ≥ 2^36·M` for some `H` in range, and `k ≥ 1`; which
+regimes meet that, and whether another hypothesis forces it, is not read here. (b) One takes the
+dilated `∀` (`m4_rowDatum_dilated`'s form) with its constants universally bound:
+`m4_register_forces_endpoint_interval` (`M4Spine`). (c) Two take the register at one instance with
+`Ccc` universally bound: `doorRowCarriedT0_endpoint` (`M4Spine`) and the bridge
+`doorRowCarried_of_t0free` (`M4T0Discharge`). For (b) and (c) the lemma says their hypothesis is
+empty at `Kbox ≥ 0` and `Ccc ≥ 10⁻⁸` (on (b)'s inhabited ranges; `doorRowCarried_of_t0free` exports
+the first); elsewhere it says nothing.
+
+What is not covered. Eleven other registers are T0 forms. The `_gk`, `_L` and `_L_gk` twins carry
+the same ε-window, row sum, mask and 700-threshold conjuncts by reading (the `_gk` lines by
+needle). The eight pooled and joined registers (`DoorRowCarriedT0Pool`, `DoorRowCarriedT0Join` and
+their `_gk`, `_L`, `_L_gk` forms) differ on exactly the two conjuncts this proof uses: their
+`ε`-window keeps `8640 ≤ (log X)^ε` but drops `ε ≤ θ₂₉₃ − 1/500`, and their row sum is bounded by an
+inner `π₀`, not by `(log X)^{−1/500}` (`DoorRowCarriedT0Pool`, read). The lemma proves none of the
+eleven empty. The base register `DoorRowCarried` is not touched (its mask floor's factor is 32).
+
+What stands. No statement was altered. Re-stating a consumer (a constant bound, a smaller `Ccc`, a
+different threshold) is a statement change: Fable/human tier.

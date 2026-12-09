@@ -68,6 +68,7 @@ import Salt.HB.CrownWireHB
 import Salt.HB.CrownWireHBForms
 import Salt.HB.CrownTheorem1
 import Salt.HB.TailShells
+import Salt.HB.FreeWitnesses
 
 /-!
 # The Heath-Brown track (`HB`) — aggregate import

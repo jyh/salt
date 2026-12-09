@@ -30,68 +30,103 @@ Salt/Entropy/Chowla/StrideBridge.lean::h211_aff	last	positivity
 Salt/Entropy/Chowla/StrideBridge.lean::h211_aff_one_zero	last	positivity
 Salt/Entropy/Chowla/StrideReduce.lean::consumability_probe_aff	last	probe
 Salt/ExpSum/DerivTestK.lean::vdC_kth_derivative	last	ordinary
+# kernel: free by its witness alone, Salt/Goldbach/FreeWitnesses.lean::goldBVSum_isFree
 Salt/Goldbach/A1.lean::goldBVSum	last	free
+# kernel: free by its witness alone, Salt/Goldbach/FreeWitnesses.lean::goldBVSum_W_isFree
 Salt/Goldbach/A1W.lean::goldBVSum_W	last	free
+# kernel: free by its witness alone, Salt/Goldbach/FreeWitnesses.lean::goldA2_hBVagg_W_isFree
 Salt/Goldbach/A2W.lean::goldA2_hBVagg_W	last	free
+# kernel: free by its witness alone, Salt/Goldbach/FreeWitnesses.lean::goldTripleSum_le_cbar_final_isFree
 Salt/Goldbach/CountFinal.lean::goldTripleSum_le_cbar_final	last	free
 Salt/HB/CrownTheorem1.lean::hbEulerLog_tendsto	last	ordinary
 Salt/HB/Lemma7EF.lean::psiDefect_norm_le_of_ef	last	ordinary
 Salt/HB/Lemma7EF.lean::psiDefect_norm_le_rangeA	nested	ordinary
+# kernel: free by its witness alone, Salt/HB/FreeWitnesses.lean::S2_sub_S3_honestWindow_isFree
 Salt/HB/StarWindow.lean::S2_sub_S3_honestWindow	last	free
+# kernel: free by its witness alone, Salt/HB/FreeWitnesses.lean::S2_sub_S3_window_isFree
 Salt/HB/StarWindow.lean::S2_sub_S3_window	last	free
+# kernel: free by its witness alone, Salt/HB/FreeWitnesses.lean::hstar_honestWindow_isFree
 Salt/HB/StarWindow.lean::hstar_honestWindow	last	free
+# kernel: free by its witness alone, Salt/HB/FreeWitnesses.lean::hstar_window_isFree
 Salt/HB/StarWindow.lean::hstar_window	last	free
 Salt/HB/TailShells.lean::psiDefect_norm_le_raw	last	ordinary
+# kernel: free by its witness alone, Salt/MR/FreeWitnesses.lean::mrtA4ii_far_mid34_unconditional_isFree
 Salt/MR/A4FMidRange.lean::mrtA4ii_far_mid34_unconditional	last	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnesses.lean::mrtA4ii_far_mid_unconditional_isFree
 Salt/MR/A4FMidRange.lean::mrtA4ii_far_mid_unconditional	last	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnesses.lean::pretDistSq_principal_eval_isFree
 Salt/MR/Dist.lean::pretDistSq_principal_eval	last	free
+# kernel: free by its witnesses alone, Salt/MR/FreeWitnessesNested.lean::dist_split_A4_N2_final_isFree
 Salt/MR/DistWindow.lean::dist_split_A4_N2_final	nested	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnesses.lean::dist_split_A4_N2_windowed_isFree
 Salt/MR/DistWindow.lean::dist_split_A4_N2_windowed	last	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnesses.lean::lowerTail_le_isFree
 Salt/MR/DistWindow.lean::lowerTail_le	last	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnesses.lean::out_of_window_mass_le_isFree
 Salt/MR/DistWindow.lean::out_of_window_mass_le	last	free
 Salt/MR/FlatDoorStandoff.lean::s16_bandLaneWinL_holdsU_of_standoff	last	ordinary
 Salt/MR/FlatDoorStandoff.lean::xiCarveWidth_of_siegel_of_standoff	last	ordinary
+# kernel: free by its witnesses alone, Salt/MR/FreeWitnessesNested.lean::T1_head_supplied_joint_isFree
 Salt/MR/HExit.lean::T1_head_supplied_joint	nested	free
+# kernel: free by its witnesses alone, Salt/MR/FreeWitnessesNested.lean::T1_head_wire_isFree
 Salt/MR/HExit.lean::T1_head_wire	nested	free
+# kernel: free by its witnesses alone, Salt/MR/FreeWitnessesNested.lean::prop21_unconditional_clean_isFree
 Salt/MR/HExit.lean::prop21_unconditional_clean	nested	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnessesRamp.lean::prop21_unconditional_final_isFree
 Salt/MR/HExit.lean::prop21_unconditional_final	last	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnessesRamp.lean::prop21_unconditional_isFree
 Salt/MR/HalaszIdentity.lean::prop21_unconditional	last	free
 # kernel: free by its witnesses alone (where its multipliers are 0, crossKer is 0 by its own shape), Salt/MR/FreeWitnessesCross.lean::crossKer_grade_decayed_isFree
 Salt/MR/HeadGrade.lean::crossKer_grade_decayed	last	free
 Salt/MR/HeadGrade.lean::head_second_moment_grade	last	free
 Salt/MR/HeadGrade.lean::head_second_moment_grade_low	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own factor), Salt/MR/FreeWitnessesGrade.lean::offdiag_widthA_final_isFree
 Salt/MR/HeadGrade.lean::offdiag_widthA_final	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own factor), Salt/MR/FreeWitnessesGrade.lean::offdiag_widthA_final_low_isFree
 Salt/MR/HeadGrade.lean::offdiag_widthA_final_low	last	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnesses.lean::mrtA4ii_far_of_named_splitting_isFree
 Salt/MR/MRTPropA3.lean::mrtA4ii_far_of_named_splitting	last	free
 Salt/MR/PortAssembly.lean::halaszPrimesChiGated_of_price	last	ordinary
 Salt/MR/PortAssembly.lean::halaszPrimesChiGated_of_price_of	last	ordinary
 Salt/MR/PortNonVacuous.lean::gates_jointly_satisfiable	last	ordinary
 Salt/MR/PortNonVacuous.lean::socket_nonvacuous	nested	ordinary
+# kernel: free by its witness alone, Salt/MR/FreeWitnessesRamp.lean::ramp_sliver_bound_isFree
 Salt/MR/RampSliver.lean::ramp_sliver_bound	last	free
 Salt/MR/S15Compose.lean::logChowla2_conditional	nested	free
 Salt/MR/S15Compose.lean::logChowla2_conditional_gk	nested	free
 Salt/MR/S16Uniform.lean::s16_bandLaneWinL_holds	last	ordinary
 Salt/MR/S16UniformLH.lean::s16_bandLaneWinLH_holds	last	ordinary
 Salt/MR/S16UniformLH.lean::s16_bandLaneWinLH_holdsU	last	ordinary
+# kernel: free by its witness alone, Salt/MR/FreeWitnessesRamp.lean::rampSliverMass_bound_unconditional_isFree
 Salt/MR/ShortIntervalPsi.lean::rampSliverMass_bound_unconditional	last	free
 Salt/MR/StrideDoorAllGrades.lean::strideDoor_zero_level_flat	last	ordinary
 Salt/MR/V7B.lean::halaszPrimesChiGated_of_price_floored	last	ordinary
+# kernel: free by its witness alone, Salt/MR/FreeWitnessesGrade.lean::crossKer_width_sigma_bound_isFree
 Salt/MR/WidthGrade.lean::crossKer_width_sigma_bound	last	free
+# kernel: free by its witness alone, Salt/MR/FreeWitnessesGrade.lean::crossKer_width_sigma_pin_isFree
 Salt/MR/WidthGrade.lean::crossKer_width_sigma_pin	last	free
 Salt/MR/WidthGrade.lean::head_second_moment_grade_low_width	last	free
 Salt/MR/WidthGrade.lean::head_second_moment_grade_width	last	free
 Salt/MR/WidthGrade.lean::line_moment_grade_low_width	last	free
 Salt/MR/WidthGrade.lean::line_moment_grade_width	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_upper_of_isFree
 Salt/Maynard/CollisionQuantW.lean::S1_upper_of	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_upper_A1_isFree
 Salt/Maynard/Endgame.lean::S1_upper_A1	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_upper_tensor_isFree
 Salt/Maynard/Endgame.lean::S1_upper_tensor	last	free
 Salt/Maynard/Endgame.lean::s2CompatFormM_ge_cheb	last	free
 Salt/Maynard/Endgame.lean::s2CompatFormM_ge_sixteenth	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::abs_mainSum_le_isFree
 Salt/Maynard/Lemma53.lean::abs_mainSum_le	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::lemma53_isFree
 Salt/Maynard/Lemma53.lean::lemma53	last	free
 Salt/Maynard/Lemma53Rel.lean::lemma53_rel	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_trivial_error_le'_isFree
 Salt/Maynard/S1Bound.lean::S1_trivial_error_le'	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_upper_isFree
 Salt/Maynard/S1Bound.lean::S1_upper	last	free
+# kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_upperW_isFree
 Salt/Maynard/S1Bound.lean::S1_upperW	last	free
 Salt/Maynard/S2CompatEH.lean::abs_S2m_sub_compatMain_le_disc	last	free
 Salt/Maynard/S2MainLower.lean::s2main_lower	last	free

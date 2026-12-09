@@ -8539,7 +8539,6 @@ open Salt.Tactic in
   Salt.MR.mrtA3_T0_exponent
   Salt.MR.integral_inv_one_add_sq_le_one
   Salt.MR.mrtA7_factors_same_norm
-  Salt.MR.mrtA6_at_centre
   Salt.MR.mrtT0_subset_Icc
   Salt.MR.mrtT0_Icc_length
   Salt.MR.integral_inv_one_sub_sq_le_one
@@ -8549,7 +8548,6 @@ open Salt.Tactic in
   Salt.MR.mrtA3_T0_setIntegral_bound
   Salt.MR.measurableSet_mrtT0
   Salt.MR.mrtT0_mono_T
-  Salt.MR.mrtA3_T0_bound_of_A6
   Salt.MR.dpolyA_eq_dpolyS
   Salt.MR.dpolyA_l2_mvt
   Salt.MR.dpolyA_l2_mvt_Icc
@@ -8565,7 +8563,6 @@ open Salt.Tactic in
   Salt.MR.measurableSet_mrtT1
   Salt.MR.mrtT1_subset_Icc
   Salt.MR.integral_sq_le_of_pointwise_on_mrtT1
-  Salt.MR.mrtA3_band_bound_of_A6
   Salt.MR.bridge_side_conditions_of_mrtA3_hyps
   Salt.MR.mrtA3_ambient_excludes_degeneracies
   Salt.MR.mrtA3_first_term_of_Pseq1_zero
@@ -8598,7 +8595,6 @@ open Salt.Tactic in
   Salt.MR.theta_lift_grade_at_log_two_still_weaker
   Salt.MR.b4_grade_cannot_reach_a6_from_head
   Salt.MR.grade_cannot_reach_fiftieth_under_sigma_wall
-  Salt.MR.mrtPropA3_in_bridge_shape
   Salt.MR.mrtA6_inner_eq_sifted
   Salt.MR.mrtA6_F_sifted
   Salt.MR.renormalise_hyx_of_mrtT0
