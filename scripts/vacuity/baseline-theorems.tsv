@@ -8675,7 +8675,6 @@ tyHash	name
 760356718	Salt.MR.not_blockSmallG_witness
 713737455	Salt.MR.not_blockSmallG_witness_of_mem_UsetG
 730666124	Salt.MR.not_blockSmallG_witness_of_mem_UsetGChi
-790181552	Salt.MR.not_mem_bigXi_of_norm_lt
 3452442552	Salt.MR.not_squarefull_prime
 1911478283	Salt.MR.nuDens_apply
 3355919631	Salt.MR.nuDens_lt_one_of_prime
@@ -9155,7 +9154,6 @@ tyHash	name
 2176573692	Salt.MR.regimeShrinkX_stride_Hlo_L
 3952841880	Salt.MR.regimeShrinkX_stride_x_L
 1285396457	Salt.MR.regime_Hfloor_of_loglogFloor50
-2079847412	Salt.MR.regime_W_cap_of_floor
 775143824	Salt.MR.regime_W_headroom_of_H0door
 2180072457	Salt.MR.regime_W_headroom_of_H0door_1500
 1059034499	Salt.MR.regime_W_headroom_of_floor
@@ -9470,7 +9468,6 @@ tyHash	name
 2772189573	Salt.MR.s13_g2_jfloor_of_MSelect_L_gk
 2712198768	Salt.MR.s13_g2_jfloor_of_MSelect_gk
 2110064471	Salt.MR.s13_gate8
-457423618	Salt.MR.s13_gate8_L
 1672726066	Salt.MR.s13_gate8_L_gk
 368352288	Salt.MR.s13_gate8_L_gk_h_L
 699729277	Salt.MR.s13_gate8_L_gk_h_b9
@@ -12510,7 +12507,6 @@ tyHash	name
 3325392380	Salt.SW.rectBI_resPhi_dslope_div_eq
 2701107918	Salt.SW.rectBI_right_split
 3233673813	Salt.SW.rectBI_sub_of_edge_eq
-787992714	Salt.SW.rectBI_zeta_LFunction_kernel
 1363379240	Salt.SW.rectBI_zeta_mul
 1972079153	Salt.SW.rectBI_zeta_shift_mul
 2245631361	Salt.SW.rect_edge

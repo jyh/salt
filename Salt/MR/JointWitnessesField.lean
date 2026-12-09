@@ -300,6 +300,123 @@ theorem bilinearS_eq_sum_cells_at :
     (by norm_num [Salt.N7.HBForms.l₁, Salt.N7.HBForms.twin])
     (by norm_num [Salt.N7.HBForms.l₂, Salt.N7.HBForms.twin])
 
+/-! ## Four more, each needing a short argument
+
+`rectBI_zeta_LFunction_kernel` needs a character `χ ≠ 1`: the non-principal character mod `4` in
+`ℂ` takes `-1` at `3`. `not_mem_bigXi_of_norm_lt` holds at `ε = 1/2`, `H = 2`, where the prime
+window `(ε²H/2, ε²H] = (1/4, 1/2]` is empty, so the sum is `0`. `regime_W_cap_of_floor` needs
+`1250·log log H₋ ≤ log H₋`, which holds once `log H₋ ≥ 10^7` (`log u ≤ 2√u` and `√u ≥ 2500`).
+`s13_gate8_L` needs `12·Λ < 2^36·M·log 2` at `Λ = log log H₊`: take `M` above `Λ`. -/
+
+/-- The non-principal character mod `4`, in `ℂ`. -/
+noncomputable def chi4C : DirichletCharacter ℂ 4 := ZMod.χ₄.ringHomComp (Int.castRingHom ℂ)
+
+theorem chi4C_ne_one : chi4C ≠ 1 := by
+  intro h
+  have h3 := DFunLike.congr_fun h 3
+  have hu : IsUnit (3 : ZMod 4) := ⟨⟨3, 3, by decide, by decide⟩, rfl⟩
+  have hχ : ZMod.χ₄ (3 : ZMod 4) = -1 := by decide
+  rw [chi4C, MulChar.ringHomComp_apply, MulChar.one_apply hu, hχ] at h3
+  norm_num at h3
+
+theorem rectBI_zeta_LFunction_kernel_at :
+    type_of% (Salt.SW.rectBI_zeta_LFunction_kernel (N := 4) chi4C_ne_one (z := ⟨1 / 2, -1⟩)
+      (w := ⟨2, 1⟩) (x := 1) one_pos (show (0 : ℝ) < 1 / 2 by norm_num)
+      (show (1 / 2 : ℝ) < 1 by norm_num) (show (1 : ℝ) < 2 by norm_num)
+      (show (-1 : ℝ) < 0 by norm_num) (show (0 : ℝ) < 1 by norm_num)) :=
+  Salt.SW.rectBI_zeta_LFunction_kernel (N := 4) chi4C_ne_one (z := ⟨1 / 2, -1⟩) (w := ⟨2, 1⟩)
+    (x := 1) one_pos (show (0 : ℝ) < 1 / 2 by norm_num) (show (1 / 2 : ℝ) < 1 by norm_num)
+    (show (1 : ℝ) < 2 by norm_num) (show (-1 : ℝ) < 0 by norm_num) (show (0 : ℝ) < 1 by norm_num)
+
+/-- At `ε = 1/2`, `H = 2` the prime window is empty, so the exponential sum is `0`. -/
+theorem expSum_half_two (α : ℝ) : expSum (1 / 2) 2 α = 0 := by
+  have hemp : Salt.Entropy.Chowla.primeWindow (1 / 2) 2 = ∅ :=
+    primeWindow_eq_empty_of_lt_two (by norm_num)
+  haveI : IsEmpty (Salt.Entropy.Chowla.primeWindow (1 / 2) 2) := Finset.isEmpty_coe_sort.mpr hemp
+  simp [expSum]
+
+theorem not_mem_bigXi_of_norm_lt_at :
+    type_of% (not_mem_bigXi_of_norm_lt (eps := 1 / 2) (H := 2) (ξ := 0) (by
+      rw [expSum_half_two, norm_zero]
+      exact div_pos (by norm_num) (Real.log_pos (by norm_num)))) :=
+  not_mem_bigXi_of_norm_lt (eps := 1 / 2) (H := 2) (ξ := 0) (by
+    rw [expSum_half_two, norm_zero]
+    exact div_pos (by norm_num) (Real.log_pos (by norm_num)))
+
+theorem wcapFloor_exists : ∃ F : ℕ, Real.exp (10 ^ 7) ≤ (F : ℝ) := exists_nat_ge _
+
+/-- A floor with `log F ≥ 10^7`; `Classical.choose`, never a ceiling of `exp` inside a `ℕ` term. -/
+noncomputable def wcapFloor : ℕ := Classical.choose wcapFloor_exists
+
+theorem wcap_hthr : 1250 * Real.log (Real.log ((socketRegime wcapFloor).Hlo : ℝ))
+    ≤ Real.log ((socketRegime wcapFloor).Hlo : ℝ) := by
+  have hlo : wcapFloor ≤ (socketRegime wcapFloor).Hlo :=
+    (Classical.choose_spec
+      (chowlaRegime_exists_param_tower_45_hloCap (1 / 2) (by norm_num) (by norm_num) wcapFloor)).2.1
+  have hspec : Real.exp (10 ^ 7) ≤ (wcapFloor : ℝ) := Classical.choose_spec wcapFloor_exists
+  have hF : Real.exp (10 ^ 7) ≤ ((socketRegime wcapFloor).Hlo : ℝ) :=
+    hspec.trans (by exact_mod_cast hlo)
+  have hu : (10 : ℝ) ^ 7 ≤ Real.log ((socketRegime wcapFloor).Hlo : ℝ) := by
+    rw [← Real.log_exp ((10 : ℝ) ^ 7)]
+    exact Real.log_le_log (Real.exp_pos _) hF
+  set u := Real.log ((socketRegime wcapFloor).Hlo : ℝ)
+  have hu0 : 0 ≤ u := le_trans (by positivity) hu
+  have hs0 : 0 ≤ u ^ (1 / 2 : ℝ) := Real.rpow_nonneg hu0 _
+  have h1 : Real.log u ≤ 2 * u ^ (1 / 2 : ℝ) := by
+    have h := Real.log_le_rpow_div hu0 (show (0 : ℝ) < 1 / 2 by norm_num)
+    have he : u ^ (1 / 2 : ℝ) / (1 / 2) = 2 * u ^ (1 / 2 : ℝ) := by ring
+    linarith
+  have hsq : u ^ (1 / 2 : ℝ) * u ^ (1 / 2 : ℝ) = u := by
+    rw [← Real.rpow_add' hu0 (by norm_num)]; norm_num
+  have hs : (2500 : ℝ) ≤ u ^ (1 / 2 : ℝ) := by
+    by_contra hlt
+    have hlt' : u ^ (1 / 2 : ℝ) < 2500 := not_le.mp hlt
+    nlinarith
+  nlinarith
+
+theorem regime_W_cap_of_floor_at :
+    type_of% (regime_W_cap_of_floor (socketRegime wcapFloor) wcap_hthr) :=
+  regime_W_cap_of_floor (socketRegime wcapFloor) wcap_hthr
+
+theorem gate8M_exists :
+    ∃ M : ℕ, Real.log (Real.log (strideOneRegime.Hhi : ℝ)) ≤ (M : ℝ) := exists_nat_ge _
+
+/-- A door above `log log H₊` of `strideOneRegime`. -/
+noncomputable def gate8M : ℕ := Classical.choose gate8M_exists + 1
+
+theorem gate8_hgate : 12 * Real.log (Real.log (strideOneRegime.Hhi : ℝ))
+    < ((AdoorL gate8M : ℕ) : ℝ) * Real.log 2 := by
+  have hM : Real.log (Real.log (strideOneRegime.Hhi : ℝ)) + 1 ≤ (gate8M : ℝ) := by
+    have := Classical.choose_spec gate8M_exists
+    simp only [gate8M, Nat.cast_add, Nat.cast_one]
+    linarith
+  have hHhi : (4000000 : ℝ) ≤ (strideOneRegime.Hhi : ℝ) := by
+    exact_mod_cast strideOneRegime.hHlo_floor.trans strideOneRegime.hHlohi
+  have he : Real.exp 1 ≤ (strideOneRegime.Hhi : ℝ) := by
+    have := Real.exp_one_lt_d9
+    linarith
+  have hL : 0 ≤ Real.log (Real.log (strideOneRegime.Hhi : ℝ)) := by
+    apply Real.log_nonneg
+    rw [← Real.log_exp 1]
+    exact Real.log_le_log (Real.exp_pos 1) he
+  have hlog2 : (1 / 2 : ℝ) < Real.log 2 := by
+    have := Real.log_two_gt_d9
+    linarith
+  have hM0 : (0 : ℝ) ≤ (gate8M : ℝ) := Nat.cast_nonneg _
+  have hML : (gate8M : ℝ) / 2 ≤ (gate8M : ℝ) * Real.log 2 := by nlinarith
+  have hA : ((AdoorL gate8M : ℕ) : ℝ) = 2 ^ 36 * (gate8M : ℝ) := by
+    rw [AdoorL]; push_cast; ring
+  rw [hA]
+  nlinarith
+
+theorem s13_gate8_L_at :
+    type_of% (s13_gate8_L (R := strideOneRegime) (M := gate8M)
+      (Λ := Real.log (Real.log (strideOneRegime.Hhi : ℝ))) le_rfl gate8_hgate strideOneRegime.Hlo
+      le_rfl strideOneRegime.hHlohi) :=
+  s13_gate8_L (R := strideOneRegime) (M := gate8M)
+    (Λ := Real.log (Real.log (strideOneRegime.Hhi : ℝ))) le_rfl gate8_hgate strideOneRegime.Hlo
+    le_rfl strideOneRegime.hHlohi
+
 #audit_axioms Salt.MR.regimeEnlargeX_x_at Salt.MR.regimeEnlargeX_omega_at
   Salt.MR.regimeEnlargeX_eps_at Salt.MR.regimeEnlargeX_Hlo_at Salt.MR.regimeEnlargeX_Hhi_at
   Salt.MR.regimeFlatEnlargeX_Hlo_at Salt.MR.regimeFlatEnlargeX_Hhi_at
@@ -317,6 +434,7 @@ theorem bilinearS_eq_sum_cells_at :
   Salt.MR.norm_sum_Icc_cpow_neg_le_at Salt.MR.norm_dhDetectorShift_ge_at
   Salt.MR.jutilaDetector_mellin_at Salt.MR.dhLSeries_identity_at
   Salt.MR.bilinearS_eq_zero_of_le₁_at Salt.MR.bilinearS_eq_zero_of_le₂_at
-  Salt.MR.bilinearS_eq_sum_cells_at
+  Salt.MR.bilinearS_eq_sum_cells_at Salt.MR.rectBI_zeta_LFunction_kernel_at
+  Salt.MR.not_mem_bigXi_of_norm_lt_at Salt.MR.regime_W_cap_of_floor_at Salt.MR.s13_gate8_L_at
 
 end Salt.MR
