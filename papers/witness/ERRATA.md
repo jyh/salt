@@ -175,3 +175,110 @@ and 39 from August. The same count at the flagship's `514fd3c5` reproduces its F
 
 (Copies, measured 2026-12-08: the same sentence is the flagship's F33, corrected in the flagship's errata on 2026-10-25 and
 not carried here then; the Zenodo record's description, `pi-overview-draft.md` and `ARXIV-PACKAGE.md` do not state it.)
+
+**W9. :1457–1459, the end of §sec:limit (and W3's corrected text)**. The sentence:
+```text
+The wall the campaign met in July, and did not pass, is the only hypothesis left standing inside the statement: Siegel's
+ineffective constant, named twice.
+```
+
+Corrected:
+```text
+The wall the campaign met in July, and did not pass, is the only hypothesis left standing inside the statement: the
+Siegel obstruction, met twice, as Siegel's ineffective constant in the rider $e^{-100} \le K_s$ and as an
+extreme-value minimum, not effective in $q$, in the cushion.
+```
+
+W3's corrected text, likewise:
+```text
+\S\ref{sec:limit} removes the two windows first; what survives every removal is the Siegel obstruction, carried by
+the rider $e^{-100} \le K_s$ (Siegel's ineffective constant) and by the cushion (an extreme-value minimum not
+effective in $q$).
+```
+
+(Read 2026-12-09 at salt main `ec3185d6`. `logChowla2_ineffective_v6` (`Salt/MR/RegisterCompose.lean:322`) carries both
+as hypotheses inside its statement. `Ks` is minted at one site, `siegel_real_carve` (`Salt/MR/PortAssembly.lean:1211`),
+whose proof builds it from `Salt.SW.siegel_theorem`'s constant, obtained at :1216; the `Ks` trace in
+`Salt/MR/All.lean:7910–7911` names that site, and W5's note follows the same chain. The manuscript names
+`LFunction_band_lower` for the cushion's third leg (:1436, and the table row at :1723–1724), at `SiegelArm.lean:161`,
+its line at the manuscript's commit `37839339`; at main it is `Salt/MR/SiegelArm.lean:172`. That declaration applies the
+extreme-value theorem on a compact box and uses no Siegel input. Its docstring says the minimum "is NOT effective in
+`q`: that, and only that, is where Siegel's ineffective constant would enter". So the two places carry two different
+constants, as W5 found for :1437–1439, and "named twice" counted one constant where there are two. The abstract
+(:137–138), :297 and :1423 say "the Siegel obstruction" and "one obstruction", and they stand, because both places meet
+that obstruction; so does the row label "Siegel leg" in Appendix A (:1723). Copies, measured 2026-12-09: the "constant"
+form occurs only here and in W3's corrected text. `pi-overview-draft.md` and the Zenodo record's description carry the
+abstract's "obstruction" sentence. The dated records `docs/blueprints/flags.md` and
+`docs/exploration/summit-dossier-0802.md` say "the Siegel obstruction, named twice", and are left as written. Not
+affected: the corollary's statement, both hypotheses, and every Lean name.)
+
+**W10. :1005–1009, §sec:pearl-hyp's outer hypothesis (and :1291–1293 in §sec:chain, :1549–1553 in §sec:method)**. The
+sentence:
+```text
+It is not of Siegel genre: the constant is effective, and a trace of every existential hop that mints it puts it at
+$\log C_{\mathrm{band}} \approx 22\,661$, dominated by a literal double-exponential threshold in the zero-free-region
+lane. So the numeral $40$ is not payable as stated.
+```
+
+Corrected:
+```text
+It is not of Siegel genre: the constant is effective. A trace of every existential hop that mints it puts it at
+$\log C_{\mathrm{band}} \approx 22\,661$, dominated by a literal double-exponential threshold in the zero-free-region
+lane, at a floor $\delta \ge 7.7\cdot10^{-16}$ on one compactness minimum in the $\zeta$ row. The corpus does not prove
+that floor, and the route it has priced for that minimum, which is not built, would reach a far smaller one, so
+$22\,661$ is a lower estimate of the value a trace at a proven floor would give. Either way the numeral $40$ is not
+payable as stated.
+```
+
+:1291–1293. The sentence:
+```text
+The band constant is $A$-free and $K$-free, a property that Step 4 will need in the stronger form of one witness
+$A_{\mathrm{win}} \approx 3.5\cdot10^{4}$ serving every lever.
+```
+
+Corrected:
+```text
+The band constant is $A$-free and $K$-free, a property that Step 4 will need in the stronger form of one witness
+$A_{\mathrm{win}}$ serving every lever ($3.5\cdot10^{4}$ at the traced $22\,661$, which \S\ref{sec:pearl-hyp} records
+as a lower estimate).
+```
+
+:1549–1553. The sentence:
+```text
+The band-lane constant is carried as a hypothesis whose stated numeral, $\log C_{\mathrm{band}} \le 40$, is not
+payable as stated: the trace of every existential hop that mints it puts it near $22\,661$, and \S\ref{sec:limit}
+records what the window that replaced it costs.
+```
+
+Corrected:
+```text
+The band-lane constant is carried as a hypothesis whose stated numeral, $\log C_{\mathrm{band}} \le 40$, is not
+payable as stated: the trace of every existential hop that mints it puts it at $22\,661$, a lower estimate
+(\S\ref{sec:pearl-hyp}), and \S\ref{sec:limit} records what the window that replaced it costs.
+```
+
+(Read 2026-12-09 at salt main `ec3185d6`. The trace is `docs/exploration/cmu-hunt-0802.md`, which calls 22 661 its
+"honest ceiling on the constant the chain actually produces" (:4–5). Its §2 names two leaves in the ζ row that are
+minima on a compact set and sit under a division, and says "floors ε₀ ≥ 1.9e-5 and δ ≥ 7.7e-16 make them vanish into
+existing literals — but without floors, no numeric discharge at any A". The ε₀ floor is now proven:
+`Salt/SW/EpsilonZero.lean` §6 gives ε₀ = 2·10⁻⁵. The δ floor is not. `EpsilonZero.lean` §5 floors two of the three
+pieces of the `Zc_patch_lower` rectangle and takes the third, the band `{a ≤ Re z ≤ 2, |Im z| ≤ 2, ‖z − 1‖ ≥ 1/5}`, as
+a hypothesis (`Zc_patch_lower_of_band`, :413). The flag that landed it (`docs/blueprints/flags.md:19879`) says the
+7.7·10⁻¹⁶ "is what the constant WOULD need to vanish into existing literals, not what this proof technique yields". It
+estimates the floor its route (a), a "multi-wave" segment integration, would reach at "δ₀ ~ e^{−14000}", and :19881
+expects about e^{−13000} after the ε₀ sharpening. `docs/exploration/one-wall-scout-dossier-0805.md` F3 (:15–16) finds
+that estimate "wrong by a factor ~25 in the exponent" (its 757 is a Borel–Carathéodory constant, not a zero count) and
+re-prices the route at "log(1/δ₀) ≈ 485". No floor on the band is proven, and each of these estimates lies far below
+7.7·10⁻¹⁶ ≈ e^{−34.8}; the corrected sentence states the direction and no estimate. δ sits under a division in
+`zeta_inv_shallow`'s constant, so a smaller floor gives a larger $C_{\mathrm{band}}$; the dossier's :208 prices the
+δ-leaf's entry into that constant at about 530 and asks for the rest of the hop to $C_{\mathrm{band}}$ to be priced,
+and it has not been. "Effective" stands: the flag calls its route "explicit, effective". :1293's 3.5·10⁴ is
+(22 661 + 20)/0.64 = 35 439, the window's root at the traced figure (`Salt/MR/FlatFloorBump.lean:190`); in the Lean a
+`max` over the constant discharges the window, so no theorem depends on the number. Copies, measured 2026-12-09: in
+the manuscript, these three places only. The docstrings `Salt/MR/FlatFloorBump.lean:173` and :190,
+`Salt/MR/RiderTrace.lean:85–86` ("a true value of `22 661`") and `Salt/MR/All.lean:7387` state the figure as the
+constant's value, and `Salt/MR/S16Uniform.lean:1149` and :1212 state its neighbours `log C_mu ≈ 22 656` and
+`Awin ≈ 35439`; they are named here and not edited by this docs-only entry. The dated records
+`docs/exploration/cmu-hunt-0802.md:5` and :45, `summit-dossier-0802.md:97` and :108 and `docs/blueprints/flags.md:18847`
+and :19851 state the figure, and `flags.md:18847` and :19255 its root 35 439; they are left as written. Not affected:
+the hypothesis's statement, the numeral 40, the window that replaced it, and every Lean name.)
