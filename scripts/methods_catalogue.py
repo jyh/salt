@@ -321,7 +321,15 @@ PRODUCER_KWS = ("theorem", "lemma", "def", "abbrev", "instance", "opaque", "irre
 # Files whose unconditional producers are INHABITANTS, never discharges (data, a CHOICE): O114's vacuity
 # witnesses show a bundle satisfiable at a point chosen for that purpose, not at any consumer's arguments.
 INHABITANT_FILES = ("Salt/MR/VacuityWitnesses.lean", "Salt/MR/DoorFailsWitnesses.lean",
-                    "Salt/MR/GatedWitnesses.lean")
+                    "Salt/MR/GatedWitnesses.lean", "Salt/MR/DoorRowCarriedWitness.lean",
+                    "Salt/MR/SievedDoorSqLW.lean",
+                    "Salt/MR/DoorRowCarriedW/Point.lean", "Salt/MR/DoorRowCarriedW/Floors.lean",
+                    "Salt/MR/DoorRowCarriedW/Band.lean", "Salt/MR/DoorRowCarriedW/Door.lean",
+                    "Salt/MR/DoorRowCarriedW/Window.lean", "Salt/MR/DoorRowCarriedW/Exit.lean",
+                    "Salt/MR/DoorRowCarriedSiblings.lean", "Salt/MR/DoorRowCarriedPoolW.lean",
+                    "Salt/MR/DoorRowCarriedLW.lean", "Salt/MR/DoorRowCarriedT0W.lean",
+                    "Salt/MR/DoorBandBaseW.lean", "Salt/MR/DoorCapBasePerBlockW.lean",
+                    "Salt/MR/MRTPropA3Vacuity.lean")
 
 
 def def_body(d, decls):
@@ -860,6 +868,18 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("Every declaration that a line of `%s` of a marked class names, by path and name. Each is a theorem whose "
              "real constant is chosen after its variables (class `free`), or one the nested rule lists and no person "
              "has read yet (class `unread`). Read the statement before citing one as a bound." % fc.BASELINE)
+    L.append("")
+    L.append("**A baseline line's constant is chosen per point, so it is not a uniform estimate.** Its `∃` stands "
+             "after the statement's variables, so the witness may be a different number at every point, whatever "
+             "the name or the docstring says. Read by elaborated type at main 2d50a299 (O114), 87 of the 90 "
+             "lines are per point (one of them, `hbEulerLog_tendsto`, is a limit, so its witness is determined at "
+             "each point rather than free); the other three are `last` lines of class `ordinary` whose `∃` "
+             "mentions none of the variables before it: the two in `Salt/MR/FlatDoorStandoff.lean` and "
+             "`not_fulcrum_siegelFree_SW`. A per-point statement cannot be "
+             "consumed as one bound with one constant for every point. A proof that needs one constant takes it "
+             "from a statement that puts the constant outside the variables or takes it as a hypothesis: the Chen "
+             "count does this with `Salt.Chen.count_bound_uniformK` (`Salt/Chen/CountAtOp3.lean` §A), not with "
+             "`tripleSum_le_weighted_pairSum` or its sharp twin.")
     L.append("")
     L.append("| statement | baseline class | KIND | in-degree | file:line |")
     L.append("|---|---|---|---|---|")
