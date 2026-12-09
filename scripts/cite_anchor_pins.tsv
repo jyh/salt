@@ -61,5 +61,3 @@ Salt/MR/MRTPropA3.lean	Salt/MR/Renormalise.lean	renormalise	+1	author	the line i
 Salt/MR/MRTPropA3.lean	Salt/MR/Renormalise.lean	renormalise	+1	author	the line its author cited (commit 34b42ac9, written as :1004)
 Salt/MR/RamRAdapter.lean	Salt/MR/USetThinTS.lean	ramR_eq_spoly	+1	author	the line its author cited (commit cd29f822, written as :95)
 Salt/MR/S16Budget.lean	Salt/MR/LambdaRateTwisted.lean	MlambdaChi_rate	+164	author	the line its author cited (commit 9e3a10ca, written as :711)
-Salt/MR/All.lean	Salt/MR/PortAssembly.lean	siegel_real_carve	-31	owed	drift: written on the keyword line (commit 90cb91aa)
-Salt/MR/S11HoistGrade.lean	Salt/MR/S11Hoist.lean	m4_hband_at_door_slot_split_graded	+155	owed	written +151 from the keyword line (commit 1da25df5); that line's text is not on :733 today
