@@ -146,7 +146,9 @@ supplied at the instance; the `hlogNz : log N ≤ 3·log yN + log zN` row is the
 header's op-tension flag).
 
 **`K` is chosen per point, so this is not a uniform estimate**: the `∃ K` stands after the
-variables, and the proof's `psiTot_pnt` constant is not part of the statement. -/
+variables, and the proof's `psiTot_pnt` constant is not part of the statement.  A proof that
+needs ONE `K` for every point uses `goldCount_bound_uniformK` (above), which takes `K` as a
+hypothesis. -/
 theorem goldTripleSum_le_cbar_final {N zN yN : ℕ} {zR yR : ℝ}
     (hy6 : 6 ≤ yN) (hlogNz : Real.log N ≤ 3 * Real.log yN + Real.log zN)
     (hx1 : 1 < (N : ℝ))
