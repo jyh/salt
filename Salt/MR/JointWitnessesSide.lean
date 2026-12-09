@@ -36,7 +36,7 @@ import Salt.MR.MomentsA2
 import Salt.MR.S12Compose
 
 /-!
-# Joint points for thirty-four theorems with side hypotheses (O114)
+# Joint points for thirty-seven theorems with side hypotheses (O114)
 
 Each theorem below takes one hypothesis bundle that the corpus already inhabits, plus one to
 four side hypotheses. Each `…_at` USES the theorem at a point where the bundle and the side
@@ -71,8 +71,10 @@ the hypotheses are jointly satisfiable, and nothing more.
 | `eps_pool_const_pos_at_socket` | the socket of `selRegime2` (tower cap `λ₋^{9/2}`), `ρ = 1` |
 | `capfloor_QTann_L`, `capfloor_kappa30Q_L` | the socket of `selRegime2`, `N_d = A = 2x` |
 | `s13CapGrid_all` | the socket of `selRegime2`, `c_s = 1`, `T = (A + s)/2^j` |
+| `s13CapFloor_all`, `_L` | the socket of `selRegime2`, `N_d = 2x`, `T₀ = K_q = 0`, `K_s = 1` |
+| `s15_gRows_const_at_socket_flat_doorL` | the frame's linear socket, `ρ = 1` |
 
-The first eleven rows are O114 row 536, the next ten row 537, the last thirteen row 538. Some
+The first eleven rows are O114 row 536, the next ten row 537, the last sixteen row 538. Some
 points are degenerate on purpose. At `N = 0` the polynomial of `hUG_balance_beats_door` is the
 empty sum. At `x = 0` the window of `neutrality_rate` is empty, so its budget reads `0 ≤ 0`. At
 `z = 1` the primorial is `1`, so the coprimality side hypothesis of
@@ -622,6 +624,42 @@ theorem s13CapGrid_all_at :
     selRegime2_socket selRegime2_block_le le_rfl
     (two_mul_div_two_pow_le _ _ one_le_doorRowFloor_two)
 
+/-- The log door's `Q₂` against `N_d = 2x` in `selRegime2`: `Adoor 2 = AdoorL 2 = 2^37`. -/
+theorem selRegime2_hQ2reg_door :
+    Real.log ((calQK (Adoor 2) (3072 * 2) 2 2 : ℕ) : ℝ)
+      ≤ Real.sqrt (Real.log (((2 * selRegime2.x : ℕ)) : ℝ)) := by
+  rw [adoor_two, ← adoorL_two]
+  exact selRegime2_hQ2reg
+
+/-- `s13CapFloor_all` USED at the socket of `selRegime2`, `N_d = A = 2x`, `T_ann = N_d/2^j`,
+`T₀ = K_q = 0`, `K_s = 1`. -/
+theorem s13CapFloor_all_at :
+    type_of% (s13CapFloor_all (T₀ := 0) (Kq := 0) (Ks := 1) selRegime2_loglogFloor50
+      selRegime2_socket (by norm_num) le_rfl le_rfl selRegime2_hQ2reg_door (by positivity)
+      (by positivity) exp_neg_hundred_le_one) :=
+  s13CapFloor_all (T₀ := 0) (Kq := 0) (Ks := 1) selRegime2_loglogFloor50
+    selRegime2_socket (by norm_num) le_rfl le_rfl selRegime2_hQ2reg_door (by positivity)
+    (by positivity) exp_neg_hundred_le_one
+
+/-- `s13CapFloor_all_L` USED at the same point, at the linear door. -/
+theorem s13CapFloor_all_L_at :
+    type_of% (s13CapFloor_all_L (T₀ := 0) (Kq := 0) (Ks := 1) selRegime2_loglogFloor50
+      selRegime2_socket (by norm_num) le_rfl le_rfl selRegime2_hQ2reg (by positivity)
+      (by positivity) exp_neg_hundred_le_one) :=
+  s13CapFloor_all_L (T₀ := 0) (Kq := 0) (Ks := 1) selRegime2_loglogFloor50
+    selRegime2_socket (by norm_num) le_rfl le_rfl selRegime2_hQ2reg (by positivity)
+    (by positivity) exp_neg_hundred_le_one
+
+/-- `s15_gRows_const_at_socket_flat_doorL` USED at the frame's linear socket, `ρ = 1`, with the
+frame's own budget lines. -/
+theorem s15_gRows_const_at_socket_flat_doorL_at :
+    type_of% (s15_gRows_const_at_socket_flat_doorL (ρ := 1) frame_loglogFloor50 frame_socketL
+      (by norm_num) one_pos le_rfl frame_htow (by norm_num)
+      (by have h := frame_hlvl_L; rw [Real.log_one] at h ⊢; linarith) frame_hp2_L) :=
+  s15_gRows_const_at_socket_flat_doorL (ρ := 1) frame_loglogFloor50 frame_socketL
+    (by norm_num) one_pos le_rfl frame_htow (by norm_num)
+    (by have h := frame_hlvl_L; rw [Real.log_one] at h ⊢; linarith) frame_hp2_L
+
 /-! ## Row 538: the graded balance at the empty polynomial -/
 
 /-- At `N = 0` the Dirichlet polynomial is the empty sum, so the integral is `0`. -/
@@ -705,4 +743,5 @@ end Salt.MR
   Salt.MR.m4_freeShiftBlock_at_L_gk_at
 
 #audit_axioms Salt.MR.eps_pool_const_pos_at_socket_at Salt.MR.capfloor_QTann_L_at
-  Salt.MR.capfloor_kappa30Q_L_at Salt.MR.s13CapGrid_all_at
+  Salt.MR.capfloor_kappa30Q_L_at Salt.MR.s13CapGrid_all_at Salt.MR.s13CapFloor_all_at
+  Salt.MR.s13CapFloor_all_L_at Salt.MR.s15_gRows_const_at_socket_flat_doorL_at

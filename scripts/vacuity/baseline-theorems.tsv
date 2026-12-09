@@ -9330,8 +9330,6 @@ tyHash	name
 3729859530	Salt.MR.s13CapEps_q_arcDen
 3907227710	Salt.MR.s13CapEps_q_arcDen_LH_L
 556115660	Salt.MR.s13CapEps_q_arcDen_LH_b9
-1564293903	Salt.MR.s13CapFloor_all
-2468685585	Salt.MR.s13CapFloor_all_L
 2813366657	Salt.MR.s13CapFloor_all_LH_gk
 899144273	Salt.MR.s13CapFloor_all_LH_gk_sharpT0
 541136179	Salt.MR.s13CapFloor_all_LH_gk_sharpT0_kswin_L
@@ -9640,7 +9638,6 @@ tyHash	name
 2165379388	Salt.MR.s15_gP1_of_budget_gk
 3903869155	Salt.MR.s15_gRows_const_at_socket
 3788172052	Salt.MR.s15_gRows_const_at_socket_flat
-2510400130	Salt.MR.s15_gRows_const_at_socket_flat_doorL
 3836106100	Salt.MR.s15_gRows_const_at_socket_flat_doorLH_gk_L
 2055032245	Salt.MR.s15_gRows_const_at_socket_flat_doorLH_gk_b9
 2011797473	Salt.MR.s15_gRows_const_at_socket_flat_doorL_gk
