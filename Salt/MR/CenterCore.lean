@@ -176,7 +176,7 @@ theorem window_sup_decay_center {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g 
 
 /-! ## §3 — the shared reduction (M-shaped)
 
-The M-shaped analogue of `HalaszDirect.halasz_direct_reduce` (:245, `private` there): the true
+The M-shaped analogue of `HalaszDirect.halasz_direct_reduce` (:321, `private` there): the true
 integrand `‖F(1+σ+it)‖/σ` is dominated on `[1/logX, b]` by `C_F ×` the σ-cutoff's integrand at
 exponent `c`, with the explicit `pretDistSq` in place of `M_range`.  Each face then finishes by
 citing ITS OWN σ-cutoff instance (the S-3 guard). -/
