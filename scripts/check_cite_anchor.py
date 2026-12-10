@@ -1365,6 +1365,9 @@ def _self_test_inner():
           f"-- `A.foo` (:{kfoo}, a remark) a comma remark",                                             # 22
           f"-- `A.foo` (:{kfoo}; a remark) a semicolon remark",                                         # 23
           f"-- `A.foo` (:{kfoo} or {kbaz}) another joining word is a remark",                           # 24
+          f"-- `A.foo` (`:{kfoo}`, `:{kbaz}`) a list whose second number is in backticks",              # 25
+          f"-- `A.foo` (`:{kfoo}`; `:{kbaz}`) the same after a semicolon",                              # 26
+          f"-- `A.foo` (`:{kfoo}` and `:{kbaz}`) the same joined by and",                               # 27
           ""]
     with tempfile.TemporaryDirectory() as d6:
         for rel, body in (("Salt/A.lean", a), ("Salt/K.lean", ["theorem k1 : True := trivial", ""]), ("Salt/L.lean", lf)):
@@ -1385,9 +1388,10 @@ def _self_test_inner():
         check("LEAF: a name the leaf does not declare, a stem no file has, a range and two spaces are not this form",
               [g for g in got6 if g[0] in (7, 8, 9, 12)] == [])
         check("LEAF: a range or a list after the number is not read, by any of its separators (`-`, `–`, `,`, `;`, `/`, "
-              "`and`, a `:`), with or without spaces, and never at a shorter prefix of a number that has the keyword "
+              "`and`, a `:`), with or without spaces or a backtick around the second number, and never at a shorter "
+              "prefix of a number that has the keyword "
               "line as one (`:34-39` is not read at 3)",
-              [g for g in got6 if 13 <= g[0] <= 21] == [])
+              [g for g in got6 if 13 <= g[0] <= 21 or 25 <= g[0] <= 27] == [])
         check("LEAF: a remark after a `,` or a `;`, and another joining word, are read: the cite is judged at its first "
               "number (LIMITS says so)",
               [g for g in got6 if g[0] in (22, 23, 24)] == [(k, "LEAF", "A.foo", "ON", A6, ()) for k in (22, 23, 24)]
