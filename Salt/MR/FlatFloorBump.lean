@@ -170,7 +170,7 @@ theorem flat162_ge_26 {A : ℝ} (hA : 162 ≤ A) : (26 : ℝ) ≤ A := by linari
 ⟦BAND-WINDOW, 2026-08-02⟧  §2's `flatDoorM_ge_pow355` spends the `2^355` pin at ONE place —
 the graded twin's `Mfl` floor — and that pin is itself the image of the band-lane rider
 `log Cband ≤ 40` under `S11HoistGrade.s11_grade_floor_hoistCb_prod_le`.  CMU-HUNT traced the
-constant the corpus's own chain actually produces (`log Cband ≈ 22 661`, dominated by
+constant the corpus's own chain produces (`log Cband ≳ 22 661`, witness ERRATA W10, dominated by
 `PowRegion`'s literal double-exponential `T₀`), so the `40` is unsatisfiable AT `40` while the
 door modulus `flatDoorM A = ⌊e^{1.6A}/310301⌋₊` grows without bound in `A`.  This section
 prices the trade: **how large a band constant does a given design constant `A` tolerate?**
@@ -187,7 +187,7 @@ The accounting, all of it inside `exp` (no numeral `rpow` anywhere): `8·Cb ≤ 
 is `0.64·A − 4.2`; this proof's honest one is `0.64·A − 20`, i.e. **15.8 nats of rounding**.
 
 ⟦WHAT IT BUYS⟧ at the design floor `A = 162` the tolerance is `log C ≤ 83.68` (the corpus asks
-`40`); the traced ceiling `22 661` needs `A ≥ 35 439`, so CMU-HUNT's recommended `A₀ = 36 000`
+`40`); the traced figure `22 661` needs `A ≥ 35 439`, so CMU-HUNT's recommended `A₀ = 36 000`
 clears it by `359` nats.  And `A` is symbolic in the flat terminal, so raising it is free.
 `flatDoorM_ge_pow` is the same trade stated in the `2^n` currency the landed pin uses. -/
 
