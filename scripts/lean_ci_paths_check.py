@@ -30,13 +30,17 @@ jobs API shows its failure was NOT measured, so it is named by deduction), and t
 toolkit's escapeProperty does (% \\r \\n : ,), the data as escapeData does (% \\r \\n).
 
 LIMITS, printed beside every verdict: GitHub is not called; the job wiring (`needs`, `if`, job outputs,
-`continue-on-error`) is the workflow's and no arm here runs it; the annotation is checked against the toolkit's
-escaping rules as written down here, not read back from the check run.
+`continue-on-error`) is the workflow's and no arm here runs it, but the lines that make a red bind are pinned as LIVE
+TEXT (job_shape reads the workflow's structure: a whole-line or trailing comment does not satisfy an arm, and a key
+counts only at its own depth), which is not the shell's semantics (a gate line inside a dead branch would read as
+present); the annotation is checked against the toolkit's escaping rules as written down here, not read back from the
+check run.
 """
 import argparse, json, os, re, subprocess, sys, tempfile
 
 WF = ".github/workflows/lean_action_ci.yml"
-LIMITS = ("LIMITS: documented path semantics reproduced, GitHub not called; the workflow's job wiring is not run here; "
+LIMITS = ("LIMITS: documented path semantics reproduced, GitHub not called; the workflow's job wiring is not run here, only "
+          "its binding lines are pinned as live text (a comment does not count; the shell's semantics are not read); "
           "the annotation is pinned to the toolkit's escaping rules as documented, not read back from a check run")
 
 def load_patterns(path=WF):
@@ -180,6 +184,9 @@ FIXTURES = [  # (files, expected)
     (["scripts/blueprint_lint.py"], "RUN"),
     (["scripts/vacuity_census.py"], "RUN"), (["scripts/vacuity/baseline-theorems.tsv"], "RUN"),
     (["scripts/vacuity/Census.lean.in"], "RUN"), (["scripts/vacuity_helper.py"], "SKIP"),
+    # the script that decides whether `build` runs and passes the check is itself an input: a PR that edits only it must
+    # build, or its GREEN path runs live only at the next Lean PR
+    (["scripts/lean_ci_paths_check.py"], "RUN"),
     # the free-constant gate is a TEXT check run by the Docs gates: an edit of its baseline or its script starts no Lean build
     (["scripts/free_constants_baseline.tsv"], "SKIP"), (["scripts/check_free_constants.py"], "SKIP"),
     ([".github/workflows/lean_action_ci.yml"], "RUN"),
@@ -329,6 +336,62 @@ def job_name(path, job):
             return v[1:-1] if len(v) > 1 and v[0] == v[-1] and v[0] in "'\"" else v
     return None
 
+def cut_comment(s):
+    """`s` without a trailing ` # comment`. A `#` inside a quoted string is cut too: an arm that reads such a line then
+    fails to match (the safe direction); it never matches wrongly."""
+    return re.sub(r"\s+#.*$", "", s).rstrip()
+
+def job_shape(path, job):
+    """One job of the workflow read as STRUCTURE, so that a pinned line has to be LIVE: a whole-line comment is gone
+    (job_lines), a trailing one is cut (cut_comment), and a key counts only at its own depth. Returns
+    {"keys": {job-level key: scalar}, "maps": {job-level key: {child: scalar}},
+     "steps": [{"keys": {key: scalar}, "maps": {key: {child: scalar}}, "run": [command lines of a `run: |` block]}]}.
+    A reader for THIS file's shapes (scalars, one level of mapping, `run:` blocks), not a YAML parser: a shape it does not
+    know reads as absent, and an arm that pins that shape then fails."""
+    shape = {"keys": {}, "maps": {}, "steps": []}
+    section = step = mapkey = None
+    run_open = False
+    for raw in job_lines(path, job):
+        ind, text = len(raw) - len(raw.lstrip()), cut_comment(raw.strip())
+        if not text:
+            continue
+        if ind == 4:                                   # a key of the job itself
+            key, _, val = text.partition(":")
+            section, step, mapkey, run_open = key, None, None, False
+            if val.strip():
+                shape["keys"][key] = val.strip()
+            elif key != "steps":
+                shape["maps"][key] = {}
+            continue
+        if section == "steps":
+            if ind == 6 and text.startswith("- "):     # a step: its first key shares the dash's line
+                step = {"keys": {}, "maps": {}, "run": []}
+                shape["steps"].append(step)
+                mapkey, run_open = None, False
+                text, ind = text[2:], 8
+            if step is None:
+                continue
+            if ind == 8:                               # a key of the step
+                key, _, val = text.partition(":")
+                val = val.strip()
+                mapkey, run_open = None, False
+                if key == "run" and val[:1] in ("|", ">"):
+                    run_open = True
+                elif not val:
+                    step["maps"][key] = {}
+                    mapkey = key
+                else:
+                    step["keys"][key] = val
+            elif ind > 8 and run_open:                 # a command line of `run: |`
+                step["run"].append(text)
+            elif ind == 10 and mapkey:                 # a child of `with:` or `env:`
+                key, _, val = text.partition(":")
+                step["maps"][mapkey][key.strip()] = val.strip()
+        elif ind == 6 and section in shape["maps"]:    # a child of `outputs:` or `permissions:`
+            key, _, val = text.partition(":")
+            shape["maps"][section][key.strip()] = val.strip()
+    return shape
+
 VACUITY_JOB = "vacuity"
 VACUITY_CONTEXT = "the vacuity gate is green, or no Lean input changed"   # a required context is matched by this name
 
@@ -353,6 +416,8 @@ def self_test(path=WF):
     # and the vacuity census's own two inputs (its tool, and its baseline lists and templates)
     for must in ("scripts/vacuity_census.py", "scripts/vacuity/**"):
         arm(must in pats, f"list carries {must!r}")
+    # and the script that reads this list and decides the check, so an edit of it is built before it is trusted
+    arm("scripts/lean_ci_paths_check.py" in pats, "list carries 'scripts/lean_ci_paths_check.py' (the decider is an input of what it decides)")
     # no trigger filter: a filtered workflow reports no check, and a required check that never reports blocks its PR
     with open(path, encoding="utf-8") as f:
         filtered = [ln.strip() for ln in f if re.match(r"^\s+paths(-ignore)?:", ln)]
@@ -482,6 +547,59 @@ def self_test(path=WF):
         "the jobs of this run are fetched BEFORE the verdict step, and a failed fetch is tolerated (|| true)")
     arm("          JOBS_JSON: ${{ runner.temp }}/jobs.json" in vac and any('> "$RUNNER_TEMP/jobs.json"' in ln for ln in vac),
         "the fetch writes $RUNNER_TEMP/jobs.json and the verdict step is handed the same file as JOBS_JSON")
+    # --- the wiring that makes a red BIND, pinned as LIVE text (job_shape: a comment does not satisfy an arm). Each arm
+    #     names what a silent revert of its line would do; the self-test cannot run the workflow (see LIMITS). ------------
+    inp, bld, vsh = job_shape(path, "inputs"), job_shape(path, BUILD_JOB), job_shape(path, VACUITY_JOB)
+    def step_of(shape, name):
+        found = [s for s in shape["steps"] if s["keys"].get("name") == name]
+        return found[0] if len(found) == 1 else {"keys": {}, "maps": {}, "run": []}
+    def checkout_depths(shape):
+        return [s["maps"].get("with", {}).get("fetch-depth") for s in shape["steps"] if s["keys"].get("uses", "").startswith("actions/checkout@")]
+    cen, rdv, dec = step_of(bld, CENSUS_STEP), step_of(vsh, "Read the gate's verdict"), step_of(inp, "Decide whether the build runs")
+    cmds = cen["run"]
+    GATE = 'python3 scripts/vacuity_census.py gate --head "$P/head" --base-ref HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY"'
+    GREEN_LINE = 'echo "verdict=GREEN" >> "$GITHUB_OUTPUT"'
+    gate_at = [i for i, c in enumerate(cmds) if c.startswith("python3 scripts/vacuity_census.py gate")]
+    green_at = [i for i, c in enumerate(cmds) if "verdict=GREEN" in c]
+    pipefail_at = [i for i, c in enumerate(cmds) if re.match(r"^set\s+(?:-[A-Za-z]+\s+)*-[A-Za-z]*o\s+pipefail$", c)]
+    arm(len(gate_at) == 1 and cmds[gate_at[0]] == GATE,
+        f"the census step has ONE gate command and it is exactly {GATE!r}: no --report-only (a report-only gate exits 0 on a red), the ratchet's base HEAD^1, the output into the summary (got {[cmds[i] for i in gate_at]})")
+    arm(len(green_at) == 1 and cmds[green_at[0]] == GREEN_LINE and green_at[0] == len(cmds) - 1 and bool(gate_at) and gate_at[0] < green_at[0],
+        f"the verdict is written ONCE, by the census step's LAST command and after the gate (a verdict written before the gate is GREEN on a red) (got {[cmds[i] for i in green_at]} at {green_at} of {len(cmds)})")
+    arm(len(pipefail_at) == 1 and bool(gate_at) and pipefail_at[0] < gate_at[0] and not any(re.match(r"^set\s+\+", c) for c in cmds),
+        f"the census step sets pipefail before the gate and never unsets it (without it `| tee` returns tee's 0 and a red gate reaches the verdict line) (at {pipefail_at})")
+    arm(bld["maps"].get("outputs", {}).get("vacuity") == "${{ steps.vacuity.outputs.verdict }}" and cen["keys"].get("id") == "vacuity",
+        f"build's output `vacuity` reads the verdict of the census step, whose id is vacuity (a hard-wired value is GREEN on a red) (got {bld['maps'].get('outputs')}, id {cen['keys'].get('id')!r})")
+    arm(cen["keys"].get("continue-on-error") == "true",
+        f"the census step is continue-on-error (a red gate then leaves build, the cache save and cache retention as they were) (got {cen['keys'].get('continue-on-error')!r})")
+    arm(vsh["keys"].get("if") == "${{ always() }}",
+        f"the {VACUITY_JOB} job runs under `if: ${{{{ always() }}}}`: a skipped job satisfies a required check, and !cancelled() skips it on a cancel (got {vsh['keys'].get('if')!r})")
+    arm(vsh["keys"].get("needs") == "[inputs, build]",
+        f"the {VACUITY_JOB} job needs [inputs, build]: without build it reads a result that is not there (got {vsh['keys'].get('needs')!r})")
+    arm(bld["keys"].get("if") == "${{ !cancelled() && needs.inputs.outputs.run != 'false' }}" and bld["keys"].get("needs") == "inputs",
+        f"build needs inputs and is skipped only on an explicit `false` (a failed decision still builds) (got {bld['keys'].get('if')!r}, needs {bld['keys'].get('needs')!r})")
+    arm(checkout_depths(bld) == ["2"] and checkout_depths(inp) == ["2"],
+        f"build and inputs each check out ONE tree at depth 2: HEAD^1 is the ratchet's base and the changed-path list's base (got build {checkout_depths(bld)}, inputs {checkout_depths(inp)})")
+    VERDICT_ENV = {"INPUTS_RESULT": "${{ needs.inputs.result }}", "RUN": "${{ needs.inputs.outputs.run }}", "BUILD_RESULT": "${{ needs.build.result }}",
+                   "VERDICT": "${{ needs.build.outputs.vacuity }}", "JOBS_JSON": "${{ runner.temp }}/jobs.json"}
+    arm(rdv["maps"].get("env") == VERDICT_ENV,
+        f"the verdict step is handed exactly the five values --context reads, each from the job it names (got {rdv['maps'].get('env')})")
+    arm(rdv["run"] == ["set -euo pipefail", "python3 scripts/lean_ci_paths_check.py --self-test", "python3 scripts/lean_ci_paths_check.py --context"],
+        f"the verdict step runs the self-test and then --context, under set -euo pipefail, and nothing else (got {rdv['run']})")
+    arm(inp["maps"].get("outputs", {}).get("run") == "${{ steps.decide.outputs.run }}" and dec["keys"].get("id") == "decide"
+        and dec["run"] == ["set -euo pipefail", "python3 scripts/lean_ci_paths_check.py --self-test",
+                           'python3 scripts/lean_ci_paths_check.py --decide "$GITHUB_EVENT_NAME" >> "$GITHUB_OUTPUT"'],
+        f"inputs' output `run` is the decide step's, and that step runs the self-test and then --decide into $GITHUB_OUTPUT (got {inp['maps'].get('outputs')}, {dec['run']})")
+    # changed_files' argv: without --no-renames a PR that renames its only Lean input to a non-input path lists one name, the new one, and reads SKIP.
+    # The program is replaced by a recorder, so nothing here touches a repository.
+    asked, real_run = [], subprocess.run
+    subprocess.run = lambda argv, **kw: (asked.append(list(argv)), subprocess.CompletedProcess(argv, 0, stdout=b"a.lean\0b c.md\0"))[1]
+    try:
+        listed = changed_files("BASE", "TIP", cwd="WHERE")
+    finally:
+        subprocess.run = real_run
+    arm(asked == [["git", "-C", "WHERE", "diff", "--no-renames", "--name-only", "-z", "BASE", "TIP"]] and listed == ["a.lean", "b c.md"],
+        f"changed_files asks for the diff with --no-renames (a rename lists BOTH names), --name-only and -z (NUL-separated, unquoted) and splits the answer at NUL (got {asked}, {listed})")
     print(LIMITS)
     print(f"self-test: {fails} FAIL over {arms} arms")
     return 1 if fails else 0
