@@ -19,7 +19,7 @@ of the co-factor's own coefficients becomes a **pointwise** bound `‖ramR‖ �
 
 * **A-1 is discharged UPSTREAM.**  `USetThinTS.ramRcoeff` (`:80`) already IS the explicit
   coefficient `a_R m = 1_{ramRrange}(m) · b m · (ω(m;P,Q)+1)⁻¹`, and
-  `USetThinTS.ramR_eq_spoly` (`:95`) already IS the adapter
+  `USetThinTS.ramR_eq_spoly` (`:99`) already IS the adapter
   `ramR H N X P Q j b t = spoly M (ramRcoeff H N X P Q j b) t` for any `M` with
   `ramRrange H N X j ⊆ Finset.Icc 1 M`.  Both are imported and reused verbatim; nothing
   here restates them.  What §1 adds is the **sharp-`M`** subset (`⟦V4a⟧`'s law: `M ≍ 2X'`,

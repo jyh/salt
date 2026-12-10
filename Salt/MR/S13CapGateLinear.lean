@@ -541,7 +541,7 @@ The ONE that does is `Q2_reg`, and `S13FramesLinear.s13_doorRowZeroBase_five_L_g
 supplies it at the linear block floor.  ⟦THE NEAR-KILL LESSON⟧ the wave is fired off `hTlo`
 (the annulus LOWER edge), never off `TannGate`. -/
 
-/-- `S13CapGrid.s13CapGrid_Q2_reg_gk (:1035)` at the linear door. -/
+/-- `S13CapGrid.s13CapGrid_Q2_reg_gk (:1029)` at the linear door. -/
 theorem s13CapGrid_Q2_reg_L_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s : ℕ} (hM : 1 ≤ M)
     (hb : SocketBaseL R M H L q j A s) (hblock : s13BlockFloor_L_gk K M ≤ A + s) :
     Real.log ((calQK (AdoorL M) (s13GK K M) M 2 : ℕ) : ℝ)

@@ -80,9 +80,9 @@ alongside the existing five (`DoorFuseFrame`, `DoorRowZeroBase`, `DoorBandBase`,
   (`32(log X)^{2+2θ}·KS ≤ (log X)^{−θ}`) is arithmetic on the spine's own scale and stays a
   bundle field.
 * **(c) `E`** — **NOT WIRED; the mismatch is reported, not massaged.**  The brief named
-  `HybridMoments.lemma12_meansq_all_chi` (`:712`); that theorem bounds
+  `HybridMoments.lemma12_meansq_all_chi` (`:723`); that theorem bounds
   `∑_χ ∫ ‖spoly N (χ̄a)‖²`, NOT the capstone's `∑_χ ∫ ‖ramErr …‖²`.  The shape-correct
-  supplier is `HybridMoments.ramErr_meanSq_all_chi` (`:604`), and §4c wires it — but it asks
+  supplier is `HybridMoments.ramErr_meanSq_all_chi` (`:615`), and §4c wires it — but it asks
   the **GLOBAL** block factorization `hcoef : ∀ p m, p.Prime → P ≤ p → p ≤ Q → ¬p∣m →
   a (p·m) = b m · cf p`, which is precisely the contract
   `M4Assembly.doorRows_global_hcoef_kills_block` shows is fatal at a WINDOW-CUT datum — and
@@ -488,7 +488,7 @@ of `DoorCapBase`, and the honest repair — the STRICT relativized pair law
 (`SeamRowWindowed.SeamCoefWS`, the shape the `q = 1` supplier `ThmA2Rows.a2Rows_of_capfree3_end`
 carries) re-cut through `ramErr_moment_split` — is a design question, not an executor's edit.
 
-Note also: the brief's named supplier `HybridMoments.lemma12_meansq_all_chi` (`:712`) does NOT
+Note also: the brief's named supplier `HybridMoments.lemma12_meansq_all_chi` (`:723`) does NOT
 fit this slot at all — its left-hand side is `∑_χ ∫ ‖spoly N (χ̄a)‖²`, not the capstone's
 `∑_χ ∫ ‖ramErr …‖²`.  `ramErr_meanSq_all_chi` (`:604`) is the shape-correct one. -/
 theorem m4_capE_at_door_of_hcoef {q M Nd Xd P Q : ℕ} [NeZero q] {b cf : ℕ → ℂ} {Tann : ℝ}
