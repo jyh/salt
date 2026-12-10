@@ -27,8 +27,9 @@ on:
     - cron: '0 9 * * *'
 
 # The `build` job's inputs: Lean sources, lake's files, the blueprint lint's inputs, the vacuity census's inputs
-# (its tool and its baseline lists) and this file. On a pull_request that changes none of them `build` is skipped
-# (a docs-only PR otherwise costs a ~3.5 h cold Salt build and a runner slot that main's own run needs).
+# (its tool and its baseline lists), the script that reads this list and decides the check, and this file. On a
+# pull_request that changes none of them `build` is skipped (a docs-only PR otherwise costs a ~3.5 h cold Salt
+# build and a runner slot that main's own run needs).
 # Read as text by scripts/lean_ci_paths_check.py, so keep one pattern per line and NO comment inside the block.
 env:
   LEAN_CI_PATHS: |
@@ -41,6 +42,7 @@ env:
     scripts/vacuity_census.py
     scripts/salt_route.py
     scripts/vacuity/**
+    scripts/lean_ci_paths_check.py
     .github/workflows/lean_action_ci.yml
 
 # Rapid ceremony bursts supersede each other: cancel the stale run, bill ~1.

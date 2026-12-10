@@ -25,9 +25,11 @@ WHY A RED SAYS SO. The job's name is one literal, never an expression: a require
 name that moved with the outcome would leave the required context unreported on a red. The reason travels as a
 workflow ERROR ANNOTATION on the no-verdict path and in the step summary. The step is read from the jobs of THIS run
 (the workflow fetches them into $JOBS_JSON); unset, unreadable or without a failed step it reads "an earlier step (not
-readable)", unless `build` succeeded (then it is the census step: that step is `continue-on-error`, and whether the
-jobs API shows its failure was NOT measured, so it is named by deduction), and the verdict never depends on it. The title has a colon in it, so the property is escaped as the actions
-toolkit's escapeProperty does (% \\r \\n : ,), the data as escapeData does (% \\r \\n).
+readable)", unless `build` succeeded (then it is the census step: that step is `continue-on-error`, and the REST jobs
+API reports a failed one as conclusion `success`, so it is named by deduction; measured on run 48524784845, whose step
+"Vacuity census and gate" read completed/success while its log ended `Process completed with exit code 1`), and the
+verdict never depends on it. The title has a colon in it, so the property is escaped as the actions toolkit's
+escapeProperty does (% \\r \\n : ,), the data as escapeData does (% \\r \\n).
 
 LIMITS, printed beside every verdict: GitHub is not called; the job wiring (`needs`, `if`, job outputs,
 `continue-on-error`) is the workflow's and no arm here runs it, but the lines that make a red bind are pinned as LIVE
@@ -153,10 +155,12 @@ def read_jobs_json(path):
 def announce_no_verdict(why):
     """On a FAIL: the annotation to stdout (the runner reads workflow commands there) and the same words to the step
     summary. The step is named from $JOBS_JSON (the workflow writes the API's answer there); unset or unreadable, it is
-    UNKNOWN_STEP, EXCEPT when `build` succeeded: the census step is `continue-on-error` (Actions' expression
-    contexts report such a step's conclusion as success though its outcome is failure; what the REST jobs API reports
-    was NOT measured: 60 recent runs held no failed one), and it alone writes the verdict, so a succeeded `build`
-    with no GREEN verdict stopped THERE and the step is CENSUS_STEP. Nothing here decides the verdict."""
+    UNKNOWN_STEP, EXCEPT when `build` succeeded: the census step is `continue-on-error`, and Actions' expression
+    contexts and the REST jobs API both report such a step's conclusion as success though its outcome is failure
+    (measured on run 48524784845: the step "Vacuity census and gate" read completed/success while its log ended
+    `Process completed with exit code 1`). So on a census red the lookup finds no failed step and this deduction is
+    the path that names it: the census step alone writes the verdict, so a succeeded `build` with no GREEN verdict
+    stopped THERE and the step is CENSUS_STEP. Nothing here decides the verdict."""
     path = os.environ.get("JOBS_JSON", "")
     step = failed_build_step(read_jobs_json(path)) if path else None
     if step is None and os.environ.get("BUILD_RESULT") == "success":
