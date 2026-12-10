@@ -17,15 +17,27 @@ unmeasured one, a failed or cancelled build, a failed decision: each fails.
   python3 scripts/lean_ci_paths_check.py --files Salt/Foo.lean docs/RESULTS.md  -> RUN   (rc 0)
   python3 scripts/lean_ci_paths_check.py --decide pull_request                  -> run=true|false  (rc 0)
   python3 scripts/lean_ci_paths_check.py --context        (reads INPUTS_RESULT RUN BUILD_RESULT VERDICT; rc 0 | 1)
+      on a FAIL it also prints `::error title=no census verdict: <step> failed::<why>` and appends the same words to
+      $GITHUB_STEP_SUMMARY; <step> is the first step of the `build` job that stopped, read from $JOBS_JSON
   python3 scripts/lean_ci_paths_check.py --self-test                            -> rc 0 iff every arm holds
 
+WHY A RED SAYS SO. The job's name is one literal, never an expression: a required context is matched by name, and a
+name that moved with the outcome would leave the required context unreported on a red. The reason travels as a
+workflow ERROR ANNOTATION on the no-verdict path and in the step summary. The step is read from the jobs of THIS run
+(the workflow fetches them into $JOBS_JSON); unset, unreadable or without a failed step it reads "an earlier step (not
+readable)", unless `build` succeeded (then it is the census step: that step is `continue-on-error`, and whether the
+jobs API shows its failure was NOT measured, so it is named by deduction), and the verdict never depends on it. The title has a colon in it, so the property is escaped as the actions
+toolkit's escapeProperty does (% \\r \\n : ,), the data as escapeData does (% \\r \\n).
+
 LIMITS, printed beside every verdict: GitHub is not called; the job wiring (`needs`, `if`, job outputs,
-`continue-on-error`) is the workflow's and no arm here runs it.
+`continue-on-error`) is the workflow's and no arm here runs it; the annotation is checked against the toolkit's
+escaping rules as written down here, not read back from the check run.
 """
-import argparse, os, re, subprocess, sys
+import argparse, json, os, re, subprocess, sys, tempfile
 
 WF = ".github/workflows/lean_action_ci.yml"
-LIMITS = "LIMITS: documented path semantics reproduced, GitHub not called; the workflow's job wiring is not run here"
+LIMITS = ("LIMITS: documented path semantics reproduced, GitHub not called; the workflow's job wiring is not run here; "
+          "the annotation is pinned to the toolkit's escaping rules as documented, not read back from a check run")
 
 def load_patterns(path=WF):
     """The lines of the workflow's `LEAN_CI_PATHS: |` block, read as text (no yaml module on the runner needed)."""
@@ -82,6 +94,81 @@ def context(inputs, run, build, verdict):
     return False, (f"no GREEN verdict from the vacuity gate ({seen}). Read the step 'Vacuity census and gate' of "
                    f"the build job: its summary names each RED line, or the build stopped before it")
 
+UNKNOWN_STEP = "an earlier step (not readable)"
+CENSUS_STEP = "Vacuity census and gate"              # the one step that writes the verdict; the workflow arm pins this name
+BUILD_JOB = "build"                                   # the job whose steps are read; it has no `name:`, so its name is its key
+STOP_CONCLUSIONS = ("failure", "timed_out", "cancelled")  # in this order of preference
+
+def failed_build_step(jobs):
+    """The name of the step of the job `build` that stopped it, from the body of
+    GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs (a parsed dict): the lowest-numbered step whose conclusion is
+    `failure`, else `timed_out`, else `cancelled`; None when there is none, when there is no `build` job, when the
+    step has no name, and on any input that is not that document. Pure and never raises: it runs on the path of a red check."""
+    if not isinstance(jobs, dict) or not isinstance(jobs.get("jobs"), list):
+        return None
+    def number(step):
+        n = step.get("number")
+        return n if isinstance(n, int) and not isinstance(n, bool) else float("inf")
+    for job in jobs["jobs"]:
+        if not isinstance(job, dict) or job.get("name") != BUILD_JOB or not isinstance(job.get("steps"), list):
+            continue
+        steps = sorted((s for s in job["steps"] if isinstance(s, dict)), key=number)
+        for want in STOP_CONCLUSIONS:
+            for step in steps:
+                if step.get("conclusion") == want:
+                    name = step.get("name")
+                    return name if isinstance(name, str) and name else None
+    return None
+
+def escape_data(s):
+    """The data part of a workflow command, as the actions toolkit's escapeData writes it: % \\r \\n."""
+    return str(s).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+def escape_property(s):
+    """A property value (the `title=`), as escapeProperty writes it: the data escapes and also `:` and `,`.
+    A title with a colon in it, unescaped, ends the command early; a comma starts a second property."""
+    return escape_data(s).replace(":", "%3A").replace(",", "%2C")
+
+def no_verdict_texts(step, detail):
+    """(annotation, summary) for a check that has no verdict. The annotation is the workflow command
+    `::error title=no census verdict: <step> failed::<detail>`, escaped; the summary is the same words in one
+    plain line. A step that is None or empty reads as UNKNOWN_STEP, so the title keeps its literal form."""
+    name = step if isinstance(step, str) and step else UNKNOWN_STEP
+    words = f"no census verdict: {name} failed"
+    annotation = f"::error title={escape_property(words)}::{escape_data(detail)}"
+    return annotation, re.sub(r"[\r\n]+", " ", f"{words}: {detail}")
+
+def read_jobs_json(path):
+    """The parsed jobs document at `path`, or None when it cannot be read or is not JSON."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError, RecursionError):
+        return None
+
+def announce_no_verdict(why):
+    """On a FAIL: the annotation to stdout (the runner reads workflow commands there) and the same words to the step
+    summary. The step is named from $JOBS_JSON (the workflow writes the API's answer there); unset or unreadable, it is
+    UNKNOWN_STEP, EXCEPT when `build` succeeded: the census step is `continue-on-error` (Actions' expression
+    contexts report such a step's conclusion as success though its outcome is failure; what the REST jobs API reports
+    was NOT measured: 60 recent runs held no failed one), and it alone writes the verdict, so a succeeded `build`
+    with no GREEN verdict stopped THERE and the step is CENSUS_STEP. Nothing here decides the verdict."""
+    path = os.environ.get("JOBS_JSON", "")
+    step = failed_build_step(read_jobs_json(path)) if path else None
+    if step is None and os.environ.get("BUILD_RESULT") == "success":
+        step = CENSUS_STEP
+    annotation, summary = no_verdict_texts(step, why)
+    sys.stdout.flush()
+    sys.stdout.buffer.write((annotation + "\n").encode("utf-8", "replace"))  # UTF-8 whatever the console's encoding is
+    sys.stdout.buffer.flush()
+    target = os.environ.get("GITHUB_STEP_SUMMARY", "")
+    if target:
+        try:
+            with open(target, "a", encoding="utf-8", errors="replace") as f:
+                f.write(summary + "\n")
+        except OSError as e:
+            print(f"vacuity check: the step summary could not be written ({type(e).__name__})", file=sys.stderr)
+
 FIXTURES = [  # (files, expected)
     (["docs/RESULTS.md", "papers/flagship/main.tex", ".prose-lean-reads"], "SKIP"),
     (["docs/CATALOGUE.md", "docs/methods-catalogue.tsv", "scripts/results_catalogue.py"], "SKIP"),
@@ -130,6 +217,121 @@ CONTEXT_FIXTURES = [  # (inputs result, run, build result, verdict output, passe
     ("", "", "", "", False, "nothing at all"),
 ]
 
+def _step(name, number, conclusion):
+    return {"name": name, "status": "completed", "conclusion": conclusion, "number": number}
+
+def _jobs(*jobs):  # the body of GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs, cut to the fields this reads
+    return {"total_count": len(jobs), "jobs": [{"name": n, "status": "completed", "steps": s} for n, s in jobs]}
+
+# A `build` job as the API lists it: every step has a `number`, and the list is in that order unless a fixture says not.
+_LINT = "Blueprint lint (docs↔code + axiom audit)"
+_CENSUS = CENSUS_STEP
+_UPTO_LINT = [_step("Set up job", 1, "success"), _step("Free runner disk space", 2, "success"),
+              _step("Run actions/checkout@v5", 3, "success"), _step("Restore salt build cache", 4, "success"),
+              _step("Run leanprover/lean-action@v1", 5, "success")]
+_CENSUS_RED = _UPTO_LINT + [_step(_LINT, 6, "success"), _step("Save salt build cache (default branch only)", 7, "skipped"),
+                            _step(_CENSUS, 8, "failure"), _step("Upload the vacuity census tables", 9, "success")]
+_LINT_RED = _UPTO_LINT + [_step(_LINT, 6, "failure"), _step("Save salt build cache (default branch only)", 7, "skipped"),
+                          _step(_CENSUS, 8, "skipped"), _step("Upload the vacuity census tables", 9, "success")]
+_ALL_GREEN = _UPTO_LINT + [_step(_LINT, 6, "success"), _step(_CENSUS, 8, "success")]
+_INPUTS = ("which build inputs changed", [_step("Set up job", 1, "success"), _step("Decide whether the build runs", 3, "failure")])
+
+STEP_FIXTURES = [  # (label, the jobs document, the step named or None)
+    ("the census step stopped", _jobs(_INPUTS, ("build", _CENSUS_RED)), _CENSUS),
+    ("the lint step stopped, an earlier step than the census", _jobs(("build", _LINT_RED)), _LINT),
+    ("a step name is returned whole, spaces and parentheses kept", _jobs(("build", [_step("Run a (b) c", 1, "failure")])), "Run a (b) c"),
+    ("the lowest NUMBER wins, not the first listed", _jobs(("build", [_step("later", 7, "failure"), _step("earlier", 2, "failure"), _step("ok", 1, "success")])), "earlier"),
+    ("a failure beats a lower-numbered cancelled and timed_out step",
+     _jobs(("build", [_step("c", 1, "cancelled"), _step("t", 2, "timed_out"), _step("f", 9, "failure")])), "f"),
+    ("timed_out beats a lower-numbered cancelled step", _jobs(("build", [_step("c", 1, "cancelled"), _step("t", 5, "timed_out")])), "t"),
+    ("timed_out alone", _jobs(("build", [_step("ok", 1, "success"), _step("slow", 2, "timed_out")])), "slow"),
+    ("cancelled alone", _jobs(("build", [_step("ok", 1, "success"), _step("stopped", 2, "cancelled"), _step("after", 3, "skipped")])), "stopped"),
+    ("no step failed", _jobs(("build", _ALL_GREEN)), None),
+    ("skipped and in-progress steps are not failures", _jobs(("build", [_step("a", 1, "skipped"), {"name": "b", "status": "in_progress", "conclusion": None, "number": 2}])), None),
+    ("no build job at all", _jobs(_INPUTS, ("the vacuity gate is green, or no Lean input changed", [_step("x", 1, "failure")])), None),
+    ("another job's failed step is not the build's", _jobs(_INPUTS, ("build", _ALL_GREEN)), None),
+    ("a job whose name only contains build is not build", _jobs(("rebuild", [_step("x", 1, "failure")]), ("build (x)", [_step("y", 1, "failure")])), None),
+    ("a step with no number sorts after the numbered ones", _jobs(("build", [{"name": "nonum", "conclusion": "failure"}, _step("num", 4, "failure")])), "num"),
+    ("a step with no number is still found when it is the only one", _jobs(("build", [{"name": "nonum", "conclusion": "failure"}])), "nonum"),
+]
+
+MALFORMED_JOBS = [  # (label, a document that is not the API's)
+    ("None", None), ("an empty string", ""), ("a string", "not json"), ("a list", []), ("a number", 7), ("an empty object", {}),
+    ("jobs is null", {"jobs": None}), ("jobs is a string", {"jobs": "x"}), ("jobs holds non-objects", {"jobs": [1, None, "build"]}),
+    ("the build job has no steps key", {"jobs": [{"name": "build"}]}), ("steps is null", {"jobs": [{"name": "build", "steps": None}]}),
+    ("steps holds non-objects", {"jobs": [{"name": "build", "steps": [None, 3, "x"]}]}),
+    ("the failed step has no name", {"jobs": [{"name": "build", "steps": [{"conclusion": "failure", "number": 1}]}]}),
+    ("the failed step's name is a number", {"jobs": [{"name": "build", "steps": [{"name": 5, "conclusion": "failure", "number": 1}]}]}),
+    ("the failed step's name is empty", {"jobs": [{"name": "build", "steps": [{"name": "", "conclusion": "failure", "number": 1}]}]}),
+    ("numbers are strings and bools", {"jobs": [{"name": "build", "steps": [{"name": "a", "conclusion": "success", "number": "1"}, {"name": "b", "conclusion": "success", "number": True}]}]}),
+]
+
+# Step names the escaping must survive: each is a way to end the title early, add a property or break the line.
+NASTY_STEPS = ["Vacuity census and gate", "a%b", "a,b", "a:b", "a::b", "a\nb", "a\r\nb", "%0A", "%3A%2C%25", "x,title=y", "x::error::y",
+               "tail%", "Blueprint lint (docs↔code + axiom audit)"]
+NASTY_DETAIL = "no GREEN verdict (inputs=success run=true): 50% of it,\nsecond::line\r\nthird %0A"
+
+def parse_command(line):
+    """A workflow command as the runner reads it: (command, {property: value}, data), or None when the line is not one.
+    The runner splits at the first `::` after the opening one, the properties at `,` and then at the first `=`, and
+    unescapes `%25` LAST. Written here from the actions toolkit's rules, so the builders are read by a second hand."""
+    if not line.startswith("::") or "\n" in line or "\r" in line:
+        return None
+    head, sep, data = line[2:].partition("::")
+    if not sep:
+        return None
+    cmd, _, rest = head.partition(" ")
+    def un(s, props):
+        for a, b in [("%0D", "\r"), ("%0A", "\n")] + ([("%3A", ":"), ("%2C", ",")] if props else []) + [("%25", "%")]:
+            s = s.replace(a, b)
+        return s
+    props = {}
+    for kv in (rest.split(",") if rest else []):
+        k, eq, v = kv.partition("=")
+        if not eq:
+            return None
+        props[k] = un(v, True)
+    return cmd, props, un(data, False)
+
+CONTEXT_ENV = ("INPUTS_RESULT", "RUN", "BUILD_RESULT", "VERDICT", "JOBS_JSON", "GITHUB_STEP_SUMMARY")
+RED_ENV = {"INPUTS_RESULT": "success", "RUN": "true", "BUILD_RESULT": "success", "VERDICT": ""}  # THE PLANT: gate RED, no verdict
+
+def run_context(extra):
+    """`--context` in a subprocess with ONLY the named variables set (the runner's own VERDICT, GITHUB_STEP_SUMMARY and
+    the rest are dropped, or a self-test run inside the vacuity job would write to that job's own summary)."""
+    env = {k: v for k, v in os.environ.items() if k not in CONTEXT_ENV}
+    env.update(extra)
+    p = subprocess.run([sys.executable, os.path.abspath(__file__), "--context"], env=env, capture_output=True)
+    return p.returncode, p.stdout.decode("utf-8", "replace"), p.stderr.decode("utf-8", "replace")
+
+def job_lines(path, job):
+    """One job of the workflow read as text: the lines under `  <job>:` up to the next two-space key, comments dropped."""
+    out, inside = [], False
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.rstrip("\n")
+            if not inside:
+                inside = line == f"  {job}:"
+                continue
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            if len(line) - len(line.lstrip()) <= 2:
+                break
+            out.append(line)
+    return out
+
+def job_name(path, job):
+    """The job's `name:` as written (one pair of quotes removed), or None when the job has none or does not exist."""
+    for line in job_lines(path, job):
+        m = re.match(r"^    name:\s*(.*?)\s*$", line)
+        if m:
+            v = m.group(1)
+            return v[1:-1] if len(v) > 1 and v[0] == v[-1] and v[0] in "'\"" else v
+    return None
+
+VACUITY_JOB = "vacuity"
+VACUITY_CONTEXT = "the vacuity gate is green, or no Lean input changed"   # a required context is matched by this name
+
 def self_test(path=WF):
     pats = load_patterns(path); fails = 0; arms = 0
     def arm(ok, text):
@@ -161,6 +363,125 @@ def self_test(path=WF):
     for inputs, run, build, verdict, want, label in CONTEXT_FIXTURES:
         got, _ = context(inputs, run, build, verdict)
         arm(got == want, f"context {'passes' if want else 'FAILS '} {label}")
+    # --- the no-verdict annotation: WHICH build step stopped, and the line that carries it -----------------------
+    for label, doc, want in STEP_FIXTURES:
+        arm(failed_build_step(doc) == want, f"step finder: {label} -> {want!r}")
+    for label, doc in MALFORMED_JOBS:
+        try:
+            got = failed_build_step(doc)
+        except Exception as e:  # the finder must never raise: it runs on the path of a red check
+            got = f"raised {type(e).__name__}"
+        arm(got is None, f"step finder: malformed input ({label}) reads as no step and does not raise (got {got!r})")
+    arm(escape_data("%,:\r\n") == "%25,:%0D%0A", "escape_data: % \\r \\n only; a colon and a comma stay as they are")
+    arm(escape_property("%,:\r\n") == "%25%2C%3A%0D%0A", "escape_property: % \\r \\n and also : and ,")
+    arm(escape_property("%3A") == "%253A", "escape_property: % is escaped FIRST, so a literal %3A does not read back as a colon")
+    ann, summ = no_verdict_texts("Vacuity census and gate", "no GREEN verdict (inputs=success)")
+    arm(ann == "::error title=no census verdict%3A Vacuity census and gate failed::no GREEN verdict (inputs=success)",
+        f"annotation for a plain step name is exactly the pinned line (got {ann!r})")
+    arm(summ == "no census verdict: Vacuity census and gate failed: no GREEN verdict (inputs=success)",
+        f"summary line for a plain step name is exactly the same words, unescaped (got {summ!r})")
+    for unknown in (None, ""):
+        ann, summ = no_verdict_texts(unknown, "why")
+        arm(ann == f"::error title=no census verdict%3A {UNKNOWN_STEP} failed::why" and summ == f"no census verdict: {UNKNOWN_STEP} failed: why",
+            f"an unknown step ({unknown!r}) still gives the literal title with {UNKNOWN_STEP!r}")
+    ann, summ = no_verdict_texts("a%b,c:d\ne", "100% sure: a, b\nnext")
+    arm(ann == "::error title=no census verdict%3A a%25b%2Cc%3Ad%0Ae failed::100%25 sure: a, b%0Anext",
+        f"a step name with % , : and a newline is escaped in the title and the detail in the data (got {ann!r})")
+    arm(summ.startswith("no census verdict: a%b,c:d") and summ.endswith("next") and "\n" not in summ and "\r" not in summ,
+        f"the summary stays ONE line when the step name or the detail holds a newline (got {summ!r})")
+    for step in NASTY_STEPS:
+        ann, _ = no_verdict_texts(step, NASTY_DETAIL)
+        got = parse_command(ann)
+        want = ("error", {"title": f"no census verdict: {step} failed"}, NASTY_DETAIL)
+        arm(got == want, f"annotation round-trips through the runner's parse: one command, one property, the same title and data (step {step!r})")
+    # --- `--context` end to end: the annotation reaches stdout and the step summary, the verdict stays the same ------
+    with tempfile.TemporaryDirectory() as tmp:
+        def put(name, text):
+            p = os.path.join(tmp, name)
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(text)
+            return p
+        census, lint = put("census.json", json.dumps(_jobs(_INPUTS, ("build", _CENSUS_RED)))), put("lint.json", json.dumps(_jobs(("build", _LINT_RED))))
+        green, junk = put("green.json", json.dumps(_jobs(("build", _ALL_GREEN)))), put("junk.json", "{not json")
+        _, why = context(*(RED_ENV[k] for k in ("INPUTS_RESULT", "RUN", "BUILD_RESULT", "VERDICT")))
+        def drive(jobs_json, summary="new"):
+            extra = dict(RED_ENV)
+            if jobs_json is not None:
+                extra["JOBS_JSON"] = jobs_json
+            if summary == "new":
+                summary = put(f"summary-{len(os.listdir(tmp))}.md", "")
+            if summary is not None:
+                extra["GITHUB_STEP_SUMMARY"] = summary
+            rc, out, err = run_context(extra)
+            lines = [ln for ln in out.split("\n") if ln.startswith("::error")]
+            text = open(summary, encoding="utf-8").read() if summary and os.path.isfile(summary) else None
+            return rc, out, lines, text
+        rc, out, lines, text = drive(census)
+        arm(rc == 1 and out.split("\n")[0] == f"vacuity check: FAIL: {why}", f"--context FAIL: rc 1 and the existing FAIL line, byte for byte (rc {rc})")
+        arm(lines == [f"::error title=no census verdict%3A {_CENSUS} failed::{escape_data(why)}"] and
+            lines[0].startswith("::error title=no census verdict%3A Vacuity census and gate failed::"),
+            f"--context FAIL: ONE annotation line on stdout, titled with the census step {lines!r}")
+        arm(text == f"no census verdict: {_CENSUS} failed: {why}\n", f"--context FAIL: the same words are appended to GITHUB_STEP_SUMMARY (got {text!r})")
+        rc, out, lines, text = drive(lint)
+        arm(rc == 1 and len(lines) == 1 and lines[0].startswith("::error title=no census verdict%3A " + _LINT + " failed::"),
+            f"--context FAIL: the lint step is named when it stopped first, and its non-ASCII name survives to stdout (rc {rc}, {lines!r})")
+        env_ascii = dict(RED_ENV, JOBS_JSON=lint, GITHUB_STEP_SUMMARY=put("summary-ascii.md", ""), PYTHONIOENCODING="ascii", LC_ALL="C")
+        rc, out, err = run_context(env_ascii)
+        arm(rc == 1 and ("::error title=no census verdict%3A " + _LINT + " failed::") in out,
+            f"--context FAIL: the annotation is written as UTF-8 whatever the console encoding (rc {rc}, err {err[-80:]!r})")
+        for label, jobs_json in (("an unreadable JOBS_JSON", os.path.join(tmp, "absent.json")), ("an unset JOBS_JSON", None),
+                                 ("a JOBS_JSON that is not JSON", junk), ("a jobs list with no failed build step", green),
+                                 ("a JOBS_JSON that is a directory", tmp)):
+            rc, out, lines, text = drive(jobs_json)
+            arm(rc == 1 and lines == [f"::error title=no census verdict%3A {_CENSUS} failed::{escape_data(why)}"] and text == f"no census verdict: {_CENSUS} failed: {why}\n",
+                f"--context FAIL with {label}: rc 1 and the CENSUS-step title (a succeeded build with no verdict stopped at the census step) on stdout and in the summary (rc {rc}, {lines!r})")
+        for build in ("failure", "cancelled", "skipped"):
+            _, why_b = context(RED_ENV["INPUTS_RESULT"], RED_ENV["RUN"], build, "")
+            for label, jj in (("an unreadable JOBS_JSON", os.path.join(tmp, "absent.json")), ("no JOBS_JSON", None),
+                              ("a jobs list with no stopped build step", green)):
+                env_b = dict(RED_ENV, BUILD_RESULT=build)
+                if jj is not None:
+                    env_b["JOBS_JSON"] = jj
+                rc, out, err = run_context(env_b)
+                ann = [ln for ln in out.split("\n") if ln.startswith("::error")]
+                arm(rc == 1 and ann == [f"::error title=no census verdict%3A {UNKNOWN_STEP} failed::{escape_data(why_b)}"],
+                    f"--context FAIL, build {build}, {label}: the title stays UNKNOWN_STEP, the census step is NOT guessed (rc {rc}, {ann!r})")
+        rc, out, err = run_context(dict(RED_ENV, BUILD_RESULT="failure", JOBS_JSON=lint))
+        arm(rc == 1 and ("::error title=no census verdict%3A " + _LINT + " failed::") in out,
+            f"--context FAIL, build failure with a stopped step in the jobs: that step is named, not the census step (rc {rc})")
+        rc, out, lines, text = drive(census, summary=tmp)
+        arm(rc == 1 and len(lines) == 1, f"--context FAIL with a GITHUB_STEP_SUMMARY that cannot be written: rc stays 1, the annotation still prints (rc {rc})")
+        rc, out, lines, text = drive(census, summary=None)
+        arm(rc == 1 and len(lines) == 1, f"--context FAIL with no GITHUB_STEP_SUMMARY: rc 1 and the annotation (rc {rc})")
+        for label, env in (("the gate ran green", {"INPUTS_RESULT": "success", "RUN": "true", "BUILD_RESULT": "success", "VERDICT": "GREEN"}),
+                           ("no input changed, build skipped", {"INPUTS_RESULT": "success", "RUN": "false", "BUILD_RESULT": "skipped", "VERDICT": ""})):
+            summary = put(f"summary-pass-{len(os.listdir(tmp))}.md", "")
+            rc, out, err = run_context(dict(env, JOBS_JSON=census, GITHUB_STEP_SUMMARY=summary))
+            arm(rc == 0 and out.startswith("vacuity check: PASS: ") and "::error" not in out and "no census verdict" not in out
+                and open(summary, encoding="utf-8").read() == "",
+                f"--context PASS ({label}): rc 0, no ::error on stdout, nothing written to the summary (rc {rc})")
+    # --- the context name: a required check is matched by it, so it is one literal on green and on red -----------
+    name = job_name(path, VACUITY_JOB)
+    arm(name == VACUITY_CONTEXT, f"the {VACUITY_JOB} job's name is exactly {VACUITY_CONTEXT!r} (got {name!r})")
+    arm(name is not None and "${{" not in name, f"the {VACUITY_JOB} job's name carries no expression, so it cannot move with the outcome (got {name!r})")
+    arm(any(l.strip() == "- name: " + CENSUS_STEP for l in job_lines(path, BUILD_JOB)),
+        "the build job has a step named exactly CENSUS_STEP (the name a red check falls back to when the API hides the failure)")
+    vac = job_lines(path, VACUITY_JOB)
+    perm, in_perm = [], False
+    for ln in vac:
+        if ln == "    permissions:":
+            in_perm = True
+        elif in_perm and len(ln) - len(ln.lstrip()) <= 4:
+            in_perm = False
+        elif in_perm:
+            perm.append(re.sub(r"\s+#.*$", "", ln.strip()))  # a trailing comment is not part of the grant
+    arm(sorted(perm) == ["actions: read", "contents: read"], f"the {VACUITY_JOB} job reads actions and contents and writes nothing (got {perm})")
+    fetch = [i for i, ln in enumerate(vac) if "actions/runs/${GITHUB_RUN_ID}/jobs" in ln]
+    verdict = [i for i, ln in enumerate(vac) if "- name: Read the gate's verdict" in ln]
+    arm(len(fetch) == 1 and len(verdict) == 1 and fetch[0] < verdict[0] and vac[fetch[0]].rstrip().endswith("|| true"),
+        "the jobs of this run are fetched BEFORE the verdict step, and a failed fetch is tolerated (|| true)")
+    arm("          JOBS_JSON: ${{ runner.temp }}/jobs.json" in vac and any('> "$RUNNER_TEMP/jobs.json"' in ln for ln in vac),
+        "the fetch writes $RUNNER_TEMP/jobs.json and the verdict step is handed the same file as JOBS_JSON")
     print(LIMITS)
     print(f"self-test: {fails} FAIL over {arms} arms")
     return 1 if fails else 0
@@ -178,6 +499,11 @@ def main():
         got = [os.environ.get(k, "") for k in ("INPUTS_RESULT", "RUN", "BUILD_RESULT", "VERDICT")]
         ok, why = context(*got)
         print(f"vacuity check: {'PASS' if ok else 'FAIL'}: {why}")
+        if not ok:
+            try:
+                announce_no_verdict(why)
+            except Exception as e:  # nothing here may change the verdict: the rc below comes from context() alone
+                print(f"vacuity check: no annotation written ({type(e).__name__})", file=sys.stderr)
         return 0 if ok else 1
     if a.decide:
         pats = load_patterns(a.workflow)

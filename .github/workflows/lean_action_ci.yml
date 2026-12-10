@@ -325,14 +325,26 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: read # this run's own jobs, so a red names the build step that stopped (below)
     steps:
       - uses: actions/checkout@v5
+      # ⛔ THE JOB NAME ABOVE STAYS ONE LITERAL: a required context is matched by name, and a name that moved with the
+      #   outcome would leave the required context unreported on a red. The reason a check is red travels instead as a
+      #   workflow ERROR ANNOTATION titled `no census verdict: <step> failed`, which the check run lists, and in this
+      #   job's step summary. <step> is the first step of `build` that failed, read from this run's jobs. A failed
+      #   fetch cannot change the verdict (`|| true`): the title then names "an earlier step (not readable)".
+      - name: Fetch this run's jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" > "$RUNNER_TEMP/jobs.json" || true
       - name: Read the gate's verdict
         env:
           INPUTS_RESULT: ${{ needs.inputs.result }}
           RUN: ${{ needs.inputs.outputs.run }}
           BUILD_RESULT: ${{ needs.build.result }}
           VERDICT: ${{ needs.build.outputs.vacuity }}
+          JOBS_JSON: ${{ runner.temp }}/jobs.json
         run: |
           set -euo pipefail
           python3 scripts/lean_ci_paths_check.py --self-test
