@@ -47,3 +47,39 @@ Salt/MR/M4BridgePhase.lean	Salt/MR/BigXiArc.lean	arcDen_nonneg	*	off-name	writte
 Salt/MR/M4BridgeResidue.lean	Salt/MR/M4Window.lean	absWindowSum	*	off-name	written on a line of `windowExpSum_eq_offWindowSum` (commit 5f079547)
 Salt/MR/M4DoorL2.lean	Salt/Entropy/Chowla/Theorem23Shell.lean	log_chowla_two_shell_xi_sq	-1	owed	drift: written on the keyword line (commit 39c0d08b)
 Salt/MR/ZetaLowerAllT.lean	Salt/SW/ZetaInvShallow.lean	Zc_patch_lower	+46	owed	drift: written +51 from the keyword line (commit f211a46d); its line is :109 today
+# LEAF cites, `Leaf.decl` (:N) in its three shapes (the leaf file named by the name's first component), read by
+# check_cite_anchor and re-keyed by rekey_cites from the change that added these rows. Each covers a cite that stood
+# before it: author where the cited line still holds the text its author cited, owed where a re-key is owed.
+Salt/MR/M4DoorL2.lean	Salt/MR/M4SocketFused.lean	m4_socket_discharged_fused	+34	author	the line its author cited (commit 39c0d08b, written as :113)
+Salt/MR/S16Budget.lean	Salt/Entropy/Chowla/HloExport.lean	log_chowla_two_budget_head_g_sq_count_hloCap_pinned	+28	author	the line its author cited (commit b0ad0001, written as :564)
+Salt/MR/S16Budget.lean	Salt/MR/HloExportMR.lean	m4_exit_socket_split_sq_arc_hloCap_pinned	+26	author	the line its author cited (commit b0ad0001, written as :303)
+Salt/MR/S16Budget.lean	Salt/MR/PortAssembly.lean	halaszPrimesChiGated_of_price_of	+24	author	the line its author cited (commit 9602620c, written as :824)
+Salt/MR/V7A.lean	Salt/MR/S13CapFloor.lean	capfloor_floor4	+3	author	the line its author cited (commit 90cb91aa, written as :449)
+Salt/MR/V7A.lean	Salt/MR/S13CapFloor.lean	capfloor_floor4	+3	author	the line its author cited (commit 90cb91aa, written as :449)
+Salt/MR/All.lean	Salt/MR/PortAssembly.lean	siegel_real_carve	-31	owed	drift: written on the keyword line (commit 90cb91aa)
+Salt/MR/All.lean	Salt/MR/HloExportMRFlatRoot.lean	m4_exit_socket_split_sq_arc_flatRoot	-2	owed	drift: written on the keyword line (commit 16c1ed9c)
+Salt/MR/CenterCore.lean	Salt/MR/HalaszDirect.lean	halasz_direct_reduce	-76	owed	drift: written on the keyword line (commit 6492992f)
+Salt/MR/DoorRoadCompose.lean	Salt/MR/M4RowLinear.lean	m4_hbd_of_live_L	+179	owed	drift: written on the keyword line (commit 0e863488)
+Salt/MR/DoorRoadCompose.lean	Salt/MR/M4Maximal.lean	sum_Ioc_shift	-19	owed	drift: written on the keyword line (commit a7061c4b)
+Salt/MR/M4ArithZeroLinear.lean	Salt/MR/M4ArithZero.lean	slot_of_log_gate	-6	owed	drift: written on the keyword line (commit 9f640427)
+Salt/MR/M4ArithZeroLinear.lean	Salt/MR/M4ArithZero.lean	pricing_numerals	-6	owed	drift: written on the keyword line (commit 9f640427)
+Salt/MR/M4CapWire.lean	Salt/MR/HybridMoments.lean	lemma12_meansq_all_chi	-11	owed	drift: written on the keyword line (commit 4422946e)
+Salt/MR/M4CapWire.lean	Salt/MR/HybridMoments.lean	ramErr_meanSq_all_chi	-11	owed	drift: written on the keyword line (commit 4422946e)
+Salt/MR/M4CapWire.lean	Salt/MR/HybridMoments.lean	lemma12_meansq_all_chi	-11	owed	drift: written on the keyword line (commit 4422946e)
+Salt/MR/M4DoorL2.lean	Salt/MR/RamErrWS.lean	m4_socket_discharged_capwired_ws	-92	owed	written +32 from the keyword line (commit 39c0d08b); that line's text is not on :489 today
+Salt/MR/M4RowLinear.lean	Salt/MR/HybridMoments.lean	lemma12_meansq_all_chi	-11	owed	drift: written on the keyword line (commit 9f640427)
+Salt/MR/M4RowsChiPrimeLinear.lean	Salt/MR/M4RowsChiEndPrime.lean	d5p_rowsSum_nonneg	-1	owed	drift: written on the keyword line (commit 9f640427)
+Salt/MR/MRTPropA3.lean	Salt/MR/M4RowLinear.lean	m4_hbd_of_live_L	+179	owed	drift: written on the keyword line (commit 92c52a59)
+Salt/MR/MRTPropA3.lean	Salt/MR/Renormalise.lean	renormalise	-24	owed	written +1 from the keyword line (commit bbb6d4d5); that line's text is not on :1004 today
+Salt/MR/MRTPropA3.lean	Salt/MR/Renormalise.lean	renormalise	-24	owed	written +1 from the keyword line (commit 34b42ac9); that line's text is not on :1004 today
+Salt/MR/MRTPropA3.lean	Salt/MR/DistHalasz.lean	dist_one_floor_pow	+2	owed	drift: written on the keyword line (commit cc37f270)
+Salt/MR/MWindowBridge.lean	Salt/MR/DistHalasz.lean	dist_one_floor_pow	+2	owed	drift: written on the keyword line (commit e4f0088f)
+Salt/MR/PretSupply.lean	Salt/MR/SupF.lean	smooth_ratio_bound	-1	owed	drift: written on the keyword line (commit d71afdc4)
+Salt/MR/RamRAdapter.lean	Salt/MR/USetThinTS.lean	ramR_eq_spoly	-3	owed	written +1 from the keyword line (commit cd29f822); that line's text is not on :95 today
+Salt/MR/RegisterSupply.lean	Salt/MR/RbdSupply.lean	m4_supplier_all_chi	-1	owed	drift: written on the keyword line (commit 883f988c)
+Salt/MR/S11HoistGrade.lean	Salt/MR/S11Hoist.lean	m4_hband_at_door_slot_split_graded	+155	owed	written +151 from the keyword line (commit 1da25df5); that line's text is not on :733 today
+Salt/MR/S13CapGateLinear.lean	Salt/MR/S13CapGrid.lean	s13CapGrid_Q2_reg_gk	+6	owed	drift: written on the keyword line (commit d13cabcd)
+Salt/MR/S16Budget.lean	Salt/MR/LambdaRateTwisted.lean	MlambdaChi_rate	+162	owed	written +164 from the keyword line (commit 9e3a10ca); that line's text is not on :711 today
+Salt/MR/S16FlatTerminalExitH.lean	Salt/MR/HloExportMRFlatRoot.lean	m4_exit_socket_split_sq_arc_flatRoot	-2	owed	drift: written on the keyword line (commit 16c1ed9c)
+Salt/MR/S16FlatTerminalLinearH.lean	Salt/MR/HDoorArc.lean	m4_doorL2_supply_H	-1	owed	drift: written on the keyword line (commit 18e2ccba)
+Salt/MR/S16FlatTerminalLinearH.lean	Salt/MR/HDoorArc.lean	m4_doorL2_supply_500_H	+4	owed	drift: written on the keyword line (commit 18e2ccba)
