@@ -1368,6 +1368,9 @@ def _self_test_inner():
           f"-- `A.foo` (`:{kfoo}`, `:{kbaz}`) a list whose second number is in backticks",              # 25
           f"-- `A.foo` (`:{kfoo}`; `:{kbaz}`) the same after a semicolon",                              # 26
           f"-- `A.foo` (`:{kfoo}` and `:{kbaz}`) the same joined by and",                               # 27
+          f"-- `A.foo` (`:{kfoo}`/`:{kbaz}`) the same after a slash",                                   # 28
+          f"-- `A.foo` (`:{kfoo}`-`:{kbaz}`) the same after a hyphen",                                  # 29
+          f"-- `A.foo` (`:{kfoo}`–`:{kbaz}`) the same after an en-dash",                                # 30
           ""]
     with tempfile.TemporaryDirectory() as d6:
         for rel, body in (("Salt/A.lean", a), ("Salt/K.lean", ["theorem k1 : True := trivial", ""]), ("Salt/L.lean", lf)):
@@ -1391,7 +1394,7 @@ def _self_test_inner():
               "`and`, a `:`), with or without spaces or a backtick around the second number, and never at a shorter "
               "prefix of a number that has the keyword "
               "line as one (`:34-39` is not read at 3)",
-              [g for g in got6 if 13 <= g[0] <= 21 or 25 <= g[0] <= 27] == [])
+              [g for g in got6 if 13 <= g[0] <= 21 or 25 <= g[0] <= 30] == [])
         check("LEAF: a remark after a `,` or a `;`, and another joining word, are read: the cite is judged at its first "
               "number (LIMITS says so)",
               [g for g in got6 if g[0] in (22, 23, 24)] == [(k, "LEAF", "A.foo", "ON", A6, ()) for k in (22, 23, 24)]
