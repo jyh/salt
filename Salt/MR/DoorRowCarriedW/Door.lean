@@ -327,7 +327,7 @@ private lemma w474Door_logP2 :
   have := mul_le_mul_of_nonneg_right hE' (Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 2))
   linarith
 
-private lemma w474Door_c35_core {card VJ H' K2 L Λ lP v H : ℝ}
+lemma w474Door_c35_core {card VJ H' K2 L Λ lP v H : ℝ}
     (hcard : card ≤ H' * K2 + 1) (hH' : H' ≤ 4 * Real.exp K2) (hK0 : 0 ≤ K2)
     (hK2 : 100 * K2 ≤ L) (hVJ : VJ ^ 2 ≤ Real.exp K2) (hL : 100000 ≤ L) (hΛ : 0 < Λ)
     (hlP : 200 * Λ ≤ lP) (hvH : v / H ≤ L / 100) :
