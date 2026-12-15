@@ -267,7 +267,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 30
         run: |
-          set -o pipefail   # the gate's own rc (1 = RED, 2 = an input it cannot read) must survive the `| tee` below
+          # The gate's own rc (1 = RED, 2 = an input it cannot read) must survive the `| tee` below (pipefail) AND stop
+          # the step before the verdict line (-e). The -e is written here, not left to the runner's default `bash -e {0}`:
+          # a step, job or workflow given `shell: bash {0}` runs without it, and the verdict line would follow a red gate.
+          set -eo pipefail
           P="$RUNNER_TEMP/vacuity"; mkdir -p "$P"
           python3 scripts/vacuity_census.py selftest
           python3 scripts/vacuity_census.py plants
