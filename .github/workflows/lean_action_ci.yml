@@ -15,30 +15,35 @@ name: Lean Action CI
 on:
   push:
     branches: [main]
+  # ⛔ NO `paths:` FILTER HERE. A workflow skipped by its filter reports NO check, and the `vacuity` job at the
+  #   bottom of this file must report on EVERY pull request to be usable as a required check: with a filter, a
+  #   docs-only PR would wait for it forever. The same path list now gates the `build` job instead (the `inputs`
+  #   job reads LEAN_CI_PATHS below), so a PR that changes no input still costs no Lean build.
   pull_request:
-    # 2026-10-25 (the helm's queue item on h2c's cone measurement): a PR that touches no Lean source and
-    # none of this job's inputs SKIPS this workflow. The `build` check is required nowhere (measured at the
-    # branch protection: five scrub/docs contexts), so a skipped run blocks no merge; a docs-only PR
-    # otherwise costs a ~3.5 h cold Salt build and a runner slot that main's own run needs. The list is
-    # the job's inputs: Lean sources, lake's files, the blueprint lint's inputs, the vacuity census's inputs
-    # (its tool and its baseline lists) and this file.
-    # Checked by `python3 scripts/lean_ci_paths_check.py --self-test` (fixtures both ways + a mutant).
-    paths:
-      - '**/*.lean'
-      - 'lakefile.*'
-      - 'lake-manifest.json'
-      - 'lean-toolchain'
-      - 'docs/blueprints/**'
-      - 'scripts/blueprint_lint.py'
-      - 'scripts/vacuity_census.py'
-      - 'scripts/salt_route.py'
-      - 'scripts/vacuity/**'
-      - '.github/workflows/lean_action_ci.yml'
   workflow_dispatch:
   schedule:
     # Nightly backstop build (09:00 UTC) so the badge never goes >24h stale.
     # Routine ceremony pushes carry [skip ci]; rung/campaign-end pushes omit it.
     - cron: '0 9 * * *'
+
+# The `build` job's inputs: Lean sources, lake's files, the blueprint lint's inputs, the vacuity census's inputs
+# (its tool and its baseline lists), the script that reads this list and decides the check, and this file. On a
+# pull_request that changes none of them `build` is skipped (a docs-only PR otherwise costs a ~3.5 h cold Salt
+# build and a runner slot that main's own run needs).
+# Read as text by scripts/lean_ci_paths_check.py, so keep one pattern per line and NO comment inside the block.
+env:
+  LEAN_CI_PATHS: |
+    **/*.lean
+    lakefile.*
+    lake-manifest.json
+    lean-toolchain
+    docs/blueprints/**
+    scripts/blueprint_lint.py
+    scripts/vacuity_census.py
+    scripts/salt_route.py
+    scripts/vacuity/**
+    scripts/lean_ci_paths_check.py
+    .github/workflows/lean_action_ci.yml
 
 # Rapid ceremony bursts supersede each other: cancel the stale run, bill ~1.
 #
@@ -87,7 +92,33 @@ permissions:
   id-token: write # Write access to ID tokens
 
 jobs:
+  # Does `build` run? A push, the nightly and a manual run always do; a pull_request does iff it changes a
+  # LEAN_CI_PATHS path against the commit its merge ref was made on. The script proves its arms first.
+  inputs:
+    name: which build inputs changed
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2 # HEAD^1: on a pull_request, the base side of the merge ref
+      - name: Decide whether the build runs
+        id: decide
+        run: |
+          set -euo pipefail
+          python3 scripts/lean_ci_paths_check.py --self-test
+          python3 scripts/lean_ci_paths_check.py --decide "$GITHUB_EVENT_NAME" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: inputs
+    # Skipped only on an explicit `false`: if the decision itself failed, build anyway (main's cache save and
+    # lint must not depend on it).
+    if: ${{ !cancelled() && needs.inputs.outputs.run != 'false' }}
+    outputs:
+      vacuity: ${{ steps.vacuity.outputs.verdict }} # `GREEN` or empty; read by the `vacuity` job
     runs-on: ubuntu-latest
     # Billing cap. The 2026-07-17 diagnosis: mathlib cache engages fine, but
     # salt's own ~9k-job corpus needs ~2-2.5h cold on a 4-core runner. 240 min
@@ -126,6 +157,8 @@ jobs:
           sudo docker image prune --all --force 2>/dev/null || true
           df -h /
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2 # the vacuity gate's ratchet reads its baseline lists at HEAD^1
       # Salt's own build cache (mathlib comes via lake exe cache get inside
       # lean-action). restore-keys lets any prior seed serve incrementally.
       #
@@ -212,12 +245,16 @@ jobs:
           path: .lake/build
           key: salt-lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
       # The vacuity census and gate (scripts/vacuity_census.py; design: docs/METHODS.md §III.3 item 3).
-      # REPORT-ONLY: `continue-on-error` AND the gate's own --report-only, so this step cannot fail the job.
-      # Its verdicts are read in the step summary and the two tables are uploaded below, to be read for a
-      # false-alarm rate before the step is made binding. LIMIT, said here because it decides what "binding"
-      # can mean: this `build` job is required nowhere (see the `paths:` note above: a skipped run reports no
-      # check), so a red verdict from this step blocks nothing even once --report-only is dropped; a gate that
-      # binds needs a context that always reports. It runs AFTER the build and the lint because the census
+      # BINDING THROUGH THE `vacuity` JOB BELOW, NOT THROUGH THIS JOB. `continue-on-error` stays, so a red gate
+      # leaves `build`, the cache save and cache-retention as they were; the verdict travels in the step output
+      # `verdict=GREEN`, written by the last line and reached only when every command before it returned 0.
+      # ⛔ THE RATCHET'S BASE IS HEAD^1, NOT origin/main. Read against main's tip, a baseline row pruned on main
+      # while a PR was building read as a row the PR ADDED (8 of the 15 RED verdicts while report-only), and
+      # on main itself the fetch of a moved tip was refused as non-fast-forward and stopped the step. On a
+      # pull_request HEAD^1 is the commit the PR was merged onto; on a push it is the previous tip of a merge
+      # commit (a push of several commits at once is compared with the last one's parent only).
+      # The step summary holds the gate's lines and the two tables are uploaded below.
+      # It runs AFTER the build and the lint because the census
       # elaborates against the built oleans (`lake env lean`, no rebuild). Measured 2026-12-01 on a 64 GB
       # workstation: about 2.5 min and 7.5 GiB peak; on `ubuntu-latest`, in the run of the pull request that added
       # this step: 315 s wall and 9.23 GiB peak by the tool's own line (the runner's total memory is not in the log).
@@ -225,13 +262,13 @@ jobs:
       # tool says so). THESE TWO STEPS SIT BELOW THE CACHE SAVE ON PURPOSE: the save carries an implicit success(),
       # so a step above it that failed or hung (a failed upload, a 30-minute timeout, a runner lost at 9 GiB) would
       # skip the save and cost main its cache seed; below it, nothing they do can.
-      - name: Vacuity census and gate (report-only)
+      - name: Vacuity census and gate
+        id: vacuity
         continue-on-error: true
         timeout-minutes: 30
         run: |
-          set -o pipefail   # the gate's own rc (2 = an input it cannot read) must survive the `| tee` below
+          set -o pipefail   # the gate's own rc (1 = RED, 2 = an input it cannot read) must survive the `| tee` below
           P="$RUNNER_TEMP/vacuity"; mkdir -p "$P"
-          git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
           python3 scripts/vacuity_census.py selftest
           python3 scripts/vacuity_census.py plants
           python3 scripts/vacuity_census.py census --out "$P/head"
@@ -243,7 +280,8 @@ jobs:
             echo "VACUITY CENSUS TOO SMALL: $H theorem rows against a baseline list of $B (a census that read nothing is not a green gate)" | tee -a "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-          python3 scripts/vacuity_census.py gate --head "$P/head" --base-ref origin/main --report-only | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 scripts/vacuity_census.py gate --head "$P/head" --base-ref HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "verdict=GREEN" >> "$GITHUB_OUTPUT"
       - name: Upload the vacuity census tables
         if: ${{ always() }}
         continue-on-error: true
@@ -274,6 +312,45 @@ jobs:
       #    a Gemfile, a docs site and a Pages deployment on a repo that is private now
       #    and public later behind a hard gate — and it is the Captain's to open, not a
       #    red-check repair. The Pages permissions above are left untouched for it.
+
+  # ══ THE CHECK THAT ALWAYS REPORTS ════════════════════════════════════════════
+  # `build` cannot be a required check for this: it is skipped on a PR that changes no input, and the census
+  # step cannot fail it. This job reports on every run, and passes only on positive evidence: the census step
+  # wrote `verdict=GREEN`, or the decision said no input changed and `build` was skipped.
+  # ⛔ A RED GATE, AN UNMEASURED ONE, AND A BUILD OR LINT THAT STOPPED BEFORE THE GATE ALL FAIL IT. So once this
+  #   check is required, a pull request that changes an input waits for the whole build and cannot merge red.
+  # ⛔ `always()`, NEVER `!cancelled()` OR THE DEFAULT: a SKIPPED job satisfies a required check.
+  vacuity:
+    name: the vacuity gate is green, or no Lean input changed
+    needs: [inputs, build]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read # this run's own jobs, so a red names the build step that stopped (below)
+    steps:
+      - uses: actions/checkout@v5
+      # ⛔ THE JOB NAME ABOVE STAYS ONE LITERAL: a required context is matched by name, and a name that moved with the
+      #   outcome would leave the required context unreported on a red. The reason a check is red travels instead as a
+      #   workflow ERROR ANNOTATION titled `no census verdict: <step> failed`, which the check run lists, and in this
+      #   job's step summary. <step> is the first step of `build` that failed, read from this run's jobs. A failed
+      #   fetch cannot change the verdict (`|| true`): the title then names "an earlier step (not readable)".
+      - name: Fetch this run's jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" > "$RUNNER_TEMP/jobs.json" || true
+      - name: Read the gate's verdict
+        env:
+          INPUTS_RESULT: ${{ needs.inputs.result }}
+          RUN: ${{ needs.inputs.outputs.run }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          VERDICT: ${{ needs.build.outputs.vacuity }}
+          JOBS_JSON: ${{ runner.temp }}/jobs.json
+        run: |
+          set -euo pipefail
+          python3 scripts/lean_ci_paths_check.py --self-test
+          python3 scripts/lean_ci_paths_check.py --context
 
   # ══ RETENTION: KEEP THE NEWEST main SHA ONLY ═════════════════════════════════
   # Council 2026-09-01, ruling 5. PR #14 stopped PRs from WRITING to the 10 GiB
