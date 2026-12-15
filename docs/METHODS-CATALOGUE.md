@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `ebeb6ace` · source digest `785186bfc0bce89a` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `4998a7bd` · source digest `7bda0af5533bb985` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 24599 · with a proof/definition body: 24599 · direct corpus references (edges): 91247 · audited results: 9159 · corpus Prop-valued names: 703.
+Declarations indexed: 24595 · with a proof/definition body: 24595 · direct corpus references (edges): 91244 · audited results: 9156 · corpus Prop-valued names: 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited results carrying the mark: 39 (unconditional 38, conditional 1) · marked names in a producers list: 0.
 
@@ -13,11 +13,11 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 
 | status | corpus Props | hung on >= 1 audited conditional result | audited conditional results hanging on them |
 |---|---|---|---|
-| DISCHARGED | 228 | 154 | 1057 |
+| DISCHARGED | 228 | 154 | 1056 |
 | STRUCTURAL | 4 | 4 | 95 |
 | FRAME | 48 | 24 | 156 |
 | OPEN | 423 | 186 | 723 |
-| **all** | 703 | 368 | 1629 |
+| **all** | 703 | 368 | 1628 |
 
 Of the DISCHARGED, 190 are discharged ONLY by GUARDED producers (the producer carries non-corpus Prop premises, e.g. `2 ≤ q → P q`, or instantiates P at specific arguments).
 
@@ -286,7 +286,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | hypothesis | status | hang count | producer(s) |
 |---|---|---|---|
 | `Salt.MR.TannGate` | DISCHARGED | 169 | `Salt.MR.TannGate_of_row_height` ✓audited GUARDED (Salt/MR/USetPins.lean:345) |
-| `Salt.MR.SocketBaseLH` | DISCHARGED | 162 | `Salt.MR.socketBaseLH_inhabited_at_twice_x` ✓audited GUARDED (Salt/MR/TierSSocket.lean:120) |
+| `Salt.MR.SocketBaseLH` | DISCHARGED | 161 | `Salt.MR.socketBaseLH_inhabited_at_twice_x` ✓audited GUARDED (Salt/MR/TierSSocket.lean:120) |
 | `Salt.MR.M4DoorGates` | DISCHARGED | 55 | `Salt.MR.s13_doorGates_of_arm` ✓audited GUARDED (Salt/MR/S13FramesA.lean:379) · `Salt.MR.s13_doorGates_of_arm'` ✓audited GUARDED (Salt/MR/S13FramesA.lean:861) |
 | `Salt.MR.SocketBaseL` | DISCHARGED | 54 | `Salt.MR.chowlaRegime_socketBaseL_of_floor` GUARDED (Salt/MR/DoorFuseFrameReach.lean:190) · `Salt.MR.socketBaseL_inhabited_at_twice_x` ✓audited GUARDED (Salt/MR/TierSSocket.lean:99) |
 | `Salt.MR.MmuChiRate` | DISCHARGED | 51 | `Salt.MR.mmuChiRate_holds_gated` ✓audited (Salt/MR/PortClose.lean:157) |
@@ -420,7 +420,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.M4BlockMeanSqSupQ` | DISCHARGED | 1 | `Salt.MR.m4_blockMeanSqSupQ_of_classPrice` ✓audited GUARDED (Salt/MR/M4ClassPrice.lean:401) |
 | `Salt.MR.M4ChiFreeShiftBlockMeanSq` | DISCHARGED | 1 | `Salt.MR.m4_chiFreeShiftBlock_trivial` ✓audited GUARDED (Salt/MR/M4CoprimeSupply.lean:320) |
 | `Salt.MR.M4ChiShiftBlockMeanSq` | DISCHARGED | 1 | `Salt.MR.m4_chiShiftBlock_trivial` ✓audited GUARDED (Salt/MR/M4Maximal.lean:821) |
-| `Salt.MR.M4ChiSummedFreeRowBigH_L_gk` | DISCHARGED | 1 | `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_poolH_L_gk` ✓audited GUARDED (Salt/MR/S16ProducersH.lean:1250) |
+| `Salt.MR.M4ChiSummedFreeRowBigH_L_gk` | DISCHARGED | 1 | `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_poolH_L_gk` ✓audited GUARDED (Salt/MR/S16ProducersH.lean:1240) |
 | `Salt.MR.M4ChiSummedFreeRow_gk` | DISCHARGED | 1 | `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_gk` GUARDED (Salt/MR/M4Assembly.lean:714) · `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_pool_gk` GUARDED (Salt/MR/M4AssemblyPool.lean:478) · `Salt.MR.m4_chiSummedFreeRow_trivial_gk` GUARDED (Salt/MR/M4ChiSummed.lean:1134) |
 | `Salt.MR.M4ChiSummedFreeShiftBlock` | DISCHARGED | 1 | `Salt.MR.m4_chiSummedShiftBlock_trivial` ✓audited GUARDED (Salt/MR/M4ChiSummed.lean:425) |
 | `Salt.MR.M4CoprimeBlockMeanSqN` | DISCHARGED | 1 | `Salt.MR.m4_coprimeBlockMeanSqN_trivial` ✓audited GUARDED (Salt/MR/M4NonCoprime.lean:559) |
@@ -510,7 +510,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.DoorRowEndBase_L` | OPEN | 5 | — · witness `Salt.MR.doorRowEndBase_L_witness` (Salt/MR/GatedWitnesses.lean:313) |
 | `Salt.MR.Lemma4Comparison` | OPEN | 5 | — |
 | `Salt.MR.M4SievedDoorSqH_L_gk` | OPEN | 5 | — |
-| `Salt.MR.S15CrossingBound_LH_gk` | OPEN | 5 | — · witness `Salt.MR.s15_crossing_supplied_LH_gk_ceiling` (Salt/MR/S13CapGateLinearLH.lean:3249) +3 |
+| `Salt.MR.S15CrossingBound_LH_gk` | OPEN | 5 | — · witness `Salt.MR.s15_crossing_supplied_LH_gk_ceiling` (Salt/MR/S13CapGateLinearLH.lean:3234) +3 |
 | `Salt.MR.S16BandLaneCBoundedLH_win` | OPEN | 5 | — · witness `Salt.MR.winLHAwin_spec` (Salt/MR/JointWitnessesSide.lean:312) +1 |
 | `Salt.TwinBar.AffFullRangeAt` | OPEN | 5 | — · witness `Salt.MR.ladder_affFullRange_g12b` (Salt/MR/TierSLadder.lean:255) +2 |
 | `Salt.Entropy.Chowla.logChowlaFailsAff` | OPEN | 4 | — |
@@ -999,23 +999,23 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | decls in family | audited in family | unconditional | conditional | statement-only | infrastructure | unresolved | audited dependents | external dependents |
 |---|---|---|---|---|---|---|---|---|---|
 | circle method / Fourier | 184 | 83 | 566 | 644 | 22 | 11 | 0 | 1243 | 1179 |
-| entropy decrement | 1415 | 534 | 531 | 457 | 78 | 39 | 0 | 1105 | 650 |
+| entropy decrement | 1415 | 534 | 539 | 466 | 78 | 39 | 0 | 1122 | 667 |
 | large sieve | 136 | 18 | 719 | 598 | 1 | 22 | 0 | 1340 | 1326 |
-| Selberg/Brun sieve | 5717 | 952 | 3773 | 1358 | 65 | 94 | 0 | 5290 | 4423 |
-| Bombieri-Vinogradov / Siegel-Walfisz | 1606 | 748 | 1519 | 726 | 4 | 19 | 0 | 2268 | 1618 |
+| Selberg/Brun sieve | 5717 | 952 | 3773 | 1357 | 65 | 94 | 0 | 5289 | 4422 |
+| Bombieri-Vinogradov / Siegel-Walfisz | 1605 | 748 | 1519 | 726 | 4 | 19 | 0 | 2268 | 1618 |
 | zero-density / zero-free regions | 729 | 295 | 1026 | 756 | 2 | 20 | 0 | 1804 | 1550 |
 | character sums / L-functions | 4412 | 2199 | 1829 | 860 | 81 | 99 | 0 | 2869 | 974 |
 | exponential sums | 592 | 223 | 809 | 616 | 31 | 34 | 0 | 1490 | 1305 |
 | Mertens / PNT-type | 256 | 67 | 887 | 799 | 4 | 16 | 0 | 1706 | 1649 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
-| explog/lognum numeral tactic | 53 | 0 | 673 | 770 | 1 | 5 | 0 | 1449 | 1449 |
-| Matomaki-Radziwill / Halasz (short intervals) | 10910 | 5421 | 2973 | 1298 | 168 | 189 | 0 | 4628 | 84 |
+| explog/lognum numeral tactic | 53 | 0 | 671 | 770 | 1 | 5 | 0 | 1447 | 1447 |
+| Matomaki-Radziwill / Halasz (short intervals) | 10907 | 5418 | 2973 | 1298 | 168 | 189 | 0 | 4628 | 84 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
 ## The load-bearing methods — per family, top 10 audited members by transitive in-degree
 
-### Selberg/Brun sieve — 4423 external dependents
+### Selberg/Brun sieve — 4422 external dependents
 
 | audited member | in-degree | file:line |
 |---|---|---|
@@ -1075,7 +1075,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.SW.LFunction_zero_count_le` | 723 | Salt/SW/ZeroCount.lean:179 |
 | `Salt.SW.LFunction_conj` | 720 | Salt/SW/ZeroFreeReal.lean:74 |
 
-### explog/lognum numeral tactic — 1449 external dependents
+### explog/lognum numeral tactic — 1447 external dependents
 
 (no audited member)
 
@@ -1139,7 +1139,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.SW.LFunction_conj` | 720 | Salt/SW/ZeroFreeReal.lean:74 |
 | `Salt.SW.LFunction_growth_sphere` | 709 | Salt/SW/Growth.lean:422 |
 
-### entropy decrement — 650 external dependents
+### entropy decrement — 667 external dependents
 
 | audited member | in-degree | file:line |
 |---|---|---|
@@ -1189,17 +1189,17 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | external dependents | audited members | decls |
 |---|---|---|---|
 | certificates / explicit numerics | 0 | 32 | 50 |
-| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5421 | 10910 |
-| entropy decrement | 650 | 534 | 1415 |
+| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5418 | 10907 |
+| entropy decrement | 667 | 534 | 1415 |
 | character sums / L-functions | 974 | 2199 | 4412 |
 | circle method / Fourier | 1179 | 83 | 184 |
 | exponential sums | 1305 | 223 | 592 |
 | large sieve | 1326 | 18 | 136 |
-| explog/lognum numeral tactic | 1449 | 0 | 53 |
+| explog/lognum numeral tactic | 1447 | 0 | 53 |
 | zero-density / zero-free regions | 1550 | 295 | 729 |
-| Bombieri-Vinogradov / Siegel-Walfisz | 1618 | 748 | 1606 |
+| Bombieri-Vinogradov / Siegel-Walfisz | 1618 | 748 | 1605 |
 | Mertens / PNT-type | 1649 | 67 | 256 |
-| Selberg/Brun sieve | 4423 | 952 | 5717 |
+| Selberg/Brun sieve | 4422 | 952 | 5717 |
 
 ## Free-constant statements — O114's baseline, the marked classes (58)
 
