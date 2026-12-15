@@ -290,8 +290,9 @@ theorem flatDoorM_bfloor_bump_g {A Cg δ₀ : ℝ} {c : ℕ} (hc1 : 1 ≤ c) (hc
 replay calls in place of `s15_sel''_L_gk_witness_flat_bumped_win_h` (`HSeamCheck.lean:92`,
 signature identical, `hδb` at `838400 * 2 ^ 11`).  BODY (`FlatFloorBump.lean:353-376`'s
 `_bumped_win` at `c := h`, folded): `s15_sel''_L_gk_witness_flat_wide_g (flat162_ge_26 hA) Klev
-hKle hh (h_le_1096_of_hh7 hh hh7) hh7 hδ ⟨the bridge⟩ hK hKb hCt hCtb (flatDoorM_bfloor_bump_g hh
-(h_le_1096_of_hh7 hh hh7) hA hδ hδb hCg) hMfl hx0win heps hlo hhi`, where ⟨the bridge⟩ is
+hKle hh (h_le_1096_of_log_le_seven hh hh7) hh7 hδ ⟨the bridge⟩ hK hKb hCt hCtb
+(flatDoorM_bfloor_bump_g hh
+(h_le_1096_of_log_le_seven hh hh7) hA hδ hδb hCg) hMfl hx0win heps hlo hhi`, where ⟨the bridge⟩ is
 `1/(2^31·h²) ≤ 1/(838400·2^11·h²) ≤ δ₀` by `div_le_div_iff₀` + `nlinarith [h1]` exactly as at
 `FlatFloorBump.lean:372-373` (`h1 : 0 < c²` at :369-371; `838400·2048 = 1717043200 ≤ 2^31`). -/
 theorem s15_sel''_L_gk_witness_flat_bumped_win_h_g {A : ℝ} (hA : 162 ≤ A) (Klev : ℕ)
@@ -307,7 +308,7 @@ theorem s15_sel''_L_gk_witness_flat_bumped_win_h_g {A : ℝ} (hA : 162 ≤ A) (K
     (hhi : Real.log (Real.log ((R.Hhi : ℕ) : ℝ)) ≤ 2 * Real.exp (3.2 * A / 2)) :
     S15Sel''_L_gk Klev Cg δ₀ Ct (doorRhoOfDelta (s12DeltaSock δ₀ K)) x₀ Mfl R (flatDoorM A) := by
   exact s15_sel''_L_gk_witness_flat_wide_g (flat162_ge_26 hA) Klev hKle hh
-    (h_le_1096_of_hh7 hh hh7) hh7 hδ
+    (Entropy.Chowla.h_le_1096_of_log_le_seven hh hh7) hh7 hδ
     (by
       have h1 : (0 : ℝ) < (h : ℝ) ^ 2 := by
         have : (1 : ℝ) ≤ (h : ℝ) := by exact_mod_cast hh
@@ -315,7 +316,7 @@ theorem s15_sel''_L_gk_witness_flat_bumped_win_h_g {A : ℝ} (hA : 162 ≤ A) (K
       have : (1 : ℝ) / (2 ^ 31 * (h : ℝ) ^ 2) ≤ 1 / (838400 * 2 ^ 11 * (h : ℝ) ^ 2) := by
         rw [div_le_div_iff₀ (by positivity) (by positivity)]; nlinarith [h1]
       linarith [hδb] : (1 : ℝ) / (2 ^ 31 * (h : ℝ) ^ 2) ≤ δ₀) hK hKb hCt hCtb
-    (flatDoorM_bfloor_bump_g hh (h_le_1096_of_hh7 hh hh7) hA hδ hδb hCg)
+    (flatDoorM_bfloor_bump_g hh (Entropy.Chowla.h_le_1096_of_log_le_seven hh hh7) hA hδ hδb hCg)
     hMfl hx0win heps hlo hhi
 
 /-! ## §5 — THE ARM AT THE GRADED PIN (`XThread.lean:312-501`, `S16ProducersH.lean` · `s15ArmH_log_le`) -/
@@ -356,7 +357,7 @@ with `hδpin` at `838400 * 2 ^ 11`; conclusion unchanged — the name the graded
 BODY: `S16ProducersH.lean` · `s15ArmH_log_le`'s body as landed (since 2026-11-17 it is
 `s15ArmH_log_le_14`'s, at `14`) verbatim (`hh1R` … the closing `linarith`) with `hcb : (2 ^ 11
 : ℝ) * h² ≤ 2460090368` (from `h1096 : h ≤ 1096`; ⚠ EXACT — `2^11·1096² = 2460090368`, zero
-margin, safe only because `h_le_1096_of_hh7` is itself the exact `⌊e^7⌋` bound),
+margin, safe only because `h_le_1096_of_log_le_seven` is itself the exact `⌊e^7⌋` bound),
 `hlogc : log (2 ^ 11 * h²) ≤ 22` (`Real.log_mul`, `Real.log_pow` twice, `11·log 2 < 7.6247`,
 `2·log h ≤ 14`), `hδpin' : 1 / (838400 * (2 ^ 11 * h²)) ≤ δ₀` by `rw [← mul_assoc]` from `hδpin`,
 `hc1 : 1 ≤ 2 ^ 11 * h²`, and `hbase := s15Arm_log_le_scaled_g hc1 hcb hlogc hδ₀ hδpin' hKc hKcb
@@ -369,7 +370,7 @@ theorem s15ArmH_log_le_g {h : ℕ} (hh : 0 < h) (hh7 : Real.log (h : ℝ) ≤ 7)
       ≤ Real.log ((ω : ℕ) : ℝ) + Real.log (h : ℝ) + ((Hhi : ℕ) : ℝ) / 10 ^ 20 := by
   have hh1R : (1 : ℝ) ≤ (h : ℝ) := by exact_mod_cast hh
   have hc1 : (1 : ℝ) ≤ (2 : ℝ) ^ 11 * (h : ℝ) ^ 2 := by nlinarith [hh1R]
-  have h1096 : (h : ℝ) ≤ 1096 := by exact_mod_cast h_le_1096_of_hh7 hh hh7
+  have h1096 : (h : ℝ) ≤ 1096 := by exact_mod_cast Entropy.Chowla.h_le_1096_of_log_le_seven hh hh7
   have hcb : (2 : ℝ) ^ 11 * (h : ℝ) ^ 2 ≤ 2460090368 := by nlinarith [hh1R, h1096]
   have hlogc : Real.log ((2 : ℝ) ^ 11 * (h : ℝ) ^ 2) ≤ 22 := by
     have hhpos : (0 : ℝ) < (h : ℝ) := by linarith

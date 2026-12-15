@@ -6827,9 +6827,7 @@ tyHash	name
 2607514048	Salt.MR.h_ceiling_gate
 3920935785	Salt.MR.h_ceiling_gate_band
 3334651109	Salt.MR.h_ceiling_transfer
-539226277	Salt.MR.h_le_1096_of_hh7
 1676336116	Salt.MR.h_le_1202604_of_hh14
-4130789411	Salt.MR.h_le_8103_of_hh9
 882900333	Salt.MR.h_le_exp_fourteen
 3726223981	Salt.MR.h_le_exp_seven
 514974539	Salt.MR.hah9_of_le_2310
@@ -9392,7 +9390,6 @@ tyHash	name
 716760742	Salt.MR.s13CapGrid_q_logX_LH_L
 590336638	Salt.MR.s13CapGrid_q_logX_LH_b9
 55576836	Salt.MR.s13CapGrid_twoj_le_H
-2310859399	Salt.MR.s13CapGrid_twoj_le_H_LH_b9
 3783808656	Salt.MR.s13GK_pos
 1471045699	Salt.MR.s13_H83_le
 2536008150	Salt.MR.s13_KS_gate
@@ -12585,7 +12582,6 @@ tyHash	name
 1045659416	Salt.SW.rpow_neg_quarter_sq
 2830229158	Salt.SW.rpow_one_sub_le_exp
 3293093503	Salt.SW.rpow_pow_nat
-3293093503	Salt.SW.rpow_pow_nat'
 324284730	Salt.SW.rpow_step_five_quarter
 990171379	Salt.SW.rpow_step_half
 2660125449	Salt.SW.rpow_step_three_halves

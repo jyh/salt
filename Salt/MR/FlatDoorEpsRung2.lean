@@ -84,8 +84,8 @@ set_option maxHeartbeats 1000000 in
 -- as the source (`V7RatedH.lean:362`): the exponent comparison closes through `exp` rewrites
 -- and three `nlinarith` calls, and the `L`-cut adds one more atom to the closing `linarith`.
 /-- **⟦R8 — `klevF_capNumeral_h_b9` AT THE HEAD'S GRADE⟧** (`klevF_capNumeral_L`) — the `_b9`
-twin's ONE cap site (`V7RatedH.lean:384`, `h ≤ 8103` by `h_le_8103_of_hh9`) feeds exactly one
-number, `log (1/ε) ≤ 16`.  At generic `L` it reads `log (1/ε) ≤ 6.24 + L`, and the close
+twin's ONE cap site (`V7RatedH.lean:384`, `h ≤ 8103` by `h_le_8103_of_log_le_nine`) feeds
+exactly one number, `log (1/ε) ≤ 16`.  At generic `L` it reads `log (1/ε) ≤ 6.24 + L`, and the close
 `9.6·(c' + 21) ≤ 69·e^{2t}` becomes `9.6·(c' + 11.24 + L) ≤ 69·e^{2t}`: the `L` is paid by the
 tower's own hypothesis `hLt : L ≤ e^{1.6A}` (at `A ≥ 26` that is `L ≤ 10^17`),
 through `e^{2t} ≥ 2t + 1` — never a numeral cap on `L`.  Every other step is the `_b9` twin's. -/
