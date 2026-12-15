@@ -25283,7 +25283,7 @@ DATA the binder was quantifying over — and the data was the larger error of th
 ## 2026-09-16 — ROAD F, RUNG 2, WAVE 1, ROW R11: the `g12b` witness at a GENERIC `c` is a SCOPE stop, not an affinity stop
 
 **Row.** R11's second half, `s15_sel''_L_gk_witness_flat_bumped_win_L` of
-`s15_sel''_L_gk_witness_flat_bumped_win_h_g12b` (`Salt/MR/StrideGrade12bWalls.lean:210-232`,
+`s15_sel''_L_gk_witness_flat_bumped_win_h_g12b` (`Salt/MR/StrideGrade12bWalls.lean:211-234`,
 23 lines).  The row's FIRST half landed: `flatDoorM_bfloor_bump_L` is in
 `Salt/MR/FlatDoorEpsRung2.lean`, sorry-free, `[propext, Classical.choice, Quot.sound]`.
 
@@ -25302,7 +25302,7 @@ down -- this is NOT the C-class obstacle the wave-1 brief asked me to watch for:
 | 1 | `s16_audit_neglog_rho_le_425_h_g12b` | `StrideGrade12bWalls.lean:151-155` | 5 | conclusion `-log rho <= 429` is `411 + 2*9`; the supplier `s16_audit_neglog_rho_le_wide_h_g12` already proves `<= 411 + 2*log c`, **grade-free and already affine** |
 | 2 | `s15_sel''_L_witness_flat_charge_g12b` | `StrideGrade12bWalls.lean:49-84` | 36 | `hcb : c <= 8103` (`:50`) and `hrholog : -log rho <= 429` (`:51`), widened at `:64` to `<= 439` |
 | 3 | `flat_half_line_g14` | `S15SelLinearWide.lean:102-122` | 21 | `hc : c <= 439`, entering as `3*c` against `e^{3.2A}/2`; slack `10^31 x` |
-| 4 | `flat_anchor_line_wide_g14` | `StrideGradeReach.lean:170-175` | 6 | `hc : c <= 439`, entering as `+ c + 33`; slack `449 x` |
+| 4 | `flat_anchor_line_wide_g14` | `StrideGradeReach.lean:171-176` | 6 | `hc : c <= 439`, entering as `+ c + 33`; slack `449 x` |
 | 5 | `flat_gP1_line_g14` | `S15SelLinearWide.lean:135-155` | 21 | `hc : -439 <= c`, entering as `+ c`; slack `5.5e3 x` |
 | 6 | `flat_lvl_line_g14` | `S15SelLinearWide.lean:170-223` | 54 | `hc : c <= 439`, entering as `+ c`; slack `457 x` |
 | 7 | `s15_sel''_L_witness_flat_b9` | `S15SelLinear.lean:323-524` | 202 | `hcb : c <= 8103` (`:729`), spent at `:848` (`hcRb`) |
@@ -25475,7 +25475,7 @@ else in half 2 landed in `Salt/MR/StrideDoorAllGrades.lean`: ten of the eleven t
 `_L` helpers (§I), the conditional with Z1 and its re-statement (§J), and v7 (§K).
 
 **The finding: a SCOPE stop, not an arithmetic one.**  The brief priced twin 9 at its source's
-38 lines (`S16ComposeLH.lean:3160`, "SUPPLIER-SWAP").  The source's body calls two capped
+38 lines (`S16ComposeLH.lean:3161`, "SUPPLIER-SWAP").  The source's body calls two capped
 suppliers (`m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_b9`,
 `s16_capGate_supply_LH_gk_sharpT0_kswin_b9`), and their capped dependency tree, walked by name
 at `881de30f` (every identifier ending `_b9`/`_g12b`/`_14` in each body, recursively), is

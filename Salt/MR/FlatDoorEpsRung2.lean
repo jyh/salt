@@ -84,7 +84,7 @@ set_option maxHeartbeats 1000000 in
 -- as the source (`V7RatedH.lean:362`): the exponent comparison closes through `exp` rewrites
 -- and three `nlinarith` calls, and the `L`-cut adds one more atom to the closing `linarith`.
 /-- **⟦R8 — `klevF_capNumeral_h_b9` AT THE HEAD'S GRADE⟧** (`klevF_capNumeral_L`) — the `_b9`
-twin's ONE cap site (`V7RatedH.lean:384`, `h ≤ 8103` by `h_le_8103_of_log_le_nine`) feeds
+twin's ONE cap site (in `klevF_capNumeral_h_b9`, `h ≤ 8103` by `h_le_8103_of_log_le_nine`) feeds
 exactly one number, `log (1/ε) ≤ 16`.  At generic `L` it reads `log (1/ε) ≤ 6.24 + L`, and the close
 `9.6·(c' + 21) ≤ 69·e^{2t}` becomes `9.6·(c' + 11.24 + L) ≤ 69·e^{2t}`: the `L` is paid by the
 tower's own hypothesis `hLt : L ≤ e^{1.6A}` (at `A ≥ 26` that is `L ≤ 10^17`),
@@ -3104,7 +3104,7 @@ theorem flat_half_line_L {A c : ℝ} (hA : 26 ≤ A) (hc : c ≤ 16 * A) :
   linarith [hsq, hE2, hc, h16, hEE]
 
 /-- **⟦THE `anchor` LINE AT A CHARGE PAID BY `A`⟧ (class A)** — `flat_anchor_line_wide_g14`
-(`StrideGradeReach.lean:170`) with `hc : c ≤ 439` replaced by `hc : c ≤ 16 * A`; the conclusion is
+(`StrideGradeReach.lean:171`) with `hc : c ≤ 439` replaced by `hc : c ≤ 16 * A`; the conclusion is
 the source's, byte for byte.  BODY: the source's, plus the shared new fact `16 * A ≤ 10 * E`.
 
 THE MARGIN, derived: `flatDoorM_ge` gives
@@ -4280,7 +4280,7 @@ theorem s15_sel''_L_gk_witness_flat_wide_L {A : ℝ} (hA : 26 ≤ A) (Klev : ℕ
 
 /-- **⟦R11's SECOND HALF, CLOSED AT A CHARGE PAID BY `A`⟧**
 (`s15_sel''_L_gk_witness_flat_bumped_win_L`) — `s15_sel''_L_gk_witness_flat_bumped_win_h_g12b`
-(`StrideGrade12bWalls.lean:210`) at the rung-2 interface: `hh9 : log h ≤ 9 ↦ {Lc} hL0`/`hhL`/
+(`StrideGrade12bWalls.lean:211`) at the rung-2 interface: `hh9 : log h ≤ 9 ↦ {Lc} hL0`/`hhL`/
 `hAL`, `hKb : K ≤ 2 ^ 539 ↦ {Kb} hKb1`/`hKb`/`hKbL`, conclusion at `S15Sel''_L_gk_T`.  BODY:
 the source's, with the bump from §W1's `flatDoorM_bfloor_bump_L`; the bridge
 `1 / (2 ^ 32 * h ^ 2) ≤ 1 / (838400 * 2 ^ 12 * h ^ 2)` is the source's, on
