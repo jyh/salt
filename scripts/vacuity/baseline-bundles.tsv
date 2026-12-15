@@ -16,7 +16,6 @@ Salt.Entropy.Chowla.LogChowlaAffSupply	DEF	3	1	18148251118245394453
 Salt.Entropy.Chowla.LogChowlaAffSupplyW	DEF	2	3	3648512975250891689
 Salt.Entropy.Chowla.MRTUniformityXiL2Aff	DEF	1	0	1980436426396935168
 Salt.Entropy.Chowla.MRTUniformityXiL2AffW	DEF	1	19	13339901362018522408
-Salt.Entropy.Chowla.MRTUniformityXiL2H	DEF	1	4	7400685751132545094
 Salt.Entropy.Chowla.MRTUniformityXiL2Set	DEF	5	2	5889948937474678921
 Salt.Entropy.Chowla.logChowlaFailsAff	DEF	3	0	15552783647146123221
 Salt.Fulcrum.FulcrumQualityMin	DEF	2	2	11058508167020197263
