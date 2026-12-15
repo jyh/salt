@@ -4269,7 +4269,6 @@ tyHash	name
 850459063	Salt.HB.t3f_fiberB_card
 1919087606	Salt.HB.t3f_fiberB_subset
 3925933184	Salt.HB.t3f_left_le
-4060946729	Salt.HB.t3f_odd_of_dvd
 1018329788	Salt.HB.t3f_routeA_sum
 3120315540	Salt.HB.t3f_routeB_sum
 1482150115	Salt.HB.t3f_summand_cap
@@ -8102,7 +8101,6 @@ tyHash	name
 3117866656	Salt.MR.m4_second_road_L2_gk_flatRoot_L
 2395906712	Salt.MR.m4_second_road_L2_gk_flatRoot_L_of_standoff
 2001497053	Salt.MR.m4_second_road_rs_ceiling
-2001497053	Salt.MR.m4_second_road_rs_ceiling_L
 2185754623	Salt.MR.m4_sieve_insert
 4181378868	Salt.MR.m4_sieve_insert_liouChi
 3164980084	Salt.MR.m4_sieve_insert_liouville
@@ -9394,7 +9392,6 @@ tyHash	name
 716760742	Salt.MR.s13CapGrid_q_logX_LH_L
 590336638	Salt.MR.s13CapGrid_q_logX_LH_b9
 55576836	Salt.MR.s13CapGrid_twoj_le_H
-854298494	Salt.MR.s13CapGrid_twoj_le_H_LH_L
 2310859399	Salt.MR.s13CapGrid_twoj_le_H_LH_b9
 3783808656	Salt.MR.s13GK_pos
 1471045699	Salt.MR.s13_H83_le
