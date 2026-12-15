@@ -1389,7 +1389,7 @@ theorem m4_sievedDoorSq_of_blk2H_L_gk (h K : ℕ) {R : ChowlaRegime} {M : ℕ} {
 
 /-! ## §3′ — THE EXIT AT SHIFT `h`: the door mint on the terminal's lane -/
 
-/-- **3.8 THE MINT** — `HDoorArc.m4_doorL2_supply_H` (`:491`) with `M4DoorGates →
+/-- **3.8 THE MINT** — `HDoorArc.m4_doorL2_supply_H` (`:492`) with `M4DoorGates →
 M4DoorGates_L_gk K`, `M4SievedDoorSqH → M4SievedDoorSqH_L_gk h K`, and the sieve insert fired at
 `(AdoorL M) (s13GK K M)`; `parseval_insert_budget_door` is lane-general and the arc supply at
 the twisted set (`nearRatTight_of_bigXiArcTight_H`) is lane-free.  `(hh : 0 < h)` is carried
@@ -1457,7 +1457,7 @@ theorem m4_doorL2_supply_H_L_gk (h : ℕ) (hh : 0 < h) (K : ℕ) :
     mul_le_mul_of_nonneg_left (hceil H hlo hhi) (by linarith)
   linarith
 
-/-- **THE `_500` PIN** — `HDoorArc.m4_doorL2_supply_500_H` (`:575`) on the lane: the count
+/-- **THE `_500` PIN** — `HDoorArc.m4_doorL2_supply_500_H` (`:571`) on the lane: the count
 discharged from `bigXiH_card_le_mul` against `bigXi_bounded_500`'s third conjunct, the exported
 constant `KXi = h · 32·K_lcm·(2^35)² / ε^10` at `ε = 1/500`, `h`-explicit in the witness.
 

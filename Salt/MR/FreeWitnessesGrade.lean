@@ -109,7 +109,6 @@ theorem crossKer_width_sigma_bound_isFree : type_of% @crossKer_width_sigma_bound
     add_pos (div_pos (mul_pos (by norm_num) (pow_pos hr 2)) hcab) (mul_pos (by norm_num) hr)
   have hA : 0 < A := by linarith
   have hπA : 0 < Real.pi / A := div_pos Real.pi_pos hA
-  have hl4 : 0 < Real.log 4 := Real.log_pos (by norm_num)
   have hK3 : 0 < 9 * (Real.log 4 + 4) := by positivity
   have hK4 : 0 < (X + h) ^ c₀ * (X + h) ^ (-α) :=
     mul_pos (Real.rpow_pos_of_pos hXh _) (Real.rpow_pos_of_pos hXh _)
@@ -137,7 +136,6 @@ theorem crossKer_width_sigma_pin_isFree : type_of% @crossKer_width_sigma_pin := 
     add_pos (div_pos (mul_pos (by norm_num) (pow_pos hr 2)) hcab) (mul_pos (by norm_num) hr)
   have hA : 0 < (y / 2) ^ ((1 : ℝ) / 8) := Real.rpow_pos_of_pos (by linarith) _
   have hπA : 0 < Real.pi / (y / 2) ^ ((1 : ℝ) / 8) := div_pos Real.pi_pos hA
-  have hl4 : 0 < Real.log 4 := Real.log_pos (by norm_num)
   have hK3 : 0 < 9 * (Real.log 4 + 4) := by positivity
   have hK4 : 0 < (X + h) ^ c₀ * (X + h) ^ (-α) :=
     mul_pos (Real.rpow_pos_of_pos hXh _) (Real.rpow_pos_of_pos hXh _)

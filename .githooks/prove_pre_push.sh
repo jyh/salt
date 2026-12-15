@@ -621,7 +621,48 @@ commit_file clean19.txt "nothing wrong with this line" "clean: a commit the tag 
 git -C "$W" tag -a tag-unpushed-ok -m "a clean message" HEAD
 run_push 0 green-tag-unpushed origin refs/tags/tag-unpushed-ok
 expect_out green-tag-unpushed "commit(s) scanned"
+expect_out green-tag-unpushed "+ the tag object"
 expect_no_out green-tag-unpushed "already an ancestor of"
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+
+# ARM 19c/19d -- THE TAG OBJECT of a tag on an UNPUSHED commit (x86lean row 221). The commit is clean
+# and only the TAG MESSAGE carries the forbidden shape: before this arm that message was read by no arm
+# of the hook (the range arms read commits), and the push landed. The words are read out of the gates.
+note "ARM 19c tag MESSAGE carries a private path, UNPUSHED clean commit expect 1"
+commit_file clean19c.txt "nothing wrong with this line" "clean: a commit the tag adds"
+git -C "$W" tag -a tag-unpushed-msg -m "the record is at $PRIVATE_PATH" HEAD
+run_push 1 red-tag-unpushed-msg origin refs/tags/tag-unpushed-msg
+expect_out red-tag-unpushed-msg "carries a forbidden shape (named above)"
+tag_not_landed red-tag-unpushed-msg tag-unpushed-msg
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+if [ -n "${INFRA_WORD:-}" ]; then
+  note "ARM 19d tag MESSAGE carries an infra name, UNPUSHED clean commit expect 1"
+  commit_file clean19d.txt "nothing wrong with this line" "clean: a commit the tag adds"
+  git -C "$W" tag -a tag-unpushed-infra -m "built on $INFRA_WORD" HEAD
+  run_push 1 red-tag-unpushed-infra origin refs/tags/tag-unpushed-infra
+  expect_out red-tag-unpushed-infra "carries a forbidden shape (named above)"
+  if grep -qF -- "$INFRA_WORD" "$OUT"; then bad "red-tag-unpushed-infra: the refusal LEAKS the name"; fi
+  tag_not_landed red-tag-unpushed-infra tag-unpushed-infra
+  git -C "$W" reset -q --hard "$GOOD"; restore_remote
+else
+  note "ARM 19d SKIPPED: this repository has no infrastructure-name gate (not covered)"
+fi
+
+# ARM 19e -- the tag-object scan that CANNOT RUN refuses (kent's read of #978, LOW-4). `gate_scan.py tag`
+# exits 2 on a tag chain deeper than its walk; ARM 6 must read that as a refusal, never as a pass. Mutant
+# M2 (rc 2 read as a pass) passed every arm above, and a 9-deep chain with a private path in its INNERMOST
+# message then LANDED. Here that chain is pushed by its outermost name only.
+note "ARM 19e a 9-deep tag chain on an UNPUSHED clean commit           expect 1"
+commit_file clean19e.txt "nothing wrong with this line" "clean: a commit the tag adds"
+git -C "$W" tag -a tag-deep-1 -m "the record is at $PRIVATE_PATH" HEAD
+for i in 2 3 4 5 6 7 8 9; do
+  git -C "$W" tag -a "tag-deep-$i" -m "a clean message" "tag-deep-$((i - 1))" 2>/dev/null
+done
+run_push 1 red-tag-deep-chain origin refs/tags/tag-deep-9
+expect_out red-tag-deep-chain "the tag-object scan could NOT RUN"
+expect_no_out red-tag-deep-chain "+ the tag object"
+tag_not_landed red-tag-deep-chain tag-deep-9
+for i in 1 2 3 4 5 6 7 8 9; do git -C "$W" tag -d "tag-deep-$i" > /dev/null; done
 git -C "$W" reset -q --hard "$GOOD"; restore_remote
 
 # ARM 22 -- THE TAGGER HEADER IS MEASURED BY WHAT IT ADDS (found at the first real

@@ -315,7 +315,12 @@ cost visibly dropped and the frontier became two enumerable leaves):
    `scripts/vacuity/baseline-*.tsv` and exempt; those lists only
    shrink, and a listed bundle whose body changes is gated again.
    Joint inhabitability of several bundles, and non-degeneracy, stay
-   with review; the tool prints its limits beside every verdict.
+   with review, and so does a hypothesis whose head is not a bundle
+   (a relation on the theorem's own binders, a connective, an
+   analytic premise) or that carries its own premise
+   (`∀ x, P x → B x`): no tier gates it. Leading data binders are
+   stripped first, so `∀ q, B q` is read as a use of `B`. The tool
+   prints its limits beside every verdict.
 4. Fill bundles by parallel library waves against the frozen,
    witnessed interfaces — sibling bundles are independent by
    construction.
