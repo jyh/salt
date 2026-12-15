@@ -35,10 +35,10 @@ LIMITS, printed beside every verdict: GitHub is not called; the job wiring (`nee
 `continue-on-error`) is the workflow's and no arm here runs it, but the lines that make a red bind are pinned as LIVE
 TEXT (job_shape reads the workflow's structure: a whole-line or trailing comment does not satisfy an arm, and a key
 counts only at its own depth), which is not the shell's semantics (a gate line inside a dead branch would read as
-present). The KEY SETS of the three binding objects (the census step, the verdict step, the vacuity job) are pinned
-too, and `defaults:` is refused at the workflow's top level and in the build job, so a key ADDED beside a pinned value
-(`shell:`, `continue-on-error:`, `if:`, `env:`) fails an arm; keys elsewhere (the workflow's own `env:`, the other
-steps and jobs) are not read; the annotation is checked against the toolkit's escaping rules as written down here, not read back from the
+present). The KEY SETS of the census step, the verdict step, the vacuity job, the build job and the workflow's top
+level are pinned exactly, as written, so a key ADDED beside a pinned value (`shell:`, `continue-on-error:`, `if:`,
+`env:`, `defaults:`, in any spelling) fails an arm; keys inside the other steps and jobs, and the CONTENTS of the
+workflow's own `env:`, are not read; the annotation is checked against the toolkit's escaping rules as written down here, not read back from the
 check run.
 """
 import argparse, json, os, re, subprocess, sys, tempfile
@@ -46,8 +46,8 @@ import argparse, json, os, re, subprocess, sys, tempfile
 WF = ".github/workflows/lean_action_ci.yml"
 LIMITS = ("LIMITS: documented path semantics reproduced, GitHub not called; the workflow's job wiring is not run here, only "
           "its binding lines are pinned as live text (a comment does not count; the shell's semantics are not read), and the "
-          "key sets of the census step, the verdict step and the vacuity job are pinned (no `defaults:` above the census "
-          "step), so an added key fails; keys outside those objects are not read; "
+          "key sets of the census step, the verdict step, the vacuity job, the build job and the workflow's top level are "
+          "pinned exactly, so an added key fails in any spelling; keys inside the other steps and jobs are not read; "
           "the annotation is pinned to the toolkit's escaping rules as documented, not read back from a check run")
 
 def load_patterns(path=WF):
@@ -593,10 +593,16 @@ def self_test(path=WF):
         f"the verdict step carries exactly name and env beside its `run: |` (a `continue-on-error: true` or `if: ${{{{ false }}}}` there makes the {VACUITY_JOB} job green on every red) (got {key_set(rdv)})")
     arm(key_set(vsh) == ["if", "name", "needs", "permissions", "runs-on"],
         f"the {VACUITY_JOB} job carries exactly name, needs, if, runs-on and permissions beside its steps (a job-level `continue-on-error`, `defaults:` or `env:` is read by no value arm) (got {key_set(vsh)})")
+    # The two places a shell for the census step can be set from above it are the workflow's top level and the build job,
+    # each by a `defaults:` key. Both key sets are pinned EXACTLY, as written (quotes kept), so every spelling of an added
+    # key fails: `defaults:`, `"defaults":`, `'defaults':`, a `? defaults` complex key, a `<<:` merge key.
     with open(path, encoding="utf-8") as f:
-        top_defaults = [ln.rstrip("\n") for ln in f if re.match(r"^defaults\s*:", ln)]
-    arm(not top_defaults and "defaults" not in key_set(bld),
-        f"no `defaults:` at the workflow's top level or in the build job, the two places a shell for the census step can be set from above it (found top level {top_defaults}, build {'defaults' in key_set(bld)})")
+        top = sorted((ln.split(":", 1)[0] if ":" in ln else ln).strip() for ln in f
+                     if ln.strip() and not ln[0].isspace() and not ln.startswith("#"))
+    arm(top == ["concurrency", "env", "jobs", "name", "on", "permissions"],
+        f"the workflow's top level carries exactly name, on, env, concurrency, permissions and jobs, so no `defaults:` (in any spelling) sets a shell for the census step from above (got {top})")
+    arm(key_set(bld) == ["if", "needs", "outputs", "runs-on", "timeout-minutes"],
+        f"the build job carries exactly needs, if, outputs, runs-on and timeout-minutes beside its steps, so no `defaults:` (in any spelling) sets a shell for the census step (got {key_set(bld)})")
     arm(bld["maps"].get("outputs", {}).get("vacuity") == "${{ steps.vacuity.outputs.verdict }}" and cen["keys"].get("id") == "vacuity",
         f"build's output `vacuity` reads the verdict of the census step, whose id is vacuity (a hard-wired value is GREEN on a red) (got {bld['maps'].get('outputs')}, id {cen['keys'].get('id')!r})")
     arm(cen["keys"].get("continue-on-error") == "true",
