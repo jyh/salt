@@ -7535,7 +7535,7 @@ must be re-cut — a design ruling, named with the arithmetic that forces it. -/
 `RegisterSupply` §4 closed the only anchor-reading and the only character-reading binder of
 ⟦RULING 9⟧'s co-factor supplier and STOPPED on the bulk — the ~35 anchor-blind binders of
 `CaseAWide.m4_supplier_complete`, carried and never discharged at either door
-(`M4RowLinear.DoorRowCarried_L_gk`, :5799).  `CofactorBulk` instantiates them end-to-end at
+(`M4RowLinear.DoorRowCarried_L_gk`, :4349).  `CofactorBulk` instantiates them end-to-end at
 `Pseq := calP (AdoorL M) (s13GK K M)`, `Qseq := calQK (AdoorL M) (s13GK K M) M`, `J := 2`,
 `Ps := 1`, `X := A+s`, `H := H₈₃(X, θ₂₉₃)`, `P/Q := s13BandP/Q (A+s)`, `Tann := 2T`, and lands
 the predicate `S16CofactorSupply_L_gk` from a NAMED seventeen-conjunct register — every one of
