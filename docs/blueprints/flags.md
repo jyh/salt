@@ -25287,10 +25287,10 @@ DATA the binder was quantifying over — and the data was the larger error of th
 23 lines).  The row's FIRST half landed: `flatDoorM_bfloor_bump_L` is in
 `Salt/MR/FlatDoorEpsRung2.lean`, sorry-free, `[propext, Classical.choice, Quot.sound]`.
 
-**What was attempted.**  The witness has TWO cap sites, not one.  `:231` is the bump
-(`flatDoorM_bfloor_bump_g12 hh (le_trans (h_le_8103_of_hh9 hh hh9) (by norm_num)) …`) and it is
-now discharged at generic `c` by `flatDoorM_bfloor_bump_L`.  `:223` is the inner witness
-(`s15_sel''_L_gk_witness_flat_wide_g12b … (h_le_8103_of_hh9 hh hh9) hh9 …`), and its cap is NOT a
+**What was attempted.**  The witness has TWO cap sites, not one.  `:232-233` is the bump
+(`flatDoorM_bfloor_bump_g12 hh (le_trans (Entropy.Chowla.h_le_8103_of_log_le_nine hh hh9) (by norm_num)) …`) and it is
+now discharged at generic `c` by `flatDoorM_bfloor_bump_L`.  `:223-224` is the inner witness
+(`s15_sel''_L_gk_witness_flat_wide_g12b … (Entropy.Chowla.h_le_8103_of_log_le_nine hh hh9) hh9 …`), and its cap is NOT a
 term the caller supplies numerically: `c ≤ 8103` and `log c ≤ 9` are BINDERS of a landed
 statement, and so are the four numerals they reach.
 
