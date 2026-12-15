@@ -35,14 +35,19 @@ LIMITS, printed beside every verdict: GitHub is not called; the job wiring (`nee
 `continue-on-error`) is the workflow's and no arm here runs it, but the lines that make a red bind are pinned as LIVE
 TEXT (job_shape reads the workflow's structure: a whole-line or trailing comment does not satisfy an arm, and a key
 counts only at its own depth), which is not the shell's semantics (a gate line inside a dead branch would read as
-present); the annotation is checked against the toolkit's escaping rules as written down here, not read back from the
+present). The KEY SETS of the census step, the verdict step, the vacuity job, the build job and the workflow's top
+level are pinned exactly, as written, so a key ADDED beside a pinned value (`shell:`, `continue-on-error:`, `if:`,
+`env:`, `defaults:`, in any spelling) fails an arm; keys inside the other steps and jobs, and the CONTENTS of the
+workflow's own `env:`, are not read; the annotation is checked against the toolkit's escaping rules as written down here, not read back from the
 check run.
 """
 import argparse, json, os, re, subprocess, sys, tempfile
 
 WF = ".github/workflows/lean_action_ci.yml"
 LIMITS = ("LIMITS: documented path semantics reproduced, GitHub not called; the workflow's job wiring is not run here, only "
-          "its binding lines are pinned as live text (a comment does not count; the shell's semantics are not read); "
+          "its binding lines are pinned as live text (a comment does not count; the shell's semantics are not read), and the "
+          "key sets of the census step, the verdict step, the vacuity job, the build job and the workflow's top level are "
+          "pinned exactly, so an added key fails in any spelling; keys inside the other steps and jobs are not read; "
           "the annotation is pinned to the toolkit's escaping rules as documented, not read back from a check run")
 
 def load_patterns(path=WF):
@@ -565,13 +570,39 @@ def self_test(path=WF):
     GREEN_LINE = 'echo "verdict=GREEN" >> "$GITHUB_OUTPUT"'
     gate_at = [i for i, c in enumerate(cmds) if c.startswith("python3 scripts/vacuity_census.py gate")]
     green_at = [i for i, c in enumerate(cmds) if "verdict=GREEN" in c]
-    pipefail_at = [i for i, c in enumerate(cmds) if re.match(r"^set\s+(?:-[A-Za-z]+\s+)*-[A-Za-z]*o\s+pipefail$", c)]
+    set_o = [(i, re.match(r"^set\s+((?:-[A-Za-z]+\s+)*-[A-Za-z]*o)\s+pipefail$", c)) for i, c in enumerate(cmds)]
+    pipefail_at = [i for i, m in set_o if m]
+    errexit_at = [i for i, m in set_o if m and "e" in "".join(re.findall(r"-([A-Za-z]+)", m.group(1)))]
     arm(len(gate_at) == 1 and cmds[gate_at[0]] == GATE,
         f"the census step has ONE gate command and it is exactly {GATE!r}: no --report-only (a report-only gate exits 0 on a red), the ratchet's base HEAD^1, the output into the summary (got {[cmds[i] for i in gate_at]})")
     arm(len(green_at) == 1 and cmds[green_at[0]] == GREEN_LINE and green_at[0] == len(cmds) - 1 and bool(gate_at) and gate_at[0] < green_at[0],
         f"the verdict is written ONCE, by the census step's LAST command and after the gate (a verdict written before the gate is GREEN on a red) (got {[cmds[i] for i in green_at]} at {green_at} of {len(cmds)})")
     arm(len(pipefail_at) == 1 and bool(gate_at) and pipefail_at[0] < gate_at[0] and not any(re.match(r"^set\s+\+", c) for c in cmds),
         f"the census step sets pipefail before the gate and never unsets it (without it `| tee` returns tee's 0 and a red gate reaches the verdict line) (at {pipefail_at})")
+    arm(errexit_at == pipefail_at and len(errexit_at) == 1,
+        f"the census step's own `set` line carries -e beside pipefail: the runner's default shell gives -e, a `shell: bash {{0}}` on the step, its job or the workflow does not, and without -e the step runs on past a red gate to the verdict line (at {errexit_at}, pipefail at {pipefail_at})")
+    # KEY SETS of the binding objects. The arms above pin VALUES; a KEY added beside them (`shell:`, `env:`,
+    # `continue-on-error:`, `if:`) changes how a pinned line runs or whether its failure counts, and no value arm reads it.
+    # job_shape puts a scalar key in `keys` and a mapping key (`env:`, `with:`, `defaults:`) in `maps`, so each set is
+    # read over BOTH; a step's `run: |` block lands in neither.
+    def key_set(obj):
+        return sorted(set(obj["keys"]) | set(obj["maps"]))
+    arm(key_set(cen) == ["continue-on-error", "id", "name", "timeout-minutes"],
+        f"the census step carries exactly name, id, continue-on-error and timeout-minutes beside its `run: |` (a `shell:` drops -e or the bash it is written for, an `env:` or `if:` changes what runs) (got {key_set(cen)})")
+    arm(key_set(rdv) == ["env", "name"],
+        f"the verdict step carries exactly name and env beside its `run: |` (a `continue-on-error: true` or `if: ${{{{ false }}}}` there makes the {VACUITY_JOB} job green on every red) (got {key_set(rdv)})")
+    arm(key_set(vsh) == ["if", "name", "needs", "permissions", "runs-on"],
+        f"the {VACUITY_JOB} job carries exactly name, needs, if, runs-on and permissions beside its steps (a job-level `continue-on-error`, `defaults:` or `env:` is read by no value arm) (got {key_set(vsh)})")
+    # The two places a shell for the census step can be set from above it are the workflow's top level and the build job,
+    # each by a `defaults:` key. Both key sets are pinned EXACTLY, as written (quotes kept), so every spelling of an added
+    # key fails: `defaults:`, `"defaults":`, `'defaults':`, a `? defaults` complex key, a `<<:` merge key.
+    with open(path, encoding="utf-8") as f:
+        top = sorted((ln.split(":", 1)[0] if ":" in ln else ln).strip() for ln in f
+                     if ln.strip() and not ln[0].isspace() and not ln.startswith("#"))
+    arm(top == ["concurrency", "env", "jobs", "name", "on", "permissions"],
+        f"the workflow's top level carries exactly name, on, env, concurrency, permissions and jobs, so no `defaults:` (in any spelling) sets a shell for the census step from above (got {top})")
+    arm(key_set(bld) == ["if", "needs", "outputs", "runs-on", "timeout-minutes"],
+        f"the build job carries exactly needs, if, outputs, runs-on and timeout-minutes beside its steps, so no `defaults:` (in any spelling) sets a shell for the census step (got {key_set(bld)})")
     arm(bld["maps"].get("outputs", {}).get("vacuity") == "${{ steps.vacuity.outputs.verdict }}" and cen["keys"].get("id") == "vacuity",
         f"build's output `vacuity` reads the verdict of the census step, whose id is vacuity (a hard-wired value is GREEN on a red) (got {bld['maps'].get('outputs')}, id {cen['keys'].get('id')!r})")
     arm(cen["keys"].get("continue-on-error") == "true",

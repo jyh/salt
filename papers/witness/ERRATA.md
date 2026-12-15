@@ -258,8 +258,9 @@ payable as stated: the trace of every existential hop that mints it puts it at $
 ```
 
 (Read 2026-12-09 at salt main `ec3185d6`. The trace is `docs/exploration/cmu-hunt-0802.md`, which calls 22 661 its
-"honest ceiling on the constant the chain actually produces" (:4–5). Its §2 names two leaves in the ζ row that are
-minima on a compact set and sit under a division, and says "floors ε₀ ≥ 1.9e-5 and δ ≥ 7.7e-16 make them vanish into
+"honest ceiling on the constant the chain actually produces" (:4–5): a ceiling only at the floors in its §2, not a
+bound the corpus proves. Its §2 names two leaves in the ζ row that are minima on a compact set and sit under a
+division, and says "floors ε₀ ≥ 1.9e-5 and δ ≥ 7.7e-16 make them vanish into
 existing literals — but without floors, no numeric discharge at any A". The ε₀ floor is now proven:
 `Salt/SW/EpsilonZero.lean` §6 gives ε₀ = 2·10⁻⁵. The δ floor is not. `EpsilonZero.lean` §5 floors two of the three
 pieces of the `Zc_patch_lower` rectangle and takes the third, the band `{a ≤ Re z ≤ 2, |Im z| ≤ 2, ‖z − 1‖ ≥ 1/5}`, as
@@ -273,12 +274,14 @@ re-prices the route at "log(1/δ₀) ≈ 485". No floor on the band is proven, a
 `zeta_inv_shallow`'s constant, so a smaller floor gives a larger $C_{\mathrm{band}}$; the dossier's :208 prices the
 δ-leaf's entry into that constant at about 530 and asks for the rest of the hop to $C_{\mathrm{band}}$ to be priced,
 and it has not been. "Effective" stands: the flag calls its route "explicit, effective". :1293's 3.5·10⁴ is
-(22 661 + 20)/0.64 = 35 439, the window's root at the traced figure (`Salt/MR/FlatFloorBump.lean:190`); in the Lean a
-`max` over the constant discharges the window, so no theorem depends on the number. Copies, measured 2026-12-09: in
-the manuscript, these three places only. The docstrings `Salt/MR/FlatFloorBump.lean:173` and :190,
-`Salt/MR/RiderTrace.lean:85–86` ("a true value of `22 661`") and `Salt/MR/All.lean:7387` state the figure as the
-constant's value, and `Salt/MR/S16Uniform.lean:1149` and :1212 state its neighbours `log C_mu ≈ 22 656` and
-`Awin ≈ 35439`; they are named here and not edited by this docs-only entry. The dated records
+(22 661 + 20)/0.64 = 35 439, the window's root at the traced figure (`FlatFloorBump.lean` §2b); in the Lean a `max`
+over the constant discharges the window, so no theorem depends on the number. Copies, measured 2026-12-09: in the
+manuscript, these three places only. Four docstring lines stated the figure as the constant's value: two in
+`FlatFloorBump.lean` §2b (one called it "the traced ceiling"), one in `RiderTrace.lean`'s priced repair ("a true value
+of `22 661`") and one in `All.lean`'s band-window block. Two in `S16Uniform.lean` (§9 and the docstring of
+`s16_bandLaneWinL_holds_uniform`) stated its neighbours, `log C_mu ≈ 22 656` and `Awin ≈ 35439`, which the same trace
+gives (`Cband = 2·C_mu·4³ + 1`, and the window's root), so they are lower estimates for the same reason. A later
+docstring-only commit of 2026-12-09 marks each of the six as a lower estimate and points here. The dated records
 `docs/exploration/cmu-hunt-0802.md:5` and :45, `summit-dossier-0802.md:97` and :108 and `docs/blueprints/flags.md:18847`
 and :19851 state the figure, and `flags.md:18847` and :19255 its root 35 439; they are left as written. Not affected:
 the hypothesis's statement, the numeral 40, the window that replaced it, and every Lean name.)

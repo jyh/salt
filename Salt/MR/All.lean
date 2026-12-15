@@ -7382,9 +7382,9 @@ and at that `A` the riders are theorems.  What survives: `hband`, the two socket
   Salt.MR.logChowla2_ineffective
 
 /-! ⟦THE BAND WINDOW — THE LAST OUTER HYPOTHESIS, DISSOLVED⟧
-(`FlatFloorBump` §2b, `S16Uniform` §9, 2026-08-02).
+(`FlatFloorBump` §2b, `S16Uniform` §9, 2026-08-02; for `22 661`, witness ERRATA W10).
 
-CMU-HUNT traced the band-lane constant to its leaves: EFFECTIVE, but `log Cband ≈ 22 661`
+CMU-HUNT traced the band-lane constant to its leaves: EFFECTIVE, but `log Cband ≳ 22 661`
 against a rider that asks `40`.  The `40` is spent at ONE place — the graded twin's `Mfl`
 floor, charged against the numeral pin `2^355` — and the door modulus `flatDoorM A` grows
 without bound in a constant the terminal quantifies SYMBOLICALLY.  So the rider is not a
