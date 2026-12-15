@@ -11201,7 +11201,6 @@ open Salt.Tactic in
   Salt.MR.s13CapGrid_q_logX_LH_L
   Salt.MR.s13CapGrid_logqT_L_LH_L
   Salt.MR.s13CapGrid_Q2_reg_LH_gk_L
-  Salt.MR.s13CapGrid_twoj_le_H_LH_L
   Salt.MR.s13CapGrid_logTann_lo_LH_L
   Salt.MR.s13CapGrid_Tann_one_LH_L
   Salt.MR.s13CapGrid_BT_LH_L
