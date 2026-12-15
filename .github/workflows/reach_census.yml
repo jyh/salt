@@ -50,10 +50,12 @@ name: Reach census
 # chosen per point) found in a headline's closure is reported; one with no uniform rebuild is OWED. Its
 # control rides the same walk: `count_bound_uniformK`, on the Chen headline's chain, is walked as a planted
 # line, which must read live, and `parse --planted` must read the same log rc 1 naming it (red-first).
-# Its walk and report run after the O13 Verdict step. The arm is REPORT-ONLY until its switch date: its step prints the verdict and what it would do, writes
-# the summary, and exits 0, so it cannot fail this job. The switch date is one week after its first
-# report-only run on main; on that date `FLR_REPORT_ONLY` below becomes 'false' and the step fails on an
-# OWED line, a planted arm that did not fire, or a walk that is not clean. Making a check required at the
+# Its walk and report run after the O13 Verdict step. The arm was REPORT-ONLY for one week from its first
+# run on main (the scheduled run of 2026-12-08 on 4a065414): its step printed the verdict and what it would
+# do, wrote the summary, and exited 0. All seven scheduled runs of that week (2026-12-08 to 12-14) read
+# `would fail: 0` with the planted arm firing, and on 2026-12-15 `FLR_REPORT_ONLY` below became 'false':
+# the step now fails on an OWED line, a planted arm that did not fire, or a walk that is not clean. Setting
+# it back to 'true' is the way to return the arm to report-only. Making a check required at the
 # forge is a separate act, and this job runs only on the paths below, so a required check here would
 # wait on every pull request that does not touch them.
 on:
@@ -96,7 +98,7 @@ jobs:
     timeout-minutes: 300
     env:
       PLANT: Salt.HB.heathBrownDichotomy_of_N7
-      FLR_REPORT_ONLY: 'true'
+      FLR_REPORT_ONLY: 'false'
     steps:
       - name: Free runner disk space
         run: |
@@ -239,8 +241,8 @@ jobs:
           rc=0; lake env lean FreeLiveReach.lean > flr.log 2>&1 || rc=$?
           echo "flr-ci EXIT=$rc" >> flr.log
           tail -3 flr.log
-      # REPORT-ONLY until the switch date (header): this step never fails the job while FLR_REPORT_ONLY is 'true'.
-      - name: Free-constant live reach (REPORT-ONLY until its switch date)
+      # Gating since 2026-12-15 (header): this step fails the job when it would fail and FLR_REPORT_ONLY is not 'true'.
+      - name: Free-constant live reach
         if: ${{ !cancelled() }}
         run: |
           rc=0; python3 scripts/free_live_reach.py parse flr.log --manifest FreeLiveReach.lean.json > flr.txt || rc=$?
