@@ -68,6 +68,19 @@ satisfiable, and nothing more.
 | `hreg_of_small_h` | `Q = c = h_w = 1`, `X = exp (100²)` |
 | `parseval_a3_join` | `X = exp 1`, `h = Q₁ = 1`, `T = X/h`, every other datum `0` |
 | `capeps_Pbig_h` | `u = 10^21`, `μ = exp (u/2)` |
+| `mrtA5_epsilon_ceiling`, `_34` | `ε = 1/10⁴`, with `π > 3.14` |
+| `socketBlock_strip` | `U = 1`, `u = 1` (`1 ≤ 27π`) |
+| `doorGrade_summand3_priced_rho_pool_of_decay` | `H = 0`, `X = exp (exp 6600)`, `π₀ = 0`, `ρ = 1` |
+| `m4_fuse_ceil_at_sock` | `δ₀ = K = 1`, `H = H₋` of `frameRegime` |
+| `hArcDen_mul_strataResidualH_sq_le` | `h = 1`, `H = H₋` of `frameRegime` |
+| `m4_arith_rs_ceiling_met_rhoH_two` | `ρ = 1`, `δ₀ = 400`, `H = H₋` of `frameRegime` |
+| `m4_doorL2_socket_ceiling_at_sock` | `δ_sock = 1`, `H = H₋` of `frameRegime` |
+| `Entropy.Chowla.towerW_sub_eq_log_div` | `B = H₋` of `frameRegime`, `J = 0` |
+| `s15ArmH_log_le_g14` | `h = δ₀ = K_c = 1`, `H_hi = H₋` of `frameRegime`, `ω = 0` |
+| `m4_arith_anchor_of_C1`, `_rho_L` | `M = 2^2483` (`Nat.log 2 M = 2483`), `H = 0`, `ρ = 1` |
+| `Maynard.k18_ge_five` | `k = 2^433` (`433·log 2 > 300`) |
+| `Chen.habs_row` | `x = ⌈exp 4000⌉₊`, `D = 0`, `L = 0` |
+| `HB.glue_scale` | `x = ⌈exp (20⁶)⌉₊` |
 -/
 
 namespace Salt.MR
@@ -223,6 +236,165 @@ theorem capeps_Pbig_h_at :
   capeps_Pbig_h (u := 10 ^ 21) (μ := Real.exp (10 ^ 21 / 2)) le_rfl
     (le_trans (by norm_num) (Real.add_one_le_exp _)) (Real.log_exp _).ge
 
+/-! ## Batch 4: `π`, the frame regime's `ℕ` tower, `Nat.log` at `M = 2^2483`, and the huge `ℕ`s -/
+
+/-- `1/(3π) < 50/471`, from `π > 3.14`. -/
+theorem one_div_three_pi_lt_pt : 1 / (3 * Real.pi) < 50 / 471 := by
+  have hπ : (157 : ℝ) / 50 < Real.pi := by
+    have h := Real.pi_gt_d2
+    norm_num at h
+    linarith
+  rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
+  linarith
+
+/-- `1/(4π) < 50/628`, from `π > 3.14`. -/
+theorem one_div_four_pi_lt_pt : 1 / (4 * Real.pi) < 50 / 628 := by
+  have hπ : (157 : ℝ) / 50 < Real.pi := by
+    have h := Real.pi_gt_d2
+    norm_num at h
+    linarith
+  rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
+  linarith
+
+/-- `mrtA5_epsilon_ceiling` USED at `ε = 1/10⁴`. -/
+theorem mrtA5_epsilon_ceiling_at :
+    type_of% (mrtA5_epsilon_ceiling (ε := 1 / 10000) (by norm_num)
+      (by linarith [one_div_three_pi_lt_pt])) :=
+  mrtA5_epsilon_ceiling (ε := 1 / 10000) (by norm_num) (by linarith [one_div_three_pi_lt_pt])
+
+/-- `mrtA5_epsilon_ceiling34` USED at `ε = 1/10⁴`. -/
+theorem mrtA5_epsilon_ceiling34_at :
+    type_of% (mrtA5_epsilon_ceiling34 (ε := 1 / 10000) (by norm_num)
+      (by linarith [one_div_four_pi_lt_pt])) :=
+  mrtA5_epsilon_ceiling34 (ε := 1 / 10000) (by norm_num) (by linarith [one_div_four_pi_lt_pt])
+
+/-- `socketBlock_strip` USED at `U = 1`, `u = 1`. -/
+theorem socketBlock_strip_at :
+    type_of% (socketBlock_strip 1 1 le_rfl (by norm_num)
+      (by rw [Nat.cast_one, mul_one]; linarith [Real.pi_gt_three])) :=
+  socketBlock_strip 1 1 le_rfl (by norm_num)
+    (by rw [Nat.cast_one, mul_one]; linarith [Real.pi_gt_three])
+
+/-- `doorGrade_summand3_priced_rho_pool_of_decay` USED at `H = 0`, `X = exp (exp 6600)`,
+`π₀ = 0`, `ρ = 1`. -/
+theorem doorGrade_summand3_priced_rho_pool_of_decay_at :
+    type_of% (doorGrade_summand3_priced_rho_pool_of_decay (H := 0)
+      (X := Real.exp (Real.exp 6600)) (π₀ := 0) (ρ := 1) one_pos
+      (by rw [Real.log_exp]; exact Real.one_lt_exp_iff.mpr (by norm_num))
+      (by rw [Real.log_exp]; positivity) (by rw [Real.log_exp, Real.log_exp]; simp)) :=
+  doorGrade_summand3_priced_rho_pool_of_decay (H := 0)
+    (X := Real.exp (Real.exp 6600)) (π₀ := 0) (ρ := 1) one_pos
+    (by rw [Real.log_exp]; exact Real.one_lt_exp_iff.mpr (by norm_num))
+    (by rw [Real.log_exp]; positivity) (by rw [Real.log_exp, Real.log_exp]; simp)
+
+/-- `log log H₋ ≥ 50` in the frame regime. -/
+theorem frameRegime_fifty_le_loglog_Hlo_pt :
+    50 ≤ Real.log (Real.log ((frameRegime.Hlo : ℕ) : ℝ)) :=
+  (regime_Hfloor_of_loglogFloor50 frame_loglogFloor50).2
+
+/-- `m4_fuse_ceil_at_sock` USED at `δ₀ = K = 1`, `H = H₋` of the frame regime. -/
+theorem m4_fuse_ceil_at_sock_at :
+    type_of% (m4_fuse_ceil_at_sock (δ₀ := 1) (K := 1) one_pos one_pos (H := frameRegime.Hlo)
+      (Real.log_natCast_nonneg _) frameRegime_fifty_le_loglog_Hlo_pt) :=
+  m4_fuse_ceil_at_sock (δ₀ := 1) (K := 1) one_pos one_pos (H := frameRegime.Hlo)
+    (Real.log_natCast_nonneg _) frameRegime_fifty_le_loglog_Hlo_pt
+
+/-- `hArcDen_mul_strataResidualH_sq_le` USED at `h = 1`, `H = H₋` of the frame regime. -/
+theorem hArcDen_mul_strataResidualH_sq_le_at :
+    type_of% (hArcDen_mul_strataResidualH_sq_le (h := 1) (H := frameRegime.Hlo) one_pos
+      (by norm_num) (Real.log_natCast_nonneg _) frameRegime_fifty_le_loglog_Hlo_pt) :=
+  hArcDen_mul_strataResidualH_sq_le (h := 1) (H := frameRegime.Hlo) one_pos
+    (by norm_num) (Real.log_natCast_nonneg _) frameRegime_fifty_le_loglog_Hlo_pt
+
+/-- `m4_arith_rs_ceiling_met_rhoH_two` USED at `ρ = 1`, `δ₀ = 400`, `H = H₋` of the frame
+regime. -/
+theorem m4_arith_rs_ceiling_met_rhoH_two_at :
+    type_of% (m4_arith_rs_ceiling_met_rhoH_two (ρ := 1) (δ₀ := 400) one_pos (by norm_num)
+      (H := frameRegime.Hlo) (Real.log_natCast_nonneg _) frameRegime_fifty_le_loglog_Hlo_pt) :=
+  m4_arith_rs_ceiling_met_rhoH_two (ρ := 1) (δ₀ := 400) one_pos (by norm_num)
+    (H := frameRegime.Hlo) (Real.log_natCast_nonneg _) frameRegime_fifty_le_loglog_Hlo_pt
+
+/-- `m4_doorL2_socket_ceiling_at_sock` USED at `δ_sock = 1`, `H = H₋` of the frame regime. -/
+theorem m4_doorL2_socket_ceiling_at_sock_at :
+    type_of% (m4_doorL2_socket_ceiling_at_sock (δsock := 1) one_ne_zero (H := frameRegime.Hlo)
+      (Real.log_natCast_nonneg _) frameRegime_fifty_le_loglog_Hlo_pt) :=
+  m4_doorL2_socket_ceiling_at_sock (δsock := 1) one_ne_zero (H := frameRegime.Hlo)
+    (Real.log_natCast_nonneg _) frameRegime_fifty_le_loglog_Hlo_pt
+
+/-- `Entropy.Chowla.towerW_sub_eq_log_div` USED at `B = H₋` of the frame regime, `J = 0`. -/
+theorem towerW_sub_eq_log_div_at :
+    type_of% (Salt.Entropy.Chowla.towerW_sub_eq_log_div (B := frameRegime.Hlo)
+      frameRegime.hHlo_floor frameRegime_fifty_le_loglog_Hlo_pt 0) :=
+  Salt.Entropy.Chowla.towerW_sub_eq_log_div (B := frameRegime.Hlo)
+    frameRegime.hHlo_floor frameRegime_fifty_le_loglog_Hlo_pt 0
+
+/-- `s15ArmH_log_le_g14` USED at `h = δ₀ = K_c = 1`, `H_hi = H₋` of the frame regime, `ω = 0`. -/
+theorem s15ArmH_log_le_g14_at :
+    type_of% (s15ArmH_log_le_g14 (h := 1) one_pos (by norm_num) (δ₀ := 1) (Kc := 1) one_pos
+      (by norm_num) one_pos (one_le_pow₀ (by norm_num)) (Hhi := frameRegime.Hlo) (ω := 0)
+      frameRegime.hHlo_floor frameRegime_fifty_le_loglog_Hlo_pt) :=
+  s15ArmH_log_le_g14 (h := 1) one_pos (by norm_num) (δ₀ := 1) (Kc := 1) one_pos
+    (by norm_num) one_pos (one_le_pow₀ (by norm_num)) (Hhi := frameRegime.Hlo) (ω := 0)
+    frameRegime.hHlo_floor frameRegime_fifty_le_loglog_Hlo_pt
+
+/-- `2484 ≤ Nat.log 2 (2^2483) + 1`. -/
+theorem le_natLog_two_pow_2483_pt : 2484 ≤ Nat.log 2 (2 ^ 2483) + 1 :=
+  le_of_eq (by rw [Nat.log_pow one_lt_two])
+
+/-- `m4_arith_anchor_of_C1` USED at `M = 2^2483`, `H = 0`. -/
+theorem m4_arith_anchor_of_C1_at :
+    type_of% (m4_arith_anchor_of_C1 (M := 2 ^ 2483) (H := 0) le_natLog_two_pow_2483_pt
+      (by norm_num)) :=
+  m4_arith_anchor_of_C1 (M := 2 ^ 2483) (H := 0) le_natLog_two_pow_2483_pt (by norm_num)
+
+/-- `m4_arith_anchor_of_C1_rho_L` USED at `M = 2^2483`, `H = 0`, `ρ = 1`. -/
+theorem m4_arith_anchor_of_C1_rho_L_at :
+    type_of% (m4_arith_anchor_of_C1_rho_L (M := 2 ^ 2483) (H := 0) (ρ := 1)
+      le_natLog_two_pow_2483_pt (by norm_num) (by norm_num)) :=
+  m4_arith_anchor_of_C1_rho_L (M := 2 ^ 2483) (H := 0) (ρ := 1)
+    le_natLog_two_pow_2483_pt (by norm_num) (by norm_num)
+
+/-- `300 ≤ log 2^433`: `433 · log 2 > 300.1`. -/
+theorem three_hundred_le_log_two_pow_433_pt : (300 : ℝ) ≤ Real.log ((2 ^ 433 : ℕ) : ℝ) := by
+  rw [Nat.cast_pow, Real.log_pow]
+  have h := Real.log_two_gt_d9
+  push_cast
+  norm_num at h
+  linarith
+
+/-- `Maynard.k18_ge_five` USED at `k = 2^433`. -/
+theorem k18_ge_five_at :
+    type_of% (Salt.Maynard.k18_ge_five (k := 2 ^ 433) (by positivity)
+      three_hundred_le_log_two_pow_433_pt) :=
+  Salt.Maynard.k18_ge_five (k := 2 ^ 433) (by positivity) three_hundred_le_log_two_pow_433_pt
+
+/-- `0 ≤ log (4·⌈exp 4000⌉₊)`. -/
+theorem log_four_mul_natCeil_exp_nonneg_pt :
+    0 ≤ Real.log (4 * ((⌈Real.exp 4000⌉₊ : ℕ) : ℝ)) := by
+  apply Real.log_nonneg
+  have h1 := Nat.le_ceil (Real.exp 4000)
+  have h2 := Real.one_le_exp (by norm_num : (0 : ℝ) ≤ 4000)
+  linarith
+
+/-- `Chen.habs_row` USED at `x = ⌈exp 4000⌉₊`, `D = 0`, `L = 0`. -/
+theorem habs_row_at :
+    type_of% (Salt.Chen.habs_row (x := ⌈Real.exp 4000⌉₊) (Nat.le_ceil _) (D := 0)
+      (by rw [Nat.cast_zero]; positivity) (L := 0) le_rfl log_four_mul_natCeil_exp_nonneg_pt) :=
+  Salt.Chen.habs_row (x := ⌈Real.exp 4000⌉₊) (Nat.le_ceil _) (D := 0)
+    (by rw [Nat.cast_zero]; positivity) (L := 0) le_rfl log_four_mul_natCeil_exp_nonneg_pt
+
+/-- `exp (20⁶) ≤ 2·⌈exp (20⁶)⌉₊ + 2`. -/
+theorem exp_twenty_pow_six_le_pt :
+    Real.exp ((20 : ℝ) ^ 6) ≤ 2 * ((⌈Real.exp ((20 : ℝ) ^ 6)⌉₊ : ℕ) : ℝ) + 2 := by
+  have h1 := Nat.le_ceil (Real.exp ((20 : ℝ) ^ 6))
+  have h2 : (0 : ℝ) ≤ ((⌈Real.exp ((20 : ℝ) ^ 6)⌉₊ : ℕ) : ℝ) := Nat.cast_nonneg _
+  linarith
+
+/-- `HB.glue_scale` USED at `x = ⌈exp (20⁶)⌉₊`. -/
+theorem glue_scale_at :
+    type_of% (Salt.HB.glue_scale (x := ⌈Real.exp ((20 : ℝ) ^ 6)⌉₊) exp_twenty_pow_six_le_pt) :=
+  Salt.HB.glue_scale (x := ⌈Real.exp ((20 : ℝ) ^ 6)⌉₊) exp_twenty_pow_six_le_pt
+
 end Salt.MR
 
 #audit_axioms Salt.MR.m4_closure_fuse_zero'_const_nonneg_H_L_gk_ceiling_at
@@ -237,3 +409,16 @@ end Salt.MR
   Salt.MR.seamGateRstar_le_two_mul_at Salt.MR.loglog_sub_log_two_le_at Salt.MR.two_le_H83_at
 
 #audit_axioms Salt.MR.hreg_of_small_h_at Salt.MR.parseval_a3_join_at Salt.MR.capeps_Pbig_h_at
+
+#audit_axioms Salt.MR.one_div_three_pi_lt_pt Salt.MR.one_div_four_pi_lt_pt
+  Salt.MR.mrtA5_epsilon_ceiling_at Salt.MR.mrtA5_epsilon_ceiling34_at Salt.MR.socketBlock_strip_at
+  Salt.MR.doorGrade_summand3_priced_rho_pool_of_decay_at Salt.MR.frameRegime_fifty_le_loglog_Hlo_pt
+  Salt.MR.m4_fuse_ceil_at_sock_at Salt.MR.hArcDen_mul_strataResidualH_sq_le_at
+  Salt.MR.m4_arith_rs_ceiling_met_rhoH_two_at
+
+#audit_axioms Salt.MR.m4_doorL2_socket_ceiling_at_sock_at Salt.MR.towerW_sub_eq_log_div_at
+  Salt.MR.s15ArmH_log_le_g14_at Salt.MR.le_natLog_two_pow_2483_pt Salt.MR.m4_arith_anchor_of_C1_at
+  Salt.MR.m4_arith_anchor_of_C1_rho_L_at Salt.MR.three_hundred_le_log_two_pow_433_pt
+  Salt.MR.k18_ge_five_at Salt.MR.log_four_mul_natCeil_exp_nonneg_pt Salt.MR.habs_row_at
+
+#audit_axioms Salt.MR.exp_twenty_pow_six_le_pt Salt.MR.glue_scale_at

@@ -1365,7 +1365,6 @@ tyHash	name
 3590657650	Salt.Chen.hTO
 1763580176	Salt.Chen.hTbound_lower_of_levels
 1267724208	Salt.Chen.hTbound_upper_of_levels
-2587617701	Salt.Chen.habs_row
 281594277	Salt.Chen.hasDerivAt_Gtail
 3570589887	Salt.Chen.hasDerivAt_tailFn
 261418251	Salt.Chen.hbar_funcbound
@@ -2851,7 +2850,6 @@ tyHash	name
 290685891	Salt.Entropy.Chowla.towerU_ge
 1985202226	Salt.Entropy.Chowla.towerV_ge_three
 4215481247	Salt.Entropy.Chowla.towerV_pos
-4239016267	Salt.Entropy.Chowla.towerW_sub_eq_log_div
 4227716947	Salt.Entropy.Chowla.tower_log_bounds
 1051723560	Salt.Entropy.Chowla.tower_log_upper_base
 3341205618	Salt.Entropy.Chowla.tower_loglog_ge
@@ -3792,7 +3790,6 @@ tyHash	name
 115310478	Salt.HB.glue_junk_le
 3757794926	Salt.HB.glue_master
 3131605215	Salt.HB.glue_packet
-266976686	Salt.HB.glue_scale
 47007997	Salt.HB.glue_ufacts
 127327096	Salt.HB.hChiArith_apply_of_ne
 2110927705	Salt.HB.hChiArith_mult
@@ -5899,7 +5896,6 @@ tyHash	name
 767844417	Salt.MR.doorGrade_summand3_priced_pool_of_decay
 1145297077	Salt.MR.doorGrade_summand3_priced_rho
 7195656	Salt.MR.doorGrade_summand3_priced_rho_pool
-3599330651	Salt.MR.doorGrade_summand3_priced_rho_pool_of_decay
 2440383428	Salt.MR.doorGrade_summand4_priced
 602986754	Salt.MR.doorGrade_summand4_priced_rho
 1667637417	Salt.MR.doorGrade_summand5_priced
@@ -6775,7 +6771,6 @@ tyHash	name
 1953914211	Salt.MR.gxDatum_pretDistSq_costwist
 2148605356	Salt.MR.gxDatum_pretDistSq_ge
 407117422	Salt.MR.gxDatum_pretDistSq_ge_one
-3498136090	Salt.MR.hArcDen_mul_strataResidualH_sq_le
 867605995	Salt.MR.hArcDen_mul_strataResidualH_sq_le_14
 1372750321	Salt.MR.hArcDen_mul_strataResidualH_sq_le_L
 3364626644	Salt.MR.hCenter_dissected
@@ -7500,9 +7495,7 @@ tyHash	name
 2165419387	Salt.MR.m4_arith_M0_window_lower_rho
 3168360768	Salt.MR.m4_arith_M0_window_nonempty
 1246907993	Salt.MR.m4_arith_M0_window_nonempty_rho
-1511933164	Salt.MR.m4_arith_anchor_of_C1
 3834889729	Salt.MR.m4_arith_anchor_of_C1_rho
-1547525903	Salt.MR.m4_arith_anchor_of_C1_rho_L
 4108329048	Salt.MR.m4_arith_arm_of_gArm
 2248205261	Salt.MR.m4_arith_arm_of_gArmRho
 1426954815	Salt.MR.m4_arith_arm_of_shift
@@ -7550,7 +7543,6 @@ tyHash	name
 2358608746	Salt.MR.m4_arith_rs_ceiling_met_of_deltaH
 49178842	Salt.MR.m4_arith_rs_ceiling_met_rho
 1478525595	Salt.MR.m4_arith_rs_ceiling_met_rhoH
-4124843374	Salt.MR.m4_arith_rs_ceiling_met_rhoH_two
 1571410553	Salt.MR.m4_ball_weigh
 3422968704	Salt.MR.m4_bandTransport
 1722409757	Salt.MR.m4_band_of_joint
@@ -7841,7 +7833,6 @@ tyHash	name
 3474573548	Salt.MR.m4_doorL2_close_split_sq_gk_flatRoot_L
 769161986	Salt.MR.m4_doorL2_close_split_sq_gk_flatRoot_L_of_standoff
 2133165288	Salt.MR.m4_doorL2_grade_split
-2398068019	Salt.MR.m4_doorL2_socket_ceiling_at_sock
 1596471280	Salt.MR.m4_doorL2_supply_500_H
 4187754116	Salt.MR.m4_doorL2_supply_500_H_L_gk
 1454053548	Salt.MR.m4_doorL2_supply_500_H_of_blockQH
@@ -7879,7 +7870,6 @@ tyHash	name
 1524024951	Salt.MR.m4_freeBlockSup_of_chiSummed_L_gk
 1400437427	Salt.MR.m4_freeBlockSup_of_chiSummed_gk
 334998998	Salt.MR.m4_freeShiftBlock_at_AZ
-18815931	Salt.MR.m4_fuse_ceil_at_sock
 1963162407	Salt.MR.m4_fuse_gate4_at_sock
 634053922	Salt.MR.m4_fuse_hband_of_bandBase
 3909702392	Salt.MR.m4_fuse_hband_of_bandBase_gk
@@ -8323,8 +8313,6 @@ tyHash	name
 3287281979	Salt.MR.mrtA4ii_high_M_sixteenth
 3682572901	Salt.MR.mrtA4ii_high_M_target
 1283470953	Salt.MR.mrtA4ii_high_M_target34
-4004568051	Salt.MR.mrtA5_epsilon_ceiling
-2175609275	Salt.MR.mrtA5_epsilon_ceiling34
 2681956811	Salt.MR.mrtA8
 2085634703	Salt.MR.mrtA8_mvt_step
 3520908154	Salt.MR.mrtA8_of_mvt
@@ -9516,7 +9504,6 @@ tyHash	name
 635283624	Salt.MR.s15ArmH_log_le_L
 2674133946	Salt.MR.s15ArmH_log_le_g
 3465560366	Salt.MR.s15ArmH_log_le_g12b
-1040001901	Salt.MR.s15ArmH_log_le_g14
 1421161062	Salt.MR.s15ArmH_rho
 4222047898	Salt.MR.s15Arm_le_of_regime
 42170492	Salt.MR.s15Arm_log_le
@@ -9927,7 +9914,6 @@ tyHash	name
 539483180	Salt.MR.socketBlock_kusmin
 3904826255	Salt.MR.socketBlock_secondDeriv
 3232705739	Salt.MR.socketBlock_secondDeriv_gen
-3452625161	Salt.MR.socketBlock_strip
 4012698812	Salt.MR.socketFrame_facts
 1497017301	Salt.MR.socketLogFrame_facts
 3920546532	Salt.MR.socket_block_strip
@@ -10986,7 +10972,6 @@ tyHash	name
 1080458962	Salt.Maynard.inv_totient_le_sum_antidiag
 1381346298	Salt.Maynard.k172_ge_two
 3284759745	Salt.Maynard.k18_eq_k19_k172
-4174397842	Salt.Maynard.k18_ge_five
 1945620300	Salt.Maynard.k19_add_one_le_k18
 1491140972	Salt.Maynard.k19_ge_four
 1799556510	Salt.Maynard.kSieveIndex_card_le
