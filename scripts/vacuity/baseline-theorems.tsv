@@ -5552,7 +5552,6 @@ tyHash	name
 56837815	Salt.MR.cofkL_X_ge_expexp_L
 4190263471	Salt.MR.cofkL_X_ge_expexp_h_b9
 3393315310	Salt.MR.cofkL_block_debit
-2266745423	Salt.MR.cofkL_bulk_false_at_socket
 2672439455	Salt.MR.cofkL_bulk_grade_floor
 2891654049	Salt.MR.cofkL_bulk_infeasible
 1714505873	Salt.MR.cofkL_bulk_infeasible_loglog
@@ -5568,8 +5567,6 @@ tyHash	name
 1858165973	Salt.MR.cofkL_logX_floor_h_b9
 3531809926	Salt.MR.cofkL_mu_floor
 907628277	Salt.MR.cofkL_mu_floor_L
-4002222576	Salt.MR.cofkL_mu_floor_h
-3191803459	Salt.MR.cofkL_mu_floor_h_b9
 1573653633	Salt.MR.cofkL_one_le_kk
 619864048	Salt.MR.cofkL_pin2_le_kk
 1332318614	Salt.MR.cofkL_q_le_arcCap
