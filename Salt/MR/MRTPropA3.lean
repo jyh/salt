@@ -933,7 +933,7 @@ own standing rule is a trigger to check, not a finding.  **UNTESTED.** -/
 
 /-! ### THE DOOR'S FOUR GATES, MEASURED — TWO OF THREE REDUCE TO NAMED SMALLER THINGS
 
-`M4RowLinear.m4_hbd_of_live_L` (`:2335`) delivers the door's `hbd` from four bundles.  Probed
+`M4RowLinear.m4_hbd_of_live_L` (`:2156`) delivers the door's `hbd` from four bundles.  Probed
 each with the calibrated producer probe (control `MRTUniformityXi` → 6; decoy → 0):
 
 **`M4GradeGate`** (`M4Close.lean:426`) — `m4_gradeGate_direct` (`M4ClassPrice.lean:741`)
@@ -2952,7 +2952,7 @@ theorem renormalise_hyx_of_mrtT0 {M t₁ X T t : ℝ} (ht : t ∈ mrtT0 M t₁ X
 /-! ### ⛔ A.7's RENORMALISATION IS LANDED — AND THIS CORRECTS MY OWN LAST BEAT
 
 I have been calling A.7's residue *"re-target the RHS from `∑ mobDatum f d/d` to the `t₁`-twisted
-sum."*  **That re-target is already done.**  `Renormalise.renormalise` (`:1004`) states
+sum."*  **That re-target is already done.**  `Renormalise.renormalise` (`:1029`) states
 
 ```
   ‖(∑_{n≤x} f n · eIu α n) − eIu α x/(1 + Iα) · (∑_{n≤x} f n)‖
@@ -3031,7 +3031,7 @@ theorem gJ_f_costwist_mul {f : ℕ → ℂ}
   ring
 
 /-- **A.7'S SUMMAND, IN `renormalise`'S OWN HYPOTHESIS FORM** — coprime multiplicativity, which
-is what `Renormalise.renormalise` (`:1004`) actually asks for (`hfmul : ∀ a b, Nat.Coprime a b →
+is what `Renormalise.renormalise` (`:1029`) actually asks for (`hfmul : ∀ a b, Nat.Coprime a b →
 …`), not the complete form.
 
 The degenerate coprime pairs are the whole content: `Nat.Coprime 0 b` forces `b = 1` and
@@ -3181,7 +3181,7 @@ while I did it.* -/
 The narrowed question left open above was: *does any OTHER composition of the D-5 objects reach
 a constant above `1/6 − 1/(3π)`?*  A constant census answers it in one place.
 
-**`DistHalasz.dist_one_floor_pow` (`:179`) carries leading coefficient ONE:**
+**`DistHalasz.dist_one_floor_pow` (`:177`) carries leading coefficient ONE:**
 ```
   log log x − (3/4)·log log(|b|+3) − 5·log log log(|b|+16) − C  ≤  𝔻²(1, n^{ib}; x)
 ```

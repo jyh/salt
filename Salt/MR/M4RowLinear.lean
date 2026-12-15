@@ -1420,7 +1420,7 @@ of `DoorCapBase_L`, and the honest repair — the STRICT relativized pair law
 (`SeamRowWindowed.SeamCoefWS`, the shape the `q = 1` supplier `ThmA2Rows.a2Rows_of_capfree3_end`
 carries) re-cut through `ramErr_moment_split` — is a design question, not an executor's edit.
 
-Note also: the brief's named supplier `HybridMoments.lemma12_meansq_all_chi` (`:712`) does NOT
+Note also: the brief's named supplier `HybridMoments.lemma12_meansq_all_chi` (`:723`) does NOT
 fit this slot at all — its left-hand side is `∑_χ ∫ ‖spoly N (χ̄a)‖²`, not the capstone's
 `∑_χ ∫ ‖ramErr …‖²`.  `ramErr_meanSq_all_chi` (`:604`) is the shape-correct one. -/
 theorem m4_capE_at_door_of_hcoef_L {q M Nd Xd P Q : ℕ} [NeZero q] {b cf : ℕ → ℂ} {Tann : ℝ}
