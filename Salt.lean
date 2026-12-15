@@ -38,6 +38,7 @@ import Salt.MR.GatedWitnesses
 import Salt.MR.JointWitnesses
 import Salt.MR.JointWitnessesSide
 import Salt.MR.JointWitnessesPoint
+import Salt.MR.JointWitnessesPoint2
 import Salt.MR.DoorRowCarriedWitness
 import Salt.MR.DoorRowCarriedSiblings
 import Salt.MR.DoorRowCarriedPoolW
