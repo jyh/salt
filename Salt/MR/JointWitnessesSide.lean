@@ -812,6 +812,114 @@ theorem m4_freeShiftBlock_at_L_gk_at :
   m4_freeShiftBlock_at_L_gk 1 (B := 0) (by norm_num) le_rfl (by norm_num)
     (m4RowDatumAt_L_gk_four 1 1 1 4 (1 : DirichletCharacter ℂ 1) 4)
 
+
+/-! ## Row 546: the eight points whose conclusions still open with binders
+
+Seven `…_at` theorems above, and `EH_zero` in `Salt/MR/JointWitnesses.lean`, state a conclusion that
+still begins with binders, so each is itself a theorem with a hypothesis, and the vacuity census
+(tier B) asks for a use of each:
+
+- `m4_freeShiftBlock_at_at` and its `_gk`, `_L`, `_L_gk` twins open with `j ≤ log₂ 4`,
+  `s ≤ 4`; the point is the top of each range, `j = log₂ 4`, `s = 4`.
+- `chiFreeRowSq_le_of_chiSummed_at` and `_gk_at` open with `H, L, q, χ, j, A, s` and twelve
+  side conditions; the point is `H = H₋`, `L = 0`, `q = 1`, `χ = 1`, `j = 0`, `A = x`, `s = 0`
+  of `frameRegime`.
+- `s13_smallGradeFits_of_MSelect'_L_at` opens with `H ∈ [H₋, H₊]`; the point is `H = H₋` of
+  `selRegime2`.
+- `EH_zero` states `EH 0 = ∀ A > 0, …`; the point is `A = 1`.
+
+At the χ point the side conditions hold because `H₋ ≤ H₊ ≤ x/ω ≤ x` (`hHlohi`, `hheadroom`):
+so `√H₋ ≤ H₋ ≤ x`, and `16·ω·arcDen 12 H₋ ≥ 1` (`ω ≥ 2`, `H₋ ≥ 4·10⁶ ≥ 3`) gives
+`x ≤ 16·ω·arcDen 12 H₋·x`. The four free-shift-block points remain degenerate as their parents are
+(`Ioc (4 + s) (0 + s)` is empty). Each use shows only that the binders can be met together. -/
+
+/-- The frame regime's floor sits under its outer scale: `H₋ ≤ H₊ ≤ x/ω ≤ x`. -/
+theorem frameRegime_Hlo_le_x : frameRegime.Hlo ≤ frameRegime.x :=
+  frameRegime.hHlohi.trans (frameRegime.hheadroom.trans (Nat.div_le_self _ _))
+
+/-- `1 ≤ arcDen 12 H₋` at the frame regime (`H₋ ≥ 4·10⁶`), with `1` cast from `ℕ`. -/
+theorem frameRegime_one_le_arcDen : ((1 : ℕ) : ℝ) ≤ arcDen 12 frameRegime.Hlo := by
+  rw [Nat.cast_one]
+  exact one_le_arcDen (by norm_num) (le_trans (by norm_num) frameRegime.hHlo_floor)
+
+/-- `√H₋ ≤ x` at the frame regime. -/
+theorem frameRegime_sqrt_Hlo_le_x : √(frameRegime.Hlo : ℝ) ≤ (frameRegime.x : ℝ) := by
+  have hHx : (frameRegime.Hlo : ℝ) ≤ frameRegime.x := by exact_mod_cast frameRegime_Hlo_le_x
+  have hx1 : (1 : ℝ) ≤ frameRegime.x := by exact_mod_cast le_trans (by norm_num) frameRegime.hx
+  exact (Real.sqrt_le_left (by positivity)).2 (by nlinarith)
+
+/-- `x ≤ 16·ω·arcDen 12 H₋·x` at the frame regime. -/
+theorem frameRegime_x_le_arc :
+    (frameRegime.x : ℝ) ≤ 16 * (frameRegime.ω : ℝ) * arcDen 12 frameRegime.Hlo * frameRegime.x := by
+  have hω : (2 : ℝ) ≤ frameRegime.ω := by exact_mod_cast frameRegime.hω
+  have ha : (1 : ℝ) ≤ arcDen 12 frameRegime.Hlo := by
+    simpa using frameRegime_one_le_arcDen
+  have hx0 : (0 : ℝ) ≤ frameRegime.x := Nat.cast_nonneg _
+  have h1 : (1 : ℝ) ≤ 16 * (frameRegime.ω : ℝ) * arcDen 12 frameRegime.Hlo := by nlinarith
+  nlinarith
+
+/-- `x ≤ 2x`, the top of the `A`-range at `A = x`. -/
+theorem frameRegime_x_le_two_x : (frameRegime.x : ℝ) ≤ 2 * (frameRegime.x : ℝ) := by
+  have hx0 : (0 : ℝ) ≤ frameRegime.x := Nat.cast_nonneg _
+  linarith
+
+/-- `m4_freeShiftBlock_at_at` USED at the top of its ranges, `j = log₂ 4`, `s = 4`. -/
+theorem m4_freeShiftBlock_at_at_at :
+    type_of% (m4_freeShiftBlock_at_at (Nat.log 2 4) le_rfl 4 le_rfl) :=
+  m4_freeShiftBlock_at_at (Nat.log 2 4) le_rfl 4 le_rfl
+
+/-- `m4_freeShiftBlock_at_gk_at` USED at the same point. -/
+theorem m4_freeShiftBlock_at_gk_at_at :
+    type_of% (m4_freeShiftBlock_at_gk_at (Nat.log 2 4) le_rfl 4 le_rfl) :=
+  m4_freeShiftBlock_at_gk_at (Nat.log 2 4) le_rfl 4 le_rfl
+
+/-- `m4_freeShiftBlock_at_L_at` USED at the same point. -/
+theorem m4_freeShiftBlock_at_L_at_at :
+    type_of% (m4_freeShiftBlock_at_L_at (Nat.log 2 4) le_rfl 4 le_rfl) :=
+  m4_freeShiftBlock_at_L_at (Nat.log 2 4) le_rfl 4 le_rfl
+
+/-- `m4_freeShiftBlock_at_L_gk_at` USED at the same point. -/
+theorem m4_freeShiftBlock_at_L_gk_at_at :
+    type_of% (m4_freeShiftBlock_at_L_gk_at (Nat.log 2 4) le_rfl 4 le_rfl) :=
+  m4_freeShiftBlock_at_L_gk_at (Nat.log 2 4) le_rfl 4 le_rfl
+
+/-- `chiFreeRowSq_le_of_chiSummed_at` USED at `H = H₋`, `L = 0`, `q = 1`, `χ = 1`, `j = 0`,
+`A = x`, `s = 0` of `frameRegime`. -/
+theorem chiFreeRowSq_le_of_chiSummed_at_at :
+    type_of% (chiFreeRowSq_le_of_chiSummed_at frameRegime.Hlo le_rfl frameRegime.hHlohi
+      0 (Nat.zero_le _) 1 Nat.one_pos frameRegime_one_le_arcDen (1 : DirichletCharacter ℂ 1)
+      0 (Nat.zero_le _) frameRegime.x (lt_of_lt_of_le (by norm_num) frameRegime.hx)
+      (le_trans (by norm_num) frameRegime.hx) frameRegime_sqrt_Hlo_le_x frameRegime_x_le_arc
+      frameRegime_x_le_two_x 0 le_rfl) :=
+  chiFreeRowSq_le_of_chiSummed_at frameRegime.Hlo le_rfl frameRegime.hHlohi
+    0 (Nat.zero_le _) 1 Nat.one_pos frameRegime_one_le_arcDen (1 : DirichletCharacter ℂ 1)
+    0 (Nat.zero_le _) frameRegime.x (lt_of_lt_of_le (by norm_num) frameRegime.hx)
+    (le_trans (by norm_num) frameRegime.hx) frameRegime_sqrt_Hlo_le_x frameRegime_x_le_arc
+    frameRegime_x_le_two_x 0 le_rfl
+
+/-- `chiFreeRowSq_le_of_chiSummed_gk_at` USED at the same point. -/
+theorem chiFreeRowSq_le_of_chiSummed_gk_at_at :
+    type_of% (chiFreeRowSq_le_of_chiSummed_gk_at frameRegime.Hlo le_rfl frameRegime.hHlohi
+      0 (Nat.zero_le _) 1 Nat.one_pos frameRegime_one_le_arcDen (1 : DirichletCharacter ℂ 1)
+      0 (Nat.zero_le _) frameRegime.x (lt_of_lt_of_le (by norm_num) frameRegime.hx)
+      (le_trans (by norm_num) frameRegime.hx) frameRegime_sqrt_Hlo_le_x frameRegime_x_le_arc
+      frameRegime_x_le_two_x 0 le_rfl) :=
+  chiFreeRowSq_le_of_chiSummed_gk_at frameRegime.Hlo le_rfl frameRegime.hHlohi
+    0 (Nat.zero_le _) 1 Nat.one_pos frameRegime_one_le_arcDen (1 : DirichletCharacter ℂ 1)
+    0 (Nat.zero_le _) frameRegime.x (lt_of_lt_of_le (by norm_num) frameRegime.hx)
+    (le_trans (by norm_num) frameRegime.hx) frameRegime_sqrt_Hlo_le_x frameRegime_x_le_arc
+    frameRegime_x_le_two_x 0 le_rfl
+
+/-- `s13_smallGradeFits_of_MSelect'_L_at` USED at `H = H₋` of `selRegime2`. -/
+theorem s13_smallGradeFits_of_MSelect'_L_at_at :
+    type_of% (s13_smallGradeFits_of_MSelect'_L_at selRegime2.Hlo le_rfl selRegime2.hHlohi) :=
+  s13_smallGradeFits_of_MSelect'_L_at selRegime2.Hlo le_rfl selRegime2.hHlohi
+
+/-- `EH_zero` USED at `A = 1`: some constant `C` bounds the level-zero sum against
+`x/log x`. -/
+theorem EH_zero_at : type_of% (EH_zero 1 one_pos) :=
+  EH_zero 1 one_pos
+
 end Salt.MR
 
 #audit_axioms Salt.MR.TannGate_mono_at Salt.MR.neutrality_rate_at
@@ -842,3 +950,10 @@ end Salt.MR
 #audit_axioms Salt.MR.Rbd_grade_refuted_at Salt.MR.Rbd_and_Cq_gates_collide_at
   Salt.MR.hb_lemma2_at_hb_rate_at Salt.MR.chiFreeRowSq_le_of_chiSummed_at
   Salt.MR.chiFreeRowSq_le_of_chiSummed_gk_at
+
+#audit_axioms Salt.MR.frameRegime_Hlo_le_x Salt.MR.frameRegime_one_le_arcDen
+  Salt.MR.frameRegime_sqrt_Hlo_le_x Salt.MR.frameRegime_x_le_arc Salt.MR.frameRegime_x_le_two_x
+  Salt.MR.m4_freeShiftBlock_at_at_at Salt.MR.m4_freeShiftBlock_at_gk_at_at
+  Salt.MR.m4_freeShiftBlock_at_L_at_at Salt.MR.m4_freeShiftBlock_at_L_gk_at_at
+  Salt.MR.chiFreeRowSq_le_of_chiSummed_at_at Salt.MR.chiFreeRowSq_le_of_chiSummed_gk_at_at
+  Salt.MR.s13_smallGradeFits_of_MSelect'_L_at_at Salt.MR.EH_zero_at

@@ -198,8 +198,8 @@ effective in $q$).
 
 (Read 2026-12-09 at salt main `ec3185d6`. `logChowla2_ineffective_v6` (`Salt/MR/RegisterCompose.lean:322`) carries both
 as hypotheses inside its statement. `Ks` is minted at one site, `siegel_real_carve` (`Salt/MR/PortAssembly.lean:1211`),
-whose proof builds it from `Salt.SW.siegel_theorem`'s constant, obtained at :1216; the `Ks` trace in
-`Salt/MR/All.lean:7910–7911` names that site, and W5's note follows the same chain. The manuscript names
+whose proof builds it from `Salt.SW.siegel_theorem`'s constant, obtained at :1216; the `Ks` trace in `Salt/MR/All.lean`
+(its ⟦THE TRACE⟧ paragraph) names that site, and W5's note follows the same chain. The manuscript names
 `LFunction_band_lower` for the cushion's third leg (:1436, and the table row at :1723–1724), at `SiegelArm.lean:161`,
 its line at the manuscript's commit `37839339`; at main it is `Salt/MR/SiegelArm.lean:172`. That declaration applies the
 extreme-value theorem on a compact box and uses no Siegel input. Its docstring says the minimum "is NOT effective in
