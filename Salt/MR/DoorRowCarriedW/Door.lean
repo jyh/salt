@@ -327,6 +327,8 @@ private lemma w474Door_logP2 :
   have := mul_le_mul_of_nonneg_right hE' (Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 2))
   linarith
 
+/-- The real-number inequality behind the row's `c35` clause, with `L` in place of `log wX`.
+`w474_c35` below applies it, and so does `w474L_c35` in `DoorRowCarriedLW`. -/
 lemma w474Door_c35_core {card VJ H' K2 L Λ lP v H : ℝ}
     (hcard : card ≤ H' * K2 + 1) (hH' : H' ≤ 4 * Real.exp K2) (hK0 : 0 ≤ K2)
     (hK2 : 100 * K2 ≤ L) (hVJ : VJ ^ 2 ≤ Real.exp K2) (hL : 100000 ≤ L) (hΛ : 0 < Λ)
