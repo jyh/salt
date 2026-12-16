@@ -769,20 +769,10 @@ theorem s15ArmH_le_mul {h : ℕ} (hh : 0 < h) (δ₀ ρ : ℝ) (Hhi ω : ℕ) :
   rw [Nat.mul_add]
   exact Nat.add_le_add h1 h2
 
-/-- **⟦THE SHIFT IS BOUNDED BY ITS OWN BINDER⟧** (`h_le_1096_of_hh7`) — the `ℕ` half of
-`hh7 : log h ≤ 7`, which the `ℝ` half at `hArcDen_mul_strataResidualH_sq_le` already uses.  `e^7 = 1096.63…`, so `h ≤ 1096`
-and `h² ≤ 1201216`.  Every numeral re-cut of wave H1 is stated against these two. -/
-theorem h_le_1096_of_hh7 {h : ℕ} (hh : 0 < h) (hh7 : Real.log (h : ℝ) ≤ 7) : h ≤ 1096 := by
-  have hh0 : (0 : ℝ) < (h : ℝ) := by exact_mod_cast hh
-  have hhle : (h : ℝ) ≤ Real.exp 7 := by
-    rw [← Real.exp_log hh0]; exact Real.exp_le_exp.mpr hh7
-  have he7 : Real.exp 7 < 1097 := by exact_mod_cast Salt.Tactic.exp_nat_lt_of_pow_lt 7 (by norm_num)
-  have : (h : ℝ) < 1097 := by linarith
-  exact_mod_cast Nat.lt_succ_iff.mp (by exact_mod_cast this)
-
 set_option exponentiation.threshold 4000 in
 /-- **⟦THE SHIFT IS BOUNDED BY ITS OWN BINDER, AT `14`⟧ (class A)** — the twin of
-`h_le_1096_of_hh7` (`S16ProducersH.lean`) at the raised cap: `e^14 = 1202604.284…`, so
+`h_le_1096_of_hh7` (retired by O13-e into `Entropy.Chowla.h_le_1096_of_log_le_seven`) at the raised
+cap: `e^14 = 1202604.284…`, so
 `h ≤ 1202604`.  Every numeral in `StrideGradeReach`, where this was written, is stated against
 this one (it moved here on 2026-11-17).  BODY: the landed proof's shape with
 `Real.exp_one_lt_d9` raised to the `14`th instead of the `7`th. -/
@@ -1506,18 +1496,6 @@ retired the two suppliers twinned here, `s15_block_at_socket_gen_LH` and `s13_ba
 their twins, each noted where it stood.  2026-10-11: family 49 retired the two §2 pages twinned
 here, `s13_socketBase_logA_ge_sqrt_LH` and `s13_socketBase_loglogA_sharp_LH`, into their twins, each
 noted where it stood. -/
-
-/-- **⟦THE SHIFT IS BOUNDED BY ITS OWN BINDER, CAP 9⟧ (class A)** (`h_le_8103_of_hh9`) — the
-`log h ≤ 9` twin of `h_le_1096_of_hh7`, the MR converter of the β lane (its Entropy sibling is
-`Salt.Entropy.Chowla.h_le_8103_of_log_le_nine`).  `e^9 = 8103.0839…`, so `h ≤ ⌊e^9⌋ = 8103`;
-the numeral is sharp (`h = 8103` meets `log h ≤ 9`).  BODY: the source's, at the `9`th power. -/
-theorem h_le_8103_of_hh9 {h : ℕ} (hh : 0 < h) (hh9 : Real.log (h : ℝ) ≤ 9) : h ≤ 8103 := by
-  have hh0 : (0 : ℝ) < (h : ℝ) := by exact_mod_cast hh
-  have hhle : (h : ℝ) ≤ Real.exp 9 := by
-    rw [← Real.exp_log hh0]; exact Real.exp_le_exp.mpr hh9
-  have he9 : Real.exp 9 < 8104 := by exact_mod_cast Salt.Tactic.exp_nat_lt_of_pow_lt 9 (by norm_num)
-  have : (h : ℝ) < 8104 := by linarith
-  exact_mod_cast Nat.lt_succ_iff.mp (by exact_mod_cast this)
 
 /-- `s13_band_qfit_h` at `log h ≤ 9` (the former `s13_band_qfit_h`, at `log h ≤ 7`, retired into
 this, 2026-10-09) — TRANSPORT: the closing `linarith` reads `log h + 12·λ_H ≤ 9 + 12·λ_H ≤ 10·Λ`
