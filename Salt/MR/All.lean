@@ -7535,7 +7535,7 @@ must be re-cut — a design ruling, named with the arithmetic that forces it. -/
 `RegisterSupply` §4 closed the only anchor-reading and the only character-reading binder of
 ⟦RULING 9⟧'s co-factor supplier and STOPPED on the bulk — the ~35 anchor-blind binders of
 `CaseAWide.m4_supplier_complete`, carried and never discharged at either door
-(`M4RowLinear.DoorRowCarried_L_gk`, :5799).  `CofactorBulk` instantiates them end-to-end at
+(`M4RowLinear.DoorRowCarried_L_gk`, :4349).  `CofactorBulk` instantiates them end-to-end at
 `Pseq := calP (AdoorL M) (s13GK K M)`, `Qseq := calQK (AdoorL M) (s13GK K M) M`, `J := 2`,
 `Ps := 1`, `X := A+s`, `H := H₈₃(X, θ₂₉₃)`, `P/Q := s13BandP/Q (A+s)`, `Tann := 2T`, and lands
 the predicate `S16CofactorSupply_L_gk` from a NAMED seventeen-conjunct register — every one of
@@ -9253,7 +9253,6 @@ Nothing bears on twin primes: every object is conditional exactly where its `h =
   Salt.MR.s16_audit_neglog_rho_le_417_h
   Salt.MR.xt_log_inv_rho_le_scaled
   Salt.MR.s15Arm_log_le_scaled
-  Salt.MR.h_le_1096_of_hh7
   Salt.MR.s15_sel''_L_gk_witness_flat_bumped_win_h
 
 /-! ⟦THE SECOND SUBSTRATE AT SHIFT `h` — WAVE H2a WORDS 3–6⟧ (`S16FlatTerminalLinear` ·
@@ -10225,13 +10224,12 @@ pages into their twins here, noted in place; 2026-10-09: family 46 retired
 into their twins here, noted in place).  Each twin is its source's statement and body with ONLY the
 freeze's rule-2 raises — shift cap `log h ≤ 7 ↦ ≤ 9`, `1096 ↦ 8103`, the census's in-body literal
 `7 ↦ 9` in `hlog'`, `e^18 ↦ e^20` in the `p²` row — every derived cap-dependent supplier replaced by
-its twin, and no hypothesis added.  The MR converter `h_le_8103_of_hh9` is new (`e^9 = 8103.08`,
+its twin, and no hypothesis added.  The MR converter `h_le_8103_of_hh9` was new (`e^9 = 8103.08`,
 sharp); four sibling mints differ from their sources only in the named literal
 (`capfloor_logH_le_third_sqrt` `/2 ↦ /3`, `capeps_Pbig_h_e20`, `capfloor_lam_core_h_232`,
 `capfloor_floor3_numeric_h_10`).  Nothing here bears on twin primes.  18 obligations, 18 landed. -/
 open Salt.Tactic in
 #audit_axioms Salt.MR.capfloor_logH_le_third_sqrt
-  Salt.MR.h_le_8103_of_hh9
   Salt.MR.s13_band_qfit_h_b9
   Salt.MR.s13_socketBase_logA_ge_sqrt_LH_b9
   Salt.MR.s13_socketBase_loglogA_sharp_LH_b9
@@ -10244,7 +10242,6 @@ open Salt.Tactic in
   Salt.MR.capfloor_logq_le_LH_b9
   Salt.MR.capfloor_twoj_le_H_LH_b9
   Salt.MR.s13CapGrid_Q2_reg_LH_gk_b9
-  Salt.MR.s13CapGrid_twoj_le_H_LH_b9
   Salt.MR.capeps_row_p2_h_b9
   Salt.MR.capfloor_core_LH_b9
   Salt.MR.s13CapGrid_mu_lo_LH_b9
@@ -10440,7 +10437,8 @@ family 44 re-pointed the seven consumers of `s15_gRows_const_at_socket_flat_door
 retired that page into its twin here, noted where it stood).  Each twin is its source's statement
 and body with ONLY the shift-cap raise `log h ≤ 7 ↦ ≤ 9` (signatures diffed against their sources),
 every derived supplier replaced by its W1 / F1 / F2 twin, and no hypothesis added.  Named numerals:
-`capfloor_floor4_sharp_LH_b9` spends `h ≤ 8103 ≤ 10^21` through `h_le_8103_of_hh9` (was `h ≤ 1096`);
+`capfloor_floor4_sharp_LH_b9` spends `h ≤ 8103 ≤ 10^21` through `h_le_8103_of_log_le_nine` (was
+`h ≤ 1096`);
 `cofkR_cofactorSupply_L_gk_rated_h_b9` takes `cofkL_mu_floor_h_b9`'s `−32` at its four sites
 (`hmuF`, `hthrLL`, `hthr14`, `h2`; was `28`), binding step `c ≤ 100` at margin 0.4533.  Nothing here
 bears on twin primes.  16 obligations, 16 landed. -/

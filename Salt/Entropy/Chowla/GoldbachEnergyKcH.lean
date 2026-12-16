@@ -83,9 +83,10 @@ The two cases are forced, not stylistic: the `hh7`-uniform `(log T)² ≤ 1799.4
 /-! ## §2 — the shift's own `ℕ` bound -/
 
 /-- `hh7 : log h ≤ 7` gives `h ≤ 1096` (`e^7 = 1096.63…`).  ⚠️ `Salt.MR.h_le_1096_of_hh7`
-(wave H1, `S16ProducersH.lean`) is the MR-side twin of this; the MR side imports Entropy and not
+(wave H1, `S16ProducersH.lean`) was the MR-side twin of this; the MR side imports Entropy and not
 the reverse, so the Entropy-side copy is stated here rather than reached for.  A later wave may
-collapse them — recorded so the duplication is deliberate and visible, not discovered. -/
+collapse them — recorded so the duplication is deliberate and visible, not discovered.  O13-e
+collapsed them on 2026-12-15 (slice 1b′): the MR twin was deleted and its uses read this one. -/
 theorem h_le_1096_of_log_le_seven {h : ℕ} (hh : 0 < h) (hh7 : Real.log (h : ℝ) ≤ 7) :
     h ≤ 1096 := by
   have hh0 : (0 : ℝ) < (h : ℝ) := by exact_mod_cast hh
@@ -187,7 +188,8 @@ the file, below these twins, and re-pointed its one call of `hpt_holds_500h` to
 
 /-- **⟦THE SHIFT'S `ℕ` BOUND AT CAP 9⟧ (class A)** — the `log h ≤ 9` twin of
 `h_le_1096_of_log_le_seven`, the Entropy-side converter of the β lane (`StridePrize`, `StrideFork`
-and this file import no MR module; the MR sibling is `Salt.MR.h_le_8103_of_hh9`).
+and this file import no MR module; the MR sibling `Salt.MR.h_le_8103_of_hh9`
+was retired into this by O13-e, 2026-12-15).
 `e^9 = 8103.0839…`, so `h ≤ ⌊e^9⌋ = 8103`; the numeral is sharp (`h = 8103` meets `log h ≤ 9`).
 BODY: `h_le_1202604_of_log_le_fourteen`'s, at the `9`th power. -/
 theorem h_le_8103_of_log_le_nine {h : ℕ} (hh : 0 < h) (hh9 : Real.log (h : ℝ) ≤ 9) :
