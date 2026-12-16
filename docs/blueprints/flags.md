@@ -18981,7 +18981,7 @@ Build: full `lake build` **EXIT 0** taken from `$?` through redirection (NEVER a
 
 **W1 -- THE EXIT.** `cofkL_capFreeFloor_at_socket (K Qm) : exists K_vt >= 0, forall (socket instance) chi, ... -> forall J subset Icc 1 2, CapFreeFloor3 (pieceDatum chi J (calP (AdoorL M) (s13GK K M)) (calQK (AdoorL M) (s13GK K M) M)) ((A+s : R))`. **This closes the ONLY anchor-reading and the ONLY character-reading binder of `m4_supplier_all_chi`.** What remains of `S16CofactorSupply_L_gk` reads neither `AdoorL` nor `s13GK` nor `chi`.
 
-**STOPPED LOUDLY -- THE BULK (W1 parts (c)+(d)), NOT ATTEMPTED, GAP NAMED EXACTLY.** The residual binders of `m4_supplier_all_chi` (`RbdSupply.lean:191`) at `Pseq := calP (AdoorL M) (s13GK K M)`, `Qseq := calQK ... M`, `J := 2`, `Ps := 1`, `H := H83 X theta293`, `N := 2(A+s)`, `Xd := A+s`, `P := s13BandP (A+s)`, `Q := s13BandQ (A+s)`, `Tann := 2T`, `X := (A+s : R)`, `theta := theta293`: (i) the ladder bundle `Mt`/`kk`/`Dd`/`Xa` with its ten per-block laws; (ii) `TLBlockGates34` (17 conjuncts/block, `USetGradedPrice.lean:809`); (iii) the `c`/`Cb`/`ShortIntervalDatum`/`Rrad` head; (iv) the `S`/`Rbar0` grading and the `CR` register (`4*Rbar0 <= CR*(log X)^{-rho293}`, `1728*Cq*CR^2 <= (log X)^{2 theta293}`). PRECEDENT AND EVIDENCE THAT THIS IS TRANSCRIPTION, NOT MATHEMATICS: `M4RowLinear.DoorRowCarried_L_gk` (:5588) is this very bundle at the linear anchor and the lever, ~98 conjuncts, **CARRIED (never discharged) at BOTH doors** -- consistent with COFK-L section 4 ("the BULK is anchor-blind and unbuilt at both doors; the L re-cut adds ZERO to it"). Honest price for the bulk: a `CofactorBulk_L` register (~150 ln) + the ~35-binder instantiation (~150 ln), one wave, class B, no new mathematics. NOT started tonight -- the W2 finding changed the accounting and deserved the report first.
+**STOPPED LOUDLY -- THE BULK (W1 parts (c)+(d)), NOT ATTEMPTED, GAP NAMED EXACTLY.** The residual binders of `m4_supplier_all_chi` (`RbdSupply.lean:191`) at `Pseq := calP (AdoorL M) (s13GK K M)`, `Qseq := calQK ... M`, `J := 2`, `Ps := 1`, `H := H83 X theta293`, `N := 2(A+s)`, `Xd := A+s`, `P := s13BandP (A+s)`, `Q := s13BandQ (A+s)`, `Tann := 2T`, `X := (A+s : R)`, `theta := theta293`: (i) the ladder bundle `Mt`/`kk`/`Dd`/`Xa` with its ten per-block laws; (ii) `TLBlockGates34` (17 conjuncts/block, `USetGradedPrice.lean:809`); (iii) the `c`/`Cb`/`ShortIntervalDatum`/`Rrad` head; (iv) the `S`/`Rbar0` grading and the `CR` register (`4*Rbar0 <= CR*(log X)^{-rho293}`, `1728*Cq*CR^2 <= (log X)^{2 theta293}`). PRECEDENT AND EVIDENCE THAT THIS IS TRANSCRIPTION, NOT MATHEMATICS: `M4RowLinear.DoorRowCarried_L_gk` (:4349) is this very bundle at the linear anchor and the lever, ~98 conjuncts, **CARRIED (never discharged) at BOTH doors** -- consistent with COFK-L section 4 ("the BULK is anchor-blind and unbuilt at both doors; the L re-cut adds ZERO to it"). Honest price for the bulk: a `CofactorBulk_L` register (~150 ln) + the ~35-binder instantiation (~150 ln), one wave, class B, no new mathematics. NOT started tonight -- the W2 finding changed the accounting and deserved the report first.
 
 **K_vt, HONEST (mission item (e)).** No effective bound was traced -- `capFreeFloor3_margin_all_chi_vt`'s witness remains symbolic, as COFK-L banked. The K-free law is threaded instead: `cofkL_threshold_at_socket` and `cofkL_capFreeFloor_at_socket` carry `K_vt` under the single explicit cushion `32*K_vt + 32*D <= log H+/4`. At the terminal's regime `log H+ >= e^{518}`, so the cushion admits `K_vt <= e^{518}/128 ~ 10^{222}` -- the traced-shape verification COFK-L asked for, now a kernel-checked hypothesis rather than a doc claim.
 
@@ -19164,7 +19164,7 @@ numeral); route through `(2 : ℚ) * eps ≤ 1` and cast the product instead.
 ⟦THE MISSION⟧ `RegisterSupply` (arm 1) closed the ONLY anchor-reading and the ONLY
 character-reading binder of `RbdSupply.m4_supplier_all_chi` and STOPPED LOUDLY on the bulk —
 the ~35 anchor-blind binders of `CaseAWide.m4_supplier_complete`, carried-and-never-discharged
-at BOTH doors (`M4RowLinear.DoorRowCarried_L_gk`, :5799, ~98 conjuncts). COFACTOR-BULK was to
+at BOTH doors (`M4RowLinear.DoorRowCarried_L_gk`, :4349, ~98 conjuncts). COFACTOR-BULK was to
 instantiate them.
 
 ⟦WHAT LANDED — `Salt/MR/CofactorBulk.lean`⟧ **`cofkL_cofactorSupply_L_gk_of_bulk`** —
@@ -25287,10 +25287,10 @@ DATA the binder was quantifying over — and the data was the larger error of th
 23 lines).  The row's FIRST half landed: `flatDoorM_bfloor_bump_L` is in
 `Salt/MR/FlatDoorEpsRung2.lean`, sorry-free, `[propext, Classical.choice, Quot.sound]`.
 
-**What was attempted.**  The witness has TWO cap sites, not one.  `:231` is the bump
-(`flatDoorM_bfloor_bump_g12 hh (le_trans (h_le_8103_of_hh9 hh hh9) (by norm_num)) …`) and it is
-now discharged at generic `c` by `flatDoorM_bfloor_bump_L`.  `:223` is the inner witness
-(`s15_sel''_L_gk_witness_flat_wide_g12b … (h_le_8103_of_hh9 hh hh9) hh9 …`), and its cap is NOT a
+**What was attempted.**  The witness has TWO cap sites, not one.  `:232-233` is the bump
+(`flatDoorM_bfloor_bump_g12 hh (le_trans (Entropy.Chowla.h_le_8103_of_log_le_nine hh hh9) (by norm_num)) …`) and it is
+now discharged at generic `c` by `flatDoorM_bfloor_bump_L`.  `:223-224` is the inner witness
+(`s15_sel''_L_gk_witness_flat_wide_g12b … (Entropy.Chowla.h_le_8103_of_log_le_nine hh hh9) hh9 …`), and its cap is NOT a
 term the caller supplies numerically: `c ≤ 8103` and `log c ≤ 9` are BINDERS of a landed
 statement, and so are the four numerals they reach.
 
