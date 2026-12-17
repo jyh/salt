@@ -1363,3 +1363,4 @@ o88-2026-11-28-032	papers/flagship/main.tex	2fbf1d59203c	Salt/Vk/GrowthPow.lean:
 o88-2026-11-28-033	papers/flagship/main.tex	83efe99e80fe	Salt/Fulcrum/Basic.lean::fulcrum_zero_real	41272d6ed85c	paper	kent	2026-11-28
 o88-2026-11-30-001	papers/witness/pi-overview-draft.md	65287af30509	Salt/Entropy/Chowla/BudgetCore.lean::budgetFloor	16544b0440c9	paper	kent	2026-11-30
 o88-2026-11-30-002	papers/witness/pi-overview-draft.md	65287af30509	Salt/Entropy/Chowla/BudgetFlat.lean::budgetFloorFlat	527bd65374bd	paper	kent	2026-11-30
+o88-2026-12-17-02	docs/RESULTS.md	bf109d35557e	Salt/LS/BDH.lean::bdh	904b5ca21d1a	paper	math	2026-12-17
