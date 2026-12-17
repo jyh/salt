@@ -45,8 +45,8 @@ rule 3). This column cites the certification rather than re-running it:
 - **`⚠ unaudited`** — the theorem is sorry-free and in the kernel, but **no
   ledger names it and no audited declaration is known to depend on it**. This
   is a real gap in the audit surface, recorded here rather than papered over.
-  Eight rows currently carry it; closing them is a standing chore (add the
-  name to the track's `#audit_axioms` block).
+  No row carries it today; one that does is closed by adding the name to
+  the track's `#audit_axioms` block.
 
 ### Related registers
 
@@ -278,6 +278,6 @@ machinery beneath them is ledger-audited at `Salt/Vk/All.lean:52`.
 - **`Salt.SW.dh_repulsion_ordered` has a namesake in a doc comment** at
   `Salt/SW/DHRepulsion.lean:283` (the frozen target contract, inside a fenced
   block). The live declaration is the TBalR8 one in this table.
-- **Superseded rows**: none yet. When the HB engine discharges
+- **Superseded rows**: five, `logChowla2_ineffective` to `_v5`. When the HB engine discharges
   `fulcrum_dichotomy`'s `hEngine` slot unconditionally, mark the conditional
   row `[SUPERSEDED → <name>]` in place rather than editing it.
