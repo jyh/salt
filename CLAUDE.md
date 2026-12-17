@@ -14,7 +14,7 @@ blueprint node workflow below applies **when and only when** a blueprint track
 is reopened by a Fable/human session; `scripts/blueprint_lint.py` still audits
 the Brun guide and still runs in CI.
 Full routing policy: `docs/MODEL_POLICY.md`. The Lean kernel is the referee:
-`../saltbuild.sh` checks every proof (NEVER bare `lake` — see Build commands).
+`../saltbuild.sh` checks every proof under Salt/; SaltC1 has its own workflow (NEVER bare `lake` — see Build commands).
 
 ## Before proving anything: classify
 
