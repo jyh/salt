@@ -47,30 +47,6 @@ namespace Salt.Twelve
 open Salt.Maynard
 open Finset Filter
 
-/-! ## Local helpers (modulus-generic; re-proved from `WinFrontierDischarge`) -/
-
-/-- Non-collision pairs have pairwise-coprime lcm coordinates (free `W'`;
-mirror of `WinFrontierDischarge`'s private helper of the same shape). -/
-private lemma lcm_pairwise_coprime_of_noncollision {R W' : ℕ} {d e : Fin 5 → ℕ}
-    (hd : d ∈ kSieveIndex 5 R W') (he : e ∈ kSieveIndex 5 R W')
-    (hcompat : ¬ IsCollisionPair d e) {i j : Fin 5} (hij : i ≠ j) :
-    Nat.Coprime (Nat.lcm (d i) (e i)) (Nat.lcm (d j) (e j)) := by
-  obtain ⟨-, hdcop, -, -⟩ := (mem_kSieveIndex_iff d).mp hd
-  obtain ⟨-, hecop, -, -⟩ := (mem_kSieveIndex_iff e).mp he
-  have hnc : ∀ a b : Fin 5, a ≠ b → Nat.Coprime (d a) (e b) := by
-    intro a b hab
-    by_contra h
-    exact hcompat ⟨a, b, hab, h⟩
-  apply Nat.coprime_of_dvd
-  intro p hp hpi hpj
-  have hi : p ∣ d i ∨ p ∣ e i := (Nat.Prime.dvd_mul hp).mp (hpi.trans (Nat.lcm_dvd_mul _ _))
-  have hj : p ∣ d j ∨ p ∣ e j := (Nat.Prime.dvd_mul hp).mp (hpj.trans (Nat.lcm_dvd_mul _ _))
-  rcases hi with hdi | hei <;> rcases hj with hdj | hej
-  · exact absurd (hdcop i j hij) (Nat.Prime.not_coprime_iff_dvd.mpr ⟨p, hp, hdi, hdj⟩)
-  · exact absurd (hnc i j hij) (Nat.Prime.not_coprime_iff_dvd.mpr ⟨p, hp, hdi, hej⟩)
-  · exact absurd (hnc j i hij.symm) (Nat.Prime.not_coprime_iff_dvd.mpr ⟨p, hp, hdj, hei⟩)
-  · exact absurd (hecop i j hij) (Nat.Prime.not_coprime_iff_dvd.mpr ⟨p, hp, hei, hej⟩)
-
 /-! ## The abstract frontier `WinFrontierMW` (parameterized by `D`)
 
 Byte-mirror of `GapsFinal`'s `WinFrontierM` with every `primorial Dfin` replaced

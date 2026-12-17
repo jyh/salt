@@ -363,7 +363,7 @@ set_option maxHeartbeats 1000000 in
 -- as the source: the exponent comparison closes through `exp` rewrites and three `nlinarith` calls
 /-- `klevF_capNumeral_h` at `log h ≤ 9` (`klevF_capNumeral_h_b9`; the former `klevF_capNumeral_h`,
 at `log h ≤ 7`, retired into this, 2026-10-05) — NUMERAL-LIFT (census band 2
-row 43): `h ≤ 8103` from `h_le_8103_of_hh9`, so `1/ε ≤ 500·h ≤ 4051500 < 2^22 = 4194304` and
+row 43): `h ≤ 8103` from `h_le_8103_of_log_le_nine`, so `1/ε ≤ 500·h ≤ 4051500 < 2^22 = 4194304` and
 `log(1/ε) ≤ 22·log 2 = 15.25 ≤ 16` (`2^20 ↦ 2^22`, `14 ↦ 16`).  The close
 `9.6·(c' + 21) ≤ 69·e^{2t}` at `e^{2t} ≥ 100` is untouched.  Every other step is the source's. -/
 theorem klevF_capNumeral_h_b9 {h : ℕ} (hh : 0 < h) (hh9 : Real.log (h : ℝ) ≤ 9)
@@ -381,7 +381,7 @@ theorem klevF_capNumeral_h_b9 {h : ℕ} (hh : 0 < h) (hh9 : Real.log (h : ℝ) �
   have hepsR : (0 : ℝ) < (R.eps : ℝ) := by exact_mod_cast R.heps
   have hupos : (0 : ℝ) < 1 / (R.eps : ℝ) := div_pos one_pos hepsR
   have hhQ : (0 : ℚ) < (h : ℚ) := by exact_mod_cast hh
-  have h8103 : (h : ℝ) ≤ 8103 := by exact_mod_cast h_le_8103_of_hh9 hh hh9
+  have h8103 : (h : ℝ) ≤ 8103 := by exact_mod_cast Entropy.Chowla.h_le_8103_of_log_le_nine hh hh9
   have h5q : (1 : ℚ) ≤ 500 * (h : ℚ) * R.eps := by
     rw [div_le_iff₀ (by positivity)] at heps500; linarith
   have h5r : (1 : ℝ) ≤ 500 * (h : ℝ) * (R.eps : ℝ) := by exact_mod_cast h5q

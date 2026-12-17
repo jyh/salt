@@ -102,7 +102,8 @@ theorem s15_sel''_L_gk_witness_flat_bumped_win_h {A : ℝ} (hA : 162 ≤ A) (Kle
     (hhi : Real.log (Real.log ((R.Hhi : ℕ) : ℝ)) ≤ 2 * Real.exp (3.2 * A / 2)) :
     S15Sel''_L_gk Klev Cg δ₀ Ct (doorRhoOfDelta (s12DeltaSock δ₀ K)) x₀ Mfl R (flatDoorM A) :=
   s15_sel''_L_gk_witness_flat_bumped_win (c := h) hA Klev hKle hh
-    (h_le_1096_of_hh7 hh hh7) hh7 hδ hδb hK hKb hCt hCtb hCg hMfl hx0win heps hlo hhi
+    (Entropy.Chowla.h_le_1096_of_log_le_seven hh hh7) hh7 hδ hδb hK hKb hCt hCtb hCg hMfl hx0win
+    heps hlo hhi
 
 /-! ## §3 — WAVE H2b's ACCEPTANCE: THE FLAT-LINEAR TERMINAL AT A CONCRETE `h = 2` -/
 
