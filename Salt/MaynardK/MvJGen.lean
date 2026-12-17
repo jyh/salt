@@ -128,29 +128,6 @@ lemma update_mem_kSieveIndex_iff {R W' : ℕ} {n : ℕ} {r : Fin (n + 1) → ℕ
       · rw [Function.update_of_ne hi]; exact hrW i
     · rwa [hprodU]
 
-/-! ## A Lipschitz estimate for powers on the unit interval -/
-
-/-- For `A, B ∈ [0,1]`, `|Aⁿ − Bⁿ| ≤ n·|A − B|`. -/
-lemma abs_pow_sub_pow_le_unit {A B : ℝ} (hA0 : 0 ≤ A) (hA1 : A ≤ 1)
-    (hB0 : 0 ≤ B) (hB1 : B ≤ 1) (n : ℕ) : |A ^ n - B ^ n| ≤ n * |A - B| := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      have hBn : |B ^ n| ≤ 1 := by
-        rw [abs_of_nonneg (pow_nonneg hB0 n)]; exact pow_le_one₀ hB0 hB1
-      have hAle : |A| ≤ 1 := by rw [abs_of_nonneg hA0]; exact hA1
-      have key : A ^ (n + 1) - B ^ (n + 1) = A * (A ^ n - B ^ n) + (A - B) * B ^ n := by ring
-      calc |A ^ (n + 1) - B ^ (n + 1)|
-          = |A * (A ^ n - B ^ n) + (A - B) * B ^ n| := by rw [key]
-        _ ≤ |A * (A ^ n - B ^ n)| + |(A - B) * B ^ n| := abs_add_le _ _
-        _ = |A| * |A ^ n - B ^ n| + |A - B| * |B ^ n| := by rw [abs_mul, abs_mul]
-        _ ≤ 1 * ((n : ℝ) * |A - B|) + |A - B| * 1 := by
-              apply add_le_add
-              · exact mul_le_mul hAle ih (abs_nonneg _) (by norm_num)
-              · exact mul_le_mul_of_nonneg_left hBn (abs_nonneg _)
-        _ = ((n : ℝ) + 1) * |A - B| := by ring
-        _ = ((n + 1 : ℕ) : ℝ) * |A - B| := by push_cast; ring
-
 /-! ## The one-dimensional inner-sum estimate, with the budget exponent `d` -/
 
 /-- The inner one-dimensional sum for a budget monomial `t_m^c · (1 − Σt)^d`. -/

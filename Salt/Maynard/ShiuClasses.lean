@@ -80,7 +80,7 @@ private lemma card_div_le_two_pow_Omega {m : ℕ} (hm : m ≠ 0) :
         rw [← Finset.prod_pow_eq_pow_sum]
 
 /-- If every prime factor of `d ≠ 0` is `≥ W+1`, then `(W+1)^Ω(d) ≤ d`. -/
-private lemma pow_Omega_le_of_rough {d W : ℕ} (hd : d ≠ 0)
+lemma pow_Omega_le_of_rough {d W : ℕ} (hd : d ≠ 0)
     (hrough : ∀ p ∈ d.primeFactors, W + 1 ≤ p) : (W + 1) ^ Ω d ≤ d := by
   have hself : ∏ p ∈ d.primeFactors, p ^ (d.factorization p) = d := by
     rw [← Nat.support_factorization, ← Finsupp.prod]
