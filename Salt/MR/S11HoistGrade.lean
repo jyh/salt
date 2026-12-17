@@ -346,7 +346,7 @@ terminal, and its whole `K`-dependence sits inside the levered band constant
 the gate's `M^{2.501}` still beats it and the floor `M₀` is merely larger.
 
 ⚠ ⟦THE ROUTE⟧ the landed §3 fires `S12FuseCompose.m4_fuse_hband_of_bandBase_graded`, which is
-that file's one-line re-export of `S11Hoist.m4_hband_at_door_slot_split_graded` (`:733`).
+that file's one-line re-export of `S11Hoist.m4_hband_at_door_slot_split_graded` (`:578`).
 `S12FuseCompose` carries no `§GK` and is not this executor's file, so the twin fires
 `S11Hoist.m4_hband_at_door_slot_split_graded_gk` DIRECTLY — the same theorem under the name
 that has a levered sibling.  When `S12FuseCompose` grows its own re-export the call may be
