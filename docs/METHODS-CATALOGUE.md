@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `d89f2015` · source digest `896b94d388764bff` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `5d318b65` · source digest `18e4ef19edbac89d` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 24698 · with a proof/definition body: 24698 · direct corpus references (edges): 91486 · audited results: 9156 · corpus Prop-valued names: 703.
+Declarations indexed: 24788 · with a proof/definition body: 24788 · direct corpus references (edges): 91590 · audited results: 9156 · corpus Prop-valued names: 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited results carrying the mark: 39 (unconditional 38, conditional 1) · marked names in a producers list: 0.
 
@@ -998,7 +998,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 
 | family | decls in family | audited in family | unconditional | conditional | statement-only | infrastructure | unresolved | audited dependents | external dependents |
 |---|---|---|---|---|---|---|---|---|---|
-| circle method / Fourier | 184 | 83 | 566 | 644 | 22 | 11 | 0 | 1243 | 1179 |
+| circle method / Fourier | 185 | 83 | 566 | 644 | 22 | 11 | 0 | 1243 | 1179 |
 | entropy decrement | 1416 | 534 | 539 | 466 | 78 | 39 | 0 | 1122 | 667 |
 | large sieve | 136 | 18 | 719 | 598 | 1 | 22 | 0 | 1340 | 1326 |
 | Selberg/Brun sieve | 5716 | 952 | 3773 | 1357 | 65 | 94 | 0 | 5289 | 4422 |
@@ -1009,7 +1009,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | Mertens / PNT-type | 256 | 67 | 887 | 799 | 4 | 16 | 0 | 1706 | 1649 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
 | explog/lognum numeral tactic | 53 | 0 | 671 | 770 | 1 | 5 | 0 | 1447 | 1447 |
-| Matomaki-Radziwill / Halasz (short intervals) | 11014 | 5418 | 2973 | 1298 | 168 | 189 | 0 | 4628 | 84 |
+| Matomaki-Radziwill / Halasz (short intervals) | 11104 | 5418 | 2973 | 1298 | 168 | 189 | 0 | 4628 | 84 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
@@ -1189,10 +1189,10 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | external dependents | audited members | decls |
 |---|---|---|---|
 | certificates / explicit numerics | 0 | 32 | 50 |
-| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5418 | 11014 |
+| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5418 | 11104 |
 | entropy decrement | 667 | 534 | 1416 |
 | character sums / L-functions | 974 | 2199 | 4418 |
-| circle method / Fourier | 1179 | 83 | 184 |
+| circle method / Fourier | 1179 | 83 | 185 |
 | exponential sums | 1305 | 223 | 593 |
 | large sieve | 1326 | 18 | 136 |
 | explog/lognum numeral tactic | 1447 | 0 | 53 |

@@ -519,7 +519,6 @@ tyHash	name
 174686866	Salt.Chen.A2weight_top_eq
 3057147287	Salt.Chen.A2weight_topwindow_dom
 4074506275	Salt.Chen.A2weight_window_dom
-877237916	Salt.Chen.ESW_main_fold
 3686781268	Salt.Chen.EbarCum_rec
 1368595327	Salt.Chen.Ebar_cum_val
 1156079276	Salt.Chen.Ebar_cumint
@@ -1365,7 +1364,6 @@ tyHash	name
 3590657650	Salt.Chen.hTO
 1763580176	Salt.Chen.hTbound_lower_of_levels
 1267724208	Salt.Chen.hTbound_upper_of_levels
-2587617701	Salt.Chen.habs_row
 281594277	Salt.Chen.hasDerivAt_Gtail
 3570589887	Salt.Chen.hasDerivAt_tailFn
 261418251	Salt.Chen.hbar_funcbound
@@ -1928,7 +1926,6 @@ tyHash	name
 633747240	Salt.Chen.row_Lpow_le
 1946492714	Salt.Chen.row_box_window
 780349103	Salt.Chen.row_const_le_rpow
-1153400958	Salt.Chen.row_exp_le_rpow
 2457736292	Salt.Chen.row_hD1
 3313175204	Salt.Chen.row_hDXM
 1702573547	Salt.Chen.row_hDscale
@@ -2047,7 +2044,6 @@ tyHash	name
 2053058673	Salt.Chen.sym_price_at_op
 3285203894	Salt.Chen.sym_price_indep_of_SW
 2612534550	Salt.Chen.sym_rows_at_op
-2654966303	Salt.Chen.tail187_integral_le
 2206493652	Salt.Chen.tail_integral_le
 102225825	Salt.Chen.tail_of_fiber
 3645311781	Salt.Chen.tail_parts_bound
@@ -2523,7 +2519,6 @@ tyHash	name
 352833477	Salt.Entropy.Chowla.hbudget1_witness
 105242214	Salt.Entropy.Chowla.hbudget1_witnessFlat
 2711464191	Salt.Entropy.Chowla.hbudget1_witness_flatKappa
-3660530636	Salt.Entropy.Chowla.hbudget_h_gate_implies_epssq_h
 87236721	Salt.Entropy.Chowla.hbudget_holds_bounded_of_standoff
 4160583623	Salt.Entropy.Chowla.hbudget_holds_h_of
 2788061419	Salt.Entropy.Chowla.hbudget_holds_of
@@ -2842,7 +2837,6 @@ tyHash	name
 290685891	Salt.Entropy.Chowla.towerU_ge
 1985202226	Salt.Entropy.Chowla.towerV_ge_three
 4215481247	Salt.Entropy.Chowla.towerV_pos
-4239016267	Salt.Entropy.Chowla.towerW_sub_eq_log_div
 4227716947	Salt.Entropy.Chowla.tower_log_bounds
 1051723560	Salt.Entropy.Chowla.tower_log_upper_base
 3341205618	Salt.Entropy.Chowla.tower_loglog_ge
@@ -3782,7 +3776,6 @@ tyHash	name
 115310478	Salt.HB.glue_junk_le
 3757794926	Salt.HB.glue_master
 3131605215	Salt.HB.glue_packet
-266976686	Salt.HB.glue_scale
 47007997	Salt.HB.glue_ufacts
 127327096	Salt.HB.hChiArith_apply_of_ne
 2110927705	Salt.HB.hChiArith_mult
@@ -4614,7 +4607,6 @@ tyHash	name
 819785777	Salt.MR.H1door_two
 2925766335	Salt.MR.H1door_two_L
 3977694776	Salt.MR.H83_log_P_ge
-4170529385	Salt.MR.H₈₃_pos
 1338881992	Salt.MR.Icc_eq_biUnion_ratioChain
 1291438043	Salt.MR.Icc_filter_pexact_image
 3156265009	Salt.MR.Ioc_dilate_maps
@@ -4746,7 +4738,6 @@ tyHash	name
 934156254	Salt.MR.T1_decay_trivial
 1075328775	Salt.MR.T1_head_supplied_joint
 2864294518	Salt.MR.T1_head_wire
-1187793044	Salt.MR.T1_mass_floor
 4193066082	Salt.MR.T1_pointwise_decay
 1919283160	Salt.MR.T1_pointwise_decay_corrected
 2203926311	Salt.MR.TLeg_bound_chi_totient
@@ -4757,7 +4748,6 @@ tyHash	name
 2429299780	Salt.MR.TS_branch_meansq
 2887630486	Salt.MR.TS_feed_of_thin
 291057425	Salt.MR.TannGate_fails_polylog
-3278856809	Salt.MR.TannGate_fails_polylog_deg
 174550193	Salt.MR.TannGate_of_row_height
 1828254730	Salt.MR.TsetG_disjoint
 3561000455	Salt.MR.TsetG_level_ge_two_witness
@@ -4770,7 +4760,6 @@ tyHash	name
 1721325998	Salt.MR.Tstar2_mono
 32064797	Salt.MR.Tstar2_pos
 1541142978	Salt.MR.Tstar2_window_mono
-2230788972	Salt.MR.Tstar_eq_pin
 2269758714	Salt.MR.Tstar_ge
 3339827745	Salt.MR.Tstar_mono
 2108852172	Salt.MR.Tstar_pos
@@ -4791,9 +4780,7 @@ tyHash	name
 1359564618	Salt.MR.Uset_thin
 3338872031	Salt.MR.Uset_thin_alpha
 1110245961	Salt.MR.Uset_thin_sqrt_kill
-1448048357	Salt.MR.W_first_arm
 3065770540	Salt.MR.W_second_arm
-3851721682	Salt.MR.W_second_arm_of_scale
 2561709159	Salt.MR.Zc_ne_zero_of_zeta_ne
 1962042885	Salt.MR.a2DoorGrade_L_le
 2579792992	Salt.MR.a2DoorGrade_L_nonneg
@@ -5013,9 +5000,7 @@ tyHash	name
 2338124520	Salt.MR.bandSupS_nonneg
 571644833	Salt.MR.bandTail_nonneg
 4088041970	Salt.MR.band_8_10_prime_free
-2277047716	Salt.MR.band_Hhi_unbounded_g12b
 3011153928	Salt.MR.band_gate_threshold
-1343125249	Salt.MR.band_gate_threshold_cfb
 2750304816	Salt.MR.band_integral_of_sup
 1969185692	Salt.MR.band_integral_of_sup_crude
 1249010922	Salt.MR.band_not_logChowlaFailsAff_g12b
@@ -5207,9 +5192,7 @@ tyHash	name
 3619376662	Salt.MR.capL_le_div_succ
 3827671816	Salt.MR.capL_ledger
 754177567	Salt.MR.cap_fails_floor
-3545074110	Salt.MR.cap_gate_satisfiable
 2847920124	Salt.MR.capeps_Pbig
-2353035804	Salt.MR.capeps_Pbig_h
 1376788246	Salt.MR.capeps_Pbig_h_L
 729243658	Salt.MR.capeps_Pbig_h_e20
 2388039306	Salt.MR.capeps_Xmu
@@ -5335,7 +5318,6 @@ tyHash	name
 2030452019	Salt.MR.card_shortWindow_ge
 541321065	Salt.MR.card_shortWindow_le
 3189717386	Salt.MR.carve_of_half
-2062656580	Salt.MR.caseAS2_absorbs_E_slot
 2075272422	Salt.MR.caseAS2_anti
 614662960	Salt.MR.caseAS2_arm_priced
 4140051732	Salt.MR.caseAS2_nonneg
@@ -5360,7 +5342,6 @@ tyHash	name
 4172086295	Salt.MR.cast_div_ge
 339359674	Salt.MR.cauchy_schwarz_intervalIntegral
 2320750571	Salt.MR.cell_bound_pinned_of
-2838764258	Salt.MR.cell_geometry_collapse
 2164384784	Salt.MR.cell_integral_normalized
 1681988067	Salt.MR.cell_integral_normalized_annulus
 3255141033	Salt.MR.cell_price_uniform
@@ -5394,8 +5375,6 @@ tyHash	name
 3669461526	Salt.MR.cfb_ballerr_le
 43885357	Salt.MR.cfb_band_loglog
 2008673731	Salt.MR.cfb_band_logloglog
-814556926	Salt.MR.cfb_exit_summand_le
-4192634620	Salt.MR.cfb_floor_clears_gate
 2276724933	Salt.MR.cfb_gate_decay
 3174258778	Salt.MR.cfb_seamT0_log
 1744668000	Salt.MR.cfb_seamT0_one_le
@@ -5893,13 +5872,11 @@ tyHash	name
 4043849409	Salt.MR.doorGrade_summand2_priced
 2045080188	Salt.MR.doorGrade_summand2_priced_rho
 4024305523	Salt.MR.doorGrade_summand2_priced_rho_L
-382512736	Salt.MR.doorGrade_summand2_priced_rho_gk
 2968987113	Salt.MR.doorGrade_summand3_priced
 3062800900	Salt.MR.doorGrade_summand3_priced_pool
 767844417	Salt.MR.doorGrade_summand3_priced_pool_of_decay
 1145297077	Salt.MR.doorGrade_summand3_priced_rho
 7195656	Salt.MR.doorGrade_summand3_priced_rho_pool
-3599330651	Salt.MR.doorGrade_summand3_priced_rho_pool_of_decay
 2440383428	Salt.MR.doorGrade_summand4_priced
 602986754	Salt.MR.doorGrade_summand4_priced_rho
 1667637417	Salt.MR.doorGrade_summand5_priced
@@ -5956,7 +5933,6 @@ tyHash	name
 2683404491	Salt.MR.doorRows_global_hcoef_kills_block_gk
 4293971299	Salt.MR.door_L1_absorbed
 2353567619	Salt.MR.door_L1_absorbed_12
-4069128947	Salt.MR.door_L1_absorbed_subexp
 172019423	Salt.MR.door_L1_absorbed_w
 670051228	Salt.MR.door_L1_debit_absorbed
 215839235	Salt.MR.door_L1_debit_absorbed_12
@@ -6002,7 +5978,6 @@ tyHash	name
 1209785128	Salt.MR.door_gate_blocks_L
 1010441684	Salt.MR.door_gate_blocks_L_gk
 397581435	Salt.MR.door_gate_blocks_gk
-247542373	Salt.MR.door_h_le_hTwo
 210404317	Salt.MR.door_length_gate
 934065121	Salt.MR.door_length_gate_L_gk
 640501471	Salt.MR.door_length_gate_fails_of_small
@@ -6012,7 +5987,6 @@ tyHash	name
 3974450268	Salt.MR.door_length_gate_gk
 1574679455	Salt.MR.door_mass_normalised_le
 1475869081	Salt.MR.door_norm_ge
-3654954969	Salt.MR.door_norm_one_le
 1283262286	Salt.MR.door_norm_pos
 3245636973	Salt.MR.door_smallGrade_fits
 1007577706	Salt.MR.door_socket_ceiling_of_fits
@@ -6060,7 +6034,6 @@ tyHash	name
 3746525598	Salt.MR.dyadScale_nonneg
 3452155794	Salt.MR.dyadScale_pos
 2183678681	Salt.MR.dyadScale_succ_le
-1126355519	Salt.MR.dyadicPairs_card_le_exp
 3342082873	Salt.MR.dyadic_SPartial_charge
 286223096	Salt.MR.dyadic_count_weight_geom_le
 754182706	Salt.MR.dyadic_count_weight_geom_small_le
@@ -6337,7 +6310,6 @@ tyHash	name
 1118642963	Salt.MR.exit_beats_c0_293
 3109452131	Salt.MR.exit_collect
 2181757255	Salt.MR.exit_lam_tail_absorb
-1478138030	Salt.MR.expEM_le_of_floor
 3862470462	Salt.MR.expEM_le_of_floor_c
 2696551240	Salt.MR.expEM_le_of_floor_corrected
 205501686	Salt.MR.expSum_abel
@@ -6361,7 +6333,6 @@ tyHash	name
 4212069120	Salt.MR.exp_neg_le_of_log_inv_le
 2754169089	Salt.MR.exp_neg_mul_integral_ge_midpoint
 1897968660	Salt.MR.exp_one_le_log_of_regime_le
-370533539	Salt.MR.exp_one_le_of_sqrt_le
 2151829640	Salt.MR.exp_one_mul_log_le
 900940808	Salt.MR.exp_phase_eq_cpow
 2085634703	Salt.MR.exp_sqrt_lower
@@ -6387,7 +6358,6 @@ tyHash	name
 2225519187	Salt.MR.farErr_le_of_ambient_gate
 3884995615	Salt.MR.farErr_local_le
 2013159108	Salt.MR.farErr_local_of_gate
-2912353799	Salt.MR.farErr_local_window_ge
 660840746	Salt.MR.farErr_nonneg
 91376538	Salt.MR.farFbound_nonneg
 1441798683	Salt.MR.farL2Grade_antitone
@@ -6415,7 +6385,6 @@ tyHash	name
 949698594	Salt.MR.far_mass_cancel2
 2013100663	Salt.MR.far_of_mem_closedBall
 1998833598	Salt.MR.far_price_floor
-3313179236	Salt.MR.far_price_floor_16
 750523040	Salt.MR.far_ratio_calc
 750523040	Salt.MR.far_ratio_calc2
 750523040	Salt.MR.far_ratio_calcF
@@ -6441,7 +6410,6 @@ tyHash	name
 2604147970	Salt.MR.finset_weighted_integral_ge_midpoint
 3489187097	Salt.MR.fit_arith
 1629782519	Salt.MR.five_le_loglog_mono
-4249146196	Salt.MR.five_le_loglog_transfer
 149473100	Salt.MR.five_split_integral_bound
 2860212334	Salt.MR.five_split_single_bound
 1580554475	Salt.MR.fl2_pin_gates
@@ -6471,7 +6439,6 @@ tyHash	name
 3016031536	Salt.MR.flatDoorM_bfloor_bump_g
 3287423944	Salt.MR.flatDoorM_bfloor_bump_g12
 2996463410	Salt.MR.flatDoorM_ge_bfloorConst
-3598584581	Salt.MR.flatDoorM_ge_pow
 1843513630	Salt.MR.flatDoorM_ge_pow355
 3577185255	Salt.MR.flatDoorM_gradeFloor_win
 4171887791	Salt.MR.flatDoorM_natLog_le
@@ -6784,7 +6751,6 @@ tyHash	name
 1953914211	Salt.MR.gxDatum_pretDistSq_costwist
 2148605356	Salt.MR.gxDatum_pretDistSq_ge
 407117422	Salt.MR.gxDatum_pretDistSq_ge_one
-3498136090	Salt.MR.hArcDen_mul_strataResidualH_sq_le
 867605995	Salt.MR.hArcDen_mul_strataResidualH_sq_le_14
 1372750321	Salt.MR.hArcDen_mul_strataResidualH_sq_le_L
 3364626644	Salt.MR.hCenter_dissected
@@ -6810,10 +6776,8 @@ tyHash	name
 1782764229	Salt.MR.hU_exit_of_branches
 2607514048	Salt.MR.h_ceiling_gate
 3920935785	Salt.MR.h_ceiling_gate_band
-3334651109	Salt.MR.h_ceiling_transfer
 1676336116	Salt.MR.h_le_1202604_of_hh14
 882900333	Salt.MR.h_le_exp_fourteen
-3726223981	Salt.MR.h_le_exp_seven
 514974539	Salt.MR.hah9_of_le_2310
 1824362707	Salt.MR.hah9_of_primorial_le_2310
 725791008	Salt.MR.halaszIntegersChiPhi_holds
@@ -6916,7 +6880,6 @@ tyHash	name
 612478852	Salt.MR.hhead_supplier_trivial
 255163850	Salt.MR.hilbert_eigen_bound
 521453986	Salt.MR.horiz_edge_norm
-1186960759	Salt.MR.hreg_of_small_h
 2296328007	Salt.MR.hsieve_of_engine_of
 4111160356	Salt.MR.ht_A_inner
 2220248787	Salt.MR.ht_UA_bound
@@ -7261,7 +7224,6 @@ tyHash	name
 4191600371	Salt.MR.level_kill_budget
 2536508712	Salt.MR.level_kill_collected
 2331598284	Salt.MR.level_kill_collected_P1
-1348799001	Salt.MR.level_kill_exp
 3641207794	Salt.MR.level_kill_exponent
 3503302536	Salt.MR.line_integral_tsum_swap
 530268863	Salt.MR.line_moment_grade_low_width
@@ -7323,7 +7285,6 @@ tyHash	name
 2620505584	Salt.MR.logChowla2_epsFamily_of_flatDoor
 2544110415	Salt.MR.logChowla2_epsFamily_of_flatDoor_floor
 3822040555	Salt.MR.logChowla2_ineffective
-2886627690	Salt.MR.logChowla2_ineffective_v3_h
 867725201	Salt.MR.logChowla2_ineffective_v6_T0arm_of_sevenEighths
 636375171	Salt.MR.logChowla2_ineffective_v6_T0arm_of_standoff
 3069464571	Salt.MR.logChowla2_ineffective_v6_csarm_of_sevenEighths
@@ -7385,7 +7346,6 @@ tyHash	name
 1576366756	Salt.MR.log_calP_div_log_calQ
 2206911844	Salt.MR.log_calP_div_log_calQK
 1632642152	Salt.MR.log_chowla_aff_of_door_crowned
-590118196	Salt.MR.log_chowla_aff_of_door_crowned_unslotted
 3040646391	Salt.MR.log_chowla_aff_of_door_crowned_unslotted_g
 1338415447	Salt.MR.log_chowla_aff_of_door_crowned_unslotted_g12b
 943022196	Salt.MR.log_diff_ge
@@ -7401,7 +7361,6 @@ tyHash	name
 1913823224	Salt.MR.log_le_div_add_const_128
 1110806769	Salt.MR.log_le_div_exp_one
 3380970860	Salt.MR.log_le_log_natCast_add
-1312442319	Salt.MR.log_le_of_Jdef
 708614250	Salt.MR.log_le_of_below_floor
 1141402654	Salt.MR.log_le_of_le_Q83
 243225336	Salt.MR.log_le_of_le_arcDen
@@ -7462,7 +7421,6 @@ tyHash	name
 1889895841	Salt.MR.loglog_le_rpow
 1691822979	Salt.MR.loglog_mertens_slack
 3146830638	Salt.MR.loglog_mul_flatDesignBase_le_L
-3374241292	Salt.MR.loglog_sub_log_two_le
 3011838959	Salt.MR.logloglog_mono_of_le
 4234198751	Salt.MR.logloglog_two_X_nonneg
 1247055212	Salt.MR.logpow3_le_self_eventually
@@ -7492,7 +7450,6 @@ tyHash	name
 3944935536	Salt.MR.m4ChiRowGraded_small
 3492892926	Salt.MR.m4ChiRowGraded_small_L
 1470106761	Salt.MR.m4DecayGrade_factor_le_one
-2511499103	Salt.MR.m4DecayGrade_le_debit
 1035590373	Salt.MR.m4Demand_nonneg
 4216063904	Salt.MR.m4MrowChiEnd'_le_a2Mrow'
 1070225189	Salt.MR.m4MrowChiEnd'_le_a2Mrow'_L
@@ -7511,13 +7468,10 @@ tyHash	name
 4260983563	Salt.MR.m4VKdebit_spec
 1567808248	Salt.MR.m4W_mono
 2806493628	Salt.MR.m4Wnat_mono
-1780350292	Salt.MR.m4_arith_M0_window_lower
 2165419387	Salt.MR.m4_arith_M0_window_lower_rho
 3168360768	Salt.MR.m4_arith_M0_window_nonempty
 1246907993	Salt.MR.m4_arith_M0_window_nonempty_rho
-1511933164	Salt.MR.m4_arith_anchor_of_C1
 3834889729	Salt.MR.m4_arith_anchor_of_C1_rho
-1547525903	Salt.MR.m4_arith_anchor_of_C1_rho_L
 4108329048	Salt.MR.m4_arith_arm_of_gArm
 2248205261	Salt.MR.m4_arith_arm_of_gArmRho
 1426954815	Salt.MR.m4_arith_arm_of_shift
@@ -7565,7 +7519,6 @@ tyHash	name
 2358608746	Salt.MR.m4_arith_rs_ceiling_met_of_deltaH
 49178842	Salt.MR.m4_arith_rs_ceiling_met_rho
 1478525595	Salt.MR.m4_arith_rs_ceiling_met_rhoH
-4124843374	Salt.MR.m4_arith_rs_ceiling_met_rhoH_two
 1571410553	Salt.MR.m4_ball_weigh
 3422968704	Salt.MR.m4_bandTransport
 1722409757	Salt.MR.m4_band_of_joint
@@ -7795,7 +7748,6 @@ tyHash	name
 3073072524	Salt.MR.m4_closure_fuse_zero'_const_L_gk
 1702438463	Salt.MR.m4_closure_fuse_zero'_const_gk
 64274747	Salt.MR.m4_closure_fuse_zero'_const_nonneg_H_L_gk
-869412129	Salt.MR.m4_closure_fuse_zero'_const_nonneg_H_L_gk_ceiling
 2007007347	Salt.MR.m4_closure_fuse_zero'_const_nonneg_H_L_gk_ceiling_kwide
 2679832038	Salt.MR.m4_closure_fuse_zero'_const_nonneg_H_L_gk_ceiling_kwide_14
 2590657992	Salt.MR.m4_closure_fuse_zero'_const_nonneg_H_L_gk_ceiling_kwide_L
@@ -7857,7 +7809,6 @@ tyHash	name
 3474573548	Salt.MR.m4_doorL2_close_split_sq_gk_flatRoot_L
 769161986	Salt.MR.m4_doorL2_close_split_sq_gk_flatRoot_L_of_standoff
 2133165288	Salt.MR.m4_doorL2_grade_split
-2398068019	Salt.MR.m4_doorL2_socket_ceiling_at_sock
 1596471280	Salt.MR.m4_doorL2_supply_500_H
 4187754116	Salt.MR.m4_doorL2_supply_500_H_L_gk
 1454053548	Salt.MR.m4_doorL2_supply_500_H_of_blockQH
@@ -7895,14 +7846,12 @@ tyHash	name
 1524024951	Salt.MR.m4_freeBlockSup_of_chiSummed_L_gk
 1400437427	Salt.MR.m4_freeBlockSup_of_chiSummed_gk
 334998998	Salt.MR.m4_freeShiftBlock_at_AZ
-18815931	Salt.MR.m4_fuse_ceil_at_sock
 1963162407	Salt.MR.m4_fuse_gate4_at_sock
 634053922	Salt.MR.m4_fuse_hband_of_bandBase
 3909702392	Salt.MR.m4_fuse_hband_of_bandBase_gk
 983642427	Salt.MR.m4_fuse_hband_of_bandBase_graded
 1708994324	Salt.MR.m4_fuse_hband_of_bandBase_graded_gk
 1860582657	Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling
-984198509	Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist
 2647910659	Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_L
 27721699	Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_b9
 2540526926	Salt.MR.m4_fuse_hcap_of_capWS_L_gk_ceiling_khoist_cs_of_standoff
@@ -8222,10 +8171,6 @@ tyHash	name
 4161433390	Salt.MR.memSPunct_of_memS
 2917789635	Salt.MR.memS_congr
 825413163	Salt.MR.memS_dilate
-2816141225	Salt.MR.memS_dilate_door
-3760905980	Salt.MR.memS_dilate_door_L
-411417657	Salt.MR.memS_dilate_door_L_gk
-884626731	Salt.MR.memS_dilate_door_gk
 3859529846	Salt.MR.memS_dilate_of_lt
 2377916086	Salt.MR.memS_dilate_of_lt_bot
 3491738632	Salt.MR.memS_false_of_Qseq1_zero
@@ -8341,8 +8286,6 @@ tyHash	name
 3287281979	Salt.MR.mrtA4ii_high_M_sixteenth
 3682572901	Salt.MR.mrtA4ii_high_M_target
 1283470953	Salt.MR.mrtA4ii_high_M_target34
-4004568051	Salt.MR.mrtA5_epsilon_ceiling
-2175609275	Salt.MR.mrtA5_epsilon_ceiling34
 2681956811	Salt.MR.mrtA8
 2085634703	Salt.MR.mrtA8_mvt_step
 3520908154	Salt.MR.mrtA8_of_mvt
@@ -8392,10 +8335,8 @@ tyHash	name
 486114349	Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride_g12b_band
 3171326857	Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride_g12b_band_bU
 39820422	Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride_g12b_band_of_bU
-25410212	Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride_g12b_of_band
 4001858480	Salt.MR.mrtUniformityXiL2AffW_of_set_L
 2323922875	Salt.MR.mrtUniformityXiL2H_holds_flat
-2785759128	Salt.MR.mrtUniformityXiL2H_holds_flat_g
 1397838720	Salt.MR.mrtUniformityXiL2H_mono
 101848611	Salt.MR.mrtUniformityXiL2H_of_absWindowSqBound
 973211941	Salt.MR.mrtUniformityXiL2Set_holds_flat_floor
@@ -8417,7 +8358,6 @@ tyHash	name
 1693552644	Salt.MR.mrtUniformityXi_of_absWindowBound_twelve
 3171257838	Salt.MR.mrtUniformityXi_of_xiL2
 2810379524	Salt.MR.mrt_exponent_gap
-2052215739	Salt.MR.mrt_exponent_gap_at_Y
 3318594681	Salt.MR.mrt_middle_le_of_H0mrt
 1338421216	Salt.MR.mrt_tail_le_of_HplusStar
 1676172794	Salt.MR.mrt_tail_le_of_HplusStar70
@@ -8682,7 +8622,6 @@ tyHash	name
 3294489618	Salt.MR.offdiag_eq_hilbertS
 2782660748	Salt.MR.offdiag_finalC
 2584718963	Salt.MR.offdiag_finalC_low
-2598373532	Salt.MR.offdiag_int_bound
 1114468313	Salt.MR.offdiag_integral_eq
 4185450825	Salt.MR.offdiag_term_hilbert
 2305178705	Salt.MR.offdiag_widthA_eval
@@ -8715,7 +8654,6 @@ tyHash	name
 3791698689	Salt.MR.one_le_log_of_exp_le
 581597894	Salt.MR.one_le_log_of_three_le
 2819371140	Salt.MR.one_le_loglog_of_exp_le
-3135825553	Salt.MR.one_le_m4W
 315714066	Salt.MR.one_le_normalized_of_mem_TsetGr
 1860160723	Salt.MR.one_le_normalized_pow
 3774085226	Salt.MR.one_le_of_hArcDen
@@ -8751,7 +8689,6 @@ tyHash	name
 1055864233	Salt.MR.pair_cpow_a
 506360597	Salt.MR.pair_phase_conj
 1968042160	Salt.MR.pairwise_disjoint_farShell
-3778586707	Salt.MR.parseval_a3_join
 2151771048	Salt.MR.parseval_bound_of_propA3_shape
 64152439	Salt.MR.parseval_dpolyA_terms_of_propA3_shape
 1536989809	Salt.MR.parseval_insert_error
@@ -8829,7 +8766,6 @@ tyHash	name
 925166512	Salt.MR.planch_bilinear_leC
 1217358893	Salt.MR.plog_drift_loglog
 225594808	Salt.MR.plog_drift_logloglog
-1410743432	Salt.MR.plog_floor_clears_gate
 2484631977	Salt.MR.plog_floor_nonreal
 490418248	Salt.MR.plog_floor_real
 201812161	Salt.MR.plog_inner_log
@@ -8885,7 +8821,6 @@ tyHash	name
 4210519919	Salt.MR.pretDist_triangle
 3893364759	Salt.MR.pretFloorShape_le_of_le
 1158954469	Salt.MR.pretFloorShape_quarter_at_pow
-1757406469	Salt.MR.pretFloorShape_quarter_sq
 1646049514	Salt.MR.pretentious_pointwise_triangle
 3061737711	Salt.MR.price_at_constPool
 2415304642	Salt.MR.price_at_constPool_socket
@@ -8918,7 +8853,6 @@ tyHash	name
 2570448007	Salt.MR.primeWindow_nonneg
 785106780	Salt.MR.primeWindow_sub
 2601995107	Salt.MR.prime_contour_decay
-3410707693	Salt.MR.prime_contour_decay_frozen
 1719075602	Salt.MR.prime_dvd_bandProd_iff
 345991793	Salt.MR.prime_of_mem_factorization_support
 4059746907	Salt.MR.prime_power_discard
@@ -8975,7 +8909,6 @@ tyHash	name
 3266657083	Salt.MR.pt_facts
 386357867	Salt.MR.q_one_in_range
 3676019024	Salt.MR.qgraded_drift_price_le
-3199787231	Salt.MR.quality_gate_threshold
 1491807641	Salt.MR.r5L_one_le_log_of_three_le
 1491807641	Salt.MR.r5_one_le_log_of_three_le
 3169626261	Salt.MR.ramCopTail_eq_zero_of_blockSupport
@@ -9173,7 +9106,6 @@ tyHash	name
 1119096498	Salt.MR.renormalise
 1956781245	Salt.MR.renormalise_aux
 4032780862	Salt.MR.renormalise_aux_zero
-3599876284	Salt.MR.renormalise_error_logpower_stronger
 977359730	Salt.MR.renormalise_hyx_of_mrtT0
 1334920545	Salt.MR.renormalise_shifted
 384247249	Salt.MR.rep_truncated
@@ -9529,7 +9461,6 @@ tyHash	name
 635283624	Salt.MR.s15ArmH_log_le_L
 2674133946	Salt.MR.s15ArmH_log_le_g
 3465560366	Salt.MR.s15ArmH_log_le_g12b
-1040001901	Salt.MR.s15ArmH_log_le_g14
 1421161062	Salt.MR.s15ArmH_rho
 4222047898	Salt.MR.s15Arm_le_of_regime
 42170492	Salt.MR.s15Arm_log_le
@@ -9791,7 +9722,6 @@ tyHash	name
 1543556069	Salt.MR.seamAnn_inter_seamBall_center_le
 464792787	Salt.MR.seamAnn_inter_seamBall_eq_empty
 1129191684	Salt.MR.seamAnn_inter_seamBall_subset_pair
-2371350215	Salt.MR.seamAnn_subset_Mrange_window
 3804875797	Salt.MR.seamCoefWLevels_of_global
 3612966191	Salt.MR.seamCoefWS_levels_of_global
 3720436636	Salt.MR.seamCoefWS_of_seamCoefW
@@ -9803,7 +9733,6 @@ tyHash	name
 3512264113	Salt.MR.seamCoeff_one_eq_one
 4248435906	Salt.MR.seamGateR_nonneg
 1914224812	Salt.MR.seamGateRstar2_nonneg
-4109535776	Salt.MR.seamGateRstar_le_two_mul
 1333699102	Salt.MR.seamGateRstar_nonneg
 539789204	Salt.MR.seamRad_lt_seamT0
 1647263798	Salt.MR.seamRad_nonneg
@@ -9832,7 +9761,6 @@ tyHash	name
 1042624596	Salt.MR.seam_double_ftc
 2459301334	Salt.MR.seam_gate_of_nonempty
 178993562	Salt.MR.seam_gate_of_nonempty_nat
-472396296	Salt.MR.seam_gate_package
 1559423754	Salt.MR.seam_gate_star2_of_nonempty
 22896240	Salt.MR.seam_gate_star2_package
 2688328827	Salt.MR.seam_gate_star_of_nonempty
@@ -9940,7 +9868,6 @@ tyHash	name
 539483180	Salt.MR.socketBlock_kusmin
 3904826255	Salt.MR.socketBlock_secondDeriv
 3232705739	Salt.MR.socketBlock_secondDeriv_gen
-3452625161	Salt.MR.socketBlock_strip
 4012698812	Salt.MR.socketFrame_facts
 1497017301	Salt.MR.socketLogFrame_facts
 3920546532	Salt.MR.socket_block_strip
@@ -10193,7 +10120,6 @@ tyHash	name
 2018366854	Salt.MR.t0d_P_le
 1929100470	Salt.MR.t0d_decay_eq
 1958694286	Salt.MR.t0d_dilGap_le
-4254052985	Salt.MR.t0d_envelope_decay
 2616010808	Salt.MR.t0d_err_le
 437249402	Salt.MR.t0d_far_le
 1822156821	Salt.MR.t0datum_grade_of_fit
@@ -10274,7 +10200,6 @@ tyHash	name
 24751666	Salt.MR.thm_a2_spine_chiSummed
 3823229788	Salt.MR.three_four_one_LFunction
 684337050	Salt.MR.three_le_of_one_lt_log
-994672687	Salt.MR.three_le_of_sqrt_le
 708499490	Salt.MR.three_mul_div_le
 1298811695	Salt.MR.three_mul_lt
 922077895	Salt.MR.threshold_le_sum_inv_of_mem
@@ -10314,7 +10239,6 @@ tyHash	name
 1319166509	Salt.MR.twisted_zfree_of_margin
 2852277490	Salt.MR.twoWindow_mass_le
 1521749355	Salt.MR.two_arcDen_le_of_arcFloor
-4244245315	Salt.MR.two_le_H83
 3792510965	Salt.MR.two_le_arcDen
 3103840152	Salt.MR.two_le_calE_door
 357527575	Salt.MR.two_le_calE_door_L
@@ -11002,7 +10926,6 @@ tyHash	name
 1080458962	Salt.Maynard.inv_totient_le_sum_antidiag
 1381346298	Salt.Maynard.k172_ge_two
 3284759745	Salt.Maynard.k18_eq_k19_k172
-4174397842	Salt.Maynard.k18_ge_five
 1945620300	Salt.Maynard.k19_add_one_le_k18
 1491140972	Salt.Maynard.k19_ge_four
 1799556510	Salt.Maynard.kSieveIndex_card_le
@@ -13136,7 +13059,6 @@ tyHash	name
 1654271932	Salt.TwinBar.corr2_witness_budget
 3807903163	Salt.TwinBar.corrWindow_box
 1763429444	Salt.TwinBar.cs_bound_ignores_constraint
-2737683310	Salt.TwinBar.enlarged_ceiling_ge_two
 1217099296	Salt.TwinBar.filter_dvd_eq_image
 4060225550	Salt.TwinBar.fourBar_holds
 2362687685	Salt.TwinBar.four_bar

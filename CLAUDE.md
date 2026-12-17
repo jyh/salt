@@ -97,7 +97,7 @@ fleet-wide, stale-reaped) and caps `LEAN_NUM_THREADS`; this `lake` has no `-j`, 
 pool IS the job pool.
 
 ```sh
-../saltbuild.sh                     # full build of this repo (kernel-checks everything)
+../saltbuild.sh                     # full build of the Salt library (kernel-checks every module under Salt/; SaltC1 has its own workflow)
 ../saltbuild.sh Salt.Brun.Foo       # targeted build — PREFER THIS while iterating
 ../saltbuild.sh Scratch.lean        # audit run for #print axioms (don't commit Scratch.lean)
 ../saltbuild.sh --fetch update      # `lake update`, under the build lock: NEVER run it bare
