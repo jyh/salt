@@ -38,6 +38,7 @@ import Salt.MR.GatedWitnesses
 import Salt.MR.JointWitnesses
 import Salt.MR.JointWitnessesSide
 import Salt.MR.JointWitnessesTower
+import Salt.MR.JointWitnessesField
 import Salt.MR.DoorRowCarriedWitness
 import Salt.MR.DoorRowCarriedSiblings
 import Salt.MR.DoorRowCarriedPoolW
@@ -50,6 +51,7 @@ import Salt.Maynard.FreeWitnesses
 import Salt.MR.FreeWitnessesRamp
 import Salt.MR.FreeWitnessesNested
 import Salt.MR.FreeWitnessesGrade
+import Salt.MR.FreeWitnessesMoment
 import Salt.MR.T0RegisterEmpty
 import Salt.MR.SievedDoorSqLW
 import Salt.MR.DoorFuseFrameKill
