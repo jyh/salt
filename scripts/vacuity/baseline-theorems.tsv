@@ -3561,7 +3561,6 @@ tyHash	name
 3290625075	Salt.HB.contB3_efShiftBound
 1142905382	Salt.HB.contB3_efT0
 936359586	Salt.HB.contB3_logQT
-3826066583	Salt.HB.contB3_log_comp
 2500857028	Salt.HB.contB3_logqu
 3454250341	Salt.HB.cont_efH
 1367322172	Salt.HB.cont_efShiftB
@@ -4269,7 +4268,6 @@ tyHash	name
 850459063	Salt.HB.t3f_fiberB_card
 1919087606	Salt.HB.t3f_fiberB_subset
 3925933184	Salt.HB.t3f_left_le
-4060946729	Salt.HB.t3f_odd_of_dvd
 1018329788	Salt.HB.t3f_routeA_sum
 3120315540	Salt.HB.t3f_routeB_sum
 1482150115	Salt.HB.t3f_summand_cap
@@ -6828,9 +6826,7 @@ tyHash	name
 2607514048	Salt.MR.h_ceiling_gate
 3920935785	Salt.MR.h_ceiling_gate_band
 3334651109	Salt.MR.h_ceiling_transfer
-539226277	Salt.MR.h_le_1096_of_hh7
 1676336116	Salt.MR.h_le_1202604_of_hh14
-4130789411	Salt.MR.h_le_8103_of_hh9
 882900333	Salt.MR.h_le_exp_fourteen
 3726223981	Salt.MR.h_le_exp_seven
 514974539	Salt.MR.hah9_of_le_2310
@@ -8102,7 +8098,6 @@ tyHash	name
 3117866656	Salt.MR.m4_second_road_L2_gk_flatRoot_L
 2395906712	Salt.MR.m4_second_road_L2_gk_flatRoot_L_of_standoff
 2001497053	Salt.MR.m4_second_road_rs_ceiling
-2001497053	Salt.MR.m4_second_road_rs_ceiling_L
 2185754623	Salt.MR.m4_sieve_insert
 4181378868	Salt.MR.m4_sieve_insert_liouChi
 3164980084	Salt.MR.m4_sieve_insert_liouville
@@ -9394,8 +9389,6 @@ tyHash	name
 716760742	Salt.MR.s13CapGrid_q_logX_LH_L
 590336638	Salt.MR.s13CapGrid_q_logX_LH_b9
 55576836	Salt.MR.s13CapGrid_twoj_le_H
-854298494	Salt.MR.s13CapGrid_twoj_le_H_LH_L
-2310859399	Salt.MR.s13CapGrid_twoj_le_H_LH_b9
 3783808656	Salt.MR.s13GK_pos
 1471045699	Salt.MR.s13_H83_le
 2536008150	Salt.MR.s13_KS_gate
@@ -11160,7 +11153,6 @@ tyHash	name
 403795508	Salt.Maynard.phiSq_tail_tight
 319550660	Salt.Maynard.phiSq_tail_tightW
 3965348638	Salt.Maynard.pow_Omega_le_of_rough
-3965348638	Salt.Maynard.pow_Omega_le_of_rough'
 2553299803	Salt.Maynard.pow_succ_omega_eq
 1272184131	Salt.Maynard.pp2Term_prime
 2120664262	Salt.Maynard.pp2Term_prime_sq
@@ -11436,7 +11428,6 @@ tyHash	name
 1911014126	Salt.MaynardK.T_eq_coeffM_getD
 3315047183	Salt.MaynardK.absInn_le_pas_gen
 3315047183	Salt.MaynardK.absInn_le_pas_gen_s2
-1663282967	Salt.MaynardK.abs_pow_sub_pow_le_unit
 1261937503	Salt.MaynardK.absorbG
 2485752095	Salt.MaynardK.absorb_g
 2116522107	Salt.MaynardK.badpair_bound
@@ -11524,7 +11515,6 @@ tyHash	name
 950420782	Salt.MaynardK.mv_J_split_gen
 675521578	Salt.MaynardK.mv_J_split_gen_of
 3277086437	Salt.MaynardK.mv_J_split_of_gen
-209758843	Salt.MaynardK.one_sub_prod_le_sum
 3997446686	Salt.MaynardK.pow_split_g
 1326229019	Salt.MaynardK.prod_update_eq
 2012332701	Salt.MaynardK.qdiag_bridge_gen
@@ -12588,7 +12578,6 @@ tyHash	name
 1045659416	Salt.SW.rpow_neg_quarter_sq
 2830229158	Salt.SW.rpow_one_sub_le_exp
 3293093503	Salt.SW.rpow_pow_nat
-3293093503	Salt.SW.rpow_pow_nat'
 324284730	Salt.SW.rpow_step_five_quarter
 990171379	Salt.SW.rpow_step_half
 2660125449	Salt.SW.rpow_step_three_halves

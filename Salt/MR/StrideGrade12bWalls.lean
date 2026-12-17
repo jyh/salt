@@ -85,7 +85,7 @@ theorem s15_sel''_L_witness_flat_charge_g12b {A : ℝ} (hA : 26 ≤ A) {Cg δ₀
 
 /-- `s15ArmH_log_le_g` at `2^12` and cap 9 (`s15ArmH_log_le_g12b`) — NUMERAL-LIFT (census band 3
 row 17): `hh7 : log h ≤ 7 ↦ hh9 : log h ≤ 9` and `hδpin` at `838400 * 2 ^ 12`; conclusion unchanged.
-BODY: the source's with `c = 2^12·h²`: `h ≤ 8103` from `h_le_8103_of_hh9`, `hcb : 2^12·h² ≤
+BODY: the source's with `c = 2^12·h²`: `h ≤ 8103` from `h_le_8103_of_log_le_nine`, `hcb : 2^12·h² ≤
 268937662464` (`= 4096·8103²`, exact) weakened to the supplier's `2961933067911168`, `hlogc :
 log (2^12·h²) ≤ 27` (`12·log 2 + 18 = 26.32`) weakened to `36`, and the supplier
 `s15Arm_log_le_scaled_g ↦ s15Arm_log_le_scaled_g14` (landed; its binders hold by `linarith`).  The
@@ -98,7 +98,7 @@ theorem s15ArmH_log_le_g12b {h : ℕ} (hh : 0 < h) (hh9 : Real.log (h : ℝ) ≤
       ≤ Real.log ((ω : ℕ) : ℝ) + Real.log (h : ℝ) + ((Hhi : ℕ) : ℝ) / 10 ^ 20 := by
   have hh1R : (1 : ℝ) ≤ (h : ℝ) := by exact_mod_cast hh
   have hc1 : (1 : ℝ) ≤ (2 : ℝ) ^ 12 * (h : ℝ) ^ 2 := by nlinarith [hh1R]
-  have h8103 : (h : ℝ) ≤ 8103 := by exact_mod_cast h_le_8103_of_hh9 hh hh9
+  have h8103 : (h : ℝ) ≤ 8103 := by exact_mod_cast Entropy.Chowla.h_le_8103_of_log_le_nine hh hh9
   have hcb0 : (2 : ℝ) ^ 12 * (h : ℝ) ^ 2 ≤ 268937662464 := by nlinarith [hh1R, h8103]
   have hcb : (2 : ℝ) ^ 12 * (h : ℝ) ^ 2 ≤ 2961933067911168 := by linarith
   have hlogc0 : Real.log ((2 : ℝ) ^ 12 * (h : ℝ) ^ 2) ≤ 27 := by
@@ -203,7 +203,8 @@ theorem s15_sel''_L_gk_witness_flat_wide_g12b {A : ℝ} (hA : 26 ≤ A) (Klev : 
 /-- `s15_sel''_L_gk_witness_flat_bumped_win_h_g` at `2^12` and cap 9
 (`s15_sel''_L_gk_witness_flat_bumped_win_h_g12b`) — SUPPLIER-SWAP (census band 3 row 19):
 `hh7 ↦ hh9`, `hδb` at `838400 * 2 ^ 11 ↦ 838400 * 2 ^ 12`; suppliers
-`s15_sel''_L_gk_witness_flat_wide_g12b`, the converter `h_le_1096_of_hh7 ↦ h_le_8103_of_hh9`, and
+`s15_sel''_L_gk_witness_flat_wide_g12b`, the converter
+`h_le_1096_of_log_le_seven ↦ h_le_8103_of_log_le_nine`, and
 the bump `flatDoorM_bfloor_bump_g ↦ flatDoorM_bfloor_bump_g12` (landed; its `c ≤ 1202604` by
 `le_trans`, `8103 ≤ 1202604`).  The bridge `1/(2^32·h²) ≤ 1/(838400·2^12·h²)` is the source's
 (`838400·4096 = 3434086400 ≤ 2^32`).  BODY otherwise verbatim. -/
@@ -220,7 +221,7 @@ theorem s15_sel''_L_gk_witness_flat_bumped_win_h_g12b {A : ℝ} (hA : 162 ≤ A)
     (hhi : Real.log (Real.log ((R.Hhi : ℕ) : ℝ)) ≤ 2 * Real.exp (3.2 * A / 2)) :
     S15Sel''_L_gk Klev Cg δ₀ Ct (doorRhoOfDelta (s12DeltaSock δ₀ K)) x₀ Mfl R (flatDoorM A) := by
   exact s15_sel''_L_gk_witness_flat_wide_g12b (flat162_ge_26 hA) Klev hKle hh
-    (h_le_8103_of_hh9 hh hh9) hh9 hδ
+    (Entropy.Chowla.h_le_8103_of_log_le_nine hh hh9) hh9 hδ
     (by
       have h1 : (0 : ℝ) < (h : ℝ) ^ 2 := by
         have : (1 : ℝ) ≤ (h : ℝ) := by exact_mod_cast hh
@@ -228,7 +229,8 @@ theorem s15_sel''_L_gk_witness_flat_bumped_win_h_g12b {A : ℝ} (hA : 162 ≤ A)
       have : (1 : ℝ) / (2 ^ 32 * (h : ℝ) ^ 2) ≤ 1 / (838400 * 2 ^ 12 * (h : ℝ) ^ 2) := by
         rw [div_le_div_iff₀ (by positivity) (by positivity)]; nlinarith [h1]
       linarith [hδb] : (1 : ℝ) / (2 ^ 32 * (h : ℝ) ^ 2) ≤ δ₀) hK hKb hCt hCtb
-    (flatDoorM_bfloor_bump_g12 hh (le_trans (h_le_8103_of_hh9 hh hh9) (by norm_num)) hA hδ hδb hCg)
+    (flatDoorM_bfloor_bump_g12 hh
+      (le_trans (Entropy.Chowla.h_le_8103_of_log_le_nine hh hh9) (by norm_num)) hA hδ hδb hCg)
     hMfl hx0win heps hlo hhi
 
 end Salt.MR
