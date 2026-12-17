@@ -915,7 +915,7 @@ theorem psiDefect_norm_le_envelope {q : ℕ} [NeZero q] (χ : DirichletCharacter
 
 /-- `x ↦ log (g x)` is continuous on `s` when `g` is continuous on `s` (`hg`) and never vanishes
 there (`h0`): `Real.continuousOn_log.comp`. -/
-private lemma cont_log_comp {s : Set ℝ} {g : ℝ → ℝ} (hg : ContinuousOn g s)
+lemma cont_log_comp {s : Set ℝ} {g : ℝ → ℝ} (hg : ContinuousOn g s)
     (h0 : ∀ x ∈ s, g x ≠ 0) : ContinuousOn (fun x => Real.log (g x)) s :=
   Real.continuousOn_log.comp hg (fun x hx => by simpa using h0 x hx)
 

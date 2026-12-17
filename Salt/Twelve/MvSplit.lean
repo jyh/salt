@@ -613,27 +613,6 @@ lemma ic_list_sum_map_sub {γ : Type*} (L : List γ) (f g : γ → ℝ) :
   | nil => simp
   | cons a L ih => simp only [List.map_cons, List.sum_cons]; rw [← ih]; ring
 
-/-- For `A, B ∈ [0,1]`, `|Aⁿ − Bⁿ| ≤ n·|A − B|`. -/
-private lemma abs_pow_sub_pow_le_unit {A B : ℝ} (hA0 : 0 ≤ A) (hA1 : A ≤ 1)
-    (hB0 : 0 ≤ B) (hB1 : B ≤ 1) (n : ℕ) : |A ^ n - B ^ n| ≤ n * |A - B| := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      have hBn : |B ^ n| ≤ 1 := by
-        rw [abs_of_nonneg (pow_nonneg hB0 n)]; exact pow_le_one₀ hB0 hB1
-      have hAle : |A| ≤ 1 := by rw [abs_of_nonneg hA0]; exact hA1
-      have key : A ^ (n + 1) - B ^ (n + 1) = A * (A ^ n - B ^ n) + (A - B) * B ^ n := by ring
-      calc |A ^ (n + 1) - B ^ (n + 1)|
-          = |A * (A ^ n - B ^ n) + (A - B) * B ^ n| := by rw [key]
-        _ ≤ |A * (A ^ n - B ^ n)| + |(A - B) * B ^ n| := abs_add_le _ _
-        _ = |A| * |A ^ n - B ^ n| + |A - B| * |B ^ n| := by rw [abs_mul, abs_mul]
-        _ ≤ 1 * ((n : ℝ) * |A - B|) + |A - B| * 1 := by
-              apply add_le_add
-              · exact mul_le_mul hAle ih (abs_nonneg _) (by norm_num)
-              · exact mul_le_mul_of_nonneg_left hBn (abs_nonneg _)
-        _ = ((n : ℝ) + 1) * |A - B| := by ring
-        _ = ((n + 1 : ℕ) : ℝ) * |A - B| := by push_cast; ring
-
 /-! ## The relative one-dimensional inner-sum estimate
 
 Truncation of `Salt.Twelve.inner_sum_estimate` (`MvJ.lean`, `private`): the
@@ -1771,7 +1750,7 @@ private lemma mjs_T2_rel (W' : ℕ) (hW' : Squarefree W') (hpos : 0 < W')
 /-! ### The 4-dim g→φ gap -/
 
 /-- For `aᵢ ∈ [0,1]`, `1 − ∏aᵢ ≤ ∑(1 − aᵢ)`. -/
-private lemma mjs_one_sub_prod_le_sum {ι : Type*} (s : Finset ι) (a : ι → ℝ)
+lemma mjs_one_sub_prod_le_sum {ι : Type*} (s : Finset ι) (a : ι → ℝ)
     (ha : ∀ i ∈ s, 0 ≤ a i ∧ a i ≤ 1) :
     1 - ∏ i ∈ s, a i ≤ ∑ i ∈ s, (1 - a i) := by
   classical

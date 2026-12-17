@@ -3561,7 +3561,6 @@ tyHash	name
 3290625075	Salt.HB.contB3_efShiftBound
 1142905382	Salt.HB.contB3_efT0
 936359586	Salt.HB.contB3_logQT
-3826066583	Salt.HB.contB3_log_comp
 2500857028	Salt.HB.contB3_logqu
 3454250341	Salt.HB.cont_efH
 1367322172	Salt.HB.cont_efShiftB
@@ -11154,7 +11153,6 @@ tyHash	name
 403795508	Salt.Maynard.phiSq_tail_tight
 319550660	Salt.Maynard.phiSq_tail_tightW
 3965348638	Salt.Maynard.pow_Omega_le_of_rough
-3965348638	Salt.Maynard.pow_Omega_le_of_rough'
 2553299803	Salt.Maynard.pow_succ_omega_eq
 1272184131	Salt.Maynard.pp2Term_prime
 2120664262	Salt.Maynard.pp2Term_prime_sq
@@ -11430,7 +11428,6 @@ tyHash	name
 1911014126	Salt.MaynardK.T_eq_coeffM_getD
 3315047183	Salt.MaynardK.absInn_le_pas_gen
 3315047183	Salt.MaynardK.absInn_le_pas_gen_s2
-1663282967	Salt.MaynardK.abs_pow_sub_pow_le_unit
 1261937503	Salt.MaynardK.absorbG
 2485752095	Salt.MaynardK.absorb_g
 2116522107	Salt.MaynardK.badpair_bound
@@ -11518,7 +11515,6 @@ tyHash	name
 950420782	Salt.MaynardK.mv_J_split_gen
 675521578	Salt.MaynardK.mv_J_split_gen_of
 3277086437	Salt.MaynardK.mv_J_split_of_gen
-209758843	Salt.MaynardK.one_sub_prod_le_sum
 3997446686	Salt.MaynardK.pow_split_g
 1326229019	Salt.MaynardK.prod_update_eq
 2012332701	Salt.MaynardK.qdiag_bridge_gen
