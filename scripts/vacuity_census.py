@@ -75,7 +75,12 @@ LIMITS = """LIMITS (printed with every verdict):
     another inhabited one). An empty data type of any other origin (an inductive with no constructor,
     a structure whose only proof hides inside a function field) is unseen.
   - "Used" is not "satisfiable": a vacuous theorem used by another vacuous theorem passes Tier B;
-    Tier A cuts that chain at the bundles.
+    Tier A cuts that chain at the bundles, and only there. A hypothesis whose head, read after its
+    leading data binders, is not a bundle (a relation on the theorem's own binders, a connective,
+    an analytic premise, a filter predicate), or that carries its own premise (`∀ x, P x → B x`),
+    is gated by no tier, for a new theorem as for a baselined one: Tier B asks only for a use, and
+    a use may pass the hypothesis on. (`∀ q, B q` with `B` a bundle IS read, as a use of `B`; the
+    report-only gated arm lists a bundle reached behind a premise or a connective.)
   - Tier A reads a hypothesis's HEAD (after leading data binders): two satisfiable bundles that are
     jointly empty (`B₁ x ∧ B₂ x`) pass; that case stays with review.
   - A refutation matches only by its own data binders (wildcards) and equal closed arguments; an
@@ -90,6 +95,16 @@ LIMITS = """LIMITS (printed with every verdict):
   - Bundles are `Salt` definitions, structures and classes whose type ends in `Prop`, and `Salt`
     structures and classes with a proof field; a `Prop` inductive that is not a structure is not
     counted, and a proof-carrying structure has no refutation form (`IsEmpty S` is not read).
+  - A premise INSIDE a theorem's conclusion (`∃ c, ∀ x, x < 0 → …`) is not a hypothesis: Tier B reads
+    only the statement's leading `∀`-telescope (with the unfolding above), so a premise under a leading
+    `∃` or `∧` is closed to it. When that premise's head is a `Salt` bundle reached by the nested arm's
+    walk (a leading `∃`, a top-level `∧`, data binders below them), that arm lists the bundle,
+    report-only; Tier A gates it only if it also has a binder use. Otherwise (a premise whose head is
+    not a bundle, as an inequality or an arithmetic residual, or one under `∨`, `↔` or a dependent
+    `Prop` binder), NO arm reads it, and an unsatisfiable one passes. Planted as a pair:
+    `vacPlant_conclArith` (inside, no arm) and `vacPlant_conclArithTop` (the same premise at the head
+    of the statement: RED B). SpineFinal's `log_chowla_two_final(_xi)` carry one: superseded, used by
+    no Lean declaration, and recorded as #249 in `docs/blueprints/flags.md` and in the flagship ERRATA.
   - Generated theorems are not censused: `congr_simp`, `hcongr_<n>`, a constructor's `inj`, `injEq`
     and `sizeOf_spec`, a definition's equation lemmas, and structure projections.
   - The statement hash is `Expr.hash`, 32 bits: a renamed constant inside a statement changes it; a
@@ -532,19 +547,22 @@ def cmd_baseline(a) -> int:
 # The DESIGNED verdicts of the plants, written before any run (scripts/vacuity/Plants.lean.in).
 PLANT_NEW = {"vacPlant_orphan", "vacPlant_witnessed", "vacPlant_exampleOnly", "vacPlant_renamed",
              "vacPlant_changed", "vacPlant_privOrphan", "vacPlant_subOrphan", "vacPlant_hidden",
-             "vacPlant_strOrphan", "vacPlant_abbrev", "vacPlant_let", "vacPlant_chain"}
+             "vacPlant_strOrphan", "vacPlant_abbrev", "vacPlant_let", "vacPlant_chain", "vacPlant_conclArithTop"}
 PLANT_EXPECT = {
     "red_b": {"vacPlant_orphan", "vacPlant_exampleOnly", "vacPlant_changed", "vacPlant_privOrphan",
               "vacPlant_subOrphan", "vacPlant_hidden", "vacPlant_strOrphan", "vacPlant_abbrev", "vacPlant_let",
-              "vacPlant_chain"},
+              "vacPlant_chain",
+              # the premise of vacPlant_conclArith at the head of the statement: Tier B reads it
+              "vacPlant_conclArithTop"},
     "red_a1": {"VacBunOpen", "VacBunOr", "VacStrEmpty", "VacBunStrOnly", "VacPStr", "VacBunMoved", "VacStrSub"},
     "red_a2": {"VacBunRef": 2, "VacBunEmpty": 1, "VacBunImp": 1, "VacBunNe": 3, "VacBunTri": 1, "VacBunU": 1},
     "class": {"vacPlant_orphan": "H", "vacPlant_subOrphan": "SUB", "vacPlant_hidden": "H",
               "vacPlant_privOrphan": "H", "vacPlant_witnessed": "H", "vacPlant_strOrphan": "STR",
               "vacBun_strInh": "STR", "vacPlant_abbrev": "H", "vacPlant_let": "H", "vacPlant_chain": "H",
-              "vacPlant_strSub": "STR", "vacBun_refStr": "STR", "vacPlant_deep8": "H"},
+              "vacPlant_strSub": "STR", "vacBun_refStr": "STR", "vacPlant_deep8": "H",
+              "vacPlant_conclArithTop": "H"},
     "hidden": {"vacPlant_hidden": 2, "vacPlant_abbrev": 2, "vacPlant_let": 1, "vacPlant_orphan": 0,
-               "vacPlant_chain": 2, "vacPlant_deep8": 2},
+               "vacPlant_chain": 2, "vacPlant_deep8": 2, "vacPlant_conclArithTop": 0},
     "absent": {"vacPlant_closed", "vacPlant_ref", "vacPlant_witnessed_w", "vacBun_satInh", "vacBun_imp",
                "vacBun_exInh", "vacBun_orInh",
                # a binder of an INHABITED proof-carrying structure is data
@@ -556,6 +574,9 @@ PLANT_EXPECT = {
                "vacPlant_strNe", "vacStrNe_nonempty", "vacPlant_strInh",
                # behind a chain of 9 definitions the telescope stops (round 4): no hypothesis is read
                "vacPlant_deep9",
+               # an unsatisfiable arithmetic premise inside the conclusion (no bundle): closed to Tier B,
+               # no arm reads it (a declared gap, LIMITS; its sibling vacPlant_conclArithTop is RED B)
+               "vacPlant_conclArith",
                # an ∃ over a TYPE with the antecedent's binder typed by that witness: read in scope, no FAIL row
                "vacPlant_nestedFvar", "vacPlant_gatedFvar"},
     "uses": {"vacPlant_witnessed": 1, "vacPlant_exampleOnly": 0},

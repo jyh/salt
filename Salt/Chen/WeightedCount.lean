@@ -328,7 +328,7 @@ Composes `triple_count_le_pairSum` (the landed Fubini+projection reduction) with
 statement does not say so: wherever `weightedPairSum > 0` a large enough `K` satisfies it,
 and where the pair set is empty it reads `tripleSum ≤ 0`, which holds with no PNT (O114; the
 O114 FREE CLASS entry of `docs/blueprints/flags.md`).  A proof that needs ONE `K` for every
-point uses `count_bound_uniformK` (`CountAtOp3.lean` §A), which takes `K` as a hypothesis. -/
+point uses `count_bound_uniformK` (`CountAtOp3.lean`), which takes `K` as a hypothesis. -/
 theorem tripleSum_le_weighted_pairSum {x z y : ℕ}
     (hLval4 : 4 ≤ Real.log (Lval x y)) :
     ∃ K : ℝ, 0 ≤ K ∧
