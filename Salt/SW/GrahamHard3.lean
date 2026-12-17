@@ -1672,12 +1672,6 @@ theorem sum_sum_errLower_le : ∃ C : ℝ, 0 < C ∧ ∀ z : ℕ, 1 ≤ z → �
     _ = 10 * C * (z : ℝ) ^ (1/2 : ℝ) * (Q ^ (1/2 : ℝ) * Q) := by ring
     _ = 10 * C * (z : ℝ) ^ (1/2 : ℝ) * Q ^ (3/2 : ℝ) := by rw [hQ32]
 
-/-- `(x ^ q) ^ k = x ^ (q · k)` for `0 ≤ x` (`hx`), a real exponent `q` and a natural `k`:
-`Real.rpow_natCast`, then `Real.rpow_mul`. -/
-private lemma rpow_pow_nat' {x : ℝ} (hx : 0 ≤ x) (q : ℝ) (k : ℕ) :
-    (x ^ q) ^ k = x ^ (q * (k : ℝ)) := by
-  rw [← Real.rpow_natCast (x ^ q) k, ← Real.rpow_mul hx]
-
 /-- **H7e-4 (the `g`-tail).** `Σ_{g ≤ X} g^{−3/2} ≤ 3` — the `g = 1` term plus the
 telescoped tail `2·(1 − X^{−1/2}) ≤ 2`.
 

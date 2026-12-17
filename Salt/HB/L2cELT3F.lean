@@ -181,13 +181,6 @@ lemma t3f_totient_ratio {P w : ℕ} (hP : P.Prime) (hw : w = 1 ∨ IsPrimePow w)
     _ = (81 / 16 : ℝ) := by norm_num
     _ ≤ (729 / 64 : ℝ) := by norm_num
 
-/-- Divisors of odd numbers are odd. -/
-lemma t3f_odd_of_dvd {d m : ℕ} (hdm : d ∣ m) (hm : ¬ 2 ∣ m) : Odd d := by
-  rcases Nat.even_or_odd d with he | ho
-  · obtain ⟨t, rfl⟩ := he
-    exact absurd (Dvd.dvd.trans ⟨t, by ring⟩ hdm) hm
-  · exact ho
-
 open Classical in
 /-- **Route-A fiber subset.**  The `(w, P)`-fiber (`w ≤ z^{1/4}`) lands in the `Zz`-sifted base
     set at `(d₁, d₂) = (P, w)`: the `n`-cofactor is the χ=−1 prime `n₋ = v ≥ z`, the `n+2`
@@ -264,8 +257,8 @@ lemma t3f_fiberA_card (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : 
       ⟨nPlus χ (n₀ + 2), by rw [mul_comm]; exact eq_nPlus_mul_nMinus χ hsq (by omega) hcopq2⟩
     have hPpos : 0 < nPlus χ n₀ := nPlus_pos χ n₀
     have hwpos : 0 < nMinus χ (n₀ + 2) := nMinus_pos χ (n₀ + 2)
-    have ho1 : Odd (nPlus χ n₀) := t3f_odd_of_dvd hPdvd hodd'
-    have ho2 : Odd (nMinus χ (n₀ + 2)) := t3f_odd_of_dvd hwdvd hodd2
+    have ho1 : Odd (nPlus χ n₀) := t2_odd_of_dvd hPdvd hodd'
+    have ho2 : Odd (nMinus χ (n₀ + 2)) := t2_odd_of_dvd hwdvd hodd2
     have hP2 : ¬ 2 ∣ nPlus χ n₀ := fun h => hodd' (h.trans hPdvd)
     have hw2 : ¬ 2 ∣ nMinus χ (n₀ + 2) := fun h => hodd2 (h.trans hwdvd)
     have hcop : Nat.Coprime (nPlus χ n₀) (nMinus χ (n₀ + 2)) := by
@@ -381,7 +374,7 @@ lemma t3f_fiberB_card (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : 
     have hfact : n₀ = nPlus χ n₀ * nMinus χ n₀ := eq_nPlus_mul_nMinus χ hsq hm0 hcopq
     have hPdvd : nPlus χ n₀ ∣ n₀ := ⟨nMinus χ n₀, hfact⟩
     have hPpos : 0 < nPlus χ n₀ := nPlus_pos χ n₀
-    have ho1 : Odd (nPlus χ n₀) := t3f_odd_of_dvd hPdvd hodd'
+    have ho1 : Odd (nPlus χ n₀) := t2_odd_of_dvd hPdvd hodd'
     have hP2 : ¬ 2 ∣ nPlus χ n₀ := fun h => hodd' (h.trans hPdvd)
     have hcop1 : Nat.Coprime (nPlus χ n₀) 1 := Nat.coprime_one_right _
     have hratio := t3f_totient_ratio hPp (Or.inl rfl) hP2 (by norm_num) hcop1
