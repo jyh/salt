@@ -13,6 +13,11 @@ kernel:
                         and every further backticked name in column 1 (a row may
                         name a pair, `a` / `b`). Added 2026-12-17: arms 2 and 5
                         read only the first name, so a wrong second name passed.
+                        Column 1 holds backticked names separated by ` / ` and
+                        at most bracketed tags (`[tier-2]`); any other text, such
+                        as a second name without its backticks, is a violation
+                        (2026-12-18: it was dropped silently). No name, first or
+                        further, may appear in two rows.
   3. date well-formed — the `Date landed` column is an ISO `YYYY-MM-DD`, and the
                         `Commit` column is a hex sha (7-40 chars).
   4. commit resolves  — that sha names a commit in this repository, and the
@@ -67,6 +72,7 @@ COLUMNS = ("Theorem", "Plain statement", "File:line", "Date landed", "Commit", "
 # Column 1: the Lean name, first backticked token in the cell. Namespaces
 # allowed; primes allowed (`thm_a2'`); Unicode subscripts allowed (`M₂_squeeze`).
 NAME_RE = re.compile(r"`([^`]+)`")
+TAG_RE = re.compile(r"\*\*\[[^\]`]*\]\*\*|\[[^\]`]*\]")  # a column-1 tag: [tier-2], **[THE TOLL]**
 # Column 3: `Salt/Foo/Bar.lean:123`, with or without backticks.
 LOC_RE = re.compile(r"([A-Za-z0-9_./\-]+\.lean):(\d+)")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -84,6 +90,13 @@ DECL_KEYWORDS = (
     "inductive",
     "class",
 )
+
+
+def qualify(first: str, name: str) -> str:
+    """A further name of column 1 in full. A bare one shares the first name's namespace (`Salt.HB.a` / `b` names
+    Salt.HB.b), and an audit lists it qualified, where the bare token is not matched (`.` is an identifier
+    character at the boundary)."""
+    return first.rsplit(".", 1)[0] + "." + name if "." in first and "." not in name else name
 
 
 def decl_regex(short_name: str) -> re.Pattern[str]:
@@ -206,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     source_cache: dict[str, str] = {}
     axcites = 0
     names_seen = 0
+    names_cited = 0
     no_git = git_ok()
 
     for lineno, raw in enumerate(lines, start=1):
@@ -242,13 +256,20 @@ def main(argv: list[str] | None = None) -> int:
         further = [n.strip() for n in NAME_RE.findall(name_cell)[1:] if n.strip()]
         checked += 1
 
-        if full_name in seen_names:
+        rest = TAG_RE.sub("", NAME_RE.sub("", name_cell)).split()
+        if rest != ["/"] * len(further):
             violations.append(
-                f"RESULTS.md:{lineno}  [{section}]  `{full_name}` already has a "
-                f"row at line {seen_names[full_name]} (one row per result)"
+                f"RESULTS.md:{lineno}  [{section}]  `{full_name}`: column 1 holds text that is neither a "
+                f"backticked name, a ` / ` between two names, nor a bracketed tag: {name_cell!r}"
             )
-        else:
-            seen_names[full_name] = lineno
+        for name in [full_name] + [qualify(full_name, n) for n in further]:
+            if name in seen_names:
+                violations.append(
+                    f"RESULTS.md:{lineno}  [{section}]  `{name}` already has a "
+                    f"row at line {seen_names[name]} (one row per result)"
+                )
+            else:
+                seen_names[name] = lineno
 
         # (a) the file exists
         loc_match = LOC_RE.search(loc_cell)
@@ -297,11 +318,8 @@ def main(argv: list[str] | None = None) -> int:
                 )
         cites = AXCITE_RE.findall(axioms_text)
         for extra in further if cites else []:
-            # A bare further name shares the first name's namespace (`Salt.HB.a` / `b` names Salt.HB.b),
-            # and an audit lists it qualified, where the bare token is not matched (`.` is an identifier
-            # character at the boundary).
-            extra_full = (full_name.rsplit(".", 1)[0] + "." + extra
-                          if "." in full_name and "." not in extra else extra)
+            names_cited += 1
+            extra_full = qualify(full_name, extra)
             if all(axioms_cite_miss(c_rel, int(c_a), int(c_b) if c_b else None, extra_full,
                                     extra.split(".")[-1], source_cache) for c_rel, c_a, c_b in cites):
                 violations.append(
@@ -350,7 +368,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"results_lint: OK — {checked} rows, all verified "
           f"(file exists, declaration exists, date + commit well-formed; {arm4}; "
           f"{axcites} Axioms-column cite(s) each on a line or audit block naming its row; "
-          f"{names_seen} further name(s) in column 1, each declared and cited)")
+          f"{names_seen} further name(s) in column 1, each declared; {names_cited} of them in a row with an "
+          f"Axioms cite, each named by one)")
     return 0
 
 
@@ -553,7 +572,10 @@ def _self_test_inner() -> int:
               "names no file", 1)
         pair = "good_thm` / `good_two"
         check("arms 2+5 CONTROL: a pair, both declared, one audit block naming both",
-              run(repo, row(name=pair, ax="3 (Salt/All.lean:8)"), []), 0, "1 further name(s)", 0)
+              run(repo, row(name=pair, ax="3 (Salt/All.lean:8)"), []), 0, "1 further name(s) in column 1, each "
+              "declared; 1 of them in a row with an Axioms cite", 0)
+        check("the OK line counts a further name in a row with no Axioms cite as declared only",
+              run(repo, row(name=pair), []), 0, "1 further name(s) in column 1, each declared; 0 of them", 0)
         check("arm 5 CONTROL: a pair with two cites, only the second naming the further name",
               run(repo, row(name=pair, ax="3 (Salt/All.lean:6); 3 (Salt/All.lean:8)"), []), 0,
               "2 Axioms-column cite(s)", 0)
@@ -562,6 +584,18 @@ def _self_test_inner() -> int:
               "1 further name(s)", 0)
         check("arm 2: a further name the file does not declare",
               run(repo, row(name="good_thm` / `nope_two"), []), 1, "further name `nope_two`", 1)
+        check("arm 2: a THIRD name the file does not declare",
+              run(repo, row(name="good_thm` / `good_two` / `nope_three"), []), 1, "further name `nope_three`", 1)
+        check("arm 2: a second name without its backticks",
+              run(repo, row().replace("`good_thm`", "`good_thm` / good_two", 1), []), 1, "column 1 holds text", 1)
+        check("arm 2: a second name missing its closing backtick",
+              run(repo, row().replace("`good_thm`", "`good_thm` / `good_two", 1), []), 1, "column 1 holds text", 1)
+        check("arm 2: two names with no separator",
+              run(repo, row(name="good_thm` `good_two"), []), 1, "column 1 holds text", 1)
+        check("arm 2 CONTROL: a bracketed tag, plain and bold",
+              run(repo, row().replace("`good_thm`", "`good_thm` [tier-2] **[THE TAG]**", 1), []), 0, "1 rows", 0)
+        check("one row per result: a further name with a row of its own",
+              run(repo, row(name=pair) + "\n" + row(name="good_two"), []), 1, "`good_two` already has a row", 1)
         check("arm 5: a further name no Axioms cite names (the cite names the first only)",
               run(repo, row(name=pair, ax="3 (Salt/All.lean:6)"), []), 1, "no Axioms cite names it", 1)
 
