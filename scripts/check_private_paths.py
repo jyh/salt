@@ -1349,14 +1349,42 @@ def _self_test_inner() -> int:
     #    `return set()` leaves them ALL GREEN and silently restores the defect. Driven: a mutant
     #    that did exactly that passed the suite rc 0 before this arm existed.
     #    ⇒ A PREDICATE ARM TESTS THE PREDICATE; ONLY A LOADER ARM TESTS THE LOADER.
-    _saved_baseline = BASELINE
+    # ⛔ AND ONLY A tree_mode ARM TESTS THE LINE THAT CHANGED (2026-12-18). Putting the old `if not base
+    #    and found:` back into tree_mode, or making load_baseline always return None, or dropping the
+    #    `base is None` guard, each left the arms above and `--tree` on a clean tree rc 0. So tree_mode
+    #    itself is driven, on a planted finding and on none, with the file missing and with it EMPTY.
+    _saved_baseline, _saved_findings = BASELINE, tree_findings
+    _tb = tempfile.mkdtemp(prefix="ppgate-treebase-")
+
+    def _tree_run(found):
+        globals()["tree_findings"] = lambda: found
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc = tree_mode(False)
+        except TypeError as e:                   # the missing guard: None - set()
+            return f"raised TypeError: {e}", ""
+        return rc, buf.getvalue()
     try:
-        globals()["BASELINE"] = os.path.join(tempfile.mkdtemp(), "no-such-baseline.tsv")
+        globals()["BASELINE"] = os.path.join(_tb, "baseline.tsv")
         if load_baseline() is not None:
             failures.append("load_baseline must return None when the baseline file is MISSING, "
                             "never set() -- None and empty are different verdicts")
+        one = [("planted.md", "some shape", "a planted line")]
+        rc, out = _tree_run(one)
+        if rc != 1 or "NO BASELINE" not in out or "TREE RATCHET" in out:
+            failures.append(f"tree_mode, MISSING baseline and one finding, must say NO BASELINE, rc 1 (got {rc})")
+        rc, out = _tree_run([])
+        if rc != 0:
+            failures.append(f"tree_mode, MISSING baseline over a clean tree, must be rc 0 (got {rc})")
+        open(BASELINE, "w", encoding="utf-8").close()
+        rc, out = _tree_run(one)
+        if rc != 1 or "TREE RATCHET" not in out or "NO BASELINE" in out:
+            failures.append("tree_mode, EMPTY baseline and one finding, must red it as NEW, never as NO BASELINE "
+                            f"(its remedy would accept the finding), rc 1 (got {rc})")
     finally:
-        globals()["BASELINE"] = _saved_baseline
+        globals()["BASELINE"], globals()["tree_findings"] = _saved_baseline, _saved_findings
+        shutil.rmtree(_tb, ignore_errors=True)
 
     # 8. EVERY FAIL PATH NAMES ITS FINDINGS (row I(c)). The formatter is shared
     #    by construction — armed and unarmed paths all print finding_lines() —
