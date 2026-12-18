@@ -2258,7 +2258,7 @@ adequate" was wrong — caught at L8.4 dispatch time by re-deriving the
 dyadic budget: `Σ_F (2F + 26x/F)·ΣΛ²·8(1+logQ)` ⇒ `C(Qx + x²)(logx)²`.
 L8.4 re-frozen to that honest hypothesis-free Barban form (explicit
 numeral 4000, latitude upward). The `Qx logx`-sharp BDH becomes a named
-target of the BV rung, gated on SW.
+target of the BV rung, gated on SW. *(Annotated 2026-12-17: under the form's own hypothesis `Q ≤ x`, `Qx ≤ x²`, so its `x²` term, the trivial bound's order, is the whole order of its right side; the RESULTS row for `Salt.LS.bdh` says so since salt #1012.)*
 
 ## 2026-07-11 largesieve RUNG COMPLETE — LS + BDH + Vaughan, all landed
 
