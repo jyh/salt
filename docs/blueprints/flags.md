@@ -25783,3 +25783,22 @@ eleven empty. The base register `DoorRowCarried` is not touched (its mask floor'
 
 What stands. No statement was altered. Re-stating a consumer (a constant bound, a smaller `Ccc`, a
 different threshold) is a statement change: Fable/human tier.
+
+## WALL -- tolerance at every level empties `parity_wall_unconditional` (2026-12-18)
+
+`parity_wall_effective` (`Salt/TwinBar/Wall.lean`), `parity_wall_unconditional` and
+`parity_wall_corr_stable` assume `htol : ∀ (D : ℕ) (B : ℝ), ∀ s t, SieveAgree s t D B → |Φ s - Φ t| ≤ 2 * B`.
+`SieveAgree s t D B` asks that `s` and `t` share `prodPrimes`, `nu` and `totalMass` and that both Rosser
+remainders at level `D` are at most `B`. The remainder sums over `d < D`, so at `D = 0` it is `0`. Take `B = 0`
+and `t` = `s` with every weight `0`: then `Φ s = Φ t ≤ t.siftedSum = 0`. So the hypotheses force `Φ s ≤ 0` at every
+sieve, and the bound follows with no `LambdaSummatory`. The theorems are true; their class holds no certificate that
+certifies anything. The repository's own certificate, `phiLowerR μ⁻ D`, is proved tolerant at its own level only
+(`phiLowerR_tolerant`).
+**What stands.** `parity_wall`, at one `x`, level and budget; `no_parity_beating_certificate_unconditional`, at one
+fixed level; `mmuRate_holds`.
+**The repair.** The proof of `parity_wall_effective` uses `htol` once, at level `⌊√x⌋` and the pair's budget. Asking
+for tolerance only there gives the same cap with the same analytic input.
+**Receipt.** Both halves (the collapse, and the local form) were checked by the kernel on 2026-12-18 against main
+a620e016 (EXIT=0, axioms `[propext, Classical.choice, Quot.sound]`); the file is not in this repository. The local
+form is not landed: it and the docstrings of `Wall.lean`, `WallUnconditional.lean`, `WallCorr.lean` and
+`Salt/TwinBar/All.lean` are the Lean owner's. `docs/RESULTS.md` says so now (O88).
