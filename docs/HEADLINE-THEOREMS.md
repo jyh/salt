@@ -202,7 +202,7 @@ theorem M₂_squeeze :
 
 ### `Salt.TwinBar.parity_wall_unconditional`
 
-**The effective parity wall, UNCONDITIONAL** — `parity_wall_effective` with its `LambdaSummatory` slot discharged by `mmuRate_holds`.
+The parity wall's eventual form, under a tolerance hypothesis too strong to carry it: if `Φ s ≤ s.siftedSum` for every `s` and `Φ` is `SieveAgree`-tolerant at EVERY level `D` and budget `B`, then `Φ (sMinus x) ≤ 2 + 2·(⌊√x⌋ + C·x·(1 + log x)/(log x)^A)` past a threshold. Tolerance at level `0` already forces `Φ s ≤ 0` at every `s` (the Rosser remainder is an empty sum there, and `s` with its weights set to zero keeps the three main-term fields), so as stated the bound needs no Möbius input and says nothing about parity. The wall's content is the per-`x` theorem `parity_wall`, which asks for tolerance at one level and budget.
 
 `Salt/TwinBar/WallUnconditional.lean:43` · commit `fd504be3` · 2026-07-16 · ledger `Salt/TwinBar/All.lean:93`
 
