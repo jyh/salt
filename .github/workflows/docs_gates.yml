@@ -60,6 +60,7 @@ jobs:
           python scripts/check_twin_verbatim.py --self-test
           python scripts/results_lint.py --self-test
           python scripts/check_free_constants.py --self-test
+          python scripts/check_free_riders.py --self-test
           python scripts/check_plain_cites.py --self-test
           python scripts/check_root_closure.py --self-test
       # docs/RESULTS.md says "Every row is lint-verified"; this step is what makes that
@@ -113,6 +114,14 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         run: python scripts/check_free_constants.py
+      # O114, the sibling shape: a constant the statement's own `∃` binds FIRST and an antecedent of its body then
+      # bounds (`∃ K, 0 < K ∧ (2 ≤ K → P)`), or a `δ₀` chosen together with the regime whose door it bounds. The
+      # witness makes the antecedent false, so the statement holds whatever P says. The step above reads only the last
+      # quantifier. scripts/free_riders_baseline.tsv is the census at its birth. REPORT-ONLY, as the step above.
+      - name: no NEW theorem that a constant of its own satisfies (report-only)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python scripts/check_free_riders.py
       # The helm's fifth condition for an edit to merged proofs: no hand-written
       # `File.lean:N` cite that this PR moves is left pointing at the wrong line, and no
       # published manuscript is edited (rc 3). Measured from the MERGE-BASE, because a diff
