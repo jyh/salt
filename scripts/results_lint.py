@@ -17,7 +17,8 @@ kernel:
                         at most bracketed tags (`[tier-2]`); any other text, such
                         as a second name without its backticks, is a violation
                         (2026-12-18: it was dropped silently). No name, first or
-                        further, may appear in two rows.
+                        further, may appear in two rows. LIMIT: a tag is free
+                        text, so a name written inside one is not checked.
   3. date well-formed — the `Date landed` column is an ISO `YYYY-MM-DD`, and the
                         `Commit` column is a hex sha (7-40 chars).
   4. commit resolves  — that sha names a commit in this repository, and the
@@ -256,8 +257,8 @@ def main(argv: list[str] | None = None) -> int:
         further = [n.strip() for n in NAME_RE.findall(name_cell)[1:] if n.strip()]
         checked += 1
 
-        rest = TAG_RE.sub("", NAME_RE.sub("", name_cell)).split()
-        if rest != ["/"] * len(further):
+        shape = TAG_RE.sub("", NAME_RE.sub("N", name_cell)).split()
+        if shape != ["N"] + ["/", "N"] * len(further):
             violations.append(
                 f"RESULTS.md:{lineno}  [{section}]  `{full_name}`: column 1 holds text that is neither a "
                 f"backticked name, a ` / ` between two names, nor a bracketed tag: {name_cell!r}"
@@ -592,6 +593,8 @@ def _self_test_inner() -> int:
               run(repo, row().replace("`good_thm`", "`good_thm` / `good_two", 1), []), 1, "column 1 holds text", 1)
         check("arm 2: two names with no separator",
               run(repo, row(name="good_thm` `good_two"), []), 1, "column 1 holds text", 1)
+        check("arm 2: a separator after the last name, not between the two",
+              run(repo, row().replace("`good_thm`", "`good_thm` `good_two` /", 1), []), 1, "column 1 holds text", 1)
         check("arm 2 CONTROL: a bracketed tag, plain and bold",
               run(repo, row().replace("`good_thm`", "`good_thm` [tier-2] **[THE TAG]**", 1), []), 0, "1 rows", 0)
         check("one row per result: a further name with a row of its own",
