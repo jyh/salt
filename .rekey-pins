@@ -9,9 +9,15 @@
 # Every occurrence of that text on that page is never read as a cite of this tree; the page's other cites
 # are read as usual. These three pages quote other public repositories' files while this repository has a
 # Salt/BV/Defs.lean and a Salt/Vk/Core.lean.
+# A foreign row also declares a cite of THIS repository's file in another commit's tree, when the cite's own sentence
+# names that commit and the page's other cites are of the current tree (the last four foreign rows below).
 docs/priority-survey-2026-08-11.md	BV/Defs.lean:368	cite	foreign
 docs/priority-survey-2026-08-17-delta.md	BV/Defs.lean:368	cite	foreign
 docs/plans/three-primes-PLAN.md	Core.lean:985	cite	foreign
+docs/RESULTS.md	Salt/Entropy/All.lean:381-396	cite	foreign
+docs/RESULTS.md	Salt/Maynard/All.lean:106-108	cite	foreign
+docs/RESULTS.md	Salt/MR/All.lean:1433-1435	cite	foreign
+papers/witness/ERRATA.md	SiegelArm.lean:161	cite	foreign
 #
 # Pins:
 docs/exploration/pi-package-0803.md	Repo numbers are as of `HEAD = b828cf1`, 2026-08-03	page	numbers
@@ -31,3 +37,23 @@ docs/exploration/wave-b-scout-0906.md	Every `file:line` below was read at salt m
 docs/exploration/closing-wave-briefs-0728.md	Base commit at freeze: a926c2e	page	numbers
 docs/exploration/band-wave-brief-0728.md	Base at freeze: 1bab8e3	page	numbers
 scripts/readability/CALIBRATION.md	Object: the nine files of `Salt/ThreePrimes/` at `f63df7c9`	below	numbers
+#
+# NOT PINS (tier not-a-pin): a page that NAMES A TREE in some line, was read, and whose line numbers are of the current
+# tree all the same. One row each: page, why, the word `page`, `not-a-pin`. rekey_cites asks the pin question of a .md
+# page with neither a pin row nor one of these (its cites are REPORTED, not re-keyed). Read at main a620e016.
+docs/CAMPAIGNS.md	a live index: a sha dates one campaign's merge	page	not-a-pin
+docs/RESULTS.md	the live registry: shas date CI runs; the three cites of another commit have foreign rows above	page	not-a-pin
+docs/authorship-split-0814.md	its numbers of record are counts at a HEAD, not line numbers	page	not-a-pin
+docs/blueprints/flags.md	an append-only dated log: each sha dates one entry	page	not-a-pin
+docs/exploration/QUEUE-ARCHIVE-2026-10-24.md	the queue's archived body: each sha dates one entry	page	not-a-pin
+docs/exploration/chi-sieve-freeze.md	an embedded brief's rule about the working tree	page	not-a-pin
+docs/exploration/n7-prep-dossier-0806.md	shas date the status of single items; the page names no tree for its numbers	page	not-a-pin
+docs/exploration/pilot.md	an append-only working log: each sha dates one entry	page	not-a-pin
+docs/exploration/tau-sharp-ts1-ts2-briefs-0806.md	a brief's rule about a shared working tree	page	not-a-pin
+docs/exploration/wall3-d4-ratified.md	an embedded brief's rule about the working tree	page	not-a-pin
+docs/exploration/wip/ts1-dispatch-prompt-0806.md	a working-directory instruction names the branch	page	not-a-pin
+docs/priority-survey-2026-08-17-delta.md	the shas are other repositories' heads	page	not-a-pin
+docs/sources/hb1983-notes.md	a sha dates one table cell's census, twice	page	not-a-pin
+papers/flagship/ERRATA.md	a sha dates the read of each erratum; the Lean cites are of the current tree	page	not-a-pin
+papers/witness/ERRATA.md	a sha dates the read of each erratum; the one cite of the manuscript's commit has a foreign row above	page	not-a-pin
+scripts/search/README.md	a sentence about an index, not line numbers	page	not-a-pin
