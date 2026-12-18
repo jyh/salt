@@ -1402,6 +1402,17 @@ def _self_test_inner() -> int:
         if rc != 1 or "TREE RATCHET: 1 " not in out:
             failures.append("tree_mode, an accepted line REPLACED by another in its file, must red the new one, "
                             f"rc 1 (got {rc}, {out[:80]!r})")
+        # THREE rows, two of them in one file, and a new line in EACH file: both are counted, and the report names those
+        # two and no accepted one. The runs above read the count alone, and never had two new lines or two rows in a file.
+        three = two + [("planted.md", "some shape", "a second planted line")]
+        fresh = [("planted.md", "some shape", "a first new line"), ("other.md", "some shape", "a second new line")]
+        with open(BASELINE, "w", encoding="utf-8", newline="") as fh:
+            fh.write("".join(f"{f}\t{line_sha(l)}\t{w}\n" for f, w, l in three))
+        rc, out = _tree_run(three + fresh)
+        if (rc != 1 or "TREE RATCHET: 2 " not in out or "\n".join(finding_lines(fresh)) not in out
+                or any(line_sha(l) in out for _, _, l in three)):
+            failures.append("tree_mode, three ACCEPTED rows and a new line in each file, must red the two new ones and "
+                            f"name no accepted one, rc 1 (got {rc}, {out[:80]!r})")
         # and a baseline of exactly ONE row, the smallest that can be mistaken for a switch
         with open(BASELINE, "w", encoding="utf-8", newline="") as fh:
             fh.write(f"planted.md\t{line_sha(one[0][2])}\tsome shape\n")
