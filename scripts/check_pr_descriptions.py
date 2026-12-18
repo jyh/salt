@@ -1271,11 +1271,11 @@ def _self_test_inner() -> int:
     # nobody adds up, or a finding printed over rc 0, passes every check above.
     arm_gh = globals()["_gh"]
 
-    def drive(title, body):
+    def drive(*prs):
         def forge(args):
             if "/pulls?" in args[0]:
-                return [{"number": 21, "title": title, "body": body,
-                         "head": {"sha": h, "ref": "x"}, "base": {"ref": "main"}}]
+                return [{"number": 21 + i, "title": t, "body": b, "head": {"sha": h, "ref": "x"},
+                         "base": {"ref": "main"}} for i, (t, b) in enumerate(prs)]
             return {"check_runs": []} if "/check-runs" in args[0] else {"ahead_by": 0}
         globals()["_gh"] = forge
         try:
@@ -1286,18 +1286,27 @@ def _self_test_inner() -> int:
             ("a session URL in a BODY", "t", "Summary\n\n" + url + "\n", "BODY", "session URL"),
             ("a session URL in a TITLE", "see " + url, None, "TITLE", "session URL"),
             ("a session trailer in a BODY", "t", key + ": PLANTED0000\n", "BODY", "a " + key + " trailer")):
-        rc, out = drive(title, body)
+        rc, out = drive((title, body))
         if rc != 1 or f"PR #21 {surface}: " not in out or shape not in out:
             failures.append(f"open_mode must RED on {what}, naming the PR, the surface and the shape")
         if "PLANTED0000" in out:
             failures.append(f"open_mode must NEVER echo the matched text ({what})")
-    rc, out = drive("t", "see " + S + "/x/y.md\n" + url)
-    if rc != 1 or "private-record path(s)" not in out or "chat-session" not in out:
-        failures.append("a body with BOTH a private path and a session URL must report both")
-    rc, out = drive("t", "see " + S + "/x/y.md")
+    both = "see " + S + "/x/y.md and " + url   # on ONE line: the path finding's own line carries the URL
+    for surface, pr in (("BODY", ("t", both)), ("TITLE", (both, None))):
+        rc, out = drive(pr)
+        if rc != 1 or "private-record path(s)" not in out or "chat-session" not in out:
+            failures.append(f"a {surface} with BOTH a private path and a session URL must report both")
+        if "PLANTED0000" in out or "/x/y" in out:
+            failures.append(f"a {surface} with both on ONE line must echo NEITHER: the path finding withholds its line too")
+    # two open PRs, the dirty one first and then last: a scan of the first alone, or of the last alone, misses one
+    for n, prs in ((21, (("t", url), ("t", kept))), (22, (("t", kept), ("t", url)))):
+        rc, out = drive(*prs)
+        if rc != 1 or f"PR #{n} BODY: " not in out:
+            failures.append(f"of two open PRs the dirty one, #{n}, must be found")
+    rc, out = drive(("t", "see " + S + "/x/y.md"))
     if rc != 1 or "private-record path(s)" not in out or "chat-session" in out:
         failures.append("open_mode must RED on a private path alone, and name no session finding")
-    rc, out = drive("t", kept)
+    rc, out = drive(("t", kept))
     if rc != 0 or "0 session trailers/URLs" not in out:
         failures.append("open_mode must stay GREEN on the kept attribution and say what it read")
     # ARM 5b -- the helm's order of 2026-10-18 (flask STATUS § 447): a host or account NAME in a PR TITLE or BODY is
