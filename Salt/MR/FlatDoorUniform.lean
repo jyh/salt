@@ -1159,7 +1159,7 @@ builder for the substituted caller `s15Arm δ₀ ρ + g`; here the regime is GIV
 `s15Arm δ₀ ρ Hhi ω ≤ x` comes from U-ARM (`s15Arm_le_of_regime`) at the form's ninth-arm floor
 hypothesis.  The capstone form is called at the same regime with the caller's own `g` (its strict
 rider weakened to the non-strict one), and the floor hypothesis gives `loglogFloor50 ≤ R.Hlo`; the
-body below the fire is the source's `:5297–5356` verbatim. -/
+body below the fire is the source's `:5150–5199` verbatim. -/
 theorem flat_conditional_generic_U (ε : ℚ) (c : ℕ) (P : ChowlaRegime → Prop) (Awin : ℝ)
     (h : FlatCapstoneFormU ε c P Awin) :
     FlatConditionalFormU ε c P Awin := by
@@ -1244,14 +1244,14 @@ theorem flat_conditional_generic_U (ε : ℚ) (c : ℕ) (P : ChowlaRegime → Pr
     harith
 
 /-- **the kswin hop, uniform** (`flat_kswin_generic_U`) — `flat_kswin_generic_epsW`
-(`FlatDoorEpsRung2.lean:5223`) on the U-forms.  The source's PROBE regime (`:5235–5251`), built only
+(`FlatDoorEpsRung2.lean:5223`) on the U-forms.  The source's PROBE regime (`:5236–5251`), built only
 to read `ε ≤ 1/2` off its `heps1`, is DELETED: a `∀ R` form exhibits no regime.  The ONE site that
 reads `ε ≤ 1/2` with no regime in scope is the form's first conjunct
 (`flat_witFloor_eq_designBase_L`, under `∀ A` and before `∀ R`), so this hop takes it as the
 theorem binder `hε2q : ε ≤ 1 / 2` (the structure's own `heps1` bound, NOT a form component; the
 assembly pays it from `ε ≤ 1/500`).  The given `R.Hlo = flatDesignBase A` replaces the source's
 `R.Hlo = flatWitFloor …` through that conjunct at `hopq`; the design and width facts are the
-form's hypotheses; the rest is the source's `:5445–5475`. -/
+form's hypotheses; the rest is the source's `:5283–5302`. -/
 theorem flat_kswin_generic_U (ε : ℚ) (c : ℕ) (P : ChowlaRegime → Prop) (Awin : ℝ)
     (hε2q : ε ≤ 1 / 2) (h : FlatConditionalFormU ε c P Awin) :
     FlatKswinFormU ε c P Awin := by
@@ -1330,7 +1330,7 @@ given regime above it the design constant is `A := loglog Hlo / 3.2` (the INVERS
 because `loglog (flatDesignBase A*) ≥ 3.2·A*`, `R.Hlo = flatDesignBase A` by
 `flatDesignBase_of_loglog_eq`, `hdes` holds with equality and `hbaseceil` with slack `log 2`, and
 every arm reading lifts through `A* ≤ A`.  The kswin form is called at `R` with the zero rider;
-the base-scale cap reads the class's ceiling; the rest is the source's `:5580–5648`.  The exported
+the base-scale cap reads the class's ceiling; the rest is the source's `:5407–5466`.  The exported
 `Ct` is the rated one at `KlevF A*` (the form asks only `0 < Ct`). -/
 theorem flat_v7_generic_U (ε : ℚ) (c : ℕ) (P : ChowlaRegime → Prop)
     (h : ∀ Awin : ℝ, S16BandLaneCBoundedL_winU Awin → FlatKswinFormU ε c P Awin) :

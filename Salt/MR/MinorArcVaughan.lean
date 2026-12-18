@@ -84,12 +84,12 @@ open scoped ArithmeticFunction ArithmeticFunction.Moebius ArithmeticFunction.zet
 
 /-! ## T0 — unifying the two additive characters
 
-`Salt/ExpSum/Kusmin.lean` defines a private `eK` with the *same* definition as
-`Salt/ExpSum/Basic.lean`'s `eR`, and its header asks for the unification at
-wire-in.  Here it is; from now on only `eR` appears. -/
+`Salt/ExpSum/Kusmin.lean` defines a private `eK` that is the same function as
+`Salt/ExpSum/Basic.lean`'s `eR` (not by `rfl`: `eK` casts the real product to `ℂ`), and its
+header asks for the unification at wire-in.  Here it is; from now on only `eR` appears. -/
 
-/-- **The `eK`/`eR` unification** (Kusmin header's own request).  The two
-additive characters are definitionally the same function. -/
+/-- **The `eK`/`eR` unification** (Kusmin header's own request).  The two additive characters
+are the same function, though not by `rfl`: unfold both, then `push_cast; ring`. -/
 theorem eK_eq_eR (x : ℝ) : eK x = eR x := by
   rw [eK, eR]
   congr 1

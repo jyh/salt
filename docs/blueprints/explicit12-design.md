@@ -1792,7 +1792,7 @@ it via the landed `phiUpperAtom_final` (W4-0, UNCONDITIONAL) so `yside_ge_cM` is
 hypothesis-free at `Fstar1`. PB floor: none.
 
 ### NB-3 `Salt/Twelve/CollisionYF.lean` — S2 twin `collision_yF_le_S2` — Opus, C
-The S2-side analog: `s2_collision_le_QdiagW` (`S2Collision.lean:809`, `y`-generic
+The S2-side analog: `s2_collision_le_QdiagW` (`S2Collision.lean:819`, `y`-generic
 modulo `S2InnerBoundQ`) — discharge `S2InnerBoundQ (yF)` by the SAME ONE-tensor
 domination (`s2_inner_bound_N`'s `fTilde`-antitone step replaced by the `f₀≡1`
 instance), giving `|Qdiag_mW − s2CompatFormM| ≤ (c₂k²/D)·M ≤ (c₂k²/(cD))·yside`.

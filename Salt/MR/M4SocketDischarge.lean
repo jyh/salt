@@ -522,8 +522,8 @@ The socket-discharge page at `G := s13GK K M`.
 
 ⟦THREE OF THE SEVEN WERE BLOCKED; THE BLOCK IS CLEARED (see `§GK.11` below)⟧
 * `m4_chiSummedFreeRow_of_doorArith_end` (:196),
-* `m4_socket_discharged_conditional` (:344),
-* `m4_socket_discharged_bandfree` (:412).
+* `m4_socket_discharged_conditional` (:342),
+* `m4_socket_discharged_bandfree` (:410).
 
 All three route through ⟦item 11⟧, i.e. through
 `M4ArithPage.m4_chiSummedFreeRowBig_of_doorGradeGated` and
@@ -690,7 +690,7 @@ theorem m4_chiSummedFreeRow_of_doorArith_end_gk (Klev : ℕ) (hK : Klev ≤ 1700
     (hband H L q j A s hbb) hF.gP1 hF.gRows ⟨hF.eps_lo, hF.eps_hi⟩ hF.L4096
 
 /-- **⟦THE SOCKET, DISCHARGED⟧, AT THE LEVER** — `m4_socket_discharged_conditional`
-(:344). -/
+(:342). -/
 theorem m4_socket_discharged_conditional_gk (Klev : ℕ) (hK : Klev ≤ 170000000) :
     ∃ Ct Cp : ℝ, 0 < Ct ∧ 0 < Cp ∧
       ∀ (R : ChowlaRegime) (M : ℕ) (C₁ M₀ ε : ℕ → ℝ)
@@ -742,7 +742,7 @@ theorem m4_socket_discharged_conditional_gk (Klev : ℕ) (hK : Klev ≤ 17000000
   exact m4_arith_rs_ceiling_met hδ₀ hL0 hlam
 
 /-- **⟦THE SOCKET, DISCHARGED, `T₀`-BAND INCLUDED⟧, AT THE LEVER** —
-`m4_socket_discharged_bandfree` (:412). -/
+`m4_socket_discharged_bandfree` (:410). -/
 theorem m4_socket_discharged_bandfree_gk (Klev : ℕ) (hK : Klev ≤ 170000000)
     (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ Ct Cp : ℝ, 0 < Ct ∧ 0 < Cp ∧

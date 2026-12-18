@@ -27,7 +27,7 @@ would read `R.x ≤ R.x / R.ω`, contradicting `2 ≤ R.x` and `2 ≤ R.ω` (`do
 so `0 < k`; and then `hrow` at `i = 0` bounds `MS H` below by a nonnegative integral.
 
 ⛔ **STALE WHEN WRITTEN, CORRECTED 2026-08-25.**  The line below was true at the moment the
-executor wrote it and false within the hour: this module IS rooted — `Salt/MR/All.lean:393`
+executor wrote it and false within the hour: this module IS rooted — `Salt/MR/All.lean:401`
 imports it and both declarations sit in the `#audit_axioms` tail (full rooted build 08/25,
 `saltbuild EXIT=0`, ✓ 7096 / ✗ 0).  The original sentence is kept rather than deleted:
 
@@ -44,7 +44,7 @@ namespace Salt.MR
 
 open Salt.Entropy.Chowla
 
-/-- **THE SIEVE-FREE ROW INPUT.**  `M4Join.M4RowMeanSq` (`M4Join.lean:305`) with
+/-- **THE SIEVE-FREE ROW INPUT.**  `M4Join.M4RowMeanSq` (`M4Join.lean:337`) with
 `doorSievedCoeff M` replaced by `lamCoeff` and the `M` binder dropped. -/
 def M4RowMeanSqLam (R : ChowlaRegime) (k : ℕ) (MS : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ α : ℝ, NearRatTight (arcDen 12 H) H α → ∀ i < k,

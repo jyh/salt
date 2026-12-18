@@ -8,7 +8,15 @@ DELIVERABLE A -- HYPOTHESIS STATUS. For every corpus Prop-valued name P (item 1'
   DISCHARGED  some declaration anywhere in `Salt/` whose item-1 KIND is `unconditional` has a
               conclusion whose HEAD SYMBOL is P -- after walking leading ∀/→ and ONE level of
               top-level ∧ (`P`, `P args`, `∀ x, P x`, `P ∧ Q`). `↔` and definitional unfolding are
-              NOT followed. A producer carrying non-corpus Prop premises (`2 ≤ q → P q`) is GUARDED.
+              NOT followed, and a conclusion with a top-level `↔`, `∨` or `if … then … else` produces
+              nothing: each binds looser than `∧`, so the split would read inside it (`a ↔ b ∧ P`
+              is `a ↔ (b ∧ P)`). `=` binds tighter, so `a = b ∧ P` still produces P. A producer
+              carrying non-corpus Prop premises (`2 ≤ q → P q`, `(hRH : RiemannHypothesis)`,
+              `(hp : p.Prime)`) is GUARDED, and so
+              is one that instantiates P at an argument that is not a name it binds (`theorem : P 3`,
+              `theorem (n) : P (n + 1)`, `theorem : P chi4`): it shows P at those arguments only.
+              A declaration in an INHABITANT file (`INHABITANT_FILES`: O114's vacuity witnesses) never
+              discharges: it is listed as a WITNESS of P (P holds at a point chosen to be satisfiable).
   STRUCTURAL  (HEURISTIC, rule printed as data) P hangs as a binder head on >= 1 audited
               conditional result AND P's definition body passes STRUCTURAL_RULE.
   OPEN        neither.
@@ -16,6 +24,11 @@ DELIVERABLE B -- METHODS BY MACHINE. Each declaration's PROOF BODY (text after t
 up to the next command) is tokenised and every token that resolves in item 1's name index (with
 item 1's namespace/open resolution) is a direct reference. Families are seeded by FAMILIES (data,
 a CHOICE, printed on the page); family reach is propagated over the reference graph.
+THE FREE-CONSTANT MARK (O114). `scripts/free_constants_baseline.tsv` lists the theorems whose real
+constant is chosen after their variables; `scripts/check_free_constants.py` reads the statements and keeps that
+file current, and its baseline reader is IMPORTED here, never forked. A declaration whose `path::name` is a line
+of a class in FREE_MARKS (data) carries a suffix on its KIND cell wherever it has a result row, and the page
+lists every such line. DISPLAY ONLY: KIND stays item 1's in every count, and no status reads the mark.
 
 Usage:
   python3 scripts/methods_catalogue.py              write docs/METHODS-CATALOGUE.md + docs/methods-catalogue.tsv
@@ -32,6 +45,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import results_catalogue as rc  # noqa: E402  (item 1: the parser is reused, not forked)
+import check_free_constants as fc  # noqa: E402  (O114: the free-constant baseline's reader, reused, not forked)
 
 REPO = rc.REPO
 PAGE = os.path.join("docs", "METHODS-CATALOGUE.md")
@@ -182,17 +196,95 @@ def load_corpus(files: dict, ledgers: list):
 
 
 # ---------------------------------------------------------------- deliverable A
+_OPEN_A, _CLOSE_A = "([{⟨⦃", ")]}⟩⦄"
+_ATOM_IDENT = re.compile(r"^[^\s()\[\]{}⟨⟩⦃⦄,:]+$")
+
+
+def _top_atoms(s: str) -> list:
+    """The top-level application arguments of `s` (whitespace-separated, brackets kept whole)."""
+    out, depth, cur = [], 0, ""
+    for ch in s:
+        if ch in _OPEN_A: depth += 1
+        elif ch in _CLOSE_A: depth -= 1
+        if ch.isspace() and depth == 0:
+            if cur: out.append(cur); cur = ""
+        else:
+            cur += ch
+    if cur: out.append(cur)
+    return out
+
+
+def _forall_names(t: str) -> set:
+    """Names bound by every `∀ …,` in `t` (bracketed or bare)."""
+    names: set = set()
+    for m in re.finditer("∀", t):
+        rest = t[m.end():]
+        c = rc.find_top(rest, lambda s, i: s[i] == ",")
+        if c < 0: continue
+        bnd = rest[:c].strip()
+        bs, _ = rc.parse_binders(bnd)
+        if bs:
+            for _, ns, _ in bs: names |= set(ns)
+        else:
+            k = bnd.find(":")
+            names |= set((bnd[:k] if k >= 0 else bnd).split())
+    return names
+
+
+# Premises item 1's `prop_shaped` does not see (a CHOICE, printed in the page's limits): a Prop CONSTANT, and a
+# predicate written with dot notation or bare (`p.Prime`, `χ.IsPrimitive`, `[Finite S]`).
+PREMISE_CONSTS = ("RiemannHypothesis", "GeneralizedRiemannHypothesis")
+PREMISE_PREDS = ("Prime", "IsPrimitive", "IsMultiplicative", "IsQuadratic", "Odd", "Even", "Coprime", "Monic",
+                 "Finite", "Infinite", "Nonempty", "Squarefree", "IsUnit", "Injective", "Surjective", "Bijective")
+
+
+def _premise_like(t: str, d, props) -> bool:
+    if rc.prop_shaped(t, d.ns, d.opens, props): return True
+    return any(h.rsplit(".", 1)[-1] in PREMISE_CONSTS + PREMISE_PREDS for h in rc.heads(t))
+
+
+_BINDERS = ("∃", "∀", "fun ", "λ")
+
+
+def _conjuncts(final: str) -> list:
+    """The top-level conjuncts of `final`. A conjunct that starts with a binder (`∃`, `∀`, `fun`, `λ`), or with
+    `¬` before one, runs to the end, so the `∧`s after it are under the binder: `a ∧ ∃ y, b ∧ P y` and
+    `a ∧ ¬ ∃ y, b ∧ P y` have two conjuncts, not three."""
+    parts = rc.split_top(final, "∧")
+    for k, c in enumerate(parts):
+        if c.strip().lstrip("¬ ").startswith(_BINDERS):
+            return parts[:k] + [" ∧ ".join(x.strip() for x in parts[k:])]
+    return parts
+
+
+def _looser_than_and(final: str) -> bool:
+    """A top-level `↔`, `∨` or `if`: the conclusion is not a conjunction, whatever `∧` it holds."""
+    if final.startswith("if "): return True
+    return any(rc.find_top(final, lambda s, i, t=t: s.startswith(t, i)) >= 0 for t in (" if ", "↔", "∨"))
+
+
+def _at_specific_args(s: str, head: str, bound: set) -> bool:
+    """`head a₁ … aₙ` with some aᵢ that is not a bound name (or `_`): P at specific arguments."""
+    for a in _top_atoms(s.lstrip("@").strip()[len(head):]):
+        a = rc.strip_parens(a)
+        if a != "_" and not (_ATOM_IDENT.match(a) and a in bound):
+            return True
+    return False
+
+
 def producer_heads(d, props):
     """(corpus Prop names this declaration's conclusion produces, guarded?)."""
     bs, concl = rc.split_decl(d)
     if concl is None: return [], False
     parts = rc.arrow_parts(concl)
-    guarded = any(op in ("(", "[") and t and rc.prop_shaped(t, d.ns, d.opens, props) for op, _, t in bs) \
+    guarded = any(op in ("(", "[") and t and _premise_like(t, d, props) for op, _, t in bs) \
         or len(parts) > 1
     final = rc.strip_parens(parts[-1])
+    bound = {n for _, ns, _ in bs for n in ns} | _forall_names(concl)
     out = []
     if final.startswith(("∃", "¬")): return [], guarded       # head is ∃ / ¬, never P
-    for c in rc.split_top(final, "∧"):                   # ONE level of conjunction
+    if _looser_than_and(final): return [], guarded         # `a ↔ b ∧ P`, `if c ∧ P then …`, `P ∧ Q ∨ R`
+    for c in _conjuncts(final):                          # ONE level of conjunction; a binder runs to the end
         cp = rc.arrow_parts(c)
         if len(cp) > 1:
             if any(rc.resolve(h, d.ns, d.opens, props) for t in cp[:-1] for h in rc.heads(t)): continue
@@ -203,6 +295,8 @@ def producer_heads(d, props):
         hs = rc.heads(s)
         if len(hs) != 1: continue
         r = rc.resolve(hs[0], d.ns, d.opens, props)
+        if r and _at_specific_args(s, hs[0], bound):
+            guarded = True                               # P at specific arguments: shown there only
         if r and r not in out: out.append(r)
     return out, guarded
 
@@ -224,6 +318,20 @@ def witness_heads(d, props):
 
 
 PRODUCER_KWS = ("theorem", "lemma", "def", "abbrev", "instance", "opaque", "irreducible_def")
+# Files whose unconditional producers are INHABITANTS, never discharges (data, a CHOICE): O114's vacuity
+# witnesses show a bundle satisfiable at a point chosen for that purpose, not at any consumer's arguments.
+INHABITANT_FILES = ("Salt/MR/VacuityWitnesses.lean", "Salt/MR/DoorFailsWitnesses.lean",
+                    "Salt/MR/GatedWitnesses.lean", "Salt/MR/DoorRowCarriedWitness.lean",
+                    "Salt/MR/SievedDoorSqLW.lean",
+                    "Salt/MR/DoorRowCarriedW/Point.lean", "Salt/MR/DoorRowCarriedW/Floors.lean",
+                    "Salt/MR/DoorRowCarriedW/Band.lean", "Salt/MR/DoorRowCarriedW/Door.lean",
+                    "Salt/MR/DoorRowCarriedW/Window.lean", "Salt/MR/DoorRowCarriedW/Exit.lean",
+                    "Salt/MR/DoorRowCarriedSiblings.lean", "Salt/MR/DoorRowCarriedPoolW.lean",
+                    "Salt/MR/DoorRowCarriedLW.lean", "Salt/MR/DoorRowCarriedT0W.lean",
+                    "Salt/MR/DoorBandBaseW.lean", "Salt/MR/DoorCapBasePerBlockW.lean",
+                    "Salt/MR/MRTPropA3Vacuity.lean", "Salt/MR/JointWitnesses.lean",
+                    "Salt/MR/JointWitnessesSide.lean", "Salt/MR/JointWitnessesTower.lean",
+                    "Salt/MR/JointWitnessesField.lean")
 
 
 def def_body(d, decls):
@@ -363,7 +471,10 @@ def hypothesis_status(decls, props, audited, kinds, hyps):
             for P in ws: witness[P].append(n)
         for P in hs:
             if P == n: continue
-            if k == "unconditional": producers[P].append((n, guarded))
+            if k == "unconditional":
+                if d.path in INHABITANT_FILES:                 # an inhabitant: a witness, never a discharge
+                    if n not in witness[P]: witness[P].append(n)
+                else: producers[P].append((n, guarded))
             elif k == "conditional": cond_producers[P].append(n)
     hang = defaultdict(list)
     for n in audited:
@@ -380,6 +491,18 @@ def hypothesis_status(decls, props, audited, kinds, hyps):
         status[P] = "DISCHARGED" if producers.get(P) else ("STRUCTURAL" if P in structural else
                                                             ("FRAME" if P in frame else "OPEN"))
     return status, producers, cond_producers, hang, witness, frame
+
+
+# ---------------------------------------------------------------- FREE-CONSTANT MARK (O114)
+# The marked classes, the matcher and the baseline readers are item 1's (results_catalogue): one matcher for
+# both pages, imported and not forked. Here the suffix goes on a result's KIND cell.
+FREE_MARKS, FREE_SEP = rc.FREE_MARKS, rc.FREE_SEP
+free_marks, baseline_rows = rc.free_marks, rc.baseline_rows
+
+
+def kind_cell(r) -> str:
+    """Item 1's KIND, with the free-constant suffix when the baseline lists the result under a marked class."""
+    return r["kind"] + (FREE_SEP + FREE_MARKS[r["free"]] if r.get("free") else "")
 
 
 # ---------------------------------------------------------------- deliverable B
@@ -452,13 +575,15 @@ def propagate(names, succ, fam, audited_idx):
 
 
 # ---------------------------------------------------------------- the build
-def build(files: dict, ledgers: list, families=None):
+def build(files: dict, ledgers: list, families=None, baseline=None):
+    """`baseline`: check_free_constants.load_baseline's rows (None: nothing is marked)."""
     global FAMILIES
     saved = FAMILIES
     if families is not None: FAMILIES = families
     try:
         decls, props, audited, kinds, hyps = load_corpus(files, ledgers)
         status, producers, condp, hang, witness, frame = hypothesis_status(decls, props, audited, kinds, hyps)
+        free, free_unmatched = free_marks(decls, baseline or {})
         names, idx, succ = build_graph(decls)
         fam = [family_of(decls[nm]) for nm in names]
         aud_list = sorted(audited)
@@ -469,7 +594,7 @@ def build(files: dict, ledgers: list, families=None):
             v = idx[a]
             dfam = 0
             for w in succ[v]: dfam |= famask[w]
-            results[a] = dict(kind=kinds[a], path=decls[a].path, line=decls[a].line,
+            results[a] = dict(kind=kinds[a], free=free.get(a), path=decls[a].path, line=decls[a].line,
                               refs=[names[w] for w in succ[v]], own=famask[v], direct=dfam,
                               trans=reach[v], indeg=bin(anc[v]).count("1"))
         nfam = len(FAMILIES)
@@ -491,7 +616,9 @@ def build(files: dict, ledgers: list, families=None):
         receipt = dict(decls=len(decls), props=len(props), audited=len(audited),
                        edges=sum(len(s) for s in succ), with_body=sum(1 for d in decls.values() if d.proof.strip()))
         return dict(decls=decls, props=props, status=status, frame=frame, producers=producers, condp=condp, hang=hang, witness=witness,
-                    results=results, fstats=fstats, receipt=receipt, audited=audited, families=list(FAMILIES))
+                    results=results, fstats=fstats, receipt=receipt, audited=audited, families=list(FAMILIES),
+                    free=free, free_unmatched=free_unmatched,
+                    free_lines=sum(1 for r in (baseline or {}).values() if r[1] in FREE_MARKS))
     finally:
         FAMILIES = saved
 
@@ -525,6 +652,16 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
              "audited results: %d · corpus Prop-valued names: %d." % (rcp["decls"], rcp["with_body"], rcp["edges"],
                                                                      rcp["audited"], rcp["props"]))
     L.append("")
+    fm, f_un = B["free"], B["free_unmatched"]
+    f_res = sorted(a for a in res if res[a]["free"])
+    f_prod = sorted({n for ps in prod.values() for n, _ in ps if n in fm})
+    L.append("Free-constant baseline (`%s`, O114): %d lines of a marked class (%s) · declarations matched: %d · lines "
+             "matching no indexed declaration: %d · audited results carrying the mark: %d (%s) · marked names in a "
+             "producers list: %d."
+             % (fc.BASELINE, B["free_lines"], ", ".join("`%s`" % c for c in FREE_MARKS), len(fm), len(f_un), len(f_res),
+                ", ".join("%s %d" % (k, sum(1 for a in f_res if res[a]["kind"] == k)) for k in rc.KINDS
+                          if any(res[a]["kind"] == k for a in f_res)) or "none", len(f_prod)))
+    L.append("")
     L.append("## Hypothesis status (Deliverable A)")
     L.append("")
     hung = {P for P in st if hang.get(P)}
@@ -552,13 +689,28 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("- **Everything item 1's LIMITS say applies** (source-level parse, no elaboration; macros/`alias`/"
              "`to_additive`/`simps` invisible; implicit binders not walked; the Prop-valued set is itself heuristic).")
     L.append("- **DISCHARGED is a SOURCE-LEVEL head match.** A producer's conclusion head (after ∀/→ and ONE level "
-             "of top-level ∧) must resolve to P. `↔`, definitional unfolding, `.mp`/`.1` projections, anonymous "
+             "of top-level ∧) must resolve to P; a conclusion with a top-level `↔`, `∨` or `if … then … else` produces "
+             "nothing, since each binds looser than `∧`, and a conjunct that starts with `∃`, `∀` or `fun` runs to the "
+             "end of the conclusion, with or without a `¬` before it (`a ∧ ∃ y, b ∧ P y` produces nothing). `↔`, definitional unfolding, `.mp`/`.1` projections, anonymous "
              "`instance : P`, and producers generated by macros are NOT seen — so OPEN may over-count. `P args` counts: "
              "a producer at SPECIFIC arguments (`theorem : P 3`) or under side conditions is marked GUARDED and still "
-             "counts as DISCHARGED — read the producer before relying on it.")
+             "counts as DISCHARGED — read the producer before relying on it. A premise is a binder that item 1 reads "
+             "as Prop-shaped, or whose head is `RiemannHypothesis` or `GeneralizedRiemannHypothesis`, or ends in a "
+             "predicate on the script's `PREMISE_PREDS` list (`Prime`, `IsPrimitive`, `Finite`, `Coprime`, …): a "
+             "CHOICE, so another Prop constant or predicate written as a binder is missed. The specific-argument "
+             "mark reads "
+             "source text: a bound name under a type ascription (`P (x : ℝ)`), passed as a named argument "
+             "(`P (q := k)`), or bound by a section `variable` reads as specific, so among the arguments as written "
+             "the mark can be one too many, never one too few; an argument fixed by elaboration and not written (an "
+             "inferred type or instance) is not read.")
     L.append("- **An `∃`-headed conclusion never discharges** (its head is `∃`); `∃ w, … ∧ P w` is reported as an "
              "∃-WITNESS producer beside the OPEN row instead. Whether it discharges a given consumer depends on how the "
              "consumer quantifies P's parameters — a question this parser does not answer.")
+    L.append("- **A declaration in an INHABITANT file never discharges** (%s, a CHOICE: O114's vacuity witnesses). "
+             "It shows P satisfiable at a point chosen for that purpose, not at any consumer's arguments, so it is "
+             "listed as a WITNESS of P (the same column as the `∃`-witness producers) and P keeps the status its other "
+             "producers give it. A file is matched by its path; a witness moved to another file discharges again."
+             % ", ".join("`%s`" % f for f in INHABITANT_FILES))
     L.append("- **A producer's own KIND is item 1's classifier:** a theorem with a corpus-Prop binder is conditional "
              "and does NOT discharge (it is listed as a conditional producer: a REDUCTION, not a proof).")
     L.append("- **STRUCTURAL is a HEURISTIC** (rule below, as data). It only separates benign predicates "
@@ -579,6 +731,19 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("- **Transitive closure is STRICT** (a result's own family is reported separately as `own`) and "
              "within the corpus only. The family map is a CHOICE (below); a declaration may sit in several families "
              "or none. Transitive in-degree = number of AUDITED results whose strict closure contains the declaration.")
+    L.append("- **A `%s%s` suffix on a KIND is O114's baseline, read as data, not this parser's reading.** A result "
+             "whose path and written name are a line of `%s` carries the suffix of its class (%s): its real constant "
+             "is chosen after its variables, so its KIND says it has no hypothesis bundle and does NOT say its bound "
+             "has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads "
+             "the statements and refuses a line gone stale. The baseline's other classes (%s) are not marked. The mark "
+             "is DISPLAY ONLY: every count on this page uses item 1's KIND (Families × KIND counts a marked "
+             "`unconditional` result as unconditional), and no status reads it; the Receipt prints how many marked "
+             "names stand in a producers list. A line is matched by path AND name, so a name declared twice in one "
+             "file (two namespaces) is marked at both. A baselined theorem that is not an audited result has no "
+             "result row; the section `Free-constant statements` lists every marked line, audited or not."
+             % (FREE_SEP, FREE_MARKS["free"], fc.BASELINE,
+                ", ".join("`%s`: `%s%s`" % (c, FREE_SEP, s) for c, s in FREE_MARKS.items()),
+                ", ".join("`%s`" % c for c in fc.CLASSES if c not in FREE_MARKS)))
     L.append("- **Per-result rows on this page are CAPPED at %d** (the most depended-upon audited results); every "
              "audited result is in `%s` (direct references listed up to %d per row, the count always full)."
              % (RESULT_ROW_CAP, TSV, REF_CAP_TSV))
@@ -622,7 +787,12 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
 
     def prod_cell(P):
         ps = prod.get(P, [])
-        if not ps: return "—"
+        if not ps:                                   # no producer: name a witness (∃ / inhabitant) if one exists
+            ws = B["witness"].get(P, [])
+            if not ws: return "—"
+            d = decls[ws[0]]
+            return rc.md_escape("— · witness `%s` (%s:%d)%s" % (ws[0], d.path, d.line,
+                                                                 " +%d" % (len(ws) - 1) if len(ws) > 1 else ""))
         out = []
         for n, g in ps[:3]:
             d = decls[n]
@@ -634,11 +804,11 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("## THE O2 PAYOFF TABLE — OPEN hypotheses ranked by hang-count")
     L.append("")
     L.append("Which single unproved Prop, if proved, unlocks the most audited results. `cond. producers` = corpus "
-             "theorems that REDUCE it to other hypotheses. `∃-witness producers` = unconditional theorems proving "
-             "`∃ w, … P w …`: P holds at SOME parameter, which is not a discharge under the head rule — read them "
-             "before ranking P as unproved.")
+             "theorems that REDUCE it to other hypotheses. `witnesses (∃ / inhabitant)` = unconditional theorems proving "
+             "`∃ w, … P w …`, or an inhabitant `P args` declared in an INHABITANT file: P holds at SOME parameter, "
+             "which is not a discharge — read them before ranking P as unproved.")
     L.append("")
-    L.append("| rank | hypothesis | hang count | cond. producers | ∃-witness producers | defined at |")
+    L.append("| rank | hypothesis | hang count | cond. producers | witnesses (∃ / inhabitant) | defined at |")
     L.append("|---|---|---|---|---|---|")
     opens = sorted((P for P in st if st[P] == "OPEN" and hang.get(P)), key=lambda P: (-len(hang[P]), P))
     for i, P in enumerate(opens, 1):
@@ -695,6 +865,35 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     for i in sorted(range(len(families)), key=lambda i: (fs[i]["external"], families[i][0])):
         L.append("| %s | %d | %d | %d |" % (families[i][0], fs[i]["external"], fs[i]["amembers"], fs[i]["members"]))
     L.append("")
+    L.append("## Free-constant statements — O114's baseline, the marked classes (%d)" % len(fm))
+    L.append("")
+    L.append("Every declaration that a line of `%s` of a marked class names, by path and name. Each is a theorem whose "
+             "real constant is chosen after its variables (class `free`), or one the nested rule lists and no person "
+             "has read yet (class `unread`). Read the statement before citing one as a bound." % fc.BASELINE)
+    L.append("")
+    L.append("**A baseline line's constant is chosen per point, so it is not a uniform estimate.** Its `∃` stands "
+             "after the statement's variables, so the witness may be a different number at every point, whatever "
+             "the name or the docstring says. Read by elaborated type at main 2d50a299 (O114), 87 of the 90 "
+             "lines are per point (one of them, `hbEulerLog_tendsto`, is a limit, so its witness is determined at "
+             "each point rather than free); the other three are `last` lines of class `ordinary` whose `∃` "
+             "mentions none of the variables before it: the two in `Salt/MR/FlatDoorStandoff.lean` and "
+             "`not_fulcrum_siegelFree_SW`. A per-point statement cannot be "
+             "consumed as one bound with one constant for every point. A proof that needs one constant takes it "
+             "from a statement that puts the constant outside the variables or takes it as a hypothesis: the Chen "
+             "count does this with `Salt.Chen.count_bound_uniformK` (`Salt/Chen/CountAtOp3.lean`), not with "
+             "`tripleSum_le_weighted_pairSum` or its sharp twin.")
+    L.append("")
+    L.append("| statement | baseline class | KIND | in-degree | file:line |")
+    L.append("|---|---|---|---|---|")
+    for n in sorted(fm):
+        r = res.get(n)
+        L.append("| `%s` | %s | %s | %s | %s:%d |" % (rc.md_escape(n), fm[n], kind_cell(r) if r else "— (not an audited result)",
+                                                    r["indeg"] if r else "—", decls[n].path, decls[n].line))
+    L.append("")
+    if f_un:
+        L.append("Baseline lines of a marked class that match NO indexed declaration (%d; this catalogue indexes "
+                 "`Salt/` only): %s." % (len(f_un), ", ".join("`%s`" % k for k in f_un)))
+        L.append("")
     L.append("## Audited results — the %d most depended-upon (cap; all rows in `%s`)" % (RESULT_ROW_CAP, TSV))
     L.append("")
     L.append("| result | kind | in-degree | direct refs | own family | direct families | transitive families |")
@@ -702,14 +901,16 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     top = sorted(res, key=lambda a: (-res[a]["indeg"], a))[:RESULT_ROW_CAP]
     for a in top:
         r = res[a]
-        L.append("| `%s` | %s | %d | %d | %s | %s | %s |" % (rc.md_escape(a), r["kind"], r["indeg"], len(r["refs"]),
+        L.append("| `%s` | %s | %d | %d | %s | %s | %s |" % (rc.md_escape(a), kind_cell(r), r["indeg"], len(r["refs"]),
                                                             fams_str(r["own"], families), fams_str(r["direct"], families),
                                                             fams_str(r["trans"], families)))
     L.append("")
     page = "\n".join(L) + "\n"
     T = ["# GENERATED by `%s` — base %s · digest %s. record=hyp: status/hang/producers (!g = GUARDED); "
-         "record=result: methods. Family codes: %s" % (COMMAND, base, digest,
-                                                     " · ".join("F%02d=%s" % (i + 1, f) for i, (f, _) in enumerate(families))),
+         "record=result: methods; a result's kind ends in %s when %s lists it (O114: its constant is chosen after "
+         "its variables). Family codes: %s" % (COMMAND, base, digest,
+                                             " or ".join("`%s%s`" % (FREE_SEP, s) for s in FREE_MARKS.values()), fc.BASELINE,
+                                             " · ".join("F%02d=%s" % (i + 1, f) for i, (f, _) in enumerate(families))),
          "record\tname\tstatus_or_kind\tfile:line\thang_or_indeg\tproducers_or_refcount\town\tdirect_families"
          "\ttransitive_families\trefs"]
     for P in sorted(st):
@@ -720,7 +921,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
         refs = r["refs"][:REF_CAP_TSV]
         more = len(r["refs"]) - len(refs)
         T.append("result\t%s\t%s\t%s:%d\t%d\t%d\t%s\t%s\t%s\t%s" % (
-            a, r["kind"], r["path"], r["line"], r["indeg"], len(r["refs"]), fams_str(r["own"], families, True),
+            a, kind_cell(r), r["path"], r["line"], r["indeg"], len(r["refs"]), fams_str(r["own"], families, True),
             fams_str(r["direct"], families, True), fams_str(r["trans"], families, True),
             ",".join(refs) + (",+%d" % more if more > 0 else "")))
     return page, "\n".join(T) + "\n"
@@ -728,7 +929,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
 
 def generate():
     files, ledgers, digest = rc.load_repo()
-    B = build(files, ledgers)
+    B = build(files, ledgers, baseline=rc.load_free_baseline("methods_catalogue"))
     base = rc.git("log", "-1", "--format=%h", "--", "Salt") or "unknown"
     page, tsv = render(B, base, digest)
     return page, tsv, B
@@ -739,6 +940,11 @@ FIXTURE = {
     "Salt/Fx/Defs.lean": '''
 namespace Salt.Fx
 def HDis (n : ℕ) : Prop := ∀ m, m ≤ n → m ≤ n
+def HLoose (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n
+def HRH (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 2
+def HPr (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 3
+def HEqConj (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 1
+def HPt (n : ℕ) : Prop := ∀ m, m ≤ n → m ≤ n
 def HConj : Prop := ∀ x : ℕ, x = x
 def HIff : Prop := ∀ x : ℕ, x = x
 def HCondProd : Prop := ∀ x : ℕ, 0 ≤ x
@@ -754,11 +960,13 @@ structure HFrame (X j : ℕ) : Prop where
   h_four : 4 ≤ 2 ^ j ∧ j ≠ 0
   gate : HGate (X : ℝ) (2 * (X : ℝ))
 def HSock (b : ℕ → ℕ) (R : ℕ) : Prop := ∀ n : ℕ, n ≤ R → fxw (b n) ≤ R
+def HInh (c : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + c
 end Salt.Fx
 ''',
     "Salt/LS/Fx.lean": '''
 namespace Salt.LS
 theorem ls_core : 1 ≤ 2 := by norm_num
+theorem free_c : 1 ≤ 3 := by norm_num
 end Salt.LS
 ''',
     "Salt/Entropy/Fx.lean": '''
@@ -779,41 +987,120 @@ theorem top_c (h : HStruct 3 ∅) : True := trivial
 theorem top_d (h : HOpen) : True := trivial
 theorem top_e (h : HOpen) (h2 : HNested) : True := trivial
 theorem hdis_holds : ∀ n, HDis n := fun n m h => h
+theorem hpt_three : HPt 3 := fun m h => h
+theorem hpt_bound (k : ℕ) : HPt k := fun m h => h
+theorem hrh_cond (hRH : RiemannHypothesis) (k : ℕ) : HRH k := fun x => ⟨x + 1, by omega⟩
+theorem hpr_cond (p : ℕ) (hp : p.Prime) : HPr p := fun x => ⟨x + 1, by omega⟩
+theorem loose_iff (n : ℕ) : n = n ↔ True ∧ HLoose n := by simp
+theorem loose_ite (n : ℕ) : fxw n = if n ≠ 0 ∧ HLoose n then 1 else 0 := by simp
+theorem loose_or (n : ℕ) : HLoose n ∧ True ∨ n = n := Or.inr rfl
+theorem loose_ex (n : ℕ) : n = n ∧ ∃ y, y = n ∧ HLoose y := ⟨rfl, n, rfl, fun x => ⟨x + 1, by omega⟩⟩
+theorem loose_neg (n : ℕ) : n = n ∧ ¬ ∃ y, y < n ∧ HLoose y := ⟨rfl, fun ⟨y, h, _⟩ => by omega⟩
+theorem eqconj_holds (n : ℕ) : fxw n = n ∧ HEqConj n := ⟨rfl, fun x => ⟨x + 1, by omega⟩⟩
 theorem conj_holds : HConj ∧ 1 ≤ 2 := ⟨fun x => rfl, by norm_num⟩
 theorem iff_only : HIff ↔ True := by simp [HIff]
 theorem cp (h : HOpen) : HCondProd := fun x => Nat.zero_le x
 theorem wit : ∃ c : ℕ, 0 ≤ c ∧ HWit c := ⟨0, le_rfl, fun x => le_rfl⟩
 theorem nested : (HNested ∧ True) ∧ True := ⟨⟨fun x => Nat.le_succ x, trivial⟩, trivial⟩
+theorem free_c (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat.cast_nonneg n, le_rfl⟩
+theorem free_k (h : HNested) (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat.cast_nonneg n, le_rfl⟩
+theorem free_n (n : ℕ) : ∃ X₀ : ℝ, ∀ X : ℝ, X₀ ≤ X → ∃ C : ℝ, 0 ≤ C ∧ X ≤ (n : ℝ) + C :=
+  ⟨0, fun X hX => ⟨X, hX, by linarith [Nat.cast_nonneg (α := ℝ) n]⟩⟩
+theorem free_o (n : ℕ) : ∃ c : ℝ, 0 < c ∧ c * 0 ≤ (n : ℝ) := ⟨1, one_pos, by simp⟩
+theorem free_u (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C + 1 := ⟨n, Nat.cast_nonneg n, by linarith⟩
+end Salt.Fx
+''',
+    "Salt/MR/VacuityWitnesses.lean": '''
+namespace Salt.Fx
+theorem hinh_at : HInh 0 := fun x => ⟨x + 1, by omega⟩
 end Salt.Fx
 ''',
     "Salt/Fx/All.lean": '''
 #audit_axioms Salt.Fx.top_a Salt.Fx.top_b Salt.Fx.top_c Salt.Fx.top_d Salt.Fx.top_e
 #audit_axioms Salt.Entropy.ent_uses_ls Salt.LS.ls_core Salt.Entropy.ent_core Salt.Fx.hdis_holds
+#audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_n Salt.Fx.free_o Salt.LS.free_c
 ''',
+    # O114's free-constant baseline for the fixture (check_fixture takes it out before the corpus is indexed):
+    # a marked line on an unconditional and on a conditional result, a nested `unread` line, a class that is not
+    # marked, a marked theorem that is not audited, and a line whose declaration is not in the corpus.
+    fc.BASELINE: "".join(ln + "\n" for ln in (
+        "# fixture",
+        "Salt/Fx/Main.lean::free_c\tlast\tfree",
+        "Salt/Fx/Main.lean::free_k\tlast\tfree",
+        "Salt/Fx/Main.lean::free_n\tnested\tunread",
+        "Salt/Fx/Main.lean::free_o\tlast\tpositivity",
+        "Salt/Fx/Main.lean::free_u\tlast\tfree",
+        "Salt/Fx/Gone.lean::free_gone\tlast\tfree")),
 }
-EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HConj": "DISCHARGED", "Salt.Fx.HIff": "FRAME",
+EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HPt": "DISCHARGED",
+                 # a top-level ↔ / if / ∨ produces nothing (OPEN); `=` binds tighter than ∧ (DISCHARGED)
+                 "Salt.Fx.HLoose": "OPEN", "Salt.Fx.HEqConj": "DISCHARGED",
+                 "Salt.Fx.HRH": "DISCHARGED", "Salt.Fx.HPr": "DISCHARGED", "Salt.Fx.HConj": "DISCHARGED", "Salt.Fx.HIff": "FRAME",
                  "Salt.Fx.HCondProd": "FRAME", "Salt.Fx.HOpen": "OPEN", "Salt.Fx.HStruct": "STRUCTURAL",
                  "Salt.Fx.HNested": "FRAME", "Salt.Fx.HWit": "FRAME",
                  # FRAME (O13): a structure frame by fixpoint through a gate, and a socket that must NOT be FRAME
-                 "Salt.Fx.HGate": "FRAME", "Salt.Fx.HFrame": "FRAME", "Salt.Fx.HSock": "OPEN"}
+                 "Salt.Fx.HGate": "FRAME", "Salt.Fx.HFrame": "FRAME", "Salt.Fx.HSock": "OPEN",
+                 # an inhabitant in an INHABITANT file (O114's witnesses) is a witness, never a discharge
+                 "Salt.Fx.HInh": "OPEN"}
 FI = {f: i for i, (f, _) in enumerate(FAMILIES)}
 ENT, LS = 1 << FI["entropy decrement"], 1 << FI["large sieve"]
 EXPECT_GRAPH = {  # name -> (direct family mask, transitive family mask, transitive in-degree)
     "Salt.Fx.top_a": (ENT, ENT | LS, 0), "Salt.Fx.top_b": (ENT, ENT, 0),
     "Salt.Entropy.ent_uses_ls": (LS, LS, 1), "Salt.LS.ls_core": (0, 0, 2), "Salt.Entropy.ent_core": (0, 0, 1),
 }
+# the free-constant mark (O114): full name -> baseline class, for the marked classes only
+EXPECT_FREE = {"Salt.Fx.free_c": "free", "Salt.Fx.free_k": "free", "Salt.Fx.free_n": "unread", "Salt.Fx.free_u": "free"}
+EXPECT_FREE_UNMATCHED = ["Salt/Fx/Gone.lean::free_gone"]
+EXPECT_KIND_CELL = {  # the TSV's kind cell; None = no result row (not audited)
+    "Salt.Fx.free_c": "unconditional·free-constant", "Salt.Fx.free_k": "conditional·free-constant",
+    "Salt.Fx.free_n": "unconditional·free-constant-unread", "Salt.Fx.free_o": "unconditional",
+    "Salt.LS.free_c": "unconditional", "Salt.Fx.free_u": None, "Salt.Fx.top_a": "unconditional"}
+EXPECT_FREE_PAGE = [
+    "## Free-constant statements — O114's baseline, the marked classes (4)",
+    "| `Salt.Fx.free_c` | free | unconditional·free-constant | 0 | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_k` | free | conditional·free-constant | 0 | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_n` | unread | unconditional·free-constant-unread | 0 | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_u` | free | — (not an audited result) | — | Salt/Fx/Main.lean:",
+    "match NO indexed declaration (1; this catalogue indexes `Salt/` only): `Salt/Fx/Gone.lean::free_gone`.",
+    "5 lines of a marked class (`free`, `unread`) · declarations matched: 4 · lines matching no indexed declaration: 1 · "
+    "audited results carrying the mark: 3 (unconditional 2, conditional 1) · marked names in a producers list: 0.",
+    "| `Salt.Fx.free_c` | unconditional·free-constant | 0 | 0 |",       # the audited-results table carries it too
+]
 
 
 def check_fixture(fx, families=None) -> list:
+    fx = dict(fx)
+    rows, bad = baseline_rows(fx.pop(fc.BASELINE, ""))
     ledgers = sorted(p for p in fx if p.endswith("All.lean"))
-    B = build(fx, ledgers, families)
-    errs = []
+    B = build(fx, ledgers, families, rows)
+    errs = ["baseline line %d: %s" % b for b in bad]
+    if B["free"] != EXPECT_FREE: errs.append("free marks %s" % sorted(B["free"].items()))
+    if B["free_unmatched"] != EXPECT_FREE_UNMATCHED: errs.append("free unmatched %s" % B["free_unmatched"])
+    page, tsv = render(B, "fixture", "fixture")
+    cells = {c[1]: c[2] for c in (ln.split("\t") for ln in tsv.split("\n")) if c[0] == "result"}
+    for n, want in EXPECT_KIND_CELL.items():
+        if cells.get(n) != want: errs.append("%s: KIND cell %s, want %s" % (n, cells.get(n), want))
+    if any(r["kind"] not in rc.KINDS for r in B["results"].values()):
+        errs.append("a result's KIND is no longer item 1's (the mark is display only)")
+    for want in EXPECT_FREE_PAGE:
+        if want not in page: errs.append("the page lacks: %s" % want[:70])
     for P, s in EXPECT_STATUS.items():
         if B["status"].get(P) != s: errs.append("%s: status %s, want %s" % (P, B["status"].get(P), s))
-    if [n for n, _ in B["producers"].get("Salt.Fx.HDis", [])] != ["Salt.Fx.hdis_holds"]:
+    if B["producers"].get("Salt.Fx.HDis", []) != [("Salt.Fx.hdis_holds", False)]:
         errs.append("HDis producers %s" % B["producers"].get("Salt.Fx.HDis"))
+    # GUARDED by a premise item 1 does not read: a Prop constant, a dotted predicate
+    for P, n in (("Salt.Fx.HRH", "Salt.Fx.hrh_cond"), ("Salt.Fx.HPr", "Salt.Fx.hpr_cond")):
+        if B["producers"].get(P, []) != [(n, True)]:
+            errs.append("%s producers %s" % (P, B["producers"].get(P)))
+    # GUARDED at specific arguments: `HPt 3` is, `(k) : HPt k` is not
+    if sorted(B["producers"].get("Salt.Fx.HPt", [])) != [("Salt.Fx.hpt_bound", False), ("Salt.Fx.hpt_three", True)]:
+        errs.append("HPt producers %s" % B["producers"].get("Salt.Fx.HPt"))
     if B["condp"].get("Salt.Fx.HCondProd") != ["Salt.Fx.cp"]: errs.append("HCondProd cond producers")
     if B["witness"].get("Salt.Fx.HWit") != ["Salt.Fx.wit"]: errs.append("HWit witness %s" % B["witness"].get("Salt.Fx.HWit"))
+    if B["witness"].get("Salt.Fx.HInh") != ["Salt.Fx.hinh_at"]: errs.append("HInh witness %s" % B["witness"].get("Salt.Fx.HInh"))
+    page, _ = render(B, "fixture", "fixture")       # the witness is NAMED on the page where no producer is
+    if "| `Salt.Fx.HInh` | OPEN | — · witness `Salt.Fx.hinh_at` (Salt/MR/VacuityWitnesses.lean:" not in page:
+        errs.append("HInh row does not name its witness")
     if len(B["hang"].get("Salt.Fx.HOpen", [])) != 2: errs.append("HOpen hang %s" % B["hang"].get("Salt.Fx.HOpen"))
     for n, (dm, tm, deg) in EXPECT_GRAPH.items():
         r = B["results"].get(n)
@@ -840,6 +1127,22 @@ MUTANTS = [
      "hdis_holds : ∀ n, HDis n", "hdis_holds : ∀ n, n ≤ n", None),
     ("A ∧ arm: conjunct producer loses P", "Salt/Fx/Main.lean",
      "conj_holds : HConj ∧ 1 ≤ 2", "conj_holds : 1 ≤ 1 ∧ 1 ≤ 2", None),
+    ("A GUARDED (premise): the RiemannHypothesis binder removed", "Salt/Fx/Main.lean",
+     "hrh_cond (hRH : RiemannHypothesis) (k : ℕ) : HRH k", "hrh_cond (k : ℕ) : HRH k", None),
+    ("A GUARDED (premise): the dotted p.Prime binder removed", "Salt/Fx/Main.lean",
+     "hpr_cond (p : ℕ) (hp : p.Prime) : HPr p", "hpr_cond (p : ℕ) : HPr p", None),
+    ("A top-level ↔: the iff's right side made the whole conclusion", "Salt/Fx/Main.lean",
+     "loose_iff (n : ℕ) : n = n ↔ True ∧ HLoose n", "loose_iff (n : ℕ) : True ∧ HLoose n", None),
+    ("A top-level if: the condition made the conclusion", "Salt/Fx/Main.lean",
+     "loose_ite (n : ℕ) : fxw n = if n ≠ 0 ∧ HLoose n then 1 else 0", "loose_ite (n : ℕ) : n ≠ 0 ∧ HLoose n", None),
+    ("A binder conjunct: the ∃ dropped, its last conjunct made a producer", "Salt/Fx/Main.lean",
+     "loose_ex (n : ℕ) : n = n ∧ ∃ y, y = n ∧ HLoose y", "loose_ex (n : ℕ) : n = n ∧ n = n ∧ HLoose n", None),
+    ("A negated binder conjunct: the ¬ ∃ dropped, its last conjunct made a producer", "Salt/Fx/Main.lean",
+     "loose_neg (n : ℕ) : n = n ∧ ¬ ∃ y, y < n ∧ HLoose y", "loose_neg (n : ℕ) : n = n ∧ n < n ∧ HLoose n", None),
+    ("A top-level ∨: the disjunction made its left side", "Salt/Fx/Main.lean",
+     "loose_or (n : ℕ) : HLoose n ∧ True ∨ n = n", "loose_or (n : ℕ) : HLoose n ∧ True", None),
+    ("A `=` conjunct: the conjunction made a disjunction", "Salt/Fx/Main.lean",
+     "eqconj_holds (n : ℕ) : fxw n = n ∧ HEqConj n", "eqconj_holds (n : ℕ) : fxw n = n ∨ HEqConj n", None),
     ("A ↔ exclusion: iff producer becomes a direct producer", "Salt/Fx/Main.lean",
      "iff_only : HIff ↔ True := by simp [HIff]", "iff_only : HIff := fun x => rfl", None),
     ("A one-level ∧: nested producer flattened", "Salt/Fx/Main.lean",
@@ -850,6 +1153,8 @@ MUTANTS = [
      "end Salt.Fx", "theorem hopen_holds : HOpen := fun x => ⟨x + 1, Nat.lt_succ_self x⟩\nend Salt.Fx", None),
     ("A STRUCTURAL body rule: quantifier unbounded", "Salt/Fx/Defs.lean",
      "∀ n ∈ A, n ≠ 0", "∀ n, n ∈ A → n ≠ 0 ∧ ∃ m, m < n", None),
+    ("A INHABITANT file: the same inhabitant declared in an ordinary module", "Salt/Fx/Main.lean",
+     "end Salt.Fx", "theorem hinh_main : HInh 0 := fun x => ⟨x + 1, by omega⟩\nend Salt.Fx", None),
     ("A ∃ exclusion: witness producer becomes direct", "Salt/Fx/Main.lean",
      "wit : ∃ c : ℕ, 0 ≤ c ∧ HWit c", "wit : HWit 0", None),
     ("A STRUCTURAL (vi): body calls a corpus function", "Salt/Fx/Defs.lean",
@@ -864,6 +1169,12 @@ MUTANTS = [
      "4 ≤ 2 ^ j ∧ j ≠ 0", "4 ≤ 2 ^ j ∧ Nat.Prime j", None),
     ("A FRAME socket: its corpus call removed (becomes a frame)", "Salt/Fx/Defs.lean",
      "fxw (b n) ≤ R", "b n ≤ R", None),
+    ("A GUARDED (specific args): the producer at 3 binds its argument", "Salt/Fx/Main.lean",
+     "hpt_three : HPt 3", "hpt_three (j : ℕ) : HPt j", None),
+    ("A GUARDED (specific args): the bound producer at k + 1", "Salt/Fx/Main.lean",
+     "hpt_bound (k : ℕ) : HPt k", "hpt_bound (k : ℕ) : HPt (k + 1)", None),
+    ("A GUARDED (specific args): a ∀-bound argument made a constant", "Salt/Fx/Main.lean",
+     "hdis_holds : ∀ n, HDis n := fun n m h => h", "hdis_holds : ∀ n, HDis 0 := fun n m h => h", None),
     ("B direct-ref arm: top_b's reference removed", "Salt/Fx/Main.lean",
      "top_b : 2 ≤ 3 := Salt.Entropy.ent_core", "top_b : 2 ≤ 3 := by norm_num", None),
     ("B open-resolution arm: `open` dropped", "Salt/Fx/Main.lean", "open Salt.Entropy\n", "\n", None),
@@ -875,6 +1186,22 @@ MUTANTS = [
      lambda: _fam_without("entropy decrement", "paths", "Salt/Entropy/")),
     ("B in-degree arm: an extra audited dependent", "Salt/Fx/Main.lean",
      "theorem top_d (h : HOpen) : True := trivial", "theorem top_d (h : HOpen) : True := (fun _ => trivial) Salt.LS.ls_core", None),
+    ("FREE mark: a marked line removed from the baseline", fc.BASELINE,
+     "Salt/Fx/Main.lean::free_c\tlast\tfree\n", "", None),
+    ("FREE key is path AND name: the line names the other file's free_c", fc.BASELINE,
+     "Salt/Fx/Main.lean::free_c\tlast\tfree", "Salt/LS/Fx.lean::free_c\tlast\tfree", None),
+    ("FREE classes: a class that is not marked made `free`", fc.BASELINE,
+     "free_o\tlast\tpositivity", "free_o\tlast\tfree", None),
+    ("FREE suffix by class: the `unread` line made `free`", fc.BASELINE,
+     "free_n\tnested\tunread", "free_n\tnested\tfree", None),
+    ("FREE unmatched: the line with no declaration removed", fc.BASELINE,
+     "Salt/Fx/Gone.lean::free_gone\tlast\tfree\n", "", None),
+    ("FREE baseline: one more line, with two columns (no mark changes)", fc.BASELINE,
+     "# fixture\n", "# fixture\nSalt/Fx/Main.lean::top_a\tlast\n", None),
+    ("FREE on any KIND: the conditional result loses its binder", "Salt/Fx/Main.lean",
+     "free_k (h : HNested) (n : ℕ)", "free_k (n : ℕ)", None),
+    ("FREE not audited: the unaudited theorem gains a ledger line", "Salt/Fx/All.lean",
+     "Salt.Fx.free_o Salt.LS.free_c", "Salt.Fx.free_o Salt.LS.free_c Salt.Fx.free_u", None),
 ]
 
 
@@ -882,7 +1209,8 @@ def self_test() -> int:
     errs = check_fixture(dict(FIXTURE))
     if errs:
         print("SELF-TEST FAIL (clean fixture):"); [print("  " + e) for e in errs]; return 1
-    print("clean fixture: %d statuses + %d graph rows as expected" % (len(EXPECT_STATUS), len(EXPECT_GRAPH)))
+    print("clean fixture: %d statuses + %d graph rows + %d free-constant marks, %d KIND cells and %d page lines as expected"
+          % (len(EXPECT_STATUS), len(EXPECT_GRAPH), len(EXPECT_FREE), len(EXPECT_KIND_CELL), len(EXPECT_FREE_PAGE)))
     killed = 0
     for label, f, old, new, fam in MUTANTS:
         fx = dict(FIXTURE)
@@ -893,12 +1221,18 @@ def self_test() -> int:
         killed += bool(e)
         print("  mutant %-56s %s%s" % (label[:56], "KILLED" if e else "SURVIVED", (" (" + e[0][:70] + ")") if e else ""))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
-    return 0 if killed == len(MUTANTS) else 1
+    # this generator's own main on a twin of a marked key: rc 2 by the refusal (results_catalogue's fixture)
+    main_ok, why = rc.main_refuses_twin(main, rc, "methods_catalogue")
+    print("main arm (--check on a twin): %s" % ("ok" if main_ok else "FAIL (%s)" % why))
+    return 0 if killed == len(MUTANTS) and main_ok else 1
 
 
 def main(argv):
     if "--self-test" in argv: return self_test()
-    page, tsv, B = generate()
+    try:
+        page, tsv, B = generate()
+    except rc.AmbiguousBaselineKey as e:
+        return rc.refuse_ambiguous("methods_catalogue", e)
     if "--check" in argv:
         bad = []
         for P, want in CONTROLS:

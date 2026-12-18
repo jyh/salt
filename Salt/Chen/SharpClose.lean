@@ -188,7 +188,7 @@ carriers each take a single `hstepWPC` slot of the exact type produced here:
 
 * `TwinSharp.twin_A1_lower_B`   (TwinSharp.lean:60) — slot
     `hstepWPC : StepHypWPC (fun n => cfSharpB n ε) (fun _ => chSharpB ε) ε (tauSharpB ε)`
-* `TwinSharp.twin_A2_per_prime_B` (TwinSharp.lean:108) — same slot type.
+* `TwinSharp.twin_A2_per_prime_B` (TwinSharp.lean:113) — same slot type.
 
 `stepHypWPC_sharpB ε hε hεsmall : StepHypWPC (fun n => cfSharpB n ε) (fun _ => chSharpB ε) ε
 (tauSharpB ε)` fills BOTH.  The two `#check`s below elaborate the actual partial applications

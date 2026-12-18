@@ -38,7 +38,7 @@ historical record of the slot's design.
 * **§3 — the twisted summatory functions and the truncation transfer.**
   `MmuChi`, `MlambdaChi` (ℂ-valued), and
   `MlambdaChi_eq_sum_MmuChi : M_{λχ̄}(y) = ∑_{d ≤ √y} χ̄(d²)d^{2it}·M_{μχ̄}(⌊y/d²⌋)`
-  — the twisted `Mlambda_eq_sum_Mmu` (`LambdaRate.lean:301`), unconditional.
+  — the twisted `Mlambda_eq_sum_Mmu` (`LambdaRate.lean:306`), unconditional.
 * **§4 — the rate fold.**  `MmuChiRate` (the honest slot), `LambdaChiSummatory`,
   `MlambdaChi_rate` and the deliverable `LambdaChiSummatory_of_MmuChiRate`.
 
@@ -131,7 +131,7 @@ half of the height range and one twelfth of the conductor range.
 ## THE HONEST SLOT (`MmuChiRate` — ⟦LANDED 2026-07-30⟧ `PortClose.mmuChiRate_holds_gated`)
 
 `MmuChiRate` is a hypothesis `Prop`, the twisted twin of `Salt.TwinBar.MmuRate`
-(`LambdaRate.lean:58`).  Like `MmuRate` (`Salt.SW.mmuRate_holds`,
+(`LambdaRate.lean:63`).  Like `MmuRate` (`Salt.SW.mmuRate_holds`,
 `Salt/SW/MobiusRateClose.lean:1062`), it is now LANDED — the P-5/SHALLOW/MIRROR/CLOSE
 chain discharged it with no hypotheses.  The prose below is the slot's design record;
 it was exactly the port's two obligations from the freeze:
@@ -389,7 +389,7 @@ theorem MmuChi_inner {q : ℕ} (χ : DirichletCharacter ℂ q) (t : ℝ) (y d : 
 /-- **The twisted hyperbola fold (UNCONDITIONAL)**:
 `M_{λχ̄}(y) = ∑_{d ≤ √y} χ̄(d²)d^{2it}·M_{μχ̄}(⌊y/d²⌋)`.
 
-The twisted `Salt.TwinBar.Mlambda_eq_sum_Mmu` (`LambdaRate.lean:301`).  The per-`d` factor
+The twisted `Salt.TwinBar.Mlambda_eq_sum_Mmu` (`LambdaRate.lean:306`).  The per-`d` factor
 `w(d²) = χ̄(d²)·d^{2it}` is exactly what complete multiplicativity leaves behind, and it is
 the ONLY difference from the untwisted identity; `‖w(d²)‖ ≤ 1` then makes the rate fold
 character-blind. -/
@@ -502,7 +502,7 @@ conductor range; the gate is on the modulus, which is the weaker demand since
 `|t| ≤ y` is what the smoothed-Perron contour at the landed χ-VK zero-free region delivers.
 The header records the derivation of the ceiling and the consumers' slack.
 
-This is the twisted twin of `Salt.TwinBar.MmuRate` (`LambdaRate.lean:58`).  The untwisted
+This is the twisted twin of `Salt.TwinBar.MmuRate` (`LambdaRate.lean:63`).  The untwisted
 `MmuRate` IS landed (`Salt.SW.mmuRate_holds`); this `Prop` now is too
 (`PortClose.mmuChiRate_holds_gated`, 2026-07-30) — it was the port's
 centerpiece: exactly obligation **O4** (the `MobiusRateClose` re-run at `L(s,χ)`
@@ -517,7 +517,7 @@ def MmuChiRate : Prop :=
         ‖MmuChi χ t y‖ ≤ C * y / (Real.log y) ^ A
 
 /-- **The twisted Liouville summatory rate at a fixed saving `A`** — the twisted twin of
-`Salt.TwinBar.LambdaSummatory` (`LambdaRate.lean:64`), at the conductor range
+`Salt.TwinBar.LambdaSummatory` (`LambdaRate.lean:69`), at the conductor range
 `q ≤ (log y)^11` and the height range `|t| ≤ ⌊√y⌋`: the fold spends one of `MmuChiRate`'s
 twelve exponents of conductor AND half of its height range (see the file header's D1
 audit). -/
@@ -715,7 +715,7 @@ theorem MlambdaChi_rate (hMmu : MmuChiRate) (A : ℝ) (hA : 0 < A) :
 /-- **⟦O3⟧ THE DELIVERABLE — the twisted `μ → λ` bridge.**  The twisted `λχ̄ n^{it}` window
 rate at every saving `A > 0`, CONDITIONAL on the twisted μ-rate slot `MmuChiRate`.
 
-The twisted twin of `Salt.TwinBar.LambdaSummatory_of_MmuRate` (`LambdaRate.lean:580`).
+The twisted twin of `Salt.TwinBar.LambdaSummatory_of_MmuRate` (`LambdaRate.lean:585`).
 Everything in the *bridge* is unconditional; the hypothesis `MmuChiRate` is
 ⟦LANDED 2026-07-30⟧ (`PortClose.mmuChiRate_holds_gated`) — it was
 exactly the port's obligations **O4** (the `MobiusRateClose` re-run at `L(s,χ)`) and

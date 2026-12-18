@@ -93,7 +93,7 @@ def M4ChiRowMeanSq_L (R : ChowlaRegime) (M k : ℕ) (MS : ℕ → ℝ) : Prop :=
         ≤ MS H
 
 /-! ### `M4WaveClosed` :935 — `M4ClassBlockMeanSq_gk` -/
-/-- **THE ANALYTIC ITEM AT THE LEVER** — `M4ClassBlockMeanSq_L` (:198). -/
+/-- **THE ANALYTIC ITEM AT THE LEVER** — `M4ClassBlockMeanSq_L` (:48). -/
 def M4ClassBlockMeanSq_L_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (Bcl : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H →
     ∀ i < k, ∀ r, r < q →
@@ -102,20 +102,20 @@ def M4ClassBlockMeanSq_L_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (Bcl : ℕ 
         ≤ Bcl H * (H : ℝ) ^ 2 * (doorLadder R.x H (i + 1) : ℝ)
 
 /-! ### `M4WaveClosed` :986 — `doorSievedWindow_gk` -/
-/-- **THE DOOR'S SIEVED WINDOW AT THE LEVER** — `doorSievedWindow_L` (:392), with the
+/-- **THE DOOR'S SIEVED WINDOW AT THE LEVER** — `doorSievedWindow_L` (:58), with the
 sub-window binder α-renamed `K ↦ Kw`.  THE SIEVE SET GENUINELY MOVES: `𝒫`, `𝒬` grow with the
 lever, so this is a different `Finset`. -/
 def doorSievedWindow_L_gk (K M Kw n : ℕ) : Finset ℕ :=
   sievedWindow (MemS (calP (AdoorL M) (s13GK K M)) (calQK (AdoorL M) (s13GK K M) M) 2) Kw n
 
 /-! ### `M4WaveClosed` :1226 — `doorChiCoeff_gk` -/
-/-- **THE SIEVED, χ-TWISTED DATUM AT THE LEVER** — `doorChiCoeff_L` (:761). -/
+/-- **THE SIEVED, χ-TWISTED DATUM AT THE LEVER** — `doorChiCoeff_L` (:64). -/
 def doorChiCoeff_L_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M : ℕ) : ℕ → ℂ :=
   memSCoeff (calP (AdoorL M) (s13GK K M)) (calQK (AdoorL M) (s13GK K M) M) 2 (liouChi χ)
 
 /-! ### `M4WaveClosed` :1230 — `absWindowSum_doorChiCoeff_zero_gk` -/
 /-- The indicator-restricted window sum IS the sum over the levered sieved window —
-`absWindowSum_doorChiCoeff_zero_L` (:765). -/
+`absWindowSum_doorChiCoeff_zero_L` (:69). -/
 theorem absWindowSum_doorChiCoeff_zero_L_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q)
     (M H n : ℕ) :
     absWindowSum (doorChiCoeff_L_gk K χ M) H n 0
@@ -124,7 +124,7 @@ theorem absWindowSum_doorChiCoeff_zero_L_gk (K : ℕ) {q : ℕ} (χ : DirichletC
   rfl
 
 /-! ### `M4WaveClosed` :1239 — `M4ChiRowMeanSq_gk` -/
-/-- **THE ROW INPUT, PER CHARACTER, AT THE LEVER** — `M4ChiRowMeanSq_L` (:779). -/
+/-- **THE ROW INPUT, PER CHARACTER, AT THE LEVER** — `M4ChiRowMeanSq_L` (:84). -/
 def M4ChiRowMeanSq_L_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (MS : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H →
     ∀ i < k, ∀ χ : DirichletCharacter ℂ q,
@@ -389,7 +389,7 @@ theorem m4_nonCoprime_classMeanSq_N_L {R : ChowlaRegime} {M k : ℕ} {Bcl : ℕ 
     (fun H hlo hhi _ _ _ hq hqQ => classSup_le_dilate_L hM hq hqQ (hgate H hlo hhi)) harc hcp
 
 /-! ### `M4NonCoprime` :717 — `classSup_le_dilate_gk` -/
-/-- **THE POINTWISE TRANSPORT AT THE LEVER** — `classSup_le_dilate_L` (:304). -/
+/-- **THE POINTWISE TRANSPORT AT THE LEVER** — `classSup_le_dilate_L` (:299). -/
 theorem classSup_le_dilate_L_gk (K : ℕ) {M H q r n : ℕ} {W : ℝ} (hM : 1 ≤ M) (hq : 0 < q)
     (hqW : (q : ℝ) ≤ W) (hW : W < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ)) :
     classSup (doorSievedCoeff_L_gk K M) H n q r
@@ -406,7 +406,7 @@ theorem classSup_le_dilate_L_gk (K : ℕ) {M H q r n : ℕ} {W : ℝ} (hM : 1 �
   exact le_classSup _ _ _ _ _ hlen
 
 /-! ### `M4NonCoprime` :733 — `M4CoprimeBlockMeanSq_gk` -/
-/-- **THE COPRIME FAMILY AT THE LEVER** — `M4CoprimeBlockMeanSq_L` (:339). -/
+/-- **THE COPRIME FAMILY AT THE LEVER** — `M4CoprimeBlockMeanSq_L` (:330). -/
 def M4CoprimeBlockMeanSq_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H →
     ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H → ∀ r, r < q → Nat.Coprime q r →
@@ -415,7 +415,7 @@ def M4CoprimeBlockMeanSq_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : ℕ 
           ≤ Bcl H * (L : ℝ) ^ 2 * (A : ℝ)
 
 /-! ### `M4NonCoprime` :764 — `m4_nonCoprime_classMeanSq_gk` -/
-/-- **⟦R2⟧ AT THE LEVER** — `m4_nonCoprime_classMeanSq_L` (:393). -/
+/-- **⟦R2⟧ AT THE LEVER** — `m4_nonCoprime_classMeanSq_L` (:350). -/
 theorem m4_nonCoprime_classMeanSq_L_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} {Bcl : ℕ → ℝ}
     (hM : 1 ≤ M) (hBcl0 : ∀ H : ℕ, 0 ≤ Bcl H)
     (hgate : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
@@ -427,7 +427,7 @@ theorem m4_nonCoprime_classMeanSq_L_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} 
     (fun H hlo hhi _ _ _ hq hqQ => classSup_le_dilate_L_gk K hM hq hqQ (hgate H hlo hhi)) harc hcp
 
 /-! ### `M4NonCoprime` :775 — `M4CoprimeBlockMeanSqN_gk` -/
-/-- **THE NARROWED COPRIME FAMILY AT THE LEVER** — `M4CoprimeBlockMeanSqN_L` (:527). -/
+/-- **THE NARROWED COPRIME FAMILY AT THE LEVER** — `M4CoprimeBlockMeanSqN_L` (:365). -/
 def M4CoprimeBlockMeanSqN_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → (H : ℝ) ≤ arcDen 12 H * (L : ℝ) →
     ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H → ∀ r, r < q → Nat.Coprime q r →
@@ -436,7 +436,7 @@ def M4CoprimeBlockMeanSqN_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : ℕ
           ≤ Bcl H * (L : ℝ) ^ 2 * (A : ℝ)
 
 /-! ### `M4NonCoprime` :796 — `m4_nonCoprime_classMeanSq_N_gk` -/
-/-- **⟦R2⟧, AT THE NARROWED TWIN, AT THE LEVER** — `m4_nonCoprime_classMeanSq_N_L` (:577). -/
+/-- **⟦R2⟧, AT THE NARROWED TWIN, AT THE LEVER** — `m4_nonCoprime_classMeanSq_N_L` (:381). -/
 theorem m4_nonCoprime_classMeanSq_N_L_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} {Bcl : ℕ → ℝ}
     (hM : 1 ≤ M) (hBcl0 : ∀ H : ℕ, 0 ≤ Bcl H)
     (hgate : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →

@@ -1088,7 +1088,7 @@ claim about Chowla, about the door's supply, or about twins is made or moved her
   -- cheaper to leave than to re-audit, and each still gates its own name transitively.)
   Salt.Entropy.Chowla.circle_method_estimate_sq_h
   -- ⭐ DESK row o (2026-09-01, math): the `L²` h-lane CONSUMER, `Theorem23Shell.lean:388` — the
-  -- cross of `log_chowla_two_shell_xi_sq` (`:362`) and `log_chowla_two_shell_xi_h` (`:488`).
+  -- cross of `log_chowla_two_shell_xi_sq` (`:516`) and `log_chowla_two_shell_xi_h` (`:595`).
   -- Registered HERE, in the same commit that lands it, because an unregistered name is invisible
   -- to this gate forever and its absence looks exactly like a name that passed (the 08/31 catch).
   -- ⛔ It is a CONSUMER: it asserts no supply for `MRTUniformityXiL2H`, which stays an open
@@ -1157,8 +1157,9 @@ does not, which is what made the obvious uniform route false at `h = 1, 2`.
 159.47 bits.  (An earlier seat figure of 199.9 bits took `C₁ = 2^35` as FIXED; it is not.)
 📌 `eps_line_h` is minted although the helm's bus line withdrew the name, because the H2b/H2c
 commission cites it twice; the conflict is recorded in its docstring rather than resolved
-silently.  `h_le_1096_of_log_le_seven` duplicates `Salt.MR.h_le_1096_of_hh7` deliberately: MR
-imports Entropy and not the reverse.  `h_le_1202604_of_log_le_fourteen` (2026-09-08, the
+silently.  `h_le_1096_of_log_le_seven` duplicated `Salt.MR.h_le_1096_of_hh7` deliberately: MR
+imports Entropy and not the reverse (O13-e retired the MR copy into it, 2026-12-15).
+`h_le_1202604_of_log_le_fourteen` (2026-09-08, the
 `h`-cap reach — council ⑤, "(B)", target `h ≤ 10⁶`) is that pair's `log h ≤ 14` twin,
 `h ≤ ⌊e^14⌋ = 1202604`; it is a NEW name with its OWN binder and the `7` pair is untouched.
 Nothing bears on twin primes: a bound on `|Ξ_H(h)|`, conditional on nothing.

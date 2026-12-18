@@ -29,7 +29,7 @@ This file is wave **W-RBD**: the bundle's four co-factor fields, at the shared b
 | `Rbd_socket` | 1072 | SUPPLIED | `RbdSupply.m4_supplier_all_chi` at `J = 2`, `Ps = 1` |
 
 ⟦MAESTRO RULING 9⟧ `Rbd_grade` and `Cq_gate` are carried as SUPPLIER HYPOTHESES — they are
-hypotheses at all six landed sites already (`M4DoorClose:266`/`:211`,
+hypotheses at all six landed sites already (`M4DoorClose:266`/`:212`,
 `M4DoorClosePool:208/532/887/1217`, `M4T0Discharge:636`), so the corpus posture is
 unchanged.  They are stated here VERBATIM at the pin `C_R := gradeCR2 Cb`, which is the
 spelling every one of those sites uses; the wide-arm grading page (which would DERIVE them)
@@ -101,7 +101,7 @@ four co-factor fields — `Rbd_nonneg` (1066), `Rbd_grade` (1068), `Cq_gate` (10
   `Rbd = 2 ^ 2 * Rbar0` (⟦`J = 2`⟧) and `CR = gradeCR2 Cb`.
 
 The hypothesis register is `RbdSupply.m4_supplier_all_chi`'s, verbatim, at the S13 pin
-(module header), together with the three lines `M4DoorClose:265`, `:265` and `:211` that
+(module header), together with the three lines `M4DoorClose:265`, `:266` and `:212` that
 ⟦RULING 9⟧ keeps as supplier hypotheses.  The existentials `X₀` and `K` are the supplier's
 own — a wide-supply scale and the `_vt` floor's threshold constant. -/
 theorem s13CapRbd_all (Qm : ℕ) :
@@ -159,7 +159,7 @@ theorem s13CapRbd_all (Qm : ℕ) :
         (∀ j ∈ ramI (H83 ((Nd : ℕ) : ℝ) theta293) P Q,
           cofactorRbdGen S ((kk j : ℕ) : ℝ) ((Mt j : ℕ) : ℝ)
               (Tstar2 ((Mt j : ℕ) : ℝ) (Real.log ((Mt j : ℕ) : ℝ))) Rrad ≤ Rbar0) →
-        -- ⟦RULING 9 — the three carried register lines (`M4DoorClose:265`, `:265`, `:211`)⟧
+        -- ⟦RULING 9 — the three carried register lines (`M4DoorClose:265`, `:266`, `:212`)⟧
         0 ≤ Rbar0 →
         4 * Rbar0 ≤ gradeCR2 Cb * (Real.log ((Nd : ℕ) : ℝ)) ^ (-rho293) →
         1728 * Cq * (gradeCR2 Cb) ^ 2 ≤ (Real.log ((Nd : ℕ) : ℝ)) ^ (2 * theta293) →
@@ -248,7 +248,7 @@ theorem s13CapRbd_all_gk (K : ℕ) (Qm : ℕ) :
         (∀ j ∈ ramI (H83 ((Nd : ℕ) : ℝ) theta293) P Q,
           cofactorRbdGen S ((kk j : ℕ) : ℝ) ((Mt j : ℕ) : ℝ)
               (Tstar2 ((Mt j : ℕ) : ℝ) (Real.log ((Mt j : ℕ) : ℝ))) Rrad ≤ Rbar0) →
-        -- ⟦RULING 9 — the three carried register lines (`M4DoorClose:265`, `:265`, `:211`)⟧
+        -- ⟦RULING 9 — the three carried register lines (`M4DoorClose:265`, `:266`, `:212`)⟧
         0 ≤ Rbar0 →
         4 * Rbar0 ≤ gradeCR2 Cb * (Real.log ((Nd : ℕ) : ℝ)) ^ (-rho293) →
         1728 * Cq * (gradeCR2 Cb) ^ 2 ≤ (Real.log ((Nd : ℕ) : ℝ)) ^ (2 * theta293) →

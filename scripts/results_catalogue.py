@@ -18,6 +18,11 @@ ledgers `Salt/*/All.lean` -- resolves each to its declaration site, and classifi
   OBJECT (one or more tags): from the declaration's PATH and from SYMBOLS in its statement,
   via the two data tables PATH_OBJECTS / SYMBOL_OBJECTS below (printed on the page).
 
+  THE FREE-CONSTANT MARK (O114): a name whose `path::name` is a line of class `free` or `unread`
+  in scripts/free_constants_baseline.tsv (read through check_free_constants.load_baseline,
+  imported, not forked) carries a suffix after its name on the page. DISPLAY ONLY: the KIND and
+  every count are unchanged. The matcher lives here; item 2 (methods_catalogue) uses this one.
+
 Pure Python 3 stdlib. Source-level parse only -- NO Lean elaboration -- so every limit of
 that is printed on the page beside the counts.
 
@@ -29,12 +34,19 @@ Usage (from anywhere):
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from collections import defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_free_constants as fc  # noqa: E402  (O114: the free-constant baseline's reader, reused, not forked)
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join("docs", "CATALOGUE.md")
@@ -468,6 +480,20 @@ def prop_shaped(typ: str, ns, opens, propdefs) -> bool:
     return False
 
 
+# A `∀` body whose final codomain is headed by one of these is a TYPE (a family of data), not a Prop.
+TYPE_FORMERS = ("Finset", "Set", "Multiset", "List", "Fin", "ZMod", "Option", "Matrix", "Polynomial", "Type",
+                "Sort", "ℕ", "ℤ", "ℚ", "ℝ", "ℂ", "Bool", "ENNReal", "NNReal", "ℝ≥0", "ℝ≥0∞")
+
+
+def type_codomain(body: str) -> bool:
+    """`∀ (H : ℕ), Finset (ZMod H)` is a type; `∀ q, P q` is not (an `∃` body is always a Prop)."""
+    b = " ".join(body.split())
+    if not b.startswith("∀"): return False
+    final = strip_parens(arrow_parts(b)[-1])
+    head = final.split()[0].strip("(") if final else ""
+    return head in TYPE_FORMERS
+
+
 def build_propdefs(decls: dict) -> set[str]:
     """Every corpus-declared Prop-valued name (whole tree, not only the audited ones)."""
     props: set[str] = set()
@@ -485,7 +511,7 @@ def build_propdefs(decls: dict) -> set[str]:
                     props.add(name); continue
             if d.kw in ("def", "abbrev") and concl is None:
                 b = d.body
-                if b.startswith(("∀", "∃")) or (b and prop_shaped(b.split("\n")[0], d.ns, d.opens, props)
+                if (b.startswith(("∀", "∃")) and not type_codomain(b)) or (b and prop_shaped(b.split("\n")[0], d.ns, d.opens, props)
                                                   and not b.startswith(("fun", "λ", "by", "⟨", "{"))):
                     props.add(name)
     return props
@@ -596,11 +622,66 @@ def git(*args):
     return subprocess.run(["git", "-C", REPO] + list(args), capture_output=True, text=True).stdout.strip()
 
 
-def build(files: dict[str, str], ledgers: list[str]):
+# ---------------------------------------------------------------- FREE-CONSTANT MARK (DATA -- A CHOICE, O114)
+# baseline class -> the suffix a marked name carries. The baseline's other classes (positivity, probe, ordinary)
+# are not marked: by their reader's class those statements say more than "a witness exists".
+FREE_MARKS = {"free": "free-constant", "unread": "free-constant-unread"}
+FREE_SEP = "·"
+
+
+class AmbiguousBaselineKey(Exception):
+    """A baseline key of a marked class names more than one indexed declaration."""
+
+
+def free_marks(decls, rows):
+    """(full name -> baseline class, baseline keys of a marked class that match no indexed declaration).
+    `rows` is check_free_constants.load_baseline's dict. A key is `<path>::<name as written>`: a declaration
+    matches by its path AND that name, never by the name alone. A marked key that names MORE than one
+    declaration (one short name in two namespaces of one file) raises AmbiguousBaselineKey: the key cannot say
+    which of them the reader classed, and marking both would mark a statement nobody read."""
+    by_key = defaultdict(list)
+    for n, d in decls.items(): by_key["%s::%s" % (d.path, d.short)].append(n)
+    marked, unmatched, twice = {}, [], []
+    for key in sorted(rows):
+        cls = rows[key][1]
+        if cls not in FREE_MARKS: continue
+        if key not in by_key: unmatched.append(key)
+        elif len(by_key[key]) > 1: twice.append("%s is %s" % (key, " and ".join(sorted(by_key[key]))))
+        for n in by_key.get(key, ()): marked[n] = cls
+    if twice: raise AmbiguousBaselineKey("; ".join(twice))
+    return marked, unmatched
+
+
+def baseline_rows(text: str):
+    """check_free_constants.load_baseline on a baseline given as TEXT (a fixture's): (rows, bad lines)."""
+    scratch = tempfile.mkdtemp(prefix="catalogue-baseline-")
+    try:
+        p = os.path.join(scratch, fc.BASELINE)
+        os.makedirs(os.path.dirname(p))
+        with open(p, "w", encoding="utf-8") as fh: fh.write(text)
+        return fc.load_baseline(scratch)
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
+
+
+def load_free_baseline(who: str = "results_catalogue"):
+    """The repository's free-constant baseline. A file that is missing or does not parse stops the generation:
+    a page marked from half a baseline would read as a page with fewer marks."""
+    rows, bad = fc.load_baseline(REPO)
+    if bad:
+        print("%s: %s line %d: %s — the page is not generated from a baseline that does not parse"
+              % (who, fc.BASELINE, bad[0][0], bad[0][1]), file=sys.stderr)
+        sys.exit(2)
+    return rows
+
+
+def build(files: dict[str, str], ledgers: list[str], baseline=None):
+    """`baseline`: check_free_constants.load_baseline's rows (None: nothing is marked)."""
     decls: dict = {}
     for p in sorted(files):
         index_file(p, files[p], decls, {})
     propdefs = build_propdefs(decls)
+    free, free_unmatched = free_marks(decls, baseline or {})
     audited = {}  # name -> (first ledger, line) ; plus ledgers list
     raw_count, per_ledger = 0, {}
     unresolved_ctx = {}
@@ -621,12 +702,12 @@ def build(files: dict[str, str], ledgers: list[str]):
         a = audited[name]
         if not a["resolved"]:
             lp, ln = unresolved_ctx[name]
-            rows.append(dict(name=name, kind="unresolved", path=lp, line=ln, hyps=[],
+            rows.append(dict(name=name, kind="unresolved", free=None, path=lp, line=ln, hyps=[],
                              objects=objects_for(lp, "")))
             continue
         d = decls[name]
         kind, hyps = classify(d, propdefs)
-        rows.append(dict(name=name, kind=kind, path=d.path, line=d.line, hyps=hyps,
+        rows.append(dict(name=name, kind=kind, free=free.get(name), path=d.path, line=d.line, hyps=hyps,
                          objects=objects_for(d.path, d.stmt)))
     receipt = dict(ledgers=len(ledgers), with_commands=sum(1 for v in per_ledger.values() if v),
                    parsed=raw_count, distinct=len(audited),
@@ -634,8 +715,16 @@ def build(files: dict[str, str], ledgers: list[str]):
                    unresolved=sum(1 for r in rows if r["kind"] == "unresolved"),
                    dup=sum(1 for a in audited.values() if len(a["ledgers"]) > 1),
                    repeats=raw_count - len(audited),
-                   decls=len(decls), propdefs=len(propdefs))
+                   decls=len(decls), propdefs=len(propdefs),
+                   free_lines=sum(1 for r in (baseline or {}).values() if r[1] in FREE_MARKS),
+                   free_matched=len(free), free_unmatched=len(free_unmatched),
+                   free_audited=sum(1 for r in rows if r["free"]))
     return rows, receipt
+
+
+def free_suffix(x) -> str:
+    """The suffix a marked row's name carries on the page (empty for an unmarked row)."""
+    return " %s%s" % (FREE_SEP, FREE_MARKS[x["free"]]) if x.get("free") else ""
 
 
 def md_escape(s: str) -> str:
@@ -662,6 +751,14 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
     L.append("Declarations indexed across the tree: %d · corpus Prop-valued names (the hypothesis universe): %d."
              % (r["decls"], r["propdefs"]))
     L.append("")
+    marked = [x for x in rows if x.get("free")]
+    L.append("Free-constant baseline (`%s`, O114): %d lines of a marked class (%s) · declarations matched: %d · lines "
+             "matching no indexed declaration: %d · audited names carrying the mark below: %d (%s)."
+             % (fc.BASELINE, r["free_lines"], ", ".join("`%s`" % c for c in FREE_MARKS), r["free_matched"],
+                r["free_unmatched"], len(marked),
+                ", ".join("%s %d" % (k, sum(1 for x in marked if x["kind"] == k)) for k in KINDS
+                          if any(x["kind"] == k for x in marked)) or "none"))
+    L.append("")
     L.append("## KIND × OBJECT (counts; a name with several objects counts once in each object column)")
     L.append("")
     L.append("| kind | total | " + " | ".join(OBJECTS) + " |")
@@ -686,7 +783,8 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
              "ANTECEDENT (`¬ P → Q`) is not walked — the hypothesis there is Q. A hypothesis whose head is a mathlib or infix Prop (`2 ≤ x`, `Tendsto …`, `Squarefree P`) "
              "does not make a result conditional. The Prop-valued set is itself heuristic: `: Prop` / `: … → Prop` "
              "ascriptions, structures/classes all of whose fields look Prop-shaped, and untyped defs whose body is "
-             "`∀`/`∃`/relational.")
+             "`∀`/`∃`/relational, except a `∀` whose codomain is headed by a type former (`Finset`, `Set`, `ℕ`, … on "
+             "the script's `TYPE_FORMERS` list): that is a family of data, not a Prop.")
     L.append("- **Mixed data+Prop bundles are DATA.** A corpus structure carrying both data and Prop fields "
              "(e.g. `ChowlaRegime`, `HBForms`, `TruncSieve`) is not Prop-valued, so a binder of that type does "
              "NOT make a result conditional — the constraints inside a regime bundle are invisible to this column.")
@@ -694,6 +792,17 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
              "and whose proof is `rfl`, `Iff.rfl`, `Eq.refl …`, `by rfl`, `by unfold …`, `by delta …` or `by exact rfl`. "
              "Every other identity lemma is classed by its binders.")
     L.append("- **A `def` whose type is a proposition** (not `Prop` itself) is classed as a theorem, by its binders.")
+    L.append("- **A `%s%s` suffix after a name is O114's baseline, read as data, not this parser's reading.** A "
+             "name whose path and written name are a line of `%s` carries the suffix of its class (%s): its real "
+             "constant is chosen after its variables, so `unconditional` says it has no hypothesis bundle and does "
+             "NOT say its bound has content. The class is a reader's, assigned in that file; "
+             "`scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's "
+             "other classes (%s) are not marked. DISPLAY ONLY: the KIND, the section a name is listed in and every "
+             "count on this page are unchanged. A baselined theorem that is not audited is not on this page; "
+             "`docs/METHODS-CATALOGUE.md` lists every marked line."
+             % (FREE_SEP, FREE_MARKS["free"], fc.BASELINE,
+                ", ".join("`%s`: `%s%s`" % (c, FREE_SEP, s) for c, s in FREE_MARKS.items()),
+                ", ".join("`%s`" % c for c in fc.CLASSES if c not in FREE_MARKS)))
     L.append("- **The object map is a CHOICE**, reproduced verbatim below. `characters` includes multiplicative "
              "twists (`liouville`, `moebius`); symbol tags are plain substrings of the statement.")
     L.append("")
@@ -731,7 +840,7 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
         for x in ks:
             loc = "%s:%d" % (x["path"], x["line"])
             if k == "unresolved": loc = "(audited at) " + loc
-            row = "| `%s` | %s | %s |" % (md_escape(x["name"]), loc, ", ".join(x["objects"]))
+            row = "| `%s`%s | %s | %s |" % (md_escape(x["name"]), free_suffix(x), loc, ", ".join(x["objects"]))
             if k == "conditional": row += " %s |" % ", ".join("`%s`" % h for h in x["hyps"])
             L.append(row)
         L.append("")
@@ -753,7 +862,7 @@ def load_repo():
 
 def generate():
     files, ledgers, digest = load_repo()
-    rows, receipt = build(files, ledgers)
+    rows, receipt = build(files, ledgers, load_free_baseline())
     base = git("log", "-1", "--format=%h", "--", "Salt") or "unknown"
     return render(rows, receipt, base, digest), rows, receipt
 
@@ -771,6 +880,9 @@ structure Bundle where
 structure Data where
   x : ℕ
   y : ℝ
+abbrev TypeFam := ∀ (H : ℕ), Finset (ZMod H)
+def ForallHyp := ∀ q : ℕ, SWHyp q
+def ForallOpaque := ∀ q : ℕ, Zorp q
 def weight (n : ℕ) : ℝ := n
 theorem weight_eq (n : ℕ) : weight n = n := rfl
 end Salt.Fx
@@ -790,6 +902,13 @@ theorem cond_neg (h : ¬ SWHyp 4) : True := trivial
 theorem cond_negfalse (h : SWHyp 4 → False) : True := trivial
 /-- docstring naming SWHyp must not matter -/
 theorem ident_rfl (n : ℕ) : weight n = (n : ℝ) := rfl
+theorem uncond_typefam (U : TypeFam) : True := trivial
+theorem cond_forallhyp (h : ForallHyp) : True := trivial
+theorem cond_forallopaque (h : ForallOpaque) : True := trivial
+theorem free_c (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat.cast_nonneg n, le_rfl⟩
+theorem free_k (h : SWHyp 2) (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat.cast_nonneg n, le_rfl⟩
+theorem free_o (n : ℕ) : ∃ c : ℝ, 0 < c ∧ c * 0 ≤ (n : ℝ) := ⟨1, one_pos, by simp⟩
+theorem free_u (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C + 1 := ⟨n, Nat.cast_nonneg n, by linarith⟩
 end Salt.Fx
 ''',
     "Salt/Fx/All.lean": '''
@@ -803,10 +922,23 @@ import Salt.Fx.Main
 #audit_axioms Salt.Fx.uncond_named Salt.Fx.uncond_plain Salt.Fx.ident_rfl
 #audit_axioms Salt.Fx.weight_eq Salt.Fx.missing_name
 #audit_axioms Salt.Fx.cond_neg Salt.Fx.cond_negfalse
+#audit_axioms Salt.Fx.TypeFam Salt.Fx.ForallHyp Salt.Fx.uncond_typefam Salt.Fx.cond_forallhyp
+#audit_axioms Salt.Fx.ForallOpaque Salt.Fx.cond_forallopaque
+#audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_o
 namespace Salt.Fx
 #print axioms cond_simple
 end Salt.Fx
 ''',
+    # O114's free-constant baseline for the fixture (check_fixture takes it out before the corpus is indexed):
+    # a `free` line on an unconditional name, an `unread` line on a conditional one, a class that is not marked,
+    # a marked theorem that is not audited, and a line whose declaration is not in the corpus.
+    fc.BASELINE: "".join(ln + "\n" for ln in (
+        "# fixture",
+        "Salt/Fx/Main.lean::free_c\tlast\tfree",
+        "Salt/Fx/Main.lean::free_k\tnested\tunread",
+        "Salt/Fx/Main.lean::free_o\tlast\tpositivity",
+        "Salt/Fx/Main.lean::free_u\tlast\tfree",
+        "Salt/Fx/Gone.lean::free_gone\tlast\tfree")),
 }
 EXPECT = {
     "Salt.Fx.SWHyp": "statement-only", "Salt.Fx.PairHyp": "statement-only", "Salt.Fx.Bundle": "statement-only",
@@ -817,17 +949,42 @@ EXPECT = {
     "Salt.Fx.uncond_named": "unconditional", "Salt.Fx.uncond_plain": "unconditional",
     "Salt.Fx.missing_name": "unresolved",
     "Salt.Fx.cond_neg": "conditional", "Salt.Fx.cond_negfalse": "conditional",
+    # a `∀` family of DATA is not a Prop (D4); a `∀` of Props is
+    "Salt.Fx.TypeFam": "infrastructure", "Salt.Fx.ForallHyp": "statement-only",
+    "Salt.Fx.uncond_typefam": "unconditional", "Salt.Fx.cond_forallhyp": "conditional",
+    # in the Prop set by the `∀` arm alone (its codomain head is not Prop-shaped to item 1): F2
+    "Salt.Fx.ForallOpaque": "statement-only", "Salt.Fx.cond_forallopaque": "conditional",
+    # the free-constant mark changes no KIND: marked or not, a name is classed by its binders
+    "Salt.Fx.free_c": "unconditional", "Salt.Fx.free_k": "conditional", "Salt.Fx.free_o": "unconditional",
 }
+# the free-constant mark (O114): audited name -> baseline class, for the marked classes only
+EXPECT_FREE = {"Salt.Fx.free_c": "free", "Salt.Fx.free_k": "unread"}
+EXPECT_FREE_PAGE = [
+    "| `Salt.Fx.free_c` ·free-constant | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_k` ·free-constant-unread | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_o` | Salt/Fx/Main.lean:",                     # a class that is not marked: the bare name
+    "4 lines of a marked class (`free`, `unread`) · declarations matched: 3 · lines matching no indexed declaration: 1 · "
+    "audited names carrying the mark below: 2 (unconditional 1, conditional 1).",
+]
 EXPECT_HYPS = {"Salt.Fx.cond_simple": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_forall": ["Salt.Fx.SWHyp"],
                "Salt.Fx.cond_bundle": ["Salt.Fx.Bundle"], "Salt.Fx.cond_premise": ["Salt.Fx.PairHyp"],
-               "Salt.Fx.cond_neg": ["¬Salt.Fx.SWHyp"], "Salt.Fx.cond_negfalse": ["¬Salt.Fx.SWHyp"]}
+               "Salt.Fx.cond_neg": ["¬Salt.Fx.SWHyp"], "Salt.Fx.cond_negfalse": ["¬Salt.Fx.SWHyp"],
+               "Salt.Fx.uncond_typefam": [], "Salt.Fx.cond_forallhyp": ["Salt.Fx.ForallHyp"],
+               "Salt.Fx.cond_forallopaque": ["Salt.Fx.ForallOpaque"]}
 
 
 def check_fixture(fx) -> list[str]:
+    fx = dict(fx)
+    base, bad = baseline_rows(fx.pop(fc.BASELINE, ""))
     ledgers = sorted(p for p in fx if p.endswith("All.lean"))
-    rows, rc = build(fx, ledgers)
+    rows, rc = build(fx, ledgers, base)
     got = {r["name"]: r for r in rows}
-    errs = []
+    errs = ["baseline line %d: %s" % b for b in bad]
+    free = {n: r["free"] for n, r in got.items() if r["free"]}
+    if free != EXPECT_FREE: errs.append("free marks %s" % sorted(free.items()))
+    page = render(rows, rc, "fixture", "fixture")
+    for want in EXPECT_FREE_PAGE:
+        if want not in page: errs.append("the page lacks: %s" % want[:70])
     for n, k in EXPECT.items():
         if n not in got: errs.append("missing %s" % n); continue
         if got[n]["kind"] != k: errs.append("%s: kind %s, want %s" % (n, got[n]["kind"], k))
@@ -835,7 +992,7 @@ def check_fixture(fx) -> list[str]:
         if n in got and got[n]["hyps"] != hs: errs.append("%s: hyps %s, want %s" % (n, got[n]["hyps"], hs))
     extra = set(got) - set(EXPECT)
     if extra: errs.append("unexpected names %s" % sorted(extra))
-    if rc["parsed"] != 17 or rc["distinct"] != 16 or rc["repeats"] != 1:
+    if rc["parsed"] != 26 or rc["distinct"] != 25 or rc["repeats"] != 1:
         errs.append("receipt %s" % {k: rc[k] for k in ("parsed", "distinct", "repeats")})
     if got.get("Salt.Fx.cond_simple", {}).get("line") != 6: errs.append("cond_simple line %s" %
                                                                          got.get("Salt.Fx.cond_simple", {}).get("line"))
@@ -864,6 +1021,12 @@ MUTANTS = [
      "(h : ¬ SWHyp 4)", "(h : ¬ 4 ≤ 5)"),
     ("negative-polarity arm (→ False): cond_negfalse's False becomes True", "Salt/Fx/Main.lean",
      "SWHyp 4 → False", "SWHyp 4 → True"),
+    ("Prop-set type-codomain arm: TypeFam's codomain made a Prop", "Salt/Fx/Defs.lean",
+     "abbrev TypeFam := ∀ (H : ℕ), Finset (ZMod H)", "abbrev TypeFam := ∀ (H : ℕ), H ≤ H"),
+    ("Prop-set ∀ arm: ForallHyp's codomain made a type", "Salt/Fx/Defs.lean",
+     "def ForallHyp := ∀ q : ℕ, SWHyp q", "def ForallHyp := ∀ q : ℕ, Finset (Fin q)"),
+    ("Prop-set ∀ arm alone: ForallOpaque's codomain made a type", "Salt/Fx/Defs.lean",
+     "def ForallOpaque := ∀ q : ℕ, Zorp q", "def ForallOpaque := ∀ q : ℕ, Finset (Fin q)"),
     ("unresolved arm: missing_name gets a declaration", "Salt/Fx/Main.lean",
      "end Salt.Fx", "theorem missing_name : True := trivial\nend Salt.Fx"),
     ("comment stripping: the commented decl is un-commented", "Salt/Fx/Main.lean",
@@ -873,6 +1036,18 @@ MUTANTS = [
     ("ledger parse: doc-comment audit un-commented", "Salt/Fx/All.lean",
      "/-! `#audit_axioms Salt.Fx.ghost` inside a doc comment is not a command -/",
      "#audit_axioms Salt.Fx.ghost"),
+    ("FREE mark: a marked line removed from the baseline", fc.BASELINE,
+     "Salt/Fx/Main.lean::free_c\tlast\tfree\n", ""),
+    ("FREE classes: a class that is not marked made `free`", fc.BASELINE,
+     "free_o\tlast\tpositivity", "free_o\tlast\tfree"),
+    ("FREE suffix by class: the `unread` line made `free`", fc.BASELINE,
+     "free_k\tnested\tunread", "free_k\tnested\tfree"),
+    ("FREE receipt: the line with no declaration removed", fc.BASELINE,
+     "Salt/Fx/Gone.lean::free_gone\tlast\tfree\n", ""),
+    ("FREE baseline: one more line, with two columns (no mark changes)", fc.BASELINE,
+     "# fixture\n", "# fixture\nSalt/Fx/Main.lean::cond_simple\tlast\n"),
+    ("FREE changes no KIND: the marked conditional name loses its binder", "Salt/Fx/Main.lean",
+     "free_k (h : SWHyp 2) (n : ℕ)", "free_k (n : ℕ)"),
 ]
 
 
@@ -890,6 +1065,39 @@ def self_test() -> int:
         status = "KILLED" if e else "SURVIVED"
         killed += bool(e)
         print("  mutant %-62s %s%s" % (label[:62], status, (" (" + e[0][:60] + ")") if e else ""))
+    # the twin arm: a marked key whose short name is declared twice in its file (two namespaces) refuses the build
+    fx = dict(FIXTURE)
+    fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_c : True := trivial\nend Salt.Fy\n"
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    try:
+        build(fx, sorted(q for q in fx if q.endswith("All.lean")), base)
+        twin = "NOT REFUSED"
+    except AmbiguousBaselineKey as e:
+        twin = str(e)
+    twin_ok = twin == "Salt/Fx/Main.lean::free_c is Salt.Fx.free_c and Salt.Fy.free_c"
+    print("twin arm: %s" % ("ok" if twin_ok else "FAIL (%s)" % twin))
+    # the same twin on the OTHER marked class (`unread`): the repository's baseline has no `unread` line today,
+    # so only this arm reaches that class (kent's read of #946: a refusal kept to `free` survived every other arm)
+    fx = dict(FIXTURE)
+    fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_k : True := trivial\nend Salt.Fy\n"
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    try:
+        build(fx, sorted(q for q in fx if q.endswith("All.lean")), base)
+        twin = "NOT REFUSED"
+    except AmbiguousBaselineKey as e:
+        twin = str(e)
+    utwin_ok = twin == "Salt/Fx/Main.lean::free_k is Salt.Fx.free_k and Salt.Fy.free_k"
+    print("twin arm, the `unread` class: %s" % ("ok" if utwin_ok else "FAIL (%s)" % twin))
+    main_ok, why = main_refuses_twin(main, sys.modules[__name__], "results_catalogue")
+    print("main arm (--check on a twin): %s" % ("ok" if main_ok else "FAIL (%s)" % why))
+    # an UNMARKED class may name two declarations: nothing is marked from it, so nothing is refused
+    fx = dict(FIXTURE)
+    fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_o : True := trivial\nend Salt.Fy\n"
+    try:
+        untwin_ok = not check_fixture(fx)
+    except AmbiguousBaselineKey:
+        untwin_ok = False
+    print("twin arm, a class that is not marked: %s" % ("ok" if untwin_ok else "FAIL"))
     # object arm
     oerrs = []
     if objects_for("Salt/Entropy/X.lean", "") != ["entropy"]: oerrs.append("path entropy")
@@ -898,12 +1106,48 @@ def self_test() -> int:
     if "zeros" in objects_for("Salt/Fx/X.lean", "x ≤ y"): oerrs.append("object mutant: zeros from nothing")
     print("object arm: %s" % ("ok" if not oerrs else oerrs))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
-    return 0 if killed == len(MUTANTS) and not oerrs else 1
+    return 0 if killed == len(MUTANTS) and not oerrs and twin_ok and untwin_ok and utwin_ok and main_ok else 1
+
+
+def main_refuses_twin(main_fn, mod, who: str):
+    """The generator's OWN `main(["--check"])` on the fixture with a twin of a marked key: (ok, why). `mod` is the
+    module whose `load_repo` and `load_free_baseline` that generator's `generate` calls; both are stubbed to the
+    fixture for the call and restored after it. `--check` writes nothing, so a mutant here cannot touch the tree.
+    ok = rc 2 and the refusal names the key: a `main` that lets the exception out, or a refusal that returns 0,
+    fails this arm (both survived every command CI ran before it)."""
+    fx = dict(FIXTURE)
+    fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_c : True := trivial\nend Salt.Fy\n"
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    ledgers = sorted(q for q in fx if q.endswith("All.lean"))
+    saved = mod.load_repo, mod.load_free_baseline
+    mod.load_repo = lambda: (dict(fx), list(ledgers), "fixture")
+    mod.load_free_baseline = lambda *a, **k: base
+    err = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(err):
+            code = main_fn(["--check"])
+    except AmbiguousBaselineKey as e:
+        return False, "the exception left main: %s" % e
+    finally:
+        mod.load_repo, mod.load_free_baseline = saved
+    if code != 2: return False, "rc %s, want 2" % code
+    if "%s: " % who not in err.getvalue() or "Salt/Fx/Main.lean::free_c" not in err.getvalue():
+        return False, "the refusal does not name %s and the key: %r" % (who, err.getvalue()[:120])
+    return True, ""
+
+
+def refuse_ambiguous(who: str, e) -> int:
+    print("%s: %s: a line of a marked class names more than one declaration (%s) — the page is not generated: "
+          "the key `path::name` cannot tell them apart" % (who, fc.BASELINE, e), file=sys.stderr)
+    return 2
 
 
 def main(argv):
     if "--self-test" in argv: return self_test()
-    page, rows, rc = generate()
+    try:
+        page, rows, rc = generate()
+    except AmbiguousBaselineKey as e:
+        return refuse_ambiguous("results_catalogue", e)
     if "--check" in argv:
         try:
             cur = open(os.path.join(REPO, PAGE), encoding="utf-8").read()

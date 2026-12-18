@@ -11815,7 +11815,7 @@ coefficient identity (GHS Lemma 2.1/2.2 → Prop 2.1 core).
 
 - PropA3Core's docstring says the (1/32)loglog floor is "Mrange_one_floor-
   supplied"; that stone is proved at the datum (fun _ => 1), while hfloor
-  (HExit:1465) is at the SEAM datum — the seam-datum floor still routes
+  (HExit:1472) is at the SEAM datum — the seam-datum floor still routes
   through dist_split_A4_frozen's branch structure (the W-loss). The HCENTER
   wave leans on this exponent; the honest supply chain is the A.4 dichotomy
   + the per-t floor step (the V2 amendment's A-10), not the sInf stone.
@@ -18050,7 +18050,7 @@ Captain's coffee, with the width law as its wall map.
 
 ## (2026-07-30 23:24 PDT) COMPOSE-2 LANDS: logChowla2_conditional FIRED (15/16 discharged; S15Compose 1022 ln, 30/30 axioms) -- the capstone MODULO the named crossing bound; the 2484 catch; a CLAIMED second width leg (refuter dispatched)
 
-⟦THE FIRE⟧ logChowla2_conditional (S15Compose:887): the const
+⟦THE FIRE⟧ logChowla2_conditional (S15Compose:891): the const
 capstone at the working point — Cp := 0, epsrf ≡ θ₂₉₃−1/500 (fired
 at the UPPER endpoint, the reserve paying abs8640), C₁ ≡ 1, M₀ :=
 s13BandM0, U1floor ≥ max Hcap (arcFloor36, loglogFloor50) PINNING
@@ -18981,7 +18981,7 @@ Build: full `lake build` **EXIT 0** taken from `$?` through redirection (NEVER a
 
 **W1 -- THE EXIT.** `cofkL_capFreeFloor_at_socket (K Qm) : exists K_vt >= 0, forall (socket instance) chi, ... -> forall J subset Icc 1 2, CapFreeFloor3 (pieceDatum chi J (calP (AdoorL M) (s13GK K M)) (calQK (AdoorL M) (s13GK K M) M)) ((A+s : R))`. **This closes the ONLY anchor-reading and the ONLY character-reading binder of `m4_supplier_all_chi`.** What remains of `S16CofactorSupply_L_gk` reads neither `AdoorL` nor `s13GK` nor `chi`.
 
-**STOPPED LOUDLY -- THE BULK (W1 parts (c)+(d)), NOT ATTEMPTED, GAP NAMED EXACTLY.** The residual binders of `m4_supplier_all_chi` (`RbdSupply.lean:191`) at `Pseq := calP (AdoorL M) (s13GK K M)`, `Qseq := calQK ... M`, `J := 2`, `Ps := 1`, `H := H83 X theta293`, `N := 2(A+s)`, `Xd := A+s`, `P := s13BandP (A+s)`, `Q := s13BandQ (A+s)`, `Tann := 2T`, `X := (A+s : R)`, `theta := theta293`: (i) the ladder bundle `Mt`/`kk`/`Dd`/`Xa` with its ten per-block laws; (ii) `TLBlockGates34` (17 conjuncts/block, `USetGradedPrice.lean:809`); (iii) the `c`/`Cb`/`ShortIntervalDatum`/`Rrad` head; (iv) the `S`/`Rbar0` grading and the `CR` register (`4*Rbar0 <= CR*(log X)^{-rho293}`, `1728*Cq*CR^2 <= (log X)^{2 theta293}`). PRECEDENT AND EVIDENCE THAT THIS IS TRANSCRIPTION, NOT MATHEMATICS: `M4RowLinear.DoorRowCarried_L_gk` (:5600) is this very bundle at the linear anchor and the lever, ~98 conjuncts, **CARRIED (never discharged) at BOTH doors** -- consistent with COFK-L section 4 ("the BULK is anchor-blind and unbuilt at both doors; the L re-cut adds ZERO to it"). Honest price for the bulk: a `CofactorBulk_L` register (~150 ln) + the ~35-binder instantiation (~150 ln), one wave, class B, no new mathematics. NOT started tonight -- the W2 finding changed the accounting and deserved the report first.
+**STOPPED LOUDLY -- THE BULK (W1 parts (c)+(d)), NOT ATTEMPTED, GAP NAMED EXACTLY.** The residual binders of `m4_supplier_all_chi` (`RbdSupply.lean:191`) at `Pseq := calP (AdoorL M) (s13GK K M)`, `Qseq := calQK ... M`, `J := 2`, `Ps := 1`, `H := H83 X theta293`, `N := 2(A+s)`, `Xd := A+s`, `P := s13BandP (A+s)`, `Q := s13BandQ (A+s)`, `Tann := 2T`, `X := (A+s : R)`, `theta := theta293`: (i) the ladder bundle `Mt`/`kk`/`Dd`/`Xa` with its ten per-block laws; (ii) `TLBlockGates34` (17 conjuncts/block, `USetGradedPrice.lean:809`); (iii) the `c`/`Cb`/`ShortIntervalDatum`/`Rrad` head; (iv) the `S`/`Rbar0` grading and the `CR` register (`4*Rbar0 <= CR*(log X)^{-rho293}`, `1728*Cq*CR^2 <= (log X)^{2 theta293}`). PRECEDENT AND EVIDENCE THAT THIS IS TRANSCRIPTION, NOT MATHEMATICS: `M4RowLinear.DoorRowCarried_L_gk` (:4349) is this very bundle at the linear anchor and the lever, ~98 conjuncts, **CARRIED (never discharged) at BOTH doors** -- consistent with COFK-L section 4 ("the BULK is anchor-blind and unbuilt at both doors; the L re-cut adds ZERO to it"). Honest price for the bulk: a `CofactorBulk_L` register (~150 ln) + the ~35-binder instantiation (~150 ln), one wave, class B, no new mathematics. NOT started tonight -- the W2 finding changed the accounting and deserved the report first.
 
 **K_vt, HONEST (mission item (e)).** No effective bound was traced -- `capFreeFloor3_margin_all_chi_vt`'s witness remains symbolic, as COFK-L banked. The K-free law is threaded instead: `cofkL_threshold_at_socket` and `cofkL_capFreeFloor_at_socket` carry `K_vt` under the single explicit cushion `32*K_vt + 32*D <= log H+/4`. At the terminal's regime `log H+ >= e^{518}`, so the cushion admits `K_vt <= e^{518}/128 ~ 10^{222}` -- the traced-shape verification COFK-L asked for, now a kernel-checked hypothesis rather than a doc claim.
 
@@ -19164,7 +19164,7 @@ numeral); route through `(2 : ℚ) * eps ≤ 1` and cast the product instead.
 ⟦THE MISSION⟧ `RegisterSupply` (arm 1) closed the ONLY anchor-reading and the ONLY
 character-reading binder of `RbdSupply.m4_supplier_all_chi` and STOPPED LOUDLY on the bulk —
 the ~35 anchor-blind binders of `CaseAWide.m4_supplier_complete`, carried-and-never-discharged
-at BOTH doors (`M4RowLinear.DoorRowCarried_L_gk`, :5799, ~98 conjuncts). COFACTOR-BULK was to
+at BOTH doors (`M4RowLinear.DoorRowCarried_L_gk`, :4349, ~98 conjuncts). COFACTOR-BULK was to
 instantiate them.
 
 ⟦WHAT LANDED — `Salt/MR/CofactorBulk.lean`⟧ **`cofkL_cofactorSupply_L_gk_of_bulk`** —
@@ -19252,7 +19252,7 @@ additions; all 13 new top-level decls at `[propext, Classical.choice, Quot.sound
 
 ## () COFACTOR-BULK HOME (f4ec2b1, exit-0, 13 decls 3-axiom): ⟦RULING 9⟧ instantiated END-TO-END at the L door -- cofkL_cofactorSupply_L_gk_flat concludes S16CofactorSupply_L_gk 32000000 Cq R (flatDoorM A) at the terminal's own numerals; ALL SEVENTEEN TLBlockGates34 conjuncts discharged none-resisted (C6 collapses -- cq is instantiation-free; C4 one charge covers every block); the ladder off the landed witnesses; the head off exists_shortIntervalDatum; arm 1's capFreeFloor consumed verbatim as hfloor; the register shrank 19->17 (the band-bottom pays the anchor ceiling free). THE ACCOUNTING HEADLINE KERNELIZED: not one carried conjunct mentions AdoorL/s13GK/calP/calQK/chi -- COFK-L's anchor-blindness is now kernel fact. K_vt symbolic under the explicit cushion; the Qm slot CLOSED via cofkL_q_le_arcCap. HONEST RESIDUAL: CofactorBulkL is a REGISTER not a theorem -- its inhabitation at the flat scale (C7 wants X >~ e^{e^165}; the mu-floor supplies loglog X ~ 10^95 -- looks free, unproven) is COMPOSE-2's to close. Road-B chain: BAND-K-PROBE (aloft) -> CAP-RECUT -> COMPOSE-2 v4.
 
-## () BAND-K-PROBE: **GATE OPEN** (pure byte-read, no kernel probes): K enters the band lane at exactly TWO sites, both through s13GK; the supplier chain is PARAMETRIC (no hK ceiling anywhere on it); the minted Cband = 64C + e^{-52.5}4^{-1.05} is K-FREE AND A-FREE (witness obtained before every intro, traced hop-by-hop) -- Awin ~ 35439 unchanged by the raise. ⟦LOAD-BEARING CREDIT⟧: the K-freeness was BOUGHT by the 7/31 LEVEL2-PROD reprice (per-block gaps log M / log 4M at every G -- the lever cancels in-block); on the old covering-window witness the raise would be DEAD (log Cband >= 0.728K). THE ONE RESIDUAL: the forall-K/exists-Awin SWAP (four binder-hoists, ~170 ln, bodies verbatim: M4RowLinear:5732/:5844, S11HoistLinear:909, S16Uniform:1262). CENSUS: 167 hK binders all pure forwards; the L spend sites ALREADY at the linear ceiling (DoorLinear:311, DoorLadderLinear:323/:333/:511); the kwide widener (ThmA2Linear:41, spent :560) is the one hop to delete; CAVEAT: ~8 twins quantify M internally -- the ceiling moves INSIDE as an antecedent (body edits, sites named). THE REGISTER HOSTS ANY Klev <= 548e^{1.6A} uniformly (S15SelLinear:741 derivation; margin 137x at the pinned ceiling). DESIGN NOTE ADOPTED: Klev := ceil(kcap*e^{1.6A}) with kcap a NAMED design constant (:= 4; budget 547; the demand-side coefficient margin is 1.386x -- one bad constant away, so the dial gets a name). The cap direction: raising K makes the cap RHS ~10^{4.5e112} -- clears CAP-SCOPE's demand by 10^112 orders in the exponent. BULK's product verified K-parametric (forall-K outside the witness prefix) -- survives the raise as-is. ⟦CAP-RECUT fires: hoists + weakenings + kwide deletion + Klev(kcap) + the g-rider + the iii-B re-cut + discharge⟧
+## () BAND-K-PROBE: **GATE OPEN** (pure byte-read, no kernel probes): K enters the band lane at exactly TWO sites, both through s13GK; the supplier chain is PARAMETRIC (no hK ceiling anywhere on it); the minted Cband = 64C + e^{-52.5}4^{-1.05} is K-FREE AND A-FREE (witness obtained before every intro, traced hop-by-hop) -- Awin ~ 35439 unchanged by the raise. ⟦LOAD-BEARING CREDIT⟧: the K-freeness was BOUGHT by the 7/31 LEVEL2-PROD reprice (per-block gaps log M / log 4M at every G -- the lever cancels in-block); on the old covering-window witness the raise would be DEAD (log Cband >= 0.728K). THE ONE RESIDUAL: the forall-K/exists-Awin SWAP (four binder-hoists, ~170 ln, bodies verbatim: M4RowLinear:5720/:5832, S11HoistLinear:909, S16Uniform:1262). CENSUS: 167 hK binders all pure forwards; the L spend sites ALREADY at the linear ceiling (DoorLinear:311, DoorLadderLinear:323/:333/:511); the kwide widener (ThmA2Linear:41, spent :560) is the one hop to delete; CAVEAT: ~8 twins quantify M internally -- the ceiling moves INSIDE as an antecedent (body edits, sites named). THE REGISTER HOSTS ANY Klev <= 548e^{1.6A} uniformly (S15SelLinear:741 derivation; margin 137x at the pinned ceiling). DESIGN NOTE ADOPTED: Klev := ceil(kcap*e^{1.6A}) with kcap a NAMED design constant (:= 4; budget 547; the demand-side coefficient margin is 1.386x -- one bad constant away, so the dial gets a name). The cap direction: raising K makes the cap RHS ~10^{4.5e112} -- clears CAP-SCOPE's demand by 10^112 orders in the exponent. BULK's product verified K-parametric (forall-K outside the witness prefix) -- survives the raise as-is. ⟦CAP-RECUT fires: hoists + weakenings + kwide deletion + Klev(kcap) + the g-rider + the iii-B re-cut + discharge⟧
 
 ## () CAP-RECUT HOME (exit-0, 19 decls 3-axiom, ~640 ln): **⟦ITEM 3 IS A THEOREM AT THE RAISED LEVER⟧** — `s16_baseScaleCap96_L_at_klevF` lands `S16BaseScaleCap96_L_gk (KlevF A) R M` on the flat builder's two exported ceilings (the `x`-ceiling under the `g`-rider; the endpoint ceiling `loglog H₊ ≤ 2e^{1.6A}`) plus `ε ≥ 1/500`. The vacuity CAP-SCOPE found is repaired exactly where the ruling said. **P1 (4/4)** the uniform hoists land bodies-verbatim — `m4_hpiece…_uniform`, `m4_hT0band…_uniform`, `m4_hband_at_door_slot…_uniform`, and the prize `s16_bandLaneWinL_holds_uniform : ∃ Awin, 162 ≤ Awin ∧ ∀ K, S16BandLaneCBoundedL_win Awin K`: ONE `Awin` for EVERY `K`, BAND-K-PROBE's gate confirmed at the kernel. **P2(a)** `kcap := 4` (NAMED dial) + `KlevF A := ⌈kcap·e^{1.6A}⌉₊`; `KlevF_le_wideCeiling` proves admissibility inside the register's own `1.7e8·flatDoorM A` at every `A ≥ 26` (137× margin, uniform). **P2(c)** the `kwide` hop DELETED — `calFrameK_doorH1_at_L_gk_kwide` (ThmA2Linear, beside its original) takes `K ≤ 1.7e8·M` straight into the landed wide frame `calFrameK_satisfiable_doorH1_L_gk`; `calFrameK_doorH1_at_L_gk_flat` is its flat-design-point instance. **P3** `chowlaRegimeFlat_exists_param_head_gceil` collapses XCeil's `max`-shaped head ceiling for any caller `g` with `log(g H₊ ω) ≤ (31/ε)·H₊`. ⟦HONEST COEFFICIENT, CORRECTED AT THE BYTES⟧ the builder's own `x` has `log x ≈ 1.386·ε²·H₊` against the rider's `31·H₊/ε`, a ratio `22.4/ε³ ≥ 2.8·10^9` at `ε ≤ 1/500` — **NINE** orders in the coefficient, not the four the 0802 dossier addendum estimated. **P4** `S16BaseScaleCapEnd_L_gk` is the `K`-FREE endpoint form (`loglog(A+s) ≤ log H₊ + log(1/ε) + 5`), a THEOREM off the `x`-ceiling (`s16_baseScaleCapEnd_L_of_xceil`); `s16_baseScaleCap96_L_of_end` is ⟦iii-A⟧ in one lemma (the door-vs-endpoint numeral as an EXPLICIT hypothesis, so no consumer statement changes); `klevF_capNumeral` proves that numeral at `K = KlevF A`; `s16_capGate_supply_L_gk_{end,klevF}` are the cap gate on the re-cut route. ⟦THE WHOLE QUESTION IS ONE COEFFICIENT⟧ demand `loglog H₊ ≤ 2·e^{1.6A}` against supply `K·log 2 = kcap·log 2·e^{1.6A} = 2.7724·e^{1.6A}` — margin **1.386×**, one bad constant away, which is why `kcap` is a named dial and not an inline numeral (the residual `e^{0.7724t}`, `t ≥ 10^{17}`, is pure slack). ⟦THE ONE STOPPED ITEM: P2(b)⟧ the signature weakenings. The brief priced ~25; the **verified census is 67 decls across 14 files** transitively on the `calFrameK_doorH1_at_L_gk` chain (177 flat-ceiling decls exist in `Salt/MR` overall). TWO landed as the pattern — `m4_hrowsSum_chi_door_zero_L_gk_kwide`, `m4_hrowsSlot_at_door_zero_L_gk_kwide` (the deepest pair, six consumers between them) — showing the mechanical recipe: delete `(hK : K ≤ 170000000)` from the binder list, insert `K ≤ 170000000 * M →` immediately after the INTERNAL `1 ≤ M →` (M is internally quantified at every one of the 67), re-point at the `_kwide` frame. 65 remain: M4ArithZeroLinear(4) M4ClosureRepairLinear(6) M4LadderLinear(6) M4RowAssemblyLinear(10) M4RowLinear(5) M4RowSpineLinear(2 left) M4RowsChiPrimeLinear(6) M4SocketLinear(3) NumeralCt(3) S11HoistLinear(3) S16Compose(3) S16FlatTerminalLinear(3) S16Uniform(4) ThmA2Linear(7). STOPPED not because it is hard but because it is BULK (~4000 ln of verbatim restatement) — a dedicated mechanical wave, not a design item. ⟦COMPOSE-2's INGREDIENT LIST⟧ `KlevF`/`kcap`/`KlevF_le_wideCeiling`; `s16_baseScaleCap96_L_at_klevF` (⟦ITEM 3⟧); `s16_capGate_supply_L_gk_klevF`; `chowlaRegimeFlat_exists_param_head_gceil` (the `g`-rider the v4 terminal must state); `s16_bandLaneWinL_holds_uniform` (the `A`-uniform band rider); `calFrameK_doorH1_at_L_gk_kwide` + the two spine twins; and the 65-decl widening as its prerequisite.
 
@@ -21012,7 +21012,7 @@ audited at `Salt/MR/All.lean:1733`) is Montgomery p.40 eq.(2) with the `‖0‖`
 by `minTerm` (`:271`), and `dist₁` (`Salt/LS/Dist.lean:34`) is literally HB §7's `‖·‖`. The
 restricted sum reindexes as `n = b + qm` ⟹ `e(−sb/k)·Σ_m e((−sq/k)·m)`, i.e. **exactly
 `geom_phase_bound` at `θ = −sq/k`**. Also landed: the exact sawtooth Fourier series
-(`Salt/MR/Sawtooth.lean:365`), `abs_sum_sin_le` (`:329`), Abel (`:65`), Jordan
+(`Salt/MR/Sawtooth.lean:399`), `abs_sum_sin_le` (`:336`), Abel (`:65`), Jordan
 (`MinorArcVaughan.lean:136`), and the `Salt/BV/Completion.lean` kit with its `2 + log H` L¹ mass —
 none of which the WEIL-TRIO dossier's supply table names. **If this holds, W5 is not the class-C
 block it was priced at.**
@@ -21238,7 +21238,7 @@ test-fired:
    with `c = (A−b)/q`, `t = ((B−b)/q − (A−b)/q).toNat` (Euclidean division, `filter_Ioc_dvd_
    eq_image`). The ⚠️ SHAPE-MATCH caveat at `:21027` is **discharged**.
 2. **The sawtooth Fourier series was already in the kernel.** `Salt.MR.tendsto_sum_sin_div_nat`
-   (`Salt/MR/Sawtooth.lean:365`) — landed for the Hurwitz-zeta `k = 0` case of `LandauOdd`, and
+   (`Salt/MR/Sawtooth.lean:399`) — landed for the Hurwitz-zeta `k = 0` case of `LandauOdd`, and
    the one thing mathlib genuinely lacks (`ZetaValues.hasSum_one_div_nat_pow_mul_sin` needs
    exponent `≥ 3`; the `AddCircle` inversion needs summable coefficients). Without it, (7.2)'s
    sharp arm needs either Abel's limit theorem at `e(θ) ≠ 1` plus a `log(1−z)` argument
@@ -23587,7 +23587,7 @@ and no statement was authored.**
   name grep for *A2*        finds only the S8 ladder (thm_a2', a2Level1, a2RowsSum, thm_a2_spine)
                             and ThmA2Open.lean — ⚠️ A DIFFERENT A2, the corpus's own S8 node
   A.2's distinctive term    (log h)^{1/3}/P₁^{1/6−η} appears only inside A.3's OWN statement
-                            (`MRTPropA3.lean:2816`, `:12`), never as an A.2 def
+                            (`MRTPropA3.lean:2725`, `:12`), never as an A.2 def
   the η binder              only in A.3's def (`:96`) — A.1 has none, and no third def carries it
   CONTROL                   `MRTThmA1` (`MRTThmA1.lean:120`) and `MRTPropA3` (`:92`) both resolve,
                             so the probe can find a stated spine node when one exists
@@ -23702,7 +23702,7 @@ FORM, AND IN ALL THREE CASES THE STATEMENT TYPECHECKS ANYWAY.***
 ⚖️ *Zero proof attempts spent on any of the three blocked lemmas — all priced by reading.*
 
 ### ⛔⛔⛔ CORRECTION 03:1x — **I FILED A4ii AS "CONSTANT-BLOCKED". IT IS WORSE: `MRTLemmaA4ii` IS REFUTED IN THE KERNEL.**
-`not_mrtLemmaA4ii : ¬ MRTLemmaA4ii` (`MRTPropA3.lean:1475`) — **a landed theorem**, witness `f ≡ 1`
+`not_mrtLemmaA4ii : ¬ MRTLemmaA4ii` (`MRTPropA3.lean:1480`) — **a landed theorem**, witness `f ≡ 1`
 with `t₁ = (log X)^{1/16}/2 + 1`, where `mrtM f X = 0` is attained at `s = 0` while
 `pretDistSq f (costwist t₁) X > 0`, **so that `t₁` is not a minimiser and `t₁` floats free.**
 The live object is **`MRTLemmaA4iiFixed`** (`:…`), which pins `t₁`:
@@ -24225,9 +24225,9 @@ that summand may have a different supplier, and **this seat has not censused its
 Stated so the design tier checks exactly one thing: **which term supplies the `1/50`.**
 
 ### ⚖️ AND THE HELM'S THREE ITEMS, MEASURED AT THE OBJECTS RATHER THAN QUOTED FROM MY BANK
-① `¬MRTLemmaA7` + `MRTLemmaA7Fixed` — ✅ **LANDED**: `not_mrtLemmaA7Statement` (`MRTPropA3:4187`,
-audited `Salt/MR/All.lean:8689`), `MRTLemmaA7Fixed`/`…Statement` (`:4142`/`:4152`).
-② A5 at `θ = 3/4` — ✅ **LANDED**: five constants `MRTPropA3:4316–4347`, audited `All.lean:8566–8570`.
+① `¬MRTLemmaA7` + `MRTLemmaA7Fixed` — ✅ **LANDED**: `not_mrtLemmaA7Statement` (`MRTPropA3:4064`,
+audited `Salt/MR/All.lean:8685`), `MRTLemmaA7Fixed`/`…Statement` (`:4142`/`:4152`).
+② A5 at `θ = 3/4` — ✅ **LANDED**: five constants `MRTPropA3:4193–4224`, audited `All.lean:8566–8570`.
 ③ W1-E3 port track — ✅ **WAVE B COMPLETE 08/25** (`45da8f7f`, five nodes, one attempt each). Its
 named residue is `GAP α`, `GAP A.1`, `GAP X`, the `6·MS H ≤ c` pricing line and `M4RowMeanSq_L` —
 **all class D or design-tier by the queue's own rows**, none at executor tier.
@@ -24313,7 +24313,7 @@ At 05:0x I posted M2 with a named residual: *"whether the `1/16` reaches the MAS
 remaining half and I have not proved it."* **Looked. It was answered and wired before tonight.**
 ```
   FarL2 §12  box_floor_M0_pieceDatum   boxM0 (K+D) q X ≤ 𝔻²(pieceDatum χ 𝒥 …, costwist v; X)
-             LANDED · AUDITED All.lean:3488 · CONSUMED M4T0Discharge:34 · M4RowLinear:7078
+             LANDED · AUDITED All.lean:3488 · CONSUMED M4T0Discharge:34 · M4RowLinear:7066
   FarL2      box_floor_clears_gate_45  AUDITED All.lean:3489; All.lean:3449 records
              "⟦T₀-SUPPLIER CONSUMES⟧ … floor + mask + gate in one implication"
   M4T0Datum  winCutH_doorChiCoeff_split_L splits the DOOR's cut datum into exactly those pieces
@@ -24500,7 +24500,7 @@ lands beside it. The def is not improvised; the conditional is flagged here for 
 ### 📥 09-01 — `zeta_neg_re_logDeriv_ge` is a STANDALONE DEPOSIT: true, kernel-clean, consumed by nothing
 DESK row AX, the PR #5/#6 review's second finding, recorded rather than wired — and the choice is
 the finding, not a shrug. `Salt.MR.zeta_neg_re_logDeriv_ge` (`ZetaNegLogDerivLower.lean:53`) is
-landed and audited (`Salt/MR/All.lean:8640`, `[3 axioms]`); its ONLY appearances in the corpus are
+landed and audited (`Salt/MR/All.lean:8636`, `[3 axioms]`); its ONLY appearances in the corpus are
 its own declaration and that registry row — **zero consumers, zero docs mentions** (three search
 shapes, re-run at the bytes 09-01: the fully-qualified name, the `logDeriv_ge` substring, and
 `ZetaNegLogDerivLower` as an import). ⚠️ **The import shape is not silent and the count matters:**
@@ -25283,14 +25283,14 @@ DATA the binder was quantifying over — and the data was the larger error of th
 ## 2026-09-16 — ROAD F, RUNG 2, WAVE 1, ROW R11: the `g12b` witness at a GENERIC `c` is a SCOPE stop, not an affinity stop
 
 **Row.** R11's second half, `s15_sel''_L_gk_witness_flat_bumped_win_L` of
-`s15_sel''_L_gk_witness_flat_bumped_win_h_g12b` (`Salt/MR/StrideGrade12bWalls.lean:210-232`,
+`s15_sel''_L_gk_witness_flat_bumped_win_h_g12b` (`Salt/MR/StrideGrade12bWalls.lean:211-234`,
 23 lines).  The row's FIRST half landed: `flatDoorM_bfloor_bump_L` is in
 `Salt/MR/FlatDoorEpsRung2.lean`, sorry-free, `[propext, Classical.choice, Quot.sound]`.
 
-**What was attempted.**  The witness has TWO cap sites, not one.  `:231` is the bump
-(`flatDoorM_bfloor_bump_g12 hh (le_trans (h_le_8103_of_hh9 hh hh9) (by norm_num)) …`) and it is
-now discharged at generic `c` by `flatDoorM_bfloor_bump_L`.  `:223` is the inner witness
-(`s15_sel''_L_gk_witness_flat_wide_g12b … (h_le_8103_of_hh9 hh hh9) hh9 …`), and its cap is NOT a
+**What was attempted.**  The witness has TWO cap sites, not one.  `:232-233` is the bump
+(`flatDoorM_bfloor_bump_g12 hh (le_trans (Entropy.Chowla.h_le_8103_of_log_le_nine hh hh9) (by norm_num)) …`) and it is
+now discharged at generic `c` by `flatDoorM_bfloor_bump_L`.  `:223-224` is the inner witness
+(`s15_sel''_L_gk_witness_flat_wide_g12b … (Entropy.Chowla.h_le_8103_of_log_le_nine hh hh9) hh9 …`), and its cap is NOT a
 term the caller supplies numerically: `c ≤ 8103` and `log c ≤ 9` are BINDERS of a landed
 statement, and so are the four numerals they reach.
 
@@ -25302,7 +25302,7 @@ down -- this is NOT the C-class obstacle the wave-1 brief asked me to watch for:
 | 1 | `s16_audit_neglog_rho_le_425_h_g12b` | `StrideGrade12bWalls.lean:151-155` | 5 | conclusion `-log rho <= 429` is `411 + 2*9`; the supplier `s16_audit_neglog_rho_le_wide_h_g12` already proves `<= 411 + 2*log c`, **grade-free and already affine** |
 | 2 | `s15_sel''_L_witness_flat_charge_g12b` | `StrideGrade12bWalls.lean:49-84` | 36 | `hcb : c <= 8103` (`:50`) and `hrholog : -log rho <= 429` (`:51`), widened at `:64` to `<= 439` |
 | 3 | `flat_half_line_g14` | `S15SelLinearWide.lean:102-122` | 21 | `hc : c <= 439`, entering as `3*c` against `e^{3.2A}/2`; slack `10^31 x` |
-| 4 | `flat_anchor_line_wide_g14` | `StrideGradeReach.lean:170-175` | 6 | `hc : c <= 439`, entering as `+ c + 33`; slack `449 x` |
+| 4 | `flat_anchor_line_wide_g14` | `StrideGradeReach.lean:171-176` | 6 | `hc : c <= 439`, entering as `+ c + 33`; slack `449 x` |
 | 5 | `flat_gP1_line_g14` | `S15SelLinearWide.lean:135-155` | 21 | `hc : -439 <= c`, entering as `+ c`; slack `5.5e3 x` |
 | 6 | `flat_lvl_line_g14` | `S15SelLinearWide.lean:170-223` | 54 | `hc : c <= 439`, entering as `+ c`; slack `457 x` |
 | 7 | `s15_sel''_L_witness_flat_b9` | `S15SelLinear.lean:323-524` | 202 | `hcb : c <= 8103` (`:729`), spent at `:848` (`hcRb`) |
@@ -25475,7 +25475,7 @@ else in half 2 landed in `Salt/MR/StrideDoorAllGrades.lean`: ten of the eleven t
 `_L` helpers (§I), the conditional with Z1 and its re-statement (§J), and v7 (§K).
 
 **The finding: a SCOPE stop, not an arithmetic one.**  The brief priced twin 9 at its source's
-38 lines (`S16ComposeLH.lean:3160`, "SUPPLIER-SWAP").  The source's body calls two capped
+38 lines (`S16ComposeLH.lean:3161`, "SUPPLIER-SWAP").  The source's body calls two capped
 suppliers (`m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_b9`,
 `s16_capGate_supply_LH_gk_sharpT0_kswin_b9`), and their capped dependency tree, walked by name
 at `881de30f` (every identifier ending `_b9`/`_g12b`/`_14` in each body, recursively), is
@@ -25589,7 +25589,7 @@ one strength the consumers read (W1), move what a landed theorem already implies
 quantity to what is counted (W5). The negation then gets stronger (`not_fulcrum_implies_noSiegelZeros`).
 
 **Dead ends.**
-- `gaps_le_twelve_of_hasLevel` (`Salt/Twelve/GapsOfLevel.lean:288`): already fulcrum-shaped before the fulcrum (Q3b,
+- `gaps_le_twelve_of_hasLevel` (`Salt/Twelve/GapsOfLevel.lean:264`): already fulcrum-shaped before the fulcrum (Q3b,
   07-15, `EHall` consumed at one line; `WindowPNT` discharged by `windowPNT_holds`). The remaining `∀A` binder of
   `HasLevel (3999/4000)` can collapse to one saving, but that is FORM only: `θ★ ≈ 1` stays EH in depth, as the file's own
   θ-caveat says.
@@ -25685,3 +25685,101 @@ bits". With `K = exp 40`, as that sentence says, `32·exp 40·(2^35)²·500^10` 
 `exp 40`. The product `2^5·3^40·2^70·500^10` is `4.485·10^68 = 2^228.06`, so `2^228.2` holds as a ceiling,
 310.9 bits under `2^539`. The module comment of `Salt/Entropy/Chowla/GoldbachEnergyKc.lean` gives the
 computed figures since salt #871 (O88). Found in h2c's read of #871.
+
+## TWIN DOOR -- `TwinTypeII` asked every saving; Hardy–Littlewood allows `(log x)²` and no more (2026-12-02)
+
+Node: `Salt.TwinBar.TwinTypeII` (`Salt/TwinBar/TwinDoor.lean`), the premise of the door
+`twinB_min_implies_twins : TwinB_min → TwinPrimeConjecture` and of `Sep.input_breaks_wall`.
+
+As landed on 2026-07-15 the definition asked, for every `A > 0`, a `C` with
+`|p1PrimeSum x 1 − twinC2·x/log x| ≤ C·x/(log x)^A` for all `x ≥ 2`. `p1PrimeSum x 1` is the sum of
+`log p` over the primes `p` in `[x/2, x−2]` with `p + 2` prime.
+
+What was wrong. The Hardy–Littlewood density of twin primes at `t` is `2·twinC2/(log t)²`, so with the
+`log` weight the conjectured main term of the sum is `2·twinC2·∫_{x/2}^{x} dt/log t`. With `t = x·u`,
+`2·∫_{x/2}^{x} dt/log t = x/log x + (1 − log 2)·x/(log x)² + O(x/(log x)³)`, because
+`−∫_{1/2}^{1} log u du = (1 − log 2)/2`. The conjectured sum therefore exceeds `twinC2·x/log x` by
+`twinC2·(1 − log 2)·x/(log x)²`, about `0.2026·x/(log x)²`. Under Hardy–Littlewood with any error
+`o(x/(log x)²)` the landed statement is false at every `A > 2` and true at `A ≤ 2`. Gate correction
+C1 fixed the main term's first order (the `log` weight, the halved window); nobody looked at the
+second.
+
+A number beside the derivation, from a sieve to `10^8` (the same sieve gives `π(10^6) = 78498` and
+`440312` twin pairs below `10^8`). At `x = 10^8` the sum is `3,643,903.6`; `twinC2·x/log x` is
+`3,583,807.9`; the integral gives `3,644,954.0`. The sum is `60,095.7` above the first, about 7.3 times
+`log x·√(pairs in the window)`, and `1,050.4` below the second, about 0.13 times. At `x = 3·10^7` the
+three are `1,170,329.2`, `1,150,327.6` and `1,171,362.5`. Two points bound no limit: the finding
+stands on the conjecture's second-order term, and the table only shows which curve the data sit on.
+
+What stood and what changed. The two implications were and are kernel-checked, and their proof used
+`A = 2` only. The premise is now the bare asymptotic: for every `ε > 0`, eventually
+`|p1PrimeSum x 1 − twinMainTerm x| ≤ ε·x/log x`. That is what the 1923 conjecture states (an asymptotic
+equivalence) on the window with the log weight. It is weaker than a one-saving form `C·x/(log x)²`,
+which a quantitative Hardy–Littlewood (relative error `O(1/log x)`) would give, and both are weaker
+than the landed every-`A` form, so the theorems are stronger. The door is re-proved at `ε = twinC2/2`.
+Nothing refutes the old form unconditionally (that would need the twin asymptotic itself), so no
+kernel theorem records its failure.
+
+Not done: the full conjecture as a named statement (every `A`, with the integral, or
+`2·twinC2·Σ 1/log n` over the window, as its main term). Found in h2c's read of the declared-open
+list of the vacuity gate (O114); the expansion was derived a second time, by hand, at the helm.
+
+## O114 FREE CLASS -- `tripleSum_le_weighted_pairSum` and its sharp twin are not free by their witness alone (2026-12-06)
+
+The baseline `scripts/free_constants_baseline.tsv` gives both statements the class `free`: the witness
+`K` alone satisfies the statement. Driven in the kernel for the `Salt/Chen` family
+(`Salt/Chen/FreeWitnesses.lean`), five of the family's seven `last`-shaped `free` lines hold that way:
+`twinA1_hBV`, `twinA1_hBV_W`, `twinA2_hBVagg_W`, `triple_count_le` and `tripleSum_le_cbar_final`, each
+re-proved at its own type (`type_of%`) from its hypotheses and a chosen witness. These two do not.
+
+What was wrong. Their one conclusion is
+`tripleSum ≤ (1 + 3K/L₀)(1 + W₀)(x/2)·P + |pairSet|/L₀`, with `P` the weighted pair sum. The witness
+reaches the slack side only through `P`, and the class assumes the multiplier is positive (the
+checker's declared limit says so). It is not: at `x = 120²`, `z = 2`, `y = 1` the one hypothesis
+`4 ≤ log (Lval x y)` holds (`Lval = 60`), `pairSet` and `pairSet'` are empty, `P = 0` and
+`|pairSet| = 0`, and the statement there reads `tripleSum x 2 1 ≤ 0`. No `K` helps: at that point the
+statement is its content. Kernel receipt: `weightedPairSum_multiplier_vanishes_free`.
+
+What stands. The statements are true and unchanged (no statement was altered). Where `P > 0` a large
+`K` satisfies them, so they say nothing of order 1 there; their class is "free where the pair set is
+nonempty", which none of the five classes names. The baseline lines keep `free`, with a comment line
+beside each naming this entry; the class is a reader's to change.
+
+## O114 VACUITY -- `DoorRowCarriedT0` is empty at `Kbox ≥ 0` and `Ccc ≥ 10⁻⁸` (2026-12-07)
+
+What is proved. `doorRowCarriedT0_empty` (`Salt/MR/T0RegisterEmpty.lean`): for every instance
+`(q, χ, M, X_d, j, B)` and every other constant, `0 ≤ Kbox → 1/10^8 ≤ Ccc → ¬ DoorRowCarriedT0 …`.
+Four of the register's conjuncts collide (`Λ = log log X`): the `ε`-window forces `Λ ≥ 6300`; the
+row sum `5760·(a2RowsSum M X_d + Ccc·(2/M)) ≤ (log X)^{−1/500}` forces `11520·Ccc ≤ M·e^{−Λ/500}`;
+the mask conjunct, with both door windows whole and sharp Mertens-2, forces `Dmask ≥ 2·log M`;
+`DoorRowT0Gates`' 700-threshold forces `Dmask ≤ Λ/700 − 4 − Kbox`. Witness at one point:
+`doorRowCarriedT0_empty_witness`.
+
+Where it bites, and where it does not. Nine statements hypothesize `DoorRowCarriedT0`, in three
+shapes. (a) Six export their constants (`∃ … Ccc … Kbox …, 0 < Ccc ∧ … ∧ 0 ≤ Kbox ∧ …`) and take the
+register under a `∀` over the window lengths `H`, the moduli, the blocks `i < k`, the characters,
+the lengths `doorRowFloor M ≤ j ≤ Nat.log 2 H` and the shifts: `m4_wave_closed_coprime_discharged`
+and its `_False` twin (`M4Collapse`), `m4_wave_closed_T0_discharged` (`M4T0Discharge`),
+`m4_rowDatum_dilated`, `m4_wave_collapsed` and its `_False` twin (`M4BaseNarrow`). Their exported
+constraints admit `Ccc := 1`, `Kbox := 0`, so none of them promises the small `Ccc` its proof uses.
+At those constants the `∀`-hypothesis is FALSE wherever its range is inhabited and TRUE WITH NO
+CONTENT where the range is empty; it carries content nowhere. The `j`-range is inhabited only when
+`Nat.log 2 H ≥ doorRowFloor M = M·Adoor M ≥ 2^36·M` for some `H` in range, and `k ≥ 1`; which
+regimes meet that, and whether another hypothesis forces it, is not read here. (b) One takes the
+dilated `∀` (`m4_rowDatum_dilated`'s form) with its constants universally bound:
+`m4_register_forces_endpoint_interval` (`M4Spine`). (c) Two take the register at one instance with
+`Ccc` universally bound: `doorRowCarriedT0_endpoint` (`M4Spine`) and the bridge
+`doorRowCarried_of_t0free` (`M4T0Discharge`). For (b) and (c) the lemma says their hypothesis is
+empty at `Kbox ≥ 0` and `Ccc ≥ 10⁻⁸` (on (b)'s inhabited ranges; `doorRowCarried_of_t0free` exports
+the first); elsewhere it says nothing.
+
+What is not covered. Eleven other registers are T0 forms. The `_gk`, `_L` and `_L_gk` twins carry
+the same ε-window, row sum, mask and 700-threshold conjuncts by reading (the `_gk` lines by
+needle). The eight pooled and joined registers (`DoorRowCarriedT0Pool`, `DoorRowCarriedT0Join` and
+their `_gk`, `_L`, `_L_gk` forms) differ on exactly the two conjuncts this proof uses: their
+`ε`-window keeps `8640 ≤ (log X)^ε` but drops `ε ≤ θ₂₉₃ − 1/500`, and their row sum is bounded by an
+inner `π₀`, not by `(log X)^{−1/500}` (`DoorRowCarriedT0Pool`, read). The lemma proves none of the
+eleven empty. The base register `DoorRowCarried` is not touched (its mask floor's factor is 32).
+
+What stands. No statement was altered. Re-stating a consumer (a constant bound, a smaller `Ccc`, a
+different threshold) is a statement change: Fable/human tier.

@@ -827,7 +827,7 @@ lemma calP_door_one_le_two_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :
     _ ≤ Adoor M * (s13GK K M) ^ (2 - 1) * (Nat.factorial 2) ^ 2 :=
         Nat.mul_le_mul (Nat.mul_le_mul_left _ h1) h2
 
-/-- `a2RowsSum_door_decomp` (:346), at the lever.  `1/H1door M = a2Level1 M` is K-INVARIANT
+/-- `a2RowsSum_door_decomp` (:352), at the lever.  `1/H1door M = a2Level1 M` is K-INVARIANT
 and is used verbatim; only the two `𝒫ⱼ` denominators move. -/
 theorem a2RowsSum_door_decomp_gk (K : ℕ) {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd) :
     a2RowsSum_gk K M Xd
@@ -847,7 +847,7 @@ theorem a2RowsSum_door_decomp_gk (K : ℕ) {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 
     ← one_div_H1door_eq_a2Level1]
   ring
 
-/-- `GRowsZeroGate` (:397), at the lever.  Only `level1`'s `𝒬₁` is rewritten — and it is a
+/-- `GRowsZeroGate` (:403), at the lever.  Only `level1`'s `𝒬₁` is rewritten — and it is a
 LEVEL-1 read, so the demand is literally the landed one (`toLanded`). -/
 structure GRowsZeroGate_gk (K : ℕ) (M Xd : ℕ) : Prop where
   /-- `1 ≤ log X_d`. -/
@@ -869,7 +869,7 @@ theorem GRowsZeroGate_gk.toLanded {K M Xd : ℕ} (h : GRowsZeroGate_gk K M Xd) :
   endpt := h.endpt
   p2 := h.p2
 
-/-- `gRows_zero_of_gate` (:433), at the lever — a TRANSPORT: the gate is the landed one and
+/-- `gRows_zero_of_gate` (:439), at the lever — a TRANSPORT: the gate is the landed one and
 the levered row sum is smaller (`ThmA2.a2RowsSum_gk_le`). -/
 theorem gRows_zero_of_gate_gk (K : ℕ) {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
     (hg : GRowsZeroGate_gk K M Xd) :
@@ -879,7 +879,7 @@ theorem gRows_zero_of_gate_gk (K : ℕ) {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤
   have hle := a2RowsSum_gk_le K M Xd
   linarith
 
-/-- `a2RowsSum'_door_decomp` (:570), at the lever. -/
+/-- `a2RowsSum'_door_decomp` (:576), at the lever. -/
 theorem a2RowsSum'_door_decomp_gk (K : ℕ) {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd) :
     a2RowsSum'_gk K M Xd
       = 5 / 2 * Real.exp 1 ^ 2 * a2Level1 M
@@ -897,7 +897,7 @@ theorem a2RowsSum'_door_decomp_gk (K : ℕ) {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1
     ← one_div_H1door_eq_a2Level1]
   ring
 
-/-- `GRowsZeroGate'` (:595), at the lever. -/
+/-- `GRowsZeroGate'` (:601), at the lever. -/
 structure GRowsZeroGate'_gk (K : ℕ) (M Xd : ℕ) : Prop where
   /-- `1 ≤ log X_d`. -/
   base : 1 ≤ Real.log (Xd : ℝ)
@@ -918,7 +918,7 @@ theorem GRowsZeroGate'_gk.toLanded {K M Xd : ℕ} (h : GRowsZeroGate'_gk K M Xd)
   endpt := h.endpt
   p2 := h.p2
 
-/-- `gRows_zero_of_gate'` (:611), at the lever — the same TRANSPORT, through
+/-- `gRows_zero_of_gate'` (:617), at the lever — the same TRANSPORT, through
 `ThmA2.a2RowsSum'_gk_le`. -/
 theorem gRows_zero_of_gate'_gk (K : ℕ) {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
     (hg : GRowsZeroGate'_gk K M Xd) :
@@ -928,7 +928,7 @@ theorem gRows_zero_of_gate'_gk (K : ℕ) {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 �
   have hle := a2RowsSum'_gk_le K M Xd
   linarith
 
-/-- `gRows_at_socketBase` (:737), at the lever.  `SocketBase` and
+/-- `gRows_at_socketBase` (:743), at the lever.  `SocketBase` and
 `socketBase_base_le_three_x` are `G`-FREE and are reused verbatim; only the bracket's two
 `𝒫ⱼ` denominators move, so the antitone collapse is the landed argument unchanged. -/
 theorem gRows_at_socketBase_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s : ℕ}

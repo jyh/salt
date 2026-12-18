@@ -39,7 +39,7 @@ The paper arithmetic (the H-optimization) is worked in the docstring of
 ## Base conversions
 
 The A-process is `ℤ`-indexed with the character `eR`; the base test is
-`ℕ`-indexed with the (byte-identical) character `eK`.  Section 1 pays this
+`ℕ`-indexed with the character `eK` (the same function, not by `rfl`).  Section 1 pays this
 impedance once: `eR_eq_eK` bridges the characters and `vdC_2nd_ZR` reindexes
 the base test to an `ℤ`-window with `eR`.
 -/

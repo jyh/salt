@@ -8,7 +8,7 @@ F5-E, F5-P, F5-C's statement — fire on ONE Opus").**  The grade re-cut itself 
 in this file; everything here is stated so that its discharge after that re-cut is one line.
 
 THE DEMAND, at the landed object (`log_chowla_aff_of_door_crowned_unslotted`,
-`StrideEntropyReceipt.lean:73`): the door at grade `a·Zr·ρ + E` with `ρ ≤ 1/(837782·k²)`, `Zr ≤
+`StrideEntropyReceipt.lean:74`): the door at grade `a·Zr·ρ + E` with `ρ ≤ 1/(837782·k²)`, `Zr ≤
 1.02`
 beside `∀ ρ' ≤ δ₀, door ρ' → ¬ fails` with `1/(838400·k²) ≤ δ₀`, `k = a·h` — the composition
 `a·Zr·ρ + E ≤ δ₀` is MISSED by `1.020753·a`.  At the graded head (`ρ ≤ 1/(837782·2^11·k²)`) it
@@ -112,7 +112,7 @@ theorem gcd_dvd_two_of_coprime {P r : ℕ} (hcop : Nat.Coprime (r * (r + 2)) P) 
 
 /-- **F5-P3 (class B) — the consumer at the sibling supply.** 
 `zRough_oddOmega_infinite_of_affSupply`
-(`AffineFork.lean:302`) with ONE line changed: where the landed proof does `rw [← hHloeq]; exact
+(`AffineFork.lean:308`) with ONE line changed: where the landed proof does `rw [← hHloeq]; exact
 le_trans R.hHlohi R.hheadroom` to obtain `flatDesignBase A ≤ R.x / R.ω`, use `le_trans hHlole
 (le_trans R.hHlohi R.hheadroom)`.  Everything else verbatim (`Set.infinite_of_not_bddAbove`,
 `flatDesignBase_unbounded`, `exists_affSurvivor_of_not_failsAff hP hnf`,
@@ -146,7 +146,7 @@ theorem zRough_oddOmega_infinite_of_affSupplyW {P r : ℕ} (hP : 0 < P)
 /-- **F5-P4 (class A) — at the primorial.**  `zRough_oddOmega_infinite_of_affSupplyW (primorial_pos
 z)
 hcop hsup` under `Set.Infinite.mono` with `rough_of_coprime_primorial` — the landed
-`zRough_oddOmega_infinite_of_affSupply_primorial` (`AffineFork.lean:335`) at the sibling. -/
+`zRough_oddOmega_infinite_of_affSupply_primorial` (`AffineFork.lean:345`) at the sibling. -/
 theorem zRough_oddOmega_infinite_of_affSupplyW_primorial {z r : ℕ}
     (hcop : Nat.Coprime (r * (r + 2)) (primorial z))
     (hsup : LogChowlaAffSupplyW (primorial z) r 2) :

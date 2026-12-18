@@ -347,11 +347,11 @@ mirror substitutes, uniformly:
 * `fBridgeF` → `fBridgeF_h` in the `h211` slot (`FBridge.lean:556`);
 * `bigXi R.eps H` → `bigXiH h R.eps H` (`ShiftFork.lean:93`);
 * `MRTUniformityXiL2` → `MRTUniformityXiL2H h` (`ShiftFork.lean:535`);
-* `contradiction_of_mrtDoorXiL2` → `contradiction_of_mrtDoorXiL2H h` (`ShiftFork.lean:569`).
+* `contradiction_of_mrtDoorXiL2` → `contradiction_of_mrtDoorXiL2H h` (`ShiftFork.lean:579`).
 
 The `hcirc` slot is the SQUARED one — `(1/H²)·‖dft‖²` summed over `Ξ_H(h)`, the untwisted
 frequency inside the norm and the twist in the membership predicate alone.  Its discharger
-is `circle_method_estimate_sq_h` (`ShiftFork.lean:432`), the object `QUEUE.md` P2 item 7
+is `circle_method_estimate_sq_h` (`ShiftFork.lean:442`), the object `QUEUE.md` P2 item 7
 names, landed 2026-08-26 with the note *"still no consumer"*.  **This shell is that
 consumer**; the three docstrings carrying that note are corrected in the same commit.
 `0 < h` is NOT a binder here and its absence is deliberate: the fence lives on the

@@ -1285,18 +1285,18 @@ dilation gate read at `calP (Adoor M) (s13GK K M) 1` — which is the LANDED lev
 
 ⟦WHAT IS NOT HERE, AND WHY⟧
 
-* `m4_rowDatum_dilated` (:907) — banked BLOCKED on `M4T0Discharge.doorRowCarried_of_t0free`
+* `m4_rowDatum_dilated` (:956) — banked BLOCKED on `M4T0Discharge.doorRowCarried_of_t0free`
   and `M4DoorClose.m4_door_meansq_carried`, neither of which carried a `_gk` sibling.  Both
   do now, and the twin is landed in `§GK.dilated` below — the mechanical rewrite that note
   promised, no numeral in question.
-* `narrow_dilate` (:864), `arcDen_le_arcDen_Hhi` (:1016), `m4_modulusCap_discharged`
-  (:1046) — these read NO door object, so they keep their landed names: a twin would carry
+* `narrow_dilate` (:913), `arcDen_le_arcDen_Hhi` (:1057), `m4_modulusCap_discharged`
+  (:1085) — these read NO door object, so they keep their landed names: a twin would carry
   an unused `K`.
-* `m4_wave_collapsed` (:1116) and `m4_wave_collapsed_False` (:1192) — the M4-wave narrative
+* `m4_wave_collapsed` (:1155) and `m4_wave_collapsed_False` (:1231) — the M4-wave narrative
   endpoints, consumed by nothing downstream; abstained by the dispatch.
 -/
 
-/-- `M4RowDatumAt` (:124), at the lever. -/
+/-- `M4RowDatumAt` (:126), at the lever. -/
 def M4RowDatumAt_gk (K : ℕ) (M : ℕ) (MS : ℕ → ℕ → ℝ) (H L : ℕ) {q : ℕ}
     (χ : DirichletCharacter ℂ q) (A : ℕ) : Prop :=
   ∀ j ≤ Nat.log 2 L, ∀ s ≤ L,
@@ -1307,7 +1307,7 @@ def M4RowDatumAt_gk (K : ℕ) (M : ℕ) (MS : ℕ → ℕ → ℝ) (H L : ℕ) {
                     (seamS0 (2 * (A + s)) ((A + s : ℕ) : ℝ)) y ((2 ^ j : ℕ) : ℝ)‖ ^ 2)
       ≤ MS j H
 
-/-- `m4_freeShiftBlock_at` (:145), at the lever. -/
+/-- `m4_freeShiftBlock_at` (:236), at the lever. -/
 theorem m4_freeShiftBlock_at_gk (K : ℕ) {M H L q : ℕ} {χ : DirichletCharacter ℂ q} {MS : ℕ → ℕ → ℝ}
     {A B : ℕ} (hA : 0 < A) (hL4 : 4 ≤ L) (hfit : B + L ≤ 2 * A + 4)
     (hrow : M4RowDatumAt_gk K M MS H L χ A) :
@@ -1318,7 +1318,7 @@ theorem m4_freeShiftBlock_at_gk (K : ℕ) {M H L q : ℕ} {χ : DirichletCharact
           + (2 * (2 * MS j H) + 8) * ((2 ^ j : ℕ) : ℝ) ^ 2 :=
   m4_freeShiftBlock_at_AZ (Adoor M) (s13GK K M) hA hL4 hfit hrow
 
-/-- `m4_chiBlock_at` (:272), at the lever. -/
+/-- `m4_chiBlock_at` (:575), at the lever. -/
 theorem m4_chiBlock_at_gk (K : ℕ) {R : ChowlaRegime} {M H L q : ℕ} {χ : DirichletCharacter ℂ q}
     {F : ℕ → ℕ → ℝ} {Fan Ftr : ℕ → ℝ} (j₀ : ℕ) {A B : ℕ}
     (hlo : R.Hlo ≤ H) (hnar : (H : ℝ) ≤ arcDen 12 H * (L : ℝ))
@@ -1339,7 +1339,7 @@ theorem m4_chiBlock_at_gk (K : ℕ) {R : ChowlaRegime} {M H L q : ℕ} {χ : Dir
   m4_chiBlock_at_AZ (Adoor M) (s13GK K M)
     j₀ hlo hnar hA hfit hFan0 hFtr0 han hG1 hG2 harc8 hfix hLH
 
-/-- `m4_classBlock_at` (:601), at the lever. -/
+/-- `m4_classBlock_at` (:632), at the lever. -/
 theorem m4_classBlock_at_gk (K : ℕ) {M L q : ℕ} (hq : 0 < q) {r : ℕ} (hcop : Nat.Coprime q r)
     {A B : ℕ} {Bc : ℝ}
     (hchi : ∀ χ : DirichletCharacter ℂ q,
@@ -1348,7 +1348,7 @@ theorem m4_classBlock_at_gk (K : ℕ) {M L q : ℕ} (hq : 0 < q) {r : ℕ} (hcop
       ≤ Bc * (L : ℝ) ^ 2 * (A : ℝ) :=
   m4_classBlock_at_AZ (Adoor M) (s13GK K M) hq hcop hchi
 
-/-- `m4_coprimeBlock_at` (:633), at the lever. -/
+/-- `m4_coprimeBlock_at` (:673), at the lever. -/
 theorem m4_coprimeBlock_at_gk (K : ℕ) {R : ChowlaRegime} {M H L q r A B : ℕ} {MS : ℕ → ℕ → ℝ}
     {MSan MStr : ℕ → ℝ}
     (hlo : R.Hlo ≤ H) (hLH : L ≤ H) (hnar : (H : ℝ) ≤ arcDen 12 H * (L : ℝ))
@@ -1365,7 +1365,7 @@ theorem m4_coprimeBlock_at_gk (K : ℕ) {R : ChowlaRegime} {M H L q r A B : ℕ}
   m4_coprimeBlock_at_AZ (Adoor M) (s13GK K M) (R := R) hlo hLH hnar hq hcop hA hfit
     hMSan0 hMStr0 han hG1 hG2 harc8 hrow
 
-/-- `m4_classBlockMeanSq_of_rowDatum` (:675), at the lever. -/
+/-- `m4_classBlockMeanSq_of_rowDatum` (:825), at the lever. -/
 theorem m4_classBlockMeanSq_of_rowDatum_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} {MS : ℕ → ℕ → ℝ}
     {MSan MStr : ℕ → ℝ}
     (hM : 1 ≤ M) (hMSan0 : ∀ H : ℕ, 0 ≤ MSan H) (hMStr0 : ∀ H : ℕ, 0 ≤ MStr H)
@@ -1389,7 +1389,7 @@ theorem m4_classBlockMeanSq_of_rowDatum_gk (K : ℕ) {R : ChowlaRegime} {M k : �
     (fun H hlo hhi _ _ _ hq hqQ => classSup_le_dilate_gk K hM hq hqQ (hgate H hlo hhi))
     harc hrow1 hrowd
 
-/-- `M4ChiFreeRowMeanSqN` (:811), at the lever. -/
+/-- `M4ChiFreeRowMeanSqN` (:860), at the lever. -/
 def M4ChiFreeRowMeanSqN_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (MS : ℕ → ℕ → ℝ) (Φ : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
     (q : ℝ) ≤ arcDen 12 H → ∀ χ : DirichletCharacter ℂ q, ∀ j ≤ Nat.log 2 L,
@@ -1401,7 +1401,7 @@ def M4ChiFreeRowMeanSqN_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (MS : ℕ → 
                         (seamS0 (2 * (A + s)) ((A + s : ℕ) : ℝ)) y ((2 ^ j : ℕ) : ℝ)‖ ^ 2)
           ≤ MS j H
 
-/-- `m4_rowDatumAt_of_freeRowN` (:824), at the lever. -/
+/-- `m4_rowDatumAt_of_freeRowN` (:873), at the lever. -/
 theorem m4_rowDatumAt_of_freeRowN_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {MS : ℕ → ℕ → ℝ} {Φ : ℕ → ℝ}
     (hrow : M4ChiFreeRowMeanSqN_gk K R M MS Φ) {H : ℕ} (hlo : R.Hlo ≤ H) (hhi : H ≤ R.Hhi)
     {L : ℕ} (hLH : L ≤ H) {q : ℕ} (hq : 0 < q) (hqQ : (q : ℝ) ≤ arcDen 12 H)
@@ -1409,7 +1409,7 @@ theorem m4_rowDatumAt_of_freeRowN_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {MS 
     M4RowDatumAt_gk K M MS H L χ A :=
   fun j hjL s hsL => hrow H hlo hhi L hLH q hq hqQ χ j hjL A hA hΦ s hsL
 
-/-- `M4CoprimeBlockMeanSqNN` (:834), at the lever. -/
+/-- `M4CoprimeBlockMeanSqNN` (:883), at the lever. -/
 def M4CoprimeBlockMeanSqNN_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Φ : ℕ → ℝ) (Bcl : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → (H : ℝ) ≤ arcDen 12 H * (L : ℝ) →
     ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H → ∀ r, r < q → Nat.Coprime q r →
@@ -1417,7 +1417,7 @@ def M4CoprimeBlockMeanSqNN_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Φ : ℕ �
         ∑ n ∈ Finset.Ioc A B, (classSup (doorSievedCoeff_gk K M) L n q r) ^ 2
           ≤ Bcl H * (L : ℝ) ^ 2 * (A : ℝ)
 
-/-- `m4_coprimeNN_supplied` (:844), at the lever. -/
+/-- `m4_coprimeNN_supplied` (:893), at the lever. -/
 theorem m4_coprimeNN_supplied_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {MS : ℕ → ℕ → ℝ}
     {MSan MStr : ℕ → ℝ} {Φ : ℕ → ℝ}
     (hMSan0 : ∀ H : ℕ, 0 ≤ MSan H) (hMStr0 : ∀ H : ℕ, 0 ≤ MStr H)
@@ -1444,7 +1444,7 @@ The twin below is the landed proof with `DoorRowCarriedT0_gk` / `DoorRowCarried_
 `m4_meansq_per_chi_gen_gk`'s frame side condition, inherited. -/
 
 /-- **THE ROW DATUM AT EVERY DILATED BASE, AT THE LEVER** — `m4_rowDatum_dilated`
-(:907). -/
+(:956). -/
 theorem m4_rowDatum_dilated_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (Cq cq T₀ Xcap Cs Ccc : ℝ) (Kfl : ℕ → ℝ) (Xsk : ℝ) (Kcf : ℕ → ℝ) (Ctail : ℝ)
         (Kbox X₀w : ℕ → ℝ),

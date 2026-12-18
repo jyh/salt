@@ -82,8 +82,8 @@ socket's real need `T₀ ≤ Tann`.  Its SHARP sibling `capfloor_T0_Tann_sharp` 
 the kernel and asks only `T₀ ≤ e^{√H/2}` — at the flat design base `H ≥ ⌈e^{e^{3.2A}}⌉` that is
 `T₀ ≤ e^{e^{e^{3.2A}/2}/2}`, i.e. about `10^{10^{225}}` at the design floor `A = 162`, which
 clears the corpus's own floor `e^{e^{1251}}` by two whole exponential levels.  So the rider is a
-MIS-SIZED NUMERAL, not a wall — the same genre as the band lane's `log C ≤ 40` against a true
-value of `22 661`.  The repair is therefore:
+MIS-SIZED NUMERAL, not a wall — the same genre as the band lane's `log C ≤ 40` against a traced
+value of `22 661` or more (witness ERRATA W10).  The repair is therefore:
 
 (a) rethread `capfloor_T0_Tann_sharp` for `capfloor_T0_Tann` and restate the rider in its
 `A`-windowed form through the six hops that carry it (`s13CapFloor_all_L_gk`,
@@ -251,7 +251,7 @@ open scoped LSeries.notation
 Body verbatim from `HalaszPrimesCore.lean:599`. -/
 
 /-- **`D₃` monotonicity** — a verbatim copy of `HalaszPrimesCore`'s `private logD3_mono`
-(:548), which the replayed body below needs and which `private` keeps out of reach. -/
+(:529), which the replayed body below needs and which `private` keeps out of reach. -/
 private lemma riderTrace_logD3_mono {t₁ t₂ : ℝ} (h1 : Real.exp 1 < t₁) (h12 : t₁ ≤ t₂) :
     (Real.log t₁) ^ ((3 : ℝ) / 4) * (Real.log (Real.log t₁)) ^ (3 : ℕ)
       ≤ (Real.log t₂) ^ ((3 : ℝ) / 4) * (Real.log (Real.log t₂)) ^ (3 : ℕ) := by

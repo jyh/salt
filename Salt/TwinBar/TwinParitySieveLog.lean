@@ -285,10 +285,10 @@ per divisor: `{n ≤ N : d ∣ n(n+2)}` is the union of `ρ(d)` residue classes 
 (`dvd_iff_mem_Rnat`, `Salt/Brun/M2.lean:90`, which wants `[NeZero d]` — produce it from `hd`;
 `Rnat_card :77`, `Rnat_lt :110`; `nu_apply`: `ν(d) = ρ(d)/d`), and each class is within `4` of
 its main term `(1/d)·H_N`, so `|remLogCount d N| ≤ 4·ρ(d)`.
-UPPER: `sum_inv_class_le` (`:1087`) gives `class_r ≤ 1 + (1/d)(1 + log N)` and
+UPPER: `sum_inv_class_le` (`:1093`) gives `class_r ≤ 1 + (1/d)(1 + log N)` and
 `log_le_sum_inv_Icc` (`:934`) gives `log N ≤ H_N`, so `class_r − (1/d)H_N ≤ 1 + 1/d ≤ 2`.
 LOWER, `r ≥ 1`: reindex `n = d·m + r`, `m ∈ Icc 1 M` with `M = ⌊(N − r)/d⌋` (NOT `⌊N/d⌋`);
-`sum_inv_affine_sub_harmonic` (`:1194`, `hr : r ≤ d`) gives `class_r ≥ (1/d)H_M − 2/d`;
+`sum_inv_affine_sub_harmonic` (`:1203`, `hr : r ≤ d`) gives `class_r ≥ (1/d)H_M − 2/d`;
 `Salt.TwinBar.sum_inv_Icc_le` (`Wall.lean:219`, QUALIFIED — two other `sum_inv_Icc_le`s exist)
 gives `H_N ≤ 1 + log N` and `log_succ_le_sum_inv_Icc` (`:~900`) gives `H_M ≥ log(M+1)`; with
 `N < d(M+2) ≤ 3dM` at `M ≥ 1` this is `H_N − H_M ≤ 1 + log(3d)`, so the deviation is

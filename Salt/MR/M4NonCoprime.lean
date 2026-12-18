@@ -738,7 +738,7 @@ def M4CoprimeBlockMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : ℕ �
         ∑ n ∈ Finset.Ioc A B, (classSup (doorSievedCoeff_gk K M) L n q r) ^ 2
           ≤ Bcl H * (L : ℝ) ^ 2 * (A : ℝ)
 
-/-- **THE ANTI-VACUITY WITNESS AT THE LEVER** — `m4_coprimeBlockMeanSq_trivial` (:350). -/
+/-- **THE ANTI-VACUITY WITNESS AT THE LEVER** — `m4_coprimeBlockMeanSq_trivial` (:366). -/
 theorem m4_coprimeBlockMeanSq_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
     M4CoprimeBlockMeanSq_gk K R M (fun _ => 5) := by
   intro _ _ _ L _ q _ _ r _ _ A B hA hfit
@@ -781,14 +781,14 @@ def M4CoprimeBlockMeanSqN_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : ℕ �
           ≤ Bcl H * (L : ℝ) ^ 2 * (A : ℝ)
 
 /-- The narrowed family at the lever is implied by the full one —
-`m4_coprimeBlockMeanSqN_of_full` (:519). -/
+`m4_coprimeBlockMeanSqN_of_full` (:552). -/
 theorem m4_coprimeBlockMeanSqN_of_full_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {Bcl : ℕ → ℝ}
     (h : M4CoprimeBlockMeanSq_gk K R M Bcl) : M4CoprimeBlockMeanSqN_gk K R M Bcl :=
   fun H hlo hhi L hLH _ q hq hqQ r hrq hcop A B hA hfit =>
     h H hlo hhi L hLH q hq hqQ r hrq hcop A B hA hfit
 
 /-- **THE ANTI-VACUITY WITNESS** for the levered twin —
-`m4_coprimeBlockMeanSqN_trivial` (:526). -/
+`m4_coprimeBlockMeanSqN_trivial` (:559). -/
 theorem m4_coprimeBlockMeanSqN_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
     M4CoprimeBlockMeanSqN_gk K R M (fun _ => 5) :=
   m4_coprimeBlockMeanSqN_of_full_gk K (m4_coprimeBlockMeanSq_trivial_gk K R M)

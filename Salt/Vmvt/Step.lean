@@ -53,9 +53,11 @@ and we close each case:
   designated-`k` and rest-`kr` blocks, plus the p-adic reduction that lands the designated block
   in `LinnikSol` (`linnik_lemma`) and the rest in an affine box (`Jk_image_affine`).
 * **R4-`S₁` assembly — RESIDUAL when this file landed; closed by `vmvt_step_transversal_large`
-  (`StepFull.lean`).**  It consumes R3 + `exists_transversal_prime_set` +
-  `distinctBox_le_card_mul_sum` + the IH at scale `x/p`, with `p ∈ (x^{1/k}, 2x^{1/k}]`,
-  matching the kernel-verified `vmvtExp_succ`.  See `docs/blueprints/flags.md`.
+  (`StepFull.lean`), in the large-`x` regime its hypothesis `hreg` states.**  It consumes R3 +
+  `distinctBox_le_card_mul_sum` + the IH at scale `x/p`, with `p ∈ (y, 2y]` for
+  `y = vmvtScale k x = ⌈x^{1/k}⌉₊`.  It takes the prime count as its hypothesis `hpig`, which
+  the summit supplies from `exists_transversal_prime_set'` (`Summit2.lean`); its exponent
+  bookkeeping is `vmvtExp_step_diff`.  See `docs/blueprints/flags.md`.
 -/
 
 namespace Salt.Vmvt

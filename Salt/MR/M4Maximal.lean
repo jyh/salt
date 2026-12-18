@@ -1276,7 +1276,7 @@ theorem m4_wave_closed_of_dyadicRow :
     (m4_chiBlockMeanSq_of_dyadicRow j₀ hMSan0 hMStr0 han htr hrow) hnoncop
 
 /-- **THE CLOSE AT THE GRADED DYADIC ROW DATUM, SPLIT** (`m4_wave_closed_of_dyadicRow_split`)
-— the twin of `m4_wave_closed_of_dyadicRow` (:912) at the head's constant grade
+— the twin of `m4_wave_closed_of_dyadicRow` (:1240) at the head's constant grade
 (second-road freeze v2, wave ①; the family's contract is `M4Exit` §7).
 
 **This is the row-level host of the split family**, and it adopts its own graded shape
@@ -1340,7 +1340,7 @@ window binder `K` in §3 is α-renamed `Kw`; every other byte of the proof text 
 one's, with `_gk` names in place of their landed originals.
 -/
 
-/-- **THE POINTWISE MAXIMAL BOUND AT THE LEVER** — `doorChiSup_sq_le_dyadic` (:396). -/
+/-- **THE POINTWISE MAXIMAL BOUND AT THE LEVER** — `doorChiSup_sq_le_dyadic` (:423). -/
 theorem doorChiSup_sq_le_dyadic_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M H n : ℕ) :
     (doorChiSup_gk K χ M H n) ^ 2
       ≤ (∑ j ∈ Finset.range (Nat.log 2 H + 1), (3 / 2 : ℝ) ^ j)
@@ -1350,7 +1350,7 @@ theorem doorChiSup_sq_le_dyadic_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter 
               * (2 / 3 : ℝ) ^ j :=
   doorChiSupAZ_sq_le_dyadic (Adoor M) (s13GK K M) χ M H n
 
-/-- **THE SHIFTED FIXED-LENGTH FAMILY AT THE LEVER** — `M4ChiShiftBlockMeanSq` (:776). -/
+/-- **THE SHIFTED FIXED-LENGTH FAMILY AT THE LEVER** — `M4ChiShiftBlockMeanSq` (:808). -/
 def M4ChiShiftBlockMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (F : ℕ → ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H →
     ∀ i < k, ∀ χ : DirichletCharacter ℂ q, ∀ j ≤ Nat.log 2 H, ∀ s ≤ H,
@@ -1358,7 +1358,7 @@ def M4ChiShiftBlockMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (F : ℕ �
           ‖∑ m ∈ doorSievedWindow_gk K M (2 ^ j) n, liouChi χ m‖ ^ 2
         ≤ F j H * ((2 ^ j : ℕ) : ℝ) ^ 2 * (doorLadder R.x H (i + 1) : ℝ)
 
-/-- **ANTI-VACUITY AT THE LEVER** — `m4_chiShiftBlock_trivial` (:789). -/
+/-- **ANTI-VACUITY AT THE LEVER** — `m4_chiShiftBlock_trivial` (:821). -/
 theorem m4_chiShiftBlock_trivial_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) :
     M4ChiShiftBlockMeanSq_gk K R M k (fun _ _ => 1) := by
   intro H hlo hhi q hq hqQ i hik χ j hjL s hsH
@@ -1396,7 +1396,7 @@ theorem m4_chiShiftBlock_trivial_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) :
       ≤ (A : ℝ) * ((2 ^ j : ℕ) : ℝ) ^ 2 := mul_le_mul_of_nonneg_right hcast h2j
     _ = 1 * ((2 ^ j : ℕ) : ℝ) ^ 2 * (A : ℝ) := by ring
 
-/-- **THE MAXIMAL STEP AT THE LEVER** — `m4_chiBlockMeanSq_of_shiftBlock` (:838). -/
+/-- **THE MAXIMAL STEP AT THE LEVER** — `m4_chiBlockMeanSq_of_shiftBlock` (:1063). -/
 theorem m4_chiBlockMeanSq_of_shiftBlock_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} {F : ℕ → ℕ → ℝ}
     {Fan Ftr : ℕ → ℝ} (j₀ : ℕ)
     (hFan0 : ∀ H : ℕ, 0 ≤ Fan H) (hFtr0 : ∀ H : ℕ, 0 ≤ Ftr H)
@@ -1420,7 +1420,7 @@ def M4ChiDyadicRowMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (MS : ℕ �
                         ((doorLadder R.x H (i + 1) + s : ℕ) : ℝ)) y ((2 ^ j : ℕ) : ℝ)‖ ^ 2)
         ≤ MS j H
 
-/-- **THE SHIFTED BRIDGE AT THE LEVER** — `m4_chiShiftBlock_of_dyadicRow` (:1042). -/
+/-- **THE SHIFTED BRIDGE AT THE LEVER** — `m4_chiShiftBlock_of_dyadicRow` (:1107). -/
 theorem m4_chiShiftBlock_of_dyadicRow_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} {MS : ℕ → ℕ → ℝ}
     (hrow : M4ChiDyadicRowMeanSq_gk K R M k MS) :
     M4ChiShiftBlockMeanSq_gk K R M k (fun j H => 2 * MS j H) := by
@@ -1497,7 +1497,7 @@ theorem m4_chiShiftBlock_of_dyadicRow_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ
       _ = 2 * MS j H * ((2 ^ j : ℕ) : ℝ) ^ 2 * (A : ℝ) := by ring
   simpa only [absWindowSum_doorChiCoeff_zero_gk K] using hfinal
 
-/-- **THE χ-BLOCK STEP AT THE LEVER** — `m4_chiBlockMeanSq_of_dyadicRow` (:1134). -/
+/-- **THE χ-BLOCK STEP AT THE LEVER** — `m4_chiBlockMeanSq_of_dyadicRow` (:1193). -/
 theorem m4_chiBlockMeanSq_of_dyadicRow_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} {MS : ℕ → ℕ → ℝ}
     {MSan MStr : ℕ → ℝ} (j₀ : ℕ)
     (hMSan0 : ∀ H : ℕ, 0 ≤ MSan H) (hMStr0 : ∀ H : ℕ, 0 ≤ MStr H)
@@ -1514,7 +1514,7 @@ theorem m4_chiBlockMeanSq_of_dyadicRow_gk (K : ℕ) {R : ChowlaRegime} {M k : �
   · intro j H hj; have := htr j H hj; linarith
 
 /-- **THE CLOSE AT THE GRADED DYADIC ROW DATUM, AT THE LEVER** —
-`m4_wave_closed_of_dyadicRow` (:1181). -/
+`m4_wave_closed_of_dyadicRow` (:1240). -/
 theorem m4_wave_closed_of_dyadicRow_gk (K : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ : ℝ), 1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
       ∀ (C : ℝ), 0 ≤ C → ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),
@@ -1554,7 +1554,7 @@ theorem m4_wave_closed_of_dyadicRow_gk (K : ℕ) :
     (m4_chiBlockMeanSq_of_dyadicRow_gk K j₀ hMSan0 hMStr0 han htr hrow) hnoncop
 
 /-- **THE CLOSE AT THE GRADED DYADIC ROW DATUM, SPLIT, AT THE LEVER** —
-`m4_wave_closed_of_dyadicRow_split` (:1238). -/
+`m4_wave_closed_of_dyadicRow_split` (:1297). -/
 theorem m4_wave_closed_of_dyadicRow_split_gk (K : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ : ℝ), 1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
       ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),

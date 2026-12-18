@@ -9,7 +9,7 @@ import Salt.MR.DoorDischarge
 /-!
 # `H₀door` — the SPINE-BUDGET head's missing consumable (MR gate, stone S11)
 
-`log_chowla_two_budget_head` (`Salt/Entropy/Chowla/SpineFinal.lean:750`) fixes an
+`log_chowla_two_budget_head` (`Salt/Entropy/Chowla/SpineFinal.lean:751`) fixes an
 honest `ε : ℚ` and the door threshold `δ₀ = (cD3/(16·C))·ε/(2·K) > 0` — BOTH
 before its `∀ extraFloor : ℕ` quantifier, which is what makes the interface
 non-circular — and then hands the caller, for every floor demand `extraFloor`, a

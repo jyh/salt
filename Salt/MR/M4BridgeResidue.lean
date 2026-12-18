@@ -56,7 +56,7 @@ landed character half.  Four jobs, and only these four:
 * **The phase convention is `M4Window`'s, byte-verbatim**: every phase is spelled
   `Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (β : ℂ) * ((m : ℕ) : ℂ))` with `β : ℝ`.
   This is what `absWindowSum` (`M4Window.lean:97`) natively carries, so the split is stated
-  in it and no `eR` (`Salt/ExpSum/Basic.lean:43`) appears anywhere below.  ⟦SEAM⟧ The
+  in it and no `eR` (`Salt/ExpSum/Basic.lean:44`) appears anywhere below.  ⟦SEAM⟧ The
   `Complex.exp ↔ eR` transcription is ⟦BRIDGE 2⟧'s job (`M4Abel` speaks `eR`); this file
   hands it `classPhaseSum` in the `Complex.exp` spelling and nothing else.
 * **Half-open**: the window is `Finset.Ioc n (n+H) = {n+1,…,n+H}`, `M4Window`'s convention,

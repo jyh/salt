@@ -774,7 +774,7 @@ theorem m4_gradeGate_direct_of_sq {R : ChowlaRegime} {C δ : ℝ} {Braw : ℕ �
         Real.sqrt_le_sqrt (hdel H hlo hhi)
     _ = mrtDeliveredGrade (C / 2) H := Real.sqrt_sq hG0
 
-/-- **⟦U3, SPLIT⟧ `m4_gradeGate_direct_split`** — the twin of `m4_gradeGate_direct` (:730) at
+/-- **⟦U3, SPLIT⟧ `m4_gradeGate_direct_split`** — the twin of `m4_gradeGate_direct` (:736) at
 the head's constant grade (second-road freeze v2, wave ①; the family's contract is
 `M4Exit` §7).  **This is the critical-path step of the split road**: it is the discharge every
 register above the block level routes its budget line through.
@@ -968,7 +968,7 @@ The (P,Q)-abstract suppliers of §1–§4 (`sievedWindow`, `windowClass`, `subWi
 `subWindowSup_sq_le_class_count`) are NOT twinned — they are re-instantiated at the lever's
 `(𝒫, 𝒬)`. -/
 
-/-- **THE `q`-GRADED PER-BLOCK MEAN SQUARE AT THE LEVER** — `M4BlockMeanSqSupQ` (:362). -/
+/-- **THE `q`-GRADED PER-BLOCK MEAN SQUARE AT THE LEVER** — `M4BlockMeanSqSupQ` (:364). -/
 def M4BlockMeanSqSupQ_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (Bblk : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ (b : ℤ) (q : ℕ), 0 < q → (q : ℝ) ≤ arcDen 12 H →
     ∀ i < k,
@@ -976,7 +976,7 @@ def M4BlockMeanSqSupQ_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (Bblk : ℕ �
           (subWindowSup (doorSievedCoeff_gk K M) H n ((b : ℝ) / (q : ℝ))) ^ 2
         ≤ Bblk H * (q : ℝ) ^ 2 * (H : ℝ) ^ 2 * (doorLadder R.x H (i + 1) : ℝ)
 
-/-- **THE `q`-GRADED COVERING SIDE AT THE LEVER** — `m4_cover_assembly_supQ` (:373). -/
+/-- **THE `q`-GRADED COVERING SIDE AT THE LEVER** — `m4_cover_assembly_supQ` (:375). -/
 theorem m4_cover_assembly_supQ_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime} {M k : ℕ} {δ : ℝ}
     {Bblk : ℕ → ℝ}
     (hgates : M4DoorGates_gk K Cg R M k δ) (hB0 : ∀ H : ℕ, 0 ≤ Bblk H)
@@ -997,7 +997,7 @@ theorem m4_cover_assembly_supQ_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime} {M k :
   rw [heq] at hmain
   exact hmain
 
-/-- **THE CLASS PRICE ASSEMBLED, AT THE LEVER** — `m4_blockMeanSqSupQ_of_classPrice` (:399),
+/-- **THE CLASS PRICE ASSEMBLED, AT THE LEVER** — `m4_blockMeanSqSupQ_of_classPrice` (:401),
 with the sub-window binder α-renamed `K ↦ Kw`. -/
 theorem m4_blockMeanSqSupQ_of_classPrice_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} {B : ℕ → ℝ}
     (hclass : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H →
@@ -1037,7 +1037,7 @@ theorem m4_blockMeanSqSupQ_of_classPrice_gk (K : ℕ) {R : ChowlaRegime} {M k : 
   have hQB : (0 : ℝ) ≤ (q : ℝ) ^ 2 * B H ^ 2 := by positivity
   exact mul_le_mul_of_nonneg_right hc hQB
 
-/-- **THE RE-CUT ROW INPUT AT THE LEVER** — `M4RowMeanSqUnphased` (:889). -/
+/-- **THE RE-CUT ROW INPUT AT THE LEVER** — `M4RowMeanSqUnphased` (:895). -/
 def M4RowMeanSqUnphased_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (MS : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ i < k,
     1 / (doorLadder R.x H (i + 1) : ℝ)
@@ -1048,7 +1048,7 @@ def M4RowMeanSqUnphased_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (MS : ℕ �
                       (doorLadder R.x H (i + 1) : ℝ)) y (H : ℝ)‖ ^ 2)
       ≤ MS H
 
-/-- **THE ORDER PIN AT THE LEVER** — `m4_rowMeanSqUnphased_eq_phased_zero` (:909). -/
+/-- **THE ORDER PIN AT THE LEVER** — `m4_rowMeanSqUnphased_eq_phased_zero` (:915). -/
 theorem m4_rowMeanSqUnphased_eq_phased_zero_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ)
     (MS : ℕ → ℝ) :
     M4RowMeanSqUnphased_gk K R M k MS
@@ -1063,7 +1063,7 @@ theorem m4_rowMeanSqUnphased_eq_phased_zero_gk (K : ℕ) (R : ChowlaRegime) (M k
   rw [doorCoeffPhase_zero]
   rfl
 
-/-- **THE COMPOSE'S SHAPE AT THE LEVER** — `m4_sievedDoorSq_of_classPrice` (:934), with the
+/-- **THE COMPOSE'S SHAPE AT THE LEVER** — `m4_sievedDoorSq_of_classPrice` (:940), with the
 sub-window binder α-renamed `K ↦ Kw`. -/
 theorem m4_sievedDoorSq_of_classPrice_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime} {M k : ℕ}
     {δ : ℝ} {B : ℕ → ℝ} {Braw : ℕ → ℝ}

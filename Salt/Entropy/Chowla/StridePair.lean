@@ -435,7 +435,7 @@ theorem mrtUniformityXiL2AffW_one_zero_eq (h : ℕ) (R : ChowlaRegime) (hR1 : R.
 
 /-- **F3-P13 (class A, a private copy).**  `ChowlaFailure.lean:40`'s `logMeasure_integral_eq`,
 which is `private` to its module and was copied verbatim as `logMeasure_integral_eq_aff` in
-`StrideFork.lean:99` — ALSO private there.  Copy the 12-line body a third time (its proof is
+`StrideFork.lean:112` — ALSO private there.  Copy the 12-line body a third time (its proof is
 `f`-generic: `logMeasure` is a scaled finite sum of Dirac masses). -/
 private theorem logMeasure_integral_eq_pair (f : ℕ → ℝ) (x ω : ℕ) :
     ∫ n, f n ∂(logMeasure x ω)

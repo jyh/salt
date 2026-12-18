@@ -1195,15 +1195,15 @@ theorem stratum_sq_le_chiSummed_gk (K : ℕ) {M Kw n q d Lw : ℕ} {W : ℝ} (hM
   rw [Finset.sum_congr rfl hround, norm_mul, liouvilleC_norm hd0.ne', one_mul]
   exact norm_sq_coprime_window_le_gk K M hlen (n / d) b
 
-/-- `strataTerm` (:565), at the lever. -/
+/-- `strataTerm` (:574), at the lever. -/
 def strataTerm_gk (K : ℕ) (M q L d n : ℕ) : ℝ :=
   ∑ χ : DirichletCharacter ℂ (q / d), (doorChiSup_gk K χ M (capL L d) (n / d)) ^ 2
 
-/-- `strataTerm_nonneg` (:568), at the lever. -/
+/-- `strataTerm_nonneg` (:584), at the lever. -/
 theorem strataTerm_nonneg_gk (K : ℕ) (M q L d n : ℕ) : 0 ≤ strataTerm_gk K M q L d n :=
   Finset.sum_nonneg fun _ _ => sq_nonneg _
 
-/-- `subWindowSup_sq_le_strata` (:577), at the lever. -/
+/-- `subWindowSup_sq_le_strata` (:593), at the lever. -/
 theorem subWindowSup_sq_le_strata_gk (K : ℕ) {M n q L : ℕ} {W : ℝ} (hM : 1 ≤ M) (hq : 0 < q)
     (hqW : (q : ℝ) ≤ W) (hW : W < ((calP (Adoor M) (s13GK K M) 1 : ℕ) : ℝ)) (b : ℤ) :
     (subWindowSup (doorSievedCoeff_gk K M) L n ((b : ℝ) / (q : ℝ))) ^ 2
@@ -1276,7 +1276,7 @@ theorem subWindowSup_sq_le_strata_gk (K : ℕ) {M n q L : ℕ} {W : ℝ} (hM : 1
     _ ≤ (∑ d ∈ q.divisors, (1 : ℝ) / (d : ℝ))
           * ∑ d ∈ q.divisors, (d : ℝ) * strataTerm_gk K M q L d n := hcs
 
-/-- `m4_freeBlockSup_of_chiSummed` (:760), at the lever. -/
+/-- `m4_freeBlockSup_of_chiSummed` (:1033), at the lever. -/
 theorem m4_freeBlockSup_of_chiSummed_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {Bcl : ℕ → ℝ}
     (hM : 1 ≤ M)
     (hBcl0 : ∀ H : ℕ, 0 ≤ Bcl H)

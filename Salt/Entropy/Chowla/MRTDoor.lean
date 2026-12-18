@@ -214,7 +214,7 @@ theorem contradiction_of_mrtDoorXiL2 (R : ChowlaRegime) {ρ c₀ ε : ℝ} {H : 
 
 /-- The trivial bound `‖windowExpSum H n α‖ ≤ H` in the door's own carrier: `H`
 terms of modulus `≤ 1` (`abs_liouvilleWindow_le_one`).  Kept `private` — the
-`Salt.MR` twin `norm_windowExpSum_le` (`M4Window.lean:207`) is the public form,
+`Salt.MR` twin `norm_windowExpSum_le` (`M4Window.lean:208`) is the public form,
 and duplicating its name here would make the bare name ambiguous downstream. -/
 private lemma norm_windowExpSum_trivial (H n : ℕ) (α : ℝ) :
     ‖windowExpSum H n α‖ ≤ (H : ℝ) := by

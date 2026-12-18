@@ -772,18 +772,18 @@ theorem m4_wave_closed_T0_discharged (Qm : ℕ) :
 The `T₀`-discharge page at `G := s13GK K M`.
 
 ⟦NOT TWINNED, AND WHY⟧
-* `DoorRowT0Gates` (:571) is **`G`-FREE** — its binders are `(Kbox X₀w : ℝ) (q Ddis : ℕ)
+* `DoorRowT0Gates` (:507) is **`G`-FREE** — its binders are `(Kbox X₀w : ℝ) (q Ddis : ℕ)
   (X Xw Dmask : ℝ)`, with no `M` and no ladder read anywhere.  Its `_gk` sibling would be a
   byte-identical duplicate, so it keeps its landed name inside `DoorRowCarriedT0_gk`, exactly
   as `doorRowFloor` does.
-* `m4_wave_closed_T0_discharged` (:776) was banked **BLOCKED**: its proof is
+* `m4_wave_closed_T0_discharged` (:712) was banked **BLOCKED**: its proof is
   `doorRowCarried_of_t0free` composed with `M4DoorClose.m4_wave_structurally_closed`, which
   carried no `_gk` sibling.  It does now, so BOTH halves are here: the bridge
   (`doorRowCarried_of_t0free_gk`) and, in `§GK.5`, the wave-closure twin — the one-line
   composition that note promised. -/
 
 /-- **THE DOOR ROW'S CARRIED REGISTER, ARM 1 DISCHARGED, AT THE G-LEVER**
-(`DoorRowCarriedT0_gk`) — `DoorRowCarriedT0` (:581) with `(K : ℕ)` first and every
+(`DoorRowCarriedT0_gk`) — `DoorRowCarriedT0` (:517) with `(K : ℕ)` first and every
 `3072·M` at `s13GK K M`.  `a2RowsSum M Xd`, `a2Level1 M`, `calH (H1door M)` and
 `doorRowFloor M` are LEVEL 1, hence K-INVARIANT, and keep their landed names — the same
 convention `M4DoorClose.DoorRowCarried_gk` fixes.  `DoorRowT0Gates` is `G`-FREE (it names no
@@ -1072,7 +1072,7 @@ set_option maxHeartbeats 1600000 in
 -- `m4_wave_structurally_closed_gk`'s own budget: the register mentions `DoorRowCarriedT0_gk`
 -- under six binders, and that is the whole cost
 /-- **THE M4 WAVE, `T₀`-ARM DISCHARGED, AT THE LEVER** — `m4_wave_closed_T0_discharged`
-(:776). -/
+(:712). -/
 theorem m4_wave_closed_T0_discharged_gk (K : ℕ) (hK : K ≤ 170000000) (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧

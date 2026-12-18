@@ -261,7 +261,7 @@ theorem pretDistSq_lam_eq_lamCoeff (g : ℕ → ℂ) (X : ℝ) :
 
 Item 15, node N4 of the MRT port (design block
 `2026-08-24-item15-mrt-port-DESIGN-BLOCK-v6.md`, §4).  One theorem:
-the Liouville coefficient sequence `lamCoeff` (`M4Window.lean:73`) satisfies
+the Liouville coefficient sequence `lamCoeff` (`M4Window.lean:74`) satisfies
 `MrtCompMultDatum` (`MRTProp24.lean:199-205`), the structure that packages MRT's
 "1-bounded completely multiplicative" hypothesis.
 
@@ -312,7 +312,7 @@ Dispatched from the frozen executor brief
 `2026-08-24-item15-N5toN7-EXECUTOR-BRIEF-FROZEN.md`.  The statement below is
 the gate's, copied verbatim; it is **not** the maestro's paraphrase.
 
-`mrtQuality_lower_of_pointwise` (`Salt/MR/MRTPort.lean:170`, node N2) is the `le_csInf`
+`mrtQuality_lower_of_pointwise` (`Salt/MR/MRTPort.lean:194`, node N2) is the `le_csInf`
 half of Prop 2.4's quality bound and is inert until something supplies its pointwise
 hypothesis at every admissible `(t, q, χ)`.  This node feeds it from the cap-free arm:
 a `CapFreeFloor (lamChi χ) X` for every `χ` of every modulus `q ≤ Q` is exactly that
@@ -330,7 +330,7 @@ The chain, all three links landed:
   **type-ascribed `have`** — elaboration checks that at default transparency.  It is NOT
   taken by `rw`, whose `kabstract` runs at `TransparencyMode.instances`, under which a
   plain `noncomputable def` does not unfold.
-* `pretDistSq_lam_eq_lamCoeff` (`Salt/MR/MRTPort.lean:253`, node N3) — the `lam`/`lamCoeff`
+* `pretDistSq_lam_eq_lamCoeff` (`Salt/MR/MRTPort.lean:255`, node N3) — the `lam`/`lamCoeff`
   bridge, legitimate because `pretDistSq` reads its left datum only at primes.
 
 ⛔ **SCOPE.**  This closes the *shape* of design-block gap G1: it turns a cap-free datum
@@ -427,7 +427,7 @@ ONE of the socket's two optional payloads and drop the other:
 
 * `M4Close.m4_door_contradiction_of_live_split` (`M4Close.lean:764`) discards the tower with
   a `-` in its `obtain` (`:778`) and carries no headroom conjunct at all;
-* `MRTPort.regime_headroom_at_socket` (`MRTPort.lean:99`) discards the tower with a `-`
+* `MRTPort.regime_headroom_at_socket` (`MRTPort.lean:101`) discards the tower with a `-`
   (`:113`) and trades it for the `B₅ = 12` W-headroom `(log H₊)^{1500} ≤ log (x/(2ω))`, but
   serves the SOCKET's single open binder, not the door register.
 

@@ -83,6 +83,62 @@ print(eval(expr, mod.__dict__))
 PYEOF
 }
 
+# ---- this proof's own output is scanned before it is printed -----------------
+# A CI log on a public repository is public. From 2026-10-15 ARM 22's receipt PRINTED the listed name it
+# had proved absent, in every run, and the run was green. So the proof runs as a child, and what it says
+# reaches the log only through the gate's own list: a listed name is printed as <name N>, N its index in
+# FORBIDDEN, and is a FAILURE of the proof. If the output cannot be scanned it is withheld, exit 2.
+# LIMIT: the infrastructure names only; the prover names no other gate's word in a receipt by convention.
+show_scanned() { # <file> -> the file with every listed name as <name N>; 0 none, 1 some, 3 could not scan
+  "$PY" - "$INFRA_GATE" "$1" <<'PYEOF'
+import re, sys, types
+try:
+    mod = types.ModuleType("_gate_under_proof")
+    mod.__file__ = sys.argv[1]
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        exec(compile(fh.read(), sys.argv[1], "exec"), mod.__dict__)
+    names = list(mod.FORBIDDEN)
+    with open(sys.argv[2], encoding="utf-8", errors="replace") as fh:
+        text = fh.read()
+    assert names and text
+except Exception:
+    sys.exit(3)
+hits = 0
+for i in sorted(range(len(names)), key=lambda k: -len(names[k])):
+    text, n = re.subn(re.escape(names[i]), "<name %d>" % i, text, flags=re.I)
+    hits += n
+sys.stdout.buffer.write(text.encode("utf-8", "replace"))
+sys.exit(1 if hits else 0)
+PYEOF
+}
+if [ "${1:-}" != --scanned ]; then
+  OWN=$(mktemp -d) || { note "FAIL: mktemp -d"; exit 2; }
+  trap 'rm -rf -- "${OWN:?}"' EXIT
+  # the scan can go red: a planted line carrying a listed name must come back by index, never in clear, and so must the same
+  #   name UPPER-CASED on a second line (the scan folds case: without it an upper-cased name is printed in clear)
+  read_const "$INFRA_GATE" '"planted: " + FORBIDDEN[1] + "\nPLANTED: " + FORBIDDEN[1].upper()' > "$OWN/plant"
+  show_scanned "$OWN/plant" > "$OWN/plant.out"; prc=$?
+  if [ "$prc" -ne 1 ] || [ "$(cat "$OWN/plant.out")" != "$(printf 'planted: <name 1>\nPLANTED: <name 1>')" ]; then
+    note "FAIL: the scan of this proof's own output does not catch a planted name (exit $prc)"; exit 2
+  fi
+  sh "$0" --scanned > "$OWN/log" 2>&1; crc=$?
+  show_scanned "$OWN/log" > "$OWN/log.out"; src=$?
+  [ "$src" -eq 3 ] && { note "FAIL: this proof's own output could not be scanned, so it is withheld (the proof's exit was $crc)"; exit 2; }
+  # the child's first line goes to STDERR, and it must be in what was scanned: stderr reaches the scan, never the log around it
+  if ! grep -qF "own output: the proof's stderr is captured and scanned" "$OWN/log"; then
+    note "FAIL: this proof's stderr did not reach the scan of its own output (the proof's exit was $crc)"; exit 2
+  fi
+  cat "$OWN/log.out"
+  if [ "$src" -ne 0 ]; then
+    note "FAIL own-output: a listed infrastructure name reached this proof's own output (shown above as <name N>, its index in the gate's list)"
+    [ "$crc" -ne 0 ] || crc=1
+  else
+    note "own output: scanned against the gate's list before printing, no listed name"
+  fi
+  exit "$crc"
+fi
+echo "own output: the proof's stderr is captured and scanned" >&2
+
 PRIVATE_PATH=$(read_const "$PATHS_GATE" '_EMPLOYER[0] + "/notes/x.md"') || PRIVATE_PATH=
 TRAILER_KEY=$(read_const "$TRAILER_GATE" '_SESSION_KEY') || TRAILER_KEY=
 TRAILER_HOST=$(read_const "$TRAILER_GATE" '_HOST.replace(chr(92), "")') || TRAILER_HOST=
@@ -175,8 +231,11 @@ GIT_DIR="$OUTER/.git"; GIT_INDEX_FILE="$OUTER/.git/index"
 export GIT_DIR GIT_INDEX_FILE
 drop_git_env
 VICTIM="$SBX/victim"
+# gc.auto / maintenance.auto OFF: a commit otherwise starts `git maintenance run --auto --detach`, whose
+# objects/maintenance.lock can outlive the commit and be read by VICTIM_BEFORE (a false victim red, 2026-12-04).
 git init -q "$VICTIM" \
   && git -C "$VICTIM" -c user.name=victim -c user.email=victim@example.invalid -c commit.gpgsign=false \
+       -c gc.auto=0 -c maintenance.auto=false \
        commit -q --allow-empty -m "the victim's only commit" \
   || { note "FAIL: the victim repository could not be built, so the prover's git environment is unproven"; exit 2; }
 VICTIM_BEFORE=$(victim_sum)
@@ -246,12 +305,13 @@ expect_out() { # <label> <fixed string>
   fi
 }
 
-expect_no_out() { # <label> <fixed string>
+expect_no_out() { # <label> <fixed string> [<what to call it in the receipt: REQUIRED when the string is a listed name>]
+  _what=${3:-"\"$2\""}
   if grep -qF -- "$2" "$OUT"; then
-    bad "$1: output carries \"$2\""
+    bad "$1: output carries $_what"
     sed 's/^/         | /' "$OUT"
   else
-    printf '       +   %s: output does not carry "%s"\n' "$1" "$2"
+    printf '       +   %s: output does not carry %s\n' "$1" "$_what"
   fi
 }
 
@@ -618,7 +678,48 @@ commit_file clean19.txt "nothing wrong with this line" "clean: a commit the tag 
 git -C "$W" tag -a tag-unpushed-ok -m "a clean message" HEAD
 run_push 0 green-tag-unpushed origin refs/tags/tag-unpushed-ok
 expect_out green-tag-unpushed "commit(s) scanned"
+expect_out green-tag-unpushed "+ the tag object"
 expect_no_out green-tag-unpushed "already an ancestor of"
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+
+# ARM 19c/19d -- THE TAG OBJECT of a tag on an UNPUSHED commit (x86lean row 221). The commit is clean
+# and only the TAG MESSAGE carries the forbidden shape: before this arm that message was read by no arm
+# of the hook (the range arms read commits), and the push landed. The words are read out of the gates.
+note "ARM 19c tag MESSAGE carries a private path, UNPUSHED clean commit expect 1"
+commit_file clean19c.txt "nothing wrong with this line" "clean: a commit the tag adds"
+git -C "$W" tag -a tag-unpushed-msg -m "the record is at $PRIVATE_PATH" HEAD
+run_push 1 red-tag-unpushed-msg origin refs/tags/tag-unpushed-msg
+expect_out red-tag-unpushed-msg "carries a forbidden shape (named above)"
+tag_not_landed red-tag-unpushed-msg tag-unpushed-msg
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+if [ -n "${INFRA_WORD:-}" ]; then
+  note "ARM 19d tag MESSAGE carries an infra name, UNPUSHED clean commit expect 1"
+  commit_file clean19d.txt "nothing wrong with this line" "clean: a commit the tag adds"
+  git -C "$W" tag -a tag-unpushed-infra -m "built on $INFRA_WORD" HEAD
+  run_push 1 red-tag-unpushed-infra origin refs/tags/tag-unpushed-infra
+  expect_out red-tag-unpushed-infra "carries a forbidden shape (named above)"
+  if grep -qF -- "$INFRA_WORD" "$OUT"; then bad "red-tag-unpushed-infra: the refusal LEAKS the name"; fi
+  tag_not_landed red-tag-unpushed-infra tag-unpushed-infra
+  git -C "$W" reset -q --hard "$GOOD"; restore_remote
+else
+  note "ARM 19d SKIPPED: this repository has no infrastructure-name gate (not covered)"
+fi
+
+# ARM 19e -- the tag-object scan that CANNOT RUN refuses (kent's read of #978, LOW-4). `gate_scan.py tag`
+# exits 2 on a tag chain deeper than its walk; ARM 6 must read that as a refusal, never as a pass. Mutant
+# M2 (rc 2 read as a pass) passed every arm above, and a 9-deep chain with a private path in its INNERMOST
+# message then LANDED. Here that chain is pushed by its outermost name only.
+note "ARM 19e a 9-deep tag chain on an UNPUSHED clean commit           expect 1"
+commit_file clean19e.txt "nothing wrong with this line" "clean: a commit the tag adds"
+git -C "$W" tag -a tag-deep-1 -m "the record is at $PRIVATE_PATH" HEAD
+for i in 2 3 4 5 6 7 8 9; do
+  git -C "$W" tag -a "tag-deep-$i" -m "a clean message" "tag-deep-$((i - 1))" 2>/dev/null
+done
+run_push 1 red-tag-deep-chain origin refs/tags/tag-deep-9
+expect_out red-tag-deep-chain "the tag-object scan could NOT RUN"
+expect_no_out red-tag-deep-chain "+ the tag object"
+tag_not_landed red-tag-deep-chain tag-deep-9
+for i in 1 2 3 4 5 6 7 8 9; do git -C "$W" tag -d "tag-deep-$i" > /dev/null; done
 git -C "$W" reset -q --hard "$GOOD"; restore_remote
 
 # ARM 22 -- THE TAGGER HEADER IS MEASURED BY WHAT IT ADDS (found at the first real
@@ -639,7 +740,7 @@ if [ -n "${INFRA_WORD:-}" ]; then
     git -C "$W" tag -a tag-ident-ok -m "a clean message" "$IDC"
   run_push 0 green-tag-same-identity origin refs/tags/tag-ident-ok
   expect_out green-tag-same-identity "NOT scanned (already public)"
-  expect_no_out green-tag-same-identity "$INFRA_WORD"
+  expect_no_out green-tag-same-identity "$INFRA_WORD" "the listed name (name 1)"
 
   note "ARM 22b tagger carries a listed word the tagged commit does NOT   expect 1"
   GIT_COMMITTER_NAME="$INFRA_WORD" GIT_COMMITTER_EMAIL="id@example.invalid" \
