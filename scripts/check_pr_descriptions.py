@@ -1309,6 +1309,11 @@ def _self_test_inner() -> int:
     if infra is not None:
         kinds.append(("an infrastructure name", "ran on " + infra.FORBIDDEN[0], "infrastructure name(s)"))
     for what, text, head in kinds:
+        # ONE clean PR beside one dirty, in both orders: a clean PR neither ends the scan nor clears what was found
+        for n, prs in ((21, (("t", text), ("t", kept))), (22, (("t", kept), ("t", text)))):
+            rc, out = drive(*prs)
+            if rc != 1 or f"PR #{n} BODY" not in out or f": 1 {head}" not in out:
+                failures.append(f"of two open PRs, the one that carries {what}, #{n}, must be found (got rc {rc})")
         for runs in (True, False):
             rc, out = drive(("t", text), ("t", text), runs=runs)
             lost = [n for n in (21, 22) if f"PR #{n} BODY" not in out]
