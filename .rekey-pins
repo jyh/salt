@@ -18,6 +18,9 @@ docs/RESULTS.md	Salt/Entropy/All.lean:381-396	cite	foreign
 docs/RESULTS.md	Salt/Maynard/All.lean:106-108	cite	foreign
 docs/RESULTS.md	Salt/MR/All.lean:1433-1435	cite	foreign
 papers/witness/ERRATA.md	SiegelArm.lean:161	cite	foreign
+docs/exploration/QUEUE-ARCHIVE-2026-10-24.md	CgPin.lean:100	cite	foreign
+docs/exploration/tau-ext-scope.md	DHExtractRho.lean:169	cite	foreign
+docs/exploration/tau-ext-scope.md	DHExtractRho.lean:412	cite	foreign
 #
 # Pins:
 docs/exploration/pi-package-0803.md	Repo numbers are as of `HEAD = b828cf1`, 2026-08-03	page	numbers

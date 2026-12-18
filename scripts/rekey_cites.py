@@ -250,7 +250,11 @@ LIMITS = ("LIMITS: .lean targets only; forms Leaf.lean:N and :N–M / :N-M, and 
           "never by the line map: it goes to the keyword line of the one declaration of that name at HEAD, so a "
           "declaration renamed away or declared twice at HEAD is REPORTED while its cite stands; one that was off its "
           "declaration at BASE, a range, a list, and a name the file declares twice are NOT read and not printed "
-          "(counted SELF-OFF: they can still print as BARE members of a cite above them); a name declared in a "
+          "(counted SELF-OFF: they can still print as BARE members of a cite above them); a declaration quoted in a "
+          "comment is not one; three more spellings of a self cite are not read and not counted: the number in its "
+          "own backticks (`name` (`:N`)), the parenthesis inside them (`name (:N)`), and words between the name and "
+          "the number (`name` (stated, :N)); an extra copy of a moved self cite written fresh at HEAD with the right "
+          "number leaves the moved ones RE-KEYED, not DONE (texts are counted); a name declared in a "
           "namespace block is matched by its last component, so two declarations sharing it are `twice`; the forms "
           "`name`:N and `name` :N are not read as cites; and the same form naming a declaration of ANOTHER file is "
           "read only as a BARE member.")
@@ -643,10 +647,35 @@ def bare_by_name(f, src, maps, nbase, text, mt, head_text, rep, stems, whose):
 SELF_RE = re.compile(r"(?<![A-Za-z0-9_./])()`[^`\s(),;:]+` \(:(\d+)(?:([–-])(\d+))?" + TAIL)
 
 
+def code_only(text):
+    """A `.lean` text with every comment blanked and every line kept: `/- … -/` nests, `--` runs to its line's end, and a
+    string literal is skipped (a `--` inside one is no comment). A statement QUOTED in a comment is not a declaration."""
+    out, at, depth = [], 0, 0
+    for tk in re.finditer(r'/-|-/|--|"(?:\\.|[^"\\])*"', text):
+        if tk.start() < at:
+            continue
+        t = tk.group(0)
+        if t == "/-":
+            if depth == 0:
+                out.append(text[at:tk.start()]); at = tk.start()
+            depth += 1
+        elif t == "-/" and depth:
+            depth -= 1
+            if depth == 0:
+                out.append("\n" * text.count("\n", at, tk.end())); at = tk.end()
+        elif t == "--" and depth == 0:
+            end = text.find("\n", tk.start())
+            end = len(text) if end < 0 else end
+            out.append(text[at:tk.start()]); at = end
+    out.append("\n" * text.count("\n", at) if depth else text[at:])
+    return "".join(out)
+
+
 def decl_lines(text):
-    """{last dotted component of a declared name: [its keyword lines, 1-based]} of one `.lean` text (DECL)."""
+    """{last dotted component of a declared name: [its keyword lines, 1-based]} of one `.lean` text (DECL), its comments
+    blanked first (`code_only`): a dropped declaration quoted in a comment gives its cite no line to go to."""
     out = {}
-    for i, ln in enumerate((text or "").split("\n"), 1):
+    for i, ln in enumerate(code_only(text or "").split("\n"), 1):
         dm = DECL.match(ln)
         name = dm.group(1).split(".{")[0].rstrip(".") if dm else ""
         if name:
@@ -788,6 +817,8 @@ def nested_map(root, base, head, edited, maps, nbase, leaves, kws=None, repaired
     def rekeyed(line, owner=None):
         if kws and owner in kws:                    # a SELF cite of the line's own file, re-keyed by name (`self_rekey`)
             def sub_self(mt):
+                if mt.group(0)[1:].startswith(owner.rsplit("/", 1)[-1][:-len("lean")]):
+                    return mt.group(0)              # `Stem.decl` of the file's own stem: `paren_re` re-keys it below
                 at_head = self_rekey(mt, *kws[owner])
                 return mt.group(0).rsplit(":", 1)[0] + f":{at_head[0]}" if at_head and len(at_head) == 1 else mt.group(0)
             line = SELF_RE.sub(sub_self, line)
@@ -3175,6 +3206,7 @@ def _self_test_inner():
                 8: "/-- `twice` (:3) is declared twice, so no line is its line -/",
                 9: "/-- `alpha` (:3–4) is a range, which the rule does not read -/",
                 11: "/-- `alpha` (:3) is off, and its repair names another declaration -/",
+                13: "/-- `alpha` (:10, :4) is a list, which the rule does not read -/",
                 10: thm("alpha"), 12: thm("beta"), 14: thm("gamma"), 16: thm("twice"), 18: thm("twice")}
         bl = [plan.get(i, f"r{i}") for i in range(1, 21)]
         kw = lambda n: bl.index(thm(n)) + 1                                 # a keyword line, from the text
@@ -3185,15 +3217,16 @@ def _self_test_inner():
         hl[7] = bl[7].replace("(:3)", f"(:{kw('twice')})")
         hl[8] = bl[8].replace("(:3–4)", f"(:{kw('alpha')}–{kw('alpha') + 1})")
         hl[10] = bl[10].replace("`alpha` (:3)", f"`gamma` (:{kw('gamma')})")
-        cit = {"m.md": "S.lean:2 · S.lean:4 · S.lean:6 · S.lean:8 · S.lean:9 · S.lean:11 · S.lean:1–3\n"}
+        hl[12] = bl[12].replace(", :4)", ", :5)")
+        cit = {"m.md": "S.lean:2 · S.lean:4 · S.lean:6 · S.lean:8 · S.lean:9 · S.lean:11 · S.lean:13 · S.lean:1–3\n"}
         cite_repo(d, {"Salt/S.lean": ("\n".join(bl) + "\n", "\n".join(hl) + "\n")}, cit, cit)
         e, rows, cls = census(d, "HEAD~1", "HEAD")
         _, out = printed(lambda: report(e, rows, cls, False))
         bm = {r["cite"]: r for r in rows if r["src"] == "m.md"}
-        check("SELF REPAIR: the plant: six docstring lines of S.lean change, each in a self cite that was off its "
-              "declaration at BASE (one of them a range), and no declaration moves",
-              sorted(e) == ["Salt/S.lean"] and [i + 1 for i in range(20) if bl[i] != hl[i]] == [2, 4, 6, 8, 9, 11]
-              and kw("alpha") == 10 and cls["SELF-OFF"] == 6)
+        check("SELF REPAIR: the plant: seven docstring lines of S.lean change, each in a self cite that was off its "
+              "declaration at BASE (one a range, one a list), and no declaration moves",
+              sorted(e) == ["Salt/S.lean"] and [i + 1 for i in range(20) if bl[i] != hl[i]] == [2, 4, 6, 8, 9, 11, 13]
+              and kw("alpha") == 10 and cls["SELF-OFF"] == 7)
         check("SELF REPAIR: a cite of a line whose ONLY change is a self cite repaired to the keyword line of the "
               "declaration it names is KEPT (before: REPORTED, an edited line), and so is a range around it",
               bm["S.lean:2"]["cls"] == "KEPT" and bm["S.lean:1–3"]["cls"] == "KEPT")
@@ -3207,9 +3240,68 @@ def _self_test_inner():
               bm["S.lean:8"]["cls"] == "REPORTED")
         check("SELF REPAIR: a self cite that is a RANGE is not read by the rule: its line edited is REPORTED",
               bm["S.lean:9"]["cls"] == "REPORTED")
+        check("SELF REPAIR: ... and so is one that is a LIST, though its first number is the keyword line",
+              bm["S.lean:13"]["cls"] == "REPORTED")
         check("SELF REPAIR: a repair that changes the NAME with the number is an edit, though the new number is the new "
               "name's keyword line: REPORTED", bm["S.lean:11"]["cls"] == "REPORTED")
         check("SELF REPAIR: LIMITS names the rule", "repaired to the keyword line" in LIMITS)
+    with tempfile.TemporaryDirectory() as d:             # THE SELF CITE'S GUARDS (paper's read of salt #1018)
+        thm = lambda n, k="theorem": f"{k} {n} : True := trivial"
+        plan = {2: "/-- `pro` (:20) and `…pro` (:20): a modifier, an elided name -/", 3: "/-- `str` (:21) -/",
+                4: "/-- `uni` (:22) -/", 5: "/-- `lst` (:23, :24) is a list -/", 6: "/-- `lst` (:23,24) runs on -/",
+                7: "/-- `lst` (:23/:24) runs on with a slash and a colon -/",
+                8: "/-- `gon` (:25) loses its declaration, which HEAD quotes -/",
+                9: "/-- `quo` (:26) has a quoted copy at BASE already -/", 10: "/- theorem quo : False", 11: "-/",
+                12: "/-- `fgn` (:27) is declared foreign -/", 13: "/-- `S.own` (:28) by the file's own stem -/",
+                14: 'def txt := "a string with -- and /- in it"', 15: "-- theorem com : False",
+                16: "/-- `com` (:29) has a copy behind a line comment -/",
+                20: thm("pro", "protected theorem"), 21: "structure str where", 22: "theorem uni.{u} : True := trivial",
+                23: thm("lst"), 25: thm("gon"), 26: thm("quo"), 27: thm("fgn"), 28: thm("own"), 29: thm("com")}
+        bl = [plan.get(i, f"g{i}") for i in range(1, 41)]   # past the moved numbers, so a second re-key would show
+        hl = ["one line above all"] + bl
+        hl[hl.index(thm("gon"))] = "/- dropped:\n/- it was -/\n" + thm("gon") + "\n-/"
+        sb, sh = "\n".join(bl) + "\n", "\n".join(hl) + "\n"
+        bb = "/-- `bro` (:2) on a page whose pin is broken -/\n" + thm("bro") + "\n"
+        cit = {"k.md": "S.lean:13 is the line that names its own stem\n",
+               ".rekey-pins": "Salt/S.lean\t`fgn` (:27\tcite\tforeign\nSalt/B.lean\ta phrase it lacks\tpage\tnumbers\n"}
+        cite_repo(d, {"Salt/S.lean": (sb, sh), "Salt/B.lean": (bb, "top\n" + bb)}, cit, cit)
+        e, rows, cls = census(d, "HEAD~1", "HEAD")
+        at = lambda n: [i for i, x in enumerate(sh.split("\n"), 1) if x.startswith(n)]
+        row = lambda c: sorted((r["cls"], r["new"]) for r in rows if r["cite"] == c and r["cls"] != "BARE")
+        check("SELF GUARDS: the plant: every declaration moves down one line but the dropped one, whose statement HEAD "
+              "holds inside a nested comment",
+              sorted(e) == ["Salt/B.lean", "Salt/S.lean"] and at("protected theorem pro") == [21]
+              and at("theorem own") == [32] and at("theorem gon") == [28] and at("theorem quo") == [30])
+        check("SELF GUARDS: a declaration under a modifier, a `structure`, and one with a universe list are keyword lines, "
+              "and an elided name (`…pro`) is read by its last component",
+              row("`pro` (:20") == [("RE-KEYED", "`pro` (:21")] and row("`…pro` (:20") == [("RE-KEYED", "`…pro` (:21")]
+              and row("`str` (:21") == [("RE-KEYED", "`str` (:22")] and row("`uni` (:22") == [("RE-KEYED", "`uni` (:23")])
+        check("SELF GUARDS: a declaration dropped at HEAD and QUOTED in a comment there has no line to give: REPORTED, as "
+              "with no quoted copy (before: re-keyed to the comment's line)",
+              row("`gon` (:25") == [("REPORTED", None)])
+        check("SELF GUARDS: a copy quoted in a comment at BASE (a block, a line) does not make the name declared twice",
+              row("`quo` (:26") == [("RE-KEYED", "`quo` (:30")] and row("`com` (:29") == [("RE-KEYED", "`com` (:33")])
+        check("SELF GUARDS: a list, and a list that runs on in either spelling, are not read: SELF-OFF, no row",
+              cls["SELF-OFF"] == 3 and not any(r["cite"].startswith("`lst`") for r in rows))
+        check("SELF GUARDS: a self cite declared foreign is FOREIGN, and one on a page whose declared pin is broken is "
+              "REPORTED", row("`fgn` (:27") == [("FOREIGN", None)] and row("`bro` (:2") == [("REPORTED", None)])
+        check("SELF GUARDS: code_only keeps the line count, skips a string that holds `--` and `/-`, and nests",
+              code_only(sb).count("\n") == sb.count("\n") and code_only(sh).count("\n") == sh.count("\n")
+              and code_only('x "-- /-" y -- z\n/- a /- b -/ c -/ d\n') == 'x "-- /-" y \n d\n'
+              and code_only("a /- open\nb\n") == "a \n\n" and 'in it"' in code_only(sb))
+        check("SELF GUARDS: LIMITS names the comment rule and the spellings not read",
+              "quoted in a comment is not one" in LIMITS and "three more spellings" in LIMITS)
+        printed(lambda: main_rc(d, ["HEAD~1", "HEAD"], applied=True))
+        s_now = open(os.path.join(d, "Salt/S.lean"), encoding="utf-8").read()
+        check("SELF GUARDS: --apply leaves the list, the run-on lists, the dropped and the foreign cite as written",
+              all(x in s_now for x in (plan[5], plan[6], plan[7], plan[8], plan[12])) and "`own` (:" not in s_now
+              and f"`S.own` (:{at('theorem own')[0]})" in s_now)
+        git(d, "commit", "-q", "-am", "applied")
+        e2, rows2, cls2 = census(d, "HEAD~2", "HEAD")
+        k2 = [r for r in rows2 if r["src"] == "k.md"]
+        check("SELF GUARDS: after the commit, the cite of the line that names its own stem reads DONE through the nested "
+              "map: that cite was re-keyed once, by the line map, and not again by name",
+              [(r["cls"], r["nested"]) for r in k2] == [("DONE", True)])
 
     print("rekey_cites self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
