@@ -101,7 +101,9 @@ added in the same diff does not yet bind.
 
 A FOREIGN CITE is declared in the same file by a row of tier `foreign`: the page, the cite's EXACT TEXT as this tool
 prints it (`BV/Defs.lean:368`), the scope word `cite`, and `foreign`. It says the cite is of ANOTHER PROJECT'S file whose
-path also parses as a path of this repository. Every occurrence of that text on that page is FOREIGN: never re-keyed,
+path also parses as a path of this repository, or of a file of this repository in ANOTHER COMMIT'S tree that the cite's own
+sentence names ("its line at the manuscript's commit"), on a page whose other cites are of the current tree. Every
+occurrence of that text on that page is FOREIGN: never re-keyed,
 never REPORTED, never PRE-STALE, counted and named in the report. It is not a pin: the page's other cites are read as
 usual, and a page may carry several foreign rows and a pin row. A foreign row whose cite stands nowhere on its page at
 BASE is REPORTED (fix or remove the row). Without a row such a cite reads PRE-STALE only while the file here is shorter
@@ -167,7 +169,7 @@ PUBLISHED = ("papers/witness/main.tex",    # Zenodo snapshot; "citations refer t
 PIN_PHRASE = "citations refer to the archived snapshot"
 ERRATA_PHRASES = ("kept as published", "kept as submitted")
 PINS_FILE = ".rekey-pins"   # declared pins, one TAB-separated row each: page, phrase, scope, tier (XF, 11-05)
-FOREIGN_TIER = "foreign"    # a row of this tier declares a cite of another project's file: page, cite text, `cite`, foreign
+FOREIGN_TIER = "foreign"    # a row of this tier declares a cite of another project's file, or of another commit's tree: page, cite text, `cite`, foreign
 NOT_PIN_TIER = "not-a-pin"  # a row of this tier records a page that names a tree, was read, and is NOT a pin: page, reason, `page`, not-a-pin
 # THE TREE NEEDLES: a line of a `.md` page that NAMES A TREE. Run on the line with backticks, asterisks and underscores
 # removed and whitespace flattened, JOINED WITH THE NEXT LINE (a hard wrap must not hide a phrase); a match counts for the
@@ -914,7 +916,7 @@ def census(root, base, head, published=PUBLISHED):
             if mt.group(0) in foreign.get(src, ()):   # declared another project's file: never a cite of this tree
                 cls["FOREIGN"] += 1
                 rows.append(dict(src=src, target=f, cite=mt.group(0), cls="FOREIGN", new=None,
-                                 why=f"declared foreign ({PINS_FILE}): another project's file", nested=False,
+                                 why=f"declared foreign ({PINS_FILE}): not a cite of the current tree", nested=False,
                                  runon=False))
                 continue
             if road:
@@ -1385,7 +1387,7 @@ def report(edited, rows, cls, applied):
           f"PRE-STALE (past the base file's end, not this edit's) {cls['PRE-STALE']} · "
           f"AMBIGUOUS (bare leaf, not read) {cls['AMBIGUOUS']} · "
           f"PINNED (an archived manuscript's or a declared pin's, never re-keyed) {cls['PINNED']} · "
-          f"FOREIGN (declared another project's file: never read as a cite of this tree) {cls['FOREIGN']} · "
+          f"FOREIGN (declared another project's file or another commit's tree: never read as a cite of this tree) {cls['FOREIGN']} · "
           f"NESTED (KEPT/RE-KEYED through a nested re-key) {cls['NESTED']} · "
           f"REPAIRED (KEPT/RE-KEYED through a line whose only change is a self cite repaired to the keyword line) "
           f"{cls['REPAIRED']} · "
