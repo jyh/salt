@@ -1351,8 +1351,11 @@ def _self_test_inner() -> int:
     #    ⇒ A PREDICATE ARM TESTS THE PREDICATE; ONLY A LOADER ARM TESTS THE LOADER.
     # ⛔ AND ONLY A tree_mode ARM TESTS THE LINE THAT CHANGED (2026-12-18). Putting the old `if not base
     #    and found:` back into tree_mode, or making load_baseline always return None, or dropping the
-    #    `base is None` guard, each left the arms above and `--tree` on a clean tree rc 0. So tree_mode
-    #    itself is driven, on a planted finding and on none, with the file missing and with it EMPTY.
+    #    `base is None` guard, each left the arms above green. So tree_mode itself is driven: on a planted
+    #    finding and on none with the file missing, on one with it EMPTY, and with ONE ACCEPTED ROW in it.
+    #    The last is the state a repo with accepted residue runs in. Matching a finding on its file alone,
+    #    accepting everything once any row stands, printing the red and returning 0, and a loader that
+    #    drops every row each passed until that row's own finding, then a second line in its file, was asked for.
     _saved_baseline, _saved_findings = BASELINE, tree_findings
     _tb = tempfile.mkdtemp(prefix="ppgate-treebase-")
 
@@ -1381,7 +1384,16 @@ def _self_test_inner() -> int:
         rc, out = _tree_run(one)
         if rc != 1 or "TREE RATCHET" not in out or "NO BASELINE" in out:
             failures.append("tree_mode, EMPTY baseline and one finding, must red it as NEW, never as NO BASELINE "
-                            f"(its remedy would accept the finding), rc 1 (got {rc})")
+                            f"(its remedy would accept the finding), rc 1 (got {rc}, {out[:80]!r})")
+        with open(BASELINE, "w", encoding="utf-8") as fh:
+            fh.write(f"# a comment\nplanted.md\t{line_sha(one[0][2])}\tsome shape\n")
+        rc, out = _tree_run(one)
+        if rc != 0 or "0 NEW residue" not in out:
+            failures.append(f"tree_mode, one ACCEPTED row and that finding alone, must be rc 0 (got {rc}, {out[:80]!r})")
+        rc, out = _tree_run(one + [("planted.md", "some shape", "a second planted line")])
+        if rc != 1 or "TREE RATCHET: 1 " not in out:
+            failures.append("tree_mode, one ACCEPTED row and a second line in the SAME file, must red the second "
+                            f"alone, rc 1 (got {rc}, {out[:80]!r})")
     finally:
         globals()["BASELINE"], globals()["tree_findings"] = _saved_baseline, _saved_findings
         shutil.rmtree(_tb, ignore_errors=True)
