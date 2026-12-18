@@ -16,12 +16,20 @@ root module over in-tree modules; out-of-tree imports (Mathlib, Lean, Init, Std)
 
 Usage: check_root_closure.py [--repo DIR] [--root Salt] [--allow FILE]   rc 0 all reached, 1 a file unreached
        check_root_closure.py --self-test                                  rc 0 iff every arm holds
+       (rc 1 also when the lakefile moves what a bare build builds, or the listing under the root is empty)
 --allow FILE: one module name per line (`#` comments), each a declared exception; an allowed module that IS
 reached, or that names no file, is itself a finding (a stale exception).
 
+THE LAKEFILE (added 2026-12-18, from a non-author read): the closure is what a bare build builds only while the
+lakefile says so, so the gate reads lakefile.toml and fails unless the root is in `defaultTargets`, exactly one
+[[lean_lib]] carries its name, that library sets none of `srcDir`, `roots`, `globs`, `defaultFacets`, and the
+package sets no `srcDir`. Those keys are the ones of Lake's LeanLibConfig and PackageConfig (v4.32.0-rc1) that
+change which of the root's modules a bare build checks. A lakefile.lean is refused: Lake prefers it to the .toml.
+An EMPTY population is a failure, never `OK: 0 of 0`.
+
 LIMITS (printed beside every verdict): it reads source text, not lake's resolution: a module reached only
-through a `lakefile` `globs` setting or a non-default target is invisible to it, and it does not check that a
-reached file builds. It sees only tracked files (git ls-files), so an untracked stray is out of scope.
+through a non-default target is invisible to it, and it does not check that a reached file builds. It sees only
+tracked files (git ls-files), so an untracked stray is out of scope. Needs Python 3.11 or later (tomllib).
 """
 from __future__ import annotations
 
@@ -32,9 +40,15 @@ import subprocess
 import sys
 import tempfile
 
+try:
+    import tomllib
+except ImportError:
+    sys.exit("check_root_closure: needs Python 3.11 or later (tomllib reads the lakefile)")
+
 IDENT = re.compile(r"[A-Za-z_\u00c0-\uffff][A-Za-z0-9_'!?\u00c0-\uffff]*(?:\.[A-Za-z_\u00c0-\uffff][A-Za-z0-9_'!?\u00c0-\uffff]*)*")
 MODIFIERS = {"public", "private", "meta"}
-LIMITS = ("LIMITS: source text, not lake's resolution (a lakefile glob or a non-default target is invisible); "
+LIB_KEYS = ("srcDir", "roots", "globs", "defaultFacets")  # each changes what a bare build of the library checks
+LIMITS = ("LIMITS: source text, not lake's resolution (a non-default target is invisible); "
           "reached is not built; tracked files only")
 
 
@@ -93,6 +107,29 @@ def header_imports(text: str) -> list[str]:
         i = k
 
 
+def lake_findings(repo: str, root: str) -> list[str]:
+    """Why a bare `lake build` would not build exactly `root`'s import closure, read from the lakefile."""
+    if os.path.exists(os.path.join(repo, "lakefile.lean")):
+        return ["lakefile.lean exists, and Lake prefers it to lakefile.toml: this gate reads only the .toml"]
+    try:
+        with open(os.path.join(repo, "lakefile.toml"), "rb") as fh:
+            conf = tomllib.load(fh)
+    except (OSError, tomllib.TOMLDecodeError) as e:
+        return [f"lakefile.toml unreadable: {e}"]
+    out = []
+    if root not in conf.get("defaultTargets", []):
+        out.append(f"defaultTargets is {conf.get('defaultTargets')!r}: a bare build does not build {root}")
+    if "srcDir" in conf:
+        out.append(f"the package sets srcDir = {conf['srcDir']!r}: modules are not read from the repository root")
+    libs = [lib for lib in conf.get("lean_lib", []) if lib.get("name") == root]
+    if len(libs) != 1:
+        out.append(f"{len(libs)} [[lean_lib]] named {root}, expected 1")
+    for lib in libs:
+        out += [f"lean_lib {root} sets {k} = {lib[k]!r}: a bare build is no longer {root}.lean's import closure"
+                for k in LIB_KEYS if k in lib]
+    return out
+
+
 def tracked_lean(repo: str, rootdir: str) -> list[str]:
     r = subprocess.run(["git", "-C", repo, "ls-files", "-z", "--", f"{rootdir}/*.lean", f"{rootdir}.lean"],
                        capture_output=True)
@@ -135,11 +172,16 @@ def run(repo: str, root: str, allow_file: str | None, files: list[str] | None = 
     bad = [m for m in unreached if m not in allow]
     stale = sorted(m for m in allow if m in seen or m not in file_of)
     reached = sum(1 for m in under if m in seen)
+    conf = lake_findings(repo, root)
+    if not under:
+        conf.append(f"no tracked .lean file under {root}/: an empty population proves nothing")
+    for c in conf:
+        print(f"  CONFIG  {c}")
     for m in bad:
         print(f"  UNREACHED  {file_of[m]}  ({m}): no import chain from {root} reaches it, so a bare build never checks it")
     for m in stale:
         print(f"  STALE-ALLOW  {m}: {'reached' if m in seen else 'names no tracked file'}")
-    verdict = "OK" if not bad and not stale else "FAIL"
+    verdict = "OK" if not bad and not stale and not conf else "FAIL"
     print(f"check_root_closure: {verdict}: {reached} of {len(under)} files under {root}/ reached from {root}.lean "
           f"({edges} in-tree import edges walked; {len(unreached) - len(bad)} allowed unreached; {len(stale)} stale allow)")
     print("  " + LIMITS)
@@ -175,6 +217,8 @@ def self_test() -> int:
         def w(p, s):
             os.makedirs(os.path.dirname(os.path.join(d, p)) or d, exist_ok=True)
             open(os.path.join(d, p), "w", encoding="utf-8").write(s)
+        lake = 'name = "x"\ndefaultTargets = ["Salt"]\n[[lean_lib]]\nname = "Salt"\n[[lean_lib]]\nname = "Other"\n'
+        w("lakefile.toml", lake)
         w("Salt.lean", "import Salt.A\nimport Mathlib.Data.Nat\n")
         w("Salt/A.lean", "import Salt.B.C\n")
         w("Salt/B/C.lean", "/- import Salt.Orphan (a plain comment, not a doc comment) -/\ntheorem t : True := trivial\n")
@@ -202,6 +246,39 @@ def self_test() -> int:
             rc = run(d, "Salt", allow, files)
         expect("a stale allow (reached, or no file) is a finding",
                rc == 1 and "STALE-ALLOW  Salt.A: reached" in buf.getvalue() and "STALE-ALLOW  Salt.Gone" in buf.getvalue())
+        # lakefile arms: the tree is clean but for the orphan, which is allowed, so only the lakefile can red them
+        open(allow, "w").write("Salt.Orphan\n")
+
+        def conf_run(text, fs=files):
+            w("lakefile.toml", text)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = run(d, "Salt", allow, fs)
+            return rc, buf.getvalue()
+        lib = '[[lean_lib]]\nname = "Salt"\n'
+        for name, text, want in (
+                ("defaultTargets empty", lake.replace('["Salt"]', "[]"), "defaultTargets is []"),
+                ("defaultTargets absent", lake.replace('defaultTargets = ["Salt"]\n', ""), "defaultTargets is None"),
+                ("defaultTargets names another library", lake.replace('["Salt"]', '["Other"]'), "does not build Salt"),
+                ("package srcDir", 'srcDir = "x"\n' + lake, "the package sets srcDir"),
+                ("no library of that name", lake.replace(lib, ""), "0 [[lean_lib]] named Salt"),
+                ("library srcDir", lake.replace(lib, lib + 'srcDir = "x"\n'), "sets srcDir"),
+                ("library roots", lake.replace(lib, lib + 'roots = ["Salt.A"]\n'), "sets roots"),
+                ("library globs", lake.replace(lib, lib + 'globs = ["Salt.A"]\n'), "sets globs"),
+                ("library defaultFacets", lake.replace(lib, lib + "defaultFacets = []\n"), "sets defaultFacets"),
+                ("a lakefile that does not parse", "defaultTargets = [", "lakefile.toml unreadable")):
+            rc, out = conf_run(text)
+            expect(f"lakefile: {name} reads rc 1", rc == 1 and out.count("  CONFIG  ") == 1 and want in out)
+        rc, out = conf_run(lake.replace('["Salt"]', '["Salt", "Other"]').replace('name = "Other"', 'name = "Other"\nroots = ["O"]'))
+        expect("lakefile CONTROL: a second default target, and another library's roots, read rc 0",
+               rc == 0 and "CONFIG" not in out)
+        w("lakefile.lean", "")
+        rc, out = conf_run(lake)
+        expect("lakefile: a lakefile.lean beside the .toml reads rc 1", rc == 1 and "Lake prefers it" in out)
+        os.remove(os.path.join(d, "lakefile.lean"))
+        open(allow, "w").write("")
+        rc, out = conf_run(lake, ["Salt.lean"])
+        expect("an empty population reads rc 1", rc == 1 and "an empty population proves nothing" in out)
     print(f"check_root_closure --self-test: {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 
