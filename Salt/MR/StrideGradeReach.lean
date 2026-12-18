@@ -131,7 +131,8 @@ theorem reach14_countpin_refuses_stride_two : ¬ (2 * 1202604 ≤ 2261670) := by
 
 /-! ## §1 — THE CAP CONVERTER AT `14` (`h_le_1096_of_hh7`'s twin) -/
 
--- `h_le_1202604_of_hh14` lives in `S16ProducersH`, beside `h_le_1096_of_hh7`.
+-- `h_le_1202604_of_hh14` lives in `S16ProducersH`, where `h_le_1096_of_hh7` stood (retired by
+-- O13-e into `Entropy.Chowla.h_le_1096_of_log_le_seven`, 2026-12-15).
 
 /-! ## §2 — WALL 2, AND IT IS THE ONE THAT IS NOT A NUMERAL
 

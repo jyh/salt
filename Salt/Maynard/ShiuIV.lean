@@ -141,8 +141,8 @@ For a `v_{r+1}`-rough cofactor `d ≤ z`, `Ω(d) ≤ (r+1)·log z/log z̃` becau
 hypothesis `log z ≤ Kd·log z̃` this is `Ω(d) ≤ (r+1)·Kd`, so
 `τ(d) ≤ 2^{Ω(d)} ≤ exp((r+1)·Kd·log 2) = A₅^{r+1}` (`A₅ := exp(Kd·log 2)`, abstract).
 
-The `card_div_le_two_pow_Omega` / `pow_Omega_le_of_rough` pieces are `private` in
-`ShiuClasses`; reproved here (not blueprint statements). -/
+The `card_div_le_two_pow_Omega` piece is `private` in `ShiuClasses` and is reproved here
+(not a blueprint statement); `pow_Omega_le_of_rough` is used from there. -/
 
 open ArithmeticFunction
 open scoped ArithmeticFunction.Omega
@@ -159,20 +159,6 @@ private lemma card_div_le_two_pow_Omega' {m : ℕ} (hm : m ≠ 0) :
         exact Nat.succ_le_of_lt Nat.lt_two_pow_self
     _ = 2 ^ (∑ p ∈ m.factorization.support, m.factorization p) := by
         rw [← Finset.prod_pow_eq_pow_sum]
-
-/-- If every prime factor of `d ≠ 0` is `≥ W+1`, then `(W+1)^Ω(d) ≤ d` (local reproof). -/
-private lemma pow_Omega_le_of_rough' {d W : ℕ} (hd : d ≠ 0)
-    (hrough : ∀ p ∈ d.primeFactors, W + 1 ≤ p) : (W + 1) ^ Ω d ≤ d := by
-  have hself : ∏ p ∈ d.primeFactors, p ^ (d.factorization p) = d := by
-    rw [← Nat.support_factorization, ← Finsupp.prod]
-    exact Nat.prod_factorization_pow_eq_self hd
-  have hOmega : Ω d = ∑ p ∈ d.primeFactors, d.factorization p := by
-    rw [cardFactors_eq_sum_factorization, Finsupp.sum, Nat.support_factorization]
-  rw [hOmega, ← Finset.prod_pow_eq_pow_sum]
-  calc ∏ p ∈ d.primeFactors, (W + 1) ^ (d.factorization p)
-      ≤ ∏ p ∈ d.primeFactors, p ^ (d.factorization p) :=
-        Finset.prod_le_prod' (fun p hp => Nat.pow_le_pow_left (hrough p hp) _)
-    _ = d := hself
 
 /-- **The per-bin `τ(d)` bound.**  For `1 ≤ d ≤ z` free of primes `≤ t` (`2 ≤ t`),
 `Ω(d)·log(t+1) ≤ log d ≤ log z`; combined with the calibrated
@@ -198,7 +184,7 @@ theorem tau_rough_bin_le {d z t r : ℕ} {K : ℝ}
     have hpd := Nat.dvd_of_mem_primeFactors hp
     by_contra h
     exact hrough p hpp (by omega) hpd
-  have hpow : (t + 1) ^ Ω d ≤ d := pow_Omega_le_of_rough' hd0 hpf
+  have hpow : (t + 1) ^ Ω d ≤ d := pow_Omega_le_of_rough hd0 hpf
   -- Ω d · log(t+1) ≤ log d ≤ log z
   have hΩlog : (Ω d : ℝ) * Real.log ((t : ℝ) + 1) ≤ Real.log z := by
     have hcast : (((t + 1) ^ Ω d : ℕ) : ℝ) ≤ (z : ℝ) := by

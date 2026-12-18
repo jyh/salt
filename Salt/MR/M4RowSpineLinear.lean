@@ -245,7 +245,7 @@ its binding order):
 3. `∀ H, 0 ≤ RSan H`, `∀ H, 0 ≤ RStr H`, `∀ H, 0 ≤ Braw H` — *witnessed*
    (`rSanWitness_nonneg`, `rStrWitness_nonneg`; `Braw` by the consumer's own choice).
 4. `∀ j H, j₀ ≤ j → RS j H ≤ RSan H` — the analytic envelope.  *consumer data* (the port's
-   deliverable; its ceiling is `m4_second_road_rs_ceiling_L`).
+   deliverable; its ceiling is `m4_second_road_rs_ceiling`).
 5. `arcDen 12 H ^ 7 ≤ RStr H` — ⟦G1⟧, a FLOOR on witnessed data.  *witnessed*
    (`rStrWitness_G1` at `RStr H := max 1 (arcDen 12 H ^ 7)`).
 6. `44·RSan H + 87·arcDen 12 H ≤ (4/3)^{j₀}` — ⟦G2⟧.  *`H`-UPPER, NON-BINDING*: at the
@@ -425,76 +425,6 @@ theorem stratum_sq_le_chiSummed_at_truncD_L {M K n q d Lw : ℕ} {δ₀ : ℝ} (
         ratPhase b q r * ∑ m ∈ windowClass K n q r, doorSievedCoeff_L M m‖ ^ 2
       ≤ ∑ χ : DirichletCharacter ℂ (q / d), (doorChiSup_L χ M Lw (n / d)) ^ 2 :=
   stratum_sq_le_chiSummed_L hM hq hd0 hdq hdD hgate b hlen
-
-/-- **⟦THE COMPOSED `RS`-GRADE DEMAND⟧** (`m4_second_road_rs_ceiling_L`) — the number the port
-gate quotes.
-
-Composing ⟦item 9⟧ (the drift price) with ⟦item 10⟧ (`M4GradeGateSplit`) and dropping the
-`H`-DECAYING half of `m4BclGraded` (its weighted head runs at `(4/3)^{j₀}·H^{-0.415}` and
-`(8/3)^{j₀}·H^{-1.415}`, both nonnegative, so dropping them is free), the register's own
-gates force
-
-```
-      96(1+2π)² · (1 + log arcDen 12 H)² · (108/5) · RSan H  ≤  δ₀² .
-```
-
-⟦THE SHAPE OF THE DEMAND — DOES IT DECAY?⟧ **It decays, and only at `loglog` scale.**
-`96(1+2π)²·(108/5) ≈ 1.1·10⁵` is absolute; the only `H`-motion is `(1 + log arcDen)² =
-(1 + 12·loglog H)²` in the DENOMINATOR of the ceiling.  So the port must deliver
-
-```
-      RSan H  ≲  δ₀² / (1.1·10⁵ · (1 + 12 loglog H)²)   ≈  2.5·10⁻¹⁰⁵ / (loglog H)²
-```
-
-at `δ₀ = 2·10⁻⁴⁹` (`96(1+2π)²·(108/5) ≈ 1.1·10⁵`, `δ₀² = 4·10⁻⁹⁸`)
-
-— a CONSTANT times `(loglog H)^{-2}`, which is INSIDE ⟦D1-SCOPE⟧'s residual law (bounded
-powers of `loglog H` are free; only positive powers of `log H` are fatal), and far weaker
-than KMT's own `ε ≥ (log H)^{-1/200}`.  **No power of `arcDen` and no `q` appears** — that
-is the whole content of the second road.  The `RStr` half is untouched by this ceiling: its
-coefficient carries `H^{-0.415}` and vanishes against any envelope once `H ≳ 2^{j₀}` (the
-`M4Maximal.m4SmallGradeFits` threshold), which is why ⟦G1⟧ can be witnessed at `arcDen⁷`
-while ⟦G2⟧'s analytic half cannot. -/
-theorem m4_second_road_rs_ceiling_L {R : ChowlaRegime} {δ₀ δ : ℝ} {RSan RStr Braw : ℕ → ℝ}
-    {j₀ k : ℕ} (hδ : 0 ≤ δ)
-    (hRSan0 : ∀ H : ℕ, 0 ≤ RSan H) (hRStr0 : ∀ H : ℕ, 0 ≤ RStr H)
-    (hdrift : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
-      96 * (1 + 2 * Real.pi) ^ 2 * strataResidual H ^ 2
-          * m4BclGraded j₀ (fun H => 2 * RSan H) (fun H => 2 * RStr H) H ≤ Braw H)
-    (hgrade : M4GradeGateSplit R δ₀ δ Braw k) :
-    ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
-      96 * (1 + 2 * Real.pi) ^ 2 * strataResidual H ^ 2 * (108 / 5 * RSan H) ≤ δ₀ ^ 2 := by
-  intro H hlo hhi
-  have hpi : (0 : ℝ) < 1 + 2 * Real.pi := by have := Real.pi_pos; linarith
-  have hBcl0 : 0 ≤ m4BclGraded j₀ (fun H => 2 * RSan H) (fun H => 2 * RStr H) H :=
-    m4BclGraded_nonneg (by have := hRSan0 H; linarith) (by have := hRStr0 H; linarith)
-  have hd := hdrift H hlo hhi
-  have hfac0 : (0 : ℝ) ≤ 96 * (1 + 2 * Real.pi) ^ 2 * strataResidual H ^ 2 := by positivity
-  have hBraw0 : 0 ≤ Braw H := le_trans (mul_nonneg hfac0 hBcl0) hd
-  -- ⟦item 10 caps the budget by `δ₀²`⟧
-  have hg := hgrade H hlo hhi
-  have htail : (0 : ℝ) ≤ 4 * 2 ^ k / (R.x : ℝ) := by positivity
-  have hsqrt : Real.sqrt (Braw H) ≤ δ₀ := by linarith
-  have hsq : Real.sqrt (Braw H) ^ 2 = Braw H := Real.sq_sqrt hBraw0
-  have hBrawδ : Braw H ≤ δ₀ ^ 2 := by
-    have h0 : (0 : ℝ) ≤ Real.sqrt (Braw H) := Real.sqrt_nonneg _
-    nlinarith only [htail, h0, hg, hδ, hsq]
-  -- ⟦the graded price dominates its analytic half⟧
-  have hhead : (0 : ℝ) ≤ (9 / 2 * (3 / 2 : ℝ) ^ Nat.log 2 H * (4 / 3 : ℝ) ^ j₀ / (H : ℝ)
-      + 9 / 5 * (3 / 2 : ℝ) ^ Nat.log 2 H * (8 / 3 : ℝ) ^ j₀ / (H : ℝ) ^ 2)
-        * (2 * RStr H) := by
-    have := hRStr0 H
-    positivity
-  have hlow : 108 / 5 * RSan H
-      ≤ m4BclGraded j₀ (fun H => 2 * RSan H) (fun H => 2 * RStr H) H := by
-    unfold m4BclGraded m4Cmax
-    linarith
-  calc 96 * (1 + 2 * Real.pi) ^ 2 * strataResidual H ^ 2 * (108 / 5 * RSan H)
-      ≤ 96 * (1 + 2 * Real.pi) ^ 2 * strataResidual H ^ 2
-          * m4BclGraded j₀ (fun H => 2 * RSan H) (fun H => 2 * RStr H) H :=
-        mul_le_mul_of_nonneg_left hlow hfac0
-    _ ≤ Braw H := hd
-    _ ≤ δ₀ ^ 2 := hBrawδ
 
 /-- `M4SievedDoorSqBlk2_L` (:48), at the lever. -/
 def M4SievedDoorSqBlk2_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (ℓ : ℕ → ℕ → ℕ)
