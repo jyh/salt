@@ -9,7 +9,10 @@ kernel:
   1. file exists      — the `File:line` column resolves to a real file under the
                         repo root.
   2. decl exists      — that file actually declares the row's Lean name
-                        (regex over theorem/lemma/def/abbrev/structure/instance).
+                        (regex over theorem/lemma/def/abbrev/structure/instance),
+                        and every further backticked name in column 1 (a row may
+                        name a pair, `a` / `b`). Added 2026-12-17: arms 2 and 5
+                        read only the first name, so a wrong second name passed.
   3. date well-formed — the `Date landed` column is an ISO `YYYY-MM-DD`, and the
                         `Commit` column is a hex sha (7-40 chars).
   4. commit resolves  — that sha names a commit in this repository, and the
@@ -26,6 +29,9 @@ kernel:
                         added to an `All.lean` above such a cite moved it onto
                         `open Salt.Tactic in`, and arms 1-4 (and check_cite_anchor,
                         whose reach stops at a plain `File.lean:N`) stayed green.
+                        A further name in column 1 must be named by at least one
+                        of the row's Axioms cites, when the row has any; a bare
+                        further name shares the first name's namespace.
                         LIMIT: it reads the cited line's TEXT, not the audit's
                         output; a cite that names the row's declaration on a line
                         that is not an audit (a docstring, a comment) passes.
@@ -199,6 +205,7 @@ def main(argv: list[str] | None = None) -> int:
     seen_names: dict[str, int] = {}
     source_cache: dict[str, str] = {}
     axcites = 0
+    names_seen = 0
     no_git = git_ok()
 
     for lineno, raw in enumerate(lines, start=1):
@@ -232,6 +239,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         full_name = name_match.group(1).strip()
         short_name = full_name.split(".")[-1]
+        further = [n.strip() for n in NAME_RE.findall(name_cell)[1:] if n.strip()]
         checked += 1
 
         if full_name in seen_names:
@@ -268,6 +276,13 @@ def main(argv: list[str] | None = None) -> int:
                 f"RESULTS.md:{lineno}  [{section}]  `{full_name}`: no declaration "
                 f"of `{short_name}` in {relpath}"
             )
+        for extra in further:
+            names_seen += 1
+            if not decl_regex(extra.split(".")[-1]).search(source_cache[abspath]):
+                violations.append(
+                    f"RESULTS.md:{lineno}  [{section}]  `{full_name}`: further name `{extra}` "
+                    f"in column 1: no declaration of `{extra.split('.')[-1]}` in {relpath}"
+                )
 
         # (e) every Axioms-column cite lands on a line, or an audit block, naming the row's declaration
         axioms_text = " | ".join(cells[5:])
@@ -279,6 +294,19 @@ def main(argv: list[str] | None = None) -> int:
                 violations.append(
                     f"RESULTS.md:{lineno}  [{section}]  `{full_name}`: Axioms cite "
                     f"{cite_rel}:{cite_a}{'-' + cite_b if cite_b else ''} {why}"
+                )
+        cites = AXCITE_RE.findall(axioms_text)
+        for extra in further if cites else []:
+            # A bare further name shares the first name's namespace (`Salt.HB.a` / `b` names Salt.HB.b),
+            # and an audit lists it qualified, where the bare token is not matched (`.` is an identifier
+            # character at the boundary).
+            extra_full = (full_name.rsplit(".", 1)[0] + "." + extra
+                          if "." in full_name and "." not in extra else extra)
+            if all(axioms_cite_miss(c_rel, int(c_a), int(c_b) if c_b else None, extra_full,
+                                    extra.split(".")[-1], source_cache) for c_rel, c_a, c_b in cites):
+                violations.append(
+                    f"RESULTS.md:{lineno}  [{section}]  `{full_name}`: further name `{extra}` "
+                    f"in column 1: no Axioms cite names it"
                 )
 
         # (c) the row has a date (and a commit that looks like one)
@@ -321,7 +349,8 @@ def main(argv: list[str] | None = None) -> int:
             else f"commit resolution NOT CHECKED: {no_git}")
     print(f"results_lint: OK — {checked} rows, all verified "
           f"(file exists, declaration exists, date + commit well-formed; {arm4}; "
-          f"{axcites} Axioms-column cite(s) each on a line or audit block naming its row)")
+          f"{axcites} Axioms-column cite(s) each on a line or audit block naming its row; "
+          f"{names_seen} further name(s) in column 1, each declared and cited)")
     return 0
 
 
@@ -477,9 +506,10 @@ def _self_test_inner() -> int:
         repo = os.path.join(tmp, "full")
         os.makedirs(repo)
         git("init", "-q", cwd=repo)
-        write(repo, "Salt/T.lean", "theorem good_thm : True := trivial\n")
+        write(repo, "Salt/T.lean", "theorem good_thm : True := trivial\ntheorem good_two : True := trivial\n")
         write(repo, "Salt/All.lean", "import Salt.T\nopen Salt.Tactic in\n#audit_axioms other_thm\n"
-              "  good_thm\n\n#audit_axioms good_thm\n#audit_axioms other_thm\n")
+              "  good_thm\n\n#audit_axioms good_thm\n#audit_axioms other_thm\n#audit_axioms good_thm\n"
+              "  good_two\n#audit_axioms Salt.T.good_thm\n  Salt.T.good_two\n")
         git("add", "-A", cwd=repo)
         git("commit", "-q", "-m", "one", cwd=repo)
         sha = git("rev-parse", "--short=9", "HEAD", cwd=repo)
@@ -521,6 +551,19 @@ def _self_test_inner() -> int:
               "past the file", 1)
         check("arm 5: a cite naming no file", run(repo, row(ax="3 (Salt/Nope.lean:1)"), []), 1,
               "names no file", 1)
+        pair = "good_thm` / `good_two"
+        check("arms 2+5 CONTROL: a pair, both declared, one audit block naming both",
+              run(repo, row(name=pair, ax="3 (Salt/All.lean:8)"), []), 0, "1 further name(s)", 0)
+        check("arm 5 CONTROL: a pair with two cites, only the second naming the further name",
+              run(repo, row(name=pair, ax="3 (Salt/All.lean:6); 3 (Salt/All.lean:8)"), []), 0,
+              "2 Axioms-column cite(s)", 0)
+        check("arm 5 CONTROL: a bare further name takes the first name's namespace (the audit lists it qualified)",
+              run(repo, row(name="Salt.T.good_thm` / `good_two", ax="3 (Salt/All.lean:10)"), []), 0,
+              "1 further name(s)", 0)
+        check("arm 2: a further name the file does not declare",
+              run(repo, row(name="good_thm` / `nope_two"), []), 1, "further name `nope_two`", 1)
+        check("arm 5: a further name no Axioms cite names (the cite names the first only)",
+              run(repo, row(name=pair, ax="3 (Salt/All.lean:6)"), []), 1, "no Axioms cite names it", 1)
 
         shallow = os.path.join(tmp, "shallow")
         subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + repo, shallow],
