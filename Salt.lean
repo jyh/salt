@@ -67,3 +67,4 @@ import Salt.MR.MRTLemmaA6Vacuity
 import Salt.MR.MRTPropA3Vacuity
 import Salt.MR.RiderWitnesses
 import Salt.MR.DoorOrderWitnesses
+import Salt.MR.RiderWitnessesSteps
