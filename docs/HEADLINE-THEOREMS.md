@@ -174,7 +174,7 @@ theorem norm_kloosterman_le_two_sqrt {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
 
 ### `Salt.MR.lambda_nonpret`
 
-**λ-non-pretentiousness, unconditional**: `(1/4)·loglog x − 4·logloglog(|t|+16) − C ≤ 𝔻(λ, n^{it}; x)²` — the campaign's oldest open hypothesis, closed.
+**λ-non-pretentiousness, unconditional**: `(1/4)·loglog x − 4·logloglog(|t|+16) − C ≤ 𝔻(λ, n^{it}; x)²` for `|t| ≤ Q·x` and `x ≥ x₀`, with `x₀` and `C` depending on `Q ≥ 1` — the campaign's oldest open hypothesis, closed.
 
 `Salt/MR/NonPretClose.lean:49` · commit `ca846938` · 2026-07-19 · ledger `Salt/MR/All.lean:571`
 
