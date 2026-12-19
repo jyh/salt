@@ -90,7 +90,7 @@ lemma hSeq_le_nineteen (i : Fin 5) : hSeq 5 i ≤ 19 := by
 
 /-- Non-collision pairs have pairwise-coprime lcm coordinates (free `W'`; the
 private `lcmPairwiseCoprimeW` of `S2CompatEHW.lean` reproved for `Fin 5`). -/
-private lemma lcm_pairwise_coprime_of_noncollision {R W' : ℕ} {d e : Fin 5 → ℕ}
+lemma lcm_pairwise_coprime_of_noncollision {R W' : ℕ} {d e : Fin 5 → ℕ}
     (hd : d ∈ kSieveIndex 5 R W') (he : e ∈ kSieveIndex 5 R W')
     (hcompat : ¬ IsCollisionPair d e) {i j : Fin 5} (hij : i ≠ j) :
     Nat.Coprime (Nat.lcm (d i) (e i)) (Nat.lcm (d j) (e j)) := by

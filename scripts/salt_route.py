@@ -14,6 +14,7 @@ worktree is the main checkout's `.git`), never from a path's spelling. A plain c
 so CI and outside clones are unchanged. The shape follows x86lean's lean_route.py (its D509).
 
   from salt_route import lean_wrapper     lean_wrapper(root) -> the wrapper's path, or None (bare)
+  from salt_route import audit_log_path   audit_log_path(root) -> where that wrapper writes its audit record, or None
   python3 scripts/salt_route.py --which [ROOT]   print the route ROOT (default: this checkout) would take
   python3 scripts/salt_route.py --self-test      every arm, on real repositories built in a scratch directory
 
@@ -70,6 +71,25 @@ def lean_wrapper(root: str = ROOT) -> str | None:
     if main is not None and _runnable(wrapper_beside(main)):
         return wrapper_beside(main)
     return None
+
+
+def audit_log_path(root: str = ROOT) -> str | None:
+    """Where the wrapper `root` routes through writes its machine record: $SALTBUILD_AUDITLOG when set, else the
+    default the wrapper itself names (`SALTBUILD_AUDITLOG-<path>}`, read from the wrapper's text, so no path is
+    written here); None when `root` routes bare or the wrapper names no default. The SAME wrapper as lean_wrapper,
+    so a linked worktree reads its main checkout's record, where its own runs are written."""
+    import re
+    if os.environ.get("SALTBUILD_AUDITLOG"):
+        return os.environ["SALTBUILD_AUDITLOG"]
+    w = lean_wrapper(root)
+    if w is None:
+        return None
+    try:
+        text = open(w, encoding="utf-8").read()
+    except OSError:
+        return None
+    m = re.search(r'SALTBUILD_AUDITLOG-([^}"]+)\}', text)
+    return m.group(1) if m else None
 
 
 # ---------------------------------------------------------------- the self-test's git environment
@@ -226,6 +246,32 @@ def _self_test_inner() -> int:
         arm("a linked worktree WITH its own sibling takes its own, not the main checkout's",
             os.path.realpath(lean_wrapper(far) or "") == os.path.realpath(own))
         os.unlink(own)
+        # A wrapper that is a SYMLINK (the fleet's wrappers are links into a shared tool tree): it routes.
+        real = os.path.join(tmp, "tools", "saltbuild.sh")
+        os.makedirs(os.path.dirname(real))
+        plant(real)
+        os.symlink(real, own)
+        arm("a SYMLINKED sibling wrapper (to an executable) -> that wrapper",
+            os.path.realpath(lean_wrapper(far) or "") == os.path.realpath(real))
+        os.unlink(own)
+        # The audit record the wrapper names: read from the SAME wrapper lean_wrapper picks.
+        with open(mw, "w", encoding="utf-8") as f:
+            f.write('#!/bin/sh\nAUDITLOG="${SALTBUILD_AUDITLOG-/fleet/main-audit.log}"\nexit 0\n')
+        saved_al = os.environ.pop("SALTBUILD_AUDITLOG", None)
+        try:
+            arm("audit_log_path: a linked worktree reads its MAIN checkout's wrapper's default",
+                audit_log_path(far) == "/fleet/main-audit.log")
+            os.environ["SALTBUILD_AUDITLOG"] = "/set/by/env.log"
+            arm("audit_log_path: $SALTBUILD_AUDITLOG overrides the wrapper's default", audit_log_path(far) == "/set/by/env.log")
+            del os.environ["SALTBUILD_AUDITLOG"]
+            # `deep` has no sibling wrapper and is no repository, so lean_wrapper reads None there and the
+            # `w is None` branch is the one taken (`repo`'s sibling was re-planted executable above).
+            arm("audit_log_path: no wrapper anywhere -> None (the bare branch, not a wrapper naming no default)",
+                lean_wrapper(deep) is None and audit_log_path(deep) is None)
+        finally:
+            os.environ.pop("SALTBUILD_AUDITLOG", None)
+            if saved_al is not None:
+                os.environ["SALTBUILD_AUDITLOG"] = saved_al
         arm("main_checkout: a linked worktree names its main checkout",
             os.path.realpath(main_checkout(far) or "") == os.path.realpath(main))
         arm("main_checkout: the main checkout itself is not a LINKED worktree -> None", main_checkout(main) is None)
