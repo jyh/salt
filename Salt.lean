@@ -37,6 +37,8 @@ import Salt.MR.DoorFailsWitnesses
 import Salt.MR.GatedWitnesses
 import Salt.MR.JointWitnesses
 import Salt.MR.JointWitnessesSide
+import Salt.MR.JointWitnessesPoint
+import Salt.MR.JointWitnessesPoint2
 import Salt.MR.JointWitnessesTower
 import Salt.MR.JointWitnessesField
 import Salt.MR.DoorRowCarriedWitness
@@ -52,6 +54,7 @@ import Salt.MR.FreeWitnessesRamp
 import Salt.MR.FreeWitnessesNested
 import Salt.MR.FreeWitnessesGrade
 import Salt.MR.FreeWitnessesMoment
+import Salt.Chen.FreeWitnessesW
 import Salt.MR.T0RegisterEmpty
 import Salt.MR.SievedDoorSqLW
 import Salt.MR.DoorFuseFrameKill
