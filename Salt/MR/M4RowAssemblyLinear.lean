@@ -71,7 +71,7 @@ an ABSTRACT `RSbig`, under ONE arithmetic gate:
 
 ⟦THE φ(q) LEDGER, IN THE OPEN⟧ the character count is paid as `φ(q) ≤ q ≤ arcDen 12 H` — the
 socket's own modulus gate — and appears in `henv` explicitly.  Nothing is absorbed: this file
-does not read `m4_second_road_rs_ceiling_L`, and `henv` is precisely the arithmetic the next
+does not read `m4_second_road_rs_ceiling`, and `henv` is precisely the arithmetic the next
 executor owes.
 
 `C₁ M₀ : ℕ → ℝ` are indexed by the BASE `A + s` because `m4_hT0band_at_door_discharged_L`

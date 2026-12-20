@@ -1420,7 +1420,7 @@ of `DoorCapBase_L`, and the honest repair — the STRICT relativized pair law
 (`SeamRowWindowed.SeamCoefWS`, the shape the `q = 1` supplier `ThmA2Rows.a2Rows_of_capfree3_end`
 carries) re-cut through `ramErr_moment_split` — is a design question, not an executor's edit.
 
-Note also: the brief's named supplier `HybridMoments.lemma12_meansq_all_chi` (`:712`) does NOT
+Note also: the brief's named supplier `HybridMoments.lemma12_meansq_all_chi` (`:723`) does NOT
 fit this slot at all — its left-hand side is `∑_χ ∫ ‖spoly N (χ̄a)‖²`, not the capstone's
 `∑_χ ∫ ‖ramErr …‖²`.  `ramErr_meanSq_all_chi` (`:604`) is the shape-correct one. -/
 theorem m4_capE_at_door_of_hcoef_L {q M Nd Xd P Q : ℕ} [NeZero q] {b cf : ℕ → ℂ} {Tann : ℝ}
@@ -4904,18 +4904,6 @@ theorem m4_wave_structurally_closed_L_gk (K : ℕ) (hK : K ≤ 170000000) (Qm : 
   exact hw δ Braw MS MSan MStr M k e2 hM (by omega)
 /-! ## §4 — `M4T0DatumDischarge` -/
 
-/-- **THE MASK'S ℓ¹(1/n) MASS**, from `RamareMassTail.ramTailWeight_mass_le` at a covering
-window.  `z`-free, `y`-free, `X`-free. -/
-theorem jMask_mass_le_L {𝒥 : Finset ℕ} {Pseq Qseq : ℕ → ℕ} {P Q : ℕ} (z : ℕ)
-    (hP4 : 4 ≤ P) (hPQ : P ≤ Q)
-    (hP : ∀ j ∈ 𝒥, P ≤ Pseq j) (hQ : ∀ j ∈ 𝒥, Qseq j ≤ Q) :
-    ∑ b ∈ Finset.Icc 1 z, maskTailWeight (jMask 𝒥 Pseq Qseq) 0 b / (b : ℝ)
-      ≤ windowMassConst P Q := by
-  refine le_trans (Finset.sum_le_sum ?_) (ramTailWeight_mass_le P Q z hP4 hPQ le_rfl zero_le_one)
-  intro b _
-  exact div_le_div_of_nonneg_right
-    (maskTailWeight_zero_le_ramTailWeight_zero (jMask_covered hP hQ) b) (Nat.cast_nonneg b)
-
 /-- **⟦D3-DISCHARGE — THE `hpiece` SLOT⟧ AT THE G-LEVER** (`m4_hpiece_at_door_L_gk`). -/
 theorem m4_hpiece_at_door_L_gk (K : ℕ) (hMmu : MmuChiRate) (A : ℝ) (hA : 0 < A) (P Q : ℕ)
     (hP4 : 4 ≤ P) (hPQ : P ≤ Q) :
@@ -5265,7 +5253,7 @@ theorem piece_partial_sum_rate_split_graded_L (hMmu : MmuChiRate) (A : ℝ) (hA 
   rw [piece_partial_sum_eq]
   have hts : |(-t)| ≤ (Nat.sqrt (Nat.sqrt k) : ℝ) := by rwa [abs_neg]
   exact hrate k hk q χ hq (-t) hts (jMask 𝒥 Pseq Qseq) 0 le_rfl zero_le_one
-    (jMask_mass_le_L _ hP4 hPQ hP hQ)
+    (jMask_mass_le _ hP4 hPQ hP hQ)
     (jMask_htail_le k A hA hP4 hPQ hk16 hgHalf hgO1 hgWin hP hQ)
 
 /-- **⟦D3-DISCHARGE, SPLIT-HOISTED + GRADED⟧ THE `hpiece` SLOT, AT THE G-LEVER**
@@ -5534,7 +5522,7 @@ theorem m4_hT0band_at_door_discharged_split_graded_L_gk (K : ℕ) (hMmu : MmuChi
 
 /-- **THE MASK'S ℓ¹(1/n) MASS, PER BLOCK** (`jMask_mass_le_prod_L`) — every block the mask
 names sits in ONE of two windows, and the mass is at most the PRODUCT of the two window mass
-constants.  The `z`-free, `y`-free, `X`-free twin of `jMask_mass_le_L`. -/
+constants.  The `z`-free, `y`-free, `X`-free twin of `jMask_mass_le`. -/
 theorem jMask_mass_le_prod_L {𝒥 : Finset ℕ} {Pseq Qseq : ℕ → ℕ} {P₁ Q₁ P₂ Q₂ : ℕ} (z : ℕ)
     (h₁4 : 4 ≤ P₁) (h₁ : P₁ ≤ Q₁) (h₂4 : 4 ≤ P₂) (h₂ : P₂ ≤ Q₂)
     (hcov : ∀ j ∈ 𝒥, (P₁ ≤ Pseq j ∧ Qseq j ≤ Q₁) ∨ (P₂ ≤ Pseq j ∧ Qseq j ≤ Q₂)) :
