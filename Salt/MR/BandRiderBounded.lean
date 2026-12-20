@@ -557,11 +557,17 @@ theorem s16BandT0CBounded_holds (K : ℕ) : S16BandT0CBounded K := by
 theorem s16BandLaneCBounded_holds (K : ℕ) : S16BandLaneCBounded K :=
   s16_bandRider_of_T0CBounded K (s16BandT0CBounded_holds K)
 
+/-- `MmuChiRateAt` INHABITED, with no hypothesis: at saving `A = 1` and constant `C = 1`, past the
+threshold that `mmuChiRate_eps` reads off the landed `mmuChiRate_holds_gated` (ineffective, as
+that threshold already was). -/
+theorem mmuChiRateAt_sat : ∃ x₀ : ℕ, MmuChiRateAt 1 1 x₀ :=
+  mmuChiRate_eps mmuChiRate_holds_gated one_pos one_pos
+
 open Salt.Tactic in
 #audit_axioms Salt.MR.MlambdaChi_rate_at Salt.MR.MlamGrChiMask_rate_split_graded_at
   Salt.MR.piece_partial_sum_rate_split_graded_prod_at
   Salt.MR.m4_hpiece_at_door_split_graded_prod_gk_at
   Salt.MR.m4_hT0band_at_door_discharged_split_graded_prod_gk_at
-  Salt.MR.s16BandT0CBounded_holds Salt.MR.s16BandLaneCBounded_holds
+  Salt.MR.s16BandT0CBounded_holds Salt.MR.s16BandLaneCBounded_holds Salt.MR.mmuChiRateAt_sat
 
 end Salt.MR

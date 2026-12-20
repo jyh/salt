@@ -1,17 +1,17 @@
 /-
-Copyright (c) 2026 The Salt project contributors. Released under the Apache
-License, Version 2.0; see `Salt/Entropy/LICENSE-PFR-Apache-2.0`.
+Copyright (c) 2026 Jason Hickey. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Jason Hickey, Claude
+-/
+import Salt.MR.LambdaRateTwisted
+import Salt.Tactic.AuditAxioms
 
-# O114 row 502, N1: the twisted Möbius rate at any constant `ε > 0`
-
+/-! # O114 row 502, N1: the twisted Möbius rate at any constant `ε > 0`
 `MmuChiRate` quantifies every saving `A > 0`, with a free threshold. Spending one unit of saving
 buys any constant: at saving `A + 1` with constant `C₁`, every `y` with `log y ≥ C₁/ε` has
 `C₁·y/(log y)^{A+1} ≤ ε·y/(log y)^A`. The threshold grows to `exp(C₁/ε)`, and it was already
 ineffective (Siegel, `PortClose.mmuChiRate_holds_gated`). This names the rate at one saving with
-its constant exposed, which a `_bounded` twin of the `MlambdaChi_rate` chain consumes.
--/
-import Salt.MR.LambdaRateTwisted
-import Salt.Tactic.AuditAxioms
+its constant exposed, which a `_bounded` twin of the `MlambdaChi_rate` chain consumes. -/
 
 namespace Salt.MR
 
