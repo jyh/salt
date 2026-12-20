@@ -2747,7 +2747,7 @@ theorem capeps_Pbig_h_L {u μ Lc : ℝ} (hu : (10 : ℝ) ^ (21 : ℕ) ≤ u) (h�
   rw [← hlhs]
   exact Real.exp_le_exp.mpr (le_trans (by linarith) hbig)
 
-/-! ## §M — THE CROSSING CLOSURE AT THE CHARGE: THE 44 TWINS (the freeze's cell 17)
+/-! ## §M — THE CROSSING CLOSURE AT THE CHARGE: THE 43 TWINS (the freeze's cell 17)
 
 The closure of the crossing spine head, in dependency order (leaves first).  Each twin is its
 source at `log h ≤ 9` (or the raised-cap row) with the cap binder replaced by the charge

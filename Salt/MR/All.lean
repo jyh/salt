@@ -11135,7 +11135,7 @@ NOTHING GOES FALSE.  (d) `docs/QUEUE.md`'s road-F line («NEXT: road F has NO co
 HELM-OWNED and goes STALE with this landing: OWED BY THE HELM, not edited here.  NO ERRATUM IS
 APPENDED IN EITHER AGGREGATE FILE BY THIS CHANGE beyond this paragraph.
 
-**NO NEW UNCONDITIONAL THEOREM ABOUT TWIN PRIMES.**  120 names at the three axioms (111 theorems,
+**NO NEW UNCONDITIONAL THEOREM ABOUT TWIN PRIMES.**  119 names at the three axioms (110 theorems,
 9 defs; 121 / 112 at #165 — `zSplit_arm_L` retired into `zSplit_arm_L2`, XY fam03, 2026-09-26). -/
 open Salt.Tactic in
 #audit_axioms Salt.MR.FlatHeadFormHG_Z

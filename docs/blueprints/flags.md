@@ -25284,7 +25284,7 @@ DATA the binder was quantifying over — and the data was the larger error of th
 
 **Row.** R11's second half, `s15_sel''_L_gk_witness_flat_bumped_win_L` of
 `s15_sel''_L_gk_witness_flat_bumped_win_h_g12b` (`Salt/MR/StrideGrade12bWalls.lean:211-234`,
-23 lines).  The row's FIRST half landed: `flatDoorM_bfloor_bump_L` is in
+24 lines).  The row's FIRST half landed: `flatDoorM_bfloor_bump_L` is in
 `Salt/MR/FlatDoorEpsRung2.lean`, sorry-free, `[propext, Classical.choice, Quot.sound]`.
 
 **What was attempted.**  The witness has TWO cap sites, not one.  `:232-233` is the bump
@@ -25343,7 +25343,7 @@ CONSTANT.  THE CHARGE CARRIER AND THE TWO SELECTORS CANNOT BE RE-CUT AT `-log rh
 
 **Rows.**  G4 `s15_sel''_L_witness_flat_charge_L` (of `…_charge_g12b`,
 `Salt/MR/StrideGrade12bWalls.lean:49-84`), G5 `…_witness_flat_wide_L` (`:162-177`), G6
-`…_gk_witness_flat_wide_L` (`:183-201`), G7 `…_gk_witness_flat_bumped_win_L` (`:210-232`, R11's
+`…_gk_witness_flat_wide_L` (`:183-201`), G7 `…_gk_witness_flat_bumped_win_L` (`:211-234`, R11's
 second half).  G5 rides G4; G6 rides G5; G7 rides G6 -- so ONE obstruction stops all four.
 
 **What landed in the same wave, unaffected.**  G1 `s15_sel''_L_witness_flat_L`, G2
