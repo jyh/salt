@@ -2209,7 +2209,7 @@ theorem logChowla2_conditional_graded_gk (K : ℕ) (hK : K ≤ 170000000) :
 def S15SupplyGraded_gk (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ Mfl : ℕ) (R : ChowlaRegime) : Prop :=
   ∃ M : ℕ, Mfl ≤ M ∧ S15Sel_gk K Cg δ₀ Ct ρ x₀ R M ∧ S15CrossingBound_gk K R M
 
-/-- `logChowla2_witnessed_scale_conditional_graded (:1157)` at the lever.
+/-- `logChowla2_witnessed_scale_conditional_graded (:1205)` at the lever.
 
 **⟦VACUOUS⟧ (2026-12-08)** The hypothesis `∀ R, S15SupplyGraded_gk K … R` is false at every constant
 tuple its `∃` could pick (`S15SupplyGraded_gk_forall_false`,
@@ -2296,7 +2296,7 @@ theorem s15_bandGate'_of_grade_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : �
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §5 and §8: the twin's residue re-elaborates against the instantiated prefix.
-/-- `logChowla2_conditional_sharp` (:1333) at the lever, UNIFORM IN `K` — the pin
+/-- `logChowla2_conditional_sharp` (:1338) at the lever, UNIFORM IN `K` — the pin
 `K := 500000` is taken one declaration below, in `logChowla2_conditional_sharp_gk`. -/
 theorem logChowla2_conditional_sharp_atK_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),
@@ -2370,7 +2370,7 @@ theorem logChowla2_conditional_sharp_atK_gk (K : ℕ) (hK : K ≤ 170000000) :
       (hgarm R.Hhi R.hHlohi le_rfl) harith hgate)
     harith
 
-/-- **⟦THE PIN⟧** (`logChowla2_conditional_sharp_gk`) — `logChowla2_conditional_sharp` (:1333)
+/-- **⟦THE PIN⟧** (`logChowla2_conditional_sharp_gk`) — `logChowla2_conditional_sharp` (:1338)
 at the lever, with `K` MOVED INTO THE ∃-PREFIX and instantiated at the working value
 `K = 500000` (which clears `DoorFrame`'s `A_gate_logK` side condition `K ≤ 1.7·10⁸` by ~340×,
 discharged here by `norm_num`).  The ℝ-valued constant the landed statement called `K` is
@@ -2451,7 +2451,7 @@ theorem s15_sel'_anchor_cap {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ} {R : ChowlaR
 def S15SupplySharp_gk (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ Mfl : ℕ) (R : ChowlaRegime) : Prop :=
   ∃ M : ℕ, S15Sel'_gk K Cg δ₀ Ct ρ x₀ Mfl R M ∧ S15CrossingBound_gk K R M
 
-/-- `logChowla2_witnessed_scale_sharp (:1408)` at the lever.
+/-- `logChowla2_witnessed_scale_sharp (:1440)` at the lever.
 
 **⟦VACUOUS⟧ (2026-12-08)** The hypothesis `∀ R, S15SupplySharp_gk K … R` is false at every constant
 tuple its `∃` could pick (`S15SupplySharp_gk_forall_false`,
@@ -2479,8 +2479,8 @@ theorem logChowla2_witnessed_scale_sharp_gk (K : ℕ) (hK : K ≤ 170000000) :
 section is that twin, at the same discipline: `(K : ℕ)` first, `s13BlockExp_gk`/`s13GK` in
 place of their landed readings, and every other byte the landed §10's.
 
-⟦WHAT IS **NOT** TWINNED HERE, AND WHY⟧ `s15_doorArithFrameRho_at_socket''` (:1484) and
-`s15_doorArithFrameRho_family''` (:1538) are `G`-FREE: their statement names
+⟦WHAT IS **NOT** TWINNED HERE, AND WHY⟧ `s15_doorArithFrameRho_at_socket''` (:1494) and
+`s15_doorArithFrameRho_family''` (:1548) are `G`-FREE: their statement names
 `DoorArithFrameRho M H j …`, `SocketBase R M H L q j A s`, `gArmDoorRho` and `s13BandM0`, and
 their proof reads only `Adoor M` / `doorRowFloor M` — no ladder above level 1, no `3072·M`
 anywhere (`M4ArithRho`'s own `§GK` records the whole `DoorArithFrameRho` block as
@@ -2561,7 +2561,7 @@ set_option maxHeartbeats 1000000 in
 -- Same cause as §5, §8, §9 and the landed §10: the twin's residue re-elaborates against the
 -- instantiated prefix.
 /-- **⟦THE CAPSTONE, FIRED ON THE RE-CUT REGISTER, AT THE LEVER⟧**
-(`logChowla2_conditional_sharp2_atK_gk`) — `logChowla2_conditional_sharp2` (:1628) at the
+(`logChowla2_conditional_sharp2_atK_gk`) — `logChowla2_conditional_sharp2` (:1638) at the
 lever, UNIFORM IN `K`.  The pin `K := 500000` is taken one declaration below.
 
 ⟦WHAT IS CARRIED⟧ `S15Sel''_gk K` and `S15CrossingBound_gk K`.  Nothing else. -/
@@ -2659,7 +2659,7 @@ theorem logChowla2_conditional_sharp2_gk :
 
 /-! ### §GK.10-PINNED — ⟦REF-REPAIR (b)⟧ THE SAME COMPOSE ON THE PINNED CAPSTONE
 
-`logChowla2_conditional_sharp2_atK_gk` (:2548) with its capstone call redirected to
+`logChowla2_conditional_sharp2_atK_gk` (:2568) with its capstone call redirected to
 `S12ConstCompose.logChowla2_capstone_final_const'_graded_gk_pinned` — the twin that consumes
 `HloExportMR.m4_second_road_L2_hloCap_pinned_gk`.  The proof is BYTE-IDENTICAL; the statement
 gains the three EPSPIN conjuncts at the end of its `∃`-prefix, where the witness page turns

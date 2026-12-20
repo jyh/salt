@@ -871,7 +871,7 @@ theorem m4_second_road_L2_gk (K : ℕ) :
     have hB := hBcl0 H
     nlinarith [h]
 
-/-- `doorFuseFrame_reEps` (:637) at the lever.  Ten of the eleven fields do not mention the
+/-- `doorFuseFrame_reEps` (:649) at the lever.  Ten of the eleven fields do not mention the
 exponent, and the two that do are `G`-free. -/
 theorem doorFuseFrame_reEps_gk (K : ℕ) {M Xd j : ℕ} {Cs Ccc ε ε' : ℝ}
     (hF : DoorFuseFrame_gk K M Xd j Cs Ccc ε) (h0 : 0 ≤ ε')
@@ -883,7 +883,7 @@ theorem doorFuseFrame_reEps_gk (K : ℕ) {M Xd j : ℕ} {Cs Ccc ε ε' : ℝ}
 
 set_option maxHeartbeats 1000000 in
 -- the statement re-elaborates the full levered residue against the capstone's binder list
-/-- `logChowla2_capstone_conditional` (:294) at the lever.  The `K ≤ 1.7·10⁸` side condition
+/-- `logChowla2_capstone_conditional` (:301) at the lever.  The `K ≤ 1.7·10⁸` side condition
 rides in from `S11Hoist`'s levered terminal (ultimately `DoorFrame`'s `A_gate_logK`).
 
 **⟦VACUOUS⟧ (2026-12-08)** At the regime this proof builds (`loglogFloor50 ≤ R.Hlo`), at every
@@ -1014,7 +1014,7 @@ theorem logChowla2_capstone_conditional_gk (K : ℕ) (hK : K ≤ 170000000)
 
 set_option maxHeartbeats 1000000 in
 -- the statement re-elaborates the full levered residue against the capstone's binder list
-/-- `logChowla2_capstone_conditional_perBlock` (:447) at the lever.
+/-- `logChowla2_capstone_conditional_perBlock` (:459) at the lever.
 
 **⟦VACUOUS⟧ (2026-12-08)** At the regime this proof builds (`loglogFloor50 ≤ R.Hlo`), at every
 `M ≥ 1` and `Cp ≥ 0`, A5 and `hframe` never hold together
@@ -1144,7 +1144,7 @@ theorem logChowla2_capstone_conditional_perBlock_gk (K : ℕ) (hK : K ≤ 170000
 
 set_option maxHeartbeats 1000000 in
 -- the statement re-elaborates the full levered residue against the re-cut prefix
-/-- `logChowla2_capstone_final` (:651) at the lever — the `∀x ∃M` prefix, levered.
+/-- `logChowla2_capstone_final` (:668) at the lever — the `∀x ∃M` prefix, levered.
 
 **⟦VACUOUS⟧ (2026-12-08)** At the regime this proof builds (`loglogFloor50 ≤ R.Hlo`), at every
 `M ≥ 1` and `Cp ≥ 0`, A5 and `hframe` never hold together
