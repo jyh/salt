@@ -18,19 +18,23 @@ and `S15Sel.err` reads `14·loglog H₊ + log(1/ρ) + 17 ≤ 347900`.  At `ρ �
 with `loglogFloor50 ≤ H₋`, at every `C₀ ≥ 2` and every stride `a` (both are fields of the
 regime).  So under the floor, at every `ρ ∈ [0, 1]`, each register is EMPTY.
 
-Each register is satisfiable when every binder is free (take `ρ` large), so these are
-CONSUMER-SLICE records, not global refutations.  Every consumer feeds
-`ρ = doorRhoOfDelta …`, which lies in `[0, 1]` (`doorRhoOfDelta_nonneg`, `doorRhoOfDelta_le_one`),
-and the composes that carry `S15Sel` (`logChowla2_conditional`, `logChowla2_conditional_graded`,
-`s15_compose_nonvacuous` and their `_gk` twins) return a regime with `H₋ = U1floor ≥ loglogFloor50`.
+These are CONSUMER-SLICE records, not global refutations: the theorems carry `ρ ∈ [0, 1]` and
+leave `ρ > 1` (global satisfiability when every binder is free) undecided.  The composes that
+carry `S15Sel` (`logChowla2_conditional`, `logChowla2_conditional_graded`,
+`s15_compose_nonvacuous` and their `_gk` twins) feed `ρ = doorRhoOfDelta …`, which lies in
+`[0, 1]` (`doorRhoOfDelta_nonneg`, `doorRhoOfDelta_le_one`), and return a regime with
+`H₋ = U1floor ≥ loglogFloor50` (intermediate lemmas keep a free `ρ`).
 At that regime their `∀ M, S15Sel … → …` conjunct holds vacuously (`s15Sel_doorRho_empty`).
 The graded supplies, `∃ M, Mfl ≤ M ∧ S15Sel… ∧ …`, are empty at each such regime too
 (`s15SupplyGraded_empty_of_floor`, `_gk_`).
 
 These records replace the 2026-07-30 ERR-REF probe (flags), which assumed `C₀ = 2` and `a = 1`.
-The width law of `DoorFuseFrameReach` §1 covers every regime, so neither assumption is needed.
+The width law of `DoorFuseFrameReach` §1 (`chowlaRegime_loglog_cube_le`) holds at every `C₀ ≥ 2`
+and every stride `a` whenever `50 ≤ loglog(a·H₋)`, so neither assumption is needed.
 
-NOT here: the slice `H₋ < loglogFloor50`, where no tower lower bound is landed.
+NOT here: regimes with `H₋ < loglogFloor50` (not covered by this file's statements;
+`chowlaRegime_loglog_cube_le` already gives `loglog H₊ ≥ 125000` when `50 ≤ loglog(a·H₋)`,
+leaving the slice `loglog(a·H₋) < 50` undecided by landed lemmas).
 -/
 
 noncomputable section
@@ -148,7 +152,8 @@ theorem s15Sel_gk_doorRho_empty (K : ℕ) (Cg δ₀ Ct Kc : ℝ) (x₀ : ℕ) {R
 /-! ## §3 — THE WITNESS, AT A REGIME THE BUILDER RETURNS -/
 
 /-- **⟦THE WITNESS⟧** (`widthRegisters_empty_witness`) — at a regime under the floor, built by
-`chowlaRegime_exists_param`, all four consumer registers are empty, at every constant tuple. -/
+`chowlaRegime_exists_param`, all four consumer registers and both graded supplies are empty, at
+every constant tuple. -/
 theorem widthRegisters_empty_witness :
     ∃ R : ChowlaRegime, loglogFloor50 ≤ R.Hlo ∧
       (∀ (δ : ℝ) (M x₀ : ℕ) (C' : ℝ) (C₁ : ℕ → ℝ),
