@@ -30,8 +30,8 @@ PURELY ADDITIVE: no landed declaration is touched.
 This is an O114 INHABITANT file. Each theorem below is a closed witness of one hypothesis bundle
 at a stated point, obtained by instantiating a landed producer there (or, for the two sieved-door
 bundles, by the trivial bound on a `1`-bounded datum under a probability measure). Its theorems
-are witnesses, not producers: none is consumed by the corpus, and none bears on the open content
-of the bundle it inhabits.
+are witnesses, not producers: none is consumed outside this file (its last section uses two at a
+point, for the vacuity gate), and none bears on the open content of the bundle it inhabits.
 
 Where a landed theorem gives the point only inside an `∃` (a regime from a builder, an opaque
 constant of a supply, a lever level chosen after the regime), the witness keeps the `∃`. The
