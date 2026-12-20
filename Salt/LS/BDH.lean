@@ -10,10 +10,10 @@ import Salt.LS.Conductor
 import Salt.LS.PhiSum
 
 /-!
-# L8.4 — Barban–Davenport–Halberstam (pure large-sieve Barban form)
+# L8.4 — a large-sieve variance bound of Barban's shape, without Siegel–Walfisz
 
 Design: `docs/blueprints/largesieve.md`, node L8.4 (RE-FROZEN, Fable 2026-07-11).
-The honest, Siegel–Walfisz-free Barban bound:
+The Siegel–Walfisz-free variance bound of Barban's shape (what it carries: the note at the end):
 
 ```
 ∑_{q ≤ Q} ∑_{a reduced} ‖ψ(x;q,a) − ψ(x,χ₀)/φ(q)‖² ≤ C·(Q·x + x²)·(log x)².
@@ -354,11 +354,11 @@ lemma dyadic {x Q : ℕ} (hx : 2 ≤ x) (hQ : 2 ≤ Q) :
         linarith
     _ ≤ 8 * (Q : ℝ) + 39 * x := by linarith only [hx2, h2J1]
 
-/-! ## The BDH theorem -/
+/-! ## The L8.4 theorem, `bdh` -/
 
-/-- **L8.4 — Barban–Davenport–Halberstam (pure large-sieve Barban form).**
-For `2 ≤ Q ≤ x`, the sum over `q ≤ Q` of the residue-class variance of `ψ(x;q,·)`
-about the mean `ψ(x,χ₀)/φ(q)` is `O((Qx + x²)(log x)²)`, with explicit constant. -/
+/-- **L8.4 — a large-sieve variance bound of Barban's shape, without Siegel–Walfisz.**
+For `2 ≤ Q ≤ x`, the sum over `q ≤ Q` of the residue-class variance of `ψ(x;q,·)` about the mean
+`ψ(x,χ₀)/φ(q)` is `O((Qx + x²)(log x)²)`, explicitly: trivial-bound order at `Q ≤ x` (see below). -/
 theorem bdh {x Q : ℕ} (hx : 2 ≤ x) (hQ : 2 ≤ Q) (hQx : Q ≤ x) :
     ∑ q ∈ Finset.Icc 1 Q, ∑ a ∈ (Finset.range q).filter (Nat.Coprime q),
         ‖(psiAP x q a : ℂ) - psiChi x (1 : DirichletCharacter ℂ q) / (q.totient : ℂ)‖ ^ 2
@@ -556,5 +556,17 @@ theorem bdh {x Q : ℕ} (hx : 2 ≤ x) (hQ : 2 ≤ Q) (hQx : Q ≤ x) :
           + 32 * ((Q : ℝ) * x + (x : ℝ) ^ 2) * (Real.log x) ^ 2 := add_le_add hMainNum hErrNum
     _ ≤ 6000 * ((Q : ℝ) * x + (x : ℝ) ^ 2) * (Real.log x) ^ 2 := by
         linarith only [mul_nonneg hPnn (sq_nonneg (Real.log (x : ℝ)))]
+
+/-! ## What `bdh`'s conclusion carries
+
+It is not the Barban–Davenport–Halberstam theorem: that theorem's content is the saving
+`x²/(log x)^A` over the trivial bound, and the saving needs Siegel–Walfisz. Under the hypothesis
+`Q ≤ x` the `x²` term is the whole order of `bdh`'s right side, and that order already follows from
+Chebyshev's bound and counting. Each modulus's summand is a variance about the mean of the reduced
+classes (`ψ(x,χ₀) = ∑_a ψ(x;q,a)`, the identity `variance_eq` starts from), so it is at most
+`(max_a ψ(x;q,a))·ψ(x) ≤ (x/q + 1)·log x·ψ(x)`. With `ψ(x) ≤ (log 4 + 4)·x` (mathlib's
+`Chebyshev.psi_le_const_mul_self`, used in `BDHPrep`), the sum over `q ≤ Q ≤ x` is at most about
+`21·x²·(log x)²`, while the right side is at least `6000·x²·(log x)²`. The large sieve is in the
+proof above, not in the conclusion. -/
 
 end Salt.LS
