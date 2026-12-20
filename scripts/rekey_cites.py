@@ -253,7 +253,8 @@ LIMITS = ("LIMITS: .lean targets only; forms Leaf.lean:N and :N–M / :N-M, and 
           "that name at another number more often than BASE did; one that was off its "
           "declaration at BASE, a range, a list, and a name the file declares twice are NOT read and not printed "
           "(counted SELF-OFF: they can still print as BARE members of a cite above them); a declaration quoted in a "
-          "comment is not one; three more spellings of a self cite are not read and not counted: the number in its "
+          "comment is not one (a `\"` inside a comment opens no string, nor does the char literal `'\"'`; a raw string "
+          "`r#\"…\"#` is lexed as an ordinary one, and the tree has none); three more spellings of a self cite are not read and not counted: the number in its "
           "own backticks (`name` (`:N`)), the parenthesis inside them (`name (:N)`), and words between the name and "
           "the number (`name` (stated, :N)); an extra copy of a moved self cite written fresh at HEAD with the right "
           "number leaves the moved ones RE-KEYED, not DONE (texts are counted); a name declared in a "
@@ -650,26 +651,38 @@ def bare_by_name(f, src, maps, nbase, text, mt, head_text, rep, stems, whose):
 SELF_RE = re.compile(r"(?<![A-Za-z0-9_./])()`[^`\s(),;:]+` \(:(\d+)(?:([–-])(\d+))?" + TAIL)
 
 
+CODE_TOKEN = re.compile(r'/-|-/|--|"')
+
+
 def code_only(text):
     """A `.lean` text with every comment blanked and every line kept: `/- … -/` nests, `--` runs to its line's end, and a
     string literal is skipped (a `--` inside one is no comment). A statement QUOTED in a comment is not a declaration."""
-    out, at, depth = [], 0, 0
-    for tk in re.finditer(r'/-|-/|--|"(?:\\.|[^"\\])*"', text):
-        if tk.start() < at:
-            continue
-        t = tk.group(0)
-        if t == "/-":
-            if depth == 0:
-                out.append(text[at:tk.start()]); at = tk.start()
-            depth += 1
-        elif t == "-/" and depth:
-            depth -= 1
-            if depth == 0:
-                out.append("\n" * text.count("\n", at, tk.end())); at = tk.end()
-        elif t == "--" and depth == 0:
-            end = text.find("\n", tk.start())
+    out, at, depth, i = [], 0, 0, 0
+    while True:
+        tk = CODE_TOKEN.search(text, i)
+        if not tk:
+            break
+        t, s, i = tk.group(0), tk.start(), tk.end()
+        if depth:                       # inside a block comment only the nesting counts: a `"` or `--` there is text
+            if t == "/-":
+                depth += 1
+            elif t == "-/":
+                depth -= 1
+                if depth == 0:
+                    out.append("\n" * text.count("\n", at, i)); at = i
+        elif t == "/-":
+            out.append(text[at:s]); at = s; depth = 1
+        elif t == "--":                 # a line comment runs to its line's end: a `"` in it opens nothing
+            end = text.find("\n", s)
             end = len(text) if end < 0 else end
-            out.append(text[at:tk.start()]); at = end
+            out.append(text[at:s]); at = i = end
+        elif t == '"' and text[s - 1:s] == "'" and text[s + 1:s + 2] == "'":
+            i = s + 2                   # the char literal '"' opens no string
+        elif t == '"':                  # a string in code: skip to its closing quote, past escapes
+            j = s + 1
+            while j < len(text) and text[j] != '"':
+                j += 2 if text[j] == "\\" else 1
+            i = min(j + 1, len(text))
     out.append("\n" * text.count("\n", at) if depth else text[at:])
     return "".join(out)
 
@@ -3366,8 +3379,22 @@ def _self_test_inner():
               code_only(sb).count("\n") == sb.count("\n") and code_only(sh).count("\n") == sh.count("\n")
               and code_only('x "-- /-" y -- z\n/- a /- b -/ c -/ d\n') == 'x "-- /-" y \n d\n'
               and code_only("a /- open\nb\n") == "a \n\n" and 'in it"' in code_only(sb))
-        check("SELF GUARDS: LIMITS names the comment rule and the spellings not read",
-              "quoted in a comment is not one" in LIMITS and "three more spellings" in LIMITS)
+        qa = '/- quoting \\"x\\" here -/\ntheorem a : True := trivial\ndef s := "y"\n'
+        qb = '-- a " quote\n/-\ntheorem q : False\n-/\ntheorem r : True := trivial\ndef s := "y"\n'
+        qc = "def c := '\"'\n/-\ntheorem z : False\n-/\ntheorem w : True := trivial\ndef s := \"y\"\n"
+        check("SELF GUARDS: a `\"` in a block comment opens no string: the comment still closes, and the declaration "
+              "under it keeps its line (paper's MED 9 (a), @144,806,461)",
+              decl_lines(qa).get("a") == [2] and code_only(qa).count("\n") == qa.count("\n"))
+        check("SELF GUARDS: a `\"` in a line comment opens no string: the block comment under it is still blanked, so "
+              "its quoted declaration is not one (paper's MED 9 (b))",
+              "q" not in decl_lines(qb) and decl_lines(qb).get("r") == [5])
+        check("SELF GUARDS: an escaped quote does not close a string: a `--` after it, inside the string, is no comment",
+              code_only('x "a\\" -- b" y\n') == 'x "a\\" -- b" y\n')
+        check("SELF GUARDS: the char literal `'\"'` opens no string: the block comment after it is still blanked",
+              "z" not in decl_lines(qc) and decl_lines(qc).get("w") == [5] and code_only(qc).startswith("def c := '\"'"))
+        check("SELF GUARDS: LIMITS names the comment rule, the strings it does not lex, and the spellings not read",
+              "quoted in a comment is not one" in LIMITS and "three more spellings" in LIMITS
+              and "opens no string" in LIMITS and "raw string" in LIMITS)
         printed(lambda: main_rc(d, ["HEAD~1", "HEAD"], applied=True))
         s_now = open(os.path.join(d, "Salt/S.lean"), encoding="utf-8").read()
         check("SELF GUARDS: --apply leaves the list, the run-on lists, the dropped and the foreign cite as written",
