@@ -401,10 +401,39 @@ theorem psiToPiCore_holds : PsiToPiCore := by
         _ = 4 * (x : ℝ) / (Real.log x) ^ B := by rw [Real.mul_self_sqrt hxpos.le]
     linarith [hdisp, homega, hfreight]
 
+/-! ## The core used at a point (the vacuity gate's Tier B) -/
+
+/-- `psiToPiCore_holds` USED at `x = 2`, `B = 0`, and `M` the sum over `y ≤ 2` of the
+hypothesis's own left sides, which dominates each of them: its four hypotheses hold together
+there. The use shows that they are jointly satisfiable, and nothing more. -/
+theorem psiToPiCore_holds_at :
+    type_of% (psiToPiCore_holds 2 0
+      (∑ y ∈ Finset.range 3,
+        ∑ q ∈ Finset.Icc 1 ⌊Real.sqrt ((2 : ℕ) : ℝ) / (Real.log ((2 : ℕ) : ℝ)) ^ (0 : ℝ)⌋₊,
+          dispDisc y q)
+      le_rfl le_rfl
+      (Finset.sum_nonneg fun y _ => Finset.sum_nonneg fun q _ => dispDisc_nonneg y q)
+      (fun y hy => Finset.single_le_sum
+        (f := fun y => ∑ q ∈ Finset.Icc 1
+          ⌊Real.sqrt ((2 : ℕ) : ℝ) / (Real.log ((2 : ℕ) : ℝ)) ^ (0 : ℝ)⌋₊, dispDisc y q)
+        (fun y _ => Finset.sum_nonneg fun q _ => dispDisc_nonneg y q)
+        (Finset.mem_range.mpr (by omega)))) :=
+  psiToPiCore_holds 2 0
+    (∑ y ∈ Finset.range 3,
+      ∑ q ∈ Finset.Icc 1 ⌊Real.sqrt ((2 : ℕ) : ℝ) / (Real.log ((2 : ℕ) : ℝ)) ^ (0 : ℝ)⌋₊,
+        dispDisc y q)
+    le_rfl le_rfl
+    (Finset.sum_nonneg fun y _ => Finset.sum_nonneg fun q _ => dispDisc_nonneg y q)
+    (fun y hy => Finset.single_le_sum
+      (f := fun y => ∑ q ∈ Finset.Icc 1
+        ⌊Real.sqrt ((2 : ℕ) : ℝ) / (Real.log ((2 : ℕ) : ℝ)) ^ (0 : ℝ)⌋₊, dispDisc y q)
+      (fun y _ => Finset.sum_nonneg fun q _ => dispDisc_nonneg y q)
+      (Finset.mem_range.mpr (by omega)))
+
 end Salt.BV
 
 #audit_axioms Salt.BV.ppTerm_le_half Salt.BV.ppTerm_eq_zero_of_not_properPrimePow
   Salt.BV.card_properPrimePow_le Salt.BV.sum_ppTerm_le_sqrt Salt.BV.sum_ppTerm_le_two_sqrt
   Salt.BV.maxDiscrepancy_le_primesCount Salt.BV.primesCount_two_one_zero
   Salt.BV.sum_omega_div_totient_le Salt.BV.maxDiscrepancy_le_split Salt.BV.sum_dispPart_le
-  Salt.BV.psiToPiCore_holds
+  Salt.BV.psiToPiCore_holds Salt.BV.psiToPiCore_holds_at
