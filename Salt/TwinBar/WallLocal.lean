@@ -38,9 +38,9 @@ the budget the witness pair meets there. This file states the wall with that hyp
 What the local form says: tolerance at budget `B` certifies at most `2 + 2B` at `sMinus x`. The
 sifted sum there is `2(π(x) − π(⌊√x⌋))` (the survivors are `1`, of weight `0`, and the primes in
 `(⌊√x⌋, x]`, of weight `2`; not stated in Lean here), and `B = ⌊√x⌋ + C·x·(1 + log x)/(log x)^A`
-is of order `x/(log x)^(A−1)`. So the cap is below the prime count only for `A > 2`: cite the
-local form with `A > 2`. `phiClamp` is not a sieve-shaped certificate; whether one comes near the
-cap is `phiLowerR`'s question.
+is of order `x/(log x)^(A−1)`. So the cap is guaranteed below the prime count only for `A > 2`:
+cite the local form with `A > 2`. `phiClamp` is not a sieve-shaped certificate; whether one comes
+near the cap is `phiLowerR`'s question.
 
 What the local form does not say: it caps `Φ` at the one sieve `sMinus x`, and it is not a
 statement about twin primes.
