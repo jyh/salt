@@ -1,7 +1,7 @@
 # THE FULCRUM-SHAPE CENSUS — by machine (O13 item 3, first cut)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/fulcrum_census.py` · staleness gate: `python3 scripts/fulcrum_census.py --check` · self-test: `python3 scripts/fulcrum_census.py --self-test`.
-> Base: last commit touching `Salt/` = `94ba6f42` · source digest `cc56a0df6f457938` (item 1's digest: sha256 over every `Salt/**/*.lean`, sorted by path). Built on `scripts/results_catalogue.py` + `scripts/methods_catalogue.py` (imported).
+> Base: last commit touching `Salt/` = `405c0b07` · source digest `807c5d4390221b48` (item 1's digest: sha256 over every `Salt/**/*.lean`, sorted by path). Built on `scripts/results_catalogue.py` + `scripts/methods_catalogue.py` (imported).
 
 ⚠️ **Nothing here bears on twin primes until it does.** This is a CENSUS of candidates for the fulcrum sweep (QUEUE item 15 lane (a)); the seat prices each by class (A–D) before any Lean. A shape is not a result.
 
@@ -133,10 +133,10 @@ A FRAME is a bundle of order relations over its own parameters; ¬P is 'the para
 | `Salt.MR.M4ChiFreeRowMeanSq_L_gk` | OPEN | HALF | 4 | 0/0/2 | `Salt.MR.m4_wave_closed_coprime_discharged_False_L_gk` (Salt/MR/M4RowAssemblyLinear.lean:761), `Salt.MR.m4_wave_closed_coprime_discharged_False_L_gk_kwide` (Salt/MR/M4RowAssemblyLinear.lean:661) |
 | `Salt.MR.M4DoorGates_L` | OPEN | HALF | 30 | 0/0/2 | `Salt.MR.m4_wave_closed_coprime_discharged_False_L` (Salt/MR/M4RowAssemblyLinear.lean:517), `Salt.MR.m4_wave_collapsed_False_L` (Salt/MR/M4RowAssemblyLinear.lean:3862) |
 | `Salt.MR.M4DoorGates_L_gk` | DISCHARGED | - | 63 | 0/0/2 | `Salt.MR.m4_wave_closed_coprime_discharged_False_L_gk` (Salt/MR/M4RowAssemblyLinear.lean:761), `Salt.MR.m4_wave_closed_coprime_discharged_False_L_gk_kwide` (Salt/MR/M4RowAssemblyLinear.lean:661) |
-| `Salt.MR.S13BandGate` | FRAME | FRAME | 1 | 2/0/0 | `Salt.MR.s13BandGate_doorRho_empty` (Salt/MR/WidthRegisterVacuity.lean:123), `Salt.MR.s13BandGate_empty_of_floor` (Salt/MR/WidthRegisterVacuity.lean:62) |
-| `Salt.MR.S13BandGate_gk` | FRAME | FRAME | 1 | 2/0/0 | `Salt.MR.s13BandGate_gk_doorRho_empty` (Salt/MR/WidthRegisterVacuity.lean:129), `Salt.MR.s13BandGate_gk_empty_of_floor` (Salt/MR/WidthRegisterVacuity.lean:73) |
-| `Salt.MR.S15Sel` | FRAME | FRAME | 6 | 2/0/0 | `Salt.MR.s15Sel_doorRho_empty` (Salt/MR/WidthRegisterVacuity.lean:137), `Salt.MR.s15Sel_empty_of_floor` (Salt/MR/WidthRegisterVacuity.lean:85) |
-| `Salt.MR.S15Sel_gk` | FRAME | FRAME | 6 | 2/0/0 | `Salt.MR.s15Sel_gk_doorRho_empty` (Salt/MR/WidthRegisterVacuity.lean:143), `Salt.MR.s15Sel_gk_empty_of_floor` (Salt/MR/WidthRegisterVacuity.lean:95) |
+| `Salt.MR.S13BandGate` | FRAME | FRAME | 1 | 2/0/0 | `Salt.MR.s13BandGate_doorRho_empty` (Salt/MR/WidthRegisterVacuity.lean:127), `Salt.MR.s13BandGate_empty_of_floor` (Salt/MR/WidthRegisterVacuity.lean:66) |
+| `Salt.MR.S13BandGate_gk` | FRAME | FRAME | 1 | 2/0/0 | `Salt.MR.s13BandGate_gk_doorRho_empty` (Salt/MR/WidthRegisterVacuity.lean:133), `Salt.MR.s13BandGate_gk_empty_of_floor` (Salt/MR/WidthRegisterVacuity.lean:77) |
+| `Salt.MR.S15Sel` | FRAME | FRAME | 6 | 2/0/0 | `Salt.MR.s15Sel_doorRho_empty` (Salt/MR/WidthRegisterVacuity.lean:141), `Salt.MR.s15Sel_empty_of_floor` (Salt/MR/WidthRegisterVacuity.lean:89) |
+| `Salt.MR.S15Sel_gk` | FRAME | FRAME | 6 | 2/0/0 | `Salt.MR.s15Sel_gk_doorRho_empty` (Salt/MR/WidthRegisterVacuity.lean:147), `Salt.MR.s15Sel_gk_empty_of_floor` (Salt/MR/WidthRegisterVacuity.lean:99) |
 | `Salt.MR.S15Supply` | OPEN | - | 0 | 2/0/0 | `Salt.MR.S15Supply_empty` (Salt/MR/S15Compose.lean:1002), `Salt.MR.S15Supply_not_forall` (Salt/MR/S15Compose.lean:1015) |
 | `Salt.MR.S15SupplySharp` | OPEN | - | 0 | 2/0/0 | `Salt.MR.S15SupplySharp_forall_false` (Salt/MR/S15SupplyVacuity.lean:116), `Salt.MR.S15SupplySharp_not_forall` (Salt/MR/S15SupplyVacuity.lean:81) |
 | `Salt.MR.S15SupplySharp_gk` | OPEN | - | 0 | 2/0/0 | `Salt.MR.S15SupplySharp_gk_forall_false` (Salt/MR/S15SupplyVacuity.lean:128), `Salt.MR.S15SupplySharp_gk_not_forall` (Salt/MR/S15SupplyVacuity.lean:97) |
