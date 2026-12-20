@@ -9,7 +9,7 @@ import Mathlib
 # W5 carriers — the Chebyshev-ψ counting functions (Fable-frozen)
 
 Design: `docs/blueprints/largesieve.md`, wave W5. The three counting
-functions BDH is stated over. Conventions (frozen):
+functions `bdh` (L8.4) is stated over. Conventions (frozen):
 * summation range `Finset.Icc 1 x` (`Λ 0 = 0` regardless; `Icc` avoids `n = 0`
   case fuss);
 * residue classes via `n % q = a % q` (the `Salt/Maynard` congruence style);
