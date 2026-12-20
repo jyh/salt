@@ -736,7 +736,7 @@ theorem m4_chiSummedFreeRow_of_doorAssembly_pool_zero' :
 The density-free primed door page at `G := s13GK K M`.  `M4RowsChiZero.DoorRowZeroBase_gk`
 and `blockLive_winCutH_doorCoeffU_gk` are reused unchanged.
 
-⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_pool_zero'` (:714) was banked
+⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_pool_zero'` (:690) was banked
 BLOCKED on `M4AssemblyPrime.m4_chiSummedFreeRow_of_doorAssembly_pool'_gk`, which exists now;
 the twin is landed in `§GK.wire` below — one `exact`, as predicted. -/
 
@@ -849,7 +849,7 @@ with those names substituted.  `hK : K ≤ 1.7·10⁸` is the slot supplier's fr
 condition, inherited. -/
 
 /-- **THE FUSE, DENSITY-FREE, AT THE LEVER** —
-`m4_chiSummedFreeRow_of_doorAssembly_pool_zero'` (:714). -/
+`m4_chiSummedFreeRow_of_doorAssembly_pool_zero'` (:690). -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_pool_zero'_gk (K : ℕ)
     (hK : K ≤ 170000000) :
     ∃ Ct : ℝ, 0 < Ct ∧

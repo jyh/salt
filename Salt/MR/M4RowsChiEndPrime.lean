@@ -697,7 +697,7 @@ theorem m4_chiSummedFreeRow_of_doorAssembly_pool_end' :
 are the moved objects; `M4RowsChiEnd.DoorRowEndBase_gk` is reused unchanged (the per-base
 bundle reads no `p²` numeral, so R1 stays invisible to it).
 
-⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_pool_end'` (:680) was banked
+⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_pool_end'` (:651) was banked
 BLOCKED on `M4AssemblyPrime.m4_chiSummedFreeRow_of_doorAssembly_pool'_gk`; `M4AssemblyPrime`
 now has its own `§GK` and the twin is landed in `§GK.wire` below — one `exact`. -/
 
@@ -859,7 +859,7 @@ theorem m4_hrowsSlot_at_door_end'_gk (K : ℕ) (hK : K ≤ 170000000) :
 with those names substituted.  `hK : K ≤ 1.7·10⁸` is the slot supplier's frame side
 condition, inherited. -/
 
-/-- **THE FUSE AT THE LEVER** — `m4_chiSummedFreeRow_of_doorAssembly_pool_end'` (:680). -/
+/-- **THE FUSE AT THE LEVER** — `m4_chiSummedFreeRow_of_doorAssembly_pool_end'` (:651). -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_pool_end'_gk (K : ℕ)
     (hK : K ≤ 170000000) :
     ∃ Ct Cp : ℝ, 0 < Ct ∧ 0 < Cp ∧
