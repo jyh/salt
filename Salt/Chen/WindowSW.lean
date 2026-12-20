@@ -417,7 +417,7 @@ theorem smallconductor_window_sum {A C0 : ℝ} (hA : 0 < A) (hC0 : 0 < C0) :
 The landed `PairBijection.blockBox_pair_card` bundles the *window corner* hypotheses
 (`hwin_lo`/`hwin_hi`) and consumes them in its surjectivity branch to place the reconstructed
 triple in `tripleSet` (whose membership carries the window `x/2+2 ≤ prod3 ≤ x`).  Its reusable
-internals (`pairTerm_eq`, `summand_eq`, `prime_pair_unique`) are `private`.  In the
+internals `pairTerm_eq` and `summand_eq` are `private` (`prime_pair_unique` is public).  In the
 window-in-carrier route the box may cross the window boundary, so the corners are FALSE — the
 window instead comes from the cutoff `T`.  We re-derive the corner-free bijection here: it enters as
 a class-predicate hypothesis `hPwin` (from the cutoff), keeping only the ordering clearance `hord`
@@ -465,7 +465,7 @@ open Classical in
 /-- **`blockBox_windowed_pair_card` — the corner-free pair bijection (window from the predicate).**
 The analogue of `PairBijection.blockBox_pair_card` with the window corner hypotheses replaced by
 `hPwin` (the class predicate carries the window, supplied by the cutoff).  Injectivity is
-`prime_pair_unique_win`; surjectivity reconstructs the triple, deriving `p₂ ≤ p₃` from `hord`
+`prime_pair_unique`; surjectivity reconstructs the triple, deriving `p₂ ≤ p₃` from `hord`
 (`p₂·z ≤ p₁p₂ = m < b ≤ zN+1`) and the window from `hPwin` (NOT from corners). -/
 theorem blockBox_windowed_pair_card {x z y : ℕ} {ε₀ : ℝ} {j N M a b X : ℕ}
     (P : ℕ → Prop) [DecidablePred P]

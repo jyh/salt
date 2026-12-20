@@ -112,9 +112,8 @@ theorem bigXi_eq_bigXiH_one (eps : ℚ) (H : ℕ) [NeZero H] :
 of `bigXi`, `μ_h : ξ ↦ (h : ZMod H) * ξ`.  This is the object that transfers
 `bigXi_bounded` without re-deriving Lemma 3.5's restriction theorem.
 
-The unfolding is re-derived locally rather than imported: `CircleMethod`'s own
-`mem_bigXi` is `private`, and the public copy lives in `Salt/MR/BigXiArc.lean`,
-whose import would invert this file's lane layering. -/
+The proof unfolds `bigXiH` and `bigXi` directly. It was written while `CircleMethod`'s own
+`mem_bigXi` was `private`; that lemma is public since O13-e batch 2. -/
 theorem mem_bigXiH_iff {h : ℕ} {eps : ℚ} {H : ℕ} [NeZero H] {ξ : ZMod H} :
     ξ ∈ bigXiH h eps H ↔ (h : ZMod H) * ξ ∈ bigXi eps H := by
   classical

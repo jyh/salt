@@ -259,7 +259,7 @@ theorem affOffset_spec {a b h H : ℕ} [NeZero H] (hdvd : a ∣ H) (η : ℕ) :
 /-! ## F1-C — the fibre bounds (`ShiftFork` T2 at a translated target) -/
 
 /-- **F1-C0b (class A, a copy).**  `ShiftFork.lean:158-178` `val_dvd_of_mul_eq_zero`, VERBATIM
-(uses `dvd_of_coprime_factor_aff` in place of the private original). -/
+(through `ShiftFork`'s `dvd_of_coprime_factor`, public since O13-e batch 2). -/
 private lemma val_dvd_of_mul_eq_zero_aff {H : ℕ} [NeZero H] (h : ℕ) {z : ZMod H}
     (hz : (h : ZMod H) * z = 0) : H / Nat.gcd h H ∣ z.val := by
   have hHne : H ≠ 0 := NeZero.ne H

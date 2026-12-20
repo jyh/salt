@@ -125,7 +125,7 @@ open Classical in
 mirror of `Salt.Chen.blockBox_windowed_pair_card` at the BOTTOM-half window: the window is carried
 by the class predicate `hPwin` (`2 ≤ v ∧ v ≤ Ne/2`, supplied by the cutoff) rather than by the
 twin's `x/2+2 ≤ v ≤ x`, and the carrier is `Icc 1 Ne` (the `goldTripleSet` box).  Injectivity is
-`gold_prime_pair_unique`; surjectivity reconstructs the triple, deriving `p₂ ≤ p₃` from `hord`
+`Salt.Chen.prime_pair_unique`; surjectivity reconstructs the triple, deriving `p₂ ≤ p₃` from `hord`
 (`p₂·z ≤ p₁p₂ = m < b ≤ z·Nf+1`) and the window from `hPwin`.  `Nf` is the block prime floor
 (`blockPrimeInd Nf`), independent of the even number `Ne`. -/
 theorem goldBlockBox_windowed_pair_card {Ne z y : ℕ} {ε₀ : ℝ} {j Nf M a b X : ℕ}

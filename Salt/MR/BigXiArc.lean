@@ -80,10 +80,10 @@ the definition), `ε` is universally quantified outermost, and the threshold
   denominator *exceeds* `(log H)^{B₅}`, which is precisely the hypothesis
   Vinogradov's estimate consumes.  The second is the same statement at the arc
   datum, with the order `⌈H/(log H)^{B₅}⌉` chosen so the radius matches.
-* `mem_bigXi_iff`, `not_mem_bigXi_of_norm_lt`, `norm_expSum_le_sum`,
-  `threshold_le_sum_inv_of_mem` — the `Ξ_H` interface.  The first and third are
-  verbatim transplants of `Salt/Entropy/Chowla/CircleMethod.lean:381-391` and
-  `:371-375`, which are `private` there and hence unusable from here.
+* `not_mem_bigXi_of_norm_lt`, `norm_expSum_le_sum`, `threshold_le_sum_inv_of_mem` — the
+  `Ξ_H` interface, with membership read through `CircleMethod`'s `mem_bigXi` (public since
+  O13-e batch 2).  The second is a verbatim transplant of `CircleMethod`'s
+  `expSum_norm_le_sum`, which is `private` there and hence unusable from here.
 * `primeWindow_bounds`, `inv_p_le_of_mem`, `le_inv_p_of_mem`,
   `norm_expSum_le_card` — the dyadic weight normalisation `1/p ≍ 1/(ε²H)`, the
   frame ladder rung L1 needs to strip the `1/p` weight.

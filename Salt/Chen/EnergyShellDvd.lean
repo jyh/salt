@@ -29,8 +29,8 @@ The frozen shell constant is `shellBoundDvd X Y Q δ := 2(1+log Y)·√(Q²/δ+1
 is NOT defeq to `shellBound` (it carries `Q²/((1:ℕ):ℝ)`, not `Q²`), so a comparison
 lemma `shellBoundDvd_one` is provided; the `δ = 1` `example` recovers `energy_shell`.
 
-The private helper `bilin_cutoff_eq` of `Salt/Chen/GeneralBV.lean` is reproved here
-(identical proof) as it is not exported.
+The helper `bilin_cutoff_eq` is read from `Salt/Chen/GeneralBV.lean`, where it is public since
+O13-e batch 2.
 
 Only `[propext, Classical.choice, Quot.sound]` are used (via `bilinear_LS_shell_dvd`).
 
@@ -56,7 +56,7 @@ For `1 ≤ δ`, restricting the modulus sum to multiples of `δ` sharpens the fr
   ≤ 2(1+log Y)·√(Q²/δ+13(X+1))·√(Q²/δ+13(Y+1))·√X·√Y.
 ```
 Consumes `Salt.BV.bilinear_LS_shell_dvd` at the vacuous cutoff `X·Y` (so the shell's
-bilinear character sum is exactly `A(χ)·B(χ)` by `bilin_cutoff_eq'`), the `L²` masses
+bilinear character sum is exactly `A(χ)·B(χ)` by `bilin_cutoff_eq`), the `L²` masses
 `∑‖α‖², ∑‖β‖²` bounded by `X, Y`. -/
 theorem bilinTwist_energy_le_dvd {X Y Q δ : ℕ} (hδ1 : 1 ≤ δ) (hQ : 2 ≤ Q) (hY : 0 < Y)
     (α β : ℕ → ℂ) (hα : ∀ m, ‖α m‖ ≤ 1) (hβ : ∀ n, ‖β n‖ ≤ 1) :
