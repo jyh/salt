@@ -18,7 +18,8 @@ name: Reach census
 # root-class merge lands before main's cache is saved: run 45806900038 (2026-11-26, e67166fb) spent
 # 138.5 min building the scratch's imports and was cancelled at 150 min in its clean walk, so the
 # cap on main's runs, 150 until then, is now 300 as well. A cancelled run reaches no verdict; the
-# "No verdict" step below writes that to the summary, so a cancel never reads as a clean census.
+# "No verdict" steps below write that to the summary (one before the O13 Verdict, one after the
+# live-reach walk, for a cancel that falls inside it), so a cancel never reads as a clean census.
 # ROOT TRAINS (census owner, 2026-11-11): a PR census restores the NEWEST SAVED main cache, and in a
 # train of root PRs that cache lags the PR's base by one or more merges, so the import build pays every
 # root cone since that save (#665: 730 modules, 4 h 24 m; walks 20 min each). Neither a longer cap
@@ -28,13 +29,18 @@ name: Reach census
 # WHEN A PULL REQUEST'S RUN IS ADVISORY (census owner's ruling, 2026-10-31): the pull-request trigger
 # keys on PATHS, and a PR most often sets it off only because rekey_cites moved cite digits in
 # RESULTS.md. `gen` reads each RESULTS row's name and the MODULE of its File column, never the line,
-# so a re-key cannot change the scratch. If `python3 scripts/o13_census.py gen` at the PR head is
-# byte-identical (cmp, manifest included) to gen at main, this PR's run is ADVISORY and a merge need
-# not wait for it. The cmp is that PR's receipt. Main's census is then the check of record and MUST
-# RUN after the merge: dispatch this workflow on main (input `sha`), and until its verdict the merge
-# reads "census of record OWED on main at <sha>". A PR that changes proof code moves detection to
+# so a re-key cannot change the scratch. The live-reach arm (below) gates too, and its scratch
+# (`python3 scripts/free_live_reach.py gen`) reads the headline list and
+# scripts/free_constants_baseline.tsv, which o13_census reads neither of (gemini's read of #995,
+# 2026-12-18: one baseline line taken out left the O13 scratch byte-identical). So: if BOTH gens at
+# the PR head, `python3 scripts/o13_census.py gen` and `python3 scripts/free_live_reach.py gen`, are
+# byte-identical (cmp, manifests included) to the same at main, this PR's run is ADVISORY and a merge
+# need not wait for it. The two cmps are that PR's receipt. Main's census is then the check of
+# record and MUST RUN after the merge: dispatch this workflow on main (input `sha`), and until its
+# verdict the merge reads "census of record OWED on main at <sha>". A PR that changes proof code moves detection to
 # after the merge this way, which is acceptable only because a revert is cheap and that run happens.
-# If gen DIFFERS (a row's name or module changed), the PR's own run is owed as normal.
+# If either gen DIFFERS (a row's name or module, a headline or a baseline line changed), the PR's own
+# run is owed as normal.
 # STOP RULE: while main's census of record for an earlier advisory merge is still OWED (not yet
 # run, or running) or has come back with a finding, no later PR is merged on an advisory run.
 # Wait for main's verdict, or for the PR's own run. The receipt covers `gen` as this workflow
@@ -258,6 +264,16 @@ jobs:
           echo "free-constant live reach: parse rc=$rc, planted rc=$prc, would fail: $would (report-only: $FLR_REPORT_ONLY)"
           if [ "$FLR_REPORT_ONLY" != true ] && [ "$would" != 0 ]; then exit 1; fi
           exit 0
+      # A cancel during the live-reach walk falls AFTER the first No-verdict step, which was then skipped, so the
+      # summary would show the O13 verdict and nothing on this arm (run 48058777847, 2026-12-08; gemini's read of
+      # #995). This step says so. On a cancel before the O13 Verdict both No-verdict steps run: neither arm has one.
+      - name: No verdict on the live-reach arm (the run was cancelled)
+        if: ${{ cancelled() }}
+        run: |
+          { echo '## Free-constant live reach: NO VERDICT'; echo;
+            echo 'This run was cancelled before the live-reach verdict. Any O13 verdict above stands alone;';
+            echo 'the live-reach arm is not a pass. Re-run it, or read the next run on this ref.'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::Free-constant live reach cancelled before its verdict: NO VERDICT, not a pass"
       - name: Upload the logs
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
