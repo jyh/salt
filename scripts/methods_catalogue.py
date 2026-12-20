@@ -329,6 +329,9 @@ INHABITANT_FILES = ("Salt/MR/VacuityWitnesses.lean", "Salt/MR/DoorFailsWitnesses
                     "Salt/MR/DoorRowCarriedSiblings.lean", "Salt/MR/DoorRowCarriedPoolW.lean",
                     "Salt/MR/DoorRowCarriedLW.lean", "Salt/MR/DoorRowCarriedT0W.lean",
                     "Salt/MR/DoorBandBaseW.lean", "Salt/MR/DoorCapBasePerBlockW.lean",
+                    "Salt/MR/MRTPropA3Vacuity.lean", "Salt/MR/JointWitnesses.lean",
+                    "Salt/MR/JointWitnessesSide.lean", "Salt/MR/JointWitnessesTower.lean",
+                    "Salt/MR/JointWitnessesField.lean",
                     "Salt/MR/StandaloneWitnesses.lean")
 
 
@@ -878,7 +881,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
              "`not_fulcrum_siegelFree_SW`. A per-point statement cannot be "
              "consumed as one bound with one constant for every point. A proof that needs one constant takes it "
              "from a statement that puts the constant outside the variables or takes it as a hypothesis: the Chen "
-             "count does this with `Salt.Chen.count_bound_uniformK` (`Salt/Chen/CountAtOp3.lean` §A), not with "
+             "count does this with `Salt.Chen.count_bound_uniformK` (`Salt/Chen/CountAtOp3.lean`), not with "
              "`tripleSum_le_weighted_pairSum` or its sharp twin.")
     L.append("")
     L.append("| statement | baseline class | KIND | in-degree | file:line |")

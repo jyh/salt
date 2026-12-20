@@ -455,10 +455,14 @@ frequency set $\Xi_H$ (of size $\le K$, independent of $H$):
 Corrected:
 ```text
 The head version's hypothesis, $\mathrm{MRTUniformityXi}$, is the Matom\"aki--Radziwi\l\l--Tao uniformity property
-restricted to the bounded large-spectrum frequency set $\Xi_H$ (of size $\le K$, independent of $H$);
-Theorem~\ref{thm:spine} itself assumes the unrestricted $\mathrm{MRTUniformity}$, which implies it. The restricted
-form reads:
+restricted to the bounded large-spectrum frequency set $\Xi_H$ (of size $\le K$ for every $H \ge H_0$, where $K$
+and $H_0$ depend on $\varepsilon$); Theorem~\ref{thm:spine} itself assumes the unrestricted $\mathrm{MRTUniformity}$,
+which implies it. The restricted form reads:
 ```
+
+(Amended 2026-12-08, read at salt main `64b13c7a`: the corrected text first kept "(of size ≤ K, independent of H)".
+`bigXi_bounded` (`Salt/Entropy/Chowla/GoldbachEnergyFinal.lean:502`) gives, for each ε, constants C and H₀ with
+|Ξ_H| ≤ C for every H ≥ H₀, so the size bound holds from H₀ on, and both constants depend on ε.)
 
 
 **F28. :187–189, overview, p. 1 [C1–C5]**. The sentence:
@@ -626,12 +630,14 @@ since, on 2026-10-26), so its 10 declarations are the same at the replay and at 
 has no line but its header comment and its imports. No workflow or script under .github/ or scripts/ runs leanchecker
 on this corpus. Copies: :308 only; the Zenodo description does not mention leanchecker.)
 
-**F36. :637–639, :643–644 and :667, the master estimate's inputs**. The sentences:
+**F36. :637–639, :643–644, :664–666 and :667, the master estimate's inputs**. The sentences:
 ```text
 Formalization exposed that the classical route's $\tau$-crude majorant is \emph{provably} insufficient at the needed
 generality (its concentration pattern is unexcludable by pattern-blind tools; ledger entry \#251), so the corpus proves
 the required conclusion directly on an exact identity: [...] its support is classified, and eleven family estimates
 (each with explicit absolute constants; nine landed at first attempt) price every class.
+[...] both counts route through the already-established pair-count engine \emph{character-blind}, landing in the
+leading budget row, so the estimate holds from its four explicit hypotheses alone.
 The cover of the eleven families is itself a kernel-checked theorem---no case can have been forgotten---[...]
 ```
 
@@ -642,6 +648,8 @@ generality by pattern-blind tools (ledger entry \#251, a provability-level argum
 worst concentration pattern), so the corpus proves the required conclusion directly on an exact identity: [...] its
 support is classified, and thirteen row estimates and three class bounds (each with explicit absolute constants) price
 every class.
+[...] both counts route through the already-established pair-count engine \emph{character-blind}, landing in the
+leading and third budget rows, so the estimate holds from its four explicit hypotheses alone.
 The cover of those thirteen rows and three classes is itself kernel-checked---no case can have been
 forgotten---[...]
 ```
@@ -665,7 +673,10 @@ reads as a proof of insufficiency, and a main clause without the tools' scope re
 main clause. Not affected: the theorem's statement, its constants and every Lean name. Copies: :643–644 and :667 here.
 `Salt/HB/L2cMaster.lean:23` ("the eleven landed `E_L`/`E_R` rows") and `docs/reports/dichotomy-day-report.md:31`
 ("eleven family rows") are corrected by a separate change. The facts are from math's read of 2026-11-28; the author of
-this entry checked each at the object.)
+this entry checked each at the object. Amended 2026-12-08 for :664–666, read at salt main `64b13c7a`: the two counts
+are bounded by `ER_Tsw'_bound_unconditional` (`Salt/HB/L2cEngineRoute.lean:404`) and `cPairSum_bound_unconditional`
+(`L2cEngineRoute.lean:608`), each by 2²¹·x/z₀ + x^{9/10}·Lwin(x)³; the second term has the shape of Theorem
+thm:master's third row, so each count lands in the leading row and the third.)
 
 **F37. :1364–1369, the appendix's reading of Definition~\ref{def:z}**. The sentence:
 ```text
@@ -693,3 +704,317 @@ as the nonnegative weightings (:755–758). Copies: the docstring of `typeISum` 
 and is corrected in the same change, with its line count kept. `docs/exploration/wall3-d4-ratified.md:300` quotes that
 docstring as it stood in a dated design record and is left as written. Found by kent's read of a proposed read record
 for this sentence; the record was dropped, and the sentence stays baselined.)
+
+**F38. :872–876, p. 10 [C1]**. The sentence:
+```text
+where $\mu_{\log}$ is the logarithmic measure of the regime --- the
+short-interval uniformity of $\lambda$ that
+Matom\"aki--Radziwi\l\l--Tao's Proposition~2.4 \cite{MRT} provides in prose
+mathematics, at finitely many frequencies only, which is all the proof
+fires.
+```
+
+Corrected:
+```text
+where $\mu_{\log}$ is the logarithmic measure of the regime. This is a short-interval uniformity of $\lambda$ at
+finitely many frequencies only, which is all the proof fires; the theorems take it, or its unrestricted form (see
+the erratum's F27), as a hypothesis at the regime. Tao's Proposition~2.4 \cite{TaoChowla}, which he proves from
+Lemma~2.2 and Theorem~2.3 of Matom\"aki--Radziwi\l\l--Tao \cite{MRT}, is a uniformity of this kind over all
+frequencies under the assumptions of his \S2, among them $\omega \le x/\log x$ and $H_-$, then $H_+$, then $\omega$
+sufficiently large, each depending on $\varepsilon$ and the ones before; it does not state the hypothesis at a given
+regime. (A later declaration removes the hypothesis at one opaque margin; see the erratum's C1.)
+```
+
+(Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`. [MRT] has
+its own Proposition 2.4 (arXiv:1503.05121v3, p. 10, "Completely multiplicative exponential sum estimate"), stated in
+this repository as `MRTProp24` (`Salt/MR/MRTProp24.lean:271`). It is a different statement: it bounds an integral over
+x of short exponential sums of a completely multiplicative function, restricted by 1_S to a set S of integers with a
+prime factor in each of a sequence of ranges (its Definition 2.1), and it takes no logarithmic average over
+x/ω < n ≤ x. The uniformity the sentence describes is Tao's Proposition 2.4 (arXiv:1509.05422v4, p. 13), which he
+proves by applying [MRT]'s Lemma 2.2 and Theorem 2.3 with W := log⁵ H, for every H₋ ≤ H ≤ H₊. It holds under the
+assumptions of Tao's §2 (pp. 11–13), among them ω ≤ x/log x and ω ≥ A, where H₋, then H₊, then A are sufficiently
+large, each depending on ε and the ones before (his a, b, h are 1, 0, 1 here), and its bound carries an implied
+constant. `Salt/Entropy/Chowla/MRTDoor.lean:7–10` says that the proposition is Tao's, proven from [MRT] (citing v2,
+p. 12); it records neither the assumptions nor the constant. `MRTUniformity` (`MRTDoor.lean:53`) and `MRTUniformityXi`
+(`MRTDoor.lean:114`) are statements about one regime's x and ω and every H in its range, and
+`log_chowla_two_door_only` (`Salt/Entropy/Chowla/SpineFinal.lean:950`) and `log_chowla_two_budget_head`
+(`SpineFinal.lean:751`) take them as hypotheses. Not affected: the display above the sentence and every Lean name.
+Copies: `docs/exploration/pi-package-0803.md:172`, a citation map in a dated design record, carries the attribution
+"Matomäki–Radziwiłł–Tao's Proposition 2.4" and is left as written. The header at `MRTDoor.lean:5` reads
+"Prop 2.4 = Matomäki–Radziwiłł–Tao" beside "Tao 1509.05422"; the lines under it (:7–10) give the proposition to Tao,
+proven from [MRT], and it is left as written.
+The clause falls between F27, which ends at :866, and F22, which starts at :876.)
+
+**F39. :1484–1486, Appendix A [C1]**. The sentence:
+```text
+The negated predicate is
+Tao's two-point statement at shift $1$: the display of \S\ref{sec:spine} is
+\leaninline{logChowla2Fails} with the inequality reversed.
+```
+
+Corrected:
+```text
+Negated, the predicate is one inequality on one window,
+$\bigl|\sum_{x/\omega<n\le x}\lambda(n)\lambda(n+1)/n\bigr| \le \varepsilon\log\omega$ at the regime's data. It is
+not Tao's two-point statement at shift $1$, which is the limit displayed in \S\ref{sec:spine} (see the erratum's
+F21) and which the corpus does not state.
+```
+
+(Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`.
+`logChowla2Fails` (`Salt/Entropy/Chowla/ChowlaFailure.lean:59`) is the strict inequality
+ε·log ω < |Σ_{x/ω < n ≤ x} λ(n)λ(n+1)/n| for one ε, x and ω; the theorems conclude its negation at the regime's data,
+which is C1's window bound. As submitted, §sec:spine displays the limit (:856–863, corrected by F21), so neither
+clause of the sentence holds: the display is not `logChowla2Fails` reversed, and the negated predicate is not Tao's
+statement. Not affected: the listings around the sentence and every Lean name. No other copy in this repository: its
+first clause, searched over every tracked text file at `64b13c7a`, occurs only here. Found by comparing the
+corrections recorded for the revised manuscript with this erratum.)
+
+**F40. :391–394, §3, the inputs of the two zero-free regions [C5]**. The sentence:
+```text
+The proofs formalize the Vinogradov mean
+value theorem (\leaninline{Salt.Vmvt.vmvt}) and route it through an
+exponential-sum-to-growth bridge (\leaninline{Salt.Vk.vk\_block\_core}),
+with an explicit strip family at absolute constant $C = 4096$.
+```
+
+Corrected:
+```text
+The proof of Theorem~\ref{thm:pow} formalizes the Vinogradov mean value theorem (\leaninline{Salt.Vmvt.vmvt}) and
+routes it through an exponential-sum-to-growth bridge (\leaninline{Salt.Vk.vk\_block\_core}). The proof of
+Theorem~\ref{thm:litt} uses neither: it rests on a family of growth bounds for $\zeta$ in strips near the line
+$\mathrm{Re}\,s = 1$, with an absolute constant (the proof takes $C = 4096$).
+```
+
+(Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`. The import
+closure of `Salt/Vk/Littlewood.lean`, which declares `zeta_zero_free_region_littlewood` (`Salt/Vk/Littlewood.lean:395`),
+has 51 modules, none under `Salt/Vmvt/` and not `Salt/Vk/Core.lean`, where `vk_block_core` (`Salt/Vk/Core.lean:263`)
+is declared. The closure of `Salt/Vk/GrowthPow.lean`, which declares `zeta_zero_free_region_pow`
+(`Salt/Vk/GrowthPow.lean:424`), has 17 modules under `Salt/Vmvt/` and `Salt/Vk/Core.lean`. The constant 4096 is the
+witness of `zeta_strip_family` (`Salt/ExpSum/Strip.lean:1297`), whose statement is ∃ C, 1 ≤ C ∧ …; the proof of
+Theorem thm:litt obtains it there (`Littlewood.lean:398`). Not affected: the two theorems' statements and every Lean
+name.)
+
+**F41. :397 and :408–410, Theorem thm:rep**. The sentences:
+```text
+There are explicit constants $b = 680$, $k = 14$ and $c > 0$ such that: for
+[...]
+The closer the real zero sits to $1$, the farther every companion zero is
+pushed from the $1$-line: the Deuring--Heilbronn repulsion phenomenon, in
+ordered two-zero contract form with every constant explicit.
+```
+
+Corrected:
+```text
+There are constants $b$, $k$ and $c > 0$ (the proof takes $b = 680$, $k = 14$) such that: for
+[...]
+The closer the real zero sits to $1$, the farther every companion zero is
+pushed from the $1$-line: the Deuring--Heilbronn repulsion phenomenon, in
+ordered two-zero contract form.
+```
+
+(Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`.
+`dh_repulsion_tall` (`Salt/SW/TBalTall.lean:1348`) states ∃ b c k : ℝ, 0 < b ∧ 0 < c ∧ 0 ≤ k ∧ …, and its proof
+supplies ⟨680, c, 14, …⟩ (`TBalTall.lean:1452`), with c the minimum of ten arms (`TBalTall.lean:1395`), two of which
+carry the zero-free-region constant c₀ that the proof obtains from `zero_free_region_all`. Appendix A (:1106–1112)
+already says that b = 680 and k = 14 are proof data, not statement data; as with F33's note on Appendix A's
+:1155–1157, the appendix does not correct the theorem's display. "With every constant explicit" (:410) is dropped for
+the same reason. A later declaration, `dh_repulsion_tall_of_floor` (`TBalTall.lean:1484`), has 680 and 14 in its
+conclusion but takes the zero-free floor as a hypothesis on each zero, and the theorem does not name it. Not
+affected: the displayed inequality and every Lean name. Copies, in dated records left as written:
+`docs/exploration/pi-prep-0731.md:585–586` lists the theorem "with every constant explicit, b = 680, k = 14";
+`docs/exploration/pi-package-0803.md:665–666` quotes :397 and calls it true of the proof; and
+`docs/exploration/o13-rung4-census-2026-10-24.md:143` quotes :410 and says only that its census does not contradict
+it.)
+
+**F42. :418–420 and :428–430 (Remark rem:repc), :1112–1116 (Appendix A)**. The sentences:
+```text
+The constant $c$ is not a
+single symbol but an explicit minimum of ten arms, each the price of one row
+of the underlying estimate; in the unrestricted form every arm is free of the
+[...]
+two
+sharpening waves (replacing a uniform exponent by each row's own H\"older
+floor, and retiring a $2^{-250}$ arm) brought it to the value above
+[...]
+the same $b$ and $k$ over an
+eleven-arm tower whose extra arm carries the auxiliary $\zeta$-growth constant,
+which is why that form does not price numerically and this one does.
+```
+
+Corrected:
+```text
+The constant $c$ is not a single symbol but an explicit minimum of ten arms: six are thresholds of the five rows
+of the underlying estimate (one row gives two), three discharge guard conditions of the proof, and one serves the
+trivial range; in the unrestricted form every arm is free of the
+[...]
+two sharpening waves (replacing a uniform exponent by each row's own floor exponent, and retiring a $2^{-250}$ arm)
+brought it to the value above
+[...]
+the same $b$ and $k$ over an eleven-arm tower, four of whose arms carry the auxiliary $\zeta$-growth constant,
+which is why that form does not price numerically and this one does.
+```
+
+(Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`. The c that
+the proof of `dh_repulsion_tall` sets at TBalTall.lean:1395 is the minimum of ten arms, which `dh_repulsion_inst_tall`
+(`Salt/SW/TBalTall.lean:486`) takes as its binders `hc_t1` to `hc_t10`. In its proof arm 1 (1/40) serves the trivial
+branch, arms 2 to 7 give the thresholds of five rows (`hgρ`, `hg1A` and `hg2A`, `hg1x`, `hgEβ`, `hgEρ`; the A row
+takes two), and arms 8 to 10 are the "guard thresholds". The source calls each row's floor its "γ-floor"
+(`TBalTall.lean:1375`); no Hölder inequality is involved. In the height-bounded twin, `dh_repulsion_ordered`
+(`Salt/SW/TBalR8.lean:2555`), arms 6, 7, 8 and 11 carry `Z₀`, as the arm table there says (`TBalR8.lean:2579`):
+`KEβ`, `KEρ` and `A₀` are defined from `Z₀`, and arm 11 is 1/(Z₀ + 1). Four arms carry it, not one; the conclusion
+that this form does not price numerically stands. Not affected: log(1/c) = 86.2267, which the arm table at
+`TBalTall.lean:1372` gives at c₀ = 1/126848; the two statements; every Lean name. Copies, in a dated record left as
+written: `docs/exploration/pi-package-0803.md:748` ("each row's own Hölder floor") and `:838` ("TS-2's per-row Hölder
+floors").)
+
+**F43. :511–515, Theorem thm:fulcrumreal**. The theorem:
+```text
+Any zero witnessing the fulcrum at quality $C^\star$ is real, and lies in
+the exceptional position of Siegel-zero theory.
+\leanname{Salt.Fulcrum.fulcrum\_zero\_real}
+```
+
+Corrected:
+```text
+Any zero $\rho$ witnessing the fulcrum at quality $C^\star$ at a modulus $q \ge 3$ is real, with
+$\tfrac12 \le \mathrm{Re}\,\rho < 1$; it lies in the exceptional position of Siegel-zero theory.
+\leanname{Salt.Fulcrum.fulcrum\_zero\_real\_numeral}
+```
+
+(Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`. The
+theorem is stated with no hypothesis, but `fulcrum_zero_real` (`Salt/Fulcrum/Basic.lean:93`) takes the zero-free
+region as the hypothesis `hZFR`, with 0 < c₀ ≤ 1 and 2 ≤ C·c₀, and requires 3 ≤ q; it concludes Im ρ = 0 ∧
+1/2 ≤ Re ρ ∧ Re ρ < 1. `fulcrum_zero_real_numeral` (`Salt/Fulcrum/CZeroNumeral.lean:425`) discharges the region at
+c₀ = 1/126848 through `zero_free_region_all_numeral` and asks C ≥ 253696, the 2/c₀ arm of C⋆, so it holds at C⋆;
+it keeps 3 ≤ q, which a witness at a modulus q > Q meets once Q ≥ 2. Definition def:fulcrum (:504–507) already names
+it. "The exceptional position" is not a Lean conjunct; it restates that the zero lies within 1/(C⋆ log q) of 1,
+which is the witness's own condition. Not affected: Definition def:fulcrum and every Lean name.)
+
+**F44. :616–617, §sec:keystone**. The clause:
+```text
+a majorant-with-sign of $\Lambda$ that agrees with it when $\chi$ is
+$\lambda$-like on the divisors of $n$; over a finite window $A$,
+```
+
+Corrected:
+```text
+a majorant of $\Lambda$ ($0 \le \Lambda \le \tilde\Lambda$) that agrees with it at every prime and at every $n$
+coprime to $q$ with $\chi(p) = -1$ for each prime $p \mid n$; over a finite window $A$,
+```
+
+(Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`. `LamTilde`
+(`Salt/HB/TwistChain.lean:98`) is the display's formula. For χ² = 1, `vonMangoldt_le_LamTilde`
+(`Salt/HB/TwistChain.lean:377`) proves Λ ≤ Λ̃ at every n and `lamTilde_nonneg` (`Salt/HB/L2cEL.lean:57`) proves
+0 ≤ Λ̃, so Λ̃ is a nonnegative majorant and "with sign" names no property it has; "λ-like" is not defined in the
+manuscript. The agreements the Lean proves: `lamTilde_sub_vonMangoldt_eq_zero_of_prime` (`Salt/HB/L2cCore.lean:92`) at
+every prime, `lamTilde_sub_vonMangoldt_eq_zero_of_one` (`L2cCore.lean:101`) at 1,
+`lamTilde_sub_vonMangoldt_eq_zero_of_pure_minus` (`L2cCore.lean:110`) when n₊ = 1 and n₋ is a prime power, and
+`lamTilde_sub_vonMangoldt_eq_zero_of_two_le_card` (`L2cCore.lean:121`) when n₋ has two distinct prime factors, where
+both sides vanish; the last two take n coprime to q, and n₊, n₋ are the parts of n made of the primes with
+χ(p) = +1 and χ(p) = −1. When χ(p) = −1 for every prime p | n, n = n₋ and one of the last three applies, which gives
+the corrected clause. Not affected: the display and every Lean name.)
+
+**F45. :700–711, Theorem thm:wall [C4]**. The theorem:
+```text
+For every sign function $f$: $S_1 \le S_2(f)$ on the generalized window
+(unconditionally), and the difference obeys the budget
+\[
+S_2(f) - S_1 \;\le\; \mathrm{EngineBound}(C_{\mathrm{main}}, z, x,
+\mathrm{PS}_f)
+\]
+whenever the overshoot budget holds---the three-row bound of
+Theorem~\ref{thm:master} with the character's pretense sum replaced by
+$f$'s.
+```
+
+Corrected:
+```text
+For every sign function $f$: $S_1 \le S_2(f)$ on the generalized window
+(unconditionally). The difference $S_2(f) - S_1$ is the window's overshoot sum, so for any $C_{\mathrm{main}}$, $z$
+and $x$ it obeys
+\[
+S_2(f) - S_1 \;\le\; \mathrm{EngineBound}(C_{\mathrm{main}}, z, x,
+\mathrm{PS}_f)
+\]
+whenever that sum does. The right-hand side has the shape of the three-row bound of Theorem~\ref{thm:master}, with
+the character's pretense sum replaced by $f$'s; for a general sign function no such bound is proved (see the
+erratum's C4).
+```
+
+(Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`.
+`neutrality_rate` (`Salt/HB/SignRate.lean:53`) takes the budget `hbudget`, that the window's overshoot sum is at most
+`EngineBound Cmain z x (PretenseSumGen f (2 * x + 2))` for its arbitrary `Cmain`, `z` and `x`, and returns it through
+the ring identity `S2Gen_sub_S1_eq` (`Salt/HB/SignChain.lean:524`), so the theorem's second clause restates its
+hypothesis. Theorem thm:master's bound carries 2³¹ and the ranges 100¹⁶ ≤ z, L⁸ ≤ z and z³ ≤ x, and is proved for
+characters with χ² = 1 only. This entry places C4 at the theorem's lines; C4 is unchanged. Not affected: the first
+clause (`S1_le_S2Gen`, `SignChain.lean:516`) and every Lean name.)
+
+**F46. :788–789, Theorem thm:gap**. The clause:
+```text
+Brun-grade argument (using the corpus's explicit
+$\pi_2(x) \ll x/\log^2 x$ bound) places $a^- \in
+```
+
+Corrected:
+```text
+Brun-grade argument (using the corpus's bound $\pi_2(x) \le 25700\,x/\log^2 x$, which holds beyond a threshold
+that is not computed) places $a^- \in
+```
+
+(Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`.
+`nat_absorb` (`Salt/Brun/M5BigO.lean:229`) states ∃ N1, ∀ N ≥ N1, π₂(N) ≤ 25700·N/(log N)²; its proof takes N1 as
+the maximum of four thresholds, three of them obtained from existential statements, so the constant is explicit and
+the threshold is not computed. `twinCount_absorb` (`Salt/Parity/Z.lean:554`) folds the bound into the class's
+∃ C slot. Not affected: the theorem's statement and every Lean name.)
+
+**F47. :838–843, §sec:spine [C1]**. The sentence:
+```text
+Late in the
+campaign its residual collapsed: the
+prior interface (three coupled analytic witnesses) was \emph{proven
+unsatisfiable} at its recorded constants---a freeze-panel finding,
+confirmed four independent ways, ledger \#249---and the corrected
+budget was proven through, leaving:
+```
+
+Corrected:
+```text
+Late in the campaign its residual collapsed: the prior interface (three coupled analytic witnesses) was found
+unsatisfiable at its recorded constants by an argument recorded in ledger entry \#249 (a freeze-panel finding that
+both panel refuters and a judge confirmed; it is not a Lean theorem), and the corrected budget was proven through,
+leaving:
+```
+
+(Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`. No Lean
+declaration proves the unsatisfiability: under `Salt/Entropy/`, "unsatisfiable" occurs only in three docstrings of
+`Salt/Entropy/Chowla/SpineFinal.lean` (:400, :494, :746), and "#249" also at `TowerDischarge.lean:90`, inside the
+docstring of `log_chowla_two_of_door` (`TowerDischarge.lean:97`).
+Ledger entry \#249 (`docs/blueprints/flags.md:11540`) gives the argument: the residual of `log_chowla_two_final` and
+`log_chowla_two_final_xi` fixes c₀ = 1, and at the landed witnesses the first term alone exceeds the margin. It
+records the finding as "Confirmed independently by both panel refuters and by judge witness-extraction". "Proven"
+reads as a kernel-checked result, as F36's "provably" did. `log_chowla_two_budget_head` (`SpineFinal.lean:751`) is
+the corrected budget, so "proven through" stands. Not affected: Theorem thm:spine and every Lean name. Copies: :925
+lists "one unsatisfiable recorded interface" among faults "caught by the layers below the kernel", which matches the
+ledger, and is not changed. The freeze record `docs/exploration/spine-budget-freeze.md` (:54, :66), a dated record
+left as written, also says "proven unsatisfiable" of the same interface. The sentence falls between F16, which ends
+at :838, and F17, which starts at :845.)
+
+**F48. :501, Definition def:fulcrum**. The clause:
+```text
+for the single explicit constant $C^\star = \max(C^{(1)}, 2/c_0)$, where
+```
+
+Corrected:
+```text
+for the single fixed constant $C^\star = \max(C^{(1)}, 2/c_0)$, effective but not explicit
+(Remark~\ref{rem:arms}), where
+```
+
+(Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`, against
+[HB1983] (Proc. London Math. Soc. (3) 47 (1983), 193–224). Its Corollary 2 (p. 195) gives C⁽¹⁾ = C⁽¹⁾(α_i, β_i)
+as "an effectively computable positive constant", and §8 (p. 223) takes C⁽¹⁾ = exp exp{2A(𝔖C(α))⁻¹}, with A the
+implied constant of Corollary 1, which Corollary 1 (p. 195) calls effective. Neither place states a value for A, so
+C⁽¹⁾, and with it C⋆, is computable in principle but is not a stated number. Remark rem:arms (:531) already says
+that only the 2/c₀ arm is a numeral; "explicit" said more. C⋆ is not a Lean constant (:1155), and Theorem thm:dich
+is stated for every C > 0 (:544–545). Not affected: :154, :196–197 and :486, which call C⋆ "fixed"; Remark rem:arms;
+and every Lean name.)

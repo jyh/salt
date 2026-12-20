@@ -35,6 +35,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from salt_route import lean_wrapper  # noqa: E402  (the wrapper route, shared with vacuity_census.py)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUIDE = os.path.join(ROOT, "docs", "blueprints", "brun-guide.md")
 LARGESIEVE = os.path.join(ROOT, "docs", "blueprints", "largesieve.md")
@@ -180,9 +183,11 @@ def scan_axioms(
     # where the wrapper exists. A CI runner is a private box with one job, so the
     # lock and the thread cap buy nothing there; on a shared seat they buy everything.
     # Either way the route taken is PRINTED, because a gate that silently picks one
-    # of two paths reports the same green for both.
-    wrapper = os.path.normpath(os.path.join(ROOT, os.pardir, "saltbuild.sh"))
-    if os.access(wrapper, os.X_OK):
+    # of two paths reports the same green for both. A LINKED WORKTREE with no wrapper
+    # beside it takes its MAIN checkout's (`scripts/salt_route.py`, 2026-12-08: most
+    # worktrees on a fleet box are made where no wrapper sits).
+    wrapper = lean_wrapper(ROOT)
+    if wrapper is not None:
         cmd = [wrapper, scratch_path]
         print(f"headliners: via {wrapper} (fleet lock + thread cap + -M)")
     else:
@@ -190,7 +195,7 @@ def scan_axioms(
         if not os.path.exists(lake):
             lake = "lake"
         cmd = [lake, "env", "lean", scratch_path]
-        print(f"headliners: via bare {lake} (no ../saltbuild.sh here — expected in CI)")
+        print(f"headliners: via bare {lake} (no ../saltbuild.sh beside this checkout or its main checkout — expected in CI)")
     try:
         out = subprocess.run(
             cmd, capture_output=True, text=True, cwd=ROOT, timeout=600,
