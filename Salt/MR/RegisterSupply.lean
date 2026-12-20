@@ -39,7 +39,7 @@ the terminal, named exactly: an `x`-CEILING beside the `x`-floor it already expo
 
 ## §2 — ⟦W1(a)⟧ THE DEBIT PAGE AT THE LINEAR ANCHORS
 
-`RbdSupply.m4_supplier_all_chi` (`:190`) reads the door blocks in exactly ONE binder, the
+`RbdSupply.m4_supplier_all_chi` (`:191`) reads the door blocks in exactly ONE binder, the
 powerset Mertens debit.  §2 discharges it at `Pseq := calP (AdoorL M) (s13GK K M)`,
 `Qseq := calQK (AdoorL M) (s13GK K M) M`, `J := 2`, with the anchor CANCELLING:
 

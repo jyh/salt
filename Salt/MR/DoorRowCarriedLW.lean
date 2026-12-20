@@ -243,46 +243,6 @@ private lemma w474L_logP2 :
   have := mul_le_mul_of_nonneg_right hE' (Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 2))
   linarith
 
-private lemma w474L_c35_core {card VJ H' K2 L Λ lP v H : ℝ}
-    (hcard : card ≤ H' * K2 + 1) (hH' : H' ≤ 4 * Real.exp K2) (hK0 : 0 ≤ K2)
-    (hK2 : 100 * K2 ≤ L) (hVJ : VJ ^ 2 ≤ Real.exp K2) (hL : 100000 ≤ L) (hΛ : 0 < Λ)
-    (hlP : 200 * Λ ≤ lP) (hvH : v / H ≤ L / 100) :
-    card * (840 * VJ ^ 2 * Real.exp (2 * (L / lP) * Λ)) * Real.exp (L * (1 - 2 * (1 / 12)))
-      ≤ Real.exp L * Real.exp (-v / H) := by
-  have hE1 : 2 * (L / lP) * Λ ≤ L / 100 := by
-    have hlP0 : 0 < lP := by linarith
-    have h : 2 * (L / lP) * Λ = (2 * L * Λ) / lP := by ring
-    rw [h, div_le_iff₀ hlP0]
-    nlinarith [mul_le_mul_of_nonneg_left hlP (by linarith : (0 : ℝ) ≤ L)]
-  have hge1 : 1 ≤ Real.exp K2 := Real.one_le_exp hK0
-  have hKe : K2 ≤ Real.exp K2 := by linarith [Real.add_one_le_exp K2]
-  have hHK : H' * K2 ≤ 4 * Real.exp K2 * Real.exp K2 :=
-    mul_le_mul hH' hKe hK0 (by positivity)
-  have h11 : 1 * 1 ≤ Real.exp K2 * Real.exp K2 := mul_le_mul hge1 hge1 zero_le_one (by linarith)
-  have hc : card ≤ 5 * Real.exp (2 * K2) := by
-    rw [two_mul, Real.exp_add]; nlinarith
-  have hstep : card * (840 * VJ ^ 2 * Real.exp (2 * (L / lP) * Λ))
-        * Real.exp (L * (1 - 2 * (1 / 12)))
-      ≤ (5 * Real.exp (2 * K2)) * (840 * Real.exp K2 * Real.exp (L / 100))
-        * Real.exp (L * (1 - 2 * (1 / 12))) := by
-    gcongr
-  have hexp : (5 * Real.exp (2 * K2)) * (840 * Real.exp K2 * Real.exp (L / 100))
-        * Real.exp (L * (1 - 2 * (1 / 12)))
-      = 4200 * Real.exp (2 * K2 + K2 + L / 100 + L * (1 - 2 * (1 / 12))) := by
-    rw [Real.exp_add, Real.exp_add, Real.exp_add]; ring
-  have hgap :
-      4200 ≤ Real.exp (L + -v / H - (2 * K2 + K2 + L / 100 + L * (1 - 2 * (1 / 12)))) := by
-    have h := Real.add_one_le_exp (L + -v / H - (2 * K2 + K2 + L / 100 + L * (1 - 2 * (1 / 12))))
-    have hv' : -v / H = -(v / H) := neg_div H v
-    rw [hv'] at h ⊢
-    linarith
-  calc _ ≤ _ := hstep
-    _ = 4200 * Real.exp (2 * K2 + K2 + L / 100 + L * (1 - 2 * (1 / 12))) := hexp
-    _ ≤ Real.exp (L + -v / H - (2 * K2 + K2 + L / 100 + L * (1 - 2 * (1 / 12))))
-          * Real.exp (2 * K2 + K2 + L / 100 + L * (1 - 2 * (1 / 12))) := by gcongr
-    _ = Real.exp L * Real.exp (-v / H) := by
-        rw [← Real.exp_add, ← Real.exp_add]; congr 1; ring
-
 /-! ## The door conjuncts at the linear point -/
 
 theorem w474L_c14 : (calQK (AdoorL w474LM) (3072 * w474LM) w474LM 2 ≤ w474Xd) := by
@@ -343,7 +303,7 @@ theorem w474L_c35 : (∀ v ∈ ramI (H83 wX theta293) wP wQ, thinBundleG wX wLVJ
   rw [Real.rpow_def_of_pos hX0]
   unfold thinBundleG ramRbot
   rw [show ((w474Xd : ℕ) : ℝ) = Real.exp (Real.log wX) from (Real.exp_log hX0).symm]
-  exact w474L_c35_core (ramI_card_le _ _ _ (mul_nonneg hH'0 (Real.log_natCast_nonneg _))) hH'
+  exact w474Door_c35_core (ramI_card_le _ _ _ (mul_nonneg hH'0 (Real.log_natCast_nonneg _))) hH'
     (Real.log_natCast_nonneg _)
     w474L_K2_le w474L_VJ_sq (by linarith) (by linarith)
     (by linarith [w474L_logP2]) hvH

@@ -386,7 +386,7 @@ The page carried no docstring. -/
 
 ⟦XY debt lane, family 27 (2026-09-30)⟧
 `s13CapGrid_twoj_le_H_LH {h : ℕ} (_hh : 0 < h) (_hh7 : Real.log (h : ℝ) ≤ 7)
-{R : ChowlaRegime} … : 2 ^ j ≤ H` stood here.  It is `s13CapGrid_twoj_le_H_LH_b9` (in the
+{R : ChowlaRegime} … : 2 ^ j ≤ H` stood here.  It is `capfloor_twoj_le_H_LH_b9` (in the
 ⟦§5 — β W1 E2⟧ section below) with the hypothesis strengthened: the two statements differ in that
 ONE binder, `log h ≤ 7` against `log h ≤ 9`, and are token-identical elsewhere, so the twin implies
 it by `linarith` — kernel-checked from the retired statement's own bytes before the removal was
@@ -546,7 +546,8 @@ RE-DERIVATION, sixteen lines removed and sixteen added.  The page spent `h ≤ 1
 `log H ≤ √H/2` (`capfloor_logH_le_half_sqrt`), reading `h ≤ 1096` from
 `Salt.Entropy.Chowla.h_le_1096_of_log_le_seven`, called by its full name; the twin spends
 `h ≤ 8103 ≤ 3^12 = 531441` off `log H ≤ √H/3` (`capfloor_logH_le_third_sqrt`), reading `h ≤ 8103`
-from `h_le_8103_of_hh9`.  Through `√H ≤ μ` the bound on `log H` is `μ/2` in the page and `μ/3` in
+from `Entropy.Chowla.h_le_8103_of_log_le_nine`.  Through `√H ≤ μ` the bound on `log H` is `μ/2` in
+the page and `μ/3` in
 the twin.  The local facts that carry those numerals are renamed with them: `hhalf` to `hthird`,
 `hhalfmu` to `hthirdmu`, `hh1096N` to `hh8103N`, `hh1096` to `hh8103`.  The call of the supplier
 `s13CapGrid_mu_lo_LH` is swapped for the `_b9` twin's.  After these substitutions the two bodies are
@@ -1765,23 +1766,6 @@ theorem s13CapGrid_Q2_reg_LH_gk_b9 {h : ℕ} (_hh : 0 < h) (_hh9 : Real.log (h :
       ≤ Real.sqrt (Real.log (((A + s : ℕ)) : ℝ)) :=
   (s13_doorRowZeroBase_five_L_gk K hM hblock hb.2.2.2.2.2.2.1).2.1
 
-/-- `s13CapGrid_twoj_le_H_LH` at `log h ≤ 9` (the former `s13CapGrid_twoj_le_H_LH`, at `log h ≤ 7`,
-retired into this, 2026-09-30) — TRANSPORT.  BODY: the retired page's, byte for byte (its note
-stands above, in §3). -/
-theorem s13CapGrid_twoj_le_H_LH_b9 {h : ℕ} (_hh : 0 < h) (_hh9 : Real.log (h : ℝ) ≤ 9)
-    {R : ChowlaRegime} {M H L q j A s : ℕ}
-    (hb : SocketBaseLH h R M H L q j A s) : 2 ^ j ≤ H := by
-  have hjL : j ≤ Nat.log 2 L := hb.2.2.2.2.2.1
-  have hLH : L ≤ H := hb.2.2.1
-  have hH : 4000000 ≤ H := le_trans R.hHlo_floor hb.1
-  rcases Nat.eq_zero_or_pos L with hL0 | hLpos
-  · subst hL0
-    have hj : j = 0 := by simpa using hjL
-    subst hj
-    simpa using (by omega : 1 ≤ H)
-  · exact le_trans (le_trans (Nat.pow_le_pow_right (by norm_num) hjL)
-      (Nat.pow_log_le_self 2 (by omega))) hLH
-
 /-- `s13CapGrid_mu_lo_LH` at `log h ≤ 9` (the former `s13CapGrid_mu_lo_LH`, at `log h ≤ 7`, retired
 into this, 2026-10-08) — SUPPLIER-SWAP (`s13_socketBase_logA_ge_sqrt_LH_b9`).  BODY: the retired
 page's, with one line changed (its note stands above, in §3). -/
@@ -2033,7 +2017,8 @@ retired into this, 2026-09-30) — the RE-DERIVATION (freeze v1.1 §5.1 (b)).  T
 spends `h ≤ 1096 ≤ 2^12 = 4096` off `log H ≤ √H/2`; at `h ≤ 8103` that is a wall
 (`8103/4096 = 1.978`).  The route: `capfloor_logH_le_third_sqrt` gives `log H ≤ √H/3`, so the factor
 is `3^12 = 531441 ≥ 8103` (×65.6) and the step reads `8103·(x/531441) ≤ x`; `h ≤ 8103` is
-`h_le_8103_of_hh9`.  **The conclusion `q ≤ μ^12` is UNCHANGED** — every other step is the source's
+`Entropy.Chowla.h_le_8103_of_log_le_nine`.  **The conclusion `q ≤ μ^12` is UNCHANGED** — every other
+step is the source's
 (the retired page's; its note stands above, in §3). -/
 theorem s13CapGrid_q_logX_LH_b9 {h : ℕ} (hh : 0 < h) (hh9 : Real.log (h : ℝ) ≤ 9)
     {R : ChowlaRegime} {M H L q j A s : ℕ}
@@ -2056,7 +2041,7 @@ theorem s13CapGrid_q_logX_LH_b9 {h : ℕ} (hh : 0 < h) (hh9 : Real.log (h : ℝ)
   have hsplit : (Real.log (((A + s : ℕ)) : ℝ) / 3) ^ (12 : ℕ)
       = Real.log (((A + s : ℕ)) : ℝ) ^ (12 : ℕ) / 531441 := by ring
   have hmupow : (0 : ℝ) ≤ Real.log (((A + s : ℕ)) : ℝ) ^ (12 : ℕ) := by positivity
-  have hh8103N : h ≤ 8103 := h_le_8103_of_hh9 hh hh9
+  have hh8103N : h ≤ 8103 := Entropy.Chowla.h_le_8103_of_log_le_nine hh hh9
   have hh8103 : (h : ℝ) ≤ 8103 := by exact_mod_cast hh8103N
   have hh0 : (0 : ℝ) ≤ (h : ℝ) := by positivity
   rw [harc] at hq
@@ -2132,7 +2117,7 @@ theorem s13CapGrid_logqT_L_LH_b9 {h : ℕ} (hh : 0 < h) (hh9 : Real.log (h : ℝ
   linarith
 
 /-- `s13CapGrid_logTann_lo_LH` at `log h ≤ 9` (the former `s13CapGrid_logTann_lo_LH`, at
-`log h ≤ 7`, retired into this, 2026-09-30) — SUPPLIER-SWAP (`s13CapGrid_twoj_le_H_LH_b9`,
+`log h ≤ 7`, retired into this, 2026-09-30) — SUPPLIER-SWAP (`capfloor_twoj_le_H_LH_b9`,
 `s13CapGrid_Lambda_sharp_LH_b9`).  BODY: the retired page's, with two lines changed (its note stands
 above, in §3). -/
 theorem s13CapGrid_logTann_lo_LH_b9 {h : ℕ} (hh : 0 < h) (hh9 : Real.log (h : ℝ) ≤ 9)
@@ -2149,7 +2134,7 @@ theorem s13CapGrid_logTann_lo_LH_b9 {h : ℕ} (hh : 0 < h) (hh9 : Real.log (h : 
   have hHR : (4000000 : ℝ) ≤ (H : ℝ) := by exact_mod_cast hH4
   have hpow0 : (0 : ℝ) < ((2 ^ j : ℕ) : ℝ) := by positivity
   have h2j : ((2 ^ j : ℕ) : ℝ) ≤ (H : ℝ) := by
-    exact_mod_cast s13CapGrid_twoj_le_H_LH_b9 hh hh9 hb
+    exact_mod_cast capfloor_twoj_le_H_LH_b9 hh hh9 hb
   have hdiv : (((A + s : ℕ)) : ℝ) / (H : ℝ) ≤ (((A + s : ℕ)) : ℝ) / ((2 ^ j : ℕ) : ℝ) :=
     div_le_div_of_nonneg_left (by linarith) hpow0 h2j
   have hdiv0 : (0 : ℝ) < (((A + s : ℕ)) : ℝ) / (H : ℝ) := by positivity

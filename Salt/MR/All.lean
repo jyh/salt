@@ -7386,9 +7386,9 @@ and at that `A` the riders are theorems.  What survives: `hband`, the two socket
   Salt.MR.logChowla2_ineffective
 
 /-! ⟦THE BAND WINDOW — THE LAST OUTER HYPOTHESIS, DISSOLVED⟧
-(`FlatFloorBump` §2b, `S16Uniform` §9, 2026-08-02).
+(`FlatFloorBump` §2b, `S16Uniform` §9, 2026-08-02; for `22 661`, witness ERRATA W10).
 
-CMU-HUNT traced the band-lane constant to its leaves: EFFECTIVE, but `log Cband ≈ 22 661`
+CMU-HUNT traced the band-lane constant to its leaves: EFFECTIVE, but `log Cband ≳ 22 661`
 against a rider that asks `40`.  The `40` is spent at ONE place — the graded twin's `Mfl`
 floor, charged against the numeral pin `2^355` — and the door modulus `flatDoorM A` grows
 without bound in a constant the terminal quantifies SYMBOLICALLY.  So the rider is not a
@@ -7539,7 +7539,7 @@ must be re-cut — a design ruling, named with the arithmetic that forces it. -/
 `RegisterSupply` §4 closed the only anchor-reading and the only character-reading binder of
 ⟦RULING 9⟧'s co-factor supplier and STOPPED on the bulk — the ~35 anchor-blind binders of
 `CaseAWide.m4_supplier_complete`, carried and never discharged at either door
-(`M4RowLinear.DoorRowCarried_L_gk`, :5799).  `CofactorBulk` instantiates them end-to-end at
+(`M4RowLinear.DoorRowCarried_L_gk`, :4349).  `CofactorBulk` instantiates them end-to-end at
 `Pseq := calP (AdoorL M) (s13GK K M)`, `Qseq := calQK (AdoorL M) (s13GK K M) M`, `J := 2`,
 `Ps := 1`, `X := A+s`, `H := H₈₃(X, θ₂₉₃)`, `P/Q := s13BandP/Q (A+s)`, `Tann := 2T`, and lands
 the predicate `S16CofactorSupply_L_gk` from a NAMED seventeen-conjunct register — every one of
@@ -7911,7 +7911,7 @@ cushion added as the ONE new inner hypothesis.  Outer: nothing.  Inner: `cs`, `T
 `RiderTrace` did this for `cs` and `T₀`; `V7A` does it for `v6`'s third numeric rider,
 `e^{-100} ≤ Ks`.
 
-⟦THE TRACE⟧ `Ks` is minted at ONE site — `PortAssembly.siegel_real_carve (:1180)`, as
+⟦THE TRACE⟧ `Ks` is minted at ONE site — `PortAssembly.siegel_real_carve (:1211)`, as
 `Ks = 10^8 · min(min(Cs, c₀/32), 1/2)` — and travels to `v6` through nine pass-throughs
 (`NumeralKq:177 → :314 → :497 → RegisterCompose:54 → :119 → :166 → :204 → :322`).  Of the two
 leaves, `c₀` is EFFECTIVE (`NumeralKq.zero_free_region_all'_bounded:125` pins `1/126848 ≤ c₀`,
@@ -8542,7 +8542,6 @@ open Salt.Tactic in
   Salt.MR.mrtA3_T0_exponent
   Salt.MR.integral_inv_one_add_sq_le_one
   Salt.MR.mrtA7_factors_same_norm
-  Salt.MR.mrtA6_at_centre
   Salt.MR.mrtT0_subset_Icc
   Salt.MR.mrtT0_Icc_length
   Salt.MR.integral_inv_one_sub_sq_le_one
@@ -8552,7 +8551,6 @@ open Salt.Tactic in
   Salt.MR.mrtA3_T0_setIntegral_bound
   Salt.MR.measurableSet_mrtT0
   Salt.MR.mrtT0_mono_T
-  Salt.MR.mrtA3_T0_bound_of_A6
   Salt.MR.dpolyA_eq_dpolyS
   Salt.MR.dpolyA_l2_mvt
   Salt.MR.dpolyA_l2_mvt_Icc
@@ -8568,7 +8566,6 @@ open Salt.Tactic in
   Salt.MR.measurableSet_mrtT1
   Salt.MR.mrtT1_subset_Icc
   Salt.MR.integral_sq_le_of_pointwise_on_mrtT1
-  Salt.MR.mrtA3_band_bound_of_A6
   Salt.MR.bridge_side_conditions_of_mrtA3_hyps
   Salt.MR.mrtA3_ambient_excludes_degeneracies
   Salt.MR.mrtA3_first_term_of_Pseq1_zero
@@ -8601,7 +8598,6 @@ open Salt.Tactic in
   Salt.MR.theta_lift_grade_at_log_two_still_weaker
   Salt.MR.b4_grade_cannot_reach_a6_from_head
   Salt.MR.grade_cannot_reach_fiftieth_under_sigma_wall
-  Salt.MR.mrtPropA3_in_bridge_shape
   Salt.MR.mrtA6_inner_eq_sifted
   Salt.MR.mrtA6_F_sifted
   Salt.MR.renormalise_hyx_of_mrtT0
@@ -9187,7 +9183,7 @@ terminal's lane, in `¬ Fails` form, at shift `h`.  Composed from the landed doo
 (`Salt/Entropy/Chowla/HloExportFlatH.lean:211`).
 
 ⭐ THE WAVE'S FINDING, AND IT IS A COUNT THAT WENT DOWN.  The commission priced part (iii) as
-`h`-twins of `HloExportMRFlatRoot.m4_exit_socket_split_sq_arc_flatRoot` (`:70`) and
+`h`-twins of `HloExportMRFlatRoot.m4_exit_socket_split_sq_arc_flatRoot` (`:72`) and
 `S16FlatTerminalLinear.m4_doorL2_close_split_sq_gk_flatRoot_L`.  NEITHER IS NEEDED.
 Those two exist at `h = 1` because the `h = 1` register is built in the SPLIT form
 (`a`/`e`, `Bsieve`/`Binsert`) and must be walked back to a door: the socket UNFOLDS
@@ -9261,7 +9257,6 @@ Nothing bears on twin primes: every object is conditional exactly where its `h =
   Salt.MR.s16_audit_neglog_rho_le_417_h
   Salt.MR.xt_log_inv_rho_le_scaled
   Salt.MR.s15Arm_log_le_scaled
-  Salt.MR.h_le_1096_of_hh7
   Salt.MR.s15_sel''_L_gk_witness_flat_bumped_win_h
 
 /-! ⟦THE SECOND SUBSTRATE AT SHIFT `h` — WAVE H2a WORDS 3–6⟧ (`S16FlatTerminalLinear` ·
@@ -10233,13 +10228,12 @@ pages into their twins here, noted in place; 2026-10-09: family 46 retired
 into their twins here, noted in place).  Each twin is its source's statement and body with ONLY the
 freeze's rule-2 raises — shift cap `log h ≤ 7 ↦ ≤ 9`, `1096 ↦ 8103`, the census's in-body literal
 `7 ↦ 9` in `hlog'`, `e^18 ↦ e^20` in the `p²` row — every derived cap-dependent supplier replaced by
-its twin, and no hypothesis added.  The MR converter `h_le_8103_of_hh9` is new (`e^9 = 8103.08`,
+its twin, and no hypothesis added.  The MR converter `h_le_8103_of_hh9` was new (`e^9 = 8103.08`,
 sharp); four sibling mints differ from their sources only in the named literal
 (`capfloor_logH_le_third_sqrt` `/2 ↦ /3`, `capeps_Pbig_h_e20`, `capfloor_lam_core_h_232`,
 `capfloor_floor3_numeric_h_10`).  Nothing here bears on twin primes.  18 obligations, 18 landed. -/
 open Salt.Tactic in
 #audit_axioms Salt.MR.capfloor_logH_le_third_sqrt
-  Salt.MR.h_le_8103_of_hh9
   Salt.MR.s13_band_qfit_h_b9
   Salt.MR.s13_socketBase_logA_ge_sqrt_LH_b9
   Salt.MR.s13_socketBase_loglogA_sharp_LH_b9
@@ -10252,7 +10246,6 @@ open Salt.Tactic in
   Salt.MR.capfloor_logq_le_LH_b9
   Salt.MR.capfloor_twoj_le_H_LH_b9
   Salt.MR.s13CapGrid_Q2_reg_LH_gk_b9
-  Salt.MR.s13CapGrid_twoj_le_H_LH_b9
   Salt.MR.capeps_row_p2_h_b9
   Salt.MR.capfloor_core_LH_b9
   Salt.MR.s13CapGrid_mu_lo_LH_b9
@@ -10448,7 +10441,8 @@ family 44 re-pointed the seven consumers of `s15_gRows_const_at_socket_flat_door
 retired that page into its twin here, noted where it stood).  Each twin is its source's statement
 and body with ONLY the shift-cap raise `log h ≤ 7 ↦ ≤ 9` (signatures diffed against their sources),
 every derived supplier replaced by its W1 / F1 / F2 twin, and no hypothesis added.  Named numerals:
-`capfloor_floor4_sharp_LH_b9` spends `h ≤ 8103 ≤ 10^21` through `h_le_8103_of_hh9` (was `h ≤ 1096`);
+`capfloor_floor4_sharp_LH_b9` spends `h ≤ 8103 ≤ 10^21` through `h_le_8103_of_log_le_nine` (was
+`h ≤ 1096`);
 `cofkR_cofactorSupply_L_gk_rated_h_b9` takes `cofkL_mu_floor_h_b9`'s `−32` at its four sites
 (`hmuF`, `hthrLL`, `hthr14`, `h2`; was `28`), binding step `c ≤ 100` at margin 0.4533.  Nothing here
 bears on twin primes.  16 obligations, 16 landed. -/
@@ -11209,7 +11203,6 @@ open Salt.Tactic in
   Salt.MR.s13CapGrid_q_logX_LH_L
   Salt.MR.s13CapGrid_logqT_L_LH_L
   Salt.MR.s13CapGrid_Q2_reg_LH_gk_L
-  Salt.MR.s13CapGrid_twoj_le_H_LH_L
   Salt.MR.s13CapGrid_logTann_lo_LH_L
   Salt.MR.s13CapGrid_Tann_one_LH_L
   Salt.MR.s13CapGrid_BT_LH_L

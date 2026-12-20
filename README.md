@@ -74,6 +74,9 @@ binder (`N7Exit` itself stays open), and says nothing about twin primes.
   `cert54` (`SaltC1/Cert54/Forms.lean`), whose axioms `.github/workflows/c1_certificates.yml` audits.
 - Statements are reviewed by humans; proofs are reviewed by the kernel. This is
   what makes large-scale AI-generated proof work safe to accept.
+- A sha cited as `seat` or `seat record` (in a docstring or a doc) names an object in
+  the sessions' private record repository, which is not public. It is a provenance
+  pointer: no Lean statement depends on it.
 
 ## Development
 
@@ -82,7 +85,7 @@ binder (`N7Exit` itself stays open), and says nothing about twin primes.
 curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
 lake exe cache get   # download precompiled mathlib (~7 GB)
 
-# build (kernel-checks everything)
+# build (kernel-checks every module under Salt/; SaltC1 has its own workflow, see Trust policy)
 lake build
 ```
 

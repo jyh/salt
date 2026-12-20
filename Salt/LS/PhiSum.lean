@@ -266,7 +266,7 @@ theorem sum_inv_totient_le (Q : ℕ) (hQ : 1 ≤ Q) :
     _ ≤ (1 + Real.log Q) * 4 := mul_le_mul_of_nonneg_left h4 hlogQ
     _ = 4 * (1 + Real.log Q) := by ring
 
-/-- **The composed corollary consumed by L8.4 (BDH).** Discharging the `hphi`
+/-- **The composed corollary consumed by L8.4 (`bdh`).** Discharging the `hphi`
 hypothesis of `Salt.LS.sum_inv_totient_dvd_le` with `sum_inv_totient_le`. -/
 theorem sum_inv_totient_dvd_le' {f Q : ℕ} (hf : 1 ≤ f) (hQ : 1 ≤ Q) :
     ∑ q ∈ (Finset.Icc 1 Q).filter (f ∣ ·), (1 / (Nat.totient q : ℝ))

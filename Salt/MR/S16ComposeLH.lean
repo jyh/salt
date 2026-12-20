@@ -2888,7 +2888,8 @@ set_option maxHeartbeats 800000 in
 /-- The former `capfloor_floor4_sharp_LH` (retired into this, 2026-09-28)
 at `log h ≤ 9` (`capfloor_floor4_sharp_LH_b9`) — NUMERAL-LIFT
 (`capfloor_core_LH_b9`, `capfloor_muLambda_LH_b9`). The inflation step spends `h ≤ 8103 ≤ 10^21 ≤
-log H` (`h_le_8103_of_hh9`; the source spent `h ≤ 1096` from `h_le_1096_of_log_le_seven`) — census
+log H` (`h_le_8103_of_log_le_nine`; the source spent `h ≤
+1096` from `h_le_1096_of_log_le_seven`) — census
 band 2 row 5.
 BODY: the retired page's, with five lines changed (its note stands above). -/
 theorem capfloor_floor4_sharp_LH_b9 {h : ℕ} (hh : 0 < h) (hh9 : Real.log (h : ℝ) ≤ 9)
@@ -2907,7 +2908,7 @@ theorem capfloor_floor4_sharp_LH_b9 {h : ℕ} (hh : 0 < h) (hh9 : Real.log (h : 
   have hnum1 : (1 : ℝ) ≤ (10 : ℝ) ^ (21 : ℕ) := by norm_num
   have hv1 : (1 : ℝ) ≤ Real.log (H : ℝ) := by linarith
   -- ⟦LHS AT THE INFLATED CAP⟧ `q ≤ h·arcDen 12 H ≤ log H ^ 13`, exactly H2c's step
-  have hh8103N : h ≤ 8103 := h_le_8103_of_hh9 hh hh9
+  have hh8103N : h ≤ 8103 := Entropy.Chowla.h_le_8103_of_log_le_nine hh hh9
   have hh8103 : (h : ℝ) ≤ 8103 := by exact_mod_cast hh8103N
   have hnum2 : (8103 : ℝ) ≤ (10 : ℝ) ^ (21 : ℕ) := by norm_num
   have hhle : (h : ℝ) ≤ Real.log (H : ℝ) := by linarith
