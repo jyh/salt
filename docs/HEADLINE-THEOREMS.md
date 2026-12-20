@@ -200,18 +200,19 @@ theorem M₂_squeeze :
         J₁ F + J₂ F ≤ 2 * Real.log 2 * I₂ F)
 ```
 
-### `Salt.TwinBar.parity_wall_unconditional`
+### `Salt.TwinBar.parity_wall_unconditional_local`
 
-The parity wall's eventual form, under a tolerance hypothesis too strong to carry it: if `Φ s ≤ s.siftedSum` for every `s` and `Φ` is `SieveAgree`-tolerant at EVERY level `D` and budget `B`, then for each `A > 0` there is a `C > 0` with `Φ (sMinus x) ≤ 2 + 2·(⌊√x⌋ + C·x·(1 + log x)/(log x)^A)` past a threshold. Tolerance at level `0` already forces `Φ s ≤ 0` at every `s` (the Rosser remainder is an empty sum there, and `s` with its weights set to zero keeps the three main-term fields), so as stated the bound needs no Möbius input and says nothing about parity. The wall's content is the per-`x` theorem `parity_wall`, which asks for tolerance at one level and budget.
+**The parity wall, with tolerance asked at one level.** For each `A > 0` there are `C > 0` and `x₀`, chosen before the certificate, such that for `x ≥ x₀` every `Φ` with `Φ s ≤ s.siftedSum` for every `s` that is `SieveAgree`-tolerant at level `⌊√x⌋` and budget `B = ⌊√x⌋ + C·x·(1 + log x)/(log x)^A` satisfies `Φ (sMinus x) ≤ 2 + 2B`; no analytic hypothesis is left. Unlike the form above, this class is not emptied: `exists_local_certificate_pos_at_sMinus` gives a member equal to `min((sMinus x).siftedSum, 2B) > 0` at `sMinus x`, so the cap is attained within `2`. Cite it with `A > 2`, where `B` is of lower order than `x/log x` and so, for large `x`, than the sifted sum `2(π(x) − π(⌊√x⌋))` at `sMinus x`. It is not a statement about twin primes.
 
-`Salt/TwinBar/WallUnconditional.lean:43` · commit `fd504be3` · 2026-07-16 · ledger `Salt/TwinBar/All.lean:93`
+`Salt/TwinBar/WallLocal.lean:132` · commit `ede791fe` · 2026-12-18 · ledger `Salt/TwinBar/WallLocal.lean:357`
 
 ```lean
-theorem parity_wall_unconditional (A : ℝ) (hA : 0 < A)
-    (Φ : BoundingSieve → ℝ)
-    (htol : ∀ (D : ℕ) (B : ℝ), ∀ s t, SieveAgree s t D B → |Φ s - Φ t| ≤ 2 * B)
-    (hcert : ∀ s, Φ s ≤ s.siftedSum) :
-    ∃ (C : ℝ) (x₀ : ℕ), 0 < C ∧ ∀ x : ℕ, x₀ ≤ x →
+theorem parity_wall_unconditional_local (A : ℝ) (hA : 0 < A) :
+    ∃ (C : ℝ) (x₀ : ℕ), 0 < C ∧ ∀ x : ℕ, x₀ ≤ x → ∀ Φ : BoundingSieve → ℝ,
+      (∀ s t, SieveAgree s t (Nat.sqrt x)
+          ((Nat.sqrt x : ℝ) + C * x * (1 + Real.log x) / (Real.log x) ^ A) →
+        |Φ s - Φ t| ≤ 2 * ((Nat.sqrt x : ℝ) + C * x * (1 + Real.log x) / (Real.log x) ^ A)) →
+      (∀ s, Φ s ≤ s.siftedSum) →
       Φ (sMinus x)
         ≤ 2 + 2 * ((Nat.sqrt x : ℝ) + C * x * (1 + Real.log x) / (Real.log x) ^ A)
 ```
@@ -235,7 +236,7 @@ Built at commit `bacf898591` on 2026-11-23; audit log sha256 `3adf79676d0efc69`,
 
 - build line (the 15 defining modules, rebuilt before the audit): `saltbuild EXIT=0` · tagged errors 0 · files git status lists 0->0
 - audit log: `saltbuild EXIT=0` · tagged errors 0 · files git status lists 0->0
-- 16 of 16 theorems print only `Classical.choice, Quot.sound, propext` (or a subset)
+- 15 of 16 theorems print only `Classical.choice, Quot.sound, propext` (or a subset)
 - imported control `Lean.reduceBool`: `Lean.trustCompiler`
 
 To re-take it: `python3 scripts/headline_theorems.py --audit-file ScratchHeadlineAudit.lean`, then `../saltbuild.sh $(python3 scripts/headline_theorems.py --build-targets) > build.log 2>&1`, then `../saltbuild.sh ScratchHeadlineAudit.lean > audit.log 2>&1`, then `python3 scripts/headline_theorems.py --receipt build.log audit.log` and regenerate this page.
