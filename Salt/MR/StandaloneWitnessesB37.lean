@@ -490,6 +490,20 @@ theorem s16BaseScaleCapL_gk_witness :
     mul_le_mul_of_nonneg_left hl2 hT0
   linarith
 
+/-! ## Two witnesses used (the vacuity gate's Tier B) -/
+
+/-- `piLevel_witness` USED at `A = 1`: its one hypothesis, `0 < A`, holds there. The use shows
+that the hypothesis is satisfiable, and nothing more. -/
+theorem piLevel_witness_at : type_of% (piLevel_witness 1 one_pos) :=
+  piLevel_witness 1 one_pos
+
+/-- `analyticFrontier_witness` USED by its consumer `bounded_gaps_from_eh`. Its hypotheses
+include `EH (1 / 2)`, which nothing in the corpus proves, so no point meets them all; this use
+composes the witness into the theorem that reads `AnalyticFrontier`, and says nothing about
+whether `EH (1 / 2)` holds. -/
+theorem analyticFrontier_witness_at : BoundedGapsFromEH :=
+  Salt.Maynard.bounded_gaps_from_eh analyticFrontier_witness
+
 end Salt.MR
 
 #audit_axioms Salt.MR.seqDiscrepancy_prime_le_maxDiscrepancy Salt.MR.piLevel_witness
@@ -498,3 +512,4 @@ end Salt.MR
   Salt.MR.isTsw_witness Salt.MR.primeSupply_const_le_two_hundred
   Salt.MR.analyticFrontier_witness Salt.MR.pocketSocket3_witness Salt.MR.pocketSocket_witness
   Salt.MR.pocketSocket3Gen_witness Salt.MR.s16BaseScaleCapL_gk_witness
+  Salt.MR.piLevel_witness_at Salt.MR.analyticFrontier_witness_at
