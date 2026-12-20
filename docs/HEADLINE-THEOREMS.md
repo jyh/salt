@@ -14,7 +14,7 @@ The landed top-level results of this repository, one theorem each. Each statemen
 
 **Brun's theorem**: the sum of reciprocals of the twin primes converges.
 
-`Salt/Brun/N6.lean:231` · commit `9091e405` · 2026-07-07 · ledger `scripts/blueprint_lint.py:57 (HEADLINERS)`
+`Salt/Brun/N6.lean:231` · commit `9091e405` · 2026-07-07 · ledger `scripts/blueprint_lint.py:60 (HEADLINERS)`
 
 ```lean
 theorem N6_2 : BrunStatement
@@ -202,7 +202,7 @@ theorem M₂_squeeze :
 
 ### `Salt.TwinBar.parity_wall_unconditional`
 
-**The effective parity wall, UNCONDITIONAL** — `parity_wall_effective` with its `LambdaSummatory` slot discharged by `mmuRate_holds`.
+The parity wall's eventual form, under a tolerance hypothesis too strong to carry it: if `Φ s ≤ s.siftedSum` for every `s` and `Φ` is `SieveAgree`-tolerant at EVERY level `D` and budget `B`, then for each `A > 0` there is a `C > 0` with `Φ (sMinus x) ≤ 2 + 2·(⌊√x⌋ + C·x·(1 + log x)/(log x)^A)` past a threshold. Tolerance at level `0` already forces `Φ s ≤ 0` at every `s` (the Rosser remainder is an empty sum there, and `s` with its weights set to zero keeps the three main-term fields), so as stated the bound needs no Möbius input and says nothing about parity. The wall's content is the per-`x` theorem `parity_wall`, which asks for tolerance at one level and budget.
 
 `Salt/TwinBar/WallUnconditional.lean:43` · commit `fd504be3` · 2026-07-16 · ledger `Salt/TwinBar/All.lean:93`
 
