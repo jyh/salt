@@ -103,8 +103,8 @@ data into `b(m) = ∑_{c∣m,c>V}Λc` rather than the node prose's `Λ(c)`);
 `∑_{V<n≤x} Λ(n) f(n) = TypeI₁ − TypeI₂ + TypeII`) and the character reduction
 **`psiChi_sub_head_eq`** with head bound `norm_head_le` (`‖head‖ ≤ V·log V`)
 and multiplicativity `chi_cast_mul`).
-`BDH` (L8.4 — **`bdh`**, Barban–Davenport–Halberstam in the pure large-sieve
-Barban form: `∑_{q ≤ Q} ∑_{a reduced} ‖ψ(x;q,a) − ψ(x,χ₀)/φ(q)‖² ≤
+`BDH` (L8.4 — **`bdh`**, a variance bound of Barban's shape without SW, of trivial-bound order
+at `Q ≤ x` (BDH.lean's last note): `∑_{q ≤ Q} ∑_{a reduced} ‖ψ(x;q,a) − ψ(x,χ₀)/φ(q)‖² ≤
 6000·(Q·x + x²)·(log x)²` for `2 ≤ Q ≤ x`). Assembly: `variance_eq` per modulus →
 conductor descent `‖ψ(x,χ)‖² ≤ 2‖ψ(x,χ⋆)‖² + 2‖ψ(x,χ)−ψ(x,χ⋆)‖²` → the error
 piece (`Conductor` crude bound + character count `card_eq_totient`, closed by

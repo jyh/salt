@@ -1349,14 +1349,80 @@ def _self_test_inner() -> int:
     #    `return set()` leaves them ALL GREEN and silently restores the defect. Driven: a mutant
     #    that did exactly that passed the suite rc 0 before this arm existed.
     #    ⇒ A PREDICATE ARM TESTS THE PREDICATE; ONLY A LOADER ARM TESTS THE LOADER.
-    _saved_baseline = BASELINE
+    # ⛔ AND ONLY A tree_mode ARM TESTS THE LINE THAT CHANGED (2026-12-18). Putting the old `if not base
+    #    and found:` back into tree_mode, or making load_baseline always return None, or dropping the
+    #    `base is None` guard, each left the arms above green. So tree_mode itself is driven: on a planted
+    #    finding and on none with the file missing, on one with it EMPTY, and with ACCEPTED ROWS in it,
+    #    the state a repo with accepted residue runs in. Accepting everything once any row stands, printing
+    #    the red and returning 0, a loader that drops every row, and a finding matched on its file alone, on
+    #    its line alone, or on the two apart, each passed until these runs. Two rows in two files, because one
+    #    row cannot tell the pair (file, line) from its halves.
+    _saved_baseline, _saved_findings = BASELINE, tree_findings
+    _tb = tempfile.mkdtemp(prefix="ppgate-treebase-")
+
+    def _tree_run(found):
+        globals()["tree_findings"] = lambda: found
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc = tree_mode(False)
+        except TypeError as e:                   # the missing guard: None - set()
+            return f"raised TypeError: {e}", ""
+        return rc, buf.getvalue()
     try:
-        globals()["BASELINE"] = os.path.join(tempfile.mkdtemp(), "no-such-baseline.tsv")
+        globals()["BASELINE"] = os.path.join(_tb, "baseline.tsv")
         if load_baseline() is not None:
             failures.append("load_baseline must return None when the baseline file is MISSING, "
                             "never set() -- None and empty are different verdicts")
+        one = [("planted.md", "some shape", "a planted line")]
+        rc, out = _tree_run(one)
+        if rc != 1 or "NO BASELINE" not in out or "TREE RATCHET" in out:
+            failures.append(f"tree_mode, MISSING baseline and one finding, must say NO BASELINE, rc 1 (got {rc}, {out[:80]!r})")
+        rc, out = _tree_run([])
+        if rc != 0:
+            failures.append(f"tree_mode, MISSING baseline over a clean tree, must be rc 0 (got {rc}, {out[:80]!r})")
+        open(BASELINE, "w", encoding="utf-8", newline="").close()
+        rc, out = _tree_run(one)
+        if rc != 1 or "TREE RATCHET" not in out or "NO BASELINE" in out:
+            failures.append("tree_mode, EMPTY baseline and one finding, must red it as NEW, never as NO BASELINE "
+                            f"(its remedy would accept the finding), rc 1 (got {rc}, {out[:80]!r})")
+        two = one + [("other.md", "some shape", "another planted line")]
+        with open(BASELINE, "w", encoding="utf-8", newline="") as fh:
+            fh.write("# a comment\n" + "".join(f"{f}\t{line_sha(l)}\t{w}\n" for f, w, l in two))
+        rc, out = _tree_run(two)
+        if rc != 0 or "0 NEW residue" not in out:
+            failures.append(f"tree_mode, two ACCEPTED rows and their findings, must be rc 0 (got {rc}, {out[:80]!r})")
+        for what, line in (("a new line in an accepted FILE", "a new planted line"),
+                           ("an accepted LINE copied into another accepted file", one[0][2])):
+            rc, out = _tree_run(two + [("other.md", "some shape", line)])
+            if rc != 1 or "TREE RATCHET: 1 " not in out:
+                failures.append(f"tree_mode, two ACCEPTED rows and {what}, must red that one, rc 1 (got {rc}, {out[:80]!r})")
+        # an accepted line REPLACED by another leaves its file's COUNT as it was, so a match that counts per file passes
+        rc, out = _tree_run([("planted.md", "some shape", "a swapped line"), two[1]])
+        if rc != 1 or "TREE RATCHET: 1 " not in out:
+            failures.append("tree_mode, an accepted line REPLACED by another in its file, must red the new one, "
+                            f"rc 1 (got {rc}, {out[:80]!r})")
+        # THREE rows, two of them in one file, and a new line in EACH file: both are counted, and the report names those
+        # two and no accepted one. The runs above read the count alone, and never had two new lines or two rows in a file.
+        three = two + [("planted.md", "some shape", "a second planted line")]
+        fresh = [("planted.md", "some shape", "a first new line"), ("other.md", "some shape", "a second new line")]
+        with open(BASELINE, "w", encoding="utf-8", newline="") as fh:
+            fh.write("".join(f"{f}\t{line_sha(l)}\t{w}\n" for f, w, l in three))
+        rc, out = _tree_run(three + fresh)
+        if (rc != 1 or "TREE RATCHET: 2 " not in out or "\n".join(finding_lines(fresh)) not in out
+                or any(line_sha(l) in out for _, _, l in three)):
+            failures.append("tree_mode, three ACCEPTED rows and a new line in each file, must red the two new ones and "
+                            f"name no accepted one, rc 1 (got {rc}, {out[:80]!r})")
+        # and a baseline of exactly ONE row, the smallest that can be mistaken for a switch
+        with open(BASELINE, "w", encoding="utf-8", newline="") as fh:
+            fh.write(f"planted.md\t{line_sha(one[0][2])}\tsome shape\n")
+        rc, out = _tree_run(two)
+        if rc != 1 or "TREE RATCHET: 1 " not in out:
+            failures.append("tree_mode, ONE accepted row and a second finding, must red the second, "
+                            f"rc 1 (got {rc}, {out[:80]!r})")
     finally:
-        globals()["BASELINE"] = _saved_baseline
+        globals()["BASELINE"], globals()["tree_findings"] = _saved_baseline, _saved_findings
+        shutil.rmtree(_tb, ignore_errors=True)
 
     # 8. EVERY FAIL PATH NAMES ITS FINDINGS (row I(c)). The formatter is shared
     #    by construction — armed and unarmed paths all print finding_lines() —
@@ -1667,6 +1733,53 @@ def _self_test_inner() -> int:
                 elif not after.startswith(before):
                     failures.append(f"--{kind} --write-baseline must be APPEND-ONLY: the old file must be a byte "
                                     "prefix of the new one (this list does not shrink)")
+        # 12b. WHAT A REFUSAL PRINTS MUST NOT DEPEND ON THE TEXT IT REFUSED (2026-12-18): these logs are public. A list of needles was
+        #      beaten twice (by the gate's own match, a slice, upper case), so nothing here says what a leak looks like. Every mode runs for
+        #      real over TWO repositories whose private lines have one shape and one length and no word in common, and the two reports must
+        #      be the same lines once commit ids and line digests are masked. Each run must also refuse (rc 1) and NAME what it found: the
+        #      tree its files, a ratchet its commits, the delta both. Each list is MISSING, then EMPTY; the delta goes through main. A
+        #      failure names the mode and never the output. NOT SEEN: a write that goes round sys.stdout and sys.stderr, a single
+        #      character that both lines hold, and a report that only a third finding reaches.
+        q12 = os.path.join(tmp12, "q")
+        os.makedirs(q12)
+        os.chdir(q12)
+        subprocess.run(["git", "init", "-q"], check=True)
+        other12 = ["QF GIX WZ 012345678 ./" + "ver" + "so" + "/QZ/GGXW_WVKZQ/F0.TXT",
+                   "QF GIX WZ 012345678 ./" + "ver" + "so" + "/QZ/GGXW_WVKZQ/F1.TXT"]
+        for i, text in enumerate(other12):
+            with open(f"f{i}.md", "w", encoding="utf-8", newline="") as fh:
+                fh.write(text + "\n")
+            subprocess.run(["git", "add", f"f{i}.md"], check=True)
+            subprocess.run(g12 + ["commit", "-q", "-m", f"c{i} " + text], check=True)
+        if [(len(t), [w for _, w, _ in scan([("x", t)])]) for t in plant12] != [(len(t), [w for _, w, _ in scan([("x", t)])]) for t in other12]:
+            failures.append("the two planted texts must have one length and one shape, or the comparison tests nothing")
+        modes12 = {"BASELINE": "tree_mode", "HISTORY_BASELINE": "history_mode", "HIST_BASELINE": "history_mode", "MSG_BASELINE": "messages_mode"}
+        for name in sorted(n for n in globals() if n.endswith("_mode") and n not in [modes12.get(v) for v in saved12]):
+            failures.append(f"{name} is a mode this arm does not run: give it a planted finding here")
+        for var, name, how in [(v, modes12[v], h) for v in sorted(saved12) for h in ("missing", "empty")] + [("", "main", "--range")]:
+            reports12 = []
+            for repo12, texts in ((r12, plant12), (q12, other12)):
+                os.chdir(repo12)
+                ids12 = subprocess.run(["git", "rev-list", "HEAD"], capture_output=True, text=True, encoding="utf-8", check=True).stdout.split()
+                if var:
+                    globals()[var] = os.path.join(tmp12, f"{var}-{how}.tsv")
+                    if how == "empty":
+                        open(globals()[var], "w", encoding="utf-8", newline="").close()
+                argv12, buf12 = sys.argv, io.StringIO()
+                sys.argv = ["check_private_paths.py", "--range", "HEAD~1..HEAD"]
+                try:
+                    with contextlib.redirect_stdout(buf12), contextlib.redirect_stderr(buf12):
+                        rc12 = globals()[name](False) if var else main()
+                finally:
+                    sys.argv = argv12
+                out12 = buf12.getvalue()
+                need12 = {"tree_mode": ["f0.md", "f1.md"], "main": ["f1.md", ids12[0][:8]]}.get(name, [c[:8] for c in ids12])
+                if rc12 != 1 or [w for w in need12 if w not in out12]:
+                    failures.append(f"{name} ({how}) over a planted finding must refuse it and NAME it (rc {rc12})")
+                mask12 = [c[:7] + "[0-9a-f]*" for c in ids12] + [line_sha(p + t) for i, t in enumerate(texts) for p in ("", f"c{i} ")]
+                reports12.append(sorted(re.sub("|".join(mask12), "#", out12).splitlines()))
+            if reports12[0] != reports12[1]:
+                failures.append(f"{name} ({how}) must NOT print anything of the text it matched: its report changed with the text")
     finally:
         os.chdir(here12)
         globals().update(saved12)
