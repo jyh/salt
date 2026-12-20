@@ -7,7 +7,7 @@
 
 Declarations indexed: 24819 · with a proof/definition body: 24819 · direct corpus references (edges): 91672 · audited results: 9156 · corpus Prop-valued names: 703.
 
-Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited results carrying the mark: 39 (unconditional 38, conditional 1) · marked names in a producers list: 0.
+Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 59 lines of a marked class (`free`, `unread`) · declarations matched: 59 · lines matching no indexed declaration: 0 · audited results carrying the mark: 40 (unconditional 39, conditional 1) · marked names in a producers list: 0.
 
 ## Hypothesis status (Deliverable A)
 
@@ -1200,7 +1200,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | Mertens / PNT-type | 1649 | 67 | 256 |
 | Selberg/Brun sieve | 4422 | 952 | 5719 |
 
-## Free-constant statements — O114's baseline, the marked classes (58)
+## Free-constant statements — O114's baseline, the marked classes (59)
 
 Every declaration that a line of `scripts/free_constants_baseline.tsv` of a marked class names, by path and name. Each is a theorem whose real constant is chosen after its variables (class `free`), or one the nested rule lists and no person has read yet (class `unread`). Read the statement before citing one as a bound.
 
@@ -1224,6 +1224,7 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.HB.S2_sub_S3_window` | free | — (not an audited result) | — | Salt/HB/StarWindow.lean:393 |
 | `Salt.HB.hstar_honestWindow` | free | — (not an audited result) | — | Salt/HB/StarWindow.lean:422 |
 | `Salt.HB.hstar_window` | free | unconditional·free-constant | 1 | Salt/HB/StarWindow.lean:288 |
+| `Salt.HB.psiDefect_norm_le_rangeA` | free | unconditional·free-constant | 0 | Salt/HB/Lemma7EF.lean:760 |
 | `Salt.MR.T1_head_supplied_joint` | free | unconditional·free-constant | 0 | Salt/MR/HExit.lean:1426 |
 | `Salt.MR.T1_head_wire` | free | unconditional·free-constant | 1 | Salt/MR/HExit.lean:899 |
 | `Salt.MR.crossKer_grade_decayed` | free | unconditional·free-constant | 0 | Salt/MR/HeadGrade.lean:2271 |

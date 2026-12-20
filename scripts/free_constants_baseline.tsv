@@ -41,7 +41,8 @@ Salt/Goldbach/A2W.lean::goldA2_hBVagg_W	last	free
 Salt/Goldbach/CountFinal.lean::goldTripleSum_le_cbar_final	last	free
 Salt/HB/CrownTheorem1.lean::hbEulerLog_tendsto	last	ordinary
 Salt/HB/Lemma7EF.lean::psiDefect_norm_le_of_ef	last	ordinary
-Salt/HB/Lemma7EF.lean::psiDefect_norm_le_rangeA	nested	ordinary
+# kernel: free by its witness alone, Salt/HB/RangeAWitnesses.lean::psiDefect_norm_le_rangeA_isFree
+Salt/HB/Lemma7EF.lean::psiDefect_norm_le_rangeA	nested	free
 # kernel: free by its witness alone, Salt/HB/FreeWitnesses.lean::S2_sub_S3_honestWindow_isFree
 Salt/HB/StarWindow.lean::S2_sub_S3_honestWindow	last	free
 # kernel: free by its witness alone, Salt/HB/FreeWitnesses.lean::S2_sub_S3_window_isFree
@@ -122,6 +123,7 @@ Salt/Maynard/Endgame.lean::S1_upper_A1	last	free
 # kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_upper_tensor_isFree
 Salt/Maynard/Endgame.lean::S1_upper_tensor	last	free
 Salt/Maynard/Endgame.lean::s2CompatFormM_ge_cheb	last	free
+# kernel: free by its witness alone, Salt/Maynard/EndgameWitnesses.lean::s2CompatFormM_ge_sixteenth_isFree
 Salt/Maynard/Endgame.lean::s2CompatFormM_ge_sixteenth	last	free
 # kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::abs_mainSum_le_isFree
 Salt/Maynard/Lemma53.lean::abs_mainSum_le	last	free
