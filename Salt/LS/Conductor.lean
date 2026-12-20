@@ -10,7 +10,7 @@ import Salt.LS.PsiDefs
 # L8.1 — conductor descent (BDH toolkit)
 
 Design: `docs/blueprints/largesieve.md`, node L8.1. The toolkit that node L8.4
-(Barban–Davenport–Halberstam) consumes to pass from sums over **all** Dirichlet
+(`bdh`, a variance bound of Barban's shape) consumes to pass from sums over **all** Dirichlet
 characters `χ mod q` to sums over **primitive** characters `χ⋆ mod f` where
 `f = conductor χ ∣ q`, tracking the `q/φ(q)` bookkeeping. Three pieces:
 
