@@ -232,11 +232,11 @@ theorem jacobian_conjecture_counterexample :
 
 ## Receipt
 
-Built at commit `bacf898591` on 2026-11-23; audit log sha256 `3adf79676d0efc69`, build log sha256 `101f2d8c7a47b0a1`.
+Built at commit `8302c16e67` on 2026-12-20; audit log sha256 `961eb56b49a9d5d4`, build log sha256 `e4a63cf3c7004614`.
 
 - build line (the 15 defining modules, rebuilt before the audit): `saltbuild EXIT=0` · tagged errors 0 · files git status lists 0->0
 - audit log: `saltbuild EXIT=0` · tagged errors 0 · files git status lists 0->0
-- 15 of 16 theorems print only `Classical.choice, Quot.sound, propext` (or a subset)
+- 16 of 16 theorems print only `Classical.choice, Quot.sound, propext` (or a subset)
 - imported control `Lean.reduceBool`: `Lean.trustCompiler`
 
 To re-take it: `python3 scripts/headline_theorems.py --audit-file ScratchHeadlineAudit.lean`, then `../saltbuild.sh $(python3 scripts/headline_theorems.py --build-targets) > build.log 2>&1`, then `../saltbuild.sh ScratchHeadlineAudit.lean > audit.log 2>&1`, then `python3 scripts/headline_theorems.py --receipt build.log audit.log` and regenerate this page.
