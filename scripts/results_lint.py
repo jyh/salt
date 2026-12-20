@@ -526,10 +526,12 @@ def _self_test_inner() -> int:
         repo = os.path.join(tmp, "full")
         os.makedirs(repo)
         git("init", "-q", cwd=repo)
-        write(repo, "Salt/T.lean", "theorem good_thm : True := trivial\ntheorem good_two : True := trivial\n")
+        write(repo, "Salt/T.lean", "theorem good_thm : True := trivial\ntheorem good_two : True := trivial\n"
+              "theorem good_three : True := trivial\n")
         write(repo, "Salt/All.lean", "import Salt.T\nopen Salt.Tactic in\n#audit_axioms other_thm\n"
               "  good_thm\n\n#audit_axioms good_thm\n#audit_axioms other_thm\n#audit_axioms good_thm\n"
-              "  good_two\n#audit_axioms Salt.T.good_thm\n  Salt.T.good_two\n")
+              "  good_two\n#audit_axioms Salt.T.good_thm\n  Salt.T.good_two\n"
+              "#audit_axioms Salt.T.good_thm\n  Salt.T.good_two\n  Salt.T.good_three\n")
         git("add", "-A", cwd=repo)
         git("commit", "-q", "-m", "one", cwd=repo)
         sha = git("rev-parse", "--short=9", "HEAD", cwd=repo)
@@ -601,6 +603,14 @@ def _self_test_inner() -> int:
               run(repo, row(name=pair) + "\n" + row(name="good_two"), []), 1, "`good_two` already has a row", 1)
         check("arm 5: a further name no Axioms cite names (the cite names the first only)",
               run(repo, row(name=pair, ax="3 (Salt/All.lean:6)"), []), 1, "no Axioms cite names it", 1)
+
+        three = "Salt.T.good_thm` / `Salt.T.good_two` / `good_three"
+        check("arm 5 CONTROL: three names, one dotted and one bare, one audit block naming all three",
+              run(repo, row(name=three, ax="3 (Salt/All.lean:12)"), []), 0, "2 further name(s)", 0)
+        check("arm 5: a THIRD name no Axioms cite names",
+              run(repo, row(name=three, ax="3 (Salt/All.lean:10)"), []), 1, "further name `good_three` in column 1: no Axioms", 1)
+        check("one row per result: a THIRD name with a row of its own",
+              run(repo, row(name=three) + "\n" + row(name="Salt.T.good_three"), []), 1, "`Salt.T.good_three` already has a row", 1)
 
         shallow = os.path.join(tmp, "shallow")
         subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + repo, shallow],
