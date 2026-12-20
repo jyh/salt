@@ -177,6 +177,12 @@ theorem a2Frame3_w474_witness :
     (fun n hn => winCut_supp w474Xd _ hn)
     _ hMtail0 le_rfl le_rfl
 
+/-- `A2Frame3.box_at` USED at this witness, at the top height `Tann = X`: its hypotheses hold
+together at the w474 point. The use shows that, and nothing more (row 534's side list). -/
+theorem a2Frame3_box_at_w474 :
+    type_of% (A2Frame3.box_at a2Frame3_w474_witness (Tann := wX) le_rfl) :=
+  A2Frame3.box_at a2Frame3_w474_witness (Tann := wX) le_rfl
+
 end Salt.MR
 
-#audit_axioms Salt.MR.a2Frame3_w474_witness
+#audit_axioms Salt.MR.a2Frame3_w474_witness Salt.MR.a2Frame3_box_at_w474
