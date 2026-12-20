@@ -532,7 +532,7 @@ cap `(a·h)·arcDen B₅ H`, on the grid `a ∣ H`.  The twin of `nearRatTight_o
 division by `h` (`HDoorArc.lean:140`'s own script: the shift `k = (h·ξ.val)/H` stripped by
 `Nat.div_add_mod`, THE CAST SEAM ADDITIVE, never subtractive) puts `−ξ.val/H` within
 `(a·h)·arcDen/(q'·H)` of a rational with denominator `q' ≤ a·h·arcDen`.  ⛔ The B/C half is the
-denominator bookkeeping through `NearRatTight`'s tight radius `Q/(q·H)` (BigXiArc:566): the witness
+denominator bookkeeping through `NearRatTight`'s tight radius `Q/(q·H)` (BigXiArc:558): the witness
 denominator after the two scalings is `q·a·h`, and the radius must be shown `≤ (ahQ)/((qah)·H)
 = Q/(qH)` — EQUAL, so the tight form survives both scalings with no loss; the executor writes it
 as one `refine ⟨_, q * a * h, _, _, _⟩` with `abs_sub_le` chains.  M2's measurement: the claim

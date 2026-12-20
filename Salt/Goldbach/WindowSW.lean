@@ -11,7 +11,7 @@ import Salt.Chen.PDiag
 
 Design: `docs/exploration/pilot.md` (the `~17:30 G-WINDOWSW-recon` NO_GO on the single-cutoff
 premise + the Fable Opt-A adjudication).  The twin's window-in-carrier identification
-`Salt.Chen.blockBox_windowDisc_eq_res` (`WindowSW:565`) hard-wires the TOP-half window
+`Salt.Chen.blockBox_windowDisc_eq_res` (`Chen/WindowSW.lean:582`) hard-wires the TOP-half window
 `x/2+2 ≤ prod ≤ x` as a *factor-2* difference of the two one-sided cutoffs `T = x`, `T = x/2+1`;
 the boundary reduction `MediumFloor.box_disc_three_way` cancels those two cutoffs off the
 `dyadicBoundary` (≤ 3 pieces, needing `T₂ ≤ 2·T₁`).  Goldbach's `goldTripleSet` uses the
