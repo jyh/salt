@@ -45,7 +45,7 @@ first such widening, at the wall's own witnesses:
   quantifies over every `B₂`, and at `B₂ := |corr₂ s − corr₂ t|` that is
   `SieveAgree`-tolerance itself (`tolerant_corr_of_tolerant` gives the converse), so
   it is the same class of certificates as `parity_wall_unconditional`'s and the
-  theorem is a restatement of it.  Every valid `Φ` in it is `≤ 0` (WallLocal.lean).
+  theorem restates it.  Every valid `Φ` in it is `≤ 0` (`tolerant_corr_every_level_nonpos`).
 
 ## Honesty block (read before quoting anything here)
 
@@ -217,7 +217,7 @@ correlation field.**  The cap of `parity_wall_unconditional` holds VERBATIM at `
 for certificates tolerant with respect to `SieveAgreeCorr`.
 
 This is a restatement of `parity_wall_unconditional`, not a strengthening (corrected
-2026-10-25); like it, it has only `Φ ≤ 0` in scope, by its two hypotheses (WallLocal.lean).
+2026-10-25); its hypotheses allow only `Φ ≤ 0` (`tolerant_corr_every_level_nonpos`).
 `htol` quantifies over every `B₂`; at `B₂ := |corr2 s - corr2 t|` it is `SieveAgree`-tolerance,
 and `tolerant_corr_of_tolerant` gives the converse, so the class of certificates is the same one
 and the theorem follows from `parity_wall_unconditional` in one line.  The proof below takes the

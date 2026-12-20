@@ -5,6 +5,7 @@ Authors: Jason Hickey, Claude
 -/
 import Salt.Tactic.AuditAxioms
 import Salt.TwinBar.WallUnconditional
+import Salt.TwinBar.WallCorr
 
 /-!
 # The effective parity wall, with tolerance asked at ONE level
@@ -15,17 +16,31 @@ is too much to ask. At level `0` the Rosser remainder is an empty sum, so every 
 the same sieve carrying zero weights, whose sifted sum is `0`. The hypotheses therefore force
 `Φ s ≤ 0` at every sieve `s` (`tolerant_every_level_nonpos`), and the bound, whose right side is
 nonnegative, follows with no analytic input (`parity_wall_every_level_elementary`). Those theorems
-are true, and they say nothing about a certificate that certifies something.
+are true, and they say nothing about a certificate that certifies something. The same holds for
+`SieveAgreeCorr`-tolerance at every level and both budgets (WallCorr.lean):
+`tolerant_corr_every_level_nonpos`.
 
 The proof of `parity_wall_effective` uses tolerance at one pair `(D, B)` only: level `⌊√x⌋` and
 the budget the witness pair meets there. This file states the wall with that hypothesis.
 
 * `parity_wall_effective_local`: the cap under `LambdaSummatory A`, the constants before `Φ`.
 * `parity_wall_unconditional_local`: the same with `LambdaSummatory A` discharged. This is the
-  form to cite.
+  form to cite, with `A > 2` (below).
 * `exists_local_certificate_pos`: the control. At one level `D ≥ 2` a certificate can be tolerant
   at every budget, valid at every sieve, and positive at one, so the hypotheses of the local form
   do not force `Φ ≤ 0`.
+* `exists_local_certificate_pos_at_sMinus`: the control at the sieve the cap speaks of. At any
+  level and budget `B > 0`, `phiClamp B s = min s.siftedSum (2B)` is tolerant, valid at every
+  sieve, and positive at `sMinus x` for `x ≥ 4`. Where `2B ≤ (sMinus x).siftedSum` it equals `2B`,
+  within `2` of the cap `2 + 2B`: the cap is attained within `2`, so the local form is sharp for
+  its class of certificates.
+
+What the local form says: tolerance at budget `B` certifies at most `2 + 2B` at `sMinus x`. The
+sifted sum there is `2(π(x) − π(⌊√x⌋))` (the survivors are `1`, of weight `0`, and the primes in
+`(⌊√x⌋, x]`, of weight `2`; not stated in Lean here), and `B = ⌊√x⌋ + C·x·(1 + log x)/(log x)^A`
+is of order `x/(log x)^(A−1)`. So the cap is below the prime count only for `A > 2`: cite the
+local form with `A > 2`. `phiClamp` is not a sieve-shaped certificate; whether one comes near the
+cap is `phiLowerR`'s question.
 
 What the local form does not say: it caps `Φ` at the one sieve `sMinus x`, and it is not a
 statement about twin primes.
@@ -74,6 +89,16 @@ theorem parity_wall_every_level_elementary (A : ℝ) (Φ : BoundingSieve → ℝ
   have hlog : 0 ≤ Real.log x := Real.log_natCast_nonneg x
   positivity
 
+/-- **The same collapse at correlation granularity.** `SieveAgreeCorr`-tolerance at every level
+and both budgets, the hypothesis of `parity_wall_corr_stable` (WallCorr.lean), gives
+`SieveAgree`-tolerance at every level by taking `B₂ := |corr2 s − corr2 t|`, so it too makes a
+valid certificate nonpositive at every sieve. -/
+theorem tolerant_corr_every_level_nonpos (Φ : BoundingSieve → ℝ)
+    (htol : ∀ (D : ℕ) (B B₂ : ℝ), ∀ s t, SieveAgreeCorr s t D B B₂ → |Φ s - Φ t| ≤ 2 * B)
+    (hcert : ∀ s, Φ s ≤ s.siftedSum) (s : BoundingSieve) : Φ s ≤ 0 :=
+  tolerant_every_level_nonpos Φ
+    (fun D B s t h => htol D B |corr2 s - corr2 t| s t ⟨h, le_rfl⟩) hcert s
+
 /-! ## The wall at one level -/
 
 /-- **The effective parity wall, tolerance at one level.** Under `LambdaSummatory A` there are a
@@ -101,7 +126,9 @@ theorem parity_wall_effective_local (A : ℝ) (hA : 0 < A) (hLS : LambdaSummator
   exact parity_wall x (by omega) (Nat.sqrt x) _ hplus hminus Φ htol hcert
 
 /-- **The effective parity wall, tolerance at one level, with no analytic hypothesis left**:
-`parity_wall_effective_local` with `LambdaSummatory A` discharged by `lambdaSummatory_holds`. -/
+`parity_wall_effective_local` with `LambdaSummatory A` discharged by `lambdaSummatory_holds`.
+Cite it with `A > 2`: below that the cap `2 + 2B` need not be under the prime count, and
+`exists_local_certificate_pos_at_sMinus` shows the cap is attained within `2`. -/
 theorem parity_wall_unconditional_local (A : ℝ) (hA : 0 < A) :
     ∃ (C : ℝ) (x₀ : ℕ), 0 < C ∧ ∀ x : ℕ, x₀ ≤ x → ∀ Φ : BoundingSieve → ℝ,
       (∀ s t, SieveAgree s t (Nat.sqrt x)
@@ -190,6 +217,83 @@ theorem exists_local_certificate_pos (D : ℕ) (hD : 2 ≤ D) :
   ⟨phiUnsifted D, phiUnsifted_tolerant D, phiUnsifted_certificate hD, unitSieve,
     by rw [phiUnsifted_unitSieve]; exact one_pos⟩
 
+/-! ## The control at `sMinus x`: the cap is attained within `2` -/
+
+/-- The sifted sum of a sieve is nonnegative: its weights are. -/
+theorem siftedSum_nonneg (s : BoundingSieve) : 0 ≤ s.siftedSum := by
+  unfold BoundingSieve.siftedSum
+  refine Finset.sum_nonneg fun n _ => ?_
+  split_ifs
+  · exact s.weights_nonneg n
+  · exact le_rfl
+
+/-- The sifted sum clamped at `2B`. -/
+noncomputable def phiClamp (B : ℝ) (s : BoundingSieve) : ℝ := min s.siftedSum (2 * B)
+
+/-- `phiClamp B` is tolerant at budget `B` between ANY two sieves: both values lie in `[0, 2B]`. -/
+theorem phiClamp_tolerant (B : ℝ) (hB : 0 ≤ B) (s t : BoundingSieve) :
+    |phiClamp B s - phiClamp B t| ≤ 2 * B := by
+  unfold phiClamp
+  have h1 := min_le_right s.siftedSum (2 * B)
+  have h2 := min_le_right t.siftedSum (2 * B)
+  have h3 : 0 ≤ min s.siftedSum (2 * B) := le_min (siftedSum_nonneg s) (by linarith)
+  have h4 : 0 ≤ min t.siftedSum (2 * B) := le_min (siftedSum_nonneg t) (by linarith)
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- `phiClamp B` is a lower bound for the sifted sum at every sieve. -/
+theorem phiClamp_certificate (B : ℝ) (s : BoundingSieve) : phiClamp B s ≤ s.siftedSum :=
+  min_le_left _ _
+
+/-- The sifted sum at `sMinus x` is positive for `x ≥ 4`: a Bertrand prime `p` in
+`(⌊√x⌋, 2⌊√x⌋]` lies in `[1, x]`, is coprime to the primorial of `⌊√x⌋`, and has weight
+`1 − λ(p) = 2`. -/
+theorem sMinus_siftedSum_pos (x : ℕ) (hx : 4 ≤ x) : 0 < (sMinus x).siftedSum := by
+  set m := Nat.sqrt x with hm
+  have hm2 : 2 ≤ m := Nat.le_sqrt.mpr (by omega)
+  have hmm : m * m ≤ x := Nat.sqrt_le x
+  obtain ⟨p, hp, hmp, hp2m⟩ := Nat.exists_prime_lt_and_le_two_mul m (by omega)
+  have hpx : p ≤ x := by nlinarith
+  have hp1 : 1 ≤ p := hp.one_lt.le
+  have hmem : p ∈ (sMinus x).support := by
+    change p ∈ Finset.Icc 1 x
+    exact Finset.mem_Icc.mpr ⟨hp1, hpx⟩
+  have hcop : Nat.Coprime (sMinus x).prodPrimes p := by
+    change Nat.Coprime (primorial m) p
+    refine Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd hp).mpr ?_)
+    rw [hp.dvd_primorial_iff]
+    omega
+  have hterm : (if Nat.Coprime (sMinus x).prodPrimes p then (sMinus x).weights p else 0) = 2 := by
+    rw [if_pos hcop]
+    change 1 - (ArithmeticFunction.liouville p : ℝ) = 2
+    rw [liouville_real_prime hp]
+    norm_num
+  have hle := Finset.single_le_sum
+    (f := fun n => if Nat.Coprime (sMinus x).prodPrimes n then (sMinus x).weights n else 0)
+    (fun n _ => by
+      split_ifs
+      · exact (sMinus x).weights_nonneg n
+      · exact le_rfl) hmem
+  have hsum : (sMinus x).siftedSum
+      = ∑ n ∈ (sMinus x).support,
+          (if Nat.Coprime (sMinus x).prodPrimes n then (sMinus x).weights n else 0) := rfl
+  rw [hsum]
+  linarith
+
+/-- **The control at `sMinus x`.** At any level `D` and any budget `B > 0` there is a certificate
+tolerant there, valid at every sieve, and positive at `sMinus x` (`x ≥ 4`), where it equals
+`min (sMinus x).siftedSum (2B)`. Where `2B ≤ (sMinus x).siftedSum` that is `2B`, within `2` of
+the cap `2 + 2B` of `parity_wall_unconditional_local`: the cap is attained within `2`. (The
+control is from math's read of salt #1017.) -/
+theorem exists_local_certificate_pos_at_sMinus (D : ℕ) (B : ℝ) (hB : 0 < B) (x : ℕ)
+    (hx : 4 ≤ x) :
+    ∃ Φ : BoundingSieve → ℝ,
+      (∀ s t, SieveAgree s t D B → |Φ s - Φ t| ≤ 2 * B) ∧
+      (∀ s, Φ s ≤ s.siftedSum) ∧ 0 < Φ (sMinus x) ∧
+      Φ (sMinus x) = min (sMinus x).siftedSum (2 * B) :=
+  ⟨phiClamp B, fun s t _ => phiClamp_tolerant B hB.le s t, phiClamp_certificate B,
+    lt_min (sMinus_siftedSum_pos x hx) (by linarith), rfl⟩
+
 /-! ## Each terminal theorem used at a point (the vacuity gate's Tier B) -/
 
 /-- `parity_wall_unconditional_local` USED at `A = 3` on `phiUnsifted ⌊√x⌋`, a certificate that is
@@ -228,6 +332,21 @@ theorem parity_wall_every_level_elementary_at :
       · exact s.weights_nonneg n
       · exact le_rfl)
 
+/-- `exists_local_certificate_pos_at_sMinus` USED at `D = 2`, `B = 1`, `x = 4`. -/
+theorem exists_local_certificate_pos_at_sMinus_at :
+    type_of% (exists_local_certificate_pos_at_sMinus 2 1 one_pos 4 le_rfl) :=
+  exists_local_certificate_pos_at_sMinus 2 1 one_pos 4 le_rfl
+
+/-- `tolerant_corr_every_level_nonpos` USED on the zero certificate at `unitSieve`. Its hypotheses
+hold together, and by the theorem only for certificates that are `≤ 0`. -/
+theorem tolerant_corr_every_level_nonpos_at : (fun _ : BoundingSieve => (0 : ℝ)) unitSieve ≤ 0 :=
+  tolerant_corr_every_level_nonpos (fun _ => 0)
+    (fun D B _ s _ h => by
+      rw [sub_zero, abs_zero]
+      have := (rosserRemainder_nonneg s (D : ℝ)).trans h.1.2.2.2.1
+      linarith)
+    siftedSum_nonneg unitSieve
+
 end Salt.TwinBar
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -243,3 +362,11 @@ end Salt.TwinBar
   Salt.TwinBar.parity_wall_unconditional_local_at
   Salt.TwinBar.exists_local_certificate_pos_at
   Salt.TwinBar.parity_wall_every_level_elementary_at
+  Salt.TwinBar.tolerant_corr_every_level_nonpos
+  Salt.TwinBar.siftedSum_nonneg
+  Salt.TwinBar.phiClamp_tolerant
+  Salt.TwinBar.phiClamp_certificate
+  Salt.TwinBar.sMinus_siftedSum_pos
+  Salt.TwinBar.exists_local_certificate_pos_at_sMinus
+  Salt.TwinBar.exists_local_certificate_pos_at_sMinus_at
+  Salt.TwinBar.tolerant_corr_every_level_nonpos_at
