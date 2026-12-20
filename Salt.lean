@@ -68,3 +68,5 @@ import Salt.MR.MRTLemmaA6Vacuity
 import Salt.MR.MRTPropA3Vacuity
 import Salt.BV.PsiToPiCoreHolds
 import Salt.HB.RangeAWitnesses
+import Salt.Chen.MiddleKWitnesses
+import Salt.Maynard.EndgameWitnesses
