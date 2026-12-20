@@ -134,7 +134,7 @@ lemma update_mem_kSieveIndex_iff5 {R W' : ℕ} {r : Fin 5 → ℕ}
 /-! ## A Lipschitz estimate for powers on the unit interval -/
 
 /-- For `A, B ∈ [0,1]`, `|Aⁿ − Bⁿ| ≤ n·|A − B|`. -/
-private lemma abs_pow_sub_pow_le_unit {A B : ℝ} (hA0 : 0 ≤ A) (hA1 : A ≤ 1)
+lemma abs_pow_sub_pow_le_unit {A B : ℝ} (hA0 : 0 ≤ A) (hA1 : A ≤ 1)
     (hB0 : 0 ≤ B) (hB1 : B ≤ 1) (n : ℕ) : |A ^ n - B ^ n| ≤ n * |A - B| := by
   induction n with
   | zero => simp

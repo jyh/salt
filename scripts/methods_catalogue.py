@@ -322,12 +322,16 @@ PRODUCER_KWS = ("theorem", "lemma", "def", "abbrev", "instance", "opaque", "irre
 # witnesses show a bundle satisfiable at a point chosen for that purpose, not at any consumer's arguments.
 INHABITANT_FILES = ("Salt/MR/VacuityWitnesses.lean", "Salt/MR/DoorFailsWitnesses.lean",
                     "Salt/MR/GatedWitnesses.lean", "Salt/MR/DoorRowCarriedWitness.lean",
+                    "Salt/MR/SievedDoorSqLW.lean",
                     "Salt/MR/DoorRowCarriedW/Point.lean", "Salt/MR/DoorRowCarriedW/Floors.lean",
                     "Salt/MR/DoorRowCarriedW/Band.lean", "Salt/MR/DoorRowCarriedW/Door.lean",
                     "Salt/MR/DoorRowCarriedW/Window.lean", "Salt/MR/DoorRowCarriedW/Exit.lean",
                     "Salt/MR/DoorRowCarriedSiblings.lean", "Salt/MR/DoorRowCarriedPoolW.lean",
                     "Salt/MR/DoorRowCarriedLW.lean", "Salt/MR/DoorRowCarriedT0W.lean",
                     "Salt/MR/DoorBandBaseW.lean", "Salt/MR/DoorCapBasePerBlockW.lean",
+                    "Salt/MR/MRTPropA3Vacuity.lean", "Salt/MR/JointWitnesses.lean",
+                    "Salt/MR/JointWitnessesSide.lean", "Salt/MR/JointWitnessesTower.lean",
+                    "Salt/MR/JointWitnessesField.lean",
                     "Salt/MR/StandaloneWitnessesB37.lean")
 
 
@@ -877,7 +881,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
              "`not_fulcrum_siegelFree_SW`. A per-point statement cannot be "
              "consumed as one bound with one constant for every point. A proof that needs one constant takes it "
              "from a statement that puts the constant outside the variables or takes it as a hypothesis: the Chen "
-             "count does this with `Salt.Chen.count_bound_uniformK` (`Salt/Chen/CountAtOp3.lean` §A), not with "
+             "count does this with `Salt.Chen.count_bound_uniformK` (`Salt/Chen/CountAtOp3.lean`), not with "
              "`tripleSum_le_weighted_pairSum` or its sharp twin.")
     L.append("")
     L.append("| statement | baseline class | KIND | in-degree | file:line |")
