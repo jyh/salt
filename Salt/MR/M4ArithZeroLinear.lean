@@ -36,9 +36,9 @@ open Salt.Entropy.Chowla
 
 /-! ## §0 — THE LADDER-BLIND WORKHORSES
 
-`M4ArithZero`'s `window_row_eq`, `slot_of_log_gate` and `pricing_numerals` are `private` to
-that file and read no door at all; they are re-proved here under `L`-suffixed names so the
-pricing below is the landed text verbatim. -/
+`M4ArithZero`'s `pricing_numerals` is `private` to that file and reads no door at all; it is
+re-proved here as `pricing_numerals_L`, so the pricing below is the landed text verbatim. That
+file's other two workhorses, `window_row_eq` and `slot_of_log_gate`, are public and used here. -/
 
 /-- `M4ArithZero.pricing_numerals` (:416), re-proved (the landed lemma is `private`). -/
 private lemma pricing_numerals_L :
