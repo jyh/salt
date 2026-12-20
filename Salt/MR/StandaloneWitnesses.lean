@@ -448,6 +448,84 @@ theorem s16BandLaneCBoundedLH_winU_witness :
     ∃ Awin : ℝ, 162 ≤ Awin ∧ S16BandLaneCBoundedLH_winU 1 Awin :=
   s16_bandLaneWinLH_holdsU 1 one_pos
 
+/-! ## Five witnesses used (the vacuity gate's Tier B) -/
+
+/-- `pieceObligation_witness` USED at `A = 1`: its one hypothesis, `0 < A`, holds there. The use
+shows that the hypothesis is satisfiable, and nothing more. -/
+theorem pieceObligation_witness_at : type_of% (pieceObligation_witness 1 one_pos) :=
+  pieceObligation_witness 1 one_pos
+
+/-- `bigXiArc_witness` USED at `ε = 1/2`: its one hypothesis, `0 < ε`, holds there. -/
+theorem bigXiArc_witness_at : type_of% (bigXiArc_witness (1 / 2) (by norm_num)) :=
+  bigXiArc_witness (1 / 2) (by norm_num)
+
+/-- `minorArcBound_witness` USED at `ε = 1/2`: its one hypothesis, `0 < ε`, holds there. -/
+theorem minorArcBound_witness_at : type_of% (minorArcBound_witness (1 / 2) (by norm_num)) :=
+  minorArcBound_witness (1 / 2) (by norm_num)
+
+/-- `m4LiveAgree_witness` USED at `n = 3`: its hypotheses `2 < n ≤ 10` hold there. -/
+theorem m4LiveAgree_witness_at :
+    type_of% (m4LiveAgree_witness 3 (by norm_num) (by norm_num)) :=
+  m4LiveAgree_witness 3 (by norm_num) (by norm_num)
+
+/-- A sieve with nothing to sift: `prodPrimes = 1` and `ν = 1`. -/
+noncomputable def unitSieveStepHypW : BoundingSieve where
+  support := {1}
+  prodPrimes := 1
+  prodPrimes_squarefree := squarefree_one
+  weights := fun _ => 1
+  weights_nonneg := fun _ => zero_le_one
+  totalMass := 1
+  nu := 1
+  nu_mult := ArithmeticFunction.isMultiplicative_one
+  nu_pos_of_prime := fun _ hp hd => absurd (Nat.le_of_dvd one_pos hd) (by have := hp.two_le; omega)
+  nu_lt_one_of_prime := fun _ hp hd =>
+    absurd (Nat.le_of_dvd one_pos hd) (by have := hp.two_le; omega)
+
+/-- The step weight of the point below: `0` except at `n + 1 = 2`, where it is the one value
+that meets the recursion's demand with equality. -/
+noncomputable def tauStepHypW : ℕ → ℝ := fun m =>
+  if m = 2 then Salt.Chen.cf_const 1 (1 / 10000) / ((1 / 10000) * Real.exp 2) else 0
+
+theorem tauStepHypW_rec :
+    Salt.Chen.cf_const 1 (1 / 10000)
+        + 1 / 10000 * Real.exp 2 * Salt.Chen.ch_const 1 (1 / 10000) * tauStepHypW 1
+      ≤ 1 / 10000 * Real.exp 2 * tauStepHypW (1 + 1) := by
+  have he : (1 / 10000 : ℝ) * Real.exp 2 ≠ 0 := by positivity
+  have h1 : tauStepHypW 1 = 0 := by simp [tauStepHypW]
+  have h2 : tauStepHypW (1 + 1)
+      = Salt.Chen.cf_const 1 (1 / 10000) / ((1 / 10000) * Real.exp 2) := by
+    simp [tauStepHypW]
+  have h3 : (1 / 10000 : ℝ) * Real.exp 2
+      * (Salt.Chen.cf_const 1 (1 / 10000) / ((1 / 10000) * Real.exp 2))
+      = Salt.Chen.cf_const 1 (1 / 10000) := by
+    field_simp
+  rw [h1, h2, mul_zero, add_zero, h3]
+
+/-- `logRatio 2 2 = log 2 / log 2 = 1`. -/
+theorem logRatio_two_two : Salt.Chen.logRatio 2 2 = 1 := by
+  rw [Salt.Chen.logRatio, div_self (Real.log_pos (by norm_num)).ne']
+
+/-- `stepHypW_witness` USED at the sieve with nothing to sift, `z = D = 2` (`logRatio = 1`),
+`side = 1`, `n = 1`, and `τ = tauStepHypW`: its ten hypotheses hold together there (the three
+over the sieve's prime factors hold because `1` has none). The use shows that they are jointly
+satisfiable, and nothing more. -/
+theorem stepHypW_witness_at :
+    type_of% (stepHypW_witness tauStepHypW unitSieveStepHypW 2 1 2 1 (Or.inl rfl)
+      (by norm_num) le_rfl (by simp [tauStepHypW])
+      (fun _ hq => absurd hq (by simp [unitSieveStepHypW]))
+      (fun _ hq => absurd hq (by simp [unitSieveStepHypW]))
+      (fun _ hq => absurd hq (by simp [unitSieveStepHypW]))
+      (le_of_eq logRatio_two_two.symm) (by rw [logRatio_two_two]; norm_num)
+      tauStepHypW_rec) :=
+  stepHypW_witness tauStepHypW unitSieveStepHypW 2 1 2 1 (Or.inl rfl)
+    (by norm_num) le_rfl (by simp [tauStepHypW])
+    (fun _ hq => absurd hq (by simp [unitSieveStepHypW]))
+    (fun _ hq => absurd hq (by simp [unitSieveStepHypW]))
+    (fun _ hq => absurd hq (by simp [unitSieveStepHypW]))
+    (le_of_eq logRatio_two_two.symm) (by rw [logRatio_two_two]; norm_num)
+    tauStepHypW_rec
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -467,3 +545,6 @@ end Salt.MR
   Salt.MR.s16BaseScaleCap96_L_gk_witness Salt.MR.s16BaseScaleCap96_LH_gk_witness
   Salt.MR.caseASocket2_witness Salt.MR.vkTwistUB_witness
   Salt.MR.s16BandLaneCBoundedLH_win_witness Salt.MR.s16BandLaneCBoundedLH_winU_witness
+  Salt.MR.pieceObligation_witness_at Salt.MR.bigXiArc_witness_at
+  Salt.MR.minorArcBound_witness_at Salt.MR.m4LiveAgree_witness_at
+  Salt.MR.tauStepHypW_rec Salt.MR.logRatio_two_two Salt.MR.stepHypW_witness_at
