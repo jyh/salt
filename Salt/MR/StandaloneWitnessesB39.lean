@@ -20,7 +20,7 @@ PURELY ADDITIVE: no landed declaration is touched.
 
 This is an O114 INHABITANT file. Each theorem named `…_witness` is a closed witness of one
 hypothesis bundle at a stated point, built from a landed producer. Its theorems are
-witnesses, not producers: no consumer reads them.
+witnesses, not producers: no consumer outside this file reads them (§5 uses three at a point).
 
 * `LambdaLevelU (1 / 2)`: the Bombieri–Vinogradov level. The landed producer is
   `Salt.BV.psi_BV_of_siegelWalfisz'` at `Salt.SW.siegelWalfisz_holds`; the bridge
