@@ -292,6 +292,29 @@ theorem m4GradeGateL2_witness (R : ChowlaRegime) :
   rw [div_le_iff₀ hxpos, pow_zero, mul_one]
   linarith
 
+/-! ## Three witnesses used (the vacuity gate's Tier B) -/
+
+/-- `s1InnerBound_witness` USED at `s = 1`, whose one assignment is the empty one (`1` has no
+prime factor): its hypotheses, `Squarefree 1` and the membership, hold there. The use shows that
+they are jointly satisfiable, and nothing more. -/
+theorem s1InnerBound_witness_at :
+    type_of% (s1InnerBound_witness (s := 1) squarefree_one (fun _ hp => absurd hp (by simp))
+      (Finset.mem_pi.mpr fun _ hp => absurd hp (by simp))) :=
+  s1InnerBound_witness (s := 1) squarefree_one (fun _ hp => absurd hp (by simp))
+    (Finset.mem_pi.mpr fun _ hp => absurd hp (by simp))
+
+/-- `m4GradeGateL2_witness` USED at every regime, at `H = H₋`: its hypotheses `H₋ ≤ H ≤ H₊`
+hold there. -/
+theorem m4GradeGateL2_witness_at (R : ChowlaRegime) :
+    type_of% (m4GradeGateL2_witness R R.Hlo le_rfl R.hHlohi) :=
+  m4GradeGateL2_witness R R.Hlo le_rfl R.hHlohi
+
+/-- `m4GradeGateSplit_witness` USED at every regime, at `H = H₋`: its hypotheses `H₋ ≤ H ≤ H₊`
+hold there. -/
+theorem m4GradeGateSplit_witness_at (R : ChowlaRegime) :
+    type_of% (m4GradeGateSplit_witness R R.Hlo le_rfl R.hHlohi) :=
+  m4GradeGateSplit_witness R R.Hlo le_rfl R.hHlohi
+
 end Salt.MR
 
 #audit_axioms Salt.MR.logChowlaAffSupply_witness Salt.MR.mrtUniformityXiL2Aff_witness
@@ -304,3 +327,5 @@ end Salt.MR
   Salt.MR.frame_hlam50 Salt.MR.neg_log_one_le_cap Salt.MR.doorFuseFrame_pool'_witness
   Salt.MR.doorFuseFrame_pool'_gk_witness Salt.MR.chowlaRegime_x_floor_b36
   Salt.MR.m4GradeGateSplit_witness Salt.MR.m4GradeGateL2_witness
+  Salt.MR.s1InnerBound_witness_at Salt.MR.m4GradeGateL2_witness_at
+  Salt.MR.m4GradeGateSplit_witness_at
