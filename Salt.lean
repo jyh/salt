@@ -42,6 +42,7 @@ import Salt.MR.JointWitnessesPoint2
 import Salt.MR.JointWitnessesTower
 import Salt.MR.JointWitnessesField
 import Salt.MR.KsArmWitnesses
+import Salt.MR.ConditionalWitnesses
 import Salt.MR.DoorRowCarriedWitness
 import Salt.MR.DoorRowCarriedSiblings
 import Salt.MR.DoorRowCarriedPoolW
