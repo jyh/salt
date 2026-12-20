@@ -191,6 +191,45 @@ theorem caseASocketGen_trivial_witness {q : ℕ} (χ : DirichletCharacter ℂ q)
         exact norm_dampDatum_le_one (norm_pieceDatum_le_one χ 𝒥 Pseq Qseq) P Q hx0 hx1 n)
     _ = 1 * (k : ℝ) := by simp
 
+/-! ## 5. Three witnesses used (the vacuity gate's Tier B) -/
+
+/-- `lambdaLevelU_half_witness` USED at `A = 1`: its one hypothesis, `0 < A`, holds there. The
+use shows that the hypothesis is satisfiable, and nothing more. -/
+theorem lambdaLevelU_half_witness_at : type_of% (lambdaLevelU_half_witness 1 one_pos) :=
+  lambdaLevelU_half_witness 1 one_pos
+
+/-- `sWAtData_spike_witness` USED at `A = 1`, `x = 2`, `r = q = 1`: its hypotheses `0 < A`,
+`2 ≤ x`, `0 < r` and `0 < q` hold there. The use shows that they are jointly satisfiable, and
+nothing more. -/
+theorem sWAtData_spike_witness_at :
+    type_of% (sWAtData_spike_witness 1 one_pos 2 1 1 le_rfl one_pos one_pos) :=
+  sWAtData_spike_witness 1 one_pos 2 1 1 le_rfl one_pos one_pos
+
+/-- `pretDistSq f g 1 = 0`: no prime is at most `1`. -/
+theorem pretDistSq_one_b39 (f g : ℕ → ℂ) : pretDistSq f g 1 = 0 := by
+  have h : (Finset.range (⌊(1 : ℝ)⌋₊ + 1)).filter Nat.Prime = ∅ := by
+    rw [Nat.floor_one]
+    decide
+  rw [pretDistSq, h, Finset.sum_empty]
+
+/-- `cofactorMfl 1 θ 1 = 0`: `log (log 1) = 0` and the Mertens difference at `X = W` is `0`. -/
+theorem cofactorMfl_one_one_b39 (θ : ℝ) : cofactorMfl 1 θ 1 = 0 := by
+  rw [cofactorMfl, Real.log_one, Real.log_zero, mul_zero, sub_self, mul_zero, sub_zero]
+
+/-- `caseASocketGen_trivial_witness` USED at every datum, at `X = 1`, `θ = 0`, `k₀ = M = 1`,
+`x = 0` and `k = 1`: its hypotheses hold there (the window floor reads `0 ≤ 0`, since
+`cofactorMfl 1 0 1 = 0` and `pretDistSq _ _ 1 = 0`). The use shows that they are jointly
+satisfiable, and nothing more. -/
+theorem caseASocketGen_trivial_witness_at {q : ℕ} (χ : DirichletCharacter ℂ q) (𝒥 : Finset ℕ)
+    (Pseq Qseq : ℕ → ℕ) (P Q : ℕ) (t : ℝ) :
+    ‖∑ n ∈ Finset.Icc 1 1, dampDatum (pieceDatum χ 𝒥 Pseq Qseq) P Q 0 n * eIu (-t) n‖
+      ≤ 1 * ((1 : ℕ) : ℝ) := by
+  refine caseASocketGen_trivial_witness χ 𝒥 Pseq Qseq P Q 1 0 1 1 t 0 le_rfl zero_le_one
+    (fun k hk1 hkM v _ => ?_) 1 le_rfl le_rfl
+  have hk : k = 1 := le_antisymm hkM hk1
+  subst hk
+  rw [Nat.cast_one, cofactorMfl_one_one_b39, pretDistSq_one_b39]
+
 end Salt.MR
 
 #audit_axioms Salt.MR.seqDiscrepancy_vonMangoldt_eq_dispDisc
@@ -199,3 +238,6 @@ end Salt.MR
   Salt.MR.log_rpow_le_pow_mul
   Salt.MR.sWAtData_spike_witness
   Salt.MR.caseASocketGen_trivial_witness
+  Salt.MR.lambdaLevelU_half_witness_at Salt.MR.sWAtData_spike_witness_at
+  Salt.MR.pretDistSq_one_b39 Salt.MR.cofactorMfl_one_one_b39
+  Salt.MR.caseASocketGen_trivial_witness_at
