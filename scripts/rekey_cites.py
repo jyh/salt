@@ -20,7 +20,8 @@ is ONE cite, and so is a SLASH list `Leaf.lean:N/K/J` (every `:K` or `/K` names 
 worst member, rewritten whole). The SHORT form `Leaf:N` (no `.lean`, no directory; also `` `Leaf`:N `` and `` `Leaf` :N ``)
 is read the same way, with the same ranges and lists, for a leaf exactly one tracked `.lean` file has. So is the
 PARENTHESISED form `` `Leaf.decl` (:N) `` (also `` `Leaf.lean` (:N–M) `` and `` `Leaf` (:N) ``), the docstring habit of
-naming a declaration and then its line. This file's own text is not read: its cites are quotations. A prefix must match the
+naming a declaration and then its line, with the number in its own backticks too (`` `Leaf.decl` (`:N`) ``), or with the
+parenthesis inside the backticks after a declaration name (`` `Leaf.decl (:N)` ``). This file's own text is not read: its cites are quotations. A prefix must match the
 edited file's path; a bare leaf counts only when one tracked `.lean` file has that leaf name. Each
 cite is classed:
 
@@ -143,7 +144,7 @@ FOREIGN_TIER = "foreign"    # a row of this tier declares a cite of another proj
 TEXT = (".lean", ".md", ".tex", ".tsv", ".py", ".txt", ".yml")
 LIMITS = ("LIMITS: .lean targets only; forms Leaf.lean:N and :N–M / :N-M, and a list Leaf.lean:N, :K as ONE cite; "
           "the short form Leaf:N / `Leaf`:N / `Leaf` :N for a unique leaf (not Leaf :N, not Dir/Leaf:N); "
-          "the parenthesised form `Leaf.decl` (:N) / `Leaf` (:N) for a unique leaf (not unbackticked, not (Leaf.lean :N)); "
+          "the parenthesised form `Leaf.decl` (:N) / `Leaf.decl` (`:N`) / `Leaf` (:N) / `Leaf.decl (:N)` for a unique leaf (one space before the parenthesis; not unbackticked, not `Leaf (:N)` with no declaration, not (Leaf.lean :N)); "
           "a slash list Leaf.lean:N/K too; a list member without its colon or slash and prose line numbers are not read; this tool's own source is not read (its cites are quotations); a cite written fresh at HEAD is not checked; content equality is "
           "per line (a line whose meaning moved but whose text did not is not caught); a record is re-hashed only "
           "under --apply (a re-key made by hand, read DONE, leaves its records to the prose check); a line "
@@ -446,9 +447,13 @@ def short_re(leaf):
 # declaration and then its line. 109 such cites in Salt/ at main 2faeb4e7, 52 of them stale (math's census, row 194),
 # and salt #700 moved five more past a green gate (h2c's read). The match stops before `)`, so `resolve` rewrites
 # `` `Leaf.decl` (:N `` by its text up to the colon, as for the other forms. Group 1 is the (always empty) prefix.
+# Two more shapes of it: the number in its own backticks, `` `Leaf.decl` (`:N`) `` (34 such cites in Salt/ at main
+# 616ce8bd, 21 of them off their declaration), and the parenthesis inside the backticks, `` `Leaf.decl (:N)` `` (7
+# cites, 2 off). This tool read neither, so no edit ever moved them. The second needs a declaration name.
 def paren_re(leaf):
     stem = leaf[:-len(".lean")]
-    return re.compile(r"(?<![A-Za-z0-9_./])()`" + re.escape(stem) + r"(?:\.[^`\s]+)?` \(:(\d+)(?:([–-])(\d+))?" + TAIL)
+    return re.compile(r"(?<![A-Za-z0-9_./])()`" + re.escape(stem)
+                      + r"(?:(?:\.[^`\s]+)?` \(`?|\.[^`\s]+ \()" + r":(\d+)(?:([–-])(\d+))?" + TAIL)
 
 
 def cite_res(leaf):
@@ -1582,6 +1587,35 @@ def _self_test_inner():
               open(os.path.join(d, "Salt/U.lean")).read() ==
               "`P.thm` (:5) · `P.ns.thm'` (:6) · `P.lean` (:4–5) · `P` (:8) · `P.thm` (:5) · `P.thm` (:99) "
               "· `D.thm` (:3) · `BP.thm` (:3) · P.thm (:3) · `P.thm` (:5, :10)\n")
+    with tempfile.TemporaryDirectory() as d:          # the two parenthesised shapes paren_re did not read (row 594)
+        g = lambda *a: git(d, *a)
+        g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+        os.makedirs(os.path.join(d, "Salt"))
+        ten = "".join(f"line {i}\n" for i in range(1, 11))
+        open(os.path.join(d, "Salt/Q.lean"), "w").write(ten)
+        base_u = ("`Q.thm` (`:3`) · `Q.ins (:4)` · `Q.alt` (`:5`) · `Q.ns.x (:6–7)` · `Q.two`  (:8) · Q.bare (:8) "
+                  "· `Q (:9)` · `Q.sp ace (:9)` · `Q.sp ace` (:9) · `Q.sp ace` (`:9`)\n")
+        open(os.path.join(d, "Salt/V.lean"), "w").write(base_u)
+        g("add", "-A"); g("commit", "-q", "-m", "base")
+        open(os.path.join(d, "Salt/Q.lean"), "w").write("a\nb\n" + ten.replace("line 5\n", "LINE FIVE\n"))
+        g("commit", "-q", "-am", "edit")
+        _, rs, cls = census(d, "HEAD~1", "HEAD")
+        kq = {r["cite"]: r for r in rs if r["src"] == "Salt/V.lean"}
+        check("the number in its own backticks, `Q.thm` (`:3`), is RE-KEYED",
+              kq.get("`Q.thm` (`:3", {}).get("new") == "`Q.thm` (`:5")
+        check("the parenthesis inside the backticks, `Q.ins (:4)`, is RE-KEYED, and a range in that shape end to end",
+              kq.get("`Q.ins (:4", {}).get("new") == "`Q.ins (:6"
+              and kq.get("`Q.ns.x (:6–7", {}).get("new") == "`Q.ns.x (:8–9")
+        check("... an edited line in the backticked-number shape is REPORTED",
+              kq.get("`Q.alt` (`:5", {}).get("cls") == "REPORTED")
+        check("... two spaces before the parenthesis, an unbackticked cite, a bare leaf inside the backticks and a "
+              "space inside the declaration are not read",
+              not any(c.startswith(("`Q.two", "Q.bare", "`Q (", "`Q.sp")) for c in kq))
+        apply(d, "HEAD~1", "HEAD", rs)
+        check("--apply rewrites both shapes, keeps each backtick where it stood, and leaves the REPORTED one as written",
+              open(os.path.join(d, "Salt/V.lean")).read() ==
+              "`Q.thm` (`:5`) · `Q.ins (:6)` · `Q.alt` (`:5`) · `Q.ns.x (:8–9)` · `Q.two`  (:8) · Q.bare (:8) "
+              "· `Q (:9)` · `Q.sp ace (:9)` · `Q.sp ace` (:9) · `Q.sp ace` (`:9`)\n")
     with tempfile.TemporaryDirectory() as d:                     # DONE per group · a run-on list (salt #626's read)
         g = lambda *a: git(d, *a)
         g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")

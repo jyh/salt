@@ -61,6 +61,7 @@ jobs:
           python scripts/results_lint.py --self-test
           python scripts/check_free_constants.py --self-test
           python scripts/check_plain_cites.py --self-test
+          python scripts/check_root_closure.py --self-test
       # docs/RESULTS.md says "Every row is lint-verified"; this step is what makes that
       # sentence true of every push. Needs the full history checked out above: the lint's
       # fourth arm resolves each row's commit and compares its author date with the row's.
@@ -82,6 +83,14 @@ jobs:
       - name: docs/FULCRUM-CENSUS.md is current
         if: ${{ !cancelled() }}
         run: python scripts/fulcrum_census.py --check
+      # README.md says the default target builds every module under Salt/, and CLAUDE.md
+      # that the build script checks every proof. A bare `lake build` builds the default
+      # target, Salt.lean's import closure, so both hold only while every tracked file under
+      # Salt/ is in that closure; a file no import chain reaches is never built or checked. Text only (each file's import
+      # header), about a second, no build. Its LIMITS line prints beside the verdict.
+      - name: every file under Salt/ is in the default target's import closure (check_root_closure)
+        if: ${{ !cancelled() }}
+        run: python scripts/check_root_closure.py
       # O47: the headline-theorems page, and its axiom receipt (a statement that changed
       # since the receipt, or a theorem with no #audit_axioms line, turns this red).
       - name: docs/HEADLINE-THEOREMS.md and its axiom receipt are current

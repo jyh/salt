@@ -9,7 +9,7 @@ import Salt.LS.PsiDefs
 # Large sieve track, nodes L8.2 + L8.3: the BDH variance toolkit
 
 Design: `docs/blueprints/largesieve.md` (W5, BDH). Two independent pieces
-consumed by L8.4 (Barban–Davenport–Halberstam):
+consumed by L8.4 (`bdh`, a variance bound of Barban's shape):
 
 * **L8.2** (`sum_vonMangoldt_sq_le`): the crude `∑_{n ≤ x} Λ(n)² ≤ C·x·log x`
   bound. Route: `Λ n ≤ log n ≤ log x` on `Icc 1 x`
