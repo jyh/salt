@@ -63,6 +63,8 @@ import Salt.MR.DoorFuseFrameKillL
 import Salt.MR.DoorFuseFrameReach
 import Salt.MR.DoorFuseFrameTerminals
 import Salt.MR.S15SupplyVacuity
+import Salt.MR.WidthRegisterVacuity
 import Salt.MR.StandaloneWitnessesB37
 import Salt.MR.MRTLemmaA6Vacuity
 import Salt.MR.MRTPropA3Vacuity
+import Salt.BV.PsiToPiCoreHolds
