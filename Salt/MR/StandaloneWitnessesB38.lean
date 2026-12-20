@@ -636,6 +636,71 @@ theorem halaszPrimesChi_witness : ∃ C c T : ℝ, 0 < C ∧ 0 < c ∧ HalaszPri
     have h := (div_le_iff₀ hKs).mp (le_trans hB4 (le_trans hu hX))
     linarith
 
+/-! ## The two sieved-door witnesses used (the vacuity gate's Tier B) -/
+
+/-- The count binder `H ≤ (h·arcDen 12 H)² · ℓ` at `ℓ = blockLenH h H q`, once the inflated cap is
+at least `4`, with no size gate on `H`: `H ≤ 2·cap·(ℓ + 1)` (the floor division, as in
+`blockLenH_narrow`) and `ℓ ≥ 1`. -/
+theorem blockLenH_narrow_of_four_b38 {h H q : ℕ} (harc4 : (4 : ℝ) ≤ (h : ℝ) * arcDen 12 H) :
+    (H : ℝ) ≤ ((h : ℝ) * arcDen 12 H) ^ 2 * ((blockLenH h H q : ℕ) : ℝ) := by
+  have hD2 := floor_succ_le_two_mul_h (h := h) (H := H) (by linarith)
+  have hmod : H ≤ (⌊((h : ℝ) * arcDen 12 H)⌋₊ + 1) * (H / (⌊((h : ℝ) * arcDen 12 H)⌋₊ + 1))
+      + (⌊((h : ℝ) * arcDen 12 H)⌋₊ + 1) := by
+    have h1 := Nat.div_add_mod H (⌊((h : ℝ) * arcDen 12 H)⌋₊ + 1)
+    have h2 : H % (⌊((h : ℝ) * arcDen 12 H)⌋₊ + 1) < ⌊((h : ℝ) * arcDen 12 H)⌋₊ + 1 :=
+      Nat.mod_lt _ (Nat.succ_pos _)
+    omega
+  have hle : H / (⌊((h : ℝ) * arcDen 12 H)⌋₊ + 1) ≤ blockLenH h H q := le_max_right _ _
+  have hmulR : (H : ℝ) ≤ ((⌊((h : ℝ) * arcDen 12 H)⌋₊ + 1 : ℕ) : ℝ) * ((blockLenH h H q : ℕ) : ℝ)
+      + ((⌊((h : ℝ) * arcDen 12 H)⌋₊ + 1 : ℕ) : ℝ) := by
+    have hstep : H ≤ (⌊((h : ℝ) * arcDen 12 H)⌋₊ + 1) * (blockLenH h H q) + (⌊((h : ℝ)
+        * arcDen 12 H)⌋₊ + 1) := by
+      have := Nat.mul_le_mul_left (⌊((h : ℝ) * arcDen 12 H)⌋₊ + 1) hle
+      omega
+    exact_mod_cast hstep
+  have hchain : (H : ℝ) ≤ 2 * ((h : ℝ) * arcDen 12 H) * ((blockLenH h H q : ℕ) : ℝ) + 2 * ((h : ℝ)
+      * arcDen 12 H) := by
+    nlinarith only [hD2, hmulR, (Nat.cast_nonneg _ : 0 ≤ ↑(blockLenH h H q))]
+  have hL1 : (1 : ℝ) ≤ ((blockLenH h H q : ℕ) : ℝ) := by
+    exact_mod_cast one_le_blockLenH h H q
+  have hprod : 0 ≤ ((h : ℝ) * arcDen 12 H - 4) * (((blockLenH h H q : ℕ) : ℝ) - 1) :=
+    mul_nonneg (by linarith) (by linarith)
+  have hk : 0 ≤ ((h : ℝ) * arcDen 12 H) * ((blockLenH h H q : ℕ) : ℝ)
+      - 2 * ((blockLenH h H q : ℕ) : ℝ) - 2 := by
+    nlinarith only [hprod, harc4, hL1]
+  have hk2 := mul_nonneg (by linarith : (0 : ℝ) ≤ (h : ℝ) * arcDen 12 H) hk
+  nlinarith only [hchain, hk2]
+
+/-- `m4SievedDoorSqBlk2H_L_gk_witness` USED at every regime, at `H = H₋`, `b = 0`, `q = 1`: its
+hypotheses hold there (the band transport by `m4_bandTransport`, the cap and the count binders
+from the regime's floor `H₋ ≥ 4·10⁶`). The use shows that they are jointly satisfiable, and
+nothing more. -/
+theorem m4SievedDoorSqBlk2H_L_gk_witness_at (R : ChowlaRegime) :
+    (∫ n, blockSupSq (doorSievedCoeff_L_gk 0 1) R.Hlo (blockLenH 1 R.Hlo 1) n
+        (((0 : ℤ) : ℝ) / ((1 : ℕ) : ℝ)) ∂(logMeasure R.x R.ω))
+      ≤ 1 * (numBlocks R.Hlo (blockLenH 1 R.Hlo 1) : ℝ) * (blockLenH 1 R.Hlo 1 : ℝ) ^ 2 := by
+  have hlo1 : 1 ≤ R.Hlo := by have := R.hHlo_floor; omega
+  haveI : NeZero R.Hlo := ⟨by omega⟩
+  have hcap : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) * arcDen 12 R.Hlo := by
+    have := one_le_hArcDen_of_regime (h := 1) le_rfl (le_refl R.Hlo)
+    simpa using this
+  exact m4SievedDoorSqBlk2H_L_gk_witness R m4_bandTransport R.Hlo le_rfl R.hHlohi 0 1 one_pos
+    hcap (one_le_blockLenH 1 R.Hlo 1) (blockLenH_le 1 R.Hlo 1 hlo1)
+    (blockLenH_narrow_of_four_b38 (four_le_hArcDen_of_regime (h := 1) le_rfl (le_refl R.Hlo)))
+
+/-- `m4SievedDoorSqH_L_gk_witness` USED at every regime, at `H = H₋`, `α = 0`: its hypotheses
+hold there (the band transport by `m4_bandTransport`, `α = 0` tight-major at a cap `≥ 1`). The
+use shows that they are jointly satisfiable, and nothing more. -/
+theorem m4SievedDoorSqH_L_gk_witness_at (R : ChowlaRegime) :
+    (∫ n, ‖absWindowSum (memSCoeff (calP (AdoorL 1) (s13GK 0 1))
+          (calQK (AdoorL 1) (s13GK 0 1) 1) 2 liouvilleC) R.Hlo n 0‖ ^ 2
+        ∂(logMeasure R.x R.ω))
+      ≤ 1 * (R.Hlo : ℝ) ^ 2 := by
+  have hlo1 : 1 ≤ R.Hlo := by have := R.hHlo_floor; omega
+  haveI : NeZero R.Hlo := ⟨by omega⟩
+  exact m4SievedDoorSqH_L_gk_witness R m4_bandTransport R.Hlo le_rfl R.hHlohi 0
+    (nearRatTight_zero (one_le_hArcDen_of_regime (h := 1) le_rfl (le_refl R.Hlo)))
+
 end Salt.MR
 
 #audit_axioms Salt.MR.regime_cofactor_b38 Salt.MR.s16CofactorSupply_L_gk_witness
@@ -650,3 +715,5 @@ end Salt.MR
   Salt.MR.regime_arc_b38 Salt.MR.chiSummedNH_b38 Salt.MR.m4ChiSummedBlockMeanSqNH_L_gk_witness
   Salt.MR.m4BlockMeanSqBlk2H_L_gk_witness Salt.MR.m4SievedDoorSqBlk2H_L_gk_witness
   Salt.MR.m4SievedDoorSqH_L_gk_witness Salt.MR.halaszPrimesChi_witness
+  Salt.MR.blockLenH_narrow_of_four_b38 Salt.MR.m4SievedDoorSqBlk2H_L_gk_witness_at
+  Salt.MR.m4SievedDoorSqH_L_gk_witness_at
