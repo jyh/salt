@@ -35,14 +35,14 @@ import Salt.Weil.PointCount
 import Salt.HB.Lemma5Bilinear
 
 /-!
-# Joint points for the theorems that read a structure's fields and no bundle (O114 row 545)
+# Joint points for theorems that read a structure, a field or a def, and no bundle (O114 row 545)
 
 Each theorem below USES one landed theorem at one point where all of its hypotheses hold. The
-landed theorems are orphans (no other proof term used them; a `simp` call leaves no such trace)
-whose hypotheses read a structure in dot form, a field (`R.x ≤ x'`, `R.a = 1`, `ρ.re < 1`) or a
-def (`F.l₁ (2 * x) ≤ V₁`), and name no Tier A bundle. A use makes each one non-vacuous at that
-point and nothing more: several points are degenerate (an empty `Finset`, the zero function, the
-trivial character mod `1`).
+landed theorems are orphans: no other proof term used them (a `simp` call that uses an `rfl`
+lemma, as the enlargement ones are, leaves no trace), and their hypotheses read a structure in
+dot form, a field (`R.x ≤ x'`, `R.a = 1`, `ρ.re < 1`) or a def (`F.l₁ (2 * x) ≤ V₁`), and name
+no Tier A bundle. A use makes each one non-vacuous at that point and nothing more: several
+points are degenerate (an empty `Finset`, the zero function, the trivial character mod `1`).
 
 The points:
 - a regime of stride `1`, `strideOneRegime` (`chowlaRegime_exists`), for the regime
