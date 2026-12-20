@@ -49,7 +49,9 @@ DECLARED LIMITS (printed beside every verdict):
     brackets before its `:=` is not read; notation that hides an `∃` is not seen; a string literal that holds `--`
     or `/-` is read as a comment.
   * a free constant that is neither the last quantifier nor the innermost `∃` under a `∀` is not seen.
-  * "free" assumes the constant's multiplier is positive under the statement's hypotheses. No class is kernel-checked.
+  * "free" assumes the constant's multiplier is positive under the statement's hypotheses. THIS GATE kernel-checks no
+    class; a baseline line with a `# kernel:` comment names a lemma whose own build checks that line's class, and this
+    gate neither reads nor runs it.
   * an equation that names a witness, or a bound whose other side names it, is taken for a bound on it, vacuous or
     not (`v + 0 = v`, `v + 1 ≥ v`); only `v = v`, `v ≤ v` and `v ≥ v` are refused.
   * a baselined statement edited into ANOTHER free-shaped statement keeps its line; a moved file re-keys its lines.
@@ -368,7 +370,8 @@ def load_baseline(root):
 LIMITS = [
     "  LIMITS: text, not elaboration (an untyped witness is not taken for ℝ; a theorem with no colon outside brackets is",
     "    not read; an `example` is not censused); a free constant that is neither the last quantifier nor the innermost",
-    "    `∃` under a `∀` is not seen; `free` assumes the constant's multiplier is positive, and no class is kernel-checked;",
+    "    `∃` under a `∀` is not seen; `free` assumes the constant's multiplier is positive, and this gate kernel-checks no",
+    "    class (a baseline `# kernel:` comment names a lemma whose own build does; the gate does not read it);",
     "    a baselined statement edited into another free-shaped statement keeps its line; an equation that names a witness,",
     "    or a bound whose other side names it, is taken for a bound, vacuous or not (only `v = v`, `v ≤ v`, `v ≥ v` are refused).",
 ]

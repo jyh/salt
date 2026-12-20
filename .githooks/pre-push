@@ -234,6 +234,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   fi
 
   bad=0
+  TAGNOTE=
 
   # ---- ARM 1: per commit, with the gates' own patterns -----------------------
   # gate_scan.py exits 0 clean, 1 on a finding, 2 when it could not look. Both
@@ -307,13 +308,42 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     bad=1
   fi
 
+  # ---- ARM 6: the TAG OBJECT of a tag on a NOT-yet-public commit (x86lean row 221) ----
+  # The tag branch above scans a tag object only when its commit is already public; a tag on an
+  # unpushed commit falls through to the arms above, which read COMMITS and never the tag object, so
+  # its message and tagger were read by no arm, for any gate (driven: a private path in such a tag's
+  # message landed in the prover's scratch remote). The push adds that object too, so the same
+  # `gate_scan.py tag` runs here.
+  case "${remote_ref:-}" in
+    refs/tags/*)
+      if [ "$(git cat-file -t "$local_sha" 2>/dev/null)" = "tag" ]; then
+        TINFRA6=
+        [ -n "${INFRA_GATE:-}" ] && [ -f "$ROOT/$INFRA_GATE" ] && TINFRA6="--infra-gate $ROOT/$INFRA_GATE"
+        trc6=0
+        # shellcheck disable=SC2086
+        ( cd "$ROOT" && "$PY" "$SCAN" tag --trailers-gate "$ROOT/$TRAILER_GATE" \
+            --paths-gate "$ROOT/$GATE" --subject-gate "$ROOT/$SUBJECT_GATE" \
+            $TINFRA6 "$local_sha" ) < /dev/null || trc6=$?
+        if [ "$trc6" -ne 0 ]; then
+          if [ "$trc6" -eq 1 ]; then
+            echo "pre-push REFUSED: the tag object ${local_sha} carries a forbidden shape (named above)." >&2
+          else
+            echo "pre-push REFUSED: the tag-object scan could NOT RUN on ${local_sha} (exit ${trc6})." >&2
+          fi
+          bad=1
+        fi
+        TAGNOTE=" + the tag object"
+      fi
+      ;;
+  esac
+
   if [ "$bad" -ne 0 ]; then
     status=1
     continue
   fi
 
   n=$(git rev-list --count "$RANGE" 2>/dev/null) || n="?"
-  echo "pre-push OK [per-commit trailer+paths + private-paths --range + subject gate --range + infra-names --range + ${CERT_NOTE}]: ${local_ref:-<ref>} -> ${remote_ref:-<ref>}, range ${RANGE} (${WHY}), ${n} commit(s) scanned."
+  echo "pre-push OK [per-commit trailer+paths + private-paths --range + subject gate --range + infra-names --range + ${CERT_NOTE}${TAGNOTE}]: ${local_ref:-<ref>} -> ${remote_ref:-<ref>}, range ${RANGE} (${WHY}), ${n} commit(s) scanned."
 done < "$TMPIN"
 
 if [ "$seen" -eq 0 ]; then

@@ -281,6 +281,41 @@ theorem liouville_pinned :
   rw [h3, h5, h7, liouville_nine]
   norm_num
 
+/-- **The Liouville weight is `±1`-normalized** (slot 1).  For `n ≠ 0`, `liouville_apply` gives
+`λ n = (-1)^Ω(n)`, which is `1` or `-1` by `neg_one_pow_eq_or`; at `n = 1`, `Ω(1) = 0`. -/
+theorem liouville_pmNormalized :
+    PmNormalized (fun n => (ArithmeticFunction.liouville n : ℝ)) := by
+  refine ⟨fun n hn => ?_, ?_⟩
+  · dsimp only
+    rw [ArithmeticFunction.liouville_apply (by omega)]
+    push_cast
+    exact neg_one_pow_eq_or ℝ _
+  · dsimp only
+    rw [ArithmeticFunction.liouville_apply one_ne_zero, ArithmeticFunction.cardFactors_one]
+    norm_num
+
+/-- **The Liouville weight satisfies the shift-1 pair-collapse** (slot 2).  `p·N + p = p·(N+1)`,
+`liouville_apply_mul` splits off `λ p` from both factors, and `λ(p)² = 1` erases it (the
+collapse identity of `DilationStability`, which is `private` there). -/
+theorem liouville_pairCollapse :
+    PairCollapse (fun n => (ArithmeticFunction.liouville n : ℝ)) := by
+  intro p N hp _
+  dsimp only
+  have hpN : p * N + p = p * (N + 1) := by ring
+  have hsq : (ArithmeticFunction.liouville p : ℝ) ^ 2 = 1 := by
+    rw [liouville_prime_neg hp]; norm_num
+  rw [hpN, ArithmeticFunction.liouville_apply_mul, ArithmeticFunction.liouville_apply_mul]
+  push_cast
+  linear_combination (ArithmeticFunction.liouville N : ℝ)
+    * (ArithmeticFunction.liouville (N + 1) : ℝ) * hsq
+
+/-- **`pin_minimal` is not vacuous** (O114, Tier A).  Its three hypotheses hold together at the
+Liouville weight: `liouville_pmNormalized`, `liouville_pairCollapse` and `liouville_pinned`.  The
+pin it returns exists independently (`λ 2 = -1`); this is a use of `pin_minimal` at a point. -/
+theorem pin_minimal_witness :
+    ∃ n, 1 ≤ n ∧ (ArithmeticFunction.liouville n : ℝ) = -1 :=
+  pin_minimal _ liouville_pmNormalized liouville_pairCollapse liouville_pinned
+
 /-! ### Outside the slots: a detector and a degenerate blind family (wall-L5)
 
 Slot 2 alone constrains almost nothing.  Both weights below satisfy `PairCollapse`

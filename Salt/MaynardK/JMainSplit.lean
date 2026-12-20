@@ -56,28 +56,6 @@ def MvJMainSplitGen (n : ℕ) (P : BPoly (n + 1)) (m : Fin (n + 1)) : Prop :=
         ≤ c * (1 + (W'.totient : ℝ) / W' * Real.log R) ^ n / Real.log R
           + A * (1 + Salt.Maynard.phiAtomSum R W') ^ n / D
 
-/-! ## list helpers (copied from MvSplit) -/
-
-/-- for `a i ∈ [0, 1]` on `s`, `1 − Π_{i ∈ s} a i ≤ Σ_{i ∈ s} (1 − a i)`. -/
-private lemma one_sub_prod_le_sum {ι : Type*} (s : Finset ι) (a : ι → ℝ)
-    (ha : ∀ i ∈ s, 0 ≤ a i ∧ a i ≤ 1) :
-    1 - ∏ i ∈ s, a i ≤ ∑ i ∈ s, (1 - a i) := by
-  classical
-  induction s using Finset.induction with
-  | empty => simp
-  | insert x s hx ih =>
-    rw [Finset.prod_insert hx, Finset.sum_insert hx]
-    have hax := ha x (Finset.mem_insert_self x s)
-    have has : ∀ i ∈ s, 0 ≤ a i ∧ a i ≤ 1 := fun i hi => ha i (Finset.mem_insert_of_mem hi)
-    have hih := ih has
-    have hsum_nn : 0 ≤ ∑ i ∈ s, (1 - a i) :=
-      Finset.sum_nonneg (fun i hi => by have := (has i hi).2; linarith)
-    have hprod_nn : 0 ≤ ∏ i ∈ s, a i := Finset.prod_nonneg (fun i hi => (has i hi).1)
-    have hprod_le1 : ∏ i ∈ s, a i ≤ 1 :=
-      Finset.prod_le_one (fun i hi => (has i hi).1) (fun i hi => (has i hi).2)
-    nlinarith only [hax, hsum_nn, hih]
-
-
 /-- the relative gap at general `n ≥ 1`, under the five hypotheses of `mjs_M0_rel`:
 `Σ_{ρ ∈ kSieveIndex n R W'} (1/Π_i gMult (ρ i) − 1/Π_i φ(ρ i))`
 `≤ 8n · 2^(n−1) · (phiAtomSum R W')^n / D`. -/
@@ -110,7 +88,7 @@ private lemma gap_rel_g (n : ℕ) (hn : 1 ≤ n) (W' : ℕ) (hW' : Squarefree W'
         = ∏ p ∈ x.primeFactors, (((p:ℝ) - 2) / ((p:ℝ) - 1)) := by
       rw [hgcast, hφcast, ← Finset.prod_div_distrib]
     rw [hratio]
-    have hbnd := one_sub_prod_le_sum x.primeFactors (fun p => ((p:ℝ) - 2) / ((p:ℝ) - 1))
+    have hbnd := mjs_one_sub_prod_le_sum x.primeFactors (fun p => ((p:ℝ) - 2) / ((p:ℝ) - 1))
       (fun p hp => by
         have h1 := hφpos p hp
         have h3 : (3:ℝ) ≤ (p:ℝ) := by have := hp3 p hp; exact_mod_cast this
@@ -151,7 +129,7 @@ private lemma gap_rel_g (n : ℕ) (hn : 1 ≤ n) (W' : ℕ) (hW' : Squarefree W'
     have h1prod : 1 - (∏ i, (gMult (ρ i) : ℝ)) / (∏ i, (Nat.totient (ρ i) : ℝ))
         ≤ ∑ i, (∑ p ∈ (ρ i).primeFactors, (1 / ((p:ℝ) - 1))) := by
       rw [hprodratio]
-      refine le_trans (one_sub_prod_le_sum Finset.univ
+      refine le_trans (mjs_one_sub_prod_le_sum Finset.univ
         (fun i => (gMult (ρ i) : ℝ) / (Nat.totient (ρ i) : ℝ)) (fun i _ => ?_)) ?_
       · exact ⟨div_nonneg (le_of_lt (hgpos i)) (le_of_lt (hφpos i)),
           (div_le_one (hφpos i)).mpr (hgleφ i)⟩
