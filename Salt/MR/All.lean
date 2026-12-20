@@ -1587,7 +1587,7 @@ open Salt.Tactic in
   Salt.MR.arcDen_mono
   Salt.MR.arcRadius_mono
   Salt.MR.exists_large_den_of_minor
-  Salt.MR.mem_bigXi_iff
+  Salt.Entropy.Chowla.mem_bigXi
   Salt.MR.norm_expSum_le_sum
   Salt.MR.not_mem_bigXi_of_norm_lt
   Salt.MR.threshold_le_sum_inv_of_mem

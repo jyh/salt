@@ -80,7 +80,7 @@ lower bounds on `log`s.
 | theorem used | the point |
 |---|---|
 | `seam_gate_package` | `f = 0`, `X = 1`, `T = 0` |
-| `Chen.row_exp_le_rpow` (private) | `x = 1`, `c = e = 0` |
+| `Chen.exp_le_rpow` | `x = 1`, `c = e = 0` |
 | `Chen.tail187_integral_le` | `x = ⌈exp 9⌉₊`, `p₁ = exp 1` |
 | `door_h_le_hTwo` | `X = exp 1`, `C = h = 0` |
 | `dyadicPairs_card_le_exp` | `P_j = Q_j = 0`, `L = 0` |
@@ -133,11 +133,10 @@ theorem seam_gate_package_at :
     type_of% (seam_gate_package (fun _ => 0) (X := 1) (T := 0) le_rfl Real.log_one.ge) :=
   seam_gate_package (fun _ => 0) (X := 1) (T := 0) le_rfl Real.log_one.ge
 
-open private row_exp_le_rpow from Salt.Chen.ChenRows1 in
-/-- `Chen.row_exp_le_rpow` (a `private` theorem) USED at `x = 1`, `c = e = 0`. -/
-theorem row_exp_le_rpow_at :
-    type_of% (row_exp_le_rpow (x := 1) (c := 0) (e := 0) one_pos (by simp)) :=
-  row_exp_le_rpow (x := 1) (c := 0) (e := 0) one_pos (by simp)
+/-- `Chen.exp_le_rpow` USED at `x = 1`, `c = e = 0`. -/
+theorem exp_le_rpow_at :
+    type_of% (Salt.Chen.exp_le_rpow (x := 1) (c := 0) (e := 0) one_pos (by simp)) :=
+  Salt.Chen.exp_le_rpow (x := 1) (c := 0) (e := 0) one_pos (by simp)
 
 /-- `Chen.tail187_integral_le` USED at `x = ⌈exp 9⌉₊`, `p₁ = exp 1`. -/
 theorem tail187_integral_le_at :
@@ -431,7 +430,7 @@ theorem T1_mass_floor_at :
 end Salt.MR
 
 #audit_axioms Salt.MR.le_log_natCeil_exp_pt Salt.MR.seam_gate_package_at
-  Salt.MR.row_exp_le_rpow_at Salt.MR.tail187_integral_le_at Salt.MR.door_h_le_hTwo_at
+  Salt.MR.exp_le_rpow_at Salt.MR.tail187_integral_le_at Salt.MR.door_h_le_hTwo_at
   Salt.MR.dyadicPairs_card_le_exp_at Salt.MR.band_gate_threshold_cfb_at
   Salt.MR.cfb_exit_summand_le_at Salt.MR.seamAnn_subset_Mrange_window_at
   Salt.MR.expEM_le_of_floor_at

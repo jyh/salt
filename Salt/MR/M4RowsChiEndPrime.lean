@@ -289,35 +289,6 @@ private lemma d5p_weight_gates {X h T Xd Q1 : ℝ} (hh4 : 4 ≤ h) (hX0 : 0 < X)
       linarith
     rw [hid]; linarith
 
-/-- `M4RowsChiEnd.d5_row_weigh`, re-minted. -/
-private lemma d5p_row_weigh {w Sq A B C D s a b c d : ℝ}
-    (hS : w * Sq ≤ s) (hA : w * A ≤ a) (hB : w * B ≤ b) (hC : w * C ≤ c) (hD : w * D ≤ d) :
-    w * (Sq + (A + B + C) + D) ≤ s + (a + b + c) + d := by
-  have h : w * (Sq + (A + B + C) + D) = w * Sq + (w * A + w * B + w * C) + w * D := by ring
-  rw [h]; linarith
-
-/-- `M4RowsChiEnd.d5_level1_weigh`, re-minted. -/
-private lemma d5p_level1_weigh {w Hq Lq R Pq Br : ℝ}
-    (hHL : 0 ≤ 2 * (Hq * Lq + 1)) (hPq : 0 ≤ Pq) (hBr : 0 ≤ Br) (hR9 : w * R ≤ 9) :
-    w * (2 * (Hq * Lq + 1) * R * Pq * Br) ≤ 18 * (Hq * Lq + 1) * Pq * Br := by
-  have hid : w * (2 * (Hq * Lq + 1) * R * Pq * Br)
-      = (2 * (Hq * Lq + 1) * Pq * Br) * (w * R) := by ring
-  have h0 : (0 : ℝ) ≤ 2 * (Hq * Lq + 1) * Pq * Br := by positivity
-  rw [hid]
-  linarith only [mul_le_mul_of_nonneg_left hR9 h0]
-
-/-- `M4RowsChiEnd.d5_term3_weigh`, re-minted: `960·3 = 2880`, at ANY nonnegative bracket —
-which is why the primed row sum passes through it untouched. -/
-private lemma d5p_term3_weigh {w R Z : ℝ} (hZ : 0 ≤ Z) (hR : w * R ≤ 3) :
-    w * (960 * R * Z) ≤ 2880 * Z := by
-  have hid : w * (960 * R * Z) = 960 * Z * (w * R) := by ring
-  rw [hid]
-  linarith [mul_le_mul_of_nonneg_left hR (mul_nonneg (by norm_num : (0 : ℝ) ≤ 960) hZ)]
-
-/-- `M4RowsChiEnd.d5_ball_weigh`, re-minted. -/
-private lemma d5p_ball_weigh {w S : ℝ} (hw1 : w ≤ 1) :
-    w * (8 * S ^ 2) ≤ 8 * S ^ 2 := by nlinarith only [hw1, sq_nonneg S]
-
 /-- **THE PER-`χ` ROW NUMBER AT ⟦R1⟧'s BRACKET** (`m4MrowChiEnd'`).
 `M4RowsChiEnd.m4MrowChiEnd` with its Lemma-12 summand's `p²` slot at the `X_d`-FREE constant
 `24/𝒫ⱼ`.  Every other summand — the ball leg, the §8.1 level-1 term, the `𝒯`-leg and the
@@ -436,9 +407,9 @@ theorem m4_rowChi_weighed_end' {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ
     linarith [d5p_rowsSum_nonneg (A := A) (G := G) (Jb := Jb) (Xd := Xd) (H1 := H1) hXd1 hH1]
   have hZ0 : (0 : ℝ) ≤ (Real.log X) ^ (-theta293 + ε) := Real.rpow_nonneg hL0 _
   unfold m4MrowChiEnd'
-  exact d5p_row_weigh (d5p_ball_weigh hw1)
-    (d5p_level1_weigh hHL0 hPq0 hBr0 hg9)
-    (a2_term2_weigh hCt hY0 hg244) (d5p_term3_weigh hRS0 hg3) (a2_term4_weigh hZ0 hg32)
+  exact m4_row_weigh (m4_ball_weigh hw1)
+    (m4_level1_weigh hHL0 hPq0 hBr0 hg9)
+    (a2_term2_weigh hCt hY0 hg244) (d5_term3_weigh hRS0 hg3) (a2_term4_weigh hZ0 hg32)
 
 /-! ## §4 — THE DELIVERABLE: the `hrowsSum` slot, per character, at ⟦R1⟧'s bracket
 

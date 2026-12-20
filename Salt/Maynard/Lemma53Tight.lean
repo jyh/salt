@@ -75,27 +75,12 @@ theorem moebius_sq_one' {n : ℕ} (hn : Squarefree n) :
   have hc : ((μ n : ℤ) : ℝ) ^ 2 = (((μ n) ^ 2 : ℤ) : ℝ) := by push_cast; ring
   rw [hc, h]; norm_num
 
-/-- Per-coordinate factorization (local copy of the private `g_factor_prod`). -/
-theorem g_factor_prod' {r : ℕ} (hr : Squarefree r)
-    (hodd : ∀ p ∈ r.primeFactors, 3 ≤ p) :
-    (gMult r : ℝ) * (r : ℝ) / (Nat.totient r : ℝ) ^ 2
-      = ∏ p ∈ r.primeFactors, (1 - (((p : ℝ) - 1)⁻¹) ^ 2) := by
-  have hrprod : (r : ℝ) = ∏ p ∈ r.primeFactors, (p : ℝ) := by
-    rw [← Nat.cast_prod, Nat.prod_primeFactors_of_squarefree hr]
-  rw [gMult_cast hodd, hrprod, totient_squarefree_cast hr,
-    ← Finset.prod_mul_distrib, ← Finset.prod_pow, ← Finset.prod_div_distrib]
-  refine Finset.prod_congr rfl (fun p hp => ?_)
-  have hp3 : (3 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hodd p hp
-  have hp1 : (p : ℝ) - 1 ≠ 0 := by linarith
-  field_simp
-  ring
-
 /-- `g(ρ)·ρ/φ(ρ)² ∈ [0,1]` (local copy of the private `gr_ratio_mem`). -/
 theorem gr_ratio_mem' {ρ : ℕ} (hρ : Squarefree ρ)
     (hodd : ∀ p ∈ ρ.primeFactors, 3 ≤ p) :
     0 ≤ (gMult ρ : ℝ) * (ρ : ℝ) / (Nat.totient ρ : ℝ) ^ 2
       ∧ (gMult ρ : ℝ) * (ρ : ℝ) / (Nat.totient ρ : ℝ) ^ 2 ≤ 1 := by
-  rw [g_factor_prod' hρ hodd]
+  rw [g_factor_prod hρ hodd]
   refine ⟨Finset.prod_nonneg (fun p hp => ?_),
     Finset.prod_le_one (fun p hp => ?_) (fun p hp => ?_)⟩
   · have h3 : (3 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hodd p hp
@@ -107,30 +92,6 @@ theorem gr_ratio_mem' {ρ : ℕ} (hρ : Squarefree ρ)
     have h1 : ((p : ℝ) - 1)⁻¹ ≤ 1 := by rw [inv_le_one_iff₀]; right; linarith
     nlinarith only [h0, h1]
   · nlinarith [sq_nonneg (((p : ℝ) - 1)⁻¹)]
-
-/-- The coordinate factorization (local copy of the private `tail_factor_le`). -/
-private theorem tail_factor_le' (k R : ℕ) (j : Fin k) (r : Fin k → ℕ)
-    (H : Fin k → ℕ → ℝ) (hH : ∀ i x, 0 ≤ H i x) :
-    ∑ a ∈ (kSieveIndex k R (W k)).filter (fun a => (∀ i, r i ∣ a i) ∧ a j ≠ r j),
-        ∏ i, H i (a i)
-      ≤ ∏ i, ∑ x ∈ tailCoordSet k R r j i, H i x := by
-  classical
-  rw [Finset.prod_univ_sum]
-  apply Finset.sum_le_sum_of_subset_of_nonneg
-  · intro a ha
-    rw [Finset.mem_filter] at ha
-    obtain ⟨haK, hguard, hdev⟩ := ha
-    have hK := (mem_kSieveIndex_iff a).mp haK
-    rw [Fintype.mem_piFinset]
-    intro i
-    simp only [tailCoordSet, Finset.mem_filter, Finset.mem_range]
-    refine ⟨kSieveIndex_coord_lt haK i, hK.1 i, ?_, hguard i, ?_⟩
-    · intro p hp
-      exact D₀_lt_of_prime_dvd_coord haK (Nat.prime_of_mem_primeFactors hp)
-        (Nat.dvd_of_mem_primeFactors hp)
-    · intro hij; subst hij; exact hdev
-  · intro a _ _
-    exact Finset.prod_nonneg (fun i _ => hH i (a i))
 
 /-! ## Tight `μ²/φ²` tail bounds via `euler_tail_L` at `L = 1` -/
 
@@ -373,7 +334,7 @@ theorem htail_tight (k R : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ)
               ∏ i, H i (a i)
         ≤ rankinC * Real.log R * (4 / (D₀ k : ℝ)) * Real.exp 4 := by
     intro j hj
-    have hfact := tail_factor_le' k R j r H hHnn
+    have hfact := tail_factor_le k R j r H hHnn
     set U : Fin k → ℝ := fun i =>
       (r i : ℝ) * (if i = j then (1 / (Nat.totient (r i) : ℝ) ^ 2) * (4 / (D₀ k : ℝ))
         else (1 / (Nat.totient (r i) : ℝ) ^ 2) * (1 + 4 / (D₀ k : ℝ))) with hUdef
@@ -883,38 +844,6 @@ private lemma sumFTilde_le_B1' (k R : ℕ) (T : ℝ) (hR : 2 ≤ R) :
       exact Nat.one_le_iff_ne_zero.mpr ham.2.1.ne_zero
     exact div_nonneg (fWt_nonneg hr hR) (Nat.cast_nonneg _)
 
-/-- `yTensor (update u m am) ≤ fTilde(am) · ∏_{i ≠ m} fTilde(uᵢ)`: when the updated tuple is in
-the index the product splits off its `m`-th factor with equality (`Finset.mul_prod_erase`,
-`Function.update_self`, `Function.update_of_ne`); otherwise `yTensor = 0` and the product is
-nonnegative (`fTilde_nonneg`). Local copy. -/
-private lemma yTensor_update_le' (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
-    (u : Fin k → ℕ) (am : ℕ) :
-    yTensor k R T (Function.update u m am)
-      ≤ fTilde k R T am * ∏ i ∈ Finset.univ.erase m, fTilde k R T (u i) := by
-  have hprodeq : (∏ i, fTilde k R T ((Function.update u m am) i))
-      = fTilde k R T am * ∏ i ∈ Finset.univ.erase m, fTilde k R T (u i) := by
-    rw [← Finset.mul_prod_erase Finset.univ
-      (fun i => fTilde k R T ((Function.update u m am) i)) (Finset.mem_univ m)]
-    rw [Function.update_self]
-    congr 1
-    refine Finset.prod_congr rfl (fun i hi => ?_)
-    rw [Function.update_of_ne (Finset.ne_of_mem_erase hi)]
-  simp only [yTensor]
-  split_ifs with hmem
-  · exact le_of_eq hprodeq
-  · exact mul_nonneg (fTilde_nonneg k R T am hR)
-      (Finset.prod_nonneg (fun i _ => fTilde_nonneg k R T _ hR))
-
-/-- `0 ≤ Σ_{am < R} yTensor (update u m am) / φ(am)`, termwise by `yTensor_nonneg` and
-`Nat.cast_nonneg`; it discharges the absolute value in `errbox_le'`. Local copy. -/
-private lemma contraction_nonneg' (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
-    (u : Fin k → ℕ) :
-    0 ≤ ∑ am ∈ Finset.range R,
-        yTensor k R T (Function.update u m am) / (Nat.totient am : ℝ) := by
-  apply Finset.sum_nonneg
-  intro am _
-  exact div_nonneg (yTensor_nonneg k R T hR _) (Nat.cast_nonneg _)
-
 /-- `Σ_{am < R} yTensor (update u m am) / φ(am) ≤ (∏_{i ≠ m} fTilde(uᵢ)) · B₁`: termwise
 `yTensor_update_le'`, the factor `P = ∏_{i ≠ m} fTilde(uᵢ) ≥ 0` pulled out of the sum, then
 `sumFTilde_le_B1'`. Local copy. -/
@@ -931,7 +860,7 @@ private lemma contraction_le' (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
         apply Finset.sum_le_sum
         intro am _
         rw [div_eq_mul_inv, div_eq_mul_inv]
-        exact mul_le_mul_of_nonneg_right (yTensor_update_le' k R T m hR u am)
+        exact mul_le_mul_of_nonneg_right (yTensor_update_le k R T m hR u am)
           (inv_nonneg.mpr (Nat.cast_nonneg _))
     _ = P * ∑ am ∈ Finset.range R, fTilde k R T am / (Nat.totient am : ℝ) := by
         rw [Finset.mul_sum]
@@ -987,7 +916,7 @@ private lemma errbox_le' (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
     have hPnn : 0 ≤ P := Finset.prod_nonneg (fun i _ => fTilde_nonneg k R T _ hR)
     set Φ := ∏ i, (Nat.totient (u i) : ℝ) with hΦdef
     have hΦpos : 0 < Φ := Finset.prod_pos (fun i _ => hφpos i)
-    have hbnn := contraction_nonneg' k R T m hR u
+    have hbnn := contraction_nonneg k R T m hR u
     have hble := contraction_le' k R T m hR u
     set b := ∑ am ∈ Finset.range R,
         yTensor k R T (Function.update u m am) / (Nat.totient am : ℝ) with hbdef
