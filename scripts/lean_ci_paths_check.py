@@ -47,7 +47,8 @@ WF = ".github/workflows/lean_action_ci.yml"
 LIMITS = ("LIMITS: documented path semantics reproduced, GitHub not called; the workflow's job wiring is not run here, only "
           "its binding lines are pinned as live text (a comment does not count; the shell's semantics are not read), and the "
           "key sets of the census step, the verdict step, the vacuity job, the build job and the workflow's top level are "
-          "pinned exactly, so an added key fails in any spelling; keys inside the other steps and jobs are not read; "
+          "pinned exactly, so an added key fails in any spelling; keys inside the other steps and jobs, and the contents "
+          "of the workflow's own `env:` (a `BASH_ENV` there passes), are not read; "
           "the annotation is pinned to the toolkit's escaping rules as documented, not read back from a check run")
 
 def load_patterns(path=WF):

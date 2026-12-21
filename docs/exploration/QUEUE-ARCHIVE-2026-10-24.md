@@ -1021,7 +1021,7 @@
    | the Captain's §8 | *"#1 (A)"*; *"math's gate: (A) + 60↦63; the one-declaration probe first"*; (B1) not granted, no setting | the 2026-09-10 council minute, row "math §8, the h-cap fork": *"#1 (A)"* recorded WITH the 60↦63 node; the disposition string verbatim; no (B1) setting anywhere in the minute | ✅ |
    | cost 1 | PR #101 → `086e6f5f`, four twins, `[3 axioms]`, 306/−0 | `gh pr view 101` MERGED 2026-09-09T22:46:05Z; the merge commit is `d3a1413b` and `086e6f5f` is its second parent (the branch head, an ancestor of main); `git diff --numstat d3a1413b^1 d3a1413b` = All.lean 27 · StridePairReceipt 138 · StridePairReceiptG 141 = **+306 −0**; the All.lean block audits `flat_roadExit_generic_h_14` · `flat_door_head_xceil_h_14` · both `_g14` twins, "4 obligations, 4 landed" | ✅ (the cited sha is the LANDED commit; the merge is `d3a1413b`) |
    | cost 8 | PR #108, NINE twins to `flat_capstone_generic_h_14`, 558/−0 | MERGED 2026-09-11T11:22:03Z → `3b047496`; numstat All.lean 40 · S11Arc36 58 · S16ComposeLH 74 · S16FlatTerminalLinear 51 · S16ProducersH 178 · StridePairReceipt 157 = **+558 −0**; the All.lean block audits **9** names, "9 obligations, 9 landed" | ✅ |
-   | 60↦63 | PR #109: `capeps_master_63` · `capeps_expbound_63` · `capeps_row_phi_h_14` · `capeps_row_tail_h_14`, 254/−0; `capeps_bigexp_63` NOT minted | MERGED 2026-09-11T13:05:41Z → `ee5acff9`; numstat All.lean 29 · S13CapGateLinearLH 225 = **+254 −0**; the four declared at `S13CapGateLinearLH.lean:1907 · :2032 · :2053 · :2101`, audited in All.lean, "4 obligations, 4 landed"; `grep -F capeps_bigexp_63 Salt/` → 0 | ✅ |
+   | 60↦63 | PR #109: `capeps_master_63` · `capeps_expbound_63` · `capeps_row_phi_h_14` · `capeps_row_tail_h_14`, 254/−0; `capeps_bigexp_63` NOT minted | MERGED 2026-09-11T13:05:41Z → `ee5acff9`; numstat All.lean 29 · S13CapGateLinearLH 225 = **+254 −0**; the four declared on 09-11 at lines 1907, 2032, 2053 and 2101 of `S13CapGateLinearLH.lean` (at main on 2026-12-20: `S13CapEps.lean:107` and `S13CapGateLinearLH.lean:1519 · :1542 · :1587`), audited in All.lean, "4 obligations, 4 landed"; `grep -F capeps_bigexp_63 Salt/` → 0 | ✅ |
    | this stamp's own landing | #110 | MERGED 2026-09-11T13:26:34Z → `e8a45989` = `origin/main`; `docs/QUEUE.md` **+81 −0**, nothing else | ✅ |
    | `[3 axioms]` on every name | asserted per PR | `#audit_axioms` is a BUILD ERROR naming the offender (`Salt/Tactic/AuditAxioms.lean`); `main` at `e8a45989` builds green (`Lean Action CI` success 13:26:37Z · `Scrub` success) with all three blocks in `Salt/MR/All.lean` ⇒ the kernel receipt is that green build; not re-run here | ✅ |
    | "no consumers" | all thirteen new names | `grep -F` each name across `Salt/` outside `All.lean`: the capstone and the four cap-gate names have **0** hits outside their declaring file; the four names with outside hits (`…_ceiling_kwide_14` · `m4_arith_henv_constPoolH_L_gk_14` · `arc36_of_regime_h_14` · `arc36_of_floor_h_14`) are read ONLY inside the rung's own supplier chain (StridePairReceipt · S16ComposeLH · S16FlatTerminalLinear) | ✅ as "no consumer outside the rung" |
@@ -1416,7 +1416,7 @@ RESURRECTS THEM:**
     `Salt/MR/MRTProp24.lean:327` **`mrtS_dilate`** (the membership half, an iff, no lower bound on
     `m`) and `:386` **`mrtS_indicator_mul_dilate`** (the summand form the arc consumer takes),
     landed `e0fea691` 08/27 10:29, ancestor of main since the 08/29 merge `b2340108`. **Both
-    `[propext, Classical.choice, Quot.sound]`**, audited by name at `Salt/MR/All.lean:8688-8689`.
+    `[propext, Classical.choice, Quot.sound]`**, audited by name at `Salt/MR/All.lean:8692-8693`.
     The statement act WAS performed at the proper tier: the helm drafted it, the Captain ratified it
     as drafted on all five questions, and the file's own header records that the Lean text is
     VERBATIM from that draft. **Iron rule 1 was satisfied, not bypassed.**
@@ -7149,7 +7149,7 @@ numbering is UNVERIFIED.
      `Salt/MR/All.lean`. Statements elaborated sorry-bodied BEFORE the executor and byte-identical after.
    * ⛔✅ **S-2 — CLOSED AS SUPPLIED, NOT BUILT.** The form the road consumes is already on `main`:
      **`mrtUniformityXiL2AffW_holds_flat_stride_g12b` (`Salt/MR/StridePairReceiptG12b.lean:1026`, audited
-     `Salt/MR/All.lean:10514`, landed in `e23b45c5` — β W34 H1).** It carries the `ε` pin, `162 ≤ A ∧ A₀ ≤ A`,
+     `Salt/MR/All.lean:10518`, landed in `e23b45c5` — β W34 H1).** It carries the `ε` pin, `162 ≤ A ∧ A₀ ≤ A`,
      `Ra.a = a`, `Ra.b = b`, the `ρ` cap and the transported grade `a·Zr·ρ + E` with `Zr ≤ 1.02`, `E` bounded.
      ⛔ **The `b`-UNIFORM one-regime form is UNSUPPLIED and UNNEEDED:** every landed supplier is `∀b, ∃R`
      (~~the `A` depends on `b` through the `Hopq` arm~~ — ⛔ **REFUTED AT THE WITNESS 2026-09-14 by the census
