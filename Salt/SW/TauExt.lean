@@ -29,7 +29,7 @@ restriction enters its **proof** — not its statement — gives a clean answer:
   **ignores** (`ZetaEM.lean:123`, the binder is literally `_him`) because it reduces to the
   height-free `norm_zeta_sub_approx_le_strip`;
 * every `β₀`-side use of `hZ` is at a **real** point (`hZ (β₀ : ℂ)`, `DHCore.lean:352,713`,
-  `DHExtractW.lean:319,1187`, `CrushE.lean:225`) — height `0`, height-free already;
+  `DHExtractW.lean:319,1187`, `CrushE.lean:213`) — height `0`, height-free already;
 * the only other structural reading of the height is the crude `‖ρ‖ ≤ 2` inside `C2Rho_le`
   (`TBalR8.lean:2067`), which is a *polynomial* dependence: at `|Im ρ| ≤ T` it becomes
   `‖ρ‖ ≤ 1 + T ≤ Q` with `Q = q(|Im ρ| + 2)` the contract's own base.
