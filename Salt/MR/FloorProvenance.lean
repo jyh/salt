@@ -91,9 +91,8 @@ namespace Salt.MR
 
 /-! ## §0 — the triple-log bookkeeping
 
-A verbatim re-derivation of `PropA3Core`'s private `logloglog_two_X_nonneg` (`private` there,
-so unreachable across files); the statement is byte-identical to the original. Its two
-siblings, `expexp_le_two_X` and `logloglog_mono_of_le`, are public since O13-e batch 2. -/
+A verbatim, byte-identical re-derivation of `PropA3Core`'s private `logloglog_two_X_nonneg`. Its
+siblings `expexp_le_two_X` and `logloglog_mono_of_le` are public since O13-e batch 2. -/
 
 /-- `logloglog(2X+16) ≥ 0` for `X ≥ e` (verbatim `PropA3Core.logloglog_two_X_nonneg`) — what
 makes the in-statement `−5·logloglog(2X+16)` a genuine downward correction. -/

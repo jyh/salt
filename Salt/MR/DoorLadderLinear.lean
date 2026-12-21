@@ -54,8 +54,9 @@ open scoped BigOperators
 
 /-! ## §0 — the rpow/arith stones
 
-`DoorFrameH1`'s helper stones, `rpow_pow_eq` among them (public since O13-e batch 2), are read
-from there. -/
+`DoorFrameH1`'s helper stones are read from there, `rpow_pow_eq` among them
+(public since O13-e batch 2). It is door-free, so no `_L` form of it is
+warranted. -/
 
 /-! ## §1 — `DoorFrameH1` at the linear anchor -/
 
