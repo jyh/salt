@@ -97,9 +97,9 @@ def cofkRSconst (Cb : ℝ) : ℝ :=
 with the far arm at `2√2/seamRad + farErr34 ≤ 5·(log X)^{−ρ₂₉₃}`. -/
 def cofkRConst (Cb : ℝ) : ℝ := 3 * (2 * cofkRSconst Cb + 5)
 
-/-- **THE ONE SCALE THRESHOLD** (`cofkRThr`).  Everything the repaired register asks of the
-scale, in one closed form on `log H₋`: `10⁶` for headroom, `Xsk` for the
-supplier's opaque wide threshold, `Y0` for the GS-7.1 certificate's own threshold
+/-- **THE ONE SCALE THRESHOLD** (`cofkRThr`).  What the repaired register's constants ask of the
+scale, beside the floor `518 ≤ loglog H₋`: one closed form on `log H₋`, `10⁶` for headroom, `Xsk`
+for the supplier's opaque wide threshold, `Y0` for the GS-7.1 certificate's own threshold
 (`farErr34_local_closes`), and `450·log(1 + C_q + Rconst)` for the grading gate
 `1728·C_q·(4·Rconst)² ≤ (log X)^{2θ₂₉₃}`.  Every summand is a quantity the terminal's design
 constant `A` can be chosen above — provided `A` is chosen AFTER `C_q`, which is what the
@@ -455,16 +455,16 @@ theorem cofkR_farSup_priced {X W Y : ℝ}
 
 `CofactorBulk` §4's instantiation, at `D(j) := ⌈log X⌉₊` and with `C_R` taken from the
 predicate's OWN existential rather than pinned at `gradeCR2 Cb`.  The seventeen conjuncts are
-discharged, not carried: one scale gate (`cofkRThr`, absorbed by the terminal's design
-constant) and one named cushion (`K_vt`, Siegel-genre) are all that is left. -/
+discharged, not carried.  Left are the regime floors (`1/500 ≤ ε`, `518 ≤ loglog H₋`,
+`loglogFloor50 ≤ H₋`), one scale gate (`cofkRThr`) and one cushion (`K_vt`, Siegel-genre). -/
 
 set_option maxHeartbeats 24000000 in
 -- the ~35-binder instantiation of `m4_supplier_complete` and the seventeen discharged
 -- conjuncts elaborate in ONE context; no tactic search happens at the top level
 /-- **⟦THE CO-FACTOR DEBT, DISCHARGED AT THE REPAIRED LADDER⟧**
 (`cofkR_cofactorSupply_L_gk`).  ⟦RULING 9⟧'s co-factor supply
-`S16CofactorSupply_L_gk K Cq R M` holds at every socket of every regime whose scale clears
-`cofkRThr` — modulo the ONE `K_vt` cushion.
+`S16CofactorSupply_L_gk K Cq R M` holds at every socket of every regime with `1/500 ≤ ε`,
+`518 ≤ loglog H₋` and a scale past `cofkRThr` — modulo the ONE `K_vt` cushion.
 
 ⟦WHAT CHANGED FROM `cofkL_cofactorSupply_L_gk_of_bulk`⟧ the dilation ladder is
 `D ≡ ⌈log X⌉₊` instead of `D ≡ 1`, and the exit constant is the freed existential
@@ -476,7 +476,7 @@ set_option maxHeartbeats 24000000 in
 `K_vt` is `RegisterSupply.cofkL_capFreeFloor_at_socket`'s `_vt` floor constant; its third leg
 bottoms out at `SiegelArm`'s EVT minimum of `‖L(s,χ)‖` on a box uniform in `q` — the
 Siegel-zero obstruction itself, traced by `REGISTER-INHABIT` — so it is carried by name, with
-the trace behind it, and NOT discharged. -/
+the trace behind it, and NOT discharged.  (`Kvt` is bound here and bounded only below.) -/
 theorem cofkR_cofactorSupply_L_gk :
     ∃ (Xsk Y0 : ℝ) (Kvt : ℕ → ℕ → ℝ) (Cb : ℝ),
       0 < Xsk ∧ pin2Gate ≤ Y0 ∧ (∀ K Qm : ℕ, 0 ≤ Kvt K Qm) ∧ 0 ≤ Cb ∧

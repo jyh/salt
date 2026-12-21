@@ -98,7 +98,7 @@ the `(1+tiny)^{E} ≤ e < 3` regime factor, the **D-recursion** is
 which the closed form `D(k,r) = (C₀ k)^r` satisfies with equality
 (`vmvtConst_succ`).
 
-## Status / resume map (updated per rung)
+## Status / resume map (as of rung R1; the theorem has landed since: `Salt.Vmvt.vmvt`)
 
 * **R1 — DONE (this session).**  Statement (`VmvtBound`), the closed forms
   (`vmvtEta`/`vmvtExp`/`vmvtConst`/`vmvtC0`), the validated recursion arithmetic

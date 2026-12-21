@@ -7876,8 +7876,8 @@ of the pinned `gradeCR2 Cb`, and INHABITS all seventeen conjuncts:
 * the `T`-window conjuncts are the socket's own arithmetic (`S13CapFloor.capfloor_core` gives
   `log 2T ≥ (log X)/2` at EVERY admissible `T`, because `2^j ≤ H` and `log H ≤ √H/2`).
 
-`cofkR_cofactorSupply_L_gk`: ⟦RULING 9⟧'s co-factor supply, DISCHARGED, modulo ONE scale gate
-(`cofkRThr`, absorbed by the design constant) and ONE named cushion (`K_vt`, Siegel-genre).
+`cofkR_cofactorSupply_L_gk`: ⟦RULING 9⟧'s co-factor supply, DISCHARGED, modulo the regime floors
+(`1/500 ≤ ε`, `518 ≤ loglog H₋`), ONE scale gate (`cofkRThr`) and ONE cushion (`K_vt`).
 
 ⟦THE HOIST⟧ `RegisterCompose` moves the lever inside the `∃`-prefix at three hops (each the
 landed body plus one `intro K`; legal because `C_q` is `K`-independent from hop 3 down) and at
@@ -8918,7 +8918,7 @@ open Salt.Tactic in
 -- ⚠️ But "opposite ways" is true of the PROOF and FALSE of the implication: both inflated
 -- conjuncts are RELAXATIONS, so `socketBaseLH_of_socketBaseL` holds for every h ≥ 1 and
 -- `socketBaseLH_one_iff` pins the family at h = 1.  Both are stated rather than asserted.
--- ⭐⭐ THE DOOR SIDE: N4s IS NO LONGER PRODUCERLESS.  `HDoorArc`'s docstring says the socket
+-- ⭐⭐ THE DOOR SIDE: N4s IS NO LONGER PRODUCERLESS.  `HDoorArc`'s docstring said the socket
 -- "HAS NO PRODUCER AND NONE CAN BE MANUFACTURED FROM THE LANDED SOCKET" — the second half
 -- STANDS (the α-set at the inflated cap strictly CONTAINS the landed one, `nearRatTight_mono`
 -- runs backwards, discharging `hsock` from `M4SievedDoorSq` is still a correctness error); the

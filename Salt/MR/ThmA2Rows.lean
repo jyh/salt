@@ -20,8 +20,8 @@ two into `thm_a2'`.
 * §1 — the WEIGHTING GATES, on fresh variables: the four numerals `9 / 244 / 3 / (3/2)`
   of `ThmA2`'s `a2Mrow` docstring, proved once (`a2_weight_gates`).
 * §2 — `a2Rows_of_capfree`: `CapFreeArm.seam_row_number_capfree` at `Tann := 2T`, fed by
-  `ThmA2.A2Frame` and the `Tann`-free binders, weighted into `a2Mrow`.  UNCONDITIONAL on
-  its branch (the `CapFreeFloor` datum is the branch hypothesis).
+  `ThmA2.A2Frame` and the `Tann`-free binders, weighted into `a2Mrow`.  No `hStation`
+  here (the `CapFreeFloor` datum is the branch hypothesis).
 * §3 — `a2Rows_of_cap`: `CapFreeArm.seam_row_number_nocap` at `t₁ := v₀`, the routing
   witness, with `PocketSocket` from `CapFreeArm.pocketSocket_of_row`.  CONDITIONAL, in
   statement, on the ball-leg supply `hStation` (see the T3 note below).
@@ -612,7 +612,7 @@ cannot be identified by any consumer.
 
 ⚠ CONDITIONAL exactly where §3 is: `hStation` (the ball-leg supply over the box, whose
 per-centre price `a2_station_supply_pointwise` prints, T3 cap included) and `hCcc` (the
-`8S²` slot).  On the `CapFreeFloor` branch neither is used — that branch is unconditional. -/
+`8S²` slot).  Both are asked on every branch; the proof uses neither on the `CapFreeFloor` one. -/
 theorem thm_a2' :
     ∃ Cq₁ cq₁ T₀₁ X₀₁ Cs₁ C₁ Cq₂ cq₂ T₀₂ X₀₂ Cs₂ C₂ Ccol : ℝ,
       0 < Cq₁ ∧ 0 < cq₁ ∧ 3 ≤ T₀₁ ∧ 0 < X₀₁ ∧ 0 < Cs₁ ∧ 0 < C₁ ∧
