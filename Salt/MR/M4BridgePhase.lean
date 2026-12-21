@@ -59,7 +59,7 @@ half-open `Ioc n (n+K)` convention of M4-0 pays again).  The sup form
 
 ## §3 — THE DRIFT COMPOSITION
 
-At a tight-major `α` (`NearRatTight (arcDen 12 H) H α`, `BigXiArc.lean:566`) the witness
+At a tight-major `α` (`NearRatTight (arcDen 12 H) H α`, `BigXiArc.lean:558`) the witness
 gives `α = b/q + θ` with `0 < q ≤ arcDen`, `|θ| ≤ arcDen/(qH)`.  Splitting the phase
 (`eR_mul_split`) turns the window sum at `α` into `M4Abel`'s shape at `θ` with coefficients
 `a(m)e((b/q)m)`, and the landed payload fires:
@@ -120,7 +120,7 @@ Anti-vacuity is discharged in the same shape as `M4Close.m4_sievedDoorSq_trivial
 ## Conventions
 
 * **One log scale**: `arcDen 12 H = (log H)^{12}` only, and it is never evaluated — it is
-  `Real.rpow`-valued, so `arcDen_nonneg` (`BigXiArc.lean:620`) is the *only* fact used.
+  `Real.rpow`-valued, so `arcDen_nonneg` (`BigXiArc.lean:612`) is the *only* fact used.
 * **Nothing is re-derived**: `M4Abel`'s Abel identity, its `2π`-Lipschitz phase step and its
   `arcDen` payload are consumed verbatim; so are `M4Window.absWindowSum` and
   `ShiftCorr.integral_logMeasure_eq` (so no integrability side condition is ever incurred).

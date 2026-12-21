@@ -1349,7 +1349,7 @@ RESURRECTS THEM:**
       mrtS P₁ Q₁ X₀ X            LANDED  MRTProp24.lean:134 (+ mem_mrtS :136)   ← wave 1a
       E-5c, the S-DILATION identity on mrtS      ABSENT — 0 declarations
         ⛔ the `memS_dilate` family that greps is the DOOR's, at `calP`/`windowClass`
-           sequences (`M4ClassPrice.lean:258`, `DoorLadderLinear.lean:668`), NOT MRT's
+           sequences (`M4ClassPrice.lean:258`, `DoorLadderLinear.lean:663`), NOT MRT's
            `mrtS` at MRT's own Definition-2.1 sequence. Different object, matching name.
       H₀mrt(ε) · H₊*(ε)          ABSENT — 0 declarations under any of 4 spellings tried
       W ≤ H^{1/250}              ABSENT as stated; the `1/250` that greps is a DIFFERENT
@@ -1840,7 +1840,7 @@ RESURRECTS THEM:**
    requires none. *I corrected the absence this evening and did not notice the claim was also irrelevant.*
    ⛔ **SCOPE, IN THE MODULE DOCSTRINGS SO IT CANNOT BE MISREAD AS CLOSURE: N6 is a producer SHAPE for
    G1 — IT DOES NOT PRODUCE `hfloor`.** The residual is unchanged: `capFreeFloor_all_chi_vt`
-   (`VkMidSharp.lean:461`) gated by a per-`q` threshold with **no `q ≤ Q`-shaped discharge** in the
+   (`VkMidSharp.lean:442`) gated by a per-`q` threshold with **no `q ≤ Q`-shaped discharge** in the
    corpus. **Eight declarations in the kernel; the door is where it was.**
    📌 **PROSE IS PARKED, NOT ABANDONED (helm): it survives ONLY where no verified statement exists — the
    door composition — and that draft WAITS until these nodes re-price it.** Better founded than an hour
@@ -1882,7 +1882,7 @@ RESURRECTS THEM:**
    wrote and rooted** — read *"the landed twisted floors — **e.g.** `chi_floor_all_unconditional_twisted`
    … are **not** uniform … The lemma is therefore **true but inert**."* **The `e.g.` was doing work it had
    not earned:** one family member's non-uniformity generalised to the family, and **`capFreeFloor_all_chi_vt`
-   was never looked at.** It binds `∃ K` **OUTSIDE** `∀ (q) [NeZero q] (χ) (X)` (`VkMidSharp.lean:461`), so
+   was never looked at.** It binds `∃ K` **OUTSIDE** `∀ (q) [NeZero q] (χ) (X)` (`VkMidSharp.lean:442`), so
    it IS uniform in `q` and `χ`; `CapFreeFloor`'s box `|v| ≤ X` (`CapFreeArm.lean:111`) IS N2's `|t| ≤ X`;
    and the objects meet **definitionally** via `pretDistSq_lam_chi_twist` (`ChiFloor.lean:208`) composed
    with N3, **which I landed in the same wave.** ⇒ **G1 is SMALLER than I priced it — but NOT closed:**
@@ -5854,7 +5854,7 @@ same integral · same dyadic range `[X,2X]` · same `1/X` normalisation · same 
    verbatim below; the verdict is refuter-verified and I take it without qualification.* **TRUE OF
    THE SHIFT, FALSE OF THE CAP:** `M4SievedDoorSq`'s α-binder is **cap-LITERAL at `arcDen 12 H`**, so
    the h-form needs `(h:ℝ) * arcDen 12 H` and is a DIFFERENT predicate — commissioned as **N4s** and
-   **declared OPEN with no landed producer.** ⛔ **`nearRatTight_mono` (`BigXiArc.lean:604`) raises
+   **declared OPEN with no landed producer.** ⛔ **`nearRatTight_mono` (`BigXiArc.lean:596`) raises
    caps ONE WAY**, so the α-set at the inflated cap STRICTLY CONTAINS the landed socket's and the
    implication runs the wrong way: **discharging N5's `hsock` from the landed `M4SievedDoorSq`, or via
    mono, is a CORRECTNESS ERROR, not a shortcut.** 🔑 *I verified the socket never names `bigXi` and
@@ -7247,7 +7247,7 @@ numbering is UNVERIFIED.
      closed in `h`, `A₀` and numerals (`cofkR…_b9 h hh hh9` · `s15_crossing…_b9 hh hh9` ·
      `s16_bandLaneWinLH_holdsU h hh` · the pinned `ε = 1/(500·(a·h))` · `β = cD3·ε/(144·log 4)`, `cD3 = 1/4`).
      **The ONE arm that could carry `b` — `Hopq = H₀xi`, from the count gate — is supplied by a LITERAL in
-     BOTH cap routes:** `Salt/Entropy/Chowla/StrideFork.lean:743` (cap 9) and `:413` (cap 7) close at
+     BOTH cap routes:** `Salt/Entropy/Chowla/StrideFork.lean:736` (cap 9) and `:413` (cap 7) close at
      `:806` and `:438` respectively with
      `refine ⟨32·exp 40·(2^35·(a·h)²)²·(500·(a·h))^10·(a·h), by positivity, ?_, 2, le_rfl, ?_⟩` — **`H₀ = 2`**,
      with `C` closed in `a·h`. ⇒ **`b` does not reach `A` in any landed instantiation.**

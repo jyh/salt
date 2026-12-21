@@ -532,7 +532,7 @@ theorem T_collapse_twist {eps : ℚ} {H : ℕ} [NeZero H] (h : ℕ) (Φ₁ Φ₂
 
 /-! ## F4b-N6 — the squared Fourier split at a translated partner -/
 
-open private dft_l1_reflect expSum_norm_le_major mem_bigXi from Salt.Entropy.Chowla.CircleMethod in
+open private dft_l1_reflect expSum_norm_le_major from Salt.Entropy.Chowla.CircleMethod in
 /-- **F4b-N6 (class C) — THE SPLIT WITH THE PARTNER.**  The twin of `fourier_split_sq_h`
 (`CircleMethod.lean:874`) at the second window `χ_d·Φ`: by `dft_twist` the second factor is
 `𝓕Φ(−ξ − d)`, and by the reality reflection `hrefl` (at the REAL `Φ`) its norm is `‖𝓕Φ(ξ + d)‖`.

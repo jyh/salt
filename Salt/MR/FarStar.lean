@@ -384,7 +384,7 @@ theorem far_kfar_star_le {d : ℕ → ℂ} (hd : ∀ p, p.Prime → ‖d p‖ �
 whenever `log X ≤ 2L` — which is all the crown's `⌊X⌋₊ ≤ k` supplies (`X < k+1 ≤ 2k`).  The
 exponent `1/(32e) ≈ 0.0115` is far below `1`, so the crude `(log X)^{−1} ` floor is
 enormously lossy and still leaves the far page a `√L·log L` margin. -/
-private lemma log_price_floor {X L : ℝ} (hXe : Real.exp 1 ≤ X) (hXL : Real.log X ≤ 2 * L) :
+lemma log_price_floor {X L : ℝ} (hXe : Real.exp 1 ≤ X) (hXL : Real.log X ≤ 2 * L) :
     1 / (2 * L) ≤ Real.log X ^ (-(1 / (32 * Real.exp 1))) := by
   have hX0 : (0 : ℝ) < X := lt_of_lt_of_le (Real.exp_pos 1) hXe
   have hu1 : (1 : ℝ) ≤ Real.log X := le_log_of_exp_le hXe
