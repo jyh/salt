@@ -72,7 +72,7 @@ theorem crownNV_zero_mem_bigXi :
   have hH2 : (2 : ℝ) ≤ (H : ℝ) := by exact_mod_cast le_trans (le_max_right _ _) hH
   have hlog : 0 < Real.log (H : ℝ) := Real.log_pos (by linarith)
   have hleaf := hD3 eps H hH₀ hreg (by linarith)
-  rw [mem_bigXi_iff]
+  rw [Salt.Entropy.Chowla.mem_bigXi]
   simp only [ZMod.val_zero, Nat.cast_zero, neg_zero, zero_div]
   have hnn : (0 : ℝ) ≤ ∑ p ∈ Salt.Entropy.Chowla.primeWindow eps H, (1 / (p : ℝ)) :=
     Finset.sum_nonneg (fun p _ => by positivity)

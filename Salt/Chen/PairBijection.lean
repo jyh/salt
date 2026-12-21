@@ -157,7 +157,7 @@ def pairPred (z y : ℕ) (ε₀ : ℝ) (j N a b : ℕ) (P : ℕ → Prop) (q : �
 `(p₁, p₂)`, `(p₁', p₂')` split at `y` (`p_i ≤ y < p_i'`-shape) with equal products are equal.  This
 is the injectivity kernel of the switch bijection: `m = p₁p₂` determines the ORIENTED factorization
 uniquely (unique factorization + the `z ≤ p₁ ≤ y < p₂` orientation). -/
-private lemma prime_pair_unique {y p₁ p₂ p₁' p₂' : ℕ}
+lemma prime_pair_unique {y p₁ p₂ p₁' p₂' : ℕ}
     (h1 : p₁.Prime) (h1' : p₁'.Prime) (h2' : p₂'.Prime)
     (hp1 : p₁ ≤ y) (hp2' : y < p₂')
     (heq : p₁ * p₂ = p₁' * p₂') : p₁ = p₁' ∧ p₂ = p₂' := by

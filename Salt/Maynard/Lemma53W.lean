@@ -855,7 +855,7 @@ theorem gProd_boundW (k R W' D : ℕ) (hk : 1 ≤ k) (hD : 12 * k ^ 2 ≤ D)
         ((gMult (r i) : ℝ) * (r i : ℝ) / (Nat.totient (r i) : ℝ) ^ 2))
       = ∏ p ∈ S, (1 - (((p : ℝ) - 1)⁻¹) ^ 2) := by
     rw [hS, Finset.prod_biUnion hdisj]
-    exact Finset.prod_congr rfl (fun i _ => g_factor_prod' (hsq i) (hodd i))
+    exact Finset.prod_congr rfl (fun i _ => g_factor_prod (hsq i) (hodd i))
   have hSmem : ∀ p ∈ S, p.Prime ∧ D < p ∧ p ≤ R := by
     intro p hp
     rw [hS, Finset.mem_biUnion] at hp

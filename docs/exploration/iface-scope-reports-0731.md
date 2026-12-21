@@ -146,7 +146,7 @@ for **every** `k ≥ 1`. Its ONLY `k`-dependence is the error `ε²log4/k`. `tow
 - KERNEL (`P2.lean:78 probe_shallow_exchange`): a `k=2` step advances `u = loglog H` by `≤ log2/L` while paying the same summand — so drop-per-unit-window is `1/(2·log2·v)` instead of the landed `1/(2·u·v)`: **a factor `u/log 2 ≈ 400` more decrement per unit of window travel at `λ₋ = 277`.**
 - KERNEL (`P2.lean:98,111`): at the landed witness `λ₋ = 277.2589`, a window of width **5.9** clears `log 2` — against the register's 7.1448, 17% of room. (Landed tower at the same base: `λ₊ ≥ λ₋^{3.74} = 5.6·10⁹`.)
 
-**WHAT `J` COSTS DOWNSTREAM: NOTHING.** Census of `R.J` readers: `Tower.lean:130,210,247,252-263`, `Endpoints.lean:100-122` — the spine only. In the register it appears exactly twice, both as a verbatim carry in a structure copy (`RegimeParam.lean:451`, `Salt/MR/RegimeHead.lean:112`). No error accumulates per level either: every error in `step_ineq_3_11` is per-step and already absorbed inside the summand (`hheadroom'`, `hPHheadroom` are `H`-uniform, `J`-free — `Regime.lean:103,116`). **The J-riders the question asks about do not exist. A `1.6·10^{123}`-level tower costs the register zero bytes.**
+**WHAT `J` COSTS DOWNSTREAM: NOTHING.** Census of `R.J` readers: `Tower.lean:130,210,247,252-263`, `Endpoints.lean:100-122` — the spine only. In the register it appears exactly twice, both as a verbatim carry in a structure copy (`RegimeParam.lean:440`, `Salt/MR/RegimeHead.lean:112`). No error accumulates per level either: every error in `step_ineq_3_11` is per-step and already absorbed inside the summand (`hheadroom'`, `hPHheadroom` are `H`-uniform, `J`-free — `Regime.lean:103,116`). **The J-riders the question asks about do not exist. A `1.6·10^{123}`-level tower costs the register zero bytes.**
 
 ## (3) THE JOINT SHAPE — Q3's READING IS WRONG IN BOTH DIRECTIONS
 
@@ -169,7 +169,7 @@ stated on abstract sequences — it holds for EVERY tower design, not just `chow
 
 ## (4) THE MINIMAL TOWER — THE BUILDER DOES NOT OVERSHOOT
 
-`chowlaRegime_exists_param_gen` (`RegimeParam.lean:368`) returns `R.Hhi = chowlaTower 2 1 R.Hlo (Jof R.Hlo)` — an EQUATION; at `Jof = towerJmin` (`TowerExport.lean:745 chowlaRegime_exists_param_tower`) `H₊` is *exactly* the minimal crossing tower value. There is no builder slack to recover. And `λ₊ = λ₋³` exactly is impossible: `3 < 3.7436` (kernel, `P1.lean:76`). The only slack is in the EXPORTED upper law: landed `K = 5` and the `9/2` twin against an honest `4.4077`. Re-cutting `9/2 → 4.42` is a 30-line arithmetic twin (`three_halves_lt_log_nine_halves` pattern, `TowerExport.lean:802`) worth 1.8% of exponent — **worthless against a 34043× deficit. Do not fly it.**
+`chowlaRegime_exists_param_gen` (`RegimeParam.lean:357`) returns `R.Hhi = chowlaTower 2 1 R.Hlo (Jof R.Hlo)` — an EQUATION; at `Jof = towerJmin` (`TowerExport.lean:745 chowlaRegime_exists_param_tower`) `H₊` is *exactly* the minimal crossing tower value. There is no builder slack to recover. And `λ₊ = λ₋³` exactly is impossible: `3 < 3.7436` (kernel, `P1.lean:76`). The only slack is in the EXPORTED upper law: landed `K = 5` and the `9/2` twin against an honest `4.4077`. Re-cutting `9/2 → 4.42` is a 30-line arithmetic twin (`three_halves_lt_log_nine_halves` pattern, `TowerExport.lean:802`) worth 1.8% of exponent — **worthless against a 34043× deficit. Do not fly it.**
 
 ## (5) DIRECTIONS, WITH CLASS AND HONEST PRICE
 
@@ -202,7 +202,7 @@ The register is `S15Sel''_gk` (`Salt/MR/S15Compose.lean:2481`), the live one on 
 | **gRows** | `S15Compose.lean:2490` | `242·λ₊ ≤ Adoor M` | `λ₊ ≤ 2.83965e8·(L+1)` | `faceC_gRows` ✅ |
 | **gP1** | `S15Compose.lean:2505` | `29 + log Ct + 14λ₊ ≤ Adoor M·log2 + log ρ` | `λ₊ ≤ 3.40234e9·(L+1)` (12× slack) | `faceD_gP1` ✅ |
 | **half/winFit** | `S15Compose.lean:2497`; law at `S14Compose.lean:123,295,332` | `0.7·M·Adoor M + 3log(1/ρ) ≤ (log H₋)/2` | **the ONLY M-upper**: `L+1 ≤ λ₋/log2 − 35` | `faceE_half` ✅ |
-| **cap+frame** | `S16Budget.lean:568` + `S13CapGrid.lean:201` + `SeamCalibrationK.lean:181` | `e^{λ₊} = log H₊ ≤ log𝒫₂/12 = 2^K(L+1)M·2^46·log2` | `λ₊ ≤ 1.241e8·(L+1)` — **2.25× sharper than anchor** | `faceF0_size`, `faceF_cap` ✅ |
+| **cap+frame** | `S16Budget.lean:568` + `S13CapGrid.lean:201` + `SeamCalibrationK.lean:173` | `e^{λ₊} = log H₊ ≤ log𝒫₂/12 = 2^K(L+1)M·2^46·log2` | `λ₊ ≤ 1.241e8·(L+1)` — **2.25× sharper than anchor** | `faceF0_size`, `faceF_cap` ✅ |
 | **blk** | `S15Compose.lean:2494`, def `S13FramesA.lean:1117` | `14427+64+8(L+1)+400(A·G·M)² + 1 + 18λ₊ ≤ 4⌊ε²H₊⌋` | K-upper `K ≲ e^{λ₊}/(2log2) ≳ 3.7e21` — **NOT the binder**, ~13 orders looser than the frame | analytic |
 | **rho / bfloor / mfloor / x0M** | `:2583/:2571/:2569/:2575` | `−log ρ ≤ 1e14`; `24Cg/δ₀ ≤ M`; `Mfl(=2) ≤ M`; `x₀ ≤ 2^{doorRowFloor M}` | no λ-content | — |
 
@@ -210,7 +210,7 @@ The register is `S15Sel''_gk` (`Salt/MR/S15Compose.lean:2481`), the live one on 
 
 ## 2. The frame ceiling DOES scale (the brief's explicit question)
 
-`A_gate_logK` (`Salt/MR/SeamCalibrationK.lean:181`) at the door+lever instance (`Salt/MR/DoorFrame.lean:356`, `DoorFrameH1.lean:522`) closes as
+`A_gate_logK` (`Salt/MR/SeamCalibrationK.lean:173`) at the door+lever instance (`Salt/MR/DoorFrame.lean:356`, `DoorFrameH1.lean:522`) closes as
 ```
 16·((L+3)log2 + (2L+52+K)log2)  ≤  (1/24)·(68719476736·(L+1)·log2 − 1)
 ```
@@ -240,7 +240,7 @@ In triple-log terms: register alone `logloglog H₋ ≤ log 20048 = 9.906`; with
 ## 4. Statements vs selection lines
 
 **FROZEN STATEMENTS (expensive):**
-- `CalFrameK.A_gate_logK` — `SeamCalibrationK.lean:181`, the port of MR condition (2). The *inequality* is frozen; its side-condition numeral is not.
+- `CalFrameK.A_gate_logK` — `SeamCalibrationK.lean:173`, the port of MR condition (2). The *inequality* is frozen; its side-condition numeral is not.
 - The sharp socket floor `√H ≤ log A` ⇒ `½·log H ≤ loglog X_d` — `S13MSelect2.lean:182,234`; `S13CapGrid.lean:201`. Rooted in the **regime's** `hPHheadroom` (`Salt/Entropy/Chowla/Regime.lean:116`) + `SocketBase`'s x-scale (`M4Assembly.lean:431-434`). Spine-side, not register-side. NOT re-cuttable here.
 - The window law `2^{doorRowFloor M} ≤ H` — `SocketBase` fields `doorRowFloor M ≤ j`, `2^j ≤ A` (`M4Assembly.lean:432-433`), `s14_logH_ge_of_socket` (`S14Compose.lean:123`). Content: `log₂ Q₁ ≤ 0.714·log H₋` where `Q₁ = P₁^M = 2^{M·Adoor M}` — the door's level-1 modulus must fit under the H-window. Structural.
 - The anchor's SHAPE — `DoorArithFrameRho.anchor` (`M4ArithRho.lean:201`), supplied by `doorGrade_summand2_priced_rho` (`M4ArithRho.lean:307`), which prices `1787702400·a2Level1 M·e^{14λ}` ≤ ρ/8 with `a2Level1 M = (log Q₁)^{1/3}/P₁^{1/12}`. The `3.9e9·(L+1)` **is** `Adoor M·log2/12` rounded down — so it moves *automatically* with `Adoor`, and the proof is symbolic in `Adoor M` except through `Adoor_cast`.
@@ -333,7 +333,7 @@ Second consumer, spine-side: `regime_W_headroom_of_floor` (`DoorDischarge.lean:4
 - `probe_xscale_log`: `4·⌊ε²H₊⌋·log 2 ≤ log 2 + 12·loglog H₊ + log(2·R.x)`. So `log X_d ≥ 2.77·ε²H₊`, hence `Λ := loglog X_d ≥ log H₊ + log(2.77ε²) = e^{λ₊} + O(1)`. (Catch #100: this is the SHARP floor. The landed lemma `s13CapGrid_Lambda_sharp`, `S13CapGrid.lean:201`, gives only `Λ ≥ ½·log H`, i.e. `e^{λ₊}/2` — a factor 2, worth `log 2` on the λ₊ ceiling. `All.lean:6402` already states the sharp form; the flags' "`e^{λ₊}/2`" is the weaker one. Either way the collision is insensitive.)
 - `probe_irreducible_floor`: from `hheadroom` **alone**, `R.Hhi ≤ 16·arcDen 12 H·A`. So even with `hPHheadroom` deleted entirely, `log X_d ≥ log H₊ − 12·loglog H₊ − log 16`, hence `Λ ≥ λ₊ − o(1)`. **The decoupling ceiling is exactly one exponential and no more**, and `hheadroom : Hhi ≤ x/ω` (the shift must fit under the window's floor) is not negotiable.
 
-**(c) Could the cap bundle be stated at an H-independent scale? The C2 exposure law's deeper form.** `regimeEnlargeX` (`RegimeHead.lean:104`) is sound because *every* x-constraint is a floor (`RegimeHead.lean:33-37`, `RegimeParam.lean:439`). So the builder may push `x` up freely — but that is the wrong direction: the register needs `x` **small**, and there is no mechanism to push it down. The spine needs `x` from **below** only (`hx`, `hωx`, `hheadroom`, `hheadroom'`, `hPHheadroom`, `hxbig`); it needs nothing of `x` from above. So the cap *could* in principle be met by choosing `x` at its floor — and its floor is `max(8P_H²ω, ω·H₊, s13GArm)`, which is `e^{Θ(ε²H₊)}`. **The builder's freedom in `x` is already exhausted downward.** Note also `RegimeHead.lean:56-64`: enlargement is *not* transportable across the door payload (`logChowla2Fails R.eps R.x R.ω` mentions `R.x` on both sides), so even the upward freedom is not free at S11.
+**(c) Could the cap bundle be stated at an H-independent scale? The C2 exposure law's deeper form.** `regimeEnlargeX` (`RegimeHead.lean:104`) is sound because *every* x-constraint is a floor (`RegimeHead.lean:33-37`, `RegimeParam.lean:428`). So the builder may push `x` up freely — but that is the wrong direction: the register needs `x` **small**, and there is no mechanism to push it down. The spine needs `x` from **below** only (`hx`, `hωx`, `hheadroom`, `hheadroom'`, `hPHheadroom`, `hxbig`); it needs nothing of `x` from above. So the cap *could* in principle be met by choosing `x` at its floor — and its floor is `max(8P_H²ω, ω·H₊, s13GArm)`, which is `e^{Θ(ε²H₊)}`. **The builder's freedom in `x` is already exhausted downward.** Note also `RegimeHead.lean:56-64`: enlargement is *not* transportable across the door payload (`logChowla2Fails R.eps R.x R.ω` mentions `R.x` on both sides), so even the upward freedom is not free at S11.
 
 ---
 
