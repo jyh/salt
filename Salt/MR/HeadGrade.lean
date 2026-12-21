@@ -128,43 +128,6 @@ private lemma cexp_pois_full_a {a θ : ℝ} (ha : 0 < a) :
     (∫ t : ℝ, Complex.exp (((θ * t : ℝ) : ℂ) * I) / (((a ^ 2 + t ^ 2 : ℝ)) : ℂ)), hre, him]
   push_cast; ring
 
-/-- The per-pair `cpow` decomposition at the coefficient line `c`: `(bₘ/mˢ)·conj(bₙ/nˢ)`
-factors into the constant amplitude `bₘ b̄ₙ (mn)^{-c}` times the unit `e^{i(log n − log m)t}`.
-Re-derivation of `HalaszContour`'s private `pair_cpow` (the line-`c` datum is self-contained). -/
-private lemma pair_cpow_a {c t : ℝ} {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) (bm bn : ℂ) :
-    (bm / (m : ℂ) ^ ((c : ℂ) + (t : ℂ) * I))
-        * starRingEnd ℂ (bn / (n : ℂ) ^ ((c : ℂ) + (t : ℂ) * I))
-      = (bm * starRingEnd ℂ bn) * (((((m : ℝ) * (n : ℝ)) ^ c)⁻¹ : ℝ) : ℂ)
-        * Complex.exp (((Real.log n - Real.log m) * t : ℝ) * I) := by
-  have hm0 : (0:ℝ) < m := by exact_mod_cast hm
-  have hn0 : (0:ℝ) < n := by exact_mod_cast hn
-  have hmC : (m : ℂ) ≠ 0 := by exact_mod_cast hm0.ne'
-  have hnC : (n : ℂ) ≠ 0 := by exact_mod_cast hn0.ne'
-  have em : (m : ℂ) ^ ((c : ℂ) + (t : ℂ) * I)
-      = Complex.exp ((Real.log m : ℂ) * ((c : ℂ) + (t : ℂ) * I)) := by
-    rw [Complex.cpow_def_of_ne_zero hmC, ← Complex.natCast_log]
-  have en : (n : ℂ) ^ ((c : ℂ) + (t : ℂ) * I)
-      = Complex.exp ((Real.log n : ℂ) * ((c : ℂ) + (t : ℂ) * I)) := by
-    rw [Complex.cpow_def_of_ne_zero hnC, ← Complex.natCast_log]
-  have hrpow : (((m : ℝ) * (n : ℝ)) ^ c)⁻¹
-      = Real.exp (-(c * (Real.log m + Real.log n))) := by
-    rw [Real.rpow_def_of_pos (by positivity), Real.log_mul hm0.ne' hn0.ne', ← Real.exp_neg]
-    ring_nf
-  have hexp : Complex.exp (-((Real.log m : ℂ) * ((c : ℂ) + (t : ℂ) * I)
-        + starRingEnd ℂ ((Real.log n : ℂ) * ((c : ℂ) + (t : ℂ) * I))))
-      = (((((m : ℝ) * (n : ℝ)) ^ c)⁻¹ : ℝ) : ℂ)
-        * Complex.exp (((Real.log n - Real.log m) * t : ℝ) * I) := by
-    rw [show ((((((m : ℝ) * (n : ℝ)) ^ c)⁻¹ : ℝ)) : ℂ)
-        = Complex.exp ((-(c * (Real.log m + Real.log n)) : ℝ) : ℂ) by
-      rw [hrpow, Complex.ofReal_exp], ← Complex.exp_add]
-    congr 1
-    simp only [map_mul, map_add, Complex.conj_ofReal, Complex.conj_I]
-    push_cast
-    ring
-  rw [em, en, map_div₀, ← Complex.exp_conj, div_mul_div_comm, div_eq_mul_inv,
-    ← Complex.exp_add, ← Complex.exp_neg, hexp]
-  ring
-
 /-- **Stone 2 — the width-decoupled Plancherel identity (`widthA_plancherel`, KEYSTONE).**
 The Dirichlet-polynomial Plancherel bilinear form against a Lorentzian of width `a` FREE of
 the coefficient line `c`: for a finite window `F` of positive integers and any real `c`,
@@ -192,7 +155,7 @@ theorem widthA_plancherel (F : Finset ℕ) (b : ℕ → ℂ) {c a : ℝ} (ha : 0
       = fun t : ℝ => (b m * starRingEnd ℂ (b n) * (((((m : ℝ) * (n : ℝ)) ^ c)⁻¹ : ℝ) : ℂ))
           * (Complex.exp (((Real.log n - Real.log m) * t : ℝ) * I)
             / (((a ^ 2 + t ^ 2 : ℝ)) : ℂ)) := by
-      funext t; rw [pair_cpow_a (hF m hm) (hF n hn)]; ring
+      funext t; rw [pair_cpow (hF m hm) (hF n hn)]; ring
     rw [hrw]; exact (integrable_unit_pois_a ha).const_mul _
   -- per-pair integral value
   have hpval : ∀ m ∈ F, ∀ n ∈ F,
@@ -206,7 +169,7 @@ theorem widthA_plancherel (F : Finset ℕ) (b : ℕ → ℂ) {c a : ℝ} (ha : 0
       = fun t : ℝ => (b m * starRingEnd ℂ (b n) * (((((m : ℝ) * (n : ℝ)) ^ c)⁻¹ : ℝ) : ℂ))
           * (Complex.exp (((Real.log n - Real.log m) * t : ℝ) * I)
             / (((a ^ 2 + t ^ 2 : ℝ)) : ℂ)) := by
-      funext t; rw [pair_cpow_a (hF m hm) (hF n hn)]; ring
+      funext t; rw [pair_cpow (hF m hm) (hF n hn)]; ring
     rw [hrw, integral_const_mul, cexp_pois_full_a ha]
   -- expand the squared norm as a double sum over F × F
   have hsum_expand : ∀ t : ℝ,
@@ -290,38 +253,6 @@ keystone: the width-`a` off-diagonal sum IS controlled by the single mass. -/
 private def offdiagKerA (b : ℕ → ℂ) (c a : ℝ) (m n : ℕ) : ℝ :=
   ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
     * Real.exp (-(a * |Real.log m - Real.log n|))
-
-/-- For a SYMMETRIC nonnegative kernel, the full double sum is at most twice its
-lower-triangular part.  Re-derivation of `JointHead`'s private `sum_sym_le_two_lower`. -/
-private lemma sum_sym_le_two_lower_A {F : Finset ℕ} {T : ℕ → ℕ → ℝ}
-    (hsymm : ∀ m n, T m n = T n m) (hnn : ∀ m n, 0 ≤ T m n) :
-    ∑ m ∈ F, ∑ n ∈ F, T m n
-      ≤ 2 * ∑ m ∈ F, ∑ n ∈ F, (if m ≤ n then T m n else 0) := by
-  have hle : ∀ m ∈ F, ∀ n ∈ F,
-      T m n ≤ (if m ≤ n then T m n else 0) + (if n ≤ m then T n m else 0) := by
-    intro m _ n _
-    by_cases h : m ≤ n
-    · rw [if_pos h]
-      have h0 : (0 : ℝ) ≤ (if n ≤ m then T n m else 0) := by
-        split_ifs with h'
-        · exact hnn n m
-        · exact le_refl 0
-      linarith
-    · have hnm : n ≤ m := (not_le.mp h).le
-      rw [if_neg h, if_pos hnm, hsymm n m]
-      linarith
-  calc ∑ m ∈ F, ∑ n ∈ F, T m n
-      ≤ ∑ m ∈ F, ∑ n ∈ F,
-          ((if m ≤ n then T m n else 0) + (if n ≤ m then T n m else 0)) :=
-        Finset.sum_le_sum (fun m hm => Finset.sum_le_sum (fun n hn => hle m hm n hn))
-    _ = (∑ m ∈ F, ∑ n ∈ F, (if m ≤ n then T m n else 0))
-          + (∑ m ∈ F, ∑ n ∈ F, (if n ≤ m then T n m else 0)) := by
-        simp only [Finset.sum_add_distrib]
-    _ = (∑ m ∈ F, ∑ n ∈ F, (if m ≤ n then T m n else 0))
-          + (∑ m ∈ F, ∑ n ∈ F, (if m ≤ n then T m n else 0)) := by
-        congr 1
-        exact Finset.sum_comm
-    _ = 2 * ∑ m ∈ F, ∑ n ∈ F, (if m ≤ n then T m n else 0) := by ring
 
 /-- **Stone 4 — the width-`a` off-diagonal window evaluation** (`offdiag_widthA_eval`,
 KEYSTONE).  For a line `c ≥ 1`, a width `a ≥ c`, a finite window `F` of positive integers,
@@ -473,7 +404,7 @@ theorem offdiag_widthA_eval {F : Finset ℕ} {b : ℕ → ℂ} {c a : ℝ} (hc :
           * Real.exp (-(a * |Real.log m - Real.log n|)))
       ≤ ∑ m ∈ F, ∑ n ∈ F, offdiagKerA b c a m n := step1
     _ ≤ 2 * ∑ m ∈ F, ∑ n ∈ F, (if m ≤ n then offdiagKerA b c a m n else 0) :=
-        sum_sym_le_two_lower_A hTsymm hTnn
+        sum_sym_le_two_lower hTsymm hTnn
     _ ≤ 2 * ((Real.log 4 + 4) * ∑ n ∈ F, ‖b n‖ / (n : ℝ) ^ c) :=
         mul_le_mul_of_nonneg_left key (by norm_num)
     _ = 2 * (Real.log 4 + 4) * ∑ n ∈ F, ‖b n‖ / (n : ℝ) ^ c := by ring
@@ -723,7 +654,7 @@ band moment to the width-`a` bilinear form: on the dyadic band `a = 2^{j+1}`, co
 `widthA_plancherel`, it reads `∫_{|τ|≤2^{j+1}} ‖P‖² ≤ 2·2^{j+1}·π·[the width-`a` sum]`. -/
 
 /-- The Dirichlet polynomial `∑ bₙ/n^{c+iτ}` is continuous in `τ`. -/
-private lemma continuous_dirichletPoly (F : Finset ℕ) (b : ℕ → ℂ) (c : ℝ)
+lemma continuous_dirichletPoly (F : Finset ℕ) (b : ℕ → ℂ) (c : ℝ)
     (hF : ∀ n ∈ F, 1 ≤ n) :
     Continuous (fun τ : ℝ => ∑ n ∈ F, b n / (n : ℂ) ^ ((c : ℂ) + (τ : ℂ) * I)) := by
   refine continuous_finsetSum _ (fun n hn => ?_)
@@ -1036,7 +967,7 @@ threshold — the `factor 2` is the slack from `e^{1/a} ≤ 2`; it does not chan
 (`1/(a−c+1) ≍ 1/a` decay intact). -/
 
 /-- For a symmetric kernel `T`, the full `m ≠ n` off-diagonal is twice its strict lower part. -/
-private lemma sum_ne_eq_two_lt {F : Finset ℕ} {T : ℕ → ℕ → ℝ}
+lemma sum_ne_eq_two_lt {F : Finset ℕ} {T : ℕ → ℕ → ℝ}
     (hsymm : ∀ m n, T m n = T n m) :
     ∑ m ∈ F, ∑ n ∈ F, (if m ≠ n then T m n else 0)
       = 2 * ∑ m ∈ F, ∑ n ∈ F, (if m < n then T m n else 0) := by

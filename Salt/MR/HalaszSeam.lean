@@ -407,7 +407,7 @@ lemma k4Poly_eq (F : Finset ℕ) (b : ℕ → ℂ) (c t : ℝ) :
 
 /-- `k4Poly F b c` is continuous in `t` (a finite sum of continuous terms; each base
 `(n:ℂ)^(c+it)` is nonzero for `n ≥ 1`). -/
-private lemma k4Poly_continuous (F : Finset ℕ) (b : ℕ → ℂ) {c : ℝ}
+lemma k4Poly_continuous (F : Finset ℕ) (b : ℕ → ℂ) {c : ℝ}
     (hF : ∀ n ∈ F, 1 ≤ n) : Continuous (fun t : ℝ => k4Poly F b c t) := by
   simp only [k4Poly_eq]
   refine continuous_finsetSum _ (fun n hn => ?_)
@@ -424,7 +424,7 @@ private lemma k4Poly_continuous (F : Finset ℕ) (b : ℕ → ℂ) {c : ℝ}
 
 /-- Pointwise: the Dirichlet polynomial is bounded by its coefficient mass (each
 `n^{-c} ≤ 1` for `n ≥ 1`, `c ≥ 0`). -/
-private lemma k4Poly_norm_le {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc : 0 ≤ c)
+lemma k4Poly_norm_le {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc : 0 ≤ c)
     (hF : ∀ n ∈ F, 1 ≤ n) (t : ℝ) :
     ‖k4Poly F b c t‖ ≤ ∑ n ∈ F, ‖b n‖ := by
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum (fun n hn => ?_))

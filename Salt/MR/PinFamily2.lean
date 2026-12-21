@@ -272,15 +272,6 @@ theorem seam_gate_star2_package (f : ℕ → ℂ) {X T : ℝ} (hT : 0 ≤ T) (hX
 proof).  `rhs_sigma_div_integrable`, `rhs_shift_integrable`, `continuous_rpow_neg` (`RHSGrade`)
 and `widthKamp_nonneg` (`GradeConst`) are read from their public roots since O13-e. -/
 
-/-- Regrouping on OPAQUE reals.  Re-derivation of `GradeConst`'s private `pin_regroup`. -/
-private lemma pin_regroup2 {a b Kf Lg P Q S : ℝ} (hab : a ≤ b) (hKf : 0 ≤ Kf) (hLg : 0 ≤ Lg)
-    (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hS : 0 ≤ S) :
-    a * Kf * Lg * (P * Q) * S ≤ b * Kf * Lg * P * Q * S := by
-  have hlhs : a * Kf * Lg * (P * Q) * S = a * (Kf * Lg * (P * Q) * S) := by ring
-  have hrhs : b * Kf * Lg * P * Q * S = b * (Kf * Lg * (P * Q) * S) := by ring
-  rw [hlhs, hrhs]
-  exact mul_le_mul_of_nonneg_right hab (by positivity)
-
 /-! ### §3b — S-C/S-D at `y₂` -/
 
 /-- **S-C at `y₂` (`joint_supF_pin_trunc2`).**  `SupClose.joint_supF_pin_trunc` at the R2
@@ -399,7 +390,7 @@ theorem crossKer_width_pin_const2 (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖
       nlinarith [sq_nonneg (2 * (k + h) / h)]
     linarith
   have hA0 : (0 : ℝ) < (L ^ 4 / 2) ^ (1 / 8 : ℝ) := Real.rpow_pos_of_pos (by positivity) _
-  exact pin_regroup2 (a := 4 * (2 * (k + h) / h) ^ 2 / (c₀ - α - β) + 2 * (2 * (k + h) / h))
+  exact pin_regroup (a := 4 * (2 * (k + h) / h) ^ 2 / (c₀ - α - β) + 2 * (2 * (k + h) / h))
     (b := 4 * (2 * (k + h) / h) ^ 2 / (3 / 4) + 2 * (2 * (k + h) / h))
     (Kf := Real.pi / (L ^ 4 / 2) ^ (1 / 8 : ℝ)
       * (2 / ((L ^ 4 / 2) ^ (1 / 8 : ℝ)) ^ 2 + 8 * Cb / (L ^ 4 / 2) ^ (1 / 8 : ℝ)))

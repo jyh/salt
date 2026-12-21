@@ -258,13 +258,6 @@ theorem affOffset_spec {a b h H : ℕ} [NeZero H] (hdvd : a ∣ H) (η : ℕ) :
 
 /-! ## F1-C — the fibre bounds (`ShiftFork` T2 at a translated target) -/
 
-/-- **F1-C0a (class A, a copy).**  `ShiftFork.lean:151-156` `dvd_of_coprime_factor`, VERBATIM
-(private there; the fibre lemma below needs it). -/
-private lemma dvd_of_coprime_factor_aff {d a' b' v : ℕ} (hd : 0 < d)
-    (hcop : Nat.Coprime b' a') (hdvd : d * b' ∣ d * a' * v) : b' ∣ v := by
-  rw [mul_assoc] at hdvd
-  exact hcop.dvd_of_dvd_mul_left ((mul_dvd_mul_iff_left hd.ne').mp hdvd)
-
 /-- **F1-C0b (class A, a copy).**  `ShiftFork.lean:158-178` `val_dvd_of_mul_eq_zero`, VERBATIM
 (uses `dvd_of_coprime_factor_aff` in place of the private original). -/
 private lemma val_dvd_of_mul_eq_zero_aff {H : ℕ} [NeZero H] (h : ℕ) {z : ZMod H}
@@ -280,7 +273,7 @@ private lemma val_dvd_of_mul_eq_zero_aff {H : ℕ} [NeZero H] (h : ℕ) {z : ZMo
     Nat.mul_div_cancel' (Nat.gcd_dvd_right h H)
   have hh : Nat.gcd h H * (h / Nat.gcd h H) = h :=
     Nat.mul_div_cancel' (Nat.gcd_dvd_left h H)
-  refine dvd_of_coprime_factor_aff (d := Nat.gcd h H) hdpos
+  refine dvd_of_coprime_factor (d := Nat.gcd h H) hdpos
     ((Nat.coprime_div_gcd_div_gcd hdpos).symm) ?_
   rw [hH, hh]
   exact hdvd

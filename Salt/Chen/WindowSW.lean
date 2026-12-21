@@ -424,21 +424,6 @@ a class-predicate hypothesis `hPwin` (from the cutoff), keeping only the orderin
 (available for high pieces `N ≥ y`, the recon's R1).  The two one-sided cutoffs are `T_hi = x` and
 `T_lo = x/2+1` (`= (x/2+2) − 1`); their difference is the window `x/2+2 ≤ prod3 ≤ x`. -/
 
-/-- Re-proof of `PairBijection.prime_pair_unique` (private there): the oriented `m ↦ {p₁,p₂}`
-factorization at `y` is unique. -/
-private lemma prime_pair_unique_win {y p₁ p₂ p₁' p₂' : ℕ}
-    (h1 : p₁.Prime) (h1' : p₁'.Prime) (h2' : p₂'.Prime)
-    (hp1 : p₁ ≤ y) (hp2' : y < p₂')
-    (heq : p₁ * p₂ = p₁' * p₂') : p₁ = p₁' ∧ p₂ = p₂' := by
-  have hdvd : p₁ ∣ p₁' * p₂' := heq ▸ dvd_mul_right p₁ p₂
-  rcases (Nat.Prime.dvd_mul h1).mp hdvd with hd | hd
-  · have heqp : p₁ = p₁' := (Nat.prime_dvd_prime_iff_eq h1 h1').mp hd
-    refine ⟨heqp, ?_⟩
-    rw [heqp] at heq
-    exact Nat.eq_of_mul_eq_mul_left h1'.pos heq
-  · have heqp : p₁ = p₂' := (Nat.prime_dvd_prime_iff_eq h1 h2').mp hd
-    omega
-
 open Classical in
 /-- Re-proof of `PairBijection.summand_eq` (private there): the `apDiscBilin` summand is the
 `pairPred` `0/1` indicator. -/
@@ -513,7 +498,7 @@ theorem blockBox_windowed_pair_card {x z y : ℕ} {ε₀ : ℝ} {j N M a b X : �
     obtain ⟨_, _, _, hyp2', _, hp1prime', hp2prime', _, _, _⟩ := htri'
     rw [Prod.mk.injEq] at heq
     obtain ⟨hmeq, hneq⟩ := heq
-    obtain ⟨he1, he2⟩ := prime_pair_unique_win hp1prime hp1prime' hp2prime' hp1y hyp2' hmeq
+    obtain ⟨he1, he2⟩ := prime_pair_unique hp1prime hp1prime' hp2prime' hp1y hyp2' hmeq
     exact Prod.ext_iff.mpr ⟨he1, Prod.ext_iff.mpr ⟨he2, hneq⟩⟩
   · intro q hq
     rw [Finset.mem_filter, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc] at hq
