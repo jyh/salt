@@ -11,7 +11,7 @@ set) it counts, over EVERY declaration in `Salt/` (not only audited ones):
                     direct  the binder's head is P                      `(h : P x)`, `P x → Q`
                     engine  P is a premise of a hypothesised implication `(hEngine : P x → Q)`
   ¬F-consumers    the same with P under `¬` / `Not` / `… → False`       `(h : ¬ P x)`, `(h : P x → False)`
-  F-producers     item 2's producers of P, kinds kept apart: unconditional (DISCHARGED; `!g` = guarded),
+  F-producers     item 2's producers of P, kinds kept apart: unconditional (`!g` = guarded; P is DISCHARGED if one is not, else GUARDED),
                   conditional, witness (an `∃ w, … P w` conclusion, or an inhabitant in item 2's
                   INHABITANT_FILES: P at a chosen point, never a discharge)
   ¬F-producers    a result concluding `¬ P …` (unconditional / conditional on another corpus Prop), or
@@ -275,7 +275,7 @@ def render(B, base: str, digest: str) -> str:
     A("- **Consumers are counted over EVERY declaration in `Salt/`** (theorem/lemma/def/abbrev/instance/opaque, "
       "not Prop-valued definitions themselves), not only audited results. Item 2's `hang` column (audited "
       "conditional results only) is carried beside it.")
-    A("- **F-producers are item 2's, verbatim** (unconditional = DISCHARGED, `!g` guarded; conditional; witness = an `∃ w, … P w` "
+    A("- **F-producers are item 2's, verbatim** (unconditional, `!g` guarded: P is DISCHARGED if one of them is not guarded, else GUARDED; conditional; witness = an `∃ w, … P w` "
       "conclusion or an inhabitant in item 2's INHABITANT files, never a discharge). "
       "¬F-producers are this script's: `¬ P` conclusions (one level of `∧` under the `¬`), unconditional unless "
       "another corpus Prop sits as a direct positive binder.")

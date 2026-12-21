@@ -15,6 +15,9 @@ DELIVERABLE A -- HYPOTHESIS STATUS. For every corpus Prop-valued name P (item 1'
               `(hp : p.Prime)`) is GUARDED, and so
               is one that instantiates P at an argument that is not a name it binds (`theorem : P 3`,
               `theorem (n) : P (n + 1)`, `theorem : P chi4`): it shows P at those arguments only.
+              At least one producer must be unguarded.
+  GUARDED     P has such producers and every one of them is GUARDED. P is NOT proved as stated: each
+              producer asks for more, or shows P at chosen arguments (`TwinPrimeConjecture` from an open premise).
               A declaration in an INHABITANT file (`INHABITANT_FILES`: O114's vacuity witnesses) never
               discharges: it is listed as a WITNESS of P (P holds at a point chosen to be satisfiable).
   STRUCTURAL  (HEURISTIC, rule printed as data) P hangs as a binder head on >= 1 audited
@@ -51,7 +54,7 @@ REPO = rc.REPO
 PAGE = os.path.join("docs", "METHODS-CATALOGUE.md")
 TSV = os.path.join("docs", "methods-catalogue.tsv")
 COMMAND = "python3 scripts/methods_catalogue.py"
-STATUSES = ["DISCHARGED", "STRUCTURAL", "FRAME", "OPEN"]
+STATUSES = ["DISCHARGED", "GUARDED", "STRUCTURAL", "FRAME", "OPEN"]
 RESULT_ROW_CAP = 300   # per-result rows on the page; the TSV carries all of them
 REF_CAP_TSV = 8        # direct references listed per TSV row (the count is always full)
 
@@ -112,7 +115,7 @@ STRUCTURAL_TEXT = (
     "every ∀/→-part and ∧-conjunct of the body is in `allowed_heads` or is itself a STRUCTURAL corpus Prop (fixpoint); "
     "(vi) the body references NO corpus declaration other than a STRUCTURAL corpus Prop (so an estimate on a corpus "
     "function — a count, a weighted sum — is never STRUCTURAL: it is a hypothesis). "
-    "DISCHARGED takes precedence over STRUCTURAL.")
+    "DISCHARGED and GUARDED take precedence over STRUCTURAL.")
 
 
 # ---------------------------------------------------------------- the corpus
@@ -398,7 +401,7 @@ FRAME_TEXT = (
     "every atom is an ORDER RELATION (a depth-0 symbol from `relations`), `True`, or a FRAME corpus Prop (fixpoint); "
     "(iii) every token of the body that resolves to a corpus declaration is a FRAME corpus Prop or is in "
     "`allowed_corpus_helpers`. Mathlib functions (`Real.log`, `Real.exp`, `Nat.log`, casts) are outside the corpus and "
-    "are not restricted beyond (i). Precedence: DISCHARGED, then STRUCTURAL (unchanged), then FRAME, then OPEN. "
+    "are not restricted beyond (i). Precedence: DISCHARGED, GUARDED, STRUCTURAL, FRAME, OPEN. "
     "A FRAME name is a bundle of range conditions on its own parameters: its negation is 'the parameters are out of "
     "range', never a fulcrum horn.")
 
@@ -488,8 +491,8 @@ def hypothesis_status(decls, props, audited, kinds, hyps):
     frame = frame_set(decls, props)
     status = {}
     for P in props:
-        status[P] = "DISCHARGED" if producers.get(P) else ("STRUCTURAL" if P in structural else
-                                                            ("FRAME" if P in frame else "OPEN"))
+        if producers.get(P): status[P] = "GUARDED" if all(g for _, g in producers[P]) else "DISCHARGED"
+        else: status[P] = "STRUCTURAL" if P in structural else ("FRAME" if P in frame else "OPEN")
     return status, producers, cond_producers, hang, witness, frame
 
 
@@ -631,6 +634,7 @@ def fams_str(mask, families, codes=False) -> str:
 
 # ---------------------------------------------------------------- render
 CONTROLS = (("Salt.MR.FlatDoorAllGradesW", "DISCHARGED"), ("Salt.MR.MRTDoorAllGrades", "OPEN"),
+            ("TwinPrimeConjecture", "GUARDED"), ("Salt.MR.MmuChiRate", "DISCHARGED"),
             ("Salt.MR.DoorBaseFrame", "FRAME"), ("Salt.MR.DoorArithFrameRho_L", "FRAME"),
             ("Salt.MR.CofactorSocket", "OPEN"), ("Salt.Fulcrum.FulcrumQualityMin", "OPEN"))
 
@@ -665,7 +669,6 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("## Hypothesis status (Deliverable A)")
     L.append("")
     hung = {P for P in st if hang.get(P)}
-    guarded_only = {P for P in st if st[P] == "DISCHARGED" and all(g for _, g in prod[P])}
     L.append("| status | corpus Props | hung on >= 1 audited conditional result | audited conditional results hanging on them |")
     L.append("|---|---|---|---|")
     for s in STATUSES:
@@ -674,14 +677,17 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
                                           len({r for P in ps for r in hang.get(P, [])})))
     L.append("| **all** | %d | %d | %d |" % (len(st), len(hung), len({r for P in st for r in hang.get(P, [])})))
     L.append("")
-    L.append("Of the DISCHARGED, %d are discharged ONLY by GUARDED producers (the producer carries non-corpus Prop "
-             "premises, e.g. `2 ≤ q → P q`, or instantiates P at specific arguments)." % len(guarded_only))
+    L.append("**GUARDED does not mean proved.** Every producer of a GUARDED Prop carries non-corpus Prop premises "
+             "(`2 ≤ q → P q`) or shows P at specific arguments only. The premise can be as strong as P or stronger: "
+             "`TwinPrimeConjecture` is GUARDED because two theorems derive it from premises that are themselves open. "
+             "Before 2026-12-21 this page counted these Props as DISCHARGED.")
     L.append("")
     fr = B["frame"]
     L.append("FRAME overlap (the FRAME rule is evaluated on EVERY corpus Prop, status-blind; precedence then assigns one "
-             "status): %d Props pass the FRAME rule — %d are DISCHARGED, %d are STRUCTURAL (STRUCTURAL kept, not "
-             "re-labelled), %d carry status FRAME. STRUCTURAL Props that FAIL the FRAME rule: %d."
-             % (len(fr), sum(1 for P in fr if st[P] == "DISCHARGED"), sum(1 for P in fr if st[P] == "STRUCTURAL"),
+             "status): %d Props pass the FRAME rule — %d are DISCHARGED, %d are GUARDED, %d are STRUCTURAL "
+             "(STRUCTURAL kept, not re-labelled), %d carry status FRAME. STRUCTURAL Props that FAIL the FRAME rule: %d."
+             % (len(fr), sum(1 for P in fr if st[P] == "DISCHARGED"), sum(1 for P in fr if st[P] == "GUARDED"),
+                sum(1 for P in fr if st[P] == "STRUCTURAL"),
                 sum(1 for P in fr if st[P] == "FRAME"), sum(1 for P in st if st[P] == "STRUCTURAL" and P not in fr)))
     L.append("")
     L.append("## LIMITS — read these beside every count above")
@@ -693,8 +699,9 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
              "nothing, since each binds looser than `∧`, and a conjunct that starts with `∃`, `∀` or `fun` runs to the "
              "end of the conclusion, with or without a `¬` before it (`a ∧ ∃ y, b ∧ P y` produces nothing). `↔`, definitional unfolding, `.mp`/`.1` projections, anonymous "
              "`instance : P`, and producers generated by macros are NOT seen — so OPEN may over-count. `P args` counts: "
-             "a producer at SPECIFIC arguments (`theorem : P 3`) or under side conditions is marked GUARDED and still "
-             "counts as DISCHARGED — read the producer before relying on it. A premise is a binder that item 1 reads "
+             "a producer at SPECIFIC arguments (`theorem : P 3`) or under side conditions is marked GUARDED, and a Prop "
+             "with no other kind of producer has status GUARDED — read the producer before relying on it. A Prop is "
+             "DISCHARGED when at least one producer is not GUARDED. A premise is a binder that item 1 reads "
              "as Prop-shaped, or whose head is `RiemannHypothesis` or `GeneralizedRiemannHypothesis`, or ends in a "
              "predicate on the script's `PREMISE_PREDS` list (`Prime`, `IsPrimitive`, `Finite`, `Coprime`, …): a "
              "CHOICE, so another Prop constant or predicate written as a binder is missed. The specific-argument "
@@ -806,7 +813,9 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("Which single unproved Prop, if proved, unlocks the most audited results. `cond. producers` = corpus "
              "theorems that REDUCE it to other hypotheses. `witnesses (∃ / inhabitant)` = unconditional theorems proving "
              "`∃ w, … P w …`, or an inhabitant `P args` declared in an INHABITANT file: P holds at SOME parameter, "
-             "which is not a discharge — read them before ranking P as unproved.")
+             "which is not a discharge — read them before ranking P as unproved. GUARDED Props are unproved as stated too "
+             "and are NOT ranked here: %d of them hang on at least one audited conditional result (next table)."
+             % sum(1 for P in st if st[P] == "GUARDED" and P in hung))
     L.append("")
     L.append("| rank | hypothesis | hang count | cond. producers | witnesses (∃ / inhabitant) | defined at |")
     L.append("|---|---|---|---|---|---|")
@@ -906,7 +915,8 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
                                                             fams_str(r["trans"], families)))
     L.append("")
     page = "\n".join(L) + "\n"
-    T = ["# GENERATED by `%s` — base %s · digest %s. record=hyp: status/hang/producers (!g = GUARDED); "
+    T = ["# GENERATED by `%s` — base %s · digest %s. record=hyp: status/hang/producers (!g = GUARDED; status GUARDED = "
+         "every producer is, so NOT proved as stated); "
          "record=result: methods; a result's kind ends in %s when %s lists it (O114: its constant is chosen after "
          "its variables). Family codes: %s" % (COMMAND, base, digest,
                                              " or ".join("`%s%s`" % (FREE_SEP, s) for s in FREE_MARKS.values()), fc.BASELINE,
@@ -945,6 +955,7 @@ def HRH (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 2
 def HPr (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 3
 def HEqConj (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 1
 def HPt (n : ℕ) : Prop := ∀ m, m ≤ n → m ≤ n
+def HPt3 (n : ℕ) : Prop := ∀ m, m ≤ n → m ≤ n
 def HConj : Prop := ∀ x : ℕ, x = x
 def HIff : Prop := ∀ x : ℕ, x = x
 def HCondProd : Prop := ∀ x : ℕ, 0 ≤ x
@@ -989,6 +1000,7 @@ theorem top_e (h : HOpen) (h2 : HNested) : True := trivial
 theorem hdis_holds : ∀ n, HDis n := fun n m h => h
 theorem hpt_three : HPt 3 := fun m h => h
 theorem hpt_bound (k : ℕ) : HPt k := fun m h => h
+theorem hpt3_only (k : ℕ) : HPt3 (k + 3) := fun m h => h
 theorem hrh_cond (hRH : RiemannHypothesis) (k : ℕ) : HRH k := fun x => ⟨x + 1, by omega⟩
 theorem hpr_cond (p : ℕ) (hp : p.Prime) : HPr p := fun x => ⟨x + 1, by omega⟩
 theorem loose_iff (n : ℕ) : n = n ↔ True ∧ HLoose n := by simp
@@ -1035,7 +1047,9 @@ end Salt.Fx
 EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HPt": "DISCHARGED",
                  # a top-level ↔ / if / ∨ produces nothing (OPEN); `=` binds tighter than ∧ (DISCHARGED)
                  "Salt.Fx.HLoose": "OPEN", "Salt.Fx.HEqConj": "DISCHARGED",
-                 "Salt.Fx.HRH": "DISCHARGED", "Salt.Fx.HPr": "DISCHARGED", "Salt.Fx.HConj": "DISCHARGED", "Salt.Fx.HIff": "FRAME",
+                 # only GUARDED producers: a premise item 1 does not read (RH, `p.Prime`), one specific argument
+                 "Salt.Fx.HRH": "GUARDED", "Salt.Fx.HPr": "GUARDED", "Salt.Fx.HPt3": "GUARDED",
+                 "Salt.Fx.HConj": "DISCHARGED", "Salt.Fx.HIff": "FRAME",
                  "Salt.Fx.HCondProd": "FRAME", "Salt.Fx.HOpen": "OPEN", "Salt.Fx.HStruct": "STRUCTURAL",
                  "Salt.Fx.HNested": "FRAME", "Salt.Fx.HWit": "FRAME",
                  # FRAME (O13): a structure frame by fixpoint through a gate, and a socket that must NOT be FRAME
@@ -1169,6 +1183,10 @@ MUTANTS = [
      "4 ≤ 2 ^ j ∧ j ≠ 0", "4 ≤ 2 ^ j ∧ Nat.Prime j", None),
     ("A FRAME socket: its corpus call removed (becomes a frame)", "Salt/Fx/Defs.lean",
      "fxw (b n) ≤ R", "b n ≤ R", None),
+    ("A GUARDED status: the only producer binds its argument (DISCHARGED)", "Salt/Fx/Main.lean",
+     "hpt3_only (k : ℕ) : HPt3 (k + 3)", "hpt3_only (k : ℕ) : HPt3 k", None),
+    ("A GUARDED status: a second, unguarded producer appears (DISCHARGED)", "Salt/Fx/Main.lean",
+     "end Salt.Fx", "theorem hpr_all (k : ℕ) : HPr k := fun x => ⟨x + 1, by omega⟩\nend Salt.Fx", None),
     ("A GUARDED (specific args): the producer at 3 binds its argument", "Salt/Fx/Main.lean",
      "hpt_three : HPt 3", "hpt_three (j : ℕ) : HPt j", None),
     ("A GUARDED (specific args): the bound producer at k + 1", "Salt/Fx/Main.lean",
