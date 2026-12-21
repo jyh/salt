@@ -755,13 +755,13 @@ def LFunctionInvShallowVk : Prop :=
 
 /-- **The residue, in one line.**  `LFunctionInvShallowVk` plus the mechanical mirror of the
 `q = 1` contour/budget/de-smoothing chain yields the ⟦D1⟧-amended `MmuChiRate` with the ξ₁
-carve-out.  Recorded as a `Prop`-level statement of the remaining obligation so that the
-closing wave has a single target and the corpus census can see it.
+carve-out.  Recorded as a `Prop`-level statement of the obligation that remained, so that the
+closing wave had a single target and the corpus census could see it.
 
-NOT a theorem: the mirror is ~800 lines of `Salt.SW.MobiusRateClose` re-run, and this wave
-stopped at the analytic boundary rather than at the mechanical one (the ruling: a STOP on a
-deliverable is first-class).  §6 records both the route and the arithmetic that the mirror
-needs; nothing in it is open except the stone. -/
+CLOSED SINCE (2026-07-30): `PortClose.mmuChiRate_holds_gated` is `MmuChiRate` with no hypothesis, so
+this implication holds.  This file does not prove it: the mirror is ~800 lines of
+`Salt.SW.MobiusRateClose` re-run, and this wave stopped at the analytic boundary.  §6 records both
+the route and the arithmetic that the mirror needs. -/
 def MmuChiRate_residue : Prop :=
   LFunctionInvShallowVk →
     (∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →

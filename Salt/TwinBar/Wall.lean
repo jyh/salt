@@ -48,8 +48,8 @@ vocabulary `Salt/Chen/LinearSieve.lean` (`rosserRemainder`, `TruncSieve`,
   support bound (the single BJS ingredient the corpus abstracts as
   `errSum_lam_le`'s hypothesis), a certificate (`phiLowerR_certificate`).
 
-The wall SHIPS conditional only on the single clean `MmuRate` Prop (the flagged
-`Q6a-4`); everything algebraic is unconditional.
+In this file the wall is conditional only on the single clean `MmuRate` Prop, a theorem
+since (`Salt.SW.mmuRate_holds`); everything algebraic is unconditional.
 -/
 
 open ArithmeticFunction Finset

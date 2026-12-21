@@ -421,13 +421,13 @@ theorem mrtUniformityXiL2H_of_absWindowSqBound (h : ℕ) (R : ChowlaRegime) (a e
 `(h : ℝ) * arcDen 12 H` in the `α`-binder.  Nothing else moves — same coefficient sequence,
 same measure, same grade shape.
 
-⛔⛔ **THIS HAS NO PRODUCER AND NONE CAN BE MANUFACTURED FROM THE LANDED SOCKET.**
+⛔⛔ **NO PRODUCER OF THIS CAN BE MANUFACTURED FROM THE LANDED SOCKET.**
 `nearRatTight_mono` (`BigXiArc.lean:596-603`) raises caps ONE WAY, so the `α`-set at
 `h · arcDen 12 H` STRICTLY CONTAINS the landed socket's: an inhabitant of `M4SievedDoorSq`
 grades fewer `α` than this asks for, and the implication runs backwards.  Discharging N5's
 `hsock` from the landed socket, directly or through `mono`, is a CORRECTNESS ERROR — not a
-shortcut.  The producer is a W-F3+ wave (the 7 landed producers are all pinned at `arcDen 12`)
-and its first action is a measurement, not a port: whether the `P₁` margin survives
+shortcut.  Its producers are conditional: `HDoorSupply.m4_sievedDoorSqH_of_blockQH`, from the block
+mean square at the inflated cap.  The first measurement was whether the `P₁` margin survives
 `h·(log H)^12 < P₁` at the program's `h`.
 -/
 

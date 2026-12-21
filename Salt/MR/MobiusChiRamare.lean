@@ -641,8 +641,8 @@ theorem norm_MmuGrChi_le_split {q : ℕ} (χ : DirichletCharacter ℂ q) (t : �
 
 /-- **⟦O6⟧ THE DELIVERABLE — the damped twisted Möbius rate.**
 
-From the twisted μ-rate slot `MmuChiRate` (**NOT LANDED** — it is the port's obligations O4 +
-O5, see its docstring in `Salt/MR/LambdaRateTwisted.lean`) plus the two NAMED window
+From the twisted μ-rate slot `MmuChiRate` (the port's obligations O4 + O5; a theorem since,
+`PortClose.mmuChiRate_holds_gated`) plus the two NAMED window
 hypotheses, the RAMARÉ-DAMPED twisted datum inherits the rate at every saving `A > 0`:
 
   `‖∑_{m ≤ y} μ(m)r^{ω(m;P,Q)}χ̄(m)m^{it}‖ ≤ C'·y/(log y)^A`,

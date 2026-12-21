@@ -346,7 +346,7 @@ mirror substitutes, uniformly:
   the shifted product `windowVal · j * windowVal · (j + p*h)`;
 * `fBridgeF` → `fBridgeF_h` in the `h211` slot (`FBridge.lean:556`);
 * `bigXi R.eps H` → `bigXiH h R.eps H` (`ShiftFork.lean:93`);
-* `MRTUniformityXiL2` → `MRTUniformityXiL2H h` (`ShiftFork.lean:535`);
+* `MRTUniformityXiL2` → `MRTUniformityXiL2H h` (`ShiftFork.lean:545`);
 * `contradiction_of_mrtDoorXiL2` → `contradiction_of_mrtDoorXiL2H h` (`ShiftFork.lean:579`).
 
 The `hcirc` slot is the SQUARED one — `(1/H²)·‖dft‖²` summed over `Ξ_H(h)`, the untwisted

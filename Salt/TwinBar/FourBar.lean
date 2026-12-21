@@ -55,11 +55,11 @@ The analytic content is complete and unconditional: on every slice the retuned C
 gives `(∫ F)² ≤ log 4 · ∫ w_m·F²` (`sliceCS₁₄…sliceCS₄₄`), and the four weights sum
 to the constant `4/3` (`w_sum_four`). The `4`-D Fubini/Tonelli assembly of the four
 slice bounds into a single scalar `≤ I₄` is the `k = 4` analogue of `ThreeBarAsm`
-(the landed `three_bar`); it is scheduled separately (nodes N4-ASM-a/b/c) and is NOT
+(the landed `three_bar`); it landed separately, in `FourBarAsm` (`fourBar_holds`), and is NOT
 in this file. The assembly target is stated here as the citable `def FourBar`, and
 the no-go `no_quad_weight_of_fourBar` (the exact `k = 4` analogue of
 `no_triple_weight_of_tripleBar`) is proved *modulo* `FourBar` — exhibiting that the
-`4`-D assembly is the ONLY missing input to `M₄ < 2`.
+`4`-D assembly was the ONLY input missing here to `M₄ < 2`.
 -/
 
 namespace Salt.TwinBar
@@ -423,7 +423,7 @@ NOT in this file). -/
 /-- **The `k = 4` bound as a citable target** (`FourBar`). Stated as a `Prop`
 (a `def`, mirroring `TripleBar`), NOT proved here: the sharp `M₄ ≤ (4/3)·log 4` for
 every continuous weight on `R₄`. The per-slice content (`sliceCS₁₄…sliceCS₄₄`,
-`w_sum_four`) is complete; only the `4`-D Fubini assembly is outstanding. -/
+`w_sum_four`) is complete here; the `4`-D Fubini assembly is `FourBarAsm.fourBar_holds`. -/
 def FourBar : Prop :=
   ∀ F : ℝ → ℝ → ℝ → ℝ → ℝ,
     ContinuousOn (fun p : ℝ × ℝ × ℝ × ℝ => F p.1 p.2.1 p.2.2.1 p.2.2.2) R₄ →

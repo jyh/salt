@@ -4515,12 +4515,12 @@ open Salt.Tactic in
 -- CHARACTER-BLIND and are cited, not re-proved; only `Mmu_abs_le` needed a twin
 -- (`norm_MmuChi_le`, `‖·‖` over ℂ instead of `|·|` over ℝ).
 --
--- ⟦THE HYPOTHESIS SLOT, HONESTLY NOT LANDED⟧ `MmuChiRate` is the twisted twin of
+-- ⟦THE HYPOTHESIS SLOT, NOT LANDED AT THIS WAVE⟧ `MmuChiRate` is the twisted twin of
 -- `Salt.TwinBar.MmuRate`: a `y(log y)^{-A}` saving on `‖MmuChi χ t y‖`, with `C` and `x₀`
 -- chosen BEFORE `q`, `χ`, `t` (uniform in the conductor range and in the height).  It is
 -- exactly obligations **O4** (the `MobiusRateClose` re-run at `L(s,χ)`) + **O5** (the t-aspect
--- = the χ-VK/Landau–Page region, THE SAME STONE as P-6's stone B) and is NOT landed.
--- `LambdaChiSummatory_of_MmuChiRate` is the deliverable, conditional on it.
+-- = the χ-VK/Landau–Page region, THE SAME STONE as P-6's stone B).  `mmuChiRate_holds_gated`
+-- proves it since; `LambdaChiSummatory_of_MmuChiRate` is the deliverable, conditional on it.
 --
 -- ⟦THE ONE PRICE, SPENT EXPLICITLY⟧ the μ-rate is invoked at `⌊y/d²⌋`, where only
 -- `log⌊y/d²⌋ ≥ (log y)/4` is available, so the conductor gate moves by ONE exponent:

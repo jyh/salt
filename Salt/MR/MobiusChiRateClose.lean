@@ -1744,9 +1744,9 @@ what it does not, recorded because the accounting is the finding:
    width, which the corpus HAS above the landed floor (`Salt.Vk.zeta_zero_free_region_pow`) and
    classically below it, so that conjunct is a composition, not a stone.
 
-**So the ONE open input is the ζ twin of `lFunctionInvShallowVkSharp_holds`** — the second
-conjunct of `ZetaInvShallowVk`, i.e. the `q = 1` shallow bound at VK width, which the corpus
-does NOT have: the landed
+**So the ONE input left at this wave was the ζ twin of `lFunctionInvShallowVkSharp_holds`** (a
+theorem since: `zetaInvShallowVk_holds`) — the second conjunct of `ZetaInvShallowVk`, i.e. the
+`q = 1` shallow bound at VK width.  The earlier results did not give it: the landed
 `Salt.SW.zeta_inv_shallow` is at the CLASSICAL width `c₄/log⁹(|t|+2)`, worth only
 `|t| ≤ exp((log y)^{1−δ})` of height (the ⟦D1⟧ audit's own arithmetic), and the landed
 `Salt.MR.zeta_pow_lower` / `zeta_lower_all_t` are at VK width but only on `Re ≥ 1` — a lower

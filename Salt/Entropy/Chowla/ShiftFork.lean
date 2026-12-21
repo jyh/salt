@@ -514,7 +514,7 @@ frequency `α` left UNTWISTED, exactly as in the `L¹` fork `MRTUniformityXiH`.
 
 For `h ≥ 2` this binds a DIFFERENT set — the `μ_h`-preimage of `Ξ_H`, incomparable to
 `Ξ_H` in general, of cardinality `≤ gcd(h,H)·|Ξ_H|` (`bigXiH_card_le_gcd_mul`); an
-independent open hypothesis, implied by the full `∀ α` door (`mrtUniformity_implies_xiH`)
+independent hypothesis, implied by the full `∀ α` door (`mrtUniformity_implies_xiH`)
 and neither implying nor implied by `MRTUniformityXiL2`.
 
 ⚠️ **PRODUCER STATUS, RE-MEASURED 2026-08-26 AT EACH EDIT — this paragraph has gone stale
@@ -525,14 +525,14 @@ twice, so it now names WHICH slot is open rather than asserting a bare absence.*
   (7b node N4d, `Salt/MR/HDoorArc.lean`), the `h`-clone of the landed `L²` adapter chain.
   Its arc slot is discharged outright by `Salt.MR.nearRatTight_of_bigXiArcTight_H` (N3) at
   the cap inflated by exactly `h`, and its insert slot by `parseval_insert_budget_door`.
-* **What is still OPEN is the per-`α` socket AT THAT INFLATED CAP** — `M4SievedDoorSqH`
-  (7b node N4s), which has no producer and cannot get one from `nearRatTight_mono`: that
+* **On that route the per-`α` socket AT THAT INFLATED CAP is still OPEN** — `M4SievedDoorSqH`
+  (7b node N4s), produced only conditionally (`HDoorSupply`), never from `nearRatTight_mono`: that
   raises caps ONE WAY, so the `α`-set at `h · arcDen 12 H` strictly contains the landed
   socket's and the implication runs backwards.  The `h`-mint
   (`m4_doorL2_supply_500`'s `h`-analogue, `M4DoorL2.lean:201`/`:715`) is open with it.
 
-⇒ the fork makes this door REACHABLE, not done — but the open residue is now ONE named
-socket, not the whole chain.  *Prose beside code is a second implementation nobody tests.*
+⇒ since 2026-09-04 the door is PRODUCED at flat regimes: `Salt.MR.mrtUniformityXiL2H_holds_flat`
+(`StridePairReceipt`; for `log h ≤ 7`: `∃ R`, and some `ρ ≤ 1/(837782·h²)`), not at every `ρ`.
 
 At shift `h` the `L²` grade `ρ` must absorb the `gcd(h,H)` fiber inflation — the `K`-shed
 line of the `L²` restructure (`l3-design-block-0815.md` §1).

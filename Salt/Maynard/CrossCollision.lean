@@ -44,10 +44,10 @@ The frozen design (maynard.md N4.4) wants the *quantitative* relative
 bound `|collision form| ≤ (c k²/D₀) · (y-side)`, which controls the sign
 issue and makes the collision term genuinely lower-order. That bound needs
 the per-prime tensor structure of the collision constraint (a shared prime
-`p > D₀` in two coordinates) and is **not** proved here; the sign
-hypothesis of `crossCollision_le` is left as the remaining gap, recorded
-precisely as the `Prop` `CrossCollisionControlled`. Everything else in
-this file is unconditional.
+`p > D₀` in two coordinates) and is **not** proved here: it is the `Prop`
+`CrossCollisionControlled`, proved since for product weights at `12k² ≤ D₀ k`
+(`crossCollisionControlled_holds`, `CollisionQuant`). The sign hypothesis of
+`crossCollision_le` stays a hypothesis. Everything else in this file is unconditional.
 -/
 
 open Finset
@@ -162,10 +162,10 @@ above by the full diagonal y-side `∑_r y(r)²/∏ᵢφ(rᵢ)`. This is the
 one-sided "drop the collision correction" bound the caller (N4.3) needs
 for its S₁ upper bound.
 
-The hypothesis `hcoll : 0 ≤ s1CollisionForm` is the remaining gap — see
-`CrossCollisionControlled` and the module docstring. It follows from (and
-is the qualitative shadow of) the quantitative relative bound in the
-frozen design. -/
+The hypothesis `hcoll : 0 ≤ s1CollisionForm` is not proved (the form is signed).
+The bound used instead is the quantitative one, `CrossCollisionControlled`,
+proved for product weights at `W' = W k` and `12k² ≤ D₀ k`
+(`crossCollisionControlled_holds`, `CollisionQuant`). -/
 theorem crossCollision_le (k R W : ℕ) (y : (Fin k → ℕ) → ℝ)
     (hy : ∀ r, r ∉ kSieveIndex k R W → y r = 0)
     (hcoll : 0 ≤ s1CollisionForm k R W y) :
@@ -186,8 +186,8 @@ discharges the hypothesis of `crossCollision_le`. Proving it requires the
 per-prime tensor structure of the collision constraint (a shared prime
 `p > D₀ k` occupying two coordinates), which is not carried out here.
 
-Stated as a `Prop` (no proof obligation, no `sorry`) so the exact
-remaining target is machine-checkable downstream. -/
+Discharged since for product weights at `12k² ≤ D₀ k`, with `κ = 12k²/D₀ k`:
+`crossCollisionControlled_holds` (`CollisionQuant`). -/
 def CrossCollisionControlled (k R W : ℕ) (y : (Fin k → ℕ) → ℝ) : Prop :=
   ∃ κ : ℝ, 0 ≤ κ ∧
     |s1CollisionForm k R W y|
@@ -196,8 +196,8 @@ def CrossCollisionControlled (k R W : ℕ) (y : (Fin k → ℕ) → ℝ) : Prop 
 /-! ## Re-attempt 2: a GENUINE (crude) absolute bound on the collision form
 
 The relative bound `CrossCollisionControlled` (`|collision| ≤ (small)·yside`)
-remains the wall: it needs the per-prime tensor structure of the collision
-constraint (a shared prime `p > D₀` in two coordinates) and is *not* proved.
+is *not* proved in this file: it needs the per-prime tensor structure of the collision
+constraint (a shared prime `p > D₀` in two coordinates). `CollisionQuant` does it for product `y`.
 
 The collision form is **signed** (indefinite): `s1Summand d e =
 lam d · lam e / ∏lcm` and the sieve weights `lam` take both signs, so
@@ -283,8 +283,8 @@ omit [TupleChoice] in
 previous bound with the full form rewritten to the y-side via N2.4:
 `s1CompatForm ≤ (∑_r y(r)²/∏ᵢφ(rᵢ)) + s1AbsCollisionForm`. The leading term
 is the genuine diagonal y-side; the collision correction is a true, finite,
-additive term (crudely bounded, not shown lower-order — that sharpening is
-`CrossCollisionControlled`, still open). -/
+additive term (crudely bounded, not shown lower-order — that sharpening, for product
+weights, is `crossCollisionControlled_holds` in `CollisionQuant`). -/
 theorem s1Compat_le_yside_add_absColl (k R W : ℕ) (y : (Fin k → ℕ) → ℝ)
     (hy : ∀ r, r ∉ kSieveIndex k R W → y r = 0) :
     s1CompatForm k R W y

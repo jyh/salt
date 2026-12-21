@@ -580,7 +580,7 @@ THE `L²` FORK.  `MRTUniformityXiL2H h` is the Ξ-summed `L²` door
 the landed door as its `h = 1` member, and `contradiction_of_mrtDoorXiL2H` is its seam
 with the lower bound transcribed from the landed one at the untwisted `−ξ.val/H`.  For
 `h ≥ 2` it binds the `μ_h`-PREIMAGE of `Ξ_H` — INCOMPARABLE to `Ξ_H` in general, of
-cardinality `≤ gcd(h,H)·|Ξ_H|` — an independent open hypothesis, implied by the `∀ α` door
+cardinality `≤ gcd(h,H)·|Ξ_H|` — an independent hypothesis, implied by the `∀ α` door
 and neither implying nor implied by `MRTUniformityXiL2`.  ⚠ The landed prose at
 `ShiftFork.lean:281-284` and at `:502-505` of this file calls the `h`-door "strictly
 stronger"; that claim is WRONG for the same reason, and its repair is recorded in
