@@ -338,7 +338,7 @@ family, summed:
 The two window rows contribute `2e²/H_1 + 2e²/H_2 = 2e²(1 + 1/4)/H1door M`, and
 `1/H1door M = a2Level1 M`; the `e/X_d` residue of each window row and the two `1/X_d` terms
 make up `(2e + 2)/X_d`.  This is the identity behind the design's "`2.5e²·a2Level1 M`". -/
-private lemma window_row_eq {Xd H : ℝ} (hXd : 0 < Xd) (hH : 0 < H) :
+lemma window_row_eq {Xd H : ℝ} (hXd : 0 < Xd) (hH : 0 < H) :
     Xd * ((2 * Real.exp 1 * Xd / H + 1) * (Real.exp 1 / Xd ^ 2))
       = 2 * Real.exp 1 ^ 2 / H + Real.exp 1 / Xd := by
   field_simp
@@ -370,7 +370,7 @@ theorem a2RowsSum_door_decomp {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd) :
 /-- **⟦THE SLOT WORKHORSE⟧** (`slot_of_log_gate`).  A bound of the shape
 `v ≤ κ·(log X_d)^{−1/500}` is EXACTLY a linear inequality between `log v`, `log κ` and
 `loglog X_d`.  Every summand of §4's decomposition is priced through this one lemma. -/
-private lemma slot_of_log_gate {v κ L : ℝ} (hv : 0 < v) (hκ : 0 < κ) (hL : 0 < L)
+lemma slot_of_log_gate {v κ L : ℝ} (hv : 0 < v) (hκ : 0 < κ) (hL : 0 < L)
     (h : Real.log v + Real.log L / 500 ≤ Real.log κ) :
     v ≤ κ * L ^ (-(1 : ℝ) / 500) := by
   have hrw : κ * L ^ (-(1 : ℝ) / 500) = Real.exp (Real.log κ - Real.log L / 500) := by

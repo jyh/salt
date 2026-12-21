@@ -86,7 +86,7 @@ Check: the build is Lean Action CI run [39014263528](https://github.com/jyh/salt
 
 | Theorem (Lean name) | Plain statement (one line) | File:line | Date landed | Commit | Axioms |
 |---|---|---|---|---|---|
-| `Salt.Maynard.bounded_gaps_from_eh_complete` | The Maynard capstone: `BoundedGapsFromEH` with no residual hypotheses (`CompatFrontier` proved for every regime width). | Salt/Maynard/Complete.lean:1505 | 2026-07-09 | `f9dcef96` | 3 (Salt/Maynard/All.lean:133) |
+| `Salt.Maynard.bounded_gaps_from_eh_complete` | The Maynard capstone: `BoundedGapsFromEH` with no residual hypotheses (`CompatFrontier` proved for every regime width). | Salt/Maynard/Complete.lean:1434 | 2026-07-09 | `f9dcef96` | 3 (Salt/Maynard/All.lean:133) |
 | `Salt.Twelve.gaps_le_twelve` | Explicit bounded gaps **≤ 12**, conditional on the full Elliott–Halberstam conjecture (`EHall`: every level θ < 1; open), with `WindowPNT` also a hypothesis (`windowPNT_holds` proves it): for every `N`, two primes `p ≠ q > N` with `\|q−p\| ≤ 12`. | Salt/Twelve/GapsUncond.lean:1090 | 2026-07-11 | `919d19d9` | 3 (blueprint_lint P3) |
 | `Salt.BV.bounded_gaps_of_siegelWalfisz` | Bounded prime gaps from Siegel–Walfisz — the first Bombieri–Vinogradov chain consumed by a downstream theorem, in any public artifact as of 2026-08-11 (see the priority survey). | Salt/BV/AbelCore.lean:757 | 2026-07-12 | `0028379a` | 3 (Salt/BV/All.lean:58) |
 | `Salt.SW.siegelWalfisz_holds` | **Siegel–Walfisz, unconditional**: `\|ψ(x;q,a) − x/φ(q)\| ≤ K·x/(log x)^A` uniformly for `q ≤ (log x)^C`, `a` reduced. | Salt/SW/Gate.lean:150 | 2026-07-13 | `3dc6105d` | 3 (Salt/SW/All.lean:152) |
@@ -212,7 +212,7 @@ machinery beneath them is ledger-audited at `Salt/Vk/All.lean:52`.
 
 | Theorem (Lean name) | Plain statement (one line) | File:line | Date landed | Commit | Axioms |
 |---|---|---|---|---|---|
-| `Salt.SW.siegelWalfisz_of_standoff` | Under `NoSiegelZerosAt c` (one `c > 0`): the `Salt.BV.SiegelWalfisz` statement, the conclusion of `siegelWalfisz_holds` verbatim, by a proof certified not to reach Siegel's theorem. | Salt/SW/StandoffGate.lean:574 | 2026-09-24 | `f8e81b76` | 3 (Salt/SW/All.lean:152) |
+| `Salt.SW.siegelWalfisz_of_standoff` | Under `NoSiegelZerosAt c` (one `c > 0`): the `Salt.BV.SiegelWalfisz` statement, the conclusion of `siegelWalfisz_holds` verbatim, by a proof certified not to reach Siegel's theorem. | Salt/SW/StandoffGate.lean:484 | 2026-09-24 | `f8e81b76` | 3 (Salt/SW/All.lean:152) |
 | `Salt.ThreePrimes.three_primes_of_standoff` | Under `NoSiegelZerosAt c`: some `N₀` such that every odd `N > N₀` is a sum of three primes (the conclusion of `three_primes`). | Salt/ThreePrimes/SiegelFree.lean:44 | 2026-10-22 | `f286b40b` | 3 (Salt/ThreePrimes/All.lean:32) |
 | `Salt.MaynardK.gaps_le_636_of_standoff` | Under `NoSiegelZerosAt c`: for every `N`, two primes `p ≠ q`, both `> N`, with `\|q − p\| ≤ 636` (the conclusion of `gaps_le_636`). | Salt/MaynardK/SiegelFree.lean:44 | 2026-10-22 | `6253a1d5` | 3 (Salt/MaynardK/All.lean:77) |
 | `Salt.MaynardK.gaps_le_600_of_standoff` | Under `NoSiegelZerosAt c`: the same with `\|q − p\| ≤ 600` (the conclusion of `gaps_le_600`). | Salt/MaynardK/SiegelFree.lean:52 | 2026-10-22 | `6253a1d5` | 3 (Salt/MaynardK/All.lean:77) |

@@ -55,7 +55,7 @@ set_option maxHeartbeats 1200000 in
 data `N = h·P`, `Q ≤ P`, `1 ≤ P`, the discrepancy `|S − N/φ|` is `≤ Km·N/Q` with
 `Km = 1/2 + K₀·(1+D)`. Pure real arithmetic: the substitution `h·N/P = h²`
 collapses both jaws to `h²`-scaled inequalities. -/
-private lemma gate_arith (N h P Q φ K₀ D S pp p0 pm Km : ℝ)
+lemma gate_arith (N h P Q φ K₀ D S pp p0 pm Km : ℝ)
     (hh : 0 < h) (hP : 0 < P) (hQ : 0 < Q) (hφ : 1 ≤ φ)
     (hK₀ : 0 < K₀) (hD : (16 : ℝ) ≤ D)
     (hPQ : Q ≤ P) (hP1 : 1 ≤ P)

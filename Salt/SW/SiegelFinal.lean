@@ -307,7 +307,7 @@ private lemma mem_ball_one : (1 : ℂ) ∈ ball (2 : ℂ) (3 / 2) := by
 
 /-- `changeLevel` of a nontrivial primitive character is nontrivial (its conductor is unchanged,
 hence `≥ 2 > 1`). -/
-private lemma changeLevel_ne_one {q N : ℕ} [NeZero q] [NeZero N] (hqN : q ∣ N)
+lemma changeLevel_ne_one {q N : ℕ} [NeZero q] [NeZero N] (hqN : q ∣ N)
     {χ : DirichletCharacter ℂ q} (hprim : χ.IsPrimitive) (hχ1 : χ ≠ 1) :
     changeLevel hqN χ ≠ 1 := by
   intro he
