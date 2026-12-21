@@ -42,6 +42,11 @@ Identify which model you are, then attempt only nodes at your tier or below:
 | Sonnet | A, B |
 | Opus | A, B, C |
 | Fable | anything + design/blueprint changes |
+| A Gemini model (any client) | A, B; C only after a qualification trial passes and is ratified |
+
+**The tier follows the MODEL, not the client** (ruled 2026-12-20). Opus through any
+client (Claude Code, or Google's Antigravity CLI) is the Opus row; Sonnet through any
+client is the Sonnet row. The client changes the tools and guards, never the tier.
 
 ## Iron rules (all tiers)
 

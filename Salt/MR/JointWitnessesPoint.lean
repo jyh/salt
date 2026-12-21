@@ -7,62 +7,37 @@ import Salt.Tactic.AuditAxioms
 import Salt.Chen.ChenRows1
 import Salt.Chen.CountAtOp2
 import Salt.Chen.CountClose
-import Salt.Chen.GlueFinal
 import Salt.Entropy.Chowla.HBudget
-import Salt.Entropy.Chowla.TowerExport
-import Salt.HB.L2cGlue
-import Salt.MR.ArithPageLinear
 import Salt.MR.CofactorLocal
-import Salt.MR.DoorFloor1500
 import Salt.MR.DoorLadderLinear
-import Salt.MR.FarL2
 import Salt.MR.FarStar
 import Salt.MR.FlatFloorBump
 import Salt.MR.FloorProvenance
-import Salt.MR.HalaszCore
 import Salt.MR.HalaszPrimes
 import Salt.MR.LandauL1
 import Salt.MR.M4ArithPage
-import Salt.MR.M4ArithPool
 import Salt.MR.M4ArithRho
 import Salt.MR.M4Door
-import Salt.MR.M4DoorL2
 import Salt.MR.M4Dyadic
 import Salt.MR.M4Quality
 import Salt.MR.M4Residue
 import Salt.MR.M4T0Discharge
-import Salt.MR.M4WaveClosed
-import Salt.MR.MRTPort
-import Salt.MR.MRTPropA3
 import Salt.MR.MWindowExtend
-import Salt.MR.PinFamily2
 import Salt.MR.Prop1Assembly
 import Salt.MR.PropA3Core
-import Salt.MR.S12FuseCompose
-import Salt.MR.S13CapGateLinearLH
 import Salt.MR.S16ComposeLH
-import Salt.MR.S16FlatTerminalLinearH
-import Salt.MR.S16ProducersH
 import Salt.MR.SeamGate
 import Salt.MR.SeamSplit
 import Salt.MR.Sec9Glue
 import Salt.MR.SiegelBand
-import Salt.MR.SieveGlue
 import Salt.MR.StrideEntropyReceipt
-import Salt.MR.StrideGradeReach
 import Salt.MR.StridePairReceiptG
 import Salt.MR.T0BandCapFree
 import Salt.MR.TLegKill
-import Salt.MR.ThmA2Open
 import Salt.MR.TierSBand
-import Salt.MR.TierSBridge
 import Salt.MR.USetPins
 import Salt.MR.USetThinTS
-import Salt.MR.VanDerCorput
-import Salt.Maynard.FrontierFinal
 import Salt.TwinBar.Constrained
-import Salt.MR.S12Compose
-import Salt.MR.VacuityWitnesses
 
 /-!
 # Joint points for orphan theorems at a numeric point (O114 row 548)
@@ -80,7 +55,7 @@ lower bounds on `log`s.
 | theorem used | the point |
 |---|---|
 | `seam_gate_package` | `f = 0`, `X = 1`, `T = 0` |
-| `Chen.row_exp_le_rpow` (private) | `x = 1`, `c = e = 0` |
+| `Chen.exp_le_rpow` | `x = 1`, `c = e = 0` |
 | `Chen.tail187_integral_le` | `x = ⌈exp 9⌉₊`, `p₁ = exp 1` |
 | `door_h_le_hTwo` | `X = exp 1`, `C = h = 0` |
 | `dyadicPairs_card_le_exp` | `P_j = Q_j = 0`, `L = 0` |
@@ -88,12 +63,13 @@ lower bounds on `log`s.
 | `cfb_exit_summand_le` | `X = exp (exp 1)`, `C₁ = 1`, `M₀` the gate's own left side |
 | `seamAnn_subset_Mrange_window` | `X = 1`, `T = 0` |
 | `expEM_le_of_floor` | `X = exp 1`, `M` the floor's own left side |
-| `memS_dilate_door`, `_gk`, `_L`, `_L_gk` | `M = d = q = m = 1`, `J = 0`, `H = exp 1` |
-| `door_L1_absorbed_subexp` | `B = θ = w = 0`, `ε = 1` |
+| `memS_dilate_door`, `_L` | `M = d = q = m = 1`, `J = 0`, `H = exp 1` |
+| `memS_dilate_door_gk`, `_L_gk` | `K = 0`, `M = d = q = m = 1`, `J = 0`, `H = exp 1` |
+| `door_L1_absorbed_subexp` | `K₁ = B = θ = w = 0`, `ε = 1` |
 | `three_le_of_sqrt_le` | `X = 9`, `X' = √9` |
 | `m4_arith_M0_window_lower` | `H = 0`, `X = C₁ = 0`, `M₀` the gate's own left side |
-| `doorGrade_summand2_priced_rho_gk` | `M = 1` (`Nat.log 2 1 = 0`), `H = 0`, `ρ = 1` |
-| `log_chowla_aff_of_door_crowned_unslotted` | `a = h = 1`, `b = 0` |
+| `doorGrade_summand2_priced_rho_gk` | `K = 0`, `M = 1` (`Nat.log 2 1 = 0`), `H = 0`, `ρ = 1` |
+| `log_chowla_aff_of_door_crowned_unslotted` | `a = h = 1`, `b = 0`, `A₀ = 0` |
 | `pretFloorShape_quarter_sq` | `X = exp 4`, `b = 1` |
 | `flatDoorM_ge_pow` | `n = 0`, `A` the hypothesis's own left side |
 | `TannGate_fails_polylog_deg` | `X = exp 2`, `k = 0` |
@@ -133,11 +109,10 @@ theorem seam_gate_package_at :
     type_of% (seam_gate_package (fun _ => 0) (X := 1) (T := 0) le_rfl Real.log_one.ge) :=
   seam_gate_package (fun _ => 0) (X := 1) (T := 0) le_rfl Real.log_one.ge
 
-open private row_exp_le_rpow from Salt.Chen.ChenRows1 in
-/-- `Chen.row_exp_le_rpow` (a `private` theorem) USED at `x = 1`, `c = e = 0`. -/
-theorem row_exp_le_rpow_at :
-    type_of% (row_exp_le_rpow (x := 1) (c := 0) (e := 0) one_pos (by simp)) :=
-  row_exp_le_rpow (x := 1) (c := 0) (e := 0) one_pos (by simp)
+/-- `Chen.exp_le_rpow` USED at `x = 1`, `c = e = 0`. -/
+theorem exp_le_rpow_at :
+    type_of% (Salt.Chen.exp_le_rpow (x := 1) (c := 0) (e := 0) one_pos (by simp)) :=
+  Salt.Chen.exp_le_rpow (x := 1) (c := 0) (e := 0) one_pos (by simp)
 
 /-- `Chen.tail187_integral_le` USED at `x = ⌈exp 9⌉₊`, `p₁ = exp 1`. -/
 theorem tail187_integral_le_at :
@@ -431,7 +406,7 @@ theorem T1_mass_floor_at :
 end Salt.MR
 
 #audit_axioms Salt.MR.le_log_natCeil_exp_pt Salt.MR.seam_gate_package_at
-  Salt.MR.row_exp_le_rpow_at Salt.MR.tail187_integral_le_at Salt.MR.door_h_le_hTwo_at
+  Salt.MR.exp_le_rpow_at Salt.MR.tail187_integral_le_at Salt.MR.door_h_le_hTwo_at
   Salt.MR.dyadicPairs_card_le_exp_at Salt.MR.band_gate_threshold_cfb_at
   Salt.MR.cfb_exit_summand_le_at Salt.MR.seamAnn_subset_Mrange_window_at
   Salt.MR.expEM_le_of_floor_at

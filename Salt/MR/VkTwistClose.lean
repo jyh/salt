@@ -144,18 +144,6 @@ lemma log_vkProfile {C : ℝ} (hC : 0 < C) {q : ℕ} [NeZero q] {t : ℝ}
   push_cast
   ring
 
-/-- Standing facts at any point of `Re s > 1` (a local copy of `ChiLLower`'s `private`
-`pt_facts`, which is not exported). -/
-private lemma vk_pt_facts {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {s : ℂ}
-    (hs : 1 < s.re) :
-    (s ≠ 1) ∧ DifferentiableAt ℂ (LFunction χ) s ∧ LFunction χ s ≠ 0 := by
-  have hne1 : s ≠ 1 := by
-    intro h
-    rw [h, Complex.one_re] at hs
-    exact lt_irrefl 1 hs
-  exact ⟨hne1, differentiableAt_LFunction χ _ (Or.inl hne1),
-    χ.LFunction_ne_zero_of_one_le_re (Or.inr hne1) hs.le⟩
-
 /-! ## §2 — VT-5 CORE: the 3-4-1 against ANY χ²-at-`2t` upper bound -/
 
 /-- **VT-5 CORE — the 3-4-1 `L`-lower bound with its growth input as a SOCKET.**  For `X ≥ e`
@@ -207,7 +195,7 @@ theorem chi_Llower_341_of_ub {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q
     have hpos : (0 : ℝ) < ‖LFunction (1 : DirichletCharacter ℂ q)
         (((1 + 1 / Real.log X : ℝ) : ℂ))‖ := by
       rw [norm_pos_iff]
-      exact (vk_pt_facts (1 : DirichletCharacter ℂ q)
+      exact (pt_facts (1 : DirichletCharacter ℂ q)
         (s := (((1 + 1 / Real.log X : ℝ) : ℂ))) (by simpa using hu1)).2.2
     refine Real.log_le_log hpos ?_
     have hbnd := LFunction_one_real_upper (q := q) (u := 1 + 1 / Real.log X) hu1
@@ -225,7 +213,7 @@ theorem chi_Llower_341_of_ub {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q
     have hpos : (0 : ℝ) < ‖LFunction (χ ^ 2)
         ((((1 + 1 / Real.log X : ℝ) : ℂ)) + 2 * ((-t : ℝ) : ℂ) * I)‖ := by
       rw [norm_pos_iff]
-      exact (vk_pt_facts (χ ^ 2) (by rw [hs2re]; linarith)).2.2
+      exact (pt_facts (χ ^ 2) (by rw [hs2re]; linarith)).2.2
     refine Real.log_le_log hpos ?_
     rw [hs2]
     exact hUB
@@ -504,7 +492,7 @@ private lemma vk_log_one_add_log_le {X : ℝ} (hX : Real.exp 1 ≤ X) :
 /-- The contour box `|v| ≤ 3X` never lets `log|2v|` exceed `2·log X`, once `X ≥ exp(exp 1)`
 (which already forces `X > 6`).  This is the ONE place the box radius enters, and it enters
 identically for the `X` box and the `3X` box. -/
-private lemma vk_log_two_abs_le {X v : ℝ} (hX : Real.exp (Real.exp 1) ≤ X) (hv : |v| ≤ 3 * X) :
+lemma vk_log_two_abs_le {X v : ℝ} (hX : Real.exp (Real.exp 1) ≤ X) (hv : |v| ≤ 3 * X) :
     Real.log |2 * v| ≤ 2 * Real.log X := by
   have he2 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
   have hsq : Real.exp 2 = Real.exp 1 * Real.exp 1 := by rw [← Real.exp_add]; norm_num

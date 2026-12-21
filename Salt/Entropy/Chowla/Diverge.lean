@@ -155,7 +155,7 @@ private lemma not_summable_of_eventually_eq {g h : ℕ → ℝ} (N : ℕ)
   exact (summable_congr (fun n => hgh (n + N) (Nat.le_add_left N n))).mpr hsum
 
 /-- Non-summability transfers up an eventual pointwise bound `a ≤ b` on `[N, ∞)`. -/
-private lemma not_summable_of_eventually_le {a b : ℕ → ℝ} (N : ℕ)
+lemma not_summable_of_eventually_le {a b : ℕ → ℝ} (N : ℕ)
     (ha : ∀ n, N ≤ n → 0 ≤ a n) (hab : ∀ n, N ≤ n → a n ≤ b n)
     (hna : ¬ Summable a) : ¬ Summable b := by
   intro hb
