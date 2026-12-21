@@ -269,7 +269,7 @@ theorem abs_prod_one_sub_le {ι : Type*} (s : Finset ι) (x : ι → ℝ)
 
 /-- Per-coordinate factorization: for squarefree `r` with every prime factor
 `≥ 3`, `g(r)·r/φ(r)² = ∏_{p∣r}(1 − (p−1)⁻²)`. -/
-private theorem g_factor_prod {r : ℕ} (hr : Squarefree r)
+theorem g_factor_prod {r : ℕ} (hr : Squarefree r)
     (hodd : ∀ p ∈ r.primeFactors, 3 ≤ p) :
     (gMult r : ℝ) * (r : ℝ) / (Nat.totient r : ℝ) ^ 2
       = ∏ p ∈ r.primeFactors, (1 - (((p : ℝ) - 1)⁻¹) ^ 2) := by
@@ -751,7 +751,7 @@ private theorem phiSq_dvd_bound (k R : ℕ) (hk : 1 ≤ k) (hD : 12 * k ^ 2 ≤ 
 /-- **The coordinate factorization (Step 3).** The divisor-guarded, `j`-deviating
 tail sum over the coupled index set factorizes across coordinates: it is
 dominated by the product of per-coordinate sums over `tailCoordSet`. -/
-private theorem tail_factor_le (k R : ℕ) (j : Fin k) (r : Fin k → ℕ)
+theorem tail_factor_le (k R : ℕ) (j : Fin k) (r : Fin k → ℕ)
     (H : Fin k → ℕ → ℝ) (hH : ∀ i x, 0 ≤ H i x) :
     ∑ a ∈ (kSieveIndex k R (W k)).filter (fun a => (∀ i, r i ∣ a i) ∧ a j ≠ r j),
         ∏ i, H i (a i)

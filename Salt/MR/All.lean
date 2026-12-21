@@ -1587,7 +1587,7 @@ open Salt.Tactic in
   Salt.MR.arcDen_mono
   Salt.MR.arcRadius_mono
   Salt.MR.exists_large_den_of_minor
-  Salt.MR.mem_bigXi_iff
+  Salt.Entropy.Chowla.mem_bigXi
   Salt.MR.norm_expSum_le_sum
   Salt.MR.not_mem_bigXi_of_norm_lt
   Salt.MR.threshold_le_sum_inv_of_mem
@@ -6499,7 +6499,11 @@ certified working point `m = 66` — `M4DoorGates`, the endpoint share, the ⟦G
 ⟦gate 8⟧ (the socket `M`-cap), `m4SmallGradeFits`; (B) the `A4` terminal's five frames
 (`DoorFuseFrame`, the five non-`coefWS` fields of `DoorRowZeroBase`, the `DoorCapErrWS`
 bundle, `DoorBandBase`, `DoorArithFrameRho`).  (C) is EMPTY — nothing genuinely open remains.
-Additive: no landed declaration is touched. -/
+Additive: no landed declaration is touched.
+
+⟦NOTE, 2026-12-08⟧ The capstone audited here is vacuous: at the regime its proof builds, A5 and
+`hframe` never hold together (`logChowla2_capstone_antecedents_false`, `S12CapstoneVacuity`), so
+(C)'s EMPTY counts open hypotheses, not a live route.  The text above is kept as written. -/
 open Salt.Tactic in
 #audit_axioms Salt.MR.m4_second_road_L2
   Salt.MR.loglogFloor50
@@ -7912,7 +7916,7 @@ cushion added as the ONE new inner hypothesis.  Outer: nothing.  Inner: `cs`, `T
 (`NumeralKq:177 → :314 → :497 → RegisterCompose:54 → :119 → :166 → :204 → :322`).  Of the two
 leaves, `c₀` is EFFECTIVE (`NumeralKq.zero_free_region_all'_bounded:125` pins `1/126848 ≤ c₀`,
 so `c₀/32 ≥ 2.46·10^{-7}`) and `1/2` is a literal; the binding leaf is `Cs`, the constant of
-`Salt.SW.siegel_theorem (1/16)` (`SW/SiegelClose.lean:848`), whose own docstring reads
+`Salt.SW.siegel_theorem (1/16)` (`SW/SiegelClose.lean:835`), whose own docstring reads
 "(ineffective)".  **So `e^{-100} ≤ Ks` reduces exactly to `Cs ≥ 3.72·10^{-52}` — an explicit
 numerical lower bound on Siegel's constant at `ε = 1/16`, which neither the corpus nor the
 literature supplies.  The rider is NOT provable as stated** (`docs/blueprints/flags.md`, V7-A).

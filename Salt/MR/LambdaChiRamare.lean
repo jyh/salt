@@ -279,7 +279,7 @@ theorem lamTailWeight_prime_pow {P Q p k : ℕ} (r : ℝ) (hp : p.Prime) (hk : k
 `Ω(p^j) = j` (`cardFactors_apply_prime_pow`) — the local factor the λ-side Euler product reads;
 `LambdaChiMask.liouville_prime_pow_real_mask` is its private copy. Read twice in this file; no
 consumer outside it. -/
-private lemma liouville_prime_pow_real {p : ℕ} (hp : p.Prime) (j : ℕ) :
+lemma liouville_prime_pow_real {p : ℕ} (hp : p.Prime) (j : ℕ) :
     ((ArithmeticFunction.liouville (p ^ j) : ℤ) : ℝ) = (-1) ^ j := by
   rw [ArithmeticFunction.liouville_apply (pow_ne_zero j hp.ne_zero),
     ArithmeticFunction.cardFactors_apply_prime_pow hp]
