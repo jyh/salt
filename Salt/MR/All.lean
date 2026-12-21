@@ -6499,7 +6499,11 @@ certified working point `m = 66` — `M4DoorGates`, the endpoint share, the ⟦G
 ⟦gate 8⟧ (the socket `M`-cap), `m4SmallGradeFits`; (B) the `A4` terminal's five frames
 (`DoorFuseFrame`, the five non-`coefWS` fields of `DoorRowZeroBase`, the `DoorCapErrWS`
 bundle, `DoorBandBase`, `DoorArithFrameRho`).  (C) is EMPTY — nothing genuinely open remains.
-Additive: no landed declaration is touched. -/
+Additive: no landed declaration is touched.
+
+⟦NOTE, 2026-12-08⟧ The capstone audited here is vacuous: at the regime its proof builds, A5 and
+`hframe` never hold together (`logChowla2_capstone_antecedents_false`, `S12CapstoneVacuity`), so
+(C)'s EMPTY counts open hypotheses, not a live route.  The text above is kept as written. -/
 open Salt.Tactic in
 #audit_axioms Salt.MR.m4_second_road_L2
   Salt.MR.loglogFloor50
