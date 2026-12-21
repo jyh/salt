@@ -22,8 +22,8 @@ lane needs `flat_socket_uniform` and `flat_doorL2_uniform` between the head and 
 `A` in its statement at all**, so the two intermediate hoists have nothing to hoist.
 
 **BLOCK W — the windowed band rider at the inflated socket.**  §2.  This is the row where wave
-H2b's price cut does NOT repeat, and the reason is worth stating: `S16BandLaneCBoundedL` has **no
-producer anywhere**, so H2b re-quantified it for free; the WINDOWED riders
+H2b's price cut does NOT repeat: the unwindowed rider was open when H2b re-quantified it for free
+(a theorem since 2026-12-21, `BandRiderBoundedL.s16BandLaneCBoundedL_holds`); the WINDOWED riders
 `S16BandLaneCBoundedL_win`/`_winU` are **theorems** (`s16_bandLaneWinL_holds`,
 `s16_bandLaneWinL_holdsU`), so their `h` twins need a producer PORT.
 ⭐ **The port is class A, and a projection census says why.**  The mint
@@ -260,9 +260,9 @@ theorem m4_hband_at_door_slot_split_graded_LH_gk (h : ℕ) (_hh : 0 < h) (K : �
 
 /-- ⭐ **⟦THE WINDOWED RIDER IS A THEOREM AT `h`⟧** (`s16_bandLaneWinLH_holds`) —
 `S16Uniform.s16_bandLaneWinL_holds` on the inflated mint.  **This is the row where wave H2b's
-price cut does not repeat, and it repays the difference:** `S16BandLaneCBoundedL` has no producer
-anywhere, so H2b's re-quantification of it was free and left an open rider; the WINDOWED rider is
-discharged, so the `h` lane gets a DISCHARGED rider here rather than a re-stated debt.
+price cut does not repeat, and it repays the difference:** the unwindowed rider was open when H2b
+re-quantified it for free (a theorem since 2026-12-21, `s16BandLaneCBoundedLH_holds`); the WINDOWED
+rider is discharged here, so the `h` lane got a DISCHARGED rider rather than a re-stated debt.
 
 The window is satisfied by construction at `Awin := max 162 ((log Cband + 20)/0.64)`, exactly as
 at `h = 1`, because `Cband = Cb/E` and the mint's constant carries no `A`. -/

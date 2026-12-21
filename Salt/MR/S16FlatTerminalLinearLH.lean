@@ -13,26 +13,26 @@ import Salt.MR.RegimeScaleReads
 /-!
 # THE FLAT-LINEAR LANE AT THE INFLATED SOCKET — the two riders, re-quantified
 
-⟦WHAT THIS FILE SETTLES⟧  `S16FlatTerminalLinear` carries the flat-linear lane's two open
+⟦WHAT THIS FILE SETTLES⟧  `S16FlatTerminalLinear` carries the flat-linear lane's two
 riders — the band-lane `C` rider `S16BandLaneCBoundedL` and the crossing bound
 `S15CrossingBound_L_gk` — both quantified over the LANDED linear socket `SocketBaseL`.  The
 `h`-lane's hops need the same two riders quantified over the INFLATED socket
 `HDoorSupply.SocketBaseLH h`, whose arc denominator is `h · arcDen 12 H`.  This file states
 them and pins each to its landed twin at `h = 1`.
 
-⛔ **NEITHER DEF IS A THEOREM AND NEITHER GAINS A PRODUCER HERE.**  `S16BandLaneCBoundedL`
-has **no producer anywhere in the corpus** at `h = 1` (34 binder sites across 9 modules, zero
-discharges); re-quantifying it at `SocketBaseLH h` re-states an open rider, it does not open a
-new one.  `S15CrossingBound_LH_gk` is H2c's target.  The `h`-lane's conditionality is therefore
+⛔ **NEITHER DEF IS DISCHARGED IN THIS FILE.**  When it was written the band-lane rider was open at
+`h = 1` too (34 binder sites across 9 modules, zero discharges); it is a theorem since 2026-12-21,
+at `h = 1` (`s16BandLaneCBoundedL_holds`) and at every `h` (`s16BandLaneCBoundedLH_holds`), both in
+`BandRiderBoundedL`.  `S15CrossingBound_LH_gk` is H2c's target.  The `h`-lane's conditionality is
 **exactly** the `h = 1` lane's conditionality, on the same two objects.
 
-⭐ **THE DIRECTION THAT HOLDS IS THE ONE THAT IS USELESS HERE.**
-`socketBaseLH_of_socketBaseL` gives `SocketBaseL → SocketBaseLH h`, so an `LH` rider — whose
-socket sits in HYPOTHESIS position under a `∀` — is a **STRONGER** Prop than its landed twin:
-`S16BandLaneCBoundedLH h K → S16BandLaneCBoundedL K` is the implication that would follow, and
-the converse, which is the one a consumer at `h ≥ 2` would want, is **NOT** claimed and is
-false in general at `h ≥ 2`.  Only the `h = 1` twin laws below are stated, and they are stated
-as theorems rather than left as docstring claims.
+⭐ **NO TRANSFER BETWEEN THE TWO BAND-LANE RIDERS IS CLAIMED AT `h ≥ 2`.**
+`socketBaseLH_of_socketBaseL` gives `SocketBaseL → SocketBaseLH h`, and each rider reads its
+socket twice, in its gate hypothesis and in its conclusion, so that inclusion alone carries
+neither rider to the other.  None is needed: `s16BandLaneCBoundedLH_holds` proves the inflated
+rider at every `h` from the chain itself.  (Until 2026-12-21 this paragraph called the implication
+from the landed rider to the inflated one false in general at `h ≥ 2`; both sides are theorems.)
+Only the `h = 1` twin laws below are stated, as theorems rather than docstring claims.
 
 ⟦IMPORT DIRECTION⟧  This file does **not** import `Salt.MR.HSeamCheck`.  `HSeamCheck` is a leaf
 (`All.lean` is its only importer) and it hosts the integration acceptance for this lane, so the
@@ -80,8 +80,8 @@ open Salt.Entropy.Chowla
 `log Cband ≤ 40` cap, the `C'` bound, the band base `DoorBandBase_L_gk` and the `t0BandB`
 conclusion — is byte-identical to the landed rider.
 
-The landed rider has no producer in the corpus; this one re-quantifies that same open rider at
-the inflated socket.  `s16BandLaneCBoundedLH_one_iff` pins it. -/
+Both riders are theorems since 2026-12-21 (`BandRiderBoundedL`); this file re-quantifies the landed
+one at the inflated socket.  `s16BandLaneCBoundedLH_one_iff` pins it. -/
 def S16BandLaneCBoundedLH (h K : ℕ) : Prop :=
   ∃ (x₀ : ℕ) (Cband : ℝ), 0 < Cband ∧ Real.log Cband ≤ 40 ∧ ∀ (M : ℕ), 1 ≤ M →
     ∃ C' : ℝ, 0 < C' ∧
