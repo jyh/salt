@@ -1,7 +1,7 @@
 # THE TACTICS CATALOGUE — by machine (O13 item 4)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/tactics_catalogue.py` · staleness gate: `python3 scripts/tactics_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `e9b21ba1` · source digest `04b26a9ff575df86` (the same digest as items 1–3).
+> Base: last commit touching `Salt/` = `c4b9bfba` · source digest `4f4a44cb65e09de0` (the same digest as items 1–3).
 > Receipt: files 1475 · decls 24750 · with_body 24750 · tactic_lines 305441 · runs 35995 · blocks 1101.
 
 ## LIMITS (read before any number below)
@@ -319,7 +319,7 @@ have := $6.logX_four
 linarith
 ```
 
-**16.** 6 lines × 12 occurrences in 3 files · lines saved ≤ **60** · e.g. `Salt/MR/S12Compose.lean:411` · `Salt/MR/S12ConstCompose.lean:608`
+**16.** 6 lines × 12 occurrences in 3 files · lines saved ≤ **60** · e.g. `Salt/MR/S12Compose.lean:418` · `Salt/MR/S12ConstCompose.lean:608`
 
 ```lean
 have $1 : (# : ℝ) < # * $2 := by linarith
