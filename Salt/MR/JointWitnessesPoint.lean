@@ -63,12 +63,13 @@ lower bounds on `log`s.
 | `cfb_exit_summand_le` | `X = exp (exp 1)`, `C₁ = 1`, `M₀` the gate's own left side |
 | `seamAnn_subset_Mrange_window` | `X = 1`, `T = 0` |
 | `expEM_le_of_floor` | `X = exp 1`, `M` the floor's own left side |
-| `memS_dilate_door`, `_gk`, `_L`, `_L_gk` | `M = d = q = m = 1`, `J = 0`, `H = exp 1` |
-| `door_L1_absorbed_subexp` | `B = θ = w = 0`, `ε = 1` |
+| `memS_dilate_door`, `_L` | `M = d = q = m = 1`, `J = 0`, `H = exp 1` |
+| `memS_dilate_door_gk`, `_L_gk` | `K = 0`, `M = d = q = m = 1`, `J = 0`, `H = exp 1` |
+| `door_L1_absorbed_subexp` | `K₁ = B = θ = w = 0`, `ε = 1` |
 | `three_le_of_sqrt_le` | `X = 9`, `X' = √9` |
 | `m4_arith_M0_window_lower` | `H = 0`, `X = C₁ = 0`, `M₀` the gate's own left side |
-| `doorGrade_summand2_priced_rho_gk` | `M = 1` (`Nat.log 2 1 = 0`), `H = 0`, `ρ = 1` |
-| `log_chowla_aff_of_door_crowned_unslotted` | `a = h = 1`, `b = 0` |
+| `doorGrade_summand2_priced_rho_gk` | `K = 0`, `M = 1` (`Nat.log 2 1 = 0`), `H = 0`, `ρ = 1` |
+| `log_chowla_aff_of_door_crowned_unslotted` | `a = h = 1`, `b = 0`, `A₀ = 0` |
 | `pretFloorShape_quarter_sq` | `X = exp 4`, `b = 1` |
 | `flatDoorM_ge_pow` | `n = 0`, `A` the hypothesis's own left side |
 | `TannGate_fails_polylog_deg` | `X = exp 2`, `k = 0` |

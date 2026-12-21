@@ -11084,7 +11084,7 @@ THE ROUTE is G12b's SHAPE at rung 2's CHARGE `Lc := log c + L`, `L := log (a·h)
 re-cut by eight literal rules into the `_Z` forms, and every G12b hop RE-RUN at the charge (the
 head at the trivial payload, the shrink to the target grade `ρ/(2.04·a)`, road-exit, capstone,
 conditional, kswin, v7), calling rung 2's `_L`/`_T` suppliers at the TRUE `h` and new `_L` twins
-where none existed (the crossing closure's 44 twins, the four stride lifts); the terminal is
+where none existed (crossing closure: 44 twins, 43 since #997; four stride lifts); the terminal is
 G12b's crown body at the charge with the grade `a·Zr·ρt + E ≤ a·1.02·ρt + ρ/2 = ρ/2 + ρ/2 = ρ`.
 The terminal RAISES `A₀` by the charge: `A₀' := max (max A₀ A_E) (162 + 2·(log c + L))`.
 
@@ -11139,7 +11139,7 @@ NOTHING GOES FALSE.  (d) `docs/QUEUE.md`'s road-F line («NEXT: road F has NO co
 HELM-OWNED and goes STALE with this landing: OWED BY THE HELM, not edited here.  NO ERRATUM IS
 APPENDED IN EITHER AGGREGATE FILE BY THIS CHANGE beyond this paragraph.
 
-**NO NEW UNCONDITIONAL THEOREM ABOUT TWIN PRIMES.**  120 names at the three axioms (111 theorems,
+**NO NEW UNCONDITIONAL THEOREM ABOUT TWIN PRIMES.**  119 names at the three axioms (110 theorems,
 9 defs; 121 / 112 at #165 — `zSplit_arm_L` retired into `zSplit_arm_L2`, XY fam03, 2026-09-26). -/
 open Salt.Tactic in
 #audit_axioms Salt.MR.FlatHeadFormHG_Z
