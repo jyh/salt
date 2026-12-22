@@ -1370,3 +1370,5 @@ o88-2026-10-29-s09	docs/priority-survey-2026-08-11.md	3233d3c755c0	Salt/LS/Analy
 o88-2026-10-29-s10	docs/priority-survey-2026-08-11.md	3233d3c755c0	Salt/Weil/Descent.lean::norm_kloosterman_le_two_sqrt	afd381b3c627	paper	kent	2026-12-03
 o88-math-2026-12-22-78	Salt/MR/S16ComposeLH.lean	7044619ec763	Salt/MR/S16ComposeLH.lean::s16_capGate_supply_LH_gk_sharpT0_kswin_b9	26a26fc2ce04	math	reader-gemini	2026-12-22
 o88-math-2026-12-22-79	Salt/MR/S16FlatTerminalLinearLH.lean	51800a9bd1c9	Salt/MR/S16FlatTerminalLinearLH.lean::s13_winFit_h_of_halfWindow_gen_b9	433700aba257	math	reader-gemini	2026-12-22
+o88-math-2026-12-22-60	docs/RESULTS.md	8df37150b5c2	Salt/SW/BombieriVinogradov.lean::hasLevel_half	1159aba7304a	math	paper	2026-12-22
+o88-math-2026-12-22-61	docs/RESULTS.md	8396a9302234	Salt/SW/BombieriVinogradov.lean::psi_BV	9e2b2f3e167b	paper	math	2026-12-22
