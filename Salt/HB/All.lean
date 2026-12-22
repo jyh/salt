@@ -275,7 +275,7 @@ open Salt.Tactic in
   Salt.HB.hb_hrear Salt.HB.hb_L2_at_split_point_concrete
   Salt.HB.chiRe_eq_one_or_neg_one_or_zero Salt.HB.chiRe_eq_zero_iff_map_eq_zero
   Salt.HB.chiRe_eq_zero_iff_not_coprime Salt.HB.chiRe_prime_eq_zero_iff_dvd
- 1
+  Salt.HB.hb_hchi01
   Salt.HB.hbL1_eq Salt.HB.prod_one_sub_chiRe_div_Pz_pos Salt.HB.hbL1_pos
   Salt.HB.Pz_eq_union_windowPrimes Salt.HB.Pz_disjoint_windowPrimes
   Salt.HB.hbEulerProdBelow_split Salt.HB.tendsto_hbEulerProdBelow_hbL1
