@@ -12,7 +12,7 @@ WHAT IS READ. Every tracked .lean file under Salt/ and SaltC1/, as TEXT: comment
 each `theorem` and `lemma` from its name to its `:=`, the statement after the first colon outside brackets.
   LAST    the conclusion (leading `∀ …,` binders and hypothesis arrows passed) opens with `∃`, the statement has at
           least one binder, and the body of that `∃` is not uniform: no `∀` stands in it outside brackets, and no
-          conjunct of it is a bracketed `(∀ …)`. A `∀` deeper inside (under a premise, in a `Finset.filter`) does
+          bracketed conjunct of it holds a `∀` with no premise before it. A `∀` deeper inside (under a premise, in a `Finset.filter`) does
           not count; until 2026-12-21 it did, and ten free statements passed unseen.
   NESTED  the statement is not LAST, and its innermost `∃` stands under a `∀` of the conclusion, with a body that
           is not uniform in the same sense, every conjunct of which names a witness.
@@ -219,7 +219,25 @@ def uniform_in(body):
     A `∀` outside brackets does, and so does a conjunct that opens with one once its own brackets are taken off
     (`0 ≤ C ∧ (∀ X, f X ≤ C)`). A `∀` deeper inside does not: in `(1 ≤ C → ∀ y, f y ≤ C)` the size of C can make the
     premise false, and in `Finset.filter (fun a => ∀ i, …)` it is part of a term."""
-    return top_has(body, "∀") or any(unparen(c.strip()).startswith("∀") for c in split_all_top(body, "∧"))
+    return top_has(body, "∀") or conj_uniform(body)
+
+
+def conj_uniform(text):
+    """a conjunct, at any depth of bracketed conjunctions, that holds a `∀` with no premise before it. An arrow AFTER
+    the `∀` belongs to the quantifier (`(0 ≤ C ∧ ∀ X, 1 ≤ X → f X ≤ C)` is uniform); one BEFORE it is a premise."""
+    text = unparen(text)
+    depth, cut = 0, None
+    for i, ch in enumerate(text):
+        depth += (ch in OPEN) - (ch in CLOSE)
+        if depth == 0 and ch == "∀":
+            cut = i
+            break
+    if top_holds(text if cut is None else text[:cut], CONNECTIVES):
+        return False
+    if cut is not None:
+        return True
+    parts = split_all_top(text, "∧")
+    return len(parts) > 1 and any(conj_uniform(c) for c in parts)
 
 
 def last_exists(binders, concl):
@@ -459,6 +477,10 @@ theorem under_premise (X : ℝ) : ∃ K : ℝ, 0 < K ∧ (1 ≤ K → ∀ y : �
 theorem in_filter (X : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ |∑ a ∈ s.filter (fun a => ∀ i, r i ∣ a i), f a| ≤ C * X := sorry
 theorem uniform_paren (k : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (∀ X : ℝ, 1 ≤ X → f k X ≤ C) := sorry
 theorem uniform_paren2 (k : ℕ) : ∃ C : ℝ, (∀ X : ℝ, f k X ≤ C) ∧ 0 ≤ C := sorry
+theorem uniform_paren3 (k : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (0 < k ∧ ∀ X : ℝ, f k X ≤ C) := sorry
+theorem uniform_whole (k : ℕ) : ∃ C : ℝ, (0 ≤ C ∧ ∀ X : ℝ, 1 ≤ X → f k X ≤ C) := sorry
+theorem uniform_top (k : ℕ) : ∃ C : ℝ, 0 < k → ∀ X : ℝ, f k X ≤ C := sorry
+theorem premise_conj (X : ℝ) : ∃ K : ℝ, 0 < K ∧ (0 < X ∧ 1 ≤ K → ∀ y : ℝ, f y ≤ g X) := sorry
 theorem nested_premise : ∃ X₀ : ℝ, ∀ X : ℝ, X₀ ≤ X → ∃ K : ℝ, 0 < K ∧ (1 ≤ K → ∀ y : ℝ, f y ≤ g X) := sorry
 theorem nocolon := fun x : Nat => x
 example (X : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ f X ≤ C := sorry
@@ -584,6 +606,7 @@ def _self_test_inner():
                                 "untyped", "no_binder", "via_forall", "via_forall_bare", "mixed", "cut_by_comment",
                                 "nested_free", "nested_bounded", "nested_other", "nested_uniform",
                                 "under_premise", "in_filter", "uniform_paren", "uniform_paren2", "nested_premise",
+                                "uniform_paren3", "uniform_whole", "uniform_top", "premise_conj",
                                 "nocolon", "after_example"]))
     arm("T2 a constant chosen after X, added or multiplied on the slack side: last", (shapes["free_add"], shapes["free_mul'"]), ("last", "last"))
     arm("T3 two constants, one able to falsify the antecedent: last", shapes["free_pair"], "last")
@@ -610,9 +633,13 @@ def _self_test_inner():
     arm("T9 nested with a bound on the witness, with a conjunct that names no witness, or uniform in a later `∀`: not free-shaped",
         (shapes["nested_bounded"], shapes["nested_other"], shapes["nested_uniform"]), (None, None, None))
     arm("T9b a `∀` inside brackets, under a premise the witness can falsify or in a filter: last, and nested",
-        (shapes["under_premise"], shapes["in_filter"], shapes["nested_premise"]), ("last", "last", "nested"))
+        (shapes["under_premise"], shapes["in_filter"], shapes["nested_premise"], shapes["premise_conj"]),
+        ("last", "last", "nested", "last"))
     arm("T9c a bracketed conjunct `(∀ …)`, first or second: uniform, not free-shaped",
         (shapes["uniform_paren"], shapes["uniform_paren2"]), (None, None))
+    arm("T9d the `∀` inside a bracketed conjunction, or the whole body in brackets with an arrow after its `∀`: uniform",
+        (shapes["uniform_paren3"], shapes["uniform_whole"]), (None, None))
+    arm("T9e a `∀` outside brackets, after a premise that does not name the witness: uniform", shapes["uniform_top"], None)
     arm("T10 no colon, and an `∃` inside a PROOF after an example: not free-shaped", (shapes["nocolon"], shapes["after_example"]), (None, None))
     scratch = tempfile.mkdtemp(prefix="free-constants-selftest-")
     try:
@@ -638,6 +665,7 @@ def _self_test_inner():
                 "Salt/Fx.lean::rev_arrow_ascii\tlast\tpositivity", "Salt/Fx.lean::rev_or_ascii\tlast\tpositivity",
                 "Salt/Fx.lean::rev_iff_ascii\tlast\tordinary", "Salt/Fx.lean::self_ge\tlast\tfree", "Salt/Fx.lean::self_le\tlast\tfree",
                 "Salt/Fx.lean::under_premise\tlast\tfree", "Salt/Fx.lean::in_filter\tlast\tfree",
+                "Salt/Fx.lean::premise_conj\tlast\tfree",
                 "Salt/Fx.lean::nested_premise\tnested\tfree", "Salt/Fx.lean::nested_free\tnested\tunread"]
         arm("G1 the baseline that lists exactly what is read: clean", run(good), [])
         arm("G2 a free-shaped statement with no line: NEW-FREE-SHAPED", run(good[:-1]), ["NEW-FREE-SHAPED"])

@@ -155,7 +155,7 @@ Salt/Maynard/Endgame.lean::s2CompatFormM_ge_sixteenth	last	free
 Salt/Maynard/Lemma53.lean::abs_mainSum_le	last	free
 # kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::lemma53_isFree
 Salt/Maynard/Lemma53.lean::lemma53	last	free
-# read 2026-12-21: the multiplier log R / D₀ k is positive (2 ≤ R), so a large Ctail satisfies it
+# read 2026-12-21: the multiplier log R / D₀ k is positive (2 ≤ R; 12 k² ≤ D₀ k with 1 ≤ k), so a large Ctail satisfies it
 Salt/Maynard/Lemma53.lean::htail_bound	last	free
 Salt/Maynard/Lemma53Rel.lean::lemma53_rel	last	free
 # kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_trivial_error_le'_isFree
