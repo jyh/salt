@@ -9509,8 +9509,8 @@ statement at all, so `flat_socket_uniform` and `flat_doorL2_uniform` have nothin
 `Hopq` leaves the `∀ A` and `Hcap` stays inside — the same split, for the same reason.
 
 ⭐ **BLOCK W — AND HERE H2b's PRICE CUT DOES NOT REPEAT, WHICH IS THE POINT.**
-`S16BandLaneCBoundedL` has **no producer anywhere** (34 binder sites, 9 modules, zero
-discharges), so wave H2b re-quantified it for free and left an open rider.  The WINDOWED riders
+`S16BandLaneCBoundedL` had **no producer** then (34 binder sites, 9 modules; since then there is
+`s16BandLaneCBoundedL_holds`), so wave H2b left an open rider.  The WINDOWED riders
 are **theorems** (`s16_bandLaneWinL_holds` S16Uniform:1262, `_holdsU` S16ComposeV4:103), so their
 `h` twins need a producer PORT — and the `h` lane gets a DISCHARGED rider in exchange for it.
 ⭐ **The port is class A, and a projection census says why.**  The mint

@@ -260,9 +260,9 @@ theorem m4_hband_at_door_slot_split_graded_LH_gk (h : ℕ) (_hh : 0 < h) (K : �
 
 /-- ⭐ **⟦THE WINDOWED RIDER IS A THEOREM AT `h`⟧** (`s16_bandLaneWinLH_holds`) —
 `S16Uniform.s16_bandLaneWinL_holds` on the inflated mint.  **This is the row where wave H2b's
-price cut does not repeat, and it repays the difference:** `S16BandLaneCBoundedL` has no producer
-anywhere, so H2b's re-quantification of it was free and left an open rider; the WINDOWED rider is
-discharged, so the `h` lane gets a DISCHARGED rider here rather than a re-stated debt.
+price cut does not repeat, and it repays the difference:** `S16BandLaneCBoundedL` had no producer
+then (`s16BandLaneCBoundedL_holds` is one now), so H2b's re-quantification left an open rider; the
+WINDOWED rider is discharged, so the `h` lane gets a DISCHARGED rider here, not a re-stated debt.
 
 The window is satisfied by construction at `Awin := max 162 ((log Cband + 20)/0.64)`, exactly as
 at `h = 1`, because `Cband = Cb/E` and the mint's constant carries no `A`. -/

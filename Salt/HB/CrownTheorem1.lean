@@ -102,9 +102,9 @@ carried to the crown's window by the bridge `hbDataHB_S3_le_S3_window`.
    `logChiSum_tendsto_zfr_hundred`, whose threshold `X₀` is `q`-dependent and superpolynomial in
    `q` (the verdict's one FATAL: `log X₀ ≥ (log q + 7)²`, so at the regime's `log q ≥ 1500000` NO
    `x ∈ [q^250, q^500]` clears it — the Range-B ceiling decays only above `exp(20·L·log L/c₀)`),
-   and a `hreal` binder with no producer; `hseg`'s feeder carries the same zero-side antecedents
-   as `(L1)`.  §4 books each as a row; the tail is built here at the REPULSION ceiling (Range A,
-   `C2`), where the decay is real from `q^250` on.
+   and a `hreal` binder (produced since: `real_zeros_below_zfrCeil`); `hseg`'s feeder carries the
+   same zero-side antecedents as `(L1)`.  §4 books each as a row; the tail is built here at the
+   REPULSION ceiling (Range A, `C2`), where the decay is real from `q^250` on.
 4. **THE TAIL CARRIES A `k`-INDEPENDENT POWER OF `log q`, AND THE REGIME MUST PAY IT (v3).**  The
    Range-A ledger's row (iv) is `10³·M³·N·u^{bceil−1}` (`efEnvelope_le_ledger_sharp`,
    `Lemma7EF.lean:2684-2692`; `M = log(qu)+2 ≈ 251·L` at `u = q^250`, `N ≈ L`) — the CRUDE zero
@@ -2228,7 +2228,7 @@ theorem chiOne_kill_at_hb_point [NeZero q] {χ : DirichletCharacter ℂ q} {β�
 /-! ## §4 — N4's COMPOSITION: `(L2)` at HB's operating point -/
 
 /-- **Real zeros other than `β₀` lie below every EF ceiling** — the `hreal` binder of
-`logChiSum_tendsto_zfr_hundred`, which has NO producer in the corpus.  Class **B**, cap 120.
+`logChiSum_tendsto_zfr_hundred`, which this theorem supplies.  Class **B**, cap 120.
 Red-first: for real `ρ ≠ β₀`, `ηmax` gives `ρ < β₀`; `landau_one_exceptional_at` (contrapositive,
 `β₀ ≥ 1 − (1/5000)/log 4q` from `ellBig`) gives `ρ ≤ 1 − (1/5000)/log(4q)`, and
 `1/5000 ≥ c₀·log(4q)/log(q(efT0 q t + 3))` at `c₀ = 1/126848`.  Character-for-character the
