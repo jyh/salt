@@ -15,7 +15,7 @@ PART 3, refuter-repaired). This file lands:
 ## T-0b — the SHARP diagonal (`k4_plan_le_diag_sharp`, MANDATORY)
 
 TERM-REF's power-counting kill made T-0b **mandatory**: the wired head's crude
-diagonal `k4_plan_le_diag` (`HalaszSeam.lean:498`) bounds the Plancherel integral
+diagonal `k4_plan_le_diag` (`HalaszSeam.lean:512`) bounds the Plancherel integral
 by `(π/c)·(∑_{n∈F}‖bₙ‖)²`, which has ZERO decay in `n` — `crude/sharp ~ (X/y)²`,
 so no `supF` can rescue the `e^{-M}` main term. The sharpening RETAINS the `n^{-c}`
 decay that the crude proof discards (`HalaszSeam.lean:510`, `(mn)^{-c} ≤ 1`):
@@ -42,7 +42,7 @@ M-dependence power-count (the `(mn)^{−c}` decay alone kills the `(X/y)²`).
 ## T-0 PREPARATION — the fgJ-instantiated ball-decay scaffolding
 
 The T-0 assembly (Lift Step 3) discharges `halasz_ball_decay`'s three binders
-(`HalaszCore.lean:404-406`) `hsplit`/`hhead`/`htail` at the concrete seam data,
+(`HalaszCore.lean:444-446`) `hsplit`/`hhead`/`htail` at the concrete seam data,
 producing `halasz_ball_decay_unconditional` ⟹ `T1_pointwise_decay` unconditional.
 The `hhead` binder awaits Part 1's `prop21_unconditional` (H-EXIT); it is NOT
 available yet.  This file lands the pieces that consume ONLY landed inputs:
@@ -78,48 +78,19 @@ The Cauchy–Schwarz cross bound (`k4_cross_le_sqrt` in `HalaszSeam`, private th
 is re-derived here as `k4_cross_CS` so `contour_A13_A14_head_sharp` is
 unconditional, a true drop-in for `contour_A13_A14_head_wired`. -/
 
-/-- `k4Poly F b c` is continuous in `t` (re-derivation of `HalaszSeam`'s private
-`k4Poly_continuous`, needed for the CS integrability gate). -/
-private lemma k4Poly_cont (F : Finset ℕ) (b : ℕ → ℂ) {c : ℝ}
-    (hF : ∀ n ∈ F, 1 ≤ n) : Continuous (fun t : ℝ => k4Poly F b c t) := by
-  simp only [k4Poly_eq]
-  refine continuous_finsetSum _ (fun n hn => ?_)
-  have hn1 : 1 ≤ n := hF n hn
-  have hnpos : 0 < n := hn1
-  have hn0 : (n : ℂ) ≠ 0 := by exact_mod_cast Nat.one_le_iff_ne_zero.mp hn1
-  have hbase : Continuous (fun t : ℝ => (n : ℂ) ^ ((c : ℂ) + (t : ℂ) * I)) :=
-    (by fun_prop : Continuous fun t : ℝ => (c : ℂ) + (t : ℂ) * I).const_cpow (Or.inl hn0)
-  refine continuous_const.div hbase (fun t => ?_)
-  have hne : ‖(n : ℂ) ^ ((c : ℂ) + (t : ℂ) * I)‖ ≠ 0 := by
-    rw [Complex.norm_natCast_cpow_of_pos hnpos]
-    exact (Real.rpow_pos_of_pos (by exact_mod_cast hnpos) _).ne'
-  exact fun h => hne (by rw [h, norm_zero])
-
-/-- Pointwise coefficient-mass bound (re-derivation of the private `k4Poly_norm_le`). -/
-private lemma k4Poly_massle {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc : 0 ≤ c)
-    (hF : ∀ n ∈ F, 1 ≤ n) (t : ℝ) :
-    ‖k4Poly F b c t‖ ≤ ∑ n ∈ F, ‖b n‖ := by
-  refine (norm_sum_le _ _).trans (Finset.sum_le_sum (fun n hn => ?_))
-  have hn1 : 1 ≤ n := hF n hn
-  have hnpos : 0 < n := hn1
-  rw [norm_div, Complex.norm_natCast_cpow_of_pos hnpos]
-  have hre : ((c : ℂ) + (t : ℂ) * I).re = c := by simp
-  rw [hre]
-  exact div_le_self (norm_nonneg _) (Real.one_le_rpow (by exact_mod_cast hn1) hc)
-
 /-- Poisson-weighted square integrability (re-derivation of `k4Poly_sq_integrable`). -/
 private lemma k4Poly_sqInt {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc : 0 < c)
     (hF : ∀ n ∈ F, 1 ≤ n) :
     Integrable (fun t : ℝ => ‖k4Poly F b c t‖ ^ 2 / (c ^ 2 + t ^ 2)) := by
   have hcont : Continuous (fun t : ℝ => ‖k4Poly F b c t‖ ^ 2 / (c ^ 2 + t ^ 2)) :=
-    (((k4Poly_cont (c := c) F b hF).norm).pow 2).div (by fun_prop)
+    (((k4Poly_continuous (c := c) F b hF).norm).pow 2).div (by fun_prop)
       (fun t => by positivity)
   refine ((Salt.SW.integrable_inv_c_sq_add_sq hc).const_mul ((∑ n ∈ F, ‖b n‖) ^ 2)).mono'
     hcont.aestronglyMeasurable ?_
   filter_upwards with t
   rw [Real.norm_of_nonneg (by positivity), div_eq_mul_inv]
   refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-  exact pow_le_pow_left₀ (norm_nonneg _) (k4Poly_massle hc.le hF t) 2
+  exact pow_le_pow_left₀ (norm_nonneg _) (k4Poly_norm_le hc.le hF t) 2
 
 /-- **CS cross bound** (re-derivation of `HalaszSeam`'s private `k4_cross_le_sqrt`).
 The weighted `L²` Cauchy–Schwarz on the Poisson kernel; EXACT (no log). -/
@@ -144,10 +115,10 @@ private lemma k4_cross_CS {F G : Finset ℕ} {bA bB : ℕ → ℂ} {c : ℝ} (hc
   have hvsq2 : ∀ t : ℝ, v t ^ 2 = ‖k4Poly G bB c t‖ ^ 2 / (c ^ 2 + t ^ 2) := by
     intro t; simp only [hv, div_pow, Real.sq_sqrt (hwpos t).le]
   have hcontu : Continuous u :=
-    (k4Poly_cont (c := c) F bA hF).norm.div hden
+    (k4Poly_continuous (c := c) F bA hF).norm.div hden
       (fun t => (Real.sqrt_pos.mpr (hwpos t)).ne')
   have hcontv : Continuous v :=
-    (k4Poly_cont (c := c) G bB hG).norm.div hden
+    (k4Poly_continuous (c := c) G bB hG).norm.div hden
       (fun t => (Real.sqrt_pos.mpr (hwpos t)).ne')
   have humem : MemLp u 2 volume := by
     rw [memLp_two_iff_integrable_sq hcontu.aestronglyMeasurable]
@@ -226,7 +197,7 @@ theorem k4_plan_le_diag_sharp {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc :
         rw [mul_one, mul_inv]; ring
 
 /-- **T-0b — the sharp wired head (`contour_A13_A14_head_sharp`).**  The K4′
-reconciliation `contour_A13_A14_head_wired` (`HalaszSeam.lean:542`) with the crude
+reconciliation `contour_A13_A14_head_wired` (`HalaszSeam.lean:556`) with the crude
 coefficient-mass² diagonal `(π/c)·((log 4+4)·b)²` REPLACED by the sharp
 `n^{−c}`-weighted diagonal `(π/c)·(∑_{n∈window} ‖lambdaLin g n‖/nᶜ)²`.  The CS cross
 bound (`k4_cross_CS`) and both diagonal bounds (`k4_plan_le_diag_sharp`) are

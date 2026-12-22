@@ -190,7 +190,7 @@ re-derived here at their own names — no content is re-proved that could have b
 
 /-- `M4RowMR.four_rows_le_end`'s twin with the fourth row KILLED and the third bracket slot
 gone: `8·(3/2) = 12` still closes tight. -/
-private lemma four_rows_le_zero {pre R1 R2 R3 R4 B1 B2 : ℝ}
+lemma four_rows_le_zero {pre R1 R2 R3 R4 B1 B2 : ℝ}
     (h2 : R2 ≤ 2 * R1) (h1 : 2 * R1 ≤ pre * B1)
     (h3 : R3 ≤ pre * (3 / 2) * B2) (h4 : R4 = 0)
     (_hR1 : 0 ≤ R1) (_hR3 : 0 ≤ R3) :
@@ -886,7 +886,7 @@ The density-free door row page at `G := s13GK K M`.  `doorCoeffU_gk` and
 mints on `M4Assembly`'s behalf (the ⟦PROVISIONAL⟧ tag is discharged — `M4Assembly`'s own `§GK`
 records why they stay there).
 
-⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_zero` (:868) was banked BLOCKED
+⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_zero` (:839) was banked BLOCKED
 on `M4Assembly.m4_chiSummedFreeRow_of_doorAssembly_gk` (and its `DoorFuseFrame_gk` /
 `m4_chiFreeRowSq_sum_at_door_gk`).  All three exist now, and the twin is landed in `§GK.wire`
 below — one `exact`, as predicted. -/
@@ -1033,7 +1033,7 @@ with those names substituted.  `hK : K ≤ 1.7·10⁸` is the slot supplier's fr
 condition, inherited. -/
 
 /-- **⟦ITEM 11⟧ AT THE ASSEMBLY WIRE, DENSITY-FREE, AT THE LEVER** —
-`m4_chiSummedFreeRow_of_doorAssembly_zero` (:868). -/
+`m4_chiSummedFreeRow_of_doorAssembly_zero` (:839). -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_zero_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Ct : ℝ, 0 < Ct ∧
       ∀ (Cp : ℝ), 0 ≤ Cp →

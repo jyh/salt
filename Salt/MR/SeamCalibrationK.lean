@@ -148,14 +148,6 @@ lemma calP_le_calQK {A G M j : ℕ} (hM : 1 ≤ M) (hj : 1 ≤ j) :
   refine Nat.pow_le_pow_right (by norm_num) ?_
   exact Nat.le_mul_of_pos_left _ (Nat.mul_pos (Nat.pow_pos hj) hM)
 
-/-- The block bottoms, from `24 ≤ e` (`SeamCalibration`'s private helper, re-derived: the
-corpus copy is not exported). -/
-private lemma calEK_floor_bounds {E : ℝ} (h : (24 : ℝ) ≤ E) :
-    (16 : ℝ) ≤ 2 * E * Real.log 2 ∧ (2 : ℝ) ≤ E * Real.log 2 := by
-  have h1 : (24 : ℝ) * 0.6931471803 ≤ E * Real.log 2 :=
-    mul_le_mul h Real.log_two_gt_d9.le (by norm_num) (by linarith)
-  constructor <;> linarith
-
 /-! ## §1 — the station frame at the K-ladder -/
 
 /-- **THE K-STATION FRAME** (law #253).  `SeamCalibration.CalFrame` with the two MR-condition
@@ -267,8 +259,8 @@ theorem levelGates_calibratedK {η H1 : ℝ} {A G M Jb Xd : ℕ}
     exact_mod_cast h
   have hAER : ((A : ℕ) : ℝ) ≤ ((calE A G (j - 1) : ℕ) : ℝ) := by exact_mod_cast hEp
   have hEjJR : ((calE A G j : ℕ) : ℝ) ≤ ((calE A G Jb : ℕ) : ℝ) := by exact_mod_cast hEjJ
-  obtain ⟨hQfl, hPfl⟩ := calEK_floor_bounds hEpR
-  obtain ⟨hQfl', hPfl'⟩ := calEK_floor_bounds hEjR
+  obtain ⟨hQfl, hPfl⟩ := calE_floor_bounds hEpR
+  obtain ⟨hQfl', hPfl'⟩ := calE_floor_bounds hEjR
   -- ⟦THE WIDTH LADDER⟧ (verbatim: `calH` did not move)
   have hjR : (2 : ℝ) ≤ (j : ℝ) := by exact_mod_cast hj2
   have hj0 : (0 : ℝ) < (j : ℝ) := by linarith
@@ -604,46 +596,6 @@ theorem sum_ratioK_pinned_clears (Jb : ℕ) :
 
 /-! ## §5 — K-2: the `p²` row by the DIRECT route -/
 
-/-- **The windowed cofactor count** (`TypicalPrice`'s private helper, re-derived verbatim:
-the corpus copy is not exported).  Cofactors `m` with `p ∣ m`, `m ≥ 1`, `pm ≤ 2X_d` inject
-into `[1, 2X_d/p²]` via `m ↦ m/p`. -/
-private lemma card_dvd_window_leK {p Xd : ℕ} (hp : 0 < p) (S : Finset ℕ)
-    (hS : ∀ m ∈ S, p ∣ m ∧ 1 ≤ m ∧ p * m ≤ 2 * Xd) :
-    (S.card : ℝ) ≤ 2 * (Xd : ℝ) / (p : ℝ) ^ 2 := by
-  classical
-  have hcard : S.card ≤ (Finset.Icc 1 (2 * Xd / (p * p))).card := by
-    refine Finset.card_le_card_of_injOn (fun m => m / p) ?_ ?_
-    · intro m hm
-      obtain ⟨hdvd, hm1, hpm⟩ := hS m hm
-      obtain ⟨k, hk⟩ := hdvd
-      have hk0 : 1 ≤ k := by
-        rcases Nat.eq_zero_or_pos k with h0 | h0
-        · rw [h0, Nat.mul_zero] at hk; omega
-        · exact h0
-      have hkdiv : m / p = k := by rw [hk]; exact Nat.mul_div_cancel_left k hp
-      have hkle : k ≤ 2 * Xd / (p * p) := by
-        rw [Nat.le_div_iff_mul_le (by positivity)]
-        calc k * (p * p) = p * (p * k) := by ring
-          _ = p * m := by rw [hk]
-          _ ≤ 2 * Xd := hpm
-      simp only [Finset.coe_Icc, Set.mem_Icc, hkdiv]
-      exact ⟨hk0, hkle⟩
-    · intro m₁ hm₁ m₂ hm₂ heq
-      have h1 : m₁ / p * p = m₁ := Nat.div_mul_cancel (hS m₁ hm₁).1
-      have h2 : m₂ / p * p = m₂ := Nat.div_mul_cancel (hS m₂ hm₂).1
-      have h3 : m₁ / p = m₂ / p := heq
-      rw [← h1, ← h2, h3]
-  have hIcc : (Finset.Icc 1 (2 * Xd / (p * p))).card = 2 * Xd / (p * p) := by
-    rw [Nat.card_Icc, Nat.add_sub_cancel]
-  rw [hIcc] at hcard
-  have hstep : (((2 * Xd / (p * p) : ℕ)) : ℝ) ≤ ((2 * Xd : ℕ) : ℝ) / ((p * p : ℕ) : ℝ) :=
-    Nat.cast_div_le
-  have hcast : ((2 * Xd : ℕ) : ℝ) / ((p * p : ℕ) : ℝ) = 2 * (Xd : ℝ) / (p : ℝ) ^ 2 := by
-    push_cast; ring
-  have hleft : (S.card : ℝ) ≤ (((2 * Xd / (p * p) : ℕ)) : ℝ) := by exact_mod_cast hcard
-  rw [hcast] at hstep
-  linarith
-
 /-- **The windowed inner row** `Σ_m winTerm ≤ 4/p²` (`TypicalPrice`'s private helper,
 re-derived verbatim). -/
 private lemma winTerm_inner_row_leK {p Xd : ℕ} (hp : 0 < p) (hXd : 1 ≤ Xd) (S : Finset ℕ)
@@ -668,7 +620,7 @@ private lemma winTerm_inner_row_leK {p Xd : ℕ} (hp : 0 < p) (hXd : 1 ≤ Xd) (
   refine hbound.trans ?_
   have hc : ((S.filter (fun m => Xd ≤ p * m ∧ p * m ≤ 2 * Xd)).card : ℝ)
       ≤ 2 * (Xd : ℝ) / (p : ℝ) ^ 2 := by
-    refine card_dvd_window_leK hp _ (fun m hm => ?_)
+    refine card_dvd_window_le hp _ (fun m hm => ?_)
     rw [Finset.mem_filter] at hm
     exact ⟨(hS m hm.1).1, (hS m hm.1).2, hm.2.2⟩
   have hmul : ((S.filter (fun m => Xd ≤ p * m ∧ p * m ≤ 2 * Xd)).card : ℝ) * (2 / (Xd : ℝ))

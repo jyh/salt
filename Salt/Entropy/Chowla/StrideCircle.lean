@@ -532,7 +532,7 @@ theorem T_collapse_twist {eps : ℚ} {H : ℕ} [NeZero H] (h : ℕ) (Φ₁ Φ₂
 
 /-! ## F4b-N6 — the squared Fourier split at a translated partner -/
 
-open private dft_l1_reflect expSum_norm_le_major mem_bigXi from Salt.Entropy.Chowla.CircleMethod in
+open private dft_l1_reflect expSum_norm_le_major from Salt.Entropy.Chowla.CircleMethod in
 /-- **F4b-N6 (class C) — THE SPLIT WITH THE PARTNER.**  The twin of `fourier_split_sq_h`
 (`CircleMethod.lean:874`) at the second window `χ_d·Φ`: by `dft_twist` the second factor is
 `𝓕Φ(−ξ − d)`, and by the reality reflection `hrefl` (at the REAL `Φ`) its norm is `‖𝓕Φ(ξ + d)‖`.
@@ -794,7 +794,7 @@ move at `CircleMethod.lean:771`; `Complex.abs_ofReal` does not exist) and expand
 close with `C = h(1 + 2C₀)`.  Degenerate `H = 1`, for EVERY `a` and `b` (no `b = 0`, no `a = 1`
 needed): `j = 0` and `1 ≤ p·h` (`Nat.mul_pos … hh`), so `windowVal H x1 (j + p·h) = 0` by
 `dif_neg` and both `if`-arms are `0` — `split_ifs <;> simp`, `Finset.sum_eq_zero` — the `h`-core's
-branch (`:1479-1496`).  `a ∣ H` is consumed terminally at `classFilter_expand` (the lift, N2a) and
+branch (`:1468-1485`).  `a ∣ H` is consumed terminally at `classFilter_expand` (the lift, N2a) and
 at `xiEta_translate_mem_bigXiAff` (the cast, N7) — nowhere else (K8); `hgcd` terminally at N7,
 threaded through N8b.  `a` is bound OUTSIDE the `∃ C`: the constant is `a`-free IN THE KERNEL
 (K12) — and the cap conjunct is the certificate. -/

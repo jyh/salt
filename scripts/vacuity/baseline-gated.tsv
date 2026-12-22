@@ -1,0 +1,14 @@
+# O114 gated arm baseline (REPORT-ONLY; row 464, helm ledger 123): bundles asserted by a hypothesis ONLY
+# behind a Prop binder or under an exists/and, with no unconditional inhabitant and no DECLARED-OPEN row.
+# Born from the census of b3f4a41d; it shrinks as witnesses land. Written by
+# `vacuity_census.py gated-baseline`.
+bundle	usesGated	sampleGated
+Salt.MR.DoorCapBase	5	Salt.MR.logChowla2_capstone_conditional
+Salt.MR.DoorCapBase_L	1	Salt.MR.m4_hcap_at_door_L
+Salt.MR.DoorCapBase_L_gk	1	Salt.MR.m4_hcap_at_door_L_gk
+Salt.MR.DoorCapBase_gk	5	Salt.MR.logChowla2_capstone_conditional_gk
+Salt.MR.FlatKswinFormH	1	Salt.MR.flat_v7_generic_h
+Salt.MR.FlatKswinFormHG	1	Salt.MR.flat_v7_generic_h_g
+Salt.MR.FlatKswinFormHG_Z	1	Salt.MR.flat_v7_generic_h_Z
+Salt.MR.FlatKswinFormHG_g12b	1	Salt.MR.flat_v7_generic_h_g12b
+Salt.MR.Lemma4Comparison	5	Salt.MR.eq26_pinned

@@ -58,32 +58,6 @@ def ShortIntervalDatum (Cb : ℝ) : Prop :=
 theorem exists_shortIntervalDatum : ∃ Cb : ℝ, 0 ≤ Cb ∧ ShortIntervalDatum Cb :=
   shortInterval_vonMangoldt_le
 
-/-- For a symmetric kernel `T`, the full `m ≠ n` off-diagonal is twice its strict lower part.
-Verbatim re-derivation of `HeadGrade`'s private `sum_ne_eq_two_lt`. -/
-private lemma sum_ne_eq_two_ltC {F : Finset ℕ} {T : ℕ → ℕ → ℝ}
-    (hsymm : ∀ m n, T m n = T n m) :
-    ∑ m ∈ F, ∑ n ∈ F, (if m ≠ n then T m n else 0)
-      = 2 * ∑ m ∈ F, ∑ n ∈ F, (if m < n then T m n else 0) := by
-  have hsplit : ∀ m n : ℕ, (if m ≠ n then T m n else 0)
-      = (if m < n then T m n else 0) + (if n < m then T m n else 0) := by
-    intro m n
-    rcases lt_trichotomy m n with h | h | h
-    · rw [if_pos (ne_of_lt h), if_pos h, if_neg (not_lt.mpr h.le), add_zero]
-    · rw [if_neg (by simp [h]), if_neg (by simp [h]), if_neg (by simp [h]), add_zero]
-    · rw [if_pos (ne_of_gt h), if_neg (not_lt.mpr h.le), if_pos h, zero_add]
-  have hlow : ∑ m ∈ F, ∑ n ∈ F, (if n < m then T m n else 0)
-      = ∑ m ∈ F, ∑ n ∈ F, (if m < n then T m n else 0) := by
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl (fun m _ => Finset.sum_congr rfl (fun n _ => by rw [hsymm n m]))
-  calc ∑ m ∈ F, ∑ n ∈ F, (if m ≠ n then T m n else 0)
-      = ∑ m ∈ F, ∑ n ∈ F, ((if m < n then T m n else 0) + (if n < m then T m n else 0)) :=
-        Finset.sum_congr rfl (fun m _ => Finset.sum_congr rfl (fun n _ => hsplit m n))
-    _ = (∑ m ∈ F, ∑ n ∈ F, (if m < n then T m n else 0))
-          + ∑ m ∈ F, ∑ n ∈ F, (if n < m then T m n else 0) := by
-        rw [← Finset.sum_add_distrib]
-        exact Finset.sum_congr rfl (fun m _ => by rw [Finset.sum_add_distrib])
-    _ = 2 * ∑ m ∈ F, ∑ n ∈ F, (if m < n then T m n else 0) := by rw [hlow]; ring
-
 /-- **The `hband` discharge at a NAMED short-interval constant** — `HeadGrade`'s
 `hband_discharge` with `shortInterval_vonMangoldt_le`'s existential lifted to a parameter.
 The proof is that file's verbatim, minus the `obtain`. -/
@@ -247,7 +221,7 @@ private lemma offdiag_finalC {F : Finset ℕ} {b : ℕ → ℂ} {c a Cb : ℝ}
   calc (∑ m ∈ F, ∑ n ∈ F, if m ≠ n then ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
           * Real.exp (-(a * |Real.log m - Real.log n|)) else 0)
       = 2 * ∑ m ∈ F, ∑ n ∈ F, (if m < n then ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
-          * Real.exp (-(a * |Real.log m - Real.log n|)) else 0) := sum_ne_eq_two_ltC hsymm
+          * Real.exp (-(a * |Real.log m - Real.log n|)) else 0) := sum_ne_eq_two_lt hsymm
     _ ≤ 2 * (2 * Cb / (a - c + 1) * ∑ n ∈ F, ‖b n‖ / (n : ℝ) ^ c) :=
         mul_le_mul_of_nonneg_left hsharp (by norm_num)
     _ = 4 * Cb / (a - c + 1) * ∑ n ∈ F, ‖b n‖ / (n : ℝ) ^ c := by ring
@@ -273,72 +247,10 @@ private lemma offdiag_finalC_low {F : Finset ℕ} {b : ℕ → ℂ} {c a Q Cb : 
   calc (∑ m ∈ F, ∑ n ∈ F, if m ≠ n then ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
           * Real.exp (-(a * |Real.log m - Real.log n|)) else 0)
       = 2 * ∑ m ∈ F, ∑ n ∈ F, (if m < n then ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
-          * Real.exp (-(a * |Real.log m - Real.log n|)) else 0) := sum_ne_eq_two_ltC hsymm
+          * Real.exp (-(a * |Real.log m - Real.log n|)) else 0) := sum_ne_eq_two_lt hsymm
     _ ≤ 2 * (2 * Cb / a * (Q ^ (1 - c) * ∑ n ∈ F, ‖b n‖ / (n : ℝ) ^ c)) :=
         mul_le_mul_of_nonneg_left hsharp (by norm_num)
     _ = 4 * Cb / a * (Q ^ (1 - c) * ∑ n ∈ F, ‖b n‖ / (n : ℝ) ^ c) := by ring
-
-/-- The bilinear collapse of the Plancherel sum.  Verbatim re-derivation of `WidthGrade`'s
-private `planch_bilinear_le`. -/
-private lemma planch_bilinear_leC {F : Finset ℕ} {b : ℕ → ℂ} {c A Off : ℝ}
-    (hoff : (∑ m ∈ F, ∑ n ∈ F, if m ≠ n then ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
-        * Real.exp (-(A * |Real.log m - Real.log n|)) else 0) ≤ Off) :
-    (∑ m ∈ F, ∑ n ∈ F, (b m * starRingEnd ℂ (b n)).re / ((m * n : ℕ) : ℝ) ^ c
-        * Real.exp (-(A * |Real.log m - Real.log n|)))
-      ≤ (∑ n ∈ F, ‖b n‖ ^ 2 / ((n * n : ℕ) : ℝ) ^ c) + Off := by
-  have hRe_le_K : ∀ m n : ℕ,
-      (b m * starRingEnd ℂ (b n)).re / ((m * n : ℕ) : ℝ) ^ c
-          * Real.exp (-(A * |Real.log m - Real.log n|))
-        ≤ ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
-          * Real.exp (-(A * |Real.log m - Real.log n|)) := by
-    intro m n
-    have hre : (b m * starRingEnd ℂ (b n)).re ≤ ‖b m‖ * ‖b n‖ := by
-      have h1 := Complex.re_le_norm (b m * starRingEnd ℂ (b n))
-      rwa [norm_mul, Complex.norm_conj] at h1
-    have hE : (0 : ℝ) ≤ (((m * n : ℕ) : ℝ) ^ c)⁻¹
-        * Real.exp (-(A * |Real.log m - Real.log n|)) := by positivity
-    calc (b m * starRingEnd ℂ (b n)).re / ((m * n : ℕ) : ℝ) ^ c
-            * Real.exp (-(A * |Real.log m - Real.log n|))
-        = (b m * starRingEnd ℂ (b n)).re
-            * ((((m * n : ℕ) : ℝ) ^ c)⁻¹ * Real.exp (-(A * |Real.log m - Real.log n|))) := by
-          rw [div_eq_mul_inv]; ring
-      _ ≤ ‖b m‖ * ‖b n‖
-            * ((((m * n : ℕ) : ℝ) ^ c)⁻¹ * Real.exp (-(A * |Real.log m - Real.log n|))) :=
-          mul_le_mul_of_nonneg_right hre hE
-      _ = ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
-            * Real.exp (-(A * |Real.log m - Real.log n|)) := by rw [div_eq_mul_inv]; ring
-  have hper_m : ∀ m ∈ F,
-      (∑ n ∈ F, ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
-          * Real.exp (-(A * |Real.log m - Real.log n|)))
-        = ‖b m‖ ^ 2 / ((m * m : ℕ) : ℝ) ^ c
-          + ∑ n ∈ F, (if m ≠ n then ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
-              * Real.exp (-(A * |Real.log m - Real.log n|)) else 0) := by
-    intro m hm
-    have he1 : (∑ n ∈ F, ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
-          * Real.exp (-(A * |Real.log m - Real.log n|)))
-        = ∑ n ∈ F, ((if m = n then ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
-              * Real.exp (-(A * |Real.log m - Real.log n|)) else 0)
-            + (if m ≠ n then ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
-              * Real.exp (-(A * |Real.log m - Real.log n|)) else 0)) := by
-      refine Finset.sum_congr rfl (fun n _ => ?_)
-      by_cases h : m = n
-      · rw [if_pos h, if_neg (by simp [h]), add_zero]
-      · rw [if_neg h, if_pos h, zero_add]
-    rw [he1, Finset.sum_add_distrib]
-    congr 1
-    rw [Finset.sum_ite_eq F m (fun n => ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
-        * Real.exp (-(A * |Real.log m - Real.log n|))), if_pos hm,
-      sub_self, abs_zero, mul_zero, neg_zero, Real.exp_zero, mul_one, ← pow_two]
-  calc (∑ m ∈ F, ∑ n ∈ F, (b m * starRingEnd ℂ (b n)).re / ((m * n : ℕ) : ℝ) ^ c
-          * Real.exp (-(A * |Real.log m - Real.log n|)))
-      ≤ ∑ m ∈ F, ∑ n ∈ F, ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
-          * Real.exp (-(A * |Real.log m - Real.log n|)) :=
-        Finset.sum_le_sum (fun m _ => Finset.sum_le_sum (fun n _ => hRe_le_K m n))
-    _ = (∑ m ∈ F, ‖b m‖ ^ 2 / ((m * m : ℕ) : ℝ) ^ c)
-          + ∑ m ∈ F, ∑ n ∈ F, (if m ≠ n then ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
-              * Real.exp (-(A * |Real.log m - Real.log n|)) else 0) := by
-        rw [Finset.sum_congr rfl hper_m, Finset.sum_add_distrib]
-    _ ≤ (∑ n ∈ F, ‖b n‖ ^ 2 / ((n * n : ℕ) : ℝ) ^ c) + Off := add_le_add le_rfl hoff
 
 /-- The `1/A²`-small window diagonal.  Verbatim re-derivation of `WidthGrade`'s private
 `diag_le_mass_width`. -/
@@ -407,7 +319,7 @@ private lemma line_moment_widthC {F : Finset ℕ} {b : ℕ → ℂ} {c A Cb : �
   have hoff := offdiag_finalC hc hcA hF hCb0 hband
   rw [widthA_plancherel F b (c := c) hA0 hF]
   refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-  refine (planch_bilinear_leC hoff).trans ?_
+  refine (planch_bilinear_le hoff).trans ?_
   have hdiag := diag_le_mass_widthC (c := c) (A := A) (by linarith) (by linarith) hF hb hygate
   rw [add_mul]
   exact add_le_add hdiag le_rfl
@@ -430,7 +342,7 @@ private lemma line_moment_low_widthC {F : Finset ℕ} {b : ℕ → ℂ} {c A Q C
   have hoff := offdiag_finalC_low hc0 hc1 hcA hF hCb0 hQ hband
   rw [widthA_plancherel F b (c := c) hA0 hF]
   refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-  refine (planch_bilinear_leC hoff).trans ?_
+  refine (planch_bilinear_le hoff).trans ?_
   have hdiag := diag_le_mass_widthC (c := c) (A := A) hc34 (by linarith) hF hb hygate
   have hmass0 : (0 : ℝ) ≤ ∑ n ∈ F, ‖b n‖ / (n : ℝ) ^ c :=
     Finset.sum_nonneg (fun n _ => by positivity)
@@ -444,33 +356,6 @@ private lemma line_moment_low_widthC {F : Finset ℕ} {b : ℕ → ℂ} {c A Q C
           mul_le_mul_of_nonneg_right hQexc hmass0
   rw [add_mul]
   exact add_le_add hdiag' le_rfl
-
-/-- The geometric-mean step on OPAQUE reals.  Re-derivation of `WidthGrade`'s private
-`sqrt_mul_sqrt_le`. -/
-private lemma sqrt_mul_sqrt_leC {k u v w : ℝ} (hk : 0 ≤ k) (hu : 0 ≤ u) (_hv : 0 ≤ v)
-    (hw : 0 ≤ w) (huv : u * v ≤ w ^ 2) :
-    Real.sqrt (k * u) * Real.sqrt (k * v) ≤ k * w := by
-  have h2 : (k * u) * (k * v) ≤ (k * w) ^ 2 := by
-    calc (k * u) * (k * v) = k ^ 2 * (u * v) := by ring
-      _ ≤ k ^ 2 * w ^ 2 := mul_le_mul_of_nonneg_left huv (sq_nonneg _)
-      _ = (k * w) ^ 2 := by ring
-  calc Real.sqrt (k * u) * Real.sqrt (k * v) = Real.sqrt ((k * u) * (k * v)) :=
-        (Real.sqrt_mul (mul_nonneg hk hu) _).symm
-    _ ≤ Real.sqrt ((k * w) ^ 2) := Real.sqrt_le_sqrt h2
-    _ = k * w := Real.sqrt_sq (mul_nonneg hk hw)
-
-/-- The closing regrouping on OPAQUE reals.  Re-derivation of `WidthGrade`'s private
-`width_final_algebra`. -/
-private lemma width_final_algebraC {P Amp Kf Lg Xb XX mn sg : ℝ}
-    (hP : 0 ≤ P) (hAmp : 0 ≤ Amp) (hKf : 0 ≤ Kf) (hLg : 0 ≤ Lg) (hmn : 0 ≤ mn)
-    (hXb : 0 ≤ Xb) (hcancel : P * Xb ≤ XX) (hms : mn ≤ sg) :
-    P * Amp * (Kf * (Lg * Xb * mn)) ≤ Amp * Kf * Lg * XX * sg := by
-  have hXX0 : (0 : ℝ) ≤ XX := le_trans (mul_nonneg hP hXb) hcancel
-  calc P * Amp * (Kf * (Lg * Xb * mn)) = (Amp * Kf * Lg) * ((P * Xb) * mn) := by ring
-    _ ≤ (Amp * Kf * Lg) * (XX * sg) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul hcancel hms hmn hXX0)
-          (by positivity)
-    _ = Amp * Kf * Lg * XX * sg := by ring
 
 /-- The `X^β` cancellation at the width face.  Re-derivation of `WidthGrade`'s private
 `amp_beta_cancel_widthA`. -/
@@ -671,7 +556,7 @@ theorem crossKer_width_sigma_bound_param (g : ℕ → ℂ) (hg : ∀ p, p.Prime 
           * (9 * (Real.log 4 + 4) * X ^ β * min L (1 / σ)) := by
     refine le_trans (mul_le_mul (Real.sqrt_le_sqrt hBm) (Real.sqrt_le_sqrt hBp)
       (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) ?_
-    exact sqrt_mul_sqrt_leC hKfac0 (mul_nonneg hXβ0 hSm0) hSp0 hW0 hstep
+    exact sqrt_mul_sqrt_le hKfac0 (mul_nonneg hXβ0 hSm0) hSp0 hW0 hstep
   have hAmp0 : (0 : ℝ) ≤ 4 * (2 * (X + h) / h) ^ 2 / (c₀ - α - β) + 2 * (2 * (X + h) / h) := by
     positivity
   have hpre0 : (0 : ℝ) ≤ (X + h) ^ (c₀ - α - β)
@@ -679,7 +564,7 @@ theorem crossKer_width_sigma_bound_param (g : ℕ → ℂ) (hg : ∀ p, p.Prime 
     mul_nonneg (Real.rpow_nonneg hXh0.le _) hAmp0
   refine (crossKer_grade_width (g := g) (y := y) (t₀ := t₀) (A := A) hX hh hc hA0 hAT).trans ?_
   refine le_trans (mul_le_mul_of_nonneg_left hgeo hpre0) ?_
-  exact width_final_algebraC (Real.rpow_nonneg hXh0.le _) hAmp0 hKfac0 hlog9 hmin0 hXβ0
+  exact width_final_algebra (Real.rpow_nonneg hXh0.le _) hAmp0 hKfac0 hlog9 hmin0 hXβ0
     (amp_beta_cancel_widthAC hX hh hβ0) (min_le_right _ _)
 
 /-- **R-1 — the `β`-UNIFORM width bound** (`crossKer_width_sigma_bound_uniform`).  One `Cb`,
@@ -730,7 +615,7 @@ is the whole content of the width-decoupled route. -/
 def widthKamp (Cb X h y c₀ : ℝ) : ℝ := widthKampBr Cb X h y * (X + h) ^ c₀
 
 /-- Regrouping on OPAQUE reals (so no `ring` ever meets a window sum or an integral). -/
-private lemma pin_regroup {a b Kf Lg P Q S : ℝ} (hab : a ≤ b) (hKf : 0 ≤ Kf) (hLg : 0 ≤ Lg)
+lemma pin_regroup {a b Kf Lg P Q S : ℝ} (hab : a ≤ b) (hKf : 0 ≤ Kf) (hLg : 0 ≤ Lg)
     (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hS : 0 ≤ S) :
     a * Kf * Lg * (P * Q) * S ≤ b * Kf * Lg * P * Q * S := by
   have hlhs : a * Kf * Lg * (P * Q) * S = a * (Kf * Lg * (P * Q) * S) := by ring

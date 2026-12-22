@@ -69,14 +69,6 @@ open scoped BigOperators
 
 namespace Salt.Chen
 
-/-- Nat division is antitone in the denominator (local copy of the landed private
-`TripleCount.nat_div_le_div_denom`). -/
-private lemma nat_div_le_div_denom' {k a b : ℕ} (hab : a ≤ b) (ha : 0 < a) :
-    k / b ≤ k / a := by
-  refine (Nat.le_div_iff_mul_le ha).mpr ?_
-  calc (k / b) * a ≤ (k / b) * b := Nat.mul_le_mul (le_refl _) hab
-    _ ≤ k := Nat.div_mul_le_self k b
-
 /-- `x/m > (x:ℝ)/m − 1` for `0 < m` (local copy of the landed private
 `TripleCount.cast_div_ge`). -/
 private lemma cast_div_ge' {x m : ℕ} (hm : 0 < m) :
@@ -167,7 +159,7 @@ theorem per_pair_weighted_le {K : ℝ} (hK0 : 0 ≤ K)
   have hL3 : 3 ≤ Lfun x q := le_trans (by omega) hLvalL
   have hLU : Lfun x q ≤ Ufun x q := by
     rw [Lfun, Ufun]
-    refine nat_div_le_div_denom' ?_ hm
+    refine nat_div_le_div_denom ?_ hm
     calc q.1 * q.2 ≤ 2 * (q.1 * q.2) := by omega
       _ = 2 * q.1 * q.2 := by ring
   -- logs: L₀ ≤ log L ≤ log U
@@ -317,11 +309,18 @@ plus the `|pairSet|/log⌊x/(2y√x)⌋` remainder:
 
   `tripleSum ≤ (1 + 3K/L₀)(1 + W₀)·(x/2)·weightedPairSum + |pairSet|/L₀`,
 
-with `L₀ = log⌊x/(2y√x)⌋`, `W₀ = 4log 2/log(2⌊x/(2y√x)⌋)`, `K` the unconditional
-PNT-error constant.  This is the exact input BJS Lemma 52 (steps 3–6) consumes: the
-Abel passes bound `weightedPairSum ≤ (c̄ + slack)/log x`, giving
-`tripleSum ≤ (1 + o(1))·(c̄/2)·x/log x`.  Composes `triple_count_le_pairSum` (the
-landed Fubini+projection reduction) with `per_pair_weighted_le` (step 1). -/
+with `L₀ = log⌊x/(2y√x)⌋`, `W₀ = 4log 2/log(2⌊x/(2y√x)⌋)` and `K ≥ 0`.  This is the
+exact input BJS Lemma 52 (steps 3–6) consumes: the Abel passes bound
+`weightedPairSum ≤ (c̄ + slack)/log x`, giving `tripleSum ≤ (1 + o(1))·(c̄/2)·x/log x`.
+Composes `triple_count_le_pairSum` (the landed Fubini+projection reduction) with
+`per_pair_weighted_le` (step 1).
+
+**`K` is chosen per point, so this is not a uniform estimate.**  The `∃ K` stands after
+`x z y`, so `K` may differ at every point.  The proof takes `K` from `psiTot_pnt`, but the
+statement does not say so: wherever `weightedPairSum > 0` a large enough `K` satisfies it,
+and where the pair set is empty it reads `tripleSum ≤ 0`, which holds with no PNT (O114; the
+O114 FREE CLASS entry of `docs/blueprints/flags.md`).  A proof that needs ONE `K` for every
+point uses `count_bound_uniformK` (`CountAtOp3.lean`), which takes `K` as a hypothesis. -/
 theorem tripleSum_le_weighted_pairSum {x z y : ℕ}
     (hLval4 : 4 ≤ Real.log (Lval x y)) :
     ∃ K : ℝ, 0 ≤ K ∧

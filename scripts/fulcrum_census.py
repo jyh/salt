@@ -11,9 +11,10 @@ set) it counts, over EVERY declaration in `Salt/` (not only audited ones):
                     direct  the binder's head is P                      `(h : P x)`, `P x → Q`
                     engine  P is a premise of a hypothesised implication `(hEngine : P x → Q)`
   ¬F-consumers    the same with P under `¬` / `Not` / `… → False`       `(h : ¬ P x)`, `(h : P x → False)`
-  F-producers     item 2's producers of P, kinds kept apart: unconditional (DISCHARGED; `!g` = guarded),
-                  conditional, ∃-witness
-  ¬F-producers    a result concluding `¬ P …` (unconditional / conditional on another corpus Prop), or
+  F-producers     item 2's producers of P, kinds kept apart: no named hypothesis (`!g` = guarded; P is DISCHARGED if one is not, else GUARDED),
+                  conditional, witness (an `∃ w, … P w` conclusion, or an inhabitant in item 2's
+                  INHABITANT_FILES: P at a chosen point, never a discharge)
+  ¬F-producers    a result concluding `¬ P …` (no named hypothesis / conditional on another corpus Prop), or
                   concluding `False` with P among its premises (a refutation, `via False`)
   disjunction     a theorem whose conclusion is a top-level `∨` with P or ¬P as a disjunct, or a Prop
   sites           definition whose body is visibly such a disjunction (no unfolding at use sites); and
@@ -22,7 +23,8 @@ set) it counts, over EVERY declaration in `Salt/` (not only audited ones):
   FULCRUM-SHAPED  F-consumers >= 1 AND ¬F-consumers >= 1 (both horns deliver something)
   HALF-SHAPED     item 2 status OPEN, F-consumers >= 1, ¬F-consumers = 0 (the pull question: what would ¬P give?)
                   -- a SOCKET; the same shape at item 2 status FRAME is a HALF-SHAPED FRAME, counted and
-                  listed but never ranked (¬P is "the parameters are out of range").
+                  listed but never ranked (¬P is "the parameters are out of range"). At item 2 status GUARDED
+                  the same shape is counted in `neither`; the page prints how many.
 
 Pure Python 3 stdlib, source-level only -- every limit is printed at the TOP of the page.
 
@@ -221,7 +223,7 @@ def build(files, ledgers):
     status, prod, condp, hang, witness, frame = mc.hypothesis_status(decls, props, audited, kinds, hyps)
     rows, sites, negb = census(decls, props, status, prod, condp, witness)
     for P in rows: rows[P]["hang"] = len(hang.get(P, []))
-    aud_uncond_neg = sorted(n for n in negb if n in audited and kinds.get(n) == "unconditional")
+    aud_uncond_neg = sorted(n for n in negb if n in audited and kinds.get(n) == rc.PLAIN)
     receipt = dict(decls=len(decls), props=len(props), audited=len(audited),
                    consumers_scanned=sum(1 for n, d in decls.items() if d.kw in CONSUMER_KWS and n not in props))
     return dict(decls=decls, rows=rows, sites=sites, negb=negb, aud_uncond_neg=aud_uncond_neg, receipt=receipt,
@@ -274,8 +276,9 @@ def render(B, base: str, digest: str) -> str:
     A("- **Consumers are counted over EVERY declaration in `Salt/`** (theorem/lemma/def/abbrev/instance/opaque, "
       "not Prop-valued definitions themselves), not only audited results. Item 2's `hang` column (audited "
       "conditional results only) is carried beside it.")
-    A("- **F-producers are item 2's, verbatim** (unconditional = DISCHARGED, `!g` guarded; conditional; ∃-witness). "
-      "¬F-producers are this script's: `¬ P` conclusions (one level of `∧` under the `¬`), unconditional unless "
+    A("- **F-producers are item 2's, verbatim** (no named hypothesis found, or `RiemannHypothesis` alone, which is guarded; `!g` guarded: P is DISCHARGED if one of them is not guarded, else GUARDED; conditional; witness = an `∃ w, … P w` "
+      "conclusion or an inhabitant in item 2's INHABITANT files, never a discharge). "
+      "¬F-producers are this script's: `¬ P` conclusions (one level of `∧` under the `¬`), without a named hypothesis unless "
       "another corpus Prop sits as a direct positive binder.")
     A("- **Disjunction sites are VISIBLE ONLY:** a theorem conclusion that is a top-level `∨`, or a Prop-def body "
       "that is one. A theorem concluding a NAMED disjunction (e.g. `HeathBrownDichotomy`) is not unfolded — the "
@@ -288,7 +291,7 @@ def render(B, base: str, digest: str) -> str:
       "is unconditional.")
     nb, au = B["negb"], B["aud_uncond_neg"]
     A("- **Regression guard on item 1's `¬`-binder walk:** %d declarations see a corpus Prop ONLY under `¬` "
-      "in their binders; **%d of them are AUDITED results that item 1 classes `unconditional`** (this census found "
+      "in their binders; **%d of them are AUDITED results that item 1 classes `no-hypothesis-found`** (this census found "
       "31 on 2026-09-26, when item 1's walk read `¬ P` as head `Not`; item 1 now records such a binder as the "
       "hypothesis `¬P`). The residue listed at the foot is expected to be binders whose `¬P` sits in the binder's "
       "ANTECEDENT while the hypothesis is on some Q, in three shapes: `¬ P → Q`; `(∀ x, ¬ P x) → Q`; and a "
@@ -315,11 +318,16 @@ def render(B, base: str, digest: str) -> str:
           sum(1 for x in R.values() if x["fprod_u"] or x["fprod_c"] or x["fprod_w"]),
           sum(1 for x in R.values() if x["nprod_u"] or x["nprod_c"] or x["nprod_f"])))
     A("")
+    A("`neither` holds %d GUARDED Props with an F-consumer and no ¬F-consumer. Every producer they have asks for more "
+      "or shows them at chosen arguments, so they are not proved as stated; HALF-SHAPED asks for status OPEN, and no "
+      "table on this page lists them." % sum(1 for x in R.values()
+                                             if x["cls"] == "-" and x["status"] == "GUARDED" and x["fc"]))
+    A("")
     fl = sorted((P for P, x in R.items() if x["cls"] == "FULCRUM"), key=lambda P: (-len(R[P]["nc"]) - len(R[P]["fc"]), P))
     A("## FULCRUM-SHAPED (%d) — both polarities consumed" % len(fl))
     A("")
     A("Counts: F-cons = F-consumers (direct/engine) · ¬F-cons = ¬F-consumers (direct/engine) · F-prod = "
-      "unconditional/conditional/∃-witness · ¬F-prod = unconditional/conditional/via False · sites = "
+      "no named hypothesis/conditional/witness · ¬F-prod = no named hypothesis/conditional/via False · sites = "
       "disjunction/case-split.")
     A("")
     A("| P | defined at | status | F-cons | ¬F-cons | F-prod | ¬F-prod | sites | ¬F-consumer examples | F-consumer examples |")
@@ -337,7 +345,7 @@ def render(B, base: str, digest: str) -> str:
     A("## HALF-SHAPED SOCKETS — top %d of %d by F-consumer count (status OPEN, not FRAME, no ¬F-consumer: "
       "*what would ¬P give?*)" % (min(HALF_TOP, len(hl)), len(hl)))
     A("")
-    A("| # | P | defined at | status | F-cons (direct/engine) | audited hang (item 2) | ∃-witness producers "
+    A("| # | P | defined at | status | F-cons (direct/engine) | audited hang (item 2) | witnesses (∃ / inhabitant) "
       "| cond. producers | ¬F-prod | sites | F-consumer examples |")
     A("|---|---|---|---|---|---|---|---|---|---|---|")
     for i, P in enumerate(hl[:HALF_TOP], 1):
@@ -382,7 +390,7 @@ def render(B, base: str, digest: str) -> str:
                                           ", ".join("`%s`%s" % (rc.md_escape(P), "" if pol == POS else " (¬)")
                                                     for P, pol in hit)))
     A("")
-    A("## Audited results item 1 classes `unconditional` whose only corpus-Prop binder is under ¬ (%d)" % len(au))
+    A("## Audited results item 1 classes `no-hypothesis-found` whose only corpus-Prop binder is under ¬ (%d)" % len(au))
     A("")
     for n in au:
         A("- `%s` (%s)" % (rc.md_escape(n), loc(D, n)))
@@ -394,7 +402,7 @@ def render(B, base: str, digest: str) -> str:
 def generate():
     files, ledgers, digest = rc.load_repo()
     B = build(files, ledgers)
-    base = rc.git("log", "-1", "--format=%h", "--", "Salt") or "unknown"
+    base = rc.git("log", "-1", "--abbrev=8", "--format=%h", "--", "Salt") or "unknown"
     return render(B, base, digest), B
 
 
@@ -412,6 +420,7 @@ def HP : Prop := ∀ x : ℕ, ∃ y, x + 1 ≤ y
 def HN (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + n < y
 def HR : Prop := ∀ x : ℕ, ∃ y, x + 2 < y
 def HFr (X j : ℕ) : Prop := 3 ≤ X ∧ 4 ≤ 2 ^ j
+def HGd (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + n < y + 1
 end Salt.Fx
 ''',
     "Salt/Fx/Main.lean": '''
@@ -426,6 +435,8 @@ theorem dich {C : ℕ} (hC : 0 < C) (hEngine : FQ C → TPC) : HBD := by
 theorem uses_open (h : HOpen) : True := trivial
 theorem uses_frame (h : HFr 5 2) : True := trivial
 theorem uses_open2 (h : HOpen) (h2 : HA 1) : True := trivial
+theorem hgd_at : HGd 3 := sorry
+theorem uses_gd (h : HGd 2) : True := trivial
 theorem neg_as_arrow (h : HA 1 → False) : True := trivial
 theorem prem_neg : ¬ HP → True := fun _ => trivial
 theorem prem_pos : HP → True := fun _ => trivial
@@ -452,7 +463,9 @@ EXPECT = {
     "Salt.Fx.TPC": ("HALF", 1, 0, 0, 1, 0),
     "Salt.Fx.NSZ": ("-", 0, 0, 0, 1, 0),
     "Salt.Fx.HFr": ("FRAME", 1, 0, 0, 0, 0),
+    "Salt.Fx.HGd": ("-", 1, 0, 0, 0, 0),       # GUARDED with an F-consumer: in `neither`, and counted on the page
 }
+EXPECT_PAGE = "`neither` holds 1 GUARDED Props with an F-consumer and no ¬F-consumer."
 EXPECT_KINDS = {  # (P, key) -> names
     ("Salt.Fx.FQ", "ncons_d"): ["Salt.Fx.not_fq"], ("Salt.Fx.FQ", "fcons_e"): ["Salt.Fx.dich"],
     ("Salt.Fx.HA", "ncons_d"): ["Salt.Fx.neg_as_arrow"], ("Salt.Fx.HP", "ncons_d"): ["Salt.Fx.prem_neg"],
@@ -473,6 +486,7 @@ def check_fixture(fx) -> list:
         if got != (cls, fc, nc, npd, dj, sp): errs.append("%s: %s, want %s" % (P, got, (cls, fc, nc, npd, dj, sp)))
     for (P, k), ns in EXPECT_KINDS.items():
         if P in R and sorted(set(R[P][k])) != ns: errs.append("%s %s: %s, want %s" % (P, k, R[P][k], ns))
+    if EXPECT_PAGE not in render(B, "fixture", "fixture"): errs.append("the page's GUARDED-in-neither count is not 1")
     if B["aud_uncond_neg"] != []: errs.append("aud_uncond_neg %s (item 1 ¬-walk regressed)" % B["aud_uncond_neg"])
     return errs
 
@@ -493,12 +507,16 @@ MUTANTS = [
      "def HBD : Prop := TPC ∧ NSZ"),
     ("case-split arm (by_cases)", "Salt/Fx/Main.lean", "by_cases hF : FQ C", "by_cases hF : 1 ≤ C"),
     ("case-split arm (Classical.em)", "Salt/Fx/Main.lean", "Classical.em (HOpen)", "Classical.em (1 ≤ 2)"),
-    ("HALF class: an unconditional producer appears", "Salt/Fx/Main.lean", "end Salt.Fx",
+    ("HALF class: a producer without a named hypothesis appears", "Salt/Fx/Main.lean", "end Salt.Fx",
      "theorem hopen_holds : HOpen := fun x => ⟨x, le_rfl⟩\nend Salt.Fx"),
     ("FULCRUM class: HOpen gains a ¬ consumer", "Salt/Fx/Main.lean", "end Salt.Fx",
      "theorem neg_open (h : ¬ HOpen) : True := trivial\nend Salt.Fx"),
     ("FRAME split: the frame gains an ∃ (becomes a socket)", "Salt/Fx/Defs.lean",
      "3 ≤ X ∧ 4 ≤ 2 ^ j", "3 ≤ X ∧ ∃ k, 4 ≤ 2 ^ k"),
+    ("GUARDED in neither: its producer binds the argument (DISCHARGED)", "Salt/Fx/Main.lean",
+     "hgd_at : HGd 3", "hgd_at (n : ℕ) : HGd n"),
+    ("GUARDED in neither: its F-consumer turns negative (FULCRUM side)", "Salt/Fx/Main.lean",
+     "uses_gd (h : HGd 2)", "uses_gd (h : ¬ HGd 2)"),
     ("comment stripping: commented ¬ consumer made live", "Salt/Fx/Main.lean",
      "-- theorem fake (h : ¬ HOpen) : True := trivial", "theorem fake (h : ¬ HOpen) : True := trivial"),
 ]

@@ -14,7 +14,7 @@ blueprint node workflow below applies **when and only when** a blueprint track
 is reopened by a Fable/human session; `scripts/blueprint_lint.py` still audits
 the Brun guide and still runs in CI.
 Full routing policy: `docs/MODEL_POLICY.md`. The Lean kernel is the referee:
-`../saltbuild.sh` checks every proof (NEVER bare `lake` — see Build commands).
+`../saltbuild.sh` checks every proof under Salt/ (NEVER bare `lake` — see Build commands); SaltC1 has its own workflow.
 
 ## Before proving anything: classify
 
@@ -42,6 +42,11 @@ Identify which model you are, then attempt only nodes at your tier or below:
 | Sonnet | A, B |
 | Opus | A, B, C |
 | Fable | anything + design/blueprint changes |
+| A Gemini model (any client) | A, B; C only after a qualification trial passes and is ratified |
+
+**The tier follows the MODEL, not the client** (ruled 2026-12-20). Opus through any
+client (Claude Code, or Google's Antigravity CLI) is the Opus row; Sonnet through any
+client is the Sonnet row. The client changes the tools and guards, never the tier.
 
 ## Iron rules (all tiers)
 
@@ -97,7 +102,7 @@ fleet-wide, stale-reaped) and caps `LEAN_NUM_THREADS`; this `lake` has no `-j`, 
 pool IS the job pool.
 
 ```sh
-../saltbuild.sh                     # full build of this repo (kernel-checks everything)
+../saltbuild.sh                     # full build of the Salt library (kernel-checks every module under Salt/; SaltC1 has its own workflow)
 ../saltbuild.sh Salt.Brun.Foo       # targeted build — PREFER THIS while iterating
 ../saltbuild.sh Scratch.lean        # audit run for #print axioms (don't commit Scratch.lean)
 ../saltbuild.sh --fetch update      # `lake update`, under the build lock: NEVER run it bare

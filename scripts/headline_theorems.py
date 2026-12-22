@@ -90,7 +90,7 @@ HEADLINES = [
     ("Zeros and exponential sums", "Salt.Weil.norm_kloosterman_le_two_sqrt", "Salt/Weil/Descent.lean"),
     ("Multiplicative functions and the parity barrier", "Salt.MR.lambda_nonpret", "Salt/MR/NonPretClose.lean"),
     ("Multiplicative functions and the parity barrier", "Salt.TwinBar.M₂_squeeze", "Salt/TwinBar/Witness.lean"),
-    ("Multiplicative functions and the parity barrier", "Salt.TwinBar.parity_wall_unconditional", "Salt/TwinBar/WallUnconditional.lean"),
+    ("Multiplicative functions and the parity barrier", "Salt.TwinBar.parity_wall_unconditional_local", "Salt/TwinBar/WallLocal.lean"),
     ("Outside number theory", "Keller.jacobian_conjecture_counterexample", "Salt/Keller/Counterexample.lean"),
 ]
 
@@ -206,7 +206,7 @@ def ledger_line(name: str) -> str | None:
 
 def first_commit(path: str, name: str) -> tuple[str, str] | None:
     """(short sha, author date) of the first commit adding `theorem <short>` to `path`."""
-    r = subprocess.run(["git", "-C", REPO, "log", "--reverse", "--format=%h %as",
+    r = subprocess.run(["git", "-C", REPO, "log", "--reverse", "--abbrev=8", "--format=%h %as",
                         "-S", "theorem " + short(name), "--", path],
                        capture_output=True, text=True)
     rows = [x for x in r.stdout.splitlines() if x.strip()]
@@ -323,15 +323,14 @@ DIRTY = re.compile(r"dirty=(\S+)")
 
 def fleet_audit_path() -> str | None:
     """Where `../saltbuild.sh` writes its machine record: $SALTBUILD_AUDITLOG, else the default
-    the wrapper itself names (read from the wrapper, so no path is written here)."""
-    if os.environ.get("SALTBUILD_AUDITLOG"):
-        return os.environ["SALTBUILD_AUDITLOG"]
-    try:
-        w = open(os.path.join(os.path.dirname(REPO), "saltbuild.sh"), encoding="utf-8").read()
-    except OSError:
-        return None
-    m = re.search(r'SALTBUILD_AUDITLOG-([^}"]+)\}', w)
-    return m.group(1) if m else None
+    the wrapper itself names (read from the wrapper, so no path is written here). The wrapper is the
+    one the Lean route takes (`scripts/salt_route.py`): from a LINKED worktree with no wrapper beside
+    it, the main checkout's, which is where that worktree's runs are recorded."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    from salt_route import audit_log_path
+    return audit_log_path(REPO)
 
 
 def fleet_records(text: str, cwd: str) -> list[dict]:

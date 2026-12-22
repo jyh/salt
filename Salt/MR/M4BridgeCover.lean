@@ -516,7 +516,7 @@ assembly (`m4_cover_assembly`), its factor `3` and the anti-vacuity witness are 
 verbatim.  Only the budget line moves to the constant grade, and the `C_MRT` binder goes. -/
 
 /-- **THE SPLIT GATE AT THE BLOCK GRADE** (`m4_gradeGate_of_block_pricing_split`) — the twin
-of `m4_gradeGate_of_block_pricing` (:461).  `m4_gradeGate_of_pricing_split` read at the
+of `m4_gradeGate_of_block_pricing` (:450).  `m4_gradeGate_of_pricing_split` read at the
 assembly's own output grade `3·B_blk`: the absolute factor `3` is absorbed by asking the
 pricing at `3·B_blk H ≤ (δ₀/2)²`. -/
 theorem m4_gradeGate_of_block_pricing_split {R : ChowlaRegime} {δ₀ δ : ℝ} {Bblk : ℕ → ℝ}
@@ -529,7 +529,7 @@ theorem m4_gradeGate_of_block_pricing_split {R : ChowlaRegime} {δ₀ δ : ℝ} 
 
 /-- **THE WAVE'S EXIT AT THE PER-BLOCK HYPOTHESIS, SPLIT**
 (`m4_door_contradiction_of_blockMeanSq_split`) — the twin of
-`m4_door_contradiction_of_blockMeanSq` (:488).
+`m4_door_contradiction_of_blockMeanSq` (:477).
 
 The landed register with `C` deleted and the budget line at `M4GradeGateSplit`; the door
 gates, the block-grade positivity and `M4BlockMeanSq` are unchanged, and so is the
@@ -569,12 +569,12 @@ Byte-exactly the coefficient sequence inside `M4Close.M4SievedDoorSq_gk`. -/
 def doorSievedCoeff_gk (K M : ℕ) : ℕ → ℂ :=
   memSCoeff (calP (Adoor M) (s13GK K M)) (calQK (Adoor M) (s13GK K M) M) 2 liouvilleC
 
-/-- The lever's sieved datum is 1-bounded — `norm_doorSievedCoeff_le_one` (:365); the
+/-- The lever's sieved datum is 1-bounded — `norm_doorSievedCoeff_le_one` (:363); the
 indicator only ever deletes terms, at any base. -/
 theorem norm_doorSievedCoeff_le_one_gk (K M m : ℕ) : ‖doorSievedCoeff_gk K M m‖ ≤ 1 :=
   norm_memSCoeff_le_one liouvilleC_norm_le_one _ _ 2 m
 
-/-- **THE PER-BLOCK MEAN SQUARE AT THE LEVER** — `M4BlockMeanSq` (:386). -/
+/-- **THE PER-BLOCK MEAN SQUARE AT THE LEVER** — `M4BlockMeanSq` (:381). -/
 def M4BlockMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (Bblk : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ α : ℝ, NearRatTight (arcDen 12 H) H α →
     ∀ i < k,
@@ -582,7 +582,7 @@ def M4BlockMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (Bblk : ℕ → �
           ‖absWindowSum (doorSievedCoeff_gk K M) H n α‖ ^ 2
         ≤ Bblk H * (H : ℝ) ^ 2 * (doorLadder R.x H (i + 1) : ℝ)
 
-/-- **BRIDGE 5's EXIT AT THE LEVER** — `m4_cover_assembly` (:404) verbatim: the covering
+/-- **BRIDGE 5's EXIT AT THE LEVER** — `m4_cover_assembly` (:399) verbatim: the covering
 side never reads `G`. -/
 theorem m4_cover_assembly_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime} {M k : ℕ} {δ : ℝ}
     {Bblk : ℕ → ℝ}
@@ -602,7 +602,7 @@ theorem m4_cover_assembly_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime} {M k : ℕ}
   rw [heq] at hmain
   exact hmain
 
-/-- **THE LEVER'S PER-BLOCK HYPOTHESIS IS INHABITED** — `m4_blockMeanSq_trivial` (:426). -/
+/-- **THE LEVER'S PER-BLOCK HYPOTHESIS IS INHABITED** — `m4_blockMeanSq_trivial` (:421). -/
 theorem m4_blockMeanSq_trivial_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) :
     M4BlockMeanSq_gk K R M k (fun _ => 1) := by
   intro H _ hhi α _ i _
@@ -630,7 +630,7 @@ theorem m4_blockMeanSq_trivial_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) :
   nlinarith only [hc, hcard, sq_nonneg ↑H]
 
 /-- **THE WAVE'S EXIT AT THE PER-BLOCK HYPOTHESIS, AT THE LEVER** —
-`m4_door_contradiction_of_blockMeanSq` (:488). -/
+`m4_door_contradiction_of_blockMeanSq` (:477). -/
 theorem m4_door_contradiction_of_blockMeanSq_gk (K : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ : ℝ), 1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
       ∀ (C : ℝ), 0 ≤ C → ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),
@@ -648,7 +648,7 @@ theorem m4_door_contradiction_of_blockMeanSq_gk (K : ℕ) :
   exact hR δ (fun H => 3 * Bblk H) M k hgates
     (fun H => by have := hB0 H; linarith) hgrade (m4_cover_assembly_gk K hgates hB0 hblk)
 
-/-- The lever's join, collision form — `m4_door_False_of_blockMeanSq` (:506). -/
+/-- The lever's join, collision form — `m4_door_False_of_blockMeanSq` (:495). -/
 theorem m4_door_False_of_blockMeanSq_gk (K : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ : ℝ), 1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
       ∀ (C : ℝ), 0 ≤ C → ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),
@@ -667,7 +667,7 @@ theorem m4_door_False_of_blockMeanSq_gk (K : ℕ) :
     (fun H => by have := hB0 H; linarith) hgrade (m4_cover_assembly_gk K hgates hB0 hblk)
 
 /-- **THE WAVE'S EXIT AT THE PER-BLOCK HYPOTHESIS, SPLIT, AT THE LEVER** —
-`m4_door_contradiction_of_blockMeanSq_split` (:548). -/
+`m4_door_contradiction_of_blockMeanSq_split` (:537). -/
 theorem m4_door_contradiction_of_blockMeanSq_split_gk (K : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ : ℝ), 1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
       ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),

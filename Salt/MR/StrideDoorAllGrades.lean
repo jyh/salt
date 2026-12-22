@@ -2747,7 +2747,7 @@ theorem capeps_Pbig_h_L {u μ Lc : ℝ} (hu : (10 : ℝ) ^ (21 : ℕ) ≤ u) (h�
   rw [← hlhs]
   exact Real.exp_le_exp.mpr (le_trans (by linarith) hbig)
 
-/-! ## §M — THE CROSSING CLOSURE AT THE CHARGE: THE 44 TWINS (the freeze's cell 17)
+/-! ## §M — THE CROSSING CLOSURE AT THE CHARGE: THE 43 TWINS (the freeze's cell 17)
 
 The closure of the crossing spine head, in dependency order (leaves first).  Each twin is its
 source at `log h ≤ 9` (or the raised-cap row) with the cap binder replaced by the charge
@@ -3034,23 +3034,6 @@ theorem s13CapGrid_Q2_reg_LH_gk_L {h : ℕ} (_hh : 0 < h) {Lc : ℝ} (_hL0 : 0 �
       ≤ Real.sqrt (Real.log (((A + s : ℕ)) : ℝ)) :=
   (s13_doorRowZeroBase_five_L_gk K hM hblock hb.2.2.2.2.2.2.1).2.1
 
-/-- `s13CapGrid_twoj_le_H_LH` at the charge — TRANSPORT of the twin at `log h ≤ 9`: its cap binder
-is unused, and so is the charge; no floor.  BODY: the source's, verbatim. -/
-theorem s13CapGrid_twoj_le_H_LH_L {h : ℕ} (_hh : 0 < h) {Lc : ℝ} (_hL0 : 0 ≤ Lc)
-    (_hhL : Real.log (h : ℝ) ≤ Lc)
-    {R : ChowlaRegime} {M H L q j A s : ℕ}
-    (hb : SocketBaseLH h R M H L q j A s) : 2 ^ j ≤ H := by
-  have hjL : j ≤ Nat.log 2 L := hb.2.2.2.2.2.1
-  have hLH : L ≤ H := hb.2.2.1
-  have hH : 4000000 ≤ H := le_trans R.hHlo_floor hb.1
-  rcases Nat.eq_zero_or_pos L with hL0 | hLpos
-  · subst hL0
-    have hj : j = 0 := by simpa using hjL
-    subst hj
-    simpa using (by omega : 1 ≤ H)
-  · exact le_trans (le_trans (Nat.pow_le_pow_right (by norm_num) hjL)
-      (Nat.pow_log_le_self 2 (by omega))) hLH
-
 /-- `s13CapGrid_logTann_lo_LH` at the charge — SUPPLIER-SWAP of the twin at `log h ≤ 9`: the cap
 binder becomes `{Lc} (0 ≤ Lc) (log h ≤ Lc)`, every capped callee its `_L` twin, the tower floor
 `hflL` passed down.  BODY: the source's, verbatim. -/
@@ -3070,7 +3053,7 @@ theorem s13CapGrid_logTann_lo_LH_L {h : ℕ} (hh : 0 < h) {Lc : ℝ} (hL0 : 0 �
   have hHR : (4000000 : ℝ) ≤ (H : ℝ) := by exact_mod_cast hH4
   have hpow0 : (0 : ℝ) < ((2 ^ j : ℕ) : ℝ) := by positivity
   have h2j : ((2 ^ j : ℕ) : ℝ) ≤ (H : ℝ) := by
-    exact_mod_cast s13CapGrid_twoj_le_H_LH_L hh hL0 hhL hb
+    exact_mod_cast capfloor_twoj_le_H_L hh hL0 hhL hb
   have hdiv : (((A + s : ℕ)) : ℝ) / (H : ℝ) ≤ (((A + s : ℕ)) : ℝ) / ((2 ^ j : ℕ) : ℝ) :=
     div_le_div_of_nonneg_left (by linarith) hpow0 h2j
   have hdiv0 : (0 : ℝ) < (((A + s : ℕ)) : ℝ) / (H : ℝ) := by positivity
@@ -5222,8 +5205,8 @@ theorem flat_chain_generic_h_Z (h : ℕ) (hh : 0 < h) (ε : ℚ) (c : ℕ) (L : 
 (`flat_door_head_xceil_h_Z`, §E) at the grid-restricted affine family and the multiplier `a·h`:
 the cap-free leaf `bigXi_bounded_ceiling_eps` (`FlatDoorEpsRung2.lean:2222`, `C ≤ 2^283·c^20`)
 through `bigXiAffD_card_le` (`StridePair.lean:318`) and `bigXiAff_card_le_mul`
-(`StrideFork.lean:379`) with the constant `(a·h)·C ≤ 2^283·c^20·(a·h)`.  G12b's
-`mrtUniformityXiL2AffSet_holds_flat_floor_g12b` `hcount` block (`:1127–1133`) with its capped pin
+(`StrideFork.lean:372`) with the constant `(a·h)·C ≤ 2^283·c^20·(a·h)`.  G12b's
+`mrtUniformityXiL2AffSet_holds_flat_floor_g12b` `hcount` block (`:1010–1015`) with its capped pin
 leaf replaced by the cap-free one (the freeze's row K). -/
 theorem zCount_affine (a b h : ℕ) (ha : 0 < a) (hh : 0 < h) (ε : ℚ) (hε0 : 0 < ε)
     (hε : ε ≤ 1 / 500) {c : ℕ} (hc1 : 1 ≤ c) (hcε : (1 : ℚ) / (500 * (c : ℚ)) ≤ ε) :

@@ -368,20 +368,12 @@ theorem exists_large_den_of_minor {B₅ : ℝ} (hB : 0 ≤ B₅) {H : ℕ} (hH :
 trivial `S_H` bound `private` (`:351`, `:371`), so both are re-derived here — the
 proofs are the source proofs byte-for-byte. -/
 
-/-- **`Ξ_H` membership** (transplant of the `private` `CircleMethod.lean:409-413`):
-`ξ ∈ Ξ_H` iff the exponential sum at `−ξ/H` clears the threshold `ε²/log H`. -/
-theorem mem_bigXi_iff {eps : ℚ} {H : ℕ} [NeZero H] {ξ : ZMod H} :
-    ξ ∈ bigXi eps H ↔
-      (eps : ℝ) ^ 2 / Real.log (H : ℝ) ≤ ‖expSum eps H (-(ξ.val : ℝ) / (H : ℝ))‖ := by
-  unfold bigXi
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-
 /-- **The contrapositive entry**: a sub-threshold exponential sum evicts `ξ` from
 the large spectrum.  This is the door through which every minor-arc estimate
 reaches `Ξ_H`. -/
 theorem not_mem_bigXi_of_norm_lt {eps : ℚ} {H : ℕ} [NeZero H] {ξ : ZMod H}
     (h : ‖expSum eps H (-(ξ.val : ℝ) / (H : ℝ))‖ < (eps : ℝ) ^ 2 / Real.log (H : ℝ)) :
-    ξ ∉ bigXi eps H := fun hξ => absurd (mem_bigXi_iff.mp hξ) (not_le.mpr h)
+    ξ ∉ bigXi eps H := fun hξ => absurd (Salt.Entropy.Chowla.mem_bigXi.mp hξ) (not_le.mpr h)
 
 /-- **The trivial bound** (transplant of the `private` `CircleMethod.lean:381-391`):
 `‖S_H(α)‖ ≤ ∑_{p ∈ 𝒫_H} 1/p`, each phase having modulus one. -/
@@ -405,7 +397,7 @@ large-spectrum set and Tao's Lemma 3.5 is not vacuous.) -/
 theorem threshold_le_sum_inv_of_mem {eps : ℚ} {H : ℕ} [NeZero H] {ξ : ZMod H}
     (hξ : ξ ∈ bigXi eps H) :
     (eps : ℝ) ^ 2 / Real.log (H : ℝ) ≤ ∑ p : primeWindow eps H, (1 / ((p : ℕ) : ℝ)) :=
-  (mem_bigXi_iff.mp hξ).trans (norm_expSum_le_sum _)
+  (Salt.Entropy.Chowla.mem_bigXi.mp hξ).trans (norm_expSum_le_sum _)
 
 /-! ## Stone 5 — the prime-window normalisation (the frame of ladder rung L1)
 
@@ -486,7 +478,7 @@ theorem bigXiArc_of_minorArc {B₅ : ℝ} (h : MinorArcBound B₅) : BigXiArc B�
   have hneg : ¬ NearRat (arcDen B₅ H) (arcRadius B₅ H) (-(ξ.val : ℝ) / (H : ℝ)) := by
     rw [neg_div, nearRat_neg]
     exact hcon
-  exact absurd (mem_bigXi_iff.mp hξ) (not_le.mpr (hH₀ H hle _ hneg))
+  exact absurd (Salt.Entropy.Chowla.mem_bigXi.mp hξ) (not_le.mpr (hH₀ H hle _ hneg))
 
 /-- **The `ξ = 0` instance of the frozen target**, unconditionally.  Recall
 `0 ∈ Ξ_H` above a floor (`crownNV_zero_mem_bigXi`, `FlatDoorNonVacuity.lean:64`), so there
@@ -743,7 +735,7 @@ theorem bigXiArcTight_of_minorArcTight {B₅ : ℝ} (h : MinorArcBoundTight B₅
   have hneg : ¬ NearRatTight (arcDen B₅ H) H (-(ξ.val : ℝ) / (H : ℝ)) := by
     rw [neg_div, nearRatTight_neg]
     exact hcon
-  exact absurd (mem_bigXi_iff.mp hξ) (not_le.mpr (hH₀ H hle _ hneg))
+  exact absurd (Salt.Entropy.Chowla.mem_bigXi.mp hξ) (not_le.mpr (hH₀ H hle _ hneg))
 
 /-- **Compatibility, conclusion side**: the sealed export is a corollary of the
 amended one.  Every consumer written against `BigXiArc` keeps working. -/

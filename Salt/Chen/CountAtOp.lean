@@ -17,7 +17,7 @@ pieces) and the `2026-07-14 GLU-1`/`CNTW` entries (the count-chain map; the ledg
 ## The target slot
 
 `GlueNormalized.normalized_package` (`GlueNormalized.lean:232`) and its W-composition
-regression (`CountW.lean:749`) consume the `hcount` slot
+regression (`CountW.lean:763`) consume the `hcount` slot
 
   `hcount : Real.log x · T ≤ (cbar + ecount) · totalMass`
 
@@ -30,7 +30,7 @@ with `T = tripleSumW opQ opA x (opZ x) (opY x)` the A₃ main count factor and
 
 ## The keystone (enumerated)
 
-`CountW.tripleSum_le_cbar_final_W {A C}` (`Salt/Chen/CountW.lean:679`) delivers, for `A,C > 0`,
+`CountW.tripleSum_le_cbar_final_W {A C}` (`Salt/Chen/CountW.lean:693`) delivers, for `A,C > 0`,
 a `Ksw > 0` and threshold `N₀` such that at any AP witnesses `(Q,a,x,zN,yN)` with real carriers
 `(zR,yR)`, under
 
@@ -246,7 +246,7 @@ theorem hcount_at_op {C : ℝ} (hC : 0 ≤ C) :
 /-- **The compiled slot example.**  The `hcount_at_op` SLOT output (with `ecount = ecountOp C x`)
 plugs verbatim into `GlueNormalized.hmA3_normalized`'s `hcount` hypothesis at the op witnesses
 (`Q = opQ`, `T = tripleSumW opQ opA x (opZ x)(opY x)`, `totalMass = (∑ Λ)/φ(opQ)`) — the smooth
-AP scale of gate correction C3.  Mirrors `CountW.lean:749`, specialised to the operating point. -/
+AP scale of gate correction C3.  Mirrors `CountW.lean:763`, specialised to the operating point. -/
 example (x : ℕ) {C : ℝ}
     {XW Wz Wy Fv slack3 R3 rho mainA3 : ℝ}
     (hXW : 0 < XW)

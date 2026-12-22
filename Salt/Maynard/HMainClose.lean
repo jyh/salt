@@ -96,7 +96,7 @@ private lemma PScop_tail (k R : ℕ) (T : ℝ) (hD2 : 2 ≤ D₀ k) :
 
 /-- On `hmBox`, the off-`m` weight `hmW` equals the full `univ`-product (the
 `m`-fiber `= {1}` contributes `1`). -/
-private lemma hmW_prod_univ (k R : ℕ) (m : Fin k) (T : ℝ) {u : Fin k → ℕ}
+lemma hmW_prod_univ (k R : ℕ) (m : Fin k) (T : ℝ) {u : Fin k → ℕ}
     (hu : u ∈ hmBox k R m T) :
     hmW k R m T u = ∏ j, (fWt k R (u j)) ^ 2 / (Nat.totient (u j) : ℝ) := by
   have hg1 : (fWt k R 1) ^ 2 / (Nat.totient 1 : ℝ) = 1 := by rw [fWt_one]; simp

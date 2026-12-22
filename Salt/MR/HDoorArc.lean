@@ -376,7 +376,7 @@ theorem sum_bigXiH_norm_windowExpSum_sq_le_parseval (h : ℕ) (R : ChowlaRegime)
   exact hins H hlo hhi
 
 /-- ⭐⭐ **N4d** (`mrtUniformityXiL2H_of_absWindowSqBound`) — THE CLOSE ONTO THE TWISTED SUMMED
-DOOR: N4a delivered as `MRTUniformityXiL2H h R ρ` (`ShiftFork.lean:523-527`).  Clone of
+DOOR: N4a delivered as `MRTUniformityXiL2H h R ρ` (`ShiftFork.lean:545-549`).  Clone of
 `mrtUniformityXiL2_of_absWindowSqBound` (`M4Window.lean:606-627`).
 
 `hρ` is the one thing the adapter cannot supply: the door's grade `ρ` is `H`-free while the
@@ -422,7 +422,7 @@ theorem mrtUniformityXiL2H_of_absWindowSqBound (h : ℕ) (R : ChowlaRegime) (a e
 same measure, same grade shape.
 
 ⛔⛔ **THIS HAS NO PRODUCER AND NONE CAN BE MANUFACTURED FROM THE LANDED SOCKET.**
-`nearRatTight_mono` (`BigXiArc.lean:604-611`) raises caps ONE WAY, so the `α`-set at
+`nearRatTight_mono` (`BigXiArc.lean:596-603`) raises caps ONE WAY, so the `α`-set at
 `h · arcDen 12 H` STRICTLY CONTAINS the landed socket's: an inhabitant of `M4SievedDoorSq`
 grades fewer `α` than this asks for, and the implication runs backwards.  Discharging N5's
 `hsock` from the landed socket, directly or through `mono`, is a CORRECTNESS ERROR — not a

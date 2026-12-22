@@ -21,8 +21,8 @@ foot of this file was written before it landed and advertised `5`.
 
 A concurrent executor is building `Salt/ExpSum/Basic.lean` with an additive
 character `eR (x : ℝ) : ℂ := Complex.exp (2πi x)` and its API.  To stay
-independent this file defines a **private local copy** `eK` with the *same*
-definition.  The house should **unify `eK` with `eR` at wire-in** — every use
+independent this file defines a **local copy** `eK`, the same function as `eR`
+but not by `rfl`.  The house should **unify `eK` with `eR` at wire-in** — every use
 of `eK` here is exactly `Complex.exp (2 * π * x * I)`.
 
 ## Milestone 1 — Kusmin–Landau
@@ -54,7 +54,7 @@ namespace Salt.ExpSum
 open Real Finset
 
 /-- Private local additive character `eK x = exp(2πi x)`.  **Unify with
-`Basic.eR` at wire-in** (identical definition). -/
+`Basic.eR` at wire-in** (the same function, not by `rfl`: the real product is cast to `ℂ`). -/
 noncomputable def eK (x : ℝ) : ℂ := Complex.exp (((2 * π * x : ℝ) : ℂ) * Complex.I)
 
 /-- `‖eK x‖ = 1`. -/

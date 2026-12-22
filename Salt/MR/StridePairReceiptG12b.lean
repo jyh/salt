@@ -72,7 +72,7 @@ def FlatHeadFormHG_g12b (h : ℕ) (Xi : XiFamily) (P : ChowlaRegime → Prop) : 
               P R
 
 /-- **⟦H1 FORM AT `2^12`⟧ (def) — `FlatRoadExitFormHG_g12b`.**
-`FlatRoadExitFormHG` (:121) with the pin `838400 * 2 ^ 11 ↦ 838400 * 2 ^ 12` and the stride `a ≤
+`FlatRoadExitFormHG` (:127) with the pin `838400 * 2 ^ 11 ↦ 838400 * 2 ^ 12` and the stride `a ≤
 1096 ↦ a ≤ 8103`; nothing else moves. -/
 def FlatRoadExitFormHG_g12b (h : ℕ) (P : ChowlaRegime → Prop) : Prop :=
     ∃ (Cg : ℝ) (ε : ℚ) (Kb δ₀ β : ℝ) (Hopq : ℕ), 1 ≤ Cg ∧ Cg ≤ 2 * 10 ^ 12 ∧
@@ -112,7 +112,7 @@ def FlatRoadExitFormHG_g12b (h : ℕ) (P : ChowlaRegime → Prop) : Prop :=
                   P R
 
 /-- **⟦H2 FORM AT `2^12`⟧ (def) — `FlatCapstoneFormHG_g12b`.**
-`FlatCapstoneFormHG` (:163) with the pin `838400 * 2 ^ 11 ↦ 838400 * 2 ^ 12` and the stride `a ≤
+`FlatCapstoneFormHG` (:169) with the pin `838400 * 2 ^ 11 ↦ 838400 * 2 ^ 12` and the stride `a ≤
 1096 ↦ a ≤ 8103`; nothing else moves. -/
 def FlatCapstoneFormHG_g12b (h : ℕ) (Awin : ℝ) (P : ChowlaRegime → Prop) : Prop :=
     ∃ (Cg : ℝ) (ε : ℚ) (Kc δ₀ β : ℝ) (x₀ Hopq Mfl : ℕ),
@@ -213,7 +213,7 @@ def FlatCapstoneFormHG_g12b (h : ℕ) (Awin : ℝ) (P : ChowlaRegime → Prop) :
                         P R
 
 /-- **⟦H3 FORM AT `2^12`⟧ (def) — `FlatConditionalFormHG_g12b`.**
-`FlatConditionalFormHG` (:264) with the pin `838400 * 2 ^ 11 ↦ 838400 * 2 ^ 12` and the stride `a ≤
+`FlatConditionalFormHG` (:270) with the pin `838400 * 2 ^ 11 ↦ 838400 * 2 ^ 12` and the stride `a ≤
 1096 ↦ a ≤ 8103`; nothing else moves. -/
 def FlatConditionalFormHG_g12b (h : ℕ) (Awin : ℝ) (P : ChowlaRegime → Prop) : Prop :=
     ∃ (ε : ℚ) (Cg Kc δ₀ β : ℝ) (x₀ Hopq Mfl : ℕ),
@@ -239,7 +239,7 @@ def FlatConditionalFormHG_g12b (h : ℕ) (Awin : ℝ) (P : ChowlaRegime → Prop
                 S15Sel''_L_gk K Cg δ₀ Ct (doorRhoOfDelta (s12DeltaSock δ₀ Kc)) x₀ Mfl R M →
                 S15CrossingBound_LH_gk h K R M → P R
 
-/-- **⟦H4 FORM AT `2^12`⟧ (def) — `FlatKswinFormHG_g12b`.** `FlatKswinFormHG` (:290) with the pin
+/-- **⟦H4 FORM AT `2^12`⟧ (def) — `FlatKswinFormHG_g12b`.** `FlatKswinFormHG` (:296) with the pin
 `838400 * 2 ^ 11 ↦ 838400 * 2 ^ 12` and the stride `a ≤ 1096 ↦ a ≤ 8103`; nothing else moves. -/
 def FlatKswinFormHG_g12b (h : ℕ) (Awin : ℝ) (P : ChowlaRegime → Prop) : Prop :=
     ∃ (ε : ℚ) (Cg Kc δ₀ β : ℝ) (x₀ Hopq Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ),
@@ -272,7 +272,7 @@ def FlatKswinFormHG_g12b (h : ℕ) (Awin : ℝ) (P : ChowlaRegime → Prop) : Pr
               S16BaseScaleCap96_LH_gk h K R (flatDoorM A) →
                 P R))
 
-/-- **⟦H5 FORM AT `2^12`⟧ (def) — `V7RatedFormHG_g12b`.** `V7RatedFormHG` (:323) with the pin
+/-- **⟦H5 FORM AT `2^12`⟧ (def) — `V7RatedFormHG_g12b`.** `V7RatedFormHG` (:329) with the pin
 `838400 * 2 ^ 11 ↦ 838400 * 2 ^ 12` and the stride `a ≤ 1096 ↦ a ≤ 8103`; nothing else moves. -/
 def V7RatedFormHG_g12b (h : ℕ) (P : ChowlaRegime → Prop) (A₀ : ℝ) : Prop :=
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ),
@@ -296,7 +296,7 @@ def V7RatedFormHG_g12b (h : ℕ) (P : ChowlaRegime → Prop) (A₀ : ℝ) : Prop
 /-! ## §6 — the receipt predicate at `2^12` -/
 
 /-- **⟦THE RECEIPT PREDICATE AT `2^12`⟧ (def) — `MRTDoorReceiptSetG_g12b`.**
-`MRTDoorReceiptSetG` (:966) with the door's ceiling `837782 * 2 ^ 11 ↦ 837782 * 2 ^ 12`; the ε-pin
+`MRTDoorReceiptSetG` (:871) with the door's ceiling `837782 * 2 ^ 11 ↦ 837782 * 2 ^ 12`; the ε-pin
 equality and the count ride the slot unchanged. -/
 def MRTDoorReceiptSetG_g12b (h : ℕ) (Xi : XiFamily) (R : ChowlaRegime) : Prop :=
   R.eps = 1 / (500 * (h : ℚ)) ∧
@@ -349,7 +349,7 @@ theorem flat_roadExit_generic_h_g12b (h : ℕ) (hh : 0 < h) (_hh9 : Real.log (h 
   exact le_trans (hdoor H hlo hhi) hbudget
 
 /-- **⟦H1→H2 REPLAY AT `2^12`⟧ — `flat_capstone_generic_h_g12b`.** `flat_capstone_generic_h_g`
-(:377) at the `_g12b` forms and cap `≤ 9`.  BODY verbatim with the two cap-dependent suppliers at
+(:383) at the `_g12b` forms and cap `≤ 9`.  BODY verbatim with the two cap-dependent suppliers at
 their landed `_14` rungs, fed `log h ≤ 14` by weakening:
 `m4_closure_fuse_zero'_const_nonneg_H_L_gk_ceiling_kwide ↦ …_kwide_14`,
 `arc36_of_regime_h ↦ arc36_of_regime_h_14`.  `hδpin` is forwarded; the share table is
@@ -476,7 +476,7 @@ theorem flat_capstone_generic_h_g12b (h : ℕ) (hh : 0 < h) (hh9 : Real.log (h :
     linarith [hend, show 2 * Kc * (δ₀ / (8 * Kc)) = δ₀ / 4 by field_simp; ring]
 
 /-- **⟦H2→H3 REPLAY AT `2^12`⟧ — `flat_conditional_generic_h_g12b`.** `flat_conditional_generic_h_g`
-(:529) at the `_g12b` forms and cap `≤ 9`.  BODY verbatim with: ⟦THE `:556` WALL⟧ `hlogA` at
+(:511) at the `_g12b` forms and cap `≤ 9`.  BODY verbatim with: ⟦THE `:556` WALL⟧ `hlogA` at
 `log a ≤ 9` from `8103 ≤ exp 9` via `2.7182818283^9` (margin 0.084) and `haR : a ≤ 8103`, the four
 budget sites `harm'` · `hgb'` · `hsum` · `hprod` moving `− 7 ↦ − 9` together against
 `xceil_arm_split_mul_h_b9`'s `+ 9` (freeze §5.1 (e)); the slot-3 shift `+ 28 ↦ + 36` at
@@ -656,7 +656,7 @@ theorem flat_conditional_generic_h_g12b (h : ℕ) (hh : 0 < h) (hh9 : Real.log (
         s15_block_at_socketH_L_gk_b9 K hh hh9 hb (hHreg H hb.1 hb.2.1) hsel.blk))
     harith
 
-/-- **⟦H3→H4 REPLAY AT `2^12`⟧ — `flat_kswin_generic_h_g12b`.** `flat_kswin_generic_h_g` (:734) at
+/-- **⟦H3→H4 REPLAY AT `2^12`⟧ — `flat_kswin_generic_h_g12b`.** `flat_kswin_generic_h_g` (:696) at
 the `_g12b` forms and cap `≤ 9`.  BODY verbatim with the four cap-dependent suppliers at their
 twins: the spine head `s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_b9`,
 `flat_witFloor_eq_designBase_h_b9`, `s15_sel''_L_gk_witness_flat_bumped_win_h_g12b` (reads the
@@ -751,7 +751,7 @@ theorem flat_kswin_generic_h_g12b (h : ℕ) (hh : 0 < h) (hh9 : Real.log (h : �
         linarith)
       hblk hcof hcapsc)
 
-/-- **⟦H4→H5 REPLAY AT `2^12`⟧ — `flat_v7_generic_h_g12b`.** `flat_v7_generic_h_g` (:839) at the
+/-- **⟦H4→H5 REPLAY AT `2^12`⟧ — `flat_v7_generic_h_g12b`.** `flat_v7_generic_h_g` (:790) at the
 `_g12b` forms and cap `≤ 9`.  BODY verbatim with the two cap-dependent suppliers at their twins:
 `cofkR_cofactorSupply_L_gk_rated_h_b9` and `s16_baseScaleCap96_LH_at_klevF_b9`.  `hδpin` is
 forwarded only; the eight-arm design constant reads no pin. -/
@@ -832,7 +832,7 @@ theorem flat_v7_generic_h_g12b (h : ℕ) (hh : 0 < h) (hh9 : Real.log (h : ℝ) 
 
 /-! ## §8 — the door-head at `2^12` -/
 
-/-- **⟦THE DOOR-HEAD AT `2^12`⟧ — `flat_door_head_xceil_h_g12b`.** `flat_door_head_xceil_h_g` (:983)
+/-- **⟦THE DOOR-HEAD AT `2^12`⟧ — `flat_door_head_xceil_h_g12b`.** `flat_door_head_xceil_h_g` (:888)
 at `FlatHeadFormHG_g12b … (MRTDoorReceiptSetG_g12b h Xi)`, its unused cap binder at `≤ 9`.  BODY
 verbatim with the mint moved `2 ^ 11 ↦ 2 ^ 12` at its five sites (`hval` both sides, `hδ₀ge` at
 `838400 * 2 ^ 12`, `hδ₀le` at `837782 * 2 ^ 12`, the `refine` witness); `hnum`
@@ -940,7 +940,7 @@ theorem flat_chain_generic_h_g12b (h : ℕ) (hh : 0 < h) (hh9 : Real.log (h : �
           (flat_roadExit_generic_h_g12b h hh hh9 Xi harcXi P hhead)))) A₀
 
 /-- **⟦THE RECEIPT AT `h`, GENERIC SET, AT `2^12`⟧ — `mrtUniformityXiL2Set_holds_flat_floor_g12b`.**
-`mrtUniformityXiL2Set_holds_flat_floor_g` (:1092) with the cap `≤ 9`, the statement's stride
+`mrtUniformityXiL2Set_holds_flat_floor_g` (:978) with the cap `≤ 9`, the statement's stride
 `a ≤ 1096 ↦ a ≤ 8103` and ceiling `837782 * 2 ^ 11 ↦ 837782 * 2 ^ 12`.  BODY verbatim at
 `flat_chain_generic_h_g12b`, `MRTDoorReceiptSetG_g12b`, `flat_door_head_xceil_h_g12b`; the `a := 1`
 ε-probe stays `norm_num` (`1 ≤ 8103`); `flatDesignBase_loglog_le` is cap-free (census row 32). -/
@@ -983,7 +983,7 @@ theorem mrtUniformityXiL2Set_holds_flat_floor_g12b (h : ℕ) (hh : 0 < h)
   exact ⟨R, hReps, hHlo, hRg, hstride, hdes, hwin, hcountR, ρ, hρpos, hρle, hdoor⟩
 
 /-- **⟦THE NAMED LIFT⟧ — `mrtUniformityXiL2AffSet_holds_flat_floor_g12b`.**
-`mrtUniformityXiL2AffSet_holds_flat_floor_g` (:1155) with `hah7 ↦ hah9 : log (a·h) ≤ 9`, the
+`mrtUniformityXiL2AffSet_holds_flat_floor_g` (:1041) with `hah7 ↦ hah9 : log (a·h) ≤ 9`, the
 statement's `a' ≤ 1096 ↦ a' ≤ 8103` (council 2026-09-13 A② clause 2's named statement lift,
 realised as a twin at the bound the crown derives — freeze §3.0/§6) and the ceiling
 `837782 * 2 ^ 12`.  BODY verbatim: the Set floor twin at `k = a·h`, and
@@ -1015,7 +1015,7 @@ theorem mrtUniformityXiL2AffSet_holds_flat_floor_g12b (a b h : ℕ) (ha : 0 < a)
   exact_mod_cast bigXiAffD_card_le a b h _ H
 
 /-- **⟦THE CROWN AT `2^12`, CAP 9⟧ — `mrtUniformityXiL2AffW_holds_flat_stride_g12b`.**
-`mrtUniformityXiL2AffW_holds_flat_stride_g` (:1189) with `hah7 ↦ hah9` and the ceiling
+`mrtUniformityXiL2AffW_holds_flat_stride_g` (:1075) with `hah7 ↦ hah9` and the ceiling
 `837782 * 2 ^ 12` (the spelling `GradedAffHeadAt_g12b` and `log_chowla_aff_of_door_unslotted_g12b`'s
 `hcrown` read).  BODY verbatim with (census band 4 row 30): `a·h ≤ 1096 ↦ a·h ≤ 8103` via
 `h_le_8103_of_log_le_nine`, hence `a ≤ 8103`; `log a ≤ 9` into `loglog_mul_flatDesignBase_le_b9`;

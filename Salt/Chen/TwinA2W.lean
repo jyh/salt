@@ -706,7 +706,11 @@ the A₂ window — each at its own level `Qlev·⌈Dtot/p⌉`, the `twin_A2_per
   ·((1+ε)·log z/log w₀)·(Σ_{p ∈ Icc z y prime} 1/(p−1)) ≤ x/L¹⁰`.
 
 Both hold at the frozen operating point for `x ≥ x₀(B, C)` (GLU-2W discharges them after
-destructuring this existential, exactly as for `twinA1_hBV_W`). -/
+destructuring this existential, exactly as for `twinA1_hBV_W`).
+
+**⟦FREE CONSTANTS⟧** `∃ B C` stands after `x`, and a large `B` makes the level antecedent false, so
+this statement alone says nothing about the sum. The form with `∃ B C` outside the `∀ x` is
+`a12_hBV_A2` (`HeadlineW2.lean`). -/
 theorem twinA2_hBVagg_W (Qm a x z y Dtot P : ℕ) (ε Qlev : ℝ)
     (hP : Squarefree P) (hPodd : ∀ q ∈ P.primeFactors, 3 ≤ q)
     (hPz : ∀ q ∈ P.primeFactors, q < z)

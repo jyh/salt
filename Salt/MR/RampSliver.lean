@@ -59,7 +59,7 @@ is the one analytic ingredient with no unconditional in-corpus route:
   FULL sum to `K`; differencing two of them gives `ψ(a+H)−ψ(a)` bounded by the
   mismatched Chebyshev upper/lower constants (`≈5.4` vs `≈0.69`), yielding
   `(upper−lower)·a ≫ H`, not `C·H`.  FAILS.
-* `Chen.prime_count_Ioc_le` (`TripleCount.lean:118`) IS a sharp short-interval prime
+* `Chen.prime_count_Ioc_le` (`TripleCount.lean:125`) IS a sharp short-interval prime
   count, but it CARRIES A PNT HYPOTHESIS `|psiTot x − x| ≤ K·x/log x` (ζ-theory) —
   forbidden in Part 1 (`h5-v5-design.md` corner ledger: "No ζ-theory in Part 1").
 
@@ -116,7 +116,7 @@ theorem rampSliverMass_eq_zero_of_gap (g : ℕ → ℂ) {X h y : ℝ}
 /-- **The l-side elementary count.**  The number of window partners
 `l ∈ (⌊y⌋, ⌊y+y·h/X⌋]` is `≤ y·h/X + 1` (the interval has real length `y·h/X`,
 `= y·L^{-1/2}` in the regime). -/
-private lemma rampSliver_lcard_le {X h y : ℝ} (hy : (0 : ℝ) ≤ y) (hh : (0 : ℝ) ≤ h)
+lemma rampSliver_lcard_le {X h y : ℝ} (hy : (0 : ℝ) ≤ y) (hh : (0 : ℝ) ≤ h)
     (hX : (0 : ℝ) < X) :
     ((Finset.Ioc ⌊y⌋₊ ⌊y + y * h / X⌋₊).card : ℝ) ≤ y * h / X + 1 := by
   have hnn : (0 : ℝ) ≤ y + y * h / X := by positivity

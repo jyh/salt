@@ -518,7 +518,7 @@ blocked-drift × stratified-Gauss × χ-summed form; that re-cut is a wave-④ a
 wave's. -/
 
 /-- **THE PRICING AT THE WAVE'S COMPOSED GRADE, SPLIT** (`m4_wave_gradeGate_split`) — the twin
-of `m4_wave_gradeGate` (:369).  `M4Close.M4GradeGateSplit` at `3·(2·MS)`, from the absolute
+of `m4_wave_gradeGate` (:387).  `M4Close.M4GradeGateSplit` at `3·(2·MS)`, from the absolute
 pricing `6·MS H ≤ (δ₀/2)²` and the door's own two terms against the other half.
 
 `2 ≤ C` is gone with `C` itself: the halving is now arithmetic on the numeral `2`. -/
@@ -532,7 +532,7 @@ theorem m4_wave_gradeGate_split {R : ChowlaRegime} {δ₀ δ : ℝ} {MS : ℕ �
     (fun H hlo hhi => by have := hprice H hlo hhi; linarith) hrest
 
 /-- **THE M4 WAVE'S CLOSE, SPLIT** (`m4_wave_exit_split`) — the plain-α twin of
-`m4_wave_exit` (:410).
+`m4_wave_exit` (:428).
 
 ⟦THE REGISTER, split form⟧ — the landed six items with item 3 (`2 ≤ C`) DELETED and items 4
 and 5 re-cut against the constant:
@@ -568,7 +568,7 @@ theorem m4_wave_exit_split :
     (m4_wave_gradeGate_split hδ₀.le hprice hrest) (m4_blockMeanSq_of_rowMeanSq hrow)
 
 /-- **⟦THE RATIFIED TARGET REGISTER⟧ — `m4_wave_exit_sup_split`**, the twin of
-`m4_wave_exit_sup` (:467) and D-1 option (b) of the second-road freeze v2.
+`m4_wave_exit_sup` (:485) and D-1 option (b) of the second-road freeze v2.
 
 The same wave exit entered at B-2's carrier — `M4BlockMeanSqSup` → (§2) `M4SievedDoorSqSup` →
 (B-2's `m4_sievedDoorSq_of_sup_uniform`) `M4SievedDoorSq` →
@@ -621,7 +621,7 @@ exits (`m4_door_contradiction_of_blockMeanSq_gk` and its family).  `J` stays `2`
 capstone stones of §0 read no `G` and keep their landed names.
 -/
 
-/-- `M4BlockMeanSqSup` (:203), at the lever. -/
+/-- `M4BlockMeanSqSup` (:235), at the lever. -/
 def M4BlockMeanSqSup_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (Bblk : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ (b : ℤ) (q : ℕ), 0 < q → (q : ℝ) ≤ arcDen 12 H →
     ∀ i < k,
@@ -629,7 +629,7 @@ def M4BlockMeanSqSup_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (Bblk : ℕ →
           (subWindowSup (doorSievedCoeff_gk K M) H n ((b : ℝ) / (q : ℝ))) ^ 2
         ≤ Bblk H * (H : ℝ) ^ 2 * (doorLadder R.x H (i + 1) : ℝ)
 
-/-- `m4_cover_assembly_sup` (:216), at the lever. -/
+/-- `m4_cover_assembly_sup` (:248), at the lever. -/
 theorem m4_cover_assembly_sup_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime} {M k : ℕ} {δ : ℝ}
     {Bblk : ℕ → ℝ}
     (hgates : M4DoorGates_gk K Cg R M k δ) (hB0 : ∀ H : ℕ, 0 ≤ Bblk H)
@@ -653,7 +653,7 @@ theorem m4_cover_assembly_sup_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime} {M k : 
   have hB : (0 : ℝ) ≤ 3 * Bblk H := by have := hB0 H; linarith
   nlinarith [mul_nonneg hB (sq_nonneg ((H : ℕ) : ℝ)), sq_nonneg ((H : ℕ) : ℝ)]
 
-/-- `m4_blockMeanSqSup_trivial` (:242), at the lever. -/
+/-- `m4_blockMeanSqSup_trivial` (:274), at the lever. -/
 theorem m4_blockMeanSqSup_trivial_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) :
     M4BlockMeanSqSup_gk K R M k (fun _ => 1) := by
   intro H _ hhi b q _ _ i _
@@ -680,7 +680,7 @@ theorem m4_blockMeanSqSup_trivial_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) :
   have hpos := doorLadder_pos hxH (i + 1)
   nlinarith
 
-/-- `M4RowMeanSq` (:311), at the lever. -/
+/-- `M4RowMeanSq` (:337), at the lever. -/
 def M4RowMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (MS : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ α : ℝ, NearRatTight (arcDen 12 H) H α → ∀ i < k,
     1 / (doorLadder R.x H (i + 1) : ℝ)
@@ -691,7 +691,7 @@ def M4RowMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (MS : ℕ → ℝ) :
                       (doorLadder R.x H (i + 1) : ℝ)) y (H : ℝ)‖ ^ 2)
       ≤ MS H
 
-/-- `m4_blockMeanSq_of_rowMeanSq` (:326), at the lever. -/
+/-- `m4_blockMeanSq_of_rowMeanSq` (:352), at the lever. -/
 theorem m4_blockMeanSq_of_rowMeanSq_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} {MS : ℕ → ℝ}
     (hrow : M4RowMeanSq_gk K R M k MS) :
     M4BlockMeanSq_gk K R M k (fun H => 2 * MS H) := by
@@ -713,7 +713,7 @@ theorem m4_blockMeanSq_of_rowMeanSq_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} 
   rw [heq] at hflat
   exact hflat
 
-/-- `m4_wave_exit` (:410), at the lever. -/
+/-- `m4_wave_exit` (:428), at the lever. -/
 theorem m4_wave_exit_gk (K : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ : ℝ), 1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
       ∀ (C : ℝ), 2 ≤ C → ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),
@@ -733,7 +733,7 @@ theorem m4_wave_exit_gk (K : ℕ) :
   exact hR δ (fun H => 2 * MS H) M k hgates (m4_blockGrade_nonneg hMS0)
     (m4_wave_gradeGate hC hprice hrest) (m4_blockMeanSq_of_rowMeanSq_gk K hrow)
 
-/-- `m4_wave_False` (:431), at the lever. -/
+/-- `m4_wave_False` (:449), at the lever. -/
 theorem m4_wave_False_gk (K : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ : ℝ), 1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
       ∀ (C : ℝ), 2 ≤ C → ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),
@@ -753,7 +753,7 @@ theorem m4_wave_False_gk (K : ℕ) :
   exact hR δ (fun H => 2 * MS H) M k hgates (m4_blockGrade_nonneg hMS0)
     (m4_wave_gradeGate hC hprice hrest) (m4_blockMeanSq_of_rowMeanSq_gk K hrow)
 
-/-- `m4_wave_exit_sup` (:467), at the lever. -/
+/-- `m4_wave_exit_sup` (:485), at the lever. -/
 theorem m4_wave_exit_sup_gk (K : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ : ℝ), 1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
       ∀ (C : ℝ), 0 ≤ C → ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),
@@ -775,7 +775,7 @@ theorem m4_wave_exit_sup_gk (K : ℕ) :
     (m4_sievedDoorSq_of_sup_uniform_gk K (fun H => by have := hB0 H; linarith) hdrift
       (m4_cover_assembly_sup_gk K hgates hB0 hblk))
 
-/-- `m4_wave_exit_split` (:533), at the lever. -/
+/-- `m4_wave_exit_split` (:551), at the lever. -/
 theorem m4_wave_exit_split_gk (K : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ : ℝ), 1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
       ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),
@@ -795,7 +795,7 @@ theorem m4_wave_exit_split_gk (K : ℕ) :
   exact hR δ (fun H => 2 * MS H) M k hgates (m4_blockGrade_nonneg hMS0)
     (m4_wave_gradeGate_split hδ₀.le hprice hrest) (m4_blockMeanSq_of_rowMeanSq_gk K hrow)
 
-/-- `m4_wave_exit_sup_split` (:576), at the lever. -/
+/-- `m4_wave_exit_sup_split` (:594), at the lever. -/
 theorem m4_wave_exit_sup_split_gk (K : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ : ℝ), 1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
       ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),

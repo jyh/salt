@@ -374,35 +374,14 @@ private lemma d5_weight_gates {X h T Xd Q1 : ℝ} (hh4 : 4 ≤ h) (hX0 : 0 < X)
       linarith
     rw [hid]; linarith
 
-/-- The row's five summands weigh independently. -/
-private lemma d5_row_weigh {w Sq A B C D s a b c d : ℝ}
-    (hS : w * Sq ≤ s) (hA : w * A ≤ a) (hB : w * B ≤ b) (hC : w * C ≤ c) (hD : w * D ≤ d) :
-    w * (Sq + (A + B + C) + D) ≤ s + (a + b + c) + d := by
-  have h : w * (Sq + (A + B + C) + D) = w * Sq + (w * A + w * B + w * C) + w * D := by ring
-  rw [h]; linarith
-
-/-- The level-1 summand: the weight meets the `T`-carrying factor at the `9`-gate. -/
-private lemma d5_level1_weigh {w Hq Lq R Pq Br : ℝ}
-    (hHL : 0 ≤ 2 * (Hq * Lq + 1)) (hPq : 0 ≤ Pq) (hBr : 0 ≤ Br) (hR9 : w * R ≤ 9) :
-    w * (2 * (Hq * Lq + 1) * R * Pq * Br) ≤ 18 * (Hq * Lq + 1) * Pq * Br := by
-  have hid : w * (2 * (Hq * Lq + 1) * R * Pq * Br)
-      = (2 * (Hq * Lq + 1) * Pq * Br) * (w * R) := by ring
-  have h0 : (0 : ℝ) ≤ 2 * (Hq * Lq + 1) * Pq * Br := by positivity
-  rw [hid]
-  linarith only [mul_le_mul_of_nonneg_left hR9 h0]
-
 /-- **⟦THE ONE NUMERAL THAT MOVES⟧** the Lemma-12 summand at the FOUR-row exit, weighed at the
 `3`-gate: `960·3 = 2880` in place of the three-row chain's `480·3 = 1440`.  The debit is
 carried in `m4MrowChiEnd`, never absorbed. -/
-private lemma d5_term3_weigh {w R Z : ℝ} (hZ : 0 ≤ Z) (hR : w * R ≤ 3) :
+lemma d5_term3_weigh {w R Z : ℝ} (hZ : 0 ≤ Z) (hR : w * R ≤ 3) :
     w * (960 * R * Z) ≤ 2880 * Z := by
   have hid : w * (960 * R * Z) = 960 * Z * (w * R) := by ring
   rw [hid]
   linarith [mul_le_mul_of_nonneg_left hR (mul_nonneg (by norm_num : (0 : ℝ) ≤ 960) hZ)]
-
-/-- The ball leg passes the weighting untouched (`w ≤ 1`). -/
-private lemma d5_ball_weigh {w S : ℝ} (hw1 : w ≤ 1) :
-    w * (8 * S ^ 2) ≤ 8 * S ^ 2 := by nlinarith only [hw1, sq_nonneg S]
 
 /-- **THE PER-`χ` ROW NUMBER, STRICT/FUSED** (`m4MrowChiEnd`).  `M4RowsChi.m4MrowChi` with
 the Lemma-12 summand at the FOUR-row exit's weighed prefactor `2880` (that chain's `1440`
@@ -493,8 +472,8 @@ theorem m4_rowChi_weighed_end {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ 
     linarith [m4_rowsSum_nonneg (A := A) (G := G) (Jb := Jb) (Xd := Xd) (H1 := H1) hXd1 hH1]
   have hZ0 : (0 : ℝ) ≤ (Real.log X) ^ (-theta293 + ε) := Real.rpow_nonneg hL0 _
   unfold m4MrowChiEnd
-  exact d5_row_weigh (d5_ball_weigh hw1)
-    (d5_level1_weigh hHL0 hPq0 hBr0 hg9)
+  exact m4_row_weigh (m4_ball_weigh hw1)
+    (m4_level1_weigh hHL0 hPq0 hBr0 hg9)
     (a2_term2_weigh hCt hY0 hg244) (d5_term3_weigh hRS0 hg3) (a2_term4_weigh hZ0 hg32)
 
 /-! ## §5 — THE DELIVERABLE: the `hrowsSum` slot, per character, STRICT/FUSED
@@ -868,7 +847,7 @@ the ⟦PROVISIONAL⟧ tag below is DISCHARGED: these three are the canonical min
 back into `M4Assembly` is a one-commit maestro decision, not an executor's; nothing
 downstream is missing either way.
 
-⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_end` (:824) was banked BLOCKED on
+⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_end` (:794) was banked BLOCKED on
 `M4Assembly.DoorFuseFrame_gk` and `M4Assembly.m4_chiFreeRowSq_sum_at_door_gk`.  Both exist
 now, and the twin is landed in `§GK.wire` below — one `exact`, as predicted.
 (`DoorFuseFrame` moves ONLY through its `gRows` field, `ThmA2.a2RowsSum M Xd`; its `gP1`
@@ -1091,7 +1070,7 @@ with those names substituted.  `hK : K ≤ 1.7·10⁸` is the slot supplier's fr
 condition, inherited. -/
 
 /-- **⟦ITEM 11⟧ AT THE ASSEMBLY WIRE, AT THE LEVER** —
-`m4_chiSummedFreeRow_of_doorAssembly_end` (:824). -/
+`m4_chiSummedFreeRow_of_doorAssembly_end` (:794). -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_end_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Ct Cp : ℝ, 0 < Ct ∧ 0 < Cp ∧
       ∀ (R : ChowlaRegime) (M : ℕ) (C₁ M₀ ε : ℕ → ℝ) (RSbig : ℕ → ℕ → ℝ)

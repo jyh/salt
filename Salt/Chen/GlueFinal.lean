@@ -121,7 +121,7 @@ private lemma floor_ge_half {t : ℝ} (h2 : 2 ≤ t) : t / 2 ≤ (⌊t⌋₊ : �
   linarith
 
 /-- `exp e ≤ x^c` whenever `e ≤ c·log x` (`x > 0`). -/
-private lemma exp_le_rpow {x c e : ℝ} (hx : 0 < x) (h : e ≤ c * Real.log x) :
+lemma exp_le_rpow {x c e : ℝ} (hx : 0 < x) (h : e ≤ c * Real.log x) :
     Real.exp e ≤ x ^ c := by
   rw [Real.rpow_def_of_pos hx]
   exact Real.exp_le_exp.mpr (h.trans_eq (mul_comm c (Real.log x)))

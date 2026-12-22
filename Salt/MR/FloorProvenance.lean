@@ -11,7 +11,7 @@ import Salt.MR.HExit
 
 **The repair of `flags.md`'s "hfloor's seam-datum provenance" entry (2026-07-25,
 GRADE-REF UNASSIGNED-2).**  The prop-A3 column's floor binder — byte-for-byte
-`Prop1Assembly:409`, `HExit:1465`, `HalaszHead:455`, `AnnHead:306`… —
+`Prop1Assembly:409`, `HExit:1472`, `HalaszHead:426`, `AnnHead:306`… —
 
   `(1/32)·loglog X ≤ M_range (seamCoeff (ellLin g) (fun _ => 1) t₀) X T`
 
@@ -37,7 +37,7 @@ lands the chain that actually connects them, with every price in the open.
    `logloglog_two_X_nonneg`), and its `(1/16)` branch numeral is frozen, so it cannot be
    re-run with slack.  The gap is the HALVING: `dist_split_A4` pays a factor `2` to move a
    floor from `f` onto a windowed factor `fg_J`.  **On this column the window is the TRIVIAL
-   indicator, so no halving is owed** — `seamCoeff_trivial_dist_eq` (`HalaszHead:375`) is an
+   indicator, so no halving is owed** — `seamCoeff_trivial_dist_eq` (`HalaszHead:346`) is an
    EXACT identity, not an inequality.  The repair therefore re-runs the frozen stone's own
    components (`dist_one_floor_pow` → `dist_recenter_sq` → `recenter_sq_floor`) one level
    down, where the recentring output `(1/16)loglog X − δ` has a full factor-2 of room above
@@ -94,19 +94,6 @@ namespace Salt.MR
 Verbatim re-derivations of `PropA3Core`'s private helpers (`private` there, so unreachable
 across files).  The statements are byte-identical to the originals. -/
 
-/-- The numeric anchor `e^e ≤ 2X + 16` for `X ≥ e` (verbatim `PropA3Core.expexp_le_two_X`). -/
-private lemma fp_expexp_le_two_X {X : ℝ} (hX : Real.exp 1 ≤ X) :
-    Real.exp (Real.exp 1) ≤ 2 * X + 16 := by
-  have he1u : Real.exp 1 < 2.7182818286 := Real.exp_one_lt_d9
-  have he1l : (2.7182818283 : ℝ) < Real.exp 1 := Real.exp_one_gt_d9
-  have hX' : (2.7182818283 : ℝ) < X := lt_of_lt_of_le he1l hX
-  have hexp3eq : Real.exp 3 = Real.exp 1 ^ 3 := by
-    rw [show (3 : ℝ) = 1 + 1 + 1 by norm_num, Real.exp_add, Real.exp_add]; ring
-  have hexp3lt : Real.exp 3 < 2.7182818286 ^ 3 := by rw [hexp3eq]; gcongr
-  have hee : Real.exp (Real.exp 1) ≤ Real.exp 3 := Real.exp_le_exp.mpr (by linarith)
-  have hpow : (2.7182818286 : ℝ) ^ 3 < 21 := by norm_num
-  linarith [hee, hexp3lt, hpow, hX']
-
 /-- `logloglog(2X+16) ≥ 0` for `X ≥ e` (verbatim `PropA3Core.logloglog_two_X_nonneg`) — what
 makes the in-statement `−5·logloglog(2X+16)` a genuine downward correction. -/
 private lemma fp_logloglog_two_X_nonneg {X : ℝ} (hX : Real.exp 1 ≤ X) :
@@ -114,26 +101,10 @@ private lemma fp_logloglog_two_X_nonneg {X : ℝ} (hX : Real.exp 1 ≤ X) :
   have hXpos : 0 < X := lt_of_lt_of_le (Real.exp_pos 1) hX
   have hlogpos : 0 < Real.log (2 * X + 16) := Real.log_pos (by linarith)
   have h1 : Real.exp 1 ≤ Real.log (2 * X + 16) :=
-    (Real.le_log_iff_exp_le (by linarith)).mpr (fp_expexp_le_two_X hX)
+    (Real.le_log_iff_exp_le (by linarith)).mpr (expexp_le_two_X hX)
   have h2 : (1 : ℝ) ≤ Real.log (Real.log (2 * X + 16)) :=
     (Real.le_log_iff_exp_le hlogpos).mpr h1
   exact Real.log_nonneg h2
-
-/-- Monotonicity of the triple log on `0 ≤ b ≤ X` (verbatim
-`PropA3Core.logloglog_mono_of_le`). -/
-private lemma fp_logloglog_mono_of_le {b X : ℝ} (hb : 0 ≤ b) (hbX : b ≤ X) :
-    Real.log (Real.log (Real.log (b + 16)))
-      ≤ Real.log (Real.log (Real.log (2 * X + 16))) := by
-  have hX0 : 0 ≤ X := le_trans hb hbX
-  have hb16 : (0 : ℝ) < b + 16 := by linarith
-  have h2X : b + 16 ≤ 2 * X + 16 := by linarith
-  have hlog1 : Real.log (b + 16) ≤ Real.log (2 * X + 16) := Real.log_le_log hb16 h2X
-  have hlogb_gt1 : (1 : ℝ) < Real.log (b + 16) := by
-    have hexp : Real.exp 1 < b + 16 := by have := Real.exp_one_lt_d9; linarith
-    exact (Real.lt_log_iff_exp_lt (by linarith)).mpr hexp
-  have hll1 : Real.log (Real.log (b + 16)) ≤ Real.log (Real.log (2 * X + 16)) :=
-    Real.log_le_log (by linarith) hlog1
-  exact Real.log_le_log (Real.log_pos hlogb_gt1) hll1
 
 /-! ## §1 — the constant-datum floor, made height-uniform -/
 
@@ -165,7 +136,7 @@ theorem dist_one_floor_uniform :
     have hκ := loglog_height_le (Q := 1) (by norm_num) hX
       (show |b| ≤ 1 * X by rw [one_mul]; exact hbX)
     rw [← hκdef] at hκ
-    have hmono3 := fp_logloglog_mono_of_le (abs_nonneg b) hbX
+    have hmono3 := logloglog_mono_of_le (abs_nonneg b) hbX
     linarith [hd, hκ, hmono3, le_max_left Cfloor 0]
 
 /-! ## §2 — F-1: the per-`t` seam floor from the ball cap
@@ -347,7 +318,7 @@ theorem cap_gate_satisfiable {X : ℝ} (hX : Real.exp 1 ≤ X) :
 /-- **F-3 — THE COLUMN'S BINDER (`Mrange_seam_floor_column`).**  `Mrange_seam_floor_of_cap` at
 the column's datum `f = ellLin g` (1-bounded by `ellLin_norm_le_one` from the corpus-standard
 PRIME bound on `g`).  The conclusion is the prop-A3 column's `hfloor` binder BYTE-FOR-BYTE
-(`Prop1Assembly:409`, `HExit:1465`, `HalaszHead:455`, `AnnHead:306/343/401/…`):
+(`Prop1Assembly:409`, `HExit:1472`, `HalaszHead:426`, `AnnHead:306/343/401/…`):
 
   `(1 / 32) * Real.log (Real.log X) ≤ M_range (seamCoeff (ellLin g) (fun _ => 1) t₀) X T`.
 

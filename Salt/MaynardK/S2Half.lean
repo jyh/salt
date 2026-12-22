@@ -11,7 +11,7 @@ import Salt.Maynard.LevelConsume
 
 `Salt.Twelve.S2mW_ge_compatMain_theta_uniform` with the level `3999/4000 → 1/2`:
 `lod_error_pow_theta → lod_error_pow` and `range_haircut_mono_theta → range_haircut_mono`
-(`LevelConsume.lean:33/272`), the BV-strength inputs. k-generic as before.
+(`LevelConsume.lean:37/277`), the BV-strength inputs. k-generic as before.
 -/
 
 namespace Salt.MaynardK

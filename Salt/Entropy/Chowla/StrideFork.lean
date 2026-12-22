@@ -258,13 +258,6 @@ theorem affOffset_spec {a b h H : ℕ} [NeZero H] (hdvd : a ∣ H) (η : ℕ) :
 
 /-! ## F1-C — the fibre bounds (`ShiftFork` T2 at a translated target) -/
 
-/-- **F1-C0a (class A, a copy).**  `ShiftFork.lean:151-156` `dvd_of_coprime_factor`, VERBATIM
-(private there; the fibre lemma below needs it). -/
-private lemma dvd_of_coprime_factor_aff {d a' b' v : ℕ} (hd : 0 < d)
-    (hcop : Nat.Coprime b' a') (hdvd : d * b' ∣ d * a' * v) : b' ∣ v := by
-  rw [mul_assoc] at hdvd
-  exact hcop.dvd_of_dvd_mul_left ((mul_dvd_mul_iff_left hd.ne').mp hdvd)
-
 /-- **F1-C0b (class A, a copy).**  `ShiftFork.lean:158-178` `val_dvd_of_mul_eq_zero`, VERBATIM
 (uses `dvd_of_coprime_factor_aff` in place of the private original). -/
 private lemma val_dvd_of_mul_eq_zero_aff {H : ℕ} [NeZero H] (h : ℕ) {z : ZMod H}
@@ -280,7 +273,7 @@ private lemma val_dvd_of_mul_eq_zero_aff {H : ℕ} [NeZero H] (h : ℕ) {z : ZMo
     Nat.mul_div_cancel' (Nat.gcd_dvd_right h H)
   have hh : Nat.gcd h H * (h / Nat.gcd h H) = h :=
     Nat.mul_div_cancel' (Nat.gcd_dvd_left h H)
-  refine dvd_of_coprime_factor_aff (d := Nat.gcd h H) hdpos
+  refine dvd_of_coprime_factor (d := Nat.gcd h H) hdpos
     ((Nat.coprime_div_gcd_div_gcd hdpos).symm) ?_
   rw [hH, hh]
   exact hdvd
@@ -621,7 +614,7 @@ theorem mrtUniformityXiH_eq_xiAff_one_zero (h : ℕ) (R : ChowlaRegime) (hR1 : R
     exact hk
 
 /-- **F1-D4 (class B) — the `(1, 0)` compat for the `L²` door.**  As F1-D3 with
-`MRTUniformityXiL2H` (`ShiftFork.lean:538`). -/
+`MRTUniformityXiL2H` (`ShiftFork.lean:545`). -/
 theorem mrtUniformityXiL2H_eq_xiL2Aff_one_zero (h : ℕ) (R : ChowlaRegime) (hR1 : R.a = 1)
     (ρ : ℝ) :
     MRTUniformityXiL2H h R ρ
@@ -648,7 +641,7 @@ theorem mrtUniformityXiL2H_eq_xiL2Aff_one_zero (h : ℕ) (R : ChowlaRegime) (hR1
     exact hk
 
 /-- **F1-D5 (class B) — THE `L¹` SEAM AT `(a, b, h)`, THE TRIPWIRE.**  The clone of
-`contradiction_of_mrtDoorXiH` (`ShiftFork.lean:338-376`) with the set and the measure swapped:
+`contradiction_of_mrtDoorXiH` (`ShiftFork.lean:345-383`) with the set and the measure swapped:
 `c₀ε ≤ Σ_{ξ∈Ξ^{aff}}(1/H)∫‖…‖ ≤ Σ(1/H)(δH) = card·δ ≤ K·δ < c₀ε`.  The termwise step fires
 the door at `ξ` and must land on the goal's summand; with the door at the untwisted
 `−ξ.val/H` the two are the same term and the `calc` closes.  Copy the landed body verbatim
@@ -687,7 +680,7 @@ theorem contradiction_of_mrtDoorXiAff (h : ℕ) (R : ChowlaRegimeAff) {δ c₀ �
   linarith [h1, hcard, hsmall]
 
 /-- **F1-D6 (class A) — THE `L²` SEAM AT `(a, b, h)`.**  The clone of
-`contradiction_of_mrtDoorXiL2H` (`ShiftFork.lean:572-582`): `have hd := hdoor H hlo hhi;
+`contradiction_of_mrtDoorXiL2H` (`ShiftFork.lean:579-589`): `have hd := hdoor H hlo hhi;
 linarith`.  No `K`, no `|Ξ| ≤ K`: the door's grade `ρ` is already the total over the set. -/
 theorem contradiction_of_mrtDoorXiL2Aff (h : ℕ) (R : ChowlaRegimeAff) {ρ c₀ ε : ℝ} {H : ℕ}
     [NeZero H] (hlo : R.Hlo ≤ H) (hhi : H ≤ R.Hhi)

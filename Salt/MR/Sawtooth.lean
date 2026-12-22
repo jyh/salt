@@ -634,7 +634,7 @@ the even/odd split this campaign runs on. -/
 on `(0,1)`, stated as a limit of partial sums: conditionally convergent, so deliberately NOT a
 `tsum`.
 
-Template: `tendsto_sum_sin_div_nat` (:358), step for step, with `re` for `im` — EXCEPT step 4,
+Template: `tendsto_sum_sin_div_nat` (:399), step for step, with `re` for `im` — EXCEPT step 4,
 which is *shorter* here. The sine proof must compute an **argument** (polar form, then
 `arg_mul_cos_add_sin_mul_I` with two `nlinarith` side goals); `Complex.log_re` gives
 `log ‖1 − z‖` directly, and `‖1 − z‖ = 2 sin (πx)` is the already-landed `norm_one_sub_exp`. -/

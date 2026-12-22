@@ -117,7 +117,7 @@ R.a * R.Hlo / a`, `a := a`, every other field VERBATIM.  Field by field:
 new fields do — no cast lemma needed); `hω`, `heps`, `heps1`, `hC0`, `hHlohi`-free fields copy.
 `ha := ha`.  `hHlo : a ≤ R.a*R.Hlo/a` from `hloM` and `ha1096` (`omega`).  `hHlo_floor := hloM`.
 `hcoprime : (a : ℚ) ≤ eps²·(R.a*R.Hlo/a)/2` — from `hlo4` cast to `ℚ`: `4·⌈1/ε⌉₊⁴ ≤ Hlo'` gives
-`4 ≤ ε²·Hlo'·ε²·⌈1/ε⌉₊²/…`; the builders' shared script (`RegimeParam.lean:323-330`, `h4le :
+`4 ≤ ε²·Hlo'·ε²·⌈1/ε⌉₊²/…`; the builders' shared script (`RegimeParam.lean:312-319`, `h4le :
 4 ≤ eps²·Hlo`) yields `2 ≤ eps²·Hlo'/2 · (1/ε²)`… — simplest: from `hlo4`, `(1/ε)⁴ ≤ ⌈1/ε⌉₊⁴ ≤
 Hlo'/4`, so `ε²·Hlo'/2 ≥ 2/ε² ≥ 2·500² = 500000 ≥ 1096 ≥ a` using `heps500` (`nlinarith` after
 `one_div_le` at `ε ≤ 1/500`).  `hPNTwindow : √Hlo' ≤ ε²·Hlo'/2` — `regime_eps_window_facts`'s second
@@ -435,7 +435,7 @@ theorem mrtUniformityXiL2AffW_one_zero_eq (h : ℕ) (R : ChowlaRegime) (hR1 : R.
 
 /-- **F3-P13 (class A, a private copy).**  `ChowlaFailure.lean:40`'s `logMeasure_integral_eq`,
 which is `private` to its module and was copied verbatim as `logMeasure_integral_eq_aff` in
-`StrideFork.lean:99` — ALSO private there.  Copy the 12-line body a third time (its proof is
+`StrideFork.lean:112` — ALSO private there.  Copy the 12-line body a third time (its proof is
 `f`-generic: `logMeasure` is a scaled finite sum of Dirac masses). -/
 private theorem logMeasure_integral_eq_pair (f : ℕ → ℝ) (x ω : ℕ) :
     ∫ n, f n ∂(logMeasure x ω)

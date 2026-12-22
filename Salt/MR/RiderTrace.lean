@@ -82,8 +82,8 @@ socket's real need `T₀ ≤ Tann`.  Its SHARP sibling `capfloor_T0_Tann_sharp` 
 the kernel and asks only `T₀ ≤ e^{√H/2}` — at the flat design base `H ≥ ⌈e^{e^{3.2A}}⌉` that is
 `T₀ ≤ e^{e^{e^{3.2A}/2}/2}`, i.e. about `10^{10^{225}}` at the design floor `A = 162`, which
 clears the corpus's own floor `e^{e^{1251}}` by two whole exponential levels.  So the rider is a
-MIS-SIZED NUMERAL, not a wall — the same genre as the band lane's `log C ≤ 40` against a true
-value of `22 661`.  The repair is therefore:
+MIS-SIZED NUMERAL, not a wall — the same genre as the band lane's `log C ≤ 40` against a traced
+value of `22 661` or more (witness ERRATA W10).  The repair is therefore:
 
 (a) rethread `capfloor_T0_Tann_sharp` for `capfloor_T0_Tann` and restate the rider in its
 `A`-windowed form through the six hops that carry it (`s13CapFloor_all_L_gk`,
@@ -250,24 +250,6 @@ open scoped LSeries.notation
 `T₁ = max 3 (max M E)` with `M` the region's own threshold — so both bounds survive.
 Body verbatim from `HalaszPrimesCore.lean:599`. -/
 
-/-- **`D₃` monotonicity** — a verbatim copy of `HalaszPrimesCore`'s `private logD3_mono`
-(:548), which the replayed body below needs and which `private` keeps out of reach. -/
-private lemma riderTrace_logD3_mono {t₁ t₂ : ℝ} (h1 : Real.exp 1 < t₁) (h12 : t₁ ≤ t₂) :
-    (Real.log t₁) ^ ((3 : ℝ) / 4) * (Real.log (Real.log t₁)) ^ (3 : ℕ)
-      ≤ (Real.log t₂) ^ ((3 : ℝ) / 4) * (Real.log (Real.log t₂)) ^ (3 : ℕ) := by
-  have ht1pos : 0 < t₁ := lt_trans (Real.exp_pos 1) h1
-  have hlog1 : 1 < Real.log t₁ := by
-    rw [← Real.log_exp 1]; exact Real.log_lt_log (Real.exp_pos 1) h1
-  have hlog12 : Real.log t₁ ≤ Real.log t₂ := Real.log_le_log ht1pos h12
-  have hll1 : 0 < Real.log (Real.log t₁) := Real.log_pos hlog1
-  have hll12 : Real.log (Real.log t₁) ≤ Real.log (Real.log t₂) :=
-    Real.log_le_log (by linarith) hlog12
-  have hbase : (Real.log t₁) ^ ((3 : ℝ) / 4) ≤ (Real.log t₂) ^ ((3 : ℝ) / 4) :=
-    Real.rpow_le_rpow (by linarith) hlog12 (by norm_num)
-  have hll3 : (Real.log (Real.log t₁)) ^ (3 : ℕ) ≤ (Real.log (Real.log t₂)) ^ (3 : ℕ) :=
-    pow_le_pow_left₀ hll1.le hll12 3
-  exact mul_le_mul hbase hll3 (by positivity) (Real.rpow_nonneg (by linarith) _)
-
 /-- **⟦ZFREE-RECT, BOTH BOUNDS⟧** `rect_zero_free_margin` with `1/10^9 ≤ c_vk` and
 `e^{e^{1100}} ≤ T₁` carried.  Body verbatim. -/
 theorem rect_zero_free_margin_bounded :
@@ -331,7 +313,7 @@ theorem rect_zero_free_margin_bounded :
       have h3 : Real.exp 1 < 3 := lt_trans Real.exp_one_lt_d9 (by norm_num)
       exact lt_of_lt_of_le h3 (le_trans hM3 hcase)
     have hreg := hregion ρ hρ0 hcase
-    have hmono := riderTrace_logD3_mono hργ hρim
+    have hmono := logD3_mono hργ hρim
     have hden_ρ_pos : 0 < (Real.log |ρ.im|) ^ ((3 : ℝ) / 4)
         * (Real.log (Real.log |ρ.im|)) ^ (3 : ℕ) := by
       have hlρ : 1 < Real.log |ρ.im| := by

@@ -406,7 +406,7 @@ Its negation is the minor-arc bound in `fourier_split` and `fourier_split_sq` (a
 `StrideCircle`'s twist, through `mem_xiEta`); `ShiftFork.bigXi_eq_bigXiH_one` identifies it with
 the `h = 1` member of the `h`-family's set, and `Salt/MR/BigXiArc.lean` carries the public
 copy. -/
-private lemma mem_bigXi {eps : ℚ} {H : ℕ} [NeZero H] {ξ : ZMod H} :
+lemma mem_bigXi {eps : ℚ} {H : ℕ} [NeZero H] {ξ : ZMod H} :
     ξ ∈ bigXi eps H ↔
       (eps : ℝ) ^ 2 / Real.log (H : ℝ) ≤ ‖expSum eps H (-(ξ.val : ℝ) / (H : ℝ))‖ := by
   unfold bigXi
@@ -1511,7 +1511,7 @@ from the L¹ core, and it differs by exactly the L² normaliser.
 the statement is FALSE at `H = 1`, not merely unproven.
 
 ✅ **CONSUMED AS OF 2026-09-01, ONE LAYER OUT.**  The `bigXiH`-facing wrapper
-`circle_method_estimate_sq_h` (`ShiftFork.lean:432`) restates this core, and
+`circle_method_estimate_sq_h` (`ShiftFork.lean:442`) restates this core, and
 `log_chowla_two_shell_xi_sq_h` (`Theorem23Shell.lean:388`) consumes THAT.  The wrapper still
 belongs on the `ShiftFork` side and this file still may not name it (that module imports this
 one, so naming its objects here would be an import cycle — the same fence

@@ -15,7 +15,7 @@ The last stone of the MRT §4 port (`docs/exploration/s9-freeze-0726.md`,
 
 1. **`δ := doorGrade R.Hlo`, PINNED** (§2).  The head consumes ONE `δ` for the
    whole window range `[R.Hlo, R.Hhi]`; MRT delivers a per-`H` grade.  The pin
-   is the grade at the FLOOR, and `doorGrade_anti` (`DoorFloor.lean:125`) is the
+   is the grade at the FLOOR, and `doorGrade_anti` (`DoorFloor.lean:145`) is the
    transfer: `doorGrade H ≤ doorGrade R.Hlo` for every `H ≥ R.Hlo`.  Positivity
    comes off the regime's own `hHlo_floor` (`4·10⁶ ≤ R.Hlo`, so `2 ≤ R.Hlo`),
    never off a numeral chosen to fit.
@@ -30,14 +30,14 @@ The last stone of the MRT §4 port (`docs/exploration/s9-freeze-0726.md`,
    The gate is stated SYMBOLICALLY — `C_MRT` is a parameter, never a numeral —
    and is discharged from a plain scale demand `C_MRT² ≤ log H`
    (`mrtGate_of_sq_le`, the genre of `log_scale_threshold`/`regime_hthr_of_scale`
-   at `DoorFloor.lean:180/200`: `log L ≤ L` absorbed by one half-power of `L`).
+   at `DoorFloor.lean:200/220`: `log L ≤ L` absorbed by one half-power of `L`).
    The scale demand transfers UP the window range for free (`log` is monotone),
    which is `mrtGate_transfer`; a floor `H0scale C_MRT = ⌈exp(C_MRT²)⌉₊`, in the
    `H0door` genre, makes it a regime-floor demand.
 
 3. **The `∀ξ`-outside preservation** (§4–§5).  The per-`(H, α)` bound is
    weakened to the pin (`absWindowBound_le_pin`) and handed to M4-0's adapter
-   `mrtUniformityXi_of_absWindowBound_twelve` (`M4Window.lean:267`) unchanged.
+   `mrtUniformityXi_of_absWindowBound_twelve` (`M4Window.lean:268`) unchanged.
    The `∀ ξ` of `MRTUniformityXi` (`MRTDoor.lean`) stays OUTSIDE the
    integral throughout: nothing in this file introduces a `sup`, and the only
    `intro` over `ξ` is the adapter's own.  `MRTDoor` lives in
@@ -63,14 +63,14 @@ the exit path is closed here.
 ## Two seams recorded
 
 * **The coefficient spelling.**  M4-0's adapter speaks `lamCoeff`
-  (`M4Window.lean:73`); the M4 sieve/mean-square chain speaks `liouvilleC`
+  (`M4Window.lean:74`); the M4 sieve/mean-square chain speaks `liouvilleC`
   (`M4Residue.lean:91`).  Both are the `ℤ→ℂ` cast of
   `ArithmeticFunction.liouville`, so they are `rfl`-equal —
   `lamCoeff_eq_liouvilleC` — and `integral_absWindowSum_lamCoeff_eq` transports
   the door integrand.  No `congr` gymnastics is needed; the bridge is recorded
   so the two names are never re-derived apart.
 * **Binder order at the head.**  `budget_head_grade_closed_g`
-  (`DoorFloor.lean:276`) takes `U1floor`/`g` BEFORE its `∃ ε`, but the arc floor
+  (`DoorFloor.lean:296`) takes `U1floor`/`g` BEFORE its `∃ ε`, but the arc floor
   `H₀` of `mrtUniformityXi_of_absWindowBound_twelve` is produced FROM `ε`.  The
   socket therefore fires `log_chowla_two_budget_head_g` directly (whose
   `∀ extraFloor U1floor g` sits after `∃ ε δ₀`, exactly the acyclic shape the
@@ -92,7 +92,7 @@ open Salt.Entropy.Chowla
 
 /-! ## §1 — the coefficient bridge (`lamCoeff` vs `liouvilleC`) -/
 
-/-- **The spelling bridge.**  `lamCoeff` (`M4Window.lean:73`, the adapter's
+/-- **The spelling bridge.**  `lamCoeff` (`M4Window.lean:74`, the adapter's
 coefficient) and `liouvilleC` (`M4Residue.lean:91`, the mean-square chain's) are
 the same `ℤ→ℂ` cast of `ArithmeticFunction.liouville`; the type ascription in
 `liouvilleC` is a no-op, so the two elaborate to the same term. -/
@@ -167,7 +167,7 @@ private lemma rpow_three_halves {L : ℝ} (hL : 0 < L) : L ^ (3 / 2 : ℝ) = L *
   rw [h, Real.rpow_one, ← Real.sqrt_eq_rpow]
 
 /-- **The gate's arithmetic, at the raised floor** (genre: `log_scale_threshold`,
-`DoorFloor.lean:180`).  A plain scale demand `C² ≤ log H` discharges the gate:
+`DoorFloor.lean:200`).  A plain scale demand `C² ≤ log H` discharges the gate:
 `log L ≤ L` costs nothing, and the remaining `C·L ≤ L^{3/2} = L·√L` is
 `C ≤ √L`. -/
 theorem mrtGate_of_sq_le {C : ℝ} {H : ℕ} (hC : 0 ≤ C) (hL : 0 < Real.log (H : ℝ))
@@ -188,7 +188,7 @@ theorem mrtGate_of_sq_le {C : ℝ} {H : ℕ} (hC : 0 ≤ C) (hL : 0 < Real.log (
   rw [rpow_three_halves hL]
   linarith
 
-/-- **The gate floor** `⌈exp(C²)⌉₊`, in the `H0door` genre (`DoorFloor.lean:86`):
+/-- **The gate floor** `⌈exp(C²)⌉₊`, in the `H0door` genre (`DoorFloor.lean:106`):
 the least window length at which the scale demand `C² ≤ log H` holds.  SHAPE, NOT
 NUMERAL — it is never evaluated, only compared. -/
 def H0scale (C : ℝ) : ℕ := ⌈Real.exp (C ^ 2)⌉₊
@@ -198,7 +198,7 @@ theorem H0scale_pos (C : ℝ) : 0 < H0scale C :=
   Nat.ceil_pos.mpr (Real.exp_pos _)
 
 /-- **The defining property of `H0scale`**: above the floor the scale demand
-holds (mirrors `log_ge_of_H0door_le`, `DoorFloor.lean:136`). -/
+holds (mirrors `log_ge_of_H0door_le`, `DoorFloor.lean:156`). -/
 theorem sq_le_log_of_H0scale_le {C : ℝ} {H : ℕ} (h : H0scale C ≤ H) :
     C ^ 2 ≤ Real.log (H : ℝ) := by
   have hcast : ((H0scale C : ℕ) : ℝ) ≤ (H : ℝ) := by exact_mod_cast h
@@ -252,7 +252,7 @@ theorem mrtDeliveredGrade_le_pin (R : ChowlaRegime) {C : ℝ} {H : ℕ} (hC : 0 
 /-- **The `hbd` weakening.**  The per-`(H, α)` M4 bound, delivered at MRT's own
 per-`H` grade, weakened to the single pinned `δ = doorGrade R.Hlo`.  Binder shape
 is byte-matched to `mrtUniformityXi_of_absWindowBound`'s `hbd`
-(`M4Window.lean:246–248`): `∀ H, ∀ [NeZero H], R.Hlo ≤ H → H ≤ R.Hhi → ∀ α, …`,
+(`M4Window.lean:247–249`): `∀ H, ∀ [NeZero H], R.Hlo ≤ H → H ≤ R.Hhi → ∀ α, …`,
 with `α` OUTSIDE the integral and no `sup` anywhere. -/
 theorem absWindowBound_le_pin (R : ChowlaRegime) (C : ℝ) {B₅ : ℝ} (hC : 0 ≤ C)
     (hgate : C ^ 2 ≤ Real.log (R.Hlo : ℝ))

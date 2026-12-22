@@ -752,7 +752,7 @@ theorem m4_socket_discharged_capwired_ws_hoisted_perBlock_split_graded (hMmu : M
 
 The hoist page at `G := s13GK K M` (`GLever`), `(K : ℕ)` first.
 
-⟦THE ONE ARITHMETIC RE-DERIVATION ON THIS PAGE⟧ `s11_calE_door_two` (:485) becomes
+⟦THE ONE ARITHMETIC RE-DERIVATION ON THIS PAGE⟧ `s11_calE_door_two` (:481) becomes
 `calE (Adoor M) (s13GK K M) 2 = 12288 · 2^K · M · Adoor M` — the lever's factor comes straight
 out of `GLever.calE_gk_two`.  It propagates to exactly two places: `s11_log_calQK_door_two_gk`
 (`log 𝒬₂ = 49152 · 2^K · M² · Adoor M · log 2`) and, through the window-mass ratio,
@@ -761,29 +761,29 @@ of `49152^{1.05}`.  **The `M`-slope is UNCHANGED at `M^{2.1}`** — the lever co
 not one exponent, so `S11HoistGrade`'s absorption against `M^{2.501}` survives verbatim.
 
 ⟦LEVEL 1 IS K-INVARIANT — THREE STATEMENTS KEEP THEIR LANDED NAMES⟧ `s11_log_calP_door_one`
-(:496), `s11_calP_door_geR` (:501) and `s11_windowMass_c_le` (:510) read the ladder ONLY at
+(:492), `s11_calP_door_geR` (:497) and `s11_windowMass_c_le` (:506) read the ladder ONLY at
 level 1, where `calE A G 1 = A` does not see `G`.  They are reused VERBATIM below through the
 transport `GLever.calP_gk_one_eq`; the levered `log 𝒫₁` is `M4ArithZero.log_calP_door_one_gk`,
-already landed.  `s11_one_le_rpow_M` (:573) is `G`-free.
+already landed.  `s11_one_le_rpow_M` (:569) is `G`-free.
 
 ⚠ ⟦THE BINDER SHADOW⟧ every terminal on this page binds a REAL `K` — ⟦C3⟧'s margined-floor
 constant inside `DoorArithFrameRho`.  It is ALPHA-RENAMED to `Kar` so the lever's `(K : ℕ)`
 can go first.  The four terminals also carry `hK : K ≤ 1.7·10⁸`, from
 `M4RowsChiZero.m4_hrowsSlot_at_door_zero_gk`. -/
 
-/-- `s11_calE_door_two` (:485), at the lever — ⟦THE RE-DERIVATION⟧
+/-- `s11_calE_door_two` (:481), at the lever — ⟦THE RE-DERIVATION⟧
 `e₂ = 12288·2^K·M·Adoor M`. -/
 theorem s11_calE_door_two_gk (K M : ℕ) :
     calE (Adoor M) (s13GK K M) 2 = 12288 * 2 ^ K * M * Adoor M := by
   rw [calE_gk_two, s11_calE_door_two]; ring
 
-/-- `s11_log_calQK_door_two` (:490), at the lever — `log 𝒬₂ = 49152·2^K·M²·Adoor M·log 2`. -/
+/-- `s11_log_calQK_door_two` (:486), at the lever — `log 𝒬₂ = 49152·2^K·M²·Adoor M·log 2`. -/
 theorem s11_log_calQK_door_two_gk (K M : ℕ) :
     Real.log ((calQK (Adoor M) (s13GK K M) M 2 : ℕ) : ℝ)
       = 49152 * 2 ^ K * (M : ℝ) ^ 2 * ((Adoor M : ℕ) : ℝ) * Real.log 2 := by
   rw [calQK, s11_calE_door_two_gk]; push_cast; rw [Real.log_pow]; push_cast; ring
 
-/-- `s11_windowMassConst_door_le` (:523), at the lever.  The ratio `log 𝒬₂ / log 𝒫₁` is
+/-- `s11_windowMassConst_door_le` (:519), at the lever.  The ratio `log 𝒬₂ / log 𝒫₁` is
 EXACTLY `49152·2^K·M²`, so the lever's whole cost to the band constant is the absolute factor
 `2^{1.05K}`; the `M`-slope stays `M^{2.1}`.
 
@@ -971,7 +971,7 @@ theorem m4_hband_at_door_slot_hoisted_gk (K : ℕ) (hMmu : MmuChiRate) (Aexp : �
   exact hband q χ M (A + s) (2 * (A + s)) rfl hD.X400 (by omega) le_rfl hD.C₁_one
     hD.x₀_le h16 hD.qfit hcovP hcovQ hD.gHalf hD.gO1 hD.gWin hD.grade hD.err
 
-/-- `m4_socket_discharged_fused_hoisted` (:92), at the lever. -/
+/-- `m4_socket_discharged_fused_hoisted` (:90), at the lever. -/
 theorem m4_socket_discharged_fused_hoisted_gk (K : ℕ) (hK : K ≤ 170000000)
     (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ Ct : ℝ, 0 < Ct ∧
@@ -1030,7 +1030,7 @@ theorem m4_socket_discharged_fused_hoisted_gk (K : ℕ) (hK : K ≤ 170000000)
 
 set_option maxHeartbeats 1000000 in
 -- The statement re-elaborates the cap-wired terminal's full binder list (same cause as §3).
-/-- `m4_socket_discharged_capwired_ws_hoisted` (:158), at the lever. -/
+/-- `m4_socket_discharged_capwired_ws_hoisted` (:156), at the lever. -/
 theorem m4_socket_discharged_capwired_ws_hoisted_gk (K : ℕ) (hK : K ≤ 170000000)
     (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ Ct Cq cs T₀ Kq Ks : ℝ,
@@ -1093,7 +1093,7 @@ theorem m4_socket_discharged_capwired_ws_hoisted_gk (K : ℕ) (hK : K ≤ 170000
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §3.
-/-- `m4_socket_discharged_capwired_ws_hoisted_perBlock` (:227), at the lever. -/
+/-- `m4_socket_discharged_capwired_ws_hoisted_perBlock` (:225), at the lever. -/
 theorem m4_socket_discharged_capwired_ws_hoisted_perBlock_gk (K : ℕ) (hK : K ≤ 170000000)
     (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ Ct Cq cs T₀ Kq Ks : ℝ,
@@ -1154,7 +1154,7 @@ theorem m4_socket_discharged_capwired_ws_hoisted_perBlock_gk (K : ℕ) (hK : K �
   exact ⟨Xd, P, Q, Mr, Jb, b, cf, VJ, V, Lr, η, εd, Rbd, CR, KS, E, EP2,
     hrest (m4_capE_at_door_gk K hws)⟩
 
-/-- `m4_hband_at_door_slot_split` (:307), at the lever. -/
+/-- `m4_hband_at_door_slot_split` (:305), at the lever. -/
 theorem m4_hband_at_door_slot_split_gk (K : ℕ) (hMmu : MmuChiRate) (Aexp : ℝ)
     (hAexp : 0 < Aexp) :
     ∃ x₀ : ℕ, ∀ (M : ℕ), 1 ≤ M →
@@ -1186,7 +1186,7 @@ theorem m4_hband_at_door_slot_split_gk (K : ℕ) (hMmu : MmuChiRate) (Aexp : ℝ
   exact hband q χ M (A + s) (2 * (A + s)) rfl hD.X400 (by omega) le_rfl hD.C₁_one
     hD.x₀_le h16 hD.qfit hcovP hcovQ hD.gHalf hD.gO1 hD.gWin hD.grade hD.err
 
-/-- `m4_socket_discharged_fused_split` (:341), at the lever. -/
+/-- `m4_socket_discharged_fused_split` (:337), at the lever. -/
 theorem m4_socket_discharged_fused_split_gk (K : ℕ) (hK : K ≤ 170000000) (hMmu : MmuChiRate)
     (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Ct : ℝ) (x₀ : ℕ), 0 < Ct ∧
@@ -1246,7 +1246,7 @@ theorem m4_socket_discharged_fused_split_gk (K : ℕ) (hK : K ≤ 170000000) (hM
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §3/§4.
-/-- `m4_socket_discharged_capwired_ws_hoisted_perBlock_split` (:402), at the lever. -/
+/-- `m4_socket_discharged_capwired_ws_hoisted_perBlock_split` (:398), at the lever. -/
 theorem m4_socket_discharged_capwired_ws_hoisted_perBlock_split_gk (K : ℕ)
     (hK : K ≤ 170000000) (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Ct Cq cs T₀ Kq Ks : ℝ) (x₀ : ℕ),
@@ -1307,7 +1307,7 @@ theorem m4_socket_discharged_capwired_ws_hoisted_perBlock_split_gk (K : ℕ)
   exact ⟨Xd, P, Q, Mr, Jb, b, cf, VJ, V, Lr, η, εd, Rbd, CR, KS, E, EP2,
     hrest (m4_capE_at_door_gk K hws)⟩
 
-/-- `m4_hband_at_door_slot_split_graded` (:582), at the lever — ⟦THE SEPARATION POINT⟧.  The
+/-- `m4_hband_at_door_slot_split_graded` (:578), at the lever — ⟦THE SEPARATION POINT⟧.  The
 `M`-slope is UNCHANGED (`M^{2.1}`).
 
 ⟦LEVEL2-PROD, 2026-07-31 — THE RE-WITNESS⟧ the `∃`-witness for `Cb` is now the PER-BLOCK
@@ -1375,7 +1375,7 @@ theorem m4_hband_at_door_slot_split_graded_gk (K : ℕ) (hMmu : MmuChiRate) (Aex
     exact hband q χ M (A + s) (2 * (A + s)) rfl hD.X400 (by omega) le_rfl hD.C₁_one
       hD.x₀_le h16 hD.qfit hcovP hcovQ hcovB hD.gHalf hD.gO1 hD.gWin hD.grade hD.err
 
-/-- `m4_socket_discharged_fused_split_graded` (:634), at the lever. -/
+/-- `m4_socket_discharged_fused_split_graded` (:628), at the lever. -/
 theorem m4_socket_discharged_fused_split_graded_gk (K : ℕ) (hK : K ≤ 170000000)
     (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Ct Cb : ℝ) (x₀ : ℕ), 0 < Ct ∧ 0 < Cb ∧
@@ -1436,7 +1436,7 @@ theorem m4_socket_discharged_fused_split_graded_gk (K : ℕ) (hK : K ≤ 1700000
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §3/§4/§5.
-/-- `m4_socket_discharged_capwired_ws_hoisted_perBlock_split_graded` (:697), at the lever —
+/-- `m4_socket_discharged_capwired_ws_hoisted_perBlock_split_graded` (:691), at the lever —
 the terminal `S11HoistGrade`'s levered absorption and the S12 twin consume. -/
 theorem m4_socket_discharged_capwired_ws_hoisted_perBlock_split_graded_gk (K : ℕ)
     (hK : K ≤ 170000000) (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0 < Aexp) :

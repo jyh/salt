@@ -27,11 +27,11 @@ the geometric tail `∑ e^{−i} ≤ 1/(1 − e^{−1}) ≤ 2`.
 
 ## The `σb`-free continuity re-cut
 
-`Lemma7EF`'s continuity chain is `private`, so §"Continuity helpers" re-cuts the pieces the B3
-envelope needs. The one deliberate difference is recorded there: that chain's
-`0 < σb + 1` hypothesis is used only to discharge `ContinuousOn.rpow_const`'s side goal by
-`Or.inr`, and on `[3,∞)` the base is `≥ 3 ≠ 0`, so `Or.inl` discharges it with NO hypothesis on
-`σb` — which is what `continuousOn_efEnvelopeB3_ceilFun`'s frozen binder list allows.
+`Lemma7EF`'s continuity chain is `private` but for `cont_log_comp`, so §"Continuity helpers"
+re-cuts the other pieces the B3 envelope needs. The one deliberate difference is recorded there:
+that chain's `0 < σb + 1` hypothesis is used only to discharge `ContinuousOn.rpow_const`'s side
+goal by `Or.inr`, and on `[3,∞)` the base is `≥ 3 ≠ 0`, so `Or.inl` discharges it with NO
+hypothesis on `σb` — which is what `continuousOn_efEnvelopeB3_ceilFun`'s frozen binder list allows.
 -/
 
 open Complex DirichletCharacter ArithmeticFunction Filter Set MeasureTheory
@@ -467,25 +467,19 @@ theorem efEnvelopeB3_nonneg {q : ℕ} {β₀ bceil σa σb u : ℝ} {m : ℕ} (h
 
 /-! ### Continuity helpers
 
-`Lemma7EF`'s own continuity chain is `private`, so the pieces the B3 envelope needs are
-re-cut here.  The one deliberate difference: `cont_efShiftBound` there carries a
-`0 < σb + 1` hypothesis used only to discharge `ContinuousOn.rpow_const`'s side goal by
-`Or.inr`; on `[3,∞)` the base is `≥ 3 ≠ 0`, so `Or.inl` discharges it with no hypothesis
-on `σb` at all — which is what the B3 statement's binder list allows. -/
+`Lemma7EF`'s own continuity chain is `private` but for `cont_log_comp` (used from there),
+so the other pieces the B3 envelope needs are re-cut here.  The one deliberate difference:
+`cont_efShiftBound` there carries a `0 < σb + 1` hypothesis used only to discharge
+`ContinuousOn.rpow_const`'s side goal by `Or.inr`; on `[3,∞)` the base is `≥ 3 ≠ 0`, so
+`Or.inl` discharges it with no hypothesis on `σb` at all — which is what the B3 statement's
+binder list allows. -/
 
-/-- `x ↦ log (g x)` is continuous on `s` when `g` is continuous on `s` (`hg`) and never vanishes
-there (`h0`): `Real.continuousOn_log.comp` — the B3 re-cut of `Lemma7EF`'s private
-`cont_log_comp`. -/
-private lemma contB3_log_comp {s : Set ℝ} {g : ℝ → ℝ} (hg : ContinuousOn g s)
-    (h0 : ∀ x ∈ s, g x ≠ 0) : ContinuousOn (fun x => Real.log (g x)) s :=
-  Real.continuousOn_log.comp hg (fun x hx => by simpa using h0 x hx)
-
-/-- `u ↦ log(q·u)` is continuous on `[3, ∞)` for `2 ≤ q` (`hq`): `contB3_log_comp`, with
+/-- `u ↦ log(q·u)` is continuous on `[3, ∞)` for `2 ≤ q` (`hq`): `cont_log_comp`, with
 `q · u > 0` there. -/
 private lemma contB3_logqu {q : ℕ} (hq : 2 ≤ q) :
     ContinuousOn (fun u : ℝ => Real.log ((q : ℝ) * u)) (Set.Ici (3 : ℝ)) := by
   have hq0 : (0 : ℝ) < (q : ℝ) := by linarith [show (2 : ℝ) ≤ (q : ℝ) by exact_mod_cast hq]
-  refine contB3_log_comp (continuousOn_const.mul continuousOn_id) (fun u hu => ?_)
+  refine cont_log_comp (continuousOn_const.mul continuousOn_id) (fun u hu => ?_)
   have h3 : (3 : ℝ) ≤ u := hu
   exact ne_of_gt (by positivity)
 
@@ -517,19 +511,19 @@ private lemma contB3_efH {q : ℕ} (hq : 2 ≤ q) :
   positivity
 
 /-- `u ↦ log(q · (T₀(u) + a))` is continuous on `[3, ∞)` for `2 ≤ q` (`hq`) and `0 ≤ a` (`ha`):
-`contB3_log_comp` over `contB3_efT0`, the argument positive since `2 ≤ T₀(u)`
+`cont_log_comp` over `contB3_efT0`, the argument positive since `2 ≤ T₀(u)`
 (`two_le_efT0`). -/
 private lemma contB3_logQT {q : ℕ} (hq : 2 ≤ q) (a : ℝ) (ha : 0 ≤ a) :
     ContinuousOn (fun u : ℝ => Real.log ((q : ℝ) * (efT0 q u + a))) (Set.Ici (3 : ℝ)) := by
   have hq2 : (2 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq
-  refine contB3_log_comp (continuousOn_const.mul ((contB3_efT0 hq).add continuousOn_const))
+  refine cont_log_comp (continuousOn_const.mul ((contB3_efT0 hq).add continuousOn_const))
     (fun u hu => ne_of_gt ?_)
   have h1 : (2 : ℝ) ≤ efT0 q u := two_le_efT0 hq hu
   nlinarith only [h1, ha, hq2, (Nat.cast_nonneg _ : 0 ≤ ↑q), (Nat.cast_nonneg _ : 0 ≤ ↑q)]
 
 /-- `u ↦ efShiftB q (T₀(u)) σa σb` is continuous on `[3, ∞)` for `2 ≤ q` (`hq`): both factors of
 the edge constant are continuous in `u` through `T₀(u)` (`contB3_efT0`), `log(q · (T₀(u) + 5))`
-(`contB3_logQT`) and the outer logarithm (`contB3_log_comp`, its argument positive by
+(`contB3_logQT`) and the outer logarithm (`cont_log_comp`, its argument positive by
 `two_le_efT0`); `σa`, `σb` are constants and need no hypothesis. -/
 private lemma contB3_efShiftB {q : ℕ} (hq : 2 ≤ q) {σa σb : ℝ} :
     ContinuousOn (fun u : ℝ => efShiftB q (efT0 q u) σa σb) (Set.Ici (3 : ℝ)) := by
@@ -547,7 +541,7 @@ private lemma contB3_efShiftB {q : ℕ} (hq : 2 ≤ q) {σa σb : ℝ} :
   have hfac2 : ContinuousOn (fun u : ℝ =>
       Real.log (4 * (5 * (5 + efT0 q u) * Real.sqrt q * (1 + Real.log q))))
       (Set.Ici (3 : ℝ)) := by
-    refine contB3_log_comp (continuousOn_const.mul (((continuousOn_const.mul
+    refine cont_log_comp (continuousOn_const.mul (((continuousOn_const.mul
       (continuousOn_const.add (contB3_efT0 hq))).mul continuousOn_const).mul
       continuousOn_const)) (fun u hu => ne_of_gt ?_)
     have h1 : (2 : ℝ) ≤ efT0 q u := two_le_efT0 hq hu
@@ -569,7 +563,7 @@ private lemma contB3_efShiftBound {q : ℕ} (hq : 2 ≤ q) {σa σb : ℝ}
     (hφ3 : ∀ u ∈ Set.Ici (3 : ℝ), 3 ≤ φ u) :
     ContinuousOn (fun u : ℝ => efShiftBound q (efT0 q u) σa σb (φ u)) (Set.Ici (3 : ℝ)) := by
   have hlogφ : ContinuousOn (fun u : ℝ => Real.log (φ u)) (Set.Ici (3 : ℝ)) :=
-    contB3_log_comp hφ (fun u hu => ne_of_gt (by linarith [hφ3 u hu]))
+    cont_log_comp hφ (fun u hu => ne_of_gt (by linarith [hφ3 u hu]))
   have hlogφ0 : ∀ u ∈ Set.Ici (3 : ℝ), Real.log (φ u) ≠ 0 := by
     intro u hu
     have h3 := hφ3 u hu
@@ -618,7 +612,7 @@ theorem continuousOn_efEnvelopeB3_ceilFun {q : ℕ} (hq : 2 ≤ q) {β₀ : ℝ}
   have hA : ContinuousOn (fun u : ℝ => (efH q u + 1) * Real.log (u + efH q u))
       (Set.Ici (3 : ℝ)) :=
     ((contB3_efH hq).add continuousOn_const).mul
-      (contB3_log_comp hφ2 (fun u hu => ne_of_gt (by linarith [hφ23 u hu])))
+      (cont_log_comp hφ2 (fun u hu => ne_of_gt (by linarith [hφ23 u hu])))
   have hBd : ContinuousOn (fun u : ℝ => (efShiftBound q (efT0 q u) σa σb u
       + efShiftBound q (efT0 q u) σa σb (u + efH q u)) / efH q u) (Set.Ici (3 : ℝ)) :=
     ContinuousOn.div ((contB3_efShiftBound hq (continuousOn_id (α := ℝ)) (fun u hu => hu)).add
@@ -628,7 +622,7 @@ theorem continuousOn_efEnvelopeB3_ceilFun {q : ℕ} (hq : 2 ≤ q) {β₀ : ℝ}
     continuousOn_const.mul ((contB3_efH hq).mul
       (hid.rpow_const (fun u hu => Or.inl (hne0 u hu))))
   have hlogid : ContinuousOn (fun u : ℝ => Real.log u) (Set.Ici (3 : ℝ)) :=
-    contB3_log_comp hid hne0
+    cont_log_comp hid hne0
   have hexpo : ContinuousOn (fun u : ℝ => -((1 - B u) * Real.log u) / 4) (Set.Ici (3 : ℝ)) :=
     ContinuousOn.div_const (((continuousOn_const.sub hB).mul hlogid).neg) 4
   have hshell : ContinuousOn (fun u : ℝ => efShellRow q (B u) u) (Set.Ici (3 : ℝ)) := by

@@ -30,7 +30,8 @@ THE BASELINE  .prose-lean-baseline, one accepted-debt claim per line: claim-sha1
   shrinks the file and cannot be un-shrunk.
 
 THE LEDGERS  .prose-lean-ledgers, one path prefix per line: working logs that are public in the repo.
-  Their claim sentences are COUNTED beside the verdict and NOT gated. Lean docstrings are the same tier.
+  Their claim sentences are COUNTED beside the verdict and NOT gated. Lean docstring claim sentences are
+  GATED (since lexicon epoch 3, below), as a carrier's are.
 
 REFUSALS (each printed with its class):
   UNREAD           a claim sentence with no record and no baseline line
@@ -38,6 +39,9 @@ REFUSALS (each printed with its class):
   STALE-STATEMENT  a record whose stmt-sha12 is no longer the declaration's text (the Lean moved)
   STALE-CLAIM      a record whose claim-sha12 matches no sentence in its path (the prose moved)
   SELF-READ        reader empty, or equal to author (case-insensitive)
+  DUP-LINE         a record byte-identical to an earlier line (the later copy is refused; the first is checked)
+  DUP-ID           a record whose id is already on an earlier, different row (both rows are still checked); a
+                   half-replaced pair of copies lands here, where without this arm both copies read clean
   BAD-RECORD       a malformed line
   STALE-BASELINE   a baseline line whose sentence is gone
 
@@ -52,7 +56,7 @@ DECLARED LIMITS (printed beside every verdict):
   * it checks that a statement is NAMED and UNCHANGED since the read, never that it is the RIGHT one;
   * the shape lexicon is fixed and was read off the census it is calibrated on; a claim in other words
     is not seen; a sentence the splitter cuts differently hashes differently;
-  * ledgers and Lean docstrings are counted, not gated;
+  * ledgers are counted, not gated (Lean docstrings are gated since epoch 3);
   * "a machine-checked result" is not decidable from prose; carrier + shape is a proxy;
   * a TeX sentence's own \\src{...} tag and a glued alltt listing are NOT matched for claim words (they cite;
     the hash still includes them), but a \\section, \\paragraph or \\item glued to a sentence IS: its words count
@@ -1004,11 +1008,20 @@ def scan(root):
     reads = load_tsv(repo, READS_FILE, 8)
     base = load_tsv(repo, BASELINE_FILE, 3)
     read_keys, base_keys, over = set(), set(), set()
+    seen_line, seen_id = {}, {}
     for i, cols, line in reads:
         if cols is None:
             findings.append((READS_FILE, i, "BAD-RECORD", f"expected 8 TAB columns: {line[:120]}"))
             continue
         rid, path, csha, decl, ssha, author, reader, date = cols
+        if line in seen_line:                       # row 455: one read is one row; a second copy is a second spend
+            findings.append((READS_FILE, i, "DUP-LINE", f"{rid}: byte-identical to line {seen_line[line]} -- delete this copy"))
+            continue
+        seen_line[line] = i
+        if rid in seen_id:                          # checked, not skipped: the row is still read below on its own merits
+            findings.append((READS_FILE, i, "DUP-ID", f"{rid}: the id is already on line {seen_id[rid]}, a different row -- "
+                             "give this read its own id, or make the two rows one"))
+        seen_id.setdefault(rid, i)
         if not re.fullmatch(r"\d{4}-\d\d-\d\d", date):
             findings.append((READS_FILE, i, "BAD-RECORD", f"{rid}: date {date!r} is not YYYY-MM-DD"))
             continue
@@ -1184,7 +1197,8 @@ def limits(stats, ledgers):
         "(CI on a pull_request); a direct push to the default branch is NOT diffed, and branch protection is what closes that",
         f"  also a claim in a headline carrier: {EXTRA_DECLARED}; a RESULTS.md is a headline carrier from epoch 2; a bare 'machine-checked' in a working doc outside a headline carrier is NOT a claim, by design",
         "  A PR THAT TOUCHES check_prose_lean.py RUNS ITS OWN CHECKER IN CI, so the ratchet cannot bind a change to the checker itself: "
-        "such a PR is reviewed by its diff, and the five repos' copies stay ONE blob",
+        "such a PR is reviewed by its diff. The copies are NOT one blob: at the forge on 2026-12-09, six repos (salt, saltworks, "
+        "saltbench, x86lean, jas, jas-spec) carried this file in four different blobs, so a change to one copy reaches no other",
         "  A BASELINE ROW LICENSES EVERY COPY of its sentence in that file (it keys on path + hash): a baselined sentence copied elsewhere in "
         "its own file stays green, with or without a migration; and TeX that never renders (\\iffalse, a comment environment) counts as prose, "
         "because only % comments are stripped. Both are older than the migration arm and are declared here, not fixed here",
@@ -1295,8 +1309,10 @@ def _git_free_self_test(body):
         os.makedirs(victim)
         with open(os.path.join(victim, "precious.txt"), "w", encoding="utf-8") as fh:
             fh.write("the victim's one file\n")
+        # gc.auto / maintenance.auto OFF: a commit otherwise starts `git maintenance run --auto --detach`, whose
+        # objects/maintenance.lock can outlive the commit and be read by `before` (a false victim red, 2026-12-04).
         g = ["git", "-C", victim, "-c", "user.name=victim", "-c", "user.email=victim@example.invalid",
-             "-c", "commit.gpgsign=false"]
+             "-c", "commit.gpgsign=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false"]
         for a in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "the victim's only commit"]):
             r = subprocess.run(g + a, env=clean, capture_output=True)
             if r.returncode != 0:
@@ -1411,6 +1427,11 @@ def _self_test(scratch):
     expect("prose moved", prose_moved, ["STALE-CLAIM", "UNREAD"])
     expect("bad record", {**base, READS_FILE: "r1\tonly-two\n"}, ["BAD-RECORD", "UNREAD"])
     expect("bad date", {**base, READS_FILE: allrecs.replace("2026-10-20", "yesterday", 1)}, ["BAD-RECORD", "UNREAD"])
+    # ---- ONE READ, ONE ROW (row 455): a byte-identical copy, and one id on two different rows (a half-replaced pair)
+    r1 = rec("r1", "papers/main.tex", sent_weakest)
+    expect("dup line", {**base, READS_FILE: allrecs + r1}, ["DUP-LINE"])
+    expect("dup id, half-replaced pair", {**base, READS_FILE: allrecs + r1.replace("\treader-b\t", "\treader-c\t")}, ["DUP-ID"])
+    expect("dup id, two sentences", {**base, READS_FILE: allrecs + rec("r1", "papers/main.tex", sent_strong)}, ["DUP-ID"])
     # ---- THE BODY CUT (row 265): a definition's BODY is in its hash, a theorem's PROOF is not. Each arm a mutant.
     DEFS = ("def F (n : Nat) : Prop :=\n  n = n\n\n"
             "structure S where\n  a : Nat\n\n"
@@ -1671,8 +1692,9 @@ def _self_test(scratch):
     if got != ["BASELINE-GROWN"]:
         fails.append(f"A5b a duplicate row (one license spent twice) must be refused: {got}")
     arms += 1
-    if not any("TOUCHES check_prose_lean.py" in x for x in limits({"carriers": 0, "claims": 0, "read": 0, "baselined": 0, "ledger_files": 0, "ledger_claims": 0, "docstring_claims": 0}, [])):
-        fails.append("A4 the limits line must say a PR touching the checker is reviewed by its diff")
+    if not any("TOUCHES check_prose_lean.py" in x and "reviewed by its diff" in x and "NOT one blob" in x and "reaches no other" in x
+               for x in limits({"carriers": 0, "claims": 0, "read": 0, "baselined": 0, "ledger_files": 0, "ledger_claims": 0, "docstring_claims": 0}, [])):
+        fails.append("A4 the limits line must say a PR touching the checker is reviewed by its diff and that its copies are not one blob")
     # systems' A6 and A7 (blob 820e3b8ee95a FAIL): a bare copy of a migrated piece must not ride in on the migration
     bare = cb
     a6 = texf(ca + " \\src{docs/X.md 1b} " + cb + "\n\n" + bare)

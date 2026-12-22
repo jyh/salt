@@ -314,7 +314,11 @@ operating point `D = x^{1/2−ε'}`, `x` large; see `docs/blueprints/flags.md`, 
 
 The split (`rosserRemainder_le_split`), the two BV endpoint sums (`dispDisc_filtered_le_Icc` +
 BV), and the conversion sum (`convSum_le` + `sum_inv_totient_le_Winv` + `vratio_prod_le`) are all
-proved in full. -/
+proved in full.
+
+**⟦FREE CONSTANTS⟧** `∃ B C` stands after `x`, and a large `B` makes the level antecedent false, so
+this statement alone says nothing about the remainder. For the W-sieve mirror `twinA1_hBV_W`,
+the form with `∃ B C` outside the `∀ x` is `a12_hBV_A1` (`HeadlineW2.lean`). -/
 theorem twinA1_hBV (x z D P : ℕ) (ε Q : ℝ)
     (hP : Squarefree P) (hPodd : ∀ p ∈ P.primeFactors, 3 ≤ p)
     (hPz : ∀ p ∈ P.primeFactors, p < z)

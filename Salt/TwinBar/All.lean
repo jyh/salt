@@ -173,7 +173,7 @@ respect to the widened relation is a weaker hypothesis on `Φ` (since `SieveAgre
 → SieveAgree`), and `parity_wall_corr` delivers the per-`x` cap at `s₋ x`.  The
 eventual form `parity_wall_corr_stable` quantifies over every `B₂`, which makes its
 hypothesis equivalent to `SieveAgree`-tolerance, so it is a restatement of
-`parity_wall_unconditional` (corrected 2026-10-25).
+`parity_wall_unconditional` (corrected 2026-10-25); both have only `Φ ≤ 0` in scope: `WallLocal`.
 
 The content is the core identity `corr2_witness_diff_Mlambda`: at the Selberg witness
 pair the `λλ` cross-term CANCELS — `(1 ± λ(n))(1 ± λ(n+2))` carries it with the same
@@ -280,7 +280,7 @@ constant of the landed idiom is replaced by `2^ω`, and its N4.2 `y⁴` step (M5
 is NOT used.
 
 `twinParitySieve_rosserRemainder_le` is the assembly `rosserRemainder ≤ Btwin lvl + B`: the
-landed `rem_split` (TwinParitySieve.lean:132) plus the triangle inequality, term-by-term under
+landed `rem_split` (TwinParitySieve.lean:133) plus the triangle inequality, term-by-term under
 `Finset.sum_le_sum` — the pairing works because B1 gave `LiouvilleTwinDisp`
 `rosserRemainder`'s shape verbatim (an `ite` over the FULL divisor index, never a `filter`).
 The idiom is `goldBVSum_le_split` (A1.lean:290, body from :293); the second landed instance is
@@ -299,7 +299,7 @@ open Salt.Tactic in
 The terminal, and the interface nobody had proved.  `one_le_ell1_level` is the DANGLING
 INTERFACE between wave 1's two green halves — a gap no build reports: B3's consumer
 `twinParitySieve_rosserRemainder_le` (TwinParitySieve.lean:293) demands `1 ≤ lvl`, B2's
-producer `twinParitySieve_brun_lower_ell1` (:206) carries the level
+producer `twinParitySieve_brun_lower_ell1` (:207) carries the level
 `Q · (exp((1 + 2(exp Λ − 1)⁻¹)·log z) · 2^(2r−1))`, and nothing in the tree supplied
 `1 ≤` that product.  All three factors are `≥ 1` separately, so no size input is needed
 and `minLevel_mem` (BrunLower/Defs.lean:118) is NOT consumed — `2 ^ k ≥ 1` holds for every
@@ -569,7 +569,7 @@ one named equation rather than a step buried in a longer proof.
 
 Both halves were landed in `BrunLower/Lemma3.lean` and only needed composing:
 `sum_divisors_eq_sum_powerset` (`:107`) with `sum_powerset_prod_neg_nu` (`:151`, the leading Euler
-term), `moebius_nu_prod_eq` (`:141`) folding `μ`'s sign into the density product setwise.
+term), `moebius_nu_prod_eq` (`:144`) folding `μ`'s sign into the density product setwise.
 `…_twinNu_eq_W` spells it at `twinParitySieve`, where `ν` is the landed twin density
 definitionally. -/
 open Salt.Tactic in

@@ -1029,7 +1029,7 @@ equation rather than as a step inside a longer proof.
 Both halves are landed in `BrunLower/Lemma3.lean` and only needed composing:
 `sum_divisors_eq_sum_powerset` (`:107`, squarefree divisors ↔ prime-set powerset) and
 `sum_powerset_prod_neg_nu` (`:151`, the leading Euler term `Σ_{S⊆P} ∏_{q∈S}(−ν q) = W`), with
-`moebius_nu_prod_eq` (`:141`) folding `μ`'s sign into the density product at each set.
+`moebius_nu_prod_eq` (`:144`) folding `μ`'s sign into the density product at each set.
 
 ⭐ **This is the fact that makes §7's verdict 2 quantitative.** It said the direct route needs no
 `BoundingSieve`; that is true of the APPARATUS and false of the CONSTANT — `W` still appears,

@@ -595,7 +595,7 @@ sibling with `(K : ℕ)` inserted as the FIRST binder and the door datum read at
 `doorSievedCoeff_gk K M` in place of `doorSievedCoeff M`.  The blocking machinery (`numBlocks`,
 `blockCut`, `blockSupSq`, the blocked drift) is datum-abstract and is re-instantiated. -/
 
-/-- **THE BLOCKED SOCKET AT THE LEVER** — `M4SievedDoorSqBlk` (:369). -/
+/-- **THE BLOCKED SOCKET AT THE LEVER** — `M4SievedDoorSqBlk` (:402). -/
 def M4SievedDoorSqBlk_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (ℓ : ℕ → ℕ → ℕ)
     (Bblk : ℕ → ℝ) : Prop :=
   M4BandTransport →
@@ -606,7 +606,7 @@ def M4SievedDoorSqBlk_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (ℓ : ℕ → �
             ∂(logMeasure R.x R.ω))
           ≤ Bblk H * (numBlocks H (ℓ H q) : ℝ) * (ℓ H q : ℝ) ^ 2
 
-/-- **THE BLOCKED SOCKET THEOREM AT THE LEVER** — `m4_sievedDoorSq_of_blk` (:386). -/
+/-- **THE BLOCKED SOCKET THEOREM AT THE LEVER** — `m4_sievedDoorSq_of_blk` (:419). -/
 theorem m4_sievedDoorSq_of_blk_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {ℓ : ℕ → ℕ → ℕ}
     {Bblk Braw : ℕ → ℝ}
     (hB0 : ∀ H : ℕ, 0 ≤ Bblk H)
@@ -656,7 +656,7 @@ theorem m4_sievedDoorSq_of_blk_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {ℓ : 
     exact le_trans hmono (mul_le_mul_of_nonneg_left hsupply hfac0)
   exact blocked_close_of_step hN (by omega) (hB0 H) (hgrade H hlo hhi) hstep
 
-/-- **THE LEVER'S BLOCKED SOCKET IS INHABITED** — `m4_sievedDoorSqBlk_trivial` (:463). -/
+/-- **THE LEVER'S BLOCKED SOCKET IS INHABITED** — `m4_sievedDoorSqBlk_trivial` (:473). -/
 theorem m4_sievedDoorSqBlk_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ)
     (ℓ : ℕ → ℕ → ℕ) :
     M4SievedDoorSqBlk_gk K R M ℓ (fun _ => 1) := by
@@ -667,7 +667,7 @@ theorem m4_sievedDoorSqBlk_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ)
   linarith [h]
 
 /-- **THE PER-LADDER-BLOCK BLOCKED MEAN SQUARE AT THE LEVER** — `M4BlockMeanSqBlk`
-(:485). -/
+(:495). -/
 def M4BlockMeanSqBlk_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (ℓ : ℕ → ℕ → ℕ)
     (Bblk : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ (b : ℤ) (q : ℕ), 0 < q → (q : ℝ) ≤ arcDen 12 H →
@@ -678,7 +678,7 @@ def M4BlockMeanSqBlk_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (ℓ : ℕ → 
         ≤ Bblk H * (numBlocks H (ℓ H q) : ℝ) * (ℓ H q : ℝ) ^ 2
             * (doorLadder R.x H (i + 1) : ℝ)
 
-/-- **THE BLOCKED ROUTE'S COVERING SIDE AT THE LEVER** — `m4_cover_assembly_blk` (:499). -/
+/-- **THE BLOCKED ROUTE'S COVERING SIDE AT THE LEVER** — `m4_cover_assembly_blk` (:509). -/
 theorem m4_cover_assembly_blk_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime} {M k : ℕ} {δ : ℝ}
     {ℓ : ℕ → ℕ → ℕ} {Bblk : ℕ → ℝ}
     (hgates : M4DoorGates_gk K Cg R M k δ) (hB0 : ∀ H : ℕ, 0 ≤ Bblk H)
@@ -698,7 +698,7 @@ theorem m4_cover_assembly_blk_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime} {M k : 
   ring
 
 /-- **THE LEVER'S BLOCKED BLOCK HYPOTHESIS IS INHABITED** — `m4_blockMeanSqBlk_trivial`
-(:520). -/
+(:530). -/
 theorem m4_blockMeanSqBlk_trivial_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ)
     (ℓ : ℕ → ℕ → ℕ) :
     M4BlockMeanSqBlk_gk K R M k ℓ (fun _ => 1) := by
