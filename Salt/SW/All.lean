@@ -718,7 +718,7 @@ open Salt.Tactic in
 -- ⟦B2 W1 0905⟧ `Salt/SW/ZeroCountNearOne.lean` — Jutila's LEMMA 8 (Linnik's density lemma) AT
 -- HEIGHT: §2's radius-resolved count moved to the centre `1 + it₀`. For a primitive `χ` mod
 -- `q ≥ 2`, every real `t₀` and `0 < r < 1/2`, the zeros of `L(·,χ)` in `closedBall (1 + t₀·I) r`
--- (with multiplicity, the `MeromorphicOn.divisor` finsum) number `≤ 7200·(1 + r·log(q+|t₀|+2))`,
+-- (with multiplicity, the `MeromorphicOn.divisor` finsum) number `≤ C·(1 + r·log(q+|t₀|+2))`,
 -- and in the regime `r ≥ 1/log(q+|t₀|+2)` the `1 +` is absorbed. The route is §2's Landau
 -- partial-fraction argument at `σ = 1 + r + t₀·I` inside the Blaschke disk `ball (2 + t₀·I) (3/2)`:
 -- the numeric `LFunction_norm_logDeriv_sub_sum'` is already stated at an arbitrary centre, the

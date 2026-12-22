@@ -282,7 +282,7 @@ Jutila 1977, p.51, Lemma 8 (Prachar p.331): the zeros of `L(s,χ)` in `α ≤ σ
 `|t − T| ≤ (1 − α)/2` number `≪ (1 − α)·log(q(T + 1)) + 1`. The corpus form is the
 radius-resolved count of §2 moved to the centre `1 + it₀`: for a primitive `χ` mod `q ≥ 2`,
 every real `t₀` and `0 < r < 1/2`, the zeros in `closedBall (1 + t₀·I) r` (with multiplicity)
-number `≤ 7200·(1 + r·log(q + |t₀| + 2))` (`LFunction_zero_count_near_one_at_height`). The
+number `≤ C·(1 + r·log(q + |t₀| + 2))` (`LFunction_zero_count_near_one_at_height`). The
 route is §2's Landau argument VERBATIM at the point `σ = 1 + r + t₀·I`: the Blaschke numeric
 `LFunction_norm_logDeriv_sub_sum'` is already stated at an arbitrary centre `2 + t₀·I` with
 `M₀ = 5(4 + |t₀|)√q(1 + log q)`; the per-zero geometry is translation-invariant
