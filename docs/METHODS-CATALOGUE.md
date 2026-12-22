@@ -5,7 +5,7 @@
 
 ## Receipt
 
-Declarations indexed: 24919 · with a proof/definition body: 24919 · direct corpus references (edges): 92021 · audited results: 9166 · corpus Prop-valued names: 704.
+Declarations indexed: 24919 · with a proof/definition body: 24919 · direct corpus references (edges): 91498 · audited results: 9166 · corpus Prop-valued names: 704.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited results carrying the mark: 46 (no-hypothesis-found 39, conditional 7) · marked names in a producers list: 0.
 
@@ -14,12 +14,12 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | status | corpus Props | hung on >= 1 audited conditional result | audited conditional results hanging on them |
 |---|---|---|---|
 | DISCHARGED | 43 | 27 | 128 |
-| GUARDED | 183 | 127 | 966 |
+| GUARDED | 183 | 127 | 970 |
 | STRUCTURAL | 4 | 4 | 97 |
 | FRAME | 48 | 24 | 164 |
 | AT-SOME-PARAMETER | 20 | 16 | 276 |
-| OPEN | 406 | 177 | 611 |
-| **all** | 704 | 375 | 1653 |
+| OPEN | 406 | 177 | 612 |
+| **all** | 704 | 375 | 1656 |
 
 **GUARDED does not mean proved.** Every producer of a GUARDED Prop carries non-corpus Prop premises (`2 ≤ q → P q`) or shows P at specific arguments only. The premise can be as strong as P or stronger: `TwinPrimeConjecture` is GUARDED because two theorems derive it from premises that are themselves open. Until pull request #1048 this page counted these Props as DISCHARGED.
 
@@ -115,8 +115,8 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | 10 | `Salt.MR.DoorRowEndBase_L_gk` | 13 | 0 | `Salt.MR.doorRowEndBase_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:4443 |
 | 11 | `Salt.MR.S15CrossingBound_L_gk` | 13 | 10 (10 ∃) | — | Salt/MR/S16FlatTerminalLinear.lean:1067 |
 | 12 | `Salt.Entropy.Chowla.MRTUniformity` | 12 | 0 | `Salt.MR.mrtUniformity_one` | Salt/Entropy/Chowla/MRTDoor.lean:53 |
-| 13 | `Salt.MR.DoorRowZeroBase` | 12 | 3 | `Salt.MR.doorRowZeroBase_witness` | Salt/MR/M4RowsChiZero.lean:698 |
-| 14 | `Salt.MR.CaseASocket2` | 11 | 1 (1 ∃) | — | Salt/MR/USetGradedPrice.lean:122 |
+| 13 | `Salt.MR.CaseASocket2` | 12 | 1 (1 ∃) | — | Salt/MR/USetGradedPrice.lean:122 |
+| 14 | `Salt.MR.DoorRowZeroBase` | 12 | 3 | `Salt.MR.doorRowZeroBase_witness` | Salt/MR/M4RowsChiZero.lean:698 |
 | 15 | `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk` | 11 | 2 (1 ∃) | — | Salt/MR/M4RowLinear.lean:805 |
 | 16 | `Salt.RH.GRHDirichlet` | 10 | 0 | — | Salt/RH/Targets.lean:39 |
 | 17 | `Salt.HB.N7Exit` | 9 | 0 | — | Salt/HB/CrownTheorem1.lean:512 |
@@ -321,10 +321,10 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.Entropy.Chowla.XCeilRiderStrict` | GUARDED | 37 | `Salt.MR.xceilRiderStrict_zero` ✓audited GUARDED (Salt/MR/XThread.lean:1236) |
 | `Salt.MR.TLBlockGates34` | GUARDED | 37 | `Salt.MR.tlBlockGates34_at_witness` ✓audited GUARDED (Salt/MR/FrameWitness.lean:421) · `Salt.MR.blocks_at_witness` ✓audited GUARDED (Salt/MR/FrameWitness.lean:526) |
 | `Salt.MR.GRowsZeroGate'''_L_gk` | GUARDED | 33 | `Salt.MR.gRowsZeroGate'''_L_gk_of_budget` ✓audited GUARDED (Salt/MR/S16FlatTerminalLinear.lean:1009) |
+| `Salt.MR.collisionGate` | GUARDED | 33 | `Salt.MR.collisionGate_of_five` ✓audited GUARDED (Salt/MR/CofactorDist.lean:605) |
 | `Salt.MR.SocketBase` | GUARDED | 32 | `Salt.MR.chowlaRegime_socketBase_of_floor` GUARDED (Salt/MR/DoorFuseFrameReach.lean:184) · `Salt.MR.s14_socketBase_witness` GUARDED (Salt/MR/S14Compose.lean:295) |
 | `Salt.MR.SeamCoefW` | GUARDED | 31 | `Salt.MR.memSCoeff_seamCoefW_band` ✓audited GUARDED (Salt/MR/M4Band.lean:138) · `Salt.MR.doorChiCoeff_seamCoefW_band` ✓audited GUARDED (Salt/MR/M4Band.lean:169) · `Salt.MR.memSCoeff_seamCoefW_band_gen` ✓audited GUARDED (Salt/MR/M4Band.lean:235) · +26 |
 | `Salt.MR.S16BaseScaleCap96_L_gk` | GUARDED | 30 | `Salt.MR.s16_baseScaleCap96_L_at_klevF` ✓audited GUARDED (Salt/MR/KLever.lean:427) · `Salt.MR.s16_baseScaleCap96_L_of_xwindow` ✓audited GUARDED (Salt/MR/RegisterSupply.lean:139) · `Salt.MR.s16_baseScaleCap96_L_of_x_small` ✓audited GUARDED (Salt/MR/RegisterSupply.lean:183) · +2 |
-| `Salt.MR.collisionGate` | GUARDED | 29 | `Salt.MR.collisionGate_of_five` ✓audited GUARDED (Salt/MR/CofactorDist.lean:605) |
 | `Salt.MR.SeamCoefWS` | GUARDED | 26 | `Salt.MR.memSCoeff_seamCoefWS_band_gen` ✓audited GUARDED (Salt/MR/M4Band.lean:284) · `Salt.MR.memSCoeff_seamCoefWS_band_H` ✓audited GUARDED (Salt/MR/M4Band.lean:307) · `Salt.MR.doorChiCoeff_seamCoefWS_band_H` ✓audited GUARDED (Salt/MR/M4Band.lean:314) · +27 |
 | `Salt.MR.m4SmallGradeFits` | GUARDED | 23 | `Salt.MR.door_smallGrade_fits` ✓audited GUARDED (Salt/MR/M4DoorRow.lean:504) · `Salt.MR.m4SmallGradeFits_of_threshold` ✓audited GUARDED (Salt/MR/M4Maximal.lean:765) · `Salt.MR.G2Scaffold.door_smallGrade_fits_L` GUARDED (Salt/MR/M4RowLinear.lean:1329) · +5 |
 | `Salt.MR.CalFrameK` | GUARDED | 22 | `Salt.MR.calFrameK_satisfiable_door` ✓audited GUARDED (Salt/MR/DoorFrame.lean:194) · `Salt.MR.calFrameK_satisfiable_door_gk` GUARDED (Salt/MR/DoorFrame.lean:356) · `Salt.MR.calFrameK_satisfiable_doorH1` ✓audited GUARDED (Salt/MR/DoorFrameH1.lean:275) · +18 |
@@ -495,8 +495,8 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.DoorRowEndBase_L_gk` | OPEN | 13 | — · witness `Salt.MR.doorRowEndBase_L_gk_witness` (Salt/MR/GatedWitnesses.lean:326) |
 | `Salt.MR.S15CrossingBound_L_gk` | OPEN | 13 | — |
 | `Salt.Entropy.Chowla.MRTUniformity` | OPEN | 12 | — · witness `Salt.MR.mrtUniformity_one` (Salt/MR/DoorFailsWitnesses.lean:108) |
+| `Salt.MR.CaseASocket2` | OPEN | 12 | — |
 | `Salt.MR.DoorRowZeroBase` | OPEN | 12 | — · witness `Salt.MR.doorRowZeroBase_witness` (Salt/MR/GatedWitnesses.lean:87) |
-| `Salt.MR.CaseASocket2` | OPEN | 11 | — |
 | `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk` | OPEN | 11 | — |
 | `Salt.RH.GRHDirichlet` | OPEN | 10 | — |
 | `Salt.HB.N7Exit` | OPEN | 9 | — |
@@ -999,24 +999,24 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 
 | family | decls in family | audited in family | no-hypothesis-found | conditional | statement-only | infrastructure | unresolved | audited dependents | external dependents |
 |---|---|---|---|---|---|---|---|---|---|
-| circle method / Fourier | 185 | 84 | 541 | 674 | 22 | 11 | 0 | 1248 | 1183 |
+| circle method / Fourier | 185 | 84 | 538 | 677 | 22 | 11 | 0 | 1248 | 1183 |
 | entropy decrement | 1412 | 535 | 524 | 481 | 78 | 39 | 0 | 1122 | 666 |
 | large sieve | 136 | 18 | 701 | 622 | 1 | 22 | 0 | 1346 | 1332 |
-| Selberg/Brun sieve | 5711 | 952 | 3753 | 1387 | 65 | 94 | 0 | 5299 | 4432 |
-| Bombieri-Vinogradov / Siegel-Walfisz | 1616 | 750 | 1498 | 756 | 4 | 19 | 0 | 2277 | 1625 |
-| zero-density / zero-free regions | 722 | 295 | 1003 | 786 | 2 | 20 | 0 | 1811 | 1557 |
+| Selberg/Brun sieve | 5711 | 952 | 3749 | 1390 | 65 | 94 | 0 | 5298 | 4431 |
+| Bombieri-Vinogradov / Siegel-Walfisz | 1616 | 750 | 1495 | 759 | 4 | 19 | 0 | 2277 | 1625 |
+| zero-density / zero-free regions | 722 | 295 | 1000 | 789 | 2 | 20 | 0 | 1811 | 1557 |
 | character sums / L-functions | 4425 | 2200 | 1808 | 888 | 81 | 99 | 0 | 2876 | 980 |
-| exponential sums | 593 | 223 | 784 | 646 | 31 | 34 | 0 | 1495 | 1310 |
-| Mertens / PNT-type | 256 | 67 | 867 | 828 | 4 | 16 | 0 | 1715 | 1658 |
+| exponential sums | 593 | 223 | 781 | 649 | 31 | 34 | 0 | 1495 | 1310 |
+| Mertens / PNT-type | 256 | 67 | 864 | 831 | 4 | 16 | 0 | 1715 | 1658 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
-| explog/lognum numeral tactic | 53 | 0 | 650 | 798 | 1 | 5 | 0 | 1454 | 1454 |
-| Matomaki-Radziwill / Halasz (short intervals) | 11214 | 5425 | 2955 | 1324 | 168 | 189 | 0 | 4636 | 84 |
+| explog/lognum numeral tactic | 53 | 0 | 647 | 801 | 1 | 5 | 0 | 1454 | 1454 |
+| Matomaki-Radziwill / Halasz (short intervals) | 11214 | 5425 | 2952 | 1325 | 168 | 189 | 0 | 4634 | 84 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
 ## The load-bearing methods — per family, top 10 audited members by transitive in-degree
 
-### Selberg/Brun sieve — 4432 external dependents
+### Selberg/Brun sieve — 4431 external dependents
 
 | audited member | in-degree | file:line |
 |---|---|---|
@@ -1026,8 +1026,8 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.Chen.sum_inv_prime_window_ge` | 437 | Salt/Chen/MertensPNT.lean:159 |
 | `Salt.MR.norm_memSCoeff_le_one` | 432 | Salt/MR/M4Sieve.lean:126 |
 | `Salt.MR.two_le_calP` | 333 | Salt/MR/SieveGlue.lean:315 |
-| `Salt.Entropy.Chowla.nuG_lt_one_of_prime` | 313 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:82 |
-| `Salt.Entropy.Chowla.nuG_mult` | 313 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:57 |
+| `Salt.Entropy.Chowla.nuG_lt_one_of_prime` | 312 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:82 |
+| `Salt.Entropy.Chowla.nuG_mult` | 312 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:57 |
 | `Salt.Chen.twinWindow_mass_eq` | 310 | Salt/Chen/MertensPNT.lean:248 |
 | `Salt.Entropy.Chowla.goldEnergySieve_siftedSum` | 307 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:172 |
 
@@ -1149,11 +1149,11 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.Entropy.Chowla.dft_parseval` | 364 | Salt/Entropy/Chowla/CircleMethod.lean:126 |
 | `Salt.Entropy.Chowla.not_summable_one_div_nat_loglog` | 318 | Salt/Entropy/Chowla/Diverge.lean:228 |
 | `Salt.Entropy.Chowla.isProbabilityMeasure_logMeasure` | 316 | Salt/Entropy/Chowla/LogMeasure.lean:70 |
-| `Salt.Entropy.Chowla.rhoG_prime_dvd` | 316 | Salt/Entropy/Chowla/GoldbachEnergyM2.lean:95 |
-| `Salt.Entropy.Chowla.rhoG_prime_not_dvd` | 316 | Salt/Entropy/Chowla/GoldbachEnergyM2.lean:104 |
 | `Salt.Entropy.Chowla.dropSum_exceeds_log_two_base` | 315 | Salt/Entropy/Chowla/RegimeParam.lean:140 |
-| `Salt.Entropy.Chowla.rhoG_mul_of_coprime` | 315 | Salt/Entropy/Chowla/GoldbachEnergyM2.lean:180 |
-| `Salt.Entropy.Chowla.nuG_lt_one_of_prime` | 313 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:82 |
+| `Salt.Entropy.Chowla.rhoG_prime_dvd` | 315 | Salt/Entropy/Chowla/GoldbachEnergyM2.lean:95 |
+| `Salt.Entropy.Chowla.rhoG_prime_not_dvd` | 315 | Salt/Entropy/Chowla/GoldbachEnergyM2.lean:104 |
+| `Salt.Entropy.Chowla.rhoG_mul_of_coprime` | 314 | Salt/Entropy/Chowla/GoldbachEnergyM2.lean:180 |
+| `Salt.Entropy.Chowla.nuG_lt_one_of_prime` | 312 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:82 |
 
 ### Matomaki-Radziwill / Halasz (short intervals) — 84 external dependents
 
@@ -1200,7 +1200,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | zero-density / zero-free regions | 1557 | 295 | 722 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 1625 | 750 | 1616 |
 | Mertens / PNT-type | 1658 | 67 | 256 |
-| Selberg/Brun sieve | 4432 | 952 | 5711 |
+| Selberg/Brun sieve | 4431 | 952 | 5711 |
 
 ## Free-constant statements — O114's baseline, the marked classes (71)
 
@@ -1402,7 +1402,7 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.Vmvt.vmvtConst_eq` | infrastructure | 615 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
 | `Salt.Vmvt.vmvtEta_ge` | no-hypothesis-found | 615 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
 | `Salt.Vk.choose_mul_sub_le` | no-hypothesis-found | 614 | 1 | zero-density / zero-free regions | Selberg/Brun sieve | Selberg/Brun sieve |
-| `Salt.Vk.phi_taylor_block_PY` | no-hypothesis-found | 614 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.phi_taylor_block_PY` | no-hypothesis-found | 614 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
 | `Salt.Vk.poly_shift_orbit` | no-hypothesis-found | 614 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
 | `Salt.Vk.pow_diff_abs_le` | no-hypothesis-found | 614 | 1 | zero-density / zero-free regions | Selberg/Brun sieve | Selberg/Brun sieve |
 | `Salt.Vmvt.b_le_vmvtExp` | no-hypothesis-found | 614 | 5 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
@@ -1432,7 +1432,7 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.Vk.vkBox_measurable` | no-hypothesis-found | 612 | 0 | zero-density / zero-free regions | - | - |
 | `Salt.Vk.vkBox_measureReal_ge` | no-hypothesis-found | 612 | 5 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions |
 | `Salt.Vk.vkOrbit_diff_sub_linear_bound` | no-hypothesis-found | 612 | 6 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.vkOrbit_linear_abs` | no-hypothesis-found | 612 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.vkOrbit_linear_abs` | no-hypothesis-found | 612 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
 | `Salt.Vk.vk_box_disjoint_avg` | no-hypothesis-found | 612 | 6 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
 | `Salt.Vk.vk_eta_le` | no-hypothesis-found | 612 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
 | `Salt.Vk.vk_shift_average` | no-hypothesis-found | 612 | 0 | zero-density / zero-free regions | - | - |
@@ -1585,5 +1585,5 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.Vk.twistCoef_of_two_le` | no-hypothesis-found | 417 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
 | `Salt.Vk.vkOrbit_congr` | no-hypothesis-found | 417 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
 | `Salt.MR.norm_liouChi_le_one` | no-hypothesis-found | 416 | 2 | character sums / L-functions; Matomaki-Radziwill / Halasz (short intervals) | character sums / L-functions; Matomaki-Radziwill / Halasz (short intervals) | character sums / L-functions; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.Vk.phi_taylor_block_twist_PY` | no-hypothesis-found | 416 | 4 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.phi_taylor_block_twist_PY` | no-hypothesis-found | 416 | 3 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
 
