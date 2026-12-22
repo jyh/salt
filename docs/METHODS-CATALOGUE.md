@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `373d46fa` · source digest `f901e6fdb064d9b5` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `f36c420a` · source digest `f4bf389767776c6a` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 24929 · with a proof/definition body: 24929 · direct corpus references (edges): 92025 · audited results: 9164 · corpus Prop-valued names: 704.
+Declarations indexed: 24930 · with a proof/definition body: 24930 · direct corpus references (edges): 92026 · audited results: 9164 · corpus Prop-valued names: 704.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited results carrying the mark: 46 (no-hypothesis-found 39, conditional 7) · marked names in a producers list: 0.
 
@@ -1015,7 +1015,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | Mertens / PNT-type | 256 | 67 | 865 | 828 | 4 | 16 | 0 | 1713 | 1656 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
 | explog/lognum numeral tactic | 53 | 0 | 648 | 798 | 1 | 5 | 0 | 1452 | 1452 |
-| Matomaki-Radziwill / Halasz (short intervals) | 11216 | 5425 | 2955 | 1324 | 168 | 189 | 0 | 4636 | 84 |
+| Matomaki-Radziwill / Halasz (short intervals) | 11217 | 5425 | 2955 | 1324 | 168 | 189 | 0 | 4636 | 84 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
@@ -1195,7 +1195,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | external dependents | audited members | decls |
 |---|---|---|---|
 | certificates / explicit numerics | 0 | 32 | 50 |
-| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5425 | 11216 |
+| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5425 | 11217 |
 | entropy decrement | 666 | 535 | 1413 |
 | character sums / L-functions | 978 | 2200 | 4425 |
 | circle method / Fourier | 1181 | 84 | 185 |
