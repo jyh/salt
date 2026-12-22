@@ -1359,7 +1359,6 @@ o88-math-2026-12-22-76	docs/RESULTS.md	f9f73b76f526	Salt/Maynard/Complete.lean::
 o88-math-2026-12-22-77	docs/RESULTS.md	eacda26e1dac	Salt/Vk/Littlewood.lean::zeta_zero_free_region_littlewood	922e6464bc9f	math	reader-gemini	2026-12-22
 o88-math-2026-12-22-80	docs/RESULTS.md	a7bc65216341	Salt/MR/S16FlatFinal.lean::logChowla2_witnessed_scale_flat_L_v2	6285b2967c71	paper	math	2026-12-22
 o88-math-2026-12-22-81	docs/RESULTS.md	deb3e1541b28	Salt/TwinBar/TwinDoor.lean::wall_or_door	20081a713b98	math	reader-gemini	2026-12-22
-o13-2026-10-24-13	docs/RESULTS.md	d374f614cded	Salt/MR/ThmA2Rows.lean::thm_a2'	5f4d66b68a37	math	paper	2026-10-24
 o88-math-2026-12-22-01	Salt/MR/Prop1Assembly.lean	21f630375f72	Salt/MR/Prop1Assembly.lean::moment_core_bound_shifted	a8524a9e3b41	math	paper	2026-12-22
 o88-2026-10-29-s01	docs/priority-survey-2026-08-11.md	3233d3c755c0	Salt/BV/DispersionClose.lean::psi_BV_of_siegelWalfisz'	78c7fada82da	paper	kent	2026-12-03
 o88-2026-10-29-s02	docs/priority-survey-2026-08-11.md	3233d3c755c0	Salt/SW/Gate.lean::siegelWalfisz_holds	c0ace14d8d3a	paper	kent	2026-12-03
