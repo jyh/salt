@@ -47,18 +47,6 @@ namespace Salt.Twelve
 
 open Salt.Maynard
 
-/-! ## Local numeric helper -/
-
-/-- `Lc ≤ log R` once `R ≥ ⌈e^{Lc}⌉` (`hR`): `e^{Lc} ≤ ⌈e^{Lc}⌉ ≤ R` (`Nat.le_ceil`) and `log`
-is monotone (`Real.log_le_log`). -/
-private lemma log_ge_of_ceil_exp' (Lc : ℝ) (R : ℕ) (hR : ⌈Real.exp Lc⌉₊ ≤ R) :
-    Lc ≤ Real.log R := by
-  have hpos : (0 : ℝ) < Real.exp Lc := Real.exp_pos Lc
-  have h1 : Real.exp Lc ≤ (⌈Real.exp Lc⌉₊ : ℝ) := Nat.le_ceil _
-  have h2 : (⌈Real.exp Lc⌉₊ : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
-  calc Lc = Real.log (Real.exp Lc) := (Real.log_exp Lc).symm
-    _ ≤ Real.log R := Real.log_le_log hpos (le_trans h1 h2)
-
 /-! ## The Chebyshev `Δπ` upper bound -/
 
 /-- **Chebyshev `Δπ` upper bound.**  Eventually in `N'`, `deltaPi 5 64 N' m ≤
@@ -190,7 +178,7 @@ theorem qdiag_err_split (m : Fin 5) :
   have hlogRpos : (0 : ℝ) < Real.log R := lt_of_lt_of_le one_pos hlogR
   have hXpos : 0 < X := by rw [hXdef]; exact mul_pos hκpos hlogRpos
   have hX6nn : 0 ≤ X ^ 6 := (pow_pos hXpos 6).le
-  have hLlogR : Lc ≤ Real.log R := log_ge_of_ceil_exp' Lc R (le_trans (le_max_right _ _) hR)
+  have hLlogR : Lc ≤ Real.log R := log_ge_of_ceil_exp Lc R (le_trans (le_max_right _ _) hR)
   have h1Cpas : 1 + Cpas ≤ X := by
     have hle : (1 + Cpas) / κ ≤ Real.log R :=
       le_trans (le_trans (le_max_left _ _) (le_of_eq hLcdef.symm)) hLlogR

@@ -181,20 +181,13 @@ theorem spine_eps_constant_floor_of_standoff {cS : ℝ} (hcS : 0 < cS)
   obtain ⟨ε, δ₀, hε, hδ₀, hbody⟩ := log_chowla_two_budget_head_of_standoff hcS hSieg
   exact ⟨ε, δ₀, hε, hδ₀, hbody, margin_fails_vanishing_demand ε hε W hW⟩
 
-/-- `0 < log 2 / 8`: `Real.log_pos` at `1 < 2`, then `positivity`. The standoff constant
-`cS := log 2 / 8` is the one `noSiegelZerosAt_of_sevenEighths` delivers, so this is the `hcS`
-argument of the three `_of_standoff` heads in the three `_of_sevenEighths` restatements below
-(`log_chowla_two_budget_head`, `log_chowla_two_door_only`, `spine_eps_constant_floor`). -/
-private theorem log_two_div_eight_pos'' : 0 < Real.log 2 / 8 := by
-  have := Real.log_pos (by norm_num : (1 : ℝ) < 2); positivity
-
 /-- The SPINE-BUDGET head from the 7/8 statement, without Siegel's theorem. -/
 theorem log_chowla_two_budget_head_of_sevenEighths (h : Salt.TwinBar.DirichletSevenEighths) :
     ∃ (ε : ℚ) (δ₀ : ℝ), 0 < ε ∧ 0 < δ₀ ∧
       ∀ extraFloor : ℕ, ∃ R : ChowlaRegime, R.eps = ε ∧ extraFloor ≤ R.Hlo ∧
         ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → MRTUniformityXi R δ →
           ¬ logChowla2Fails R.eps R.x R.ω :=
-  log_chowla_two_budget_head_of_standoff log_two_div_eight_pos''
+  log_chowla_two_budget_head_of_standoff Salt.TwinBar.log_two_div_eight_pos
     (Salt.TwinBar.noSiegelZerosAt_of_sevenEighths h)
 
 /-- The full door-only terminal from the 7/8 statement, without Siegel's theorem. -/
@@ -202,7 +195,7 @@ theorem log_chowla_two_door_only_of_sevenEighths (h : Salt.TwinBar.DirichletSeve
     ∃ (δ₀ : ℝ) (R : ChowlaRegime), 0 < δ₀ ∧
       ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → MRTUniformity R δ →
         ¬ logChowla2Fails R.eps R.x R.ω :=
-  log_chowla_two_door_only_of_standoff log_two_div_eight_pos''
+  log_chowla_two_door_only_of_standoff Salt.TwinBar.log_two_div_eight_pos
     (Salt.TwinBar.noSiegelZerosAt_of_sevenEighths h)
 
 /-- The ε fence from the 7/8 statement, without Siegel's theorem. -/
@@ -213,7 +206,7 @@ theorem spine_eps_constant_floor_of_sevenEighths (h : Salt.TwinBar.DirichletSeve
         ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → MRTUniformityXi R δ →
           ¬ logChowla2Fails R.eps R.x R.ω) ∧
       (∀ᶠ z in atTop, ¬ ((ε : ℝ) ≤ W z)) :=
-  spine_eps_constant_floor_of_standoff log_two_div_eight_pos''
+  spine_eps_constant_floor_of_standoff Salt.TwinBar.log_two_div_eight_pos
     (Salt.TwinBar.noSiegelZerosAt_of_sevenEighths h) W hW
 
 end Salt.Entropy.Chowla
