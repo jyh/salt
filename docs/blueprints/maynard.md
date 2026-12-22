@@ -15,8 +15,8 @@ BoundedGapsFromEH : EH (1/2) → ∃ C, ∀ N, ∃ p q, N < p ∧ N < q ∧ p �
 ```
 
 where `EH θ` states the primes have level of distribution θ (a
-Bombieri–Vinogradov-shaped hypothesis; BV itself, unformalized anywhere,
-would instantiate θ = 1/2). Maynard's theorem (arXiv 1311.4600), in
+Bombieri–Vinogradov-shaped hypothesis; BV itself, unformalized when this was written (2026-07) and since landed here as
+`HasLevel (1/2)`, gives θ = 1/2 up to a power of log x). Maynard's theorem (arXiv 1311.4600), in
 load-bearing conditional form. **No load-bearing formalization exists in
 any assistant** (recon 2026-07: the one sorry-free scaffold runs against a
 mock hypothesis interface with no real π(x;q,a) content). Second rung of

@@ -10,8 +10,9 @@ via `psi_BV_of_siegelWalfisz'` (ψ-BV) → `psiToPiTransfer_holds` (the
 Abel bridge) → `hasLevel_half_of_siegelWalfisz : HasLevel (1/2)` → the
 Rung-4b consumer `bounded_gaps_from_level`, exactly as designed). SEVEN
 design corrections caught pre-execution (5 statement-level breakers +
-the struck max + the freight-slot log); 0 execution failures. Firsts en
-route: Pólya–Vinogradov, the maximal & bilinear large sieves, the exact
+the struck max + the freight-slot log); 0 execution failures. Also en
+route (first written as "firsts"; no priority is claimed, see row 7 of
+`docs/priority-survey-2026-08-17-delta.md`): Pólya–Vinogradov, the maximal & bilinear large sieves, the exact
 DFT completion. Close-out residuals: de-privating sweep (PV kernel ×3
 replicas), guide/Mermaid reconciliation, T6/T9 harvest.*
 
@@ -167,7 +168,7 @@ The L¹/L² CS bridge (verified): `Σ_f(1/φf)Σ*_χ M_χ ≤ √(Σ_f(f/φf)Σ*
   re-freeze, one round).
 - V5.1/V6.1 floors: land at whatever θ/form V0.2's audit shows is
   consumable; if the consumer genuinely needs `EH θ` Prop-shape, add the
-  `HasLevel → EH`-bridge as V5b and flag.
+  `HasLevel → EH`-bridge as V5b and flag. (Not needed: `bounded_gaps_from_level` consumes `HasLevel (1/2)`. `HasLevel` says nothing of the moduli between `x^θ/(log x)^B` and `x^θ`, so the bridge does not follow from it.)
 - The rung is DONE at V6.1; BDH-sharpening (`Qx·logx`, needs SW anyway)
   and the k=105 certificate are explicitly OUT (future rungs).
 
