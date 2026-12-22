@@ -3632,8 +3632,10 @@ open Salt.Tactic in
   Salt.MR.farL2Grade_antitone
   Salt.MR.crossKerFar_polylog_uniform
   Salt.MR.joint_cs_trunc_polylog
+  Salt.MR.joint_cs_trunc_polylog_witness
   Salt.MR.farKfarPolylog
   Salt.MR.dilated_scale_grade_polylog
+  Salt.MR.dilated_scale_grade_polylog_witness
 
 -- ⟦A2WALL⟧ — the seam re-cut window kernel-verified: floor n ≥ 44 (γ=1/16, δ=1/5000),
 -- ceiling m < 97.65 (the ball radius vs ρ₂₉₃ — the freeze's 48 was an abandoned pin);
@@ -8738,6 +8740,9 @@ open Salt.Tactic in
   Salt.MR.pretDistSq_lam_eq_lamCoeff
   Salt.MR.mrtCompMultDatum_lamCoeff
   Salt.MR.mrtQuality_lower_of_capFreeFloor
+  Salt.MR.capFreeFloor_lamChi_eventually
+  Salt.MR.mrtQuality_lamCoeff_ge
+  Salt.MR.mrtQuality_lamCoeff_le_exp
   Salt.MR.W_first_arm
   Salt.MR.door_contradiction_with_headroom_and_tower
   Salt.MR.mrtM_lam_eq_lamCoeff

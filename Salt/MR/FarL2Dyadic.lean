@@ -42,7 +42,7 @@ actually reads.
   `plog_floor_clears_gate` genre): the symbolic inequality that turns a poly-log `H` into the
   crown's currency `k·(log X)^{−1/(32e)}`.
 * **§6 — THE COMPOSED FAR BOUND.**  `crossKerFar_polylog` — `crossKerFar_le_weighted_l2`
-  (mass-free, landed) composed with §4, at any `H`, on the two carried integrability sockets.
+  (mass-free, landed) composed with §4, at any `H`; its two integrability sockets are supplied.
 
 ## ⚠ ⟦THE LOW-LINE REFUTATION⟧ (design arithmetic, NOT kernel-checked; nothing below asserts it)
 
@@ -88,9 +88,9 @@ height with `Tstar` nowhere in it.
   block `(P j, P (j+1)]` is `20·P (j+1)` — the TOP, because the Montgomery–Vaughan spacing
   `δ = 1/N` is read at the largest frequency present.  This is why the dyadic cut (top
   `≍ 2·`bottom) is the right one and an arithmetic-progression cut is not.
-* **the sockets are honest.**  §3 asks `IntegrableOn (φ/τ²)` on the far region and §6 carries
-  `FarL2.crossKerFar_le_weighted_l2`'s two; none is discharged here, and none is used to
-  prove anything about the integrand's SIZE.
+* **the socket.**  §3 asks `IntegrableOn (φ/τ²)` on the far region, for a general `φ`.  At the
+  window sum it is `integrableOn_windowSum_sq_div_sq`, which §4 and §6 read; it says nothing
+  about the integrand's SIZE.
 -/
 
 noncomputable section
@@ -468,8 +468,8 @@ lemma continuous_windowSum_sq (g : ℕ → ℂ) (X y σ : ℝ) :
 
 /-- **The tail's own integrability**: `‖windowSum g X y (σ + τi)‖²/τ²` is integrable over `H < |τ|`,
 for every `H > 0`.  The window sum is finite, so its norm is at most a mass `A` that is free of `τ`
-(`norm_windowSum_le_mass`), and `1/τ² ≤ 2/(H² + τ²)` there.  This is the integrability socket of
-§4 to §7; `joint_cs_trunc_polylog` and `dilated_scale_grade_polylog` are fed it. -/
+(`norm_windowSum_le_mass`), and `1/τ² ≤ 2/(H² + τ²)` there.  §4 and §6 read it, so no theorem
+below carries the tail's integrability as a hypothesis. -/
 theorem integrableOn_windowSum_sq_div_sq (g : ℕ → ℂ) (X y σ : ℝ) {H : ℝ} (hH : 0 < H) :
     IntegrableOn (fun τ : ℝ => ‖windowSum g X y ((σ : ℂ) + (τ : ℝ) * I)‖ ^ 2 / τ ^ 2)
       {τ : ℝ | H < |τ|} := by
@@ -555,19 +555,18 @@ now carries the block price instead of `N·A`, so a POLY-LOG `H` suffices wherev
 price is poly-log.  The `J` is the block count and is `L`-grade at the dyadic cut; no lemma
 here relates it to `k`.
 
-`hInt` is the SAME named socket `FarL2.crossKerFar_le_weighted_l2` already carries. -/
+The tail's integrability, `far_weight_le_of_linear_growth`'s `hInt`, is
+`integrableOn_windowSum_sq_div_sq`. -/
 theorem winL2Tail_dyadic_le (g : ℕ → ℂ) (X y σ : ℝ) {P : ℕ → ℕ} (hP0 : P 0 = 0)
-    (hmono : Monotone P) (J : ℕ) (hPJ : P J = ⌈X / y⌉₊) {H : ℝ} (hH : 0 < H)
-    (hInt : IntegrableOn
-      (fun τ : ℝ => ‖windowSum g X y ((σ : ℂ) + (τ : ℝ) * I)‖ ^ 2 / τ ^ 2)
-      {τ : ℝ | H < |τ|}) :
+    (hmono : Monotone P) (J : ℕ) (hPJ : P J = ⌈X / y⌉₊) {H : ℝ} (hH : 0 < H) :
     winL2Tail g X y σ H ≤ farL2Grade g X y σ H P J := by
   have hmain := far_weight_le_of_linear_growth
     (φ := fun τ : ℝ => ‖windowSum g X y ((σ : ℂ) + (τ : ℝ) * I)‖ ^ 2)
     (A := (J : ℝ) * winL2Mass g X y σ)
     (B := 20 * ((J : ℝ) * winL2Price g X y σ P J))
     (fun τ => by positivity) (continuous_windowSum_sq g X y σ)
-    (fun R hR => windowSum_l2_block_mvt g X y σ hP0 hmono J hPJ hR) hH hInt
+    (fun R hR => windowSum_l2_block_mvt g X y σ hP0 hmono J hPJ hR) hH
+    (integrableOn_windowSum_sq_div_sq g X y σ hH)
   unfold winL2Tail farL2Grade
   refine hmain.trans (le_of_eq ?_)
   ring
@@ -634,28 +633,23 @@ theorem farL2_grade_clears_gate (g : ℕ → ℂ) (X y σ : ℝ) (P : ℕ → �
   `crossKerFar g X h y c₀ t₀ α β H ≤ ((X+h)^{c+1}/h)·(grade(c₀−β) + grade(c₀+β))`,
   `c = c₀ − α − β`,
 
-with each grade `8·J·A/H + (80/3)·J·Π/H²`.  The two integrability sockets are the landed
-lemma's own, carried verbatim and NOT discharged; they are also exactly what §4 needs, so no
-new socket is created by the composition. -/
+with each grade `8·J·A/H + (80/3)·J·Π/H²`.  The landed lemma's two integrability sockets are
+`integrableOn_windowSum_sq_div_sq` at the lines `c₀ ∓ β`. -/
 theorem crossKerFar_polylog {g : ℕ → ℂ} {X h y c₀ t₀ α β H : ℝ} {P : ℕ → ℕ} {J : ℕ}
     (hX : 1 ≤ X) (hh : 0 < h) (hc : 0 < c₀ - α - β) (hH : 0 < H)
-    (hP0 : P 0 = 0) (hmono : Monotone P) (hPJ : P J = ⌈X / y⌉₊)
-    (hIm : IntegrableOn
-      (fun τ : ℝ => ‖windowSum g X y (((c₀ - β : ℝ) : ℂ) + (τ : ℝ) * I)‖ ^ 2 / τ ^ 2)
-      {τ : ℝ | H < |τ|})
-    (hIp : IntegrableOn
-      (fun τ : ℝ => ‖windowSum g X y (((c₀ + β : ℝ) : ℂ) + (τ : ℝ) * I)‖ ^ 2 / τ ^ 2)
-      {τ : ℝ | H < |τ|}) :
+    (hP0 : P 0 = 0) (hmono : Monotone P) (hPJ : P J = ⌈X / y⌉₊) :
     crossKerFar g X h y c₀ t₀ α β H
       ≤ (X + h) ^ (c₀ - α - β + 1) / h
           * (farL2Grade g X y (c₀ - β) H P J + farL2Grade g X y (c₀ + β) H P J) := by
   have hXh : (0 : ℝ) < X + h := by linarith
   have hAmp : (0 : ℝ) ≤ (X + h) ^ (c₀ - α - β + 1) / h := by
     have := Real.rpow_pos_of_pos hXh (c₀ - α - β + 1); positivity
-  refine (crossKerFar_le_weighted_l2 hX hh hc hH hIm hIp).trans ?_
+  refine (crossKerFar_le_weighted_l2 hX hh hc hH
+    (integrableOn_windowSum_sq_div_sq g X y (c₀ - β) hH)
+    (integrableOn_windowSum_sq_div_sq g X y (c₀ + β) hH)).trans ?_
   refine mul_le_mul_of_nonneg_left ?_ hAmp
-  have h1 := winL2Tail_dyadic_le g X y (c₀ - β) hP0 hmono J hPJ hH hIm
-  have h2 := winL2Tail_dyadic_le g X y (c₀ + β) hP0 hmono J hPJ hH hIp
+  have h1 := winL2Tail_dyadic_le g X y (c₀ - β) hP0 hmono J hPJ hH
+  have h2 := winL2Tail_dyadic_le g X y (c₀ + β) hP0 hmono J hPJ hH
   linarith
 
 /-! ## §7 — THE `σ`-UNIFORM FAR BINDER (the re-pinned truncation twins' `hKfar`)
@@ -731,17 +725,10 @@ lemma farL2Grade_antitone (g : ℕ → ℂ) (X y : ℝ) {σ σ' : ℝ} (hσ : σ
 (`crossKerFar_polylog_uniform`).  Exactly the shape
 `GradeWindowC.joint_cs_trunc_pinC` / `rhs_grade_at_scale_windowC` consume, with
 `FarStar.far_kernel_bound_star`'s `T := Tstar` replaced by a FREE `H` and its two ℓ¹ window
-masses replaced by the single ℓ²-graded tail read at the worst line `c₀ − η`.
-
-The integrability socket is stated once, for the whole line band `[c₀ − η, c₀ + η]` — the
-`α, β`-uniform version of `FarL2.crossKerFar_le_weighted_l2`'s two, and it is CARRIED, not
-discharged. -/
+masses replaced by the single ℓ²-graded tail read at the worst line `c₀ − η`. -/
 theorem crossKerFar_polylog_uniform {g : ℕ → ℂ} {X h y c₀ t₀ η H : ℝ} {P : ℕ → ℕ} {J : ℕ}
     (hX : 1 ≤ X) (hh : 0 < h) (hη0 : 0 ≤ η) (hc : 0 < c₀ - 2 * η) (hH : 0 < H)
-    (hP0 : P 0 = 0) (hmono : Monotone P) (hPJ : P J = ⌈X / y⌉₊)
-    (hInt : ∀ σ : ℝ, c₀ - η ≤ σ → σ ≤ c₀ + η →
-      IntegrableOn (fun τ : ℝ => ‖windowSum g X y ((σ : ℂ) + (τ : ℝ) * I)‖ ^ 2 / τ ^ 2)
-        {τ : ℝ | H < |τ|}) :
+    (hP0 : P 0 = 0) (hmono : Monotone P) (hPJ : P J = ⌈X / y⌉₊) :
     ∀ α ∈ Icc (0 : ℝ) η, ∀ β ∈ Icc (0 : ℝ) η,
       crossKerFar g X h y c₀ t₀ α β H
         ≤ (X + h) ^ (c₀ + 1) / h * (2 * farL2Grade g X y (c₀ - η) H P J) := by
@@ -751,9 +738,7 @@ theorem crossKerFar_polylog_uniform {g : ℕ → ℂ} {X h y c₀ t₀ η H : �
   have hXh1 : (1 : ℝ) ≤ X + h := by linarith
   have hXh0 : (0 : ℝ) < X + h := by linarith
   have hcαβ : 0 < c₀ - α - β := by linarith
-  have hIm := hInt (c₀ - β) (by linarith) (by linarith)
-  have hIp := hInt (c₀ + β) (by linarith) (by linarith)
-  refine (crossKerFar_polylog hX hh hcαβ hH hP0 hmono hPJ hIm hIp).trans ?_
+  refine (crossKerFar_polylog hX hh hcαβ hH hP0 hmono hPJ).trans ?_
   have hamp : (X + h) ^ (c₀ - α - β + 1) / h ≤ (X + h) ^ (c₀ + 1) / h := by
     have hle := Real.rpow_le_rpow_of_exponent_le hXh1 (by linarith : c₀ - α - β + 1 ≤ c₀ + 1)
     have hhinv : (0 : ℝ) ≤ 1 / h := one_div_nonneg.mpr hh.le
@@ -820,6 +805,10 @@ private lemma fl2_pin_gates {k L y η c₀ : ℝ} (hk : Real.exp 64 ≤ k) (hL :
   have h1L : (0 : ℝ) < 1 / L := by positivity
   rw [hc₀]; linarith
 
+/-- `1/10 ≤ 1/e`: the exponent constant `c = 1/10` is admissible (`hce` below). -/
+lemma fl2_tenth_le_exp : (1 : ℝ) / 10 ≤ 1 / Real.exp 1 :=
+  one_div_le_one_div_of_le (Real.exp_pos 1) (by linarith [Real.exp_one_lt_d9])
+
 /-- **§8 EXIT — THE TRUNCATED JOINT FACTORING AT THE POLY-LOG PIN**
 (`joint_cs_trunc_polylog`).  `GradeWindowC.joint_cs_trunc_pinC` at `T := H` with its `hKfar`
 binder DISCHARGED by §7 — the twin `FarL2`'s R1 page deliberately did not write, now
@@ -856,7 +845,6 @@ theorem joint_cs_trunc_polylog {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g p
     (g := fun q => g q * (q : ℂ) ^ (-(t₀' : ℂ) * I)) (X := k) (h := h) (y := y)
     (c₀ := c₀) (t₀ := t₀') (η := η) (H := H) (P := P) (J := J)
     hk1 hh0 hη0.le hcgate hH hP0 hmono hPJ
-    (fun σ _ _ => integrableOn_windowSum_sq_div_sq _ _ _ σ hH)
   exact joint_cs_trunc_pinC hg hc0 hce hk hL hy hη hc₀eq hh0 hMwin hFfar0 hFar hKfar hInt
 
 /-! ## §9 — THE DILATED-SCALE TWIN AT THE POLY-LOG RADIUS (STEP 4) -/
@@ -951,7 +939,6 @@ theorem dilated_scale_grade_polylog {g : ℕ → ℂ} (hg : ∀ p, p.Prime → �
     (c₀ := 1 + 1 / Real.log (k : ℝ)) (t₀ := t₀ + t₁)
     (η := 1 / Real.log (Real.log (k : ℝ) ^ 4)) (H := H) (P := P) (J := J)
     hk1 hh0 hη0.le hcgate hH hP0 hmono hPJ
-    (fun σ _ _ => integrableOn_windowSum_sq_div_sq _ _ _ σ hH)
   have hInt := jointIntegrableAtC_pin_free hg c (t₀ + t₁) M hk64
   have hmain := rhs_grade_at_scale_windowC hg hc0 hce hc1 hCb0 hCbound hk64
     (rfl : Real.log (k : ℝ) = _) (rfl : Real.log (k : ℝ) ^ 4 = _)
@@ -968,5 +955,74 @@ theorem dilated_scale_grade_polylog {g : ℕ → ℂ} (hg : ∀ p, p.Prime → �
     mul_le_mul_of_nonneg_left hexp hC0
   unfold farKfarPolylog
   linarith
+
+/-! ## §10 — THE TWO EXITS AT ONE POINT -/
+
+/-- **The hypotheses of `joint_cs_trunc_polylog` hold together**, at `g = 1`, `c = 1/10`, `t₀' = 0`,
+`M = 0`, `H = 1`, the cut `P = id`, and `k = ⌈e^64⌉` with the pin's own `L`, `y`, `η`, `c₀` and
+width `h = k/√L`.  The far sup is `far_supF_bound`'s and the joint integrability is
+`jointIntegrableAtC_pin_free`'s. -/
+theorem joint_cs_trunc_polylog_witness :
+    ∃ k : ℕ, Real.exp 64 ≤ (k : ℝ) ∧
+      ‖prop21RHS (fun q => 1 * (q : ℂ) ^ (-((0 : ℝ) : ℂ) * I)) 0 (k : ℝ)
+          ((k : ℝ) / Real.sqrt (Real.log (k : ℝ))) (1 + 1 / Real.log (k : ℝ))
+          (Real.log (k : ℝ) ^ 4) (1 / Real.log (Real.log (k : ℝ) ^ 4))‖
+        ≤ (1 / Real.pi) * (∫ α in (0 : ℝ)..(1 / Real.log (Real.log (k : ℝ) ^ 4)),
+              ∫ β in (0 : ℝ)..(1 / Real.log (Real.log (k : ℝ) ^ 4)),
+              rhsFboundC (1 / 10) 0 (Real.log (k : ℝ)) (β + 1 / Real.log (k : ℝ))
+                * crossKer (fun q => 1 * (q : ℂ) ^ (-((0 : ℝ) : ℂ) * I)) (k : ℝ)
+                    ((k : ℝ) / Real.sqrt (Real.log (k : ℝ))) (Real.log (k : ℝ) ^ 4)
+                    (1 + 1 / Real.log (k : ℝ)) 0 α β)
+          + (1 / Real.pi) * ((1 / Real.log (Real.log (k : ℝ) ^ 4)) ^ 2
+              * (farFbound (Real.log (k : ℝ))
+                * (((k : ℝ) + (k : ℝ) / Real.sqrt (Real.log (k : ℝ)))
+                      ^ (1 + 1 / Real.log (k : ℝ) + 1)
+                    / ((k : ℝ) / Real.sqrt (Real.log (k : ℝ)))
+                  * (2 * farL2Grade (fun q => 1 * (q : ℂ) ^ (-((0 : ℝ) : ℂ) * I)) (k : ℝ)
+                      (Real.log (k : ℝ) ^ 4)
+                      (1 + 1 / Real.log (k : ℝ) - 1 / Real.log (Real.log (k : ℝ) ^ 4)) 1 id
+                      ⌈(k : ℝ) / Real.log (k : ℝ) ^ 4⌉₊)))) := by
+  have hk64 : Real.exp 64 ≤ ((⌈Real.exp 64⌉₊ : ℕ) : ℝ) := Nat.le_ceil _
+  refine ⟨⌈Real.exp 64⌉₊, hk64, ?_⟩
+  set k : ℕ := ⌈Real.exp 64⌉₊
+  have hg : ∀ p : ℕ, p.Prime → ‖(fun _ : ℕ => (1 : ℂ)) p‖ ≤ 1 := fun _ _ => by simp
+  have hL64 : (64 : ℝ) ≤ Real.log (k : ℝ) := le_log_of_exp_le hk64
+  have hL0 : (0 : ℝ) < Real.log (k : ℝ) := by linarith
+  have hk0 : (0 : ℝ) < (k : ℝ) := lt_of_lt_of_le (Real.exp_pos 64) hk64
+  have hk3 : Real.exp 3 ≤ (k : ℝ) := le_trans (Real.exp_le_exp.mpr (by norm_num)) hk64
+  exact joint_cs_trunc_polylog (g := fun _ => 1) hg (c := 1 / 10) (by norm_num)
+    fl2_tenth_le_exp hk64 rfl rfl rfl rfl
+    (div_pos hk0 (Real.sqrt_pos.mpr hL0)) one_pos (P := id) rfl monotone_id rfl
+    (fun t _ => pretDistSq_nonneg _ _ _ (ellLin_norm_le_one _ (norm_twist_le_one hg 0))
+      (fun n => le_of_eq (costwist_norm _ n)))
+    (farFbound_nonneg hL0.le) (far_supF_bound hg (t₀' := 0) hk3 rfl rfl rfl rfl)
+    (jointIntegrableAtC_pin_free hg (1 / 10) 0 0 hk64)
+
+/-- **The hypotheses of `dilated_scale_grade_polylog` hold together**, at `g = 1`, `c = 1/10`,
+`t₀ = t₁ = 0`, `X = X_d = 2`, `M₀ = 0`, `Rad = H = 1`, the cut `P = id`, and `k = ⌈e^64⌉`; the
+short-interval constant is the one of `exists_shortIntervalDatum`. -/
+theorem dilated_scale_grade_polylog_witness :
+    ∃ (Cb : ℝ) (k : ℕ), 0 ≤ Cb ∧ ShortIntervalDatum Cb ∧ Real.exp 64 ≤ (k : ℝ) ∧
+      ‖prop21RHS (fun q => 1 * (q : ℂ) ^ (-((0 + 0 : ℝ) : ℂ) * I)) (0 + 0) (k : ℝ)
+          ((k : ℝ) / Real.sqrt (Real.log (k : ℝ))) (1 + 1 / Real.log (k : ℝ))
+          (Real.log (k : ℝ) ^ 4) (1 / Real.log (Real.log (k : ℝ) ^ 4))‖
+        ≤ gradeAbsConstC (1 / 10) Cb * (k : ℝ) * Real.exp (-(1 / 10) * (0 - dilGap 2 2))
+          + (1 / Real.pi) * ((1 / Real.log (Real.log (k : ℝ) ^ 4)) ^ 2
+              * (farFbound (Real.log (k : ℝ))
+                  * farKfarPolylog (fun q => 1 * (q : ℂ) ^ (-((0 + 0 : ℝ) : ℂ) * I)) (k : ℝ) 1 id
+                      ⌈(k : ℝ) / Real.log (k : ℝ) ^ 4⌉₊)) := by
+  obtain ⟨Cb, hCb0, hCb⟩ := exists_shortIntervalDatum
+  have hk64 : Real.exp 64 ≤ ((⌈Real.exp 64⌉₊ : ℕ) : ℝ) := Nat.le_ceil _
+  refine ⟨Cb, ⌈Real.exp 64⌉₊, hCb0, hCb, hk64, ?_⟩
+  have hg : ∀ p : ℕ, p.Prime → ‖(fun _ : ℕ => (1 : ℂ)) p‖ ≤ 1 := fun _ _ => by simp
+  have hone : ∀ n : ℕ, ‖(fun _ : ℕ => (1 : ℂ)) n‖ ≤ 1 := fun _ => by simp
+  have hk2 : (2 : ℝ) ≤ ((⌈Real.exp 64⌉₊ : ℕ) : ℝ) := by
+    linarith [Real.add_one_le_exp (64 : ℝ)]
+  exact dilated_scale_grade_polylog (g := fun _ => 1) hg (c := 1 / 10) (t₀ := 0) (t₁ := 0)
+    (X := 2) (Xd := 2) (M₀ := 0) (Rad := 1) (H := 1) (P := id) (by norm_num)
+    fl2_tenth_le_exp (by norm_num) hCb0 hCb hk64 le_rfl le_rfl hk2 one_pos (by simp)
+    (fun v _ => pretDistSq_nonneg _ _ _
+      (norm_seamCoeff_le (ellLin_norm_le_one _ hg) hone 0) (fun n => le_of_eq (costwist_norm v n)))
+    rfl monotone_id rfl
 
 end Salt.MR

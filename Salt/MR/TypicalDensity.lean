@@ -471,9 +471,9 @@ theorem densSieve_full_ge {P Q : ℕ} (hP : 2 ≤ P) (hPQ : P ≤ Q) :
 hypothesis that the error is below the main scale, `count ≤ C·(log P/log Q)·X`. -/
 
 /-- **§5 (conditional exit stone).**  The MR Lemma-2.2 density bound, modulo the Selberg
-bounding-sum lower bound `hG` (discharged unconditionally by `bandProd_selbergBoundingSum_ge`
-below when available) and a large-`X` guard `herr` folding the negligible sieve error into the
-main term. -/
+bounding-sum lower bound `hG` (`densSieve_boundingSum_ge_sqrt` below supplies it; the theorem
+without `hG` is `typical_density_le_sqrt`) and a large-`X` guard `herr` folding the negligible
+sieve error into the main term. -/
 theorem typical_density_le_of_boundingSum
     {c₄ : ℝ} (hc₄ : 0 < c₄)
     (hG : ∀ (P Q X : ℕ), 2 ≤ P → P ≤ Q → Real.log Q ≤ Real.sqrt (Real.log X) →
