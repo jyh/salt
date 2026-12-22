@@ -24,7 +24,8 @@ WHAT IT CHECKS
           syntax tree, the file has exactly one module-level `self_test`, its body is exactly
           the wire, the inner body is named nowhere else, and neither name is bound a second
           time (an assignment, a nested def, an import). Every such file that has a
-          self-test AND passes a writing verb to git carries the block (UNCOVERED).
+          self-test, or is itself a test by its name (*_test.py), AND passes a writing verb to
+          git carries the block (UNCOVERED).
   shell   every .sh under scripts/ or .githooks/, and every file there with no suffix whose first
           line is a shell `#!` (a hook), that runs `git init` or `git clone` defines
           `drop_git_env`, calls it at least twice with no line that runs git before the first
@@ -76,6 +77,9 @@ WIRE_STMT = WIRE                                    # the one statement self_tes
 EXEMPT = {
     "scripts/replay_openai_seven_eighths.sh":
         "not a test: it clones a public repository into its own scratch directory",
+    "scripts/push_range_test.py":
+        "saltbench's copy, kept byte-equal: it drops every GIT_* name before its first case and proves it itself, on a "
+        "repository planted under GIT_DIR and GIT_INDEX_FILE",
 }
 
 _G = "gi" + "t"                                     # this file must not read as a writer to itself
@@ -117,8 +121,10 @@ def cut_block(text: str):
     return None if b < 0 else text[a:b + len(END)]
 
 
-def writes_through_git(text: str) -> bool:
-    return bool(_HAS_SELF_TEST.search(text) and _QUOTED_GIT.search(text) and _QUOTED_VERB.search(text))
+def writes_through_git(text: str, rel: str = "") -> bool:
+    """A file with a self-test, or one that is itself a test (its name ends in _test.py), that passes a writing verb to git."""
+    is_test = rel.endswith("_test.py") or _HAS_SELF_TEST.search(text)
+    return bool(is_test and _QUOTED_GIT.search(text) and _QUOTED_VERB.search(text))
 
 
 def sh_makes_repo(text: str) -> bool:
@@ -179,7 +185,7 @@ def scan(root: str, exempt=None):
             continue
         text = _read(root, rel)
         has = DEF in text
-        w = writes_through_git(text)
+        w = writes_through_git(text, rel)
         if w:
             writers.append(rel)
         if has:
