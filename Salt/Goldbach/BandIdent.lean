@@ -50,22 +50,6 @@ open Salt.Chen
 
 /-! ## Part 0 — the oriented-factorization uniqueness kernel (private-wall restatement) -/
 
-/-- Re-proof of the private twin `prime_pair_unique_ident` / WindowSW `gold_prime_pair_unique`: the
-oriented `m ↦ {p₁, p₂}` factorization at `y` is unique.  The injectivity kernel of both band
-rectangle bijections. -/
-private lemma gold_pair_unique_bi {y p₁ p₂ p₁' p₂' : ℕ}
-    (h1 : p₁.Prime) (h1' : p₁'.Prime) (h2' : p₂'.Prime)
-    (hp1 : p₁ ≤ y) (hp2' : y < p₂')
-    (heq : p₁ * p₂ = p₁' * p₂') : p₁ = p₁' ∧ p₂ = p₂' := by
-  have hdvd : p₁ ∣ p₁' * p₂' := heq ▸ dvd_mul_right p₁ p₂
-  rcases (Nat.Prime.dvd_mul h1).mp hdvd with hd | hd
-  · have heqp : p₁ = p₁' := (Nat.prime_dvd_prime_iff_eq h1 h1').mp hd
-    refine ⟨heqp, ?_⟩
-    rw [heqp] at heq
-    exact Nat.eq_of_mul_eq_mul_left h1'.pos heq
-  · have heqp : p₁ = p₂' := (Nat.prime_dvd_prime_iff_eq h1 h2').mp hd
-    omega
-
 /-! ## Part A — the low rectangle (`p₂ ≤ Nf`, ordering automatic) -/
 
 open Classical in
@@ -142,7 +126,7 @@ theorem goldLowBox_pair_card {Ne z y : ℕ} {ε₀ : ℝ} {j Nf M a b X : ℕ}
     obtain ⟨_, _, _, hyp2', _, hp1prime', hp2prime', _, _, _⟩ := htri'
     rw [Prod.mk.injEq] at heq
     obtain ⟨hmeq, hneq⟩ := heq
-    obtain ⟨he1, he2⟩ := gold_pair_unique_bi hp1prime hp1prime' hp2prime' hp1y hyp2' hmeq
+    obtain ⟨he1, he2⟩ := Salt.Chen.prime_pair_unique hp1prime hp1prime' hp2prime' hp1y hyp2' hmeq
     exact Prod.ext_iff.mpr ⟨he1, Prod.ext_iff.mpr ⟨he2, hneq⟩⟩
   · intro q hq
     rw [Finset.mem_filter, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc] at hq
@@ -757,7 +741,7 @@ theorem goldSymBox_pair_card {Ne z y : ℕ} {ε₀ : ℝ} {j Nf M X : ℕ} (C : 
     rw [Prod.mk.injEq] at heq
     obtain ⟨hmeq, hqeq⟩ := heq
     have hyp : y < w'.2.1 := lt_of_le_of_lt (le_max_left y Nf) hpmax'
-    obtain ⟨he1, he2⟩ := gold_pair_unique_bi hp1prime hp1prime' hpprime' hp1y hyp hmeq
+    obtain ⟨he1, he2⟩ := Salt.Chen.prime_pair_unique hp1prime hp1prime' hpprime' hp1y hyp hmeq
     exact Prod.ext_iff.mpr ⟨he1, Prod.ext_iff.mpr ⟨he2, hqeq⟩⟩
   · intro qp hqp
     rw [Finset.mem_filter, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc] at hqp

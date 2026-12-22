@@ -31,11 +31,11 @@ them.  *An unrooted module is invisible to every instrument.*
 port's design block.  **They do NOT compose to the door**, and none of them discharges
 `MRTUniformityXi`.  The port's open gaps at the time of landing are the design block's
 G1 (`mrtQuality` has no producer), G3 (the L¹ twin of the unit-cell bridge) and G4 (the
-floor/socket datum mismatch); N2 in particular is **true but inert** until a floor
-uniform in `(t, q, χ)` exists to feed it — see its own section below.
+floor/socket datum mismatch).  Since then `mrtQuality_lamCoeff_ge` below supplies G1, and feeds
+N2, at a FIXED modulus cap `Q` only; at a `Q` that grows with `X` G1 is still open.
 
-The per-node docstrings that follow are those of the four original modules, carried over
-unchanged.
+The per-node docstrings that follow are those of the four original modules, unchanged but
+for the sentences on what a fixed `Q` supplies.
 -/
 
 namespace Salt.MR
@@ -169,7 +169,7 @@ family member's non-uniformity was generalised to the family, and
 * `chi_floor_all_unconditional_twisted` (`Salt/MR/ChiLLower.lean:718-726`) really does
   carry `((2 * orderOf χ : ℕ) : ℝ) ^ 2` in a denominator and subtract `primeDivSum q X`
   — that half was true, and is why it cannot feed this lemma.
-* But `capFreeFloor_all_chi_vt` (`Salt/MR/VkMidSharp.lean:461`) binds `∃ K` **outside**
+* But `capFreeFloor_all_chi_vt` (`Salt/MR/VkMidSharp.lean:442`) binds `∃ K` **outside**
   `∀ (q) [NeZero q] (χ) (X)`, so its floor value is uniform in `q` and `χ`; and
   `CapFreeFloor` (`Salt/MR/CapFreeArm.lean:111-113`) is stated over the box `|v| ≤ X`,
   which is this lemma's `|t| ≤ X`.  The two objects meet definitionally, by
@@ -177,13 +177,13 @@ family member's non-uniformity was generalised to the family, and
   `pretDistSq_lam_eq_lamCoeff`.
 
 ⛔ **THE RESIDUAL, STATED SO IT IS NOT MISTAKEN FOR CLOSURE.**  That floor is gated by a
-**per-`q` threshold hypothesis** (`VkMidSharp.lean:464-469`), which this lemma's `∀ q ≤ Q`
+**per-`q` threshold hypothesis** (`VkMidSharp.lean:445-450`), which this lemma's `∀ q ≤ Q`
 needs discharged at *every* `q`.  A `q ≤ Q`-shaped discharge of it was **NOT FOUND UNDER
 THREE ARMS**; the nearest landed instrument, `pieceFloor_vt_threshold_of_loglog`
 (`Salt/MR/RbdSupply.lean:492`), does exactly this job but at the arc-denominator cap
 `(q:ℝ) ≤ arcDen 12 H` and at the datum `pieceDatum χ 𝒥 Pseq Qseq`, not at `lamChi χ`.
-⇒ **Read this as: the index-uniformity half is supplied MODULO a named, absent,
-arithmetic-only uniformisation — never as "G1 is closed".**  Nothing here is built.
+⇒ **For a `Q` that grows with `X` this half is supplied MODULO that absent uniformisation.**  At a
+FIXED `Q` none is needed: `capFreeFloor_lamChi_eventually` below takes the largest threshold.
 -/
 
 
@@ -333,12 +333,12 @@ The chain, all three links landed:
 * `pretDistSq_lam_eq_lamCoeff` (`Salt/MR/MRTPort.lean:255`, node N3) — the `lam`/`lamCoeff`
   bridge, legitimate because `pretDistSq` reads its left datum only at primes.
 
-⛔ **SCOPE.**  This closes the *shape* of design-block gap G1: it turns a cap-free datum
-floor into a `mrtQuality` floor.  It does **not** produce the hypothesis `hfloor`.  The
-residual named at `MRTPort.lean` — that `capFreeFloor_all_chi_vt`
-(`Salt/MR/VkMidSharp.lean:461`) is gated by a per-`q` threshold with no `q ≤ Q`-shaped
-discharge in the corpus — is untouched here and is exactly what `hfloor` still costs.
-**Read this as a producer for `mrtQuality`, never as "G1 is closed".**
+⛔ **SCOPE.**  `mrtQuality_lower_of_capFreeFloor` turns a cap-free datum floor, its hypothesis
+`hfloor`, into a `mrtQuality` floor: the *shape* of design-block gap G1.  At every FIXED `Q`, for
+`X` past a threshold that depends on `Q`, `capFreeFloor_lamChi_eventually` supplies `hfloor` from
+`capFreeFloor_all_chi_vt` (`Salt/MR/VkMidSharp.lean:442`), and `mrtQuality_lamCoeff_ge` is the
+composition.  For a `Q` that grows with `X`, `hfloor` still costs a bound on that threshold in
+terms of `Q`, and this file has none.
 -/
 
 
@@ -365,6 +365,81 @@ theorem mrtQuality_lower_of_capFreeFloor {X Q : ℝ}
       ≤ pretDistSq (lamChi χ) (costwist t) X := le_of_lt hstrict
     _ = pretDistSq lam (chiTwist χ t) X := hbridge.symm
     _ = pretDistSq lamCoeff (chiTwist χ t) X := pretDistSq_lam_eq_lamCoeff _ X
+
+/-- **The cap-free floor for every character of every modulus up to a fixed `N`, past one
+threshold.**  `capFreeFloor_all_chi_vt N` gives the floor at each `q ≤ N` once
+`40·logloglog X + 32·(debits at q) < loglog X`.  At a fixed `N` there are finitely many `q`, so
+finitely many debits, and `40·log L ≤ L/2 + O(1)` at `L = loglog X` clears each of them for large
+`X`; the finitely many thresholds have a common one.
+
+The threshold is an existential that depends on `N`: nothing here bounds its growth in `N`. -/
+theorem capFreeFloor_lamChi_eventually (N : ℕ) :
+    ∃ X₀ : ℝ, 0 < X₀ ∧ ∀ X : ℝ, X₀ ≤ X →
+      ∀ q : ℕ, 1 ≤ q → q ≤ N → ∀ χ : DirichletCharacter ℂ q, CapFreeFloor (lamChi χ) X := by
+  obtain ⟨K, -, hK⟩ := capFreeFloor_all_chi_vt N
+  have hLL : Filter.Tendsto (fun X : ℝ => Real.log (Real.log X)) Filter.atTop Filter.atTop :=
+    Real.tendsto_log_atTop.comp Real.tendsto_log_atTop
+  have key : ∀ c : ℝ, ∀ᶠ X : ℝ in Filter.atTop,
+      40 * Real.log (Real.log (Real.log X)) + c < Real.log (Real.log X) := by
+    intro c
+    filter_upwards [hLL.eventually_gt_atTop (max 0 (2 * (40 * Real.log 80 + c)))] with X hX
+    have hL0 : 0 < Real.log (Real.log X) := lt_of_le_of_lt (le_max_left _ _) hX
+    have hLc : 2 * (40 * Real.log 80 + c) < Real.log (Real.log X) :=
+      lt_of_le_of_lt (le_max_right _ _) hX
+    have h1 := Real.log_le_sub_one_of_pos (div_pos hL0 (by norm_num : (0 : ℝ) < 80))
+    rw [Real.log_div hL0.ne' (by norm_num)] at h1
+    linarith
+  have hall : ∀ᶠ X : ℝ in Filter.atTop, ∀ i ∈ Finset.range N,
+      40 * Real.log (Real.log (Real.log X))
+          + 32 * ((1 / 8) * Real.log ((i + 1 : ℕ) : ℝ) + (1 / 4) * mertensCap (i + 1)
+              + vkDebitConst (vkEulerCorr (i + 1) * vkTwistConst (i + 1))
+              + vkMidDebitSharp (i + 1) + K + 25)
+        < Real.log (Real.log X) :=
+    (Filter.eventually_all_finset _).mpr fun i _ => key _
+  obtain ⟨X₁, hX₁⟩ := Filter.eventually_atTop.mp hall
+  refine ⟨max X₁ (Real.exp (Real.exp 1)), lt_max_of_lt_right (Real.exp_pos _), ?_⟩
+  intro X hX q hq1 hqN χ
+  obtain ⟨i, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.one_le_iff_ne_zero.mp hq1)
+  exact hK (i + 1) χ X hqN (le_trans (le_max_right _ _) hX)
+    (hX₁ X (le_trans (le_max_left _ _) hX) i (Finset.mem_range.mpr hqN))
+
+/-- **The Liouville function's quality `M(λ; X, Q)` tends to infinity with `X`, at every fixed
+`Q ≥ 1`:** `(1/32)·loglog X + 25 ≤ M(lamCoeff; X, Q)` past a threshold that depends on `Q`.
+This is `mrtQuality_lower_of_capFreeFloor` with its hypothesis `hfloor` supplied by
+`capFreeFloor_lamChi_eventually` at `N = ⌊Q⌋₊`. -/
+theorem mrtQuality_lamCoeff_ge {Q : ℝ} (hQ : 1 ≤ Q) :
+    ∃ X₀ : ℝ, 0 < X₀ ∧ ∀ X : ℝ, X₀ ≤ X →
+      (1 / 32) * Real.log (Real.log X) + 25 ≤ mrtQuality lamCoeff X Q := by
+  obtain ⟨X₀, h0, h⟩ := capFreeFloor_lamChi_eventually ⌊Q⌋₊
+  exact ⟨X₀, h0, fun X hX => mrtQuality_lower_of_capFreeFloor (h0.le.trans hX) hQ
+    fun q hq hqQ χ => h X hX q hq (Nat.le_floor hqQ) χ⟩
+
+/-- **Hypothesis (2.3) of MRT Proposition 2.4 holds for the Liouville function at every fixed
+`W` and all large `X`:** `W ≤ exp(M(lamCoeff; X, W)/3)`, the hypothesis as `MRTProp24` states
+it.  The threshold depends on `W`; for a `W` that grows with `X` this says nothing.  Below
+`W = 1` no modulus is admissible, the infimum of the empty set is `0`, and `W < 1 = exp 0`. -/
+theorem mrtQuality_lamCoeff_le_exp (W : ℝ) :
+    ∃ X₀ : ℝ, 0 < X₀ ∧ ∀ X : ℝ, X₀ ≤ X → W ≤ Real.exp (mrtQuality lamCoeff X W / 3) := by
+  rcases lt_or_ge W 1 with hW | hW
+  · refine ⟨1, one_pos, fun X _ => ?_⟩
+    have hempty : mrtQuality lamCoeff X W = 0 := by
+      unfold mrtQuality
+      convert Real.sInf_empty
+      refine Set.eq_empty_of_forall_notMem ?_
+      rintro m ⟨t, q, χ, -, hq, hqW, -⟩
+      have : (1 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq
+      linarith
+    rw [hempty, zero_div, Real.exp_zero]
+    exact hW.le
+  obtain ⟨X₀, h0, h⟩ := mrtQuality_lamCoeff_ge hW
+  have hLL : Filter.Tendsto (fun X : ℝ => Real.log (Real.log X)) Filter.atTop Filter.atTop :=
+    Real.tendsto_log_atTop.comp Real.tendsto_log_atTop
+  obtain ⟨X₁, hX₁⟩ := Filter.eventually_atTop.mp (hLL.eventually_ge_atTop (96 * Real.log W))
+  refine ⟨max X₀ X₁, lt_max_of_lt_left h0, fun X hX => ?_⟩
+  have h1 := h X (le_trans (le_max_left _ _) hX)
+  have h2 := hX₁ X (le_trans (le_max_right _ _) hX)
+  rw [← Real.log_le_iff_le_exp (by linarith)]
+  linarith
 
 /-!
 ## Item 15 — N5: the `L`-side arm of Tao Prop. 2.4's `min` binder
@@ -428,7 +503,7 @@ ONE of the socket's two optional payloads and drop the other:
 * `M4Close.m4_door_contradiction_of_live_split` (`M4Close.lean:764`) discards the tower with
   a `-` in its `obtain` (`:778`) and carries no headroom conjunct at all;
 * `MRTPort.regime_headroom_at_socket` (`MRTPort.lean:101`) discards the tower with a `-`
-  (`:113`) and trades it for the `B₅ = 12` W-headroom `(log H₊)^{1500} ≤ log (x/(2ω))`, but
+  (`:115`) and trades it for the `B₅ = 12` W-headroom `(log H₊)^{1500} ≤ log (x/(2ω))`, but
   serves the SOCKET's single open binder, not the door register.
 
 This file is the join: the door register with BOTH conjuncts in one `∃ R` payload.  It is
@@ -485,7 +560,7 @@ theorem door_contradiction_with_headroom_and_tower :
   refine ⟨Cg, ε, δ₀, hCg, hε, hδ₀, ?_⟩
   intro U1floor g
   -- the socket's `U1floor` is the LAST floor slot: join all three demands into it
-  -- (`MRTPort.lean:110-112`), and name ⟦THE NAMED AMENDMENT⟧ instead of discarding it
+  -- (as `regime_headroom_at_socket` does), and name ⟦THE NAMED AMENDMENT⟧ instead of discarding it
   obtain ⟨R, hReps, hU1, hRg, hRtow, hR⟩ :=
     hexit (max U1floor (max ⌈Real.exp 36000000⌉₊ (epsFloor ε))) g
   have hfloor : U1floor ≤ R.Hlo := le_trans (le_max_left _ _) hU1

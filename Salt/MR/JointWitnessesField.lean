@@ -35,13 +35,14 @@ import Salt.Weil.PointCount
 import Salt.HB.Lemma5Bilinear
 
 /-!
-# Joint points for the theorems that read a structure's fields and no bundle (O114 row 545)
+# Joint points for theorems that read a structure, a field or a def, and no bundle (O114 row 545)
 
 Each theorem below USES one landed theorem at one point where all of its hypotheses hold. The
-landed theorems are the orphans (no other declaration used them) whose hypotheses read a field of
-a structure (`R.x ≤ x'`, `R.a = 1`, `ρ.re < 1`, `F.l₁ (2 * x) ≤ V₁`) and name no Tier A bundle. A
-use makes each one non-vacuous at that point and nothing more: several points are degenerate (an
-empty `Finset`, the zero function, the trivial character mod `1`).
+landed theorems are orphans: no other proof term used them (a `simp` call that uses an `rfl`
+lemma, as the enlargement ones are, leaves no trace), and their hypotheses read a structure in
+dot form, a field (`R.x ≤ x'`, `R.a = 1`, `ρ.re < 1`) or a def (`F.l₁ (2 * x) ≤ V₁`), and name
+no Tier A bundle. A use makes each one non-vacuous at that point and nothing more: several
+points are degenerate (an empty `Finset`, the zero function, the trivial character mod `1`).
 
 The points:
 - a regime of stride `1`, `strideOneRegime` (`chowlaRegime_exists`), for the regime
@@ -532,13 +533,13 @@ theorem mselM_le_doorRowFloor : mselM ≤ doorRowFloor mselM :=
 theorem mselM_le_doorRowFloorL : mselM ≤ doorRowFloorL mselM :=
   Nat.le_mul_of_pos_right _ (by unfold AdoorL; have := one_le_mselM; positivity)
 
-theorem hbf0 {M : ℕ} : 24 * (0 : ℝ) / 1 ≤ (M : ℝ) := by
+theorem msel_hbf0 {M : ℕ} : 24 * (0 : ℝ) / 1 ≤ (M : ℝ) := by
   rw [mul_zero, zero_div]; exact Nat.cast_nonneg _
 
-theorem hgr0 {n : ℕ} : 242 * (0 : ℝ) ≤ (n : ℝ) := by
+theorem msel_hgr0 {n : ℕ} : 242 * (0 : ℝ) ≤ (n : ℝ) := by
   rw [mul_zero]; exact Nat.cast_nonneg _
 
-/-- The four row facts, named so the uses below stay short. -/
+/-- Six facts at the point, two rows and four block exponents, named so the uses stay short. -/
 theorem msel_row : 2 ^ doorRowFloor mselM ≤ mselRegime.Hlo :=
   mselFloor_spec.1.trans mselRegime_spec.2
 
@@ -559,33 +560,33 @@ theorem msel_h4 : 4 * s13BlockExp_L_gk 0 mselM ≤ mselRegime.Hhi :=
 
 theorem s13_MSelect_of_headroom_at :
     type_of% (s13_MSelect_of_headroom (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime) (M := mselM)
-      hbf0 (msel_win msel_row) hgr0 (msel_abs mselM_le_doorRowFloor)
+      msel_hbf0 (msel_win msel_row) msel_hgr0 (msel_abs mselM_le_doorRowFloor)
       (msel_head msel_h1)) :=
-  s13_MSelect_of_headroom (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime) (M := mselM) hbf0
-    (msel_win msel_row) hgr0 (msel_abs mselM_le_doorRowFloor) (msel_head msel_h1)
+  s13_MSelect_of_headroom (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime) (M := mselM) msel_hbf0
+    (msel_win msel_row) msel_hgr0 (msel_abs mselM_le_doorRowFloor) (msel_head msel_h1)
 
 theorem s13_MSelect_of_headroom_gk_at :
     type_of% (s13_MSelect_of_headroom_gk 0 (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime)
-      (M := mselM) hbf0 (msel_win msel_row) hgr0 (msel_abs mselM_le_doorRowFloor)
+      (M := mselM) msel_hbf0 (msel_win msel_row) msel_hgr0 (msel_abs mselM_le_doorRowFloor)
       (msel_head msel_h2)) :=
   s13_MSelect_of_headroom_gk 0 (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime) (M := mselM)
-    hbf0 (msel_win msel_row) hgr0 (msel_abs mselM_le_doorRowFloor)
+    msel_hbf0 (msel_win msel_row) msel_hgr0 (msel_abs mselM_le_doorRowFloor)
     (msel_head msel_h2)
 
 theorem s13_MSelect_L_of_headroom_at :
     type_of% (s13_MSelect_L_of_headroom (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime)
-      (M := mselM) one_le_mselM hbf0 (msel_win msel_rowL) hgr0
+      (M := mselM) one_le_mselM msel_hbf0 (msel_win msel_rowL) msel_hgr0
       (msel_abs mselM_le_doorRowFloorL) (msel_head msel_h3)) :=
   s13_MSelect_L_of_headroom (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime) (M := mselM)
-    one_le_mselM hbf0 (msel_win msel_rowL) hgr0 (msel_abs mselM_le_doorRowFloorL)
+    one_le_mselM msel_hbf0 (msel_win msel_rowL) msel_hgr0 (msel_abs mselM_le_doorRowFloorL)
     (msel_head msel_h3)
 
 theorem s13_MSelect_L_of_headroom_gk_at :
     type_of% (s13_MSelect_L_of_headroom_gk 0 (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime)
-      (M := mselM) one_le_mselM hbf0 (msel_win msel_rowL) hgr0
+      (M := mselM) one_le_mselM msel_hbf0 (msel_win msel_rowL) msel_hgr0
       (msel_abs mselM_le_doorRowFloorL) (msel_head msel_h4)) :=
   s13_MSelect_L_of_headroom_gk 0 (Cg := 0) (δ₀ := 1) (Λ := 0) (R := mselRegime) (M := mselM)
-    one_le_mselM hbf0 (msel_win msel_rowL) hgr0 (msel_abs mselM_le_doorRowFloorL)
+    one_le_mselM msel_hbf0 (msel_win msel_rowL) msel_hgr0 (msel_abs mselM_le_doorRowFloorL)
     (msel_head msel_h4)
 
 /-! ## The flat arm's width

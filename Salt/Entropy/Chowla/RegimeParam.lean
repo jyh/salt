@@ -39,17 +39,6 @@ namespace Salt.Entropy.Chowla
 
 /-! ### Section A — the barely-divergent decrement clears `log 2` at any base -/
 
-/-- Non-summability transfers up an eventual pointwise bound `a ≤ b` on `[N, ∞)`
-    (a re-statement of `Diverge`'s `private` twin). -/
-private lemma param_not_summable_of_le {a b : ℕ → ℝ} (N : ℕ)
-    (ha : ∀ n, N ≤ n → 0 ≤ a n) (hab : ∀ n, N ≤ n → a n ≤ b n)
-    (hna : ¬ Summable a) : ¬ Summable b := by
-  intro hb
-  apply hna
-  rw [← summable_nat_add_iff N] at hb ⊢
-  exact hb.of_nonneg_of_le (fun n => ha (n + N) (Nat.le_add_left N n))
-    (fun n => hab (n + N) (Nat.le_add_left N n))
-
 /-- Every value of `chowlaTower 2 1 B` (base `B ≥ 4·10⁶`) is `≥ B`
     (base `1·B`; each step multiplies by `≥ 2`). -/
 lemma chowlaTower_base_ge {B : ℕ} (hB : 4000000 ≤ B) (j : ℕ) :
@@ -172,7 +161,7 @@ theorem dropSum_exceeds_log_two_base {B : ℕ} (hB : 4000000 ≤ B) :
     have h := hsum.mul_left 128
     exact (summable_congr (fun j => by ring)).mp h
   have hs_notsummable : ¬ Summable s := by
-    refine param_not_summable_of_le 30 (a := fun j => (1 / 128 : ℝ) * W (j + (jstar + 2)))
+    refine not_summable_of_eventually_le 30 (a := fun j => (1 / 128 : ℝ) * W (j + (jstar + 2)))
       (fun j hj => ?_) (fun j hj => ?_) hna
     · have hlp : 1 < Real.log ((j + (jstar + 2) : ℕ) : ℝ) := by
         have hP : (32 : ℝ) ≤ ((j + (jstar + 2) : ℕ) : ℝ) := by

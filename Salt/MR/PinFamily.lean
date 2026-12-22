@@ -438,15 +438,6 @@ definition of `η₂`.  Its interior is pin-agnostic.
 (`far_mass_cancel2`) — a second case of ⟦V6b⟧'s "at ANY `y`" — and the far page improves from
 `FarStar`'s `O(L^{−1/2}/log L)` to `O(L³/exp(L^{2/5}))`, i.e. faster than any power. -/
 
-/-- The pin's amplitude ratio `4(k+h)/(h·T) = 4(√L+1)/T` at `h = k/√L`
-(`FarClose`'s private `far_ratio_calcF`, re-derived). -/
-private lemma far_ratio_calc2 {X s Q : ℝ} (hX : 0 < X) (hs : 0 < s) (hQ : 0 < Q) :
-    4 * (X + X / s) / (X / s * Q) = 4 * (s + 1) / Q := by
-  have hX' : X ≠ 0 := ne_of_gt hX
-  have hs' : s ≠ 0 := ne_of_gt hs
-  have hQ' : Q ≠ 0 := ne_of_gt hQ
-  field_simp
-
 /-- **THE EXACT CANCELLATION AT `y₂` (`far_mass_cancel2`).**
 
   `(k/y₂)^{η₂−1/L}·y₂^{−1/L} = k^{η₂}/e²`.
@@ -563,7 +554,7 @@ theorem far_kernel_bound_T2 {d : ℕ → ℂ} {t₀' k L c₀ y η T : ℝ}
       = (k + k / Real.sqrt L) ^ (c₀ - α - β)
         * (4 * (k + k / Real.sqrt L) / (k / Real.sqrt L * T)) := by
     rw [Real.rpow_add hbase0, Real.rpow_one]; ring
-  rw [hsplit, far_ratio_calc2 hk0 hs0 hT]
+  rw [hsplit, far_ratio_calc hk0 hs0 hT]
   have hrpow : (k + k / Real.sqrt L) ^ (c₀ - α - β) ≤ (k + k / Real.sqrt L) ^ c₀ :=
     Real.rpow_le_rpow_of_exponent_le hbase (by linarith [hα.1, hβ.1])
   have hamp : (0 : ℝ) ≤ 4 * (Real.sqrt L + 1) / T := by positivity
@@ -758,25 +749,6 @@ theorem far_kfar_star2_le {d : ℕ → ℂ} (hd : ∀ p, p.Prime → ‖d p‖ �
           * (k * (L ^ ((2 : ℝ) / 5) * Real.sqrt L * L) / ypin2 L) := mul_one _
     _ ≤ 720 * (Real.log 4 + 4) ^ 2 * (k * L ^ 2 / ypin2 L) := hstep
 
-/-- **The crown's currency, floored** (`FarStar`'s private `log_price_floor`, re-derived). -/
-private lemma log_price_floor2 {X L : ℝ} (hXe : Real.exp 1 ≤ X) (hXL : Real.log X ≤ 2 * L) :
-    1 / (2 * L) ≤ Real.log X ^ (-(1 / (32 * Real.exp 1))) := by
-  have hX0 : (0 : ℝ) < X := lt_of_lt_of_le (Real.exp_pos 1) hXe
-  have hu1 : (1 : ℝ) ≤ Real.log X := le_log_of_exp_le hXe
-  have hu0 : (0 : ℝ) < Real.log X := by linarith
-  have he1 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
-  have ha1 : 1 / (32 * Real.exp 1) ≤ 1 := by
-    rw [div_le_one (by positivity)]; linarith
-  have h1 : Real.log X ^ (-(1 : ℝ)) ≤ Real.log X ^ (-(1 / (32 * Real.exp 1))) :=
-    Real.rpow_le_rpow_of_exponent_le hu1 (by linarith)
-  have h2 : Real.log X ^ (-(1 : ℝ)) = (Real.log X)⁻¹ := by
-    rw [Real.rpow_neg hu0.le, Real.rpow_one]
-  have h3 : 1 / (2 * L) ≤ (Real.log X)⁻¹ := by
-    rw [inv_eq_one_div]
-    exact one_div_le_one_div_of_le hu0 hXL
-  rw [h2] at h1
-  linarith
-
 /-- **The far arm's ABSOLUTE constant at `T*₂`** — `Cfar₂ = (720/π)·C_S·C_F·e^{24/e}·
 (log 4+4)²`.  No `k`, no `X`, no `L`. -/
 def farCStar2 : ℝ := 720 * rhsCSF * Real.exp (24 / Real.exp 1) * (Real.log 4 + 4) ^ 2 / Real.pi
@@ -820,7 +792,7 @@ theorem hfar_star2 {d : ℕ → ℂ} (hd : ∀ p, p.Prime → ‖d p‖ ≤ 1) {
     have h2 : Real.log 2 ≤ 1 := by
       have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2); linarith
     linarith
-  have hfloor := log_price_floor2 hXe hlogX
+  have hfloor := log_price_floor hXe hlogX
   have hC0 : (0 : ℝ) ≤ farCStar2 * k := mul_nonneg farCStar2_nonneg hk0.le
   have hK := far_kfar_star2_le hd hk hL
   have hFnn : (0 : ℝ) ≤ farFbound L := farFbound_nonneg hL0.le

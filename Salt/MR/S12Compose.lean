@@ -290,7 +290,14 @@ DISCHARGED here from `PortClose.mmuChiRate_holds_gated` (the port's landed cente
 carries no hypotheses); `Aexp` is a free saving PARAMETER of the band, not an open statement.
 
 ⟦THE FOUR LOG SCALES⟧ stay apart, and the ⟦TWO THRESHOLDS⟧ `δ₀` (glue) and `δ_sock` (socket)
-are never unified. -/
+are never unified.
+
+**⟦VACUOUS⟧ (2026-12-08)** At the regime this proof builds (`loglogFloor50 ≤ R.Hlo`), at every
+`M ≥ 1` and `Cp ≥ 0`, A5 and `hframe` never hold together
+(`logChowla2_capstone_antecedents_false`, in `S12CapstoneVacuity`,
+at `ρ = doorRhoOfDelta … ≤ 1`), so the implication carried is empty.
+`logChowla2_capstone_conditional_of_road` proves this statement from the road alone, and
+(C)'s NOTHING above counts open hypotheses, not a live route. -/
 theorem logChowla2_capstone_conditional (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (K δ₀ Ct Cq cs T₀ Kq Ks : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < K ∧ 0 < δ₀ ∧
@@ -443,7 +450,12 @@ Everything else in the statement and the proof is VERBATIM §2. -/
 change of the KNOT-1 arity surgery — see §3's header for the grant) and
 `M4CapWire.DoorCapBasePerBlock` in place of `DoorCapBase`.  The conclusion, the four other
 frame families, the spine arithmetic, the share table and the ten gate discharges are
-byte-identical to §2. -/
+byte-identical to §2.
+
+**⟦VACUOUS⟧ (2026-12-08)** At the regime this proof builds (`loglogFloor50 ≤ R.Hlo`), at every
+`M ≥ 1` and `Cp ≥ 0`, A5 and `hframe` never hold together
+(`logChowla2_capstone_antecedents_false`, in `S12CapstoneVacuity`,
+at `ρ = doorRhoOfDelta … ≤ 1`), so the implication carried is empty. -/
 theorem logChowla2_capstone_conditional_perBlock (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (K δ₀ Ct Cq cs T₀ Kq Ks : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < K ∧ 0 < δ₀ ∧
@@ -647,7 +659,12 @@ set_option maxHeartbeats 1000000 in
 `logChowla2_capstone_conditional_perBlock` with the R3 quantifier re-cut: `x₀` in the top
 constant block, `R` chosen before `M`, `C'` after `M`, and the crossing/absorption exponents
 split into `epsf`/`epsrf`.  The conclusion, the ten gate discharges, the share table and every
-frame family are byte-identical to §3; see §4's header for the grant and the exact prefix. -/
+frame family are byte-identical to §3; see §4's header for the grant and the exact prefix.
+
+**⟦VACUOUS⟧ (2026-12-08)** At the regime this proof builds (`loglogFloor50 ≤ R.Hlo`), at every
+`M ≥ 1` and `Cp ≥ 0`, A5 and `hframe` never hold together
+(`logChowla2_capstone_antecedents_false`, in `S12CapstoneVacuity`,
+at `ρ = doorRhoOfDelta … ≤ 1`), so the implication carried is empty. -/
 theorem logChowla2_capstone_final (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (K δ₀ Ct Cq cs T₀ Kq Ks : ℝ) (x₀ : ℕ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < K ∧ 0 < δ₀ ∧
@@ -854,7 +871,7 @@ theorem m4_second_road_L2_gk (K : ℕ) :
     have hB := hBcl0 H
     nlinarith [h]
 
-/-- `doorFuseFrame_reEps` (:637) at the lever.  Ten of the eleven fields do not mention the
+/-- `doorFuseFrame_reEps` (:649) at the lever.  Ten of the eleven fields do not mention the
 exponent, and the two that do are `G`-free. -/
 theorem doorFuseFrame_reEps_gk (K : ℕ) {M Xd j : ℕ} {Cs Ccc ε ε' : ℝ}
     (hF : DoorFuseFrame_gk K M Xd j Cs Ccc ε) (h0 : 0 ≤ ε')
@@ -866,8 +883,13 @@ theorem doorFuseFrame_reEps_gk (K : ℕ) {M Xd j : ℕ} {Cs Ccc ε ε' : ℝ}
 
 set_option maxHeartbeats 1000000 in
 -- the statement re-elaborates the full levered residue against the capstone's binder list
-/-- `logChowla2_capstone_conditional` (:294) at the lever.  The `K ≤ 1.7·10⁸` side condition
-rides in from `S11Hoist`'s levered terminal (ultimately `DoorFrame`'s `A_gate_logK`). -/
+/-- `logChowla2_capstone_conditional` (:301) at the lever.  The `K ≤ 1.7·10⁸` side condition
+rides in from `S11Hoist`'s levered terminal (ultimately `DoorFrame`'s `A_gate_logK`).
+
+**⟦VACUOUS⟧ (2026-12-08)** At the regime this proof builds (`loglogFloor50 ≤ R.Hlo`), at every
+`M ≥ 1` and `Cp ≥ 0`, A5 and `hframe` never hold together
+(`logChowla2_capstone_gk_antecedents_false`, in `S12CapstoneVacuity`,
+at `ρ = doorRhoOfDelta … ≤ 1`), so the implication carried is empty. -/
 theorem logChowla2_capstone_conditional_gk (K : ℕ) (hK : K ≤ 170000000)
     (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (Kc δ₀ Ct Cq cs T₀ Kq Ks : ℝ),
@@ -992,7 +1014,12 @@ theorem logChowla2_capstone_conditional_gk (K : ℕ) (hK : K ≤ 170000000)
 
 set_option maxHeartbeats 1000000 in
 -- the statement re-elaborates the full levered residue against the capstone's binder list
-/-- `logChowla2_capstone_conditional_perBlock` (:447) at the lever. -/
+/-- `logChowla2_capstone_conditional_perBlock` (:459) at the lever.
+
+**⟦VACUOUS⟧ (2026-12-08)** At the regime this proof builds (`loglogFloor50 ≤ R.Hlo`), at every
+`M ≥ 1` and `Cp ≥ 0`, A5 and `hframe` never hold together
+(`logChowla2_capstone_gk_antecedents_false`, in `S12CapstoneVacuity`,
+at `ρ = doorRhoOfDelta … ≤ 1`), so the implication carried is empty. -/
 theorem logChowla2_capstone_conditional_perBlock_gk (K : ℕ) (hK : K ≤ 170000000)
     (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (Kc δ₀ Ct Cq cs T₀ Kq Ks : ℝ),
@@ -1117,7 +1144,12 @@ theorem logChowla2_capstone_conditional_perBlock_gk (K : ℕ) (hK : K ≤ 170000
 
 set_option maxHeartbeats 1000000 in
 -- the statement re-elaborates the full levered residue against the re-cut prefix
-/-- `logChowla2_capstone_final` (:651) at the lever — the `∀x ∃M` prefix, levered. -/
+/-- `logChowla2_capstone_final` (:668) at the lever — the `∀x ∃M` prefix, levered.
+
+**⟦VACUOUS⟧ (2026-12-08)** At the regime this proof builds (`loglogFloor50 ≤ R.Hlo`), at every
+`M ≥ 1` and `Cp ≥ 0`, A5 and `hframe` never hold together
+(`logChowla2_capstone_gk_antecedents_false`, in `S12CapstoneVacuity`,
+at `ρ = doorRhoOfDelta … ≤ 1`), so the implication carried is empty. -/
 theorem logChowla2_capstone_final_gk (K : ℕ) (hK : K ≤ 170000000)
     (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (Kc δ₀ Ct Cq cs T₀ Kq Ks : ℝ) (x₀ : ℕ),
