@@ -116,7 +116,9 @@ DELTA_LIMITS = ("DELTA LIMITS: REV is taken as given, so it must be the merge-ba
                 "pull request re-worded is paired with a row at REV left over in the same (citing file, locator, N), in "
                 "file order, so a stale cite deleted and another written to the same locator in one citing file reads "
                 "as the same row; NAME OTHER on lines the pull request wrote is printed and never red; a wrong re-key "
-                "onto a non-blank line reads HOLDS (C is the re-key) and only that NAME list can show it")
+                "onto a non-blank line reads HOLDS (C is the re-key) and only that NAME list can show it; a range "
+                "(File.lean:N-M) is reported at the head and never compared, so one that a pull request leaves stale does "
+                "not red it; a run that is killed leaves its temporary worktree registered (git worktree prune)")
 ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
 
 
@@ -527,8 +529,9 @@ def delta(root, rev, verbose=False, out=print, got=None):
     if got is not None:
         got.update(new=new, names=names, head=[d for _, d in head], base=[d for _, d in base])
     if verbose:
-        for s in hs[:-2]:                                                   # the head's rows; its summary is below
-            out(s)
+        for s in hs:                                                        # the head's rows; its summaries are below
+            if not s.startswith(("check_plain_cites:", "LIMITS")):
+                out(s)
     for d, b in new:
         out("  NEW STALE " + fmt(d)[2:] + ("  (no row at the base)" if b is None else f"  (at the base: {b['cls']})"))
     for d in names:
@@ -536,6 +539,9 @@ def delta(root, rev, verbose=False, out=print, got=None):
     sb = sum(1 for _, d in base if d["cls"] in STALE)
     out("  at the head: " + [s for s in hs if s.startswith("check_plain_cites: REPORT")][0])
     out("  at the base: " + [s for s in bs if s.startswith("check_plain_cites: REPORT")][0])
+    for s in hs:                                                            # ranges are reported, never compared
+        if s.startswith("check_plain_cites: RANGES"):
+            out("  at the head: " + s)
     out(f"check_plain_cites: DELTA (red on NEW STALE) against --base {B[:10]}: NEW STALE {len(new)}; STALE at the base "
         f"{sb}, at the head {sum(1 for _, d in head if d['cls'] in STALE)}, gone {sb - len(kept)}; NAME OTHER on lines "
         f"this pull request wrote {len(names)} (printed, never red); head {th:.1f} s, base {tb:.1f} s, "
@@ -1016,6 +1022,11 @@ def _self_test_inner():
               " then LIMITS and DELTA_LIMITS", len(dl) == 1 and ": NEW STALE 5; STALE at the base 4, at the head 9, gone 0;"
               " NAME OTHER on lines this pull request wrote 1 (" in dl[0] and " s in all" in dl[0]
               and sink[-2:] == [LIMITS, DELTA_LIMITS])
+        vs = []
+        delta(t, c1, verbose=True, out=vs.append)
+        seen = [sum(1 for s in out if w in s) for out in (sink, vs) for w in ("cites: REPORT", "cites: RANGES")]
+        check(f"the delta prints the REPORT line of the head and of the base and the RANGES line of the head, each once, also"
+              f" under --verbose (got {seen})", seen == [2, 1, 2, 1] and len(vs) > len(sink))
         check("the base's temporary worktree is removed", g("worktree", "list", "--porcelain").stdout.count("worktree ") == 1)
         check("the caller's checkout is never moved: HEAD is still p1 and the tree is clean after the run (the base is read"
               " in its own worktree, not by a checkout another process could race)",
