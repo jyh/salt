@@ -798,7 +798,7 @@ theorem linear_sieve_lower_rosser_assembled (s : BoundingSieve) (D z : ℕ) (hz2
   linear_sieve_lower_rosser s D z hz2 hzD hz htm N sparam ε C₂ Q hQ
     (hmain_lower s D N sparam ε C₂ hTbound)
 
-/-! ## Part G — the `hbar → hBJS` majorant bridge (Lemma 11 proved since: `SharpClose`)
+/-! ## Part G — the `hbar → hBJS` majorant bridge (Lemma 11's step, ε ≤ 1/1000: `stepHypWPC_sharpB`)
 
 `LinearSieve.hmain` is phrased against BJS's piecewise `hBJS`; C1b's per-level bounds
 (`fseq_le`) are against the exponential majorant `hbar` (decay rate `6/5`).  Since `hbar`
