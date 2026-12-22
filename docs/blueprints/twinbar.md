@@ -23,6 +23,10 @@ The method's reach pinned to a 0.003-wide certified interval sitting
 0.614 below the twin threshold: the impossibility is quantitatively
 honest — not a photo finish.
 
+> **Note (2026-12-21):** The T7 rational-tie follow-on mentioned above landed the same
+> day (see T7 below): `Salt.TwinBar.no_twin_certificate`
+> (`Salt/TwinBar/RationalTie.lean:527`; hypotheses: none).
+
 *Fable, 2026-07-12. Ratified by the user as the flagship: NEW-mathematics
 artifact — a machine-checked negative result about a sieve method.
 Design recon: the session's design memo (Polymath8b arXiv:1407.4897,
@@ -145,6 +149,15 @@ iterated order — THE novel-to-corpus 2-D step;
 | T7 ✅ | *(follow-on, LANDED 2026-07-12)* the rational tie: `∬_{R₂} eval (sq p) = (simplexInt p : ℝ)` at n = 2 ⇒ the `Poly`-class corollary (mathlib had NO real multivariate Dirichlet lemma — `betaNat` proved by IBP induction; `dirichlet₂` + the full bridge `I₂_eval₂`/`J_eval₂` + **`no_twin_certificate`** (the rational dual of `M5_cert`, proved by TRANSCENDENTAL means) + `twin_certificate_example` (1383/1000 rationally) + `bridge_consistency` (209/196 & 1084/735 equal via two independent routes — end-to-end validation), `Salt/TwinBar/RationalTie.lean` | C | ✅ |
 
 ## PB-floors
+
+> **Note (2026-12-21):** The `⬜` status cells in rows T1–T3, T5, T6 above are
+> unreconciled markers from the initial table; all nodes T1–T7 are closed by
+> `Salt.TwinBar.twin_bar` (`Salt/TwinBar/Impossibility.lean:173`; hyps
+> `(F : ℝ → ℝ → ℝ) (hF : ContinuousOn (Function.uncurry F) R₂)`),
+> `Salt.TwinBar.no_twin_weight` (`Salt/TwinBar/Impossibility.lean:276`; hypotheses:
+> none), and `Salt.TwinBar.no_twin_certificate` (`Salt/TwinBar/RationalTie.lean:527`;
+> hypotheses: none).
+
 - The rung is DONE at T6 (H1+H2+H3). Floor estimate 11–15 h.
 - De-risk fallback if T2 fights (it removes ONLY T2 — T4's Tonelli
   remains either way): the log-free weight `G_i = (1−t_{≠i})⁻¹` gives

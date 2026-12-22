@@ -3187,6 +3187,8 @@ open Salt.Tactic in
 open Salt.Tactic in
 #audit_axioms Salt.MR.densGate_of_sqrt
   Salt.MR.densSieve_tail_le
+  Salt.MR.densSieve_boundingSum_ge_sqrt
+  Salt.MR.typical_density_le_sqrt
   Salt.MR.typical_density_le
   Salt.MR.blockfree_sum_le
   Salt.MR.rem_priced
@@ -3540,7 +3542,7 @@ open Salt.Tactic in
 -- `winL2Coeff`), `winL2Mass` + `winL2Coeff_l2_eq` + `windowSum_l2_mvt` (the mean value AT the
 -- window, unconditional), and `crossKerFar_le_weighted_l2` — the far cross-integral bounded by
 -- `((X+h)^{c+1}/h)·(winL2Tail(c₀−β) + winL2Tail(c₀+β))` with NO window mass of any kind, by
--- branch-2 + AM–GM + `farL2_recentre`, on two named integrability sockets.
+-- branch-2 + AM–GM + `farL2_recentre`, with both tails' integrability proved.
 #audit_axioms Salt.MR.plog_drift_loglog
   Salt.MR.plog_drift_logloglog
   Salt.MR.plog_floor_real
@@ -3579,8 +3581,8 @@ open Salt.Tactic in
 -- ⟦THE `τ`-LAYER CAKE⟧ `far_weight_le_of_linear_growth`: for EVERY nonnegative continuous `φ`
 -- with `∫_{−R}^{R}φ ≤ 2RA + B`, `∫_{|τ|>H} φ/τ² ≤ 8A/H + (4/3)B/H²` — dyadic shells
 -- `H·2^i < |τ| ≤ H·2^{i+1}`, `MeasureTheory.integral_iUnion`, two geometric series.  Fully
--- general; ONE named socket (the tail's own integrability, the same one
--- `crossKerFar_le_weighted_l2` already carries).
+-- general; ONE named socket (the tail's own integrability; at the window sum it is
+-- `integrableOn_windowSum_sq_div_sq`, in `FarL2`).
 -- ⟦THE PRICED TAIL⟧ `windowSum_l2_block_mvt` + `winL2Tail_dyadic_le`:
 -- `winL2Tail g X y σ H ≤ farL2Grade = 8·J·A/H + (80/3)·J·Π/H²`, `A = winL2Mass` (no `k`-power),
 -- `Π = winL2Price`.  ⟦THE GATE⟧ `farL2_grade_clears_gate` at `farL2Threshold Ca Cp ε =
@@ -3617,6 +3619,7 @@ open Salt.Tactic in
   Salt.MR.sum_dpolyBlockMass_eq
   Salt.MR.winL2Price
   Salt.MR.continuous_windowSum_sq
+  Salt.MR.integrableOn_windowSum_sq_div_sq
   Salt.MR.windowSum_l2_block_mvt
   Salt.MR.farL2Grade
   Salt.MR.winL2Tail_dyadic_le
@@ -3629,8 +3632,10 @@ open Salt.Tactic in
   Salt.MR.farL2Grade_antitone
   Salt.MR.crossKerFar_polylog_uniform
   Salt.MR.joint_cs_trunc_polylog
+  Salt.MR.joint_cs_trunc_polylog_witness
   Salt.MR.farKfarPolylog
   Salt.MR.dilated_scale_grade_polylog
+  Salt.MR.dilated_scale_grade_polylog_witness
 
 -- ⟦A2WALL⟧ — the seam re-cut window kernel-verified: floor n ≥ 44 (γ=1/16, δ=1/5000),
 -- ceiling m < 97.65 (the ball radius vs ρ₂₉₃ — the freeze's 48 was an abandoned pin);
@@ -8735,6 +8740,9 @@ open Salt.Tactic in
   Salt.MR.pretDistSq_lam_eq_lamCoeff
   Salt.MR.mrtCompMultDatum_lamCoeff
   Salt.MR.mrtQuality_lower_of_capFreeFloor
+  Salt.MR.capFreeFloor_lamChi_eventually
+  Salt.MR.mrtQuality_lamCoeff_ge
+  Salt.MR.mrtQuality_lamCoeff_le_exp
   Salt.MR.W_first_arm
   Salt.MR.door_contradiction_with_headroom_and_tower
   Salt.MR.mrtM_lam_eq_lamCoeff

@@ -10,8 +10,9 @@ via `psi_BV_of_siegelWalfisz'` (ψ-BV) → `psiToPiTransfer_holds` (the
 Abel bridge) → `hasLevel_half_of_siegelWalfisz : HasLevel (1/2)` → the
 Rung-4b consumer `bounded_gaps_from_level`, exactly as designed). SEVEN
 design corrections caught pre-execution (5 statement-level breakers +
-the struck max + the freight-slot log); 0 execution failures. Firsts en
-route: Pólya–Vinogradov, the maximal & bilinear large sieves, the exact
+the struck max + the freight-slot log); 0 execution failures. Also en
+route (first written as "firsts"; no priority is claimed, see row 7 of
+`docs/priority-survey-2026-08-17-delta.md`): Pólya–Vinogradov, the maximal & bilinear large sieves, the exact
 DFT completion. Close-out residuals: de-privating sweep (PV kernel ×3
 replicas), guide/Mermaid reconciliation, T6/T9 harvest.*
 
@@ -67,6 +68,9 @@ def SiegelWalfisz : Prop :=
 (V0 executor latitude: exact inequality packaging/casts; the ∀A∀C∃K
 order and the ψ-form are FROZEN. K is ineffective in the classical
 proof — irrelevant here, it is top-level existential.)
+
+> **Note (2026-12-21):** `Salt.BV.SiegelWalfisz` is proved unconditionally by
+> `Salt.SW.siegelWalfisz_holds` (`Salt/SW/Gate.lean:150`; hypotheses: none).
 
 ## The node DAG
 
@@ -149,12 +153,22 @@ The L¹/L² CS bridge (verified): `Σ_f(1/φf)Σ*_χ M_χ ≤ √(Σ_f(f/φf)Σ*
 | V6.1 | (conditional form LANDED: `bounded_gaps_of_siegelWalfisz_of_bridge`, `Salt/BV/Headline.lean` — the full chain is visible gate-to-headline) Compose with the landed Maynard chain (per V0.2's audit): **`bounded_gaps_of_siegelWalfisz : SiegelWalfisz → ∀ N, ∃ p q, N < p ∧ N < q ∧ p ≠ q ∧ p.Prime ∧ q.Prime ∧ |gap| ≤ C₀`** for the landed explicit C₀ (whatever diameter the Rung-3/4b chain yields at level 1/2 — NOT 600; the k=105 certificate is a future rung). Ideally a short composition. | B/C | ⬜ |
 
 ## PB-floors
+
+> **Note (2026-12-21):** The `⬜` and `✅ (PB)` rows in V4–V6 above are closed in `Salt/`:
+> V4 by `Salt.BV.psiToPiTransfer_holds` (`Salt/BV/AbelCore.lean:750`; hypotheses: none);
+> V5 by `Salt.BV.hasLevel_half_of_siegelWalfisz` (`Salt/BV/AbelCore.lean:753`; hyp
+> `hSW : SiegelWalfisz`); V6 by `Salt.BV.bounded_gaps_of_siegelWalfisz`
+> (`Salt/BV/AbelCore.lean:757`; hyp `hSW : SiegelWalfisz`), unconditional via
+> `Salt.SW.bounded_gaps_unconditional` (`Salt/SW/Gate.lean:376`; hypotheses: none),
+> and the `k = 105` certificate via `Salt.MaynardK.gaps_le_600`
+> (`Salt/MaynardK/Gaps600.lean:41`; hypotheses: none).
+
 - V3.1 is the rung's MUST; its floor is the statement with V2a/V2b outputs
   as explicit hypotheses if their frozen forms prove mis-shaped (Fable
   re-freeze, one round).
 - V5.1/V6.1 floors: land at whatever θ/form V0.2's audit shows is
   consumable; if the consumer genuinely needs `EH θ` Prop-shape, add the
-  `HasLevel → EH`-bridge as V5b and flag.
+  `HasLevel → EH`-bridge as V5b and flag. (Not needed: `bounded_gaps_from_level` consumes `HasLevel (1/2)`. `HasLevel` says nothing of the moduli between `x^θ/(log x)^B` and `x^θ`, so the bridge does not follow from it.)
 - The rung is DONE at V6.1; BDH-sharpening (`Qx·logx`, needs SW anyway)
   and the k=105 certificate are explicitly OUT (future rungs).
 

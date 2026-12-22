@@ -13,6 +13,11 @@
 > planning use the gap dossier + saltworks/docs/QUEUE.md. A re-run
 > of this recon against today's corpus is registered maestro-owed,
 > post-council (QUEUE open items).**
+>
+> *(Dated note, 2026-12-22: the same holds of its sentences that nobody, in any assistant, has the large
+> sieve, Vaughan's identity, Siegel–Walfisz, Bombieri–Vinogradov or Maynard–Tao. By their own accounts
+> `amellendijk/lean-bombieri-vinogradov`, `kimihiro64/bombieri-vinogradov`, `AxiomMath/PrimeGapsLib` and
+> `google-deepmind/formal-papers` have proofs of them now; we built none of these.)*
 
 *Fable, 2026-07-07. Recon: four-agent sweep over the local mathlib pin
 (360da6fa, 2026-06-18), external Lean/Isabelle artifacts, and a full
@@ -227,8 +232,8 @@ Two structural facts, both now visible *inside* our own formalization:
 m+1 primes at distribution level θ. Computed values: M₂ ≈ 1.38,
 M₃ ≈ 1.65, M₄ ≈ 1.84, M₅ > 2. Twin primes is the k = 2 tuple {0,2};
 even at the impossible-to-exceed θ = 1 it needs M₂ > 2. Not a loose
-constant — a theorem-shaped wall. First reachable: k = 5 under EH(1/2)
-⟹ gaps ≤ 12 (tuple {0,4,6,10,12}).
+constant — a theorem-shaped wall. First reachable: k = 5 under EH at every θ < 1
+(first written "EH(1/2)", which is wrong: M₅ ≈ 2.001 needs θ > 0.9995) ⟹ gaps ≤ 12 (tuple {0,4,6,10,12}).
 
 **The parity barrier (Selberg).** Divisor-sum-driven sieves cannot
 distinguish even from odd numbers of prime factors. Polymath 8b: under
@@ -239,7 +244,7 @@ this wall. **No refinement of what we built reaches twin primes.**
 
 ## 3. The rungs, ranked
 
-### Rung 4a — Explicit gap: EH(1/2) → gaps ≤ 12 (recommended headline)
+### Rung 4a — Explicit gap: EH at every θ < 1 (first written "EH(1/2)") → gaps ≤ 12 (recommended headline)
 Replace the crude logarithmic weights `fWt` (which forced
 k₀ ~ exp(7·10⁶/c)) with Maynard's genuine variational weights; formalize
 M₅ > 2 as a finite-dimensional optimization — rational I_k/J_k closed

@@ -26,6 +26,12 @@ ledgers `Salt/*/All.lean` -- resolves each to its declaration site, and classifi
   imported, not forked) carries a suffix after its name on the page. DISPLAY ONLY: the KIND and
   every count are unchanged. The matcher lives here; item 2 (methods_catalogue) uses this one.
 
+  THE PREMISE MARK (O88): a name whose `path::name` is a line of scripts/open_premises.tsv carries a
+  suffix too: `open-premise` (a premise written out in the statement is an open problem) or
+  `unproved-premise` (it is a theorem elsewhere, and no proof in this corpus supplies it). A READER's
+  list, not this parser's: each line holds a hash of the statement that was read, and a statement that
+  has moved since, or a line that names no declaration, stops the generation. DISPLAY ONLY, as above.
+
 Pure Python 3 stdlib. Source-level parse only -- NO Lean elaboration -- so every limit of
 that is printed on the page beside the counts.
 
@@ -739,13 +745,76 @@ def load_free_baseline(who: str = "results_catalogue"):
     return rows
 
 
-def build(files: dict[str, str], ledgers: list[str], baseline=None):
-    """`baseline`: check_free_constants.load_baseline's rows (None: nothing is marked)."""
+# ---------------------------------------------------------------- PREMISE MARK (DATA -- a reader's, O88)
+PREMISES = "scripts/open_premises.tsv"
+# class -> the suffix a marked name carries
+PREMISE_MARKS = {"open": "open-premise", "unproved": "unproved-premise"}
+CLOSER = {"(": ")", "{": "}", "[": "]", "⦃": "⦄"}
+
+
+class StalePremiseLine(Exception):
+    """A line of the premise list that no longer names the one statement its reader read."""
+
+
+def statement_hash(d) -> str:
+    """12 hex digits of sha256 over the statement as this parser reads it, white space folded, after the section
+    variables it uses (a moved `variable` moves the statement)."""
+    toks = set(IDENT_RE.findall(d.stmt)) | d.includes
+    used = [b for b in d.vars if (any(n in toks for n in b[1]) if b[1] else b[0] == "[" and toks & set(IDENT_RE.findall(b[2])[1:]))]
+    text = " ".join([b[0] + (" ".join(b[1]) + " : " if b[1] else "") + b[2] + CLOSER.get(b[0], b[0]) for b in used] + [d.stmt])
+    return hashlib.sha256(" ".join(text.split()).encode("utf-8")).hexdigest()[:12]
+
+
+def premise_rows(text: str):
+    """(key -> (class, statement hash, reason), [(line, what is wrong)]) of a premise list given as text."""
+    rows, bad = {}, []
+    for i, ln in enumerate(text.split("\n"), 1):
+        if not ln.strip() or ln.startswith("#"): continue
+        f = ln.split("\t")
+        if len(f) != 4 or not all(x.strip() for x in f): bad.append((i, "want 4 columns: path::name, class, statement hash, premise"))
+        elif f[1] not in PREMISE_MARKS: bad.append((i, "unknown class `%s`" % f[1]))
+        elif f[0] in rows: bad.append((i, "`%s` is listed twice" % f[0]))
+        else: rows[f[0]] = (f[1], f[2], f[3].strip())
+    return rows, bad
+
+
+def premise_marks(decls, rows):
+    """full name -> (class, reason). A key that names no declaration, or more than one, or whose statement is not the
+    one that was read, raises StalePremiseLine with every such line: a mark on a statement nobody read is worse than none."""
+    by_key = defaultdict(list)
+    for n, d in decls.items(): by_key["%s::%s" % (d.path, d.short)].append(n)
+    marked, stale = {}, []
+    for key in sorted(rows):
+        cls, h, why = rows[key]; ns = sorted(by_key.get(key, ()))
+        if len(ns) != 1: stale.append("%s names %s" % (key, " and ".join(ns) or "no declaration")); continue
+        now = statement_hash(decls[ns[0]])
+        if now != h: stale.append("%s: the statement moved (read at %s, now %s)" % (key, h, now)); continue
+        marked[ns[0]] = (cls, why)
+    if stale: raise StalePremiseLine("; ".join(stale))
+    return marked
+
+
+def load_premises(who: str = "results_catalogue"):
+    """The repository's premise list. Missing, or not parsing, it stops the generation."""
+    try:
+        with open(os.path.join(REPO, PREMISES), encoding="utf-8") as fh: rows, bad = premise_rows(fh.read())
+    except OSError as e:
+        rows, bad = {}, [(0, "cannot be read: %s" % e)]
+    if bad:
+        print("%s: %s line %d: %s — the page is not generated from a list that does not parse"
+              % (who, PREMISES, bad[0][0], bad[0][1]), file=sys.stderr)
+        sys.exit(2)
+    return rows
+
+
+def build(files: dict[str, str], ledgers: list[str], baseline=None, premises=None):
+    """`baseline`: check_free_constants.load_baseline's rows; `premises`: premise_rows' (None: nothing is marked)."""
     decls: dict = {}
     for p in sorted(files):
         index_file(p, files[p], decls, {})
     propdefs = build_propdefs(decls)
     free, free_unmatched = free_marks(decls, baseline or {})
+    prem = premise_marks(decls, premises or {})
     audited = {}  # name -> (first ledger, line) ; plus ledgers list
     raw_count, per_ledger = 0, {}
     unresolved_ctx = {}
@@ -766,12 +835,12 @@ def build(files: dict[str, str], ledgers: list[str], baseline=None):
         a = audited[name]
         if not a["resolved"]:
             lp, ln = unresolved_ctx[name]
-            rows.append(dict(name=name, kind="unresolved", free=None, path=lp, line=ln, hyps=[], elsewhere=[],
+            rows.append(dict(name=name, kind="unresolved", free=None, premise=None, path=lp, line=ln, hyps=[], elsewhere=[],
                              objects=objects_for(lp, "")))
             continue
         d = decls[name]
         kind, hyps = classify(d, propdefs)
-        rows.append(dict(name=name, kind=kind, free=free.get(name), path=d.path, line=d.line, hyps=hyps,
+        rows.append(dict(name=name, kind=kind, free=free.get(name), premise=prem.get(name), path=d.path, line=d.line, hyps=hyps,
                          elsewhere=named_elsewhere(d, propdefs) if kind == PLAIN else [],
                          objects=objects_for(d.path, d.stmt)))
     receipt = dict(ledgers=len(ledgers), with_commands=sum(1 for v in per_ledger.values() if v),
@@ -783,13 +852,19 @@ def build(files: dict[str, str], ledgers: list[str], baseline=None):
                    decls=len(decls), propdefs=len(propdefs),
                    free_lines=sum(1 for r in (baseline or {}).values() if r[1] in FREE_MARKS),
                    free_matched=len(free), free_unmatched=len(free_unmatched),
-                   free_audited=sum(1 for r in rows if r["free"]))
+                   free_audited=sum(1 for r in rows if r["free"]),
+                   premise_lines=len(premises or {}), premise_audited=sum(1 for r in rows if r["premise"]))
     return rows, receipt
 
 
 def free_suffix(x) -> str:
     """The suffix a marked row's name carries on the page (empty for an unmarked row)."""
     return " %s%s" % (FREE_SEP, FREE_MARKS[x["free"]]) if x.get("free") else ""
+
+
+def premise_suffix(x) -> str:
+    """The suffix of a row whose written-out premise a reader classed (empty for any other row)."""
+    return " %s%s" % (FREE_SEP, PREMISE_MARKS[x["premise"][0]]) if x.get("premise") else ""
 
 
 def md_escape(s: str) -> str:
@@ -824,6 +899,11 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
                 ", ".join("%s %d" % (k, sum(1 for x in marked if x["kind"] == k)) for k in KINDS
                           if any(x["kind"] == k for x in marked)) or "none"))
     L.append("")
+    withp = sorted((x for x in rows if x.get("premise")), key=lambda x: (list(PREMISE_MARKS).index(x["premise"][0]), x["path"], x["line"]))
+    L.append("Written-out premises (`%s`, O88): %d lines, read one by one · audited names carrying the mark below: %d (%s)."
+             % (PREMISES, r["premise_lines"], len(withp),
+                ", ".join("%s %d" % (c, sum(1 for x in withp if x["premise"][0] == c)) for c in PREMISE_MARKS)))
+    L.append("")
     L.append("## KIND × OBJECT (counts; a name with several objects counts once in each object column)")
     L.append("")
     L.append("| kind | total | " + " | ".join(OBJECTS) + " |")
@@ -841,13 +921,14 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
              "is not assumed, or where the parser cannot tell; a section below lists them. "
              "A premise written out in full does not count either, and it can be the whole difficulty: "
              "`Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at "
-             "arbitrarily large `x`, an open problem. Read the statement. Earlier versions of "
+             "arbitrarily large `x`, an open problem. The names whose premise a reader found open or unproved are marked "
+             "and listed below; a name with no mark has not been cleared. Read the statement. Earlier versions of "
              "this page called this kind `unconditional`." % (PLAIN, len(named)))
     L.append("")
     L.append("**`conditional` does not mean open.** It says that a premise has a name. The premise can be a side condition that "
              "the caller meets: `Salt.MR.logChowla2_ineffective_v7` asks `XCeilRiderStrict` of a function that the caller picks, "
              "and `Salt.MR.xceilRiderStrict_zero` proves it of the zero function. `docs/METHODS-CATALOGUE.md` gives the status of "
-             "each named proposition.")
+             "each named proposition of this corpus.")
     L.append("")
     L.append("## LIMITS — read these beside every count above")
     L.append("")
@@ -888,6 +969,14 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
              % (FREE_SEP, FREE_MARKS["free"], fc.BASELINE,
                 ", ".join("`%s`: `%s%s`" % (c, FREE_SEP, s) for c, s in FREE_MARKS.items()),
                 ", ".join("`%s`" % c for c in fc.CLASSES if c not in FREE_MARKS)))
+    L.append("- **A `%s%s` or `%s%s` suffix is a READER's, from `%s`.** `open`: a premise written out in the statement is an "
+             "open problem for a general value of the parameters, or gives one. `unproved`: it is a theorem in the "
+             "literature, or true by a known argument, and no proof in this corpus supplies it. The list holds what a reader "
+             "found among the quantified premises on 2026-12-22, and it is not a proof that no other name belongs on it. "
+             "Each line carries a hash of the statement that was read: this script refuses to write the page when the "
+             "statement has moved. It cannot see that a premise was proved since: the pull request that proves one "
+             "deletes its line. DISPLAY ONLY: no KIND and no count changes."
+             % (FREE_SEP, PREMISE_MARKS["open"], FREE_SEP, PREMISE_MARKS["unproved"], PREMISES))
     L.append("- **The object map is a CHOICE**, reproduced verbatim below. `characters` includes multiplicative "
              "twists (`liouville`, `moebius`); symbol tags are plain substrings of the statement.")
     L.append("")
@@ -912,6 +1001,13 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
     for h, ns in sorted(hyp_count.items(), key=lambda kv: (-len(kv[1]), kv[0])):
         L.append("| `%s` | %d |" % (h, len(ns)))
     L.append("")
+    L.append("## Written-out premises that are open or unproved (%d)" % len(withp))
+    L.append("")
+    if withp:
+        L.append("| name | file:line | class | the premise |"); L.append("|---|---|---|---|")
+        for x in withp: L.append("| `%s` | %s:%d | %s | %s |" % (md_escape(x["name"]), x["path"], x["line"], x["premise"][0], md_escape(x["premise"][1])))
+    else: L.append("(none)")
+    L.append("")
     L.append("## `%s`, but a premise names a proposition somewhere (%d)" % (PLAIN, len(named)))
     L.append("")
     L.append("In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (`S.filter P`), or under `↔` or `∨`.")
@@ -934,7 +1030,7 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
         for x in ks:
             loc = "%s:%d" % (x["path"], x["line"])
             if k == "unresolved": loc = "(audited at) " + loc
-            row = "| `%s`%s | %s | %s |" % (md_escape(x["name"]), free_suffix(x), loc, ", ".join(x["objects"]))
+            row = "| `%s`%s%s | %s | %s |" % (md_escape(x["name"]), free_suffix(x), premise_suffix(x), loc, ", ".join(x["objects"]))
             if k == "conditional": row += " %s |" % ", ".join("`%s`" % h for h in x["hyps"])
             L.append(row)
         L.append("")
@@ -956,7 +1052,7 @@ def load_repo():
 
 def generate():
     files, ledgers, digest = load_repo()
-    rows, receipt = build(files, ledgers, load_free_baseline())
+    rows, receipt = build(files, ledgers, load_free_baseline(), load_premises())
     base = git("log", "-1", "--abbrev=8", "--format=%h", "--", "Salt") or "unknown"
     return render(rows, receipt, base, digest), rows, receipt
 
@@ -1018,6 +1114,14 @@ theorem free_c (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat
 theorem free_k (h : SWHyp 2) (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat.cast_nonneg n, le_rfl⟩
 theorem free_o (n : ℕ) : ∃ c : ℝ, 0 < c ∧ c * 0 ≤ (n : ℝ) := ⟨1, one_pos, by simp⟩
 theorem free_u (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C + 1 := ⟨n, Nat.cast_nonneg n, by linarith⟩
+theorem prem_open (h : ∀ N : ℕ, ∃ x : ℕ,
+    N ≤ x ∧ x ≤ 3) : True := trivial
+theorem prem_unp (h : ∀ x : ℝ, x ≤ 1) : True := trivial
+theorem prem_bare (h : ∀ x : ℕ, x ≤ 7) : True := trivial
+section
+variable (m : ℕ) (unused : ℝ)
+theorem prem_var (h : ∀ x : ℕ, x ≤ m) : True := trivial
+end
 end Salt.Fx
 ''',
     "Salt/Fx/All.lean": '''
@@ -1038,6 +1142,7 @@ import Salt.Fx.Main
 #audit_axioms Salt.Fx.cond_named_binder Salt.Fx.supplies Salt.Fx.refutes Salt.Fx.refutes_all Salt.Fx.antecedent
 #audit_axioms Salt.Fx.unseen_iff Salt.Fx.unseen_or Salt.Fx.supplies_binder
 #audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_o
+#audit_axioms Salt.Fx.prem_open Salt.Fx.prem_unp Salt.Fx.prem_var
 namespace Salt.Fx
 #print axioms cond_simple
 end Salt.Fx
@@ -1052,6 +1157,14 @@ end Salt.Fx
         "Salt/Fx/Main.lean::free_o\tlast\tpositivity",
         "Salt/Fx/Main.lean::free_u\tlast\tfree",
         "Salt/Fx/Gone.lean::free_gone\tlast\tfree")),
+    # O88's premise list for the fixture (taken out the same way). The hashes were computed outside this script
+    # (shasum -a 256 over the statement on one line); prem_bare is listed and not audited.
+    PREMISES: "".join(ln + "\n" for ln in (
+        "# fixture",
+        "Salt/Fx/Main.lean::prem_open\topen\t23a521a41036\tan | open one",
+        "Salt/Fx/Main.lean::prem_unp\tunproved\t7fc359afd6f4\tan unproved one",
+        "Salt/Fx/Main.lean::prem_var\topen\tf49899d5a7d9\tone over a section variable",
+        "Salt/Fx/Main.lean::prem_bare\topen\tba90185cf539\tnot audited")),
 }
 EXPECT = {
     "Salt.Fx.SWHyp": "statement-only", "Salt.Fx.PairHyp": "statement-only", "Salt.Fx.Bundle": "statement-only",
@@ -1078,6 +1191,8 @@ EXPECT = {
     "Salt.Fx.supplies": PLAIN, "Salt.Fx.supplies_binder": PLAIN, "Salt.Fx.refutes": PLAIN, "Salt.Fx.refutes_all": PLAIN, "Salt.Fx.antecedent": PLAIN,
     # a DISCLOSED LIMIT, pinned: a named hypothesis under `↔` or `∨` is not found
     "Salt.Fx.unseen_iff": PLAIN, "Salt.Fx.unseen_or": PLAIN,
+    # the premise mark changes no KIND: a premise written out names no hypothesis
+    "Salt.Fx.prem_open": PLAIN, "Salt.Fx.prem_unp": PLAIN, "Salt.Fx.prem_var": PLAIN,
 }
 # the free-constant mark (O114): audited name -> baseline class, for the marked classes only
 EXPECT_FREE = {"Salt.Fx.free_c": "free", "Salt.Fx.free_k": "unread"}
@@ -1087,6 +1202,14 @@ EXPECT_FREE_PAGE = [
     "| `Salt.Fx.free_o` | Salt/Fx/Main.lean:",                     # a class that is not marked: the bare name
     "4 lines of a marked class (`free`, `unread`) · declarations matched: 3 · lines matching no indexed declaration: 1 · "
     "audited names carrying the mark below: 2 (no-hypothesis-found 1, conditional 1).",
+]
+# the premise mark (O88): audited name -> class
+EXPECT_PREMISE = {"Salt.Fx.prem_open": "open", "Salt.Fx.prem_unp": "unproved", "Salt.Fx.prem_var": "open"}
+EXPECT_PREMISE_PAGE = [
+    "| `Salt.Fx.prem_open` ·open-premise | Salt/Fx/Main.lean:", "| `Salt.Fx.prem_unp` ·unproved-premise | Salt/Fx/Main.lean:",
+    "4 lines, read one by one · audited names carrying the mark below: 3 (open 2, unproved 1).",
+    "## Written-out premises that are open or unproved (3)", " | open | an \\| open one |", " | unproved | an unproved one |",
+    "| `Salt.Fx.uncond_named` | Salt/Fx/Main.lean:",               # a name that is not listed: bare
 ]
 EXPECT_HYPS = {"Salt.Fx.cond_simple": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_forall": ["Salt.Fx.SWHyp"],
                "Salt.Fx.cond_bundle": ["Salt.Fx.Bundle"], "Salt.Fx.cond_premise": ["Salt.Fx.PairHyp"],
@@ -1107,16 +1230,22 @@ EXPECT_ELSEWHERE_PAGE = ["In 3 of these names a premise names a proposition", "b
 def check_fixture(fx) -> list[str]:
     fx = dict(fx)
     base, bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    prem, pbad = premise_rows(fx.pop(PREMISES, ""))
     ledgers = sorted(p for p in fx if p.endswith("All.lean"))
-    rows, rc = build(fx, ledgers, base)
+    try:
+        rows, rc = build(fx, ledgers, base, prem)
+    except StalePremiseLine as e:
+        return ["premise list: %s" % e]
     got = {r["name"]: r for r in rows}
-    errs = ["baseline line %d: %s" % b for b in bad]
+    errs = ["baseline line %d: %s" % b for b in bad] + ["premise line %d: %s" % b for b in pbad]
+    marks = {n: r["premise"][0] for n, r in got.items() if r["premise"]}
+    if marks != EXPECT_PREMISE: errs.append("premise marks %s" % sorted(marks.items()))
     named = sorted(n for n, r in got.items() if r["elsewhere"])
     if named != EXPECT_ELSEWHERE: errs.append("named elsewhere %s" % named)
     free = {n: r["free"] for n, r in got.items() if r["free"]}
     if free != EXPECT_FREE: errs.append("free marks %s" % sorted(free.items()))
     page = render(rows, rc, "fixture", "fixture")
-    for want in EXPECT_FREE_PAGE + EXPECT_ELSEWHERE_PAGE:
+    for want in EXPECT_FREE_PAGE + EXPECT_PREMISE_PAGE + EXPECT_ELSEWHERE_PAGE:
         if want not in page: errs.append("the page lacks: %s" % want[:70])
     for n, k in EXPECT.items():
         if n not in got: errs.append("missing %s" % n); continue
@@ -1125,7 +1254,7 @@ def check_fixture(fx) -> list[str]:
         if n in got and got[n]["hyps"] != hs: errs.append("%s: hyps %s, want %s" % (n, got[n]["hyps"], hs))
     extra = set(got) - set(EXPECT)
     if extra: errs.append("unexpected names %s" % sorted(extra))
-    if rc["parsed"] != 41 or rc["distinct"] != 40 or rc["repeats"] != 1:
+    if rc["parsed"] != 44 or rc["distinct"] != 43 or rc["repeats"] != 1:
         errs.append("receipt %s" % {k: rc[k] for k in ("parsed", "distinct", "repeats")})
     if got.get("Salt.Fx.cond_simple", {}).get("line") != 6: errs.append("cond_simple line %s" %
                                                                          got.get("Salt.Fx.cond_simple", {}).get("line"))
@@ -1201,6 +1330,20 @@ MUTANTS = [
      "# fixture\n", "# fixture\nSalt/Fx/Main.lean::cond_simple\tlast\n"),
     ("FREE changes no KIND: the marked conditional name loses its binder", "Salt/Fx/Main.lean",
      "free_k (h : SWHyp 2) (n : ℕ)", "free_k (n : ℕ)"),
+    ("PREMISE mark: a listed line removed", PREMISES,
+     "Salt/Fx/Main.lean::prem_open\topen\t23a521a41036\tan | open one\n", ""),
+    ("PREMISE class: the `unproved` line made `open`", PREMISES, "prem_unp\tunproved", "prem_unp\topen"),
+    ("PREMISE class: a class that is not one", PREMISES, "prem_unp\tunproved", "prem_unp\tproved"),
+    ("PREMISE list: a line with three columns", PREMISES, "# fixture\n", "# fixture\nSalt/Fx/Main.lean::cond_simple\topen\tba90185cf539\n"),
+    ("PREMISE list: a key listed twice", PREMISES, "# fixture\n", "# fixture\nSalt/Fx/Main.lean::prem_bare\topen\tba90185cf539\tagain\n"),
+    ("PREMISE receipt: the line that is not audited removed", PREMISES,
+     "Salt/Fx/Main.lean::prem_bare\topen\tba90185cf539\tnot audited\n", ""),
+    ("PREMISE stale: the statement moved", "Salt/Fx/Main.lean", "N ≤ x ∧ x ≤ 3", "N ≤ x ∧ x ≤ 4"),
+    ("PREMISE stale: a listed statement that is not audited moved", "Salt/Fx/Main.lean", "x ≤ 7", "x ≤ 8"),
+    ("PREMISE stale: the section variable it uses moved", "Salt/Fx/Main.lean", "variable (m : ℕ)", "variable (m : ℤ)"),
+    ("PREMISE stale: the declaration renamed", "Salt/Fx/Main.lean", "theorem prem_bare", "theorem prem_bald"),
+    ("PREMISE stale: a second declaration of the listed name", "Salt/Fx/Main.lean", "end Salt.Fx\n",
+     "end Salt.Fx\nnamespace Salt.Fy\ntheorem prem_unp (h : ∀ x : ℝ, x ≤ 1) : True := trivial\nend Salt.Fy\n"),
 ]
 
 
@@ -1221,7 +1364,7 @@ def self_test() -> int:
     # the twin arm: a marked key whose short name is declared twice in its file (two namespaces) refuses the build
     fx = dict(FIXTURE)
     fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_c : True := trivial\nend Salt.Fy\n"
-    base, _bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); fx.pop(PREMISES)
     try:
         build(fx, sorted(q for q in fx if q.endswith("All.lean")), base)
         twin = "NOT REFUSED"
@@ -1233,7 +1376,7 @@ def self_test() -> int:
     # so only this arm reaches that class (kent's read of #946: a refusal kept to `free` survived every other arm)
     fx = dict(FIXTURE)
     fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_k : True := trivial\nend Salt.Fy\n"
-    base, _bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); fx.pop(PREMISES)
     try:
         build(fx, sorted(q for q in fx if q.endswith("All.lean")), base)
         twin = "NOT REFUSED"
@@ -1251,6 +1394,13 @@ def self_test() -> int:
     except AmbiguousBaselineKey:
         untwin_ok = False
     print("twin arm, a class that is not marked: %s" % ("ok" if untwin_ok else "FAIL"))
+    # the premise list: what must NOT make a line stale (a re-flowed statement, a moved section variable it does not use)
+    fx = dict(FIXTURE)
+    fx["Salt/Fx/Main.lean"] = fx["Salt/Fx/Main.lean"].replace("∃ x : ℕ,\n    N ≤ x", "∃ x : ℕ, N ≤ x").replace("(unused : ℝ)", "(unused : ℕ)")
+    flow_errs = check_fixture(fx) if fx != FIXTURE else ["the fixture did not change"]
+    print("premise arm, a re-flowed statement is the same statement: %s" % ("ok" if not flow_errs else "FAIL (%s)" % flow_errs[0]))
+    stale_ok, why = main_refuses_stale_premise()
+    print("main arm (--check on a moved premise): %s" % ("ok" if stale_ok else "FAIL (%s)" % why))
     # object arm
     oerrs = []
     if objects_for("Salt/Entropy/X.lean", "") != ["entropy"]: oerrs.append("path entropy")
@@ -1259,7 +1409,8 @@ def self_test() -> int:
     if "zeros" in objects_for("Salt/Fx/X.lean", "x ≤ y"): oerrs.append("object mutant: zeros from nothing")
     print("object arm: %s" % ("ok" if not oerrs else oerrs))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
-    return 0 if killed == len(MUTANTS) and not oerrs and twin_ok and untwin_ok and utwin_ok and main_ok else 1
+    return 0 if killed == len(MUTANTS) and not oerrs and twin_ok and untwin_ok and utwin_ok and main_ok \
+        and not flow_errs and stale_ok else 1
 
 
 def main_refuses_twin(main_fn, mod, who: str):
@@ -1270,11 +1421,12 @@ def main_refuses_twin(main_fn, mod, who: str):
     fails this arm (both survived every command CI ran before it)."""
     fx = dict(FIXTURE)
     fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_c : True := trivial\nend Salt.Fy\n"
-    base, _bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); fx.pop(PREMISES)
     ledgers = sorted(q for q in fx if q.endswith("All.lean"))
-    saved = mod.load_repo, mod.load_free_baseline
+    saved = mod.load_repo, mod.load_free_baseline, mod.load_premises
     mod.load_repo = lambda: (dict(fx), list(ledgers), "fixture")
     mod.load_free_baseline = lambda *a, **k: base
+    mod.load_premises = lambda *a, **k: {}
     err = io.StringIO()
     try:
         with contextlib.redirect_stderr(err):
@@ -1282,10 +1434,33 @@ def main_refuses_twin(main_fn, mod, who: str):
     except AmbiguousBaselineKey as e:
         return False, "the exception left main: %s" % e
     finally:
-        mod.load_repo, mod.load_free_baseline = saved
+        mod.load_repo, mod.load_free_baseline, mod.load_premises = saved
     if code != 2: return False, "rc %s, want 2" % code
     if "%s: " % who not in err.getvalue() or "Salt/Fx/Main.lean::free_c" not in err.getvalue():
         return False, "the refusal does not name %s and the key: %r" % (who, err.getvalue()[:120])
+    return True, ""
+
+
+def main_refuses_stale_premise():
+    """This generator's OWN `main(["--check"])` on the fixture with one listed statement moved: (ok, why). rc 2, and the
+    refusal names the list and the key. The loaders are stubbed as in main_refuses_twin, and restored."""
+    global load_repo, load_free_baseline, load_premises
+    fx = dict(FIXTURE)
+    fx["Salt/Fx/Main.lean"] = fx["Salt/Fx/Main.lean"].replace("x ≤ 7", "x ≤ 8")
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); prem, _pbad = premise_rows(fx.pop(PREMISES))
+    saved = load_repo, load_free_baseline, load_premises
+    load_repo = lambda: (dict(fx), sorted(q for q in fx if q.endswith("All.lean")), "fixture")
+    load_free_baseline, load_premises = (lambda *a, **k: base), (lambda *a, **k: prem)
+    err = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(err): code = main(["--check"])
+    except StalePremiseLine as e:
+        return False, "the exception left main: %s" % e
+    finally:
+        load_repo, load_free_baseline, load_premises = saved
+    if code != 2: return False, "rc %s, want 2" % code
+    if PREMISES not in err.getvalue() or "Salt/Fx/Main.lean::prem_bare" not in err.getvalue():
+        return False, "the refusal does not name the list and the key: %r" % err.getvalue()[:120]
     return True, ""
 
 
@@ -1301,6 +1476,10 @@ def main(argv):
         page, rows, rc = generate()
     except AmbiguousBaselineKey as e:
         return refuse_ambiguous("results_catalogue", e)
+    except StalePremiseLine as e:
+        print("results_catalogue: %s: %s — the page is not generated: read the statement again, then re-key the line or "
+              "delete it" % (PREMISES, e), file=sys.stderr)
+        return 2
     if "--check" in argv:
         try:
             cur = open(os.path.join(REPO, PAGE), encoding="utf-8").read()
