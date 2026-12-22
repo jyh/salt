@@ -11,10 +11,10 @@ set) it counts, over EVERY declaration in `Salt/` (not only audited ones):
                     direct  the binder's head is P                      `(h : P x)`, `P x → Q`
                     engine  P is a premise of a hypothesised implication `(hEngine : P x → Q)`
   ¬F-consumers    the same with P under `¬` / `Not` / `… → False`       `(h : ¬ P x)`, `(h : P x → False)`
-  F-producers     item 2's producers of P, kinds kept apart: no named hypothesis (`!g` = guarded; P is DISCHARGED if one is not, else GUARDED),
+  F-producers     item 2's producers of P, kinds kept apart: no hypothesis found (`!g` = guarded; P is DISCHARGED if one is not, else GUARDED),
                   conditional, witness (an `∃ w, … P w` conclusion, or an inhabitant in item 2's
                   INHABITANT_FILES: P at a chosen point, never a discharge)
-  ¬F-producers    a result concluding `¬ P …` (no named hypothesis / conditional on another corpus Prop), or
+  ¬F-producers    a result concluding `¬ P …` (no hypothesis found / conditional on another corpus Prop), or
                   concluding `False` with P among its premises (a refutation, `via False`)
   disjunction     a theorem whose conclusion is a top-level `∨` with P or ¬P as a disjunct, or a Prop
   sites           definition whose body is visibly such a disjunction (no unfolding at use sites); and
@@ -266,7 +266,7 @@ def render(B, base: str, digest: str) -> str:
       "an unfolded definition, `↔`, `≠`-style sugar, `∨` inside a binder, or a `∃` is NOT counted. `P x → False` in a "
       "BINDER is a ¬F-consumer; a declaration whose CONCLUSION is `False` is a refutation (¬F-producer `via False`) of "
       "the conjunction of its corpus premises, and its premises are not F-consumers.")
-    A("- **Arrows under an `∃` are split as item 1 splits them:** a conclusion `∃ c, 0 < c ∧ ∀ x, A x → ¬ P x` "
+    A("- **Arrows under an `∃` are split without regard to the scope of a quantifier:** a conclusion `∃ c, 0 < c ∧ ∀ x, A x → ¬ P x` "
       "is cut at its depth-0 `→`, so `A` counts as a premise (of the inner `∀`, which it is) and `¬ P` as the "
       "conclusion. Such a ¬F-producer is `conditional` whenever `A` is a corpus Prop, though the result proves the "
       "`∃` outright.")
@@ -278,7 +278,7 @@ def render(B, base: str, digest: str) -> str:
       "conditional results only) is carried beside it.")
     A("- **F-producers are item 2's, verbatim** (no named hypothesis found, or `RiemannHypothesis` alone, which is guarded; `!g` guarded: P is DISCHARGED if one of them is not guarded, else GUARDED; conditional; witness = an `∃ w, … P w` "
       "conclusion or an inhabitant in item 2's INHABITANT files, never a discharge). "
-      "¬F-producers are this script's: `¬ P` conclusions (one level of `∧` under the `¬`), without a named hypothesis unless "
+      "¬F-producers are this script's: `¬ P` conclusions (one level of `∧` under the `¬`), counted as `no hypothesis found` unless "
       "another corpus Prop sits as a direct positive binder.")
     A("- **Disjunction sites are VISIBLE ONLY:** a theorem conclusion that is a top-level `∨`, or a Prop-def body "
       "that is one. A theorem concluding a NAMED disjunction (e.g. `HeathBrownDichotomy`) is not unfolded — the "
@@ -327,7 +327,7 @@ def render(B, base: str, digest: str) -> str:
     A("## FULCRUM-SHAPED (%d) — both polarities consumed" % len(fl))
     A("")
     A("Counts: F-cons = F-consumers (direct/engine) · ¬F-cons = ¬F-consumers (direct/engine) · F-prod = "
-      "no named hypothesis/conditional/witness · ¬F-prod = no named hypothesis/conditional/via False · sites = "
+      "no hypothesis found/conditional/witness · ¬F-prod = no hypothesis found/conditional/via False · sites = "
       "disjunction/case-split.")
     A("")
     A("| P | defined at | status | F-cons | ¬F-cons | F-prod | ¬F-prod | sites | ¬F-consumer examples | F-consumer examples |")
@@ -369,7 +369,7 @@ def render(B, base: str, digest: str) -> str:
     A("## ¬F-PRODUCED, NOT FULCRUM-SHAPED (%d; first %d) — a ¬P is proved somewhere but nothing consumes it as a binder"
       % (len(nl), min(NEG_TABLE_CAP, len(nl))))
     A("")
-    A("| P | status | class | F-cons | ¬F-prod (u/c/via False) | examples |")
+    A("| P | status | class | F-cons | ¬F-prod (no hypothesis found/conditional/via False) | examples |")
     A("|---|---|---|---|---|---|")
     for P in nl[:NEG_TABLE_CAP]:
         x = R[P]
