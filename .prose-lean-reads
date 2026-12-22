@@ -1369,3 +1369,6 @@ o88-2026-12-18-03	docs/RESULTS.md	3578cf7407e0	Salt/SW/MobiusRateClose.lean::mmu
 o88-2026-12-18-04	docs/RESULTS.md	d1f997787096	Salt/TwinBar/WallCorr.lean::parity_wall_corr_stable	ea3c795761dc	paper	h2c	2026-12-18
 o88-math-2026-12-22-60	docs/RESULTS.md	8df37150b5c2	Salt/SW/BombieriVinogradov.lean::hasLevel_half	1159aba7304a	math	paper	2026-12-22
 o88-math-2026-12-22-61	docs/RESULTS.md	8396a9302234	Salt/SW/BombieriVinogradov.lean::psi_BV	9e2b2f3e167b	paper	math	2026-12-22
+o88-math-2026-12-22-67	Salt/MR/SuppliedSockets.lean	73972c03bfdd	Salt/MR/SuppliedSockets.lean::s16BandLaneCBoundedL_winU_holds	ee072c6e280b	math	paper	2026-12-22
+o88-math-2026-12-22-68	Salt/MR/SuppliedSockets.lean	a91b6c637621	Salt/MR/S16UniformLH.lean::s16_bandLaneWinLH_holdsU	fe80939b04be	math	paper	2026-12-22
+o88-math-2026-12-22-69	Salt/MR/SuppliedSockets.lean	9926ca1e5b19	Salt/MR/SuppliedSockets.lean::exists_caseASocket2	89622fe39d2d	math	paper	2026-12-22
