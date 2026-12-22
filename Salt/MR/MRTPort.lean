@@ -30,9 +30,9 @@ them.  *An unrooted module is invisible to every instrument.*
 ⛔ **SCOPE, stated once for the whole file.**  These four close **named residuals** of the
 port's design block.  **They do NOT compose to the door**, and none of them discharges
 `MRTUniformityXi`.  The port's open gaps at the time of landing are the design block's
-G1 (`mrtQuality` had no producer; at a FIXED modulus cap `Q` it has `mrtQuality_lamCoeff_ge`
-below, at a `Q` that grows with `X` it has none), G3 (the L¹ twin of the unit-cell bridge) and
-G4 (the floor/socket datum mismatch).  N2 is fed by that theorem.
+G1 (`mrtQuality` has no producer), G3 (the L¹ twin of the unit-cell bridge) and G4 (the
+floor/socket datum mismatch).  Since then `mrtQuality_lamCoeff_ge` below supplies G1, and feeds
+N2, at a FIXED modulus cap `Q` only; at a `Q` that grows with `X` G1 is still open.
 
 The per-node docstrings that follow are those of the four original modules, carried over
 unchanged.

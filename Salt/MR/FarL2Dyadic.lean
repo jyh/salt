@@ -999,14 +999,14 @@ theorem joint_cs_trunc_polylog_witness :
     (jointIntegrableAtC_pin_free hg (1 / 10) 0 0 hk64)
 
 /-- **The hypotheses of `dilated_scale_grade_polylog` hold together**, at `g = 1`, `c = 1/10`,
-`t₀ = t₁ = 0`, `X = X_d = 2`, `M₀ = 0`, `Rad = H = 1`, the cut `P = id`, and `k = ⌈e^64⌉`; the
+`t₀ = t₁ = 0`, `X = X_d = k`, `M₀ = 0`, `Rad = H = 1`, the cut `P = id`, and `k = ⌈e^64⌉`; the
 short-interval constant is the one of `exists_shortIntervalDatum`. -/
 theorem dilated_scale_grade_polylog_witness :
     ∃ (Cb : ℝ) (k : ℕ), 0 ≤ Cb ∧ ShortIntervalDatum Cb ∧ Real.exp 64 ≤ (k : ℝ) ∧
       ‖prop21RHS (fun q => 1 * (q : ℂ) ^ (-((0 + 0 : ℝ) : ℂ) * I)) (0 + 0) (k : ℝ)
           ((k : ℝ) / Real.sqrt (Real.log (k : ℝ))) (1 + 1 / Real.log (k : ℝ))
           (Real.log (k : ℝ) ^ 4) (1 / Real.log (Real.log (k : ℝ) ^ 4))‖
-        ≤ gradeAbsConstC (1 / 10) Cb * (k : ℝ) * Real.exp (-(1 / 10) * (0 - dilGap 2 2))
+        ≤ gradeAbsConstC (1 / 10) Cb * (k : ℝ) * Real.exp (-(1 / 10) * (0 - dilGap (k : ℝ) (k : ℝ)))
           + (1 / Real.pi) * ((1 / Real.log (Real.log (k : ℝ) ^ 4)) ^ 2
               * (farFbound (Real.log (k : ℝ))
                   * farKfarPolylog (fun q => 1 * (q : ℂ) ^ (-((0 + 0 : ℝ) : ℂ) * I)) (k : ℝ) 1 id
@@ -1019,8 +1019,8 @@ theorem dilated_scale_grade_polylog_witness :
   have hk2 : (2 : ℝ) ≤ ((⌈Real.exp 64⌉₊ : ℕ) : ℝ) := by
     linarith [Real.add_one_le_exp (64 : ℝ)]
   exact dilated_scale_grade_polylog (g := fun _ => 1) hg (c := 1 / 10) (t₀ := 0) (t₁ := 0)
-    (X := 2) (Xd := 2) (M₀ := 0) (Rad := 1) (H := 1) (P := id) (by norm_num)
-    fl2_tenth_le_exp (by norm_num) hCb0 hCb hk64 le_rfl le_rfl hk2 one_pos (by simp)
+    (X := (⌈Real.exp 64⌉₊ : ℕ)) (Xd := (⌈Real.exp 64⌉₊ : ℕ)) (M₀ := 0) (Rad := 1) (H := 1) (P := id)
+    (by norm_num) fl2_tenth_le_exp (by norm_num) hCb0 hCb hk64 hk2 le_rfl le_rfl one_pos (by simp)
     (fun v _ => pretDistSq_nonneg _ _ _
       (norm_seamCoeff_le (ellLin_norm_le_one _ hg) hone 0) (fun n => le_of_eq (costwist_norm v n)))
     rfl monotone_id rfl
