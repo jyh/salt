@@ -10640,8 +10640,8 @@ band LINKED to the threshold by the conjunct `flatDesignBase A ≤ Hhi₀` (v1.1
 without it the `A₀` export was INERT — math's kernel finding, B at `A₀ := 0` re-packing to B at
 every `A₀`).  `affFullRangeAt_band_of_not_fails` (K2) reads that sentence into D12
 (`abs_sum_Icc_le_of_windows`, `TwinParityAtomClasses.lean:678`) and out as `AffFullRangeAt` at
-every `N` under the band's roof; `band_Hhi_unbounded_g12b` (K2′) is the receipt that along
-`A₀ → ∞` the band's `Hhi₀`, hence its roof, is unbounded; and K1′,
+every `N` under the band's roof; `band_roof_unbounded_g12b` (K2″) is the receipt that along
+`A₀ → ∞` the band's `Hhi₀`, hence its roof, is unbounded (K2′ keeps too little to say so); K1′,
 `gradedAffHeadAt_g12b_of_at_regime_crowned`, is S-4's K1 with the landed crown in the binder.
 
 ⚠ LABEL: B and K2′ carry math's OWN construction (the refuter's P6 and P7, transcribed by the
@@ -10650,12 +10650,12 @@ statement was refuted by a non-author, the repair was not.  The binder `a ≤ 23
 composition's (the Captain's granted binder), inherited and not added here.  What this does NOT
 buy: D10's ONE `(ε, A)` over an INFINITE `S` — the `(2ε, 1)`-normalisation inside a band and the
 class-scale placement are the next link.  NO NEW MATHEMATICS (a composition of landed
-proofs); nothing here bears on twin primes.  4 names, 4 landed. -/
+proofs); nothing here bears on twin primes.  5 names, 5 landed. -/
 open Salt.Tactic in
 #audit_axioms Salt.MR.gradedAffHeadAt_g12b_of_at_regime_crowned
   Salt.MR.band_not_logChowlaFailsAff_g12b
   Salt.MR.affFullRangeAt_band_of_not_fails
-  Salt.MR.band_Hhi_unbounded_g12b
+  Salt.MR.band_Hhi_unbounded_g12b Salt.MR.band_roof_unbounded_g12b
 /-! ⟦TIER S — THE LADDER⟧ — S-3's BAND, THROUGH THE ENTROPY-ARROW BRIDGE, TO D10's INFINITE SCALE
 SET (`TierSLadder`, 2026-09-14, h2c — THE LADDER freeze v1.1, fired on the helm's word after math's
 non-author pass NO KILL).  Additive only: no landed statement moves.  The bridge gives, per `A₀`,

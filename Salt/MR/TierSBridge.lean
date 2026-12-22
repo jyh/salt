@@ -35,7 +35,7 @@ not as prose.  The binder `a ≤ 2310` is the composition's (the Captain's grant
 What this does NOT buy: D10 wants ONE `(ε, A)` over an INFINITE set of scales; one band is a finite
 interval and its D12 constant `ε·log ω₀ + log x₀ + 1` is the band's.  The `(2ε, 1)`-normalisation
 inside a band (S-3 freeze §5) and the ladder of bands over `A₀ → ∞` are the next link, named in the
-freeze and not stated here.  What v1.1 DOES buy for that link, in the kernel (K2′): along
+freeze and not stated here.  What v1.1 DOES buy for that link, in the kernel (K2″): along
 `A₀ → ∞` the band's `Hhi₀`, hence its roof `exp(31·Hhi₀/ε)/a`, is unbounded — every `M` is beaten.
 The normalisation reads only exported terms (`ε`, the ceilings `xTightCeil`/`xTightCeilArm` at
 `Hhi₀`, the roof); the class-scale placement `(N − r)/P` is the next link's own arithmetic.
@@ -164,12 +164,12 @@ theorem affFullRangeAt_band_of_not_fails (a b h : ℕ) (ha : 0 < a) (ε : ℚ) (
 
 /-! ## §3 — the non-inertness receipt K2′ (PROVED from B; math's P7 transcribed) -/
 
-/-- **⟦S-4 K2′⟧ (class A, PROVED from B) — THE EXPORT IS NOT INERT.**  Along `A₀ → ∞` the band's
-`Hhi₀`, hence its roof `exp(31·Hhi₀/ε)/a`, is unbounded: every bound `M` is beaten at `A₀ := M`, by
-`M ≤ flatDesignBase M ≤ flatDesignBase A ≤ Hhi₀` (`nat_le_flatDesignBase` at `loglog M ≤ 3.2·M`,
-`flatDesignBase_mono`, the v1.1 conjunct).  The frozen v1 could not deliver this: each call may
-return the same band.  Reads B, so it carries `sorryAx` through H and C until the wave lands them;
-the derivation itself is the kernel's. -/
+/-- **⟦S-4 K2′⟧ (class A, PROVED from B).**  Every bound `M` is beaten by the band's `Hhi₀` at
+`A₀ := M`, by `M ≤ flatDesignBase M ≤ flatDesignBase A ≤ Hhi₀` (`nat_le_flatDesignBase` at
+`loglog M ≤ 3.2·M`, `flatDesignBase_mono`, the v1.1 conjunct).
+⚠ AS STATED IT DOES NOT SHOW THAT THE EXPORT IS NOT INERT: it keeps no bound on `ε`, `x₀` or `ω₀`,
+so chosen values satisfy it (`x₀` past the roof leaves no `y`).  The receipt with B's bounds is
+`band_roof_unbounded_g12b`, below. -/
 theorem band_Hhi_unbounded_g12b (a h : ℕ) (ha : 0 < a) (hh : 0 < h)
     (hah9 : Real.log ((a * h : ℕ) : ℝ) ≤ 9) (ha2310 : a ≤ 2310) (M : ℕ) :
     ∃ A₀ : ℝ, ∃ (ε : ℚ) (A : ℝ), A₀ ≤ A ∧ ∃ (x₀ ω₀ Hhi₀ : ℕ), M ≤ Hhi₀ ∧
@@ -186,6 +186,32 @@ theorem band_Hhi_unbounded_g12b (a h : ℕ) (ha : 0 < a) (hh : 0 < h)
     have h2 : Real.log (M : ℝ) ≤ (M : ℝ) := Real.log_le_self hMnn
     linarith)
   exact le_trans hM (le_trans (flatDesignBase_mono hA0A) hfloor)
+
+/-- **⟦S-4 K2″⟧ (class A, PROVED from B) — THE EXPORT IS NOT INERT.**  For every `M` there is a band
+with `M ≤ Hhi₀`, at the one `ε = 1/(500·a·h)`, that carries every bound of B on its own data: so its
+roof `exp(31·Hhi₀/ε)/a` is unbounded along bands that are not empty (`y = x₀` is in each).
+
+Each bound is needed.  Without the value of `ε`, a large `ε` satisfies the last clause, since the
+sum is at most `log ω₀ + 1`; without the ceiling on `ω₀`, a large `ω₀` does; without the ceilings
+on `x₀`, one past the roof leaves no `y`.  This says that the bands climb, and nothing more
+about them than B does; it bears on no infinite set of scales by itself. -/
+theorem band_roof_unbounded_g12b (a h : ℕ) (ha : 0 < a) (hh : 0 < h)
+    (hah9 : Real.log ((a * h : ℕ) : ℝ) ≤ 9) (ha2310 : a ≤ 2310) (M : ℕ) :
+    ∃ ε : ℚ, ε = 1 / (500 * ((a * h : ℕ) : ℚ)) ∧
+      ∃ (x₀ ω₀ Hhi₀ : ℕ), M ≤ Hhi₀ ∧ 2 ≤ x₀ ∧ 8 ≤ ω₀ ∧
+        Real.log ((ω₀ : ℕ) : ℝ) ≤ xTightCeil ε Hhi₀ ∧
+        Real.log ((x₀ : ℕ) : ℝ) ≤ xTightCeilArm ε Hhi₀ ∧
+        Real.log ((a * x₀ : ℕ) : ℝ) ≤ 31 / (ε : ℝ) * ((Hhi₀ : ℕ) : ℝ) ∧
+        ∀ b : ℕ, b < a → Nat.gcd (b + h) a ∣ h →
+        ∀ y : ℕ, x₀ ≤ y → Real.log ((a * y : ℕ) : ℝ) ≤ 31 / (ε : ℝ) * ((Hhi₀ : ℕ) : ℝ) →
+          ¬ logChowlaFailsAff a b h ε y ω₀ := by
+  obtain ⟨ε, A, _, _, hε, _, hMA, x₀, ω₀, Hhi₀, hx₀, hω₀, _, c1, c2, c3, hfloor, hall⟩ :=
+    band_not_logChowlaFailsAff_g12b a h ha hh hah9 ha2310 (M : ℝ)
+  have hMnn : (0 : ℝ) ≤ (M : ℝ) := Nat.cast_nonneg M
+  have hM : M ≤ flatDesignBase (M : ℝ) := nat_le_flatDesignBase M (M : ℝ) (by
+    linarith [Real.log_le_self (Real.log_natCast_nonneg M), Real.log_le_self hMnn])
+  exact ⟨ε, hε, x₀, ω₀, Hhi₀, hM.trans ((flatDesignBase_mono hMA).trans hfloor), hx₀, hω₀,
+    c1, c2, c3, hall⟩
 
 end Salt.MR
 
