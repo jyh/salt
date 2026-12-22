@@ -19,8 +19,15 @@ caller cannot discharge the antecedent for the `c` it is handed. `psiDefect_norm
 below has exactly the landed statement's type (`type_of% @psiDefect_norm_le_rangeA`), and its
 proof never names the landed theorem, `dh_repulsion_tall`, or an L-function fact.
 
-What this does not say: the landed proof is not wrong, and no theorem consumes the landed one
-(`Salt/HB/All.lean` names it in its roll-call only).
+Its producer has the same shape. `exists_repulsion_ceiling_of_ne` (same file; the lemma the landed
+proof calls) states `∃ b c k : ℝ, 0 < b ∧ 0 < c ∧ 0 ≤ k ∧ ∀ T, … →
+0 ≤ log (1/(1 - β₀)) - log (1/c) - k · log (log (q (T + 2)) + 2) → …`, and the same witness makes
+that antecedent false at every `T` (`exists_repulsion_ceiling_of_ne_isFree`). Neither text gate
+reads this shape, an antecedent under a `∀` inside the `∃`, so the producer has no baseline line.
+
+What this does not say: the landed proofs are not wrong. No theorem consumes
+`psiDefect_norm_le_rangeA` (`Salt/HB/All.lean` names it in its roll-call only), and it is the only
+consumer of `exists_repulsion_ceiling_of_ne`.
 -/
 
 namespace Salt.HB
@@ -43,9 +50,17 @@ theorem psiDefect_norm_le_rangeA_isFree : type_of% @psiDefect_norm_le_rangeA := 
   exact ⟨1, (1 - β₀) / 2, 0, one_pos, by linarith, le_refl 0,
     fun _ _ _ h4 => absurd h4 (rangeA_log_antecedent_false hβ₀1)⟩
 
+/-- `exists_repulsion_ceiling_of_ne` is satisfied by the same `b = 1`, `c = (1 - β₀)/2`, `k = 0`:
+its last antecedent is the one `rangeA_log_antecedent_false` refutes, at every height `T`. -/
+theorem exists_repulsion_ceiling_of_ne_isFree : type_of% @exists_repulsion_ceiling_of_ne := by
+  intro q _ χ _ _ _ _ β₀ _ _ hβ₀1
+  exact ⟨1, (1 - β₀) / 2, 0, one_pos, by linarith, le_refl 0,
+    fun _ _ _ _ h4 => absurd h4 (rangeA_log_antecedent_false hβ₀1)⟩
+
 /-! ## Axiom audit (the build is the receipt) -/
 
 #audit_axioms Salt.HB.rangeA_log_antecedent_false
   Salt.HB.psiDefect_norm_le_rangeA_isFree
+  Salt.HB.exists_repulsion_ceiling_of_ne_isFree
 
 end Salt.HB
