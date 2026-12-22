@@ -53,8 +53,8 @@ open Salt.Entropy.Chowla
 /-- **⟦THE BAND-LANE `C` RIDER, AT THE LINEAR LADDER⟧** (`S16BandLaneCBoundedL`) —
 `S16Budget.S16BandLaneCBounded` with its socket family and band base read at
 `AdoorL M = 2^36·M`.  Exactly as at the landed door, everything but `log C ≤ 40` is a theorem
-at this very witness (`S11HoistLinear.m4_hband_at_door_slot_split_graded_L_gk`); the conjunct
-is the honest rider on `MlambdaChi_rate`'s opaque `C_mu`. -/
+at this very witness (`S11HoistLinear.m4_hband_at_door_slot_split_graded_L_gk`); the conjunct is
+the rider on `MlambdaChi_rate`'s `C_mu` (since 2026-12-21, `s16BandLaneCBoundedL_holds`). -/
 def S16BandLaneCBoundedL (K : ℕ) : Prop :=
   ∃ (x₀ : ℕ) (Cband : ℝ), 0 < Cband ∧ Real.log Cband ≤ 40 ∧ ∀ (M : ℕ), 1 ≤ M →
     ∃ C' : ℝ, 0 < C' ∧

@@ -171,7 +171,7 @@ theorem flat162_ge_26 {A : ℝ} (hA : 162 ≤ A) : (26 : ℝ) ≤ A := by linari
 the graded twin's `Mfl` floor — and that pin is itself the image of the band-lane rider
 `log Cband ≤ 40` under `S11HoistGrade.s11_grade_floor_hoistCb_prod_le`.  CMU-HUNT traced the
 constant the corpus's own chain produces (`log Cband ≳ 22 661`, witness ERRATA W10, dominated by
-`PowRegion`'s literal double-exponential `T₀`), so the `40` is unsatisfiable AT `40` while the
+`PowRegion`'s literal double-exponential `T₀`), so the `40` fails AT THAT CONSTANT while the
 door modulus `flatDoorM A = ⌊e^{1.6A}/310301⌋₊` grows without bound in `A`.  This section
 prices the trade: **how large a band constant does a given design constant `A` tolerate?**
 

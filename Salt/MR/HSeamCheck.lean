@@ -31,11 +31,11 @@ making every consumer re-derive `h ≤ 1096` from `hh7`.
 at a CONCRETE `h = 2`, reading its `Kc ≤ 2^539` out of the theorem's own conjunct rather than
 assuming it, plus the two new defs' `h = 1` twin laws.
 
-⛔ **WHAT §3 DELIBERATELY DOES NOT CLAIM.**  `S16BandLaneCBoundedL K → S16BandLaneCBoundedLH 2 K`
-is NOT asserted anywhere, and is not true in general: the rider's socket sits in HYPOTHESIS
-position, so the inflated form is the STRONGER Prop and the implication runs the other way.  A
-consumer at `h ≥ 2` must be handed the `LH` rider; the `h = 1` twin law is the only bridge, and
-it is an `↔` at `h = 1` only.
+⛔ **WHAT §3 DELIBERATELY DOES NOT CLAIM.**  No transfer from the landed band-lane rider to the
+inflated one at `h = 2`: each reads its socket in its gate hypothesis and in its conclusion, so the
+socket inclusion alone gives none.  A consumer at `h ≥ 2` takes the `LH` rider, a theorem at every
+`h` since 2026-12-21 (`BandRiderBoundedL.s16BandLaneCBoundedLH_holds`); the `h = 1` twin law is the
+only bridge stated, and it is an `↔` at `h = 1` only.
 
 Nothing here bears on twin primes: every object is conditional exactly where its `h = 1` twin is.
 -/

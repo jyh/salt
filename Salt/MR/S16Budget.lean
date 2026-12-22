@@ -1445,16 +1445,16 @@ constant** — a DIFFERENT constant from §6.4's coprime-tail `C` (which is now 
 `m4_hpiece_at_door_split_graded_prod_gk` ← `piece_partial_sum_rate_split_graded_prod` ←
 `LambdaRateTwisted.MlambdaChi_rate` (`:713`: `refine ⟨2·C_mu·4^A + 1, …⟩`), where `C_mu` is
 the `∃`-witness of the slot `MmuChiRate` — a `Prop` whose constant is opaque even though the
-slot itself is LANDED (`PortClose.mmuChiRate_holds_gated`).  No theorem of the corpus bounds
-it, so it is CARRIED, and carried where the band chain's `∃` produces it: the rider is
+slot itself is LANDED (`PortClose.mmuChiRate_holds_gated`).  No theorem bounded it when this
+section landed, so it is CARRIED, where the band chain's `∃` produces it: the rider is
 exactly the graded hoist's own statement, at its own witness shape, with `log C ≤ 40` beside
 `0 < C`.  It is minted TWICE — at the hoist (`S16BandLaneCBounded`, what the hops consume)
 and one hop lower at the site that actually mints the constant (`S16BandT0CBounded`, the
 `M4T0DatumDischarge` `∃`) — and the bridge `s16_bandRider_of_T0CBounded` derives the first
 from the second by the landed hoist's own proof.  So the whole discharge rests on ONE
-inequality about ONE named constant, kernel-visibly.  ⟦WHAT WOULD DISCHARGE IT⟧ a `_bounded`
-twin of the `MlambdaChi_rate` chain (five links) once `MmuChiRate`'s witness is exposed with
-a numeral — the same genre as §6.4's, and the cheapest open item of this lane.
+inequality about ONE named constant, kernel-visibly.  ⟦WHAT DISCHARGED IT, 2026-12-21⟧ twins of
+the chain's five links at an explicit constant, fed `C_mu = 1` by `mmuChiRate_eps` (one unit of
+saving spent, the threshold raised): `BandRiderBounded.s16BandLaneCBounded_holds`.
 
 ⟦THE PLUMBING CHOICE, DOCUMENTED⟧ the alternative was to carry the rider at the terminal
 only, as a bare `log Cband ≤ 40` on a constant the `∃`-prefix would have to export.  That
@@ -1482,8 +1482,8 @@ witness is written out here) with ONE conjunct added: `log C ≤ 40` on the band
 constant.
 
 Everything BUT that conjunct is a THEOREM (the landed hoist proves it verbatim at this very
-witness); the conjunct is the honest rider, on `MlambdaChi_rate`'s `2·C_mu·4^A + 1` through
-`MmuChiRate`'s opaque `C_mu`.  Under it, `s11_grade_floor_hoistCb_prod_le` gives
+witness); the conjunct is the rider, on `MlambdaChi_rate`'s `2·C_mu·4^A + 1` (a theorem since
+2026-12-21: `s16BandLaneCBounded_holds`).  Under it, `s11_grade_floor_hoistCb_prod_le` gives
 `Mfl = s11GradeFloor Cb ≤ 2^355` at 49 orders of margin. -/
 def S16BandLaneCBounded (K : ℕ) : Prop :=
   ∃ (x₀ : ℕ) (Cband : ℝ), 0 < Cband ∧ Real.log Cband ≤ 40 ∧ ∀ (M : ℕ), 1 ≤ M →
@@ -1507,7 +1507,7 @@ hop LOWER, at the `∃` that actually MINTS the opaque constant:
 `M4T0DatumDischarge.m4_hT0band_at_door_discharged_split_graded_prod_gk` (:1309) at
 `A := s13Aexp`, with `Real.log C ≤ 40` inserted after `0 < C`.  Every other conjunct is a
 LANDED THEOREM at this very `C`; this def differs from that theorem by exactly one
-inequality. -/
+inequality.  It is a theorem since 2026-12-21: `BandRiderBounded.s16BandT0CBounded_holds`. -/
 def S16BandT0CBounded (K : ℕ) : Prop :=
 ∃ (x₀ : ℕ) (C : ℝ), 0 < C ∧ Real.log C ≤ 40 ∧ ∀ (P Q P₁ Q₁ P₂ Q₂ : ℕ), 4 ≤ P → P ≤ Q →
     4 ≤ P₁ → P₁ ≤ Q₁ → 4 ≤ P₂ → P₂ ≤ Q₂ →
@@ -1925,7 +1925,7 @@ set_option maxHeartbeats 1000000 in
 `logChowla2_witnessed_scale_final'_Cproven` with `Mfl ≤ 2^355` ALSO gone from the hypothesis
 list, REMOVED-BECAUSE-PROVEN under the band-lane rider `S16BandLaneCBounded 32000000`
 (honestly: `log C ≤ 40` on `MlambdaChi_rate`'s opaque constant — §6.5's header traces it to
-`MmuChiRate`'s `C_mu`, which no theorem of the corpus bounds; `s16_bandRider_of_T0CBounded`
+`MmuChiRate`'s `C_mu` and names the theorem that discharged it; `s16_bandRider_of_T0CBounded`
 traces it to the single inequality `log C ≤ 40` at `M4T0DatumDischarge`'s own witness).
 `Mfl ≤ 2^355` now rides the `∃`-prefix, where a consumer reads it off.
 
@@ -1945,8 +1945,8 @@ traces it to the single inequality `log C ≤ 40` at `M4T0DatumDischarge`'s own 
 
 ⟦WHAT LEFT THE LIST, EACH REMOVED-BECAUSE-PROVEN⟧ `(1:ℚ)/2^9 ≤ ε`, `1/2^20 ≤ δ₀`,
 `24·Cg/δ₀ ≤ 2^355` (§6.2), `log C ≤ 40` on the coprime-tail constant (§6.4), and now
-`Mfl ≤ 2^355` (§6.5).  ⟦WHAT IS TRADED FOR THE LAST⟧ the rider `S16BandLaneCBounded`, which
-is NOT a theorem — it is the band lane's own opaque constant, named.  The trade is honest
+`Mfl ≤ 2^355` (§6.5).  ⟦WHAT IS TRADED FOR THE LAST⟧ the rider `S16BandLaneCBounded`, the band
+lane's own opaque constant, named (a theorem only since 2026-12-21, §6.5).  The trade is honest
 because the first wall was an ARITHMETIC conflict (`Mfl` vs the base-scale cap, jointly
 unsatisfiable at every `K`) and it is now GONE: at the `K`-free per-block witness the floor
 is `≤ 10^{58}` against `2^{355} = 7.3·10^{106}`, 49 orders clear, for ANY `K`. -/

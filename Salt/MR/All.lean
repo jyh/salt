@@ -9326,13 +9326,13 @@ COMMISSION IS NOT A RESERVE EXPOSED BY THE LEMMA THAT WAS NAMED WITH IT.**
 ⚠️ **`s13_smallGradeFits_h` NEEDS A FLOOR ITS `h = 1` TWIN DOES NOT.**  The first claim must
 absorb `4.11·log h ≤ 28.8` against `0.239·G`, which needs `84·loglog H ≳ 118`; the regime's own
 `4·10^6 ≤ H` supplies `log H ≥ 15` and `loglog H ≥ 2`, both carried explicitly.
-⛔ **NEITHER NEW DEF GAINS A PRODUCER AND NEITHER IS A THEOREM.**  `S16BandLaneCBoundedL` has no
-producer anywhere at `h = 1` (34 binder sites, 9 modules, zero discharges), so re-quantifying it
-at the inflated socket re-states an open rider rather than opening a new one;
-`S15CrossingBound_LH_gk` is wave H2c's target.  The `h` lane's conditionality is EXACTLY the
-`h = 1` lane's, on the same two objects.  `S16BandLaneCBoundedL K → S16BandLaneCBoundedLH h K`
-is NOT claimed at `h ≥ 2` and is false in general: the socket sits in hypothesis position, so
-the inflated rider is the STRONGER Prop.  The `h = 1` twin laws are stated as theorems, because
+⛔ **NEITHER NEW DEF IS DISCHARGED IN THIS WAVE.**  The band-lane rider was open at `h = 1` too (34
+binder sites, 9 modules, zero discharges); it is a theorem since 2026-12-21, at `h = 1`
+(`s16BandLaneCBoundedL_holds`) and at every `h` (`s16BandLaneCBoundedLH_holds`), both in
+`BandRiderBoundedL`.  `S15CrossingBound_LH_gk` is wave H2c's target.  The `h` lane's conditionality
+is EXACTLY the `h = 1` lane's, now on the crossing bound alone.  No transfer between the band-lane
+riders is claimed at `h ≥ 2`: each reads its socket in its gate hypothesis and in its conclusion,
+so the socket inclusion alone gives none.  The `h = 1` twin laws are stated as theorems, because
 a drifted def would still elaborate at every consumer and no build could see it.
 ⛔ NOT here: word 8's `Ct ≤ 2^23` export at `h` (its statement copy alone exceeds the
 commission's own 30-line budget before any body, and it would re-cut the `Ct` slot of all three
@@ -9513,8 +9513,8 @@ statement at all, so `flat_socket_uniform` and `flat_doorL2_uniform` have nothin
 `Hopq` leaves the `∀ A` and `Hcap` stays inside — the same split, for the same reason.
 
 ⭐ **BLOCK W — AND HERE H2b's PRICE CUT DOES NOT REPEAT, WHICH IS THE POINT.**
-`S16BandLaneCBoundedL` has **no producer anywhere** (34 binder sites, 9 modules, zero
-discharges), so wave H2b re-quantified it for free and left an open rider.  The WINDOWED riders
+The unwindowed rider was open when wave H2b re-quantified it, so that was free (it is a theorem
+since 2026-12-21, `BandRiderBoundedL.s16BandLaneCBoundedL_holds`).  The WINDOWED riders
 are **theorems** (`s16_bandLaneWinL_holds` S16Uniform:1262, `_holdsU` S16ComposeV4:103), so their
 `h` twins need a producer PORT — and the `h` lane gets a DISCHARGED rider in exchange for it.
 ⭐ **The port is class A, and a projection census says why.**  The mint

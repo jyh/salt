@@ -1147,8 +1147,8 @@ unconditional `PortClose.mmuChiRate_holds_gated`) is the conjunct `log Cband ≤
 
 CMU-HUNT walked every `∃`-hop that mints that constant and found it EFFECTIVE but far above
 `40`: `Cband = 2·C_mu·4³ + 1` with `log C_mu ≳ 22 656`, dominated by `Vk/PowRegion`'s literal
-double-exponential `T₀`.  So `40` is not a rider anyone can pay — but it is also not what the
-consumer needs.  The `40` is spent at exactly ONE place: `S11HoistGrade.
+double-exponential `T₀`.  So `40` fails AT THAT WITNESS (at `C_mu = 1` it holds, since 2026-12-21:
+`s16BandLaneCBoundedL_holds`), and the consumer needs less.  It is spent ONCE, by `S11HoistGrade.
 s11_grade_floor_hoistCb_prod_le`, to put the graded twin's `Mfl` under the numeral pin `2^355`,
 which `FlatFloorBump.flatDoorM_Mfl_bump` then charges against `flatDoorM A` at `A ≥ 162`.  And
 `flatDoorM A = ⌊e^{1.6A}/310301⌋₊` grows without bound in a constant the terminal quantifies
