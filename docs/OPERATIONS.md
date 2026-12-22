@@ -80,7 +80,7 @@ anytime, no conductor needed:
 ```
 git log --oneline -5          # the pulse: landings today?
 tail -50 docs/exploration/pilot.md   # the story
-lake build                    # the truth (kernel-checked, green)
+../saltbuild.sh               # the truth (kernel-checked, green; never bare `lake` — see CLAUDE.md)
 ```
 If the pulse is stale a day with items ungated, the forge is cold —
 say "board" to any session and it must produce the full board from
@@ -129,8 +129,8 @@ triggers are enumerated and each has a tape-proven precedent:
   STOP/PENDING-JYH or cite a ratification — a silent Opus ruling
   on a statement is THE red flag.
 - pilot.md: every dispatch has a landing or an investigation.
-- The audit blocks: `lake build Salt.<track>.All` green = no
-  axiom drift, mechanically.
+- The audit blocks: `../saltbuild.sh Salt.<track>.All` green (never bare
+  `lake` — see `CLAUDE.md`) = no axiom drift, mechanically.
 - Ask any session "board" — a correct board from cold proves P1.
 
 The kernel remains the referee; the ledger remains the memory; the
