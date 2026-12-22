@@ -619,7 +619,8 @@ def parse_ledger(raw: str):
 
 # ---------------------------------------------------------------- the build
 def git(*args):
-    return subprocess.run(["git", "-C", REPO] + list(args), capture_output=True, text=True).stdout.strip()
+    # core.abbrev=8: `%h` has one length in every clone; git's own choice grows with the object count
+    return subprocess.run(["git", "-c", "core.abbrev=8", "-C", REPO] + list(args), capture_output=True, text=True).stdout.strip()
 
 
 # ---------------------------------------------------------------- FREE-CONSTANT MARK (DATA -- A CHOICE, O114)
