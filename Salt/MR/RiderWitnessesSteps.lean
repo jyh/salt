@@ -23,15 +23,15 @@ the witnessed-scale forms `logChowla2_witnessed_scale_…`. Each theorem `<name>
 EXACTLY the landed statement's type (`type_of% @<name>`) and a proof that never names the landed
 theorem: small numerals, `Ks = e^(-101)`, no regime and no Liouville sum.
 
-Four more shapes of the same kind, each by the constant its statement leaves open:
+Four more constants of the same kind (`Kc`, `Ct`, `Kvt`, `H₀`), in three groups:
 
 * `logChowla2_conditional_sharp…_nonvacuous…` and the flat `_L`, `_LH` forms ask `Kc ≤ 2^20` or
   `Ct ≤ 2^23` of constants they export as positive only: `Kc = 2^21`, `Ct = 2^24`. The names say
   `nonvacuous`; as stated they do not give a regime.
 * the two `cofkL_cofactorSupply_L_gk_…` supplies: `Kvt K Q = Q`, as in `RiderWitnesses.lean`.
-* `log_chowla_two_conditional`, its `_regime` form, `log_chowla_two_of_door` and
-  `log_chowla_two_of_doorFlat` choose their floor `H₀` after the regime and ask `H₀ ≤ H` with
-  `H ≤ H₊`: `H₀` above the range.
+* `log_chowla_two_conditional` and its `_regime` form choose `H₀ = H₊ + 1` above the range;
+  `log_chowla_two_of_door` and `log_chowla_two_of_doorFlat` choose `H = H₋`, `H₀ = H₋ + 1` above
+  `H`, as their docstrings say.
 
 The corpus does not stop at these riders: `V7Ks.lean`'s `…_kswin` forms replace `e^(-100) ≤ Ks` by
 `log (1/Ks) ≤ 3 log H₋ / 16`, a demand on the SCALE, which a caller meets by choosing the scale
@@ -335,7 +335,7 @@ theorem logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_khoist_h_isFree :
       (by norm_num) (by norm_num) hb h
   · ks_free
 
-/-! ## Constants asked to lie under a numeral -/
+/-! ## One more `Ks` form, and constants asked to lie under a numeral -/
 
 set_option exponentiation.threshold 600 in
 /-- `logChowla2_witnessed_scale_flat` (S16FlatTerminal.lean) is satisfied by `Ks = e^(-101)`. -/

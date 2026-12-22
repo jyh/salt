@@ -34,7 +34,7 @@ height at which the χ-floor's coefficient collapses from `1/4` to `1/16`.
   an instance of §7 at `A := 2`) and `boxM0` / `box_floor_M0` (w1: the plain
   `M₀ ≤ 𝔻²` pointwise form on the whole `3X` box at coefficient `1/16`, no threshold margin
   spent — `capFreeFloor3_margin_all_chi` without the `CapFreeFloor3` wrapper).
-* **§11–§13 — THE ℓ²-MASS FAR KERNEL (P2).**  `winL2Coeff` / `windowSum_eq_dpoly` /
+* **§11–§12 — THE ℓ²-MASS FAR KERNEL (P2).**  `winL2Coeff` / `windowSum_eq_dpoly` /
   `winL2Mass` — the window Dirichlet polynomial identified with `L2MVT.dpoly`, so
   `MVCore2.dirichlet_poly_l2_mvt_final` applies to it, together with the far-region
   reduction `crossKerFar_le_weighted_l2` which replaces the two ℓ¹ masses
@@ -68,17 +68,17 @@ forces only
 
   `H ≳ 19·L^{2.76}/log L` — POLY-LOG,
 
-which is the scope's target.  §11–§13 land the unconditional stones that route needs (the
+which is the scope's target.  §11–§12 land the unconditional stones that route needs (the
 `dpoly` identification, the ℓ² mass with NO `k`-power, and the far-region reduction to the
 weighted ℓ² tails); the dyadic-in-`n` split and the `τ`-layer-cake are NOT landed here.
 
 ## Traps observed
 
-* **the FIFTH log scale.**  `(log X)^A` and `(log k)^A` are different glyphs; every lemma
-  below states its height in `Real.log X ^ A` with `X` the SAME `X` the floor is read at.
-  Nothing here speaks `log k`.
-* **`A` is bound BEFORE the `∃K`** in every assembly, so `K` may (and does) depend on `A`;
-  this is the only reason the height debit `log(3A)` can be absorbed.
+* **the FIFTH log scale.**  `(log X)^A` and `(log k)^A` are different glyphs; every poly-log
+  lemma (§1–§9) states its height in `Real.log X ^ A` with the SAME `X` (the band and box floors
+  of §10 and §13 take `2·seamT0 X + 1` or `3X`; §11–§12 have no `A`). No `log k` here.
+* **`A` is bound BEFORE the constant** (`∃ C` in §2, `∃ K` in §4, §7, §9), so the constant may
+  depend on `A`; this is the only reason the height debit `log(3A)` can be absorbed.
 * **the shifted variable** — the floors are stated in the BARE frequency `v`, exactly as
   `T0BandCapFree`'s are; `HalaszHead.seamCoeff_trivial_dist_eq` remains the consumer's
   adapter and is NOT applied here.
@@ -944,7 +944,7 @@ theorem crossKerFar_le_weighted_l2 {g : ℕ → ℂ} {X h y c₀ t₀ α β H : 
     unfold winL2Tail
     ring
 
-/-! ## §12 — THE BOX FLOOR AT THE MASKED PIECE, AND THE RE-CUT GATE
+/-! ## §13 — THE BOX FLOOR AT THE MASKED PIECE, AND THE RE-CUT GATE
 
 `box_floor_M0` (§10, free win w1) is stated at the ROW datum `λχ̄` on the whole contour box
 `|v| ≤ 3X`.  The re-cut `T₀`-supplier reads it at the MASKED PIECE `λχ̄·g_𝒥`.  The transport

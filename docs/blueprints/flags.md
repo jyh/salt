@@ -13555,7 +13555,7 @@ rho293_le_seam strengthened to 2 < e — THE WAVE'S ONLY NON-NUMERAL
 CODE LINE. The frozen 𝒰-leg 1/500s verified UNMOVED in place.
 **(g) for the close: the re-cut gate lemmas currently have NO
 consumers — the T0-supplier close consumes them first.** BOXPIECE
-sealed in this batch (FarL2 §12: the 1/16 piece transport at zero
+sealed in this batch (FarL2 §13: the 1/16 piece transport at zero
 threshold cost; box_floor_clears_gate_45 already at the ruled
 numerals).
 
@@ -24312,7 +24312,7 @@ on the UNEDITED file. A green that measured nothing. Caught because the tracebac
 At 05:0x I posted M2 with a named residual: *"whether the `1/16` reaches the MASKED PIECE is the
 remaining half and I have not proved it."* **Looked. It was answered and wired before tonight.**
 ```
-  FarL2 §12  box_floor_M0_pieceDatum   boxM0 (K+D) q X ≤ 𝔻²(pieceDatum χ 𝒥 …, costwist v; X)
+  FarL2 §13  box_floor_M0_pieceDatum   boxM0 (K+D) q X ≤ 𝔻²(pieceDatum χ 𝒥 …, costwist v; X)
              LANDED · AUDITED All.lean:3488 · CONSUMED M4T0Discharge:34 · M4RowLinear:7066
   FarL2      box_floor_clears_gate_45  AUDITED All.lean:3489; All.lean:3449 records
              "⟦T₀-SUPPLIER CONSUMES⟧ … floor + mask + gate in one implication"
