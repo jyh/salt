@@ -148,6 +148,7 @@ open Salt.Tactic in
   Salt.HB.cPairSum_bound_unconditional
   Salt.HB.EL_uncov_bound_unconditional
   Salt.HB.hb_l2c_master_unconditional
+  Salt.HB.glue_master
   Salt.HB.chi_log_le_level
   Salt.HB.chi_le_rpow_level
   Salt.HB.Gdens_le_four

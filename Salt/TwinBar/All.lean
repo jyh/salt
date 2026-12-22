@@ -192,6 +192,7 @@ open Salt.Tactic in
   Salt.TwinBar.phiLowerR_tolerant_corr
   Salt.TwinBar.parity_wall_corr
   Salt.TwinBar.parity_wall_corr_stable
+  Salt.TwinBar.tolerant_corr_of_tolerant
 
 /-! ⟦λ-BV WAVE 1 — B0⟧ (`TwinParitySieve`, 2026-08-20).
 
