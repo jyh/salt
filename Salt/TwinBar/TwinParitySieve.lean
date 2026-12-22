@@ -282,7 +282,7 @@ theorem twinRem_sum_le (hPsq : Squarefree P) {lvl : ℝ} (hlvl : 1 ≤ lvl) :
 
 /-- **B3 — the assembly.**  The twisted Rosser remainder is at most `Btwin lvl + B`, for any
 `B` the named arithmetic input `LiouvilleTwinDisp` supplies.  Term-by-term through the landed
-`rem_split` (`:131`) and the triangle inequality, then `Finset.sum_le_sum` — the two sums pair
+`rem_split` (`:133`) and the triangle inequality, then `Finset.sum_le_sum` — the two sums pair
 because `LiouvilleTwinDisp` was given `rosserRemainder`'s shape verbatim (an `ite` over the
 FULL divisor index, not a `filter`).  The idiom is `goldBVSum_le_split`
 (`Salt/Goldbach/A1.lean:290`, body from `:293`); the second landed instance is
@@ -312,8 +312,8 @@ theorem twinParitySieve_rosserRemainder_le {lvl B : ℝ} (hlvl : 1 ≤ lvl)
 /-! ## λ-BV wave 1, node B4 — the level's floor and the terminal -/
 
 /-- **B4 (the glue)** — the DANGLING INTERFACE between the two green halves, which no
-build reports: B3's consumer `twinParitySieve_rosserRemainder_le` (`:292`) demands
-`1 ≤ lvl`, and B2's producer `twinParitySieve_brun_lower_ell1` (`:206`) carries the level
+build reports: B3's consumer `twinParitySieve_rosserRemainder_le` (`:293`) demands
+`1 ≤ lvl`, and B2's producer `twinParitySieve_brun_lower_ell1` (`:207`) carries the level
 `Q · (exp(…·log z) · 2^(2r−1))` — nothing in the tree supplied `1 ≤` that product.
 
 Each of the three factors is `≥ 1` on its own, so no size input is needed and `minLevel`'s
@@ -388,7 +388,7 @@ the log-rebase at all.
 
 Both lemmas below are the SAME three landed pieces composed — `twinParitySieve_brun_lower_ell1`
 (the door, `:206`), `twinParitySieve_rosserRemainder_le` (the ℓ¹ split, `:292`) and
-`one_le_ell1_level` (`:323`) — with no `le_or_gt` and nothing discarded.  ⛔ **The landed terminal
+`one_le_ell1_level` (`:324`) — with no `le_or_gt` and nothing discarded.  ⛔ **The landed terminal
 is NOT edited and NOT replaced**; this is a strengthening beside it.
 -/
 
