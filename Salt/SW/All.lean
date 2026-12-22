@@ -34,7 +34,7 @@ import Salt.SW.ShiftTrivChar
 import Salt.SW.Psi1Transfer
 import Salt.SW.CharDispatch
 import Salt.SW.Fold
-import Salt.SW.Gate
+import Salt.SW.BombieriVinogradov
 import Salt.SW.BoxCount
 import Salt.SW.BoxFold
 import Salt.SW.ZetaLogBound
@@ -251,8 +251,8 @@ open Salt.Tactic in
   Salt.SW.sq_le_C_exp Salt.SW.E_shape_bound
   Salt.SW.psi1_char_bound Salt.SW.psi1_trivchar_bound
   Salt.SW.psi1AP_main_bound
-  Salt.SW.siegelWalfisz_holds Salt.SW.bounded_gaps_unconditional
-  Salt.SW.zeta_box_divisor_le Salt.SW.zeta_box_count_half
+  Salt.SW.siegelWalfisz_holds Salt.SW.bounded_gaps_unconditional Salt.SW.hasLevel_half
+  Salt.SW.zeta_box_divisor_le Salt.SW.zeta_box_count_half Salt.SW.psi_BV
   Salt.SW.Zc_sphere_bound_wide
   Salt.SW.zeta_analyticOrderAt_one_sub Salt.SW.zeta_zero_one_sub_iff
   Salt.SW.zeta_fe_factor_ne_zero Salt.SW.zeta_box_count_full
