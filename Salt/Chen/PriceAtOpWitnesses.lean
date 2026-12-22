@@ -23,11 +23,12 @@ nothing about it is exported, and a later antecedent bounds `x` from above by an
 So each statement holds whatever it concludes. Each `<name>_isFree` below has exactly the landed
 statement's type (`type_of% @<name>`), and its proof names no landed theorem and no sieve fact.
 
-The corpus saw the cause before this file: `FinA3.lean` §3 says the three statements fix their
-arguments before the `∃`, so the witnesses may depend on them, and restates each with the
-constants bound first (`box_price_indep`, `low_price_indep`, `sym_price_indep`). Those forms do
-not have this shape, since their `X` and `D` are bound after `x₁`. This file adds the kernel's
-word that the earlier three, as stated, say nothing.
+The corpus saw the cause before this file, for the three price statements: `FinA3.lean` §3 says
+that they fix their arguments before the `∃`, so the witnesses may depend on them. It restates
+`box_price_at_op` with the constants bound first (`box_price_indep`), and `FinA3b.lean` does the
+same for the other two (`low_price_indep`, `sym_price_indep`). Those forms do not have this
+shape, since their `X` and `D` are bound after `x₁`. §3 does not speak of the two rows
+statements. This file adds the kernel's word that the five, as stated, say nothing.
 
 What this does not say: no landed proof is wrong. The landed proofs build a threshold that does
 not depend on the arguments; the statements do not export that. No theorem consumes any of the
@@ -43,7 +44,7 @@ theorem no_nat_between_succ_free {X x : ℕ} (h1 : (X : ℝ) + 1 ≤ (x : ℝ)) 
   have h : (x : ℝ) ≤ (X : ℝ) := by exact_mod_cast h2
   linarith
 
-/-- Above `(8 D) ^ (24/11)` the floor `x ^ (11/24) / 8 ≤ D` fails. -/
+/-- From `(8 D) ^ (24/11) + 1` on, the floor `x ^ (11/24) / 8 ≤ D` fails. -/
 theorem pow_floor_false_free {D x : ℕ}
     (h1 : (8 * (D : ℝ)) ^ ((24 : ℝ) / 11) + 1 ≤ (x : ℝ))
     (h2 : (x : ℝ) ^ ((11 : ℝ) / 24) / 8 ≤ (D : ℝ)) : False := by
