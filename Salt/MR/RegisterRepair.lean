@@ -464,7 +464,7 @@ set_option maxHeartbeats 24000000 in
 /-- **⟦THE CO-FACTOR DEBT, DISCHARGED AT THE REPAIRED LADDER⟧**
 (`cofkR_cofactorSupply_L_gk`).  ⟦RULING 9⟧'s co-factor supply
 `S16CofactorSupply_L_gk K Cq R M` holds at every socket of every regime with `1/500 ≤ ε`,
-`518 ≤ loglog H₋` and a scale past `cofkRThr` — modulo the ONE `K_vt` cushion.
+`518 ≤ loglog H₋`, `loglogFloor50 ≤ H₋` and `cofkRThr ≤ log H₋`, modulo the ONE `K_vt` cushion.
 
 ⟦WHAT CHANGED FROM `cofkL_cofactorSupply_L_gk_of_bulk`⟧ the dilation ladder is
 `D ≡ ⌈log X⌉₊` instead of `D ≡ 1`, and the exit constant is the freed existential

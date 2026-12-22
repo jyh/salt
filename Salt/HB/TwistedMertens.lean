@@ -794,8 +794,8 @@ N3's slot bridge `hb_lemma2_of_pretenseSum_le` fired at `pretenseSum_le_differen
   `one_sub_ceiling_le_dist_one` from the F-side artillery context;
 * `hSinv` — the (4.1) error sum, priced unconditionally by `invSq_sum_split_le`;
 * **`hrem`** — the partial fraction's remainder *difference*, Davenport ch.12 (17)'s `O(1)`.
-  This is the single genuinely analytic item still owed, and it is blocked behind the same
-  Borel–Carathéodory sup input `hsup` that `Salt/SW/BCBound.lean` flags. -/
+  This was the analytic item owed when the list was written; it is a theorem since:
+  `Salt.SW.LFunction_partialFraction_remainder_diff`, spent in `Lemma3Uncond`. -/
 theorem hb_lemma3_final {f : ℕ} [NeZero f] (χ : DirichletCharacter ℂ f) (hsq : χ ^ 2 = 1)
     {A : Finset ℕ} (hA : CoprimeSupport f A) (x : ℝ) (N : ℕ) (Cmain z0 Aexp junk : ℝ)
     {Z : Finset ℂ} {m : ℂ → ℕ} {σ σ' β₀ r0 Sinv Rrem : ℝ}

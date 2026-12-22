@@ -14,8 +14,8 @@ import Salt.MR.RegimeScaleReads
 # THE FLAT TERMINAL — the third face at HEIGHT 2, and the price of the last step
 
 ⟦WHAT THIS FILE SETTLES⟧  After `S16Budget.logChowla2_witnessed_scale_final'_v3`
-exactly one numeral rider of the terminal was still false at the chain's own
-witness: `Hcap ≤ s15WitFloor2`, the wall's THIRD FACE, whose landed value is the
+one numeral rider of the terminal was known false (`T₀`'s, by `RiderTrace`, came
+later): `Hcap ≤ s15WitFloor2`, the wall's THIRD FACE, whose landed value is the
 HEIGHT-3 tower `budgetFloor ε β = ⌈e^{e^{e^{X}}}⌉₊`.  The ratified flat road
 (FLAT-REF, built by W0–W3) replaces that road's head by
 `HloExportFlat.log_chowla_two_budget_head_g_sq_count_hloCap_pinned_flat`, whose

@@ -623,7 +623,7 @@ the only `X`-growing term is `(3/4)log(1+log X)`.  The two branches meet at
 `δ = L₁/(32·diskConst q)`: below it the excursion from `s = 1` (`LFunction_lower_of_L1`),
 above it the pole-distance 3-4-1 (`chi_Llower_real_far`).  Feed this to
 `chi_floor_all_of_Llower` and Siegel's `L(1,χ) ≫_ε q^{−ε}` turns it into a floor uniform over
-`q ≤ W`; that `L(1,χ)` bound is the ONLY missing input. -/
+`q ≤ W`; an effective `L(1,χ)` bound has landed since, `l1LowerEffective_goldenGate`. -/
 theorem chi_Llower_real_of_L1 :
     ∃ Z : ℝ, 1 ≤ Z ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 → χ ^ 2 = 1 →
       ∀ X t L₁ : ℝ, Real.exp 1 ≤ X → |t| ≤ 1 / 2 → 0 < L₁ → L₁ ≤ 1 →

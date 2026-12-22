@@ -27,7 +27,7 @@ open scoped BigOperators
 /-- **C3b, fully assembled.** For the concrete tensor weight, the S₂
 diagonal quadratic form (restricted to `uₘ = 1`) is bounded below by
 `(1/4)·B₁²·A₁^{k-1}` — the ratio-critical S₂ lower bound, now conditional
-only on the regime hypotheses and the narrow `hA11` transfer atom. -/
+only on the regime hypotheses, `hB1 : 0 ≤ B₁` and the narrow `hA11` transfer atom. -/
 theorem s2_tensor_lower_closed (k R : ℕ) (m : Fin k) (T : ℝ) (hR : 2 ≤ R)
     (hk : 16 ≤ k) (hT : 0 ≤ T) (hTk : 3 * T ≤ (k : ℝ))
     (hA11 : A1_1 k R (W k) T ≤ (1 / 4 : ℝ) * A1 k R (W k) T)

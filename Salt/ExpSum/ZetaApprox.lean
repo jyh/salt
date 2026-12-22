@@ -547,7 +547,7 @@ lemma norm_zeta_sub_approx_le {s : ℂ} (hσ : 0 < s.re) (him : 0 < s.im) {N : �
 
 /-! ## Section 3 — F5-2, the σ-weighted growth bound on the strip -/
 
-/-- **F5-2 (the node, checkpoint form).**  There are constants `C, t₀ > 0` such that for every
+/-- **F5-2 (the node, checkpoint form).**  There are constants `C` and `t₀ > 0` such that for every
 `σ ∈ [1/2, 1]` and `t ≥ t₀`,
 `‖ζ(σ + it)‖ ≤ C·t^{1−σ}·(1 + log t)`.  At `σ = 1` this is `‖ζ(1+it)‖ ≤ C·(1+log t) = O(log t)`
 — a genuine power saving at `σ = 1` (the classical de la Vallée-Poussin input).

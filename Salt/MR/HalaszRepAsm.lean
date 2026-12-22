@@ -454,7 +454,7 @@ addition) is removed.  `DistWindow`'s T-1 chain stays landed (heritage + branch-
 floor use).  Nothing else in the statement changes.
 
 The LHS→contour leg is DISCHARGED (`prop21_contour_leg_unwindowed`, the V5-1 stone);
-the sole hypothesis
+the one analytic hypothesis
 `hfactor` is the residual (H-EXIT lands the `f = ellLin g` case) — factoring the seam Dirichlet
 series into the four-series product integrated over `(α,β)` against the CENTERED
 kernel, up to `E` (GHS Lemma 2.1/2.2 → Prop 2.1: the multivariable-Perron

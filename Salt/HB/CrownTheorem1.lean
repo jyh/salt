@@ -98,7 +98,7 @@ carried to the crown's window by the bridge `hbDataHB_S3_le_S3_window`.
    2026-09-06, finding 4's price; design (γ) — the row-(iv) shell re-grade, §3b — pays that price
    with a `q`-free threshold instead and brought it back to `k = 14`.)*
 3. **`(L2)`'s six binders are not "every piece proved".**  `hcorr`'s producer needs `hlimP`
-   (never produced — the CHAR-TRIO flag), `htail`'s only producer is the RANGE-B tail
+   (proved since: `hbEulerLog_tendsto`), `htail`'s only producer is the RANGE-B tail
    `logChiSum_tendsto_zfr_hundred`, whose threshold `X₀` is `q`-dependent and superpolynomial in
    `q` (the verdict's one FATAL: `log X₀ ≥ (log q + 7)²`, so NO `x ∈ [q^250, q^500]` clears it,
    ever — the Range-B ceiling decays only above `exp(20·L·log L/c₀)`), and a `hreal` binder with
@@ -3585,8 +3585,8 @@ private lemma n9_window_tendsto {N : ℕ} {g : ℕ → ℝ} (hg : Summable g)
     have hlt : ¬ N < n := fun h => hn' (Finset.mem_Ioc.mpr ⟨h, by omega⟩)
     exact hzero n (not_lt.mp hlt)
 
-/-- **`hlimP` — the ordered Euler log-product converges** (the CHAR-TRIO flag's step 1, never
-produced — every occurrence in the corpus is a hypothesis; `hb_hcorr_closed` carries it).
+/-- **`hlimP` — the ordered Euler log-product converges** (the CHAR-TRIO flag's step 1, proved
+here from the regime at `z ≥ 3`; `hb_hcorr_closed` takes it as a hypothesis).
 Class **C**, cap 300.  Red-first (the verdict's A1 re-route — NOT through
 `logChiSum_tail_at_window`; a pure convergence statement needs no printed threshold):
 `hbEulerLog χ z Y = P(z,Y) + R(Y)` with `R(Y) = Σ_{z<p≤Y}(−log(1−χ(p)/p) − χ(p)/p)` termwise

@@ -671,12 +671,12 @@ theorem e4a_E5a_cosh_integer {q : ℕ} [NeZero q] (hq1 : 1 < q)
 
 /-- ⭐⭐⭐ **E5's FLOOR, AT THE ANALYTIC QUANTITY, SIGN-FREE.**  `2 log φ ≤ |Re(τ·L)|`.
 
-⭐ THE ONLY OPEN INPUT IS `Re(τ·L) ≠ 0`, and it is `≠ 0` rather than `> 0` BECAUSE COSH IS
+⭐ THE CARRIED INPUT IS `Re(τ·L) ≠ 0`, and it is `≠ 0` rather than `> 0` BECAUSE COSH IS
 EVEN — `e4a_cosh_of_pm` absorbs the sign, exactly as the 08/19 reprice predicted it would.
 *Stating the weaker hypothesis is not a convenience: `> 0` would be an unproved positivity
 claim about `‖η‖ < 1`, and nothing in the ladder supplies it.*
 
-⛔ NAMED, NOT HIDDEN: this is E5 CONDITIONAL ON A NONVANISHING. Do not read it as E5 closed. -/
+⛔ NAMED: this is E5 CONDITIONAL ON A NONVANISHING; `e4a_E5_floor_unconditional` closes it. -/
 theorem e4a_E5_floor_at_middle {q : ℕ} [NeZero q] (hq1 : 1 < q)
     (χ : DirichletCharacter ℝ q) (hprim : χ.IsPrimitive) (heven : χ (-1) = 1)
     (hsum : ∑ a : ZMod q, χ a = 0) (e : ℕ → ℤ) (he : ∀ a, (e a : ℝ) = -χ a)

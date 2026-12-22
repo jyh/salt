@@ -879,7 +879,7 @@ Conclusion-side, at the RAISED lever:
   threading; until that wave the terminal cannot EXPORT it, so `v4` ASKS for it.  Unlike `v3`'s
   cap this antecedent is not false at the produced regime — it is the builder's own law, one
   threading wave from being a theorem.  Nine orders of coefficient room sit inside it
-  (`log x ≈ 1.386·ε²·H₊` against `31·H₊/ε`).
+  (`log x ≈ 2.773·ε²·H₊` against `31·H₊/ε`).
 * `S16CofactorSupply_L_gk (KlevF A) Cq R (flatDoorM A)` — the co-factor debt, carried exactly as
   in `v3` but now at the raised lever.  COFACTOR-BULK instantiated it end-to-end from a named
   17-conjunct register (`cofkL_cofactorSupply_L_gk_of_bulk`, `K`-parametric, so the `KlevF A`

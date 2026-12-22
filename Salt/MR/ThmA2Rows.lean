@@ -612,7 +612,7 @@ cannot be identified by any consumer.
 
 ⚠ CONDITIONAL exactly where §3 is: `hStation` (the ball-leg supply over the box, whose
 per-centre price `a2_station_supply_pointwise` prints, T3 cap included) and `hCcc` (the
-`8S²` slot).  Both are asked on every branch; the proof uses neither on the `CapFreeFloor` one. -/
+`8S²` slot), past `collisionGate`.  Both are always asked; the `CapFreeFloor` branch uses none. -/
 theorem thm_a2' :
     ∃ Cq₁ cq₁ T₀₁ X₀₁ Cs₁ C₁ Cq₂ cq₂ T₀₂ X₀₂ Cs₂ C₂ Ccol : ℝ,
       0 < Cq₁ ∧ 0 < cq₁ ∧ 3 ≤ T₀₁ ∧ 0 < X₀₁ ∧ 0 < Cs₁ ∧ 0 < C₁ ∧

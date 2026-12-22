@@ -252,8 +252,8 @@ The §8 eq-(24) decomposition `∫_{-T}^T |F|² = int_U + moments` (hypothesis `
 named §8 seam), with the `int_U` row bounded by the Halász/T1 grade `Gunit` (`hunit`,
 `T1_decay_corrected_fgJ`-conditional on Part 1's `hhead`) and the moment row bounded by
 `Gmom` (`hmom`, `E1_row`/`Ej_row`), assembles to `∫_{-T}^T |F|² ≤ Gunit + Gmom` — the
-frozen `prop_A3'` grade with every row growing-quantity in-statement (#253).  The single
-open input is Part 1's H-EXIT (the ball head); the assembly is otherwise closed. -/
+frozen `prop_A3'` grade with every row growing-quantity in-statement (#253).  All three
+rows are hypotheses here: this is the assembly alone, and it supplies none of them. -/
 theorem prop_A3'_assembly {N : ℕ} {a : ℕ → ℂ} {T Iunit Imom Gunit Gmom : ℝ}
     (hsplit : (∫ t in (-T)..T, ‖spoly N a t‖ ^ 2) = Iunit + Imom)
     (hunit : Iunit ≤ Gunit) (hmom : Imom ≤ Gmom) :

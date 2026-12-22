@@ -435,7 +435,7 @@ theorem chi_floor_real_uniform {c A : ℝ} (hc : 0 < c) (hc1 : c ≤ 1) (hA : 0 
 for ANY prescribed `ε > 0` — the whole `L₁`/`q`/`diskConst` debit has vanished into `ε`.
 Since `(3/4)·log(1 + log X) = (3/4)·loglog X + O(1)`, this is the `(1/4 − ε)·loglog X` shape
 the door consumes.  Everything here is unconditional GIVEN the interface `hL`; the interface
-itself is the Zeno (module docstring). -/
+is the module docstring's Zeno, inhabited since by `l1LowerEffective_goldenGate`. -/
 theorem chi_floor_real_door {c A ε : ℝ} (hc : 0 < c) (hc1 : c ≤ 1) (hA : 0 ≤ A) (hε : 0 < ε)
     (hL : L1LowerEffective c A) :
     ∃ CH1 CH2 G : ℝ, 0 < G ∧

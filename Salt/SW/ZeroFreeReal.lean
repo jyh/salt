@@ -607,7 +607,7 @@ theorem zero_free_region_real :
 `c₀ > 0` covers both the complex-character case (`χ² ≠ 1`, any zero) and the real-character
 complex-zero case (`χ² = 1`, `Im ρ ≠ 0`): every zero of `L(·,χ)` with `Re ρ ≥ 1/2` that is not
 a real zero of a real character (Siegel territory, S3e) obeys
-`Re ρ ≤ 1 − c₀/log(q(|Im ρ|+2))`. `c₀ = min(1/50456, 1/126848) = 1/126848`. -/
+`Re ρ ≤ 1 − c₀/log(q(|Im ρ|+2))`. The proof takes `c₀ = 1/126848`. -/
 theorem zero_free_region_all :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ.IsPrimitive →
       χ ≠ 1 → ∀ {ρ : ℂ}, LFunction χ ρ = 0 → 1 / 2 ≤ ρ.re → (χ ^ 2 ≠ 1 ∨ ρ.im ≠ 0) →

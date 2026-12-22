@@ -7601,7 +7601,7 @@ moves INSIDE the `∀ M` as `K ≤ 1.7·10⁸·M`.
 
 **P3 — the `g`-rider.**  `chowlaRegimeFlat_exists_param_head_gceil` collapses the `max` in
 `XCeil`'s head-shaped ceiling for any caller `g` with `log (g H₊ ω) ≤ (31/ε)·H₊`.  The
-builder's own `x` sits `22.4/ε³ ≥ 2.8·10^9` inside that budget.
+builder's own `x` sits `11.2/ε³ ≥ 1.39·10^9` inside that budget.
 
 **P4 — the re-cut.**  `S16BaseScaleCapEnd_L_gk` is the `K`-FREE endpoint form
 `loglog(A+s) ≤ log H₊ + log(1/ε) + 5`, a THEOREM off the `x`-ceiling

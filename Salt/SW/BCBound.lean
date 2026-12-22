@@ -149,7 +149,7 @@ sup bound `‖g‖ ≤ M₀` on the normalized factor `g = h·∏ reflectedFacto
 
 The Borel–Carathéodory application (via the analytic logarithm of `g`, built from `HasPrimitives`
 + `logDeriv_eqOn_iff`) contributes `100·log(4M₀)`; the reflected-pole Blaschke correction
-contributes `20·log(4M₀)`. Only `hsup` is left unproven; see the module flag. -/
+contributes `20·log(4M₀)`. `hsup` stays a hypothesis here; see the module flag (RETIRED). -/
 theorem norm_logDeriv_sub_sum_of_blaschke {L h : ℂ → ℂ} {c : ℂ} {M₀ : ℝ} {Z : Finset ℂ} {m : ℂ → ℕ}
     (hM₀ : 1 ≤ M₀)
     (hLc : (1 : ℝ) / 4 ≤ ‖L c‖)

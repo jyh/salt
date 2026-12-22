@@ -342,7 +342,7 @@ theorem zeta_zero_free_pow_core {K t₀ : ℝ} (hK : 1 ≤ K) (ht₀ : 3 ≤ t�
 /-! ## THE POWER ZERO-FREE REGION (conditional on the VK growth `zeta_growth_pow`) -/
 
 /-- **The power zero-free region, emitted from the VK growth.**  GIVEN the Vinogradov–Korobov strip
-growth `zeta_growth_pow` (`ZetaGrowthPow`), there is an explicit `c > 0` and threshold `T₀` such that
+growth `zeta_growth_pow` (`ZetaGrowthPow`), there are a `c > 0` and a threshold `T₀` such that
 every ζ-zero `ρ` of height `|Im ρ| ≥ T₀` satisfies
 `Re ρ ≤ 1 − c/((log|Im ρ|)^{3/4}(log log|Im ρ|)³)` — the **power** shape `θ = 3/4 < 1`.
 

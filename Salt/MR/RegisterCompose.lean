@@ -316,7 +316,7 @@ Inner, five items:
   `≈ 2.7·10^{43}`), the third bottoms out at `SiegelArm`'s EVT minimum of `‖L(s,χ)‖` on a box
   uniform over `q ≤ Q_m` — **the Siegel-zero obstruction itself**.  No effective bound for it
   exists anywhere in the corpus or in the literature, so it is carried by name, with the trace
-  behind it.  At the terminal's own regime the cushion admits `K_vt ≤ e^{518}/128 ≈ 10^{222}`.
+  behind it.  At the terminal's own regime the cushion admits `K_vt ≤ e^{518}/128 ≈ 7·10^{222}`.
 
 `v5` remains true and citable; `v6` supersedes it. -/
 theorem logChowla2_ineffective_v6 (A₀ : ℝ) :

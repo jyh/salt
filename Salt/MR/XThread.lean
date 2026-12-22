@@ -1352,8 +1352,8 @@ a weakening in disguise: the flat builder ENLARGES its outer scale to `max x (g 
 caller asking for an astronomical `g` really does get an astronomical `x`, and no theorem can
 export a ceiling without constraining it.  The trade is strictly favourable — `v4` asked for a
 property of the regime it PRODUCES (which its consumer cannot check), `v5` asks for a property
-of the function its consumer SUPPLIES.  The budget `(31/ε)·H₊ ≥ 15500·H₊` is enormous: the
-builder's own scale sits at `log x ≈ 1.386·ε²·H₊`, nine orders inside it.
+of the function its consumer SUPPLIES.  The budget `(31/ε)·H₊` is enormous: at `ε = 1/500`
+it is `15500·H₊`, and the builder's own `log x ≈ 2.773·ε²·H₊` sits nine orders inside it.
 
 ⟦THE SURVIVING LIST, EXACT AND COMPLETE⟧ **outer: NOTHING** (the caller supplies only `A₀`).
 Inner: three numeral riders on constants this theorem produces, plus the caller's own `g`-rider —

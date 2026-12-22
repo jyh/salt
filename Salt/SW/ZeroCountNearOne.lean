@@ -92,7 +92,7 @@ open scoped LSeries.notation in
 /-- **The radius-resolved Prachar count near `s = 1`.** For a primitive Dirichlet character `χ`
 mod `q ≥ 2` and `0 < r < 1/2`, the zeros of `L(·,χ)` in `closedBall (1 : ℂ) r`, counted with
 multiplicity (the `MeromorphicOn.divisor` finsum, exactly the `LFunction_zero_count_le` idiom),
-number `≤ C·(1 + r·log (q + 2))` for the absolute constant `C = 7200`.
+number `≤ C·(1 + r·log (q + 2))` for an absolute constant `C` (the proof takes `7200`).
 
 Route: the Landau partial-fraction argument at `σ = 1 + r` (see the module docstring). -/
 theorem LFunction_zero_count_near_one :

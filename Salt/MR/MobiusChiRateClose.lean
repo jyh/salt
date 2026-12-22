@@ -1358,7 +1358,7 @@ theorem mmuChiRate_of_rows
 carve-out (wave P-7's fold, ⟦R-1⟧ in the WIDTH form `XiCarveWidth H₀`) plus the principal row.
 This is `MmuChiRate_residue_sharp` with its `LFunctionInvShallowVkSharp` slot DISCHARGED (that
 Prop is landed, `lFunctionInvShallowVkSharp_holds`) and its mechanical mirror LANDED (§§1–4):
-what is left is exactly the χ₀ row. -/
+what is left is the carve `hxi` and the χ₀ row (landed since: `mmuChiRatePrincipal_holds`). -/
 theorem mmuChiRate_of_carve_and_principal {H₀ : ℝ}
     (hH₀ : Real.exp (Real.exp 100) + 3 ≤ H₀) (hxi : XiCarveWidth H₀)
     (hpr : MmuChiRatePrincipal) : MmuChiRate :=
