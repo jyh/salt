@@ -668,7 +668,7 @@ input in `Goldbach/Op`; also read by `Asm5`, `Asm6`, `Omega`. -/
 theorem a12_eps_le_1000 : opEps ≤ 1 / 1000 := by simp only [opEps]; norm_num
 
 /-- `ε < 1/249` at `opEps`, by `norm_num` (`opf_eps49`'s mirror). Read by `Goldbach/Op` (beside
-`a12_hw0`), `Asm6`, `Omega`. -/
+`opf_w0R3`), `Asm6`, `Omega`. -/
 theorem a12_eps_lt_249 : opEps < 1 / 249 := by simp only [opEps]; norm_num
 
 /-- `1 ≤ log(w0R opEps) = 40/log(1+ε)` (margin: the true value is `≈ 2·10⁹`). -/

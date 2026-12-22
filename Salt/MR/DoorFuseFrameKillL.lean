@@ -16,7 +16,7 @@ The linear twin of `DoorFuseFrameKill`.  `DoorFuseFrame_L` and `DoorFuseFrame_L_
 socket `SocketBaseL` carries the `j`-floor `doorRowFloorL M = M·AdoorL M`.
 
 * §1 `gRows` forces `log 92160 + loglog X_d ≤ AdoorL M · log 2` (`door_p1_of_rowsum` on
-  `a2RowsSum_door_decomp_L`, and on `_L_gk`: `𝒫₁` is `K`-free, `log_calP_door_one_L_gk`).
+  `a2RowsSum_door_decomp_L`, and on `_L_gk`: `𝒫₁` is `K`-free, `s13_band_log_calP_one_L_gk`).
 * §2 a linear base is a landed base (`socketBase_of_socketBaseL`), so
   `½·log H ≤ loglog X_d` (`s14_loglogX_ge_of_socket`) under the floor, and its own `j`-floor gives
   `log 2 · M · AdoorL M ≤ log H`.  At `M ≥ 2` the three lines give `log 92160 ≤ 0`; at `M ≤ 1`,
@@ -58,7 +58,7 @@ theorem doorFuseFrame_L_gRows_p1 {M Xd j : ℕ} {Cs Ccc ε : ℝ} (hM : 1 ≤ M)
     (Nat.cast_nonneg (calP (AdoorL M) (3072 * M) 2)) (a2Level1_L_nonneg hM) hd hg
   rwa [s11_log_calP_doorL_one] at h
 
-/-- `doorFuseFrame_L_gRows_p1`, at the lever: `𝒫₁` is `K`-free (`log_calP_door_one_L_gk`). -/
+/-- `doorFuseFrame_L_gRows_p1`, at the lever: `𝒫₁` is `K`-free (`s13_band_log_calP_one_L_gk`). -/
 theorem doorFuseFrame_L_gk_gRows_p1 {K M Xd j : ℕ} {Cs Ccc ε : ℝ} (hM : 1 ≤ M) (hCcc : 0 ≤ Ccc)
     (hf : DoorFuseFrame_L_gk K M Xd j Cs Ccc ε) :
     Real.log 92160 + Real.log (Real.log ((Xd : ℕ) : ℝ)) ≤ ((AdoorL M : ℕ) : ℝ) * Real.log 2 := by

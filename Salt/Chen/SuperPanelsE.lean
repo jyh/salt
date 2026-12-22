@@ -171,7 +171,7 @@ theorem hTO : ∀ v, (2:ℝ) ≤ v → ∀ b, v ≤ b → (∫ t in v..b, Obar (
 /-! ## Certified 8-digit log sandwiches for the fseq2 chord majorant -/
 
 /-- `34657359/50000000 ≤ log 2`, an 8-digit lower sandwich: `LogToolkit.le_log_of_taylor` at
-`n = 10`. Added to the half-knot bounds `logh_21 … logh_40` in the chord constants
+`n = 10`. Added to the half-knot bounds `logh_21 … logh_39`, `le_log_threehalf` in the constants
 `loglow_21 … loglow_40` (`log (41/20) = log 2 + log (41/40)`, and so on across the twenty
 `fseq 2` panels). -/
 theorem le_log_2c : (34657359/50000000 : ℝ) ≤ Real.log 2 :=
