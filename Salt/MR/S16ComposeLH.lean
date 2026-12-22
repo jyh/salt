@@ -2539,15 +2539,15 @@ edit is the `floor4` entry.** -/
 
 /-! ### THE `Ks`-WINDOWED ASSEMBLER AT `log h ≤ 7` — RETIRED INTO ITS CAP-9 TWIN
 
-⟦XY debt lane, family 13 (2026-09-27)⟧
-`s16_capGate_supply_LH_gk_sharpT0_kswin {h : ℕ} (hh : 0 < h) (hh7 : Real.log (h : ℝ) ≤ 7)
-(K : ℕ) … : ∀ H L q j A s : ℕ, SocketBaseLH h R M H L q j A s → …` stood here, under
-`set_option maxHeartbeats 1000000 in`.  It is `s16_capGate_supply_LH_gk_sharpT0_kswin_b9` (in the
-⟦β W2 F3⟧ section below) with the hypothesis strengthened: the two statements differed in that ONE
-binder, `log h ≤ 7` against `log h ≤ 9`, so the twin implies it by `linarith` — kernel-checked from
-the retired statement's own bytes before the 89 lines were removed.  (The twin has since dropped
-`5 ≤ log (log (2T))`, which no proof used, and implies it still.)  The twin's body is this page's with SEVEN lines changed: the seven calls of the
-six suppliers that take the cap, each swapped for its own `_b9` twin.  At this retirement the
+⟦XY debt lane, family 13 (2026-09-27)⟧ `s16_capGate_supply_LH_gk_sharpT0_kswin {h : ℕ} (hh : 0 < h)
+(hh7 : Real.log (h : ℝ) ≤ 7) (K : ℕ) … : ∀ H L q j A s : ℕ, SocketBaseLH h R M H L q j A s → …`
+stood here, under `set_option maxHeartbeats 1000000 in`. It is
+`s16_capGate_supply_LH_gk_sharpT0_kswin_b9` (in the ⟦β W2 F3⟧ section below) with the hypothesis
+strengthened: the two statements differed in that ONE binder, `log h ≤ 7` against `log h ≤ 9`, so
+the twin implies it by `linarith` — kernel-checked from the retired statement's own bytes before
+the 89 lines were removed. (The twin has since dropped `5 ≤ log (log (2T))`, which no proof used,
+and implies it still.) The twin's body was this page's with SEVEN lines changed: the seven calls of
+the six suppliers that take the cap, each swapped for its own `_b9` twin. At this retirement the
 page had NO call site: its one caller, §11.4's crossing supplier at `log h ≤ 7`, was retired by
 family 12 (its note stands under §11.4, below).
 

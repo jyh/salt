@@ -649,20 +649,20 @@ below for exactly this reason. -/
 
 /-! ### `s13_winFit_h_of_halfWindow_gen` AT `log h ≤ 7` — RETIRED INTO ITS CAP-9 TWIN
 
-⟦XY debt lane, family 48 (2026-10-10)⟧
-`s13_winFit_h_of_halfWindow_gen {h : ℕ} (hh : 0 < h) (hh7 : Real.log (h : ℝ) ≤ 7) {R : ChowlaRegime}
-{jr ρ : ℝ} (hfl : loglogFloor50 ≤ R.Hlo) (hhalf : (7 / 10 : ℝ) * jr + 3 * Real.log (1 / ρ) ≤
-Real.log (R.Hlo : ℝ) / 2) : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → (7 / 10 : ℝ) * jr + 3 * (Real.log 9 +
-84 * Real.log (Real.log (H : ℝ)) + 2 * Real.log (strataResidualH h H) - Real.log ρ) + 7 * Real.log
-(h : ℝ) ≤ Real.log (H : ℝ)` stood here.  It is `s13_winFit_h_of_halfWindow_gen_b9` (in the
-⟦β W1 E3⟧ section below) with the hypothesis strengthened: the two statements differed in that ONE
-binder, `log h ≤ 7` against `log h ≤ 9`, so the twin implies it by `linarith` — kernel-checked from
-the retired statement's own bytes before the removal was committed.  (The twin has since dropped
-`H ≤ R.Hhi`, which no proof used.)  The twin's body is this page's with the literal cap in `hSle` moved `+ 7 ↦ + 9` and the
-closing `nlinarith`'s `hh7` to `hh9`.  At this retirement the page had NO call site.  When the lane
-opened (main `93d7f312`, 2026-09-25) it had one caller, `s13_smallGradeFits_of_halfWindow_L_gk_h` of
-this file, which family 47 (2026-10-09) retired into its twin, noted where it stood below; that twin
-calls this page's twin.  This retirement leaves no name without a caller.
+⟦XY debt lane, family 48 (2026-10-10)⟧ `s13_winFit_h_of_halfWindow_gen {h : ℕ} (hh : 0 < h) (hh7 :
+Real.log (h : ℝ) ≤ 7) {R : ChowlaRegime} {jr ρ : ℝ} (hfl : loglogFloor50 ≤ R.Hlo) (hhalf : (7 / 10
+: ℝ) * jr + 3 * Real.log (1 / ρ) ≤ Real.log (R.Hlo : ℝ) / 2) : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → (7
+/ 10 : ℝ) * jr + 3 * (Real.log 9 + 84 * Real.log (Real.log (H : ℝ)) + 2 * Real.log (strataResidualH
+h H) - Real.log ρ) + 7 * Real.log (h : ℝ) ≤ Real.log (H : ℝ)` stood here. It is
+`s13_winFit_h_of_halfWindow_gen_b9` (in the ⟦β W1 E3⟧ section below) with the hypothesis
+strengthened: the two statements differed in that ONE binder, `log h ≤ 7` against `log h ≤ 9`, so
+the twin implies it by `linarith` — kernel-checked from the retired statement's own bytes before
+the removal was committed. (The twin has since dropped `H ≤ R.Hhi`, which no proof used.) The
+twin's body was this page's with the literal cap in `hSle` moved `+ 7 ↦ + 9` and the closing
+`nlinarith`'s `hh7` to `hh9`. At this retirement the page had NO call site. When the lane opened
+(main `93d7f312`, 2026-09-25) it had one caller, `s13_smallGradeFits_of_halfWindow_L_gk_h` of this
+file, which family 47 (2026-10-09) retired into its twin, noted where it stood below; that twin
+calls this page's twin. This retirement leaves no name without a caller.
 
 The page's docstring, verbatim:
 
