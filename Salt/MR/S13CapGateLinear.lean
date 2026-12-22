@@ -80,7 +80,7 @@ theorem m4_capKS_at_door_perBlock_L_gk (K : ℕ) {M Nd Xd P Q : ℕ} {Mr : ℕ �
     norm_num
   intro j hj
   have hbase := KS_priced (H83 ((Nd : ℕ) : ℝ) theta293) (2 * Nd) Xd P Q j (doorCoeffU_L_gk K M)
-    (norm_doorCoeffU_le_one_L_gk K M) (m₀ j) (Mr j) (hm₀2 j hj) (hm₀ j hj) (hMs j hj)
+    (G2Scaffold.norm_doorCoeffU_le_one_L_gk K M) (m₀ j) (Mr j) (hm₀2 j hj) (hm₀ j hj) (hMs j hj)
     (hMs4 j hj) Tann ((Real.log ((Nd : ℕ) : ℝ)) ^ (-100 : ℝ)) hT
   rwa [hsq] at hbase
 
@@ -241,7 +241,7 @@ theorem s13_doorCapErrWS_perBlock_L_gk (K : ℕ) {Cq cs T₀ Kq Ks C : ℝ} {M N
       H83_le := s13_H83_le (by linarith)
       P_one := by omega
       Tann_nonneg := by linarith
-      b_one := norm_doorCoeffU_le_one_L_gk K M
+      b_one := G2Scaffold.norm_doorCoeffU_le_one_L_gk K M
       cf_one := liouvilleC_norm_le_one
       coefWS := doorCoeffU_seamCoefWS_band_H_L_gk K M Nd P Q
         (door_band_gate_of_log (one_le_s13GK K hM) hlogX1 hg.Q2_reg hg.P_low)
@@ -249,7 +249,7 @@ theorem s13_doorCapErrWS_perBlock_L_gk (K : ℕ) {Cq cs T₀ Kq Ks C : ℝ} {M N
       E_ge := ?_ }
   · -- ⟦the tail, WIRED at the band⟧
     exact hband P Q Nd (2 * Nd) (winCutH Nd (doorCoeffU_L_gk K M)) hP2 hg.P_le_Q hNd
-      hg.Q_hundred hg.band_product (fun n => norm_doorRowDatumU_le_one_L_gk K M Nd n) hasupp
+      hg.Q_hundred hg.band_product (fun n => G2Scaffold.norm_doorRowDatumU_le_one_L_gk K M Nd n) hasupp
   · -- ⟦`E_ge`, row by row⟧
     have hH0 : (0 : ℝ) < H83 ((Nd : ℕ) : ℝ) theta293 := by
       rw [H83]; exact Real.rpow_pos_of_pos (by linarith) _
@@ -617,7 +617,7 @@ product route is LADDER-BLIND and the only moving parts are the two door reads t
 theorem s16_logP1_le_logP2_L (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :
     Real.log ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ)
       ≤ Real.log ((calP (AdoorL M) (s13GK K M) 2 : ℕ) : ℝ) / 12288 := by
-  rw [s16_logP1, s16_logP2]
+  rw [log_calP_one_gen, s16_logP2]
   have hlog2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
   have hG : 3072 ≤ s13GK K M := by
     rw [s13GK]

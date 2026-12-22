@@ -75,7 +75,7 @@ out, in TWO named bundles and nowhere else:
 * ONE line of `S13BandGate` (`S13BandBase.lean:481`), carried beside the crossing bound:
   `grade`, `8·C' ≤ (log 2·doorRowFloor M)^{2.501}`.  This is the ⟦B5⟧ item `S14Compose`'s
   frontier names — the twin reveals `C'` AFTER `M`, so `S11HoistGrade.s11_grade_absorption`
-  (which closes it at the GRADED wire `m4_fuse_hband_of_bandBase_graded`, `C' ≤ Cb·M^{2.1}`
+  (which closes it at the GRADED wire `m4_hband_at_door_slot_split_graded`, `C' ≤ Cb·M^{2.1}`
   with `Cb` in the top constant block) cannot be spent at the UNGRADED wire the landed const
   twin consumes.  The other four band lines ARE discharged: `x0_le` by the `M`-floor
   `x₀ ≤ M` (§3b), `C1_one` free at `C₁ ≡ 1`, `err_res` by `S15Sel.err`, `block` (⟦F3⟧) by
@@ -211,7 +211,7 @@ theorem s15_a2Level1_exp {M : ℕ} (hM : 1 ≤ M) :
     exact_mod_cast h
   have hLQ := s15_log_calQK_one_pos hM
   rw [a2Level1, Real.rpow_def_of_pos hLQ, Real.rpow_def_of_pos hP1pos,
-    s13_band_log_calP_one M, ← Real.exp_sub]
+    s11_log_calP_door_one M, ← Real.exp_sub]
   ring_nf
 
 /-- **⟦THE `level1` SLOT AT `constPool`, MET⟧** — budget form. -/
@@ -244,7 +244,7 @@ theorem s15_level1_of_budget {M Hhi : ℕ} {ρ : ℝ} (hM : 1 ≤ M) (hρ : 0 < 
     _ ≤ Real.exp (Real.log ρ) := Real.exp_le_exp.mpr (by linarith)
     _ = ρ := hρexp.symm
 
-/-- `log 𝒫₁ = A·log 2` at an arbitrary anchor (`s13_band_log_calP_one`, anchor-generic). -/
+/-- `log 𝒫₁ = A·log 2` at an arbitrary anchor (`s11_log_calP_door_one`, anchor-generic). -/
 theorem log_calP_one_gen (A G : ℕ) :
     Real.log ((calP A G 1 : ℕ) : ℝ) = (A : ℝ) * Real.log 2 := by
   rw [calP, calE_one]
@@ -975,9 +975,9 @@ campaign recorded for exactly this moment. -/
 band register at EVERY positive `C'`.
 
 ⚠ the `∀ C'` is not slack — it is the ⟦B5 `grade`⟧ wall stated precisely.  The twin reveals
-`C'` AFTER `M` (`m4_fuse_hband_of_bandBase`'s prefix), so a supplier that fixes `M` first must
+`C'` AFTER `M` (`m4_hband_at_door_slot_split`'s prefix), so a supplier that fixes `M` first must
 cover whatever `C'` the band wire then produces.  `S11HoistGrade.s11_grade_absorption` closes
-exactly this at the GRADED wire (`m4_fuse_hband_of_bandBase_graded`, `C' ≤ Cb·M^{2.1}`, `Cb`
+exactly this at the GRADED wire (`m4_hband_at_door_slot_split_graded`, `C' ≤ Cb·M^{2.1}`, `Cb`
 in the top block) — which the landed const twin does not consume.  A const twin re-cut at the
 graded wire would remove this `∀ C'` and nothing else.
 
@@ -1086,7 +1086,7 @@ theorem s15_compose_nonvacuous :
 /-! ## §8 — ⟦GRADE-RECUT⟧ THE SAME COMPOSE AT THE GRADED TWIN
 
 `S12ConstCompose` §5 re-cuts the const capstone twin onto the GRADED band wire
-(`S12FuseCompose.m4_fuse_hband_of_bandBase_graded`, `C' ≤ Cb·M^{2.1}` with `Cb` in the top
+(`S11Hoist.m4_hband_at_door_slot_split_graded`, `C' ≤ Cb·M^{2.1}` with `Cb` in the top
 constant block), so `S11HoistGrade.s11_grade_absorption` pays `S13BandGate.grade` INSIDE the
 twin at an explicit `M`-floor `Mfl`.  This section fires that twin at §5's working point.
 

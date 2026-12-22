@@ -696,7 +696,7 @@ theorem frames_logX_ge_L {M H j : ℕ} {X C₁ M₀ K ρ : ℝ}
     have := Real.exp_le_exp.mpr hmu
     rwa [Real.exp_log (by linarith : (0 : ℝ) < Real.log X)] at this
   have hq : (356600 : ℝ) ^ 2 / 4 ≤ Real.exp (356600 : ℝ) :=
-    frames_quarter_sq_le_exp (by norm_num)
+    sq_div_four_le_exp (by norm_num)
   have : (10 : ℝ) ^ 10 ≤ (356600 : ℝ) ^ 2 / 4 := by norm_num
   linarith
 

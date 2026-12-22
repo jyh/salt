@@ -2686,7 +2686,7 @@ theorem capeps_bigexp_L {u μ t Lc : ℝ} (hu : (10 : ℝ) ^ (21 : ℕ) ≤ u) (
   have hmas := capeps_master_L hu hΛ hL0 hLu ht
   have hlogΛ : 0 ≤ Real.log (Real.log μ) := Real.log_nonneg (by linarith)
   have hsq : (Real.log μ) ^ 2 / 4 ≤ μ := by
-    have h := capeps_sq_le_exp hΛ0.le
+    have h := sq_div_four_le_exp hΛ0.le
     rwa [Real.exp_log hμ0] at h
   have h3Λ : 3 * Real.log μ ≤ μ := by nlinarith [hsq, hΛbig, hΛ0]
   have hμ2 : μ ^ 2 = Real.exp (2 * Real.log μ) := by
@@ -2722,7 +2722,7 @@ theorem capeps_Pbig_h_L {u μ Lc : ℝ} (hu : (10 : ℝ) ^ (21 : ℕ) ≤ u) (h�
     rw [hrw]
     exact Real.exp_le_exp.mpr (by nlinarith)
   have hsq : (Real.log μ / 2) ^ 2 / 4 ≤ Real.exp (Real.log μ / 2) :=
-    capeps_sq_le_exp (by linarith)
+    sq_div_four_le_exp (by linarith)
   have hbig : 2 * Real.log μ ≤ μ ^ (1 - theta293) := by nlinarith [hsq, hhalf, hΛbig, hΛ0]
   have h500 : μ ^ ((1 : ℝ) / 500) = Real.exp (Real.log μ / 500) := by
     rw [Real.rpow_def_of_pos hμ0]; ring_nf
@@ -3845,7 +3845,7 @@ theorem s13CapEps_pin_floors_LH_L {h : ℕ} (hh : 0 < h) {Lc : ℝ} (hL0 : 0 ≤
     linarith
   · rw [Q83, Real.log_exp, le_div_iff₀ hΛ0]
     have hsq : (Real.log μ) ^ 2 / 4 ≤ μ := by
-      have hz := capeps_sq_le_exp hΛ0.le
+      have hz := sq_div_four_le_exp hΛ0.le
       rwa [Real.exp_log hμ0] at hz
     nlinarith [hsq, hΛbig, hΛ0]
 
@@ -4686,7 +4686,7 @@ theorem loglog_mul_flatDesignBase_le_L {A : ℝ} (hA : 162 ≤ A) {a : ℕ} (ha 
 `500 ≤ exp 7` and `500000 ≤ exp 14` (from `e > 2.7182818283`: `2.7182818283^7 = 1096.63…`,
 `2.7182818283^14 = 1202604.2…`); `4 ≤ exp 3` (`1 + 3`); so
 `4·(500·k)^4 ≤ exp (31 + 4·A)` and `500000·k³ ≤ exp (14 + 3·A)`; each exponent is
-`≤ 2.56·A² ≤ exp (3.2·A)` (`capeps_sq_le_exp`: `y²/4 ≤ exp y`), room at `A = 162`:
+`≤ 2.56·A² ≤ exp (3.2·A)` (`sq_div_four_le_exp`: `y²/4 ≤ exp y`), room at `A = 162`:
 `2.56·162² = 67184.64` against `31 + 4·162 = 679`; and `exp (exp (3.2·A)) ≤ flatDesignBase A`.
 `4000000 ≤ 4·500^4 ≤ 4·(500·k)^4`. -/
 theorem flatDesignBase_clears_stride_floors_L {A : ℝ} (hA : 162 ≤ A) {k : ℕ} (hk : 1 ≤ k)
@@ -4721,7 +4721,7 @@ theorem flatDesignBase_clears_stride_floors_L {A : ℝ} (hA : 162 ≤ A) {k : �
   -- ⟦THE TOWER⟧ `exp (exp (3.2·A)) ≤ flatDesignBase A`, and `2.56·A² ≤ exp (3.2·A)`
   have hge : Real.exp (Real.exp (3.2 * A)) ≤ ((flatDesignBase A : ℕ) : ℝ) := by
     rw [flatDesignBase]; exact Nat.le_ceil _
-  have hsq : (3.2 * A) ^ 2 / 4 ≤ Real.exp (3.2 * A) := capeps_sq_le_exp (by linarith)
+  have hsq : (3.2 * A) ^ 2 / 4 ≤ Real.exp (3.2 * A) := sq_div_four_le_exp (by linarith)
   have hlin1 : 31 + 4 * A ≤ Real.exp (3.2 * A) := by nlinarith
   have hlin2 : 14 + 3 * A ≤ Real.exp (3.2 * A) := by nlinarith
   -- ⟦FLOOR 1⟧ `4·(500·k)^4 ≤ exp (31 + 4·A) ≤ flatDesignBase A`

@@ -58,7 +58,7 @@ axis, absorbed by the same machinery.  No slot of the decay road jams on the bas
 
 ## Contents
 
-* §1 the scale stones (`frames_quarter_sq_le_exp`, `frames_logX_ge`, `frames_base_ge`);
+* §1 the scale stones (`sq_div_four_le_exp`, `frames_logX_ge`, `frames_base_ge`);
 * §2 ⟦ITEM (a)⟧ `doorBaseFrame_at_socket` — the six-field base page;
 * §3 ⟦ITEM (b)⟧ `decayPool_ge_top`, `gP1_at_socketBase_decay`;
 * §4 ⟦ITEM (c)⟧ `endpt_at_decayPool`, `gRowsZeroGate'''_at_socket`;
@@ -88,16 +88,6 @@ open Salt.Entropy.Chowla
 The ARM gives `loglog X_d ≥ 356600`; every base-LOWER demand below is met through the single
 numeral `log X_d ≥ 10¹⁰` this section extracts from it. -/
 
-/-- `t²/4 ≤ e^t` at `t ≥ 0` — the one convexity step that turns a `loglog` floor into a `log`
-floor without leaving `linarith`'s reach.  (`e^t = (e^{t/2})² ≥ (1 + t/2)² ≥ t²/4`.) -/
-theorem frames_quarter_sq_le_exp {t : ℝ} (ht : 0 ≤ t) : t ^ 2 / 4 ≤ Real.exp t := by
-  have h := Real.add_one_le_exp (t / 2)
-  have hsplit : Real.exp t = Real.exp (t / 2) * Real.exp (t / 2) := by
-    rw [← Real.exp_add]; ring_nf
-  have hpos : (0 : ℝ) < Real.exp (t / 2) := Real.exp_pos _
-  rw [hsplit]
-  nlinarith only [h, ht]
-
 /-- `t ≤ e^t` — the shadow of the same step, used for `loglog X ≤ log X`. -/
 theorem frames_le_exp (t : ℝ) : t ≤ Real.exp t := by
   have := Real.add_one_le_exp t; linarith
@@ -114,7 +104,7 @@ theorem frames_logX_ge {M H j : ℕ} {X C₁ M₀ K ρ : ℝ}
     have := Real.exp_le_exp.mpr hmu
     rwa [Real.exp_log (by linarith : (0 : ℝ) < Real.log X)] at this
   have hq : (356600 : ℝ) ^ 2 / 4 ≤ Real.exp (356600 : ℝ) :=
-    frames_quarter_sq_le_exp (by norm_num)
+    sq_div_four_le_exp (by norm_num)
   have : (10 : ℝ) ^ 10 ≤ (356600 : ℝ) ^ 2 / 4 := by norm_num
   linarith
 
@@ -330,7 +320,7 @@ theorem endpt_at_decayPool {Xd : ℕ} (hpos : 0 < Xd)
   have hX0 : (0 : ℝ) < ((Xd : ℕ) : ℝ) := by exact_mod_cast hpos
   have hL0 : (0 : ℝ) < Real.log ((Xd : ℕ) : ℝ) := by linarith
   have hXge : (Real.log ((Xd : ℕ) : ℝ)) ^ 2 / 4 ≤ ((Xd : ℕ) : ℝ) := by
-    have h := frames_quarter_sq_le_exp hL0.le
+    have h := sq_div_four_le_exp hL0.le
     rwa [Real.exp_log hX0] at h
   have hpowpos : (0 : ℝ) < (Real.log ((Xd : ℕ) : ℝ)) ^ theta293 :=
     Real.rpow_pos_of_pos hL0 _

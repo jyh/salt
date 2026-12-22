@@ -158,7 +158,7 @@ theorem capeps_bigexp_60 {u μ t : ℝ} (hu : (10 : ℝ) ^ (21 : ℕ) ≤ u) (h�
   have hmas := capeps_master_60 hu hΛ ht
   have hlogΛ : 0 ≤ Real.log (Real.log μ) := Real.log_nonneg (by linarith)
   have hsq : (Real.log μ) ^ 2 / 4 ≤ μ := by
-    have h := capeps_sq_le_exp hΛ0.le
+    have h := sq_div_four_le_exp hΛ0.le
     rwa [Real.exp_log hμ0] at h
   have h3Λ : 3 * Real.log μ ≤ μ := by nlinarith [hsq, hΛbig, hΛ0]
   have hμ2 : μ ^ 2 = Real.exp (2 * Real.log μ) := by
@@ -194,7 +194,7 @@ theorem capeps_Pbig_h_e20 {u μ : ℝ} (hu : (10 : ℝ) ^ (21 : ℕ) ≤ u) (hμ
     rw [hrw]
     exact Real.exp_le_exp.mpr (by nlinarith)
   have hsq : (Real.log μ / 2) ^ 2 / 4 ≤ Real.exp (Real.log μ / 2) :=
-    capeps_sq_le_exp (by linarith)
+    sq_div_four_le_exp (by linarith)
   have hbig : 2 * Real.log μ ≤ μ ^ (1 - theta293) := by nlinarith [hsq, hhalf, hΛbig, hΛ0]
   have h500 : μ ^ ((1 : ℝ) / 500) = Real.exp (Real.log μ / 500) := by
     rw [Real.rpow_def_of_pos hμ0]; ring_nf
@@ -2667,7 +2667,7 @@ theorem s13CapEps_pin_floors_LH_b9 {h : ℕ} (hh : 0 < h) (hh9 : Real.log (h : �
     linarith
   · rw [Q83, Real.log_exp, le_div_iff₀ hΛ0]
     have hsq : (Real.log μ) ^ 2 / 4 ≤ μ := by
-      have hz := capeps_sq_le_exp hΛ0.le
+      have hz := sq_div_four_le_exp hΛ0.le
       rwa [Real.exp_log hμ0] at hz
     nlinarith [hsq, hΛbig, hΛ0]
 

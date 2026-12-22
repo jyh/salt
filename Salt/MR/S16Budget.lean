@@ -137,15 +137,6 @@ theorem s16_logQK2 (A G M : ℕ) :
   push_cast
   ring
 
-/-- `log 𝒫₁ = A·log 2` for `𝒫₁ = calP A G 1`: `calE_one` and `Real.log_pow`. The level-1 base of
-`s16_logP1_le_logP2` (`log 𝒫₁ ≤ log 𝒫₂/12288`) and of its linear twin
-`S13CapGateLinear.s16_logP1_le_logP2_L`. -/
-theorem s16_logP1 (A G : ℕ) :
-    Real.log ((calP A G 1 : ℕ) : ℝ) = (A : ℝ) * Real.log 2 := by
-  rw [calP, calE_one]
-  push_cast
-  rw [Real.log_pow]
-
 /-- `calH H1 2 = 4·H1`: the calibrated width `H_j = j²·H₁` at `j = 2`, by `norm_num`. Consumed
 by `s16_logH2_le` (`log H₂ ≤ 2 + log 𝒫₂/73728`), by the card factor's `0 < calH (H1door M) 2`
 inside `s16_budget_field_gk` and `s16_budget_field_gk_96`, and by their linear twins in
@@ -157,7 +148,7 @@ theorem s16_calH_two (H1 : ℝ) : calH H1 2 = 4 * H1 := by
 theorem s16_logP1_le_logP2 (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :
     Real.log ((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ)
       ≤ Real.log ((calP (Adoor M) (s13GK K M) 2 : ℕ) : ℝ) / 12288 := by
-  rw [s16_logP1, s16_logP2]
+  rw [log_calP_one_gen, s16_logP2]
   have hlog2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
   have hG : 3072 ≤ s13GK K M := by
     rw [s13GK]
@@ -1602,7 +1593,7 @@ set_option maxHeartbeats 1000000 in
 /-- **⟦HOP 3⟧** (`logChowla2_capstone_final_const'_graded_gk_pinned_Mfl`) —
 `S12ConstCompose.logChowla2_capstone_final_const'_graded_gk_pinned` (:1284) at
 `Aexp := s13Aexp`, with the band leg taken from the rider instead of
-`m4_fuse_hband_of_bandBase_graded_gk`, and ONE conjunct added to the `∃`-prefix:
+`m4_hband_at_door_slot_split_graded_gk`, and ONE conjunct added to the `∃`-prefix:
 `Mfl ≤ 2^355`, discharged by `s11_grade_floor_hoistCb_prod_le` at the rider's `C`.  The proof
 is the landed one, byte-for-byte, except the band `obtain` and the two `refine`s that name
 the floor. -/

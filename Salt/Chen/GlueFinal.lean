@@ -32,7 +32,7 @@ The H-package per threshold `X` (at `x := max x₀ (2X + 2)`, `z = ⌊x^{1/8}⌋
 | 3 | `hPfull` (`chen_positivity`) | `P = ∏_{p<z} p` | **LANDED** (`sievePrimorial_dvd`) |
 | 4 | `hA1 : mainA1 ≤ A1primeSum` | `TwinSharp.twin_A1_lower_B` + `SuperClose.fchain_A1_final` ∘ `WindowMembership.logRatio_A1_mem` + `WLower.W_twinA1_ge` | razor side, open (F2) |
 | 5 | `hA2 : omegaPrimeSum ≤ mainA2` | `TwinA2.twin_A2_upper` + `A2Weighted.A2grid_sharp_le` at `Cmass = 43/75` | razor side, open (F2) |
-| 6 | `hA3 : triplePrimeSum ≤ mainA3` | `SwitchBlocks.mainA3_of_block_remainders` ← `hBVblocks` ← (`SqrtDFold.hNum_at_op_sqrtD` → `hBlock_of_window_prices` → `hHDblocks_of_perBlock` → `hBVblocks_of_generalBV`) with per-box prices from `medium_survivor_price_sqrtD` | ★ **BLOCKED — CATCH #64** ★ |
+| 6 | `hA3 : triplePrimeSum ≤ mainA3` | `SwitchBlocks.mainA3_of_block_remainders` ← `hBVblocks` ← (`MediumFloor.hNum_at_op` → `hBlock_of_window_prices` → `hHDblocks_of_perBlock` → `hBVblocks_of_generalBV`) with per-box prices from `medium_survivor_price_sqrtD` | ★ **BLOCKED — CATCH #64** ★ |
 | 7 | `hledger` | `GlueNormalized.normalized_package` → `RazorClose.hledger_at_certs`; open slot `hEbundle ≤ 1/200` (errors `O(1/log z)`, `W_twinA1_ge` for the `R/X_W` crumbs) | razor side, open (F2) |
 | 8 | `hw0`-guards (`Hyp4`, `w0R ε = exp(40/log(1+ε))`, `ε = 2·10⁻⁸ ⇒ w0R ≈ exp(2·10⁹)`) | `z = x^{1/8} ≥ w0R ε` at `log x₀ ≥ 1.6·10^{10}` | row (F2; sets the `x₀` scale) |
 | 9 | `hDsq : D < (N+1)²` (`general_BV_cutoff_sqrtD` via `hDsq_of_carrier_floor`) | numeric row `D < (y+1)²` | **LANDED** (`hDsq_row`) |
@@ -702,7 +702,7 @@ section CompositionSanity
 #check @Salt.Chen.mainA3_of_block_remainders
 #check @Salt.Chen.general_BV_cutoff_sqrtD
 #check @Salt.Chen.medium_survivor_price_sqrtD
-#check @Salt.Chen.hNum_at_op_sqrtD
+#check @Salt.Chen.hNum_at_op
 #check @Salt.Chen.dyadicBoundary
 -- the value certificates the F1 rows serve
 #check @Salt.Chen.logRatio_A1_mem

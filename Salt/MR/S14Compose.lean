@@ -154,7 +154,7 @@ theorem s14_loglogX_ge_of_socket {R : ChowlaRegime} {M H L q j A s : ℕ}
 `GRowsZeroGate'''.p2` at the decay pool is `138240·(1/𝒫₁ + 1/𝒫₂) ≤ ¼·(log X_d)^{−θ₂₉₃}`.
 Dropping the (positive) `𝒫₂` summand and taking logs turns it into ONE linear inequality —
 an UPPER cap on `loglog X_d`, with the pool's exponent as the coefficient and `log 𝒫₁ =
-Adoor M · log 2` (`S13BandBase.s13_band_log_calP_one`) on the right.  No constant of the
+Adoor M · log 2` (`S11Hoist.s11_log_calP_door_one`) on the right.  No constant of the
 compose survives the step: `Cp` never enters `p2`. -/
 
 /-- **⟦THE `p²` CAP, IN LOGS⟧** (`s14_p2_in_logs`) —
@@ -192,7 +192,7 @@ theorem s14_p2_in_logs {M Xd : ℕ} {Cp : ℝ} (hX1 : (1 : ℝ) < Real.log ((Xd 
       ≤ ((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ) := by linarith
   have hlog := Real.log_le_log (by positivity) hkey
   rw [Real.log_mul (by norm_num) (Real.exp_pos _).ne', Real.log_exp,
-    s13_band_log_calP_one M] at hlog
+    s11_log_calP_door_one M] at hlog
   linarith
 
 /-! ## §3 — ⟦THE KILL⟧

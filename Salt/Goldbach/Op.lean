@@ -69,7 +69,7 @@ theorem goldOpY_eq (N : ℕ) : goldOpY N = opY N := rfl
 theorem gold_opQ_squarefree : Squarefree opQ := by
   have h : opQ = ∏ p ∈ (Finset.range opW').filter Nat.Prime, p := rfl
   rw [h]
-  exact opf_prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2
+  exact Salt.Maynard.prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2
 
 /-- `opQ` is even (`2 < opW'`, so `2 ∣ opQ`). -/
 theorem gold_opQ_even : Even opQ := by

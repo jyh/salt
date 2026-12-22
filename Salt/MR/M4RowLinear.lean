@@ -5520,43 +5520,6 @@ theorem m4_hT0band_at_door_discharged_split_graded_L_gk (K : ℕ) (hMmu : MmuChi
   exact m4_hT0band_at_door_L_gk K χ M hX3 hXd hXdN hN hC₁ hS₀ hSle
     (hpiece q χ M Xd N hXd hX400 hx₀ h16 hq hcovP hcovQ hgHalf hgO1 hgWin) hErr
 
-/-- **THE MASK'S ℓ¹(1/n) MASS, PER BLOCK** (`jMask_mass_le_prod_L`) — every block the mask
-names sits in ONE of two windows, and the mass is at most the PRODUCT of the two window mass
-constants.  The `z`-free, `y`-free, `X`-free twin of `jMask_mass_le`. -/
-theorem jMask_mass_le_prod_L {𝒥 : Finset ℕ} {Pseq Qseq : ℕ → ℕ} {P₁ Q₁ P₂ Q₂ : ℕ} (z : ℕ)
-    (h₁4 : 4 ≤ P₁) (h₁ : P₁ ≤ Q₁) (h₂4 : 4 ≤ P₂) (h₂ : P₂ ≤ Q₂)
-    (hcov : ∀ j ∈ 𝒥, (P₁ ≤ Pseq j ∧ Qseq j ≤ Q₁) ∨ (P₂ ≤ Pseq j ∧ Qseq j ≤ Q₂)) :
-    ∑ b ∈ Finset.Icc 1 z, maskTailWeight (jMask 𝒥 Pseq Qseq) 0 b / (b : ℝ)
-      ≤ windowMassConst P₁ Q₁ * windowMassConst P₂ Q₂ := by
-  classical
-  set S : Finset ℕ := primeBand P₁ Q₁ ∪ primeBand P₂ Q₂ with hSdef
-  have hcovS : ∀ p : ℕ, p.Prime → jMask 𝒥 Pseq Qseq p = true → p ∈ S := by
-    intro p hp hmask
-    obtain ⟨j, hj, hpj⟩ := jMask_iff.mp hmask
-    rw [hSdef, Finset.mem_union, primeBand, primeBand, Finset.mem_filter, Finset.mem_filter,
-      Finset.mem_Icc, Finset.mem_Icc]
-    rcases hcov j hj with ⟨hA, hB⟩ | ⟨hA, hB⟩
-    · exact Or.inl ⟨⟨le_trans hA hpj.1, le_trans hpj.2 hB⟩, hp⟩
-    · exact Or.inr ⟨⟨le_trans hA hpj.1, le_trans hpj.2 hB⟩, hp⟩
-  have hstep : ∑ b ∈ Finset.Icc 1 z, maskTailWeight (jMask 𝒥 Pseq Qseq) 0 b / (b : ℝ)
-      ≤ ∑ b ∈ (Finset.Icc 1 z).filter (fun b => b.primeFactors ⊆ S), 1 / (b : ℝ) := by
-    rw [Finset.sum_filter]
-    refine Finset.sum_le_sum ?_
-    intro b hb
-    have hb1 : 1 ≤ b := (Finset.mem_Icc.mp hb).1
-    have hb0 : (0 : ℝ) ≤ (b : ℝ) := Nat.cast_nonneg b
-    rw [maskTailWeight_zero_param]
-    by_cases hsm : b ≠ 0 ∧ MaskSmooth (jMask 𝒥 Pseq Qseq) b
-    · have hsub : b.primeFactors ⊆ S := by
-        intro p hpm
-        exact hcovS p (Nat.prime_of_mem_primeFactors hpm) (hsm.2 p hpm)
-      rw [if_pos hsm, if_pos hsub]
-    · rw [if_neg hsm, zero_div]
-      split_ifs
-      · positivity
-      · exact le_rfl
-  exact le_trans hstep (twoWindow_mass_le P₁ Q₁ P₂ Q₂ z h₁4 h₁ h₂4 h₂)
-
 /-- **THE DOOR'S PER-BLOCK WINDOWS ARE ADMISSIBLE, AT THE G-LEVER**
 (`door_block_bounds_L_gk`): `4 ≤ 𝒫_j` and `𝒫_j ≤ 𝒬_j` at each block `j ∈ {1,2}` — the two
 side conditions the per-block mass reads. -/
@@ -5628,7 +5591,7 @@ theorem piece_partial_sum_rate_split_graded_prod_L (hMmu : MmuChiRate) (A : ℝ)
   rw [piece_partial_sum_eq]
   have hts : |(-t)| ≤ (Nat.sqrt (Nat.sqrt k) : ℝ) := by rwa [abs_neg]
   exact hrate k hk q χ hq (-t) hts (jMask 𝒥 Pseq Qseq) 0 le_rfl zero_le_one
-    (jMask_mass_le_prod_L _ h₁4 h₁ h₂4 h₂ hblk)
+    (jMask_mass_le_prod _ h₁4 h₁ h₂4 h₂ hblk)
     (jMask_htail_le k A hA hP4 hPQ hk16 hgHalf hgO1 hgWin hP hQ)
 
 /-- **⟦THE PIECE RATE, `K`-UNIFORM⟧** (`m4_hpiece_at_door_split_graded_prod_L_gk_uniform`) — the

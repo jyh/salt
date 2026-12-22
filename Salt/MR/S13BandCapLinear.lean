@@ -30,12 +30,7 @@ open Salt.Entropy.Chowla
 
 /-! ## §1 — `S13BandBase`'s level reads at the linear door -/
 
-/-- `log 𝒫₁ = A_L(M)·log 2` at the linear door (`s13_band_log_calP_one` twin). -/
-theorem s13_band_log_calP_one_L (M : ℕ) :
-    Real.log ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) = ((AdoorL M : ℕ) : ℝ) * Real.log 2 :=
-  log_calP_one_gen _ _
-
-/-- `s13_band_log_calP_one_L` at the lever — level 1 is `K`-invariant. -/
+/-- `s11_log_calP_doorL_one` at the lever — level 1 is `K`-invariant. -/
 theorem s13_band_log_calP_one_L_gk (K M : ℕ) :
     Real.log ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ) = ((AdoorL M : ℕ) : ℝ) * Real.log 2 :=
   log_calP_one_gen _ _
@@ -79,7 +74,7 @@ theorem s13_band_loglog_calP_one_L {M : ℕ} (hM : 1 ≤ M) :
     rw [show ((2 ^ 36 : ℕ) : ℝ) = (2 : ℝ) ^ (36 : ℕ) by push_cast; ring, Real.log_pow] at h
     push_cast at h
     linarith
-  rw [s13_band_log_calP_one_L, Real.log_mul (ne_of_gt hApos) (by linarith)]
+  rw [s11_log_calP_doorL_one, Real.log_mul (ne_of_gt hApos) (by linarith)]
   linarith
 
 /-- `s13_band_loglog_calP_one_L` at the lever — level 1 does not move. -/
@@ -314,7 +309,7 @@ theorem s14_p2_in_logs_L {M Xd : ℕ} {Cp : ℝ} (hX1 : (1 : ℝ) < Real.log ((X
       ≤ ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) := by linarith
   have hlog := Real.log_le_log (by positivity) hkey
   rw [Real.log_mul (by norm_num) (Real.exp_pos _).ne', Real.log_exp,
-    s13_band_log_calP_one_L M] at hlog
+    s11_log_calP_doorL_one M] at hlog
   linarith
 
 end Salt.MR

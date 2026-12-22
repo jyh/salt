@@ -1128,7 +1128,6 @@ tyHash	name
 136979833	Salt.Chen.hMainEnergy_discharge
 2548309502	Salt.Chen.hNum_at_op
 882631677	Salt.Chen.hNum_at_opW
-2548309502	Salt.Chen.hNum_at_op_sqrtD
 3589365836	Salt.Chen.hNum_close_of_tower
 248388888	Salt.Chen.hPerE_reduces_to_alpha
 491406984	Salt.Chen.hRCE_at_op
@@ -1832,7 +1831,6 @@ tyHash	name
 416766419	Salt.Chen.opf_Qfull
 3167342198	Salt.Chen.opf_QmPr
 3080521562	Salt.Chen.opf_log_ge_96
-1070457429	Salt.Chen.opf_prod_primes_squarefree
 4136644642	Salt.Chen.opf_window_floor_bounds
 2456081595	Salt.Chen.opf_window_sdiff
 3839050124	Salt.Chen.p1_razor_reduction
@@ -5158,7 +5156,6 @@ tyHash	name
 3898968559	Salt.MR.calP_door_one_ge_L
 2029243540	Salt.MR.calP_door_one_ge_L_gk
 1146220248	Salt.MR.calP_door_one_le_two
-3717983868	Salt.MR.calP_door_one_le_two_L
 3903225758	Salt.MR.calP_door_one_le_two_L_gk
 4278390671	Salt.MR.calP_door_one_le_two_gk
 3614334608	Salt.MR.calP_le_calQK
@@ -5210,7 +5207,6 @@ tyHash	name
 3797256891	Salt.MR.capeps_row_tail
 1050071284	Salt.MR.capeps_row_tail_h_14
 1776991234	Salt.MR.capeps_row_tail_h_L
-3059900666	Salt.MR.capeps_sq_le_exp
 2922379140	Salt.MR.capfloor_QTann
 1317918799	Salt.MR.capfloor_QTann_LH_gk_L
 3164079802	Salt.MR.capfloor_QTann_LH_gk_b9
@@ -6655,7 +6651,6 @@ tyHash	name
 477989502	Salt.MR.frames_base_ge
 4261339187	Salt.MR.frames_logX_ge
 3414111531	Salt.MR.frames_logX_ge_L
-3059900666	Salt.MR.frames_quarter_sq_le_exp
 2047815545	Salt.MR.free_block_tail
 1491807641	Salt.MR.ftl_one_le_log_of_three_le
 1538935045	Salt.MR.g2_of_j0_floor
@@ -7362,7 +7357,6 @@ tyHash	name
 111406230	Salt.MR.log_le_rpow_fifth
 1943224102	Salt.MR.log_le_rpow_inv_24
 1079466857	Salt.MR.log_le_rpow_inv_72
-3780811390	Salt.MR.log_le_two_mul_sqrt
 354390930	Salt.MR.log_max_two_le_of_le_arcDen
 2770928008	Salt.MR.log_max_two_le_of_le_arcDen_h
 506706037	Salt.MR.log_nat_mono
@@ -7836,10 +7830,6 @@ tyHash	name
 1400437427	Salt.MR.m4_freeBlockSup_of_chiSummed_gk
 334998998	Salt.MR.m4_freeShiftBlock_at_AZ
 1963162407	Salt.MR.m4_fuse_gate4_at_sock
-634053922	Salt.MR.m4_fuse_hband_of_bandBase
-3909702392	Salt.MR.m4_fuse_hband_of_bandBase_gk
-983642427	Salt.MR.m4_fuse_hband_of_bandBase_graded
-1708994324	Salt.MR.m4_fuse_hband_of_bandBase_graded_gk
 1860582657	Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling
 2647910659	Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_L
 27721699	Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_b9
