@@ -3032,11 +3032,11 @@ theorem m4_wave_closed_L_gk (K : ℕ) :
 theorem m4_classMeanSq_of_chiMeanSq_L_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} {Bcl : ℕ → ℝ}
     (hchi : M4ChiBlockMeanSq_L_gk K R M k Bcl) :
     ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H →
-      ∀ i < k, ∀ r, r < q → Nat.Coprime q r →
+      ∀ i < k, ∀ r, Nat.Coprime q r →
         ∑ n ∈ Finset.Ioc (doorLadder R.x H (i + 1)) (doorLadder R.x H i),
             (classSup (doorSievedCoeff_L_gk K M) H n q r) ^ 2
           ≤ Bcl H * (H : ℝ) ^ 2 * (doorLadder R.x H (i + 1) : ℝ) := by
-  intro H hlo hhi q hq hqQ i hik r _ hcop
+  intro H hlo hhi q hq hqQ i hik r hcop
   haveI : NeZero q := ⟨hq.ne'⟩
   -- ⟦pointwise: the χ-average, squared⟧
   have hpt : ∀ n : ℕ, (classSup (doorSievedCoeff_L_gk K M) H n q r) ^ 2
@@ -3134,7 +3134,7 @@ theorem m4_wave_closed_of_chi_L_gk (K : ℕ) :
   refine hR δ Braw Bcl M k hgates hBcl0 hBraw0 hdrift hdel hrest ?_
   intro H hlo hhi q hq hqQ i hik r hr
   by_cases hcop : Nat.Coprime q r
-  · exact m4_classMeanSq_of_chiMeanSq_L_gk K hchi H hlo hhi q hq hqQ i hik r hr hcop
+  · exact m4_classMeanSq_of_chiMeanSq_L_gk K hchi H hlo hhi q hq hqQ i hik r hcop
   · exact hnoncop H hlo hhi q hq hqQ i hik r hr hcop
 
 /-- **THE CLOSE AT THE GRADED DYADIC ROW DATUM, AT THE LEVER** —

@@ -1733,7 +1733,7 @@ theorem doorBandBase_family'H_L_gk_b9 (K : ℕ) {h : ℕ} (hh : 0 < h) (hh9 : Re
     linarith
   · intro k hk1 hk2
     have h := s13_band_gWin (by linarith) hX2 (s13_band_loglog_calP_one_L_gk K hM)
-      (s13_band_log_calQK_two_ge_L_gk K hM) hreg k hk1 hk2
+      (s13_band_log_calQK_two_ge_L_gk K hM) hreg k hk1
     simpa only [s13Aexp] using h
   · refine le_trans hgrade ?_
     refine Real.rpow_le_rpow (by positivity) (s13_band_baseFloor_LH hbL) ?_

@@ -975,13 +975,13 @@ theorem s13_winFit_h_of_halfWindow_gen_b9 {h : ℕ} (hh : 0 < h) (hh9 : Real.log
     {R : ChowlaRegime} {jr ρ : ℝ}
     (hfl : loglogFloor50 ≤ R.Hlo)
     (hhalf : (7 / 10 : ℝ) * jr + 3 * Real.log (1 / ρ) ≤ Real.log (R.Hlo : ℝ) / 2) :
-    ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
+    ∀ H : ℕ, R.Hlo ≤ H →
       (7 / 10 : ℝ) * jr
           + 3 * (Real.log 9 + 84 * Real.log (Real.log (H : ℝ))
               + 2 * Real.log (strataResidualH h H) - Real.log ρ)
           + 7 * Real.log (h : ℝ)
         ≤ Real.log (H : ℝ) := by
-  intro H hlo _
+  intro H hlo
   have hh1 : (1 : ℝ) ≤ (h : ℝ) := by exact_mod_cast hh
   have hlogh0 : (0 : ℝ) ≤ Real.log (h : ℝ) := Real.log_nonneg hh1
   have hHlo4 : 4000000 ≤ R.Hlo := R.hHlo_floor
@@ -1035,7 +1035,7 @@ theorem s13_smallGradeFits_of_halfWindow_L_gk_h_b9 {h : ℕ} (hh : 0 < h)
         (fun H => 2 * ((h : ℝ) ^ 7 * rStrWitness H)) H :=
   fun H hlo hhi =>
     s13_smallGradeFits_h_b9 hh hh9 hρ0 hρ1 hlo
-      (s13_winFit_h_of_halfWindow_gen_b9 hh hh9 hfl hhalf H hlo hhi)
+      (s13_winFit_h_of_halfWindow_gen_b9 hh hh9 hfl hhalf H hlo)
 
 /-! ## ⟦β W2 F3⟧ the cap-9 twins, h-lane B (build freeze v2 v1.1, 2026-09-13)
 

@@ -930,7 +930,7 @@ theorem doorBandBase_family'_L_gk (K : ℕ) {R : ChowlaRegime} {M x₀ : ℕ} {C
     linarith
   · intro k hk1 hk2
     have h := s13_band_gWin (by linarith) hX2 (s13_band_loglog_calP_one_L_gk K hM)
-      (s13_band_log_calQK_two_ge_L_gk K hM) hreg k hk1 hk2
+      (s13_band_log_calQK_two_ge_L_gk K hM) hreg k hk1
     simpa only [s13Aexp] using h
   · refine le_trans hgate.grade ?_
     refine Real.rpow_le_rpow (by positivity) (s13_band_baseFloor_L hbL) ?_

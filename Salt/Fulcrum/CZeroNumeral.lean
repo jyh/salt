@@ -258,9 +258,9 @@ lemma zfr_real_numeral :
 numeral in the conclusion instead of behind an `∃`. -/
 lemma zfr_primitive_numeral :
     ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ.IsPrimitive →
-      χ ^ 2 ≠ 1 → ∀ {ρ : ℂ}, LFunction χ ρ = 0 → 1 / 2 ≤ ρ.re →
+      χ ^ 2 ≠ 1 → ∀ {ρ : ℂ}, LFunction χ ρ = 0 →
         ρ.re ≤ 1 - 1 / 50456 / Real.log ((q : ℝ) * (|ρ.im| + 2)) := by
-  intro q hNe χ hχ hsq ρ hzero _hre
+  intro q hNe χ hχ hsq ρ hzero
   -- basics
   have hχ1 : χ ≠ 1 := fun h => hsq (by rw [h, one_pow])
   have hcond : χ.conductor = q := hχ
@@ -399,7 +399,7 @@ theorem zero_free_region_all_numeral :
       · exact absurd hsq h
       · exact h
     exact zfr_real_numeral q χ hχ hsq hχ1 hzero hre hγ
-  · have hb := zfr_primitive_numeral q χ hχ hsq hzero hre
+  · have hb := zfr_primitive_numeral q χ hχ hsq hzero
     have hmono : (1 : ℝ) / 126848 / Real.log ((q : ℝ) * (|ρ.im| + 2))
         ≤ 1 / 50456 / Real.log ((q : ℝ) * (|ρ.im| + 2)) := by
       rw [div_le_div_iff_of_pos_right hLpos]

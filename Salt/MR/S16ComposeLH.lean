@@ -3078,11 +3078,10 @@ theorem s16_capGate_supply_LH_gk_sharpT0_kswin_b9 {h : ℕ} (hh : 0 < h) (hh9 : 
     ∀ H L q j A s : ℕ, SocketBaseLH h R M H L q j A s →
       ∀ T : ℝ, (((A + s : ℕ)) : ℝ) / ((2 ^ j : ℕ) : ℝ) ≤ T →
         2 * T ≤ (((A + s : ℕ)) : ℝ) → TannGate (((A + s : ℕ)) : ℝ) (2 * T) →
-        5 ≤ Real.log (Real.log (2 * T)) →
         ∃ (P Q : ℕ) (Rrad Rbd CR EP2 : ℝ),
           S13CapGatePerBlock_L_gk K Cq cs T₀ Kq Ks C M (A + s) q P Q (A + s) (2 * T)
             Rrad Rbd CR EP2 (epsf (A + s)) := by
-  intro H L q j A s hb T hTlo hThi hTgate hTll
+  intro H L q j A s hb T hTlo hThi hTgate
   obtain ⟨Rrad, Rbd, CR, hRbd0, hRbdg, hCqg, hRsock⟩ := hcof H L q j A s hb T hTlo hThi
   -- the grid wave, at the linear door
   obtain ⟨g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, g15, -, g17, g18⟩ :=
@@ -3182,7 +3181,7 @@ theorem s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_b9 {h : 
     (fun _ => le_rfl) hcap hcof
   refine hwire K R M liouvilleC (fun _ => theta293 - 1 / 500) liouvilleC_norm_le_one ?_
   intro H L q j A s hsb T hTlo hThi hTgate hTll
-  obtain ⟨P, Q, Rrad, Rbd, CR, EP2, hg⟩ := hgate H L q j A s hsb T hTlo hThi hTgate hTll
+  obtain ⟨P, Q, Rrad, Rbd, CR, EP2, hg⟩ := hgate H L q j A s hsb T hTlo hThi hTgate
   obtain ⟨hq, hA, hNd, hlogX0, hpow, hexp⟩ := socketLogFrame_facts s hsb hg.logX_eight
   have hgate2 : Real.exp (30 * (Real.log (((A + s : ℕ)) : ℝ)) ^ ((1 : ℝ) / 2)) ≤ 2 * T := hTgate
   have hT1 : (1 : ℝ) < 2 * T := by linarith

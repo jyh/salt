@@ -88,7 +88,7 @@ theorem gold_hA1_bundle_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ,
     M1G N a ≤ goldA1PrimeSumW opQ a N (goldOpP N) := by
   obtain ⟨B, C, hB, hC, hbvfun⟩ := (gold_a12_hBV_A1_of_SW hSWall)
   obtain ⟨x₂, hlev⟩ := a12_level B hB
-  obtain ⟨x₃, hcl⟩ := a12_close C hC
+  obtain ⟨x₃, hcl⟩ := a12_close C
   obtain ⟨xt, -, htower⟩ := opf_tower
   refine ⟨max (max (max x₂ x₃) xt) 4, fun N hN a hQa => ?_⟩
   have hx4 : 4 ≤ N := by omega

@@ -88,7 +88,7 @@ lemma onelinepow_block_le {σ t : ℝ} {M x' : ℕ}
     rw [hwdef]
     have hn0 : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (by omega : 0 < n)
     exact Real.rpow_le_rpow_of_nonpos hn0 (by exact_mod_cast Nat.le_succ n) (by linarith)
-  have habel := abel_antitone_prefix M x' hMx' w z 1348 (by norm_num) hwnn hwanti hpref
+  have habel := abel_antitone_prefix M x' hMx' w z 1348 hwnn hwanti hpref
   -- rewrite the weighted sum as the σ-Dirichlet block
   have hmerge : ∑ n ∈ Finset.Ioc M x', ((w n : ℝ) : ℂ) * z n
       = ∑ n ∈ Finset.Ioc M x', (n : ℂ) ^ (-((σ : ℂ) + (t : ℂ) * I)) := by

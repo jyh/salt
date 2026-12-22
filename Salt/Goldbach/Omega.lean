@@ -442,7 +442,7 @@ theorem gold_a12_hA2_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ, �
         + (N : ℝ) / (Real.log N) ^ 10 := by
   obtain ⟨B, C, hB, hC, hbvfun⟩ := (gold_a12_hBV_A2_of_SW hSWall)
   obtain ⟨x₂, hlev⟩ := a12_level2 B hB
-  obtain ⟨x₃, hcl⟩ := a12_close2 C hC
+  obtain ⟨x₃, hcl⟩ := a12_close2 C
   obtain ⟨x₄, hcd2⟩ := a12_cdiv2
   obtain ⟨x₅, hcds⟩ := a12_cdivStop
   obtain ⟨x₆, hYhalf⟩ := gold_op_Yhalf
