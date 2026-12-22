@@ -896,13 +896,13 @@ theorem densGate_of_sqrt {Q X : ℕ} (hQ : 2 ≤ Q)
 
 /-- **`typical_density_le` — the exit stone (S8/MR-CORE node A4a; MR Lemma 2.2).**
 `#{n ∈ (X, 2X] : n has no prime factor in [P, Q]} ≤ C·(log P/log Q)·X`, with an
-absolute constant `C`, in MR's regime (`2 ≤ P ≤ Q`, `log Q ≤ √log X` — MR's
-`Q₁ ≤ exp(√log X)` — plus the large-`X` guards `√log X ≥ 100` and the explicit
-error-domination inequality, both satisfied for all large `X` at fixed band).
+absolute constant `C`, for `2 ≤ P ≤ Q` at the relaxed gate `100·log Q ≤ log X`
+(MR's `Q₁ ≤ exp(√log X)` implies it once `√log X ≥ 100`: `densGate_of_sqrt`) and the
+explicit error-domination inequality; both hold for all large `X` at a fixed band.
 Delivers the sharp power `log P/log Q` of the freeze line
-`[A4a] Lemma-2.2 ≪ (log P1/log Q1)·X`.  Fully unconditional: the bounding-sum
-hypothesis of `typical_density_le_of_boundingSum` is discharged by
-`densSieve_boundingSum_ge`. -/
+`[A4a] Lemma-2.2 ≪ (log P1/log Q1)·X`.  The bounding-sum bound is
+`densSieve_boundingSum_ge`, at the same gate.  In MR's regime `log Q ≤ √log X`,
+with no lower bound on `X`, the statement is `typical_density_le_sqrt` below. -/
 theorem typical_density_le :
     ∃ C : ℝ, 0 < C ∧ ∀ (P Q X : ℕ), 2 ≤ P → P ≤ Q →
         100 * Real.log Q ≤ Real.log X →
@@ -948,6 +948,75 @@ theorem typical_density_le :
     _ ≤ (1 / c₄) * (Real.log P / Real.log Q) * X + (X : ℝ) * (Real.log P / Real.log Q) := by
         linarith [herr]
     _ = (1 / c₄ + 1) * (Real.log P / Real.log Q) * X := by ring
+
+/-- The Selberg bounding sum of the band sieve is at least `1`: its `ℓ = 1` term is `1`
+(`selbergTerms` is multiplicative and `1 ≤ level`), and no term is negative. -/
+theorem densSieve_boundingSum_one_le (P Q X : ℕ) :
+    1 ≤ Salt.SelbergPort.selbergBoundingSum (densSieve P Q X) := by
+  have h1 : (densSieve P Q X).selbergTerms 1 = 1 :=
+    (densSieve P Q X).selbergTerms_isMultiplicative.map_one
+  rw [Salt.SelbergPort.selbergBoundingSum]
+  calc (1 : ℝ) = if ((1 : ℕ) : ℝ) ^ 2 ≤ (densSieve P Q X).level
+          then (densSieve P Q X).selbergTerms 1 else 0 := by
+        rw [if_pos (by simp), h1]
+    _ ≤ _ := by
+        refine Finset.single_le_sum (f := fun l : ℕ => if (l : ℝ) ^ 2 ≤ (densSieve P Q X).level
+          then (densSieve P Q X).selbergTerms l else 0) (fun l hl => ?_) ?_
+        · split_ifs
+          · exact (BoundingSieve.selbergTerms_pos (Nat.dvd_of_mem_divisors hl)).le
+          · exact le_rfl
+        · exact Nat.mem_divisors.mpr ⟨one_dvd _, BoundingSieve.prodPrimes_ne_zero⟩
+
+/-- **The bounding-sum lower bound in MR's regime `log Q ≤ √log X`, at every `X`** — the `hG`
+hypothesis of `typical_density_le_of_boundingSum`, with
+`c₄ = min (exp(-19/log 2)/2) (log 2/100)`.  At the gate `100·log Q ≤ log X` it is
+`densSieve_boundingSum_ge`.  Below the gate `(log Q)² ≤ log X < 100·log Q` gives `log Q < 100`, so
+`log Q/log P ≤ 100/log 2` and the sum's first term `1` is enough. -/
+theorem densSieve_boundingSum_ge_sqrt {P Q X : ℕ} (hP : 2 ≤ P) (hPQ : P ≤ Q)
+    (hreg : Real.log Q ≤ Real.sqrt (Real.log X)) :
+    min (Real.exp (-19 / Real.log 2) / 2) (Real.log 2 / 100) * (Real.log Q / Real.log P)
+      ≤ Salt.SelbergPort.selbergBoundingSum (densSieve P Q X) := by
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hlogP2 : Real.log 2 ≤ Real.log P := Real.log_le_log (by norm_num) (by exact_mod_cast hP)
+  have hlogP : 0 < Real.log P := lt_of_lt_of_le hlog2 hlogP2
+  have hlogQ : 0 < Real.log Q := Real.log_pos (by exact_mod_cast le_trans hP hPQ)
+  have hratio : 0 ≤ Real.log Q / Real.log P := by positivity
+  rcases le_or_gt (100 * Real.log Q) (Real.log X) with hgate | hgate
+  · exact (mul_le_mul_of_nonneg_right (min_le_left _ _) hratio).trans
+      (densSieve_boundingSum_ge hP hPQ hgate)
+  · have hX0 : 0 ≤ Real.log X := by
+      by_contra hcon
+      rw [Real.sqrt_eq_zero'.mpr (not_le.mp hcon).le] at hreg
+      linarith
+    have hsq : Real.log Q * Real.log Q ≤ Real.log X := by
+      calc Real.log Q * Real.log Q
+          ≤ Real.sqrt (Real.log X) * Real.sqrt (Real.log X) :=
+            mul_le_mul hreg hreg hlogQ.le (Real.sqrt_nonneg _)
+        _ = Real.log X := Real.mul_self_sqrt hX0
+    have hQ100 : Real.log Q < 100 := by
+      by_contra hcon
+      push Not at hcon
+      nlinarith only [hsq, hgate, hcon, hlogQ]
+    refine le_trans ?_ (densSieve_boundingSum_one_le P Q X)
+    calc min (Real.exp (-19 / Real.log 2) / 2) (Real.log 2 / 100) * (Real.log Q / Real.log P)
+        ≤ Real.log 2 / 100 * (100 / Real.log 2) := by
+          refine mul_le_mul (min_le_right _ _) ?_ hratio (by positivity)
+          exact div_le_div₀ (by norm_num) hQ100.le hlog2 hlogP2
+      _ = 1 := by field_simp
+
+/-- **The one-band density bound in MR's own regime, `log Q ≤ √log X`, with no lower bound on `X`.**
+`typical_density_le` asks `100·log Q ≤ log X` instead; neither hypothesis implies the other.  The
+error-domination inequality stays a hypothesis here as it is there.  The constant is
+`1/c₄ + 1` at `densSieve_boundingSum_ge_sqrt`'s `c₄`. -/
+theorem typical_density_le_sqrt :
+    ∃ C : ℝ, 0 < C ∧ ∀ (P Q X : ℕ), 2 ≤ P → P ≤ Q → Real.log Q ≤ Real.sqrt (Real.log X) →
+        ((Nat.sqrt X : ℝ) + 1) * ∏ p ∈ primeBand P Q, (1 + 3 / (p : ℝ))
+            ≤ (X : ℝ) * (Real.log P / Real.log Q) →
+        (((Finset.Ioc X (2 * X)).filter (fun n => (bandProd P Q).Coprime n)).card : ℝ)
+          ≤ C * (Real.log P / Real.log Q) * X :=
+  typical_density_le_of_boundingSum
+    (lt_min (by positivity) (div_pos (Real.log_pos (by norm_num)) (by norm_num)))
+    (fun _ _ _ hP hPQ hreg => densSieve_boundingSum_ge_sqrt hP hPQ hreg)
 
 /-! ## The union over bands — the step this file's own header said lived elsewhere
 

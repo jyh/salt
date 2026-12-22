@@ -466,6 +466,32 @@ lemma continuous_windowSum_sq (g : ℕ → ℂ) (X y σ : ℝ) :
   rw [hfun]
   exact (((continuous_dpoly _ _).comp continuous_neg).norm).pow 2
 
+/-- **The tail's own integrability**: `‖windowSum g X y (σ + τi)‖²/τ²` is integrable over `H < |τ|`,
+for every `H > 0`.  The window sum is finite, so its norm is at most a mass `A` that is free of `τ`
+(`norm_windowSum_le_mass`), and `1/τ² ≤ 2/(H² + τ²)` there.  This is the integrability socket of
+§4 to §7; `joint_cs_trunc_polylog` and `dilated_scale_grade_polylog` are fed it. -/
+theorem integrableOn_windowSum_sq_div_sq (g : ℕ → ℂ) (X y σ : ℝ) {H : ℝ} (hH : 0 < H) :
+    IntegrableOn (fun τ : ℝ => ‖windowSum g X y ((σ : ℂ) + (τ : ℝ) * I)‖ ^ 2 / τ ^ 2)
+      {τ : ℝ | H < |τ|} := by
+  obtain ⟨A, hA⟩ : ∃ A : ℝ, ∀ τ : ℝ, ‖windowSum g X y ((σ : ℂ) + (τ : ℝ) * I)‖ ≤ A :=
+    ⟨_, fun τ => norm_windowSum_le_mass g X y σ (by simp)⟩
+  have hdom : Integrable (fun τ : ℝ => A ^ 2 * (2 * (H ^ 2 + τ ^ 2)⁻¹)) :=
+    ((Salt.SW.integrable_inv_c_sq_add_sq hH).const_mul 2).const_mul (A ^ 2)
+  refine hdom.integrableOn.mono' ?_ ?_
+  · exact ((continuous_windowSum_sq g X y σ).measurable.div
+      (measurable_id.pow_const 2)).aestronglyMeasurable
+  · refine (ae_restrict_iff' (measurableSet_lt measurable_const continuous_abs.measurable)).mpr
+      (ae_of_all _ fun τ hτ => ?_)
+    have hsq : H ^ 2 < τ ^ 2 := by
+      rw [← sq_abs τ]
+      exact pow_lt_pow_left₀ hτ hH.le two_ne_zero
+    have hτ2 : 0 < τ ^ 2 := lt_trans (by positivity) hsq
+    have hinv : (τ ^ 2)⁻¹ ≤ 2 * (H ^ 2 + τ ^ 2)⁻¹ := by
+      rw [← one_div, ← div_eq_mul_inv, div_le_div_iff₀ hτ2 (by positivity)]
+      linarith
+    rw [Real.norm_of_nonneg (by positivity), div_eq_mul_inv]
+    exact mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) (hA τ) 2) hinv (by positivity) (sq_nonneg A)
+
 /-- **§4a — THE DYADIC-IN-`n` MEAN VALUE AT THE WINDOW** (`windowSum_l2_block_mvt`).
 `windowSum_l2_mvt` with ⟦THE N-TERM⟧ repaired: the intercept is `20·J·Π` (the block price),
 not `20·N·A` (the window length against the total mass).  The cut `P` is free apart from
@@ -815,10 +841,6 @@ theorem joint_cs_trunc_polylog {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g p
             (((c₀ : ℂ) + ((t - t₀' : ℝ) : ℂ) * I) - (α : ℂ) - (β : ℂ))
           * largeSeries y (fun q => g q * (q : ℂ) ^ (-(t₀' : ℂ) * I))
             (((c₀ : ℂ) + ((t - t₀' : ℝ) : ℂ) * I) + (β : ℂ))‖ ≤ Ffar)
-    (hIntFar : ∀ σ : ℝ, c₀ - η ≤ σ → σ ≤ c₀ + η →
-      IntegrableOn (fun τ : ℝ =>
-        ‖windowSum (fun q => g q * (q : ℂ) ^ (-(t₀' : ℂ) * I)) k y
-          ((σ : ℂ) + (τ : ℝ) * I)‖ ^ 2 / τ ^ 2) {τ : ℝ | H < |τ|})
     (hInt : JointIntegrableAtC c (fun q => g q * (q : ℂ) ^ (-(t₀' : ℂ) * I))
       t₀' M k L c₀ y η h) :
     ‖prop21RHS (fun q => g q * (q : ℂ) ^ (-(t₀' : ℂ) * I)) t₀' k h c₀ y η‖
@@ -833,7 +855,8 @@ theorem joint_cs_trunc_polylog {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g p
   have hKfar := crossKerFar_polylog_uniform
     (g := fun q => g q * (q : ℂ) ^ (-(t₀' : ℂ) * I)) (X := k) (h := h) (y := y)
     (c₀ := c₀) (t₀ := t₀') (η := η) (H := H) (P := P) (J := J)
-    hk1 hh0 hη0.le hcgate hH hP0 hmono hPJ hIntFar
+    hk1 hh0 hη0.le hcgate hH hP0 hmono hPJ
+    (fun σ _ _ => integrableOn_windowSum_sq_div_sq _ _ _ σ hH)
   exact joint_cs_trunc_pinC hg hc0 hce hk hL hy hη hc₀eq hh0 hMwin hFfar0 hFar hKfar hInt
 
 /-! ## §9 — THE DILATED-SCALE TWIN AT THE POLY-LOG RADIUS (STEP 4) -/
@@ -870,14 +893,7 @@ theorem dilated_scale_grade_polylog {g : ℕ → ℂ} (hg : ∀ p, p.Prime → �
     (hM₀ : ∀ v : ℝ, |v| ≤ Rad →
       M₀ ≤ pretDistSq (seamCoeff (ellLin g) (fun _ => 1) t₀) (costwist v) X)
     (hP0 : P 0 = 0) (hmono : Monotone P)
-    (hPJ : P J = ⌈(k : ℝ) / Real.log (k : ℝ) ^ 4⌉₊)
-    (hIntFar : ∀ σ : ℝ,
-      1 + 1 / Real.log (k : ℝ) - 1 / Real.log (Real.log (k : ℝ) ^ 4) ≤ σ →
-      σ ≤ 1 + 1 / Real.log (k : ℝ) + 1 / Real.log (Real.log (k : ℝ) ^ 4) →
-      IntegrableOn (fun τ : ℝ =>
-        ‖windowSum (fun q => g q * (q : ℂ) ^ (-((t₀ + t₁ : ℝ) : ℂ) * I)) (k : ℝ)
-          (Real.log (k : ℝ) ^ 4) ((σ : ℂ) + (τ : ℝ) * I)‖ ^ 2 / τ ^ 2)
-        {τ : ℝ | H < |τ|}) :
+    (hPJ : P J = ⌈(k : ℝ) / Real.log (k : ℝ) ^ 4⌉₊) :
     ‖prop21RHS (fun q => g q * (q : ℂ) ^ (-((t₀ + t₁ : ℝ) : ℂ) * I)) (t₀ + t₁)
         (k : ℝ) ((k : ℝ) / Real.sqrt (Real.log (k : ℝ))) (1 + 1 / Real.log (k : ℝ))
         (Real.log (k : ℝ) ^ 4) (1 / Real.log (Real.log (k : ℝ) ^ 4))‖
@@ -934,7 +950,8 @@ theorem dilated_scale_grade_polylog {g : ℕ → ℂ} (hg : ∀ p, p.Prime → �
     (h := (k : ℝ) / Real.sqrt (Real.log (k : ℝ))) (y := Real.log (k : ℝ) ^ 4)
     (c₀ := 1 + 1 / Real.log (k : ℝ)) (t₀ := t₀ + t₁)
     (η := 1 / Real.log (Real.log (k : ℝ) ^ 4)) (H := H) (P := P) (J := J)
-    hk1 hh0 hη0.le hcgate hH hP0 hmono hPJ hIntFar
+    hk1 hh0 hη0.le hcgate hH hP0 hmono hPJ
+    (fun σ _ _ => integrableOn_windowSum_sq_div_sq _ _ _ σ hH)
   have hInt := jointIntegrableAtC_pin_free hg c (t₀ + t₁) M hk64
   have hmain := rhs_grade_at_scale_windowC hg hc0 hce hc1 hCb0 hCbound hk64
     (rfl : Real.log (k : ℝ) = _) (rfl : Real.log (k : ℝ) ^ 4 = _)

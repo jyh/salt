@@ -3187,6 +3187,8 @@ open Salt.Tactic in
 open Salt.Tactic in
 #audit_axioms Salt.MR.densGate_of_sqrt
   Salt.MR.densSieve_tail_le
+  Salt.MR.densSieve_boundingSum_ge_sqrt
+  Salt.MR.typical_density_le_sqrt
   Salt.MR.typical_density_le
   Salt.MR.blockfree_sum_le
   Salt.MR.rem_priced
@@ -3617,6 +3619,7 @@ open Salt.Tactic in
   Salt.MR.sum_dpolyBlockMass_eq
   Salt.MR.winL2Price
   Salt.MR.continuous_windowSum_sq
+  Salt.MR.integrableOn_windowSum_sq_div_sq
   Salt.MR.windowSum_l2_block_mvt
   Salt.MR.farL2Grade
   Salt.MR.winL2Tail_dyadic_le
