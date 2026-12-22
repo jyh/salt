@@ -397,6 +397,13 @@ chain; F-4 proceeds as its own campaign against the now-true primary. **Kill sha
 R-1 stalls at D-with-no-progress, report with the record — (b)/(c) reopen at one fetch,
 lane A still frozen.
 
+> **Note (2026-12-21):** All five items in the `**Now:**` line above are completed (see
+> §4–§5 and the 2026-08-30 stamp): R-1 by `Salt.MR.logChowla2_v7_rated`
+> (`Salt/MR/V7Rated.lean:896`; hyp `(A₀ : ℝ)`, proves `∃`-chosen regime with GAP X still
+> open); F-5 bounded probe completed (`Salt.MR.m4_exit_socket_split_sq_trivial_forallX`,
+> `Salt/MR/XGapThread.lean:173`; trades the scale quantifier to the input door, GAP X
+> remains open); H-2/H-3/H-4 doc/queue tasks completed 2026-08-26 per §5 above.
+
 ### v2's sequencing (history)
 
 **Now:** Wave H fires (H-1 in flight at math; H-2/3/4 any A-capable seat) · the D-1 pricing

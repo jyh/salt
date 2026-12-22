@@ -1,5 +1,12 @@
 # The SW rung — discharging the gate (`sw`)
 
+> **Note (2026-12-21):** This rung and all downstream consequences named below are closed
+> in `Salt/` with no remaining hypotheses: `Salt.SW.siegelWalfisz_holds`
+> (`Salt/SW/Gate.lean:150`; type `Salt.BV.SiegelWalfisz`, hypotheses: none),
+> `Salt.SW.bounded_gaps_unconditional` (`Salt/SW/Gate.lean:376`; hypotheses: none),
+> `Salt.MaynardK.gaps_le_600` (`Salt/MaynardK/Gaps600.lean:41`; hypotheses: none), and
+> `Salt.Chen.chen_headline` (`Salt/Chen/ChenTheorem.lean:38`; hypotheses: none).
+
 *Fable, 2026-07-12. THE project's remaining gate: prove
 `Salt.BV.SiegelWalfisz` (`Salt/BV/Defs.lean` — the frozen `∀A ∀C ∃K` ψ-AP
 statement). The day this lands: `bounded_gaps_of_siegelWalfisz` becomes
