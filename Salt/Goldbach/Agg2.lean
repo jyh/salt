@@ -138,8 +138,8 @@ example (N z y Q Ps w' : ℕ) (QR : ℝ) (Dlev : ℕ)
 
 With `gold_mainA3_of_block_remainders_W` (§1) landed, the A₃ carrier bundle
 `gold_hA3_bundle` (`goldTriplePrimeSumW … ≤ M3G N`, `Asm5.lean`) reduces to the following, at the
-operating witnesses (`z := opZ N`, `y := opY N`, `Ps := goldOpPs N`, `Q := opQ`, `Dlev := opD N`,
-`ε := opEps`, `ε₀ := (N : ℝ)`, `a := gold_op_residue`, `QR := opQ`):
+operating witnesses (`z := opZ N`, `y := opY N`, `Ps := goldOpPs N`, `Q := opQ`,
+`ε := opEps`, `ε₀ := (N : ℝ)`; `Asm5` takes `Dlev := opDlev N`, `QR := 1` and a general `a`):
 
 1. **The Λ-bridge `hbridge`** — `goldTriplePrimeSumW … ≤ log N · (goldSwitchSieveW …).siftedSum`
    (`LHS := goldTriplePrimeSumW`).  G-SW's byte-lock; NOT this arc's.  NOTE the sieve is the

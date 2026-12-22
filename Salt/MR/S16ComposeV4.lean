@@ -59,7 +59,7 @@ place is the flat builder's own outer-scale ceiling `log x ≤ (31/ε)·H₊`, c
 antecedent because the uniform lane did not then EXPORT it (X-CEIL landed it at the builder —
 `chowlaRegimeFlat_exists_param_head_ceiling` — and explicitly banked the threading).  That is a
 repair, not a paper-over: the `v3` antecedent was FALSE at the produced regime; this one is the
-builder's own landed law, threaded since (`XThread.flat_head_uniform_xceil`).
+builder's own landed law, threaded since for a `g` under `XCeilRider` (`flat_head_uniform_xceil`).
 
 **PURELY ADDITIVE.**  Every statement and proof below is the landed one, re-bracketed; no landed
 declaration is touched.
@@ -878,7 +878,7 @@ Conclusion-side, at the RAISED lever:
   for a caller `g` obeying `log (g H₊ ω) ≤ (31/ε)·H₊`) and explicitly banked the uniform-lane
   threading; until that wave the terminal cannot EXPORT it, so `v4` ASKS for it.  Unlike `v3`'s
   cap this antecedent is not false at the produced regime — it is the builder's own law, and
-  `logChowla2_ineffective_v5` proves it.  Nine orders of coefficient room sit inside it
+  `logChowla2_ineffective_v5` drops it for `XCeilRiderStrict` on `g`.  Nine orders sit inside it
   (`log x ≈ 2.773·ε²·H₊` against `31·H₊/ε`).
 * `S16CofactorSupply_L_gk (KlevF A) Cq R (flatDoorM A)` — the co-factor debt, carried exactly as
   in `v3` but now at the raised lever.  COFACTOR-BULK instantiated it end-to-end from a named

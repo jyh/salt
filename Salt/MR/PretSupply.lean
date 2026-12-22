@@ -11,7 +11,7 @@ import Salt.MR.HalaszDirect
 # A-4 — the `hpret` supply: the concrete pointwise `supF` majorant
 
 The HCENTER ladder's node **A-4** (`docs/exploration/hsup-design.md`, ⟦THE HCENTER FREEZE⟧
-+ ⟦HCENTER AMENDMENT V2⟧): the discharge of `JointHead.sigma_wiring`'s `hpret` socket with
++ ⟦HCENTER AMENDMENT V2⟧): in place of `JointHead.sigma_wiring`'s `hpret` socket,
 a CONCRETE majorant for the joint head's `𝒮·𝓛` sup object, built from the landed B-ladder.
 
 ## The socket

@@ -7879,7 +7879,7 @@ of the pinned `gradeCR2 Cb`, and INHABITS all seventeen conjuncts:
   `log 2T ≥ (log X)/2` at EVERY admissible `T`, because `2^j ≤ H` and `log H ≤ √H/2`).
 
 `cofkR_cofactorSupply_L_gk`: ⟦RULING 9⟧'s co-factor supply, DISCHARGED, modulo the regime floors
-(`1/500 ≤ ε`, `518 ≤ loglog H₋`), ONE scale gate (`cofkRThr`) and ONE cushion (`K_vt`).
+(`1/500 ≤ ε`, `518 ≤ loglog H₋`, `loglogFloor50 ≤ H₋`), ONE gate (`cofkRThr`), ONE cushion (`K_vt`).
 
 ⟦THE HOIST⟧ `RegisterCompose` moves the lever inside the `∃`-prefix at three hops (each the
 landed body plus one `intro K`; legal because `C_q` is `K`-independent from hop 3 down) and at
@@ -9043,7 +9043,7 @@ pays the `log 2` under the LANDED `110525` at `Real.pi_lt_d4` (ratio² < 1.00231
 helm's RESPELL of the rpow identity).  The framed base `SocketBaseLH` is REUSED from
 `HDoorSupply` (byte-identical to the draft's, x-floor inflated — an independent confirmation).
 ⛔ NOT here: the `SocketBaseL`-framed producer population re-quantified over `SocketBaseLH h`,
-and the six hops above the register (proved since in `S16ProducersH`, `S16ComposeLH`).
+and the six hops (since: `S16ProducersH`; `S16FlatTerminalLinearLH`, `S16ComposeLH`).
 Nothing bears on twin primes: a spelling of obligations at shift `h`, each conditional exactly
 where its `h = 1` twin is.  Purely additive; `M4SievedDoorSqH` (base lane) untouched. -/
 #audit_axioms Salt.MR.hArcDen_nonneg

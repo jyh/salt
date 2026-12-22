@@ -452,8 +452,8 @@ recorded at `JointHead.lean:605-657`: its items 1 (the parameter relations `c₀
 **The ONE remaining input is the record's item 3, unchanged: a CONCRETE `Fbound`.**  The
 adapter consumes it as `hFdom : supF α β ≤ Fbound (β + 1/L)` together with `sigma_wiring`'s
 own `hpret`/`htriv` for that same `Fbound`; supplying it was SupF's pretentious
-residual (`docs/exploration/supf-design.md`, since `PretSupply` — `head_pin_bound` lands the
-pin `σ = 1/L`, the `loglog X − M(t)` evaluation is available only at the principal datum).
+residual (`docs/exploration/supf-design.md`).  Since: `PretSupply.supF_pret_majorant_sigma`, whose
+bound `C·σ⁻¹·e^{−c(M−2·log(σL)−48)}` goes to `joint_sigma_integral`, not to `sigma_wiring`.
 Nothing in this file assumes it; nothing in this file weakens it.
 
 The `hIshift` socket is pure plumbing (interval-integrability of the translated integrand);

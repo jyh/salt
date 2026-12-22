@@ -289,7 +289,7 @@ theorem e4a_eta_gal {q : ℕ} [NeZero q] (χ : DirichletCharacter ℝ q)
 Not a transcription — math's OWN `e4a_spine` (line ~1021 above), instantiated at
 `K = ℚ⟮ζ⟯` and at the real η, with `hgal` supplied by `e4a_eta_gal`.  Only the two
 integrality hypotheses stay, and those are the unit-ness leg's job (probes 14/18/30), not the
-link's; `e4a_eta_sum_integer_final` below supplies them. -/
+link's; for `χ ≠ 1` with `hne`, `e4a_eta_sum_integer_final` below supplies them. -/
 
 /-- The interface control (probe 38): `e4a_spine` instantiated at `K = e4aK q` and
 `x = e4aEta χ`, with `hgal` discharged by `e4a_eta_gal` and `IsGalois ℚ (e4aK q)` from

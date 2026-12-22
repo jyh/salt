@@ -82,7 +82,7 @@ the `−1/4` shape as a free corollary (`pretenseSum_le_quarter_rate`).
   `hb_lemma2` by any upper bound, and `hb_lemma2_at_hb_rate` fires it at Lemma 3's rate:
   the `(3.3)` target with **no `PretenseSum` left in it**.
 
-## The carried hypotheses (what a later wave owed; since: `Lemma3Uncond.lean`)
+## The carried hypotheses (since, given `hfloor` and `hSinv`: `pretenseSum_unconditional_absorbed`)
 
 Exactly one analytic statement is carried, in either of two equivalent currencies:
 
@@ -97,7 +97,7 @@ form with no loss.  Its own inputs are: the partial-fraction expansion
 and §4's two lemmas, assembled through a dyadic decomposition of
 `∑_{ρ ≠ β₀, |γ| ≤ 1} |ρ − 1|^{−2}` into the shape `≪ r₀^{−2} + L·r₀^{−1}`.  **That
 dyadic sum is the residue of this wave** — §4 supplies both of its inputs in Finset
-form; the shell bookkeeping is not attempted here.
+form; the shell bookkeeping is `TwistedMertens.invSq_sum_split_le` since.
 
 Side hypotheses of the artillery (`hord`, `hreal`, `hceil`, `hN`, and the Siegel data
 `L(β₀,χ) = 0`, `1/2 < β₀ < 1`) do **not** appear in this file: §4's two lemmas are stated

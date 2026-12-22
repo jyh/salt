@@ -934,7 +934,7 @@ and — new here — the SHARP `1/a` off-diagonal **analytic core** `offdiag_wid
   count multiplies ONLY the diagonal floor `Σ_n ‖b_n‖²/n^{2c}` (the design's `log y/y`-grade
   datum, small for the window `n > y`).  Exit: `∫_{|τ|≤T₀} ‖P‖²/|s| ≤ C·L·mass + (J+1)·diagonal
   + concession`.  Was blocked on the `hband` discharge (else the crude `offdiag_widthA_eval` leaves
-  `O(J·L) = O(L·log log X)`).  Landed by the window masses instead: `head_integral_discharged`.
+  `O(J·L) = O(L·log log X)`).  Landed at the one width `T₀`: `head_second_moment_grade`, `…_low`.
 
 * **Stone 7 (`crossKer_head_tail_grade`)** — the composite `crossKer ≤ (X+h)^{c₀−α−β}·C·L`
   feeding `JointHead.sigma_wiring`'s `Kα` socket, via `head_split_ledger`
@@ -1349,8 +1349,8 @@ change of variables `t ↦ t−t₀`, and (iii) `head_second_moment_grade` at th
 The LOW leg `c₀−β < 1` (for `β > 1/L`) violates `head_second_moment_grade`'s / `offdiag_widthA_
 final`'s `1 ≤ c` — the named `c ≥ 1`-relaxation route (a monotonicity shift `‖b_n‖/n^{c₀−β} ≤
 ‖b_n‖/n^{max(c₀−β,1)}·(X/y)^{(1−c₀+β)₊}` on the window `n < X/y`, absorbing the excess into the
-`(X/y)^{2β}` the S-ladder already carries).  Building that restricted-CS + low-leg shift was the
-terminal assembly's remaining ledge; the τ-split composition and the ramp-free tail stand here. -/
+`(X/y)^{2β}` the S-ladder already carries).  That restricted-CS + low-leg shift has landed since:
+`head_sharp_socket`, `crossKer_grade_decayed`; the τ-split and the ramp-free tail stand here. -/
 /-- `crossKer g X h y c₀ t₀ α β` is at most a carried head bound `Hbound` plus the tail product
 of the two window masses times `2 * (X + h) ^ (c₀ - α - β)`: `head_split_ledger`, then `hhead`
 and `tail_band_sum`. Read once in this file; no consumer outside it. -/

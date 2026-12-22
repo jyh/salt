@@ -622,7 +622,7 @@ retired with `annHead`).
 * `hSup` — the pointwise ball sup, `‖A_t(m)‖ ≤ S·m` uniformly on the ball.  UNMET: V2's
   ruling is that `halasz_ball_decay` is a scalar re-arrangement, not a landed sum bound, and
   `ball_sup_closed_star` serves `prop_A3_T1_row_split_weighted` only.  The map: `hpret` (SupF's
-  B-ladder), `hbridge`, `hgrade` — HExit's CODA), or the `L²`-route alternative (a Vtail-style
+  B-ladder), `hbridge`, `hgrade` (HExit's CODA), or the `L²`-route alternative (a Vtail-style
   tent argument at the ball scale, dropping pointwise entirely).  Discipline: any `M` in a
   future exit is stated in FLOOR form per scale — never `M_range` at `X` for a bound obtained
   at `u`.

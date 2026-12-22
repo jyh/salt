@@ -34,7 +34,7 @@ THE RESIDUAL OF ITS DATE (`χ ≠ 1`; the `q = 1` half CLOSED 2026-07-19): for `
 `euler_osc_truncation` (`Salt/MR/PrimeSigmaShift.lean`) +
 `euler_osc_bridge_unconditional` (`Salt/MR/PrimeTail.lean`) control both the
 `p > x` truncation and the `σ = 1 vs 1+1/logx` shift, yielding UNCONDITIONAL
-`lambda_nonpret` (`Salt/MR/NonPretClose.lean`).  The `χ ≠ 1` twist is
+`lambda_nonpret` (`Salt/MR/NonPretClose.lean`).  The `≥` half of the `χ ≠ 1` twist is
 `chi_dist_bridge` since.  CORRECTION (2026-07-24): the log-Euler product for characters IS in
 mathlib — `DirichletCharacter.LSeries_eulerProduct_exp_log`
 (`Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean:137`,
