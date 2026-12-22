@@ -42,7 +42,7 @@ open private mutualInfo_window_comm' spine_False_core_xi from Salt.Entropy.Chowl
 
 namespace Salt.Entropy.Chowla
 
-/-- **⟦STANDOFF TWIN⟧** `hreduce_holds_final` (`HBudget.lean:754`): its statement under the three
+/-- **⟦STANDOFF TWIN⟧** `hreduce_holds_final` (`HBudget.lean:734`): its statement under the three
 standoff binders, from `hreduce_holds_final_bounded_of_standoff` (`Salt/MR/FlatDoorStandoff.lean`)
 by dropping its `1 / 4 ≤ c` conjunct. -/
 theorem hreduce_holds_final_of_standoff {cS : ℝ} (hcS : 0 < cS)

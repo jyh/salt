@@ -5,7 +5,7 @@ License, Version 2.0; see `Salt/Entropy/LICENSE-PFR-Apache-2.0`.
 # λ-BV wave 2-S, step F4a — THE `hreduce_aff` DISCHARGE (the R-block)
 
 The main-term extraction (Tao arXiv:1509.05422 Prop 2.6's reduction, spine node HREDUCE) at the
-affine forms: the twins of `HBudget.hbudget_holds_h` (`HBudget.lean:1515`) and
+affine forms: the twins of `HBudget.hbudget_holds_h` (`HBudget.lean:1495`) and
 `HMainAssembly.hreduce_holds_h` (`HMainAssembly.lean:165`) at the affine F-function
 `fBridgeF_aff eps H a b h` (`StrideBridge.lean:96`) under the stride measure `logMeasureAff a x
 ω`, discharging the hypothesis `hreduce` of `fBridge_of_singleCorr_aff` (F2-C1,
@@ -19,7 +19,7 @@ freeze §4.7).  The `h`-lane's budget `|∫F_h − Σ_p (H/p)·X_h| ≤ (1/4)·S
 gate `ε·h ≤ c/(32·log 4)`), assembled from `IF_unfold_h` + `per_term_h` + `boundary_card_le`.
 At the affine forms: (i) THE GATE `((a·n + j + 1 : ℕ) : ZMod p) = 0` has a class representative
 `rⱼ < p` because `gcd(a, p) = 1` (`gate_residue_aff`; the landed `gate_residue`,
-`HBudget.lean:188`, is at `a = 1`); (ii) the collapse `λ(a(pm+rⱼ)+j+1)·λ(…+ph+1) =
+`HBudget.lean:168`, is at `a = 1`); (ii) the collapse `λ(a(pm+rⱼ)+j+1)·λ(…+ph+1) =
 λ(am+k)·λ(am+k+h)` with `p·k = a·rⱼ + j + 1` is F2's `liouville_collapse_aff`
 (`StrideBridge.lean:522`), and the class filter `j + 1 ≡ p·b (a)` makes `k ≡ b (mod a)`, so the
 collapsed base point is the SEED's `a·m' + b` by `affCollapse_base_point` (`StrideBridge.lean:567`,
@@ -32,7 +32,7 @@ to the literal `(H : ℝ)/(a : ℝ)` by the consumer (`StrideBridge.lean:591`), 
 `J(p) = {j < H : j + 1 ≡ p·b (a)}` has `H/a ≤ #J(p) ≤ H/a + 1` (`card_class_range_ge`, NEW;
 `card_class_range_le` from `card_filter_natCast_eq_le`, `FBridge.lean:134`) — the `±1` per prime
 costs `Σ_p (1/p)·|X_aff| ≤ SP` and is a FOURTH slice; (vi) the boundary count is the COARSE
-`boundary_card_le H (p·h) ≤ p·h` (`HBudget.lean:428`, through `Finset.card_le_card`), paying
+`boundary_card_le H (p·h) ≤ p·h` (`HBudget.lean:408`, through `Finset.card_le_card`), paying
 `(1/32)·SP·(H/a)·ε` from THE GATE AT `ε·a·h ≤ c/(64·log 4)` (F1-B6 as forecast; under the pin
 `ε = 1/(500·a·h)` it reads `1/500 ≤ 0.25/88.7`, the `h`-head's own margin).  THE FIVE SLICES:
 `1/8 + 1/16 + 1/32 + 1/64 + 1/64 = 1/4` — dilation+swap · shift · boundary · the `±1` count
@@ -40,7 +40,7 @@ costs `Σ_p (1/p)·|X_aff| ≤ SP` and is a FOURTH slice; (vi) the boundary coun
 `+1` leftovers of the first two slices (`12·a ≤ H`, implied by the same binder).  The
 `hreduce_holds_h` arithmetic is index-blind (`HMainAssembly.lean:151-154`) and twins by
 `H ↦ H/a`.  `HBudget`'s `private` substrate (`window_Z_pos :94`, `window_sum_inv_sq :162`,
-`boundary_card_le :428`) is re-proved here (`HBudget.lean:898-905`'s own precedent).
+`boundary_card_le :428`) is re-proved here (`HBudget.lean:878-885`'s own precedent).
 
 ⛔ Degenerate values.  `a = 0`: `1 ≤ a` is carried wherever `H/a` or `k/a` is read; `b < a`
 forces `1 ≤ a` in every statement carrying `hblt`.  `a = 1, b = 0`: the filter is `True`, the
@@ -83,7 +83,7 @@ theorem strideWindow_Z_pos {x ω : ℕ} (hx : 2 ≤ x) (hω : 2 ≤ ω) :
     rw [Finset.mem_Ioc]
     exact ⟨Nat.div_lt_self (by omega) (by omega), le_refl x⟩
 
-/-- **F4-R0b (class A).**  `HBudget.window_sum_inv_sq` (`:162`, private): `Σ 1/p² ≤ (2/(ε²H))·SP`
+/-- **F4-R0b (class A).**  `HBudget.window_sum_inv_sq` (`:142`, private): `Σ 1/p² ≤ (2/(ε²H))·SP`
 from `window_lb` (`ε²H/2 < p`). -/
 theorem strideWindow_sum_inv_sq (eps : ℚ) (H : ℕ) :
     ∑ p ∈ primeWindow eps H, (1 / (p : ℝ) ^ 2)
@@ -108,7 +108,7 @@ theorem strideWindow_sum_inv_sq (eps : ℚ) (H : ℕ) :
     _ = (1 / (p : ℝ)) * (1 / (p : ℝ)) := pow_two (1 / (p : ℝ))
     _ ≤ (2 / ((eps : ℝ) ^ 2 * (H : ℝ))) * (1 / (p : ℝ)) := key
 
-/-- **F4-R0c (class A).**  `HBudget.boundary_card_le` (`:428`, private): `⊆ Finset.Ico (H − q) H`,
+/-- **F4-R0c (class A).**  `HBudget.boundary_card_le` (`:408`, private): `⊆ Finset.Ico (H − q) H`,
 `Nat.card_Ico`, `omega`. -/
 theorem strideBoundary_card_le (H q : ℕ) :
     ((Finset.range H).filter (fun j => H ≤ j + q)).card ≤ q := by
@@ -130,7 +130,7 @@ class `n % p = r`, with `p ∣ a·r + j + 1`.  Recipe: `haveI : NeZero p`; let `
 a unit (`ZMod.isUnit_iff_coprime`, `hcop`); set `c := -(u⁻¹ * ((j + 1 : ℕ) : ZMod p))` and
 `r := c.val`; `p ∣ a·r + j + 1` by `ZMod.natCast_eq_zero_iff` after `push_cast` and
 `u * u⁻¹ = 1`; the iff by `ZMod.natCast_eq_natCast_iff'`-shape on `n % p` and the unit's
-cancellation (`mul_left_cancel₀`).  The landed `gate_residue` (`HBudget.lean:188`) is the
+cancellation (`mul_left_cancel₀`).  The landed `gate_residue` (`HBudget.lean:168`) is the
 `a = 1` case (`u = 1`); executor note (v1.1, verdict A8(iv)): at `a = 1` the term `1 * r` is
 STUCK, not `rfl` — `one_mul` + `Nat.coprime_one_left`. -/
 theorem gate_residue_aff (a p j : ℕ) (hp : 2 ≤ p) (hcop : Nat.Coprime a p) :
@@ -326,7 +326,7 @@ theorem shiftCorrAff_le (a b x ω : ℕ) (hx : 2 ≤ x) (hω : 2 ≤ ω) (hωx :
   ring
 
 /-- **F4-R2d (class A).**  `|X_aff| ≤ 1`: `integral_logMeasureAff`, then the `h`-script of
-`absXh_le_one` (`HBudget.lean:866`) verbatim — `integral_logMeasure_eq`, the termwise
+`absXh_le_one` (`HBudget.lean:846`) verbatim — `integral_logMeasure_eq`, the termwise
 `abs_liouville_le_one` bound, `strideWindow_Z_pos`. -/
 theorem absXaff_le_one (a b h : ℕ) {x ω : ℕ} (hx : 2 ≤ x) (hω : 2 ≤ ω) :
     |∫ m, (ArithmeticFunction.liouville (m + b) : ℝ)
@@ -366,7 +366,7 @@ theorem absXaff_le_one (a b h : ℕ) {x ω : ℕ} (hx : 2 ≤ x) (hω : 2 ≤ ω
 (`StrideBridge.lean:540`)
 states the image sum with the UNCOLLAPSED arguments; `liouville_collapse_aff` (`:522`) rewrites each
 summand to `λ(a·m + k)·λ(a·m + k + h)` under `Finset.sum_congr` (the gate `p·k = a·rⱼ + j + 1` as
-`hk`).  The twin of `perPair_collapse_h` (`HBudget.lean:934`) with `p * k = a * r + j + 1` in
+`hk`).  The twin of `perPair_collapse_h` (`HBudget.lean:914`) with `p * k = a * r + j + 1` in
 place of `p ∣ r + j + 1`. -/
 theorem perPair_collapse_aff_collapsed {x ω : ℕ} (a h p j r k : ℕ) (hp : 1 ≤ p)
     (hr : r ≤ x / ω) (hk : p * k = a * r + j + 1) {Z : ℝ} (hZ : 0 < Z) :
@@ -407,7 +407,7 @@ theorem perPair_collapse_aff_collapsed {x ω : ℕ} (a h p j r k : ℕ) (hp : 1 
     _ = 2 * (r : ℝ) / (p : ℝ) ^ 2 / Z := by ring
 
 /-- **F4-R3b (class C) — THE PER-PAIR BOUND AT STRIDE `a`.**  The twin of `perPair_bound_h`
-(`HBudget.lean:974`) with the SAME right side.  Chain: `perPair_collapse_aff_collapsed` (dilation
+(`HBudget.lean:954`) with the SAME right side.  Chain: `perPair_collapse_aff_collapsed` (dilation
 defect `2r/p²/Z ≤ 2/(pZ)` since `r < p`); `dilated_window_stability` (`DilationStability.lean:178`)
 at `g m := λ(a·m + k)·λ(a·m + k + h)` (swap defect `(2·log p + 6)/Z`, divided by `p`); the base
 window sum `÷ Z` is `∫ g dμ = shiftCorrAff a x ω k h` (`integral_logMeasure_eq`,
@@ -562,9 +562,9 @@ theorem perPair_bound_aff {x ω : ℕ} (a b h H : ℕ) (hx : 2 ≤ x) (hω : 2 �
 
 /-! ## F4-R4 — the F-bridge integral unfolded, and the per-term bound -/
 
-/-- **F4-R4a (class C) — `IF_unfold_h` (`HBudget.lean:1076`) at the affine forms.**  The pointwise
+/-- **F4-R4a (class C) — `IF_unfold_h` (`HBudget.lean:1056`) at the affine forms.**  The pointwise
 half is landed (`fBridgeF_aff_liouville_apply`, `StrideBridge.lean:453`: the gate AND the class
-filter in one `if`); then `IF_unfold_h`'s own script (`HBudget.lean:1076-1111`) at `m = a·n`:
+filter in one `if`); then `IF_unfold_h`'s own script (`HBudget.lean:1056-1091`) at `m = a·n`:
 `integral_logMeasureAff` (unconditional) + `integral_logMeasure_eq` (unconditional) +
 `Finset.sum_comm` twice.  ⛔ NOT `integral_finsetSum` via `integrable_of_finiteSupport _`: that
 route also demands `[IsFiniteMeasure (logMeasureAff a x ω)]`, which the `FiniteSupport` instance
@@ -619,9 +619,9 @@ theorem IF_unfold_aff (a b h : ℕ) (eps : ℚ) (H : ℕ) {x ω : ℕ} :
   rw [Finset.mul_sum]
 
 /-- **F4-R4b (class C) — THE PER-TERM BOUND AT THE AFFINE FORMS.**  The twin of `per_term_h`
-(`HBudget.lean:1120`) with THREE branches: the class filter fails (both sides `0`: `if_neg` on the
+(`HBudget.lean:1100`) with THREE branches: the class filter fails (both sides `0`: `if_neg` on the
 gate-conjunction via `hfilt` zeroes the INTEGRAND pointwise, then `MeasureTheory.integral_zero`
-closes `∫ 0` — as `per_term_h`, `HBudget.lean:1156-1159`; the RHS `if`s collapse by `if_neg
+closes `∫ 0` — as `per_term_h`, `HBudget.lean:1136-1139`; the RHS `if`s collapse by `if_neg
 hfilt`; v1.1, verdict A5); the boundary `H ≤ j + p·h` (the window product is junk-zero, the whole
 `(1/p)·X_aff` is lost); the interior (`integral_logMeasureAff`, `gate_residue_aff` for the class
 `rⱼ`, `integral_logMeasure_eq`, the class sum, `perPair_bound_aff`, `hkH` from `r < p ≤ H`).
@@ -733,9 +733,9 @@ theorem per_term_aff (a b h : ℕ) (hh : 0 < h) (ha : 1 ≤ a) (hblt : b < a) (e
 
 set_option maxHeartbeats 1600000 in
 -- The budget aggregation is a single large elaboration, as at the landed
--- `HBudget.lean:1515` (`hbudget_holds_h`); the ceiling here is that
+-- `HBudget.lean:1495` (`hbudget_holds_h`); the ceiling here is that
 -- declaration's, unchanged.
-/-- **F4-R5 (class C, THE CAPSTONE) — `hbudget_holds_h` (`HBudget.lean:1515`) at the affine
+/-- **F4-R5 (class C, THE CAPSTONE) — `hbudget_holds_h` (`HBudget.lean:1495`) at the affine
 forms.**  The error budget with the main term pinned at the literal `(H/a)/p` per prime (R5's OWN
 form: the consumer `StrideBridge.lean:591` carries `H/a` OUTSIDE the sum, and R6a's `hSPH` bridges
 the two spellings — v1.1, verdict A8(iii)).  THE FIVE SLICES (module
@@ -1331,7 +1331,7 @@ theorem consumability_probe_aff (a b h : ℕ) (ha : 0 < a) (eps : ℚ) (H : ℕ)
   intro δ hδ hseed
   exact fBridge_of_singleCorr_aff' eps H a b h ha hlog hcM hmert HRED hδ hseed
 
-/-- **F4-R6d (class A) — THE CAPSTONE COMPOSED: `hreduce_holds_final_h` (`HBudget.lean:1579`) at the
+/-- **F4-R6d (class A) — THE CAPSTONE COMPOSED: `hreduce_holds_final_h` (`HBudget.lean:1559`) at the
 affine forms.**  `obtain ⟨c, hc, hcge, H₀, hbud⟩ := hbudget_holds_aff;
 refine ⟨c, hc, hcge, H₀, ?_⟩` (the
 `1/4 ≤ c` carry FORWARDED, as `HeadPinLeavesH.lean:89-90`), then `hreduce_holds_aff` at the

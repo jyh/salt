@@ -1160,7 +1160,7 @@ open scoped ENNReal NNReal BigOperators
 open ArithmeticFunction
 set_option maxHeartbeats 1600000 in
 -- The replayed budget aggregation (∫F unfold + three window totals + double-sum
--- reduction) is a large single elaboration, as at the landed `HBudget.lean:440`;
+-- reduction) is a large single elaboration, as at the landed `HBudget.lean:420`;
 -- the ceiling here is that declaration's, unchanged.
 open private window_Z_pos absX_le_one window_sum_inv_sq IF_unfold per_term boundary_card_le from
   Salt.Entropy.Chowla.HBudget in

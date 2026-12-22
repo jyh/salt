@@ -885,9 +885,9 @@ another hit, so the census gets one file harder to read each time somebody does 
     ⚠️ WITHOUT the trailing whitespace class that pattern returns 4 — `defeq`, `definition`,
     `definitionally`, `defect`: ENGLISH PROSE AT COLUMN 0.  The word boundary is load-bearing.)
 
-⛔ AND THE BYTE-IDENTITY CLAIM CARRIES ONE NAMED EXCEPTION — 15/16, NOT 16/16.  `HBudget:1406`
+⛔ AND THE BYTE-IDENTITY CLAIM CARRIES ONE NAMED EXCEPTION — 15/16, NOT 16/16.  `HBudget:1386`
 spells the shifted offset `(j + p * h) : ℝ)` with a BARE `p`, because it faithfully mirrors the
-FROZEN `(j + p) : ℝ)` at `HBudget:664`.  ⇒ THE FROZEN SIDE WAS NEVER BYTE-UNIFORM EITHER: this
+FROZEN `(j + p) : ℝ)` at `HBudget:644`.  ⇒ THE FROZEN SIDE WAS NEVER BYTE-UNIFORM EITHER: this
 file holds 14 of `(j + (p : ℕ)) : ℝ)` and 1 of `(j + p) : ℝ)`.  The port was right to mirror the
 spelling it found rather than normalise it — but every "byte-identical across N files" sentence
 in this wave, including the ones above, was asserted about a population NOBODY HAD CHECKED FOR

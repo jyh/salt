@@ -244,7 +244,7 @@ theorem subWindowSup_mono_length (a : ℕ → ℂ) {L ℓ : ℕ} (h : L ≤ ℓ)
   subWindowSup_le (fun _K hK => le_subWindowSup a ℓ n β (le_trans hK h))
 
 /-- **THE BLOCK-LENGTH DRIFT BOUND** — the twin of `M4Abel.abs_mul_window_le_of_arcDen`
-(`M4Abel:238`) read at the *block* length rather than the window length.
+(`M4Abel:228`) read at the *block* length rather than the window length.
 
 At the tight major-arc radius `|θ| ≤ arcDen/(qH)`, a block of length `≤ ℓ` with
 `arcDen·ℓ ≤ q·H` drifts by at most `1` — the phase turns through `O(1)` radians on the block,

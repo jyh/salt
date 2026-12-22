@@ -13,7 +13,7 @@ corollaries of their bases' shared proofs (below).
 ⟦WHY THE BODIES ARE REPLAYED, AGAIN⟧  `HeadPinLeaves.lean:30-37` is standing law: the
 constant occurs ANTITONICALLY in every pinned `∃`-leaf, so no consequence of the landed form
 recovers the witness; the only route is to re-run the proof with the numeral kept.
-`hbudget_holds_h` (`HBudget.lean:1515`) draws its `c` from the UNPINNED
+`hbudget_holds_h` (`HBudget.lean:1495`) draws its `c` from the UNPINNED
 `primeWindow_sum_inv_ge`, so `1/4 ≤ cE` is unobtainable by weakening — `hbudget_holds_h_bounded`
 reads `primeWindow_sum_inv_ge_bounded` instead and re-emits the conjunct, exactly as
 `hbudget_holds_bounded` does for `h = 1`.  Since O13-e (2026-11-14) it does so by calling the

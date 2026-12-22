@@ -8,7 +8,7 @@ Wave A landed `2095863e`.
 
 **K1 — `ε²·h ≤ 1` IS WRONG AT EQUALITY. THE CONSTRAINT IS STRICT: `ε²·h < 1`.**
 ⛔⛔ **SUPERSEDED 2026-08-21 BY §14 — K1 IS TRUE AND NO LONGER THE OPERATIVE BINDER.** The gate the
-tree actually enforces is **`hεh' : ε·h ≤ c/(32·log 4)`** (`hT3`, `HBudget.lean:606-624`) — LINEAR
+tree actually enforces is **`hεh' : ε·h ≤ c/(32·log 4)`** (`hT3`, `HBudget.lean:586-604`) — LINEAR
 in `ε·h`. With `heps1 : ε ≤ 1/2` the new gate IMPLIES `ε²h < 1`, so **K1 is a CONSEQUENCE, not a
 hypothesis.** *Its strictness witness (`ε²=1/4, H=1996, h=4`, prime `499`, `499·4 = H`) survives and
 changes role: it is why the RAMP is a ramp, not why a BINDER is strict.* **Read §14 before using K1.**
@@ -219,7 +219,7 @@ different wave, and it would need `cM'` measured before it could be scoped.**
   `hmert` (node D3) applies verbatim.*
   ⛔⛔ **§12's "ONE CHANGE" IS WITHDRAWN — see §13/§14. The `1/2` is NOT a mass ratio; it is
   `1 − 2·(error budget)`, and putting the ramp factor there leaves ZERO SLACK and fails to reduce to
-  the `h = 1` object (0.9998, not 1/2).** ⭐ **THE ACTUAL JOB: `hT3` (`HBudget.lean:606-624`, the
+  the `h = 1` object (0.9998, not 1/2).** ⭐ **THE ACTUAL JOB: `hT3` (`HBudget.lean:586-604`, the
   boundary slice) RE-PROVED WITH THE FACTOR `h`, under `hεh'`.** The ramp deficit was ALWAYS a line
   item in the landed budget — `card 𝒫_H · h · |X| ≤ (1/16)·SP·H·ε` — and it scales exactly linearly
   in `h`. **NO new constant, NO `hreduce` surgery, the `1/2` untouched.** ⛔⛔ **AND THE SCOPE SENTENCE THAT STOOD HERE IS WITHDRAWN — IT UNDERSTATED B-5 BY ~TWO ORDERS.**
@@ -678,7 +678,7 @@ Disposition: **B-5 HELD**, B-1…B-4 CLEAR and proceeding.)*
   table showed `0.5` vs `1.0` at `a = 0` and I called it "a looseness". It was a NORMALIZATION
   MISMATCH, and I inherited it into §12 one section later.*
 - ⛔⛔ **THE RAMP WAS ALREADY A LINE ITEM IN THE LANDED BUDGET AND §12 NEVER OPENED THE FILE.**
-  `HBudget.lean:606-624` — **`hT3`, the boundary slice, IS the ramp deficit at `h = 1`**, and it
+  `HBudget.lean:586-604` — **`hT3`, the boundary slice, IS the ramp deficit at `h = 1`**, and it
   scales **exactly linearly in `h`**. The h-analogue needs **NO new constant in `hreduce`**: it
   needs `hT3` re-proved with the factor `h`. ⇒ ***§12's threshold is IN THE WRONG VARIABLE: the
   gate is `ε·h ≤ c/(32·log 4)` — LINEAR in `ε·h`, not `ε²·h`.***
@@ -734,7 +734,7 @@ numbering is UNVERIFIED.
 
 
 ### 14.1 THE h-GATE, DERIVED HERE RATHER THAN TAKEN
-`hT3` (`HBudget.lean:606-624`) is the boundary slice, and its landed chain is fully visible:
+`hT3` (`HBudget.lean:586-604`) is the boundary slice, and its landed chain is fully visible:
 ```
   card 𝒫_H · |X|  ≤  card 𝒫_H                                   (|X| ≤ 1)
                   ≤  (2 log 4)·(ε²H / log H)                     (hcard, the PNT window count)
@@ -767,7 +767,7 @@ it is no longer the reason a BINDER is strict.**
 ### 14.3 CHANGES TO §0/K1 AND §2 (the shape edits this forces)
 - **§0/K1:** the sentence *"every object carries `hεh : ε²h < 1`, acquired at `h211_h`"* is
   **SUPERSEDED**. The operative binder is **`hεh' : (ε:ℝ)·h ≤ c/(32·Real.log 4)`**, acquired where
-  `heps_small` is today (`HBudget.lean:454`, `:711`; the spine's `hepsc` at `HloExport.lean:224`).
+  `heps_small` is today (`HBudget.lean:434`, `:711`; the spine's `hepsc` at `HloExport.lean:224`).
   ⛔ **This is the `c`-parameterised gate, so the binder now CARRIES `c` — a node that acquires
   `hεh'` must also name which `c`.** *That is new coupling and it is the price of the correct
   variable.*
@@ -856,12 +856,12 @@ freedom as the cone's.
 
 ### TWO THINGS §14 SHOULD HAVE SAID
 1. ⛔ **THE 1/16 BUDGET LINE SURVIVES AT EXACTLY ZERO MARGIN:** `1/8 + 1/16 + 1/16 = 1/4`, closed by
-   `linarith` at `HBudget.lean:699`. **There is no slack anywhere in that sum** — which is why the
+   `linarith` at `HBudget.lean:679`. **There is no slack anywhere in that sum** — which is why the
    `hT1`/`hT3` rebalance above is a *reallocation*, not a saving, and why any future term added to
    that ladder breaks it. §14 asserted "no new constant" without ever stating the margin was zero.
 2. ⭐⭐ **THE DEMOTION QUIETLY DEFUSES §10's FATAL 3, AND THAT IS THE STRONGEST THING IT BUYS.**
    Fatal 3 was *"K1 acquires `hεh` at `h211_h`, and `h211_h` has ZERO hits"*. **Under §14 the binder
-   is a REGIME GATE acquired where `heps_small` already lives (`HBudget.lean:454`/`:711`,
+   is a REGIME GATE acquired where `heps_small` already lives (`HBudget.lean:434`/`:711`,
    `HloExport.lean:224`) — not a producer output.** ⇒ **The missing producer stops being a
    contradiction; §11/§12's whole K4-vs-K1 fight is dissolved by changing the variable, not by
    resolving the fight.** *I spent two sections litigating which of K1/K4 was wrong. The answer was
