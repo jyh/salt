@@ -35,10 +35,15 @@ that never names a landed terminal. Its regime comes from the flat builder
 `chowlaRegimeFlat_exists_param_head_xceil` at `ε = 1/2` and `H₋ = flatDesignBase A`
 (`ksarm_regime_free`); its other constants are numerals. No Liouville sum and no L-function is read.
 
-The same cushion stands in sixteen more theorems: `logChowla2_ineffective_v6`, `_v6_csarm`,
+The same cushion stands in sixteen more terminals: `logChowla2_ineffective_v6`, `_v6_csarm`,
 `_v6_T0arm`, `_v7`, `_v7_g0`, `_v7_of_ksarm`, and the ten `_of_standoff` and `_of_sevenEighths`
-forms of the first five. Each of the sixteen already has its own `_isFree` in `RiderWitnesses.lean`
-or `RiderWitnessesSteps.lean`; the three here had none.
+forms of the first five. Three supply lemmas put it on a `Kvt` of their own as well:
+`cofkR_cofactorSupply_L_gk`, `cofkL_cofactorSupply_L_gk_of_bulk`, `cofkL_cofactorSupply_L_gk_flat`.
+Each of the nineteen already has its own `_isFree` in `RiderWitnesses.lean` or
+`RiderWitnessesSteps.lean`; the three here had none. The sixteen terminals' witnesses do not go
+through the cushion: they take `Ks = e^(-101)` against the rider `e^(-100) ≤ Ks`. A repair of that
+rider alone leaves the cushion where it is, and `ksarm_cushion_false_const` does not depend on
+which statement the cushion sits in.
 
 What this does not say: no proof of a landed terminal is wrong. `logChowla2_v7_rated` carries the
 window bound at one regime in its CONCLUSION, with no cushion on a constant of its own; it is the
