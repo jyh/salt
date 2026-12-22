@@ -30,7 +30,7 @@ file.
 2. **§2 BUDGET** (`mmu1Chi_rate_of_pinned`) — the mirror of `mmu1_shift_decay` +
    `mmuRate_smoothed`, at the PINNED parameters
    `L = log x`, `s = L^{1/10}`, `T = e^s`, `c = 1 + 1/L`, `H = 2x`,
-   `σ₀ = 1 − shWidth c₅ H`, `shWidth c₅ H = c₅/((log H)^{3/4}(log log H)⁶)`.
+   `σ₀ = 1 − pinW c₅ H`, `pinW c₅ H = c₅/((log H)^{3/4}(log log H)⁶)`.
    The `(log log H)⁶ = 4 + 2` is the sharp width's own price, re-read after the `q`-gate is
    spent: `q ≤ (log x)^{12}` turns `(log q + 1)² ≤ 169 (log log H)²` (§4), which is exactly
    the two extra loglogs.  The three edge terms are absorbed by `Salt.SW.pow_exp_absorb`, and

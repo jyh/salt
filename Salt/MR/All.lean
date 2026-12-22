@@ -2947,8 +2947,8 @@ open Salt.Tactic in
 -- its DYADIC window to the WIDE window Route III's dissection walks (`⌊k/d⌋`, `d ≤ D`).  The stack
 -- is `caseA_slice2`'s three layers with the bottom one swapped for
 -- `SPartStation.center_halasz_supply_wide`; the two named obstacles were (1) THE SEVENTH PRIVATE
--- CLONE — `centerErrorGradeWide` and its numerals are `private` in `SPartStation`, re-derived here
--- under `_wd` (~145 ln, the house's transplant convention); and (2) THE X₀ HOIST — the wide supply's
+-- CLONE — `center_error_grade_wide` and its numerals were private in `SPartStation`, re-derived
+-- under `_wd`, and now live in `Salt.MR.CenterGrade`; and (2) THE X₀ HOIST — the wide supply's
 -- `∃X₀` sits UNDER the datum, while the consumer binds the damping parameter `x` over the CONTINUUM
 -- `[0,1]`, so a finite-max hoist is unavailable.  The route taken is BOUNDS-UNIFORM: the landed
 -- witness `max (max (XA+1) XB) (e^8)` is built from two already-datum-hoisted sources and mentions
@@ -9244,7 +9244,7 @@ through `s15_sel''_L_witness_flat`, `s15_sel''_L_gk_witness_flat`, `flat_blk_lin
 `s15_sel''_L_gk_witness_flat_wide`, `flatDoorM_bfloor_bump` and both bumped selectors; the landed
 lane is `c = 1` and the `h` lane is `c = h`.  The shift enters in exactly three places — the
 `ε`-floor as `c`, the `δ₀`-pin as `c²`, the `ρ`-charge as `2·log c` — and the `Cg` bump is
-re-routed through `flatDoorM_ge_pow355` (81 orders) because the landed `bfloorConst` has ZERO
+re-routed through `flatDoorM_ge_pow355` (81 orders) because `flatDoorM_ge_bfloorConst` has ZERO
 slack and cannot carry a `c²`.
 ⛔ NOT here: wave H2 (the six hops, the two suppliers and their two capstones); the explicit
 `h`-general large-spectrum count constant (H1's step 0 measured `Kc ≤ 2^539` FITS at `h` with

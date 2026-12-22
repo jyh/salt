@@ -54,9 +54,9 @@ The `hhead` binder awaited Part 1's H-EXIT (since: `prop21_unconditional_clean`,
   written before Part 1's H-EXIT landed).
 * `T1_decay_fgJ` — the fgJ-instantiated `T1_pointwise_decay`, likewise conditional.
 
-**fgJ-instantiation architecture note (freeze, verified at dispatch).**  `ball_decay`
+**fgJ-instantiation architecture note (freeze, verified at dispatch).**  `halasz_ball_decay`
 is applied with its `f`-slot = `fgJ f t₀ y Y` (the seam's windowed–twisted `f`),
-1-bounded via `norm_fgJ_le` (non-multiplicative — but `ball_decay` needs only
+1-bounded via `norm_fgJ_le` (non-multiplicative — but `halasz_ball_decay` needs only
 1-boundedness, so it type-checks), and its `g`-slot = the center character
 `costwist t` (1-bounded via `norm_costwist_le`).  The squared distance is, since J0,
 `M = M_range (fgJ f t₀ y Y) X T` (was the center value).  The analytic `hhead`/`htail`/`hsplit`

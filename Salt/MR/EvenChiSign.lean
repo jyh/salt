@@ -17,7 +17,7 @@ principal character, and compatible with the fibre swap that the cyclotomic asse
 * `e4a_signOf` and its API — `_one`, `_cast`, `_mul`, `_eq_one_or_neg_one`, `_trichotomy`.
 * `e4a_dirichletReal_values` — the trichotomy `χ a = 1 ∨ χ a = −1 ∨ χ a = 0`, FREE at
   `[NeZero q]`; this is what makes `IsQuadratic` cost nothing for a real character.
-* `e4a_signOf_sum_eq_zero` — `∑ signOf = 0` at `χ ≠ 1`, the integer form of the R1 amendment.
+* `e4a_signOf_sum_eq_zero` — `∑ e4a_signOf = 0` at `χ ≠ 1`, the integer form of R1.
 * `e4a_card_eq_of_sum_zero` — a `{0,±1}`-valued sum vanishing forces the `+1` and `−1` fibres
   to have EQUAL CARDINALITY.  That equality is what cancels the signs in the η product.
 * `e4a_char_vanishes_off_units` / `e4a_prod_restrict_coprime` — the character is supported on

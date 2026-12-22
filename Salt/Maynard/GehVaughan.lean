@@ -29,8 +29,8 @@ bounded by `C x/(log x)^A`.  It is the Λ-side twin of `HasLevel`.
 Vaughan's identity (`Salt.LS.vaughan`) gives, for `n > V`,
 `Λ n = P₁ n − P₂ n + P₃ n` with each `Pᵢ` a Dirichlet convolution:
 
-* `P₁ = dconv (μ·1_{≤U}) log`      (Type I₁, `vaughanA₁`/`vaughanB₁`);
-* `P₂ = dconv (typeICoeff U V) 1`  (Type I₂, `vaughanA₂`, via `sigma2_inner`);
+* `P₁ = dconv (μ·1_{≤U}) log`      (Type I₁, `vaughanA₁` and `Real.log`, `vP1_eq_dconv`);
+* `P₂ = dconv (typeICoeff U V) 1`  (Type I₂, `Salt.LS.typeICoeff`, via `vP2`);
 * `P₃ = dconv (μ·1_{>U}) (typeIIData V)` (Type II, `vaughanA₃`).
 
 Writing `Ecorr = Λ − P₁ + P₂ − P₃` (supported on `n ≤ V`, since Vaughan kills it

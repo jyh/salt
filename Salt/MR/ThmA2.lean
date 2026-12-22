@@ -59,7 +59,7 @@ box, so the dichotomy is exhaustive:
   its `hSup` binder is supplied by `SPartStation.seam_ball_leg_station_M_gen` at the
   centre `v₀` (⚠ **the T3 gap**: the station minimises the `t₀`-SHIFTED datum, so the
   witness gives NO `hMcap` at `v₀` — that cap is carried as an in-statement, conditional
-  hypothesis `A2Frame.station_cap`, exactly as ⟦AMENDMENT B⟧ flagged).
+  hypothesis `hMcap` (`ThmA2Rows.a2_station_supply_pointwise`), as ⟦AMENDMENT B⟧ flagged).
 
 ## The bookkeeping (⟦AMENDMENT F⟧'s residuals)
 
@@ -87,7 +87,7 @@ the seam row's `X_d ≍ X` needs; full-bundle satisfiability is NOT claimed.
 
 `T₀` below is ALWAYS `seamT0 X = (log X)^{1/45}` (never MRT's set `𝒯₀`, never the contour
 height `(log X)²`); `N` is the coefficient cutoff and `K` the Perron dyadic depth (the
-spine's rename); the two `(1/16)`-caps are named apart (`row_cap` vs `station_cap`).
+spine's rename); the two `(1/16)`-caps are kept apart (`a2_row_cap_of_not_capFreeFloor`, `hMcap`).
 -/
 
 noncomputable section

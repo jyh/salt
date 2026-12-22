@@ -414,7 +414,7 @@ Fubini/Tonelli assembly — the same bookkeeping the landed `k = 2` proof perfor
 (`marginal₁_integrableOn` + `simplex_swap`), one dimension up:
 
 1. **Outer integration of each slice bound** (`J_{m,3} ≤ log 3 · W_m`, where
-   `W_m := ∭ w_m·F²` with `t_m` innermost): integrate `sliceCS_m3` over the outer
+   `W_m := ∭ w_m·F²` with `t_m` innermost): integrate `sliceCS₁₃`–`sliceCS₃₃` over the outer
    `2`-simplex with `integral_mono_of_nonneg`, whose dominating side needs the
    `k = 3` marginal-integrability lemma — the `3`-D analogue of the landed private
    `marginal₁_integrableOn`: a `2`-fold-nested marginal of the compact-simplex

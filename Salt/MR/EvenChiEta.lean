@@ -498,7 +498,7 @@ theorem e4a_eta_norm {q : ℕ} [NeZero q] (χ : DirichletCharacter ℝ q) :
 
 Four moves, each already built: the sine bridge factor-by-factor · the units↔`Ioo` transport
 (the weight is `1` off the coprimes because `χ` vanishes there) · the exponent at a unit is
-`−signOf` · and the fibre split by the sign.  `norm_sub_rev` absorbs `1 − ζ^v` vs `ζ^v − 1`,
+`−e4a_signOf` · and the fibre split by the sign. `norm_sub_rev` absorbs `1 − ζ^v` vs `ζ^v − 1`,
 so NO sign bookkeeping is needed anywhere — working in norms kills it. -/
 
 /-- The ruled statement's real product is `‖η‖⁻¹`: at `hq : 1 < q` and exponents `e` with

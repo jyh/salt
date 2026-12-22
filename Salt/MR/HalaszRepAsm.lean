@@ -96,8 +96,8 @@ lemma restrictAbove_norm_le {g : ℕ → ℂ} {y : ℝ} (hg : ∀ p, p.Prime →
 
 /-! ### The split product law `ellLin g = ellLin (below) ⍟ ellLin (above)` -/
 
-/-- **The split, `ArithmeticFunction`-ring form.**  `toAF (ellLin g)` factors as the
-Dirichlet product of the below/above linearized twists.  Both sides are multiplicative
+/-- **The split, `ArithmeticFunction`-ring form.**  `toArithmeticFunction (ellLin g)` factors
+as the Dirichlet product of the below/above linearized twists.  Both sides are multiplicative
 (`isMult_ellLin`); on a prime power `p^i` the local convolution telescopes to the single
 matching term (`i = 0 → 1`, `i = 1 → g p` by the partition, `i ≥ 2 → 0` by squarefree
 support and, at `i = 2`, the cutoff disjointness). -/

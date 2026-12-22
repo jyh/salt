@@ -25,7 +25,7 @@ Abel-sum `Σ_{d≤z} μ(d)·(log d/d)` against `M_μ(t) = Σ_{n≤t} μ(n)` with
 `f(t) = log t/t`, `f'(t) = (1 − log t)/t²`
 (`sum_mul_eq_sub_integral_mul₀'`, mirroring `Salt.SW.MoebiusRateSharp`):
 `S(z) = (log z/z)·M_μ(z) − ∫_{Ioc 1 z} f'(t)·M_μ(⌊t⌋)`.
-With `mmuRate` at `A = 3` (`|M_μ| ≤ C₃·t/(log t)³`): the boundary is `≤ C₃/(log z)² ≤ C₃`,
+With `mmuRate_holds` at `A = 3` (`|M_μ| ≤ C₃·t/(log t)³`): the boundary is `≤ C₃/(log z)² ≤ C₃`,
 and the integrand is dominated by `8C₃/(t log²t)` (integrable, `Salt.SW`'s reused tail
 `integral_inv_tlogsq_Ioi'`), so `∫_{Ioi 1}|φ|` is a finite constant. The small window
 `z < max(x₀,3)` folds in via the crude harmonic bound `Σ (log d)/d ≤ log z·(1+log z)`.
@@ -90,7 +90,7 @@ private theorem hf_int_aux_log :
 noncomputable def logDivPhi (t : ℝ) : ℝ :=
   deriv (fun x : ℝ => Real.log x / x) t * ∑ k ∈ Finset.Icc 0 ⌊t⌋₊, ((moebius k : ℤ) : ℝ)
 
-/-- The pointwise bound `‖φ t‖ ≤ 8C₃/(t log²t)` for `t ≥ max(x₀,3)`, from `mmuRate` at
+/-- The pointwise bound `‖φ t‖ ≤ 8C₃/(t log²t)` for `t ≥ max(x₀,3)`, from `mmuRate_holds` at
 `A = 3`. Extra `log t` (vs the `x⁻¹` case) is absorbed: `|f'(t)| ≤ log t/t²`. -/
 theorem norm_logDivPhi_le {C₃ : ℝ} {x₀ : ℕ} (hC₃ : 0 < C₃)
     (hb₃ : ∀ y : ℕ, x₀ ≤ y → |Mmu y| ≤ C₃ * y / (Real.log y) ^ (3 : ℝ))
@@ -151,7 +151,7 @@ theorem norm_logDivPhi_le {C₃ : ℝ} {x₀ : ℕ} (hC₃ : 0 < C₃)
 
 /-! ## The `bigO` domination and integrability on `(1, ∞)` -/
 
-/-- `φ = O(1/(t log²t))` (from `mmuRate` at `A = 3`), feeding the Abel integrability. -/
+/-- `φ = O(1/(t log²t))` (from `mmuRate_holds` at `A = 3`), feeding the Abel integrability. -/
 theorem logDivSummand_isBigO :
     (fun t : ℝ => deriv (fun x : ℝ => Real.log x / x) t
         * ∑ k ∈ Finset.Icc 0 ⌊t⌋₊, ((moebius k : ℤ) : ℝ))
@@ -201,7 +201,7 @@ private theorem hsum_aux_log (n : ℕ) :
 
 /-- **The log-weighted Möbius constant.** `∃ C > 0, ∀ z ≥ 1, |Σ_{d≤z} (μ(d)/d)·log d| ≤ C`.
 The load-bearing prerequisite of the sharp Barban–Vehov cancellation. Route: the finite Abel
-identity `S(z) = (log z/z)·M_μ(z) − ∫_{Ioc 1 z} φ`, `mmuRate` at `A = 3` for the boundary
+identity `S(z) = (log z/z)·M_μ(z) − ∫_{Ioc 1 z} φ`, `mmuRate_holds` at `A = 3` for the boundary
 `≤ C₃` and the finite tail `∫_{Ioi 1}|φ|`, and a crude harmonic bound on the small window. -/
 theorem abs_sum_moebius_div_mul_log_le :
     ∃ C, 0 < C ∧ ∀ z : ℕ, 1 ≤ z →

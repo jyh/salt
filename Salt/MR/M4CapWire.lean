@@ -96,7 +96,7 @@ alongside the existing five (`DoorFuseFrame`, `DoorRowZeroBase`, `DoorBandBase`,
 the `DoorCapBase` family and with `t₁` pinned to `fun _ _ => 0` (the door pin — `t₁` occurs
 nowhere else in the fused statement, so the binder simply leaves).  Five constants join `Ct`
 in the leading existential: `Cq, cs, T₀, Kq, Ks`, the capstone's own, because four bundle
-fields mention them (`Cq_gate`, `gate`, `T₀_Tann`, `floor3`, `floor4`).
+fields mention them (`Cq_gate`, `gate`, `T0_Tann`, `floor3`, `floor4`).
 -/
 
 noncomputable section

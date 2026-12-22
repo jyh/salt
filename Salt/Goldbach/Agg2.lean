@@ -15,7 +15,7 @@ remainder `≤ N/(log N)^{10}`) folds — through the block decomposition of the
 (`goldSwitchSieveW_siftedSum_eq_sum_blocks`), the per-block sharp keystone
 (`gold_block_switch_upper_B_W`), and the `rfl` W/maxDepth factorings — into the exact `mainA3`
 shape.  The Λ-carrier bridge `hbridge` stays a hypothesis (G-ASM supplies it at
-`LHS := goldTriplePrimeSum`).
+`LHS := goldTriplePrimeSumW`).
 
 ## Why the W route (an architectural note for the house — see the report)
 
@@ -137,12 +137,12 @@ example (N z y Q Ps w' : ℕ) (QR : ℝ) (Dlev : ℕ)
 /-! ## 3. The G-ASM byte-lock — the complete remaining interface
 
 With `gold_mainA3_of_block_remainders_W` (§1) landed, the A₃ carrier bundle
-`gold_a12_hA3 : ∃ x₁, ∀ N ≥ x₁, goldTriplePrimeSum … ≤ M3ᴺ` reduces to the following, all at the
+`gold_hA3_bundle` (`goldTriplePrimeSumW … ≤ M3G N`, `Asm5.lean`) reduces to the following, at the
 operating witnesses (`z := opZ N`, `y := opY N`, `Ps := goldOpPs N`, `Q := opQ`, `Dlev := opD N`,
 `ε := opEps`, `ε₀ := (N : ℝ)`, `a := gold_op_residue`, `QR := opQ`):
 
-1. **The Λ-bridge `hbridge`** — `goldTriplePrimeSum … ≤ log N · (goldSwitchSieveW …).siftedSum`
-   (`LHS := goldTriplePrimeSum`).  G-SW's byte-lock; NOT this arc's.  NOTE the sieve is the
+1. **The Λ-bridge `hbridge`** — `goldTriplePrimeSumW … ≤ log N · (goldSwitchSieveW …).siftedSum`
+   (`LHS := goldTriplePrimeSumW`).  G-SW's byte-lock; NOT this arc's.  NOTE the sieve is the
    **W-switch** `goldSwitchSieveW` (residue `crtClassG`), not the non-W `goldSwitchSieve` of the
    vestigial `gold_mainA3_of_hBVswitch`.
 2. **The general-`a` A₁ re-instantiation** (G-OMEGA byte-lock) — `gold_a12_hA1` is hardcoded to

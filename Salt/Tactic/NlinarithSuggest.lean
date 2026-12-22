@@ -131,8 +131,8 @@ def productsTagged (pre : Array (Expr × Prov)) : MetaM (List (Expr × Prov)) :=
           out := out.push (e, Prov.prod i j)
   return out.toList
 
-/-- The base hypotheses and printable facts behind a set of used tags; `goalUsed` says whether the
-negated goal was a product factor (then L2 is withheld). -/
+/-- The base hypotheses and printable facts behind used tags; `goalUsedAsFactor` says whether
+the negated goal was a product factor (then L2 is withheld). -/
 structure Used where
   hyps : Array FVarId := #[]
   terms : Array Nat := #[]

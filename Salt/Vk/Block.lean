@@ -116,7 +116,7 @@ theorem vk_shift_average {Y : ℕ} (S : ℂ) (T : Fin Y → ℂ) (B : ℝ)
 
 /-- **The shift → orbit reduction.**  The polynomial-phase block sum `S` is controlled by the
 average of `genFun` norms at the `Y` orbit points (shifts `y = 1..Y`), up to the shift
-boundary `2Y`: `Y·‖S‖ ≤ ∑_y ‖genFun(orbitPoint(y+1))‖ + Y·(2Y)`.  Combines the landed
+boundary `2Y`: `Y·‖S‖ ≤ ∑_y ‖genFun(vkOrbitPoint(y+1))‖ + Y·(2Y)`.  Combines the landed
 `sum_Ioc_shift_boundary` (R2), the orbit bridge `norm_vk_shift_sum`, and `vk_shift_average`. -/
 theorem vk_shift_to_orbit (k P' Y : ℕ) (c : ℕ → ℝ) (hYP' : Y ≤ P') :
     (Y : ℝ) * ‖∑ n ∈ Finset.Ioc (0 : ℤ) (P' : ℤ),

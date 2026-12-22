@@ -977,7 +977,7 @@ geometric weights.  **Measured: 20+ consumption sites for that one lemma across 
 
 ⛔⛔ **THREE CLAIMS, THREE BEATS, ALL ONE LINK TOO EARLY — AND ALL MINE:**
 1. *"the door has NO PRODUCER"* → `mrtUniformityXi_of_absWindowBound_twelve` produces it.
-2. *"the corpus lacks the ANALYTIC estimates"* → `drift_tight` / `class_sum_of_nearRatTight`.
+2. *"lacks ANALYTIC estimates"* → `norm_absWindowSum_le_drift_tight` / `class_sum_of_nearRatTight`.
 3. *"what is missing is the TERMINAL CANCELLATION"* → strata → doorChiSup → dyadic maximal.
 
 ⇒ **THE DEFECT IS IN MY METHOD, NOT IN THE CORPUS.**  Each time I read to the edge of my own

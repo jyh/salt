@@ -50,8 +50,8 @@ This file closes that gap for the first seam, in the kernel rather than in prose
 * `subWindowSup_sq_le_strata` (`M4Gauss`) — the Gauss/strata bound at `doorSievedCoeff M`,
 
 into one statement about `absWindowSum` directly.  The seam that had to line up is the
-modulus cap: `drift_tight` **produces** `(q : ℝ) ≤ arcDen B₅ H`, and `strata` **consumes**
-`(q : ℝ) ≤ W`.  Instantiating `W := arcDen B₅ H` makes the produced fact *be* the consumed
+modulus cap: `norm_absWindowSum_le_drift_tight` **produces** `(q : ℝ) ≤ arcDen B₅ H`, and
+`subWindowSup_sq_le_strata` takes `(q : ℝ) ≤ W`; setting `W := arcDen B₅ H` makes produced =
 one — so the two arcs' denominators are the same object, not merely similarly named.
 
 That is the whole content of a composition check, and it is the kind of thing that stays
@@ -63,7 +63,7 @@ namespace Salt.MR
 /-- **THE FIRST SEAM OF THE DOOR'S ROAD, KERNEL-CHECKED.**  At a tight major arc, the door's
 sieved window sum is bounded — squared — by the weighted stratum budgets, with the drift
 constant carried through.  The arc's own witness denominator `q` is shared by both halves:
-`drift_tight` hands out `(q : ℝ) ≤ arcDen B₅ H` and `strata` takes it in at `W := arcDen B₅ H`.
+`norm_absWindowSum_le_drift_tight` gives `q ≤ arcDen B₅ H`, taken in at `W := arcDen B₅ H`.
 
 ⭐ **The numerator `b` is deliberately NOT in the conclusion.**  The first draft carried
 `∃ (b : ℤ) (q : ℕ), …` and the unused-variable linter flagged `b` as unreferenced — which is a

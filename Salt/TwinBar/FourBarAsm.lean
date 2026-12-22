@@ -125,7 +125,7 @@ theorem slice_fix_lst₃ {s : ℝ} {f : ℝ → ℝ → ℝ → ℝ}
 
 Each Selberg peel is bounded by `log 4` times the region integral of its weighted square,
 via a TRIPLY-nested `integral_mono_of_nonneg` (the `three_bar` structure, one dimension up):
-the innermost mono uses the per-slice `sliceCS_m4`; the two intermediate monos use the
+the innermost mono uses `sliceCS₁₄`–`sliceCS₄₄`; the two intermediate monos use the
 node-a size-`s` marginal integrabilities; the outer mono uses node b's outer marginal; and
 the resulting iterated weighted mass is identified with the region integral by the matching
 node-b reordering. -/
