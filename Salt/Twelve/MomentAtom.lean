@@ -394,7 +394,7 @@ def PhiUpperAtom (W' : ℕ) : Prop :=
 
 /-- **P1 — the one-dimensional moment atom (card C2).**
 
-Two-sided (note the `|·|`), sharp up to the explicit `(W', a)`-constant `C`
+Two-sided (note the `|·|`), sharp up to a `(W', a)`-constant `C ≥ 0`
 (bound BEFORE `z`, preserving R-uniformity), with density `φW'/W'` (NOT
 `6/π²`-polluted).  Conditional on the narrow a=0 sharp-upper PORT-BLOCKER
 `PhiUpperAtom W'`; discharging that (i.e. `phiAtom_upper`) makes this

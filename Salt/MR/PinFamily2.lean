@@ -821,8 +821,8 @@ theorem caseAS2_absorbs_E_slot {c Cb M W C_E : ℝ} (hW : 32768 ≤ Real.log W)
   linarith
 
 /-- **The `E`-slot closes at `y₂`, for every `C_E`** (`caseAS2_absorbs_E_slot_closes`).
-`PinFamily.E_slot_pin2_closes` in `caseAS2`'s shape: the threshold on `log W` is explicit and
-grows with `C_E`, and nothing else in the CASE-A constant is `C_E`-dependent. -/
+`PinFamily.E_slot_pin2_closes` in `caseAS2`'s shape: there is a threshold `L₀ ≥ 32768` on `log W`
+(the proof's `L₀` grows with `C_E`), and nothing else in the CASE-A constant is `C_E`-dependent. -/
 theorem caseAS2_absorbs_E_slot_closes (C_E : ℝ) :
     ∃ L₀ : ℝ, 32768 ≤ L₀ ∧ ∀ c Cb M W : ℝ, L₀ ≤ Real.log W →
       gradeAbsConstC c Cb * Real.exp (-c * M)

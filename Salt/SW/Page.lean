@@ -280,9 +280,9 @@ theorem page_positivity {Q : ℕ} [NeZero Q] (χ₁ χ₂ : DirichletCharacter �
 set_option maxHeartbeats 1000000 in
 -- The 4-fold squeeze rewrites heavy `LFunction`/`logDeriv` terms at four characters and runs the
 -- distinctness algebra in one declaration; it needs more than the default heartbeat budget.
-/-- **S4c — Page's cross-modulus theorem.** There is an explicit `c₂ > 0` (`c₂ = 1/13000`) such
-that for two distinct primitive real (quadratic) Dirichlet characters `χ₁ ≠ 1` mod `q₁`,
-`χ₂ ≠ 1` mod `q₂` (distinctness packaged as `∀ (h : q₁ = q₂), h ▸ χ₁ ≠ χ₂`), the window
+/-- **S4c — Page's cross-modulus theorem.** There is a constant `c₂ > 0` (the proof takes
+`c₂ = 1/13000`) such that for two distinct primitive real (quadratic) Dirichlet characters `χ₁ ≠ 1`
+mod `q₁`, `χ₂ ≠ 1` mod `q₂` (distinctness packaged as `∀ (h : q₁ = q₂), h ▸ χ₁ ≠ χ₂`), the window
 `1 − c₂/log(4q₁q₂) ≤ β` cannot contain a real zero of **both** `L(·,χ₁)` and `L(·,χ₂)`: if `β₁`
 is one for `χ₁`, then `β₂` is not one for `χ₂`. Equivalently `min(β₁,β₂) < 1 − c₂/log(4q₁q₂)` —
 at most one exceptional modulus per range. -/

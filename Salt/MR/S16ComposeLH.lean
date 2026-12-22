@@ -1441,7 +1441,7 @@ set_option maxHeartbeats 1000000 in
 outer-scale ceiling as an exported conjunct.  **The only proof edit is the builder hop**:
 `chowlaRegimeFlat_exists_param_head_xceil` in place of `chowlaRegimeFlat_exists_param_head` —
 exactly the edit `XThread.flat_head_uniform_xceil` makes at `h = 1`.  The `h` pins ride out
-unchanged (`ε = 1/(500·h)`, `δ₀ ≥ 1/(838400·h²)`, `K ≤ 2^539`). -/
+unchanged (`ε ≥ 1/(500·h)` with proof `= 1/(500·h)`, `δ₀ ≥ 1/(838400·h²)`, `K ≤ 2^539`). -/
 theorem flat_head_uniform_xceil_h (h : ℕ) (hh : 0 < h) (hh7 : Real.log (h : ℝ) ≤ 7) :
     ∃ (ε : ℚ) (K δ₀ β : ℝ) (Hopq : ℕ), 0 < ε ∧ 0 < K ∧ K ≤ 2 ^ 539 ∧ 0 < δ₀ ∧
       1 / (500 * (h : ℚ)) ≤ ε ∧ 1 / (838400 * (h : ℝ) ^ 2) ≤ δ₀ ∧ 0 < β ∧

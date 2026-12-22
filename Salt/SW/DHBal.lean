@@ -52,7 +52,7 @@ open Finset
 
 /-- **R6 — the ZFR harvest.** For a real primitive character `χ ≠ 1` mod `q` and a
 non-real zero `ρ` of `L(·,χ)` with `9/10 ≤ Re ρ < 1`, the landed
-`zero_free_region_all` (`c₀ = 1/126848`) harvests the balance's three geometric
+`zero_free_region_all` (whose proof takes `c₀ = 1/126848`) harvests the balance's three geometric
 facts at one constant `c₀`:
 * the width lower bound `c₀/log(q(|Im ρ|+2)) ≤ 1 − Re ρ` (the `x^{1−ρ.re}` damping's
   ZFR floor — poison for `‖1−ρ‖`);

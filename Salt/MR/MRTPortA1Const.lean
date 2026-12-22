@@ -68,7 +68,7 @@ namespace Salt.MR
 /-- **E5 — A.1's whole right-hand side below a fixed constant.**
 
 Given MRT Theorem A.1 at constant `C` and any target `c > 0`, the A.1 mean square at the
-Liouville coefficient sequence sits below `c` past explicit floors in both `h` and `X`.
+Liouville coefficient sequence sits below `c` past floors `h₀, X₀ > 0` in `h` and `X`.
 
 Route: D4 bounds the left-hand side by `C · (exp(−M)·M + (loglog h)²/(log h)² +
 (log X)^(−1/50))` with `M := mrtM lamCoeff X`.  E3 at `B := 4C/c` gives `0 < M` and

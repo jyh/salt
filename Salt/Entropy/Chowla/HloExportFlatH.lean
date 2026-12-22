@@ -405,9 +405,9 @@ set_option maxHeartbeats 1000000 in
 is the landed one verbatim; the only edit is that its `obtain ⟨A, hAdefA⟩ … max A₀ (budgetAFlat)`
 and the three `have`s reading it become `intro A hA26 hAge`.
 
-The `h` pins ride out unchanged — `ε = 1/(500·h)`, `δ₀ ≥ 1/(838400·h²)` — and so does H2a word
-1(d)'s count ceiling `K ≤ 2^539`, which is the conjunct that makes the `h` lane's terminal
-stronger than its `h = 1` twin. -/
+The `h` pins ride out unchanged — `ε ≥ 1/(500·h)` (proof: `= 1/(500·h)`), `δ₀ ≥ 1/(838400·h²)` — and
+so does H2a word 1(d)'s count ceiling `K ≤ 2^539`, which is the conjunct that makes the `h` lane's
+terminal stronger than its `h = 1` twin. -/
 theorem flat_head_uniform_h (h : ℕ) (hh : 0 < h) (hh7 : Real.log (h : ℝ) ≤ 7) :
     ∃ (ε : ℚ) (K δ₀ β : ℝ) (Hopq : ℕ), 0 < ε ∧ 0 < K ∧ K ≤ 2 ^ 539 ∧ 0 < δ₀ ∧
       1 / (500 * (h : ℚ)) ≤ ε ∧ 1 / (838400 * (h : ℝ) ^ 2) ≤ δ₀ ∧ 0 < β ∧

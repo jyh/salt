@@ -438,7 +438,7 @@ lemma summable_powFac : Summable powFac :=
     (Summable.mul_of_nonneg summable_powGa summable_powHc powGa_nonneg powHc_nonneg)
 
 /-- **The convergent-series fact.**  `∑_{v powerful} (1 + log v)/v` is bounded by
-an explicit constant `C = ∑'_{(a,c)} powFac`, uniformly over any finite set of
+a constant `C` (the proof takes `C = ∑'_{(a,c)} powFac`), uniformly over any finite set of
 powerful numbers. This is the `x`-independent core that discharges `Tail(x)`. -/
 theorem powerful_sum_bounded :
     ∃ C : ℝ, ∀ S : Finset ℕ, (∀ v ∈ S, IsPowerful v ∧ v ≠ 0) →

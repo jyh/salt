@@ -362,8 +362,8 @@ theorem bandRiderL_log_const_le_forty : Real.log (2 * 1 * (4 : ℝ) ^ s13Aexp + 
 
 /-- **The linear rider at any socket** (`s16BandLaneCBoundedL_at_socket`) — the chain at
 `C_mu = 1` (`mmuChiRate_eps` at `ε = 1`) and `A = s13Aexp`: the door half's two twins, then the
-four linear twins, at `Cband = 2·1·4^s13Aexp + 1 = 129`. `S16BandLaneCBoundedL K` is its
-instance at `SocketBaseL`, and `S16BandLaneCBoundedLH h K` at `SocketBaseLH h`. -/
+four linear twins, with `log Cband ≤ 40` (proof: `Cband = 129`). `S16BandLaneCBoundedL K` is
+its instance at `SocketBaseL`, and `S16BandLaneCBoundedLH h K` at `SocketBaseLH h`. -/
 theorem s16BandLaneCBoundedL_at_socket (K : ℕ)
     (Sock : ChowlaRegime → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop)
     (hSq : ∀ (R : ChowlaRegime) (M H L q j A s : ℕ), Sock R M H L q j A s → 0 < q) :

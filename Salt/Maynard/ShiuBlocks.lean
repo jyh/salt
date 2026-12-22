@@ -307,8 +307,8 @@ private lemma exists_log_ge (M : ℝ) : ∃ X0 : ℕ, ∀ x : ℕ, X0 ≤ x → 
     _ ≤ Real.log x := Real.log_le_log (Real.exp_pos M) hxR
 
 /-- **The shallow interface, conditional on the Shiu core.**  For the vP3
-double-dyadic family, every saving `A'` with `F ≥ A'+3` admits a haircut `Bsh = 0`
-and constant `Csh` bounding the summed AP discrepancy of every shallow block by
+double-dyadic family, every saving `A'` with `F ≥ A'+3` admits a haircut `Bsh ≥ 0` (the proof
+takes `Bsh = 0`) and constant `Csh` bounding the summed AP discrepancy of every shallow block by
 `Csh·x/(log x)^{A'}`.  `ShiuCore` supplies the sliver regime; the bulk regime is
 unconditional (`card_divisors_le_rpow`). -/
 theorem shiu_for_blocks_of_core (hcore : ShiuCore) (A' F : ℝ)

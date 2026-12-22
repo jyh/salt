@@ -87,7 +87,7 @@ theorem squarefree_prod_coprime {ι : Type*} (s : Finset ι) (d : ι → ℕ)
 
 omit [TupleChoice] in
 /-- **The Mertens ratio bound.** For any squarefree `D < R` (`R ≥ 2`),
-`D/φ(D) ≤ C₃·(1 + log R)` with `C₃ = max (exp C₂) 1` an absolute constant.
+`D/φ(D) ≤ C₃·(1 + log R)` for an absolute constant `C₃ ≥ 1` (the proof takes `C₃ = max (exp C₂) 1`).
 The estimate `D/φ(D) = ∏_{p∣D}(1 + 1/(p−1)) ≤ exp(Σ_{p≤D} 1/(p−1))
 ≤ exp(loglog D + C₂) = exp(C₂)·log D ≤ C₃(1 + log R)`. -/
 theorem phi_ratio_le :
@@ -383,9 +383,9 @@ theorem lam_abs_le_sharp_uniform (k W : ℕ) :
 
 omit [TupleChoice] in
 /-- **Sharp per-tuple bound on the Selberg weight `λ`.** With `|y| ≤ 1`,
-`|λ(d)| ≤ C·(1 + log R)^(k+1)` for all `d ∈ 𝒟`, where `C = C₃·C₁^k` is an
-*explicit constant independent of `R`* (it depends only on `k` and on the
-absolute Rankin/Mertens constants `C₁, C₃`). -/
+`|λ(d)| ≤ C·(1 + log R)^(k+1)` for all `d ∈ 𝒟` for some `C ≥ 1` (the proof
+takes `C = C₃·C₁^k`, depending only on `k` and the Rankin/Mertens constants
+`C₁, C₃`; the statement quantifies `R` before `C`). -/
 theorem lam_abs_le_sharp (k R W : ℕ) (y : (Fin k → ℕ) → ℝ)
     (hy1 : ∀ r, |y r| ≤ 1) (hR : 2 ≤ R) (_hW : W ≠ 0) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ d ∈ kSieveIndex k R W,

@@ -410,8 +410,8 @@ open scoped LSeries.notation in
 /-- **Jutila's Lemma 8 (Linnik's density lemma) at height.** For a primitive Dirichlet
 character `χ` mod `q ≥ 2`, every real `t₀` and `0 < r < 1/2`, the zeros of `L(·,χ)` in
 `closedBall (1 + t₀·I) r`, counted with multiplicity (the `MeromorphicOn.divisor` finsum, the
-`LFunction_zero_count_near_one` idiom), number `≤ C·(1 + r·log(q + |t₀| + 2))` for the absolute
-constant `C = 7200` — §2's constant, so that `t₀ = 0` recovers `:98` verbatim.
+`LFunction_zero_count_near_one` idiom), number `≤ C·(1 + r·log(q + |t₀| + 2))` for an absolute
+constant `C > 0` (the proof takes `7200`, §2's witness, so `t₀ = 0` recovers `:98` verbatim).
 
 Route: §2's Landau partial-fraction argument at `σ = 1 + r + t₀·I` inside the Blaschke disk
 `ball (2 + t₀·I) (3/2)` of `LFunction_norm_logDeriv_sub_sum' χ hχ hq t₀`. -/

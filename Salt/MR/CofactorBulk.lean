@@ -329,8 +329,8 @@ set_option maxHeartbeats 2000000 in
 The three Skolem constants are hoisted ONCE, outside every quantifier: `Xsk` is
 `CaseAWide.m4_supplier_complete`'s opaque wide threshold, `Kvt K Qm` is
 `RegisterSupply.cofkL_capFreeFloor_at_socket`'s `_vt` floor constant (symbolic — no effective
-bound exists in the corpus, and it rides under the ONE explicit cushion), and `Cb` is
-`GradeConst.exists_shortIntervalDatum`'s short-interval constant at `Cb = 250`.
+bound exists in the corpus, and it rides under the ONE explicit cushion), and `Cb ≥ 0` is
+`GradeConst.exists_shortIntervalDatum`'s short-interval constant (its proof takes `Cb = 250`).
 
 Everything the theorem consumes beyond the register is the terminal's OWN export list
 (`1 ≤ M`, `ε ≥ 1/500`, `518 ≤ loglog H₋`, the cushion) — exactly `RegisterSupply` §4's inputs.

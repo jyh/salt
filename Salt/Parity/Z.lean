@@ -343,9 +343,9 @@ lemma oneWeight_perd (x d : ℕ) (hd : 1 ≤ d) :
   constructor <;> linarith [hY.1, hY.2, hpleR, hp0, hρle, hd1R]
 
 /-- **Log-power absorber.**  For `θ < 1/2` and any `A₀ ≥ 0`, the crude Type-I
-    total `x^{2θ}` is dominated by `x·(log x)^{−A₀}` with an *explicit* constant
-    (via `log x ≤ s⁻¹·x^s` at `s = (1−2θ)/A₀`), so no `o(·)`/compactness step is
-    needed. -/
+    total `x^{2θ}` is dominated by `C·x·(log x)^{−A₀}` for a constant `C > 0`
+    (the proof builds it via `log x ≤ s⁻¹·x^s` at `s = (1−2θ)/A₀`, so no `o(·)`/compactness
+    step is needed). -/
 lemma logpow_absorb (θ A₀ : ℝ) (hθ0 : 0 < θ) (hθ : θ < 1 / 2) :
     ∃ C : ℝ, 0 < C ∧ ∀ x : ℕ, 2 ≤ x →
       (x : ℝ) ^ θ * (x : ℝ) ^ θ ≤ C * x / (Real.log x) ^ A₀ := by

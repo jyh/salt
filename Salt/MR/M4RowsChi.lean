@@ -232,7 +232,7 @@ set_option maxHeartbeats 800000 in
     `≤ 4·|I|·(|I|·KS + 54·Cq·Rbd²·H²/(⌊H log P⌋−1)) + 2E`,
 
 the shape `USetGradedBalance.hUG_supplied` exits at and `USetPrice.balance_priced_main`
-consumes.  `Cq = 3·Cs/2` where `Cs` is the port's socket constant (§2's ⟦ii-8⟧ debit).
+consumes.  The proof takes `Cq = 3·Cs/2` with `Cs` the port's socket constant (§2's ⟦ii-8⟧ debit).
 
 ⟦THE BINDERS⟧ are `usetGChi_window_meansq_gated_family`'s, with THREE changes:
 * the `𝔄`-package is replaced by the per-character ball centre `t₁ : χ ↦ t₁ χ` (the pair set

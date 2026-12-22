@@ -1287,7 +1287,7 @@ theorem zeta_head_bound (k : ℕ) (hk : 4 ≤ k) (σ t : ℝ)
 
 set_option maxHeartbeats 1000000 in
 /-- **`LITT-STRIP`: the k-uniform Weyl strip family.**  There is an ABSOLUTE
-constant `C = 4096` (outside the `k`-quantifier) with
+constant `C ≥ 1` (the proof takes `C = 4096`, outside the `k`-quantifier) with
 `‖ζ(σ + it)‖ ≤ C·t^{1/(2^{k+2}(k−1))}·(1 + log t)` on `σ ∈ [1−2^{−(k+2)}, 2]`,
 `t ≥ 4(k!)^6`, for every `k ≥ 4`.  The power/width ratio `1/(k−1) → 0` is the
 Littlewood mechanism; `C` absolute is what `LITT-LANDAU` needs.  Route: the

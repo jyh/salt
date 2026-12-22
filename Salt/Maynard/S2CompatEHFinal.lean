@@ -131,9 +131,9 @@ theorem abs_S2m_sub_compatMain_le_disc_uniform (k K₀ R ν₀ : ℕ) (T : ℝ)
   obtain ⟨Clam, hClam0, h⟩ := abs_S2m_sub_compatMain_le_disc_R_uniform k K₀ hK₀
   exact ⟨Clam, hClam0, h R ν₀ T hR hν₀⟩
 
-/-- **R-uniform C4 EH consumption.**  The error constant `C₀ = 2·Clam²·C·(K₀+1)` and threshold
-`N₀ = max (max 2 N₁) (D₀ k)` are both `R`-free (`Clam` via the uniform disc bound, `C`/`N₁` via
-the `R`-free `eh_error_pow`), so they are chosen before `R`, `ν₀`, `T`.
+/-- **R-uniform C4 EH consumption.**  There are an `R`-free constant `C₀ ≥ 0` and threshold `N₀`
+(the proof takes `C₀ = 2·Clam²·C·(K₀+1)`, `N₀ = max (max 2 N₁) (D₀ k)`, via the uniform disc bound
+and the `R`-free `eh_error_pow`), so they are chosen before `R`, `ν₀`, `T`.
 `S2m_ge_compatMain_eh` is its instance at one `R`. -/
 theorem S2m_ge_compatMain_eh_uniform (k K₀ : ℕ) (hk : 1 ≤ k) (hK₀ : 1 ≤ K₀)
     (hEH : EH (1 / 2)) :
@@ -289,9 +289,9 @@ theorem S2m_ge_compatMain_eh_uniform (k K₀ : ℕ) (hk : 1 ≤ k) (hK₀ : 1 �
 
 /-- **C4 EH consumption — the per-`m` lower bound on `S₂^(m)`.** Under `EH (1/2)`,
 `S₂^(m)` exceeds its compat main term `(Δπ/φW)·s2CompatFormM` up to an error
-`O((1+log R)^{2k+2}·N/(log N)^{2k+4})`, once `N` is past the regime threshold
-`N₀ = max (max 2 N₁) (D₀ k)` and satisfies the range condition
-`W·R² ≤ ⌊√N⌋`.  The constant is `C₀ = 2·Clam²·C·(K₀+1)`. -/
+`C₀·(1+log R)^{2k+2}·N/(log N)^{2k+4}` for some `C₀ ≥ 0`, once `N` is past a threshold `N₀`
+and satisfies `W·R² ≤ ⌊√N⌋` (the proof takes `N₀ = max (max 2 N₁) (D₀ k)` and
+`C₀ = 2·Clam²·C·(K₀+1)`). -/
 theorem S2m_ge_compatMain_eh (k K₀ R ν₀ : ℕ) (T : ℝ)
     (hR : 2 ≤ R) (hk : 1 ≤ k) (hK₀ : 1 ≤ K₀)
     (hν₀ : ∀ h ∈ H k, Nat.Coprime (ν₀ + h) (W k))

@@ -150,7 +150,7 @@ Since O13-e row 213: `halaszPrimesChiGated_of_price_of`, the base's (`PortAssemb
 price (`per_pair_contour`).  This is stone C's residue discharged: the socket's diagonal term
 is `P`, not `φ(q)·P`.
 
-The decay constant is `c = min(c_vk/(2K₄), c₀/(2Cκ), 1/10)`: the first two match the two
+The proof's decay constant is `c = min(c_vk/(2K₄), c₀/(2Cκ), 1/10)`: the first two match the two
 prices' contour depths against the socket's `D₄(qT)` (via `D4_5T1_le_D4` and `D3_5T1_le`,
 then `logDn_mono` for `D₄(T) ≤ D₄(qT)`), the third is what makes `1/T ≤ exp(−c log P/D₄(qT))`
 at `P ≤ T^10`.  The `(log qT)²` factor absorbs `D₅(5T+1)` and `D₄(5T+1)` (`D5_5T1_le`,

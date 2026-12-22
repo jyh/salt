@@ -630,9 +630,9 @@ before `M`, the EDGE-5 payload conjunct `R.Hlo ≤ max Hcap U1floor`, the conclu
 
 ⟦THE DELTA⟧ exactly two lines:
 
-* the top constant block gains `Mfl : ℕ` with `1 ≤ Mfl` — the EXPLICIT `M`-floor
-  `⌈(max 1 (8·Cb))^{5/2}⌉₊ + 1` of `S11HoistGrade.s11_grade_absorption`, read off the graded
-  wire's `Aexp`-only constant `Cb`.  The `M`-binder `1 ≤ M` becomes `Mfl ≤ M`; since
+* the top constant block gains `Mfl : ℕ` with `1 ≤ Mfl` — the `M`-floor of
+  `S11HoistGrade.s11_grade_absorption` (whose proof takes `⌈(max 1 (8·Cb))^{5/2}⌉₊ + 1`), read off
+  the graded wire's `Aexp`-only constant `Cb`.  The `M`-binder `1 ≤ M` becomes `Mfl ≤ M`; since
   `1 ≤ Mfl`, nothing is lost.  The floor lands in the SELECTION genre, beside
   `S15Compose.S15Sel.x0M`: both are plain `ℕ`-floors on `M` against a constant revealed
   BEFORE `M` is chosen;

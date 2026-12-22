@@ -167,8 +167,8 @@ open Filter Topology in
 /-- **The deferred large-`y` term arithmetic.** Proves EXACTLY the `hlargeY` hypothesis of
 `psi_BV_of_siegelWalfisz`: at the operating point `B = A+6`, `U = V = ⌊x^{1/10}⌋`, the
 explicit split bound `dispSum_split_le` is dominated by `Mc·x^{19/20}(1+log x)^4 +
-Kc·x/(log x)^A` with `Mc = 26 + 16384√2` and `Kc = 262144 + 8K·2^{2A+7}` (`K` the
-Siegel–Walfisz constant at saving `4A+19`). -/
+Kc·x/(log x)^A` for some `Mc, Kc ≥ 0` (the proof takes `Mc = 26 + 16384√2` and
+`Kc = 262144 + 8K·2^{2A+7}`, `K` the Siegel–Walfisz constant at saving `4A+19`). -/
 theorem largeY_bound (hSW : SiegelWalfisz) :
     ∀ A : ℝ, 0 < A → ∃ Mc Kc : ℝ, 0 ≤ Mc ∧ 0 ≤ Kc ∧
       ∀ x y : ℕ, 1024 ≤ x → 1 ≤ Real.log x →

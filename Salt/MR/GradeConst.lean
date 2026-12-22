@@ -54,7 +54,7 @@ def ShortIntervalDatum (Cb : ℝ) : Prop :=
   ∀ u H : ℝ, (65536 : ℝ) ≤ u → u ≤ H * Real.sqrt (Real.sqrt (Real.sqrt u)) → H ≤ u →
     ∑ m ∈ Finset.Ioc ⌊u⌋₊ ⌊u + H⌋₊, ArithmeticFunction.vonMangoldt m ≤ Cb * H
 
-/-- The datum is inhabited (at `Cb = 250`) — `shortInterval_vonMangoldt_le` repackaged. -/
+/-- Some `Cb ≥ 0` inhabits the datum (proof: `250`): `shortInterval_vonMangoldt_le` repackaged. -/
 theorem exists_shortIntervalDatum : ∃ Cb : ℝ, 0 ≤ Cb ∧ ShortIntervalDatum Cb :=
   shortInterval_vonMangoldt_le
 

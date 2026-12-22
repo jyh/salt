@@ -105,7 +105,7 @@ theorem e4a_step4_equal_card_associated {A : Type*} [CommRing A] [IsDomain A]
   rw [hcard] at h1
   exact h1.trans h2.symm
 
-/-- **The explicit unit**, extracted — the form the assembly will actually consume. -/
+/-- **The unit witness**, extracted (`∃ u : Aˣ`) — the form the assembly will actually consume. -/
 theorem e4a_step5_unit_witness {A : Type*} [CommRing A] [IsDomain A]
     {ζ : A} {n : ℕ} (hζ : IsPrimitiveRoot ζ n) (S T : Finset ℕ)
     (hS : ∀ a ∈ S, Nat.Coprime a n) (hT : ∀ a ∈ T, Nat.Coprime a n)

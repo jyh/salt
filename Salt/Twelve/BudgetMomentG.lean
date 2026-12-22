@@ -540,7 +540,7 @@ omit [Salt.Maynard.TupleChoice] in
 /-- **Frozen theorem 2 (two-sided sandwich).** The `φ`-weighted budget moment is
 bounded below by its `g`-weighted analogue (LOWER, termwise from `0 < g ≤ φ`),
 and above by it plus an `O(log R / D)` correction (UPPER, the `d ≠ 1` divisor
-tail fed into `marked_sqf_phi`).  `Cg = 4·c_φ`. -/
+tail fed into `marked_sqf_phi`) for some `Cg ≥ 0` (the proof takes `Cg = 4·c_φ`). -/
 theorem budget_moment_g (W' : ℕ) (hW' : Squarefree W') (hpos : 0 < W')
     (hUpper : PhiUpperAtom W') (c b : ℕ) :
     ∃ Cg : ℝ, 0 ≤ Cg ∧ ∀ D z R : ℕ, 3 ≤ D →

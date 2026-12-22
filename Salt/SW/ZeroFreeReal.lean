@@ -584,10 +584,10 @@ theorem zero_free_region_real_at :
       linarith [hext, hh]
 
 /-- **S3d-b — the quantitative zero-free region, real-character complex-zero case
-(Davenport §14).** There is an explicit constant `c₀ > 0` such that for every real primitive
+(Davenport §14).** There is a constant `c₀ > 0` such that for every real primitive
 Dirichlet character `χ` mod `q` (`χ² = 1`, `χ ≠ 1`), every zero `ρ` of `L(·,χ)` with
 `Re ρ ≥ 1/2` and `Im ρ ≠ 0` satisfies `Re ρ ≤ 1 − c₀ / log(q(|Im ρ| + 2))`.
-Here **`c₀ = 1/126848`** (`δ = 1/15856`, `c₀ = δ/8`).
+The proof takes `c₀ = 1/126848` (`δ = 1/15856`, `c₀ = δ/8`).
 
 Route: the 3-4-1 at `σ = 1 + δ/L`; the third term is the principal character
 (`neg_re_logDeriv_trivChar_complex_le`, honest pole `Re(1/(σ−1+2iγ))`); the growth terms

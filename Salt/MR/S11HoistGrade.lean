@@ -71,13 +71,13 @@ theorem s11_grade_rhs_floor (M : ℕ) (hM : 1 ≤ M) :
 /-! ## §2 — ⟦THE ABSORPTION LEMMA⟧ -/
 
 /-- **⟦THE ABSORPTION⟧** (`s11_grade_absorption`) — given the split-hoist's explicit cap
-`C' ≤ Cb·M^{2.1}`, the band gate's `grade` line holds at every `M` above an EXPLICIT floor:
+`C' ≤ Cb·M^{2.1}`, the band gate's `grade` line holds at every `M` above a floor `M₀ ≥ 1`
 
-  `M₀ := ⌈(max 1 (8·Cb))^{5/2}⌉₊ + 1`.
+  (the proof takes `M₀ := ⌈(max 1 (8·Cb))^{5/2}⌉₊ + 1`).
 
-The floor is honest and it is finite for one reason only: the gate's exponent
+The proof's floor is honest and finite for one reason only: the gate's exponent
 `s13Aexp − 1/2 + 1/1000 = 2.501` exceeds the window's price `2.1`, leaving `M^{0.401}` to
-swallow `8·Cb`.  When `8·Cb ≤ 1` the floor collapses to `M₀ = 2`; otherwise it is the
+swallow `8·Cb`.  When `8·Cb ≤ 1` the proof's floor collapses to `M₀ = 2`; otherwise it is the
 `Cb^{5/2}` form (and `5/2 ≥ 1/0.401 = 2.4938…` is where that exponent comes from). -/
 theorem s11_grade_absorption (Cb : ℝ) (hCb : 0 < Cb) :
     ∃ M₀ : ℕ, 1 ≤ M₀ ∧ ∀ (M : ℕ), M₀ ≤ M → ∀ C' : ℝ,
@@ -139,7 +139,7 @@ theorem s11_grade_absorption (Cb : ℝ) (hCb : 0 < Cb) :
 
   `8·C' ≤ (log 2 · doorRowFloor M)^{s13Aexp − 1/2 + 1/1000}`
 
-now a CONCLUSION rather than a hypothesis, for every `M` above the explicit floor `M₀`.  The
+now a CONCLUSION rather than a hypothesis, for every `M` above a floor `M₀ ≥ 1`.  The
 conclusion's body is `S12FuseCompose.m4_fuse_hband_of_bandBase`'s byte for byte.
 
 What this does NOT do: `DoorBandBase` is still a hypothesis (it is a hypothesis everywhere in

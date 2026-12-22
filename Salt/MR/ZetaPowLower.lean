@@ -778,8 +778,8 @@ private lemma zeta_near_bound_core {K t₀K : ℝ} (hK : 1 ≤ K) (ht₀K : 3 �
 /-- **Block B — the near-region logDeriv bound (discharge).**  For `|t| ≥ T₀` and `u` in the
 near strip `[1, 1+w]` with cut `w = cR/((log|t|)^{3/4}(loglog|t|)^4)`, the ζ log-derivative is
 bounded by `C_L/w`, i.e. `‖logDeriv ζ(u+it)‖ ≤ C_L·(log|t|)^{3/4}(loglog|t|)^4/cR`.  Rides
-`near_norm_logDeriv_Zc_le` on the pow-region disc (scale `Θ = vkTheta(3|t|)`); `cR = 1/10⁹` the
-region width constant.  Records the honest `C_L = 400`. -/
+`near_norm_logDeriv_Zc_le` on the pow-region disc (scale `Θ = vkTheta(3|t|)`); the proof takes
+`cR = 1/10⁹` for the region width constant (statement: `0 < cR ≤ 1`).  Records `C_L = 400`. -/
 lemma zeta_near_logDeriv_bound :
     ∃ cR T₀ : ℝ, 0 < cR ∧ cR ≤ 1 ∧ 3 ≤ T₀ ∧
       (∀ t : ℝ, T₀ ≤ |t| → 1 ≤ Real.log (Real.log |t|)) ∧
@@ -899,8 +899,8 @@ lemma zeta_near_bridge {t a b Bnd : ℝ} (hab : a ≤ b) (h1a : 1 ≤ a) (ht : 3
 
 /-- **S2 — `zeta_pow_lower` (POW-LOWER).**  Block A (`d' ≥ w`, unconditional `d'/32`) composed
 with Block B (`d' < w`, the near bridge at cost `≤ 400`), `w = cR·L^{-3/4}ℓ^{-4}` the region cut.
-`c' = e^{-400}·cR/32` (honest crude `C_L = 400`; tight design ≈ 7).  Statement-identical to the
-`hpow` slot of `Salt.MR.zeta_lower_all_t_of_pow`. -/
+The proof takes `c' = e^{-400}·cR/32` (crude `C_L = 400`; tight design ≈ 7).  Statement-identical to
+the `hpow` slot of `Salt.MR.zeta_lower_all_t_of_pow`. -/
 theorem zeta_pow_lower : ∃ c' T₁ : ℝ, 0 < c' ∧ 3 ≤ T₁ ∧
     ∀ (d' t : ℝ), 0 ≤ d' → d' ≤ 1 → T₁ ≤ |t| →
       c' / ((Real.log |t|) ^ ((3 : ℝ) / 4) * (Real.log (Real.log |t|)) ^ (4 : ℕ))

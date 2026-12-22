@@ -348,7 +348,7 @@ every ζ-zero `ρ` of height `|Im ρ| ≥ T₀` satisfies
 
 This is the *emission*: the whole content of the power region modulo the growth input.  The growth
 `zeta_growth_pow` (rung R6) is what the block ladder R5b feeds; this theorem shows the region follows.
-`c = 1/10⁹`, `T₀ = exp(exp(8·log(20000K) + 1100)) + t₀ + 3` are design-grade and astronomically lazy;
+The proof's `c = 1/10⁹`, `T₀ = exp(exp(8·log(20000K) + 1100)) + t₀ + 3` are design-grade and lazy;
 only the width SHAPE `1/((log t)^{3/4}(log log t)³)` (`θ = 3/4`) is the content — and that shape is
 what the Matomäki–Radziwiłł gate consumes.  Negative-height zeros via `riemannZeta_conj_zero`. -/
 theorem zeta_zero_free_region_pow_of_growth (hgrow : ZetaGrowthPow) :

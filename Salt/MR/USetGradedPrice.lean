@@ -683,7 +683,7 @@ theorem Rbd34loc_grade_priced {X Cb kmin Ymax Rrad : ℝ}
   nlinarith [hmax]
 
 /-- **P-2d — the same, with the threshold DISCHARGED** (`Rbd34loc_grade_closes`).
-`PinFamily.farErr34_local_closes`' explicit `Y₀` carried through: past it, the repaired
+`PinFamily.farErr34_local_closes`' threshold `Y₀ ≥ pin2Gate` carried through: past it, the repaired
 co-factor bound meets the graded balance's `hRgrade` slot with `C_R₂` explicit and NO
 remaining far-arm hypothesis.  This is the inequality ⟦V6a⟧ proved impossible at the old pin
 and ⟦V6b⟧'s R1 alone left divergent. -/

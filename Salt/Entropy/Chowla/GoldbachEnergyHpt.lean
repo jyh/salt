@@ -180,10 +180,10 @@ theorem goldSiftedSum_le_main_add_err (eps : ℚ) (H : ℕ) (n P : ℕ) (hn : 2 
 
 /-- **The bounding-sum bound with `c₀`/`z₀` uniform in `n`.**  `goldSelbergBoundingSum_
 ge_log_sq_div_sTrunc2` packages the constant `c₀` *inside* the `∀ n`; but the final
-`hpt` must fix a single `C₁ = O(1/c₀)` before quantifying `n`.  This lemma pulls the
-absolute constant `c₀ = 1/64` (`M3Assembly.exists_const_mainTermSum_ge`) out front,
-re-running the `d·m` coprime factorization chain (`mainTermSum_le_sTrunc2_mul_
-coprimeSum`, `selbergTerms_eq_gTwin_of_coprime`) verbatim. -/
+`hpt` must fix a single `C₁ = O(1/c₀)` before quantifying `n`.  This lemma pulls an
+absolute constant `c₀ > 0` (the proof takes `c₀ = 1/64` from
+`M3Assembly.exists_const_mainTermSum_ge`) out front, re-running the `d·m` coprime factorization
+chain (`mainTermSum_le_sTrunc2_mul_coprimeSum`, `selbergTerms_eq_gTwin_of_coprime`) verbatim. -/
 theorem goldBoundingSum_ge_uniform :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ z₀ : ℕ, ∀ (n P : ℕ) (hn : 2 ∣ n) (hP : Squarefree P), n ≠ 0 →
       ∀ (z : ℕ), z₀ ≤ z → ∀ (hlvl : (1 : ℝ) ≤ (z : ℝ) ^ 2),

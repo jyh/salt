@@ -553,8 +553,8 @@ below every prime not dividing `W'`, there is `c ≥ 0` with, for every `R` with
 φ-weighted second moment of `F` over `kSieveIndex 5 R W'` within
 `c·(1 + X)⁵/log R + A·(1 + phiAtomSum R W')⁵/D` of `X⁵·∫_{Δ₅} F²` (`X = φ(W')/W'·log R`,
 `simplexInt (sq (ofPoly F))`). It is the `k = 5`, `P = sq (ofPoly F)` instance of
-`mv_I_split_k` (`eval_sq`), so `A = 50·Σ|coeff|` over the monomials of `sq (ofPoly F)` (the
-general `2k²` collision constant). Where
+`mv_I_split_k` (`eval_sq`), so the proof takes `A = 50·Σ|coeff|` over the monomials of
+`sq (ofPoly F)` (the general `2k²` collision constant). Where
 the landed `mv_I` carries `c·(1 + X)⁵·(1/log R + 1/D)` with one opaque `c` after `W'`, here the
 `1/D` coefficient is `F`-only. -/
 theorem mv_I_split (F : Poly) :

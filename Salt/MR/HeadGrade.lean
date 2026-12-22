@@ -2009,8 +2009,8 @@ theorem offdiag_widthA_sharp_low {F : Finset ℕ} {b : ℕ → ℂ} {c a Q : ℝ
 The `0 < c ≤ 1` twin of `offdiag_widthA_final`: under the y-gate `2·a^8 ≤ n`, `4 ≤ a`, `Λ`-bounded
 coefficients, and the window `n ≤ Q`, the FULL off-diagonal (`m ≠ n`) carries the sharp `1/a`
 decay with the window-excess `Q^{1−c}` explicit and NO `hband`, NO concession:
-`∑_{m≠n∈F} ‖b_m‖‖b_n‖/(mn)^c·e^{−a|log m−log n|} ≤ 4·C/a·(Q^{1−c}·∑_{n∈F} ‖b_n‖/n^c)`,
-`C` the absolute constant of `shortInterval_vonMangoldt_le` (`= 250`).  The `Q^{1−c}` factor is the
+`∑_{m≠n∈F} ‖b_m‖‖b_n‖/(mn)^c·e^{−a|log m−log n|} ≤ 4·Cb/a·(Q^{1−c}·∑_{n∈F} ‖b_n‖/n^c)`
+for some `Cb ≥ 0` (proof: `shortInterval_vonMangoldt_le`'s `250`).  The `Q^{1−c}` factor is the
 `(X/y)^{1−c}` the S-ladder's `(X/y)^{2β}` bookkeeping absorbs downstream (STATED, not absorbed). -/
 theorem offdiag_widthA_final_low {F : Finset ℕ} {b : ℕ → ℂ} {c a Q : ℝ}
     (hc0 : 0 < c) (hc1 : c ≤ 1) (hca : c ≤ a) (ha4 : 4 ≤ a)

@@ -1140,7 +1140,7 @@ theorem three_twentieths_gap : 0 < (3 : ℝ) / 20 - rho293 ∧ 0 < (3 : ℝ) / 2
   have hρ : rho293 = 3 * theta293 := rfl
   constructor <;> [rw [hρ]; skip] <;> linarith
 
-/-- **THE PRIZE — `farErr34_local_closes`.**  There is an explicit `Y₀` beyond which the
+/-- **THE PRIZE — `farErr34_local_closes`.**  There is a threshold `Y₀ ≥ pin2Gate` beyond which the
 LOCALIZED far arm, at the R2 truncation height and R3's `3/4` denominator, meets the CASE-B
 consumer's grade demand:
 
@@ -1149,8 +1149,8 @@ consumer's grade demand:
 This is the inequality ⟦V6a⟧ proved IMPOSSIBLE at the old pin
 (`USetResiduals.farErr_TannGate_floor`, `ambient_cap_below_TannGate_floor`) and ⟦V6b⟧'s R1
 alone left divergent (`CofactorLocal.farErr_local_window_ge`).  **The second wall is
-closed.**  The threshold is `Y₀ = max(exp 32768, exp((32·ballSupC34)^{1/(3/20−ρ₂₉₃)}))` —
-finite, explicit, and free of the `TannGate` tower. -/
+closed.**  The proof takes `Y₀ = max(exp 32768, exp((32·ballSupC34)^{1/(3/20−ρ₂₉₃)}))` —
+finite and free of the `TannGate` tower (the statement exports `pin2Gate ≤ Y₀`). -/
 theorem farErr34_local_closes :
     ∃ Y₀ : ℝ, pin2Gate ≤ Y₀ ∧
       ∀ W Y : ℝ, Y₀ ≤ Y → Real.log Y ≤ 2 * Real.log W →
@@ -1206,7 +1206,7 @@ theorem E_slot_pin2_le {C L : ℝ} (hL : 32768 ≤ L) (hgate : C ≤ 4 * L ^ ((1
     _ = 4 * (L ^ ((101 : ℝ) / 1000) * L ^ (-((3 : ℝ) / 5))) := by ring
     _ = 4 * L ^ (-(1 : ℝ) / 2 + 1 / 1000) := by rw [hcomb]
 
-/-- **The E-slot closes** — for EVERY `C_E ≥ 0` there is an explicit `L₀` past which the
+/-- **The E-slot closes** — for EVERY `C_E ≥ 0` there is a threshold `L₀ ≥ 32768` past which the
 `S1′` error at `y₂` fits inside `caseAS`'s slot.  This is ⟦V6b⟧ freeze risk (iii) discharged:
 the `X₀` grows with `C_E`, and the `L^{2/5}` choice makes the absorption loose. -/
 theorem E_slot_pin2_closes (C : ℝ) :

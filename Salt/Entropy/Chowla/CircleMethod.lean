@@ -701,8 +701,8 @@ private lemma periodization_total {eps : ℚ} {H : ℕ} [NeZero H] {x1 x2 : Fin 
 
 /-- **Tao's Lemma 3.4 (1509.05422 (3.18)) at the Liouville model**
 (`a = 1, b = 0, h = 1, c_p = 1`), the v3 form: for every PNT constant `C₀ > 0` there is
-`C = 1 + 2·C₀` such that, for all `ε, H` and unit-bounded windows `x₁, x₂` with
-`|𝒫_H| ≤ C₀·ε²H/log H`,
+`C > 0` (the proof takes `C = 1 + 2·C₀`) such that, for all `ε, H` and unit-bounded windows `x₁, x₂`
+with `|𝒫_H| ≤ C₀·ε²H/log H`,
 `|Σ_p (1/p)·Σ_j x₁(j)·x₂(j+p)| ≤ C·(H/log H)·(ε² + Σ_{ξ∈Ξ} (1/H)·‖𝓕Φ₁(ξ)‖)`. Route: periodise
 onto `ZMod H` (`periodization_total`, error `≤ |𝒫_H|`), collapse to the Fourier form
 (`T_collapse`), split major/minor (`fourier_split`), assemble; `H = 1` is the degenerate case
@@ -1085,9 +1085,9 @@ theorem circle_method_estimate_sq_at (C₀ : ℝ) (hC₀ : 0 < C₀) :
 the DIAGONAL window `x₁ = x₂` (the shell's only instantiation), with the major arm's second
 Fourier factor KEPT:
 
-`|Σ_p (1/p) Σ_j x_j x_{j+p}| ≤ C·(H/log H)·(ε² + Σ_{ξ∈Ξ}(1/H²)‖𝓕Φ ξ‖²)`,  `C = 1 + 2C₀`.
+`|Σ_p (1/p) Σ_j x_j x_{j+p}| ≤ C·(H/log H)·(ε² + Σ_{ξ∈Ξ}(1/H²)‖𝓕Φ ξ‖²)`,
 
-Same constant as `circle_method_estimate` (the `hbudget1` block downstream is unchanged);
+`C > 0` (proof: `1 + 2C₀`, as in `circle_method_estimate`; the `hbudget1` block is unchanged);
 the only change is `Σ_{ξ∈Ξ}(1/H)‖𝓕Φ ξ‖ ↦ Σ_{ξ∈Ξ}(1/H²)‖𝓕Φ ξ‖²` — the L² socket that the
 Ξ-summed door consumes K-free. -/
 theorem circle_method_estimate_sq (C₀ : ℝ) (hC₀ : 0 < C₀) :

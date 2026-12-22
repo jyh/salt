@@ -180,7 +180,7 @@ S2 pow-grade tail bound as the NAMED HYPOTHESIS `hpow` (the freeze's wave-1
 `zeta_pow_lower` shape, `|t| ≥ T₁`), the three ranges compose into the uniform
 `c''·(log(|t|+3))^{-3/4}·(loglog(|t|+16))^{-4} ≤ ‖ζ(1+d'+it)‖` for ALL `t`
 (and all `d' ∈ [0,1]`, excluding only the pole point `d' = 0 ∧ t = 0`).
-`c'' = min(c', ε₀, δ)`; the `[3,T₁]` fill constant `ε₀` is the nonconstructive
+The proof takes `c'' = min(c', ε₀, δ)`; the `[3,T₁]` fill constant `ε₀` is the nonconstructive
 compact minimum (design-grade value `≈ e^{−1251}`-ish, absorbed). -/
 theorem zeta_lower_all_t_of_pow {c' T₁ : ℝ} (hc' : 0 < c') (hT₁ : 3 ≤ T₁)
     (hpow : ∀ d' t : ℝ, 0 ≤ d' → d' ≤ 1 → T₁ ≤ |t| →

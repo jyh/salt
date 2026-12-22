@@ -153,7 +153,7 @@ that for every modulus `q`, every reduced residue `a` (`a < q`, `gcd(q,a) = 1`),
 `|φ(q)·ψ₁(x; q, a) − x²/2| ≤ K·x²/(log x)^A`. Route: the orthogonality fold `psi1_fold`, the S6b
 per-character dispatcher on each primitive inducer (`psi1_transfer` bridging the imprimitive ones),
 and `siegel_theorem` at `ε = 1/(4C)` killing the exceptional term; the counting and the two
-absorption tendsto's collapse everything into `x₀`. `K = 1`. -/
+absorption tendsto's collapse everything into `x₀`. The proof takes `K = 1`. -/
 theorem psi1AP_main_bound : ∀ A C : ℝ, 0 < A → 0 < C → ∃ K x₀ : ℝ, 0 < K ∧
     ∀ (q : ℕ) [NeZero q] {a : ℕ}, a < q → Nat.Coprime q a → ∀ {x : ℝ}, x₀ ≤ x →
       (q : ℝ) ≤ (Real.log x) ^ C →
