@@ -5,7 +5,7 @@ Built ON TOP of item 1 (`scripts/results_catalogue.py`): its parser, name index,
 Prop-valued set and KIND classifier are IMPORTED, never forked.
 
 DELIVERABLE A -- HYPOTHESIS STATUS. For every corpus Prop-valued name P (item 1's set):
-  DISCHARGED  some declaration anywhere in `Salt/` whose item-1 KIND is `unconditional` has a
+  DISCHARGED  some declaration anywhere in `Salt/` whose item-1 KIND is `no-named-hypothesis` has a
               conclusion whose HEAD SYMBOL is P -- after walking leading ∀/→ and ONE level of
               top-level ∧ (`P`, `P args`, `∀ x, P x`, `P ∧ Q`). `↔` and definitional unfolding are
               NOT followed, and a conclusion with a top-level `↔`, `∨` or `if … then … else` produces
@@ -239,7 +239,7 @@ def _forall_names(t: str) -> set:
 
 # Premises item 1's `prop_shaped` does not see (a CHOICE, printed in the page's limits): a Prop CONSTANT, and a
 # predicate written with dot notation or bare (`p.Prime`, `χ.IsPrimitive`, `[Finite S]`).
-PREMISE_CONSTS = ("RiemannHypothesis", "GeneralizedRiemannHypothesis")
+PREMISE_CONSTS = rc.OPEN_CONSTS
 PREMISE_PREDS = ("Prime", "IsPrimitive", "IsMultiplicative", "IsQuadratic", "Odd", "Even", "Coprime", "Monic",
                  "Finite", "Infinite", "Nonempty", "Squarefree", "IsUnit", "Injective", "Surjective", "Bijective")
 
@@ -336,7 +336,7 @@ def witness_heads(d, props):
 
 
 PRODUCER_KWS = ("theorem", "lemma", "def", "abbrev", "instance", "opaque", "irreducible_def")
-# Files whose unconditional producers are INHABITANTS, never discharges (data, a CHOICE): O114's vacuity
+# Files whose producers without a named hypothesis are INHABITANTS, never discharges (data, a CHOICE): O114's vacuity
 # witnesses show a bundle satisfiable at a point chosen for that purpose, not at any consumer's arguments.
 INHABITANT_FILES = ("Salt/MR/VacuityWitnesses.lean", "Salt/MR/DoorFailsWitnesses.lean",
                     "Salt/MR/GatedWitnesses.lean", "Salt/MR/DoorRowCarriedWitness.lean",
@@ -484,12 +484,14 @@ def hypothesis_status(decls, props, audited, kinds, hyps):
         hs, guarded = producer_heads(d, props)
         ws = witness_heads(d, props)
         if not hs and not ws: continue
-        k, _ = rc.classify(d, props)
-        if k == "unconditional":
+        k, hy = rc.classify(d, props)
+        # a producer whose only named hypotheses are open conjectures of mathlib stays a (GUARDED) producer here
+        if k == rc.PLAIN or (k == "conditional" and all(h.lstrip("¬") in rc.OPEN_CONSTS for h in hy)):
+            k = rc.PLAIN
             for P in ws: witness[P].append(n)
         for P in hs:
             if P == n: continue
-            if k == "unconditional":
+            if k == rc.PLAIN:
                 if d.path in INHABITANT_FILES:                 # an inhabitant: a witness, never a discharge
                     if n not in witness[P]: witness[P].append(n)
                 else: producers[P].append((n, guarded))
@@ -759,7 +761,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
              "has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads "
              "the statements and refuses a line gone stale. The baseline's other classes (%s) are not marked. The mark "
              "is DISPLAY ONLY: every count on this page uses item 1's KIND (Families × KIND counts a marked "
-             "`unconditional` result as unconditional), and no status reads it; the Receipt prints how many marked "
+             "`no-named-hypothesis` result as such), and no status reads it; the Receipt prints how many marked "
              "names stand in a producers list. A line is matched by path AND name, so a name declared twice in one "
              "file (two namespaces) is marked at both. A baselined theorem that is not an audited result has no "
              "result row; the section `Free-constant statements` lists every marked line, audited or not."
@@ -826,7 +828,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("## THE O2 PAYOFF TABLE — OPEN hypotheses ranked by hang-count")
     L.append("")
     L.append("Which single unproved Prop, if proved, unlocks the most audited results. `cond. producers` = corpus "
-             "theorems that REDUCE it to other hypotheses. `witnesses (∃ / inhabitant)` = unconditional theorems proving "
+             "theorems that REDUCE it to other hypotheses. `witnesses (∃ / inhabitant)` = theorems with no named hypothesis proving "
              "`∃ w, … P w …`, or an inhabitant `P args` declared in an INHABITANT file: P holds at SOME parameter, "
              "which is not a discharge — read them before ranking P as unproved. GUARDED Props are unproved as stated too "
              "and are NOT ranked here: %d of them hang on at least one audited conditional result (next table)."
@@ -1066,7 +1068,7 @@ end Salt.Fx
 #audit_axioms Salt.Fx.top_f
 ''',
     # O114's free-constant baseline for the fixture (check_fixture takes it out before the corpus is indexed):
-    # a marked line on an unconditional and on a conditional result, a nested `unread` line, a class that is not
+    # a marked line on a result without a named hypothesis and on a conditional one, a nested `unread` line, a class that is not
     # marked, a marked theorem that is not audited, and a line whose declaration is not in the corpus.
     fc.BASELINE: "".join(ln + "\n" for ln in (
         "# fixture",
@@ -1105,19 +1107,19 @@ EXPECT_GRAPH = {  # name -> (direct family mask, transitive family mask, transit
 EXPECT_FREE = {"Salt.Fx.free_c": "free", "Salt.Fx.free_k": "free", "Salt.Fx.free_n": "unread", "Salt.Fx.free_u": "free"}
 EXPECT_FREE_UNMATCHED = ["Salt/Fx/Gone.lean::free_gone"]
 EXPECT_KIND_CELL = {  # the TSV's kind cell; None = no result row (not audited)
-    "Salt.Fx.free_c": "unconditional·free-constant", "Salt.Fx.free_k": "conditional·free-constant",
-    "Salt.Fx.free_n": "unconditional·free-constant-unread", "Salt.Fx.free_o": "unconditional",
-    "Salt.LS.free_c": "unconditional", "Salt.Fx.free_u": None, "Salt.Fx.top_a": "unconditional"}
+    "Salt.Fx.free_c": "no-named-hypothesis·free-constant", "Salt.Fx.free_k": "conditional·free-constant",
+    "Salt.Fx.free_n": "no-named-hypothesis·free-constant-unread", "Salt.Fx.free_o": "no-named-hypothesis",
+    "Salt.LS.free_c": "no-named-hypothesis", "Salt.Fx.free_u": None, "Salt.Fx.top_a": "no-named-hypothesis"}
 EXPECT_FREE_PAGE = [
     "## Free-constant statements — O114's baseline, the marked classes (4)",
-    "| `Salt.Fx.free_c` | free | unconditional·free-constant | 0 | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_c` | free | no-named-hypothesis·free-constant | 0 | Salt/Fx/Main.lean:",
     "| `Salt.Fx.free_k` | free | conditional·free-constant | 0 | Salt/Fx/Main.lean:",
-    "| `Salt.Fx.free_n` | unread | unconditional·free-constant-unread | 0 | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_n` | unread | no-named-hypothesis·free-constant-unread | 0 | Salt/Fx/Main.lean:",
     "| `Salt.Fx.free_u` | free | — (not an audited result) | — | Salt/Fx/Main.lean:",
     "match NO indexed declaration (1; this catalogue indexes `Salt/` only): `Salt/Fx/Gone.lean::free_gone`.",
     "5 lines of a marked class (`free`, `unread`) · declarations matched: 4 · lines matching no indexed declaration: 1 · "
-    "audited results carrying the mark: 3 (unconditional 2, conditional 1) · marked names in a producers list: 0.",
-    "| `Salt.Fx.free_c` | unconditional·free-constant | 0 | 0 |",       # the audited-results table carries it too
+    "audited results carrying the mark: 3 (no-named-hypothesis 2, conditional 1) · marked names in a producers list: 0.",
+    "| `Salt.Fx.free_c` | no-named-hypothesis·free-constant | 0 | 0 |",       # the audited-results table carries it too
 ]
 
 
@@ -1203,7 +1205,7 @@ MUTANTS = [
      "(HNested ∧ True) ∧ True", "HNested ∧ True ∧ True", None),
     ("A conditional producer: its binder is dropped", "Salt/Fx/Main.lean",
      "cp (h : HOpen) : HCondProd", "cp : HCondProd", None),
-    ("A OPEN arm: an unconditional producer appears", "Salt/Fx/Main.lean",
+    ("A OPEN arm: a producer without a named hypothesis appears", "Salt/Fx/Main.lean",
      "end Salt.Fx", "theorem hopen_holds : HOpen := fun x => ⟨x + 1, Nat.lt_succ_self x⟩\nend Salt.Fx", None),
     ("A STRUCTURAL body rule: quantifier unbounded", "Salt/Fx/Defs.lean",
      "∀ n ∈ A, n ≠ 0", "∀ n, n ∈ A → n ≠ 0 ∧ ∃ m, m < n", None),
