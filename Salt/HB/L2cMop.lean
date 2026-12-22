@@ -327,8 +327,7 @@ lemma mem_cJunkSet_right (χ : DirichletCharacter ℂ q) {z x n p e : ℕ}
 
 /-- **The mirror junk-block guard** (class (a), family-local; the `n`-side mirror of
     `T2JunkBlock`): `v = p^e`, `p` prime `≤ Zz z`, `e ≥ 2`, `z^{1/4} < v`. -/
-def TmirrorJunkBlock (z v : ℕ) : Prop :=
-  ∃ p e : ℕ, p.Prime ∧ p ≤ Zz z ∧ 2 ≤ e ∧ v = p ^ e ∧ (z : ℝ) ^ ((1 : ℝ) / 4) < (v : ℝ)
+abbrev TmirrorJunkBlock (z v : ℕ) : Prop := T2JunkBlock z v
 
 open Classical in
 /-- **The T2-mirror slice** (class (a)) — odd window elements with `(n+2)₊` composite,

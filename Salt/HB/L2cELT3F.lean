@@ -64,8 +64,7 @@ variable {q : ℕ}
 /-- **The T3 junk-block guard** (family-local per catch #245, verbatim shape): the small-base
     squarefull corner `m = p^e`, `p` prime `≤ Zz z`, `e ≥ 2`, `z^{1/4} < m`.  Excluded from the
     T3 slice — the junk row owns them (`J2` cannot absorb them). -/
-def T3FJunkBlock (z m : ℕ) : Prop :=
-  ∃ p e : ℕ, p.Prime ∧ p ≤ Zz z ∧ 2 ≤ e ∧ m = p ^ e ∧ (z : ℝ) ^ ((1 : ℝ) / 4) < (m : ℝ)
+abbrev T3FJunkBlock (z m : ℕ) : Prop := T2JunkBlock z m
 
 open Classical in
 /-- **The guarded T3 slice** — the biprime support (`n₊`, `n₋` both prime, `z ≤ n₋`) with the

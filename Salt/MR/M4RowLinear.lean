@@ -89,8 +89,7 @@ def chiFreeRowSq_L {q : ℕ} (χ : DirichletCharacter ℂ q) (M j X : ℕ) : ℝ
 /-- **THE UNTWISTED DOOR DATUM** (`doorCoeffU_L M = 1_𝒮·λ`) — `doorChiCoeff_L`'s untwisted twin at
 the door's own K-family.  `liouvilleC`, never `lam` (the ⟦lam collision⟧: the row's sum runs
 over integers). -/
-def doorCoeffU_L (M : ℕ) : ℕ → ℂ :=
-  memSCoeff (calP (AdoorL M) (3072 * M)) (calQK (AdoorL M) (3072 * M) M) 2 liouvilleC
+abbrev doorCoeffU_L (M : ℕ) : ℕ → ℂ := doorSievedCoeff_L M
 
 /-- **⟦THE SLOT FUSE + THE SHAPE CLOSE⟧** (`m4_chiFreeRowSq_sum_at_door_L`).
 
@@ -336,8 +335,7 @@ structure DoorRowEndBase_L (M Xd j : ℕ) (cU : ℕ → ℂ) (bU : ℕ → ℕ �
 It is minted HERE, not in `M4Assembly`, and `M4Assembly`'s own `§GK` header ratifies that:
 the two files are SIBLINGS, so a second declaration there would collide at their first common
 descendant.  This mint and the two bridges below are the canonical ones. -/
-def doorCoeffU_L_gk (K M : ℕ) : ℕ → ℂ :=
-  memSCoeff (calP (AdoorL M) (s13GK K M)) (calQK (AdoorL M) (s13GK K M) M) 2 liouvilleC
+abbrev doorCoeffU_L_gk (K M : ℕ) : ℕ → ℂ := doorSievedCoeff_L_gk K M
 
 /-- **THE PER-BASE GATE BUNDLE, DENSITY-FREE** (`DoorRowZeroBase_L`) — `DoorRowEndBase_L` with
 the field `dom` REMOVED.  Six fields:
@@ -7037,8 +7035,7 @@ theorem m4_freeBlockSup_of_chiSummed_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
 
 /-- **THE DISCHARGE'S GRADE CONSTANT** (`t0dC1_L`).  `X`-free and `q`-free; `1 ≤ t0dC1_L Cb`
 outright (`one_le_t0dC1_L`), which is `m4_hT0band_at_door_of_wide_L`'s `hC₁`. -/
-def t0dC1_L (Cb : ℝ) : ℝ :=
-  4 * cSq * (gradeAbsConstC (1 / (2 * Real.exp 1)) Cb + 2 * farCStar + 5)
+abbrev t0dC1_L (Cb : ℝ) : ℝ := t0dC1 Cb
 
 /-- `1 ≤ t0dC1_L Cb` — `m4_hT0band_at_door_of_wide_L`'s `hC₁`, from `cSq = 20736` alone. -/
 theorem one_le_t0dC1_L {Cb : ℝ} (hc1 : 2 * (1 / (2 * Real.exp 1)) < 1) (hCb0 : 0 ≤ Cb) :
@@ -7046,7 +7043,7 @@ theorem one_le_t0dC1_L {Cb : ℝ} (hc1 : 2 * (1 / (2 * Real.exp 1)) < 1) (hCb0 :
   have hG : (0 : ℝ) ≤ gradeAbsConstC (1 / (2 * Real.exp 1)) Cb := gradeAbsConstC_nonneg hc1 hCb0
   have hF : (0 : ℝ) ≤ farCStar := farCStar_nonneg
   have hcs : cSq = 20736 := rfl
-  unfold t0dC1_L
+  unfold t0dC1_L t0dC1
   rw [hcs]
   linarith
 
@@ -7146,7 +7143,7 @@ theorem m4_t0band_discharged_L (Q : ℕ) :
       ≤ 2 * (t0dC1_L Cb * Real.exp (-(1 / (2 * Real.exp 1)) * t0dM0 X)
         + 4 * Real.log X ^ (-(1 : ℝ) / 2 + 1 / 1000)) := by
     rw [hEdef]
-    unfold t0dB t0dC1_L
+    unfold t0dB t0dC1_L t0dC1
     rw [hcs]
     linarith
   refine hwide χ M Xd (2 * Xd) D X Xw (t0dB X Cb) (t0dC1_L Cb) (t0dM0 X)
@@ -7642,7 +7639,7 @@ theorem m4_t0band_discharged_L_gk (K : ℕ) (Q : ℕ) :
       ≤ 2 * (t0dC1_L Cb * Real.exp (-(1 / (2 * Real.exp 1)) * t0dM0 X)
         + 4 * Real.log X ^ (-(1 : ℝ) / 2 + 1 / 1000)) := by
     rw [hEdef]
-    unfold t0dB t0dC1_L
+    unfold t0dB t0dC1_L t0dC1
     rw [hcs]
     linarith
   refine hwide χ M Xd (2 * Xd) D X Xw (t0dB X Cb) (t0dC1_L Cb) (t0dM0 X)

@@ -5,6 +5,7 @@ Authors: Jason Hickey, Claude
 -/
 import Salt.HB.L2cER
 import Salt.HB.L2cEL
+import Salt.HB.L2cELT2
 import Salt.Tactic.ExpLogNum
 
 /-!
@@ -52,8 +53,7 @@ variable {q : ℕ}
     block past the `z^{1/4}` routing threshold — `w = p^e` with `p ≤ Zz z` prime, `e ≥ 2`,
     `z^{1/4} < w`.  Such blocks belong to the junk row (`ER_wJunk_bound`), not to `J2`;
     the T2′ family carries the inline exclusion `¬ ERT2'JunkBlock`. -/
-def ERT2'JunkBlock (z w : ℕ) : Prop :=
-  ∃ p e : ℕ, p.Prime ∧ p ≤ Zz z ∧ 2 ≤ e ∧ w = p ^ e ∧ (z : ℝ) ^ ((1 : ℝ) / 4) < (w : ℝ)
+abbrev ERT2'JunkBlock (z w : ℕ) : Prop := T2JunkBlock z w
 
 /-- The T2′ `w`-routing threshold `K := ⌊z^{1/4}⌋` (blocks `≤ K` join the modulus). -/
 noncomputable def ert2K (z : ℕ) : ℕ := ⌊(z : ℝ) ^ ((1 : ℝ) / 4)⌋₊

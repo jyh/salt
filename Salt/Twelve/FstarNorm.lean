@@ -66,7 +66,7 @@ private lemma Qabs_scale (F : Poly) (c : ℚ) :
 /-- The generic bilinear-in-coefficients pairing shared by `Ical` and
 `Jcal m` (with kernels `fun a b => DInt (a+b)` and `fun a b => JD a b m`
 respectively): `Σ_{p,q} p.2 · q.2 · ker p.1 q.1`. -/
-private def biQuad (ker : (Fin 5 → ℕ) → (Fin 5 → ℕ) → ℚ) (F : Poly) : ℚ :=
+def biQuad (ker : (Fin 5 → ℕ) → (Fin 5 → ℕ) → ℚ) (F : Poly) : ℚ :=
   (F.map (fun p => (F.map (fun q => p.2 * q.2 * ker p.1 q.1)).sum)).sum
 
 /-- `Ical F` is `biQuad` at the kernel `DInt (a + b)` (`rfl`). -/
