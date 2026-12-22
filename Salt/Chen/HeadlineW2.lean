@@ -1176,14 +1176,14 @@ term is `≤ 12·L³` (`ω(Q) ≤ Q ≤ L` by `a12_omega_le`, `log(QD) ≤ 2L`, 
 `(1 + ε)·log z ≤ 2L`, `log w₀ ≥ 1` by `a12_logw0_ge_one`); and `24·L¹³ ≤ x` from
 `a12_logpow_le_rpow 13 (1/2)` with `24 ≤ √x` at `log x ≥ 200`. The `hcl` slot of `Goldbach/Op`
 and `Asm6`. -/
-theorem a12_close : ∀ C : ℝ, 0 ≤ C → ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →
+theorem a12_close : ∀ C : ℝ, ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →
     (opQ : ℝ) ≤ Real.log x →
     C * (x : ℝ) / (Real.log x) ^ (11 : ℝ) + C * (x : ℝ) / (Real.log x) ^ (11 : ℝ)
         + 2 * Real.log x
             * ((opQ.primeFactors.card : ℝ) + Real.log ((opQ : ℝ) * (opD x)) / Real.log 3)
             * ((1 + opEps) * Real.log ((opZ x : ℕ) : ℝ) / Real.log (w0R opEps))
       ≤ (x : ℝ) / (Real.log x) ^ 10 := by
-  intro C hC
+  intro C
   obtain ⟨x₂, h₂⟩ := a12_log_ge (max 200 (4 * C))
   obtain ⟨x₃, h₃⟩ := a12_logpow_le_rpow 13 (1 / 2) (by norm_num) (by norm_num)
   refine ⟨max x₂ x₃, ?_⟩
@@ -1402,7 +1402,7 @@ the sum is `≤ 4L` (`a12_primeInv_le`), `log(Q·(D + y)) ≤ 3L`, so the third 
 and `128·L¹⁴ ≤ x` from `a12_logpow_le_rpow 14 (1/2)` with `128 ≤ (27/10)⁵ ≤ e¹⁰⁰ ≤ √x`
 (`a12_pow27_le_exp`) at `log x ≥ 200`; the `C` terms as in `a12_close`. The `hcl` slot of
 `Goldbach/Omega`. -/
-theorem a12_close2 : ∀ C : ℝ, 0 ≤ C → ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →
+theorem a12_close2 : ∀ C : ℝ, ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →
     (opQ : ℝ) ≤ Real.log x →
     C * (x : ℝ) / (Real.log x) ^ (11 : ℝ) + C * (x : ℝ) / (Real.log x) ^ (11 : ℝ)
         + 2 * Real.log x
@@ -1411,7 +1411,7 @@ theorem a12_close2 : ∀ C : ℝ, 0 ≤ C → ∃ x₁ : ℕ, ∀ x : ℕ, x₁ 
             * ((1 + opEps) * Real.log ((opZ x : ℕ) : ℝ) / Real.log (w0R opEps))
             * (∑ p ∈ (Finset.Icc (opZ x) (opY x)).filter Nat.Prime, 1 / ((p : ℝ) - 1))
       ≤ (x : ℝ) / (Real.log x) ^ 10 := by
-  intro C hC
+  intro C
   obtain ⟨x₂, h₂⟩ := a12_log_ge (max 200 (4 * C))
   obtain ⟨x₃, h₃⟩ := a12_logpow_le_rpow 14 (1 / 2) (by norm_num) (by norm_num)
   refine ⟨max x₂ x₃, ?_⟩
@@ -1680,7 +1680,7 @@ theorem a12_hA1_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ, ∀ x :
     ≤ A1primeSumW opQ opA x (opP x) := by
   obtain ⟨B, C, hB, hC, hbvfun⟩ := (a12_hBV_A1_of_SW hSWall)
   obtain ⟨x₂, hlev⟩ := a12_level B hB
-  obtain ⟨x₃, hcl⟩ := a12_close C hC
+  obtain ⟨x₃, hcl⟩ := a12_close C
   refine ⟨max (max x₂ x₃) 4, ?_⟩
   intro x hx hP hPodd hPz hPlow hQP hQma hz3 hzD hD1 hStop hwz hQ2 hQlog
   have hx4 : 4 ≤ x := by omega
@@ -1754,7 +1754,7 @@ theorem a12_hA2_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ, ∀ x :
         + (x : ℝ) / (Real.log x) ^ 10 := by
   obtain ⟨B, C, hB, hC, hbvfun⟩ := (a12_hBV_A2_of_SW hSWall)
   obtain ⟨x₂, hlev⟩ := a12_level2 B hB
-  obtain ⟨x₃, hcl⟩ := a12_close2 C hC
+  obtain ⟨x₃, hcl⟩ := a12_close2 C
   obtain ⟨x₄, hcd2⟩ := a12_cdiv2
   obtain ⟨x₅, hcds⟩ := a12_cdivStop
   refine ⟨max (max (max x₂ x₃) (max x₄ x₅)) 4, ?_⟩

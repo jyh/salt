@@ -124,7 +124,7 @@ primesInWindow (opZ x) (opY x)` is `opf_window_sdiff`; the divisor nesting is `o
 window.  `(opPs x).primeFactors \ (opP x).primeFactors = primesInWindow (opZ x) (opY x)` once
 `opZ x ≤ opY x` (nonempty nesting) and `opW' ≤ opZ x` (the `opW'`-floor of `opPs` is subsumed
 by the `opZ`-floor of the window). -/
-theorem opf_window_sdiff (x : ℕ) (hzy : opZ x ≤ opY x) (hwz : opW' ≤ opZ x) :
+theorem opf_window_sdiff (x : ℕ) (hwz : opW' ≤ opZ x) :
     (opPs x).primeFactors \ (opP x).primeFactors
       = Salt.BrunLower.primesInWindow (opZ x : ℝ) (opY x : ℝ) := by
   rw [opf_Ps_primeFactors, opf_P_primeFactors]
@@ -178,6 +178,6 @@ theorem hWy_at_op : ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →
     linarith
   exact W_ratio_upper x (opZ x) (opY x) (opP x) (opPs x) (opf_P_sq x) (opf_Podd x)
     (opf_Ps_sq x) (opf_Psodd x) (opf_PdvdPs x hzy) hz3R hzyR hz38
-    (opf_window_sdiff x hzy hw'z)
+    (opf_window_sdiff x hw'z)
 
 end Salt.Chen

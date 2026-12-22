@@ -317,7 +317,7 @@ theorem gold_a12_hA1 : ∃ x₁ : ℕ, ∀ N : ℕ, x₁ ≤ N →
         if n % opQ = opA % opQ ∧ Nat.Coprime (goldOpP N) (N - n) then vonMangoldt n else 0 := by
   obtain ⟨B, C, hB, hC, hbvfun⟩ := gold_a12_hBV_A1
   obtain ⟨x₂, hlev⟩ := a12_level B hB
-  obtain ⟨x₃, hcl⟩ := a12_close C hC
+  obtain ⟨x₃, hcl⟩ := a12_close C
   obtain ⟨xt, -, htower⟩ := opf_tower
   refine ⟨max (max (max x₂ x₃) xt) 4, fun N hN => ?_⟩
   have hx4 : 4 ≤ N := by omega

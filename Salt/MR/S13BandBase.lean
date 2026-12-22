@@ -368,11 +368,11 @@ theorem s13_band_gWin {Xd P Q : ℕ}
     (hP : (2458 / 100 : ℝ) ≤ Real.log (Real.log ((P : ℕ) : ℝ)))
     (hQ1 : (1 : ℝ) ≤ Real.log ((Q : ℕ) : ℝ))
     (hreg : Real.log ((Q : ℕ) : ℝ) ≤ Real.sqrt (Real.log ((Xd : ℕ) : ℝ))) :
-    ∀ k : ℕ, Xd ≤ k → k ≤ 2 * Xd →
+    ∀ k : ℕ, Xd ≤ k →
       Real.exp (2 * Real.exp 1
           * (Real.log (Real.log ((Q : ℕ) : ℝ)) - Real.log (Real.log ((P : ℕ) : ℝ)) + 25))
         ≤ (Real.log ((k : ℕ) : ℝ)) ^ (3 : ℝ) := by
-  intro k hk1 hk2
+  intro k hk1
   have hXd0 : (0 : ℝ) < ((Xd : ℕ) : ℝ) := by
     rcases Nat.eq_zero_or_pos Xd with hz | hz
     · rw [hz] at hX2; norm_num at hX2
@@ -555,7 +555,7 @@ theorem doorBandBase_family {R : ChowlaRegime} {M x₀ : ℕ} {C' K ρ : ℝ} {C
   · -- ⟦`gWin`⟧
     intro k hk1 hk2
     have h := s13_band_gWin (by linarith) hX2 (s13_band_loglog_calP_one M)
-      (s13_band_log_calQK_two_ge M hM) hreg k hk1 hk2
+      (s13_band_log_calQK_two_ge M hM) hreg k hk1
     simpa only [s13Aexp] using h
   · -- ⟦`grade`⟧ the gate line, transported by the base-floor bridge
     refine le_trans hgate.grade ?_
@@ -792,7 +792,7 @@ theorem doorBandBase_family' {R : ChowlaRegime} {M x₀ : ℕ} {C' K ρ : ℝ} {
   · -- ⟦`gWin`⟧
     intro k hk1 hk2
     have h := s13_band_gWin (by linarith) hX2 (s13_band_loglog_calP_one M)
-      (s13_band_log_calQK_two_ge M hM) hreg k hk1 hk2
+      (s13_band_log_calQK_two_ge M hM) hreg k hk1
     simpa only [s13Aexp] using h
   · -- ⟦`grade`⟧ the gate line, transported by the base-floor bridge
     refine le_trans hgate.grade ?_
@@ -923,7 +923,7 @@ theorem doorBandBase_family_gk (K : ℕ) {R : ChowlaRegime} {M x₀ : ℕ} {C' K
   · -- ⟦`gWin`⟧
     intro k hk1 hk2
     have h := s13_band_gWin (by linarith) hX2 (s13_band_loglog_calP_one_gk K M)
-      (s13_band_log_calQK_two_ge_gk K M hM) hreg k hk1 hk2
+      (s13_band_log_calQK_two_ge_gk K M hM) hreg k hk1
     simpa only [s13Aexp] using h
   · -- ⟦`grade`⟧ the gate line, transported by the base-floor bridge
     refine le_trans hgate.grade ?_
@@ -1053,7 +1053,7 @@ theorem doorBandBase_family'_gk (K : ℕ) {R : ChowlaRegime} {M x₀ : ℕ} {C' 
   · -- ⟦`gWin`⟧
     intro k hk1 hk2
     have h := s13_band_gWin (by linarith) hX2 (s13_band_loglog_calP_one_gk K M)
-      (s13_band_log_calQK_two_ge_gk K M hM) hreg k hk1 hk2
+      (s13_band_log_calQK_two_ge_gk K M hM) hreg k hk1
     simpa only [s13Aexp] using h
   · -- ⟦`grade`⟧ the gate line, transported by the base-floor bridge
     refine le_trans hgate.grade ?_

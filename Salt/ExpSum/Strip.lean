@@ -692,7 +692,7 @@ are antitone and nonnegative on `(M, x]` and every prefix `∑_{M<n≤k} z n`
 (`M < k ≤ x`) has norm `≤ B` (`0 ≤ B`), then the weighted sum obeys
 `‖∑_{M<n≤x} w n · z n‖ ≤ w(M+1)·B`.  (ℕ Abel by parts + telescoping.) -/
 lemma abel_antitone_prefix (M x : ℕ) (hMx : M < x) (w : ℕ → ℝ) (z : ℕ → ℂ)
-    (B : ℝ) (hB : 0 ≤ B) (hwnn : ∀ n, M < n → n ≤ x → 0 ≤ w n)
+    (B : ℝ) (hwnn : ∀ n, M < n → n ≤ x → 0 ≤ w n)
     (hwanti : ∀ n, M < n → n < x → w (n + 1) ≤ w n)
     (hpref : ∀ k, M < k → k ≤ x → ‖∑ n ∈ Finset.Ioc M k, z n‖ ≤ B) :
     ‖∑ n ∈ Finset.Ioc M x, ((w n : ℝ) : ℂ) * z n‖ ≤ w (M + 1) * B := by
@@ -781,7 +781,7 @@ lemma zeta_weighted_block (σ t : ℝ) (hσ : 0 < σ) (M x : ℕ) (hM1 : 1 ≤ M
   rw [hcong]
   -- Abel weighting
   have habel := abel_antitone_prefix M x hMx (fun n => (n : ℝ) ^ (-σ))
-    (fun n => eR (phi t (n : ℤ))) B hB
+    (fun n => eR (phi t (n : ℤ))) B
     (fun n hn _ => Real.rpow_nonneg (Nat.cast_nonneg n) _)
     (fun n hn _ => by
       have hn0 : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
@@ -802,13 +802,12 @@ lemma zeta_weighted_block (σ t : ℝ) (hσ : 0 < σ) (M x : ℕ) (hM1 : 1 ≤ M
 lies in exactly one factorial-shifted window `[M^{k'−2}/(k'−2)!, M^{k'−1}/(k'−1)!]`
 with `4 ≤ k' ≤ k`.  The adjacent windows tile the `t`-axis via
 `zeta_block_window_meet`. -/
-lemma window_coverage (k : ℕ) (hk : 4 ≤ k) (M : ℕ) (t : ℝ) (hkM : (k : ℝ) ≤ (M : ℝ))
+lemma window_coverage (k : ℕ) (hk : 4 ≤ k) (M : ℕ) (t : ℝ)
     (hlo : (M : ℝ) ^ (2 : ℝ) / 2 < t)
     (hhi : t ≤ (M : ℝ) ^ ((k : ℝ) - 1) / ((k - 1).factorial : ℝ)) :
     ∃ k', 4 ≤ k' ∧ k' ≤ k ∧
       (M : ℝ) ^ ((k' : ℝ) - 2) / ((k' - 2).factorial : ℝ) ≤ t ∧
       t ≤ (M : ℝ) ^ ((k' : ℝ) - 1) / ((k' - 1).factorial : ℝ) := by
-  clear hkM
   revert hhi
   induction k, hk using Nat.le_induction with
   | base =>
@@ -943,7 +942,7 @@ theorem zeta_block_dispatch (k : ℕ) (hk : 4 ≤ k) (σ t : ℝ)
           rw [show ((3 : ℝ) - 1) = (2 : ℝ) by norm_num,
             show (((3 : ℕ) - 1).factorial : ℝ) = 2 from by norm_num [Nat.factorial]]
         rw [hMsqeq] at hc3
-        obtain ⟨k', h4k', hk'k, hlk', huk'⟩ := window_coverage k hk M t hkM hc3 hguard
+        obtain ⟨k', h4k', hk'k, hlk', huk'⟩ := window_coverage k hk M t hc3 hguard
         have hMk' : (k'.factorial : ℝ) ^ 6 ≤ (M : ℝ) := by
           refine le_trans ?_ hM
           have : (k'.factorial : ℝ) ≤ (k.factorial : ℝ) := by
@@ -1013,7 +1012,7 @@ lemma sq_le_two_pow (k : ℕ) (hk : 4 ≤ k) : k ^ 2 ≤ 2 ^ k := by
 /-- **The head coefficient bound.**  `(2·(k!)^6)^e ≤ 8` for `0 ≤ e ≤ 2^{−(k+2)}` and
 `k ≥ 4` — the k-free constant that keeps the strip constant absolute.  Crude log
 bounds (`k! ≤ k^k`, `log k ≤ k`, `k² ≤ 2^k`) suffice inside the budget slack. -/
-lemma head_coeff_le (k : ℕ) (hk : 4 ≤ k) (e : ℝ) (he0 : 0 ≤ e)
+lemma head_coeff_le (k : ℕ) (hk : 4 ≤ k) (e : ℝ)
     (he : e ≤ 1 / (2 : ℝ) ^ (k + 2)) : (2 * (k.factorial : ℝ) ^ 6) ^ e ≤ 8 := by
   have hfacpos : (0 : ℝ) < (k.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos k
   have hbase_pos : (0 : ℝ) < 2 * (k.factorial : ℝ) ^ 6 := by positivity
@@ -1207,7 +1206,7 @@ lemma m0_guard (k : ℕ) (hk : 4 ≤ k) (t : ℝ) (ht : 1 ≤ t) (c : ℕ) (hc0 
 absorbed into the k-free head coefficient `8` (head_coeff_le), the tail power into
 `t^{B_k}`, and `1+log M₀ ≤ 2(1+log t)` from `t ≥ 4(k!)^6`. -/
 theorem zeta_head_bound (k : ℕ) (hk : 4 ≤ k) (σ t : ℝ)
-    (hσlo : 1 - 1 / (2 : ℝ) ^ (k + 2) ≤ σ) (hσhi : σ ≤ 2)
+    (hσlo : 1 - 1 / (2 : ℝ) ^ (k + 2) ≤ σ)
     (ht : 4 * (k.factorial : ℝ) ^ 6 ≤ t) :
     ∑ n ∈ Finset.Icc 1 (k.factorial ^ 6 * ⌈t ^ (1 / ((k : ℝ) - 1))⌉₊), (n : ℝ) ^ (-σ)
       ≤ 16 * t ^ (1 / ((2 : ℝ) ^ (k + 2) * ((k : ℝ) - 1))) * (1 + Real.log t) := by
@@ -1262,7 +1261,7 @@ theorem zeta_head_bound (k : ℕ) (hk : 4 ≤ k) (σ t : ℝ)
     have hM01 : (M₀ : ℝ) ^ (1 - σ) ≤ ((2 * (k.factorial : ℝ) ^ 6) * tp) ^ (1 - σ) :=
       Real.rpow_le_rpow (by positivity) hM₀le h1σ0
     rw [Real.mul_rpow (by positivity) (le_of_lt htppos)] at hM01
-    have hcoef := head_coeff_le k hk (1 - σ) h1σ0 h1σε
+    have hcoef := head_coeff_le k hk (1 - σ) h1σε
     have htpsig : tp ^ (1 - σ) ≤ t ^ (1 / ((2 : ℝ) ^ (k + 2) * e)) := by
       rw [htp, ← Real.rpow_mul (le_of_lt htpos)]
       apply Real.rpow_le_rpow_of_exponent_le ht1
@@ -1425,7 +1424,7 @@ theorem zeta_strip_family : ∃ C : ℝ, 1 ≤ C ∧ ∀ k : ℕ, 4 ≤ k → �
         Complex.norm_cpow_eq_rpow_re_of_pos (by exact_mod_cast hn.1 : (0:ℝ) < (n:ℝ)),
         Complex.neg_re, hsre]
     rw [Finset.sum_congr rfl hterm]
-    exact zeta_head_bound k hk σ t hσlo hσhi ht
+    exact zeta_head_bound k hk σ t hσlo ht
   -- (D) ladder
   have hLad : ‖∑ n ∈ Finset.Ioc M₀ N, (n : ℂ) ^ (-s)‖ ≤ 4044 * (1 + Real.log t) := by
     have hguard := m0_guard k hk t ht1 c hc0 (Nat.le_ceil _)

@@ -162,7 +162,7 @@ theorem zeta_block_dispatch_twist (k : ℕ) (hk : 4 ≤ k) (σ t β : ℝ)
           rw [show ((3 : ℝ) - 1) = (2 : ℝ) by norm_num,
             show (((3 : ℕ) - 1).factorial : ℝ) = 2 from by norm_num [Nat.factorial]]
         rw [hMsqeq] at hc3
-        obtain ⟨k', h4k', hk'k, hlk', huk'⟩ := window_coverage k hk M t hkM hc3 hguard
+        obtain ⟨k', h4k', hk'k, hlk', huk'⟩ := window_coverage k hk M t hc3 hguard
         have hMk' : (k'.factorial : ℝ) ^ 6 ≤ (M : ℝ) := by
           refine le_trans ?_ hM
           have : (k'.factorial : ℝ) ≤ (k.factorial : ℝ) := by

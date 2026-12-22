@@ -81,9 +81,9 @@ theorem A2massSum_le_final (N : ℕ) : A2massSum N ≤ 43 / 75 := massSum_le_A2_
 112618127/200000000` plus the `∫_{12}^∞` cubic tail), tighter than the frozen `43/75 = 0.57333`
 that `massSum_le_A2_final` exposes.  Re-derives that reduction with the sharp integral bound
 (`Ebar_integral_le_sharp`), used to meet the razor's tight A₂ sub-budget. -/
-theorem Ebar_integral_le_sharp : ∀ b, 2 ≤ b →
+theorem Ebar_integral_le_sharp : ∀ b,
     (∫ v in (2 : ℝ)..b, Ebar v) ≤ 112618127 / 200000000 + (1 / 10000) / (2 * 12 ^ 2) := by
-  intro b hb
+  intro b
   rcases le_or_gt b 12 with hb12 | hb12
   · have hsplit : (∫ v in (2 : ℝ)..12, Ebar v)
         = (∫ v in (2 : ℝ)..b, Ebar v) + ∫ v in b..12, Ebar v :=
@@ -125,7 +125,7 @@ theorem massSum_le_A2_sharp (N : ℕ) :
           apply intervalIntegral.integral_mono_on hle2 (Xe_intervalIntegrable K 2 _)
             (Ebar_intervalIntegrable 2 _)
           intro v hv; exact (hdom K).1 v hv.1
-      _ ≤ _ := Ebar_integral_le_sharp ((K : ℝ) + 2) hle2
+      _ ≤ _ := Ebar_integral_le_sharp ((K : ℝ) + 2)
   rcases Nat.eq_zero_or_pos N with h0 | hpos
   · subst h0
     simp only [A2massSum, Finset.range_zero, Finset.filter_empty, Finset.sum_empty]
