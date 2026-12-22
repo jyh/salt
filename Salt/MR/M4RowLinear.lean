@@ -6156,61 +6156,6 @@ theorem m4MrowChi_le_a2Mrow_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd) {Ct C
             / ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 12)) := by ring
   linarith
 
-/-- **⟦THE D2 DELIVERABLE AT THE DOOR⟧ THE `a2Mrow_L`-GENRE ROW FAMILY**
-(`m4_hrowsSum_chi_door_L`).  §9 at the door family and the vacuous ball, landed inside the
-FROZEN interface's row constant: this is `thm_a2'_of_rows_chiSummed_L`'s `hrowsSum` slot at the
-constant families `Cs χ := Ct`, `Ccc χ := Cp`, `ε χ := ε`.
-
-The frame `CalFrameK (1/12) (H1doorL M) (AdoorL M) (3072M) M 2 X_d` is the LANDED
-`ThmA2.calFrameK_doorH1_at`, so only `1 ≤ M` and the cutoff `Q₂ ≤ X_d` are asked for. -/
-theorem m4_hrowsSum_chi_door_L :
-    ∃ Ct Cp : ℝ, 0 < Ct ∧ 0 < Cp ∧
-      ∀ (q : ℕ) [NeZero q] (c a : ℕ → ℂ) (bfam : ℕ → ℕ → ℂ),
-        (∀ n : ℕ, ‖a n‖ ≤ 1) → (∀ j m : ℕ, ‖bfam j m‖ ≤ 1) → (∀ p : ℕ, ‖c p‖ ≤ 1) →
-      ∀ (N Xd M : ℕ) (X h ε : ℝ) (t₁ : DirichletCharacter ℂ q → ℝ),
-        1 ≤ M → calQK (AdoorL M) (3072 * M) M 2 ≤ Xd →
-        2 * Xd ≤ N → (N : ℝ) ≤ 4 * (Xd : ℝ) →
-        (∀ j ∈ Finset.Icc 1 2, ∀ p m, p.Prime → calP (AdoorL M) (3072 * M) j ≤ p →
-          p ≤ calQK (AdoorL M) (3072 * M) M j → ¬ p ∣ m → a (p * m) = bfam j m * c p) →
-        (∀ j ∈ Finset.Icc 1 2, ∀ p m : ℕ, p.Prime → calP (AdoorL M) (3072 * M) j ≤ p →
-          p ≤ calQK (AdoorL M) (3072 * M) M j → c p * bfam j m ≠ 0 →
-          (Xd : ℝ) ≤ (p : ℝ) * (m : ℝ) ∧ (p : ℝ) * (m : ℝ) ≤ 2 * (Xd : ℝ)) →
-        (∀ n : ℕ, a n ≠ 0 → Xd ≤ n ∧ n ≤ 2 * Xd) →
-        Real.log ((calQK (AdoorL M) (3072 * M) M 2 : ℕ) : ℝ)
-            ≤ Real.sqrt (Real.log (Xd : ℝ)) →
-        (100 : ℝ) ≤ Real.sqrt (Real.log (Xd : ℝ)) →
-        (∀ j ∈ Finset.Icc 1 2,
-          ((Nat.sqrt Xd : ℝ) + 1)
-              * ∏ p ∈ primeBand (calP (AdoorL M) (3072 * M) j)
-                    (calQK (AdoorL M) (3072 * M) M j), (1 + 3 / (p : ℝ))
-            ≤ (Xd : ℝ) * (Real.log ((calP (AdoorL M) (3072 * M) j : ℕ) : ℝ)
-                / Real.log ((calQK (AdoorL M) (3072 * M) M j : ℕ) : ℝ))) →
-        4 ≤ h → 0 < X → 0 ≤ Real.log X → X ≤ 4 * (Xd : ℝ) →
-        ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ) ≤ h →
-        (∀ χ : DirichletCharacter ℂ q, ∀ T : ℝ, X / h ≤ T → 2 * T ≤ X →
-          TannGate X (2 * T) → 5 ≤ Real.log (Real.log (2 * T)) →
-          (∫ t in seamAnn X (2 * T), ‖spoly N (chiBarCoeff q χ a) t‖ ^ 2)
-            ≤ 8 * (0 : ℝ) ^ 2
-              + (∫ t in (seamAnn X (2 * T) \ seamBall X (t₁ χ))
-                  ∩ seamTtotG (chiBarCoeff q χ c) (calP (AdoorL M) (3072 * M))
-                      (calQK (AdoorL M) (3072 * M) M) (calH (H1doorL M))
-                      (mrAlpha (1 / 12)) 2,
-                  ‖spoly N (chiBarCoeff q χ a) t‖ ^ 2)
-              + 2 * ((2 * T / X + 1) * (Real.log X) ^ (-theta293 + ε))) →
-        ∀ χ : DirichletCharacter ℂ q, ∀ T : ℝ, X / h ≤ T → 2 * T ≤ X →
-          TannGate X (2 * T) → 5 ≤ Real.log (Real.log (2 * T)) →
-          X / h / T * (∫ t in seamAnn X (2 * T), ‖spoly N (chiBarCoeff q χ a) t‖ ^ 2)
-            ≤ a2Mrow_L Ct Cp M Xd X ε := by
-  obtain ⟨Ct, Cp, hCt, hCp, hrows⟩ := m4_hrowsSum_chi
-  refine ⟨Ct, Cp, hCt, hCp, ?_⟩
-  intro q _ c a bfam ha1 hb1 hc1 N Xd M X h ε t₁ hM hXdQ hNXd hN4 hcoef hwin hasupp hQXd
-    hXdbig hdom hh4 hX0 hL0 hX4Xd hQ1h hcap χ T hT hTX2 hTgate hTll
-  have hXd1 : 1 ≤ Xd := le_trans (one_le_calQK (AdoorL M) (3072 * M) M 2) hXdQ
-  refine (hrows q c a bfam ha1 hb1 hc1 N Xd (AdoorL M) (3072 * M) M 2 (H1doorL M) X h
-    (1 / 12) ε t₁ (fun _ => 0) (calFrameK_doorH1_at_L M Xd hM hXdQ) hNXd hN4 hcoef hwin
-    hasupp hQXd hXdbig hdom hh4 hX0 hL0 hX4Xd hQ1h hcap χ T hT hTX2 hTgate hTll).trans ?_
-  exact m4MrowChi_le_a2Mrow_L hM hXd1 hCp.le
-
 /-- **THE DOOR BRIDGE, AT THE G-LEVER** (`m4MrowChi_le_a2Mrow_L_gk`).  The
 landed proof at `G := s13GK K M`: `level1_term_door_decays_L_gk` supplies the level-1 leg
 (K-INVARIANT, `ThmA2.a2Level1_gk_eq` puts it back as `a2Level1_L M`), and the Lemma-12 rows land

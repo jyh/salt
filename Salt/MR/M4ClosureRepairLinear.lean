@@ -282,8 +282,8 @@ theorem m4_chiSummedFreeRow_of_doorAssembly_pool'_gated_L {R : ChowlaRegime} {M 
     hF.band_pool
 
 /-- **⟦D4 — ITEM 11 AT THE `end'` CHAIN, GATED⟧**
-(`m4_chiSummedFreeRow_of_doorAssembly_pool_end'_gated_L`) — the twin of
-`M4RowsChiEndPrime.m4_chiSummedFreeRow_of_doorAssembly_pool_end'` whose `henv` binder is
+(`m4_chiSummedFreeRow_of_doorAssembly_pool_end'_gated_L`) — the linear `end'` JOIN fuse
+(cf. `M4RowsChiEndPrime.m4_chiSummedFreeRow_of_doorAssembly_pool_end'_gk`) whose `henv` is
 `SocketBaseL`-gated, so that `M4ArithPool.m4_arith_henv_rho_pool_L` can fill it.  Every other
 binder is that exit's VERBATIM. -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_pool_end'_gated_L :

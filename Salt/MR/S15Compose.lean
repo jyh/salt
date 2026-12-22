@@ -2296,8 +2296,7 @@ theorem s15_bandGate'_of_grade_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : �
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §5 and §8: the twin's residue re-elaborates against the instantiated prefix.
-/-- `logChowla2_conditional_sharp` (:1338) at the lever, UNIFORM IN `K` — the pin
-`K := 500000` is taken one declaration below, in `logChowla2_conditional_sharp_gk`. -/
+/-- `logChowla2_conditional_sharp` (:1338) at the lever, UNIFORM IN `K` (`K ≤ 1.7·10⁸`). -/
 theorem logChowla2_conditional_sharp_atK_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧
@@ -2369,28 +2368,6 @@ theorem logChowla2_conditional_sharp_atK_gk (K : ℕ) (hK : K ≤ 170000000) :
     (doorBandBase_family'_gk K hsel.hM hρ0 hρ1 (fun _ => le_rfl) hHreg
       (hgarm R.Hhi R.hHlohi le_rfl) harith hgate)
     harith
-
-/-- **⟦THE PIN⟧** (`logChowla2_conditional_sharp_gk`) — `logChowla2_conditional_sharp` (:1338)
-at the lever, with `K` MOVED INTO THE ∃-PREFIX and instantiated at the working value
-`K = 500000` (which clears `DoorFrame`'s `A_gate_logK` side condition `K ≤ 1.7·10⁸` by ~340×,
-discharged here by `norm_num`).  The ℝ-valued constant the landed statement called `K` is
-written `Kc` so the lever's binder is unshadowed.
-
-Below this point the family is no longer uniform in `K`: this is where the numeral enters. -/
-theorem logChowla2_conditional_sharp_gk :
-    ∃ (K : ℕ) (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),
-      0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧
-      ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),
-        max Hcap (max arcFloor36 loglogFloor50) ≤ U1floor →
-        ∃ R : ChowlaRegime, R.eps = ε ∧ R.Hlo = U1floor ∧ g R.Hhi R.ω ≤ R.x ∧
-          (50 ≤ Real.log (Real.log (R.Hlo : ℝ)) →
-            Real.log (Real.log (R.Hhi : ℝ))
-              ≤ Real.log (Real.log (R.Hlo : ℝ)) ^ ((9 : ℝ) / 2)) ∧
-          ∀ M : ℕ, S15Sel'_gk K Cg δ₀ Ct (doorRhoOfDelta (s12DeltaSock δ₀ Kc)) x₀ Mfl R M →
-            S15CrossingBound_gk K R M → ¬ logChowla2Fails R.eps R.x R.ω := by
-  obtain ⟨ε, Cg, Kc, δ₀, Ct, x₀, Hcap, Mfl, hε, hCg, hKc, hδ₀, hCt, hMfl, hbody⟩ :=
-    logChowla2_conditional_sharp_atK_gk 500000 (by norm_num)
-  exact ⟨500000, ε, Cg, Kc, δ₀, Ct, x₀, Hcap, Mfl, hε, hCg, hKc, hδ₀, hCt, hMfl, hbody⟩
 
 /-- `s15_socketBase_inhabited' (:1352)` at the lever. -/
 theorem s15_socketBase_inhabited'_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ}

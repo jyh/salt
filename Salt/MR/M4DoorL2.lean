@@ -710,33 +710,6 @@ theorem m4_doorL2_supply_gk (K : ℕ) :
     mul_le_mul_of_nonneg_left (hceil H hlo hhi) (by linarith)
   linarith
 
-/-- **THE `L²` DOOR SUPPLY AT THE IMPROVED COUNT, AT THE LEVER** — `m4_doorL2_supply_500`
-(:201). -/
-theorem m4_doorL2_supply_500_gk (K : ℕ) :
-    ∃ (Cg KXi : ℝ), 1 ≤ Cg ∧ 0 < KXi ∧ ∃ H₀ : ℕ,
-      ∀ (R : ChowlaRegime), R.eps = 1 / 500 → H₀ ≤ R.Hlo →
-        ∀ (Braw : ℕ → ℝ) (Bceil δ : ℝ) (M k : ℕ),
-          M4DoorGates_gk K Cg R M k δ →
-          (∀ H : ℕ, 0 ≤ Braw H) →
-          M4SievedDoorSq_gk K R M Braw →
-          (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → Braw H ≤ Bceil) →
-            MRTUniformityXiL2 R (2 * KXi * Bceil + δ / 2 + 8 * 2 ^ k / (R.x : ℝ)) := by
-  obtain ⟨Cg, hCg, hsup⟩ := m4_doorL2_supply_gk K
-  obtain ⟨Klcm, hKlcm, _, hcount⟩ := bigXi_bounded_500
-  obtain ⟨H₀, hH₀⟩ := hsup (1 / 500) (by norm_num)
-  refine ⟨Cg, 32 * Klcm * ((2 : ℝ) ^ 35) ^ 2 / (((1 : ℚ) / 500 : ℚ) : ℝ) ^ 10, hCg,
-    ?_, H₀, ?_⟩
-  · have h500 : (0 : ℝ) < (((1 : ℚ) / 500 : ℚ) : ℝ) ^ 10 := by norm_num
-    positivity
-  intro R hReps hfloor Braw Bceil δ M k hgates hBraw0 hsock hceil
-  refine hH₀ R hReps hfloor Braw _ Bceil δ M k hgates hBraw0 hsock ?_ ?_ hceil
-  · intro H _ hlo _
-    have h2 : 2 ≤ H := le_trans (two_le_regime_Hlo R) hlo
-    have := hcount H h2
-    rwa [hReps]
-  · have h500 : (0 : ℝ) < (((1 : ℚ) / 500 : ℚ) : ℝ) ^ 10 := by norm_num
-    positivity
-
 set_option linter.unusedVariables false in
 /-- **THE HEAD'S DOOR-FACING DEMAND AT THE LEVER** — `M4DoorL2HeadDemand` (:427).  The head's
 demand never reads the door base (`MRTUniformityXiL2` carries the whole `Ξ`-sum), so the twin
