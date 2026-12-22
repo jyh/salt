@@ -23,7 +23,8 @@ set) it counts, over EVERY declaration in `Salt/` (not only audited ones):
   FULCRUM-SHAPED  F-consumers >= 1 AND ¬F-consumers >= 1 (both horns deliver something)
   HALF-SHAPED     item 2 status OPEN, F-consumers >= 1, ¬F-consumers = 0 (the pull question: what would ¬P give?)
                   -- a SOCKET; the same shape at item 2 status FRAME is a HALF-SHAPED FRAME, counted and
-                  listed but never ranked (¬P is "the parameters are out of range").
+                  listed but never ranked (¬P is "the parameters are out of range"). At item 2 status GUARDED
+                  the same shape is counted in `neither`; the page prints how many.
 
 Pure Python 3 stdlib, source-level only -- every limit is printed at the TOP of the page.
 
@@ -317,6 +318,11 @@ def render(B, base: str, digest: str) -> str:
           sum(1 for x in R.values() if x["fprod_u"] or x["fprod_c"] or x["fprod_w"]),
           sum(1 for x in R.values() if x["nprod_u"] or x["nprod_c"] or x["nprod_f"])))
     A("")
+    A("`neither` holds %d GUARDED Props with an F-consumer and no ¬F-consumer. Every producer they have asks for more "
+      "or shows them at chosen arguments, so they are not proved as stated; HALF-SHAPED asks for status OPEN, and no "
+      "table on this page lists them." % sum(1 for x in R.values()
+                                             if x["cls"] == "-" and x["status"] == "GUARDED" and x["fc"]))
+    A("")
     fl = sorted((P for P, x in R.items() if x["cls"] == "FULCRUM"), key=lambda P: (-len(R[P]["nc"]) - len(R[P]["fc"]), P))
     A("## FULCRUM-SHAPED (%d) — both polarities consumed" % len(fl))
     A("")
@@ -414,6 +420,7 @@ def HP : Prop := ∀ x : ℕ, ∃ y, x + 1 ≤ y
 def HN (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + n < y
 def HR : Prop := ∀ x : ℕ, ∃ y, x + 2 < y
 def HFr (X j : ℕ) : Prop := 3 ≤ X ∧ 4 ≤ 2 ^ j
+def HGd (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + n < y + 1
 end Salt.Fx
 ''',
     "Salt/Fx/Main.lean": '''
@@ -428,6 +435,8 @@ theorem dich {C : ℕ} (hC : 0 < C) (hEngine : FQ C → TPC) : HBD := by
 theorem uses_open (h : HOpen) : True := trivial
 theorem uses_frame (h : HFr 5 2) : True := trivial
 theorem uses_open2 (h : HOpen) (h2 : HA 1) : True := trivial
+theorem hgd_at : HGd 3 := sorry
+theorem uses_gd (h : HGd 2) : True := trivial
 theorem neg_as_arrow (h : HA 1 → False) : True := trivial
 theorem prem_neg : ¬ HP → True := fun _ => trivial
 theorem prem_pos : HP → True := fun _ => trivial
@@ -454,7 +463,9 @@ EXPECT = {
     "Salt.Fx.TPC": ("HALF", 1, 0, 0, 1, 0),
     "Salt.Fx.NSZ": ("-", 0, 0, 0, 1, 0),
     "Salt.Fx.HFr": ("FRAME", 1, 0, 0, 0, 0),
+    "Salt.Fx.HGd": ("-", 1, 0, 0, 0, 0),       # GUARDED with an F-consumer: in `neither`, and counted on the page
 }
+EXPECT_PAGE = "`neither` holds 1 GUARDED Props with an F-consumer and no ¬F-consumer."
 EXPECT_KINDS = {  # (P, key) -> names
     ("Salt.Fx.FQ", "ncons_d"): ["Salt.Fx.not_fq"], ("Salt.Fx.FQ", "fcons_e"): ["Salt.Fx.dich"],
     ("Salt.Fx.HA", "ncons_d"): ["Salt.Fx.neg_as_arrow"], ("Salt.Fx.HP", "ncons_d"): ["Salt.Fx.prem_neg"],
@@ -475,6 +486,7 @@ def check_fixture(fx) -> list:
         if got != (cls, fc, nc, npd, dj, sp): errs.append("%s: %s, want %s" % (P, got, (cls, fc, nc, npd, dj, sp)))
     for (P, k), ns in EXPECT_KINDS.items():
         if P in R and sorted(set(R[P][k])) != ns: errs.append("%s %s: %s, want %s" % (P, k, R[P][k], ns))
+    if EXPECT_PAGE not in render(B, "fixture", "fixture"): errs.append("the page's GUARDED-in-neither count is not 1")
     if B["aud_uncond_neg"] != []: errs.append("aud_uncond_neg %s (item 1 ¬-walk regressed)" % B["aud_uncond_neg"])
     return errs
 
@@ -501,6 +513,10 @@ MUTANTS = [
      "theorem neg_open (h : ¬ HOpen) : True := trivial\nend Salt.Fx"),
     ("FRAME split: the frame gains an ∃ (becomes a socket)", "Salt/Fx/Defs.lean",
      "3 ≤ X ∧ 4 ≤ 2 ^ j", "3 ≤ X ∧ ∃ k, 4 ≤ 2 ^ k"),
+    ("GUARDED in neither: its producer binds the argument (DISCHARGED)", "Salt/Fx/Main.lean",
+     "hgd_at : HGd 3", "hgd_at (n : ℕ) : HGd n"),
+    ("GUARDED in neither: its F-consumer turns negative (FULCRUM side)", "Salt/Fx/Main.lean",
+     "uses_gd (h : HGd 2)", "uses_gd (h : ¬ HGd 2)"),
     ("comment stripping: commented ¬ consumer made live", "Salt/Fx/Main.lean",
      "-- theorem fake (h : ¬ HOpen) : True := trivial", "theorem fake (h : ¬ HOpen) : True := trivial"),
 ]

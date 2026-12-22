@@ -12,9 +12,10 @@ DELIVERABLE A -- HYPOTHESIS STATUS. For every corpus Prop-valued name P (item 1'
               nothing: each binds looser than `∧`, so the split would read inside it (`a ↔ b ∧ P`
               is `a ↔ (b ∧ P)`). `=` binds tighter, so `a = b ∧ P` still produces P. A producer
               carrying non-corpus Prop premises (`2 ≤ q → P q`, `(hRH : RiemannHypothesis)`,
-              `(hp : p.Prime)`) is GUARDED, and so
+              `(hp : p.Prime)`, bound by the declaration or by a section `variable` it uses) is GUARDED, and so
               is one that instantiates P at an argument that is not a name it binds (`theorem : P 3`,
-              `theorem (n) : P (n + 1)`, `theorem : P chi4`): it shows P at those arguments only.
+              `theorem (n) : P (n + 1)`, `theorem : P chi4`) or at one name twice (`theorem (n) : P n n`): it
+              shows P at those arguments only.
               At least one producer must be unguarded.
   GUARDED     P has such producers and every one of them is GUARDED. P is NOT proved as stated: each
               producer asks for more, or shows P at chosen arguments (`TwinPrimeConjecture` from an open premise).
@@ -22,7 +23,9 @@ DELIVERABLE A -- HYPOTHESIS STATUS. For every corpus Prop-valued name P (item 1'
               discharges: it is listed as a WITNESS of P (P holds at a point chosen to be satisfiable).
   STRUCTURAL  (HEURISTIC, rule printed as data) P hangs as a binder head on >= 1 audited
               conditional result AND P's definition body passes STRUCTURAL_RULE.
-  OPEN        neither.
+  FRAME       P has no producer and passes the parameter-frame rule (FRAME_TEXT, printed as data): a bundle of order
+              relations on parameters, not a mathematical claim.
+  OPEN        none of the four.
 DELIVERABLE B -- METHODS BY MACHINE. Each declaration's PROOF BODY (text after the statement,
 up to the next command) is tokenised and every token that resolves in item 1's name index (with
 item 1's namespace/open resolution) is a direct reference. Families are seeded by FAMILIES (data,
@@ -267,12 +270,24 @@ def _looser_than_and(final: str) -> bool:
 
 
 def _at_specific_args(s: str, head: str, bound: set) -> bool:
-    """`head a₁ … aₙ` with some aᵢ that is not a bound name (or `_`): P at specific arguments."""
+    """`head a₁ … aₙ` with some aᵢ that is not a bound name (or `_`), or with one bound name twice (`P n n` shows
+    P on the diagonal only): P at specific arguments."""
+    seen = set()
     for a in _top_atoms(s.lstrip("@").strip()[len(head):]):
         a = rc.strip_parens(a)
-        if a != "_" and not (_ATOM_IDENT.match(a) and a in bound):
+        if a == "_": continue
+        if a in seen or not (_ATOM_IDENT.match(a) and a in bound):
             return True
+        seen.add(a)
     return False
+
+
+def _used_vars(d) -> list:
+    """The section `variable` binders that this declaration takes: item 1's rule (a name of the binder stands in the
+    statement or in an `include`), and an instance binder one of whose own names does (Lean adds those by itself)."""
+    toks = set(rc.IDENT_RE.findall(d.stmt)) | d.includes
+    return [b for b in d.vars if b[0] in ("(", "[") and b[2] and
+            (any(n in toks for n in b[1]) or (b[0] == "[" and toks & set(rc.IDENT_RE.findall(b[2])[1:])))]
 
 
 def producer_heads(d, props):
@@ -280,7 +295,7 @@ def producer_heads(d, props):
     bs, concl = rc.split_decl(d)
     if concl is None: return [], False
     parts = rc.arrow_parts(concl)
-    guarded = any(op in ("(", "[") and t and _premise_like(t, d, props) for op, _, t in bs) \
+    guarded = any(op in ("(", "[") and t and _premise_like(t, d, props) for op, _, t in _used_vars(d) + bs) \
         or len(parts) > 1
     final = rc.strip_parens(parts[-1])
     bound = {n for _, ns, _ in bs for n in ns} | _forall_names(concl)
@@ -707,9 +722,9 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
              "CHOICE, so another Prop constant or predicate written as a binder is missed. The specific-argument "
              "mark reads "
              "source text: a bound name under a type ascription (`P (x : ℝ)`), passed as a named argument "
-             "(`P (q := k)`), or bound by a section `variable` reads as specific, so among the arguments as written "
-             "the mark can be one too many, never one too few; an argument fixed by elaboration and not written (an "
-             "inferred type or instance) is not read.")
+             "(`P (q := k)`), or bound by a section `variable` reads as specific, and so does a bound name written twice "
+             "(`P n n`). A premise bound by a section `variable` is read when the statement or an `include` names it. "
+             "An argument fixed by elaboration and not written (an inferred type or instance) is not read.")
     L.append("- **An `∃`-headed conclusion never discharges** (its head is `∃`); `∃ w, … ∧ P w` is reported as an "
              "∃-WITNESS producer beside the OPEN row instead. Whether it discharges a given consumer depends on how the "
              "consumer quantifies P's parameters — a question this parser does not answer.")
@@ -972,6 +987,11 @@ structure HFrame (X j : ℕ) : Prop where
   gate : HGate (X : ℝ) (2 * (X : ℝ))
 def HSock (b : ℕ → ℕ) (R : ℕ) : Prop := ∀ n : ℕ, n ≤ R → fxw (b n) ≤ R
 def HInh (c : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + c
+def HDiag (m n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + m * n
+def HVar (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 4
+def HInst (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 5
+def HStructG (q : ℕ) (A : Finset ℕ) : Prop :=
+  ∀ n ∈ A, n ≠ 1 ∧ Nat.Coprime n q
 end Salt.Fx
 ''',
     "Salt/LS/Fx.lean": '''
@@ -1020,6 +1040,18 @@ theorem free_n (n : ℕ) : ∃ X₀ : ℝ, ∀ X : ℝ, X₀ ≤ X → ∃ C : �
   ⟨0, fun X hX => ⟨X, hX, by linarith [Nat.cast_nonneg (α := ℝ) n]⟩⟩
 theorem free_o (n : ℕ) : ∃ c : ℝ, 0 < c ∧ c * 0 ≤ (n : ℝ) := ⟨1, one_pos, by simp⟩
 theorem free_u (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C + 1 := ⟨n, Nat.cast_nonneg n, by linarith⟩
+theorem hdiag_only (k : ℕ) : HDiag k k := fun x => ⟨x + 1, by omega⟩
+theorem hstructg_at : HStructG 3 ∅ := by simp [HStructG]
+theorem top_f (h : HStructG 5 ∅) : True := trivial
+section
+variable (hRH : RiemannHypothesis)
+include hRH
+theorem hvar_cond (k : ℕ) : HVar k := fun x => ⟨x + 1, by omega⟩
+end
+section
+variable {T₀ : Type} [Finite T₀]
+theorem hinst_cond (t : T₀) (k : ℕ) : HInst k := fun x => ⟨x + 1, by omega⟩
+end
 end Salt.Fx
 ''',
     "Salt/MR/VacuityWitnesses.lean": '''
@@ -1031,6 +1063,7 @@ end Salt.Fx
 #audit_axioms Salt.Fx.top_a Salt.Fx.top_b Salt.Fx.top_c Salt.Fx.top_d Salt.Fx.top_e
 #audit_axioms Salt.Entropy.ent_uses_ls Salt.LS.ls_core Salt.Entropy.ent_core Salt.Fx.hdis_holds
 #audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_n Salt.Fx.free_o Salt.LS.free_c
+#audit_axioms Salt.Fx.top_f
 ''',
     # O114's free-constant baseline for the fixture (check_fixture takes it out before the corpus is indexed):
     # a marked line on an unconditional and on a conditional result, a nested `unread` line, a class that is not
@@ -1055,7 +1088,13 @@ EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HPt": "DISCHARGED",
                  # FRAME (O13): a structure frame by fixpoint through a gate, and a socket that must NOT be FRAME
                  "Salt.Fx.HGate": "FRAME", "Salt.Fx.HFrame": "FRAME", "Salt.Fx.HSock": "OPEN",
                  # an inhabitant in an INHABITANT file (O114's witnesses) is a witness, never a discharge
-                 "Salt.Fx.HInh": "OPEN"}
+                 "Salt.Fx.HInh": "OPEN",
+                 # GUARDED: one bound name twice; a premise bound by a section variable (by `include`, by instance)
+                 "Salt.Fx.HDiag": "GUARDED", "Salt.Fx.HVar": "GUARDED", "Salt.Fx.HInst": "GUARDED",
+                 # GUARDED before STRUCTURAL: HStruct's body, with a producer at one argument
+                 "Salt.Fx.HStructG": "GUARDED"}
+# the payoff table counts the GUARDED Props that hang on an audited result (one here: HStructG, by top_f)
+EXPECT_GUARDED_HUNG = "and are NOT ranked here: 1 of them hang on at least one audited conditional result (next table)."
 FI = {f: i for i, (f, _) in enumerate(FAMILIES)}
 ENT, LS = 1 << FI["entropy decrement"], 1 << FI["large sieve"]
 EXPECT_GRAPH = {  # name -> (direct family mask, transitive family mask, transitive in-degree)
@@ -1115,6 +1154,7 @@ def check_fixture(fx, families=None) -> list:
     page, _ = render(B, "fixture", "fixture")       # the witness is NAMED on the page where no producer is
     if "| `Salt.Fx.HInh` | OPEN | — · witness `Salt.Fx.hinh_at` (Salt/MR/VacuityWitnesses.lean:" not in page:
         errs.append("HInh row does not name its witness")
+    if EXPECT_GUARDED_HUNG not in page: errs.append("the payoff table's GUARDED count is not 1")
     if len(B["hang"].get("Salt.Fx.HOpen", [])) != 2: errs.append("HOpen hang %s" % B["hang"].get("Salt.Fx.HOpen"))
     for n, (dm, tm, deg) in EXPECT_GRAPH.items():
         r = B["results"].get(n)
@@ -1193,6 +1233,15 @@ MUTANTS = [
      "hpt_bound (k : ℕ) : HPt k", "hpt_bound (k : ℕ) : HPt (k + 1)", None),
     ("A GUARDED (specific args): a ∀-bound argument made a constant", "Salt/Fx/Main.lean",
      "hdis_holds : ∀ n, HDis n := fun n m h => h", "hdis_holds : ∀ n, HDis 0 := fun n m h => h", None),
+    ("A GUARDED (specific args): the diagonal producer gets two names", "Salt/Fx/Main.lean",
+     "hdiag_only (k : ℕ) : HDiag k k", "hdiag_only (j k : ℕ) : HDiag j k", None),
+    ("A GUARDED (section variable): the `include` removed", "Salt/Fx/Main.lean", "include hRH\n", "", None),
+    ("A GUARDED (section instance): the instance binder removed", "Salt/Fx/Main.lean",
+     "variable {T₀ : Type} [Finite T₀]\n", "variable {T₀ : Type}\n", None),
+    ("A GUARDED before STRUCTURAL: the only producer removed (STRUCTURAL)", "Salt/Fx/Main.lean",
+     "theorem hstructg_at : HStructG 3 ∅ := by simp [HStructG]\n", "", None),
+    ("A payoff count: the GUARDED Prop's only audited user removed", "Salt/Fx/Main.lean",
+     "theorem top_f (h : HStructG 5 ∅) : True", "theorem top_f : True", None),
     ("B direct-ref arm: top_b's reference removed", "Salt/Fx/Main.lean",
      "top_b : 2 ≤ 3 := Salt.Entropy.ent_core", "top_b : 2 ≤ 3 := by norm_num", None),
     ("B open-resolution arm: `open` dropped", "Salt/Fx/Main.lean", "open Salt.Entropy\n", "\n", None),
