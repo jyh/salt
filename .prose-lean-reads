@@ -1399,3 +1399,4 @@ o88-2026-11-28-015	Salt/Tactic/LogNum.lean	e434788c60f7	Salt/Tactic/LogNum.lean:
 o88-math-2026-12-22-56	Salt/BV/All.lean	cdf5f97fe6e4	Salt/BV/AbelCore.lean::bounded_gaps_of_siegelWalfisz	b40c25228361	math	paper	2026-12-22
 o88-math-2026-12-22-57	Salt/Entropy/Chowla/SignSplit.lean	06a72d3f2ae6	Salt/Entropy/Chowla/SignSplit.lean::sign_split_door_only	7365784411de	math	paper	2026-12-22
 o88-math-2026-12-22-58	Salt/BV/All.lean	fc3154991412	Salt/SW/Gate.lean::siegelWalfisz_holds	c0ace14d8d3a	math	kent	2026-12-22
+o88-math-2026-12-22-62	Salt/MR/MobiusChiRamare.lean	fee26e86e59b	Salt/MR/PortClose.lean::mmuChiRate_holds_gated	a9e96f733a0b	math	kent	2026-12-22

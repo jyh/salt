@@ -67,8 +67,8 @@ HYPOTHESES** here:
 * `htail : ∑_{√y < b ≤ y} w_r(b)/b ≤ ε` (deliverable form: `ε = (log y)^{−A}`).
 
 Everything else in this file is UNCONDITIONAL except the single slot `MmuChiRate`
-(`Salt/MR/LambdaRateTwisted.lean`), the port's open centerpiece (obligations O4 + O5),
-consumed as a hypothesis.
+(`Salt/MR/LambdaRateTwisted.lean`), the port's centerpiece (obligations O4 + O5; proved since:
+`Salt.MR.mmuChiRate_holds_gated`), consumed as a hypothesis.
 
 **Why the hypotheses stay inside the freeze's `log Q/log P` genre.**  §2's
 `ramTailWeight_le_zero_param` shows `w_r` is ANTITONE in `r` on `[0,1]`, so
