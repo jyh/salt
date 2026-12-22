@@ -13,11 +13,12 @@ usage:  python3 scripts/check_plain_cites.py [--root DIR] [--verbose]      (--ve
         python3 scripts/check_plain_cites.py [--root DIR] --base REV      (the delta: rc 0, 1 on a NEW STALE row, 3)
         python3 scripts/check_plain_cites.py --self-test
 
-DELTA ROWS. A row's key is (citing file, the citing line's text, locator, N, ordinal among equal keys): the key whose
+DELTA ROWS. A row's key is (citing file, the citing line's text, locator, N, the commit that wrote the line): with an
+ordinal in the commit's place it was the key whose
 false-positive count was measured (0 new STALE over the base and head of 23 merged pull requests whose diff changes a
-.lean file's line count, salt, read 2026-12-03); the ordinal keeps two verbatim-equal citing lines from collapsing into one row. A citing
+.lean file's line count, salt, read 2026-12-03); two verbatim-equal citing lines are two rows, and the commit tells them apart when one of them goes or a third comes. A citing
 file git reports renamed between REV and HEAD (`git diff -M`) keys its REV rows by the new path. Rows left unpaired on
-both sides are then paired in file order within (citing file, locator, N): a citing line the pull request re-worded
+both sides are then paired without the commit, and then within (citing file, locator, N), stale with stale first: a citing line the pull request re-worded
 around an unchanged locator keeps its row at REV.
 
 WHY: check_cite_anchor.py reads a cite that NAMES its declaration (`Name` (`File.lean:N`)). A cite that names nothing
@@ -114,7 +115,7 @@ DELTA_LIMITS = ("DELTA LIMITS: REV is taken as given, so it must be the merge-ba
                 "read or check out is NO VERDICT (rc 3), never green; a citing file renamed between REV and HEAD is "
                 "followed only where `git diff -M` pairs it (a rename it misses reds that file's stale rows); a row the "
                 "pull request re-worded is paired with a row at REV left over in the same (citing file, locator, N), a "
-                "stale one with a stale one first (so are verbatim twins whose number changed), so a stale cite deleted "
+                "stale one with a stale one first (so are verbatim twins that no one commit wrote on both sides), so a stale cite deleted "
                 "and another written to the same locator in one citing file reads as the same row; the root must be the "
                 "work tree's top level (else rc 3); NAME OTHER on lines the pull request wrote is printed and never red; a wrong re-key "
                 "onto a non-blank line reads HOLDS (C is the re-key) and only that NAME list can show it; a range "
@@ -438,7 +439,7 @@ def run(root, verbose=False, out=print):
 # ------------------------------------------------------------------------------------------------ the delta
 def keyed(root, res, renamed=None):
     """[(key, row)] in the report's order. key = (citing file, the citing line's text, locator, N); equal keys keep their
-    order, which is the ordinal `pair` reads. RENAMED maps a citing path at REV to its path at HEAD."""
+    order. RENAMED maps a citing path at REV to its path at HEAD."""
     out, text = [], {}
     for d in res:
         if d["citing"] not in text:
@@ -450,38 +451,35 @@ def keyed(root, res, renamed=None):
 
 
 def pair(head, base):
-    """For each HEAD row (by index), its row at REV or None. Two stages: the rows of one key (citing file, text, locator,
-    N), then the rows left on both sides within (citing file, locator, N). In the first, where both sides have as many
-    rows, each is paired by its ordinal. Everywhere else an ordinal names no row (a twin was re-worded, written or
-    deleted), so a stale row is paired with a stale row first, then a row that is not stale with one that is not, and
-    what is left in file order."""
+    """For each HEAD row (by index), its row at REV or None. Three stages: the rows of one key (citing file, text,
+    locator, N) that one commit wrote (C, by blame: an untouched line keeps it), then the rows left of one key, then the
+    rows left within (citing file, locator, N). A place among twins names no row, so in each stage a stale row is paired
+    with a stale row first, then a row that is not stale with one that is not, and what is left in file order."""
     part = {i: None for i in range(len(head))}
     stale = lambda row: row[1]["cls"] in STALE
 
-    def stage(key, ordinals):
+    def stage(key):
         H, B = collections.defaultdict(list), collections.defaultdict(list)
         for i in hleft:
-            H[key(head[i][0])].append(i)
+            H[key(*head[i])].append(i)
         for j in bleft:
-            B[key(base[j][0])].append(j)
+            B[key(*base[j])].append(j)
         for k, hs in H.items():
             bs = B.get(k, [])
-            if ordinals and len(hs) == len(bs):
-                got = list(zip(hs, bs))
-            else:
-                got = []
-                for w in (True, False):
-                    got += zip([i for i in hs if stale(head[i]) == w], [j for j in bs if stale(base[j]) == w])
-                a, b = {i for i, _ in got}, {j for _, j in got}
-                got += zip([i for i in hs if i not in a], [j for j in bs if j not in b])
+            got = []
+            for w in (True, False):
+                got += zip([i for i in hs if stale(head[i]) == w], [j for j in bs if stale(base[j]) == w])
+            a, b = {i for i, _ in got}, {j for _, j in got}
+            got += zip([i for i in hs if i not in a], [j for j in bs if j not in b])
             for i, j in got:
                 part[i] = base[j][1]
                 hleft.remove(i)
                 bleft.remove(j)
 
     hleft, bleft = list(range(len(head))), list(range(len(base)))
-    stage(lambda k: k, True)
-    stage(lambda k: (k[0], k[2], k[3]), False)
+    stage(lambda k, d: (k, d.get("C")))
+    stage(lambda k, d: k)
+    stage(lambda k, d: (k[0], k[2], k[3]))
     return part
 
 
@@ -1021,8 +1019,8 @@ def _self_test_inner():
               ("S.lean", 3, 4) in new and ("S.lean", 4, 4) in new)
         tb = {(d["citing"], d["ln"]): d["cls"] for d in got.get("base", [])}
         check(f"T.lean's verbatim twins differ at the base (got {tb.get(('T.lean', 1))}, {tb.get(('T.lean', 2))}): the "
-              "ordinal pairs each with its own row, so T.lean:1 is new and T.lean:2 (BORN-BLANK at both) is not; a key "
-              "without the ordinal pairs both with the last", tb.get(("T.lean", 1)) == "HOLDS"
+              "commit that wrote it pairs each with its own row, so T.lean:1 is new and T.lean:2 (BORN-BLANK at both) is "
+              "not", tb.get(("T.lean", 1)) == "HOLDS"
               and tb.get(("T.lean", 2)) == "BORN-BLANK" and ("T.lean", 1, 2) in new and ("T.lean", 2, 2) not in new
               and head.get(("T.lean", 2, 2), {}).get("cls") == "BORN-BLANK")
         keep = {("S.lean", 2, 2): "DRIFTED", ("S.lean", 5, 2): "BORN-BLANK", ("R2.lean", 1, 4): "DRIFTED"}
@@ -1072,7 +1070,7 @@ def _self_test_inner():
               f"{head3.get(('S.lean', 6, 1), {}).get('cls')}); against the pre-merge base c1 it reads new (rc {rc4})",
               rc3 == 0 and head3.get(("S.lean", 6, 1), {}).get("cls") == "DRIFTED" and not new3
               and rc4 == 1 and list(new4) == [("S.lean", 6, 1)])
-        # reader-gemini, 2026-12-22 (MED-1): where the number of verbatim twins changes, an ordinal no longer names a row.
+        # reader-gemini, 2026-12-22 (MED-1): where the number of verbatim twins changes, a place among them names no row.
         g("checkout", "-q", "-b", "tw1", c1)
         put("T.lean", ["-- twin Y.lean:2, re-worded by the pull request", "-- twin Y.lean:2"])
         commit("tw1: the first of two verbatim twins, which holds, is re-worded")
@@ -1115,6 +1113,43 @@ def _self_test_inner():
         check(f"a stale twin that is re-worded between two that hold is not new (rc {rc15}, base {seen15[0]}, head "
               f"{seen15[1]}, new {len(new15)})", rc15 == 0 and not new15
               and seen15 == [["HOLDS", "BORN-BLANK", "HOLDS"]] * 2)
+        # reader-gemini, 2026-12-22, third read: as many twins as before, and still not the same twins.
+        g("checkout", "-q", "-b", "tw6", c1)
+        put("Y.lean", Y[:1] + [""] + Y[1:])
+        put("U.lean", ["-- between", "-- twin Y.lean:2"])
+        commit("tw6a: a cite written while line 2 of Y.lean is blank")
+        put("Y.lean", Y)
+        put("U.lean", ["-- twin Y.lean:2", "-- between", "-- twin Y.lean:2"])
+        tw6 = commit("tw6b: a twin above it, which holds")
+        put("U.lean", ["-- between", "-- twin Y.lean:2", "-- after", "-- twin Y.lean:2"])
+        commit("tw6c: the twin that held is deleted, and one that holds is written below the stale one")
+        rc16, _, got16, _, new16 = drive(tw6)
+        seen16 = [[d["cls"] for d in got16[k] if d["citing"] == "U.lean"] for k in ("base", "head")]
+        check(f"an untouched stale twin whose place among the twins changed is not new (rc {rc16}, base {seen16[0]}, head "
+              f"{seen16[1]}, new {len(new16)})", rc16 == 0 and not new16
+              and seen16 == [["HOLDS", "BORN-BLANK"], ["BORN-BLANK", "HOLDS"]])
+        # both twins are written again elsewhere: the commit names neither, and one that holds must not use up the stale one.
+        ends = ["-- first of two lines that stay", "-- second of two lines that stay"]
+        g("checkout", "-q", "-b", "tw7", c1)
+        put("Y.lean", Y[:1] + [""] + Y[1:])
+        put("V.lean", ["-- twin Y.lean:2"] + ends)
+        commit("tw7a: a cite written while line 2 of Y.lean is blank")
+        put("Y.lean", Y)
+        put("V.lean", ["-- twin Y.lean:2", "-- between", "-- twin Y.lean:2"] + ends)
+        tw7 = commit("tw7b: a twin below it, which holds")
+        put("Y.lean", Y[:1] + [""] + Y[1:])
+        put("V.lean", ends + ["-- twin Y.lean:2, re-worded by the pull request"])
+        commit("tw7c: both twins go, and the stale one is written again below, in other words")
+        put("Y.lean", Y)
+        put("V.lean", ends + ["-- twin Y.lean:2", "-- twin Y.lean:2, re-worded by the pull request"])
+        commit("tw7d: the one that held is written again above it")
+        rc17, _, got17, _, new17 = drive(tw7)
+        seen17 = [[d["cls"] for d in got17[k] if d["citing"] == "V.lean"] for k in ("base", "head")]
+        mine17 = {d["C"] for d in got17["base"] if d["citing"] == "V.lean"} & {d["C"] for d in got17["head"]
+                                                                              if d["citing"] == "V.lean"}
+        check(f"two twins written again below, one in other words: no new stale row (rc {rc17}, base {seen17[0]}, head "
+              f"{seen17[1]}, commits in common {len(mine17)}, new {len(new17)})", rc17 == 0 and not new17 and not mine17
+              and seen17 == [["BORN-BLANK", "HOLDS"], ["HOLDS", "BORN-BLANK"]])
         # reader-gemini (MED-2): below the top of the work tree the two reads would be of two different trees.
         os.makedirs(os.path.join(t, "Sub"))
         put("Sub/A.lean", ["-- see B.lean:1"])
