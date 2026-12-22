@@ -295,7 +295,7 @@ predicate at all.**
 ⟦WHAT CHANGED FROM `v5`⟧ `v5` carried `S16CofactorSupply_L_gk (KlevF A) Cq R (flatDoorM A)` as
 its last conclusion-side antecedent, and `REGISTER-INHABIT` proved on 8/03 that the landed
 route to it (`CofactorBulk`'s register at the trivial dilation ladder `D ≡ 1`) is FALSE at
-every socket this terminal produces.  `RegisterRepair` re-instantiates the supplier at
+every socket past a `Cb`-threshold in `log H₊`.  `RegisterRepair` re-instantiates it at
 `D := ⌈log X⌉₊` — the ladder the exponent count demands — and inhabits all seventeen
 conjuncts; §1–§2 above hoist `C_q` outside the lever so that the design constant `A` can be
 chosen after it, which is what closes the last circle.  The predicate is GONE.

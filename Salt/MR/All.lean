@@ -7854,7 +7854,7 @@ quantifier, so the design constant `A` absorbs it), the seam radius
 /-! ⟦REGISTER-REPAIR — THE CO-FACTOR REGISTER INHABITED AT `D = ⌈log X⌉₊`, THE `∃C_q ∀K`
 HOIST, AND `logChowla2_ineffective_v6`⟧ (`RegisterRepair`, `RegisterCompose`)
 
-`RegisterInhabit` proved `CofactorBulkL` FALSE at every terminal socket and priced the repair
+`RegisterInhabit` proved `CofactorBulkL` FALSE at sockets past a `Cb`-gate and priced the repair
 to the exponent: the defect is the trivial dilation ladder `D ≡ 1`, whose `cSq·D^{−1/4}` charge
 is a CONSTANT floor under a ceiling that must decay (`s16cof_exit_decay`), and the price is
 `D ≳ (log X)^{8θ₂₉₃}` (`cofk_dilation_price`).

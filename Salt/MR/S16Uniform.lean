@@ -58,7 +58,7 @@ landed one with `intro A hA hAge` moved to where the landed proof chose `A`:
 §8 is the point: `logChowla2_ineffective` — the terminal with the TWO SIEGEL RIDERS GONE.  With
 `x₀` and `Hopq` fixed, `A` is chosen above them and both windows close by
 `Real.add_one_le_exp`, twice.  What survives is `hband`, the four numeric constant riders, the
-two socket ceilings and the two carried predicates — no Siegel item of any kind.
+two socket ceilings and the two carried predicates: no Siegel window; the `Ks` rider stays.
 
 **PURELY ADDITIVE.**  No landed declaration is touched.
 -/
@@ -1047,7 +1047,7 @@ set_option exponentiation.threshold 4000 in
 set_option maxHeartbeats 800000 in
 -- the hoisted prefix plus the two window discharges re-elaborate the terminal's conclusion
 /-- **⟦THE INEFFECTIVE LIMIT⟧** (`logChowla2_ineffective`) — the campaign's ORIGINAL target,
-recovered: a Chowla regime at arbitrary depth with **NO SIEGEL HYPOTHESIS OF ANY KIND**.
+recovered: a Chowla regime at arbitrary depth with **NO SIEGEL WINDOW** (the `Ks` rider stays).
 
 ⟦WHAT IS GONE, AND WHY⟧ the landed terminal carries two riders that no proof on this road can
 discharge, both Siegel-ineffective:
@@ -1168,7 +1168,7 @@ one more term in the same `max` that already dissolved the two Siegel windows �
 
 ⟦WHAT `logChowla2_ineffective_v2` COSTS⟧ nothing that §8 did not already pay: the same
 ineffectivity (`A` is `Classical.choice`-bound), the same six numeral riders inside, the same
-two carried predicates.  **No band rider.  No Siegel hypothesis.  No hypothesis at all except
+two carried predicates.  **No band rider.  No Siegel window.  No outer hypothesis except
 the caller's depth `A₀`.**
 
 **PURELY ADDITIVE.**  §5–§8 are untouched; §9 is their windowed transcription. -/
@@ -1795,7 +1795,7 @@ bound in `A`; so `A` is chosen above all three at ONE `max` line and all three b
 `A₀`).  Inner: the six numeral riders `Kc ≤ 2^539`, `Ct ≤ 2^23`, `e^{-100} ≤ cs`,
 `T₀ ≤ e^{e^{100}}`, `Kq ≤ e^{100}`, `e^{-100} ≤ Ks` — all six on constants THIS THEOREM
 produces.  Conclusion-side: the two carried predicates `S16CofactorSupply_L_gk` and
-`S16BaseScaleCap96_L_gk`.  **No band rider.  No `x₀`.  No `Hopq`.  No Siegel hypothesis.**
+`S16BaseScaleCap96_L_gk`.  **No band rider.  No `x₀`.  No `Hopq`.  No Siegel window.**
 
 ⟦WHAT IS EXPORTED IN PLACE OF THE PIN⟧ §8 exported the numeral conjunct `Mfl ≤ 2^355`; here
 the same slot carries `Mfl ≤ flatDoorM A` — the statement the pin existed to produce, now at
