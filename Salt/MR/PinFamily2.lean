@@ -266,11 +266,11 @@ theorem seam_gate_star2_package (f : ℕ → ℂ) {X T : ℝ} (hT : 0 ≤ T) (hX
 
 /-! ## §3 — the `SupClose` pin layer at `y₂`
 
-### §3a — the privates, re-derived
+### §3a — the former privates, read from their roots
 
-`GradeConst`'s `pin_regroup` is `private`; re-derived below verbatim (same statement, same
-proof).  `rhs_sigma_div_integrable`, `rhs_shift_integrable`, `continuous_rpow_neg` (`RHSGrade`)
-and `widthKamp_nonneg` (`GradeConst`) are read from their public roots since O13-e. -/
+`rhs_sigma_div_integrable`, `rhs_shift_integrable`, `continuous_rpow_neg` (`RHSGrade`)
+and `widthKamp_nonneg` (`GradeConst`) are read from their public roots since O13-e, and
+`pin_regroup` (`GradeConst`) since O13-e batch 2. -/
 
 /-! ### §3b — S-C/S-D at `y₂` -/
 

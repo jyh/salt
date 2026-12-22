@@ -536,8 +536,8 @@ open private dft_l1_reflect expSum_norm_le_major from Salt.Entropy.Chowla.Circle
 /-- **F4b-N6 (class C) — THE SPLIT WITH THE PARTNER.**  The twin of `fourier_split_sq_h`
 (`CircleMethod.lean:874`) at the second window `χ_d·Φ`: by `dft_twist` the second factor is
 `𝓕Φ(−ξ − d)`, and by the reality reflection `hrefl` (at the REAL `Φ`) its norm is `‖𝓕Φ(ξ + d)‖`.
-Minor arc (`ξ ∉ Ξ_c`): `‖expSum‖ < ε²/log H` (`mem_bigXi`, private, opened above; the
-private-free alternative is `unfold xiEta bigXi; simp only [Finset.mem_filter, Finset.mem_univ,
+Minor arc (`ξ ∉ Ξ_c`): `‖expSum‖ < ε²/log H` (`mem_bigXi`, public since O13-e batch 2; the
+alternative is `unfold xiEta bigXi; simp only [Finset.mem_filter, Finset.mem_univ,
 true_and]` as at `StrideFork.lean:221-223`), then `dft_l1_reflect Φ (χ_d·Φ)` (private, opened
 above; generic in two windows of pointwise norm `≤ 1` — `norm_twist_mul` at `m := j` discharges
 the second verbatim) gives `ε²H²/log H`.  Major arc (`ξ ∈ Ξ_c`): `expSum_norm_le_major` (private,

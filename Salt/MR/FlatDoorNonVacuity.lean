@@ -22,7 +22,7 @@ The route is three steps, all about landed objects and all UNCONDITIONAL:
 * `crownNV_expSum_zero` — `S_H(0)` is the real Mertens sum `∑_{p ∈ P} 1/p` over the Chowla prime
   window;
 * `crownNV_zero_mem_bigXi` — the pinned Mertens leaf `primeWindow_sum_inv_ge_bounded` through
-  `mem_bigXi_iff`: above a floor `H₀`, in the leaf's own regime, `0 ∈ Ξ_H`;
+  `CircleMethod`'s `mem_bigXi`: above a floor `H₀`, in the leaf's own regime, `0 ∈ Ξ_H`;
 * `crownNV_above_flat_floor` — once the design constant `A` clears that `H₀` and `(2/ε²)²`, every
   `H ≥ flatDesignBase A` is in the leaf's regime, because `A ≤ exp (exp (3.2·A)) ≤ H`;
 

@@ -770,7 +770,7 @@ lemma farCStar2_nonneg : 0 ≤ farCStar2 := by
 
 The page: `Ffar = farFbound L = C_S·C_F·e^{24/e}·L` (UNCHANGED — `far_supF_bound2` shows the
 `σ`-sup page does not move with the pin), `η₂² ≤ 1`, `Kfar(T*₂)` by `far_kfar_star2_le`, and
-the crown's currency floored by `log_price_floor2`.  The residual margin is `2L⁴/y₂ ≤ 1`
+the crown's currency floored by `log_price_floor` (`FarStar`).  The residual margin is `2L⁴/y₂ ≤ 1`
 (`two_mul_pow_four_le_ypin2`) — versus `FarStar`'s `2/(√L·log L)`: the same socket, with an
 exponentially larger margin. -/
 theorem hfar_star2 {d : ℕ → ℂ} (hd : ∀ p, p.Prime → ‖d p‖ ≤ 1) {k L y η X : ℝ}

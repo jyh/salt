@@ -275,10 +275,10 @@ theorem lamTailWeight_prime_pow {P Q p k : ℕ} (r : ℝ) (hp : p.Prime) (hk : k
 
 /-! ## §3 — THE CONVOLUTION IDENTITY `λ·g_r = λ ∗ v_r` -/
 
-/-- `λ(p^j) = (−1)^j` (in `ℝ`) at `p` prime (private): `ArithmeticFunction.liouville_apply` with
-`Ω(p^j) = j` (`cardFactors_apply_prime_pow`) — the local factor the λ-side Euler product reads;
-`LambdaChiMask.liouville_prime_pow_real_mask` is its private copy. Read twice in this file; no
-consumer outside it. -/
+/-- `λ(p^j) = (−1)^j` (in `ℝ`) at `p` prime: `ArithmeticFunction.liouville_apply` with
+`Ω(p^j) = j` (`cardFactors_apply_prime_pow`) — the local factor the λ-side Euler product reads.
+Read twice in this file and twice in `LambdaChiMask`
+(public since O13-e batch 2). -/
 lemma liouville_prime_pow_real {p : ℕ} (hp : p.Prime) (j : ℕ) :
     ((ArithmeticFunction.liouville (p ^ j) : ℤ) : ℝ) = (-1) ^ j := by
   rw [ArithmeticFunction.liouville_apply (pow_ne_zero j hp.ne_zero),

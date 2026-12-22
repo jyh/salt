@@ -26,11 +26,11 @@ between that and the `hgrade` socket of `RHSGrade.hRHS_discharged` at an ABSOLUT
    `beta_integral_pin_const` → `rhs_grade_at_scale_const` → `hRHS_discharged_const`,
    whose conclusion is `hRHS_discharged`'s byte-for-byte with `C₁` EXHIBITED absolute.
 
-Nothing in `HeadGrade`/`WidthGrade`/`RHSGrade` is touched: the handful of `private` lemmas
-those files keep (`sum_ne_eq_two_lt`, `planch_bilinear_le`, `diag_le_mass_width`,
-`sqrt_mul_sqrt_le`, `width_final_algebra`, `amp_beta_cancel_widthA`) are re-derived here
-verbatim-private (`four_log_le_self`, `continuous_rpow_neg` and the two integrability pages
-were too, until O13-e made `RHSGrade`'s public). `RHSGrade`'s private `pin_basic` (at `exp 3`)
+Nothing in `HeadGrade`/`WidthGrade`/`RHSGrade` is touched: the two lemmas `WidthGrade` keeps
+`private` (`diag_le_mass_width`, `amp_beta_cancel_widthA`) are re-derived here verbatim-private
+(`sum_ne_eq_two_lt`, `planch_bilinear_le`, `sqrt_mul_sqrt_le`, `width_final_algebra`,
+`four_log_le_self`, `continuous_rpow_neg` and the two integrability pages were too, until O13-e
+made the originals public). `RHSGrade`'s private `pin_basic` (at `exp 3`)
 is not: the pin arithmetic here is this file's own public `pin_basic64`.
 -/
 

@@ -826,8 +826,8 @@ theorem m4_socket_discharged_fused_L (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0
 /-! ## §GK — the `G`-lever twins, at the LINEAR door
 
 The §1–§7 pages at `G := s13GK K M`.  ⟦WHAT KEEPS ITS `_L` NAME⟧
-`one_div_H1doorL_eq_a2Level1_L`, `H1door_two_L`, `window_row_eq_L`, `slot_of_log_gate_L`,
-`pricing_numerals_L` and `DoorBaseFrame` are LEVEL-1 or ladder-BLIND and are reused verbatim.
+`one_div_H1doorL_eq_a2Level1_L`, `H1door_two_L`, `pricing_numerals_L`, `DoorBaseFrame` and
+`M4ArithZero`'s `window_row_eq`, `slot_of_log_gate` are LEVEL-1 or ladder-BLIND, reused verbatim.
 ⚠ ⟦THE BINDER SHADOW⟧ the socket exits bind an inner `K : ℝ` (`DoorArithFrame`'s ⟦C3⟧
 constant); the lever's binder is threaded past it as `Klev`. -/
 

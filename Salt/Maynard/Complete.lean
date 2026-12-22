@@ -879,7 +879,7 @@ private lemma sumFTilde_le_B1'' (k R : ℕ) (T : ℝ) (hR : 2 ≤ R) :
     exact div_nonneg (fWt_nonneg hr hR) (Nat.cast_nonneg _)
 
 /-- `Σ_{am < R} yTensor (update u m am) / φ(am) ≤ (∏_{i ≠ m} fTilde(uᵢ)) · B₁`: termwise
-`yTensor_update_le''`, the factor `P = ∏_{i ≠ m} fTilde(uᵢ) ≥ 0` pulled out of the sum, then
+`yTensor_update_le`, the factor `P = ∏_{i ≠ m} fTilde(uᵢ) ≥ 0` pulled out of the sum, then
 `sumFTilde_le_B1''`. Local copy. -/
 private lemma contraction_le'' (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
     (u : Fin k → ℕ) :
@@ -906,7 +906,7 @@ private lemma contraction_le'' (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
 
 /-- **The error box.** Under `12 · k² ≤ D₀ k`,
 `Σ_{u ∈ 𝒟, u_m = 1} (∏_{i ≠ m} fTilde(uᵢ)) · |contraction(u)| / ∏ᵢ φ(uᵢ) ≤ B₁ · 2 · A₁^{k−1}`:
-per tuple, `contraction_le''` (and `contraction_nonneg''` for the absolute value) give
+per tuple, `contraction_le''` (and `contraction_nonneg` for the absolute value) give
 `≤ B₁ · ∏_{i ≠ m} fTilde(uᵢ)² / φ(uᵢ)` (the `m`-th factor is `φ(1) = 1`), and `g(uᵢ) ≤ φ(uᵢ)` at
 primes `≥ 3` (`gMult_le_totient`, `D₀_lt_of_prime_dvd_coord`) turns it into
 `B₁ · ∏ fTilde² / g`; summed over the box that is `B₁ · Gdiag`, and `Gdiag_le` gives

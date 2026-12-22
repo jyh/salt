@@ -20,9 +20,9 @@ STEPS are the strict-prime fact (`D_lt_of_prime_dvd_coordW`, collision
 convention `D < p`) and the Euler tail (`euler_tail_LW`).
 
 The landed `*` lemmas are left byte-identical; these are PARALLEL `*W` names.
-The landed modules' helpers `moebius_sq_one'`, `g_factor_prod'`, `gr_ratio_mem'`
-(public in `Lemma53Tight`) and `inv_sq_tele53`, `abs_prod_one_sub_le` (public in
-`Lemma53`) are imported, and so are `inv_sq_tele` (public in `HOmit`) and
+The landed modules' helpers `moebius_sq_one'`, `gr_ratio_mem'` (public in `Lemma53Tight`)
+and `g_factor_prod`, `inv_sq_tele53`, `abs_prod_one_sub_le` (public in `Lemma53`) are
+imported, and so are `inv_sq_tele` (public in `HOmit`) and
 `prod_one_add_le` (public in `EulerTailL`).
 -/
 
@@ -302,7 +302,7 @@ noncomputable def tailCoordSetW (k R D : ℕ) (r : Fin k → ℕ) (j i : Fin k) 
     (fun x => Squarefree x ∧ (∀ p ∈ x.primeFactors, D < p) ∧ r i ∣ x ∧ (i = j → x ≠ r j))
 
 omit [Salt.Maynard.TupleChoice] in
-/-- **`tail_factor_le'W`.** Free-`(W',D)` form of `tail_factor_le'`. -/
+/-- **`tail_factor_le'W`.** Free-`(W',D)` form of `tail_factor_le` (`Lemma53`). -/
 theorem tail_factor_le'W (k R W' D : ℕ)
     (hDlt : ∀ p : ℕ, p.Prime → ¬ p ∣ W' → D < p)
     (j : Fin k) (r : Fin k → ℕ)
