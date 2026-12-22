@@ -19,7 +19,7 @@ own standing hypothesis** — `χ` primitive mod `q` — and assembles the resul
 * `factorization_two_le_three_of_isPrimitive` (D6) — W4-a in valuation form: a primitive
   `DirichletCharacter ℤ q` forces `v₂(q) ≤ 3`.  This is `structure_of_isPrimitive`'s
   `a = 0 ∨ a = 2 ∨ a = 3` read as an inequality; there is no fourth admissible 2-part.
-* `norm_kloosterman_estermann_road_of_isPrimitive` (D7) — **the fully discharged close.**
+* `norm_kloosterman_estermann_road_of_isPrimitive` (D7) — **the close, its `q` side discharged.**
   HB (7.1) verbatim on the road modulus, with the character hypothesis in place of the
   valuation hypothesis on `q`.  Its proof is one `exact`: `3 ≤ 8`.
 

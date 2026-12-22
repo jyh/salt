@@ -76,7 +76,7 @@ tail.  The `m`-general form is *not* attempted here.
   with `hm1` collapsing the socket's multiplicity.  Three inputs ride as **named binders with
   explicit bounds** (never as silent `O(·)`s): `hcorr` (HB's step 1 — the corpus had no
   infinite-Euler-product `F` then; since: `hbF` and `hb_hcorr_closed`, `Lemma7Prod.lean`),
-  `hseg` (the coprime half — Mertens' second theorem; since: `hb_hseg_closed`), and
+  `hseg` (the coprime half; since, from Mertens and kill rows: `hb_hseg_closed`), and
   `htail` (W2's socket, carried verbatim by design).  See `docs/blueprints/flags.md`.
 -/
 

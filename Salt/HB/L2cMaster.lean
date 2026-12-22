@@ -354,7 +354,7 @@ open Classical in
     Over the honest window `W = l2cWindow χ z x`, under the frozen hypothesis packet, the
     twin-sum gap obeys the `J1 + J2 + junk` bound with the absolute constant `L2cCmain`.
 
-    Conditional on two named residuals (both discharged since: `hb_l2c_master_unconditional`):
+    Conditional on two named residuals (`hb_l2c_master_unconditional`, since, asks for neither):
     * `hcount` — the `ER_Tsw'` count residual (engine-blocked at `(log z)²`; see
       `L2cERTsw`'s NOTES), fixed at the ledger constant `524288`;
     * `hEL_uncov` — the `E_L` odd-cover residual `L2cELuncov` (the two freeze gaps, the

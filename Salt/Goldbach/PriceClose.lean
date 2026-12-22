@@ -121,7 +121,7 @@ Goldbach operating witnesses (`N`, `z := opZ N`, `y := opY N`, `Ps := goldOpPs N
 
 The box prices themselves (deliverables 1–2) are LANDED in `Price.lean`; what this file left of
 the full `mainA3` close, the per-annulus row discharge (the `L`-scale analytic rows of
-`gold_box_price_engine`) and the block↔switch aggregation, is in `chen_goldbach` since. -/
+`gold_box_price_engine`) and the block↔switch aggregation, is in `Asm5.gold_hA3_bundle` since. -/
 
 section GAsmByteLock
 

@@ -43,7 +43,7 @@ a prime window of **loglog-length `≤ log(n+3)`, uniform in `D', z`** — so PM
 (`prime_support_mass_le`), and the `sup` of `(log z/log p)·fₙ(σ_p) ≤ ((n+3)/S)·2` on the
 support closes `hf` with an explicit `c_f`.
 
-## Status / floor (honest; full `hh` closed since: `SharpClose.stepHypWPC_sharpB`)
+## Status / floor (honest; full `hh` closed since: `DecayMass.hh_of_window`)
 
 This file lands the **reusable pushforward core** and the **full `f`-comparison for all `n`**:
 the mandatory `Vbelow_le_ratio`, the support helpers, the PM1 loglog-length mass bound

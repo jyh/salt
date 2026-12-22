@@ -90,8 +90,8 @@ feeds the composition.
 The one step NOT provable on the nose here is the per-`(j, piece)` **pair-bijection + window
 identification** `blockHonestDisc_j d = ∑ apDiscBilin (α) (blockPrimeInd N) X M 2 d` over the
 decided/band `α`'s — the `(p₁,p₂,p₃) ↦ (p₁p₂, p₃)` bijection (`semiprimeBlockInd`/`blockAlpha`
-multiplicity) turning a `tripleSet` filter into `apDiscBilin`'s double sum (SW3d-iii, since in
-`norm_blockBox_apDiscBilin_eq`), composed with the decided/band window classification
+multiplicity) turning a `tripleSet` filter into `apDiscBilin`'s double sum (SW3d-iii, since on
+decided boxes: `norm_blockBox_apDiscBilin_eq`), composed with the decided/band window classification
 (`SwitchStrip.productInWindow_of_corners` &c. serve).  This is carried as the NAMED per-block
 input `hHD` of `hBVblocks_of_generalBV` (its analytic content is one `general_BV_alpha_final`
 application per decided/band `α` per `(j, piece)`); the H-glue discharges it together with the

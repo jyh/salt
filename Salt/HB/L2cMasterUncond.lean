@@ -12,7 +12,7 @@ This leaf closes the `L2c` campaign **fully unconditionally**.  With
 `hb_l2c_master_unconditional` the Heath–Brown Lemma-2 conclusion holds at the bare
 four-hypothesis packet `{hsq, hz100, hz8, hzx}` — no `hcount`, no `hLz0`, no residual
 anywhere.  Both of the two named residuals of the landed conditional master
-(`hb_l2c_master_of_count`, `hb_l2c_master_final`) are now discharged by the χ-blind engine
+(`hb_l2c_master_of_count`, `hb_l2c_master_final`) are now bypassed by the χ-blind engine
 route of Wave 1 (`L2cEngineRoute`): the `E_R` swap count and the class-(c) minus-prime-pair
 count both land in the master's `J1` row through the frozen unconditional engine
 `hb_lemma8'_unconditional`, `PretenseSum`-free.  The paper's conditional table loses a row.
@@ -76,7 +76,7 @@ open Classical in
     identity, from the bare four-hypothesis packet `{hsq, hz100, hz8, hzx}` — **no** `hcount`,
     **no** `hLz0`, no residual.  With this theorem the `L2c` campaign closes fully
     unconditional: the two named residuals of `hb_l2c_master_of_count`/`_final` are both
-    discharged by the χ-blind engine route of Wave 1 (`ER_Tsw'_bound_unconditional` for the
+    bypassed by the χ-blind engine route of Wave 1 (`ER_Tsw'_bound_unconditional` for the
     `E_R` swap count, `EL_uncov_bound_unconditional` for the `E_L` mop-up), landing in `J1`
     and `PretenseSum`-free.  The conclusion is **character-for-character** the landed
     `hb_l2c_master_of_count` conclusion (`L2cMaster.lean:373-378`); the proof mirrors

@@ -13,7 +13,7 @@ Design: `docs/blueprints/flags.md`, the `2026-07-14 PRICE-GATE`/`PRICE-1`/`PRICE
 the `GLU-2W-fin` scoping finding (Finding 4/B: the honest aggregate closes with tower room).
 This is the PRICE wave's last construction node — it discharges the box lemmas'
 named-analytic-hypothesis list at the operating values, supplies the carrier bridges + Dset
-bookkeeping (PRICE-2's remainder list), and drives toward `hBVblocksW_at_op`.
+bookkeeping (PRICE-2's remainder list), and drives toward `hBVblocksW_discharge'`.
 
 ## What this file lands (sorry-free, NEW FILE — no edits to landed files)
 

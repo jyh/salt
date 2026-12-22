@@ -163,7 +163,7 @@ theorem gold_hBVblocksW_at_op : ∃ (Kc : ℝ) (x₁ : ℕ), 1 ≤ Kc ∧
     ((48 * (3 ^ 12 * gboxConst) + Ctail + 3 * Ccon_band + Ccon_diag / 2) * Kc0 * (N : ℝ)
       / (Real.log N) ^ 11) RCE hdiag hSum hCE hNum
 
-/-! ## Byte-lock — terminal + residuals (`Asm3` discharges all but `hQNa` and a threshold row) -/
+/-! ## Byte-lock — terminal + residuals (`Asm3` leaves four side rows on `N` and `a`) -/
 
 section ByteLock
 

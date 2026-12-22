@@ -13,7 +13,7 @@ under `hK_tower`, the hDsq/boundary-nonemptiness coupling) and the `PRICE-GATE`/
 `PRICE-2` entries.  This is the PRICE wave's closing node: it supplies the piece-parameter
 analytic rows that discharge the box legs of `PriceThree.box_hprice_at_2pow` /
 `sym_box_hprice_at_2pow` / `low_box_hprice_at_2pow` at the operating values `N = 2^k`,
-`M = pieceM k`, `X = 2^{i+1}−1`, and drives toward `hBVblocksW_at_op`.
+`M = pieceM k`, `X = 2^{i+1}−1`, and drives toward `hBVblocksW_discharge'`.
 
 ## ★ THE k-FLOOR CORRECTION (a divergence from the PRICE-3 finding) ★
 
