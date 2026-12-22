@@ -1,15 +1,15 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `e4723176` · source digest `780e37cfd51cf799` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `480066d7` · source digest `243d0341d1ab6867` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
 | ledgers read | ledgers with audit commands | names parsed | distinct names | resolved | unresolved | audited in 2+ ledgers | repeat mentions folded |
 |---|---|---|---|---|---|---|---|
-| 27 | 25 | 9221 | 9166 | 9164 | 2 | 0 | 55 |
+| 27 | 25 | 9223 | 9168 | 9166 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 24917 · corpus Prop-valued names (the hypothesis universe): 704.
+Declarations indexed across the tree: 24919 · corpus Prop-valued names (the hypothesis universe): 704.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 46 (no-hypothesis-found 39, conditional 7).
 
@@ -19,12 +19,12 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 15 lines, read one by o
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| no-hypothesis-found | 6792 | 294 | 2095 | 4625 | 377 | 423 | 43 |
+| no-hypothesis-found | 6794 | 294 | 2097 | 4625 | 377 | 423 | 43 |
 | conditional | 1683 | 28 | 216 | 1448 | 102 | 26 | 27 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 477 | 0 | 69 | 366 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| **all** | 9166 | 322 | 2385 | 6638 | 539 | 466 | 71 |
+| **all** | 9168 | 322 | 2387 | 6638 | 539 | 466 | 71 |
 
 **`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: no premise says a proposition of this corpus, or `RiemannHypothesis`, by name. The premises are the binders and whatever the conclusion assumes at any depth (`∃ R, … ∧ (P R → goal)`), and each is read through `∀`, `∃`, `∀ᶠ`, `→` and `∧`. The parser can miss a proposition under `↔` or `∨`, or in an implicit binder. In 57 of these names a premise names a proposition where it is not assumed, or where the parser cannot tell; a section below lists them. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. The names whose premise a reader found open or unproved are marked and listed below; a name with no mark has not been cleared. Read the statement. Earlier versions of this page called this kind `unconditional`.
 
@@ -593,7 +593,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.TwinBar.parity_wall_unconditional` | Salt/TwinBar/WallUnconditional.lean:43 | `Salt.TwinBar.SieveAgree` |
 | `Salt.TwinBar.no_parity_beating_certificate_unconditional` | Salt/TwinBar/WallUnconditional.lean:56 | `Salt.TwinBar.SieveAgree` |
 
-## no-hypothesis-found (6792)
+## no-hypothesis-found (6794)
 
 | name | file:line | objects |
 |---|---|---|
@@ -6193,6 +6193,8 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.SW.mem_of_LFunction_eq_zero` | Salt/SW/BCSup.lean:161 | sieves |
 | `Salt.SW.multiplicity_eq_zeroMult` | Salt/SW/BCSup.lean:187 | sieves, characters |
 | `Salt.SW.LFunction_partialFraction_remainder_diff` | Salt/SW/BCSup.lean:229 | sieves, characters |
+| `Salt.SW.psi_BV` | Salt/SW/BombieriVinogradov.lean:31 | sieves |
+| `Salt.SW.hasLevel_half` | Salt/SW/BombieriVinogradov.lean:39 | sieves |
 | `Salt.SW.zeta_full_box_count` | Salt/SW/BoxCompose.lean:193 | sieves |
 | `Salt.SW.zeta_local_density` | Salt/SW/BoxCompose.lean:201 | sieves |
 | `Salt.SW.zeta_local_density_card` | Salt/SW/BoxCompose.lean:208 | zeros, sieves |
