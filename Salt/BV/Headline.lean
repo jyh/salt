@@ -19,10 +19,10 @@ composition with the bridge argument gone.
 
 namespace Salt.BV
 
-/-- **Bounded prime gaps, conditional on Siegel–Walfisz + the ψ→π bridge.**
-The Bombieri–Vinogradov chain (`psi_BV_of_siegelWalfisz'` →
-`hasLevel_half_of_siegelWalfisz_of_bridge`) feeding the landed Maynard
-consumer. (Both are proved since: `Salt.SW.bounded_gaps_unconditional`.) -/
+/-- **Bounded prime gaps, conditional on Siegel–Walfisz + the ψ→π bridge.** The
+Bombieri–Vinogradov chain (`psi_BV_of_siegelWalfisz'` → `hasLevel_half_of_siegelWalfisz_of_bridge`)
+feeding the landed Maynard consumer. (Both are proved since: `Salt.SW.siegelWalfisz_holds` and
+`psiToPiTransfer_holds`; so `Salt.SW.bounded_gaps_unconditional`.) -/
 theorem bounded_gaps_of_siegelWalfisz_of_bridge (hSW : SiegelWalfisz)
     (hT : PsiToPiTransfer) :
     ∃ C : ℕ, ∀ N : ℕ, ∃ p q : ℕ, N < p ∧ N < q ∧ p ≠ q ∧ p.Prime ∧ q.Prime ∧
