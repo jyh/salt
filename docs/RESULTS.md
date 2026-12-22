@@ -55,6 +55,25 @@ rule 3). This column cites the certification rather than re-running it:
 authority on the method's record. [METHODS.md](METHODS.md), [OPERATIONS.md](OPERATIONS.md)
 — the how. This file is the WHAT: the results themselves.
 
+### Letters that change meaning
+
+Four letters mean one thing in most rows and another in a few. Every other letter that a row leaves
+unexplained is in [RESULTS-NOTATION.md](RESULTS-NOTATION.md), section by section.
+
+- **`λ`** is the Liouville function, `(−1)^{Ω(n)}`. **Not in these rows:** in `mvHilbertUniform_holds` the
+  `λ_i` are real numbers; in the tower rows of section 8 (`towerDropSumFlat_…`, `towerFlat_…`,
+  `towerShape_…`) `λ_j = loglog H_j`, with `λ₋ = λ_0` and `λ₊ = λ_J`; in `fl_dim4_lower` and
+  `hbSieve_fl_sandwich` `λ` is the parameter of Brun's sieve, a small positive number.
+- **`Λ`** is the von Mangoldt function. **Not in these rows:** in `fl_dim4_lower` `Λ` is the scale of
+  Brun's ladder, a real number; in `hbSieve_fl_sandwich` `Λ₄` is that scale,
+  `(λ/2)·(1 − 300/loglog z)`, and `Λ*` is Heath-Brown's twisted form of the von Mangoldt function.
+- **`s`** is a complex variable. **Not in these rows:** in the certificate rows of section 7 `s` is a sieve,
+  and `s₋ x`, `s₊` are two fixed ones; in `no_readable_certificate` it is one of four real numbers; in
+  `fl_dim4_lower` and `hbSieve_fl_sandwich` it is a real number, the ratio `log D/log z` of a sieve's
+  level to its sifting bound.
+- **`φ`** is Euler's totient. **Not in this row:** in `towerShape_width_ge` `φ` is any sequence of real
+  numbers, the thresholds of the tower.
+
 ---
 
 ## 1. Sieve / Brun
