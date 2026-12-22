@@ -54,7 +54,7 @@ hyp	Salt.Entropy.Chowla.MRTUniformity	OPEN	Salt/Entropy/Chowla/MRTDoor.lean:53	1
 hyp	Salt.Entropy.Chowla.MRTUniformityXi	GUARDED	Salt/Entropy/Chowla/MRTDoor.lean:114	23	Salt.MR.mrtUniformityXi_of_absWindowBound_twelve!g				
 hyp	Salt.Entropy.Chowla.MRTUniformityXiAff	OPEN	Salt/Entropy/Chowla/StrideFork.lean:570	1					
 hyp	Salt.Entropy.Chowla.MRTUniformityXiH	OPEN	Salt/Entropy/Chowla/ShiftFork.lean:303	2					
-hyp	Salt.Entropy.Chowla.MRTUniformityXiL2	GUARDED	Salt/Entropy/Chowla/MRTDoor.lean:192	24	Salt.MR.crownK6_not_every_grade!g,Salt.MR.crownK6_Wdelta_regime_moves!g				
+hyp	Salt.Entropy.Chowla.MRTUniformityXiL2	GUARDED	Salt/Entropy/Chowla/MRTDoor.lean:192	24	Salt.MR.crownK6_Wdelta_regime_moves!g				
 hyp	Salt.Entropy.Chowla.MRTUniformityXiL2Aff	OPEN	Salt/Entropy/Chowla/StrideFork.lean:578	2					
 hyp	Salt.Entropy.Chowla.MRTUniformityXiL2AffW	OPEN	Salt/Entropy/Chowla/StridePair.lean:359	17					
 hyp	Salt.Entropy.Chowla.MRTUniformityXiL2H	OPEN	Salt/Entropy/Chowla/ShiftFork.lean:545	6					
@@ -63,7 +63,7 @@ hyp	Salt.Entropy.Chowla.PairCollapse	GUARDED	Salt/Entropy/Chowla/TransportWall.l
 hyp	Salt.Entropy.Chowla.PairCollapseShift2	GUARDED	Salt/Entropy/Chowla/TransportWall.lean:83	0	Salt.Entropy.Chowla.const_satisfies_shift2!g				
 hyp	Salt.Entropy.Chowla.PmNormalized	GUARDED	Salt/Entropy/Chowla/TransportWall.lean:71	7	Salt.Entropy.Chowla.slack_witness_twinDetecting!g,Salt.Entropy.Chowla.liouville_pmNormalized!g,Salt.Entropy.Chowla.const_satisfies_slots!g				
 hyp	Salt.Entropy.Chowla.StrideScale	GUARDED	Salt/Entropy/Chowla/StridePair.lean:74	6	Salt.Entropy.Chowla.strideScale_one!g				
-hyp	Salt.Entropy.Chowla.TwinDetecting	GUARDED	Salt/Entropy/Chowla/TransportWall.lean:91	1	Salt.Entropy.Chowla.slack_witness_twinDetecting!g,Salt.Entropy.Chowla.chi4w_detecting!g,Salt.Entropy.Chowla.orthogonality_wall!g				
+hyp	Salt.Entropy.Chowla.TwinDetecting	GUARDED	Salt/Entropy/Chowla/TransportWall.lean:91	1	Salt.Entropy.Chowla.slack_witness_twinDetecting!g,Salt.Entropy.Chowla.chi4w_detecting!g				
 hyp	Salt.Entropy.Chowla.TwinDetecting'	GUARDED	Salt/Entropy/Chowla/PinDichotomy.lean:75	2	Salt.Entropy.Chowla.liouville_pinned!g,Salt.Entropy.Chowla.chi4w_detecting'!g				
 hyp	Salt.Entropy.Chowla.XCeilGate	FRAME	Salt/MR/XThread.lean:79	0					
 hyp	Salt.Entropy.Chowla.XCeilRider	FRAME	Salt/MR/XThread.lean:86	16					
