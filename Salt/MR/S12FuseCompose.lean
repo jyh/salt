@@ -86,8 +86,8 @@ between the two conjuncts, which is the two-sided `loglog R.Hlo` band the compos
 ## §5 — THE TWIN AT THE RAW CAP
 
 `logChowla2_capstone_final_rawcap'` is §4's twin with ⟦B4⟧ carried as the RAW analytic
-`hcap` binder instead of the `hcapWS` composite — the shape `M4AssemblyFrames` §9's
-`m4_closure_fuse_zero'_at_socket` also carries ("spine-witnessed; carried").  It is the
+`hcap` binder instead of the `hcapWS` composite — the shape `M4AssemblyFrames` §GK's
+`m4_closure_fuse_zero'_at_socket_gk` also carries ("spine-witnessed; carried").  It is the
 variant with NO exponent collision: at `epsrf ≡ 0` (the pin ⟦B2⟧ and the pool pin jointly
 force, and the instance `M4ClosureRepair` §1's header calls "intended") the raw binder is a
 plain analytic demand, and `abs8640` never enters.  The two twins differ in ONE residue item
