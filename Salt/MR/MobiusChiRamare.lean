@@ -124,7 +124,7 @@ file's import cone); it is named as the consumer's route and the mass is carried
   `ramTailWeight_eq_sum_divisors` as a corollary; then the convolution identity
   `mu_mul_ramTailWeight` / `muGr_eq_sum_divisorsAntidiagonal`.
 * **§4** `MmuGrChi` and the twisted hyperbola fold `MmuGrChi_eq_sum` (UNCONDITIONAL).
-* **§5** `norm_MmuGrChi_le_split` (the unconditional two-row split) and THE DELIVERABLE
+* **§5** `norm_MmuGrChi_le_split` (two-row split, `hsmall`/`hmass`/`htail`) and THE DELIVERABLE
   `MmuGrChi_rate` (from `MmuChiRate` + `M` + the tail hypothesis).
 * **§6** `MmuRamChi`, `MmuRamChi_eq_integral` (the `∫₀¹ dr` composition through the LANDED
   `Salt.MR.integral_cpow_unit`), `norm_MmuRamChi_le_of_uniform` (the LANDED

@@ -18,7 +18,7 @@ still hides `rankinC = (rankin_bound 1).choose` and `mertensC =
 This file removes the opacity by re-deriving the whole contraction cascade with an
 EXPLICIT Rankin constant `rankinK = exp 20`, obtained from an explicit Mertens
 bound (`mertensC ≤ 20`).  It then discharges the item-6 regime for `k` past the
-`300 ≤ log k` floor and assembles the unconditional
+`300 ≤ log k` floor and assembles (conditional on `EH (1/2)` alone)
 
   `bounded_gaps_from_eh_complete : BoundedGapsFromEH`.
 

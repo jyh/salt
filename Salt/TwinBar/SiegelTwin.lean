@@ -28,7 +28,7 @@ theorem, not an unconditional one.
 
 ## No contradiction with the parity wall (the non-contradiction triple)
 
-The corpus's unconditional `no_parity_beating_certificate_unconditional`
+The corpus's `no_parity_beating_certificate_unconditional` (given `hcert`)
 (`Salt/TwinBar/WallUnconditional.lean`) is a *parity-wall* obstruction: it kills
 every `SieveAgree`-**tolerant** lower certificate. Heath-Brown does NOT beat it,
 because a Siegel-zero input is **character-sighted**, not tolerant — it sees the

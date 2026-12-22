@@ -779,7 +779,7 @@ theorem analyticFrontier_holds' (k₀ : ℕ) (c : ℝ) (Nc : ℕ) (hEH : EH (1 /
   · -- herr2
     exact herr2'
 
-/-! ## Capstone modulo `hCompat` (unconditional since: `Complete.bounded_gaps_from_eh_complete`) -/
+/-! ## Capstone modulo `hCompat` (closed modulo `EH`: `Complete.bounded_gaps_from_eh_complete`) -/
 
 /-- **M7 — bounded gaps from Elliott–Halberstam.**  Assembled from
 `analyticFrontier_holds'` via `bounded_gaps_reduces` + `win_core`, choosing the
