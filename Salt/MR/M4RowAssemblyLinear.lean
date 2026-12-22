@@ -3767,7 +3767,7 @@ choosable by the spine before any datum is exhibited:
 13. `2·arcDen 12 H ≤ H`;
 14. ⟦the regime fact⟧ `8·arcDen 12 H ≤ H`;
 15. ⟦G1⟧ `arcDen 12 H ^ 2 ≤ MStr H`;
-16. ⟦G2⟧ `12·MSan H + 24 ≤ 4^{j₀}`.
+16. ⟦G2⟧ `44·MSan H + 87 ≤ (4/3)^{j₀}`.
 
 **(b) WITNESSED DATA** — what the spine must exhibit, and check non-vacuous: `C ≥ 0`,
 `U1floor`, `g`, then `δ`, `Braw`, `MS`, `MSan`, `MStr`, `Qm`, `M`, `k`.  `Qm` sits here — not

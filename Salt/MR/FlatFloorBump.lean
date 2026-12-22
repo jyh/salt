@@ -122,8 +122,8 @@ theorem flatDoorM_ge_pow355 {A : ℝ} (hA : 162 ≤ A) : (2 : ℕ) ^ 355 ≤ fla
 
 set_option exponentiation.threshold 4000 in
 /-- **⟦BUMP 1, AT THE TERMINAL'S OWN PINS⟧** — `s15_sel''_L_gk_witness_flat_wide`'s `hbfl`
-slot, discharged from `Cg ≤ 2·10¹²` and `1/838400 ≤ δ₀` at any `A ≥ 37`.  The two sides meet
-EXACTLY at the pins (`24·2·10¹²·838400 = 4.02432·10¹⁹`), so no numeral here is slack. -/
+slot, from `Cg ≤ 2·10¹²` and `1/(838400·c²) ≤ δ₀` with `1 ≤ c ≤ 1096`, at any `A ≥ 162`.  The
+demand is at most `4.02432·10¹⁹·c² ≤ 4.84·10²⁵`; `flatDoorM_ge_pow355` supplies `2^355`. -/
 theorem flatDoorM_bfloor_bump {A Cg δ₀ : ℝ} {c : ℕ} (hc1 : 1 ≤ c) (hcb : c ≤ 1096)
     (hA : 162 ≤ A) (hδ : 0 < δ₀)
     (hδb : 1 / (838400 * (c : ℝ) ^ 2) ≤ δ₀) (hCg : Cg ≤ 2 * 10 ^ 12) :
