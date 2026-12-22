@@ -115,9 +115,9 @@ import Salt.Tactic.AuditAxioms
 /-!
 # The SW rung (`sw`) — aggregate import
 
-Design: `docs/blueprints/sw.md`. THE project's remaining gate: discharge
+Design: `docs/blueprints/sw.md`. The gate it discharged (`siegelWalfisz_holds`):
 `Salt.BV.SiegelWalfisz` (`Salt/BV/Defs.lean`), turning
-`Salt.BV.bounded_gaps_of_siegelWalfisz` into UNCONDITIONAL bounded prime gaps.
+`Salt.BV.bounded_gaps_of_siegelWalfisz` into `bounded_gaps_unconditional`.
 The route is the Fable Riesz amendment (smooth `ψ₁` carrier, absolutely
 convergent Mellin kernel) with error-#14's orthogonality-first de-smoothing.
 Wired into `Salt.lean` from the first commit; extended as waves S1–S6 land.

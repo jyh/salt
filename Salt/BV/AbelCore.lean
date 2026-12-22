@@ -744,7 +744,7 @@ theorem psiToPiTransfer_of_core' (hCore : PsiToPiCore') : PsiToPiTransfer := by
           + 8 * (x : ℝ) / (Real.log x) ^ A := add_le_add (add_le_add habs h2M) h4
     _ = (9 + 2 * C') * (x : ℝ) / (Real.log x) ^ A := by ring
 
-/-! ## The unconditional headliners -/
+/-! ## The headliners: no transfer hypothesis, given `SiegelWalfisz` -/
 
 /-- `PsiToPiTransfer`, unconditionally. -/
 theorem psiToPiTransfer_holds : PsiToPiTransfer := psiToPiTransfer_of_core' psiToPiCore'_holds

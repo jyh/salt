@@ -50,7 +50,7 @@ Rosser remainder `rosserRemainder (twinA1Sieve …) (Q·D)` is the (39) L¹ sum 
   a constant, but threaded).
 * the **two-endpoint window subtraction** and the **ψ_{χ₀}↔ψ main-term conversion** live in the
   (39) reduction `twinA1_abs_rem_le` (`|rem d| ≤ dispDisc (x−2) d + dispDisc (x/2−1) d + …`),
-  which feeds the unconditional BV `psi_BV_of_siegelWalfisz'`.
+  which feeds the BV theorem `psi_BV_of_siegelWalfisz'`.
 
 The `fchain`-value is kept **symbolic** (`fchain (maxDepth s) (logRatio z D)`): C1b′/the value
 certification supplies the numerics at C5.  The parametric τ-recursion (`hτrec`) and τ-sum
@@ -225,7 +225,7 @@ of the blueprint's C2a glue obligations end-to-end:
   `ω(d)·log y` error).
 
 The remaining step to the summed `rosserRemainder … (Q·D) ≤ x/(log x)^10` is the L¹ summation
-over `d ∣ P`, `d < QD` + the unconditional BV `psi_BV_of_siegelWalfisz'` at the two endpoints
+over `d ∣ P`, `d < QD` + the BV theorem `psi_BV_of_siegelWalfisz'` at the two endpoints
 `y = x−2`, `y = x/2−1` (both `≤ x`) + the totient error sum; it is threaded as `hBV` in
 `twin_A1_lower` (the `for x large` absorptions and level condition `QD ≤ √x/(log x)^B`). -/
 

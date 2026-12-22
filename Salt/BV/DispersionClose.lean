@@ -10,8 +10,8 @@ import Salt.BV.Dispersion
 
 Design: `docs/blueprints/bv.md`, node `V3.1` (PB-floor `hlargeY`). This file
 lands the deferred large-`y` branch arithmetic of `Salt.BV.psi_BV_of_siegelWalfisz`
-(see `Salt/BV/Dispersion.lean`), then composes it into the **unconditional** ψ-form
-dispersion keystone `psi_BV_of_siegelWalfisz'`.
+(see `Salt/BV/Dispersion.lean`), then composes it into the `hlargeY`-free ψ-form
+dispersion keystone `psi_BV_of_siegelWalfisz'` (given `SiegelWalfisz`).
 
 `largeY_bound` proves EXACTLY the `hlargeY` hypothesis of `psi_BV_of_siegelWalfisz`
 by applying the landed explicit split bound `dispSum_split_le` at the operating point
@@ -428,10 +428,10 @@ theorem largeY_bound (hSW : SiegelWalfisz) :
           (add_le_add hsh_head hsh_I1) hsh_I2) hsh_II) hsh_small))
         (le_of_eq (by ring)))))
 
-/-! ## The unconditional keystone -/
+/-! ## The keystone, given `SiegelWalfisz` alone -/
 
 open Filter Topology in
-/-- **V3.1 — unconditional ψ-form BV dispersion.** Given only `SiegelWalfisz`, the frozen
+/-- **V3.1 — the ψ-form BV dispersion.** Given only `SiegelWalfisz`, the frozen
 dispersion estimate holds: for every saving `A`, there are `B, C ≥ 0` with the `∀-fixed-y`
 summed maximal discrepancy `≤ C·x/(log x)^A` over the haircut range `q ≤ √x/(log x)^B`.
 Obtained by composing the landed keystone `psi_BV_of_siegelWalfisz` with the discharged

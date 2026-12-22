@@ -9,7 +9,7 @@ import Salt.MR.ShortIntervalPsi
 import Salt.MR.HalaszHead
 
 /-!
-# H-EXIT (unconditional) — the ramp-sliver bridge (`HExit`)
+# H-EXIT (no `hsliver`) — the ramp-sliver bridge (`HExit`)
 
 The campaign-closing stone of the H-5 v5 wave.  `HalaszIdentity.prop21_unconditional`
 carries a single hypothesis `hsliver : ‖rampTerm g_{t₀} X h y η‖ ≤ E_ramp` — the ramp
@@ -595,7 +595,7 @@ lemma ramp_norm_le_sliverMass (y : ℝ) (g : ℕ → ℂ)
         have hηη : η * η ≤ 1 := by nlinarith [hη0, hη1]
         nlinarith [mul_le_mul_of_nonneg_left hηη hRnn]
 
-/-! ## H-EXIT (unconditional) — `prop21_unconditional_final` -/
+/-! ## H-EXIT (no `hsliver`; `hreg` stays) — `prop21_unconditional_final` -/
 
 /-- **H-EXIT — `prop21_unconditional_final`.  THE S1′ REPRESENTATION STANDS
 UNCONDITIONALLY.**  With every regime hypothesis of the H-5 v5 assembly discharged, the

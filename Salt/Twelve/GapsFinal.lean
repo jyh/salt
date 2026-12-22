@@ -289,7 +289,7 @@ def WinFrontierM : Prop :=
 /-! ## The frontier-conditional capstone `gaps_le_twelve_of_frontierM`
 
 (Renamed from `gaps_le_twelve` when the rung closed: the frozen name now lives
-on the UNCONDITIONAL theorem in `Salt/Twelve/GapsUncond.lean`.)
+on the frontier-free theorem in `Salt/Twelve/GapsUncond.lean`; it keeps `WindowPNT`, `EHall`.)
 The frozen target's conclusion, matched verbatim; the S₁ inner
 atom is discharged (via `collision_yF_M` inside `win_core_M`).  It remains
 CONDITIONAL on the mechanical `WinFrontierM` largeness bundle (PB-floor #2 of the

@@ -556,7 +556,7 @@ theorem hUG34_fully_priced_nocap3 :
   exact prop_A3_T1_row_split_weightedG a N fb Pseq Qseq Hseq αseq Jset X Tann t₁ S _ hL0.le
     (by linarith) hX0 hXN hN2 hsupp hSup hbal
 
-/-! ## §8 — the unconditional graded exit, AT THE SOCKET -/
+/-! ## §8 — the graded exit AT THE CO-FACTOR AND COLLISION SOCKETS -/
 
 /-- **THE GRADED STATION PRIZE, UNCONDITIONAL, AT THE CO-FACTOR SOCKET**
 (`hUG34_unconditional_nocap3`).

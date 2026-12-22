@@ -1004,7 +1004,7 @@ theorem psi_explicit_sharpM_of_riesz_residues {q : ℕ} [NeZero q] (χ : Dirichl
     _ = (h + 1) * Real.log (y + h) + (E₁ + E₂) / h
           + efMultTotal χ Z * (h * y ^ (σ - 1)) := by ring
 
-/-! ## 5. THE UNCONDITIONAL ASSEMBLY — N1 without `hsimple` -/
+/-! ## 5. THE SIMPLICITY-FREE ASSEMBLY — N1 without `hsimple` -/
 
 /-- **THE SHARP EXPLICIT FORMULA, UNCONDITIONAL IN SIMPLICITY** (`psi_explicit_sharpM`). Wave 2's
 `psi_explicit_sharp` with the `hsimple` hypothesis **gone**:
