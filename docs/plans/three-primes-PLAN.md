@@ -7,6 +7,10 @@ This document is the plan for a proof written for a mathematician to read and le
 is its check; the explanation is the artifact. It is written prose-first. Lean names appear only in
 §5, and no Lean is written until a non-author reader has worked through this plan (O83 item 3).
 
+> **Note (2026-12-21):** This plan has been executed and merged on `main`:
+> `Salt.ThreePrimes.three_primes` (`Salt/ThreePrimes/Assembly.lean:800`; hypotheses: none;
+> 3 standard axioms) and the rest of `Salt/ThreePrimes/` have landed.
+
 **Scope.** "Sufficiently large", with N₀ **ineffective**: the major arcs rest on the Siegel–Walfisz
 theorem, whose constant comes from Siegel's theorem and cannot be computed. Nothing here touches
 Helfgott's N₀ = 10²⁷ or the full ternary Goldbach conjecture; that is a different, much larger
@@ -309,6 +313,9 @@ consumed lemma's axioms are only `propext`, `Classical.choice` and `Quot.sound`.
 | L11–L13 𝔖(N) | `singularSeries`, `singularSeriesLocalFactor` (`Math/Problems/TernaryGoldbach/Core/Lemmas.lean:108`, `:118`); Euler product `tprod_singularSeriesRamanujanTerm_prime_pow_eq_two_singularSeries` (`Core.lean:985`) | as above | **read the proofs**; port if they reach our 𝔖 without the project's atoms |
 | L8 major arc | `MathExtras/NumberTheory/Vinogradov/MajorArcAP.lean`, `HelfgottMajorArc.lean` | the tree: role lines 0.75 | **write fresh**: it is Helfgott's explicit, smoothed variant, and `HelfgottMajorArc.lean` declares axioms |
 | L10 singular integral | to be read | — | decided at the read |
+
+> **Note (2026-12-21):** L10 (`singular integral`) was written fresh in
+> `Salt/ThreePrimes/SingularIntegral.lean`.
 
 **The work, by size.** Major arcs L5 + L8: the largest. Singular series L11–L13: moderate and
 self-contained, the most pleasant to explain. Minor-arc specialisation L19: small, but it fixes B.

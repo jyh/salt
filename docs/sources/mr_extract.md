@@ -155,6 +155,17 @@ it is small on average."
 | Shiu's theorem (`Σ g(n)² ≪ Y`) | Lemma 13 (moments) | **[36, Thm 1]** (Shiu) | **ShiuCore LANDED**, adapt |
 | Perron / smoothing | Lemma 14 (Parseval) | [35] Saffari–Vaughan | LS/Parseval scaffolds |
 
+> **Note (2026-12-22):** What this table marks `none — port` has since landed in `Salt/MR/`: the
+> large-value estimate (`Salt.MR.large_value_count`, `Salt/MR/LargeValueCount.lean:631`), the
+> Halász large sieve for integers (`Salt.MR.halasz_integers`, `Salt/MR/MidBand.lean:818`) and
+> duality (`Salt.MR.l2_duality`, `Salt/MR/MVHilbert.lean:383`). So have the mean value
+> (`Salt.MR.dirichlet_poly_l2_mvt_final`, `Salt/MR/MVCore2.lean:635`) and Halász for primes
+> (`Salt.MR.halasz_primes_pow`, `Salt/MR/HalaszPrimesCore.lean:3431`). The pointwise Halász
+> theorem is there in part: `Salt.MR.center_halasz_of_grade_const`
+> (`Salt/MR/GradeConst.lean:1180`) bounds the partial sums of the squarefree-supported
+> multiplicative function with a 1-bounded datum's values at the primes, at a centre that
+> minimises the pretentious distance, and takes integrability facts as hypotheses.
+
 **Zeta information consumed, precisely:** the ζ (Riemann, NOT L(s,χ)) VK zero-free region, at exactly THREE
 places — Lemma 2 (p.12, heights `|α|≤x^A`), Lemma 11 (p.17–18, ζ′/ζ contour), and (in the complex extension)
 MRT (A.6) (extreme t `|t−t₁|>(log X)^{20}`). **All three are served by the landed `zeta_zero_free_region_pow`
@@ -226,6 +237,11 @@ bound must be ported via [12]/[9] regardless. Net honest band: **14–22k**.
 **Honorable-mention risk (below the top 3):** the Sedunova–Wang `1_{(p,m)=1}` correction (MR footnote 1 p.9 /
 MRT footnote 3) must be carried through Lemma 12 and every Buchstab step — a silent off-by-one there is exactly
 the Benli-flavored trap (an identity that is "obviously 1" but isn't). Port from v4 only.
+
+> **Note (2026-12-22):** Of these three risks, the second is closed: Lemmas 8 to 11 have landed
+> (the note under the table of section 3 names the theorems). The first is closed in part, as that
+> note says. The third is open: Proposition A.3 and Theorem A.1 are stated in Lean
+> (`Salt.MR.MRTPropA3`, `Salt.MR.MRTThmA1`), and nothing in the repository proves either.
 
 ---
 
