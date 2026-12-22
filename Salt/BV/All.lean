@@ -38,7 +38,7 @@ the first Bombieri–Vinogradov chain consumed by a downstream theorem, in any p
 of 2026-08-11 (priority survey row 2). The chain: `psi_BV_of_siegelWalfisz'` (ψ-form BV) →
 `psiToPiTransfer_holds` (the Abel ψ→π bridge) →
 `hasLevel_half_of_siegelWalfisz : HasLevel (1/2)` → the landed Rung-4b consumer
-`Salt.Maynard.bounded_gaps_from_level`. Firsts en route: Pólya–Vinogradov
+`Salt.Maynard.bounded_gaps_from_level`. Also en route (no priority claim): Pólya–Vinogradov
 (`polya_vinogradov`), the maximal and bilinear large sieves (`char_LS_max`,
 `bilinear_LS_shell`), and the exact finite-Fourier cutoff completion
 (`fourierCutoff_indicator`).

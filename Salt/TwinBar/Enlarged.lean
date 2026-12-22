@@ -71,7 +71,7 @@ the constraint is what a designer supplies.
 
 So for `0 < δ ≤ δ₀` the honest enlarged constant is `< 2`: the ε-enlargement
 CANNOT cross the twin gate (`no_twin_weight_enlarged`) — a delimitation, to our
-knowledge not previously recorded at `k = 2`. For `δ > δ₀` the bound
+knowledge (2026-07) not previously recorded at `k = 2`. For `δ > δ₀` the bound
 `2·(1+δ)·log 2` exceeds `2` and is INCONCLUSIVE: it does not decide whether the
 *marginally-constrained* honest `M₂^{[δ]}` reaches `2`. That is an OPEN
 question (see below); the unconstrained `F ≡ 1` witness does NOT settle it
@@ -338,7 +338,7 @@ theorem twin_bar_enlarged {δ : ℝ} (hδ : 0 < δ) (F : ℝ → ℝ → ℝ)
 `δ < δ₀ = 1/log 2 − 1 ≈ 0.4427`; e.g. `δ ≤ 2/5` suffices), the ε-enlarged twin
 gate is unsatisfiable: NO continuous weight `F` on `R₂e δ` with positive mass has
 `2·I₂e δ F < J₁e δ F + J₂e δ F`. The `k = 2` no-go PERSISTS under the
-δ-enlargement below the threshold — a delimitation, to our knowledge not recorded
+δ-enlargement below the threshold — a delimitation, to our knowledge (2026-07) not recorded
 at `k = 2`. (For `δ ≥ δ₀` the bound `2·(1+δ)·log 2 ≥ 2` and the method is
 inconclusive; see OPEN 1.) -/
 theorem no_twin_weight_enlarged {δ : ℝ} (hδ : 0 < δ) (hthr : (1 + δ) * Real.log 2 < 1) :
