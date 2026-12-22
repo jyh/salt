@@ -44,7 +44,7 @@ regime's own `hPHheadroom` (`8·(4^⌊ε²H₊⌋)²·ω ≤ x`) read against th
 margin is precisely the `2·log(4^⌊ε²H₊⌋)` the majorant field spends.
 
 ⟦THE ONE GENUINE ESTIMATE⟧ §2's `s15Arm_log_le`: the compose's own arm satisfies
-`log (s15Arm δ₀ ρ H₊ ω) ≤ log ω + H₊/10^6` on the gate.  The arm's binding summand is
+`log (s15Arm δ₀ ρ H₊ ω) ≤ log ω + H₊/10^20` on the gate.  The arm's binding summand is
 `gArmDoorRho`'s `exp(exp(7000·loglog H + 500·log(1/ρ) + 6600))`, i.e. `(log H)^{7000}·ρ^{-500}
 ·e^{6600}` — the arithmetic heart is `7000·λ + C ≤ e^λ` at `λ = loglog H ≥ 50`, where
 `e^{50} ≥ 3.6·10^{21}` against `7000·50 + 2.1·10^5 ≈ 5.6·10^5`: **fifteen orders of margin**.
@@ -1094,8 +1094,8 @@ theorem xceil_arm_split_h {h : ℕ} (hh : 0 < h) (hh7 : Real.log (h : ℝ) ≤ 7
 
 **THIS IS THE ONLY HOP THAT MOVES `g`**: the compose substitutes
 `g' := fun H₊ ω => s15Arm δ₀ ρ H₊ ω + g H₊ ω`, so it is here that the caller's STRICT rider is
-spent and the builder-side rider re-established.  §2's `s15Arm_log_le` prices the arm at
-`log ω + H₊/10^6`; the gate's own width window supplies `log ω ≤ (31/ε)·H₊ − ε²·H₊`; and
+spent and the builder-side rider re-established.  §2's `s15Arm_log_le` prices the arm
+below `log ω + H₊/10^6`; the gate's own width window supplies `log ω ≤ (31/ε)·H₊ − ε²·H₊`; and
 `ε ≥ 1/500` makes the margin `ε²·H₊ ≥ 4·H₊/10^6` — enough for the arm, the sum split's `log 2`,
 and `3·H₊/10^6 ≥ 12` to spare.  Everything else is the landed body. -/
 theorem flat_conditional_uniform_win_xceil_kwide_khoist (Awin : ℝ)
