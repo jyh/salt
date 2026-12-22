@@ -70,11 +70,22 @@ def neg_inner(s: str):
 def flip(p): return NEG if p == POS else POS
 
 
+def cut_parts(t: str) -> list:
+    """`rc.arrow_parts` with every depth-0 arrow cut, one below a quantifier too: `∃ c, 0 < c ∧ ∀ x, A x → ¬ P x` gives
+    the premise `… A x` and the conclusion `¬ P x`. The page needs both; its LIMITS say what the cut gets wrong."""
+    t = rc.strip_parens(t)
+    q = rc.quantified(t)
+    if q and q[0] == "∀":
+        return [typ for _, _, typ in rc.parse_binders(q[1])[0] if typ] + cut_parts(q[2])
+    parts = [p.strip() for p in rc.split_top(t, "→")]
+    return parts[:-1] + cut_parts(parts[-1]) if len(parts) > 1 else [t]
+
+
 def occurrences(t: str, pol: str, mode: str, d, props, out: list):
     """Record (P, polarity, mode) for every corpus Prop P reachable in type t by the polarity walk:
     leading ∀/→ (premises of THIS type become `engine` occurrences at the same polarity), a final
     `False` (premises flip), `¬`/`Not` (flip), top-level `∧` (split); the head is resolved against P."""
-    parts = rc.arrow_parts(t)
+    parts = cut_parts(t)
     final = rc.strip_parens(parts[-1])
     if final == "False" and len(parts) > 1:
         for p in parts[:-1]: occurrences(p, flip(pol), mode, d, props, out)
@@ -101,7 +112,7 @@ def binder_types(d):
     types = [typ for op, _, typ in used + bs if op in ("(", "[") and typ]
     final = None
     if concl is not None:
-        parts = rc.arrow_parts(concl)
+        parts = cut_parts(concl)
         types += parts[:-1]
         final = rc.strip_parens(parts[-1])
     return types, final
@@ -422,6 +433,8 @@ def HR : Prop := ∀ x : ℕ, ∃ y, x + 2 < y
 def HFr (X j : ℕ) : Prop := 3 ≤ X ∧ 4 ≤ 2 ^ j
 def HGd (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + n < y + 1
 def HSome (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + n < y + 2
+def HRe (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + n < y + 3
+def HCe (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + n < y + 4
 end Salt.Fx
 ''',
     "Salt/Fx/Main.lean": '''
@@ -445,6 +458,8 @@ theorem prem_neg : ¬ HP → True := fun _ => trivial
 theorem prem_pos : HP → True := fun _ => trivial
 theorem neg_prod : ¬ HN 3 := sorry
 theorem refute (h : HR) : False := sorry
+theorem neg_prod_ex : ∃ c : ℕ, 0 < c ∧ ∀ x : ℕ, x ≤ c → ¬ HRe x := sorry
+theorem cons_ex : ∃ c : ℕ, 0 < c ∧ ∀ x : ℕ, HCe x → x ≤ c := sorry
 theorem disj : HOpen ∨ ¬ HA 2 := sorry
 theorem iff_not_disj : HN 1 ↔ HOpen ∨ HP := sorry
 theorem em_site : True := by
@@ -463,6 +478,8 @@ EXPECT = {
     "Salt.Fx.HOpen": ("HALF", 2, 0, 0, 1, 1),
     "Salt.Fx.HN": ("-", 0, 0, 1, 0, 0),
     "Salt.Fx.HR": ("-", 0, 0, 1, 0, 0),
+    # refuted, and assumed, below an `∃ c, … ∧ ∀ x, … → …`: the shape of most of the corpus's capstones
+    "Salt.Fx.HRe": ("-", 0, 0, 1, 0, 0), "Salt.Fx.HCe": ("HALF", 1, 0, 0, 0, 0),
     "Salt.Fx.TPC": ("HALF", 1, 0, 0, 1, 0),
     "Salt.Fx.NSZ": ("-", 0, 0, 0, 1, 0),
     "Salt.Fx.HFr": ("FRAME", 1, 0, 0, 0, 0),
@@ -473,6 +490,7 @@ EXPECT_PAGE = "`neither` holds 1 GUARDED and 1 AT-SOME-PARAMETER Props with an F
 EXPECT_KINDS = {  # (P, key) -> names
     ("Salt.Fx.FQ", "ncons_d"): ["Salt.Fx.not_fq"], ("Salt.Fx.FQ", "fcons_e"): ["Salt.Fx.dich"],
     ("Salt.Fx.HA", "ncons_d"): ["Salt.Fx.neg_as_arrow"], ("Salt.Fx.HP", "ncons_d"): ["Salt.Fx.prem_neg"],
+    ("Salt.Fx.HRe", "nprod_u"): ["Salt.Fx.neg_prod_ex"],
     ("Salt.Fx.HN", "nprod_u"): ["Salt.Fx.neg_prod"], ("Salt.Fx.HR", "nprod_f"): ["Salt.Fx.refute"],
 }
 
@@ -504,6 +522,8 @@ MUTANTS = [
     ("F-consumer arm (direct binder)", "Salt/Fx/Main.lean", "uses_open (h : HOpen)", "uses_open (h : 1 ≤ 2)"),
     ("¬F-producer arm (¬ conclusion)", "Salt/Fx/Main.lean", "neg_prod : ¬ HN 3", "neg_prod : HN 3"),
     ("¬F-producer arm (via False)", "Salt/Fx/Main.lean", "(h : HR) : False", "(h : HR) : True"),
+    ("¬F-producer arm below an ∃: ¬ dropped", "Salt/Fx/Main.lean", "x ≤ c → ¬ HRe x", "x ≤ c → HRe x"),
+    ("F-consumer arm below an ∃: premise dropped", "Salt/Fx/Main.lean", "HCe x → x ≤ c", "x ≤ c"),
     ("disjunction arm (theorem)", "Salt/Fx/Main.lean", "HOpen ∨ ¬ HA 2", "HOpen ∧ ¬ HA 2"),
     ("disjunction arm (↔ exclusion): iff becomes a disjunction", "Salt/Fx/Main.lean",
      "HN 1 ↔ HOpen ∨ HP", "HN 1 ∨ HOpen ∨ HP"),
