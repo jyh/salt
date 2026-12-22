@@ -856,9 +856,9 @@ theorem densSieve_boundingSum_ge_half {P Q X : ℕ} (hP : 2 ≤ P) (hPQ : P ≤ 
     htail.trans (mul_le_mul_of_nonneg_right hexphalf hFullpos.le)
   linarith [hsplit, htail2]
 
-/-- **§4 exit: the Selberg bounding-sum lower bound** — discharges the `hG`
-hypothesis of `typical_density_le_of_boundingSum` with
-`c₄ = exp(-19/log 2)/2`. -/
+/-- **§4 exit: the Selberg bounding-sum lower bound** at the gate `100·log Q ≤ log X`, with
+`c₄ = exp(-19/log 2)/2`.  The `hG` of `typical_density_le_of_boundingSum` has the other gate,
+`log Q ≤ √log X`: `densSieve_boundingSum_ge_sqrt` supplies that one. -/
 theorem densSieve_boundingSum_ge {P Q X : ℕ} (hP : 2 ≤ P) (hPQ : P ≤ Q)
     (hgate : 100 * Real.log Q ≤ Real.log X) :
     (Real.exp (-19 / Real.log 2) / 2) * (Real.log Q / Real.log P)

@@ -34,8 +34,8 @@ G1 (`mrtQuality` has no producer), G3 (the L¹ twin of the unit-cell bridge) and
 floor/socket datum mismatch).  Since then `mrtQuality_lamCoeff_ge` below supplies G1, and feeds
 N2, at a FIXED modulus cap `Q` only; at a `Q` that grows with `X` G1 is still open.
 
-The per-node docstrings that follow are those of the four original modules, carried over
-unchanged.
+The per-node docstrings that follow are those of the four original modules, unchanged but
+for the sentences on what a fixed `Q` supplies.
 -/
 
 namespace Salt.MR

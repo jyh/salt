@@ -34,7 +34,7 @@ actually reads.
   continuous `φ` with `∫_{−R}^{R} φ ≤ 2R·A + B` for every `R ≥ 0`,
   `∫_{|τ|>H} φ(τ)/τ² ≤ 8A/H + (4/3)·B/H²`.  Dyadic shells `H·2^i < |τ| ≤ H·2^{i+1}`,
   `MeasureTheory.integral_iUnion`, and two geometric series.  ONE named socket: the tail's
-  own integrability (which is what `FarL2.crossKerFar_le_weighted_l2` already asks for).
+  own integrability (at the window sum: `FarL2.integrableOn_windowSum_sq_div_sq`).
 * **§4 — THE PRICED TAIL.**  `winL2Tail_dyadic_le` — §2 and §3 composed at the window
   polynomial: `winL2Tail g X y σ H ≤ 8·J·A/H + (80/3)·J·Π/H²` with `A = winL2Mass` (the
   total ℓ² mass, NO `k`-power) and `Π = ∑_j P(j+1)·A_j` (the block price).
@@ -42,7 +42,7 @@ actually reads.
   `plog_floor_clears_gate` genre): the symbolic inequality that turns a poly-log `H` into the
   crown's currency `k·(log X)^{−1/(32e)}`.
 * **§6 — THE COMPOSED FAR BOUND.**  `crossKerFar_polylog` — `crossKerFar_le_weighted_l2`
-  (mass-free, landed) composed with §4, at any `H`; its two integrability sockets are supplied.
+  (mass-free, landed) composed with §4, at any `H`.
 
 ## ⚠ ⟦THE LOW-LINE REFUTATION⟧ (design arithmetic, NOT kernel-checked; nothing below asserts it)
 
@@ -398,8 +398,8 @@ symmetric range,
 The `A`-term is FREE (it is the `1/H` the far arm always had); the `B`-term is the one ⟦THE
 N-TERM REFUTATION⟧ prices — and §2 has already replaced its `20N·A` by the block price.
 
-`hInt` is a NAMED socket: exactly the integrability `FarL2.crossKerFar_le_weighted_l2`
-already asks its consumers for, on the same set. -/
+`hInt` is a NAMED socket: the tail's integrability on the same set.  At the window sum
+`FarL2.integrableOn_windowSum_sq_div_sq` proves it. -/
 theorem far_weight_le_of_linear_growth {φ : ℝ → ℝ} {A B H : ℝ}
     (hφ0 : ∀ τ, 0 ≤ φ τ) (hφc : Continuous φ)
     (hgrow : ∀ R : ℝ, 0 ≤ R → (∫ τ in (-R)..R, φ τ) ≤ 2 * R * A + B)
@@ -456,41 +456,6 @@ nonnegative (`dpolyBlockMass_nonneg`), so `0 ≤ winL2Price g X y σ P J`. Consu
 lemma winL2Price_nonneg (g : ℕ → ℂ) (X y σ : ℝ) (P : ℕ → ℕ) (J : ℕ) :
     0 ≤ winL2Price g X y σ P J :=
   Finset.sum_nonneg (fun _ _ => mul_nonneg (Nat.cast_nonneg _) (dpolyBlockMass_nonneg _ _ _))
-
-/-- The window polynomial's `τ`-integral is continuous — the §3 input. -/
-lemma continuous_windowSum_sq (g : ℕ → ℂ) (X y σ : ℝ) :
-    Continuous (fun τ : ℝ => ‖windowSum g X y ((σ : ℂ) + (τ : ℝ) * I)‖ ^ 2) := by
-  have hfun : (fun τ : ℝ => ‖windowSum g X y ((σ : ℂ) + (τ : ℝ) * I)‖ ^ 2)
-      = fun τ : ℝ => ‖dpoly ⌈X / y⌉₊ (winL2Coeff g X y σ) (-τ)‖ ^ 2 := by
-    funext τ; rw [windowSum_eq_dpoly]
-  rw [hfun]
-  exact (((continuous_dpoly _ _).comp continuous_neg).norm).pow 2
-
-/-- **The tail's own integrability**: `‖windowSum g X y (σ + τi)‖²/τ²` is integrable over `H < |τ|`,
-for every `H > 0`.  The window sum is finite, so its norm is at most a mass `A` that is free of `τ`
-(`norm_windowSum_le_mass`), and `1/τ² ≤ 2/(H² + τ²)` there.  §4 and §6 read it, so no theorem
-below carries the tail's integrability as a hypothesis. -/
-theorem integrableOn_windowSum_sq_div_sq (g : ℕ → ℂ) (X y σ : ℝ) {H : ℝ} (hH : 0 < H) :
-    IntegrableOn (fun τ : ℝ => ‖windowSum g X y ((σ : ℂ) + (τ : ℝ) * I)‖ ^ 2 / τ ^ 2)
-      {τ : ℝ | H < |τ|} := by
-  obtain ⟨A, hA⟩ : ∃ A : ℝ, ∀ τ : ℝ, ‖windowSum g X y ((σ : ℂ) + (τ : ℝ) * I)‖ ≤ A :=
-    ⟨_, fun τ => norm_windowSum_le_mass g X y σ (by simp)⟩
-  have hdom : Integrable (fun τ : ℝ => A ^ 2 * (2 * (H ^ 2 + τ ^ 2)⁻¹)) :=
-    ((Salt.SW.integrable_inv_c_sq_add_sq hH).const_mul 2).const_mul (A ^ 2)
-  refine hdom.integrableOn.mono' ?_ ?_
-  · exact ((continuous_windowSum_sq g X y σ).measurable.div
-      (measurable_id.pow_const 2)).aestronglyMeasurable
-  · refine (ae_restrict_iff' (measurableSet_lt measurable_const continuous_abs.measurable)).mpr
-      (ae_of_all _ fun τ hτ => ?_)
-    have hsq : H ^ 2 < τ ^ 2 := by
-      rw [← sq_abs τ]
-      exact pow_lt_pow_left₀ hτ hH.le two_ne_zero
-    have hτ2 : 0 < τ ^ 2 := lt_trans (by positivity) hsq
-    have hinv : (τ ^ 2)⁻¹ ≤ 2 * (H ^ 2 + τ ^ 2)⁻¹ := by
-      rw [← one_div, ← div_eq_mul_inv, div_le_div_iff₀ hτ2 (by positivity)]
-      linarith
-    rw [Real.norm_of_nonneg (by positivity), div_eq_mul_inv]
-    exact mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) (hA τ) 2) hinv (by positivity) (sq_nonneg A)
 
 /-- **§4a — THE DYADIC-IN-`n` MEAN VALUE AT THE WINDOW** (`windowSum_l2_block_mvt`).
 `windowSum_l2_mvt` with ⟦THE N-TERM⟧ repaired: the intercept is `20·J·Π` (the block price),
@@ -633,8 +598,7 @@ theorem farL2_grade_clears_gate (g : ℕ → ℂ) (X y σ : ℝ) (P : ℕ → �
   `crossKerFar g X h y c₀ t₀ α β H ≤ ((X+h)^{c+1}/h)·(grade(c₀−β) + grade(c₀+β))`,
   `c = c₀ − α − β`,
 
-with each grade `8·J·A/H + (80/3)·J·Π/H²`.  The landed lemma's two integrability sockets are
-`integrableOn_windowSum_sq_div_sq` at the lines `c₀ ∓ β`. -/
+with each grade `8·J·A/H + (80/3)·J·Π/H²`. -/
 theorem crossKerFar_polylog {g : ℕ → ℂ} {X h y c₀ t₀ α β H : ℝ} {P : ℕ → ℕ} {J : ℕ}
     (hX : 1 ≤ X) (hh : 0 < h) (hc : 0 < c₀ - α - β) (hH : 0 < H)
     (hP0 : P 0 = 0) (hmono : Monotone P) (hPJ : P J = ⌈X / y⌉₊) :
@@ -644,9 +608,7 @@ theorem crossKerFar_polylog {g : ℕ → ℂ} {X h y c₀ t₀ α β H : ℝ} {P
   have hXh : (0 : ℝ) < X + h := by linarith
   have hAmp : (0 : ℝ) ≤ (X + h) ^ (c₀ - α - β + 1) / h := by
     have := Real.rpow_pos_of_pos hXh (c₀ - α - β + 1); positivity
-  refine (crossKerFar_le_weighted_l2 hX hh hc hH
-    (integrableOn_windowSum_sq_div_sq g X y (c₀ - β) hH)
-    (integrableOn_windowSum_sq_div_sq g X y (c₀ + β) hH)).trans ?_
+  refine (crossKerFar_le_weighted_l2 hX hh hc hH).trans ?_
   refine mul_le_mul_of_nonneg_left ?_ hAmp
   have h1 := winL2Tail_dyadic_le g X y (c₀ - β) hP0 hmono J hPJ hH
   have h2 := winL2Tail_dyadic_le g X y (c₀ + β) hP0 hmono J hPJ hH
