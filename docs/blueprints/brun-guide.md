@@ -2,7 +2,8 @@
 The frontier list below is empty/closed by its own declaration. Live routing:
 `docs/QUEUE.md`. Reopening this track is a Fable/human-tier decision (iron rule 5).
 This banner is the routing fix of 2026-08-18, landed 2026-08-20 at the Captain's
-commissioning ruling; nothing below it was altered.
+commissioning ruling; nothing below it was altered, except that a dated note of
+2026-12-22 now stands under "This track (Brun)" in §1.
 
 # Brun's theorem — reader's guide
 
@@ -81,6 +82,11 @@ twin-prime file is a stub. Completing it is an announceable first.
 *(Status 2026-07-07: completed — `Salt.N6.N6_2 : BrunStatement`, 27/27
 nodes, one session, sorry-free, standard axioms. See
 `docs/reports/2026-07-brun.md` for the write-up.)*
+*(Dated note, 2026-12-22: the paragraph above says that no completed formalization exists in
+any major proof assistant, and calls completing it an announceable first. The evaluation board at
+`lean-lang.org/eval` showed `brun_constant_converges` solved from 2026-06-22
+(`docs/priority-survey-2026-08-17-delta.md`), so it was not true when written, and no priority is
+claimed.)*
 
 **What "done" means.** A `theorem` of type `BrunStatement` with no `sorry`,
 kernel-checked, whose axioms are exactly mathlib's standard three
