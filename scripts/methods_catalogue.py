@@ -25,7 +25,10 @@ DELIVERABLE A -- HYPOTHESIS STATUS. For every corpus Prop-valued name P (item 1'
               conditional result AND P's definition body passes STRUCTURAL_RULE.
   FRAME       P has no producer and passes the parameter-frame rule (FRAME_TEXT, printed as data): a bundle of order
               relations on parameters, not a mathematical claim.
-  OPEN        none of the four.
+  AT-SOME-PARAMETER  none of the four, and a theorem without a named hypothesis, in an ordinary file, gives P under an
+              `∃` (`∃ C, 0 < C ∧ P C`, `∃ N₀, ∀ N, N₀ ≤ N → P N`): P holds at a parameter, or past a bound, that the
+              theorem picks. Not a discharge: a result that assumes P at a parameter of its own must be read beside it.
+  OPEN        none of the five: a word about this parser, which found no theorem that gives P.
 DELIVERABLE B -- METHODS BY MACHINE. Each declaration's PROOF BODY (text after the statement,
 up to the next command) is tokenised and every token that resolves in item 1's name index (with
 item 1's namespace/open resolution) is a direct reference. Families are seeded by FAMILIES (data,
@@ -57,7 +60,8 @@ REPO = rc.REPO
 PAGE = os.path.join("docs", "METHODS-CATALOGUE.md")
 TSV = os.path.join("docs", "methods-catalogue.tsv")
 COMMAND = "python3 scripts/methods_catalogue.py"
-STATUSES = ["DISCHARGED", "GUARDED", "STRUCTURAL", "FRAME", "OPEN"]
+SOME = "AT-SOME-PARAMETER"
+STATUSES = ["DISCHARGED", "GUARDED", "STRUCTURAL", "FRAME", SOME, "OPEN"]
 RESULT_ROW_CAP = 300   # per-result rows on the page; the TSV carries all of them
 REF_CAP_TSV = 8        # direct references listed per TSV row (the count is always full)
 
@@ -290,22 +294,34 @@ def _used_vars(d) -> list:
             (any(n in toks for n in b[1]) or (b[0] == "[" and toks & set(rc.IDENT_RE.findall(b[2])[1:])))]
 
 
-def _eventual(parts: list):
-    """`rc.arrow_parts`' list walked through a leading `∀ᶠ`: (parts, True) when the last part is `∀ᶠ … in …, body`: a P
+def _arrows(t: str, d, props) -> list:
+    """`rc.arrow_parts` with each arrow read inside the scope of its quantifier: `∃ C, ∀ x, A x → P C x` is one part, a
+    conclusion that starts with `∃`, and not a premise `∃ C, ∀ x, A x` followed by `P C x`. A binder that carries data
+    (`∀ (n : ℕ), P n`) is no premise."""
+    t = rc.strip_parens(t)
+    q = rc.quantified(t)
+    if q and q[0] == "∀":
+        return [typ for _, _, typ in rc.parse_binders(q[1])[0] if typ and _premise_like(typ, d, props)] + _arrows(q[2], d, props)
+    parts = rc.split_scoped(t, "→")
+    return parts[:-1] + _arrows(parts[-1], d, props) if len(parts) > 1 else [t]
+
+
+def _eventual(parts: list, d, props):
+    """`_arrows`' list walked through a leading `∀ᶠ`: (parts, True) when the last part is `∀ᶠ … in …, body`: a P
     shown under it is shown for all large values, not for every one."""
     under = False
     while True:
         s = rc.strip_parens(parts[-1])
         q = rc.quantified(s) if s.startswith("∀ᶠ") else None
         if not q: return parts, under
-        parts, under = parts[:-1] + rc.arrow_parts(q[2]), True
+        parts, under = parts[:-1] + _arrows(q[2], d, props), True
 
 
 def producer_heads(d, props):
     """(corpus Prop names this declaration's conclusion produces, guarded?)."""
     bs, concl = rc.split_decl(d)
-    if concl is None or rc.strip_parens(concl).startswith("¬"): return [], False   # `¬ ∀ n, A n → P n` refutes, and shows P nowhere
-    parts = rc.arrow_parts(concl)
+    if concl is None: return [], False
+    parts = _arrows(concl, d, props)
     guarded = any(op in ("(", "[") and t and _premise_like(t, d, props) for op, _, t in _used_vars(d) + bs) \
         or len(parts) > 1
     final = rc.strip_parens(parts[-1])
@@ -314,7 +330,7 @@ def producer_heads(d, props):
     if final.startswith(("∃", "¬")): return [], guarded       # head is ∃ / ¬, never P
     if _looser_than_and(final): return [], guarded         # `a ↔ b ∧ P`, `if c ∧ P then …`, `P ∧ Q ∨ R`
     for c in _conjuncts(final):                          # ONE level of conjunction; a binder runs to the end
-        cp, under = _eventual(rc.arrow_parts(c))
+        cp, under = _eventual(_arrows(c, d, props), d, props)
         guarded = guarded or under                       # `∀ᶠ n, P n`: shown for large n only
         if len(cp) > 1:
             if any(rc.resolve(h, d.ns, d.opens, props) for t in cp[:-1] for h in rc.heads(t)): continue
@@ -331,20 +347,26 @@ def producer_heads(d, props):
     return out, guarded
 
 
+def _under_exists(t: str, under: bool = False) -> list:
+    """The heads that a conclusion of type `t` gives under an `∃`, at any depth: walked are the body of a quantifier, the last
+    part of an arrow and every side of `∧`. NOT walked: `↔`, `∨`, and a statement under `¬`."""
+    t = rc.strip_parens(t)
+    q = rc.quantified(t)
+    if q: return _under_exists(q[2], under or q[0] in ("∃", "∃!"))
+    if len(rc.split_scoped(t, "↔")) > 1: return []
+    parts = rc.split_scoped(t, "→")
+    if len(parts) > 1: return _under_exists(parts[-1], under)
+    if len(rc.split_scoped(t, "∨")) > 1: return []
+    conj = rc.split_scoped(t, "∧")
+    if len(conj) > 1: return [h for c in conj for h in _under_exists(c, under)]
+    return rc.heads(t) if under and not t.startswith("¬") else []
+
+
 def witness_heads(d, props):
-    """Corpus Props P with a conclusion `∃ w, … ∧ P w ∧ …` (an ∃-WITNESS producer: NOT a discharge)."""
-    bs, concl = rc.split_decl(d)
-    if concl is None: return []
-    final = rc.strip_parens(rc.arrow_parts(concl)[-1])
-    if not final.startswith("∃"): return []
-    c = rc.find_top(final, lambda t, i: t[i] == ",")
-    if c < 0: return []
-    out = []
-    for part in rc.split_top(final[c + 1:], "∧"):
-        hs = rc.heads(_eventual(rc.arrow_parts(rc.strip_parens(part)))[0][-1])
-        r = rc.resolve(hs[0], d.ns, d.opens, props) if len(hs) == 1 else None
-        if r and r not in out: out.append(r)
-    return out
+    """Corpus Props P that the conclusion gives under an `∃` (`∃ w, … ∧ P w`): NOT a discharge."""
+    concl = rc.split_decl(d)[1]
+    if concl is None or "∃" not in concl: return []
+    return list(dict.fromkeys(r for r in (rc.resolve(h, d.ns, d.opens, props) for h in _under_exists(concl)) if r))
 
 
 PRODUCER_KWS = ("theorem", "lemma", "def", "abbrev", "instance", "opaque", "irreducible_def")
@@ -491,6 +513,8 @@ def hypothesis_status(decls, props, audited, kinds, hyps):
     producers = defaultdict(list)     # P -> [(name, guarded)]
     cond_producers = defaultdict(list)
     witness = defaultdict(list)
+    supply = defaultdict(list)        # P -> the theorems that give P under an `∃`: no hypothesis found, ordinary file
+    cond_some = defaultdict(set)      # P -> those of cond_producers[P] that give P under an `∃` only
     for n, d in decls.items():
         if d.kw not in PRODUCER_KWS: continue
         hs, guarded = producer_heads(d, props)
@@ -499,8 +523,13 @@ def hypothesis_status(decls, props, audited, kinds, hyps):
         k, hy = rc.classify(d, props)
         # a producer whose only named hypotheses are open conjectures of mathlib stays a (GUARDED) producer here
         if k == rc.PLAIN or (k == "conditional" and all(h.lstrip("¬") in rc.OPEN_CONSTS for h in hy)):
+            for P in ws:
+                witness[P].append(n)
+                if k == rc.PLAIN and d.path not in INHABITANT_FILES: supply[P].append(n)
             k = rc.PLAIN
-            for P in ws: witness[P].append(n)
+        elif k == "conditional":
+            for P in ws:
+                if P not in hs: cond_producers[P].append(n); cond_some[P].add(n)
         for P in hs:
             if P == n: continue
             if k == rc.PLAIN:
@@ -508,6 +537,8 @@ def hypothesis_status(decls, props, audited, kinds, hyps):
                     if n not in witness[P]: witness[P].append(n)
                 else: producers[P].append((n, guarded))
             elif k == "conditional": cond_producers[P].append(n)
+    for ns in list(witness.values()) + list(supply.values()):  # the page names the first: an ordinary file, the shortest statement
+        ns.sort(key=lambda n: (decls[n].path in INHABITANT_FILES, len(decls[n].stmt), n))
     hang = defaultdict(list)
     for n in audited:
         for h in hyps[n]: hang[h].append(n)
@@ -521,8 +552,9 @@ def hypothesis_status(decls, props, audited, kinds, hyps):
     status = {}
     for P in props:
         if producers.get(P): status[P] = "GUARDED" if all(g for _, g in producers[P]) else "DISCHARGED"
-        else: status[P] = "STRUCTURAL" if P in structural else ("FRAME" if P in frame else "OPEN")
-    return status, producers, cond_producers, hang, witness, frame
+        elif P in structural: status[P] = "STRUCTURAL"
+        else: status[P] = "FRAME" if P in frame else (SOME if supply.get(P) else "OPEN")
+    return status, producers, cond_producers, hang, witness, frame, supply, cond_some
 
 
 # ---------------------------------------------------------------- FREE-CONSTANT MARK (O114)
@@ -614,7 +646,7 @@ def build(files: dict, ledgers: list, families=None, baseline=None):
     if families is not None: FAMILIES = families
     try:
         decls, props, audited, kinds, hyps = load_corpus(files, ledgers)
-        status, producers, condp, hang, witness, frame = hypothesis_status(decls, props, audited, kinds, hyps)
+        status, producers, condp, hang, witness, frame, supply, csome = hypothesis_status(decls, props, audited, kinds, hyps)
         free, free_unmatched = free_marks(decls, baseline or {})
         names, idx, succ = build_graph(decls)
         fam = [family_of(decls[nm]) for nm in names]
@@ -647,7 +679,7 @@ def build(files: dict, ledgers: list, families=None, baseline=None):
                                top=[(names[v], bin(anc[v]).count("1")) for v in top]))
         receipt = dict(decls=len(decls), props=len(props), audited=len(audited),
                        edges=sum(len(s) for s in succ), with_body=sum(1 for d in decls.values() if d.proof.strip()))
-        return dict(decls=decls, props=props, status=status, frame=frame, producers=producers, condp=condp, hang=hang, witness=witness,
+        return dict(decls=decls, props=props, status=status, frame=frame, producers=producers, condp=condp, hang=hang, witness=witness, supply=supply, csome=csome,
                     results=results, fstats=fstats, receipt=receipt, audited=audited, families=list(FAMILIES),
                     free=free, free_unmatched=free_unmatched,
                     free_lines=sum(1 for r in (baseline or {}).values() if r[1] in FREE_MARKS))
@@ -665,7 +697,8 @@ def fams_str(mask, families, codes=False) -> str:
 CONTROLS = (("Salt.MR.FlatDoorAllGradesW", "DISCHARGED"), ("Salt.MR.MRTDoorAllGrades", "OPEN"),
             ("TwinPrimeConjecture", "GUARDED"), ("Salt.MR.MmuChiRate", "DISCHARGED"),
             ("Salt.MR.DoorBaseFrame", "FRAME"), ("Salt.MR.DoorArithFrameRho_L", "FRAME"),
-            ("Salt.MR.CofactorSocket", "OPEN"), ("Salt.Fulcrum.FulcrumQualityMin", "OPEN"))
+            ("Salt.MR.CofactorSocket", "OPEN"), ("Salt.Fulcrum.FulcrumQualityMin", "OPEN"),
+            ("Salt.MR.ShortIntervalDatum", SOME))
 
 
 def render(B, base: str, digest: str) -> tuple[str, str]:
@@ -711,6 +744,19 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
              "`TwinPrimeConjecture` is GUARDED because two theorems derive it from premises that are themselves open. "
              "Until pull request #1048 this page counted these Props as DISCHARGED.")
     L.append("")
+    L.append("**AT-SOME-PARAMETER does not mean proved either.** A theorem in which the parser found no named hypothesis gives "
+             "the Prop under an `∃`: P holds at a parameter that the theorem picks (`∃ C, 0 < C ∧ P C`) or past a bound that it "
+             "picks (`∃ N₀, ∀ N, N₀ ≤ N → P N`), perhaps under a premise that has no name. Whether that serves a result "
+             "which assumes P depends on the parameter that the result asks for: read the two together. The tables below name the theorem with the shortest statement.")
+    L.append("")
+    n_open = [P for P in st if st[P] == "OPEN"]
+    L.append("**OPEN is a word about this parser.** It found no theorem that gives the Prop, at its own arguments or under "
+             "an `∃`, outside the INHABITANT files (LIMITS). It does not say that the Prop is false, or that nothing is known. It does not put a "
+             "reduction together with a proved premise: `WinFrontierMW` reads OPEN, and `gaps_le_twelve` obtains it at one large "
+             "cutoff from `winSlackM_ev` and `winFrontierMW_of`. And %d of the %d "
+             "OPEN Props have a witness in the tables below, most of them O114's inhabitants."
+             % (sum(1 for P in n_open if B["witness"].get(P)), len(n_open)))
+    L.append("")
     fr = B["frame"]
     L.append("FRAME overlap (the FRAME rule is evaluated on EVERY corpus Prop, status-blind; precedence then assigns one "
              "status): %d Props pass the FRAME rule — %d are DISCHARGED, %d are GUARDED, %d are STRUCTURAL "
@@ -727,7 +773,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
              "of top-level ∧ and a leading `∀ᶠ`) must resolve to P; a producer under `∀ᶠ` shows P for large values only and is "
              "marked GUARDED; a conclusion with a top-level `↔`, `∨` or `if … then … else` produces "
              "nothing, since each binds looser than `∧`, and a conjunct that starts with `∃`, `∀` or `fun` runs to the "
-             "end of the conclusion, with or without a `¬` before it (`a ∧ ∃ y, b ∧ P y` produces nothing). `↔`, definitional unfolding, `.mp`/`.1` projections, anonymous "
+             "end of the conclusion, with or without a `¬` before it (`a ∧ ∃ y, b ∧ P y` gives P at some parameter only). `↔`, definitional unfolding, `.mp`/`.1` projections, anonymous "
              "`instance : P`, and producers generated by macros are NOT seen — so OPEN may over-count. `P args` counts: "
              "a producer at SPECIFIC arguments (`theorem : P 3`) or under side conditions is marked GUARDED, and a Prop "
              "with no other kind of producer has status GUARDED — read the producer before relying on it. A Prop is "
@@ -740,13 +786,15 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
              "(`P (q := k)`), or bound by a section `variable` reads as specific, and so does a bound name written twice "
              "(`P n n`). A premise bound by a section `variable` is read when the statement or an `include` names it. "
              "An argument fixed by elaboration and not written (an inferred type or instance) is not read.")
-    L.append("- **An `∃`-headed conclusion never discharges** (its head is `∃`); `∃ w, … ∧ P w` is reported as an "
-             "∃-WITNESS producer beside the OPEN row instead. Whether it discharges a given consumer depends on how the "
-             "consumer quantifies P's parameters — a question this parser does not answer.")
+    L.append("- **A Prop under an `∃` is never discharged by that theorem.** `∃ w, … ∧ P w` gives the status %s, "
+             "after GUARDED, STRUCTURAL and FRAME; a GUARDED Prop may have such a theorem too, and its row does not say so. "
+             "Whether it serves a given consumer depends on how the consumer quantifies P's parameters — a question this "
+             "parser does not answer. An arrow is read inside the scope of its quantifier, so `∃ C, ∀ x, A x → P C x` gives P "
+             "under the `∃` and is no GUARDED producer. Not read: whether P's arguments depend on the names that the `∃` binds. "
+             "The word follows the text: `∀ᶠ N in atTop, P N` reads GUARDED, and `∃ N₀, ∀ N, N₀ ≤ N → P N`, which says the same, does not." % SOME)
     L.append("- **A declaration in an INHABITANT file never discharges** (%s, a CHOICE: O114's vacuity witnesses). "
              "It shows P satisfiable at a point chosen for that purpose, not at any consumer's arguments, so it is "
-             "listed as a WITNESS of P (the same column as the `∃`-witness producers) and P keeps the status its other "
-             "producers give it. A file is matched by its path; a witness moved to another file discharges again."
+             "listed as a WITNESS of P and P keeps the status that the other theorems give it, `∃` or no `∃`. A file is matched by its path; a witness moved to another file discharges again."
              % ", ".join("`%s`" % f for f in INHABITANT_FILES))
     L.append("- **A producer's own KIND is item 1's classifier:** a theorem with a corpus-Prop binder, or whose conclusion "
              "assumes a corpus Prop at any depth, is conditional and does NOT discharge (it is listed as a conditional producer: a REDUCTION, not a proof).")
@@ -825,10 +873,10 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     def prod_cell(P):
         ps = prod.get(P, [])
         if not ps:                                   # no producer: name a witness (∃ / inhabitant) if one exists
-            ws = B["witness"].get(P, [])
+            ws = B["supply" if st[P] == SOME else "witness"].get(P, [])
             if not ws: return "—"
             d = decls[ws[0]]
-            return rc.md_escape("— · witness `%s` (%s:%d)%s" % (ws[0], d.path, d.line,
+            return rc.md_escape("%s `%s` (%s:%d)%s" % ("under `∃`:" if st[P] == SOME else "— · witness", ws[0], d.path, d.line,
                                                                  " +%d" % (len(ws) - 1) if len(ws) > 1 else ""))
         out = []
         for n, g in ps[:3]:
@@ -841,18 +889,19 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("## THE O2 PAYOFF TABLE — OPEN hypotheses ranked by hang-count")
     L.append("")
     L.append("Which single unproved Prop, if proved, unlocks the most audited results. `cond. producers` = corpus "
-             "theorems that REDUCE it to other hypotheses. `witnesses (∃ / inhabitant)` = theorems in which the parser found no named hypothesis (or `RiemannHypothesis` alone) and whose conclusion reaches "
-             "`∃ w, … P w …`, or an inhabitant `P args` declared in an INHABITANT file. A witness shows P at some parameter, "
-             "perhaps under a premise that has no name, and is not a discharge — read it before ranking P as unproved. GUARDED Props are unproved as stated too "
-             "and are NOT ranked here: %d of them hang on at least one audited conditional result (next table)."
-             % sum(1 for P in st if st[P] == "GUARDED" and P in hung))
+             "theorems that REDUCE it to other hypotheses (`k ∃`: k of them give it under an `∃` only). `witnesses (∃ / inhabitant)` = theorems with no named hypothesis found, declared in an INHABITANT "
+             "file, that conclude `P args` or `∃ w, … P w …`, and theorems anywhere that give `∃ w, … P w …` from `RiemannHypothesis` alone. A witness shows P at some parameter, "
+             "perhaps under a premise that has no name, and is not a discharge — read it before ranking P as unproved. GUARDED and %s Props are unproved as stated too "
+             "and are NOT ranked here: %d and %d of them hang on at least one audited conditional result (next table)."
+             % ((SOME,) + tuple(sum(1 for P in st if st[P] == s and P in hung) for s in ("GUARDED", SOME))))
     L.append("")
     L.append("| rank | hypothesis | hang count | cond. producers | witnesses (∃ / inhabitant) | defined at |")
     L.append("|---|---|---|---|---|---|")
     opens = sorted((P for P in st if st[P] == "OPEN" and hang.get(P)), key=lambda P: (-len(hang[P]), P))
     for i, P in enumerate(opens, 1):
-        L.append("| %d | `%s` | %d | %d | %s | %s:%d |" % (
-            i, rc.md_escape(P), len(hang[P]), len(condp.get(P, [])),
+        k_some = len(B["csome"].get(P, ()))
+        L.append("| %d | `%s` | %d | %d%s | %s | %s:%d |" % (
+            i, rc.md_escape(P), len(hang[P]), len(condp.get(P, [])), " (%d ∃)" % k_some if k_some else "",
             rc.md_escape(", ".join("`%s`" % w for w in B["witness"].get(P, [])[:2])
                          + (" +%d" % (len(B["witness"][P]) - 2) if len(B["witness"].get(P, [])) > 2 else "")) or "—",
             decls[P].path, decls[P].line))
@@ -946,7 +995,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("")
     page = "\n".join(L) + "\n"
     T = ["# GENERATED by `%s` — base %s · digest %s. record=hyp: status/hang/producers (!g = GUARDED; status GUARDED = "
-         "every producer is, so NOT proved as stated); "
+         "every producer is, so NOT proved as stated; !e = gives P under an ∃, listed at status AT-SOME-PARAMETER); "
          "record=result: methods; a result's kind ends in %s when %s lists it (O114: its constant is chosen after "
          "its variables). Family codes: %s" % (COMMAND, base, digest,
                                              " or ".join("`%s%s`" % (FREE_SEP, s) for s in FREE_MARKS.values()), fc.BASELINE,
@@ -955,7 +1004,8 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
          "\ttransitive_families\trefs"]
     for P in sorted(st):
         T.append("hyp\t%s\t%s\t%s:%d\t%d\t%s\t\t\t\t" % (P, st[P], decls[P].path, decls[P].line, len(hang.get(P, [])),
-                                                         ",".join(n + ("!g" if g else "") for n, g in prod.get(P, []))))
+                                                         ",".join([n + ("!g" if g else "") for n, g in prod.get(P, [])] +
+                                                                  [n + "!e" for n in (B["supply"][P] if st[P] == SOME else ())])))
     for a in sorted(res):
         r = res[a]
         refs = r["refs"][:REF_CAP_TSV]
@@ -1008,6 +1058,13 @@ def HInst (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 5
 def HEv (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 6
 def HEvWit (c n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + c * n + 7
 def HInner (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 8
+def HScope (c n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + c * n + 9
+def HDeep (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 10
+def HCondEx (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 11
+def HRHEx (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 12
+def HTyped (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 13
+def HTypedP (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 14
+def HBeside (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 15
 def HRefuted (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + y < n
 def HStructG (q : ℕ) (A : Finset ℕ) : Prop :=
   ∀ n ∈ A, n ≠ 1 ∧ Nat.Coprime n q
@@ -1045,7 +1102,18 @@ theorem hpr_cond (p : ℕ) (hp : p.Prime) : HPr p := fun x => ⟨x + 1, by omega
 theorem loose_iff (n : ℕ) : n = n ↔ True ∧ HLoose n := by simp
 theorem loose_ite (n : ℕ) : fxw n = if n ≠ 0 ∧ HLoose n then 1 else 0 := by simp
 theorem loose_or (n : ℕ) : HLoose n ∧ True ∨ n = n := Or.inr rfl
-theorem loose_ex (n : ℕ) : n = n ∧ ∃ y, y = n ∧ HLoose y := ⟨rfl, n, rfl, fun x => ⟨x + 1, by omega⟩⟩
+theorem deep_ex (n : ℕ) : n = n ∧ ∃ y, y = n ∧ HDeep y ∧ y ≤ n := ⟨rfl, n, rfl, fun x => ⟨x + 1, by omega⟩, le_rfl⟩
+theorem beside_ex (n : ℕ) : (∀ m : ℕ, HBeside m) ∧ ∃ y, n ≤ y := ⟨fun m x => ⟨x + 1, by omega⟩, n, le_rfl⟩
+theorem iff_ex (n : ℕ) : ∃ y : ℕ, y = n + 1 ↔ y = 0 ∧ HLoose y := ⟨n + 2, by omega⟩
+theorem or_ex (n : ℕ) : ∃ y, HLoose y ∨ y = n := ⟨n, Or.inr rfl⟩
+theorem neg_ex : ∃ y : ℕ, ¬ ∀ w, w ≤ y → w = 1 ∧ HLoose w := ⟨0, fun h => by simpa using (h 0 le_rfl).1⟩
+theorem typed_all : ∀ (n : ℕ), HTyped n := fun n x => ⟨x + 1, by omega⟩
+theorem typed_prem : ∀ (n : ℕ) (_ : 2 ≤ n), HTypedP n := fun n _ x => ⟨x + 1, by omega⟩
+theorem deep_all : ∀ m : ℕ, ∃ y, m ≤ y ∧ (0 ≤ m → HDeep (y + m)) := fun m => ⟨m, le_rfl, fun _ x => ⟨x + 1, by omega⟩⟩
+theorem scope_ex : ∃ c : ℕ, ∀ n, 1 ≤ n → HScope c n := ⟨0, fun n _ x => ⟨x + 1, by omega⟩⟩
+theorem condex_ex (h : HOpen) : ∃ c : ℕ, HCondEx c := ⟨0, fun x => ⟨x + 1, by omega⟩⟩
+theorem condex_at (h : HOpen) : HCondEx 0 := fun x => ⟨x + 1, by omega⟩
+theorem rhex_ex (hRH : RiemannHypothesis) : ∃ c : ℕ, HRHEx c := ⟨0, fun x => ⟨x + 1, by omega⟩⟩
 theorem loose_neg (n : ℕ) : n = n ∧ ¬ ∃ y, y < n ∧ HLoose y := ⟨rfl, fun ⟨y, h, _⟩ => by omega⟩
 theorem refutes_all : ¬ ∀ n, 1 ≤ n → HRefuted n := fun h => by obtain ⟨y, hy⟩ := h 1 le_rfl 1; omega
 theorem eqconj_holds (n : ℕ) : fxw n = n ∧ HEqConj n := ⟨rfl, fun x => ⟨x + 1, by omega⟩⟩
@@ -1066,6 +1134,7 @@ theorem hevwit : ∃ c : ℕ, 0 ≤ c ∧ ∀ᶠ n in atTop, HEvWit c n := ⟨0,
 theorem hinner_from (k : ℕ) : HInner k ∧ (HOpen → 1 ≤ 2) := ⟨fun x => ⟨x + 1, by omega⟩, fun _ => by norm_num⟩
 theorem hstructg_at : HStructG 3 ∅ := by simp [HStructG]
 theorem top_f (h : HStructG 5 ∅) : True := trivial
+theorem top_g (h : HScope 1 2) : True := trivial
 section
 variable (hRH : RiemannHypothesis)
 include hRH
@@ -1080,13 +1149,14 @@ end Salt.Fx
     "Salt/MR/VacuityWitnesses.lean": '''
 namespace Salt.Fx
 theorem hinh_at : HInh 0 := fun x => ⟨x + 1, by omega⟩
+theorem hinh_ex : ∃ c : ℕ, 0 ≤ c ∧ HInh c := ⟨0, le_rfl, fun x => ⟨x + 1, by omega⟩⟩
 end Salt.Fx
 ''',
     "Salt/Fx/All.lean": '''
 #audit_axioms Salt.Fx.top_a Salt.Fx.top_b Salt.Fx.top_c Salt.Fx.top_d Salt.Fx.top_e
 #audit_axioms Salt.Entropy.ent_uses_ls Salt.LS.ls_core Salt.Entropy.ent_core Salt.Fx.hdis_holds
 #audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_n Salt.Fx.free_o Salt.LS.free_c
-#audit_axioms Salt.Fx.top_f
+#audit_axioms Salt.Fx.top_f Salt.Fx.top_g
 ''',
     # O114's free-constant baseline for the fixture (check_fixture takes it out before the corpus is indexed):
     # a marked line on a result without a named hypothesis and on a conditional one, a nested `unread` line, a class that is not
@@ -1110,18 +1180,32 @@ EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HPt": "DISCHARGED",
                  "Salt.Fx.HNested": "FRAME", "Salt.Fx.HWit": "FRAME",
                  # FRAME (O13): a structure frame by fixpoint through a gate, and a socket that must NOT be FRAME
                  "Salt.Fx.HGate": "FRAME", "Salt.Fx.HFrame": "FRAME", "Salt.Fx.HSock": "OPEN",
-                 # an inhabitant in an INHABITANT file (O114's witnesses) is a witness, never a discharge
+                 # an inhabitant in an INHABITANT file (O114's witnesses), under an `∃` or not, is a witness: P stays OPEN
                  "Salt.Fx.HInh": "OPEN",
                  # GUARDED: one bound name twice; a premise bound by a section variable (by `include`, by instance)
                  "Salt.Fx.HDiag": "GUARDED", "Salt.Fx.HVar": "GUARDED", "Salt.Fx.HInst": "GUARDED",
-                 # GUARDED: shown under `∀ᶠ`. OPEN: under `∀ᶠ` below an `∃` (a witness); from a theorem whose conclusion assumes HOpen
-                 "Salt.Fx.HEv": "GUARDED", "Salt.Fx.HEvWit": "OPEN", "Salt.Fx.HInner": "OPEN",
+                 # GUARDED: shown under `∀ᶠ`. OPEN: from a theorem whose conclusion assumes HOpen
+                 "Salt.Fx.HEv": "GUARDED", "Salt.Fx.HInner": "OPEN",
+                 # given under an `∃`: with a `∀ᶠ` or an arrow below it, in a conjunct, below a `∀`
+                 "Salt.Fx.HEvWit": SOME, "Salt.Fx.HScope": SOME, "Salt.Fx.HDeep": SOME,
+                 # a data binder of the conclusion is no premise; a typed premise is
+                 "Salt.Fx.HTyped": "DISCHARGED", "Salt.Fx.HTypedP": "GUARDED",
+                 # beside an `∃`, not under it: no supply
+                 "Salt.Fx.HBeside": "DISCHARGED",
+                 # given under an `∃` from a named hypothesis, or from RiemannHypothesis alone: OPEN
+                 "Salt.Fx.HCondEx": "OPEN", "Salt.Fx.HRHEx": "OPEN",
                  # OPEN: its one theorem refutes `∀ n, 1 ≤ n → HRefuted n`, and shows HRefuted nowhere
                  "Salt.Fx.HRefuted": "OPEN",
                  # GUARDED before STRUCTURAL: HStruct's body, with a producer at one argument
                  "Salt.Fx.HStructG": "GUARDED"}
-# the payoff table counts the GUARDED Props that hang on an audited result (one here: HStructG, by top_f)
-EXPECT_GUARDED_HUNG = "and are NOT ranked here: 1 of them hang on at least one audited conditional result (next table)."
+# the payoff table counts the GUARDED and the AT-SOME-PARAMETER Props that hang on an audited result (HStructG by top_f, HScope by top_g)
+EXPECT_GUARDED_HUNG = "and are NOT ranked here: 1 and 1 of them hang on at least one audited conditional result (next table)."
+EXPECT_SOME_PAGE = [
+    "| `Salt.Fx.HScope` | AT-SOME-PARAMETER | 1 | under `∃`: `Salt.Fx.scope_ex` (Salt/Fx/Main.lean:",
+    "| `Salt.Fx.HDeep` | AT-SOME-PARAMETER | under `∃`: `Salt.Fx.deep_ex` (Salt/Fx/Main.lean:",      # the shorter statement of two
+    "| `Salt.Fx.HRHEx` | OPEN | — · witness `Salt.Fx.rhex_ex` (Salt/Fx/Main.lean:",
+    "2 of the %d OPEN Props have a witness in the tables below" % sum(1 for s in EXPECT_STATUS.values() if s == "OPEN"),
+]
 FI = {f: i for i, (f, _) in enumerate(FAMILIES)}
 ENT, LS = 1 << FI["entropy decrement"], 1 << FI["large sieve"]
 EXPECT_GRAPH = {  # name -> (direct family mask, transitive family mask, transitive in-degree)
@@ -1179,11 +1263,19 @@ def check_fixture(fx, families=None) -> list:
     if B["witness"].get("Salt.Fx.HWit") != ["Salt.Fx.wit"]: errs.append("HWit witness %s" % B["witness"].get("Salt.Fx.HWit"))
     if B["witness"].get("Salt.Fx.HEvWit") != ["Salt.Fx.hevwit"]: errs.append("HEvWit witness %s" % B["witness"].get("Salt.Fx.HEvWit"))
     if B["condp"].get("Salt.Fx.HInner") != ["Salt.Fx.hinner_from"]: errs.append("HInner cond producers")
-    if B["witness"].get("Salt.Fx.HInh") != ["Salt.Fx.hinh_at"]: errs.append("HInh witness %s" % B["witness"].get("Salt.Fx.HInh"))
+    hyp = {c[1]: c[5] for c in (ln.split("\t") for ln in tsv.split("\n")) if c[0] == "hyp"}
+    if hyp.get("Salt.Fx.HScope") != "Salt.Fx.scope_ex!e": errs.append("HScope in the TSV: %s" % hyp.get("Salt.Fx.HScope"))
+    if sorted(B["supply"]) != ["Salt.Fx.HDeep", "Salt.Fx.HEvWit", "Salt.Fx.HScope", "Salt.Fx.HWit"]: errs.append("supplies %s" % sorted(B["supply"]))
+    if sorted(B["condp"].get("Salt.Fx.HCondEx", [])) != ["Salt.Fx.condex_at", "Salt.Fx.condex_ex"] or \
+            B["csome"].get("Salt.Fx.HCondEx") != {"Salt.Fx.condex_ex"}:
+        errs.append("HCondEx cond producers %s, under an ∃ %s" % (B["condp"].get("Salt.Fx.HCondEx"), B["csome"].get("Salt.Fx.HCondEx")))
+    if B["witness"].get("Salt.Fx.HInh") != ["Salt.Fx.hinh_at", "Salt.Fx.hinh_ex"]: errs.append("HInh witness %s" % B["witness"].get("Salt.Fx.HInh"))
     page, _ = render(B, "fixture", "fixture")       # the witness is NAMED on the page where no producer is
     if "| `Salt.Fx.HInh` | OPEN | — · witness `Salt.Fx.hinh_at` (Salt/MR/VacuityWitnesses.lean:" not in page:
         errs.append("HInh row does not name its witness")
-    if EXPECT_GUARDED_HUNG not in page: errs.append("the payoff table's GUARDED count is not 1")
+    if EXPECT_GUARDED_HUNG not in page: errs.append("the payoff table's counts of Props not ranked are not 1 and 1")
+    for want in EXPECT_SOME_PAGE:
+        if want not in page: errs.append("the page lacks: %s" % want[:70])
     if len(B["hang"].get("Salt.Fx.HOpen", [])) != 2: errs.append("HOpen hang %s" % B["hang"].get("Salt.Fx.HOpen"))
     for n, (dm, tm, deg) in EXPECT_GRAPH.items():
         r = B["results"].get(n)
@@ -1219,7 +1311,7 @@ MUTANTS = [
     ("A top-level if: the condition made the conclusion", "Salt/Fx/Main.lean",
      "loose_ite (n : ℕ) : fxw n = if n ≠ 0 ∧ HLoose n then 1 else 0", "loose_ite (n : ℕ) : n ≠ 0 ∧ HLoose n", None),
     ("A binder conjunct: the ∃ dropped, its last conjunct made a producer", "Salt/Fx/Main.lean",
-     "loose_ex (n : ℕ) : n = n ∧ ∃ y, y = n ∧ HLoose y", "loose_ex (n : ℕ) : n = n ∧ n = n ∧ HLoose n", None),
+     "deep_ex (n : ℕ) : n = n ∧ ∃ y, y = n ∧ HDeep y ∧ y ≤ n", "deep_ex (n : ℕ) : n = n ∧ n = n ∧ HDeep n", None),
     ("A negated binder conjunct: the ¬ ∃ dropped, its last conjunct made a producer", "Salt/Fx/Main.lean",
      "loose_neg (n : ℕ) : n = n ∧ ¬ ∃ y, y < n ∧ HLoose y", "loose_neg (n : ℕ) : n = n ∧ n < n ∧ HLoose n", None),
     ("A refuted ∀: the ¬ before it dropped (GUARDED)", "Salt/Fx/Main.lean", "refutes_all : ¬ ∀ n,", "refutes_all : ∀ n,", None),
@@ -1285,6 +1377,28 @@ MUTANTS = [
     ("A ∀ᶠ is GUARDED: the producer shows P for every n", "Salt/Fx/Main.lean", "∀ᶠ n in atTop, HEv n", "∀ n, HEv n", None),
     ("A ∀ᶠ witness: the ∃'s conjunct loses P", "Salt/Fx/Main.lean", "∀ᶠ n in atTop, HEvWit c n", "∀ᶠ n in atTop, c ≤ n", None),
     ("A conditional by an inner premise: the premise made infix", "Salt/Fx/Main.lean", "HInner k ∧ (HOpen → 1 ≤ 2)", "HInner k ∧ (0 ≤ 1 → 1 ≤ 2)", None),
+    ("A ∃ scope: the ∃ dropped, its arrow made a side condition (GUARDED)", "Salt/Fx/Main.lean",
+     "scope_ex : ∃ c : ℕ, ∀ n, 1 ≤ n → HScope c n", "scope_ex (c : ℕ) : ∀ n, 1 ≤ n → HScope c n", None),
+    ("A ∃ supply: its body loses P", "Salt/Fx/Main.lean", "1 ≤ n → HScope c n", "1 ≤ n → c ≤ n", None),
+    ("A ∃ supply: P made the premise of the arrow", "Salt/Fx/Main.lean", "1 ≤ n → HScope c n", "HScope c n → 1 ≤ n", None),
+    ("A ∃ supply: it gains a named hypothesis", "Salt/Fx/Main.lean", "scope_ex : ∃", "scope_ex (h : HOpen) : ∃", None),
+    ("A ∃ supply: the conditional one loses its hypothesis", "Salt/Fx/Main.lean", "condex_ex (h : HOpen)", "condex_ex", None),
+    ("A ∃ supply: the one from RiemannHypothesis loses it", "Salt/Fx/Main.lean", "rhex_ex (hRH : RiemannHypothesis)", "rhex_ex", None),
+    ("A ∃ supply: the inhabitant under ∃ declared in an ordinary module", "Salt/Fx/Main.lean",
+     "end Salt.Fx", "theorem hinh_exm : ∃ c : ℕ, HInh c := ⟨0, fun x => ⟨x + 1, by omega⟩⟩\nend Salt.Fx", None),
+    ("A ∃ supply under ↔: the iff made its right side", "Salt/Fx/Main.lean",
+     "loose_iff (n : ℕ) : n = n ↔ True ∧ HLoose n", "loose_iff (n : ℕ) : ∃ y, y = n ∧ HLoose y", None),
+    ("A ∃ supply under ¬: the ¬ dropped", "Salt/Fx/Main.lean", "n = n ∧ ¬ ∃ y, y < n ∧ HLoose y", "n = n ∧ ∃ y, y < n ∧ HLoose y", None),
+    ("A ∃ supply: the disjunction under it made its left side", "Salt/Fx/Main.lean", "∃ y, HLoose y ∨ y = n", "∃ y, HLoose y", None),
+    ("A ∃ supply: the ↔ under it made a ∧", "Salt/Fx/Main.lean", "∃ y : ℕ, y = n + 1 ↔ y = 0 ∧ HLoose y", "∃ y : ℕ, y = 0 ∧ HLoose y", None),
+    ("A ∃ supply: the ¬ under it dropped", "Salt/Fx/Main.lean", "∃ y : ℕ, ¬ ∀ w,", "∃ y : ℕ, ∀ w,", None),
+    ("A data binder is no premise: it gains a side condition (GUARDED)", "Salt/Fx/Main.lean", "typed_all : ∀ (n : ℕ), HTyped n",
+     "typed_all : ∀ (n : ℕ) (_ : 1 ≤ n), HTyped n", None),
+    ("A typed premise: removed (DISCHARGED)", "Salt/Fx/Main.lean", "∀ (n : ℕ) (_ : 2 ≤ n), HTypedP n", "∀ (n : ℕ), HTypedP n", None),
+    ("A ∃ supply below a ∀: the longer statement made the shorter", "Salt/Fx/Main.lean",
+     "deep_all : ∀ m : ℕ, ∃ y, m ≤ y ∧ (0 ≤ m → HDeep (y + m))", "deep_all : ∃ y, HDeep y", None),
+    ("A payoff count: the AT-SOME-PARAMETER Prop's only audited user removed", "Salt/Fx/Main.lean",
+     "theorem top_g (h : HScope 1 2) : True", "theorem top_g : True", None),
     ("B in-degree arm: an extra audited dependent", "Salt/Fx/Main.lean",
      "theorem top_d (h : HOpen) : True := trivial", "theorem top_d (h : HOpen) : True := (fun _ => trivial) Salt.LS.ls_core", None),
     ("FREE mark: a marked line removed from the baseline", fc.BASELINE,
