@@ -19,9 +19,10 @@ name: Docs gates
 #   every page would read stale for a reason the author cannot fix. The pages are a
 #   claim about the branch, so the branch head is what is checked. The state after
 #   the merge is checked by the push run on main.
-# DECLARED LIMIT: the base sha is printed with `%h`, whose length git picks from the
-# object count. A full clone here and a working clone agree today (8 hex digits);
-# a length change would read as stale everywhere at once and is fixed by regenerating.
+# THE SHORT SHAS HAVE 8 DIGITS IN EVERY CLONE: the generators ask git for 8,
+# because git's own choice grows with the object count (9 digits from 65,536 objects) and
+# would make every page read stale at once. LIMIT: git still prints a longer one where 8
+# digits name two objects.
 on:
   push:
   pull_request:
