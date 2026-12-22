@@ -6,11 +6,11 @@ Authors: Jason Hickey, Claude
 import Salt.MR.USetChiTS
 
 /-!
-# HalaszIntegersChiClose — the `φ(q)`-graded form of the `HalaszIntegersChi` slot, PROVED
+# HalaszIntegersChiClose — the `φ(q)`-graded form of the `HalaszIntegersChi` slot
 (wave P-5, stone D4)
 
 `USetChiTS.lean`:124 names the slot `HalaszIntegersChi Cint`, the `χ`-twisted MR Lemma 9.  That slot
-is NOT proved here. `HalaszIntegersChiPhi`, which has a factor `φ(q)` on the length, is proved.
+stays open.  This file gives `HalaszIntegersChiPhi`, which has a factor `φ(q)` on the length.
 
 ## ⟦THE ADJUDICATION⟧ (the first deliverable)
 

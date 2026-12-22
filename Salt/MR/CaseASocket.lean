@@ -70,7 +70,7 @@ re-derived here under a `_CA` suffix).
 * **§5** `caseA_rhs_socket2` — the `prop21RHS` socket at the `y₂` pins, far arm priced by
   `PinFamily.hfar_star2` at `T*₂` (ADDITIVE, never absorbed), exit `caseAS2`-shaped.
 * **§6** `caseA_partial_supply2`, `caseA_slice2`, and
-  **`caseASocket2_discharged` : `CaseASocket2` under its gates** — `hUG34_fully_priced`'s CASE-A
+  **`caseASocket2_discharged` : `CaseASocket2` PROVEN** — `hUG34_fully_priced`'s CASE-A
   condition drops.
 
 Source pins (D5): MR arXiv **v4** (`1501.04585v4`) §8.3 pp. 27–29;
@@ -789,7 +789,7 @@ theorem caseA_slice2 :
     simpa only [gxDatum_trivial_window, caseA_floor_slot] using hfloor k hk1 hk2 v hv
 
 /-- **THE CASE-A SOCKET AT `y₂`, DISCHARGED** (`caseASocket2_discharged`).
-`USetGradedPrice.CaseASocket2` — the ONE page that file carries as a socket — PROVEN under gates.
+`USetGradedPrice.CaseASocket2` — the ONE page that file carries as a socket — PROVEN.
 
 The socket's own binder shape is byte-fitted (Iron rule 1): the window `k₀ ≤ k ≤ M`, the
 floor value `cofactorMfl X θ k₀` on the `T*₂(k, log k)` windows in the BARE-datum slot, and

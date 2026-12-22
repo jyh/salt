@@ -25,7 +25,7 @@ collapses):
   `Ξ_H = {ξ ∈ ℤ/Hℤ : ε²/log H ≤ ‖S_H(−ξ/H)‖}`,
   `S_H(α) = ∑_{p ∈ 𝒫_H} (1/p) e(αp)`,  `𝒫_H = {p prime : ε²H/2 < p ≤ ε²H}`.
 
-Tao's Lemma 3.5 (p. 25) bounds `|Ξ_H| = O_{a,h,ε}(1)` through a restriction
+Tao's Lemma 3.5 (p. 24) bounds `|Ξ_H| = O_{a,h,ε}(1)` through a restriction
 theorem.  **Remark 3.6 (p. 25) is the S7 statement**: in the Liouville case
 `g₁ = g₂ = λ` one has `c_p = 1`, so `S_H(α)` is a genuine (weighted) exponential
 sum over primes, handled by *Vinogradov's estimates* (Iwaniec–Kowalski §13.5);

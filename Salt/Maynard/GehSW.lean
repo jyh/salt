@@ -211,7 +211,7 @@ For `q ≤ (log x)^{A+1}` and under the **polynomial-scale guard** `x^{1/3} ≤ 
 block collapses to pure `Λ` and the mod-`q` discrepancy is `Ω`-large, so the
 estimate is FALSE; house ruling N-SMALLQ, 2026-07-20), the `r`-twisted
 discrepancy of the Type-II block family is `≤ K · τ(qr)^j · M x / (log x)^A`.
-To be proved from `siegelWalfisz_holds` through the Möbius/CRT reduction of
+The plan derives it from `siegelWalfisz_holds` through the Möbius/CRT reduction of
 `typeIIData` over the divisor `c > V x` (`gcd(a,q)=1 ⟹ gcd(m,q)=1` makes the
 reindex a clean `m⁻¹`-bijection); taken here as a hypothesis pending that node
 (see the module docstring / `flags.md`). -/

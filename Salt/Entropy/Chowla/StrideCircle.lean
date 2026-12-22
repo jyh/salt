@@ -4,7 +4,7 @@
 **Frozen statement-only 2026-09-04 16:2x (math, Fable head on kriterion), from the price brief
 `2026-09-04-math-PRICE-lbv-w2S-F4b-circle-estimate.md`; v1.1 cut 2026-09-04 17:xx on the helm's
 refuter verdict (`2026-09-04-helm-REFUTER-VERDICT-lambda-bv-wave2S-F4b.md`, REPAIR-THEN-FIRE 4/4).**
-Tao 1509.05422 Lemma 3.4 at the class filter `j + 1 ≡ p·b (mod a)`, over the affine
+Tao 1509.05422v1 Lemma 3.4 at the class filter `j + 1 ≡ p·b (mod a)`, over the affine
 large-spectrum set `bigXiAff a b h eps H` (F1-X1), with the `h`-lane's constant `h·(1 + 2·C₀)` —
 `a`-FREE (M1 LIVE).  Its crown `circle_method_estimate_sq_bounded_aff` has EXACTLY the shape of
 F4a's slot `hcm` (`StrideShell.lean`, the head `log_chowla_aff_of_door`) after F4b S-1 (`a ∣ H →`

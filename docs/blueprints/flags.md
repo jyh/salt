@@ -22294,7 +22294,7 @@ in use at `Salt/Goldbach/Final.lean:145`, so the import path was known-good rath
 ### WHAT LANDED
 
 ```lean
-theorem sqrt_gcd_le_sum_sqrt_divisors (n m : ℕ) (hn : n ≠ 0) :
+theorem sqrt_gcd_le_sum_sqrt_common_divisors (n m : ℕ) (hn : n ≠ 0) :
     Real.sqrt (Nat.gcd n m) ≤ ∑ d ∈ n.divisors.filter (· ∣ m), Real.sqrt d
 
 theorem sum_sqrt_gcd_div_le (n : ℕ) (hn : n ≠ 0) :          -- HB (7.7), second line
@@ -22412,7 +22412,7 @@ eq. (5.12)). ***That expression is `Nat.lcm α₂ q` on the nose*** — mathlib 
 def roadModulus (α₂ q : ℕ) : ℕ := α₂ * q / Nat.gcd α₂ q      -- HB (5.12)
 theorem roadModulus_eq_lcm  : roadModulus α₂ q = Nat.lcm α₂ q := rfl
 theorem dvd_roadModulus     : q ∣ roadModulus α₂ q
-theorem dvd_roadLevel       : q ∣ roadModulus α₂ q * δ₁ * w₁   -- the shape §5 fires
+theorem dvd_roadModulus_mul : q ∣ roadModulus α₂ q * δ₁ * w₁   -- the shape §5 fires
 theorem dvd_roadModulus_left : α₂ ∣ roadModulus α₂ q
 ```
 
@@ -22440,7 +22440,7 @@ on the assumption that `[3 axioms]` is what clean looks like.** These rows are *
 ```
 Salt.Weil.roadModulus_eq_lcm      does not depend on any axioms
 Salt.Weil.dvd_roadModulus         [propext, Quot.sound]     -- no Classical.choice
-Salt.Weil.dvd_roadLevel           [propext, Quot.sound]
+Salt.Weil.dvd_roadModulus_mul     [propext, Quot.sound]
 Salt.Weil.dvd_roadModulus_left    [propext, Quot.sound]
 ```
 

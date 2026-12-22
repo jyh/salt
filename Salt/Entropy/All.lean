@@ -1462,7 +1462,7 @@ on F4b through the slot; nothing here proves an estimate, moves a door, or bears
 16:2x, v1.1 cut on the helm's refuter verdict REPAIR-THEN-FIRE 4/4 at 17:2x, fired 17:2x — ONE
 Opus executor in file order).
 
-Tao 1509.05422 Lemma 3.4 at the class filter `j + 1 ≡ p·b (mod a)` over the affine large-spectrum
+Tao 1509.05422v1 Lemma 3.4 at the class filter `j + 1 ≡ p·b (mod a)` over the affine large-spectrum
 set `bigXiAff a b h eps H`, with cap `C ≤ h·(1 + 2·C₀)` (`a` is bound BEFORE the `∃ C`, so `C`
 may depend on `a`; what is `a`-free in the kernel is the cap conjunct `C ≤ h·(1 + 2·C₀)`).  The
 class filter expanded over `η ∈ ℤ/aℤ` by orthogonality LIFTED through `a ∣ H` (`twistOffset`,
