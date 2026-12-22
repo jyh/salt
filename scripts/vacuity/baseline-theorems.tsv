@@ -11405,7 +11405,6 @@ tyHash	name
 3150985812	Salt.MaynardK.qdiag_err_split_gen
 1043750431	Salt.MaynardK.qdiag_floor_gen
 1292373822	Salt.MaynardK.qdiag_gap_gen
-3715950402	Salt.MaynardK.qfloor_log_ge_of_ceil_exp
 3067049600	Salt.MaynardK.s2_collision_floor_gen
 2525424960	Salt.MaynardK.s2_collision_y_C_gen
 2783498430	Salt.MaynardK.s2_inner_termwise_gen
@@ -11419,7 +11418,6 @@ tyHash	name
 3005853324	Salt.MaynardK.simplexInt_sq_congr
 2863403236	Salt.MaynardK.slack_closure_105
 2866159904	Salt.MaynardK.update_mem_kSieveIndex_iff
-4179220861	Salt.MaynardK.wc105_log_ge_of_ceil_exp
 1362362695	Salt.MaynardK.wc105_yFg_F1_zero
 2747988555	Salt.MaynardK.weight_mono
 1406379229	Salt.MaynardK.winFrontierMW105_all
@@ -12896,7 +12894,6 @@ tyHash	name
 3097678882	Salt.Twelve.list_sum_le_sum
 3097678882	Salt.Twelve.list_sum_map_le
 3715950402	Salt.Twelve.log_ge_of_ceil_exp
-3715950402	Salt.Twelve.log_ge_of_ceil_exp'
 1473896360	Salt.Twelve.log_le_two_sqrt
 2267050397	Salt.Twelve.log_natCap_slip
 506706037	Salt.Twelve.log_nat_mono_le

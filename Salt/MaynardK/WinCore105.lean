@@ -152,15 +152,6 @@ theorem deltaPi_upper_ev_105 (hle : ∀ i : Fin 105, hSeq 105 i ≤ 743) :
 
 /-! ## (3) `qdiag_err_split_gen` — the tight `Qdiag` bound at general `n` -/
 
-/-- `⌈exp Lc⌉₊ ≤ R` gives `Lc ≤ log R`. -/
-private lemma wc105_log_ge_of_ceil_exp (Lc : ℝ) (R : ℕ) (hR : ⌈Real.exp Lc⌉₊ ≤ R) :
-    Lc ≤ Real.log R := by
-  have hpos : (0 : ℝ) < Real.exp Lc := Real.exp_pos Lc
-  have h1 : Real.exp Lc ≤ (⌈Real.exp Lc⌉₊ : ℝ) := Nat.le_ceil _
-  have h2 : (⌈Real.exp Lc⌉₊ : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
-  calc Lc = Real.log (Real.exp Lc) := (Real.log_exp Lc).symm
-    _ ≤ Real.log R := Real.log_le_log hpos (le_trans h1 h2)
-
 omit [Salt.Maynard.TupleChoice] in
 /-- the tight `Qdiag` bound at general `n ≥ 1`, `A` before `∀ W'`: for `P : BPoly (n+1)` with
 `|yFg R W' P| ≤ 1`, some `A ≥ 0` such that for admissible `W'`, `D` (`W'` squarefree and
@@ -217,7 +208,7 @@ theorem qdiag_err_split_gen (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fi
   have hlogRpos : (0 : ℝ) < Real.log R := lt_of_lt_of_le one_pos hlogR
   have hXpos : 0 < X := by rw [hXdef]; exact mul_pos hκpos hlogRpos
   have hLlogR : Lc ≤ Real.log R :=
-    wc105_log_ge_of_ceil_exp Lc R (le_trans (le_max_right _ _) hR)
+    Salt.Twelve.log_ge_of_ceil_exp Lc R (le_trans (le_max_right _ _) hR)
   have h1Cpas : 1 + Cpas ≤ X := by
     have hle : (1 + Cpas) / κ ≤ Real.log R :=
       le_trans (le_trans (le_max_left _ _) (le_of_eq hLcdef.symm)) hLlogR

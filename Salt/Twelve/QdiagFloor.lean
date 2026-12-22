@@ -45,7 +45,7 @@ namespace Salt.Twelve
 open Salt.Maynard
 
 /-- From `⌈exp L⌉₊ ≤ R` conclude `L ≤ log R`: cast, then `log`-monotonicity. -/
-private lemma log_ge_of_ceil_exp (L : ℝ) (R : ℕ) (hR : ⌈Real.exp L⌉₊ ≤ R) :
+lemma log_ge_of_ceil_exp (L : ℝ) (R : ℕ) (hR : ⌈Real.exp L⌉₊ ≤ R) :
     L ≤ Real.log R := by
   have hpos : (0 : ℝ) < Real.exp L := Real.exp_pos L
   have h1 : Real.exp L ≤ (⌈Real.exp L⌉₊ : ℝ) := Nat.le_ceil _

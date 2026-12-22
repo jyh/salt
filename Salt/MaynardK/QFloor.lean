@@ -29,15 +29,6 @@ namespace Salt.MaynardK
 
 open Salt.Maynard Salt.Twelve Salt.MaynardK
 
-/-- From `⌈exp L⌉₊ ≤ R` conclude `L ≤ log R`. -/
-private lemma qfloor_log_ge_of_ceil_exp (L : ℝ) (R : ℕ) (hR : ⌈Real.exp L⌉₊ ≤ R) :
-    L ≤ Real.log R := by
-  have hpos : (0 : ℝ) < Real.exp L := Real.exp_pos L
-  have h1 : Real.exp L ≤ (⌈Real.exp L⌉₊ : ℝ) := Nat.le_ceil _
-  have h2 : (⌈Real.exp L⌉₊ : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
-  calc L = Real.log (Real.exp L) := (Real.log_exp L).symm
-    _ ≤ Real.log R := Real.log_le_log hpos (le_trans h1 h2)
-
 /-- **(1) The `Qdiag` floor at general `n`.** -/
 theorem qdiag_floor_gen (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fin (n + 1))
     (hy1 : ∀ R W' : ℕ, ∀ s, |yFg R W' P s| ≤ 1)
@@ -98,7 +89,7 @@ theorem qdiag_floor_gen (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fin (n
   have hXpos : 0 < X := by rw [hXdef]; exact mul_pos hκpos hlogRpos
   have hXnn : 0 ≤ X := hXpos.le
   have hLlogR : L ≤ Real.log R :=
-    qfloor_log_ge_of_ceil_exp L R (le_trans (le_max_right _ _) hR)
+    Salt.Twelve.log_ge_of_ceil_exp L R (le_trans (le_max_right _ _) hR)
   have h1Cpas : 1 + Cpas ≤ X := by
     have hle : (1 + Cpas) / κ ≤ Real.log R :=
       le_trans (by rw [hLdef]; exact le_trans (le_max_left _ _) (le_max_left _ _)) hLlogR
@@ -257,7 +248,7 @@ theorem qdiag_cmp_gen (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fin (n +
     exact div_nonneg (mul_nonneg (mul_nonneg hL53nn hkRnn) hlogRpos.le) hDR.le
   have hXCpas : Cpas ≤ X := by
     have hle : Cpas / κ ≤ Real.log R :=
-      qfloor_log_ge_of_ceil_exp (Cpas / κ) R
+      Salt.Twelve.log_ge_of_ceil_exp (Cpas / κ) R
         (le_trans (le_trans (le_max_right 2 _) (le_max_right R₀1 _)) hR)
     rw [hXdef, mul_comm]; exact (div_le_iff₀ hκpos).mp hle
   have h5Lκinv : lemma53Const * kR * κinv ≤ (D : ℝ) := by
