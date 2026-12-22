@@ -26,7 +26,7 @@ the record and its importers:
 
 Only `[propext, Classical.choice, Quot.sound]` are used; no `native_decide`, no new axioms.
 
-## Flagged (NOT closed here — see the G-BANDCLOSE report / `flags.md`)
+## Flagged (NOT closed here; since, or bypassed: `chen_goldbach`; `flags.md`, G-BANDCLOSE)
 
 * **(D) the tower close** — `Σ` of the per-box crumbs `goldBtailMinSlot` (box) + `goldBandBtailSlot`
   (band) over the `O(L²)` boxes × the annulus structure `≤ Ctail_total·Kc·N/(log N)^{11}`, via

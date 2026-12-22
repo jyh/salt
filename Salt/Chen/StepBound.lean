@@ -51,7 +51,7 @@ consumes.
   `hstep` (BJS (34)–(38), still a named hypothesis — see the flag on the σ/z architecture),
   the parametric τ-close `htau`, and the hypothesis-(4) family.
 
-## The deferred piece (precise flag in `docs/blueprints/flags.md`)
+## The piece deferred here (since, or bypassed: `chen_headline`; flags.md)
 
 `hstep` — the discrete-to-integral partial summation (BJS (35)–(38)) — remains the one named
 hypothesis.  The obstruction is architectural: `Peeling`'s `σ : BoundingSieve → ℕ → ℝ`
@@ -293,7 +293,7 @@ theorem hbase_of (σ : BoundingSieve → ℕ → ℝ) (ε K : ℝ) (tau : ℕ �
       linarith
     exact mul_nonneg hW.le hnn
 
-/-! ## Part D — the per-step comparison `hstep` (BJS (34)–(38))  ⚠️ DEFERRED
+/-! ## Part D — the per-step comparison `hstep` (BJS (34)–(38)), DEFERRED here
 
 `hstep` is the discrete-to-integral partial summation, the genuine real-analysis heart.  It
 remains the one named hypothesis of the payoff below.  The obstruction is architectural, not

@@ -402,7 +402,7 @@ theorem ER_Tsw'_bound_of_count (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1
     _ = Ccount * ((x : ℝ) / Lwin x) * Real.exp (5 * z0 z x)
           * PretenseSum χ (2 * x + 2) := by ring
 
-/-! ## §7 — NOTES: the T-sw' engine gap (LOUD; Wave-3 / count-engine consumption)
+/-! ## §7 — NOTES: the T-sw' engine gap (closed since: `ER_Tsw'_bound_unconditional`)
 
 **The frozen unconditional row `ER_Tsw'_bound` is ENGINE-BLOCKED, not merely unfinished.**
 The roles-swap inverts the freeze §S4 T-sw modulus law.  In `E_L` T-sw the big block

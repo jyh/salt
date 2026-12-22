@@ -39,7 +39,7 @@ The reduction Tao performs on each `T(p,j)`:
    Mertens LOWER bound `∑_p 1/p ≥ cM/log H` (hypothesis `hmert`, node D3) supplies
    the `H/log H` grade.
 
-## STOP-AND-FLAG status (this landing)
+## STOP-AND-FLAG status (this landing; `hreduce` since: `hreduce_holds_final`)
 
 The structural spine — the pointwise unfold, the residue-projection identity, and
 the per-pair dilation reduction — is proven here (`fBridgeF_liouville_apply`,

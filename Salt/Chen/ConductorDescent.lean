@@ -40,7 +40,7 @@ two into `general_BV_closed`: general BV for the prime indicator, `hLargeDisc` s
    are the same order — the constant absorbs into `Kβ/K`), and the **large-conductor
    dyadic energy `hLargeDisc`** (the dyadic-in-conductor descent).
 
-## FLAG (Iron Rule 1 / STOP-AND-FLAG) — the bilinear conductor descent (`hLargeDisc`)
+## FLAG (Iron Rule 1) — the conductor descent (`hLargeDisc`; since: `bilinear_hLargeDisc`)
 
 `general_BV_closed` still takes `hLargeDisc` (the large-conductor character energy
 bound) as a **named hypothesis** — the same slot C3a exposed.  The genuine obstruction

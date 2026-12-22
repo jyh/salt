@@ -206,7 +206,7 @@ lemma E_R_cover (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : ℕ} (
   rw [E_R_split χ z x, ER_prime_cover χ hsq z x]
   linarith [singleBlock_cover χ hsq (z := z) (x := x) hx2]
 
-/-! ## §3 (R7b, E_L odd side) — the six-slice cover and the isolated residual
+/-! ## §3 (R7b, E_L odd side) — the six-slice cover, its residual (`EL_uncov_bound_unconditional`)
 
 The odd left family `E_L^{odd}` is covered by the six landed slices (`T1`, `T2`, `T3F`,
 `Tsw`, `(c)`-junk, corners) *up to a precise residual* `L2cELuncov` — the odd window

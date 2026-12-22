@@ -38,7 +38,7 @@ main-term floor `(1/2)·SP·H·|X|` is fixed.  `Prop26.lean` is UNTOUCHED.
 `consumability_probe` below machine-checks the wrapping; `hreduce_close` discharges
 the error-budget/closing arithmetic, isolating the sole flagged residual `hmain`.
 
-## STOP-AND-FLAG: the main-term identification `hmain` is a CARRIER-GAP residual
+## STOP-AND-FLAG, closed since by `hreduce_holds_final`: `hmain` was a CARRIER-GAP residual
 
 `hmain : SP·H·|X| − ETOT ≤ |∫F|` (main term minus total error) is NOT closeable with
 the landed toolkit.  After `perPair_dilation` the per-pair term is

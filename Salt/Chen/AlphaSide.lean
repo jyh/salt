@@ -53,7 +53,7 @@ under the `general_BV_final'` side-condition set plus the new threshold hypothes
 
 `Kerr = Ksmall + Klarge`, matching `general_BV_final'`'s consumer shape at exponent `A`.
 
-## FLAG (Iron Rule 4 / STOP-AND-FLAG) — the large-conductor core `hlarge`
+## FLAG (Iron Rule 4) — the large-conductor core `hlarge` (since, or bypassed: `chen_headline`)
 
 `efold_alpha_le` / `general_BV_alpha_discharged` take `hlarge` — the `f > D0` conductor
 contribution — as a **named** hypothesis (exactly as the landed `bilinear_hLargeDisc` names

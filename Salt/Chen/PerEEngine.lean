@@ -45,7 +45,7 @@ single named per-`e` energy glue `hPerE`.
    named main-energy bound `hMainEnergy` (its own C3c″ discharge), and the single named
    per-`e` energy glue `hPerE`.
 
-## FLAG (Iron Rule 1 / STOP-AND-FLAG / PB-floor A) — the per-`e` energy glue `hPerE`
+## FLAG (Iron Rule 1, floor A) — the per-`e` glue `hPerE` (since, or bypassed: `chen_headline`)
 
 `hPerE` is **not** discharged here; it remains the single named analytic core, exposed
 as a hypothesis of `hErrSum_final`/`hLargeDisc_of_perE`/`general_BV_final`.  `EfoldTerm e`

@@ -36,7 +36,7 @@ outer boundary primes `zN`, `yN`, the outer Abel error, and the per-fibre bounda
 Abel error).  The leading constant is `c̄/2` unchanged — the design's D1 no-recertification claim,
 realized at the count level.
 
-## The operating-point tension (executor finding, FLAGGED — see the module tail + `flags.md`)
+## The operating-point tension (flagged: module tail, `flags.md`; resolved since: `chen_goldbach`)
 
 The keystone's hypothesis `log N ≤ 3·log y` (with `y : ℕ`) and `weightedPairSum'_le_cbar`'s
 `(y:ℝ) ≤ yR`, `log yR = log N/3` (i.e. `yR = N^{1/3}`) force `y = ⌊N^{1/3}⌋`, at which

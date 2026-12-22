@@ -255,7 +255,7 @@ lemma window_dvd_count (x d : ℕ) (hd : 0 < d) :
   rw [Nat.cast_sub hBA]
   linarith [hA, hB]
 
-/-! ## §5 — NOTES: the residual family-budget interface (Wave 3 consumes these)
+/-! ## §5 — NOTES: the residual family budgets (since: `hb_l2c_master_unconditional`)
 
 The frozen S4 family budgets (freeze §S4) are the honest *research core* of this rung: each
 is a full joint pair-count fibration (fiber by the `χ = −1` blocks `v = n₋`, `w = (n+2)₋`;

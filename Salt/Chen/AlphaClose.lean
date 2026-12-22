@@ -44,7 +44,7 @@ This file discharges the `hlarge` slot named by `Salt.Chen.efold_alpha_le` /
     `hlev`, coupled at the same `A+5`; holds at the balanced operating point `M ≍ √x`).
   - **cross-M** (`∝ √M/√g`): via `hdiv : d(e)·C·L^{A+5} ≤ √X` — see the FLAG below.
 
-## FLAG (CATCH #49 — the cross-M term needs a sub-`√e` divisor bound)
+## FLAG (CATCH #49 — the cross-M term needs a sub-`√e` divisor bound; since: `hdiv_discharge`)
 
 The exact fibered arithmetic surfaces an asymmetry the gate's four-term bookkeeping did not
 foresee: the **dilation is on the α-side only** (`X ↦ ⌊X/e⌋`), so the β-cross (`cross-M`)

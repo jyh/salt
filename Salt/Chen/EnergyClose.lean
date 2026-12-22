@@ -60,7 +60,7 @@ for a single small conductor.  It is satisfiable only for the actual consumer's
 `β = blockPrimeInd N`, whose small-conductor twists have Siegel–Walfisz cancellation — so
 the discharge is honestly gated on the named `hβSW` (exactly `hβSW_of_prime_indicator`).
 
-## FLAG (Iron Rule 1 / STOP-AND-FLAG) — the one remaining core: `hErrSum`
+## FLAG (Iron Rule 1) — the one core left here: `hErrSum` (since, or bypassed: `chen_headline`)
 
 `hErrSum` (keystone-2 core 2) is **not** discharged here.  The α-side error's crude `L¹`
 bound `‖A_d−A⋆‖ ≤ #{m≤X:(m,d)>1}` makes the naive `d`-sum
