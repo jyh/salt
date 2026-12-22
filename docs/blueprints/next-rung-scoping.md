@@ -13,6 +13,11 @@
 > planning use the gap dossier + saltworks/docs/QUEUE.md. A re-run
 > of this recon against today's corpus is registered maestro-owed,
 > post-council (QUEUE open items).**
+>
+> *(Dated note, 2026-12-22: the same holds of its sentences that nobody, in any assistant, has the large
+> sieve, Vaughan's identity, Siegel–Walfisz, Bombieri–Vinogradov or Maynard–Tao. By their own accounts
+> `amellendijk/lean-bombieri-vinogradov`, `kimihiro64/bombieri-vinogradov`, `AxiomMath/PrimeGapsLib` and
+> `google-deepmind/formal-papers` have proofs of them now; we built none of these.)*
 
 *Fable, 2026-07-07. Recon: four-agent sweep over the local mathlib pin
 (360da6fa, 2026-06-18), external Lean/Isabelle artifacts, and a full

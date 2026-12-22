@@ -12,8 +12,10 @@ Summable (Set.indicator {p : ℕ | p.Prime ∧ (p + 2).Prime} fun n => (1 : ℝ)
 ```
 
 The sum of reciprocals of twin primes converges — the counterpoint to mathlib's
-`not_summable_one_div_on_primes`. **No completed formalization exists in any
-major proof assistant** (survey 2026-07). First flag of the ladder.
+`not_summable_one_div_on_primes`. First flag of the ladder. *(Dated note, 2026-12-22: this line said
+"No completed formalization exists in any major proof assistant (survey 2026-07)". The evaluation board at
+`lean-lang.org/eval` showed `brun_constant_converges` solved from 2026-06-22
+(`docs/priority-survey-2026-08-17-delta.md`), so it was not true when written, and no priority is claimed.)*
 
 ## Route
 

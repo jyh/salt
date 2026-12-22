@@ -10,8 +10,9 @@ via `psi_BV_of_siegelWalfisz'` (ψ-BV) → `psiToPiTransfer_holds` (the
 Abel bridge) → `hasLevel_half_of_siegelWalfisz : HasLevel (1/2)` → the
 Rung-4b consumer `bounded_gaps_from_level`, exactly as designed). SEVEN
 design corrections caught pre-execution (5 statement-level breakers +
-the struck max + the freight-slot log); 0 execution failures. Firsts en
-route: Pólya–Vinogradov, the maximal & bilinear large sieves, the exact
+the struck max + the freight-slot log); 0 execution failures. Also en
+route (first written as "firsts"; no priority is claimed, see row 7 of
+`docs/priority-survey-2026-08-17-delta.md`): Pólya–Vinogradov, the maximal & bilinear large sieves, the exact
 DFT completion. Close-out residuals: de-privating sweep (PV kernel ×3
 replicas), guide/Mermaid reconciliation, T6/T9 harvest.*
 

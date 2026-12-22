@@ -92,8 +92,8 @@ EH (1/2) → ∃ C, ∀ N, ∃ p q, N < p ∧ N < q ∧ p ≠ q ∧
   p.Prime ∧ q.Prime ∧ (q : ℤ) - p ∈ Set.Icc (-(C:ℤ)) C
 ```
 where `EH θ` states the primes have level of distribution θ (a
-Bombieri–Vinogradov-shaped hypothesis; BV itself, unformalized anywhere,
-would instantiate θ = 1/2). Maynard's theorem, in load-bearing
+Bombieri–Vinogradov-shaped hypothesis; BV itself, unformalized when this was written (2026-07) and since landed here as
+`HasLevel (1/2)`, gives θ = 1/2 up to a power of log x). Maynard's theorem, in load-bearing
 conditional form. **No load-bearing formalization exists in any
 assistant** (recon 2026-07). Second rung of the ladder; the machinery
 (multidimensional Selberg sieve) is shared by every later rung toward

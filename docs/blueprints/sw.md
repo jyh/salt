@@ -14,7 +14,7 @@ UNCONDITIONAL bounded prime gaps; k=105 → gaps ≤ 600 unconditional
 (CertEval probe GO); future Chen-mod-SW → Chen unconditional. Route
 recon: 3 scouts (`wf_4c323c06-8f9`), UNANIMOUS — pretentious route
 provably capped below ∀A (Halász floor (log x)^{-2}); pure-elementary
-dead (Bombieri–Wirsing unformalized-anywhere + the Siegel wall does not
+dead (Bombieri–Wirsing unformalized anywhere we looked, 2026-07-12, + the Siegel wall does not
 dissolve); classical contour FEASIBLE with mathlib far readier than
 folklore (Borel–Carathéodory full, Jensen/Nevanlinna, 3-4-1 shape,
 LSeries positivity engine). Siegel is UNAVOIDABLE (∀C forces it — both
