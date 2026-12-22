@@ -38,7 +38,7 @@ GROWTH's `Θ`, and `M` enters only logarithmically — which is what makes the `
 3. **One hypothesis fewer.**  ζ's assembly needs `1 ≤ |Im ρ|` to bound the two pole correction
 terms; the `χ² ≠ 1` assembly needs no height hypothesis at all beyond the growth box.
 
-## The gap list to stone B proper (closed since: `VkTwistRegion`, `VkTwistRegionReal`)
+## The gap list to stone B proper (since: `VkTwistRegion`, `VkTwistRegionReal`, `PortClose`)
 
 * the `χ² = 1` arm (the third carrier degenerates to `ζ·∏_{p∣q}(1−p^{−s})`; the conjugate-zero
   trick of `Salt.SW.zero_free_region_real` §1 transports, plus the finite-Euler debit `log q`);

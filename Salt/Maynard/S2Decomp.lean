@@ -50,8 +50,8 @@ The decomposition and the two reductions are genuine, non-vacuous identities:
 diagonalisation form), and each summand of the `s2Error_abs_le` bound is a
 prime-count-in-progression discrepancy — exactly the quantity N5.2 controls.
 
-## What remained (two PORT-BLOCKERs — see end of file; both have landed since)
-
+## What remained (two PORT-BLOCKERs — see end of file)
+P2 has landed since; P1 has in another form, with `∏ g(uᵢ)·Vₘ(u)²` for `y_r² / ∏ g(rᵢ)`.
 * **P1 (restricted diagonalisation).** `Q_m = ∑_{r ∈ 𝒟, rₘ = 1} y_r² / ∏ g(rᵢ)`
   — the `rₘ = 1` analogue of `s2_diagonalisation`, requiring the N2.5 kernel
   argument re-run with coordinate `m` pinned to the single divisor `1`.
@@ -177,8 +177,8 @@ theorem s2Error_abs_le (k R K₀ N ν₀ : ℕ) (m : Fin k) (y : (Fin k → ℕ)
   · rw [abs_mul, abs_mul]
   · rw [abs_zero]
 
-/-! ## PORT-BLOCKERs (landed since: `s2_diag_lam_restricted`, `s2PrimeCount_approx'`)
-
+/-! ## PORT-BLOCKERs
+(Since: P2 is `s2PrimeCount_approx'`; P1, with `∏ g(uᵢ)·Vₘ(u)²`, is `s2_diag_lam_restricted`.)
 **P1 — restricted diagonalisation.** With the `dₘ = eₘ = 1` guard,
 `∑_{d,e} λ_d λ_e / ∏φ(lcm) = ∑_{r ∈ 𝒟, rₘ = 1} y_r² / ∏ g(rᵢ)`.  This is the
 `rₘ = 1` analogue of `s2_diagonalisation`; the coordinate-`m` kernel collapse
