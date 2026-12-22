@@ -258,7 +258,7 @@ theorem affOffset_spec {a b h H : ℕ} [NeZero H] (hdvd : a ∣ H) (η : ℕ) :
 
 /-! ## F1-C — the fibre bounds (`ShiftFork` T2 at a translated target) -/
 
-/-- **F1-C0b (class A, a copy).**  `ShiftFork.lean:158-178` `val_dvd_of_mul_eq_zero`, VERBATIM
+/-- **F1-C0b (class A, a copy).**  `ShiftFork.lean:158-174` `val_dvd_of_mul_eq_zero`, VERBATIM
 (through `ShiftFork`'s `dvd_of_coprime_factor`, public since O13-e batch 2). -/
 private lemma val_dvd_of_mul_eq_zero_aff {H : ℕ} [NeZero H] (h : ℕ) {z : ZMod H}
     (hz : (h : ZMod H) * z = 0) : H / Nat.gcd h H ∣ z.val := by
@@ -278,8 +278,8 @@ private lemma val_dvd_of_mul_eq_zero_aff {H : ℕ} [NeZero H] (h : ℕ) {z : ZMo
   rw [hH, hh]
   exact hdvd
 
-/-- **F1-C0 (class A, a copy).**  `ShiftFork.lean:179-222` `card_fiber_le`, VERBATIM with the two
-helpers above (all three are `private` to `ShiftFork`; no import edit to the landed file).
+/-- **F1-C0 (class A, a copy).**  `ShiftFork.lean:179-222` `card_fiber_le`, VERBATIM with the
+helper above (both are `private` to `ShiftFork`; no import edit to the landed file).
 Every fibre of `ξ ↦ (h : ZMod H) * ξ` has at most `gcd(h,H)` elements. -/
 private lemma card_fiber_le_aff {H : ℕ} [NeZero H] (h : ℕ) (t : ZMod H) :
     (Finset.univ.filter (fun x : ZMod H => (h : ZMod H) * x = t)).card

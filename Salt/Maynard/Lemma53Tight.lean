@@ -811,9 +811,9 @@ theorem lemma53_rel_tight (k R : ℕ) (T : ℝ) (m : Fin k)
 
 /-! ## The S₂ main lower bound, relative + TIGHT constant
 
-Local copies of the constant-independent private helpers of
-`Salt/Maynard/S2MainLowerRel.lean` (`sumFTilde_le_B1`, `yTensor_update_le`,
-`contraction_nonneg`, `contraction_le`, `errbox_le`), then `s2main_lower_rel_tight`
+Local copies of the constant-independent private helpers of `Salt/Maynard/S2MainLowerRel.lean`
+(`sumFTilde_le_B1`, `contraction_le`, `errbox_le`; its `yTensor_update_le` and
+`contraction_nonneg` are public and used from there), then `s2main_lower_rel_tight`
 with the fixed explicit constant `C = lemma53Const·k`. -/
 
 /-- `Σ_{am < R} fTilde(am) / φ(am) ≤ B₁`: `fTilde` is `fWt` on `sqfCop R₀ (W k)` and `0` off it,
