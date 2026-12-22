@@ -847,7 +847,7 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
     L.append("**`conditional` does not mean open.** It says that a premise has a name. The premise can be a side condition that "
              "the caller meets: `Salt.MR.logChowla2_ineffective_v7` asks `XCeilRiderStrict` of a function that the caller picks, "
              "and `Salt.MR.xceilRiderStrict_zero` proves it of the zero function. `docs/METHODS-CATALOGUE.md` gives the status of "
-             "each named proposition.")
+             "each named proposition of this corpus.")
     L.append("")
     L.append("## LIMITS — read these beside every count above")
     L.append("")
