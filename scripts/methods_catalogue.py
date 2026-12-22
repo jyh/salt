@@ -695,7 +695,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("**GUARDED does not mean proved.** Every producer of a GUARDED Prop carries non-corpus Prop premises "
              "(`2 ≤ q → P q`) or shows P at specific arguments only. The premise can be as strong as P or stronger: "
              "`TwinPrimeConjecture` is GUARDED because two theorems derive it from premises that are themselves open. "
-             "Before 2026-12-21 this page counted these Props as DISCHARGED.")
+             "Until pull request #1048 this page counted these Props as DISCHARGED.")
     L.append("")
     fr = B["frame"]
     L.append("FRAME overlap (the FRAME rule is evaluated on EVERY corpus Prop, status-blind; precedence then assigns one "
