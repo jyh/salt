@@ -65,8 +65,9 @@ unexplained is in [RESULTS-NOTATION.md](RESULTS-NOTATION.md), section by section
   `towerShape_…`) `λ_j = loglog H_j`, with `λ₋ = λ_0` and `λ₊ = λ_J`; in `fl_dim4_lower` and
   `hbSieve_fl_sandwich` `λ` is the parameter of Brun's sieve, a small positive number.
 - **`Λ`** is the von Mangoldt function. **Not in these rows:** in `fl_dim4_lower` `Λ` is the scale of
-  Brun's ladder, a real number; in `hbSieve_fl_sandwich` `Λ₄` is that scale,
-  `(λ/2)·(1 − 300/loglog z)`, and `Λ*` is Heath-Brown's twisted form of the von Mangoldt function.
+  Brun's ladder, a real number, and `Λ₄`, there and in `hbSieve_fl_sandwich`, is the scale
+  `(λ/2)·(1 − 300/loglog z)`; in `hbSieve_fl_sandwich` `Λ*` is Heath-Brown's twisted form of the von
+  Mangoldt function.
 - **`s`** is a complex variable. **Not in these rows:** in the certificate rows of section 7 `s` is a sieve,
   and `s₋ x`, `s₊` are two fixed ones; in `no_readable_certificate` it is one of four real numbers; in
   `fl_dim4_lower` and `hbSieve_fl_sandwich` it is a real number, the ratio `log D/log z` of a sieve's

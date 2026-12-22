@@ -32,6 +32,8 @@ change meaning".
 - **`CompatFrontier`**: for a tuple of width `k₀`, a lower bound for the part of the prime sum of
   Maynard's sieve in which no two places collide, at each of the `k₀` places and all large `N`.
   `CompatFrontier`, Salt/Maynard/FrontierFinal.lean.
+- **`DHL[54, 2]`** (`gaps_le_270`): for every admissible set of 54 integers, infinitely many translates
+  of it hold at least two primes.
 - **`WindowPNT`**: for every `ε > 0`, at least `(63 − ε)·N/log N` primes lie in `(N, 64N]` for all large
   `N`. `WindowPNT`, Salt/Twelve/Params.lean.
 - **`M₁₀₅`, `M₅₄`**: Maynard's ratio `M_k`, the supremum of `(J₁F + … + J_kF)/I_kF` over weights `F` on
@@ -56,14 +58,17 @@ change meaning".
 - **`S⁽²⁾_f`**: the same sum with `Λ` replaced by `Λ̃_f(n) = Σ_{d∣n} μ²(d)·f(d)·log(n/d)`. `S2Gen`,
   Salt/HB/SignChain.lean.
 - **`EngineBound`**: an explicit bound with three terms, in `x`, `z`, one constant and one number
-  `P`, the pretense sum. `EngineBound`, Salt/HB/SignRate.lean.
+  `P`. `EngineBound`, Salt/HB/SignRate.lean.
+- **`P`**, the pretense sum: `Σ (log p)/p` over the primes `p ≤ 2x + 2` with `f(p) = 1`.
+  `PretenseSumGen`, Salt/HB/SignChain.lean; for a character `χ`, with `χ(p) = 1`: `PretenseSum`,
+  Salt/HB/TransferFull.lean.
 - **The `hb_lemma2` conclusion** (`hb_l2c_master_unconditional`): `S⁽²⁾ − S⁽¹⁾` over a window in
   `(x, 2x]`, with the character `χ` for `f`, is at most the same three terms. `hcount` and `hLz0` are
   hypotheses of earlier forms that this one does not take. `hb_l2c_master_unconditional`,
   Salt/HB/L2cMasterUncond.lean.
 - **`N7Exit`**, and its **`z`**: Heath-Brown's Lemma 5 for every primitive real character mod `q ≥ 3`,
-  with four constants fixed before the character; `z ≥ 2` is the sifting bound, with `z³ ≤ q`.
-  `N7Exit`, Salt/HB/CrownTheorem1.lean.
+  and every `x` from `q^250` to `q^500`, with four constants fixed before the character; `z ≥ 2` is the
+  sifting bound, with `z³ ≤ q`. `N7Exit`, Salt/HB/CrownTheorem1.lean.
 - **`hbDataN8`**: the sieve data for the products `n(n+2)`. `hbDataN8`, Salt/HB/CrownAssembly.lean.
 - **`hbDataHB`**: the sieve data for the products `(4k+1)(4k+3)`, the pairs of Heath-Brown's own
   lemma. `hbDataHB`, Salt/HB/CrownWireHB.lean.
@@ -123,6 +128,8 @@ change meaning".
   that the window is `(x/ω, x]`; `R.eps`, the margin `ε`; and `R.Hlo ≤ R.Hhi`, also written `H₋` and
   `H₊`, the range of the short length `H`. In these rows `x`, `ω` and `ε` are those of `R`.
   `ChowlaRegime`, Salt/Entropy/Chowla/Regime.lean.
+- **`logChowla2Fails ε x ω`**: `|Σ_{x/ω<n≤x} λ(n)λ(n+1)/n| > ε·log ω`. With `¬` before it, the bound
+  holds. `logChowla2Fails`, Salt/Entropy/Chowla/ChowlaFailure.lean.
 - **`𝔻(f, g; x)²`** `= Σ_{p≤x} (1 − Re f(p)·conj g(p))/p`, the pretentious distance. `pretDistSq`,
   Salt/MR/Dist.lean.
 - **`M_range f X T`**: the infimum of `𝔻(f, n^{it}; X)²` over the `t` with
@@ -132,8 +139,8 @@ change meaning".
 - **`Ξ_H`**: the frequencies `ξ` mod `H` at which `|Σ_p e(−pξ/H)/p|`, over the primes of a window that
   `ε` and `H` fix, is at least `ε²/log H`. `bigXi`, Salt/Entropy/Chowla/CircleMethod.lean.
 - **`MRTUniformity R δ`**: for every `H` from `R.Hlo` to `R.Hhi` and every real `α`, the logarithmic
-  mean over the window of the exponential sum of `λ` over `H` consecutive integers, in absolute
-  value, is at most `δH`. `MRTUniformity`, Salt/Entropy/Chowla/MRTDoor.lean.
+  mean over the window of the modulus of the exponential sum of `λ` over `H` consecutive integers is
+  at most `δH`. `MRTUniformity`, Salt/Entropy/Chowla/MRTDoor.lean.
 - **`MRTUniformityXi R δ`**: the same, asked only at the frequencies of `Ξ_H`. `MRTUniformityXi`,
   Salt/Entropy/Chowla/MRTDoor.lean.
 - **`MRTDoorAllGrades`**: `MRTUniformityXi R δ` for every `δ > 0` and every `ε` in `(0, 1/2]`, at every
@@ -161,12 +168,11 @@ The letters of the rows marked SUPERSEDED, from `logChowla2_witnessed_scale_flat
   outer scale `x`. The rider says that `log g(H₊, ω) + ε²H₊ ≤ (31/ε)·H₊` wherever the width gate
   holds. `XCeilRiderStrict`, Salt/MR/XThread.lean.
 - **`S16CofactorSupply_L_gk K C_q R M`**: a bound for the co-factor polynomial at every socket of
-  `R`; a socket is a choice of lengths, a modulus and a block that `R` allows.
-  `S16CofactorSupply_L_gk`, Salt/MR/S13CapGateLinear.lean.
+  `R`; a socket is a choice of lengths, a modulus and a block that `R` allows. **`Rbd`** and **`C_R`** are
+  two numbers that it asks for: the bound is `Rbd`, with `Rbd ≤ C_R·(log X)^{−ρ₂₉₃}` and
+  `1728·C_q·C_R² ≤ (log X)^{2θ₂₉₃}`. `S16CofactorSupply_L_gk`, Salt/MR/S13CapGateLinear.lean.
 - **`CofactorBulkL`**: seventeen conditions meant to give that bound; false at the sockets, by
-  `cofkL_bulk_false_at_socket`. `CofactorBulkL`, Salt/MR/CofactorBulk.lean. **`C_R`** and **`Rbd`** are
-  two numbers inside it: the bound is `Rbd`, with `Rbd ≤ C_R·(log X)^{−ρ₂₉₃}` and
-  `1728·C_q·C_R² ≤ (log X)^{2θ₂₉₃}`.
+  `cofkL_bulk_false_at_socket`. `CofactorBulkL`, Salt/MR/CofactorBulk.lean.
 - **`S16BaseScaleCap96_L_gk`**: at every socket, `loglog X` is at most a fixed fraction of the
   logarithm of one block. `S16BaseScaleCap96_L_gk`, Salt/MR/S13CapGateLinear.lean.
 - **`S16BandLaneCBoundedL`**: a bound for an integral over a band, with a constant whose logarithm is
