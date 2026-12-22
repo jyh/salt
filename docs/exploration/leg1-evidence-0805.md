@@ -3,6 +3,10 @@
 ### Every number below was MEASURED from the repo at harvest time.
 ### Nothing is quoted from memory or from another doc without saying so.
 
+> **Dated note, 2026-12-22.** Two rows below print a constant that the theorem they name has only under an `∃`: `N5_3`
+> (25700) and `zeta_zero_free_region_littlewood` (`c = 1/88214`). The numbers stand in the proofs. `docs/RESULTS.md` says which
+> lemma states each.
+
 **Method rule for this file.** Each row carries the command or `file:line`
 that produced it. Where a number could not be established, the row says
 **UNVERIFIED** rather than carrying a plausible figure. Where a number is
