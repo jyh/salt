@@ -77,3 +77,4 @@ import Salt.MR.DoorOrderWitnesses
 import Salt.MR.RiderWitnessesSteps
 import Salt.Chen.PriceAtOpWitnesses
 import Salt.Entropy.Chowla.HoistedWitness
+import Salt.MR.BandRoofWitness
