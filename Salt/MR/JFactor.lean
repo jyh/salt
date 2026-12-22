@@ -47,7 +47,7 @@ is the convention the `𝒰`-machinery (`Decomp.Tset`/`Uset`, `USetThin`) consum
   prime factor in *every* block (`1 ≤ blockOmega`, `Decomp`'s own predicate).
 * `alt_sum_blockAvoid_dirichlet` (J1) — (A.11)'s first line as a finite-sum identity:
   the `𝒥`-alternating sum of the `g_𝒥`-twisted sums is the `1_𝒮`-twisted sum.
-* `norm_exp_half_sub_sq`, `norm_exp_half_sub_le`, `norm_exp_half_sub_le'` (J2) —
+* `norm_exp_half_sub_sq`, `norm_exp_half_sub_le`, `halasz_cosh_ineq_complex` (J2) —
   MRT (A.12) on the LANDED `halasz_cosh_ineq`: the law-of-cosines expansion
   `‖e^{z/2} - e^{-z/2}‖² = e^{Re z} + e^{-Re z} - 2cos(Im z)` and hence
   `‖e^{z/2} - e^{-z/2}‖ ≤ e^{‖z‖/2}`.
@@ -294,7 +294,7 @@ theorem norm_blockSum_le {f : ℕ → ℂ} (hf : ∀ p, ‖f p‖ ≤ 1) {B : Fi
 /-- **J3 — the block factor of (A.11) is `≤ 1`** (MRT p. 27, the sentence after Lemma
 A.8).  For a `1`-bounded `f` and a finite block `B` of positive integers,
 `|exp(½ z_B) - exp(-½ z_B)| · exp(-½ ∑_{p∈B} p^{-σ}) ≤ 1`.
-Unconditional: (A.12) (`norm_exp_half_sub_le'`) at `z_B`, then `‖z_B‖ ≤ ∑ p^{-σ}`. -/
+Unconditional: (A.12) (`halasz_cosh_ineq_complex`) at `z_B`, then `‖z_B‖ ≤ ∑ p^{-σ}`. -/
 theorem block_factor_le_one {f : ℕ → ℂ} (hf : ∀ p, ‖f p‖ ≤ 1) {B : Finset ℕ}
     (hB : ∀ p ∈ B, 0 < p) (σ t : ℝ) :
     ‖Complex.exp (blockSum f B σ t / 2) - Complex.exp (-(blockSum f B σ t / 2))‖

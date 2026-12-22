@@ -462,7 +462,7 @@ is only `e^{−(1/e)M} ≤ (logX)^{−2/e}`, so the crude measure×sup route fal
 bare-`X` socket at `T ≍ X` by exactly `(logX)^{2 − 2/e} = (logX)^{1.264…}`.  That deficit is
 intrinsic to measure×sup over a range of length `≍ X`: pricing a window of length `X` by its
 pointwise sup discards everything.  The right engine at `T ≍ X` is the MEAN-VALUE moment row
-(`Prop1Assembly.moment_core_bound` / `Ej_row`, the `(2T + 20N)` masses) — which is already
+(`moment_core_bound` / `lemma13_moment`, the `(2T + 20N)` masses) — which is already
 `T`-general and carries no gate.  This is the honest break, not a missing tactic.
 
 **What IS unconditionally available.**  The bare-`X` socket survives verbatim for `T` up to

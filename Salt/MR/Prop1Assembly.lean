@@ -195,17 +195,17 @@ The §8.4 collect step: the range `[T₀,T]` mean square splits (MR eq (24)) int
 moment row (§8.1/8.2).  With the T1-decay ball head still awaiting Part 1's H-EXIT, the
 `int_U` grade is carried as the NAMED hypothesis `hunit` (dischargeable by
 `T1_decay_corrected_fgJ` once Part 1 supplies `hhead`), and the moment grade as `hmom`
-(dischargeable by `E1_row`/`Ej_row`/`largeT_row`).  The assembly closes to the frozen
-`(T/X + 1)`-graded total.  This is the house conditional-assembly pattern: the content
-lives in the named rows, each pointing at a landed lemma or Part 1's single residual. -/
+(dischargeable by `moment_core_bound`, `lemma13_moment` and `moment_core_bound_large_T`).  The
+assembly closes to the frozen `(T/X + 1)`-graded total.  This is the house conditional-assembly
+pattern: the content lives in the landed lemmas and in Part 1's single residual. -/
 
 /-- **`prop_A3'_assembly` — the terminal mean square, conditional-assembly form.**
 The §8 eq-(24) decomposition `∫_{-T}^T |F|² = int_U + moments` (hypothesis `hsplit`, the
 named §8 seam), with the `int_U` row bounded by the Halász/T1 grade `Gunit` (`hunit`,
 `T1_decay_corrected_fgJ`-conditional on Part 1's `hhead`) and the moment row bounded by
-`Gmom` (`hmom`, `E1_row`/`Ej_row`), assembles to `∫_{-T}^T |F|² ≤ Gunit + Gmom` — the
-frozen `prop_A3'` grade with every row growing-quantity in-statement (#253).  The single
-open input is Part 1's H-EXIT (the ball head); the assembly is otherwise closed. -/
+`Gmom` (`hmom`, by `moment_core_bound` and `lemma13_moment`), assembles to
+`∫_{-T}^T |F|² ≤ Gunit + Gmom` — the frozen `prop_A3'` grade with every row growing-quantity
+in-statement (#253).  The single open input is Part 1's H-EXIT (the ball head). -/
 theorem prop_A3'_assembly {N : ℕ} {a : ℕ → ℂ} {T Iunit Imom Gunit Gmom : ℝ}
     (hsplit : (∫ t in (-T)..T, ‖spoly N a t‖ ^ 2) = Iunit + Imom)
     (hunit : Iunit ≤ Gunit) (hmom : Imom ≤ Gmom) :
@@ -224,7 +224,7 @@ census (head/tail were already concrete via `T1_decay_annular_tailed`).
 
 **The B-pin (the moment side crossed onto the `Re = 1 + σ` line).**  The head `annHead`
 lives on the shifted line `Re = 1 + σ` (`σ = 1/log X`).  The landed moment lemmas
-(`moment_core_bound`/`E1_row`, `lemma13_moment`/`Ej_row`) are stated on the classical
+(`moment_core_bound`, `lemma13_moment`) are stated on the classical
 `Re = 1` line (`spoly N a`, coefficient `aₙ/n^{1+it}`).  The pin: the moment lemmas are
 *line-agnostic through the coefficient* — instantiating the coefficient at the rescaled
 `aₙ·n^{-σ}` reaches `Re = 1 + σ` (`Σ aₙ·n^{-σ}/n^{1+it} = Σ aₙ/n^{1+σ+it}`), and the
@@ -239,7 +239,7 @@ collapse — that is the flagged C-tier follow-up):
 
 * `moment_core_bound_shifted` — the E1 MVT bound at the shifted coefficient (the B-pin
   for the diagonal block; `moment_core_bound` at `aₙ·n^{-σ}` + the `n^{-σ} ≤ 1` shrink).
-* `shifted_support`/`shifted_count` — the rescaling preserves MULT-SHIU (feeds `Ej_row`
+* `shifted_support`/`shifted_count` — the rescaling preserves MULT-SHIU (feeds `lemma13_moment`
   at the shifted coefficient with the SAME `(2T+20N)ℓ!²(C/X)` grade, the grade being
   coefficient-mass-independent).
 * `prop_A3_T1_row_moment` — the row: `prop_A3_T1_row_annular` with `Imom` concrete (the
@@ -293,14 +293,14 @@ theorem moment_core_bound_shifted (N : ℕ) (a : ℕ → ℂ) (T σ : ℝ)
   exact div_le_div_of_nonneg_right hnum (by positivity)
 
 /-- **The shift preserves the MULT-SHIU support** (`shifted_support`).  If `aₙ = 0` for
-`n < X`, so is the rescaled `aₙ·n^{-σ}` — the `Ej_row` support hypothesis threads through
+`n < X`, so is the rescaled `aₙ·n^{-σ}` — the `lemma13_moment` support hypothesis threads through
 the B-pin unchanged. -/
 lemma shifted_support {a : ℕ → ℂ} {σ : ℝ} {X : ℕ} (h : ∀ n, n < X → a n = 0) :
     ∀ n, n < X → a n * (((n : ℝ) ^ (-σ) : ℝ) : ℂ) = 0 :=
   fun n hn => by rw [h n hn, zero_mul]
 
 /-- **The shift preserves the MULT-SHIU count** (`shifted_count`).  For `σ ≥ 0`,
-`‖aₙ·n^{-σ}‖ = ‖aₙ‖·n^{-σ} ≤ ‖aₙ‖ ≤ ℓ!·g(n)` — the `Ej_row` count hypothesis threads
+`‖aₙ·n^{-σ}‖ = ‖aₙ‖·n^{-σ} ≤ ‖aₙ‖ ≤ ℓ!·g(n)` — the `lemma13_moment` count hypothesis threads
 through the B-pin unchanged (the mass only shrinks). -/
 lemma shifted_count {a : ℕ → ℂ} {σ : ℝ} (hσ : 0 ≤ σ) {Y₁ ℓ : ℕ}
     (h : ∀ n, ‖a n‖ ≤ (ℓ.factorial : ℝ) * (blockDiv Y₁ n : ℝ)) :
@@ -328,8 +328,8 @@ matching crude grade
   `Gmom = (2T+20N₁)·Σ‖a₁ₙ‖²/n²  +  Σ_{j∈J} (2T+20 Nⱼ)·(ℓⱼ!²·(Cej/Xe))`,
 
 and `hmom : Imom ≤ Gmom` is discharged blockwise: the E1 block by `moment_core_bound_shifted`
-(M1) and each `Eⱼ` block by `Ej_row` at the shifted coefficient (the MULT-SHIU seam
-threading through via `shifted_support`/`shifted_count`; `Cej` is `Ej_row`'s absolute
+(M1) and each `Eⱼ` block by `lemma13_moment` at the shifted coefficient (the MULT-SHIU seam
+threading through via `shifted_support`/`shifted_count`; `Cej` is `lemma13_moment`'s absolute
 Shiu constant, hoisted into the `∃`).  The blocks are held on the SAME `Re = 1 + σ` line
 as the head, so the row lives entirely on the shifted line.
 
@@ -381,7 +381,7 @@ theorem prop_A3_T1_row_moment {ι : Type*} (g : ℕ → ℂ) (hg : ∀ p, p.Prim
   have hXpos : (0 : ℝ) < X := lt_of_lt_of_le (Real.exp_pos 1) hXe'
   have hL1 : (1 : ℝ) ≤ Real.log X := (Real.le_log_iff_exp_le hXpos).mpr hXe'
   have hσ0 : (0 : ℝ) ≤ 1 / Real.log X := by positivity
-  -- discharge `hmom : Imom_concrete ≤ Gmom_concrete` blockwise (E1 via M1, each Eⱼ via Ej_row)
+  -- discharge `hmom : Imom_concrete ≤ Gmom_concrete` blockwise (M1, then lemma13_moment per Eⱼ)
   have hmom :
       ((∫ s in (-T)..T,
             ‖spoly N₁ (fun n => a₁ n * (((n : ℝ) ^ (-(1 / Real.log X)) : ℝ) : ℂ)) s‖ ^ 2)
@@ -404,7 +404,7 @@ end Salt.MR
 
 `prop_A3_T1_row_moment` inherits its `T ≤ Real.log X` gate ENTIRELY from the head/tail leg
 (`AnnHead.prop_A3_T1_row_annular`): the moment side never used it.  Verified leg by leg —
-`moment_core_bound_shifted` binds only `0 ≤ T` (and `0 ≤ σ`), and `Ej_row`'s `T`-hypothesis
+`moment_core_bound_shifted` binds only `0 ≤ T` (and `0 ≤ σ`), and `lemma13_moment`'s `T`-hypothesis
 is likewise `0 ≤ T`; the `(2T + 20N)` masses are the honest `T`-linear Montgomery–Vaughan
 mean-value masses, valid for every `T ≥ 0`.  So the row below is the landed one with the
 head/tail leg swapped for `AnnHead.prop_A3_T1_row_annular_T_of_floor` and NOTHING else changed:
@@ -425,7 +425,7 @@ floor hypothesis is the strengthened `2e·loglog X ≤ M_range (…)` — the ex
 bare-`X` socket shape at `T ≍ X`, documented at `annHead_le_socket_T_of_floor`.  The moment
 side is unchanged and unconditional in `T`: `Imom` is the same concrete `E1 + Σ_j Eⱼ` crude
 moment on the shifted line `Re = 1 + 1/logX`, `Gmom` the same `(2T + 20N)` masses, `hmom`
-discharged blockwise by `moment_core_bound_shifted` (M1) and `Ej_row` (the MULT-SHIU seam
+discharged blockwise by `moment_core_bound_shifted` (M1) and `lemma13_moment` (the MULT-SHIU seam
 threading through `shifted_support`/`shifted_count`).
 
 **Socket census after this stone.**  Head: CONCRETE, `T`-general.  Tail: CONCRETE,
@@ -502,7 +502,7 @@ open MeasureTheory Complex
 /-- **R9 — the polylog-`T` annular moment row (`prop_A3_T1_row_moment_polyT`).**
 `prop_A3_T1_row_moment` with the gate `T ≤ Real.log X` widened to `T ≤ (Real.log X)^A` for an
 arbitrary fixed `A : ℕ`, `A ≥ 1` — no other change, in either hypotheses or grade.  The
-moment side is `T`-general already (`moment_core_bound_shifted` and `Ej_row` bind only
+moment side is `T`-general already (`moment_core_bound_shifted` and `lemma13_moment` bind only
 `0 ≤ T`; the `(2T + 20N)` masses are the honest `T`-linear mean-value masses), and the
 head/tail leg is `AnnHead.prop_A3_T1_row_annular_polyT`.  `A = 1` recovers the landed row.
 
@@ -564,7 +564,7 @@ end Salt.MR
 /-! ## SEAM-WAVE — the `≤`-weakened moment row
 
 `AnnHead.prop_A3_T1_row_annular_le` one level up: the moment leg is discharged exactly as in
-`prop_A3_T1_row_moment` (E1 by `moment_core_bound_shifted`, each `Eⱼ` by `Ej_row` through the
+`prop_A3_T1_row_moment` (E1 by `moment_core_bound_shifted`, each `Eⱼ` by `lemma13_moment` via the
 MULT-SHIU seam), and only the eq-(24) binder changes shape (`=` ↝ `≤`).  See the flags entry
 "the hsplit/annHead object mismatch" (2026-07-24) for why the equality form is unsatisfiable
 at the intended instantiation and the inequality form is the one a genuine partition of the
