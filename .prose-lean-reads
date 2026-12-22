@@ -939,7 +939,6 @@ o88-math-2026-10-26-199	Salt/MR/S16ProducersH.lean	1cf12e19d79e	Salt/MR/S16Produ
 o88-math-2026-10-26-200	Salt/MR/S16ProducersH.lean	e9f9fce41f76	Salt/MR/S16ProducersH.lean::s12c_llX_ge_LH_b9	a48d610335d9	math	paper	2026-10-26
 o88-math-2026-10-25-19	Salt/MR/CofactorGrade.lean	184d553d2662	Salt/MR/CofactorGrade.lean::center_halasz_supply_A	c1bdb1401333	math	paper	2026-10-25
 o88-math-2026-10-25-20	Salt/MR/HalaszContour.lean	47cd3364e7a4	Salt/MR/HalaszContour.lean::cos_int_pair	5fd3d4f7dbb4	math	paper	2026-10-25
-o88-math-2026-10-25-21	Salt/MR/M4Abel.lean	c94c7993eb00	Salt/MR/M4Abel.lean::sum_Ico_telescope_c	65ee582088ed	math	paper	2026-10-25
 o88-math-2026-10-25-22	Salt/MR/M4Close.lean	77dede19a19a	Salt/MR/M4Close.lean::m4_door_contradiction_of_live	595ca477261f	math	paper	2026-10-25
 o88-math-2026-10-25-23	Salt/MR/M4RowLinear.lean	9ea3bfb2452c	Salt/MR/M4RowLinear.lean::m4_door_contradiction_of_live_L	533d0593b85f	math	paper	2026-10-25
 o88-math-2026-10-25-24	Salt/MR/M4Spine.lean	ef024bf00acb	Salt/MR/M4Spine.lean::m4_register_forces_endpoint_interval	919f677abfa7	math	paper	2026-10-25

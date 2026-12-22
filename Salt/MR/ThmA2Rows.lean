@@ -233,30 +233,6 @@ lemma a2_row_weigh_cap {w Sq A B C D a b c d : ℝ}
   have h : w * (Sq + (A + B + C) + D) = w * A + w * B + (w * Sq + w * C) + w * D := by ring
   rw [h]; linarith
 
-/-- **THE BALL LEG, INTO THE ROW SLOT.**  `a2Mrow` has no `M`-shaped summand, so the
-socketed row's `8S²` is paid by `a2Mrow`'s FREE constant `Ccc` at `C + M·Sb²/2 ≤ Ccc`:
-`5760·Ccc·(2/M) ≥ 5760·C·(2/M) + 5760·Sb²`, of which `8·Sb²` is a `720`-th.  ⟦AMENDMENT G⟧'s
-`×4` cover (the `1440 → 5760` headroom) is NOT spent here. -/
-private lemma a2_ball_into_rows {Sb RS Cst Ccc Mr : ℝ} (hRS : 0 ≤ RS) (hC0 : 0 ≤ Cst)
-    (hM1 : 1 ≤ Mr) (hCcc : Cst + Mr * Sb ^ 2 / 2 ≤ Ccc) :
-    8 * Sb ^ 2 + 1440 * (RS + Cst * (2 / Mr)) ≤ 5760 * (RS + Ccc * (2 / Mr)) := by
-  have hM0 : (0 : ℝ) < Mr := by linarith
-  have hq0 : (0 : ℝ) < 2 / Mr := by positivity
-  have hstep : (Cst + Mr * Sb ^ 2 / 2) * (2 / Mr) ≤ Ccc * (2 / Mr) :=
-    mul_le_mul_of_nonneg_right hCcc hq0.le
-  have hexp : (Cst + Mr * Sb ^ 2 / 2) * (2 / Mr) = Cst * (2 / Mr) + Sb ^ 2 := by
-    field_simp
-  rw [hexp] at hstep
-  have hCq : (0 : ℝ) ≤ Cst * (2 / Mr) := mul_nonneg hC0 hq0.le
-  linarith [sq_nonneg Sb]
-
-/-- The Lemma-12 summand at the `3`-gate, unweighted by the cover: `480·3 = 1440`. -/
-private lemma a2_term3_weigh_flat {w R S : ℝ} (hS : 0 ≤ S) (hR : w * R ≤ 3) :
-    w * (480 * R * S) ≤ 1440 * S := by
-  have hid : w * (480 * R * S) = 480 * S * (w * R) := by ring
-  rw [hid]
-  linarith [mul_le_mul_of_nonneg_left hR (mul_nonneg (by norm_num : (0 : ℝ) ≤ 480) hS)]
-
 /-- The cap branch's third slot: ball leg plus Lemma-12 rows, into `a2Mrow`'s `5760`.
 
 **THE ONE-STEP RE-PROOF** (⟦THE WALL⟧'s wave, REFUTE-RESIDUE correction 4).  The rows are

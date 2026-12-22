@@ -221,17 +221,6 @@ private theorem one_le_cbrt {x : ℕ} (hx : 1 ≤ x) : 1 ≤ cbrt x := by
     _ ≤ (x : ℝ) ^ ((1 : ℝ) / 3) :=
         Real.rpow_le_rpow (by norm_num) (by exact_mod_cast hx) (by norm_num)
 
-/-- `3 ≤ cbrt x` for `x ≥ 27` (the quartic-cover threshold). -/
-private theorem cbrt_ge_three_of_le {x : ℕ} (hx : 27 ≤ x) : 3 ≤ cbrt x := by
-  rw [cbrt]; apply Nat.le_floor
-  have h27 : (27 : ℝ) ^ ((1 : ℝ) / 3) = 3 := by
-    rw [show (27 : ℝ) = (3 : ℝ) ^ (3 : ℕ) by norm_num, ← Real.rpow_natCast (3 : ℝ) 3,
-      ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3)]
-    rw [show ((3 : ℕ) : ℝ) * ((1 : ℝ) / 3) = 1 by norm_num, Real.rpow_one]
-  calc ((3 : ℕ) : ℝ) = (27 : ℝ) ^ ((1 : ℝ) / 3) := by rw [h27]; norm_num
-    _ ≤ (x : ℝ) ^ ((1 : ℝ) / 3) :=
-        Real.rpow_le_rpow (by norm_num) (by exact_mod_cast hx) (by norm_num)
-
 /-- `4 ≤ cbrt x` for `x ≥ 64` (the relaxed-cap `2·N·M ≤ 2x` quartic-cover
 threshold: `2·(c+1)³ ≤ c⁴` needs `c ≥ 4`). -/
 private theorem cbrt_ge_four_of_le {x : ℕ} (hx : 64 ≤ x) : 4 ≤ cbrt x := by
@@ -251,16 +240,6 @@ private theorem rpow_third_cube (x : ℕ) :
     ← Real.rpow_mul (Nat.cast_nonneg x)]
   rw [show (1 : ℝ) / 3 * ((3 : ℕ) : ℝ) = 1 by norm_num, Real.rpow_one]
 
-/-- `(cbrt x)³ ≤ x`. -/
-private theorem cbrt_cube_le (x : ℕ) : cbrt x ^ 3 ≤ x := by
-  have h1 : (cbrt x : ℝ) ≤ (x : ℝ) ^ ((1 : ℝ) / 3) := by
-    rw [cbrt]; exact Nat.floor_le (Real.rpow_nonneg (Nat.cast_nonneg x) _)
-  have h2 : (cbrt x : ℝ) ^ (3 : ℕ) ≤ (x : ℝ) := by
-    calc (cbrt x : ℝ) ^ (3 : ℕ) ≤ ((x : ℝ) ^ ((1 : ℝ) / 3)) ^ (3 : ℕ) :=
-          pow_le_pow_left₀ (Nat.cast_nonneg _) h1 3
-      _ = (x : ℝ) := rpow_third_cube x
-  exact_mod_cast h2
-
 /-- `x < (cbrt x + 1)³`. -/
 private theorem lt_cbrt_add_one_cube (x : ℕ) : x < (cbrt x + 1) ^ 3 := by
   have h1 : (x : ℝ) ^ ((1 : ℝ) / 3) < (cbrt x : ℝ) + 1 := by
@@ -269,16 +248,6 @@ private theorem lt_cbrt_add_one_cube (x : ℕ) : x < (cbrt x + 1) ^ 3 := by
     rw [← rpow_third_cube x]
     exact pow_lt_pow_left₀ h1 (Real.rpow_nonneg (Nat.cast_nonneg x) _) (by norm_num)
   exact_mod_cast h2
-
-/-- `x ≤ (cbrt x)⁴` for `x ≥ 27` (the μ-side/co-divisor quartic cover). -/
-private theorem x_le_cbrt_pow4 {x : ℕ} (hx : 27 ≤ x) : x ≤ cbrt x ^ 4 := by
-  have hlt := lt_cbrt_add_one_cube x
-  have hc3 := cbrt_ge_three_of_le hx
-  have hstep : (cbrt x + 1) ^ 3 ≤ cbrt x ^ 4 := by
-    linarith only [hc3, mul_le_mul_of_nonneg_right hc3 (Nat.zero_le (cbrt x)),
-        mul_le_mul_of_nonneg_right hc3 (pow_nonneg (Nat.zero_le (cbrt x)) 2),
-        mul_le_mul_of_nonneg_right hc3 (pow_nonneg (Nat.zero_le (cbrt x)) 3)]
-  exact le_of_lt (lt_of_lt_of_le hlt hstep)
 
 /-- `2·x ≤ (cbrt x)⁴` for `x ≥ 64` (the relaxed-cap `2·N·M ≤ 2x` quartic cover).
 From `x < (cbrt x + 1)³` and `2·(cbrt x + 1)³ ≤ (cbrt x)⁴` (valid for `cbrt x ≥ 4`). -/

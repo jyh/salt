@@ -71,17 +71,7 @@ namespace Salt.MR
 
 open Salt.ExpSum
 
-/-! ## The complex-weight Abel identity
-
-`MinorArcCore.sum_Ico_telescope` is `private`, so the telescope is re-proved
-here (four lines) rather than cited. -/
-
-/-- Telescoping over `Ico`, at a complex-valued weight. -/
-private theorem sum_Ico_telescope_c (w : ℕ → ℂ) {M N : ℕ} (hMN : M ≤ N) :
-    ∑ i ∈ Finset.Ico M N, (w (i + 1) - w i) = w N - w M := by
-  induction N, hMN using Nat.le_induction with
-  | base => simp
-  | succ N hN ih => rw [Finset.sum_Ico_succ_top hN, ih]; ring
+/-! ## The complex-weight Abel identity -/
 
 /-- **Abel summation on `Ioc`, complex weight.**  With `S K = ∑_{M < m ≤ K} A m`,
 `∑_{M < m ≤ N} w(m) A(m) = w(N) S(N) − ∑_{M ≤ i < N} (w(i+1) − w(i)) S(i)`.

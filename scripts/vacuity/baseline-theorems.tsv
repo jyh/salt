@@ -4856,7 +4856,6 @@ tyHash	name
 1176417956	Salt.MR.a2Rows_of_capfree3_gk
 914361852	Salt.MR.a2Rows_of_capfree_L_gk
 4000965488	Salt.MR.a2Rows_of_capfree_gk
-1194475106	Salt.MR.a2_ball_into_rows
 1911745006	Salt.MR.a2_card_chars
 2482208510	Salt.MR.a2_level1_weigh
 115748910	Salt.MR.a2_row_cap_of_not_capFreeFloor
@@ -4869,7 +4868,6 @@ tyHash	name
 3770706374	Salt.MR.a2_term2_weigh
 1389168872	Salt.MR.a2_term3_ball_weigh
 374202161	Salt.MR.a2_term3_weigh
-910326461	Salt.MR.a2_term3_weigh_flat
 4243755366	Salt.MR.a2_term3_weigh_mr
 1829154174	Salt.MR.a2_term4_weigh
 827790791	Salt.MR.a2_weight_gates
@@ -9974,7 +9972,6 @@ tyHash	name
 2613662923	Salt.MR.sum_Ico_le_core_add_boundary
 2267419058	Salt.MR.sum_Ico_shortSum_sq_eq_integral
 3142157608	Salt.MR.sum_Ico_telescope
-540704190	Salt.MR.sum_Ico_telescope_c
 4135596758	Salt.MR.sum_Ioc_abel
 574715990	Salt.MR.sum_Ioc_abel_complex
 1558776531	Salt.MR.sum_Ioc_abel_complex_const
@@ -10734,7 +10731,6 @@ tyHash	name
 2362986430	Salt.Maynard.card_sq_units_le_sqBound
 4172086295	Salt.Maynard.cast_div_ge
 3891578377	Salt.Maynard.cbrt_ge_four_of_le
-3874314598	Salt.Maynard.cbrt_ge_three_of_le
 514827101	Salt.Maynard.cheb_variance
 4038255604	Salt.Maynard.classDeg_discharge
 294200026	Salt.Maynard.classDeg_tau_le
@@ -11279,7 +11275,6 @@ tyHash	name
 682823728	Salt.Maynard.window_lambda_disc_le
 3684863979	Salt.Maynard.window_lambda_residue_eq
 1923998390	Salt.Maynard.window_psiAP_diff_SW
-578752446	Salt.Maynard.x_le_cbrt_pow4
 2870940270	Salt.Maynard.x_le_eight_cbrt_pow3
 623309075	Salt.Maynard.yTensor_abs_le_one
 159916317	Salt.Maynard.yTensor_nonneg

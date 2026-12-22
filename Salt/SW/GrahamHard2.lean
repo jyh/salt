@@ -515,12 +515,6 @@ theorem summable_moebius_sq_div_kappa_totient :
         zero_div, abs_zero]
       positivity
 
-/-- `Σ_n μ(n)²/(κ(n)φ(n))` converges, without the absolute value:
-`summable_moebius_sq_div_kappa_totient` through `Summable.of_abs`. -/
-private lemma summable_moebius_sq_div_kappa_totient' :
-    Summable (fun n : ℕ => (moebius n : ℝ) ^ 2 / (kappa n * (Nat.totient n : ℝ))) :=
-  summable_moebius_sq_div_kappa_totient.of_abs
-
 /-- **T7 (H6e's main term).** `(t/φ(t))·S_{μ²/(κφ)}(t) = c₀·κ(t)/t`.
 
 T5 at `f = μ²/(κφ)` (multiplicative on coprime pairs — the `(0, 1)` branch is `0 = 0` —
