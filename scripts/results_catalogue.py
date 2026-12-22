@@ -11,8 +11,10 @@ ledgers `Salt/*/All.lean` -- resolves each to its declaration site, and classifi
     statement-only    a Prop-valued def/abbrev/structure/class/inductive: STATES, proves nothing
     conditional       a theorem/lemma with an explicit/instance binder (or a top-level
                       premise of its conclusion) whose TYPE's head symbol -- walked through
-                      leading ∀ / → and through ∧ -- is a corpus-declared Prop-valued name
-    unconditional     a theorem/lemma with no such binder
+                      leading ∀ / → and through ∧ -- is a corpus-declared Prop-valued name, or one of
+                      mathlib's open conjectures in OPEN_CONSTS (`RiemannHypothesis`)
+    no-named-hypothesis  a theorem/lemma with no such binder. NOT "unconditional": it may still
+                      carry a premise written out in full (`2 ≤ q`, `∀ N, ∃ x, …`)
     unresolved        the audited name has no declaration site this parser can find
 
   OBJECT (one or more tags): from the declaration's PATH and from SYMBOLS in its statement,
@@ -52,7 +54,9 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join("docs", "CATALOGUE.md")
 COMMAND = "python3 scripts/results_catalogue.py"
 
-KINDS = ["unconditional", "conditional", "statement-only", "infrastructure", "unresolved"]
+# The word for a theorem with no named hypothesis (it was `unconditional`, which is false of a theorem that writes its premise out).
+PLAIN = "no-named-hypothesis"
+KINDS = [PLAIN, "conditional", "statement-only", "infrastructure", "unresolved"]
 OBJECTS = ["zeros", "sieves", "characters", "entropy", "exponential sums", "other"]
 
 # ---------------------------------------------------------------- the object map (DATA)
@@ -285,7 +289,7 @@ def heads(t: str) -> list[str]:
 def hyp_heads(t: str) -> list:
     """Binder heads WITH POLARITY: `(h, neg)`. A binder `¬ P …` or `P … → False` is a
     hypothesis on P at NEGATIVE polarity — reading its head as `Not`/`False` (the walk
-    before 2026-09-26) classed such results unconditional (31 audited names; found by
+    before 2026-09-26) classed such results as having no hypothesis (31 audited names; found by
     scripts/fulcrum_census.py)."""
     parts = arrow_parts(t)
     concl = strip_parens(parts[-1])
@@ -521,6 +525,10 @@ RFL_RE = re.compile(r"^(rfl|Iff\.rfl|Eq\.refl\b.*|by\s+(rfl|unfold\b.*|delta\b.*
                     re.S)
 
 
+# Open conjectures that mathlib states and this corpus takes as a binder: named hypotheses too (data).
+OPEN_CONSTS = ("RiemannHypothesis", "GeneralizedRiemannHypothesis")
+
+
 def classify(d, propdefs):
     """Returns (kind, hypothesis-name list, statement text used)."""
     bs, concl = split_decl(d)
@@ -552,11 +560,11 @@ def classify(d, propdefs):
     hyps = []
     for t in types:
         for h, neg in hyp_heads(t):
-            r = resolve(h, d.ns, d.opens, propdefs)
+            r = resolve(h, d.ns, d.opens, propdefs) or (h.rsplit(".", 1)[-1] if h.rsplit(".", 1)[-1] in OPEN_CONSTS else None)
             if r:
                 r = ("¬" + r) if neg else r
                 if r not in hyps: hyps.append(r)
-    return ("conditional" if hyps else "unconditional"), hyps
+    return ("conditional" if hyps else PLAIN), hyps
 
 
 def objects_for(path: str, stmt: str) -> list[str]:
@@ -768,6 +776,12 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
         L.append("| %s | %d | " % (k, len(ks)) + " | ".join(str(sum(1 for x in ks if o in x["objects"])) for o in OBJECTS) + " |")
     L.append("| **all** | %d | " % len(rows) + " | ".join(str(sum(1 for x in rows if o in x["objects"])) for o in OBJECTS) + " |")
     L.append("")
+    L.append("**`%s` does not mean unconditional.** It says that no binder NAMES a proposition of this corpus or an open "
+             "conjecture of mathlib. A premise written out in full does not count, and it can be the whole difficulty: "
+             "`Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at "
+             "arbitrarily large `x`, an open problem. Read the statement. Earlier versions of this page called "
+             "this kind `unconditional`." % PLAIN)
+    L.append("")
     L.append("## LIMITS — read these beside every count above")
     L.append("")
     L.append("- **Source-level parse, no elaboration.** Names, binders and types are read from comment-stripped "
@@ -779,9 +793,10 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
     L.append("- **The conditional test** is the binder's HEAD SYMBOL (walked through leading `∀`/`→` and through `∧`) "
              "resolved against the corpus Prop-valued set; premises `A → …` at the top of the conclusion count as "
              "binders. A binder `¬ P …` or `P … → False` is a hypothesis on P at NEGATIVE polarity, listed as "
-             "`¬P` (since 2026-09-26; before, 31 such results read as unconditional); a `¬ P` in a binder's own "
+             "`¬P` (since 2026-09-26; before, 31 such results read as having no hypothesis); a `¬ P` in a binder's own "
              "ANTECEDENT (`¬ P → Q`) is not walked — the hypothesis there is Q. A hypothesis whose head is a mathlib or infix Prop (`2 ≤ x`, `Tendsto …`, `Squarefree P`) "
-             "does not make a result conditional. The Prop-valued set is itself heuristic: `: Prop` / `: … → Prop` "
+             "does not make a result conditional, except mathlib's open conjectures on the script's `OPEN_CONSTS` list "
+             "(`RiemannHypothesis`). The Prop-valued set is itself heuristic: `: Prop` / `: … → Prop` "
              "ascriptions, structures/classes all of whose fields look Prop-shaped, and untyped defs whose body is "
              "`∀`/`∃`/relational, except a `∀` whose codomain is headed by a type former (`Finset`, `Set`, `ℕ`, … on "
              "the script's `TYPE_FORMERS` list): that is a family of data, not a Prop.")
@@ -794,7 +809,7 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
     L.append("- **A `def` whose type is a proposition** (not `Prop` itself) is classed as a theorem, by its binders.")
     L.append("- **A `%s%s` suffix after a name is O114's baseline, read as data, not this parser's reading.** A "
              "name whose path and written name are a line of `%s` carries the suffix of its class (%s): its real "
-             "constant is chosen after its variables, so `unconditional` says it has no hypothesis bundle and does "
+             "constant is chosen after its variables, so `no-named-hypothesis` says it has no hypothesis bundle and does "
              "NOT say its bound has content. The class is a reader's, assigned in that file; "
              "`scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's "
              "other classes (%s) are not marked. DISPLAY ONLY: the KIND, the section a name is listed in and every "
@@ -863,7 +878,7 @@ def load_repo():
 def generate():
     files, ledgers, digest = load_repo()
     rows, receipt = build(files, ledgers, load_free_baseline())
-    base = git("log", "-1", "--format=%h", "--", "Salt") or "unknown"
+    base = git("log", "-1", "--abbrev=8", "--format=%h", "--", "Salt") or "unknown"
     return render(rows, receipt, base, digest), rows, receipt
 
 
@@ -905,6 +920,8 @@ theorem ident_rfl (n : ℕ) : weight n = (n : ℝ) := rfl
 theorem uncond_typefam (U : TypeFam) : True := trivial
 theorem cond_forallhyp (h : ForallHyp) : True := trivial
 theorem cond_forallopaque (h : ForallOpaque) : True := trivial
+theorem cond_rh (hRH : RiemannHypothesis) : True := trivial
+theorem cond_notrh (h : ¬ RiemannHypothesis) : True := trivial
 theorem free_c (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat.cast_nonneg n, le_rfl⟩
 theorem free_k (h : SWHyp 2) (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat.cast_nonneg n, le_rfl⟩
 theorem free_o (n : ℕ) : ∃ c : ℝ, 0 < c ∧ c * 0 ≤ (n : ℝ) := ⟨1, one_pos, by simp⟩
@@ -924,13 +941,14 @@ import Salt.Fx.Main
 #audit_axioms Salt.Fx.cond_neg Salt.Fx.cond_negfalse
 #audit_axioms Salt.Fx.TypeFam Salt.Fx.ForallHyp Salt.Fx.uncond_typefam Salt.Fx.cond_forallhyp
 #audit_axioms Salt.Fx.ForallOpaque Salt.Fx.cond_forallopaque
+#audit_axioms Salt.Fx.cond_rh Salt.Fx.cond_notrh
 #audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_o
 namespace Salt.Fx
 #print axioms cond_simple
 end Salt.Fx
 ''',
     # O114's free-constant baseline for the fixture (check_fixture takes it out before the corpus is indexed):
-    # a `free` line on an unconditional name, an `unread` line on a conditional one, a class that is not marked,
+    # a `free` line on a name with no named hypothesis, an `unread` line on a conditional one, a class that is not marked,
     # a marked theorem that is not audited, and a line whose declaration is not in the corpus.
     fc.BASELINE: "".join(ln + "\n" for ln in (
         "# fixture",
@@ -946,16 +964,18 @@ EXPECT = {
     "Salt.Fx.ident_rfl": "infrastructure",
     "Salt.Fx.cond_simple": "conditional", "Salt.Fx.cond_forall": "conditional",
     "Salt.Fx.cond_bundle": "conditional", "Salt.Fx.cond_premise": "conditional",
-    "Salt.Fx.uncond_named": "unconditional", "Salt.Fx.uncond_plain": "unconditional",
+    "Salt.Fx.uncond_named": PLAIN, "Salt.Fx.uncond_plain": PLAIN,
     "Salt.Fx.missing_name": "unresolved",
     "Salt.Fx.cond_neg": "conditional", "Salt.Fx.cond_negfalse": "conditional",
     # a `∀` family of DATA is not a Prop (D4); a `∀` of Props is
     "Salt.Fx.TypeFam": "infrastructure", "Salt.Fx.ForallHyp": "statement-only",
-    "Salt.Fx.uncond_typefam": "unconditional", "Salt.Fx.cond_forallhyp": "conditional",
+    "Salt.Fx.uncond_typefam": PLAIN, "Salt.Fx.cond_forallhyp": "conditional",
     # in the Prop set by the `∀` arm alone (its codomain head is not Prop-shaped to item 1): F2
     "Salt.Fx.ForallOpaque": "statement-only", "Salt.Fx.cond_forallopaque": "conditional",
     # the free-constant mark changes no KIND: marked or not, a name is classed by its binders
-    "Salt.Fx.free_c": "unconditional", "Salt.Fx.free_k": "conditional", "Salt.Fx.free_o": "unconditional",
+    "Salt.Fx.free_c": PLAIN, "Salt.Fx.free_k": "conditional", "Salt.Fx.free_o": PLAIN,
+    # an open conjecture of mathlib is a named hypothesis
+    "Salt.Fx.cond_rh": "conditional", "Salt.Fx.cond_notrh": "conditional",
 }
 # the free-constant mark (O114): audited name -> baseline class, for the marked classes only
 EXPECT_FREE = {"Salt.Fx.free_c": "free", "Salt.Fx.free_k": "unread"}
@@ -964,13 +984,14 @@ EXPECT_FREE_PAGE = [
     "| `Salt.Fx.free_k` ·free-constant-unread | Salt/Fx/Main.lean:",
     "| `Salt.Fx.free_o` | Salt/Fx/Main.lean:",                     # a class that is not marked: the bare name
     "4 lines of a marked class (`free`, `unread`) · declarations matched: 3 · lines matching no indexed declaration: 1 · "
-    "audited names carrying the mark below: 2 (unconditional 1, conditional 1).",
+    "audited names carrying the mark below: 2 (no-named-hypothesis 1, conditional 1).",
 ]
 EXPECT_HYPS = {"Salt.Fx.cond_simple": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_forall": ["Salt.Fx.SWHyp"],
                "Salt.Fx.cond_bundle": ["Salt.Fx.Bundle"], "Salt.Fx.cond_premise": ["Salt.Fx.PairHyp"],
                "Salt.Fx.cond_neg": ["¬Salt.Fx.SWHyp"], "Salt.Fx.cond_negfalse": ["¬Salt.Fx.SWHyp"],
                "Salt.Fx.uncond_typefam": [], "Salt.Fx.cond_forallhyp": ["Salt.Fx.ForallHyp"],
-               "Salt.Fx.cond_forallopaque": ["Salt.Fx.ForallOpaque"]}
+               "Salt.Fx.cond_forallopaque": ["Salt.Fx.ForallOpaque"],
+               "Salt.Fx.cond_rh": ["RiemannHypothesis"], "Salt.Fx.cond_notrh": ["¬RiemannHypothesis"]}
 
 
 def check_fixture(fx) -> list[str]:
@@ -992,7 +1013,7 @@ def check_fixture(fx) -> list[str]:
         if n in got and got[n]["hyps"] != hs: errs.append("%s: hyps %s, want %s" % (n, got[n]["hyps"], hs))
     extra = set(got) - set(EXPECT)
     if extra: errs.append("unexpected names %s" % sorted(extra))
-    if rc["parsed"] != 26 or rc["distinct"] != 25 or rc["repeats"] != 1:
+    if rc["parsed"] != 28 or rc["distinct"] != 27 or rc["repeats"] != 1:
         errs.append("receipt %s" % {k: rc[k] for k in ("parsed", "distinct", "repeats")})
     if got.get("Salt.Fx.cond_simple", {}).get("line") != 6: errs.append("cond_simple line %s" %
                                                                          got.get("Salt.Fx.cond_simple", {}).get("line"))
@@ -1015,8 +1036,12 @@ MUTANTS = [
      "1 ≤ q → SWHyp q", "1 ≤ q → q ≤ q"),
     ("conditional arm (premise): cond_premise premise dropped", "Salt/Fx/Main.lean",
      "PairHyp 1 2 → True := fun _ => trivial", "True := trivial"),
-    ("unconditional arm: uncond_named gains a corpus hypothesis", "Salt/Fx/Main.lean",
+    ("no-named-hypothesis arm: uncond_named gains a corpus hypothesis", "Salt/Fx/Main.lean",
      "(hSW : 2 ≤ 3)", "(hSW : SWHyp 3)"),
+    ("open-conjecture arm: cond_rh's binder becomes a name mathlib does not leave open", "Salt/Fx/Main.lean",
+     "(hRH : RiemannHypothesis)", "(hRH : Zorp)"),
+    ("open-conjecture arm (¬): cond_notrh loses its negation", "Salt/Fx/Main.lean",
+     "(h : ¬ RiemannHypothesis)", "(h : RiemannHypothesis)"),
     ("negative-polarity arm (¬): cond_neg's negated head becomes infix", "Salt/Fx/Main.lean",
      "(h : ¬ SWHyp 4)", "(h : ¬ 4 ≤ 5)"),
     ("negative-polarity arm (→ False): cond_negfalse's False becomes True", "Salt/Fx/Main.lean",
