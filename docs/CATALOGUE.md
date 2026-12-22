@@ -11,28 +11,30 @@
 
 Declarations indexed across the tree: 24907 · corpus Prop-valued names (the hypothesis universe): 704.
 
-Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 46 (unconditional 44, conditional 2).
+Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 46 (no-named-hypothesis 44, conditional 2).
 
 ## KIND × OBJECT (counts; a name with several objects counts once in each object column)
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| unconditional | 6813 | 296 | 2095 | 4640 | 376 | 425 | 47 |
-| conditional | 1654 | 26 | 215 | 1425 | 103 | 24 | 23 |
+| no-named-hypothesis | 6809 | 296 | 2095 | 4640 | 376 | 425 | 43 |
+| conditional | 1658 | 26 | 215 | 1425 | 103 | 24 | 27 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 477 | 0 | 69 | 366 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
 | **all** | 9158 | 322 | 2384 | 6630 | 539 | 466 | 71 |
 
+**`no-named-hypothesis` does not mean unconditional.** It says that no binder NAMES a proposition of this corpus or an open conjecture of mathlib. A premise written out in full does not count, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. Read the statement. Earlier versions of this page called this kind `unconditional`.
+
 ## LIMITS — read these beside every count above
 
 - **Source-level parse, no elaboration.** Names, binders and types are read from comment-stripped source text. Anything produced by macros, `alias`, `to_additive`, `@[simps]`, or elaboration-time notation is invisible; section `variable`s are attached only when their name occurs in the statement or is `include`d; implicit `{}`/`⦃⦄` binders are NOT walked.
 - **Unresolved: 2.** A name the parser cannot find a declaration site for is listed in its own section, never dropped. Unresolved ≠ absent from Lean.
-- **The conditional test** is the binder's HEAD SYMBOL (walked through leading `∀`/`→` and through `∧`) resolved against the corpus Prop-valued set; premises `A → …` at the top of the conclusion count as binders. A binder `¬ P …` or `P … → False` is a hypothesis on P at NEGATIVE polarity, listed as `¬P` (since 2026-09-26; before, 31 such results read as unconditional); a `¬ P` in a binder's own ANTECEDENT (`¬ P → Q`) is not walked — the hypothesis there is Q. A hypothesis whose head is a mathlib or infix Prop (`2 ≤ x`, `Tendsto …`, `Squarefree P`) does not make a result conditional. The Prop-valued set is itself heuristic: `: Prop` / `: … → Prop` ascriptions, structures/classes all of whose fields look Prop-shaped, and untyped defs whose body is `∀`/`∃`/relational, except a `∀` whose codomain is headed by a type former (`Finset`, `Set`, `ℕ`, … on the script's `TYPE_FORMERS` list): that is a family of data, not a Prop.
+- **The conditional test** is the binder's HEAD SYMBOL (walked through leading `∀`/`→` and through `∧`) resolved against the corpus Prop-valued set; premises `A → …` at the top of the conclusion count as binders. A binder `¬ P …` or `P … → False` is a hypothesis on P at NEGATIVE polarity, listed as `¬P` (since 2026-09-26; before, 31 such results read as having no hypothesis); a `¬ P` in a binder's own ANTECEDENT (`¬ P → Q`) is not walked — the hypothesis there is Q. A hypothesis whose head is a mathlib or infix Prop (`2 ≤ x`, `Tendsto …`, `Squarefree P`) does not make a result conditional, except mathlib's open conjectures on the script's `OPEN_CONSTS` list (`RiemannHypothesis`). The Prop-valued set is itself heuristic: `: Prop` / `: … → Prop` ascriptions, structures/classes all of whose fields look Prop-shaped, and untyped defs whose body is `∀`/`∃`/relational, except a `∀` whose codomain is headed by a type former (`Finset`, `Set`, `ℕ`, … on the script's `TYPE_FORMERS` list): that is a family of data, not a Prop.
 - **Mixed data+Prop bundles are DATA.** A corpus structure carrying both data and Prop fields (e.g. `ChowlaRegime`, `HBForms`, `TruncSieve`) is not Prop-valued, so a binder of that type does NOT make a result conditional — the constraints inside a regime bundle are invisible to this column.
 - **The infrastructure split for theorems is a HEURISTIC:** a theorem/lemma whose conclusion is `=`/`↔` and whose proof is `rfl`, `Iff.rfl`, `Eq.refl …`, `by rfl`, `by unfold …`, `by delta …` or `by exact rfl`. Every other identity lemma is classed by its binders.
 - **A `def` whose type is a proposition** (not `Prop` itself) is classed as a theorem, by its binders.
-- **A `·free-constant` suffix after a name is O114's baseline, read as data, not this parser's reading.** A name whose path and written name are a line of `scripts/free_constants_baseline.tsv` carries the suffix of its class (`free`: `·free-constant`, `unread`: `·free-constant-unread`): its real constant is chosen after its variables, so `unconditional` says it has no hypothesis bundle and does NOT say its bound has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's other classes (`positivity`, `probe`, `ordinary`) are not marked. DISPLAY ONLY: the KIND, the section a name is listed in and every count on this page are unchanged. A baselined theorem that is not audited is not on this page; `docs/METHODS-CATALOGUE.md` lists every marked line.
+- **A `·free-constant` suffix after a name is O114's baseline, read as data, not this parser's reading.** A name whose path and written name are a line of `scripts/free_constants_baseline.tsv` carries the suffix of its class (`free`: `·free-constant`, `unread`: `·free-constant-unread`): its real constant is chosen after its variables, so `no-named-hypothesis` says it has no hypothesis bundle and does NOT say its bound has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's other classes (`positivity`, `probe`, `ordinary`) are not marked. DISPLAY ONLY: the KIND, the section a name is listed in and every count on this page are unchanged. A baselined theorem that is not audited is not on this page; `docs/METHODS-CATALOGUE.md` lists every marked line.
 - **The object map is a CHOICE**, reproduced verbatim below. `characters` includes multiplicative twists (`liouville`, `moebius`); symbol tags are plain substrings of the statement.
 
 <details><summary>Object map (data in the script)</summary>
@@ -224,6 +226,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.TwinBar.AffFullRangeAt` | 5 |
 | `Salt.TwinBar.LambdaSummatory` | 5 |
 | `¬Salt.Entropy.Chowla.logChowlaFailsAff` | 5 |
+| `RiemannHypothesis` | 4 |
 | `Salt.BrunLower.IsLowerMoebius` | 4 |
 | `Salt.Chen.Feasible` | 4 |
 | `Salt.Chen.StepHyp` | 4 |
@@ -494,7 +497,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `¬Salt.MR.WindowSmooth` | 1 |
 | `¬Salt.Parity.Completion` | 1 |
 
-## unconditional (6813)
+## no-named-hypothesis (6809)
 
 | name | file:line | objects |
 |---|---|---|
@@ -6098,12 +6101,8 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Parity.twinMass_oneWeight_unbounded_iff` | Salt/Parity/Z.lean:152 | sieves |
 | `Salt.Parity.oneWeight_mem` | Salt/Parity/Z.lean:463 | sieves |
 | `Salt.Parity.twinFree_mem` | Salt/Parity/Z.lean:621 | sieves |
-| `Salt.RH.cramerGap_three_of_RH` | Salt/RH/Cramer.lean:163 | other |
 | `Salt.RH.millerAlgebraic` | Salt/RH/MillerAlgebraic.lean:195 | other |
-| `Salt.RH.piLi2_three_of_RH` | Salt/RH/PiLi.lean:235 | other |
-| `Salt.RH.piLi2_two_of_RH` | Salt/RH/PiLi.lean:304 | other |
 | `Salt.RH.grhDirichlet_iff_primitive` | Salt/RH/Targets.lean:222 | other |
-| `Salt.RH.vonKochPsi_three_of_RH` | Salt/RH/VonKochFinal.lean:271 | other |
 | `Salt.SW.norm_logDeriv_sub_sum_of_blaschke` | Salt/SW/BCBound.lean:153 | sieves |
 | `Salt.SW.LFunction_norm_logDeriv_sub_sum` | Salt/SW/BCBound.lean:357 | sieves, characters |
 | `Salt.SW.neg_re_logDeriv_le` | Salt/SW/BCBound.lean:403 | sieves |
@@ -7312,7 +7311,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Weil.stepanov_one_sided_card_le` | Salt/Weil/StepanovSolve.lean:254 | exponential sums |
 | `Salt.Weil.weil_stepanov` | Salt/Weil/WeilStepanov.lean:77 | exponential sums |
 
-## conditional (1654)
+## conditional (1658)
 
 | name | file:line | objects | hypotheses |
 |---|---|---|---|
@@ -8894,6 +8893,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Parity.TPC_implies_Z` | Salt/Parity/Z.lean:219 | sieves | `TwinPrimeConjecture` |
 | `Salt.Parity.sufficient_true_not_parityInv` | Salt/Parity/Z.lean:681 | sieves | `Salt.Parity.TwinSufficient` |
 | `Salt.Parity.Z_implies_TPC` | Salt/Parity/Z.lean:696 | sieves | `Salt.Parity.Z` |
+| `Salt.RH.cramerGap_three_of_RH` | Salt/RH/Cramer.lean:163 | other | `RiemannHypothesis` |
 | `Salt.RH.smallNonMemberLog_six_of_GRH` | Salt/RH/GRHMiller.lean:136 | other | `Salt.RH.GRHDirichlet` |
 | `Salt.RH.deterministicMRLog_six_of_GRH` | Salt/RH/GRHMiller.lean:255 | other | `Salt.RH.GRHDirichlet` |
 | `Salt.RH.smallNonMemberLog_three_of_GRH` | Salt/RH/GRHMiller.lean:284 | other | `Salt.RH.GRHDirichlet` |
@@ -8902,9 +8902,12 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.RH.psiTwist_le_fine_of_GRH` | Salt/RH/GRHPsi.lean:447 | characters | `Salt.RH.GRHDirichlet` |
 | `Salt.RH.psiTwist_le_of_GRH` | Salt/RH/GRHPsi.lean:553 | characters | `Salt.RH.GRHDirichlet` |
 | `Salt.RH.deterministicMR_of_smallNonMember` | Salt/RH/MillerRabin.lean:21 | other | `Salt.RH.SmallNonMember` |
+| `Salt.RH.piLi2_three_of_RH` | Salt/RH/PiLi.lean:235 | other | `RiemannHypothesis` |
+| `Salt.RH.piLi2_two_of_RH` | Salt/RH/PiLi.lean:304 | other | `RiemannHypothesis` |
 | `Salt.RH.sevenEighths_of_GRH` | Salt/RH/SevenEighths.lean:36 | other | `Salt.RH.GRHDirichlet` |
 | `Salt.RH.noSiegelZeros_of_GRH` | Salt/RH/SevenEighths.lean:45 | other | `Salt.RH.GRHDirichlet` |
 | `Salt.RH.riemannHypothesis_of_GRHDirichlet` | Salt/RH/Targets.lean:201 | other | `Salt.RH.GRHDirichlet` |
+| `Salt.RH.vonKochPsi_three_of_RH` | Salt/RH/VonKochFinal.lean:271 | other | `RiemannHypothesis` |
 | `Salt.SW.estermannPositivity_of_interface` | Salt/SW/Estermann.lean:288 | sieves | `Salt.SW.EstermannInterface` |
 | `Salt.SW.bounded_gaps_of_standoff` | Salt/SW/GapsStandoff.lean:33 | sieves | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.SW.card_system_le_rpow` | Salt/SW/JutilaRatio.lean:347 | sieves, characters | `Salt.SW.WellSpacedAt` |
