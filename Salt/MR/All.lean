@@ -7997,7 +7997,7 @@ monotonicity argument; it has to be exported from the leaves.
 conjunct through `NumeralKq`'s six `_bounded` pass-throughs; §4 through `RegisterCompose`'s
 three `∀K`-hoisted twins, where `s15_…_khoist_csfree` SPENDS the rider at
 `s16_capGate_supply_L_gk_sharpT0` — the arrow leaves the statement there — and the flat
-terminal `…_cqhoist_csfree` forwards the hypothesis-free shape.
+terminal `…_cqhoist_csfree` forwards the shape without that rider (`hband` and others stay).
 
 ⟦THE DELIVERABLE⟧ `logChowla2_ineffective_v6_csarm` = `v6` verbatim with the `cs` arrow GONE:
 **four** inner riders, not five (`T₀`-sharp, `Ks`, `XCeilRiderStrict`, the `K_vt` cushion);
@@ -9576,7 +9576,7 @@ re-proved locally, as `S16UniformLH` re-proves `flatRootCapH_arc` as `flatRootCa
 conditional's `g`-substitution, and H2a word 4's `xceil_arm_split_h` is exactly the statement
 that the thinned margin `H₊/(250000·h²)` still covers the arm's `log h` and the split's `log 2`.
 
-⛔ NOT here: blocks T (hops 4/5/6 and `logChowla2_v7_rated_h`, the hypothesis-free headline) and
+⛔ NOT here: blocks T (hops 4/5/6 and `logChowla2_v7_rated_h`, the headline, no open premise) and
 E (the `ε` seam).  Nothing bears on twin primes: every `h` object is conditional exactly where
 its `h = 1` twin is. -/
 #audit_axioms Salt.MR.m4_hrowsSlot_at_door_zero'H_L_gk_ceiling
@@ -9661,7 +9661,7 @@ into their cap-9 twins, noted in place in `S16ComposeLH.lean`; their rows leave 
 
 /-! ⟦BLOCK E — THE `ε` SEAM CLOSED, AND THE PRIZE⟧ (`HDoorSupply` §6–§8 re-spelled in place,
 `Salt/MR/V7RatedH.lean` NEW, 2026-09-02, math — wave H3 block E).  **`logChowla2_v7_rated_h`
-stands: H3's hypothesis-free headline at every `h` with `log h ≤ 7`.**
+stands: H3's headline, with no open premise, at every `h ≥ 1` with `log h ≤ 7`.**
 
 (2026-10-03: the XY debt lane's family 38 re-pointed the prize's two supplier calls — the rated
 supply and the base-scale cap — to their cap-9 twins in `V7RatedH`, its statement unchanged, and

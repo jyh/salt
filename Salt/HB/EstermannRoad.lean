@@ -7,7 +7,7 @@ import Salt.HB.RealPrimStructure
 import Salt.Weil.EstermannTwoAdic
 
 /-!
-# The road-modulus close — Estermann (7.1) with EVERY hypothesis discharged
+# The road-modulus close — Estermann (7.1), the bound on `v₂(q)` discharged by primitivity
 
 `Salt.Weil.EstermannTwoAdic` removes the 2-adic factor from the composite Estermann bound
 under `v₂(k) ≤ 8`, and at the §5 road modulus `k = D·δ₁·w₁` that reduces to two valuation
@@ -57,7 +57,7 @@ theorem factorization_two_le_three_of_isPrimitive {q : ℕ} [NeZero q]
   omega
 
 open Salt.Weil in
-/-- **D7 — THE FULLY DISCHARGED CLOSE.**  Heath-Brown (7.1) on the road modulus
+/-- **D7 — THE CLOSE, ITS `q` SIDE DISCHARGED.**  Heath-Brown (7.1) on the road modulus
 `k = roadModulus α₂ q · δ₁ · w₁`, with **no 2-adic factor** and with the `q`-side valuation
 hypothesis replaced by the road's own primitivity hypothesis on `χ`. -/
 theorem norm_kloosterman_estermann_road_of_isPrimitive {α₂ q δ₁ w₁ α : ℕ}

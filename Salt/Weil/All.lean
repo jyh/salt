@@ -249,8 +249,8 @@ open Salt.Tactic in
 🔑 **The finding is that the row was mispriced, and by how much.**  With `Δ = (α₂,q)`, HB's
 `D = α₂ q Δ^{−1}` **is** `Nat.lcm α₂ q` — mathlib's `Nat.lcm` is defined by that very expression,
 so `roadModulus_eq_lcm` is `rfl`.  Hence `q ∣ D` is `Nat.dvd_lcm_right`, `q ∣ k = D·δ₁·w₁` is one
-`mul_right`, and **every row here is hypothesis-free**: no nonvanishing, no coprimality, nothing
-on `α₂`, `q`, `δ₁`, `w₁`.  A row that read *GENUINELY OPEN* — a price for an unknown — is class
+`mul_right`, and **the first four rows here ask nothing** of `α₂`, `q`, `δ₁`, `w₁` (the two 2-adic
+rows ask more).  A row that read *GENUINELY OPEN* — a price for an unknown — is class
 `A`.  `roadModulus` also **pins the overloaded `D`**: `hb1983-notes.md:975` records the collision
 with §2's Rosser sieve level `D = q^{1/3}`, and this name is only ever the §5 one. -/
 open Salt.Tactic in

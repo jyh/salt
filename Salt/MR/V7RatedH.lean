@@ -25,7 +25,7 @@ headline:
   (2026-10-03, the XY debt lane's family 38: the prize's two calls at §2's and §3's cap-7 terminals
   go to their cap-9 twins, ⟦β W2 F3⟧ below; §2's terminal no longer gates the prize, and §3's route
   closes the headline through its cap-9 twin, which still reads §3's pages.)
-* §4 **`logChowla2_v7_rated_h`**, the hypothesis-free headline at every `h` with `log h ≤ 7`.
+* §4 **`logChowla2_v7_rated_h`**, the headline with no open premise, at `1 ≤ h`, `log h ≤ 7`.
 
 ⭐ **WHY THE PORT IS CHEAP AND THE STATEMENT IS NOT.**  The inflation touches exactly two
 conjuncts of the socket — the fifth (`q ≤ h·arcDen 12 H`) and the eleventh

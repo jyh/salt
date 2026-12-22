@@ -1429,7 +1429,7 @@ theorem compatFrontier_holds (k₀ : ℕ) (hk3072 : 3072 ≤ k₀) (hlogk : 300 
 
 omit [Salt.Maynard.TupleChoice] in
 /-- **The Maynard capstone.** `bounded_gaps_from_eh_complete : BoundedGapsFromEH`,
-unconditional (no residual hypotheses): `bounded_gaps_from_eh_final` fed with the
+conditional on `EH (1/2)` and on nothing else: `bounded_gaps_from_eh_final` fed with the
 now-proved `CompatFrontier` atom for every regime tuple width. -/
 theorem bounded_gaps_from_eh_complete : BoundedGapsFromEH :=
   bounded_gaps_from_eh_final (fun k₀ hk hlogk => compatFrontier_holds k₀ hk hlogk)

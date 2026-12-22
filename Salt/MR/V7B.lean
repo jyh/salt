@@ -622,7 +622,7 @@ open scoped BigOperators
 Hops 7–8 carry the conjunct through `RegisterCompose`'s `∀K`-hoisted twins.  Hop 9 is where
 the rider is SPENT: `s16_capGate_supply_L_gk_sharpT0`'s `hcs` argument is fed the carried
 conjunct instead of an antecedent, so `Real.exp (-100) ≤ cs` leaves the statement.  Hop 10
-forwards the now-hypothesis-free shape through the flat terminal — **this is the declaration a
+forwards the shape, now without that rider, through the flat terminal — **this is the declaration a
 `v7` mint reads in place of
 `logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist`.**
 
