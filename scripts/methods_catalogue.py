@@ -751,7 +751,9 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("")
     n_open = [P for P in st if st[P] == "OPEN"]
     L.append("**OPEN is a word about this parser.** It found no theorem that gives the Prop, at its own arguments or under "
-             "an `∃`, outside the INHABITANT files (LIMITS). It does not say that the Prop is false, or that nothing is known: %d of the %d "
+             "an `∃`, outside the INHABITANT files (LIMITS). It does not say that the Prop is false, or that nothing is known. It does not put a "
+             "reduction together with a proved premise: `WinFrontierMW` reads OPEN, and `gaps_le_twelve` obtains it at one large "
+             "cutoff from `winSlackM_ev` and `winFrontierMW_of`. And %d of the %d "
              "OPEN Props have a witness in the tables below, most of them O114's inhabitants."
              % (sum(1 for P in n_open if B["witness"].get(P)), len(n_open)))
     L.append("")
@@ -1063,6 +1065,7 @@ def HRHEx (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 12
 def HTyped (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 13
 def HTypedP (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 14
 def HBeside (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 15
+def HRefuted (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + y < n
 def HStructG (q : ℕ) (A : Finset ℕ) : Prop :=
   ∀ n ∈ A, n ≠ 1 ∧ Nat.Coprime n q
 end Salt.Fx
@@ -1112,6 +1115,7 @@ theorem condex_ex (h : HOpen) : ∃ c : ℕ, HCondEx c := ⟨0, fun x => ⟨x + 
 theorem condex_at (h : HOpen) : HCondEx 0 := fun x => ⟨x + 1, by omega⟩
 theorem rhex_ex (hRH : RiemannHypothesis) : ∃ c : ℕ, HRHEx c := ⟨0, fun x => ⟨x + 1, by omega⟩⟩
 theorem loose_neg (n : ℕ) : n = n ∧ ¬ ∃ y, y < n ∧ HLoose y := ⟨rfl, fun ⟨y, h, _⟩ => by omega⟩
+theorem refutes_all : ¬ ∀ n, 1 ≤ n → HRefuted n := fun h => by obtain ⟨y, hy⟩ := h 1 le_rfl 1; omega
 theorem eqconj_holds (n : ℕ) : fxw n = n ∧ HEqConj n := ⟨rfl, fun x => ⟨x + 1, by omega⟩⟩
 theorem conj_holds : HConj ∧ 1 ≤ 2 := ⟨fun x => rfl, by norm_num⟩
 theorem iff_only : HIff ↔ True := by simp [HIff]
@@ -1190,6 +1194,8 @@ EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HPt": "DISCHARGED",
                  "Salt.Fx.HBeside": "DISCHARGED",
                  # given under an `∃` from a named hypothesis, or from RiemannHypothesis alone: OPEN
                  "Salt.Fx.HCondEx": "OPEN", "Salt.Fx.HRHEx": "OPEN",
+                 # OPEN: its one theorem refutes `∀ n, 1 ≤ n → HRefuted n`, and shows HRefuted nowhere
+                 "Salt.Fx.HRefuted": "OPEN",
                  # GUARDED before STRUCTURAL: HStruct's body, with a producer at one argument
                  "Salt.Fx.HStructG": "GUARDED"}
 # the payoff table counts the GUARDED and the AT-SOME-PARAMETER Props that hang on an audited result (HStructG by top_f, HScope by top_g)
@@ -1308,6 +1314,7 @@ MUTANTS = [
      "deep_ex (n : ℕ) : n = n ∧ ∃ y, y = n ∧ HDeep y ∧ y ≤ n", "deep_ex (n : ℕ) : n = n ∧ n = n ∧ HDeep n", None),
     ("A negated binder conjunct: the ¬ ∃ dropped, its last conjunct made a producer", "Salt/Fx/Main.lean",
      "loose_neg (n : ℕ) : n = n ∧ ¬ ∃ y, y < n ∧ HLoose y", "loose_neg (n : ℕ) : n = n ∧ n < n ∧ HLoose n", None),
+    ("A refuted ∀: the ¬ before it dropped (GUARDED)", "Salt/Fx/Main.lean", "refutes_all : ¬ ∀ n,", "refutes_all : ∀ n,", None),
     ("A top-level ∨: the disjunction made its left side", "Salt/Fx/Main.lean",
      "loose_or (n : ℕ) : HLoose n ∧ True ∨ n = n", "loose_or (n : ℕ) : HLoose n ∧ True", None),
     ("A `=` conjunct: the conjunction made a disjunction", "Salt/Fx/Main.lean",
