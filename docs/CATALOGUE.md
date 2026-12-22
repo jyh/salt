@@ -11,7 +11,7 @@
 
 Declarations indexed across the tree: 24804 · corpus Prop-valued names (the hypothesis universe): 704.
 
-Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 39 (unconditional 38, conditional 1).
+Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 46 (unconditional 44, conditional 2).
 
 ## KIND × OBJECT (counts; a name with several objects counts once in each object column)
 
@@ -2165,7 +2165,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `Salt.HB.re_le_repulsionCeiling_of_ne` | Salt/HB/Lemma7EF.lean:673 | characters |
 | `Salt.HB.exists_repulsion_ceiling_of_ne` | Salt/HB/Lemma7EF.lean:708 | characters |
 | `Salt.HB.re_le_of_zeroFree_of_ne` | Salt/HB/Lemma7EF.lean:734 | characters |
-| `Salt.HB.psiDefect_norm_le_rangeA` | Salt/HB/Lemma7EF.lean:760 | characters |
+| `Salt.HB.psiDefect_norm_le_rangeA` ·free-constant | Salt/HB/Lemma7EF.lean:760 | characters |
 | `Salt.HB.two_le_efT0` | Salt/HB/Lemma7EF.lean:813 | characters |
 | `Salt.HB.efH_pos` | Salt/HB/Lemma7EF.lean:826 | characters |
 | `Salt.HB.psiDefect_norm_le_envelope` | Salt/HB/Lemma7EF.lean:854 | characters |
@@ -5018,7 +5018,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `Salt.MR.capeps_row_tail_h_14` | Salt/MR/S13CapGateLinearLH.lean:1587 | characters |
 | `Salt.MR.capfloor_lam_core_h_232` | Salt/MR/S13CapGateLinearLH.lean:1709 | characters |
 | `Salt.MR.capeps_row_p2_h_b9` | Salt/MR/S13CapGateLinearLH.lean:1828 | characters |
-| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling` | Salt/MR/S13CapGateLinearLH.lean:3234 | characters |
+| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling` ·free-constant | Salt/MR/S13CapGateLinearLH.lean:3234 | characters |
 | `Salt.MR.s13Delta0_ge` | Salt/MR/S13FramesA.lean:73 | characters |
 | `Salt.MR.s13M_log` | Salt/MR/S13FramesA.lean:87 | characters |
 | `Salt.MR.s13_b_floor_cert` | Salt/MR/S13FramesA.lean:102 | characters |
@@ -5096,15 +5096,15 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `Salt.MR.s16_audit_neglog_rho_le_wide_h` | Salt/MR/S16Budget.lean:1149 | characters |
 | `Salt.MR.s16_audit_neglog_rho_le_417_h` | Salt/MR/S16Budget.lean:1169 | characters |
 | `Salt.MR.flat_socket_uniform_ceiling` | Salt/MR/S16Compose.lean:194 | sieves, characters |
-| `Salt.MR.s15_crossing_supplied_L_gk_ceiling` | Salt/MR/S16Compose.lean:1068 | characters |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling` ·free-constant | Salt/MR/S16Compose.lean:1068 | characters |
 | `Salt.MR.logChowla2_ineffective_v3` | Salt/MR/S16Compose.lean:1194 | characters |
-| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0` | Salt/MR/S16ComposeLH.lean:2298 | characters |
+| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0` ·free-constant | Salt/MR/S16ComposeLH.lean:2298 | characters |
 | `Salt.MR.logChowla2_ineffective_v3_h` | Salt/MR/S16ComposeLH.lean:2430 | characters |
 | `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_b9` | Salt/MR/S16ComposeLH.lean:3161 | characters |
 | `Salt.MR.s16_bandLaneWinL_holdsU` | Salt/MR/S16ComposeV4.lean:103 | characters |
-| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0` | Salt/MR/S16ComposeV4.lean:724 | characters |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0` ·free-constant | Salt/MR/S16ComposeV4.lean:724 | characters |
 | `Salt.MR.logChowla2_ineffective_v4` | Salt/MR/S16ComposeV4.lean:895 | characters |
-| `Salt.MR.s15_crossing_supplied_L_gk` | Salt/MR/S16FlatFinal.lean:67 | characters |
+| `Salt.MR.s15_crossing_supplied_L_gk` ·free-constant | Salt/MR/S16FlatFinal.lean:67 | characters |
 | `Salt.MR.budgetAFlat_spend` | Salt/MR/S16FlatTerminal.lean:79 | characters |
 | `Salt.MR.flat_design_window_demand` | Salt/MR/S16FlatTerminal.lean:88 | characters |
 | `Salt.MR.flatHead_budget_pair` | Salt/MR/S16FlatTerminal.lean:109 | characters |
@@ -8821,7 +8821,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `Salt.MR.logChowla2_ineffective_v6_T0arm_of_sevenEighths` | Salt/MR/V6SiegelFree.lean:2116 | characters | `Salt.TwinBar.DirichletSevenEighths` |
 | `Salt.MR.m4_hcap_at_door_perBlock_L_gk_of_standoff` | Salt/MR/V6SiegelFree.lean:2148 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
 | `Salt.MR.m4_fuse_hcap_of_capWS_L_gk_of_standoff` | Salt/MR/V6SiegelFree.lean:2216 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.s15_crossing_supplied_L_gk_of_standoff` | Salt/MR/V6SiegelFree.lean:2267 | characters | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.MR.s15_crossing_supplied_L_gk_of_standoff` ·free-constant | Salt/MR/V6SiegelFree.lean:2267 | characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_of_standoff` | Salt/MR/V6SiegelFree.lean:2299 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedL` |
 | `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_of_sevenEighths` | Salt/MR/V6SiegelFree.lean:2361 | characters | `Salt.TwinBar.DirichletSevenEighths`, `Salt.MR.S16BandLaneCBoundedL` |
 | `Salt.MR.capfloor_floor4_sharp` | Salt/MR/V7A.lean:103 | characters | `Salt.MR.SocketBase` |

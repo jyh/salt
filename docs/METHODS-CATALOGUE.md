@@ -7,7 +7,7 @@
 
 Declarations indexed: 24804 · with a proof/definition body: 24804 · direct corpus references (edges): 91802 · audited results: 9156 · corpus Prop-valued names: 704.
 
-Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited results carrying the mark: 39 (unconditional 38, conditional 1) · marked names in a producers list: 0.
+Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited results carrying the mark: 46 (unconditional 44, conditional 2) · marked names in a producers list: 0.
 
 ## Hypothesis status (Deliverable A)
 
@@ -1198,7 +1198,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | Mertens / PNT-type | 1649 | 67 | 256 |
 | Selberg/Brun sieve | 4422 | 952 | 5711 |
 
-## Free-constant statements — O114's baseline, the marked classes (58)
+## Free-constant statements — O114's baseline, the marked classes (71)
 
 Every declaration that a line of `scripts/free_constants_baseline.tsv` of a marked class names, by path and name. Each is a theorem whose real constant is chosen after its variables (class `free`), or one the nested rule lists and no person has read yet (class `unread`). Read the statement before citing one as a bound.
 
@@ -1222,6 +1222,7 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.HB.S2_sub_S3_window` | free | — (not an audited result) | — | Salt/HB/StarWindow.lean:393 |
 | `Salt.HB.hstar_honestWindow` | free | — (not an audited result) | — | Salt/HB/StarWindow.lean:422 |
 | `Salt.HB.hstar_window` | free | unconditional·free-constant | 1 | Salt/HB/StarWindow.lean:288 |
+| `Salt.HB.psiDefect_norm_le_rangeA` | free | unconditional·free-constant | 0 | Salt/HB/Lemma7EF.lean:760 |
 | `Salt.MR.T1_head_supplied_joint` | free | unconditional·free-constant | 0 | Salt/MR/HExit.lean:1426 |
 | `Salt.MR.T1_head_wire` | free | unconditional·free-constant | 1 | Salt/MR/HExit.lean:899 |
 | `Salt.MR.crossKer_grade_decayed` | free | unconditional·free-constant | 0 | Salt/MR/HeadGrade.lean:2202 |
@@ -1229,6 +1230,8 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.MR.crossKer_width_sigma_pin` | free | unconditional·free-constant | 0 | Salt/MR/WidthGrade.lean:1262 |
 | `Salt.MR.dist_split_A4_N2_final` | free | unconditional·free-constant | 0 | Salt/MR/DistWindow.lean:598 |
 | `Salt.MR.dist_split_A4_N2_windowed` | free | unconditional·free-constant | 1 | Salt/MR/DistWindow.lean:359 |
+| `Salt.MR.doorCapBundle_family_perBlock` | unread | — (not an audited result) | — | Salt/MR/S13FramesB.lean:1458 |
+| `Salt.MR.doorCapBundle_family_perBlock_gk` | unread | — (not an audited result) | — | Salt/MR/S13FramesB.lean:2437 |
 | `Salt.MR.head_second_moment_grade` | free | unconditional·free-constant | 1 | Salt/MR/HeadGrade.lean:1200 |
 | `Salt.MR.head_second_moment_grade_low` | free | unconditional·free-constant | 1 | Salt/MR/HeadGrade.lean:2053 |
 | `Salt.MR.head_second_moment_grade_low_width` | free | unconditional·free-constant | 0 | Salt/MR/WidthGrade.lean:265 |
@@ -1250,6 +1253,15 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.MR.prop21_unconditional_final` | free | unconditional·free-constant | 3 | Salt/MR/HExit.lean:624 |
 | `Salt.MR.rampSliverMass_bound_unconditional` | free | unconditional·free-constant | 4 | Salt/MR/ShortIntervalPsi.lean:600 |
 | `Salt.MR.ramp_sliver_bound` | free | unconditional·free-constant | 5 | Salt/MR/RampSliver.lean:138 |
+| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling` | free | unconditional·free-constant | 2 | Salt/MR/S13CapGateLinearLH.lean:3234 |
+| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0` | free | unconditional·free-constant | 1 | Salt/MR/S16ComposeLH.lean:2298 |
+| `Salt.MR.s15_crossing_supplied_L_gk` | free | unconditional·free-constant | 5 | Salt/MR/S16FlatFinal.lean:67 |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling` | free | unconditional·free-constant | 2 | Salt/MR/S16Compose.lean:1068 |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0` | free | unconditional·free-constant | 4 | Salt/MR/S16ComposeV4.lean:724 |
+| `Salt.MR.s15_crossing_supplied_L_gk_of_standoff` | free | conditional·free-constant | 2 | Salt/MR/V6SiegelFree.lean:2267 |
+| `Salt.MR.s15_crossing_supplied_bounded_gk` | free | — (not an audited result) | — | Salt/MR/S16Budget.lean:1372 |
+| `Salt.MR.s15_crossing_supplied_gk` | free | — (not an audited result) | — | Salt/MR/S16Budget.lean:697 |
+| `Salt.MR.s15_crossing_supplied_wide_gk` | free | — (not an audited result) | — | Salt/MR/S16Budget.lean:2279 |
 | `Salt.Maynard.S1_trivial_error_le'` | free | — (not an audited result) | — | Salt/Maynard/S1Bound.lean:332 |
 | `Salt.Maynard.S1_upper` | free | — (not an audited result) | — | Salt/Maynard/S1Bound.lean:345 |
 | `Salt.Maynard.S1_upperW` | free | — (not an audited result) | — | Salt/Maynard/S1Bound.lean:587 |
@@ -1258,6 +1270,7 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.Maynard.S1_upper_tensor` | free | — (not an audited result) | — | Salt/Maynard/Endgame.lean:36 |
 | `Salt.Maynard.abs_S2m_sub_compatMain_le_disc` | free | — (not an audited result) | — | Salt/Maynard/S2CompatEH.lean:149 |
 | `Salt.Maynard.abs_mainSum_le` | free | — (not an audited result) | — | Salt/Maynard/Lemma53.lean:572 |
+| `Salt.Maynard.htail_bound` | free | — (not an audited result) | — | Salt/Maynard/Lemma53.lean:784 |
 | `Salt.Maynard.lemma53` | free | — (not an audited result) | — | Salt/Maynard/Lemma53.lean:1099 |
 | `Salt.Maynard.lemma53_rel` | free | — (not an audited result) | — | Salt/Maynard/Lemma53Rel.lean:58 |
 | `Salt.Maynard.s2CompatFormM_ge_cheb` | free | — (not an audited result) | — | Salt/Maynard/Endgame.lean:234 |
