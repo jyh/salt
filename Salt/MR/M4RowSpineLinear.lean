@@ -358,7 +358,7 @@ theorem m4_second_road_L :
 block `calP (AdoorL M) (3072M) 1 = 2^{AdoorL M}` with `AdoorL M ≥ 2^18 = 262144` the gate
 `D₀ < 2^{AdoorL M}` is free by 261 974 bits — which is exactly why the truncation was worth
 testing. -/
-def truncD_L (δ₀ : ℝ) : ℕ := ⌈2 / Real.sqrt (truncBudget δ₀)⌉₊
+abbrev truncD_L (δ₀ : ℝ) : ℕ := truncD δ₀
 
 /-- `2/√(truncBudget δ₀) ≤ truncD_L δ₀`: `Nat.le_ceil`. Consumed by `truncD_admissible_L`,
 ⟦T-1⟧'s admissibility of the truncation ceiling. -/

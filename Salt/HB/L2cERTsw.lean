@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 -/
 import Salt.HB.L2cER
+import Salt.HB.L2cELT2
 import Salt.Tactic.ExpLogNum
 
 /-!
@@ -65,8 +66,7 @@ variable {q : ℕ}
     block* when `m = p^e` with `p` prime, `p ≤ Zz z`, `e ≥ 2`, and `z^{1/4} < m` — the
     small-base squarefull corner that cannot fit the `J2` row and belongs to the junk row
     (`ER_wJunk_bound`).  Family-prefixed local predicate (single-writer name law). -/
-def ERTswJunkBlock (z m : ℕ) : Prop :=
-  ∃ p e : ℕ, p.Prime ∧ p ≤ Zz z ∧ 2 ≤ e ∧ m = p ^ e ∧ (z : ℝ) ^ ((1 : ℝ) / 4) < (m : ℝ)
+abbrev ERTswJunkBlock (z m : ℕ) : Prop := T2JunkBlock z m
 
 /-- **The `E_R` T-sw' (swap) family predicate.**  On a window element `n`: `n` is prime
     (the `E_R` prime part), the `χ=−1` block `w := (n+2)₋` is a prime power with `w < z`

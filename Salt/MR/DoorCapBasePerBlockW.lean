@@ -604,7 +604,7 @@ private lemma capw_L_of_L_gk {Cq cs T₀ Kq Ks : ℝ} {M Nd q Xd P Q : ℕ} {Mr 
     DoorCapBasePerBlock_L Cq cs T₀ Kq Ks M Nd q Xd P Q Mr Jb (doorCoeffU_L M) cf
       Tann VJ V Lr η εd εr Rbd CR KS E EP2 := by
   have hb : doorCoeffU_L_gk 0 M = doorCoeffU_L M := by
-    unfold doorCoeffU_L_gk doorCoeffU_L; rw [s13GK_zero]
+    unfold doorCoeffU_L_gk doorCoeffU_L doorSievedCoeff_L_gk doorSievedCoeff_L; rw [s13GK_zero]
   rw [hb] at h
   obtain ⟨f01, f02, f03, f04, f05, f06, f07, f08, f09, f10, f11, f12, f13, f14, f15, f16, f17,
     f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, f32, f33, f34, f35,

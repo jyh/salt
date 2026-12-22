@@ -29,8 +29,8 @@ variable [Salt.Maynard.TupleChoice]
 
 /-- The bilinear form `Σ_{p, q ∈ F} p₂ q₂·ker(p₁, q₁)` of a polynomial's coefficient list
 against a kernel on exponent vectors; the local replica of `FstarNorm`'s private `biQuad`. -/
-private def biQuadP (ker : (Fin 5 → ℕ) → (Fin 5 → ℕ) → ℚ) (F : Poly) : ℚ :=
-  (F.map (fun p => (F.map (fun q => p.2 * q.2 * ker p.1 q.1)).sum)).sum
+private abbrev biQuadP (ker : (Fin 5 → ℕ) → (Fin 5 → ℕ) → ℚ) (F : Poly) : ℚ :=
+  biQuad ker F
 
 /-- `Jcal m F` is `biQuadP` at the kernel `JD · · m` (`rfl`). -/
 private lemma Jcal_eq_biQuadP (m : Fin 5) (F : Poly) :
@@ -40,7 +40,7 @@ private lemma Jcal_eq_biQuadP (m : Fin 5) (F : Poly) :
 factor out (`List.sum_map_mul_left`). -/
 private lemma biQuadP_scale (ker : (Fin 5 → ℕ) → (Fin 5 → ℕ) → ℚ) (F : Poly) (c : ℚ) :
     biQuadP ker (F.map (fun m => (m.1, m.2 * c))) = c ^ 2 * biQuadP ker F := by
-  unfold biQuadP
+  unfold biQuadP biQuad
   rw [List.map_map, ← List.sum_map_mul_left]
   refine congrArg List.sum (List.map_congr_left fun p _ => ?_)
   dsimp only [Function.comp]

@@ -55,8 +55,8 @@ there) rather than re-run the 3136-monomial `norm_num`. -/
 
 /-- The bilinear form `Σ_{p, q ∈ F} p₂ q₂·ker(p₁, q₁)` of a polynomial's coefficient list
 against a kernel on exponent vectors; the local replica of `FstarNorm`'s private `biQuad`. -/
-private def biQuadW (ker : (Fin 5 → ℕ) → (Fin 5 → ℕ) → ℚ) (F : Poly) : ℚ :=
-  (F.map (fun p => (F.map (fun q => p.2 * q.2 * ker p.1 q.1)).sum)).sum
+private abbrev biQuadW (ker : (Fin 5 → ℕ) → (Fin 5 → ℕ) → ℚ) (F : Poly) : ℚ :=
+  biQuad ker F
 
 /-- `Ical F` is `biQuadW` at the kernel `DInt (a + b)` (`rfl`). -/
 private lemma Ical_eq_biQuadW (F : Poly) : Ical F = biQuadW (fun a b => DInt (a + b)) F := rfl
@@ -69,7 +69,7 @@ private lemma Jcal_eq_biQuadW (m : Fin 5) (F : Poly) :
 factor out (`List.sum_map_mul_left`). -/
 private lemma biQuadW_scale (ker : (Fin 5 → ℕ) → (Fin 5 → ℕ) → ℚ) (F : Poly) (c : ℚ) :
     biQuadW ker (F.map (fun m => (m.1, m.2 * c))) = c ^ 2 * biQuadW ker F := by
-  unfold biQuadW
+  unfold biQuadW biQuad
   rw [List.map_map, ← List.sum_map_mul_left]
   refine congrArg List.sum (List.map_congr_left fun p _ => ?_)
   dsimp only [Function.comp]

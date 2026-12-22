@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 -/
 import Salt.MR.LandauL1
+import Salt.MR.LandauOdd
 import Salt.SW.EulerBridge
 import Salt.SW.Siegel
 
@@ -255,9 +256,7 @@ lemma primitiveCharacter_odd_iff {q : ℕ} [NeZero q] (χ : DirichletCharacter �
 real nonprincipal **odd** character.  This is the shape the Gauss-sum/functional-equation lane
 produces (`L(1,χ) ≥ π·q^{−3/2}` for odd real primitive `χ`); the even case has no elementary
 substitute (see `LandauL1`'s route verdict). -/
-def L1LowerEffectiveOdd (c A : ℝ) : Prop :=
-  ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 → χ ^ 2 = 1 → χ.Odd →
-    c / (q : ℝ) ^ A ≤ (DirichletCharacter.LFunction χ 1).re
+abbrev L1LowerEffectiveOdd (c A : ℝ) : Prop := L1LowerOddEffective c A
 
 /-- **The odd descent.**  The same bridge as `L1LowerEffective_descend`, with the parity side
 condition threaded through `primitiveCharacter_odd_iff`: an ODD-primitive production at grade
