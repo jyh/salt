@@ -422,8 +422,8 @@ under the `g`-rider; and the endpoint ceiling `loglog H₊ ≤ 2·e^{1.6A}` the 
 gives), plus the terminal's own `ε ≥ 1/500`, the base-scale cap holds at `K = KlevF A`.
 
 This is what CAP-SCOPE's verdict asked for: the cap is FALSE at `K = 32000000` and TRUE at
-`K = KlevF A`, and the two are separated by exactly the coefficient comparison
-`2 < kcap·log 2`. -/
+`K = KlevF A`, where the coefficient comparison `2 < kcap·log 2` is what the raised lever
+needs. -/
 theorem s16_baseScaleCap96_L_at_klevF {A : ℝ} (hA : 26 ≤ A) {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M) (heps500 : (1 : ℚ) / 500 ≤ R.eps)
     (hx : Real.log ((R.x : ℕ) : ℝ) ≤ 31 / (R.eps : ℝ) * ((R.Hhi : ℕ) : ℝ))
