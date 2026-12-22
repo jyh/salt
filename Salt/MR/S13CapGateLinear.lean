@@ -248,8 +248,8 @@ theorem s13_doorCapErrWS_perBlock_L_gk (K : ℕ) {Cq cs T₀ Kq Ks C : ℝ} {M N
       tail := ?_
       E_ge := ?_ }
   · -- ⟦the tail, WIRED at the band⟧
-    exact hband P Q Nd (2 * Nd) (winCutH Nd (doorCoeffU_L_gk K M)) hP2 hg.P_le_Q hNd
-      hg.Q_hundred hg.band_product (fun n => G2Scaffold.norm_doorRowDatumU_le_one_L_gk K M Nd n) hasupp
+    exact hband P Q Nd (2 * Nd) (winCutH Nd (doorCoeffU_L_gk K M)) hP2 hg.P_le_Q hNd hg.Q_hundred
+      hg.band_product (fun n => G2Scaffold.norm_doorRowDatumU_le_one_L_gk K M Nd n) hasupp
   · -- ⟦`E_ge`, row by row⟧
     have hH0 : (0 : ℝ) < H83 ((Nd : ℕ) : ℝ) theta293 := by
       rw [H83]; exact Real.rpow_pos_of_pos (by linarith) _

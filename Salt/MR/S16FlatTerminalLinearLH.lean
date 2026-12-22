@@ -1033,7 +1033,7 @@ theorem s13_smallGradeFits_of_halfWindow_L_gk_h_b9 {h : ℕ} (hh : 0 < h)
     ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
       m4SmallGradeFits (doorRowFloorL M) (fun H => 2 * RSanDoorRhoH ρ h H)
         (fun H => 2 * ((h : ℝ) ^ 7 * rStrWitness H)) H :=
-  fun H hlo hhi =>
+  fun H hlo _ =>
     s13_smallGradeFits_h_b9 hh hh9 hρ0 hρ1 hlo
       (s13_winFit_h_of_halfWindow_gen_b9 hh hh9 hfl hhalf H hlo)
 

@@ -4276,7 +4276,8 @@ levered sieved χ-twisted datum — `M4Assembly.chiBarCoeff_doorCoeffU` (:175). 
 theorem chiBarCoeff_doorCoeffU_L_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M : ℕ) :
     chiBarCoeff q χ (doorCoeffU_L_gk K M) = doorChiCoeff_L_gk K χ M := by
   funext n
-  simp only [chiBarCoeff_apply, doorCoeffU_L_gk, doorSievedCoeff_L_gk, doorChiCoeff_L_gk, memSCoeff, liouChi]
+  simp only [chiBarCoeff_apply, doorCoeffU_L_gk, doorSievedCoeff_L_gk, doorChiCoeff_L_gk,
+    memSCoeff, liouChi]
   split_ifs
   · ring
   · rw [mul_zero]
