@@ -12,11 +12,11 @@
 - **Arrows under an `∃` are split as item 1 splits them:** a conclusion `∃ c, 0 < c ∧ ∀ x, A x → ¬ P x` is cut at its depth-0 `→`, so `A` counts as a premise (of the inner `∀`, which it is) and `¬ P` as the conclusion. Such a ¬F-producer is `conditional` whenever `A` is a corpus Prop, though the result proves the `∃` outright.
 - **`engine` occurrences** are premises of a hypothesised implication (`hEngine : P → Q`), recorded at the binder's polarity. Nested implications deeper than one level are walked with the same rule and are imprecise (the polarity of `((P → Q) → R)` is not flipped).
 - **Consumers are counted over EVERY declaration in `Salt/`** (theorem/lemma/def/abbrev/instance/opaque, not Prop-valued definitions themselves), not only audited results. Item 2's `hang` column (audited conditional results only) is carried beside it.
-- **F-producers are item 2's, verbatim** (unconditional, `!g` guarded: P is DISCHARGED if one of them is not guarded, else GUARDED; conditional; witness = an `∃ w, … P w` conclusion or an inhabitant in item 2's INHABITANT files, never a discharge). ¬F-producers are this script's: `¬ P` conclusions (one level of `∧` under the `¬`), unconditional unless another corpus Prop sits as a direct positive binder.
+- **F-producers are item 2's, verbatim** (no named hypothesis found, or `RiemannHypothesis` alone, which is guarded; `!g` guarded: P is DISCHARGED if one of them is not guarded, else GUARDED; conditional; witness = an `∃ w, … P w` conclusion or an inhabitant in item 2's INHABITANT files, never a discharge). ¬F-producers are this script's: `¬ P` conclusions (one level of `∧` under the `¬`), without a named hypothesis unless another corpus Prop sits as a direct positive binder.
 - **Disjunction sites are VISIBLE ONLY:** a theorem conclusion that is a top-level `∨`, or a Prop-def body that is one. A theorem concluding a NAMED disjunction (e.g. `HeathBrownDichotomy`) is not unfolded — the Prop-def row carries it.
 - **Case splits are a TOKEN SCAN** of proof bodies: `by_cases [h :] P`, `em P`, `Classical.em P`, `Decidable.em P`, `Classical.byCases P`, with P's head resolved against the corpus Prop set in the declaration's namespace/open context. A split on an unfolded or `have`-named proposition is invisible.
 - **The classes are SHAPES, not verdicts.** FULCRUM-SHAPED says both polarities are consumed somewhere; it does not say the two horns are the SAME instance of P (arguments are not compared) nor that either horn is unconditional.
-- **Regression guard on item 1's `¬`-binder walk:** 77 declarations see a corpus Prop ONLY under `¬` in their binders; **5 of them are AUDITED results that item 1 classes `unconditional`** (this census found 31 on 2026-09-26, when item 1's walk read `¬ P` as head `Not`; item 1 now records such a binder as the hypothesis `¬P`). The residue listed at the foot is expected to be binders whose `¬P` sits in the binder's ANTECEDENT while the hypothesis is on some Q, in three shapes: `¬ P → Q`; `(∀ x, ¬ P x) → Q`; and a continuation `(… → ¬ P) → Q`, where `¬P` concludes a premise of the binder. Item 1 reads all three correctly and this census's positional polarity scan over-counts them (5 at 2026-09-26; 5 at 2026-10-27, each read at source: 1, 2 and 2 of the three shapes); a name whose `¬P` is NOT in its binder's antecedent is a regression.
+- **Regression guard on item 1's `¬`-binder walk:** 77 declarations see a corpus Prop ONLY under `¬` in their binders; **5 of them are AUDITED results that item 1 classes `no-hypothesis-found`** (this census found 31 on 2026-09-26, when item 1's walk read `¬ P` as head `Not`; item 1 now records such a binder as the hypothesis `¬P`). The residue listed at the foot is expected to be binders whose `¬P` sits in the binder's ANTECEDENT while the hypothesis is on some Q, in three shapes: `¬ P → Q`; `(∀ x, ¬ P x) → Q`; and a continuation `(… → ¬ P) → Q`, where `¬P` concludes a premise of the binder. Item 1 reads all three correctly and this census's positional polarity scan over-counts them (5 at 2026-09-26; 5 at 2026-10-27, each read at source: 1, 2 and 2 of the three shapes); a name whose `¬P` is NOT in its binder's antecedent is a regression.
 
 ## Population receipt
 
@@ -30,7 +30,7 @@ Per-polarity totals over the 704 Props: with F-consumers 541 · with ¬F-consume
 
 ## FULCRUM-SHAPED (13) — both polarities consumed
 
-Counts: F-cons = F-consumers (direct/engine) · ¬F-cons = ¬F-consumers (direct/engine) · F-prod = unconditional/conditional/witness · ¬F-prod = unconditional/conditional/via False · sites = disjunction/case-split.
+Counts: F-cons = F-consumers (direct/engine) · ¬F-cons = ¬F-consumers (direct/engine) · F-prod = no named hypothesis/conditional/witness · ¬F-prod = no named hypothesis/conditional/via False · sites = disjunction/case-split.
 
 | P | defined at | status | F-cons | ¬F-cons | F-prod | ¬F-prod | sites | ¬F-consumer examples | F-consumer examples |
 |---|---|---|---|---|---|---|---|---|---|
@@ -269,7 +269,7 @@ By kind: case split `by_cases` 81 · prop-def body 2 · theorem conclusion 1.
 | prop-def body | `Salt.TwinBar.HeathBrownDichotomy` | Salt/TwinBar/SiegelTwin.lean:97 | `TwinPrimeConjecture`, `Salt.TwinBar.NoSiegelZeros` |
 | case split `by_cases` | `Salt.TwinBar.heathBrown_iff_dichotomy` | Salt/TwinBar/SiegelTwin.lean:142 | `Salt.TwinBar.NoSiegelZeros` |
 
-## Audited results item 1 classes `unconditional` whose only corpus-Prop binder is under ¬ (5)
+## Audited results item 1 classes `no-hypothesis-found` whose only corpus-Prop binder is under ¬ (5)
 
 - `Salt.Chen.chen_weight_le_indicator` (Salt/Chen/WeightTrivia.lean:373)
 - `Salt.Entropy.Chowla.decrement_exists_of_tower` (Salt/Entropy/Chowla/Endpoints.lean:98)
