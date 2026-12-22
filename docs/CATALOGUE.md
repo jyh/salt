@@ -11,20 +11,20 @@
 
 Declarations indexed across the tree: 24907 · corpus Prop-valued names (the hypothesis universe): 704.
 
-Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 46 (no-named-hypothesis 44, conditional 2).
+Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 46 (no-hypothesis-found 44, conditional 2).
 
 ## KIND × OBJECT (counts; a name with several objects counts once in each object column)
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| no-named-hypothesis | 6809 | 296 | 2095 | 4640 | 376 | 425 | 43 |
+| no-hypothesis-found | 6809 | 296 | 2095 | 4640 | 376 | 425 | 43 |
 | conditional | 1658 | 26 | 215 | 1425 | 103 | 24 | 27 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 477 | 0 | 69 | 366 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
 | **all** | 9158 | 322 | 2384 | 6630 | 539 | 466 | 71 |
 
-**`no-named-hypothesis` does not mean unconditional.** It says that no binder NAMES a proposition of this corpus or an open conjecture of mathlib. A premise written out in full does not count, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. Read the statement. Earlier versions of this page called this kind `unconditional`.
+**`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: it found no proposition of this corpus, and no `RiemannHypothesis`, at the HEAD of a binder or of a premise at the top of the conclusion. It does not see one that stands under `∃`, `∀ᶠ` or `↔`, one that is only the premise of a binder (`(h : ∀ s t, P s t → …)`), or one assumed deeper inside the conclusion (`∃ R, … ∧ (P R → goal)`). So some results listed here do assume a named proposition: `Salt.MR.logChowla2_ineffective_v2` assumes `S16CofactorSupply_L_gk` and `S16BaseScaleCap96_L_gk` in the last clause of its conclusion. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. Read the statement. Earlier versions of this page called this kind `unconditional`.
 
 ## LIMITS — read these beside every count above
 
@@ -34,7 +34,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 - **Mixed data+Prop bundles are DATA.** A corpus structure carrying both data and Prop fields (e.g. `ChowlaRegime`, `HBForms`, `TruncSieve`) is not Prop-valued, so a binder of that type does NOT make a result conditional — the constraints inside a regime bundle are invisible to this column.
 - **The infrastructure split for theorems is a HEURISTIC:** a theorem/lemma whose conclusion is `=`/`↔` and whose proof is `rfl`, `Iff.rfl`, `Eq.refl …`, `by rfl`, `by unfold …`, `by delta …` or `by exact rfl`. Every other identity lemma is classed by its binders.
 - **A `def` whose type is a proposition** (not `Prop` itself) is classed as a theorem, by its binders.
-- **A `·free-constant` suffix after a name is O114's baseline, read as data, not this parser's reading.** A name whose path and written name are a line of `scripts/free_constants_baseline.tsv` carries the suffix of its class (`free`: `·free-constant`, `unread`: `·free-constant-unread`): its real constant is chosen after its variables, so `no-named-hypothesis` says it has no hypothesis bundle and does NOT say its bound has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's other classes (`positivity`, `probe`, `ordinary`) are not marked. DISPLAY ONLY: the KIND, the section a name is listed in and every count on this page are unchanged. A baselined theorem that is not audited is not on this page; `docs/METHODS-CATALOGUE.md` lists every marked line.
+- **A `·free-constant` suffix after a name is O114's baseline, read as data, not this parser's reading.** A name whose path and written name are a line of `scripts/free_constants_baseline.tsv` carries the suffix of its class (`free`: `·free-constant`, `unread`: `·free-constant-unread`): its real constant is chosen after its variables, so `no-hypothesis-found` says that no hypothesis bundle was found and does NOT say its bound has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's other classes (`positivity`, `probe`, `ordinary`) are not marked. DISPLAY ONLY: the KIND, the section a name is listed in and every count on this page are unchanged. A baselined theorem that is not audited is not on this page; `docs/METHODS-CATALOGUE.md` lists every marked line.
 - **The object map is a CHOICE**, reproduced verbatim below. `characters` includes multiplicative twists (`liouville`, `moebius`); symbol tags are plain substrings of the statement.
 
 <details><summary>Object map (data in the script)</summary>
@@ -497,7 +497,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `¬Salt.MR.WindowSmooth` | 1 |
 | `¬Salt.Parity.Completion` | 1 |
 
-## no-named-hypothesis (6809)
+## no-hypothesis-found (6809)
 
 | name | file:line | objects |
 |---|---|---|
