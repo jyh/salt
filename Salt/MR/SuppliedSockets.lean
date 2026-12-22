@@ -63,7 +63,7 @@ theorem s16BandLaneCBoundedL_uniform_at_socket
   have hCpos : (0 : ℝ) < 2 * 1 * (4 : ℝ) ^ s13Aexp + 1 := by positivity
   have h1 := MlambdaChi_rate_at (C := 1) s13Aexp_pos one_pos hmu
   have h2 := MlamGrChiMask_rate_split_graded_at s13Aexp_pos hCpos h1
-  have h3 := piece_partial_sum_rate_split_graded_prod_L_at s13Aexp_pos h2
+  have h3 := piece_partial_sum_rate_split_graded_prod_at s13Aexp_pos h2
   have h4 := m4_hpiece_at_door_split_graded_prod_L_gk_uniform_at s13Aexp_pos h3
   have h5 := m4_hT0band_at_door_discharged_split_graded_prod_L_gk_uniform_at h4
   obtain ⟨x₀, h6⟩ := m4_hband_at_door_slot_split_graded_L_gk_uniform_at hCpos Sock hSq h5
