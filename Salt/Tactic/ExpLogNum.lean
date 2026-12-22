@@ -12,9 +12,9 @@ import Salt.Tactic.AuditAxioms
 The O15 census of 2026-09-24 (h2c; seat record `3f2fab874`) counted the corpus's repeated proof
 shapes over 72 ladder/door/supply modules (1,090 tactic-mode proofs, 35,945 proof lines).  The one
 multi-line shape a tactic can collapse is the NUMERIC TRANSCENDENTAL FACT — `c ≤ exp n`,
-`exp n ≤ c`, `log d ≤ k` — re-proved by the same six-to-nine-line dance at 581 sites (1,316 lines,
-283 of them multi-line): `(1096 : ℝ) ≤ Real.exp 7` at four sites, `(19 : ℝ) ≤ Real.exp 6` at
-three, `(10 : ℝ) ^ 8 ≤ Real.exp 518` at nine.  Its integer-exponent core is 111 sites, 379 lines.
+`exp n ≤ c`, `log d ≤ k` — re-proved at 581 sites in 1,316 lines (298 sites one line, 283 two to
+nineteen, 42 of those six to nine): `(1096 : ℝ) ≤ Real.exp 7` at four sites, `(19 : ℝ) ≤ Real.exp 6`
+at three, `(10 : ℝ) ^ 8 ≤ Real.exp 518` at nine.  Its integer-exponent core is 111 sites, 379 lines.
 
 This module is rung (a) of the schema ladder (`docs/blueprints/tactics.md`): seven LEMMAS and
 no metaprogramming, turning every such site into one line — the four `exp` forms `c ≤ exp n`,
