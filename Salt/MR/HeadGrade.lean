@@ -923,7 +923,7 @@ and — new here — the SHARP `1/a` off-diagonal **analytic core** `offdiag_wid
   regime split (the `√√√` threading + the additive concession restructure of `inner_sharp`) was
   the last research ledge (since: `hband_discharge`, under the gate `2·a⁸ ≤ n`).
 
-* **`head_second_moment_grade`** — the head `∫_{|t−t₀|≤T₀}` via `mixed_weight_cs` at the branch-1
+* **Stone 5** (the plan) — the head `∫_{|t−t₀|≤T₀}` via `mixed_weight_cs` at the branch-1
   weight `(X+h)^{c'}·2/√(c'²+τ²)`, evaluated by the dyadic band decomposition (`τ ~ 2^j`,
   `1/√(c'²+τ²) ≤ 2^{−j}`, `j ≤ J ≍ log₂ T₀`), `band_second_moment` + `widthA_plancherel` per
   band (`a = 2^{j+1}`), the diagonal `Σ_n ‖b_n‖²/n^{2c}`, and `offdiag_widthA_sharp` for the
@@ -934,7 +934,7 @@ and — new here — the SHARP `1/a` off-diagonal **analytic core** `offdiag_wid
   count multiplies ONLY the diagonal floor `Σ_n ‖b_n‖²/n^{2c}` (the design's `log y/y`-grade
   datum, small for the window `n > y`).  Exit: `∫_{|τ|≤T₀} ‖P‖²/|s| ≤ C·L·mass + (J+1)·diagonal
   + concession`.  Was blocked on the `hband` discharge (else the crude `offdiag_widthA_eval` leaves
-  `O(J·L) = O(L·log log X)`).
+  `O(J·L) = O(L·log log X)`).  Landed by the window masses instead: `head_integral_discharged`.
 
 * **Stone 7 (`crossKer_head_tail_grade`)** — the composite `crossKer ≤ (X+h)^{c₀−α−β}·C·L`
   feeding `JointHead.sigma_wiring`'s `Kα` socket, via `head_split_ledger`

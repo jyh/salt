@@ -45,7 +45,7 @@ separately — it is absorbed into the exponential.
 `Σ_{p ≤ W prime} 1/cappedPow(W,p) ≤ 4/√W` where `cappedPow W p = p^{u_p}` with
 `u_p` minimal such that `p^{u_p} > W`.  Split at `√W`: for `√W < p ≤ W` the cap is
 `p²` and `Σ 1/p² ≤ 2/√W` (telescoping); for `p ≤ √W` the cap exceeds `W`, and there
-are `≤ √W` such primes, contributing `≤ √W·(1/W) = 1/√W`.
+are `≤ √W` such primes, contributing `≤ √W·(1/W) = 1/√W`; the floor of `√W` costs the rest.
 
 `sum_cappedPow_count_le` is the consumer-shaped count: summed over primes `p ≤ W`,
 the number of `n ∈ [1, z]` divisible by `cappedPow(W,p)` is `≤ 4·z/√W` (over all residue
