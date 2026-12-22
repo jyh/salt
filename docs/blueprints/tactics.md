@@ -149,8 +149,8 @@ self-tests incl. a negative on `Lean.ofReduceBool`; adopted in
 `Salt/BV/All.lean` — remaining tracks' `All.lean` adoption queued for the
 next close-out sweep).
 
-> **Note (2026-12-21):** `#audit_axioms` is now adopted across all 26 `Salt/*/All.lean`
-> files in the library.
+> **Note (2026-12-21):** `#audit_axioms` now stands in 26 of the 27 `Salt/*/All.lean`
+> files (`Salt/Brun/All.lean` has none).
 
 ### T6 — Finset-reindexing helper library (+ aesop set) — class B, library-not-tactic
 The `sum_nbij'`/`sum_sigma`/`sum_comm'`/fiberwise patterns, packaged.
