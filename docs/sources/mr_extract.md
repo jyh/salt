@@ -238,10 +238,14 @@ bound must be ported via [12]/[9] regardless. Net honest band: **14–22k**.
 MRT footnote 3) must be carried through Lemma 12 and every Buchstab step — a silent off-by-one there is exactly
 the Benli-flavored trap (an identity that is "obviously 1" but isn't). Port from v4 only.
 
-> **Note (2026-12-22):** Of these three risks, the second is closed: Lemmas 8 to 11 have landed
-> (the note under the table of section 3 names the theorems). The first is closed in part, as that
-> note says. The third is open: Proposition A.3 and Theorem A.1 are stated in Lean
-> (`Salt.MR.MRTPropA3`, `Salt.MR.MRTThmA1`), and nothing in the repository proves either.
+> **Note (2026-12-22):** Of these three risks, the second is closed: Lemmas 7 to 11 have landed
+> (Lemma 7 is `Salt.MR.wellspaced_l2`, `Salt/MR/LargeValues.lean:251`; the note under the table of
+> section 3 names the others). The first is closed in part, as that note says. The third is open.
+> Proposition A.3 as transcribed here (`Salt.MR.MRTPropA3`) is false at every constant:
+> `Salt.MR.not_mrtPropA3` (`Salt/MR/MRTPropA3Vacuity.lean:581`); it lacks a floor on `M(f;X)`.
+> With `1 ≤ M(f;X)` added, and the tail rate 1/70, it is `Salt.MR.MRTPropA3_34`
+> (`Salt/MR/MRTPropA3.lean:4449`), which is stated and not proved; so is Theorem A.1
+> (`Salt.MR.MRTThmA1`).
 
 ---
 
