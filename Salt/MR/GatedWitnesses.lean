@@ -30,7 +30,7 @@ import Salt.MR.USetBalance
 import Salt.MR.USetGradedBalance
 
 /-!
-# Witnesses for hypothesis bundles (O114, batches b29 and b30)
+# Witnesses for hypothesis bundles (O114, batches b29–b33)
 
 Each theorem named `…_witness` below is a closed declaration that inhabits one hypothesis bundle of
 the corpus, in the sense of `Salt/MR/VacuityWitnesses.lean`: no hypothesis binder, the bundle at
@@ -63,7 +63,7 @@ landed declarations.
 
 The witness of bundle `B` is named `b_witness` (`DoorRowZeroBase` ↦ `doorRowZeroBase_witness`).
 
-The `Awin` of the five `…Kswin…` witnesses is `s16_bandLaneWinL_holdsU`'s, so those witnesses
+The `Awin` of the five b29 `…Kswin…` witnesses is `s16_bandLaneWinL_holdsU`'s, so they
 state `∃ Awin`. The three pool frames bound four grading terms by a pool `π₀`; the witnesses take
 `π₀` to be the maximum of the four left sides (`…_of_base`), so they say nothing about the size of
 `π₀`. The two door-to-head demands hold at a regime where `¬ logChowla2Fails` holds outright, so

@@ -107,8 +107,8 @@ and multiplicativity `chi_cast_mul`).
 at `Q ≤ x` (BDH.lean's last note): `∑_{q ≤ Q} ∑_{a reduced} ‖ψ(x;q,a) − ψ(x,χ₀)/φ(q)‖² ≤
 6000·(Q·x + x²)·(log x)²` for `2 ≤ Q ≤ x`). Assembly: `variance_eq` per modulus →
 conductor descent `‖ψ(x,χ)‖² ≤ 2‖ψ(x,χ⋆)‖² + 2‖ψ(x,χ)−ψ(x,χ⋆)‖²` → the error
-piece (`Conductor` crude bound + character count `card_eq_totient`, closed by
-`(log x)² ≤ 4x`) plus the main piece: the injective primitive-pair regrouping
+piece (`Conductor` crude bound + character count `card_eq_totient_of_hasEnoughRootsOfUnity`,
+closed by `(log x)² ≤ 4x`) plus the main piece: the injective primitive-pair regrouping
 `regroup` (`χ ↦ ⟨conductor χ, χ.primitiveCharacter⟩`, left inverse `changeLevel`),
 the `(q,f)` swap (`Finset.sum_comm'` + `PhiSum.sum_inv_totient_dvd_le'`), and the
 dyadic block bound `dyadic` (fibre by `Nat.log 2 (f-1)`, per block `CharLS.char_LS`

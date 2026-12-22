@@ -44,7 +44,7 @@ This file discharges the `hlarge` slot named by `Salt.Chen.efold_alpha_le` /
     `hlev`, coupled at the same `A+5`; holds at the balanced operating point `M ≍ √x`).
   - **cross-M** (`∝ √M/√g`): via `hdiv : d(e)·C·L^{A+5} ≤ √X` — see the FLAG below.
 
-## FLAG (CATCH #49 — the cross-M term needs a sub-`√e` divisor bound)
+## FLAG (CATCH #49 — the cross-M term needs a sub-`√e` divisor bound; since: `hdiv_discharge`)
 
 The exact fibered arithmetic surfaces an asymmetry the gate's four-term bookkeeping did not
 foresee: the **dilation is on the α-side only** (`X ↦ ⌊X/e⌋`), so the β-cross (`cross-M`)
@@ -58,7 +58,7 @@ With only the corpus bound `d(e) ≤ 2√e` (`card_divisors_le_two_sqrt`), `d(e)
 `X ≍ M ≍ √x`, `e ≍ D ≍ √x/L^{A+5}` (there `√e ≍ √X`, so `√e/√X ≍ 1` and the leftover
 `L^{A+5-(A+5)/2}=L^{(A+5)/2}` diverges — cf. CATCH #47's `A=1` boundary).  It **does** close
 for all `A` once `d(e)` is treated by its true sub-polynomial size (`d(e) ≤ e^{o(1)} ≪ √X`),
-which is a genuine strong-divisor bound *not in the landed corpus* (only `d(e) ≤ 2√e` is).
+which is a genuine strong-divisor bound (landed since: `card_divisors_pow_le`, `DivisorBound`).
 
 Rather than deviate from the frozen recipe (which would need re-gating), `efold_large_discharge`
 carries this exact requirement as the **named, operating-point hypothesis `hdiv`**

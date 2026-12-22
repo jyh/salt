@@ -216,7 +216,7 @@ LANDED here (all sorry-free, axioms `⊆ [propext, Classical.choice, Quot.sound]
 * `norm_dhIntegrand_le` — the pointwise DH integrand bound (M3-3c): the analytic core of `J`.
 * `dh_repulsion_of_LFunction_one_lower` — the Siegel-MVT inversion (M4): the endgame, ready.
 
-### The single remaining obstruction (corrected from the design)
+### The obstruction then left (since: `dh_repulsion_ordered`, `TBalR8.lean`)
 
 `norm_dhIntegrand_le` is `O(1)` in `t`, NOT `o(t⁻¹)`: the corpus's `ζ` and `L` bounds are
 each LINEAR in `|t|` (`Zc_growth`, `LFunction_growth`), so their product is `O(|t|²)` and the
@@ -234,16 +234,16 @@ kernel's `O(|t|⁻²)` only cancels it. Hence:
   only the edge-vanishing needs the subconvexity/truncation input above.
 * **M4** is DONE modulo the `L(1,χ)` lower bound `Λ` that the closed `J`-balance produces:
   feed `dh_repulsion_of_LFunction_one_lower` with `Λ ≍ x^{−b(1−ρ.re)}/polylog` and tune
-  `x = (q(|ρ.im|+2))^{b'}` to reach the `dh_repulsion` target shape.
+  `x = (q(|ρ.im|+2))^{b'}` to reach the `dh_repulsion_ordered` target shape.
 
 RECOMMENDED next attempt: route (b) (finite-`N` truncation) — it stays inside the corpus (no
 new subconvexity), and the truncation error is already the landed
 `norm_LFunction_sub_partial_le_strip`. The trade is a longer `N`-optimization bookkeeping in
-place of the (unbuilt) subconvexity. This is the honest multi-session bulk that remains.
+place of the (unbuilt) subconvexity. This was the honest multi-session bulk that remained.
 
 ### Honesty (HB-ENGINE, R4)
 
-NO twin claim. `dh_repulsion` is one input to WP2, itself gated behind R4 (beyond-level-½ /
+NO twin claim. `dh_repulsion_ordered` is one input to WP2, itself gated behind R4 (beyond-level-½ /
 Kloosterman — the documented death rung). -/
 
 end Salt.SW

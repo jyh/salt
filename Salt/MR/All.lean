@@ -2946,8 +2946,8 @@ open Salt.Tactic in
 -- its DYADIC window to the WIDE window Route III's dissection walks (`⌊k/d⌋`, `d ≤ D`).  The stack
 -- is `caseA_slice2`'s three layers with the bottom one swapped for
 -- `SPartStation.center_halasz_supply_wide`; the two named obstacles were (1) THE SEVENTH PRIVATE
--- CLONE — `centerErrorGradeWide` and its numerals are `private` in `SPartStation`, re-derived here
--- under `_wd` (~145 ln, the house's transplant convention); and (2) THE X₀ HOIST — the wide supply's
+-- CLONE — `center_error_grade_wide` and its numerals were private in `SPartStation`, re-derived
+-- under `_wd`, and now live in `Salt.MR.CenterGrade`; and (2) THE X₀ HOIST — the wide supply's
 -- `∃X₀` sits UNDER the datum, while the consumer binds the damping parameter `x` over the CONTINUUM
 -- `[0,1]`, so a finite-max hoist is unavailable.  The route taken is BOUNDS-UNIFORM: the landed
 -- witness `max (max (XA+1) XB) (e^8)` is built from two already-datum-hoisted sources and mentions
@@ -4519,12 +4519,12 @@ open Salt.Tactic in
 -- CHARACTER-BLIND and are cited, not re-proved; only `Mmu_abs_le` needed a twin
 -- (`norm_MmuChi_le`, `‖·‖` over ℂ instead of `|·|` over ℝ).
 --
--- ⟦THE HYPOTHESIS SLOT, HONESTLY NOT LANDED⟧ `MmuChiRate` is the twisted twin of
+-- ⟦THE HYPOTHESIS SLOT, NOT LANDED AT THIS WAVE⟧ `MmuChiRate` is the twisted twin of
 -- `Salt.TwinBar.MmuRate`: a `y(log y)^{-A}` saving on `‖MmuChi χ t y‖`, with `C` and `x₀`
 -- chosen BEFORE `q`, `χ`, `t` (uniform in the conductor range and in the height).  It is
 -- exactly obligations **O4** (the `MobiusRateClose` re-run at `L(s,χ)`) + **O5** (the t-aspect
--- = the χ-VK/Landau–Page region, THE SAME STONE as P-6's stone B) and is NOT landed.
--- `LambdaChiSummatory_of_MmuChiRate` is the deliverable, conditional on it.
+-- = the χ-VK/Landau–Page region, THE SAME STONE as P-6's stone B).  `mmuChiRate_holds_gated`
+-- proves it since; `LambdaChiSummatory_of_MmuChiRate` is the deliverable, conditional on it.
 --
 -- ⟦THE ONE PRICE, SPENT EXPLICITLY⟧ the μ-rate is invoked at `⌊y/d²⌋`, where only
 -- `log⌊y/d²⌋ ≥ (log y)/4` is available, so the conductor gate moves by ONE exponent:
@@ -5027,7 +5027,7 @@ open Salt.Tactic in
 -- consistent and nothing follows.
 --
 -- ⟦THE RESIDUE, STATED⟧ `LFunctionInvShallowVk` — the `L(·,χ)` analogue of the landed
--- `Salt.SW.zeta_inv_shallow`, moved from the classical width to the VK width.  It is the ONLY
+-- `Salt.SW.zeta_inv_shallow`, moved from the classical width to the VK width.  It was the ONLY
 -- open analytic input: `hzf` is landed above, `hbox` IS this Prop, and the contour shift +
 -- budget + de-smoothing are line-for-line mirrors of `MobiusRateClose` (`MmuChiRate_residue`
 -- records the exact remaining implication).  The file's §6 banks the route (the
@@ -5065,7 +5065,7 @@ open Salt.Tactic in
   Salt.MR.LFunctionInvShallowVk
   Salt.MR.MmuChiRate_residue
 
--- ⟦THE HalaszIntegersChi DISCHARGE — ROUTE C, the φ-graded row⟧ (2026-07-29, KMT port wave
+-- ⟦ROUTE C: the φ-graded row of HalaszIntegersChi, PROVED⟧ (2026-07-29, KMT port wave
 -- P-5; `HalaszIntegersChiClose`).
 --
 -- Wave P-6-E left `HalaszIntegersChi` as an honest NEW gap (the 𝒯_S branch's per-χ Halász row
@@ -7322,7 +7322,7 @@ Purely additive: no landed declaration is touched. -/
   Salt.MR.flat_L_regime_exists
   Salt.MR.m4_fuse_hcap_of_capWS_L_gk
 
-/-! ⟦CAPGATE-L — THE CAP-GATE LANE AT THE LINEAR DOOR, AND THE CROSSING DISCHARGED⟧
+/-! ⟦CAPGATE-L — THE CAP-GATE LANE AT THE LINEAR DOOR, AND THE CROSSING TRADED⟧
 (`S13CapGateLinear`, `S16FlatFinal`, 2026-08-01).
 
 ⟦LADDER-L RE-FIRE⟧ left `S15CrossingBound_L_gk 32000000 R (flatDoorM A)` as the ONE remaining
@@ -7330,7 +7330,7 @@ named supply of the linear ladder, and named three objects that did not exist:
 `S13CapGatePerBlock_L_gk` (the 37-field per-block gate), `s13CapGrid_all_L_gk` (the 18-field
 grid supply) and `doorCapBundle_at_workingPoint_perBlock_L_gk` (the composite).  This wave
 mints all three, plus the two bundles between them, the budget field and the cap-gate supply,
-and then discharges the rider.
+and then trades the rider for the cost listed under the headline.
 
 ⟦THE ANATOMY OF THE RE-CUT⟧ of the gate's 37 fields, FIVE read the door (`QTann`, `kappa30Q`,
 `Q2_reg`, `budget`, `Rbd_socket`) and move by anchor substitution `Adoor M → AdoorL M`,
@@ -7603,7 +7603,7 @@ moves INSIDE the `∀ M` as `K ≤ 1.7·10⁸·M`.
 
 **P3 — the `g`-rider.**  `chowlaRegimeFlat_exists_param_head_gceil` collapses the `max` in
 `XCeil`'s head-shaped ceiling for any caller `g` with `log (g H₊ ω) ≤ (31/ε)·H₊`.  The
-builder's own `x` sits `22.4/ε³ ≥ 2.8·10^9` inside that budget.
+builder's own `x` sits `11.2/ε³ ≥ 1.39·10^9` inside that budget.
 
 **P4 — the re-cut.**  `S16BaseScaleCapEnd_L_gk` is the `K`-FREE endpoint form
 `loglog(A+s) ≤ log H₊ + log(1/ε) + 5`, a THEOREM off the `x`-ceiling
@@ -7779,7 +7779,7 @@ a THEOREM about the produced regime, read off the regime's own majorant field
 `2·log(4^⌊ε²H₊⌋)` that field spends.  Without the gate the threading is FALSE, not merely hard:
 the conditional substitutes `g' := s15Arm δ₀ ρ + g` and `s15Arm` reads `ω` linearly.
 
-⟦THE ONE GENUINE ESTIMATE⟧ `s15Arm_log_le`: `log (s15Arm δ₀ ρ H₊ ω) ≤ log ω + H₊/10⁶` on the
+⟦THE ONE GENUINE ESTIMATE⟧ `s15Arm_log_le`: `log (s15Arm δ₀ ρ H₊ ω) ≤ log ω + H₊/10²⁰` on the
 gate.  The binding summand is `gArmDoorRho`'s
 `16·ω·(log H₊)^{12}·exp(exp(7000·loglog H₊ + 500·log(1/ρ) + 6600))`, whose log carries the
 double exponential `(log H₊)^{7000}·ρ^{-500}·e^{6600}`; the heart is `7000·λ + C ≤ e^λ/2` at
@@ -7856,7 +7856,7 @@ quantifier, so the design constant `A` absorbs it), the seam radius
 /-! ⟦REGISTER-REPAIR — THE CO-FACTOR REGISTER INHABITED AT `D = ⌈log X⌉₊`, THE `∃C_q ∀K`
 HOIST, AND `logChowla2_ineffective_v6`⟧ (`RegisterRepair`, `RegisterCompose`)
 
-`RegisterInhabit` proved `CofactorBulkL` FALSE at every terminal socket and priced the repair
+`RegisterInhabit` proved `CofactorBulkL` FALSE at sockets past a `Cb`-gate and priced the repair
 to the exponent: the defect is the trivial dilation ladder `D ≡ 1`, whose `cSq·D^{−1/4}` charge
 is a CONSTANT floor under a ceiling that must decay (`s16cof_exit_decay`), and the price is
 `D ≳ (log X)^{8θ₂₉₃}` (`cofk_dilation_price`).
@@ -7878,8 +7878,8 @@ of the pinned `gradeCR2 Cb`, and INHABITS all seventeen conjuncts:
 * the `T`-window conjuncts are the socket's own arithmetic (`S13CapFloor.capfloor_core` gives
   `log 2T ≥ (log X)/2` at EVERY admissible `T`, because `2^j ≤ H` and `log H ≤ √H/2`).
 
-`cofkR_cofactorSupply_L_gk`: ⟦RULING 9⟧'s co-factor supply, DISCHARGED, modulo ONE scale gate
-(`cofkRThr`, absorbed by the design constant) and ONE named cushion (`K_vt`, Siegel-genre).
+`cofkR_cofactorSupply_L_gk`: ⟦RULING 9⟧'s co-factor supply, DISCHARGED, modulo the regime floors
+(`1/500 ≤ ε`, `518 ≤ loglog H₋`), ONE scale gate (`cofkRThr`) and ONE cushion (`K_vt`).
 
 ⟦THE HOIST⟧ `RegisterCompose` moves the lever inside the `∃`-prefix at three hops (each the
 landed body plus one `intro K`; legal because `C_q` is `K`-independent from hop 3 down) and at
@@ -7968,7 +7968,7 @@ gate being `e^{e^{A}}` against `e^{3.2A}/2` — doubly against singly exponentia
 
 ⟦THE DELIVERABLE⟧ `logChowla2_ineffective_v6_T0arm` = `v6` verbatim with the `T₀` arrow GONE:
 **four** inner riders, not five (`cs`, `Ks`, `XCeilRiderStrict`, the `K_vt` cushion); outer
-still nothing.  `v6` is byte-untouched and remains citable.  This is the form V7-E's mint
+still nothing.  `v6` is byte-untouched.  This is the form V7-E's mint
 consumes; V7-E is HELD and is not minted here. -/
 #audit_axioms Salt.MR.flatDesignBase_sqrt_ge
   Salt.MR.t0_arm_two_levels
@@ -7999,11 +7999,11 @@ monotonicity argument; it has to be exported from the leaves.
 conjunct through `NumeralKq`'s six `_bounded` pass-throughs; §4 through `RegisterCompose`'s
 three `∀K`-hoisted twins, where `s15_…_khoist_csfree` SPENDS the rider at
 `s16_capGate_supply_L_gk_sharpT0` — the arrow leaves the statement there — and the flat
-terminal `…_cqhoist_csfree` forwards the hypothesis-free shape.
+terminal `…_cqhoist_csfree` forwards the shape without that rider (`hband` and others stay).
 
 ⟦THE DELIVERABLE⟧ `logChowla2_ineffective_v6_csarm` = `v6` verbatim with the `cs` arrow GONE:
 **four** inner riders, not five (`T₀`-sharp, `Ks`, `XCeilRiderStrict`, the `K_vt` cushion);
-outer still nothing.  `v6` is byte-untouched and remains citable.  With V7-C's `_T0arm` this
+outer still nothing.  `v6` is byte-untouched.  With V7-C's `_T0arm` this
 is two of the five; V7-E's mint is HELD and is not performed here. -/
 #audit_axioms Salt.MR.cs_floor_of_leaves
   Salt.MR.per_pair_contour_floored
@@ -8043,7 +8043,7 @@ hypotheses: NOTHING.  Inner, exactly **three** items:
 from the two leaves that produce the constant; `T₀ ≤ exp(√(flatDesignBase A)/2)` is not asked
 either, cleared inside by `t0_arm_le_tolerance`.  The prefix is otherwise `v6`'s, including
 `3 ≤ T₀` and `0 < cs`.  `logChowla2_ineffective_v6`, `…_v6_csarm` and `…_v6_T0arm` are
-byte-untouched and remain citable. -/
+byte-untouched. -/
 #audit_axioms Salt.MR.logChowla2_ineffective_v7
 
 
@@ -8098,8 +8098,8 @@ now depends on `Ks`, but `A`'s only exported properties are `162 ≤ A` and the 
 `A₀ ≤ A`, so the `∃`-prefix promises exactly what `v7`'s did, and `capfloor_floor4_of_sharp` is
 the standing receipt that the windowed leaf subsumes the landed numeral one.  A2's name is
 unchanged on purpose — the `K_vt` cushion is the Siegel-genre core and this file does not touch
-it.  `logChowla2_ineffective_v7`, `…_v6`, `…_v6_csarm` and `…_v6_T0arm` are byte-untouched and
-remain citable. -/
+it.  `logChowla2_ineffective_v7`, `…_v6`, `…_v6_csarm` and `…_v6_T0arm` are
+byte-untouched. -/
 #audit_axioms Salt.MR.capfloor_floor4_of_regimeWin
   Salt.MR.s13CapFloor_all_L_gk_sharpT0_kswin
   Salt.MR.s16_capGate_supply_L_gk_sharpT0_kswin
@@ -8849,7 +8849,7 @@ open Salt.Tactic in
   Salt.MR.mrtUniformityXiL2H_of_absWindowSqBound
   -- ⭐⭐ COMMISSION 7b, NODES N4s + N5 (2026-08-26 13:4x, math) — same file.  7b's last two.
   -- N4s `M4SievedDoorSqH` is `M4Close.M4SievedDoorSq` with the α-binder's literal `arcDen 12 H`
-  -- replaced by `(h:ℝ) · arcDen 12 H`.  ⛔ IT IS DECLARED OPEN ON PURPOSE: no landed producer,
+  -- replaced by `(h:ℝ) · arcDen 12 H`.  ⛔ DECLARED OPEN ON PURPOSE at this landing: no producer,
   -- and none can be manufactured — `nearRatTight_mono` raises caps ONE WAY, so the α-set at the
   -- inflated cap STRICTLY CONTAINS the landed socket's and the implication runs backwards.
   -- ⭐⭐ BUT OPEN IS NOT UNINHABITED, AND THE DIFFERENCE IS LOAD-BEARING: N5 takes this Prop as a
@@ -8922,7 +8922,7 @@ open Salt.Tactic in
 -- ⚠️ But "opposite ways" is true of the PROOF and FALSE of the implication: both inflated
 -- conjuncts are RELAXATIONS, so `socketBaseLH_of_socketBaseL` holds for every h ≥ 1 and
 -- `socketBaseLH_one_iff` pins the family at h = 1.  Both are stated rather than asserted.
--- ⭐⭐ THE DOOR SIDE: N4s IS NO LONGER PRODUCERLESS.  `HDoorArc`'s docstring says the socket
+-- ⭐⭐ THE DOOR SIDE: N4s IS NO LONGER PRODUCERLESS.  `HDoorArc`'s docstring said the socket
 -- "HAS NO PRODUCER AND NONE CAN BE MANUFACTURED FROM THE LANDED SOCKET" — the second half
 -- STANDS (the α-set at the inflated cap strictly CONTAINS the landed one, `nearRatTight_mono`
 -- runs backwards, discharging `hsock` from `M4SievedDoorSq` is still a correctness error); the
@@ -9043,7 +9043,7 @@ pays the `log 2` under the LANDED `110525` at `Real.pi_lt_d4` (ratio² < 1.00231
 helm's RESPELL of the rpow identity).  The framed base `SocketBaseLH` is REUSED from
 `HDoorSupply` (byte-identical to the draft's, x-floor inflated — an independent confirmation).
 ⛔ NOT here: the `SocketBaseL`-framed producer population re-quantified over `SocketBaseLH h`,
-and the six hops above the register — the next wave.
+and the six hops above the register (proved since in `S16ProducersH`, `S16ComposeLH`).
 Nothing bears on twin primes: a spelling of obligations at shift `h`, each conditional exactly
 where its `h = 1` twin is.  Purely additive; `M4SievedDoorSqH` (base lane) untouched. -/
 #audit_axioms Salt.MR.hArcDen_nonneg
@@ -9248,7 +9248,7 @@ through `s15_sel''_L_witness_flat`, `s15_sel''_L_gk_witness_flat`, `flat_blk_lin
 `s15_sel''_L_gk_witness_flat_wide`, `flatDoorM_bfloor_bump` and both bumped selectors; the landed
 lane is `c = 1` and the `h` lane is `c = h`.  The shift enters in exactly three places — the
 `ε`-floor as `c`, the `δ₀`-pin as `c²`, the `ρ`-charge as `2·log c` — and the `Cg` bump is
-re-routed through `flatDoorM_ge_pow355` (81 orders) because the landed `bfloorConst` has ZERO
+re-routed through `flatDoorM_ge_pow355` (81 orders) because `flatDoorM_ge_bfloorConst` has ZERO
 slack and cannot carry a `c²`.
 ⛔ NOT here: wave H2 (the six hops, the two suppliers and their two capstones); the explicit
 `h`-general large-spectrum count constant (H1's step 0 measured `Kc ≤ 2^539` FITS at `h` with
@@ -9559,7 +9559,7 @@ proof extracts is **not extracted here at all**.
 at gate 10a: `m4BclGraded_le_of_fits` bounds the graded block by `2·(m4Cmax H · Fan H)`, in which
 `Ftr` does not occur, so the ceiling arithmetic is the landed one byte for byte.
 
-⭐ **`S13BandGate'_L_gk` DISSOLVES RATHER THAN PORTING** — wave P's `doorBandBase_family'H_L_gk`
+⭐ **`S13BandGate'_L_gk` DISSOLVES RATHER THAN PORTING** — wave P's `doorBandBase_family'H_L_gk_b9`
 takes the four components directly, so the `h` lane never builds that socket-quantified
 structure.
 
@@ -9580,7 +9580,7 @@ re-proved locally, as `S16UniformLH` re-proves `flatRootCapH_arc` as `flatRootCa
 conditional's `g`-substitution, and H2a word 4's `xceil_arm_split_h` is exactly the statement
 that the thinned margin `H₊/(250000·h²)` still covers the arm's `log h` and the split's `log 2`.
 
-⛔ NOT here: blocks T (hops 4/5/6 and `logChowla2_v7_rated_h`, the hypothesis-free headline) and
+⛔ NOT here: blocks T (hops 4/5/6 and `logChowla2_v7_rated_h`, the headline, no open premise) and
 E (the `ε` seam).  Nothing bears on twin primes: every `h` object is conditional exactly where
 its `h = 1` twin is. -/
 #audit_axioms Salt.MR.m4_hrowsSlot_at_door_zero'H_L_gk_ceiling
@@ -9665,7 +9665,7 @@ into their cap-9 twins, noted in place in `S16ComposeLH.lean`; their rows leave 
 
 /-! ⟦BLOCK E — THE `ε` SEAM CLOSED, AND THE PRIZE⟧ (`HDoorSupply` §6–§8 re-spelled in place,
 `Salt/MR/V7RatedH.lean` NEW, 2026-09-02, math — wave H3 block E).  **`logChowla2_v7_rated_h`
-stands: H3's hypothesis-free headline at every `h` with `log h ≤ 7`.**
+stands: H3's headline, with no open premise, at every `h ≥ 1` with `log h ≤ 7`.**
 
 (2026-10-03: the XY debt lane's family 38 re-pointed the prize's two supplier calls — the rated
 supply and the base-scale cap — to their cap-9 twins in `V7RatedH`, its statement unchanged, and
@@ -10487,8 +10487,8 @@ builder call of one; 2026-09-27: family 12 re-pointed a supplier call of another
 source's statement and body with ONLY the shift-cap raise `log h ≤ 7 ↦ ≤ 9` and the `_g12b` FORMs /
 receipt predicate (signatures diffed against their sources), every derived supplier replaced by its
 landed `_b9` / `_g12b` twin or `_14` rung (capstone, by weakening `≤ 9 ⇒ ≤ 14`), and no hypothesis
-added. Named numerals: the door-head mint `2 ^ 11 ↦ 2 ^ 12` at its five sites; `flat_conditional`'s
-`:556` wall `1096 ≤ exp 7 ↦ 8103 ≤ exp 9` (via `2.7182818283^9`) with `harm'`/`hgb'`/`hsum`/`hprod`
+added. Named numerals: the mint `2 ^ 11 ↦ 2 ^ 12`, five sites; in `flat_conditional_generic_h_g12b`,
+the wall `1096 ≤ exp 7 ↦ 8103 ≤ exp 9` (via `2.7182818283^9`) with `harm'`/`hgb'`/`hsum`/`hprod`
 at `− 9` against `xceil_arm_split_mul_h_b9`'s `+ 9`, and slot 3 at `+ 36`
 (`s13_g2_jfloor_of_MSelect'_L_gk_shift36`). Nothing here bears on twin primes. 6 obligations, 6
 landed. -/

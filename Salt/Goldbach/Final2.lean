@@ -24,7 +24,7 @@ N)^{10}` — to a residual list that is **exactly** the structural operating-poi
 analytic bridge that G-ASM (or item 2, the band pricer, and the `htail` tower close) supplies.  The
 composition itself is kernel-verified here; the residuals are named in the theorem statement.
 
-## Residual list (exposed, per item 4 — the G-ASM byte-lock)
+## Residual list (exposed here, the G-ASM byte-lock; since: `gold_hBVblocksW_at_op_closed`)
 
 * **structural op rows** — `hz`, `hN2`, `hNX`, `hK`, `hw'2`, `hPw'`, `hiX` (the terminal's own
   structural rows), `hQNa` (the residue coprimality `Coprime Q (N−a)`, from the CRT witness),
@@ -163,7 +163,7 @@ theorem gold_hBVblocksW_at_op : ∃ (Kc : ℝ) (x₁ : ℕ), 1 ≤ Kc ∧
     ((48 * (3 ^ 12 * gboxConst) + Ctail + 3 * Ccon_band + Ccon_diag / 2) * Kc0 * (N : ℝ)
       / (Real.log N) ^ 11) RCE hdiag hSum hCE hNum
 
-/-! ## Byte-lock — the composed terminal + the residual list (item 4) -/
+/-! ## Byte-lock — terminal + residuals (`Asm3` discharges all but `hQNa` and a threshold row) -/
 
 section ByteLock
 

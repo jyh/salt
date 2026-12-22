@@ -53,7 +53,7 @@ under the `general_BV_final'` side-condition set plus the new threshold hypothes
 
 `Kerr = Ksmall + Klarge`, matching `general_BV_final'`'s consumer shape at exponent `A`.
 
-## FLAG (Iron Rule 4 / STOP-AND-FLAG) — the large-conductor core `hlarge`
+## FLAG (Iron Rule 4) — the large-conductor core `hlarge` (since: `efold_large_discharge`)
 
 `efold_alpha_le` / `general_BV_alpha_discharged` take `hlarge` — the `f > D0` conductor
 contribution — as a **named** hypothesis (exactly as the landed `bilinear_hLargeDisc` names
@@ -86,7 +86,7 @@ for `e ∣ f` (then `φ(lcm) = φf`, forcing `φe ≤ C/4`).  Any single bound l
 (`~ √(XM)/(log)^{3A+5}·(1/√e) → ∞`).  The honest form
 `(4(1+log D)/φe)·∑_f (φ(gcd(e,f))/φf)·E(f)` needs a **`δ`-restricted / gcd-weighted large-sieve
 mean value** (`∑_{f ≤ Q, δ∣f} (f/φf)·bilinPrimEnergy ≤ [shell with the `Q²/δ` diagonal]`),
-which is **not in the landed corpus** — it is the one genuinely missing analytic input.  This
+which was **not in the landed corpus** (`AlphaClose.lean` closes the row since).  This
 is a re-instantiation gap the design's Step 4 did not anticipate; recorded as a finding, not a
 failure (the envelope remains plausibly true; the gate checked the sums outside Lean, the Lean-level
 tool is absent).

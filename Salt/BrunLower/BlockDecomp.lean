@@ -220,7 +220,7 @@ theorem mainSum_ge_blockForm (s : BoundingSieve) {Lam z : ℝ} {b r : ℕ}
 /-! ## Composed endpoints (consume B3, leaving only `(2.16)`-shaped + `hcorr`) -/
 
 /-- **Upper main-term comparison from the block decomposition** (H-R (2.17), ν = 1).  Composes
-`mainSum_le_blockForm` into B3's `mainSum_le_of_upper`: the only remaining hypotheses are the
+`mainSum_le_blockForm` into B3's `mainSum_le_of_upper`: beside the ranges and `hwin` it asks the
 `(2.16)`-shaped density inputs (`hWr`, `hps`, `hWrnn`) and the block-decomposition identity
 `hcorr`. -/
 theorem mainSum_le_of_upper' (s : BoundingSieve) {Lam z lam : ℝ} {b r : ℕ}

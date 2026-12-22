@@ -200,7 +200,7 @@ lemma E_R_cover (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : ℕ} (
   rw [E_R_split χ z x, ER_prime_cover χ hsq z x]
   linarith [singleBlock_cover χ hsq (z := z) (x := x) hx2]
 
-/-! ## §3 (R7b, E_L odd side) — the six-slice cover and the isolated residual
+/-! ## §3 (R7b, E_L odd side) — the six-slice cover, its residual (`EL_uncov_bound_unconditional`)
 
 The odd left family `E_L^{odd}` is covered by the six landed slices (`T1`, `T2`, `T3F`,
 `Tsw`, `(c)`-junk, corners) *up to a precise residual* `L2cELuncov` — the odd window
@@ -354,7 +354,7 @@ open Classical in
     Over the honest window `W = l2cWindow χ z x`, under the frozen hypothesis packet, the
     twin-sum gap obeys the `J1 + J2 + junk` bound with the absolute constant `L2cCmain`.
 
-    Conditional on two named residuals:
+    Conditional on two named residuals (both discharged since: `hb_l2c_master_unconditional`):
     * `hcount` — the `ER_Tsw'` count residual (engine-blocked at `(log z)²`; see
       `L2cERTsw`'s NOTES), fixed at the ledger constant `524288`;
     * `hEL_uncov` — the `E_L` odd-cover residual `L2cELuncov` (the two freeze gaps, the

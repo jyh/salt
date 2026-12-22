@@ -101,7 +101,7 @@ private theorem monotoneOn_div_log_rpow {A : ℝ} (hA : 0 < A) :
     exact deriv_div_log_rpow_nonneg ht1 hlogge
 
 /-- **V2.SW-maxy.** The `y`-uniform lift: for `A > 0` there is a constant
-`C = exp(A)/(log 2)^A ≥ 0`, depending only on `A`, such that for all
+`C ≥ 0` (the proof takes `C = exp(A)/(log 2)^A`), depending only on `A`, such that for all
 `2 ≤ y ≤ x` (with `x ≥ 3`), `y/(log y)^A ≤ C + x/(log x)^A`. This is exactly
 the shape the V3.1 assembly needs to turn the per-`y` SW bound into a bound
 at the top scale `x` uniform over `y ≤ x`. Route: split at the threshold

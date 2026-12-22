@@ -26,7 +26,7 @@ The master IBP lemma `hBJS_ibp_master` proves, for any `C¹` weight `φ`,
   bound `upset_mass_le` into `ε·hBJS(S-1) + (1+ε)(1/S)∫ hBJS`.
 
 The discrete sum is reconstructed against the integral by a `Finset.induction` (the "layer cake",
-`hpush_identity`), using the single-prime indicator identity — this avoids the full Fubini
+`layer_cake_pushforward`), using the single-prime indicator identity — this avoids the full Fubini
 `integral_finset_sum` machinery.
 -/
 

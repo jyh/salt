@@ -56,12 +56,12 @@ report, not its silence.
 corpus, and the WHOLE remaining band gap is the live-range agreement `hlive`
 (`m4_t0band_of_live`).  It is named here (`M4LiveAgree`), bundled at the shape the whole
 chain reads (`M4BandTransport`), and **discharged at that shape** (`m4_bandTransport`, from
-`m4_t0band_of_live`): what the A2-5 seam still owes is the agreement at the row's own datum,
-per instance, which is exactly the premise `M4LiveAgree` of the transport.  The socket
+`m4_t0band_of_live`): what the A2-5 seam then owed is the agreement at the row's own datum,
+per instance, the premise `M4LiveAgree` of the transport (`M4Seam` closes it).  The socket
 `M4SievedDoorSq` takes the transport as its own premise, so the binder is visible in the
 wave's exit and is never unfolded.
 
-## ⟦THE FIVE OPEN BRIDGES⟧ (the socket's supplier — this row's STOP list)
+## ⟦THE FIVE OPEN BRIDGES⟧ (this row's STOP list; the `M4Bridge*` files take them up since)
 
 Each is > ~60 lines of genuinely new bridging (not consumption), hence out of this row's
 budget by the brief's own rule.  Stated precisely so the next wave can dispatch them:
@@ -355,8 +355,8 @@ def M4BandTransport : Prop :=
       (∫ t in (-(seamT0 X))..(seamT0 X), ‖dpolyA a (seamS0 N X) t‖ ^ 2) ≤ B
 
 /-- The transport is LANDED (`M4MeanSq.m4_t0band_of_live`): `dpolyA` never reads the
-coefficient off `seamS0 N X`.  What the A2-5 seam still owes is `M4LiveAgree` at the row's
-own datum — the premise, per instance. -/
+coefficient off `seamS0 N X`.  What the A2-5 seam then owed is `M4LiveAgree` at the row's
+own datum — the premise, per instance; `M4Seam.m4_hT0band_at_row` closes the seam. -/
 theorem m4_bandTransport : M4BandTransport :=
   fun _ χ _ _ _ _ _ hlive hb => m4_t0band_of_live χ hlive hb
 

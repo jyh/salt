@@ -223,8 +223,8 @@ hypothesis `h` is spelled **character-for-character** as the body of D-N2a's
 `LambdaLevel θ` (the assembly seam): the point-wise Λ-weighted sequence
 discrepancy level.  The step-1 Abel bridge `hbridge` converts it to the
 prime-indicator level `PiLevel θ`; `hasLevel_of_piLevel` (steps 2+3, complete)
-then lands `HasLevel θ`.  The bridge is the single deferred piece — it needs the
-y-uniform strengthening of `LambdaLevel` (see the module docstring's honesty note
+then lands `HasLevel θ`.  The bridge is the piece deferred here — it needs the
+y-uniform strengthening of `LambdaLevel` (since `GehBridge`; see the module docstring's honesty note
 and `docs/blueprints/flags.md`, the D-N2c entry). -/
 theorem hasLevel_of_lambdaDiscrepancy {θ : ℝ} (_hθ : 0 < θ) (hθ1 : θ ≤ 1)
     (h : ∀ A : ℝ, 0 < A → ∃ B C : ℝ, 0 ≤ B ∧ ∀ x : ℕ, 2 ≤ x →

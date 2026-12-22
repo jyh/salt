@@ -82,7 +82,7 @@ the `−1/4` shape as a free corollary (`pretenseSum_le_quarter_rate`).
   `hb_lemma2` by any upper bound, and `hb_lemma2_at_hb_rate` fires it at Lemma 3's rate:
   the `(3.3)` target with **no `PretenseSum` left in it**.
 
-## The carried hypotheses (what a later wave still owes)
+## The carried hypotheses (what a later wave owed; since: `Lemma3Uncond.lean`)
 
 Exactly one analytic statement is carried, in either of two equivalent currencies:
 
@@ -616,8 +616,8 @@ theorem hb_lemma2_of_pretenseSum_le (χ : DirichletCharacter ℂ q) (hsq : χ ^ 
 
 /-- **THE NODE, ASSEMBLED — HB (3.3) with the Lemma-3 slot filled.**  `hb_lemma2` fired
 at Lemma 3's rate: the transfer target now carries `K·L·(log η)^{−1/2} + (log 4 + 4)/2`
-in place of the symbolic `PretenseSum`, i.e. **no symbolic slot remains**.  The single
-analytic hypothesis is `hchi`, the carried core of §5. -/
+in place of the symbolic `PretenseSum`, i.e. **no symbolic slot remains**.  The analytic
+hypotheses are two: `hres`, N3's resisting sum, and `hchi`, the carried core of §5. -/
 theorem hb_lemma2_at_hb_rate (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1)
     {A : Finset ℕ} (hA : CoprimeSupport q A) (x : ℝ) {N : ℕ} (Cmain z0 Aexp junk : ℝ)
     {Lparam ell K : ℝ} (hN : 1 ≤ N) (hell : 0 < ell)

@@ -27,8 +27,8 @@ scales (`k ∈ [⌊X⌋₊, N]`), i.e. the additive restatement
 * the ramp constant `C_R` — `rampSliverMass_bound_unconditional` obtains its `C` from
   `ramp_sliver_bound` (concretely `C = 4·C_cheb`) with `C_cheb` the SHORT-INTERVAL
   Chebyshev constant of `shortInterval_vonMangoldt_le` (concretely `250`), which is
-  obtained BEFORE any `X` is named (`ShortIntervalPsi.lean:592`).  So `C_R = 32·C_cheb`
-  is a numeral-grade absolute constant, `g`-free and `X`-free.
+  obtained BEFORE any `X` is named (`ShortIntervalPsi.lean:592`).  In the proof `C_R = 32·C_cheb`
+  is `g`-free and `X`-free; the statements bind `g, t₀` first (`prop21_uniform_at_scale_absC` last).
 
 The obstruction is purely *statement-shaped*: the landed stones package their constants
 in `∃` under the `X`-binder, so the value is opaque to a caller.  This file re-runs the
@@ -342,7 +342,7 @@ only the binder order changes.  Provenance of the two constants (both `X`-free):
 `C_E = max C_E' 0` with `C_E'` from `mult_shiu_MS_EXIT` (uniform in `x, y` already;
 depends on `g, t₀` only, which are fixed before `X`), and `C_R = 32·C_cheb` with
 `C_cheb` the short-interval Chebyshev constant of `shortInterval_vonMangoldt_le`
-(a numeral: `250`, so `C_R = 8000` — `g`-free and `X`-free). -/
+(in the proof `250`, so `C_R = 8000`, `g`-free and `X`-free; the statement binds `g, t₀` first). -/
 theorem prop21_unconditional_uniform (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1) (t₀ : ℝ) :
     ∃ X₀ C_E C_R : ℝ, 0 ≤ C_E ∧ 0 ≤ C_R ∧
       ∀ {X h c₀ y η : ℝ}, X₀ ≤ X →

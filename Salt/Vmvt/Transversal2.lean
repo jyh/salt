@@ -37,7 +37,7 @@ block.
   map `m ↦ (ρ, μ)` (residue, quotient) is injective with `m_q` recovered as
   `ρ_q.val + p^k·μ_q`.
 
-## The R3-c residual (flagged, `docs/blueprints/flags.md`)
+## The R3-c residual (target proved since: `StepFull.vmvt_step_transversal_large`, `Summit2.vmvt`)
 
 The full assembly `Ncount(transBox p) ≤ ...·Jk(·, k(r−1))` is **not** landed
 here: the source's transversal count `I(p) = Σ_h R₄(h,p)²` reaches the

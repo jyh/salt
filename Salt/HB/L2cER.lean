@@ -304,7 +304,7 @@ lemma rightOvershoot_support (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) 
   refine (Finset.sum_filter_of_ne fun n hn hne => ?_).symm
   exact lamTilde_sub_support_classification χ hsq (by omega) (l2cWindow_np2_coprime_q χ hn) hne
 
-/-! ## §5 — NOTES: the residual `E_R` family-budget interface (Wave 3 consumes these)
+/-! ## §5 — NOTES: the residual `E_R` family budgets (since: `hb_l2c_master_unconditional`)
 
 The `k ≥ 2` (squarefull) junk row is LANDED above (`ER_squarefull_junk`).  The `k = 1`
 prime part (`E_R_split`'s first summand) covers into the two subclasses of `ER_prime_cover`,

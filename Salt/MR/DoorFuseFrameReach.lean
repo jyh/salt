@@ -186,7 +186,7 @@ theorem chowlaRegime_socketBase_of_floor {R : ChowlaRegime} {M k : ℕ}
     SocketBase R M R.Hhi R.Hhi 1 (doorRowFloor M) (2 * R.x) 0 :=
   s14_socketBase_witness (chowlaRegime_two_pow_le_Hhi hfl (doorRowFloor_le_two_pow hMk) hk)
 
-/-- **⟦A LINEAR SOCKET BASE AT EVERY REGIME⟧** (`chowlaRegime_socketBaseL_of_floor`). -/
+/-- **⟦THE LINEAR TWIN⟧** (`chowlaRegime_socketBaseL_of_floor`) — same floor and range, `1 ≤ M`. -/
 theorem chowlaRegime_socketBaseL_of_floor {R : ChowlaRegime} {M k : ℕ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hM : 1 ≤ M) (hMk : M ≤ 2 ^ k) (hk : 2 * k + 36 ≤ 125000) :
     SocketBaseL R M R.Hhi R.Hhi 1 (doorRowFloorL M) (2 * R.x) 0 := by

@@ -295,7 +295,7 @@ predicate at all.**
 ⟦WHAT CHANGED FROM `v5`⟧ `v5` carried `S16CofactorSupply_L_gk (KlevF A) Cq R (flatDoorM A)` as
 its last conclusion-side antecedent, and `REGISTER-INHABIT` proved on 8/03 that the landed
 route to it (`CofactorBulk`'s register at the trivial dilation ladder `D ≡ 1`) is FALSE at
-every socket this terminal produces.  `RegisterRepair` re-instantiates the supplier at
+every socket past a `Cb`-threshold in `log H₊`.  `RegisterRepair` re-instantiates it at
 `D := ⌈log X⌉₊` — the ladder the exponent count demands — and inhabits all seventeen
 conjuncts; §1–§2 above hoist `C_q` outside the lever so that the design constant `A` can be
 chosen after it, which is what closes the last circle.  The predicate is GONE.
@@ -316,9 +316,9 @@ Inner, five items:
   `≈ 2.7·10^{43}`), the third bottoms out at `SiegelArm`'s EVT minimum of `‖L(s,χ)‖` on a box
   uniform over `q ≤ Q_m` — **the Siegel-zero obstruction itself**.  No effective bound for it
   exists anywhere in the corpus or in the literature, so it is carried by name, with the trace
-  behind it.  At the terminal's own regime the cushion admits `K_vt ≤ e^{518}/128 ≈ 10^{222}`.
+  behind it.  At the terminal's own regime the cushion admits `K_vt ≤ e^{518}/128 ≈ 7·10^{222}`.
 
-`v5` remains true and citable; `v6` supersedes it. -/
+`v5` remains true; `v6` supersedes it. -/
 theorem logChowla2_ineffective_v6 (A₀ : ℝ) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ) (Kvt : ℕ → ℕ → ℝ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧

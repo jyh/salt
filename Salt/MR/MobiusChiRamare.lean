@@ -67,8 +67,8 @@ HYPOTHESES** here:
 * `htail : ∑_{√y < b ≤ y} w_r(b)/b ≤ ε` (deliverable form: `ε = (log y)^{−A}`).
 
 Everything else in this file is UNCONDITIONAL except the single slot `MmuChiRate`
-(`Salt/MR/LambdaRateTwisted.lean`), the port's open centerpiece (obligations O4 + O5),
-consumed as a hypothesis.
+(`Salt/MR/LambdaRateTwisted.lean`), the port's centerpiece (obligations O4 + O5; proved since:
+`Salt.MR.mmuChiRate_holds_gated`), consumed as a hypothesis.
 
 **Why the hypotheses stay inside the freeze's `log Q/log P` genre.**  §2's
 `ramTailWeight_le_zero_param` shows `w_r` is ANTITONE in `r` on `[0,1]`, so
@@ -124,7 +124,7 @@ file's import cone); it is named as the consumer's route and the mass is carried
   `ramTailWeight_eq_sum_divisors` as a corollary; then the convolution identity
   `mu_mul_ramTailWeight` / `muGr_eq_sum_divisorsAntidiagonal`.
 * **§4** `MmuGrChi` and the twisted hyperbola fold `MmuGrChi_eq_sum` (UNCONDITIONAL).
-* **§5** `norm_MmuGrChi_le_split` (the unconditional two-row split) and THE DELIVERABLE
+* **§5** `norm_MmuGrChi_le_split` (two-row split, `hsmall`/`hmass`/`htail`) and THE DELIVERABLE
   `MmuGrChi_rate` (from `MmuChiRate` + `M` + the tail hypothesis).
 * **§6** `MmuRamChi`, `MmuRamChi_eq_integral` (the `∫₀¹ dr` composition through the LANDED
   `Salt.MR.integral_cpow_unit`), `norm_MmuRamChi_le_of_uniform` (the LANDED
@@ -641,8 +641,8 @@ theorem norm_MmuGrChi_le_split {q : ℕ} (χ : DirichletCharacter ℂ q) (t : �
 
 /-- **⟦O6⟧ THE DELIVERABLE — the damped twisted Möbius rate.**
 
-From the twisted μ-rate slot `MmuChiRate` (**NOT LANDED** — it is the port's obligations O4 +
-O5, see its docstring in `Salt/MR/LambdaRateTwisted.lean`) plus the two NAMED window
+From the twisted μ-rate slot `MmuChiRate` (the port's obligations O4 + O5; a theorem since,
+`PortClose.mmuChiRate_holds_gated`) plus the two NAMED window
 hypotheses, the RAMARÉ-DAMPED twisted datum inherits the rate at every saving `A > 0`:
 
   `‖∑_{m ≤ y} μ(m)r^{ω(m;P,Q)}χ̄(m)m^{it}‖ ≤ C'·y/(log y)^A`,

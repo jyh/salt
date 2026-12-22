@@ -41,15 +41,15 @@ LEMMAs with a motive, applied directly or via `induction … using`.
 
 ### "Could-have-consumed" audit (design check — NO retrofit performed)
 
-* `BDH.dyadic` (`Salt/LS/BDH.lean:243,311`): `rw [← sum_fiberwise_of_maps_to hmaps g]`
+* `BDH.dyadic` (`Salt/LS/BDH.lean`): `rw [← sum_fiberwise_of_maps_to hmaps g]`
   then `(sum_le_sum hfiber).trans` **is exactly** `dyadic_cover_sum_le_range`
   (`S = Icc 2 Q`, `b = Q`, `B j = (1/2^j)((2^{j+1})²+13(x+1))·SL2`).  The
   geometric close (`hgeom1`, `hgeom2`) is `geom_two_pow_range_le` (r=2, top) and
   `geom_half_range_le` (r=½, bot).
-* `TypeII.typeII_disc_reduce` (`Salt/BV/TypeII.lean:412-444`): the inner
+* `TypeII.typeII_disc_reduce` (`Salt/BV/TypeII.lean`): the inner
   `sum_fiberwise_of_maps_to hmaps` into `Icc imin I` **is exactly**
   `dyadic_cover_sum_le` (`lo = imin` from the `(log x)^C < f` cutoff, `hi = I`).
-  The `Icc (2^i) (2·2^i)` block-containment (lines 434-438) is `mem_dyadic_block`.
+  The `Icc (2^i) (2·2^i)` block-containment is `mem_dyadic_block`.
 * `TypeIIClose.dsA/dsB/dsC/dsD` (`Salt/BV/TypeIIClose.lean:459-600`): the four
   closes are `geom_sum_le_top_Icc` (dsA, r=2), `geom_sum_le_bot`/`sum_inv_sqrt_dyadic`
   (dsB, r=1/√2), `geom_sum_le_top`/`sum_sqrt_dyadic` (dsC, r=√2), and

@@ -13555,7 +13555,7 @@ rho293_le_seam strengthened to 2 < e — THE WAVE'S ONLY NON-NUMERAL
 CODE LINE. The frozen 𝒰-leg 1/500s verified UNMOVED in place.
 **(g) for the close: the re-cut gate lemmas currently have NO
 consumers — the T0-supplier close consumes them first.** BOXPIECE
-sealed in this batch (FarL2 §12: the 1/16 piece transport at zero
+sealed in this batch (FarL2 §13: the 1/16 piece transport at zero
 threshold cost; box_floor_clears_gate_45 already at the ruled
 numerals).
 
@@ -15068,7 +15068,7 @@ where it knows `P,Q`. Deviation: `mul_apply_mul_twist` cited, not
 instantiated (ℝ-valued carriers keep `w_r ≥ 0` first-class; `chiBarTwist_mul`
 called directly, same content).
 
-**⟦D4 — THE HalaszIntegersChi DISCHARGE: ROUTE C, UNCONDITIONAL — and BOTH
+**⟦D4 — ROUTE C PROVES THE `φ(q)`-GRADED ROW, NOT THE LITERAL `HalaszIntegersChi` — and BOTH
 freeze routes were WRONG.⟧** The adjudication first, because it is the
 finding: **the slot is a DISCRETE MEAN-VALUE (Halász–Montgomery large-values)
 row over PAIRS for an ARBITRARY `a : ℕ → ℂ`** — no multiplicativity, no
@@ -18785,7 +18785,7 @@ maestro-verified; 12/12 axioms.
 
 Build: full `lake build` **EXIT 0** taken from `$?` through redirection (NEVER a pipe), 186 warnings -- byte-identical to the pre-repair count -- 0 errors; `logChowla2_witnessed_scale_flat_L` audits ✓ 3 axioms. Files: S15SelLinear, S15SelLinearWide, FlatFloorBump, S16FlatTerminalLinear. NOT committed with this wave: `Salt/MR/S13CapGateLinear.lean`, another executor's file in flight at commit time.
 
-## (2026-08-01 21:37 PDT) **THE LAST NAMED SUPPLY IS PAID -- `S15CrossingBound_L_gk` DISCHARGED; `logChowla2_witnessed_scale_flat_L_v2` IN KERNEL, build 9674 exit-0 VERIFIED BY `$?`** (CAPGATE-L)
+## (2026-08-01 21:37 PDT) **THE LAST NAMED SUPPLY IS TRADED -- `S15CrossingBound_L_gk` FROM FOUR NUMERIC RIDERS AND TWO PREDICATES; `logChowla2_witnessed_scale_flat_L_v2` IN KERNEL, build 9674 exit-0 VERIFIED BY `$?`** (CAPGATE-L)
 
 **THE THREE MISSING OBJECTS, MINTED.** ⟦LADDER-L RE-FIRE⟧ named three objects that did not exist and priced the lane at ~4.6k landed lines. The wave came in at **1232 lines / 19 declarations, two new files** (`Salt/MR/S13CapGateLinear.lean` 1025 ln, `Salt/MR/S16FlatFinal.lean` 207 ln), FIRST-ATTEMPT green on every piece but two one-line slips (a `rw [s13VJ_gk]` left un-substituted; a `linarith` that could not divide by the literal `9.60000096` -- `gcongr`). The three: `S13CapGatePerBlock_L_gk` (the 37-field per-block gate), `s13CapGrid_all_L_gk` (the 18-field grid supply), `doorCapBundle_at_workingPoint_perBlock_L_gk` (the composite), plus the two bundles between them (`s13_doorCapErrWS_perBlock_L_gk`, `s13_doorCapBase_perBlock_L_gk` -- 58 fields at one `refine`), the budget field `s16_budget_field_L_gk_96`, and the cap-gate supply `s16_capGate_supply_L_gk`.
 
@@ -22294,7 +22294,7 @@ in use at `Salt/Goldbach/Final.lean:108`, so the import path was known-good rath
 ### WHAT LANDED
 
 ```lean
-theorem sqrt_gcd_le_sum_sqrt_divisors (n m : ℕ) (hn : n ≠ 0) :
+theorem sqrt_gcd_le_sum_sqrt_common_divisors (n m : ℕ) (hn : n ≠ 0) :
     Real.sqrt (Nat.gcd n m) ≤ ∑ d ∈ n.divisors.filter (· ∣ m), Real.sqrt d
 
 theorem sum_sqrt_gcd_div_le (n : ℕ) (hn : n ≠ 0) :          -- HB (7.7), second line
@@ -22412,7 +22412,7 @@ eq. (5.12)). ***That expression is `Nat.lcm α₂ q` on the nose*** — mathlib 
 def roadModulus (α₂ q : ℕ) : ℕ := α₂ * q / Nat.gcd α₂ q      -- HB (5.12)
 theorem roadModulus_eq_lcm  : roadModulus α₂ q = Nat.lcm α₂ q := rfl
 theorem dvd_roadModulus     : q ∣ roadModulus α₂ q
-theorem dvd_roadLevel       : q ∣ roadModulus α₂ q * δ₁ * w₁   -- the shape §5 fires
+theorem dvd_roadModulus_mul : q ∣ roadModulus α₂ q * δ₁ * w₁   -- the shape §5 fires
 theorem dvd_roadModulus_left : α₂ ∣ roadModulus α₂ q
 ```
 
@@ -22440,7 +22440,7 @@ on the assumption that `[3 axioms]` is what clean looks like.** These rows are *
 ```
 Salt.Weil.roadModulus_eq_lcm      does not depend on any axioms
 Salt.Weil.dvd_roadModulus         [propext, Quot.sound]     -- no Classical.choice
-Salt.Weil.dvd_roadLevel           [propext, Quot.sound]
+Salt.Weil.dvd_roadModulus_mul     [propext, Quot.sound]
 Salt.Weil.dvd_roadModulus_left    [propext, Quot.sound]
 ```
 
@@ -24313,7 +24313,7 @@ At 05:0x I posted M2 with a named residual: *"whether the `1/16` reaches the MAS
 remaining half and I have not proved it."* **Looked. It was answered and wired before tonight.**
 ```
   FarL2 §12  box_floor_M0_pieceDatum   boxM0 (K+D) q X ≤ 𝔻²(pieceDatum χ 𝒥 …, costwist v; X)
-             LANDED · AUDITED All.lean:3488 · CONSUMED M4T0Discharge:34 · M4RowLinear:7026
+             LANDED · AUDITED All.lean:3488 · CONSUMED M4T0Discharge:34 · M4RowLinear:7066
   FarL2      box_floor_clears_gate_45  AUDITED All.lean:3489; All.lean:3449 records
              "⟦T₀-SUPPLIER CONSUMES⟧ … floor + mask + gate in one implication"
   M4T0Datum  winCutH_doorChiCoeff_split_L splits the DOOR's cut datum into exactly those pieces

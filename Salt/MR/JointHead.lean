@@ -264,7 +264,7 @@ the per-`α` window cross-integral.  The `β`-integral of `supF·crossKer` is ma
 weight on `c₀−α−β`, a THREE-line cross-integral the single-line `dirichlet_plancherel` /
 `k4_cross_CS` cannot diagonalize (a genuinely new Plancherel variant — STOP + socket, per
 the campaign law).  The pretentious socket `hpret` (`Fbound σ ≤ e^{−M}·L`) is SupF's
-general-`g` distance split (the PENDING residual — SupF lands the pin `σ = 1/L` via
+general-`g` distance split (since in `PretSupply` — SupF lands the pin `σ = 1/L` via
 `head_pin_bound`, but the `loglog X − M(t)` evaluation is available only at the principal
 datum); `htriv` (`Fbound σ ≤ 1/σ`) is the Mertens 1/σ side.  `sigma_cutoff` itself is
 consumed unconditionally. -/
@@ -646,8 +646,8 @@ the binder does NOT provide:
      upward — neither is in the binder.
   3. `Fbound` and `supF` are ABSTRACT parameters here; a genuine discharge must INSTANTIATE
      `Fbound σ := (S-ladder integrand at β = σ−1/L)` and then re-prove `hpret`/`htriv` for THAT
-     concrete `Fbound` — which is exactly SupF's PENDING pretentious residual (`supf-design.md`,
-     SF-2/SF-3, on HOLD).
+     concrete `Fbound` — which was exactly SupF's pretentious residual (`supf-design.md`,
+     SF-2/SF-3), supplied since in `PretSupply.lean`.
 
 Hence `hbridge` is dischargeable only in a DOWNSTREAM lemma that first fixes `c₀ = 1+1/L`,
 `L = log X`, `η = 1/log y`, `1/L ≤ η`, and supplies the concrete `Fbound` from SupF — NOT at the

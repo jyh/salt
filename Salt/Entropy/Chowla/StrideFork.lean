@@ -573,7 +573,7 @@ noncomputable def MRTUniformityXiAff (h : ℕ) (R : ChowlaRegimeAff) (δ : ℝ) 
       ≤ δ * (H : ℝ)
 
 /-- **F1-D2 (def).**  The `Ξ`-SUMMED `L²` door at `(a, b, h)`: `MRTUniformityXiL2H h`
-(`ShiftFork.lean:538`) with the set and the measure swapped.  This is the door the live lane
+(`ShiftFork.lean`) with the set and the measure swapped.  This is the door the live lane
 walks (the `L²` road, `DoorReceipt`); the `L¹` door above is its Jensen shadow. -/
 noncomputable def MRTUniformityXiL2Aff (h : ℕ) (R : ChowlaRegimeAff) (ρ : ℝ) : Prop :=
   ∀ H : ℕ, ∀ [NeZero H], R.Hlo ≤ H → H ≤ R.Hhi →

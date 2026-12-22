@@ -47,7 +47,7 @@ coefficient over the full flat window `[1,3]` — equivalently `∫_2^4 log(s/2)
 `0.3554`; see the flag) plus a nonnegative tail.  The two-level ratio is `cflatI + Tail/massE(m−1)`,
 `→ 0.52239` as `k → ∞`.
 
-## Status (Iron Rule 4): FLOOR A landed; the head+tail certification is the remaining C1cσ debt.
+## Status when written: FLOOR A landed. C1cσ's debt is paid since: `massSum_le_A2_final`.
 
 Landed here (sorry-free, axiom-clean): the mass recursion identity (`massE_recursion`), the flat
 split (`massE_flat_split`), `cflatI`'s certified rational bound (`cflatI_le_half`), the level-2
@@ -56,7 +56,7 @@ the reindex `massSum_reindex` (`Σ_{k even} massE k = Σ_j massE (2j)`) and the 
 split `massSum_le_head_add_geomtail`, keyed on an abstract two-level mass contraction
 `massE (2(j+1)) ≤ r·massE (2j)` fed through `PLCascade.geom_tail_ratio`.
 
-Remaining C1cσ debt (multi-session): (1) the sharp head masses `massE 4..K*` as tight rationals —
+C1cσ's debt, as it stood: (1) the sharp head masses `massE 4..K*` as tight rationals —
 each `= cflatI·massE(k−2) + Tail_k` needs a tight bound on `Tail_k`, and (2) the contraction
 constant `r ≤ 0.55` (the hypothesis of `massSum_le_head_add_geomtail`).  Both need the odd-tail
 profile decay: `Tail_k = ∫_2^{m} fseq (m−1)(w)·Φ(w) dw`, `Φ(w)=∫_3^{w+1} log((u+1)/2)/u du` (a

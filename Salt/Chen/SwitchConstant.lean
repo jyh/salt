@@ -30,7 +30,7 @@ This DECOUPLES C5 from the integral: the switch constant enters downstream only
 through the literal `0.363084`, and the margin `0.4 − 0.363084 = 0.036916` is
 comfortable.  `cbar_pos` is the downstream well-definedness sanity check.
 
-## Status of the honest integral bound `c̄ < 0.363084`  (FLOORED — deferred)
+## Status of the integral bound `c̄ < 0.363084`  (deferred here; since: `cbar_lt`, `CbarCert`)
 
 Not proved here. The certificate gap `0.363084 − c̄ ≈ 2.7·10⁻⁷` is intrinsically
 tight: any *certified* elementary majorant `h ≥ g` must satisfy `∫h < 0.363084`,

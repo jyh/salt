@@ -43,8 +43,8 @@ toward the terminal `prop_A3'` (M_range form, capped domain).
   §8 eq-(24) decomposition of the mean square into the `int_U` (Halász / T1-decay,
   conditional on Part 1's `hhead` supplying the ball head) row and the `E1 + E_j`
   moment row, each carried as a NAMED hypothesis pointing to the landed row lemma,
-  assembled to the `(T/X + 1)`-graded total.  The single still-missing analytic input
-  is Part 1's H-EXIT (the ball head); the assembly is otherwise closed.
+  assembled to the `(T/X + 1)`-graded total.  The single analytic input missing
+  at landing was Part 1's H-EXIT (the ball head); since: `ball_sup_closed_star` (`FarStar`).
 
 Source pins (D5): MR arXiv **v4** (`1501.04585v4`) §8; MRT v3 Appendix A (Prop A.3,
 Lemmas A.4–A.8, the corrected slow-`M` route).
@@ -192,7 +192,7 @@ theorem T1_decay_corrected_fgJ {f : ℕ → ℂ} (hf : ∀ n, ‖f n‖ ≤ 1) (
 
 The §8.4 collect step: the range `[T₀,T]` mean square splits (MR eq (24)) into the
 `int_U` row (§8.3 — Halász / the T1 pointwise decay + large values) and the `E1 + E_j`
-moment row (§8.1/8.2).  With the T1-decay ball head still awaiting Part 1's H-EXIT, the
+moment row (§8.1/8.2).  This was written before Part 1's H-EXIT (the ball head) landed: the
 `int_U` grade is carried as the NAMED hypothesis `hunit` (dischargeable by
 `T1_decay_corrected_fgJ` once Part 1 supplies `hhead`), and the moment grade as `hmom`
 (dischargeable by `moment_core_bound`, `lemma13_moment` and `moment_core_bound_large_T`).  The
@@ -203,9 +203,10 @@ pattern: the content lives in the landed lemmas and in Part 1's single residual.
 The §8 eq-(24) decomposition `∫_{-T}^T |F|² = int_U + moments` (hypothesis `hsplit`, the
 named §8 seam), with the `int_U` row bounded by the Halász/T1 grade `Gunit` (`hunit`,
 `T1_decay_corrected_fgJ`-conditional on Part 1's `hhead`) and the moment row bounded by
-`Gmom` (`hmom`, by `moment_core_bound` and `lemma13_moment`), assembles to
+`Gmom` (`hmom`; `moment_core_bound` and `lemma13_moment` bound such a row), assembles to
 `∫_{-T}^T |F|² ≤ Gunit + Gmom` — the frozen `prop_A3'` grade with every row growing-quantity
-in-statement (#253).  The single open input is Part 1's H-EXIT (the ball head). -/
+in-statement (#253).  All three rows are hypotheses here: this is the assembly alone, and it
+supplies none of them. -/
 theorem prop_A3'_assembly {N : ℕ} {a : ℕ → ℂ} {T Iunit Imom Gunit Gmom : ℝ}
     (hsplit : (∫ t in (-T)..T, ‖spoly N a t‖ ^ 2) = Iunit + Imom)
     (hunit : Iunit ≤ Gunit) (hmom : Imom ≤ Gmom) :

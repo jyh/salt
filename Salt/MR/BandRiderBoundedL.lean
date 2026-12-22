@@ -10,8 +10,8 @@ import Salt.Tactic.AuditAxioms
 /-!
 # O114 row 502, the linear half: the band-lane riders at the linear door hold
 
-`S16BandLaneCBoundedL K` is the landed theorem `m4_hband_at_door_slot_split_graded_L_gk` (its
-`K`-uniform form) with one extra conjunct, `Real.log Cband ≤ 40`, on the chain's own constant.
+`S16BandLaneCBoundedL K` is the landed theorem `m4_hband_at_door_slot_split_graded_L_gk` at `K`
+with one extra conjunct, `Real.log Cband ≤ 40`, on the chain's own (in the proof `K`-free) constant.
 That constant is minted by `MlambdaChi_rate` as `2·C_mu·4^A + 1` and passes UNCHANGED down the
 linear links; the hoist then prices the band at `Cband·4^A·(e^52.5·4^1.05) + 1`. `MmuChiRate`'s
 witness is opaque, so this file re-runs the four linear links as `_at` twins, each a copy of the
@@ -316,8 +316,8 @@ theorem bandRiderL_log_const_le_forty : Real.log (2 * 1 * (4 : ℝ) ^ s13Aexp + 
 
 /-- **The linear rider at any socket** (`s16BandLaneCBoundedL_at_socket`) — the chain at
 `C_mu = 1` (`mmuChiRate_eps` at `ε = 1`) and `A = s13Aexp`: the door half's two twins, then the
-four linear twins, at `Cband = 2·1·4^s13Aexp + 1 = 129`. `S16BandLaneCBoundedL K` is its
-instance at `SocketBaseL`, and `S16BandLaneCBoundedLH h K` at `SocketBaseLH h`. -/
+four linear twins, with `log Cband ≤ 40` (proof: `Cband = 129`). `S16BandLaneCBoundedL K` is
+its instance at `SocketBaseL`, and `S16BandLaneCBoundedLH h K` at `SocketBaseLH h`. -/
 theorem s16BandLaneCBoundedL_at_socket (K : ℕ)
     (Sock : ChowlaRegime → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop)
     (hSq : ∀ (R : ChowlaRegime) (M H L q j A s : ℕ), Sock R M H L q j A s → 0 < q) :

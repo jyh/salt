@@ -277,7 +277,7 @@ constant `C` such that for `x ≥ 2`, `q ≥ 1`,
     `≤ C·(2^{ω(q)}·(√x/q + 1)·log x + √x·log x/φ(q))`.
 
 Summed over `q ≤ x^θ` with the landed `GehPp2` sums this is `≪ √x·log²x + x^θ·log x`.
-`C = 2/log 2`; the `√x·log x/φ(q)` term rides free (the clean bound needs only the
+The proof takes `C = 2/log 2`; the `√x·log x/φ(q)` term rides free (the clean bound needs only the
 residue part). -/
 theorem seqDiscrepancy_pp2Term_bound :
     ∃ C, 0 < C ∧ ∀ x q : ℕ, 2 ≤ x → 1 ≤ q →

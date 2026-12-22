@@ -397,7 +397,7 @@ the ℕ-carrier bridges, the sharp weighted double sum satisfies
 
 where the correction terms — the two outer boundary primes `zN`, `yN`, the outer Abel error
 `(21/log zR)·I(zR)`, and per fibre the sharp boundary prime `⌊√(x/p₁)⌋₊` and the inner Abel
-error `(21/log yR)·h_{p₁}(√(x/p₁))` — are each `o(1/log x)` (see `weightedPairSum'_correction_le`).
+error `(21/log yR)·h_{p₁}(√(x/p₁))` — are each `o(1/log x)` (at op: `CountAtOp3.corr_le_at_op`).
 This is the sharp-cutoff FIX of catch #55: the leading constant is `c̄`, not `c̄ + 0.744`.
 Composes `weightedPairSum'_fibered`, `inner_fiber_le` per fibre (via `fiber_window`), the outer
 bridge `S1set_subset_insert`, `applicationB`, and `Ifun_integral_eq_cbar`. -/

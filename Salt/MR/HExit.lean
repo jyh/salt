@@ -9,7 +9,7 @@ import Salt.MR.ShortIntervalPsi
 import Salt.MR.HalaszHead
 
 /-!
-# H-EXIT (unconditional) — the ramp-sliver bridge (`HExit`)
+# H-EXIT (no `hsliver`) — the ramp-sliver bridge (`HExit`)
 
 The campaign-closing stone of the H-5 v5 wave.  `HalaszIdentity.prop21_unconditional`
 carries a single hypothesis `hsliver : ‖rampTerm g_{t₀} X h y η‖ ≤ E_ramp` — the ramp
@@ -36,7 +36,7 @@ the hat support `N ≤ X+h`:
   supported on `j > X` (`window_pair_untrunc`) and `w · j ≤ X+h < 2X` forces the
   spectator index `w = 1` (`W 1 = 1`).  So `D(N) = D₂(N)`, the pure window-pair
   difference `(Λ_ℓ⍟Λ_ℓ − winCoeff⍟winCoeff)(N)`.
-* **Squeeze support** (`sliver_termwise_le` + `refold`): a nonzero window-pair
+* **Squeeze support** (`defect_partner_in_squeeze`): a nonzero window-pair
   difference at `k·l ∈ (X, X+h]` forces `k` or `l` into the squeeze
   `(⌊y⌋, ⌊y+y·h/X⌋]`; its partner then lands in `(⌊X/·⌋, ⌊(X+h)/·⌋]` — exactly the
   `rampSliverMass` index structure.
@@ -595,7 +595,7 @@ lemma ramp_norm_le_sliverMass (y : ℝ) (g : ℕ → ℂ)
         have hηη : η * η ≤ 1 := by nlinarith [hη0, hη1]
         nlinarith [mul_le_mul_of_nonneg_left hηη hRnn]
 
-/-! ## H-EXIT (unconditional) — `prop21_unconditional_final` -/
+/-! ## H-EXIT (no `hsliver`; `hreg` stays) — `prop21_unconditional_final` -/
 
 /-- **H-EXIT — `prop21_unconditional_final`.  THE S1′ REPRESENTATION STANDS
 UNCONDITIONALLY.**  With every regime hypothesis of the H-5 v5 assembly discharged, the
@@ -1458,7 +1458,7 @@ is main-term-sized when `log y ≍ log X`, only its ball-`L²` mass is tail-grad
 
 **Remaining hypothesis set (the honest frontier).**  Modulo `T1_decay_trivial`'s standard
 binders, the SOLE joint-route residuals are: `supF`'s pretentious socket (`hpret` in
-`sigma_wiring`, SupF's general-`g` distance split — PENDING at `σ > 1/L`), the mixed-line
+`sigma_wiring`, SupF's general-`g` distance split — since in `PretSupply`), the mixed-line
 Plancherel bridge (`hbridge` in `sigma_wiring` — the flagged medium risk, a genuinely new
 three-line variant), and the grade socket (`hgrade` — the `Tsplit`-sharp kernel mass `≍ X`,
 the `arcsinh` refinement flagged in `kernel_mass_ledger`).  Everything else is landed. -/

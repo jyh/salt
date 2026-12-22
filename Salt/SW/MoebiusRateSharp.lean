@@ -22,7 +22,7 @@ reads
 Re-invoking mathlib's Abel-limit theorem and matching against the LANDED limit `0`
 forces the improper `∫_{Ioi 1} φ = 0`. Splitting `Ioi 1 = Ioc 1 n ∪ Ioi n` gives
   `Mw(n) = M_μ(n)/n + ∫_{Ioi n} φ`,
-so `|Mw(n)| ≤ |M_μ(n)|/n + ∫_{Ioi n} |φ|`. With `mmuRate` at `A = 2`,
+so `|Mw(n)| ≤ |M_μ(n)|/n + ∫_{Ioi n} |φ|`. With `mmuRate_holds` at `A = 2`,
 `|φ t| ≤ 4C₂/(t log²t)` for `t ≥ max(x₀,3)` (the `abelSummand_isBigO` pointwise
 computation), and `∫_{Ioi n} (t log²t)⁻¹ = 1/log n`, whence
   `|Mw(n)| ≤ C₂/(log n)² + 4C₂/log n ≤ 5C₂/log n`   (`n ≥ max(x₀,3)`),
@@ -87,7 +87,7 @@ theorem integral_inv_tlogsq_Ioi' {a : ℝ} (ha : 1 < a) :
 noncomputable def abelPhi (t : ℝ) : ℝ :=
   deriv (fun x : ℝ => x⁻¹) t * ∑ k ∈ Finset.Icc 0 ⌊t⌋₊, ((ArithmeticFunction.moebius k : ℤ) : ℝ)
 
-/-- The pointwise domination `‖φ t‖ ≤ 4C₂/(t log²t)` for `t ≥ max(x₀,3)`, from `mmuRate`
+/-- The pointwise domination `‖φ t‖ ≤ 4C₂/(t log²t)` for `t ≥ max(x₀,3)`, from `mmuRate_holds`
 at `A = 2` (the `abelSummand_isBigO` computation, made pointwise). -/
 theorem norm_abelPhi_le {C₂ : ℝ} {x₀ : ℕ} (hC₂ : 0 < C₂)
     (hb₂ : ∀ y : ℕ, x₀ ≤ y → |Mmu y| ≤ C₂ * y / (Real.log y) ^ (2 : ℝ))
@@ -201,9 +201,9 @@ theorem integral_abelPhi_Ioi_one : ∫ t in Set.Ioi (1 : ℝ), abelPhi t = 0 := 
 /-! ## The sharp rate `|Mw(n)| ≤ C / log n` -/
 
 /-- **The quantitative weighted-Möbius rate.** `∃ C > 0, ∀ n ≥ 3, |Mw(n)| ≤ C / log n`. The
-input to the sharp Barban–Vehov cancellation (feeding the `dh_repulsion` chain). Route: the
+input to the sharp Barban–Vehov cancellation (feeding the `dh_repulsion_ordered` chain). Route: the
 finite Abel identity `Mw(n) = M_μ(n)/n − ∫_{Ioc 1 n} φ`, the improper `∫_{Ioi 1} φ = 0`, and
-`mmuRate` at `A = 2` giving `∫_{Ioi n} |φ| ≤ 4C₂/log n`. -/
+`mmuRate_holds` at `A = 2` giving `∫_{Ioi n} |φ| ≤ 4C₂/log n`. -/
 theorem abs_mwWeighted_le_div_log :
     ∃ C, 0 < C ∧ ∀ n : ℕ, 3 ≤ n → |mwWeighted n| ≤ C / Real.log n := by
   obtain ⟨C₂, x₀, hC₂, hb₂⟩ := mmuRate_holds 2 (by norm_num)

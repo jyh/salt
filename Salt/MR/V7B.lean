@@ -150,7 +150,7 @@ Since O13-e row 213: `halaszPrimesChiGated_of_price_of`, the base's (`PortAssemb
 price (`per_pair_contour`).  This is stone C's residue discharged: the socket's diagonal term
 is `P`, not `φ(q)·P`.
 
-The decay constant is `c = min(c_vk/(2K₄), c₀/(2Cκ), 1/10)`: the first two match the two
+The proof's decay constant is `c = min(c_vk/(2K₄), c₀/(2Cκ), 1/10)`: the first two match the two
 prices' contour depths against the socket's `D₄(qT)` (via `D4_5T1_le_D4` and `D3_5T1_le`,
 then `logDn_mono` for `D₄(T) ≤ D₄(qT)`), the third is what makes `1/T ≤ exp(−c log P/D₄(qT))`
 at `P ≤ T^10`.  The `(log qT)²` factor absorbs `D₅(5T+1)` and `D₄(5T+1)` (`D5_5T1_le`,
@@ -622,7 +622,7 @@ open scoped BigOperators
 Hops 7–8 carry the conjunct through `RegisterCompose`'s `∀K`-hoisted twins.  Hop 9 is where
 the rider is SPENT: `s16_capGate_supply_L_gk_sharpT0`'s `hcs` argument is fed the carried
 conjunct instead of an antecedent, so `Real.exp (-100) ≤ cs` leaves the statement.  Hop 10
-forwards the now-hypothesis-free shape through the flat terminal — **this is the declaration a
+forwards the shape, now without that rider, through the flat terminal — **this is the declaration a
 `v7` mint reads in place of
 `logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist`.**
 
@@ -881,7 +881,7 @@ the terminal now DELIVERS `Real.exp (-100) ≤ cs` instead of asking for it.  Th
 items drops from five to **four**: `T₀`-sharp, `Ks`, `XCeilRiderStrict ε g`, the `K_vt`
 cushion.  Outer: still nothing.
 
-`v6` is byte-untouched and remains citable; this is the form V7-E's mint consumes (composing
+`v6` is byte-untouched; this is the form V7-E's mint consumes (composing
 with V7-C's `_T0arm` arm leaves three).  V7-E is HELD and is not minted here. -/
 theorem logChowla2_ineffective_v6_csarm (A₀ : ℝ) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ) (Kvt : ℕ → ℕ → ℝ),

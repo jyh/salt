@@ -64,11 +64,11 @@ that disposition in the kernel rather than in this prose: `efMultTotal_le_diviso
 
 `psi_explicit_sharpM` / `psi_sharp_at_efHeightM` below are **N1 COMPLETE, UNCONDITIONAL IN
 SIMPLICITY**: the surviving hypotheses are primitivity + the ranges + `hsep` (the well-spacing
-`∃T'`/`∃σ₀'` dodge wave 2 already carried). What A3/A4 still owe downstream is unchanged by this
+`∃T'`/`∃σ₀'` dodge wave 2 already carried). What A3/A4 then owed downstream is unchanged by this
 wave: **A3** — the numeric batching `∑_{|γ| ≤ T} m_ρ/|ρ| ≪ (log qT)²` (unit windows against
 `LFunction_halfbox_zero_count`, now read with multiplicity, and `efMultTotal ≪ T log(qT)`);
 **A4** — the `y^{β₀}/β₀` isolation of the exceptional zero out of `efZeroSumM` and the
-`y^{1/4} log y` prime-power tail.
+`y^{1/4} log y` prime-power tail. A3 has landed since: `efMultHarmonic_box_le`.
 -/
 
 open Complex DirichletCharacter ArithmeticFunction Filter Set Metric MeromorphicOn Function
@@ -1004,7 +1004,7 @@ theorem psi_explicit_sharpM_of_riesz_residues {q : ℕ} [NeZero q] (χ : Dirichl
     _ = (h + 1) * Real.log (y + h) + (E₁ + E₂) / h
           + efMultTotal χ Z * (h * y ^ (σ - 1)) := by ring
 
-/-! ## 5. THE UNCONDITIONAL ASSEMBLY — N1 without `hsimple` -/
+/-! ## 5. THE SIMPLICITY-FREE ASSEMBLY — N1 without `hsimple` -/
 
 /-- **THE SHARP EXPLICIT FORMULA, UNCONDITIONAL IN SIMPLICITY** (`psi_explicit_sharpM`). Wave 2's
 `psi_explicit_sharp` with the `hsimple` hypothesis **gone**:
@@ -1025,7 +1025,7 @@ of the analytic divisor, i.e. already with multiplicity).
 At a set of simple zeros this specializes back to wave 2's statement through
 `efZeroSumM_eq_of_simple` / `efMultTotal_eq_card_of_simple`.
 
-**What A3/A4 still owe downstream**: A3 — the batching `∑_{|γ| ≤ T} m_ρ/|ρ| ≪ (log qT)²` and the
+**What A3/A4 then owed downstream**: A3 — the batching `∑_{|γ| ≤ T} m_ρ/|ρ| ≪ (log qT)²` and the
 numeric `efMultTotal ≪ T log(qT)` from unit windows against the half-box count; A4 — the
 `y^{β₀}/β₀` isolation of the exceptional zero out of `efZeroSumM` and the `y^{1/4} log y`
 prime-power tail. Neither is affected by the re-base beyond reading the count with
@@ -1061,10 +1061,10 @@ theorem psi_explicit_sharpM {f : ℕ} [NeZero f] (χ : DirichletCharacter ℂ f)
   rw [hrw, mul_one] at hmain
   exact hmain
 
-/-- **The unconditional sharp explicit formula at the ruled truncation height**
+/-- **The simplicity-free sharp explicit formula at the ruled truncation height**
 `T = efHeight q = (log q+2)⁴` (the ⟦N0 CLEAR⟧ ruling), differenced at the campaign step
 `h = y/T`. Wave 2's `psi_sharp_at_efHeight` with `hsimple` deleted — N1's deliverable to the
-fulcrum campaign. -/
+fulcrum campaign (still asking box-zero separation `hsep`). -/
 theorem psi_sharp_at_efHeightM {f : ℕ} [NeZero f] (χ : DirichletCharacter ℂ f)
     (hχ : χ.IsPrimitive) (hf : 2 ≤ f) {y σ₀ w : ℝ} (hy : 3 ≤ y) (hw : 0 < w)
     (hσ₀w : 9 / 10 ≤ σ₀ - w) (hσ₀1 : σ₀ < 1)

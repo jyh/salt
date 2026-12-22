@@ -49,7 +49,7 @@ drives to infinity is a different problem — **the chain can pay it itself**.
 
 ⛔ SIBLINGS, never edits: `cofkL_capFreeFloor_at_socket_rated`, `cofkR_cofactorSupply_L_gk`,
 `logChowla2_ineffective_v7_ksarm`, `logChowla2_ineffective_v7_ksarm_g0` and every parent are
-byte-untouched and remain citable.  Scope precision (commission §0): `Qm` is gone from the
+byte-untouched.  Scope precision (commission §0): `Qm` is gone from the
 **V7 live path**, not "the whole chain" — `cofkL_cofactorSupply_L_gk_of_bulk`
 (`CofactorBulk.lean:360`) still consumes the old socket, off-path, untouched here.
 -/
@@ -139,7 +139,7 @@ theorem cofkR_cushion_of_armVt {Kvt A : ℝ} (R : ChowlaRegime)
 /-! ## §3 — N1b: the co-factor supply at the RATED socket
 
 The SIBLING of `RegisterRepair.cofkR_cofactorSupply_L_gk` (⛔ sibling, never an edit — the
-landed name stays byte-untouched and citable).  The refuter pass found the seam the freeze
+landed name stays byte-untouched).  The refuter pass found the seam the freeze
 missed: the ksarm spine has NO socket call; the socket is consumed at
 `RegisterRepair.lean` · `cofkR_cofactorSupply_L_gk` INSIDE the supply theorem, whose STATEMENT hardcodes
 `Kvt : ℕ → ℕ → ℝ` and the `⌈arcDen 12 R.Hhi⌉₊` cushion.  This sibling rethreads exactly that:
@@ -892,7 +892,7 @@ KERNEL FACT (`logChowla2_ineffective_v7_ksarm_g0_of_rated` below).
 
 `logChowla2_ineffective_v7_ksarm`, `logChowla2_ineffective_v7_ksarm_g0`,
 `logChowla2_ineffective_v7`, `…_v6`, `…_v6_csarm`, `…_v6_T0arm` and every parent are
-byte-untouched and remain citable. -/
+byte-untouched. -/
 theorem logChowla2_v7_rated (A₀ : ℝ) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧

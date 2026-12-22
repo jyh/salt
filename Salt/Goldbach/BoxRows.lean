@@ -34,8 +34,8 @@ twin's `box_rows_at_op` (`x`-generic reuse), the per-annulus `L`-scale, and the 
   `le_D_of_mem_QImage`);
 * `hcoupG`/`hcoup3`/`herr_book4` — the SW-coupling rows: EXACT `Kbeta_min_coupling` /
   `Km_min_coupling` / `Kbeta'_min_coupling` (§1 below, `gold_box_hcoupG`/`_hcoup3`/`_herr_book4`);
-* `herr_LEpos`/`herr_scale` — the e-fold window rows: `log_efold_le` / a positivity (§1,
-  `gold_box_herr_scale`; `herr_LEpos` needs `1 ≤ ⌊X/e⌋·M`, the live-box floor);
+* `herr_LEpos`/`herr_scale` — the e-fold window rows: `log_efold_le` / a positivity
+  (`log_efold_nonneg`; `herr_LEpos` needs `1 ≤ ⌊X/e⌋·M`, the live-box floor);
 * `hFX`/`hLbb`/`hfloor`/`hDx` — the outer-scale rows (`F ≤ X`, `log(X·M) ≤ Lb`, the `x^{1/6}` floor,
   `D ≤ √x`), `x`-generic in the twin's `row_hFX`/`row_hLbb`/`row_hfloor`/`row_hDx` shape.
 

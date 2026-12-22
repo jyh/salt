@@ -421,13 +421,13 @@ theorem mrtUniformityXiL2H_of_absWindowSqBound (h : ℕ) (R : ChowlaRegime) (a e
 `(h : ℝ) * arcDen 12 H` in the `α`-binder.  Nothing else moves — same coefficient sequence,
 same measure, same grade shape.
 
-⛔⛔ **THIS HAS NO PRODUCER AND NONE CAN BE MANUFACTURED FROM THE LANDED SOCKET.**
+⛔⛔ **NO PRODUCER OF THIS CAN BE MANUFACTURED FROM THE LANDED SOCKET.**
 `nearRatTight_mono` (`BigXiArc.lean:596-603`) raises caps ONE WAY, so the `α`-set at
 `h · arcDen 12 H` STRICTLY CONTAINS the landed socket's: an inhabitant of `M4SievedDoorSq`
 grades fewer `α` than this asks for, and the implication runs backwards.  Discharging N5's
 `hsock` from the landed socket, directly or through `mono`, is a CORRECTNESS ERROR — not a
-shortcut.  The producer is a W-F3+ wave (the 7 landed producers are all pinned at `arcDen 12`)
-and its first action is a measurement, not a port: whether the `P₁` margin survives
+shortcut.  Its producers are conditional: `HDoorSupply.m4_sievedDoorSqH_of_blockQH`, from the block
+mean square at the inflated cap.  The first measurement was whether the `P₁` margin survives
 `h·(log H)^12 < P₁` at the program's `h`.
 -/
 
@@ -560,14 +560,14 @@ bound) against `bigXi_bounded_500`'s THIRD conjunct — so the exported constant
 
     `KXi = h · 32·K_lcm·(2^35)² / ε^10`  at `ε = 1/500`,
 
-`h`-explicit in the witness and with the constant IN THE STATEMENT.  The `2 ≤ H` side condition
+`h`-explicit in the witness; the statement itself gives only `0 < KXi`.  The `2 ≤ H` side condition
 is free from the regime (`two_le_regime_Hlo`), exactly as at `M4DoorL2.lean:219-221`.
 
 📌 **WHAT THIS DOES AND DOES NOT DO.**  It mints the door; it does not open it.  `hsock` is a
-HYPOTHESIS here, exactly as the landed mint takes its own — and its supplier (N4s) has no
+HYPOTHESIS here, exactly as the landed mint takes its own — and its supplier (N4s) had no
 producer.  ⇒ **the twisted `L²` door is now REACHABLE, NOT DONE**, which is what the D5 fork
-document said all along.  The one open obligation the whole of 7b leaves behind is N4s's
-producer wave. -/
+document said all along.  The one obligation 7b left behind is N4s's producer wave
+(since: `m4_sievedDoorSqH_of_blockQH`, `HDoorSupply`, from the block predicate). -/
 theorem m4_doorL2_supply_500_H (h : ℕ) (hh : 0 < h) :
     ∃ (Cg KXi : ℝ), 1 ≤ Cg ∧ 0 < KXi ∧ ∃ H₀ : ℕ,
       ∀ (R : ChowlaRegime), R.eps = 1 / 500 → H₀ ≤ R.Hlo →

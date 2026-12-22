@@ -917,8 +917,8 @@ private lemma abs_tsum_sub_sum_le {g : ℕ → ℝ} (hg : Summable g)
     _ ≤ ∑' n : ℕ, b n := Summable.tsum_le_tsum hpt habs hbsum
     _ ≤ 2 / ((D : ℝ) + 1) := hbtsum
 
-/-- **H5a (the H freeze's row, verbatim).** `|Σ_{m ≤ M, (m,r)=1} μ²(m) − ρ₀(r/κ(r))M|
-≤ C·√M·σ_{−1/4}(r)`, with `C = 4`.
+/-- **H5a (the H freeze's row, verbatim).** There is `C > 0` with
+`|Σ_{m ≤ M, (m,r)=1} μ²(m) − ρ₀(r/κ(r))M| ≤ C·√M·σ_{−1/4}(r)` (the proof takes `C = 4`).
 
 P1 opens `μ²(m)` as `Σ_{d² ∣ m} μ(d)`; the swap sends the pair `(m, d)` to
 `d ≤ √N`, `m = d²e`, and the coprimality splits as `(d, r) = 1 ∧ (e, r) = 1`; P2 at

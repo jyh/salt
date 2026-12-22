@@ -10,8 +10,8 @@ import Salt.SW.GrahamL2
 /-!
 # The DH balance tail bound and crux (`T-BAL`, R3(b)+R4+R5) — part 2
 
-Continues `Salt/SW/DHBal.lean`. Supplies the multiples-mass (R3(b)), the u-carrying
-tail bound `tail_sum_le_mollified` (R4), and works toward the extraction crux (R5).
+Continues `Salt/SW/DHBal.lean`. Supplies the multiples-mass (R3(b)) and the weight
+sum `sum_abs_grahamGc_sigmaSq_div_le`; the tail bound (R4) and the crux (R5) are not in this file.
 
 ## The honest R3(b) identity (the linchpin, ★★)
 

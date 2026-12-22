@@ -394,7 +394,7 @@ flowchart TB
 **Lean.** `Salt.SelbergPort.selberg_bound_simple`, `Salt.SelbergPort.selberg_bound_muPlus`, `Salt.SelbergPort.selberg_bound_simple_errSum` (Salt/Brun/SelbergPort.lean)
 **Status.** ✅ 2026-07-07 (Opus, delegated port + independent verification: build, axiom audit, statement-fidelity check).
 **Difficulty.** predicted C, actual C (port-assisted).
-**Notes.** Stated for any `s : SelbergSieve`. N5.2 must upgrade the N2.6 `BoundingSieve` to a `SelbergSieve` by supplying `level = N^{2/5}` (so d² ≤ level ⟺ d ≤ N^{1/5}) — a small wrapping step, flagged for N5.2.
+**Notes.** Stated for any `s : SelbergSieve`. N5.2 upgrades the N2.6 `BoundingSieve` to a `SelbergSieve` by supplying `level = N^{1/5}` (`twinSelbergSieve`): ℓ² ≤ level ⟺ ℓ ≤ N^{1/10} in the main term, and d ≤ level in the error sum.
 
 ### M2 — twin instantiation
 
@@ -466,7 +466,7 @@ flowchart TB
 **Statement.** g(p) = ν(p)/(1 − ν(p)); explicitly g(2) = 1 and g(p) ≥ 2/p for odd p. (The exact value at odd p is 2/(p−2); only the inequality is kernel-checked.)
 **Role.** The per-prime lower bounds that make G(z) large — the inputs N3.2 expands.
 **Proof idea.** `selbergTerms_apply` at a prime has a singleton primeFactors product; then field arithmetic.
-**Lean.** `Salt.TwinSieve.selbergTerms_prime`, `Salt.TwinSieve.selbergTerms_two`, `Salt.TwinSieve.selbergTerms_odd_prime_ge` (Salt/Brun/Sieve.lean)
+**Lean.** `Salt.TwinSieve.selbergTerms_prime`, `Salt.TwinSieve.selbergTerms_two`, `Salt.TwinSieve.selbergTerms_odd_prime_ge`, and since N5.2 the exact value 2/(p−2), `Salt.TwinSieve.selbergTerms_odd_prime_eq` (Salt/Brun/Sieve.lean)
 **Status.** ✅ 2026-07-07 (Opus, 1 attempt).
 **Difficulty.** predicted A, actual A.
 

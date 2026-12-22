@@ -51,9 +51,9 @@ honest `0.363084`).
   by the c̄-weighted double sum `weightedPairSum` plus the `|pairSet|/log L₀`
   remainder.  This is the exact input the two Abel passes consume.
 
-The remaining analytic core — the two BJS-Lemma-20 Abel passes (steps 3–5) and the
+The analytic core left here — the two BJS-Lemma-20 Abel passes (steps 3–5) and the
 `t = N^τ` change of variables evaluating the double integral to `c̄/log N`
-(step 6) — is flagged (see `docs/blueprints/flags.md`, CNT2).
+(step 6) — landed since for the sharp sum: `weightedPairSum'_le_cbar` (`CountFinal`).
 
 No `sorry`, no `native_decide`, no new axioms.
 
@@ -362,8 +362,8 @@ integral `∫_{1/8}^{1/3} (1/β)·I(β) dβ / log x` with (after `u = N^β`, `v 
 so `weightedPairSum·log x → c̄`.  This section evaluates the inner integral in
 closed form and identifies the resulting single integral with `cbar`
 (`Salt.Chen.cbar`) — the analytic HEART of the c̄ evaluation, landed here to
-de-risk the WALL.  What remains for step 6 is only the `(t,s) → (β,σ)` change of
-variables that produces this double integral from the Abel-pass output. -/
+de-risk the WALL.  What was left for step 6, the change of variables from
+the Abel-pass output, has landed since: `weightedPairSum'_le_cbar` (`CountFinal.lean`). -/
 
 /-- **Step 6 core — the inner integral.**  For `β ∈ [1/8, 1/3]`, the partial-
 fraction integral evaluates in closed form:

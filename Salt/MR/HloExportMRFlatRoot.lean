@@ -24,7 +24,7 @@ so that
   `9/2` law anywhere in the derivation — the shape bridge is gone, not applied;
 * the base cap is the FLAT cap, whose only named arms are `flatDesignFloor A`
   and the HEIGHT-1 `budgetFloorFlat ε β A`;
-* the design constant `A` rides the `∃`-prefix, SYMBOLIC, above a caller-supplied
+* the design constant `A` rides the `∃`-prefix, SYMBOLIC, at least a caller-supplied
   `A₀` (FLAT-REF §4: no numeral is chosen anywhere in the build).
 
 ⟦THE CHAIN⟧ socket (§1) → loop (§2, and §GK at the lever) → second road (§3, and

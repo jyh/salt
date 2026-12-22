@@ -452,8 +452,8 @@ first bucket term via `κ⁻¹ ≥ 1`.
 The `∑_u Inn²/∏g` sum in `hgap` is **exactly** `mv_J_split`'s left-hand side
 (outer box `kSieveIndex 5 R W'` filtered on `·ₘ = 1`, matching
 `qdiag_eq_yMsq_sum`'s box with no reindex).  κ⁻¹, κ⁻² stay **explicit**;
-`A = Ac + Aself + A'` is `W'`-free (`Ac`, `Aself`, and `mv_J_split`'s `A'` are
-all `(F,m)`-only). -/
+the proof takes `A = Ac + Aself + A'`, which is `W'`-free (`Ac`, `Aself`, and `mv_J_split`'s `A'`
+are all `(F,m)`-only). -/
 theorem qdiag_bridge_of (F : Poly) (m : Fin 5)
     (Ac Aself : ℝ) (hAc0 : 0 ≤ Ac) (hAself0 : 0 ≤ Aself)
     (hgap : ∀ W' D : ℕ, Squarefree W' → 0 < W' → PhiUpperAtom W' → 300 ≤ D →

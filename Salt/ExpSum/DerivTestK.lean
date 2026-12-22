@@ -665,7 +665,7 @@ lemma isVdCBound_succ (K : ℕ) (hK : 2 ≤ K) (Cp : ℝ) (hCp : 1 ≤ Cp) (hih 
         have h1 : (0 : ℝ) ≤ (N : ℝ) * lam ^ α' := by positivity
         linarith
 
-/-- **van der Corput's `k`-th derivative test (uniform in `k`).**  For every
+/-- **van der Corput's `k`-th derivative test (for each `k`).**  For every
 `k ≥ 2` there is a constant `C ≥ 1` such that for any phase `f : ℤ → ℝ` whose
 `k`-th forward differences `dk k f` lie in `[λ, cλ]` on `(a, b)` (`0 < λ`,
 `1 ≤ c`),

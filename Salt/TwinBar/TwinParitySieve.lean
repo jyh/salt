@@ -536,7 +536,7 @@ what turns `m + 1` into `2m` — at `m = 0` the left comparison fails outright (
 residue system mod `d`, and `m` starts at 1.*
 
 ⛔ **SCOPE — this is an INGREDIENT, not a wiring.**  It is pure arithmetic on the weights; it
-mentions no Liouville sum, no atom and no consumer, and **nothing in the corpus consumes it yet**.
+mentions no Liouville sum, no atom and no consumer; `logWeight_affine_le_div` below uses it.
 Like the other two verdict-4 repairs it is route-independent — but it earns its place by being the
 constant the log-rebase pricing needs, not by being connected. -/
 
@@ -594,8 +594,8 @@ consumes; in the flat world the corresponding divergence is what the campaign is
 *The rebase does not make this lemma easier — it makes its HYPOTHESIS available.*
 
 ⛔ **SCOPE.**  This is the abstract step ONLY.  It takes the divergence as a hypothesis and
-supplies nothing toward it; **no landing here produces a survivor, and nothing in the corpus
-consumes it yet.**
+supplies nothing toward it; **no landing here produces a survivor.**  Used since in
+`TwinParityCount.lean` and `TwinParityAtomClasses.lean`.
 -/
 
 /-- **The tail-mass infinitude step.**  A nonnegative weight whose partial sums over `range N` are
@@ -706,12 +706,12 @@ the shape the stone needs.  ⇒ *Same identity, different variable, and the diff
 step that fails.*  What DOES transport is the pointwise Möbius collapse, reused below from
 `Salt.SW.sum_divisors_moebius_real` rather than re-derived.
 
-⛔ **SCOPE — bookkeeping, and nothing consumes it yet.**  It is `w`-generic and says nothing about
-Liouville, about `z`, or about any estimate; the ATOMS on its right-hand side are the open object
-(the Tao Theorem 1.2 campaign, §7's disposition, Captain-gated).  **Landing this does not advance
-the prize; it removes the only non-Tao Lean prerequisite §7 named.** ⚠️ On today's own census this
-name would read as a dead branch until an atom supplier arrives — recorded here so the reading is
-not a surprise. -/
+⛔ **SCOPE — bookkeeping (used in `TwinParityAtomClasses.lean`).**  It is `w`-generic and says
+nothing about Liouville, about `z`, or about any estimate; the ATOMS on its right-hand side are the
+open object (the Tao Theorem 1.2 campaign, §7's disposition, Captain-gated).  **Landing this does
+not advance the prize; it removes the only non-Tao Lean prerequisite §7 named.** ⚠️ On the census
+of the day it landed, this name read as a dead branch, for want of an atom supplier — recorded here
+so that the reading was not a surprise. -/
 
 /-- **The twin-value Möbius unfolding.**  For squarefree `P` and any weight `w`, the sum over
 `n ∈ [1,N]` whose twin value `n(n+2)` is coprime to `P` unfolds exactly over the divisors of `P`:

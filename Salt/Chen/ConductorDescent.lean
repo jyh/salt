@@ -40,7 +40,7 @@ two into `general_BV_closed`: general BV for the prime indicator, `hLargeDisc` s
    are the same order — the constant absorbs into `Kβ/K`), and the **large-conductor
    dyadic energy `hLargeDisc`** (the dyadic-in-conductor descent).
 
-## FLAG (Iron Rule 1 / STOP-AND-FLAG) — the bilinear conductor descent (`hLargeDisc`)
+## FLAG (Iron Rule 1) — the conductor descent (`hLargeDisc`; since: `bilinear_hLargeDisc`)
 
 `general_BV_closed` still takes `hLargeDisc` (the large-conductor character energy
 bound) as a **named hypothesis** — the same slot C3a exposed.  The genuine obstruction
@@ -56,8 +56,8 @@ lossy.  The correct route keeps `A⋆, B⋆` primitive from the start and consum
 landed shell engine `Salt.Chen.bilinTwist_energy_le` (the `(q/φq)`-weighted primitive
 product energy) DYADICALLY in the conductor `f ∈ [F, 2F]`, recovering the `1/f`
 per-block weight and closing the C3a `(q/φq)`↔`(1/φd)` weight mismatch.  That dyadic
-reassembly is the remaining analytic core of C3c and is left as the single named
-`hLargeDisc` input.
+reassembly was the remaining analytic core of C3c and is left here as the single named
+`hLargeDisc` input (`general_BV_cutoff_unconditional`, `WindowSmallChi.lean`, needs none).
 
 Only `[propext, Classical.choice, Quot.sound]` are used.
 -/

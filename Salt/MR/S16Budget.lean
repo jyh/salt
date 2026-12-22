@@ -869,7 +869,7 @@ repairs 1–3 of §6 in place, at the re-cut pin `K = 3.2·10^7`.
 ⟦THE HYPOTHESIS LIST, EXACT AND COMPLETE⟧ everything the inner implication asks for:
 
 * `Kc ≤ 2^20`, `Ct ≤ 2^20` — the two constant-pool numerals (EPSPIN/CgPin genre);
-* `(x₀ : ℝ) ≤ e^{e^{275}}` — ⟦`hx0win`⟧ **the one Siegel item**: `x₀` is Siegel-ineffective,
+* `(x₀ : ℝ) ≤ e^{e^{275}}` — ⟦`hx0win`⟧ **a Siegel item** (`Ks` is another): `x₀` is ineffective,
   no theorem places it in any window, and the conditional carries it named;
 * `Mfl ≤ 2^355` — ⚠ see §6's warning: NOT satisfiable at this `K`;
 * `Hcap ≤ s15WitFloor2` — the road's own base cap against the witness floor;
@@ -2021,9 +2021,9 @@ landed declaration:
   consumer of the cap.
 
 ⟦THE DELIVERABLE⟧ `logChowla2_witnessed_scale_final'_v3`: §6.5's `v2` with `Kc`, `Ct` and
-`cs` at their honest values and the cap relaxed.  After it, exactly ONE numeral rider of the
-terminal is still false at the proof's own witness — `Hcap ≤ s15WitFloor2`, the wall's third
-face — beside the two Siegel items (`x₀`, `Ks`) and the two carried predicates.
+`cs` at their honest values and the cap relaxed.  After it, two numeral riders of the
+terminal are false at the proof's own witness: `T₀` (`RiderTrace`) and `Hcap`, the wall's third
+face, beside the two Siegel items (`x₀`, `Ks`) and the two carried predicates.
 
 **PURELY ADDITIVE.**  No landed declaration is touched. -/
 
@@ -2482,7 +2482,7 @@ their honest values and the base-scale cap widened `2.5×`.
   re-carry is paid inside `S13CapGrid`'s own `gate` exponent margin `3/40 − 2θ₂₉₃ ≥ 0.068`
   (`s16_capgrid_gate_numeric_cs`), so `e^{-100}` is spent, not floored;
 * `T₀ ≤ e^{e^{100}}`, `Kq ≤ e^{100}`, `e^{−100} ≤ Ks` — the fuse's three, unchanged
-  (`Kq` TRUE with 46 orders spare, `Ks` a second Siegel item, `T₀` forced-equality);
+  (`Kq` TRUE with 46 orders spare, `Ks` a second Siegel item, `T₀` out of reach: `RiderTrace`);
 * `S16CofactorSupply_gk` — ⟦RULING 9⟧'s shelved `Rbd`/`Cq` debt, carried;
 * `S16BaseScaleCap96_gk` — ⟦ITEM 3⟧ the base-scale cap at the divisor `9.60000096`
   (`Lp ≥ 9.6Λ·(1 + 10^{-8})`) instead of `24`: `2.5×` more room for every consumer, at the
@@ -2491,8 +2491,8 @@ their honest values and the base-scale cap widened `2.5×`.
 
 ⟦WHAT LEFT THE LIST, EACH REMOVED-BECAUSE-PROVEN⟧ unchanged from `v2`: `(1:ℚ)/2^9 ≤ ε`,
 `1/2^20 ≤ δ₀`, `24·Cg/δ₀ ≤ 2^355` (§6.2), `log C ≤ 40` (§6.4), `Mfl ≤ 2^355` (§6.5, under
-`S16BandLaneCBounded`).  ⟦WHAT REMAINS FALSE⟧ exactly ONE numeral rider — `Hcap` — plus the
-two Siegel items (`x₀`, `Ks`) and the two carried predicates. -/
+`S16BandLaneCBounded`).  ⟦WHAT REMAINS⟧ FALSE: TWO numeral riders, `Hcap` and (`RiderTrace`,
+along this proof) `T₀`; OPEN: the two Siegel items (`x₀`, `Ks`), the two carried predicates. -/
 theorem logChowla2_witnessed_scale_final'_v3 (hband : S16BandLaneCBounded 32000000) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧

@@ -26,7 +26,7 @@ the landed Heath-Brown statement, additively.
 * `SiegelModulusUnbounded` — the compactness gadget INTERFACE (FULCRUM-S2 fills
   the proof).
 * `imsz_implies_fulcrum_of_gadget` — `InfinitelyManySiegelZeros → F(C)`,
-  conditional on the gadget.
+  conditional on the gadget (`imsz_gives_fulcrum_witnesses` does without it since).
 
 ## Coordination (FULCRUM-S1 ↔ FULCRUM-S2, append-only)
 

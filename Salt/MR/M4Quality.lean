@@ -61,7 +61,7 @@ the SINGLE inequality the spine's `g`-arm clears:
 It is a four-armed `max`: the absorption anchor `1000`, the quality arm (the `T₀`-band `M₀`
 against the demand), the band arm (coefficient `1`), and the cap-free arm (`CapFreeFloor3`'s
 own `40·logloglog + 32(…+25)` threshold, absorbed).  `Bfun : ℕ → ℝ` stays a PARAMETER
-throughout — the row's mean-square exit (`M4MeanSq.m4_meansq_per_chi`, and upstream
+throughout — the row's mean-square exit (`M4MeanSq.m4_meansq_per_chi_gen`, and upstream
 `cfb_t0band_supply_chi`) carries its band constant `Kb` as a LEADING existential and prices
 `exp(−cfbM0 Kb q X/e)`, so its consumer instantiates `Bfun := fun _ => Kb` (or the `max` with
 `m4QualityB`) INSIDE the `obtain` — refuter catch K6, the regime must be drawn inside the

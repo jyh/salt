@@ -23,8 +23,8 @@ keystone re-architected; TK1 = the log-majorant toolkit needed by EVERY route). 
   rational `norm_num` checks; `n = 10` Taylor terms give ≲1e-8 per point on `[1,2]`.  Points with
   `log > 1` (e.g. `log 3`) are split as `log 2 + log(3/2)` (both `< 1`).
 * **Panel log envelopes** (`log_half_le_tangent`, `log_half_ge_chord`): on a panel `[p,q] ⊂ (1,∞)`,
-  `log(s/2) ≤` the tangent line at the midpoint (concavity, via `log_le_sub_one`) and `≥` the chord
-  (concavity, via `strictConcaveOn_log_Ioi`), both with rational log values at the knots.
+  `log(s/2) ≤` the tangent line at the midpoint (concavity: `Real.log_le_sub_one_of_pos`), `≥` the
+  chord (concavity, via `strictConcaveOn_log_Ioi`), both with rational log values at the knots.
 * **The rational panel quadrature** (`integral_quad`, `panel_le`, `panel_ge`): `∫ (A+Bs+Cs²) =`
   exact rational; with a per-panel linear×linear (log-envelope × rational-weight-envelope) product,
   every panel integral is bounded by an EXACT rational — no logs in the answer, all `norm_num`.

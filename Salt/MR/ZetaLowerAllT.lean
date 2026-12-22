@@ -22,7 +22,7 @@ assembled from three ranges:
   posture REGISTERED (freeze: "compact-min discharge... eps0 in c3" pattern);
   the design-grade absorbed constant is `≈ loglog T₀ ≈ 1251`.
 * `|t| ≤ 3` — the `Zc` pole-patch (`zeta_lower_small_t`), mirroring
-  `Zc_patch_lower` (`ZetaInvShallow.lean:104`): `Zc = (s−1)ζ` is continuous and
+  `Zc_patch_lower` (`Salt/SW/ZetaInvShallow.lean`): `Zc = (s−1)ζ` is continuous and
   nonvanishing on the compact `[1,2] × [−3,3]`, and near the pole the `(s−1)`
   factor only HELPS (`‖ζ‖ = ‖Zc‖/‖s−1‖ ≥ δ/4`).  The single excluded point is
   `s = 1` itself (`d' = 0, t = 0`), where mathlib's `ζ(1)` is a junk value —
@@ -180,7 +180,7 @@ S2 pow-grade tail bound as the NAMED HYPOTHESIS `hpow` (the freeze's wave-1
 `zeta_pow_lower` shape, `|t| ≥ T₁`), the three ranges compose into the uniform
 `c''·(log(|t|+3))^{-3/4}·(loglog(|t|+16))^{-4} ≤ ‖ζ(1+d'+it)‖` for ALL `t`
 (and all `d' ∈ [0,1]`, excluding only the pole point `d' = 0 ∧ t = 0`).
-`c'' = min(c', ε₀, δ)`; the `[3,T₁]` fill constant `ε₀` is the nonconstructive
+The proof takes `c'' = min(c', ε₀, δ)`; the `[3,T₁]` fill constant `ε₀` is the nonconstructive
 compact minimum (design-grade value `≈ e^{−1251}`-ish, absorbed). -/
 theorem zeta_lower_all_t_of_pow {c' T₁ : ℝ} (hc' : 0 < c') (hT₁ : 3 ≤ T₁)
     (hpow : ∀ d' t : ℝ, 0 ≤ d' → d' ≤ 1 → T₁ ≤ |t| →

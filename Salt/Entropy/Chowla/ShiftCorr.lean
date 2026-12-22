@@ -4,8 +4,8 @@ License, Version 2.0; see `Salt/Entropy/LICENSE-PFR-Apache-2.0`.
 
 # Shift invariance for correlation integrals against `logMeasure` (spine node SHIFT-CORR)
 
-The carrier the STMT2 residual (`hreduce`) is blocked on: `harmonic_shift_l1_le`
-(`Invariance.lean`) moves window LAWS, but Tao's Prop 2.6 reduction needs the
+The carrier the STMT2 residual (`hreduce_holds_final` since) was blocked on:
+`harmonic_shift_l1_le` (`Invariance.lean`) moves window LAWS, but Tao's Prop 2.6 reduction needs the
 approximate translation invariance of a general bounded FUNCTION's expectation.
 
 For any `f : ℕ → ℝ` with `|f| ≤ 1` and a shift `s : ℕ`, under `logMeasure x ω` the

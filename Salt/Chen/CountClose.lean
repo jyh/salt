@@ -25,7 +25,7 @@ of the inner `p₂`-integral beyond the `√(x/p₁)` cutoff of `Ifun`.
   `∫_{√(x/p₁)}^{√x+1} h_{p₁}(t)/(t log t) dt` via a direct integrand estimate (integrand
   `≤ 36/(t·log²x)` on the tail, then `∫ dt/t = log(b/a)`).
 
-## ⚠ A DESIGN GAP surfaced by this node (see `flags.md`, the AB3 entry)
+## ⚠ A DESIGN GAP surfaced by this node (`flags.md`, AB3; fixed since: `weightedPairSum'_le_cbar`)
 
 The landed `pairSet`/`S2set` cut the inner window at `p₂² ≤ x` (i.e. `p₂ ≤ √x`), whereas
 BJS Lemma 52 — and the landed `cbar` — correspond to the SHARP admissible cutoff

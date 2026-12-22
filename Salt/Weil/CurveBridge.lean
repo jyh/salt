@@ -25,7 +25,7 @@ consumes.
   terms: the bijection is exact.
 
 * **The curve** (`curvePoly`) `f = (X^p − X)² − C (4ab)` over `𝔽_{p^n}`, with
-  `curvePoly_eval`, `curvePoly_natDegree`, `curvePoly_coeff_zero`.
+  `curvePoly_eval`, `curvePoly_natDegree`, `curvePoly_coeff_zero_ne_zero`.
 
 * **The not-a-square lemma** (`curvePoly_not_isSquare`, PB-floor (3), Harcos p. 12): the
   gating hypothesis of `weil_stepanov`. If `f.map` into the algebraic closure were `g²`, then

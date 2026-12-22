@@ -294,7 +294,7 @@ theorem tripleSum_eq_fiberSum (x z y : ℕ) :
   rw [tripleSum_eq_card, hnat, Nat.cast_sum]
 
 /-- **The exact fiber decomposition (AP-restricted).**
-`tripleSumW = Σ_{q ∈ pairSet} #fiberW(q)`. -/
+`tripleSumW = Σ_{q ∈ pairSet} #(fiberPrimesW Q a x q)`. -/
 theorem tripleSumW_eq_fiberSum (Q a x z y : ℕ) :
     tripleSumW Q a x z y = ∑ q ∈ pairSet x z y, ((fiberPrimesW Q a x q).card : ℝ) := by
   classical

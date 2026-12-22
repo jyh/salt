@@ -27,18 +27,18 @@ import Salt.BV.DivisorSum
 /-!
 # The BV rung (`bv`) — aggregate import
 
-Bombieri–Vinogradov modulo the single named `SiegelWalfisz` gate. Design:
-`docs/blueprints/bv.md`. Extended as modules land; wired into `Salt.lean`
-from the first commit so the bare `lake build` covers the track.
+Bombieri–Vinogradov modulo the single named `SiegelWalfisz` gate (proved since:
+`Salt.SW.siegelWalfisz_holds`). Design: `docs/blueprints/bv.md`. Extended as modules land; wired
+into `Salt.lean` from the first commit so the bare `lake build` covers the track.
 
 **Headline (`bounded_gaps_of_siegelWalfisz`).** Bounded prime gaps —
 `∃ C, ∀ N, ∃ p q, N < p ∧ N < q ∧ p ≠ q ∧ p.Prime ∧ q.Prime ∧ |q − p| ≤ C` —
-unconditional modulo the single named classical gate `SiegelWalfisz`, zero axioms, zero sorries;
+from the one hypothesis `SiegelWalfisz` (proved since: `Salt.SW.siegelWalfisz_holds`), no `sorry`;
 the first Bombieri–Vinogradov chain consumed by a downstream theorem, in any public artifact as
 of 2026-08-11 (priority survey row 2). The chain: `psi_BV_of_siegelWalfisz'` (ψ-form BV) →
 `psiToPiTransfer_holds` (the Abel ψ→π bridge) →
 `hasLevel_half_of_siegelWalfisz : HasLevel (1/2)` → the landed Rung-4b consumer
-`Salt.Maynard.bounded_gaps_from_level`. Firsts en route: Pólya–Vinogradov
+`Salt.Maynard.bounded_gaps_from_level`. Also en route (no priority claim): Pólya–Vinogradov
 (`polya_vinogradov`), the maximal and bilinear large sieves (`char_LS_max`,
 `bilinear_LS_shell`), and the exact finite-Fourier cutoff completion
 (`fourierCutoff_indicator`).

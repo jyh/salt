@@ -284,7 +284,7 @@ Composition: swap the `d`- and box-sums (`Finset.sum_comm`) after the per-`d` tr
 `abs_switchHonestDisc_le_sum_relevant`, then chain `hBox`, `hSum`.  The conclusion is the EXACT
 `hHD` slot shape `hBVswitch_of_generalBV` consumes (`bound := Q·Dlev`).
 
-What SW3c still owes each `RBox (i,j)`: the box discrepancy `∑_d |boxHonestDisc d (i,j)|`
+What SW3c then owed each `RBox (i,j)`: the box discrepancy `∑_d |boxHonestDisc d (i,j)|`
 priced by `general_BV_final'` — removing the window edge inside the box (a sub-dyadic split; the
 box's factor-`4` product spread exceeds the factor-`2` window) and the `p₂ ≤ p₃` same-block
 diagonal correction (see the module numeric plan and the flag). -/

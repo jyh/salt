@@ -210,9 +210,9 @@ lemma four_pow_le_count_prod (y : ℕ) (hy2 : 2 < y) (hy4 : 4 ≤ y) :
       (Nat.mul_le_mul (le_refl _) (bertrand_prod_le_pow y))
   exact le_of_lt (lt_of_lt_of_le h1 (Nat.mul_le_mul (le_refl y) h2))
 
-/-- **The effective interval prime count.**  There is an EXPLICIT threshold
-`y₁ = 4194304 = 2²² ≤ 2²⁴` with `y/(8 log y) ≤ #{p prime : y < p ≤ 2y}` for all
-`y ≥ y₁`.  This is the VMVT-SUMMIT-2 repair of catch #102: unlike
+/-- **The effective interval prime count.**  There is a threshold
+`y₁ ≤ 2²⁴` (the proof takes `y₁ = 4194304 = 2²²`) with `y/(8 log y) ≤ #{p prime : y < p ≤ 2y}` for
+all `y ≥ y₁`.  This is the VMVT-SUMMIT-2 repair of catch #102: unlike
 `primes_in_Ioc_ge`, the threshold is a pure number — no `e^{6K}` PNT existential. -/
 theorem primes_in_Ioc_eff :
     ∃ y₁ : ℕ, y₁ ≤ 2 ^ 24 ∧ ∀ y : ℕ, y₁ ≤ y →

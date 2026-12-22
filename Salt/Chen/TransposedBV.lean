@@ -68,7 +68,7 @@ So MainEnergy transposes cleanly (`hMainEnergy_cutoff_discharge` is already stat
 instantiate at `β = blockPrimeInd N`, `X = X_sub`, `Y = M`).  Residual condition: BOTH
 `√X_sub, √M ≥ L^{A+3}`, i.e. the "medium" cut `X_sub ≥ L^{2(A+3)}`.
 
-#### (b.2) ErrSum — the e-fold — ★ DOES NOT CLOSE at the short-`α` scales ★  (THE RESIDUAL)
+#### (b.2) ErrSum — short-`α` scales (target proved since: `ChenFinal2.medium_box_price_at_op_band`)
 
 `cutoffTwist_sub_efold_blockPrimeInd` folds the imprimitive→primitive difference onto the
 **`α`-side** (the first slot): `β = blockPrimeInd N` is coprime-supported mod `d < N`, so ALL of
@@ -117,10 +117,10 @@ but the large-conductor **error** side is the irreducible residual — see the c
    `cutoffTwist_transpose`, `apDiscBilinCutoff_transpose` — the windowed carrier is invariant under
    `(α, X) ↔ (β, Y)` (Fubini + `m·n = n·m`).
 2. **`blockPrimeInd_norm_le_one`** — the prime indicator is a valid `‖·‖ ≤ 1` coefficient.
-3. **`medium_smallconductor_price`** — the transposed small-conductor cutoff-energy input at the
-   medium-band survivor shapes, via the prime-side SW (`hSmallCut_discharge`): deliverable 1.
+3. **`medium_smallconductor_prime_side`** — the transposed small-conductor cutoff-energy input at
+   the medium-band survivor shapes, via the prime-side SW (`hSmallCut_discharge`): deliverable 1.
 4. **`medium_band_price`** — the per-medium-survivor price via `general_BV_cutoff_unconditional`,
-   with the SOLE residual the e-fold `herr_div` slot (b.2), and `subblocked_box_hprice_of_medium`
+   with the SOLE residual the e-fold `herr_div` slot (b.2), and `subblocked_box_price_reduced`
    plugging `SubBlocked.subblocked_box_price`'s abstract slot with the medium price (given the
    residual).  `hNum_at_op` is BLOCKED on the (b.2) residual; see the closing flag.
 -/

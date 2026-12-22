@@ -513,20 +513,20 @@ theorem budget_head_at_mrt_floors (ε : ℝ) (hε : 0 < ε) (hε1 : ε ≤ 1) :
     refine mrt_tail_le_of_HplusStar hε (le_trans ?_ hX)
     exact_mod_cast Nat.cast_le.mpr hRx
 
-/-! ### The same instantiation on the L² branch — because the L¹ branch has no producer
+/-! ### The same instantiation on the L² branch — because the L¹ branch had no producer then
 
 ⛔⛔ **THE CERTIFICATE ABOVE FIRES A HEAD WHOSE DOOR NOTHING SUPPLIES, AND SO DOES D-3.**  Measured
 by asking, of the head's own door hypothesis, *where is it supplied?*:
 
 ```
   MRTUniformityXi    (L¹)  consumed at M4Exit:303,:396, this file ×4, SpineClose, SpineFlat,
-                           Theorem23Shell …                       PRODUCED: nowhere
+                           Theorem23Shell …                       PRODUCED: nowhere then
   MRTUniformity      (L¹)  every occurrence is `hdoor :` hypothesis position
                                                                   PRODUCED: nowhere
   MRTUniformityXiL2  (L²)  consumed by the `_sq` head family
                            PRODUCED: mrtUniformityXiL2_of_absWindowSqBound (M4Window:606)
                                      mrtUniformityXiL2H_of_absWindowSqBound (HDoorArc:395)
-  adapter L² ⇒ L¹                                                 DOES NOT EXIST
+  adapter L² ⇒ L¹          none then; `mrtUniformityXi_of_xiL2` (`DoorReceipt.lean`) since
   adapter L¹ ⇒ L²          mrtUniformityXiL2_of_xi (MRTDoor:255) — the OTHER direction
 ```
 
@@ -542,8 +542,8 @@ instantiation lands on the branch that has a producer.  The L¹ form stays as th
 
 ⛔ **WHAT IS NOT CLAIMED: that the L¹ branch is DEAD.**  A deliberate interface awaiting a producer
 and an abandoned one look identical to a census — that is the standing dead-branch caveat, and
-which of the two this is is not a worker-tier call.  **Measured here is only: consumed many times,
-produced zero times, no `L² ⇒ L¹` adapter.** -/
+which of the two this is is not a worker-tier call.  **Measured here, then: consumed many times,
+produced zero times, no `L² ⇒ L¹` adapter** (since: `mrtUniformityXi_holds_flat`, `DoorReceipt`). -/
 
 /-- **The MRT floors at the `_sq` (L²) head.**  Twin of `budget_head_at_mrt_floors` fired at
 `log_chowla_two_budget_head_g_sq_count`, whose door `MRTUniformityXiL2` **has landed producers**.

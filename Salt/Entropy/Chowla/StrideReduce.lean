@@ -210,7 +210,7 @@ theorem card_class_range_le (H a : ℕ) (c : ZMod a) :
 : ZMod a) = c}` for `1 ≤ a`: the `H/a` naturals `i < H/a` give the distinct indices
 `j_i := a·i + ((c.val + a - 1) % a)` (so `j_i + 1 ≡ c.val ≡ c (mod a)`, `j_i < a·(H/a) ≤ H`),
 an injection `Finset.range (H / a) → filter` (`Finset.card_le_card_of_injOn`; `Nat.div_mul_le_self`,
-`ZMod.natCast_self_eq_zero`, `Nat.add_mul_mod_self_left`).  At `H < a` it is `0 ≤ _`. -/
+`ZMod.natCast_self`, `Nat.add_mul_mod_self_left`).  At `H < a` it is `0 ≤ _`. -/
 theorem card_class_range_ge (H a : ℕ) (ha : 1 ≤ a) (c : ZMod a) :
     H / a ≤ ((Finset.range H).filter (fun j : ℕ => ((j + 1 : ℕ) : ZMod a) = c)).card := by
   classical

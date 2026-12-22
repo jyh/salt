@@ -244,7 +244,7 @@ hypotheses are supplied free by the integration domain.
 
 The partition machinery is the landed one verbatim — `annulus_ball_far_split` and
 `seam_TU_split` are already stated at a free `t₁` — so this is a re-assembly, not a re-proof.
-`hU` is unchanged (the §8.3 interior); `hSup` remains the open frontier (H-4/H-5/H-6/H-7). -/
+`hU` is unchanged (the §8.3 interior); `hSup` is supplied since: `ball_sup_closed_star`. -/
 theorem prop_A3_T1_row_split_weighted
     (a : ℕ → ℂ) (N : ℕ)
     (fb : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (δ : ℝ) (Jb : ℕ)

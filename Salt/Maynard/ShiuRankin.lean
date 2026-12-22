@@ -160,7 +160,7 @@ theorem sum_tau_smooth_div_le (N v : ℕ) (hv : 2 ≤ v) :
 /-- **Mertens exponentiation.** `∏_{p ≤ v} (1 − 1/p)^{−2} ≤ (C·log v)²` for `v` large.
 Derived from `mertens_third` (the two-sided estimate `|∏(1−1/p)·log v − e^{−γ}| ≤ C₀/log v`):
 past the threshold the lower tail forces `∏(1−1/p) ≥ e^{−γ}/(2 log v)`, whose inverse-square
-is `≤ (2e^{γ}·log v)²`. The constant is `C = 2/e^{−γ} = 2e^{γ}`; the threshold `v₀`
+is `≤ (2e^{γ}·log v)²`. The proof takes `C = 2/e^{−γ} = 2e^{γ}`; the threshold `v₀`
 absorbs the `C₀/log v` slack. -/
 theorem prod_one_sub_inv_sq_le :
     ∃ (C : ℝ) (v₀ : ℕ), 0 < C ∧ ∀ v : ℕ, v₀ ≤ v →

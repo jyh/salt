@@ -83,10 +83,10 @@ pin written into its `hRHS` hypothesis, so no `y₂`-shaped socket can feed it (
 `caseAS2` (= `CofactorGrade.caseAS` with `farCStar2`), its nonnegativity, and the `E`-slot
 compose `caseAS2_absorbs_E_slot(_closes)` — ⟦V6b⟧ freeze risk (iii) cashed at the consumer.
 
-## RESIDUALS (exact, for the next wave)
+## RESIDUALS (exact; items 2–3 closed since: `CaseASocket.caseA_rhs_socket2`)
 
-1. **`ball_sup_closed_star2`** — blocked by `CenterSupply.ball_sup_supplied`'s corpus-pinned
-   `hRHS` binder (`CenterSupply` :395–400).  Needs a pin-generic twin of
+1. **`ball_sup_closed_star2`** (since: `SupplyGeneric`) — was blocked by `ball_sup_supplied`'s
+   pinned `hRHS` binder (`CenterSupply` :395–400).  It needed a pin-generic twin of
    `ball_sup_supplied` → `center_halasz_supply` → `ball_sup_of_center`, or a statement
    change (Fable/JYH tier).  `hRHS_socket_star2` is the ready `y₂` object.
 2. **The free-`c` width layer at `y₂`** — `RHSGradeC.beta_integral_pin_constC` and
@@ -821,8 +821,8 @@ theorem caseAS2_absorbs_E_slot {c Cb M W C_E : ℝ} (hW : 32768 ≤ Real.log W)
   linarith
 
 /-- **The `E`-slot closes at `y₂`, for every `C_E`** (`caseAS2_absorbs_E_slot_closes`).
-`PinFamily.E_slot_pin2_closes` in `caseAS2`'s shape: the threshold on `log W` is explicit and
-grows with `C_E`, and nothing else in the CASE-A constant is `C_E`-dependent. -/
+`PinFamily.E_slot_pin2_closes` in `caseAS2`'s shape: there is a threshold `L₀ ≥ 32768` on `log W`
+(the proof's `L₀` grows with `C_E`), and nothing else in the CASE-A constant is `C_E`-dependent. -/
 theorem caseAS2_absorbs_E_slot_closes (C_E : ℝ) :
     ∃ L₀ : ℝ, 32768 ≤ L₀ ∧ ∀ c Cb M W : ℝ, L₀ ≤ Real.log W →
       gradeAbsConstC c Cb * Real.exp (-c * M)

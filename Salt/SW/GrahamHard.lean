@@ -49,7 +49,7 @@ collapses to that single constant once H6b is in hand). A consumer must read the
 declaration list, not this wave's label, for what is available.
 
 **It does not prove the full-range mean bound.** The three rows that would close it are
-the NEXT wave's and are absent here too: the tail second moment
+absent here (the second is proved since: `GrahamHard3.grahamW_sum_le_full`): the tail second moment
 `Σ_{n ≤ u} T_z(n)² ≤ C·u·log z` on `u ≤ z²` (An §5's `S₃`, class D), the full-range
 `Σ_{n ≤ x} w(n) ≤ C·x/log z` for `x ≥ z`, and the two consumer-facing forms for Jutila's
 two-level weight. Nothing here improves `GrahamMean.lean`'s hypothesis, and B2's closure
@@ -691,9 +691,9 @@ private lemma sum_inv_mul_log_sq_tail {Q : ℝ} (hQ : 1 ≤ Q) {N : ℕ} (hN : (
       nlinarith [e1, e2]
     linarith [ihm, hstep]
 
-/-- **H0c (An Lemma 3.4, first form).** `Σ_{n ≤ Q} 1/(n·log²(2Q/n)) ≤ C` for every `Q ≥ 1`,
-with `C = 1/log²2 + 2/log 2`. The `n = 1` term is `1/log²(2Q) ≤ 1/log²2`; the rest
-telescopes. -/
+/-- **H0c (An Lemma 3.4, first form).** There is `C > 0` with `Σ_{n ≤ Q} 1/(n·log²(2Q/n)) ≤ C` for
+every `Q ≥ 1` (the proof takes `C = 1/log²2 + 2/log 2`). The `n = 1` term is `1/log²(2Q) ≤ 1/log²2`;
+the rest telescopes. -/
 theorem sum_inv_mul_log_sq_le : ∃ C : ℝ, 0 < C ∧ ∀ Q : ℝ, 1 ≤ Q →
     ∑ n ∈ Finset.Icc 1 ⌊Q⌋₊, 1 / ((n : ℝ) * Real.log (2 * Q / n) ^ 2) ≤ C := by
   have hlog2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
@@ -793,9 +793,9 @@ lemma sum_rpow_neg_half_log_le {Y : ℝ} (hY : 1 ≤ Y) {M : ℕ} (hM : (M : ℝ
     _ = (2 * Real.log 2 + 16) * Y ^ ((1/2) : ℝ) := by rw [← hYY]; ring
 
 /-- **H0d (the dyadic bound of An §A.5; feeds `ΣD`).**
-`Σ_{r ≤ Q} r^{−1/2}·log(2Q/r)·σ_{−1/4}(r) ≤ C·Q^{1/2}` with `C = 5(2 log 2 + 16)`.
-Swap the divisor sum, write `r = e·f`, and the inner sum is the one-variable core at
-`Y = Q/e`; the outer weight is `e^{−3/4}·(Q/e)^{1/2} = Q^{1/2}·e^{−5/4}`.
+There is `C > 0` with `Σ_{r ≤ Q} r^{−1/2}·log(2Q/r)·σ_{−1/4}(r) ≤ C·Q^{1/2}` (the proof takes
+`C = 5(2 log 2 + 16)`). Swap the divisor sum, write `r = e·f`, and the inner sum is the one-variable
+core at `Y = Q/e`; the outer weight is `e^{−3/4}·(Q/e)^{1/2} = Q^{1/2}·e^{−5/4}`.
 
 **The must-FAIL control.** Sharpening the exponent to `C·Q^{1/4}` makes the row FALSE:
 `Σ_{r ≤ Q} r^{−1/2}·log(2Q/r)·σ_{−1/4}(r)/Q^{1/4}` measures

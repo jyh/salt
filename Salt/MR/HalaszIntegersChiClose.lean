@@ -6,11 +6,11 @@ Authors: Jason Hickey, Claude
 import Salt.MR.USetChiTS
 
 /-!
-# HalaszIntegersChiClose — the `HalaszIntegersChi` slot DISCHARGED at the `φ(q)`-graded row
+# HalaszIntegersChiClose — the `φ(q)`-graded form of the `HalaszIntegersChi` slot
 (wave P-5, stone D4)
 
-`USetChiTS.lean`:124 left the named slot `HalaszIntegersChi Cint` — the `χ`-twisted MR
-Lemma 9 — flagged there as **an honest new gap the port freeze missed**.  This file closes it.
+`USetChiTS.lean`:124 names the slot `HalaszIntegersChi Cint`, the `χ`-twisted MR Lemma 9.  That slot
+stays open.  This file gives `HalaszIntegersChiPhi`, which has a factor `φ(q)` on the length.
 
 ## ⟦THE ADJUDICATION⟧ (the first deliverable)
 
@@ -252,7 +252,7 @@ def HalaszIntegersChiPhi (Cint : ℝ) : Prop :=
       ≤ Cint * ((q.totient : ℝ) * (M : ℝ) + (ℰ.card : ℝ) * Real.sqrt T)
           * (1 + Real.log (2 * T)) * ∑ n ∈ Finset.Icc 1 M, ‖a n‖ ^ 2
 
-/-- **THE DISCHARGE, UNCONDITIONAL.**  `HalaszIntegersChiPhi 2564` holds — the constant is the
+/-- **THE GRADED ROW, with no hypothesis.**  `HalaszIntegersChiPhi 2564` holds — the constant is the
 landed `q = 1` one (`4·(Cvdc + 1) = 4·641`), unchanged by the twist. -/
 theorem halaszIntegersChiPhi_holds : HalaszIntegersChiPhi 2564 := by
   intro q hq M a T hT ℰ hws hsub

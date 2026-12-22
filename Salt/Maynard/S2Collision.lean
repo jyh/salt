@@ -459,7 +459,7 @@ theorem inner_collision_zero_M (k R : ℕ) (m : Fin k) (y : (Fin k → ℕ) → 
 
 /-! ## The PORT-BLOCKER: the S₂ per-assignment absolute bound -/
 
-/-- **PORT-BLOCKER (the S₂ inner absolute bound).** The `∏φ(lcm)` analog of
+/-- **PORT-BLOCKER (S₂ inner bound; target below: `s2_collision_le_N`).** The `∏φ(lcm)` analog of
 N4.4's `inner_abs_le`.  For a squarefree modulus `s` and any prime-to-slot
 assignment `α`, the signed `u`-sum produced by `inner_exact_S2` at
 `(σ,τ) = (slotProd fst, slotProd snd)` is bounded by
@@ -484,7 +484,7 @@ def S2InnerControlled (k R W : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ) : 
           * ∑ r ∈ (kSieveIndex k R W).filter (fun r => r m = 1),
               (y r) ^ 2 / ∏ i, (gMult (r i) : ℝ)
 
-/-! ## Assembly: the quantitative S₂ collision bound (on top of the PORT-BLOCKER) -/
+/-! ## Assembly: quantitative S₂ collision bound (unconditional form below: `s2_collision_le_N`) -/
 
 /-- **The `∏φ(lcm)` analog of `collision_lower_order`.** Assembled on top of the
 narrow `S2InnerControlled` atom: the `m`-restricted S₂ collision form is

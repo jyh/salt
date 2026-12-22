@@ -483,8 +483,8 @@ theorem ht_theta_bound (M : ℕ) :
 
 /-- **Geometric tail.**  For `0 ≤ r ≤ 1/2` and any `N`,
 `∑_{2 ≤ k ≤ N} k·r^k ≤ 6·r²`.  Reindex `k ↦ i+2`, bound the finite sum by the tail
-`∑'_{i} f(i+2) = ∑' k·r^k − r = r/(1−r)² − r` (`tsum_coe_mul_geometric`), then
-`r²(2−r)/(1−r)² ≤ 6r²` for `r ≤ 1/2`. -/
+`∑'_{i} f(i+2) = ∑' k·r^k − r = r/(1−r)² − r` (`tsum_coe_mul_geometric_of_norm_lt_one`),
+then `r²(2−r)/(1−r)² ≤ 6r²` for `r ≤ 1/2`. -/
 theorem ht_geom_tail {r : ℝ} (hr0 : 0 ≤ r) (hr : r ≤ 1 / 2) (N : ℕ) :
     (∑ k ∈ Finset.Icc 2 N, (k : ℝ) * r ^ k) ≤ 6 * r ^ 2 := by
   have hr1 : ‖r‖ < 1 := by rw [Real.norm_eq_abs, abs_of_nonneg hr0]; linarith

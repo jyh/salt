@@ -30,7 +30,7 @@ This file composes the landed operating-point suppliers into the Chen headline:
 
 The plan (per the fin8c mandate):
 1. `op_floors` — the mechanical rpow floors at the operating values (from `opf_tower`).
-2. `hBVblocksW_at_op` → `a12_hA3` — the block-remainder discharge fed through the
+2. `hBVblocksW_at_op` → `FinA3c.hA3_bundle` — the block-remainder discharge fed through the
    `mainA3_of_block_remainders_W` route.
 3. the ledger via `normalized_package` / `hledger_at_certs`.
 4. the 12 conjuncts → `chen_of_hypotheses_W` → `chen_headline`.

@@ -34,7 +34,7 @@ transcribed in `docs/exploration/l11-core-freeze.md` (BINDING).  The stone ladde
   `norm_hatKernel_le` / `norm_windowKernel_le`, `integral_Ioi_inv_c_sq_le` /
   `integral_compl_Icc_inv_c_sq_le` (the quadratic tail integrals).
 
-RESIDUAL (deeper C-tier stones, to be landed next): ZFREE-RECT (the shifted rectangle is
+RESIDUAL (now landed below through `halasz_primes_pow`): ZFREE-RECT (the shifted rectangle is
 ζ-zero-free — compactness on `{Re=1}×[−M,M]` handling the pole at `1` via
 `riemannZeta_residue_one`, + the pow region at height `5T`), EDGE (the LEFT-strip Landau
 price via `near_norm_logDeriv_Zc_le`), RES (the pole residue `W(1+iu)`), POLE-ROW (the
@@ -3190,13 +3190,13 @@ theorem halasz_primes_primal_raw :
 /-! ### A-3 absorption machinery (`D₃(5T+1)→D₄(T)`)
 
 The analytic core of the frozen-header repackaging: `log u ≤ u^ε/ε` (from
-`log_le_sub_one`) gives `(loglog)⁴ ≤ (16/5)⁴·(log)^{5/4}`, and with
+`Real.log_le_sub_one_of_pos`) gives `(loglog)⁴ ≤ (16/5)⁴·(log)^{5/4}`, and with
 `log(5T+1) ≤ 2 log T` the ratio bounds `D₃(5T+1) ≤ Cκ·D₄(T)` and
 `D₄(5T+1) ≤ K₂·(log T)²` follow — these price the exp-decay match and the
 `(log T)²` factor in the frozen `halasz_primes_pow`.  See the report for the
 remaining constant-assembly. -/
 
-/-- `log u ≤ u^ε / ε` for `u > 0`, `ε > 0` (apply `log_le_sub_one` to `u^ε`). -/
+/-- `log u ≤ u^ε / ε` for `u > 0`, `ε > 0` (apply `Real.log_le_sub_one_of_pos` to `u^ε`). -/
 lemma log_le_rpow_div {u ε : ℝ} (hu : 0 < u) (hε : 0 < ε) : Real.log u ≤ u ^ ε / ε := by
   have h := Real.log_le_sub_one_of_pos (Real.rpow_pos_of_pos hu ε)
   rw [Real.log_rpow hu] at h

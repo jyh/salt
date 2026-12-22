@@ -17,7 +17,7 @@ KAPPA-SCOPE said, and it composes out of three landed-shaped pieces:
 * the flat telescope step (`tower_step_ofFlat`) — `step_ineq_3_11Flat` at
   `H = H_j`, `k = ⌊2·A·log H_j⌋₊`, fused with the failure hypothesis and the
   FLAT multiplier arithmetic `flat_hkey` (`TowerFlat.lean`): the two error terms
-  `(ε²·log 4)/k` and `1/(4·A·L)` together fit inside HALF the flat per-step drop
+  `(ε²·log 4)/k` and `1/(4·A·L)` are each at most HALF the flat per-step drop
   `1/(2·A·L)` — the flat tower funds its own threshold (FLAT-REF probe F4);
 * the telescoped bound (`tower_telescopeFlat`) — summing over `j < Jf`;
 * the endpoints — the per-symbol ceiling `e(H₀) ≤ log 2` and floor `0 ≤ e(H_J)`

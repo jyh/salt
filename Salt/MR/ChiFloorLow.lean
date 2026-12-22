@@ -33,8 +33,8 @@ landed SW zero-theory chain gives:
   exactly the missing (a)-grade bound.  (Only the sub-band `|t| ≲ 1/log X` closes by a
   tangent/FTC estimate — a strictly smaller range than the join needs.)
 * **(c) — THE EXIT TAKEN.**  The general-χ H2 floor is landed in NAMED-HYPOTHESIS form
-  (`chi_floor_low_of_Llower`), pinning the exact interface the future (a)-stone must
-  supply; and the PRINCIPAL character `χ₀` is landed UNCONDITIONALLY
+  (`chi_floor_low_of_Llower`), pinning the exact interface that `ChiLLower.lean`
+  supplies since; and the PRINCIPAL character `χ₀` is landed UNCONDITIONALLY
   (`chi_floor_low_principal`), where the ζ-side pole patch `Salt.MR.zeta_lower_small_t`
   supplies the missing lower bound outright.  Consequently ROUTE A closes WHOLE and
   unconditionally at `χ = χ₀` (`chi_floor_all_principal`), and closes for every χ modulo
@@ -156,8 +156,8 @@ part, `chiTwist_one_sum_ge` trades `χ₀` for the constant datum `1` at the hon
 the remaining `∑cos(t·log p)/p` into `log‖ζ(1+1/log X+it)‖ − K`, and the ζ pole patch
 `zeta_lower_small_t` (`ZetaLowerAllT.lean:103`) bounds that below by `log δ` on the whole
 box `Re ∈ [1,2]`, `|Im| ≤ 3` — the pole at `s = 1` only HELPS, which is exactly why the
-principal character escapes Siegel.  `C = 12 + K − M − log δ` with `M` the Meissel–Mertens
-constant.  The height cap `3` strictly contains the H2 band at `χ₀` (`|t| < 1/2`). -/
+principal character escapes Siegel.  The proof takes `C = 12 + K − M − log δ`, `M` the
+Meissel–Mertens constant.  The height cap `3` strictly contains the H2 band at `χ₀`, `|t| < 1/2`. -/
 theorem chi_floor_low_principal :
     ∃ C : ℝ, ∀ (q : ℕ) (X t : ℝ), Real.exp 1 ≤ X → |t| ≤ 3 →
       Real.log (Real.log X) - C - primeDivSum q X

@@ -26,7 +26,7 @@ Design: `docs/blueprints/chen.md`, the C2c row.  Discharges the `hBV` slot of C2
       + Σ_{d∣P, d<QD} convTerm d`, where `convTerm d = ω(d)·(log(x−2)+log(x/2−1))/φ(d)`
    is the ψ_{χ₀}↔ψ conversion error.  The `d = 1` divisor contributes `|rem 1| = 0`.
 
-2. **The two BV sums** (`dispDisc_filtered_le`, FULL modulo the level check): the filtered
+2. **The two BV sums** (`dispDisc_filtered_le_Icc`, FULL modulo the level check): the filtered
    `d`-set `{d ∣ P : d < QD}` is a SUBSET of `Icc 1 ⌊√x/(log x)^B⌋₊` when the level condition
    `Q·D ≤ √x/(log x)^B` holds (a NAMED consumer obligation — the `Q` constant makes it hold at
    `D = x^{1/2−ε'}`, `x` large); `dispDisc ≥ 0` then gives, via

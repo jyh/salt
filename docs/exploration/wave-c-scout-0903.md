@@ -68,7 +68,7 @@ CLAUDE.md table. "ln" = executor line estimate for that row alone.
 | **(6.17-eq)** `:790-791` | `Σ_{d=d₁d₂}S(d_i,l_i,σ) = F(0,0)G(0,0){(L′/L)² + A₁(d)² + A₃(d) + L²C₃ + LC₄(L′/L)}` | the four log-diff identities | GAP — the assembly display (HB does not number it) | C | 300–600 |
 | **σ→1 / exit** `:793-795` | `MF(0,0) → κx^{−1}`, `G(0,0) → G(d)`; **Lemma 5 follows on integrating over `t`**, the `t`-integral of `A₃` again additive | continuity in σ; additivity | ✅ targets **[KERNEL]**: `hbKappa` `Salt/HB/Lemma7Kappa.lean:368`, `hbG` `:89`. GAP: the limit itself, and additivity (no `IsAdditive` — §0) | C | 400–800 |
 
-**Consumer of the exit, for the statement shape [KERNEL]:** `Salt/HB/RosserDim4Instance.lean:578`
+**Consumer of the exit, for the statement shape [KERNEL]:** `hbSieve_fl_sandwich`'s docstring (`Salt/HB/RosserDim4Instance.lean`)
 already names what N8 owes — *"(i) **Lemma 5** — the evaluation `S(d) = κ(G(d)/d){(L′/L)² + A²(d) +
 A′(d) + C₀} + O(xL⁴z^{−1}d^{−1}4^{ω(d)})`"*. Wave C's exit statement should be written to that
 consumer, not invented.
@@ -309,7 +309,7 @@ Order is executor order. "consumes" cites rows of §1 and kernel pins.
 | C2-07 | additivity of `A₁, A₂, A₃` | an additive-arithmetic-function predicate + `A₁(p) ≪ log p`, `A₂(p) ≪ (log p)²`, `A₃(p) ≪ (L+|L′/L|)log p` | **no mathlib `IsAdditive`** (sibling `IsMultiplicative` `ArithmeticFunction/Defs.lean:418`) ⇒ define it | B | 300–600 |
 | C2-08 | the assembly display `:790` | `Σ_{d=d₁d₂}S(d_i,l_i,σ) = FG{(L′/L)² + A₁² + A₃ + L²C₃ + LC₄(L′/L)}` | C2-06, C2-07 | **C** | 300–600 |
 | C2-09 | σ→1 | `M·F(0,0) → κx^{−1}` (target `hbKappa` `Lemma7Kappa.lean:368`), `G(0,0) → G(d)` (target `hbG` `:89`) | C2-03, C2-08; §3's `hbSfac` identification | **C** | 400–800 |
-| C2-10 | the `t`-integration + Lemma 5 | `S(d) = κ(G(d)/d){(L′/L)² + A²(d) + A′(d) + C₀} + O(xL⁴z^{−1}d^{−1}4^{ω(d)})`, written to the consumer at `RosserDim4Instance.lean:578` | C2-05, C2-09, C2-07 (the `t`-integral of `A₃` is again additive) | **C** | 400–800 |
+| C2-10 | the `t`-integration + Lemma 5 | `S(d) = κ(G(d)/d){(L′/L)² + A²(d) + A′(d) + C₀} + O(xL⁴z^{−1}d^{−1}4^{ω(d)})`, written to the consumer at `hbSieve_fl_sandwich`'s docstring | C2-05, C2-09, C2-07 (the `t`-integral of `A₃` is again additive) | **C** | 400–800 |
 
 **Totals.** C-1 1,450–3,150 · C-2 4,000–7,900 · **Wave C 5,450–11,050 ln.** The 08/06 dossier
 priced §6 at 4,000–9,000; this scout is ~25–35% higher at both ends, and the difference is

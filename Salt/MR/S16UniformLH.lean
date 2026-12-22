@@ -64,8 +64,8 @@ set_option maxHeartbeats 1000000 in
 `A₀` replaced by a `∀ A` inside the `∃`-prefix, off `flat_head_uniform_h`.
 
 ⭐ **`Hopq` LEAVES THE `∀ A` AND `Hcap` STAYS INSIDE** — the same split the `h = 1` lane makes,
-and for the same reason: `Hopq = max (max H₀red H₀D3) H₀xi` is `A`-free, while the cap is the
-design floor at `A`.  H2a word 1(d)'s `Kb ≤ 2^539` rides out unchanged. -/
+and for the same reason: the proof's `Hopq = max (max H₀red H₀D3) H₀xi` is `A`-free, while the cap
+is the design floor at `A`.  H2a word 1(d)'s `Kb ≤ 2^539` rides out unchanged. -/
 theorem m4_second_road_L2_H_gk_flatRoot_L_exit_uniform (h : ℕ) (hh : 0 < h)
     (hh7 : Real.log (h : ℝ) ≤ 7) (K : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (Kb δ₀ β : ℝ) (Hopq : ℕ), 1 ≤ Cg ∧ Cg ≤ 2 * 10 ^ 12 ∧

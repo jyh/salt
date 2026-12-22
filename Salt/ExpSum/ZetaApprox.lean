@@ -43,7 +43,7 @@ partial-sum bound `‖∑_{n≤N} n^{−s}‖ ≤ N^{1−σ}(1+log N)`; with `X 
 via the phase-sum power saving (`zeta_partial_growth`) does **not** improve the total at a fixed
 truncation — the honest refinement to a sub-`t^{1−σ}` bound in the *open* strip needs the global
 window coverage from a single `t`, the recorded residual **LITT-COVER** (the next rung).  The
-phase bridge `natCast_cpow_eq_rpow_mul_eR` is provided for that refinement.
+phase bridge that refinement needs (`n^{−it}` as a value of `eR`) is not declared in this file.
 
 ## Honesty
 
@@ -547,7 +547,7 @@ lemma norm_zeta_sub_approx_le {s : ℂ} (hσ : 0 < s.re) (him : 0 < s.im) {N : �
 
 /-! ## Section 3 — F5-2, the σ-weighted growth bound on the strip -/
 
-/-- **F5-2 (the node, checkpoint form).**  There are constants `C, t₀ > 0` such that for every
+/-- **F5-2 (the node, checkpoint form).**  There are constants `C` and `t₀ > 0` such that for every
 `σ ∈ [1/2, 1]` and `t ≥ t₀`,
 `‖ζ(σ + it)‖ ≤ C·t^{1−σ}·(1 + log t)`.  At `σ = 1` this is `‖ζ(1+it)‖ ≤ C·(1+log t) = O(log t)`
 — a genuine power saving at `σ = 1` (the classical de la Vallée-Poussin input).

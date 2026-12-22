@@ -23,7 +23,7 @@ This file lands **(iv) the hprice→aggregate bridge**, the concrete content tha
   `11/24·log N − log 4 ≤ L` at op, so `cr ≈ 24/11` works).  EXACTLY the aggregate `hbox` summand.
   Chained after a box's `disc-sum ≤ boxPriceKerr` (from `gold_box_rows_wide` at LIVE-high /
   `gold_box_price_dead_kerr` at DEAD) it discharges `gold_hSum_geo`'s `hbox` slot at `Btail := 0`.
-* **`gold_hSum_geo_slot`** — the byte-lock: `gold_hSum_geo`'s conclusion IS the terminal's `hSum`
+* **The `hSum` slot**, an `example`: `gold_hSum_geo`'s conclusion IS the terminal's `hSum`
   slot (`gold_hBVblocksW_discharge'`, `PDiag.lean:552`), character-for-character.
 
 The LIVE-LOW trivial tail (the `Btail` crumb) and the full terminal instantiation (v) remain the
@@ -84,7 +84,7 @@ theorem gold_boxPriceKerr_geoN {N z y K kp ka i : ℕ} {Kc cr : ℝ}
 
 section ByteLock
 
-/-- **`gold_hSum_geo_slot` — the byte-lock.**  `gold_hSum_geo`'s conclusion is, character-for-
+/-- **The `hSum` slot — the byte-lock.**  `gold_hSum_geo`'s conclusion is, character-for-
 character, the `hSum` slot `gold_hBVblocksW_discharge'` consumes (`PDiag.lean:552-559`): the box
 quadruple sum + the band single sums + `(1/2)·Pdiag`, per block `j`.  This `example` restates that
 slot VERBATIM as its goal and closes it with `gold_hSum_geo` — so the geometric aggregate drops into

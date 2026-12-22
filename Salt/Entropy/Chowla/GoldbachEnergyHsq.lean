@@ -356,8 +356,8 @@ private lemma prod_L_le_exp {P : Finset ℕ} (hP : ∀ p ∈ P, 3 ≤ p) :
 
 /-- **GB-14 — the Euler-product majorant.**  The double sum over odd squarefree
 `d₁, d₂ ≤ X` of `hFac d₁ · hFac d₂ / lcm(d₁,d₂)` is bounded by an absolute
-constant `K = exp(9·ζ(2))`, uniformly in `X`.  This is the `hsq` long pole: the
-squared-main-term Fubini of the binary-Goldbach upper sieve converges. -/
+constant `K > 0` (the proof takes `K = exp(9·ζ(2))`), uniformly in `X`.  This is the `hsq` long
+pole: the squared-main-term Fubini of the binary-Goldbach upper sieve converges. -/
 theorem hFac_lcm_sum_le :
     ∃ K : ℝ, 0 < K ∧ ∀ (X : ℕ),
       ∑ d₁ ∈ (Finset.range (X + 1)).filter (fun d => Squarefree d ∧ Odd d),

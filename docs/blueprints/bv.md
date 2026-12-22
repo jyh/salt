@@ -3,8 +3,8 @@
 **STATUS: RUNG COMPLETE (2026-07-12).** The headline is LANDED:
 **`bounded_gaps_of_siegelWalfisz (hSW : SiegelWalfisz) : ∃ C : ℕ, ∀ N,
 ∃ p q, N < p ∧ N < q ∧ p ≠ q ∧ p.Prime ∧ q.Prime ∧ (q:ℤ)−(p:ℤ) ∈
-Icc (−C) C`** — bounded prime gaps, unconditional modulo ONE named
-classical gate, zero axioms, zero sorries (`Salt/BV/`, 15 modules; the
+Icc (−C) C`** — bounded prime gaps from ONE named classical
+hypothesis (proved since: `Salt.SW.siegelWalfisz_holds`), no `sorry` (`Salt/BV/`, 15 modules; the
 first Bombieri–Vinogradov chain consumed by a downstream theorem, in any public artifact as of 2026-08-11 (priority survey row 2) —
 via `psi_BV_of_siegelWalfisz'` (ψ-BV) → `psiToPiTransfer_holds` (the
 Abel bridge) → `hasLevel_half_of_siegelWalfisz : HasLevel (1/2)` → the

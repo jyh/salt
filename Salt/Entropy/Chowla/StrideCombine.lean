@@ -4,7 +4,7 @@ License, Version 2.0; see `Salt/Entropy/LICENSE-PFR-Apache-2.0`.
 
 # λ-BV wave 2-S, step F4a — THE OUTER COMBINE AT THE AFFINE FORMS (the K-block)
 
-Tao arXiv:1509.05422 Lemma 3.2's transport and the outer Fubini assembly (`OuterCombine.lean`,
+Tao arXiv:1509.05422v1 Lemma 3.2's transport and the outer Fubini assembly (`OuterCombine.lean`,
 `Transport.lean`, `WeakUniform.lean`) at the affine F-function `fBridgeF_aff eps H a b h`
 (`StrideBridge.lean:96`, the class filter `j + 1 ≡ p·b (mod a)` on the FIRST factor's index)
 under the stride measure `logMeasureAff a x ω` (`StrideFork.lean:75`).  The consumer is the

@@ -206,8 +206,8 @@ theorem qdiag_floor (m : Fin 5) :
 
 /-- **Layer (2) — the pointwise `hQd` payload at large `D`.**  The comparison
 `s2_inner_yF` universally quantifies as `hQd`, dischargeable POINTWISE:
-`(PAS+ε)²·(2·PAS)⁴ ≤ CF·Qdiag_gv` for large `R`, `D`, with the CLOSED rational
-`CF = 720000/J`.  From `qdiag_floor` (`Qdiag_gv ≥ X⁶·J/2`) plus the lossy PAS
+`(PAS+ε)²·(2·PAS)⁴ ≤ CF·Qdiag_gv` for large `R`, `D`, for some `CF ≥ 0` (the proof takes
+`CF = 720000/J`).  From `qdiag_floor` (`Qdiag_gv ≥ X⁶·J/2`) plus the lossy PAS
 bound and `ε ≤ X` (via `κ⁻¹ ≤ 5√D`, `√D ≥ 25·lemma53Const`), the LHS is
 `≤ (6X)²·(10X)⁴ = 360000·X⁶ = CF·X⁶·J/2 ≤ CF·Qdiag_gv`. -/
 theorem qdiag_cmp (m : Fin 5) :

@@ -288,8 +288,8 @@ theorem e4a_eta_gal {q : ℕ} [NeZero q] (χ : DirichletCharacter ℝ q)
 
 Not a transcription — math's OWN `e4a_spine` (line ~1021 above), instantiated at
 `K = ℚ⟮ζ⟯` and at the real η, with `hgal` supplied by `e4a_eta_gal`.  Only the two
-integrality hypotheses remain open, and those are the unit-ness leg's job (probes 14/18/30),
-not the link's. -/
+integrality hypotheses stay, and those are the unit-ness leg's job (probes 14/18/30), not the
+link's; `e4a_eta_sum_integer_final` below supplies them. -/
 
 /-- The interface control (probe 38): `e4a_spine` instantiated at `K = e4aK q` and
 `x = e4aEta χ`, with `hgal` discharged by `e4a_eta_gal` and `IsGalois ℚ (e4aK q)` from
@@ -498,7 +498,7 @@ theorem e4a_eta_norm {q : ℕ} [NeZero q] (χ : DirichletCharacter ℝ q) :
 
 Four moves, each already built: the sine bridge factor-by-factor · the units↔`Ioo` transport
 (the weight is `1` off the coprimes because `χ` vanishes there) · the exponent at a unit is
-`−signOf` · and the fibre split by the sign.  `norm_sub_rev` absorbs `1 − ζ^v` vs `ζ^v − 1`,
+`−e4a_signOf` · and the fibre split by the sign. `norm_sub_rev` absorbs `1 − ζ^v` vs `ζ^v − 1`,
 so NO sign bookkeeping is needed anywhere — working in norms kills it. -/
 
 /-- The ruled statement's real product is `‖η‖⁻¹`: at `hq : 1 < q` and exponents `e` with
@@ -671,12 +671,12 @@ theorem e4a_E5a_cosh_integer {q : ℕ} [NeZero q] (hq1 : 1 < q)
 
 /-- ⭐⭐⭐ **E5's FLOOR, AT THE ANALYTIC QUANTITY, SIGN-FREE.**  `2 log φ ≤ |Re(τ·L)|`.
 
-⭐ THE ONLY OPEN INPUT IS `Re(τ·L) ≠ 0`, and it is `≠ 0` rather than `> 0` BECAUSE COSH IS
+⭐ THE CARRIED INPUT IS `Re(τ·L) ≠ 0`, and it is `≠ 0` rather than `> 0` BECAUSE COSH IS
 EVEN — `e4a_cosh_of_pm` absorbs the sign, exactly as the 08/19 reprice predicted it would.
 *Stating the weaker hypothesis is not a convenience: `> 0` would be an unproved positivity
 claim about `‖η‖ < 1`, and nothing in the ladder supplies it.*
 
-⛔ NAMED, NOT HIDDEN: this is E5 CONDITIONAL ON A NONVANISHING. Do not read it as E5 closed. -/
+⛔ NAMED: this is E5 CONDITIONAL ON A NONVANISHING; `e4a_E5_floor_unconditional` closes it. -/
 theorem e4a_E5_floor_at_middle {q : ℕ} [NeZero q] (hq1 : 1 < q)
     (χ : DirichletCharacter ℝ q) (hprim : χ.IsPrimitive) (heven : χ (-1) = 1)
     (hsum : ∑ a : ZMod q, χ a = 0) (e : ℕ → ℤ) (he : ∀ a, (e a : ℝ) = -χ a)

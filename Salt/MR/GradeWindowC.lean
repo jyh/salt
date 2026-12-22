@@ -210,8 +210,8 @@ lemma jointIntegrableAt_iff_C (d : ℕ → ℂ) (t₀' M k L c₀ y η h : ℝ) 
 
 /-- **THE GENERAL EXIT AT A FREE `c`** (`jointIntegrableAtC_of_gates`).  The two majorant
 legs from the five geometric gates (`1 ≤ k`, `0 < h`, `0 < L`, `0 ≤ η`, `0 < c₀ − 2η`); the
-two `prop21RHS` legs taken from the LANDED bundle at `M = 0`, where they are already
-hypothesis-free (`JointPlumb.jointIntegrableAt_pin`).
+two `prop21RHS` legs taken from the LANDED bundle at `M = 0`, where they need no
+distance floor (`JointPlumb.jointIntegrableAt_pin`).
 
 **No `c`-gate.**  On `[0, η]` the σ-slot `β + 1/L` is bounded away from `0`, so the legs are
 continuous whatever the sign of the exponent — `c` is entirely free here. -/

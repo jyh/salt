@@ -32,7 +32,7 @@ not `≪`: no `2 ^ ω(q)` appears anywhere.
   `Δ`-fold periodicity descent `∑_{t < q} f t = Δ • ∑_{t < q/Δ} f t`.
 * `HasTwoFormGcdBound` and `HasTwoFormGcdBound.mul` (node W4-c) — the two-forms property at
   constant one, and its multiplicativity across a coprime splitting of the modulus.
-* `hasTwoFormGcdBound_prodPrimes` — the odd squarefree assembly.
+* `hasTwoFormGcdBound_jacobiChar` — the odd squarefree assembly.
 * `sum_two_forms_le_gcd_of_split` (node W4-c) — **the exit theorem**: for `q = 2 ^ a * m`
   with `a ∈ {0, 2, 3}` and `m` odd squarefree, and `χ` presented as the CRT product of a
   `2`-part character from `{1, χ₄, χ₈, χ₈'}` with the quadratic characters at the odd primes
@@ -53,7 +53,7 @@ exact form `∀ n, χ n = χ₂ (cast n) * jacobiChar m (cast n)`.  That χ *has
 for `χ` real and primitive, is node W4-a; nothing here depends on it, so this file lands
 independently.  **W4-a has since landed**, in `Salt/HB/RealPrimStructure.lean`: see
 `Salt.HB.exists_split_of_isPrimitive` for the hypothesis in this exact shape, and
-`Salt.HB.sum_two_forms_le_gcd_of_isPrimitive` for the hypothesis-free p.217 bound.
+`Salt.HB.sum_two_forms_le_gcd_of_isPrimitive` for the p.217 bound from primitivity alone.
 -/
 
 namespace Salt.HB

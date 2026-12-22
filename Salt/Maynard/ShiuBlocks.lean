@@ -283,7 +283,7 @@ theorem class_bound_shiu {C L : ℝ} (hL : 0 ≤ L)
         mul_le_mul_of_nonneg_right hcore' hL
     _ = C * ((z : ℝ) / (q.totient : ℝ)) * Real.log z * L := by ring
 
-/-! ## §3  The Shiu core (analytic residual, milestone 2) and the assembly -/
+/-! ## §3  The Shiu core (closed since: `ShiuS5b.sum_tau_in_ap_le`) and the assembly -/
 
 /-- **The Shiu core** (`sum_tau_in_ap_le`, milestone 2): the divisor function
 summed over a reduced residue class `n ≡ a (q)` in `[1, z]`, for `q ≤ z^{1-1/8000}`
@@ -306,9 +306,9 @@ private lemma exists_log_ge (M : ℝ) : ∃ X0 : ℕ, ∀ x : ℕ, X0 ≤ x → 
   calc M = Real.log (Real.exp M) := (Real.log_exp M).symm
     _ ≤ Real.log x := Real.log_le_log (Real.exp_pos M) hxR
 
-/-- **The shallow interface, conditional on the Shiu core.**  For the vP3
-double-dyadic family, every saving `A'` with `F ≥ A'+3` admits a haircut `Bsh = 0`
-and constant `Csh` bounding the summed AP discrepancy of every shallow block by
+/-- **The shallow interface, conditional on the Shiu core** (since: `sum_tau_in_ap_le`). For the vP3
+double-dyadic family, every saving `A'` with `F ≥ A'+3` admits a haircut `Bsh ≥ 0` (the proof
+takes `Bsh = 0`) and constant `Csh` bounding the summed AP discrepancy of every shallow block by
 `Csh·x/(log x)^{A'}`.  `ShiuCore` supplies the sliver regime; the bulk regime is
 unconditional (`card_divisors_le_rpow`). -/
 theorem shiu_for_blocks_of_core (hcore : ShiuCore) (A' F : ℝ)

@@ -66,8 +66,8 @@ open Complex DirichletCharacter
 /-! ## §1 — ⟦R-1⟧ the width-form carve-out, discharged by the Siegel fold -/
 
 /-- **⟦R-1⟧ THE ξ₁ CARVE-OUT, DISCHARGED.**  `siegel_real_carve` (PortAssembly §7, the port's
-ONE ineffective constant) delivers the WIDTH form `XiCarveWidth H₀` at the ineffective
-threshold `H₀ = max(exp(exp 100)+3, exp(exp(1/K)))`.
+ONE ineffective constant) delivers `XiCarveWidth H₀` for some `H₀ ≥ exp(exp 100)+3`
+(the proof takes `H₀ = max(exp(exp 100)+3, exp(exp(1/K)))`).
 
 The gate `q^{1/16}·W ≤ K` at `W = vkShallowWidth (10⁻⁶) q H`: the modulus gate
 `q ≤ (log H)^{12}` gives `q^{1/16} ≤ (log H)^{3/4}`, which cancels the width's `(log H)^{3/4}`

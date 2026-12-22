@@ -67,7 +67,7 @@ term is `L^{−14/45}`, so `B ≥ 2 + 1/5` suffices.  The parameter-free version
 * `lemma14_shortInterval_meansq` (X4) — the consumer exit: Lemma 14's frozen `Sⱼ`
   conclusion with the Perron defect entering as `Egap ≥ (1/X)∫G²` instead of as a pointwise
   `Eper²`.  Setting `G ≡ Eper` recovers `lemma14_shortInterval_of_perron`.
-* `lemma14_shortInterval_meansq_concrete` — every hypothesis discharged, at the pinned
+* `lemma14_shortInterval_meansq_concrete` — no Perron hypothesis left (`hMsup` stays), at the pinned
   `T = 2X/h₁` and any `0 < δ ≤ 1`.
 
 ## The `T`-pin finding (the residual this file *cannot* remove)
@@ -1062,7 +1062,7 @@ theorem lemma14_shortInterval_meansq (a : ℕ → ℂ) (s0 : Finset ℕ)
   linarith [lemma14_contour_grouped a s0 hX hh1 hh12 hh2X ha hrange hMsup, hGsq]
 
 /-- **Lemma 14 in the frozen `Sⱼ` form with the Perron defect discharged IN MEAN SQUARE.**
-Every hypothesis discharged internally (as in `lemma14_shortInterval_concrete`), but the
+No Perron hypothesis is left (as in `lemma14_shortInterval_concrete`; `hMsup` stays), but the
 Perron cost is now an `x`-average rather than an `x`-supremum, at the pinned truncation
 `T = 2X/h₁` and any bump width `0 < δ ≤ 1`:
 

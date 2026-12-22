@@ -41,22 +41,22 @@ M-dependence power-count (the `(mn)^{−c}` decay alone kills the `(X/y)²`).
 
 ## T-0 PREPARATION — the fgJ-instantiated ball-decay scaffolding
 
-The T-0 assembly (Lift Step 3) discharges `halasz_ball_decay`'s three binders
+The T-0 assembly (Lift Step 3) was to discharge `halasz_ball_decay`'s three binders
 (`HalaszCore.lean:444-446`) `hsplit`/`hhead`/`htail` at the concrete seam data,
-producing `halasz_ball_decay_unconditional` ⟹ `T1_pointwise_decay` unconditional.
-The `hhead` binder awaits Part 1's `prop21_unconditional` (H-EXIT); it is NOT
-available yet.  This file lands the pieces that consume ONLY landed inputs:
+making `halasz_ball_decay` ⟹ `T1_pointwise_decay` unconditional.
+The `hhead` binder awaited Part 1's H-EXIT (since: `prop21_unconditional_clean`,
+`HExit.lean`).  This file lands the pieces that consume ONLY landed inputs:
 
 * `head_prep_utail` — the `htail` discharge from `s2_tail_ledger` (the tail ledger
   restated in the `(log X)^{−1/2}` rpow shape `halasz_ball_decay` demands).
 * `hhead_supplier_fgJ` — the fgJ-instantiated `halasz_ball_decay`, carrying the
   S1′-produced `hhead` as a NAMED hypothesis (the conditional-assembly house form,
-  awaiting Part 1's H-EXIT).
+  written before Part 1's H-EXIT landed).
 * `T1_decay_fgJ` — the fgJ-instantiated `T1_pointwise_decay`, likewise conditional.
 
-**fgJ-instantiation architecture note (freeze, verified at dispatch).**  `ball_decay`
+**fgJ-instantiation architecture note (freeze, verified at dispatch).**  `halasz_ball_decay`
 is applied with its `f`-slot = `fgJ f t₀ y Y` (the seam's windowed–twisted `f`),
-1-bounded via `norm_fgJ_le` (non-multiplicative — but `ball_decay` needs only
+1-bounded via `norm_fgJ_le` (non-multiplicative — but `halasz_ball_decay` needs only
 1-boundedness, so it type-checks), and its `g`-slot = the center character
 `costwist t` (1-bounded via `norm_costwist_le`).  The squared distance is, since J0,
 `M = M_range (fgJ f t₀ y Y) X T` (was the center value).  The analytic `hhead`/`htail`/`hsplit`
@@ -227,7 +227,7 @@ theorem contour_A13_A14_head_sharp
 
 Everything below consumes ONLY landed inputs (`s2_tail_ledger`, `halasz_ball_decay`,
 `T1_pointwise_decay`, `norm_fgJ_le`, `norm_costwist_le`).  The `hhead` binder is
-carried as a NAMED hypothesis, awaiting Part 1's `prop21_unconditional` (H-EXIT). -/
+carried as a NAMED hypothesis (written before Part 1's H-EXIT landed). -/
 
 /-- **`htail` discharge (`head_prep_utail`).**  The S2′ tail ledger `s2_tail_ledger`
 restated in the `(log X)^{−1/2}` rpow shape that `halasz_ball_decay`'s `htail` binder
@@ -284,7 +284,7 @@ theorem hhead_supplier_fgJ {f : ℕ → ℂ} (hf : ∀ n, ‖f n‖ ≤ 1) (t₀
 fgJ instantiation, carrying the R3.1 floor `M ≥ (1/32)·loglog X` and the (still
 conditional) `hhead`.  Concludes the `≪ X·(log X)^{−1/(32e)+o(1)}` grade for the
 windowed–twisted seam datum (AMENDMENT B4: `hhead` in the `e^{−cM}` shape, `c = 1/e`).
-Consumes only landed inputs; awaits Part 1 for the `hhead` discharge.
+Consumes only landed inputs; `hhead` stays a hypothesis.
 
 **AMENDMENT J0 (JYH-ratified 2026-07-23).**  `M = M_range (fgJ f t₀ y Y) X T` is GHS
 Lemma 1's range-minimum (was center-M); the floor `hfloor` is now the range-min form,

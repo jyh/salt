@@ -62,8 +62,8 @@ lemma totient_reindex {s r : ℕ} (hrsf : Squarefree r) (hsr : s ∣ r) :
 
 /-- **W3-0, deliverable 1.** The `φ`-weighted marked-sqf sum, for an arbitrary
 divisor `s` (not necessarily prime): the sub-sum of the one-dimensional
-moment atom restricted to multiples of `s` is at most `(1/φ(s))` times an
-explicit `(W', a)`-uniform constant `c` (independent of `s` and `z`) times
+moment atom restricted to multiples of `s` is at most `(1/φ(s))` times a
+`(W', a)`-uniform constant `c ≥ 0` (independent of `s` and `z`) times
 `(log z)^{a+1}`.
 
 Route: verbatim `Salt.Twelve.marked_prime_phi`, replacing the prime `p` by a

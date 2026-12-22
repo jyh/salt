@@ -157,10 +157,10 @@ import Salt.Tactic.AuditAxioms
 /-!
 # The Chen rung (`chen`) — aggregate import
 
-Design: `docs/blueprints/chen.md`. Target: **`chen_of_siegelWalfisz`**
-(`p + 2 = P₂` infinitely often, modulo the SW gate) — the same gate the
-SW arc is discharging, so the day it lands both bounded gaps AND Chen
-become unconditional. Route: Tao 254A Supp. 5 (native twin form) with
+Design: `docs/blueprints/chen.md`. Landed target: **`chen_headline`**
+(`p + 2 = P₂` infinitely often; designed modulo the SW gate) — the gate that the
+SW arc has discharged (`siegelWalfisz_holds`), so `bounded_gaps_unconditional`
+and `chen_headline` carry no hypothesis. Route: Tao 254A Supp. 5 (native twin form) with
 the BJS explicit linear sieve (arXiv:2207.09452v6) as the constants
 backbone; margin `M = 2log3 − log6 − c̄ ≈ 0.0424` at assembly
 normalization (catch #20), governed by the frozen C0 budget ledger

@@ -21,8 +21,8 @@ it chooses `Ks = e^(-101)` and small numerals, and uses no regime, no Liouville 
 L-function. `cofkR_cofactorSupply_L_gk_isFree` is the same for a supply whose cushion is an upper
 bound on its own `Kvt`.
 
-The witness has `ε = 1`, and no Chowla regime has `eps = 1` (`no_regime_at_one_free`): as stated,
-the terminals assert nothing about any regime.
+Twenty-three of the witnesses take `ε = 1` (no regime has `eps = 1`, `no_regime_at_one_free`),
+and the two `cqhoist` witnesses take `ε = 1/2`: as stated, none asserts anything about a regime.
 
 What this does not say: no proof of a landed terminal is wrong. `logChowla2_v7_rated` carries the
 same bound at one regime in its CONCLUSION, with no rider on a constant of its own; it is the form
@@ -52,7 +52,7 @@ theorem one_le_flatDoorM_free {A : ℝ} (hA : 162 ≤ A) : 1 ≤ flatDoorM A := 
       _ ≤ Real.exp 1 ^ 14 := pow_le_pow_left₀ (by norm_num) h1.le 14
   exact h2.trans (Real.exp_le_exp.mpr (by linarith))
 
-/-- No Chowla regime has `eps = 1`, the `ε` of every witness below but one. -/
+/-- No regime has `eps = 1`, the `ε` of 23 of 26 witnesses below (2 take `1/2`; 1 has no `ε`). -/
 theorem no_regime_at_one_free (R : ChowlaRegime) : R.eps ≠ 1 := fun h => by
   have := R.heps1
   rw [h] at this

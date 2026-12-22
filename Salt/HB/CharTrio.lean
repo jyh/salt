@@ -240,10 +240,10 @@ theorem hb_L2_at_split_point_char {q : ℕ} [NeZero q] (χ : DirichletCharacter 
     (fun _ hp => chiRe_prime_eq_zero_iff_dvd χ hsq hp) hα0 hα2 hβ₀1 hL hη
     hz hαz hX hwinlo hwin hηlarge hm1 htail hseg hcorr hP hL1 hsmall
 
-/-- **`(L2)` at the split point with **no** character binders at all** — `hchi01`, `hchi0` and
+/-- **`(L2)` at the split point, no character-value binder (`hsq` stays)** — `hchi01`, `hchi0` and
 `hL1` all gone, the L-value entering as the corpus's own `hbL1 χ z` (the ordered Euler product,
 by `tendsto_hbEulerProdBelow_hbL1`).  This is the shape the N5/N6 consumer wiring should plug
-into; identifying `hbL1 χ z` with `(LFunction χ 1).re` is the single remaining rider
+into; identifying `hbL1 χ z` with `(LFunction χ 1).re` is the one character item left
 (flag `CHAR-TRIO`), and it is needed only where a *lower bound* on the L-value enters. -/
 theorem hb_L2_at_split_point_charTrio {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     (hsq : χ ^ 2 = 1)

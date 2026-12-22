@@ -51,9 +51,9 @@ per-scale hypothesis, so this catch is discharged at the call site, not here.
 * **Global coverage from a single `t`** (turning `t` into the per-scale window
   hypotheses of `zeta_partial_growth`, with `k` varying by scale): residual
   `LITT-COVER` — the σ-shift / loglog refinement is the next rung's content.
-* **Wire-in**: this module is not yet imported by `Salt/ExpSum/All.lean` (a
-  landed file, left untouched here); a Fable/human wire-in step should add the
-  import and the `#audit_axioms` entries for `zeta_partial_growth`,
+* **Wire-in**: `Salt/ExpSum/All.lean` was left untouched when this module
+  landed; it has carried the import since, and the
+  `#audit_axioms` entries for `zeta_partial_growth`,
   `zeta_dyadic_assembly`, `zeta_block_kusmin`.
 
 The K-L large-block stone (`N ≥ t`) is **landed** below as `zeta_block_kusmin`

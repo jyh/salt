@@ -72,7 +72,7 @@ private theorem tendsto_logNat_succ_div :
   field_simp
 
 /-- **N3.5**: the prime-supply lower bound. For `K₀ = 64` and all `N ≥ N₀`,
-`π(64N) − π(N) ≥ c·N/log N` with an explicit positive constant `c = 1`.
+`π(64N) − π(N) ≥ c·N/log N` for a positive constant `c > 0` (the proof takes `c = 1`).
 Here `π = Nat.primeCounting`. Loose but sufficient for the Maynard sieve. -/
 theorem primes_in_interval_ge :
     ∃ (c : ℝ) (N₀ : ℕ), 0 < c ∧ ∀ N : ℕ, N₀ ≤ N →

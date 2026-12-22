@@ -97,13 +97,13 @@ exactly as in O6).  `P, Q` appear nowhere else.
   `MmuChi_inner_dvd` with the coefficient freed), `MlambdaChi_inner_dvd`, `MlamGrChi`, and
   the twisted hyperbola fold `MlamGrChi_eq_sum` (UNCONDITIONAL).
 * **§5** `norm_MlambdaChi_le` (the crude tail bound), `norm_MlamGrChi_le_split` (the
-  unconditional two-row split) and THE DELIVERABLE `MlamGrChi_rate`.
+  two-row split, from `hsmall`/`hmass`/`htail`) and THE DELIVERABLE `MlamGrChi_rate`.
 * **§6** `MlamRamChi`, `MlamRamChi_eq_integral` (the `∫₀¹ dr` composition through the LANDED
   `integral_cpow_unit`), `norm_MlamRamChi_le_of_uniform`, and the Ramaré-WEIGHTED deliverable
   `MlamRamChi_rate` — hypotheses at `r = 0`, identical to `MmuRamChi_rate`'s.
 
-Explicit constants throughout; no `O(·)` in any statement.  The only hypothesis anywhere is
-the landed slot `MmuChiRate`.
+Explicit constants throughout; no `O(·)` in any statement.  The only analytic hypothesis is
+the slot `MmuChiRate`; the rate also asks two bounds on the sums of `ramTailWeight`.
 -/
 
 open scoped BigOperators

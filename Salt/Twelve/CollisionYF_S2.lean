@@ -56,7 +56,7 @@ the rung's open analytic question (design §"open design questions (c)").  This
 node therefore lands the full free-`(D,W')` infrastructure and isolates
 `S2InnerBoundQ (yF R W' F)` as the single remaining hypothesis (mirroring the
 codebase's conditional-atom architecture: `S1InnerBound`, `S2InnerControlled`,
-`PhiUpperAtom`, `WindowPNT`, `EHall`).  See `flags.md` FABLE-QUEUE.
+`PhiUpperAtom`, `WindowPNT`, `EHall`).  Since: `s2_inner_yF`, with a constant.
 -/
 
 open Finset

@@ -228,10 +228,10 @@ theorem zeta_zero_free_strip :
 set_option maxHeartbeats 800000 in
 -- The 3-4-1 assembly rewrites the heavy `LFunction`/`LSeries` log-derivatives at three points and
 -- runs the Davenport chain in one declaration; it needs more than the default budget.
-/-- **S3f — the quantitative ζ zero-free region (de la Vallée Poussin).** There is an explicit
+/-- **S3f — the quantitative ζ zero-free region (de la Vallée Poussin).** There is a
 constant `c₃ > 0` such that every zero `ρ` of `ζ` with `Re ρ ≥ 1/2` satisfies
-`Re ρ ≤ 1 − c₃ / log(|Im ρ| + 2)`. Here `c₃ = min(1/75712, ε₀·log 2)`, `ε₀` the fixed-strip
-constant. -/
+`Re ρ ≤ 1 − c₃ / log(|Im ρ| + 2)`. The proof takes `c₃ = min(1/75712, ε₀·log 2)`, `ε₀` the
+fixed-strip constant. -/
 theorem zeta_zero_free_region :
     ∃ c₃ : ℝ, 0 < c₃ ∧ ∀ {ρ : ℂ}, riemannZeta ρ = 0 → 1 / 2 ≤ ρ.re →
       ρ.re ≤ 1 - c₃ / Real.log (|ρ.im| + 2) := by

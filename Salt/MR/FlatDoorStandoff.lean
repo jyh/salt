@@ -52,8 +52,8 @@ open scoped LSeries.notation
 (`zero_free_region_all'`, Siegel-free).  The real arm takes the standoff on the primitive
 character: its conductor `f` satisfies `1 < f ≤ q`, so `β ≤ 1 − cS/log f`, and
 `log f ≤ 16·f^{1/16} ≤ 16·q^{1/16}` (`log_le_rpow_div`) turns the gate `q^{1/16}·W ≤ cS/16`
-into `W ≤ cS/log f`.  `K = min (min (cS/16) (c₀/32)) (1/2)`: it is explicit in `cS` and in the
-landed `c₀`; nothing here claims it is computed. -/
+into `W ≤ cS/log f`.  The proof takes `K = min (min (cS/16) (c₀/32)) (1/2)` (in `cS` and the
+landed `c₀`; the statement exports only `∃ K > 0`, and nothing here claims it is computed). -/
 theorem standoff_real_carve {cS : ℝ} (hcS : 0 < cS) (hSieg : Salt.SW.NoSiegelZerosAt cS) :
     ∃ K : ℝ, 0 < K ∧
       ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →

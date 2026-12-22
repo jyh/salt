@@ -47,7 +47,7 @@ polynomial sieve. Design: `docs/blueprints/explicit12-design.md`.
 
 Wave 1 (landed): `Certificate` (`M5_cert : M₅ > 2` in exact ℚ), `Params`
 (`WindowPNT`/`EHall`, `hSeq 5 = {7,11,13,17,19}`, `diam ≤ 12`, spine audit),
-`MomentAtom` (the one-dim moment atom, conditional on the narrow `PhiUpperAtom`).
+`MomentAtom` (the one-dim moment atom, on the narrow `PhiUpperAtom`; since: `phiUpperAtom_final`).
 
 Wave 2 (landed): `BudgetMoment` (`beta_sum` + `budget_moment`, the normalized
 budget-factor moment via Crux 3), `MarkedPrime` (`marked_prime_phi`, the

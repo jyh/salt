@@ -50,7 +50,7 @@ freeze row, in its discrete (Riemann-sum) skeleton.
   Lipschitz constant is `2π`, not `1`).
 
 * **The drift kill**, three shapes:
-  - `norm_phase_sum_Ioc_ibp` — the sharpest, hypothesis-free form:
+  - `norm_phase_sum_Ioc_ibp` — the sharpest form, for every `A` and `M ≤ N`:
     `‖∑ e(θm)A(m)‖ ≤ ‖S(N)‖ + 2π|θ|·∑_{M ≤ i < N} ‖S(i)‖`.  The trailing sum is
     the discrete `∫₀^{H′} dH′` of the freeze row; the integral-form consumer
     reads it as a Riemann sum.
@@ -164,7 +164,7 @@ theorem norm_eR_succ_sub (θ : ℝ) (i : ℕ) :
 
 /-! ## The drift kill
 
-Three shapes of MRT (4.2).  The first is sharpest and hypothesis-free; the
+Three shapes of MRT (4.2).  The first is sharpest and asks only `M ≤ N`; the
 second and third trade the accumulated sum for a uniform bound, which is what
 the §4 consumer wants. -/
 

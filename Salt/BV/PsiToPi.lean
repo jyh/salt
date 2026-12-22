@@ -30,7 +30,7 @@ rung.
   carrier via the landed trivial bound `Salt.Maynard.maxDiscrepancy_le_trivial`;
 * the `∀A ∃B ∃C` **packaging** and the `max C Csm` constant.
 
-## The single deferred step: `PsiToPiTransfer` (the discretized Abel, node V4)
+## The single deferred step: `PsiToPiTransfer` (node V4; since: `psiToPiTransfer_holds`)
 
 `PsiToPiTransfer` takes the landed ψ-form BV dispersion family
 (`psi_BV_of_siegelWalfisz'`: for each saving `A`, a haircut `B` and constant `C`
@@ -106,7 +106,7 @@ lemma sum_maxDiscrepancy_crude (x : ℕ) (B : ℝ) :
         rw [Finset.sum_const, Nat.card_Icc, nsmul_eq_mul]
         push_cast [Nat.add_sub_cancel]; ring
 
-/-! ## The deferred ψ→π conversion (node V4) -/
+/-! ## The deferred ψ→π conversion (node V4; since: `psiToPiTransfer_holds`) -/
 
 /-- **The ψ→π transfer (node V4 — the discretized-Abel core, deferred).**
 Transfers the ψ-form BV dispersion family (`psi_BV_of_siegelWalfisz'`'s shape,

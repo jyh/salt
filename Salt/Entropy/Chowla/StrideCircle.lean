@@ -4,7 +4,7 @@
 **Frozen statement-only 2026-09-04 16:2x (math, Fable head on kriterion), from the price brief
 `2026-09-04-math-PRICE-lbv-w2S-F4b-circle-estimate.md`; v1.1 cut 2026-09-04 17:xx on the helm's
 refuter verdict (`2026-09-04-helm-REFUTER-VERDICT-lambda-bv-wave2S-F4b.md`, REPAIR-THEN-FIRE 4/4).**
-Tao 1509.05422 Lemma 3.4 at the class filter `j + 1 ≡ p·b (mod a)`, over the affine
+Tao 1509.05422v1 Lemma 3.4 at the class filter `j + 1 ≡ p·b (mod a)`, over the affine
 large-spectrum set `bigXiAff a b h eps H` (F1-X1), with the `h`-lane's constant `h·(1 + 2·C₀)` —
 `a`-FREE (M1 LIVE).  Its crown `circle_method_estimate_sq_bounded_aff` has EXACTLY the shape of
 F4a's slot `hcm` (`StrideShell.lean`, the head `log_chowla_aff_of_door`) after F4b S-1 (`a ∣ H →`
@@ -796,8 +796,8 @@ needed): `j = 0` and `1 ≤ p·h` (`Nat.mul_pos … hh`), so `windowVal H x1 (j 
 `dif_neg` and both `if`-arms are `0` — `split_ifs <;> simp`, `Finset.sum_eq_zero` — the `h`-core's
 branch (`:1468-1485`).  `a ∣ H` is consumed terminally at `classFilter_expand` (the lift, N2a) and
 at `xiEta_translate_mem_bigXiAff` (the cast, N7) — nowhere else (K8); `hgcd` terminally at N7,
-threaded through N8b.  `a` is bound OUTSIDE the `∃ C`: the constant is `a`-free IN THE KERNEL
-(K12) — and the cap conjunct is the certificate. -/
+threaded through N8b.  `a` is bound BEFORE the `∃ C`, so `C` may depend on it; what is `a`-free
+(K12) is the cap conjunct `C ≤ h·(1 + 2·C₀)`. -/
 theorem circle_method_estimate_sq_bounded_aff (a b h : ℕ) (ha : 0 < a) (hh : 0 < h)
     (hgcd : Nat.gcd (b + h) a ∣ h) (C₀ : ℝ) (hC₀ : 0 < C₀) :
     ∃ C : ℝ, 0 < C ∧ C ≤ (h : ℝ) * (1 + 2 * C₀) ∧

@@ -36,8 +36,8 @@ itself checked (`m = L`) or the check sits at `m = L − 1`:
 
 ## The structural finding on `linear_sieve_lower` (flagged)
 
-`LinearSieve.errSum_lam_le` (hence `linear_sieve_lower`/`_chain`) demands the support bound
-`∀ d, S.P d → (d:ℝ) < bound` **unconditionally in `d`**.  For a `side = 2` `TruncSieve`
+`LinearSieve.errSum_lam_le` (hence `linear_sieve_lower`) once demanded the support bound
+`∀ d, S.P d → (d:ℝ) < bound` at EVERY `d` (now `d ∣ s.prodPrimes`).  For a `side = 2` `TruncSieve`
 this is *structurally unsatisfiable*: `one_mem` + `add_prime` with `t = 1` (whose parity
 `0` matches `ν = 2`) force `P p` for **every** prime `p`, so `{d : P d}` contains all
 primes and admits no finite bound.  The lower support genuinely lives on `d ∣ prodPrimes`
@@ -289,7 +289,7 @@ theorem linear_sieve_upper_rosser (s : BoundingSieve) (D : ℕ) (hD : 2 ≤ D)
 
 /-! ## Part E — the corrected divisor-restricted lower plumbing
 
-`errSum_lam_le` in `LinearSieve.lean` demands an *unconditional* support bound, which is
+`errSum_lam_le` in `LinearSieve.lean` once demanded the support bound at every `d`, which is
 unsatisfiable for `side = 2` (see the header flag).  The divisor-restricted variant keeps
 the `d ∣ prodPrimes` information that `errSum` sums over, which is all that is needed. -/
 

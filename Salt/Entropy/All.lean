@@ -580,7 +580,7 @@ THE `L²` FORK.  `MRTUniformityXiL2H h` is the Ξ-summed `L²` door
 the landed door as its `h = 1` member, and `contradiction_of_mrtDoorXiL2H` is its seam
 with the lower bound transcribed from the landed one at the untwisted `−ξ.val/H`.  For
 `h ≥ 2` it binds the `μ_h`-PREIMAGE of `Ξ_H` — INCOMPARABLE to `Ξ_H` in general, of
-cardinality `≤ gcd(h,H)·|Ξ_H|` — an independent open hypothesis, implied by the `∀ α` door
+cardinality `≤ gcd(h,H)·|Ξ_H|` — an independent hypothesis, implied by the `∀ α` door
 and neither implying nor implied by `MRTUniformityXiL2`.  ⚠ The landed prose at
 `ShiftFork.lean:281-284` and at `:502-505` of this file calls the `h`-door "strictly
 stronger"; that claim is WRONG for the same reason, and its repair is recorded in
@@ -931,7 +931,7 @@ THE `(2.11)` AT SHIFT `h`, STATED PRECISELY.  There is no standalone `(2.11)` de
 The `(2.11)` PRODUCER chain (`ChowlaFailure.lean`, including its `outer_combine` seam
 kill-check) and every `h = 1` consumer of `outer_combine` (`Theorem23Shell` ×3, `SpineClose`,
 `SpineFinal`, `HloExport*`, `S16Uniform`) are UNTOUCHED and remain at `h = 1`: door/wave-C
-surfaces, named here so the next wave does not have to rediscover them.
+surfaces, named for downstream waves (proved since: `log_chowla_aff_of_door_crowned_unslotted`).
 
 THE `h = 1` RECOVERY IS A THIRD SHAPE — ONE REWRITE LEMMA, NOT TWO.  B-1 needed
 `fBridgeF_h_one` + `Nat.mul_one`; B-2/B-3 needed that pair or `fBridgeF_h_one` +
@@ -1091,7 +1091,7 @@ claim about Chowla, about the door's supply, or about twins is made or moved her
   -- cross of `log_chowla_two_shell_xi_sq` (`:516`) and `log_chowla_two_shell_xi_h` (`:595`).
   -- Registered HERE, in the same commit that lands it, because an unregistered name is invisible
   -- to this gate forever and its absence looks exactly like a name that passed (the 08/31 catch).
-  -- ⛔ It is a CONSUMER: it asserts no supply for `MRTUniformityXiL2H`, which stays an open
+  -- ⛔ It is a CONSUMER: it asserts no supply for `MRTUniformityXiL2H`, which it takes as a
   -- hypothesis at every `h`. Placed at the END of the list on the same reasoning as its
   -- neighbours — `#audit_axioms` aborts its remainder on the first non-whitelisted dependency.
   Salt.Entropy.Chowla.log_chowla_two_shell_xi_sq_h
@@ -1131,7 +1131,7 @@ stated binder.  The conclusion is `¬ logChowlaFails h` (`ShiftFork.lean:62`), N
 seed.  ⛔ `hh7 : log h ≤ 7` is NOT carried into this wave: nothing here pays for it.
 ⛔ NOT here: the compose into the register, which lives on the MR side
 (`Salt/MR/S16FlatTerminalExitH.lean`) because the import gate runs MR → Entropy only.
-Nothing bears on twin primes: the exit at shift `h` is conditional on the same open door
+Nothing bears on twin primes: the exit at shift `h` is conditional on the same `L²` door
 (`MRTUniformityXiL2H h R ρ`) its `h = 1` twin is conditional on.  Purely additive. -/
 #audit_axioms Salt.Entropy.Chowla.hbudget_holds_h_bounded
   Salt.Entropy.Chowla.hreduce_holds_final_h_bounded
@@ -1462,9 +1462,9 @@ on F4b through the slot; nothing here proves an estimate, moves a door, or bears
 16:2x, v1.1 cut on the helm's refuter verdict REPAIR-THEN-FIRE 4/4 at 17:2x, fired 17:2x — ONE
 Opus executor in file order).
 
-Tao 1509.05422 Lemma 3.4 at the class filter `j + 1 ≡ p·b (mod a)` over the affine large-spectrum
-set `bigXiAff a b h eps H`, with the `h`-lane's constant `h·(1 + 2·C₀)` — `a`-FREE in the kernel
-(`a` is bound outside the `∃ C`; the cap conjunct `C ≤ h·(1 + 2·C₀)` is the certificate).  The
+Tao 1509.05422v1 Lemma 3.4 at the class filter `j + 1 ≡ p·b (mod a)` over the affine large-spectrum
+set `bigXiAff a b h eps H`, with cap `C ≤ h·(1 + 2·C₀)` (`a` is bound BEFORE the `∃ C`, so `C`
+may depend on `a`; what is `a`-free in the kernel is the cap conjunct `C ≤ h·(1 + 2·C₀)`).  The
 class filter expanded over `η ∈ ℤ/aℤ` by orthogonality LIFTED through `a ∣ H` (`twistOffset`,
 `stdAddChar_lift_of_dvd`, `classFilter_expand`); the twist lands on the SECOND window factor and
 TRANSLATES its DFT (`dft_twist`: `𝓕(χ_d·Φ)(k) = 𝓕Φ(k − d)`), so the `h`-lane's diagonal collapse

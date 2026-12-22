@@ -318,7 +318,7 @@ LANDED here (all sorry-free, axioms `⊆ [propext, Classical.choice, Quot.sound]
 
 ### Residual A — the SHARP Barban–Vehov cancellation `|Σ_{d≤z} θ_d/d| ≤ C/log z`
 
-The O(1) form (Rung 1c) is landed and PNT-free. The SHARP `≍ 1/log z` gain (the
+O(1) is landed; sharp `1/log z` closed since (`abs_sum_grahamTheta_div_le_inv_log`). This gain (the
 `GrahamWeights` residual (2), what the mollifier ultimately needs to cancel the `Σ χ_ℝ(n)/n`
 error) requires DECAY of `Mw(z) = Σ_{d≤z} μ(d)/d`, namely `|Mw(z)| ≤ C/log z`. Via the Abel
 identity, `Σ_{d≤z} θ_d/d = Mw(z) − (1/log z)·Σ_{d≤z}(μ(d)/d)log d`, so the sharp bound needs
@@ -326,8 +326,8 @@ BOTH `|Mw(z)| ≤ C/log z` and `|Σ_{d≤z}(μ(d)/d)log d| ≤ C`. Each is a PNT
 partial-sum estimate. THE OBSTRUCTION: the corpus supplies only the UNWEIGHTED rate
 `mmuRate_holds` (`|Σ_{n≤y} μ(n)| ≤ C·y/(log y)^A`); a forward Abel summation against it yields
 only the O(1) bound (already landed) — the decay requires the tail cancellation
-`Σ_{d=1}^∞ μ(d)/d = 0` (equivalently `1/ζ(1) = 0`), a genuine PNT-corollary NOT yet in the
-corpus. Building `tsum_moebius_div_eq_zero` (from `mmuRate_holds` + the analytic value at the
+`Σ_{d=1}^∞ μ(d)/d = 0` (equivalently `1/ζ(1) = 0`), a genuine PNT-corollary (in `GrahamHard`
+since). Building `tsum_moebius_div_eq_zero` (from `mmuRate_holds` + the analytic value at the
 `ζ`-pole) is the precise next stone; it is multi-session-hard and was scoped OUT here.
 
 ### Residual B — the shifted balance (Rung 3) and composition (Rung 4)
@@ -342,7 +342,7 @@ corpus `ζ`/`L` growth bounds are each `O(|t|)`, product `O(|t|²)`, and the ker
 truncation (staying FINITE, catch #61), mirroring `DHClose.LFunction_one_re_ge_partial` in the
 SHIFTED frame: bound `‖D_ρ − residue‖` via `norm_LFunction_sub_partial_le_strip` at the single
 frame, optimizing `N ≍ x`. This yields `Λ ≍ x^{−b(1−ρ.re)}/polylog ≤ (L(1,χ)).re`; then
-`dh_repulsion_of_LFunction_one_lower` (M4, LANDED) inverts to the `dh_repulsion` target with
+`dh_repulsion_of_LFunction_one_lower` (M4, LANDED) inverts to the `dh_repulsion_ordered` target with
 `x = (q(|ρ.im|+2))^{b'}`. Rung 3 is the genuine multi-session crux.
 
 ### Honesty (HB-ENGINE, R4 — NO twin claim)

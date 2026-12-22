@@ -60,7 +60,7 @@ for a single small conductor.  It is satisfiable only for the actual consumer's
 `β = blockPrimeInd N`, whose small-conductor twists have Siegel–Walfisz cancellation — so
 the discharge is honestly gated on the named `hβSW` (exactly `hβSW_of_prime_indicator`).
 
-## FLAG (Iron Rule 1 / STOP-AND-FLAG) — the one remaining core: `hErrSum`
+## FLAG (Iron Rule 1) — the one core left here: `hErrSum` (since: `general_BV_alpha_final`)
 
 `hErrSum` (keystone-2 core 2) is **not** discharged here.  The α-side error's crude `L¹`
 bound `‖A_d−A⋆‖ ≤ #{m≤X:(m,d)>1}` makes the naive `d`-sum
@@ -214,7 +214,7 @@ theorem block_energy_le' {X Y a b : ℕ} (ha : 1 ≤ a) (hb : 2 ≤ b) (hY : 0 <
 per-block engine `block_energy_le'` via the dyadic fibration `f ↦ ⌊log₂ f⌋` (fibers
 land in `Icc k0 K`, each fiber sits in the block `[2^k, 2^{k+1}]`).  This is the
 `f > D0` regime reduced to a real geometric sum with **no** further character theory;
-its evaluation to `XY/(log XY)^A` is the remaining analytic core (see the FLAG). -/
+its evaluation to `XY/(log XY)^A` is `hMainEnergy_discharge`, below. -/
 theorem dyadic_large_reduction {X Y D0 D k0 K : ℕ} (hD0 : D0 = 2 ^ k0)
     (hK : K = Nat.log 2 D) (hY : 0 < Y) (α β : ℕ → ℂ)
     (hα : ∀ m, ‖α m‖ ≤ 1) (hβ : ∀ n, ‖β n‖ ≤ 1) :

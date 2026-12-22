@@ -30,7 +30,7 @@ file lands the SOUND compositional core that both band legs share:
 
 Only `[propext, Classical.choice, Quot.sound]` are used; no `native_decide`, no new axioms.
 
-## Flagged residuals (NOT closed here — see the G-SURV-2 report / `flags.md`)
+## Flagged residuals (open here; since: `gold_band_geoN_inputs`, `gold_hBVblocksW_final`; flags.md)
 
 * **item 2** (the high-pass geoN ratios): `gold_band_survsum_geoN`'s `hratio`/`hNXM` are NOT
   uniformly derivable on the band.  `gold_box_live_ratios` (OpPlumb) requires the LIVE gate

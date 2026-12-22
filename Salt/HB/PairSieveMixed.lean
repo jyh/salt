@@ -484,8 +484,8 @@ the mixed instance this is the honest analogue of `hbPairSieve_errSum_le`
 `∏_{p∣d}(if p ∣ 2d₁d₂ then 1 else 2)`, giving `|rem d| ≤ 2·ρ_mix(d) ≤ 2^{ω(d)+1}`
 via `Salt.HB.congCount_Ioc_bound`, hence a crude `O(Z⁸)` bound as in the rough
 case.  That residue-count identity (a mixed CRT + field-root count, unlike the
-`z`-rough `card_apResidues`) is the residual R2-instance; feeding any explicit
-`E` here completes the mixed Lemma 8′ unconditionally. -/
+`z`-rough `card_apResidues`) is the residual R2-instance; `MixedCount.lean`
+supplies it since and completes the mixed Lemma 8′ (`hb_lemma8'_unconditional`). -/
 
 /-- **HB 1983, Lemma 8′ (mixed / cofactor case, concrete AP-pair instance).**
 For `Z ≥ 100`, `d₁, d₂` a positive odd coprime pair (**no roughness assumption**),

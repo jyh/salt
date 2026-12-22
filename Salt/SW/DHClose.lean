@@ -45,10 +45,10 @@ integral non-integrable. The predecessors landed the full assembly:
   UNCONDITIONAL. Meaningful (a genuine repulsion) exactly once the main term is shown to
   exceed the error — which is what the mollifier is FOR (see the residual below).
 
-## The single remaining residual (precisely named, PROSE not `sorry`)
+## Single remaining residual (the target `TBalR8.dh_repulsion_ordered` is proved since)
 
 The unmollified main term `Σ_{n≤N} χ_ℝ(n)/n` is NOT yet shown to reach the ρ-dependent
-repulsion shape `c·(q(|γ|+2))^{−b(1−ρ.re)}/polylog` that the `dh_repulsion` target demands.
+repulsion shape `c·(q(|γ|+2))^{−b(1−ρ.re)}/polylog` that the `dh_repulsion_ordered` target demands.
 That shape is intrinsically a property of the **mollified detector's ρ-shift**: the residue
 of `F(s+ρ)G(s+ρ)` at `s = 1−ρ` carries `x^{2−ρ}`, i.e. the `x^{−b(1−ρ.re)}` gain, and the
 Graham/Barban–Vehov weights `G` are what cancel the `Σ χ_ℝ(n)/n` error down to `≍ 1/log z`

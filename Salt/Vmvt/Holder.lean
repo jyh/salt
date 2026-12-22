@@ -26,7 +26,7 @@ the doubled-variable moment and applies **Hölder's inequality** to
 `1 − 1/(kr)`; the source OCR "`1 − 2/kr`" is a looser variant — **both**
 self-improve, see below).
 
-## Why the gain is analytic, not combinatorial (the flagged obstruction)
+## Why the gain is analytic, not combinatorial (target proved since: `HolderTwo.holder_step`)
 
 The gain lives in the **α-domain** (the exponential sum `f`), Fourier-dual to the
 **h-domain** (signatures `h`) that the `rcount` frame inhabits.  The `Ncount`/`sig`
@@ -56,7 +56,7 @@ full and sorry-free:
    `1/kr` and `2/kr`) and the `S₂`-dominant hypothesis `J ≤ 4·S₂`, `J_k(x,kr)`
    is bounded by an `x`-free constant — exactly the R4 plug-in.
 3. **The true weaker forms** `pairEq_Ncount_le_JkI` (linear) and
-   `Ncount_le_card_sq` / `pairEq_Ncount_le_geomMean` (crude / CS ½-power).
+   `Ncount_le_card_sq` / `pairEq_Ncount_sq_le` (crude / CS ½-power).
 4. **The sharp negative verification** `crude_exp_ge_vmvtExp`: the crude/CS route's
    effective `x`-exponent `2kr−2` satisfies `2kr−2 ≥ E(k,r)` for all `k ≥ 2`, so
    it is on the wrong side of the target — the CS fallback **does not** close R4 at

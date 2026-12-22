@@ -120,7 +120,7 @@ Anti-vacuity is discharged in the same shape as `M4Close.m4_sievedDoorSq_trivial
 ## Conventions
 
 * **One log scale**: `arcDen 12 H = (log H)^{12}` only, and it is never evaluated — it is
-  `Real.rpow`-valued, so `arcDen_nonneg` (`BigXiArc.lean:612`) is the *only* fact used.
+  `Real.rpow`-valued, so `arcDen_nonneg` (`BigXiArc.lean`) is the *only* fact used.
 * **Nothing is re-derived**: `M4Abel`'s Abel identity, its `2π`-Lipschitz phase step and its
   `arcDen` payload are consumed verbatim; so are `M4Window.absWindowSum` and
   `ShiftCorr.integral_logMeasure_eq` (so no integrability side condition is ever incurred).

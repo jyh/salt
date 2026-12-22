@@ -239,8 +239,8 @@ theorem primeWindow_sum_inv_ge_at :
 
 /-- **The prime-window Mertens LOWER bound** (spine node D3, the W3-F 🚩 gap).
 
-There are `c > 0` (here `c = 1/4`) and a threshold `H₀` such that for all `H ≥ H₀` and all
-`eps` in the regime `√H ≤ ε²H/2` (Tao's "ε small, H large" gate, as in
+There are `c > 0` (the proof takes `c = 1/4`) and a threshold `H₀` such that for all `H ≥ H₀` and
+all `eps` in the regime `√H ≤ ε²H/2` (Tao's "ε small, H large" gate, as in
 `primeWindow_card_le_of_regime`) with `ε² ≤ 1`,
 `∑_{p ∈ 𝒫_H} 1/p ≥ c / log H`.
 

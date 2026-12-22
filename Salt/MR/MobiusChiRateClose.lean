@@ -30,7 +30,7 @@ file.
 2. **§2 BUDGET** (`mmu1Chi_rate_of_pinned`) — the mirror of `mmu1_shift_decay` +
    `mmuRate_smoothed`, at the PINNED parameters
    `L = log x`, `s = L^{1/10}`, `T = e^s`, `c = 1 + 1/L`, `H = 2x`,
-   `σ₀ = 1 − shWidth c₅ H`, `shWidth c₅ H = c₅/((log H)^{3/4}(log log H)⁶)`.
+   `σ₀ = 1 − pinW c₅ H`, `pinW c₅ H = c₅/((log H)^{3/4}(log log H)⁶)`.
    The `(log log H)⁶ = 4 + 2` is the sharp width's own price, re-read after the `q`-gate is
    spent: `q ≤ (log x)^{12}` turns `(log q + 1)² ≤ 169 (log log H)²` (§4), which is exactly
    the two extra loglogs.  The three edge terms are absorbed by `Salt.SW.pow_exp_absorb`, and
@@ -369,8 +369,8 @@ set_option maxHeartbeats 4000000 in
 -- elaborator needs headroom past the default, exactly as `Salt.SW.mmu1_shift_decay` does.
 /-- **§2 — THE BUDGET.**  Given the contour bound at the pinned parameters (`hshift`), the
 smoothed twisted mean satisfies `‖M₁_{μχ̄}(t;x)‖ ≤ C·x/(log x)^A` for every fixed `A > 0`, with
-`C` and the threshold depending only on `(c₅, K, m, A)` — in particular UNIFORMLY in `q`, `χ`
-and `t`, which is what `MmuChiRate`'s quantifier order demands. -/
+`C` and the threshold bound after `c₅`, `K`, `X₁`, `m`, `P`, `A` and before `q`, `χ`, `t`: UNIFORM
+in those three, which is what `MmuChiRate`'s quantifier order demands. -/
 theorem mmu1Chi_rate_of_pinned {c₅ K X₁ : ℝ} {m : ℕ}
     (hc₅0 : 0 < c₅) (hc₅1 : c₅ ≤ 1) (hK1 : 1 ≤ K)
     (P : (q : ℕ) → DirichletCharacter ℂ q → Prop)
@@ -1315,7 +1315,7 @@ theorem mmuChiRate_nonprincipal {H₀ : ℝ} (hH₀ : Real.exp (Real.exp 100) + 
     ring
   rw [heq]
 
-/-! ## §5 — the composition, and the residue: the χ₀ row
+/-! ## §5 — composition and the χ₀ row (closed since: `zetaInvShallowVk_holds`)
 
 `MmuChiRate` quantifies over EVERY `χ` mod `q`, so §4 is one of two rows.  The principal row
 is stated here as its own `Prop` and the composition is recorded; what closes it is named
@@ -1358,7 +1358,7 @@ theorem mmuChiRate_of_rows
 carve-out (wave P-7's fold, ⟦R-1⟧ in the WIDTH form `XiCarveWidth H₀`) plus the principal row.
 This is `MmuChiRate_residue_sharp` with its `LFunctionInvShallowVkSharp` slot DISCHARGED (that
 Prop is landed, `lFunctionInvShallowVkSharp_holds`) and its mechanical mirror LANDED (§§1–4):
-what is left is exactly the χ₀ row. -/
+what is left is the carve `hxi` and the χ₀ row (landed since: `mmuChiRatePrincipal_holds`). -/
 theorem mmuChiRate_of_carve_and_principal {H₀ : ℝ}
     (hH₀ : Real.exp (Real.exp 100) + 3 ≤ H₀) (hxi : XiCarveWidth H₀)
     (hpr : MmuChiRatePrincipal) : MmuChiRate :=
@@ -1744,9 +1744,9 @@ what it does not, recorded because the accounting is the finding:
    width, which the corpus HAS above the landed floor (`Salt.Vk.zeta_zero_free_region_pow`) and
    classically below it, so that conjunct is a composition, not a stone.
 
-**So the ONE open input is the ζ twin of `lFunctionInvShallowVkSharp_holds`** — the second
-conjunct of `ZetaInvShallowVk`, i.e. the `q = 1` shallow bound at VK width, which the corpus
-does NOT have: the landed
+**So the ONE input left at this wave was the ζ twin of `lFunctionInvShallowVkSharp_holds`** (a
+theorem since: `zetaInvShallowVk_holds`) — the second conjunct of `ZetaInvShallowVk`, i.e. the
+`q = 1` shallow bound at VK width.  The earlier results did not give it: the landed
 `Salt.SW.zeta_inv_shallow` is at the CLASSICAL width `c₄/log⁹(|t|+2)`, worth only
 `|t| ≤ exp((log y)^{1−δ})` of height (the ⟦D1⟧ audit's own arithmetic), and the landed
 `Salt.MR.zeta_pow_lower` / `zeta_lower_all_t` are at VK width but only on `Re ≥ 1` — a lower

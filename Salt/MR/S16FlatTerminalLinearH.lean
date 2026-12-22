@@ -58,7 +58,7 @@ exactly the shell's `hdoor` slot.
 ⟦NOT IN THIS FILE⟧  The producer population (the `SocketBaseL`-framed hypotheses of
 `M4ClosureRepairLinear` and the `S16*` pages), re-quantified over `HDoorSupply.SocketBaseLH h`;
 and the six
-hops above the register on the terminal path.  Both are the h-fork campaign's next wave.
+hops above the register on the terminal path (proved since: `S16ProducersH`, `S16ComposeLH`).
 
 **PURELY ADDITIVE.**  No landed declaration is touched; `M4SievedDoorSqH` (`HDoorArc`, the base
 lane) is neither repaired nor consumed.  `B₅` stays `12` throughout (iron rule 1): the cap that
@@ -1458,8 +1458,8 @@ theorem m4_doorL2_supply_H_L_gk (h : ℕ) (hh : 0 < h) (K : ℕ) :
   linarith
 
 /-- **THE `_500` PIN** — `HDoorArc.m4_doorL2_supply_500_H` (`:571`) on the lane: the count
-discharged from `bigXiH_card_le_mul` against `bigXi_bounded_500`'s third conjunct, the exported
-constant `KXi = h · 32·K_lcm·(2^35)² / ε^10` at `ε = 1/500`, `h`-explicit in the witness.
+discharged from `bigXiH_card_le_mul` against `bigXi_bounded_500`'s third conjunct; the proof takes
+`KXi = h · 32·K_lcm·(2^35)² / ε^10` at `ε = 1/500` (the statement exports `0 < KXi`).
 
 ⚠️ **READ THE `ε` PIN BEFORE READING THE `h`-CHARGE OFF THIS WITNESS (H1 step 0, 2026-09-01).**
 Here the charge really is `h × (the h = 1 value)` — ONE factor of `h` — but only because this

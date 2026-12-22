@@ -203,8 +203,8 @@ theorem zeta_local_density :
   ⟨2 * zetaBoxConst, zeta_full_box_count⟩
 
 /-- **The cardinality corollary of A1.** Any finite set `S` of distinct zeros of `ζ` in the box
-`{Re ∈ (0,1), |Im−t| ≤ 1}` has `#S ≤ C·log(|t|+2)`, `C = 2·zetaBoxConst` — each zero contributes
-multiplicity `≥ 1` to the with-multiplicity count bounded by `zeta_full_box_count`. -/
+`{Re ∈ (0,1), |Im−t| ≤ 1}` has `#S ≤ C·log(|t|+2)`, `C` some constant (proof: `2·zetaBoxConst`):
+each zero has multiplicity `≥ 1` in the with-multiplicity count bounded by `zeta_full_box_count`. -/
 theorem zeta_local_density_card :
     ∃ C : ℝ, ∀ (t : ℝ) (S : Finset ℂ),
       (∀ ρ ∈ S, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - t| ≤ 1) →

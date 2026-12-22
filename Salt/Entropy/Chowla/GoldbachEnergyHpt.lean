@@ -180,10 +180,10 @@ theorem goldSiftedSum_le_main_add_err (eps : ℚ) (H : ℕ) (n P : ℕ) (hn : 2 
 
 /-- **The bounding-sum bound with `c₀`/`z₀` uniform in `n`.**  `goldSelbergBoundingSum_
 ge_log_sq_div_sTrunc2` packages the constant `c₀` *inside* the `∀ n`; but the final
-`hpt` must fix a single `C₁ = O(1/c₀)` before quantifying `n`.  This lemma pulls the
-absolute constant `c₀ = 1/64` (`M3Assembly.exists_const_mainTermSum_ge`) out front,
-re-running the `d·m` coprime factorization chain (`mainTermSum_le_sTrunc2_mul_
-coprimeSum`, `selbergTerms_eq_gTwin_of_coprime`) verbatim. -/
+`hpt` must fix a single `C₁ = O(1/c₀)` before quantifying `n`.  This lemma pulls an
+absolute constant `c₀ > 0` (the proof takes `c₀ = 1/64` from
+`M3Assembly.exists_const_mainTermSum_ge`) out front, re-running the `d·m` coprime factorization
+chain (`mainTermSum_le_sTrunc2_mul_coprimeSum`, `selbergTerms_eq_gTwin_of_coprime`) verbatim. -/
 theorem goldBoundingSum_ge_uniform :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ z₀ : ℕ, ∀ (n P : ℕ) (hn : 2 ∣ n) (hP : Squarefree P), n ≠ 0 →
       ∀ (z : ℕ), z₀ ≤ z → ∀ (hlvl : (1 : ℝ) ≤ (z : ℝ) ^ 2),
@@ -266,7 +266,7 @@ theorem repCount_even_le_primorial :
 end Salt.Entropy.Chowla
 
 /-
-## FLAG (GB-7 pole): the ungated `hpt` at the frozen `else 0` rbound is FALSE
+## FLAG (GB-7 pole): ungated `else 0` is FALSE (gated form since: `GoldbachEnergyFinal.hpt_holds`)
 
 `W3_AE_d_of_sieve` (QuadrupleCount.lean) takes `hpt : ∀ H n, repCount … n ≤ rbound H n`
 UNGATED in `H`.  The GB-0 frozen rbound is `if Even n then C₁·(ε²H/log²H)·sTrunc2 n
@@ -294,7 +294,7 @@ Alternative (b): gate `W3_AE_d_of_sieve`'s `hpt` at `4 ≤ ε²H` (a QuadrupleCo
 and keep `else 0`.  Then `primeWindow_odd_of_four_le` + `repCount_eq_zero_of_window_odd`
 close the odd branch directly.
 
-## GB-15 SEAM: what remains after this file
+## GB-15 SEAM: what this file left (closed since: `bigXi_bounded`)
 
 Landed here (all axiom-clean, `[propext, Classical.choice, Quot.sound]`):
   • `repCount_eq_zero_of_window_odd`, `primeWindow_odd_of_four_le` — the odd branch.
@@ -316,5 +316,5 @@ factor depending on `ε` (allowed: `hsq_holds*` take `C₁` as input; the final 
 quantifies `ε` outermost).  Template: `Salt/Brun/M5Assembly.lean` (rpow bookkeeping
 `rpow_tenth_sq`, `guardedErrorSum_le`).  Compose with `hsq_holds*` (no-`if` variant
 per the FIX) into `W3_AE_d_of_sieve` → `bigXi_bounded_of_sieve`; GB-14b's lcm bound
-is the only other open input to the |Ξ_H| ≤ C hookup.
+was the only other open input to the |Ξ_H| ≤ C hookup.
 -/

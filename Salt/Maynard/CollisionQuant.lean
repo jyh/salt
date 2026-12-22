@@ -13,9 +13,9 @@ import Salt.Brun.SelbergPort
 # N4.4-QUANT — the quantitative collision bound
 
 This file proves the quantitative cross-collision bound
-`|s1CollisionForm| ≤ (12k²/D₀k) · yside`, discharging the PORT-BLOCKER
-`CrossCollisionControlled` of `CrossCollision.lean` with an explicit,
-`R`-free constant.
+`|s1CollisionForm| ≤ (12k²/D₀k) · yside` for product weights at `W' = W k` and
+`12k² ≤ D₀ k`; there it gives `CrossCollisionControlled` (`CrossCollision.lean`)
+with an explicit, `R`-free constant.
 
 The route keeps every inner sum **signed** (exact Möbius evaluations) and
 takes absolute values only at the outermost layer:

@@ -514,7 +514,7 @@ lemma affGate_index_eq (a p j rj k m : ℕ) (hk : p * k = a * rj + j + 1) :
 `p·k = a·rⱼ + j + 1` and `p ≠ 0`, the dilated pair collapses to the seed's shape at the base point
 `a·m + k`: `λ(a(pm+rⱼ)+j+1)·λ(a(pm+rⱼ)+j+ph+1) = λ(am+k)·λ(am+k+h)`.  `affGate_index_eq` rewrites
 both arguments (`a(pm+rⱼ)+j+ph+1 = p(am+k) + p·h` by `omega` from the first), then
-`liouville_collapse_h p h hp (a*m+k)` (`ShiftFork.lean:472`) closes (the `omega` here IS sound: with
+`liouville_collapse_h p h hp (a*m+k)` (`ShiftFork.lean`) closes (the `omega` here IS sound: with
 `affGate_index_eq` in context the atoms are shared and the goal is linear in them).  Downstream
 (F4) `k ≡ b (mod a)` because `p·k ≡ j+1 ≡ p·b (mod a)` with `gcd(p, a) = 1` — the class filter is
 what makes the collapsed base point `a·m' + b`, the seed's form; that congruence is F4's, and the

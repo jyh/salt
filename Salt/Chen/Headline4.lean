@@ -239,9 +239,9 @@ operating-point obligations:
 * **F1** (`hA3`): `triplePrimeSumW opQ opA x (opP x) (opY x) ≤ M3 x` past a threshold, and
 * **F2 ledger** (`hL`): `0 < M1 x − M2 x/2 − M3 x/2 − log x·x/(opZ x − 1)/2` past a threshold.
 
-Both are stated at the concrete carriers `M1`/`M2`/`M3`, so the next session supplies exactly
+Both are stated at the concrete carriers `M1`/`M2`/`M3`, so what was left here is exactly
 these two bundles (F1 via `hBVblocksW_discharge'`; F2 via `normalized_package` + the certs +
-`hEbundle ≤ 1/200`) to obtain `chen_headline`. -/
+`hEbundle ≤ 1/200`) to obtain `chen_headline` (closed since, `ChenTheorem.lean`). -/
 
 /-- `chen_headline_of_A3_ledger` with the Siegel–Walfisz statement as the hypothesis `hSWall`,
 in place of the unconditional gate `Salt.SW.siegelWalfisz_holds`. -/
@@ -271,7 +271,7 @@ theorem chen_headline_of_A3_ledger
 The F2 ledger (`hL`) is `normalized_package` (`Salt/Chen/GlueNormalized.lean`) at
 `XW = totalMass·Wz`, `mainA1 = M1 x`, `mainA2 = M2 x`, `mainA3 = M3 x`.  Its three *raw*
 hypotheses (`hrawA1`/`hrawA2`/`hrawA3`) hold by `ring` once the carriers are the ledger-normalised
-forms.  These lemmas certify exactly that regrouping, so the next session's `hrawᵢ` discharge is
+forms.  These lemmas certify that regrouping (discharged since, `chen_headline`); each `hrawᵢ` is
 `le_of_eq (by rw [...]; ring)`.
 
 `M3` is already in the raw form `log x·(T·Wy·(Fv + slack3) + R3)` (rfl), so only `M1`/`M2` — whose

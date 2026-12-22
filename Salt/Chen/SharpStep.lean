@@ -43,7 +43,7 @@ a prime window of **loglog-length `≤ log(n+3)`, uniform in `D', z`** — so PM
 (`prime_support_mass_le`), and the `sup` of `(log z/log p)·fₙ(σ_p) ≤ ((n+3)/S)·2` on the
 support closes `hf` with an explicit `c_f`.
 
-## Status / floor (honest; precise flag in `docs/blueprints/flags.md`)
+## Status / floor (honest; full `hh` closed since: `SharpClose.stepHypWPC_sharpB`)
 
 This file lands the **reusable pushforward core** and the **full `f`-comparison for all `n`**:
 the mandatory `Vbelow_le_ratio`, the support helpers, the PM1 loglog-length mass bound
@@ -505,7 +505,7 @@ integral `∫ h(u−1) du/u` (the loglog change of variables piece-by-piece, `h(
 on each `u`-unit `p ∈ (D'^{1/(k+1)}, D'^{1/k}]`, PM1 per piece, then the geometric sum
 `Σ_k k·e^{−k}`), closing against `hBJS_funcbound` (`∫_{S−1} h ≤ S·h(S)`, `κ₃ = 1`).  That is a
 substantial separate development; `hh_reduced` lands the shared pushforward and states exactly
-the decay-mass sum that remains.  See the flag in `docs/blueprints/flags.md`. -/
+the decay-mass sum that was left, bounded since by `decay_mass_le` (`DecayMass.lean`). -/
 
 /-- **The `h`-part pushforward reduction.**  Hypothesis (4) (`Vbelow_le_ratio`) factors `W` out
 of the `h`-part Stieltjes sum, reducing `hh` to the pure *decay-mass* prime sum

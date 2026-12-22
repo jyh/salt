@@ -12,8 +12,8 @@ import Salt.MR.RegimeHeadFacts
 # `S16FlatFinal` — THE CROSSING BOUND, SUPPLIED, AND THE FLAT LINEAR TERMINAL WITHOUT IT
 
 ⟦CAPGATE-L⟧  `S16FlatTerminalLinear` §6 carried `S15CrossingBound_L_gk 32000000 R (flatDoorM A)`
-as its fifth rider — the ONE remaining named supply of the linear ladder.  This file supplies
-it and re-cuts the terminal with the rider REMOVED-BECAUSE-PROVEN.
+as its fifth rider — the ONE remaining named supply of the linear ladder.  This file trades it
+for four numeric riders and two predicates (the cost is below) and re-cuts the terminal.
 
 ⟦THE TWO HOPS⟧
 
@@ -96,7 +96,7 @@ set_option maxHeartbeats 1600000 in
 -- supply's six constants
 /-- **⟦THE FLAT LINEAR TERMINAL, `v2`⟧** (`logChowla2_witnessed_scale_flat_L_v2`) —
 `S16FlatTerminalLinear.logChowla2_witnessed_scale_flat_L` with rider 5
-(`S15CrossingBound_L_gk 32000000 R (flatDoorM A)`) **REMOVED-BECAUSE-PROVEN**.
+(`S15CrossingBound_L_gk 32000000 R (flatDoorM A)`) **REPLACED BY ITS COST**: 5 and two predicates.
 
 ⟦THE SURVIVING HYPOTHESIS LIST, EXACT AND COMPLETE⟧ the outer hypothesis is `hband`
 (`S16BandLaneCBoundedL 32000000`) and the design floor `A₀ ≥ 162`.  The inner implication
@@ -127,7 +127,7 @@ again exactly the landed wide terminal's pair, at the LINEAR door and socket:
 ⟦WHAT IS EXPORTED, UNCHANGED FROM §6⟧ `R.eps = ε`, `R.Hlo = flatWitFloor ε β A Hopq`,
 `g R.Hhi R.ω ≤ R.x`, the road's WIDTH CERTIFICATE, `3.2A ≤ loglog H₋`, and the width line
 `loglog H₊ ≤ 2·e^{1.6A}` (itself REMOVED-BECAUSE-PROVEN in §6, kept as an export).
-`A` is SYMBOLIC and above the caller's `A₀`. -/
+`A` is SYMBOLIC and at least the caller's `A₀`. -/
 theorem logChowla2_witnessed_scale_flat_L_v2 (hband : S16BandLaneCBoundedL 32000000)
     (A₀ : ℝ) (hA₀ : 162 ≤ A₀) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (x₀ Hopq Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ),

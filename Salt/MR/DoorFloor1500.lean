@@ -346,7 +346,7 @@ theorem door_L1_debit_absorbed_12 {c A Z ε : ℝ} (hc : 0 < c) (hA : 0 ≤ A) (
   door_L1_debit_absorbed_w hc hA hZ (by norm_num) hε
 
 /-- **W-4c — the ROUTE-A floor's door shape at a free door width.**
-`LandauL1.lean:422` (`chi_floor_real_door`) with its in-statement `q ≤ (loglog X)⁵` lifted to
+`LandauL1.lean` (`chi_floor_real_door`) with its in-statement `q ≤ (loglog X)⁵` lifted to
 `q ≤ (loglog X)^w`: past an explicit gate `G` on `loglog X`, the bounded-band branch reads
 `loglog X − (3/4)·log(1 + log X) − ε·loglog X − CH2` for ANY prescribed `ε > 0` — the whole
 `L₁`/`q`/`diskConst` debit vanishing into `ε`.  Unconditional GIVEN the interface `hL`. -/

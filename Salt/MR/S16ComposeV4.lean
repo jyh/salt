@@ -56,10 +56,10 @@ landed at `S13CapFloor:220`), four hops, uniform carrier `T₀ ≤ exp(√(R.Hlo
 FIRST, the lever set to `KlevF A` SECOND, and the base-scale cap **discharged inside the proof**
 by `s16_baseScaleCap96_L_at_klevF`.  The cap is gone from the conclusion; what stands in its
 place is the flat builder's own outer-scale ceiling `log x ≤ (31/ε)·H₊`, carried as a named
-antecedent because the uniform lane does not yet EXPORT it (X-CEIL landed it at the builder —
+antecedent because the uniform lane did not then EXPORT it (X-CEIL landed it at the builder —
 `chowlaRegimeFlat_exists_param_head_ceiling` — and explicitly banked the threading).  That is a
 repair, not a paper-over: the `v3` antecedent was FALSE at the produced regime; this one is the
-builder's own landed law, waiting on a threading wave.
+builder's own landed law, threaded since (`XThread.flat_head_uniform_xceil`).
 
 **PURELY ADDITIVE.**  Every statement and proof below is the landed one, re-bracketed; no landed
 declaration is touched.
@@ -879,7 +879,7 @@ Conclusion-side, at the RAISED lever:
   threading; until that wave the terminal cannot EXPORT it, so `v4` ASKS for it.  Unlike `v3`'s
   cap this antecedent is not false at the produced regime — it is the builder's own law, one
   threading wave from being a theorem.  Nine orders of coefficient room sit inside it
-  (`log x ≈ 1.386·ε²·H₊` against `31·H₊/ε`).
+  (`log x ≈ 2.773·ε²·H₊` against `31·H₊/ε`).
 * `S16CofactorSupply_L_gk (KlevF A) Cq R (flatDoorM A)` — the co-factor debt, carried exactly as
   in `v3` but now at the raised lever.  COFACTOR-BULK instantiated it end-to-end from a named
   17-conjunct register (`cofkL_cofactorSupply_L_gk_of_bulk`, `K`-parametric, so the `KlevF A`
@@ -890,7 +890,7 @@ Conclusion-side, at the RAISED lever:
 predicate is DELETED from the statement; the MIS-SIZED `T₀` numeral is REPLACED by the
 consumer's own tolerance, which the corpus's own witness clears by two exponential levels.
 Neither is papered over: what remains conditional is named, and each name is either a landed
-law awaiting a threading wave (the `x`-ceiling) or an open debt the ledger already carries (the
+law threaded since (the `x`-ceiling, `XThread`) or an open debt the ledger already carries (the
 co-factor supply, `cs`, `Ks`). -/
 theorem logChowla2_ineffective_v4 (A₀ : ℝ) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ),

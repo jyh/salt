@@ -461,9 +461,9 @@ theorem sum_Ioc_absWindowSum_sq_div_le (c : ℕ → ℂ) (s0 : Finset ℕ) (α :
     exact div_le_div_of_nonneg_right hstep3 hA0.le
   linarith
 
-/-- **THE LADDER FIT IS UNCONDITIONAL.**  At the block's own scale `X := X_{i+1}` the two
+/-- **THE LADDER FIT ASKS NOTHING.**  At the block's own scale `X := X_{i+1}` the two
 fit hypotheses of `sum_Ioc_absWindowSum_sq_div_le` are `M4Door.doorLadder_fit` and `rfl` —
-so the door ladder incurs **no boundary loss at all** (⟦THE ENDPOINT LEDGER⟧). -/
+so given `hMS`, the ladder incurs **no boundary loss at all** (⟦THE ENDPOINT LEDGER⟧). -/
 theorem sum_Ioc_absWindowSum_sq_div_le_ladder (c : ℕ → ℂ) (s0 : Finset ℕ) (α : ℝ)
     {x H i : ℕ} {MS : ℝ} (hH : 0 < H) (hxH : H + 1 ≤ x)
     (hcov : ∀ n ∈ Finset.Ioc (doorLadder x H (i + 1)) (doorLadder x H i),

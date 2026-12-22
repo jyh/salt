@@ -386,7 +386,7 @@ carries, and the leftover is bounded by 2 uniformly.
 constant exists), and `1 ≤ m` is what turns `m + 1` into `2m`.  The residue-class decomposition
 supplies both.
 ⛔ **SCOPE — an INGREDIENT, not a wiring.** Pure arithmetic on the weights: it names no Liouville
-sum, no atom and no consumer, and **nothing in the corpus consumes it yet.** -/
+sum, no atom and no consumer; its one use is inside `TwinParitySieve.lean`. -/
 open Salt.Tactic in
 #audit_axioms Salt.TwinBar.logWeight_affine_le
   Salt.TwinBar.logWeight_affine_le_div
@@ -409,7 +409,7 @@ available.*
 `f N ≤ ∑_{n<N} w n` rather than raw unboundedness.
 
 ⛔ **SCOPE — the abstract step ONLY.** It takes the divergence as a hypothesis, supplies nothing
-toward it, **produces no survivor, and nothing in the corpus consumes it yet.** -/
+toward it, and **produces no survivor.** Used since in `TwinParityCount.lean`. -/
 open Salt.Tactic in
 #audit_axioms Salt.TwinBar.support_infinite_of_partialSums_unbounded
   Salt.TwinBar.support_infinite_of_lower_unbounded
@@ -504,7 +504,7 @@ decomposition alone, with no asymptotics and no claim about either piece:
 the corpus HAS and what the Tao campaign must SUPPLY on the page, in the kernel, as an equation.**
 The head is `sum_inv_Icc_le`'s object; the tail is the Tao atom and nothing else.
 ⛔ **SCOPE: an IDENTITY** — no estimate, no asymptotic, no `o(1)`, neither piece bounded.
-⚠️ Nothing consumes it yet; 12c's census reads it as a dead branch until the atom arrives. -/
+⚠️ Used only inside its own file; 12c's census reads it as a dead branch until the atom arrives. -/
 open Salt.Tactic in
 #audit_axioms Salt.TwinBar.liouville_twinProd_mul
   Salt.TwinBar.sum_logTwin_split

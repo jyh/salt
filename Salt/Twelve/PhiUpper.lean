@@ -38,7 +38,7 @@ Target (`Salt.Twelve.PhiUpperAtom`, `MomentAtom.lean`):
 * **`phiAtom_upper_of_tail_bound`**: given `∑_r radFiberTail r x B ≤ C₀`
   (uniformly), `copHarmonic_upper` finishes the sharp bound.
 
-## PORT-BLOCKER (the narrow remaining atom)
+## PORT-BLOCKER (narrow remaining atom; closed since: `PhiUpperReindex.phiUpperAtom_final`)
 
 `∃ C₀, ∀ x ≥ 2, ∑_{r ∈ sqfCop x B} radFiberTail r x B ≤ C₀`, i.e.
 `Tail(x) := ∑'_{n : rad n < x, x ≤ n, (n,B)=1} 1/n = O_B(1)`.
@@ -432,7 +432,7 @@ lemma summable_powFac : Summable powFac :=
     (Summable.mul_of_nonneg summable_powGa summable_powHc powGa_nonneg powHc_nonneg)
 
 /-- **The convergent-series fact.**  `∑_{v powerful} (1 + log v)/v` is bounded by
-an explicit constant `C = ∑'_{(a,c)} powFac`, uniformly over any finite set of
+a constant `C` (the proof takes `C = ∑'_{(a,c)} powFac`), uniformly over any finite set of
 powerful numbers. This is the `x`-independent core that discharges `Tail(x)`. -/
 theorem powerful_sum_bounded :
     ∃ C : ℝ, ∀ S : Finset ℕ, (∀ v ∈ S, IsPowerful v ∧ v ≠ 0) →
@@ -466,12 +466,12 @@ into `∑_{v powerful} (1/v)·∑_{u ∈ [x/v, x/rad v)} 1/u ≤ ∑_{v powerful
 (1+log v)/v`, an `x`-independent bound.  The convergent series `∑_{v powerful}
 (1+log v)/v` is `powerfulWeight_tsum_le` (Part 3, LANDED unconditionally).
 
-The remaining step — the `Nat` squarefree/powerful reindex bounding
+The step left here — the `Nat` squarefree/powerful reindex bounding
 `∑_r radFiberTail r x B ≤ ∑'_v powerfulWeight v` — is a from-scratch `tsum`
 regrouping over a decomposition absent from mathlib (`n ↦ (sqfreePart n,
 powerfulPart n)`, the inner harmonic estimate over the `u`-window).  It is
-carried as the hypothesis `hReindex` (a true, `x`-independent inequality: the
-reindex introduces no new analytic content beyond Part 3's convergence). -/
+carried here as the hypothesis `hReindex`, proved since: `reindex_tail_le`
+(`PhiUpperReindex`), whence `phiUpperAtom_final`. -/
 
 open Classical in
 /-- The `x`-independent envelope: `(1 + log v)/v` on powerful `v`, else `0`. -/

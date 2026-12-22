@@ -139,7 +139,7 @@ There `σ·logX = 1`, so `2·log(σ·logX) = 0` (the seam-crossing correction va
 `1/σ² = (logX)²`; the constants collapse honestly (`exp(96/e)` from the `−48` term).  The
 clean form:
   `annHead ≤ C·(T + (logX)^{1/46})·(logX)²·exp(−(2/e)·M_range(...))`,
-`C = 2·C_F²·exp(96/e)` an honest absolute constant. -/
+for some `C ≥ 0` (the proof takes `C = 2·C_F²·exp(96/e)`). -/
 theorem annHead_grade (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1) (t₀ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ X T : ℝ, Real.exp 1 ≤ X → 0 ≤ T →
       annHead g t₀ X T (1 / Real.log X)
@@ -295,7 +295,7 @@ floor to deliver the final `(log X)^{−1/(32e)}` grade) instantiated at the tri
 datum `f = ellLin g`, with `Uhead := annHead g t₀ X T (1/log X)` and its `hhead` binder
 DISCHARGED by `annHead_le_socket`.  `U := annHead + Utail`, `hsplit := rfl`; the tail ledger
 `htail` and the R3.1 floor `hfloor` are carried as hypotheses (the honest remaining
-conditionality, per the consumer).  The threshold `X₀ = max (socket X₀) (e)` folds the
+conditionality, per the consumer).  The proof's threshold `X₀ = max (socket X₀) (e)` folds the
 socket's polylog-`≪ X` cutoff with the `e ≤ X` gate so `X₀ ≤ X` supplies both the socket's
 `X₀ ≤ X` and `T1_decay_trivial`'s `Real.exp 1 ≤ X`.  This is the FIRST point where the head
 `Uhead` is a real object end to end (the annular integral, not a named binder). -/
@@ -385,8 +385,8 @@ the annular integral) and the tail (the S2′ ledger object) as CONCRETE objects
 is a named binder any longer.  No adapter: `T1_decay_annular` treats `Utail` as any real ≤ the
 bound, and the S2′ object satisfies it directly (see the section note on the split's complement).
 
-The threshold `X₀ = max (annular X₀) (e²)` folds the annular socket's cutoff with the `e² ≤ X`
-gate: `X₀ ≤ X` supplies both `T1_decay_annular`'s inputs and `head_prep_utail`'s strict
+The proof's threshold `X₀ = max (annular X₀) (e²)` folds the annular socket's cutoff with the
+`e² ≤ X` gate: `X₀ ≤ X` supplies both `T1_decay_annular`'s inputs and `head_prep_utail`'s strict
 `1 < log X` (from `log X ≥ 2`, the `e²` gate strengthening the annular chain's own `e ≤ X`).
 
 **Socket census after this stone.**  Head: CONCRETE (`annHead g t₀ X T (1/log X)`).  Tail:
@@ -549,7 +549,7 @@ theorem annHead_le_measure_sup_capX {g : ℕ → ℂ} (hg : ∀ p, p.Prime → �
 specialized at `σ = 1/logX` exactly as `annHead_grade` specializes the landed page
 (`σ·logX = 1` kills the `2log(σL)` correction, `1/σ² = (logX)²`, `exp(96/e)` from `−48`):
   `annHead ≤ C·X·(logX)²·exp(−(2/e)·M_range(...))`  for EVERY `T`,
-`C = 2·C_F²·exp(96/e)` the same honest absolute constant as `annHead_grade`. -/
+for some `C ≥ 0` (the proof takes `C = 2·C_F²·exp(96/e)`, as in `annHead_grade`). -/
 theorem annHead_grade_capX (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1) (t₀ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ X T : ℝ, Real.exp 1 ≤ X →
       annHead g t₀ X T (1 / Real.log X)
@@ -796,7 +796,7 @@ theorem T1_decay_annular_T_polylog (g : ℕ → ℂ) (hg : ∀ p, p.Prime → �
 `T1_decay_annular_tailed` with the `T ≤ logX` gate REMOVED.  The tail leg needs no change at
 all: `head_prep_utail` (⟸ `s2_tail_ledger`) is `T`-FREE — its hypotheses are `1 < logX`,
 `0 ≤ X`, `0 ≤ Csup` and nothing else — so the composite gate is exactly the head's, and the
-threshold `X₀ = max (R2's X₀) (e²)` is the landed one (the `e²` arm supplying the ledger's
+proof takes `X₀ = max (R2's X₀) (e²)` (the `e²` arm supplying the ledger's
 strict `1 < logX`).  Head and tail are both CONCRETE, now for every `T ≥ 0`. -/
 theorem T1_decay_annular_tailed_T_of_floor (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1) (t₀ t : ℝ) :
     ∃ C₁ X₀ : ℝ, 0 ≤ C₁ ∧ ∀ (X ε Csup T : ℝ),
@@ -977,8 +977,8 @@ theorem T1_decay_annular_polyT (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g p
 
 /-- **R7 — the polylog-`T` annular T1 decay, tail wired (`T1_decay_annular_tailed_polyT`).**
 `T1_decay_annular_tailed` at the widened gate.  The tail leg is `T`-free
-(`head_prep_utail` ⟸ `s2_tail_ledger`), so only the head's gate moves; the threshold
-`X₀ = max (R6's X₀) (e²)` is the landed one. -/
+(`head_prep_utail` ⟸ `s2_tail_ledger`), so only the head's gate moves; the proof takes
+`X₀ = max (R6's X₀) (e²)`. -/
 theorem T1_decay_annular_tailed_polyT (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1) (t₀ t : ℝ)
     (A : ℕ) (hA : 1 ≤ A) :
     ∃ C₁ X₀ : ℝ, 0 ≤ C₁ ∧ ∀ (X ε Csup T : ℝ),

@@ -2373,7 +2373,7 @@ lemma integrableOn_div_of_eventually_le {X C : ℝ} (hX : 3 ≤ X) {G : ℝ → 
 /-- **THE TAIL FORM AT THE RANGE-B CEILING (N4b W2c, part (c4)) — END TO END.**  The log-weighted
 tail converges and obeys the `(4.12)` bound with the `Y`-boundary term gone, at the freeze's own
 parameters `T₀(u) = (log qu + 2)^6`, `h(u) = u/(log qu + 2)^3`, and the `u`-dependent Range-B
-ceiling `1 − c₀/log(q(T₀(u)+3))`.  The ONLY remaining binders are the freeze's own named ones:
+ceiling `1 − c₀/log(q(T₀(u)+3))`.  Beside `hχ`, `hβ₀zero` and the ranges it asks the freeze's own:
 `hZFR` (the zero-free region, landed as `zero_free_region_all`), `hreal′` (the real-zero
 escape, D4), and the design's numeric `hgap`.  `hN+`, `hord` and the `q^{250} ≤ X` edge do NOT
 appear — they are Range-A's, and Range B needs neither. -/

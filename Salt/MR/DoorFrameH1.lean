@@ -202,7 +202,7 @@ lemma H1door_two {M : ℕ} (hM : 1 ≤ M) : 2 ≤ H1door M := by
   have hw3 : (((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 12)) ^ (3 : ℕ)
       = ((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 4) :=
     rpow_pow_eq hP0.le 3 (by norm_num)
-  -- the arithmetic side: `8 log Q₁ ≤ 2^{2L+23} ≤ 2^{K(M)}`
+  -- the arithmetic side: `8 log Q₁ ≤ 2^{2L+41} ≤ 2^{K(M)}`
   have hMAR : (8 : ℝ) * ((M : ℝ) * ((Adoor M : ℕ) : ℝ))
       ≤ (2 : ℝ) ^ (2 * Nat.log 2 M + 41) := by
     exact_mod_cast door_MA_bound M

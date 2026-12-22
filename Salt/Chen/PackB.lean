@@ -37,7 +37,7 @@ DEFERRED (design-tier — genuine analytic work, NOT packaging; confirms the fin
    depends on `log Dtot − log t`).  Needs a perturbation-tolerant restatement with
    `log Dtot ≥ 4·log z` (or a monotonicity bridge to the ideal geometry).  `Cmass = 43/75`
    is landed (`A2massSum_le_final`).
-5. **`hEbundle_at_op`** — the `1/200` split; assembled by `errorBundle_le` (GlueNormalized:210)
+5. **The `hEbundle` slot** — the `1/200` split; assembled by `errorBundle_le` (GlueNormalized:210)
    from four shares.  `e4` (strip) is `x^{-1/8}`-small given `X_W`'s lower bound (composable from
    deliverable 4 + `W_twinA1_ge`), but `e2` (wtail) needs deliverable 3 and `e3` (count/W) needs
    deliverable 2 — so the bundle cannot close before 2 and 3.

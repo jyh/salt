@@ -32,7 +32,7 @@ Fix `Y`.  For each modulus `q`, primitive `χ`:
   character large sieve `char_LS` (`Salt/LS/CharLS.lean`).  The `A`-side coefficient
   mass carries `‖ĉ_h(·)‖² ≤ γ_h²` (P4, `Z`-uniform), the `B`-side is `γ`-free
   (`‖e‖ = 1`).
-* **collapse.**  `∑_h γ_h ≤ 2 + log H` (`sum_gamma_le`, the P3 harmonic bound)
+* **collapse.**  `∑_h γ_h ≤ 2 + log H` (`sum_gammaH_le`, the P3 harmonic bound)
   contracts the `h`-sum, giving `κ = 1`.
 
 ## Scope note (the maximal form)

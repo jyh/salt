@@ -346,7 +346,7 @@ mirror substitutes, uniformly:
   the shifted product `windowVal · j * windowVal · (j + p*h)`;
 * `fBridgeF` → `fBridgeF_h` in the `h211` slot (`FBridge.lean:556`);
 * `bigXi R.eps H` → `bigXiH h R.eps H` (`ShiftFork.lean:93`);
-* `MRTUniformityXiL2` → `MRTUniformityXiL2H h` (`ShiftFork.lean:535`);
+* `MRTUniformityXiL2` → `MRTUniformityXiL2H h` (`ShiftFork.lean:545`);
 * `contradiction_of_mrtDoorXiL2` → `contradiction_of_mrtDoorXiL2H h` (`ShiftFork.lean:579`).
 
 The `hcirc` slot is the SQUARED one — `(1/H²)·‖dft‖²` summed over `Ξ_H(h)`, the untwisted
@@ -378,8 +378,8 @@ the `ξ` binder — it is produced only by `contradiction_of_mrtDoorXiL2H`.
 
 ⚖️ **WHAT THIS SUPPLIES, AND WHAT IT DOES NOT.**  It is a CONSUMER and it is unconditional
 in nothing: it turns the `L²` `h`-door plus the two budgets into `False`.
-`MRTUniformityXiL2H h R ρ` remains an OPEN hypothesis at every `h`, this shell manufactures
-no supply for it, and nothing here bears on twin primes.
+`MRTUniformityXiL2H h R ρ` is its hypothesis at every `h`, and this shell manufactures no supply
+(one exists since, at flat regimes: `mrtUniformityXiL2H_holds_flat`); no bearing on twin primes.
 
 `h = 1` recovers `log_chowla_two_shell_xi_sq` (below), which is now this shell's `h = 1`
 instance: `bigXiH 1` and `bigXi` are propositionally equal, not definitionally so, and the
@@ -574,7 +574,7 @@ ingredient was already landed by wave B; the mirror substitutes, uniformly:
 * `fBridgeF` → `fBridgeF_h` in the `h211` slot (`FBridge.lean:556`);
 * `bigXi R.eps H` → `bigXiH h R.eps H` (`ShiftFork.lean:93`);
 * `MRTUniformityXi` → `MRTUniformityXiH h` (`ShiftFork.lean`);
-* `contradiction_of_mrtDoorXi` → `contradiction_of_mrtDoorXiH h` (`ShiftFork.lean:338`).
+* `contradiction_of_mrtDoorXi` → `contradiction_of_mrtDoorXiH h` (`ShiftFork.lean`).
 
 ⭐ **`shellError` IS REUSED UNSHIFTED AND THAT IS CORRECT, NOT AN OVERSIGHT.**  It is a
 function of `(R, H, t, g, κ)` only — `ε²H/log H` plus the `boxGrade`-weighted good/bad

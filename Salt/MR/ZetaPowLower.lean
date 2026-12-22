@@ -44,7 +44,7 @@ Split on `w := c·L^(-3/4)·ℓ^(-4)` (the region cut, matching the frozen `ℓ^
   series (`Re > 1`) and the pole.** It is the freeze's `log(1/w)` term, and it lives
   entirely on the real axis (the correction to the freeze's transport framing).
 
-* **Block B (`d' < w`) — the remaining gap.**  Bridge from `d' = w` (where Block A
+* **Block B (`d' < w`) — landed second.**  Bridge from `d' = w` (where Block A
   gives the floor `w/32`) down to `d' ∈ [0, w)` at cost `O(1)`: it suffices to show
   `|log‖ζ((1+d')+it)‖ − log‖ζ((1+w)+it)‖| ≤ C` for a constant `C`, i.e.
   `∫_{1+d'}^{1+w} |Re(ζ'/ζ)(u+it)| du ≤ C`. On `[1, 1+w]` the naive Dirichlet bound
@@ -53,9 +53,9 @@ Split on `w := c·L^(-3/4)·ℓ^(-4)` (the region cut, matching the frozen `ℓ^
   (`V` the normalized-Landau numeric), and length `w = η/ℓ` gives `∫ ≤ C_L·ℓ/η·w =
   C_L = O(1)`.  This is the hard `~400–600` line zero-counting block; see below.
 
-## Block B — the remaining sub-lemmas (exact statements + sources)
+## Block B — its sub-lemmas (statements + sources; landed below)
 
-1. `zeta_near_re_logDeriv_abs_le` :  for `1 ≤ u ≤ 1+w`, `T₀ ≤ |t|`,
+1. `zeta_near_logDeriv_bound` :  for `1 ≤ u ≤ 1+w`, `T₀ ≤ |t|`,
    `|Re(logDeriv ζ (u+it))| ≤ C_L·ℓ/η`.  Build from `entire_norm_logDeriv_sub_sum_scaled`
    (`Salt.Vk.Landau`) applied to the NORMALIZED `F = Zc/Zc(c)` (so `M₀` is the RATIO
    `sup‖Zc‖/‖Zc(c)‖`, giving `log(4M₀) ~ ℓ`, NOT `~ L`), plus `Σ_ρ m_ρ ≤ log(4M₀)/log(R/r)`
@@ -64,7 +64,7 @@ Split on `w := c·L^(-3/4)·ℓ^(-4)` (the region cut, matching the frozen `ℓ^
 2. `zeta_near_bridge` :  `|log‖ζ((1+d')+it)‖ − log‖ζ((1+w)+it)‖| ≤ C_L`.  The FTC /
    monotone-modulus integral of (1) over `[1+d', 1+w]` (length `≤ w`) via
    `hasDerivAt_log_norm_zeta` (green, below) + `intervalIntegral.norm_integral_le_of_norm_le`.
-3. `pow_cut_shape` + assembly :  `w = c·L^(-3/4)·ℓ^(-4)`, `T₁ := T₀+1`; combine Block A
+3. the cut + the assembly :  `w = c·L^(-3/4)·ℓ^(-4)`, `T₁ := T₀+1`; combine Block A
    (`d' ≥ w`) and Block B (`d' < w`) into `zeta_pow_lower`.  rpow/log bookkeeping.
 
 ## Constant audit
@@ -778,8 +778,8 @@ private lemma zeta_near_bound_core {K t₀K : ℝ} (hK : 1 ≤ K) (ht₀K : 3 �
 /-- **Block B — the near-region logDeriv bound (discharge).**  For `|t| ≥ T₀` and `u` in the
 near strip `[1, 1+w]` with cut `w = cR/((log|t|)^{3/4}(loglog|t|)^4)`, the ζ log-derivative is
 bounded by `C_L/w`, i.e. `‖logDeriv ζ(u+it)‖ ≤ C_L·(log|t|)^{3/4}(loglog|t|)^4/cR`.  Rides
-`near_norm_logDeriv_Zc_le` on the pow-region disc (scale `Θ = vkTheta(3|t|)`); `cR = 1/10⁹` the
-region width constant.  Records the honest `C_L = 400`. -/
+`near_norm_logDeriv_Zc_le` on the pow-region disc (scale `Θ = vkTheta(3|t|)`); the proof takes
+`cR = 1/10⁹` for the region width constant (statement: `0 < cR ≤ 1`).  Records `C_L = 400`. -/
 lemma zeta_near_logDeriv_bound :
     ∃ cR T₀ : ℝ, 0 < cR ∧ cR ≤ 1 ∧ 3 ≤ T₀ ∧
       (∀ t : ℝ, T₀ ≤ |t| → 1 ≤ Real.log (Real.log |t|)) ∧
@@ -899,8 +899,8 @@ lemma zeta_near_bridge {t a b Bnd : ℝ} (hab : a ≤ b) (h1a : 1 ≤ a) (ht : 3
 
 /-- **S2 — `zeta_pow_lower` (POW-LOWER).**  Block A (`d' ≥ w`, unconditional `d'/32`) composed
 with Block B (`d' < w`, the near bridge at cost `≤ 400`), `w = cR·L^{-3/4}ℓ^{-4}` the region cut.
-`c' = e^{-400}·cR/32` (honest crude `C_L = 400`; tight design ≈ 7).  Statement-identical to the
-`hpow` slot of `Salt.MR.zeta_lower_all_t_of_pow`. -/
+The proof takes `c' = e^{-400}·cR/32` (crude `C_L = 400`; tight design ≈ 7).  Statement-identical to
+the `hpow` slot of `Salt.MR.zeta_lower_all_t_of_pow`. -/
 theorem zeta_pow_lower : ∃ c' T₁ : ℝ, 0 < c' ∧ 3 ≤ T₁ ∧
     ∀ (d' t : ℝ), 0 ≤ d' → d' ≤ 1 → T₁ ≤ |t| →
       c' / ((Real.log |t|) ^ ((3 : ℝ) / 4) * (Real.log (Real.log |t|)) ^ (4 : ℕ))

@@ -58,7 +58,7 @@ exactly (`φ(Qd) = φ(Q)·φ(d)` by coprimality — nothing extra).  Reducedness
 `|rem d|` is two `dispDisc` values at modulus `Q·d` plus the ψ_{χ₀}↔ψ conversion
 `convTerm x (Q·d)`.  The map `d ↦ Q·d` is injective and lands the family inside
 `Icc 1 ⌊√x/(log x)^B⌋₊` under the W-LEVEL row, so `dispDisc ≥ 0` gives the a-fortiori
-reduction to the unconditional BV `psi_BV_of_siegelWalfisz'` at the two endpoints.
+reduction to the BV theorem `psi_BV_of_siegelWalfisz'` at the two endpoints.
 
 ### The named GLU-2W obligations created here (documented per the node mandate)
 

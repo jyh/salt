@@ -26,7 +26,7 @@ cutoff-difference `‖A(goldCut N (k+1)) − A(goldCut N k)‖`, priced by the t
 a per-annulus two-`T` box price (the shared single-`T` engine, `medium_box_price_at_op_band`,
 applied at the two annulus endpoints) — NOT by `box_disc_three_way`.
 
-## The gap census — what the sym/low legs need that is not landed
+## The gap census — what the sym/low legs still needed (since: `gold_band_wide_price_at_op`)
 
 `gold_PloW_sym_of_box_disc` / `gold_PloW_low_of_box_disc` (SW2, landed) reshape the band-rect `|·|`
 sums into their `hdiffK` slots, but leave `hdiffK` OPEN.  `gold_hSum_at_op` (Agg, landed) closes

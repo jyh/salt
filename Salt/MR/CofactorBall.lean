@@ -662,8 +662,8 @@ private lemma loglog_drift {X c : ℝ} (hX : 10 ≤ X) (hc0 : 0 ≤ c) (hc : c �
     Real.log_le_log h2 h1
   rwa [Real.log_mul (by norm_num) (by linarith)] at h3
 
-/-- **D-4 — the asymptotic discharge of the collision gate.**  `∃ X₀, ∀ X ≥ X₀,
-collisionGate X 25 C`, at the EXPLICIT threshold `X₀ = exp(exp(10⁶ + 75·max(0,C)))`.
+/-- **D-4 — the asymptotic discharge of the collision gate.**  `∃ X₀ > 0, ∀ X ≥ X₀,
+collisionGate X 25 C` (the proof takes `X₀ = exp(exp(10⁶ + 75·max(0,C)))`).
 
 The five charges of `collisionGate_of_five`, each put under `0.0135·loglog X`:
 (1) `0.8536·√25·√L = 4.268·√L ≤ 0.0135·L` once `√L ≥ 1000`;
