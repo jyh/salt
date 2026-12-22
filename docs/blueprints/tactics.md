@@ -252,8 +252,9 @@ NON-dyadic (excluded).
   probed in parallel anytime; T3 step-one lemma file cheap; T6/T7 wait
   for more evidence.
 
-> **Note (2026-12-21):** T5 (`Salt/Tactic/AuditAxioms.lean`), T3 step-one
-> (`Salt/Tactic/ExpLogNum.lean`, `LogNum.lean`, `NlinarithSuggest.lean`), BV
+> **Note (2026-12-21):** T1 (`Salt/Tactic/CertEval.lean`), T2 (`Salt/Tactic/EventuallyBudget.lean`),
+> T5 (`Salt/Tactic/AuditAxioms.lean`), T3 step-one (`Salt/Tactic/ExpLogNum.lean`,
+> `LogNum.lean`) and its second cut (`NlinarithSuggest.lean`), BV
 > (`Salt.BV.hasLevel_half_of_siegelWalfisz`, `Salt/BV/AbelCore.lean:753`; hyp
 > `hSW : SiegelWalfisz`), and the `k = 105` certificate rung
 > (`Salt.MaynardK.gaps_le_600`, `Salt/MaynardK/Gaps600.lean:41`; hypotheses: none) have
