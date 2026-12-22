@@ -63,8 +63,6 @@ Salt/HB/Lemma7L.lean::hb_L1_one_sided	rider	ordinary
 Salt/HB/Lemma7L.lean::neg_re_logDeriv_one_le_mult	rider	ordinary
 # read: an `∃ T₀, …, ∀ T, T₀ ≤ T → …` threshold: the statement has no binders before its `∃`, its only upper bound on `T` (`log T ≤ L`) names a variable bound after `T`, so no `T₀` empties the range of `T`, and `1 ≤ log T` holds at every large `T`; its `cq` stands only in `420·L·L^(3/4)·(log L)^5 ≤ cq·(log ramQbase H P j)^2`, met for any `cq > 0` at a large `ramQbase` (with `log T = 30·log ramQbase`, `L = log T`)
 Salt/MR/CapFreeArm.lean::tL_supply_discharged34_local_nocap	order	ordinary
-# read: an `∃ T₀, …, ∀ T, T₀ ≤ T → …` threshold: the statement has no binders before its `∃`, its only upper bound on `T` (`log T ≤ L`) names a variable bound after `T`, so no `T₀` empties the range of `T`, and `|t| ≤ T` holds at every large `T` for the `t` it names; its `cq` stands only in `420·L·L^(3/4)·(log L)^5 ≤ cq·(log ramQbase H P j)^2`, met for any `cq > 0` at a large `ramQbase` (with `log T = 30·log ramQbase`, `L = log T`)
-Salt/MR/CapFreeArm3.lean::tL_supply_discharged34_local_nocap3	order	ordinary
 # kernel: Salt/MR/RiderWitnessesSteps.lean::cofkL_cofactorSupply_L_gk_flat_isFree
 Salt/MR/CofactorBulk.lean::cofkL_cofactorSupply_L_gk_flat	rider	free
 # kernel: Salt/MR/RiderWitnessesSteps.lean::cofkL_cofactorSupply_L_gk_of_bulk_isFree

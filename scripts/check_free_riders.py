@@ -12,25 +12,30 @@ WHAT IS READ. Every tracked .lean file under Salt/ and SaltC1/, as TEXT, with ch
   RIDER  an antecedent in the scope of v is a plain relation with v on one side (`E ≤ v`, `v ≤ E`, `<`, `≥`, `>`), and
          names no variable bound by a `∀` after v (that is the ordinary threshold `∃ x₀, ∀ x, x₀ ≤ x → …`; a
          function-valued v is read even so, because a function can be taken large at every argument).
-  ORDER  an antecedent is `w ≤ v`, `w < v`, `v ≤ w` or `v < w` for a variable w bound by a `∀` after v; a later
-         antecedent H names w and is more than a sign condition; what follows H does not name w; and everything H
+  ORDER  an antecedent is `w ≤ v`, `w < v`, `v ≤ w` or `v < w` (or the same with `2 * v`) for a variable w bound by
+         a `∀` after v; a later antecedent H names w and is more than a sign condition; what follows H does not name w; and everything H
          names besides w was chosen before v or together with it, with no `∀` between. `∃ δ₀ R, 0 < δ₀ ∧ ∀ δ ≤ δ₀,
          Door R δ → P`: at a fixed R the door may fail for small δ, and then a small δ₀ satisfies the statement.
-  HIDDEN read only when the statement is neither of the two above, and only for a v whose written type is ℝ, ℕ, ℤ or ℚ:
-         an antecedent H bounds v where no plain relation of the statement shows it. H is opened: past its own `∀` and
+  HIDDEN read only when the statement is neither of the two above, and only for a v whose written type is ℝ, ℕ, ℤ, ℚ or
+         NNReal: an antecedent H bounds v where no plain relation of the statement shows it. H is opened: past its own `∀` and
          `→`, into each conjunct, and into the fields of a `structure … : Prop` or the body of a `def … : Prop` of this
          tree, three levels deep, with the arguments put in for the parameters. The hidden bound is a relation found
          there with v on one side only, that is no sign condition: `∃ x₀, (∀ b, Base b → Gate x₀ b) → P`, where `Gate`
-         has a field `x₀ ≤ b`. An equation with v on one side only is read as well, also when H itself is one (`c = v`).
+         has a field `x₀ ≤ b`. An equation with v on one side only is read as well, also when H itself is one (`c = v`),
+         and so is `v ≠ E` for an E that is not 0.
          H may name no variable bound by a `∀` after v, and no constant bound after v with a `∀` between (the ORDER
          rule's condition).
          When v stands inside the call of a function (`dist f (twist v) ≤ c`, a cap at a chosen centre), a bound on v
          itself says nothing of the cap: here only a bound on a call of that function at v, written beside H, takes v out
          (`∀ u, dist f (twist v) ≤ dist f (twist u)`: v is a minimiser). A plain relation is read for this case too.
   A bound on v in the rider's own direction, written as a conjunct beside it (`1/4 ≤ v` beside `E ≤ v`), takes v out
-  of every shape, but for the centre case above. For a structure R only a bound on the part the rider names counts: `5 ≤
+  of every shape, but for the centre case above. The bound is read in its own direction: `-2 ≤ -K` and `0 < 1 - K` bound K from
+  above, `1 / K ≤ 1` bounds a positive K from below; where the direction cannot be read (a product of two names, a power) it
+  counts for the side it is written on. `K ≤ K`, and a relation to a constant of the same `∃` that nothing else holds (`K₂ ≤ K₁` beside
+  `0 < K₂`), are no bounds. For a structure R only a bound on the part the rider names counts: `5 ≤
   R.x` beside `50 ≤ R.Hlo` does not, a bound on R whole does. A conjunct `R.Hlo = E` counts too, when E names no
-  constant of an `∃`. A sign condition (`0 < v`, `0 ≤ v`) is not such a bound.
+  constant of an `∃`. A sign condition (`0 < v`, `0 ≤ v`) is not such a bound;
+  `0 ≤ v - 10` is one.
 A statement of any of these shapes is RIDER-SHAPED. That is a shape, not a verdict.
 
 THE BASELINE  scripts/free_riders_baseline.tsv, one rider-shaped statement per line, TAB-separated:
@@ -57,13 +62,19 @@ DECLARED LIMITS (printed beside every verdict):
     negation or an iff is not seen. A HIDDEN bound is not seen under an `∃`, in a structure's parent (`extends`), in a
     definition of mathlib or one written by cases, past the third level, in dot notation, or for a v of no written
     number type.
+  * Not seen either: a function type behind an `abbrev`, a relation that needs a `let` written in the statement, a
+    definition whose last argument stands in its type (`def G (x : ℕ) : ℕ → Prop`), and an ORDER shape whose conclusion
+    names w to no purpose (`P ∧ δ = δ`). Each was planted and passed; none of the four hides a statement of Salt/ at
+    b721c53e (a search by another author, 20,410 theorems).
   * An antecedent that is neither a plain relation nor a HIDDEN bound is not seen, whatever it names: a predicate of a
     chosen structure (`Door R → P`, `(∀ H, R.Hlo ≤ H → …) → P`), a membership (`K ∈ Set.Ici 2`).
   * Definitions are matched by last name and number of explicit arguments; two of one name are both read.
   * Any written bound on v in the rider's direction, however weak, takes v out of the shape.
-  * The shape does not say the statement is free: the rider's other side may depend on v's partners, or H may hold for
-    every w. THIS GATE kernel-checks no class: it reads that the `# kernel:` lemma is there and names the statement, and
-    the lemma's own build checks the rest.
+  * The shape does not say the statement is free: the rider's other side may depend on v's partners, H may hold for
+    every w (`0 ≤ δ ^ 2`), the antecedent may hold at every v shown (`-1 ≤ v` beside `0 < v`), or a conjunct this reader
+    does not open may hold v (a named predicate, `2 * v = 20`, a `∀`). Such a statement is listed `ordinary`, with
+    the reason. THIS GATE kernel-checks no class: it reads that the `# kernel:` lemma is there and names the statement,
+    and the lemma's own build checks the rest.
   * A baselined statement edited into another rider-shaped statement of the same shape keeps its line.
 
 Exit: 0 clean, 1 findings, 2 usage or an input that cannot be read.
@@ -90,7 +101,9 @@ SHAPES = ("rider", "order", "rider+order", "hidden")
 CLASSES = ("free", "unread", "ordinary")
 IDENT = r"[^\W\d][\w'₀-₉]*"
 REL = re.compile(r"\s(≤|<|≥|>)\s")
-NUMBER = ("ℝ", "ℕ", "ℤ", "ℚ")
+NUMBER = ("ℝ", "ℕ", "ℤ", "ℚ", "Real", "Nat", "Int", "Rat", "NNReal", "ℝ≥0")
+ASCII = (("<->", "↔"), ("->", "→"), ("/\\", "∧"), ("\\/", "∨"), (">=", "≥"), ("<=", "≤"), ("!=", "≠"))
+NUMERAL = re.compile(r"\d+(?:\.\d+)?")
 DEPTH = 3                                                   # how many definitions deep a HIDDEN bound is looked for
 ELEMENTARY = ("Real.log", "Real.exp", "Real.sqrt", "Nat.cast", "max", "min")       # v is not "inside a call" of these
 PROPS = re.compile(r"^" + fc.ATTR + fc.MODS + r"(structure|class|def|abbrev)\s+(" + fc.NAME + r")", re.M)
@@ -151,9 +164,56 @@ def binders(text):
     return out, rels
 
 
-def is_sign(small, v):
-    """`0 ≤ v` and `0 < v`, also with a type ascription on the 0."""
-    return re.fullmatch(r"\(?\s*0\s*(:[^()]*)?\)?", small) is not None
+def spelled(text):
+    """`text` with the ASCII spellings of the connectives and relations (`->`, `/\\`, `<=`) written as symbols."""
+    for a, b in ASCII:
+        text = text.replace(a, b)
+    return re.sub(r"(?<![\w.])forall(?=\s)", "∀", re.sub(r"(?<![\w.])exists(?=\s)", "∃", text))
+
+
+def top_minus(text):
+    """The places of the binary minus signs of `text` outside brackets."""
+    t, out, depth = text, [], 0
+    for i, ch in enumerate(t):
+        depth += (ch in fc.OPEN) - (ch in fc.CLOSE)
+        if ch == "-" and depth == 0 and t[:i].strip() and t[:i].rstrip()[-1] not in "+-*/^":
+            out.append(i)
+    return out
+
+
+def is_sign(small, large):
+    """`0 ≤ large` and `0 < large`, also with a type ascription on the 0. `0 ≤ v - 10` is a bound on v, not its sign."""
+    return re.fullmatch(r"\(?\s*0\s*(:[^()]*)?\)?", small) is not None and not top_minus(fc.unparen(large))
+
+
+def slope(v, text):
+    """+1 when `text` grows with v, -1 when it falls, None when this reader cannot say, 0 when it does not name v. Read:
+    v or a part of it, a minus sign, sums, a product with or a quotient by a numeral, and a numeral over v (v is taken
+    positive there)."""
+    t = fc.unparen(text)
+    if not names(v, t):
+        return 0
+    if t in parts_of(v, t):
+        return 1
+    cut = top_minus(t)
+    if cut:
+        parts = [t[:cut[0]]] + ["-" + t[i + 1:j] for i, j in zip(cut, cut[1:] + [len(t)])]
+    else:
+        parts = fc.split_all_top(t, "+")
+    if len(parts) > 1:
+        got = {slope(v, x) for x in parts} - {0}
+        return got.pop() if len(got) == 1 else None
+    if t[:1] == "-":
+        k = slope(v, t[1:])
+        return None if k is None else -k
+    over = fc.split_all_top(t, "/")
+    if len(over) == 2 and NUMERAL.fullmatch(fc.unparen(over[not names(v, over[1])])):
+        k = slope(v, over[names(v, over[1])])
+        return k if k is None or names(v, over[0]) else -k
+    times = fc.split_all_top(t, "*")
+    if len(over) == 1 and len(times) == 2 and any(NUMERAL.fullmatch(fc.unparen(x)) for x in times):
+        return slope(v, times[NUMERAL.fullmatch(fc.unparen(times[0])) is not None])
+    return None
 
 
 def groups(text):
@@ -186,7 +246,7 @@ def atoms(text):
 def corpus_props(flats):
     """{last name: [(explicit parameters, [proposition])]} of every `structure`/`class`/`def`/`abbrev` … : Prop."""
     table = {}
-    for flat in flats:
+    for flat in map(spelled, flats):
         stops = sorted([m.start() for m in fc.DECL.finditer(flat)] + [m.start() for m in fc.STOP.finditer(flat)] + [len(flat)])
         for m in PROPS.finditer(flat):
             sig = flat[m.end():stops[bisect.bisect_right(stops, m.start())]]
@@ -245,9 +305,9 @@ def opened(text, table, level=DEPTH, bound=frozenset()):
     """[((small, large), names bound on the way, definitions gone through)] for every relation the text yields."""
     out = []
     for g, b in goals(text, bound):
-        r, at, two = relation(g), atoms(g), equation(g)
-        if r or two:
-            out.append((r or two, b, ("=",) if two else ()))
+        r, at, two, off = relation(g), atoms(g), equation(g), unequal(g)
+        if r or two or off:
+            out.append((r or two or off, b, ("=",) if two else ("≠",) if off else ()))
         elif at and level:
             name = at[0].split(".")[-1]
             for ps, props in table.get(name, []):
@@ -276,13 +336,13 @@ def callers(v, text):
     return out
 
 
-def hidden(ant, scope, exported, beside, table):
+def hidden(ant, scope, exported, beside, table, own=()):
     """[(v, reason)] for every number constant of an `∃` that the antecedent bounds where the statement does not show it."""
     pos = {n: i for i, (_k, n, _f) in enumerate(scope)}
     ev = [(n, i) for n, i in pos.items() if scope[i][0] == "E" and scope[i][2] == "num" and names(n, ant)]
     out = []
     for (small, large), bound, way in opened(ant, table) if ev else []:
-        equal, way = way[-1:] == ("=",), tuple(x for x in way if x != "=")
+        sign, way = "".join(x for x in way if x in "=≠") or "≤", tuple(x for x in way if x not in "=≠")
         for v, i in ev:
             if v in bound:
                 continue
@@ -290,20 +350,34 @@ def hidden(ant, scope, exported, beside, table):
             if any(scope[j][0] == "A" or any(scope[m][0] == "A" for m in range(i, j)) for j in later):
                 continue
             for side, mine, other in (("lower", large, small), ("upper", small, large)):
-                if not names(v, mine) or names(v, other) or (side == "lower" and is_sign(small, v)):
+                if not names(v, mine) or names(v, other) or (side == "lower" and is_sign(small, large)):
                     continue
                 inside = callers(v, mine)
-                if equal:                                   # `K = 3 → P`: any other K will do, unless K is shown
+                if sign == "≠" and re.fullmatch(r"\(?\s*0\s*(:[^()]*)?\)?", other):
+                    continue                                # `K ≠ 0 → P`: beside `0 < K` it always holds
+                if sign != "≤":                                   # `K = 3 → P`: any other K will do, unless K is shown
                     free = free_side(v, "lower", exported, mine) and free_side(v, "upper", exported, mine) and not any(
-                        names(v, x) for c in beside for r, _b, w in opened(c, {}) if w for x in r)
+                        names(v, x) for c in beside for r, _b, w in opened(c, {}) if w == ("=",) for x in r)
                 elif inside:
-                    said = [r[side == "lower"] for x in beside for r, _b, _w in opened(x, {})]
+                    said = [r[side == "lower"] for x in beside for r, _b, w in opened(x, {}) if w != ("≠",)]
                     free = not any(inside & callers(v, x) for x in said)
                 else:
-                    free = free_side(v, side, exported, mine)
+                    free = free_side(v, side, exported, mine, (), own, beside)
                 if free:
-                    out.append((v, " ".join(f"{small} {'=' if equal else '≤'} {large}".split()) + (f" (inside {'.'.join(way)})" if way else "")))
+                    out.append((v, " ".join(f"{small} {sign} {large}".split()) + (f" (inside {'.'.join(way)})" if way else "")))
     return out
+
+
+def conjuncts(text):
+    """The conjuncts of an antecedent. A `∨` or a `↔` outside brackets binds looser than `∧`, and a quantifier takes the
+    rest of the text, so `∀ k, A ∧ B` and `A ∧ B ∨ C` are one part each."""
+    t = fc.unparen(text)
+    parts = fc.split_all_top(t, "∧")
+    for i, p in enumerate(parts):
+        if p.strip().lstrip("¬ ")[:1] in ("∀", "∃"):
+            parts = parts[:i] + ["∧".join(parts[i:])]
+            break
+    return [t] if any(fc.top_holds(p, ("∨", "↔")) for p in parts if p.strip().lstrip("¬ ")[:1] not in ("∀", "∃")) else parts
 
 
 def walk(text, scope, exported, ants, out, beside=(), table=None):
@@ -347,7 +421,7 @@ def walk(text, scope, exported, ants, out, beside=(), table=None):
                 if re.search(r"[∀∃→]", c):
                     walk(c, scope, exported, ants, out, beside, table)
             return
-        for c in fc.split_all_top(fc.unparen(t[:a]), "∧"):
+        for c in conjuncts(t[:a]):
             ants.append(" ".join(c.split()))
             judge(ants, scope, exported, t[a + 1:], out, beside, table)
         t = t[a + 1:].strip()
@@ -358,6 +432,13 @@ def equation(text):
     t = fc.unparen(text)
     two = [x.strip() for x in fc.split_all_top(t, "=")]
     return tuple(two) if len(two) == 2 and all(two) and not fc.top_holds(t, ("→", "∨", "↔", "∧", "≠", ":=", "≤", "<", "≥", ">", "¬", "∀", "∃")) else None
+
+
+def unequal(text):
+    """(left side, right side) of a plain `a ≠ b`, else None."""
+    t = fc.unparen(text)
+    two = [x.strip() for x in fc.split_all_top(t, "≠")]
+    return tuple(two) if len(two) == 2 and all(two) and not fc.top_holds(t, [x for x in NOT_PLAIN if x != "≠"] + ["≤", "<", "≥", ">"]) else None
 
 
 def parts_of(v, text):
@@ -371,14 +452,34 @@ def covers(v, said, mine):
     return any(y == x or y.startswith(x + ".") for x in a for y in b)
 
 
-def free_side(v, side, exported, mine, beside=(), constants=()):
+def held(n, exported, beside, constants, seen=()):
+    """Is the constant n itself held by something shown: a relation or an equation, no sign condition, whose other side
+    names only constants that are held too? `K₂ ≤ K₁` beside a K₂ that nothing holds says nothing of K₁."""
+    pins = [e for c in beside for x in fc.split_all_top(fc.unparen(c), "∧") for e in (equation(x),) if e]
+    for a, b in [*exported, *pins]:
+        for mine, other in ((a, b), (b, a)):
+            if names(n, mine) and not names(n, other) and not (mine == b and is_sign(a, b)) and all(
+                    held(m, exported, beside, constants, (*seen, n)) if m not in seen else False
+                    for m in constants if m != n and names(m, other)):
+                return True
+    return False
+
+
+def free_side(v, side, exported, mine, beside=(), constants=(), shown=()):
     """True when nothing shown beside the antecedent bounds `mine` through v on that side by more than its sign: no
-    relation on the part of v that `mine` names, and no equation `v.f = E` whose E names no constant of an `∃`."""
+    relation on the part of v that `mine` names, and no equation `v.f = E` whose E names no constant of an `∃`. A relation
+    is read in its own direction (`-2 ≤ -K` bounds K from above); one between v and itself, or against a constant
+    that nothing holds, is no bound (`shown`: the texts a partner may be pinned in, when `beside` is not given)."""
+    want = slope(v, mine)
     for small, large in exported:
-        if side == "lower" and covers(v, large, mine) and not is_sign(small, v):
-            return False
-        if side == "upper" and covers(v, small, mine):
-            return False
+        for lower, said, other in ((True, large, small), (False, small, large)):
+            if not covers(v, said, mine) or (lower and is_sign(small, large)) or small == large:
+                continue
+            if any(names(n, other) and not held(n, exported, shown or beside, constants, (v,)) for n in constants if n != v):
+                continue
+            got, same = slope(v, said), lower == (side == "lower")
+            if same if not got or not want else same == (got == want):
+                return False
     for c in beside:
         for e in fc.split_all_top(fc.unparen(c), "∧"):
             two = equation(e)
@@ -391,7 +492,8 @@ def free_side(v, side, exported, mine, beside=(), constants=()):
 def judge(ants, scope, exported, rest, out, beside=(), table=None):
     """Read the newest antecedent: a rider on an `∃`-bound v, the H of an ORDER shape, or a HIDDEN bound?"""
     ant = ants[-1]
-    out.update(("hidden", v, why) for v, why in hidden(ant, scope, exported, beside, table or {}))
+    out.update(("hidden", v, why) for v, why in hidden(ant, scope, exported, beside, table or {},
+                                                          [n for k, n, _f in scope if k == "E"]))
     pos = {}
     for i, (_k, n, _f) in enumerate(scope):
         pos[n] = i                                          # the innermost binding of a name wins
@@ -413,11 +515,11 @@ def judge(ants, scope, exported, rest, out, beside=(), table=None):
         for v, i, _fun in ev:
             for side, mine, w in (("lower", q[1], q[0]), ("upper", q[0], q[1])):
                 w = fc.unparen(w)
-                if fc.unparen(mine) != v or w not in pos or scope[pos[w]][0] != "A" or pos[w] < i:
+                if slope(v, mine) != 1 or v not in parts_of(v, mine) or w not in pos or scope[pos[w]][0] != "A" or pos[w] < i:
                     continue
                 if not names(w, ant) or names(w, rest) or not free_side(v, side, exported, mine, beside, own):
                     continue
-                if r and (is_sign(r[0], w) and r[1] == w):
+                if r and (is_sign(r[0], r[1]) and r[1] == w):
                     continue
                 used = [pos[n] for n in pos if n not in (v, w) and names(n, ant) and pos[n] > i]
                 if any(scope[j][0] == "A" or any(scope[m][0] == "A" for m in range(i, j)) for j in used):
@@ -427,7 +529,7 @@ def judge(ants, scope, exported, rest, out, beside=(), table=None):
 
 def rider_shape(sig, table=None):
     """(shape or None, sorted reasons) for the text after a theorem's name. `hidden` is said only when it stands alone."""
-    _b, concl = fc.statement(sig)
+    _b, concl = fc.statement(spelled(sig))
     if concl is None or "∃" not in concl:
         return None, []
     out = set()
@@ -515,8 +617,9 @@ LIMITS = [
     "  LIMITS: text, not elaboration (check_free_constants.py's reading limits hold); a bound under a disjunction, a negation",
     "    or an iff is not seen, nor a hidden one under an `∃`, in a parent structure, in mathlib's definitions or past three",
     "    levels; an antecedent on a chosen structure that is no plain relation (`Door R`, `∀ H, R.Hlo ≤ H → …`) and a",
-    "    membership (`K ∈ S`) are not seen, and that is the largest unseen class; any written bound on the constant",
-    "    in the rider's direction, however weak, takes it out; the shape is not a verdict, and this gate kernel-checks no",
+    "    membership (`K ∈ S`) are not seen, and that is the largest unseen class; a function type behind an `abbrev`, a",
+    "    `let`, a definition of type `ℕ → Prop` and a conclusion that names the ORDER variable idly are not seen; any written",
+    "    bound on the constant in the rider's direction, however weak, takes it out; the shape is not a verdict, and this gate kernel-checks no",
     "    class (it reads that a `# kernel:` lemma is there and names the statement); a baselined statement edited into another of the same shape keeps its line.",
 ]
 
@@ -700,6 +803,27 @@ theorem pin_other : ∃ R : Reg, R.b = 60 ∧ (50 ≤ R.a → P) := sorry
 theorem pin_open : ∃ (R : Reg) (A : ℕ), R.a = A ∧ (50 ≤ R.a → P) := sorry
 theorem pin_sum : ∃ R : Reg, R.a + R.b = 60 ∧ (50 ≤ R.a → P) := sorry
 theorem pin_either : ∃ R : Reg, (R.a = 60 ∨ T) ∧ (50 ≤ R.a → P) := sorry
+theorem turned : ∃ K : ℝ, 0 < K ∧ -2 ≤ -K ∧ (10 ≤ K → P) := sorry
+theorem turned_shown : ∃ K : ℝ, 0 < K ∧ -K ≤ -20 ∧ (10 ≤ K → P) := sorry
+theorem less_shown : ∃ K : ℝ, 0 < K ∧ 3 - K ≤ 1 ∧ (2 ≤ K → P) := sorry
+theorem less_other : ∃ K : ℝ, 0 < K ∧ 0 < 1 - K ∧ (2 ≤ K → P) := sorry
+theorem over : ∃ K : ℝ, 0 < K ∧ 1 / K ≤ 1 ∧ (K ≤ 1 / 2 → P) := sorry
+theorem over_shown : ∃ K : ℝ, 1 ≤ K ∧ (1 / K ≤ 2 → P) := sorry
+theorem scaled_shown : ∃ K : ℝ, 0 < K ∧ 5 ≤ K / 2 ∧ (2 ≤ 3 * K → P) := sorry
+theorem unknown_slope (A : ℝ) : ∃ K : ℝ, 0 < K ∧ 5 ≤ A - A * K ∧ (2 ≤ K → P) := sorry
+theorem scaled_turned : ∃ K : ℝ, 0 < K ∧ -2 ≤ 2 * (1 - K) ∧ (10 ≤ K → P) := sorry
+theorem itself : ∃ K : ℝ, 0 < K ∧ K ≤ K ∧ (K ≤ 2 → P) := sorry
+theorem shifted : ∃ K : ℝ, 0 ≤ K - 10 ∧ (2 ≤ K → P) := sorry
+theorem partner : ∃ (K₁ K₂ : ℝ), 0 < K₁ ∧ 0 < K₂ ∧ K₂ ≤ K₁ ∧ (2 ≤ K₁ → P) := sorry
+theorem partner_held : ∃ (K₁ K₂ : ℝ), 0 < K₁ ∧ 5 ≤ K₂ ∧ K₂ ≤ K₁ ∧ (2 ≤ K₁ → P) := sorry
+theorem partner_pinned : ∃ (K₁ K₂ : ℝ), 0 < K₁ ∧ K₂ = 5 ∧ K₂ ≤ K₁ ∧ (2 ≤ K₁ → P) := sorry
+theorem partner_ring : ∃ (K₁ K₂ K₃ : ℝ), K₂ ≤ K₁ ∧ K₃ ≤ K₂ ∧ K₁ ≤ K₃ ∧ (2 ≤ K₁ → P) := sorry
+theorem ascii_arrow : ∃ K : ℝ, 0 < K ∧ (2 <= K -> P) := sorry
+theorem ascii_and : exists K : ℝ, 0 < K /\\ (K >= 2 → P) := sorry
+theorem ascii_or : ∃ K : ℝ, (5 ≤ K \\/ T) ∧ (2 ≤ K → P) := sorry
+theorem ascii_iff : ∃ K : ℝ, (5 ≤ K <-> T) ∧ (2 ≤ K → P) := sorry
+theorem door_scaled : ∃ (δ₀ : ℝ) (R : Reg), 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ 2 * δ₀ → Door R δ → ¬ Fails R := sorry
+theorem door_falling : ∃ (δ₀ : ℝ) (R : Reg), 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ 1 / δ₀ → Door R δ → ¬ Fails R := sorry
 theorem in_proof (X : ℝ) : f X ≤ g X := by
   have h : ∃ K : ℝ, 0 < K ∧ (2 ≤ K → P) := sorry
   exact foo
@@ -724,6 +848,7 @@ def Under (x : ℕ) (b : ℕ) : Prop := ∀ y : ℕ, x ≤ y → T y
 def Swapped (b x : ℕ) : Prop := x ≤ b
 def Exact (x : ℕ) (b : ℕ) : Prop := b = x
 def Loop (x : ℕ) (b : ℕ) : Prop := x ≤ 2 * x
+def Ascii (x : ℕ) (b : ℕ) : Prop := T b /\\ x <= b
 def valued (x : ℕ) (b : ℕ) : ℕ := x
 """
 FIXTURE_TWICE = "namespace A\ndef Same (x b : ℕ) : Prop := T b\nend A\nnamespace B\ndef Same (x b : ℕ) : Prop := x ≤ b\nend B\n"
@@ -760,6 +885,8 @@ theorem centre_plain (X : ℝ) : ∃ t₁ : ℝ, |t₁| ≤ X ∧ (dist f (twist
 theorem centre_factor (X : ℝ) : ∃ t₁ : ℝ, |t₁| ≤ X ∧ (3 * (dist f (twist t₁) X) ≤ g X → S t₁) := sorry
 theorem minimiser (X : ℝ) : ∃ t₁ : ℝ, |t₁| ≤ X ∧ (∀ v : ℝ, |v| ≤ X → dist f (twist t₁) X ≤ dist f (twist v) X) ∧ (dist f (twist t₁) X ≤ 1 / 16 * g X → S t₁) := sorry
 theorem other_side (X : ℝ) : ∃ t₁ : ℝ, |t₁| ≤ X ∧ 1 ≤ dist f (twist t₁) X ∧ (dist f (twist t₁) X ≤ 1 / 16 * g X → S t₁) := sorry
+theorem either_plain : ∃ K : ℝ, 0 < K ∧ (2 ≤ K ∧ T ∨ T → P) := sorry
+theorem all_and : ∃ K : ℝ, 0 < K ∧ (T ∧ ∀ k : ℕ, T k ∧ 2 ≤ K → P) := sorry
 theorem equal (c : ℕ) : ∃ K : ℕ, 0 < K ∧ (c = K → P) := sorry
 theorem equal_inside (c : ℕ) : ∃ K : ℕ, 0 < K ∧ (Exact K c → P) := sorry
 theorem equal_call (c : ℕ) : ∃ K : ℕ, 0 < K ∧ (g K = c → P) := sorry
@@ -769,6 +896,16 @@ theorem equal_above (c : ℕ) : ∃ K : ℕ, 3 ≤ K ∧ (c = K → P) := sorry
 theorem equal_both : ∃ K : ℕ, 0 < K ∧ (K = 2 * K → P) := sorry
 theorem equal_later : ∃ K : ℕ, 0 < K ∧ ∀ c : ℕ, c = K → S c := sorry
 theorem member : ∃ K : ℕ, 0 < K ∧ (K ∈ Set.Ici 2 → P) := sorry
+theorem ascii_def (R : Reg) : ∃ x₀ : ℕ, 0 < x₀ ∧ (Ascii x₀ 3 → P) := sorry
+theorem ascii_iff_inside : ∃ K : ℝ, 0 < K ∧ ((∀ k : ℕ, T k <-> 2 ≤ K) → P) := sorry
+theorem ascii_or_inside : ∃ K : ℝ, 0 < K ∧ ((∀ k : ℕ, 2 ≤ K ∧ T k \\/ T k) → P) := sorry
+theorem shifted_inside : ∃ K : ℝ, 0 < K ∧ ((∀ k : ℕ, 0 ≤ K - 2) → P) := sorry
+theorem equal_named (c : NNReal) : ∃ K : NNReal, 0 < K ∧ (c = K → P) := sorry
+theorem unequal_one : ∃ K : ℝ, 0 < K ∧ (K ≠ 1 → P) := sorry
+theorem unequal_zero : ∃ K : ℝ, 0 < K ∧ (K ≠ 0 → P) := sorry
+theorem unequal_shown : ∃ K : ℝ, 2 ≤ K ∧ (K ≠ 1 → P) := sorry
+theorem unequal_beside : ∃ K : ℕ, g K ≠ 7 ∧ (g K = 5 → P) := sorry
+theorem unequal_centre (X : ℝ) : ∃ t₁ : ℝ, |t₁| ≤ X ∧ dist f (twist t₁) X ≠ 7 ∧ (dist f (twist t₁) X ≤ 1 / 16 * g X → S t₁) := sorry
 theorem log_only (X : ℝ) : ∃ t₁ : ℝ, t₁ ≤ X ∧ (Real.log t₁ ≤ 1 / 16 * g X → S t₁) := sorry
 theorem spine (X : ℝ) : ∃ t₁ : ℝ, t₁ ≤ X ∧ (g X + t₁ ≤ 3 * g X → S t₁) := sorry
 """
@@ -802,6 +939,16 @@ def _self_test_inner():
     arm("R14 a conjunct that pins the part by an equation, either way round: not rider-shaped", S("pin", "pin_turned"), (None, None))
     arm("R15 an equation on another part, on a sum, under `∨`, or against a constant of the same `∃`: no pin",
         S("pin_other", "pin_sum", "pin_either", "pin_open"), ("rider",) * 4)
+    arm("R16 a bound is read in its own direction: `-2 ≤ -K` and `0 < 1 - K` bound K from above, `1 / K ≤ 1` from below, and none takes a rider the other way out",
+        S("turned", "less_other", "over", "scaled_turned"), ("rider",) * 4)
+    arm("R17 the same forms on the rider's side take it out, and so does one whose direction cannot be read",
+        S("turned_shown", "less_shown", "over_shown", "scaled_shown", "unknown_slope", "shifted"), (None,) * 6)
+    arm("R18 a relation of the constant with itself, or with a partner that nothing holds (its sign alone, or a ring of partners), is no bound",
+        S("itself", "partner", "partner_ring"), ("rider",) * 3)
+    arm("R19 a partner held by a bound or an equation of its own: not rider-shaped", S("partner_held", "partner_pinned"), (None, None))
+    arm("R20 the ASCII spellings `->`, `/\\\\`, `\\\\/`, `<->`, `<=`, `>=` and `exists` are read as the symbols",
+        S("ascii_arrow", "ascii_and", "ascii_or", "ascii_iff"), ("rider",) * 4)
+    arm("O7 a threshold that is a multiple of δ₀ is read as δ₀ is, and one that falls as δ₀ grows is not", S("door_scaled", "door_falling"), ("order", None))
     arm("O1 δ₀ chosen together with the regime, also as a bounded binder, or under an outer one: order",
         S("door_only", "door_bb", "door_outer"), ("order",) * 3)
     arm("O2 a `∀` between δ₀ and the regime, or the regime chosen after δ: not rider-shaped", S("budget_head", "regime_last"), (None, None))
@@ -811,7 +958,7 @@ def _self_test_inner():
     arm("O5 H written as a `∀` statement", S("door_written"), ("order",))
     arm("O6 H names a variable of a `∀` after δ₀", S("other_variable"), (None,))
     arm("B1 both shapes at once", S("both"), ("rider+order",))
-    arm("P1 an `∃` in the proof, in a docstring and in an `example` is not read", (shapes.get("in_proof"), "in_prose" in shapes, len(shapes)), (None, False, 52))
+    arm("P1 an `∃` in the proof, in a docstring and in an `example` is not read", (shapes.get("in_proof"), "in_prose" in shapes, len(shapes)), (None, False, 73))
     table = corpus_props([fc.strip_comments(FIXTURE_DEFS), fc.strip_comments(FIXTURE_TWICE)])
     shapes = {n: rider_shape(sig, table)[0] for n, _l, sig in fc.theorems(fc.strip_comments(FIXTURE_HIDDEN))}
     arm("H1 a bound inside a structure's field, a definition's body, a conjunct of the antecedent, three definitions down, at the second parameter, from below, past a `∀`, a `∨ →` and a `¬ →`, and beside a `∀`",
@@ -835,9 +982,16 @@ def _self_test_inner():
     arm("H13 an equation on the constant, inside a definition, or on a function of it: hidden", S("equal", "equal_inside", "equal_call"), ("hidden",) * 3)
     arm("H14 the same with the constant pinned or bounded on either side, on both sides, or against a later variable; a membership: not read",
         S("equal_pinned", "equal_below", "equal_above", "equal_both", "equal_later", "member"), (None,) * 6)
-    arm("H11 the definitions read: a structure and twelve names of `def … : Prop`, not a `def … : ℕ`; explicit parameters only; every field",
+    arm("H15 `0 ≤ K - 2` is a bound and no sign; a constant of type NNReal; an antecedent `K ≠ 1`",
+        S("shifted_inside", "equal_named", "unequal_one"), ("hidden",) * 3)
+    arm("H16 `K ≠ 0`, and `K ≠ 1` beside a bound on K: not read; a `≠` written beside an antecedent bounds nothing",
+        S("unequal_zero", "unequal_shown", "unequal_beside", "unequal_centre"), (None, None, "hidden", "hidden"))
+    arm("H17 the ASCII spellings are read in a definition too; a `<->` or a `\\/` under the antecedent's `∀` yields no bound",
+        S("ascii_def", "ascii_iff_inside", "ascii_or_inside"), ("hidden", None, None))
+    arm("H18 an antecedent `A ∧ B ∨ C` is one part, and so is `∀ k, A ∧ B`, whose conjuncts are read inside it", S("either_plain", "all_and"), (None, "hidden"))
+    arm("H11 the definitions read: a structure and thirteen names of `def … : Prop`, not a `def … : ℕ`; explicit parameters only; every field",
         (sorted(table), [ps for ps, _p in table["Gate"]], [len(p) for _ps, p in table["Gate"]], len(table["Same"])),
-        (["Before", "Exact", "Fits", "Four", "Gate", "Loop", "Off", "Past", "Same", "Swapped", "Three", "Two", "Under"], [["x₀", "c", "b"]], [3], 2))
+        (["Ascii", "Before", "Exact", "Fits", "Four", "Gate", "Loop", "Off", "Past", "Same", "Swapped", "Three", "Two", "Under"], [["x₀", "c", "b"]], [3], 2))
     why = rider_shape(": ∃ x₀ : ℕ, 0 < x₀ ∧ (Two x₀ 3 → P) := sorry", table)[1]
     arm("H12 the reason names the constant, the relation found and the definitions gone through",
         (why, rider_shape(": ∃ K : ℕ, 0 < K ∧ (Exact K 3 → P) := sorry", table)[1]),
