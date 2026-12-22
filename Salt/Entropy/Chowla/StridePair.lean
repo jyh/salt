@@ -326,7 +326,7 @@ theorem bigXiAffD_card_le (a b h : ℕ) (eps : ℚ) (H : ℕ) [NeZero H] :
 
 /-- **F3-P8 (def).**  The Ξ-summed `L²` MRT door at a PLAIN regime over an ARBITRARY frequency-set
 family `Xi : (eps : ℚ) → (H : ℕ) → [NeZero H] → Finset (ZMod H)`: `MRTUniformityXiL2H h`
-(`ShiftFork.lean:538`) with `bigXiH h` replaced by `Xi`.  The road's door-L2 supply is generic in
+(`ShiftFork.lean`) with `bigXiH h` replaced by `Xi`.  The road's door-L2 supply is generic in
 the set (`parseval_insert_budget_door` takes `Xi` as a binder; the adapter reads the set only
 through `harc`, `hXi`, `hins`), so the road can be replayed once at `Xi` (MR side).  At `Xi :=
 bigXiH h` it is the landed door (`mrtUniformityXiL2Set_bigXiH_eq`, the anti-drift receipt); at

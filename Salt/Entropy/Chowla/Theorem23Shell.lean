@@ -574,7 +574,7 @@ ingredient was already landed by wave B; the mirror substitutes, uniformly:
 * `fBridgeF` → `fBridgeF_h` in the `h211` slot (`FBridge.lean:556`);
 * `bigXi R.eps H` → `bigXiH h R.eps H` (`ShiftFork.lean:93`);
 * `MRTUniformityXi` → `MRTUniformityXiH h` (`ShiftFork.lean`);
-* `contradiction_of_mrtDoorXi` → `contradiction_of_mrtDoorXiH h` (`ShiftFork.lean:338`).
+* `contradiction_of_mrtDoorXi` → `contradiction_of_mrtDoorXiH h` (`ShiftFork.lean`).
 
 ⭐ **`shellError` IS REUSED UNSHIFTED AND THAT IS CORRECT, NOT AN OVERSIGHT.**  It is a
 function of `(R, H, t, g, κ)` only — `ε²H/log H` plus the `boxGrade`-weighted good/bad

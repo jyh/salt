@@ -22,7 +22,7 @@ assembled from three ranges:
   posture REGISTERED (freeze: "compact-min discharge... eps0 in c3" pattern);
   the design-grade absorbed constant is `≈ loglog T₀ ≈ 1251`.
 * `|t| ≤ 3` — the `Zc` pole-patch (`zeta_lower_small_t`), mirroring
-  `Zc_patch_lower` (`ZetaInvShallow.lean:104`): `Zc = (s−1)ζ` is continuous and
+  `Zc_patch_lower` (`Salt/SW/ZetaInvShallow.lean`): `Zc = (s−1)ζ` is continuous and
   nonvanishing on the compact `[1,2] × [−3,3]`, and near the pole the `(s−1)`
   factor only HELPS (`‖ζ‖ = ‖Zc‖/‖s−1‖ ≥ δ/4`).  The single excluded point is
   `s = 1` itself (`d' = 0, t = 0`), where mathlib's `ζ(1)` is a junk value —

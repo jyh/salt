@@ -491,7 +491,7 @@ theorem liouville_collapse_h (p h : ℕ) (hp : p ≠ 0) (N : ℕ) :
 /-! ## D4 — the `∀ α` door implies the `h`-door -/
 
 /-- **The door weakening at shift `h`.**  This is the lemma named as "future" in
-`MRTUniformityXiH`'s docstring above (`ShiftFork.lean:292-295`); it consumes the
+`MRTUniformityXiH`'s docstring above (`ShiftFork.lean`); it consumes the
 never-produced `∀ α` door, so the producer story is UNCHANGED — no new supply of the
 `h`-door exists.
 
