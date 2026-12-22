@@ -2321,7 +2321,7 @@ same integral · same dyadic range `[X,2X]` · same `1/X` normalisation · same 
        arc      bigXiArcTight_twelve      (ExitClose:779)        ✅ UNCONDITIONAL
        Parseval parseval_insert_budget_door (M4ParsevalStone:341) ✅ + terminal twin consumed S16FlatTerminalLinear:263
        ⟦THE WALL⟧ m4_hrowsSum_chi_door_end_L (M4RowLinear:255)   ✅ landed · All.lean:7550 · consumed ×3
-                  (M4RowAssemblyLinear:4188 · :4631 _gk · :4551 _gk_kwide)
+                  (M4RowAssemblyLinear:4188 · :4632 _gk · :4552 _gk_kwide)
        ⟦CLASS PRICING⟧ M4ClassPrice.lean                          ✅ 41 thms, 0 sorry — design question ANSWERED  [42→41 erratum 08/25, see :196]
     ⛔ M4RowMeanSq_L (M4RowLinear:963) — NO PRODUCER; unprimed M4RowMeanSq has none either
 ```
