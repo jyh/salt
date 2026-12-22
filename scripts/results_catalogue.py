@@ -1114,20 +1114,19 @@ def self_test() -> int:
 
 
 def short_sha_is_pinned():
-    """(ok, why): a page's `%h` keeps 8 digits in a repository whose git would print 12. A scratch repository with
-    `core.abbrev 12` stands for any clone whose object count has moved git's own choice."""
-    global REPO
-    saved = REPO
-    with tempfile.TemporaryDirectory(prefix="results-catalogue-sha-") as d:
-        for a in (["init", "-q"], ["config", "core.abbrev", "12"],
-                  ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "--allow-empty", "--no-verify", "-m", "x"]):
-            subprocess.run(["git", "-C", d] + a, check=True, capture_output=True)
-        try:
-            REPO = d
-            got = git("log", "-1", "--format=%h")
-        finally:
-            REPO = saved
-    return len(got) == 8, "the short sha has %d digits, want 8" % len(got) if got else "git printed nothing"
+    """(ok, why): a page's `%h` keeps 8 digits where git would print 12. The environment asks git for 12 (a config named
+    there counts as any clone's own, and a reader's `-c` outranks it); the arm only reads this repository."""
+    keys = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.abbrev", "GIT_CONFIG_VALUE_0": "12"}
+    saved = {k: os.environ.get(k) for k in keys}
+    os.environ.update(keys)
+    try:
+        plain = subprocess.run(["git", "-C", REPO, "log", "-1", "--format=%h"], capture_output=True, text=True).stdout.strip()
+        got = git("log", "-1", "--format=%h")
+    finally:
+        for k, v in saved.items():
+            os.environ.pop(k) if v is None else os.environ.__setitem__(k, v)
+    if len(plain) != 12: return False, "the arm reaches nothing: git itself printed %d digits, want 12" % len(plain)
+    return len(got) == 8, "the short sha has %d digits, want 8" % len(got)
 
 
 def main_refuses_twin(main_fn, mod, who: str):

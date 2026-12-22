@@ -63,7 +63,6 @@ import os
 import re
 import subprocess
 import sys
-import tempfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join("docs", "HEADLINE-THEOREMS.md")
@@ -585,22 +584,17 @@ def self_test() -> int:
     ]:
         check(label + " is refused", receipt_problems(ent, mut) != [])
     check("no receipt is refused", receipt_problems(ent, None) != [])
-    # the short sha has ONE length whatever git would pick (it picks 8 below 65,536 objects and 9 from there): a scratch
-    # repository with `core.abbrev 12` stands for a clone whose object count has moved git's own choice
-    global REPO
-    saved = REPO
-    with tempfile.TemporaryDirectory(prefix="headline-theorems-sha-") as d:
-        with open(os.path.join(d, "x.lean"), "w", encoding="utf-8") as f:
-            f.write("theorem foo : True := trivial\n")
-        for a in (["init", "-q"], ["config", "core.abbrev", "12"], ["add", "x.lean"],
-                  ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "--no-verify", "-m", "x"]):
-            subprocess.run(["git", "-C", d] + a, check=True, capture_output=True)
-        try:
-            REPO = d
-            row = first_commit("x.lean", "X.foo")
-        finally:
-            REPO = saved
-    check("first_commit prints an 8-digit sha where git would print 12", row is not None and len(row[0]) == 8)
+    # the short sha has ONE length whatever git would pick (it picks 8 below 65,536 objects and 9 from there). The environment asks
+    # git for 12 digits, as any clone's own config could; the arm only reads this repository: this file's own first `theorem foo`.
+    keys = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.abbrev", "GIT_CONFIG_VALUE_0": "12"}
+    saved = {k: os.environ.get(k) for k in keys}
+    os.environ.update(keys)
+    try:
+        row = first_commit("scripts/headline_theorems.py", "X.foo")
+    finally:
+        for k, v in saved.items():
+            os.environ.pop(k) if v is None else os.environ.__setitem__(k, v)
+    check("first_commit prints an 8-digit sha where git would print 12 (needs the full history)", row is not None and len(row[0]) == 8)
     print(f"self-test: {'OK' if fails == 0 else f'{fails} FAILED'}")
     return 1 if fails else 0
 
