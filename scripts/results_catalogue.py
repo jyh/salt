@@ -804,7 +804,7 @@ def statement_hash(d) -> str:
     def names(text): return {x for t in IDENT_RE.findall(text) for x in (t, t.split(".")[0])}
     toks, used, more = names(d.stmt) | d.includes, [], True
     while more:
-        now = [b for b in d.vars if any(n in toks for n in b[1]) or b[0] == "[" and toks & set(IDENT_RE.findall(b[2])[1:])]
+        now = [b for b in d.vars if any(n in toks for n in b[1]) or b[0] == "[" and toks & names(" ".join(IDENT_RE.findall(b[2])[1:]))]
         more, used = len(now) > len(used), now
         for b in used: toks |= names(b[2])
     text = " ".join([b[0] + (" ".join(b[1]) + " : " if b[1] else "") + b[2] + CLOSER.get(b[0], b[0]) for b in used] + [d.stmt])
@@ -1175,7 +1175,7 @@ variable (m : ℕ) (unused : ℝ)
 theorem prem_var (h : ∀ x : ℕ, x ≤ m) : True := trivial
 end
 section
-variable {r : ℕ} [NeZero r] (chi : Fin r → ℕ) (tag : Nat.Prime 3) [Fact (r ≤ 9)] [hr : Fact (2 ≤ r)]
+variable {r : ℕ} [NeZero r] (chi : Fin r → ℕ) (tag : Nat.Prime 3) [Fact (r ≤ 9)] [hr : Fact (2 ≤ r)] [Fact r.Prime]
 include tag
 theorem prem_dot (h : ∀ x : ℕ, chi.toFun x ≤ 1) : True := trivial
 end
@@ -1222,7 +1222,7 @@ end Salt.Fx
         "Salt/Fx/Main.lean::prem_open\topen\t23a521a41036\tan | open one",
         "Salt/Fx/Main.lean::prem_unp\tunproved\t7fc359afd6f4\tan unproved one",
         "Salt/Fx/Main.lean::prem_var\topen\tf49899d5a7d9\tone over a section variable",
-        "Salt/Fx/Main.lean::prem_dot\topen\t2616b2a0d20d\tone over variables that it uses through a dot, a type, an instance and an include",
+        "Salt/Fx/Main.lean::prem_dot\topen\tcfa5799a49b2\tone over variables that it uses through a dot, a type, an instance and an include",
         "Salt/Fx/Main.lean::prem_bare\topen\tba90185cf539\tnot audited")),
 }
 EXPECT = {
@@ -1501,6 +1501,7 @@ MUTANTS = [
     ("PREMISE stale: the variable it uses through a dot moved", "Salt/Fx/Main.lean", "(chi : Fin r → ℕ)", "(chi : Fin r → ℤ)"),
     ("PREMISE stale: a variable that only another one's type uses", "Salt/Fx/Main.lean", "variable {r : ℕ}", "variable {r : ℤ}"),
     ("PREMISE stale: an instance over that variable", "Salt/Fx/Main.lean", "[NeZero r]", "[NeOne r]"),
+    ("PREMISE stale: an instance that names it through a dot", "Salt/Fx/Main.lean", "[Fact r.Prime]", "[Fact r.Even]"),
     ("PREMISE stale: a NAMED instance over that variable", "Salt/Fx/Main.lean", "[hr : Fact (2 ≤ r)]", "[hr : Fact (3 ≤ r)]"),
     ("PREMISE stale: an included variable that nothing names", "Salt/Fx/Main.lean", "(tag : Nat.Prime 3)", "(tag : Nat.Prime 5)"),
     ("PREMISE list: a blank column, on a line that is right otherwise", PREMISES, "ba90185cf539\tnot audited\n", "ba90185cf539\t \n"),
