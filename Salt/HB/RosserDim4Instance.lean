@@ -32,15 +32,15 @@ identification, and the composed exit statement N8 consumes.
   density `G(p)/p = 2(2p−1)/(p(p+1))`.  Its `support`/`weights`/`totalMass` are **zero**:
   everything wave 3 needs from the `BoundingSieve` interface (`W`, `mainSum`, `Wratio`,
   `windowPrimes`) depends only on `(prodPrimes, nu)`, and the *arithmetic* support — the
-  `Λ*(l₁)Λ*(l₂)` weights over `x < n ≤ 2x` — cannot be defined until `Λ*` exists.  Wiring a
-  fake support would be a lie about `rem`; a zero support is an honest statement that this
-  carrier is the density bookkeeping and nothing else.  **What N8 owes:** the real support
-  with `rem d` bounded by Lemma 5's `O(x L⁴ z^{−1} d^{−1} 4^{ω(d)})`.
+  `Λ*(l₁)Λ*(l₂)` weights over `x < n ≤ 2x` — is supplied downstream (`TwistChain.LamStar`,
+  `SieveWire.hbData`, `CrownAssembly.hbDataN8`, `CrownWireHB.hbDataHB`).  Wiring a fake support
+  would be a lie about `rem`; this carrier is density bookkeeping only.  **HB Lemma 5 is still
+  open** (N7 interface `CrownAssembly.Lemma5Eval`: `rem d = O(x L⁴ z^{−1} d^{−1} 4^{ω(d)})`).
 * **The interface structure** `HBSieveData` — the sifted object as HB states it, with the
-  parts that are definable today *defined* and the parts that await N8 *carried as fields*:
-  the window `support`, the form value `val n = l(n) = l₁(n)l₂(n)`, the weight
-  `a n = Λ*(l₁(n))Λ*(l₂(n))`, and the field `a_nonneg` — **HB's Lemma 1 (`Λ* ≥ 0`)**, the
-  hypothesis the whole sandwich rests on.  From these, `S d` (HB's `S(d)`) and `S3` (his
+  character/sifting parts *defined* here and the window weights *carried as fields* (wired
+  downstream in `SieveWire`/`CrownAssembly`/`CrownWireHB`): the window `support`, `val n = l(n)`,
+  `a n = Λ*(l₁(n))Λ*(l₂(n))`, and `a_nonneg` — **HB's Lemma 1 (`TwistChain.LamStar_nonneg`)**,
+  which the whole sandwich rests on.  From these, `S d` (HB's `S(d)`) and `S3` (his
   `S⁽³⁾`) are honest *definitions*, not fields.
 
 The sifting set is HB's own: `hbSiftSet χ z = {p : 2 < p, p < z, χ(p) = 1}` for a
@@ -83,12 +83,12 @@ This is the gap the wave-2 handoff named.
 3. **the transfer** — for *any* `ρ_i` and *any* per-δ domination `B`,
    `|S_i′ − S_i| ≤ B·|S₁′ − S₁|` (HB p.200).
 
-**N5 IS COMPLETE** with this file.  **What N8 owes** (deliberately not built here):
-Lemma 5's evaluation of `S(d)` (the Kloosterman core — `κ G(d)/d {…} + O(xL⁴z^{−1}d^{−1}4^{ω(d)})`,
-which is what turns the density carrier into an arithmetic one), and **Lemma 6's per-δ
-bounds** `S^{(2)}(δ), S^{(3)}(δ) ≪ BL·S^{(1)}(δ)` together with `S^{(1)}(δ) ≥ 0` — the two
-hypotheses conclusion 3 takes as inputs, exactly as HB states them.  Also N8's: HB's
-Lemmas 1/2/4 (the `Λ̃`/`Λ*` reduction), which supply this file's `a_nonneg` field.
+**N5 IS COMPLETE** with this file.  **Downstream status** (deliberately not built here):
+N8 has since landed — HB's Lemmas 1/2/4 (`TwistChain.LamStar_nonneg`, `StarStep`, `CrownChain`,
+`L2cMasterUncond`), **Lemma 6's per-δ bounds** and the p.200 assembly (`CrownAssembly`), and
+the twin wire `hbDataHB` (`CrownWireHB`).  **HB Lemma 5 is still open** (N7 interface
+`CrownAssembly.Lemma5Eval`: the Kloosterman evaluation `S(d) = κ G(d)/d {…} + O(xL⁴z^{−1}d^{−1}4^{ω(d)})`,
+which turns the density carrier into an arithmetic one).
 -/
 
 open Finset Nat
@@ -157,9 +157,9 @@ lemma nuG_lt_one_of_prime {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) : nuG p < 1 :
 /-- **THE DENSITY CARRIER.**  HB's sieve situation as a `BoundingSieve`, at the level the
 `W`/`mainSum` bookkeeping actually uses: `prodPrimes = P` (the sifting modulus) and
 `nu = ν_G`.  The support is **empty by design** — see the module docstring: the arithmetic
-support carries `Λ*(l₁)Λ*(l₂)`, which awaits N8, and a fake support would be a false
-statement about `rem`.  Every wave-3 consumer (`W`, `mainSum`, `Wratio`, `windowPrimes`,
-`hMert_dim4`, `fl_dim4_lower/upper`) reads only `(prodPrimes, nu)`. -/
+support carries `Λ*(l₁)Λ*(l₂)` (wired in `SieveWire`/`CrownAssembly`/`CrownWireHB`; HB Lemma 5's
+`rem` bound is still open in N7), and a fake support would lie about `rem`.  Every wave-3
+consumer (`W`, `mainSum`, `Wratio`, `windowPrimes`, `hMert_dim4`, `fl_dim4_lower/upper`) reads only `(prodPrimes, nu)`. -/
 noncomputable def hbSieve (P : ℕ) (hP : Squarefree P)
     (hPodd : ∀ p ∈ P.primeFactors, p ≠ 2) : BoundingSieve where
   support := ∅
@@ -267,14 +267,14 @@ lemma hbP_chi {q : ℕ} (χ : DirichletCharacter ℝ q) (z : ℝ) :
 /-! ## a4(1c) — the sifted object as an interface structure -/
 
 /-- **THE HB SIEVE SITUATION** (`hb1983-notes.md` §1–§2a).  The fields split into
-*definable today* and *carried for N8*:
+character/sifting data and arithmetic window data (wired downstream in `SieveWire`/`CrownAssembly`/`CrownWireHB`):
 
 * `q`, `chi`, `z`, `P` — the character and the sifting modulus (`hbP` realises `P`);
 * `support`, `val`, `a` — the window `x < n ≤ 2x`, the form value `l(n) = l₁(n)l₂(n)`, and
   the weight `a n = Λ*(l₁(n))Λ*(l₂(n))`;
 * `a_nonneg` — **HB's Lemma 1**, `Λ*(n) ≥ 0`, hence `a ≥ 0`.  This is the *only* analytic
-  input the sandwich needs, and it is carried as an interface field precisely because `Λ*`
-  awaits N8. -/
+  input the sandwich needs, carried as an interface field and supplied downstream by
+  `TwistChain.LamStar_nonneg`. -/
 structure HBSieveData where
   /-- The modulus of HB's character. -/
   q : ℕ
@@ -306,7 +306,7 @@ structure HBSieveData where
 /-- **The interface closes on HB's own sifting set.**  Building an `HBSieveData` at
 `P = hbP χ z` discharges all four `P`-fields (`hbP_squarefree`/`hbP_odd`/`hbP_lt_z`/
 `hbP_chi`), leaving exactly the window data — `support`, `val`, `a`, and HB's Lemma 1 — for
-the caller.  That residue is precisely what awaits N8, and nothing else does. -/
+the caller (supplied downstream by `SieveWire.hbData`, `CrownAssembly.hbDataN8`, `CrownWireHB.hbDataHB`). -/
 noncomputable def HBSieveData.ofHbP {q : ℕ} (χ : DirichletCharacter ℝ q) {z : ℝ}
     (hz : 2 ≤ z) (support : Finset ℕ) (val : ℕ → ℕ) (a : ℕ → ℝ)
     (ha : ∀ n ∈ support, 0 ≤ a n) : HBSieveData where
@@ -575,12 +575,12 @@ every kept modulus lies below `D` (`flB_level_bound`) — and the dimension-4 la
    [10, Thm 4]'s `S₁′ − S₁ ≪ e^{−z₀/4}S₁`.
 3. **THE ρ₂/ρ₃ TRANSFER** — at *any* per-δ domination `B`, `|S_i′ − S_i| ≤ B|S₁′ − S₁|`.
 
-**WHAT N8 OWES.**  (i) **Lemma 5** — the evaluation `S(d) = κ(G(d)/d){(L′/L)² + A²(d) + A′(d)
-+ C₀} + O(xL⁴z^{−1}d^{−1}4^{ω(d)})`, the Kloosterman core; it is what upgrades the density
-carrier `hbSieve` (whose support is empty by design) to an arithmetic one with a bounded
-`rem`.  (ii) **Lemma 6** — the per-δ bounds `S^{(1)}(δ) ≥ 0` and `S^{(2)}(δ), S^{(3)}(δ) ≪
-BL·S^{(1)}(δ)`, which conclusion 3 takes as hypotheses verbatim.  (iii) HB's Lemmas 1/2/4
-(the `Λ̃`/`Λ*` reduction `S⁽⁰⁾ = S⁽³⁾ + O(xz₀^{−1})`), which supply the `a_nonneg` field. -/
+**DOWNSTREAM STATUS.**  (ii) **Lemma 6** and the p.200 assembly landed in `CrownAssembly` (N8),
+and (iii) HB's Lemmas 1/2/4 (`TwistChain.LamStar_nonneg`, `StarStep`, `CrownChain`,
+`L2cMasterUncond`, wired via `CrownWireHB.hbDataHB`) supply `a_nonneg`.  (i) **HB Lemma 5 is
+still open** (N7 interface `CrownAssembly.Lemma5Eval`): the Kloosterman evaluation
+`S(d) = κ(G(d)/d){(L′/L)² + A²(d) + A′(d) + C₀} + O(xL⁴z^{−1}d^{−1}4^{ω(d)})` that upgrades
+the density carrier `hbSieve` to an arithmetic one with a bounded `rem`. -/
 theorem hbSieve_fl_sandwich (H : HBSieveData) {lam sRatio : ℝ}
     (hlam : 0 < lam) (hlam' : lam ≤ 1 / 4) (hz : zThresh lam ≤ H.z)
     (hs : levelE (Lam4 lam H.z) ≤ sRatio) :
