@@ -69,14 +69,6 @@ open scoped BigOperators
 
 namespace Salt.Chen
 
-/-- Nat division is antitone in the denominator (local copy of the landed private
-`TripleCount.nat_div_le_div_denom`). -/
-private lemma nat_div_le_div_denom' {k a b : ℕ} (hab : a ≤ b) (ha : 0 < a) :
-    k / b ≤ k / a := by
-  refine (Nat.le_div_iff_mul_le ha).mpr ?_
-  calc (k / b) * a ≤ (k / b) * b := Nat.mul_le_mul (le_refl _) hab
-    _ ≤ k := Nat.div_mul_le_self k b
-
 /-- `x/m > (x:ℝ)/m − 1` for `0 < m` (local copy of the landed private
 `TripleCount.cast_div_ge`). -/
 private lemma cast_div_ge' {x m : ℕ} (hm : 0 < m) :
@@ -167,7 +159,7 @@ theorem per_pair_weighted_le {K : ℝ} (hK0 : 0 ≤ K)
   have hL3 : 3 ≤ Lfun x q := le_trans (by omega) hLvalL
   have hLU : Lfun x q ≤ Ufun x q := by
     rw [Lfun, Ufun]
-    refine nat_div_le_div_denom' ?_ hm
+    refine nat_div_le_div_denom ?_ hm
     calc q.1 * q.2 ≤ 2 * (q.1 * q.2) := by omega
       _ = 2 * q.1 * q.2 := by ring
   -- logs: L₀ ≤ log L ≤ log U

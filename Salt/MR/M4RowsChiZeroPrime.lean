@@ -167,16 +167,6 @@ private lemma logbsq_two_mul_P_le_zero {P Q Xd : ℕ} (hP : 2 ≤ P) (hPQ : P �
 `M4P2MR.ramP2massEndMR_L2_direct` with §1 absorbing its endpoint half; row 4 is the vanishing
 (`M4RowsChiZero.blockfree_row_zero`). -/
 
-/-- `M4RowsChiZero.four_rows_le_zero`, re-minted (that one is `private`): the fourth row is
-KILLED and the third bracket slot is gone, `8·(3/2) = 12` still closing tight. -/
-private lemma four_rows_le_zero' {pre R1 R2 R3 R4 B1 B2 : ℝ}
-    (h2 : R2 ≤ 2 * R1) (h1 : 2 * R1 ≤ pre * B1)
-    (h3 : R3 ≤ pre * (3 / 2) * B2) (h4 : R4 = 0)
-    (_hR1 : 0 ≤ R1) (_hR3 : 0 ≤ R3) :
-    2 * (4 * (R1 + R2 + R3 + R4)) ≤ 12 * pre * (B1 + B2) := by
-  subst h4
-  linarith
-
 /-- **⟦THE MR ROW, PRICED, DENSITY-FREE, AT THE `L²` NUMERAL⟧**
 (`lemma12RowsMR_pricedK_end_zero'`).  `M4RowsChiZero.lemma12RowsMR_pricedK_end_zero` with the
 `p²` slot at the `X_d`-FREE `24/(X_d·P)`; the endpoint mass `4L²/X_d²` is absorbed in the
@@ -244,7 +234,7 @@ theorem lemma12RowsMR_pricedK_end_zero' (P Q N Xd : ℕ) (H T : ℝ) (a b c : �
     linarith
   -- ⟦ROW 4⟧ ⟦THE VANISHING⟧
   rw [lemma12RowsMR_end]
-  refine four_rows_le_zero' hwin2 ?_ hrow3 ?_ (mul_nonneg hpre hrow1nn)
+  refine four_rows_le_zero hwin2 ?_ hrow3 ?_ (mul_nonneg hpre hrow1nn)
     (mul_nonneg hpre hp2nn)
   · have h := mul_le_mul_of_nonneg_left hrow1 hpre
     linarith
@@ -325,20 +315,6 @@ theorem sum_lemma12RowsMR_pricedK_end_zero' (Pseq Qseq : ℕ → ℕ) (Hseq : �
   refine (Finset.sum_le_sum hlevel).trans (le_of_eq ?_)
   rw [← Finset.mul_sum]
 
-/-- `M4RowMR.four_le_calP`, re-minted (that one is `private`): `2 ≤ A` and `1 ≤ G` give
-`calE ≥ 2`, hence `calP = 2^{calE} ≥ 4`.  Free at the door (`Adoor M ≥ 2^18`) and on any
-`CalFrameK` (`24 ≤ A`). -/
-private lemma four_le_calP_zero' {A G j : ℕ} (hA : 2 ≤ A) (hG : 1 ≤ G) : 4 ≤ calP A G j := by
-  have hE2 : 2 ≤ calE A G j := by
-    rw [calE]
-    calc (2 : ℕ) = 2 * 1 * 1 := by norm_num
-      _ ≤ A * G ^ (j - 1) * (Nat.factorial j) ^ 2 :=
-          Nat.mul_le_mul (Nat.mul_le_mul hA (Nat.one_le_pow _ _ (by omega)))
-            (Nat.one_le_pow _ _ (Nat.factorial_pos j))
-  rw [calP]
-  calc (4 : ℕ) = 2 ^ 2 := by norm_num
-    _ ≤ 2 ^ calE A G j := Nat.pow_le_pow_right (by norm_num) hE2
-
 /-- **⟦THE FULLY-PRICED MR SEAM ROW AT `C_p` FREE, AT THE `L²` NUMERAL⟧**
 (`sum_lemma12RowsMR_priced_calibratedK2_end_zero'`).
 `M4RowMR.sum_lemma12RowsMR_priced_calibratedK2_end'`'s density-free twin: the right-hand side
@@ -369,7 +345,7 @@ theorem sum_lemma12RowsMR_priced_calibratedK2_end_zero' (C : ℝ) (hC : 0 ≤ C)
       4 ≤ calP A G j ∧ calP A G j ≤ calQK A G M j ∧ 2 ≤ calH H1 j := by
     intro j hj
     rw [Finset.mem_Icc] at hj
-    refine ⟨four_le_calP_zero' hA hG, calP_le_calQK hM hj.1, ?_⟩
+    refine ⟨four_le_calP hA hG, calP_le_calQK hM hj.1, ?_⟩
     rw [calH]
     have hjR : (1 : ℝ) ≤ (j : ℝ) := by exact_mod_cast hj.1
     nlinarith only [hjR, hH1, (Nat.cast_nonneg _ : 0 ≤ ↑j), sq_nonneg ↑j]
@@ -760,7 +736,7 @@ theorem m4_chiSummedFreeRow_of_doorAssembly_pool_zero' :
 The density-free primed door page at `G := s13GK K M`.  `M4RowsChiZero.DoorRowZeroBase_gk`
 and `blockLive_winCutH_doorCoeffU_gk` are reused unchanged.
 
-⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_pool_zero'` (:714) was banked
+⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_pool_zero'` (:690) was banked
 BLOCKED on `M4AssemblyPrime.m4_chiSummedFreeRow_of_doorAssembly_pool'_gk`, which exists now;
 the twin is landed in `§GK.wire` below — one `exact`, as predicted. -/
 
@@ -873,7 +849,7 @@ with those names substituted.  `hK : K ≤ 1.7·10⁸` is the slot supplier's fr
 condition, inherited. -/
 
 /-- **THE FUSE, DENSITY-FREE, AT THE LEVER** —
-`m4_chiSummedFreeRow_of_doorAssembly_pool_zero'` (:714). -/
+`m4_chiSummedFreeRow_of_doorAssembly_pool_zero'` (:690). -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_pool_zero'_gk (K : ℕ)
     (hK : K ≤ 170000000) :
     ∃ Ct : ℝ, 0 < Ct ∧
