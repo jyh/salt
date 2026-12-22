@@ -635,7 +635,7 @@ theorem hUG34_fully_priced_nocap :
 
 /-! ## §10 (S7) — the graded exit, Case A discharged (collision-socketed), and its door reading -/
 
-/-- **S7a — THE GRADED STATION PRIZE, UNCONDITIONAL, AT THE SOCKET**
+/-- **S7a — THE GRADED STATION PRIZE, GIVEN THE COLLISION SOCKET `PocketSocket`**
 (`hUG34_unconditional_nocap`).  S6 with its CASE-A socket discharged by
 `CaseASocket.caseASocket2_discharged` — **which is already cap-free**, so it re-instantiates
 VERBATIM: the transplant block (`ShortIntervalDatum Cb`, `X₀ ≤ kmin`,
