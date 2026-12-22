@@ -1,13 +1,13 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `00127dab` · source digest `467c0e1bab8d7ccd` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `e92feae7` · source digest `3fbe4d96dc9aab9b` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
 | ledgers read | ledgers with audit commands | names parsed | distinct names | resolved | unresolved | audited in 2+ ledgers | repeat mentions folded |
 |---|---|---|---|---|---|---|---|
-| 27 | 25 | 8937 | 8882 | 8880 | 2 | 0 | 55 |
+| 27 | 25 | 9198 | 9143 | 9141 | 2 | 0 | 55 |
 
 Declarations indexed across the tree: 24806 · corpus Prop-valued names (the hypothesis universe): 704.
 
@@ -17,12 +17,12 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| no-hypothesis-found | 6549 | 294 | 2085 | 4387 | 377 | 405 | 43 |
-| conditional | 1680 | 28 | 217 | 1444 | 102 | 26 | 27 |
+| no-hypothesis-found | 6770 | 294 | 2089 | 4608 | 377 | 423 | 43 |
+| conditional | 1683 | 28 | 217 | 1447 | 102 | 26 | 27 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
-| infrastructure | 439 | 0 | 63 | 329 | 49 | 14 | 1 |
+| infrastructure | 476 | 0 | 68 | 366 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| **all** | 8882 | 322 | 2370 | 6359 | 539 | 445 | 71 |
+| **all** | 9143 | 322 | 2379 | 6620 | 539 | 466 | 71 |
 
 **`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: no premise says a proposition of this corpus, or `RiemannHypothesis`, by name. The premises are the binders and whatever the conclusion assumes at any depth (`∃ R, … ∧ (P R → goal)`), and each is read through `∀`, `∃`, `∀ᶠ`, `→` and `∧`. The parser can miss a proposition under `↔` or `∨`, or in an implicit binder. In 57 of these names a premise names a proposition where it is not assumed, or where the parser cannot tell; a section below lists them. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. Read the statement. Earlier versions of this page called this kind `unconditional`.
 
@@ -189,6 +189,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.PocketSocket` | 8 |
 | `FiniteRange` | 7 |
 | `Salt.Entropy.Chowla.PmNormalized` | 7 |
+| `Salt.HB.CoprimeSupport` | 7 |
 | `Salt.MR.BigXiArcTight` | 7 |
 | `Salt.MR.DoorFuseFrame_pool'_L_gk` | 7 |
 | `Salt.MR.DoorRowZeroBase_L` | 7 |
@@ -201,7 +202,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Entropy.Chowla.MRTUniformityXiL2H` | 6 |
 | `Salt.Entropy.Chowla.PairCollapse` | 6 |
 | `Salt.Entropy.Chowla.StrideScale` | 6 |
-| `Salt.HB.CoprimeSupport` | 6 |
 | `Salt.MR.CapFreeFloor` | 6 |
 | `Salt.MR.CaseASocketGen` | 6 |
 | `Salt.MR.DoorCapErrWS` | 6 |
@@ -315,6 +315,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Entropy.Chowla.MRTUniformityXiL2Aff` | 2 |
 | `Salt.Entropy.Chowla.TwinDetecting'` | 2 |
 | `Salt.Fulcrum.FulcrumQualityMin` | 2 |
+| `Salt.HB.HasTwoFormGcdBound` | 2 |
 | `Salt.HB.IsSignFunction` | 2 |
 | `Salt.MR.BlockLive` | 2 |
 | `Salt.MR.CellGates` | 2 |
@@ -569,7 +570,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.TwinBar.parity_wall_unconditional` | Salt/TwinBar/WallUnconditional.lean:43 | `Salt.TwinBar.SieveAgree` |
 | `Salt.TwinBar.no_parity_beating_certificate_unconditional` | Salt/TwinBar/WallUnconditional.lean:56 | `Salt.TwinBar.SieveAgree` |
 
-## no-hypothesis-found (6549)
+## no-hypothesis-found (6770)
 
 | name | file:line | objects |
 |---|---|---|
@@ -1984,6 +1985,17 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.chiRe_eq_zero_iff_map_eq_zero` | Salt/HB/CharTrio.lean:81 | characters |
 | `Salt.HB.chiRe_eq_zero_iff_not_coprime` | Salt/HB/CharTrio.lean:95 | characters |
 | `Salt.HB.chiRe_prime_eq_zero_iff_dvd` | Salt/HB/CharTrio.lean:101 | characters |
+| `Salt.HB.hb_hchi01` | Salt/HB/CharTrio.lean:109 | characters |
+| `Salt.HB.prod_one_sub_chiRe_div_Pz_pos` | Salt/HB/CharTrio.lean:127 | characters |
+| `Salt.HB.hbL1_pos` | Salt/HB/CharTrio.lean:133 | characters |
+| `Salt.HB.Pz_eq_union_windowPrimes` | Salt/HB/CharTrio.lean:142 | characters |
+| `Salt.HB.Pz_disjoint_windowPrimes` | Salt/HB/CharTrio.lean:157 | characters |
+| `Salt.HB.hbEulerProdBelow_split` | Salt/HB/CharTrio.lean:168 | characters |
+| `Salt.HB.tendsto_hbEulerProdBelow_hbL1` | Salt/HB/CharTrio.lean:180 | characters |
+| `Salt.HB.hbL1_eq_of_tendsto` | Salt/HB/CharTrio.lean:195 | characters |
+| `Salt.HB.hbL1_split_indep` | Salt/HB/CharTrio.lean:203 | characters |
+| `Salt.HB.hb_L2_at_split_point_char` | Salt/HB/CharTrio.lean:214 | characters |
+| `Salt.HB.hb_L2_at_split_point_charTrio` | Salt/HB/CharTrio.lean:247 | characters |
 | `Salt.HB.l2cWindow_coprime_hbP` | Salt/HB/CrownAssembly.lean:99 | characters |
 | `Salt.HB.hbDataN8_S3_eq` | Salt/HB/CrownAssembly.lean:136 | characters |
 | `Salt.HB.hbDataN8_sandwich` | Salt/HB/CrownAssembly.lean:149 | characters |
@@ -2023,6 +2035,19 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.coprime_excPrimorial_of_odd` | Salt/HB/CrownWireHB.lean:169 | characters |
 | `Salt.HB.hbDataHB_S3_le_S3_window` | Salt/HB/CrownWireHB.lean:204 | characters |
 | `Salt.HB.hbS1_eq_W_HB` | Salt/HB/CrownWireHB.lean:245 | sieves, characters |
+| `Salt.HB.twinPrimeConjecture_of_frequently_pos` | Salt/HB/DoorBridge.lean:67 | characters |
+| `Salt.HB.twinWindow_two_mul_add_two` | Salt/HB/DoorBridge.lean:78 | characters |
+| `Salt.HB.ppTail_le` | Salt/HB/DoorBridge.lean:180 | characters |
+| `Salt.HB.S1_Ioc_le_p1PrimeSum_add_ppTail` | Salt/HB/DoorBridge.lean:269 | characters |
+| `Salt.HB.twin_of_ppTail_lt_S1` | Salt/HB/DoorBridge.lean:315 | characters |
+| `Salt.HB.twinPrimeConjecture_of_frequently_S1` | Salt/HB/DoorBridge.lean:334 | characters |
+| `Salt.HB.factorization_two_le_three_of_isPrimitive` | Salt/HB/EstermannRoad.lean:46 | characters |
+| `Salt.HB.norm_kloosterman_estermann_road_of_isPrimitive` | Salt/HB/EstermannRoad.lean:63 | characters |
+| `Salt.HB.two_pow_totient_exceeds_estermann_at_nine` | Salt/HB/EstermannRoad.lean:85 | characters |
+| `Salt.HB.sqrt_quad_of_threshold` | Salt/HB/HSigmaComp.lean:67 | characters |
+| `Salt.HB.repulsion_floor_gives_hsigma` | Salt/HB/HSigmaComp.lean:104 | characters |
+| `Salt.HB.hb_L1_one_sided_at_repulsion_floor` | Salt/HB/HSigmaComp.lean:170 | characters |
+| `Salt.HB.hsigma_largeness_satisfiable` | Salt/HB/HSigmaComp.lean:213 | characters |
 | `Salt.HB.EL_cJunk_bound` | Salt/HB/L2cELJunk.lean:334 | characters |
 | `Salt.HB.ER_wJunk_bound` | Salt/HB/L2cELJunk.lean:383 | characters |
 | `Salt.HB.EL_corners_bound` | Salt/HB/L2cELJunk.lean:645 | characters |
@@ -2043,6 +2068,156 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.hb_l2c_master_of_count` | Salt/HB/L2cMaster.lean:365 | characters |
 | `Salt.HB.EL_uncov_bound_unconditional` | Salt/HB/L2cMasterUncond.lean:48 | characters |
 | `Salt.HB.hb_l2c_master_unconditional` | Salt/HB/L2cMasterUncond.lean:85 | characters |
+| `Salt.N7.norm_lem10ExpSum_le_card` | Salt/HB/Lemma10.lean:52 | characters, exponential sums |
+| `Salt.N7.lem10ExpSum_attains_card` | Salt/HB/Lemma10.lean:65 | characters, exponential sums |
+| `Salt.N7.card_le_of_mem_Ioc` | Salt/HB/Lemma10.lean:78 | characters |
+| `Salt.N7.card_divisors_le_of_dvd` | Salt/HB/Lemma10.lean:114 | characters |
+| `Salt.N7.divisor_triple_le_cube` | Salt/HB/Lemma10.lean:124 | characters |
+| `Salt.N7.divisor_triple_attains_cube` | Salt/HB/Lemma10.lean:154 | characters |
+| `Salt.N7.e_add_intCast` | Salt/HB/Lemma10Chain.lean:72 | characters |
+| `Salt.N7.norm_e_sub_le` | Salt/HB/Lemma10Chain.lean:92 | characters |
+| `Salt.N7.sum_Ioc_succ_top_int` | Salt/HB/Lemma10Chain.lean:115 | characters |
+| `Salt.N7.sum_Ico_succ_top_int` | Salt/HB/Lemma10Chain.lean:125 | characters |
+| `Salt.N7.sum_Ioc_abel_int_ico` | Salt/HB/Lemma10Chain.lean:136 | characters |
+| `Salt.N7.sum_Ico_eq_sum_Ioc_pred` | Salt/HB/Lemma10Chain.lean:153 | characters |
+| `Salt.N7.sum_Ioc_abel_int` | Salt/HB/Lemma10Chain.lean:169 | characters |
+| `Salt.N7.lem10_abel_transfer` | Salt/HB/Lemma10Chain.lean:204 | characters, exponential sums |
+| `Salt.N7.var_const` | Salt/HB/Lemma10Chain.lean:281 | characters |
+| `Salt.N7.var_inv` | Salt/HB/Lemma10Chain.lean:300 | characters |
+| `Salt.N7.stdAddChar_intCast_eq_e` | Salt/HB/Lemma10Chain.lean:371 | characters, exponential sums |
+| `Salt.N7.isUnit_intCast_iff` | Salt/HB/Lemma10Chain.lean:382 | characters |
+| `Salt.N7.klPhaseSum_eq_kloosterman` | Salt/HB/Lemma10Chain.lean:421 | characters, exponential sums |
+| `Salt.N7.sum_zmod_val_eq_sum_range` | Salt/HB/Lemma10Chain.lean:545 | characters |
+| `Salt.N7.sum_range_mul_mod` | Salt/HB/Lemma10Chain.lean:562 | characters |
+| `Salt.N7.sum_Ico_reflect` | Salt/HB/Lemma10Chain.lean:578 | characters |
+| `Salt.N7.gcd_natAbs_eq_of_dvd_sub` | Salt/HB/Lemma10Chain.lean:588 | characters |
+| `Salt.N7.sqrt_gcd_mul_le` | Salt/HB/Lemma10Chain.lean:606 | characters |
+| `Salt.N7.dist₁_shift_lower` | Salt/HB/Lemma10Chain.lean:631 | characters |
+| `Salt.N7.sum_sqrt_gcd_min_le` | Salt/HB/Lemma10Chain.lean:675 | characters |
+| `Salt.N7.klPhaseSum_bound` | Salt/HB/Lemma10Chain.lean:730 | characters |
+| `Salt.N7.lem10_dyadic_bound` | Salt/HB/Lemma10Chain.lean:1012 | characters, exponential sums |
+| `Salt.N7.e_neg_eq_conj` | Salt/HB/Lemma10Chain.lean:1259 | characters |
+| `Salt.N7.norm_lem10ExpSumZ` | Salt/HB/Lemma10Seal.lean:92 | characters, exponential sums |
+| `Salt.N7.head_reindex` | Salt/HB/Lemma10Seal.lean:110 | characters, exponential sums |
+| `Salt.N7.sealK_ge_two` | Salt/HB/Lemma10Seal.lean:137 | characters |
+| `Salt.N7.sealK_ge_rpow` | Salt/HB/Lemma10Seal.lean:141 | characters |
+| `Salt.N7.sealK_le` | Salt/HB/Lemma10Seal.lean:150 | characters |
+| `Salt.N7.log_Kk_le` | Salt/HB/Lemma10Seal.lean:179 | characters |
+| `Salt.N7.t4_log_sealK_le` | Salt/HB/Lemma10Seal.lean:229 | characters |
+| `Salt.N7.lem10PsiSum_le_fourier_split` | Salt/HB/Lemma10Seal.lean:367 | characters |
+| `Salt.N7.lem10_m1_bound` | Salt/HB/Lemma10Seal.lean:415 | characters, exponential sums |
+| `Salt.N7.klPhaseSum_bound_road` | Salt/HB/Lemma10Seal.lean:624 | characters |
+| `Salt.N7.lem10_dyadic_bound_road` | Salt/HB/Lemma10Seal.lean:651 | characters, exponential sums |
+| `Salt.N7.lem10_m1_bound_road` | Salt/HB/Lemma10Seal.lean:694 | characters, exponential sums |
+| `Salt.N7.majorant_tail_le` | Salt/HB/Lemma10Seal.lean:849 | characters, exponential sums |
+| `Salt.N7.weighted_dyadic_block_sum_le` | Salt/HB/Lemma10Seal.lean:877 | characters, exponential sums |
+| `Salt.N7.majorant_m1_le` | Salt/HB/Lemma10Seal.lean:956 | characters, exponential sums |
+| `Salt.N7.fourier_column_le` | Salt/HB/Lemma10Seal.lean:1060 | characters, exponential sums |
+| `Salt.N7.majorant_head_le` | Salt/HB/Lemma10Seal.lean:1226 | characters, exponential sums |
+| `Salt.N7.majorant_rangeA_le` | Salt/HB/Lemma10Seal.lean:1336 | characters, exponential sums |
+| `Salt.N7.norm_majorantCoeff_neg` | Salt/HB/Lemma10Seal.lean:1409 | characters |
+| `Salt.N7.majorant_tsum_split` | Salt/HB/Lemma10Seal.lean:1485 | characters, exponential sums |
+| `Salt.N7.hb_lemma10` | Salt/HB/Lemma10Seal.lean:1559 | characters |
+| `Salt.HB.repulsion_floor_gives_lemma3_binders` | Salt/HB/Lemma3Floor.lean:83 | characters |
+| `Salt.N7.HBForms.alpha₁_ne_zero` | Salt/HB/Lemma5Bilinear.lean:88 | characters |
+| `Salt.N7.HBForms.alpha₂_ne_zero` | Salt/HB/Lemma5Bilinear.lean:101 | characters |
+| `Salt.N7.HBForms.two_le_α₁` | Salt/HB/Lemma5Bilinear.lean:114 | characters |
+| `Salt.N7.HBForms.two_le_α₂` | Salt/HB/Lemma5Bilinear.lean:119 | characters |
+| `Salt.N7.HBForms.one_le_β₁` | Salt/HB/Lemma5Bilinear.lean:123 | characters |
+| `Salt.N7.HBForms.one_le_β₂` | Salt/HB/Lemma5Bilinear.lean:137 | characters |
+| `Salt.N7.HBForms.one_le_l₁` | Salt/HB/Lemma5Bilinear.lean:152 | characters |
+| `Salt.N7.HBForms.one_le_l₂` | Salt/HB/Lemma5Bilinear.lean:159 | characters |
+| `Salt.N7.HBForms.odd_β₁` | Salt/HB/Lemma5Bilinear.lean:165 | characters |
+| `Salt.N7.HBForms.odd_β₂` | Salt/HB/Lemma5Bilinear.lean:175 | characters |
+| `Salt.N7.HBForms.odd_l₁` | Salt/HB/Lemma5Bilinear.lean:185 | characters |
+| `Salt.N7.HBForms.odd_l₂` | Salt/HB/Lemma5Bilinear.lean:194 | characters |
+| `Salt.N7.HBForms.coprime_l₁_α₁` | Salt/HB/Lemma5Bilinear.lean:202 | characters |
+| `Salt.N7.HBForms.coprime_l₂_α₂` | Salt/HB/Lemma5Bilinear.lean:209 | characters |
+| `Salt.N7.HBForms.l₁_mono` | Salt/HB/Lemma5Bilinear.lean:215 | characters |
+| `Salt.N7.HBForms.l₂_mono` | Salt/HB/Lemma5Bilinear.lean:221 | characters |
+| `Salt.N7.HBForms.coprime_l` | Salt/HB/Lemma5Bilinear.lean:230 | characters |
+| `Salt.N7.HBForms.coprime_α_iff` | Salt/HB/Lemma5Bilinear.lean:253 | characters |
+| `Salt.N7.bilinearS_eq_zero_of_not_coprime_q₁` | Salt/HB/Lemma5Bilinear.lean:337 | characters |
+| `Salt.N7.bilinearS_eq_zero_of_not_coprime_q₂` | Salt/HB/Lemma5Bilinear.lean:347 | characters |
+| `Salt.N7.bilinearS_eq_zero_of_not_coprime_α₁` | Salt/HB/Lemma5Bilinear.lean:356 | characters |
+| `Salt.N7.bilinearS_eq_zero_of_not_coprime_α₂` | Salt/HB/Lemma5Bilinear.lean:368 | characters |
+| `Salt.N7.bilinearS_eq_zero_of_not_coprime_δ` | Salt/HB/Lemma5Bilinear.lean:378 | characters |
+| `Salt.N7.truncChiSum_eq_zero_of_le` | Salt/HB/Lemma5Bilinear.lean:390 | characters |
+| `Salt.N7.bilinearS_eq_zero_of_le₁` | Salt/HB/Lemma5Bilinear.lean:401 | characters |
+| `Salt.N7.bilinearS_eq_zero_of_le₂` | Salt/HB/Lemma5Bilinear.lean:413 | characters |
+| `Salt.N7.coprime_hbQ_hbP` | Salt/HB/Lemma5Bilinear.lean:462 | characters |
+| `Salt.N7.chiRe_finset_prod` | Salt/HB/Lemma5Bilinear.lean:476 | characters |
+| `Salt.N7.chiRe_eq_one_of_dvd_hbP` | Salt/HB/Lemma5Bilinear.lean:485 | characters |
+| `Salt.N7.integral_Ioi_ite_inv` | Salt/HB/Lemma5Bilinear.lean:500 | characters |
+| `Salt.N7.integrable_term` | Salt/HB/Lemma5Bilinear.lean:520 | characters |
+| `Salt.N7.integrableOn_truncChiSum_div` | Salt/HB/Lemma5Bilinear.lean:543 | characters |
+| `Salt.N7.integral_Ioi_truncChiSum` | Salt/HB/Lemma5Bilinear.lean:558 | characters |
+| `Salt.N7.hbQ_squarefree` | Salt/HB/Lemma5Bilinear.lean:592 | characters |
+| `Salt.N7.hbQRad_squarefree` | Salt/HB/Lemma5Bilinear.lean:596 | characters |
+| `Salt.N7.hbQRad_dvd_hbQ` | Salt/HB/Lemma5Bilinear.lean:600 | characters |
+| `Salt.N7.prime_dvd_hbQ_iff` | Salt/HB/Lemma5Bilinear.lean:607 | characters |
+| `Salt.N7.prime_dvd_hbQRad_iff` | Salt/HB/Lemma5Bilinear.lean:620 | characters |
+| `Salt.N7.hbQRad_sq_dvd` | Salt/HB/Lemma5Bilinear.lean:636 | characters |
+| `Salt.N7.filter_divisors_hbQ` | Salt/HB/Lemma5Bilinear.lean:660 | characters |
+| `Salt.N7.hbQRad_eq_one_iff` | Salt/HB/Lemma5Bilinear.lean:683 | characters |
+| `Salt.N7.moebius_step` | Salt/HB/Lemma5Bilinear.lean:700 | characters |
+| `Salt.N7.chiRe_sq_of_dvd_hbQ` | Salt/HB/Lemma5Bilinear.lean:711 | characters |
+| `Salt.N7.chiRe_sq_mul` | Salt/HB/Lemma5Bilinear.lean:725 | characters |
+| `Salt.N7.LamStar_eq_moebius_hbQ` | Salt/HB/Lemma5Bilinear.lean:734 | characters |
+| `Salt.N7.nested_antidiag` | Salt/HB/Lemma5Bilinear.lean:804 | characters |
+| `Salt.N7.fiber_facts` | Salt/HB/Lemma5Bilinear.lean:816 | characters |
+| `Salt.N7.second_reindex` | Salt/HB/Lemma5Bilinear.lean:856 | characters |
+| `Salt.N7.fiber_reindex` | Salt/HB/Lemma5Bilinear.lean:880 | characters |
+| `Salt.N7.hyperbola_fiber` | Salt/HB/Lemma5Bilinear.lean:953 | characters |
+| `Salt.N7.LamPrime_eq_hyperbola` | Salt/HB/Lemma5Bilinear.lean:1016 | characters |
+| `Salt.N7.bilinear_double_integral` | Salt/HB/Lemma5Bilinear.lean:1059 | characters |
+| `Salt.N7.inner_split` | Salt/HB/Lemma5Bilinear.lean:1099 | characters |
+| `Salt.N7.hb_lemma9_inner` | Salt/HB/Lemma5Bilinear.lean:1136 | characters |
+| `Salt.N7.hb_lemma9_general` | Salt/HB/Lemma5Bilinear.lean:1352 | characters |
+| `Salt.N7.hb_lemma9_trunc` | Salt/HB/Lemma5Bilinear.lean:1393 | characters |
+| `Salt.N7.hb_lemma9` | Salt/HB/Lemma5Bilinear.lean:1443 | characters |
+| `Salt.N7.hb_lemma9_trunc_P` | Salt/HB/Lemma5Bilinear.lean:1485 | characters |
+| `Salt.N7.cellCount_ne_zero_extract` | Salt/HB/Lemma5Bilinear.lean:1556 | characters |
+| `Salt.N7.exists_unique_dyadic` | Salt/HB/Lemma5Bilinear.lean:1583 | characters |
+| `Salt.N7.unitRep_modEq` | Salt/HB/Lemma5Bilinear.lean:1625 | characters |
+| `Salt.N7.unitRep_mem_Icc` | Salt/HB/Lemma5Bilinear.lean:1635 | characters |
+| `Salt.N7.unitRep_coprime` | Salt/HB/Lemma5Bilinear.lean:1645 | characters |
+| `Salt.N7.unitRep_unique` | Salt/HB/Lemma5Bilinear.lean:1659 | characters |
+| `Salt.N7.truncChiSum_eq_sum_cells` | Salt/HB/Lemma5Bilinear.lean:1690 | characters |
+| `Salt.N7.coprime_of_modEq` | Salt/HB/Lemma5Bilinear.lean:1815 | characters |
+| `Salt.N7.cell_card_eq_zero_of_not_coprime` | Salt/HB/Lemma5Bilinear.lean:1830 | characters |
+| `Salt.N7.not_coprime_of_not_mem_window` | Salt/HB/Lemma5Bilinear.lean:1848 | characters |
+| `Salt.N7.sum_pull₈` | Salt/HB/Lemma5Bilinear.lean:1863 | characters |
+| `Salt.N7.sum_swap_two_two` | Salt/HB/Lemma5Bilinear.lean:1913 | characters |
+| `Salt.N7.sum_cells_mul` | Salt/HB/Lemma5Bilinear.lean:1927 | characters |
+| `Salt.N7.bilinearS_eq_sum_cells` | Salt/HB/Lemma5Bilinear.lean:1952 | characters |
+| `Salt.N7.cellCount_ne_zero_bounds` | Salt/HB/Lemma5Bilinear.lean:2102 | characters |
+| `Salt.N7.cellCount_swap₁` | Salt/HB/Lemma5Bilinear.lean:2172 | characters |
+| `Salt.N7.cellCount_swap₂` | Salt/HB/Lemma5Bilinear.lean:2193 | characters |
+| `Salt.N7.gcd_lcm_distrib` | Salt/HB/Lemma5Bilinear.lean:2219 | characters |
+| `Salt.N7.cellCount_eq_zero_of_not_congr` | Salt/HB/Lemma5Bilinear.lean:2247 | characters |
+| `Salt.N7.crt_four` | Salt/HB/Lemma5Bilinear.lean:2321 | characters |
+| `Salt.N7.crt_collapse` | Salt/HB/Lemma5Bilinear.lean:2366 | characters |
+| `Salt.N7.nested` | Salt/HB/Lemma5Bilinear.lean:2673 | characters |
+| `Salt.N7.card_Ioc_filter_modEq_eq_sawtooth` | Salt/HB/Lemma5Bilinear.lean:2679 | characters |
+| `Salt.N7.modEq_mul_iff_modEq_invMod` | Salt/HB/Lemma5Bilinear.lean:2706 | characters |
+| `Salt.N7.card_count_eq_sawtooth` | Salt/HB/Lemma5Bilinear.lean:2726 | characters |
+| `Salt.N7.count_eq_zero_of_not_coprime` | Salt/HB/Lemma5Bilinear.lean:2748 | characters |
+| `Salt.N7.R₂_le_hbT₁` | Salt/HB/Lemma5Bilinear.lean:2768 | characters |
+| `Salt.N7.hbT₁_pos` | Salt/HB/Lemma5Bilinear.lean:2772 | characters |
+| `Salt.N7.hbT₂_le_two_R₂` | Salt/HB/Lemma5Bilinear.lean:2776 | characters |
+| `Salt.N7.mem_Ioc_floor_iff` | Salt/HB/Lemma5Bilinear.lean:2780 | characters |
+| `Salt.N7.Ioc_floor_eq_empty_of_neg` | Salt/HB/Lemma5Bilinear.lean:2800 | characters |
+| `Salt.N7.five_eight_iff` | Salt/HB/Lemma5Bilinear.lean:2810 | characters |
+| `Salt.N7.hbT_mem_iff` | Salt/HB/Lemma5Bilinear.lean:2842 | characters |
+| `Salt.N7.cellCount_eq_sum_w` | Salt/HB/Lemma5Bilinear.lean:2936 | characters |
+| `Salt.N7.coprime_w₁_of_count_ne_zero` | Salt/HB/Lemma5Bilinear.lean:3113 | characters |
+| `Salt.N7.kb5f_C_coprime` | Salt/HB/Lemma5Bilinear.lean:3202 | characters |
+| `Salt.N7.kb5f_C_iff` | Salt/HB/Lemma5Bilinear.lean:3225 | characters |
+| `Salt.N7.kb5f_k_pos` | Salt/HB/Lemma5Bilinear.lean:3249 | characters |
+| `Salt.N7.kb5f_k_two` | Salt/HB/Lemma5Bilinear.lean:3259 | characters |
+| `Salt.N7.kb5f_two_dvd_alpha` | Salt/HB/Lemma5Bilinear.lean:3274 | characters |
+| `Salt.N7.cellCount_eq_sum_sawtooth` | Salt/HB/Lemma5Bilinear.lean:3287 | characters |
 | `Salt.HB.exp_two_mul_log` | Salt/HB/Lemma7.lean:68 | characters |
 | `Salt.HB.sq_eq_exp_mul_one_add` | Salt/HB/Lemma7.lean:78 | characters |
 | `Salt.HB.abs_one_add_mul_sub_one_le` | Salt/HB/Lemma7.lean:94 | characters |
@@ -2193,9 +2368,52 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.quadraticChar_sum_mul_shift` | Salt/HB/QuadCharSum.lean:68 | characters |
 | `Salt.HB.quadraticChar_sum_two_forms_trivial` | Salt/HB/QuadCharSum.lean:123 | characters |
 | `Salt.HB.quadraticChar_sum_two_forms_bound` | Salt/HB/QuadCharSum.lean:143 | characters |
+| `Salt.HB.quadraticChar_sum_two_forms_eq` | Salt/HB/QuadCharSum.lean:200 | characters |
+| `Salt.HB.quadraticChar_sum_two_forms_bound_one` | Salt/HB/QuadCharSum.lean:253 | characters |
 | `Salt.HB.legendre_sum_mul_shift` | Salt/HB/QuadCharSum.lean:274 | characters |
 | `Salt.HB.legendre_sum_two_forms_bound` | Salt/HB/QuadCharSum.lean:281 | characters |
+| `Salt.HB.legendre_sum_two_forms_bound_one` | Salt/HB/QuadCharSum.lean:290 | characters |
 | `Salt.HB.legendre_sum_two_forms_trivial` | Salt/HB/QuadCharSum.lean:298 | characters |
+| `Salt.HB.isQuadratic_of_int` | Salt/HB/RealPrimStructure.lean:63 | characters |
+| `Salt.HB.int_apply_unit` | Salt/HB/RealPrimStructure.lean:74 | characters |
+| `Salt.HB.chineseRemainder_apply` | Salt/HB/RealPrimStructure.lean:92 | characters |
+| `Salt.HB.crtFactor_apply` | Salt/HB/RealPrimStructure.lean:187 | characters |
+| `Salt.HB.crtFactor₁_unique` | Salt/HB/RealPrimStructure.lean:199 | characters |
+| `Salt.HB.crtFactor₂_unique` | Salt/HB/RealPrimStructure.lean:212 | characters |
+| `Salt.HB.crtFactor₁_isPrimitive` | Salt/HB/RealPrimStructure.lean:236 | characters |
+| `Salt.HB.crtFactor₂_isPrimitive` | Salt/HB/RealPrimStructure.lean:280 | characters |
+| `Salt.HB.not_isPrimitive_of_odd_prime_pow` | Salt/HB/RealPrimStructure.lean:335 | characters |
+| `Salt.HB.eq_quadraticChar_of_isPrimitive` | Salt/HB/RealPrimStructure.lean:383 | characters |
+| `Salt.HB.not_isPrimitive_two` | Salt/HB/RealPrimStructure.lean:415 | characters |
+| `Salt.HB.exists_odd_sq_sub_dvd` | Salt/HB/RealPrimStructure.lean:427 | characters |
+| `Salt.HB.not_isPrimitive_two_pow` | Salt/HB/RealPrimStructure.lean:451 | characters |
+| `Salt.HB.isPrimitive_two_pow_of_not_factorsThrough` | Salt/HB/RealPrimStructure.lean:497 | characters |
+| `Salt.HB.isPrimitive_chi4` | Salt/HB/RealPrimStructure.lean:516 | characters |
+| `Salt.HB.isPrimitive_chi8` | Salt/HB/RealPrimStructure.lean:533 | characters |
+| `Salt.HB.isPrimitive_chi8'` | Salt/HB/RealPrimStructure.lean:550 | characters |
+| `Salt.HB.eq_chi4_of_isPrimitive` | Salt/HB/RealPrimStructure.lean:567 | characters |
+| `Salt.HB.eq_chi8_or_chi8'_of_isPrimitive` | Salt/HB/RealPrimStructure.lean:591 | characters |
+| `Salt.HB.squarefree_and_eq_jacobiChar_of_isPrimitive` | Salt/HB/RealPrimStructure.lean:703 | characters |
+| `Salt.HB.exists_split_of_isPrimitive` | Salt/HB/RealPrimStructure.lean:711 | characters |
+| `Salt.HB.structure_of_isPrimitive` | Salt/HB/RealPrimStructure.lean:749 | characters |
+| `Salt.HB.sum_two_forms_le_gcd_of_isPrimitive` | Salt/HB/RealPrimStructure.lean:775 | characters |
+| `Salt.HB.exists_split_of_isPrimitive_enumerated` | Salt/HB/RealPrimStructure.lean:791 | characters |
+| `Salt.HB.chi4_sum_two_forms_le_gcd` | Salt/HB/RealPrimitive.lean:73 | characters |
+| `Salt.HB.chi8_sum_two_forms_le_gcd` | Salt/HB/RealPrimitive.lean:82 | characters |
+| `Salt.HB.chi8'_sum_two_forms_le_gcd` | Salt/HB/RealPrimitive.lean:90 | characters |
+| `Salt.HB.sum_range_nsmul_of_periodic` | Salt/HB/RealPrimitive.lean:106 | characters |
+| `Salt.HB.sum_range_eq_nsmul_of_dvd_of_periodic` | Salt/HB/RealPrimitive.lean:129 | characters |
+| `Salt.HB.sum_range_natCast_eq_sum_univ` | Salt/HB/RealPrimitive.lean:160 | characters |
+| `Salt.HB.sum_two_forms_range_eq_univ` | Salt/HB/RealPrimitive.lean:174 | characters |
+| `Salt.HB.gcd_val_castHom` | Salt/HB/RealPrimitive.lean:180 | characters |
+| `Salt.HB.hasTwoFormGcdBound_of_modulus_one` | Salt/HB/RealPrimitive.lean:261 | characters |
+| `Salt.HB.hasTwoFormGcdBound_chi4` | Salt/HB/RealPrimitive.lean:270 | characters |
+| `Salt.HB.hasTwoFormGcdBound_chi8` | Salt/HB/RealPrimitive.lean:276 | characters |
+| `Salt.HB.hasTwoFormGcdBound_chi8'` | Salt/HB/RealPrimitive.lean:282 | characters |
+| `Salt.HB.jacobiChar_prime` | Salt/HB/RealPrimitive.lean:295 | characters |
+| `Salt.HB.hasTwoFormGcdBound_jacobiChar_prime` | Salt/HB/RealPrimitive.lean:304 | characters |
+| `Salt.HB.hasTwoFormGcdBound_jacobiChar` | Salt/HB/RealPrimitive.lean:330 | characters |
+| `Salt.HB.sum_class_eq_zero_of_isPrimitive` | Salt/HB/RealPrimitive.lean:415 | characters |
 | `Salt.HB.Gdens_le_four` | Salt/HB/RosserDim4.lean:317 | characters |
 | `Salt.HB.log_Wratio_le_ladder_dim4` | Salt/HB/RosserDim4.lean:404 | sieves, characters |
 | `Salt.HB.M_bound_gen` | Salt/HB/RosserDim4.lean:539 | characters |
@@ -2227,6 +2445,10 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.hb_fl_upper` | Salt/HB/RosserDim4Instance.lean:526 | sieves, characters |
 | `Salt.HB.hb_transfer` | Salt/HB/RosserDim4Instance.lean:551 | characters |
 | `Salt.HB.hbSieve_fl_sandwich` | Salt/HB/RosserDim4Instance.lean:584 | sieves, characters |
+| `Salt.HB.chiReChar_apply` | Salt/HB/SieveWire.lean:87 | sieves, characters |
+| `Salt.HB.chiReChar_prime` | Salt/HB/SieveWire.lean:99 | sieves, characters |
+| `Salt.HB.hbSiftSet_chiReChar` | Salt/HB/SieveWire.lean:106 | sieves, characters |
+| `Salt.HB.hbData_fl_sandwich` | Salt/HB/SieveWire.lean:155 | sieves, characters |
 | `Salt.HB.LamTildeGen_lamR_eq_vonMangoldt` | Salt/HB/SignLiouville.lean:93 | characters |
 | `Salt.HB.hstar_window` ·free-constant | Salt/HB/StarWindow.lean:288 | characters |
 | `Salt.HB.S2_sub_S3_honestWindow` ·free-constant | Salt/HB/StarWindow.lean:432 | characters |
@@ -7123,7 +7345,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Weil.stepanov_one_sided_card_le` | Salt/Weil/StepanovSolve.lean:254 | exponential sums |
 | `Salt.Weil.weil_stepanov` | Salt/Weil/WeilStepanov.lean:77 | exponential sums |
 
-## conditional (1680)
+## conditional (1683)
 
 | name | file:line | objects | hypotheses |
 |---|---|---|---|
@@ -7330,9 +7552,12 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.heathBrownDichotomyPoly_of_N7` | Salt/HB/CrownTheorem1.lean:6914 | characters | `Salt.HB.N7Exit` |
 | `Salt.HB.heathBrownDichotomy_of_N7` | Salt/HB/CrownTheorem1.lean:6932 | characters | `Salt.HB.N7Exit` |
 | `Salt.HB.hb_p200_lower_HB` | Salt/HB/CrownWireHB.lean:257 | sieves, characters | `Salt.HB.Lemma5Eval` |
+| `Salt.HB.hb_lemma3_at_repulsion_floor` | Salt/HB/Lemma3Floor.lean:160 | characters | `Salt.HB.CoprimeSupport` |
 | `Salt.HB.hb_lemma3_unconditional` | Salt/HB/Lemma3Uncond.lean:58 | characters | `Salt.HB.CoprimeSupport` |
 | `Salt.HB.hb_lemma2_of_pretenseSum_le` | Salt/HB/PretenseSumProof.lean:603 | characters | `Salt.HB.CoprimeSupport` |
 | `Salt.HB.hb_lemma2_at_hb_rate` | Salt/HB/PretenseSumProof.lean:621 | characters | `Salt.HB.CoprimeSupport` |
+| `Salt.HB.HasTwoFormGcdBound.mul` | Salt/HB/RealPrimitive.lean:191 | characters | `Salt.HB.HasTwoFormGcdBound` |
+| `Salt.HB.sum_two_forms_le_gcd_of_split` | Salt/HB/RealPrimitive.lean:383 | characters | `Salt.HB.HasTwoFormGcdBound` |
 | `Salt.HB.chi_log_le_level` | Salt/HB/RosserDim4.lean:186 | characters | `Salt.BrunLower.chi` |
 | `Salt.HB.chi_le_rpow_level` | Salt/HB/RosserDim4.lean:295 | characters | `Salt.BrunLower.chi` |
 | `Salt.HB.flB_level_bound` | Salt/HB/RosserDim4FL.lean:173 | characters | `Salt.BrunLower.chi` |
@@ -9025,7 +9250,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.TwinBar.LiouvilleTwinDisp` | Salt/TwinBar/TwinParitySieve.lean:145 | sieves |
 | `Salt.TwinBar.LiouvilleTwinDispLog` | Salt/TwinBar/TwinParitySieveLog.lean:142 | sieves |
 
-## infrastructure (439)
+## infrastructure (476)
 
 | name | file:line | objects |
 |---|---|---|
@@ -9112,6 +9337,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Goldbach.goldTripleSum_eq_card` | Salt/Goldbach/Switch.lean:79 | sieves |
 | `Salt.Goldbach.goldSwitchSieveW_W_eq` | Salt/Goldbach/Switch.lean:474 | sieves |
 | `Salt.Goldbach.goldBlockSwitchSieveW_maxDepth_eq` | Salt/Goldbach/Switch.lean:504 | sieves |
+| `Salt.HB.hbL1_eq` | Salt/HB/CharTrio.lean:123 | characters |
 | `Salt.HB.hbDataN8` | Salt/HB/CrownAssembly.lean:121 | sieves, characters |
 | `Salt.HB.hbDataN8_P` | Salt/HB/CrownAssembly.lean:129 | characters |
 | `Salt.HB.n8ErrSum` | Salt/HB/CrownAssembly.lean:1219 | characters |
@@ -9145,9 +9371,45 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.hbDataHB_P` | Salt/HB/CrownWireHB.lean:134 | characters |
 | `Salt.HB.hbDataHB_S3_eq` | Salt/HB/CrownWireHB.lean:142 | characters |
 | `Salt.HB.hbDataHB_eq_hbDataForms_twin` | Salt/HB/CrownWireHBForms.lean:38 | characters |
+| `Salt.N7.invMod` | Salt/HB/Lemma10Chain.lean:50 | characters |
+| `Salt.N7.hbPhase` | Salt/HB/Lemma10Chain.lean:53 | characters |
+| `Salt.N7.hbPhase'` | Salt/HB/Lemma10Chain.lean:57 | characters |
+| `Salt.N7.klPhaseSum` | Salt/HB/Lemma10Chain.lean:61 | characters |
+| `Salt.N7.lem10Coeff` | Salt/HB/Lemma10Chain.lean:183 | characters |
+| `Salt.N7.lem10ExpSum_eq_sum_coeff` | Salt/HB/Lemma10Chain.lean:187 | characters, exponential sums |
+| `Salt.N7.lem10ExpSum_kl_mul` | Salt/HB/Lemma10Chain.lean:353 | characters, exponential sums |
+| `Salt.N7.norm_lem10ExpSum_neg` | Salt/HB/Lemma10Chain.lean:1276 | characters, exponential sums |
+| `Salt.N7.lem10PsiSum` | Salt/HB/Lemma10Seal.lean:76 | characters |
+| `Salt.N7.lem10ExpSumZ` | Salt/HB/Lemma10Seal.lean:82 | characters |
+| `Salt.N7.sealK` | Salt/HB/Lemma10Seal.lean:134 | characters |
+| `Salt.N7.HBForms.twin` | Salt/HB/Lemma5Bilinear.lean:278 | characters |
+| `Salt.N7.HBForms.twin_l₁` | Salt/HB/Lemma5Bilinear.lean:312 | characters |
+| `Salt.N7.HBForms.twin_l₂` | Salt/HB/Lemma5Bilinear.lean:314 | characters |
+| `Salt.N7.HBForms.twin_gcd_eq` | Salt/HB/Lemma5Bilinear.lean:317 | characters |
+| `Salt.N7.hbDataForms` | Salt/HB/Lemma5Bilinear.lean:426 | sieves, characters |
+| `Salt.N7.hbDataForms_S` | Salt/HB/Lemma5Bilinear.lean:435 | characters |
+| `Salt.N7.LamPrime` | Salt/HB/Lemma5Bilinear.lean:444 | characters |
+| `Salt.N7.hbQ` | Salt/HB/Lemma5Bilinear.lean:448 | characters |
+| `Salt.N7.logDivChiSum` | Salt/HB/Lemma5Bilinear.lean:452 | characters |
+| `Salt.N7.LamStarTrunc` | Salt/HB/Lemma5Bilinear.lean:457 | characters |
+| `Salt.N7.hbQRad` | Salt/HB/Lemma5Bilinear.lean:588 | characters |
+| `Salt.N7.cellCount` | Salt/HB/Lemma5Bilinear.lean:1542 | characters |
+| `Salt.N7.unitRep` | Salt/HB/Lemma5Bilinear.lean:1621 | characters |
+| `Salt.N7.chiRe_modEq` | Salt/HB/Lemma5Bilinear.lean:1680 | characters |
+| `Salt.N7.hbT₁` | Salt/HB/Lemma5Bilinear.lean:2658 | characters |
+| `Salt.N7.hbT₂` | Salt/HB/Lemma5Bilinear.lean:2665 | characters |
+| `Salt.N7.kb5f_C` | Salt/HB/Lemma5Bilinear.lean:3181 | characters |
 | `Salt.HB.primeProdBelow_eq` | Salt/HB/Lemma7Kappa.lean:80 | characters |
 | `Salt.HB.hbPairSieve` | Salt/HB/PairInstance.lean:85 | sieves, characters |
+| `Salt.HB.crtIn₁` | Salt/HB/RealPrimStructure.lean:103 | characters |
+| `Salt.HB.crtIn₂` | Salt/HB/RealPrimStructure.lean:107 | characters |
+| `Salt.HB.crtFactor₁` | Salt/HB/RealPrimStructure.lean:161 | characters |
+| `Salt.HB.crtFactor₂` | Salt/HB/RealPrimStructure.lean:169 | characters |
 | `Salt.HB.hbSieve` | Salt/HB/RosserDim4Instance.lean:163 | sieves, characters |
+| `Salt.HB.chiReChar` | Salt/HB/SieveWire.lean:80 | sieves, characters |
+| `Salt.HB.hbData` | Salt/HB/SieveWire.lean:130 | sieves, characters |
+| `Salt.HB.hbData_P` | Salt/HB/SieveWire.lean:138 | sieves, characters |
+| `Salt.HB.hbData_S3_eq` | Salt/HB/SieveWire.lean:145 | sieves, characters |
 | `Salt.HB.S2Gen_sub_S1_eq` | Salt/HB/SignChain.lean:524 | characters |
 | `Salt.HB.S2Gen_lamR_eq_S1` | Salt/HB/SignLiouville.lean:97 | characters |
 | `Salt.HB.overshootExactGen_lamR` | Salt/HB/SignLiouville.lean:103 | characters |
