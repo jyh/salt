@@ -68,7 +68,7 @@ SIMPLICITY**: the surviving hypotheses are primitivity + the ranges + `hsep` (th
 wave: **A3** — the numeric batching `∑_{|γ| ≤ T} m_ρ/|ρ| ≪ (log qT)²` (unit windows against
 `LFunction_halfbox_zero_count`, now read with multiplicity, and `efMultTotal ≪ T log(qT)`);
 **A4** — the `y^{β₀}/β₀` isolation of the exceptional zero out of `efZeroSumM` and the
-`y^{1/4} log y` prime-power tail. A3 has landed since: `efMultHarmonic_box_le`.
+`y^{1/4} log y` prime-power tail. A3 landed since: `efMultHarmonic_box_le`, `efMultTotal_box_le`.
 -/
 
 open Complex DirichletCharacter ArithmeticFunction Filter Set Metric MeromorphicOn Function

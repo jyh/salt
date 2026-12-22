@@ -13,7 +13,7 @@ The **twisted multiplicativity** of Kloosterman sums (Iwaniec–Kowalski (1.59))
 coprime moduli `c₁, c₂` the sum `S(a, b; c₁c₂)` factors as a product of a `c₁`-sum and a
 `c₂`-sum, each with the arguments twisted by the Bézout inverse of the other modulus. This
 is the "consumer tail" rung: it reduces `‖S(a, b; c)‖` over an arbitrary modulus to the
-prime-power case, where `CompositeFull.lean` has the Weil / Salié bound `‖S‖ ≤ 2 √(p^k)`.
+prime-power case: `‖S‖ ≤ 2 √(p^k)`, `p` odd, `a` a unit (`norm_kloosterman_prime_pow_unit_sharp`).
 
 The derivation is intrinsic to the CRT reindex rather than pinned to explicit idempotents:
 
@@ -38,8 +38,8 @@ The derivation is intrinsic to the CRT reindex rather than pinned to explicit id
 
 * **`norm_kloosterman_mul_of_coprime`** / **`norm_kloosterman_le_mul_of_coprime`** — the norm
   factorisation `‖S(a,b;c₁c₂)‖ = ‖S(a₁,b₁;c₁)‖·‖S(a₂,b₂;c₂)‖` and the reduction step: uniform
-  bounds `M₁, M₂` on the two factor moduli give `‖S(a,b;c₁c₂)‖ ≤ M₁·M₂`. Iterating this over
-  `Nat.factorization` is `CompositeFull.lean`, which plugs in the per-prime-power Weil bounds.
+  bounds `M₁, M₂` on the two factor moduli give `‖S(a,b;c₁c₂)‖ ≤ M₁·M₂`. `CompositeFull.lean`
+  iterates it for squarefree `c` and a unit `a`; every modulus: `norm_kloosterman_estermann`.
 -/
 
 namespace Salt.Weil
@@ -183,10 +183,10 @@ theorem norm_kloosterman_mul_of_coprime {c₁ c₂ : ℕ} [NeZero c₁] [NeZero 
   exact ⟨_, _, _, _, by rw [hmul, norm_mul]⟩
 
 /-- **Reduction step.** Given uniform bounds `M₁, M₂` on the Kloosterman norms at the two coprime
-factor moduli, the composite norm obeys `‖S(a,b;c₁c₂)‖ ≤ M₁ · M₂`. Iterating this over the prime
-powers in `Nat.factorization` (each pair of prime-power factors is coprime) is `CompositeFull`,
-which assembles the global bound `‖S(a,b;c)‖ ≤ ∏_{p^k ∥ c} ‖bound‖` from per-prime-power Weil
-estimates. -/
+factor moduli, the composite norm obeys `‖S(a,b;c₁c₂)‖ ≤ M₁ · M₂`. `CompositeFull` iterates
+its form with a unit `a` over the coprime prime factors: `‖S(a,b;c)‖ ≤ τ(c)·√c` for squarefree `c`
+(`norm_kloosterman_le_tau_sqrt`). For every modulus, with a gcd factor and a factor at 2:
+`norm_kloosterman_estermann`. -/
 theorem norm_kloosterman_le_mul_of_coprime {c₁ c₂ : ℕ} [NeZero c₁] [NeZero c₂]
     (h : Nat.Coprime c₁ c₂) (a b : ZMod (c₁ * c₂)) {M₁ M₂ : ℝ}
     (hM₁ : ∀ a₁ b₁ : ZMod c₁, ‖kloosterman a₁ b₁‖ ≤ M₁) (hM₁0 : 0 ≤ M₁)

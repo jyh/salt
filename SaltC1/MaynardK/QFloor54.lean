@@ -183,7 +183,7 @@ theorem qdiag_floor_gen (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fin (n
     linarith [hc1, hc2, hc3]
   linarith [(abs_le.mp hb2).1, hbnd1, hbnd2, hbnd3]
 
-/-- **(2) Pointwise `hQd` at general `n`**: states only `∃ CF ≥ 0` (proof uses `72·10ⁿ/J`). -/
+/-- **(2) Pointwise `hQd` at general `n`**, given `hy1`, `hJ`: `∃ CF ≥ 0` (proof: `72·10ⁿ/J`). -/
 theorem qdiag_cmp_gen (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fin (n + 1))
     (hy1 : ∀ R W' : ℕ, ∀ s, |yFg R W' P s| ≤ 1)
     (hJ : 0 < ((simplexInt (sq (contractB m P)) : ℚ) : ℝ)) :

@@ -53,7 +53,7 @@ smaller disk that reaches down toward the 1-line.
   applied to `g = log(L(·,χ)/L(c,χ))` (whose derivative is `L'/L`) it yields the
   `−Re(L'/L) ≤ −Σ_ρ Re(1/(s−ρ)) + O(log q(|t|+2))` bound.
 
-## What was flagged for later nodes (Z1 has landed since: `LFunction_growth`, `Growth.lean`)
+## For later nodes (since: `LFunction_growth`, `1/2 ≤ Re s ≤ 4`, and `LFunction_partialFraction`)
 
 * **Z1 — the growth bound** `‖L(s,χ)‖ ≤ C·q·(2+|t|)` (for `Re s ≥ δ`, the disks that
   dip below the 1-line). This is the honest analytic gap: it needs Pólya–Vinogradov

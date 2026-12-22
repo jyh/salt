@@ -74,7 +74,7 @@ the bridge gives the node's capstone, `psi_explicit_sharp_of_riesz_residues`:
 i.e. **the sharp explicit formula with an enumerated zero sum, reduced to the enumerated
 contour shift for the smoothed carrier** (A1 below) — and nothing else.
 
-## The assembly left to N1 wave 2 (`psi_explicit_sharp` has landed since, `EFSharpZeros.lean`)
+## The assembly left to N1 wave 2 (landed since: `psi_explicit_sharpM`, given `hsep`)
 
 The full `psi_explicit_sharp` then owed, in order:
 

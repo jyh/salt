@@ -90,8 +90,8 @@ private theorem hf_int_aux_log :
 noncomputable def logDivPhi (t : ℝ) : ℝ :=
   deriv (fun x : ℝ => Real.log x / x) t * ∑ k ∈ Finset.Icc 0 ⌊t⌋₊, ((moebius k : ℤ) : ℝ)
 
-/-- The pointwise bound `‖φ t‖ ≤ 8C₃/(t log²t)` for `t ≥ max(x₀,3)`, from `mmuRate_holds` at
-`A = 3`. Extra `log t` (vs the `x⁻¹` case) is absorbed: `|f'(t)| ≤ log t/t²`. -/
+/-- The pointwise bound `‖φ t‖ ≤ 8C₃/(t log²t)` for `t ≥ max(x₀,3)`, from the rate `hb₃`
+(`mmuRate_holds`, `A = 3`). Extra `log t` (vs the `x⁻¹` case) is absorbed: `|f'(t)| ≤ log t/t²`. -/
 theorem norm_logDivPhi_le {C₃ : ℝ} {x₀ : ℕ} (hC₃ : 0 < C₃)
     (hb₃ : ∀ y : ℕ, x₀ ≤ y → |Mmu y| ≤ C₃ * y / (Real.log y) ^ (3 : ℝ))
     {t : ℝ} (ht : max (x₀ : ℝ) 3 ≤ t) :

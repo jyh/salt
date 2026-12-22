@@ -153,7 +153,7 @@ theorem vk_shift_to_orbit (k P' Y : ℕ) (c : ℕ → ℝ) (hYP' : Y ≤ P') :
     have hle : (y : ℕ) + 1 ≤ Y := by omega
     have hc : (((y : ℕ) : ℝ) + 1) ≤ (Y : ℝ) := by exact_mod_cast hle
     linarith
-  -- ‖T y‖ = ‖genFun(orbitPoint(y+1))‖
+  -- ‖T y‖ = ‖genFun(vkOrbitPoint(y+1))‖
   have hTnorm : ∀ y : Fin Y, ‖T y‖
       = ‖genFun k (Finset.Ioc (0 : ℤ) (P' : ℤ)) (vkOrbitPoint k c ((y : ℕ) + 1 : ℝ))‖ := by
     intro y; rw [hT]; exact norm_vk_shift_sum k P' c ((y : ℕ) + 1 : ℝ)

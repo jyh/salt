@@ -87,8 +87,8 @@ theorem integral_inv_tlogsq_Ioi' {a : ℝ} (ha : 1 < a) :
 noncomputable def abelPhi (t : ℝ) : ℝ :=
   deriv (fun x : ℝ => x⁻¹) t * ∑ k ∈ Finset.Icc 0 ⌊t⌋₊, ((ArithmeticFunction.moebius k : ℤ) : ℝ)
 
-/-- The pointwise domination `‖φ t‖ ≤ 4C₂/(t log²t)` for `t ≥ max(x₀,3)`, from `mmuRate_holds`
-at `A = 2` (the `abelSummand_isBigO` computation, made pointwise). -/
+/-- The pointwise domination `‖φ t‖ ≤ 4C₂/(t log²t)` for `t ≥ max(x₀,3)`, from the rate
+`hb₂` (`mmuRate_holds` at `A = 2`): the `abelSummand_isBigO` computation, made pointwise. -/
 theorem norm_abelPhi_le {C₂ : ℝ} {x₀ : ℕ} (hC₂ : 0 < C₂)
     (hb₂ : ∀ y : ℕ, x₀ ≤ y → |Mmu y| ≤ C₂ * y / (Real.log y) ^ (2 : ℝ))
     {t : ℝ} (ht : max (x₀ : ℝ) 3 ≤ t) :

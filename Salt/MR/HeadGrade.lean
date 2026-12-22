@@ -1196,7 +1196,7 @@ dominated by `Λ` on a finite `F` past the gate `2 * T₀ ^ 8`, the integral ove
 squared Dirichlet polynomial against `1 / √(cw ^ 2 + τ ^ 2)` is at most `2 * π * T₀ / cw` times
 a diagonal sum plus `4 * Cb / (T₀ - c + 1)` times a mass sum, for some `Cb ≥ 0`. Route:
 `band_second_moment` at width `T₀`, `widthA_plancherel`, `offdiag_widthA_final`. Read once in
-this file; no consumer outside it. -/
+this file, and in `FreeWitnessesMoment.lean`. -/
 theorem head_second_moment_grade {F : Finset ℕ} {b : ℕ → ℂ} {c cw T₀ : ℝ}
     (hc : 1 ≤ c) (hcw : 0 < cw) (hT₀ : 4 ≤ T₀) (hcT : c ≤ T₀)
     (hF : ∀ n ∈ F, 1 ≤ n) (hb : ∀ n, ‖b n‖ ≤ ArithmeticFunction.vonMangoldt n)
@@ -2048,8 +2048,8 @@ band domination carry no line constraint).  Exit, on the window `n ≤ Q`:
 `shortInterval` constant — the low-leg feed for the SHARP `crossKer` grade (Stone L3). -/
 /-- **Stone L2**, the `0 < c ≤ 1` twin of `head_second_moment_grade`: the same skeleton with
 `offdiag_widthA_final_low` for the off-diagonal, so the mass term carries `4 * Cb / T₀` and the
-factor `Q ^ (1 - c)` of a ceiling `n ≤ Q` on `F`. Read once in this file; no consumer outside
-it. -/
+factor `Q ^ (1 - c)` of a ceiling `n ≤ Q` on `F`. Read once in this file, and in
+`FreeWitnessesMoment.lean`. -/
 theorem head_second_moment_grade_low {F : Finset ℕ} {b : ℕ → ℂ} {c cw T₀ Q : ℝ}
     (hc0 : 0 < c) (hc1 : c ≤ 1) (hcw : 0 < cw) (hT₀ : 4 ≤ T₀)
     (hF : ∀ n ∈ F, 1 ≤ n) (hb : ∀ n, ‖b n‖ ≤ ArithmeticFunction.vonMangoldt n)

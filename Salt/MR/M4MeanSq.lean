@@ -418,8 +418,8 @@ theorem m4_rbar_nonneg {Cb X kmin Ymax Rrad : ℝ} (hCb0 : 0 ≤ Cb) (hk2 : 2 �
 `ellLin (liouChi χ)` at the witness ladder and centre `0`, with the frame `A2Frame3` read at
 `s13GK K M`. Three suppliers: the collision socket from `CapFreeFloor3`
 (`pocketSocket_of_floor3`), CASE A from the carried `hsockA` at each block of the frame, and the
-uniform ceiling `Rbd34loc_uniform`; closed by `cofactorSocket_of_ellLin`. No consumer at `main`,
-in this file or outside it. -/
+uniform ceiling `Rbd34loc_uniform`; closed by `cofactorSocket_of_ellLin`. Read once in
+this file, by `m4_cofactorSocket_at_witness`. -/
 theorem m4_cofactorSocket_at_witness_gk (K : ℕ) {q : ℕ} [NeZero q]
     (χ : DirichletCharacter ℂ q)
     {cf a : ℕ → ℂ} {N Xd P Q M : ℕ}

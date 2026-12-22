@@ -386,7 +386,7 @@ carries, and the leftover is bounded by 2 uniformly.
 constant exists), and `1 ≤ m` is what turns `m + 1` into `2m`.  The residue-class decomposition
 supplies both.
 ⛔ **SCOPE — an INGREDIENT, not a wiring.** Pure arithmetic on the weights: it names no Liouville
-sum, no atom and no consumer; its one use is inside `TwinParitySieve.lean`. -/
+sum, no atom and no consumer; it is used in `TwinParitySieve.lean` only. -/
 open Salt.Tactic in
 #audit_axioms Salt.TwinBar.logWeight_affine_le
   Salt.TwinBar.logWeight_affine_le_div

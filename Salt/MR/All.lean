@@ -975,7 +975,7 @@ open Salt.Tactic in
   Salt.MR.crossKerFar_pin_le
   Salt.MR.center_dist_floor_trunc
   Salt.MR.center_dist_floor_compact
-  Salt.MR.exists_shortIntervalDatum
+  Salt.MR.exists_shortIntervalDatum Salt.MR.shortIntervalDatum_of_le
   Salt.MR.hband_discharge_param
   Salt.MR.crossKer_width_sigma_bound_param
   Salt.MR.crossKer_width_sigma_bound_uniform

@@ -73,8 +73,8 @@ lemma P₈₃_pos (X : ℝ) : 0 < P₈₃ X := Real.exp_pos _
 /-- `0 < Q₈₃ X`: an exponential. No consumer at `main`, in this file or outside it. -/
 lemma Q₈₃_pos (X : ℝ) : 0 < Q₈₃ X := Real.exp_pos _
 
-/-- `0 < H₈₃ X` at `1 < log X`: a real power of a positive real. No consumer at `main`, in this
-file or outside it. -/
+/-- `0 < H₈₃ X` at `1 < log X`: a real power of a positive real. Used in
+`JointWitnessesPoint.lean` only. -/
 lemma H₈₃_pos {X : ℝ} (hX : 1 < Real.log X) : 0 < H₈₃ X :=
   Real.rpow_pos_of_pos (by linarith) _
 

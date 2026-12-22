@@ -51,7 +51,7 @@ theorem parity_wall_unconditional (A : ℝ) (hA : 0 < A)
     (lambdaSummatory_holds A hA) Φ htol hcert
 
 /-- **No parity-beating certificate (given `hcert`).**  The Q6a headline with
-`lambdaSummatory` discharged: no tolerant `Φ` with `hcert : ∀ s, Φ s ≤ s.siftedSum`
+`LambdaSummatory` discharged: no tolerant `Φ` with `hcert : ∀ s, Φ s ≤ s.siftedSum`
 lower-bounds a positive fraction of the sifted sum. -/
 theorem no_parity_beating_certificate_unconditional (A : ℝ) (hA : 2 < A)
     (D : ℕ) (hD : 2 ≤ D) (Φ : BoundingSieve → ℝ)
