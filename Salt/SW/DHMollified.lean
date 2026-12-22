@@ -44,7 +44,7 @@ the `a`-sum then assembles via the ζ-partial `sum_Icc_rpow_neg_le`.
   `‖D_ρ‖ ≤ (Σ_{m≤N}|gc(m)|)·P·(1 + N^{1−β}/(1−β))`. The honest error-side assembly; the
   mollifier's `1/log z` cancellation (the DEEP main-term extraction) remains the flagged residual.
 
-## The residual (DH-TRUNC-A + the balance — precisely named, PROSE not `sorry`)
+## The residual (DH-TRUNC-A + balance; target `TBalR8.dh_repulsion_ordered` is proved since)
 
 The `Σ_{m}|gc(m)|` prefactor is bounded ABOVE crudely (`|gc| ≤ 3^ω`, no sign cancellation). The
 mollifier's true value comes from the SIGN of `gc(m)` (the Barban–Vehov `1/log z` cancellation,
@@ -419,7 +419,7 @@ LANDED here (all sorry-free, axioms ⊆ [propext, Classical.choice, Quot.sound])
   `norm_shifted_detector_mollified_le` (**DH-TRUNC-M**, fully assembled).
 * `norm_sum_smul_antitone_ranged_le` (**DH-TRUNC-A** core): the ranged by-parts bound.
 
-### The two remaining stones (precisely named)
+### Two remaining stones (the target `TBalR8.dh_repulsion_ordered` is proved since)
 
 1. **DH-TRUNC-A (the decay assembly).** The ranged primitive is landed; the remaining work is to
    INSTANTIATE it with the decaying `Q(k) ≍ P·(k−1)^{−β}` (from `partial_sum_at_zero_small`) and

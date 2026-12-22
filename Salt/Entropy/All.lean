@@ -931,7 +931,7 @@ THE `(2.11)` AT SHIFT `h`, STATED PRECISELY.  There is no standalone `(2.11)` de
 The `(2.11)` PRODUCER chain (`ChowlaFailure.lean`, including its `outer_combine` seam
 kill-check) and every `h = 1` consumer of `outer_combine` (`Theorem23Shell` ×3, `SpineClose`,
 `SpineFinal`, `HloExport*`, `S16Uniform`) are UNTOUCHED and remain at `h = 1`: door/wave-C
-surfaces, named here so the next wave does not have to rediscover them.
+surfaces, named here for downstream waves (proved since: `StrideShell.log_chowla_aff_of_door`).
 
 THE `h = 1` RECOVERY IS A THIRD SHAPE — ONE REWRITE LEMMA, NOT TWO.  B-1 needed
 `fBridgeF_h_one` + `Nat.mul_one`; B-2/B-3 needed that pair or `fBridgeF_h_one` +

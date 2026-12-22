@@ -49,7 +49,7 @@ with `M = √q(1+log q)` (Pólya–Vinogradov). The zero's content is extracted 
   `‖Σ_{n≤N} dhA(n)n^{−ρ}(1−n/x)₊‖ ≤ P·(1 + N^{1−β}/(1−β))`, `P = 3√q(1+log q)(1+‖ρ‖/β)`. The
   zero flows T1 → Abel → factorization → ζ-partial into one `O(N^{1−β})` competing estimate.
 
-## The residual (Rung 3 — precisely named, PROSE not `sorry`)
+## The residual (Rung 3; the target `TBalR8.dh_repulsion_ordered` is proved since)
 
 The capstone is the UNMOLLIFIED bound; its `O(N^{1−β})` grade does not decay to `o(1)`, so it
 does not itself contradict the floor `‖D_ρ‖ ≥ 1−1/x` (`DHFinal.norm_dhDetectorShift_ge`, stated

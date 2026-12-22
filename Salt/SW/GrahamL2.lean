@@ -42,7 +42,7 @@ coefficient bounds on the collected `gc(m)`.
 * **L3a** `grahamW_mean_eq` — the harmonic reduction
   `Σ_{n ≤ N} w(n)/n = Σ_{m ≤ N} gc(m)·(Σ_{n ≤ N, m ∣ n} 1/n)` (divisor-sum swap via L1).
 
-## Named residual (the sharp L² mean bound `≍ log N/log z`)
+## Named residual (a sharper `innerG` form proved since: `BvL.abs_innerG_le_sharp`)
 
 The remaining gap to Graham's sharp mean is the `g ≥ 2` coprime-restricted Barban–Vehov
 decay `|innerG z g| ≤ C·h(g)/(g·log z)` (the `g = 1` term is already sharp via the landed

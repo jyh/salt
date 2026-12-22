@@ -49,7 +49,7 @@ collapses to that single constant once H6b is in hand). A consumer must read the
 declaration list, not this wave's label, for what is available.
 
 **It does not prove the full-range mean bound.** The three rows that would close it are
-the NEXT wave's and are absent here too: the tail second moment
+absent here (proved since: `GrahamHard3.grahamW_sum_le_full`): the tail second moment
 `Σ_{n ≤ u} T_z(n)² ≤ C·u·log z` on `u ≤ z²` (An §5's `S₃`, class D), the full-range
 `Σ_{n ≤ x} w(n) ≤ C·x/log z` for `x ≥ z`, and the two consumer-facing forms for Jutila's
 two-level weight. Nothing here improves `GrahamMean.lean`'s hypothesis, and B2's closure

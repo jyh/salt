@@ -38,7 +38,7 @@ Target (`Salt.Twelve.PhiUpperAtom`, `MomentAtom.lean`):
 * **`phiAtom_upper_of_tail_bound`**: given `∑_r radFiberTail r x B ≤ C₀`
   (uniformly), `copHarmonic_upper` finishes the sharp bound.
 
-## PORT-BLOCKER (the narrow remaining atom)
+## PORT-BLOCKER (narrow remaining atom; closed since: `PhiUpperReindex.phiUpperAtom_final`)
 
 `∃ C₀, ∀ x ≥ 2, ∑_{r ∈ sqfCop x B} radFiberTail r x B ≤ C₀`, i.e.
 `Tail(x) := ∑'_{n : rad n < x, x ≤ n, (n,B)=1} 1/n = O_B(1)`.

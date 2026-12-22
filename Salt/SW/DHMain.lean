@@ -318,7 +318,7 @@ LANDED here (all sorry-free, axioms `⊆ [propext, Classical.choice, Quot.sound]
 
 ### Residual A — the SHARP Barban–Vehov cancellation `|Σ_{d≤z} θ_d/d| ≤ C/log z`
 
-The O(1) form (Rung 1c) is landed and PNT-free. The SHARP `≍ 1/log z` gain (the
+O(1) is landed; sharp `1/log z` closed since (`abs_sum_grahamTheta_div_le_inv_log`). This gain (the
 `GrahamWeights` residual (2), what the mollifier ultimately needs to cancel the `Σ χ_ℝ(n)/n`
 error) requires DECAY of `Mw(z) = Σ_{d≤z} μ(d)/d`, namely `|Mw(z)| ≤ C/log z`. Via the Abel
 identity, `Σ_{d≤z} θ_d/d = Mw(z) − (1/log z)·Σ_{d≤z}(μ(d)/d)log d`, so the sharp bound needs

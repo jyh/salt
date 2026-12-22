@@ -58,7 +58,7 @@ exactly the shell's `hdoor` slot.
 ⟦NOT IN THIS FILE⟧  The producer population (the `SocketBaseL`-framed hypotheses of
 `M4ClosureRepairLinear` and the `S16*` pages), re-quantified over `HDoorSupply.SocketBaseLH h`;
 and the six
-hops above the register on the terminal path.  Both are the h-fork campaign's next wave.
+hops above the register on the terminal path (proved since: `S16ProducersH`, `S16ComposeLH`).
 
 **PURELY ADDITIVE.**  No landed declaration is touched; `M4SievedDoorSqH` (`HDoorArc`, the base
 lane) is neither repaired nor consumed.  `B₅` stays `12` throughout (iron rule 1): the cap that

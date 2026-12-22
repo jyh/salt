@@ -119,7 +119,7 @@ lemma EL_T3_le_capped (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : 
     mul_nonneg (by norm_num) vonMangoldt_nonneg
   exact mul_le_mul_of_nonneg_left (lamTilde_cap_window_add_two χ hsq hz2 hnw) hw
 
-/-! ## §NOTES — the residual `EL_T3_bound` (the frozen `J2` row) and its exact gap
+/-! ## §NOTES — `EL_T3_bound` gap (master target proved since: `hb_l2c_master_unconditional`)
 
 The frozen deliverable
 

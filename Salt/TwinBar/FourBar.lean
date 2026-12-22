@@ -435,7 +435,7 @@ twin gate is unsatisfiable: NO continuous weight `F` on `R₄` with positive
 `L²`-mass has `2·I₄ F < J₁₄ F + J₂₄ F + J₃₄ F + J₄₄ F`. The proof is the exact
 `k = 4` analogue of `no_triple_weight_of_tripleBar` — the sharp constant is
 sub-gate, `(4/3)·log 4 < 2` (`four_thirds_log_four_lt_two`), and `0 < I₄ F`. This
-exhibits that once the assembly lands, `M₄ < 2`: `k = 4` is provably too small for
+exhibits `M₄ < 2` (assembly proved since: `FourBarAsm.fourBar_holds`): `k = 4` is too small for
 the unmodified Maynard sieve to force two primes (the atlas's third delimitation,
 matching Polymath8b's `M_k ≤ (k/(k−1))·log k`). -/
 theorem no_quad_weight_of_fourBar (h : FourBar) :

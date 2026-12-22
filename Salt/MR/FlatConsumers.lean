@@ -49,7 +49,7 @@ says the re-pricing exists and is uniform (`λ₊ ≤ 400·e^{λ₋/2}` against 
 `K ≤ 577·e^{λ₋/2}`, a `400×` margin independent of `A`) — but it goes through
 S3's `Adoor M := 2^36·M` LINEAR re-cut, which is the door cone, not this one.
 `s13_g2_jfloor` and `s13_gate8` take `Λ` as a PARAMETER, so no twin of them is
-needed; they are simply instantiated at the flat ceiling once the door lands.
+needed; instantiated at the flat ceiling (door proved since: `S16FlatTerminalLinear`).
 
 ## §4 — THE FRONTIER, PRICED ON BOTH SIDES
 
@@ -332,7 +332,7 @@ theorem s13_loglogHhi_le_tight_flat {R : ChowlaRegime}
 conjunct through `S15Witness.s15w2_tower_bound` at the witness window
 `λ₋ ≤ 277.2589`, and hands the resulting `λ₊`-ceiling to `s15_sel''_witness_gk'`
 as a LITERAL hypothesis `λ₊ ≤ 9.87·10¹⁰`.  That is where this wave stops.  The
-four theorems below price the stop exactly, so the next wave does not have to
+four theorems below price the stop (proved since in `S16FlatTerminalLinear`) so later waves need not
 re-discover it.
 
 **(1) THE FLAT CEILING IS `3·10⁶⁰`**, not `9.87·10¹⁰` (`flat_exp_window_277`,

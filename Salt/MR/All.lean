@@ -9039,7 +9039,7 @@ pays the `log 2` under the LANDED `110525` at `Real.pi_lt_d4` (ratio² < 1.00231
 helm's RESPELL of the rpow identity).  The framed base `SocketBaseLH` is REUSED from
 `HDoorSupply` (byte-identical to the draft's, x-floor inflated — an independent confirmation).
 ⛔ NOT here: the `SocketBaseL`-framed producer population re-quantified over `SocketBaseLH h`,
-and the six hops above the register — the next wave.
+and the six hops above the register (proved since in `S16ProducersH`, `S16ComposeLH`).
 Nothing bears on twin primes: a spelling of obligations at shift `h`, each conditional exactly
 where its `h = 1` twin is.  Purely additive; `M4SievedDoorSqH` (base lane) untouched. -/
 #audit_axioms Salt.MR.hArcDen_nonneg

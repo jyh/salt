@@ -134,7 +134,7 @@ example (N z y Q Ps w' : ℕ) (QR : ℝ) (Dlev : ℕ)
       ≤ nuChen Q * (∑ d ∈ Nat.divisors Ps, nuChen d) * goldTripleSum N z y / ((z : ℝ) - 1) :=
   gold_hCE_at_op N z y Q Ps w' QR Dlev hPs hz2 hN2 hQ1 hQPs hQfac hPy hw'z
 
-/-! ## 3. The G-ASM byte-lock — the complete remaining interface
+/-! ## 3. The G-ASM byte-lock — remaining interface (closed since: `Asm5.gold_hA3_bundle`)
 
 With `gold_mainA3_of_block_remainders_W` (§1) landed, the A₃ carrier bundle
 `gold_hA3_bundle` (`goldTriplePrimeSumW … ≤ M3G N`, `Asm5.lean`) reduces to the following, at the

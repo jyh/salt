@@ -46,7 +46,7 @@ pipeline, in the frozen shape the A₃ switch consumes:
    through named dyadic-glue hypotheses (the conductor descent + dyadic
    reassembly, deferred to C3b/C3c — see the flag below).
 
-## FLAG (Iron Rule 1, the weight mismatch) — recorded in `docs/blueprints/flags.md`
+## FLAG (Iron Rule 1, weight mismatch; `hLargeDisc` closed since: `bilinear_hLargeDisc`)
 
 `bilinear_LS_shell` carries the `(q/φq)` weight; the discrepancy's character
 reduction carries `(1/φd)`.  After the conductor fold these differ by a factor of

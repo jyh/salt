@@ -621,7 +621,7 @@ lemma S1_conj_of (k K₀ N R ν₀ : ℕ) (T : ℝ) (C0 : ℝ)
     _ = 2 * ((K₀ - 1) * N / (W k) : ℝ) * (A1 k R (W k) T) ^ k
         + 2 ^ (k + 1) * C0 * (R : ℝ) ^ 2 * (1 + Real.log R) ^ (4 * k + 2) := by ring
 
-/-! ## Port-blocker (Part A): the compat main-term lower bound
+/-! ## Port-blocker (Part A): compat main-term lower bound (closed since: `compatFrontier_holds`)
 
 Discharging the compat diagonal conjunct requires an `R`-uniform bound on the
 `s2main_lower_rel`/`lemma53` constant `C` (so that `32·C·log R ≤ B₁·D₀` holds in
@@ -779,7 +779,7 @@ theorem analyticFrontier_holds' (k₀ : ℕ) (c : ℝ) (Nc : ℕ) (hEH : EH (1 /
   · -- herr2
     exact herr2'
 
-/-! ## The capstone `EH (1/2) → bounded gaps`, modulo the Part-A port-blocker `hCompat` -/
+/-! ## Capstone modulo `hCompat` (unconditional since: `Complete.bounded_gaps_from_eh_complete`) -/
 
 /-- **M7 — bounded gaps from Elliott–Halberstam.**  Assembled from
 `analyticFrontier_holds'` via `bounded_gaps_reduces` + `win_core`, choosing the

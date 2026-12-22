@@ -26,7 +26,7 @@ the doubled-variable moment and applies **Hölder's inequality** to
 `1 − 1/(kr)`; the source OCR "`1 − 2/kr`" is a looser variant — **both**
 self-improve, see below).
 
-## Why the gain is analytic, not combinatorial (the flagged obstruction)
+## Why the gain is analytic, not combinatorial (target proved since: `HolderTwo.holder_step`)
 
 The gain lives in the **α-domain** (the exponential sum `f`), Fourier-dual to the
 **h-domain** (signatures `h`) that the `rcount` frame inhabits.  The `Ncount`/`sig`

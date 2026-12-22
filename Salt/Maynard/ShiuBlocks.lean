@@ -283,7 +283,7 @@ theorem class_bound_shiu {C L : ℝ} (hL : 0 ≤ L)
         mul_le_mul_of_nonneg_right hcore' hL
     _ = C * ((z : ℝ) / (q.totient : ℝ)) * Real.log z * L := by ring
 
-/-! ## §3  The Shiu core (analytic residual, milestone 2) and the assembly -/
+/-! ## §3  The Shiu core (closed since: `ShiuS5b.sum_tau_in_ap_le`) and the assembly -/
 
 /-- **The Shiu core** (`sum_tau_in_ap_le`, milestone 2): the divisor function
 summed over a reduced residue class `n ≡ a (q)` in `[1, z]`, for `q ≤ z^{1-1/8000}`

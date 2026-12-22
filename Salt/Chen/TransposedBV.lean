@@ -68,7 +68,7 @@ So MainEnergy transposes cleanly (`hMainEnergy_cutoff_discharge` is already stat
 instantiate at `β = blockPrimeInd N`, `X = X_sub`, `Y = M`).  Residual condition: BOTH
 `√X_sub, √M ≥ L^{A+3}`, i.e. the "medium" cut `X_sub ≥ L^{2(A+3)}`.
 
-#### (b.2) ErrSum — the e-fold — ★ DOES NOT CLOSE at the short-`α` scales ★  (THE RESIDUAL)
+#### (b.2) ErrSum — short-`α` scales (target proved since: `ChenFinal2.medium_box_price_at_op_band`)
 
 `cutoffTwist_sub_efold_blockPrimeInd` folds the imprimitive→primitive difference onto the
 **`α`-side** (the first slot): `β = blockPrimeInd N` is coprime-supported mod `d < N`, so ALL of

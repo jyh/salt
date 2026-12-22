@@ -266,7 +266,7 @@ theorem repCount_even_le_primorial :
 end Salt.Entropy.Chowla
 
 /-
-## FLAG (GB-7 pole): the ungated `hpt` at the frozen `else 0` rbound is FALSE
+## FLAG (GB-7 pole): ungated `else 0` is FALSE (gated form since: `GoldbachEnergyFinal.hpt_holds`)
 
 `W3_AE_d_of_sieve` (QuadrupleCount.lean) takes `hpt : ∀ H n, repCount … n ≤ rbound H n`
 UNGATED in `H`.  The GB-0 frozen rbound is `if Even n then C₁·(ε²H/log²H)·sTrunc2 n

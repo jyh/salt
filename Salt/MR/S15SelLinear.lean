@@ -50,7 +50,7 @@ this same point (⟦H1-ANCHOR⟧ `p8`), now clears by `449×` at its tightest **
 road pins its own floor.
 
 ⟦WHERE THIS STOPS⟧ at the register.  The compose (`logChowla2_conditional_sharp2` and its
-levered/flat descendants re-fired on `S15Sel''_L`) is the next wave; this file's job is to
+levered/flat descendants on `S15Sel''_L`) landed since (`S16FlatTerminalLinear`); this file's job:
 prove the register HOSTS the flat width, which is what ⟦H1-ANCHOR⟧'s repair is.
 -/
 

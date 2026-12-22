@@ -64,7 +64,7 @@ terminal theorem's `M ≤ 2·N`.  Resolution: apply the terminal theorem at `N' 
 `n = 2^k`, which is not prime (`2^k` even, `> 2`).  For `k ≤ 1` the pieces `(0,1]`, `(1,3]` are
 `O(1)` and fall under the crude/empty fallback.
 
-### ★ THE OPERATING-POINT BUDGET GAP (catch — see the closing flag) ★
+### ★ THE OPERATING-POINT BUDGET GAP (target `hA3_bundle` proved since in `FinA3c`) ★
 
 The task's premise "`X_box·M_piece ~ x` per box" does **NOT** hold on the WINDOW route as landed,
 because the `m`-range is priced in ONE shot (not dyadically sub-blocked in `m`, unlike the SW3

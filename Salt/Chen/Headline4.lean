@@ -271,7 +271,7 @@ theorem chen_headline_of_A3_ledger
 The F2 ledger (`hL`) is `normalized_package` (`Salt/Chen/GlueNormalized.lean`) at
 `XW = totalMass·Wz`, `mainA1 = M1 x`, `mainA2 = M2 x`, `mainA3 = M3 x`.  Its three *raw*
 hypotheses (`hrawA1`/`hrawA2`/`hrawA3`) hold by `ring` once the carriers are the ledger-normalised
-forms.  These lemmas certify exactly that regrouping, so the next session's `hrawᵢ` discharge is
+forms.  These lemmas certify that regrouping (discharged since, `chen_headline`); each `hrawᵢ` is
 `le_of_eq (by rw [...]; ring)`.
 
 `M3` is already in the raw form `log x·(T·Wy·(Fv + slack3) + R3)` (rfl), so only `M1`/`M2` — whose

@@ -63,7 +63,7 @@ through `Z₀` and through `‖ρ‖`, both of which ride polynomially in `Q`.
    of `efZeroSumM_spend_at_efHeight` verbatim. `efZeroSumM_spend_at_repulsion` is the composite:
    the campaign box's zero sum priced by one polylog constant times `y^{ceiling}`.
 
-## The residual, priced (⟦TAU-EXT-2⟧)
+## The residual, priced (⟦TAU-EXT-2⟧; closed since: `TBalTall.dh_repulsion_tall`)
 
 The tall repulsion contract itself — `dh_repulsion_tall`, the twin of `dh_repulsion_ordered` with
 `|Im ρ| ≤ 1` replaced by `|Im ρ| ≤ T` — is NOT landed here, because it is not additive: it is a

@@ -96,7 +96,7 @@ requires the retuned base — that extra tuning is what buys the delimitation.
   constant weight-sum `w_sum_three`, and the numeric `(3/2)·log 3 < 2` — is
   landed below, kernel-checked and axiom-clean.
 
-## Status of the final assembly (`three_bar`) — see the OPEN note at the end
+## Status of the final assembly (`three_bar`, proved since: `ThreeBarAsm.tripleBar_holds`)
 
 The per-slice sharp bound holds on every slice with constant `3/2`; assembling
 `three_bar : J₁₃ + J₂₃ + J₃₃ ≤ (3/2)·log 3 · I₃` from the three slice bounds needs
@@ -452,7 +452,7 @@ GIVEN `TripleBar` (the `3`-D-Fubini assembly of the landed per-slice content), t
 `L²`-mass has `2·I₃ F < J₁₃ F + J₂₃ F + J₃₃ F`. The proof is the exact `k = 3`
 analogue of the landed `no_twin_weight` — the sharp constant is sub-gate,
 `(3/2)·log 3 < 2` (`three_halves_log_three_lt_two`), and `0 < I₃ F`. This exhibits
-that once the assembly lands, `M₃ < 2`: `k = 3` is provably too small for the
+that `M₃ < 2` (assembly proved since: `ThreeBarAsm.tripleBar_holds`): `k = 3` is too small for the
 unmodified Maynard sieve to force two primes (the atlas's second delimitation,
 matching Polymath8b's `M_k ≤ (k/(k−1))·log k`). -/
 theorem no_triple_weight_of_tripleBar (h : TripleBar) :

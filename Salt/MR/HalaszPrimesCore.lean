@@ -34,7 +34,7 @@ transcribed in `docs/exploration/l11-core-freeze.md` (BINDING).  The stone ladde
   `norm_hatKernel_le` / `norm_windowKernel_le`, `integral_Ioi_inv_c_sq_le` /
   `integral_compl_Icc_inv_c_sq_le` (the quadratic tail integrals).
 
-RESIDUAL (deeper C-tier stones, to be landed next): ZFREE-RECT (the shifted rectangle is
+RESIDUAL (now landed below through `halasz_primes_pow`): ZFREE-RECT (the shifted rectangle is
 ζ-zero-free — compactness on `{Re=1}×[−M,M]` handling the pole at `1` via
 `riemannZeta_residue_one`, + the pow region at height `5T`), EDGE (the LEFT-strip Landau
 price via `near_norm_logDeriv_Zc_le`), RES (the pole residue `W(1+iu)`), POLE-ROW (the

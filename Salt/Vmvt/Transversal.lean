@@ -331,7 +331,7 @@ theorem distinctBox_le_card_mul_sum {k r : ℕ} (x y : ℕ) (e : Fin k → Fin (
     _ ≤ P.card * ∑ p ∈ P, Ncount k (k * r) 0 (transBox x e p) (transBox x e p) :=
         Ncount_union_le k (k * r) P (fun p => transBox x e p)
 
-/-! ## R2-3: the degenerate decomposition (partial — Hölder closure flagged)
+/-! ## R2-3: degenerate decomposition (Hölder target proved since: `HolderTwo.holder_step`)
 
 The degenerate box `D₂` (block not distinct) is the union over pairs `a < b` of the
 **pair-collapse boxes** `D_{a=b}` (tuples with `m(e a) = m(e b)`).  This lands the

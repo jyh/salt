@@ -83,7 +83,7 @@ pin written into its `hRHS` hypothesis, so no `y₂`-shaped socket can feed it (
 `caseAS2` (= `CofactorGrade.caseAS` with `farCStar2`), its nonnegativity, and the `E`-slot
 compose `caseAS2_absorbs_E_slot(_closes)` — ⟦V6b⟧ freeze risk (iii) cashed at the consumer.
 
-## RESIDUALS (exact, for the next wave)
+## RESIDUALS (exact; items 2–3 closed since: `CaseASocket.caseA_rhs_socket2`)
 
 1. **`ball_sup_closed_star2`** (since: `SupplyGeneric`) — was blocked by `ball_sup_supplied`'s
    pinned `hRHS` binder (`CenterSupply` :395–400).  It needed a pin-generic twin of

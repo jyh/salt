@@ -1315,7 +1315,7 @@ theorem mmuChiRate_nonprincipal {H₀ : ℝ} (hH₀ : Real.exp (Real.exp 100) + 
     ring
   rw [heq]
 
-/-! ## §5 — the composition, and the residue: the χ₀ row
+/-! ## §5 — composition and the χ₀ row (closed since: `zetaInvShallowVk_holds`)
 
 `MmuChiRate` quantifies over EVERY `χ` mod `q`, so §4 is one of two rows.  The principal row
 is stated here as its own `Prop` and the composition is recorded; what closes it is named
