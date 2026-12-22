@@ -71,12 +71,13 @@ def flip(p): return NEG if p == POS else POS
 
 
 def cut_parts(t: str) -> list:
-    """`rc.arrow_parts` with every depth-0 arrow cut, one below a quantifier too: `∃ c, 0 < c ∧ ∀ x, A x → ¬ P x` gives
+    """`rc.arrow_parts` (a `↔` is not cut) with every other depth-0 arrow cut, one below a quantifier too: `∃ c, 0 < c ∧ ∀ x, A x → ¬ P x` gives
     the premise `… A x` and the conclusion `¬ P x`. The page needs both; its LIMITS say what the cut gets wrong."""
     t = rc.strip_parens(t)
     q = rc.quantified(t)
     if q and q[0] == "∀":
         return [typ for _, _, typ in rc.parse_binders(q[1])[0] if typ] + cut_parts(q[2])
+    if len(rc.split_scoped(t, "↔")) > 1: return [t]
     parts = [p.strip() for p in rc.split_top(t, "→")]
     return parts[:-1] + cut_parts(parts[-1]) if len(parts) > 1 else [t]
 
@@ -549,7 +550,7 @@ MUTANTS = [
 
 
 def self_test() -> int:
-    errs = check_fixture(dict(FIXTURE))
+    errs = check_fixture(dict(FIXTURE)) + rc.check_arrows(cut_parts)
     if errs:
         print("SELF-TEST FAIL (clean fixture):"); [print("  " + e) for e in errs]; return 1
     print("clean fixture: %d Props + %d kind cells as expected" % (len(EXPECT), len(EXPECT_KINDS)))

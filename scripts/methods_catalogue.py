@@ -302,6 +302,7 @@ def _arrows(t: str, d, props) -> list:
     q = rc.quantified(t)
     if q and q[0] == "∀":
         return [typ for _, _, typ in rc.parse_binders(q[1])[0] if typ and _premise_like(typ, d, props)] + _arrows(q[2], d, props)
+    if len(rc.split_scoped(t, "↔")) > 1: return [t]         # `A ↔ B → P` is `A ↔ (B → P)`: it shows P under no premise
     parts = rc.split_scoped(t, "→")
     return parts[:-1] + _arrows(parts[-1], d, props) if len(parts) > 1 else [t]
 
@@ -679,7 +680,7 @@ def build(files: dict, ledgers: list, families=None, baseline=None):
                                dependents=bin(dep).count("1"), external=bin(dep & ~own).count("1"),
                                top=[(names[v], bin(anc[v]).count("1")) for v in top]))
         receipt = dict(decls=len(decls), props=len(props), audited=len(audited),
-                       edges=sum(len(s) for s in succ), with_body=sum(1 for d in decls.values() if d.proof.strip()))
+                       shadows=rc.shadowed(decls, props), edges=sum(len(s) for s in succ), with_body=sum(1 for d in decls.values() if d.proof.strip()))
         return dict(decls=decls, props=props, status=status, frame=frame, producers=producers, condp=condp, hang=hang, witness=witness, supply=supply, csome=csome,
                     results=results, fstats=fstats, receipt=receipt, audited=audited, families=list(FAMILIES),
                     free=free, free_unmatched=free_unmatched,
@@ -770,6 +771,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("")
     L.append("- **Everything item 1's LIMITS say applies** (source-level parse, no elaboration; macros/`alias`/"
              "`to_additive`/`simps` invisible; implicit binders not walked; the Prop-valued set is itself heuristic).")
+    L.append(rc.shadow_line(B["receipt"]["shadows"]))
     L.append("- **DISCHARGED is a SOURCE-LEVEL head match.** A producer's conclusion head (after ∀/→, ONE level "
              "of top-level ∧ and a leading `∀ᶠ`) must resolve to P; a producer under `∀ᶠ` shows P for large values only and is "
              "marked GUARDED; a conclusion with a top-level `↔`, `∨` or `if … then … else` produces "
@@ -1115,6 +1117,7 @@ theorem scope_ex : ∃ c : ℕ, ∀ n, 1 ≤ n → HScope c n := ⟨0, fun n _ x
 theorem condex_ex (h : HOpen) : ∃ c : ℕ, HCondEx c := ⟨0, fun x => ⟨x + 1, by omega⟩⟩
 theorem condex_at (h : HOpen) : HCondEx 0 := fun x => ⟨x + 1, by omega⟩
 theorem rhex_ex (hRH : RiemannHypothesis) : ∃ c : ℕ, HRHEx c := ⟨0, fun x => ⟨x + 1, by omega⟩⟩
+theorem loose_iffarr (n : ℕ) : n = n ↔ 1 ≤ 2 → HLoose n := by simp
 theorem loose_neg (n : ℕ) : n = n ∧ ¬ ∃ y, y < n ∧ HLoose y := ⟨rfl, fun ⟨y, h, _⟩ => by omega⟩
 theorem refutes_all : ¬ ∀ n, 1 ≤ n → HRefuted n := fun h => by obtain ⟨y, hy⟩ := h 1 le_rfl 1; omega
 theorem eqconj_holds (n : ℕ) : fxw n = n ∧ HEqConj n := ⟨rfl, fun x => ⟨x + 1, by omega⟩⟩
@@ -1389,6 +1392,8 @@ MUTANTS = [
      "end Salt.Fx", "theorem hinh_exm : ∃ c : ℕ, HInh c := ⟨0, fun x => ⟨x + 1, by omega⟩⟩\nend Salt.Fx", None),
     ("A ∃ supply under ↔: the iff made its right side", "Salt/Fx/Main.lean",
      "loose_iff (n : ℕ) : n = n ↔ True ∧ HLoose n", "loose_iff (n : ℕ) : ∃ y, y = n ∧ HLoose y", None),
+    ("A arrow under a ↔: the iff made a premise", "Salt/Fx/Main.lean", "loose_iffarr (n : ℕ) : n = n ↔ 1 ≤ 2 → HLoose n",
+     "loose_iffarr (n : ℕ) : (n = n ↔ 1 ≤ 2) → HLoose n", None),
     ("A ∃ supply under ¬: the ¬ dropped", "Salt/Fx/Main.lean", "n = n ∧ ¬ ∃ y, y < n ∧ HLoose y", "n = n ∧ ∃ y, y < n ∧ HLoose y", None),
     ("A ∃ supply: the disjunction under it made its left side", "Salt/Fx/Main.lean", "∃ y, HLoose y ∨ y = n", "∃ y, HLoose y", None),
     ("A ∃ supply: the ↔ under it made a ∧", "Salt/Fx/Main.lean", "∃ y : ℕ, y = n + 1 ↔ y = 0 ∧ HLoose y", "∃ y : ℕ, y = 0 ∧ HLoose y", None),
