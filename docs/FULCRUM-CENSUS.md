@@ -24,7 +24,7 @@
 |---|---|---|---|---|---|---|---|---|
 | 24790 | 704 | 24075 | 9199 | 13 | 271 | 40 | 380 | 84 |
 
-Per-polarity totals over the 704 Props: with F-consumers 537 · with ¬F-consumers 21 · with F-producers (any kind) 535 · with ¬F-producers (any kind) 79.
+Per-polarity totals over the 704 Props: with F-consumers 537 · with ¬F-consumers 21 · with F-producers (any kind) 535 · with ¬F-producers (any kind) 78.
 
 `neither` holds 163 GUARDED and 13 AT-SOME-PARAMETER Props with an F-consumer and no ¬F-consumer. Every theorem that gives one of them asks for more, or shows it at chosen arguments or at a parameter that the theorem picks, so they are not proved as stated; HALF-SHAPED asks for status OPEN, and no table on this page lists them.
 
@@ -99,7 +99,7 @@ A FRAME is a bundle of order relations over its own parameters; ¬P is 'the para
 
 `Salt.MR.DoorBaseFrame` (98), `Salt.MR.DoorArithFrameRho_L` (93), `Salt.MR.DoorArithFrameRho` (91), `Salt.MR.DoorArithFrame` (45), `Salt.MR.DoorBandBase_L_gk` (29), `Salt.MR.DoorBandBase_gk` (27), `Salt.MR.GRowsZeroGate'''_gk` (26), `Salt.MR.DoorBandBase` (21), `Salt.MR.GRowsZeroGate'''` (20), `Salt.Entropy.Chowla.XCeilRider` (16), `Salt.MR.CellGates` (7), `Salt.MR.DoorBandBase_L` (6), `Salt.MR.MRTBands` (6), `Salt.MR.S15Sel` (6), `Salt.MR.S15Sel_gk` (6), `Salt.MR.GRowsZeroGate''` (4), `Salt.MR.GRowsZeroGate''_L` (4), `Salt.MR.GRowsZeroGate''_L_gk` (4), `Salt.MR.GRowsZeroGate''_gk` (4), `Salt.MR.XCeilRiderAt` (4), `Salt.MR.S16BaseScaleCap_gk` (3), `Salt.TwinBar.CorrWindow` (3), `Salt.MR.GRowsZeroGate'_L_gk` (2), `Salt.MR.GRowsZeroGate'_gk` (2), `Salt.MR.GRowsZeroGate_L_gk` (2), `Salt.MR.GRowsZeroGate_gk` (2), `Salt.MR.S16BaseScaleCap96_gk` (2), `Salt.MR.GRowsZeroGate` (1), `Salt.MR.GRowsZeroGate'` (1), `Salt.MR.GRowsZeroGate'_L` (1), `Salt.MR.GRowsZeroGate_L` (1), `Salt.MR.Lemma4Datum` (1), `Salt.MR.MRTPropA3Ambient` (1), `Salt.MR.S13BandGate` (1), `Salt.MR.S13BandGate'` (1), `Salt.MR.S13BandGate'_gk` (1), `Salt.MR.S13BandGate_gk` (1), `Salt.MR.S16BaseScaleCapL_gk` (1), `Salt.MR.XCeilGateAt` (1), `Salt.TwinBar.CorrWindowStrong` (1)
 
-## ¬F-PRODUCED, NOT FULCRUM-SHAPED (74; first 74) — a ¬P is proved somewhere but nothing consumes it as a binder
+## ¬F-PRODUCED, NOT FULCRUM-SHAPED (73; first 73) — a ¬P is proved somewhere but nothing consumes it as a binder
 
 | P | status | class | F-cons | ¬F-prod (no hypothesis found/conditional/via False) | examples |
 |---|---|---|---|---|---|
@@ -125,7 +125,6 @@ A FRAME is a bundle of order relations over its own parameters; ¬P is 'the para
 | `Salt.Parity.ParityInv` | GUARDED | - | 0 | 1/2/0 | `Salt.Certs.cert_parity_gap_witness` (Salt/Certs/ParityGap.lean:97), `Salt.Certs.cert_parity_gap` (Salt/Certs/ParityGap.lean:74) +1 |
 | `Salt.Chen.ProductInWindow` | GUARDED | - | 0 | 2/0/0 | `Salt.Chen.not_productInWindow_of_above` (Salt/Chen/SwitchStrip.lean:275), `Salt.Chen.not_productInWindow_of_below` (Salt/Chen/SwitchStrip.lean:268) |
 | `Salt.Entropy.Chowla.MRTUniformityXiH` | OPEN | - | 0 | 0/0/2 | `Salt.Entropy.Chowla.contradiction_of_mrtDoorXiH` (Salt/Entropy/Chowla/ShiftFork.lean:345), `Salt.Entropy.Chowla.log_chowla_two_shell_xi_h` (Salt/Entropy/Chowla/Theorem23Shell.lean:595) |
-| `Salt.MR.BlockSmallG` | GUARDED | - | 0 | 2/0/0 | `Salt.MR.mem_UsetGChi` (Salt/MR/USetGChi.lean:110), `Salt.MR.not_blockSmallG_pred_of_mem_TsetG` (Salt/MR/TLegCover.lean:99) |
 | `Salt.MR.DoorFuseFrame_L` | OPEN | HALF | 18 | 0/0/2 | `Salt.MR.doorFuseFrame_L_gRows_kill` (Salt/MR/DoorFuseFrameKillL.lean:137), `Salt.MR.doorFuseFrame_L_hframe_false_of_hHreg` (Salt/MR/DoorFuseFrameReach.lean:246) |
 | `Salt.MR.DoorFuseFrame_L_gk` | OPEN | HALF | 29 | 0/0/2 | `Salt.MR.doorFuseFrame_L_gk_gRows_kill` (Salt/MR/DoorFuseFrameKillL.lean:148), `Salt.MR.doorFuseFrame_L_gk_hframe_false_of_hHreg` (Salt/MR/DoorFuseFrameReach.lean:258) |
 | `Salt.MR.DoorRowCarriedT0_L` | OPEN | HALF | 7 | 0/0/2 | `Salt.MR.m4_wave_closed_coprime_discharged_False_L` (Salt/MR/M4RowAssemblyLinear.lean:517), `Salt.MR.m4_wave_collapsed_False_L` (Salt/MR/M4RowAssemblyLinear.lean:3667) |
@@ -150,7 +149,7 @@ A FRAME is a bundle of order relations over its own parameters; ¬P is 'the para
 | `Salt.Entropy.Chowla.MRTUniformityXiL2Aff` | OPEN | HALF | 1 | 0/0/1 | `Salt.Entropy.Chowla.contradiction_of_mrtDoorXiL2Aff` (Salt/Entropy/Chowla/StrideFork.lean:685) |
 | `Salt.Entropy.Chowla.PmNormalized` | GUARDED | - | 9 | 1/0/0 | `Salt.Entropy.Chowla.delta1w_not_pmNormalized` (Salt/Entropy/Chowla/PinDichotomy.lean:378) |
 | `Salt.Entropy.Chowla.TwinDetecting'` | GUARDED | - | 2 | 1/0/0 | `Salt.Entropy.Chowla.slack_witness_not_twinDetecting'` (Salt/Entropy/Chowla/PinDichotomy.lean:114) |
-| `Salt.MR.BlockSmallAt` | OPEN | - | 0 | 1/0/0 | `Salt.MR.mem_UsetChi` (Salt/MR/USetChi.lean:291) |
+| `Salt.MR.BlockSmallG` | GUARDED | - | 0 | 1/0/0 | `Salt.MR.not_blockSmallG_pred_of_mem_TsetG` (Salt/MR/TLegCover.lean:99) |
 | `Salt.MR.DoorRowCarriedT0_gk` | OPEN | HALF | 6 | 0/0/1 | `Salt.MR.m4_wave_closed_coprime_discharged_False_gk` (Salt/MR/M4Collapse.lean:432) |
 | `Salt.MR.M4BlockMeanSq` | GUARDED | - | 3 | 0/0/1 | `Salt.MR.m4_door_False_of_blockMeanSq` (Salt/MR/M4BridgeCover.lean:495) |
 | `Salt.MR.M4BlockMeanSq_gk` | GUARDED | - | 3 | 0/0/1 | `Salt.MR.m4_door_False_of_blockMeanSq_gk` (Salt/MR/M4BridgeCover.lean:652) |
