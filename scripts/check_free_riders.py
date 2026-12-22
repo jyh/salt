@@ -8,7 +8,9 @@ bound first and is used in an antecedent of the body, which that gate does not s
 
 WHAT IS READ. Every tracked .lean file under Salt/ and SaltC1/, as TEXT, with check_free_constants.py's reader: each
 `theorem` and `lemma`, its statement after the first colon outside brackets. The statement is walked from the left:
-`∀` binders, antecedents, `∃` binders, and each conjunct of an `∃` body. Three shapes, for a constant v bound by an `∃`:
+`∀` binders, antecedents, `∃` binders, and each conjunct. A hypothesis written as a `∀` binder (`(h : 2 ≤ K)`) is an
+antecedent: it is known by its type, or by a name `_` or `h…` before the application of a predicate. Three shapes,
+for a constant v bound by an `∃`:
   RIDER  an antecedent in the scope of v is a plain relation with v on one side (`E ≤ v`, `v ≤ E`, `<`, `≥`, `>`), and
          names no variable bound by a `∀` after v (that is the ordinary threshold `∃ x₀, ∀ x, x₀ ≤ x → …`; a
          function-valued v is read even so, because a function can be taken large at every argument).
@@ -100,7 +102,6 @@ BASELINE = "scripts/free_riders_baseline.tsv"
 SHAPES = ("rider", "order", "rider+order", "hidden")
 CLASSES = ("free", "unread", "ordinary")
 IDENT = r"[^\W\d][\w'₀-₉]*"
-REL = re.compile(r"\s(≤|<|≥|>)\s")
 NUMBER = ("ℝ", "ℕ", "ℤ", "ℚ", "Real", "Nat", "Int", "Rat", "NNReal", "ℝ≥0")
 ASCII = (("<->", "↔"), ("->", "→"), ("/\\", "∧"), ("\\/", "∨"), (">=", "≥"), ("<=", "≤"), ("!=", "≠"))
 NUMERAL = re.compile(r"\d+(?:\.\d+)?")
@@ -134,23 +135,37 @@ def relation(text):
     return (a, b) if r in "≤<" else (b, a)
 
 
+def is_hypothesis(name, ty):
+    """Is `(name : ty)` a hypothesis and not a variable? By its type (a relation, an equation, a `≠`, a `∀`, a `¬`), or, for
+    a name `_` or `h…`, by a type that is an application of a predicate (`_ : Door R δ`)."""
+    t = fc.unparen(ty)
+    if relation(t) or equation(t) or unequal(t) or t[:1] in ("∀", "¬"):
+        return True
+    return re.match(r"_$|h", name) is not None and len(atoms(t)) > 1 and "→" not in t
+
+
 def binders(text):
-    """([(name, "fun" | "num" | "")], [relation written in the binder]) of a `∀` or `∃` binder text."""
-    out, rels, depth, start, groups, rest = [], [], 0, 0, [], []
-    for i, ch in enumerate(text):
-        if ch in fc.OPEN:
-            if depth == 0:
-                start = i
-            depth += 1
-        elif ch in fc.CLOSE:
-            depth -= 1
-            if depth == 0 and text[start] in "({":
-                groups.append(text[start + 1:i])
-        elif depth == 0:
-            rest.append(ch)
-    if not groups or re.match(r"\s*" + IDENT, "".join(rest)):
-        groups = [text]                                     # `C : ℝ`, `x ≥ x₀`, `ξ ∈ S`, `x y`
-    for g in groups:
+    """([(name, "fun" | "num" | "")], [hypothesis written in the binder]) of a `∀` or `∃` binder text: typed groups and bare
+    names in any order (`(K : ℝ) x`), and one relation or type at the end that belongs to the bare names before it."""
+    out, rels, parts, bare, i = [], [], [], "", 0
+    while i < len(text):
+        ch = text[i]
+        if ch in "({[⦃":                                    # a group: up to its closing bracket
+            depth, j = 0, i
+            while j < len(text):
+                depth += (text[j] in fc.OPEN) - (text[j] in fc.CLOSE)
+                j += 1
+                if depth == 0:
+                    break
+            parts += [text[i + 1:j - 1]] if ch in "({" else []
+            i = j
+        elif ch in ":≤<≥>∈⊆":                               # `x y : T`, `x ≥ x₀`, `ξ ∈ S`: the rest of the text
+            bare += text[i:]
+            break
+        else:
+            bare += ch
+            i += 1
+    for g in parts + ([bare] if bare.strip() else []):
         c = fc.split_top(g, ":")
         head, ty = (g, "") if c is None else (g[:c], g[c + 1:])
         m = re.match(r"^\s*(" + IDENT + r"(?:\s+" + IDENT + r")*)\s*([≤<≥>])\s*(.+)$", head, re.S)
@@ -159,6 +174,9 @@ def binders(text):
             rels += [f"{n} {m.group(2)} {m.group(3).strip()}" for n in got]
         else:
             got = re.split(r"[∈⊆]", head)[0].split()
+        if ty and got and is_hypothesis(got[0], ty):
+            rels.append(" ".join(ty.split()))
+            continue
         kind = "fun" if "→" in ty else "num" if ty.strip() in NUMBER else ""
         out += [(n, kind) for n in got if re.fullmatch(IDENT, n) and n != "_"]
     return out, rels
@@ -272,18 +290,24 @@ def corpus_props(flats):
     return table
 
 
+def head_of(text):
+    """`text` before its first quantifier outside brackets: a quantifier takes the rest of the text, so only a connective
+    that stands in here joins the whole."""
+    depth = 0
+    for i, ch in enumerate(text):
+        depth += (ch in fc.OPEN) - (ch in fc.CLOSE)
+        if depth == 0 and ch in "∀∃":
+            return text[:i]
+    return text
+
+
 def goals(text, bound=frozenset()):
     """[(a proposition the text yields, the names bound on the way)]: past `∀` and `→`, and in each conjunct."""
     t = fc.unparen(text)
     if t[:1] == "∀":
         k = fc.split_top(t, ",")
         return [] if k is None else goals(t[k + 1:], bound | {n for n, _k in binders(t[1:k])[0]})
-    depth, head = 0, t                                      # the text before the first quantifier, which takes the rest
-    for i, ch in enumerate(t):
-        depth += (ch in fc.OPEN) - (ch in fc.CLOSE)
-        if depth == 0 and ch in "∀∃":
-            head = t[:i]
-            break
+    head = head_of(t)
     if not head or fc.top_holds(head, ("↔",)):
         return []
     k = fc.split_top(head, "→")
@@ -382,7 +406,8 @@ def conjuncts(text):
 
 def walk(text, scope, exported, ants, out, beside=(), table=None):
     """Walk one proposition. scope: [(kind 'A'|'E', name, "fun" | "num" | "")] in binding order; exported: [(small,
-    large)] conjuncts beside and above, and beside: their texts; ants: [antecedent]; out: {(shape, v, antecedent)};
+    large)] conjuncts beside and above, and beside: their texts; ants: the antecedents met so far, a hypothesis written
+    in a `∀` binder among them; out: {(shape, v, antecedent)};
     table: corpus_props."""
     t = fc.unparen(text)
     ants = list(ants)
@@ -400,25 +425,18 @@ def walk(text, scope, exported, ants, out, beside=(), table=None):
                     ants.append(r)
                     judge(ants, scope, exported, t, out, beside, table)
                 continue
-            conj = fc.split_all_top(fc.unparen(t), "∧")
-            # `A ∧ B ∧ ∀ x, P ∧ Q` and `A ∧ B → C`: a quantifier or an arrow takes the rest of the text
-            parts = []
-            for i, c in enumerate(conj):
-                if c.strip().lstrip("¬ ")[:1] in ("∀", "∃"):
-                    parts.append("∧".join(conj[i:]))
-                    break
-                parts.append(c)
-            if fc.split_top(fc.unparen(t), "→") is not None and not any(p.strip().lstrip("¬ ")[:1] in ("∀", "∃") for p in parts):
-                parts = [t]
+            # `A → B ∧ ∀ x, C` is an arrow, and `A ∧ B ∧ ∀ x, P → Q` a conjunction whose last part is the quantifier's
+            arrow = fc.split_top(head_of(fc.unparen(t)), "→") is not None
+            parts = [t] if arrow else conjuncts(t)
             here = exported + [r for r in (relation(x) for x in rels + parts) if r]
             for p in parts:
-                if relation(p) is None and not p.strip().startswith("¬"):
+                if relation(p) is None:                     # `¬ (…)` ends the walk by itself; `¬ T → …` is an arrow
                     walk(p, scope, here, ants, out, [*beside, *parts], table)
             return
-        a = fc.split_top(t, "→")
+        a = fc.split_top(head_of(t), "→")
         if a is None:
-            for c in (fc.split_all_top(t, "∧") if fc.top_has(t, "∧") else []):
-                if re.search(r"[∀∃→]", c):
+            for c in (conjuncts(t) if fc.top_has(t, "∧") else []):
+                if c != t and re.search(r"[∀∃→]", c):
                     walk(c, scope, exported, ants, out, beside, table)
             return
         for c in conjuncts(t[:a]):
@@ -566,23 +584,24 @@ def read_tree(root):
     return found, dups, len(files), n_thm
 
 
-def kernel_lemma(root, ref, target):
-    """None when `ref` (`path::lemma`) is a tracked lemma whose statement holds `type_of% @target`; else what is wrong."""
+def kernel_lemma(root, ref, target, files=None):
+    """None when `ref` (`path::lemma`) is a tracked lemma whose statement is `type_of% @target`, or a conjunction with that
+    as one part; else what is wrong. files: the tracked files, when the caller has them."""
     path, _, lemma = ref.partition("::")
-    if path not in fc.tracked(root):
+    if path not in (fc.tracked(root) if files is None else files):
         return f"`{path}` is not a tracked file"
     with open(os.path.join(root, path), encoding="utf-8") as fh:
         hits = [sig for n, _l, sig in fc.theorems(fc.strip_comments(fh.read())) if n == lemma]
     if not hits:
         return f"`{path}` has no theorem `{lemma}`"
-    said = re.findall(r"type_of%\s*@?([\w.'₀-₉]+)", fc.statement(hits[0])[1] or "")
-    return None if any(x.split(".")[-1] == target for x in said) else f"`{lemma}` does not state `type_of% @{target}`"
+    said = [re.fullmatch(r"type_of%\s*@?([\w.'₀-₉]+)", fc.unparen(x)) for x in conjuncts(fc.statement(hits[0])[1] or "")]
+    return None if any(m and m.group(1).split(".")[-1] == target for m in said) else f"`{lemma}` does not state `type_of% @{target}`"
 
 
 def load_baseline(root, kernels=True):
     """-> ({key: (shape, class, line number)}, [(line number, message)]). `kernels=False` parses only: the `# kernel:`
     lemma is not looked up. The catalogues read the file that way; this gate's own run looks every lemma up."""
-    rows, bad, above = {}, [], ""
+    rows, bad, above, files = {}, [], "", set(fc.tracked(root)) if kernels else set()
     p = os.path.join(root, BASELINE)
     if not os.path.exists(p):
         return rows, [(0, f"{BASELINE} is missing")]
@@ -607,7 +626,7 @@ def load_baseline(root, kernels=True):
         if want and not (note.startswith(want) and note[len(want):].strip()):
             bad.append((i, f"class `{c[2]}` needs a `{want.strip()}` comment on the line above: {c[0]}"))
         elif c[2] == "free" and kernels:
-            wrong = kernel_lemma(root, note[len(want):].strip(), c[0].split("::")[1])
+            wrong = kernel_lemma(root, note[len(want):].strip(), c[0].split("::")[1], files)
             if wrong:
                 bad.append((i, f"{c[0]}: the `# kernel:` lemma: {wrong}"))
     return rows, bad
@@ -886,7 +905,7 @@ theorem centre_factor (X : ℝ) : ∃ t₁ : ℝ, |t₁| ≤ X ∧ (3 * (dist f 
 theorem minimiser (X : ℝ) : ∃ t₁ : ℝ, |t₁| ≤ X ∧ (∀ v : ℝ, |v| ≤ X → dist f (twist t₁) X ≤ dist f (twist v) X) ∧ (dist f (twist t₁) X ≤ 1 / 16 * g X → S t₁) := sorry
 theorem other_side (X : ℝ) : ∃ t₁ : ℝ, |t₁| ≤ X ∧ 1 ≤ dist f (twist t₁) X ∧ (dist f (twist t₁) X ≤ 1 / 16 * g X → S t₁) := sorry
 theorem either_plain : ∃ K : ℝ, 0 < K ∧ (2 ≤ K ∧ T ∨ T → P) := sorry
-theorem all_and : ∃ K : ℝ, 0 < K ∧ (T ∧ ∀ k : ℕ, T k ∧ 2 ≤ K → P) := sorry
+theorem all_and : ∃ K : ℝ, 0 < K ∧ (T ∧ (∀ k : ℕ, T k ∧ 2 ≤ K) → P) := sorry
 theorem equal (c : ℕ) : ∃ K : ℕ, 0 < K ∧ (c = K → P) := sorry
 theorem equal_inside (c : ℕ) : ∃ K : ℕ, 0 < K ∧ (Exact K c → P) := sorry
 theorem equal_call (c : ℕ) : ∃ K : ℕ, 0 < K ∧ (g K = c → P) := sorry
@@ -992,6 +1011,31 @@ def _self_test_inner():
     arm("H11 the definitions read: a structure and thirteen names of `def … : Prop`, not a `def … : ℕ`; explicit parameters only; every field",
         (sorted(table), [ps for ps, _p in table["Gate"]], [len(p) for _ps, p in table["Gate"]], len(table["Same"])),
         (["Ascii", "Before", "Exact", "Fits", "Four", "Gate", "Loop", "Off", "Past", "Same", "Swapped", "Three", "Two", "Under"], [["x₀", "c", "b"]], [3], 2))
+    def R(*texts):
+        return tuple(rider_shape(f": {x} := sorry", table)[0] for x in texts)
+    door = "0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → Door R δ → ¬ Fails R"
+    arm("W1 a bracketed binder beside a bare one, in either order: both are read",
+        R("∃ (K : ℝ) x, 0 < K ∧ (2 ≤ K → P x)", "∃ x (K : ℝ), 0 < K ∧ (2 ≤ K → P x)", "∃ (δ₀ : ℝ) R, " + door,
+          "∃ x₀ : ℝ, 0 < x₀ ∧ ∀ (x : ℝ) y, x₀ ≤ x → f x y ≤ 1", "∃ x₀ : ℝ, 0 < x₀ ∧ ∀ y (x : ℝ), x₀ ≤ x → f x y ≤ 1", "∃ x₀ : ℝ, 0 < x₀ ∧ ∀ (x : ℝ) y, x₀ ≤ y → f x y ≤ 1"),
+        ("rider", "rider", "order", None, None, None))
+    arm("W2 a bracket inside a bare binder's relation or type is no binder", (binders("y ∈ S (x + 1)"), binders("f : Fin (n + 1) → ℝ"), binders("x ≥ g (a : ℕ)")),
+        (([("y", "")], []), ([("f", "fun")], []), ([("x", "")], ["x ≥ g (a : ℕ)"])))
+    arm("W3 an arrow before the first quantifier joins the whole: what follows it is concluded and not exported",
+        R("∃ K : ℝ, 2 ≤ K → P ∧ 3 ≤ K ∧ ∀ x : ℝ, Q x", "∃ K : ℝ, 0 < K ∧ T ∧ 5 ≤ K ∧ ∀ x : ℝ, 2 ≤ K → P", "∃ K : ℝ, T ∨ T ∧ 5 ≤ K ∧ ∀ x : ℝ, 2 ≤ K → P"),
+        ("rider", None, None))
+    arm("W4 an `∃` that is a later conjunct is walked with its own binders; one under a `∨` or a `¬` is not",
+        R("A ∧ ∃ K : ℝ, 0 < K ∧ ∀ x : ℝ, 0 < x → 2 ≤ K → P x", "A ∧ ∃ (δ₀ : ℝ) (R : Reg), " + door, "A ∨ ∃ K : ℝ, 0 < K ∧ (2 ≤ K → P)",
+          "A ∧ ¬ ∃ K : ℝ, 0 < K ∧ (2 ≤ K → P)"), ("rider", "order", None, None))
+    arm("W5 a hypothesis written as a binder is an antecedent, by its type or by its name, and a variable is not",
+        R("∃ K : ℝ, 0 < K ∧ ∀ (h : 2 ≤ K), P", "∃ K : ℝ, 0 < K ∧ ∀ (big : 2 ≤ K), P", "∃ K : ℝ, 0 < K ∧ ∀ (big : ∀ k : ℕ, 2 ≤ K), P",
+          "∃ (δ₀ : ℝ) (R : Reg), 0 < δ₀ ∧ ∀ (δ : ℝ) (_ : 0 < δ) (_ : δ ≤ δ₀) (_ : Door R δ), ¬ Fails R",
+          "∃ (δ₀ : ℝ) (R : Reg), 0 < δ₀ ∧ ∀ (δ : ℝ) (hδ : δ ≤ δ₀) (hD : Door R δ), ¬ Fails R",
+          "∃ x₀ : ℝ, 0 < x₀ ∧ ∀ (h : ℝ) (hh : x₀ ≤ h), f h ≤ 1", "∃ x₀ : ℝ, 0 < x₀ ∧ ∀ (h : ℕ → ℝ) (n : ℕ), x₀ ≤ h n → T h",
+          "∃ x₀ : ℝ, 0 < x₀ ∧ ∀ (v : Vec 3), x₀ ≤ size v → T v", "∃ x₀ : ℝ, 0 < x₀ ∧ ∀ (h : Vec 3 → ℝ), x₀ ≤ size h → T h"),
+        ("rider", "rider", "hidden", "order", "order", None, None, None, None))
+    arm("W7 an antecedent that begins with `¬` is an antecedent, and what follows its arrow is walked",
+        R("∃ K : ℝ, ¬ T → 2 ≤ K → P", "A ∧ ∀ x : ℝ, ∃ K : ℝ, 0 < K ∧ (¬ T x → 2 ≤ K → P)", "∃ K : ℝ, T ∧ ¬ (T → 2 ≤ K → P)"), ("rider", "rider", None))
+    arm("W6 a bound written as a binder of the `∃` is exported", R("∃ (K : ℝ) (_ : 5 ≤ K), T ∧ (2 ≤ K → P)", "∃ (K : ℝ) (_ : 0 < K), T ∧ (2 ≤ K → P)"), (None, "rider"))
     why = rider_shape(": ∃ x₀ : ℕ, 0 < x₀ ∧ (Two x₀ 3 → P) := sorry", table)[1]
     arm("H12 the reason names the constant, the relation found and the definitions gone through",
         (why, rider_shape(": ∃ K : ℕ, 0 < K ∧ (Exact K 3 → P) := sorry", table)[1]),
@@ -1035,6 +1079,10 @@ def _self_test_inner():
         arm("G7 a `# kernel:` lemma that is absent, in an untracked file, or about another statement: BAD-BASELINE",
             tuple(run([f"# kernel: {x}", A, B, W, C]) for x in ("Salt/Wit.lean::gone", "Salt/Nofile.lean::a_isFree", "Salt/Wit.lean::other")),
             (["BAD-BASELINE"],) * 3)
+        put(wit, "theorem a_isFree : type_of% @Ns.a := sorry\ntheorem other : type_of% @Ns.b := sorry\ntheorem idle : type_of% @Ns.a → True := sorry\n"
+                 "theorem either : type_of% @Ns.a ∨ True := sorry\ntheorem pair : type_of% @Ns.b ∧ type_of% @Ns.a := sorry\n")
+        arm("G14 a `# kernel:` lemma that only assumes the type, or states it under a `∨`, proves nothing; one conjunct of two does",
+            tuple(run([f"# kernel: Salt/Wit.lean::{x}", A, B, W, C]) for x in ("idle", "either", "pair")), (["BAD-BASELINE"], ["BAD-BASELINE"], []))
         arm("G8 a comment vouches for ONE line: the next line needs its own", 
             (run([K, A, "Salt/Fx.lean::b\trider\tfree", W, C]), run([K, A, W, C, "Salt/Fx.lean::b\trider\tordinary"])), (["BAD-BASELINE"],) * 2)
         put(base, "# kernel: Salt/Wit.lean::gone\n" + A + "\n# x\nSalt/Fx.lean::b\trider\tordinary\n")
