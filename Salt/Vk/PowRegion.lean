@@ -339,7 +339,7 @@ theorem zeta_zero_free_pow_core {K t₀ : ℝ} (hK : 1 ≤ K) (ht₀ : 3 ≤ t�
     le_trans hwidth (by linarith [hreg])
   linarith [hfin]
 
-/-! ## THE POWER ZERO-FREE REGION (conditional on the VK growth `zeta_growth_pow`) -/
+/-! ## THE POWER ZERO-FREE REGION (from the VK growth; `zeta_growth_pow` proves it since) -/
 
 /-- **The power zero-free region, emitted from the VK growth.**  GIVEN the Vinogradov–Korobov strip
 growth `zeta_growth_pow` (`ZetaGrowthPow`), there are a `c > 0` and a threshold `T₀` such that

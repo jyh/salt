@@ -27,7 +27,7 @@ C3 · E2′ · E2″ · C4 take it as a FIRST binder `(hW : FlatDoorEpsFamilyW)`
 it; every name here is at the three axioms, and the file is imported by `Salt/MR/All.lean` under
 `#audit_axioms`.  ⚖️ THE DISCHARGE OBLIGATION (fleet law `feedback_no_hypotheses`: a final theorem
 carries no named external hypothesis): RUNG 2 IS THE ONE THEOREM `: FlatDoorEpsFamilyW` THAT
-INHABITS IT; until it lands every reader is CONDITIONAL and NONE is a final theorem — no consumer
+INHABITS IT (landed since: `flatDoorEpsFamilyW_holds`); a reader stays CONDITIONAL — no consumer
 on the road to a terminal may carry `hW`.  Exactly five statements moved (W and its four readers);
 the transition guard's DIFFERS set is the receipt.)
 

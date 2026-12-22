@@ -348,8 +348,8 @@ theorem s2_tail_ledger {Lx X Csup : ℝ} (hL : 1 < Lx) (hX : 0 ≤ X) (hC : 0 �
         field_simp
 
 /-- **S2' head composition** (`contour_A13_A14`, GHS §2.3 (2.7)→(2.8), hat-kernel
-analog), CONDITIONAL on the K4' Plancherel leg (`dirichlet_plancherel` — the
-NAMED RESIDUAL of wave I-1; mathlib-absent contour, route in `HalaszKernel`'s
+analog), CONDITIONAL on the K4' Plancherel leg (`dirichlet_plancherel`, once the
+NAMED RESIDUAL of wave I-1, proved since in `HalaszContour`; route in `HalaszKernel`'s
 docstring).  Given the weighted Cauchy–Schwarz bound of the cross integral by the
 two Plancherel factors (`hCS`, consuming K4'), and the diagonal domination of each
 Plancherel factor by a Λ-window sum (`hDiagA`/`hDiagB`, via `lambdaLin_window_bound`),
