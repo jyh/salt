@@ -637,8 +637,8 @@ inequality.  `sign_split_fifth` restates the content against the window's own ma
 `Z = Σ 1/n` — each class carries at least `Z/5` — and the constant `5` is what this
 route yields, not a sharpness claim.
 
-SCOPE, SAID OUT LOUD.  Log-weighted, at the single `ε` the spine fixes, at ONE regime,
-conditional on the door.  It is a non-degeneracy bound: neither sign class is
+SCOPE, SAID OUT LOUD.  Log-weighted, given the two-point bound at the regime; ONE regime and
+the door: `sign_split_door_only`.  It is a non-degeneracy bound: neither sign class is
 asymptotically empty in the harmonic weighting on that window.  No statement is made or
 moved about Chowla's conjecture, about the supply of the door, or about twins. -/
 #audit_axioms Salt.Entropy.Chowla.agreeMass_add_disagreeMass

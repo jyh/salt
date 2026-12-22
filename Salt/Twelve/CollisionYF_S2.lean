@@ -56,7 +56,7 @@ the rung's open analytic question (design §"open design questions (c)").  This
 node therefore lands the full free-`(D,W')` infrastructure and isolates
 `S2InnerBoundQ (yF R W' F)` as the single remaining hypothesis (mirroring the
 codebase's conditional-atom architecture: `S1InnerBound`, `S2InnerControlled`,
-`PhiUpperAtom`, `WindowPNT`, `EHall`).  It is proved nowhere:
+`PhiUpperAtom`, `WindowPNT`, `EHall`).  It is proved nowhere: at `Fstar1`,
 `s2_collision_floor` closes the use by `S2InnerBoundQC`, with `(p − 2)⁻²` and a constant. -/
 
 open Finset

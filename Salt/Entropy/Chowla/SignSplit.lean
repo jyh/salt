@@ -37,8 +37,8 @@ the spine's witnessed regime through `log_chowla_two_door_only_xi`, and
 `regime_logOmega_ge` — the in-leaf re-derivation of `129 ≤ log ω` from `hωbig` — makes
 the floor positive (`sign_split_pos`) rather than vacuous.
 
-Scope: log-weighted, at the single `ε` the spine fixes, at one regime, conditional on
-the door.
+Scope: log-weighted, at a regime's own `ε`, given the two-point bound there;
+`sign_split_door_only` alone picks its regime and is conditional on the door.
 -/
 
 open scoped BigOperators
