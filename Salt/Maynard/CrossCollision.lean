@@ -45,9 +45,9 @@ bound `|collision form| ≤ (c k²/D₀) · (y-side)`, which controls the sign
 issue and makes the collision term genuinely lower-order. That bound needs
 the per-prime tensor structure of the collision constraint (a shared prime
 `p > D₀` in two coordinates) and is **not** proved here: it is the `Prop`
-`CrossCollisionControlled`, proved since for product weights at `12k² ≤ D₀ k`
-(`crossCollisionControlled_holds`, `CollisionQuant`). The sign hypothesis of
-`crossCollision_le` stays a hypothesis. Everything else in this file is unconditional.
+`CrossCollisionControlled`, proved since at `12k² ≤ D₀ k` for product weights `∏ f₀(rᵢ)`, `f₀` in
+`[0, 1]` and decreasing along divisibility (`crossCollisionControlled_holds`, `CollisionQuant`).
+The sign hypothesis of `crossCollision_le` stays one. Everything else here is unconditional.
 -/
 
 open Finset
@@ -163,9 +163,9 @@ one-sided "drop the collision correction" bound the caller (N4.3) needs
 for its S₁ upper bound.
 
 The hypothesis `hcoll : 0 ≤ s1CollisionForm` is not proved (the form is signed).
-The bound used instead is the quantitative one, `CrossCollisionControlled`,
-proved for product weights at `W' = W k` and `12k² ≤ D₀ k`
-(`crossCollisionControlled_holds`, `CollisionQuant`). -/
+The bound used instead is the quantitative one, `CrossCollisionControlled`, proved for product
+weights `∏ f₀(rᵢ)`, `f₀` in `[0, 1]` and decreasing along divisibility, at `W' = W k` and
+`12k² ≤ D₀ k` (`crossCollisionControlled_holds`, `CollisionQuant`). -/
 theorem crossCollision_le (k R W : ℕ) (y : (Fin k → ℕ) → ℝ)
     (hy : ∀ r, r ∉ kSieveIndex k R W → y r = 0)
     (hcoll : 0 ≤ s1CollisionForm k R W y) :
