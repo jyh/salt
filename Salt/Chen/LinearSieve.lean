@@ -92,8 +92,8 @@ The proof is the Nathanson/Rosser combinatorial-chain induction:
 **FLAG (floor B, honest).** The main-term comparison (layer (3), BJS Prop 13 /
 Lemma 11 — the `Tₙ` chain induction that couples the analytic `fₙ`/`h`/`H` bounds
 to the prime sums through hypothesis (4)) is a **named hypothesis** here, not
-discharged.  Discharging it is the remaining analytic heart of C1c (a follow-up:
-the Buchstab decomposition (2) + the `τₙ` bookkeeping (3)/(4)).  Everything else —
+discharged.  It was the analytic heart of C1c, and landed later in the chain
+`hmain_upper`/`hmain_lower` → `bjs_theorem6_windowed_upper`/`_lower`.  Everything else —
 the full Rosser combinatorics (layers 1+2) and the assembly (5) — is proved.
 -/
 

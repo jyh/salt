@@ -26,7 +26,7 @@ Goldbach mirror at the OUTER DYADIC ANNULUS axis.
 * §2 the interface pins — `gold_hSum_at_op`'s conclusion is byte-for-byte the `hSum` slot of
   `gold_hBVblocksW_discharge'` (deliverable 3's landed half); the LIVE-branch obligation is pinned.
 
-## THE z-BOUND BLOCKER (the LIVE branch — STOP-AND-FLAGGED; see docs/blueprints/flags.md)
+## THE z-BOUND BLOCKER (the LIVE branch — flagged here, resolved since by `D0Win2.lean`)
 
 The LIVE branch must invoke `gold_box_price_engine_at_live_annulus` (D0Win §3), whose hypothesis
 `hz : (z : ℝ) ≤ (goldCut Ne (ka+1) : ℝ) ^ (1/8)` is the per-annulus z-bound feeding
@@ -42,7 +42,7 @@ single global scale by per-annulus scales `goldCut ≤ N/2`, while `z ≈ N^{1/8
 `z^8 > N/2 ≥ goldCut` mismatch is structural, and live boxes provably exist (boxes with
 `2^{k'} > opY N / 2` in the boundary), so the DEAD branch does not cover them.  The honest live-box
 floor is `goldCut N (ka+1) > z·(opY N)²/4`, which forces `z ≲ N^{2/21}` for the 7/16 floor to hold;
-`opZ N = N^{1/8}` overshoots by `N^{5/168}`.  Resolution is design-tier (a smaller sifting level, or
+`opZ N = N^{1/8}` overshoots by `N^{5/168}`.  Resolution: design-tier (a smaller sifting level, or
 a z-dependent D0-window floor) — recorded in `flags.md`, NOT fudged here.
 
 Only `[propext, Classical.choice, Quot.sound]` are used; no `native_decide`, no new axioms.
@@ -83,7 +83,7 @@ Two disciplined checks recording the exact downstream interface:
 * `gold_hSum_at_op`'s conclusion is byte-for-byte the `hSum` slot of
   `gold_hBVblocksW_discharge'` (compare `Agg.lean:93-101` with `PDiag.lean:552-559`) — deliverable
   3's landed half; the CONCRETE `Price`/`PsymK`/`PlowK` bounds (`hbox`/`hsym`/`hlow`,
-  `Agg.lean:84-88`) it consumes are the LIVE per-box prices, hence blocked by the z-bound above. -/
+  `Agg.lean:84-88`) it consumes are the LIVE per-box prices, blocked here by the z-bound above. -/
 
 section InterfacePins
 

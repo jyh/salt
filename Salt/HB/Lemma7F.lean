@@ -74,9 +74,9 @@ tail.  The `m`-general form is *not* attempted here.
       |log F − (log log z − log(ηL) + γ₀)| ≤ Ecorr + Eseg + Etail + 500(1 + 2 log η)/η,
 
   with `hm1` collapsing the socket's multiplicity.  Three inputs ride as **named binders with
-  explicit bounds** (never as silent `O(·)`s): `hcorr` (HB's step 1 — blocked on the corpus
-  having no infinite-Euler-product `F`; the prime-power half of it is `mertensB`'s business),
-  `hseg` (the coprime half — Mertens' second theorem, mechanical Finset bookkeeping), and
+  explicit bounds** (never as silent `O(·)`s): `hcorr` (HB's step 1 — the corpus had no
+  infinite-Euler-product `F` then; since: `hbF` and `hb_hcorr_closed`, `Lemma7Prod.lean`),
+  `hseg` (the coprime half — Mertens' second theorem; since: `hb_hseg_closed`), and
   `htail` (W2's socket, carried verbatim by design).  See `docs/blueprints/flags.md`.
 -/
 

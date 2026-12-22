@@ -542,7 +542,7 @@ instantiation lands on the branch that has a producer.  The L¹ form stays as th
 
 ⛔ **WHAT IS NOT CLAIMED: that the L¹ branch is DEAD.**  A deliberate interface awaiting a producer
 and an abandoned one look identical to a census — that is the standing dead-branch caveat, and
-which of the two this is is not a worker-tier call.  **Measured here is only: consumed many times,
+which of the two this is is not a worker-tier call.  **Measured here, then: consumed many times,
 produced zero times, no `L² ⇒ L¹` adapter.** -/
 
 /-- **The MRT floors at the `_sq` (L²) head.**  Twin of `budget_head_at_mrt_floors` fired at

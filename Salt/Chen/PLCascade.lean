@@ -287,8 +287,8 @@ bound `fseq_le` gives a contracting **majorant** sequence: `c m := 2e²·(99/100
 dominates `fseq (2m) s` (via `fseq_le`) and satisfies `c (m+1) = (99/100)²·c m` — a genuine
 certified two-level contraction with ratio `(99/100)² = 0.9801 < 1`.  `geom_tail_majorant` then
 yields a real, sorry-free geometric tail bound on the even sub-sequence — the full pipeline
-demonstrated with a certified contraction.  (The load-bearing `r ≈ 0.5224` is the flagged
-C1cσ debt; this shows the *machinery* is sound and composes.) -/
+demonstrated with a certified contraction.  (The load-bearing `r ≈ 0.5224` was the C1cσ
+debt; `massSum_le_A2_final` closed it by another route; this shows the *machinery* composes.) -/
 
 /-- The crude majorant dominates the even sub-sequence: `fseq (2m) s ≤ 2e²·(99/100)^{2m−1}·hbar s`
 for `m ≥ 1` (the `fseq_le` per-level bound at level `2m = (2m−1)+1`). -/

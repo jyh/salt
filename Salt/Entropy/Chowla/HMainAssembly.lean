@@ -98,8 +98,8 @@ to the single error budget `hbudget`.  With the explicit main term
 residual `hmain` is discharged FREE by the reverse triangle inequality
 (`|MAIN| = SP·H·|X|` and `|MAIN| − |∫F − MAIN| ≤ |∫F|`), so `hseed + hbudget` compose
 through `hreduce_close` into the target.  `hbudget` is the honest W3E-FINAL
-obligation (its discharge is blocked by the `fBridgeF` gate off-by-one; see the
-module note). -/
+obligation (once blocked by the `fBridgeF` gate off-by-one, see the module note;
+since: `hbudget_holds`, `HBudget`). -/
 theorem hreduce_holds (eps : ℚ) (H : ℕ) {x ω : ℕ}
     (hseed : (eps : ℝ) / 2 ≤ |∫ n, (ArithmeticFunction.liouville n : ℝ)
               * (ArithmeticFunction.liouville (n + 1) : ℝ) ∂(logMeasure x ω)|)

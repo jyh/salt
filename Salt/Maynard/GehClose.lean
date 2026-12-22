@@ -22,7 +22,7 @@ composition of theorems already kernel-checked in the corpus.
 
     GEH_min (3999/4000)  +  the named obligations  +  WindowPNT  ⟹  gaps ≤ 12.
 
-The named obligations, each undischarged in-corpus and each priced:
+The named obligations, each undischarged when this closed, and each priced:
 
 * `hdom` — the Type-II block domination (the AP–Vaughan dyadic reduction of the
   bilinear `vP3` to a `GEH_min` form).  Blocked on an **n-dyadic combinator
@@ -33,9 +33,9 @@ The named obligations, each undischarged in-corpus and each priced:
   halves need smooth-AP equidistribution (Abel over `log (n/d)` → the interval
   residue count `#{m ≤ M : m ≡ b (q')} = M/q' + O(1)`); the mid halves need the
   same re-plumb.  Partial machinery landed in `GehTypeI`/`GehTail`.
-* `PpLevel (3999/4000)` — the prime-power-in-AP counting weight.  Blocked on
-  root-counting mod `q` (the number of roots of `X^k ≡ a (mod q)`), absent from
-  mathlib (halt #1 below).  Est 200–300k.
+* `PpLevel (3999/4000)` — the prime-power-in-AP counting weight.  Blocked then
+  on root-counting mod `q` (the roots of `X^k ≡ a (mod q)`), absent from mathlib
+  (halt #1 below); discharged since by `ppLevel_holds` (`PpAssembly`).
 * the `hSW : SWAt β M` slot is fed, in full, by `SmallQTypeII` (the small-modulus
   Siegel–Walfisz supplier); its steps 2–4 remain flagged.  Est 300–500k.
 

@@ -3755,8 +3755,8 @@ Given `MRTShortSegmentSplitting` and the minimality of `t₁`, the far arm's bou
 already-landed pieces: the splitting supplies the `f`-free sum's lower bound, and
 `mrtA4ii_far_of_cos_average` turns it into a bound on `𝔻(f·g_𝒥, costwist t)²`.
 
-⇒ **the remaining analytic debt of A.4(ii)'s mid range is EXACTLY `MRTShortSegmentSplitting`**
-(the large-`|t−t₁|` branch, Erdős–Turán + VK, is a separate case and untouched here). -/
+⇒ **the analytic debt of A.4(ii)'s mid range was EXACTLY `MRTShortSegmentSplitting`** (proved
+since: `mrtShortSegmentSplitting_holds`; the large-`|t−t₁|` branch is a separate case). -/
 theorem mrtA4ii_far_of_named_splitting (hsplit : MRTShortSegmentSplitting)
     (f : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (𝒥 : Finset ℕ) (X t t₁ ε : ℝ)
     (hf : ∀ n, ‖f n‖ ≤ 1) (hε : 0 < ε) (hXe : Real.exp 1 ≤ X)

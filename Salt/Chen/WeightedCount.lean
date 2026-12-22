@@ -51,9 +51,9 @@ honest `0.363084`).
   by the c̄-weighted double sum `weightedPairSum` plus the `|pairSet|/log L₀`
   remainder.  This is the exact input the two Abel passes consume.
 
-The remaining analytic core — the two BJS-Lemma-20 Abel passes (steps 3–5) and the
+The analytic core left here — the two BJS-Lemma-20 Abel passes (steps 3–5) and the
 `t = N^τ` change of variables evaluating the double integral to `c̄/log N`
-(step 6) — is flagged (see `docs/blueprints/flags.md`, CNT2).
+(step 6) — landed since for the sharp sum: `weightedPairSum'_le_cbar` (`CountFinal`).
 
 No `sorry`, no `native_decide`, no new axioms.
 
