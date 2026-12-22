@@ -78,11 +78,6 @@ lemma primorial_sqf' (D : ℕ) : Squarefree (primorial D) := by
   unfold primorial
   exact prod_primes_sqf' (fun p hp => (Finset.mem_filter.mp hp).2)
 
-/-- `0 < primorial D`: a product of primes (`Finset.prod_pos`). -/
-lemma primorial_pos'' (D : ℕ) : 0 < primorial D := by
-  unfold primorial
-  exact Finset.prod_pos (fun p hp => (Finset.mem_filter.mp hp).2.pos)
-
 /-- Each of the five shifts `h_i ≤ 19` is below `Dfin = 10¹⁸` (`hSeq_five_zero` …
 `hSeq_five_four`, by cases on `i`). -/
 private lemma hSeq_lt_Dfin (i : Fin 5) : hSeq 5 i < Dfin := by

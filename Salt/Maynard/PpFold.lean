@@ -151,14 +151,6 @@ lemma card_sq_residues_le {q : ℕ} (hq : 1 ≤ q) {a : ℕ} (ha : Nat.Coprime a
         exact_mod_cast hcard
     _ ≤ (2 : ℝ) ^ (q.primeFactors.card + 1) := by exact_mod_cast hunits
 
-/-- `(Nat.sqrt x : ℝ) ≤ Real.sqrt x`. -/
-lemma natSqrt_le_realSqrt (x : ℕ) : (Nat.sqrt x : ℝ) ≤ Real.sqrt x := by
-  rw [show (Nat.sqrt x : ℝ) = Real.sqrt ((Nat.sqrt x : ℝ) ^ 2) from
-    (Real.sqrt_sq (by positivity)).symm]
-  apply Real.sqrt_le_sqrt
-  have h : (Nat.sqrt x) ^ 2 ≤ x := Nat.sqrt_le' x
-  exact_mod_cast h
-
 /-- **The prime-square residue-class count.** For `q ≥ 1` and a reduced residue `a`
 (`Coprime a q`, `a < q`), the number of primes `p ≤ √x` with `p² ≡ a (mod q)` is
 `≤ 2^{ω(q)+1}·(√x/q + 1)`. Fibers `{p : p² ≡ a}` over the `≤ 2^{ω(q)+1}` root
@@ -212,7 +204,7 @@ lemma card_primeSq_class_le {x q a : ℕ} (hq : 1 ≤ q) (ha : Nat.Coprime a q) 
     _ ≤ 2 ^ (q.primeFactors.card + 1) * (Real.sqrt x / q + 1) := by
         apply mul_le_mul_of_nonneg_left ?_ (by positivity)
         gcongr
-        exact natSqrt_le_realSqrt x
+        exact Real.nat_sqrt_le_real_sqrt (a := x)
 
 /-- **Per-reduced-class bound.** For `q ≥ 1` and a reduced residue `a`, the residue
 class sum of `pp2Term` is `≤ 2^{ω(q)}·(√x/q + 1)`. Rewrites the sum as

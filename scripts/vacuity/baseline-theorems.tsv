@@ -411,7 +411,6 @@ tyHash	name
 1289670737	Salt.BrunLower.expNat_prod_le
 483812196	Salt.BrunLower.exp_minLevel_ge
 1759100616	Salt.BrunLower.exp_mul_le_max_mul
-1660769710	Salt.BrunLower.exp_quad_lower
 2997806189	Salt.BrunLower.forcing
 370280102	Salt.BrunLower.geom_Icc_le
 3300024168	Salt.BrunLower.hMert_twin
@@ -3671,7 +3670,6 @@ tyHash	name
 1859105236	Salt.HB.ert2_mertens_cap
 2158350448	Salt.HB.ert2_np2_odd
 2216225855	Salt.HB.ert2_odd_mul
-3171598377	Salt.HB.ert2_odd_of_dvd
 817033496	Salt.HB.ert2_one_le_K
 1029125681	Salt.HB.ert2_pp_prime_dvd
 983018486	Salt.HB.ert2_pplus_packet
@@ -13527,7 +13525,6 @@ tyHash	name
 2315557583	Salt.Weil.forall_norm_le_of_powerSum_bound
 3799368198	Salt.Weil.fourierCoeff_majorantCircle
 273635220	Salt.Weil.galoisField_algebraMap_trace_eq_sum_pow
-2078050731	Salt.Weil.galoisField_card
 3362032984	Salt.Weil.galoisField_frobenius_orbit_isRoot
 2702165738	Salt.Weil.galoisField_frobenius_pow_mem_rootSet
 4114040435	Salt.Weil.galoisField_isIntegral
