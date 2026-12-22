@@ -113,9 +113,10 @@ DELTA_LIMITS = ("DELTA LIMITS: REV is taken as given, so it must be the merge-ba
                 "side's edits count as this pull request's); REV is read in a temporary worktree, and a REV git cannot "
                 "read or check out is NO VERDICT (rc 3), never green; a citing file renamed between REV and HEAD is "
                 "followed only where `git diff -M` pairs it (a rename it misses reds that file's stale rows); a row the "
-                "pull request re-worded is paired with a row at REV left over in the same (citing file, locator, N), in "
-                "file order, so a stale cite deleted and another written to the same locator in one citing file reads "
-                "as the same row; NAME OTHER on lines the pull request wrote is printed and never red; a wrong re-key "
+                "pull request re-worded is paired with a row at REV left over in the same (citing file, locator, N), a "
+                "stale one with a stale one first (so are verbatim twins whose number changed), so a stale cite deleted "
+                "and another written to the same locator in one citing file reads as the same row; the root must be the "
+                "work tree's top level (else rc 3); NAME OTHER on lines the pull request wrote is printed and never red; a wrong re-key "
                 "onto a non-blank line reads HOLDS (C is the re-key) and only that NAME list can show it; a range "
                 "(File.lean:N-M) is reported at the head and never compared, so one that a pull request leaves stale does "
                 "not red it; a run that is killed leaves its temporary worktree registered (git worktree prune)")
@@ -436,38 +437,47 @@ def run(root, verbose=False, out=print):
 
 # ------------------------------------------------------------------------------------------------ the delta
 def keyed(root, res, renamed=None):
-    """[(key, row)] in the report's order. key = (citing file, the citing line's text, locator, N, ordinal among equal
-    keys); RENAMED maps a citing path at REV to its path at HEAD."""
-    seen, out, text = collections.Counter(), [], {}
+    """[(key, row)] in the report's order. key = (citing file, the citing line's text, locator, N); equal keys keep their
+    order, which is the ordinal `pair` reads. RENAMED maps a citing path at REV to its path at HEAD."""
+    out, text = [], {}
     for d in res:
         if d["citing"] not in text:
             with open(os.path.join(root, d["citing"]), encoding="utf-8", errors="replace") as fh:
                 text[d["citing"]] = fh.read().split("\n")
-        k = ((renamed or {}).get(d["citing"], d["citing"]), text[d["citing"]][d["ln"] - 1].strip(), d["loc"], d["n"])
-        seen[k] += 1
-        out.append((k + (seen[k],), d))
+        out.append((((renamed or {}).get(d["citing"], d["citing"]), text[d["citing"]][d["ln"] - 1].strip(), d["loc"],
+                     d["n"]), d))
     return out
 
 
 def pair(head, base):
-    """For each HEAD row (by index), its row at REV or None: first by the full key, then the rows left on both sides in
-    file order within (citing file, locator, N)."""
-    bkey = {k: d for k, d in base}
-    part, used, left = {}, set(), []
-    for i, (k, _) in enumerate(head):
-        if k in bkey:
-            part[i] = bkey[k]
-            used.add(k)
-        else:
-            left.append(i)
-    rest = collections.defaultdict(list)
-    for k, d in base:
-        if k not in used:
-            rest[(k[0], k[2], k[3])].append(d)
-    for i in left:
-        k = head[i][0]
-        q = rest.get((k[0], k[2], k[3]))
-        part[i] = q.pop(0) if q else None
+    """For each HEAD row (by index), its row at REV or None. Two stages: the rows of one key (citing file, text, locator,
+    N), then the rows left on both sides within (citing file, locator, N). In the first, where both sides have as many
+    rows, each is paired by its ordinal. Everywhere else an ordinal names no row (a twin was re-worded, written or
+    deleted), so a stale row is paired with a stale row first, and what is left in file order."""
+    part = {i: None for i in range(len(head))}
+
+    def stage(key, ordinals):
+        H, B = collections.defaultdict(list), collections.defaultdict(list)
+        for i in hleft:
+            H[key(head[i][0])].append(i)
+        for j in bleft:
+            B[key(base[j][0])].append(j)
+        for k, hs in H.items():
+            bs = B.get(k, [])
+            if ordinals and len(hs) == len(bs):
+                got = list(zip(hs, bs))
+            else:
+                st = list(zip([i for i in hs if head[i][1]["cls"] in STALE], [j for j in bs if base[j][1]["cls"] in STALE]))
+                a, b = {i for i, _ in st}, {j for _, j in st}
+                got = st + list(zip([i for i in hs if i not in a], [j for j in bs if j not in b]))
+            for i, j in got:
+                part[i] = base[j][1]
+                hleft.remove(i)
+                bleft.remove(j)
+
+    hleft, bleft = list(range(len(head))), list(range(len(base)))
+    stage(lambda k: k, True)
+    stage(lambda k: (k[0], k[2], k[3]), False)
     return part
 
 
@@ -496,6 +506,9 @@ def delta(root, rev, verbose=False, out=print, got=None):
         out(DELTA_LIMITS)
         return 3
 
+    top = git(root, "rev-parse", "--show-toplevel").stdout.decode("utf-8", "replace").strip()
+    if not top or os.path.realpath(top) != os.path.realpath(root):          # the head would be read here, REV at the top
+        return no_verdict("the root is not the top level of a git work tree, so the two reads would be of two trees")
     p = git(root, "rev-parse", "--verify", "--quiet", rev + "^{commit}")
     if p.returncode:
         return no_verdict("not a commit git can read here")
@@ -1055,6 +1068,47 @@ def _self_test_inner():
               f"{head3.get(('S.lean', 6, 1), {}).get('cls')}); against the pre-merge base c1 it reads new (rc {rc4})",
               rc3 == 0 and head3.get(("S.lean", 6, 1), {}).get("cls") == "DRIFTED" and not new3
               and rc4 == 1 and list(new4) == [("S.lean", 6, 1)])
+        # reader-gemini, 2026-12-22 (MED-1): where the number of verbatim twins changes, an ordinal no longer names a row.
+        g("checkout", "-q", "-b", "tw1", c1)
+        put("T.lean", ["-- twin Y.lean:2, re-worded by the pull request", "-- twin Y.lean:2"])
+        commit("tw1: the first of two verbatim twins, which holds, is re-worded")
+        rc9, _, _, head9, new9 = drive(c1)
+        check(f"a re-worded twin that holds does not red the untouched twin that was stale (rc {rc9}, T.lean:1 "
+              f"{head9.get(('T.lean', 1, 2), {}).get('cls')}, T.lean:2 {head9.get(('T.lean', 2, 2), {}).get('cls')}, new "
+              f"{len(new9)})", rc9 == 0 and not new9 and head9.get(("T.lean", 2, 2), {}).get("cls") == "BORN-BLANK")
+        g("checkout", "-q", "-b", "tw2", c1)
+        put("Y.lean", Y[:1] + [""] + Y[1:])
+        put("T.lean", ["-- the second twin, re-worded by the pull request, Y.lean:2"])
+        commit("tw2: y_one's blank line is back; the twin that held is deleted, the stale one is re-worded")
+        rc10, _, _, head10, new10 = drive(c1)
+        check(f"a stale row that is re-worded, beside a deleted row that held, is not new (rc {rc10}, T.lean:1 "
+              f"{head10.get(('T.lean', 1, 2), {}).get('cls')}, new {len(new10)})", rc10 == 0 and not new10
+              and head10.get(("T.lean", 1, 2), {}).get("cls") == "BORN-BLANK")
+        g("checkout", "-q", "-b", "tw3", c1)
+        put("Y.lean", ["-- one line atop, no re-key"] + Y)
+        put("T.lean", ["-- twin Y.lean:2", "-- twin Y.lean:2", "-- a third cite, written beside them, Y.lean:1"])
+        commit("tw3: the twins are untouched and the one that held drifts")
+        rc13, _, _, _, new13 = drive(c1)
+        g("checkout", "-q", "-b", "tw4", c1)
+        put("Y.lean", ["-- one line atop, no re-key"] + Y)
+        put("T.lean", ["-- twin Y.lean:2", "-- twin Y.lean:2", "-- twin Y.lean:2"])
+        commit("tw4: a third twin is written, and the one that held drifts")
+        rc14, _, _, _, new14 = drive(c1)
+        check(f"a stale row has one stale partner: with one stale twin at the base, the twin that drifts still reds (rc "
+              f"{rc13}, new {len(new13)}), also where a third twin is written (rc {rc14}, new {len(new14)})",
+              rc13 == 1 and ("T.lean", 1, 2) in new13 and ("T.lean", 2, 2) not in new13 and rc14 == 1 and len(new14) >= 1)
+        # reader-gemini (MED-2): below the top of the work tree the two reads would be of two different trees.
+        os.makedirs(os.path.join(t, "Sub"))
+        put("Sub/A.lean", ["-- see B.lean:1"])
+        put("Sub/B.lean", ["theorem b_one : True := trivial"])
+        sub0 = commit("sub0: a cite below the root")
+        put("Sub/B.lean", ["-- one line atop, no re-key", "theorem b_one : True := trivial"])
+        commit("sub1: it drifts")
+        ssub = []
+        rc11 = delta(os.path.join(t, "Sub"), sub0, out=ssub.append)
+        rc12 = delta(t, sub0, out=lambda s: None)
+        check(f"--base with a root below the top of the work tree is NO VERDICT, never green (rc {rc11}); the same change "
+              f"read at the top reds (rc {rc12})", rc11 == 3 and any("top level" in s for s in ssub) and rc12 == 1)
         rc5, sink5, _, _, _ = drive("0" * 40)
         rc6, _, _, _, _ = drive("no-such-rev")
         rc7, _, _, _, new7 = drive("HEAD")
