@@ -131,8 +131,8 @@ theorem reach14_countpin_refuses_stride_two : ¬ (2 * 1202604 ≤ 2261670) := by
 
 /-! ## §1 — THE CAP CONVERTER AT `14` (`h_le_1096_of_hh7`'s twin) -/
 
--- `h_le_1202604_of_hh14` lives in `S16ProducersH`, where `h_le_1096_of_hh7` stood (retired by
--- O13-e into `Entropy.Chowla.h_le_1096_of_log_le_seven`, 2026-12-15).
+-- `h_le_1202604_of_log_le_fourteen` lives in `Entropy.Chowla` (the former MR duplicate was
+-- retired into `Entropy.Chowla.h_le_1202604_of_log_le_fourteen`, like `h_le_1096_of_hh7`).
 
 /-! ## §2 — WALL 2, AND IT IS THE ONE THAT IS NOT A NUMERAL
 
@@ -181,7 +181,7 @@ theorem flat_anchor_line_wide_g14 {A c : ℝ} (hA : 26 ≤ A) (hc : c ≤ 439) :
 with `hh7 : log h ≤ 7 ↦ hh14 : log h ≤ 14`, `h ≤ 1096 ↦ h ≤ 1202604`, the `c`-ceiling at
 `2961933067911168` and `hlogc` at `36`; conclusion unchanged.  ⚠ `2^11·1202604² =
 2961933067911168` EXACTLY — zero margin, safe for the same reason the landed one is: its supplier
-`h_le_1202604_of_hh14` is itself the exact `⌊e^14⌋` bound.  The `hlogc` split is
+`Salt.Entropy.Chowla.h_le_1202604_of_log_le_fourteen` is itself the exact `⌊e^14⌋` bound.  The `hlogc` split is
 `11·log 2 + 2·log h ≤ 7.6247 + 28 = 35.6247 ≤ 36`.  **This name takes its OWN binder `hh14`; it
 re-points nothing.** -/
 theorem s15ArmH_log_le_g14 {h : ℕ} (hh : 0 < h) (hh14 : Real.log (h : ℝ) ≤ 14) {δ₀ Kc : ℝ}
@@ -192,7 +192,7 @@ theorem s15ArmH_log_le_g14 {h : ℕ} (hh : 0 < h) (hh14 : Real.log (h : ℝ) ≤
       ≤ Real.log ((ω : ℕ) : ℝ) + Real.log (h : ℝ) + ((Hhi : ℕ) : ℝ) / 10 ^ 20 := by
   have hh1R : (1 : ℝ) ≤ (h : ℝ) := by exact_mod_cast hh
   have hc1 : (1 : ℝ) ≤ (2 : ℝ) ^ 11 * (h : ℝ) ^ 2 := by nlinarith [hh1R]
-  have h1202604 : (h : ℝ) ≤ 1202604 := by exact_mod_cast h_le_1202604_of_hh14 hh hh14
+  have h1202604 : (h : ℝ) ≤ 1202604 := by exact_mod_cast Salt.Entropy.Chowla.h_le_1202604_of_log_le_fourteen hh hh14
   have hcb : (2 : ℝ) ^ 11 * (h : ℝ) ^ 2 ≤ 2961933067911168 := by nlinarith [hh1R, h1202604]
   have hlogc : Real.log ((2 : ℝ) ^ 11 * (h : ℝ) ^ 2) ≤ 36 := by
     have hhpos : (0 : ℝ) < (h : ℝ) := by linarith

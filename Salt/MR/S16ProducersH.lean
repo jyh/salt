@@ -770,29 +770,6 @@ theorem s15ArmH_le_mul {h : ℕ} (hh : 0 < h) (δ₀ ρ : ℝ) (Hhi ω : ℕ) :
   exact Nat.add_le_add h1 h2
 
 set_option exponentiation.threshold 4000 in
-/-- **⟦THE SHIFT IS BOUNDED BY ITS OWN BINDER, AT `14`⟧ (class A)** — the twin of
-`h_le_1096_of_hh7` (retired by O13-e into `Entropy.Chowla.h_le_1096_of_log_le_seven`) at the raised
-cap: `e^14 = 1202604.284…`, so
-`h ≤ 1202604`.  Every numeral in `StrideGradeReach`, where this was written, is stated against
-this one (it moved here on 2026-11-17).  BODY: the landed proof's shape with
-`Real.exp_one_lt_d9` raised to the `14`th instead of the `7`th. -/
-theorem h_le_1202604_of_hh14 {h : ℕ} (hh : 0 < h) (hh14 : Real.log (h : ℝ) ≤ 14) :
-    h ≤ 1202604 := by
-  have hh0 : (0 : ℝ) < (h : ℝ) := by exact_mod_cast hh
-  have hhle : (h : ℝ) ≤ Real.exp 14 := by
-    rw [← Real.exp_log hh0]; exact Real.exp_le_exp.mpr hh14
-  have he14 : Real.exp 14 < 1202605 := by
-    have h3 : Real.exp 14 = (Real.exp 1) ^ (14 : ℕ) := by
-      rw [← Real.exp_nat_mul]; norm_num
-    have h4 : Real.exp 1 < 2.7182818286 := Real.exp_one_lt_d9
-    have h5 : (Real.exp 1) ^ (14 : ℕ) < (2.7182818286 : ℝ) ^ (14 : ℕ) :=
-      pow_lt_pow_left₀ h4 (Real.exp_pos 1).le (by norm_num)
-    have h6 : (2.7182818286 : ℝ) ^ (14 : ℕ) < 1202605 := by norm_num
-    rw [h3]; linarith
-  have : (h : ℝ) < 1202605 := by linarith
-  exact_mod_cast Nat.lt_succ_iff.mp (by exact_mod_cast this)
-
-set_option exponentiation.threshold 4000 in
 /-- **⟦THE ARM'S LOG AT SHIFT `h`, UNGRADED PIN, AT THE RAISED CAP⟧ (class A)** —
 `s15ArmH_log_le` (`S16ProducersH.lean`) with `hh7 : log h ≤ 7 ↦ hh14 : log h ≤ 14`;
 conclusion unchanged.  Routed through `s15Arm_log_le_scaled_g14` at `c = h²`: `hcb` is
@@ -808,7 +785,7 @@ theorem s15ArmH_log_le_14 {h : ℕ} (hh : 0 < h) (hh14 : Real.log (h : ℝ) ≤ 
       ≤ Real.log ((ω : ℕ) : ℝ) + Real.log (h : ℝ) + ((Hhi : ℕ) : ℝ) / 10 ^ 20 := by
   have hh1R : (1 : ℝ) ≤ (h : ℝ) := by exact_mod_cast hh
   have hc1 : (1 : ℝ) ≤ (h : ℝ) ^ 2 := by nlinarith [hh1R]
-  have h1202604 : (h : ℝ) ≤ 1202604 := by exact_mod_cast h_le_1202604_of_hh14 hh hh14
+  have h1202604 : (h : ℝ) ≤ 1202604 := by exact_mod_cast Salt.Entropy.Chowla.h_le_1202604_of_log_le_fourteen hh hh14
   have hcb : (h : ℝ) ^ 2 ≤ 2961933067911168 := by nlinarith [hh1R, h1202604]
   have hlogc : Real.log ((h : ℝ) ^ 2) ≤ 36 := by
     rw [Real.log_pow]; push_cast; linarith

@@ -297,8 +297,8 @@ theorem gold_band_box_kerr_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ (Kc : �
       Kc * (Real.log (((((2 ^ (i + 1) - 1) / e : ℕ)) : ℝ) * (pieceM kp : ℝ)))
             ^ ((13 : ℝ) + 1 + 1 + 2 * 18)
         ≤ Kbeta'_min Kc L logN 13 18 * logN ^ ((13 : ℝ) + 1 + 2 * 18) := fun e _ _ =>
-    gold_box_herr_book4 hKc.le hlogNpos (gold_box_efold_nonneg (2 ^ (i + 1) - 1) (pieceM kp) e)
-      (gold_box_efold_le (2 ^ (i + 1) - 1) (pieceM kp) e)
+    gold_box_herr_book4 hKc.le hlogNpos (Salt.Chen.log_efold_nonneg (2 ^ (i + 1) - 1) (pieceM kp) e)
+      (Salt.Chen.log_efold_le (2 ^ (i + 1) - 1) (pieceM kp) e)
   have hmain := hbody x Lb F β (2 ^ (i + 1) - 1) (pieceM kp) kp D Dset r
     (Kbeta_min Kc L logN 13 18) (Km_min Kc L logN 13 18) (Kbeta'_min Kc L logN 13 18)
     T₁ T₂ Ne z y K ka i hNe hi hx hNfloor rfl rfl hDge hk hβ hKβnn hKmnn hKβ'nn hN₀

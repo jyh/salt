@@ -134,7 +134,7 @@ remaining step, and the two cover subtleties surfaced at Lean time, are recorded
 `EL_T3_le_capped` reduces `EL_T3 ≤ 2·e^{(log2)z₀}·L'·Σ_{n∈T3} Λ(n₋)`.  Reindexing `n = P·v`
 and bounding `Σ_{n∈T3} Λ(v)` by the `PretenseSum` route (`[Pv ≤ 2x] ≤ 2x/(Pv)`, then
 `Σ_P 1/P ≤ z₀·PS/L'` via `sum_inv_plusprime_le_pretense` and `Σ_v Λ(v)/v ≤ L' + C` via
-`mertens_vonMangoldt_div_le`) yields
+`Salt.Maynard.sum_vonMangoldt_div_le`) yields
 
   `EL_T3 ≤ C·x·z₀·L'·e^{0.7·z₀}·PS`.
 
@@ -161,7 +161,7 @@ fibration:
 4. Weighted summation: the `Λ(v)` weight VARIES within each `d₁ = P` fiber (`v = n/P`), so
    this is a `Λ(v)`-WEIGHTED count, not `count × const`.  Sum `Σ_P 1/P ≤ z₀·PS/L'`
    (`sum_inv_plusprime_le_pretense`) for the `PS/L'` factor; sum `Λ(w)` over the routed `w`
-   via Mertens (`mertens_vonMangoldt_div_le` / `mertens_log_div_prime_le`).  Budget
+   via Mertens (`Salt.Maynard.sum_vonMangoldt_div_le` / `Salt.Maynard.sum_log_div_prime_le`).  Budget
    `≤ C·x·z₀³·e^{0.7 z₀}·PS/L' ≤ C·(x/L')·e^{5 z₀}·PS` (`z₀³·e^{0.7 z₀} ≤ e^{5 z₀}`).
 
 ### Two Lean-time cover subtleties (iron rule 1 — flag, do not improvise)

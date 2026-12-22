@@ -19,8 +19,8 @@ LIVE-LOW box (`¬hDwide`: `√(XM)/L^{18} < D = opQ·bnd`) is `< opQ·bnd·L^{18
 
 This file lands (items 1–2, Final.lean per the pre-authorized split):
 
-* **`apDiscBilinCutoff_symm`** — the windowed carrier is symmetric under `(α, X) ↔ (β, Y)` (the
-  cutoff `m·n ≤ T`, the residue condition, and `IsUnit (m·n)` are all `m ↔ n` symmetric).
+* **`Salt.Chen.apDiscBilinCutoff_transpose`** — the windowed carrier is symmetric under
+  `(α, X) ↔ (β, Y)` (imported from `Salt/Chen/TransposedBV.lean`).
 * **`gold_box_disc_trivial_min`** (item 1a) — the min-side per-modulus bound
   `‖apDiscBilinCutoff α β X Y R d T‖ ≤ 2·X·Y/d + 2·min(X, Y)`: the `Y`-side is
   `Tail.gold_box_disc_trivial`; the `X`-side is the same lemma on `(β, α, Y, X)` transported by the
@@ -48,48 +48,11 @@ open Salt.Chen
 
 /-! ## 1a. The windowed-carrier symmetry and the min-side per-modulus bound -/
 
-/-- **`apDiscBilinCutoff_symm`.**  The windowed fixed-residue bilinear AP discrepancy is symmetric
-under swapping the two coefficient/range pairs: `apDiscBilinCutoff α β X Y R d T =
-apDiscBilinCutoff β α Y X R d T`.  The cutoff `m·n ≤ T`, the residue test `(m·n) ≡ R`, and
-`IsUnit (m·n)` are all symmetric in `m, n`, so `Finset.sum_comm'` (reindexing the dependent double
-sum) plus `mul_comm` on `m·n` and on the coefficient product close both residue and unit legs. -/
-theorem apDiscBilinCutoff_symm (α β : ℕ → ℂ) (X Y R d T : ℕ) :
-    apDiscBilinCutoff α β X Y R d T = apDiscBilinCutoff β α Y X R d T := by
-  classical
-  unfold apDiscBilinCutoff
-  have key : ∀ (γ δ : ℕ → ℂ),
-      (∑ m ∈ Finset.Icc 1 X, ∑ n ∈ (Finset.Icc 1 Y).filter (fun n => m * n ≤ T),
-          (if ((m * n : ℕ) : ZMod d) = (R : ZMod d) then γ m * δ n else 0))
-        = (∑ p ∈ Finset.Icc 1 Y, ∑ q ∈ (Finset.Icc 1 X).filter (fun q => p * q ≤ T),
-            (if ((p * q : ℕ) : ZMod d) = (R : ZMod d) then δ p * γ q else 0)) := by
-    intro γ δ
-    rw [Finset.sum_comm' (s := Finset.Icc 1 X)
-        (t := fun m => (Finset.Icc 1 Y).filter (fun n => m * n ≤ T))
-        (t' := Finset.Icc 1 Y) (s' := fun n => (Finset.Icc 1 X).filter (fun m => m * n ≤ T))
-        (by intro m n; simp only [Finset.mem_filter]; tauto)]
-    refine Finset.sum_congr rfl (fun n _ => Finset.sum_congr ?_ (fun m _ => ?_))
-    · apply Finset.filter_congr; intro m _; rw [Nat.mul_comm]
-    · rw [Nat.mul_comm m n, mul_comm (γ m) (δ n)]
-  have keyU : ∀ (γ δ : ℕ → ℂ),
-      (∑ m ∈ Finset.Icc 1 X, ∑ n ∈ (Finset.Icc 1 Y).filter (fun n => m * n ≤ T),
-          (if IsUnit ((m * n : ℕ) : ZMod d) then γ m * δ n else 0))
-        = (∑ p ∈ Finset.Icc 1 Y, ∑ q ∈ (Finset.Icc 1 X).filter (fun q => p * q ≤ T),
-            (if IsUnit ((p * q : ℕ) : ZMod d) then δ p * γ q else 0)) := by
-    intro γ δ
-    rw [Finset.sum_comm' (s := Finset.Icc 1 X)
-        (t := fun m => (Finset.Icc 1 Y).filter (fun n => m * n ≤ T))
-        (t' := Finset.Icc 1 Y) (s' := fun n => (Finset.Icc 1 X).filter (fun m => m * n ≤ T))
-        (by intro m n; simp only [Finset.mem_filter]; tauto)]
-    refine Finset.sum_congr rfl (fun n _ => Finset.sum_congr ?_ (fun m _ => ?_))
-    · apply Finset.filter_congr; intro m _; rw [Nat.mul_comm]
-    · rw [Nat.mul_comm m n, mul_comm (γ m) (δ n)]
-  rw [key α β, keyU α β]
-
 /-- **`gold_box_disc_trivial_min` (item 1a).**  The min-side crude per-modulus bound: for bounded
 coefficients `‖α‖, ‖β‖ ≤ 1`, modulus `d ≥ 1`, and residue `R` coprime to `d`,
 `‖apDiscBilinCutoff α β X Y R d T‖ ≤ 2·X·Y/d + 2·min(X, Y)`.  The trivial AP bound counts over
 EITHER side of the bilinear pair: the `Y`-side is `gold_box_disc_trivial` (`+2·Y`); the `X`-side
-is the same lemma applied to `(β, α, Y, X)` and transported through `apDiscBilinCutoff_symm`
+is the same lemma applied to `(β, α, Y, X)` and transported through `Salt.Chen.apDiscBilinCutoff_transpose`
 (`+2·X`); `rcases le_total (X:ℝ) Y` picks the smaller leg. -/
 theorem gold_box_disc_trivial_min {α β : ℕ → ℂ} {X Y R d T : ℕ}
     (hα : ∀ m, ‖α m‖ ≤ 1) (hβ : ∀ n, ‖β n‖ ≤ 1)
@@ -100,7 +63,7 @@ theorem gold_box_disc_trivial_min {α β : ℕ → ℂ} {X Y R d T : ℕ}
   have hX0 : ‖apDiscBilinCutoff β α Y X R d T‖ ≤ 2 * ((Y : ℝ) * X / d) + 2 * X :=
     gold_box_disc_trivial hβ hα hd hcop
   have hX : ‖apDiscBilinCutoff α β X Y R d T‖ ≤ 2 * ((X : ℝ) * Y / d) + 2 * X := by
-    rw [apDiscBilinCutoff_symm α β X Y R d T]
+    rw [Salt.Chen.apDiscBilinCutoff_transpose α β X Y R d T]
     have heq : 2 * ((Y : ℝ) * X / d) + 2 * X = 2 * ((X : ℝ) * Y / d) + 2 * X := by ring
     linarith [hX0]
   rcases le_total (X : ℝ) Y with h | h
@@ -375,7 +338,6 @@ theorem gold_box_hbox_at_min {Kc : ℝ} (hKc : 1 ≤ Kc) : ∃ x₁ : ℕ, ∀ N
 section ByteLock
 
 -- item 1a/1b — the min-side per-modulus bound + the min harmonic tail
-#check @Salt.Goldbach.apDiscBilinCutoff_symm
 #check @Salt.Goldbach.gold_box_disc_trivial_min
 #check @Salt.Goldbach.gold_box_tail_min
 -- the LIVE-LOW carrier bridge with the min leg

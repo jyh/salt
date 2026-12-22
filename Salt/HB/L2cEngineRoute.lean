@@ -375,7 +375,7 @@ theorem erTsw_weightedCount_unconditional (χ : DirichletCharacter ℂ q) (hsq :
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
   -- main term (Mertens) and junk term (ψ)
   have hmert : ∑ w ∈ Finset.Ioc 0 z, Λ w / w ≤ 9 / 8 * Real.log z :=
-    le_trans (mertens_vonMangoldt_div_le hz1) (mertens_absorb hz100)
+    le_trans (Salt.Maynard.sum_vonMangoldt_div_le hz1) (mertens_absorb hz100)
   have hsixty := sixty_mul_log_Zf_ge_Lwin hz100 hzx
   have hLsq : Lwin x ^ 2 ≤ 3600 * Real.log (Zf x) ^ 2 := by
     linarith only [pow_le_pow_left₀ (Lwin_nonneg x) hsixty 2]
@@ -578,7 +578,7 @@ theorem cpairA_weightedCount (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) 
   refine le_trans (Finset.sum_le_sum hfiber) ?_
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
   have hmert : ∑ v ∈ Finset.Ioc 0 z, Λ v / v ≤ 9 / 8 * Real.log z :=
-    le_trans (mertens_vonMangoldt_div_le hz1) (mertens_absorb hz100)
+    le_trans (Salt.Maynard.sum_vonMangoldt_div_le hz1) (mertens_absorb hz100)
   have hsixty := sixty_mul_log_Zf_ge_Lwin hz100 hzx
   have hLsq : Lwin x ^ 2 ≤ 3600 * Real.log (Zf x) ^ 2 := by
     linarith only [pow_le_pow_left₀ (Lwin_nonneg x) hsixty 2]

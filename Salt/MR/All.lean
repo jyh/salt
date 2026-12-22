@@ -9919,7 +9919,6 @@ open Salt.Tactic in
   Salt.MR.landed_ceiling_refuses_the_million
   Salt.MR.landed_capgate_refuses_the_million
   Salt.MR.reach14_countpin_refuses_stride_two
-  Salt.MR.h_le_1202604_of_hh14
   Salt.MR.capfloor_logH_le_quarter_sqrt
   Salt.MR.flat_half_line_g14
   Salt.MR.flat_anchor_line_wide_g14

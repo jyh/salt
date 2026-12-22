@@ -181,15 +181,6 @@ noncomputable def M3G (N : ℕ) : ℝ :=
             + opEps * CsharpB opEps * Real.exp 2 * hBJS (logRatio (opY N) (opDlev N)))
         + (N : ℝ) / (Real.log N) ^ 10)
 
-/-- The punctured `[w', z)` fullness of `goldOpP` (the survivor primes divide it). -/
-theorem goldOpP_full' (N : ℕ) :
-    ∀ q, q.Prime → opW' ≤ q → q < opZ N → ¬ q ∣ N → q ∣ goldOpP N := by
-  intro q hq hwq hqz hqN
-  have hmem : q ∈ (goldOpP N).primeFactors := by
-    rw [goldOpP, goldPs_primeFactors]
-    exact Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨hwq, hqz⟩, hq, hqN⟩
-  exact Nat.dvd_of_mem_primeFactors hmem
-
 /-- `gold_hA3_bundle` with the Siegel–Walfisz statement as the hypothesis `hSWall`, in place of
 the unconditional gate `Salt.SW.siegelWalfisz_holds`. -/
 theorem gold_hA3_bundle_of_SW (hSWall : Salt.BV.SiegelWalfisz)
@@ -216,7 +207,7 @@ theorem gold_hA3_bundle_of_SW (hSWall : Salt.BV.SiegelWalfisz)
     exact_mod_cast h0
   have hbridge := goldTriplePrimeSumW_le_sifted (z := opZ N)
     (goldOpPs_squarefree N) (goldOpPs_odd N) (goldOpPs_py N)
-    hN2 hEven hyx2 haN hzN opf_Qfull (goldOpP_full' N) hQNa
+    hN2 hEven hyx2 haN hzN opf_Qfull (goldOpP_pfull N) hQNa
   have hBV := hclosed N hxB hthr a haN hQa hQNa
   exact gold_mainA3_of_block_remainders_W N (opZ N) (opY N) opQ a (goldOpPs N) (opDlev N)
     (N : ℝ) opEps (1 + opEps) 1 (goldTriplePrimeSumW opQ a N (goldOpP N) (opY N))

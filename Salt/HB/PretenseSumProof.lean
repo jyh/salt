@@ -185,8 +185,8 @@ lemma vmPair_eq_add (χ : DirichletCharacter ℂ q) (N : ℕ) :
   rw [vmPair, vmPairW, twistedMertens, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun n _ => by ring
 
-/-- **The stone folded against the landed Mertens bound.**  `mertens_vonMangoldt_div_le`
-(`Salt/HB/L2cCore.lean:441`, unconditional) discharges the untwisted half, leaving the
+/-- **The stone folded against the landed Mertens bound.**  `Salt.Maynard.sum_vonMangoldt_div_le`
+(`Salt/Maynard/Mertens.lean:97`, unconditional) discharges the untwisted half, leaving the
 twisted half as the only analytic unknown:
 
     2·PretenseSum χ N ≤ log N + (log 4 + 4) + twistedMertens χ N.
@@ -197,7 +197,7 @@ theorem two_mul_pretenseSum_le_mertens (χ : DirichletCharacter ℂ q) {N : ℕ}
     2 * PretenseSum χ N ≤ Real.log (N : ℝ) + (Real.log 4 + 4) + twistedMertens χ N := by
   have h1 := two_mul_pretenseSum_le_vmPair χ N
   rw [vmPair_eq_add] at h1
-  linarith [mertens_vonMangoldt_div_le (N := N) hN]
+  linarith [Salt.Maynard.sum_vonMangoldt_div_le (N := N) hN]
 
 /-- **The currency conversion `1/n ≤ N^{s−1}·n^{−s}`** (`1 ≤ s`, `0 < n ≤ N`).  This is
 what lets HB read a truncated sum off a Dirichlet series at `s = 1 + L^{−1}`: the loss is

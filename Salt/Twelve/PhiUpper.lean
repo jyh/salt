@@ -325,12 +325,6 @@ lemma exists_sq_mul_cube_of_powerful {v : ℕ} (hv : v ≠ 0) (hpow : IsPowerful
             * (∏ p ∈ v.primeFactors, p ^ (cExp (v.factorization p))) ^ 3 := by
           rw [Finset.prod_mul_distrib, Finset.prod_pow, Finset.prod_pow]
 
-/-- `0 ≤ log n` for a natural `n`: `log 0 = 0`, and `log n ≥ 0` for `n ≥ 1`. -/
-lemma log_natCast_nonneg (n : ℕ) : 0 ≤ Real.log (n : ℝ) := by
-  rcases Nat.eq_zero_or_pos n with h | h
-  · subst h; simp
-  · exact Real.log_nonneg (by exact_mod_cast h)
-
 /-- `log x ≤ 2√x` for `0 ≤ x` (`hx`): `log x = 2 log √x ≤ 2(√x − 1)`
 (`Real.log_le_sub_one_of_pos`); `x = 0` reads `0 ≤ 0`. -/
 lemma log_le_two_sqrt {x : ℝ} (hx : 0 ≤ x) : Real.log x ≤ 2 * Real.sqrt x := by
@@ -351,7 +345,7 @@ lemma summable_log_div_pow {k : ℕ} (hk : 2 ≤ k) :
   have hdom : Summable (fun n : ℕ => 2 * ((n : ℝ) ^ ((k : ℝ) - 1 / 2))⁻¹) :=
     (Real.summable_nat_rpow_inv.mpr hexp).mul_left 2
   refine Summable.of_nonneg_of_le (fun n => ?_) (fun n => ?_) hdom
-  · exact div_nonneg (log_natCast_nonneg n) (by positivity)
+  · exact div_nonneg (log_nat_nonneg n) (by positivity)
   · rcases Nat.eq_zero_or_pos n with hn | hn
     · subst hn
       simp only [Nat.cast_zero, Real.log_zero, zero_div]
@@ -376,12 +370,12 @@ noncomputable def powGa (a : ℕ) : ℝ := (1 + 2 * Real.log a) / (a : ℝ) ^ 2
 /-- The `c`-factor of the `(a, c)`-plane majorant: `(1 + 3 log c)/c³`. -/
 noncomputable def powHc (c : ℕ) : ℝ := (1 + 3 * Real.log c) / (c : ℝ) ^ 3
 
-/-- `0 ≤ powGa a` (`log_natCast_nonneg`). -/
+/-- `0 ≤ powGa a` (`log_nat_nonneg`). -/
 lemma powGa_nonneg (a : ℕ) : 0 ≤ powGa a := by
-  rw [powGa]; apply div_nonneg _ (by positivity); linarith only [log_natCast_nonneg a]
-/-- `0 ≤ powHc c` (`log_natCast_nonneg`). -/
+  rw [powGa]; apply div_nonneg _ (by positivity); linarith only [log_nat_nonneg a]
+/-- `0 ≤ powHc c` (`log_nat_nonneg`). -/
 lemma powHc_nonneg (c : ℕ) : 0 ≤ powHc c := by
-  rw [powHc]; apply div_nonneg _ (by positivity); linarith only [log_natCast_nonneg c]
+  rw [powHc]; apply div_nonneg _ (by positivity); linarith only [log_nat_nonneg c]
 
 /-- `Σ_a (1 + 2 log a)/a²` converges: the `p`-series at `2` plus twice the log-weighted series
 `summable_log_div_pow`. -/
@@ -400,10 +394,10 @@ lemma summable_powHc : Summable powHc := by
   exact (Real.summable_one_div_nat_pow.mpr (by norm_num)).add
     ((summable_log_div_pow (by norm_num)).mul_left 3)
 
-/-- `0 ≤ powFac q` (`log_natCast_nonneg`). -/
+/-- `0 ≤ powFac q` (`log_nat_nonneg`). -/
 lemma powFac_nonneg (q : ℕ × ℕ) : 0 ≤ powFac q := by
   rw [powFac]; apply div_nonneg _ (by positivity)
-  linarith only [log_natCast_nonneg (q.1 ^ 2 * q.2 ^ 3)]
+  linarith only [log_nat_nonneg (q.1 ^ 2 * q.2 ^ 3)]
 
 /-- `powFac (a, c) ≤ powGa a · powHc c`: `log(a²c³) = 2 log a + 3 log c`, and
 `(1 + 2 log a)(1 + 3 log c) ≥ 1 + 2 log a + 3 log c`; the `a = 0` and `c = 0` cases read
@@ -421,8 +415,8 @@ lemma powFac_le (q : ℕ × ℕ) : powFac q ≤ powGa q.1 * powHc q.2 := by
     have hH : powHc 0 = 0 := by rw [powHc]; simp
     rw [hF, hH, mul_zero]
   · change powFac (a, c) ≤ powGa a * powHc c
-    have hla : 0 ≤ Real.log a := log_natCast_nonneg a
-    have hlc : 0 ≤ Real.log c := log_natCast_nonneg c
+    have hla : 0 ≤ Real.log a := log_nat_nonneg a
+    have hlc : 0 ≤ Real.log c := log_nat_nonneg c
     have hden : (0 : ℝ) < (a : ℝ) ^ 2 * (c : ℝ) ^ 3 := by positivity
     have hlogeq : Real.log ((a : ℝ) ^ 2 * (c : ℝ) ^ 3) = 2 * Real.log a + 3 * Real.log c := by
       rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow]
@@ -484,12 +478,12 @@ open Classical in
 noncomputable def powerfulWeight (v : ℕ) : ℝ :=
   if IsPowerful v ∧ v ≠ 0 then (1 + Real.log v) / (v : ℝ) else 0
 
-/-- `0 ≤ powerfulWeight v`: `(1 + log v)/v` on powerful nonzero `v` (`log_natCast_nonneg`), else
+/-- `0 ≤ powerfulWeight v`: `(1 + log v)/v` on powerful nonzero `v` (`log_nat_nonneg`), else
 `0`. -/
 lemma powerfulWeight_nonneg (v : ℕ) : 0 ≤ powerfulWeight v := by
   rw [powerfulWeight]
   split_ifs with h
-  · exact div_nonneg (by linarith only [log_natCast_nonneg v]) (by positivity)
+  · exact div_nonneg (by linarith only [log_nat_nonneg v]) (by positivity)
   · exact le_rfl
 
 /-- The powerful envelope has finite total mass, bounded by the Part-3 constant. -/

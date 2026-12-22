@@ -170,7 +170,7 @@ theorem chen_goldbach_of_ledger_of_SW (hSWall : Salt.BV.SiegelWalfisz)
     have h2 : opZ N ≤ N / 2 := le_trans hzy hyx2
     omega
   exact ⟨opZ N, goldOpP N, opY N, opQ, a, opW', M1G N a, M2G N a, M3G N,
-    hN2, (by omega : 2 ≤ opZ N), hcube, haN, hzN, opf_Qfull, goldOpP_full' N, hQNa,
+    hN2, (by omega : 2 ≤ opZ N), hcube, haN, hzN, opf_Qfull, goldOpP_pfull N, hQNa,
     h1 N hx1 a hQa, h2 N hx2 a haN hQa hQNa, h3 N hx3 hCTle hEven a haN hQa hQNa,
     hld N hxl hRle hEven a haN hQa hQNa⟩
 
