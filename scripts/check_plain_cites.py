@@ -453,8 +453,10 @@ def pair(head, base):
     """For each HEAD row (by index), its row at REV or None. Two stages: the rows of one key (citing file, text, locator,
     N), then the rows left on both sides within (citing file, locator, N). In the first, where both sides have as many
     rows, each is paired by its ordinal. Everywhere else an ordinal names no row (a twin was re-worded, written or
-    deleted), so a stale row is paired with a stale row first, and what is left in file order."""
+    deleted), so a stale row is paired with a stale row first, then a row that is not stale with one that is not, and
+    what is left in file order."""
     part = {i: None for i in range(len(head))}
+    stale = lambda row: row[1]["cls"] in STALE
 
     def stage(key, ordinals):
         H, B = collections.defaultdict(list), collections.defaultdict(list)
@@ -467,9 +469,11 @@ def pair(head, base):
             if ordinals and len(hs) == len(bs):
                 got = list(zip(hs, bs))
             else:
-                st = list(zip([i for i in hs if head[i][1]["cls"] in STALE], [j for j in bs if base[j][1]["cls"] in STALE]))
-                a, b = {i for i, _ in st}, {j for _, j in st}
-                got = st + list(zip([i for i in hs if i not in a], [j for j in bs if j not in b]))
+                got = []
+                for w in (True, False):
+                    got += zip([i for i in hs if stale(head[i]) == w], [j for j in bs if stale(base[j]) == w])
+                a, b = {i for i, _ in got}, {j for _, j in got}
+                got += zip([i for i in hs if i not in a], [j for j in bs if j not in b])
             for i, j in got:
                 part[i] = base[j][1]
                 hleft.remove(i)
@@ -1097,6 +1101,20 @@ def _self_test_inner():
         check(f"a stale row has one stale partner: with one stale twin at the base, the twin that drifts still reds (rc "
               f"{rc13}, new {len(new13)}), also where a third twin is written (rc {rc14}, new {len(new14)})",
               rc13 == 1 and ("T.lean", 1, 2) in new13 and ("T.lean", 2, 2) not in new13 and rc14 == 1 and len(new14) >= 1)
+        # reader-gemini, 2026-12-22, second read: a row that holds must not use up the stale row at REV.
+        g("checkout", "-q", "-b", "tw5", c1)
+        put("T.lean", ["-- twin Y.lean:2"] * 3)
+        tw5 = commit("tw5: a third twin is written, and holds: the stale one stands between two that hold")
+        put("Y.lean", Y[:1] + [""] + Y[1:])
+        put("T.lean", ["-- twin Y.lean:2", "-- twin Y.lean:2, re-worded by the pull request", "-- twin Y.lean:2"])
+        commit("tw5a: the stale twin is re-worded while line 2 of Y.lean is blank")
+        put("Y.lean", Y)
+        commit("tw5b: the blank line goes again")
+        rc15, _, got15, head15, new15 = drive(tw5)
+        seen15 = [[d["cls"] for d in got15[k] if d["citing"] == "T.lean"] for k in ("base", "head")]
+        check(f"a stale twin that is re-worded between two that hold is not new (rc {rc15}, base {seen15[0]}, head "
+              f"{seen15[1]}, new {len(new15)})", rc15 == 0 and not new15
+              and seen15 == [["HOLDS", "BORN-BLANK", "HOLDS"]] * 2)
         # reader-gemini (MED-2): below the top of the work tree the two reads would be of two different trees.
         os.makedirs(os.path.join(t, "Sub"))
         put("Sub/A.lean", ["-- see B.lean:1"])
