@@ -1,7 +1,7 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `b52523bc` · source digest `b539ba9e9894ef2a` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `1f2adaaa` · source digest `31b4886e52c5c269` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
@@ -13,7 +13,7 @@ Declarations indexed across the tree: 24820 · corpus Prop-valued names (the hyp
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 46 (no-hypothesis-found 39, conditional 7).
 
-Written-out premises (`scripts/open_premises.tsv`, O88): 15 lines, read one by one · audited names carrying the mark below: 15 (open 13, unproved 2).
+Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by one · audited names carrying the mark below: 16 (open 14, unproved 2).
 
 ## KIND × OBJECT (counts; a name with several objects counts once in each object column)
 
@@ -509,7 +509,7 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 15 lines, read one by o
 | `¬Salt.MR.WindowSmooth` | 1 |
 | `¬Salt.Parity.Completion` | 1 |
 
-## Written-out premises that are open or unproved (15)
+## Written-out premises that are open or unproved (16)
 
 | name | file:line | class | the premise |
 |---|---|---|---|
@@ -517,6 +517,7 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 15 lines, read one by o
 | `Salt.HB.twinPrimeConjecture_of_frequently_pos` | Salt/HB/DoorBridge.lean:67 | open | `p1PrimeSum x 1` is positive at arbitrarily large `x`: it gives the conclusion, the twin prime conjecture. |
 | `Salt.HB.twinPrimeConjecture_of_frequently_S1` | Salt/HB/DoorBridge.lean:334 | open | `S1` over `(x, 2x]` exceeds `4·√(2x+2)·log³(2x+2)` at arbitrarily large `x`: it gives the conclusion, the twin prime conjecture. |
 | `Salt.HB.hb_L1_one_sided_at_repulsion_floor` | Salt/HB/HSigmaComp.lean:170 | open | Every zero of `L(s, χ)` except `β₀`, at every height, has real part at most one ceiling below 1: a zero-free strip, which is known for no Dirichlet `L`-function. `exists_repulsion_ceiling_of_ne` proves a ceiling up to a given height, and it rises to 1 with the height. |
+| `Salt.HB.hb_lemma3_at_repulsion_floor` | Salt/HB/Lemma3Floor.lean:160 | open | Every zero of `L(s, χ)` except `β₀`, at every height, has real part at most one ceiling below 1: a zero-free strip, which is known for no Dirichlet `L`-function. `exists_repulsion_ceiling_of_ne` proves a ceiling up to a given height, and it rises to 1 with the height. |
 | `Salt.MR.carve_of_half` | Salt/MR/LFunctionInvShallow.lean:1307 | open | `L(s, χ)` has no real zero with real part 1/2 or more: open for a general `χ`. The corpus uses the weaker width form, which `xiCarveWidth_of_siegel` proves. |
 | `Salt.MR.xiCarveWidth_of_half` | Salt/MR/MobiusChiRateClose.lean:1112 | open | No `L(s, χ)` with `χ ≠ 1`, for any modulus, has a real zero with real part 1/2 or more: open. `xiCarveWidth_of_siegel` proves the conclusion without it, at a threshold that is not effective. |
 | `Salt.SW.psi1_contour_shift_finset` | Salt/SW/EFSharpZeros.lean:134 | open | Every zero of `L(s, χ)` in the box is simple: open for a general `χ`. `psi_explicit_sharpM` is the form with multiplicities, which does not ask it. |
@@ -7623,7 +7624,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.heathBrownDichotomyPoly_of_N7` | Salt/HB/CrownTheorem1.lean:6908 | characters | `Salt.HB.N7Exit` |
 | `Salt.HB.heathBrownDichotomy_of_N7` | Salt/HB/CrownTheorem1.lean:6926 | characters | `Salt.HB.N7Exit` |
 | `Salt.HB.hb_p200_lower_HB` | Salt/HB/CrownWireHB.lean:257 | sieves, characters | `Salt.HB.Lemma5Eval` |
-| `Salt.HB.hb_lemma3_at_repulsion_floor` | Salt/HB/Lemma3Floor.lean:160 | characters | `Salt.HB.CoprimeSupport` |
+| `Salt.HB.hb_lemma3_at_repulsion_floor` ·open-premise | Salt/HB/Lemma3Floor.lean:160 | characters | `Salt.HB.CoprimeSupport` |
 | `Salt.HB.hb_lemma3_unconditional` | Salt/HB/Lemma3Uncond.lean:58 | characters | `Salt.HB.CoprimeSupport` |
 | `Salt.HB.hb_lemma2_of_pretenseSum_le` | Salt/HB/PretenseSumProof.lean:603 | characters | `Salt.HB.CoprimeSupport` |
 | `Salt.HB.hb_lemma2_at_hb_rate` | Salt/HB/PretenseSumProof.lean:621 | characters | `Salt.HB.CoprimeSupport` |
