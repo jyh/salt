@@ -1372,3 +1372,6 @@ o88-math-2026-12-22-78	Salt/MR/S16ComposeLH.lean	7044619ec763	Salt/MR/S16Compose
 o88-math-2026-12-22-79	Salt/MR/S16FlatTerminalLinearLH.lean	51800a9bd1c9	Salt/MR/S16FlatTerminalLinearLH.lean::s13_winFit_h_of_halfWindow_gen_b9	433700aba257	math	reader-gemini	2026-12-22
 o88-math-2026-12-22-60	docs/RESULTS.md	8df37150b5c2	Salt/SW/BombieriVinogradov.lean::hasLevel_half	1159aba7304a	math	paper	2026-12-22
 o88-math-2026-12-22-61	docs/RESULTS.md	8396a9302234	Salt/SW/BombieriVinogradov.lean::psi_BV	9e2b2f3e167b	paper	math	2026-12-22
+o88-math-2026-12-22-67	Salt/MR/SuppliedSockets.lean	73972c03bfdd	Salt/MR/SuppliedSockets.lean::s16BandLaneCBoundedL_winU_holds	ee072c6e280b	math	paper	2026-12-22
+o88-math-2026-12-22-68	Salt/MR/SuppliedSockets.lean	a91b6c637621	Salt/MR/S16UniformLH.lean::s16_bandLaneWinLH_holdsU	fe80939b04be	math	paper	2026-12-22
+o88-math-2026-12-22-69	Salt/MR/SuppliedSockets.lean	9926ca1e5b19	Salt/MR/SuppliedSockets.lean::exists_caseASocket2	89622fe39d2d	math	paper	2026-12-22
