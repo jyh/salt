@@ -173,7 +173,7 @@ respect to the widened relation is a weaker hypothesis on `Φ` (since `SieveAgre
 → SieveAgree`), and `parity_wall_corr` delivers the per-`x` cap at `s₋ x`.  The
 eventual form `parity_wall_corr_stable` quantifies over every `B₂`, which makes its
 hypothesis equivalent to `SieveAgree`-tolerance, so it is a restatement of
-`parity_wall_unconditional` (corrected 2026-10-25).
+`parity_wall_unconditional` (corrected 2026-10-25); both have only `Φ ≤ 0` in scope: `WallLocal`.
 
 The content is the core identity `corr2_witness_diff_Mlambda`: at the Selberg witness
 pair the `λλ` cross-term CANCELS — `(1 ± λ(n))(1 ± λ(n+2))` carries it with the same
