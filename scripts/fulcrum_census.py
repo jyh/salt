@@ -402,7 +402,7 @@ def render(B, base: str, digest: str) -> str:
 def generate():
     files, ledgers, digest = rc.load_repo()
     B = build(files, ledgers)
-    base = rc.git("log", "-1", "--format=%h", "--", "Salt") or "unknown"
+    base = rc.git("log", "-1", "--abbrev=8", "--format=%h", "--", "Salt") or "unknown"
     return render(B, base, digest), B
 
 

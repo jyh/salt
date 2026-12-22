@@ -206,7 +206,7 @@ def ledger_line(name: str) -> str | None:
 
 def first_commit(path: str, name: str) -> tuple[str, str] | None:
     """(short sha, author date) of the first commit adding `theorem <short>` to `path`."""
-    r = subprocess.run(["git", "-C", REPO, "log", "--reverse", "--format=%h %as",
+    r = subprocess.run(["git", "-C", REPO, "log", "--reverse", "--abbrev=8", "--format=%h %as",
                         "-S", "theorem " + short(name), "--", path],
                        capture_output=True, text=True)
     rows = [x for x in r.stdout.splitlines() if x.strip()]

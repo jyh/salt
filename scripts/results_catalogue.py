@@ -878,7 +878,7 @@ def load_repo():
 def generate():
     files, ledgers, digest = load_repo()
     rows, receipt = build(files, ledgers, load_free_baseline())
-    base = git("log", "-1", "--format=%h", "--", "Salt") or "unknown"
+    base = git("log", "-1", "--abbrev=8", "--format=%h", "--", "Salt") or "unknown"
     return render(rows, receipt, base, digest), rows, receipt
 
 

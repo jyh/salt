@@ -957,7 +957,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
 def generate():
     files, ledgers, digest = rc.load_repo()
     B = build(files, ledgers, baseline=rc.load_free_baseline("methods_catalogue"))
-    base = rc.git("log", "-1", "--format=%h", "--", "Salt") or "unknown"
+    base = rc.git("log", "-1", "--abbrev=8", "--format=%h", "--", "Salt") or "unknown"
     page, tsv = render(B, base, digest)
     return page, tsv, B
 
