@@ -1,36 +1,38 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `e4723176` · source digest `780e37cfd51cf799` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `0b1e3b1e` · source digest `ae75ca4edd193cb3` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
 | ledgers read | ledgers with audit commands | names parsed | distinct names | resolved | unresolved | audited in 2+ ledgers | repeat mentions folded |
 |---|---|---|---|---|---|---|---|
-| 27 | 25 | 9221 | 9166 | 9164 | 2 | 0 | 55 |
+| 27 | 25 | 9213 | 9158 | 9156 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 24917 · corpus Prop-valued names (the hypothesis universe): 704.
+Declarations indexed across the tree: 24907 · corpus Prop-valued names (the hypothesis universe): 704.
 
-Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 46 (no-hypothesis-found 44, conditional 2).
+Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 46 (no-hypothesis-found 39, conditional 7).
 
 ## KIND × OBJECT (counts; a name with several objects counts once in each object column)
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| no-hypothesis-found | 6817 | 296 | 2096 | 4648 | 376 | 425 | 43 |
-| conditional | 1658 | 26 | 215 | 1425 | 103 | 24 | 27 |
+| no-hypothesis-found | 6784 | 294 | 2094 | 4617 | 377 | 423 | 43 |
+| conditional | 1683 | 28 | 216 | 1448 | 102 | 26 | 27 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 477 | 0 | 69 | 366 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| **all** | 9166 | 322 | 2385 | 6638 | 539 | 466 | 71 |
+| **all** | 9158 | 322 | 2384 | 6630 | 539 | 466 | 71 |
 
-**`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: it found no proposition of this corpus, and no `RiemannHypothesis`, at the HEAD of a binder or of a premise at the top of the conclusion. It does not see one that stands under `∃`, `∀ᶠ` or `↔`, one that is only the premise of a binder (`(h : ∀ s t, P s t → …)`), or one assumed deeper inside the conclusion (`∃ R, … ∧ (P R → goal)`). So some results listed here do assume a named proposition: `Salt.MR.logChowla2_ineffective_v2` assumes `S16CofactorSupply_L_gk` and `S16BaseScaleCap96_L_gk` in the last clause of its conclusion. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. Read the statement. Earlier versions of this page called this kind `unconditional`.
+**`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: no premise says a proposition of this corpus, or `RiemannHypothesis`, by name. The premises are the binders and whatever the conclusion assumes at any depth (`∃ R, … ∧ (P R → goal)`), and each is read through `∀`, `∃`, `∀ᶠ`, `→` and `∧`. The parser can miss a proposition under `↔` or `∨`, or in an implicit binder. In 57 of these names a premise names a proposition where it is not assumed, or where the parser cannot tell; a section below lists them. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. Read the statement. Earlier versions of this page called this kind `unconditional`.
+
+**`conditional` does not mean open.** It says that a premise has a name. The premise can be a side condition that the caller meets: `Salt.MR.logChowla2_ineffective_v7` asks `XCeilRiderStrict` of a function that the caller picks, and `Salt.MR.xceilRiderStrict_zero` proves it of the zero function. `docs/METHODS-CATALOGUE.md` gives the status of each named proposition.
 
 ## LIMITS — read these beside every count above
 
 - **Source-level parse, no elaboration.** Names, binders and types are read from comment-stripped source text. Anything produced by macros, `alias`, `to_additive`, `@[simps]`, or elaboration-time notation is invisible; section `variable`s are attached only when their name occurs in the statement or is `include`d; implicit `{}`/`⦃⦄` binders are NOT walked.
 - **Unresolved: 2.** A name the parser cannot find a declaration site for is listed in its own section, never dropped. Unresolved ≠ absent from Lean.
-- **The conditional test** is the binder's HEAD SYMBOL (walked through leading `∀`/`→` and through `∧`) resolved against the corpus Prop-valued set; premises `A → …` at the top of the conclusion count as binders. A binder `¬ P …` or `P … → False` is a hypothesis on P at NEGATIVE polarity, listed as `¬P` (since 2026-09-26; before, 31 such results read as having no hypothesis); a `¬ P` in a binder's own ANTECEDENT (`¬ P → Q`) is not walked — the hypothesis there is Q. A hypothesis whose head is a mathlib or infix Prop (`2 ≤ x`, `Tendsto …`, `Squarefree P`) does not make a result conditional, except mathlib's open conjectures on the script's `OPEN_CONSTS` list (`RiemannHypothesis`). The Prop-valued set is itself heuristic: `: Prop` / `: … → Prop` ascriptions, structures/classes all of whose fields look Prop-shaped, and untyped defs whose body is `∀`/`∃`/relational, except a `∀` whose codomain is headed by a type former (`Finset`, `Set`, `ℕ`, … on the script's `TYPE_FORMERS` list): that is a family of data, not a Prop.
+- **The conditional test** is the premise's HEAD SYMBOL (walked through `∀`, `∃`, `∀ᶠ`, `→` and `∧`) resolved against the corpus Prop-valued set. A premise is a binder, or what stands before an arrow, or in a typed `∀` binder, at any depth of the conclusion (since 2026-12-22; before, only at its top). A binder `¬ P …` or `P … → False` is a hypothesis on P at NEGATIVE polarity, listed as `¬P` (since 2026-09-26). A clause of the CONCLUSION that ends in `P … → False` refutes P and does not assume it. A premise's own ANTECEDENT is not walked: `P → Q` as a hypothesis says Q. A theorem that states what a proposition costs (`P ρ → c ≤ ρ`) assumes it by this rule and is conditional, `Salt.MR.crownK6_flat_order_forced` for one; so is a theorem that supplies P in one clause and assumes it in another (`Salt.MR.crownNV_landedW_nonvacuous`). A hypothesis whose head is a mathlib or infix Prop (`2 ≤ x`, `Tendsto …`, `Squarefree P`) does not make a result conditional, except mathlib's open conjectures on the script's `OPEN_CONSTS` list (`RiemannHypothesis`). The Prop-valued set is itself heuristic: `: Prop` / `: … → Prop` ascriptions, structures/classes all of whose fields look Prop-shaped, and untyped defs whose body is `∀`/`∃`/relational, except a `∀` whose codomain is headed by a type former (`Finset`, `Set`, `ℕ`, … on the script's `TYPE_FORMERS` list): that is a family of data, not a Prop.
 - **Mixed data+Prop bundles are DATA.** A corpus structure carrying both data and Prop fields (e.g. `ChowlaRegime`, `HBForms`, `TruncSieve`) is not Prop-valued, so a binder of that type does NOT make a result conditional — the constraints inside a regime bundle are invisible to this column.
 - **The infrastructure split for theorems is a HEURISTIC:** a theorem/lemma whose conclusion is `=`/`↔` and whose proof is `rfl`, `Iff.rfl`, `Eq.refl …`, `by rfl`, `by unfold …`, `by delta …` or `by exact rfl`. Every other identity lemma is classed by its binders.
 - **A `def` whose type is a proposition** (not `Prop` itself) is classed as a theorem, by its binders.
@@ -113,12 +115,12 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | hypothesis | conditional results |
 |---|---|
 | `Salt.MR.TannGate` | 169 |
-| `Salt.MR.SocketBaseLH` | 161 |
+| `Salt.MR.SocketBaseLH` | 164 |
 | `Salt.MR.ShortIntervalDatum` | 98 |
 | `Salt.SW.NoSiegelZerosAt` | 90 |
 | `Salt.MR.DoorArithFrameRho_L` | 72 |
 | `Salt.MR.M4DoorGates` | 55 |
-| `Salt.MR.SocketBaseL` | 54 |
+| `Salt.MR.SocketBaseL` | 55 |
 | `Salt.MR.WellSpaced` | 53 |
 | `Salt.MR.MmuChiRate` | 51 |
 | `Salt.MR.M4DoorGates_L_gk` | 50 |
@@ -126,24 +128,28 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.NearRatTight` | 44 |
 | `Salt.MR.DoorBaseFrame` | 43 |
 | `Salt.MR.FibreWellSpaced` | 40 |
+| `Salt.Entropy.Chowla.XCeilRiderStrict` | 37 |
 | `Salt.MR.TLBlockGates34` | 37 |
 | `Salt.MR.DoorRowZeroBase_L_gk` | 35 |
+| `Salt.MR.S16CofactorSupply_L_gk` | 34 |
 | `Salt.MR.GRowsZeroGate'''_L_gk` | 33 |
+| `Salt.MR.SocketBase` | 32 |
+| `Salt.MR.DoorBandBase_L_gk` | 31 |
 | `Salt.MR.SeamCoefW` | 31 |
-| `Salt.MR.SocketBase` | 29 |
+| `Salt.MR.S16BaseScaleCap96_L_gk` | 30 |
 | `Salt.MR.collisionGate` | 29 |
-| `Salt.MR.DoorBandBase_L_gk` | 27 |
 | `Salt.MR.DoorArithFrame` | 26 |
 | `Salt.MR.SeamCoefWS` | 26 |
-| `Salt.Entropy.Chowla.MRTUniformityXiL2` | 25 |
+| `Salt.Entropy.Chowla.MRTUniformityXiL2` | 24 |
+| `Salt.Entropy.Chowla.MRTUniformityXi` | 23 |
 | `Salt.MR.m4SmallGradeFits` | 23 |
 | `Salt.MR.CalFrameK` | 22 |
+| `Salt.MR.DoorCapBasePerBlock_L_gk` | 22 |
 | `Salt.MR.S16BandLaneCBoundedLH_winU` | 22 |
 | `Salt.MR.DoorFuseFrame` | 21 |
 | `Salt.MR.JointIntegrableAt` | 21 |
 | `Salt.MR.S15Sel''_L_gk` | 21 |
 | `Salt.TwinBar.DirichletSevenEighths` | 21 |
-| `Salt.Entropy.Chowla.MRTUniformityXi` | 20 |
 | `Salt.HB.N9Regime` | 19 |
 | `Salt.MR.S16BandLaneCBoundedL_winU` | 19 |
 | `Salt.MR.DoorFuseFrame_L_gk` | 18 |
@@ -151,33 +157,31 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.S16BandLaneCBoundedL` | 17 |
 | `Salt.Entropy.Chowla.XCeilRider` | 16 |
 | `Salt.MR.DoorArithFrameRho` | 16 |
-| `Salt.Entropy.Chowla.logChowla2Fails` | 15 |
 | `Salt.MR.A2Frame3` | 15 |
 | `Salt.Chen.StepHypWPC` | 14 |
 | `Salt.MR.CapFreeFloor3` | 14 |
-| `Salt.Entropy.Chowla.XCeilRiderStrict` | 13 |
+| `Salt.MR.DoorBandBase` | 14 |
 | `Salt.MR.DoorRowEndBase_L_gk` | 13 |
+| `Salt.MR.S15CrossingBound_L_gk` | 13 |
+| `Salt.MR.S16BaseScaleCap96_LH_gk` | 13 |
+| `Salt.MR.S16CofactorSupply_LH_gk` | 13 |
 | `Salt.Entropy.Chowla.MRTUniformity` | 12 |
 | `Salt.MR.DoorRowZeroBase` | 12 |
 | `Salt.MR.M4GradeGateSplit` | 12 |
 | `Salt.MR.M4SievedDoorSq` | 12 |
-| `Salt.MR.S15CrossingBound_L_gk` | 12 |
 | `Salt.MR.CaseASocket2` | 11 |
-| `Salt.MR.DoorBandBase` | 11 |
-| `Salt.MR.DoorCapBasePerBlock_L_gk` | 11 |
+| `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk` | 11 |
 | `Salt.MR.LevelGates` | 11 |
 | `Salt.MR.M4ChiSummedFreeRowH_L_gk` | 10 |
 | `Salt.MR.S16BandLaneCBoundedL_win` | 10 |
 | `Salt.RH.GRHDirichlet` | 10 |
 | `Salt.Twelve.PhiUpperAtom` | 10 |
 | `Salt.BV.SiegelWalfisz` | 9 |
-| `Salt.Entropy.Chowla.StrideScale` | 9 |
 | `Salt.HB.N7Exit` | 9 |
 | `Salt.MR.A2Frame` | 9 |
 | `Salt.MR.DoorRowCarriedT0` | 9 |
 | `Salt.BrunLower.chi` | 8 |
 | `Salt.Chen.StepHypWP` | 8 |
-| `Salt.Entropy.Chowla.PairCollapse` | 8 |
 | `Salt.HB.IsAdditiveOn` | 8 |
 | `Salt.MR.DoorFuseFrame_L` | 8 |
 | `Salt.MR.M4ChiSummedFreeRow_L_gk` | 8 |
@@ -196,17 +200,22 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.VkTwistUB` | 7 |
 | `Salt.MR.XiCarveWidth` | 7 |
 | `Salt.Entropy.Chowla.MRTUniformityXiL2H` | 6 |
+| `Salt.Entropy.Chowla.PairCollapse` | 6 |
+| `Salt.Entropy.Chowla.StrideScale` | 6 |
 | `Salt.MR.CapFreeFloor` | 6 |
 | `Salt.MR.CaseASocketGen` | 6 |
+| `Salt.MR.DoorCapErrWS` | 6 |
 | `Salt.MR.DoorRowCarriedT0_L` | 6 |
 | `Salt.MR.M4ChiSummedFreeRow` | 6 |
 | `Salt.MR.M4GradeGate` | 6 |
+| `Salt.MR.S15CrossingBound_LH_gk` | 6 |
 | `Salt.MR.S15Sel''_L` | 6 |
 | `Salt.MR.SawtoothOdd` | 6 |
 | `Salt.MR.SieveBlockGate` | 6 |
 | `Salt.MR.TLBlockGates` | 6 |
 | `ProbabilityTheory.FiniteSupport` | 5 |
 | `Salt.Entropy.Chowla.MRTUniformityXiL2Set` | 5 |
+| `Salt.MR.DoorCapBase` | 5 |
 | `Salt.MR.DoorRowCarriedT0_L_gk` | 5 |
 | `Salt.MR.DoorRowCarried_L_gk` | 5 |
 | `Salt.MR.DoorRowEndBase` | 5 |
@@ -218,11 +227,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.M4ChiBlockMeanSqH` | 5 |
 | `Salt.MR.M4ClassBlockMeanSq` | 5 |
 | `Salt.MR.M4SievedDoorSqH_L_gk` | 5 |
-| `Salt.MR.S15CrossingBound_LH_gk` | 5 |
 | `Salt.MR.S16BandLaneCBoundedLH_win` | 5 |
-| `Salt.MR.S16BaseScaleCap96_LH_gk` | 5 |
-| `Salt.MR.S16CofactorSupply_LH_gk` | 5 |
-| `Salt.MR.S16CofactorSupply_L_gk` | 5 |
 | `Salt.TwinBar.AffFullRangeAt` | 5 |
 | `Salt.TwinBar.LambdaSummatory` | 5 |
 | `¬Salt.Entropy.Chowla.logChowlaFailsAff` | 5 |
@@ -234,6 +239,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Entropy.Chowla.logChowlaFailsAff` | 4 |
 | `Salt.MR.CalFrame` | 4 |
 | `Salt.MR.DoorBandBase_L` | 4 |
+| `Salt.MR.DoorCapBasePerBlock_gk` | 4 |
 | `Salt.MR.DoorFuseFrame_pool` | 4 |
 | `Salt.MR.FlatDoorEpsFamilyW` | 4 |
 | `Salt.MR.FlatHeadFormEpsW` | 4 |
@@ -245,6 +251,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.M4CoprimeBlockMeanSq_L_gk` | 4 |
 | `Salt.MR.M4DoorGates_gk` | 4 |
 | `Salt.MR.M4RowMeanSq` | 4 |
+| `Salt.MR.S13CapGate` | 4 |
 | `Salt.MR.XCeilRiderAt` | 4 |
 | `Salt.TwinBar.LiouvilleTwinDisp` | 4 |
 | `WindowPNT` | 4 |
@@ -252,12 +259,12 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `EHall` | 3 |
 | `ProbabilityTheory.Kernel.AEFiniteKernelSupport` | 3 |
 | `Salt.Entropy.Chowla.LogChowlaAffSupply` | 3 |
+| `Salt.Entropy.Chowla.logChowla2Fails` | 3 |
 | `Salt.HB.FulcrumQualityPoly` | 3 |
 | `Salt.HB.Lemma5Eval` | 3 |
 | `Salt.MR.CofactorBulkL` | 3 |
 | `Salt.MR.DoorBandBase_gk` | 3 |
-| `Salt.MR.DoorCapBase` | 3 |
-| `Salt.MR.DoorCapBasePerBlock_gk` | 3 |
+| `Salt.MR.DoorCapErrWS_gk` | 3 |
 | `Salt.MR.DoorFuseFrame_pool'_L` | 3 |
 | `Salt.MR.DoorRowCarried` | 3 |
 | `Salt.MR.ExitClose` | 3 |
@@ -277,18 +284,17 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.M4ChiBlockMeanSq` | 3 |
 | `Salt.MR.M4ChiRowMeanSq` | 3 |
 | `Salt.MR.M4RowDatumAt` | 3 |
+| `Salt.MR.M4RowMeanSqLam` | 3 |
 | `Salt.MR.MSelect` | 3 |
 | `Salt.MR.MSelect'_L` | 3 |
 | `Salt.MR.MVHilbertUniform` | 3 |
 | `Salt.MR.MmuChiRatePrincipal` | 3 |
 | `Salt.MR.PocketSocket3Gen` | 3 |
 | `Salt.MR.PrimeTailShiftBounded` | 3 |
-| `Salt.MR.S13CapGate` | 3 |
 | `Salt.MR.S13CapGatePerBlock_L_gk` | 3 |
 | `Salt.MR.S15Sel''_L_gk_T` | 3 |
 | `Salt.MR.S16BandLaneCBounded` | 3 |
 | `Salt.MR.S16BandLaneCBoundedLH` | 3 |
-| `Salt.MR.S16BaseScaleCap96_L_gk` | 3 |
 | `Salt.MR.Squarefull` | 3 |
 | `Salt.MR.TLBlockGatesLoc` | 3 |
 | `Salt.MR.WindowSmooth` | 3 |
@@ -296,6 +302,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.TwinBar.CorrWindow` | 3 |
 | `Salt.TwinBar.LiouvilleTwinDispLog` | 3 |
 | `Salt.TwinBar.SiegelSequence` | 3 |
+| `Salt.Vk.VkSpaced` | 3 |
 | `TwinPrimeConjecture` | 3 |
 | `¬Salt.Entropy.Chowla.logChowla2Fails` | 3 |
 | `¬Salt.MR.CapFreeFloor` | 3 |
@@ -353,6 +360,8 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.MinorArcBoundTight` | 2 |
 | `Salt.MR.PocketSocket3` | 2 |
 | `Salt.MR.S15Sel''_L_T` | 2 |
+| `Salt.MR.S15Sel''_gk` | 2 |
+| `Salt.MR.S16BaseScaleCap96_gk` | 2 |
 | `Salt.MR.S16BaseScaleCapEnd_L_gk` | 2 |
 | `Salt.MR.StrideDoorAllGradesW` | 2 |
 | `Salt.MR.XCeilRiderStrictAt` | 2 |
@@ -384,7 +393,9 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.HB.NoSiegelZerosPoly` | 1 |
 | `Salt.LS.Spaced` | 1 |
 | `Salt.MR.BigXiArc` | 1 |
-| `Salt.MR.DoorCapErrWS` | 1 |
+| `Salt.MR.DoorCapBasePerBlock_L` | 1 |
+| `Salt.MR.DoorCapBase_L` | 1 |
+| `Salt.MR.DoorCapBase_L_gk` | 1 |
 | `Salt.MR.FlatCapstoneForm` | 1 |
 | `Salt.MR.FlatCapstoneFormEps` | 1 |
 | `Salt.MR.FlatCapstoneFormEpsW` | 1 |
@@ -448,7 +459,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.M4CoprimeBlockMeanSqN` | 1 |
 | `Salt.MR.M4CoprimeBlockMeanSqN_L` | 1 |
 | `Salt.MR.M4CoprimeChiBlockMeanSqN` | 1 |
-| `Salt.MR.M4RowMeanSqLam` | 1 |
 | `Salt.MR.M4SievedDoorSqBlk` | 1 |
 | `Salt.MR.M4SievedDoorSqBlk2` | 1 |
 | `Salt.MR.M4SievedDoorSqBlk2H_L_gk` | 1 |
@@ -463,11 +473,10 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.NearRat` | 1 |
 | `Salt.MR.S13BandGate'_L_gk` | 1 |
 | `Salt.MR.S15CrossingBound_gk` | 1 |
-| `Salt.MR.S15Sel''_gk` | 1 |
-| `Salt.MR.S16BaseScaleCap96_gk` | 1 |
 | `Salt.MR.S16BaseScaleCapEnd_LH_gk` | 1 |
 | `Salt.MR.S16BaseScaleCapL_gk` | 1 |
 | `Salt.MR.S16BaseScaleCap_gk` | 1 |
+| `Salt.MR.S16CofactorSupply_gk` | 1 |
 | `Salt.MR.S4ArrowUncapped` | 1 |
 | `Salt.MR.StrideSupplyAllStridesW` | 1 |
 | `Salt.MR.V7RatedFormHG_g12b_band` | 1 |
@@ -477,6 +486,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.RH.SmallNonMember` | 1 |
 | `Salt.SW.EstermannInterface` | 1 |
 | `Salt.Twelve.WinFrontierM` | 1 |
+| `Salt.Twelve.WinSlackM` | 1 |
 | `Salt.TwinBar.Admissible` | 1 |
 | `Salt.TwinBar.CorrWindowStrong` | 1 |
 | `Salt.TwinBar.DirichletRealZeroGap` | 1 |
@@ -485,7 +495,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.TwinBar.SieveAgreeCorr` | 1 |
 | `Salt.TwinBar.TripleBar` | 1 |
 | `Salt.TwinBar.TwinTypeII` | 1 |
-| `Salt.Vk.VkSpaced` | 1 |
 | `Salt.Vk.ZetaGrowthPow` | 1 |
 | `Salt.Vmvt.PairEqFracBound` | 1 |
 | `Salt.Vmvt.VmvtBound` | 1 |
@@ -497,7 +506,71 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `¬Salt.MR.WindowSmooth` | 1 |
 | `¬Salt.Parity.Completion` | 1 |
 
-## no-hypothesis-found (6817)
+## `no-hypothesis-found`, but a premise names a proposition somewhere (57)
+
+In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (`S.filter P`), or under `↔` or `∨`.
+
+| name | file:line | named |
+|---|---|---|
+| `Salt.BrunLower.mainSum_le_blockForm` | Salt/BrunLower/BlockDecomp.lean:171 | `Salt.BrunLower.chi` |
+| `Salt.BrunLower.mainSum_ge_blockForm` | Salt/BrunLower/BlockDecomp.lean:197 | `Salt.BrunLower.chi` |
+| `Salt.BrunLower.mainSum_le_of_upper'` | Salt/BrunLower/BlockDecomp.lean:226 | `Salt.BrunLower.chi` |
+| `Salt.BrunLower.mainSum_ge_of_lower'` | Salt/BrunLower/BlockDecomp.lean:244 | `Salt.BrunLower.chi` |
+| `Salt.BrunLower.mainSum_le_of_upper` | Salt/BrunLower/MainTerm.lean:263 | `Salt.BrunLower.chi` |
+| `Salt.BrunLower.mainSum_ge_of_lower` | Salt/BrunLower/MainTerm.lean:300 | `Salt.BrunLower.chi` |
+| `Salt.Chen.hHD_of_generalBV_inputs` | Salt/Chen/SwitchDyadic.lean:291 | `Salt.Chen.windowDisjoint` |
+| `Salt.Chen.hHD_of_uniform_price` | Salt/Chen/SwitchPricing.lean:221 | `Salt.Chen.windowDisjoint` |
+| `Salt.Chen.chen_weight_le_indicator` | Salt/Chen/WeightTrivia.lean:373 | `Salt.Chen.IsP2` |
+| `Salt.Entropy.Chowla.decrement_exists_of_tower` | Salt/Entropy/Chowla/Endpoints.lean:98 | `Salt.Entropy.Chowla.MIbound` |
+| `Salt.Entropy.Chowla.decrement_exists_of_tower_aff` | Salt/Entropy/Chowla/StrideDecrement.lean:684 | `Salt.Entropy.Chowla.MIboundAff` |
+| `Salt.HB.ER_Tsw'_bound_of_count` | Salt/HB/L2cERTsw.lean:371 | `Salt.HB.IsERTsw` |
+| `Salt.HB.hb_l2c_master_of_count` | Salt/HB/L2cMaster.lean:371 | `Salt.HB.IsERTsw` |
+| `Salt.HB.fl_dim4_lower` | Salt/HB/RosserDim4FL.lean:373 | `Salt.BrunLower.chi` |
+| `Salt.HB.fl_dim4_upper` | Salt/HB/RosserDim4FL.lean:397 | `Salt.BrunLower.chi` |
+| `Salt.MR.shortSum_eq26_window` | Salt/MR/Eq26Bridge.lean:380 | `Salt.MR.MemS` |
+| `Salt.MR.thm3_chebyshev_exceptional` | Salt/MR/Eq26Compose.lean:594 | `Salt.MR.MemS` |
+| `Salt.MR.thm3_pair_exceptional` | Salt/MR/Eq26Compose.lean:648 | `Salt.MR.MemS` |
+| `Salt.MR.thm3_pair_nonvacuous` | Salt/MR/Eq26Compose.lean:698 | `Salt.MR.MemS` |
+| `Salt.MR.flat_head_uniform_xceil_eps` | Salt/MR/FlatDoorEpsChain.lean:561 | `Salt.Entropy.Chowla.MRTUniformityXiL2`, `Salt.Entropy.Chowla.logChowla2Fails` |
+| `Salt.MR.flat_head_uniform_xceil_epsW` | Salt/MR/FlatDoorEpsRung2.lean:4740 | `Salt.Entropy.Chowla.MRTUniformityXiL2`, `Salt.Entropy.Chowla.logChowla2Fails` |
+| `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated` | Salt/MR/M4ArithPage.lean:696 | `Salt.MR.SocketBase` |
+| `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_pool` | Salt/MR/M4ArithPool.lean:214 | `Salt.MR.SocketBase` |
+| `Salt.MR.norm_sum_windowClass_memS_le_of_uniform` | Salt/MR/M4ClassPrice.lean:213 | `Salt.MR.MemS` |
+| `Salt.MR.m4_class_price` | Salt/MR/M4ClassPrice.lean:308 | `Salt.MR.MemS` |
+| `Salt.MR.m4_exit_socket` | Salt/MR/M4Exit.lean:337 | `Salt.MR.NearRatTight` |
+| `Salt.MR.m4_exit_socket_False` | Salt/MR/M4Exit.lean:368 | `Salt.MR.NearRatTight` |
+| `Salt.MR.m4_exit_socket_split` | Salt/MR/M4Exit.lean:487 | `Salt.MR.NearRatTight` |
+| `Salt.MR.m4_class_price_L` | Salt/MR/M4LadderLinear.lean:3394 | `Salt.MR.MemS` |
+| `Salt.MR.mrtUniformityXi_of_absWindowBound_twelve` | Salt/MR/M4Window.lean:268 | `Salt.MR.NearRatTight` |
+| `Salt.MR.sum_bigXi_norm_windowExpSum_sq_le_twelve` | Salt/MR/M4Window.lean:567 | `Salt.MR.NearRatTight` |
+| `Salt.MR.regime_headroom_at_socket` | Salt/MR/MRTPort.lean:101 | `Salt.MR.NearRatTight` |
+| `Salt.MR.m4_exit_socket_split_of_sq` | Salt/MR/MRTPortSocketSq.lean:41 | `Salt.MR.NearRatTight` |
+| `Salt.MR.m4_exit_socket_split_sq_trivial` | Salt/MR/MRTPortTrivialSplit.lean:48 | `Salt.MR.NearRatTight` |
+| `Salt.MR.bridge_side_conditions_of_mrtA3_hyps` | Salt/MR/MRTPropA3.lean:2823 | `Salt.MR.MemS` |
+| `Salt.MR.m4_exit_socket_split_45` | Salt/MR/S11Exit45.lean:69 | `Salt.MR.NearRatTight` |
+| `Salt.MR.m4_exit_socket_split_sq_arc` | Salt/MR/S11ExitL2.lean:121 | `Salt.MR.NearRatTight` |
+| `Salt.MR.m4_exit_socket_split_sq_arc_at_mrt_floors` | Salt/MR/S11ExitL2.lean:189 | `Salt.MR.NearRatTight` |
+| `Salt.MR.m4_exit_socket_split_sq_arc_at_mrt_floors_34` | Salt/MR/S11ExitL2.lean:231 | `Salt.MR.NearRatTight` |
+| `Salt.MR.flat_socket_uniform_ceiling` | Salt/MR/S16Compose.lean:194 | `Salt.MR.NearRatTight` |
+| `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_poolH_L_gk` | Salt/MR/S16ProducersH.lean:1240 | `Salt.MR.SocketBaseLH` |
+| `Salt.MR.flat_socket_uniform` | Salt/MR/S16Uniform.lean:346 | `Salt.MR.NearRatTight` |
+| `Salt.MR.sec9_eq28_exit` | Salt/MR/Sec9Glue.lean:515 | `Salt.MR.MemS` |
+| `Salt.MR.sec9_eq28_exit_const` | Salt/MR/SieveGlue.lean:146 | `Salt.MR.MemS` |
+| `Salt.MR.uset_integral_to_branches` | Salt/MR/USetBalance.lean:105 | `Salt.MR.WellSpaced` |
+| `Salt.MR.hU_exit_of_branches` | Salt/MR/USetBalance.lean:358 | `Salt.MR.WellSpaced` |
+| `Salt.MR.usetChi_integral_to_branches` | Salt/MR/USetChiTS.lean:615 | `Salt.MR.FibreWellSpaced` |
+| `Salt.MR.usetG_integral_to_branches` | Salt/MR/USetGradedBalance.lean:105 | `Salt.MR.WellSpaced` |
+| `Salt.MR.hUG_exit_of_branches` | Salt/MR/USetGradedBalance.lean:410 | `Salt.MR.WellSpaced` |
+| `Salt.MR.m4_exit_socket_split_sq_arc_forallX` | Salt/MR/XGapThread.lean:131 | `Salt.MR.NearRatTight` |
+| `Salt.MR.m4_exit_socket_split_sq_trivial_forallX` | Salt/MR/XGapThread.lean:173 | `Salt.MR.NearRatTight` |
+| `Salt.TwinBar.Sep.parity_wall_via_master` | Salt/TwinBar/Separation.lean:120 | `Salt.TwinBar.SieveAgree` |
+| `Salt.TwinBar.parity_wall` | Salt/TwinBar/Wall.lean:138 | `Salt.TwinBar.SieveAgree` |
+| `Salt.TwinBar.parity_wall_corr` | Salt/TwinBar/WallCorr.lean:198 | `Salt.TwinBar.SieveAgreeCorr` |
+| `Salt.TwinBar.parity_wall_corr_stable` | Salt/TwinBar/WallCorr.lean:231 | `Salt.TwinBar.SieveAgreeCorr` |
+| `Salt.TwinBar.parity_wall_unconditional` | Salt/TwinBar/WallUnconditional.lean:43 | `Salt.TwinBar.SieveAgree` |
+| `Salt.TwinBar.no_parity_beating_certificate_unconditional` | Salt/TwinBar/WallUnconditional.lean:56 | `Salt.TwinBar.SieveAgree` |
+
+## no-hypothesis-found (6784)
 
 | name | file:line | objects |
 |---|---|---|
@@ -1416,6 +1489,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Entropy.Chowla.outer_combine_h` | Salt/Entropy/Chowla/OuterCombine.lean:620 | characters, entropy |
 | `Salt.Entropy.Chowla.slack_witness_twinDetecting` | Salt/Entropy/Chowla/PinDichotomy.lean:102 | entropy |
 | `Salt.Entropy.Chowla.slack_witness_not_twinDetecting'` | Salt/Entropy/Chowla/PinDichotomy.lean:114 | entropy |
+| `Salt.Entropy.Chowla.blind_iff_const_fails_unguarded` | Salt/Entropy/Chowla/PinDichotomy.lean:123 | entropy |
 | `Salt.Entropy.Chowla.liouville_pinned` | Salt/Entropy/Chowla/PinDichotomy.lean:270 | characters, entropy |
 | `Salt.Entropy.Chowla.chi4w_detecting'` | Salt/Entropy/Chowla/PinDichotomy.lean:338 | entropy |
 | `Salt.Entropy.Chowla.chi4w_detecting` | Salt/Entropy/Chowla/PinDichotomy.lean:342 | entropy |
@@ -1467,7 +1541,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Entropy.Chowla.sign_split_pos` | Salt/Entropy/Chowla/SignSplit.lean:269 | entropy |
 | `Salt.Entropy.Chowla.margin_fails_vanishing_demand` | Salt/Entropy/Chowla/SpineEpsFence.lean:67 | entropy |
 | `Salt.Entropy.Chowla.margin_not_forall_of_vanishing_demand` | Salt/Entropy/Chowla/SpineEpsFence.lean:76 | entropy |
-| `Salt.Entropy.Chowla.spine_eps_constant_floor` | Salt/Entropy/Chowla/SpineEpsFence.lean:102 | entropy |
 | `Salt.Entropy.Chowla.joint_l1_le` | Salt/Entropy/Chowla/Step.lean:256 | entropy |
 | `Salt.Entropy.Chowla.condEntropy_shift_le` | Salt/Entropy/Chowla/Step.lean:432 | characters, entropy |
 | `Salt.Entropy.Chowla.step_ineq_3_11` | Salt/Entropy/Chowla/Step.lean:709 | characters, entropy |
@@ -1618,6 +1691,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Entropy.Chowla.badSet_transport_at_calibration_h` | Salt/Entropy/Chowla/Transport.lean:181 | characters, entropy |
 | `Salt.Entropy.Chowla.badSet_transport` | Salt/Entropy/Chowla/Transport.lean:244 | characters, entropy |
 | `Salt.Entropy.Chowla.badSet_transport_at_calibration` | Salt/Entropy/Chowla/Transport.lean:274 | characters, entropy |
+| `Salt.Entropy.Chowla.orthogonality_wall` | Salt/Entropy/Chowla/TransportWall.lean:143 | entropy |
 | `Salt.Entropy.Chowla.weakUniform_generic` | Salt/Entropy/Chowla/WeakUniform.lean:139 | entropy |
 | `Salt.Entropy.Chowla.weakUniform_spine` | Salt/Entropy/Chowla/WeakUniform.lean:184 | characters, entropy |
 | `Salt.Entropy.Chowla.primeWindow_card_le_of_regime` | Salt/Entropy/Chowla/WindowCount.lean:47 | entropy |
@@ -3105,26 +3179,23 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.band_floor_M0_vk` | Salt/MR/FarL2.lean:628 | characters |
 | `Salt.MR.box_floor_M0` | Salt/MR/FarL2.lean:672 | characters |
 | `Salt.MR.windowSum_l2_mvt` | Salt/MR/FarL2.lean:813 | characters |
-| `Salt.MR.continuous_windowSum_sq` | Salt/MR/FarL2.lean:852 | characters |
-| `Salt.MR.integrableOn_windowSum_sq_div_sq` | Salt/MR/FarL2.lean:864 | characters |
-| `Salt.MR.crossKerFar_le_weighted_l2` | Salt/MR/FarL2.lean:900 | characters |
-| `Salt.MR.box_floor_M0_liouChi` | Salt/MR/FarL2.lean:1001 | characters |
-| `Salt.MR.box_floor_M0_pieceDatum` | Salt/MR/FarL2.lean:1023 | characters |
-| `Salt.MR.box_floor_clears_gate_45` | Salt/MR/FarL2.lean:1050 | characters |
+| `Salt.MR.crossKerFar_le_weighted_l2` | Salt/MR/FarL2.lean:868 | characters |
+| `Salt.MR.box_floor_M0_liouChi` | Salt/MR/FarL2.lean:973 | characters |
+| `Salt.MR.box_floor_M0_pieceDatum` | Salt/MR/FarL2.lean:995 | characters |
+| `Salt.MR.box_floor_clears_gate_45` | Salt/MR/FarL2.lean:1022 | characters |
 | `Salt.MR.dpoly_eq_sum_blocks` | Salt/MR/FarL2Dyadic.lean:161 | characters |
 | `Salt.MR.dpoly_block_l2_mvt` | Salt/MR/FarL2Dyadic.lean:221 | characters |
 | `Salt.MR.far_weight_le_of_linear_growth` | Salt/MR/FarL2Dyadic.lean:403 | characters |
-| `Salt.MR.windowSum_l2_block_mvt` | Salt/MR/FarL2Dyadic.lean:464 | characters |
-| `Salt.MR.winL2Tail_dyadic_le` | Salt/MR/FarL2Dyadic.lean:525 | characters |
-| `Salt.MR.farL2_grade_clears_gate` | Salt/MR/FarL2Dyadic.lean:560 | characters |
-| `Salt.MR.crossKerFar_polylog` | Salt/MR/FarL2Dyadic.lean:602 | characters |
-| `Salt.MR.winL2Coeff_norm_antitone` | Salt/MR/FarL2Dyadic.lean:625 | characters |
-| `Salt.MR.winL2Mass_antitone` | Salt/MR/FarL2Dyadic.lean:641 | characters |
-| `Salt.MR.winL2Price_antitone` | Salt/MR/FarL2Dyadic.lean:652 | characters |
-| `Salt.MR.farL2Grade_antitone` | Salt/MR/FarL2Dyadic.lean:662 | characters |
-| `Salt.MR.crossKerFar_polylog_uniform` | Salt/MR/FarL2Dyadic.lean:691 | characters |
-| `Salt.MR.joint_cs_trunc_polylog_witness` | Salt/MR/FarL2Dyadic.lean:927 | characters |
-| `Salt.MR.dilated_scale_grade_polylog_witness` | Salt/MR/FarL2Dyadic.lean:966 | characters |
+| `Salt.MR.continuous_windowSum_sq` | Salt/MR/FarL2Dyadic.lean:461 | characters |
+| `Salt.MR.windowSum_l2_block_mvt` | Salt/MR/FarL2Dyadic.lean:473 | characters |
+| `Salt.MR.winL2Tail_dyadic_le` | Salt/MR/FarL2Dyadic.lean:533 | characters |
+| `Salt.MR.farL2_grade_clears_gate` | Salt/MR/FarL2Dyadic.lean:570 | characters |
+| `Salt.MR.crossKerFar_polylog` | Salt/MR/FarL2Dyadic.lean:614 | characters |
+| `Salt.MR.winL2Coeff_norm_antitone` | Salt/MR/FarL2Dyadic.lean:643 | characters |
+| `Salt.MR.winL2Mass_antitone` | Salt/MR/FarL2Dyadic.lean:659 | characters |
+| `Salt.MR.winL2Price_antitone` | Salt/MR/FarL2Dyadic.lean:670 | characters |
+| `Salt.MR.farL2Grade_antitone` | Salt/MR/FarL2Dyadic.lean:680 | characters |
+| `Salt.MR.crossKerFar_polylog_uniform` | Salt/MR/FarL2Dyadic.lean:713 | characters |
 | `Salt.MR.Tstar_mono` | Salt/MR/FarStar.lean:176 | characters |
 | `Salt.MR.far_kernel_bound_star` | Salt/MR/FarStar.lean:219 | characters |
 | `Salt.MR.far_kfar_star_le` | Salt/MR/FarStar.lean:271 | characters |
@@ -3136,6 +3207,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.seam_gate_star_package` | Salt/MR/FarStar.lean:575 | characters |
 | `Salt.MR.crownWd_exists_charge` | Salt/MR/FlatDoorAllGrades.lean:60 | characters |
 | `Salt.MR.flatDoorAllGradesW_holds` | Salt/MR/FlatDoorAllGrades.lean:107 | characters |
+| `Salt.MR.crownNV_Wdelta_nonvacuous_holds` | Salt/MR/FlatDoorAllGrades.lean:172 | characters |
 | `Salt.MR.flat_head_uniform_xceil_epsW_band` | Salt/MR/FlatDoorAllGradesBand.lean:582 | characters |
 | `Salt.MR.crownBand_long_of_tight` | Salt/MR/FlatDoorAllGradesBand.lean:1371 | characters |
 | `Salt.MR.crownBand_long_of_tightArm` | Salt/MR/FlatDoorAllGradesBand.lean:1453 | characters |
@@ -3199,7 +3271,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.crownK6_Hlo_succ_le_Hhi` | Salt/MR/FlatDoorParityFloor.lean:113 | characters |
 | `Salt.MR.crownK6_odd_in_range` | Salt/MR/FlatDoorParityFloor.lean:131 | characters |
 | `Salt.MR.crownK6_not_every_grade` | Salt/MR/FlatDoorParityFloor.lean:177 | characters |
-| `Salt.MR.crownK6_flat_order_forced` | Salt/MR/FlatDoorParityFloor.lean:189 | characters |
+| `Salt.MR.crownK6_Wdelta_regime_moves` | Salt/MR/FlatDoorParityFloor.lean:210 | characters |
 | `Salt.MR.charge_exists` | Salt/MR/FlatDoorUniform.lean:77 | characters |
 | `Salt.MR.flatDesignBase_mono'` | Salt/MR/FlatDoorUniform.lean:93 | characters |
 | `Salt.MR.le_flatDesignBase_of_loglog` | Salt/MR/FlatDoorUniform.lean:100 | characters |
@@ -4363,16 +4435,11 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.lam_eq_lamCoeff_of_prime` | Salt/MR/MRTPort.lean:243 | characters |
 | `Salt.MR.pretDistSq_lam_eq_lamCoeff` | Salt/MR/MRTPort.lean:255 | characters |
 | `Salt.MR.mrtCompMultDatum_lamCoeff` | Salt/MR/MRTPort.lean:301 | characters |
-| `Salt.MR.capFreeFloor_lamChi_eventually` | Salt/MR/MRTPort.lean:376 | characters |
-| `Salt.MR.mrtQuality_lamCoeff_ge` | Salt/MR/MRTPort.lean:410 | characters |
-| `Salt.MR.mrtQuality_lamCoeff_le_exp` | Salt/MR/MRTPort.lean:421 | characters |
-| `Salt.MR.W_first_arm` | Salt/MR/MRTPort.lean:473 | characters |
+| `Salt.MR.W_first_arm` | Salt/MR/MRTPort.lean:398 | characters |
 | `Salt.MR.lamCoeff_mul_coprime` | Salt/MR/MRTPortA1.lean:72 | characters |
 | `Salt.MR.mul_exp_neg_le_two_div` | Salt/MR/MRTPortA1Tail.lean:39 | characters |
 | `Salt.MR.mrtA1_rhs_tail_le` | Salt/MR/MRTPortA1Tail.lean:52 | characters |
 | `Salt.MR.exit_lam_tail_absorb` | Salt/MR/MRTPortExitLam.lean:57 | characters |
-| `Salt.MR.m4_exit_lam_of_rowMeanSqLam` | Salt/MR/MRTPortExitLam.lean:76 | characters |
-| `Salt.MR.m4_exit_lam_of_rowMeanSqLam_gated` | Salt/MR/MRTPortExitLamGated.lean:80 | characters |
 | `Salt.MR.m4_ladder_gates_lam` | Salt/MR/MRTPortLadderGates.lean:58 | characters |
 | `Salt.MR.log_le_div_add_const_128` | Salt/MR/MRTPortMLower.lean:73 | characters |
 | `Salt.MR.log3_shift_le_linear` | Salt/MR/MRTPortMLower.lean:89 | characters |
@@ -4949,8 +5016,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.mrThreshold_le_x` | Salt/MR/RegimeHead.lean:333 | characters |
 | `Salt.MR.heps_arm_of_epsFloor` | Salt/MR/RegimeHead.lean:351 | characters |
 | `Salt.MR.regime_head_W_headroom` | Salt/MR/RegimeHead.lean:374 | characters |
-| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist` | Salt/MR/RegisterCompose.lean:166 | characters |
-| `Salt.MR.logChowla2_ineffective_v6` | Salt/MR/RegisterCompose.lean:322 | characters |
 | `Salt.MR.s16cof_exit_decay` | Salt/MR/RegisterInhabit.lean:102 | characters |
 | `Salt.MR.cofk_ramI_bot_mem` | Salt/MR/RegisterInhabit.lean:150 | characters |
 | `Salt.MR.cofkL_bulk_infeasible` | Salt/MR/RegisterInhabit.lean:209 | characters |
@@ -4993,7 +5058,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.norm_doorPunctCoeffU_le_one` | Salt/MR/S11CoefWS.lean:112 | characters |
 | `Salt.MR.m4_exit_socket_split_45` | Salt/MR/S11Exit45.lean:69 | characters |
 | `Salt.MR.tower_conjunct_45_le_five` | Salt/MR/S11Exit45.lean:94 | characters |
-| `Salt.MR.m4_exit_socket_split_sq` | Salt/MR/S11ExitL2.lean:81 | characters |
 | `Salt.MR.m4_exit_socket_split_sq_arc` | Salt/MR/S11ExitL2.lean:121 | sieves, characters |
 | `Salt.MR.m4_exit_socket_split_sq_arc_at_mrt_floors` | Salt/MR/S11ExitL2.lean:189 | sieves, characters |
 | `Salt.MR.m4_exit_socket_split_sq_arc_at_mrt_floors_34` | Salt/MR/S11ExitL2.lean:231 | sieves, characters |
@@ -5027,7 +5091,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.capeps_row_tail_h_14` | Salt/MR/S13CapGateLinearLH.lean:1587 | characters |
 | `Salt.MR.capfloor_lam_core_h_232` | Salt/MR/S13CapGateLinearLH.lean:1709 | characters |
 | `Salt.MR.capeps_row_p2_h_b9` | Salt/MR/S13CapGateLinearLH.lean:1828 | characters |
-| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling` ·free-constant | Salt/MR/S13CapGateLinearLH.lean:3234 | characters |
 | `Salt.MR.s13Delta0_ge` | Salt/MR/S13FramesA.lean:73 | characters |
 | `Salt.MR.s13M_log` | Salt/MR/S13FramesA.lean:87 | characters |
 | `Salt.MR.s13_b_floor_cert` | Salt/MR/S13FramesA.lean:102 | characters |
@@ -5105,15 +5168,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.s16_audit_neglog_rho_le_wide_h` | Salt/MR/S16Budget.lean:1149 | characters |
 | `Salt.MR.s16_audit_neglog_rho_le_417_h` | Salt/MR/S16Budget.lean:1169 | characters |
 | `Salt.MR.flat_socket_uniform_ceiling` | Salt/MR/S16Compose.lean:194 | sieves, characters |
-| `Salt.MR.s15_crossing_supplied_L_gk_ceiling` ·free-constant | Salt/MR/S16Compose.lean:1068 | characters |
-| `Salt.MR.logChowla2_ineffective_v3` | Salt/MR/S16Compose.lean:1194 | characters |
-| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0` ·free-constant | Salt/MR/S16ComposeLH.lean:2298 | characters |
-| `Salt.MR.logChowla2_ineffective_v3_h` | Salt/MR/S16ComposeLH.lean:2430 | characters |
-| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_b9` | Salt/MR/S16ComposeLH.lean:3161 | characters |
 | `Salt.MR.s16_bandLaneWinL_holdsU` | Salt/MR/S16ComposeV4.lean:103 | characters |
-| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0` ·free-constant | Salt/MR/S16ComposeV4.lean:724 | characters |
-| `Salt.MR.logChowla2_ineffective_v4` | Salt/MR/S16ComposeV4.lean:895 | characters |
-| `Salt.MR.s15_crossing_supplied_L_gk` ·free-constant | Salt/MR/S16FlatFinal.lean:67 | characters |
 | `Salt.MR.budgetAFlat_spend` | Salt/MR/S16FlatTerminal.lean:79 | characters |
 | `Salt.MR.flat_design_window_demand` | Salt/MR/S16FlatTerminal.lean:88 | characters |
 | `Salt.MR.flatHead_budget_pair` | Salt/MR/S16FlatTerminal.lean:109 | characters |
@@ -5211,7 +5266,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.flat_socket_uniform` | Salt/MR/S16Uniform.lean:346 | sieves, characters |
 | `Salt.MR.s16_bandLaneWinL_holds_uniform` | Salt/MR/S16Uniform.lean:1216 | characters |
 | `Salt.MR.s16_bandLaneWinL_holds` | Salt/MR/S16Uniform.lean:1262 | characters |
-| `Salt.MR.logChowla2_ineffective_v2` | Salt/MR/S16Uniform.lean:1803 | characters |
 | `Salt.MR.s16_bandLaneWinLH_holds` | Salt/MR/S16UniformLH.lean:269 | characters |
 | `Salt.MR.s16_bandLaneWinLH_holdsU` | Salt/MR/S16UniformLH.lean:301 | characters |
 | `Salt.MR.restrictAbove_one_prime` | Salt/MR/SPartCore.lean:67 | characters |
@@ -5475,7 +5529,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.capeps_row_phi_h_L` | Salt/MR/StrideDoorAllGrades.lean:3948 | characters |
 | `Salt.MR.capeps_row_tail_h_L` | Salt/MR/StrideDoorAllGrades.lean:3991 | characters |
 | `Salt.MR.capeps_row_p2_h_L` | Salt/MR/StrideDoorAllGrades.lean:4094 | characters |
-| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_L` | Salt/MR/StrideDoorAllGrades.lean:4430 | characters |
 | `Salt.MR.loglog_mul_flatDesignBase_le_L` | Salt/MR/StrideDoorAllGrades.lean:4653 | characters |
 | `Salt.MR.flatDesignBase_clears_stride_floors_L` | Salt/MR/StrideDoorAllGrades.lean:4706 | characters |
 | `Salt.MR.zCharge_exists` | Salt/MR/StrideDoorAllGrades.lean:5076 | characters |
@@ -5774,10 +5827,8 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.densSieve_tail_le` | Salt/MR/TypicalDensity.lean:679 | sieves, characters |
 | `Salt.MR.densGate_of_sqrt` | Salt/MR/TypicalDensity.lean:882 | characters |
 | `Salt.MR.typical_density_le` | Salt/MR/TypicalDensity.lean:906 | characters |
-| `Salt.MR.densSieve_boundingSum_ge_sqrt` | Salt/MR/TypicalDensity.lean:975 | sieves, characters |
-| `Salt.MR.typical_density_le_sqrt` | Salt/MR/TypicalDensity.lean:1011 | characters |
-| `Salt.MR.typical_density_union_le` | Salt/MR/TypicalDensity.lean:1075 | characters |
-| `Salt.MR.blockOmega_eq_zero_iff_coprime_bandProd` | Salt/MR/TypicalDensity.lean:1167 | characters |
+| `Salt.MR.typical_density_union_le` | Salt/MR/TypicalDensity.lean:1006 | characters |
+| `Salt.MR.blockOmega_eq_zero_iff_coprime_bandProd` | Salt/MR/TypicalDensity.lean:1098 | characters |
 | `Salt.MR.coprime_bandProd_of_blockOmega_zero` | Salt/MR/TypicalPrice.lean:99 | characters |
 | `Salt.MR.blockfree_sum_le` | Salt/MR/TypicalPrice.lean:124 | characters |
 | `Salt.MR.ramP2mass_win_le` | Salt/MR/TypicalPrice.lean:371 | characters |
@@ -5906,20 +5957,13 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.halaszPrimesChi_pointwise_of_gates_bounded_cs` | Salt/MR/V7B.lean:284 | characters |
 | `Salt.MR.usetGChi_window_meansq_gated_family_perBlock_bounded_cs` | Salt/MR/V7B.lean:311 | characters |
 | `Salt.MR.usetGChi_row_exit_perChi_perBlock_bounded_cs` | Salt/MR/V7B.lean:393 | characters |
-| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist_csfree` | Salt/MR/V7B.lean:753 | characters |
-| `Salt.MR.logChowla2_ineffective_v6_csarm` | Salt/MR/V7B.lean:886 | characters |
 | `Salt.MR.flatDesignBase_sqrt_ge` | Salt/MR/V7C.lean:62 | characters |
 | `Salt.MR.t0_arm_two_levels` | Salt/MR/V7C.lean:75 | characters |
 | `Salt.MR.t0_arm_three_levels` | Salt/MR/V7C.lean:98 | characters |
 | `Salt.MR.t0_arm_le_tolerance` | Salt/MR/V7C.lean:109 | characters |
 | `Salt.MR.t0_arm_four_levels_fails` | Salt/MR/V7C.lean:123 | characters |
-| `Salt.MR.logChowla2_ineffective_v6_T0arm` | Salt/MR/V7C.lean:179 | characters |
-| `Salt.MR.logChowla2_ineffective_v7` | Salt/MR/V7E.lean:76 | characters |
 | `Salt.MR.logChowla2_ineffective_v7_g0` | Salt/MR/V7E.lean:203 | characters |
 | `Salt.MR.logChowla2_ineffective_v7_ksarm_g0` | Salt/MR/V7Headline.lean:144 | characters |
-| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist_csfree_kswin` | Salt/MR/V7Ks.lean:247 | characters |
-| `Salt.MR.logChowla2_ineffective_v7_ksarm` | Salt/MR/V7Ks.lean:410 | characters |
-| `Salt.MR.logChowla2_ineffective_v7_of_ksarm` | Salt/MR/V7Ks.lean:521 | characters |
 | `Salt.MR.cofkR_cushion_of_armVt` | Salt/MR/V7Rated.lean:85 | characters |
 | `Salt.MR.cofkR_cofactorSupply_L_gk_rated` | Salt/MR/V7Rated.lean:164 | characters |
 | `Salt.MR.logChowla2_v7_rated` | Salt/MR/V7Rated.lean:896 | characters |
@@ -6028,7 +6072,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.s15Arm_log_le` | Salt/MR/XThread.lean:530 | characters |
 | `Salt.MR.xceil_arm_split_h` | Salt/MR/XThread.lean:1047 | characters |
 | `Salt.MR.xceilRiderStrict_zero` | Salt/MR/XThread.lean:1236 | characters |
-| `Salt.MR.logChowla2_ineffective_v5` | Salt/MR/XThread.lean:1385 | characters |
 | `Salt.MR.vkShallowWidthSharp_one` | Salt/MR/ZetaInvShallow.lean:81 | zeros, characters |
 | `Salt.MR.exists_zetaShallowGate` | Salt/MR/ZetaInvShallow.lean:89 | zeros, characters |
 | `Salt.MR.zeta_shallow_scales` | Salt/MR/ZetaInvShallow.lean:114 | zeros, characters |
@@ -6817,7 +6860,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.SW.zeta_zero_free_region` | Salt/SW/ZetaZeroFree.lean:235 | zeros, sieves |
 | `Salt.ThreePrimes.three_primes` | Salt/ThreePrimes/Assembly.lean:800 | other |
 | `Salt.Twelve.M5_cert` | Salt/Twelve/Certificate.lean:272 | sieves |
-| `Salt.Twelve.winFrontierMW_of` | Salt/Twelve/FrontierM.lean:132 | sieves |
 | `Salt.Twelve.collision_yF_M` | Salt/Twelve/InnerS1.lean:956 | sieves |
 | `Salt.Twelve.phiUpperAtom_final` | Salt/Twelve/PhiUpperReindex.lean:499 | sieves |
 | `Salt.Twelve.bounded_gaps_reduces_twelve` | Salt/Twelve/Pigeonhole12.lean:98 | sieves |
@@ -7047,7 +7089,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Vk.vkDelta_slack_le` | Salt/Vk/Core.lean:167 | zeros, exponential sums |
 | `Salt.Vk.vk_two_Y_le` | Salt/Vk/Core.lean:224 | zeros, exponential sums |
 | `Salt.Vk.vk_exp_ineq` | Salt/Vk/Core.lean:236 | zeros, exponential sums |
-| `Salt.Vk.vk_block_core` | Salt/Vk/Core.lean:263 | zeros, exponential sums |
 | `Salt.Vk.zeta_sub_dirichlet_bound` | Salt/Vk/Growth.lean:30 | zeros, exponential sums |
 | `Salt.Vk.vk_dirichlet_block_le` | Salt/Vk/GrowthPow.lean:55 | zeros, exponential sums |
 | `Salt.Vk.vk_dirichlet_sum_le` | Salt/Vk/GrowthPow.lean:232 | zeros, exponential sums |
@@ -7105,7 +7146,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Vk.vk_block_taylor_reduce_twist` | Salt/Vk/Twist.lean:164 | zeros, exponential sums |
 | `Salt.Vk.zeta_block_dispatch_twist` | Salt/Vk/TwistHigh.lean:47 | zeros, exponential sums |
 | `Salt.Vk.vk_dirichlet_block_twist_all` | Salt/Vk/TwistHigh.lean:204 | zeros, exponential sums |
-| `Salt.Vk.vk_block_core_twist` | Salt/Vk/TwistLadder.lean:92 | zeros, exponential sums |
 | `Salt.Vk.vk_window_bound_twist` | Salt/Vk/TwistLadder.lean:417 | zeros, exponential sums |
 | `Salt.Vk.vk_window_prefix_twist` | Salt/Vk/TwistLadder.lean:470 | zeros, exponential sums |
 | `Salt.Vk.vk_window_scale_twist` | Salt/Vk/TwistLadder.lean:693 | zeros, exponential sums |
@@ -7319,7 +7359,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Weil.stepanov_one_sided_card_le` | Salt/Weil/StepanovSolve.lean:254 | exponential sums |
 | `Salt.Weil.weil_stepanov` | Salt/Weil/WeilStepanov.lean:77 | exponential sums |
 
-## conditional (1658)
+## conditional (1683)
 
 | name | file:line | objects | hypotheses |
 |---|---|---|---|
@@ -7395,7 +7435,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Entropy.Chowla.mutualInfo_eq_integral_condDistrib_defect` | Salt/Entropy/Chowla/MarkovExtract.lean:91 | entropy | `FiniteRange` |
 | `Salt.Entropy.Chowla.decrement_markov` | Salt/Entropy/Chowla/MarkovExtract.lean:112 | entropy | `FiniteRange` |
 | `Salt.Entropy.Chowla.twinDetecting'_imp` | Salt/Entropy/Chowla/PinDichotomy.lean:82 | entropy | `Salt.Entropy.Chowla.TwinDetecting'` |
-| `Salt.Entropy.Chowla.blind_iff_const_fails_unguarded` | Salt/Entropy/Chowla/PinDichotomy.lean:123 | entropy | `Salt.Entropy.Chowla.PairCollapse` |
 | `Salt.Entropy.Chowla.blind_iff_const` | Salt/Entropy/Chowla/PinDichotomy.lean:141 | entropy | `Salt.Entropy.Chowla.PmNormalized`, `Salt.Entropy.Chowla.PairCollapse` |
 | `Salt.Entropy.Chowla.pin_iff_detecting` | Salt/Entropy/Chowla/PinDichotomy.lean:215 | entropy | `Salt.Entropy.Chowla.PmNormalized`, `Salt.Entropy.Chowla.PairCollapse` |
 | `Salt.Entropy.Chowla.pinned_door` | Salt/Entropy/Chowla/PinDichotomy.lean:233 | entropy | `Salt.Entropy.Chowla.PmNormalized`, `Salt.Entropy.Chowla.PairCollapse` |
@@ -7410,18 +7449,19 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Entropy.Chowla.log_chowla_two_budget_head_of_standoff` | Salt/Entropy/Chowla/SiegelFree.lean:83 | entropy | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.MRTUniformityXi` |
 | `Salt.Entropy.Chowla.log_chowla_two_door_only_xi_of_standoff` | Salt/Entropy/Chowla/SiegelFree.lean:152 | entropy | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.MRTUniformityXi` |
 | `Salt.Entropy.Chowla.log_chowla_two_door_only_of_standoff` | Salt/Entropy/Chowla/SiegelFree.lean:163 | entropy | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.MRTUniformity` |
-| `Salt.Entropy.Chowla.spine_eps_constant_floor_of_standoff` | Salt/Entropy/Chowla/SiegelFree.lean:174 | entropy | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.Entropy.Chowla.spine_eps_constant_floor_of_standoff` | Salt/Entropy/Chowla/SiegelFree.lean:174 | entropy | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.MRTUniformityXi` |
 | `Salt.Entropy.Chowla.log_chowla_two_budget_head_of_sevenEighths` | Salt/Entropy/Chowla/SiegelFree.lean:192 | entropy | `Salt.TwinBar.DirichletSevenEighths`, `Salt.Entropy.Chowla.MRTUniformityXi` |
 | `Salt.Entropy.Chowla.log_chowla_two_door_only_of_sevenEighths` | Salt/Entropy/Chowla/SiegelFree.lean:201 | entropy | `Salt.TwinBar.DirichletSevenEighths`, `Salt.Entropy.Chowla.MRTUniformity` |
-| `Salt.Entropy.Chowla.spine_eps_constant_floor_of_sevenEighths` | Salt/Entropy/Chowla/SiegelFree.lean:209 | entropy | `Salt.TwinBar.DirichletSevenEighths` |
+| `Salt.Entropy.Chowla.spine_eps_constant_floor_of_sevenEighths` | Salt/Entropy/Chowla/SiegelFree.lean:209 | entropy | `Salt.TwinBar.DirichletSevenEighths`, `Salt.Entropy.Chowla.MRTUniformityXi` |
 | `Salt.Entropy.Chowla.sign_split_of_not_fails` | Salt/Entropy/Chowla/SignSplit.lean:209 | entropy | `¬Salt.Entropy.Chowla.logChowla2Fails` |
 | `Salt.Entropy.Chowla.sign_split_door_only` | Salt/Entropy/Chowla/SignSplit.lean:230 | entropy | `Salt.Entropy.Chowla.MRTUniformityXi` |
 | `Salt.Entropy.Chowla.sign_split_quarter_log` | Salt/Entropy/Chowla/SignSplit.lean:252 | entropy | `¬Salt.Entropy.Chowla.logChowla2Fails` |
 | `Salt.Entropy.Chowla.sign_split_fifth` | Salt/Entropy/Chowla/SignSplit.lean:278 | entropy | `¬Salt.Entropy.Chowla.logChowla2Fails` |
-| `Salt.Entropy.Chowla.log_chowla_two_conditional` | Salt/Entropy/Chowla/SpineClose.lean:28 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformity`, `Salt.Entropy.Chowla.logChowla2Fails` |
-| `Salt.Entropy.Chowla.log_chowla_two_conditional_regime` | Salt/Entropy/Chowla/SpineClose.lean:177 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformity`, `Salt.Entropy.Chowla.logChowla2Fails` |
+| `Salt.Entropy.Chowla.log_chowla_two_conditional` | Salt/Entropy/Chowla/SpineClose.lean:28 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformity` |
+| `Salt.Entropy.Chowla.log_chowla_two_conditional_regime` | Salt/Entropy/Chowla/SpineClose.lean:177 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformity` |
 | `Salt.Entropy.Chowla.log_chowla_two_budget_head_g_sq_count_hloCap_epsFamily` | Salt/Entropy/Chowla/SpineEpsFamily.lean:65 | entropy | `Salt.Entropy.Chowla.MRTUniformityXiL2` |
-| `Salt.Entropy.Chowla.log_chowla_two_conditional_hoisted` | Salt/Entropy/Chowla/SpineFinal.lean:361 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformity`, `Salt.Entropy.Chowla.logChowla2Fails` |
+| `Salt.Entropy.Chowla.spine_eps_constant_floor` | Salt/Entropy/Chowla/SpineEpsFence.lean:102 | entropy | `Salt.Entropy.Chowla.MRTUniformityXi` |
+| `Salt.Entropy.Chowla.log_chowla_two_conditional_hoisted` | Salt/Entropy/Chowla/SpineFinal.lean:361 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformity` |
 | `Salt.Entropy.Chowla.log_chowla_two_final` | Salt/Entropy/Chowla/SpineFinal.lean:426 | entropy | `Salt.Entropy.Chowla.MRTUniformity` |
 | `Salt.Entropy.Chowla.log_chowla_two_final_xi` | Salt/Entropy/Chowla/SpineFinal.lean:522 | entropy | `Salt.Entropy.Chowla.MRTUniformityXi` |
 | `Salt.Entropy.Chowla.log_chowla_two_budget_head` | Salt/Entropy/Chowla/SpineFinal.lean:751 | entropy | `Salt.Entropy.Chowla.MRTUniformityXi` |
@@ -7467,7 +7507,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.Entropy.Chowla.log_chowla_two_shell_xi_h` | Salt/Entropy/Chowla/Theorem23Shell.lean:595 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformityXiH` |
 | `Salt.Entropy.Chowla.log_chowla_two_of_door` | Salt/Entropy/Chowla/TowerDischarge.lean:97 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformity` |
 | `Salt.Entropy.Chowla.slots_iff_completelyMult` | Salt/Entropy/Chowla/TransportWall.lean:109 | entropy | `Salt.Entropy.Chowla.PmNormalized` |
-| `Salt.Entropy.Chowla.orthogonality_wall` | Salt/Entropy/Chowla/TransportWall.lean:143 | entropy | `Salt.Entropy.Chowla.PairCollapse` |
 | `Salt.Entropy.Chowla.no_slot_derived_twin_linkage` | Salt/Entropy/Chowla/TransportWall.lean:155 | entropy | `Salt.Entropy.Chowla.TwinDetecting` |
 | `FiniteRange.real_full` | Salt/Entropy/FiniteRange.lean:179 | entropy | `FiniteRange` |
 | `FiniteRange.null_of_compl` | Salt/Entropy/FiniteRange.lean:189 | entropy | `FiniteRange` |
@@ -7691,8 +7730,8 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.hRHS_socket_of_far` | Salt/MR/FarClose.lean:443 | characters | `Salt.MR.ShortIntervalDatum`, `Salt.MR.JointIntegrableAt` |
 | `Salt.MR.ball_sup_closed` | Salt/MR/FarClose.lean:495 | characters | `Salt.MR.ShortIntervalDatum`, `Salt.MR.JointIntegrableAt` |
 | `Salt.MR.plog_floor_nonreal` | Salt/MR/FarL2.lean:330 | characters | `Salt.MR.VkTwistUB` |
-| `Salt.MR.joint_cs_trunc_polylog` | Salt/MR/FarL2Dyadic.lean:780 | characters | `Salt.MR.JointIntegrableAtC` |
-| `Salt.MR.dilated_scale_grade_polylog` | Salt/MR/FarL2Dyadic.lean:835 | characters | `Salt.MR.ShortIntervalDatum` |
+| `Salt.MR.joint_cs_trunc_polylog` | Salt/MR/FarL2Dyadic.lean:803 | characters | `Salt.MR.JointIntegrableAtC` |
+| `Salt.MR.dilated_scale_grade_polylog` | Salt/MR/FarL2Dyadic.lean:862 | characters | `Salt.MR.ShortIntervalDatum` |
 | `Salt.MR.rhs_grade_at_scale_closed_star` | Salt/MR/FarStar.lean:613 | characters | `Salt.MR.ShortIntervalDatum`, `Salt.MR.JointIntegrableAt` |
 | `Salt.MR.hRHS_socket_star` | Salt/MR/FarStar.lean:653 | characters | `Salt.MR.ShortIntervalDatum`, `Salt.MR.JointIntegrableAt` |
 | `Salt.MR.ball_sup_closed_star_uniform` | Salt/MR/FarStar.lean:708 | characters | `Salt.MR.ShortIntervalDatum`, `Salt.MR.JointIntegrableAt` |
@@ -7700,8 +7739,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.flatHeadFormEpsW_at_grade` | Salt/MR/FlatDoorAllGrades.lean:89 | characters | `Salt.MR.FlatHeadFormEpsW` |
 | `Salt.MR.crownWd_zero_level_landed` | Salt/MR/FlatDoorAllGrades.lean:121 | characters | `Salt.MR.FlatDoorAllGradesW` |
 | `Salt.MR.crownWd_L1_on_flat` | Salt/MR/FlatDoorAllGrades.lean:134 | characters | `Salt.MR.FlatDoorAllGradesW` |
-| `Salt.MR.crownNV_Wdelta_nonvacuous` | Salt/MR/FlatDoorAllGrades.lean:150 | characters | `Salt.MR.FlatDoorAllGradesW`, `Salt.Entropy.Chowla.MRTUniformityXiL2` |
-| `Salt.MR.crownNV_Wdelta_nonvacuous_holds` | Salt/MR/FlatDoorAllGrades.lean:172 | characters | `Salt.Entropy.Chowla.MRTUniformityXiL2` |
+| `Salt.MR.crownNV_Wdelta_nonvacuous` | Salt/MR/FlatDoorAllGrades.lean:150 | characters | `Salt.MR.FlatDoorAllGradesW` |
 | `Salt.MR.chowlaRegimeFlat_exists_param_head_xceil_at_tight` | Salt/MR/FlatDoorAllGradesBand.lean:499 | characters | `Salt.MR.XCeilRiderAt` |
 | `Salt.MR.flat_socket_generic_epsW_band` | Salt/MR/FlatDoorAllGradesBand.lean:661 | characters | `Salt.MR.FlatHeadFormEpsW_band` |
 | `Salt.MR.flat_doorL2_generic_epsW_band` | Salt/MR/FlatDoorAllGradesBand.lean:695 | characters | `Salt.MR.FlatSocketFormEpsW_band` |
@@ -7775,7 +7813,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.crownNV_landedW_nonvacuous` | Salt/MR/FlatDoorNonVacuity.lean:140 | characters | `Salt.Entropy.Chowla.MRTUniformityXiL2` |
 | `Salt.MR.crownK6_grade_floor_at` | Salt/MR/FlatDoorParityFloor.lean:141 | characters | `Salt.Entropy.Chowla.MRTUniformityXiL2` |
 | `Salt.MR.crownK6_grade_floor` | Salt/MR/FlatDoorParityFloor.lean:163 | characters | `Salt.Entropy.Chowla.MRTUniformityXiL2` |
-| `Salt.MR.crownK6_Wdelta_regime_moves` | Salt/MR/FlatDoorParityFloor.lean:210 | characters | `Salt.Entropy.Chowla.MRTUniformityXiL2` |
+| `Salt.MR.crownK6_flat_order_forced` | Salt/MR/FlatDoorParityFloor.lean:189 | characters | `Salt.Entropy.Chowla.MRTUniformityXiL2` |
 | `Salt.MR.logChowla2_epsFamily_flatDoor_floor_of_sevenEighths` | Salt/MR/FlatDoorSevenEighths.lean:43 | characters | `Salt.TwinBar.DirichletSevenEighths` |
 | `Salt.MR.standoff_real_carve` | Salt/MR/FlatDoorStandoff.lean:57 | characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.MR.xiCarveWidth_of_siegel_of_standoff` | Salt/MR/FlatDoorStandoff.lean:161 | characters | `Salt.SW.NoSiegelZerosAt` |
@@ -7788,9 +7826,9 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.usetGChi_window_meansq_gated_family_perBlock_bounded_cs_of_standoff` | Salt/MR/FlatDoorStandoff.lean:470 | characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.MR.usetGChi_row_exit_perChi_perBlock_bounded_cs_of_standoff` | Salt/MR/FlatDoorStandoff.lean:558 | characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.MR.m4_rowChi_capstone_perBlock_bounded_cs_of_standoff` | Salt/MR/FlatDoorStandoff.lean:669 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_hcap_at_door_perBlock_L_gk_bounded_khoist_cs_of_standoff` | Salt/MR/FlatDoorStandoff.lean:793 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_fuse_hcap_of_capWS_L_gk_ceiling_khoist_cs_of_standoff` | Salt/MR/FlatDoorStandoff.lean:862 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist_csfree_kswin_of_standoff` | Salt/MR/FlatDoorStandoff.lean:919 | characters | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.MR.m4_hcap_at_door_perBlock_L_gk_bounded_khoist_cs_of_standoff` | Salt/MR/FlatDoorStandoff.lean:793 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_L_gk_ceiling_khoist_cs_of_standoff` | Salt/MR/FlatDoorStandoff.lean:862 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist_csfree_kswin_of_standoff` | Salt/MR/FlatDoorStandoff.lean:919 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
 | `Salt.Entropy.Chowla.primeWindow_sum_inv_ge_bounded_of_standoff` | Salt/MR/FlatDoorStandoff.lean:962 | characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.Entropy.Chowla.hbudget_holds_bounded_of_standoff` | Salt/MR/FlatDoorStandoff.lean:1171 | characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.Entropy.Chowla.hreduce_holds_final_bounded_of_standoff` | Salt/MR/FlatDoorStandoff.lean:1434 | characters | `Salt.SW.NoSiegelZerosAt` |
@@ -7957,12 +7995,12 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.m4_coprimeNN_supplied` | Salt/MR/M4BaseNarrow.lean:893 | characters | `Salt.MR.M4ChiFreeRowMeanSqN` |
 | `Salt.MR.m4_rowDatum_dilated` | Salt/MR/M4BaseNarrow.lean:956 | characters | `Salt.MR.DoorRowCarriedT0` |
 | `Salt.MR.m4_wave_collapsed` | Salt/MR/M4BaseNarrow.lean:1155 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.DoorRowCarriedT0` |
-| `Salt.MR.m4_wave_collapsed_False` | Salt/MR/M4BaseNarrow.lean:1231 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.DoorRowCarriedT0`, `Salt.Entropy.Chowla.logChowla2Fails` |
+| `Salt.MR.m4_wave_collapsed_False` | Salt/MR/M4BaseNarrow.lean:1231 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.DoorRowCarriedT0` |
 | `Salt.MR.m4_sievedDoorSq_of_blk` | Salt/MR/M4BridgeBlock.lean:419 | sieves, characters | `Salt.MR.M4SievedDoorSqBlk` |
 | `Salt.MR.m4_cover_assembly_blk` | Salt/MR/M4BridgeBlock.lean:509 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4BlockMeanSqBlk` |
 | `Salt.MR.m4_cover_assembly` | Salt/MR/M4BridgeCover.lean:399 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4BlockMeanSq` |
 | `Salt.MR.m4_door_contradiction_of_blockMeanSq` | Salt/MR/M4BridgeCover.lean:477 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGate`, `Salt.MR.M4BlockMeanSq` |
-| `Salt.MR.m4_door_False_of_blockMeanSq` | Salt/MR/M4BridgeCover.lean:495 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGate`, `Salt.MR.M4BlockMeanSq`, `Salt.Entropy.Chowla.logChowla2Fails` |
+| `Salt.MR.m4_door_False_of_blockMeanSq` | Salt/MR/M4BridgeCover.lean:495 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGate`, `Salt.MR.M4BlockMeanSq` |
 | `Salt.MR.m4_door_contradiction_of_blockMeanSq_split` | Salt/MR/M4BridgeCover.lean:537 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGateSplit`, `Salt.MR.M4BlockMeanSq` |
 | `Salt.MR.nearRatTight_dilate` | Salt/MR/M4BridgeDilate.lean:493 | characters | `Salt.MR.NearRatTight` |
 | `Salt.MR.nearRatTight_dilate_door` | Salt/MR/M4BridgeDilate.lean:610 | characters | `Salt.MR.NearRatTight` |
@@ -7972,13 +8010,13 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.m4_sievedDoorSq_of_sup_uniform` | Salt/MR/M4BridgePhase.lean:475 | sieves, characters | `Salt.MR.M4SievedDoorSqSup` |
 | `Salt.MR.norm_absWindowSum_le_class_sum_of_nearRatTight` | Salt/MR/M4BridgeResidue.lean:288 | characters | `Salt.MR.NearRatTight` |
 | `Salt.MR.norm_absWindowSum_le_liou_class_bound_of_nearRatTight` | Salt/MR/M4BridgeResidue.lean:432 | characters | `Salt.MR.NearRatTight` |
-| `Salt.MR.m4_hcap_at_door` | Salt/MR/M4CapWire.lean:351 | characters | `Salt.MR.SocketBase`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_hcap_at_door` | Salt/MR/M4CapWire.lean:351 | characters | `Salt.MR.DoorCapBase`, `Salt.MR.SocketBase`, `Salt.MR.TannGate` |
 | `Salt.MR.m4_capRbd_at_door` | Salt/MR/M4CapWire.lean:423 | characters | `Salt.MR.CofactorSocket` |
-| `Salt.MR.m4_socket_discharged_capwired` | Salt/MR/M4CapWire.lean:540 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorRowZeroBase`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
-| `Salt.MR.m4_hcap_at_door_L` | Salt/MR/M4CapWireLinear.lean:259 | characters | `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_hcap_at_door_perBlock_L` | Salt/MR/M4CapWireLinear.lean:517 | characters | `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_hcap_at_door_L_gk` | Salt/MR/M4CapWireLinear.lean:761 | characters | `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_hcap_at_door_perBlock_L_gk` | Salt/MR/M4CapWireLinear.lean:998 | characters | `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_socket_discharged_capwired` | Salt/MR/M4CapWire.lean:540 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorRowZeroBase`, `Salt.MR.DoorCapBase`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
+| `Salt.MR.m4_hcap_at_door_L` | Salt/MR/M4CapWireLinear.lean:259 | characters | `Salt.MR.DoorCapBase_L`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_hcap_at_door_perBlock_L` | Salt/MR/M4CapWireLinear.lean:517 | characters | `Salt.MR.DoorCapBasePerBlock_L`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_hcap_at_door_L_gk` | Salt/MR/M4CapWireLinear.lean:761 | characters | `Salt.MR.DoorCapBase_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_hcap_at_door_perBlock_L_gk` | Salt/MR/M4CapWireLinear.lean:998 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
 | `Salt.MR.chiFreeRowSq_le_of_chiSummed` | Salt/MR/M4ChiSummed.lean:276 | characters | `Salt.MR.M4ChiSummedFreeRow` |
 | `Salt.MR.m4_chiSummedShiftBlock_of_freeRow` | Salt/MR/M4ChiSummed.lean:528 | characters | `Salt.MR.M4ChiSummedFreeRow` |
 | `Salt.MR.m4_chiSummedBlockN_of_shiftBlock` | Salt/MR/M4ChiSummed.lean:1048 | characters | `Salt.MR.M4ChiSummedFreeShiftBlock` |
@@ -7987,7 +8025,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.m4_sievedDoorSq_of_classPrice` | Salt/MR/M4ClassPrice.lean:940 | sieves, characters | `Salt.MR.M4DoorGates` |
 | `Salt.MR.m4_hbd_of_live` | Salt/MR/M4Close.lean:465 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGate`, `Salt.MR.M4SievedDoorSq`, `Salt.MR.NearRatTight` |
 | `Salt.MR.m4_door_contradiction_of_live` | Salt/MR/M4Close.lean:534 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGate`, `Salt.MR.M4SievedDoorSq` |
-| `Salt.MR.m4_door_False_of_live` | Salt/MR/M4Close.lean:552 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGate`, `Salt.MR.M4SievedDoorSq`, `Salt.Entropy.Chowla.logChowla2Fails` |
+| `Salt.MR.m4_door_False_of_live` | Salt/MR/M4Close.lean:552 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGate`, `Salt.MR.M4SievedDoorSq` |
 | `Salt.MR.m4_hbd_of_live_split` | Salt/MR/M4Close.lean:707 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGateSplit`, `Salt.MR.M4SievedDoorSq`, `Salt.MR.NearRatTight` |
 | `Salt.MR.m4_door_contradiction_of_live_split` | Salt/MR/M4Close.lean:764 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGateSplit`, `Salt.MR.M4SievedDoorSq` |
 | `Salt.MR.m4_closure_fuse_end'_L` | Salt/MR/M4ClosureRepairLinear.lean:385 | characters | `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L`, `Salt.MR.DoorRowEndBase_L`, `Salt.MR.DoorArithFrameRho_L` |
@@ -8003,7 +8041,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.m4_closure_fuse_end'_const_L_gk_kwide` | Salt/MR/M4ClosureRepairLinear.lean:1344 | characters | `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorRowEndBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.m4_closure_fuse_zero'_const_L_gk_kwide` | Salt/MR/M4ClosureRepairLinear.lean:1407 | characters | `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorRowZeroBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.m4_wave_closed_coprime_discharged` | Salt/MR/M4Collapse.lean:158 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.DoorRowCarriedT0`, `Salt.MR.M4ChiFreeRowMeanSq` |
-| `Salt.MR.m4_wave_closed_coprime_discharged_False` | Salt/MR/M4Collapse.lean:254 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.DoorRowCarriedT0`, `Salt.MR.M4ChiFreeRowMeanSq`, `Salt.Entropy.Chowla.logChowla2Fails` |
+| `Salt.MR.m4_wave_closed_coprime_discharged_False` | Salt/MR/M4Collapse.lean:254 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.DoorRowCarriedT0`, `Salt.MR.M4ChiFreeRowMeanSq` |
 | `Salt.MR.m4_coprimeMeanSqN_of_chiMeanSqN` | Salt/MR/M4CoprimeSupply.lean:194 | characters | `Salt.MR.M4CoprimeChiBlockMeanSqN` |
 | `Salt.MR.m4_chiFreeShiftBlock_of_freeRow` | Salt/MR/M4CoprimeSupply.lean:424 | characters | `Salt.MR.M4ChiFreeRowMeanSq` |
 | `Salt.MR.m4_coprimeChiN_of_freeShiftBlock` | Salt/MR/M4CoprimeSupply.lean:765 | characters | `Salt.MR.M4ChiFreeShiftBlockMeanSq` |
@@ -8035,7 +8073,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.m4_cover_assembly_sup` | Salt/MR/M4Join.lean:248 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4BlockMeanSqSup` |
 | `Salt.MR.m4_blockMeanSq_of_rowMeanSq` | Salt/MR/M4Join.lean:352 | characters | `Salt.MR.M4RowMeanSq` |
 | `Salt.MR.m4_wave_exit` | Salt/MR/M4Join.lean:428 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4RowMeanSq` |
-| `Salt.MR.m4_wave_False` | Salt/MR/M4Join.lean:449 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4RowMeanSq`, `Salt.Entropy.Chowla.logChowla2Fails` |
+| `Salt.MR.m4_wave_False` | Salt/MR/M4Join.lean:449 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4RowMeanSq` |
 | `Salt.MR.m4_wave_exit_sup` | Salt/MR/M4Join.lean:485 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGate`, `Salt.MR.M4BlockMeanSqSup` |
 | `Salt.MR.m4_wave_exit_split` | Salt/MR/M4Join.lean:551 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4RowMeanSq` |
 | `Salt.MR.m4_wave_exit_sup_split` | Salt/MR/M4Join.lean:594 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGateSplit`, `Salt.MR.M4BlockMeanSqSup` |
@@ -8071,16 +8109,16 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.m4_chiSummedFreeRow_of_doorAssembly_L` | Salt/MR/M4RowAssemblyLinear.lean:162 | characters | `Salt.MR.DoorFuseFrame_L` |
 | `Salt.MR.m4_chiSummedFreeRow_of_doorAssembly_L_gk` | Salt/MR/M4RowAssemblyLinear.lean:362 | characters | `Salt.MR.DoorFuseFrame_L_gk` |
 | `Salt.MR.m4_wave_closed_coprime_discharged_L` | Salt/MR/M4RowAssemblyLinear.lean:426 | characters | `Salt.MR.M4DoorGates_L`, `Salt.MR.DoorRowCarriedT0_L`, `Salt.MR.M4ChiFreeRowMeanSq_L` |
-| `Salt.MR.m4_wave_closed_coprime_discharged_False_L` | Salt/MR/M4RowAssemblyLinear.lean:517 | characters | `Salt.MR.M4DoorGates_L`, `Salt.MR.DoorRowCarriedT0_L`, `Salt.MR.M4ChiFreeRowMeanSq_L`, `Salt.Entropy.Chowla.logChowla2Fails` |
+| `Salt.MR.m4_wave_closed_coprime_discharged_False_L` | Salt/MR/M4RowAssemblyLinear.lean:517 | characters | `Salt.MR.M4DoorGates_L`, `Salt.MR.DoorRowCarriedT0_L`, `Salt.MR.M4ChiFreeRowMeanSq_L` |
 | `Salt.MR.m4_wave_closed_coprime_discharged_L_gk_kwide` | Salt/MR/M4RowAssemblyLinear.lean:572 | characters | `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.DoorRowCarriedT0_L_gk`, `Salt.MR.M4ChiFreeRowMeanSq_L_gk` |
-| `Salt.MR.m4_wave_closed_coprime_discharged_False_L_gk_kwide` | Salt/MR/M4RowAssemblyLinear.lean:661 | characters | `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.DoorRowCarriedT0_L_gk`, `Salt.MR.M4ChiFreeRowMeanSq_L_gk`, `Salt.Entropy.Chowla.logChowla2Fails` |
+| `Salt.MR.m4_wave_closed_coprime_discharged_False_L_gk_kwide` | Salt/MR/M4RowAssemblyLinear.lean:661 | characters | `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.DoorRowCarriedT0_L_gk`, `Salt.MR.M4ChiFreeRowMeanSq_L_gk` |
 | `Salt.MR.m4_door_meansq_carried_pool_L_gk_kwide` | Salt/MR/M4RowAssemblyLinear.lean:2209 | characters | `Salt.MR.DoorRowCarriedPool_L_gk` |
 | `Salt.MR.m4_dyadicRow_carried_pool_L_gk_kwide` | Salt/MR/M4RowAssemblyLinear.lean:2325 | characters | `Salt.MR.DoorRowCarriedPool_L_gk` |
 | `Salt.MR.m4_door_meansq_carried_join_L_gk_kwide` | Salt/MR/M4RowAssemblyLinear.lean:2730 | characters | `Salt.MR.DoorRowCarriedJoin_L_gk` |
 | `Salt.MR.m4_dyadicRow_carried_join_L_gk_kwide` | Salt/MR/M4RowAssemblyLinear.lean:2846 | characters | `Salt.MR.DoorRowCarriedJoin_L_gk` |
 | `Salt.MR.m4_chiSummedFreeRow_of_doorAssembly_pool_L` | Salt/MR/M4RowAssemblyLinear.lean:3272 | characters | `Salt.MR.DoorFuseFrame_pool_L` |
 | `Salt.MR.m4_wave_collapsed_L` | Salt/MR/M4RowAssemblyLinear.lean:3786 | characters | `Salt.MR.M4DoorGates_L`, `Salt.MR.DoorRowCarriedT0_L` |
-| `Salt.MR.m4_wave_collapsed_False_L` | Salt/MR/M4RowAssemblyLinear.lean:3862 | characters | `Salt.MR.M4DoorGates_L`, `Salt.MR.DoorRowCarriedT0_L`, `Salt.Entropy.Chowla.logChowla2Fails` |
+| `Salt.MR.m4_wave_collapsed_False_L` | Salt/MR/M4RowAssemblyLinear.lean:3862 | characters | `Salt.MR.M4DoorGates_L`, `Salt.MR.DoorRowCarriedT0_L` |
 | `Salt.MR.m4_rowDatum_dilated_L_gk_kwide` | Salt/MR/M4RowAssemblyLinear.lean:4019 | characters | `Salt.MR.DoorRowCarriedT0_L_gk` |
 | `Salt.MR.m4_chiSummedFreeRow_of_doorAssembly_end_L` | Salt/MR/M4RowAssemblyLinear.lean:4232 | characters | `Salt.MR.DoorFuseFrame_L`, `Salt.MR.DoorRowEndBase_L` |
 | `Salt.MR.m4_hrowsSum_chi_door_end_L_gk_kwide` | Salt/MR/M4RowAssemblyLinear.lean:4346 | characters | `Salt.MR.SeamCoefWS`, `Salt.MR.TannGate` |
@@ -8148,7 +8186,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.m4_second_road` | Salt/MR/M4SecondRoad.lean:726 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGateSplit`, `Salt.MR.M4ChiSummedFreeRow` |
 | `Salt.MR.m4_second_road_rs_ceiling` | Salt/MR/M4SecondRoad.lean:1009 | characters | `Salt.MR.M4GradeGateSplit` |
 | `Salt.MR.m4_chiSummedFreeRow_of_doorArith_end` | Salt/MR/M4SocketDischarge.lean:196 | characters | `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorRowEndBase`, `Salt.MR.DoorArithFrame` |
-| `Salt.MR.m4_hband_at_door_slot` | Salt/MR/M4SocketDischarge.lean:296 | characters | `Salt.MR.MmuChiRate` |
+| `Salt.MR.m4_hband_at_door_slot` | Salt/MR/M4SocketDischarge.lean:296 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorBandBase`, `Salt.MR.SocketBase` |
 | `Salt.MR.m4_socket_discharged_conditional` | Salt/MR/M4SocketDischarge.lean:342 | characters | `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorRowEndBase`, `Salt.MR.DoorArithFrame` |
 | `Salt.MR.m4_socket_discharged_bandfree` | Salt/MR/M4SocketDischarge.lean:410 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorRowEndBase`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrame` |
 | `Salt.MR.m4_socket_discharged_fused` | Salt/MR/M4SocketFused.lean:79 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorRowZeroBase`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
@@ -8174,7 +8212,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.m4_sievedDoorSq_of_classMeanSq` | Salt/MR/M4WaveClosed.lean:343 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4ClassBlockMeanSq` |
 | `Salt.MR.m4_classMeanSq_of_chiMeanSq` | Salt/MR/M4WaveClosed.lean:468 | sieves, characters | `Salt.MR.M4ChiBlockMeanSq` |
 | `Salt.MR.m4_wave_closed` | Salt/MR/M4WaveClosed.lean:577 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4ClassBlockMeanSq` |
-| `Salt.MR.m4_wave_closed_False` | Salt/MR/M4WaveClosed.lean:604 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4ClassBlockMeanSq`, `Salt.Entropy.Chowla.logChowla2Fails` |
+| `Salt.MR.m4_wave_closed_False` | Salt/MR/M4WaveClosed.lean:604 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4ClassBlockMeanSq` |
 | `Salt.MR.m4_wave_closed_of_chi` | Salt/MR/M4WaveClosed.lean:635 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4ChiBlockMeanSq` |
 | `Salt.MR.m4_wave_closed_split` | Salt/MR/M4WaveClosed.lean:687 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4ClassBlockMeanSq` |
 | `Salt.MR.m4_wave_closed_of_chi_split` | Salt/MR/M4WaveClosed.lean:715 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4ChiBlockMeanSq` |
@@ -8189,9 +8227,11 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.sum_bigXi_norm_windowExpSum_sq_le_parseval` | Salt/MR/M4Window.lean:510 | sieves, characters, exponential sums | `Salt.MR.NearRatTight` |
 | `Salt.MR.mrtUniformityXiL2_of_absWindowSqBound` | Salt/MR/M4Window.lean:606 | sieves, characters | `Salt.MR.NearRatTight` |
 | `Salt.MR.mrtQuality_lower_of_capFreeFloor` | Salt/MR/MRTPort.lean:350 | characters | `Salt.MR.CapFreeFloor` |
-| `Salt.MR.door_contradiction_with_headroom_and_tower` | Salt/MR/MRTPort.lean:546 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGateSplit`, `Salt.MR.M4SievedDoorSq` |
+| `Salt.MR.door_contradiction_with_headroom_and_tower` | Salt/MR/MRTPort.lean:471 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGateSplit`, `Salt.MR.M4SievedDoorSq` |
 | `Salt.MR.mrtThmA1_at_lamCoeff` | Salt/MR/MRTPortA1.lean:91 | characters | `Salt.MR.MRTThmA1` |
 | `Salt.MR.mrtA1_lamCoeff_le_const` | Salt/MR/MRTPortA1Const.lean:77 | characters | `Salt.MR.MRTThmA1` |
+| `Salt.MR.m4_exit_lam_of_rowMeanSqLam` | Salt/MR/MRTPortExitLam.lean:76 | characters | `Salt.MR.M4RowMeanSqLam` |
+| `Salt.MR.m4_exit_lam_of_rowMeanSqLam_gated` | Salt/MR/MRTPortExitLamGated.lean:80 | characters | `Salt.MR.M4RowMeanSqLam` |
 | `Salt.MR.m4_doorSq_of_rowMeanSqLam` | Salt/MR/MRTPortRowLam.lean:68 | characters | `Salt.MR.M4RowMeanSqLam`, `Salt.MR.NearRatTight` |
 | `Salt.MR.mrtBands_bandCount_incompatible_at_one` | Salt/MR/MRTPropA3.lean:599 | characters | `Salt.MR.MRTBands`, `Salt.MR.MRTBandCount` |
 | `Salt.MR.sifted_empty_at_one` | Salt/MR/MRTPropA3.lean:612 | characters | `Salt.MR.MRTBands`, `Salt.MR.MRTBandCount` |
@@ -8238,8 +8278,8 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.m4_hrowsSlot_at_door_zero'_L_gk_bounded` | Salt/MR/NumeralCt.lean:701 | characters | `Salt.MR.DoorRowZeroBase_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
 | `Salt.MR.m4_hrowsSlot_at_door_zero'_L_gk_ceiling_kwide` | Salt/MR/NumeralCt.lean:754 | characters | `Salt.MR.DoorRowZeroBase_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
 | `Salt.MR.m4_hrowsSlot_at_door_zero'_L_gk_ceiling` | Salt/MR/NumeralCt.lean:793 | characters | `Salt.MR.DoorRowZeroBase_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_fuse_hcap_of_capWS_gk_bounded` | Salt/MR/NumeralKq.lean:679 | characters | `Salt.MR.DoorCapBasePerBlock_gk`, `Salt.MR.SocketBase`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_fuse_hcap_of_capWS_gk_ceiling` | Salt/MR/NumeralKq.lean:737 | characters | `Salt.MR.DoorCapBasePerBlock_gk`, `Salt.MR.SocketBase`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_gk_bounded` | Salt/MR/NumeralKq.lean:679 | characters | `Salt.MR.DoorCapErrWS_gk`, `Salt.MR.DoorCapBasePerBlock_gk`, `Salt.MR.SocketBase`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_gk_ceiling` | Salt/MR/NumeralKq.lean:737 | characters | `Salt.MR.DoorCapErrWS_gk`, `Salt.MR.DoorCapBasePerBlock_gk`, `Salt.MR.SocketBase`, `Salt.MR.TannGate` |
 | `Salt.MR.joint_cs_trunc_pin2` | Salt/MR/PinFamily2.lean:313 | characters | `Salt.MR.JointIntegrableAt` |
 | `Salt.MR.crossKer_width_pin_const2` | Salt/MR/PinFamily2.lean:366 | characters | `Salt.MR.ShortIntervalDatum` |
 | `Salt.MR.beta_integral_pin_const2` | Salt/MR/PinFamily2.lean:405 | characters | `Salt.MR.ShortIntervalDatum` |
@@ -8262,11 +8302,13 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.ramErr_meanSq_all_chi_ws` | Salt/MR/RamErrWS.lean:175 | characters | `Salt.MR.SeamCoefWS` |
 | `Salt.MR.ramErr_meanSq_all_chi_ws_priced` | Salt/MR/RamErrWS.lean:298 | characters | `Salt.MR.SeamCoefWS` |
 | `Salt.MR.m4_capE_at_door` | Salt/MR/RamErrWS.lean:466 | characters | `Salt.MR.DoorCapErrWS` |
-| `Salt.MR.m4_socket_discharged_capwired_ws` | Salt/MR/RamErrWS.lean:581 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorRowZeroBase`, `Salt.MR.DoorCapBase`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
+| `Salt.MR.m4_socket_discharged_capwired_ws` | Salt/MR/RamErrWS.lean:581 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorRowZeroBase`, `Salt.MR.DoorCapErrWS`, `Salt.MR.DoorCapBase`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
 | `Salt.MR.windowSmooth_dvd_bandPow` | Salt/MR/RamareMassTail.lean:219 | characters | `Salt.MR.WindowSmooth` |
-| `Salt.MR.m4_hcap_at_door_perBlock_L_gk_bounded_khoist` | Salt/MR/RegisterCompose.lean:54 | characters | `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_fuse_hcap_of_capWS_L_gk_ceiling_khoist` | Salt/MR/RegisterCompose.lean:115 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist` | Salt/MR/RegisterCompose.lean:204 | characters | `Salt.MR.S16BandLaneCBoundedL_winU` |
+| `Salt.MR.m4_hcap_at_door_perBlock_L_gk_bounded_khoist` | Salt/MR/RegisterCompose.lean:54 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_L_gk_ceiling_khoist` | Salt/MR/RegisterCompose.lean:115 | characters | `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist` | Salt/MR/RegisterCompose.lean:166 | characters | `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist` | Salt/MR/RegisterCompose.lean:204 | characters | `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_ineffective_v6` | Salt/MR/RegisterCompose.lean:322 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict` |
 | `Salt.MR.cofkL_bulk_grade_floor` | Salt/MR/RegisterInhabit.lean:161 | characters | `Salt.MR.CofactorBulkL` |
 | `Salt.MR.cofkL_bulk_false_at_socket` | Salt/MR/RegisterInhabit.lean:260 | characters | `Salt.MR.SocketBaseL` |
 | `Salt.MR.cofkL_logX_floor` | Salt/MR/RegisterSupply.lean:331 | characters | `Salt.MR.SocketBaseL` |
@@ -8274,24 +8316,25 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.cofkL_threshold_at_socket_rated` | Salt/MR/RegisterSupply.lean:492 | characters | `Salt.MR.SocketBaseL` |
 | `Salt.MR.cofkL_threshold_at_socket` | Salt/MR/RegisterSupply.lean:580 | characters | `Salt.MR.SocketBaseL` |
 | `Salt.MR.cofkL_capFreeFloor_at_socket` | Salt/MR/RegisterSupply.lean:617 | characters | `Salt.MR.SocketBaseL` |
-| `Salt.MR.m4_hband_at_door_slot_hoisted` | Salt/MR/S11Hoist.lean:58 | characters | `Salt.MR.MmuChiRate` |
+| `Salt.MR.m4_exit_socket_split_sq` | Salt/MR/S11ExitL2.lean:81 | characters | `Salt.Entropy.Chowla.MRTUniformityXiL2` |
+| `Salt.MR.m4_hband_at_door_slot_hoisted` | Salt/MR/S11Hoist.lean:58 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorBandBase`, `Salt.MR.SocketBase` |
 | `Salt.MR.m4_socket_discharged_fused_hoisted` | Salt/MR/S11Hoist.lean:90 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorRowZeroBase`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
-| `Salt.MR.m4_socket_discharged_capwired_ws_hoisted` | Salt/MR/S11Hoist.lean:156 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorRowZeroBase`, `Salt.MR.DoorCapBase`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
-| `Salt.MR.m4_hband_at_door_slot_split` | Salt/MR/S11Hoist.lean:305 | characters | `Salt.MR.MmuChiRate` |
+| `Salt.MR.m4_socket_discharged_capwired_ws_hoisted` | Salt/MR/S11Hoist.lean:156 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorRowZeroBase`, `Salt.MR.DoorCapErrWS`, `Salt.MR.DoorCapBase`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
+| `Salt.MR.m4_hband_at_door_slot_split` | Salt/MR/S11Hoist.lean:305 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorBandBase`, `Salt.MR.SocketBase` |
 | `Salt.MR.m4_socket_discharged_fused_split` | Salt/MR/S11Hoist.lean:337 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorRowZeroBase`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
-| `Salt.MR.m4_socket_discharged_capwired_ws_hoisted_perBlock_split` | Salt/MR/S11Hoist.lean:398 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorRowZeroBase`, `Salt.MR.DoorCapBasePerBlock`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
+| `Salt.MR.m4_socket_discharged_capwired_ws_hoisted_perBlock_split` | Salt/MR/S11Hoist.lean:398 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorRowZeroBase`, `Salt.MR.DoorCapErrWS`, `Salt.MR.DoorCapBasePerBlock`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
 | `Salt.MR.m4_socket_discharged_fused_split_graded_L` | Salt/MR/S11HoistLinear.lean:343 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame_L`, `Salt.MR.DoorRowZeroBase_L`, `Salt.MR.DoorBandBase_L`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.m4_socket_discharged_fused_hoisted_L_gk_kwide` | Salt/MR/S11HoistLinear.lean:582 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame_L_gk`, `Salt.MR.DoorRowZeroBase_L_gk`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.m4_socket_discharged_fused_split_L_gk_kwide` | Salt/MR/S11HoistLinear.lean:727 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame_L_gk`, `Salt.MR.DoorRowZeroBase_L_gk`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
-| `Salt.MR.m4_hband_at_door_slot_split_graded_L_gk_uniform` | Salt/MR/S11HoistLinear.lean:841 | characters | `Salt.MR.MmuChiRate` |
+| `Salt.MR.m4_hband_at_door_slot_split_graded_L_gk_uniform` | Salt/MR/S11HoistLinear.lean:841 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.SocketBaseL` |
 | `Salt.MR.m4_socket_discharged_fused_split_graded_L_gk_kwide` | Salt/MR/S11HoistLinear.lean:931 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame_L_gk`, `Salt.MR.DoorRowZeroBase_L_gk`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.m4_socket_discharged_fused_split_graded_L_gk` | Salt/MR/S11HoistLinear.lean:990 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorFuseFrame_L_gk`, `Salt.MR.DoorRowZeroBase_L_gk`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.m4_door_contradiction_of_live_split_tower` | Salt/MR/S11Thread.lean:50 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGateSplit`, `Salt.MR.M4SievedDoorSq` |
 | `Salt.MR.m4_second_road_tower` | Salt/MR/S11Thread.lean:74 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGateSplit`, `Salt.MR.M4ChiSummedFreeRow` |
 | `Salt.MR.m4_second_road_L2` | Salt/MR/S12Compose.lean:102 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4ChiSummedFreeRow` |
-| `Salt.MR.logChowla2_capstone_conditional` | Salt/MR/S12Compose.lean:301 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorCapBase`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
+| `Salt.MR.logChowla2_capstone_conditional` | Salt/MR/S12Compose.lean:301 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorCapErrWS`, `Salt.MR.DoorCapBase`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
 | `Salt.MR.doorFuseFrame_reEps` | Salt/MR/S12Compose.lean:649 | characters | `Salt.MR.DoorFuseFrame` |
-| `Salt.MR.logChowla2_capstone_final` | Salt/MR/S12Compose.lean:668 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorCapBasePerBlock`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
+| `Salt.MR.logChowla2_capstone_final` | Salt/MR/S12Compose.lean:668 | characters | `Salt.MR.M4DoorGates`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorFuseFrame`, `Salt.MR.DoorCapErrWS`, `Salt.MR.DoorCapBasePerBlock`, `Salt.MR.DoorBandBase`, `Salt.MR.DoorArithFrameRho` |
 | `Salt.MR.logChowla2_capstone_final_const'_graded_gk_flat` | Salt/MR/S12ConstComposeFlat.lean:45 | characters | `Salt.MR.M4DoorGates_gk`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_gk`, `Salt.MR.DoorBandBase_gk`, `Salt.MR.DoorArithFrameRho` |
 | `Salt.MR.logChowla2_capstone_final_const'_graded_gk_pinned_flat` | Salt/MR/S12ConstComposeFlat.lean:141 | characters | `Salt.MR.M4DoorGates_gk`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_gk`, `Salt.MR.DoorBandBase_gk`, `Salt.MR.DoorArithFrameRho` |
 | `Salt.MR.capfloor_QTann_L` | Salt/MR/S13BandCapLinear.lean:183 | characters | `Salt.MR.SocketBase` |
@@ -8307,8 +8350,8 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.s13CapGrid_all_L_gk` | Salt/MR/S13CapGateLinear.lean:553 | characters | `Salt.MR.SocketBaseL` |
 | `Salt.MR.s16_baseScaleCap96_L_of_baseScaleCap96` | Salt/MR/S13CapGateLinear.lean:906 | characters | `Salt.MR.S16BaseScaleCap96_gk` |
 | `Salt.MR.s16_capGate_supply_L_gk` | Salt/MR/S13CapGateLinear.lean:931 | characters | `Salt.MR.S16BaseScaleCap96_L_gk`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_hcap_at_door_perBlock_LH_gk_bounded` | Salt/MR/S13CapGateLinearLH.lean:1383 | characters | `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling` | Salt/MR/S13CapGateLinearLH.lean:1447 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_hcap_at_door_perBlock_LH_gk_bounded` | Salt/MR/S13CapGateLinearLH.lean:1383 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling` | Salt/MR/S13CapGateLinearLH.lean:1447 | characters | `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
 | `Salt.MR.capfloor_logq_le_LH_b9` | Salt/MR/S13CapGateLinearLH.lean:1719 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.capfloor_twoj_le_H_LH_b9` | Salt/MR/S13CapGateLinearLH.lean:1745 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.s13CapGrid_Q2_reg_LH_gk_b9` | Salt/MR/S13CapGateLinearLH.lean:1762 | characters | `Salt.MR.SocketBaseLH` |
@@ -8352,13 +8395,14 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.capfloor_floor4_LH` | Salt/MR/S13CapGateLinearLH.lean:2984 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.s13CapFloor_all_LH_gk` | Salt/MR/S13CapGateLinearLH.lean:3088 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.s16_capGate_supply_LH_gk` | Salt/MR/S13CapGateLinearLH.lean:3137 | characters | `Salt.MR.S16BaseScaleCap96_LH_gk`, `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
+| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling` ·free-constant | Salt/MR/S13CapGateLinearLH.lean:3234 | characters | `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.S16BaseScaleCap96_LH_gk` |
 | `Salt.MR.s13_gate8_of_MSelect` | Salt/MR/S13FramesA.lean:987 | characters | `Salt.MR.MSelect` |
 | `Salt.MR.s13_doorGates_of_MSelect` | Salt/MR/S13FramesA.lean:1047 | characters | `Salt.MR.MSelect` |
 | `Salt.MR.s13_g2_jfloor_of_MSelect` | Salt/MR/S13FramesA.lean:1516 | characters | `Salt.MR.MSelect` |
 | `Salt.MR.s13_doorCapErrWS` | Salt/MR/S13FramesB.lean:408 | characters | `Salt.MR.S13CapGate` |
 | `Salt.MR.s13_doorCapBase` | Salt/MR/S13FramesB.lean:442 | characters | `Salt.MR.S13CapGate` |
 | `Salt.MR.doorCapBundle_at_workingPoint` | Salt/MR/S13FramesB.lean:636 | characters | `Salt.MR.S13CapGate` |
-| `Salt.MR.doorCapBundle_family` | Salt/MR/S13FramesB.lean:666 | characters | `Salt.MR.SocketBase`, `Salt.MR.TannGate` |
+| `Salt.MR.doorCapBundle_family` | Salt/MR/S13FramesB.lean:666 | characters | `Salt.MR.S13CapGate`, `Salt.MR.SocketBase`, `Salt.MR.TannGate` |
 | `Salt.MR.s13_gate8_of_MSelect_L` | Salt/MR/S13FramesLinear.lean:404 | characters | `Salt.MR.MSelect_L` |
 | `Salt.MR.s13_gate8_of_MSelect_L_gk` | Salt/MR/S13FramesLinear.lean:411 | characters | `Salt.MR.MSelect_L_gk` |
 | `Salt.MR.s13_g2_jfloor_of_MSelect_L_gk` | Salt/MR/S13FramesLinear.lean:419 | characters | `Salt.MR.MSelect_L_gk` |
@@ -8387,9 +8431,11 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.m4_closure_fuse_zero'_const_nonneg_L_gk_ceiling` | Salt/MR/S16Compose.lean:741 | characters | `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorRowZeroBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.flat_capstone_uniform_win_ceiling` | Salt/MR/S16Compose.lean:800 | characters | `Salt.MR.S16BandLaneCBoundedL_win`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.flat_conditional_uniform_win_ceiling` | Salt/MR/S16Compose.lean:910 | characters | `Salt.MR.S16BandLaneCBoundedL_win`, `Salt.MR.S15Sel''_L_gk`, `Salt.MR.S15CrossingBound_L_gk` |
-| `Salt.MR.m4_hcap_at_door_perBlock_L_gk_bounded` | Salt/MR/S16Compose.lean:955 | characters | `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_fuse_hcap_of_capWS_L_gk_ceiling` | Salt/MR/S16Compose.lean:1018 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_ceiling` | Salt/MR/S16Compose.lean:1105 | characters | `Salt.MR.S16BandLaneCBoundedL_win` |
+| `Salt.MR.m4_hcap_at_door_perBlock_L_gk_bounded` | Salt/MR/S16Compose.lean:955 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_L_gk_ceiling` | Salt/MR/S16Compose.lean:1018 | characters | `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling` ·free-constant | Salt/MR/S16Compose.lean:1068 | characters | `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_ceiling` | Salt/MR/S16Compose.lean:1105 | characters | `Salt.MR.S16BandLaneCBoundedL_win`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_ineffective_v3` | Salt/MR/S16Compose.lean:1194 | characters | `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
 | `Salt.MR.m4_hrowsSlot_at_door_zero'H_L_gk_ceiling_kwide` | Salt/MR/S16ComposeLH.lean:84 | characters | `Salt.MR.DoorRowZeroBase_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
 | `Salt.MR.m4_closure_fuse_zero'_const_nonneg_H_L_gk_ceiling_kwide_14` | Salt/MR/S16ComposeLH.lean:138 | characters | `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorRowZeroBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.m4_closure_fuse_zero'_const_nonneg_H_L_gk_ceiling_kwide` | Salt/MR/S16ComposeLH.lean:207 | characters | `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorRowZeroBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
@@ -8408,30 +8454,36 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.m4_second_road_L2_H_gk_flatRoot_L_exit_uniform_xceil_khoist` | Salt/MR/S16ComposeLH.lean:1601 | characters | `Salt.Entropy.Chowla.XCeilRider`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.M4ChiSummedFreeRowH_L_gk` |
 | `Salt.MR.flat_capstone_uniform_win_xceil_kwide_khoist_h` | Salt/MR/S16ComposeLH.lean:1660 | characters | `Salt.MR.S16BandLaneCBoundedLH_winU`, `Salt.Entropy.Chowla.XCeilRider`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.flat_conditional_uniform_win_xceil_kwide_khoist_h` | Salt/MR/S16ComposeLH.lean:1888 | characters | `Salt.MR.S16BandLaneCBoundedLH_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S15Sel''_L_gk`, `Salt.MR.S15CrossingBound_LH_gk` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_ceiling_h` | Salt/MR/S16ComposeLH.lean:2068 | characters | `Salt.MR.S16BandLaneCBoundedLH_win` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_ceiling_h` | Salt/MR/S16ComposeLH.lean:2068 | characters | `Salt.MR.S16BandLaneCBoundedLH_win`, `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.S16BaseScaleCap96_LH_gk` |
 | `Salt.MR.s13CapFloor_all_LH_gk_sharpT0` | Salt/MR/S16ComposeLH.lean:2160 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.s16_capGate_supply_LH_gk_sharpT0` | Salt/MR/S16ComposeLH.lean:2208 | characters | `Salt.MR.S16BaseScaleCap96_LH_gk`, `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_khoist_h` | Salt/MR/S16ComposeLH.lean:2338 | characters | `Salt.MR.S16BandLaneCBoundedLH_winU` |
-| `Salt.MR.m4_hcap_at_door_perBlock_LH_gk_bounded_khoist` | Salt/MR/S16ComposeLH.lean:2565 | characters | `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist` | Salt/MR/S16ComposeLH.lean:2648 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_b9` | Salt/MR/S16ComposeLH.lean:2762 | characters | `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_b9` | Salt/MR/S16ComposeLH.lean:2827 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
+| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0` ·free-constant | Salt/MR/S16ComposeLH.lean:2298 | characters | `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.S16BaseScaleCap96_LH_gk` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_khoist_h` | Salt/MR/S16ComposeLH.lean:2338 | characters | `Salt.MR.S16BandLaneCBoundedLH_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.S16BaseScaleCap96_LH_gk` |
+| `Salt.MR.logChowla2_ineffective_v3_h` | Salt/MR/S16ComposeLH.lean:2430 | characters | `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.S16BaseScaleCap96_LH_gk` |
+| `Salt.MR.m4_hcap_at_door_perBlock_LH_gk_bounded_khoist` | Salt/MR/S16ComposeLH.lean:2565 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist` | Salt/MR/S16ComposeLH.lean:2648 | characters | `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_b9` | Salt/MR/S16ComposeLH.lean:2762 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_b9` | Salt/MR/S16ComposeLH.lean:2827 | characters | `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
 | `Salt.MR.capfloor_floor4_sharp_LH_b9` | Salt/MR/S16ComposeLH.lean:2895 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.capfloor_floor4_of_regimeWin_LH_b9` | Salt/MR/S16ComposeLH.lean:2992 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.s13CapFloor_all_LH_gk_sharpT0_kswin_b9` | Salt/MR/S16ComposeLH.lean:3017 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.s16_capGate_supply_LH_gk_sharpT0_kswin_b9` | Salt/MR/S16ComposeLH.lean:3067 | characters | `Salt.MR.S16BaseScaleCap96_LH_gk`, `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_kswin_h` | Salt/MR/S16ComposeLH.lean:3219 | characters | `Salt.MR.S16BandLaneCBoundedLH_winU` |
+| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_b9` | Salt/MR/S16ComposeLH.lean:3161 | characters | `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.S16BaseScaleCap96_LH_gk` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_kswin_h` | Salt/MR/S16ComposeLH.lean:3219 | characters | `Salt.MR.S16BandLaneCBoundedLH_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.S16BaseScaleCap96_LH_gk` |
 | `Salt.MR.flat_doorL2_uniform_ceiling_khoist` | Salt/MR/S16ComposeV4.lean:138 | sieves, characters | `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.M4SievedDoorSq_L_gk` |
 | `Salt.MR.flat_road_uniform_ceiling_khoist` | Salt/MR/S16ComposeV4.lean:197 | characters | `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.M4ChiSummedFreeRow_L_gk` |
 | `Salt.MR.flat_capstone_uniform_win_ceiling_kwide_khoist` | Salt/MR/S16ComposeV4.lean:277 | characters | `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.flat_conditional_uniform_win_ceiling_kwide_khoist` | Salt/MR/S16ComposeV4.lean:472 | characters | `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.MR.S15Sel''_L_gk`, `Salt.MR.S15CrossingBound_L_gk` |
 | `Salt.MR.s13CapFloor_all_L_gk_sharpT0` | Salt/MR/S16ComposeV4.lean:589 | characters | `Salt.MR.SocketBase` |
 | `Salt.MR.s16_capGate_supply_L_gk_sharpT0` | Salt/MR/S16ComposeV4.lean:633 | characters | `Salt.MR.S16BaseScaleCap96_L_gk`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_ceiling_khoist` | Salt/MR/S16ComposeV4.lean:762 | characters | `Salt.MR.S16BandLaneCBoundedL_winU` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2` | Salt/MR/S16FlatFinal.lean:131 | characters | `Salt.MR.S16BandLaneCBoundedL` |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0` ·free-constant | Salt/MR/S16ComposeV4.lean:724 | characters | `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_ceiling_khoist` | Salt/MR/S16ComposeV4.lean:762 | characters | `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_ineffective_v4` | Salt/MR/S16ComposeV4.lean:895 | characters | `Salt.MR.S16CofactorSupply_L_gk` |
+| `Salt.MR.s15_crossing_supplied_L_gk` ·free-constant | Salt/MR/S16FlatFinal.lean:67 | characters | `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2` | Salt/MR/S16FlatFinal.lean:131 | characters | `Salt.MR.S16BandLaneCBoundedL`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
 | `Salt.MR.logChowla2_capstone_final_const'_graded_gk_pinned_Mfl_flatRoot` | Salt/MR/S16FlatTerminal.lean:318 | characters | `Salt.MR.S16BandLaneCBounded`, `Salt.MR.M4DoorGates_gk`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_gk`, `Salt.MR.DoorBandBase_gk`, `Salt.MR.DoorArithFrameRho` |
 | `Salt.MR.logChowla2_conditional_sharp2_atK_gk_pinned_Mfl_flatRoot` | Salt/MR/S16FlatTerminal.lean:503 | characters | `Salt.MR.S16BandLaneCBounded`, `Salt.MR.S15Sel''_gk`, `Salt.MR.S15CrossingBound_gk` |
-| `Salt.MR.logChowla2_witnessed_scale_flat` | Salt/MR/S16FlatTerminal.lean:628 | characters | `Salt.MR.S16BandLaneCBounded` |
+| `Salt.MR.logChowla2_witnessed_scale_flat` | Salt/MR/S16FlatTerminal.lean:628 | characters | `Salt.MR.S16BandLaneCBounded`, `Salt.MR.S15Sel''_gk`, `Salt.MR.S16CofactorSupply_gk`, `Salt.MR.S16BaseScaleCap96_gk` |
 | `Salt.MR.mrtUniformityXiL2H_mono` | Salt/MR/S16FlatTerminalExitH.lean:69 | characters | `Salt.Entropy.Chowla.MRTUniformityXiL2H` |
 | `Salt.MR.m4_second_road_L2_H_gk_flatRoot_L_exit` | Salt/MR/S16FlatTerminalExitH.lean:87 | characters | `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.M4ChiSummedFreeRowH_L_gk` |
 | `Salt.MR.doorFuseFrame_pool'_of_gates_const_pos_L_gk` | Salt/MR/S16FlatTerminalLinear.lean:90 | characters | `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk` |
@@ -8451,8 +8503,8 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.s15_gRows_const_at_socket_flat_doorL_gk` | Salt/MR/S16FlatTerminalLinear.lean:1026 | characters | `Salt.MR.SocketBaseL` |
 | `Salt.MR.logChowla2_conditional_sharp2_atK_gk_pinned_Mfl_flatRoot_L_kwide` | Salt/MR/S16FlatTerminalLinear.lean:1091 | characters | `Salt.MR.S16BandLaneCBoundedL`, `Salt.MR.S15Sel''_L_gk`, `Salt.MR.S15CrossingBound_L_gk` |
 | `Salt.MR.logChowla2_conditional_sharp2_atK_gk_pinned_Mfl_flatRoot_L` | Salt/MR/S16FlatTerminalLinear.lean:1183 | characters | `Salt.MR.S16BandLaneCBoundedL`, `Salt.MR.S15Sel''_L_gk`, `Salt.MR.S15CrossingBound_L_gk` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L` | Salt/MR/S16FlatTerminalLinear.lean:1787 | characters | `Salt.MR.S16BandLaneCBoundedL` |
-| `Salt.MR.m4_fuse_hcap_of_capWS_L_gk` | Salt/MR/S16FlatTerminalLinear.lean:2043 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L` | Salt/MR/S16FlatTerminalLinear.lean:1787 | characters | `Salt.MR.S16BandLaneCBoundedL`, `Salt.MR.S15CrossingBound_L_gk` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_L_gk` | Salt/MR/S16FlatTerminalLinear.lean:2043 | characters | `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
 | `Salt.MR.m4_sievedDoorSq_L_gk_of_H` | Salt/MR/S16FlatTerminalLinearH.lean:430 | sieves, characters | `Salt.MR.M4SievedDoorSqH_L_gk` |
 | `Salt.MR.m4_chiSummedShiftBlock_of_freeRowH_L_gk` | Salt/MR/S16FlatTerminalLinearH.lean:458 | characters | `Salt.MR.M4ChiSummedFreeRowH_L_gk` |
 | `Salt.MR.m4_chiSummedBlockN_of_shiftBlockH_L_gk` | Salt/MR/S16FlatTerminalLinearH.lean:523 | characters | `Salt.MR.M4ChiSummedFreeShiftBlockH_L_gk` |
@@ -8471,7 +8523,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.s15_gRows_const_at_socket_flat_doorLH_gk_b9` | Salt/MR/S16FlatTerminalLinearLH.lean:1052 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.s13_g2_jfloor_of_MSelect'_L_gk_shift28` | Salt/MR/S16FlatTerminalLinearLH.lean:1108 | characters | `Salt.MR.MSelect'_L_gk` |
 | `Salt.MR.logChowla2_conditional_sharp2_atK_gk_pinned_Mfl_flatRoot_LH` | Salt/MR/S16FlatTerminalLinearLH.lean:1133 | characters | `Salt.MR.S16BandLaneCBoundedLH`, `Salt.MR.S15Sel''_L_gk`, `Salt.MR.S15CrossingBound_LH_gk` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_LH` | Salt/MR/S16FlatTerminalLinearLH.lean:1249 | characters | `Salt.MR.S16BandLaneCBoundedLH` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_LH` | Salt/MR/S16FlatTerminalLinearLH.lean:1249 | characters | `Salt.MR.S16BandLaneCBoundedLH`, `Salt.MR.S15CrossingBound_LH_gk` |
 | `Salt.MR.a2DoorGrade_pool_L_priced_rhoH_14` | Salt/MR/S16ProducersH.lean:262 | characters | `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.a2DoorGrade_pool_L_priced_rhoH` | Salt/MR/S16ProducersH.lean:309 | characters | `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.a2DoorGrade_pool_L_priced_rhoH_gk` | Salt/MR/S16ProducersH.lean:318 | characters | `Salt.MR.DoorArithFrameRho_L` |
@@ -8485,7 +8537,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.s15_doorArithFrameRho_L_familyH''` | Salt/MR/S16ProducersH.lean:928 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.s13_band_arm_at_top_LH` | Salt/MR/S16ProducersH.lean:975 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.s13_band_err_free_LH` | Salt/MR/S16ProducersH.lean:1019 | characters | `Salt.MR.SocketBaseLH` |
-| `Salt.MR.m4_hband_at_door_slotH_L_gk` | Salt/MR/S16ProducersH.lean:1101 | characters | `Salt.MR.MmuChiRate` |
+| `Salt.MR.m4_hband_at_door_slotH_L_gk` | Salt/MR/S16ProducersH.lean:1101 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.SocketBaseLH` |
 | `Salt.MR.m4_hrowsSlot_at_door_zero'H_L_gk` | Salt/MR/S16ProducersH.lean:1192 | characters | `Salt.MR.DoorRowZeroBase_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
 | `Salt.MR.m4_chiSummedFreeRow_of_doorAssembly_pool'_gatedH_L_gk` | Salt/MR/S16ProducersH.lean:1273 | characters | `Salt.MR.DoorFuseFrame_pool'_L_gk` |
 | `Salt.MR.m4_closure_fuse_zero'_const_nonneg_H_L_gk` | Salt/MR/S16ProducersH.lean:1320 | characters | `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorRowZeroBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
@@ -8511,17 +8563,18 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.flat_conditional_uniform_kwide` | Salt/MR/S16Uniform.lean:722 | characters | `Salt.MR.S16BandLaneCBoundedL`, `Salt.MR.S15Sel''_L_gk`, `Salt.MR.S15CrossingBound_L_gk` |
 | `Salt.MR.flat_capstone_uniform` | Salt/MR/S16Uniform.lean:819 | characters | `Salt.MR.S16BandLaneCBoundedL`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.flat_conditional_uniform` | Salt/MR/S16Uniform.lean:927 | characters | `Salt.MR.S16BandLaneCBoundedL`, `Salt.MR.S15Sel''_L_gk`, `Salt.MR.S15CrossingBound_L_gk` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform` | Salt/MR/S16Uniform.lean:978 | characters | `Salt.MR.S16BandLaneCBoundedL` |
-| `Salt.MR.logChowla2_ineffective` | Salt/MR/S16Uniform.lean:1087 | characters | `Salt.MR.S16BandLaneCBoundedL` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform` | Salt/MR/S16Uniform.lean:978 | characters | `Salt.MR.S16BandLaneCBoundedL`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_ineffective` | Salt/MR/S16Uniform.lean:1087 | characters | `Salt.MR.S16BandLaneCBoundedL`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
 | `Salt.MR.s16_bandLaneWinL_of_bandL` | Salt/MR/S16Uniform.lean:1202 | characters | `Salt.MR.S16BandLaneCBoundedL` |
 | `Salt.MR.flat_capstone_uniform_win_kwide` | Salt/MR/S16Uniform.lean:1274 | characters | `Salt.MR.S16BandLaneCBoundedL_win`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.flat_conditional_uniform_win_kwide` | Salt/MR/S16Uniform.lean:1464 | characters | `Salt.MR.S16BandLaneCBoundedL_win`, `Salt.MR.S15Sel''_L_gk`, `Salt.MR.S15CrossingBound_L_gk` |
 | `Salt.MR.flat_capstone_uniform_win` | Salt/MR/S16Uniform.lean:1562 | characters | `Salt.MR.S16BandLaneCBoundedL_win`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.flat_conditional_uniform_win` | Salt/MR/S16Uniform.lean:1670 | characters | `Salt.MR.S16BandLaneCBoundedL_win`, `Salt.MR.S15Sel''_L_gk`, `Salt.MR.S15CrossingBound_L_gk` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win` | Salt/MR/S16Uniform.lean:1713 | characters | `Salt.MR.S16BandLaneCBoundedL_win` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win` | Salt/MR/S16Uniform.lean:1713 | characters | `Salt.MR.S16BandLaneCBoundedL_win`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_ineffective_v2` | Salt/MR/S16Uniform.lean:1803 | characters | `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
 | `Salt.MR.m4_second_road_L2_H_gk_flatRoot_L_exit_uniform` | Salt/MR/S16UniformLH.lean:69 | characters | `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.M4ChiSummedFreeRowH_L_gk` |
-| `Salt.MR.m4_hband_at_door_slot_split_graded_LH_gk_uniform` | Salt/MR/S16UniformLH.lean:182 | characters | `Salt.MR.MmuChiRate` |
-| `Salt.MR.m4_hband_at_door_slot_split_graded_LH_gk` | Salt/MR/S16UniformLH.lean:242 | characters | `Salt.MR.MmuChiRate` |
+| `Salt.MR.m4_hband_at_door_slot_split_graded_LH_gk_uniform` | Salt/MR/S16UniformLH.lean:182 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.SocketBaseLH` |
+| `Salt.MR.m4_hband_at_door_slot_split_graded_LH_gk` | Salt/MR/S16UniformLH.lean:242 | characters | `Salt.MR.MmuChiRate`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.SocketBaseLH` |
 | `Salt.MR.sPart_eq_zero_of_not_squarefull` | Salt/MR/SPartCore.lean:170 | characters | `¬Salt.MR.Squarefull` |
 | `Salt.MR.sqPartOf_sq_mul_cubePartOf_cube` | Salt/MR/SPartCore.lean:686 | characters | `Salt.MR.Squarefull` |
 | `Salt.MR.sqPartOf_le` | Salt/MR/SPartCore.lean:713 | characters | `Salt.MR.Squarefull` |
@@ -8603,8 +8656,8 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.capfloor_floor3_LH_L` | Salt/MR/StrideDoorAllGrades.lean:3557 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.capfloor_floor4_of_regimeWin_LH_L` | Salt/MR/StrideDoorAllGrades.lean:3609 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.s13CapFloor_all_LH_gk_sharpT0_kswin_L` | Salt/MR/StrideDoorAllGrades.lean:3633 | characters | `Salt.MR.SocketBaseLH` |
-| `Salt.MR.m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_L` | Salt/MR/StrideDoorAllGrades.lean:3688 | characters | `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_L` | Salt/MR/StrideDoorAllGrades.lean:3753 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_L` | Salt/MR/StrideDoorAllGrades.lean:3688 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_L` | Salt/MR/StrideDoorAllGrades.lean:3753 | characters | `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
 | `Salt.MR.s13_capEps_register_LH_L` | Salt/MR/StrideDoorAllGrades.lean:3804 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.s13CapEps_pin_floors_LH_L` | Salt/MR/StrideDoorAllGrades.lean:3832 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.s13CapEps_pins_supply_LH_L` | Salt/MR/StrideDoorAllGrades.lean:3869 | characters | `Salt.MR.SocketBaseLH` |
@@ -8616,6 +8669,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.s13CapEps_q_arcDen_LH_L` | Salt/MR/StrideDoorAllGrades.lean:4282 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.s13CapEps_all_LH_L` | Salt/MR/StrideDoorAllGrades.lean:4296 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.s16_capGate_supply_LH_gk_sharpT0_kswin_L` | Salt/MR/StrideDoorAllGrades.lean:4334 | characters | `Salt.MR.S16BaseScaleCap96_LH_gk`, `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
+| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_L` | Salt/MR/StrideDoorAllGrades.lean:4430 | characters | `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.S16BaseScaleCap96_LH_gk` |
 | `Salt.MR.flat_kswin_generic_h_Z` | Salt/MR/StrideDoorAllGrades.lean:4481 | characters | `Salt.MR.S16BandLaneCBoundedLH_winU`, `Salt.MR.FlatConditionalFormHG_Z` |
 | `Salt.MR.regimeShrinkX_stride_x_mul_L` | Salt/MR/StrideDoorAllGrades.lean:4927 | characters | `Salt.Entropy.Chowla.StrideScale` |
 | `Salt.MR.mrtUniformityXiL2AffW_of_set_L` | Salt/MR/StrideDoorAllGrades.lean:4941 | characters | `Salt.Entropy.Chowla.StrideScale`, `Salt.Entropy.Chowla.MRTUniformityXiL2Set` |
@@ -8718,8 +8772,8 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.flat_kswin_generic_h_g12b_band` | Salt/MR/TierSBand.lean:1127 | characters | `Salt.MR.S16BandLaneCBoundedLH_winU`, `Salt.MR.FlatConditionalFormHG_g12b_band` |
 | `Salt.MR.flat_v7_generic_h_g12b_band` | Salt/MR/TierSBand.lean:1222 | characters | `Salt.MR.FlatKswinFormHG_g12b_band` |
 | `Salt.MR.flat_chain_generic_h_g12b_band` | Salt/MR/TierSBand.lean:1305 | characters | `Salt.MR.NearRatTight`, `Salt.MR.FlatHeadFormHG_g12b_band` |
-| `Salt.MR.mrtUniformityXiL2Set_holds_flat_floor_g12b_band` | Salt/MR/TierSBand.lean:1322 | characters | `Salt.MR.NearRatTight`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.Entropy.Chowla.StrideScale` |
-| `Salt.MR.mrtUniformityXiL2AffSet_holds_flat_floor_g12b_band` | Salt/MR/TierSBand.lean:1376 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.Entropy.Chowla.StrideScale` |
+| `Salt.MR.mrtUniformityXiL2Set_holds_flat_floor_g12b_band` | Salt/MR/TierSBand.lean:1322 | characters | `Salt.MR.NearRatTight`, `Salt.Entropy.Chowla.XCeilRiderStrict` |
+| `Salt.MR.mrtUniformityXiL2AffSet_holds_flat_floor_g12b_band` | Salt/MR/TierSBand.lean:1376 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict` |
 | `Salt.MR.flatHeadFormHG_g12b_of_band` | Salt/MR/TierSBand.lean:1569 | characters | `Salt.MR.FlatHeadFormHG_g12b_band` |
 | `Salt.MR.flatRoadExitFormHG_g12b_of_band` | Salt/MR/TierSBand.lean:1586 | characters | `Salt.MR.FlatRoadExitFormHG_g12b_band` |
 | `Salt.MR.flatCapstoneFormHG_g12b_of_band` | Salt/MR/TierSBand.lean:1601 | characters | `Salt.MR.FlatCapstoneFormHG_g12b_band` |
@@ -8728,7 +8782,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.v7RatedFormHG_g12b_of_band` | Salt/MR/TierSBand.lean:1661 | characters | `Salt.MR.V7RatedFormHG_g12b_band` |
 | `Salt.MR.nearRatTight_of_bigXiAffU` | Salt/MR/TierSBandU.lean:168 | characters | `Salt.MR.BigXiArcTight` |
 | `Salt.MR.mrtUniformityXiL2Set_of_subset` | Salt/MR/TierSBandU.lean:190 | characters | `Salt.Entropy.Chowla.MRTUniformityXiL2Set` |
-| `Salt.MR.mrtUniformityXiL2AffSet_holds_flat_floor_g12b_band_U` | Salt/MR/TierSBandU.lean:205 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.Entropy.Chowla.StrideScale` |
+| `Salt.MR.mrtUniformityXiL2AffSet_holds_flat_floor_g12b_band_U` | Salt/MR/TierSBandU.lean:205 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict` |
 | `Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride_g12b_band_of_bU` | Salt/MR/TierSBandU.lean:415 | characters | `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` |
 | `Salt.MR.gradedAffHeadAt_g12b_of_at_regime_crowned` | Salt/MR/TierSBridge.lean:61 | characters | `¬Salt.Entropy.Chowla.logChowlaFailsAff` |
 | `Salt.MR.affFullRangeAt_band_of_not_fails` | Salt/MR/TierSBridge.lean:135 | characters | `¬Salt.Entropy.Chowla.logChowlaFailsAff` |
@@ -8811,26 +8865,26 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.usetGChi_window_meansq_gated_family_perBlock_of_standoff` | Salt/MR/V6SiegelFree.lean:640 | characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.MR.usetGChi_row_exit_perChi_perBlock_of_standoff` | Salt/MR/V6SiegelFree.lean:723 | characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.MR.m4_rowChi_capstone_perBlock_of_standoff` | Salt/MR/V6SiegelFree.lean:829 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_hcap_at_door_perBlock_gk_of_standoff` | Salt/MR/V6SiegelFree.lean:951 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.SocketBase`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_fuse_hcap_of_capWS_gk_of_standoff` | Salt/MR/V6SiegelFree.lean:1017 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.DoorCapBasePerBlock_gk`, `Salt.MR.SocketBase`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_hcap_at_door_perBlock_gk_of_standoff` | Salt/MR/V6SiegelFree.lean:951 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.DoorCapBasePerBlock_gk`, `Salt.MR.SocketBase`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_gk_of_standoff` | Salt/MR/V6SiegelFree.lean:1017 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.DoorCapErrWS_gk`, `Salt.MR.DoorCapBasePerBlock_gk`, `Salt.MR.SocketBase`, `Salt.MR.TannGate` |
 | `Salt.MR.logChowla2_capstone_final_const'_graded_gk_pinned_Mfl_flatRoot_L_of_standoff` | Salt/MR/V6SiegelFree.lean:1071 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedL`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.logChowla2_conditional_sharp2_atK_gk_pinned_Mfl_flatRoot_L_of_standoff` | Salt/MR/V6SiegelFree.lean:1260 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedL`, `Salt.MR.S15Sel''_L_gk`, `Salt.MR.S15CrossingBound_L_gk` |
 | `Salt.MR.usetGChi_window_meansq_gated_family_perBlock_bounded_of_standoff` | Salt/MR/V6SiegelFree.lean:1355 | characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.MR.usetGChi_row_exit_perChi_perBlock_bounded_of_standoff` | Salt/MR/V6SiegelFree.lean:1440 | characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.MR.m4_rowChi_capstone_perBlock_bounded_of_standoff` | Salt/MR/V6SiegelFree.lean:1548 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_hcap_at_door_perBlock_L_gk_bounded_khoist_of_standoff` | Salt/MR/V6SiegelFree.lean:1669 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_fuse_hcap_of_capWS_L_gk_ceiling_khoist_of_standoff` | Salt/MR/V6SiegelFree.lean:1735 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist_of_standoff` | Salt/MR/V6SiegelFree.lean:1789 | characters | `Salt.SW.NoSiegelZerosAt` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_of_standoff` | Salt/MR/V6SiegelFree.lean:1824 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedL_winU` |
-| `Salt.MR.logChowla2_ineffective_v6_of_standoff` | Salt/MR/V6SiegelFree.lean:1908 | characters | `Salt.SW.NoSiegelZerosAt` |
-| `Salt.MR.logChowla2_ineffective_v6_of_sevenEighths` | Salt/MR/V6SiegelFree.lean:1993 | characters | `Salt.TwinBar.DirichletSevenEighths` |
-| `Salt.MR.logChowla2_ineffective_v6_T0arm_of_standoff` | Salt/MR/V6SiegelFree.lean:2025 | characters | `Salt.SW.NoSiegelZerosAt` |
-| `Salt.MR.logChowla2_ineffective_v6_T0arm_of_sevenEighths` | Salt/MR/V6SiegelFree.lean:2116 | characters | `Salt.TwinBar.DirichletSevenEighths` |
-| `Salt.MR.m4_hcap_at_door_perBlock_L_gk_of_standoff` | Salt/MR/V6SiegelFree.lean:2148 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_fuse_hcap_of_capWS_L_gk_of_standoff` | Salt/MR/V6SiegelFree.lean:2216 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.s15_crossing_supplied_L_gk_of_standoff` ·free-constant | Salt/MR/V6SiegelFree.lean:2267 | characters | `Salt.SW.NoSiegelZerosAt` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_of_standoff` | Salt/MR/V6SiegelFree.lean:2299 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedL` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_of_sevenEighths` | Salt/MR/V6SiegelFree.lean:2361 | characters | `Salt.TwinBar.DirichletSevenEighths`, `Salt.MR.S16BandLaneCBoundedL` |
+| `Salt.MR.m4_hcap_at_door_perBlock_L_gk_bounded_khoist_of_standoff` | Salt/MR/V6SiegelFree.lean:1669 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_L_gk_ceiling_khoist_of_standoff` | Salt/MR/V6SiegelFree.lean:1735 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist_of_standoff` | Salt/MR/V6SiegelFree.lean:1789 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_of_standoff` | Salt/MR/V6SiegelFree.lean:1824 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_ineffective_v6_of_standoff` | Salt/MR/V6SiegelFree.lean:1908 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.XCeilRiderStrict` |
+| `Salt.MR.logChowla2_ineffective_v6_of_sevenEighths` | Salt/MR/V6SiegelFree.lean:1993 | characters | `Salt.TwinBar.DirichletSevenEighths`, `Salt.Entropy.Chowla.XCeilRiderStrict` |
+| `Salt.MR.logChowla2_ineffective_v6_T0arm_of_standoff` | Salt/MR/V6SiegelFree.lean:2025 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.XCeilRiderStrict` |
+| `Salt.MR.logChowla2_ineffective_v6_T0arm_of_sevenEighths` | Salt/MR/V6SiegelFree.lean:2116 | characters | `Salt.TwinBar.DirichletSevenEighths`, `Salt.Entropy.Chowla.XCeilRiderStrict` |
+| `Salt.MR.m4_hcap_at_door_perBlock_L_gk_of_standoff` | Salt/MR/V6SiegelFree.lean:2148 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_L_gk_of_standoff` | Salt/MR/V6SiegelFree.lean:2216 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.s15_crossing_supplied_L_gk_of_standoff` ·free-constant | Salt/MR/V6SiegelFree.lean:2267 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_of_standoff` | Salt/MR/V6SiegelFree.lean:2299 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedL`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_of_sevenEighths` | Salt/MR/V6SiegelFree.lean:2361 | characters | `Salt.TwinBar.DirichletSevenEighths`, `Salt.MR.S16BandLaneCBoundedL`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
 | `Salt.MR.capfloor_floor4_sharp` | Salt/MR/V7A.lean:103 | characters | `Salt.MR.SocketBase` |
 | `Salt.MR.ks_sharp_of_rider` | Salt/MR/V7A.lean:191 | characters | `Salt.MR.SocketBase` |
 | `Salt.MR.capfloor_floor4_of_sharp` | Salt/MR/V7A.lean:202 | characters | `Salt.MR.SocketBase` |
@@ -8840,13 +8894,20 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.halasz_primes_chi_pair_of_gates_bounded_cs` | Salt/MR/V7B.lean:196 | characters | `Salt.MR.TwistedWindowPriceGated`, `Salt.MR.FibreWellSpaced` |
 | `Salt.MR.halaszPrimesChi_holds_gated_bounded_cs` | Salt/MR/V7B.lean:250 | characters | `Salt.MR.FibreWellSpaced` |
 | `Salt.MR.m4_rowChi_capstone_perBlock_bounded_cs` | Salt/MR/V7B.lean:498 | characters | `Salt.MR.TannGate` |
-| `Salt.MR.m4_hcap_at_door_perBlock_L_gk_bounded_khoist_cs` | Salt/MR/V7B.lean:638 | characters | `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.m4_fuse_hcap_of_capWS_L_gk_ceiling_khoist_cs` | Salt/MR/V7B.lean:700 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree` | Salt/MR/V7B.lean:792 | characters | `Salt.MR.S16BandLaneCBoundedL_winU` |
+| `Salt.MR.m4_hcap_at_door_perBlock_L_gk_bounded_khoist_cs` | Salt/MR/V7B.lean:638 | characters | `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_L_gk_ceiling_khoist_cs` | Salt/MR/V7B.lean:700 | characters | `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist_csfree` | Salt/MR/V7B.lean:753 | characters | `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree` | Salt/MR/V7B.lean:792 | characters | `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_ineffective_v6_csarm` | Salt/MR/V7B.lean:886 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict` |
+| `Salt.MR.logChowla2_ineffective_v6_T0arm` | Salt/MR/V7C.lean:179 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict` |
+| `Salt.MR.logChowla2_ineffective_v7` | Salt/MR/V7E.lean:76 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict` |
 | `Salt.MR.capfloor_floor4_of_regimeWin` | Salt/MR/V7Ks.lean:77 | characters | `Salt.MR.SocketBase` |
 | `Salt.MR.s13CapFloor_all_L_gk_sharpT0_kswin` | Salt/MR/V7Ks.lean:100 | characters | `Salt.MR.SocketBase` |
 | `Salt.MR.s16_capGate_supply_L_gk_sharpT0_kswin` | Salt/MR/V7Ks.lean:148 | characters | `Salt.MR.S16BaseScaleCap96_L_gk`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_kswin` | Salt/MR/V7Ks.lean:290 | characters | `Salt.MR.S16BandLaneCBoundedL_winU` |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist_csfree_kswin` | Salt/MR/V7Ks.lean:247 | characters | `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_kswin` | Salt/MR/V7Ks.lean:290 | characters | `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_ineffective_v7_ksarm` | Salt/MR/V7Ks.lean:410 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict` |
+| `Salt.MR.logChowla2_ineffective_v7_of_ksarm` | Salt/MR/V7Ks.lean:521 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict` |
 | `Salt.MR.s16_baseScaleCap96_LH_of_end` | Salt/MR/V7RatedH.lean:256 | characters | `Salt.MR.S16BaseScaleCapEnd_LH_gk` |
 | `Salt.MR.cofkL_socket_floors_h_b9` | Salt/MR/V7RatedH.lean:332 | characters | `Salt.MR.SocketBaseLH` |
 | `Salt.MR.flat_head_uniform_xceil_of_standoff` | Salt/MR/V7SiegelFree.lean:65 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.XCeilRider`, `Salt.Entropy.Chowla.MRTUniformityXiL2` |
@@ -8855,13 +8916,13 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.flat_road_uniform_xceil_khoist_of_standoff` | Salt/MR/V7SiegelFree.lean:303 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.XCeilRider`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.M4ChiSummedFreeRow_L_gk` |
 | `Salt.MR.flat_capstone_uniform_win_xceil_kwide_khoist_of_standoff` | Salt/MR/V7SiegelFree.lean:385 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.Entropy.Chowla.XCeilRider`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.flat_conditional_uniform_win_xceil_kwide_khoist_of_standoff` | Salt/MR/V7SiegelFree.lean:586 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S15Sel''_L_gk`, `Salt.MR.S15CrossingBound_L_gk` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_kswin_of_standoff` | Salt/MR/V7SiegelFree.lean:724 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedL_winU` |
-| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist_csfree_of_standoff` | Salt/MR/V7SiegelFree.lean:806 | characters | `Salt.SW.NoSiegelZerosAt` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_of_standoff` | Salt/MR/V7SiegelFree.lean:844 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedL_winU` |
-| `Salt.MR.logChowla2_ineffective_v6_csarm_of_standoff` | Salt/MR/V7SiegelFree.lean:924 | characters | `Salt.SW.NoSiegelZerosAt` |
-| `Salt.MR.logChowla2_ineffective_v6_csarm_of_sevenEighths` | Salt/MR/V7SiegelFree.lean:1010 | characters | `Salt.TwinBar.DirichletSevenEighths` |
-| `Salt.MR.logChowla2_ineffective_v7_of_standoff` | Salt/MR/V7SiegelFree.lean:1044 | characters | `Salt.SW.NoSiegelZerosAt` |
-| `Salt.MR.logChowla2_ineffective_v7_of_sevenEighths` | Salt/MR/V7SiegelFree.lean:1137 | characters | `Salt.TwinBar.DirichletSevenEighths` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_kswin_of_standoff` | Salt/MR/V7SiegelFree.lean:724 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist_csfree_of_standoff` | Salt/MR/V7SiegelFree.lean:806 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_of_standoff` | Salt/MR/V7SiegelFree.lean:844 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_ineffective_v6_csarm_of_standoff` | Salt/MR/V7SiegelFree.lean:924 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.XCeilRiderStrict` |
+| `Salt.MR.logChowla2_ineffective_v6_csarm_of_sevenEighths` | Salt/MR/V7SiegelFree.lean:1010 | characters | `Salt.TwinBar.DirichletSevenEighths`, `Salt.Entropy.Chowla.XCeilRiderStrict` |
+| `Salt.MR.logChowla2_ineffective_v7_of_standoff` | Salt/MR/V7SiegelFree.lean:1044 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.XCeilRiderStrict` |
+| `Salt.MR.logChowla2_ineffective_v7_of_sevenEighths` | Salt/MR/V7SiegelFree.lean:1137 | characters | `Salt.TwinBar.DirichletSevenEighths`, `Salt.Entropy.Chowla.XCeilRiderStrict` |
 | `Salt.MR.logChowla2_ineffective_v7_g0_of_standoff` | Salt/MR/V7SiegelFree.lean:1170 | characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.MR.logChowla2_ineffective_v7_g0_of_sevenEighths` | Salt/MR/V7SiegelFree.lean:1203 | characters | `Salt.TwinBar.DirichletSevenEighths` |
 | `Salt.MR.logChowla2_v7_rated_of_standoff` | Salt/MR/V7SiegelFree.lean:1237 | characters | `Salt.SW.NoSiegelZerosAt` |
@@ -8881,7 +8942,8 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.flat_road_uniform_xceil_khoist` | Salt/MR/XThread.lean:757 | characters | `Salt.Entropy.Chowla.XCeilRider`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.M4ChiSummedFreeRow_L_gk` |
 | `Salt.MR.flat_capstone_uniform_win_xceil_kwide_khoist` | Salt/MR/XThread.lean:837 | characters | `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.Entropy.Chowla.XCeilRider`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
 | `Salt.MR.flat_conditional_uniform_win_xceil_kwide_khoist` | Salt/MR/XThread.lean:1101 | characters | `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S15Sel''_L_gk`, `Salt.MR.S15CrossingBound_L_gk` |
-| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_khoist` | Salt/MR/XThread.lean:1251 | characters | `Salt.MR.S16BandLaneCBoundedL_winU` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_khoist` | Salt/MR/XThread.lean:1251 | characters | `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
+| `Salt.MR.logChowla2_ineffective_v5` | Salt/MR/XThread.lean:1385 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S16CofactorSupply_L_gk` |
 | `Salt.MR.mmuChiRate_of_carve` | Salt/MR/ZetaInvShallow.lean:883 | zeros, characters | `Salt.MR.XiCarveWidth` |
 | `Salt.MR.lambdaChiSummatory_of_carve` | Salt/MR/ZetaInvShallow.lean:888 | zeros, characters | `Salt.MR.XiCarveWidth` |
 | `GehAnchor.pieceObligationU_of_anchored_multiblock` | Salt/Maynard/GehAnchor.lean:500 | sieves | `GEH_min`, `CoeffAt`, `SWAtData` |
@@ -8926,6 +8988,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.SW.not_fulcrum_siegelFree_SW` | Salt/SW/StandoffGate.lean:713 | sieves | `¬Salt.Fulcrum.FulcrumQualityMin` |
 | `Salt.SW.sum_inv_sq_sub_le_of_wellSpacedAt` | Salt/SW/WellSpacedAt.lean:93 | sieves | `Salt.SW.WellSpacedAt` |
 | `Salt.ThreePrimes.three_primes_of_standoff` | Salt/ThreePrimes/SiegelFree.lean:44 | other | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.Twelve.winFrontierMW_of` | Salt/Twelve/FrontierM.lean:132 | sieves | `Salt.Twelve.WinSlackM` |
 | `Salt.Twelve.gaps_le_twelve_of_frontierM` | Salt/Twelve/GapsFinal.lean:303 | sieves | `WindowPNT`, `EHall`, `Salt.Twelve.WinFrontierM` |
 | `Salt.Twelve.gaps_le_twelve` | Salt/Twelve/GapsUncond.lean:1090 | sieves | `WindowPNT`, `EHall` |
 | `Salt.Twelve.s2_inner_yF` | Salt/Twelve/InnerS2.lean:1247 | sieves | `Salt.Twelve.PhiUpperAtom` |
@@ -8977,8 +9040,10 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.TwinBar.parity_wall_effective` | Salt/TwinBar/Wall.lean:393 | sieves | `Salt.TwinBar.LambdaSummatory` |
 | `Salt.TwinBar.no_parity_beating_certificate` | Salt/TwinBar/Wall.lean:533 | sieves | `Salt.TwinBar.LambdaSummatory` |
 | `Salt.TwinBar.phiLowerR_tolerant_corr` | Salt/TwinBar/WallCorr.lean:104 | sieves | `Salt.TwinBar.SieveAgreeCorr` |
+| `Salt.Vk.vk_block_core` | Salt/Vk/Core.lean:263 | zeros, exponential sums | `Salt.Vk.VkSpaced` |
 | `Salt.Vk.zeta_zero_free_region_pow_of_growth` | Salt/Vk/PowRegion.lean:354 | zeros, exponential sums | `Salt.Vk.ZetaGrowthPow` |
 | `Salt.Vk.vk_orbit_fract_sep` | Salt/Vk/Spacing.lean:326 | zeros, exponential sums | `Salt.Vk.VkSpaced` |
+| `Salt.Vk.vk_block_core_twist` | Salt/Vk/TwistLadder.lean:92 | zeros, exponential sums | `Salt.Vk.VkSpaced` |
 | `Salt.Vmvt.pairEqDominant_JkI_le_const` | Salt/Vmvt/Holder.lean:248 | exponential sums | `Salt.Vmvt.PairEqFracBound` |
 | `Salt.Vmvt.vmvt_step_transversal_large` | Salt/Vmvt/StepFull.lean:446 | exponential sums | `Salt.Vmvt.VmvtBound` |
 
@@ -9402,16 +9467,16 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.winL2Mass` | Salt/MR/FarL2.lean:780 | characters |
 | `Salt.MR.winL2Coeff_l2_eq` | Salt/MR/FarL2.lean:792 | characters |
 | `Salt.MR.winL2Tail` | Salt/MR/FarL2.lean:832 | characters |
-| `Salt.MR.boxM0_add_debit` | Salt/MR/FarL2.lean:994 | characters |
+| `Salt.MR.boxM0_add_debit` | Salt/MR/FarL2.lean:966 | characters |
 | `Salt.MR.blockCoeff` | Salt/MR/FarL2Dyadic.lean:107 | characters |
 | `Salt.MR.dpoly_block_eq` | Salt/MR/FarL2Dyadic.lean:127 | characters |
 | `Salt.MR.dpolyBlockMass` | Salt/MR/FarL2Dyadic.lean:177 | characters |
 | `Salt.MR.blockCoeff_l2_eq` | Salt/MR/FarL2Dyadic.lean:186 | characters |
 | `Salt.MR.sum_dpolyBlockMass_eq` | Salt/MR/FarL2Dyadic.lean:441 | characters |
 | `Salt.MR.winL2Price` | Salt/MR/FarL2Dyadic.lean:450 | characters |
-| `Salt.MR.farL2Grade` | Salt/MR/FarL2Dyadic.lean:496 | characters |
-| `Salt.MR.farL2Threshold` | Salt/MR/FarL2Dyadic.lean:554 | characters |
-| `Salt.MR.farKfarPolylog` | Salt/MR/FarL2Dyadic.lean:817 | characters |
+| `Salt.MR.farL2Grade` | Salt/MR/FarL2Dyadic.lean:505 | characters |
+| `Salt.MR.farL2Threshold` | Salt/MR/FarL2Dyadic.lean:564 | characters |
+| `Salt.MR.farKfarPolylog` | Salt/MR/FarL2Dyadic.lean:844 | characters |
 | `Salt.MR.xCeilGateAt_fifty` | Salt/MR/FlatDoorEpsRung2.lean:2835 | characters |
 | `Salt.MR.xCeilRiderAt_fifty` | Salt/MR/FlatDoorEpsRung2.lean:2839 | characters |
 | `Salt.MR.xCeilRiderStrictAt_fifty` | Salt/MR/FlatDoorEpsRung2.lean:2843 | characters |
