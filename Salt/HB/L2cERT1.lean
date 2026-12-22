@@ -234,15 +234,6 @@ lemma erT1_Lwin_cube_le_sqrt {z x : ℕ} (hz100 : 100 ^ 16 ≤ z)
         calc (Lwin x ^ 3) ^ 2 = Lwin x ^ 6 := by ring
           _ ≤ (x : ℝ) := hL6
 
-/-- The natural square-root count, real-cast: `(⌊√m⌋ : ℝ) ≤ √m`. -/
-lemma erT1_natSqrt_le (m : ℕ) : ((Nat.sqrt m : ℕ) : ℝ) ≤ Real.sqrt (m : ℝ) := by
-  have h1 : ((Nat.sqrt m : ℕ) : ℝ) ^ 2 ≤ ((m : ℕ) : ℝ) := by
-    calc ((Nat.sqrt m : ℕ) : ℝ) ^ 2 = ((Nat.sqrt m ^ 2 : ℕ) : ℝ) := by push_cast; ring
-      _ ≤ ((m : ℕ) : ℝ) := by exact_mod_cast Nat.sqrt_le' m
-  calc ((Nat.sqrt m : ℕ) : ℝ) = Real.sqrt (((Nat.sqrt m : ℕ) : ℝ) ^ 2) :=
-        (Real.sqrt_sq (by positivity)).symm
-    _ ≤ Real.sqrt (m : ℝ) := Real.sqrt_le_sqrt h1
-
 /-- `√(2x+2) ≤ 2√x` once `x ≥ 1`. -/
 lemma erT1_sqrt_shift_le {x : ℕ} (hx1 : (1 : ℝ) ≤ (x : ℝ)) :
     Real.sqrt ((2 * x + 2 : ℕ) : ℝ) ≤ 2 * Real.sqrt x := by
@@ -330,7 +321,7 @@ theorem ER_T1'_pp_bound (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x 
     le_div_iff₀ hz0pos]
   have hcR : ((S.filter (fun n => ¬ (n + 2).Prime)).card : ℝ)
       ≤ Real.sqrt ((2 * x + 2 : ℕ) : ℝ) := by
-    refine le_trans ?_ (erT1_natSqrt_le (2 * x + 2))
+    refine le_trans ?_ (Real.nat_sqrt_le_real_sqrt (a := 2 * x + 2))
     exact_mod_cast hcount
   have hsq2 := erT1_sqrt_shift_le hx1
   have hL3 := erT1_Lwin_cube_le_sqrt hz100 hz8 hzx
@@ -418,7 +409,7 @@ lemma erT1_legality {z x p : ℕ} (hz100 : 100 ^ 16 ≤ z) (hz8 : Lwin x ^ 8 ≤
   -- `p ≤ 2√x`
   have hp2sx : (p : ℝ) ≤ 2 * Real.sqrt x := by
     have h1 : (p : ℝ) ≤ ((Nat.sqrt (2 * x + 2) : ℕ) : ℝ) := by exact_mod_cast hple
-    exact h1.trans ((erT1_natSqrt_le (2 * x + 2)).trans (erT1_sqrt_shift_le hx1))
+    exact h1.trans ((Real.nat_sqrt_le_real_sqrt (a := 2 * x + 2)).trans (erT1_sqrt_shift_le hx1))
   -- `Zz⁸ ≤ √z`
   have hZz8 : ((Zz z : ℕ) : ℝ) ^ 8 ≤ Real.sqrt z := by
     have h1 : ((Zz z : ℕ) : ℝ) ≤ (z : ℝ) ^ ((1 : ℝ) / 16) := by

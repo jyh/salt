@@ -314,15 +314,6 @@ lemma ert2_absorb3 {z x : ℕ} (hz2 : 2 ≤ z) :
 
 /-! ## §2 — the structural layer: parity, the `χ=+1` packet, the swapped modulus law -/
 
-/-- Divisors of odd numbers are odd. -/
-lemma ert2_odd_of_dvd {a b : ℕ} (hb : Odd b) (h : a ∣ b) : Odd a := by
-  rcases Nat.even_or_odd a with he | ho
-  · exfalso
-    obtain ⟨c, rfl⟩ := h
-    rw [Nat.odd_iff, Nat.mul_mod, Nat.even_iff.mp he] at hb
-    simp at hb
-  · exact ho
-
 /-- Odd times odd is odd. -/
 lemma ert2_odd_mul {a b : ℕ} (ha : Odd a) (hb : Odd b) : Odd (a * b) := by
   obtain ⟨i, hi⟩ := ha
@@ -540,7 +531,7 @@ lemma ert2_fiberA_card (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x w
   have hd₂pos : 0 < w₀ * p₀ := Nat.mul_pos hw₀pos hp₀.pos
   -- parity and coprimality of the modulus
   have hoddn₂ : Odd (n₀ + 2) := ert2_np2_odd hx2 hn₀w hn₀p
-  have hoddw : Odd w₀ := ert2_odd_of_dvd hoddn₂ (hn₀eq ▸ ert2_w_dvd χ hsq hn₀w)
+  have hoddw : Odd w₀ := Odd.of_dvd_nat hoddn₂ (hn₀eq ▸ ert2_w_dvd χ hsq hn₀w)
   have hoddp : Odd p₀ := hp₀.odd_of_ne_two (by omega)
   have hodd₂ : Odd (w₀ * p₀) := ert2_odd_mul hoddw hoddp
   -- the modulus law

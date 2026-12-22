@@ -512,7 +512,7 @@ theorem winSlackM_ev : ∃ D₀ : ℕ, 300 ≤ D₀ ∧ ∀ D : ℕ, D₀ ≤ D 
   -- === modulus facts at `W' = primorial D` ===
   set W' : ℕ := primorial D with hW'def
   have hW'sqf : Squarefree W' := primorial_sqf' D
-  have hW'pos : 0 < W' := primorial_pos'' D
+  have hW'pos : 0 < W' := primorial_pos D
   have hW'ne : (W' : ℝ) ≠ 0 := by exact_mod_cast hW'pos.ne'
   have hφW'pos : (0 : ℝ) < (W'.totient : ℝ) := by
     exact_mod_cast Nat.totient_pos.mpr hW'pos

@@ -147,7 +147,7 @@ theorem winFrontierMW54_of (D : ℕ) (hD : 271 ≤ D) (hle : ∀ i : Fin 54, hSe
   classical
   -- modulus facts
   have hW'sqf : Squarefree (primorial D) := primorial_sqf' D
-  have hW'pos : 0 < primorial D := primorial_pos'' D
+  have hW'pos : 0 < primorial D := primorial_pos D
   have hW'ne : (primorial D) ≠ 0 := hW'pos.ne'
   have hφW'pos : (0 : ℝ) < (Nat.totient (primorial D) : ℝ) := by
     exact_mod_cast Nat.totient_pos.mpr hW'pos
