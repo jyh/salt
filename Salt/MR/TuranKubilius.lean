@@ -57,15 +57,6 @@ lemma card_Icc_filter_dvd (N d : ℕ) :
     ((Finset.Icc 1 N).filter (fun n => d ∣ n)).card = N / d := by
   rw [Icc_one_eq_Ioc_zero]; exact Nat.Ioc_filter_dvd_card_eq_div N d
 
-/-- Lower bound on nat-division cast to `ℝ`: `N/p - 1 ≤ ⌊N/p⌋`. -/
-lemma cast_div_ge {N p : ℕ} (hp : 0 < p) : (N : ℝ) / p - 1 ≤ ((N / p : ℕ) : ℝ) := by
-  have hp' : (0 : ℝ) < p := by exact_mod_cast hp
-  have hmod : ((N % p : ℕ) : ℝ) < (p : ℝ) := by exact_mod_cast Nat.mod_lt N hp
-  have hdm : (p : ℝ) * ((N / p : ℕ) : ℝ) + ((N % p : ℕ) : ℝ) = (N : ℝ) := by
-    exact_mod_cast Nat.div_add_mod N p
-  rw [sub_le_iff_le_add, div_le_iff₀ hp']
-  linarith only [hdm, hmod]
-
 /-- For `n ∈ [1, N]`, `n.primeFactors` are exactly the primes `≤ N` dividing `n`. -/
 lemma primeFactors_eq_filter {N n : ℕ} (hn1 : 1 ≤ n) (hnN : n ≤ N) :
     n.primeFactors = (primesLE N).filter (fun p => p ∣ n) := by
@@ -122,7 +113,7 @@ lemma first_moment_ge (N : ℕ) :
   have hstep : ∑ p ∈ primesLE N, ((N : ℝ) / p - 1)
       ≤ ∑ p ∈ primesLE N, ((N / p : ℕ) : ℝ) := by
     refine Finset.sum_le_sum (fun p hp => ?_)
-    exact cast_div_ge (mem_primesLE.1 hp).2.pos
+    exact Salt.Maynard.cast_div_ge (mem_primesLE.1 hp).2.pos
   refine le_trans ?_ hstep
   rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, mul_one]
   have hNP : (N : ℝ) * primeRecip N = ∑ p ∈ primesLE N, (N : ℝ) / p := by

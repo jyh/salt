@@ -24,10 +24,10 @@ both `SocketBaseL` and `SocketBaseLH h` carry as their fourth conjunct. Its twin
 stated over an arbitrary socket predicate with that projection as a hypothesis, and it closes
 both riders.
 
-* `piece_partial_sum_rate_split_graded_prod_L_at`,
-  `m4_hpiece_at_door_split_graded_prod_L_gk_uniform_at`,
+* `m4_hpiece_at_door_split_graded_prod_L_gk_uniform_at`,
   `m4_hT0band_at_door_discharged_split_graded_prod_L_gk_uniform_at` — the linear links, each at
-  the SAME `C` as its input;
+  the SAME `C` as its input (link 3 is `piece_partial_sum_rate_split_graded_prod_at` from
+  `BandRiderBounded`);
 * `m4_hband_at_door_slot_split_graded_L_gk_uniform_at` — the hoist, over a socket predicate;
 * `s16BandLaneCBoundedL_at_socket` — the chain at `C_mu = 1`, `A = s13Aexp`, at any socket;
 * `s16BandLaneCBoundedL_holds K : S16BandLaneCBoundedL K`;
@@ -41,52 +41,6 @@ open scoped BigOperators
 namespace Salt.MR
 
 open Salt.Entropy.Chowla
-
-/-- **Linear link 3, twin** (`piece_partial_sum_rate_split_graded_prod_L_at`) — the landed
-`piece_partial_sum_rate_split_graded_prod_L`, fed link 2's body at `C`; the per-block cap reads
-the same `C`. -/
-theorem piece_partial_sum_rate_split_graded_prod_L_at {A C : ℝ} (hA : 0 < A)
-    (h : ∃ x₀ : ℕ, ∀ M : ℝ, 0 ≤ M → ∃ C' : ℝ, 0 < C' ∧
-        C' ≤ C * (4 : ℝ) ^ A * M + 1 ∧ ∀ y : ℕ, x₀ ≤ y →
-        ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),
-          (q : ℝ) ≤ (Real.log y) ^ (10 : ℕ) →
-            ∀ t : ℝ, |t| ≤ (Nat.sqrt (Nat.sqrt y) : ℝ) →
-              ∀ (mask : ℕ → Bool) (r : ℝ), 0 ≤ r → r ≤ 1 →
-                (∑ b ∈ Finset.Icc 1 (Nat.sqrt y), maskTailWeight mask r b / (b : ℝ)) ≤ M →
-                (∑ b ∈ Finset.Ioc (Nat.sqrt y) y, maskTailWeight mask r b / (b : ℝ))
-                    ≤ 1 / (Real.log y) ^ A →
-                ‖MlamGrChiMask χ t mask r y‖ ≤ C' * y / (Real.log y) ^ A) :
-    ∃ x₀ : ℕ, ∀ (P Q P₁ Q₁ P₂ Q₂ : ℕ), 4 ≤ P → P ≤ Q →
-      4 ≤ P₁ → P₁ ≤ Q₁ → 4 ≤ P₂ → P₂ ≤ Q₂ →
-      ∃ C' : ℝ, 0 < C' ∧
-        C' ≤ C * (4 : ℝ) ^ A * (windowMassConst P₁ Q₁ * windowMassConst P₂ Q₂) + 1 ∧
-        ∀ k : ℕ, x₀ ≤ k → 16 ≤ k →
-        16 * A * Real.log (Real.log (k : ℝ)) ≤ Real.log (k : ℝ) →
-        8 * A * Real.log (Real.log (k : ℝ)) * Real.log (Q : ℝ) ≤ Real.log (k : ℝ) →
-        Real.exp (2 * Real.exp 1
-            * (Real.log (Real.log (Q : ℝ)) - Real.log (Real.log (P : ℝ)) + 25))
-          ≤ (Real.log (k : ℝ)) ^ A →
-        ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),
-          (q : ℝ) ≤ (Real.log k) ^ (10 : ℕ) →
-          ∀ t : ℝ, |t| ≤ (Nat.sqrt (Nat.sqrt k) : ℝ) →
-          ∀ (𝒥 : Finset ℕ) (Pseq Qseq : ℕ → ℕ),
-            (∀ j ∈ 𝒥, P ≤ Pseq j) → (∀ j ∈ 𝒥, Qseq j ≤ Q) →
-            (∀ j ∈ 𝒥, (P₁ ≤ Pseq j ∧ Qseq j ≤ Q₁) ∨ (P₂ ≤ Pseq j ∧ Qseq j ≤ Q₂)) →
-            ‖∑ n ∈ Finset.Icc 1 k, pieceDatum χ 𝒥 Pseq Qseq n * eIu (-t) n‖
-              ≤ C' * k / (Real.log k) ^ A := by
-  obtain ⟨x₀, hsplit⟩ := h
-  refine ⟨x₀, ?_⟩
-  intro P Q P₁ Q₁ P₂ Q₂ hP4 hPQ h₁4 h₁ h₂4 h₂
-  obtain ⟨C', hC'pos, hC'le, hrate⟩ := hsplit
-    (windowMassConst P₁ Q₁ * windowMassConst P₂ Q₂)
-    (mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le)
-  refine ⟨C', hC'pos, hC'le, ?_⟩
-  intro k hk hk16 hgHalf hgO1 hgWin q _ χ hq t ht 𝒥 Pseq Qseq hP hQ hblk
-  rw [piece_partial_sum_eq]
-  have hts : |(-t)| ≤ (Nat.sqrt (Nat.sqrt k) : ℝ) := by rwa [abs_neg]
-  exact hrate k hk q χ hq (-t) hts (jMask 𝒥 Pseq Qseq) 0 le_rfl zero_le_one
-    (jMask_mass_le_prod_L _ h₁4 h₁ h₂4 h₂ hblk)
-    (jMask_htail_le k A hA hP4 hPQ hk16 hgHalf hgO1 hgWin hP hQ)
 
 /-- **Linear link 4, twin** (`m4_hpiece_at_door_split_graded_prod_L_gk_uniform_at`) — the landed
 `K`-uniform piece rate at the linear door, fed linear link 3's body at `C`. -/
@@ -385,7 +339,7 @@ theorem s16BandLaneCBoundedL_at_socket (K : ℕ)
   have hCpos : (0 : ℝ) < 2 * 1 * (4 : ℝ) ^ s13Aexp + 1 := by positivity
   have h1 := MlambdaChi_rate_at (C := 1) s13Aexp_pos one_pos hmu
   have h2 := MlamGrChiMask_rate_split_graded_at s13Aexp_pos hCpos h1
-  have h3 := piece_partial_sum_rate_split_graded_prod_L_at s13Aexp_pos h2
+  have h3 := piece_partial_sum_rate_split_graded_prod_at s13Aexp_pos h2
   have h4 := m4_hpiece_at_door_split_graded_prod_L_gk_uniform_at s13Aexp_pos h3
   have h5 := m4_hT0band_at_door_discharged_split_graded_prod_L_gk_uniform_at h4
   obtain ⟨x₀, h6⟩ := m4_hband_at_door_slot_split_graded_L_gk_uniform_at hCpos Sock hSq h5
@@ -403,8 +357,7 @@ theorem s16BandLaneCBoundedLH_holds (h K : ℕ) : S16BandLaneCBoundedLH h K :=
   s16BandLaneCBoundedL_at_socket K (SocketBaseLH h) (fun _ _ _ _ _ _ _ _ hb => hb.2.2.2.1)
 
 open Salt.Tactic in
-#audit_axioms Salt.MR.piece_partial_sum_rate_split_graded_prod_L_at
-  Salt.MR.m4_hpiece_at_door_split_graded_prod_L_gk_uniform_at
+#audit_axioms Salt.MR.m4_hpiece_at_door_split_graded_prod_L_gk_uniform_at
   Salt.MR.m4_hT0band_at_door_discharged_split_graded_prod_L_gk_uniform_at
   Salt.MR.m4_hband_at_door_slot_split_graded_L_gk_uniform_at
   Salt.MR.bandRiderL_log_const_le_forty Salt.MR.s16BandLaneCBoundedL_at_socket

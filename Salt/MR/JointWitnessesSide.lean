@@ -402,29 +402,11 @@ theorem nearRatTight_dilate_door_at :
 
 /-! ## Row 537: the real-character floor at the golden gate -/
 
-/-- `0 < log((3+√5)/2)`. -/
-theorem golden_log_pos : 0 < Real.log ((3 + Real.sqrt 5) / 2) :=
-  Real.log_pos (by have := Real.sqrt_nonneg 5; linarith)
-
-/-- `log((3+√5)/2) ≤ 1`: `√5 < 2.24`, so `(3+√5)/2 < 2.62 < e`. -/
-theorem golden_log_le_one : Real.log ((3 + Real.sqrt 5) / 2) ≤ 1 := by
-  have hs : Real.sqrt 5 < 2.24 := by
-    rw [Real.sqrt_lt' (by norm_num)]
-    norm_num
-  have he : (3 + Real.sqrt 5) / 2 ≤ Real.exp 1 := by
-    have := Real.exp_one_gt_d9
-    linarith
-  have hpos : 0 < (3 + Real.sqrt 5) / 2 := by
-    have := Real.sqrt_nonneg 5
-    linarith
-  calc Real.log ((3 + Real.sqrt 5) / 2) ≤ Real.log (Real.exp 1) := Real.log_le_log hpos he
-    _ = 1 := Real.log_exp 1
-
 /-- `chi_floor_real_uniform` USED at `l1LowerEffective_goldenGate`. -/
 theorem chi_floor_real_uniform_at :
-    type_of% (chi_floor_real_uniform golden_log_pos golden_log_le_one (by norm_num)
+    type_of% (chi_floor_real_uniform e4a_log_golden_pos log_golden_le_one (by norm_num)
       l1LowerEffective_goldenGate) :=
-  chi_floor_real_uniform golden_log_pos golden_log_le_one (by norm_num)
+  chi_floor_real_uniform e4a_log_golden_pos log_golden_le_one (by norm_num)
     l1LowerEffective_goldenGate
 
 /-! ## Row 537: the MRT first summand at `mrtBands_witness` -/
@@ -476,16 +458,16 @@ theorem strideDoor_zero_level_g12b_at :
 
 /-- `chi_floor_real_door` USED at `l1LowerEffective_goldenGate`, `ε = 1`. -/
 theorem chi_floor_real_door_at :
-    type_of% (chi_floor_real_door (ε := 1) golden_log_pos golden_log_le_one (by norm_num) one_pos
-      l1LowerEffective_goldenGate) :=
-  chi_floor_real_door (ε := 1) golden_log_pos golden_log_le_one (by norm_num) one_pos
+    type_of% (chi_floor_real_door (ε := 1) e4a_log_golden_pos log_golden_le_one (by norm_num)
+      one_pos l1LowerEffective_goldenGate) :=
+  chi_floor_real_door (ε := 1) e4a_log_golden_pos log_golden_le_one (by norm_num) one_pos
     l1LowerEffective_goldenGate
 
 /-- `chi_floor_real_door_12` USED at `l1LowerEffective_goldenGate`, `ε = 1`. -/
 theorem chi_floor_real_door_12_at :
-    type_of% (chi_floor_real_door_12 (ε := 1) golden_log_pos golden_log_le_one (by norm_num)
+    type_of% (chi_floor_real_door_12 (ε := 1) e4a_log_golden_pos log_golden_le_one (by norm_num)
       one_pos l1LowerEffective_goldenGate) :=
-  chi_floor_real_door_12 (ε := 1) golden_log_pos golden_log_le_one (by norm_num)
+  chi_floor_real_door_12 (ε := 1) e4a_log_golden_pos log_golden_le_one (by norm_num)
     one_pos l1LowerEffective_goldenGate
 
 /-! ## Row 538: two more socket rows at the frame socket -/
