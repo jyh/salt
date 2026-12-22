@@ -63,7 +63,7 @@ theorem chen_goldbach : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N →
 
 ### `Salt.SW.siegelWalfisz_holds`
 
-**Siegel–Walfisz, unconditional**: for every `A > 0` and `C > 0` there is a `K` such that, at every `x ≥ 2`, `|ψ(x;q,a) − x/φ(q)| ≤ K·x/(log x)^A` uniformly for `q ≤ (log x)^C`, `a` reduced.
+**Siegel–Walfisz, unconditional**: for every `A > 0` and `C > 0` there is a `K` such that, at every `x ≥ 2`, `|ψ(x;q,a) − x/φ(q)| ≤ K·x/(log x)^A` uniformly for `1 ≤ q ≤ (log x)^C`, `a` reduced.
 
 `Salt/SW/Gate.lean:150` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:254`
 
