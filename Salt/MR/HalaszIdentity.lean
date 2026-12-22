@@ -30,8 +30,8 @@ The three opening stones of the TERMINAL ASSEMBLY FREEZE, PART 1
   the honest GHS chain reproducing `(2.4) = Σf(n) − secondary` from the symmetric
   four-factor form requires a factor `2` that the frozen `prop21RHS` LACKS — see
   the module note below and the executor's final report.  Per the mandate, the
-  substitution lemmas are LANDED and the full composition STOPS pending the
-  maestro's `prop21RHS` amendment.
+  substitution lemmas are LANDED and the full composition STOPPED until
+  `prop21RHS` was amended (`prop21_unconditional`, below).
 
 * **H-2** `seam_double_ftc` — the `(α,β)` collapse on the ALIGNED GHS-(2.3) form
   (`𝒮` genuinely fixed at `s`, a bare constant): the β-leg via

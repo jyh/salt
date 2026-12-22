@@ -301,8 +301,8 @@ just laborious: `Peeling`'s `σ : BoundingSieve → ℕ → ℝ` cannot recover 
 `p` from `sieveBelow s p` (its `prodPrimes = ∏_{q<p} q` forgets `p`), so BJS's change of
 variables `t = log D/log p ↦ s'_p = t − 1`, which turns `Σ_p ν(p)V(p)·fₙ(s'_p)` into the
 `fseq` recursion integral `(1/S)∫_S^∞ fₙ(t−1) dt`, is not statable through `σ` alone.  A
-future session either threads `p` into the operating-point map (extend `σ`/`hstep`) or carries
-`z` explicitly in `T`.  `hBJS_funcbound` (Part A) is the `h`-slack ingredient it will consume.
+later file threads `p` into the operating-point map or carries `z` explicitly (`StepBound2.lean`
+does, since).  `hBJS_funcbound` (Part A) is the `h`-slack ingredient it will consume.
 See `docs/blueprints/flags.md`. -/
 
 /-! ## Part E — the payoff: BJS Theorem 6 (5)/(6), modulo `hstep` + `htau` + hyp (4)

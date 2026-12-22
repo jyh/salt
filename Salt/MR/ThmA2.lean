@@ -771,7 +771,7 @@ end A2Frame
 
 /-! ## §6 — the residual, named exactly (the Zeno line)
 
-What is NOT in this file, stated so the next session can pick it up in one read:
+What is NOT in this file (since, in later forms: `A3Middle.lean`, `ThmA2Linear.lean`):
 
 **`a2Rows_of_capfree` / `a2Rows_of_cap`** — the two suppliers of `thm_a2'_of_rows`'
 `hrows` binder.  Each is ONE application of `CapFreeArm.seam_row_number_capfree`

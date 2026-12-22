@@ -318,8 +318,8 @@ theorem zy_floor_ge {x : ℕ} (hx : Real.exp 200 ≤ (x : ℝ)) :
 (at the mandated `X = 2^{i+1} − 1`, the box's own `N`, `M`) has an EMPTY `D0`-window: the rows
 `hD0lo_main` and `hD0N'` cannot both hold.  Since the boundary boxes are exactly the boxes the
 three-way split does NOT cancel, `hBVblocks` is NOT dischargeable through the landed terminal
-family, and the `hA3` line — hence F2/F3 of GLU-2 — is blocked pending the statement repair
-described in the module header. -/
+family, and the `hA3` line — hence F2/F3 of GLU-2 — was blocked pending the statement repair
+described in the module header (`chen_headline` has closed since). -/
 theorem catch64_op_boundary_infeasible {x N M K i X D0 k0 : ℕ} {A C0 : ℝ}
     (hx : Real.exp 200 ≤ (x : ℝ))
     (hi : i ∈ dyadicBoundary N M (x / 2 + 1) x

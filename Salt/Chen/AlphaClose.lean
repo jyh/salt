@@ -58,7 +58,7 @@ With only the corpus bound `d(e) ≤ 2√e` (`card_divisors_le_two_sqrt`), `d(e)
 `X ≍ M ≍ √x`, `e ≍ D ≍ √x/L^{A+5}` (there `√e ≍ √X`, so `√e/√X ≍ 1` and the leftover
 `L^{A+5-(A+5)/2}=L^{(A+5)/2}` diverges — cf. CATCH #47's `A=1` boundary).  It **does** close
 for all `A` once `d(e)` is treated by its true sub-polynomial size (`d(e) ≤ e^{o(1)} ≪ √X`),
-which is a genuine strong-divisor bound *not in the landed corpus* (only `d(e) ≤ 2√e` is).
+which is a genuine strong-divisor bound (landed since: `card_divisors_pow_le`, `DivisorBound`).
 
 Rather than deviate from the frozen recipe (which would need re-gating), `efold_large_discharge`
 carries this exact requirement as the **named, operating-point hypothesis `hdiv`**

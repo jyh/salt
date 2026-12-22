@@ -27,7 +27,7 @@ of the head's proof (leaves first, then the pin, then the regime, then the decre
 witness, the core); its flat threshold is replaced by the plain one.
 
 ⭐ THE CIRCLE-METHOD SLOT (price brief §1, F-2).  The affine circle-method estimate — Tao Lemma
-3.4 at the class filter, over `bigXiAff` — has no producer yet (F4b).  It enters the shell as
+3.4 at the class filter, over `bigXiAff` — is F4b's (`StrideCircle`).  It enters the shell as
 the hypothesis `hcirc` and the head as the hypothesis `hcm` carrying the CAP `C ≤ h·(1 + 2·C₀)`
 (F4b S-1, 2026-09-04 16:1x: the slot's `∀` carries `a ∣ H →` — `bigXiAff`'s grid is ℕ-division,
 every

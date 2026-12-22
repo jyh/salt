@@ -86,7 +86,7 @@ for `e ∣ f` (then `φ(lcm) = φf`, forcing `φe ≤ C/4`).  Any single bound l
 (`~ √(XM)/(log)^{3A+5}·(1/√e) → ∞`).  The honest form
 `(4(1+log D)/φe)·∑_f (φ(gcd(e,f))/φf)·E(f)` needs a **`δ`-restricted / gcd-weighted large-sieve
 mean value** (`∑_{f ≤ Q, δ∣f} (f/φf)·bilinPrimEnergy ≤ [shell with the `Q²/δ` diagonal]`),
-which is **not in the landed corpus** — it is the one genuinely missing analytic input.  This
+which was **not in the landed corpus** (`AlphaClose.lean` closes the row since).  This
 is a re-instantiation gap the design's Step 4 did not anticipate; recorded as a finding, not a
 failure (the envelope remains plausibly true; the gate checked the sums outside Lean, the Lean-level
 tool is absent).

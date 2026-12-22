@@ -326,8 +326,8 @@ BOTH `|Mw(z)| ≤ C/log z` and `|Σ_{d≤z}(μ(d)/d)log d| ≤ C`. Each is a PNT
 partial-sum estimate. THE OBSTRUCTION: the corpus supplies only the UNWEIGHTED rate
 `mmuRate_holds` (`|Σ_{n≤y} μ(n)| ≤ C·y/(log y)^A`); a forward Abel summation against it yields
 only the O(1) bound (already landed) — the decay requires the tail cancellation
-`Σ_{d=1}^∞ μ(d)/d = 0` (equivalently `1/ζ(1) = 0`), a genuine PNT-corollary NOT yet in the
-corpus. Building `tsum_moebius_div_eq_zero` (from `mmuRate_holds` + the analytic value at the
+`Σ_{d=1}^∞ μ(d)/d = 0` (equivalently `1/ζ(1) = 0`), a genuine PNT-corollary (in `GrahamHard`
+since). Building `tsum_moebius_div_eq_zero` (from `mmuRate_holds` + the analytic value at the
 `ζ`-pole) is the precise next stone; it is multi-session-hard and was scoped OUT here.
 
 ### Residual B — the shifted balance (Rung 3) and composition (Rung 4)

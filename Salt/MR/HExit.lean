@@ -1458,7 +1458,7 @@ is main-term-sized when `log y ≍ log X`, only its ball-`L²` mass is tail-grad
 
 **Remaining hypothesis set (the honest frontier).**  Modulo `T1_decay_trivial`'s standard
 binders, the SOLE joint-route residuals are: `supF`'s pretentious socket (`hpret` in
-`sigma_wiring`, SupF's general-`g` distance split — PENDING at `σ > 1/L`), the mixed-line
+`sigma_wiring`, SupF's general-`g` distance split — since in `PretSupply`), the mixed-line
 Plancherel bridge (`hbridge` in `sigma_wiring` — the flagged medium risk, a genuinely new
 three-line variant), and the grade socket (`hgrade` — the `Tsplit`-sharp kernel mass `≍ X`,
 the `arcsinh` refinement flagged in `kernel_mass_ledger`).  Everything else is landed. -/

@@ -13,7 +13,7 @@ The **twisted multiplicativity** of Kloosterman sums (Iwaniec–Kowalski (1.59))
 coprime moduli `c₁, c₂` the sum `S(a, b; c₁c₂)` factors as a product of a `c₁`-sum and a
 `c₂`-sum, each with the arguments twisted by the Bézout inverse of the other modulus. This
 is the "consumer tail" rung: it reduces `‖S(a, b; c)‖` over an arbitrary modulus to the
-prime-power case, where a future node supplies the Weil / Salié bound `‖S‖ ≤ 2 √(p^k)`.
+prime-power case, where `CompositeFull.lean` has the Weil / Salié bound `‖S‖ ≤ 2 √(p^k)`.
 
 The derivation is intrinsic to the CRT reindex rather than pinned to explicit idempotents:
 
@@ -39,7 +39,7 @@ The derivation is intrinsic to the CRT reindex rather than pinned to explicit id
 * **`norm_kloosterman_mul_of_coprime`** / **`norm_kloosterman_le_mul_of_coprime`** — the norm
   factorisation `‖S(a,b;c₁c₂)‖ = ‖S(a₁,b₁;c₁)‖·‖S(a₂,b₂;c₂)‖` and the reduction step: uniform
   bounds `M₁, M₂` on the two factor moduli give `‖S(a,b;c₁c₂)‖ ≤ M₁·M₂`. Iterating this over
-  `Nat.factorization` is the future node that plugs in the per-prime-power Weil bounds.
+  `Nat.factorization` is `CompositeFull.lean`, which plugs in the per-prime-power Weil bounds.
 -/
 
 namespace Salt.Weil
@@ -184,8 +184,8 @@ theorem norm_kloosterman_mul_of_coprime {c₁ c₂ : ℕ} [NeZero c₁] [NeZero 
 
 /-- **Reduction step.** Given uniform bounds `M₁, M₂` on the Kloosterman norms at the two coprime
 factor moduli, the composite norm obeys `‖S(a,b;c₁c₂)‖ ≤ M₁ · M₂`. Iterating this over the prime
-powers in `Nat.factorization` (each pair of prime-power factors is coprime) is the future node
-that assembles the global bound `‖S(a,b;c)‖ ≤ ∏_{p^k ∥ c} ‖bound‖` from per-prime-power Weil
+powers in `Nat.factorization` (each pair of prime-power factors is coprime) is `CompositeFull`,
+which assembles the global bound `‖S(a,b;c)‖ ≤ ∏_{p^k ∥ c} ‖bound‖` from per-prime-power Weil
 estimates. -/
 theorem norm_kloosterman_le_mul_of_coprime {c₁ c₂ : ℕ} [NeZero c₁] [NeZero c₂]
     (h : Nat.Coprime c₁ c₂) (a b : ZMod (c₁ * c₂)) {M₁ M₂ : ℝ}

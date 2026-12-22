@@ -85,8 +85,8 @@ compose `caseAS2_absorbs_E_slot(_closes)` — ⟦V6b⟧ freeze risk (iii) cashed
 
 ## RESIDUALS (exact, for the next wave)
 
-1. **`ball_sup_closed_star2`** — blocked by `CenterSupply.ball_sup_supplied`'s corpus-pinned
-   `hRHS` binder (`CenterSupply` :395–400).  Needs a pin-generic twin of
+1. **`ball_sup_closed_star2`** (since: `SupplyGeneric`) — was blocked by `ball_sup_supplied`'s
+   pinned `hRHS` binder (`CenterSupply` :395–400).  It needed a pin-generic twin of
    `ball_sup_supplied` → `center_halasz_supply` → `ball_sup_of_center`, or a statement
    change (Fable/JYH tier).  `hRHS_socket_star2` is the ready `y₂` object.
 2. **The free-`c` width layer at `y₂`** — `RHSGradeC.beta_integral_pin_constC` and

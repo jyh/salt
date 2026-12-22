@@ -61,7 +61,7 @@ per instance, the premise `M4LiveAgree` of the transport (`M4Seam` closes it).  
 `M4SievedDoorSq` takes the transport as its own premise, so the binder is visible in the
 wave's exit and is never unfolded.
 
-## ⟦THE FIVE OPEN BRIDGES⟧ (the socket's supplier — this row's STOP list)
+## ⟦THE FIVE OPEN BRIDGES⟧ (this row's STOP list; the `M4Bridge*` files take them up since)
 
 Each is > ~60 lines of genuinely new bridging (not consumption), hence out of this row's
 budget by the brief's own rule.  Stated precisely so the next wave can dispatch them:

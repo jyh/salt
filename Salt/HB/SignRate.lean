@@ -20,16 +20,16 @@ The exchange-rate wall's rate node.  Against the generic transfer chain of
 
 **Amendment J2 (content honesty).**  The *unconditional* content of `neutrality_rate`
 is exactly `S1_le_S2Gen` — the left conjunct `0 ≤ S⁽²⁾_f − S⁽¹⁾`.  The *rate* content
-(the upper bound) is `hbudget`-conditional, pending the character master
-`hb_l2c_master` and its generic mirror.  No `o(1)`/staircase/cone claim is a Lean
+(the upper bound) is `hbudget`-conditional, pending a generic mirror of the
+character master `hb_l2c_master_unconditional`.  No `o(1)`/staircase/cone claim is a Lean
 statement here (that stays W4 prose, W5 law).
 
 **Amendment J1 (discharge target).**  The absolute discharge shape `hb_l2c_masterGen`
 is **comment-frozen** at the foot of this file as a docstring block — never a
 declaration, never a `sorry` — and carries no proof attempt (D-shaped; scope diff #2).
 
-Single-writer file; it touches no landed file and is not yet in the `Salt.HB.All`
-manifest.  It builds standalone via `Salt.HB.SignChain`.
+Single-writer file; it touches no landed file; the `Salt.HB.All` manifest imports it
+since.  It builds standalone via `Salt.HB.SignChain`.
 -/
 
 open Finset ArithmeticFunction
@@ -49,7 +49,7 @@ noncomputable def EngineBound (Cmain : ℝ) (z x : ℕ) (P : ℝ) : ℝ :=
 
     Amendment J2: the *unconditional* content is exactly the left conjunct
     `0 ≤ S⁽²⁾_f − S⁽¹⁾`, i.e. `S1_le_S2Gen`; the *rate* (upper) bound is `hbudget`-conditional,
-    pending the character master (`hb_l2c_masterGen`, comment-frozen below). -/
+    pending the generic master (`hb_l2c_masterGen`, comment-frozen below). -/
 theorem neutrality_rate (f : ℕ → ℝ) (hf : IsSignFunction f) (z x : ℕ) (Cmain : ℝ)
     (hbudget : ∑ n ∈ l2cWindowGen f z x, overshootExactGen f n
         ≤ EngineBound Cmain z x (PretenseSumGen f (2 * x + 2))) :

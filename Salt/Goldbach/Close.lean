@@ -148,7 +148,7 @@ as the hypothesis `hmid` — see FLAG **G-CLOSE-1** (`flags.md`): the only lande
 `gold_kerrY_engine` requires liveness `2^i < opZ N·pieceN k' + 1`, but the WIDE condition forces
 `2^i ≳ N^{2/3} > opZ N·pieceN k'`, so the WIDE middle survivors are non-live; discharging `hmid`
 needs a NON-LIVE (y-floor) Y-indicator engine (a `gold_band_wide_price_at_op` variant priced at
-`blockPrimeInd (opY N)`), which is not landed. -/
+`blockPrimeInd (opY N)`); since: `gold_hmid_discharge` (`KerrY2.lean`). -/
 theorem gold_band_hsym_wide_at_op : ∃ (Kc : ℝ) (x₁ : ℕ), 1 ≤ Kc ∧
     ∀ (N : ℕ), x₁ ≤ N → ∀ (Q a Ps : ℕ) (ε₀ QR : ℝ) (Dlev D K : ℕ),
       Nat.Coprime Q Ps → Nat.Coprime Q (N - a) → Nat.Coprime Ps N → 1 ≤ Q →

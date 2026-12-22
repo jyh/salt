@@ -239,9 +239,9 @@ operating-point obligations:
 * **F1** (`hA3`): `triplePrimeSumW opQ opA x (opP x) (opY x) ≤ M3 x` past a threshold, and
 * **F2 ledger** (`hL`): `0 < M1 x − M2 x/2 − M3 x/2 − log x·x/(opZ x − 1)/2` past a threshold.
 
-Both are stated at the concrete carriers `M1`/`M2`/`M3`, so the next session supplies exactly
+Both are stated at the concrete carriers `M1`/`M2`/`M3`, so what was left here is exactly
 these two bundles (F1 via `hBVblocksW_discharge'`; F2 via `normalized_package` + the certs +
-`hEbundle ≤ 1/200`) to obtain `chen_headline`. -/
+`hEbundle ≤ 1/200`) to obtain `chen_headline` (closed since, `ChenTheorem.lean`). -/
 
 /-- `chen_headline_of_A3_ledger` with the Siegel–Walfisz statement as the hypothesis `hSWall`,
 in place of the unconditional gate `Salt.SW.siegelWalfisz_holds`. -/

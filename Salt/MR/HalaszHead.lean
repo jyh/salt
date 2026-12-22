@@ -51,7 +51,7 @@ The `hhead` binder awaited Part 1's H-EXIT (since: `prop21_unconditional_clean`,
   restated in the `(log X)^{−1/2}` rpow shape `halasz_ball_decay` demands).
 * `hhead_supplier_fgJ` — the fgJ-instantiated `halasz_ball_decay`, carrying the
   S1′-produced `hhead` as a NAMED hypothesis (the conditional-assembly house form,
-  awaiting Part 1's H-EXIT).
+  written before Part 1's H-EXIT landed).
 * `T1_decay_fgJ` — the fgJ-instantiated `T1_pointwise_decay`, likewise conditional.
 
 **fgJ-instantiation architecture note (freeze, verified at dispatch).**  `ball_decay`
@@ -284,7 +284,7 @@ theorem hhead_supplier_fgJ {f : ℕ → ℂ} (hf : ∀ n, ‖f n‖ ≤ 1) (t₀
 fgJ instantiation, carrying the R3.1 floor `M ≥ (1/32)·loglog X` and the (still
 conditional) `hhead`.  Concludes the `≪ X·(log X)^{−1/(32e)+o(1)}` grade for the
 windowed–twisted seam datum (AMENDMENT B4: `hhead` in the `e^{−cM}` shape, `c = 1/e`).
-Consumes only landed inputs; awaits Part 1 for the `hhead` discharge.
+Consumes only landed inputs; `hhead` stays a hypothesis.
 
 **AMENDMENT J0 (JYH-ratified 2026-07-23).**  `M = M_range (fgJ f t₀ y Y) X T` is GHS
 Lemma 1's range-minimum (was center-M); the floor `hfloor` is now the range-min form,

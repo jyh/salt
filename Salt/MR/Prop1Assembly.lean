@@ -240,7 +240,7 @@ theorem intU_block_CS {ι : Type*} (s : Finset ι) (u : ι → ℝ → ℂ) (a b
 
 The §8.4 collect step: the range `[T₀,T]` mean square splits (MR eq (24)) into the
 `int_U` row (§8.3 — Halász / the T1 pointwise decay + large values) and the `E1 + E_j`
-moment row (§8.1/8.2).  With the T1-decay ball head still awaiting Part 1's H-EXIT, the
+moment row (§8.1/8.2).  This was written before Part 1's H-EXIT (the ball head) landed: the
 `int_U` grade is carried as the NAMED hypothesis `hunit` (dischargeable by
 `T1_decay_corrected_fgJ` once Part 1 supplies `hhead`), and the moment grade as `hmom`
 (dischargeable by `E1_row`/`Ej_row`/`largeT_row`).  The assembly closes to the frozen

@@ -70,8 +70,8 @@ named binder whose supply is the §8.3 interior.
 ## What is NOT here (the honest residual)
 
 The pointwise ball sup `hSup` and the `𝒰`-leg bound `hU` are NAMED BINDERS.  V2's ruling:
-`halasz_ball_decay` is a scalar re-arrangement, NOT a landed sum bound, so the ball sup has
-no landed supply — its map is the open T1 frontier (`hpret`/`hbridge`/`hgrade`, HExit's
+`halasz_ball_decay` is a scalar re-arrangement, NOT a landed sum bound, so the ball sup had no
+supply then (since: `ball_sup_closed_star`) — its map was the T1 frontier (`hpret`…`hgrade`, HExit's
 CODA), or the `L²`-route alternative.  `hU`'s supply is the §8.3 interior (L3-dyadic +
 L9-hZ + L12-herr).  Every other leg in this file is proven.
 
@@ -619,9 +619,9 @@ retired with `annHead`).
 
 **The two named binders (the honest residual).**
 
-* `hSup` — the pointwise ball sup, `‖A_t(m)‖ ≤ S·m` uniformly on the ball.  UNMET: V2's
+* `hSup` — the pointwise ball sup, `‖A_t(m)‖ ≤ S·m` uniformly on the ball.  UNMET THEN: V2's
   ruling is that `halasz_ball_decay` is a scalar re-arrangement, not a landed sum bound, so
-  this has no landed supply.  Its map is the open T1 pointwise frontier (`hpret` via SupF's
+  it had no supply (since: `ball_sup_closed_star`).  Its map was the T1 frontier (`hpret` via SupF's
   B-ladder, `hbridge`, `hgrade` — HExit's CODA), or the `L²`-route alternative (a Vtail-style
   tent argument at the ball scale, dropping pointwise entirely).  Discipline: any `M` in a
   future exit is stated in FLOOR form per scale — never `M_range` at `X` for a bound obtained

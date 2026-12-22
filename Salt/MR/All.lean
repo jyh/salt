@@ -8845,7 +8845,7 @@ open Salt.Tactic in
   Salt.MR.mrtUniformityXiL2H_of_absWindowSqBound
   -- ⭐⭐ COMMISSION 7b, NODES N4s + N5 (2026-08-26 13:4x, math) — same file.  7b's last two.
   -- N4s `M4SievedDoorSqH` is `M4Close.M4SievedDoorSq` with the α-binder's literal `arcDen 12 H`
-  -- replaced by `(h:ℝ) · arcDen 12 H`.  ⛔ IT IS DECLARED OPEN ON PURPOSE: no landed producer,
+  -- replaced by `(h:ℝ) · arcDen 12 H`.  ⛔ DECLARED OPEN ON PURPOSE at this landing: no producer,
   -- and none can be manufactured — `nearRatTight_mono` raises caps ONE WAY, so the α-set at the
   -- inflated cap STRICTLY CONTAINS the landed socket's and the implication runs backwards.
   -- ⭐⭐ BUT OPEN IS NOT UNINHABITED, AND THE DIFFERENCE IS LOAD-BEARING: N5 takes this Prop as a
