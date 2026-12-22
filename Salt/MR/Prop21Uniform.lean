@@ -55,20 +55,6 @@ open scoped BigOperators LSeries.notation
 
 /-! ## The ramp leg with the constant explicit -/
 
-/-- **The `l`-side elementary count** (the `RampSliver` private helper, re-stated here so
-the explicit-constant re-run below is self-contained).  The number of window partners
-`l ∈ (⌊y⌋, ⌊y+y·h/X⌋]` is `≤ y·h/X + 1`. -/
-private lemma lcard_le_of_pos {X h y : ℝ} (hy : (0 : ℝ) ≤ y) (hh : (0 : ℝ) ≤ h)
-    (hX : (0 : ℝ) < X) :
-    ((Finset.Ioc ⌊y⌋₊ ⌊y + y * h / X⌋₊).card : ℝ) ≤ y * h / X + 1 := by
-  have hnn : (0 : ℝ) ≤ y + y * h / X := by positivity
-  have hmono : ⌊y⌋₊ ≤ ⌊y + y * h / X⌋₊ :=
-    Nat.floor_mono (by linarith only [div_nonneg (mul_nonneg hy hh) hX.le])
-  rw [Nat.card_Ioc, Nat.cast_sub hmono]
-  have hup : (⌊y + y * h / X⌋₊ : ℝ) ≤ y + y * h / X := Nat.floor_le hnn
-  have hlo : y - 1 < (⌊y⌋₊ : ℝ) := by have := Nat.lt_floor_add_one y; linarith
-  linarith
-
 /-- **The ramp sliver bound with the constant EXPLICIT** — `ramp_sliver_bound` with its
 `∃ C` witness `4·C_cheb` written into the statement.  Same hypotheses, same proof; the
 only change is that the constant is now visible to the caller, which is what the uniform
@@ -155,7 +141,7 @@ theorem ramp_sliver_bound_const (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g 
     rw [nsmul_eq_mul]
   refine le_trans hsum_le ?_
   -- (card)·M ≤ (y·h/X + 1)·M ≤ 4·C_cheb·(X/L)·log y
-  have hcard := lcard_le_of_pos (le_of_lt hypos) hhnn hXpos
+  have hcard := rampSliver_lcard_le (le_of_lt hypos) hhnn hXpos
   have hstep1 : ((Finset.Ioc ⌊y⌋₊ ⌊y + y * h / X⌋₊).card : ℝ) * M ≤ (y * h / X + 1) * M :=
     mul_le_mul_of_nonneg_right hcard hM_nn
   refine le_trans hstep1 ?_
