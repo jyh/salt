@@ -27,9 +27,9 @@ import Salt.BV.DivisorSum
 /-!
 # The BV rung (`bv`) — aggregate import
 
-Bombieri–Vinogradov modulo the single named `SiegelWalfisz` gate. Design:
-`docs/blueprints/bv.md`. Extended as modules land; wired into `Salt.lean`
-from the first commit so the bare `lake build` covers the track.
+Bombieri–Vinogradov modulo the single named `SiegelWalfisz` gate (proved since:
+`Salt.SW.siegelWalfisz_holds`). Design: `docs/blueprints/bv.md`. Extended as modules land; wired
+into `Salt.lean` from the first commit so the bare `lake build` covers the track.
 
 **Headline (`bounded_gaps_of_siegelWalfisz`).** Bounded prime gaps —
 `∃ C, ∀ N, ∃ p q, N < p ∧ N < q ∧ p ≠ q ∧ p.Prime ∧ q.Prime ∧ |q − p| ≤ C` —
