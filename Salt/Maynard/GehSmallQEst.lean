@@ -12,9 +12,9 @@ import Salt.Chen.BetaSW
 Design: `docs/exploration/s3-a3-design.md` (the N-SMALLQ ruling + THE GIFT).
 SMALLQ-2 (`Salt/Maynard/GehSmallQClose.lean`) reduced the small-`q` Type-II block
 discrepancy to a sum of per-cofactor discrepancies
-`seqDiscrepancy (smallQCofactor M V r x m) x q`.  This file discharges the
-analytic residual: an actual Siegel–Walfisz–driven bound on those per-cofactor
-pieces, built on the gate-backed cumulative discrepancy
+`seqDiscrepancy (smallQCofactor M V r x m) x q`.  This file proves part of the
+analytic residual, a Siegel–Walfisz–driven bound on those per-cofactor
+pieces (R1 and R2 below are open), built on the gate-backed cumulative discrepancy
 `Salt.Chen.psiAP_sub_psiTot_bound`.
 
 The four named sub-estimates and their status here:

@@ -5061,7 +5061,7 @@ open Salt.Tactic in
   Salt.MR.LFunctionInvShallowVk
   Salt.MR.MmuChiRate_residue
 
--- ⟦THE HalaszIntegersChi DISCHARGE — ROUTE C, the φ-graded row⟧ (2026-07-29, KMT port wave
+-- ⟦ROUTE C: the φ-graded row of HalaszIntegersChi, PROVED⟧ (2026-07-29, KMT port wave
 -- P-5; `HalaszIntegersChiClose`).
 --
 -- Wave P-6-E left `HalaszIntegersChi` as an honest NEW gap (the 𝒯_S branch's per-χ Halász row
@@ -7320,7 +7320,7 @@ Purely additive: no landed declaration is touched. -/
   Salt.MR.flat_linear_joint_point_at_162
   Salt.MR.m4_fuse_hcap_of_capWS_L_gk
 
-/-! ⟦CAPGATE-L — THE CAP-GATE LANE AT THE LINEAR DOOR, AND THE CROSSING DISCHARGED⟧
+/-! ⟦CAPGATE-L — THE CAP-GATE LANE AT THE LINEAR DOOR, AND THE CROSSING TRADED⟧
 (`S13CapGateLinear`, `S16FlatFinal`, 2026-08-01).
 
 ⟦LADDER-L RE-FIRE⟧ left `S15CrossingBound_L_gk 32000000 R (flatDoorM A)` as the ONE remaining
@@ -7328,7 +7328,7 @@ named supply of the linear ladder, and named three objects that did not exist:
 `S13CapGatePerBlock_L_gk` (the 37-field per-block gate), `s13CapGrid_all_L_gk` (the 18-field
 grid supply) and `doorCapBundle_at_workingPoint_perBlock_L_gk` (the composite).  This wave
 mints all three, plus the two bundles between them, the budget field and the cap-gate supply,
-and then discharges the rider.
+and then trades the rider for the cost listed under the headline.
 
 ⟦THE ANATOMY OF THE RE-CUT⟧ of the gate's 37 fields, FIVE read the door (`QTann`, `kappa30Q`,
 `Q2_reg`, `budget`, `Rbd_socket`) and move by anchor substitution `Adoor M → AdoorL M`,

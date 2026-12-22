@@ -70,7 +70,7 @@ re-derived here under a `_CA` suffix).
 * **§5** `caseA_rhs_socket2` — the `prop21RHS` socket at the `y₂` pins, far arm priced by
   `PinFamily.hfar_star2` at `T*₂` (ADDITIVE, never absorbed), exit `caseAS2`-shaped.
 * **§6** `caseA_partial_supply2`, `caseA_slice2`, and
-  **`caseASocket2_discharged` : `CaseASocket2` PROVEN** — `hUG34_fully_priced`'s CASE-A
+  **`caseASocket2_discharged` : `CaseASocket2` under its gates** — `hUG34_fully_priced`'s CASE-A
   condition drops.
 
 Source pins (D5): MR arXiv **v4** (`1501.04585v4`) §8.3 pp. 27–29;
@@ -789,7 +789,7 @@ theorem caseA_slice2 :
     simpa only [gxDatum_trivial_window, caseA_floor_slot] using hfloor k hk1 hk2 v hv
 
 /-- **THE CASE-A SOCKET AT `y₂`, DISCHARGED** (`caseASocket2_discharged`).
-`USetGradedPrice.CaseASocket2` — the ONE page that file carries as a socket — PROVEN.
+`USetGradedPrice.CaseASocket2` — the ONE page that file carries as a socket — PROVEN under gates.
 
 The socket's own binder shape is byte-fitted (Iron rule 1): the window `k₀ ≤ k ≤ M`, the
 floor value `cofactorMfl X θ k₀` on the `T*₂(k, log k)` windows in the BARE-datum slot, and
@@ -800,7 +800,7 @@ k₀` is the R2 family gate (`USetGradedPrice.pin2Gate_le_ballQuarterThreshold` 
 from the consumer's `ballQuarterThreshold ≤ k₀`, so no NEW gate reaches
 `cofactor_Rbd34_local`); `k₀ ≤ M ≤ 2k₀` is the dyadic window the co-factor geometry already
 gives; `0 ≤ cofactorMfl X θ k₀` is `cofactor_Rbd34_local`'s own floor-value binder; and the
-`c`-contract is the three `caseAS2` gates.
+`c`-contract is the three `caseAS2` gates; `exists_shortIntervalDatum` proves the datum at a `Cb`.
 
 With this, `USetGradedPrice.hUG34_fully_priced`'s CASE-A condition
 `∀ j ∈ ramI …, ∀ t, CaseASocket2 g P Q (1/e) Cb X θ₂₉₃ (kk j) (Mt j) t` is dischargeable at

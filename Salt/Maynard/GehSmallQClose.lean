@@ -7,13 +7,13 @@ import Salt.Maynard.GehSmallQ
 import Salt.Maynard.GehDecomp
 
 /-!
-# Closing the small-modulus Type-II obligation (node SMALLQ-2)
+# Toward the small-modulus Type-II obligation (node SMALLQ-2)
 
-Design: `docs/exploration/s3-a3-design.md` (the N-SMALLQ ruling + THE GIFT).  The
-small-`q` Type-II Siegel–Walfisz floor `SmallQTypeII M V 3`
-(`Salt/Maynard/GehSW.lean`), at the AMENDED definition carrying the
-polynomial-scale guard `x^{1/3} ≤ V x`, is discharged from
-`Salt.SW.siegelWalfisz_holds`.
+Design: `docs/exploration/s3-a3-design.md` (the N-SMALLQ ruling + THE GIFT).  This file does
+NOT prove the small-`q` Type-II floor `SmallQTypeII M V 3` (`Salt/Maynard/GehSW.lean`), which is
+still a hypothesis of `swAt_typeIIData`.  It proves the two reindexing lemmas below and the
+reduction to a sum over cofactors (`seqDiscrepancy_block_le_sum_cofactor`); what is left is listed
+in `Salt/Maynard/GehSmallQEst.lean`.
 
 ## THE GIFT (kills the CRT machinery)
 

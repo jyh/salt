@@ -12,8 +12,8 @@ import Salt.MR.RegimeHeadFacts
 # `S16FlatFinal` — THE CROSSING BOUND, SUPPLIED, AND THE FLAT LINEAR TERMINAL WITHOUT IT
 
 ⟦CAPGATE-L⟧  `S16FlatTerminalLinear` §6 carried `S15CrossingBound_L_gk 32000000 R (flatDoorM A)`
-as its fifth rider — the ONE remaining named supply of the linear ladder.  This file supplies
-it and re-cuts the terminal with the rider REMOVED-BECAUSE-PROVEN.
+as its fifth rider — the ONE remaining named supply of the linear ladder.  This file trades it
+for four numeric riders and two predicates (the cost is below) and re-cuts the terminal.
 
 ⟦THE TWO HOPS⟧
 
@@ -96,7 +96,7 @@ set_option maxHeartbeats 1600000 in
 -- supply's six constants
 /-- **⟦THE FLAT LINEAR TERMINAL, `v2`⟧** (`logChowla2_witnessed_scale_flat_L_v2`) —
 `S16FlatTerminalLinear.logChowla2_witnessed_scale_flat_L` with rider 5
-(`S15CrossingBound_L_gk 32000000 R (flatDoorM A)`) **REMOVED-BECAUSE-PROVEN**.
+(`S15CrossingBound_L_gk 32000000 R (flatDoorM A)`) **REPLACED BY ITS COST**: 5 and two predicates.
 
 ⟦THE SURVIVING HYPOTHESIS LIST, EXACT AND COMPLETE⟧ the outer hypothesis is `hband`
 (`S16BandLaneCBoundedL 32000000`) and the design floor `A₀ ≥ 162`.  The inner implication

@@ -1476,8 +1476,8 @@ PB floor: none.
 
 ### W5-6 `Salt/Twelve/WinCore.lean` (the ratio assembly + `gaps_le_twelve`) — Opus, C
 The capstone assembly. Depends on ALL of W5-1..W5-5, `mv_I_split`, `qdiag_bridge`,
-`M5_cert1`, `FstarNorm`, and Node B (via the W5-1 `S1InnerBound` discharged for
-`yF Fstar1`). Structure: (1) `deltaPiW_lower` — feed `WindowPNT` into
+`M5_cert1`, `FstarNorm`, and Node B (via W5-1; what was proved for `yF Fstar1` is the
+corrected atom `S1InnerBoundM`). Structure: (1) `deltaPiW_lower` — feed `WindowPNT` into
 `deltaPi_lower_of` (`c := 63−ε`, shift `≤ 12`). (2) `sharp_S1_upper` — `S1 ≤
 (63N/W')·X⁵·Ical + [errors]` from `mv_I_split` + W5-1 (collision, needs Node B)
 + S1 truncation. (3) `sharp_S2m_lower` — `S2mW ≥ (Δπ/φW')·X⁶·Jcal_m − [errors]`
