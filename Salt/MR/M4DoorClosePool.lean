@@ -46,9 +46,9 @@ difference from `DoorRowCarried` is that its `T₀` conjunct is the discharge's 
 * §4 `DoorRowCarriedT0Pool` and `doorRowCarried_of_t0free_pool` — the `M4T0Discharge` mirror:
   the `T₀`-free pooled register implies the pooled one, the band integral supplied by
   `M4T0Discharge.m4_t0band_discharged` exactly as at the landed pair;
-* §5 `m4_wave_structurally_closed_pool` and `m4_wave_closed_T0_discharged_pool` — the two
-  wave closers at the pooled register (pure register swaps: `M4Maximal`'s consumers never
-  read a grading conjunct);
+* §5 `m4_wave_structurally_closed_pool` — the structural wave closer at the pooled register
+  (pure register swap: `M4Maximal`'s consumers never read a grading conjunct; the
+  `T0`-discharged twin was retired as a superseded road off the compose cone);
 * §6 **THE FUSE**: `DoorRowCarriedJoin`, `m4_door_meansq_carried_join` and
   `m4_dyadicRow_carried_join` — the register at the R1×R2 JOIN, i.e. §1 with its `gRows`
   conjunct at `ThmA2.a2RowsSum'`, over `M4MeanSqPrime.m4_meansq_per_chi_gen_join`.
@@ -408,8 +408,7 @@ conjunct and no `ε`-window conjunct. -/
 same three-place pool diff — its `T₀` conjunct is the discharge's gate list `DoorRowT0Gates`
 (the binders `Kbox X₀w`, the extra `Ddis` and `Xw`) rather than the `T₀`-band integral. The
 hypothesis of the bridge `doorRowCarried_of_t0free_pool`, which hands `DoorRowCarriedPool` back
-with the integral supplied by `M4T0Discharge.m4_t0band_discharged`; the register
-`m4_wave_closed_T0_discharged_pool` reads. -/
+with the integral supplied by `M4T0Discharge.m4_t0band_discharged`. -/
 def DoorRowCarriedT0Pool (Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ)
     {q : ℕ} (χ : DirichletCharacter ℂ q) (M Xd j : ℕ) (B : ℝ) : Prop :=
   ∃ (P Q Ddis : ℕ) (Mt kk Dd : ℕ → ℕ) (Xa : ℕ → ℝ)
@@ -606,7 +605,7 @@ drift lines, the modulus cap `arcDen 12 H ≤ Qm`, the trivial grade below `door
 supply `M4CoprimeBlockMeanSq` (ARM 2) give `¬ logChowla2Fails R.eps R.x R.ω`. Route:
 `m4_dyadicRow_carried_pool` supplies the dyadic row, `m4_nonCoprime_classMeanSq` the non-coprime
 classes, `m4_wave_closed_of_dyadicRow` closes; under `maxHeartbeats 1600000` (the register under
-six binders). Consumed by `m4_wave_closed_T0_discharged_pool` only; §GK records it as a
+six binders). Unused on the compose cone; §GK records it as a
 SUPERSEDED road off the compose cone, with no `_gk` sibling. -/
 theorem m4_wave_structurally_closed_pool (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ),
@@ -670,72 +669,6 @@ theorem m4_wave_structurally_closed_pool (Qm : ℕ) :
     hdrift hdel hrest (hrow R Qm M k MS hM hQm htriv hcar) ?_
   intro H hlo hhi q hq hqQ i hik r hrq _hncop
   exact hnc H hlo hhi q hq hqQ i hik r hrq
-
-set_option maxHeartbeats 1600000 in
--- `m4_wave_closed_T0_discharged`'s own budget, at the pooled register
-/-- **§5's second closer: ARM 1 discharged, at the pool** — `m4_wave_structurally_closed_pool`
-with the per-instance register read as `DoorRowCarriedT0Pool` (so `Kbox X₀w` join the
-constants), the coprime supply the only analytic carry left. Route:
-`doorRowCarried_of_t0free_pool` turns each discharged instance into a pooled one under `q ≤ Qm`,
-then the structural closer. No proof in `Salt/` applies it: §GK names it a superseded road off
-the compose cone, with no `_gk` sibling. -/
-theorem m4_wave_closed_T0_discharged_pool (Qm : ℕ) :
-    ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
-      1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
-      0 < Cq ∧ 0 < cq ∧ 3 ≤ T₀ ∧ 0 < Xcap ∧ 0 < Cs ∧ 0 < Ccc ∧ 0 ≤ Kfl ∧
-      0 < Xsk ∧ 0 ≤ Kcf ∧ 0 < Ctail ∧ 0 ≤ Kbox ∧ 0 < X₀w ∧
-      ∀ (C : ℝ), 0 ≤ C → ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),
-        ∃ R : ChowlaRegime, R.eps = ε ∧ U1floor ≤ R.Hlo ∧ g R.Hhi R.ω ≤ R.x ∧
-          ∀ (δ : ℝ) (Braw : ℕ → ℝ) (MS : ℕ → ℕ → ℝ) (MSan MStr : ℕ → ℝ) (M k : ℕ),
-            M4DoorGates Cg R M k δ → 1 ≤ M →
-            (∀ H : ℕ, 0 ≤ MSan H) → (∀ H : ℕ, 0 ≤ MStr H) → (∀ H : ℕ, 0 ≤ Braw H) →
-            (∀ j H : ℕ, doorRowFloor M ≤ j → MS j H ≤ MSan H) →
-            (∀ j H : ℕ, j < doorRowFloor M → MS j H ≤ MStr H) →
-            (∀ (H q : ℕ), R.Hlo ≤ H → H ≤ R.Hhi → 0 < q → (q : ℝ) ≤ arcDen 12 H →
-              (1 + 2 * Real.pi * (arcDen 12 H / (q : ℝ))) ^ 2
-                  * ((q : ℝ) ^ 2 * (3 * m4BclGraded (doorRowFloor M)
-                      (fun H => 2 * MSan H) (fun H => 2 * MStr H) H)) ≤ Braw H) →
-            (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
-              Real.sqrt (Braw H) ≤ mrtDeliveredGrade (C / 2) H) →
-            (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
-              δ / 4 + 4 * 2 ^ k / (R.x : ℝ) ≤ mrtDeliveredGrade (C / 2) H) →
-            (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → arcDen 12 H ≤ (Qm : ℝ)) →
-            (∀ j H : ℕ, j < doorRowFloor M → 4 ≤ MS j H) →
-            -- ⟦ARM 1 DISCHARGED: the T₀-free per-instance register⟧
-            (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H →
-              ∀ i < k, ∀ χ : DirichletCharacter ℂ q, ∀ j ≤ Nat.log 2 H,
-                doorRowFloor M ≤ j → ∀ s ≤ H,
-                  DoorRowCarriedT0Pool Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail χ M
-                    (doorLadder R.x H (i + 1) + s) j (MS j H)) →
-            (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
-              arcDen 12 H < ((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ)) →
-            (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → 2 * arcDen 12 H ≤ (H : ℝ)) →
-            -- ⟦ARM 2: the coprime supply, interval/length-general — the ONLY analytic carry left⟧
-            M4CoprimeBlockMeanSq R M
-              (m4BclGraded (doorRowFloor M) (fun H => 2 * MSan H) (fun H => 2 * MStr H)) →
-            ¬ logChowla2Fails R.eps R.x R.ω := by
-  obtain ⟨Kbox, X₀w, hK0, hX₀0, hbridge⟩ := doorRowCarried_of_t0free_pool Qm
-  obtain ⟨Cg, ε, δ₀, Cq, cq, T₀, Xcap, Cs, Ccc, Kfl, Xsk, Kcf, Ctail,
-    hCg, hε, hδ₀, hCq, hcq, hT₀, hXcap, hCs, hCcc, hKfl, hXsk0, hKcf0, hCtail0, hmain⟩ :=
-    m4_wave_structurally_closed_pool Qm
-  refine ⟨Cg, ε, δ₀, Cq, cq, T₀, Xcap, Cs, Ccc, Kfl, Xsk, Kcf, Ctail, Kbox, X₀w,
-    hCg, hε, hδ₀, hCq, hcq, hT₀, hXcap, hCs, hCcc, hKfl, hXsk0, hKcf0, hCtail0,
-    hK0, hX₀0, ?_⟩
-  intro C hC U1floor g
-  obtain ⟨R, hReps, hU1, hRg, hR⟩ := hmain C hC U1floor g
-  refine ⟨R, hReps, hU1, hRg, ?_⟩
-  intro δ Braw MS MSan MStr M k hgates hM hMSan0 hMStr0 hBraw0 han htr hdrift hdel hrest
-    hQm htriv hcar hgate harc hcp
-  refine hR δ Braw MS MSan MStr M k hgates hM hMSan0 hMStr0 hBraw0 han htr hdrift hdel hrest
-    hQm htriv ?_ hgate harc hcp
-  intro H hlo hhi q hq hqQ i hik χ j hjL hj0 s hsH
-  haveI : NeZero q := ⟨by omega⟩
-  have hqQm : q ≤ Qm := by
-    have hRq : (q : ℝ) ≤ (Qm : ℝ) := le_trans hqQ (hQm H hlo hhi)
-    exact_mod_cast hRq
-  exact hbridge Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail q χ M
-    (doorLadder R.x H (i + 1) + s) j (MS j H) hqQm
-    (hcar H hlo hhi q hq hqQ i hik χ j hjL hj0 s hsH)
 
 
 /-! ## §6 — ⟦THE FUSE⟧: THE REGISTER AT THE R1×R2 JOIN
@@ -1425,9 +1358,9 @@ landed in this group, and `norm_doorChiCoeff_le_one_gk` / `doorRow_trivial_grade
 `M4ChiDyadicRowMeanSq_gk` are landed upstream.
 
 ⟦ABSTAINED, per the dispatch — the superseded roads, off the compose cone⟧
-`m4_wave_structurally_closed_pool`, `m4_wave_closed_T0_discharged_pool`,
-`m4_wave_structurally_closed_join`, `m4_wave_closed_T0_discharged_join`.
-No `_gk` sibling is minted for any of the four. -/
+`m4_wave_structurally_closed_pool`, `m4_wave_structurally_closed_join`,
+and `m4_wave_closed_T0_discharged_join` (plus the retired pooled `T0`-discharged closer).
+No `_gk` sibling is minted for any of them. -/
 
 /-- **THE DOOR ROW'S CARRIED REGISTER, AT THE POOL, AT THE G-LEVER**
 (`DoorRowCarriedPool_gk`).  `a2RowsSum M Xd`, `a2Level1 M`, `calH (H1door M)` and
