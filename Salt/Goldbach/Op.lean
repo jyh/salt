@@ -25,7 +25,7 @@ op-point substitutions the terminal assembly node `G-ASM` composes.
 Reuse note: the scales `z = ⌊N^{1/8}⌋`, `y = ⌊N^{1/3}⌋`, `D`, and the modulus
 `Q = opQ` are **shared byte-for-byte with the twin operating point**
 (`Salt.Chen.HeadlineW2`), so the twin's scale/threshold lemmas
-(`a12_zyD`, `a12_log_ge`, `opf_*`, `a12_eps_*`, `a12_primeInv_le`)
+(`opf_*`, `a12_eps_*`)
 are reused directly at `x := N`.  The only Goldbach-specific pieces are the
 punctured modulus `goldPs`, the reflected residue witness, and the gold sieve
 carriers.
