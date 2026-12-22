@@ -42,6 +42,14 @@ Green lint = "not mechanically stale", never "the prose is true".
 
 ## 0. Briefing
 
+> **Note (2026-12-21):** The remaining nodes listed in this 2026-07-07 briefing and at
+> the end of this guide are closed on `main`:
+> `Salt.Maynard.bounded_gaps_from_eh_complete` (`Salt/Maynard/Complete.lean:1434`; type
+> `BoundedGapsFromEH`, outer hypotheses: none), `Salt.Maynard.bounded_gaps_from_level`
+> (`Salt/Maynard/LevelConsume.lean:654`; `HasLevel (1 / 2) → ...`, outer hypotheses:
+> none), and unconditionally `Salt.SW.bounded_gaps_unconditional`
+> (`Salt/SW/Gate.lean:376`; hypotheses: none).
+
 *Updated: 2026-07-07 (Opus, after Wave 1).*
 
 - **State**: **34 of ~36 nodes** (S1 side complete/unconditional; S2 foundation corrected — s2_diag_lam = Maynard Lemma 5.2; Lemma 5.3 y^(m) contraction COMPLETE and unconditional). Remaining: N5.4 overshoot, S2 tensor factorization, N5.5 assembly, N7.1 ratio, N7.2-4 pigeonhole — all with correct foundations + the paper.
@@ -405,6 +413,10 @@ directly).
 **Notes.** Error exponent `4k+2` (driver brief said `2k+2` — an arithmetic slip the agent correctly fixed). Uses the zero-patched `f₀` per the N4.4 caveat.
 
 ### M2/M3/M4/M5/M6/M7 — remaining nodes frozen (N2.0), not yet executed
+
+> **Note (2026-12-21):** All remaining nodes (M2–M7, including N5.1) are closed on
+> `main`; see `Salt.Maynard.bounded_gaps_from_eh_complete`
+> (`Salt/Maynard/Complete.lean:1434`; type `BoundedGapsFromEH`, outer hypotheses: none).
 
 Frozen statements in `docs/blueprints/maynard.md`. Remaining: the
 **diagonalization core** (N2.2 λ-from-y, N2.4 S₁-diag, N2.5 S₂-diag, N3.3

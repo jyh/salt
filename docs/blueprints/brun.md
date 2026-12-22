@@ -1,5 +1,10 @@
 # Blueprint: Brun's theorem
 
+> **Note (2026-12-21):** This track is closed and merged on `main` (M1–M6 complete):
+> `Salt.N6.N6_2` (`Salt/Brun/N6.lean:231`; type `BrunStatement`, hypotheses: none) and
+> `Salt.N6.brunConstant_pos` (`Salt/Brun/N6.lean:246`; type `0 < brunConstant`,
+> hypotheses: none).
+
 **Target** (`Salt/Brun.lean`, `BrunStatement`):
 
 ```
