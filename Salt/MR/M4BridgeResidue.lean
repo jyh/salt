@@ -64,7 +64,7 @@ landed character half.  Four jobs, and only these four:
   re-indexing).  `sum_card_windowClass` is the audit: the `q` class cardinalities sum to `H`
   on the nose.
 * **`0 < q` is the geometry hypothesis, `[NeZero q]` the algebra one.**  §§1–3 carry
-  `0 < q` because that is what `NearRatTight` (`BigXiArc.lean:566`) produces; §4 carries
+  `0 < q` because that is what `NearRatTight` (`BigXiArc.lean:558`) produces; §4 carries
   `[NeZero q]` because that is what `M4Chars`/`M4Close` §6 demand.  The bridge is
   `NeZero.of_pos` and it is taken exactly once, in
   `norm_absWindowSum_le_liou_class_bound_of_nearRatTight`.
@@ -282,7 +282,7 @@ theorem norm_absWindowSum_residue_split_le_of_eq (a : ℕ → ℂ) (H n : ℕ) {
 the bound: that inequality is precisely ⟦BRIDGE 2⟧'s input
 (`M4Abel.norm_phase_sum_arcDen_drift`, which prices `∑‖e(θ(m+1)) − e(θm)‖` by `|θ|·length`).
 
-The existential is over `(a₀, q)` because `NearRatTight` (`BigXiArc.lean:566`) is itself an
+The existential is over `(a₀, q)` because `NearRatTight` (`BigXiArc.lean:558`) is itself an
 existential: the split's modulus is the arc's own witness denominator, never a choice made
 here. -/
 theorem norm_absWindowSum_le_class_sum_of_nearRatTight {Q : ℝ} {H : ℕ} {α : ℝ}

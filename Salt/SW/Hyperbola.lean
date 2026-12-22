@@ -31,7 +31,7 @@ facts `Nat.sqrt_le` (`√N·√N ≤ N`) and `Nat.lt_succ_sqrt` (`N < (√N+1)²
 namespace Salt.SW
 
 /-- `{e ∈ [1,N] : k·e ≤ N} = [1, N/k]` for `k > 0` (the inner hyperbola block). -/
-private lemma Icc_filter_mul_le (k N : ℕ) (hk : 0 < k) :
+lemma Icc_filter_mul_le (k N : ℕ) (hk : 0 < k) :
     (Finset.Icc 1 N).filter (fun x => k * x ≤ N) = Finset.Icc 1 (N / k) := by
   ext x
   simp only [Finset.mem_filter, Finset.mem_Icc]

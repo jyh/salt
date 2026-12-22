@@ -251,7 +251,7 @@ theorem s15_sel''_L_gk_witness_flat_wide_g {A : ℝ} (hA : 26 ≤ A) (Klev : ℕ
     (flat_blk_line_gk hA Klev hKle hc1 hcb heps hlo hhi)
 
 /-! ## §4 — THE BUMP AND THE BUMPED SELECTOR AT THE GRADED PIN (`FlatFloorBump.lean:127-152`,
-`HSeamCheck.lean:92-104`) -/
+`HSeamCheck.lean:92-106`) -/
 
 /-- **⟦BUMP 1 AT THE GRADED PIN⟧ (class B)** — `flatDoorM_bfloor_bump` (`FlatFloorBump.lean:127`)
 with `hδb : 1/(838400·c²) ≤ δ₀ ↦ 1/(838400·2^11·c²) ≤ δ₀`.  BODY: `:131-152` verbatim with

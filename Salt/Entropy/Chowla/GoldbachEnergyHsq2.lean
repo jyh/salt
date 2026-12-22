@@ -84,21 +84,10 @@ private lemma u2_nonneg {p : ℕ} (hp : 3 ≤ p) : 0 ≤ u2 p := by
   have : (3 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp
   exact div_nonneg (by norm_num) (by linarith)
 
-/-- For `S ⊆ P`, the per-element `if`-product splits as the product over `S`
-(true branch) times the product over `P \ S` (false branch). -/
-private lemma prod_ite_split2 {S P : Finset ℕ} (hSP : S ⊆ P) (f g : ℕ → ℝ) :
-    (∏ p ∈ P, (if p ∈ S then f p else g p)) = (∏ p ∈ S, f p) * ∏ p ∈ P \ S, g p := by
-  rw [← Finset.prod_sdiff hSP]
-  have h1 : (∏ p ∈ P \ S, (if p ∈ S then f p else g p)) = ∏ p ∈ P \ S, g p :=
-    Finset.prod_congr rfl (fun p hp => if_neg (Finset.mem_sdiff.mp hp).2)
-  have h2 : (∏ p ∈ S, (if p ∈ S then f p else g p)) = ∏ p ∈ S, f p :=
-    Finset.prod_congr rfl (fun p hp => if_pos hp)
-  rw [h1, h2, mul_comm]
-
 /-- For `S ⊆ P`, `∏_{p∈P} (if p∈S then f p else 1) = ∏_{p∈S} f p`. -/
 private lemma prod_ite_one2 {S P : Finset ℕ} (hSP : S ⊆ P) (f : ℕ → ℝ) :
     (∏ p ∈ P, (if p ∈ S then f p else 1)) = ∏ p ∈ S, f p := by
-  rw [prod_ite_split2 hSP f (fun _ => 1), Finset.prod_const_one, mul_one]
+  rw [prod_ite_split hSP f (fun _ => 1), Finset.prod_const_one, mul_one]
 
 /-- **Sum over the powerset = product of local sums.**  Summing a per-element
 `if`-product over all subsets of `P` yields the product of the two branch values
@@ -109,39 +98,7 @@ private lemma sum_powerset_prod_ite2 (P : Finset ℕ) (f g : ℕ → ℝ) :
       = ∏ p ∈ P, (f p + g p) := by
   rw [Finset.prod_add]
   refine Finset.sum_congr rfl (fun S hS => ?_)
-  rw [prod_ite_split2 (Finset.mem_powerset.mp hS)]
-
-/-- **The lcm identity.**  For squarefree `d₁, d₂`, the real cast of `lcm(d₁,d₂)`
-equals the product of the primes in `pf d₁ ∪ pf d₂` (the lcm is squarefree with
-exactly those prime factors). -/
-private lemma cast_lcm_eq_prod2 {d₁ d₂ : ℕ} (h1 : Squarefree d₁) (h2 : Squarefree d₂) :
-    (Nat.lcm d₁ d₂ : ℝ) = ∏ p ∈ d₁.primeFactors ∪ d₂.primeFactors, (p : ℝ) := by
-  have hd1 : d₁ ≠ 0 := h1.ne_zero
-  have hd2 : d₂ ≠ 0 := h2.ne_zero
-  have hlcm0 : Nat.lcm d₁ d₂ ≠ 0 := Nat.lcm_ne_zero hd1 hd2
-  have hlcmdvd : Nat.lcm d₁ d₂ ∣ d₁ * d₂ :=
-    ⟨Nat.gcd d₁ d₂, by rw [← Nat.gcd_mul_lcm d₁ d₂]; ring⟩
-  have hsq : Squarefree (Nat.lcm d₁ d₂) := by
-    rw [Nat.squarefree_iff_factorization_le_one hlcm0]
-    intro p
-    rw [Nat.factorization_lcm hd1 hd2, Finsupp.sup_apply, sup_le_iff]
-    exact ⟨(Nat.squarefree_iff_factorization_le_one hd1).mp h1 p,
-      (Nat.squarefree_iff_factorization_le_one hd2).mp h2 p⟩
-  have hpf : (Nat.lcm d₁ d₂).primeFactors = d₁.primeFactors ∪ d₂.primeFactors := by
-    ext p
-    simp only [Nat.mem_primeFactors, Finset.mem_union]
-    constructor
-    · rintro ⟨hpp, hpl, _⟩
-      rcases (Nat.Prime.dvd_mul hpp).mp (hpl.trans hlcmdvd) with h | h
-      · exact Or.inl ⟨hpp, h, hd1⟩
-      · exact Or.inr ⟨hpp, h, hd2⟩
-    · rintro (⟨hpp, hpd, _⟩ | ⟨hpp, hpd, _⟩)
-      · exact ⟨hpp, hpd.trans (Nat.dvd_lcm_left d₁ d₂), hlcm0⟩
-      · exact ⟨hpp, hpd.trans (Nat.dvd_lcm_right d₁ d₂), hlcm0⟩
-  have hprod : (∏ p ∈ (Nat.lcm d₁ d₂).primeFactors, p) = Nat.lcm d₁ d₂ :=
-    Nat.prod_primeFactors_of_squarefree hsq
-  rw [hpf] at hprod
-  rw [← hprod, Nat.cast_prod]
+  rw [prod_ite_split (Finset.mem_powerset.mp hS)]
 
 /-- `G2 S₁ S₂ ≥ 0` when both index sets consist of primes `≥ 3`. -/
 private lemma G2_nonneg {S₁ S₂ : Finset ℕ} (h1 : ∀ p ∈ S₁, 3 ≤ p)
@@ -302,7 +259,7 @@ theorem hFac2_lcm_sum_le :
     have e2 : hFac2 d₂ = ∏ p ∈ d₂.primeFactors, u2 p := rfl
     have hlcm : (Nat.lcm d₁ d₂ : ℝ)
         = ∏ p ∈ d₁.primeFactors ∪ d₂.primeFactors, (p : ℝ) :=
-      cast_lcm_eq_prod2 hsq1 hsq2
+      cast_lcm_eq_prod hsq1 hsq2
     have hvvprod : (∏ p ∈ d₁.primeFactors ∪ d₂.primeFactors, v2 p)
         = 1 / (Nat.lcm d₁ d₂ : ℝ) := by
       simp only [v2, one_div]

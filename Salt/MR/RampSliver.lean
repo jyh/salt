@@ -116,7 +116,7 @@ theorem rampSliverMass_eq_zero_of_gap (g : ℕ → ℂ) {X h y : ℝ}
 /-- **The l-side elementary count.**  The number of window partners
 `l ∈ (⌊y⌋, ⌊y+y·h/X⌋]` is `≤ y·h/X + 1` (the interval has real length `y·h/X`,
 `= y·L^{-1/2}` in the regime). -/
-private lemma rampSliver_lcard_le {X h y : ℝ} (hy : (0 : ℝ) ≤ y) (hh : (0 : ℝ) ≤ h)
+lemma rampSliver_lcard_le {X h y : ℝ} (hy : (0 : ℝ) ≤ y) (hh : (0 : ℝ) ≤ h)
     (hX : (0 : ℝ) < X) :
     ((Finset.Ioc ⌊y⌋₊ ⌊y + y * h / X⌋₊).card : ℝ) ≤ y * h / X + 1 := by
   have hnn : (0 : ℝ) ≤ y + y * h / X := by positivity
