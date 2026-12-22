@@ -676,8 +676,8 @@ def code_only(text):
             end = text.find("\n", s)
             end = len(text) if end < 0 else end
             out.append(text[at:s]); at = i = end
-        elif t == '"' and text[s - 1:s] == "'" and text[s + 1:s + 2] == "'":
-            i = s + 2                   # the char literal '"' opens no string
+        elif t == '"' and text[s + 1:s + 2] == "'" and (text[s - 1:s] == "'" or text[max(s - 2, 0):s] == "'\\"):
+            i = s + 2                   # the char literals '"' and '\"' open no string
         elif t == '"':                  # a string in code: skip to its closing quote, past escapes
             j = s + 1
             while j < len(text) and text[j] != '"':
@@ -3392,6 +3392,9 @@ def _self_test_inner():
               code_only('x "a\\" -- b" y\n') == 'x "a\\" -- b" y\n')
         check("SELF GUARDS: the char literal `'\"'` opens no string: the block comment after it is still blanked",
               "z" not in decl_lines(qc) and decl_lines(qc).get("w") == [5] and code_only(qc).startswith("def c := '\"'"))
+        qd = "def c := '\\\"'\n/- quoted:\ntheorem z : True\n-/\ntheorem w : True\n"
+        check("SELF GUARDS: the escaped char literal '\\\"' opens no string either (the comment below it is still blanked)",
+              "z" not in decl_lines(qd) and decl_lines(qd).get("w") == [5] and code_only(qd).startswith("def c := '\\\"'"))
         check("SELF GUARDS: LIMITS names the comment rule, the strings it does not lex, and the spellings not read",
               "quoted in a comment is not one" in LIMITS and "three more spellings" in LIMITS
               and "opens no string" in LIMITS and "raw string" in LIMITS)
