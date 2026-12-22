@@ -247,37 +247,6 @@ theorem flatDesignBase_design (A : ℝ) :
   have h := Real.log_le_log (Real.exp_pos _) hlog1
   rwa [Real.log_exp] at h
 
-/-- the `loglogFloor50` floor sits under the flat base once `A ≥ 162` (`50 ≤ 3.2·162 = 518.4`). -/
-theorem loglogFloor50_le_flatDesignBase {A : ℝ} (hA : 162 ≤ A) :
-    loglogFloor50 ≤ flatDesignBase A := by
-  unfold loglogFloor50 flatDesignBase
-  exact Nat.ceil_mono (Real.exp_le_exp.mpr (Real.exp_le_exp.mpr (by linarith)))
-
-/-- the `arcFloor36 = 10^138` floor sits under the flat base once `A ≥ 162`: symbolically,
-`10^138 = exp(138·log 10)`, `log 10 ≤ log 16 = 4·log 2 < 2.7726`, so
-`138·log 10 < 382.7 < 519.4 ≤ 3.2·A + 1 ≤ exp(3.2·A)`. -/
-theorem arcFloor36_le_flatDesignBase {A : ℝ} (hA : 162 ≤ A) :
-    arcFloor36 ≤ flatDesignBase A := by
-  have hlog10 : Real.log 10 ≤ 4 * Real.log 2 := by
-    have h16 : Real.log (16 : ℝ) = 4 * Real.log 2 := by
-      rw [show (16 : ℝ) = 2 ^ 4 by norm_num, Real.log_pow]; norm_num
-    rw [← h16]
-    exact Real.log_le_log (by norm_num) (by norm_num)
-  have hlog2 := Real.log_two_lt_d9
-  have hexp : 3.2 * A + 1 ≤ Real.exp (3.2 * A) := Real.add_one_le_exp _
-  have hmain : 138 * Real.log 10 ≤ Real.exp (3.2 * A) := by nlinarith
-  have hpow : (10 : ℝ) ^ 138 = Real.exp (138 * Real.log 10) := by
-    rw [show (138 : ℝ) * Real.log 10 = ((138 : ℕ) : ℝ) * Real.log 10 by norm_num,
-      Real.exp_nat_mul, Real.exp_log (by norm_num)]
-  have hR : ((arcFloor36 : ℕ) : ℝ) ≤ Real.exp (Real.exp (3.2 * A)) := by
-    unfold arcFloor36
-    rw [Nat.cast_pow, Nat.cast_ofNat, hpow]
-    exact Real.exp_le_exp.mpr hmain
-  have hceil : Real.exp (Real.exp (3.2 * A)) ≤ ((flatDesignBase A : ℕ) : ℝ) := by
-    unfold flatDesignBase
-    exact Nat.le_ceil _
-  exact_mod_cast le_trans hR hceil
-
 /-! ## §2 — the eight U-forms: rung 2's forms with `∃ R` turned into `∀ R`
 
 Each form is its rung-2 source (`FlatDoorEpsRung2`) with ONE transformation of the regime clause:
@@ -1466,7 +1435,7 @@ theorem flat_v7_generic_U (ε : ℚ) (c : ℕ) (P : ChowlaRegime → Prop)
     have h1R : (1 : ℝ) ≤ (ε : ℝ) * (500 * (c : ℝ)) := by exact_mod_cast hq
     rw [div_le_iff₀ (by linarith)]
     linarith
-  have hfl : loglogFloor50 ≤ R.Hlo := by rw [hHlo]; exact loglogFloor50_le_flatDesignBase hA162
+  have hfl : loglogFloor50 ≤ R.Hlo := by rw [hHlo]; exact flat_arm_loglogFloor_le hA162
   have hlo : Real.exp (3.2 * A) ≤ Real.log ((R.Hlo : ℕ) : ℝ) := by
     rw [hdeseq, Real.exp_log hlogHlo]
   -- ⟦THE NINTH ARM, SECOND READER⟧ `cofkRThr ≤ A`, `2·Lc ≤ A`, `2·A ≤ 3.2·A + 1 ≤ e^(3.2A)`

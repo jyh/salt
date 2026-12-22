@@ -666,7 +666,6 @@ open Salt.Tactic in
   Salt.SW.integrable_abs_mul_inv_sq_add_sq_rpow
   Salt.SW.integrable_jutilaIntegrand_line
   Salt.SW.integral_jutilaIntegrand_shift
-  Salt.SW.integral_inv_sq_add_sq
   Salt.SW.integral_inv_sq_add_sq_rpow_le
   Salt.SW.integral_abs_mul_inv_sq_add_sq_rpow_le
   Salt.SW.norm_jutilaFull_le

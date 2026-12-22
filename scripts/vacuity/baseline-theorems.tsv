@@ -4954,7 +4954,6 @@ tyHash	name
 588907479	Salt.MR.arcDen_mono
 1641411141	Salt.MR.arcDen_mul_strataResidual_sq_le
 817341740	Salt.MR.arcDen_sq_le_of_arc3
-4271638727	Salt.MR.arcFloor36_le_flatDesignBase
 3836143171	Salt.MR.arcRadius_mono
 1340733887	Salt.MR.arcRadius_pos
 3864584805	Salt.MR.b4_grade_cannot_reach_a6_from_head
@@ -7398,7 +7397,6 @@ tyHash	name
 2143820693	Salt.MR.loglog4_le
 3874799244	Salt.MR.loglog5T1_le
 1802901857	Salt.MR.loglog5_le
-25172119	Salt.MR.loglogFloor50_le_flatDesignBase
 299724684	Salt.MR.loglog_P83
 1736318980	Salt.MR.loglog_Q83
 1131087297	Salt.MR.loglog_absorb
@@ -9440,7 +9438,6 @@ tyHash	name
 754320432	Salt.MR.s13_winFit_of_halfWindow_gen
 3324545171	Salt.MR.s14_logH_ge_of_socket
 2520506856	Salt.MR.s14_loglogX_ge_of_socket
-2603683878	Salt.MR.s14_loglogX_ge_of_socket_LH_L
 3590831267	Salt.MR.s14_loglogX_ge_of_socket_LH_b9
 2093674457	Salt.MR.s14_p2_in_logs
 3905627119	Salt.MR.s14_p2_in_logs_gk
@@ -12097,7 +12094,6 @@ tyHash	name
 2804108627	Salt.SW.integral_integral_finsetSum
 1096621430	Salt.SW.integral_integral_re
 116718265	Salt.SW.integral_inv_sq_add
-116718265	Salt.SW.integral_inv_sq_add_sq
 2361533431	Salt.SW.integral_inv_sq_add_sq_rpow_le
 389899994	Salt.SW.integral_inv_tlogsq_Ioi'
 1584739882	Salt.SW.integral_jutilaIntegrand_shift

@@ -11169,7 +11169,6 @@ open Salt.Tactic in
   Salt.MR.arc36_of_regime_h_L
   Salt.MR.flat_capstone_generic_h_Z
   Salt.MR.s13_socketBase_loglogA_LH_L
-  Salt.MR.s14_loglogX_ge_of_socket_LH_L
   Salt.MR.s12c_llX_ge_LH_L
   Salt.MR.s13_band_qfit_h_L
   Salt.MR.s15_block_at_socket_gen_LH_L
@@ -11331,8 +11330,6 @@ open Salt.Tactic in
   Salt.MR.nextHopU_of_crown
   Salt.MR.flatDesignBase_of_loglog_eq
   Salt.MR.flatDesignBase_design
-  Salt.MR.loglogFloor50_le_flatDesignBase
-  Salt.MR.arcFloor36_le_flatDesignBase
   Salt.MR.uArm_log_inv_grade_le
   Salt.MR.uArm_exponent_le
   Salt.MR.s15Arm_le_of_regime

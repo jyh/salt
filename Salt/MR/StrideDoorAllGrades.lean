@@ -1332,22 +1332,8 @@ theorem s13_socketBase_loglogA_LH_L {h : ℕ} (hh : 0 < h) {Lc : ℝ} (hL0 : 0 �
   exact ⟨le_trans hu2000 hmain,
     by have := s13_socketBase_loglogA_sharp_L hh hL0 hhL hfl hb hflL; linarith⟩
 
-/-- `s14_loglogX_ge_of_socket_LH_b9` at the charge (`s14_loglogX_ge_of_socket_LH_L`) —
-SUPPLIER-SWAP (`s13_socketBase_loglogA_sharp_L`, `s13_socketBase_loglogA_LH_L`).  BODY: the
-source's. -/
-theorem s14_loglogX_ge_of_socket_LH_L {h : ℕ} (hh : 0 < h) {Lc : ℝ} (hL0 : 0 ≤ Lc)
-    (hhL : Real.log (h : ℝ) ≤ Lc) {R : ChowlaRegime} {M H L q j A s : ℕ}
-    (hfl : loglogFloor50 ≤ R.Hlo) (hb : SocketBaseLH h R M H L q j A s)
-    (hflL : (50 : ℝ) + Lc ≤ Real.log (Real.log (R.Hlo : ℝ))) :
-    Real.log (H : ℝ) / 2 ≤ Real.log (Real.log (((A + s : ℕ)) : ℝ)) := by
-  have hsharp := s13_socketBase_loglogA_sharp_L hh hL0 hhL hfl hb hflL
-  obtain ⟨h2000, -⟩ := s13_socketBase_loglogA_LH_L hh hL0 hhL hfl hb hflL
-  have hmono : Real.log (A : ℝ) ≤ Real.log (((A + s : ℕ)) : ℝ) := log_le_log_natCast_add (s := s) (by norm_num) h2000
-  have h := Real.log_le_log (by linarith : (0 : ℝ) < Real.log (A : ℝ)) hmono
-  linarith
-
 /-- `s12c_llX_ge_LH_b9` at the charge (`s12c_llX_ge_LH_L`) — SUPPLIER-SWAP
-(`s14_loglogX_ge_of_socket_LH_L`).  BODY: the source's. -/
+(`s13CapGrid_Lambda_sharp_L`).  BODY: the source's. -/
 theorem s12c_llX_ge_LH_L {h : ℕ} (hh : 0 < h) {Lc : ℝ} (hL0 : 0 ≤ Lc)
     (hhL : Real.log (h : ℝ) ≤ Lc) {R : ChowlaRegime} {M H L q j A s : ℕ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hb : SocketBaseLH h R M H L q j A s)
@@ -1361,7 +1347,7 @@ theorem s12c_llX_ge_LH_L {h : ℕ} (hh : 0 < h) {Lc : ℝ} (hL0 : 0 ≤ Lc)
   have hcast : ((R.Hlo : ℕ) : ℝ) ≤ (H : ℝ) := by exact_mod_cast hlo
   have hmono : Real.log ((R.Hlo : ℕ) : ℝ) ≤ Real.log (H : ℝ) :=
     Real.log_le_log (by linarith) hcast
-  have hsharp := s14_loglogX_ge_of_socket_LH_L hh hL0 hhL hfl hb hflL
+  have hsharp := s13CapGrid_Lambda_sharp_L hh hL0 hhL hfl hb hflL
   rw [Real.exp_log hlogHlopos]
   linarith
 
