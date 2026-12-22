@@ -118,6 +118,8 @@ jobs:
       # `File.lean:N` cite that this PR moves is left pointing at the wrong line, and no
       # published manuscript is edited (rc 3). Measured from the MERGE-BASE, because a diff
       # against the base tip would also count main's newer edits as this PR's.
+      # A cite that is right although its line was reworded goes green by a read: a row of
+      # .rekey-reads that this PR adds (`--draft-reads` prints it), signed by a non-author.
       # PRs only: a push to main has no base to diff against.
       - name: no File.lean:N cite this PR moves is left stale (rekey_cites)
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
