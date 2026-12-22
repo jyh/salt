@@ -13,6 +13,8 @@ Declarations indexed across the tree: 24917 · corpus Prop-valued names (the hyp
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 46 (no-hypothesis-found 39, conditional 7).
 
+Written-out premises (`scripts/open_premises.tsv`, O88): 15 lines, read one by one · audited names carrying the mark below: 15 (open 13, unproved 2).
+
 ## KIND × OBJECT (counts; a name with several objects counts once in each object column)
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
@@ -24,7 +26,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
 | **all** | 9166 | 322 | 2385 | 6638 | 539 | 466 | 71 |
 
-**`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: no premise says a proposition of this corpus, or `RiemannHypothesis`, by name. The premises are the binders and whatever the conclusion assumes at any depth (`∃ R, … ∧ (P R → goal)`), and each is read through `∀`, `∃`, `∀ᶠ`, `→` and `∧`. The parser can miss a proposition under `↔` or `∨`, or in an implicit binder. In 57 of these names a premise names a proposition where it is not assumed, or where the parser cannot tell; a section below lists them. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. Read the statement. Earlier versions of this page called this kind `unconditional`.
+**`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: no premise says a proposition of this corpus, or `RiemannHypothesis`, by name. The premises are the binders and whatever the conclusion assumes at any depth (`∃ R, … ∧ (P R → goal)`), and each is read through `∀`, `∃`, `∀ᶠ`, `→` and `∧`. The parser can miss a proposition under `↔` or `∨`, or in an implicit binder. In 57 of these names a premise names a proposition where it is not assumed, or where the parser cannot tell; a section below lists them. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. The names whose premise a reader found open or unproved are marked and listed below; a name with no mark has not been cleared. Read the statement. Earlier versions of this page called this kind `unconditional`.
 
 **`conditional` does not mean open.** It says that a premise has a name. The premise can be a side condition that the caller meets: `Salt.MR.logChowla2_ineffective_v7` asks `XCeilRiderStrict` of a function that the caller picks, and `Salt.MR.xceilRiderStrict_zero` proves it of the zero function. `docs/METHODS-CATALOGUE.md` gives the status of each named proposition.
 
@@ -37,6 +39,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 - **The infrastructure split for theorems is a HEURISTIC:** a theorem/lemma whose conclusion is `=`/`↔` and whose proof is `rfl`, `Iff.rfl`, `Eq.refl …`, `by rfl`, `by unfold …`, `by delta …` or `by exact rfl`. Every other identity lemma is classed by its binders.
 - **A `def` whose type is a proposition** (not `Prop` itself) is classed as a theorem, by its binders.
 - **A `·free-constant` suffix after a name is O114's baseline, read as data, not this parser's reading.** A name whose path and written name are a line of `scripts/free_constants_baseline.tsv` carries the suffix of its class (`free`: `·free-constant`, `unread`: `·free-constant-unread`): its real constant is chosen after its variables, so `no-hypothesis-found` says that no hypothesis bundle was found and does NOT say its bound has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's other classes (`positivity`, `probe`, `ordinary`) are not marked. DISPLAY ONLY: the KIND, the section a name is listed in and every count on this page are unchanged. A baselined theorem that is not audited is not on this page; `docs/METHODS-CATALOGUE.md` lists every marked line.
+- **A `·open-premise` or `·unproved-premise` suffix is a READER's, from `scripts/open_premises.tsv`.** `open`: a premise written out in the statement is an open problem for a general value of the parameters, or gives one. `unproved`: it is a theorem in the literature, or true by a known argument, and no proof in this corpus supplies it. The list holds what a reader found among the quantified premises on 2026-12-22, and it is not a proof that no other name belongs on it. Each line carries a hash of the statement that was read: this script refuses to write the page when the statement has moved. It cannot see that a premise was proved since: the pull request that proves one deletes its line. DISPLAY ONLY: no KIND and no count changes.
 - **The object map is a CHOICE**, reproduced verbatim below. `characters` includes multiplicative twists (`liouville`, `moebius`); symbol tags are plain substrings of the statement.
 
 <details><summary>Object map (data in the script)</summary>
@@ -506,6 +509,26 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `¬Salt.MR.WindowSmooth` | 1 |
 | `¬Salt.Parity.Completion` | 1 |
 
+## Written-out premises that are open or unproved (15)
+
+| name | file:line | class | the premise |
+|---|---|---|---|
+| `Salt.HB.pretenseSum_at_repulsion_floor` | Salt/HB/CrownChain.lean:519 | open | Every zero of `L(s, χ)` except `β₀`, at every height, has real part at most one ceiling below 1: a zero-free strip, which is known for no Dirichlet `L`-function. `exists_repulsion_ceiling_of_ne` proves a ceiling up to a given height, and it rises to 1 with the height. |
+| `Salt.HB.twinPrimeConjecture_of_frequently_pos` | Salt/HB/DoorBridge.lean:67 | open | `p1PrimeSum x 1` is positive at arbitrarily large `x`: it gives the conclusion, the twin prime conjecture. |
+| `Salt.HB.twinPrimeConjecture_of_frequently_S1` | Salt/HB/DoorBridge.lean:334 | open | `S1` over `(x, 2x]` exceeds `4·√(2x+2)·log³(2x+2)` at arbitrarily large `x`: it gives the conclusion, the twin prime conjecture. |
+| `Salt.HB.hb_L1_one_sided_at_repulsion_floor` | Salt/HB/HSigmaComp.lean:170 | open | Every zero of `L(s, χ)` except `β₀`, at every height, has real part at most one ceiling below 1: a zero-free strip, which is known for no Dirichlet `L`-function. `exists_repulsion_ceiling_of_ne` proves a ceiling up to a given height, and it rises to 1 with the height. |
+| `Salt.MR.carve_of_half` | Salt/MR/LFunctionInvShallow.lean:1307 | open | `L(s, χ)` has no real zero with real part 1/2 or more: open for a general `χ`. The corpus uses the weaker width form, which `xiCarveWidth_of_siegel` proves. |
+| `Salt.MR.xiCarveWidth_of_half` | Salt/MR/MobiusChiRateClose.lean:1112 | open | No `L(s, χ)` with `χ ≠ 1`, for any modulus, has a real zero with real part 1/2 or more: open. `xiCarveWidth_of_siegel` proves the conclusion without it, at a threshold that is not effective. |
+| `Salt.SW.psi1_contour_shift_finset` | Salt/SW/EFSharpZeros.lean:134 | open | Every zero of `L(s, χ)` in the box is simple: open for a general `χ`. `psi_explicit_sharpM` is the form with multiplicities, which does not ask it. |
+| `Salt.SW.psi_explicit_sharp` | Salt/SW/EFSharpZeros.lean:849 | open | Every zero of `L(s, χ)` in the box is simple: open for a general `χ`. `psi_explicit_sharpM` is the form with multiplicities, which does not ask it. |
+| `Salt.SW.psi_sharp_at_efHeight` | Salt/SW/EFSharpZeros.lean:879 | open | Every zero of `L(s, χ)` in the box is simple: open for a general `χ`. `psi_explicit_sharpM` is the form with multiplicities, which does not ask it. |
+| `Salt.Twelve.bounded_gaps_reduces_twelve` | Salt/Twelve/Pigeonhole12.lean:98 | open | A sieve weight on five shifts wins at arbitrarily large `N`: it gives infinitely many pairs of primes at most 12 apart. The corpus supplies it from `EHall` or from `HasLevel (3999 / 4000)`, both open. |
+| `Salt.TwinBar.twinLogWeight_support_infinite_of_atom` | Salt/TwinBar/TwinParityCount.lean:142 | open | The logarithmic sum of `λ(n(n+2))/n` over the `n ≤ N` with `n(n+2)` prime to `P` is bounded by one constant at every `N`. Tao's 2016 theorem gives `o(log N)`; a bound that does not grow is open. |
+| `Salt.TwinBar.twinLogWeight_support_infinite_of_win` | Salt/TwinBar/TwinParitySieve.lean:1341 | open | The logarithmic sum of `λ(n(n+2))/n` over the `n ≤ N` with `n(n+2)` prime to `P` is bounded by one constant at every `N`. Tao's 2016 theorem gives `o(log N)`; a bound that does not grow is open. |
+| `Salt.TwinBar.twinLogWeight_support_infinite_of_rate` | Salt/TwinBar/TwinParitySieve.lean:1452 | open | The logarithmic sum of `λ(n(n+2))/n` over the `n ≤ N` with `n(n+2)` prime to `P` is bounded by one constant at every `N`. Tao's 2016 theorem gives `o(log N)`; a bound that does not grow is open. |
+| `Salt.Chen.chen_of_hypotheses` | Salt/Chen/Assembly.lean:434 | unproved | The weighted sieve inequality of Chen's theorem, with every prime below `z` dividing one modulus `P`, at arbitrarily large `x`. The corpus proves Chen's theorem through `chen_of_hypotheses_W`; `catch65_no_H_at_odd_P` shows that no odd `P` can meet this form at `z ≥ 3`. |
+| `Salt.TwinBar.twinLogWeight_support_infinite_of_atom_rate` | Salt/TwinBar/TwinParityCount.lean:186 | unproved | The same logarithmic sum is at most `ε·log N + A` at every `N`, with `ε` below the sieve density. It follows from Tao's 2016 two-point theorem. The corpus proves it along an infinite set of `N`, for `P ≤ 2310` (`ladder_affFullRange_g12b`), not at every `N`. |
+
 ## `no-hypothesis-found`, but a premise names a proposition somewhere (57)
 
 In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (`S.filter P`), or under `↔` or `∨`.
@@ -724,7 +747,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Chen.triplePrimeSum_le` | Salt/Chen/Assembly.lean:314 | sieves |
 | `Salt.Chen.chen_positivity` | Salt/Chen/Assembly.lean:367 | sieves |
 | `Salt.Chen.chen_survivor` | Salt/Chen/Assembly.lean:392 | sieves |
-| `Salt.Chen.chen_of_hypotheses` | Salt/Chen/Assembly.lean:434 | sieves |
+| `Salt.Chen.chen_of_hypotheses` ·unproved-premise | Salt/Chen/Assembly.lean:434 | sieves |
 | `Salt.Chen.factors_ge_z_of_sift_W` | Salt/Chen/Assembly.lean:520 | sieves |
 | `Salt.Chen.razor_reduction_W` | Salt/Chen/Assembly.lean:558 | sieves |
 | `Salt.Chen.stripPrimeSum_le_W` | Salt/Chen/Assembly.lean:602 | sieves |
@@ -2016,7 +2039,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.S2_sub_S3_window_of_tau` | Salt/HB/CrownChain.lean:322 | characters |
 | `Salt.HB.S2_sub_S3_l2cWindow` | Salt/HB/CrownChain.lean:420 | characters |
 | `Salt.HB.hb_lemma4_l2cWindow` | Salt/HB/CrownChain.lean:461 | characters |
-| `Salt.HB.pretenseSum_at_repulsion_floor` | Salt/HB/CrownChain.lean:519 | characters |
+| `Salt.HB.pretenseSum_at_repulsion_floor` ·open-premise | Salt/HB/CrownChain.lean:519 | characters |
 | `Salt.HB.dh_repulsion_tall_at` | Salt/HB/CrownTheorem1.lean:191 | characters |
 | `Salt.HB.dh_spec` | Salt/HB/CrownTheorem1.lean:261 | characters |
 | `Salt.HB.invSqC_spec` | Salt/HB/CrownTheorem1.lean:283 | characters |
@@ -2040,18 +2063,18 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.coprime_excPrimorial_of_odd` | Salt/HB/CrownWireHB.lean:169 | characters |
 | `Salt.HB.hbDataHB_S3_le_S3_window` | Salt/HB/CrownWireHB.lean:204 | characters |
 | `Salt.HB.hbS1_eq_W_HB` | Salt/HB/CrownWireHB.lean:245 | sieves, characters |
-| `Salt.HB.twinPrimeConjecture_of_frequently_pos` | Salt/HB/DoorBridge.lean:67 | characters |
+| `Salt.HB.twinPrimeConjecture_of_frequently_pos` ·open-premise | Salt/HB/DoorBridge.lean:67 | characters |
 | `Salt.HB.twinWindow_two_mul_add_two` | Salt/HB/DoorBridge.lean:78 | characters |
 | `Salt.HB.ppTail_le` | Salt/HB/DoorBridge.lean:180 | characters |
 | `Salt.HB.S1_Ioc_le_p1PrimeSum_add_ppTail` | Salt/HB/DoorBridge.lean:269 | characters |
 | `Salt.HB.twin_of_ppTail_lt_S1` | Salt/HB/DoorBridge.lean:315 | characters |
-| `Salt.HB.twinPrimeConjecture_of_frequently_S1` | Salt/HB/DoorBridge.lean:334 | characters |
+| `Salt.HB.twinPrimeConjecture_of_frequently_S1` ·open-premise | Salt/HB/DoorBridge.lean:334 | characters |
 | `Salt.HB.factorization_two_le_three_of_isPrimitive` | Salt/HB/EstermannRoad.lean:46 | characters |
 | `Salt.HB.norm_kloosterman_estermann_road_of_isPrimitive` | Salt/HB/EstermannRoad.lean:63 | characters |
 | `Salt.HB.two_pow_totient_exceeds_estermann_at_nine` | Salt/HB/EstermannRoad.lean:85 | characters |
 | `Salt.HB.sqrt_quad_of_threshold` | Salt/HB/HSigmaComp.lean:67 | characters |
 | `Salt.HB.repulsion_floor_gives_hsigma` | Salt/HB/HSigmaComp.lean:104 | characters |
-| `Salt.HB.hb_L1_one_sided_at_repulsion_floor` | Salt/HB/HSigmaComp.lean:170 | characters |
+| `Salt.HB.hb_L1_one_sided_at_repulsion_floor` ·open-premise | Salt/HB/HSigmaComp.lean:170 | characters |
 | `Salt.HB.hsigma_largeness_satisfiable` | Salt/HB/HSigmaComp.lean:213 | characters |
 | `Salt.HB.EL_cJunk_bound` | Salt/HB/L2cELJunk.lean:334 | characters |
 | `Salt.HB.ER_wJunk_bound` | Salt/HB/L2cELJunk.lean:383 | characters |
@@ -3595,7 +3618,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.sq_div_sixteen_log_le` | Salt/MR/LFunctionInvShallow.lean:1132 | characters |
 | `Salt.MR.exists_shallowConst` | Salt/MR/LFunctionInvShallow.lean:1154 | characters |
 | `Salt.MR.lFunctionInvShallowVkSharp_holds` | Salt/MR/LFunctionInvShallow.lean:1215 | characters |
-| `Salt.MR.carve_of_half` | Salt/MR/LFunctionInvShallow.lean:1307 | characters |
+| `Salt.MR.carve_of_half` ·open-premise | Salt/MR/LFunctionInvShallow.lean:1307 | characters |
 | `Salt.MR.lamGrMask_isMultiplicative` | Salt/MR/LambdaChiMask.lean:102 | characters |
 | `Salt.MR.lamTailWeightMask_eq_zero_of_not_squarefree` | Salt/MR/LambdaChiMask.lean:153 | characters |
 | `Salt.MR.lamTailWeightMask_nonneg` | Salt/MR/LambdaChiMask.lean:167 | characters |
@@ -4783,7 +4806,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.desmooth_identity_chi` | Salt/MR/MobiusChiRateClose.lean:874 | characters |
 | `Salt.MR.remainder_bound_chi` | Salt/MR/MobiusChiRateClose.lean:894 | characters |
 | `Salt.MR.mmuChiRate_of_smoothed` | Salt/MR/MobiusChiRateClose.lean:937 | characters |
-| `Salt.MR.xiCarveWidth_of_half` | Salt/MR/MobiusChiRateClose.lean:1112 | characters |
+| `Salt.MR.xiCarveWidth_of_half` ·open-premise | Salt/MR/MobiusChiRateClose.lean:1112 | characters |
 | `Salt.MR.eulerFac_differentiable` | Salt/MR/MobiusChiRateClose.lean:1395 | characters |
 | `Salt.MR.norm_one_sub_prime_cpow_ge` | Salt/MR/MobiusChiRateClose.lean:1409 | characters |
 | `Salt.MR.one_le_pow_mul_norm_eulerFac` | Salt/MR/MobiusChiRateClose.lean:1436 | characters |
@@ -6416,11 +6439,11 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.SW.psi_explicit_sharpM_perZero_box` | Salt/SW/EFSharpMult.lean:1398 | sieves, characters |
 | `Salt.SW.psi_explicit_sharpM_box` | Salt/SW/EFSharpMult.lean:1435 | sieves, characters |
 | `Salt.SW.rectBI_finsetSum` | Salt/SW/EFSharpZeros.lean:79 | zeros, sieves |
-| `Salt.SW.psi1_contour_shift_finset` | Salt/SW/EFSharpZeros.lean:134 | zeros, sieves, characters |
+| `Salt.SW.psi1_contour_shift_finset` ·open-premise | Salt/SW/EFSharpZeros.lean:134 | zeros, sieves, characters |
 | `Salt.SW.boxZeroSet_finite` | Salt/SW/EFSharpZeros.lean:770 | zeros, sieves, characters |
 | `Salt.SW.mem_boxZeros` | Salt/SW/EFSharpZeros.lean:823 | zeros, sieves, characters |
-| `Salt.SW.psi_explicit_sharp` | Salt/SW/EFSharpZeros.lean:849 | zeros, sieves, characters |
-| `Salt.SW.psi_sharp_at_efHeight` | Salt/SW/EFSharpZeros.lean:879 | zeros, sieves, characters |
+| `Salt.SW.psi_explicit_sharp` ·open-premise | Salt/SW/EFSharpZeros.lean:849 | zeros, sieves, characters |
+| `Salt.SW.psi_sharp_at_efHeight` ·open-premise | Salt/SW/EFSharpZeros.lean:879 | zeros, sieves, characters |
 | `Salt.SW.zeta_zero_free_strip_sharp` | Salt/SW/EpsilonZero.lean:707 | zeros, sieves |
 | `Salt.SW.zeta_zero_free_strip_sharp_bounded` | Salt/SW/EpsilonZero.lean:816 | zeros, sieves |
 | `Salt.SW.zeta_zero_free_region_sharp` | Salt/SW/EpsilonZero.lean:832 | zeros, sieves |
@@ -6870,7 +6893,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Twelve.M5_cert` | Salt/Twelve/Certificate.lean:272 | sieves |
 | `Salt.Twelve.collision_yF_M` | Salt/Twelve/InnerS1.lean:956 | sieves |
 | `Salt.Twelve.phiUpperAtom_final` | Salt/Twelve/PhiUpperReindex.lean:499 | sieves |
-| `Salt.Twelve.bounded_gaps_reduces_twelve` | Salt/Twelve/Pigeonhole12.lean:98 | sieves |
+| `Salt.Twelve.bounded_gaps_reduces_twelve` ·open-premise | Salt/Twelve/Pigeonhole12.lean:98 | sieves |
 | `Salt.Twelve.primorial_ratio_le` | Salt/Twelve/PrimorialRatio.lean:183 | sieves |
 | `Salt.TwinBar.cs_bound_ignores_constraint` | Salt/TwinBar/Constrained.lean:198 | sieves |
 | `Salt.TwinBar.no_twin_weight_constrained` | Salt/TwinBar/Constrained.lean:209 | sieves |
@@ -6997,8 +7020,8 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.TwinBar.log_natCast_le_sum_inv_Icc` | Salt/TwinBar/TwinParityCount.lean:61 | sieves |
 | `Salt.TwinBar.moebius_sum_inv_dvd_ge` | Salt/TwinBar/TwinParityCount.lean:96 | sieves, characters |
 | `Salt.TwinBar.sum_divisors_moebius_twinNu_pos` | Salt/TwinBar/TwinParityCount.lean:120 | sieves, characters |
-| `Salt.TwinBar.twinLogWeight_support_infinite_of_atom` | Salt/TwinBar/TwinParityCount.lean:142 | sieves, characters |
-| `Salt.TwinBar.twinLogWeight_support_infinite_of_atom_rate` | Salt/TwinBar/TwinParityCount.lean:186 | sieves, characters |
+| `Salt.TwinBar.twinLogWeight_support_infinite_of_atom` ·open-premise | Salt/TwinBar/TwinParityCount.lean:142 | sieves, characters |
+| `Salt.TwinBar.twinLogWeight_support_infinite_of_atom_rate` ·unproved-premise | Salt/TwinBar/TwinParityCount.lean:186 | sieves, characters |
 | `Salt.TwinBar.twinParitySieve_totalMass` | Salt/TwinBar/TwinParitySieve.lean:91 | sieves, characters |
 | `Salt.TwinBar.L_one` | Salt/TwinBar/TwinParitySieve.lean:111 | sieves, characters |
 | `Salt.TwinBar.twinParitySieve_multSum` | Salt/TwinBar/TwinParitySieve.lean:118 | sieves |
@@ -7037,10 +7060,10 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.TwinBar.sum_inv_affine_sub_harmonic` | Salt/TwinBar/TwinParitySieve.lean:1203 | sieves |
 | `Salt.TwinBar.twinLogWeight_nonneg` | Salt/TwinBar/TwinParitySieve.lean:1307 | sieves |
 | `Salt.TwinBar.sum_twinLogWeight_range` | Salt/TwinBar/TwinParitySieve.lean:1319 | sieves, characters |
-| `Salt.TwinBar.twinLogWeight_support_infinite_of_win` | Salt/TwinBar/TwinParitySieve.lean:1341 | sieves, characters |
+| `Salt.TwinBar.twinLogWeight_support_infinite_of_win` ·open-premise | Salt/TwinBar/TwinParitySieve.lean:1341 | sieves, characters |
 | `Salt.TwinBar.twinLogWeight_ne_zero_iff` | Salt/TwinBar/TwinParitySieve.lean:1361 | sieves |
 | `Salt.TwinBar.hdiv_of_log_growth` | Salt/TwinBar/TwinParitySieve.lean:1418 | sieves |
-| `Salt.TwinBar.twinLogWeight_support_infinite_of_rate` | Salt/TwinBar/TwinParitySieve.lean:1452 | sieves, characters |
+| `Salt.TwinBar.twinLogWeight_support_infinite_of_rate` ·open-premise | Salt/TwinBar/TwinParitySieve.lean:1452 | sieves, characters |
 | `Salt.TwinBar.twinIdx_twinProd` | Salt/TwinBar/TwinParitySieveLog.lean:49 | sieves |
 | `Salt.TwinBar.twinParitySieveLog_totalMass` | Salt/TwinBar/TwinParitySieveLog.lean:86 | sieves, characters |
 | `Salt.TwinBar.Llog_one` | Salt/TwinBar/TwinParitySieveLog.lean:110 | sieves, characters |
