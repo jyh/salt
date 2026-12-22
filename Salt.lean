@@ -54,6 +54,7 @@ import Salt.MR.FreeWitnessesRamp
 import Salt.MR.FreeWitnessesNested
 import Salt.MR.FreeWitnessesGrade
 import Salt.MR.FreeWitnessesMoment
+import Salt.MR.SocketFreeWitness
 import Salt.Chen.FreeWitnessesW
 import Salt.Maynard.FreeWitnessesS2
 import Salt.MR.T0RegisterEmpty

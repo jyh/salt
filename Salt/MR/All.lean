@@ -9105,6 +9105,7 @@ where its `h = 1` twin is.  Purely additive; `M4SievedDoorSqH` (base lane) untou
 -- discredit exactly the theorems the certificate exists to defend.
 #audit_axioms Salt.MR.gates_jointly_satisfiable
   Salt.MR.socket_nonvacuous
+  Salt.MR.halaszPrimesChi_eventually
   Salt.MR.mmuChiRate_instantiated
   Salt.MR.logChowla2_capstone_final_const'_graded_gk_flat
   Salt.MR.logChowla2_capstone_final_const'_graded_gk_pinned_flat
