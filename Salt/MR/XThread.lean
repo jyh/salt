@@ -509,7 +509,7 @@ theorem s15Arm_log_le_scaled_g14 {c δ₀ Kc : ℝ} (hc1 : 1 ≤ c) (hcb : c ≤
 `16·ω·(log H₊)^{12}·exp(exp(7000·loglog H₊ + 500·log(1/ρ) + 6600))`, whose log is
 `log(16ω) + 12·loglog H₊ + (log H₊)^{7000}·ρ^{-500}·e^{6600}`.  With `λ := loglog H₊ ≥ 50` and
 `log(1/ρ) ≤ 403` the exponent obeys `7000·λ + 207600 ≤ e^{λ}/2 = (log H₊)/2`, i.e. the whole
-double exponential is at most `√H₊` — against a budget of `H₊/10^6`.  The margin at the floor is
+double exponential is at most `√H₊` — against a budget of `H₊/10^20`.  The margin at the floor is
 `e^{50}/2 = 2.6·10^{21}` against `5.6·10^5`: **fifteen orders**. -/
 theorem s15Arm_log_le_scaled {c δ₀ Kc : ℝ} (hc1 : 1 ≤ c) (hcb : c ≤ 1201216)
     (hlogc : Real.log c ≤ 14) (hδ₀ : 0 < δ₀) (hδpin : 1 / (838400 * c) ≤ δ₀)

@@ -7777,7 +7777,7 @@ a THEOREM about the produced regime, read off the regime's own majorant field
 `2·log(4^⌊ε²H₊⌋)` that field spends.  Without the gate the threading is FALSE, not merely hard:
 the conditional substitutes `g' := s15Arm δ₀ ρ + g` and `s15Arm` reads `ω` linearly.
 
-⟦THE ONE GENUINE ESTIMATE⟧ `s15Arm_log_le`: `log (s15Arm δ₀ ρ H₊ ω) ≤ log ω + H₊/10⁶` on the
+⟦THE ONE GENUINE ESTIMATE⟧ `s15Arm_log_le`: `log (s15Arm δ₀ ρ H₊ ω) ≤ log ω + H₊/10²⁰` on the
 gate.  The binding summand is `gArmDoorRho`'s
 `16·ω·(log H₊)^{12}·exp(exp(7000·loglog H₊ + 500·log(1/ρ) + 6600))`, whose log carries the
 double exponential `(log H₊)^{7000}·ρ^{-500}·e^{6600}`; the heart is `7000·λ + C ≤ e^λ/2` at
