@@ -69,6 +69,7 @@ import Salt.MR.MmuChiRateEps
 import Salt.MR.BandRiderBounded
 import Salt.MR.BandRiderBoundedL
 import Salt.MR.SuppliedSockets
+import Salt.MR.StandaloneWitnessesB37
 import Salt.MR.MRTLemmaA6Vacuity
 import Salt.MR.MRTPropA3Vacuity
 import Salt.BV.PsiToPiCoreHolds
