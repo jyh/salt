@@ -1605,3 +1605,26 @@ open Salt.Tactic in
   Salt.Entropy.Chowla.log_chowla_two_budget_head_of_sevenEighths
   Salt.Entropy.Chowla.log_chowla_two_door_only_of_sevenEighths
   Salt.Entropy.Chowla.spine_eps_constant_floor_of_sevenEighths
+
+-- Lemmas that Appendix A of the witness paper lists, most of them on the flat and shaped towers.
+open Salt.Tactic in
+#audit_axioms Salt.Entropy.Chowla.towerFlat_crossing_at_Jstar
+  Salt.Entropy.Chowla.towerFlat_crossing_exists Salt.Entropy.Chowla.towerFlatJmin_spec
+  Salt.Entropy.Chowla.towerFlatJmin_pos Salt.Entropy.Chowla.towerDropSumFlat_le_log_two_of_lt_Jmin
+  Salt.Entropy.Chowla.towerFlat_width_export Salt.Entropy.Chowla.flatWidth_coef
+  Salt.Entropy.Chowla.flatWidth_engine_at Salt.Entropy.Chowla.flatWidth_engine
+  Salt.Entropy.Chowla.flatFloor_of_design Salt.Entropy.Chowla.flatStep_logMul_le
+  Salt.Entropy.Chowla.flatStep_logMul_ge Salt.Entropy.Chowla.towerFlat_inv
+  Salt.Entropy.Chowla.flatStep_dw_le Salt.Entropy.Chowla.flatStep_dw_ge
+  Salt.Entropy.Chowla.towerStepF_dw_le Salt.Entropy.Chowla.towerStepF_dw_ge
+  Salt.Entropy.Chowla.flatMul_ge_two Salt.Entropy.Chowla.chowlaTowerFlat_base_floor
+  Salt.Entropy.Chowla.towerLF_succ Salt.Entropy.Chowla.towerLF_ge_add
+  Salt.Entropy.Chowla.towerLF_ge_fifteen Salt.Entropy.Chowla.towerLamF_ge_two
+  Salt.Entropy.Chowla.flatLevel_s_ge_three Salt.Entropy.Chowla.flat_hkey
+  Salt.Entropy.Chowla.entropy_nonneg_per_symbol Salt.Entropy.Chowla.tower_telescopeFlat
+  Salt.Entropy.Chowla.towerShape_dropSum_le Salt.Entropy.Chowla.towerShape_inv
+  Salt.Entropy.Chowla.shapeStep_logMul_ge_abs Salt.Entropy.Chowla.shapeStep_logMul_ge
+  Salt.Entropy.Chowla.shapeStep_dw_ge Salt.Entropy.Chowla.towerStepS_dw_ge
+  Salt.Entropy.Chowla.shapeMul_ge_two Salt.Entropy.Chowla.chowlaTowerShape_base_floor
+  Salt.Entropy.Chowla.towerLS_ge_fifteen Salt.Entropy.Chowla.towerLamS_ge_two
+  Salt.Entropy.Chowla.towerLS_succ
