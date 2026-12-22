@@ -16,8 +16,8 @@
 >
 > *(Dated note, 2026-12-22: the same holds of its sentences that nobody, in any assistant, has the large
 > sieve, Vaughan's identity, Siegel–Walfisz, Bombieri–Vinogradov or Maynard–Tao. By their own accounts
-> `amellendijk/lean-bombieri-vinogradov`, `kimihiro64/bombieri-vinogradov`, `AxiomMath/PrimeGapsLib` and
-> `google-deepmind/formal-papers` have proofs of them now; we built none of these.)*
+> `kimihiro64/bombieri-vinogradov` and `google-deepmind/formal-papers` prove Siegel–Walfisz and Bombieri–Vinogradov, and
+> `AxiomMath/PrimeGapsLib` proves Maynard–Tao from Bombieri–Vinogradov; `amellendijk/lean-bombieri-vinogradov` has Vaughan's identity and, on a branch, the large sieve. We built only that last one (`docs/priority-survey-2026-08-17-delta.md`, rows 2 and 7).)*
 
 *Fable, 2026-07-07. Recon: four-agent sweep over the local mathlib pin
 (360da6fa, 2026-06-18), external Lean/Isabelle artifacts, and a full
@@ -233,7 +233,7 @@ m+1 primes at distribution level θ. Computed values: M₂ ≈ 1.38,
 M₃ ≈ 1.65, M₄ ≈ 1.84, M₅ > 2. Twin primes is the k = 2 tuple {0,2};
 even at the impossible-to-exceed θ = 1 it needs M₂ > 2. Not a loose
 constant — a theorem-shaped wall. First reachable: k = 5 under EH at every θ < 1
-(first written "EH(1/2)", which is wrong: M₅ ≈ 2.001 needs θ > 0.9995) ⟹ gaps ≤ 12 (tuple {0,4,6,10,12}).
+(first written "EH(1/2)", which is wrong: `M5_cert` gives M₅ ≥ 2.0025, so θ > 0.9988 is enough, and 1/2 would need M₅ > 4) ⟹ gaps ≤ 12 (tuple {0,4,6,10,12}).
 
 **The parity barrier (Selberg).** Divisor-sum-driven sieves cannot
 distinguish even from odd numbers of prime factors. Polymath 8b: under

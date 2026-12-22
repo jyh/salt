@@ -432,7 +432,7 @@ W2 (`p=2` local). Two class-C escalation candidates: W2 and W4-a.
 6. **Naming collision** — `docs/exploration/n4b-design-0805.md:171` and `:309` use "N6"
    for *HB's §6 leading terms* (a Lemma-5/N7 object), not for the road's node N6.
    Two different N6s in live design docs. Also `N6.1/N6.2/N6.3` are **Brun** and
-   **Maynard** node ids (`docs/blueprints/brun.md:123-125`,
+   **Maynard** node ids (`docs/blueprints/brun.md:125-127`,
    `docs/blueprints/maynard.md:214-216`). Pick a distinct tag before dispatching
    executors (`feedback_agent_naming` uses the node name as `subagent_type`).
 

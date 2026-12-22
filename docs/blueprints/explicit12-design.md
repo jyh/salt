@@ -45,8 +45,8 @@ explicit small constant needs this; the interface makes it honest and
 dischargeable. (The landed `BoundedGapsFromEH` escaped this because
 crude weights let `M → ∞`, absorbing any fixed Chebyshev loss.)
 
-**Why `EHall`, not `EH (1/2)`.** `M₅ ≈ 2.001`, so the level must satisfy
-`θ > 2/M₅ ≈ 0.9995`. Under `EH (1/2)` the threshold is `M > 4`, needing
+**Why `EHall`, not `EH (1/2)`.** `M₅ ≥ 2.0025` (`M5_cert`), so a level
+`θ > 0.9988 ≥ 2/M₅` is enough. Under `EH (1/2)` the threshold is `M > 4`, needing
 `k = 105` (Maynard) and gaps ≤ 600 — that variant ("Option A") reuses every
 pillar below with a bigger certificate and tuple; deferred as a follow-on.
 
