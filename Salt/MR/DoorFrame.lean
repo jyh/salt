@@ -116,7 +116,7 @@ lemma calE_door_two (M : ℕ) :
 
 /-- `x ≤ 2^k → log x ≤ k log 2`.  Every size fact below is routed through a base-2 exponent,
 so no logarithm of a door-scale number is ever estimated numerically. -/
-private lemma log_le_pow_two {x : ℝ} {k : ℕ} (hx : 0 < x) (h : x ≤ (2 : ℝ) ^ k) :
+lemma log_le_pow_two {x : ℝ} {k : ℕ} (hx : 0 < x) (h : x ≤ (2 : ℝ) ^ k) :
     Real.log x ≤ (k : ℝ) * Real.log 2 := by
   calc Real.log x ≤ Real.log ((2 : ℝ) ^ k) := Real.log_le_log hx h
     _ = (k : ℝ) * Real.log 2 := by rw [Real.log_pow]

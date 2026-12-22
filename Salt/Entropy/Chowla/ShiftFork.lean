@@ -148,7 +148,7 @@ theorem expSum_add_intCast (eps : ℚ) (H : ℕ) (α : ℝ) (k : ℤ) :
 /-- Cancel a common positive factor and a coprimality: if `d·b' ∣ d·a'·v` and
 `b'` is coprime to `a'`, then `b' ∣ v`.  (Stated with the quotients as free
 variables so no rewrite has to reach inside a `Nat.gcd`.) -/
-private lemma dvd_of_coprime_factor {d a' b' v : ℕ} (hd : 0 < d)
+lemma dvd_of_coprime_factor {d a' b' v : ℕ} (hd : 0 < d)
     (hcop : Nat.Coprime b' a') (hdvd : d * b' ∣ d * a' * v) : b' ∣ v := by
   rw [mul_assoc] at hdvd
   exact hcop.dvd_of_dvd_mul_left ((mul_dvd_mul_iff_left hd.ne').mp hdvd)

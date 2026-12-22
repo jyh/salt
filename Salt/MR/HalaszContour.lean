@@ -423,7 +423,7 @@ private lemma cexp_pois_full {c θ : ℝ} (hc : 0 < c) :
 
 /-- The per-pair `cpow` decomposition: `(bₘ/mˢ)·conj(bₙ/nˢ)` factors into the
 constant amplitude `bₘ b̄ₙ (mn)^{-c}` times the unit `e^{i(log n − log m)t}`. -/
-private lemma pair_cpow {c t : ℝ} {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) (bm bn : ℂ) :
+lemma pair_cpow {c t : ℝ} {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) (bm bn : ℂ) :
     (bm / (m : ℂ) ^ ((c : ℂ) + (t : ℂ) * I))
         * starRingEnd ℂ (bn / (n : ℂ) ^ ((c : ℂ) + (t : ℂ) * I))
       = (bm * starRingEnd ℂ bn) * (((((m : ℝ) * (n : ℝ)) ^ c)⁻¹ : ℝ) : ℂ)
