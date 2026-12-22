@@ -960,7 +960,7 @@ puts every such interval in `shortInterval_vonMangoldt_le`'s regime (`65536 ≤ 
 bounded — the y-gate makes them the ONLY out-of-regime case (the concession is EMPTY).
 `offdiag_widthA_final` feeds this into `offdiag_widthA_sharp` and symmetrizes to the full
 `m ≠ n` off-diagonal: `≤ 4·C/(a−c+1)·(single mass)`, the sharp `1/a` decay with no `hband`, no
-concession.  The statements bind `F, b, c, a` before `∃ Cb` (proof: `shortInterval_vonMangoldt_le`'s `250`).
+concession.  `F, b, c, a` precede `∃ Cb`; in the proof `C = 250` (`shortInterval_vonMangoldt_le`).
 
 The honest constant: `2 a^8` (not the flag's aspirational `a^8`) is the exact concession
 threshold — the `factor 2` is the slack from `e^{1/a} ≤ 2`; it does not change the grade

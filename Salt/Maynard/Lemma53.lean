@@ -610,7 +610,7 @@ theorem abs_mainSum_le (k R : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ)
 /-! ## D5 — the multi-index tail (Maynard's 5.31), discharging `htail`
 
 The per-coordinate reciprocal-`φ²` sums, the coordinate factorization, and the
-assembly into the `O(log R / D₀)` tail bound.  Proofs' constants are `R`-free (`R` precedes `∃`; `lemma53_tight` is `R`-free). -/
+assembly into the `O(log R / D₀)` tail bound.  In the proofs the constants are `R`-free. -/
 
 /-- The per-coordinate index set for the `j`-deviating tail: squarefree `x < R`
 with all prime factors `> D₀ k`, divisible by `r i`, and (only for the deviating

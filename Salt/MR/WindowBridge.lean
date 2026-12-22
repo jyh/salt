@@ -74,14 +74,14 @@ target is `≤ 9e A²` uniformly — no corner is checked separately.
 ## The `hbridge` adapter — landed downstream
 
 `sigma_wiring`'s `hbridge` (`JointHead.lean:280`) is an *integral*-level binder
-(`∫β supF·crossKer ≤ Kα·∫σ Fbound/σ`).  All three links from this file's mass product have
-since landed downstream: `Salt/MR/BridgeAdapt.lean` (`crossKer_le_mass_kernel`,
-`crossKer_le_amp_sharp`, `crossKer_bridge_pinned`, `sigma_reparam_le`, `bridge_adapter`,
-refined in `WidthGrade`/`GradeConst`) supplies the descent onto `S₋·S₊`, the `σ = β+1/L`
-reparametrization, and the adapter; `Salt/MR/PretSupply.lean` (`supF_pret_majorant_sigma`,
-`joint_sigma_integral`) supplies the concrete `Fbound`/`hpret` majorant in place of `SupF`
-SF-2/SF-3; and `RHSGrade`/`CenterSupply`/`SupStation` close `hRHS`.  This file discharges
-gate (b) against `c₀ = 1+1/L`, `L = log X` as hypotheses of a landed lemma.
+(`∫β supF·crossKer ≤ Kα·∫σ Fbound/σ`). All three links from this file's mass product have since
+landed downstream: `Salt/MR/BridgeAdapt.lean` (`crossKer_le_mass_kernel`, `crossKer_le_amp_sharp`,
+`crossKer_bridge_pinned`, `sigma_reparam_le`, `bridge_adapter`, refined in
+`WidthGrade`/`GradeConst`) supplies the descent onto `S₋·S₊`, the `σ = β+1/L` reparametrization and
+the adapter; `Salt/MR/PretSupply.lean` (`supF_pret_majorant_sigma`, `joint_sigma_integral`) the
+majorant behind a concrete `Fbound`, in place of `SupF`'s SF-2/SF-3; and `SupStation`'s
+`seam_ball_leg_station` composes the ball leg. This file discharges gate (b) against `c₀ = 1+1/L`,
+`L = log X` as hypotheses of a landed lemma.
 -/
 
 namespace Salt.MR

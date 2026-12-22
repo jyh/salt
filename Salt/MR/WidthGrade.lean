@@ -763,8 +763,8 @@ the bilinear sum collapses to `diagonal + off-diagonal` and both are graded:
 * the DIAGONAL by `diag_le_mass_width`: under the y-gate `2A⁸ ≤ n` and `c ≥ 3/4` every window
   term obeys `‖b_n‖/n^c ≤ 2√n/n^{3/4} = 2/n^{1/4} ≤ 2/A²`, so
   `∑ ‖b_n‖²/n^{2c} ≤ (2/A²)·∑ ‖b_n‖/n^c` — the diagonal is `1/A²`-SMALL, not `O(1)`.
-  This makes the closed grade `X`-free in the proof: the head amplitude `4πT₀²/(A·cw)` multiplies
-  `(2/A² + 4C/A)` with `C = 250` (`shortInterval_vonMangoldt_le`; `F, b, c, A` bound before `∃ Cb`). -/
+  So the closed grade is `T₀²/A²` times a constant over `cw`: the head amplitude `4πT₀²/(A·cw)`
+  multiplies `(2/A² + 4C/A)`, `C = 250` in the proof (`F, b, c, A` are bound before `∃ Cb`). -/
 
 /-- The bilinear collapse of the Plancherel sum: real parts to norms, then the diagonal
 `m = n` split off (its exponential factor is `1`).  The shared core of the width-`A` grades,

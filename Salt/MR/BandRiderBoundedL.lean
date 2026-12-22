@@ -10,8 +10,8 @@ import Salt.Tactic.AuditAxioms
 /-!
 # O114 row 502, the linear half: the band-lane riders at the linear door hold
 
-`S16BandLaneCBoundedL K` is the landed theorem `m4_hband_at_door_slot_split_graded_L_gk` (per-`K`,
-proof constant `K`-free; `K` bound before `∃`) with one extra conjunct, `Real.log Cband ≤ 40`, on the chain's own constant.
+`S16BandLaneCBoundedL K` is the landed theorem `m4_hband_at_door_slot_split_graded_L_gk` at `K`
+with one extra conjunct, `Real.log Cband ≤ 40`, on the chain's own (in the proof `K`-free) constant.
 That constant is minted by `MlambdaChi_rate` as `2·C_mu·4^A + 1` and passes UNCHANGED down the
 linear links; the hoist then prices the band at `Cband·4^A·(e^52.5·4^1.05) + 1`. `MmuChiRate`'s
 witness is opaque, so this file re-runs the four linear links as `_at` twins, each a copy of the
