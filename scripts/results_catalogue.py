@@ -370,19 +370,27 @@ def ns_of(stack):
     return [p for sc in stack for p in sc.parts]
 
 
+LOCAL_DEF_RE = re.compile(r"(?<![\w'.])(?:let|have)I?(?![\w'.])")
+
+
 def statement_end(text: str, start: int) -> int:
-    """Index where the declaration's statement ends: depth-0 `:=`, ` where`, `|` at the
-    start of a line, or the next column-0 command line."""
-    depth, i, n = 0, start, len(text)
+    """Index where the declaration's statement ends: depth-0 `:=` (not the one of a `let`, `letI`, `have` or `haveI` in it),
+    ` where`, a match arm or a constructor (`| ` at the start of a line), or the next column-0 command line.
+    `|` with no space after it opens an absolute value (mathlib's `|a|` allows none there), so it ends nothing.
+    LIMIT: an arm written tight, `|0 => …`, is read on as statement; no declaration under Salt/ has one."""
+    depth, i, n, bound = 0, start, len(text), 0            # bound: those whose `:=` is still to come
     while i < n:
         ch = text[i]
         if ch in OPEN_BR: depth += 1
         elif ch in CLOSE_BR: depth -= 1
         elif depth <= 0:
-            if text.startswith(":=", i): return i
+            if text.startswith(":=", i):
+                if not bound: return i
+                bound -= 1
+            if LOCAL_DEF_RE.match(text, i): bound += 1
             if text.startswith("where", i) and not re.match(r"[\w']", text[i - 1]) \
                     and not re.match(r"[\w']", text[i + 5:i + 6] or " "): return i
-            if ch == "|" and text[text.rfind("\n", 0, i) + 1:i].strip() == "": return i
+            if ch == "|" and text[i + 1:i + 2].isspace() and text[text.rfind("\n", 0, i) + 1:i].strip() == "": return i
             if ch == "\n" and i + 1 < n and text[i + 1] not in " \t\n" and i > start + 1:
                 nxt = IDENT_RE.match(text, i + 1)
                 if (nxt and nxt.group(0) in KEYWORDS) or text[i + 1] in "@#":
@@ -1103,6 +1111,9 @@ theorem cond_exists (h : ∃ n ∈ Finset.range 3, SWHyp n) : True := trivial
 theorem cond_exists_and (h : ∃ n : ℕ, n ≤ 5 ∧ ¬ SWHyp n) : True := trivial
 theorem cond_scope : 1 ≤ 2 → ∀ g : ℕ → ℕ, SWHyp (g 1) → True := fun _ _ _ => trivial
 theorem cond_named_binder : ∃ n : ℕ, ∀ h : SWHyp n, n ≤ 5 := ⟨0, fun _ => by omega⟩
+theorem cond_absline (t : ℝ) : ∃ C : ℝ, ∀ n : ℕ,
+    |t| ≤ C →
+    SWHyp n → True := sorry
 theorem supplies : ∃ n : ℕ, SWHyp n ∧ ∀ m : ℕ, m ≤ n → m ≤ 7 := sorry
 theorem supplies_binder : ∃ (n : ℕ) (_h : SWHyp n), n ≤ 7 := sorry
 theorem refutes : ∃ n : ℕ, n ≤ 5 ∧ (1 ≤ n → SWHyp n → False) := sorry
@@ -1142,6 +1153,7 @@ import Salt.Fx.Main
 #audit_axioms Salt.Fx.cond_named_binder Salt.Fx.supplies Salt.Fx.refutes Salt.Fx.refutes_all Salt.Fx.antecedent
 #audit_axioms Salt.Fx.unseen_iff Salt.Fx.unseen_or Salt.Fx.supplies_binder
 #audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_o
+#audit_axioms Salt.Fx.cond_absline
 #audit_axioms Salt.Fx.prem_open Salt.Fx.prem_unp Salt.Fx.prem_var
 namespace Salt.Fx
 #print axioms cond_simple
@@ -1187,6 +1199,8 @@ EXPECT = {
     # a premise that the conclusion assumes below its top, and a hypothesis under `∀ᶠ` or `∃`
     "Salt.Fx.cond_inner": "conditional", "Salt.Fx.cond_eventually": "conditional", "Salt.Fx.cond_exists": "conditional",
     "Salt.Fx.cond_exists_and": "conditional", "Salt.Fx.cond_scope": "conditional", "Salt.Fx.cond_named_binder": "conditional",
+    # a premise written after a line that opens with an absolute value
+    "Salt.Fx.cond_absline": "conditional",
     # what is not assumed: a proposition that the conclusion supplies or refutes, and the antecedent of a premise
     "Salt.Fx.supplies": PLAIN, "Salt.Fx.supplies_binder": PLAIN, "Salt.Fx.refutes": PLAIN, "Salt.Fx.refutes_all": PLAIN, "Salt.Fx.antecedent": PLAIN,
     # a DISCLOSED LIMIT, pinned: a named hypothesis under `↔` or `∨` is not found
@@ -1219,6 +1233,7 @@ EXPECT_HYPS = {"Salt.Fx.cond_simple": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_forall": 
                "Salt.Fx.cond_inner": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_eventually": ["Salt.Fx.SWHyp"],
                "Salt.Fx.cond_exists": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_exists_and": ["¬Salt.Fx.SWHyp"],
                "Salt.Fx.cond_scope": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_named_binder": ["Salt.Fx.SWHyp"],
+               "Salt.Fx.cond_absline": ["Salt.Fx.SWHyp"],
                "Salt.Fx.cond_rh": ["RiemannHypothesis"], "Salt.Fx.cond_notrh": ["¬RiemannHypothesis"]}
 
 # names with no hypothesis found whose premise names a proposition somewhere: the page's own list of them
@@ -1254,11 +1269,33 @@ def check_fixture(fx) -> list[str]:
         if n in got and got[n]["hyps"] != hs: errs.append("%s: hyps %s, want %s" % (n, got[n]["hyps"], hs))
     extra = set(got) - set(EXPECT)
     if extra: errs.append("unexpected names %s" % sorted(extra))
-    if rc["parsed"] != 44 or rc["distinct"] != 43 or rc["repeats"] != 1:
+    if rc["parsed"] != 45 or rc["distinct"] != 44 or rc["repeats"] != 1:
         errs.append("receipt %s" % {k: rc[k] for k in ("parsed", "distinct", "repeats")})
     if got.get("Salt.Fx.cond_simple", {}).get("line") != 6: errs.append("cond_simple line %s" %
                                                                          got.get("Salt.Fx.cond_simple", {}).get("line"))
     return errs
+
+
+# where a statement ends: (source after the declaration's name, the last characters of the statement that must be kept)
+STATEMENT_ENDS = [
+    (" (x y : ℝ) (h : x ≤ y) :\n    |x| ≤ y := by simp", "|x| ≤ y "),                         # an absolute value opens the line
+    (" : a = b ∧\n    |x - y|\n      ≤ |x| + |y| := foo", "|x| + |y| "),                    # one that fills the line
+    (" : ℕ → ℕ\n  | 0 => 1\n  | n + 1 => 2\n", " : ℕ → ℕ\n  "),                              # match arms
+    (" : ∀ x : ℝ,\n    |x| = |x|\n  | _ => rfl\n", "|x| = |x|\n  "),                         # both
+    (" (α : Type)\n  | nil : T α\n  | cons : T α\n", " (α : Type)\n  "),                     # constructors
+    (" :\n    let k := 3\n    k ≤ 5 := by decide", "k ≤ 5 "),                                # the `:=` of a `let` is not the end
+    (" :\n    let k := 3; let m := k\n    m ≤ 5 := by decide", "m ≤ 5 "),
+    (" (d : ℕ) (hd : d ≠ 0) :\n    haveI : NeZero d := ⟨hd⟩\n    |x| ≤ d := by simp", "|x| ≤ d "),   # nor the one of a `letI` or a `haveI`
+    (" (outlet : ℕ) : outlet = letter := rfl", "outlet = letter "),                         # `let` inside a name is not one
+]
+
+
+def check_ends() -> list[str]:
+    out = []
+    for src, tail in STATEMENT_ENDS:
+        got = src[:statement_end(src, 0)]
+        if not got.endswith(tail): out.append("statement %r ends in %r, want %r" % (src[:30], got[-24:], tail))
+    return out
 
 
 # one mutant per arm: each must make the fixture check FAIL (the arm is shown able to fail)
@@ -1292,6 +1329,7 @@ MUTANTS = [
     ("∀ᶠ arm: cond_eventually's body made infix", "Salt/Fx/Main.lean", "∀ᶠ n in atTop, SWHyp n", "∀ᶠ n in atTop, n ≤ n"),
     ("∃ arm: cond_exists says its proposition in the antecedent", "Salt/Fx/Main.lean", "range 3, SWHyp n", "range 3, SWHyp n → n ≤ 5"),
     ("∃ and ¬: cond_exists_and loses its negation", "Salt/Fx/Main.lean", "n ≤ 5 ∧ ¬ SWHyp n", "n ≤ 5 ∧ SWHyp n"),
+    ("a premise after `|t| ≤ C`: made infix", "Salt/Fx/Main.lean", "|t| ≤ C →\n    SWHyp n → True", "|t| ≤ C →\n    1 ≤ n → True"),
     ("scope: cond_scope's premise moves into the conclusion", "Salt/Fx/Main.lean", "SWHyp (g 1) → True", "True → SWHyp (g 1)"),
     ("a `∀ h : P` with no brackets: its type made infix", "Salt/Fx/Main.lean", "∀ h : SWHyp n, n ≤ 5", "∀ h : 1 ≤ n, n ≤ 5"),
     ("supplied: the proposition becomes a premise", "Salt/Fx/Main.lean", "SWHyp n ∧ ∀ m : ℕ, m ≤ n → m ≤ 7", "∀ m : ℕ, SWHyp n → m ≤ 7"),
@@ -1348,7 +1386,7 @@ MUTANTS = [
 
 
 def self_test() -> int:
-    errs = check_fixture(dict(FIXTURE))
+    errs = check_fixture(dict(FIXTURE)) + check_ends()
     if errs:
         print("SELF-TEST FAIL (clean fixture):"); [print("  " + e) for e in errs]; return 1
     print("clean fixture: %d names, every KIND arm landed as expected" % len(EXPECT))
