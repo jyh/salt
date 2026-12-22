@@ -196,14 +196,6 @@ lemma selNu_mul_selWeight {q : ℕ} (χ : DirichletCharacter ℂ q) (hsq : χ ^ 
   rw [selWeight, if_pos ⟨hdz, hdsf⟩, selNu, selCopSum]
   field_simp
 
-/-- `Σ_{i ∣ k} μ(i) = [k = 1]` (Möbius over divisors; `μ ⋆ ζ = 1`). -/
-lemma sum_moebius_divisors (k : ℕ) :
-    ∑ i ∈ k.divisors, (moebius i : ℝ) = if k = 1 then (1 : ℝ) else 0 := by
-  have h : ((moebius * ζ : ArithmeticFunction ℝ)) k = ∑ i ∈ k.divisors, (moebius i : ℝ) := by
-    rw [ArithmeticFunction.coe_mul_zeta_apply]
-    exact Finset.sum_congr rfl (fun i _ => ArithmeticFunction.intCoe_apply)
-  rw [← h, ArithmeticFunction.coe_moebius_mul_coe_zeta, ArithmeticFunction.one_apply]
-
 /-- `Σ_{l ∣ e ∣ n} μ(e) = [n = l]·μ(l)` for squarefree `n`, `l ∣ n` (reindex `e = l·e'`). -/
 lemma sum_moebius_filter_dvd {n l : ℕ} (hn : Squarefree n) (hln : l ∣ n) :
     ∑ e ∈ n.divisors.filter (fun e => l ∣ e), (moebius e : ℝ)
@@ -247,7 +239,7 @@ lemma sum_moebius_filter_dvd {n l : ℕ} (hn : Squarefree n) (hln : l ∣ n) :
       hcopLD.coprime_dvd_right (Nat.dvd_of_mem_divisors he')
     rw [ArithmeticFunction.IsMultiplicative.map_mul_of_coprime isMultiplicative_moebius hcop]
     push_cast; ring
-  rw [Finset.sum_congr rfl hcong, ← Finset.mul_sum, sum_moebius_divisors]
+  rw [Finset.sum_congr rfl hcong, ← Finset.mul_sum, sum_divisors_moebius_real]
   by_cases h : n = l
   · subst h; rw [Nat.div_self hlpos]; simp
   · have hne1 : n / l ≠ 1 := by

@@ -6930,7 +6930,6 @@ tyHash	name
 596380257	Salt.MR.intSieve_support
 273269622	Salt.MR.intSieve_totalMass
 3680993193	Salt.MR.intSieve_weights
-339359674	Salt.MR.intU_block_CS
 3205532751	Salt.MR.integrableOn_of_continuous_subset_Icc
 154387517	Salt.MR.integrableOn_rect
 2636502444	Salt.MR.integrableOn_sq_mrtT0_of_continuous
@@ -7126,7 +7125,6 @@ tyHash	name
 828022991	Salt.MR.largeRangeFixedEps_of_fixed
 136974525	Salt.MR.largeSeries_ftc_double_beta
 3680096066	Salt.MR.largeSeries_summable
-2809683437	Salt.MR.largeT_row
 3967969680	Salt.MR.large_value_count
 145405396	Salt.MR.large_value_count_combined
 2269309257	Salt.MR.large_value_count_pre

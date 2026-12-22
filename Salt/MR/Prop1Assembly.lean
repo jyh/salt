@@ -188,54 +188,6 @@ theorem T1_decay_corrected_fgJ {f : ℕ → ℂ} (hf : ∀ n, ‖f n‖ ≤ 1) (
   T1_pointwise_decay_corrected (norm_fgJ_le hf t₀ y Y) (norm_costwist_le t) hX hε hC₁ hC₂
     hsplit hhead htail hfloor
 
-/-! ## The moment rows (E1, E_j, large-`T`) — assembly-granularity wrappers
-
-These re-export the landed moment machinery at the §8.1/8.2 assembly granularity.
-`E1` (`moment_core_bound`, the exact `(2T + 20N)` MVT), the `E_j` moments
-(`lemma13_moment`, the `(2T+20N)ℓ!²(C/X)` bound), and the large-`T` sub-rung
-(`moment_core_bound_large_T`, the `T`-uniform `22T` collapse that makes `prop_A3'`
-`T`-uniform under the `M_range` cap). -/
-
-/-- **E1 row (exact `T+N`).**  The §8.1 first block mean square, the landed exact MVT
-`moment_core_bound` restated as the assembly's E1 row. -/
-theorem E1_row (N : ℕ) (a : ℕ → ℂ) (T : ℝ) :
-    (∫ t in (-T)..T, ‖spoly N a t‖ ^ 2)
-      ≤ (2 * T + 20 * (N : ℝ)) * ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ^ 2 / (n : ℝ) ^ 2 :=
-  moment_core_bound N a T
-
-/-- **The large-`T` sub-rung.**  For `T ≥ N`, the prefactor collapses to `22T`
-(`moment_core_bound_large_T`) — the `T`-uniform grade that makes the terminal
-`prop_A3'` `T`-uniform under the `M_range` cap (`T > X` regimes, s8-freeze:16). -/
-theorem largeT_row (N : ℕ) (a : ℕ → ℂ) (T : ℝ) (hT : (N : ℝ) ≤ T) :
-    (∫ t in (-T)..T, ‖spoly N a t‖ ^ 2)
-      ≤ 22 * T * ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ^ 2 / (n : ℝ) ^ 2 :=
-  moment_core_bound_large_T N a T hT
-
-/-- **E_j moment row.**  The §8.2 `E_j` block, the landed `lemma13_moment`
-(`MomentsA2.lean:256`) — `∫ |Q^ℓ A|² ≤ (2T+20N)·ℓ!²·(C/X)` for coefficients supported
-on `[X,N]` with count `|aₙ| ≤ ℓ!·g(n)` (the named MULT-SHIU seam).  Re-exported at the
-assembly granularity; instantiating `N = 2^{ℓ+1}Y₁X` recovers the paper's
-`(T/X + 2^ℓ Y₁)ℓ!²` shape (the geometric collapse over `j` is the remaining §8.2
-analytic step). -/
-theorem Ej_row :
-    ∃ C : ℝ, 0 < C ∧ ∀ (Y₁ X N ℓ : ℕ) (a : ℕ → ℂ) (T : ℝ),
-      1 ≤ Y₁ → 1 ≤ X → 0 ≤ T → (∀ n, n < X → a n = 0) →
-      (∀ n, ‖a n‖ ≤ (ℓ.factorial : ℝ) * (blockDiv Y₁ n : ℝ)) →
-      (∫ t in (-T)..T, ‖spoly N a t‖ ^ 2)
-        ≤ (2 * T + 20 * (N : ℝ)) * ((ℓ.factorial : ℝ) ^ 2 * (C / (X : ℝ))) :=
-  lemma13_moment
-
-/-- **`int_U` block Cauchy–Schwarz.**  The §8.3 main-term step (MR Lemma 12, p.20): the
-mean square of a block sum is `≤ #I · Σ_j (block moment)` — the landed
-`cauchy_schwarz_intervalIntegral` at the assembly granularity.  This is the "square,
-integrate over `𝒯`, apply Cauchy–Schwarz on the sum over `j`" step; the block moments
-are then priced by `moment_core_bound` / `lemma12_meansq`. -/
-theorem intU_block_CS {ι : Type*} (s : Finset ι) (u : ι → ℝ → ℂ) (a b : ℝ)
-    (hab : a ≤ b) (hu : ∀ j ∈ s, Continuous (u j)) :
-    (∫ t in a..b, ‖∑ j ∈ s, u j t‖ ^ 2)
-      ≤ (s.card : ℝ) * ∑ j ∈ s, ∫ t in a..b, ‖u j t‖ ^ 2 :=
-  cauchy_schwarz_intervalIntegral s u a b hab hu
-
 /-! ## The terminal `prop_A3'` — the conditional-assembly house form
 
 The §8.4 collect step: the range `[T₀,T]` mean square splits (MR eq (24)) into the
@@ -421,7 +373,7 @@ theorem prop_A3_T1_row_moment {ι : Type*} (g : ℕ → ℂ) (hg : ∀ p, p.Prim
             + ∑ j ∈ J, (2 * T + 20 * ((Nfun j : ℕ) : ℝ))
                 * (((ℓfun j).factorial : ℝ) ^ 2 * (Cej / (Xe : ℝ)))) := by
   obtain ⟨C₁, X₀, hC₁, hrow⟩ := prop_A3_T1_row_annular g hg t₀ t
-  obtain ⟨Cej, hCej_pos, hEj⟩ := Ej_row
+  obtain ⟨Cej, hCej_pos, hEj⟩ := lemma13_moment
   refine ⟨C₁, Cej, max X₀ (Real.exp 1), hC₁, hCej_pos, ?_⟩
   intro X ε Utail C₂ T Itot hX hT hTL hε hC₂ htail hfloor hsplit
   have hX0 : X₀ ≤ X := le_trans (le_max_left _ _) hX
@@ -506,7 +458,7 @@ theorem prop_A3_T1_row_moment_T_of_floor {ι : Type*} (g : ℕ → ℂ) (hg : �
             + ∑ j ∈ J, (2 * T + 20 * ((Nfun j : ℕ) : ℝ))
                 * (((ℓfun j).factorial : ℝ) ^ 2 * (Cej / (Xe : ℝ)))) := by
   obtain ⟨C₁, X₀, hC₁, hrow⟩ := prop_A3_T1_row_annular_T_of_floor g hg t₀ t
-  obtain ⟨Cej, hCej_pos, hEj⟩ := Ej_row
+  obtain ⟨Cej, hCej_pos, hEj⟩ := lemma13_moment
   refine ⟨C₁, Cej, max X₀ (Real.exp 1), hC₁, hCej_pos, ?_⟩
   intro X ε Utail C₂ T Itot hX hT hε hC₂ htail hfloor hsplit
   have hX0 : X₀ ≤ X := le_trans (le_max_left _ _) hX
@@ -583,7 +535,7 @@ theorem prop_A3_T1_row_moment_polyT {ι : Type*} (g : ℕ → ℂ) (hg : ∀ p, 
             + ∑ j ∈ J, (2 * T + 20 * ((Nfun j : ℕ) : ℝ))
                 * (((ℓfun j).factorial : ℝ) ^ 2 * (Cej / (Xe : ℝ)))) := by
   obtain ⟨C₁, X₀, hC₁, hrow⟩ := prop_A3_T1_row_annular_polyT g hg t₀ t A hA
-  obtain ⟨Cej, hCej_pos, hEj⟩ := Ej_row
+  obtain ⟨Cej, hCej_pos, hEj⟩ := lemma13_moment
   refine ⟨C₁, Cej, max X₀ (Real.exp 1), hC₁, hCej_pos, ?_⟩
   intro X ε Utail C₂ T Itot hX hT hTL hε hC₂ htail hfloor hsplit
   have hX0 : X₀ ≤ X := le_trans (le_max_left _ _) hX
@@ -653,7 +605,7 @@ theorem prop_A3_T1_row_moment_le {ι : Type*} (g : ℕ → ℂ) (hg : ∀ p, p.P
             + ∑ j ∈ J, (2 * T + 20 * ((Nfun j : ℕ) : ℝ))
                 * (((ℓfun j).factorial : ℝ) ^ 2 * (Cej / (Xe : ℝ)))) := by
   obtain ⟨C₁, X₀, hC₁, hrow⟩ := prop_A3_T1_row_annular_le g hg t₀ t
-  obtain ⟨Cej, hCej_pos, hEj⟩ := Ej_row
+  obtain ⟨Cej, hCej_pos, hEj⟩ := lemma13_moment
   refine ⟨C₁, Cej, max X₀ (Real.exp 1), hC₁, hCej_pos, ?_⟩
   intro X ε Utail C₂ T Itot hX hT hTL hε hC₂ htail hfloor hsplit
   have hX0 : X₀ ≤ X := le_trans (le_max_left _ _) hX
