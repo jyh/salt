@@ -11,9 +11,11 @@ CONCLUSION is free.
 WHAT IS READ. Every tracked .lean file under Salt/ and SaltC1/, as TEXT: comments blanked (block comments nest),
 each `theorem` and `lemma` from its name to its `:=`, the statement after the first colon outside brackets.
   LAST    the conclusion (leading `∀ …,` binders and hypothesis arrows passed) opens with `∃`, the statement has at
-          least one binder, and no `∀` stands in the body of that `∃`.
-  NESTED  the statement is not LAST, and its innermost `∃` stands under a `∀` of the conclusion, with no `∀`
-          in its body, every conjunct of which names a witness.
+          least one binder, and the body of that `∃` is not uniform: no `∀` stands in it outside brackets, and no
+          conjunct of it is a bracketed `(∀ …)`. A `∀` deeper inside (under a premise, in a `Finset.filter`) does
+          not count; until 2026-12-21 it did, and ten free statements passed unseen.
+  NESTED  the statement is not LAST, and its innermost `∃` stands under a `∀` of the conclusion, with a body that
+          is not uniform in the same sense, every conjunct of which names a witness.
   In both: every written type of the `∃` binders is ℝ (one is written), and SOME witness has no conjunct that bounds
   it. A conjunct bounds `v` when, at bracket depth 0, it is `v ≤ …`, `v < …`, `v = …`, `… = v`, `|v| ≤ …`, `|v| < …`,
   or an equation that mentions v; or when it is the same upper bound written the other way round, `… ≥ v`, `… > v`,
@@ -29,7 +31,7 @@ THE BASELINE  scripts/free_constants_baseline.tsv, one free-shaped statement per
     positivity  `∃ c > 0, c * E ≤ F`: the witness is free, and the statement still says F is positive;
     probe       a declared consumability probe of that shape;
     ordinary    a witness with two-sided bounds, a threshold handed to a named predicate, a limit;
-    unread      free-shaped by the nested rule, not yet read by a person.
+    unread      free-shaped, and not settled by a reader (its comment says what is open).
   The file is the census of main at its birth. It shrinks when a statement is re-stated with its constant outside.
   It sits beside the other text gates' baselines and NOT under scripts/vacuity/: the Lean workflow's path filter
   watches that directory, and an edit of this file needs no Lean build (scripts/lean_ci_paths_check.py holds the arm).
@@ -212,6 +214,14 @@ def statement(sig):
     return " ".join(sig[:c].split()), " ".join((rest if e2 is None else rest[:e2]).split())
 
 
+def uniform_in(body):
+    """does the body of an `∃` quantify universally AFTER its witness, so that one witness must serve every value?
+    A `∀` outside brackets does, and so does a conjunct that opens with one once its own brackets are taken off
+    (`0 ≤ C ∧ (∀ X, f X ≤ C)`). A `∀` deeper inside does not: in `(1 ≤ C → ∀ y, f y ≤ C)` the size of C can make the
+    premise false, and in `Finset.filter (fun a => ∀ i, …)` it is part of a term."""
+    return top_has(body, "∀") or any(unparen(c.strip()).startswith("∀") for c in split_all_top(body, "∧"))
+
+
 def last_exists(binders, concl):
     """(∃ binder text, ∃ body) when the conclusion's quantifiers END in an `∃` that opens it; else None."""
     had = bool(binders)
@@ -233,7 +243,7 @@ def last_exists(binders, concl):
     if k is None:
         return None
     ex, body = concl[1:k].strip(), concl[k + 1:].strip()
-    return None if "∀" in body else (ex, body)
+    return None if uniform_in(body) else (ex, body)
 
 
 def innermost_exists(concl):
@@ -256,7 +266,7 @@ def innermost_exists(concl):
     if c is None:
         return None
     ex, body = tail[:c].strip(), tail[c + 1:].strip()
-    return None if "∀" in body else (ex, body)
+    return None if uniform_in(body) else (ex, body)
 
 
 def witnesses(ex):
@@ -445,6 +455,11 @@ theorem nested_free (g : ℕ → ℝ) : ∃ X₀ : ℝ, ∀ X : ℝ, X₀ ≤ X 
 theorem nested_bounded : ∃ X₀ : ℝ, ∀ X : ℝ, X₀ ≤ X → ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ c * f X ≤ g X := sorry
 theorem nested_other : ∃ X₀ : ℝ, ∀ X : ℝ, X₀ ≤ X → ∃ C : ℝ, 0 ≤ C ∧ f X ≤ C ∧ Q X := sorry
 theorem nested_uniform : ∃ X₀ : ℝ, ∀ X : ℝ, X₀ ≤ X → ∃ C : ℝ, 0 ≤ C ∧ ∀ y : ℝ, h y ≤ C * X := sorry
+theorem under_premise (X : ℝ) : ∃ K : ℝ, 0 < K ∧ (1 ≤ K → ∀ y : ℝ, f y ≤ g X) := sorry
+theorem in_filter (X : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ |∑ a ∈ s.filter (fun a => ∀ i, r i ∣ a i), f a| ≤ C * X := sorry
+theorem uniform_paren (k : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (∀ X : ℝ, 1 ≤ X → f k X ≤ C) := sorry
+theorem uniform_paren2 (k : ℕ) : ∃ C : ℝ, (∀ X : ℝ, f k X ≤ C) ∧ 0 ≤ C := sorry
+theorem nested_premise : ∃ X₀ : ℝ, ∀ X : ℝ, X₀ ≤ X → ∃ K : ℝ, 0 < K ∧ (1 ≤ K → ∀ y : ℝ, f y ≤ g X) := sorry
 theorem nocolon := fun x : Nat => x
 example (X : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ f X ≤ C := sorry
 theorem after_example (X : ℝ) : f X ≤ g X := by
@@ -568,6 +583,7 @@ def _self_test_inner():
                                 "rev_arrow_ascii", "rev_or_ascii", "rev_iff_ascii", "self_ge", "self_le", "rev_inner",
                                 "untyped", "no_binder", "via_forall", "via_forall_bare", "mixed", "cut_by_comment",
                                 "nested_free", "nested_bounded", "nested_other", "nested_uniform",
+                                "under_premise", "in_filter", "uniform_paren", "uniform_paren2", "nested_premise",
                                 "nocolon", "after_example"]))
     arm("T2 a constant chosen after X, added or multiplied on the slack side: last", (shapes["free_add"], shapes["free_mul'"]), ("last", "last"))
     arm("T3 two constants, one able to falsify the antecedent: last", shapes["free_pair"], "last")
@@ -593,6 +609,10 @@ def _self_test_inner():
     arm("T8 the innermost `∃` under a `∀`: nested", shapes["nested_free"], "nested")
     arm("T9 nested with a bound on the witness, with a conjunct that names no witness, or uniform in a later `∀`: not free-shaped",
         (shapes["nested_bounded"], shapes["nested_other"], shapes["nested_uniform"]), (None, None, None))
+    arm("T9b a `∀` inside brackets, under a premise the witness can falsify or in a filter: last, and nested",
+        (shapes["under_premise"], shapes["in_filter"], shapes["nested_premise"]), ("last", "last", "nested"))
+    arm("T9c a bracketed conjunct `(∀ …)`, first or second: uniform, not free-shaped",
+        (shapes["uniform_paren"], shapes["uniform_paren2"]), (None, None))
     arm("T10 no colon, and an `∃` inside a PROOF after an example: not free-shaped", (shapes["nocolon"], shapes["after_example"]), (None, None))
     scratch = tempfile.mkdtemp(prefix="free-constants-selftest-")
     try:
@@ -617,7 +637,8 @@ def _self_test_inner():
                 "Salt/Fx.lean::fun_tail\tlast\tordinary", "Salt/Fx.lean::rev_mul\tlast\tpositivity",
                 "Salt/Fx.lean::rev_arrow_ascii\tlast\tpositivity", "Salt/Fx.lean::rev_or_ascii\tlast\tpositivity",
                 "Salt/Fx.lean::rev_iff_ascii\tlast\tordinary", "Salt/Fx.lean::self_ge\tlast\tfree", "Salt/Fx.lean::self_le\tlast\tfree",
-                "Salt/Fx.lean::nested_free\tnested\tunread"]
+                "Salt/Fx.lean::under_premise\tlast\tfree", "Salt/Fx.lean::in_filter\tlast\tfree",
+                "Salt/Fx.lean::nested_premise\tnested\tfree", "Salt/Fx.lean::nested_free\tnested\tunread"]
         arm("G1 the baseline that lists exactly what is read: clean", run(good), [])
         arm("G2 a free-shaped statement with no line: NEW-FREE-SHAPED", run(good[:-1]), ["NEW-FREE-SHAPED"])
         arm("G3 a line whose statement is not free-shaped: STALE-BASELINE", run(good + ["Salt/Fx.lean::outside\tlast\tfree"]), ["STALE-BASELINE"])
