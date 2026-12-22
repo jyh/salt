@@ -1463,8 +1463,8 @@ on F4b through the slot; nothing here proves an estimate, moves a door, or bears
 Opus executor in file order).
 
 Tao 1509.05422 Lemma 3.4 at the class filter `j + 1 ≡ p·b (mod a)` over the affine large-spectrum
-set `bigXiAff a b h eps H`, with the `h`-lane's constant `h·(1 + 2·C₀)` — `a`-FREE in the kernel
-(`a` is bound outside the `∃ C`; the cap conjunct `C ≤ h·(1 + 2·C₀)` is the certificate).  The
+set `bigXiAff a b h eps H`, with cap `C ≤ h·(1 + 2·C₀)` (`a` is bound BEFORE the `∃ C`, so `C`
+may depend on `a`; what is `a`-free in the kernel is the cap conjunct `C ≤ h·(1 + 2·C₀)`).  The
 class filter expanded over `η ∈ ℤ/aℤ` by orthogonality LIFTED through `a ∣ H` (`twistOffset`,
 `stdAddChar_lift_of_dvd`, `classFilter_expand`); the twist lands on the SECOND window factor and
 TRANSLATES its DFT (`dft_twist`: `𝓕(χ_d·Φ)(k) = 𝓕Φ(k − d)`), so the `h`-lane's diagonal collapse

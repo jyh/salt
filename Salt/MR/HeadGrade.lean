@@ -960,7 +960,7 @@ puts every such interval in `shortInterval_vonMangoldt_le`'s regime (`65536 ≤ 
 bounded — the y-gate makes them the ONLY out-of-regime case (the concession is EMPTY).
 `offdiag_widthA_final` feeds this into `offdiag_widthA_sharp` and symmetrizes to the full
 `m ≠ n` off-diagonal: `≤ 4·C/(a−c+1)·(single mass)`, the sharp `1/a` decay with no `hband`, no
-concession.  `C` is `shortInterval_vonMangoldt_le`'s absolute constant (`= 250`).
+concession.  The statements bind `F, b, c, a` before `∃ Cb` (proof: `shortInterval_vonMangoldt_le`'s `250`).
 
 The honest constant: `2 a^8` (not the flag's aspirational `a^8`) is the exact concession
 threshold — the `factor 2` is the slack from `e^{1/a} ≤ 2`; it does not change the grade
@@ -1188,9 +1188,9 @@ under the y-gate `n ≥ 2 T₀^8 ≍ L^4` (so `y ≳ L^4`), whence even `√L·d
 constant-`X` grade lands either way.  The off-diagonal `1/(a−c+1)` decay (from
 `offdiag_widthA_final`) is what removes the `log log X`; that is what mattered.
 
-Exit: `∫_{|τ|≤T₀} ‖P(c+iτ)‖²/√(cw²+τ²) ≤ (2π T₀/cw)·(diagonal + 4·C/(T₀−c+1)·mass)`, `C` the
-absolute `shortInterval` constant — the shape `stone 7` feeds through `mixed_weight_cs` at the
-branch-1 weight (`cw = c₀−α−β`). -/
+Exit: `∫_{|τ|≤T₀} ‖P(c+iτ)‖²/√(cw²+τ²) ≤ (2π T₀/cw)·(diagonal + 4·Cb/(T₀−c+1)·mass)` for some
+`Cb ≥ 0` (proof: `shortInterval_vonMangoldt_le`'s `250`) — the shape `stone 7` feeds through
+`mixed_weight_cs` at the branch-1 weight (`cw = c₀−α−β`). -/
 /-- **Stone 5**, the head weighted second moment on a line `c ≥ 1`: for coefficients `b`
 dominated by `Λ` on a finite `F` past the gate `2 * T₀ ^ 8`, the integral over `|τ| ≤ T₀` of the
 squared Dirichlet polynomial against `1 / √(cw ^ 2 + τ ^ 2)` is at most `2 * π * T₀ / cw` times

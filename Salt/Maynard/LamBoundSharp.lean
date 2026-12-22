@@ -20,8 +20,8 @@ factor: `|λ(d)| ≤ R·(C log R)^k ≫ N`. This file records the *sharp* bound
 
     `|λ(d)| ≤ C·(1 + log R)^(k+1)`
 
-with `C` **explicit and independent of `R`** (it depends only on `k`,
-through the power, and on the two absolute Mertens/Rankin constants). The
+with `C` **independent of `R`** in `lam_abs_le_sharp_uniform` (bound after `k, W` and before `R, y`;
+proof `C = C₃·C₁^k`, while `lam_abs_le_sharp` binds `R, W, y` before `∃ C`). The
 gain comes from *keeping* the divisibility guard: the per-coordinate sum
 over `{s < R : dᵢ ∣ s, squarefree}` reindexes (via `s = dᵢ·t`) to
 `(1/φ(dᵢ))·Σ_{t<R sqfree} 1/φ(t) ≤ (1/φ(dᵢ))·C₁ log R`, so that
@@ -33,7 +33,7 @@ Constant: `C = C₃ · C₁^k`, where
 * `C₃ = max (exp C₂) 1`, `C₂` the Mertens constant of
   `sum_inv_prime_sub_one_le`.
 
-Both are absolute — no dependence on `R`.
+In the proof both constants are `R`-free (`lam_abs_le_sharp_uniform` hoists `∃ C` before `R, y`).
 -/
 
 open Finset

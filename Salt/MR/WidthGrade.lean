@@ -763,8 +763,8 @@ the bilinear sum collapses to `diagonal + off-diagonal` and both are graded:
 * the DIAGONAL by `diag_le_mass_width`: under the y-gate `2A⁸ ≤ n` and `c ≥ 3/4` every window
   term obeys `‖b_n‖/n^c ≤ 2√n/n^{3/4} = 2/n^{1/4} ≤ 2/A²`, so
   `∑ ‖b_n‖²/n^{2c} ≤ (2/A²)·∑ ‖b_n‖/n^c` — the diagonal is `1/A²`-SMALL, not `O(1)`.
-  This is what makes the closed grade absolute: the head amplitude `4πT₀²/(A·cw)` multiplies
-  `(2/A² + 4C/A)`, i.e. `T₀²/A²` times an absolute constant. -/
+  This makes the closed grade `X`-free in the proof: the head amplitude `4πT₀²/(A·cw)` multiplies
+  `(2/A² + 4C/A)` with `C = 250` (`shortInterval_vonMangoldt_le`; `F, b, c, A` bound before `∃ Cb`). -/
 
 /-- The bilinear collapse of the Plancherel sum: real parts to norms, then the diagonal
 `m = n` split off (its exponential factor is `1`).  The shared core of the width-`A` grades,
@@ -945,7 +945,7 @@ theorem line_moment_grade_low_width {F : Finset ℕ} {b : ℕ → ℂ} {c A Q : 
   rw [add_mul]
   exact add_le_add hdiag' le_rfl
 
-/-! ## A-5 — the per-`(α,β)` `1/σ` bound at an ABSOLUTE constant
+/-! ## A-5 — the per-`(α,β)` `1/σ` bound (proof constant `250`, bound after the parameters)
 
 `crossKer_sharp_sigma_bound` (RHSGrade §2) pays `min(L,1/σ)² ≤ L·(1/σ)` because the crude
 face carries the window mass SQUARED.  The width-decoupled face carries it under a square

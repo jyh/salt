@@ -22,11 +22,11 @@ The mid-range route needs two-sided `O(·)` control of the prime harmonic sums
 * the MIRROR of the landed one-sided FTC bridge (`zeta_near_bridge_lower` below — the same
   `integral_mono_on` argument reversed, on the derivative stone `hasDerivAt_log_norm_zeta`,
   which is cited, never re-derived);
-* `2 ≤ |t| ≤ T`: BOTH endpoint logs are absolutely bounded — upper by the bounded-height
-  closed form (`log_zeta_small_b_le`), lower by the shallow-strip bound
-  (`zeta_lower_shallow`, whose `σ`-hypothesis is free at `σ = 1+1/log x > 1`); the sup over
-  a FIXED height range is an absolute constant, so no per-harmonic `log` leaks
-  (the no-slack invariant);
+* `2 ≤ |t| ≤ T`: BOTH endpoint logs are bounded by a `T`-dependent constant `B(T)` (uniform
+  in `x, t`) — upper by the bounded-height closed form (`log_zeta_small_b_le`), lower by the
+  shallow-strip bound (`zeta_lower_shallow`, whose `σ`-hypothesis is free at `σ = 1+1/log x > 1`);
+  the sup over a FIXED height range is a constant `B(T)` independent of `x`, so no per-harmonic
+  `log` leaks (the no-slack invariant);
 * `|t| > T₀`: the landed VK-window bound `zeta_near_logDeriv_bound` through the bridge PAIR
   gives the DIFFERENCE form `(1/log Y)·400·(log|t|)^{3/4}(loglog|t|)^4/cR` — a per-point
   endpoint bound here would inject `logloglog X` per harmonic and is FATAL, which is exactly
@@ -145,7 +145,7 @@ lemma zeta_near_bridge_lower {t a b Bnd : ℝ} (hab : a ≤ b) (h1a : 1 ≤ a) (
   calc -((b - a) * Bnd) = (b - a) * -Bnd := by ring
     _ ≤ _ := hmono
 
-/-! ## Bounded height: both endpoint logs are absolute -/
+/-! ## Bounded height: both endpoint logs are bounded by a `T`-dependent constant -/
 
 /-- On any FIXED height range `2 ≤ |t| ≤ T`, `|log‖ζ(1+1/log x + ti)‖|` is bounded by a
 constant `B(T)` — upper by the bounded-height closed form, lower by the shallow
@@ -189,10 +189,10 @@ theorem abs_log_zeta_near_one_bounded_height {T : ℝ} (hT : 2 ≤ T) :
 
 /-! ## The harmonic prime sums, two regimes -/
 
-/-- **The bounded-height harmonic sum bound.**  For every fixed `T ≥ 2` there is an absolute
-`B` with `|Σ_{Y<p≤X} cos(t·log p)/p| ≤ B` for all `e ≤ Y ≤ X` and `2 ≤ |t| ≤ T`: the index
-identity, the Euler bridge at both endpoints (cost `2|K|`), and the two endpoint logs each
-absolutely bounded on the fixed height range. -/
+/-- **The bounded-height harmonic sum bound.**  For every fixed `T ≥ 2` there is a `B` (depending
+on `T`, uniform in `X, Y, t`) with `|Σ_{Y<p≤X} cos(t·log p)/p| ≤ B` for all `e ≤ Y ≤ X` and
+`2 ≤ |t| ≤ T`: the index identity, the Euler bridge at both endpoints (`2|K|`), and both endpoint
+logs bounded by a `T`-dependent constant on the fixed height range. -/
 theorem harmonic_prime_sum_abs_le_bounded_height {T : ℝ} (hT : 2 ≤ T) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ (X Y t : ℝ), Real.exp 1 ≤ Y → Y ≤ X → 2 ≤ |t| → |t| ≤ T →
       |∑ p ∈ ((Finset.range (⌊X⌋₊ + 1)).filter Nat.Prime).filter (fun p : ℕ => Y < (p : ℝ)),
