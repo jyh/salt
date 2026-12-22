@@ -19,10 +19,10 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 15 lines, read one by o
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| no-hypothesis-found | 6791 | 299 | 2102 | 4649 | 377 | 425 | 42 |
+| no-hypothesis-found | 6790 | 299 | 2102 | 4648 | 377 | 425 | 42 |
 | conditional | 1686 | 29 | 219 | 1457 | 102 | 26 | 24 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
-| infrastructure | 477 | 0 | 69 | 366 | 49 | 17 | 1 |
+| infrastructure | 478 | 0 | 69 | 367 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
 | **all** | 9168 | 328 | 2395 | 6671 | 539 | 468 | 67 |
 
@@ -594,7 +594,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.TwinBar.parity_wall_unconditional` | Salt/TwinBar/WallUnconditional.lean:43 | `Salt.TwinBar.SieveAgree` |
 | `Salt.TwinBar.no_parity_beating_certificate_unconditional` | Salt/TwinBar/WallUnconditional.lean:56 | `Salt.TwinBar.SieveAgree` |
 
-## no-hypothesis-found (6791)
+## no-hypothesis-found (6790)
 
 | name | file:line | objects |
 |---|---|---|
@@ -5892,7 +5892,6 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.ramQ_chiBar_eq_dpolyChi` | Salt/MR/USetChi.lean:199 | characters |
 | `Salt.MR.ramQ_chiBar_eq_halaszSum` | Salt/MR/USetChi.lean:209 | characters |
 | `Salt.MR.hybridblock_bound_mono` | Salt/MR/USetChi.lean:221 | characters |
-| `Salt.MR.mem_UsetChi` | Salt/MR/USetChi.lean:291 | characters |
 | `Salt.MR.tLsetChi_subset` | Salt/MR/USetChi.lean:431 | characters |
 | `Salt.MR.mem_tLsetChi` | Salt/MR/USetChi.lean:438 | characters |
 | `Salt.MR.ramRcoeff_chiBar` | Salt/MR/USetChiTS.lean:71 | characters |
@@ -9298,7 +9297,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.TwinBar.LiouvilleTwinDisp` | Salt/TwinBar/TwinParitySieve.lean:145 | sieves |
 | `Salt.TwinBar.LiouvilleTwinDispLog` | Salt/TwinBar/TwinParitySieveLog.lean:142 | sieves |
 
-## infrastructure (477)
+## infrastructure (478)
 
 | name | file:line | objects |
 |---|---|---|
@@ -9734,6 +9733,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.reflectPair` | Salt/MR/USetChi.lean:86 | characters |
 | `Salt.MR.reflectChi` | Salt/MR/USetChi.lean:94 | characters |
 | `Salt.MR.UsetChi` | Salt/MR/USetChi.lean:283 | characters |
+| `Salt.MR.mem_UsetChi` | Salt/MR/USetChi.lean:291 | characters |
 | `Salt.MR.tLsetChi` | Salt/MR/USetChi.lean:425 | characters |
 | `Salt.MR.thinBundleChi` | Salt/MR/USetChiTS.lean:190 | characters |
 | `Salt.MR.TsetSmallChi` | Salt/MR/USetChiTS.lean:414 | characters |

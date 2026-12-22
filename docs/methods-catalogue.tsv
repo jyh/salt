@@ -6287,7 +6287,7 @@ result	Salt.MR.memS_false_of_prime_free_band	no-hypothesis-found	Salt/MR/MRTProp
 result	Salt.MR.memS_mul_prime_punct	no-hypothesis-found	Salt/MR/M4Puncture.lean:113	216	4	F12	F04,F12	F04,F12	Salt.MR.blockOmega_mul_coprime,Salt.MR.blockOmega_prime_out,omega,Salt.MR.blockOmega_prime_in
 result	Salt.MR.memS_shift_up	no-hypothesis-found	Salt/MR/M4Band.lean:103	197	1	F12	F12	F12	Salt.MR.blockOmega_shift_up
 result	Salt.MR.mem_TsetSmallChi	no-hypothesis-found	Salt/MR/USetChiTS.lean:421	0	1	F07,F12	F07,F12	F07,F12	Salt.MR.TsetSmallChi
-result	Salt.MR.mem_UsetChi	no-hypothesis-found	Salt/MR/USetChi.lean:291	0	0	F07,F12	-	-	
+result	Salt.MR.mem_UsetChi	infrastructure	Salt/MR/USetChi.lean:291	0	0	F07,F12	-	-	
 result	Salt.MR.mem_fibrePack	no-hypothesis-found	Salt/MR/USetChiTS.lean:568	230	1	F07,F12	F07,F12	F07,F12	Salt.MR.fibrePack
 result	Salt.MR.mem_mrtBand_nat	infrastructure	Salt/MR/MRTProp24.lean:115	0	3	F12	F12	F12	Salt.MR.mrtBandPNat,Salt.MR.mrtBandQNat,Salt.MR.mrtBandQ_pos
 result	Salt.MR.mem_mrtS	infrastructure	Salt/MR/MRTProp24.lean:140	5	2	F12	F12	F12	Salt.MR.mrtS,Salt.MR.MemS
