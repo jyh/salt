@@ -72,3 +72,6 @@ import Salt.MR.MRTLemmaA6Vacuity
 import Salt.MR.MRTPropA3Vacuity
 import Salt.BV.PsiToPiCoreHolds
 import Salt.TwinBar.WallLocal
+import Salt.MR.RiderWitnesses
+import Salt.MR.DoorOrderWitnesses
+import Salt.MR.RiderWitnessesSteps
