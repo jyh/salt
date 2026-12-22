@@ -1668,7 +1668,7 @@ grinding; the next Fable wave opens by draining this list.
     fact as its own atom); (b) **the S2-collision total
     `Σ_m Δπ/φW'·(Qdiag − s2CompatForm)` (folded into `errEH`) needs an
     S2-collision estimate** — the `s2_collision_le_QdiagW`/`S2InnerBoundQ`
-    compat↔full-form passage (`S2Collision.lean:806`), not landed for `yF Fstar1`
+    compat↔full-form passage (`S2Collision.lean:795`), not landed for `yF Fstar1`
     (the S2 analog of Node B; `¬` cleanly in the landed free-`W'` `herr` chain,
     which is compat-pairs-only). Both are budgeted-vanishing per the design's
     error sheet (`Dstar` budget + `∀ᶠ`), so `hslackEv` is TRUE; only its Lean
@@ -1715,7 +1715,7 @@ grinding; the next Fable wave opens by draining this list.
     structural layer — `compat_moebius_expansion_M`/`inner_collision_expand_M`/
     `inner_exact_S2`/`s2_diag_lam_restricted` were already free-W).
   - `s2_collision_le_QdiagW` — the free-`(D,W')` mirror of `s2_collision_le_Qdiag`
-    (`S2Collision.lean:819`): `|s2CollisionForm| ≤ (Cs·k²/D)·Qdiag_gv`, CONDITIONAL
+    (`S2Collision.lean:808`): `|s2CollisionForm| ≤ (Cs·k²/D)·Qdiag_gv`, CONDITIONAL
     on the abstract atom `S2InnerBoundQ k R W' m y` (exactly as the landed W k
     version is). Proof = landed body with 3 swaps: no `subst hW`;
     `inner_collision_zero_MW`; `euler_tailW` (free-D). The vestigial tensor
@@ -1738,7 +1738,7 @@ grinding; the next Fable wave opens by draining this list.
     `|∑_u ∏g(uᵢ)·V(u∨σ)·V(u∨τ)| ≤ 3^ω·∏(p−1)⁻²·Qdiag_gv`, `V = lamPhiContractM y`.
     **The design's "dominate by ONE / monotone in |y|" shortcut is INVALID for the
     S₂ side** — two concrete corrections for the next Fable pass:
-    (1) `s2_inner_bound_N` (`S2Collision.lean:2109`) does NOT discharge
+    (1) `s2_inner_bound_N` (`S2Collision.lean:2098`) does NOT discharge
     `S2InnerBoundQ`: it proves a DIFFERENT bound (RHS `Ndiag`/`(p−2)⁻²`, not
     `Qdiag_gv`/`(p−1)⁻²`), and only for the tensor `yTensor`, via `fTilde`-
     antitonicity + `Gdiag`/`B1` machinery. There is no `f₀≡1` free slot-in.
@@ -1746,7 +1746,7 @@ grinding; the next Fable wave opens by draining this list.
     quadratic form `yᵀMy` bounded by the quadratic form `yᵀNy = Qdiag_gv` — a
     SPECTRAL statement (`−cN ⪯ M ⪯ cN`), NOT monotone in `|y|` and NOT reducible
     to the single vector `y=ONE` (the forced side does not collapse — the
-    documented `PORT-BLOCKER` at `S2Collision.lean:471,793`). So `S2InnerBoundQ
+    documented `PORT-BLOCKER` at `S2Collision.lean:460,782`). So `S2InnerBoundQ
     yF ≤ S2InnerBoundQ ONE` is FALSE as a route.
     **Real content:** a weighted Cauchy–Schwarz shift bound `∑_u ∏g·V(u∨σ)² ≤
     ∏_{p|σ}(…)·Qdiag_gv` (design open-question (c), "the full double-sieve
@@ -1940,7 +1940,7 @@ Quot.sound]`, builds with 0 warnings, 0 sorry/native_decide/admit, 0 new axioms.
   (`slot` maps `Q` into `univ.erase m`) + `gMult_cast` + `Nat.primeFactors_prod`.
   ~110 lines.
 - **`S2InnerBoundQC`** (deliverable 2) — the CF-slotted atom. LHS verified
-  **BYTE-IDENTICAL** to `S2InnerBoundQ` (`S2Collision.lean:806`) modulo the
+  **BYTE-IDENTICAL** to `S2InnerBoundQ` (`S2Collision.lean:795`) modulo the
   binder name `W`/`W'` (compiler-confirmed: `s2_collision_le_QdiagW_C`
   typechecks against `inner_exact_S2`'s output). RHS gains the `CF` slot:
   `≤ 3^ω(s)·(∏_{p|s}(p−1)⁻²)·CF·Qdiag_gv`.
@@ -1953,7 +1953,7 @@ Quot.sound]`, builds with 0 warnings, 0 sorry/native_decide/admit, 0 new axioms.
 **FLAGGED — `s2_inner_yF` (deliverable 4): NOT landed (would require sorry).**
 This is the termwise + contamination-partition + qdiag-conversion discharge of
 the *signed, non-collapsing* S2 inner form — the previously-open analytic core
-(the `S2Collision.lean:793` PORT-BLOCKER, `CollisionYF_S2.lean` header's "open
+(the `S2Collision.lean:782` PORT-BLOCKER, `CollisionYF_S2.lean` header's "open
 Cauchy–Schwarz shift"), whose S1 mirror (NC-1 `inner_abs_le`) is **also not yet
 landed**. The full proof is ~500–900 lines of new intricate Finset/contamination
 work; it did not fit this session's budget. All INPUTS it needs are in place:
@@ -1984,7 +1984,7 @@ the shared contamination-partition helper FIRST, then porting to the g/V S2 side
 
 Round-1's partition blocker was resolved (NC-1 `s1_inner_bounded`/`box_marked_moment`
 landed). Porting that S₁ structure to the g/V side surfaced a **constant-shape
-inconsistency in the frozen `S2InnerBoundQ`** (`S2Collision.lean:806`).
+inconsistency in the frozen `S2InnerBoundQ`** (`S2Collision.lean:795`).
 
 **The finding (high confidence, verified against the LANDED S₁ discharge).**
 In the PROVED `s1_inner_bounded`, the moment weight is `1/∏φ` and the atom
@@ -14248,7 +14248,7 @@ c ≤ 1.044 — the export page must be the SHARP two-sided telescoping
 estimate (½·ln(v_J/v₀) at ≤ 4% loss), class C, delicate; the landed
 constants may not appear on the export path.**
 
-**THE THIRD OPTION (unconsumed, on disk):** Eq26Compose:874's
+**THE THIRD OPTION (unconsumed, on disk):** Eq26Compose:863's
 h-DEPENDENT anchor Ah δinv h (+ Ah_containment +
 calFrameK_satisfiable_Ah) — gate 12's ceiling then GROWS with H and
 the sandwich dissolves with NO numeral change; the catch is the
@@ -14353,7 +14353,7 @@ KMT port REPLACES.**
 
 **R3 the arithmetic — the coefficient is EXACTLY 28 = 32·(1/8 + 1/4
 + 1/2)** (the VK debit pieces at VkTwistClose:432/437 +
-VkTwistLadder:544); the e^{e^100} block contributes an X-free floor
+VkTwistLadder:527); the e^{e^100} block contributes an X-free floor
 2.15e44 the corpus already knows (CapFreeAssembly:96 — VT-7 drops it
 to ~10³). With F4 repaired AND VT-7 granted AND every dial set in
 F5's disfavour: **fails 9.79e4× at the global optimum (k=18), 1.76e7×
@@ -14677,7 +14677,7 @@ law, far weaker than KMT's strength.**
 the ②-halved floor + the landed exp-5 tower need **2^34 minimum /
 2^36 for ≥2× headroom** for the register's own inhabitability
 (REF-SAND's table, now the operative numbers); the KMT-port case
-needs ~2^74; the Ah h-dependent anchor (Eq26Compose:874, unconsumed)
+needs ~2^74; the Ah h-dependent anchor (Eq26Compose:863, unconsumed)
 is the structural alternative that may dissolve both — UNPRICED, one
 scoper away. (2) ⟦THE PORT⟧ — 8–18k, the demand now exact and
 generous, the three riders, the endpoint obligation per A-E2.
@@ -25152,7 +25152,7 @@ leaves precisely because it is assumed.
 
 ## 2026-09-09 hbEulerLog_tendsto — a RED-FIRST CAP-DOCSTRING STANDING ABOVE A LANDED THEOREM (h2c, Fable; found by the helm's signed non-author pass over the N7 route freeze v2.1)
 
-**The object.** `Salt/HB/CrownTheorem1.lean:3601-3603` — `theorem hbEulerLog_tendsto [NeZero q] {χ} {β₀ η} (hR : N9Regime q χ β₀ η)
+**The object.** `Salt/HB/CrownTheorem1.lean:3595-3597` — `theorem hbEulerLog_tendsto [NeZero q] {χ} {β₀ η} (hR : N9Regime q χ β₀ η)
 {z : ℝ} (hz : 3 ≤ z) : ∃ A, Tendsto (fun Y => hbEulerLog χ z Y) atTop (𝓝 A)` — is LANDED, sorry-free, and audits at
 `[propext, Classical.choice, Quot.sound]`. It is the ⟦CHAR-TRIO⟧ flag's **step 1** (`hlimP`, the ordered Euler log-product converges),
 discharged from the regime alone.
@@ -25593,7 +25593,7 @@ quantity to what is counted (W5). The negation then gets stronger (`not_fulcrum_
   07-15, `EHall` consumed at one line; `WindowPNT` discharged by `windowPNT_holds`). The remaining `∀A` binder of
   `HasLevel (3999/4000)` can collapse to one saving, but that is FORM only: `θ★ ≈ 1` stays EH in depth, as the file's own
   θ-caveat says.
-- The crown's twin-horn use of `siegel_theorem` (`Salt/HB/CrownTheorem1.lean:6627`): the wrong horn. Under `F` a Siegel zero
+- The crown's twin-horn use of `siegel_theorem` (`Salt/HB/CrownTheorem1.lean:6621`): the wrong horn. Under `F` a Siegel zero
   exists, so the fixed standoff that would replace Siegel is false there by construction.
 
 **Honest zeros (the trade has nothing to act on).** Maynard under `EH (1/2)` (BV, unconditional) · `TwinB_min` (already
@@ -25604,7 +25604,7 @@ Out of lane or already done: `N7Exit` (the live crown campaign; window and quali
 
 **Correction to a ledger line.** `docs/exploration/fulcrum-pass2.md` C1 calls `Fold.lean:167` the *sole* consumer of
 `siegel_theorem`. That was true for Siegel-Walfisz and is not true for the corpus: at `431c1887` there are three code
-consumers (`SW/Fold.lean:167`, `HB/CrownTheorem1.lean:6627`, `MR/PortAssembly.lean:1216`).
+consumers (`SW/Fold.lean:167`, `HB/CrownTheorem1.lean:6621`, `MR/PortAssembly.lean:1216`).
 
 **What survived (a proposal, not a flag).** Siegel-Walfisz reads Siegel at ONE site (`Fold.lean:167`,
 `ε = 1/(4C)`), and one fixed standoff `β ≤ 1 − c/log q` serves every `(A, C)`. A Siegel-free
