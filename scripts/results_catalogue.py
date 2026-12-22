@@ -591,7 +591,8 @@ def named_prop(ident: str, d, propdefs):
     return resolve(ident, d.ns, d.opens, propdefs) or (last if last in OPEN_CONSTS else None)
 
 
-BINDER_RE = re.compile(r"(?:∀ᶠ|∃ᶠ|∀ᵐ|∃!|∀|∃|\bfun\b|λ)\s*([^,=]*)")
+BINDER_RE = re.compile(r"(?:∀ᶠ|∃ᶠ|∀ᵐ|∃!|∀|∃|\bfun\b|λ|\blet\b|[∑∏⋃⋂⨆⨅∫Σ])\s*([^,=↦]*)")
+SET_RE = re.compile(r"\{\s*([\w']+)\s*(?:[:∈<≤][^|{}/]*)?(?:\||//)")      # `{x | …}`, `{x : T | …}`, `{x : T // …}`
 
 
 def shadowed(decls, propdefs) -> list:
@@ -604,7 +605,8 @@ def shadowed(decls, propdefs) -> list:
         bound = [x for _, ns, _ in parse_binders(d.stmt)[0] for x in ns] + [x for b in d.vars for x in b[1]]
         for m in BINDER_RE.finditer(d.stmt):
             bs, rest = parse_binders(m.group(1))
-            bound += [x for _, ns, _ in bs for x in ns] + re.split(r"[:∈≤≥<>]", rest)[0].split()
+            bound += [x for _, ns, _ in bs for x in ns] + re.split(r"[:∈≤≥<>]|\bin\b", rest)[0].split()
+        bound += SET_RE.findall(d.stmt)
         out += [(name, x) for x in dict.fromkeys(bound) if x in short and named_prop(x, d, propdefs)]
     return out
 
@@ -612,7 +614,8 @@ def shadowed(decls, propdefs) -> list:
 def shadow_line(shadows) -> str:
     """The LIMITS sentence of both pages about such names, with what stands in the corpus now."""
     return ("- **A bound name is not told from a proposition of the same name.** `∃ P : ℕ → Prop, P 3` would read as a statement "
-            "about a corpus proposition called `P`. Declarations that bind such a name now: %s."
+            "about a corpus proposition called `P`. Looked at: the binders of the statement and of the section variables it stands under, "
+            "quantifiers, `fun`, `let`, sums, products, unions and integrals, and `{x | …}`. Declarations that bind such a name now: %s."
             % (", ".join("`%s` (`%s`)" % s for s in shadows) or "none"))
 
 
@@ -796,11 +799,12 @@ class StalePremiseLine(Exception):
 def statement_hash(d) -> str:
     """12 hex digits of sha256 over the statement as this parser reads it, white space folded, after the section
     variables it uses (a moved `variable` moves the statement): those it names, through a dot too (`χ.LFunction`), and
-    those that the type of a used one names, to the end of the chain."""
+    those that the type of a used one names, to the end of the chain. An instance counts as used, with a name or without
+    one, when its type names a used variable: Lean takes it into the theorem then."""
     def names(text): return {x for t in IDENT_RE.findall(text) for x in (t, t.split(".")[0])}
     toks, used, more = names(d.stmt) | d.includes, [], True
     while more:
-        now = [b for b in d.vars if (any(n in toks for n in b[1]) if b[1] else b[0] == "[" and toks & set(IDENT_RE.findall(b[2])[1:]))]
+        now = [b for b in d.vars if any(n in toks for n in b[1]) or b[0] == "[" and toks & set(IDENT_RE.findall(b[2])[1:])]
         more, used = len(now) > len(used), now
         for b in used: toks |= names(b[2])
     text = " ".join([b[0] + (" ".join(b[1]) + " : " if b[1] else "") + b[2] + CLOSER.get(b[0], b[0]) for b in used] + [d.stmt])
@@ -1171,7 +1175,7 @@ variable (m : ℕ) (unused : ℝ)
 theorem prem_var (h : ∀ x : ℕ, x ≤ m) : True := trivial
 end
 section
-variable {r : ℕ} [NeZero r] (chi : Fin r → ℕ) (tag : Nat.Prime 3) [Fact (r ≤ 9)]
+variable {r : ℕ} [NeZero r] (chi : Fin r → ℕ) (tag : Nat.Prime 3) [Fact (r ≤ 9)] [hr : Fact (2 ≤ r)]
 include tag
 theorem prem_dot (h : ∀ x : ℕ, chi.toFun x ≤ 1) : True := trivial
 end
@@ -1218,7 +1222,7 @@ end Salt.Fx
         "Salt/Fx/Main.lean::prem_open\topen\t23a521a41036\tan | open one",
         "Salt/Fx/Main.lean::prem_unp\tunproved\t7fc359afd6f4\tan unproved one",
         "Salt/Fx/Main.lean::prem_var\topen\tf49899d5a7d9\tone over a section variable",
-        "Salt/Fx/Main.lean::prem_dot\topen\t4fcc543128a7\tone over variables that it uses through a dot, a type, an instance and an include",
+        "Salt/Fx/Main.lean::prem_dot\topen\t2616b2a0d20d\tone over variables that it uses through a dot, a type, an instance and an include",
         "Salt/Fx/Main.lean::prem_bare\topen\tba90185cf539\tnot audited")),
 }
 EXPECT = {
@@ -1359,6 +1363,15 @@ SHADOWS = [
     ("theorem s (n : ℕ) (f : ℕ → ℕ) : ∃ g : ℕ → ℕ, g n = f n := sorry", []),
     ("theorem s (h : ∀ n : ℕ, SWHyp n) : ∃ m, SWHyp m := sorry", []),                          # named, not bound
     ("variable (SWHyp : ℕ → Prop)\ntheorem s (h : SWHyp 3) : True := trivial", ["SWHyp"]),
+    ("theorem s : ∃ f : ℕ → Prop, f = fun n ↦ SWHyp n := sorry", []),
+    ("theorem s : ∃ f : ℕ → Prop, f = fun SWHyp ↦ SWHyp = 3 := sorry", ["SWHyp"]),
+    ("theorem s : {SWHyp : ℕ → Prop | SWHyp 3}.Nonempty := sorry", ["SWHyp"]),
+    ("theorem s : {n : ℕ | SWHyp n}.Nonempty := sorry", []),
+    ("theorem s : Nonempty {SWHyp : ℕ → Prop // SWHyp 3} := sorry", ["SWHyp"]),
+    ("theorem s : (let SWHyp := fun n : ℕ => n = n; SWHyp 3) := sorry", ["SWHyp"]),
+    ("theorem s : ∑ SWHyp ∈ Finset.range 3, SWHyp = 3 := sorry", ["SWHyp"]),
+    ("theorem s : (Σ SWHyp : ℕ, Fin SWHyp) = PUnit := sorry", ["SWHyp"]),
+    ("theorem s : ∀ᶠ n in SWHyp 3, n = n := sorry", []),                                      # the filter is named, not bound
 ]
 
 
@@ -1488,6 +1501,7 @@ MUTANTS = [
     ("PREMISE stale: the variable it uses through a dot moved", "Salt/Fx/Main.lean", "(chi : Fin r → ℕ)", "(chi : Fin r → ℤ)"),
     ("PREMISE stale: a variable that only another one's type uses", "Salt/Fx/Main.lean", "variable {r : ℕ}", "variable {r : ℤ}"),
     ("PREMISE stale: an instance over that variable", "Salt/Fx/Main.lean", "[NeZero r]", "[NeOne r]"),
+    ("PREMISE stale: a NAMED instance over that variable", "Salt/Fx/Main.lean", "[hr : Fact (2 ≤ r)]", "[hr : Fact (3 ≤ r)]"),
     ("PREMISE stale: an included variable that nothing names", "Salt/Fx/Main.lean", "(tag : Nat.Prime 3)", "(tag : Nat.Prime 5)"),
     ("PREMISE list: a blank column, on a line that is right otherwise", PREMISES, "ba90185cf539\tnot audited\n", "ba90185cf539\t \n"),
     ("PREMISE stale: the declaration renamed", "Salt/Fx/Main.lean", "theorem prem_bare", "theorem prem_bald"),

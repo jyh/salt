@@ -70,6 +70,22 @@ def neg_inner(s: str):
 def flip(p): return NEG if p == POS else POS
 
 
+def cut_arrows(t: str) -> list:
+    """t cut at its depth-0 arrows, one below a quantifier too, but not where a depth-0 `↔` stands in the same scope:
+    `∃ c, A c ↔ B c → C c` is `∃ c, (A c ↔ (B c → C c))`, one part.
+    LIMIT, on the page: an arrow in the type of a bound function is cut too, `∃ F : ℕ → ℝ, P F`."""
+    if len(rc.split_scoped(t, "↔")) > 1: return [t]
+    parts = rc.split_scoped(t, "→")
+    if len(parts) > 1: return parts[:-1] + cut_arrows(parts[-1])
+    q = rc.find_top(t, lambda s, i: s[i] in "∀∃λ" or (s.startswith("fun ", i) and not re.match(r"[\w'.]", s[i - 1:i] or " ")))
+    c = rc.find_top(t, lambda s, i: i > q and (s[i] in ",↦" or s.startswith("=>", i))) if q >= 0 else -1
+    if c < 0: return [t]
+    c += 2 if t.startswith("=>", c) else 1
+    head = [p.strip() for p in rc.split_top(t[:c], "→")]
+    parts = cut_arrows(t[c:].strip())
+    return head[:-1] + [head[-1] + " " + parts[0]] + parts[1:]
+
+
 def cut_parts(t: str) -> list:
     """`rc.arrow_parts` (a `↔` is not cut) with every other depth-0 arrow cut, one below a quantifier too: `∃ c, 0 < c ∧ ∀ x, A x → ¬ P x` gives
     the premise `… A x` and the conclusion `¬ P x`. The page needs both; its LIMITS say what the cut gets wrong."""
@@ -77,8 +93,7 @@ def cut_parts(t: str) -> list:
     q = rc.quantified(t)
     if q and q[0] == "∀":
         return [typ for _, _, typ in rc.parse_binders(q[1])[0] if typ] + cut_parts(q[2])
-    if len(rc.split_scoped(t, "↔")) > 1: return [t]
-    parts = [p.strip() for p in rc.split_top(t, "→")]
+    parts = cut_arrows(t)
     return parts[:-1] + cut_parts(parts[-1]) if len(parts) > 1 else [t]
 
 
@@ -281,7 +296,9 @@ def render(B, base: str, digest: str) -> str:
     A("- **For consumers and ¬F-producers, arrows under an `∃` are split without regard to the scope of a quantifier:** a conclusion `∃ c, 0 < c ∧ ∀ x, A x → ¬ P x` "
       "is cut at its depth-0 `→`, so `A` counts as a premise (of the inner `∀`, which it is) and `¬ P` as the "
       "conclusion. Such a ¬F-producer is `conditional` whenever `A` is a corpus Prop, though the result proves the "
-      "`∃` outright.")
+      "`∃` outright. An arrow in the type of a bound function (`∃ F : ℕ → ℝ, …`) is cut too, and is no premise: 50 "
+      "statements on 2026-12-22. An arrow under `¬` counts as well: "
+      "`¬ ∀ w, P w → Q w` puts P among the ¬F-consumed, and it assumes no `¬ P`. An arrow beside a `↔` is not cut.")
     A("- **`engine` occurrences** are premises of a hypothesised implication (`hEngine : P → Q`), recorded at the "
       "binder's polarity. Nested implications deeper than one level are walked with the same rule and are "
       "imprecise (the polarity of `((P → Q) → R)` is not flipped).")
@@ -549,8 +566,24 @@ MUTANTS = [
 ]
 
 
+# this page cuts below a quantifier too: (type, its parts)
+CUTS = [
+    ("∃ c, A c → B c", ["∃ c, A c", "B c"]),
+    ("∃ c, 0 < c ∧ ∀ x, A x → ¬ P x", ["∃ c, 0 < c ∧ ∀ x, A x", "¬ P x"]),
+    ("∃ c, A c ↔ B c → ¬ P c", ["∃ c, A c ↔ B c → ¬ P c"]),                                 # A c ↔ (B c → ¬ P c)
+    ("0 < c ∧ ∃ x, A x → B x ↔ C x", ["0 < c ∧ ∃ x, A x → B x ↔ C x"]),
+    ("∃ c, A c → ∀ᶠ x in f, B x ↔ C x → D x", ["∃ c, A c", "∀ᶠ x in f, B x ↔ C x → D x"]),    # the first arrow is outside the ↔
+    ("f = fun n => A n → B n", ["f = fun n => A n", "B n"]),
+    ("∃ F : ℕ → ℕ, P F → Q F", ["∃ F : ℕ", "ℕ, P F", "Q F"]),                               # the LIMIT, pinned: `ℕ → ℕ` is a type
+]
+
+
+def check_cuts() -> list:
+    return ["%r is cut into %r, want %r" % (t, cut_parts(t), want) for t, want in CUTS if cut_parts(t) != want]
+
+
 def self_test() -> int:
-    errs = check_fixture(dict(FIXTURE)) + rc.check_arrows(cut_parts)
+    errs = check_fixture(dict(FIXTURE)) + rc.check_arrows(cut_parts) + check_cuts()
     if errs:
         print("SELF-TEST FAIL (clean fixture):"); [print("  " + e) for e in errs]; return 1
     print("clean fixture: %d Props + %d kind cells as expected" % (len(EXPECT), len(EXPECT_KINDS)))
