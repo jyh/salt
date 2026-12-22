@@ -920,7 +920,7 @@ grade symbol swapped.
 
 `M4ArithPage.m4_chiSummedFreeRowBig_of_doorGradeGated` — the socket wire re-quantified over
 `SocketBase` — now has its `_gk` sibling `m4_chiSummedFreeRowBig_of_doorGradeGated_gk` landed
-in `M4ArithWire`, and `m4_chiSummedFreeRow_of_doorArithRho_gk` calls it directly. -/
+in `M4ArithPage`, and `m4_chiSummedFreeRow_of_doorArithRho_gk` calls it directly. -/
 
 set_option linter.unusedVariables false in
 /-- `doorGrade_summand2_priced_rho` (:308), at the lever.  `a2Level1 M` is LEVEL 1, so the
