@@ -699,7 +699,7 @@ CONTROLS = (("Salt.MR.FlatDoorAllGradesW", "DISCHARGED"), ("Salt.MR.MRTDoorAllGr
             ("TwinPrimeConjecture", "GUARDED"), ("Salt.MR.MmuChiRate", "DISCHARGED"),
             ("Salt.MR.DoorBaseFrame", "FRAME"), ("Salt.MR.DoorArithFrameRho_L", "FRAME"),
             ("Salt.MR.CofactorSocket", "OPEN"), ("Salt.Fulcrum.FulcrumQualityMin", "OPEN"),
-            ("Salt.MR.ShortIntervalDatum", SOME))
+            ("Salt.MR.ShortIntervalDatum", "GUARDED"), ("Salt.MR.S16CofactorSupply_L_gk", SOME))
 
 
 def render(B, base: str, digest: str) -> tuple[str, str]:
