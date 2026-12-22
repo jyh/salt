@@ -43,6 +43,8 @@ and one regime R (one x, one ω, one ε) such that, if `MRTUniformity R δ` hold
 `R.Hlo`, under the weaker hypothesis `MRTUniformityXi` (`mrtUniformity_implies_xi`, MRTDoor.lean:121). Neither
 states the logarithmic two-point Chowla statement (the limit as x → ∞, which is Tao's theorem), and the hypothesis
 is assumed at the constructed regime, not proved.
+**Added 2026-12-18:** cite the head version. `log_chowla_two_door_only` chooses δ₀ together with R, and at every regime
+the hypothesis is false for small δ, so that statement holds whatever its conclusion says (F49).
 **Added 2026-10-21:** a later declaration, `logChowla2_v7_rated`
 (Salt/MR/V7Rated.lean:896, landed 2026-08-30, in MR/All.lean's `#audit_axioms` list, no `sorry`), proves the same
 window inequality **with no hypothesis**: for every floor `A₀`, at an opaque ε ≥ 1/500 (which the statement lets
@@ -1018,3 +1020,24 @@ C⁽¹⁾, and with it C⋆, is computable in principle but is not a stated numb
 that only the 2/c₀ arm is a numeral; "explicit" said more. C⋆ is not a Lean constant (:1155), and Theorem thm:dich
 is stated for every C > 0 (:544–545). Not affected: :154, :196–197 and :486, which call C⋆ "fixed"; Remark rem:arms;
 and every Lean name.)
+
+**F49. :845–851, Theorem thm:spine [C1], and F17's corrected text**. The theorem's first sentence, as F17 corrects it:
+```text
+There exist $\delta_0 > 0$ and a regime $R$ [...] such that, if $\mathrm{MRTUniformity}\,R\,\delta$ holds for some
+$0 < \delta \le \delta_0$, then [the window bound at $R$].
+```
+
+Corrected: the theorem is its head version, and the first sentence is dropped.
+```text
+There exist $\varepsilon > 0$ and $\delta_0 > 0$ such that above every prescribed floor there is a regime $R$ with
+margin $\varepsilon$ at which $\mathrm{MRTUniformityXi}\,R\,\delta$, for any $0 < \delta \le \delta_0$, implies
+$\bigl|\sum_{x/\omega < n \le x} \lambda(n)\lambda(n+1)/n\bigr| \le \varepsilon\log\omega$.
+```
+
+(Read 2026-12-18 at salt main `6aeaa349`. **What is proved:** `log_chowla_two_budget_head` (SpineFinal.lean:751), the head version
+above, where ε and δ₀ are fixed before the floor and the regime; and, since 2026-08-30, `logChowla2_v7_rated`, the same
+window bound with no hypothesis (this page's C1). **What the first sentence does not carry:** it is
+`log_chowla_two_door_only` (SpineFinal.lean:950), which chooses δ₀ together with R. At every regime the uniformity at δ
+forces δ ≥ 1/(H₋ + 1), because a window of odd length sums to an odd number of ±1 terms; so a δ₀ below that makes the
+hypothesis false and the sentence holds whatever the bound says. The theorem is true and its proof is not at fault. The
+argument does not apply to the head version. Not affected: every Lean name.)
