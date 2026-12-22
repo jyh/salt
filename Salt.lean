@@ -56,6 +56,8 @@ import Salt.MR.FreeWitnessesGrade
 import Salt.MR.FreeWitnessesMoment
 import Salt.Chen.FreeWitnessesW
 import Salt.Maynard.FreeWitnessesS2
+import Salt.Maynard.FreeWitnessesRel
+import Salt.MR.FreeWitnessesFibre
 import Salt.MR.T0RegisterEmpty
 import Salt.MR.SievedDoorSqLW
 import Salt.MR.DoorFuseFrameKill
