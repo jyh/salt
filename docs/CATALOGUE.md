@@ -1,30 +1,30 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `e4723176` · source digest `780e37cfd51cf799` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `0b1e3b1e` · source digest `ae75ca4edd193cb3` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
 | ledgers read | ledgers with audit commands | names parsed | distinct names | resolved | unresolved | audited in 2+ ledgers | repeat mentions folded |
 |---|---|---|---|---|---|---|---|
-| 27 | 25 | 9221 | 9166 | 9164 | 2 | 0 | 55 |
+| 27 | 25 | 9213 | 9158 | 9156 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 24917 · corpus Prop-valued names (the hypothesis universe): 704.
+Declarations indexed across the tree: 24907 · corpus Prop-valued names (the hypothesis universe): 704.
 
-Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 46 (no-named-hypothesis 44, conditional 2).
+Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 46 (no-hypothesis-found 44, conditional 2).
 
 ## KIND × OBJECT (counts; a name with several objects counts once in each object column)
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| no-named-hypothesis | 6817 | 296 | 2096 | 4648 | 376 | 425 | 43 |
+| no-hypothesis-found | 6809 | 296 | 2095 | 4640 | 376 | 425 | 43 |
 | conditional | 1658 | 26 | 215 | 1425 | 103 | 24 | 27 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 477 | 0 | 69 | 366 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| **all** | 9166 | 322 | 2385 | 6638 | 539 | 466 | 71 |
+| **all** | 9158 | 322 | 2384 | 6630 | 539 | 466 | 71 |
 
-**`no-named-hypothesis` does not mean unconditional.** It says that no binder NAMES a proposition of this corpus or an open conjecture of mathlib. A premise written out in full does not count, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. Read the statement. Earlier versions of this page called this kind `unconditional`.
+**`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: it found no proposition of this corpus, and no `RiemannHypothesis`, at the HEAD of a binder or of a premise at the top of the conclusion. It does not see one that stands under `∃`, `∀ᶠ` or `↔`, one that is only the premise of a binder (`(h : ∀ s t, P s t → …)`), or one assumed deeper inside the conclusion (`∃ R, … ∧ (P R → goal)`). So some results listed here do assume a named proposition: `Salt.MR.logChowla2_ineffective_v2` assumes `S16CofactorSupply_L_gk` and `S16BaseScaleCap96_L_gk` in the last clause of its conclusion. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. Read the statement. Earlier versions of this page called this kind `unconditional`.
 
 ## LIMITS — read these beside every count above
 
@@ -34,7 +34,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 - **Mixed data+Prop bundles are DATA.** A corpus structure carrying both data and Prop fields (e.g. `ChowlaRegime`, `HBForms`, `TruncSieve`) is not Prop-valued, so a binder of that type does NOT make a result conditional — the constraints inside a regime bundle are invisible to this column.
 - **The infrastructure split for theorems is a HEURISTIC:** a theorem/lemma whose conclusion is `=`/`↔` and whose proof is `rfl`, `Iff.rfl`, `Eq.refl …`, `by rfl`, `by unfold …`, `by delta …` or `by exact rfl`. Every other identity lemma is classed by its binders.
 - **A `def` whose type is a proposition** (not `Prop` itself) is classed as a theorem, by its binders.
-- **A `·free-constant` suffix after a name is O114's baseline, read as data, not this parser's reading.** A name whose path and written name are a line of `scripts/free_constants_baseline.tsv` carries the suffix of its class (`free`: `·free-constant`, `unread`: `·free-constant-unread`): its real constant is chosen after its variables, so `no-named-hypothesis` says it has no hypothesis bundle and does NOT say its bound has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's other classes (`positivity`, `probe`, `ordinary`) are not marked. DISPLAY ONLY: the KIND, the section a name is listed in and every count on this page are unchanged. A baselined theorem that is not audited is not on this page; `docs/METHODS-CATALOGUE.md` lists every marked line.
+- **A `·free-constant` suffix after a name is O114's baseline, read as data, not this parser's reading.** A name whose path and written name are a line of `scripts/free_constants_baseline.tsv` carries the suffix of its class (`free`: `·free-constant`, `unread`: `·free-constant-unread`): its real constant is chosen after its variables, so `no-hypothesis-found` says that no hypothesis bundle was found and does NOT say its bound has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's other classes (`positivity`, `probe`, `ordinary`) are not marked. DISPLAY ONLY: the KIND, the section a name is listed in and every count on this page are unchanged. A baselined theorem that is not audited is not on this page; `docs/METHODS-CATALOGUE.md` lists every marked line.
 - **The object map is a CHOICE**, reproduced verbatim below. `characters` includes multiplicative twists (`liouville`, `moebius`); symbol tags are plain substrings of the statement.
 
 <details><summary>Object map (data in the script)</summary>
@@ -497,7 +497,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `¬Salt.MR.WindowSmooth` | 1 |
 | `¬Salt.Parity.Completion` | 1 |
 
-## no-named-hypothesis (6817)
+## no-hypothesis-found (6809)
 
 | name | file:line | objects |
 |---|---|---|
@@ -3105,26 +3105,23 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.band_floor_M0_vk` | Salt/MR/FarL2.lean:628 | characters |
 | `Salt.MR.box_floor_M0` | Salt/MR/FarL2.lean:672 | characters |
 | `Salt.MR.windowSum_l2_mvt` | Salt/MR/FarL2.lean:813 | characters |
-| `Salt.MR.continuous_windowSum_sq` | Salt/MR/FarL2.lean:852 | characters |
-| `Salt.MR.integrableOn_windowSum_sq_div_sq` | Salt/MR/FarL2.lean:864 | characters |
-| `Salt.MR.crossKerFar_le_weighted_l2` | Salt/MR/FarL2.lean:900 | characters |
-| `Salt.MR.box_floor_M0_liouChi` | Salt/MR/FarL2.lean:1001 | characters |
-| `Salt.MR.box_floor_M0_pieceDatum` | Salt/MR/FarL2.lean:1023 | characters |
-| `Salt.MR.box_floor_clears_gate_45` | Salt/MR/FarL2.lean:1050 | characters |
+| `Salt.MR.crossKerFar_le_weighted_l2` | Salt/MR/FarL2.lean:868 | characters |
+| `Salt.MR.box_floor_M0_liouChi` | Salt/MR/FarL2.lean:973 | characters |
+| `Salt.MR.box_floor_M0_pieceDatum` | Salt/MR/FarL2.lean:995 | characters |
+| `Salt.MR.box_floor_clears_gate_45` | Salt/MR/FarL2.lean:1022 | characters |
 | `Salt.MR.dpoly_eq_sum_blocks` | Salt/MR/FarL2Dyadic.lean:161 | characters |
 | `Salt.MR.dpoly_block_l2_mvt` | Salt/MR/FarL2Dyadic.lean:221 | characters |
 | `Salt.MR.far_weight_le_of_linear_growth` | Salt/MR/FarL2Dyadic.lean:403 | characters |
-| `Salt.MR.windowSum_l2_block_mvt` | Salt/MR/FarL2Dyadic.lean:464 | characters |
-| `Salt.MR.winL2Tail_dyadic_le` | Salt/MR/FarL2Dyadic.lean:525 | characters |
-| `Salt.MR.farL2_grade_clears_gate` | Salt/MR/FarL2Dyadic.lean:560 | characters |
-| `Salt.MR.crossKerFar_polylog` | Salt/MR/FarL2Dyadic.lean:602 | characters |
-| `Salt.MR.winL2Coeff_norm_antitone` | Salt/MR/FarL2Dyadic.lean:625 | characters |
-| `Salt.MR.winL2Mass_antitone` | Salt/MR/FarL2Dyadic.lean:641 | characters |
-| `Salt.MR.winL2Price_antitone` | Salt/MR/FarL2Dyadic.lean:652 | characters |
-| `Salt.MR.farL2Grade_antitone` | Salt/MR/FarL2Dyadic.lean:662 | characters |
-| `Salt.MR.crossKerFar_polylog_uniform` | Salt/MR/FarL2Dyadic.lean:691 | characters |
-| `Salt.MR.joint_cs_trunc_polylog_witness` | Salt/MR/FarL2Dyadic.lean:927 | characters |
-| `Salt.MR.dilated_scale_grade_polylog_witness` | Salt/MR/FarL2Dyadic.lean:966 | characters |
+| `Salt.MR.continuous_windowSum_sq` | Salt/MR/FarL2Dyadic.lean:461 | characters |
+| `Salt.MR.windowSum_l2_block_mvt` | Salt/MR/FarL2Dyadic.lean:473 | characters |
+| `Salt.MR.winL2Tail_dyadic_le` | Salt/MR/FarL2Dyadic.lean:533 | characters |
+| `Salt.MR.farL2_grade_clears_gate` | Salt/MR/FarL2Dyadic.lean:570 | characters |
+| `Salt.MR.crossKerFar_polylog` | Salt/MR/FarL2Dyadic.lean:614 | characters |
+| `Salt.MR.winL2Coeff_norm_antitone` | Salt/MR/FarL2Dyadic.lean:643 | characters |
+| `Salt.MR.winL2Mass_antitone` | Salt/MR/FarL2Dyadic.lean:659 | characters |
+| `Salt.MR.winL2Price_antitone` | Salt/MR/FarL2Dyadic.lean:670 | characters |
+| `Salt.MR.farL2Grade_antitone` | Salt/MR/FarL2Dyadic.lean:680 | characters |
+| `Salt.MR.crossKerFar_polylog_uniform` | Salt/MR/FarL2Dyadic.lean:713 | characters |
 | `Salt.MR.Tstar_mono` | Salt/MR/FarStar.lean:176 | characters |
 | `Salt.MR.far_kernel_bound_star` | Salt/MR/FarStar.lean:219 | characters |
 | `Salt.MR.far_kfar_star_le` | Salt/MR/FarStar.lean:271 | characters |
@@ -4363,10 +4360,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.lam_eq_lamCoeff_of_prime` | Salt/MR/MRTPort.lean:243 | characters |
 | `Salt.MR.pretDistSq_lam_eq_lamCoeff` | Salt/MR/MRTPort.lean:255 | characters |
 | `Salt.MR.mrtCompMultDatum_lamCoeff` | Salt/MR/MRTPort.lean:301 | characters |
-| `Salt.MR.capFreeFloor_lamChi_eventually` | Salt/MR/MRTPort.lean:376 | characters |
-| `Salt.MR.mrtQuality_lamCoeff_ge` | Salt/MR/MRTPort.lean:410 | characters |
-| `Salt.MR.mrtQuality_lamCoeff_le_exp` | Salt/MR/MRTPort.lean:421 | characters |
-| `Salt.MR.W_first_arm` | Salt/MR/MRTPort.lean:473 | characters |
+| `Salt.MR.W_first_arm` | Salt/MR/MRTPort.lean:398 | characters |
 | `Salt.MR.lamCoeff_mul_coprime` | Salt/MR/MRTPortA1.lean:72 | characters |
 | `Salt.MR.mul_exp_neg_le_two_div` | Salt/MR/MRTPortA1Tail.lean:39 | characters |
 | `Salt.MR.mrtA1_rhs_tail_le` | Salt/MR/MRTPortA1Tail.lean:52 | characters |
@@ -5774,10 +5768,8 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.densSieve_tail_le` | Salt/MR/TypicalDensity.lean:679 | sieves, characters |
 | `Salt.MR.densGate_of_sqrt` | Salt/MR/TypicalDensity.lean:882 | characters |
 | `Salt.MR.typical_density_le` | Salt/MR/TypicalDensity.lean:906 | characters |
-| `Salt.MR.densSieve_boundingSum_ge_sqrt` | Salt/MR/TypicalDensity.lean:975 | sieves, characters |
-| `Salt.MR.typical_density_le_sqrt` | Salt/MR/TypicalDensity.lean:1011 | characters |
-| `Salt.MR.typical_density_union_le` | Salt/MR/TypicalDensity.lean:1075 | characters |
-| `Salt.MR.blockOmega_eq_zero_iff_coprime_bandProd` | Salt/MR/TypicalDensity.lean:1167 | characters |
+| `Salt.MR.typical_density_union_le` | Salt/MR/TypicalDensity.lean:1006 | characters |
+| `Salt.MR.blockOmega_eq_zero_iff_coprime_bandProd` | Salt/MR/TypicalDensity.lean:1098 | characters |
 | `Salt.MR.coprime_bandProd_of_blockOmega_zero` | Salt/MR/TypicalPrice.lean:99 | characters |
 | `Salt.MR.blockfree_sum_le` | Salt/MR/TypicalPrice.lean:124 | characters |
 | `Salt.MR.ramP2mass_win_le` | Salt/MR/TypicalPrice.lean:371 | characters |
@@ -7691,8 +7683,8 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.hRHS_socket_of_far` | Salt/MR/FarClose.lean:443 | characters | `Salt.MR.ShortIntervalDatum`, `Salt.MR.JointIntegrableAt` |
 | `Salt.MR.ball_sup_closed` | Salt/MR/FarClose.lean:495 | characters | `Salt.MR.ShortIntervalDatum`, `Salt.MR.JointIntegrableAt` |
 | `Salt.MR.plog_floor_nonreal` | Salt/MR/FarL2.lean:330 | characters | `Salt.MR.VkTwistUB` |
-| `Salt.MR.joint_cs_trunc_polylog` | Salt/MR/FarL2Dyadic.lean:780 | characters | `Salt.MR.JointIntegrableAtC` |
-| `Salt.MR.dilated_scale_grade_polylog` | Salt/MR/FarL2Dyadic.lean:835 | characters | `Salt.MR.ShortIntervalDatum` |
+| `Salt.MR.joint_cs_trunc_polylog` | Salt/MR/FarL2Dyadic.lean:803 | characters | `Salt.MR.JointIntegrableAtC` |
+| `Salt.MR.dilated_scale_grade_polylog` | Salt/MR/FarL2Dyadic.lean:862 | characters | `Salt.MR.ShortIntervalDatum` |
 | `Salt.MR.rhs_grade_at_scale_closed_star` | Salt/MR/FarStar.lean:613 | characters | `Salt.MR.ShortIntervalDatum`, `Salt.MR.JointIntegrableAt` |
 | `Salt.MR.hRHS_socket_star` | Salt/MR/FarStar.lean:653 | characters | `Salt.MR.ShortIntervalDatum`, `Salt.MR.JointIntegrableAt` |
 | `Salt.MR.ball_sup_closed_star_uniform` | Salt/MR/FarStar.lean:708 | characters | `Salt.MR.ShortIntervalDatum`, `Salt.MR.JointIntegrableAt` |
@@ -8189,7 +8181,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.sum_bigXi_norm_windowExpSum_sq_le_parseval` | Salt/MR/M4Window.lean:510 | sieves, characters, exponential sums | `Salt.MR.NearRatTight` |
 | `Salt.MR.mrtUniformityXiL2_of_absWindowSqBound` | Salt/MR/M4Window.lean:606 | sieves, characters | `Salt.MR.NearRatTight` |
 | `Salt.MR.mrtQuality_lower_of_capFreeFloor` | Salt/MR/MRTPort.lean:350 | characters | `Salt.MR.CapFreeFloor` |
-| `Salt.MR.door_contradiction_with_headroom_and_tower` | Salt/MR/MRTPort.lean:546 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGateSplit`, `Salt.MR.M4SievedDoorSq` |
+| `Salt.MR.door_contradiction_with_headroom_and_tower` | Salt/MR/MRTPort.lean:471 | sieves, characters | `Salt.MR.M4DoorGates`, `Salt.MR.M4GradeGateSplit`, `Salt.MR.M4SievedDoorSq` |
 | `Salt.MR.mrtThmA1_at_lamCoeff` | Salt/MR/MRTPortA1.lean:91 | characters | `Salt.MR.MRTThmA1` |
 | `Salt.MR.mrtA1_lamCoeff_le_const` | Salt/MR/MRTPortA1Const.lean:77 | characters | `Salt.MR.MRTThmA1` |
 | `Salt.MR.m4_doorSq_of_rowMeanSqLam` | Salt/MR/MRTPortRowLam.lean:68 | characters | `Salt.MR.M4RowMeanSqLam`, `Salt.MR.NearRatTight` |
@@ -9402,16 +9394,16 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines o
 | `Salt.MR.winL2Mass` | Salt/MR/FarL2.lean:780 | characters |
 | `Salt.MR.winL2Coeff_l2_eq` | Salt/MR/FarL2.lean:792 | characters |
 | `Salt.MR.winL2Tail` | Salt/MR/FarL2.lean:832 | characters |
-| `Salt.MR.boxM0_add_debit` | Salt/MR/FarL2.lean:994 | characters |
+| `Salt.MR.boxM0_add_debit` | Salt/MR/FarL2.lean:966 | characters |
 | `Salt.MR.blockCoeff` | Salt/MR/FarL2Dyadic.lean:107 | characters |
 | `Salt.MR.dpoly_block_eq` | Salt/MR/FarL2Dyadic.lean:127 | characters |
 | `Salt.MR.dpolyBlockMass` | Salt/MR/FarL2Dyadic.lean:177 | characters |
 | `Salt.MR.blockCoeff_l2_eq` | Salt/MR/FarL2Dyadic.lean:186 | characters |
 | `Salt.MR.sum_dpolyBlockMass_eq` | Salt/MR/FarL2Dyadic.lean:441 | characters |
 | `Salt.MR.winL2Price` | Salt/MR/FarL2Dyadic.lean:450 | characters |
-| `Salt.MR.farL2Grade` | Salt/MR/FarL2Dyadic.lean:496 | characters |
-| `Salt.MR.farL2Threshold` | Salt/MR/FarL2Dyadic.lean:554 | characters |
-| `Salt.MR.farKfarPolylog` | Salt/MR/FarL2Dyadic.lean:817 | characters |
+| `Salt.MR.farL2Grade` | Salt/MR/FarL2Dyadic.lean:505 | characters |
+| `Salt.MR.farL2Threshold` | Salt/MR/FarL2Dyadic.lean:564 | characters |
+| `Salt.MR.farKfarPolylog` | Salt/MR/FarL2Dyadic.lean:844 | characters |
 | `Salt.MR.xCeilGateAt_fifty` | Salt/MR/FlatDoorEpsRung2.lean:2835 | characters |
 | `Salt.MR.xCeilRiderAt_fifty` | Salt/MR/FlatDoorEpsRung2.lean:2839 | characters |
 | `Salt.MR.xCeilRiderStrictAt_fifty` | Salt/MR/FlatDoorEpsRung2.lean:2843 | characters |
