@@ -45,7 +45,7 @@ named hypothesis `hTbound` — the analytic bound on the Buchstab tail
 `hTbound` into C1c″'s `hmain_upper`/`hmain_lower`, yielding BJS Theorem 6 (5)/(6) modulo
 only the per-level Lemma-11 hypothesis and the τ-close.
 
-## The piece deferred here (since: `hlevel_w_upper`/`hlevel_w_lower` (`WindowedStep`) → `bjs_theorem6_sharpB_final_upper`/`_lower`, `SharpClose`; flags.md)
+## The piece deferred here (since: `hlevel_w_upper`, `hlevel_w_lower`, `WindowedStep`; flags.md)
 
 The general-`n` per-level bound `hlevel` (the chain-to-integral recursion `Tₙ =
 Σ_p ν(p)T_{n−1}(D/p,p)` of BJS (34), needing a *restricted sieve below p*) remains a

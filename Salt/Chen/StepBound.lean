@@ -51,7 +51,7 @@ consumes.
   `hstep` (BJS (34)–(38), still a named hypothesis — see the flag on the σ/z architecture),
   the parametric τ-close `htau`, and the hypothesis-(4) family.
 
-## The piece deferred here (since: `stepHypW_holds` (`WindowedStep`) / `stepHypWPC_sharpB` (`SharpClose`); flags.md)
+## The piece deferred here (since: `stepHypW_holds`, `WindowedStep`; flags.md)
 
 `hstep` — the discrete-to-integral partial summation (BJS (35)–(38)) — remains the one named
 hypothesis.  The obstruction is architectural: `Peeling`'s `σ : BoundingSieve → ℕ → ℝ`

@@ -414,7 +414,7 @@ on the high-frequency half `N ≤ u` (`u ≥ 1`): the socket's honest-log RHS ho
 with `Cvdc = 137`, from the second-derivative tiles alone (no LITT-COVER).  Together
 with `halasz_socket_small` (`|u| ≤ 1`) and `halasz_socket_large` (`|u| ≥ N²`) this
 closes the entire `|u| ≥ N` regime; the mixed low band `1 ≤ u < N` (which adds the
-geometric Kušmin sum) is `halasz_socketEr_low` (`eR` form) → `halasz_socket_pos`/`halasz_socket` (`exp` form), below. -/
+geometric Kušmin sum) is `halasz_socketEr_low`, below; every `u` at once is `halasz_socket`. -/
 theorem halasz_socket_midHigh (N : ℕ) (u : ℝ)
     (hN1 : 1 ≤ N) (hu1 : 1 ≤ u) (hNu : (N : ℝ) ≤ u) :
     ‖∑ n ∈ Finset.Icc 1 N, Complex.exp (Complex.I * (u : ℂ) * (Real.log (n : ℝ) : ℂ))‖

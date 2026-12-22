@@ -25,7 +25,7 @@ that the terminal `gold_hBVblocksW_discharge'` (`PDiag.lean:511`) names in its `
   `hprice`-slot LHS, bounded by `2×` the single-cutoff tail.  This is the LIVE-LOW branch value the
   piecewise `Btail` of `gold_hSum_geo`'s `htail` slot consumes.
 
-## Residual (flagged here) — the full terminal wiring (since: `gold_hBVblocksW_at_op_closed`, `Asm3`)
+## Residual (flagged here) — the terminal wiring (since: `gold_hBVblocksW_at_op_closed`, `Asm3`)
 
 The full terminal `gold_hBVblocksW_at_op` (item 3) — the piecewise `hprice`/`hSum` composition
 (`gold_box_hprice_op` on DEAD/LIVE-HIGH + this bridge on LIVE-LOW), the `htail` margin close (the

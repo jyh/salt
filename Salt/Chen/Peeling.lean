@@ -48,7 +48,7 @@ reduces the depth-`(n+1)` Buchstab term to depth-`n` terms of a *restricted siev
   `hTbound_*_of_levels`, the assembled BJS Theorem 6 (5)/(6)) modulo the two named
   hypotheses `hbase` and `hstep`.
 
-## The piece deferred here (since: `stepHypWPC_sharpB` (`SharpClose`), via `hf_sharp_of_window` + `hh_sharp_flat`/`hh_sharp_ge2`; flags.md)
+## The piece deferred here (since: `stepHypWPC_sharpB`, `SharpClose`; flags.md)
 
 The per-step comparison `hstep` — BJS's (35)–(38) partial-summation bound turning the
 head-sum `Σ_p ν(p)·V(p)·fₙ(log(D/p)/log p)` into the integral `V(z)·fₙ₊₁(s)` via

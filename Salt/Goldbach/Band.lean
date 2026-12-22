@@ -14,7 +14,7 @@ block identification (`Salt/Goldbach/SwitchBV.lean` — `goldBlockHonestDiscW`,
 `gold_hBVblocksW_of_generalBV`) and the A₃ main-term discharge; its terminal target is the
 Goldbach mirror of `Salt.Chen.hBVblocksW_discharge'` (`Salt/Chen/PDiag.lean:682`).
 
-## SCOPE FINDING (flags.md, G-BAND; the re-cut landed since: `gold_hBVblocksW_final` (`Asm2`), `gold_hBVblocksW_at_op_closed` (`Asm3`))
+## SCOPE FINDING (flags.md, G-BAND; the re-cut landed since: `gold_hBVblocksW_at_op_closed`)
 
 An execution-time measurement against the twin templates shows the node as scoped
 (one 380k-token, class-B node → the terminal `gold_hBVblocksW_discharge'`) is **≥ 2× over
