@@ -63,6 +63,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join("docs", "HEADLINE-THEOREMS.md")
@@ -583,6 +584,22 @@ def self_test() -> int:
     ]:
         check(label + " is refused", receipt_problems(ent, mut) != [])
     check("no receipt is refused", receipt_problems(ent, None) != [])
+    # the short sha has ONE length whatever git would pick (it picks 8 below 65,536 objects and 9 from there): a scratch
+    # repository with `core.abbrev 12` stands for a clone whose object count has moved git's own choice
+    global REPO
+    saved = REPO
+    with tempfile.TemporaryDirectory(prefix="headline-theorems-sha-") as d:
+        with open(os.path.join(d, "x.lean"), "w", encoding="utf-8") as f:
+            f.write("theorem foo : True := trivial\n")
+        for a in (["init", "-q"], ["config", "core.abbrev", "12"], ["add", "x.lean"],
+                  ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "--no-verify", "-m", "x"]):
+            subprocess.run(["git", "-C", d] + a, check=True, capture_output=True)
+        try:
+            REPO = d
+            row = first_commit("x.lean", "X.foo")
+        finally:
+            REPO = saved
+    check("first_commit prints an 8-digit sha where git would print 12", row is not None and len(row[0]) == 8)
     print(f"self-test: {'OK' if fails == 0 else f'{fails} FAILED'}")
     return 1 if fails else 0
 
