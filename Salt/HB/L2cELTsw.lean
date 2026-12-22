@@ -734,7 +734,7 @@ lemma tsw_vsum_le {z : ℕ} (hz100 : 100 ^ 16 ≤ z) :
   have h1 : ∑ v ∈ TswVIndex z, Λ v / v ≤ ∑ d ∈ Finset.Ioc 0 z, Λ d / d :=
     Finset.sum_le_sum_of_subset_of_nonneg hsub
       (fun d _ _ => div_nonneg vonMangoldt_nonneg (Nat.cast_nonneg d))
-  have h2 := mertens_vonMangoldt_div_le (N := z) hz1
+  have h2 := Salt.Maynard.sum_vonMangoldt_div_le (N := z) hz1
   have h3 := tsw_sixteen_le_log hz100
   have h4 : Real.log 4 ≤ 3 :=
     le_trans (Real.log_le_sub_one_of_pos (by norm_num)) (by norm_num)

@@ -779,7 +779,7 @@ theorem EL_minusPrimePair_bound (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 
           have hu0 : u = 0 := by omega
           subst hu0; simp
       rw [heq]
-      have h3 := mertens_vonMangoldt_div_le (N := 2 * x + 2) (by omega)
+      have h3 := Salt.Maynard.sum_vonMangoldt_div_le (N := 2 * x + 2) (by omega)
       have hlogeq : Real.log ((2 * x + 2 : ℕ) : ℝ) = Lwin x := by
         rw [Lwin]; push_cast; ring_nf
       have h5 : Real.log 4 + 4 ≤ 7 := by

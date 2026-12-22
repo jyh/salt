@@ -164,7 +164,7 @@ open Salt.Tactic in
   Salt.Goldbach.gold_hcount_seam
   Salt.Goldbach.gold_crtClassG_coprime_of_mem
   Salt.Goldbach.gold_box_price_engine
-  Salt.Goldbach.gold_hNum_close_of_tower Salt.Goldbach.gold_tower_budget
+  Salt.Goldbach.gold_hNum_close_of_tower
   Salt.Goldbach.gold_mainA3_at_op
   Salt.Goldbach.gold_hSum_at_op
   Salt.Goldbach.gold_mainA3_of_block_remainders_W
@@ -198,7 +198,7 @@ open Salt.Tactic in
   Salt.Goldbach.gold_box_disc_trivial Salt.Goldbach.gold_box_tail_le
   Salt.Goldbach.gold_box_carrier_tail Salt.Goldbach.gold_box_price_tail
   Salt.Goldbach.gold_box_hprice_at Salt.Goldbach.gold_box_hbox_at
-  Salt.Goldbach.apDiscBilinCutoff_symm Salt.Goldbach.gold_box_disc_trivial_min
+  Salt.Goldbach.gold_box_disc_trivial_min
   Salt.Goldbach.gold_box_tail_min Salt.Goldbach.gold_box_price_tail_min
   Salt.Goldbach.min_le_sqrt_mul Salt.Goldbach.gold_box_hprice_at_min
   Salt.Goldbach.gold_box_hbox_at_min Salt.Goldbach.gold_hBVblocksW_at_op

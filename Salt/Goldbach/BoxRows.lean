@@ -104,19 +104,6 @@ theorem gold_box_herr_book4 {Kc L logN ℓ : ℝ} (hKc : 0 ≤ Kc) (hlogN : 0 < 
       ≤ Kbeta'_min Kc L logN 13 18 * logN ^ ((13 : ℝ) + 1 + 2 * 18) :=
   Kbeta'_min_coupling (A := 13) (C0 := 18) hKc hlogN hℓ0 hℓL (by norm_num)
 
-/-- **`gold_box_herr_scale`.**  The engine's `herr_scale` e-fold row `log(X·M) ≤ 2·log(⌊X/e⌋·M)`
-would need the box-geometry floor; the `x`-generic half is the ceiling `log(⌊X/e⌋·M) ≤ log(X·M)`
-(`log_efold_le`) plus nonneg (`log_efold_nonneg`), packaged for the caller. -/
-theorem gold_box_efold_le (X M e : ℕ) :
-    Real.log (((X / e : ℕ) : ℝ) * (M : ℝ)) ≤ Real.log ((X : ℝ) * (M : ℝ)) :=
-  log_efold_le X M e
-
-/-- `0 ≤ log(⌊X/e⌋·M)`: the nonneg half of the e-fold row, packaged for the caller
-(`log_efold_nonneg`). -/
-theorem gold_box_efold_nonneg (X M e : ℕ) :
-    0 ≤ Real.log (((X / e : ℕ) : ℝ) * (M : ℝ)) :=
-  log_efold_nonneg X M e
-
 /-! ## 2. The vanish lemmas (the dead-annulus / dead-box floor, the delicate part (c))
 
 A box `(k', k, i)` whose window start `2^i` sits at or above the carrier cap

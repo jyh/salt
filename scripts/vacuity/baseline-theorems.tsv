@@ -3119,7 +3119,6 @@ tyHash	name
 4072372087	Salt.Goldbach.goldLowRect_eq
 371025148	Salt.Goldbach.goldLowRect_windowDisc_eq
 3311621796	Salt.Goldbach.goldOmegaPrimeSum_decomp
-19022733	Salt.Goldbach.goldOpP_full'
 1276724019	Salt.Goldbach.goldOpP_odd
 19022733	Salt.Goldbach.goldOpP_pfull
 2268998379	Salt.Goldbach.goldOpP_plow
@@ -3321,7 +3320,6 @@ tyHash	name
 1933280692	Salt.Goldbach.gold_switch_hnu
 2303391088	Salt.Goldbach.gold_switch_siftedSum_eq_sum_blocks
 1197296794	Salt.Goldbach.gold_switch_upper_B
-2662264896	Salt.Goldbach.gold_tower_budget
 1768527310	Salt.Goldbach.goldbach_of_hypotheses_W
 2846061667	Salt.Goldbach.goldbach_residue_witness
 1197219626	Salt.Goldbach.hsym_grade_mono
@@ -4018,8 +4016,6 @@ tyHash	name
 4130832554	Salt.HB.mem_cJunkSet_right
 2231317367	Salt.HB.mem_ppBad_Ioc
 2271781396	Salt.HB.mertens_absorb
-3273832645	Salt.HB.mertens_log_div_prime_le
-2485552766	Salt.HB.mertens_vonMangoldt_div_le
 2831566723	Salt.HB.midjunk_recip
 2684693009	Salt.HB.mixPairSieve_errSum_le
 1034537597	Salt.HB.mixPairSieve_level
@@ -6773,7 +6769,6 @@ tyHash	name
 1782764229	Salt.MR.hU_exit_of_branches
 2607514048	Salt.MR.h_ceiling_gate
 3920935785	Salt.MR.h_ceiling_gate_band
-1676336116	Salt.MR.h_le_1202604_of_hh14
 882900333	Salt.MR.h_le_exp_fourteen
 514974539	Salt.MR.hah9_of_le_2310
 1824362707	Salt.MR.hah9_of_primorial_le_2310

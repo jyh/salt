@@ -717,7 +717,7 @@ lemma ert2_mertens_cap {z : ℕ} (hz100 : 100 ^ 16 ≤ z) :
   have hz1 : 1 ≤ z := le_trans (Nat.one_le_pow _ _ (by norm_num)) hz100
   have hzpos : (0 : ℝ) < z := by exact_mod_cast hz1
   have hK1 : 1 ≤ ert2K z := ert2_one_le_K hz100
-  have h := mertens_vonMangoldt_div_le hK1
+  have h := Salt.Maynard.sum_vonMangoldt_div_le hK1
   have hKpos : (0 : ℝ) < (ert2K z : ℝ) := by exact_mod_cast hK1
   have hKz : Real.log (ert2K z) ≤ 1 / 4 * Real.log z := by
     have hlog := Real.log_le_log hKpos ert2_K_le_rpow

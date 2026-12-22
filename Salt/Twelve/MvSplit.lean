@@ -570,42 +570,6 @@ theorem mv_I_split (F : Poly) :
           + A * (1 + Salt.Maynard.phiAtomSum R W') ^ 5 / D := by
   simpa only [eval_sq] using mv_I_split_k 5 (by norm_num) (sq (ofPoly F))
 
-/-! ## Helpers for `inner_contract_rel` (copies of `MvJ.lean`'s; some public, for `JMainSplit`) -/
-
-/-- Swap a `Finset` sum over `S` with an inner `List` sum over `L` (induction on `L`); the
-copy of `MvJ`'s `sum_finset_list_sum`. -/
-lemma ic_sum_finset_list_sum {ι γ : Type*} (S : Finset ι) (L : List γ)
-    (f : ι → γ → ℝ) :
-    ∑ u ∈ S, (L.map (fun x => f u x)).sum = (L.map (fun x => ∑ u ∈ S, f u x)).sum := by
-  induction L with
-  | nil => simp
-  | cons a L ih =>
-      simp only [List.map_cons, List.sum_cons]
-      rw [Finset.sum_add_distrib, ih]
-
-/-- `|Σ_{a ∈ L} f a| ≤ Σ |f a|` for a mapped `List` sum (induction on `L`, `abs_add_le`). -/
-lemma ic_list_abs_sum_le {γ : Type*} (L : List γ) (f : γ → ℝ) :
-    |(L.map f).sum| ≤ (L.map (fun a => |f a|)).sum := by
-  induction L with
-  | nil => simp
-  | cons a L ih =>
-      simp only [List.map_cons, List.sum_cons]
-      calc |f a + (L.map f).sum| ≤ |f a| + |(L.map f).sum| := abs_add_le _ _
-        _ ≤ |f a| + (L.map (fun a => |f a|)).sum := by linarith [ih]
-
-/-- Division of a mapped `List` sum by `c` distributes termwise (`List.sum_map_mul_right`). -/
-lemma ic_list_sum_div {γ : Type*} (L : List γ) (g : γ → ℝ) (c : ℝ) :
-    (L.map g).sum / c = (L.map (fun a => g a / c)).sum := by
-  rw [div_eq_mul_inv, ← List.sum_map_mul_right]; simp only [div_eq_mul_inv]
-
-/-- A difference of two mapped `List` sums is the mapped sum of the differences (induction on
-`L`). -/
-lemma ic_list_sum_map_sub {γ : Type*} (L : List γ) (f g : γ → ℝ) :
-    (L.map f).sum - (L.map g).sum = (L.map (fun a => f a - g a)).sum := by
-  induction L with
-  | nil => simp
-  | cons a L ih => simp only [List.map_cons, List.sum_cons]; rw [← ih]; ring
-
 /-! ## The relative one-dimensional inner-sum estimate
 
 Truncation of `Salt.Twelve.inner_sum_estimate` (`MvJ.lean`, `private`): the
@@ -922,7 +886,7 @@ hypotheses are carried for the frozen shape and not consumed), there is `c ≥ 0
 of `X·eval (contractAt m F)` at `log r(m.succAbove i)/log R` (`X = φ(W')/W'·log R`). The
 witnesses are `A = Σ_a |f_a|` over the monomials of `F` and
 `c = Σ_a |f_a|·(Cb(α_m)·4^{α_m} + log 2)`, `Cb k` the `budget_moment … k 0` constant. The inner
-sum expands monomial by monomial (`eval_ofPoly`, `prod_update_split5`, `ic_sum_finset_list_sum`),
+sum expands monomial by monomial (`eval_ofPoly`, `prod_update_split5`, `jsum_finset_list_sum`),
 each inner `u`-sum is `inner_sum_estimate_rel` at `c = α_m`, and the budget factor
 `1 − Σ_{i ≠ m} t_i` is `(log R − log ∏ r)/log R` since `r m = 1`. Where the landed
 `inner_contract` bounds the error by `c·(1 + X·Σ_p 1/(p − 1))` with one opaque `c` after `W'`,
@@ -1013,8 +977,8 @@ theorem inner_contract_rel (F : Poly) (m : Fin 5) :
       split_ifs with h
       · rfl
       · simp
-    rw [e1, Finset.sum_congr rfl (fun u _ => by rw [eval_ofPoly, ic_list_sum_div]),
-      ic_sum_finset_list_sum]
+    rw [e1, Finset.sum_congr rfl (fun u _ => by rw [eval_ofPoly, list_sum_map_div]),
+      jsum_finset_list_sum]
     apply congrArg List.sum
     apply List.map_congr_left
     intro a _
@@ -1096,7 +1060,7 @@ theorem inner_contract_rel (F : Poly) (m : Fin 5) :
     rw [hsplit, list_sum_map_add, List.sum_map_mul_right, ← hCabsdef, ← hcFdef]
     ring
   rw [hFull, hTarget, list_sum_map_sub]
-  refine le_trans (ic_list_abs_sum_le F _) ?_
+  refine le_trans (jlist_abs_sum_le F _) ?_
   refine le_trans (list_sum_le_sum F _ _ hpera) ?_
   rw [hbndsum]
 
@@ -2298,10 +2262,10 @@ private lemma mv_J_main_split (F : Poly) (m : Fin 5) :
           unfold eval
           refine congrArg List.sum (List.map_congr_left (fun mo _ => ?_))
           dsimp only; rw [hbudget ρ]
-        rw [hev, ic_list_sum_div]
+        rw [hev, list_sum_map_div]
         refine congrArg List.sum (List.map_congr_left (fun mo _ => ?_))
         ring
-      rw [hTdφ, Finset.sum_congr rfl hper, ic_sum_finset_list_sum]
+      rw [hTdφ, Finset.sum_congr rfl hper, jsum_finset_list_sum]
       refine congrArg List.sum (List.map_congr_left (fun mo _ => ?_))
       rw [hMSDdef, ← Finset.mul_sum]
     have hMainSum : X ^ 4 * ((simplexInt Q : ℚ) : ℝ)
@@ -2329,12 +2293,12 @@ private lemma mv_J_main_split (F : Poly) (m : Fin 5) :
           ≤ |(mo.2.2 : ℝ)| * (Cfun mo * (1 + X) ^ 3) :=
             mul_le_mul_of_nonneg_left (hStage3 mo) (abs_nonneg _)
         _ = |(mo.2.2 : ℝ)| * Cfun mo * (1 + X) ^ 3 := by ring
-    rw [hTdφexp, hMainSum, ic_list_sum_map_sub]
+    rw [hTdφexp, hMainSum, jlist_sum_map_sub]
     calc |(Q.map (fun mo => (mo.2.2 : ℝ) * MSD mo
             - X ^ 4 * ((mo.2.2 : ℝ) * ((DInt' mo.1 mo.2.1 : ℚ) : ℝ)))).sum|
         ≤ (Q.map (fun mo => |(mo.2.2 : ℝ) * MSD mo
             - X ^ 4 * ((mo.2.2 : ℝ) * ((DInt' mo.1 mo.2.1 : ℚ) : ℝ))|)).sum :=
-          ic_list_abs_sum_le _ _
+          jlist_abs_sum_le _ _
       _ ≤ (Q.map (fun mo => |(mo.2.2 : ℝ)| * Cfun mo * (1 + X) ^ 3)).sum :=
           list_sum_le_sum _ _ _ hPer
       _ = Cmain * (1 + X) ^ 3 := by
