@@ -295,9 +295,9 @@ def _used_vars(d) -> list:
 
 
 def _arrows(t: str, d, props) -> list:
-    """`rc.arrow_parts` with each arrow read inside the scope of its quantifier: `∃ C, ∀ x, A x → P C x` is one part, a
-    conclusion that starts with `∃`, and not a premise `∃ C, ∀ x, A x` followed by `P C x`. A binder that carries data
-    (`∀ (n : ℕ), P n`) is no premise."""
+    """`rc.arrow_parts` less the binders that carry data (`∀ (n : ℕ), P n`): they are no premises. As there, each arrow
+    is read inside the scope of its quantifier: `∃ C, ∀ x, A x → P C x` is one part, a conclusion that starts with `∃`,
+    and not a premise `∃ C, ∀ x, A x` followed by `P C x`."""
     t = rc.strip_parens(t)
     q = rc.quantified(t)
     if q and q[0] == "∀":

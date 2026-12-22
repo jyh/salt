@@ -259,7 +259,8 @@ def parse_binders(s: str):
 
 
 def arrow_parts(t: str) -> list[str]:
-    """Walk leading ∀-binders and → premises: return [premise..., conclusion]."""
+    """Walk leading ∀-binders and → premises: return [premise..., conclusion]. An arrow below a quantifier stays in its
+    scope: `A ↔ ∀ m, B m → C m` is one part."""
     t = strip_parens(t)
     if t.startswith("∀") and not t.startswith("∀ᶠ"):
         c = find_top(t, lambda s, i: s[i] == ",")
@@ -270,7 +271,7 @@ def arrow_parts(t: str) -> list[str]:
             for op, names, typ in bs:
                 if typ: prem.append(typ)
             return prem + arrow_parts(t[c + 1:])
-    parts = [p.strip() for p in split_top(t, "→")]
+    parts = split_scoped(t, "→")
     if len(parts) > 1:
         return parts[:-1] + arrow_parts(parts[-1])
     return [t]
@@ -1114,6 +1115,7 @@ theorem cond_named_binder : ∃ n : ℕ, ∀ h : SWHyp n, n ≤ 5 := ⟨0, fun _
 theorem cond_absline (t : ℝ) : ∃ C : ℝ, ∀ n : ℕ,
     |t| ≤ C →
     SWHyp n → True := sorry
+theorem iff_scope (n : ℕ) : n ∈ Good ↔ ∀ m : ℕ, m ≤ n → 1 ≤ m := Iff.rfl
 theorem supplies : ∃ n : ℕ, SWHyp n ∧ ∀ m : ℕ, m ≤ n → m ≤ 7 := sorry
 theorem supplies_binder : ∃ (n : ℕ) (_h : SWHyp n), n ≤ 7 := sorry
 theorem refutes : ∃ n : ℕ, n ≤ 5 ∧ (1 ≤ n → SWHyp n → False) := sorry
@@ -1153,7 +1155,7 @@ import Salt.Fx.Main
 #audit_axioms Salt.Fx.cond_named_binder Salt.Fx.supplies Salt.Fx.refutes Salt.Fx.refutes_all Salt.Fx.antecedent
 #audit_axioms Salt.Fx.unseen_iff Salt.Fx.unseen_or Salt.Fx.supplies_binder
 #audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_o
-#audit_axioms Salt.Fx.cond_absline
+#audit_axioms Salt.Fx.cond_absline Salt.Fx.iff_scope
 #audit_axioms Salt.Fx.prem_open Salt.Fx.prem_unp Salt.Fx.prem_var
 namespace Salt.Fx
 #print axioms cond_simple
@@ -1182,6 +1184,8 @@ EXPECT = {
     "Salt.Fx.SWHyp": "statement-only", "Salt.Fx.PairHyp": "statement-only", "Salt.Fx.Bundle": "statement-only",
     "Salt.Fx.Data": "infrastructure", "Salt.Fx.weight": "infrastructure", "Salt.Fx.weight_eq": "infrastructure",
     "Salt.Fx.ident_rfl": "infrastructure",
+    # an unfolding whose right side has an arrow under its own `∀`
+    "Salt.Fx.iff_scope": "infrastructure",
     "Salt.Fx.cond_simple": "conditional", "Salt.Fx.cond_forall": "conditional",
     "Salt.Fx.cond_bundle": "conditional", "Salt.Fx.cond_premise": "conditional",
     "Salt.Fx.uncond_named": PLAIN, "Salt.Fx.uncond_plain": PLAIN,
@@ -1269,7 +1273,7 @@ def check_fixture(fx) -> list[str]:
         if n in got and got[n]["hyps"] != hs: errs.append("%s: hyps %s, want %s" % (n, got[n]["hyps"], hs))
     extra = set(got) - set(EXPECT)
     if extra: errs.append("unexpected names %s" % sorted(extra))
-    if rc["parsed"] != 45 or rc["distinct"] != 44 or rc["repeats"] != 1:
+    if rc["parsed"] != 46 or rc["distinct"] != 45 or rc["repeats"] != 1:
         errs.append("receipt %s" % {k: rc[k] for k in ("parsed", "distinct", "repeats")})
     if got.get("Salt.Fx.cond_simple", {}).get("line") != 6: errs.append("cond_simple line %s" %
                                                                          got.get("Salt.Fx.cond_simple", {}).get("line"))
@@ -1330,6 +1334,7 @@ MUTANTS = [
     ("∃ arm: cond_exists says its proposition in the antecedent", "Salt/Fx/Main.lean", "range 3, SWHyp n", "range 3, SWHyp n → n ≤ 5"),
     ("∃ and ¬: cond_exists_and loses its negation", "Salt/Fx/Main.lean", "n ≤ 5 ∧ ¬ SWHyp n", "n ≤ 5 ∧ SWHyp n"),
     ("a premise after `|t| ≤ C`: made infix", "Salt/Fx/Main.lean", "|t| ≤ C →\n    SWHyp n → True", "|t| ≤ C →\n    1 ≤ n → True"),
+    ("infrastructure heuristic: iff_scope is an implication, not an unfolding", "Salt/Fx/Main.lean", "n ∈ Good ↔ ∀ m : ℕ, m ≤ n", "n ∈ Good → ∀ m : ℕ, m ≤ n"),
     ("scope: cond_scope's premise moves into the conclusion", "Salt/Fx/Main.lean", "SWHyp (g 1) → True", "True → SWHyp (g 1)"),
     ("a `∀ h : P` with no brackets: its type made infix", "Salt/Fx/Main.lean", "∀ h : SWHyp n, n ≤ 5", "∀ h : 1 ≤ n, n ≤ 5"),
     ("supplied: the proposition becomes a premise", "Salt/Fx/Main.lean", "SWHyp n ∧ ∀ m : ℕ, m ≤ n → m ≤ 7", "∀ m : ℕ, SWHyp n → m ≤ 7"),
