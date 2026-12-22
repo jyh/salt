@@ -90,7 +90,7 @@ HEADLINES = [
     ("Zeros and exponential sums", "Salt.Weil.norm_kloosterman_le_two_sqrt", "Salt/Weil/Descent.lean"),
     ("Multiplicative functions and the parity barrier", "Salt.MR.lambda_nonpret", "Salt/MR/NonPretClose.lean"),
     ("Multiplicative functions and the parity barrier", "Salt.TwinBar.M₂_squeeze", "Salt/TwinBar/Witness.lean"),
-    ("Multiplicative functions and the parity barrier", "Salt.TwinBar.parity_wall_unconditional", "Salt/TwinBar/WallUnconditional.lean"),
+    ("Multiplicative functions and the parity barrier", "Salt.TwinBar.parity_wall_unconditional_local", "Salt/TwinBar/WallLocal.lean"),
     ("Outside number theory", "Keller.jacobian_conjecture_counterexample", "Salt/Keller/Counterexample.lean"),
 ]
 

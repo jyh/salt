@@ -118,7 +118,8 @@ concrete point, so the producer's own hypotheses are discharged there:
 | `JointIntegrableAt` | 11 | `g = 1` at `k = ⌈e^64⌉` | `jointIntegrableAt_pin_free` |
 | `BlockLive` | 8 | `J = 1`, `j = 1` | `blockLive_memSCoeff` |
 
-The uses are the census's count of hypothesis sites at salt 0036977b. The table is batch 1's (seven
+The uses are the census's count of hypothesis sites at salt 0036977b (main `6a0daf73` plus O13
+batch 77, a branch never published; the counts are this table's). The table is batch 1's (seven
 `Salt.MR` bundles); batch 2, below, adds thirteen, eleven of them from other namespaces.
 
 Four of these bundles are `∀` statements (`WellSpaced`, `FibreWellSpaced`, `SeamCoefWS`,

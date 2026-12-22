@@ -370,7 +370,7 @@ pairs (`q.1 ≤ y`, `q.2 ≤ √x`). -/
 def Lval (x y : ℕ) : ℕ := x / (2 * y * Nat.sqrt x)
 
 /-- Nat division is antitone in the denominator. -/
-private lemma nat_div_le_div_denom {k a b : ℕ} (hab : a ≤ b) (ha : 0 < a) :
+lemma nat_div_le_div_denom {k a b : ℕ} (hab : a ≤ b) (ha : 0 < a) :
     k / b ≤ k / a := by
   refine (Nat.le_div_iff_mul_le ha).mpr ?_
   calc (k / b) * a ≤ (k / b) * b := Nat.mul_le_mul (le_refl _) hab

@@ -200,18 +200,19 @@ theorem M₂_squeeze :
         J₁ F + J₂ F ≤ 2 * Real.log 2 * I₂ F)
 ```
 
-### `Salt.TwinBar.parity_wall_unconditional`
+### `Salt.TwinBar.parity_wall_unconditional_local`
 
-**The effective parity wall, UNCONDITIONAL** — `parity_wall_effective` with its `LambdaSummatory` slot discharged by `mmuRate_holds`.
+**The parity wall, with tolerance asked at one level.** For each `A > 0` there are `C > 0` and `x₀`, chosen before the certificate, such that for `x ≥ x₀` every `Φ` with `Φ s ≤ s.siftedSum` for every `s` that is `SieveAgree`-tolerant at level `⌊√x⌋` and budget `B = ⌊√x⌋ + C·x·(1 + log x)/(log x)^A` satisfies `Φ (sMinus x) ≤ 2 + 2B`; no analytic hypothesis is left. Unlike the form above, this class is not emptied: `exists_local_certificate_pos_at_sMinus` gives a member equal to `min((sMinus x).siftedSum, 2B) > 0` at `sMinus x`; where `2B` is at most that sifted sum (for `A > 2`, at every large `x`) it is `2B`, so the cap is attained within `2`. Cite it with `A > 2`, where `B` is of lower order than `x/log x` and so, for large `x`, than the sifted sum `2(π(x) − π(⌊√x⌋))` at `sMinus x`. It is not a statement about twin primes.
 
-`Salt/TwinBar/WallUnconditional.lean:43` · commit `fd504be3` · 2026-07-16 · ledger `Salt/TwinBar/All.lean:93`
+`Salt/TwinBar/WallLocal.lean:132` · commit `ede791fe` · 2026-12-18 · ledger `Salt/TwinBar/WallLocal.lean:357`
 
 ```lean
-theorem parity_wall_unconditional (A : ℝ) (hA : 0 < A)
-    (Φ : BoundingSieve → ℝ)
-    (htol : ∀ (D : ℕ) (B : ℝ), ∀ s t, SieveAgree s t D B → |Φ s - Φ t| ≤ 2 * B)
-    (hcert : ∀ s, Φ s ≤ s.siftedSum) :
-    ∃ (C : ℝ) (x₀ : ℕ), 0 < C ∧ ∀ x : ℕ, x₀ ≤ x →
+theorem parity_wall_unconditional_local (A : ℝ) (hA : 0 < A) :
+    ∃ (C : ℝ) (x₀ : ℕ), 0 < C ∧ ∀ x : ℕ, x₀ ≤ x → ∀ Φ : BoundingSieve → ℝ,
+      (∀ s t, SieveAgree s t (Nat.sqrt x)
+          ((Nat.sqrt x : ℝ) + C * x * (1 + Real.log x) / (Real.log x) ^ A) →
+        |Φ s - Φ t| ≤ 2 * ((Nat.sqrt x : ℝ) + C * x * (1 + Real.log x) / (Real.log x) ^ A)) →
+      (∀ s, Φ s ≤ s.siftedSum) →
       Φ (sMinus x)
         ≤ 2 + 2 * ((Nat.sqrt x : ℝ) + C * x * (1 + Real.log x) / (Real.log x) ^ A)
 ```
@@ -231,7 +232,7 @@ theorem jacobian_conjecture_counterexample :
 
 ## Receipt
 
-Built at commit `bacf898591` on 2026-11-23; audit log sha256 `3adf79676d0efc69`, build log sha256 `101f2d8c7a47b0a1`.
+Built at commit `8302c16e67` on 2026-12-20; audit log sha256 `961eb56b49a9d5d4`, build log sha256 `e4a63cf3c7004614`.
 
 - build line (the 15 defining modules, rebuilt before the audit): `saltbuild EXIT=0` · tagged errors 0 · files git status lists 0->0
 - audit log: `saltbuild EXIT=0` · tagged errors 0 · files git status lists 0->0

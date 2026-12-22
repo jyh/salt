@@ -408,7 +408,7 @@ lemma crossKerFar_le_tail {g : ℕ → ℂ} {X h y c₀ t₀ α β T Mm Mp : ℝ
   exact mul_le_mul_of_nonneg_left (kernel_far_mass hX hh hc hT) (mul_nonneg hMm0 hMp0)
 
 /-- The amplitude ratio at the pin `h = X/√L`: `4(X+h)/h = 4(√L+1)`. -/
-private lemma far_ratio_calc {X s Q : ℝ} (hX : 0 < X) (hs : 0 < s) (hQ : 0 < Q) :
+lemma far_ratio_calc {X s Q : ℝ} (hX : 0 < X) (hs : 0 < s) (hQ : 0 < Q) :
     4 * (X + X / s) / (X / s * Q) = 4 * (s + 1) / Q := by
   have hX' : X ≠ 0 := ne_of_gt hX
   have hs' : s ≠ 0 := ne_of_gt hs

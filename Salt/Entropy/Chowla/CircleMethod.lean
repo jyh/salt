@@ -406,7 +406,7 @@ Its negation is the minor-arc bound in `fourier_split` and `fourier_split_sq` (a
 `StrideCircle`'s twist, through `mem_xiEta`); `ShiftFork.bigXi_eq_bigXiH_one` identifies it with
 the `h = 1` member of the `h`-family's set, and `Salt/MR/BigXiArc.lean` carries the public
 copy. -/
-private lemma mem_bigXi {eps : ℚ} {H : ℕ} [NeZero H] {ξ : ZMod H} :
+lemma mem_bigXi {eps : ℚ} {H : ℕ} [NeZero H] {ξ : ZMod H} :
     ξ ∈ bigXi eps H ↔
       (eps : ℝ) ^ 2 / Real.log (H : ℝ) ≤ ‖expSum eps H (-(ξ.val : ℝ) / (H : ℝ))‖ := by
   unfold bigXi

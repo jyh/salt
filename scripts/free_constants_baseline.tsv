@@ -7,6 +7,7 @@ Salt/Chen/BVSum.lean::twinA1_hBV	last	free
 Salt/Chen/CountFinal.lean::tripleSum_le_cbar_final	last	free
 # FINDING: NOT free by its witness alone (its multiplier is 0 at an admitted point): Salt/Chen/FreeWitnesses.lean::weightedPairSum_multiplier_vanishes_free; docs/blueprints/flags.md, O114 FREE CLASS, 2026-12-06
 Salt/Chen/CountFinal.lean::tripleSum_le_weighted_pairSum'	last	free
+# kernel: free by its witnesses alone, Salt/Chen/FreeWitnessesW.lean::tripleSum_le_cbar_final_W_isFree
 Salt/Chen/CountW.lean::tripleSum_le_cbar_final_W	nested	free
 # kernel: free by its witness alone, Salt/Chen/FreeWitnesses.lean::triple_count_le_isFree
 Salt/Chen/TripleCount.lean::triple_count_le	last	free
@@ -77,7 +78,9 @@ Salt/MR/HExit.lean::prop21_unconditional_final	last	free
 # kernel: free by its witness alone, Salt/MR/FreeWitnessesRamp.lean::prop21_unconditional_isFree
 Salt/MR/HalaszIdentity.lean::prop21_unconditional	last	free
 Salt/MR/HeadGrade.lean::crossKer_grade_decayed	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own shape), Salt/MR/FreeWitnessesMoment.lean::head_second_moment_grade_isFree
 Salt/MR/HeadGrade.lean::head_second_moment_grade	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own shape), Salt/MR/FreeWitnessesMoment.lean::head_second_moment_grade_low_isFree
 Salt/MR/HeadGrade.lean::head_second_moment_grade_low	last	free
 # kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own factor), Salt/MR/FreeWitnessesGrade.lean::offdiag_widthA_final_isFree
 Salt/MR/HeadGrade.lean::offdiag_widthA_final	last	free
@@ -104,9 +107,13 @@ Salt/MR/V7B.lean::halaszPrimesChiGated_of_price_floored	last	ordinary
 Salt/MR/WidthGrade.lean::crossKer_width_sigma_bound	last	free
 # kernel: free by its witness alone, Salt/MR/FreeWitnessesGrade.lean::crossKer_width_sigma_pin_isFree
 Salt/MR/WidthGrade.lean::crossKer_width_sigma_pin	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own shape), Salt/MR/FreeWitnessesMoment.lean::head_second_moment_grade_low_width_isFree
 Salt/MR/WidthGrade.lean::head_second_moment_grade_low_width	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own shape), Salt/MR/FreeWitnessesMoment.lean::head_second_moment_grade_width_isFree
 Salt/MR/WidthGrade.lean::head_second_moment_grade_width	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own shape), Salt/MR/FreeWitnessesMoment.lean::line_moment_grade_low_width_isFree
 Salt/MR/WidthGrade.lean::line_moment_grade_low_width	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own shape), Salt/MR/FreeWitnessesMoment.lean::line_moment_grade_width_isFree
 Salt/MR/WidthGrade.lean::line_moment_grade_width	last	free
 # kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_upper_of_isFree
 Salt/Maynard/CollisionQuantW.lean::S1_upper_of	last	free
@@ -114,7 +121,9 @@ Salt/Maynard/CollisionQuantW.lean::S1_upper_of	last	free
 Salt/Maynard/Endgame.lean::S1_upper_A1	last	free
 # kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_upper_tensor_isFree
 Salt/Maynard/Endgame.lean::S1_upper_tensor	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the weight yTensor is 0 and both sides are 0), Salt/Maynard/FreeWitnessesS2.lean::s2CompatFormM_ge_cheb_isFree
 Salt/Maynard/Endgame.lean::s2CompatFormM_ge_cheb	last	free
+# kernel: free by its witness alone (the antecedent fails), Salt/Maynard/FreeWitnessesS2.lean::s2CompatFormM_ge_sixteenth_isFree
 Salt/Maynard/Endgame.lean::s2CompatFormM_ge_sixteenth	last	free
 # kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::abs_mainSum_le_isFree
 Salt/Maynard/Lemma53.lean::abs_mainSum_le	last	free
@@ -129,6 +138,7 @@ Salt/Maynard/S1Bound.lean::S1_upper	last	free
 Salt/Maynard/S1Bound.lean::S1_upperW	last	free
 Salt/Maynard/S2CompatEH.lean::abs_S2m_sub_compatMain_le_disc	last	free
 Salt/Maynard/S2MainLower.lean::s2main_lower	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the weight yTensor is 0 and both sides are 0), Salt/Maynard/FreeWitnessesS2.lean::s2main_lower_rel_isFree
 Salt/Maynard/S2MainLowerRel.lean::s2main_lower_rel	last	free
 Salt/SW/DHBal.lean::zfr_harvest	last	positivity
 Salt/SW/DensityCrude.lean::psi_explicit_sharpM_perZero_unsep	last	ordinary

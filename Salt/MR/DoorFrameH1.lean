@@ -88,7 +88,7 @@ The V9c law forbids letting `norm_num`/`positivity`/`ring` anywhere near
 ONCE on abstract reals, where the arithmetic side goal carries no door symbol at all. -/
 
 /-- `(x^a)^n = x^b` whenever `a·n = b` — the rpow-gate idiom, on an abstract base. -/
-private lemma rpow_pow_eq {x : ℝ} (hx : 0 ≤ x) {a b : ℝ} (n : ℕ) (h : a * (n : ℝ) = b) :
+lemma rpow_pow_eq {x : ℝ} (hx : 0 ≤ x) {a b : ℝ} (n : ℕ) (h : a * (n : ℝ) = b) :
     (x ^ a) ^ n = x ^ b := by
   rw [← Real.rpow_natCast (x ^ a) n, ← Real.rpow_mul hx, h]
 

@@ -52,21 +52,6 @@ where the width and the band half-length are the SAME `a`.  Here they are indepe
 `A ≤ T₀`), so the raw band moment is dominated by `2T₀²` times the FULL-LINE width-`A`
 Lorentzian moment — which `widthA_plancherel` evaluates at `π/A`, not `π/T₀`. -/
 
-/-- The Dirichlet polynomial `∑ bₙ/n^{c+iτ}` is continuous in `τ`.  Re-derivation of
-`HeadGrade`'s private `continuous_dirichletPoly` (the whole content is the `cpow`
-continuity at a nonvanishing base). -/
-private lemma continuous_dirichletPolyW (F : Finset ℕ) (b : ℕ → ℂ) (c : ℝ)
-    (hF : ∀ n ∈ F, 1 ≤ n) :
-    Continuous (fun τ : ℝ => ∑ n ∈ F, b n / (n : ℂ) ^ ((c : ℂ) + (τ : ℂ) * I)) := by
-  refine continuous_finsetSum _ (fun n hn => ?_)
-  have hn0 : n ≠ 0 := by have := hF n hn; omega
-  have hbC : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hn0
-  have hne : ∀ τ : ℝ, (n : ℂ) ^ ((c : ℂ) + (τ : ℂ) * I) ≠ 0 := by
-    intro τ; rw [Ne, Complex.cpow_eq_zero_iff]; rintro ⟨h0, _⟩; exact hbC h0
-  have hf : Continuous (fun τ : ℝ => (c : ℂ) + (τ : ℂ) * I) := by fun_prop
-  simp_rw [div_eq_mul_inv]
-  exact continuous_const.mul ((hf.const_cpow (Or.inl hbC)).inv₀ hne)
-
 /-- **A-1 — the width-decoupled band second moment** (`band_second_moment_width`).  For a
 finite window `F` of positive integers, any line `c`, a width `0 < A` and a band half-length
 `T₀ ≥ A`, the raw second moment over `|τ| ≤ T₀` is dominated by `2T₀²` times the full-line
@@ -81,7 +66,7 @@ theorem band_second_moment_width (F : Finset ℕ) (b : ℕ → ℂ) {c A T₀ : 
   set M : ℝ := ∑ n ∈ F, ‖b n‖ / (n : ℝ) ^ c with hM
   have hT₀ : (0 : ℝ) < T₀ := lt_of_lt_of_le hA hAT
   have hM0 : 0 ≤ M := Finset.sum_nonneg (fun n _ => by positivity)
-  have hcont : Continuous P := continuous_dirichletPolyW F b c hF
+  have hcont : Continuous P := continuous_dirichletPoly F b c hF
   have hnormle : ∀ τ : ℝ, ‖P τ‖ ≤ M := by
     intro τ
     refine (norm_sum_le _ _).trans (le_of_eq (Finset.sum_congr rfl (fun n hn => ?_)))
@@ -158,7 +143,7 @@ theorem head_second_moment_grade_width {F : Finset ℕ} {b : ℕ → ℂ} {c cw 
   have hden_pos : ∀ τ : ℝ, (0 : ℝ) < cw ^ 2 + τ ^ 2 := fun τ => by
     have h := pow_pos hcw 2; linarith [sq_nonneg τ]
   have hPcont : Continuous (fun τ : ℝ => ∑ n ∈ F, b n / (n : ℂ) ^ ((c : ℂ) + (τ : ℂ) * I)) :=
-    continuous_dirichletPolyW F b c hF
+    continuous_dirichletPoly F b c hF
   have hcw_le_sqrt : ∀ τ : ℝ, cw ≤ Real.sqrt (cw ^ 2 + τ ^ 2) := fun τ =>
     calc cw = Real.sqrt (cw ^ 2) := (Real.sqrt_sq hcw.le).symm
       _ ≤ Real.sqrt (cw ^ 2 + τ ^ 2) := Real.sqrt_le_sqrt (by linarith [sq_nonneg τ])
@@ -294,7 +279,7 @@ theorem head_second_moment_grade_low_width {F : Finset ℕ} {b : ℕ → ℂ} {c
   have hden_pos : ∀ τ : ℝ, (0 : ℝ) < cw ^ 2 + τ ^ 2 := fun τ => by
     have h := pow_pos hcw 2; linarith [sq_nonneg τ]
   have hPcont : Continuous (fun τ : ℝ => ∑ n ∈ F, b n / (n : ℂ) ^ ((c : ℂ) + (τ : ℂ) * I)) :=
-    continuous_dirichletPolyW F b c hF
+    continuous_dirichletPoly F b c hF
   have hcw_le_sqrt : ∀ τ : ℝ, cw ≤ Real.sqrt (cw ^ 2 + τ ^ 2) := fun τ =>
     calc cw = Real.sqrt (cw ^ 2) := (Real.sqrt_sq hcw.le).symm
       _ ≤ Real.sqrt (cw ^ 2 + τ ^ 2) := Real.sqrt_le_sqrt (by linarith [sq_nonneg τ])
@@ -784,7 +769,7 @@ the bilinear sum collapses to `diagonal + off-diagonal` and both are graded:
 /-- The bilinear collapse of the Plancherel sum: real parts to norms, then the diagonal
 `m = n` split off (its exponential factor is `1`).  The shared core of the width-`A` grades,
 parameterized by whatever bound `Off` the off-diagonal ladder supplies. -/
-private lemma planch_bilinear_le {F : Finset ℕ} {b : ℕ → ℂ} {c A Off : ℝ}
+lemma planch_bilinear_le {F : Finset ℕ} {b : ℕ → ℂ} {c A Off : ℝ}
     (hoff : (∑ m ∈ F, ∑ n ∈ F, if m ≠ n then ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
         * Real.exp (-(A * |Real.log m - Real.log n|)) else 0) ≤ Off) :
     (∑ m ∈ F, ∑ n ∈ F, (b m * starRingEnd ℂ (b n)).re / ((m * n : ℕ) : ℝ) ^ c
@@ -974,7 +959,7 @@ The `X^β` bookkeeping: the low leg's window excess `(X/y)^{1−(c₀−β)} = (
 
 /-- The geometric-mean step, on OPAQUE reals (so no `ring` ever meets a window sum):
 from `u·v ≤ w²` and a common nonneg factor `k`, `√(k·u)·√(k·v) ≤ k·w`. -/
-private lemma sqrt_mul_sqrt_le {k u v w : ℝ} (hk : 0 ≤ k) (hu : 0 ≤ u) (_hv : 0 ≤ v)
+lemma sqrt_mul_sqrt_le {k u v w : ℝ} (hk : 0 ≤ k) (hu : 0 ≤ u) (_hv : 0 ≤ v)
     (hw : 0 ≤ w) (huv : u * v ≤ w ^ 2) :
     Real.sqrt (k * u) * Real.sqrt (k * v) ≤ k * w := by
   have h2 : (k * u) * (k * v) ≤ (k * w) ^ 2 := by
@@ -988,7 +973,7 @@ private lemma sqrt_mul_sqrt_le {k u v w : ℝ} (hk : 0 ≤ k) (hu : 0 ≤ u) (_h
 
 /-- The closing regrouping, on OPAQUE reals: the amplitude `P` meets the `X^β` cancellation
 and the single `min` is spent on `1/σ`. -/
-private lemma width_final_algebra {P Amp Kf Lg Xb XX mn sg : ℝ}
+lemma width_final_algebra {P Amp Kf Lg Xb XX mn sg : ℝ}
     (hP : 0 ≤ P) (hAmp : 0 ≤ Amp) (hKf : 0 ≤ Kf) (hLg : 0 ≤ Lg) (hmn : 0 ≤ mn)
     (hXb : 0 ≤ Xb) (hcancel : P * Xb ≤ XX) (hms : mn ≤ sg) :
     P * Amp * (Kf * (Lg * Xb * mn)) ≤ Amp * Kf * Lg * XX * sg := by
