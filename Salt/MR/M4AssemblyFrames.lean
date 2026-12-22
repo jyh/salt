@@ -676,7 +676,7 @@ theorem doorRowEndBase_family {R : ChowlaRegime} {M : ℕ} {cU : ℕ → ℂ} {b
 remains is exactly three groups, and every member of each is named:
 
 * ⟦REGISTER⟧ — `hHcap`, `hHreg`, `hg` (the `g`-arm floor: the `∀g ∃R` mechanism), and the
-  carried scalars `hK`, `hρ0`, `hρ1`, `hanchor`, `hρcap`, `hC1`, `hM0`;
+  carried scalars `hM`, `hK`, `hρ0`, `hρ1`, `hanchor`, `hρcap`, `heps`, `hC1`, `hM0`;
 * ⟦`M`-SIDE, FOUR NUMERALS⟧ — the top instances at `X_d = 3·R.x` of `gP1` and of
   `GRowsZeroGate'''`'s `level1`/`p2`/`dens`.  Each is ONE finite inequality on `Adoor M`, met
   by taking `M` large (⟦REF-SOCKET-2⟧'s window `[14728, 1.44·10¹¹]` in `log₂M + 1`, at the
@@ -965,7 +965,7 @@ theorem doorRowEndBase_family_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {cU : �
 remains is exactly three groups, and every member of each is named:
 
 * ⟦REGISTER⟧ — `hHcap`, `hHreg`, `hg` (the `g`-arm floor: the `∀g ∃R` mechanism), and the
-  carried scalars `hKar`, `hρ0`, `hρ1`, `hanchor`, `hρcap`, `hC1`, `hM0`;
+  carried scalars `hM`, `hKar`, `hρ0`, `hρ1`, `hanchor`, `hρcap`, `heps`, `hC1`, `hM0`;
 * ⟦`M`-SIDE, FOUR NUMERALS⟧ — the top instances at `X_d = 3·R.x` of `gP1` and of
   `GRowsZeroGate'''_gk K`'s `level1`/`p2`/`dens`.  Each is ONE finite inequality on `Adoor M`, met
   by taking `M` large (⟦REF-SOCKET-2⟧'s window `[14728, 1.44·10¹¹]` in `log₂M + 1`, at the

@@ -622,9 +622,9 @@ theorem LFunction_no_zero_in_shifted_box {q : ℕ} [NeZero q] {χ : DirichletCha
 
 /-! ## §6 — THE RESIDUE, STATED: the χ-VK shallow inverse bound
 
-What is left of O4+O5 after §§1–5 is ONE analytic statement, and it is the exact `L(·,χ)`
+What was left of O4+O5 after §§1–5 is ONE analytic statement, and it is the exact `L(·,χ)`
 analogue of the landed `Salt.SW.zeta_inv_shallow` — moved from the classical width
-`c₄/log⁹(|t|+2)` to the VK width.  Stated below as `LFunctionInvShallowVk`.
+`c₄/log⁹(|t|+2)` to the VK width.  Its provable form has landed: `lFunctionInvShallowVkSharp_holds`.
 
 ## THE ROUTE THAT CLOSES IT (the classical Landau page, with the arithmetic checked)
 

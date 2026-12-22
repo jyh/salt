@@ -362,8 +362,8 @@ integral `∫_{1/8}^{1/3} (1/β)·I(β) dβ / log x` with (after `u = N^β`, `v 
 so `weightedPairSum·log x → c̄`.  This section evaluates the inner integral in
 closed form and identifies the resulting single integral with `cbar`
 (`Salt.Chen.cbar`) — the analytic HEART of the c̄ evaluation, landed here to
-de-risk the WALL.  What remains for step 6 is only the `(t,s) → (β,σ)` change of
-variables that produces this double integral from the Abel-pass output. -/
+de-risk the WALL.  What was left for step 6, the change of variables from
+the Abel-pass output, has landed since: `weightedPairSum'_le_cbar` (`CountFinal.lean`). -/
 
 /-- **Step 6 core — the inner integral.**  For `β ∈ [1/8, 1/3]`, the partial-
 fraction integral evaluates in closed form:

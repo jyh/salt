@@ -82,7 +82,7 @@ the `−1/4` shape as a free corollary (`pretenseSum_le_quarter_rate`).
   `hb_lemma2` by any upper bound, and `hb_lemma2_at_hb_rate` fires it at Lemma 3's rate:
   the `(3.3)` target with **no `PretenseSum` left in it**.
 
-## The carried hypotheses (what a later wave still owes)
+## The carried hypotheses (what a later wave owed; since: `Lemma3Uncond.lean`)
 
 Exactly one analytic statement is carried, in either of two equivalent currencies:
 

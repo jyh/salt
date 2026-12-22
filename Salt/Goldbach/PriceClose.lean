@@ -126,9 +126,9 @@ Goldbach operating witnesses (`N`, `z := opZ N`, `y := opY N`, `Ps := goldOpPs N
 4. the structural keystone rows (`hPy`/`hPlow`/`h4`/`hStop`/…) — the op facts `goldOpPs_py`,
    `opf_*`, and the landed `gold_switch_upper_B` inputs.
 
-The box prices themselves (deliverables 1–2) are LANDED in `Price.lean`; what remains for the full
-`mainA3` close is the per-annulus row discharge (the `L`-scale analytic rows of
-`gold_box_price_engine`) and the block↔switch aggregation — the flagged downstream work. -/
+The box prices themselves (deliverables 1–2) are LANDED in `Price.lean`; what this file left of
+the full `mainA3` close, the per-annulus row discharge (the `L`-scale analytic rows of
+`gold_box_price_engine`) and the block↔switch aggregation, is in `chen_goldbach` since. -/
 
 section GAsmByteLock
 

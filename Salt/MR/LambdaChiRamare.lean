@@ -102,8 +102,8 @@ exactly as in O6).  `P, Q` appear nowhere else.
   `integral_cpow_unit`), `norm_MlamRamChi_le_of_uniform`, and the Ramaré-WEIGHTED deliverable
   `MlamRamChi_rate` — hypotheses at `r = 0`, identical to `MmuRamChi_rate`'s.
 
-Explicit constants throughout; no `O(·)` in any statement.  The only hypothesis anywhere is
-the landed slot `MmuChiRate`.
+Explicit constants throughout; no `O(·)` in any statement.  The only analytic hypothesis is
+the slot `MmuChiRate`; the rate also asks two bounds on the sums of `ramTailWeight`.
 -/
 
 open scoped BigOperators

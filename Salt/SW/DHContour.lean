@@ -300,8 +300,8 @@ theorem rectBI_zeta_LFunction_kernel {N : ℕ} [NeZero N] {χ : DirichletCharact
 
 M3-1 (LANDED above) supplies the pole side of the DH balance: the residue theorems
 `rectBI_zeta_mul` / `rectBI_zeta_shift_mul` and the concrete `L(1,χ)`-term
-`rectBI_zeta_LFunction_kernel`. What remains for `dh_repulsion` (the target in
-`DHRepulsion.lean`'s closing docstring), keyed to the landed suppliers:
+`rectBI_zeta_LFunction_kernel`. What remained for `dh_repulsion` (the target in
+`DHRepulsion.lean`'s closing docstring; since: `dh_repulsion_ordered`, `TBalR8.lean`):
 
 ### M3-3 — the shifted-line bound `J` (the bulk; NAMED)
 

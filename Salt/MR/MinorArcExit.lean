@@ -69,7 +69,7 @@ reduction `bigXiArcTight_of_minorArcTight`.
 2. `H ≥ 4/ε²` — gives `M = ⌊ε²H/2⌋ ≥ 2`, the floor under both Abel steps.
 3. `H ≥ H₀(ε)` from the residual `ExitClose` — the exponent close.
 
-## The residual (Zeno)
+## The residual (Zeno), proved since at `B₅ = 12`: `exitClose_twelve` (`ExitClose.lean`)
 
 `ExitClose B₅` is the single named hypothesis left: the explicit statement that
 `exitBd ε H q < ε²/log H` for `H` large and `q` in the admissible Dirichlet

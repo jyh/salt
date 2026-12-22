@@ -263,14 +263,14 @@ example (x : ℕ) {C : ℝ}
             + Real.log x * R3 / XW)) :=
   hmA3_normalized hXW hXWdef hrawA3 hcertA3 hFslack_nn hWy hrho_nn hWz_nn hLTnn hcountW
 
-/-! ## The DEFERRED half of HCOUNT — the exact remaining list (design-tier sub-nodes)
+/-! ## The half of HCOUNT deferred here (landed since: `hcount_star_at_op`, `CountAtOp3.lean`)
 
 `hcount_at_op` closes the SLOT modulo the premise (★): `log x·T ≤ (cbar+ecountOp C x)·massLo/φ`.
 Discharging (★) means composing `tripleSum_le_cbar_final_W` (A = 13, C = 2 — its `Ksw, N₀`
 depend only on `A, C`) with the mass slack and the honest `ecountOp C x = C/log(opZ x)`.  Rows
 already discharged here: the geometry rows (`hcount_op_geometry`), the three AP rows
 (`hcount_op_AP3`), and the `/φ(opQ)` + `massLo ≤ ∑ Λ` bridge (`hcount_massBridge`).  What
-remains, each a self-contained sub-node:
+remained, each a self-contained sub-node:
 
 * **HCOUNT-Lval** — the `Lval` rows at op: `3 ≤ Lval x (opY x)`, `N₀ ≤ Lval x (opY x)`,
   `4 ≤ log (Lval x (opY x))`, and `(opQ:ℝ) ≤ (log (Lval x (opY x)))^2`.  Route:

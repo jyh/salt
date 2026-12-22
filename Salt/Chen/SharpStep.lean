@@ -505,7 +505,7 @@ integral `∫ h(u−1) du/u` (the loglog change of variables piece-by-piece, `h(
 on each `u`-unit `p ∈ (D'^{1/(k+1)}, D'^{1/k}]`, PM1 per piece, then the geometric sum
 `Σ_k k·e^{−k}`), closing against `hBJS_funcbound` (`∫_{S−1} h ≤ S·h(S)`, `κ₃ = 1`).  That is a
 substantial separate development; `hh_reduced` lands the shared pushforward and states exactly
-the decay-mass sum that remains.  See the flag in `docs/blueprints/flags.md`. -/
+the decay-mass sum that was left, bounded since by `decay_mass_le` (`DecayMass.lean`). -/
 
 /-- **The `h`-part pushforward reduction.**  Hypothesis (4) (`Vbelow_le_ratio`) factors `W` out
 of the `h`-part Stieltjes sum, reducing `hh` to the pure *decay-mass* prime sum

@@ -43,8 +43,8 @@ toward the terminal `prop_A3'` (M_range form, capped domain).
   §8 eq-(24) decomposition of the mean square into the `int_U` (Halász / T1-decay,
   conditional on Part 1's `hhead` supplying the ball head) row and the `E1 + E_j`
   moment row, each carried as a NAMED hypothesis pointing to the landed row lemma,
-  assembled to the `(T/X + 1)`-graded total.  The single still-missing analytic input
-  is Part 1's H-EXIT (the ball head); the assembly is otherwise closed.
+  assembled to the `(T/X + 1)`-graded total.  The single analytic input missing
+  at landing was Part 1's H-EXIT (the ball head); since: `ball_sup_closed_star` (`FarStar`).
 
 Source pins (D5): MR arXiv **v4** (`1501.04585v4`) §8; MRT v3 Appendix A (Prop A.3,
 Lemmas A.4–A.8, the corrected slow-`M` route).

@@ -275,7 +275,7 @@ Ran clause 9 again after grafting the bridge.  It fired twice.
 spine quantifies over `σ : K ≃ₐ[ℚ] K`; **nothing joins them.**  So `e4a_spine`'s `hgal` is
 NOT supplied by KC4 — KC4 talks about `b`, the spine talks about `σ`, and the bridge between
 them (`galEquivZMod`, which I read whole at tick 7 and then never used) is unwritten.
-⇒ NAMED, NOT REPAIRED HERE: it is the last structural link and it deserves its own attempt.
+⇒ NAMED, NOT REPAIRED HERE: it is the last structural link (written since: `e4a_eta_gal`).
 
 **GAP 5 — `hsum` IS ASSUMED FOUR TIMES AND CONCLUDED NEVER.**  `∑ f = 0` — the ratified
 amendment's own hypothesis — appears only in binders, and `MulChar.sum_eq_zero_of_ne_one`,

@@ -56,8 +56,8 @@ lossy.  The correct route keeps `A⋆, B⋆` primitive from the start and consum
 landed shell engine `Salt.Chen.bilinTwist_energy_le` (the `(q/φq)`-weighted primitive
 product energy) DYADICALLY in the conductor `f ∈ [F, 2F]`, recovering the `1/f`
 per-block weight and closing the C3a `(q/φq)`↔`(1/φd)` weight mismatch.  That dyadic
-reassembly is the remaining analytic core of C3c and is left as the single named
-`hLargeDisc` input.
+reassembly was the remaining analytic core of C3c and is left here as the single named
+`hLargeDisc` input (`general_BV_cutoff_unconditional`, `WindowSmallChi.lean`, needs none).
 
 Only `[propext, Classical.choice, Quot.sound]` are used.
 -/

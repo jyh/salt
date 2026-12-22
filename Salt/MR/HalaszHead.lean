@@ -41,11 +41,11 @@ M-dependence power-count (the `(mn)^{−c}` decay alone kills the `(X/y)²`).
 
 ## T-0 PREPARATION — the fgJ-instantiated ball-decay scaffolding
 
-The T-0 assembly (Lift Step 3) discharges `halasz_ball_decay`'s three binders
+The T-0 assembly (Lift Step 3) was to discharge `halasz_ball_decay`'s three binders
 (`HalaszCore.lean:444-446`) `hsplit`/`hhead`/`htail` at the concrete seam data,
-producing `halasz_ball_decay_unconditional` ⟹ `T1_pointwise_decay` unconditional.
-The `hhead` binder awaits Part 1's `prop21_unconditional` (H-EXIT); it is NOT
-available yet.  This file lands the pieces that consume ONLY landed inputs:
+making `halasz_ball_decay` ⟹ `T1_pointwise_decay` unconditional.
+The `hhead` binder awaited Part 1's H-EXIT (since: `prop21_unconditional_clean`,
+`HExit.lean`).  This file lands the pieces that consume ONLY landed inputs:
 
 * `head_prep_utail` — the `htail` discharge from `s2_tail_ledger` (the tail ledger
   restated in the `(log X)^{−1/2}` rpow shape `halasz_ball_decay` demands).
@@ -227,7 +227,7 @@ theorem contour_A13_A14_head_sharp
 
 Everything below consumes ONLY landed inputs (`s2_tail_ledger`, `halasz_ball_decay`,
 `T1_pointwise_decay`, `norm_fgJ_le`, `norm_costwist_le`).  The `hhead` binder is
-carried as a NAMED hypothesis, awaiting Part 1's `prop21_unconditional` (H-EXIT). -/
+carried as a NAMED hypothesis (written before Part 1's H-EXIT landed). -/
 
 /-- **`htail` discharge (`head_prep_utail`).**  The S2′ tail ledger `s2_tail_ledger`
 restated in the `(log X)^{−1/2}` rpow shape that `halasz_ball_decay`'s `htail` binder

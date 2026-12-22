@@ -64,11 +64,11 @@ that disposition in the kernel rather than in this prose: `efMultTotal_le_diviso
 
 `psi_explicit_sharpM` / `psi_sharp_at_efHeightM` below are **N1 COMPLETE, UNCONDITIONAL IN
 SIMPLICITY**: the surviving hypotheses are primitivity + the ranges + `hsep` (the well-spacing
-`∃T'`/`∃σ₀'` dodge wave 2 already carried). What A3/A4 still owe downstream is unchanged by this
+`∃T'`/`∃σ₀'` dodge wave 2 already carried). What A3/A4 then owed downstream is unchanged by this
 wave: **A3** — the numeric batching `∑_{|γ| ≤ T} m_ρ/|ρ| ≪ (log qT)²` (unit windows against
 `LFunction_halfbox_zero_count`, now read with multiplicity, and `efMultTotal ≪ T log(qT)`);
 **A4** — the `y^{β₀}/β₀` isolation of the exceptional zero out of `efZeroSumM` and the
-`y^{1/4} log y` prime-power tail.
+`y^{1/4} log y` prime-power tail. A3 has landed since: `efMultHarmonic_box_le`.
 -/
 
 open Complex DirichletCharacter ArithmeticFunction Filter Set Metric MeromorphicOn Function
@@ -1025,7 +1025,7 @@ of the analytic divisor, i.e. already with multiplicity).
 At a set of simple zeros this specializes back to wave 2's statement through
 `efZeroSumM_eq_of_simple` / `efMultTotal_eq_card_of_simple`.
 
-**What A3/A4 still owe downstream**: A3 — the batching `∑_{|γ| ≤ T} m_ρ/|ρ| ≪ (log qT)²` and the
+**What A3/A4 then owed downstream**: A3 — the batching `∑_{|γ| ≤ T} m_ρ/|ρ| ≪ (log qT)²` and the
 numeric `efMultTotal ≪ T log(qT)` from unit windows against the half-box count; A4 — the
 `y^{β₀}/β₀` isolation of the exceptional zero out of `efZeroSumM` and the `y^{1/4} log y`
 prime-power tail. Neither is affected by the re-base beyond reading the count with

@@ -33,8 +33,8 @@ landed SW zero-theory chain gives:
   exactly the missing (a)-grade bound.  (Only the sub-band `|t| ≲ 1/log X` closes by a
   tangent/FTC estimate — a strictly smaller range than the join needs.)
 * **(c) — THE EXIT TAKEN.**  The general-χ H2 floor is landed in NAMED-HYPOTHESIS form
-  (`chi_floor_low_of_Llower`), pinning the exact interface the future (a)-stone must
-  supply; and the PRINCIPAL character `χ₀` is landed UNCONDITIONALLY
+  (`chi_floor_low_of_Llower`), pinning the exact interface that `ChiLLower.lean`
+  supplies since; and the PRINCIPAL character `χ₀` is landed UNCONDITIONALLY
   (`chi_floor_low_principal`), where the ζ-side pole patch `Salt.MR.zeta_lower_small_t`
   supplies the missing lower bound outright.  Consequently ROUTE A closes WHOLE and
   unconditionally at `χ = χ₀` (`chi_floor_all_principal`), and closes for every χ modulo

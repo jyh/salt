@@ -63,9 +63,9 @@ factors (modulus one on the boundary; mathlib's `Complex.canonicalFactor`,
 `norm_canonicalFactor_eval_circle_eq_one`), whose logarithmic derivative differs from
 `Σ m_ρ/(s−ρ)` by an `O(1/R)`-per-zero correction absorbed into `O(log M₀)`. Threading the
 Blaschke normalization through `extract_zeros_poles`'s (linear) factorization + the
-`Complex.log`-branch existence on the ball is the remaining Z3 plumbing; it consumes the identity
-and h-non-vanishing landed here and closes `norm_logDeriv_sub_sum_le`'s hypothesis. Until then the
-`‖h'/h‖` bound is the single stated hypothesis (of `norm_logDeriv_sub_sum_le`).
+`Complex.log`-branch existence on the ball was the remaining Z3 plumbing; it consumes the identity
+and h-non-vanishing landed here and closes `norm_logDeriv_sub_sum_le`'s hypothesis. Here the
+`‖h'/h‖` bound is a hypothesis; `LFunction_norm_logDeriv_sub_sum'` (`MaxModulus`) has none.
 -/
 
 namespace Salt.SW

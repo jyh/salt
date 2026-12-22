@@ -32,7 +32,7 @@ a single, precisely-stated hypothesis `PsiToPiCore`.
   the polylog conversion absorption (via `absorb_nat`, `√x·(1+log x)³ = o(x/L^A)`),
   and the constant `C := 5 + 2C'`.
 
-## The single deferred piece: `PsiToPiCore`
+## The single piece deferred here: `PsiToPiCore` (proved since: `psiToPiCore_holds`)
 
 `PsiToPiCore` isolates *exactly* the discretized-Abel analytic content: per `x`,
 given a scale-uniform bound `M` on the ψ-form q-sum (`∀ y ≤ x, ∑_q dispDisc y q ≤ M`
@@ -97,7 +97,7 @@ lemma sum_omega_mul_le {Q : ℕ} (hQ : 1 ≤ Q) {L : ℝ} (hL : 0 ≤ L) :
     _ ≤ Real.logb 2 Q * L * (4 * (1 + Real.log Q)) :=
         mul_le_mul_of_nonneg_left (sum_inv_totient_le Q hQ) (by positivity)
 
-/-! ## The discretized-Abel core (single deferred hypothesis) -/
+/-! ## The discretized-Abel core (the hypothesis deferred here; `psiToPiCore_holds` proves it) -/
 
 /-- **The discretized-Abel core (node V4, deferred).** The genuine analytic heart
 of the ψ→π transfer, isolated as a single hypothesis. For each `x ≥ 2` and each

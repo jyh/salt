@@ -216,7 +216,7 @@ LANDED here (all sorry-free, axioms `⊆ [propext, Classical.choice, Quot.sound]
 * `norm_dhIntegrand_le` — the pointwise DH integrand bound (M3-3c): the analytic core of `J`.
 * `dh_repulsion_of_LFunction_one_lower` — the Siegel-MVT inversion (M4): the endgame, ready.
 
-### The single remaining obstruction (corrected from the design)
+### The obstruction then left (since: `dh_repulsion_ordered`, `TBalR8.lean`)
 
 `norm_dhIntegrand_le` is `O(1)` in `t`, NOT `o(t⁻¹)`: the corpus's `ζ` and `L` bounds are
 each LINEAR in `|t|` (`Zc_growth`, `LFunction_growth`), so their product is `O(|t|²)` and the
@@ -239,7 +239,7 @@ kernel's `O(|t|⁻²)` only cancels it. Hence:
 RECOMMENDED next attempt: route (b) (finite-`N` truncation) — it stays inside the corpus (no
 new subconvexity), and the truncation error is already the landed
 `norm_LFunction_sub_partial_le_strip`. The trade is a longer `N`-optimization bookkeeping in
-place of the (unbuilt) subconvexity. This is the honest multi-session bulk that remains.
+place of the (unbuilt) subconvexity. This was the honest multi-session bulk that remained.
 
 ### Honesty (HB-ENGINE, R4)
 

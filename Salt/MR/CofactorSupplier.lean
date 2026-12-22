@@ -939,7 +939,7 @@ multiplicativity is `RamWeight.blockOmega_pow_mul_coprime` — and its linearisa
 LANDED slot `ellLin (g_x)`, because `ellLin` reads its datum at primes only.  So what is left
 is exactly the `y₂`-pin CASE-A supply at a WIDE scale window (the dissection walks `[k/D, k]`,
 not a dyadic window), which is `CaseASocket.caseA_partial_supply2`'s clone at
-`SPartStation.center_halasz_supply_wide`'s window — item 3 of the supplier wave.
+`SPartStation.center_halasz_supply_wide`'s window; since: `caseA_partial_supply_wide`.
 
 ⚠ THE TRAP (design v4): the damped datum is multiplicative on COPRIMES only, never completely
 multiplicative (`x^{ω(p^k)} = x ≠ x^k`), so the cheap completely-multiplicative constant does

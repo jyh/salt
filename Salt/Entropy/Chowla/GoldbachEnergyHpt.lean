@@ -294,7 +294,7 @@ Alternative (b): gate `W3_AE_d_of_sieve`'s `hpt` at `4 ≤ ε²H` (a QuadrupleCo
 and keep `else 0`.  Then `primeWindow_odd_of_four_le` + `repCount_eq_zero_of_window_odd`
 close the odd branch directly.
 
-## GB-15 SEAM: what remains after this file
+## GB-15 SEAM: what this file left (closed since: `bigXi_bounded`)
 
 Landed here (all axiom-clean, `[propext, Classical.choice, Quot.sound]`):
   • `repCount_eq_zero_of_window_odd`, `primeWindow_odd_of_four_le` — the odd branch.
@@ -316,5 +316,5 @@ factor depending on `ε` (allowed: `hsq_holds*` take `C₁` as input; the final 
 quantifies `ε` outermost).  Template: `Salt/Brun/M5Assembly.lean` (rpow bookkeeping
 `rpow_tenth_sq`, `guardedErrorSum_le`).  Compose with `hsq_holds*` (no-`if` variant
 per the FIX) into `W3_AE_d_of_sieve` → `bigXi_bounded_of_sieve`; GB-14b's lcm bound
-is the only other open input to the |Ξ_H| ≤ C hookup.
+was the only other open input to the |Ξ_H| ≤ C hookup.
 -/

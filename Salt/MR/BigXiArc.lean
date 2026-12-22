@@ -99,9 +99,9 @@ into `Salt/MR/All.lean` at first landing: `BigXiArc` had no consumer until S9
 (the major-arc reduction) existed.  See also the Stone-7 amendment section
 below (2026-07-26): the tight q-dependent radius is now the primary export.
 
-## The remaining ladder (enumerated for the morning)
+## The ladder that was left (climbed since at `B₅ = 12`: `minorArcBoundTight_twelve`)
 
-The obligation `MinorArcBound B₅` is all that is left, and it splits:
+The obligation `MinorArcBound B₅` was all that was left, and it split:
 
 * **L1 `expSum_partial_summation`** [B, ~200] — strip the `1/p` weight: Abel
   summation turns `S_H(α) = ∑_{p ∈ 𝒫_H} (1/p) e(αp)` into

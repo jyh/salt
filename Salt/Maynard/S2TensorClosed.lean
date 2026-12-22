@@ -11,8 +11,8 @@ import Salt.Maynard.HOmit
 
 Combines `s2_tensor_lower` (S2Tensor.lean) with the two now-closed sum-level
 atoms `H_main_bound_closed` (HMainClose.lean) and `H_omit_bound_closed`
-(HOmit.lean).  The only remaining hypotheses are structural (`hR`) plus the
-`k ≥ 16` / `3T ≤ k` regime conditions and the narrow transfer atom
+(HOmit.lean).  The only remaining hypotheses are structural (`hR`), the
+signs `0 ≤ T` and `0 ≤ B₁`, the `k ≥ 16` / `3T ≤ k` regime conditions and the narrow transfer atom
 `hA11 : A₁⁽¹⁾ ≤ (1/4)·A₁` (a bound on the ratio `A₁⁽¹⁾/A₁`, discharged from
 `A1_1_upper_split` + the sharp `B₁/A₁` bounds in a later node).
 -/

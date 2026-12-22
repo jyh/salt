@@ -75,8 +75,8 @@ and `𝒥 = {1,…,J}` is one more instantiation at zero further bytes.
 * **§5** `norm_MlamGrChiMask_le_split` and THE DELIVERABLE `MlamGrChiMask_rate`.
 * **§6** the `blockMask` fidelity bridges.
 
-Explicit constants throughout; no `O(·)` in any statement.  The only hypothesis anywhere is
-the corpus's standing slot `MmuChiRate`.
+Explicit constants throughout; no `O(·)` in any statement.  The only analytic hypothesis is
+the standing slot `MmuChiRate`; the rate also asks two bounds on the sums of `maskTailWeight`.
 -/
 
 open scoped BigOperators

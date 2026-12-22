@@ -31,9 +31,9 @@ real-χ region transport needs.  It does NOT, and the reason is structural:
   `L(·,χ)` ITSELF together with the deep-regime guard `N^{1−β₀} ≤ e` — it bites only when `χ`
   already has a Siegel zero.
 
-So the composition FAILS in the no-exceptional-zero branch: there the corpus has no `L(1,χ)`
-lower bound at all.  An unconditional uniform-in-`q` `L(1,χ) ≫_ε q^{−ε}` is a genuine port
-(Landau's hyperbola argument, or the class-number bound `L(1,χ) ≫ q^{−1/2}`), in neither
+So the composition FAILS in the no-exceptional-zero branch: there the corpus had no `L(1,χ)`
+lower bound at all (since: `l1LowerEffective_goldenGate`, `≫ q^{−5/2}`).  `L(1,χ) ≫_ε q^{−ε}`,
+uniform in `q`, is a genuine port (Landau's hyperbola, or the class-number `≫ q^{−1/2}`), in neither
 mathlib nor Salt.  **That port is NOT what the growing floor needs, however** — see below.
 
 ## What the growing floor actually needs (and what is landed here)

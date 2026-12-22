@@ -5023,7 +5023,7 @@ open Salt.Tactic in
 -- consistent and nothing follows.
 --
 -- ⟦THE RESIDUE, STATED⟧ `LFunctionInvShallowVk` — the `L(·,χ)` analogue of the landed
--- `Salt.SW.zeta_inv_shallow`, moved from the classical width to the VK width.  It is the ONLY
+-- `Salt.SW.zeta_inv_shallow`, moved from the classical width to the VK width.  It was the ONLY
 -- open analytic input: `hzf` is landed above, `hbox` IS this Prop, and the contour shift +
 -- budget + de-smoothing are line-for-line mirrors of `MobiusRateClose` (`MmuChiRate_residue`
 -- records the exact remaining implication).  The file's §6 banks the route (the

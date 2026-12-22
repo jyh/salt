@@ -267,7 +267,7 @@ theorem dhLSeries_identity [NeZero q] (χ : DirichletCharacter ℂ q) (hsq : χ 
       (χ.LSeriesSummable_of_one_lt_re hs), LSeries_one_eq_riemannZeta hs,
       ← DirichletCharacter.LFunction_eq_LSeries χ hs]
 
-/-! ## M3 / M4 — the named obstruction (the contour bookkeeping, PROSE, not `sorry`)
+/-! ## M3 / M4 — the obstruction named here (PROSE; the target is proved since, `TBalR8.lean`)
 
 M1 (`dhLSeries_identity` + `dhDetector_mellin`) and M2 (`dhDetector_floor`,
 `dhDetector_pos`) are LANDED above. M3 (the upper contour) and M4 (the balance +

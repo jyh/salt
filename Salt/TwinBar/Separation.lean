@@ -221,11 +221,11 @@ theorem indistWall_nonempty : Nonempty IndistWall :=
 /-! ## M5 — the door leg, the threshold leg, and the R4 open board
 
 The two remaining master legs re-export LANDED, axiom-clean theorems.  The door is
-the ONLY route from an input to twins; its premise is class-D open. -/
+the only one of them that reaches twins; its premise is class-D open. -/
 
 /-- **The door leg (W2), `input_breaks_wall`.**  The LANDED door: a distributional
-input at strength `TwinB_min` walks through the wall to twins.  This is the ONLY
-twin-existence implication in the whole thread, and its premise is class-D OPEN. -/
+input at strength `TwinB_min` walks through the wall to twins.  This is the only
+twin-existence implication in this file, and its premise is class-D OPEN. -/
 theorem input_breaks_wall : TwinB_min → TwinPrimeConjecture :=
   twinB_min_implies_twins
 
@@ -256,7 +256,7 @@ example : (1 / Real.log 2 - 1) * (2 * Real.log 2) = 2 - 2 * Real.log 2 := by
 
 /-! ### The R4 open board (class-D, STATED-NOT-ATTEMPTED, never `sorry`'d)
 
-These are the ONLY routes to actual twin progress; ALL are open, none attempted:
+The routes to actual twin progress this file records; ALL are open, none attempted here:
 
 * **The door's premise** `TwinB_min` (= `TwinTypeII`), re-recorded below — the
   flagship Challenge 2.  A level-θ distributional input, class-D.

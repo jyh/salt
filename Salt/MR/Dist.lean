@@ -29,19 +29,19 @@ WHAT THIS FILE LANDS (the tractable, load-bearing core):
   (design audit target `0.78 = Σ_p 1/(p(p−1))`, first term `p=2,k=2 → 1/4`;
   the telescoping majorant is what ships).
 
-RESIDUAL (`χ ≠ 1` only — the `q = 1` half CLOSED 2026-07-19): for `χ = 1`,
+THE RESIDUAL OF ITS DATE (`χ ≠ 1`; the `q = 1` half CLOSED 2026-07-19): for `χ = 1`,
 `t ≠ 0` the identity `𝔻² = loglog x + Re log ζ(1+1/logx+it) + O(1)` is landed —
 `euler_osc_truncation` (`Salt/MR/PrimeSigmaShift.lean`) +
 `euler_osc_bridge_unconditional` (`Salt/MR/PrimeTail.lean`) control both the
 `p > x` truncation and the `σ = 1 vs 1+1/logx` shift, yielding UNCONDITIONAL
-`lambda_nonpret` (`Salt/MR/NonPretClose.lean`).  What is left is the `χ ≠ 1`
-twist.  CORRECTION (2026-07-24): the log-Euler product for characters IS in
+`lambda_nonpret` (`Salt/MR/NonPretClose.lean`).  The `χ ≠ 1` twist is
+`chi_dist_bridge` since.  CORRECTION (2026-07-24): the log-Euler product for characters IS in
 mathlib — `DirichletCharacter.LSeries_eulerProduct_exp_log`
 (`Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean:137`,
 `exp(Σ'_p −log(1−χ(p)p^{−s})) = L(s,χ)`), the exact analogue of the
 `riemannZeta_eulerProduct_exp_log` this corpus already rides; the earlier claim
 that only the log-DERIVATIVE bridge (`Salt.SW.logDeriv_LFunction_eq`,
-`EulerBridge.lean:145`) was available was WRONG.  The remaining `χ ≠ 1` work is
+`EulerBridge.lean:145`) was available was WRONG.  The `χ ≠ 1` work was
 therefore transporting the truncation / `σ`-shift estimates across the twist,
 not supplying a missing Euler bridge.  Constant audit — the "chain-G additive =
 5.00 EXACT" is the total `O(1)` of that full chain; it cannot be pinned here
