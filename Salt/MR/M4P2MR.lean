@@ -139,55 +139,6 @@ theorem ramP2coeffMR_norm_div_le {N X P Q : ℕ} (hX : 1 ≤ X) {n : ℕ} (hn : 
       _ ≤ 2 * Real.logb 2 (2 * (X : ℝ)) / (X : ℝ) * (n : ℝ) :=
           mul_le_mul_of_nonneg_left hnlo hB0
 
-/-- **The `p²` cofactor count** (`SmallStones.card_ramP2_cofactors_le`, re-derived — the
-original is `private`).  The cofactors `m` with `p ∣ m` and `X ≤ pm ≤ 2X` inject into
-`[1, 2X/p²]` via `m ↦ m/p`. -/
-private lemma cardMR_ramP2_cofactors_le (N X p : ℕ) (hp : 0 < p) :
-    ((((ramHonMR N X p).filter (fun m => p ∣ m)).card : ℕ) : ℝ)
-      ≤ 2 * (X : ℝ) / (p : ℝ) ^ 2 := by
-  classical
-  have hcard : ((ramHonMR N X p).filter (fun m => p ∣ m)).card
-      ≤ (Finset.Icc 1 (2 * X / (p * p))).card := by
-    refine Finset.card_le_card_of_injOn (fun m => m / p) ?_ ?_
-    · intro m hm
-      simp only [Finset.coe_filter, Set.mem_setOf_eq] at hm
-      obtain ⟨hmem, hdvd⟩ := hm
-      rw [ramHonMR, Finset.mem_filter, Finset.mem_Icc] at hmem
-      obtain ⟨⟨hm1, _hmN⟩, _hlo, hhi⟩ := hmem
-      have hpm : p * m ≤ 2 * X := by
-        have : ((p * m : ℕ) : ℝ) ≤ ((2 * X : ℕ) : ℝ) := by push_cast; linarith
-        exact_mod_cast this
-      obtain ⟨k, hk⟩ := hdvd
-      have hk0 : 1 ≤ k := by
-        rcases Nat.eq_zero_or_pos k with h0 | h0
-        · rw [h0, Nat.mul_zero] at hk; omega
-        · exact h0
-      have hkdiv : m / p = k := by rw [hk]; exact Nat.mul_div_cancel_left k hp
-      have hkle : k ≤ 2 * X / (p * p) := by
-        rw [Nat.le_div_iff_mul_le (by positivity)]
-        calc k * (p * p) = p * (p * k) := by ring
-          _ = p * m := by rw [hk]
-          _ ≤ 2 * X := hpm
-      simp only [Finset.coe_Icc, Set.mem_Icc, hkdiv]
-      exact ⟨hk0, hkle⟩
-    · intro m₁ hm₁ m₂ hm₂ heq
-      simp only [Finset.coe_filter, Set.mem_setOf_eq] at hm₁ hm₂
-      have h1 : m₁ / p * p = m₁ := Nat.div_mul_cancel hm₁.2
-      have h2 : m₂ / p * p = m₂ := Nat.div_mul_cancel hm₂.2
-      have h3 : m₁ / p = m₂ / p := heq
-      rw [← h1, ← h2, h3]
-  have hIcc : (Finset.Icc 1 (2 * X / (p * p))).card = 2 * X / (p * p) := by
-    rw [Nat.card_Icc, Nat.add_sub_cancel]
-  rw [hIcc] at hcard
-  have hstep : (((2 * X / (p * p) : ℕ)) : ℝ) ≤ ((2 * X : ℕ) : ℝ) / ((p * p : ℕ) : ℝ) :=
-    Nat.cast_div_le
-  have hcast : ((2 * X : ℕ) : ℝ) / ((p * p : ℕ) : ℝ) = 2 * (X : ℝ) / (p : ℝ) ^ 2 := by
-    push_cast; ring
-  have hleft : (((ramHonMR N X p).filter (fun m => p ∣ m)).card : ℝ)
-      ≤ (((2 * X / (p * p) : ℕ)) : ℝ) := by exact_mod_cast hcard
-  rw [hcast] at hstep
-  linarith
-
 /-- The inner (`p`-fixed) row of the `p²` domain sum: `∑_m 2/(pm) ≤ 4/p²`
 (`SmallStones.ramP2_inner_row_le`, re-derived — the original is `private`). -/
 private lemma ramP2MR_inner_row_le (N X p : ℕ) (hX : 1 ≤ X) (hp : 0 < p) :
@@ -207,7 +158,7 @@ private lemma ramP2MR_inner_row_le (N X p : ℕ) (hX : 1 ≤ X) (hp : 0 < p) :
   have hbound := Finset.sum_le_card_nsmul _ _ _ hterm
   rw [nsmul_eq_mul] at hbound
   refine hbound.trans ?_
-  have hc := cardMR_ramP2_cofactors_le N X p hp
+  have hc := card_ramP2_cofactors_le N X p hp
   have hmul : (((ramHonMR N X p).filter (fun m => p ∣ m)).card : ℝ) * (2 / (X : ℝ))
       ≤ (2 * (X : ℝ) / (p : ℝ) ^ 2) * (2 / (X : ℝ)) :=
     mul_le_mul_of_nonneg_right hc (by positivity)
