@@ -15,7 +15,7 @@ A3W landed `mainA3_of_block_remainders_W` with the single slot `hBVblocksW` and 
 discrepancy at the Q-SHIFTED modulus `Q·d` and CRT class `crtClassW Q d a`.  This file constructs
 the W-mirrors of the landed box/band DECOMPOSITION and PRICING suppliers that feed that bridge —
 the analogue of the landed chain `PieceDecomp` → `hBlock_of_window_prices` →
-(box: `hNum_at_op_sqrtD`; band: `Plo_discharge` + the `BandIdent` identifications) at the shifted
+(box: `hNum_at_op`; band: `Plo_discharge` + the `BandIdent` identifications) at the shifted
 class:
 
 * **Part A — the W box objects**: `blockBoxResCountW`/`blockBoxUnitCountW` (free modulus `m`,
@@ -35,7 +35,7 @@ class:
 * **Part E — the box pricing**: `blockBoxW_windowDisc_eq` (the R₀-free core
   `WindowSW.blockBox_windowDisc_eq_res` at `d := Q·d'`, `R₀ := crtClassW Q d' a`, folded into
   the W count objects), `hHD_of_box_discW` (the T-difference feeder), and `hNum_at_opW` — the
-  W-mirror of `SqrtDFold.hNum_at_op_sqrtD`: the three-way survivor split
+  W-mirror of `MediumFloor.hNum_at_op`: the three-way survivor split
   (`MediumFloor.box_disc_three_way`, r(d)-generalized per C4) at
   `Dset := ((divisors Ps).filter (·<bound)).image (Q * ·)` and
   `r := fun m => crtClassW Q (m/Q) a`, with the same `z·y` support floor
@@ -396,7 +396,7 @@ theorem hHD_of_box_discW {x z y : ℕ} {ε₀ : ℝ} {j N M lo hi X Q a : ℕ} (
   rw [← hid, Complex.norm_real, Real.norm_eq_abs]
 
 open Classical in
-/-- **`hNum_at_opW`** — the W-mirror of `SqrtDFold.hNum_at_op_sqrtD`: the completed three-way
+/-- **`hNum_at_opW`** — the W-mirror of `MediumFloor.hNum_at_op`: the completed three-way
 survivor split at the `z·y` floor for an ordering-clear W box, at the Q-SHIFTED family.  The
 box's `d`-guarded W honest-discrepancy sum — the EXACT `hHigh` summand of
 `hBlockW_of_window_prices` (`Phi k := Σ_{i ∈ boundary} Price i`, a `≤ 3`-term sum by

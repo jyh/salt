@@ -563,7 +563,7 @@ theorem doorFuseFrame_L_pow {j : ℕ} (hj : 8388608 ≤ j) (hj64 : j ≤ 2 ^ 64)
     exact_mod_cast h
   have hP12 : ((calP (AdoorL 16384) (3072 * 16384) 1 : ℕ) : ℝ)
       ≤ ((calP (AdoorL 16384) (3072 * 16384) 2 : ℕ) : ℝ) := by
-    exact_mod_cast calP_door_one_le_two_L hM1
+    exact_mod_cast s15_calP_L_one_le_two hM1
   have hP10 : (0 : ℝ) < ((calP (AdoorL 16384) (3072 * 16384) 1 : ℕ) : ℝ) :=
     lt_of_lt_of_le (by positivity) hP1
   have hP20 : (0 : ℝ) < ((calP (AdoorL 16384) (3072 * 16384) 2 : ℕ) : ℝ) :=

@@ -177,28 +177,19 @@ theorem opf_Q_le : opQ ≤ opW' ^ opW' := by
 
 /-! ### Part 3 — the sifting moduli `P`, `P⋆` (squarefree, supports, coprimality) -/
 
-/-- A finite product of distinct primes is squarefree (local copy of the landed
-`Salt.M5Assembly.prod_primes_squarefree` pattern — that one lives on the Brun track). -/
-theorem opf_prod_primes_squarefree {s : Finset ℕ} (hs : ∀ p ∈ s, p.Prime) :
-    Squarefree (∏ p ∈ s, p) :=
-  Finset.squarefree_prod_of_pairwise_isCoprime
-    (fun p hp q hq hpq => Nat.coprime_iff_isRelPrime.mp
-      ((Nat.coprime_primes (hs p hp) (hs q hq)).mpr hpq))
-    (fun p hp => (hs p hp).squarefree)
-
 /-- **Deliverable 6a**: `opP x` is squarefree. -/
 theorem opf_P_sq : ∀ x, Squarefree (opP x) := by
   intro x
   have h : opP x = ∏ p ∈ (Finset.Ico opW' (opZ x)).filter Nat.Prime, p := rfl
   rw [h]
-  exact opf_prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2
+  exact Salt.Maynard.prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2
 
 /-- **Deliverable 6b**: `opPs x` is squarefree. -/
 theorem opf_Ps_sq : ∀ x, Squarefree (opPs x) := by
   intro x
   have h : opPs x = ∏ p ∈ (Finset.Ico opW' (opY x)).filter Nat.Prime, p := rfl
   rw [h]
-  exact opf_prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2
+  exact Salt.Maynard.prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2
 
 /-- **Deliverable 7a**: the prime support of `opP x` is the prime window `[opW', opZ x)`. -/
 theorem opf_P_primeFactors :

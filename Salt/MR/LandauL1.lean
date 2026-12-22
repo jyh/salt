@@ -182,15 +182,6 @@ lemma L1LowerEffective_half_iff (c : ℝ) :
 
 /-! ## §2 — the absorption arithmetic (law #253: gates in-statement) -/
 
-/-- `log Y ≤ 2√Y` for `Y > 0` — the sub-linearity used by every absorption below
-(`log Y = 2 log √Y ≤ 2(√Y − 1)`). -/
-lemma log_le_two_mul_sqrt {Y : ℝ} (hY : 0 < Y) : Real.log Y ≤ 2 * Real.sqrt Y := by
-  have hs : 0 < Real.sqrt Y := Real.sqrt_pos.mpr hY
-  have h1 : Real.log (Real.sqrt Y) ≤ Real.sqrt Y - 1 := Real.log_le_sub_one_of_pos hs
-  have h2 : Real.log Y = 2 * Real.log (Real.sqrt Y) := by
-    rw [Real.log_sqrt hY.le]; ring
-  linarith
-
 /-- **The absorption kernel.**  A debit `K₁ + K₂·log q` at `q ≤ Y^w` is `≤ ε·Y` past an
 EXPLICIT gate `G` on `Y` (law #253: `G` is produced, and the gate `G ≤ Y` is a hypothesis of
 the conclusion, not an "eventually").  The mechanism: `log q ≤ w·log Y ≤ 2w·√Y = o(Y)`. -/
@@ -218,7 +209,7 @@ theorem logq_absorbed {K₁ K₂ w ε : ℝ} (hK₂ : 0 ≤ K₂) (hw : 0 ≤ w)
   have hlogq : Real.log q ≤ w * Real.log Y := by
     have h := Real.log_le_log hq0 hqY
     rwa [Real.log_rpow hY0] at h
-  have hlogY : Real.log Y ≤ 2 * Real.sqrt Y := log_le_two_mul_sqrt hY0
+  have hlogY : Real.log Y ≤ 2 * Real.sqrt Y := Salt.SW.log_le_two_sqrt hY0
   have hKq : K₂ * Real.log q ≤ K₂ * w * (2 * Real.sqrt Y) := by
     have h1 : K₂ * Real.log q ≤ K₂ * (w * Real.log Y) :=
       mul_le_mul_of_nonneg_left hlogq hK₂

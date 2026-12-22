@@ -90,7 +90,7 @@ Nothing is fired here; the compose comes after CAPGATE.
 ## §5 — ⟦PIECE 5⟧ THE TWIN AT THE GRADED BAND WIRE
 
 `logChowla2_capstone_final_const'_graded` is §4's twin with the UNGRADED band wire replaced by
-`S12FuseCompose.m4_fuse_hband_of_bandBase_graded` (⟦B5-HOIST⟧).  The graded wire carries the
+`S11Hoist.m4_hband_at_door_slot_split_graded` (⟦B5-HOIST⟧).  The graded wire carries the
 `M`-slope `C' ≤ Cb·M^{2.1}` with `Cb` in the top constant block, so
 `S11HoistGrade.s11_grade_absorption` pays `S13BandGate.grade` at an explicit `M`-floor `Mfl`
 instead of leaving it a naked hypothesis on the consumer.  The delta against §4 is two lines:
@@ -530,7 +530,7 @@ theorem logChowla2_capstone_final_const' (Aexp : ℝ) (hAexp : 0 < Aexp) :
   obtain ⟨Cg, ε, K, δ₀, Hcap, hCg, hε, hK, hδ₀, hroad⟩ := m4_second_road_L2_hloCap
   obtain ⟨Ct, hCt, hfuse⟩ := m4_closure_fuse_zero'_const_nonneg
   obtain ⟨Cq, cs, T₀, Kq, Ks, hCq, hcs, hT₀, hKq, hKs, -⟩ := m4_fuse_hcap_of_capWS
-  obtain ⟨x₀, hbandsplit⟩ := m4_fuse_hband_of_bandBase mmuChiRate_holds_gated Aexp hAexp
+  obtain ⟨x₀, hbandsplit⟩ := m4_hband_at_door_slot_split mmuChiRate_holds_gated Aexp hAexp
   refine ⟨Cg, ε, K, δ₀, Ct, Cq, cs, T₀, Kq, Ks, x₀,
     max Hcap (max arcFloor36 loglogFloor50), hCg, hε, hK, hδ₀, hCt, hCq, hcs, hT₀, hKq,
     hKs, ?_⟩
@@ -621,8 +621,8 @@ set_option maxHeartbeats 1000000 in
 /-- **⟦THE CAPSTONE TWIN AT THE GRADED BAND WIRE⟧**
 (`logChowla2_capstone_final_const'_graded`).
 
-§4's twin with ONE wire swapped: `S12FuseCompose.m4_fuse_hband_of_bandBase` (UNGRADED) OUT,
-`S12FuseCompose.m4_fuse_hband_of_bandBase_graded` (⟦B5-HOIST⟧, §6 there) IN.  Everything else
+§4's twin with ONE wire swapped: `S11Hoist.m4_hband_at_door_slot_split` (UNGRADED) OUT,
+`S11Hoist.m4_hband_at_door_slot_split_graded` (⟦B5-HOIST⟧) IN.  Everything else
 is §4's, byte for byte: the eleven constants, `x₀` and `Hcap` in the top block, `∀ Cp ≥ 0`, `R`
 before `M`, the EDGE-5 payload conjunct `R.Hlo ≤ max Hcap U1floor`, the conclusion
 `¬ logChowla2Fails R.eps R.x R.ω`, and ALL SIXTEEN residue binders (⟦A⟧, ⟦B1'⟧ at
@@ -733,7 +733,7 @@ theorem logChowla2_capstone_final_const'_graded (Aexp : ℝ) (hAexp : 0 < Aexp) 
   obtain ⟨Ct, hCt, hfuse⟩ := m4_closure_fuse_zero'_const_nonneg
   obtain ⟨Cq, cs, T₀, Kq, Ks, hCq, hcs, hT₀, hKq, hKs, -⟩ := m4_fuse_hcap_of_capWS
   obtain ⟨x₀, Cb, hCb, hbandsplit⟩ :=
-    m4_fuse_hband_of_bandBase_graded mmuChiRate_holds_gated Aexp hAexp
+    m4_hband_at_door_slot_split_graded mmuChiRate_holds_gated Aexp hAexp
   obtain ⟨Mfl, hMfl, habs⟩ := s11_grade_absorption Cb hCb
   refine ⟨Cg, ε, K, δ₀, Ct, Cq, cs, T₀, Kq, Ks, x₀,
     max Hcap (max arcFloor36 loglogFloor50), Mfl, hCg, hε, hK, hδ₀, hCt, hCq, hcs, hT₀,
@@ -998,7 +998,7 @@ theorem logChowla2_capstone_final_const'_gk (K : ℕ) (hK : K ≤ 170000000)
   obtain ⟨Cg, ε, Kc, δ₀, Hcap, hCg, hε, hKc, hδ₀, hroad⟩ := m4_second_road_L2_hloCap_gk K
   obtain ⟨Ct, hCt, hfuse⟩ := m4_closure_fuse_zero'_const_nonneg_gk K hK
   obtain ⟨Cq, cs, T₀, Kq, Ks, hCq, hcs, hT₀, hKq, hKs, -⟩ := m4_fuse_hcap_of_capWS_gk K
-  obtain ⟨x₀, hbandsplit⟩ := m4_fuse_hband_of_bandBase_gk K mmuChiRate_holds_gated Aexp hAexp
+  obtain ⟨x₀, hbandsplit⟩ := m4_hband_at_door_slot_split_gk K mmuChiRate_holds_gated Aexp hAexp
   refine ⟨Cg, ε, Kc, δ₀, Ct, Cq, cs, T₀, Kq, Ks, x₀,
     max Hcap (max arcFloor36 loglogFloor50), hCg, hε, hKc, hδ₀, hCt, hCq, hcs, hT₀, hKq,
     hKs, ?_⟩
@@ -1170,7 +1170,7 @@ theorem logChowla2_capstone_final_const'_graded_gk (K : ℕ) (hK : K ≤ 1700000
   obtain ⟨Ct, hCt, hfuse⟩ := m4_closure_fuse_zero'_const_nonneg_gk K hK
   obtain ⟨Cq, cs, T₀, Kq, Ks, hCq, hcs, hT₀, hKq, hKs, -⟩ := m4_fuse_hcap_of_capWS_gk K
   obtain ⟨x₀, Cb, hCb, hbandsplit⟩ :=
-    m4_fuse_hband_of_bandBase_graded_gk K mmuChiRate_holds_gated Aexp hAexp
+    m4_hband_at_door_slot_split_graded_gk K mmuChiRate_holds_gated Aexp hAexp
   obtain ⟨Mfl, hMfl, habs⟩ := s11_grade_absorption Cb hCb
   refine ⟨Cg, ε, Kc, δ₀, Ct, Cq, cs, T₀, Kq, Ks, x₀,
     max Hcap (max arcFloor36 loglogFloor50), Mfl, hCg, hε, hKc, hδ₀, hCt, hCq, hcs, hT₀,
@@ -1369,7 +1369,7 @@ theorem logChowla2_capstone_final_const'_graded_gk_pinned (K : ℕ) (hK : K ≤ 
   obtain ⟨Ct, hCt, hfuse⟩ := m4_closure_fuse_zero'_const_nonneg_gk K hK
   obtain ⟨Cq, cs, T₀, Kq, Ks, hCq, hcs, hT₀, hKq, hKs, -⟩ := m4_fuse_hcap_of_capWS_gk K
   obtain ⟨x₀, Cb, hCb, hbandsplit⟩ :=
-    m4_fuse_hband_of_bandBase_graded_gk K mmuChiRate_holds_gated Aexp hAexp
+    m4_hband_at_door_slot_split_graded_gk K mmuChiRate_holds_gated Aexp hAexp
   refine ⟨Cg, ε, Kc, δ₀, Ct, Cq, cs, T₀, Kq, Ks, x₀,
     max Hcap (max arcFloor36 loglogFloor50), s11GradeFloor Cb, hCg, hε, hKc, hδ₀, hCt, hCq,
     hcs, hT₀, hKq, hKs, s11GradeFloor_one_le Cb, hCgle, hεpin, hδpin, ?_⟩

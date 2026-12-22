@@ -89,15 +89,6 @@ theorem capeps_ten21_le_exp50 : (10 : ℝ) ^ (21 : ℕ) ≤ Real.exp 50 := by
   have hn : (10 : ℝ) ^ (21 : ℕ) ≤ (22026 : ℝ) ^ (5 : ℕ) := by norm_num
   rw [h50]; linarith
 
-/-- `y²/4 ≤ e^y` at `y ≥ 0` — `e^y = (e^{y/2})²` against `y/2 ≤ e^{y/2}`. -/
-theorem capeps_sq_le_exp {y : ℝ} (hy : 0 ≤ y) : y ^ 2 / 4 ≤ Real.exp y := by
-  have hhalf : y / 2 ≤ Real.exp (y / 2) := by
-    have := Real.add_one_le_exp (y / 2); linarith
-  have hsq : Real.exp y = (Real.exp (y / 2)) ^ (2 : ℕ) := by
-    rw [← Real.exp_nat_mul]; ring_nf
-  rw [hsq]
-  nlinarith [hhalf, hy]
-
 /-- ⟦SIBLING of `capeps_master_60` (`S13CapGateLinearLH` §1), ceiling `60 → 63`⟧ — the `εr`-budget
 master line at the raised shift cap.  BODY: `capeps_master_60`'s, verbatim, until 2026-11-17 (when
 `_60` became this line's `t ≤ 60` instance); `ht` enters only the closing `nlinarith`, linearly,
@@ -182,7 +173,7 @@ theorem capeps_bigexp (hu : (10 : ℝ) ^ (21 : ℕ) ≤ u) (hμ : (2000 : ℝ) �
   have hmas := capeps_master hu hΛ ht
   have hlogΛ : 0 ≤ Real.log (Real.log μ) := Real.log_nonneg (by linarith)
   have hsq : (Real.log μ) ^ 2 / 4 ≤ μ := by
-    have h := capeps_sq_le_exp hΛ0.le
+    have h := sq_div_four_le_exp hΛ0.le
     rwa [Real.exp_log hμ0] at h
   have h3Λ : 3 * Real.log μ ≤ μ := by nlinarith [hsq, hΛbig, hΛ0]
   have hμ2 : μ ^ 2 = Real.exp (2 * Real.log μ) := by
@@ -217,7 +208,7 @@ theorem capeps_Pbig (hu : (10 : ℝ) ^ (21 : ℕ) ≤ u) (hμ : (2000 : ℝ) ≤
     rw [hrw]
     exact Real.exp_le_exp.mpr (by nlinarith)
   have hsq : (Real.log μ / 2) ^ 2 / 4 ≤ Real.exp (Real.log μ / 2) :=
-    capeps_sq_le_exp (by linarith)
+    sq_div_four_le_exp (by linarith)
   have hbig : 2 * Real.log μ ≤ μ ^ (1 - theta293) := by nlinarith [hsq, hhalf, hΛbig, hΛ0]
   have h500 : μ ^ ((1 : ℝ) / 500) = Real.exp (Real.log μ / 500) := by
     rw [Real.rpow_def_of_pos hμ0]; ring_nf
@@ -666,7 +657,7 @@ theorem s13CapEps_pin_floors {R : ChowlaRegime} {M H L q j A s : ℕ}
     linarith
   · rw [Q83, Real.log_exp, le_div_iff₀ hΛ0]
     have hsq : (Real.log μ) ^ 2 / 4 ≤ μ := by
-      have h := capeps_sq_le_exp hΛ0.le
+      have h := sq_div_four_le_exp hΛ0.le
       rwa [Real.exp_log hμ0] at h
     nlinarith [hsq, hΛbig, hΛ0]
 

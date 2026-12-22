@@ -1621,7 +1621,6 @@ open Salt.Tactic in
   Salt.MR.heps_arm_of_epsFloor
   Salt.MR.regime_head_W_headroom
   Salt.MR.L1LowerEffective_half_iff
-  Salt.MR.log_le_two_mul_sqrt
   Salt.MR.logq_absorbed
   Salt.MR.door_L1_absorbed
   Salt.MR.door_L1_absorbed_subexp
@@ -7242,7 +7241,6 @@ are instances.  Landed declarations are untouched; the `G`-slot never moves. -/
   Salt.MR.MSelect'_L_of_S15Sel''_L
   Salt.MR.MSelect'_L_gk_of_S15Sel''_L_gk
   Salt.MR.s13BlockFloor_le_L
-  Salt.MR.s13_band_log_calP_one_L
   Salt.MR.s13_band_log_calP_one_L_gk
   Salt.MR.s13_band_log_calQK_two_L
   Salt.MR.s13_band_log_calQK_two_L_gk

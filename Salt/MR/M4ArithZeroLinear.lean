@@ -66,17 +66,6 @@ lemma log_calP_door_one_L (M : ℕ) :
     Real.log ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) = (AdoorL M : ℝ) * Real.log 2 :=
   s11_log_calP_doorL_one M
 
-/-- `M4ArithZero.calP_door_one_le_two` (:314) at the linear door. -/
-lemma calP_door_one_le_two_L {M : ℕ} (hM : 1 ≤ M) :
-    calP (AdoorL M) (3072 * M) 1 ≤ calP (AdoorL M) (3072 * M) 2 := by
-  refine Nat.pow_le_pow_right (by norm_num) ?_
-  rw [calE_one, calE]
-  have h1 : 1 ≤ (3072 * M) ^ (2 - 1) := Nat.one_le_pow _ _ (by omega)
-  have h2 : 1 ≤ (Nat.factorial 2) ^ 2 := Nat.one_le_pow _ _ (Nat.factorial_pos 2)
-  calc AdoorL M = AdoorL M * 1 * 1 := by ring
-    _ ≤ AdoorL M * (3072 * M) ^ (2 - 1) * (Nat.factorial 2) ^ 2 :=
-        Nat.mul_le_mul (Nat.mul_le_mul_left _ h1) h2
-
 /-- `M4ArithZero.one_div_H1door_eq_a2Level1` (:326) at the linear door — the G6 certificate
 read as a quotient at `AdoorL`. -/
 lemma one_div_H1doorL_eq_a2Level1_L (M : ℕ) : 1 / H1doorL M = a2Level1_L M := by
@@ -138,7 +127,7 @@ theorem gRows_zero_of_gate_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
   have hP10 : (0 : ℝ) < ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) := by linarith
   have hP12 : ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ)
       ≤ ((calP (AdoorL M) (3072 * M) 2 : ℕ) : ℝ) := by
-    exact_mod_cast calP_door_one_le_two_L hM
+    exact_mod_cast s15_calP_L_one_le_two hM
   have hP20 : (0 : ℝ) < ((calP (AdoorL M) (3072 * M) 2 : ℕ) : ℝ) := by linarith
   have hlogP1 := log_calP_door_one_L M
   have hlog3 : Real.log (1 / 3 : ℝ) = -Real.log 3 := by rw [one_div, Real.log_inv]
@@ -287,7 +276,7 @@ theorem gRows_zero_of_gate'_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
   have hP10 : (0 : ℝ) < ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) := by linarith
   have hP12 : ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ)
       ≤ ((calP (AdoorL M) (3072 * M) 2 : ℕ) : ℝ) := by
-    exact_mod_cast calP_door_one_le_two_L hM
+    exact_mod_cast s15_calP_L_one_le_two hM
   have hP20 : (0 : ℝ) < ((calP (AdoorL M) (3072 * M) 2 : ℕ) : ℝ) := by linarith
   have hlogP1 := log_calP_door_one_L M
   have hlog3 : Real.log (1 / 3 : ℝ) = -Real.log 3 := by rw [one_div, Real.log_inv]
@@ -855,7 +844,7 @@ lemma log_calP_door_one_L_gk (K M : ℕ) :
   push_cast
   rw [Real.log_pow]
 
-/-- `calP_door_one_le_two_L`, at the lever. -/
+/-- `s15_calP_L_one_le_two`, at the lever. -/
 lemma calP_door_one_le_two_L_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :
     calP (AdoorL M) (s13GK K M) 1 ≤ calP (AdoorL M) (s13GK K M) 2 := by
   refine Nat.pow_le_pow_right (by norm_num) ?_

@@ -190,13 +190,6 @@ theorem s13_band_floors {t : ℝ} (ht : 0 < t) (hL : (356600 : ℝ) ≤ Real.log
   · nlinarith [hsqge, hsq, hL]
   · nlinarith [h4ge, hsq4, hL, Real.sqrt_nonneg (Real.sqrt t)]
 
-/-- `log 𝒫₁ = Adoor M · log 2` at the door family (`calE A G 1 = A`). -/
-theorem s13_band_log_calP_one (M : ℕ) :
-    Real.log ((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ) = ((Adoor M : ℕ) : ℝ) * Real.log 2 := by
-  rw [calP, calE_one]
-  push_cast
-  rw [Real.log_pow]
-
 /-- `log 𝒬₂ = 16·A·G·M · log 2` at the door family (`s13_calQK_door_two`). -/
 theorem s13_band_log_calQK_two (M : ℕ) :
     Real.log ((calQK (Adoor M) (3072 * M) M 2 : ℕ) : ℝ)
@@ -249,7 +242,7 @@ theorem s13_band_loglog_calP_one (M : ℕ) :
     rw [show ((2 ^ 36 : ℕ) : ℝ) = (2 : ℝ) ^ (36 : ℕ) by push_cast; ring, Real.log_pow] at h
     push_cast at h
     linarith
-  rw [s13_band_log_calP_one, Real.log_mul (ne_of_gt hApos) (by linarith)]
+  rw [s11_log_calP_door_one, Real.log_mul (ne_of_gt hApos) (by linarith)]
   linarith
 
 /-- **⟦THE `𝒬₂` FLOOR⟧** (`s13_band_log_calQK_two_ge`) — `log 𝒬₂ ≥ 1`, uniformly in `M`,
@@ -810,12 +803,12 @@ theorem doorBandBase_family' {R : ChowlaRegime} {M x₀ : ℕ} {C' K ρ : ℝ} {
 
 /-! ## §GK — the G-lever twin -/
 
-/-- `s13_band_log_calP_one` (:194) TRANSPORTED to the lever.  LEVEL 1 is K-INVARIANT
+/-- `s11_log_calP_door_one` TRANSPORTED to the lever.  LEVEL 1 is K-INVARIANT
 (`calP_gk_one_eq`), so this is the landed numeral re-read at the levered symbol, not a twin. -/
 theorem s13_band_log_calP_one_gk (K M : ℕ) :
     Real.log ((calP (Adoor M) (s13GK K M) 1 : ℕ) : ℝ) = ((Adoor M : ℕ) : ℝ) * Real.log 2 := by
   rw [calP_gk_one_eq]
-  exact s13_band_log_calP_one M
+  exact s11_log_calP_door_one M
 
 /-- `s13_band_loglog_calP_one` (:239) TRANSPORTED to the lever — the `𝒫₁` floor `24.58` is
 LEVEL 1 and therefore does not move. -/

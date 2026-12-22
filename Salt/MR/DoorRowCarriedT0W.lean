@@ -188,7 +188,7 @@ private lemma t0w_L_rows :
     have := calP_door_one_ge_L hM1; linarith
   have hP12 : ((calP (AdoorL w474LM) (3072 * w474LM) 1 : ℕ) : ℝ)
       ≤ ((calP (AdoorL w474LM) (3072 * w474LM) 2 : ℕ) : ℝ) := by
-    exact_mod_cast calP_door_one_le_two_L hM1
+    exact_mod_cast s15_calP_L_one_le_two hM1
   have hinv1 : 1 / ((calP (AdoorL w474LM) (3072 * w474LM) 1 : ℕ) : ℝ)
       = Real.exp (-(((AdoorL w474LM : ℕ) : ℝ) * Real.log 2)) := by
     rw [← log_calP_door_one_L, Real.exp_neg, Real.exp_log hP1, one_div]
