@@ -24,10 +24,21 @@ antecedent is the cushion
 cushion is false at every regime (`arcDen 12 H₊ = (log H₊)^12 ≥ log H₊`), so the statements hold
 whatever their conclusion says.
 
+The growth of `Kvt` in `Q` is not what the statements lack. `A` is bound before `Kvt`, and each
+statement exports `log (log H₊) ≤ 2·exp(3.2·A/2)` beside the cushion. So at the CONSTANT function
+`Kvt K Q = exp (2·exp(3.2·A/2))` every `H₊` that meets that conjunct has `log H₊ ≤ Kvt K Q`, and
+the cushion is false again (`ksarm_cushion_false_const`, and the three `_isFree_const` below). A
+bound on how `Kvt` grows in `K` or `Q` therefore does not make the cushion satisfiable.
+
 Each `<name>_isFree` below has EXACTLY the landed statement's type (`type_of% @<name>`) and a proof
 that never names a landed terminal. Its regime comes from the flat builder
 `chowlaRegimeFlat_exists_param_head_xceil` at `ε = 1/2` and `H₋ = flatDesignBase A`
 (`ksarm_regime_free`); its other constants are numerals. No Liouville sum and no L-function is read.
+
+The same cushion stands in sixteen more theorems: `logChowla2_ineffective_v6`, `_v6_csarm`,
+`_v6_T0arm`, `_v7`, `_v7_g0`, `_v7_of_ksarm`, and the ten `_of_standoff` and `_of_sevenEighths`
+forms of the first five. Each of the sixteen already has its own `_isFree` in `RiderWitnesses.lean`
+or `RiderWitnessesSteps.lean`; the three here had none.
 
 What this does not say: no proof of a landed terminal is wrong. `logChowla2_v7_rated` carries the
 window bound at one regime in its CONCLUSION, with no cushion on a constant of its own; it is the
@@ -109,6 +120,27 @@ theorem ksarm_regime_free (A : ℝ) (hA : 162 ≤ A) (g : ℕ → ℕ → ℕ)
     have h4 : 0 < Real.log 4 := Real.log_pos (by norm_num)
     linarith
 
+/-- **The cushion is false at a constant.** Whatever `A`, `M` and `H₊` are, if
+`log (log H₊) ≤ 2·exp(3.2·A/2)` (a conjunct the `Ks`-arm terminals export) then the cushion at the
+constant `exp (2·exp(3.2·A/2))` fails: `log H₊` is at most that constant, and the cushion asks for
+32 times it under `(log H₊)/4`. -/
+theorem ksarm_cushion_false_const (A : ℝ) (M Hhi : ℕ)
+    (hll : Real.log (Real.log ((Hhi : ℕ) : ℝ)) ≤ 2 * Real.exp (3.2 * A / 2)) :
+    ¬ (32 * Real.exp (2 * Real.exp (3.2 * A / 2))
+          + 32 * (2 * Real.log ((M : ℕ) : ℝ) + Real.log 4 + 50)
+        ≤ Real.log (Hhi : ℝ) / 4) := by
+  intro h
+  have hc : 0 < Real.exp (2 * Real.exp (3.2 * A / 2)) := Real.exp_pos _
+  have hM : 0 ≤ Real.log ((M : ℕ) : ℝ) := Real.log_natCast_nonneg _
+  have h4 : 0 < Real.log 4 := Real.log_pos (by norm_num)
+  have hle : Real.log ((Hhi : ℕ) : ℝ) ≤ Real.exp (2 * Real.exp (3.2 * A / 2)) := by
+    rcases le_or_gt (Real.log ((Hhi : ℕ) : ℝ)) 0 with h0 | h0
+    · exact le_trans h0 hc.le
+    · calc Real.log ((Hhi : ℕ) : ℝ) = Real.exp (Real.log (Real.log ((Hhi : ℕ) : ℝ))) :=
+            (Real.exp_log h0).symm
+        _ ≤ Real.exp (2 * Real.exp (3.2 * A / 2)) := Real.exp_le_exp.mpr hll
+  linarith
+
 /-- `logChowla2_ineffective_v7_ksarm` (V7Ks.lean) is satisfied by `Kvt K Q = Q`, whose cushion is
 false at every regime. -/
 theorem logChowla2_ineffective_v7_ksarm_isFree :
@@ -150,6 +182,53 @@ theorem logChowla2_ineffective_v7_ksarm_g0_of_rated_isFree :
     flatDoorM_one_le (by linarith), one_pos, hA, le_max_left _ _, fun _ _ => Nat.cast_nonneg _,
     R, h1, h2, h4, h5, h6, fun h => absurd h h7⟩
 
+/-- `logChowla2_ineffective_v7_ksarm` (V7Ks.lean) is also satisfied by a CONSTANT `Kvt`,
+`exp (2·exp(3.2·A/2))` at the statement's own `A`. -/
+theorem logChowla2_ineffective_v7_ksarm_isFree_const :
+    type_of% @logChowla2_ineffective_v7_ksarm := fun A₀ => by
+  have hA : (162 : ℝ) ≤ max A₀ 162 := le_max_right _ _
+  refine ⟨1 / 2, 1, 1, 1, 1, max A₀ 162, 1, 1, 1, 1, 3, 1, 1, 1,
+    fun _ _ => Real.exp (2 * Real.exp (3.2 * max A₀ 162 / 2)),
+    by norm_num, le_rfl, one_pos, one_pos, one_pos, le_rfl, one_pos, one_pos,
+    Real.exp_le_one_iff.mpr (by norm_num), le_rfl, one_pos, one_pos, one_pos,
+    by rw [Real.log_one]; norm_num, by norm_num, by norm_num, by norm_num,
+    flatDoorM_one_le (by linarith), one_pos, hA, le_max_left _ _,
+    fun _ _ => (Real.exp_pos _).le, fun g hg => ?_⟩
+  obtain ⟨R, h1, h2, h3, h4, h5, h6, -⟩ :=
+    ksarm_regime_free (max A₀ 162) hA g (xceilRider_of_strict hg)
+  exact ⟨R, h1, h2, h3, h4, h5, h6, fun h => absurd h (ksarm_cushion_false_const _ _ _ h6)⟩
+
+/-- `logChowla2_ineffective_v7_ksarm_g0` (V7Headline.lean) is also satisfied by a constant `Kvt`. -/
+theorem logChowla2_ineffective_v7_ksarm_g0_isFree_const :
+    type_of% @logChowla2_ineffective_v7_ksarm_g0 := fun A₀ => by
+  have hA : (162 : ℝ) ≤ max A₀ 162 := le_max_right _ _
+  obtain ⟨R, h1, h2, -, h4, h5, h6, -⟩ :=
+    ksarm_regime_free (max A₀ 162) hA (fun _ _ => 0) (xceilRider_zero _ (by norm_num))
+  exact ⟨1 / 2, 1, 1, 1, 1, max A₀ 162, 1, 1, 1, 1, 3, 1, 1, 1,
+    fun _ _ => Real.exp (2 * Real.exp (3.2 * max A₀ 162 / 2)),
+    by norm_num, le_rfl, one_pos, one_pos, one_pos, le_rfl, one_pos, one_pos,
+    Real.exp_le_one_iff.mpr (by norm_num), le_rfl, one_pos, one_pos, one_pos,
+    by rw [Real.log_one]; norm_num, by norm_num, by norm_num, by norm_num,
+    flatDoorM_one_le (by linarith), one_pos, hA, le_max_left _ _,
+    fun _ _ => (Real.exp_pos _).le,
+    R, h1, h2, h4, h5, h6, fun h => absurd h (ksarm_cushion_false_const _ _ _ h6)⟩
+
+/-- `logChowla2_ineffective_v7_ksarm_g0_of_rated` (V7Rated.lean) is also satisfied by a constant
+`Kvt`. -/
+theorem logChowla2_ineffective_v7_ksarm_g0_of_rated_isFree_const :
+    type_of% @logChowla2_ineffective_v7_ksarm_g0_of_rated := fun A₀ => by
+  have hA : (162 : ℝ) ≤ max A₀ 162 := le_max_right _ _
+  obtain ⟨R, h1, h2, -, h4, h5, h6, -⟩ :=
+    ksarm_regime_free (max A₀ 162) hA (fun _ _ => 0) (xceilRider_zero _ (by norm_num))
+  exact ⟨1 / 2, 1, 1, 1, 1, max A₀ 162, 1, 1, 1, 1, 3, 1, 1, 1,
+    fun _ _ => Real.exp (2 * Real.exp (3.2 * max A₀ 162 / 2)),
+    by norm_num, le_rfl, one_pos, one_pos, one_pos, le_rfl, one_pos, one_pos,
+    Real.exp_le_one_iff.mpr (by norm_num), le_rfl, one_pos, one_pos, one_pos,
+    by rw [Real.log_one]; norm_num, by norm_num, by norm_num, by norm_num,
+    flatDoorM_one_le (by linarith), one_pos, hA, le_max_left _ _,
+    fun _ _ => (Real.exp_pos _).le,
+    R, h1, h2, h4, h5, h6, fun h => absurd h (ksarm_cushion_false_const _ _ _ h6)⟩
+
 end Salt.MR
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -160,3 +239,7 @@ end Salt.MR
   Salt.MR.logChowla2_ineffective_v7_ksarm_isFree
   Salt.MR.logChowla2_ineffective_v7_ksarm_g0_isFree
   Salt.MR.logChowla2_ineffective_v7_ksarm_g0_of_rated_isFree
+  Salt.MR.ksarm_cushion_false_const
+  Salt.MR.logChowla2_ineffective_v7_ksarm_isFree_const
+  Salt.MR.logChowla2_ineffective_v7_ksarm_g0_isFree_const
+  Salt.MR.logChowla2_ineffective_v7_ksarm_g0_of_rated_isFree_const

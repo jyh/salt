@@ -102,7 +102,9 @@ Salt/MR/S13CapGateLinearLH.lean::s15_crossing_supplied_LH_gk_ceiling	last	free
 Salt/MR/S13FramesB.lean::doorCapBundle_family_perBlock	last	unread
 # read 2026-12-21, not settled: C stands only in `… * s13MtailBand C Nd P Q ≤ …`, a field of the premise; no proof that a large C falsifies it at every P, Q
 Salt/MR/S13FramesB.lean::doorCapBundle_family_perBlock_gk	last	unread
+# kernel: free by its witness alone, Salt/MR/ConditionalWitnesses.lean::logChowla2_conditional_isFree
 Salt/MR/S15Compose.lean::logChowla2_conditional	nested	free
+# kernel: free by its witness alone, Salt/MR/ConditionalWitnesses.lean::logChowla2_conditional_gk_isFree
 Salt/MR/S15Compose.lean::logChowla2_conditional_gk	nested	free
 # read 2026-12-21: Ks = exp(-101) makes the premise `exp(-100) ≤ Ks` false
 Salt/MR/S16Budget.lean::s15_crossing_supplied_bounded_gk	last	free
