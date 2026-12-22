@@ -3542,7 +3542,7 @@ open Salt.Tactic in
 -- `winL2Coeff`), `winL2Mass` + `winL2Coeff_l2_eq` + `windowSum_l2_mvt` (the mean value AT the
 -- window, unconditional), and `crossKerFar_le_weighted_l2` — the far cross-integral bounded by
 -- `((X+h)^{c+1}/h)·(winL2Tail(c₀−β) + winL2Tail(c₀+β))` with NO window mass of any kind, by
--- branch-2 + AM–GM + `farL2_recentre`, on two named integrability sockets.
+-- branch-2 + AM–GM + `farL2_recentre`, with both tails' integrability proved.
 #audit_axioms Salt.MR.plog_drift_loglog
   Salt.MR.plog_drift_logloglog
   Salt.MR.plog_floor_real
