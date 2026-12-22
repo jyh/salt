@@ -15,7 +15,7 @@ dated, lint-verified row-per-theorem register. **Read it before asserting absenc
 | 4 | [SW GATE](../Salt/SW/) | unconditional Siegel–Walfisz | ✅ | `siegelWalfisz_holds`; Siegel/zero-theory/contour stack |
 | 5 | [BV](../Salt/BV/) | Bombieri–Vinogradov chain | ✅ | `bounded_gaps_of_siegelWalfisz` → unconditional bounded gaps |
 | 6 | [CHEN I+II](../Salt/Chen/) | Chen's two theorems | ✅ | `chen_headline` (p+2 = P₂ i.o.); [`chen_goldbach`](../Salt/Goldbach/ChenGoldbach.lean) (large even N = p+P₂) |
-| 7 | [T-BAL](../Salt/SW/TBalR8.lean) | Deuring–Heilbronn repulsion | ✅ | `dh_repulsion_ordered` (b=680, k=14, σ₀=16/17, explicit c) |
+| 7 | [T-BAL](../Salt/SW/TBalR8.lean) | Deuring–Heilbronn repulsion | ✅ | `dh_repulsion_ordered` (b=680, k=14, σ₀=16/17, some c) |
 | 8 | [VK](../Salt/Vk/) | zero-free regions | ✅ | `zeta_zero_free_region_littlewood`; `_pow` (θ=3/4); both first in any public proof-assistant artifact as of the 2026-08-17 priority survey (row 5 of the 2026-08-11 survey, THREATENED, no movement at the re-run); [`Salt.Vmvt.vmvt`](../Salt/Vmvt/) |
 | 9 | [S5/MR-PRE](../Salt/MR/) | the pretentious floor | ✅ | `zeta_lower_all_t`; `lambda_nonpret` (residual retired 2026-07-19) |
 | 10 | [ENTROPY SPINE](../Salt/Entropy/Chowla/) | log-Chowla two-point | ✅→door | [`log_chowla_two_door_only`](../Salt/Entropy/Chowla/SpineFinal.lean) — one regime's window inequality under the MRT door at that regime, not the limit ([ERRATA C1](../papers/flagship/ERRATA.md)) |
