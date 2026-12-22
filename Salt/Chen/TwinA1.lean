@@ -227,7 +227,7 @@ of the blueprint's C2a glue obligations end-to-end:
 The step left here to the summed `rosserRemainder … (Q·D) ≤ x/(log x)^10` is the L¹ summation
 over `d ∣ P`, `d < QD` + the BV theorem `psi_BV_of_siegelWalfisz'` at the two endpoints
 `y = x−2`, `y = x/2−1` (both `≤ x`) + the totient error sum; it is threaded as `hBV` in
-`twin_A1_lower` (and the level condition `QD ≤ √x/(log x)^B`); done since in `BVSum`. -/
+`twin_A1_lower` (and the level condition `QD ≤ √x/(log x)^B`); since: `a12_hBV_A1`, `HeadlineW2`. -/
 
 /-- `d − 2` is a reduced residue mod `d` for odd `d ≥ 3` (`gcd(d, d−2) ∣ 2` and `d` odd). -/
 theorem coprime_sub_two {d : ℕ} (hd3 : 3 ≤ d) (hodd : Odd d) : Nat.Coprime d (d - 2) := by

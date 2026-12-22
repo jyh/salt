@@ -56,7 +56,7 @@ which is already parametric per the C0 ledger (the C1c⁵ κ₃ = 1 finding).  S
 is: `StepHyp` follows from the two sharp Stieltjes comparisons plus a τ satisfying `hτrec`
 (this direction), and the numeric contraction is deferred to `htau` exactly as before.
 
-## FLOOR reached here (the rest since: `hf_of_window`, `hh_sharp_of_window`; flags.md)
+## FLOOR reached here (the rest since: `stepHypWPC_sharpB`, `SharpClose`; flags.md)
 
 **Floor C+ (the reusable Stieltjes summation-by-parts core), NOT the full `hstep'`.**  The one
 piece this file does **not** discharge is the *sharp* discrete→integral comparison — the change
