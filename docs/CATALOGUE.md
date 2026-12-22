@@ -1,15 +1,15 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `d13f6a8b` · source digest `3ba7c0d14aa00fce` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `431a8965` · source digest `ae23a33621bb3c01` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
 | ledgers read | ledgers with audit commands | names parsed | distinct names | resolved | unresolved | audited in 2+ ledgers | repeat mentions folded |
 |---|---|---|---|---|---|---|---|
-| 27 | 25 | 9252 | 9197 | 9195 | 2 | 0 | 55 |
+| 27 | 25 | 9213 | 9158 | 9156 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 24770 · corpus Prop-valued names (the hypothesis universe): 704.
+Declarations indexed across the tree: 24780 · corpus Prop-valued names (the hypothesis universe): 704.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 39 (unconditional 38, conditional 1).
 
@@ -17,12 +17,12 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| unconditional | 6852 | 296 | 2095 | 4642 | 414 | 425 | 47 |
+| unconditional | 6813 | 296 | 2095 | 4640 | 376 | 425 | 47 |
 | conditional | 1654 | 26 | 215 | 1425 | 103 | 24 | 23 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 477 | 0 | 69 | 366 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| **all** | 9197 | 322 | 2384 | 6632 | 577 | 466 | 71 |
+| **all** | 9158 | 322 | 2384 | 6630 | 539 | 466 | 71 |
 
 ## LIMITS — read these beside every count above
 
@@ -494,7 +494,7 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `¬Salt.MR.WindowSmooth` | 1 |
 | `¬Salt.Parity.Completion` | 1 |
 
-## unconditional (6852)
+## unconditional (6813)
 
 | name | file:line | objects |
 |---|---|---|
@@ -1287,7 +1287,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `Salt.Entropy.Chowla.fBridgeF_h_mean` | Salt/Entropy/Chowla/Decoupled.lean:84 | entropy |
 | `Salt.Entropy.Chowla.fBridge_h_concentration_decoupled` | Salt/Entropy/Chowla/Decoupled.lean:101 | entropy |
 | `Salt.Entropy.Chowla.entropy_decrement` | Salt/Entropy/Chowla/Decrement.lean:49 | characters, entropy |
-| `Salt.Entropy.Chowla.tower_telescopeFlat` | Salt/Entropy/Chowla/DecrementFlat.lean:124 | entropy |
 | `Salt.Entropy.Chowla.dilation_error` | Salt/Entropy/Chowla/Dilation.lean:108 | entropy |
 | `Salt.Entropy.Chowla.perPair_collapse` | Salt/Entropy/Chowla/DilationStability.lean:70 | entropy |
 | `Salt.Entropy.Chowla.dilated_window_stability` | Salt/Entropy/Chowla/DilationStability.lean:178 | entropy |
@@ -1295,7 +1294,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `Salt.Entropy.Chowla.dropSum_exceeds_log_two` | Salt/Entropy/Chowla/Diverge.lean:402 | entropy |
 | `Salt.Entropy.Chowla.chowlaRegime_exists` | Salt/Entropy/Chowla/Diverge.lean:454 | entropy |
 | `Salt.Entropy.Chowla.entropy_per_symbol_le` | Salt/Entropy/Chowla/Endpoints.lean:41 | characters, entropy |
-| `Salt.Entropy.Chowla.entropy_nonneg_per_symbol` | Salt/Entropy/Chowla/Endpoints.lean:51 | characters, entropy |
 | `Salt.Entropy.Chowla.decrement_exists_of_tower` | Salt/Entropy/Chowla/Endpoints.lean:98 | characters, entropy |
 | `Salt.Entropy.Chowla.fBridge_concentration` | Salt/Entropy/Chowla/FBridge.lean:307 | entropy |
 | `Salt.Entropy.Chowla.fBridgeG_mean` | Salt/Entropy/Chowla/FBridge.lean:362 | entropy |
@@ -1601,46 +1599,10 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `Salt.Entropy.Chowla.tower_loglog_le_45` | Salt/Entropy/Chowla/TowerExport.lean:838 | entropy |
 | `Salt.Entropy.Chowla.chowlaRegime_exists_param_tower_45` | Salt/Entropy/Chowla/TowerExport.lean:892 | entropy |
 | `Salt.Entropy.Chowla.chowlaRegime_exists_param_head_tower45'` | Salt/Entropy/Chowla/TowerExport.lean:908 | entropy |
-| `Salt.Entropy.Chowla.flatMul_ge_two` | Salt/Entropy/Chowla/TowerFlat.lean:142 | entropy |
-| `Salt.Entropy.Chowla.flat_hkey` | Salt/Entropy/Chowla/TowerFlat.lean:154 | entropy |
-| `Salt.Entropy.Chowla.chowlaTowerFlat_base_floor` | Salt/Entropy/Chowla/TowerFlat.lean:183 | entropy |
-| `Salt.Entropy.Chowla.towerLF_ge_fifteen` | Salt/Entropy/Chowla/TowerFlat.lean:189 | entropy |
-| `Salt.Entropy.Chowla.towerLamF_ge_two` | Salt/Entropy/Chowla/TowerFlat.lean:201 | entropy |
-| `Salt.Entropy.Chowla.towerLF_succ` | Salt/Entropy/Chowla/TowerFlat.lean:240 | entropy |
-| `Salt.Entropy.Chowla.flatLevel_s_ge_three` | Salt/Entropy/Chowla/TowerFlat.lean:257 | entropy |
-| `Salt.Entropy.Chowla.flatStep_logMul_le` | Salt/Entropy/Chowla/TowerFlat.lean:270 | entropy |
-| `Salt.Entropy.Chowla.flatStep_logMul_ge` | Salt/Entropy/Chowla/TowerFlat.lean:283 | entropy |
-| `Salt.Entropy.Chowla.towerFlat_inv` | Salt/Entropy/Chowla/TowerFlat.lean:305 | entropy |
-| `Salt.Entropy.Chowla.flatStep_dw_le` | Salt/Entropy/Chowla/TowerFlat.lean:336 | entropy |
-| `Salt.Entropy.Chowla.flatStep_dw_ge` | Salt/Entropy/Chowla/TowerFlat.lean:369 | entropy |
-| `Salt.Entropy.Chowla.towerStepF_dw_le` | Salt/Entropy/Chowla/TowerFlat.lean:434 | entropy |
-| `Salt.Entropy.Chowla.towerStepF_dw_ge` | Salt/Entropy/Chowla/TowerFlat.lean:450 | entropy |
 | `Salt.Entropy.Chowla.towerDropSumFlat_ge_log_ratio` | Salt/Entropy/Chowla/TowerFlat.lean:470 | entropy |
 | `Salt.Entropy.Chowla.towerDropSumFlat_le_log_ratio_mul` | Salt/Entropy/Chowla/TowerFlat.lean:494 | entropy |
-| `Salt.Entropy.Chowla.towerLF_ge_add` | Salt/Entropy/Chowla/TowerFlat.lean:521 | entropy |
-| `Salt.Entropy.Chowla.towerFlat_crossing_at_Jstar` | Salt/Entropy/Chowla/TowerFlat.lean:542 | entropy |
-| `Salt.Entropy.Chowla.towerFlat_crossing_exists` | Salt/Entropy/Chowla/TowerFlat.lean:598 | entropy |
-| `Salt.Entropy.Chowla.towerFlatJmin_spec` | Salt/Entropy/Chowla/TowerFlat.lean:608 | entropy |
-| `Salt.Entropy.Chowla.towerDropSumFlat_le_log_two_of_lt_Jmin` | Salt/Entropy/Chowla/TowerFlat.lean:616 | entropy |
-| `Salt.Entropy.Chowla.towerFlatJmin_pos` | Salt/Entropy/Chowla/TowerFlat.lean:625 | entropy |
 | `Salt.Entropy.Chowla.towerFlat_width_ge` | Salt/Entropy/Chowla/TowerFlat.lean:646 | entropy |
 | `Salt.Entropy.Chowla.towerFlat_width_le` | Salt/Entropy/Chowla/TowerFlat.lean:686 | entropy |
-| `Salt.Entropy.Chowla.flatWidth_coef` | Salt/Entropy/Chowla/TowerFlatExport.lean:50 | entropy |
-| `Salt.Entropy.Chowla.flatWidth_engine_at` | Salt/Entropy/Chowla/TowerFlatExport.lean:65 | entropy |
-| `Salt.Entropy.Chowla.flatWidth_engine` | Salt/Entropy/Chowla/TowerFlatExport.lean:106 | entropy |
-| `Salt.Entropy.Chowla.towerFlat_width_export` | Salt/Entropy/Chowla/TowerFlatExport.lean:142 | entropy |
-| `Salt.Entropy.Chowla.flatFloor_of_design` | Salt/Entropy/Chowla/TowerFlatRegime.lean:90 | entropy |
-| `Salt.Entropy.Chowla.shapeMul_ge_two` | Salt/Entropy/Chowla/TowerShape.lean:127 | entropy |
-| `Salt.Entropy.Chowla.chowlaTowerShape_base_floor` | Salt/Entropy/Chowla/TowerShape.lean:149 | entropy |
-| `Salt.Entropy.Chowla.towerLS_ge_fifteen` | Salt/Entropy/Chowla/TowerShape.lean:156 | entropy |
-| `Salt.Entropy.Chowla.towerLamS_ge_two` | Salt/Entropy/Chowla/TowerShape.lean:170 | entropy |
-| `Salt.Entropy.Chowla.towerLS_succ` | Salt/Entropy/Chowla/TowerShape.lean:189 | entropy |
-| `Salt.Entropy.Chowla.shapeStep_logMul_ge_abs` | Salt/Entropy/Chowla/TowerShape.lean:229 | entropy |
-| `Salt.Entropy.Chowla.shapeStep_logMul_ge` | Salt/Entropy/Chowla/TowerShape.lean:249 | entropy |
-| `Salt.Entropy.Chowla.towerShape_inv` | Salt/Entropy/Chowla/TowerShape.lean:265 | entropy |
-| `Salt.Entropy.Chowla.shapeStep_dw_ge` | Salt/Entropy/Chowla/TowerShape.lean:304 | entropy |
-| `Salt.Entropy.Chowla.towerStepS_dw_ge` | Salt/Entropy/Chowla/TowerShape.lean:335 | entropy |
-| `Salt.Entropy.Chowla.towerShape_dropSum_le` | Salt/Entropy/Chowla/TowerShape.lean:359 | entropy |
 | `Salt.Entropy.Chowla.towerShape_width_ge` | Salt/Entropy/Chowla/TowerShape.lean:403 | entropy |
 | `Salt.Entropy.Chowla.chowlaTowerShape_const` | Salt/Entropy/Chowla/TowerShape.lean:439 | entropy |
 | `Salt.Entropy.Chowla.towerLS_const` | Salt/Entropy/Chowla/TowerShape.lean:448 | entropy |
@@ -5175,7 +5137,6 @@ Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines o
 | `Salt.MR.arc36_of_regime_h` | Salt/MR/S16FlatTerminalLinear.lean:1518 | characters |
 | `Salt.MR.s13_g2_jfloor_of_MSelect'_L_gk_h` | Salt/MR/S16FlatTerminalLinear.lean:1567 | characters |
 | `Salt.MR.flat_witFloor_eq_designBase_h` | Salt/MR/S16FlatTerminalLinear.lean:1590 | characters |
-| `Salt.MR.flat_L_width_priced` | Salt/MR/S16FlatTerminalLinear.lean:1663 | characters |
 | `Salt.MR.flatWitFloor_log_ge` | Salt/MR/S16FlatTerminalLinear.lean:1715 | characters |
 | `Salt.MR.flat_L_width_of_base_at_design` | Salt/MR/S16FlatTerminalLinear.lean:1867 | characters |
 | `Salt.MR.flatWitFloor_loglog_ge_fifty` | Salt/MR/S16FlatTerminalLinear.lean:1988 | characters |

@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `d13f6a8b` · source digest `3ba7c0d14aa00fce` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `431a8965` · source digest `ae23a33621bb3c01` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 24770 · with a proof/definition body: 24770 · direct corpus references (edges): 91705 · audited results: 9195 · corpus Prop-valued names: 704.
+Declarations indexed: 24780 · with a proof/definition body: 24780 · direct corpus references (edges): 91746 · audited results: 9156 · corpus Prop-valued names: 704.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 58 lines of a marked class (`free`, `unread`) · declarations matched: 58 · lines matching no indexed declaration: 0 · audited results carrying the mark: 39 (unconditional 38, conditional 1) · marked names in a producers list: 0.
 
@@ -996,23 +996,23 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | decls in family | audited in family | unconditional | conditional | statement-only | infrastructure | unresolved | audited dependents | external dependents |
 |---|---|---|---|---|---|---|---|---|---|
 | circle method / Fourier | 185 | 84 | 566 | 644 | 22 | 11 | 0 | 1243 | 1178 |
-| entropy decrement | 1412 | 573 | 577 | 466 | 78 | 39 | 0 | 1160 | 666 |
+| entropy decrement | 1412 | 535 | 539 | 466 | 78 | 39 | 0 | 1122 | 666 |
 | large sieve | 136 | 18 | 719 | 598 | 1 | 22 | 0 | 1340 | 1326 |
-| Selberg/Brun sieve | 5701 | 952 | 3798 | 1357 | 65 | 94 | 0 | 5314 | 4447 |
+| Selberg/Brun sieve | 5711 | 952 | 3773 | 1357 | 65 | 94 | 0 | 5289 | 4422 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 1614 | 748 | 1519 | 726 | 4 | 19 | 0 | 2268 | 1618 |
 | zero-density / zero-free regions | 722 | 295 | 1026 | 756 | 2 | 20 | 0 | 1804 | 1550 |
 | character sums / L-functions | 4424 | 2199 | 1829 | 860 | 81 | 99 | 0 | 2869 | 974 |
 | exponential sums | 593 | 223 | 809 | 616 | 31 | 34 | 0 | 1490 | 1305 |
 | Mertens / PNT-type | 256 | 67 | 887 | 799 | 4 | 16 | 0 | 1706 | 1649 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
-| explog/lognum numeral tactic | 53 | 0 | 672 | 770 | 1 | 5 | 0 | 1448 | 1448 |
-| Matomaki-Radziwill / Halasz (short intervals) | 11101 | 5418 | 2973 | 1298 | 168 | 189 | 0 | 4628 | 84 |
+| explog/lognum numeral tactic | 53 | 0 | 671 | 770 | 1 | 5 | 0 | 1447 | 1447 |
+| Matomaki-Radziwill / Halasz (short intervals) | 11101 | 5417 | 2973 | 1298 | 168 | 189 | 0 | 4628 | 84 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
 ## The load-bearing methods — per family, top 10 audited members by transitive in-degree
 
-### Selberg/Brun sieve — 4447 external dependents
+### Selberg/Brun sieve — 4422 external dependents
 
 | audited member | in-degree | file:line |
 |---|---|---|
@@ -1072,7 +1072,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.SW.LFunction_zero_count_le` | 723 | Salt/SW/ZeroCount.lean:179 |
 | `Salt.SW.LFunction_conj` | 720 | Salt/SW/ZeroFreeReal.lean:74 |
 
-### explog/lognum numeral tactic — 1448 external dependents
+### explog/lognum numeral tactic — 1447 external dependents
 
 (no audited member)
 
@@ -1144,7 +1144,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.Entropy.Chowla.harmonic_window_bounds` | 397 | Salt/Entropy/Chowla/LogMeasure.lean:115 |
 | `Salt.Entropy.Chowla.dft_parseval` | 364 | Salt/Entropy/Chowla/CircleMethod.lean:126 |
 | `Salt.Entropy.Chowla.not_summable_one_div_nat_loglog` | 318 | Salt/Entropy/Chowla/Diverge.lean:228 |
-| `Salt.Entropy.Chowla.isProbabilityMeasure_logMeasure` | 317 | Salt/Entropy/Chowla/LogMeasure.lean:70 |
+| `Salt.Entropy.Chowla.isProbabilityMeasure_logMeasure` | 316 | Salt/Entropy/Chowla/LogMeasure.lean:70 |
 | `Salt.Entropy.Chowla.rhoG_prime_dvd` | 316 | Salt/Entropy/Chowla/GoldbachEnergyM2.lean:95 |
 | `Salt.Entropy.Chowla.rhoG_prime_not_dvd` | 316 | Salt/Entropy/Chowla/GoldbachEnergyM2.lean:104 |
 | `Salt.Entropy.Chowla.dropSum_exceeds_log_two_base` | 315 | Salt/Entropy/Chowla/RegimeParam.lean:140 |
@@ -1186,17 +1186,17 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | external dependents | audited members | decls |
 |---|---|---|---|
 | certificates / explicit numerics | 0 | 32 | 50 |
-| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5418 | 11101 |
-| entropy decrement | 666 | 573 | 1412 |
+| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5417 | 11101 |
+| entropy decrement | 666 | 535 | 1412 |
 | character sums / L-functions | 974 | 2199 | 4424 |
 | circle method / Fourier | 1178 | 84 | 185 |
 | exponential sums | 1305 | 223 | 593 |
 | large sieve | 1326 | 18 | 136 |
-| explog/lognum numeral tactic | 1448 | 0 | 53 |
+| explog/lognum numeral tactic | 1447 | 0 | 53 |
 | zero-density / zero-free regions | 1550 | 295 | 722 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 1618 | 748 | 1614 |
 | Mertens / PNT-type | 1649 | 67 | 256 |
-| Selberg/Brun sieve | 4447 | 952 | 5701 |
+| Selberg/Brun sieve | 4422 | 952 | 5711 |
 
 ## Free-constant statements — O114's baseline, the marked classes (58)
 
