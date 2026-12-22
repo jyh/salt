@@ -56,9 +56,16 @@ theorem band_Hhi_unbounded_g12b_isFree : type_of% @band_Hhi_unbounded_g12b := by
   intro b _ _ y h1 h2
   exact (log_roof_false_free ha h1 h2).elim
 
+/-- `band_Hhi_unbounded_g12b_isFree` USED at `a = h = 1`, `M = 0`, the point of the landed
+`band_Hhi_unbounded_g12b_at`: its hypotheses can be met. -/
+theorem band_Hhi_unbounded_g12b_isFree_at :
+    type_of%
+      (band_Hhi_unbounded_g12b_isFree 1 1 one_pos one_pos (by norm_num) (by norm_num) 0) :=
+  band_Hhi_unbounded_g12b_isFree 1 1 one_pos one_pos (by norm_num) (by norm_num) 0
+
 /-! ## Axiom audit (the build is the receipt) -/
 
 #audit_axioms Salt.MR.log_roof_false_free
-  Salt.MR.band_Hhi_unbounded_g12b_isFree
+  Salt.MR.band_Hhi_unbounded_g12b_isFree Salt.MR.band_Hhi_unbounded_g12b_isFree_at
 
 end Salt.MR
