@@ -174,7 +174,7 @@ exponent vectors `α β : Fin 5 → ℕ` and `Nat.factorial`:
 **Route:** (1) implement the `ℚ` defs; (2) OFF-LINE (python/scratch):
 optimize the generalized eigenproblem over the symmetric basis
 `{1, P₁, P₂, P₁², P₁P₂, P₁³, P₃, ...}` (expanded to monomials), degree ≤ 3–4
-— literature says the optimum is `M₅ ≈ 2.001`; (3) round the optimal
+— literature says the optimum is `M₅ ≈ 2.001` (we certify 2.0025); (3) round the optimal
 coefficients to small rationals, re-evaluate EXACTLY in `ℚ`, keep
 `> 2 + δ★` with `δ★ ≥ 5·10⁻⁴` if achievable (report the certified δ★ —
 it drives the whole budget sheet); (4) certify in Lean by

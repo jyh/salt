@@ -35,7 +35,7 @@ Unconditional, sorry-free, axioms clean per flags VK-7/VK-9 entries
 (flags.md:9673–9705) and commit f37a35b ("9136 green").
 
 Naming flag: PowRegion.lean:16 says "Montgomery–Renyi (MR) gate"; the corpus's
-MR is Matomäki–Radziwiłł (G: docs/blueprints/next-rung-scoping.md:274, 278 —
+MR is Matomäki–Radziwiłł (G: docs/blueprints/next-rung-scoping.md:288, 292 —
 "sieve stack + BV + MR + log-Chowla"). "Montgomery–Renyi" is a docstring
 misnomer; the freeze target ("MR-gate satisfying", flags.md:9675) is the
 Matomäki–Radziwiłł gate.
