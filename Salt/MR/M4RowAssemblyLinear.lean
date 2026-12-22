@@ -2412,38 +2412,6 @@ def DoorRowCarriedT0Pool_L_gk (K : ℕ) (Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl X
         + 6315000 / h
       ≤ B)
 
-set_option maxHeartbeats 4000000 in
-/-- **THE BRIDGE AT THE POOL, AT THE G-LEVER**
-(`doorRowCarried_of_t0free_pool_L_gk`). -/
-theorem doorRowCarried_of_t0free_pool_L_gk (K : ℕ) (Qm : ℕ) :
-    ∃ Kbox X₀w : ℝ, 0 ≤ Kbox ∧ 0 < X₀w ∧
-      ∀ (Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ) (q : ℕ) [NeZero q]
-        (χ : DirichletCharacter ℂ q) (M Xd j : ℕ) (B : ℝ), q ≤ Qm →
-        DoorRowCarriedT0Pool_L_gk K Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail χ M Xd j B →
-          DoorRowCarriedPool_L_gk K Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail χ M Xd j B := by
-  obtain ⟨Kbox, X₀w, hK0, hX₀0, hdis⟩ := m4_t0band_discharged_L_gk K Qm
-  refine ⟨Kbox, X₀w, hK0, hX₀0, ?_⟩
-  intro Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail q _ χ M Xd j B hq hfree
-  obtain ⟨P, Q, Ddis, Mt, kk, Dd, Xa, X, h, δ', V, VJ, L, Cb, kmin, Ymax, ε, Xw, cqS, cgS, cW,
-    SW, Rbar0, Dmask, π₀, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, d13, d14, d15,
-    d16, d17, d18, d19, d20, d21, d22, d23, d24, d25, d26, d27, d28, d29, d30, d31, d32, d33,
-    d34, d35, d36, d37, d38, d39, d40, d41, d42, d43, d44, d45, d46, d47, d48, d49, d50, d51,
-    d52, d53, d54, d55, d56, d57, d58, d59, d60, d61, d62, d63, d64, d65, d66, d67, d68, d69,
-    d70, d71, d72, d73, d74, d75, d76, d77, d78, d79, d80, d81, d82, d83, d84, d85, d86, d87,
-    d88, d89, d90, d91, d92, d93, d94, d95, d96, d97, d98, d99⟩ := hfree
-  obtain ⟨g1, g2, g3, g4, g5, g6, g7, g8⟩ := d92
-  have hT0 : (∫ t in (-(seamT0 X))..(seamT0 X),
-      ‖dpolyA (winCutH Xd (doorChiCoeff_L_gk K χ M)) (seamS0 (2 * Xd) X) t‖ ^ 2)
-        ≤ t0BandB X (cfbC₁ X (t0dC1_L Cb)) (t0dM0 X) :=
-    hdis q χ M Xd Ddis X Xw Cb Dmask hq g1 d1 g2 g3 g4 g5 d46 d47 d68 g6 g7 g8
-  exact ⟨P, Q, Mt, kk, Dd, Xa, X, h, δ', V, VJ, L, Cb, kmin, Ymax, ε, cfbC₁ X (t0dC1_L Cb),
-    t0dM0 X, cqS, cgS, cW, SW, Rbar0, Dmask, π₀, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11,
-    d12, d13, d14, d15, d16, d17, d18, d19, d20, d21, d22, d23, d24, d25, d26, d27, d28, d29,
-    d30, d31, d32, d33, d34, d35, d36, d37, d38, d39, d40, d41, d42, d43, d44, d45, d46, d47,
-    d48, d49, d50, d51, d52, d53, d54, d55, d56, d57, d58, d59, d60, d61, d62, d63, d64, d65,
-    d66, d67, d68, d69, d70, d71, d72, d73, d74, d75, d76, d77, d78, d79, d80, d81, d82, d83,
-    d84, d85, d86, d87, d88, d89, d90, d91, hT0, d93, d94, d95, d96, d97, d98, d99⟩
-
 /-- **THE DOOR ROW'S CARRIED REGISTER, AT THE R1×R2 JOIN, AT THE
 G-LEVER** (`DoorRowCarriedJoin_L_gk`). -/
 def DoorRowCarriedJoin_L_gk (K : ℕ) (Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ)
@@ -2932,37 +2900,6 @@ def DoorRowCarriedT0Join_L_gk (K : ℕ) (Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl X
         + 6315000 / h
       ≤ B)
 
-set_option maxHeartbeats 4000000 in
-/-- **THE BRIDGE AT THE JOIN, AT THE G-LEVER**
-(`doorRowCarried_of_t0free_join_L_gk`). -/
-theorem doorRowCarried_of_t0free_join_L_gk (K : ℕ) (Qm : ℕ) :
-    ∃ Kbox X₀w : ℝ, 0 ≤ Kbox ∧ 0 < X₀w ∧
-      ∀ (Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ) (q : ℕ) [NeZero q]
-        (χ : DirichletCharacter ℂ q) (M Xd j : ℕ) (B : ℝ), q ≤ Qm →
-        DoorRowCarriedT0Join_L_gk K Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail χ M Xd j B →
-          DoorRowCarriedJoin_L_gk K Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail χ M Xd j B := by
-  obtain ⟨Kbox, X₀w, hK0, hX₀0, hdis⟩ := m4_t0band_discharged_L_gk K Qm
-  refine ⟨Kbox, X₀w, hK0, hX₀0, ?_⟩
-  intro Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail q _ χ M Xd j B hq hfree
-  obtain ⟨P, Q, Ddis, Mt, kk, Dd, Xa, X, h, δ', V, VJ, L, Cb, kmin, Ymax, ε, Xw, cqS, cgS, cW,
-    SW, Rbar0, Dmask, π₀, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, d13, d14, d15,
-    d16, d17, d18, d19, d20, d21, d22, d23, d24, d25, d26, d27, d28, d29, d30, d31, d32, d33,
-    d34, d35, d36, d37, d38, d39, d40, d41, d42, d43, d44, d45, d46, d47, d48, d49, d50, d51,
-    d52, d53, d54, d55, d56, d57, d58, d59, d60, d61, d62, d63, d64, d65, d66, d67, d68, d69,
-    d70, d71, d72, d73, d74, d75, d76, d77, d78, d79, d80, d81, d82, d83, d84, d85, d86, d87,
-    d88, d89, d90, d91, d92, d93, d94, d95, d96, d97, d98, d99⟩ := hfree
-  obtain ⟨g1, g2, g3, g4, g5, g6, g7, g8⟩ := d92
-  have hT0 : (∫ t in (-(seamT0 X))..(seamT0 X),
-      ‖dpolyA (winCutH Xd (doorChiCoeff_L_gk K χ M)) (seamS0 (2 * Xd) X) t‖ ^ 2)
-        ≤ t0BandB X (cfbC₁ X (t0dC1_L Cb)) (t0dM0 X) :=
-    hdis q χ M Xd Ddis X Xw Cb Dmask hq g1 d1 g2 g3 g4 g5 d46 d47 d68 g6 g7 g8
-  exact ⟨P, Q, Mt, kk, Dd, Xa, X, h, δ', V, VJ, L, Cb, kmin, Ymax, ε, cfbC₁ X (t0dC1_L Cb),
-    t0dM0 X, cqS, cgS, cW, SW, Rbar0, Dmask, π₀, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11,
-    d12, d13, d14, d15, d16, d17, d18, d19, d20, d21, d22, d23, d24, d25, d26, d27, d28, d29,
-    d30, d31, d32, d33, d34, d35, d36, d37, d38, d39, d40, d41, d42, d43, d44, d45, d46, d47,
-    d48, d49, d50, d51, d52, d53, d54, d55, d56, d57, d58, d59, d60, d61, d62, d63, d64, d65,
-    d66, d67, d68, d69, d70, d71, d72, d73, d74, d75, d76, d77, d78, d79, d80, d81, d82, d83,
-    d84, d85, d86, d87, d88, d89, d90, d91, hT0, d93, d94, d95, d96, d97, d98, d99⟩
 /-! ## §4 — `M4AssemblyPool` -/
 
 /-- **⟦THE SLOT FUSE AT THE POOL⟧** (`m4_chiFreeRowSq_sum_at_door_pool_L`).
