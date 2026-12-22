@@ -20,7 +20,7 @@ dictionary (`Keys54`), the series tables (`Series54`), the two value tables and 
 (`MomentI54`, `MomentJ54`), and the names the `k = 54` chain consumes (`Ratio54`, `F54`):
 `Qsum54`, `Qsum54_pos`, `F54`, `eval_F54_abs_le_one`, `Iform54`, `Jform54`, `simplexInt_sq_F54`,
 `simplexInt_sq_contractB_F54`, `ratio_cert_54`, `Iform54_pos` — the names and types of the
-A3 stub `Cert54Stub`, which this module replaces. Nothing here bears on twin primes.
+former A3 stub Cert54Stub (removed once landed). Nothing here bears on twin primes.
 -/
 
 -- Build-time axiom audit: every public theorem of the bridge, against the three standard axioms.
