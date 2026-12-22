@@ -24,7 +24,7 @@ them and pins each to its landed twin at `h = 1`.
 `h = 1` too (34 binder sites across 9 modules, zero discharges); it is a theorem since 2026-12-21,
 at `h = 1` (`s16BandLaneCBoundedL_holds`) and at every `h` (`s16BandLaneCBoundedLH_holds`), both in
 `BandRiderBoundedL`.  `S15CrossingBound_LH_gk` is H2c's target.  The `h`-lane's conditionality is
-**exactly** the `h = 1` lane's conditionality, on the same two objects.
+**exactly** the `h = 1` lane's conditionality, and since that date on the crossing bound alone.
 
 ⭐ **NO TRANSFER BETWEEN THE TWO BAND-LANE RIDERS IS CLAIMED AT `h ≥ 2`.**
 `socketBaseLH_of_socketBaseL` gives `SocketBaseL → SocketBaseLH h`, and each rider reads its

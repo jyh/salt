@@ -1517,7 +1517,7 @@ hop LOWER, at the `∃` that actually MINTS the opaque constant:
 `M4T0DatumDischarge.m4_hT0band_at_door_discharged_split_graded_prod_gk` (:1309) at
 `A := s13Aexp`, with `Real.log C ≤ 40` inserted after `0 < C`.  Every other conjunct is a
 LANDED THEOREM at this very `C`; this def differs from that theorem by exactly one
-inequality. -/
+inequality.  It is a theorem since 2026-12-21: `BandRiderBounded.s16BandT0CBounded_holds`. -/
 def S16BandT0CBounded (K : ℕ) : Prop :=
 ∃ (x₀ : ℕ) (C : ℝ), 0 < C ∧ Real.log C ≤ 40 ∧ ∀ (P Q P₁ Q₁ P₂ Q₂ : ℕ), 4 ≤ P → P ≤ Q →
     4 ≤ P₁ → P₁ ≤ Q₁ → 4 ≤ P₂ → P₂ ≤ Q₂ →

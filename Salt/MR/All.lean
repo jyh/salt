@@ -9326,7 +9326,7 @@ absorb `4.11·log h ≤ 28.8` against `0.239·G`, which needs `84·loglog H ≳ 
 binder sites, 9 modules, zero discharges); it is a theorem since 2026-12-21, at `h = 1`
 (`s16BandLaneCBoundedL_holds`) and at every `h` (`s16BandLaneCBoundedLH_holds`), both in
 `BandRiderBoundedL`.  `S15CrossingBound_LH_gk` is wave H2c's target.  The `h` lane's conditionality
-is EXACTLY the `h = 1` lane's, on the same two objects.  No transfer between the two band-lane
+is EXACTLY the `h = 1` lane's, now on the crossing bound alone.  No transfer between the band-lane
 riders is claimed at `h ≥ 2`: each reads its socket in its gate hypothesis and in its conclusion,
 so the socket inclusion alone gives none.  The `h = 1` twin laws are stated as theorems, because
 a drifted def would still elaborate at every consumer and no build could see it.
