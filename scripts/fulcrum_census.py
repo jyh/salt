@@ -276,7 +276,7 @@ def render(B, base: str, digest: str) -> str:
     A("- **Consumers are counted over EVERY declaration in `Salt/`** (theorem/lemma/def/abbrev/instance/opaque, "
       "not Prop-valued definitions themselves), not only audited results. Item 2's `hang` column (audited "
       "conditional results only) is carried beside it.")
-    A("- **F-producers are item 2's, verbatim** (no named hypothesis, `!g` guarded: P is DISCHARGED if one of them is not guarded, else GUARDED; conditional; witness = an `∃ w, … P w` "
+    A("- **F-producers are item 2's, verbatim** (no named hypothesis found, or `RiemannHypothesis` alone, which is guarded; `!g` guarded: P is DISCHARGED if one of them is not guarded, else GUARDED; conditional; witness = an `∃ w, … P w` "
       "conclusion or an inhabitant in item 2's INHABITANT files, never a discharge). "
       "¬F-producers are this script's: `¬ P` conclusions (one level of `∧` under the `¬`), without a named hypothesis unless "
       "another corpus Prop sits as a direct positive binder.")
@@ -291,7 +291,7 @@ def render(B, base: str, digest: str) -> str:
       "is unconditional.")
     nb, au = B["negb"], B["aud_uncond_neg"]
     A("- **Regression guard on item 1's `¬`-binder walk:** %d declarations see a corpus Prop ONLY under `¬` "
-      "in their binders; **%d of them are AUDITED results that item 1 classes `no-named-hypothesis`** (this census found "
+      "in their binders; **%d of them are AUDITED results that item 1 classes `no-hypothesis-found`** (this census found "
       "31 on 2026-09-26, when item 1's walk read `¬ P` as head `Not`; item 1 now records such a binder as the "
       "hypothesis `¬P`). The residue listed at the foot is expected to be binders whose `¬P` sits in the binder's "
       "ANTECEDENT while the hypothesis is on some Q, in three shapes: `¬ P → Q`; `(∀ x, ¬ P x) → Q`; and a "
@@ -390,7 +390,7 @@ def render(B, base: str, digest: str) -> str:
                                           ", ".join("`%s`%s" % (rc.md_escape(P), "" if pol == POS else " (¬)")
                                                     for P, pol in hit)))
     A("")
-    A("## Audited results item 1 classes `no-named-hypothesis` whose only corpus-Prop binder is under ¬ (%d)" % len(au))
+    A("## Audited results item 1 classes `no-hypothesis-found` whose only corpus-Prop binder is under ¬ (%d)" % len(au))
     A("")
     for n in au:
         A("- `%s` (%s)" % (rc.md_escape(n), loc(D, n)))
