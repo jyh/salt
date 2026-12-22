@@ -369,8 +369,8 @@ set_option maxHeartbeats 4000000 in
 -- elaborator needs headroom past the default, exactly as `Salt.SW.mmu1_shift_decay` does.
 /-- **§2 — THE BUDGET.**  Given the contour bound at the pinned parameters (`hshift`), the
 smoothed twisted mean satisfies `‖M₁_{μχ̄}(t;x)‖ ≤ C·x/(log x)^A` for every fixed `A > 0`, with
-`C` and the threshold depending only on `(c₅, K, m, A)` — in particular UNIFORMLY in `q`, `χ`
-and `t`, which is what `MmuChiRate`'s quantifier order demands. -/
+`C` and the threshold bound after `c₅`, `K`, `X₁`, `m`, `P`, `A` and before `q`, `χ`, `t`: UNIFORM
+in those three, which is what `MmuChiRate`'s quantifier order demands. -/
 theorem mmu1Chi_rate_of_pinned {c₅ K X₁ : ℝ} {m : ℕ}
     (hc₅0 : 0 < c₅) (hc₅1 : c₅ ≤ 1) (hK1 : 1 ≤ K)
     (P : (q : ℕ) → DirichletCharacter ℂ q → Prop)

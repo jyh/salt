@@ -237,8 +237,8 @@ lemma eulerFactor_prod_lower (q : ℕ) [NeZero q] {s : ℂ} (hs : 1 ≤ s.re) :
 `d ∈ (0,1]` and `|t| ≤ 1`, `δ/q ≤ ‖L((1+d) − it, χ₀)‖` with `δ` the absolute constant of
 `Salt.MR.zeta_lower_small_t`.  The pole of `ζ` only helps: `L(s,χ₀) = ∏_{p|q}(1−p^{−s})·ζ(s)`,
 the ζ-factor is bounded below by `δ` on the whole box (`zeta_lower_small_t`, height `≤ 3`), and
-the Euler product costs at most `q` (`eulerFactor_prod_lower`).  Unlike S-2a this constant is
-uniform in `q` up to the explicit `1/q`. -/
+the Euler product costs at most `q` (`eulerFactor_prod_lower`).  This statement binds `q`
+first; `LFunction_band_lower_principal_uniform` (`BandRated`) has one `δ` for every `q`. -/
 theorem LFunction_band_lower_principal (q : ℕ) [NeZero q] :
     ∃ m : ℝ, 0 < m ∧ ∀ d t : ℝ, 0 < d → d ≤ 1 → |t| ≤ 1 →
       m / (q : ℝ) ≤ ‖LFunction (1 : DirichletCharacter ℂ q)

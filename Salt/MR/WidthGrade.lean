@@ -126,7 +126,7 @@ The `head_second_moment_grade` page at a Lorentzian width `A` free of the band h
 
   `∫_{|τ|≤T₀} ‖P(c+iτ)‖²/√(cw²+τ²) ≤ (2π T₀²/(A cw))·(diagonal + 4C/(A−c+1)·mass)`,
 
-`C` the absolute constant of `shortInterval_vonMangoldt_le`. -/
+for some `C ≥ 0` (proof: `shortInterval_vonMangoldt_le`'s `250`). -/
 theorem head_second_moment_grade_width {F : Finset ℕ} {b : ℕ → ℂ} {c cw A T₀ : ℝ}
     (hc : 1 ≤ c) (hcw : 0 < cw) (hA4 : 4 ≤ A) (hAT : A ≤ T₀) (hcA : c ≤ A)
     (hF : ∀ n ∈ F, 1 ≤ n) (hb : ∀ n, ‖b n‖ ≤ ArithmeticFunction.vonMangoldt n)
@@ -889,7 +889,7 @@ For `3/4 ≤ c` with `1 ≤ c ≤ A`, `4 ≤ A`, `Λ`-bounded coefficients and t
 
   `∫_ℝ ‖P(c+iτ)‖²/(A²+τ²) ≤ (π/A)·(2/A² + 4C/(A−c+1))·∑_{n∈F} ‖b_n‖/n^c`,
 
-`C` the absolute constant of `shortInterval_vonMangoldt_le`. -/
+for some `C ≥ 0` (proof: `shortInterval_vonMangoldt_le`'s `250`). -/
 theorem line_moment_grade_width {F : Finset ℕ} {b : ℕ → ℂ} {c A : ℝ}
     (hc : 1 ≤ c) (hA4 : 4 ≤ A) (hcA : c ≤ A)
     (hF : ∀ n ∈ F, 1 ≤ n) (hb : ∀ n, ‖b n‖ ≤ ArithmeticFunction.vonMangoldt n)

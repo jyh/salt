@@ -154,8 +154,8 @@ regimes.  The guard enters only in §4, where the exit is re-expressed at MRT's 
 set_option maxHeartbeats 1000000 in
 -- The crown's binder block (eight sockets, five pin expressions each) is instantiated
 -- wholesale, as at `FarStar.ball_sup_closed_star`; the unification exceeds the default budget.
-/-- **AS-1 — THE hSUP STATION (`seam_ball_leg_station`).**  For an absolute constant `C₁` and
-an absolute threshold `X₀`: on the seam row's frame the ball leg has a centre `t₁` — the
+/-- **AS-1 — THE hSUP STATION (`seam_ball_leg_station`).**  For some `C₁ ≥ 0` and `X₀ > 0`,
+bound after `g` and `t₀`: on the seam row's frame the ball leg has a centre `t₁` — the
 minimizer of the pretentious distance over the ENLARGED window `|v| ≤ seamGateRstar X T_ann`
 (⟦TWO-M DIRECTION RATIFIED: OPTION (A)⟧) — at which
 

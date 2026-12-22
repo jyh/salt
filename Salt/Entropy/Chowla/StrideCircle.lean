@@ -796,8 +796,8 @@ needed): `j = 0` and `1 ≤ p·h` (`Nat.mul_pos … hh`), so `windowVal H x1 (j 
 `dif_neg` and both `if`-arms are `0` — `split_ifs <;> simp`, `Finset.sum_eq_zero` — the `h`-core's
 branch (`:1468-1485`).  `a ∣ H` is consumed terminally at `classFilter_expand` (the lift, N2a) and
 at `xiEta_translate_mem_bigXiAff` (the cast, N7) — nowhere else (K8); `hgcd` terminally at N7,
-threaded through N8b.  `a` is bound OUTSIDE the `∃ C`: the constant is `a`-free IN THE KERNEL
-(K12) — and the cap conjunct is the certificate. -/
+threaded through N8b.  `a` is bound BEFORE the `∃ C`, so `C` may depend on it; what is `a`-free
+(K12) is the cap conjunct `C ≤ h·(1 + 2·C₀)`. -/
 theorem circle_method_estimate_sq_bounded_aff (a b h : ℕ) (ha : 0 < a) (hh : 0 < h)
     (hgcd : Nat.gcd (b + h) a ∣ h) (C₀ : ℝ) (hC₀ : 0 < C₀) :
     ∃ C : ℝ, 0 < C ∧ C ≤ (h : ℝ) * (1 + 2 * C₀) ∧

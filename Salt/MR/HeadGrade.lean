@@ -993,7 +993,7 @@ lemma sum_ne_eq_two_lt {F : Finset ℕ} {T : ℕ → ℕ → ℝ}
 
 /-- **Stone D core — the `hband` discharge at the y-gate** (`hband_discharge`).  For `4 ≤ a`,
 `Λ`-bounded coefficients, and the y-gate `2·a^8 ≤ n` on `F`, the per-band `Λ`-mass datum of
-`offdiag_widthA_sharp` holds with the absolute constant `C` of `shortInterval_vonMangoldt_le`:
+`offdiag_widthA_sharp` holds for some `Cb ≥ 0` (proof: `shortInterval_vonMangoldt_le`'s `250`):
 every nonempty fiber is a short interval in regime; empty fibers are trivial. -/
 theorem hband_discharge {F : Finset ℕ} {b : ℕ → ℂ} {a : ℝ} (ha4 : 4 ≤ a)
     (hF : ∀ n ∈ F, 1 ≤ n) (hb : ∀ n, ‖b n‖ ≤ ArithmeticFunction.vonMangoldt n)
@@ -1149,7 +1149,7 @@ theorem hband_discharge {F : Finset ℕ} {b : ℕ → ℂ} {a : ℝ} (ha4 : 4 �
 Under the y-gate `2·a^8 ≤ n`, `1 ≤ c ≤ a`, `4 ≤ a`, and `Λ`-bounded coefficients, the FULL
 off-diagonal (`m ≠ n`) norm sum carries the sharp `1/(a−c+1) ≍ 1/a` decay with NO `hband`, NO
 concession: `∑_{m≠n∈F} ‖b_m‖‖b_n‖/(mn)^c·e^{−a|log m−log n|} ≤ 4·C/(a−c+1)·∑_{n∈F} ‖b_n‖/n^c`,
-`C` the absolute constant of `shortInterval_vonMangoldt_le` (`= 250`). -/
+for some `C ≥ 0` (proof: `shortInterval_vonMangoldt_le`'s `250`). -/
 theorem offdiag_widthA_final {F : Finset ℕ} {b : ℕ → ℂ} {c a : ℝ}
     (hc : 1 ≤ c) (hca : c ≤ a) (ha4 : 4 ≤ a)
     (hF : ∀ n ∈ F, 1 ≤ n) (hb : ∀ n, ‖b n‖ ≤ ArithmeticFunction.vonMangoldt n)

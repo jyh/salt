@@ -147,8 +147,8 @@ lemma zeta_near_bridge_lower {t a b Bnd : ℝ} (hab : a ≤ b) (h1a : 1 ≤ a) (
 
 /-! ## Bounded height: both endpoint logs are absolute -/
 
-/-- On any FIXED height range `2 ≤ |t| ≤ T`, `|log‖ζ(1+1/log x + ti)‖|` is bounded by an
-absolute constant `B(T)` — upper by the bounded-height closed form, lower by the shallow
+/-- On any FIXED height range `2 ≤ |t| ≤ T`, `|log‖ζ(1+1/log x + ti)‖|` is bounded by a
+constant `B(T)` — upper by the bounded-height closed form, lower by the shallow
 strip (its `σ`-window hypothesis is free at `σ = 1+1/log x > 1`).  The sup over a fixed
 range is a CONSTANT: this is what keeps the small-height regime from leaking a `log` per
 harmonic (the no-slack invariant). -/

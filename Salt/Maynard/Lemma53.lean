@@ -775,7 +775,7 @@ theorem tail_factor_le (k R : ℕ) (j : Fin k) (r : Fin k → ℕ)
     exact Finset.prod_nonneg (fun i _ => hH i (a i))
 
 /-- **Maynard's (5.31) multi-index tail bound.** The `∃ i ≠ m, aᵢ ≠ rᵢ` part of
-the contraction is `O(log R / D₀)` with an `R`-free constant `Ctail`.  Signs are
+the contraction is `≤ Ctail·log R / D₀`; the proof's `Ctail` is `R`-free.  Signs are
 stripped (`|y|,|μ| ≤ 1`), the sdiff is covered by the union over which coordinate
 deviates, each `j`-term factorizes across coordinates (`tail_factor_le`), the
 `m`-coordinate gives a `log R` (Rankin), the deviating coordinate `j` gives the
@@ -1095,7 +1095,7 @@ multi-index tail (the `∃ i≠m, aᵢ≠rᵢ` sub-sum) via `htail_bound`
 `m`-coordinate sum `∑_{aₘ<R} y_{r;m→aₘ}/φ(aₘ)` up to an `O(log R / D₀)` error.
 Everything is discharged from `stepB_identity` (exact algebra) + `gProd_bound`
 (Step C, `inv_sq_tele`) + `abs_mainSum_le` (`rankin_bound`) + `htail_bound`
-(Maynard 5.31 multi-index tail). The error constant is `R`-free. -/
+(Maynard 5.31 multi-index tail). The proof's constant is `R`-free; `lemma53_tight` states one. -/
 theorem lemma53 (k R : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ)
     (hy1 : ∀ s, |y s| ≤ 1) (hysupp : ∀ s, s ∉ kSieveIndex k R (W k) → y s = 0)
     (r : Fin k → ℕ) (hrm : r m = 1) (hR : 2 ≤ R) (hrsupp : r ∈ kSieveIndex k R (W k))
