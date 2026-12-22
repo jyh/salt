@@ -23104,7 +23104,7 @@ drafted. Rung 1a's law binds every row in this sweep: **the rider count LEADS.**
 
 **THE SENTENCE OF RECORD**, now the `RESULTS.md` §8 row for
 `Salt.MR.logChowla2_ineffective_v7` (`Salt/MR/V7E.lean:76`, landed `8548842`, ledger
-`Salt/MR/All.lean:7896`):
+`Salt/MR/All.lean:7904`):
 
 > A machine-checked, witnessed-scale instance of the logarithmically averaged two-point
 > Chowla bound, carrying **three named inner riders** (`e^{-100} ≤ Ks`; the caller-side
@@ -23143,8 +23143,8 @@ sitting**. Two rows added to `RESULTS.md` §8, both dated by pickaxe rather than
 ceremony that followed them:
 
 ```
-logChowla2_ineffective_v6_T0arm   Salt/MR/V7C.lean:179    2026-08-14  8b0bd31  ledger MR/All.lean:7968
-logChowla2_ineffective_v6_csarm   Salt/MR/V7B.lean:886   2026-08-14  8b03281  ledger MR/All.lean:8003
+logChowla2_ineffective_v6_T0arm   Salt/MR/V7C.lean:179    2026-08-14  8b0bd31  ledger MR/All.lean:7976
+logChowla2_ineffective_v6_csarm   Salt/MR/V7B.lean:886   2026-08-14  8b03281  ledger MR/All.lean:8011
 ```
 
 **FOUR NAMED INNER RIDERS EACH, outer hypotheses none.** `_csarm` (V7-B): the
@@ -24226,7 +24226,7 @@ Stated so the design tier checks exactly one thing: **which term supplies the `1
 
 ### ⚖️ AND THE HELM'S THREE ITEMS, MEASURED AT THE OBJECTS RATHER THAN QUOTED FROM MY BANK
 ① `¬MRTLemmaA7` + `MRTLemmaA7Fixed` — ✅ **LANDED**: `not_mrtLemmaA7Statement` (`MRTPropA3:4064`,
-audited `Salt/MR/All.lean:8685`), `MRTLemmaA7Fixed`/`…Statement` (`:4142`/`:4152`).
+audited `Salt/MR/All.lean:8694`), `MRTLemmaA7Fixed`/`…Statement` (`:4142`/`:4152`).
 ② A5 at `θ = 3/4` — ✅ **LANDED**: five constants `MRTPropA3:4193–4224`, audited `All.lean:8566–8570`.
 ③ W1-E3 port track — ✅ **WAVE B COMPLETE 08/25** (`45da8f7f`, five nodes, one attempt each). Its
 named residue is `GAP α`, `GAP A.1`, `GAP X`, the `6·MS H ≤ c` pricing line and `M4RowMeanSq_L` —
@@ -24500,7 +24500,7 @@ lands beside it. The def is not improvised; the conditional is flagged here for 
 ### 📥 09-01 — `zeta_neg_re_logDeriv_ge` is a STANDALONE DEPOSIT: true, kernel-clean, consumed by nothing
 DESK row AX, the PR #5/#6 review's second finding, recorded rather than wired — and the choice is
 the finding, not a shrug. `Salt.MR.zeta_neg_re_logDeriv_ge` (`ZetaNegLogDerivLower.lean:53`) is
-landed and audited (`Salt/MR/All.lean:8636`, `[3 axioms]`); its ONLY appearances in the corpus are
+landed and audited (`Salt/MR/All.lean:8645`, `[3 axioms]`); its ONLY appearances in the corpus are
 its own declaration and that registry row — **zero consumers, zero docs mentions** (three search
 shapes, re-run at the bytes 09-01: the fully-qualified name, the `logDeriv_ge` substring, and
 `ZetaNegLogDerivLower` as an import). ⚠️ **The import shape is not silent and the count matters:**

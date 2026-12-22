@@ -63,7 +63,7 @@ theorem chen_goldbach : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N →
 
 ### `Salt.SW.siegelWalfisz_holds`
 
-**Siegel–Walfisz, unconditional**: `|ψ(x;q,a) − x/φ(q)| ≤ K·x/(log x)^A` uniformly for `q ≤ (log x)^C`, `a` reduced.
+**Siegel–Walfisz, unconditional**: for every `A > 0` and `C > 0` there is a `K` such that, at every `x ≥ 2`, `|ψ(x;q,a) − x/φ(q)| ≤ K·x/(log x)^A` uniformly for `1 ≤ q ≤ (log x)^C`, `a` reduced.
 
 `Salt/SW/Gate.lean:150` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:254`
 
@@ -130,7 +130,7 @@ theorem three_primes :
 
 ### `Salt.Vk.zeta_zero_free_region_pow`
 
-**The power zero-free region, θ = 3/4** — the first in any public artifact as of 2026-08-11 (see the priority survey): `Re ρ ≤ 1 − c/((log|Im ρ|)^{3/4}(loglog|Im ρ|)³)`.
+**The power zero-free region, θ = 3/4** — the first in any public artifact as of 2026-08-11 (see the priority survey): `Re ρ ≤ 1 − c/((log|Im ρ|)^{3/4}(loglog|Im ρ|)³)` for some `c > 0` and `T₀ ≥ 3`, at every zero with `|Im ρ| ≥ T₀`.
 
 `Salt/Vk/GrowthPow.lean:424` · commit `ef3fa95d` · 2026-07-18 · ledger `Salt/Vk/All.lean:136`
 
@@ -143,7 +143,7 @@ theorem zeta_zero_free_region_pow :
 
 ### `Salt.Vmvt.vmvt`
 
-**The Vinogradov Mean Value Theorem** (Theorem 24.5): for `k ≥ 2`, `J_k(x, kr) ≤ D(k,r)·x^{E(k,r)}` with the exponent source-EXACT.
+**The Vinogradov Mean Value Theorem** (Theorem 24.5): for `k ≥ 2` and `r, x ≥ 1`, `J_k(x, kr) ≤ D(k,r)·x^{E(k,r)}` with the exponent source-EXACT.
 
 `Salt/Vmvt/Summit2.lean:151` · commit `b505127d` · 2026-07-18 · ledger `Salt/Vmvt/All.lean:111`
 
@@ -174,7 +174,7 @@ theorem norm_kloosterman_le_two_sqrt {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
 
 ### `Salt.MR.lambda_nonpret`
 
-**λ-non-pretentiousness, unconditional**: `(1/4)·loglog x − 4·logloglog(|t|+16) − C ≤ 𝔻(λ, n^{it}; x)²` — the campaign's oldest open hypothesis, closed.
+**λ-non-pretentiousness, unconditional**: for every `Q ≥ 1` there are `x₀` and `C` such that, for `x ≥ x₀` and `|t| ≤ Q·x`, `(1/4)·loglog x − 4·logloglog(|t|+16) − C ≤ 𝔻(λ, n^{it}; x)²` — the campaign's oldest open hypothesis, closed.
 
 `Salt/MR/NonPretClose.lean:49` · commit `ca846938` · 2026-07-19 · ledger `Salt/MR/All.lean:571`
 

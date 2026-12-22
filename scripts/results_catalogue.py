@@ -683,7 +683,8 @@ def parse_ledger(raw: str):
 
 # ---------------------------------------------------------------- the build
 def git(*args):
-    return subprocess.run(["git", "-C", REPO] + list(args), capture_output=True, text=True).stdout.strip()
+    # core.abbrev=8: `%h` has one length in every clone; git's own choice grows with the object count
+    return subprocess.run(["git", "-c", "core.abbrev=8", "-C", REPO] + list(args), capture_output=True, text=True).stdout.strip()
 
 
 # ---------------------------------------------------------------- FREE-CONSTANT MARK (DATA -- A CHOICE, O114)
@@ -1251,6 +1252,9 @@ def self_test() -> int:
     except AmbiguousBaselineKey:
         untwin_ok = False
     print("twin arm, a class that is not marked: %s" % ("ok" if untwin_ok else "FAIL"))
+    # the short sha has ONE length whatever git would pick (git picks it from the object count: 8 below 65,536, 9 from there)
+    sha_ok, why = short_sha_is_pinned()
+    print("short-sha arm: %s" % ("ok" if sha_ok else "FAIL (%s)" % why))
     # object arm
     oerrs = []
     if objects_for("Salt/Entropy/X.lean", "") != ["entropy"]: oerrs.append("path entropy")
@@ -1259,7 +1263,23 @@ def self_test() -> int:
     if "zeros" in objects_for("Salt/Fx/X.lean", "x ≤ y"): oerrs.append("object mutant: zeros from nothing")
     print("object arm: %s" % ("ok" if not oerrs else oerrs))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
-    return 0 if killed == len(MUTANTS) and not oerrs and twin_ok and untwin_ok and utwin_ok and main_ok else 1
+    return 0 if killed == len(MUTANTS) and not oerrs and twin_ok and untwin_ok and utwin_ok and main_ok and sha_ok else 1
+
+
+def short_sha_is_pinned():
+    """(ok, why): a page's `%h` keeps 8 digits where git would print 12. The environment asks git for 12 (a config named
+    there counts as any clone's own, and a reader's `-c` outranks it); the arm only reads this repository."""
+    keys = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.abbrev", "GIT_CONFIG_VALUE_0": "12"}
+    saved = {k: os.environ.get(k) for k in keys}
+    os.environ.update(keys)
+    try:
+        plain = subprocess.run(["git", "-C", REPO, "log", "-1", "--format=%h"], capture_output=True, text=True).stdout.strip()
+        got = git("log", "-1", "--format=%h")
+    finally:
+        for k, v in saved.items():
+            os.environ.pop(k) if v is None else os.environ.__setitem__(k, v)
+    if len(plain) != 12: return False, "the arm reaches nothing: git itself printed %d digits, want 12" % len(plain)
+    return len(got) == 8, "the short sha has %d digits, want 8" % len(got)
 
 
 def main_refuses_twin(main_fn, mod, who: str):
