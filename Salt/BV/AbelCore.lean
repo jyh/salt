@@ -749,11 +749,11 @@ theorem psiToPiTransfer_of_core' (hCore : PsiToPiCore') : PsiToPiTransfer := by
 /-- `PsiToPiTransfer`, unconditionally. -/
 theorem psiToPiTransfer_holds : PsiToPiTransfer := psiToPiTransfer_of_core' psiToPiCore'_holds
 
-/-- **`HasLevel (1/2)` from Siegel–Walfisz, unconditionally** (node V5.1). -/
+/-- **`HasLevel (1/2)` from Siegel–Walfisz and no other hypothesis** (node V5.1). -/
 theorem hasLevel_half_of_siegelWalfisz (hSW : SiegelWalfisz) : HasLevel (1 / 2) :=
   hasLevel_half_of_siegelWalfisz_of_bridge hSW psiToPiTransfer_holds
 
-/-- **Bounded prime gaps from Siegel–Walfisz, unconditionally** (node V6). -/
+/-- **Bounded prime gaps from Siegel–Walfisz and no other hypothesis** (node V6). -/
 theorem bounded_gaps_of_siegelWalfisz (hSW : SiegelWalfisz) :
     ∃ C : ℕ, ∀ N : ℕ, ∃ p q : ℕ, N < p ∧ N < q ∧ p ≠ q ∧ p.Prime ∧ q.Prime ∧
       (q : ℤ) - (p : ℤ) ∈ Set.Icc (-(C : ℤ)) (C : ℤ) :=

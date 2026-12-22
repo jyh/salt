@@ -570,8 +570,8 @@ A. **No operator with a proof handle** (the Hilbert–Pólya gap): nothing to be
 
 | Hypothesis | Believed? | Any proof route known? | Lean-formalizable? | Corpus role |
 |---|---|---|---|---|
-| `HasLevel (1/2)` (BV) | THEOREM (1965) | — | **yes — our SW-gated chain; done modulo gate** | the unconditional workhorse (k = 105 → 600) |
-| `SiegelWalfisz` | THEOREM (1930s) | classical contour + Siegel | **yes — the `sw` rung; `∃K` ineffective by design** | THE remaining gate |
+| `HasLevel (1/2)` (BV) | THEOREM (1965) | — | **yes — our SW-gated chain; done** (the gate is proved since) | the unconditional workhorse (k = 105 → 600) |
+| `SiegelWalfisz` | THEOREM (1930s) | classical contour + Siegel | **yes — the `sw` rung; `∃K` ineffective by design** | the gate that remained on 2026-07-12 (proved since: `Salt.SW.siegelWalfisz_holds`) |
 | `EH (1/2)` exactly | believed — OPEN, a hair above BV (the `B = 0` haircut) | none (BV techniques cap just below) | no proof exists | `BoundedGapsFromEH` antecedent only; consumers should prefer `HasLevel (1/2)` |
 | `EHall` (θ < 1) | believed; false at every log-power level `x/(log x)^B` (FG 1989) | none unconditional; GRH+pair-correlation ⇒ it (KLM 2026) | **no proof exists to formalize** | luxury hypothesis: 12 vs 600; capped at 12 by `no_twin_weight` |
 | GEH (θ < 1) | believed (= EH credence) | Motohashi below 1/2; none beyond | same as EHall | would buy 6, not 2 — we don't state it |
