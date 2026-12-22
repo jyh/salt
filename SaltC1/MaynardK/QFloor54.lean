@@ -16,8 +16,8 @@ import Salt.Twelve.QdiagFloor
 General-`n` ports of `Salt/Twelve/QdiagFloor.lean` (`qdiag_floor`, `qdiag_cmp`,
 `s2_collision_floor`, k = 5) and of `Salt/Twelve/GapsFinal.lean`'s `s2_collision_yF_C`, for
 a budget weight `yFg R W' P` bounded by `1`, with `J = simplexInt (sq (contractB m P)) > 0`
-as a hypothesis. The `6⁶` bucket becomes `6^(n+2)`, the cutoff `300` becomes `12·(n+1)²`,
-and `CF = 720000/J` becomes `72·10ⁿ/J` (F-only; every constant precedes `∀ W'`).
+as a hypothesis. The proof uses `6^(n+2)` (for `6⁶`), cutoff `12·(n+1)²` (for `300`), and
+witness `72·10ⁿ/J` (for `720000/J`); statements give existential `CF ≥ 0` before `∀ W'`.
 
 The k = 54 instances (`n = 53`, `P = F54`) close with `J1_pos54`, which follows from
 `ratio_cert_54` and `Iform54_pos`. `D` is never a numeral. Nothing here bears on twin primes.
@@ -183,7 +183,7 @@ theorem qdiag_floor_gen (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fin (n
     linarith [hc1, hc2, hc3]
   linarith [(abs_le.mp hb2).1, hbnd1, hbnd2, hbnd3]
 
-/-- **(2) The pointwise `hQd` payload at general `n`**, `CF = 72·10ⁿ/J` (F-only). -/
+/-- **(2) Pointwise `hQd` at general `n`**: states only `∃ CF ≥ 0` (proof uses `72·10ⁿ/J`). -/
 theorem qdiag_cmp_gen (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fin (n + 1))
     (hy1 : ∀ R W' : ℕ, ∀ s, |yFg R W' P s| ≤ 1)
     (hJ : 0 < ((simplexInt (sq (contractB m P)) : ℚ) : ℝ)) :

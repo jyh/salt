@@ -6,6 +6,7 @@ Authors: Jason Hickey, Claude
 import SaltC1.MaynardK.WinCore54
 import SaltC1.MaynardK.QFloor54
 import SaltC1.MaynardK.SlackRho54
+import Salt.MaynardK.SlackRho
 import Salt.MaynardK.ISplit
 import Salt.MaynardK.Ratio
 
@@ -47,11 +48,6 @@ lemma simplexInt_one54_nonneg : (0 : ℝ) ≤ ((simplexInt one54 : ℚ) : ℝ) :
       List.sum_nil, add_zero, one_mul]
     positivity
   exact_mod_cast h
-
-omit [Salt.Maynard.TupleChoice] in
-lemma pas_nonneg54 (z W' : ℕ) : 0 ≤ Salt.Maynard.phiAtomSum z W' := by
-  unfold Salt.Maynard.phiAtomSum
-  exact Finset.sum_nonneg fun r _ => by positivity
 
 /-! ## The scalar closure over real atoms -/
 
@@ -488,7 +484,7 @@ theorem winSlackM54_ev (hle : ∀ i : Fin 54, hSeq 54 i ≤ 270) :
     rw [div_le_iff₀ hκpos] at hle
     rw [hXdef]; linarith only [hle]
   have hPASnn : 0 ≤ PAS := by
-    rw [hPASdef]; exact pas_nonneg54 R W'
+    rw [hPASdef]; exact Salt.Twelve.pas_nonneg R W'
   have hPASle : PAS ≤ 4 * X + Cpas := by
     have h := hpasfun R hR2
     rw [← hLRdef] at h
