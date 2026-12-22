@@ -68,7 +68,7 @@ satisfiable, and nothing more.
 | `hreg_of_small_h` | `Q = c = h_w = 1`, `X = exp (100²)` |
 | `parseval_a3_join` | `X = exp 1`, `h = Q₁ = 1`, `T = X/h`, every other datum `0` |
 | `capeps_Pbig_h` | `u = 10^21`, `μ = exp (u/2)` |
-| `mrtA5_epsilon_ceiling`, `_34` | `ε = 1/10⁴`, with `π > 3.14` |
+| `mrtA5_epsilon_ceiling`, `mrtA5_epsilon_ceiling34` | `ε = 1/10⁴`, with `π > 3.14` |
 | `socketBlock_strip` | `U = 1`, `u = 1` (`1 ≤ 27π`) |
 | `doorGrade_summand3_priced_rho_pool_of_decay` | `H = 0`, `X = exp (exp 6600)`, `π₀ = 0`, `ρ = 1` |
 | `m4_fuse_ceil_at_sock` | `δ₀ = K = 1`, `H = H₋` of `frameRegime` |

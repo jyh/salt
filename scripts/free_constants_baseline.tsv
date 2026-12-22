@@ -1,6 +1,7 @@
 # Free-shaped statements at the census of 2026-12-03 (main 542f14d5): path::name, shape, class.
 # See scripts/check_free_constants.py for the shapes, the classes and the limits. The file shrinks when a
 # statement is re-stated with its constant outside the quantifiers; a new line needs a class a reader assigned.
+# 2026-12-21: 14 lines were added when the gate began to read a `∀` inside brackets (the statements are old; the reading is new).
 # kernel: free by its witness alone, Salt/Chen/FreeWitnesses.lean::twinA1_hBV_isFree
 Salt/Chen/BVSum.lean::twinA1_hBV	last	free
 # kernel: free by its witness alone, Salt/Chen/FreeWitnesses.lean::tripleSum_le_cbar_final_isFree
@@ -41,8 +42,8 @@ Salt/Goldbach/A2W.lean::goldA2_hBVagg_W	last	free
 Salt/Goldbach/CountFinal.lean::goldTripleSum_le_cbar_final	last	free
 Salt/HB/CrownTheorem1.lean::hbEulerLog_tendsto	last	ordinary
 Salt/HB/Lemma7EF.lean::psiDefect_norm_le_of_ef	last	ordinary
-# kernel: free by its witness alone, Salt/HB/RangeAWitnesses.lean::psiDefect_norm_le_rangeA_isFree
-Salt/HB/Lemma7EF.lean::psiDefect_norm_le_rangeA	nested	free
+# read 2026-12-21: a small c makes the premise `0 ≤ log(1/(1-β₀)) - log(1/c) - …` false
+Salt/HB/Lemma7EF.lean::psiDefect_norm_le_rangeA	last	free
 # kernel: free by its witness alone, Salt/HB/FreeWitnesses.lean::S2_sub_S3_honestWindow_isFree
 Salt/HB/StarWindow.lean::S2_sub_S3_honestWindow	last	free
 # kernel: free by its witness alone, Salt/HB/FreeWitnesses.lean::S2_sub_S3_window_isFree
@@ -95,14 +96,38 @@ Salt/MR/PortNonVacuous.lean::gates_jointly_satisfiable	last	ordinary
 Salt/MR/PortNonVacuous.lean::socket_nonvacuous	nested	ordinary
 # kernel: free by its witness alone, Salt/MR/FreeWitnessesRamp.lean::ramp_sliver_bound_isFree
 Salt/MR/RampSliver.lean::ramp_sliver_bound	last	free
+# read 2026-12-21: Ks = exp(-101) makes the premise `exp(-100) ≤ Ks` false
+Salt/MR/S13CapGateLinearLH.lean::s15_crossing_supplied_LH_gk_ceiling	last	free
+# read 2026-12-21, not settled: C stands only in `… * s13MtailBand C Nd P Q ≤ …`, a field of the premise; no proof that a large C falsifies it at every P, Q
+Salt/MR/S13FramesB.lean::doorCapBundle_family_perBlock	last	unread
+# read 2026-12-21, not settled: C stands only in `… * s13MtailBand C Nd P Q ≤ …`, a field of the premise; no proof that a large C falsifies it at every P, Q
+Salt/MR/S13FramesB.lean::doorCapBundle_family_perBlock_gk	last	unread
 Salt/MR/S15Compose.lean::logChowla2_conditional	nested	free
 Salt/MR/S15Compose.lean::logChowla2_conditional_gk	nested	free
+# read 2026-12-21: Ks = exp(-101) makes the premise `exp(-100) ≤ Ks` false
+Salt/MR/S16Budget.lean::s15_crossing_supplied_bounded_gk	last	free
+# read 2026-12-21: Ks = exp(-101) makes the premise `exp(-100) ≤ Ks` false
+Salt/MR/S16Budget.lean::s15_crossing_supplied_gk	last	free
+# read 2026-12-21: Ks = exp(-101) makes the premise `exp(-100) ≤ Ks` false
+Salt/MR/S16Budget.lean::s15_crossing_supplied_wide_gk	last	free
+# read 2026-12-21: Ks = exp(-101) makes the premise `exp(-100) ≤ Ks` false
+Salt/MR/S16Compose.lean::s15_crossing_supplied_L_gk_ceiling	last	free
+# read 2026-12-21: Ks = exp(-101) makes the premise `exp(-100) ≤ Ks` false
+Salt/MR/S16ComposeLH.lean::s15_crossing_supplied_LH_gk_ceiling_sharpT0	last	free
+# read 2026-12-21: Ks = exp(-101) makes the premise `exp(-100) ≤ Ks` false
+Salt/MR/S16ComposeV4.lean::s15_crossing_supplied_L_gk_ceiling_sharpT0	last	free
+# read 2026-12-21: Ks = exp(-101) makes the premise `exp(-100) ≤ Ks` false
+Salt/MR/S16FlatFinal.lean::s15_crossing_supplied_L_gk	last	free
 Salt/MR/S16Uniform.lean::s16_bandLaneWinL_holds	last	ordinary
 Salt/MR/S16UniformLH.lean::s16_bandLaneWinLH_holds	last	ordinary
 Salt/MR/S16UniformLH.lean::s16_bandLaneWinLH_holdsU	last	ordinary
+Salt/MR/SeamSplit.lean::prop_A3_T1_row_split	last	ordinary
+Salt/MR/SeamSplit.lean::prop_A3_T1_row_split_crude	last	ordinary
 # kernel: free by its witness alone, Salt/MR/FreeWitnessesRamp.lean::rampSliverMass_bound_unconditional_isFree
 Salt/MR/ShortIntervalPsi.lean::rampSliverMass_bound_unconditional	last	free
 Salt/MR/StrideDoorAllGrades.lean::strideDoor_zero_level_flat	last	ordinary
+# read 2026-12-21: Ks = exp(-101) makes the premise `exp(-100) ≤ Ks` false
+Salt/MR/V6SiegelFree.lean::s15_crossing_supplied_L_gk_of_standoff	last	free
 Salt/MR/V7B.lean::halaszPrimesChiGated_of_price_floored	last	ordinary
 # kernel: free by its witness alone, Salt/MR/FreeWitnessesGrade.lean::crossKer_width_sigma_bound_isFree
 Salt/MR/WidthGrade.lean::crossKer_width_sigma_bound	last	free
@@ -122,13 +147,16 @@ Salt/Maynard/CollisionQuantW.lean::S1_upper_of	last	free
 Salt/Maynard/Endgame.lean::S1_upper_A1	last	free
 # kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_upper_tensor_isFree
 Salt/Maynard/Endgame.lean::S1_upper_tensor	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the weight yTensor is 0 and both sides are 0), Salt/Maynard/FreeWitnessesS2.lean::s2CompatFormM_ge_cheb_isFree
 Salt/Maynard/Endgame.lean::s2CompatFormM_ge_cheb	last	free
-# kernel: free by its witness alone, Salt/Maynard/EndgameWitnesses.lean::s2CompatFormM_ge_sixteenth_isFree
+# kernel: free by its witness alone (the antecedent fails), Salt/Maynard/FreeWitnessesS2.lean::s2CompatFormM_ge_sixteenth_isFree
 Salt/Maynard/Endgame.lean::s2CompatFormM_ge_sixteenth	last	free
 # kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::abs_mainSum_le_isFree
 Salt/Maynard/Lemma53.lean::abs_mainSum_le	last	free
 # kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::lemma53_isFree
 Salt/Maynard/Lemma53.lean::lemma53	last	free
+# read 2026-12-21: the multiplier log R / D₀ k is positive (2 ≤ R; 12 k² ≤ D₀ k with 1 ≤ k), so a large Ctail satisfies it
+Salt/Maynard/Lemma53.lean::htail_bound	last	free
 Salt/Maynard/Lemma53Rel.lean::lemma53_rel	last	free
 # kernel: free by its witness alone, Salt/Maynard/FreeWitnesses.lean::S1_trivial_error_le'_isFree
 Salt/Maynard/S1Bound.lean::S1_trivial_error_le'	last	free
@@ -138,6 +166,7 @@ Salt/Maynard/S1Bound.lean::S1_upper	last	free
 Salt/Maynard/S1Bound.lean::S1_upperW	last	free
 Salt/Maynard/S2CompatEH.lean::abs_S2m_sub_compatMain_le_disc	last	free
 Salt/Maynard/S2MainLower.lean::s2main_lower	last	free
+# kernel: free by its witness alone (where its multiplier is 0, the weight yTensor is 0 and both sides are 0), Salt/Maynard/FreeWitnessesS2.lean::s2main_lower_rel_isFree
 Salt/Maynard/S2MainLowerRel.lean::s2main_lower_rel	last	free
 Salt/SW/DHBal.lean::zfr_harvest	last	positivity
 Salt/SW/DensityCrude.lean::psi_explicit_sharpM_perZero_unsep	last	ordinary

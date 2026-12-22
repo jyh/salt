@@ -30,7 +30,8 @@ THE BASELINE  .prose-lean-baseline, one accepted-debt claim per line: claim-sha1
   shrinks the file and cannot be un-shrunk.
 
 THE LEDGERS  .prose-lean-ledgers, one path prefix per line: working logs that are public in the repo.
-  Their claim sentences are COUNTED beside the verdict and NOT gated. Lean docstrings are the same tier.
+  Their claim sentences are COUNTED beside the verdict and NOT gated. Lean docstring claim sentences are
+  GATED (since lexicon epoch 3, below), as a carrier's are.
 
 REFUSALS (each printed with its class):
   UNREAD           a claim sentence with no record and no baseline line
@@ -55,7 +56,7 @@ DECLARED LIMITS (printed beside every verdict):
   * it checks that a statement is NAMED and UNCHANGED since the read, never that it is the RIGHT one;
   * the shape lexicon is fixed and was read off the census it is calibrated on; a claim in other words
     is not seen; a sentence the splitter cuts differently hashes differently;
-  * ledgers and Lean docstrings are counted, not gated;
+  * ledgers are counted, not gated (Lean docstrings are gated since epoch 3);
   * "a machine-checked result" is not decidable from prose; carrier + shape is a proxy;
   * a TeX sentence's own \\src{...} tag and a glued alltt listing are NOT matched for claim words (they cite;
     the hash still includes them), but a \\section, \\paragraph or \\item glued to a sentence IS: its words count
@@ -895,11 +896,14 @@ def base_module(root, base):
 def base_claim_shas(bm, root, base, path, text):
     """-> the claim hashes the BASE gate sees in this one file: the base module's own scan() over a one-file repo (so a base that
     gates docstrings, or not, decides for itself), with the base's ledger prefixes."""
+    led = git_show(root, base, LEDGERS_FILE)
+    # `d` is a repository of its own: with a caller's GIT_DIR or GIT_INDEX_FILE left in the environment, `init`, `add` and the base's scan()
+    #   below act on the CALLER's (self-test W12). The caller's variables are put back; every other git call here still honours them.
+    caller = {k: os.environ.pop(k) for k in list(os.environ) if k.startswith("GIT_")}
     d = tempfile.mkdtemp(prefix="prose-lean-bview-")
     try:
         subprocess.run(["git", "-C", d, "init", "-q"], check=True, capture_output=True)
         files = {path: text}
-        led = git_show(root, base, LEDGERS_FILE)
         if led is not None:
             files[LEDGERS_FILE] = led
         for rel, txt in files.items():
@@ -913,6 +917,7 @@ def base_claim_shas(bm, root, base, path, text):
         except (Exception, SystemExit):
             return None                          # AEG G3: a crash in the BASE's scan() leaves the row UNLICENSED; it never crashes this checker
     finally:
+        os.environ.update(caller)
         shutil.rmtree(d, ignore_errors=True)
 
 
@@ -1930,6 +1935,34 @@ def _self_test(scratch):
     arms += 1
     if not any("WIDENING" in x for x in limits({"carriers": 0, "claims": 0, "read": 0, "baselined": 0, "ledger_files": 0, "ledger_claims": 0, "docstring_claims": 0, "tiers": {}}, [])):
         fails.append("W11 the limits line must declare the widening arm")
+    # W12: the one-file repository of base_claim_shas is made in ITS OWN directory, whatever GIT_DIR and GIT_INDEX_FILE the caller exports
+    #   (a hook's do): its `init` and `add -A` wrote in the caller's repository and left the caller's index naming one scratch file.
+    vic = build(rbase); bare_view = base_claim_shas(sys.modules[__name__], dg, "HEAD", "README.md", rbase["README.md"])
+    look = lambda: [open(os.path.join(vic, ".git", f), "rb").read() for f in ("index", "config", "HEAD")]
+    before, planted = look(), {"GIT_DIR": os.path.join(vic, ".git"), "GIT_INDEX_FILE": os.path.join(vic, ".git", "index")}
+    os.environ.update(planted)
+    try:
+        view = base_claim_shas(sys.modules[__name__], dg, "HEAD", "README.md", rbase["README.md"])
+        kept = {k: os.environ.get(k) for k in planted}
+    finally:
+        for k in planted:
+            os.environ.pop(k, None)
+    arms += 1
+    if not bare_view or view != bare_view or look() != before or kept != planted:
+        fails.append(f"W12 a caller's GIT_DIR: view {view} want {bare_view}, planted repository {'unchanged' if look() == before else 'WRITTEN'}, the caller's variables kept {kept == planted}")
+    # W12b (reader-gemini's LOW on saltbench #557): the ledger list is read BEFORE the caller's variables are put aside, so it is the one of the
+    #   repository they name, as for every other git call here. Only the planted repository holds a list, and it takes README.md out of the claims.
+    vled = build({**rbase, LEDGERS_FILE: "README.md\n"})
+    git(vled, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
+    os.environ.update(GIT_DIR=os.path.join(vled, ".git"), GIT_INDEX_FILE=os.path.join(vled, ".git", "index"))
+    try:
+        view = base_claim_shas(sys.modules[__name__], dg, "HEAD", "README.md", rbase["README.md"])
+    finally:
+        for k in planted:
+            os.environ.pop(k, None)
+    arms += 1
+    if view != set():
+        fails.append(f"W12b the ledger list of the repository a caller's GIT_DIR names is the one that counts: view {view}, want none")
     # ---- AEG G1-G3 + G5 (systems' R2 read, 2026-10-22, seat fab693d3d; desk AEG): the base-module hardening, each arm RED before its fix
     def commit(d):
         git(d, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")

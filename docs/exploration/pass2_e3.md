@@ -118,7 +118,7 @@ artillery (repelling zeros NEAR a deep β₀ that F supplies); it cannot amplify
 The landed SW chain's only flagged ineffectivity is Siegel (GROUNDED All.lean:118
 "Siegel's intrinsic ineffective constant"; the ineffective choice: Siegel.lean:220-224
 exceptional-branch dichotomy; consumer slot: Fold.lean:167 `siegel_theorem ε`).
-Statement (GROUNDED SiegelClose.lean:848-851): ∀ε>0 ∃C>0, primitive quadratic real
+Statement (GROUNDED SiegelClose.lean:835-838): ∀ε>0 ∃C>0, primitive quadratic real
 zeros obey β ≤ 1 − C/q^ε.
 Under ¬F, D1's standoff β ≤ 1 − c₁/log q implies this with **effective**
 C(ε) = c₁·inf_{q≥3}(q^ε/log q) > 0 (inf attained, explicit in ε and c₁) — for large q,

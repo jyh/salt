@@ -298,25 +298,6 @@ private lemma vt_log_one_add_log_le {X : ℝ} (hX : Real.exp 1 ≤ X) :
         Real.log_le_log (by linarith) (by linarith)
     _ = Real.log 2 + Real.log (Real.log X) := Real.log_mul (by norm_num) (by linarith)
 
-/-- `VkTwistClose.vk_log_two_abs_le` is `private`; the same argument. -/
-private lemma vt_log_two_abs_le {X v : ℝ} (hX : Real.exp (Real.exp 1) ≤ X) (hv : |v| ≤ 3 * X) :
-    Real.log |2 * v| ≤ 2 * Real.log X := by
-  have he2 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
-  have hsq : Real.exp 2 = Real.exp 1 * Real.exp 1 := by rw [← Real.exp_add]; norm_num
-  have h6e : (6 : ℝ) < Real.exp 2 := by rw [hsq]; nlinarith [Real.exp_one_gt_d9]
-  have hmono : Real.exp 2 ≤ Real.exp (Real.exp 1) := Real.exp_le_exp.mpr he2
-  have h6X : (6 : ℝ) ≤ X := by linarith
-  have hXpos : (0 : ℝ) < X := by linarith
-  have hlog6 : Real.log 6 ≤ Real.log X := Real.log_le_log (by norm_num) h6X
-  have hlog6pos : (0 : ℝ) < Real.log 6 := Real.log_pos (by norm_num)
-  rcases eq_or_lt_of_le (abs_nonneg (2 * v)) with h0 | h0
-  · rw [← h0, Real.log_zero]; linarith
-  · have habs : |2 * v| ≤ 6 * X := by
-      rw [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]; linarith
-    calc Real.log |2 * v| ≤ Real.log (6 * X) := Real.log_le_log h0 habs
-      _ = Real.log 6 + Real.log X := Real.log_mul (by norm_num) (ne_of_gt hXpos)
-      _ ≤ 2 * Real.log X := by linarith
-
 /-- **VT-6's POINTWISE FLOOR, SHARP** (`chi_floor_vk_pointwise_sharp`).
 `VkTwistClose.chi_floor_vk_pointwise` with the mid branch re-supplied: `vkMidDebit q` becomes
 `vkMidDebitSharp q`.  The VK branch is the landed proof verbatim (`vk_debit_le`). -/
@@ -349,7 +330,7 @@ theorem chi_floor_vk_pointwise_sharp :
     have hfl := hK q χ X v (2 * Real.log 4 + (3 / 4) * Real.log (1 + Real.log X)
         + (1 / 4) * Real.log (vkProfile C q (2 * v))) hXe hlow
     have hexp := vk_debit_le (C := C) hC (q := q) (X := X) (t := v) hX hbig
-      (vt_log_two_abs_le hX hv)
+      (vk_log_two_abs_le hX hv)
     linarith
   · -- the MID branch, at the VT-7 price
     have hvT : |v| ≤ Real.exp (Real.exp 100) := (not_le.mp hbig).le
