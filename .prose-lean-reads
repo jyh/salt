@@ -1397,3 +1397,4 @@ o88-math-2026-12-22-54	Salt/Entropy/Chowla/MRTDoor.lean	94cc65403c38	Salt/Entrop
 o88-math-2026-12-22-55	Salt/Entropy/Chowla/MRTDoor.lean	d8dd67d87935	Salt/Entropy/Chowla/MRTDoor.lean::MRTUniformityXiL2	2ad49aaea39f	math	paper	2026-12-22
 o88-2026-11-28-014	Salt/Tactic/ExpLogNum.lean	ff23ae62ebe1	Salt/Tactic/ExpLogNum.lean::le_exp_nat_of_le_pow	3aee1b7d0566	paper	kent	2026-11-28
 o88-2026-11-28-015	Salt/Tactic/LogNum.lean	e434788c60f7	Salt/Tactic/LogNum.lean::log_eq_nat_mul_log	6d43d4594fd8	paper	kent	2026-11-28
+o88-math-2026-12-22-56	Salt/BV/All.lean	cdf5f97fe6e4	Salt/BV/AbelCore.lean::bounded_gaps_of_siegelWalfisz	b40c25228361	math	paper	2026-12-22

@@ -33,7 +33,7 @@ from the first commit so the bare `lake build` covers the track.
 
 **Headline (`bounded_gaps_of_siegelWalfisz`).** Bounded prime gaps —
 `∃ C, ∀ N, ∃ p q, N < p ∧ N < q ∧ p ≠ q ∧ p.Prime ∧ q.Prime ∧ |q − p| ≤ C` —
-unconditional modulo the single named classical gate `SiegelWalfisz`, zero axioms, zero sorries;
+from the one hypothesis `SiegelWalfisz` (proved since: `Salt.SW.siegelWalfisz_holds`), no `sorry`;
 the first Bombieri–Vinogradov chain consumed by a downstream theorem, in any public artifact as
 of 2026-08-11 (priority survey row 2). The chain: `psi_BV_of_siegelWalfisz'` (ψ-form BV) →
 `psiToPiTransfer_holds` (the Abel ψ→π bridge) →

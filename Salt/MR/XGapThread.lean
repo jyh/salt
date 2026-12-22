@@ -17,7 +17,7 @@ delivers `∃ R, … ∧ ¬ logChowla2Fails R.eps R.x R.ω`, i.e. non-failure at
 This file attempts the `∀ X ≥ X₀` form at ONE fixed window `(ω, H₋, H₊)`.
 
 ⚠️ NOTHING HERE IS UNCONDITIONAL.  The conclusion is still gated on the `L²`
-door `MRTUniformityXiL2`, whose producer is the open arc (GAP α, GAP A.1).
+door `MRTUniformityXiL2`, supplied at flat regimes only (`mrtUniformityXiL2_holds_flat`).
 This file changes the SCALE QUANTIFIER ONLY.
 -/
 

@@ -36,7 +36,7 @@ modules; there is no `Salt.MR.*` edge, and the MR side consumes this file, never
 ⟦THE `ρ`-THREAD⟧  `ρ` stays FREE here exactly as at `h = 1`: `ρ ≤ δ₀` is a hypothesis of the
 composed statement, discharged by the consumer's budget line and never here.
 
-Nothing here bears on twin primes: the exit at shift `h` is conditional on the same open door
+Nothing here bears on twin primes: the exit at shift `h` is conditional on the same `L²` door
 (`MRTUniformityXiL2H h R ρ`) its `h = 1` twin is conditional on.
 -/
 import Salt.Entropy.Chowla.HloExportFlat

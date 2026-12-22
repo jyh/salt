@@ -1091,7 +1091,7 @@ claim about Chowla, about the door's supply, or about twins is made or moved her
   -- cross of `log_chowla_two_shell_xi_sq` (`:516`) and `log_chowla_two_shell_xi_h` (`:595`).
   -- Registered HERE, in the same commit that lands it, because an unregistered name is invisible
   -- to this gate forever and its absence looks exactly like a name that passed (the 08/31 catch).
-  -- ⛔ It is a CONSUMER: it asserts no supply for `MRTUniformityXiL2H`, which stays an open
+  -- ⛔ It is a CONSUMER: it asserts no supply for `MRTUniformityXiL2H`, which it takes as a
   -- hypothesis at every `h`. Placed at the END of the list on the same reasoning as its
   -- neighbours — `#audit_axioms` aborts its remainder on the first non-whitelisted dependency.
   Salt.Entropy.Chowla.log_chowla_two_shell_xi_sq_h
@@ -1131,7 +1131,7 @@ stated binder.  The conclusion is `¬ logChowlaFails h` (`ShiftFork.lean:62`), N
 seed.  ⛔ `hh7 : log h ≤ 7` is NOT carried into this wave: nothing here pays for it.
 ⛔ NOT here: the compose into the register, which lives on the MR side
 (`Salt/MR/S16FlatTerminalExitH.lean`) because the import gate runs MR → Entropy only.
-Nothing bears on twin primes: the exit at shift `h` is conditional on the same open door
+Nothing bears on twin primes: the exit at shift `h` is conditional on the same `L²` door
 (`MRTUniformityXiL2H h R ρ`) its `h = 1` twin is conditional on.  Purely additive. -/
 #audit_axioms Salt.Entropy.Chowla.hbudget_holds_h_bounded
   Salt.Entropy.Chowla.hreduce_holds_final_h_bounded
