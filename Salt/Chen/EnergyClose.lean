@@ -377,21 +377,6 @@ theorem geom_shell_sum_le {X Y k0 K : ℕ} (hY : 0 < Y) :
 
 /-! ## 3. The small-conductor SW consumption -/
 
-/-- The crude twisted-sum bound `‖A(χ)‖ ≤ X` (inlined port of `bilinTwist_norm_le`). -/
-private lemma bilinTwist_norm_le' {d : ℕ} (α : ℕ → ℂ) (X : ℕ) (χ : DirichletCharacter ℂ d)
-    (hα : ∀ m, ‖α m‖ ≤ 1) : ‖bilinTwist α X d χ‖ ≤ (X : ℝ) := by
-  unfold bilinTwist
-  refine (norm_sum_le _ _).trans ?_
-  calc ∑ m ∈ Finset.Icc 1 X, ‖α m * χ (m : ZMod d)‖
-      ≤ ∑ _m ∈ Finset.Icc 1 X, (1 : ℝ) := by
-        refine Finset.sum_le_sum (fun m _ => ?_)
-        rw [norm_mul]
-        calc ‖α m‖ * ‖χ (m : ZMod d)‖ ≤ 1 * 1 :=
-              mul_le_mul (hα m) (DirichletCharacter.norm_le_one χ _) (norm_nonneg _) (by norm_num)
-          _ = 1 := by norm_num
-    _ = (X : ℝ) := by
-        rw [Finset.sum_const, Nat.card_Icc, Nat.add_sub_cancel, nsmul_eq_mul, mul_one]
-
 open Classical in
 /-- **The small-conductor SW consumption (mirrors `Salt.Chen.small_perd`).**  For
 conductors `f ≤ D0 = (log XY)^{C0}`, the SW-regularity of `β` (`hβSW`, in the exact
@@ -436,7 +421,7 @@ theorem smallConductor_energy_le {X Y D0 : ℕ} {A C0 Kβ : ℝ} (α β : ℕ �
         rw [DirichletCharacter.isPrimitive_def] at hψprim
         rw [h, DirichletCharacter.conductor_one] at hψprim
         omega
-      have hA : ‖bilinTwist α X f ψ‖ ≤ (X : ℝ) := bilinTwist_norm_le' α X ψ hα
+      have hA : ‖bilinTwist α X f ψ‖ ≤ (X : ℝ) := bilinTwist_norm_le α X ψ hα
       have hB : ‖bilinTwist β Y f ψ‖ ≤ V := hβSW f hf2 hf.2 ψ hψ1
       exact mul_le_mul hA hB (norm_nonneg _) (by positivity)
     have hcard : ((Finset.univ.filter (fun ψ : DirichletCharacter ℂ f => ψ.IsPrimitive)).card : ℝ)

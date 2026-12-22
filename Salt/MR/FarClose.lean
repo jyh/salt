@@ -229,15 +229,6 @@ theorem far_kernel_bound {d : ℕ → ℂ} {t₀' k L c₀ y η : ℝ}
   have hden : (0 : ℝ) < L ^ 2 * Real.sqrt L := by positivity
   gcongr
 
-/-- The pin's amplitude ratio `4(k+h)/(h·T) = 4(√L+1)/T` at `h = k/√L`.  Re-derivation of
-`TruncFactor`'s private `far_ratio_calc`. -/
-private lemma far_ratio_calcF {X s Q : ℝ} (hX : 0 < X) (hs : 0 < s) (hQ : 0 < Q) :
-    4 * (X + X / s) / (X / s * Q) = 4 * (s + 1) / Q := by
-  have hX' : X ≠ 0 := ne_of_gt hX
-  have hs' : s ≠ 0 := ne_of_gt hs
-  have hQ' : Q ≠ 0 := ne_of_gt hQ
-  field_simp
-
 /-- **F-2 at a FREE truncation height (`far_kernel_bound_T`).**  `far_kernel_bound` with `T`
 a parameter instead of the `L⁴` pin — the exact shape the Z1 residual needs (the module
 docstring's repair (i)):
@@ -290,7 +281,7 @@ theorem far_kernel_bound_T {d : ℕ → ℂ} {t₀' k L c₀ y η T : ℝ}
       = (k + k / Real.sqrt L) ^ (c₀ - α - β)
         * (4 * (k + k / Real.sqrt L) / (k / Real.sqrt L * T)) := by
     rw [Real.rpow_add hbase0, Real.rpow_one]; ring
-  rw [hsplit, far_ratio_calcF hk0 hs0 hT]
+  rw [hsplit, far_ratio_calc hk0 hs0 hT]
   have hrpow : (k + k / Real.sqrt L) ^ (c₀ - α - β) ≤ (k + k / Real.sqrt L) ^ c₀ :=
     Real.rpow_le_rpow_of_exponent_le hbase (by linarith [hα.1, hβ.1])
   have hamp : (0 : ℝ) ≤ 4 * (Real.sqrt L + 1) / T := by positivity

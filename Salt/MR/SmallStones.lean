@@ -240,7 +240,7 @@ lemma sum_inv_sq_tail_le {P : ℕ} (hP : 1 ≤ P) (Q : ℕ) :
       positivity
 
 /-- Squares sum below the square of the sum, for non-negative terms. -/
-private lemma sum_sq_le_sq_sum {ι : Type*} {s : Finset ι} {f : ι → ℝ}
+lemma sum_sq_le_sq_sum {ι : Type*} {s : Finset ι} {f : ι → ℝ}
     (hf : ∀ i ∈ s, 0 ≤ f i) : ∑ i ∈ s, f i ^ 2 ≤ (∑ i ∈ s, f i) ^ 2 := by
   have hS : ∀ i ∈ s, f i ^ 2 ≤ f i * ∑ j ∈ s, f j := by
     intro i hi
@@ -298,7 +298,7 @@ lemma ramP2_term_norm_le {P Q : ℕ} {a b c : ℕ → ℂ}
 
 /-- **The `p²` cofactor count.**  The cofactors `m` with `p ∣ m` and `X ≤ pm ≤ 2X` inject
 into `[1, 2X/p²]` via `m ↦ m/p`, so there are at most `2X/p²` of them. -/
-private lemma card_ramP2_cofactors_le (N X p : ℕ) (hp : 0 < p) :
+lemma card_ramP2_cofactors_le (N X p : ℕ) (hp : 0 < p) :
     ((((ramHonMR N X p).filter (fun m => p ∣ m)).card : ℕ) : ℝ) ≤ 2 * (X : ℝ) / (p : ℝ) ^ 2 := by
   classical
   have hcard : ((ramHonMR N X p).filter (fun m => p ∣ m)).card

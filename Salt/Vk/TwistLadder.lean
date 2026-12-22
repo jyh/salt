@@ -733,64 +733,6 @@ theorem vk_window_scale_prefix_twist {k r m N P Y : ℕ} {t ρ β : ℝ}
 internal `P`, `Y`, `ρ` and discharges every `vk_window_scale` input, plus the `P^{−ρ} →
 exp(−Θ·log N)` fold.  Extracted once as `vk_mid_schedule`. -/
 
-/-- Copy of `Mid.vk_lnD_budget` (private there). -/
-private lemma vk_lnD_budget' {k r : ℕ} {A ℓ : ℝ}
-    (hkR_lo : A ≤ (k : ℝ)) (hkR_ub : (k : ℝ) ≤ 11 / 10 * A) (hr_ub : (r : ℝ) ≤ 6 / 10 * (k : ℝ) * ℓ)
-    (hlnk_ub : Real.log k ≤ 28 / 100 * ℓ) (hlnk0 : 0 ≤ Real.log k) (hr0R : (0 : ℝ) < (r : ℝ))
-    (hk0R : (0 : ℝ) < (k : ℝ)) (hl21 : Real.log 2 ≤ 1) (hA26 : (26 : ℝ) ≤ A) (hℓ100 : (100 : ℝ) ≤ ℓ)
-    (hA0 : (0 : ℝ) < A) (hℓ0 : (0 : ℝ) < ℓ) :
-    8 * ((k : ℝ) * Real.log (16 * k) + 24 * (k : ℝ) ^ 2 * r * Real.log k) ≤ 52 * A ^ 3 * ℓ ^ 2 := by
-  have hlog16k : Real.log (16 * (k : ℝ)) ≤ 4 + 28 / 100 * ℓ := by
-    rw [Real.log_mul (by norm_num) (ne_of_gt hk0R)]
-    have h16 : Real.log 16 ≤ 4 := by
-      rw [show (16 : ℝ) = 2 ^ 4 by norm_num, Real.log_pow]; push_cast; linarith [hl21]
-    linarith [hlnk_ub]
-  have hT1 : (k : ℝ) * Real.log (16 * k) ≤ 4 / 10 * A * ℓ := by
-    have h1 : (k : ℝ) * Real.log (16 * k) ≤ (11 / 10 * A) * (4 + 28 / 100 * ℓ) := by
-      apply mul_le_mul hkR_ub hlog16k _ (by positivity)
-      apply Real.log_nonneg; linarith only [hA26, hkR_lo]
-    nlinarith only [hkR_ub, hlnk0, hlnk_ub, hℓ100, h1, hA26, hkR_lo, (Nat.cast_nonneg _ : 0 ≤ ↑k)]
-  have hk2 : (k : ℝ) ^ 2 ≤ (11 / 10 * A) ^ 2 := by nlinarith [hkR_ub, hkR_lo, hA0]
-  have hrk : (r : ℝ) ≤ 6 / 10 * (11 / 10 * A) * ℓ := by
-    apply le_trans hr_ub; nlinarith only [hkR_ub, hlnk0, hlnk_ub]
-  have hkr_lnk : (k : ℝ) ^ 2 * (r : ℝ) * Real.log k
-      ≤ (11 / 10 * A) ^ 2 * (6 / 10 * (11 / 10 * A) * ℓ) * (28 / 100 * ℓ) :=
-    mul_le_mul (mul_le_mul hk2 hrk hr0R.le (by positivity)) hlnk_ub hlnk0 (by positivity)
-  have hT2 : 24 * (k : ℝ) ^ 2 * (r : ℝ) * Real.log k ≤ 6 * A ^ 3 * ℓ ^ 2 := by
-    linarith only [hkr_lnk, mul_pos (pow_pos hA0 3) (pow_pos hℓ0 2)]
-  have hA2 : (676 : ℝ) ≤ A ^ 2 := by nlinarith only [hkR_ub, hA26, (Nat.cast_nonneg _ : 0 ≤ ↑k)]
-  have hAℓ : A * ℓ ≤ A ^ 3 * ℓ ^ 2 := by
-    have h1 : (1 : ℝ) ≤ A ^ 2 * ℓ := by nlinarith only [hℓ100, hA2, sq_nonneg A]
-    linarith only [mul_le_mul_of_nonneg_left h1 (mul_nonneg hA0.le hℓ0.le)]
-  linarith [hT1, hT2, hAℓ]
-
-/-- Copy of `Mid.vk_Aℓ_cube` (private there). -/
-private lemma vk_Aℓ_cube' {A ℓ : ℝ} (hA26 : (26 : ℝ) ≤ A) (hℓ100 : (100 : ℝ) ≤ ℓ)
-    (hA0 : (0 : ℝ) < A) (hℓ0 : (0 : ℝ) < ℓ) : A * ℓ ≤ A ^ 3 * ℓ ^ 2 := by
-  have hA2 : (676 : ℝ) ≤ A ^ 2 := by nlinarith only [hA26]
-  have h1 : (1 : ℝ) ≤ A ^ 2 * ℓ := by nlinarith only [hℓ100, hA2, sq_nonneg A]
-  linarith only [mul_le_mul_of_nonneg_left h1 (mul_nonneg hA0.le hℓ0.le)]
-
-/-- Copy of `Mid.vk_theta_saving` (private there). -/
-private lemma vk_theta_saving' {A ℓ j ρ LP : ℝ} (hA26 : (26 : ℝ) ≤ A) (hℓ100 : (100 : ℝ) ≤ ℓ)
-    (hj0 : (0 : ℝ) < j) (hρpos : (0 : ℝ) < ρ)
-    (hρlo : 1 / (12 * A ^ 2 * ℓ) ≤ ρ) (hLP : j / 2 ≤ LP) :
-    (1 / 1000 / (A ^ 3 * ℓ ^ 2)) * j ≤ ρ * LP := by
-  have hD0 : (0 : ℝ) < A ^ 3 * ℓ ^ 2 := by positivity
-  have hstep2 : (1 / (12 * A ^ 2 * ℓ)) * (j / 2) ≤ ρ * LP :=
-    mul_le_mul hρlo hLP (by positivity) hρpos.le
-  have hcompare : (1 / 1000 / (A ^ 3 * ℓ ^ 2)) * j ≤ (1 / (12 * A ^ 2 * ℓ)) * (j / 2) := by
-    have hAℓ2600 : (2600 : ℝ) ≤ A * ℓ := by nlinarith only [hA26, hℓ100]
-    have hden : 24 * (A ^ 2 * ℓ) ≤ 1000 * (A ^ 3 * ℓ ^ 2) := by
-      linarith only [mul_nonneg (show (0 : ℝ) ≤ A ^ 2 * ℓ by positivity)
-          (show (0 : ℝ) ≤ 1000 * (A * ℓ) - 24 by linarith [hAℓ2600])]
-    have hL : (1 / 1000 / (A ^ 3 * ℓ ^ 2)) * j = j / (1000 * (A ^ 3 * ℓ ^ 2)) := by
-      field_simp
-    have hR : (1 / (12 * A ^ 2 * ℓ)) * (j / 2) = j / (24 * (A ^ 2 * ℓ)) := by field_simp; ring
-    rw [hL, hR]
-    gcongr
-  linarith [hstep2, hcompare]
-
 set_option maxHeartbeats 4000000 in
 -- The ~55-hypothesis schedule bookkeeping (as in `vk_window_mid`) exceeds the default budget.
 /-- **The mid-branch schedule, extracted.**  For `log t ≥ e^100`, `N ≥ 2` in the mid routing
@@ -971,7 +913,7 @@ private lemma vk_mid_schedule {t : ℝ} {N k r m : ℕ}
   -- ## The `hD` P-floor:  8·lnD ≤ (1−β)·j
   have hlnD_ub : 8 * ((k : ℝ) * Real.log (16 * k) + 24 * (k : ℝ) ^ 2 * r * Real.log k)
       ≤ 52 * A ^ 3 * ℓ ^ 2 :=
-    vk_lnD_budget' hkR_lo hkR_ub hr_ub hlnk_ub hlnk0 hr0R hk0R hl21 hA26 hℓ100 hA0 hℓ0
+    vk_lnD_budget hkR_lo hkR_ub hr_ub hlnk_ub hlnk0 hr0R hk0R hl21 hA26 hℓ100 hA0 hℓ0
   have hDf : 8 * ((k : ℝ) * Real.log (16 * k) + 24 * (k : ℝ) ^ 2 * r * Real.log k)
       ≤ (1 - ((m : ℝ) + 2) / ((k : ℝ) + 1)) * Real.log N := by
     rw [← hjdef]
@@ -990,7 +932,7 @@ private lemma vk_mid_schedule {t : ℝ} {N k r m : ℕ}
   have hjf : 2 * ((k : ℝ) + 1) * Real.log 2 + 4 * Real.log k + 8 ≤ Real.log N := by
     rw [← hjdef]
     have hkℓ : 2 * ((k : ℝ) + 1) + 4 * (28 / 100) * ℓ + 8 ≤ (346 / 1000) * j := by
-      have hbig : A * ℓ ≤ A ^ 3 * ℓ ^ 2 := vk_Aℓ_cube' hA26 hℓ100 hA0 hℓ0
+      have hbig : A * ℓ ≤ A ^ 3 * ℓ ^ 2 := vk_Aℓ_cube hA26 hℓ100 hA0 hℓ0
       have hjge : 693 * (A * ℓ) ≤ j := le_trans (by linarith only [hbig]) hjlo
       nlinarith only [hℓ100, hA26, hbig, hjlo, hkR_ub]
     have h1 : 2 * ((k : ℝ) + 1) * Real.log 2 ≤ 2 * ((k : ℝ) + 1) := by nlinarith [hl21, hk0R]
@@ -1019,7 +961,7 @@ private lemma vk_mid_schedule {t : ℝ} {N k r m : ℕ}
     linarith only [h16kr, hr_ub2]
   have hΘlogN : vkTheta t * j ≤ ρ * Real.log P := by
     rw [hΘval]
-    exact vk_theta_saving' hA26 hℓ100 hj0 hρpos hρlo hlP_half
+    exact vk_theta_saving hA26 hℓ100 hj0 hρpos hρlo hlP_half
   have hfold : (P : ℝ) ^ (-ρ) ≤ Real.exp (-(vkTheta t * Real.log N)) := by
     have hPpos : (0 : ℝ) < (P : ℝ) := by
       rw [hPdef]; exact_mod_cast Nat.lt_of_lt_of_le Nat.zero_lt_one

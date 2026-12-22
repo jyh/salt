@@ -526,7 +526,7 @@ open Metric
 /-- **`D₃` monotonicity.**  `D₃(t) = (log t)^{3/4}(loglog t)³` is increasing above `e`
 (both factors nonnegative and monotone once `log t > 1`).  The `vkTheta_anti` pattern,
 non-reciprocated. -/
-private lemma logD3_mono {t₁ t₂ : ℝ} (h1 : Real.exp 1 < t₁) (h12 : t₁ ≤ t₂) :
+lemma logD3_mono {t₁ t₂ : ℝ} (h1 : Real.exp 1 < t₁) (h12 : t₁ ≤ t₂) :
     (Real.log t₁) ^ ((3 : ℝ) / 4) * (Real.log (Real.log t₁)) ^ (3 : ℕ)
       ≤ (Real.log t₂) ^ ((3 : ℝ) / 4) * (Real.log (Real.log t₂)) ^ (3 : ℕ) := by
   have ht1pos : 0 < t₁ := lt_trans (Real.exp_pos 1) h1
