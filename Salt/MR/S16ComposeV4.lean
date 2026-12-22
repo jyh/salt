@@ -878,7 +878,7 @@ Conclusion-side, at the RAISED lever:
   for a caller `g` obeying `log (g H₊ ω) ≤ (31/ε)·H₊`) and explicitly banked the uniform-lane
   threading; until that wave the terminal cannot EXPORT it, so `v4` ASKS for it.  Unlike `v3`'s
   cap this antecedent is not false at the produced regime — it is the builder's own law, and
-  `logChowla2_ineffective_v5` drops it for `XCeilRiderStrict` on `g`.  Nine orders sit inside it
+  `logChowla2_ineffective_v5` drops it for `XCeilRiderStrict` on `g`.  Nine orders of room
   (`log x ≈ 2.773·ε²·H₊` against `31·H₊/ε`).
 * `S16CofactorSupply_L_gk (KlevF A) Cq R (flatDoorM A)` — the co-factor debt, carried exactly as
   in `v3` but now at the raised lever.  COFACTOR-BULK instantiated it end-to-end from a named

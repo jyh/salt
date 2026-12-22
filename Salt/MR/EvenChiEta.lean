@@ -294,7 +294,7 @@ link's; for `χ ≠ 1` with `hne`, `e4a_eta_sum_integer_final` below supplies th
 /-- The interface control (probe 38): `e4a_spine` instantiated at `K = e4aK q` and
 `x = e4aEta χ`, with `hgal` discharged by `e4a_eta_gal` and `IsGalois ℚ (e4aK q)` from
 `IsCyclotomicExtension.isGalois`; only the integrality pair `hx`, `hxinv` remains, and
-`e4a_eta_sum_integer_final` supplies it. -/
+`e4a_eta_sum_integer_final` supplies it for `χ ≠ 1` with `hne`. -/
 theorem e4a_eta_sum_is_integer_concrete {q : ℕ} [NeZero q] (χ : DirichletCharacter ℝ q)
     (hx : IsIntegral ℤ (e4aEta χ)) (hxinv : IsIntegral ℤ (e4aEta χ)⁻¹) :
     ∃ z : ℤ, algebraMap ℤ (e4aK q) z = e4aEta χ + (e4aEta χ)⁻¹ := by

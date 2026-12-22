@@ -77,8 +77,8 @@ open Classical in
     **no** `hLz0`, no residual.  With this theorem the `L2c` campaign closes fully
     unconditional: the two named residuals of `hb_l2c_master_of_count`/`_final` are both
     bypassed by the χ-blind engine route of Wave 1 (`ER_Tsw'_bound_unconditional` for the
-    `E_R` swap count, `EL_uncov_bound_unconditional` for the `E_L` mop-up), landing in `J1`
-    and `PretenseSum`-free.  The conclusion is **character-for-character** the landed
+    `E_R` swap count, `EL_uncov_bound_unconditional` for the `E_L` mop-up); the swap count and
+    class (c) land in `J1`.  The conclusion is **character-for-character** the landed
     `hb_l2c_master_of_count` conclusion (`L2cMaster.lean:373-378`); the proof mirrors
     `L2cMaster.lean:379-450`, with `r12 := ER_Tsw'_bound_unconditional` and
     `hEL_uncov := EL_uncov_bound_unconditional`.  The `J1` tally is `2^30 + 4 + 2^22 < 2^31`. -/

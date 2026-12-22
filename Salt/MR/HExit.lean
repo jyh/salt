@@ -17,7 +17,7 @@ residue of the window un-truncation, defined (`HalaszIdentity.rampTerm`) as the
 `2•∫∫` of the hat-smoothed coefficient difference `alignedCoeffFull − alignedCoeff`.
 
 This module discharges `hsliver` and lands **`prop21_unconditional_final`**, the S1′
-representation with NO conditional hypotheses.  The bridge (`ramp_norm_le_sliverMass`)
+representation; its one named gate is `hreg`.  The bridge (`ramp_norm_le_sliverMass`)
 is the ⟦R⟧ block of the design (`docs/exploration/h5-v5-design.md`, stone V5-5): the
 joint-squeeze support reduction of the four-factor coefficient difference to the
 two-index `rampSliverMass`, priced unconditionally by `rampSliverMass_bound_unconditional`
@@ -599,7 +599,7 @@ lemma ramp_norm_le_sliverMass (y : ℝ) (g : ℕ → ℂ)
 
 /-- **H-EXIT — `prop21_unconditional_final`.  THE S1′ REPRESENTATION STANDS
 UNCONDITIONALLY.**  With every regime hypothesis of the H-5 v5 assembly discharged, the
-S1′ representation holds with NO conditional hypothesis: under route (i) (`f = ellLin g`),
+S1′ representation holds given `hreg`, its one named gate: under route (i) (`f = ellLin g`),
 `h = X / √(log X)`, `η = 1/log y`, and the gates `√(log X) ≤ y ≤ √X`, `10 ≤ y`, the twisted
 hat-smoothed sum equals the frozen `prop21RHS` up to an error of the E-grade shape
 
@@ -1458,7 +1458,7 @@ is main-term-sized when `log y ≍ log X`, only its ball-`L²` mass is tail-grad
 
 **Remaining hypothesis set (the honest frontier).**  Modulo `T1_decay_trivial`'s standard
 binders, the SOLE joint-route residuals are: `supF`'s pretentious socket (`hpret` in
-`sigma_wiring`; `PretSupply` has since a weaker bound, at `c ≤ 1/e`), the mixed-line
+`sigma_wiring`; `PretSupply` has since another bound, at `c ≤ 1/e`), the mixed-line
 Plancherel bridge (`hbridge` in `sigma_wiring` — the flagged medium risk, a genuinely new
 three-line variant), and the grade socket (`hgrade` — the `Tsplit`-sharp kernel mass `≍ X`,
 the `arcsinh` refinement flagged in `kernel_mass_ledger`).  Everything else is landed. -/

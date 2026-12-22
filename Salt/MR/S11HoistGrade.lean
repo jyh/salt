@@ -140,7 +140,7 @@ theorem s11_grade_absorption (Cb : ℝ) (hCb : 0 < Cb) :
   `8·C' ≤ (log 2 · doorRowFloor M)^{s13Aexp − 1/2 + 1/1000}`
 
 now a CONCLUSION rather than a hypothesis, for every `M` above a floor `M₀ ≥ 1`.  The
-conclusion's body is `S11Hoist.m4_hband_at_door_slot_split`'s byte for byte.
+conclusion's body is `S11Hoist.m4_hband_at_door_slot_split`'s, at `Aexp := s13Aexp`.
 
 What this does NOT do: `DoorBandBase` is still a hypothesis (it is a hypothesis everywhere in
 the corpus), and the other four lines of `S13BandGate` (`x0_le`, `C1_one`, `err_res`, `block`)

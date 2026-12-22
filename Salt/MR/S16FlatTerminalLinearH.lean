@@ -413,7 +413,7 @@ def M4SievedDoorSqBlk2H_L_gk (h K : ℕ) (R : ChowlaRegime) (M : ℕ) (ℓ : ℕ
           ≤ Bblk H * (numBlocks H (ℓ H q) : ℝ) * (ℓ H q : ℝ) ^ 2
 
 /-- **THE DOOR AT THE INFLATED CAP, ON THE TERMINAL'S LANE** — `M4SievedDoorSq_L_gk`
-(`M4LadderLinear.lean:1814`) with the `α`-binder at `NearRatTight ((h:ℝ) * arcDen 12 H) H α`.
+(`M4LadderLinear.lean:1665`) with the `α`-binder at `NearRatTight ((h:ℝ) * arcDen 12 H) H α`.
 This is the object the base-lane `M4SievedDoorSqH` (`HDoorArc.lean:442`) is the wrong-lane
 twin of; that one is left alone. -/
 def M4SievedDoorSqH_L_gk (h K : ℕ) (R : ChowlaRegime) (M : ℕ) (Braw : ℕ → ℝ) : Prop :=
@@ -980,7 +980,7 @@ set_option maxHeartbeats 1600000 in
 -- the stratified assembly re-elaborates the divisor sum, the fibre count, the χ-datum and
 -- the ledger at every stratum, as at `M4Gauss.lean:750`
 /-- **THE STRATIFIED CONSUMER AT THE INFLATED CAP** — `m4_freeBlockSup_of_chiSummed_L_gk`
-(`M4RowLinear.lean:6981`).  The Gauss strata's harmonic sum `∑_{d ∣ q} 1/d ≤ 1 + log q` is
+(`M4RowLinear.lean:6926`).  The Gauss strata's harmonic sum `∑_{d ∣ q} 1/d ≤ 1 + log q` is
 bounded through `q ≤ h·arcDen` by `strataResidualH h H` and by nothing smaller; the dilated
 base's x-floor (step (iii)) is where the x-scale floor's inflation is SPENT (`d ≤ h·arcDen`). -/
 theorem m4_freeBlockSup_of_chiSummedH_L_gk (h K : ℕ) {R : ChowlaRegime} {M : ℕ} {Bcl : ℕ → ℝ}
@@ -1593,7 +1593,7 @@ theorem m4_second_road_L2_H_gk_flatRoot_L (h : ℕ) (hh : 0 < h) (K : ℕ) :
 
 /-! ## §6 — the three named extras: the splice, the framed base, the ceiling -/
 
-/-- **THE SPLICED GRADE AT THE INFLATED CAP** (`m4ChiRowGraded_L`, `M4RowLinear.lean:6388`) —
+/-- **THE SPLICED GRADE AT THE INFLATED CAP** (`m4ChiRowGraded_L`, `M4RowLinear.lean:6333`) —
 the analytic grade above the door's floor, the absolute grade `4·h·arcDen 12 H` below it. -/
 def m4ChiRowGradedH_L (h M : ℕ) (RSbig : ℕ → ℕ → ℝ) : ℕ → ℕ → ℝ :=
   fun j H => if doorRowFloorL M ≤ j then RSbig j H else 4 * ((h : ℝ) * arcDen 12 H)
@@ -1619,7 +1619,7 @@ theorem m4ChiRowGradedH_an_L {h M : ℕ} {RSbig : ℕ → ℕ → ℝ} {RSan : �
   rw [m4ChiRowGradedH_big_L h M RSbig H hj]
   exact han j H hj
 
-/-- `M4ChiSummedFreeRowBig_L_gk` (`M4RowLinear.lean:6427`) at the inflated cap — the
+/-- `M4ChiSummedFreeRowBig_L_gk` (`M4RowLinear.lean:6372`) at the inflated cap — the
 producer-facing surface: what the socket's producers supply at moduli up to `h·arcDen`. -/
 def M4ChiSummedFreeRowBigH_L_gk (h K : ℕ) (R : ChowlaRegime) (M : ℕ) (RSbig : ℕ → ℕ → ℝ) :
     Prop :=
@@ -1630,7 +1630,7 @@ def M4ChiSummedFreeRowBigH_L_gk (h K : ℕ) (R : ChowlaRegime) (M : ℕ) (RSbig 
       ∀ s ≤ L,
         ∑ χ : DirichletCharacter ℂ q, chiFreeRowSq_L_gk K χ M j (A + s) ≤ RSbig j H
 
-/-- **THE GRADED SPLICE** (`m4_chiSummedFreeRow_of_big_L_gk`, `M4RowLinear.lean:6437`) at the
+/-- **THE GRADED SPLICE** (`m4_chiSummedFreeRow_of_big_L_gk`, `M4RowLinear.lean:6382`) at the
 inflated cap: above the floor the hypothesis fires verbatim, below it the anti-vacuity witness
 (3.1) carries the socket at `4·h·arcDen 12 H`. -/
 theorem m4_chiSummedFreeRow_of_bigH_L_gk (h K : ℕ) {R : ChowlaRegime} {M : ℕ}

@@ -687,7 +687,7 @@ theorem m4_door_tail_supply_L_gk (K : ℕ) :
     hgate hdom (doorRow_ha1_L_gk K χ M Xd) (fun n hn => doorRow_hasupp_L_gk K χ M Xd n hn) hP83
     hthr habs hgrade hthr2
 
-/-! ### `M4DoorRow` :636 — `door_block_one_wide_gk` -/
+/-! ### `M4DoorRow` :604 — `door_block_one_wide_gk` -/
 /-- **THE DOOR'S LEVEL-1 K-BLOCK IS WIDE, AT THE G-LEVER** (`door_block_one_wide_L_gk`) —
 LEVEL 1, hence a transport: both sides are the landed symbols. -/
 theorem door_block_one_wide_L_gk (K : ℕ) {M : ℕ} (hM : 2 ≤ M) :
@@ -695,7 +695,7 @@ theorem door_block_one_wide_L_gk (K : ℕ) {M : ℕ} (hM : 2 ≤ M) :
   rw [calP_gk_one_eq, calQK_gk_one_eq]
   exact door_block_one_wide_L hM
 
-/-! ### `M4DoorRow` :643 — `door_length_gate_gk` -/
+/-! ### `M4DoorRow` :611 — `door_length_gate_gk` -/
 /-- **THE LENGTH GATE, SOLVED, AT THE G-LEVER** (`door_length_gate_L_gk`) — LEVEL 1, hence a
 transport; the floor is the landed `M·AdoorL M`, unmoved. -/
 theorem door_length_gate_L_gk (K : ℕ) {M j : ℕ}
@@ -704,7 +704,7 @@ theorem door_length_gate_L_gk (K : ℕ) {M j : ℕ}
   rw [calQK_gk_one_eq] at h
   exact doorL_length_gate h
 
-/-! ### `M4DoorRow` :651 — `door_length_gate_fails_of_small_gk` -/
+/-! ### `M4DoorRow` :619 — `door_length_gate_fails_of_small_gk` -/
 /-- **THE SMALL-`j` INSTANCES ARE UNREACHABLE, AT THE G-LEVER**
 (`door_length_gate_fails_of_small_L_gk`) — LEVEL 1, hence a transport. -/
 theorem door_length_gate_fails_of_small_L_gk (K : ℕ) {M j : ℕ} (hM : 1 ≤ M) (hj : j < 2 ^ 18) :
@@ -712,7 +712,7 @@ theorem door_length_gate_fails_of_small_L_gk (K : ℕ) {M j : ℕ} (hM : 1 ≤ M
   rw [calQK_gk_one_eq]
   exact door_length_gate_fails_of_small_L hM hj
 
-/-! ### `M4DoorRow` :658 — `door_length_gate_iff_gk` -/
+/-! ### `M4DoorRow` :626 — `door_length_gate_iff_gk` -/
 /-- **THE LENGTH GATE, BOTH WAYS, AT THE G-LEVER** (`door_length_gate_iff_L_gk`) — LEVEL 1,
 hence a transport.  `doorRowFloorL M` is `G`-FREE and is NOT twinned. -/
 theorem door_length_gate_iff_L_gk (K : ℕ) {M j : ℕ} :

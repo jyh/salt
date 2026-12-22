@@ -19,7 +19,7 @@ The floor-side bridge `chi_dist_bridge` (`ChiEuler.lean:340`) reduces H2 to ONE 
 input — a LOWER bound on `log‖L(1 + 1/log X − it, χ)‖` at bounded height.  A census of the
 landed SW zero-theory chain gives:
 
-* **(a) — NOT available.**  The chain exports the zero-free REGION
+* **(a) — NOT available** (for `χ² ≠ 1` since: `chi_Llower_341`).  It has the zero-free REGION
   (`Salt.SW.zero_free_region_all'`, `c₀ = 1/126848`) and the Landau/Borel–Carathéodory
   machinery it is built from (`landau_neg_logDeriv_re_lower`, `three_four_one`,
   `LFunction_norm_logDeriv_sub_sum`), but NO `‖L(σ+it,χ)‖` lower bound near `σ = 1`.  The
@@ -33,8 +33,8 @@ landed SW zero-theory chain gives:
   exactly the missing (a)-grade bound.  (Only the sub-band `|t| ≲ 1/log X` closes by a
   tangent/FTC estimate — a strictly smaller range than the join needs.)
 * **(c) — THE EXIT TAKEN.**  The general-χ H2 floor is landed in NAMED-HYPOTHESIS form
-  (`chi_floor_low_of_Llower`), pinning the exact interface that `ChiLLower.lean`
-  supplies since; and the PRINCIPAL character `χ₀` is landed UNCONDITIONALLY
+  (`chi_floor_low_of_Llower`), pinning the interface that `ChiLLower.lean` supplies
+  since (real `χ`: a constant only); and the PRINCIPAL character `χ₀` is landed UNCONDITIONALLY
   (`chi_floor_low_principal`), where the ζ-side pole patch `Salt.MR.zeta_lower_small_t`
   supplies the missing lower bound outright.  Consequently ROUTE A closes WHOLE and
   unconditionally at `χ = χ₀` (`chi_floor_all_principal`), and closes for every χ modulo

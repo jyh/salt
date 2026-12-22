@@ -929,9 +929,9 @@ THE `(2.11)` AT SHIFT `h`, STATED PRECISELY.  There is no standalone `(2.11)` de
 `(2.11)` enters as `outer_combine`'s hypothesis `h211`.  `outer_combine_h` restates it at shift
 `h` by carrying `fBridgeF_h eps H h` in place of `fBridgeF` — that is the whole roster item.
 The `(2.11)` PRODUCER chain (`ChowlaFailure.lean`, including its `outer_combine` seam
-kill-check) and every `h = 1` consumer of `outer_combine` (`Theorem23Shell` ×3, `SpineClose`,
-`SpineFinal`, `HloExport*`, `S16Uniform`) are UNTOUCHED and remain at `h = 1`: door/wave-C
-surfaces, named for downstream waves (the `h` lane is proved since: `logChowla2_v7_rated_h`).
+kill-check) and every `h = 1` consumer of `outer_combine` (`Theorem23Shell`, `SpineClose`,
+`SpineFinal`, `HloExport*`, `S16Uniform`) were UNTOUCHED by B-4, left at `h = 1` for downstream
+waves (the `h` lane is proved since, for `log h ≤ 7`: `logChowla2_v7_rated_h`).
 
 THE `h = 1` RECOVERY IS A THIRD SHAPE — ONE REWRITE LEMMA, NOT TWO.  B-1 needed
 `fBridgeF_h_one` + `Nat.mul_one`; B-2/B-3 needed that pair or `fBridgeF_h_one` +

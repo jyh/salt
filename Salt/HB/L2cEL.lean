@@ -286,7 +286,7 @@ RESIDUAL CATCH (LOUD, at this file's landing): the freeze's "~380 ln / R5 [C]" s
 realistic for a sorry-free mathlib-rigor landing of these five — each family (fiber def + `(d₁,d₂)`
 legality discharge + `l2c_pair_count_clean` application + Mertens/pretense summation) ran to several
 hundred lines, and the freeze's own `R5/R6 COVER COMPLETENESS` open risk did surface at Lean time:
-the `E_L` residual `L2cELuncov`, later discharged by `EL_uncov_bound_unconditional`
+the `E_L` residual `L2cELuncov`, later bounded by `EL_uncov_bound_unconditional`
 (`L2cMasterUncond.lean`). See the executor report. -/
 
 end Salt.HB

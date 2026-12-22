@@ -10,10 +10,10 @@ import Salt.Chen.PriceThree
 
 Design: `docs/blueprints/flags.md`, the `2026-07-14 PRICE-3` entry (the seam, the aggregate
 under `hK_tower`, the hDsq/boundary-nonemptiness coupling) and the `PRICE-GATE`/`PRICE-1`/
-`PRICE-2` entries.  This is the PRICE wave's closing node: it supplies the piece-parameter
-analytic rows that discharge the box legs of `PriceThree.box_hprice_at_2pow` /
-`sym_box_hprice_at_2pow` / `low_box_hprice_at_2pow` at the operating values `N = 2^k`,
-`M = pieceM k`, `X = 2^{i+1}−1`, and drives toward `hBVblocksW_discharge'`.
+`PRICE-2` entries.  This is the PRICE wave's closing node: it supplies the k-floor, `hDsq`,
+`hDsmall_at_op` and the tower budget for the box legs of `PriceThree.box_hprice_at_2pow` /
+`sym_box_hprice_at_2pow` / `low_box_hprice_at_2pow` at `N = 2^k`, `M = pieceM k`, `X = 2^{i+1}−1`
+(the other rows: `ChenRows1`, `ChenRows2`), and drives toward `hBVblocksW_discharge'`.
 
 ## ★ THE k-FLOOR CORRECTION (a divergence from the PRICE-3 finding) ★
 
