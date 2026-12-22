@@ -1390,3 +1390,7 @@ o88-math-2026-12-22-41	Salt/MR/S16Budget.lean	6590a8515eee	Salt/MR/S16Budget.lea
 o88-math-2026-12-22-42	Salt/Maynard/GehPp2.lean	fe739567e80b	Salt/Maynard/PpAssembly.lean::ppLevel_holds	8f64e29915d6	math	paper	2026-12-22
 o88-math-2026-12-22-43	Salt/SW/DHRepulsion.lean	810cadfa78db	Salt/SW/TBalR8.lean::dh_repulsion_ordered	d0c7189af51a	math	paper	2026-12-22
 o88-math-2026-12-22-44	Salt/Vk/GrowthPow.lean	01e7c82ee0b6	Salt/Vk/GrowthPow.lean::zeta_zero_free_region_pow	a5e20f6fe2a1	math	paper	2026-12-22
+o88-math-2026-12-22-45	Salt/MR/S16Budget.lean	330e9bfcd533	Salt/MR/S16Budget.lean::logChowla2_witnessed_scale_final'_v3	efa6dfad9421	math	paper	2026-12-22
+o88-math-2026-12-22-46	Salt/Maynard/CrossCollision.lean	988d7303ed24	Salt/Maynard/CollisionQuant.lean::crossCollisionControlled_holds	246437f9671e	math	paper	2026-12-22
+o88-math-2026-12-22-47	Salt/Maynard/CrossCollision.lean	f73d605bc0a1	Salt/Maynard/CollisionQuant.lean::crossCollisionControlled_holds	246437f9671e	math	paper	2026-12-22
+o88-math-2026-12-22-48	Salt/HB/CrownTheorem1.lean	febbe445a9fe	Salt/HB/CrownTheorem1.lean::hbEulerLog_tendsto	5f1c0e22d2dd	math	paper	2026-12-22

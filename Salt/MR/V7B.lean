@@ -881,7 +881,7 @@ the terminal now DELIVERS `Real.exp (-100) ≤ cs` instead of asking for it.  Th
 items drops from five to **four**: `T₀`-sharp, `Ks`, `XCeilRiderStrict ε g`, the `K_vt`
 cushion.  Outer: still nothing.
 
-`v6` is byte-untouched and remains citable; this is the form V7-E's mint consumes (composing
+`v6` is byte-untouched; this is the form V7-E's mint consumes (composing
 with V7-C's `_T0arm` arm leaves three).  V7-E is HELD and is not minted here. -/
 theorem logChowla2_ineffective_v6_csarm (A₀ : ℝ) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ) (Kvt : ℕ → ℕ → ℝ),

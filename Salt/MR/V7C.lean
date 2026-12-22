@@ -43,7 +43,7 @@ exponential against singly exponential, and that is false for every `A ≥ 162`.
 
 ⟦WHAT THIS FILE DELIVERS⟧ `logChowla2_ineffective_v6_T0arm`: `v6` verbatim with the `T₀`
 arrow **GONE** from the inner list — four riders, not five.  Byte-for-byte additive: `v6`
-itself is untouched and remains citable.  This is the form the `v7` mint (node V7-E) consumes;
+itself is untouched.  This is the form the `v7` mint (node V7-E) consumes;
 this file does NOT mint `v7`.
 
 **PURELY ADDITIVE.**  No landed declaration is touched.
@@ -175,7 +175,7 @@ set_option maxHeartbeats 1600000 in
 (`t0_arm_le_tolerance`).  The discharge needs NO effective ceiling on `T₀` — which is what makes it
 available at all, since `RIDER-TRACE` found on paper that no such ceiling exists in the corpus.
 
-`v6` is untouched and remains citable; this is the form node V7-E's mint consumes. -/
+`v6` is untouched; this is the form node V7-E's mint consumes. -/
 theorem logChowla2_ineffective_v6_T0arm (A₀ : ℝ) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ) (Kvt : ℕ → ℕ → ℝ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧

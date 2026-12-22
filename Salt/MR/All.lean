@@ -7966,7 +7966,7 @@ gate being `e^{e^{A}}` against `e^{3.2A}/2` — doubly against singly exponentia
 
 ⟦THE DELIVERABLE⟧ `logChowla2_ineffective_v6_T0arm` = `v6` verbatim with the `T₀` arrow GONE:
 **four** inner riders, not five (`cs`, `Ks`, `XCeilRiderStrict`, the `K_vt` cushion); outer
-still nothing.  `v6` is byte-untouched and remains citable.  This is the form V7-E's mint
+still nothing.  `v6` is byte-untouched.  This is the form V7-E's mint
 consumes; V7-E is HELD and is not minted here. -/
 #audit_axioms Salt.MR.flatDesignBase_sqrt_ge
   Salt.MR.t0_arm_two_levels
@@ -8001,7 +8001,7 @@ terminal `…_cqhoist_csfree` forwards the hypothesis-free shape.
 
 ⟦THE DELIVERABLE⟧ `logChowla2_ineffective_v6_csarm` = `v6` verbatim with the `cs` arrow GONE:
 **four** inner riders, not five (`T₀`-sharp, `Ks`, `XCeilRiderStrict`, the `K_vt` cushion);
-outer still nothing.  `v6` is byte-untouched and remains citable.  With V7-C's `_T0arm` this
+outer still nothing.  `v6` is byte-untouched.  With V7-C's `_T0arm` this
 is two of the five; V7-E's mint is HELD and is not performed here. -/
 #audit_axioms Salt.MR.cs_floor_of_leaves
   Salt.MR.per_pair_contour_floored
@@ -8041,7 +8041,7 @@ hypotheses: NOTHING.  Inner, exactly **three** items:
 from the two leaves that produce the constant; `T₀ ≤ exp(√(flatDesignBase A)/2)` is not asked
 either, cleared inside by `t0_arm_le_tolerance`.  The prefix is otherwise `v6`'s, including
 `3 ≤ T₀` and `0 < cs`.  `logChowla2_ineffective_v6`, `…_v6_csarm` and `…_v6_T0arm` are
-byte-untouched and remain citable. -/
+byte-untouched. -/
 #audit_axioms Salt.MR.logChowla2_ineffective_v7
 
 
@@ -8096,8 +8096,8 @@ now depends on `Ks`, but `A`'s only exported properties are `162 ≤ A` and the 
 `A₀ ≤ A`, so the `∃`-prefix promises exactly what `v7`'s did, and `capfloor_floor4_of_sharp` is
 the standing receipt that the windowed leaf subsumes the landed numeral one.  A2's name is
 unchanged on purpose — the `K_vt` cushion is the Siegel-genre core and this file does not touch
-it.  `logChowla2_ineffective_v7`, `…_v6`, `…_v6_csarm` and `…_v6_T0arm` are byte-untouched and
-remain citable. -/
+it.  `logChowla2_ineffective_v7`, `…_v6`, `…_v6_csarm` and `…_v6_T0arm` are
+byte-untouched. -/
 #audit_axioms Salt.MR.capfloor_floor4_of_regimeWin
   Salt.MR.s13CapFloor_all_L_gk_sharpT0_kswin
   Salt.MR.s16_capGate_supply_L_gk_sharpT0_kswin

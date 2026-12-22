@@ -4388,7 +4388,7 @@ theorem mrtA4ii_high_M_target34 (f : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (�
 
 **Statement act under the helm's word, given in the E34 ladder-repair commission's refuter
 fold (2026-08-31, in the private record)** — the drafting authority the 08/31 sitting left
-on the helm's plate.  Every old name stays byte-untouched and citable; these are SIBLINGS.
+on the helm's plate.  Every old name stays byte-untouched; these are SIBLINGS.
 
 What moves, and what does not:
 * the A.4(ii)/A.5 constant: `1/6 − 1/(3π) − ε` (θ=2/3, MRT's VK) → `1/8 − 1/(4π) − ε`

@@ -318,7 +318,7 @@ Inner, five items:
   exists anywhere in the corpus or in the literature, so it is carried by name, with the trace
   behind it.  At the terminal's own regime the cushion admits `K_vt ≤ e^{518}/128 ≈ 7·10^{222}`.
 
-`v5` remains true and citable; `v6` supersedes it. -/
+`v5` remains true; `v6` supersedes it. -/
 theorem logChowla2_ineffective_v6 (A₀ : ℝ) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ) (Kvt : ℕ → ℕ → ℝ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧
