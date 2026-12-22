@@ -713,26 +713,6 @@ theorem m4_blockMeanSq_of_rowMeanSq_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} 
   rw [heq] at hflat
   exact hflat
 
-/-- `m4_wave_exit` (:428), at the lever. -/
-theorem m4_wave_exit_gk (K : ℕ) :
-    ∃ (Cg : ℝ) (ε : ℚ) (δ₀ : ℝ), 1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
-      ∀ (C : ℝ), 2 ≤ C → ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),
-        ∃ R : ChowlaRegime, R.eps = ε ∧ U1floor ≤ R.Hlo ∧ g R.Hhi R.ω ≤ R.x ∧
-          ∀ (δ : ℝ) (MS : ℕ → ℝ) (M k : ℕ),
-            M4DoorGates_gk K Cg R M k δ → (∀ H : ℕ, 0 ≤ MS H) →
-            (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → 6 * MS H ≤ m4Saving H) →
-            (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
-              δ / 4 + 4 * 2 ^ k / (R.x : ℝ) ≤ mrtDeliveredGrade (C / 2) H) →
-            M4RowMeanSq_gk K R M k MS →
-              ¬ logChowla2Fails R.eps R.x R.ω := by
-  obtain ⟨Cg, ε, δ₀, hCg, hε, hδ₀, hmain⟩ := m4_door_contradiction_of_blockMeanSq_gk K
-  refine ⟨Cg, ε, δ₀, hCg, hε, hδ₀, ?_⟩
-  intro C hC U1floor g
-  obtain ⟨R, hReps, hU1, hRg, hR⟩ := hmain C (by linarith) U1floor g
-  refine ⟨R, hReps, hU1, hRg, fun δ MS M k hgates hMS0 hprice hrest hrow => ?_⟩
-  exact hR δ (fun H => 2 * MS H) M k hgates (m4_blockGrade_nonneg hMS0)
-    (m4_wave_gradeGate hC hprice hrest) (m4_blockMeanSq_of_rowMeanSq_gk K hrow)
-
 /-- `m4_wave_False` (:449), at the lever. -/
 theorem m4_wave_False_gk (K : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ : ℝ), 1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
