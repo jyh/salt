@@ -13,8 +13,9 @@ ledgers `Salt/*/All.lean` -- resolves each to its declaration site, and classifi
                       premise of its conclusion) whose TYPE's head symbol -- walked through
                       leading ∀ / → and through ∧ -- is a corpus-declared Prop-valued name, or one of
                       mathlib's open conjectures in OPEN_CONSTS (`RiemannHypothesis`)
-    no-named-hypothesis  a theorem/lemma with no such binder. NOT "unconditional": it may still
-                      carry a premise written out in full (`2 ≤ q`, `∀ N, ∃ x, …`)
+    no-hypothesis-found  a theorem/lemma with no such binder. A word about this PARSER, not about the
+                      theorem: a premise written out in full (`2 ≤ q`, `∀ N, ∃ x, …`) does not count, and
+                      a named one under `∃` / `∀ᶠ` / `↔`, or assumed deeper inside the conclusion, is not seen
     unresolved        the audited name has no declaration site this parser can find
 
   OBJECT (one or more tags): from the declaration's PATH and from SYMBOLS in its statement,
@@ -60,8 +61,9 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join("docs", "CATALOGUE.md")
 COMMAND = "python3 scripts/results_catalogue.py"
 
-# The word for a theorem with no named hypothesis (it was `unconditional`, which is false of a theorem that writes its premise out).
-PLAIN = "no-named-hypothesis"
+# The word for a theorem in which this parser found no hypothesis. It was `unconditional`, which is false of a theorem that writes its
+# premise out; `no-named-hypothesis` would be false of one that assumes a named proposition where the parser does not look.
+PLAIN = "no-hypothesis-found"
 KINDS = [PLAIN, "conditional", "statement-only", "infrastructure", "unresolved"]
 OBJECTS = ["zeros", "sieves", "characters", "entropy", "exponential sums", "other"]
 
@@ -531,8 +533,8 @@ RFL_RE = re.compile(r"^(rfl|Iff\.rfl|Eq\.refl\b.*|by\s+(rfl|unfold\b.*|delta\b.*
                     re.S)
 
 
-# Open conjectures that mathlib states and this corpus takes as a binder: named hypotheses too (data).
-OPEN_CONSTS = ("RiemannHypothesis", "GeneralizedRiemannHypothesis")
+# Open conjectures that mathlib states and this corpus takes as a binder: named hypotheses too (data). Mathlib states no GRH.
+OPEN_CONSTS = ("RiemannHypothesis",)
 
 
 def classify(d, propdefs):
@@ -856,8 +858,13 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
         L.append("| %s | %d | " % (k, len(ks)) + " | ".join(str(sum(1 for x in ks if o in x["objects"])) for o in OBJECTS) + " |")
     L.append("| **all** | %d | " % len(rows) + " | ".join(str(sum(1 for x in rows if o in x["objects"])) for o in OBJECTS) + " |")
     L.append("")
-    L.append("**`%s` does not mean unconditional.** It says that no binder NAMES a proposition of this corpus or an open "
-             "conjecture of mathlib. A premise written out in full does not count, and it can be the whole difficulty: "
+    L.append("**`%s` does not mean unconditional.** It is a word about the parser: it found no proposition of this "
+             "corpus, and no `RiemannHypothesis`, at the HEAD of a binder or of a premise at the top of the conclusion. "
+             "It does not see one that stands under `∃`, `∀ᶠ` or `↔`, one that is only the premise of a binder "
+             "(`(h : ∀ s t, P s t → …)`), or one assumed deeper inside the conclusion (`∃ R, … ∧ (P R → goal)`). So some "
+             "results listed here do assume a named proposition: `Salt.MR.logChowla2_ineffective_v2` assumes "
+             "`S16CofactorSupply_L_gk` and `S16BaseScaleCap96_L_gk` in the last clause of its conclusion. "
+             "A premise written out in full does not count either, and it can be the whole difficulty: "
              "`Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at "
              "arbitrarily large `x`, an open problem. The names whose premise a reader found open or unproved are marked "
              "and listed below; a name with no mark has not been cleared. Read the statement. Earlier versions of "
@@ -890,7 +897,7 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
     L.append("- **A `def` whose type is a proposition** (not `Prop` itself) is classed as a theorem, by its binders.")
     L.append("- **A `%s%s` suffix after a name is O114's baseline, read as data, not this parser's reading.** A "
              "name whose path and written name are a line of `%s` carries the suffix of its class (%s): its real "
-             "constant is chosen after its variables, so `no-named-hypothesis` says it has no hypothesis bundle and does "
+             "constant is chosen after its variables, so `no-hypothesis-found` says that no hypothesis bundle was found and does "
              "NOT say its bound has content. The class is a reader's, assigned in that file; "
              "`scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's "
              "other classes (%s) are not marked. DISPLAY ONLY: the KIND, the section a name is listed in and every "
@@ -1018,6 +1025,8 @@ theorem cond_forallhyp (h : ForallHyp) : True := trivial
 theorem cond_forallopaque (h : ForallOpaque) : True := trivial
 theorem cond_rh (hRH : RiemannHypothesis) : True := trivial
 theorem cond_notrh (h : ¬ RiemannHypothesis) : True := trivial
+theorem unseen_inner : ∃ n : ℕ, n ≤ 5 ∧ (SWHyp n → True) := ⟨0, by omega, fun _ => trivial⟩
+theorem unseen_eventually (h : ∀ᶠ n in atTop, SWHyp n) : True := trivial
 theorem free_c (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat.cast_nonneg n, le_rfl⟩
 theorem free_k (h : SWHyp 2) (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat.cast_nonneg n, le_rfl⟩
 theorem free_o (n : ℕ) : ∃ c : ℝ, 0 < c ∧ c * 0 ≤ (n : ℝ) := ⟨1, one_pos, by simp⟩
@@ -1046,6 +1055,7 @@ import Salt.Fx.Main
 #audit_axioms Salt.Fx.TypeFam Salt.Fx.ForallHyp Salt.Fx.uncond_typefam Salt.Fx.cond_forallhyp
 #audit_axioms Salt.Fx.ForallOpaque Salt.Fx.cond_forallopaque
 #audit_axioms Salt.Fx.cond_rh Salt.Fx.cond_notrh
+#audit_axioms Salt.Fx.unseen_inner Salt.Fx.unseen_eventually
 #audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_o
 #audit_axioms Salt.Fx.prem_open Salt.Fx.prem_unp Salt.Fx.prem_var
 namespace Salt.Fx
@@ -1053,7 +1063,7 @@ namespace Salt.Fx
 end Salt.Fx
 ''',
     # O114's free-constant baseline for the fixture (check_fixture takes it out before the corpus is indexed):
-    # a `free` line on a name with no named hypothesis, an `unread` line on a conditional one, a class that is not marked,
+    # a `free` line on a name with no hypothesis found, an `unread` line on a conditional one, a class that is not marked,
     # a marked theorem that is not audited, and a line whose declaration is not in the corpus.
     fc.BASELINE: "".join(ln + "\n" for ln in (
         "# fixture",
@@ -1089,6 +1099,8 @@ EXPECT = {
     "Salt.Fx.free_c": PLAIN, "Salt.Fx.free_k": "conditional", "Salt.Fx.free_o": PLAIN,
     # an open conjecture of mathlib is a named hypothesis
     "Salt.Fx.cond_rh": "conditional", "Salt.Fx.cond_notrh": "conditional",
+    # a DISCLOSED LIMIT, pinned: a named hypothesis inside the conclusion, or under `∀ᶠ`, is not found
+    "Salt.Fx.unseen_inner": PLAIN, "Salt.Fx.unseen_eventually": PLAIN,
     # the premise mark changes no KIND: a premise written out names no hypothesis
     "Salt.Fx.prem_open": PLAIN, "Salt.Fx.prem_unp": PLAIN, "Salt.Fx.prem_var": PLAIN,
 }
@@ -1099,7 +1111,7 @@ EXPECT_FREE_PAGE = [
     "| `Salt.Fx.free_k` ·free-constant-unread | Salt/Fx/Main.lean:",
     "| `Salt.Fx.free_o` | Salt/Fx/Main.lean:",                     # a class that is not marked: the bare name
     "4 lines of a marked class (`free`, `unread`) · declarations matched: 3 · lines matching no indexed declaration: 1 · "
-    "audited names carrying the mark below: 2 (no-named-hypothesis 1, conditional 1).",
+    "audited names carrying the mark below: 2 (no-hypothesis-found 1, conditional 1).",
 ]
 # the premise mark (O88): audited name -> class
 EXPECT_PREMISE = {"Salt.Fx.prem_open": "open", "Salt.Fx.prem_unp": "unproved", "Salt.Fx.prem_var": "open"}
@@ -1142,7 +1154,7 @@ def check_fixture(fx) -> list[str]:
         if n in got and got[n]["hyps"] != hs: errs.append("%s: hyps %s, want %s" % (n, got[n]["hyps"], hs))
     extra = set(got) - set(EXPECT)
     if extra: errs.append("unexpected names %s" % sorted(extra))
-    if rc["parsed"] != 31 or rc["distinct"] != 30 or rc["repeats"] != 1:
+    if rc["parsed"] != 33 or rc["distinct"] != 32 or rc["repeats"] != 1:
         errs.append("receipt %s" % {k: rc[k] for k in ("parsed", "distinct", "repeats")})
     if got.get("Salt.Fx.cond_simple", {}).get("line") != 6: errs.append("cond_simple line %s" %
                                                                          got.get("Salt.Fx.cond_simple", {}).get("line"))
@@ -1165,7 +1177,7 @@ MUTANTS = [
      "1 ≤ q → SWHyp q", "1 ≤ q → q ≤ q"),
     ("conditional arm (premise): cond_premise premise dropped", "Salt/Fx/Main.lean",
      "PairHyp 1 2 → True := fun _ => trivial", "True := trivial"),
-    ("no-named-hypothesis arm: uncond_named gains a corpus hypothesis", "Salt/Fx/Main.lean",
+    ("no-hypothesis-found arm: uncond_named gains a corpus hypothesis", "Salt/Fx/Main.lean",
      "(hSW : 2 ≤ 3)", "(hSW : SWHyp 3)"),
     ("open-conjecture arm: cond_rh's binder becomes a name mathlib does not leave open", "Salt/Fx/Main.lean",
      "(hRH : RiemannHypothesis)", "(hRH : Zorp)"),

@@ -5,7 +5,7 @@ Built ON TOP of item 1 (`scripts/results_catalogue.py`): its parser, name index,
 Prop-valued set and KIND classifier are IMPORTED, never forked.
 
 DELIVERABLE A -- HYPOTHESIS STATUS. For every corpus Prop-valued name P (item 1's set):
-  DISCHARGED  some declaration anywhere in `Salt/` whose item-1 KIND is `no-named-hypothesis` has a
+  DISCHARGED  some declaration anywhere in `Salt/` whose item-1 KIND is `no-hypothesis-found` has a
               conclusion whose HEAD SYMBOL is P -- after walking leading ∀/→ and ONE level of
               top-level ∧ (`P`, `P args`, `∀ x, P x`, `P ∧ Q`). `↔` and definitional unfolding are
               NOT followed, and a conclusion with a top-level `↔`, `∨` or `if … then … else` produces
@@ -719,7 +719,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
              "a producer at SPECIFIC arguments (`theorem : P 3`) or under side conditions is marked GUARDED, and a Prop "
              "with no other kind of producer has status GUARDED — read the producer before relying on it. A Prop is "
              "DISCHARGED when at least one producer is not GUARDED. A premise is a binder that item 1 reads "
-             "as Prop-shaped, or whose head is `RiemannHypothesis` or `GeneralizedRiemannHypothesis`, or ends in a "
+             "as Prop-shaped, or whose head is `RiemannHypothesis`, or ends in a "
              "predicate on the script's `PREMISE_PREDS` list (`Prime`, `IsPrimitive`, `Finite`, `Coprime`, …): a "
              "CHOICE, so another Prop constant or predicate written as a binder is missed. The specific-argument "
              "mark reads "
@@ -761,7 +761,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
              "has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads "
              "the statements and refuses a line gone stale. The baseline's other classes (%s) are not marked. The mark "
              "is DISPLAY ONLY: every count on this page uses item 1's KIND (Families × KIND counts a marked "
-             "`no-named-hypothesis` result as such), and no status reads it; the Receipt prints how many marked "
+             "`no-hypothesis-found` result as such), and no status reads it; the Receipt prints how many marked "
              "names stand in a producers list. A line is matched by path AND name, so a name declared twice in one "
              "file (two namespaces) is marked at both. A baselined theorem that is not an audited result has no "
              "result row; the section `Free-constant statements` lists every marked line, audited or not."
@@ -828,7 +828,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("## THE O2 PAYOFF TABLE — OPEN hypotheses ranked by hang-count")
     L.append("")
     L.append("Which single unproved Prop, if proved, unlocks the most audited results. `cond. producers` = corpus "
-             "theorems that REDUCE it to other hypotheses. `witnesses (∃ / inhabitant)` = theorems with no named hypothesis proving "
+             "theorems that REDUCE it to other hypotheses. `witnesses (∃ / inhabitant)` = theorems in which no named hypothesis was found, or `RiemannHypothesis` alone (marked guarded), proving "
              "`∃ w, … P w …`, or an inhabitant `P args` declared in an INHABITANT file: P holds at SOME parameter, "
              "which is not a discharge — read them before ranking P as unproved. GUARDED Props are unproved as stated too "
              "and are NOT ranked here: %d of them hang on at least one audited conditional result (next table)."
@@ -1107,19 +1107,19 @@ EXPECT_GRAPH = {  # name -> (direct family mask, transitive family mask, transit
 EXPECT_FREE = {"Salt.Fx.free_c": "free", "Salt.Fx.free_k": "free", "Salt.Fx.free_n": "unread", "Salt.Fx.free_u": "free"}
 EXPECT_FREE_UNMATCHED = ["Salt/Fx/Gone.lean::free_gone"]
 EXPECT_KIND_CELL = {  # the TSV's kind cell; None = no result row (not audited)
-    "Salt.Fx.free_c": "no-named-hypothesis·free-constant", "Salt.Fx.free_k": "conditional·free-constant",
-    "Salt.Fx.free_n": "no-named-hypothesis·free-constant-unread", "Salt.Fx.free_o": "no-named-hypothesis",
-    "Salt.LS.free_c": "no-named-hypothesis", "Salt.Fx.free_u": None, "Salt.Fx.top_a": "no-named-hypothesis"}
+    "Salt.Fx.free_c": "no-hypothesis-found·free-constant", "Salt.Fx.free_k": "conditional·free-constant",
+    "Salt.Fx.free_n": "no-hypothesis-found·free-constant-unread", "Salt.Fx.free_o": "no-hypothesis-found",
+    "Salt.LS.free_c": "no-hypothesis-found", "Salt.Fx.free_u": None, "Salt.Fx.top_a": "no-hypothesis-found"}
 EXPECT_FREE_PAGE = [
     "## Free-constant statements — O114's baseline, the marked classes (4)",
-    "| `Salt.Fx.free_c` | free | no-named-hypothesis·free-constant | 0 | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_c` | free | no-hypothesis-found·free-constant | 0 | Salt/Fx/Main.lean:",
     "| `Salt.Fx.free_k` | free | conditional·free-constant | 0 | Salt/Fx/Main.lean:",
-    "| `Salt.Fx.free_n` | unread | no-named-hypothesis·free-constant-unread | 0 | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_n` | unread | no-hypothesis-found·free-constant-unread | 0 | Salt/Fx/Main.lean:",
     "| `Salt.Fx.free_u` | free | — (not an audited result) | — | Salt/Fx/Main.lean:",
     "match NO indexed declaration (1; this catalogue indexes `Salt/` only): `Salt/Fx/Gone.lean::free_gone`.",
     "5 lines of a marked class (`free`, `unread`) · declarations matched: 4 · lines matching no indexed declaration: 1 · "
-    "audited results carrying the mark: 3 (no-named-hypothesis 2, conditional 1) · marked names in a producers list: 0.",
-    "| `Salt.Fx.free_c` | no-named-hypothesis·free-constant | 0 | 0 |",       # the audited-results table carries it too
+    "audited results carrying the mark: 3 (no-hypothesis-found 2, conditional 1) · marked names in a producers list: 0.",
+    "| `Salt.Fx.free_c` | no-hypothesis-found·free-constant | 0 | 0 |",       # the audited-results table carries it too
 ]
 
 
