@@ -295,7 +295,7 @@ side** — taken only at the Captain's word or after D-1's pricing report (§7).
   θ=3/4) bars copying quantitative exponents (extract:326-329); the PUBLISHED Prop A.3
   proof is incorrect for slowly-growing M — only the arXiv-v3 corrected proof ports
   (extract:212-217, re-verified at the PDF); A.1's file already holds proof-route
-  arithmetic (`MRTThmA1.lean:189-199`). **F-4 is NOT on the seal's chain** (frozen brief
+  arithmetic (`MRTThmA1.lean`, its section on the `j`-union). **F-4 is NOT on the seal's chain** (frozen brief
   :255 — A.1 cannot serve the phased arc datum): it is a separate campaign against the
   ratified primary, not the next link.
 - **F-5 [B/C] GAP X — the investigation node.** The register measured the mechanism (the

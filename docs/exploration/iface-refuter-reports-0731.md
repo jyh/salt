@@ -85,7 +85,7 @@ Joint λ₋ window for branch (b): **[448.98, 823.9]** with the k=2 construction
 2. **Branch (b) price**: the two-ε split (D-tier, spine-side: split `R.eps` into the 𝒫_H-window ε and the budget ε — `HloExport.lean:409` is the single field) **plus** the k=2 tower construction (~800–1200 ln, class C). Then every face above closes with the margins tabled, the b-floor's 248-bit gap closes for free, and the residual is the width margin 0.58 and the cap margin 0.35 — both real but positive, both K-/M-tunable.
 3. **D1 alone closes nothing.** It converts the wall from "a 10³¹ constant in the triple log" into "a shallow-tower ε-coupling + a 6.45 width law" — a genuinely different and much smaller residual, but a residual.
 
-Status flags: the ×1280 ghost (§3) is prose, not kernel; `S16BaseScaleCap_gk` is carried, never discharged (`S16Budget.lean:97, 854`); `b_floor_cert` is landed (`ConstantsExposed.lean:416`); the frame ceiling `K ≤ 1.7896e8·(L+1)` is S3's kernel probe, consumed here as given.
+Status flags: the ×1280 ghost (§3) is prose, not kernel; `S16BaseScaleCap_gk` is carried, never discharged (`S16Budget.lean:97, 844`); `b_floor_cert` is landed (`ConstantsExposed.lean:416`); the frame ceiling `K ≤ 1.7896e8·(L+1)` is S3's kernel probe, consumed here as given.
 
 ---
 
