@@ -591,7 +591,7 @@ theorem mv_J_split_gen_of (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fin 
   exact hgoal
 
 omit [Salt.Maynard.TupleChoice] in
-/-- **B4.2b: the J-side split engine at general `n`, unconditional.** -/
+/-- **B4.2b: the J-side split engine at general `n`, given `PhiUpperAtom W'`.** -/
 theorem mv_J_split_gen (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fin (n + 1)) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ W' D : ℕ, Squarefree W' → 0 < W' →
       PhiUpperAtom W' → 3 ≤ D → (∀ p : ℕ, p.Prime → ¬p ∣ W' → D < p) →

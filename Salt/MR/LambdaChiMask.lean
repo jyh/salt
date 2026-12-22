@@ -425,7 +425,7 @@ theorem MlamGrChiMask_eq_sum {q : ℕ} (χ : DirichletCharacter ℂ q) (t : ℝ)
 
 /-! ## §5 — the rate transfer -/
 
-/-- **THE TWO-ROW SPLIT (UNCONDITIONAL)** at the mask.  Given
+/-- **THE TWO-ROW SPLIT** at the mask.  Given
 * a per-`b` bound `‖M_{λχ̄}(⌊y/b⌋)‖ ≤ B·y/b` on the SMALL range `b ≤ √y`,
 * the window mass `∑_{b ≤ √y} v_r(b)/b ≤ M`,
 * the tail `∑_{√y < b ≤ y} v_r(b)/b ≤ ε`,

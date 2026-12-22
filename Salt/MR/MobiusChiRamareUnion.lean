@@ -482,7 +482,7 @@ theorem MmuGrChiMask_eq_sum {q : ℕ} (χ : DirichletCharacter ℂ q) (t : ℝ) 
 
 /-! ## §5 — the rate transfer -/
 
-/-- **THE TWO-ROW SPLIT (UNCONDITIONAL)** at the mask — the mask twin of
+/-- **THE TWO-ROW SPLIT** at the mask (from `hsmall`, `hmass`, `htail`) — the mask twin of
 `Salt.MR.norm_MmuGrChi_le_split`.  On the tail row only the crude `norm_MmuChi_le` is used;
 `ε` is the honest name of that row's cost. -/
 theorem norm_MmuGrChiMask_le_split {q : ℕ} (χ : DirichletCharacter ℂ q) (t : ℝ)

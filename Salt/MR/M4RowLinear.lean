@@ -2397,7 +2397,7 @@ def M4ChiMaximalStep_L_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (Cmax : ℕ �
           * ∑ n ∈ Finset.Ioc (doorLadder R.x H (i + 1)) (doorLadder R.x H i),
               ‖∑ m ∈ doorSievedWindow_L_gk K M H n, liouChi χ m‖ ^ 2
 
-/-- **⟦THE `E_binder` WIRE — UNCONDITIONAL⟧** (`m4_capE_at_door_L`).
+/-- **⟦THE `E_binder` WIRE — FROM `DoorCapErrWS_L`⟧** (`m4_capE_at_door_L`).
 `M4CapWire.DoorCapBase.E_binder` at the door datum, from `DoorCapErrWS_L` alone.
 
 This is `m4_capE_at_door_of_hcoef_L` with its fatal hypothesis GONE: where that theorem asks

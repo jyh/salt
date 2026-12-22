@@ -1061,10 +1061,10 @@ theorem psi_explicit_sharpM {f : ℕ} [NeZero f] (χ : DirichletCharacter ℂ f)
   rw [hrw, mul_one] at hmain
   exact hmain
 
-/-- **The unconditional sharp explicit formula at the ruled truncation height**
+/-- **The simplicity-free sharp explicit formula at the ruled truncation height**
 `T = efHeight q = (log q+2)⁴` (the ⟦N0 CLEAR⟧ ruling), differenced at the campaign step
 `h = y/T`. Wave 2's `psi_sharp_at_efHeight` with `hsimple` deleted — N1's deliverable to the
-fulcrum campaign. -/
+fulcrum campaign (still asking box-zero separation `hsep`). -/
 theorem psi_sharp_at_efHeightM {f : ℕ} [NeZero f] (χ : DirichletCharacter ℂ f)
     (hχ : χ.IsPrimitive) (hf : 2 ≤ f) {y σ₀ w : ℝ} (hy : 3 ≤ y) (hw : 0 < w)
     (hσ₀w : 9 / 10 ≤ σ₀ - w) (hσ₀1 : σ₀ < 1)
