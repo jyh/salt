@@ -593,13 +593,6 @@ lemma ic_list_abs_sum_le {γ : Type*} (L : List γ) (f : γ → ℝ) :
       calc |f a + (L.map f).sum| ≤ |f a| + |(L.map f).sum| := abs_add_le _ _
         _ ≤ |f a| + (L.map (fun a => |f a|)).sum := by linarith [ih]
 
-/-- A mapped `List` sum of termwise sums splits into two (induction on `L`). -/
-private lemma ic_list_sum_map_add {γ : Type*} (L : List γ) (f g : γ → ℝ) :
-    (L.map (fun a => f a + g a)).sum = (L.map f).sum + (L.map g).sum := by
-  induction L with
-  | nil => simp
-  | cons a L ih => simp only [List.map_cons, List.sum_cons, ih]; ring
-
 /-- Division of a mapped `List` sum by `c` distributes termwise (`List.sum_map_mul_right`). -/
 lemma ic_list_sum_div {γ : Type*} (L : List γ) (g : γ → ℝ) (c : ℝ) :
     (L.map g).sum / c = (L.map (fun a => g a / c)).sum := by
@@ -1100,7 +1093,7 @@ theorem inner_contract_rel (F : Poly) (m : Fin 5) :
         = fun a => (|(a.2 : ℝ)| * (Cb (a.1 m) * 4 ^ (a.1 m) + Real.log 2))
           + (|(a.2 : ℝ)|) * (PAS * S) := by
       funext a; ring
-    rw [hsplit, ic_list_sum_map_add, List.sum_map_mul_right, ← hCabsdef, ← hcFdef]
+    rw [hsplit, list_sum_map_add, List.sum_map_mul_right, ← hCabsdef, ← hcFdef]
     ring
   rw [hFull, hTarget, list_sum_map_sub]
   refine le_trans (ic_list_abs_sum_le F _) ?_

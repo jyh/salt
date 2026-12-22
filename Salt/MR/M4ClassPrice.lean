@@ -574,19 +574,14 @@ fact, still carried symbolically), and the same free-`A,B` block lemma
 `M4BridgeIntegral.sum_Ioc_absWindowSum_sq_div_le` underneath.  Only the endpoint constant is
 `4` in place of `3`. -/
 
-/-- `drop_arith` at slack `4`: from `u + v ≤ 2 * w + 4` and `4 ≤ u`, both `(u - 4) + v ≤ 2 * w`
-and `u ≤ (u - 4) + 4` (`omega`). Private; read once in this file. -/
-private lemma drop_arith_four {u v w : ℕ} (h : u + v ≤ 2 * w + 4) (h4 : 4 ≤ u) :
-    (u - 4) + v ≤ 2 * w ∧ u ≤ (u - 4) + 4 := by omega
-
 /-- **A SLACK-`4` BLOCK IS FITTED AFTER THE DROP** — the slack-`4` sibling of
 `dilBlock_fitted`, stated at the slack itself rather than at §5's `dilLen`, because ⟦R2⟧'s
 block and window are BOTH uniform.  `M4NonCoprime.dilBlock_reindex_fit` is exactly this
 lemma's `hslack`, at `B := ⌊B/d₀⌋`, `L := ⌊H/d₀⌋ + 1`, `A := ⌊A/d₀⌋ − 1`: discarding the top
 `4` indices restores the TIGHT fit `B' + L ≤ 2A`, and the discarded range is `≤ 4` wide. -/
 theorem slack4_fitted {B L A : ℕ} (hslack : B + L ≤ 2 * A + 4) (h4 : 4 ≤ B) :
-    (B - 4) + L ≤ 2 * A ∧ B ≤ (B - 4) + 4 :=
-  drop_arith_four hslack h4
+    (B - 4) + L ≤ 2 * A ∧ B ≤ (B - 4) + 4 := by
+  omega
 
 /-- **THE DROP LEMMA AT SLACK `4`** — `sum_Ioc_drop_top` with one more index peeled.  Peeling
 the top `≤ 4` indices off a block costs `4` times the per-index trivial bound and nothing
