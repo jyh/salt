@@ -53,7 +53,7 @@ by an absolute multiple of `S²` with NO `r`-factor at all.
 
 ## What is NOT repaired here
 
-The named binder `hSup′` still has no landed supply — that is H-4 (GS[10] Lemma 7.1, the
+Not here: a supply of `hSup′` (since: `ball_sup_closed_star`) — H-4 (GS[10] Lemma 7.1, the
 campaign's one `D`-node, un-retracted by V1's defect #4) plus H-5/H-6/H-7.  `hU` is
 unchanged (the §8.3 interior).  Nothing in this file claims a supply it has not exhibited.
 
@@ -244,7 +244,7 @@ hypotheses are supplied free by the integration domain.
 
 The partition machinery is the landed one verbatim — `annulus_ball_far_split` and
 `seam_TU_split` are already stated at a free `t₁` — so this is a re-assembly, not a re-proof.
-`hU` is unchanged (the §8.3 interior); `hSup` is supplied since: `ball_sup_closed_star`. -/
+`hU` is unchanged; `hSup`: `ball_sup_closed_star`, at a minimal centre under the A-10 cap. -/
 theorem prop_A3_T1_row_split_weighted
     (a : ℕ → ℂ) (N : ℕ)
     (fb : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (δ : ℝ) (Jb : ℕ)

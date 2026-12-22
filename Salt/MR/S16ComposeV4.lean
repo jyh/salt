@@ -877,8 +877,8 @@ Conclusion-side, at the RAISED lever:
   (`chowlaRegimeFlat_exists_param_head_ceiling`, and `chowlaRegimeFlat_exists_param_head_gceil`
   for a caller `g` obeying `log (g H₊ ω) ≤ (31/ε)·H₊`) and explicitly banked the uniform-lane
   threading; until that wave the terminal cannot EXPORT it, so `v4` ASKS for it.  Unlike `v3`'s
-  cap this antecedent is not false at the produced regime — it is the builder's own law, one
-  threading wave from being a theorem.  Nine orders of coefficient room sit inside it
+  cap this antecedent is not false at the produced regime — it is the builder's own law, and
+  `logChowla2_ineffective_v5` proves it.  Nine orders of coefficient room sit inside it
   (`log x ≈ 2.773·ε²·H₊` against `31·H₊/ε`).
 * `S16CofactorSupply_L_gk (KlevF A) Cq R (flatDoorM A)` — the co-factor debt, carried exactly as
   in `v3` but now at the raised lever.  COFACTOR-BULK instantiated it end-to-end from a named
@@ -890,8 +890,8 @@ Conclusion-side, at the RAISED lever:
 predicate is DELETED from the statement; the MIS-SIZED `T₀` numeral is REPLACED by the
 consumer's own tolerance, which the corpus's own witness clears by two exponential levels.
 Neither is papered over: what remains conditional is named, and each name is either a landed
-law threaded since (the `x`-ceiling, `XThread`) or an open debt the ledger already carries (the
-co-factor supply, `cs`, `Ks`). -/
+law threaded since (the `x`-ceiling, `XThread`) or a debt the ledger carries (`cs`, `Ks`, and the
+co-factor supply, which `logChowla2_ineffective_v6` proves given a `K_vt` cushion). -/
 theorem logChowla2_ineffective_v4 (A₀ : ℝ) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧

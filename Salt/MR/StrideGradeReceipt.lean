@@ -19,7 +19,7 @@ primorial, never on `z`) and every admissible class
 and `Ω(n(n+2))` odd — Tao Thm 2.3's consequence at one class, NOT almost-primality.
 
 HONEST LABEL.  Three one-line applications and one numeral (`log(2·primorial z) ≤ 7` from
-`primorial z ≤ 548`, since `1096 ≤ e^7 = 1096.63`).  The prize when it lands is `z`-rough + odd
+`primorial z ≤ 548`, since `1096 ≤ e^7 = 1096.63`).  The prize is `z`-rough + odd
 `Ω` at `z ≤ 10`; nothing on the apex; `z ≥ 11` rides on the unproved crown.  Two of the three
 one-liners are LANDED AT THE FREEZE as the kernel's own check that the substituted shapes meet
 (`unfold GradedAffHeadAt; exact …`); the prize was statement-only then.  Nothing here bears on twin

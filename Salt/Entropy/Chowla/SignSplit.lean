@@ -196,16 +196,16 @@ theorem regime_logOmega_ge (R : ChowlaRegime) : (129 : ℝ) ≤ Real.log (R.ω :
 
 /-! ### T3 · the sign-split floor -/
 
-/-- "Conditional on the MRT door (MRTUniformityXi, the Ξ_H-restricted form — Tao
-arXiv:1509.05422v2 Prop 2.4, proved in Matomäki–Radziwiłł–Tao arXiv:1503.05121; supplied
-here at flat regimes only), the log-Chowla-2 spine's ONE witnessed regime (x, ω, ε) admits a
-two-sided sign-mass floor: on the window (x/ω, x], each of the two λ(n)λ(n+1) sign
-classes carries harmonic log-mass at least ((1−ε)·log ω − 1)/2, hence at least
-(1/4)·log ω − 1/2 — and that floor is POSITIVE (≥ 31.75, via the regime's own
-129 ≤ log ω). Log-weighted, fixed-ε, single regime, door-conditional; this is a
+/-- At any regime `R` where the two-point bound holds (`h : ¬ logChowla2Fails R.eps R.x R.ω`),
+each of the two sign classes of `λ(n)λ(n+1)` carries, on the window `(x/ω, x]`, a harmonic
+log-mass of at least `((1−ε)·log ω − 1)/2`. The regime is a variable, and `h` is the only
+hypothesis: no door is asked. (`logChowla2_v7_rated` gives `h` at one regime.)
+
+The proof is elementary: the two masses add up to the window's harmonic mass, and they differ
+by the two-point sum, which `h` bounds. Log-weighted, fixed `ε`, one scale; this is a
 non-degeneracy bound, NOT equidistribution and NOT natural-density Chowla (Tao's
 transport disclaimer, chowla.txt:196-200; the grade-inflation law,
-wall3-d4-ratified.md:401)." -/
+wall3-d4-ratified.md:401). -/
 theorem sign_split_of_not_fails {R : ChowlaRegime}
     (h : ¬ logChowla2Fails R.eps R.x R.ω) :
     (((1 : ℝ) - (R.eps : ℝ)) * Real.log (R.ω : ℝ) - 1) / 2 ≤ agreeMass R.x R.ω ∧
@@ -239,16 +239,16 @@ theorem sign_split_door_only :
 
 /-! ### T4 · the `ε`-free form -/
 
-/-- "Conditional on the MRT door (MRTUniformityXi, the Ξ_H-restricted form — Tao
-arXiv:1509.05422v2 Prop 2.4, proved in Matomäki–Radziwiłł–Tao arXiv:1503.05121; supplied
-here at flat regimes only), the log-Chowla-2 spine's ONE witnessed regime (x, ω, ε) admits a
-two-sided sign-mass floor: on the window (x/ω, x], each of the two λ(n)λ(n+1) sign
-classes carries harmonic log-mass at least ((1−ε)·log ω − 1)/2, hence at least
-(1/4)·log ω − 1/2 — and that floor is POSITIVE (≥ 31.75, via the regime's own
-129 ≤ log ω). Log-weighted, fixed-ε, single regime, door-conditional; this is a
+/-- At any regime `R` where the two-point bound holds (`h : ¬ logChowla2Fails R.eps R.x R.ω`),
+each of the two sign classes of `λ(n)λ(n+1)` carries, on the window `(x/ω, x]`, a harmonic
+log-mass of at least `(1/4)·log ω − 1/2`: the floor of `sign_split_of_not_fails` at the
+`ε ≤ 1/2` that every regime has. The regime is a variable, and `h` is the only hypothesis.
+The floor is positive, at least 31.75, because `129 ≤ log ω` (`regime_logOmega_ge`).
+
+Log-weighted, fixed `ε`, one scale; this is a
 non-degeneracy bound, NOT equidistribution and NOT natural-density Chowla (Tao's
 transport disclaimer, chowla.txt:196-200; the grade-inflation law,
-wall3-d4-ratified.md:401)." -/
+wall3-d4-ratified.md:401). -/
 theorem sign_split_quarter_log {R : ChowlaRegime}
     (h : ¬ logChowla2Fails R.eps R.x R.ω) :
     (1 / 4 : ℝ) * Real.log (R.ω : ℝ) - 1 / 2 ≤ agreeMass R.x R.ω ∧

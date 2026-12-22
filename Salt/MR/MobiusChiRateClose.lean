@@ -1357,8 +1357,8 @@ theorem mmuChiRate_of_rows
 /-- **⟦THE MIRROR'S DELIVERABLE⟧ — `MmuChiRate` from the two named inputs.**  The ξ₁/Siegel
 carve-out (wave P-7's fold, ⟦R-1⟧ in the WIDTH form `XiCarveWidth H₀`) plus the principal row.
 This is `MmuChiRate_residue_sharp` with its `LFunctionInvShallowVkSharp` slot DISCHARGED (that
-Prop is landed, `lFunctionInvShallowVkSharp_holds`) and its mechanical mirror LANDED (§§1–4):
-what is left is the carve `hxi` and the χ₀ row (landed since: `mmuChiRatePrincipal_holds`). -/
+Prop is landed, `lFunctionInvShallowVkSharp_holds`) and its mirror LANDED (§§1–4): left are the
+carve `hxi` (`xiCarveWidth_of_siegel` since) and the χ₀ row (`mmuChiRatePrincipal_holds`). -/
 theorem mmuChiRate_of_carve_and_principal {H₀ : ℝ}
     (hH₀ : Real.exp (Real.exp 100) + 3 ≤ H₀) (hxi : XiCarveWidth H₀)
     (hpr : MmuChiRatePrincipal) : MmuChiRate :=

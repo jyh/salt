@@ -294,8 +294,8 @@ unsatisfiable for `side = 2` (see the header flag).  The divisor-restricted vari
 the `d ∣ prodPrimes` information that `errSum` sums over, which is all that is needed. -/
 
 /-- Divisor-restricted error-sum bound: the truncation error is `≤ R` using only the
-support bound on divisors of `prodPrimes` (all squarefree).  Corrects
-`LinearSieve.errSum_lam_le` for the lower side. -/
+support bound on divisors of `prodPrimes` (all squarefree).  `LinearSieve.errSum_lam_le`
+asks for no more than this now. -/
 theorem errSum_lam_le_div (S : TruncSieve) (s : BoundingSieve) {bound : ℝ}
     (hsupp : ∀ d, d ∣ s.prodPrimes → S.P d → (d : ℝ) < bound) :
     s.errSum S.lam ≤ rosserRemainder s bound := by

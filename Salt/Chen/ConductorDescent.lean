@@ -57,7 +57,7 @@ landed shell engine `Salt.Chen.bilinTwist_energy_le` (the `(q/φq)`-weighted pri
 product energy) DYADICALLY in the conductor `f ∈ [F, 2F]`, recovering the `1/f`
 per-block weight and closing the C3a `(q/φq)`↔`(1/φd)` weight mismatch.  That dyadic
 reassembly was the remaining analytic core of C3c and is left here as the single named
-`hLargeDisc` input (`general_BV_cutoff_unconditional`, `WindowSmallChi.lean`, needs none).
+`hLargeDisc` input (the cutoff form, `general_BV_cutoff_unconditional`, needs none).
 
 Only `[propext, Classical.choice, Quot.sound]` are used.
 -/

@@ -60,7 +60,7 @@ for a single small conductor.  It is satisfiable only for the actual consumer's
 `β = blockPrimeInd N`, whose small-conductor twists have Siegel–Walfisz cancellation — so
 the discharge is honestly gated on the named `hβSW` (exactly `hβSW_of_prime_indicator`).
 
-## FLAG (Iron Rule 1) — the one core left here: `hErrSum` (since: `general_BV_alpha_final`)
+## FLAG (Iron Rule 1) — the one core left here: `hErrSum` (cutoff form: see the last line)
 
 `hErrSum` (keystone-2 core 2) is **not** discharged here.  The α-side error's crude `L¹`
 bound `‖A_d−A⋆‖ ≤ #{m≤X:(m,d)>1}` makes the naive `d`-sum
@@ -70,8 +70,8 @@ The honest fix is the BDH Möbius `e`-fold
 `X/e` energies, re-run through the `hMainEnergy` machinery, geometric in `e`) — the
 remaining analytic core, recorded in `docs/blueprints/flags.md` (node C3c″).  Its entry
 point (the difference identity) is landed above.  Consequently `general_BV_final`
-(= `general_BV_closed` + `bilinear_hLargeDisc` with both cores) does **not** close: core 1
-(`hMainEnergy_discharge`) is done, core 2 (`hErrSum`) remains.
+(= `general_BV_closed` + `bilinear_hLargeDisc` with both cores) does **not** close: core 2
+(`hErrSum`) remains. The cutoff form, `general_BV_cutoff_unconditional`, needs neither core.
 
 Only `[propext, Classical.choice, Quot.sound]` are used.
 -/
