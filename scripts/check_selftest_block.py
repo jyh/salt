@@ -314,6 +314,13 @@ def self_test() -> int:
     expect("a writing call in a file with no self-test", k, [])
     k, _ = kinds({"scripts/a.py": call + "def cmd_selftest(_a):\n    return 0\n"})
     expect("a writer whose test is spelled selftest", k, [("UNCOVERED", "scripts/a.py")])
+    # 4b. a file that IS a test (its name ends in _test.py) names no self-test, and writes all the same.
+    k, _ = kinds({"scripts/x_test.py": call})
+    expect("a writer named _test.py, with no self-test spelled in it", k, [("UNCOVERED", "scripts/x_test.py")])
+    k, _ = kinds({"scripts/x_test.py": reader.replace("--self-test", "--verbose")})
+    expect("a _test.py that only reads", k, [])
+    k, _ = kinds({"scripts/x_test_data.py": call})
+    expect("a name that holds _test and does not end in it", k, [])
     # 5. UNWIRED: the block is there and self_test does not go through it.
     k, _ = kinds({"scripts/a.py": call + flag + block + "\n\ndef self_test():\n    return 0\n"})
     expect("the block unwired", k, [("BLOCK-UNWIRED", "scripts/a.py")])
