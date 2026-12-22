@@ -56,14 +56,6 @@ lemma log_two_le : Real.log 2 ≤ 0.6932 := by
 lemma log_four_eq : Real.log 4 = 2 * Real.log 2 := by
   rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; push_cast; ring
 
-/-- In-regime lower floor on `x`: `100⁴⁸ ≤ x` from `100¹⁶ ≤ z` and `z³ ≤ x`. -/
-lemma engine_x_ge {z x : ℕ} (hz100 : 100 ^ 16 ≤ z) (hzx : (z : ℝ) ^ 3 ≤ x) :
-    (100 : ℝ) ^ 48 ≤ (x : ℝ) := by
-  have hzr : (100 : ℝ) ^ 16 ≤ (z : ℝ) := by exact_mod_cast hz100
-  calc (100 : ℝ) ^ 48 = ((100 : ℝ) ^ 16) ^ 3 := by rw [show (48 : ℕ) = 16 * 3 from rfl, pow_mul]
-    _ ≤ (z : ℝ) ^ 3 := pow_le_pow_left₀ (by positivity) hzr 3
-    _ ≤ (x : ℝ) := hzx
-
 /-! ## §1 (R1) — the sieve-floor gates -/
 
 /-- **The `Z_f`/`L'` floor.**  `L' = log(2x+2) ≤ 60·log(Z_f x)` in-regime.  The floor loss
@@ -71,7 +63,7 @@ lemma engine_x_ge {z x : ℕ} (hz100 : 100 ^ 16 ≤ z) (hzx : (z : ℝ) ^ 3 ≤ 
     172 ≤ 192`). -/
 lemma sixty_mul_log_Zf_ge_Lwin {z x : ℕ} (hz100 : 100 ^ 16 ≤ z) (hzx : (z : ℝ) ^ 3 ≤ x) :
     Lwin x ≤ 60 * Real.log (Zf x) := by
-  have hx48 : (100 : ℝ) ^ 48 ≤ (x : ℝ) := engine_x_ge hz100 hzx
+  have hx48 : (100 : ℝ) ^ 48 ≤ (x : ℝ) := T1_x_ge hz100 hzx
   have hx0 : (0 : ℝ) < (x : ℝ) := lt_of_lt_of_le (by positivity) hx48
   have hx1 : (1 : ℝ) ≤ (x : ℝ) := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 100)) hx48
   -- `log x ≥ 192`
@@ -228,7 +220,7 @@ theorem engineRoute_card_left {x m : ℕ} (hZ : 100 ≤ Zf x) (hm : IsPrimePow m
     `2 ≤ x^{2/5}`). -/
 lemma engine_junk_bound {z x : ℕ} (hz100 : 100 ^ 16 ≤ z) (hzx : (z : ℝ) ^ 3 ≤ x) :
     2 * (Zf x : ℝ) ^ 8 * (z : ℝ) ≤ (x : ℝ) ^ ((9 : ℝ) / 10) := by
-  have hx48 : (100 : ℝ) ^ 48 ≤ (x : ℝ) := engine_x_ge hz100 hzx
+  have hx48 : (100 : ℝ) ^ 48 ≤ (x : ℝ) := T1_x_ge hz100 hzx
   have hx0 : (0 : ℝ) < (x : ℝ) := lt_of_lt_of_le (by positivity) hx48
   have hx1 : (1 : ℝ) ≤ (x : ℝ) := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 100)) hx48
   have hZf : (Zf x : ℝ) ≤ (x : ℝ) ^ ((1 : ℝ) / 48) := by
@@ -311,7 +303,7 @@ theorem erTsw_weightedCount_unconditional (χ : DirichletCharacter ℂ q) (hsq :
   classical
   have hZ : 100 ≤ Zf x := Zf_ge_100 hz100 hzx
   have hx2 : 2 ≤ x := by
-    have h := engine_x_ge hz100 hzx
+    have h := T1_x_ge hz100 hzx
     have : (2 : ℝ) ≤ x := le_trans (by norm_num) h
     exact_mod_cast this
   have hz1 : 1 ≤ z := le_trans (Nat.one_le_pow 16 100 (by norm_num)) hz100
@@ -613,9 +605,9 @@ theorem cPairSum_bound_unconditional (χ : DirichletCharacter ℂ q) (hsq : χ ^
     linarith only [this])
   have hLwinpos : 0 < Lwin x := by have := t2_Lwin_ge hz100 hzx; linarith
   have hLwin100 : 100 ≤ Lwin x := t2_Lwin_ge hz100 hzx
-  have hx0 : (0 : ℝ) < (x : ℝ) := lt_of_lt_of_le (by positivity) (engine_x_ge hz100 hzx)
+  have hx0 : (0 : ℝ) < (x : ℝ) := lt_of_lt_of_le (by positivity) (T1_x_ge hz100 hzx)
   have hx1 : (1 : ℝ) ≤ (x : ℝ) := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 100))
-    (engine_x_ge hz100 hzx)
+    (T1_x_ge hz100 hzx)
   have hx9nn : (0 : ℝ) ≤ (x : ℝ) ^ ((9 : ℝ) / 10) := Real.rpow_nonneg hx0.le _
   have hxlogz : (0 : ℝ) ≤ (x : ℝ) * Real.log z := mul_nonneg (Nat.cast_nonneg x) hzpos.le
   have hLHS : 2 * Lwin x

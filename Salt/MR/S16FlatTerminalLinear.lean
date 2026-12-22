@@ -2011,14 +2011,6 @@ theorem flat_L_regime_exists {ε : ℚ} (heps : 0 < ε) (heps1 : ε ≤ 1 / 2) (
         ≤ Real.exp (Real.log (Real.log (R.Hlo : ℝ)) / 2) :=
   flatWitFloor_regime_exists heps heps1 β A (flat162_ge_26 hA) Hopq g
 
-/-- **⟦THE JOINT POINT AT THE BUMPED FLOOR⟧** — ⟦COMPOSE-FLAT-2⟧'s seven simultaneous
-conjuncts (the flat floor, the Fannes ceiling, the width law's own demand, the linear
-`anchor`/`gRows` pair, the `half` window and the height-1 budget floor) hold at every
-`A ≥ 162`, since they hold uniformly at `A ≥ 26`.  So the design floor the two `M`-bumps
-force costs the joint point nothing. -/
-theorem flat_linear_joint_point_at_162 {A : ℝ} (hA : 162 ≤ A) :
-    26 ≤ A := flat162_ge_26 hA
-
 /-! ## §8 — THE CROSSING LANE'S FIRST HOP AT THE LINEAR LADDER
 
 The crossing bound `S15CrossingBound_L_gk` is CARRIED by §6.  Its landed supplier

@@ -5,6 +5,8 @@ Authors: Jason Hickey, Claude
 -/
 import Salt.HB.L2cER
 import Salt.Tactic.ExpLogNum
+import Salt.HB.L2cELT1
+import Salt.HB.L2cELT2
 
 /-!
 # HB-L2c — the `E_R` T1′ family (node HB-L2c, the all-plus subclass of `ER_prime_cover`)
@@ -69,17 +71,6 @@ namespace Salt.HB
 variable {q : ℕ}
 
 /-! ## §0 — window and structure helpers -/
-
-/-- A number all of whose prime factors exceed `Z` is coprime to `primorial Z`. -/
-lemma erT1_coprime_primorial_of_rough {Z m : ℕ}
-    (h : ∀ r : ℕ, r.Prime → r ∣ m → Z < r) : Nat.Coprime (primorial Z) m := by
-  rw [primorial]
-  refine Nat.Coprime.prod_left fun p hp => ?_
-  rw [Finset.mem_filter, Finset.mem_range] at hp
-  rw [(hp.2).coprime_iff_not_dvd]
-  intro hdvd
-  have := h p hp.2 hdvd
-  omega
 
 /-- On the all-plus subclass, `n+2` **is** its own plus part. -/
 lemma erT1_np2_eq_nPlus (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x n : ℕ}
@@ -175,15 +166,6 @@ lemma erT1_shifted_properPrimePow_count (x : ℕ) :
 
 /-! ## §1 — the in-regime scale facts -/
 
-/-- In-regime floor `x ≥ 100⁴⁸` (from `z ≥ 100¹⁶`, `z³ ≤ x`). -/
-lemma erT1_x_ge_100 {z x : ℕ} (hz100 : 100 ^ 16 ≤ z) (hzx : (z : ℝ) ^ 3 ≤ (x : ℝ)) :
-    (100 : ℝ) ^ 48 ≤ (x : ℝ) := by
-  have hzr : (100 : ℝ) ^ 16 ≤ (z : ℝ) := by exact_mod_cast hz100
-  calc (100 : ℝ) ^ 48 = ((100 : ℝ) ^ 16) ^ 3 := by
-        rw [show (48 : ℕ) = 16 * 3 from rfl, pow_mul]
-    _ ≤ (z : ℝ) ^ 3 := pow_le_pow_left₀ (by positivity) hzr 3
-    _ ≤ (x : ℝ) := hzx
-
 /-- `z ≤ x` (real form). -/
 lemma erT1_z_le_x {z x : ℕ} (hz100 : 100 ^ 16 ≤ z) (hzx : (z : ℝ) ^ 3 ≤ (x : ℝ)) :
     (z : ℝ) ≤ (x : ℝ) := by
@@ -222,7 +204,7 @@ lemma erT1_z0_le_Lwin {z x : ℕ} (hz100 : 100 ^ 16 ≤ z) : z0 z x ≤ Lwin x :
 lemma erT1_Lwin_cube_le_sqrt {z x : ℕ} (hz100 : 100 ^ 16 ≤ z)
     (hz8 : Lwin x ^ 8 ≤ (z : ℝ)) (hzx : (z : ℝ) ^ 3 ≤ (x : ℝ)) :
     Lwin x ^ 3 ≤ Real.sqrt x := by
-  have hx1 : (1 : ℝ) ≤ (x : ℝ) := le_trans (by norm_num) (erT1_x_ge_100 hz100 hzx)
+  have hx1 : (1 : ℝ) ≤ (x : ℝ) := le_trans (by norm_num) (T1_x_ge hz100 hzx)
   have hL1 : 1 ≤ Lwin x := erT1_Lwin_ge_one hx1
   have hL6 : Lwin x ^ 6 ≤ (x : ℝ) := by
     calc Lwin x ^ 6 ≤ Lwin x ^ 8 := pow_le_pow_right₀ hL1 (by omega)
@@ -279,7 +261,7 @@ theorem ER_T1'_pp_bound (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x 
         Λ n * (LamTilde χ (n + 2) - Λ (n + 2))
       ≤ 4 * ((x : ℝ) / z0 z x) := by
   classical
-  have hx1 : (1 : ℝ) ≤ (x : ℝ) := le_trans (by norm_num) (erT1_x_ge_100 hz100 hzx)
+  have hx1 : (1 : ℝ) ≤ (x : ℝ) := le_trans (by norm_num) (T1_x_ge hz100 hzx)
   set S := (l2cWindow χ z x).filter
       (fun n => n.Prime ∧ nMinus χ (n + 2) = 1 ∧ IsPrimePow (n + 2)) with hS
   -- the `(n+2)`-prime terms vanish
@@ -402,7 +384,7 @@ lemma erT1_log_Zz_pos {z : ℕ} (hz100 : 100 ^ 16 ≤ z) : 0 < Real.log (Zz z) :
 lemma erT1_legality {z x p : ℕ} (hz100 : 100 ^ 16 ≤ z) (hz8 : Lwin x ^ 8 ≤ (z : ℝ))
     (hzx : (z : ℝ) ^ 3 ≤ (x : ℝ)) (hple : p ≤ Nat.sqrt (2 * x + 2)) :
     (p : ℝ) * ((Zz z : ℕ) : ℝ) ^ 8 * Real.log (Zz z) ^ 2 ≤ 32 * (x : ℝ) := by
-  have hx1 : (1 : ℝ) ≤ (x : ℝ) := le_trans (by norm_num) (erT1_x_ge_100 hz100 hzx)
+  have hx1 : (1 : ℝ) ≤ (x : ℝ) := le_trans (by norm_num) (T1_x_ge hz100 hzx)
   have hz1R : (1 : ℝ) ≤ (z : ℝ) := by exact_mod_cast le_trans (by norm_num) hz100
   have hzpos : (0 : ℝ) < (z : ℝ) := lt_of_lt_of_le one_pos hz1R
   have hL1 : 1 ≤ Lwin x := erT1_Lwin_ge_one hx1
@@ -505,7 +487,7 @@ theorem ER_T1'_comp_bound (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z 
   classical
   have hz2 : 2 ≤ z := le_trans (by norm_num) hz100
   have hz1 : 1 < z := by omega
-  have hx1 : (1 : ℝ) ≤ (x : ℝ) := le_trans (by norm_num) (erT1_x_ge_100 hz100 hzx)
+  have hx1 : (1 : ℝ) ≤ (x : ℝ) := le_trans (by norm_num) (T1_x_ge hz100 hzx)
   have hzxN : z ≤ x := by exact_mod_cast erT1_z_le_x hz100 hzx
   have hZzlt := erT1_Zz_lt_z hz100
   have hlogzpos : (0 : ℝ) < Real.log z := lt_of_lt_of_le one_pos (erT1_logz_ge_one hz100)
@@ -571,7 +553,7 @@ theorem ER_T1'_comp_bound (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z 
       · rw [baseSet, Finset.mem_filter]
         exact ⟨l2cWindow_subset χ z x hnw, one_dvd n, hpd⟩
       · rw [Nat.div_one]
-        refine erT1_coprime_primorial_of_rough fun r hr hrd => ?_
+        refine t2_coprime_primorial fun r hr hrd => ?_
         rcases (Nat.Prime.dvd_mul hr).mp hrd with hrn | hrc
         · have hrn' : r = n := (Nat.prime_dvd_prime_iff_eq hr hnp).mp hrn
           have hxr : x < n := (Finset.mem_Ioc.mp (l2cWindow_subset χ z x hnw)).1

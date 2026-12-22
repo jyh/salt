@@ -663,10 +663,6 @@ theorem a12_pow27_le_exp (n : ℕ) : ((27 : ℝ) / 10) ^ n ≤ Real.exp n := by
 
 /-! ### Part 1 — the frozen-point ε/Q constants -/
 
-/-- `0 < ε` at `opEps`, by `norm_num` — fragment A1A2's mirror of `opf_eps_pos` (Part 1 keeps
-its own copies of the ε rows). Read by `Goldbach/Omega`. -/
-theorem a12_eps_pos : (0 : ℝ) < opEps := by simp only [opEps]; norm_num
-
 /-- `ε ≤ 1/1000` at `opEps`, by `norm_num` (`opf_eps1000`'s mirror). The `stepHypWPC_sharpB`
 input in `Goldbach/Op`; also read by `Asm5`, `Asm6`, `Omega`. -/
 theorem a12_eps_le_1000 : opEps ≤ 1 / 1000 := by simp only [opEps]; norm_num
@@ -675,26 +671,9 @@ theorem a12_eps_le_1000 : opEps ≤ 1 / 1000 := by simp only [opEps]; norm_num
 `a12_hw0`), `Asm6`, `Omega`. -/
 theorem a12_eps_lt_249 : opEps < 1 / 249 := by simp only [opEps]; norm_num
 
-/-- `3 ≤ w0R opEps`: `log(1+ε) ≤ ε ≤ 20` gives `40/log(1+ε) ≥ 2`, so `w0R ≥ e² ≥ 3`.
-(Margin: at ε = 2·10⁻⁸ the true value is `≈ exp(2·10⁹)`.) -/
-theorem a12_hw0 : (3 : ℝ) ≤ w0R opEps := by
-  have hεpos := a12_eps_pos
-  have hlogpos : 0 < Real.log (1 + opEps) := Real.log_pos (by linarith)
-  have hlogle : Real.log (1 + opEps) ≤ opEps := by
-    have h := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 1 + opEps by linarith)
-    linarith
-  have hεle := a12_eps_le_1000
-  have h2 : (2 : ℝ) ≤ 40 / Real.log (1 + opEps) := by
-    rw [le_div_iff₀ hlogpos]
-    linarith
-  have h3 : (3 : ℝ) ≤ Real.exp 2 := by linarith only [Real.add_one_le_exp (2 : ℝ)]
-  calc (3 : ℝ) ≤ Real.exp 2 := h3
-    _ ≤ Real.exp (40 / Real.log (1 + opEps)) := Real.exp_le_exp.mpr h2
-    _ = w0R opEps := by rw [w0R]
-
 /-- `1 ≤ log(w0R opEps) = 40/log(1+ε)` (margin: the true value is `≈ 2·10⁹`). -/
 theorem a12_logw0_ge_one : (1 : ℝ) ≤ Real.log (w0R opEps) := by
-  have hεpos := a12_eps_pos
+  have hεpos := opf_eps_pos
   have hlogpos : 0 < Real.log (1 + opEps) := Real.log_pos (by linarith)
   have hlogle : Real.log (1 + opEps) ≤ opEps := by
     have h := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 1 + opEps by linarith)
@@ -707,7 +686,7 @@ theorem a12_logw0_ge_one : (1 : ℝ) ≤ Real.log (w0R opEps) := by
 
 /-- `2 ≤ opQ`: `2` is a prime below `w0N opEps ≥ 3`, so it divides the positive `Qval`. -/
 theorem a12_Q2 : 2 ≤ opQ := by
-  have h3 : (3 : ℝ) ≤ (w0N opEps : ℝ) := le_trans a12_hw0 (w0R_le_w0N opEps)
+  have h3 : (3 : ℝ) ≤ (w0N opEps : ℝ) := le_trans opf_w0R3 (w0R_le_w0N opEps)
   have h3N : 3 ≤ w0N opEps := by exact_mod_cast h3
   have hmem : 2 ∈ (Finset.range (w0N opEps)).filter Nat.Prime :=
     Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), Nat.prime_two⟩
@@ -1278,7 +1257,7 @@ theorem a12_close : ∀ C : ℝ, ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →
       linarith
     · exact Real.log_le_log (by exact_mod_cast hposz) hzleR
   have hznn : (0 : ℝ) ≤ Real.log ((opZ x : ℕ) : ℝ) := Real.log_natCast_nonneg _
-  have h1eps_nn : (0 : ℝ) ≤ 1 + opEps := by linarith [a12_eps_pos]
+  have h1eps_nn : (0 : ℝ) ≤ 1 + opEps := by linarith [opf_eps_pos]
   have h1eps2 : (1 : ℝ) + opEps ≤ 2 := by linarith [a12_eps_le_1000]
   have hnumnn : 0 ≤ (1 + opEps) * Real.log ((opZ x : ℕ) : ℝ) := mul_nonneg h1eps_nn hznn
   have hf3 : (1 + opEps) * Real.log ((opZ x : ℕ) : ℝ) / Real.log (w0R opEps)
@@ -1520,7 +1499,7 @@ theorem a12_close2 : ∀ C : ℝ, ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →
       linarith
     · exact Real.log_le_log (by exact_mod_cast hposz) hzleR
   have hznn : (0 : ℝ) ≤ Real.log ((opZ x : ℕ) : ℝ) := Real.log_natCast_nonneg _
-  have h1eps_nn : (0 : ℝ) ≤ 1 + opEps := by linarith [a12_eps_pos]
+  have h1eps_nn : (0 : ℝ) ≤ 1 + opEps := by linarith [opf_eps_pos]
   have h1eps2 : (1 : ℝ) + opEps ≤ 2 := by linarith [a12_eps_le_1000]
   have hnumnn : 0 ≤ (1 + opEps) * Real.log ((opZ x : ℕ) : ℝ) := mul_nonneg h1eps_nn hznn
   have hf3 : (1 + opEps) * Real.log ((opZ x : ℕ) : ℝ) / Real.log (w0R opEps)
@@ -1686,8 +1665,8 @@ theorem a12_hA1_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ, ∀ x :
   have hx4 : 4 ≤ x := by omega
   have hrow1 := hlev x (by omega) hQlog
   have hrow2 := hcl x (by omega) hQlog
-  have hε : (0 : ℝ) < opEps := a12_eps_pos
-  have hw0 : (3 : ℝ) ≤ w0R opEps := a12_hw0
+  have hε : (0 : ℝ) < opEps := opf_eps_pos
+  have hw0 : (3 : ℝ) ≤ w0R opEps := opf_w0R3
   have hQm1 : 1 ≤ opQ := by omega
   have hQlevR : (1 : ℝ) ≤ (opQ : ℝ) := by exact_mod_cast hQm1
   have hz2 : 2 ≤ opZ x := by omega
@@ -1765,8 +1744,8 @@ theorem a12_hA2_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ, ∀ x :
   have hrow2 := hcl x (by omega) hQlog
   have hD2 := hcd2 x (by omega)
   have hStopP := hcds x (by omega)
-  have hε : (0 : ℝ) < opEps := a12_eps_pos
-  have hw0 : (3 : ℝ) ≤ w0R opEps := a12_hw0
+  have hε : (0 : ℝ) < opEps := opf_eps_pos
+  have hw0 : (3 : ℝ) ≤ w0R opEps := opf_w0R3
   have hQm1 : 1 ≤ opQ := by omega
   have hQlevR : (1 : ℝ) ≤ (opQ : ℝ) := by exact_mod_cast hQm1
   classical

@@ -93,20 +93,6 @@ lemma ert2_log_le_rpow_eighth {z : ℕ} (hz1 : 1 ≤ z) :
   rw [Real.log_rpow hzpos] at hstep
   linarith
 
-/-- `(log z)² ≤ 64·z^{1/4}` (T2′-local copy). -/
-lemma ert2_log_sq_le {z : ℕ} (hz1 : 1 ≤ z) :
-    Real.log z ^ 2 ≤ 64 * (z : ℝ) ^ ((1 : ℝ) / 4) := by
-  have hzpos : (0 : ℝ) < z := by exact_mod_cast hz1
-  have hlognn : 0 ≤ Real.log z := Real.log_nonneg (by exact_mod_cast hz1)
-  have h8 := ert2_log_le_rpow_eighth hz1
-  have hr8 : (0 : ℝ) ≤ (z : ℝ) ^ ((1 : ℝ) / 8) := (Real.rpow_pos_of_pos hzpos _).le
-  have hsq : Real.log z ^ 2 ≤ (8 * (z : ℝ) ^ ((1 : ℝ) / 8)) ^ 2 :=
-    sq_le_sq' (by linarith only [h8, hlognn]) h8
-  have ht2 : ((z : ℝ) ^ ((1 : ℝ) / 8)) ^ 2 = (z : ℝ) ^ ((1 : ℝ) / 4) := by
-    rw [← Real.rpow_natCast ((z : ℝ) ^ ((1 : ℝ) / 8)) 2, ← Real.rpow_mul hzpos.le]; norm_num
-  calc Real.log z ^ 2 ≤ (8 * (z : ℝ) ^ ((1 : ℝ) / 8)) ^ 2 := hsq
-    _ = 64 * (z : ℝ) ^ ((1 : ℝ) / 4) := by rw [mul_pow, ht2]; norm_num
-
 /-- `Zz z < z` (T2′-local copy: `z^{1/16} < z` for `z ≥ 2`). -/
 lemma ert2_Zz_lt_z {z : ℕ} (hz2 : 2 ≤ z) : Zz z < z := by
   have hzR : (1 : ℝ) < (z : ℝ) := by exact_mod_cast (by omega : 1 < z)
@@ -207,20 +193,6 @@ lemma ert2_inv_log_z {z x : ℕ} (hz100 : 100 ^ 16 ≤ z) (hzx : (z : ℝ) ^ 3 �
   rw [z0]
   field_simp
 
-/-- **The sift-floor count conversion** (T2′-local copy): `1/(log Zz)² ≤ 1024·(z₀/L')²`. -/
-lemma ert2_inv_logZz_sq {z x : ℕ} (hz100 : 100 ^ 16 ≤ z) (hzx : (z : ℝ) ^ 3 ≤ x) :
-    1 / Real.log (Zz z) ^ 2 ≤ 1024 * (z0 z x / Lwin x) ^ 2 := by
-  have hz1 : (1 : ℝ) < (z : ℝ) := by
-    exact_mod_cast lt_of_lt_of_le (by norm_num : 1 < 100 ^ 16) hz100
-  have hlogz : 0 < Real.log z := Real.log_pos hz1
-  have hZzlog : Real.log z / 32 ≤ Real.log (Zz z) := ert2_log_Zz_ge hz100
-  have hpos : (0 : ℝ) < Real.log z / 32 := by linarith
-  have hsq : (Real.log z / 32) ^ 2 ≤ Real.log (Zz z) ^ 2 := pow_le_pow_left₀ hpos.le hZzlog 2
-  calc 1 / Real.log (Zz z) ^ 2 ≤ 1 / (Real.log z / 32) ^ 2 :=
-        one_div_le_one_div_of_le (pow_pos hpos 2) hsq
-    _ = 1024 * (1 / Real.log z) ^ 2 := by rw [div_pow, one_div, one_div]; ring
-    _ = 1024 * (z0 z x / Lwin x) ^ 2 := by rw [ert2_inv_log_z hz100 hzx]
-
 /-- **The `Zz`-legality gate.**  For any modulus `d` obeying the T2′ law `d·z ≤ 2x+2`,
     the `l2c_pair_count_clean` legality holds at the `Zz` sift floor:
     `d·Zz⁸·(log Zz)² ≤ 32x` (with `z^{3/4}` room: `(log z)² ≤ 64·z^{1/4}`). -/
@@ -243,7 +215,7 @@ lemma ert2_legality {z x d : ℕ} (hz100 : 100 ^ 16 ≤ z) (hzx : (z : ℝ) ^ 3 
   have hlogsq : Real.log (Zz z) ^ 2 ≤ Real.log z ^ 2 :=
     pow_le_pow_left₀ hlogZznn (Real.log_le_log hZzpos hZzle) 2
   have hY : Real.log (Zz z) ^ 2 ≤ 64 * (z : ℝ) ^ ((1 : ℝ) / 4) :=
-    hlogsq.trans (ert2_log_sq_le hz1)
+    hlogsq.trans (log_sq_le_rpow_quarter hz1)
   have hq_pos : (0 : ℝ) < (z : ℝ) ^ ((1 : ℝ) / 4) := Real.rpow_pos_of_pos hzpos _
   have h34 : (z : ℝ) ^ ((1 : ℝ) / 2) * (z : ℝ) ^ ((1 : ℝ) / 4) = (z : ℝ) ^ ((3 : ℝ) / 4) := by
     rw [← Real.rpow_add hzpos]; norm_num
@@ -433,18 +405,6 @@ lemma ert2_base_rough {z w : ℕ} (hz100 : 100 ^ 16 ≤ z) (hpp : IsPrimePow w)
       linarith
     · exact absurd ⟨p, e, hp', hge, by omega, hpe.symm, hwR⟩ hnj
 
-/-- **The primorial coprimality builder.**  A number all of whose prime divisors exceed `Z`
-    is coprime to `primorial Z` — the sift-floor soundness discharge (catch #245). -/
-lemma ert2_coprime_primorial {Z m : ℕ} (h : ∀ r : ℕ, r.Prime → r ∣ m → Z < r) :
-    Nat.Coprime (primorial Z) m := by
-  unfold primorial
-  refine Nat.Coprime.prod_left ?_
-  intro p hp
-  rw [Finset.mem_filter, Finset.mem_range] at hp
-  refine (Nat.Prime.coprime_iff_not_dvd hp.2).mpr fun hd => ?_
-  have := h p hp.2 hd
-  omega
-
 /-- **The T2′ per-term cap.**  `Λ(n)·(Λ̃−Λ)(n+2) ≤ e^{(log2)z₀}·L'·Λ(w)` on the
     single-block class (the sharp cap that keeps `Λ(w)` — mandatory per T3 catch 1). -/
 lemma ert2_term_cap (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x n : ℕ}
@@ -589,7 +549,7 @@ lemma ert2_fiberA_card (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x w
     · simp only [baseSet, Finset.mem_filter, Finset.mem_Ioc]
       exact ⟨⟨hmem.1.1, hmem.1.2⟩, one_dvd n, hdvd⟩
     · rw [Nat.div_one, hquot]
-      refine ert2_coprime_primorial fun r hr hrd => ?_
+      refine t2_coprime_primorial fun r hr hrd => ?_
       have hZzz : Zz z < z := ert2_Zz_lt_z hz2
       rcases (Nat.Prime.dvd_mul hr).mp hrd with hrn | hrc
       · have hrn' : r = n := (Nat.prime_dvd_prime_iff_eq hr hnp).mp hrn
@@ -673,7 +633,7 @@ lemma ert2_fiberB_card (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x p
     · simp only [baseSet, Finset.mem_filter, Finset.mem_Ioc]
       exact ⟨⟨hmem.1.1, hmem.1.2⟩, one_dvd n, hdvd⟩
     · rw [Nat.div_one, hquot]
-      refine ert2_coprime_primorial fun r hr hrd => ?_
+      refine t2_coprime_primorial fun r hr hrd => ?_
       have hZzz : Zz z < z := ert2_Zz_lt_z hz2
       rcases (Nat.Prime.dvd_mul hr).mp hrd with hrn | hrwc
       · have hrn' : r = n := (Nat.prime_dvd_prime_iff_eq hr hnp).mp hrn
@@ -848,7 +808,7 @@ lemma ert2_routeA_sum (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : 
   have hL : 100 ≤ Lwin x := ert2_Lwin_ge hz100 hzx
   have hLpos : (0 : ℝ) < Lwin x := by linarith
   have hL0 : Lwin x ≠ 0 := hLpos.ne'
-  have hinv := ert2_inv_logZz_sq hz100 hzx
+  have hinv := t2_inv_logZz_sq hz100 hzx
   have habs := ert2_absorb2 (z := z) (x := x) hz2
   calc ∑ n ∈ S, Λ n * (LamTilde χ (n + 2) - Λ (n + 2))
       ≤ ∑ n ∈ S, Real.exp (Real.log 2 * z0 z x) * Lwin x * Λ (nMinus χ (n + 2)) := hstep1
@@ -975,7 +935,7 @@ lemma ert2_routeB_sum (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : 
   -- assemble
   have hcapp := sum_inv_plusprime_le_pretense χ z (2 * x + 2)
     (lt_of_lt_of_le (by norm_num) hz100)
-  have hinv := ert2_inv_logZz_sq hz100 hzx
+  have hinv := t2_inv_logZz_sq hz100 hzx
   have habs := ert2_absorb3 (z := z) (x := x) hz2
   calc ∑ n ∈ S, Λ n * (LamTilde χ (n + 2) - Λ (n + 2))
       ≤ (S.card : ℝ) * (Real.exp (Real.log 2 * z0 z x) * Lwin x * Lwin x) := by

@@ -60,12 +60,6 @@ private lemma pricing_numerals_L :
 
 /-! ## §1 — THE LINEAR DOOR SCALES THE PRICING READS -/
 
-/-- `M4ArithZero.log_calP_door_one` (:307) at the linear door: `log 𝒫₁ = A_L(M)·log 2`.
-(`DoorLinear.s11_log_calP_doorL_one` is the same fact; this is the `_L`-family name.) -/
-lemma log_calP_door_one_L (M : ℕ) :
-    Real.log ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) = (AdoorL M : ℝ) * Real.log 2 :=
-  s11_log_calP_doorL_one M
-
 /-- `M4ArithZero.one_div_H1door_eq_a2Level1` (:326) at the linear door — the G6 certificate
 read as a quotient at `AdoorL`. -/
 lemma one_div_H1doorL_eq_a2Level1_L (M : ℕ) : 1 / H1doorL M = a2Level1_L M := by
@@ -129,7 +123,7 @@ theorem gRows_zero_of_gate_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
       ≤ ((calP (AdoorL M) (3072 * M) 2 : ℕ) : ℝ) := by
     exact_mod_cast s15_calP_L_one_le_two hM
   have hP20 : (0 : ℝ) < ((calP (AdoorL M) (3072 * M) 2 : ℕ) : ℝ) := by linarith
-  have hlogP1 := log_calP_door_one_L M
+  have hlogP1 := s11_log_calP_doorL_one M
   have hlog3 : Real.log (1 / 3 : ℝ) = -Real.log 3 := by rw [one_div, Real.log_inv]
   have hq3 : (0 : ℝ)
       < (Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ)) ^ ((1 : ℝ) / 3) :=
@@ -278,7 +272,7 @@ theorem gRows_zero_of_gate'_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
       ≤ ((calP (AdoorL M) (3072 * M) 2 : ℕ) : ℝ) := by
     exact_mod_cast s15_calP_L_one_le_two hM
   have hP20 : (0 : ℝ) < ((calP (AdoorL M) (3072 * M) 2 : ℕ) : ℝ) := by linarith
-  have hlogP1 := log_calP_door_one_L M
+  have hlogP1 := s11_log_calP_doorL_one M
   have hlog3 : Real.log (1 / 3 : ℝ) = -Real.log 3 := by rw [one_div, Real.log_inv]
   have hq3 : (0 : ℝ)
       < (Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ)) ^ ((1 : ℝ) / 3) :=
@@ -836,13 +830,6 @@ The §1–§7 pages at `G := s13GK K M`.  ⟦WHAT KEEPS ITS `_L` NAME⟧
 `pricing_numerals_L` and `DoorBaseFrame` are LEVEL-1 or ladder-BLIND and are reused verbatim.
 ⚠ ⟦THE BINDER SHADOW⟧ the socket exits bind an inner `K : ℝ` (`DoorArithFrame`'s ⟦C3⟧
 constant); the lever's binder is threaded past it as `Klev`. -/
-
-/-- `log_calP_door_one_L`, at the lever — `𝒫₁` is LEVEL 1. -/
-lemma log_calP_door_one_L_gk (K M : ℕ) :
-    Real.log ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ) = (AdoorL M : ℝ) * Real.log 2 := by
-  rw [calP, calE_gk_one]
-  push_cast
-  rw [Real.log_pow]
 
 /-- `s15_calP_L_one_le_two`, at the lever. -/
 lemma calP_door_one_le_two_L_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :

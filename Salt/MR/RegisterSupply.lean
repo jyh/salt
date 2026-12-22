@@ -207,13 +207,6 @@ theorem s16_baseScaleCap96_L_of_x_small (K : ℕ) {R : ChowlaRegime} {M : ℕ} (
 
 /-! ## §2 — ⟦W1(a)⟧ THE DEBIT PAGE AT THE LINEAR ANCHORS -/
 
-/-- `log 𝒫_i = e_i·log 2`. -/
-theorem cofkL_logP_eq (A G i : ℕ) :
-    Real.log ((calP A G i : ℕ) : ℝ) = ((calE A G i : ℕ) : ℝ) * Real.log 2 := by
-  have hc : ((calP A G i : ℕ) : ℝ) = (2 : ℝ) ^ (calE A G i) := by
-    rw [calP]; push_cast; ring
-  rw [hc, Real.log_pow]
-
 /-- **⟦THE ANCHOR CANCELLATION⟧** (`cofkL_logQK_eq`).  `log 𝒬_i = (i²M)·log 𝒫_i` — no `A`,
 no `G`.  This is why the co-factor debit is IDENTICAL at `Adoor` and at `AdoorL`. -/
 theorem cofkL_logQK_eq (A G M i : ℕ) :
@@ -221,7 +214,7 @@ theorem cofkL_logQK_eq (A G M i : ℕ) :
       = ((i ^ 2 * M : ℕ) : ℝ) * Real.log ((calP A G i : ℕ) : ℝ) := by
   have hc : ((calQK A G M i : ℕ) : ℝ) = (2 : ℝ) ^ ((i ^ 2 * M) * calE A G i) := by
     rw [calQK]; push_cast; ring
-  rw [hc, Real.log_pow, cofkL_logP_eq]
+  rw [hc, Real.log_pow, log_calP]
   push_cast
   ring
 
@@ -274,7 +267,7 @@ theorem cofkL_block_debit (K M i : ℕ) (X : ℝ) (hM : 1 ≤ M) (hi : 1 ≤ i) 
   have hbase := blockWindow_mertens_const _ _ X hPe hPQ
   have hE := cofkL_calE_ge K M i hM
   have hlogP : (0 : ℝ) < Real.log ((calP (AdoorL M) (s13GK K M) i : ℕ) : ℝ) := by
-    rw [cofkL_logP_eq]
+    rw [log_calP]
     have h1 : (2 : ℝ) ≤ ((calE (AdoorL M) (s13GK K M) i : ℕ) : ℝ) := by exact_mod_cast hE
     have h2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
     nlinarith

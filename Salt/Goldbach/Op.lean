@@ -331,11 +331,11 @@ theorem gold_a12_hA1 : ∃ x₁ : ℕ, ∀ N : ℕ, x₁ ≤ N →
   have hlevel := hlev N (by omega) hQlog
   have hclose := hcl N (by omega) hQlog
   have hBV := hbvfun opQ opA N (opZ N) (opD N) (goldOpP N) opEps ((opQ : ℝ))
-    (goldOpP_squarefree N) (goldOpP_odd N) hPz hPlow hx4 opf_eps_pos a12_hw0 hwz
+    (goldOpP_squarefree N) (goldOpP_odd N) hPz hPlow hx4 opf_eps_pos opf_w0R3 hwz
     hQ1 (gold_opQ_coprime_P N) opf_Qma (goldOpP_coprime_N N) hQlevR hD1 hlevel hclose
   have hsup := gold_A1_lower_B_W opQ opA N (opZ N) (opD N) (goldOpP N) opEps (1 + opEps)
     ((opQ : ℝ)) (goldOpP_squarefree N) (goldOpP_odd N) hPz hPlow hz2 hzD hD1 hStop
-    opf_eps_pos a12_hw0 (le_refl _) a12_eps_lt_249
+    opf_eps_pos opf_w0R3 (le_refl _) a12_eps_lt_249
     (stepHypWPC_sharpB opEps opf_eps_pos.le a12_eps_le_1000)
     (h4_cond_of_base opEps (1 + opEps) opf_eps_pos.le (le_refl _)) hQlevR hBV
   exact hsup

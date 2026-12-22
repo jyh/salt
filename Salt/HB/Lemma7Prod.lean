@@ -74,12 +74,6 @@ W3's report records the trap: `chiRe` exists twice in the corpus (`Salt.SW.chiRe
 `Salt.TwinBar.chiRe`), with identical definitions, and `PretenseSum` uses the **`TwinBar`** one.
 W3 matched it; so does W4. -/
 
-/-- `|χ_ℝ(n)| ≤ 1` at the `TwinBar` namespace (the `SW` proof, transported by definitional
-equality — the two `chiRe`s are the same function). -/
-lemma chiReTB_abs_le_one {q : ℕ} (χ : DirichletCharacter ℂ q) (n : ℕ) :
-    |Salt.TwinBar.chiRe χ n| ≤ 1 :=
-  Salt.SW.chiRe_abs_le_one χ n
-
 /-- The primes of the window `(z, Y]`, as a `Finset`. -/
 noncomputable def windowPrimes (z Y : ℝ) : Finset ℕ :=
   (Finset.Ioc ⌊z⌋₊ ⌊Y⌋₊).filter (fun n => Nat.Prime n)
@@ -181,7 +175,7 @@ noncomputable def hbEulerProd {q : ℕ} (χ : DirichletCharacter ℂ q) (z Y : �
 lemma one_sub_chiRe_div_pos {q : ℕ} (χ : DirichletCharacter ℂ q) {p : ℕ} (hp : Nat.Prime p) :
     (0 : ℝ) < 1 - Salt.TwinBar.chiRe χ p / (p : ℝ) := by
   have hp2 : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp.two_le
-  have hc := abs_le.mp (chiReTB_abs_le_one χ p)
+  have hc := abs_le.mp (chiRe_abs_le_one χ p)
   have hdiv : Salt.TwinBar.chiRe χ p / (p : ℝ) ≤ 1 / (p : ℝ) := by gcongr; linarith
   have h1 : (1 : ℝ) / (p : ℝ) ≤ 1 / 2 := by
     rw [div_le_div_iff_of_pos_left one_pos (by linarith) (by norm_num)]; linarith
@@ -268,7 +262,7 @@ lemma hbEulerLog_sub_primeSum_termwise {q : ℕ} (χ : DirichletCharacter ℂ q)
   have hpr := windowPrimes_prime hp
   have hp2 : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hpr.two_le
   have hp0 : (0 : ℝ) < (p : ℝ) := by linarith
-  have hc := chiReTB_abs_le_one χ p
+  have hc := chiRe_abs_le_one χ p
   have hxabs : |Salt.TwinBar.chiRe χ p / (p : ℝ)| ≤ 1 / 2 := by
     rw [abs_div, abs_of_pos hp0]
     rw [div_le_div_iff₀ hp0 (by norm_num)]
@@ -368,7 +362,7 @@ lemma logChiSum_re_sub_primeSum_le {q : ℕ} (χ : DirichletCharacter ℂ q) (hs
   have hw : 0 ≤ wLog n := wLog_nonneg hn1
   have hL : 0 ≤ (vonMangoldt n : ℝ) := vonMangoldt_nonneg
   rw [abs_mul, abs_of_nonneg (mul_nonneg hw hL)]
-  have hc := chiReTB_abs_le_one χ n
+  have hc := chiRe_abs_le_one χ n
   nlinarith only [hc, mul_nonneg hw hL]
 
 /-! ## §4 — part β: the coprime half of the segment (HB `(4.7)`) -/

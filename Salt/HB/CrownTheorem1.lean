@@ -1795,20 +1795,6 @@ theorem hb_L1_lower_at_hb_point [NeZero q] {χ : DirichletCharacter ℂ q} {β�
       = (1606 + 8 * n9Cs) * (Real.log q / Real.sqrt (n9Ell q η)) := by ring
   linarith only [hmain, hcol, hpole, hrate]
 
-/-- **The `s′`-side input, LOWER form** — the mirror of `neg_re_logDeriv_LFunction_le`:
-`−Re L′/L(σ,χ) ≥ −(1/(σ−1) + 1)` on `1 < σ ≤ 2`.  Class **A**, cap 60.  Red-first (the verdict's
-A6 — the `tsum` route runs through four `private` lemmas of `TwistedMertens.lean` and cannot be
-cited from here): the PUBLIC `vmPairS_le_pole` (`TwistedMertens.lean:254`) at `N := 0`,
-`0 ≤ vmPairS χ 0 σ` by `Finset.sum_nonneg` from `one_add_chiRe_nonneg` and `vonMangoldt_nonneg`,
-and `linarith`.  Consumer: `neg_re_logDeriv_differenced_mult_ge`. -/
-theorem neg_re_logDeriv_LFunction_ge {f : ℕ} [NeZero f] (χ : DirichletCharacter ℂ f)
-    {σ : ℝ} (h1 : 1 < σ) (h2 : σ ≤ 2) :
-    -(1 / (σ - 1) + 1) ≤ (-logDeriv (DirichletCharacter.LFunction χ) (σ : ℂ)).re := by
-  have h := vmPairS_le_pole χ 0 h1 h2
-  have h0 : vmPairS χ 0 σ = 0 := by simp [vmPairS, vmPairW]
-  rw [h0] at h
-  linarith
-
 /-- **The differencing, LOWER form** — the mirror of `neg_re_logDeriv_differenced_mult`
 (`TwistedMertens.lean:488`): the same partial-fraction difference with every inequality reversed;
 the zero-difference sum is bounded in ABSOLUTE value by `4(σ′−σ)·Sinv` there already, and the
@@ -1989,7 +1975,7 @@ theorem hb_L1_upper_at_hb_point [NeZero q] {χ : DirichletCharacter ℂ q} {β�
       = (1 + Real.sqrt (n9Ell q η) / (2 * Real.log q)) - 1 := by
     rw [abs_of_nonpos (by linarith only [hd0])]; ring
   rw [habs] at hrem
-  have hs'bot := neg_re_logDeriv_LFunction_ge χ hσ'1 hσ'2
+  have hs'bot := landau_neg_logDeriv_re_lower χ hσ'1 hσ'2
   have hmain := neg_re_logDeriv_differenced_mult_ge
     (Lf := DirichletCharacter.LFunction χ) (Z := Z) (m := m)
     (σ := 1) (σ' := 1 + Real.sqrt (n9Ell q η) / (2 * Real.log q)) (β₀ := β₀)
@@ -3656,7 +3642,7 @@ theorem hbEulerLog_tendsto [NeZero q] {χ : DirichletCharacter ℂ q} {β₀ η 
     have hp2 : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn.two_le
     have hp0 : (0 : ℝ) < (n : ℝ) := by linarith
     rw [abs_div, abs_of_pos hp0, div_le_div_iff₀ hp0 (by norm_num)]
-    linarith [chiReTB_abs_le_one χ n]
+    linarith [chiRe_abs_le_one χ n]
   have hepos : ∀ n, 0 ≤ e n := by
     intro n
     simp only [he]

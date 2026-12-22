@@ -452,8 +452,8 @@ theorem gold_a12_hA2_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ, �
     htower N (by omega)
   have hQ1 : 1 ≤ opQ := by have := opf_Q2; omega
   have hQlevR : (1 : ℝ) ≤ (opQ : ℝ) := by exact_mod_cast hQ1
-  have hε : (0 : ℝ) < opEps := a12_eps_pos
-  have hw0 : (3 : ℝ) ≤ w0R opEps := a12_hw0
+  have hε : (0 : ℝ) < opEps := opf_eps_pos
+  have hw0 : (3 : ℝ) ≤ w0R opEps := opf_w0R3
   have hx1R : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast (by omega : 1 ≤ N)
   have hyD : opY N ≤ opD N := by
     rw [opY, opD]

@@ -7315,7 +7315,6 @@ Purely additive: no landed declaration is touched. -/
   Salt.MR.flatWitFloor_loglog_ge_fifty
   Salt.MR.flatDoorM_pos_at_162
   Salt.MR.flat_L_regime_exists
-  Salt.MR.flat_linear_joint_point_at_162
   Salt.MR.m4_fuse_hcap_of_capWS_L_gk
 
 /-! ⟦CAPGATE-L — THE CAP-GATE LANE AT THE LINEAR DOOR, AND THE CROSSING DISCHARGED⟧
@@ -8473,7 +8472,6 @@ open Salt.Tactic in
   Salt.MR.measurable_mrtShortMean
   Salt.MR.norm_mrtShortMean_le
   Salt.MR.intervalIntegrable_mrtThmA1_integrand
-  Salt.MR.sum_inv_sq_Icc_one_le_two
   Salt.MR.hMsup_of_propA3_shape
   Salt.MR.one_le_X_div_h
   Salt.MR.hMsup_of_propA3_shape_parseval

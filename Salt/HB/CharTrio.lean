@@ -111,11 +111,6 @@ theorem hb_hchi01 {q : ℕ} (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) :
       Salt.TwinBar.chiRe χ p = -1 ∨ Salt.TwinBar.chiRe χ p = 0 :=
   fun p _ => chiRe_eq_one_or_neg_one_or_zero χ hsq p
 
-/-- **`hchi0`, discharged** — verbatim in the shape `hb_L2_at_split_point_concrete` binds. -/
-theorem hb_hchi0 {q : ℕ} (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) :
-    ∀ p : ℕ, Nat.Prime p → (Salt.TwinBar.chiRe χ p = 0 ↔ p ∣ q) :=
-  fun _ hp => chiRe_prime_eq_zero_iff_dvd χ hsq hp
-
 /-! ## §3 — `hL1`: the split Euler value as an object, and its ordered-product identity -/
 
 /-- **The split-at-`z` Euler value** `(∏_{p ≤ ⌊z⌋}(1 − χ(p)/p))^{−1} · F` — the right-hand side
@@ -241,7 +236,7 @@ theorem hb_L2_at_split_point_char {q : ℕ} [NeZero q] (χ : DirichletCharacter 
         = (1 + δ) * (x * Salt.HardyLittlewood.twinSingularSeries * hbCalpha α / (η * L) ^ 2)
       ∧ |δ| ≤ 4 * (Ecorr + Eseg + Etail + 500 * (1 + 2 * Real.log η) / η)
           + 8 * EP + 2 * (2 * (Real.log q / Real.log z) / z) + 2 * (64 / z) :=
-  hb_L2_at_split_point_concrete χ hq (hb_hchi01 χ hsq) (hb_hchi0 χ hsq) hα0 hα2 hβ₀1 hL hη
+  hb_L2_at_split_point_concrete χ hq (hb_hchi01 χ hsq) (fun _ hp => chiRe_prime_eq_zero_iff_dvd χ hsq hp) hα0 hα2 hβ₀1 hL hη
     hz hαz hX hwinlo hwin hηlarge hm1 htail hseg hcorr hP hL1 hsmall
 
 /-- **`(L2)` at the split point with **no** character binders at all** — `hchi01`, `hchi0` and

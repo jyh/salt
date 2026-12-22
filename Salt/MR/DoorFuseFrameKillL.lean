@@ -6,6 +6,7 @@ Authors: Jason Hickey, Claude
 import Salt.Tactic.AuditAxioms
 import Salt.MR.DoorFuseFrameKill
 import Salt.MR.M4ArithZeroLinear
+import Salt.MR.S13BandCapLinear
 
 /-!
 # ⟦DOOR-FUSE-FRAME KILL, LINEAR⟧ — `DoorFuseFrame_L.gRows` is false at every linear socket base
@@ -55,7 +56,7 @@ theorem doorFuseFrame_L_gRows_p1 {M Xd j : ℕ} {Cs Ccc ε : ℝ} (hM : 1 ≤ M)
     mul_nonneg hCcc (div_nonneg (by norm_num) (Nat.cast_nonneg _))
   have h := door_p1_of_rowsum hX1 hP1
     (Nat.cast_nonneg (calP (AdoorL M) (3072 * M) 2)) (a2Level1_L_nonneg hM) hd hg
-  rwa [log_calP_door_one_L] at h
+  rwa [s11_log_calP_doorL_one] at h
 
 /-- `doorFuseFrame_L_gRows_p1`, at the lever: `𝒫₁` is `K`-free (`log_calP_door_one_L_gk`). -/
 theorem doorFuseFrame_L_gk_gRows_p1 {K M Xd j : ℕ} {Cs Ccc ε : ℝ} (hM : 1 ≤ M) (hCcc : 0 ≤ Ccc)
@@ -77,7 +78,7 @@ theorem doorFuseFrame_L_gk_gRows_p1 {K M Xd j : ℕ} {Cs Ccc ε : ℝ} (hM : 1 �
     mul_nonneg hCcc (div_nonneg (by norm_num) (Nat.cast_nonneg _))
   have h := door_p1_of_rowsum hX1 hP1
     (Nat.cast_nonneg (calP (AdoorL M) (s13GK K M) 2)) (a2Level1_L_nonneg hM) hd hg
-  rwa [log_calP_door_one_L_gk] at h
+  rwa [s13_band_log_calP_one_L_gk] at h
 
 /-! ## §2 — THE LINEAR SOCKET'S `j`-FLOOR, AND THE ARITHMETIC -/
 

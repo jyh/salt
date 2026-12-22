@@ -231,10 +231,6 @@ theorem loglow_9 : (7431271/20000000 : ℝ) ≤ Real.log (29/20) :=
   le_log_of_taylor (n:=8) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ, Nat.factorial])
 
-theorem loglow_10 : (4054651/10000000 : ℝ) ≤ Real.log (3/2) :=
-  le_log_of_taylor (n:=8) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num [Finset.sum_range_succ, Nat.factorial])
-
 theorem loglow_11 : (43825493/100000000 : ℝ) ≤ Real.log (31/20) :=
   le_log_of_taylor (n:=9) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ, Nat.factorial])
@@ -269,10 +265,6 @@ theorem loglow_18 : (16046347/25000000 : ℝ) ≤ Real.log (19/10) :=
 
 theorem loglow_19 : (66782937/100000000 : ℝ) ≤ Real.log (39/20) :=
   le_log_of_taylor (n:=9) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num [Finset.sum_range_succ, Nat.factorial])
-
-theorem loglow_20 : (34657359/50000000 : ℝ) ≤ Real.log (2) :=
-  le_log_of_taylor (n:=10) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ, Nat.factorial])
 
 theorem logh_21 : (2469261/100000000 : ℝ) ≤ Real.log (41/40) :=
@@ -408,12 +400,9 @@ theorem loglow_39 : (27045129/25000000 : ℝ) ≤ Real.log (59/20) := by
   rw [show (59/20:ℝ) = 2*(59/40) by norm_num, Real.log_mul (by norm_num) (by norm_num)]
   linarith [le_log_2c, logh_39]
 
-theorem logh_40 : (4054651/10000000 : ℝ) ≤ Real.log (3/2) :=
-  le_log_of_taylor (n:=8) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num [Finset.sum_range_succ, Nat.factorial])
 theorem loglow_40 : (27465307/25000000 : ℝ) ≤ Real.log (3) := by
   rw [show (3:ℝ) = 2*(3/2) by norm_num, Real.log_mul (by norm_num) (by norm_num)]
-  linarith [le_log_2c, logh_40]
+  linarith [le_log_2c, le_log_threehalf]
 
 /-! ## Chord log-majorants (panels carrying `fseq 2`) -/
 
@@ -540,7 +529,7 @@ theorem chord_9 (v : ℝ) (hvl : (49/20:ℝ) ≤ v) (hvr : v ≤ 5/2) :
     (lp:=7431271/20000000) (lq:=4054651/10000000)
     (by norm_num) (by norm_num) (by linarith) (by linarith)
     (by rw [show (2*(49/20-1))/2 = (29/20:ℝ) by ring]; exact loglow_9)
-    (by rw [show (2*((5/2:ℝ)-1))/2 = (3/2:ℝ) by ring]; exact loglow_10)
+    (by rw [show (2*((5/2:ℝ)-1))/2 = (3/2:ℝ) by ring]; exact le_log_threehalf)
   rw [show (2*(v-1))/2 = v-1 by ring] at h
   calc 20*(7431271/20000000)*(5/2-v) + 20*(4054651/10000000)*(v-49/20)
       = (7431271/20000000:ℝ)*((2*((5/2:ℝ)-1)-2*(v-1))/(2*((5/2:ℝ)-1)-2*(49/20-1)))
@@ -552,7 +541,7 @@ theorem chord_10 (v : ℝ) (hvl : (5/2:ℝ) ≤ v) (hvr : v ≤ 51/20) :
   have h := log_half_ge_chord (p:=2*(5/2-1)) (q:=2*((51/20:ℝ)-1)) (s:=2*(v-1))
     (lp:=4054651/10000000) (lq:=43825493/100000000)
     (by norm_num) (by norm_num) (by linarith) (by linarith)
-    (by rw [show (2*(5/2-1))/2 = (3/2:ℝ) by ring]; exact loglow_10)
+    (by rw [show (2*(5/2-1))/2 = (3/2:ℝ) by ring]; exact le_log_threehalf)
     (by rw [show (2*((51/20:ℝ)-1))/2 = (31/20:ℝ) by ring]; exact loglow_11)
   rw [show (2*(v-1))/2 = v-1 by ring] at h
   calc 20*(4054651/10000000)*(51/20-v) + 20*(43825493/100000000)*(v-5/2)
@@ -670,7 +659,7 @@ theorem chord_19 (v : ℝ) (hvl : (59/20:ℝ) ≤ v) (hvr : v ≤ 3) :
     (lp:=66782937/100000000) (lq:=34657359/50000000)
     (by norm_num) (by norm_num) (by linarith) (by linarith)
     (by rw [show (2*(59/20-1))/2 = (39/20:ℝ) by ring]; exact loglow_19)
-    (by rw [show (2*((3:ℝ)-1))/2 = (2:ℝ) by ring]; exact loglow_20)
+    (by rw [show (2*((3:ℝ)-1))/2 = (2:ℝ) by ring]; exact le_log_2c)
   rw [show (2*(v-1))/2 = v-1 by ring] at h
   calc 20*(66782937/100000000)*(3-v) + 20*(34657359/50000000)*(v-59/20)
       = (66782937/100000000:ℝ)*((2*((3:ℝ)-1)-2*(v-1))/(2*((3:ℝ)-1)-2*(59/20-1)))
@@ -682,7 +671,7 @@ theorem chord_20 (v : ℝ) (hvl : (3:ℝ) ≤ v) (hvr : v ≤ 61/20) :
   have h := log_half_ge_chord (p:=2*(3-1)) (q:=2*((61/20:ℝ)-1)) (s:=2*(v-1))
     (lp:=34657359/50000000) (lq:=71783979/100000000)
     (by norm_num) (by norm_num) (by linarith) (by linarith)
-    (by rw [show (2*(3-1))/2 = (2:ℝ) by ring]; exact loglow_20)
+    (by rw [show (2*(3-1))/2 = (2:ℝ) by ring]; exact le_log_2c)
     (by rw [show (2*((61/20:ℝ)-1))/2 = (41/20:ℝ) by ring]; exact loglow_21)
   rw [show (2*(v-1))/2 = v-1 by ring] at h
   calc 20*(34657359/50000000)*(61/20-v) + 20*(71783979/100000000)*(v-3)

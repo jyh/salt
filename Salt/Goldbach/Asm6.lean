@@ -102,11 +102,11 @@ theorem gold_hA1_bundle_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ,
   have hlevel := hlev N (by omega) hQlog
   have hclose := hcl N (by omega) hQlog
   have hBV := hbvfun opQ a N (opZ N) (opD N) (goldOpP N) opEps ((opQ : ℝ))
-    (goldOpP_squarefree N) (goldOpP_odd N) hPz hPlow hx4 opf_eps_pos a12_hw0 hwz
+    (goldOpP_squarefree N) (goldOpP_odd N) hPz hPlow hx4 opf_eps_pos opf_w0R3 hwz
     hQ1 (gold_opQ_coprime_P N) hQa (goldOpP_coprime_N N) hQlevR hD1 hlevel hclose
   have hsup := gold_A1_lower_B_W opQ a N (opZ N) (opD N) (goldOpP N) opEps (1 + opEps)
     ((opQ : ℝ)) (goldOpP_squarefree N) (goldOpP_odd N) hPz hPlow hz2 hzD hD1 hStop
-    opf_eps_pos a12_hw0 (le_refl _) a12_eps_lt_249
+    opf_eps_pos opf_w0R3 (le_refl _) a12_eps_lt_249
     (stepHypWPC_sharpB opEps opf_eps_pos.le a12_eps_le_1000)
     (h4_cond_of_base opEps (1 + opEps) opf_eps_pos.le (le_refl _)) hQlevR hBV
   have hbridge := goldA1PrimeSumW_bridge opQ a N (goldOpP N) hx4

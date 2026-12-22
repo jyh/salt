@@ -3321,7 +3321,6 @@ tyHash	name
 2846061667	Salt.Goldbach.goldbach_residue_witness
 1197219626	Salt.Goldbach.hsym_grade_mono
 1145903188	Salt.Goldbach.k2_blockPrimeInd_pred
-2066304038	Salt.Goldbach.k2_two_pow_not_prime
 1284986402	Salt.Goldbach.min_le_sqrt_mul
 2499895327	Salt.Goldbach.norm_res_sum_le
 86672148	Salt.Goldbach.norm_unit_sum_le
@@ -3612,7 +3611,6 @@ tyHash	name
 2349234176	Salt.HB.engineRoute_card_right
 3178958817	Salt.HB.engine_junk_bound
 454169521	Salt.HB.engine_totient_fold
-2903381736	Salt.HB.engine_x_ge
 720208580	Salt.HB.eq_chi4_of_isPrimitive
 776172817	Salt.HB.eq_chi8_or_chi8'_of_isPrimitive
 4013217201	Salt.HB.eq_nPlusGen_mul_nMinusGen
@@ -3621,7 +3619,6 @@ tyHash	name
 3686929866	Salt.HB.erT1_Lwin_cube_le_sqrt
 4133712357	Salt.HB.erT1_Lwin_ge_one
 2603240469	Salt.HB.erT1_Zz_lt_z
-4261185119	Salt.HB.erT1_coprime_primorial_of_rough
 3109458270	Salt.HB.erT1_lamTilde_all_plus_pp_le
 1085925061	Salt.HB.erT1_legality
 1477547467	Salt.HB.erT1_log_Zz_ge
@@ -3632,7 +3629,6 @@ tyHash	name
 2034910610	Salt.HB.erT1_np2_prime_ge
 3731861114	Salt.HB.erT1_np2_prime_sign
 299231778	Salt.HB.erT1_sqrt_shift_le
-2903381736	Salt.HB.erT1_x_ge_100
 2614218620	Salt.HB.erT1_z0_cube_absorb
 1820972872	Salt.HB.erT1_z0_le_Lwin
 1521835217	Salt.HB.erT1_z0_pos
@@ -3657,15 +3653,12 @@ tyHash	name
 3492958341	Salt.HB.ert2_base_rough
 4116596816	Salt.HB.ert2_clean_count
 1517435930	Salt.HB.ert2_cofactor_law
-4261185119	Salt.HB.ert2_coprime_primorial
 507190854	Salt.HB.ert2_fiberA_card
 1919909331	Salt.HB.ert2_fiberB_card
-3330066480	Salt.HB.ert2_inv_logZz_sq
 1722653809	Salt.HB.ert2_inv_log_z
 877837500	Salt.HB.ert2_legality
 1577130670	Salt.HB.ert2_log_Zz_ge
 2332800915	Salt.HB.ert2_log_le_rpow_eighth
-3720798948	Salt.HB.ert2_log_sq_le
 2077428627	Salt.HB.ert2_logz_ge
 1859105236	Salt.HB.ert2_mertens_cap
 2158350448	Salt.HB.ert2_np2_odd
@@ -3845,7 +3838,6 @@ tyHash	name
 1491937558	Salt.HB.hb_chiOne_kill_at_window
 4287821894	Salt.HB.hb_fl_lower
 3865366709	Salt.HB.hb_fl_upper
-2302293562	Salt.HB.hb_hchi0
 560658199	Salt.HB.hb_hchi01
 4188643792	Salt.HB.hb_hcorr_at_limit
 3347857228	Salt.HB.hb_hcorr_closed
@@ -4005,7 +3997,6 @@ tyHash	name
 1055583010	Salt.HB.mainSum_chi_eq_W_sub_correction
 213384329	Salt.HB.mainTerm_ibp
 951575213	Salt.HB.master_mem_wJunkSet
-1614085086	Salt.HB.master_nMinus_np2_dvd
 2828219564	Salt.HB.master_not_junkBlock
 3259802884	Salt.HB.master_sqrt_le
 4032625348	Salt.HB.mem_cJunkSet_left
@@ -4075,7 +4066,6 @@ tyHash	name
 1422565101	Salt.HB.nPlus_sign
 332393745	Salt.HB.neg_log_one_sub_nu_le_dim4
 886952349	Salt.HB.neg_re_logDeriv_LFunction_eq_tsum
-121848444	Salt.HB.neg_re_logDeriv_LFunction_ge
 11676055	Salt.HB.neg_re_logDeriv_LFunction_le
 3355912446	Salt.HB.neg_re_logDeriv_differenced
 299708912	Salt.HB.neg_re_logDeriv_differenced_mult
@@ -4273,7 +4263,6 @@ tyHash	name
 2302733169	Salt.HB.tsw_Uz_le
 3786744712	Salt.HB.tsw_chiU
 327132100	Salt.HB.tsw_cop_vU
-4261185119	Salt.HB.tsw_coprime_primorial
 372461606	Salt.HB.tsw_count
 2325004583	Salt.HB.tsw_countA
 3410635532	Salt.HB.tsw_countB
@@ -6581,7 +6570,6 @@ tyHash	name
 1930456406	Salt.MR.flat_lambda_core_T
 3872409640	Salt.MR.flat_landed_ladder_break
 362200591	Salt.MR.flat_linear_joint_point
-3179356126	Salt.MR.flat_linear_joint_point_at_162
 4122692290	Salt.MR.flat_lvl_line
 797252892	Salt.MR.flat_lvl_line_L
 4113065617	Salt.MR.flat_lvl_line_g
@@ -10179,7 +10167,6 @@ tyHash	name
 1298811695	Salt.MR.three_mul_lt
 922077895	Salt.MR.threshold_le_sum_inv_of_mem
 3228872027	Salt.MR.tierS_sqrt_le_twice_x
-4024811768	Salt.MR.tierS_succ_le_x_of_le_Hhi
 1142489821	Salt.MR.tierS_two_pow_le_twice_x
 579566879	Salt.MR.tierS_window_of_one_le
 1544584167	Salt.MR.tlBlockGates34_at_witness

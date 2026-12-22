@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 -/
 import Salt.HB.L2cEL
+import Salt.HB.L2cELT2
 
 /-!
 # HB-L2c family estimates — the T-sw SWAP family budget (`EL_Tsw_bound`)
@@ -305,15 +306,6 @@ lemma log_Zz_pos {z : ℕ} (hz100 : 100 ^ 16 ≤ z) : 0 < Real.log (Zz z) :=
 
 /-! ## §5 — primorial coprimality and totient-ratio helpers -/
 
-/-- **The rough-sift discharge.**  If every prime of `m` exceeds `Z`, then `m` is coprime
-    to `primorial Z` — the membership key for the `l2c_pair_count_clean` filter. -/
-lemma tsw_coprime_primorial {Z m : ℕ} (h : ∀ p, p.Prime → p ∣ m → Z < p) :
-    Nat.Coprime (primorial Z) m := by
-  rw [primorial, Nat.coprime_prod_left_iff]
-  intro p hp
-  rw [Finset.mem_filter, Finset.mem_range] at hp
-  exact (hp.2.coprime_iff_not_dvd).mpr fun hdvd => absurd (h p hp.2 hdvd) (by omega)
-
 /-- Prime-power totient ratio: `m ≤ 2·φ(m)` for `m` a prime power. -/
 lemma pp_le_two_mul_totient {m : ℕ} (hm : IsPrimePow m) : m ≤ 2 * m.totient := by
   obtain ⟨p, e, hp, he, rfl⟩ := hm
@@ -468,8 +460,8 @@ lemma tsw_P_rough (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x n : �
 lemma tsw_siftA (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x n : ℕ}
     (hzx : (z : ℝ) ^ 3 ≤ x) (hn : n ∈ l2cWindow χ z x) (ht : IsTsw χ z n) :
     Nat.Coprime (primorial (Zz z)) (nPlus χ n * nMinus χ (n + 2)) :=
-  Nat.Coprime.mul_right (tsw_coprime_primorial (tsw_P_rough χ hsq hzx hn ht))
-    (tsw_coprime_primorial ht.2.2.2.2.2.2.2.1)
+  Nat.Coprime.mul_right (t2_coprime_primorial (tsw_P_rough χ hsq hzx hn ht))
+    (t2_coprime_primorial ht.2.2.2.2.2.2.2.1)
 
 /-- **The guard discharge (cofactor route).**  When `z < v⁴` (case B), the `#245` guard
     forces every prime of `v` above `Z_z` (squarefull small-base is excluded by the guard;
@@ -511,8 +503,8 @@ lemma tsw_siftB (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x n : ℕ}
     (hzx : (z : ℝ) ^ 3 ≤ x) (hn : n ∈ l2cWindow χ z x) (ht : IsTsw χ z n)
     (hB : z < (nMinus χ n) ^ 4) :
     Nat.Coprime (primorial (Zz z)) (n * nMinus χ (n + 2)) := by
-  refine Nat.Coprime.mul_right ?_ (tsw_coprime_primorial ht.2.2.2.2.2.2.2.1)
-  refine tsw_coprime_primorial fun p hp hpd => ?_
+  refine Nat.Coprime.mul_right ?_ (t2_coprime_primorial ht.2.2.2.2.2.2.2.1)
+  refine t2_coprime_primorial fun p hp hpd => ?_
   rw [tsw_n_eq χ hsq hn] at hpd
   rcases (hp.dvd_mul).mp hpd with hpP | hpv
   · exact tsw_P_rough χ hsq hzx hn ht p hp hpP
