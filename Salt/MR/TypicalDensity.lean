@@ -471,8 +471,8 @@ theorem densSieve_full_ge {P Q : ℕ} (hP : 2 ≤ P) (hPQ : P ≤ Q) :
 hypothesis that the error is below the main scale, `count ≤ C·(log P/log Q)·X`. -/
 
 /-- **§5 (conditional exit stone).**  The MR Lemma-2.2 density bound, modulo the Selberg
-bounding-sum lower bound `hG` (discharged unconditionally by `bandProd_selbergBoundingSum_ge`
-below when available) and a large-`X` guard `herr` folding the negligible sieve error into the
+bounding-sum lower bound `hG` (`densSieve_boundingSum_ge` below proves the bound at the gate
+`100·log Q ≤ log X`) and a large-`X` guard `herr` folding the negligible sieve error into the
 main term. -/
 theorem typical_density_le_of_boundingSum
     {c₄ : ℝ} (hc₄ : 0 < c₄)
@@ -856,9 +856,9 @@ theorem densSieve_boundingSum_ge_half {P Q X : ℕ} (hP : 2 ≤ P) (hPQ : P ≤ 
     htail.trans (mul_le_mul_of_nonneg_right hexphalf hFullpos.le)
   linarith [hsplit, htail2]
 
-/-- **§4 exit: the Selberg bounding-sum lower bound** — discharges the `hG`
-hypothesis of `typical_density_le_of_boundingSum` with
-`c₄ = exp(-19/log 2)/2`. -/
+/-- **§4 exit: the Selberg bounding-sum lower bound** — the bound that the `hG` hypothesis of
+`typical_density_le_of_boundingSum` asks for, with `c₄ = exp(-19/log 2)/2`, at the gate
+`100·log Q ≤ log X` in place of `log Q ≤ √log X`. -/
 theorem densSieve_boundingSum_ge {P Q X : ℕ} (hP : 2 ≤ P) (hPQ : P ≤ Q)
     (hgate : 100 * Real.log Q ≤ Real.log X) :
     (Real.exp (-19 / Real.log 2) / 2) * (Real.log Q / Real.log P)

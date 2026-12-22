@@ -407,7 +407,7 @@ theorem m4_chiSummedFreeRow_of_doorAssembly_pool_zero'_L :
 
 
 /-- **THE DOOR BRIDGE AT ⟦R1⟧'s BRACKET, AT THE G-LEVER**
-(`m4MrowChiEnd'_le_a2Mrow'_L_gk`).  Re-derived, not weakened through `a2Mrow'_L_le_a2Mrow_gk`. -/
+(`m4MrowChiEnd'_le_a2Mrow'_L_gk`).  Re-derived, not weakened through `a2Mrow'_le_a2Mrow_gk`. -/
 theorem m4MrowChiEnd'_le_a2Mrow'_L_gk (K : ℕ) {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
     {Ct Cp X ε : ℝ}
     (hCp : 0 ≤ Cp) :

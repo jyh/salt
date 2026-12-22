@@ -16,7 +16,7 @@ import Salt.HardyLittlewood.Sharp
 # The DH balance capstone (`T-BAL`) — the mollified main-term balance
 
 This module assembles WP2's analytic-core balance, closing the shifted-detector
-repulsion `dh_repulsion` (contract at `DHRepulsion.lean:278`). The design is the
+repulsion `dh_repulsion_ordered` (contract at `DHRepulsion.lean:278`). The design is the
 JYH-ratified "T-BAL FREEZE" (`docs/exploration/s3-hb3-design.md`), the survivor
 of a 3-angle adversarial panel with the refuters' repairs applied.
 
@@ -36,7 +36,7 @@ recorded in `docs/blueprints/flags.md` (node `T-BAL`).
 
 ## Honesty (HB-ENGINE, R4)
 
-NO twin claim. `dh_repulsion` is one input to WP2, itself gated behind R4
+NO twin claim. `dh_repulsion_ordered` is one input to WP2, itself gated behind R4
 (beyond-level-½ / Kloosterman — the documented death rung).
 -/
 

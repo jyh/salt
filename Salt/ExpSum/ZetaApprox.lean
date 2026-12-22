@@ -43,7 +43,7 @@ partial-sum bound `‖∑_{n≤N} n^{−s}‖ ≤ N^{1−σ}(1+log N)`; with `X 
 via the phase-sum power saving (`zeta_partial_growth`) does **not** improve the total at a fixed
 truncation — the honest refinement to a sub-`t^{1−σ}` bound in the *open* strip needs the global
 window coverage from a single `t`, the recorded residual **LITT-COVER** (the next rung).  The
-phase bridge `natCast_cpow_eq_rpow_mul_eR` is provided for that refinement.
+phase bridge that refinement needs (`n^{−it}` as a value of `eR`) is not declared in this file.
 
 ## Honesty
 

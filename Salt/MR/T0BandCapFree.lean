@@ -30,7 +30,7 @@ carried symbolically — `cfbC₁`).  The gate that pays for it is in-statement.
 
 ## The five stones
 
-* §1 `cfb_sup_of_center` / `cfb_sup_supplied_Y` — the per-frequency UNWEIGHTED sup.  No
+* §1 `cfb_sup_of_center` — the per-frequency UNWEIGHTED sup.  No
   `transfer_at_scale`, no `ballErr`, no `hMcap`: at `t₁ = t` the datum split
   (`BallSup.spolyA_datum_split`) already gives `‖A_t(m)‖ ≤ S₀·m + S₀·⌊X⌋₊ ≤ 2S₀·m`.
 * §2 `band_integral_of_sup_crude` — `∫_{−R}^{R} ‖dpolyA‖² ≤ 8R·S²` from the UNWEIGHTED sup

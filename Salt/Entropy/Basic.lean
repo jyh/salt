@@ -64,7 +64,7 @@ import Salt.Entropy.Mathlib.ConditionalProbability
 ## Main statements
 
 * `chain_rule`: $H[⟨X, Y⟩] = H[Y] + H[X | Y]$
-* `entropy_cond_le_entropy`: $H[X | Y] ≤ H[X]$. (Chain rule another way.)
+* `condEntropy_le_entropy`: $H[X | Y] ≤ H[X]$. (Chain rule another way.)
 * `entropy_triple_add_entropy_le` (Submodularity of entropy.) :
   $H[X, Y, Z] + H[Z] ≤ H[X, Z] + H[Y, Z]$.
 
@@ -121,8 +121,8 @@ lemma entropy_le_log_card [Fintype S] [MeasurableSingletonClass S]
 
 /-- If `X`, `Y` are `S`-valued and `T`-valued random variables, and `Y = f(X)` for
 some injection `f : S \to T`, then `H[Y] = H[X]`.
-One can also use `entropy_of_comp_eq_of_comp` as an alternative if verifying injectivity is fiddly.
-For the upper bound only, see `entropy_comp_le`. -/
+For kernels, `Kernel.entropy_of_map_eq_of_map` is an alternative if verifying injectivity is
+fiddly; for the upper bound only, see `Kernel.entropy_map_le`. -/
 lemma entropy_comp_of_injective [MeasurableSpace T] [Countable S] [MeasurableSingletonClass S]
     [MeasurableSingletonClass T]
     (μ : Measure Ω) (hX : Measurable X) (f : S → T) (hf : Function.Injective f) :

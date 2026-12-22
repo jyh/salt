@@ -34,7 +34,7 @@ the whole `1/ζ` apparatus transports with the single change `ζ(s) ⇝ L(s − 
 | Dirichlet series | `LSeries_moebius_eq_zeta_inv` | `LSeries_muChiTw_eq_LFunction_inv` | §2 HERE |
 | Riesz mean + Perron | `Salt.SW.mmu1_eq_integral` | `mmu1Chi_eq_integral` | §3 HERE |
 | `c`-line inverse bd | `norm_zeta_inv_cline_le` | `norm_muChiTw_LSeries_cline_le` | §4 HERE |
-| box non-vanishing | `zeta_zero_free_region` | `LFunction_no_zero_shifted_box` | §5 HERE |
+| box non-vanishing | `zeta_zero_free_region` | `LFunction_no_zero_in_shifted_box` | §5 HERE |
 | box EDGE bound | `zeta_inv_shallow` | — | **§7 RESIDUE** |
 | contour shift | `Salt.SW.mmu1_contour_shift` | mechanical mirror | §7 |
 | budget, de-smoothing | `mmu1_shift_decay` etc. | mechanical mirror | §7 (§6 arith) |

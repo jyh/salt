@@ -3190,13 +3190,13 @@ theorem halasz_primes_primal_raw :
 /-! ### A-3 absorption machinery (`D₃(5T+1)→D₄(T)`)
 
 The analytic core of the frozen-header repackaging: `log u ≤ u^ε/ε` (from
-`log_le_sub_one`) gives `(loglog)⁴ ≤ (16/5)⁴·(log)^{5/4}`, and with
+`Real.log_le_sub_one_of_pos`) gives `(loglog)⁴ ≤ (16/5)⁴·(log)^{5/4}`, and with
 `log(5T+1) ≤ 2 log T` the ratio bounds `D₃(5T+1) ≤ Cκ·D₄(T)` and
 `D₄(5T+1) ≤ K₂·(log T)²` follow — these price the exp-decay match and the
 `(log T)²` factor in the frozen `halasz_primes_pow`.  See the report for the
 remaining constant-assembly. -/
 
-/-- `log u ≤ u^ε / ε` for `u > 0`, `ε > 0` (apply `log_le_sub_one` to `u^ε`). -/
+/-- `log u ≤ u^ε / ε` for `u > 0`, `ε > 0` (apply `Real.log_le_sub_one_of_pos` to `u^ε`). -/
 lemma log_le_rpow_div {u ε : ℝ} (hu : 0 < u) (hε : 0 < ε) : Real.log u ≤ u ^ ε / ε := by
   have h := Real.log_le_sub_one_of_pos (Real.rpow_pos_of_pos hu ε)
   rw [Real.log_rpow hu] at h

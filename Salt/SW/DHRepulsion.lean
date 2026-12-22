@@ -45,7 +45,7 @@ smoothed Perron/Riesz kernel `(1-·)₊ = Re ∘ kern` (`Salt.SW.Kernel`).
   near-1 zero enumeration (`LFunction_zero_count_near_one`).
 * **M4 — the balance + inversion** (NAMED): floor `≤` |pole| + |errors| forces
   `L(1,χ) ≳ x^{−b(1−β)}/polylog`; `LFunction_one_re_le_mvt_sharp` converts to the
-  gap `1−β₀`; the target is `dh_repulsion` (the reversed Jutila-(1.10) shape).
+  gap `1−β₀`; the target is `dh_repulsion_ordered` (the reversed Jutila-(1.10) shape).
 
 ## Honesty / death map (HB-ENGINE, R4 — NO twin claim)
 
@@ -345,7 +345,7 @@ the clean residue for a direct `Re = 1 + 1/log x` estimate against the zero-damp
 
 ### Honesty (HB-ENGINE, R4)
 
-NO twin claim. `dh_repulsion` is one input to WP2 (the `L′/L`/Prachar + density + repulsion
+NO twin claim. `dh_repulsion_ordered` is one input to WP2 (the `L′/L`/Prachar + density + repulsion
 chain), itself gated behind R4 (beyond-level-½ / Kloosterman — the documented death rung).
 -/
 

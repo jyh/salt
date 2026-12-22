@@ -162,7 +162,7 @@ is the identification with `1/log y₂` that every corpus binder asks for. -/
 def eta2 (L : ℝ) : ℝ := L ^ (-((2 : ℝ) / 5))
 
 /-- **The R2 truncation height: `T*₂ = y₂·k^{η₂}`.**  `FarStar.Tstar`'s shape at the new pin.
-`Tstar2_eq_exp` evaluates it: `T*₂ = exp(L^{2/5} + L^{3/5})` at `L = log k`. -/
+`log_Tstar2_self` evaluates its log at `L = log k`: `log T*₂ = L^{2/5} + L^{3/5}`. -/
 def Tstar2 (k L : ℝ) : ℝ := ypin2 L * k ^ eta2 L
 
 /-- **The master gate `exp 32768`** (`L ≥ 2¹⁵`), chosen so that `L^{1/5} ≥ 8`,

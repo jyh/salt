@@ -56,7 +56,7 @@ full and sorry-free:
    `1/kr` and `2/kr`) and the `S₂`-dominant hypothesis `J ≤ 4·S₂`, `J_k(x,kr)`
    is bounded by an `x`-free constant — exactly the R4 plug-in.
 3. **The true weaker forms** `pairEq_Ncount_le_JkI` (linear) and
-   `Ncount_le_card_sq` / `pairEq_Ncount_le_geomMean` (crude / CS ½-power).
+   `Ncount_le_card_sq` / `pairEq_Ncount_sq_le` (crude / CS ½-power).
 4. **The sharp negative verification** `crude_exp_ge_vmvtExp`: the crude/CS route's
    effective `x`-exponent `2kr−2` satisfies `2kr−2 ≥ E(k,r)` for all `k ≥ 2`, so
    it is on the wrong side of the target — the CS fallback **does not** close R4 at

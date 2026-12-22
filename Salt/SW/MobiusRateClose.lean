@@ -26,7 +26,7 @@ from the `1/ζ` smoothed-Perron contour spine landed in `Salt/SW/MobiusRate.lean
    (`norm_zeta_inv_cline_le`, the Dirichlet-series bound — this eliminates the log⁷ tail-integral
    friction: on the c-line the bound is a CONSTANT in `t`, exactly like the ψ case).
 
-2. **BUDGET** (`E_shape_bound_mmu`, `mmuRate_smoothed`). Parameters `L := log x`, `s := L^{1/10}`,
+2. **BUDGET** (`mmu1_shift_decay`, `mmuRate_smoothed`). Parameters `L := log x`, `s := L^{1/10}`,
    `T := e^s = exp((log x)^{1/10})`, `σ₀ := 1 − c₄/log⁹(T+2)`, discharged against `zeta_inv_shallow`
    (edge bound) and `zeta_zero_free_region` (box non-vanishing). The saving is
    `x^{σ₀−1} = e^{−c₄·L/log⁹(T+2)} ≤ e^{−(c₄/512)·L^{1/10}}` since `log(T+2) ≤ 2s` ⇒

@@ -342,7 +342,7 @@ corpus `ζ`/`L` growth bounds are each `O(|t|)`, product `O(|t|²)`, and the ker
 truncation (staying FINITE, catch #61), mirroring `DHClose.LFunction_one_re_ge_partial` in the
 SHIFTED frame: bound `‖D_ρ − residue‖` via `norm_LFunction_sub_partial_le_strip` at the single
 frame, optimizing `N ≍ x`. This yields `Λ ≍ x^{−b(1−ρ.re)}/polylog ≤ (L(1,χ)).re`; then
-`dh_repulsion_of_LFunction_one_lower` (M4, LANDED) inverts to the `dh_repulsion` target with
+`dh_repulsion_of_LFunction_one_lower` (M4, LANDED) inverts to the `dh_repulsion_ordered` target with
 `x = (q(|ρ.im|+2))^{b'}`. Rung 3 is the genuine multi-session crux.
 
 ### Honesty (HB-ENGINE, R4 — NO twin claim)

@@ -56,7 +56,7 @@ law survives the join, so the pinned base is a legal flat base.
 
 ⟦§3 — THE REGISTER, AND WHY IT IS THE NEXT WALL⟧  Pinning at `flatWitFloor`
 costs the S15 register: it reads `λ₋ ≤ 277.2589` (`s15WitFloor2_loglog_le`) and
-the flat base has `λ₋ ≥ 3.2·A`.  `flat_base_breaks_s15_window` is that collision,
+the flat base has `λ₋ ≥ 3.2·A`.  `flat_base_in_s15_window` is that comparison,
 in one line.  So `S15Sel''_gk` cannot be PRODUCED on the flat road at the landed
 frame constants; it is CARRIED by the flat terminal instead, and named.
 

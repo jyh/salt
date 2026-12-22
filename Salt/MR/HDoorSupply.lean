@@ -41,8 +41,8 @@ Write `Λ := loglog H` and `L := log h`.  The five rows carry, on `log q`, the c
 At the family's own floor `Λ ≥ 1` (from `hH : exp 1 ≤ log H`) the `h = 2` instance spends
 `164·log 2 = 113.68` against `28 + 4·log 19 + 84 = 123.78` — **it fits by ×1.09, and that
 margin is DISCLOSED, not comfortable.**  `pieceFloor_vt_threshold_h` carries the budget as an
-explicit hypothesis so the family is honest about it; `pieceFloor_vt_threshold_two` discharges
-it at `h = 2` from `hH` alone, so the `h = 2` lane needs no hypothesis the landed lane lacks.
+explicit hypothesis; at `h = 2`, `pieceFloor_vt_threshold_of_loglog_rated_two` discharges it
+from `hH` alone, so the `h = 2` lane needs no hypothesis the landed lane lacks.
 
 ⛔ **THE TWO-SITE WARNING.**  `SocketBaseL` carries the cap TWICE, moving OPPOSITE WAYS: the
 fifth conjunct `q ≤ arcDen 12 H` (inflation STRENGTHENS the demand) and the eleventh
@@ -445,7 +445,7 @@ def SocketBaseLH (h : ℕ) (R : ChowlaRegime) (M H L q j A s : ℕ) : Prop :=
     (R.x : ℝ) ≤ 16 * (R.ω : ℝ) * ((h : ℝ) * arcDen 12 H) * (A : ℝ) ∧
     (A : ℝ) ≤ 2 * (R.x : ℝ) ∧ s ≤ L
 
-/-- ⭐ **THE SOCKET AT `h = 1` IS THE LANDED SOCKET** (`socketBaseL_of_socketBaseLH_one`) —
+/-- ⭐ **THE SOCKET AT `h = 1` IS THE LANDED SOCKET** (`socketBaseLH_one_iff`) —
 the anti-drift check.  A family that did not reduce to the landed object at `h = 1` would be a
 different definition wearing the same name; this is the one implication that must hold, and it
 does, in both directions. -/
@@ -1177,8 +1177,8 @@ theorem cofkL_logX_floor_h_b9 {R : ChowlaRegime} {h M H L q j A s : ℕ} (hh : 0
 /-- `cofkL_mu_floor_h` at `log h ≤ 9` (`cofkL_mu_floor_h_b9`) — NUMERAL-LIFT, and the conclusion's
 numeral moves with it: `log(10^6·h²) = 6·log 10 + 2·log h ≤ 6·2.311 + 18 = 31.866 ≤ 32`, so
 `log H₊ − 28 ↦ log H₊ − 32` (census band 3 row 8: no route keeps `−28` at cap 9, slack `0.134`).
-SUPPLIER-SWAP `cofkL_logX_floor_h_b9`.  ⚠️ Its consumer `cofkR_cofactorSupply_L_gk_rated_h`
-re-spends the `28` at three sites; that twin is a later layer's, not this one's. -/
+SUPPLIER-SWAP `cofkL_logX_floor_h_b9`.  Its consumer `cofkR_cofactorSupply_L_gk_rated_h_b9`
+(`V7RatedH`) spends the `32` where the cap-7 page spent the `28`. -/
 theorem cofkL_mu_floor_h_b9 {R : ChowlaRegime} {h M H L q j A s : ℕ} (hh : 0 < h)
     (hh9 : Real.log h ≤ 9)
     (hb : SocketBaseLH h R M H L q j A s)

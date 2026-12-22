@@ -13,7 +13,7 @@ import Salt.MR.MultShiu
 The three opening stones of the TERMINAL ASSEMBLY FREEZE, PART 1
 (`docs/exploration/terminal-assembly-freeze.md`):
 
-* **H-0** `seam_carrier_audit` — the exact relation between the seam coefficient
+* **H-0** `seam_carrier_factorization` — the exact relation between the seam coefficient
   `seamCoeff f (windowIndicator y (X/y)) t₀` (`= fgJ f t₀ y (X/y)`) and the
   `g`-built four-factor carriers (`𝒮 = smoothSeries`, `𝓛 = largeSeries`).  The
   audit isolates *what is TRUE unconditionally* (the LARGE carrier
@@ -64,7 +64,7 @@ open Complex MeasureTheory Set
 open scoped BigOperators LSeries.notation
 open ArithmeticFunction
 
-/-! ## H-0 — `seam_carrier_audit`
+/-! ## H-0 — `seam_carrier_factorization`
 
 The seam coefficient `seamCoeff f (windowIndicator y Y) t₀` is, by definition, the
 concrete GHS window decomposition `fgJ f t₀ y Y` (`HalaszSeam`).  The audit derives
@@ -1727,7 +1727,7 @@ theorem endpoint_reconciliation_full (g : ℕ → ℂ) (t₀ y : ℝ) :
   · rw [seamCoeff, if_neg hN, ellLin_twist g (-(t₀ : ℂ) * I) N]
     simp
 
-/-! ## V5-6 — the E-budget assembly (`hfactor_discharged` + `prop21_unconditional`)
+/-! ## V5-6 — the E-budget assembly (`prop21_unconditional`)
 
 The three residual hat-sums — the `η`-endpoint (MS-A shape), the `2η`-endpoint `α`-integral
 (MS-B shape), and the ramp `rampTerm` (hsliver) — are dominated termwise (`hatK ∈ [0,1]`) and

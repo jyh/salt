@@ -827,7 +827,7 @@ list (`S16FlatTerminalLinearLH` §5) substituted for the `h = 1` one.
 
 ⭐ **`S13BandGate'_L_gk` DISSOLVES RATHER THAN PORTING.**  At `h = 1` the band register is
 assembled into that structure (whose field ⟦4⟧ is socket-quantified) and handed to
-`doorBandBase_family'_L_gk`.  Wave P's `doorBandBase_family'H_L_gk` takes the four components
+`doorBandBase_family'_L_gk`.  Wave P's `doorBandBase_family'H_L_gk_b9` takes the four components
 directly, so the `h` lane never builds the structure — one socket-framed object that the row
 table would have priced as a port costs nothing at all.
 
@@ -2043,7 +2043,7 @@ Everything this hop needs at `h` was landed by an earlier wave: the conditional 
 crossing supplier is H2c's `s15_crossing_supplied_LH_gk_ceiling`, the witness floor is H2a's
 `flat_witFloor_eq_designBase_h`, the selector is H1's shift-scaled
 `s15_sel''_L_gk_witness_flat_bumped_win_h` at `c := h`, and the block floor is wave P's
-`s15_block_at_socketH_L_gk`.  ⭐ **The `ε`-floor the selector asks for is `1/(2^9·h) ≤ R.eps`,
+`s15_block_at_socketH_L_gk_b9`.  ⭐ **The `ε`-floor the selector asks for is `1/(2^9·h) ≤ R.eps`,
 and the head pins `ε = 1/(500·h)` — so the shift cancels and the margin is the landed
 `500 < 512`, unchanged at every `h`.**  That is the whole reason H1 threaded a scale `c` through
 the selector layer instead of building four `h`-twins.
@@ -2141,7 +2141,7 @@ theorem logChowla2_witnessed_scale_flat_L_v2_uniform_win_ceiling_h (h : ℕ) (hh
 
 Hop 5 asks the crossing supplier for `T₀ ≤ exp(√H₋/2)` **inside** the `∀ R`, where H2c's LH chain
 exports the flat `T₀ ≤ exp(exp 100)` outside it.  ⭐ **H2c already landed the only piece that is
-not bookkeeping** — `capfloor_T0_Tann_sharp_LH` — so the three names here are that chain with one
+not bookkeeping** — `capfloor_T0_Tann_sharp_LH_b9` — so the three names here are that chain with one
 discharger swapped and one binder moved.  Bodies otherwise verbatim (until 2026-09-28: family 19
 of the XY debt lane re-pointed six of the assembler's seven supplier calls to cap-9 twins, one
 `have` added; the capfloor bundle's call stays at the cap 7; 2026-09-28: family 20 re-pointed six of

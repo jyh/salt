@@ -234,7 +234,7 @@ kernel's `O(|t|⁻²)` only cancels it. Hence:
   only the edge-vanishing needs the subconvexity/truncation input above.
 * **M4** is DONE modulo the `L(1,χ)` lower bound `Λ` that the closed `J`-balance produces:
   feed `dh_repulsion_of_LFunction_one_lower` with `Λ ≍ x^{−b(1−ρ.re)}/polylog` and tune
-  `x = (q(|ρ.im|+2))^{b'}` to reach the `dh_repulsion` target shape.
+  `x = (q(|ρ.im|+2))^{b'}` to reach the `dh_repulsion_ordered` target shape.
 
 RECOMMENDED next attempt: route (b) (finite-`N` truncation) — it stays inside the corpus (no
 new subconvexity), and the truncation error is already the landed
@@ -243,7 +243,7 @@ place of the (unbuilt) subconvexity. This was the honest multi-session bulk that
 
 ### Honesty (HB-ENGINE, R4)
 
-NO twin claim. `dh_repulsion` is one input to WP2, itself gated behind R4 (beyond-level-½ /
+NO twin claim. `dh_repulsion_ordered` is one input to WP2, itself gated behind R4 (beyond-level-½ /
 Kloosterman — the documented death rung). -/
 
 end Salt.SW

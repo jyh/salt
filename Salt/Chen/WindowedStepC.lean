@@ -236,7 +236,7 @@ theorem hlevel_wpc_lower (s : BoundingSieve) (zTop D : ℕ) (ε K : ℝ) (cf ch 
       n hn1 s zTop 2 D (Or.inr rfl) hpar hD hzTop hguard hnu hlow
     simpa [fseqBound'] using h
 
-/-! ## Part D — the conditioned keystones `bjs_theorem6_windowed_c` -/
+/-! ## Part D — the conditioned keystones `bjs_theorem6_windowed_c_upper`/`_lower` -/
 
 /-- **BJS Theorem 6 (5), windowed, PARAMETRIC & CONDITIONED (upper) — KEYSTONE.**  As
 `bjs_theorem6_windowed_p_upper` but with the conditioned contract `hstepW : StepHypWPC`.  The

@@ -32,9 +32,9 @@ the Plancherel bilinear form at a Lorentzian width `a` FREE of `c`.
 2. `widthA_plancherel` — **KEYSTONE**: the width-decoupled Plancherel identity.
 3. `band_second_moment` — the dyadic band second moment via Lorentzian domination.
 4. `offdiag_widthA_eval` — **KEYSTONE**: the width-`a` off-diagonal window sum.
-5. `head_band_sum` — the dyadic head assembly (`C·L·amplitude`).
+5. `head_second_moment_grade` — the head second moment, at the one width `T₀` and `c ≥ 1`.
 6. `tail_band_sum` — the tail (RAMP-TAIL's simple route: the exact cancellation).
-7. `crossKer_head_tail_grade` — the composite `crossKer ≤ (X+h)^{…}·C·L`.
+7. `crossKer_head_tail_grade` — `crossKer ≤ Hbound + tail`; `crossKer_grade_final` closes it.
 8. (`ysqrtL_coda`) — the `y = √L` corner concession (`a ≤ n^{1/8}`), flagged only.
 
 The named residual (stone 8): the `y = √L` extreme corner needs `a ≤ n^{1/8}` for the
@@ -235,7 +235,7 @@ regardless of the `a`-vs-`c` gap: for `m ≤ n` the width-`a` off-diagonal facto
 
 **RESIDUAL — the sharp `C·L/a` decay (the design's route A′).**  The `a`-independent
 single-mass bound below incurs a `log log X` deficit when summed over the `Θ(log √L)` dyadic
-bands of the head (`head_band_sum`): the band count multiplies the constant `M₁ ≍ L`, giving
+bands of the head (stone 5's plan): the band count multiplies the constant `M₁ ≍ L`, giving
 `C·L·log log X`, not `C·L`.  The design's constant grade needs the SHARP `∑ ≤ diagonal + C·L/a`
 — the off-diagonal part decaying like `1/a` via the short-interval grain
 (`shortInterval_vonMangoldt_le`, `Σ_{m∈band}Λ(m) ≤ C·(band length) ≍ C·n/a`), whose regime
@@ -243,7 +243,7 @@ hypothesis `a ≤ n^{1/8}` is the named `y = √L` corner concession (stone 8). 
 + geometric assembly (the ANALYTIC CORE) is now LANDED as `offdiag_widthA_sharp` below,
 CONDITIONAL on the per-band `Λ`-mass datum `hband`; discharging `hband` from
 `shortInterval_vonMangoldt_le` (with the regime threading + the out-of-regime Chebyshev
-concession) is the remaining research ledge — FLAGGED, not forced, per iron rule 1 / SF-EXIT
+concession) was the remaining research ledge, landed below under a y-gate as `hband_discharge`
 (the exact recipe is in the module-tail residual note).  The crude form here is the honest
 keystone: the width-`a` off-diagonal sum IS controlled by the single mass. -/
 
@@ -412,7 +412,7 @@ theorem offdiag_widthA_eval {F : Finset ℕ} {b : ℕ → ℂ} {c a : ℝ} (hc :
 /-! ## Stone 4-sharp — the width-`a` off-diagonal with the `1/a` decay (`offdiag_widthA_sharp`)
 
 The crude `offdiag_widthA_eval` bounds the width-`a` off-diagonal by an `a`-independent multiple
-of the single window mass; summed over the `Θ(log √L)` dyadic head bands (`head_band_sum`), the
+of the single window mass; summed over the `Θ(log √L)` dyadic head bands (stone 5's plan), the
 band count multiplies the constant, giving the `log log X` deficit.  The sharp form recovers the
 `1/a` decay by KEEPING the `e^{−a·|log m − log n|}` grain per `e`-fold band.
 
@@ -727,7 +727,7 @@ theorem band_second_moment (F : Finset ℕ) (b : ℕ → ℂ) {c a : ℝ} (ha : 
 
 The `crossKer` `t`-integral splits additively at `T₀ := 2(X+h)/h` (the branch crossover of
 `hat_mellin_bound`, `√L`-grade at the pin): the head `|t − t₀| ≤ T₀` (branch-1's `1/|s|`
-weight, `head_band_sum`) and the tail `|t − t₀| > T₀` (branch-2's `1/|s|²` weight, whose
+weight, `head_integral_discharged`) and the tail `|t − t₀| > T₀` (branch-2's `1/|s|²` weight, whose
 tail mass cancels the ramp EXACTLY, `tail_band_sum`).  The integrand is nonneg, continuous
 and integrable (`crossKer_integrand_integrable`), so the split is exact. -/
 
@@ -898,13 +898,13 @@ theorem tail_band_sum {g : ℕ → ℂ} {X h y c₀ t₀ α β : ℝ}
     _ ≤ Mm * Mp * (2 * (X + h) ^ (c₀ - α - β)) :=
         mul_le_mul_of_nonneg_left (kernel_tail_mass hX hh hc) (by positivity)
 
-/-! ## Residual — the `hband` discharge, and stones 5 and 7
+/-! ## Residual, as it stood here — the `hband` discharge, and stones 5 and 7 (landed below)
 
 Landed: the tail page (`head_split_ledger` + `tail_band_sum`, ramp-free at `2(X+h)^{c₀−α−β}`),
 the width-`a` machinery (`widthA_plancherel` + `band_second_moment` + `offdiag_widthA_eval`),
 and — new here — the SHARP `1/a` off-diagonal **analytic core** `offdiag_widthA_sharp`
 (with `inner_sharp`, `geom_partial_le`, `inv_one_sub_exp_neg_le`), conditional on the per-band
-`Λ`-mass datum `hband`.  Three rungs remain, each with its exact blocker:
+`Λ`-mass datum `hband`.  Three rungs remained, each with its exact blocker:
 
 * **The `hband` discharge (stone 8, the `y = √L` concession).**  `offdiag_widthA_sharp`'s
   hypothesis `hband n k` is dischargeable from `shortInterval_vonMangoldt_le` (`Cb = 250`) as
@@ -920,10 +920,10 @@ and — new here — the SHARP `1/a` off-diagonal **analytic core** `offdiag_wid
   per band (no `1/a`), summing to the `Θ(log a) = Θ(log log X)` bounded concession — EMPTY once
   the window floor `y ≥ a^8` (the y-gate: no `n < a^8` in `F`).  So the fully-discharged sharp
   form is `off-diagonal ≤ 4·250/(a−c+1)·(mass) + Cconc·[∃ n ∈ F, n ≤ a^8]`.  Building the
-  regime split (the `√√√` threading + the additive concession restructure of `inner_sharp`) is
-  the last research ledge; FLAGGED per iron rule 1 / SF-EXIT, not forced.
+  regime split (the `√√√` threading + the additive concession restructure of `inner_sharp`) was
+  the last research ledge (since: `hband_discharge`, under the gate `2·a⁸ ≤ n`).
 
-* **Stone 5 (`head_band_sum`)** — the head `∫_{|t−t₀|≤T₀}` via `mixed_weight_cs` at the branch-1
+* **`head_second_moment_grade`** — the head `∫_{|t−t₀|≤T₀}` via `mixed_weight_cs` at the branch-1
   weight `(X+h)^{c'}·2/√(c'²+τ²)`, evaluated by the dyadic band decomposition (`τ ~ 2^j`,
   `1/√(c'²+τ²) ≤ 2^{−j}`, `j ≤ J ≍ log₂ T₀`), `band_second_moment` + `widthA_plancherel` per
   band (`a = 2^{j+1}`), the diagonal `Σ_n ‖b_n‖²/n^{2c}`, and `offdiag_widthA_sharp` for the
@@ -933,7 +933,7 @@ and — new here — the SHARP `1/a` off-diagonal **analytic core** `offdiag_wid
   = O(L)` (the geometric `∑ 2^{−j}`), while `∑_j 4π·diagonal = (J+1)·4π·diagonal` — the band
   count multiplies ONLY the diagonal floor `Σ_n ‖b_n‖²/n^{2c}` (the design's `log y/y`-grade
   datum, small for the window `n > y`).  Exit: `∫_{|τ|≤T₀} ‖P‖²/|s| ≤ C·L·mass + (J+1)·diagonal
-  + concession`.  Blocked on the `hband` discharge (else the crude `offdiag_widthA_eval` leaves
+  + concession`.  Was blocked on the `hband` discharge (else the crude `offdiag_widthA_eval` leaves
   `O(J·L) = O(L·log log X)`).
 
 * **Stone 7 (`crossKer_head_tail_grade`)** — the composite `crossKer ≤ (X+h)^{c₀−α−β}·C·L`
@@ -942,7 +942,7 @@ and — new here — the SHARP `1/a` off-diagonal **analytic core** `offdiag_wid
   (`hatKernel_branch1`, weight `w = (X+h)^{c'}·2/√(c'²+τ²)`, the two legs `c₀∓β`), and
   `tail_band_sum`.  The low leg `c₀−β < 1` needs the `c ≥ 1` hypothesis of the sharp/crude
   off-diagonal relaxed (the assembly's shift step, per the landed `offdiag_window_eval` note).
-  Blocked on stone 5.
+  Was blocked on stone 5.
 
 Stone 8 (`ysqrtL_coda`) remains a flag — the `siegelWalfisz` PNT-lift alternative to the
 concession is named as future work, not built. -/
@@ -1342,14 +1342,14 @@ second moment to `C·mass` (off-diagonal, the `1/(a−c+1)` decay from `offdiag_
 the tiny window diagonal — NO `√L` ramp.  So `crossKer α β ≤ Hbound + (masses)·2(X+h)^{c₀−α−β}`,
 the ramp-free grade.
 
-**The head socket `Hbound` is the last plumbing** (the honest residual, FLAGGED per iron rule 4):
-its discharge threads (i) `mixed_weight_cs` on the RESTRICTED band `|τ| ≤ T₀` (the `L²` sockets
+**The head socket `Hbound` was the last plumbing** (since: `head_integral_discharged`, by masses):
+the plan here threads (i) `mixed_weight_cs` on the RESTRICTED band `|τ| ≤ T₀` (the `L²` sockets
 `k4Poly_sqInt` on the head-indicator-restricted legs — the measure-theoretic plumbing), (ii) the
 change of variables `t ↦ t−t₀`, and (iii) `head_second_moment_grade` at the two lines `c₀∓β`.
 The LOW leg `c₀−β < 1` (for `β > 1/L`) violates `head_second_moment_grade`'s / `offdiag_widthA_
 final`'s `1 ≤ c` — the named `c ≥ 1`-relaxation route (a monotonicity shift `‖b_n‖/n^{c₀−β} ≤
 ‖b_n‖/n^{max(c₀−β,1)}·(X/y)^{(1−c₀+β)₊}` on the window `n < X/y`, absorbing the excess into the
-`(X/y)^{2β}` the S-ladder already carries).  Building that restricted-CS + low-leg shift is the
+`(X/y)^{2β}` the S-ladder already carries).  Building that restricted-CS + low-leg shift was the
 terminal assembly's remaining ledge; the τ-split composition and the ramp-free tail stand here. -/
 /-- `crossKer g X h y c₀ t₀ α β` is at most a carried head bound `Hbound` plus the tail product
 of the two window masses times `2 * (X + h) ^ (c₀ - α - β)`: `head_split_ledger`, then `hhead`

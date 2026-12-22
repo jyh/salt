@@ -30,9 +30,9 @@ is what downstream `dyadicBoundary_card_le_three` needs).  The `O(log N)` annuli
 * **Part D — `gold_hBlockW_of_window_prices`**: the per-block assembly (Part D mirror).
 * **Part E — `gold_hNum_at_opW`**: the box pricing — `goldBoxHonestDisc_le_annulus_sum` +
   per-annulus `box_disc_three_way`; output is the `Σ_k Σ_i Price k i` double sum (the one log).
-* **Part F — the band close**: `gold_bandDiscW_le_three_pieces` (crude) /
-  `gold_bandDiscW_le_three_pieces_diag` (honest, for G-PDIAG's `PloW_honest`) + the
-  `gold_PloW_discharge` crude supplier.
+* **Part F — the band close**: `gold_bandDiscW_le_three_pieces_diag` (honest, for G-PDIAG's
+  `PloW_honest`); the crude triangle and the crude supplier `gold_PloW_discharge` are not built
+  (Part F's design note).
 * **Part G — `gold_PloW_sym_of_box_disc` / `gold_PloW_low_of_box_disc`**: the sym/low rectangle
   prices via `BandIdent.goldBandSymRectDisc_le_annulus_sum` / `…goldBandLowDisc_le_annulus_sum` +
   per-annulus `box_disc_three_way`.
@@ -202,7 +202,7 @@ open Classical in
 per-block honest-discrepancy `L¹`-over-`d` sum is bounded by the high-piece prices `Phi` plus the
 named band budget `Plo`.  Each piece box `(0, N/2+1)` splits at `c k = min(z·pieceN k+1, N/2+1)`
 into the ordering-clear sub-box (priced by `gold_hNum_at_opW`, Part E) and the band sub-box (priced
-by `gold_PloW_discharge`, Part F).  Output = the exact per-block shape
+by the hypothesis `hLow`).  Output = the exact per-block shape
 `gold_hBVblocksW_of_generalBV`'s `hHD` consumes blockwise. -/
 theorem gold_hBlockW_of_window_prices (N z y : ℕ) (ε₀ : ℝ) (Q a Ps : ℕ) (bound : ℝ) (j : ℕ)
     (Phi : ℕ → ℝ) (Plo : ℝ)

@@ -43,7 +43,7 @@ HB's step 1 is `log F = ∑_{n ≥ z} χ(n)Λ(n)/(n log n) + O(z^{−1/2})`.  Th
 
 * §2 (product side): `|−log(1 − x) − x| ≤ 2x²` at `|x| ≤ 1/2` (mathlib's
   `Real.abs_log_sub_add_sum_range_le` at `n = 1`), giving
-  `|hbEulerLog χ z Y − ∑_{z<p≤Y} χ(p)/p| ≤ 2/⌊z⌋` (`hbEulerLog_sub_primeSum_le`);
+  `|hbEulerLog χ z Y − ∑_{z<p≤Y} χ(p)/p| ≤ 2/⌊z⌋` (`hbEulerLog_sub_primeSum_termwise`);
 * §3 (`Λ`-side): `(logChiSum χ z Y).re − ∑_{z<p≤Y} χ(p)/p` is bounded by the **prime-power
   defect** `ppDefect z Y = ∑_{z<n≤Y, n not prime} Λ(n)/(n log n)`;
 * §6 evaluates it: `ppDefect z Y ≤ 10/√⌊z⌋` (`ppDefect_le`), by Abel summation at the weight

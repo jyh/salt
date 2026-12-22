@@ -300,7 +300,7 @@ theorem rectBI_zeta_LFunction_kernel {N : ℕ} [NeZero N] {χ : DirichletCharact
 
 M3-1 (LANDED above) supplies the pole side of the DH balance: the residue theorems
 `rectBI_zeta_mul` / `rectBI_zeta_shift_mul` and the concrete `L(1,χ)`-term
-`rectBI_zeta_LFunction_kernel`. What remained for `dh_repulsion` (the target in
+`rectBI_zeta_LFunction_kernel`. What remained for `dh_repulsion_ordered` (the target in
 `DHRepulsion.lean`'s closing docstring; since: `dh_repulsion_ordered`, `TBalR8.lean`):
 
 ### M3-3 — the shifted-line bound `J` (the bulk; NAMED)
@@ -337,7 +337,7 @@ From `|D_ρ| ≤ |residue| + |J|` and the reverse-triangle floor (`dhDetector_fl
 
 ### Honesty (HB-ENGINE, R4)
 
-NO twin claim. `dh_repulsion` is one input to WP2, itself gated behind R4 (beyond-level-½ /
+NO twin claim. `dh_repulsion_ordered` is one input to WP2, itself gated behind R4 (beyond-level-½ /
 Kloosterman — the documented death rung).
 -/
 

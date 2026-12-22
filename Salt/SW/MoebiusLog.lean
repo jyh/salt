@@ -10,7 +10,7 @@ import Salt.SW.GrahamWeights
 /-!
 # The log-weighted Möbius constant and the sharp Barban–Vehov cancellation
 
-This module lands two targets feeding the `dh_repulsion` mollifier input:
+This module lands two targets feeding the `dh_repulsion_ordered` mollifier input:
 
 1. `abs_sum_moebius_div_mul_log_le` — the `O(1)` bound on the log-weighted Möbius sum
    `∃ C > 0, ∀ z ≥ 1, |Σ_{d≤z} (μ(d)/d)·log d| ≤ C`. (Classically the sum → −1;
@@ -330,7 +330,7 @@ private theorem grahamTheta_div_eq {z : ℕ} (hz : 3 ≤ z) :
 
 /-- **The sharp Barban–Vehov value bound.** `∃ C > 0, ∀ z ≥ 3, |Σ_{d≤z} θ_d/d| ≤ C / log z`.
 The `1/log z` gain over `abs_sum_grahamTheta_div_le`'s crude `≤ 1 + log z`; the mollifier input
-to the `dh_repulsion` chain. Combines `abs_mwWeighted_le_div_log` and target 1. -/
+to the `dh_repulsion_ordered` chain. Combines `abs_mwWeighted_le_div_log` and target 1. -/
 theorem abs_sum_grahamTheta_div_le_inv_log :
     ∃ C, 0 < C ∧ ∀ z : ℕ, 3 ≤ z →
       |∑ d ∈ Finset.Icc 1 z, grahamTheta z d / (d : ℝ)| ≤ C / Real.log z := by

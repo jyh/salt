@@ -29,7 +29,7 @@ slack term — every factor EXPLICIT in `mrtUniformityXiL2AffW_of_set`.
 THE STATEMENT ACT (Fable tier, freeze §3): the affine door at TAO'S OWN RANGE —
 `MRTUniformityXiL2AffW`, quantified over `H` with `R.a ∣ H` and `R.a·R.Hlo ≤ H`.  F1-D2's
 `R.Hlo ≤ H` was copied from the `h`-door and is WIDER than the affine windows (which start at
-`a·Hlo`, `Regime.lean:38`); and the affine arc bridge (`StridePairReceipt.nearRatTight_of_bigXiAff`)
+`a·Hlo`, `Regime.lean:38`); and the affine arc bridge (`nearRatTight_of_bigXiAffArcTight`)
 needs the `1/H` grid to carry `(b+h)η/a` EXACTLY, which is `a ∣ H` (Tao textdump:1296-1300,
 "H ≡ 0 (mod a)").  F1-D2 is untouched (iron rule 1); the wide door implies the windowed one
 (`mrtUniformityXiL2AffW_of_aff`), and the seam is cloned at the new range
@@ -464,8 +464,8 @@ freeze §2 price; no number moves.)  Route: `Finset.sum_le_sum_of_subset_of_nonn
 inclusion (`Finset.mem_image`, `Finset.mem_Ioc`; the inequality `a * x' / ω < a * (q + 1)` by
 `Nat.div_lt_iff_lt_mul` at `0 < ω` — case-split `rcases Nat.eq_zero_or_pos ω`, at `ω = 0` both
 Nat floors are `0` and the image sits in `Ioc 0 (a·x')` — then `Nat.lt_of_div_lt_div`-free
-arithmetic: `a * x' < a * (q+1) * ω` from `x' < (q+1)·ω`, `Nat.lt_div_add_one_mul_self`… or
-`Nat.div_add_mod x' ω` + `Nat.mod_lt` + `nlinarith`), then `le_add_of_nonneg_right` with
+arithmetic: `a * x' < a * (q+1) * ω` from `x' < (q+1)·ω`, itself from
+`Nat.lt_succ_self` by `Nat.div_lt_iff_lt_mul`), then `le_add_of_nonneg_right` with
 `0 ≤ M/(…)` from `0 ≤ M` (`le_trans (hf0 0) (hfM 0)`) and a positive denominator.  At `a = 1`
 the image is the window. -/
 theorem sum_window_image_le (a x' ω : ℕ) (ha : 0 < a) (f : ℕ → ℝ) (M : ℝ)

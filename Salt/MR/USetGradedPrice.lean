@@ -66,7 +66,7 @@ divergence.  **The `q = 1/2` alternative is NOT available: carrying
   included), `gradeCR2` and `Rbd34loc_grade_priced` — `R̄₃₄ ≤ C_R₂·(log X)^{−ρ₂₉₃}` with
   `C_R₂` EXPLICIT.
 * **§3 (P-3)** `thinBundleG_at_pin` — the graded thinness bundle at the §8.3 pin.
-* **§4 (P-4)** `hUG34_supplied`, `hUG34_priced` — the graded row with `hU` discharged at the
+* **§4 (P-4)** `hUG34_supplied`, `hUG34_fully_priced` — the graded row with `hU` discharged at the
   REPAIRED far arm and its balance priced.
 
 Source pins (D5): MR arXiv **v4** (`1501.04585v4`) §8.3 pp. 27–29;

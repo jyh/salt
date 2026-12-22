@@ -9555,7 +9555,7 @@ proof extracts is **not extracted here at all**.
 at gate 10a: `m4BclGraded_le_of_fits` bounds the graded block by `2·(m4Cmax H · Fan H)`, in which
 `Ftr` does not occur, so the ceiling arithmetic is the landed one byte for byte.
 
-⭐ **`S13BandGate'_L_gk` DISSOLVES RATHER THAN PORTING** — wave P's `doorBandBase_family'H_L_gk`
+⭐ **`S13BandGate'_L_gk` DISSOLVES RATHER THAN PORTING** — wave P's `doorBandBase_family'H_L_gk_b9`
 takes the four components directly, so the `h` lane never builds that socket-quantified
 structure.
 
@@ -10484,8 +10484,8 @@ builder call of one; 2026-09-27: family 12 re-pointed a supplier call of another
 source's statement and body with ONLY the shift-cap raise `log h ≤ 7 ↦ ≤ 9` and the `_g12b` FORMs /
 receipt predicate (signatures diffed against their sources), every derived supplier replaced by its
 landed `_b9` / `_g12b` twin or `_14` rung (capstone, by weakening `≤ 9 ⇒ ≤ 14`), and no hypothesis
-added. Named numerals: the door-head mint `2 ^ 11 ↦ 2 ^ 12` at its five sites; `flat_conditional`'s
-`:556` wall `1096 ≤ exp 7 ↦ 8103 ≤ exp 9` (via `2.7182818283^9`) with `harm'`/`hgb'`/`hsum`/`hprod`
+added. Named numerals: the mint `2 ^ 11 ↦ 2 ^ 12`, five sites; in `flat_conditional_generic_h_g12b`,
+the wall `1096 ≤ exp 7 ↦ 8103 ≤ exp 9` (via `2.7182818283^9`) with `harm'`/`hgb'`/`hsum`/`hprod`
 at `− 9` against `xceil_arm_split_mul_h_b9`'s `+ 9`, and slot 3 at `+ 36`
 (`s13_g2_jfloor_of_MSelect'_L_gk_shift36`). Nothing here bears on twin primes. 6 obligations, 6
 landed. -/

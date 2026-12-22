@@ -94,8 +94,8 @@ lands the per-box thresholds honestly (`cutoff_BV_at_op`, the `M ≤ 2N` re-inde
 2. `cutoff_BV_at_op` — `general_BV_cutoff_unconditional` with the `herr_div` slot discharged via
    `DivisorBound.hdiv_discharge` (the operating relations `D ≤ √x`, `√x ≤ 4X`, `X·M ≤ x²`), the
    rest exposed as the structural operating-point bundle (item A / FLOOR).
-3. `cutoff_BV_at_piece` — item 2 re-indexed to the dyadic piece (`N := 2^k`), transporting the
-   price to `blockPrimeInd (pieceN k)`; the direct `hprice_hi`/`hprice_lo` supplier.
+3. `sum_norm_apDiscBilinCutoff_pieceN` — the piece transport: the price at `N := 2^k` is the
+   price at `blockPrimeInd (pieceN k)`; with item 2, the `hprice_hi`/`hprice_lo` supplier.
 -/
 
 namespace Salt.Chen

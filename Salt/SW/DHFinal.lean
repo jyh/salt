@@ -53,7 +53,7 @@ The floor (evaluation (A)) is landed. The CONTRADICTION shape (Benli §5) needs 
 evaluation (B) of `D_ρ` via the residue at `s = 1−ρ`, whose holomorphic factor carries
 `L(1,χ)·G(1−ρ)·x^{1−ρ}` — the `x^{−b(1−Re ρ)}` damping. Composed with the floor this forces
 `L(1,χ) ≳ x^{−b(1−Re ρ)}/polylog`, which `dh_repulsion_of_LFunction_one_lower` (M4) inverts to
-the `dh_repulsion` target (since: `TBalR8.lean`). TWO obstructions then blocked evaluation (B):
+the target `dh_repulsion_ordered` (since: `TBalR8.lean`). TWO obstructions blocked evaluation (B):
 
 1. **The shifted-line integral `J` does not converge** (inherited; `DHBalance.norm_dhIntegrand_le`
    note). The corpus's `ζ` and `L` growth are each `O(|t|)`, product `O(|t|²)`, and the kernel

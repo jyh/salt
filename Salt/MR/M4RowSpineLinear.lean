@@ -17,8 +17,8 @@ import Salt.MR.SocketFrame
 # `M4RowSpineLinear` — THE SECOND ROAD / ARITHMETIC PAGE / SPINE at the LINEAR door
 
 ⟦LADDER-L, lane G2, layer 3⟧  The last of the three G2 pages: the second road
-(`m4_second_road_L`, `_gk`, the tower), the arithmetic page's door exit
-(`m4_arith_door_exit_L`), the prime/zero row bases and the spine's endpoint interval.  Same
+(`m4_second_road_L`, `_gk`, the tower), the arithmetic page's gate 4
+(`m4_arith_gate4_L`), the prime/zero row bases and the spine's endpoint interval.  Same
 convention: `AdoorL M = 2^36·M`, `G`-slot untouched, landed body replayed, purely additive.
 -/
 

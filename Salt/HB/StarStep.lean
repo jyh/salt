@@ -42,7 +42,7 @@ truncates at small `χ(p) = −1` primes (correct for Lemma 1(a)'s `f* ≥ 0`), 
 honest exceptional set here is `{p ≥ z} ∪ {p < z : χ(p) ≠ −1}` — it *also* contains
 the small `χ(p) = +1` prime squares (e.g. `Λ*−Λ̃ (p²r) = +log r` for `p<z`, `χ(p)=1`,
 `r` prime).  Over `p ≥ z` the tail `Σ 1/p²` gives the paper's `x·z⁻¹` grade
-(`sq_dvd_count_le` + `excSum_ge_z_le`); the small `+1` squares are an `O(x)` residual
+(`sq_dvd_count_le` + `sq_recip_tail_le`); the small `+1` squares are an `O(x)` residual
 that the landed `Λ*` does not kill at this step — recovering the clean `z⁻¹` grade
 needs `Λ*`'s truncation widened to *all* small primes (a def change, flagged, not
 done here).  The assembled bound is therefore stated parametrically over the honest

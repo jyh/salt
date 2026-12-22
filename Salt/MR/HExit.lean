@@ -36,7 +36,7 @@ the hat support `N ≤ X+h`:
   supported on `j > X` (`window_pair_untrunc`) and `w · j ≤ X+h < 2X` forces the
   spectator index `w = 1` (`W 1 = 1`).  So `D(N) = D₂(N)`, the pure window-pair
   difference `(Λ_ℓ⍟Λ_ℓ − winCoeff⍟winCoeff)(N)`.
-* **Squeeze support** (`sliver_termwise_le` + `refold`): a nonzero window-pair
+* **Squeeze support** (`defect_partner_in_squeeze`): a nonzero window-pair
   difference at `k·l ∈ (X, X+h]` forces `k` or `l` into the squeeze
   `(⌊y⌋, ⌊y+y·h/X⌋]`; its partner then lands in `(⌊X/·⌋, ⌊(X+h)/·⌋]` — exactly the
   `rampSliverMass` index structure.

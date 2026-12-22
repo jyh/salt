@@ -201,7 +201,7 @@ theorem integral_abelPhi_Ioi_one : ∫ t in Set.Ioi (1 : ℝ), abelPhi t = 0 := 
 /-! ## The sharp rate `|Mw(n)| ≤ C / log n` -/
 
 /-- **The quantitative weighted-Möbius rate.** `∃ C > 0, ∀ n ≥ 3, |Mw(n)| ≤ C / log n`. The
-input to the sharp Barban–Vehov cancellation (feeding the `dh_repulsion` chain). Route: the
+input to the sharp Barban–Vehov cancellation (feeding the `dh_repulsion_ordered` chain). Route: the
 finite Abel identity `Mw(n) = M_μ(n)/n − ∫_{Ioc 1 n} φ`, the improper `∫_{Ioi 1} φ = 0`, and
 `mmuRate` at `A = 2` giving `∫_{Ioi n} |φ| ≤ 4C₂/log n`. -/
 theorem abs_mwWeighted_le_div_log :

@@ -44,7 +44,7 @@ Split on `w := c·L^(-3/4)·ℓ^(-4)` (the region cut, matching the frozen `ℓ^
   series (`Re > 1`) and the pole.** It is the freeze's `log(1/w)` term, and it lives
   entirely on the real axis (the correction to the freeze's transport framing).
 
-* **Block B (`d' < w`) — the remaining gap.**  Bridge from `d' = w` (where Block A
+* **Block B (`d' < w`) — landed second.**  Bridge from `d' = w` (where Block A
   gives the floor `w/32`) down to `d' ∈ [0, w)` at cost `O(1)`: it suffices to show
   `|log‖ζ((1+d')+it)‖ − log‖ζ((1+w)+it)‖| ≤ C` for a constant `C`, i.e.
   `∫_{1+d'}^{1+w} |Re(ζ'/ζ)(u+it)| du ≤ C`. On `[1, 1+w]` the naive Dirichlet bound
@@ -53,9 +53,9 @@ Split on `w := c·L^(-3/4)·ℓ^(-4)` (the region cut, matching the frozen `ℓ^
   (`V` the normalized-Landau numeric), and length `w = η/ℓ` gives `∫ ≤ C_L·ℓ/η·w =
   C_L = O(1)`.  This is the hard `~400–600` line zero-counting block; see below.
 
-## Block B — the remaining sub-lemmas (exact statements + sources)
+## Block B — its sub-lemmas (statements + sources; landed below)
 
-1. `zeta_near_re_logDeriv_abs_le` :  for `1 ≤ u ≤ 1+w`, `T₀ ≤ |t|`,
+1. `zeta_near_logDeriv_bound` :  for `1 ≤ u ≤ 1+w`, `T₀ ≤ |t|`,
    `|Re(logDeriv ζ (u+it))| ≤ C_L·ℓ/η`.  Build from `entire_norm_logDeriv_sub_sum_scaled`
    (`Salt.Vk.Landau`) applied to the NORMALIZED `F = Zc/Zc(c)` (so `M₀` is the RATIO
    `sup‖Zc‖/‖Zc(c)‖`, giving `log(4M₀) ~ ℓ`, NOT `~ L`), plus `Σ_ρ m_ρ ≤ log(4M₀)/log(R/r)`
@@ -64,7 +64,7 @@ Split on `w := c·L^(-3/4)·ℓ^(-4)` (the region cut, matching the frozen `ℓ^
 2. `zeta_near_bridge` :  `|log‖ζ((1+d')+it)‖ − log‖ζ((1+w)+it)‖| ≤ C_L`.  The FTC /
    monotone-modulus integral of (1) over `[1+d', 1+w]` (length `≤ w`) via
    `hasDerivAt_log_norm_zeta` (green, below) + `intervalIntegral.norm_integral_le_of_norm_le`.
-3. `pow_cut_shape` + assembly :  `w = c·L^(-3/4)·ℓ^(-4)`, `T₁ := T₀+1`; combine Block A
+3. the cut + the assembly :  `w = c·L^(-3/4)·ℓ^(-4)`, `T₁ := T₀+1`; combine Block A
    (`d' ≥ w`) and Block B (`d' < w`) into `zeta_pow_lower`.  rpow/log bookkeeping.
 
 ## Constant audit

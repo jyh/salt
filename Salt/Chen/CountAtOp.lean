@@ -298,7 +298,7 @@ Summing HCOUNT-CORR + HCOUNT-SLACK + the mass slack `cbar·2·Kmass·x/log x` an
   `C = cbar·(11·K + 12·log 2)/4`
 
 (`K` the shared `psiTot_pnt` constant), which is `≪ 0.01` at the tower `x₀` (`log(opZ x) ≥
-opW'^opW'/8`), inside the razor's `M ≥ 1/100` margin — so HEB/`hEbundle_at_op` closes once these
+opW'^opW'/8`), inside the razor's `M ≥ 1/100` margin — so HEB (`hEbundle`) closes once these
 three sub-nodes land. -/
 
 end Salt.Chen

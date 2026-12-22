@@ -333,7 +333,7 @@ theorem T_le_of_peel_step_w (ε K : ℝ) (tau : ℕ → ℝ)
         rw [T_vanish s' side' D' (m + 1) z hD' hz (by push_cast; linarith [not_le.mp hupper])]
         exact fseqBound'_nonneg ε tau hε s' z side' D' (m + 1) (hτ0 (m + 1))
 
-/-! ## Part F — the windowed `hlevel` plugs and the keystone `bjs_theorem6_windowed` -/
+/-! ## Part F — the windowed `hlevel` plugs and `bjs_theorem6_windowed_upper`/`_lower` -/
 
 /-- **Windowed `hlevel`, upper.**  The top odd sieve `(s, zTop, 1, D)` with the operating
 window `1 ≤ logRatio zTop D` produces `Lemma11`'s exact upper `hlevel` shape. -/

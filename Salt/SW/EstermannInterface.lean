@@ -35,7 +35,7 @@ every real application via `LSeriesSummable_fourfoldCoeff`). We prove the correc
   interface: no `(a, B)` data exists once `L = 0` and the ψ-identity forces the series to `0`.
 * `zeta_nonpos` — **obligation 3**: `ζ(σ) ≤ 0` on `[19/20, 1)`, via the pole factorisation
   `ζ = Zc/(s−1)` and `Zc(σ) > 0` from the landed `Zc_eq_series` / `norm_R_le`.
-* `estermann_data` — **obligations 1, 2, 4**: for admissible `f, r` with the ADDED summability
+* `estermannInterface'` — **obligations 1, 2, 4**: for admissible `f, r` with the ADDED summability
   input `abscissaOfAbsConv r < 2`, the full `(a, B)` package (nonnegativity, `a 0 ≥ 1`, the
   Cauchy bound on `ψ = ζf − f(1)/(s−1)`, and the ψ-series identity).
 * `estermannInterface' : EstermannInterface'` — the corrected interface.

@@ -433,8 +433,8 @@ LANDED here (all sorry-free, axioms ⊆ [propext, Classical.choice, Quot.sound])
    whose mollified value at the pole is `≍ L(1,χ)/log²z` via the SHARP Barban–Vehov
    `MoebiusLog.abs_sum_grahamTheta_div_le_inv_log` / `DHFinal.norm_dhGlin_one_le`. Composed with
    the floor `DHFinal.norm_dhDetectorShift_ge` and inverted by
-   `DHBalance.dh_repulsion_of_LFunction_one_lower` (M4) this would reach `dh_repulsion` — the
-   documented multi-session crux (may resist; NOT attempted here).
+   `DHBalance.dh_repulsion_of_LFunction_one_lower` (M4) this would reach `dh_repulsion_ordered`,
+   the documented multi-session crux (may resist; NOT attempted here).
 
 ### Honesty (HB-ENGINE, R4 — NO twin claim)
 

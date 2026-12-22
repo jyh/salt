@@ -42,7 +42,7 @@ throughout the disk; `g` is non-vanishing, so it has an analytic logarithm and B
   Borel–Carathéodory application and the reflected-pole arithmetic are discharged here.
 * `LFunction_norm_logDeriv_sub_sum` — the S2-Z3b target: `LFunction_partialFraction` fed into the
   abstract lemma, exposing `Z`, `m` and the numeric bound **gated by `hsup`**.
-* `LFunction_neg_reLogDeriv_le` — the real-part corollary S3 consumes.
+* `neg_re_logDeriv_le` — the real-part corollary S3 consumes.
 
 ## Flag ⟦RETIRED 2026-08-04: SUPERSEDED — the ungated endpoint
 LFunction_norm_logDeriv_sub_sum' landed at 910f779 in Salt/SW/MaxModulus.lean;
