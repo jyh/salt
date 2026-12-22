@@ -674,8 +674,8 @@ main clause. Not affected: the theorem's statement, its constants and every Lean
 `Salt/HB/L2cMaster.lean:23` ("the eleven landed `E_L`/`E_R` rows") and `docs/reports/dichotomy-day-report.md:31`
 ("eleven family rows") are corrected by a separate change. The facts are from math's read of 2026-11-28; the author of
 this entry checked each at the object. Amended 2026-12-08 for :664–666, read at salt main `64b13c7a`: the two counts
-are bounded by `ER_Tsw'_bound_unconditional` (`Salt/HB/L2cEngineRoute.lean:404`) and `cPairSum_bound_unconditional`
-(`L2cEngineRoute.lean:608`), each by 2²¹·x/z₀ + x^{9/10}·Lwin(x)³; the second term has the shape of Theorem
+are bounded by `ER_Tsw'_bound_unconditional` (`Salt/HB/L2cEngineRoute.lean:396`) and `cPairSum_bound_unconditional`
+(`L2cEngineRoute.lean:600`), each by 2²¹·x/z₀ + x^{9/10}·Lwin(x)³; the second term has the shape of Theorem
 thm:master's third row, so each count lands in the leading row and the third.)
 
 **F37. :1364–1369, the appendix's reading of Definition~\ref{def:z}**. The sentence:
@@ -790,7 +790,7 @@ closure of `Salt/Vk/Littlewood.lean`, which declares `zeta_zero_free_region_litt
 has 51 modules, none under `Salt/Vmvt/` and not `Salt/Vk/Core.lean`, where `vk_block_core` (`Salt/Vk/Core.lean:263`)
 is declared. The closure of `Salt/Vk/GrowthPow.lean`, which declares `zeta_zero_free_region_pow`
 (`Salt/Vk/GrowthPow.lean:424`), has 17 modules under `Salt/Vmvt/` and `Salt/Vk/Core.lean`. The constant 4096 is the
-witness of `zeta_strip_family` (`Salt/ExpSum/Strip.lean:1297`), whose statement is ∃ C, 1 ≤ C ∧ …; the proof of
+witness of `zeta_strip_family` (`Salt/ExpSum/Strip.lean:1296`), whose statement is ∃ C, 1 ≤ C ∧ …; the proof of
 Theorem thm:litt obtains it there (`Littlewood.lean:398`). Not affected: the two theorems' statements and every Lean
 name.)
 

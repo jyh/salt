@@ -7113,7 +7113,7 @@ Both are statement-level and belong to a Fable/human-directed session.
 
 WHAT IS VERIFIED WIREABLE (so the repair unblocks the rest): the 12-conjunct skeleton →
 `chen_of_hypotheses_W` (Salt/Chen/Assembly.lean:725) with witnesses x,z=opZ,P=opP,y=opY,Q=opQ,a=opA,
-w'=opW'; the A1/A2 carriers via `a12_hA1`/`a12_hA2` (HeadlineW2.lean:1612/1664), all their
+w'=opW'; the A1/A2 carriers via `a12_hA1`/`a12_hA2` (HeadlineW2.lean:1582/1634), all their
 hypotheses in the opf_*/opf_tower set; the ledger via `normalized_package`/`hledger_at_certs`
 (GlueNormalized.lean:232 / RazorClose.lean:156) at XW = (twinA1SieveW).totalMass·W =
 (∑_{twinWindow}Λ/φ(opQ))·W; the certs hcertA1 (`fchain_A1_final` ∘ `logRatio_A1_mem`),
@@ -7172,7 +7172,7 @@ still-UNPACKAGED analytic corpus, and one NEW coupling obligation surfaced. STAT
   mainA3_of_block_remainders_W (SwitchW:366) → hA3` is verified-wireable, but its leaves (hSum
   aggregation over pieces × ≤3 boxes × the F1 rows; hCE; hdiag; hNum via `hNum_close_of_tower` under
   `hK_tower` at x₀(K)) are un-built and depend on F1.
-• F3 (chen_headline): A1/A2 slots ARE packaged (`a12_hA1`/`a12_hA2`, HeadlineW2:1717/1848); the
+• F3 (chen_headline): A1/A2 slots ARE packaged (`a12_hA1`/`a12_hA2`, HeadlineW2:1687/1818); the
   ledger conjunct (normalized_package/hledger_at_certs + the still-inline hcount + hEbundle) and the
   12-conjunct → `chen_of_hypotheses_W` (Salt/Chen/Assembly.lean:725) remain. NOT attempted: would require F1/F2 and
   the 27 rows first; forcing it now risks the "0 wrong proofs" invariant given the coupling above.
@@ -9801,7 +9801,7 @@ routing branches remain.
 **RESIDUALS — VK-8 (WALL 1 mid CLOSED; WALL 2 + the outer branches remain).**
 - **R6 body (`zeta_growth_pow`) — WALL 2, the remaining wall.** Front end LANDED
   (`zeta_sub_dirichlet_bound`, VK-7); mid-block phase bound LANDED (`vk_window_mid`, this wave). The
-  dyadic σ-weighted assembly is unbuilt: `dyadic_sum_split_gen` (`Salt/ExpSum/Strip.lean:975`) →
+  dyadic σ-weighted assembly is unbuilt: `dyadic_sum_split_gen` (`Salt/ExpSum/Strip.lean:974`) →
   per-block `zeta_weighted_block` (`Salt/ExpSum/Strip.lean:758`, `‖∑n^{−s}‖ ≤ M^{−σ}·B`) fed by the
   trichotomy — Kušmin `zeta_block_kusmin` (`ZetaGrowth.lean:278`, `t ≤ M`), the mid tile `vk_window_mid`
   (this wave), the vdC tiles `zeta_block_window(_three)`/`zeta_block_strip` (large `M`) — then the
@@ -18777,7 +18777,7 @@ maestro-verified; 12/12 axioms.
 
 **REPAIR 1 (HONEST DEFECT 1) -- the dropped width certificate, restored.** `S16FlatTerminalLinear:1346` bound `hRtow : 50 <= loglog H- -> loglog H+ <= e^{loglog H-/2}` and the `refine` at `:1351` DISCARDED it -- the only handle on `R.Hhi` (`ChowlaRegime` carries no upper bound on `Hhi` in terms of `Hlo`), so rider 4 was un-dischargeable from the terminal's own exports and §7's pricing lemma was dead code relative to §6. The terminal's statement is AMENDED IN PLACE (it landed today, consumed nowhere but §7): the width certificate is conjunct 4 of the regime's export list. Also ported HONEST's sharper brick `rfh_flat_arm_sharp` as `flat_arm_width_sharp` + a base-free generalization `flat_arm_width_sharp_tolerant` (any `loglog H- <= e^{A/10}`, ~10^7 at A=162 vs the design law's 518.4) and the pricing lemma `flat_L_width_of_flat_arm` off `towerFlat_width_le` -- no equality demand on the base, unlike the width-law route.
 
-**REPAIR 2 (HONEST DEFECT 2) -- the prose.** §7's "nothing analytic is asked" and §6's "asks the base to sit AT its design law" are REPLACED by the true content: the width rider is a quantitative bound on the SIEGEL-INEFFECTIVE `K_Chen` inside `Hopq` (`H0red = H0D3 = max(96^8, ceil(e^{64 K_Chen})+1)`, FORMALLY UNBOUNDED at S16Budget:948) -- the same genre as the `x0` window, not a free lunch. §6's riders 1-2 "TRUE at the chain's witness" softened to "true at the CLOSED FORMS `KExpr`/`6e^14`; the chain's `Kc`/`Ct`/`x0` are opaque exists-constants exporting ONLY positivity, and the identification with the closed form is prose, not kernel".
+**REPAIR 2 (HONEST DEFECT 2) -- the prose.** §7's "nothing analytic is asked" and §6's "asks the base to sit AT its design law" are REPLACED by the true content: the width rider is a quantitative bound on the SIEGEL-INEFFECTIVE `K_Chen` inside `Hopq` (`H0red = H0D3 = max(96^8, ceil(e^{64 K_Chen})+1)`, FORMALLY UNBOUNDED at S16Budget:938) -- the same genre as the `x0` window, not a free lunch. §6's riders 1-2 "TRUE at the chain's witness" softened to "true at the CLOSED FORMS `KExpr`/`6e^14`; the chain's `Kc`/`Ct`/`x0` are opaque exists-constants exporting ONLY positivity, and the identification with the closed form is prose, not kernel".
 
 **REPAIR 3 (SAT's defect part b) -- the `Nat.ceil` overshoot, PRICED.** The pinned base `flatDesignBase A = ceil(e^{e^{3.2A}})` overshoots: kernel-provable is `loglog <= 3.2A + log 2`, NOT `<= 3.2A`, so the road's export `e^{lam-/2}` lands at `2*e^{1.6A}` and misses the literal rider by a factor <= 2. The register's Lambda slot is WIDENED to `2 * Real.exp (3.2*A/2)` at the 10 named sites (S15SelLinear:561,753; S15SelLinearWide:117,142,216,259,272,296 + the new `flat_anchor_line_wide`; FlatFloorBump:393); the four Lambda-spending lines re-verified (gRows 915x -> 457x, anchor 898x -> 449x, lvl 913x -> 455x, gP1 10^4x); two internal constants moved with them (`s15_sel''_L_witness_flat`'s blk: hlhs `19 -> 55`, hbig `6 -> 15` with `E^2 >= 1.0066e9`). §5b ports SAT's ARM CENSUS (`flat_arm_arcFloor_le`, `flat_arm_loglogFloor_le`, `flat_arm_flatBase_le`, `flat_arm_eps_le`, `flat_arm_budget_le`, `flat_designFloor_eq_designBase`, `flat_witFloor_eq_designBase`) + `flatDesignBase_loglog_le` + `flat_L_width_priced`. **Net: the width demand is REMOVED-BECAUSE-PROVEN** -- exported as a FACT (`loglog H+ <= 2*e^{1.6A}`), and the surviving Siegel-honest condition is `Hopq <= flatDesignBase A`, hoisted to the antecedent list. The terminal's inner implication now carries EXACTLY ONE hypothesis: the crossing bound.
 
@@ -18791,13 +18791,13 @@ Build: full `lake build` **EXIT 0** taken from `$?` through redirection (NEVER a
 
 **WHY IT WAS CHEAP -- THE ANATOMY, MEASURED.** Of the gate's **37 fields exactly FIVE read the door** (`QTann`, `kappa30Q`, `Q2_reg`, `budget`, `Rbd_socket`) and all five move by pure anchor substitution `Adoor M -> AdoorL M`, `H1door M -> H1doorL M`; the other 32 are the landed terms verbatim. Of the grid wave's **18 conjuncts exactly ONE** reads the door (`Q2_reg`, discharged off the already-landed `S13FramesLinear.s13_doorRowZeroBase_five_L_gk`). The `eps` wave (`S13CapEps`, 7 fields) is LADDER-BLIND -- it reads the socket base and the pinned band only -- and composes through `ArithPageLinear.socketBase_of_socketBaseL`; the floor wave (8 fields) was already paid by `S13BandCapLinear.s13CapFloor_all_L_gk`. **The L2-PROD product route is ladder-blind CONFIRMED**: `s16_budget_num_96`'s numeric core is stated in seven abstract symbols (`mu, Lambda, Lp, Lq, lS, llS, lq`), so the whole budget argument replays; only `Lq = 4M*Lp` and the width cap `log H_2 <= 2 + Lp/73728` re-cut (via new `s16_logP1_le_logP2_L`, `s16_logH2_le_L` off `H1door_two_L`/`H1door_pin_L`). Three door-unfolding steps (`rw [Adoor]`, `Adoor_ge`, `H1door_two`) were the only proof-body edits, all re-routed through `one_le_AdoorL hM`.
 
-**THE DISCHARGE.** `s15_crossing_supplied_L_gk` = the landed `S16Budget.s15_crossing_supplied_wide_gk (:2461)` at `AdoorL`: the WIRE is the already-landed `m4_fuse_hcap_of_capWS_L_gk` (⟦LADDER-L G3⟧), the CAP GATE is this wave's. `logChowla2_witnessed_scale_flat_L_v2` then replays §6's proof and fires the crossing off **the same register §6 already SUPPLIES** (`s15_sel''_L_gk_witness_flat_bumped`), routing the block floor through `s15_block_at_socket_L_gk` and `hsel.blk`. **The rider is REMOVED-BECAUSE-PROVEN.**
+**THE DISCHARGE.** `s15_crossing_supplied_L_gk` = the landed `S16Budget.s15_crossing_supplied_wide_gk (:2450)` at `AdoorL`: the WIRE is the already-landed `m4_fuse_hcap_of_capWS_L_gk` (⟦LADDER-L G3⟧), the CAP GATE is this wave's. `logChowla2_witnessed_scale_flat_L_v2` then replays §6's proof and fires the crossing off **the same register §6 already SUPPLIES** (`s15_sel''_L_gk_witness_flat_bumped`), routing the block floor through `s15_block_at_socket_L_gk` and `hsel.blk`. **The rider is REMOVED-BECAUSE-PROVEN.**
 
 **THE COMPLETE SURVIVING LIST OF `logChowla2_witnessed_scale_flat_L_v2`, EXACT -- the honest accounting.** Outer: `hband : S16BandLaneCBoundedL 32000000`, `A0 >= 162`. Inner implication, in order: (1) `Kc <= 2^539`; (2) `Ct <= 2^23`; (3) `x0 <= e^{e^{3.2A}/10}` (⟦THE x0 WINDOW⟧, Siegel, CARRIED); (4) `Hopq <= flatDesignBase A` (⟦THE ARM CENSUS⟧ -- HONEST-FIX/REF-FLAT-SAT's Siegel-honest replacement for the old width demand, CARRIED); (5)-(8) **NEW, THE PRICE OF THE DISCHARGE** -- `e^{-100} <= cs`, `T0 <= e^{e^{100}}`, `Kq <= e^{100}`, `e^{-100} <= Ks`, the fuse's four numerals, spent on constants THIS THEOREM EXISTENTIALLY PRODUCES (`0 < cs`, `3 <= T0`, `0 < Kq`, `0 < Ks`, `0 < C`, `log C <= 40` all exported in the prefix). Conclusion's two carried predicates, also **NEW and also the price**: `S16CofactorSupply_L_gk 32000000 Cq R (flatDoorM A)` (⟦RULING 9⟧'s shelved `Rbd`/`Cq` debt) and `S16BaseScaleCap96_L_gk 32000000 R (flatDoorM A)` (⟦ITEM 3⟧'s base-scale cap). **THE CROSSING IS GONE FROM THE LIST -- it is not deleted, it is PAID**, and the price is EXACTLY the landed wide terminal's own (`S16Budget.logChowla2_witnessed_scale_final'_v3` carries the identical eight items). Exported unchanged: `R.eps = eps`, `R.Hlo = flatWitFloor eps beta A Hopq`, `g R.Hhi R.omega <= R.x`, the road's width certificate, `3.2A <= loglog H-`, and `loglog H+ <= 2*e^{1.6A}` as a FACT.
 
 **BOTH NEW PREDICATES ARE WEAKER THAN THEIR LANDED COUNTERPARTS**, and one of the two directions is kernel: `s16_baseScaleCap96_L_of_baseScaleCap96` proves `S16BaseScaleCap96_gk K R M -> S16BaseScaleCap96_L_gk K R M` at `1 <= M`, off two independent slacknesses that compose -- `SocketBaseL -> SocketBase` (the linear row floor is the higher one) and `Adoor M <= AdoorL M` (the anchor is larger by `M/(floor(log2 M)+1)`). So whatever ever discharges ⟦ITEM 3⟧ at the landed door discharges it here; the re-cut is not a new ask.
 
-**THE SOFT/HARD CENSUS HELD.** The 55 SOFT decls (SocketBase-only) composed through `socketBase_of_socketBaseL` exactly as REF-FLAT-SAT priced; the CONTRAVARIANT positions (S16Budget:2191's genre -- `hblk`, `S16BaseScaleCap96`, `S16CofactorSupply`, all quantified over sockets in a hypothesis) were TWINNED at `SocketBaseL`, never composed, which is why the resulting riders came out weaker rather than stronger.
+**THE SOFT/HARD CENSUS HELD.** The 55 SOFT decls (SocketBase-only) composed through `socketBase_of_socketBaseL` exactly as REF-FLAT-SAT priced; the CONTRAVARIANT positions (S16Budget:2181's genre -- `hblk`, `S16BaseScaleCap96`, `S16CofactorSupply`, all quantified over sockets in a hypothesis) were TWINNED at `SocketBaseL`, never composed, which is why the resulting riders came out weaker rather than stronger.
 
 Build: full `lake build` **EXIT 0** taken from `$?` through redirection (NEVER a pipe), 9674 jobs, **186 warnings -- byte-identical to the pre-wave count -- 0 errors**. `#audit_axioms` in All.lean carries all nine new top decls; `logChowla2_witnessed_scale_flat_L_v2` audits **3 axioms** (`propext, Classical.choice, Quot.sound`). Files: `Salt/MR/S13CapGateLinear.lean` (new), `Salt/MR/S16FlatFinal.lean` (new), `Salt/MR/All.lean` (imports + ledger). Purely additive: no landed declaration touched; the sibling HONEST-FIX's files (`S16FlatTerminalLinear`, `S15SelLinear*`, `FlatFloorBump`) were read, never written.
 
@@ -18981,7 +18981,7 @@ Build: full `lake build` **EXIT 0** taken from `$?` through redirection (NEVER a
 
 **W1 -- THE EXIT.** `cofkL_capFreeFloor_at_socket (K Qm) : exists K_vt >= 0, forall (socket instance) chi, ... -> forall J subset Icc 1 2, CapFreeFloor3 (pieceDatum chi J (calP (AdoorL M) (s13GK K M)) (calQK (AdoorL M) (s13GK K M) M)) ((A+s : R))`. **This closes the ONLY anchor-reading and the ONLY character-reading binder of `m4_supplier_all_chi`.** What remains of `S16CofactorSupply_L_gk` reads neither `AdoorL` nor `s13GK` nor `chi`.
 
-**STOPPED LOUDLY -- THE BULK (W1 parts (c)+(d)), NOT ATTEMPTED, GAP NAMED EXACTLY.** The residual binders of `m4_supplier_all_chi` (`RbdSupply.lean:191`) at `Pseq := calP (AdoorL M) (s13GK K M)`, `Qseq := calQK ... M`, `J := 2`, `Ps := 1`, `H := H83 X theta293`, `N := 2(A+s)`, `Xd := A+s`, `P := s13BandP (A+s)`, `Q := s13BandQ (A+s)`, `Tann := 2T`, `X := (A+s : R)`, `theta := theta293`: (i) the ladder bundle `Mt`/`kk`/`Dd`/`Xa` with its ten per-block laws; (ii) `TLBlockGates34` (17 conjuncts/block, `USetGradedPrice.lean:809`); (iii) the `c`/`Cb`/`ShortIntervalDatum`/`Rrad` head; (iv) the `S`/`Rbar0` grading and the `CR` register (`4*Rbar0 <= CR*(log X)^{-rho293}`, `1728*Cq*CR^2 <= (log X)^{2 theta293}`). PRECEDENT AND EVIDENCE THAT THIS IS TRANSCRIPTION, NOT MATHEMATICS: `M4RowLinear.DoorRowCarried_L_gk` (:4349) is this very bundle at the linear anchor and the lever, ~98 conjuncts, **CARRIED (never discharged) at BOTH doors** -- consistent with COFK-L section 4 ("the BULK is anchor-blind and unbuilt at both doors; the L re-cut adds ZERO to it"). Honest price for the bulk: a `CofactorBulk_L` register (~150 ln) + the ~35-binder instantiation (~150 ln), one wave, class B, no new mathematics. NOT started tonight -- the W2 finding changed the accounting and deserved the report first.
+**STOPPED LOUDLY -- THE BULK (W1 parts (c)+(d)), NOT ATTEMPTED, GAP NAMED EXACTLY.** The residual binders of `m4_supplier_all_chi` (`RbdSupply.lean:191`) at `Pseq := calP (AdoorL M) (s13GK K M)`, `Qseq := calQK ... M`, `J := 2`, `Ps := 1`, `H := H83 X theta293`, `N := 2(A+s)`, `Xd := A+s`, `P := s13BandP (A+s)`, `Q := s13BandQ (A+s)`, `Tann := 2T`, `X := (A+s : R)`, `theta := theta293`: (i) the ladder bundle `Mt`/`kk`/`Dd`/`Xa` with its ten per-block laws; (ii) `TLBlockGates34` (17 conjuncts/block, `USetGradedPrice.lean:809`); (iii) the `c`/`Cb`/`ShortIntervalDatum`/`Rrad` head; (iv) the `S`/`Rbar0` grading and the `CR` register (`4*Rbar0 <= CR*(log X)^{-rho293}`, `1728*Cq*CR^2 <= (log X)^{2 theta293}`). PRECEDENT AND EVIDENCE THAT THIS IS TRANSCRIPTION, NOT MATHEMATICS: `M4RowLinear.DoorRowCarried_L_gk` (:4347) is this very bundle at the linear anchor and the lever, ~98 conjuncts, **CARRIED (never discharged) at BOTH doors** -- consistent with COFK-L section 4 ("the BULK is anchor-blind and unbuilt at both doors; the L re-cut adds ZERO to it"). Honest price for the bulk: a `CofactorBulk_L` register (~150 ln) + the ~35-binder instantiation (~150 ln), one wave, class B, no new mathematics. NOT started tonight -- the W2 finding changed the accounting and deserved the report first.
 
 **K_vt, HONEST (mission item (e)).** No effective bound was traced -- `capFreeFloor3_margin_all_chi_vt`'s witness remains symbolic, as COFK-L banked. The K-free law is threaded instead: `cofkL_threshold_at_socket` and `cofkL_capFreeFloor_at_socket` carry `K_vt` under the single explicit cushion `32*K_vt + 32*D <= log H+/4`. At the terminal's regime `log H+ >= e^{518}`, so the cushion admits `K_vt <= e^{518}/128 ~ 10^{222}` -- the traced-shape verification COFK-L asked for, now a kernel-checked hypothesis rather than a doc claim.
 
@@ -18991,7 +18991,7 @@ Build: full `lake build` **EXIT 0** taken from `$?` through redirection (NEVER a
 
 **CONSEQUENCE FOR THE ACCOUNTING.** COFK-L's headline ("the two carried predicates are BOTH priced") needs one amendment: the CO-FACTOR is priced and its anchor half is now PAID; the BASE-SCALE CAP is NOT priced -- it is unprovable as stated from the terminal's exports and needs the `x`-ceiling export first. The predicate-free classical terminal therefore costs: (1) the `x`-ceiling threading pass (BAND-WINDOW genre), (2) the co-factor bulk (transcription), (3) the cs/T0/Ks riders (the sibling arm + the named Siegel caveat).
 
-## () ROAD-B ARM 1 HOME (REGISTER-SUPPLY, 31c14c6+7ef684a) + CATCH #104 + THE ACCOUNTING AMENDMENT: W1's anchor-reading half PAID in kernel (the cancellation log QK = i^2*M*log P at the bytes; the debit 2logM+log4+50 anchor-identical; the mu-floor loglog(A+s) >= log H+ - 14 via hPHheadroom -- the ONE step carrying the whole margin; the vt-threshold discharged from the terminal's OWN exports; the capFreeFloor exit closes the supplier's only anchor+character-reading binder; K_vt carried under the explicit cushion 32K_vt+32D <= logH+/4, admits ~10^222). STOPPED LOUDLY on the bulk (c)+(d): the ~98-conjunct register carried-never-discharged at both doors (M4RowLinear:4349) -- transcription not mathematics, ~300 ln class B, ONE wave. W2 HEADLINE: the base-scale cap is NOT dischargeable from the terminal's current exports -- the terminal exports x-FLOORS only; the cap needs an x-CEILING export (the builder holds x in closed form; BAND-WINDOW-genre threading, the landed reductions s16_baseScaleCap96_L_of_xwindow/_of_x_small await it). ⟦CATCH #104 (operational)⟧: the quiescence guard `pgrep -f "leanchecker|lake build"` SELF-MATCHES its own bash cmdline and never terminates (both arms deadlocked ~30 min past ceremony end) -- future briefs: pattern-narrow to bin/-prefixed + exclude $$. ⟦All.lean = shared-write hazard between parallel arms -- Road-B follow-ons go SEQUENTIAL⟧. Road-B remaining: X-CEIL threading + COFACTOR-BULK + the riders (RIDER-TRACE in flight, T0 tripwire already fired).
+## () ROAD-B ARM 1 HOME (REGISTER-SUPPLY, 31c14c6+7ef684a) + CATCH #104 + THE ACCOUNTING AMENDMENT: W1's anchor-reading half PAID in kernel (the cancellation log QK = i^2*M*log P at the bytes; the debit 2logM+log4+50 anchor-identical; the mu-floor loglog(A+s) >= log H+ - 14 via hPHheadroom -- the ONE step carrying the whole margin; the vt-threshold discharged from the terminal's OWN exports; the capFreeFloor exit closes the supplier's only anchor+character-reading binder; K_vt carried under the explicit cushion 32K_vt+32D <= logH+/4, admits ~10^222). STOPPED LOUDLY on the bulk (c)+(d): the ~98-conjunct register carried-never-discharged at both doors (M4RowLinear:4347) -- transcription not mathematics, ~300 ln class B, ONE wave. W2 HEADLINE: the base-scale cap is NOT dischargeable from the terminal's current exports -- the terminal exports x-FLOORS only; the cap needs an x-CEILING export (the builder holds x in closed form; BAND-WINDOW-genre threading, the landed reductions s16_baseScaleCap96_L_of_xwindow/_of_x_small await it). ⟦CATCH #104 (operational)⟧: the quiescence guard `pgrep -f "leanchecker|lake build"` SELF-MATCHES its own bash cmdline and never terminates (both arms deadlocked ~30 min past ceremony end) -- future briefs: pattern-narrow to bin/-prefixed + exclude $$. ⟦All.lean = shared-write hazard between parallel arms -- Road-B follow-ons go SEQUENTIAL⟧. Road-B remaining: X-CEIL threading + COFACTOR-BULK + the riders (RIDER-TRACE in flight, T0 tripwire already fired).
 
 ## 2026-08-02 RIDER-TRACE Opus done — ⟦THE cs RIDER IS EFFECTIVE AT EVERY LEAF; THE T₀ RIDER IS A MIS-SIZED NUMERAL, UNREACHABLE AT THE CORPUS'S OWN WITNESS⟧ `Salt/MR/RiderTrace.lean` (three rungs + the cs arithmetic, exit 0)
 
@@ -19327,7 +19327,7 @@ landed law, one threading wave from being a theorem, with nine orders of coeffic
   NOT attempted: it is a wave, not an item.
 * **THE `T₀` RESHAPE.** Traced to the bytes and priced, NOT spent. The consumer chain is exactly
   four hops: `capfloor_T0_Tann` (S13CapFloor:232, sharp sibling `_sharp` at :220 LANDED) ←
-  `s13CapFloor_all_L_gk` (S13BandCapLinear:221) ← `s16_capGate_supply_L_gk`
+  `s13CapFloor_all_L_gk` (S13BandCapLinear:216) ← `s16_capGate_supply_L_gk`
   (S13CapGateLinear:931) ← `s15_crossing_supplied_L_gk_ceiling` (S16Compose:1114) ← the terminal
   ← `v4`. The sharp form asks `T₀ ≤ exp(√H/2)` at the SOCKET's `H`, and every hop has `R` in
   scope with `R.Hlo ≤ H`, so the uniform carrier is `T₀ ≤ exp(√R.Hlo/2)` with one
@@ -20534,7 +20534,7 @@ two are one `χ² = 1` unfolding away; `hL1` is the standard L-function Euler pr
 `hbF`.  Flagged here so the N5/N6 consumer wiring knows the exact shape it owes.
 
 **RECIPE-VS-BYTES DELTAS.**  (a) The corpus already owns `one_sub_chiRe_div_pos`
-(`Lemma7Prod.lean:181`, no character hypothesis needed — it runs off `|χ_ℝ(p)| ≤ 1`); a
+(`Lemma7Prod.lean:175`, no character hypothesis needed — it runs off `|χ_ℝ(p)| ≤ 1`); a
 duplicate was written and deleted.  (b) `Salt.Mertens.gt2Primes` is an `abbrev`, so `simp only`
 unfolds it past `mem_gt2Primes` — index-set `ext` proofs must reach for
 `Finset.mem_range`/`Nat.lt_succ_iff` instead.  (c) `hb_hsing` carries `32 ≤ z` (not W4's
@@ -21008,7 +21008,7 @@ odd_cofactors`, `GcdBranch.lean:355`) whose numeric collapse is gated elsewhere.
 congruence-restricted completion `Σ_{n∈I₀, q∣n−b} e(−sn/k) ≪ Min(E, ‖sq/k‖^{−1})` (`hb1983-notes:
 776`) — is recorded as "nothing serving" in both `n6-scout-dossier-0805.md:410-413` and D5. That
 looks too pessimistic: `Salt.MR.geom_phase_bound` (`Salt/MR/MinorArcVaughan.lean:298`, landed AND
-audited at `Salt/MR/All.lean:1733`) is Montgomery p.40 eq.(2) with the `‖0‖` case carried honestly
+audited at `Salt/MR/All.lean:1732`) is Montgomery p.40 eq.(2) with the `‖0‖` case carried honestly
 by `minTerm` (`:271`), and `dist₁` (`Salt/LS/Dist.lean:34`) is literally HB §7's `‖·‖`. The
 restricted sum reindexes as `n = b + qm` ⟹ `e(−sb/k)·Σ_m e((−sq/k)·m)`, i.e. **exactly
 `geom_phase_bound` at `θ = −sq/k`**. Also landed: the exact sawtooth Fourier series
@@ -22289,7 +22289,7 @@ n7-prep-dossier-0806.md:282   gap list row 4 | supplier: **nobody**
 
 ⇒ unproved **AND** spec-required. Only then was the corpus censused (no gcd-weighted divisor sum
 anywhere in `Salt/`; mathlib supplies the one analytic input, `harmonic_le_one_add_log`, already
-in use at `Salt/Goldbach/Final.lean:145`, so the import path was known-good rather than hoped-for).
+in use at `Salt/Goldbach/Final.lean:108`, so the import path was known-good rather than hoped-for).
 
 ### WHAT LANDED
 
@@ -23104,7 +23104,7 @@ drafted. Rung 1a's law binds every row in this sweep: **the rider count LEADS.**
 
 **THE SENTENCE OF RECORD**, now the `RESULTS.md` §8 row for
 `Salt.MR.logChowla2_ineffective_v7` (`Salt/MR/V7E.lean:76`, landed `8548842`, ledger
-`Salt/MR/All.lean:7899`):
+`Salt/MR/All.lean:7896`):
 
 > A machine-checked, witnessed-scale instance of the logarithmically averaged two-point
 > Chowla bound, carrying **three named inner riders** (`e^{-100} ≤ Ks`; the caller-side
@@ -23143,8 +23143,8 @@ sitting**. Two rows added to `RESULTS.md` §8, both dated by pickaxe rather than
 ceremony that followed them:
 
 ```
-logChowla2_ineffective_v6_T0arm   Salt/MR/V7C.lean:179    2026-08-14  8b0bd31  ledger MR/All.lean:7971
-logChowla2_ineffective_v6_csarm   Salt/MR/V7B.lean:886   2026-08-14  8b03281  ledger MR/All.lean:8006
+logChowla2_ineffective_v6_T0arm   Salt/MR/V7C.lean:179    2026-08-14  8b0bd31  ledger MR/All.lean:7968
+logChowla2_ineffective_v6_csarm   Salt/MR/V7B.lean:886   2026-08-14  8b03281  ledger MR/All.lean:8003
 ```
 
 **FOUR NAMED INNER RIDERS EACH, outer hypotheses none.** `_csarm` (V7-B): the
@@ -23409,7 +23409,7 @@ cost a census and not a wave.
   `chi_floor_band_uniform` → `chi_Llower_band_uniform`, **a bare induction-max over every
   modulus `q ≤ Q`** (`SiegelBand.lean:36`: *"no known growth rate in `Q`"*). The cushion's own
   docstring already says *"has no effective bound anywhere in the corpus"*
-  (`RegisterSupply.lean:575`);
+  (`RegisterSupply.lean:568`);
 * `Kvk`/`Kbulk` **are** effective — Wave K's stones (`cpeel_le_two`, `primeTailConst_le_27`,
   salt `aa66b675`) bottom them out. **The band arm is the whole blocker.**
 
@@ -24226,7 +24226,7 @@ Stated so the design tier checks exactly one thing: **which term supplies the `1
 
 ### ⚖️ AND THE HELM'S THREE ITEMS, MEASURED AT THE OBJECTS RATHER THAN QUOTED FROM MY BANK
 ① `¬MRTLemmaA7` + `MRTLemmaA7Fixed` — ✅ **LANDED**: `not_mrtLemmaA7Statement` (`MRTPropA3:4064`,
-audited `Salt/MR/All.lean:8689`), `MRTLemmaA7Fixed`/`…Statement` (`:4142`/`:4152`).
+audited `Salt/MR/All.lean:8685`), `MRTLemmaA7Fixed`/`…Statement` (`:4142`/`:4152`).
 ② A5 at `θ = 3/4` — ✅ **LANDED**: five constants `MRTPropA3:4193–4224`, audited `All.lean:8566–8570`.
 ③ W1-E3 port track — ✅ **WAVE B COMPLETE 08/25** (`45da8f7f`, five nodes, one attempt each). Its
 named residue is `GAP α`, `GAP A.1`, `GAP X`, the `6·MS H ≤ c` pricing line and `M4RowMeanSq_L` —
@@ -24313,7 +24313,7 @@ At 05:0x I posted M2 with a named residual: *"whether the `1/16` reaches the MAS
 remaining half and I have not proved it."* **Looked. It was answered and wired before tonight.**
 ```
   FarL2 §12  box_floor_M0_pieceDatum   boxM0 (K+D) q X ≤ 𝔻²(pieceDatum χ 𝒥 …, costwist v; X)
-             LANDED · AUDITED All.lean:3488 · CONSUMED M4T0Discharge:34 · M4RowLinear:7066
+             LANDED · AUDITED All.lean:3488 · CONSUMED M4T0Discharge:34 · M4RowLinear:7026
   FarL2      box_floor_clears_gate_45  AUDITED All.lean:3489; All.lean:3449 records
              "⟦T₀-SUPPLIER CONSUMES⟧ … floor + mask + gate in one implication"
   M4T0Datum  winCutH_doorChiCoeff_split_L splits the DOOR's cut datum into exactly those pieces
@@ -24500,7 +24500,7 @@ lands beside it. The def is not improvised; the conditional is flagged here for 
 ### 📥 09-01 — `zeta_neg_re_logDeriv_ge` is a STANDALONE DEPOSIT: true, kernel-clean, consumed by nothing
 DESK row AX, the PR #5/#6 review's second finding, recorded rather than wired — and the choice is
 the finding, not a shrug. `Salt.MR.zeta_neg_re_logDeriv_ge` (`ZetaNegLogDerivLower.lean:53`) is
-landed and audited (`Salt/MR/All.lean:8640`, `[3 axioms]`); its ONLY appearances in the corpus are
+landed and audited (`Salt/MR/All.lean:8636`, `[3 axioms]`); its ONLY appearances in the corpus are
 its own declaration and that registry row — **zero consumers, zero docs mentions** (three search
 shapes, re-run at the bytes 09-01: the fully-qualified name, the `logDeriv_ge` substring, and
 `ZetaNegLogDerivLower` as an import). ⚠️ **The import shape is not silent and the count matters:**
@@ -24568,7 +24568,7 @@ branch threshold. Nothing here bears on twin primes.
 
 ### 📥 09-02 — EM: `M4RowMeanSq_L` is RETIRED as an object (not refuted); the spine door is NAMED at the flat family; the crown `MRTDoorAllGrades` is minted with no producer
 
-**Object:** the QUEUE P1b residue `M4RowMeanSq_L` (M4RowLinear.lean:965) — "⟦THE CLASS PRICING⟧ open, a
+**Object:** the QUEUE P1b residue `M4RowMeanSq_L` (M4RowLinear.lean:963) — "⟦THE CLASS PRICING⟧ open, a
 design question". **Measured at `980c5c4f` (kernel reverse-dependency walk, refuter-reproduced ±1):** it
 is the PLAIN route's socket — two consumers, both on that route (`m4_blockMeanSq_of_rowMeanSq_L` :1394,
 hypothesis position; `m4_wave_exit_L` :2899, in its statement, itself with ZERO dependents), zero
@@ -25152,7 +25152,7 @@ leaves precisely because it is assumed.
 
 ## 2026-09-09 hbEulerLog_tendsto — a RED-FIRST CAP-DOCSTRING STANDING ABOVE A LANDED THEOREM (h2c, Fable; found by the helm's signed non-author pass over the N7 route freeze v2.1)
 
-**The object.** `Salt/HB/CrownTheorem1.lean:3601-3603` — `theorem hbEulerLog_tendsto [NeZero q] {χ} {β₀ η} (hR : N9Regime q χ β₀ η)
+**The object.** `Salt/HB/CrownTheorem1.lean:3587-3589` — `theorem hbEulerLog_tendsto [NeZero q] {χ} {β₀ η} (hR : N9Regime q χ β₀ η)
 {z : ℝ} (hz : 3 ≤ z) : ∃ A, Tendsto (fun Y => hbEulerLog χ z Y) atTop (𝓝 A)` — is LANDED, sorry-free, and audits at
 `[propext, Classical.choice, Quot.sound]`. It is the ⟦CHAR-TRIO⟧ flag's **step 1** (`hlimP`, the ordered Euler log-product converges),
 discharged from the regime alone.
@@ -25161,7 +25161,7 @@ discharged from the regime alone.
 corpus is a hypothesis … Class **C**, cap 300. Red-first: …"* — the red-first PLAN of the row, left standing above the theorem that
 closed it. Measured cost, 2026-09-09: the sentence was read as a corpus census by one route freeze (v2.1 §7(a) — *"`hbL1_split_indep :204`
 needs CHAR-TRIO"*) and by two of eight refuter arms, each concluding that κ's transfer between split points owed a second unpaid credit.
-It does not: `hbL1_split_indep` (`Salt/HB/CharTrio.lean:208-212`) takes two `Tendsto` binders and this theorem supplies both from
+It does not: `hbL1_split_indep` (`Salt/HB/CharTrio.lean:203-207`) takes two `Tendsto` binders and this theorem supplies both from
 `N9Regime`; the transfer `hbKappaN9 χ x z = hbKappaN9 χ x z′` closes in ~8 lines from it (the signer's probe, 09/09). A cap-docstring
 is a plan, and reading one as a census cost one freeze a whole slot and two arms their central answer.
 
@@ -25475,7 +25475,7 @@ else in half 2 landed in `Salt/MR/StrideDoorAllGrades.lean`: ten of the eleven t
 `_L` helpers (§I), the conditional with Z1 and its re-statement (§J), and v7 (§K).
 
 **The finding: a SCOPE stop, not an arithmetic one.**  The brief priced twin 9 at its source's
-38 lines (`S16ComposeLH.lean:3161`, "SUPPLIER-SWAP").  The source's body calls two capped
+38 lines (`S16ComposeLH.lean:3160`, "SUPPLIER-SWAP").  The source's body calls two capped
 suppliers (`m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_b9`,
 `s16_capGate_supply_LH_gk_sharpT0_kswin_b9`), and their capped dependency tree, walked by name
 at `881de30f` (every identifier ending `_b9`/`_g12b`/`_14` in each body, recursively), is
@@ -25593,7 +25593,7 @@ quantity to what is counted (W5). The negation then gets stronger (`not_fulcrum_
   07-15, `EHall` consumed at one line; `WindowPNT` discharged by `windowPNT_holds`). The remaining `∀A` binder of
   `HasLevel (3999/4000)` can collapse to one saving, but that is FORM only: `θ★ ≈ 1` stays EH in depth, as the file's own
   θ-caveat says.
-- The crown's twin-horn use of `siegel_theorem` (`Salt/HB/CrownTheorem1.lean:6627`): the wrong horn. Under `F` a Siegel zero
+- The crown's twin-horn use of `siegel_theorem` (`Salt/HB/CrownTheorem1.lean:6613`): the wrong horn. Under `F` a Siegel zero
   exists, so the fixed standoff that would replace Siegel is false there by construction.
 
 **Honest zeros (the trade has nothing to act on).** Maynard under `EH (1/2)` (BV, unconditional) · `TwinB_min` (already
@@ -25604,7 +25604,7 @@ Out of lane or already done: `N7Exit` (the live crown campaign; window and quali
 
 **Correction to a ledger line.** `docs/exploration/fulcrum-pass2.md` C1 calls `Fold.lean:167` the *sole* consumer of
 `siegel_theorem`. That was true for Siegel-Walfisz and is not true for the corpus: at `431c1887` there are three code
-consumers (`SW/Fold.lean:167`, `HB/CrownTheorem1.lean:6627`, `MR/PortAssembly.lean:1216`).
+consumers (`SW/Fold.lean:167`, `HB/CrownTheorem1.lean:6613`, `MR/PortAssembly.lean:1216`).
 
 **What survived (a proposal, not a flag).** Siegel-Walfisz reads Siegel at ONE site (`Fold.lean:167`,
 `ε = 1/(4C)`), and one fixed standoff `β ≤ 1 − c/log q` serves every `(A, C)`. A Siegel-free

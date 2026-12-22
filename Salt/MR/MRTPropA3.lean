@@ -731,7 +731,7 @@ bound on the UNTWISTED, NORM-form prime sum**; `mrtM` provably runs the wrong wa
 (`pretDistSq_one_le_sum_norm`), and at `f = λ` the route is vacuous by `(log x)^{2+1/10}`
 (`sum_norm_one_sub_liouvilleC`).
 
-**The door — walked to the corpus's own named residue.**  `M4RowMeanSq_L` (`M4RowLinear:965`),
+**The door — walked to the corpus's own named residue.**  `M4RowMeanSq_L` (`M4RowLinear:963`),
 labelled the wave's ⟦RESIDUE⟧ at its own definition site; of its two obstructions ⟦THE WALL⟧ is
 REPAIRED (07-28) and ⟦THE CLASS PRICING⟧ is OPEN and design-tier.
 
@@ -780,7 +780,7 @@ lengths, *"where the capstone is silent"*.  So the dyadic split is `j < j₀` tr
 `j₀ ≤ j` capstone (`M4CoprimeSupply.lean:40`, `M4Maximal.lean:1089`).
 
 **2. ⛔ TWO DIFFERENT OBJECTS ARE CALLED "THE CAPSTONE". THEY ARE NOT THE SAME.**
-* `logChowla2_capstone_final_rawcap'` (`S12FuseCompose.lean:508`) — the **S12** lane.  This is
+* `logChowla2_capstone_final_rawcap'` (`S12FuseCompose.lean:483`) — the **S12** lane.  This is
   the one carrying `S14Compose.lean:415`'s **`⚠ NOT DERIVED` … "refuted at ⟦B1'-3⟧ by §3"**.
 * `M4ChiDyadicRowMeanSq` (`M4Maximal.lean:1091`) — the **M4** lane, and *this* is the one the
   door's dyadic split consumes (`M4Maximal.lean:117`, length-graded `MS j H`).
@@ -897,7 +897,7 @@ earlier were all published first and corrected after.  **Fencing is cheap; retra
 /-! ### THE ROAD BOTTOMS OUT — AND THE CORPUS NAMES ITS OWN FRONTIER
 
 Walked the gates down: `M4SievedDoorSq_L → M4BlockMeanSq_L → M4RowMeanSq_L`.
-`M4RowMeanSq_L` (`M4RowLinear.lean:965`) has **no producer** — established by reading **all six
+`M4RowMeanSq_L` (`M4RowLinear.lean:963`) has **no producer** — established by reading **all six
 of its mentions**, not by a probe: docstring · def · a cross-ref · the `hrow` binder (`:1366`) ·
 an enumeration entry (`:2840`) · one arrow (`:2855`).
 
@@ -933,7 +933,7 @@ own standing rule is a trigger to check, not a finding.  **UNTESTED.** -/
 
 /-! ### THE DOOR'S FOUR GATES, MEASURED — TWO OF THREE REDUCE TO NAMED SMALLER THINGS
 
-`M4RowLinear.m4_hbd_of_live_L` (`:2156`) delivers the door's `hbd` from four bundles.  Probed
+`M4RowLinear.m4_hbd_of_live_L` (`:2154`) delivers the door's `hbd` from four bundles.  Probed
 each with the calibrated producer probe (control `MRTUniformityXi` → 6; decoy → 0):
 
 **`M4GradeGate`** (`M4Close.lean:426`) — `m4_gradeGate_direct` (`M4ClassPrice.lean:736`)
@@ -942,7 +942,7 @@ produces it from **two explicit inequalities and NO other gate**:
 *It bottoms out in arithmetic about the delivered grade, not in another Prop socket.*
 
 **`M4SievedDoorSq_L`** (`M4LadderLinear.lean:1774`) — `m4_cover_assembly_L`
-(`M4RowLinear.lean:1488`) produces it from `M4DoorGates_L` + `Bblk ≥ 0` + **`M4BlockMeanSq_L`**.
+(`M4RowLinear.lean:1486`) produces it from `M4DoorGates_L` + `Bblk ≥ 0` + **`M4BlockMeanSq_L`**.
 Its own docstring states the gate bundle is *"the same bundle `m4_hbd_of_live_L` reads, so the
 join needs no new hypothesis"* — so this reduction is free at the seam.  ⇒ **it reduces to the
 BLOCK MEAN SQUARE**, which is what `M4Maximal.m4_chiBlockMeanSq_of_shiftBlock` produces.

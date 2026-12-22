@@ -338,7 +338,7 @@ freezes' favour. Nothing in the rows themselves changes.
 ## §7 — WHAT I COULD NOT DETERMINE
 
 1. **Which infinite-product idiom `F(u,v)` must take** — `tprod`+`Multipliable`
-   (`Lemma7Kappa.lean:359`) vs the ordered `exp∘limUnder` (`Lemma7Prod.lean:205-209`). Recorded as a
+   (`Lemma7Kappa.lean:359`) vs the ordered `exp∘limUnder` (`Lemma7Prod.lean:199-203`). Recorded as a
    **fork with both arms** in §3, with a third reading (state `F` relative to `L(σ,χ)²`) that may
    dissolve it. **A statement choice is Fable/helm tier; this scout did not choose.**
 2. **Whether HB's `≪ 1` for `C₁` survives at the twin instance with an explicit constant.**

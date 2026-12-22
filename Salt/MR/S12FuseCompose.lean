@@ -652,12 +652,12 @@ theorem logChowla2_capstone_final_rawcap' (Aexp : ℝ) (hAexp : 0 < Aexp) :
 /-! ## §6 — ⟦THE FUSE WIRE, GRADED⟧ (R3, 2026-07-30): THE `M`-SLOPE AT THE FUSE'S BINDER
 
 `S11Hoist` §6 exposes the band constant's shape in `M`: `C' ≤ Cb·M^{2.1}` with `Cb` in the top
-constant block.  This section restates that at the fuse's binder — the same re-plumb §1 does
-for the ungraded split, one conjunct richer — so that a capstone twin can pay
+constant block.  Its `m4_hband_at_door_slot_split_graded` already concludes the fuse's
+binder, so nothing is restated here: a capstone twin that takes it can pay
 `S13BandGate.grade` from `S11HoistGrade.s11_grade_absorption` instead of carrying it.
 
 ⚠ `DoorBandBase` remains a HYPOTHESIS everywhere and a theorem nowhere; only its CONSUMPTION
-is re-routed, exactly as in §1. -/
+moves. -/
 
 /-! ## §GK — the G-lever twin -/
 
@@ -1125,12 +1125,12 @@ theorem logChowla2_capstone_final_rawcap'_gk (K : ℕ) (hK : K ≤ 170000000)
 /-! ## §6 — ⟦THE FUSE WIRE, GRADED⟧ (R3, 2026-07-30): THE `M`-SLOPE AT THE FUSE'S BINDER
 
 `S11Hoist` §6 exposes the band constant's shape in `M`: `C' ≤ Cb·M^{2.1}` with `Cb` in the top
-constant block.  This section restates that at the fuse's binder — the same re-plumb §1 does
-for the ungraded split, one conjunct richer — so that a capstone twin can pay
+constant block.  Its `m4_hband_at_door_slot_split_graded_gk` already concludes the fuse's
+binder, so nothing is restated here: a capstone twin that takes it can pay
 `S13BandGate.grade` from `S11HoistGrade.s11_grade_absorption` instead of carrying it.
 
 ⚠ `DoorBandBase_gk K` remains a HYPOTHESIS everywhere and a theorem nowhere; only its CONSUMPTION
-is re-routed, exactly as in §1. -/
+moves. -/
 
 -- #audit (temporary)
 

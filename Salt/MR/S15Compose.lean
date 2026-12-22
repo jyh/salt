@@ -53,7 +53,7 @@ its SIXTEEN residue binders as the landed supply allows, naming every survivor e
 | 12 | `_hepsr` | `s13_theta293_margin_lo` + `le_rfl` | `S13MSelect2.lean:66` |
 | 13 | `hbase5` | `s13_doorRowZeroBase_five` + `s15_block_at_socket` | `S13FramesA.lean:764` |
 | 14 | `hcapraw` | **THE SURVIVOR** — see §C | — |
-| 15 | `hbandbase` | `doorBandBase_family` + `s15_bandGate_of_grade` | `S13BandBase.lean:509` |
+| 15 | `hbandbase` | `doorBandBase_family` + `s15_bandGate_of_grade` | `S13BandBase.lean:502` |
 | 16 | `harith` | `s15_doorArithFrameRho_family` | §2 below |
 
 ## §C — THE ONE SURVIVOR, AND THE CARRIED REGISTER
@@ -72,7 +72,7 @@ out, in TWO named bundles and nowhere else:
 * `S15Sel` (§4) — the `M`-selection system: eleven explicit inequalities (three `M`-lowers,
   two `M`-uppers, the clearing charge and four budget lines, plus `1 ≤ M`).  Nothing opaque is
   hidden inside any field.
-* ONE line of `S13BandGate` (`S13BandBase.lean:481`), carried beside the crossing bound:
+* ONE line of `S13BandGate` (`S13BandBase.lean:474`), carried beside the crossing bound:
   `grade`, `8·C' ≤ (log 2·doorRowFloor M)^{2.501}`.  This is the ⟦B5⟧ item `S14Compose`'s
   frontier names — the twin reveals `C'` AFTER `M`, so `S11HoistGrade.s11_grade_absorption`
   (which closes it at the GRADED wire `m4_hband_at_door_slot_split_graded`, `C' ≤ Cb·M^{2.1}`
@@ -882,7 +882,7 @@ keeps the road's own `g R.Hhi R.ω ≤ R.x` conjunct — which is what §6 needs
 `R.Hlo ≤ max Hcap U1floor` pins `R.Hlo = U1floor` exactly, so every `λ₋`-reading line of
 `S15Sel` is a statement about a scale the CALLER chose, not about an opaque one.
 
-⟦WHAT IS CARRIED⟧ `S15Sel` (§4) and `S13BandGate` (`S13BandBase.lean:481`) — nine plus five
+⟦WHAT IS CARRIED⟧ `S15Sel` (§4) and `S13BandGate` (`S13BandBase.lean:474`) — nine plus five
 explicit inequalities — and `S15CrossingBound`.  Nothing else.
 
 **⟦SUPERSEDED⟧** Superseded by `logChowla2_conditional_graded`. Here `C'` is chosen after `M` and
@@ -1462,7 +1462,7 @@ exactly as landed.
 suppliers carry, and each discard is a wall:
 
 * **`x0M`** reads `x₀ ≤ M` — a `2^{doorRowFloor M}`-fold strengthening of what
-  `S13BandGate'.x0_le` actually asks (`x₀ ≤ 2^{doorRowFloor M}`, `S13BandBase.lean:725`).
+  `S13BandGate'.x0_le` actually asks (`x₀ ≤ 2^{doorRowFloor M}`, `S13BandBase.lean:718`).
   `s15_x0_le` (§3b) is the throwaway bridge between them.  The analytic chain's own `x₀` is
   `≥ exp (exp 100)`, so at the weak form no window admits it and at the tolerant form the
   room is `doorRowFloor M` DOUBLE-LOG units.

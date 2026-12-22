@@ -184,7 +184,7 @@ side** — taken only at the Captain's word or after D-1's pricing report (§7).
   `chi_floor_band_uniform` → **`chi_Llower_band_uniform`, a bare induction-max over the characters of
   every modulus `q ≤ Q`** (`SiegelBand.lean`: *"it has no known growth rate in `Q`"*). The cushion's
   own docstring already says it: *"`K_vt` … has no effective bound anywhere in the corpus"*
-  (`RegisterSupply.lean:575`). **Kvk and Kbulk ARE effective** — Wave K's two numeral stones
+  (`RegisterSupply.lean:568`). **Kvk and Kbulk ARE effective** — Wave K's two numeral stones
   (`cpeel_le_two`, `primeTailConst_le_27`, salt `aa66b675`) bottom them out. **The band arm is the
   whole blocker.**
   ⛔⛔ **AND THE RE-ROUTE I TESTED BEFORE PROPOSING IT IS REFUTED — recorded because it is the
@@ -295,7 +295,7 @@ side** — taken only at the Captain's word or after D-1's pricing report (§7).
   θ=3/4) bars copying quantitative exponents (extract:326-329); the PUBLISHED Prop A.3
   proof is incorrect for slowly-growing M — only the arXiv-v3 corrected proof ports
   (extract:212-217, re-verified at the PDF); A.1's file already holds proof-route
-  arithmetic (`MRTThmA1.lean:191-205`). **F-4 is NOT on the seal's chain** (frozen brief
+  arithmetic (`MRTThmA1.lean:189-199`). **F-4 is NOT on the seal's chain** (frozen brief
   :255 — A.1 cannot serve the phased arc datum): it is a separate campaign against the
   ratified primary, not the next link.
 - **F-5 [B/C] GAP X — the investigation node.** The register measured the mechanism (the

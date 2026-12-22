@@ -33,7 +33,7 @@ The `δ₀`-hypothesis of the door-floor arm moves `6250000^{-5/4} ≈ 3·10⁻�
 
 * §2 `W_second_arm` — Prop 2.4's OTHER arm, `W ≤ H^{1/250}`, which at `B₅ = 12` is exactly
   the gate `3000·loglog H ≤ log H` (law #253: the gate is in-statement).
-* §3 the parametric-`w` LandauL1 variants.  `logq_absorbed` (`LandauL1.lean:197`) is already
+* §3 the parametric-`w` LandauL1 variants.  `logq_absorbed` (`LandauL1.lean:188`) is already
   `w`-general; the three consumers below it pinned `w = 5` IN-STATEMENT, so the sweep needs
   `w`-parametric twins (`door_L1_absorbed_w`, `door_L1_debit_absorbed_w`,
   `chi_floor_real_door_w`) and their `w := 12` corollaries.
@@ -280,13 +280,13 @@ theorem W_second_arm_of_scale {H : ℝ} (hHpos : 0 < H) (hbig : 36000000 ≤ Rea
 
 /-! ## §3 — the parametric-`w` LandauL1 variants
 
-`logq_absorbed` (`LandauL1.lean:197`) is already stated at a free `w`; its three consumers
+`logq_absorbed` (`LandauL1.lean:188`) is already stated at a free `w`; its three consumers
 pinned `w = 5` in-statement.  These are their `w`-parametric twins, plus the `w := 12`
 corollaries the `B₅ = 12` door reads.  The landed `w = 5` forms are untouched. -/
 
 /-- **W-4a — `door_L1_absorbed` at a free door width.**  At a door pinned
 `q ≤ (loglog X)^w` and a polynomial slot `L₁ = c·q^{−A}`, the cost `log(1/L₁)` is below
-`ε·loglog X` past an explicit gate `G` (law #253).  `LandauL1.lean:249` is the `w = 5`
+`ε·loglog X` past an explicit gate `G` (law #253).  `LandauL1.lean:240` is the `w = 5`
 instance. -/
 theorem door_L1_absorbed_w {c A ε w : ℝ} (hc : 0 < c) (hA : 0 ≤ A) (hw : 0 ≤ w) (hε : 0 < ε) :
     ∃ G : ℝ, 0 < G ∧ ∀ (X : ℝ) (q : ℕ), 1 ≤ q →
@@ -315,7 +315,7 @@ theorem door_L1_absorbed_12 {c A ε : ℝ} (hc : 0 < c) (hA : 0 ≤ A) (hε : 0 
 
 /-- **W-4b — `door_L1_debit_absorbed` at a free door width.**  The FULL
 `chi_floor_real_of_L1` debit, absorbed at a door pinned `q ≤ (loglog X)^w`.
-`LandauL1.lean:367` is the `w = 5` instance; the affine-in-`log q` bound
+`LandauL1.lean:358` is the `w = 5` instance; the affine-in-`log q` bound
 (`debit_le_affine_log`) is `w`-free, so only the absorption kernel's `w` moves. -/
 theorem door_L1_debit_absorbed_w {c A Z ε w : ℝ} (hc : 0 < c) (hA : 0 ≤ A) (hZ : 1 ≤ Z)
     (hw : 0 ≤ w) (hε : 0 < ε) :
@@ -346,7 +346,7 @@ theorem door_L1_debit_absorbed_12 {c A Z ε : ℝ} (hc : 0 < c) (hA : 0 ≤ A) (
   door_L1_debit_absorbed_w hc hA hZ (by norm_num) hε
 
 /-- **W-4c — the ROUTE-A floor's door shape at a free door width.**
-`LandauL1.lean:431` (`chi_floor_real_door`) with its in-statement `q ≤ (loglog X)⁵` lifted to
+`LandauL1.lean:422` (`chi_floor_real_door`) with its in-statement `q ≤ (loglog X)⁵` lifted to
 `q ≤ (loglog X)^w`: past an explicit gate `G` on `loglog X`, the bounded-band branch reads
 `loglog X − (3/4)·log(1 + log X) − ε·loglog X − CH2` for ANY prescribed `ε > 0` — the whole
 `L₁`/`q`/`diskConst` debit vanishing into `ε`.  Unconditional GIVEN the interface `hL`. -/

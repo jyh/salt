@@ -577,9 +577,7 @@ tyHash	name
 3090176233	Salt.Chen.Plo_discharge
 3791251702	Salt.Chen.Plo_discharge_priced
 3793591090	Salt.Chen.Plo_low_of_box_disc
-3793591090	Salt.Chen.Plo_low_of_box_disc_sqrtD
 2685922014	Salt.Chen.Plo_sym_of_box_disc
-2685922014	Salt.Chen.Plo_sym_of_box_disc_sqrtD
 4062810200	Salt.Chen.S1set_mertens
 394009925	Salt.Chen.S1set_subset_insert
 777104611	Salt.Chen.S2set'_subset_insert
@@ -1059,7 +1057,6 @@ tyHash	name
 1464450312	Salt.Chen.general_BV_weak
 449471193	Salt.Chen.geom_decay_pointwise
 2998072394	Salt.Chen.geom_shell_sum_le
-2998072394	Salt.Chen.geom_shell_sum_le_cutoff
 1539303279	Salt.Chen.geom_shell_sum_le_dvd
 2014890970	Salt.Chen.geom_tail_majorant
 430367621	Salt.Chen.geom_tail_ratio
@@ -1115,7 +1112,6 @@ tyHash	name
 1007570742	Salt.Chen.hErrSum_reorg
 2094542486	Salt.Chen.hHD_of_box_disc
 3360958951	Salt.Chen.hHD_of_box_discW
-2094542486	Salt.Chen.hHD_of_box_disc_sqrtD
 1913305163	Salt.Chen.hHD_of_generalBV_inputs
 841552367	Salt.Chen.hHD_of_generalBV_window
 3987967228	Salt.Chen.hHD_of_uniform_price
@@ -3313,8 +3309,6 @@ tyHash	name
 2905906190	Salt.Goldbach.gold_sum_blockRemW_split_le
 2128040727	Salt.Goldbach.gold_survivor_W
 152332324	Salt.Goldbach.gold_switch_coprime_N
-3516931139	Salt.Goldbach.gold_switch_hguard
-1933280692	Salt.Goldbach.gold_switch_hnu
 2303391088	Salt.Goldbach.gold_switch_siftedSum_eq_sum_blocks
 1197296794	Salt.Goldbach.gold_switch_upper_B
 1768527310	Salt.Goldbach.goldbach_of_hypotheses_W
@@ -4249,7 +4243,6 @@ tyHash	name
 4205397032	Salt.HB.tm_fiberB_subset
 2108648270	Salt.HB.tm_legality
 571715269	Salt.HB.tm_modulus_law
-1781009552	Salt.HB.tm_nMinus_dvd
 2891671440	Salt.HB.tm_routeA_sum
 2745889862	Salt.HB.tm_routeB_sum
 118235212	Salt.HB.tm_x_ge_one
@@ -5315,7 +5308,6 @@ tyHash	name
 2679005486	Salt.MR.caseA_wide_floor
 643019711	Salt.MR.caseB_ramR_of_collided
 3093173667	Salt.MR.caseB_window_geometry
-4172086295	Salt.MR.cast_div_ge
 339359674	Salt.MR.cauchy_schwarz_intervalIntegral
 2320750571	Salt.MR.cell_bound_pinned_of
 2164384784	Salt.MR.cell_integral_normalized
@@ -5989,7 +5981,6 @@ tyHash	name
 4084941970	Salt.MR.dpoly_block_l2_mvt
 2888601290	Salt.MR.dpoly_eq_sum_blocks
 4218386354	Salt.MR.drop_arith
-419016280	Salt.MR.drop_arith_four
 3841954552	Salt.MR.dualPoly_offdiag_norm_le
 1150945425	Salt.MR.dualPoly_offdiag_vdc_le
 1409473004	Salt.MR.dual_core
@@ -11273,7 +11264,6 @@ tyHash	name
 2606564447	Salt.MaynardK.T_eq_coeff'
 2487093540	Salt.MaynardK.T_eq_coeffM
 1911014126	Salt.MaynardK.T_eq_coeffM_getD
-3315047183	Salt.MaynardK.absInn_le_pas_gen
 3315047183	Salt.MaynardK.absInn_le_pas_gen_s2
 1261937503	Salt.MaynardK.absorbG
 2485752095	Salt.MaynardK.absorb_g

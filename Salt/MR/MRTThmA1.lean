@@ -195,8 +195,8 @@ the union bound needs `Σ_{j≤J} 1/j²` bounded absolutely in `J`.
 
 ⭐ The corpus already had the tail: `Salt.BrunLower.sum_one_div_sq_le` gives
 `Σ_{m ∈ Icc M K} 1/m² ≤ 1/(M−1)` for `2 ≤ M`.  It cannot be used at `M = 1`
-(the bound would read `1/0`), which is exactly why the full-range form was
-missing rather than merely unstated. -/
+(the bound would read `1/0`); the full range, `Σ_{j=1}^{J} 1/j² ≤ 2`, is
+`Salt.MR.sum_inv_sq_le` in `Salt/MR/MultShiu.lean`. -/
 
 /-- **The door as a `Prop`**: `∃ C > 0`, A.1 holds at `C`.  A statement, not a
 theorem — nothing in this development proves it and nothing assumes it. -/

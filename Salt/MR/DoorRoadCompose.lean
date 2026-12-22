@@ -5,7 +5,7 @@ import Salt.MR.M4Maximal
 /-!
 # ⛔⛔ READ FIRST — THIS FILE IS PEDAGOGY, NOT CONTRIBUTION: THE ROAD IS ALREADY LANDED
 
-`M4RowLinear.m4_hbd_of_live_L` (`:2156`) already concludes, **unconditionally on the composition
+`M4RowLinear.m4_hbd_of_live_L` (`:2154`) already concludes, **unconditionally on the composition
 side**, exactly the door's `hbd`:
 
 ```

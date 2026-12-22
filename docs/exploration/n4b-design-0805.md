@@ -282,7 +282,7 @@ executor.
 - (iii) A3 batching Σ m_ρ/‖ρ‖ ≪ log(qT)·log T (sharper than the v2
   claim): `efMultTotal_halfbox_le` (EFSharpMult.lean:1140) + the
   fibring of DensityCrude.lean:100-176 (Finset.sum_fiberwise_of_maps_to)
-  + `harmonic_floor_le_one_add_log` (in use at Goldbach/Final.lean:143).
+  + `harmonic_floor_le_one_add_log` (in use at Goldbach/Final.lean:106).
   Class B. ✔ verified derivable, NO new analytic input
 - (iv) the σ = 1 relaxation, CORRECTED recipe: hσ1 : 1 < σ →
   **hσ1 : 1 ≤ σ** (NOT hβσ) + NEW binder hσ'1 : 1 < σ'; drop the .le
