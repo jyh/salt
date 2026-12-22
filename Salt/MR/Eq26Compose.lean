@@ -170,17 +170,6 @@ private lemma shortSum_norm_le' (a : ℕ → ℂ) (s0 : Finset ℕ) (x h : ℝ) 
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
     (fun m _ _ => norm_nonneg _)
 
-/-- A bounded measurable real function is interval-integrable (the landed copy is
-private). -/
-private lemma bounded_meas_intervalIntegrable {g : ℝ → ℝ} {C : ℝ} (p q : ℝ)
-    (hm : Measurable g) (hb : ∀ x, ‖g x‖ ≤ C) : IntervalIntegrable g volume p q :=
-  ⟨MeasureTheory.Integrable.mono'
-      (_root_.intervalIntegrable_const (μ := volume) (c := C) (a := p) (b := q)).1
-      hm.aestronglyMeasurable (Filter.Eventually.of_forall hb),
-   MeasureTheory.Integrable.mono'
-      (_root_.intervalIntegrable_const (μ := volume) (c := C) (a := p) (b := q)).2
-      hm.aestronglyMeasurable (Filter.Eventually.of_forall hb)⟩
-
 /-- **The `X`-average side condition.**  `‖(1/h)Sⱼ(x) − c‖²` is interval-integrable
 on every interval, for every constant comparand `c` — the integrand Theorem 3's
 mean square actually carries, as against the two-scale difference the landed
@@ -191,7 +180,7 @@ theorem shortSum_sub_const_sq_intervalIntegrable (a : ℕ → ℂ) (s0 : Finset 
       (fun x : ℝ => ‖((1 / h : ℝ) : ℂ) * shortSum a s0 x h - c‖ ^ 2) volume p q := by
   have hm : Measurable (fun x : ℝ => ‖((1 / h : ℝ) : ℂ) * shortSum a s0 x h - c‖ ^ 2) :=
     ((((shortSum_measurable' a s0 h).const_mul _).sub measurable_const).norm).pow_const 2
-  refine bounded_meas_intervalIntegrable (C := (1 / h * ∑ m ∈ s0, ‖a m‖ + ‖c‖) ^ 2) p q hm
+  refine bdd_meas_intervalIntegrable (C := (1 / h * ∑ m ∈ s0, ‖a m‖ + ‖c‖) ^ 2) p q hm
     (fun x => ?_)
   have hc1 : ‖((1 / h : ℝ) : ℂ)‖ = 1 / h := by
     rw [Complex.norm_real, Real.norm_of_nonneg (by positivity : (0 : ℝ) ≤ 1 / h)]

@@ -498,20 +498,11 @@ and `qdiag_bridge`, and with `300/Dstar ≤ 10⁻⁵` so the sharp-`S₁` collis
 `win_ratio_core`'s `eps` budget. -/
 def Dstar : ℕ := 30000000
 
-/-- A product of distinct primes (`hs`) is square-free: Mathlib's
-`Finset.squarefree_prod_of_pairwise_isCoprime`, distinct primes being coprime. -/
-private lemma prod_primes_squarefreeW {s : Finset ℕ} (hs : ∀ p ∈ s, p.Prime) :
-    Squarefree (∏ p ∈ s, p) :=
-  Finset.squarefree_prod_of_pairwise_isCoprime
-    (fun p hp q hq hpq => Nat.coprime_iff_isRelPrime.mp
-      ((Nat.coprime_primes (hs p hp) (hs q hq)).mpr hpq))
-    (fun p hp => (hs p hp).squarefree)
-
 /-- `primorial D` is square-free: the product of the primes `≤ D`
-(`prod_primes_squarefreeW`). -/
+(`prod_primes_squarefree`). -/
 private lemma primorial_squarefreeW (D : ℕ) : Squarefree (primorial D) := by
   unfold primorial
-  exact prod_primes_squarefreeW (fun p hp => (Finset.mem_filter.mp hp).2)
+  exact prod_primes_squarefree (fun p hp => (Finset.mem_filter.mp hp).2)
 
 /-- Each of the five shifts `h_i ≤ 19` is below `Dstar = 3·10⁷` (`hSeq_five_zero` …
 `hSeq_five_four`, by cases on `i`). -/

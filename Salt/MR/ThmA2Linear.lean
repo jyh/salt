@@ -41,72 +41,6 @@ open scoped BigOperators
 private lemma kwide {K M : ℕ} (hK : K ≤ 170000000) (hM : 1 ≤ M) : K ≤ 170000000 * M :=
   le_trans hK (Nat.le_mul_of_pos_right _ (by omega))
 
-/-! ## §0 — the landed `private` stones, re-declared (all door-free) -/
-
-/-- **THE FOUR NUMERALS** (`a2_weight_gates`).  With `w := (X/h)/T` the weight of the
-dyadic family: `0 ≤ w ≤ 1`, and
-
-  `w·(2T·Q₁/X_d + 1) ≤ 9`,  `w·(2·(2T)/X_d + 240) ≤ 244`,
-  `w·(2T/X_d + 1) ≤ 3`,     `w·(2T/X + 1) ≤ 3/2`.
-
-Everything reduces to `(X/h)/X_d ≤ 4/h` (from `X ≤ 4X_d`) and `w ≤ 1` (from `X/h ≤ T`). -/
-private lemma a2_weight_gates {X h T Xd Q1 : ℝ} (hh4 : 4 ≤ h) (hX0 : 0 < X)
-    (hT : X / h ≤ T) (hXd : X ≤ 4 * Xd) (hQ1 : Q1 ≤ h) (hQ10 : 0 ≤ Q1) :
-    0 ≤ X / h / T ∧ X / h / T ≤ 1 ∧
-      X / h / T * (2 * T * Q1 / Xd + 1) ≤ 9 ∧
-      X / h / T * (2 * (2 * T) / Xd + 240) ≤ 244 ∧
-      X / h / T * (2 * T / Xd + 1) ≤ 3 ∧
-      X / h / T * (2 * T / X + 1) ≤ 3 / 2 := by
-  have hh0 : (0 : ℝ) < h := by linarith
-  have hu0 : (0 : ℝ) < X / h := div_pos hX0 hh0
-  have hT0 : (0 : ℝ) < T := lt_of_lt_of_le hu0 hT
-  have hXd0 : (0 : ℝ) < Xd := by linarith
-  have hw0 : (0 : ℝ) ≤ X / h / T := le_of_lt (div_pos hu0 hT0)
-  have hw1 : X / h / T ≤ 1 := (div_le_one hT0).mpr hT
-  have hratio : X / h / Xd ≤ 4 / h := by
-    rw [div_div, div_le_div_iff₀ (by positivity) hh0]
-    nlinarith
-  have hr0 : (0 : ℝ) ≤ X / h / Xd := le_of_lt (div_pos hu0 hXd0)
-  refine ⟨hw0, hw1, ?_, ?_, ?_, ?_⟩
-  · have hid : X / h / T * (2 * T * Q1 / Xd + 1) = 2 * Q1 * (X / h / Xd) + X / h / T := by
-      field_simp
-    have h8 : 2 * Q1 * (X / h / Xd) ≤ 8 := by
-      have hstep : 2 * Q1 * (X / h / Xd) ≤ 2 * Q1 * (4 / h) :=
-        mul_le_mul_of_nonneg_left hratio (by linarith)
-      have hval : 2 * Q1 * (4 / h) ≤ 8 := by
-        rw [show 2 * Q1 * (4 / h) = 8 * Q1 / h by ring, div_le_iff₀ hh0]
-        linarith
-      linarith
-    rw [hid]; linarith
-  · have hid : X / h / T * (2 * (2 * T) / Xd + 240)
-        = 4 * (X / h / Xd) + 240 * (X / h / T) := by
-      field_simp; ring
-    have h16 : 4 * (X / h / Xd) ≤ 4 := by
-      have hstep : 4 * (X / h / Xd) ≤ 4 * (4 / h) :=
-        mul_le_mul_of_nonneg_left hratio (by norm_num)
-      have hval : 4 * (4 / h) ≤ 4 := by
-        rw [show 4 * (4 / h) = 16 / h by ring, div_le_iff₀ hh0]
-        linarith
-      linarith
-    rw [hid]; linarith
-  · have hid : X / h / T * (2 * T / Xd + 1) = 2 * (X / h / Xd) + X / h / T := by
-      field_simp
-    have h8 : 2 * (X / h / Xd) ≤ 2 := by
-      have hstep : 2 * (X / h / Xd) ≤ 2 * (4 / h) :=
-        mul_le_mul_of_nonneg_left hratio (by norm_num)
-      have hval : 2 * (4 / h) ≤ 2 := by
-        rw [show 2 * (4 / h) = 8 / h by ring, div_le_iff₀ hh0]
-        linarith
-      linarith
-    rw [hid]; linarith
-  · have hid : X / h / T * (2 * T / X + 1) = 2 / h + X / h / T := by
-      field_simp
-    have h2 : 2 / h ≤ 1 / 2 := by
-      rw [div_le_div_iff₀ hh0 (by norm_num)]
-      linarith
-    rw [hid]; linarith
-
-
 /-! ### `ThmA2` — `thm_a2'_of_rows` -/
 /-- **thm_A2′, GIVEN THE ROW FAMILY** (`thm_a2'_of_rows_L`).  The frozen five-summand
 interface, with the weighted seam-row family and the `T₀`-band supplied as binders (the
@@ -950,7 +884,7 @@ theorem a2Rows_of_capfree_L :
     hNXd hcoef hwin hQXd hXdbig hN4 hdom ha1 hasupp
   -- ⟦THE WEIGHTING⟧
   obtain ⟨hw0, -, hg9, hg244, hg3, hg32⟩ :=
-    a2_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
+    a3_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
       (Q1 := ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ)) hh4 hX0 hT hX4Xd hQ1h hQ10
   refine (mul_le_mul_of_nonneg_left hinst hw0).trans ?_
   have hRS0 : (0 : ℝ) ≤ a2RowsSum_L M Xd + C * (2 / (M : ℝ)) := by
@@ -1106,7 +1040,7 @@ theorem a2Rows_of_cap_L :
     hSup hNXd hcoef hwin hQXd hXdbig hN4 hdom ha1 hasupp
   -- ⟦THE WEIGHTING⟧
   obtain ⟨hw0, hw1, hg9, hg244, hg3, hg32⟩ :=
-    a2_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
+    a3_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
       (Q1 := ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ)) hh4 hX0 hT hX4Xd hQ1h hQ10
   refine (mul_le_mul_of_nonneg_left hinst hw0).trans ?_
   have hM1' : (1 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hM
@@ -1367,7 +1301,7 @@ theorem a2Rows_of_capfree3_L :
     (F.err _ h2a h2b) hXN hN2 hsupp hNXd hcoef hQXd hXdbig hN4 hdom ha1 hasupp
   -- ⟦THE WEIGHTING⟧
   obtain ⟨hw0, -, hg9, hg244, hg3, hg32⟩ :=
-    a2_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
+    a3_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
       (Q1 := ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ)) hh4 hX0 hT hX4Xd hQ1h hQ10
   refine (mul_le_mul_of_nonneg_left hinst hw0).trans ?_
   have hRS0 : (0 : ℝ) ≤ a2RowsSum_L M Xd + C * (2 / (M : ℝ)) := by
@@ -1490,7 +1424,7 @@ theorem a2Rows_of_capfree3_end_L :
     (F.err _ h2a h2b) hXN hN2 hsupp hNXd hcoef hQXd hXdbig hN4 hdom ha1 hasupp
   -- ⟦THE WEIGHTING⟧
   obtain ⟨hw0, -, hg9, hg244, hg3, hg32⟩ :=
-    a2_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
+    a3_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
       (Q1 := ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ)) hh4 hX0 hT hX4Xd hQ1h hQ10
   refine (mul_le_mul_of_nonneg_left hinst hw0).trans ?_
   have hRS0 : (0 : ℝ) ≤ a2RowsSum_L M Xd + C * (2 / (M : ℝ)) := by
@@ -1656,7 +1590,7 @@ theorem a2Rows_of_capfree_L_gk_kwide (K : ℕ) :
     hNXd hcoef hwin hQXd hXdbig hN4 hdom ha1 hasupp
   -- ⟦THE WEIGHTING⟧
   obtain ⟨hw0, -, hg9, hg244, hg3, hg32⟩ :=
-    a2_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
+    a3_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
       (Q1 := ((calQK (AdoorL M) (s13GK K M) M 1 : ℕ) : ℝ)) hh4 hX0 hT hX4Xd hQ1h hQ10
   refine (mul_le_mul_of_nonneg_left hinst hw0).trans ?_
   have hRS0 : (0 : ℝ) ≤ a2RowsSum_L_gk K M Xd + C * (2 / (M : ℝ)) := by
@@ -1787,7 +1721,7 @@ theorem a2Rows_of_cap_L_gk_kwide (K : ℕ) :
     hSup hNXd hcoef hwin hQXd hXdbig hN4 hdom ha1 hasupp
   -- ⟦THE WEIGHTING⟧
   obtain ⟨hw0, hw1, hg9, hg244, hg3, hg32⟩ :=
-    a2_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
+    a3_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
       (Q1 := ((calQK (AdoorL M) (s13GK K M) M 1 : ℕ) : ℝ)) hh4 hX0 hT hX4Xd hQ1h hQ10
   refine (mul_le_mul_of_nonneg_left hinst hw0).trans ?_
   have hM1' : (1 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hM
@@ -2013,7 +1947,7 @@ theorem a2Rows_of_capfree3_L_gk_kwide (K : ℕ) :
     (F.err _ h2a h2b) hXN hN2 hsupp hNXd hcoef hQXd hXdbig hN4 hdom ha1 hasupp
   -- ⟦THE WEIGHTING⟧
   obtain ⟨hw0, -, hg9, hg244, hg3, hg32⟩ :=
-    a2_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
+    a3_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
       (Q1 := ((calQK (AdoorL M) (s13GK K M) M 1 : ℕ) : ℝ)) hh4 hX0 hT hX4Xd hQ1h hQ10
   refine (mul_le_mul_of_nonneg_left hinst hw0).trans ?_
   have hRS0 : (0 : ℝ) ≤ a2RowsSum_L_gk K M Xd + C * (2 / (M : ℝ)) := by
@@ -2121,7 +2055,7 @@ theorem a2Rows_of_capfree3_end_L_gk_kwide (K : ℕ) :
     (F.err _ h2a h2b) hXN hN2 hsupp hNXd hcoef hQXd hXdbig hN4 hdom ha1 hasupp
   -- ⟦THE WEIGHTING⟧
   obtain ⟨hw0, -, hg9, hg244, hg3, hg32⟩ :=
-    a2_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
+    a3_weight_gates (X := X) (h := h) (T := T) (Xd := (Xd : ℝ))
       (Q1 := ((calQK (AdoorL M) (s13GK K M) M 1 : ℕ) : ℝ)) hh4 hX0 hT hX4Xd hQ1h hQ10
   refine (mul_le_mul_of_nonneg_left hinst hw0).trans ?_
   have hRS0 : (0 : ℝ) ≤ a2RowsSum_L_gk K M Xd + C * (2 / (M : ℝ)) := by
@@ -2156,7 +2090,7 @@ multiplicative data `g c a b cf`, the scale page, the window ladder, `CapFreeFlo
 `kmin`/`Ymax` ladder and its gates, and every `T` with `X/h ≤ T`, `2T ≤ X`, `TannGate X (2T)`:
 `X/h/T · ∫_{seamAnn X (2T)} ‖spoly N a t‖² ≤ a2Mrow_L_gk K Cs C M Xd X ε`. Proof: the instance at
 `hK` of its `_kwide` twin (above), whose body runs the route: `seam_row_number_capfree` at
-`Tann = 2T` under `calFrameK_doorH1_at_L_gk`, then `a2_weight_gates` and `a2_row_weigh` with
+`Tann = 2T` under `calFrameK_doorH1_at_L_gk`, then `a3_weight_gates` and `a2_row_weigh` with
 `level1_term_door_decays_L_gk`. Consumed by `thm_a2'_L_gk` (its cap-free arm);
 `a2Rows_of_capfree_L_gk_kwide` restates it with the ceiling inside the `∀ M`. -/
 theorem a2Rows_of_capfree_L_gk (K : ℕ) (hK : K ≤ 170000000) :

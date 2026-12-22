@@ -217,38 +217,12 @@ every finite interval.  This is byte-for-byte `Lemma14`'s route for
 `Lemma14`'s three helpers are `private`.  **No step-function machinery, no simple functions,
 no new measure theory.** -/
 
-/-- `x ↦ shortSum a s₀ x h` is measurable: a finite sum of indicators of `[m − h, m)`. -/
-private lemma shortSum_meas (a : ℕ → ℂ) (s0 : Finset ℕ) (hlen : ℝ) :
-    Measurable (fun x : ℝ => shortSum a s0 x hlen) := by
-  have hset : ∀ m : ℕ, {x : ℝ | x < (m : ℝ) ∧ (m : ℝ) ≤ x + hlen}
-      = Set.Ico ((m : ℝ) - hlen) (m : ℝ) := by
-    intro m
-    ext x
-    simp only [Set.mem_setOf_eq, Set.mem_Ico]
-    constructor
-    · rintro ⟨h1, h2⟩; exact ⟨by linarith, h1⟩
-    · rintro ⟨h1, h2⟩; exact ⟨h2, by linarith⟩
-  simp only [shortSum, Finset.sum_filter]
-  refine Finset.measurable_sum _ (fun m _ => ?_)
-  exact Measurable.ite (by rw [hset m]; exact measurableSet_Ico) measurable_const
-    measurable_const
-
 /-- The trivial uniform bound `‖shortSum a s₀ x h‖ ≤ ∑_{m ∈ s₀} ‖aₘ‖`. -/
 private lemma shortSum_bound (a : ℕ → ℂ) (s0 : Finset ℕ) (x hlen : ℝ) :
     ‖shortSum a s0 x hlen‖ ≤ ∑ m ∈ s0, ‖a m‖ :=
   le_trans (norm_sum_le _ _)
     (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
       (fun _ _ _ => norm_nonneg _))
-
-/-- A bounded measurable real function is interval-integrable (`Lemma14`'s helper). -/
-private lemma bdd_meas_intervalIntegrable_bridge {f : ℝ → ℝ} {C : ℝ} (p q : ℝ)
-    (hm : Measurable f) (hb : ∀ x, ‖f x‖ ≤ C) : IntervalIntegrable f volume p q :=
-  ⟨MeasureTheory.Integrable.mono'
-      (_root_.intervalIntegrable_const (μ := volume) (c := C) (a := p) (b := q)).1
-      hm.aestronglyMeasurable (Filter.Eventually.of_forall hb),
-   MeasureTheory.Integrable.mono'
-      (_root_.intervalIntegrable_const (μ := volume) (c := C) (a := p) (b := q)).2
-      hm.aestronglyMeasurable (Filter.Eventually.of_forall hb)⟩
 
 /-- **THE INTEGRABILITY OF THE MEAN-SQUARE INTEGRAND**, on every interval.  This is the
 side condition the brief flagged; it costs one measurability lemma and one uniform bound,
@@ -257,8 +231,8 @@ which is why the piecewise-constant structure never has to be exhibited to `Meas
 theorem shortSum_sq_intervalIntegrable (a : ℕ → ℂ) (s0 : Finset ℕ) (hlen p q : ℝ) :
     IntervalIntegrable
       (fun x : ℝ => ‖((1 / hlen : ℝ) : ℂ) * shortSum a s0 x hlen‖ ^ 2) volume p q := by
-  refine bdd_meas_intervalIntegrable_bridge (C := (|1 / hlen| * ∑ m ∈ s0, ‖a m‖) ^ 2) p q
-    (((shortSum_meas a s0 hlen).const_mul _).norm.pow_const 2) (fun x => ?_)
+  refine bdd_meas_intervalIntegrable (C := (|1 / hlen| * ∑ m ∈ s0, ‖a m‖) ^ 2) p q
+    (((shortSum_measurable' a s0 hlen).const_mul _).norm.pow_const 2) (fun x => ?_)
   have hsum0 : (0 : ℝ) ≤ ∑ m ∈ s0, ‖a m‖ :=
     Finset.sum_nonneg (fun m _ => norm_nonneg _)
   have hd : ‖((1 / hlen : ℝ) : ℂ) * shortSum a s0 x hlen‖

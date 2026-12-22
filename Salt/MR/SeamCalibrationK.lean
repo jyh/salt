@@ -523,19 +523,6 @@ theorem log_calP_div_log_calQK {A G M : ℕ} (hA : 1 ≤ A) (hG : 1 ≤ G) (hM :
   rw [log_calP, log_calQK]
   field_simp
 
-/-- `Σ_{j=1}^{Jb} j^{−2} ≤ 2`, uniformly in the cutoff (mathlib's `sum_Ioo_inv_sq_le`; the
-true value is `π²/6 = 1.6449…`, which is not needed — the demand below is checked against
-the `2`). -/
-private lemma sum_invsq_Icc_le_two (Jb : ℕ) :
-    ∑ j ∈ Finset.Icc 1 Jb, ((j : ℝ) ^ 2)⁻¹ ≤ 2 := by
-  have hset : Finset.Ioo 0 (Jb + 1) = Finset.Icc 1 Jb := by
-    ext x
-    simp only [Finset.mem_Ioo, Finset.mem_Icc]
-    omega
-  have h := sum_Ioo_inv_sq_le (α := ℝ) 0 (Jb + 1)
-  rw [hset] at h
-  simpa using h
-
 /-- **THE `j`-COLLECTION IS `≤ 2/M` — THE NUMBER THE SEAM ROW NEEDS** (`sum_ratioK_le`).
 The `j²`-decay MR's eq (28) demands is restored by the re-pin, and the bound is UNIFORM in
 the cutoff `Jb` — the exact failure `TypicalPrice.sum_calibrated_ratio_eq` (`= Jb/2`) and
@@ -556,7 +543,7 @@ theorem sum_ratioK_le {A G M : ℕ} (hA : 1 ≤ A) (hG : 1 ≤ G) (hM : 1 ≤ M)
     field_simp
   rw [Finset.sum_congr rfl hcongr, ← Finset.mul_sum]
   have hstep : (M : ℝ)⁻¹ * ∑ j ∈ Finset.Icc 1 Jb, ((j : ℝ) ^ 2)⁻¹ ≤ (M : ℝ)⁻¹ * 2 :=
-    mul_le_mul_of_nonneg_left (sum_invsq_Icc_le_two Jb) (by positivity)
+    mul_le_mul_of_nonneg_left (Salt.TwinBar.sum_inv_sq_Icc_le Jb) (by positivity)
   calc (M : ℝ)⁻¹ * ∑ j ∈ Finset.Icc 1 Jb, ((j : ℝ) ^ 2)⁻¹ ≤ (M : ℝ)⁻¹ * 2 := hstep
     _ = 2 / (M : ℝ) := by field_simp
 

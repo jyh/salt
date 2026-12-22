@@ -117,12 +117,6 @@ lemma log_max_two_le_of_le_arcDen_h {q H h : ℕ} (hh : 0 < h)
   rwa [Real.log_mul (ne_of_gt hh0) (by linarith : arcDen 12 H ≠ 0),
     log_arcDen_twelve hlogH] at h
 
-/-- `log 4 = 2·log 2`.  `RbdSupply`'s copy is `private` to that file; this is the same
-one-liner, kept local for the same reason. -/
-private lemma log_four_eq_two_mul_log_two : Real.log 4 = 2 * Real.log 2 := by
-  rw [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, Real.log_pow]
-  push_cast; ring
-
 /-! ## §2 — the three `RbdSupply` rows at the inflated cap
 
 Each is the landed proof re-run against `L + 12Λ` where it read `12Λ`.  Two of the three
@@ -169,7 +163,7 @@ lemma vkDebitConst_le_of_le_arcDen_h {q H h : ℕ} [NeZero q] (hh : 0 < h)
   have hlogq := log_le_of_le_arcDen_h hh hH hq
   have hC := log_vkEuler_mul_vkTwist_le (q := q)
   have h2 := Real.log_two_lt_d9
-  have h4 := log_four_eq_two_mul_log_two
+  have h4 := log_four_eq_aux
   unfold vkDebitConst
   linarith
 
@@ -193,7 +187,7 @@ lemma vkMidDebitSharp_le_of_le_arcDen_h {q H h : ℕ} [NeZero q] (hh : 0 < h)
   have hlogq0 : (0 : ℝ) ≤ Real.log q := Real.log_nonneg hq1
   have h2 := Real.log_two_lt_d9
   have h2pos : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
-  have h4 := log_four_eq_two_mul_log_two
+  have h4 := log_four_eq_aux
   set LH : ℝ := Real.log (Real.log (H : ℝ)) with hLHdef
   set Lh : ℝ := Real.log h with hLhdef
   have hE1 : (1 : ℝ) ≤ Real.exp (Real.exp 100) := by
