@@ -54,7 +54,7 @@ applications each `≤ K·(4x)/(log)^A`, summing to `O(log³x)·4x/(log)^A = O(x
 clears `x/(log)^{10}` for `A ≥ 13` (the `A = 14`, `C0 = 16`, `B = 16`-family: `A + 2 = 16 ≤ C0, B`,
 and `A − 3 = 11 ≥ 10`).
 
-### ★ THE RESIDUAL GAP (catch; see the closing flag; since, or bypassed: `chen_headline`) ★
+### ★ THE RESIDUAL GAP (catch; see the closing flag; since: `medium_box_price_at_op_band`, `ChenFinal2`) ★
 
 `cutoff_BV_at_op` is priced by CANCELLATION on the `m`-side (`X`-side): it requires
 `√x ≤ 4·X` (`GlueBV.cutoff_BV_at_op`'s `hsqrt4X`, discharged through `DivisorBound.hdiv_discharge`).

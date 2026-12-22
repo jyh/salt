@@ -93,7 +93,7 @@ The proof is the Nathanson/Rosser combinatorial-chain induction:
 Lemma 11 — the `Tₙ` chain induction that couples the analytic `fₙ`/`h`/`H` bounds
 to the prime sums through hypothesis (4)) is a **named hypothesis** here, not
 discharged.  It was the analytic heart of C1c, and landed later in the chain
-`hmain_upper`/`hmain_lower` → `bjs_theorem6_windowed_upper`/`_lower`.  Everything else —
+`hmain_upper`/`hmain_lower` → `bjs_theorem6_sharpB_final_upper`/`_lower` (`SharpClose`; discharges `hstep`/`hτrec`/`htau`, keeping `h4`).  Everything else —
 the full Rosser combinatorics (layers 1+2) and the assembly (5) — is proved.
 -/
 

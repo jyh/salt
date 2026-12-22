@@ -63,7 +63,7 @@ PNT) was the one remaining analytic input; `windowPNT_holds` discharges it since
 * **Halt #1 — the `PpLevel` mathlib gap.**  The pp-in-AP per-`q` count needs the
   root count of `X^k ≡ a (mod q)`, a residue-class root count mathlib does not
   provide; carried as the named `PpLevel` obligation (`pilot.md`, the SMALLQ /
-  bridge entries, 2026-07-17 ~19:20).
+  bridge entries, 2026-07-17 ~19:20; discharged since by `ppLevel_holds`, `PpAssembly`).
 * **Halt #2 — the `hwin` global-scale combinator defect.**  The house combinator
   `pieceObligationU_of_multiblock` demands every block balanced at the GLOBAL
   scale; `hwin ∧ hdecomp` are jointly unsatisfiable for `vP3` (concrete witness:
