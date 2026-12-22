@@ -25596,7 +25596,7 @@ quantity to what is counted (W5). The negation then gets stronger (`not_fulcrum_
 - The crown's twin-horn use of `siegel_theorem` (`Salt/HB/CrownTheorem1.lean:6627`): the wrong horn. Under `F` a Siegel zero
   exists, so the fixed standoff that would replace Siegel is false there by construction.
 
-**Honest zeros (the trade has nothing to act on).** Maynard under `EH (1/2)` (BV, unconditional) · `TwinB_min` (already
+**Honest zeros (the trade has nothing to act on).** Maynard at level 1/2 (BV gives `HasLevel (1/2)`, unconditional; not `EH (1/2)`) · `TwinB_min` (already
 minimal; there is no distributional binder) · `Z θ A₀ ↔ TPC` (an iff) · `twinPrimeConjecture_of_frequently_pos` (already
 bare unboundedness) · the exchange-rate wall (a negative result; its hypothesis was already widened to every sign function).
 Out of lane or already done: `N7Exit` (the live crown campaign; window and quality already audited) and `MRTUniformity`

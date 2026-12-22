@@ -168,7 +168,7 @@ The L¹/L² CS bridge (verified): `Σ_f(1/φf)Σ*_χ M_χ ≤ √(Σ_f(f/φf)Σ*
   re-freeze, one round).
 - V5.1/V6.1 floors: land at whatever θ/form V0.2's audit shows is
   consumable; if the consumer genuinely needs `EH θ` Prop-shape, add the
-  `HasLevel → EH`-bridge as V5b and flag.
+  `HasLevel → EH`-bridge as V5b and flag. (Not needed: `bounded_gaps_from_level` consumes `HasLevel (1/2)`. `HasLevel` says nothing of the moduli between `x^θ/(log x)^B` and `x^θ`, so the bridge does not follow from it.)
 - The rung is DONE at V6.1; BDH-sharpening (`Qx·logx`, needs SW anyway)
   and the k=105 certificate are explicitly OUT (future rungs).
 
