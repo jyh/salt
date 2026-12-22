@@ -9,13 +9,13 @@ ledgers `Salt/*/All.lean` -- resolves each to its declaration site, and classifi
                       (HEURISTIC) a theorem whose conclusion is `=`/`↔` and whose proof
                       is rfl-shaped (`rfl`, `Iff.rfl`, `by rfl`, `by unfold/delta ...`)
     statement-only    a Prop-valued def/abbrev/structure/class/inductive: STATES, proves nothing
-    conditional       a theorem/lemma with an explicit/instance binder (or a top-level
-                      premise of its conclusion) whose TYPE's head symbol -- walked through
-                      leading ∀ / → and through ∧ -- is a corpus-declared Prop-valued name, or one of
+    conditional       a theorem/lemma with an explicit/instance binder, or a premise that its conclusion
+                      assumes at any depth (`∃ R, … ∧ (P R → goal)`), whose TYPE's head symbol -- walked
+                      through ∀ / ∃ / ∀ᶠ / → and through ∧ -- is a corpus-declared Prop-valued name, or one of
                       mathlib's open conjectures in OPEN_CONSTS (`RiemannHypothesis`)
-    no-hypothesis-found  a theorem/lemma with no such binder. A word about this PARSER, not about the
+    no-hypothesis-found  a theorem/lemma with no such premise. A word about this PARSER, not about the
                       theorem: a premise written out in full (`2 ≤ q`, `∀ N, ∃ x, …`) does not count, and
-                      a named one under `∃` / `∀ᶠ` / `↔`, or assumed deeper inside the conclusion, is not seen
+                      a named one under `↔` or `∨`, or in an implicit binder, can be missed
     unresolved        the audited name has no declaration site this parser can find
 
   OBJECT (one or more tags): from the declaration's PATH and from SYMBOLS in its statement,
@@ -62,7 +62,7 @@ PAGE = os.path.join("docs", "CATALOGUE.md")
 COMMAND = "python3 scripts/results_catalogue.py"
 
 # The word for a theorem in which this parser found no hypothesis. It was `unconditional`, which is false of a theorem that writes its
-# premise out; `no-named-hypothesis` would be false of one that assumes a named proposition where the parser does not look.
+# premise out; `no-named-hypothesis` would be false of one that names a proposition where the parser does not look.
 PLAIN = "no-hypothesis-found"
 KINDS = [PLAIN, "conditional", "statement-only", "infrastructure", "unresolved"]
 OBJECTS = ["zeros", "sieves", "characters", "entropy", "exponential sums", "other"]
@@ -294,27 +294,64 @@ def heads(t: str) -> list[str]:
     return [m.group(0)] if m else []
 
 
-def hyp_heads(t: str) -> list:
-    """Binder heads WITH POLARITY: `(h, neg)`. A binder `¬ P …` or `P … → False` is a
-    hypothesis on P at NEGATIVE polarity — reading its head as `Not`/`False` (the walk
-    before 2026-09-26) classed such results as having no hypothesis (31 audited names; found by
-    scripts/fulcrum_census.py)."""
-    parts = arrow_parts(t)
-    concl = strip_parens(parts[-1])
-    if concl == "False" and len(parts) > 1:
-        return [(h, True) for h in heads(parts[-2])]
-    out = []
-    for h in heads(t):
-        if h == "Not":
-            c = concl
-            conj = split_top(c, "∧")
-            for piece in (conj if len(conj) > 1 else [c]):
-                piece = strip_parens(piece)
-                if piece.startswith("¬"):
-                    out += [(g, True) for g in heads(piece[1:])]
-        else:
-            out.append((h, False))
-    return out
+QUANTIFIER_RE = re.compile(r"∀ᶠ|∃ᶠ|∀ᵐ|∃!|∀|∃")
+
+
+def split_scoped(s: str, sep: str) -> list[str]:
+    """Split s at the depth-0 `sep`s that stand BEFORE its first depth-0 quantifier or `fun`: such a binder's scope runs
+    to the end, so `A → ∀ g : ℕ → ℕ, P g → Q` has two parts at `→`, and `∃ x, A x → B x` has one."""
+    q = find_top(s, lambda t, i: t.startswith(("∀", "∃", "λ"), i) or (t.startswith("fun ", i) and not re.match(r"[\w'.]", t[i - 1:i] or " ")))
+    if q < 0: q = len(s)
+    parts = split_top(s[:q], sep)
+    parts[-1] += s[q:]
+    return [p.strip() for p in parts]
+
+
+def quantified(t: str):
+    """(quantifier, binder text, body) of a type that starts with a quantifier, else None."""
+    m = QUANTIFIER_RE.match(t)
+    c = find_top(t, lambda s, i: s[i] == ",") if m else -1
+    return (m.group(0), t[m.end():c].strip(), t[c + 1:].strip()) if c > 0 else None
+
+
+def hyp_heads(t: str, neg: bool = False) -> list:
+    """What a hypothesis of type `t` SAYS: its head symbols with their polarity, `(h, neg)`. Walked: the body of any
+    quantifier (`∀`, `∃`, `∀ᶠ`), the last part of an arrow, every side of `∧`, and `¬`, which flips the polarity, as
+    `P → False` does. NOT walked: a premise of the hypothesis (`P → Q` says Q, and assumes nothing about P), `↔`, `∨`."""
+    t = strip_parens(t)
+    q = quantified(t)
+    if q: return hyp_heads(q[2], neg)
+    if len(split_scoped(t, "↔")) > 1: return []
+    parts = split_scoped(t, "→")
+    if len(parts) > 1:
+        if strip_parens(parts[-1]) == "False": return hyp_heads(parts[-2], not neg)
+        return hyp_heads(parts[-1], neg)
+    if len(split_scoped(t, "∨")) > 1: return []
+    conj = split_scoped(t, "∧")
+    if len(conj) > 1: return [h for c in conj for h in hyp_heads(c, neg)]
+    m = re.match(r"¬|Not\b", t)
+    if m: return hyp_heads(t[m.end():], not neg)
+    return [(h, neg) for h in heads(t)]
+
+
+def assumed(t: str) -> list[str]:
+    """The premises that a CONCLUSION of type `t` assumes, at every depth: the typed binders of a `∀` and the parts before
+    an arrow, under `∃`, `∀ᶠ` and `∧` too. A clause that ends in `P → False` proves `¬ P`: that P is refuted, not assumed.
+    NOT walked: `↔`, `∨`, and a statement under `¬`."""
+    t = strip_parens(t)
+    q = quantified(t)
+    if q:
+        bs, rest = parse_binders(q[1])
+        k = top_colon(rest)                            # `∀ h : P, …`, a binder with no brackets
+        types = [typ for _, _, typ in bs if typ] + ([rest[k + 1:].strip()] if k >= 0 else [])
+        return (types if q[0] == "∀" else []) + assumed(q[2])
+    if len(split_scoped(t, "↔")) > 1: return []
+    parts = split_scoped(t, "→")
+    if len(parts) > 1:
+        return parts[:-2] if strip_parens(parts[-1]) == "False" else parts[:-1] + assumed(parts[-1])
+    if len(split_scoped(t, "∨")) > 1: return []
+    conj = split_scoped(t, "∧")
+    return [p for c in conj for p in assumed(c)] if len(conj) > 1 else []
 
 
 class Scope:
@@ -537,6 +574,31 @@ RFL_RE = re.compile(r"^(rfl|Iff\.rfl|Eq\.refl\b.*|by\s+(rfl|unfold\b.*|delta\b.*
 OPEN_CONSTS = ("RiemannHypothesis",)
 
 
+def named_prop(ident: str, d, propdefs):
+    """The corpus proposition, or the open conjecture of mathlib, that `ident` names in the scope of `d`, else None."""
+    last = ident.rsplit(".", 1)[-1]
+    return resolve(ident, d.ns, d.opens, propdefs) or (last if last in OPEN_CONSTS else None)
+
+
+def premise_types(d) -> list[str]:
+    """The binder walk: the types of the explicit and instance binders, of the section variables that the statement uses,
+    and of the premises that the conclusion assumes."""
+    bs, concl = split_decl(d)
+    toks = set(IDENT_RE.findall(d.stmt)) | d.includes
+    used = [b for b in d.vars if b[0] in ("(", "[") and any(n in toks for n in b[1])]
+    return [typ for op, _, typ in used + bs if op in ("(", "[") and typ] + (assumed(concl) if concl is not None else [])
+
+
+def named_elsewhere(d, propdefs) -> list[str]:
+    """Every proposition that a premise of `d` names, wherever it stands in it."""
+    out = []
+    for t in premise_types(d):
+        for x in IDENT_RE.findall(t):
+            r = named_prop(x, d, propdefs)
+            if r and r not in out: out.append(r)
+    return out
+
+
 def classify(d, propdefs):
     """Returns (kind, hypothesis-name list, statement text used)."""
     bs, concl = split_decl(d)
@@ -557,18 +619,10 @@ def classify(d, propdefs):
                             and s[i + 1:i + 2] not in ("O", "o", "ᶠ", "=")) >= 0) \
                 and RFL_RE.match(d.body or ""):
             return "infrastructure", []
-    # the binder walk
-    stmt_tokens = set(IDENT_RE.findall(d.stmt))
-    used_vars = [b for b in d.vars
-                 if (b[0] == "(" or b[0] == "[") and b[1] and
-                 any(n in stmt_tokens or n in d.includes for n in b[1])]
-    types = [typ for op, names, typ in used_vars + bs if op in ("(", "[") and typ]
-    if concl is not None:
-        types += arrow_parts(concl)[:-1]
     hyps = []
-    for t in types:
+    for t in premise_types(d):
         for h, neg in hyp_heads(t):
-            r = resolve(h, d.ns, d.opens, propdefs) or (h.rsplit(".", 1)[-1] if h.rsplit(".", 1)[-1] in OPEN_CONSTS else None)
+            r = named_prop(h, d, propdefs)
             if r:
                 r = ("¬" + r) if neg else r
                 if r not in hyps: hyps.append(r)
@@ -781,12 +835,13 @@ def build(files: dict[str, str], ledgers: list[str], baseline=None, premises=Non
         a = audited[name]
         if not a["resolved"]:
             lp, ln = unresolved_ctx[name]
-            rows.append(dict(name=name, kind="unresolved", free=None, premise=None, path=lp, line=ln, hyps=[],
+            rows.append(dict(name=name, kind="unresolved", free=None, premise=None, path=lp, line=ln, hyps=[], elsewhere=[],
                              objects=objects_for(lp, "")))
             continue
         d = decls[name]
         kind, hyps = classify(d, propdefs)
         rows.append(dict(name=name, kind=kind, free=free.get(name), premise=prem.get(name), path=d.path, line=d.line, hyps=hyps,
+                         elsewhere=named_elsewhere(d, propdefs) if kind == PLAIN else [],
                          objects=objects_for(d.path, d.stmt)))
     receipt = dict(ledgers=len(ledgers), with_commands=sum(1 for v in per_ledger.values() if v),
                    parsed=raw_count, distinct=len(audited),
@@ -858,17 +913,22 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
         L.append("| %s | %d | " % (k, len(ks)) + " | ".join(str(sum(1 for x in ks if o in x["objects"])) for o in OBJECTS) + " |")
     L.append("| **all** | %d | " % len(rows) + " | ".join(str(sum(1 for x in rows if o in x["objects"])) for o in OBJECTS) + " |")
     L.append("")
-    L.append("**`%s` does not mean unconditional.** It is a word about the parser: it found no proposition of this "
-             "corpus, and no `RiemannHypothesis`, at the HEAD of a binder or of a premise at the top of the conclusion. "
-             "It does not see one that stands under `∃`, `∀ᶠ` or `↔`, one that is only the premise of a binder "
-             "(`(h : ∀ s t, P s t → …)`), or one assumed deeper inside the conclusion (`∃ R, … ∧ (P R → goal)`). So some "
-             "results listed here do assume a named proposition: `Salt.MR.logChowla2_ineffective_v2` assumes "
-             "`S16CofactorSupply_L_gk` and `S16BaseScaleCap96_L_gk` in the last clause of its conclusion. "
+    named = sorted((x for x in rows if x["elsewhere"]), key=lambda x: (x["path"], x["line"]))
+    L.append("**`%s` does not mean unconditional.** It is a word about the parser: no premise says a proposition of this "
+             "corpus, or `RiemannHypothesis`, by name. The premises are the binders and whatever the conclusion assumes at any "
+             "depth (`∃ R, … ∧ (P R → goal)`), and each is read through `∀`, `∃`, `∀ᶠ`, `→` and `∧`. The parser can miss a "
+             "proposition under `↔` or `∨`, or in an implicit binder. In %d of these names a premise names a proposition where it "
+             "is not assumed, or where the parser cannot tell; a section below lists them. "
              "A premise written out in full does not count either, and it can be the whole difficulty: "
              "`Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at "
              "arbitrarily large `x`, an open problem. The names whose premise a reader found open or unproved are marked "
              "and listed below; a name with no mark has not been cleared. Read the statement. Earlier versions of "
-             "this page called this kind `unconditional`." % PLAIN)
+             "this page called this kind `unconditional`." % (PLAIN, len(named)))
+    L.append("")
+    L.append("**`conditional` does not mean open.** It says that a premise has a name. The premise can be a side condition that "
+             "the caller meets: `Salt.MR.logChowla2_ineffective_v7` asks `XCeilRiderStrict` of a function that the caller picks, "
+             "and `Salt.MR.xceilRiderStrict_zero` proves it of the zero function. `docs/METHODS-CATALOGUE.md` gives the status of "
+             "each named proposition.")
     L.append("")
     L.append("## LIMITS — read these beside every count above")
     L.append("")
@@ -878,11 +938,14 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
              "or is `include`d; implicit `{}`/`⦃⦄` binders are NOT walked.")
     L.append("- **Unresolved: %d.** A name the parser cannot find a declaration site for is listed in its own "
              "section, never dropped. Unresolved ≠ absent from Lean." % r["unresolved"])
-    L.append("- **The conditional test** is the binder's HEAD SYMBOL (walked through leading `∀`/`→` and through `∧`) "
-             "resolved against the corpus Prop-valued set; premises `A → …` at the top of the conclusion count as "
-             "binders. A binder `¬ P …` or `P … → False` is a hypothesis on P at NEGATIVE polarity, listed as "
-             "`¬P` (since 2026-09-26; before, 31 such results read as having no hypothesis); a `¬ P` in a binder's own "
-             "ANTECEDENT (`¬ P → Q`) is not walked — the hypothesis there is Q. A hypothesis whose head is a mathlib or infix Prop (`2 ≤ x`, `Tendsto …`, `Squarefree P`) "
+    L.append("- **The conditional test** is the premise's HEAD SYMBOL (walked through `∀`, `∃`, `∀ᶠ`, `→` and `∧`) "
+             "resolved against the corpus Prop-valued set. A premise is a binder, or what stands before an arrow, or in a typed "
+             "`∀` binder, at any depth of the conclusion (since 2026-12-22; before, only at its top). A binder `¬ P …` or "
+             "`P … → False` is a hypothesis on P at NEGATIVE polarity, listed as `¬P` (since 2026-09-26). A clause of the "
+             "CONCLUSION that ends in `P … → False` refutes P and does not assume it. A premise's own ANTECEDENT is not walked: "
+             "`P → Q` as a hypothesis says Q. A theorem that states what a proposition costs (`P ρ → c ≤ ρ`) assumes it by this "
+             "rule and is conditional, `Salt.MR.crownK6_flat_order_forced` for one; so is a theorem that supplies P in one clause and "
+             "assumes it in another (`Salt.MR.crownNV_landedW_nonvacuous`). A hypothesis whose head is a mathlib or infix Prop (`2 ≤ x`, `Tendsto …`, `Squarefree P`) "
              "does not make a result conditional, except mathlib's open conjectures on the script's `OPEN_CONSTS` list "
              "(`RiemannHypothesis`). The Prop-valued set is itself heuristic: `: Prop` / `: … → Prop` "
              "ascriptions, structures/classes all of whose fields look Prop-shaped, and untyped defs whose body is "
@@ -943,6 +1006,15 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
     if withp:
         L.append("| name | file:line | class | the premise |"); L.append("|---|---|---|---|")
         for x in withp: L.append("| `%s` | %s:%d | %s | %s |" % (md_escape(x["name"]), x["path"], x["line"], x["premise"][0], md_escape(x["premise"][1])))
+    else: L.append("(none)")
+    L.append("")
+    L.append("## `%s`, but a premise names a proposition somewhere (%d)" % (PLAIN, len(named)))
+    L.append("")
+    L.append("In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (`S.filter P`), or under `↔` or `∨`.")
+    L.append("")
+    if named:
+        L.append("| name | file:line | named |"); L.append("|---|---|---|")
+        for x in named: L.append("| `%s` | %s:%d | %s |" % (md_escape(x["name"]), x["path"], x["line"], ", ".join("`%s`" % h for h in x["elsewhere"])))
     else: L.append("(none)")
     L.append("")
     for k in KINDS:
@@ -1025,8 +1097,19 @@ theorem cond_forallhyp (h : ForallHyp) : True := trivial
 theorem cond_forallopaque (h : ForallOpaque) : True := trivial
 theorem cond_rh (hRH : RiemannHypothesis) : True := trivial
 theorem cond_notrh (h : ¬ RiemannHypothesis) : True := trivial
-theorem unseen_inner : ∃ n : ℕ, n ≤ 5 ∧ (SWHyp n → True) := ⟨0, by omega, fun _ => trivial⟩
-theorem unseen_eventually (h : ∀ᶠ n in atTop, SWHyp n) : True := trivial
+theorem cond_inner : ∃ n : ℕ, n ≤ 5 ∧ (SWHyp n → True) := ⟨0, by omega, fun _ => trivial⟩
+theorem cond_eventually (h : ∀ᶠ n in atTop, SWHyp n) : True := trivial
+theorem cond_exists (h : ∃ n ∈ Finset.range 3, SWHyp n) : True := trivial
+theorem cond_exists_and (h : ∃ n : ℕ, n ≤ 5 ∧ ¬ SWHyp n) : True := trivial
+theorem cond_scope : 1 ≤ 2 → ∀ g : ℕ → ℕ, SWHyp (g 1) → True := fun _ _ _ => trivial
+theorem cond_named_binder : ∃ n : ℕ, ∀ h : SWHyp n, n ≤ 5 := ⟨0, fun _ => by omega⟩
+theorem supplies : ∃ n : ℕ, SWHyp n ∧ ∀ m : ℕ, m ≤ n → m ≤ 7 := sorry
+theorem supplies_binder : ∃ (n : ℕ) (_h : SWHyp n), n ≤ 7 := sorry
+theorem refutes : ∃ n : ℕ, n ≤ 5 ∧ (1 ≤ n → SWHyp n → False) := sorry
+theorem refutes_all : ¬ ∀ n : ℕ, SWHyp n → n ≤ 5 := sorry
+theorem antecedent (h : ∀ n : ℕ, SWHyp n → n ≤ 5) : True := trivial
+theorem unseen_iff (h : SWHyp 1 ↔ 2 ≤ 1) : True := trivial
+theorem unseen_or (h : SWHyp 1 ∨ 2 ≤ 1) : True := trivial
 theorem free_c (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat.cast_nonneg n, le_rfl⟩
 theorem free_k (h : SWHyp 2) (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat.cast_nonneg n, le_rfl⟩
 theorem free_o (n : ℕ) : ∃ c : ℝ, 0 < c ∧ c * 0 ≤ (n : ℝ) := ⟨1, one_pos, by simp⟩
@@ -1055,7 +1138,9 @@ import Salt.Fx.Main
 #audit_axioms Salt.Fx.TypeFam Salt.Fx.ForallHyp Salt.Fx.uncond_typefam Salt.Fx.cond_forallhyp
 #audit_axioms Salt.Fx.ForallOpaque Salt.Fx.cond_forallopaque
 #audit_axioms Salt.Fx.cond_rh Salt.Fx.cond_notrh
-#audit_axioms Salt.Fx.unseen_inner Salt.Fx.unseen_eventually
+#audit_axioms Salt.Fx.cond_inner Salt.Fx.cond_eventually Salt.Fx.cond_exists Salt.Fx.cond_exists_and Salt.Fx.cond_scope
+#audit_axioms Salt.Fx.cond_named_binder Salt.Fx.supplies Salt.Fx.refutes Salt.Fx.refutes_all Salt.Fx.antecedent
+#audit_axioms Salt.Fx.unseen_iff Salt.Fx.unseen_or Salt.Fx.supplies_binder
 #audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_o
 #audit_axioms Salt.Fx.prem_open Salt.Fx.prem_unp Salt.Fx.prem_var
 namespace Salt.Fx
@@ -1099,8 +1184,13 @@ EXPECT = {
     "Salt.Fx.free_c": PLAIN, "Salt.Fx.free_k": "conditional", "Salt.Fx.free_o": PLAIN,
     # an open conjecture of mathlib is a named hypothesis
     "Salt.Fx.cond_rh": "conditional", "Salt.Fx.cond_notrh": "conditional",
-    # a DISCLOSED LIMIT, pinned: a named hypothesis inside the conclusion, or under `∀ᶠ`, is not found
-    "Salt.Fx.unseen_inner": PLAIN, "Salt.Fx.unseen_eventually": PLAIN,
+    # a premise that the conclusion assumes below its top, and a hypothesis under `∀ᶠ` or `∃`
+    "Salt.Fx.cond_inner": "conditional", "Salt.Fx.cond_eventually": "conditional", "Salt.Fx.cond_exists": "conditional",
+    "Salt.Fx.cond_exists_and": "conditional", "Salt.Fx.cond_scope": "conditional", "Salt.Fx.cond_named_binder": "conditional",
+    # what is not assumed: a proposition that the conclusion supplies or refutes, and the antecedent of a premise
+    "Salt.Fx.supplies": PLAIN, "Salt.Fx.supplies_binder": PLAIN, "Salt.Fx.refutes": PLAIN, "Salt.Fx.refutes_all": PLAIN, "Salt.Fx.antecedent": PLAIN,
+    # a DISCLOSED LIMIT, pinned: a named hypothesis under `↔` or `∨` is not found
+    "Salt.Fx.unseen_iff": PLAIN, "Salt.Fx.unseen_or": PLAIN,
     # the premise mark changes no KIND: a premise written out names no hypothesis
     "Salt.Fx.prem_open": PLAIN, "Salt.Fx.prem_unp": PLAIN, "Salt.Fx.prem_var": PLAIN,
 }
@@ -1126,7 +1216,15 @@ EXPECT_HYPS = {"Salt.Fx.cond_simple": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_forall": 
                "Salt.Fx.cond_neg": ["¬Salt.Fx.SWHyp"], "Salt.Fx.cond_negfalse": ["¬Salt.Fx.SWHyp"],
                "Salt.Fx.uncond_typefam": [], "Salt.Fx.cond_forallhyp": ["Salt.Fx.ForallHyp"],
                "Salt.Fx.cond_forallopaque": ["Salt.Fx.ForallOpaque"],
+               "Salt.Fx.cond_inner": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_eventually": ["Salt.Fx.SWHyp"],
+               "Salt.Fx.cond_exists": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_exists_and": ["¬Salt.Fx.SWHyp"],
+               "Salt.Fx.cond_scope": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_named_binder": ["Salt.Fx.SWHyp"],
                "Salt.Fx.cond_rh": ["RiemannHypothesis"], "Salt.Fx.cond_notrh": ["¬RiemannHypothesis"]}
+
+# names with no hypothesis found whose premise names a proposition somewhere: the page's own list of them
+EXPECT_ELSEWHERE = ["Salt.Fx.antecedent", "Salt.Fx.unseen_iff", "Salt.Fx.unseen_or"]
+EXPECT_ELSEWHERE_PAGE = ["In 3 of these names a premise names a proposition", "but a premise names a proposition somewhere (3)",
+                         "| `Salt.Fx.antecedent` | Salt/Fx/Main.lean:"]
 
 
 def check_fixture(fx) -> list[str]:
@@ -1142,10 +1240,12 @@ def check_fixture(fx) -> list[str]:
     errs = ["baseline line %d: %s" % b for b in bad] + ["premise line %d: %s" % b for b in pbad]
     marks = {n: r["premise"][0] for n, r in got.items() if r["premise"]}
     if marks != EXPECT_PREMISE: errs.append("premise marks %s" % sorted(marks.items()))
+    named = sorted(n for n, r in got.items() if r["elsewhere"])
+    if named != EXPECT_ELSEWHERE: errs.append("named elsewhere %s" % named)
     free = {n: r["free"] for n, r in got.items() if r["free"]}
     if free != EXPECT_FREE: errs.append("free marks %s" % sorted(free.items()))
     page = render(rows, rc, "fixture", "fixture")
-    for want in EXPECT_FREE_PAGE + EXPECT_PREMISE_PAGE:
+    for want in EXPECT_FREE_PAGE + EXPECT_PREMISE_PAGE + EXPECT_ELSEWHERE_PAGE:
         if want not in page: errs.append("the page lacks: %s" % want[:70])
     for n, k in EXPECT.items():
         if n not in got: errs.append("missing %s" % n); continue
@@ -1154,7 +1254,7 @@ def check_fixture(fx) -> list[str]:
         if n in got and got[n]["hyps"] != hs: errs.append("%s: hyps %s, want %s" % (n, got[n]["hyps"], hs))
     extra = set(got) - set(EXPECT)
     if extra: errs.append("unexpected names %s" % sorted(extra))
-    if rc["parsed"] != 33 or rc["distinct"] != 32 or rc["repeats"] != 1:
+    if rc["parsed"] != 44 or rc["distinct"] != 43 or rc["repeats"] != 1:
         errs.append("receipt %s" % {k: rc[k] for k in ("parsed", "distinct", "repeats")})
     if got.get("Salt.Fx.cond_simple", {}).get("line") != 6: errs.append("cond_simple line %s" %
                                                                          got.get("Salt.Fx.cond_simple", {}).get("line"))
@@ -1187,6 +1287,22 @@ MUTANTS = [
      "(h : ¬ SWHyp 4)", "(h : ¬ 4 ≤ 5)"),
     ("negative-polarity arm (→ False): cond_negfalse's False becomes True", "Salt/Fx/Main.lean",
      "SWHyp 4 → False", "SWHyp 4 → True"),
+    ("inner premise: the clause's premise dropped", "Salt/Fx/Main.lean", "n ≤ 5 ∧ (SWHyp n → True)", "n ≤ 5 ∧ (n ≤ 6 → True)"),
+    ("inner premise: supplied, not assumed", "Salt/Fx/Main.lean", "n ≤ 5 ∧ (SWHyp n → True)", "n ≤ 5 ∧ (True → SWHyp n)"),
+    ("∀ᶠ arm: cond_eventually's body made infix", "Salt/Fx/Main.lean", "∀ᶠ n in atTop, SWHyp n", "∀ᶠ n in atTop, n ≤ n"),
+    ("∃ arm: cond_exists says its proposition in the antecedent", "Salt/Fx/Main.lean", "range 3, SWHyp n", "range 3, SWHyp n → n ≤ 5"),
+    ("∃ and ¬: cond_exists_and loses its negation", "Salt/Fx/Main.lean", "n ≤ 5 ∧ ¬ SWHyp n", "n ≤ 5 ∧ SWHyp n"),
+    ("scope: cond_scope's premise moves into the conclusion", "Salt/Fx/Main.lean", "SWHyp (g 1) → True", "True → SWHyp (g 1)"),
+    ("a `∀ h : P` with no brackets: its type made infix", "Salt/Fx/Main.lean", "∀ h : SWHyp n, n ≤ 5", "∀ h : 1 ≤ n, n ≤ 5"),
+    ("supplied: the proposition becomes a premise", "Salt/Fx/Main.lean", "SWHyp n ∧ ∀ m : ℕ, m ≤ n → m ≤ 7", "∀ m : ℕ, SWHyp n → m ≤ 7"),
+    ("supplied by a binder: the ∃ made a ∀", "Salt/Fx/Main.lean", "∃ (n : ℕ) (_h : SWHyp n), n ≤ 7", "∀ (n : ℕ) (_h : SWHyp n), n ≤ 7"),
+    ("refuted: `False` becomes `True`", "Salt/Fx/Main.lean", "SWHyp n → False", "SWHyp n → True"),
+    ("refuted: a second premise is assumed, not refuted", "Salt/Fx/Main.lean", "1 ≤ n → SWHyp n → False", "SWHyp n → 1 ≤ n → False"),
+    ("under ¬: refutes_all loses its negation", "Salt/Fx/Main.lean", "¬ ∀ n : ℕ, SWHyp n → n ≤ 5", "∀ n : ℕ, SWHyp n → n ≤ 5"),
+    ("antecedent: the proposition becomes what the premise says", "Salt/Fx/Main.lean", "(h : ∀ n : ℕ, SWHyp n → n ≤ 5)", "(h : ∀ n : ℕ, n ≤ 5 → SWHyp n)"),
+    ("limit ↔: the premise says the proposition", "Salt/Fx/Main.lean", "SWHyp 1 ↔ 2 ≤ 1", "SWHyp 1 ∧ 2 ≤ 1"),
+    ("limit ∨: the premise says the proposition", "Salt/Fx/Main.lean", "SWHyp 1 ∨ 2 ≤ 1", "SWHyp 1 ∧ 2 ≤ 1"),
+    ("the list of names: an antecedent that names nothing", "Salt/Fx/Main.lean", "(h : ∀ n : ℕ, SWHyp n → n ≤ 5)", "(h : ∀ n : ℕ, 1 ≤ n → n ≤ 5)"),
     ("Prop-set type-codomain arm: TypeFam's codomain made a Prop", "Salt/Fx/Defs.lean",
      "abbrev TypeFam := ∀ (H : ℕ), Finset (ZMod H)", "abbrev TypeFam := ∀ (H : ℕ), H ≤ H"),
     ("Prop-set ∀ arm: ForallHyp's codomain made a type", "Salt/Fx/Defs.lean",
