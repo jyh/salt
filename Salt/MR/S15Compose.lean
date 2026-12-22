@@ -97,7 +97,7 @@ the capstone fires**.
 * §4 `S15Sel`, the `M`-selection register;
 * §5 ⟦THE COMPOSE⟧ `logChowla2_conditional`;
 * §6 the witnessed-scale corollary;
-* §7 the inhabitation certificate (the vacuity fence);
+* §7 the socket family at the composed tuple, given `S15Sel` (which no `M` meets there: §9);
 * §8 ⟦GRADE-RECUT⟧ the same compose at the GRADED twin (`S12ConstCompose` §5): `grade` PAID
   inside the twin, so the carried list is `S15Sel` + `S15CrossingBound` + one `ℕ`-floor.
 -/
@@ -1038,10 +1038,10 @@ theorem logChowla2_witnessed_scale_conditional :
   obtain ⟨C', hC'pos, hfin⟩ := hM M hsel
   exact ⟨R, hReps, by omega, hRg, hfin (hgate C' hC'pos) hcap⟩
 
-/-! ## §7 — THE INHABITATION CERTIFICATE (THE VACUITY FENCE)
+/-! ## §7 — THE INHABITATION CERTIFICATE, GIVEN `S15Sel`
 
-`S14Compose` §4's sharpest line, at the compose's own `(R, M)`: the socket family is NONEMPTY
-there, so none of the sixteen residue binders — the survivor included — is vacuously true.
+At the compose's own `(R, M)` the socket family is NONEMPTY if `S15Sel` holds there. No `M` meets
+`S15Sel` at such a regime (`s15Sel_doorRho_empty`); §9's `S15Sel'` is met (`s15Sel'_witness_reg`).
 The tuple is `H = L = H₊`, `q = 1`, `j = doorRowFloor M`, `A = 2·x`, `s = 0`, and the ONE side
 condition `2^{doorRowFloor M} ≤ H₊` is FORCED by `S15Sel.half` (the window gate), through
 `s14_window_floor_of_winFit`. -/
@@ -1059,9 +1059,9 @@ theorem s15_socketBase_inhabited {Cg δ₀ Ct ρ : ℝ} {x₀ : ℕ} {R : Chowla
     s14_window_floor_of_winFit hρ0 hρ1 (hS.winFit R.Hlo le_rfl R.hHlohi)
   exact s14_socketBase_witness (le_trans hwin R.hHlohi)
 
-/-- **⟦THE FENCE, AT THE FIRED COMPOSE⟧** (`s15_compose_nonvacuous`) — the same, delivered
-beside §5's own data: at every `U1floor` the compose admits and every `M` its register
-accepts, the socket family at `(R, M)` is inhabited. -/
+/-- **⟦THE FENCE, AT THE FIRED COMPOSE⟧** (`s15_compose_nonvacuous`) — the same, beside §5's
+own data, at every `U1floor` the compose admits and every `M` its register accepts. It accepts
+none (`s15Sel_doorRho_empty`, WidthRegisterVacuity.lean): the last clause holds vacuously. -/
 theorem s15_compose_nonvacuous :
     ∃ (ε : ℚ) (Cg K δ₀ Ct : ℝ) (x₀ Hcap : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < K ∧ 0 < δ₀ ∧ 0 < Ct ∧
@@ -1248,7 +1248,7 @@ which imposes NO `λ₊` cap at all: the residue closes on the constant term `64
 
 ⟦THE SURVIVOR LIST⟧ `S15CrossingBound` + `S15Sel'`.  Two objects.
 
-⟦IS `S15Sel'` NONEMPTY?⟧  Not proved here, and not claimed.  What IS kernel-checked:
+⟦IS `S15Sel'` NONEMPTY?⟧  At constants `1`, yes: `s15Sel'_witness_reg`.  What IS kernel-checked:
 `s15_sel'_anchor_cap` — the next-tightest `λ₊`-cap left in the register (`anchor`,
 `14λ₊ + log(1/ρ) + 33 ≤ 3.9·10⁹`, i.e. `λ₊ ≤ 2.7857·10⁸`) is against the same width law only
 `λ₋ ≤ 654`, SATISFIED at the working point `λ₋ ≈ 50`, where `err`'s cap was `λ₋ ≤ 29.2` and
@@ -2108,7 +2108,7 @@ theorem s15_socketBase_inhabited_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ : ℕ
     s14_window_floor_of_winFit hρ0 hρ1 (hS.winFit R.Hlo le_rfl R.hHlohi)
   exact s14_socketBase_witness (le_trans hwin R.hHlohi)
 
-/-- `s15_compose_nonvacuous (:1001)` at the lever. -/
+/-- `s15_compose_nonvacuous` at the lever; vacuous the same way (`s15Sel_gk_doorRho_empty`). -/
 theorem s15_compose_nonvacuous_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧
