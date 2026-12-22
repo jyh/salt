@@ -250,7 +250,7 @@ LIMITS = ("LIMITS: .lean targets only; forms Leaf.lean:N and :N–M / :N-M, and 
           "edited .lean file that declares the name once at BASE with N on that keyword line, and is keyed by the NAME, "
           "never by the line map: it goes to the keyword line of the one declaration of that name at HEAD, so a "
           "declaration renamed away or declared twice at HEAD is REPORTED while its cite stands, or while HEAD's file cites "
-          "that name at another number more often than BASE did; one that was off its "
+          "that name at another number more often than BASE did (each number is counted alone); one that was off its "
           "declaration at BASE, a range, a list, and a name the file declares twice are NOT read and not printed "
           "(counted SELF-OFF: they can still print as BARE members of a cite above them); a declaration quoted in a "
           "comment is not one (a `\"` inside a comment opens no string, nor does the char literal `'\"'`; a raw string "
@@ -306,10 +306,16 @@ def line_map(old: str, new: str) -> dict:
     return m
 
 
-def occ_re(cite):
+ALONE = r"(?!,\s*[0-9]|/:[0-9])"     # not the head of a list that RUNS ON (RUNON)
+
+
+def occ_re(cite, alone=False):
     # a bare cite must not match inside a longer path, a longer number, or the start of a range
     # ... nor the head of a LIST cite (`X.lean:5` inside `X.lean:5, :7` or `X.lean:5/7` is that list's, read as one cite)
-    return re.compile(r"(?<![A-Za-z0-9_./])" + re.escape(cite) + r"(?![0-9]|[–-][0-9]|,\s*:[0-9]|/[0-9])")
+    # `alone` (a SELF cite, whose run-on list is not read and has no row): nor the head of a list that runs on. Any other
+    # form's run-on list IS a row under its head's text, so there the head counts
+    return re.compile(r"(?<![A-Za-z0-9_./])" + re.escape(cite) + r"(?![0-9]|[–-][0-9]|,\s*:[0-9]|/[0-9])"
+                      + (ALONE if alone else ""))
 
 
 def flat(t):
@@ -805,6 +811,19 @@ def self_token(mt):
     return mt.group(0)[1:].split("`", 1)[0]
 
 
+def self_texts(text, tok):
+    """Counter of the SELF_RE texts of the name `tok` in `text`, a list that runs on taken whole (`foo` (:4, 9)): the texts
+    whose counts say whether HEAD writes a number beside the name that BASE did not."""
+    out = Counter()
+    for m in SELF_RE.finditer(text):
+        if self_token(m) == tok:
+            at = m.end()
+            while (rm := RUNTAIL.match(text, at)):
+                at = rm.end()
+            out[text[m.start():at]] += 1
+    return out
+
+
 def self_blank(line, kh, at_head, own=lambda tok: True):
     """`line` with the number of every single SELF cite of a name the file declares exactly ONCE at HEAD (`kh`) written
     as `@`: in a BASE line whatever the number is (a repair may replace any number), in a HEAD line (`at_head`) only
@@ -813,7 +832,8 @@ def self_blank(line, kh, at_head, own=lambda tok: True):
     exactly when they differ at most in self cites that HEAD carries on their declarations."""
     def sub(mt):
         k = kh.get(self_last(mt), [])
-        if mt.group(3) or mt.group(5) or len(k) != 1 or (at_head and int(mt.group(2)) != k[0]) or not own(self_token(mt)):
+        if (mt.group(3) or mt.group(5) or RUNON.match(line, mt.end()) or len(k) != 1
+                or (at_head and int(mt.group(2)) != k[0]) or not own(self_token(mt))):
             return mt.group(0)
         return mt.group(0).rsplit(":", 1)[0] + ":@"
     return SELF_RE.sub(sub, line)
@@ -838,6 +858,8 @@ def nested_map(root, base, head, edited, maps, nbase, leaves, kws=None, repaired
     def rekeyed(line, owner=None):
         if kws and owner in kws:                    # a SELF cite of the line's own file, re-keyed by name (`self_rekey`)
             def sub_self(mt):
+                if RUNON.match(mt.string, mt.end()):
+                    return mt.group(0)              # a list that runs on: `census` does not read it
                 if self_token(mt).startswith(owner.rsplit("/", 1)[-1][:-len("lean")]) or not mine(self_token(mt), owner):
                     return mt.group(0)              # the file's own stem (`paren_re` re-keys it below), or another file's name
                 at_head = self_rekey(mt, *kws[owner])
@@ -1030,9 +1052,9 @@ def census(root, base, head, published=PUBLISHED):
                     rep = mt.group(0).rsplit(":", 1)[0] + f":{at_head[0]}"
                 else:                                 # gone, or repeated: no line to give. If HEAD's file dropped
                     tok = self_token(mt)              # the cite too, it is not stale; a NEW number beside the name is
-                    other = [sum(1 for m in SELF_RE.finditer(t or "") if self_token(m) == tok and m.group(0) != mt.group(0))
-                             for t in (text, head_src)]       # ... a hand re-key to no line (by counts, like `mark_gone`)
-                    c = "REPORTED" if occ_re(mt.group(0)).search(head_src or "") or other[1] > other[0] else "GONE"
+                    was, now = (self_texts(t or "", tok) for t in (text, head_src))   # ... a hand re-key to no line: each
+                    c = ("REPORTED" if now[mt.group(0)] or any(now[k] > was[k] for k in now)   # number is counted, never
+                         else "GONE")                 # their sum (an old off number dropped beside it hid a fresh one)
                     rep = None
                     why = (f"`{self_last(mt)}`, the declaration this cite names, is "
                            + ("gone from this file" if not at_head else f"declared {len(at_head)} times in this file")
@@ -1040,7 +1062,7 @@ def census(root, base, head, published=PUBLISHED):
                                            else ", and HEAD's file no longer carries the cite: not stale"))
                 cls[c] += 1
                 rows.append(dict(src=src, target=f, cite=mt.group(0), cls=c, new=rep, nested=False, runon=False,
-                                 img=None, **({"why": why} if why else {})))
+                                 img=None, alone=True, **({"why": why} if why else {})))
                 if c in ("KEPT", "RE-KEYED"):
                     for at, mem, mf, newm, stands, bwhy in bare_by_name(f, src, maps, nbase, text, mt, head_src, rep,
                                                                         stems, whose):
@@ -1300,8 +1322,9 @@ def mark_done(root, base, head, rows, cls):
             continue
         for grp in _groups(rs):
             keys = {r["cite"] for r in grp} | {r["new"] for r in grp}
-            nb = {k: len(occ_re(k).findall(b)) for k in keys}
-            nh = {k: len(occ_re(k).findall(h)) for k in keys}
+            alone = {k for r in grp if r.get("alone") for k in (r["cite"], r["new"])}    # SELF cites: see occ_re
+            nb = {k: len(occ_re(k, k in alone).findall(b)) for k in keys}
+            nh = {k: len(occ_re(k, k in alone).findall(h)) for k in keys}
 
             kinds = Counter((r["cite"], r["new"]) for r in grp)
             ks = list(kinds)
@@ -1370,10 +1393,10 @@ def apply(root, base, head, rows, log=None):
         p = os.path.join(root, src)
         cur = open(p, encoding="utf-8").read()
         btext = show(root, base, src)
-        spans, applied_subs = [], {}
+        spans, applied_subs, alone = [], {}, {r["cite"] for r in rs if r.get("alone")}
         for cite in sorted({r["cite"] for r in rs}):
             want = [r for r in rs if r["cite"] == cite]
-            occ = occ_re(cite)
+            occ = occ_re(cite, bool(want[0].get("alone")))
             hits = list(occ.finditer(cur))
             nb, nh = len(occ.findall(btext)), len(hits)
             if nb != nh or len(want) != nb or len({r["new"] for r in want}) != 1:
@@ -1386,7 +1409,7 @@ def apply(root, base, head, rows, log=None):
             applied_subs[cite] = want[0]["new"]
         spans.sort()
         if log is not None and spans:
-            log[src] = (cur, applied_subs)
+            log[src] = (cur, applied_subs, alone)
         out, at = [], 0
         for st, en, new in spans:
             assert st >= at, "overlapping cites"
@@ -1412,11 +1435,12 @@ def claim_shas(cpl, rel, text):
     return {cpl.sha12(sn): sn for p in items for sn, _, _ in cpl.claim_sentences(p, **kw)}
 
 
-def substitute(text, subs):
-    """Every cite in subs replaced by its new value in ONE pass (a chain is never rewritten twice)."""
+def substitute(text, subs, alone=()):
+    """Every cite in subs replaced by its new value in ONE pass (a chain is never rewritten twice), on `occ_re`'s rule:
+    a cite of the set `alone` is not replaced where it heads a list that runs on."""
     if not subs:
         return text
-    alt = "|".join(re.escape(c) for c in sorted(subs, key=len, reverse=True))
+    alt = "|".join(re.escape(c) + (ALONE if c in alone else "") for c in sorted(subs, key=len, reverse=True))
     rx = re.compile(r"(?<![A-Za-z0-9_./])(?:" + alt + r")(?![0-9]|[–-][0-9]|,\s*:[0-9]|/[0-9])")   # occ_re's lookahead
     return rx.sub(lambda m: subs[m.group(0)], text)
 
@@ -1430,11 +1454,11 @@ def rehash_records(root, base, log):
     cpl = _cpl()
     moved = {}                                   # path -> {old sha: (old sentence, sentence with the re-keys)}
     after = {}
-    for src, (_, subs) in log.items():
+    for src, (_, subs, alone) in log.items():
         b = claim_shas(cpl, src, show(root, base, src) or "")    # the sentence as the reader READ it, at BASE
         a = claim_shas(cpl, src, open(os.path.join(root, src), encoding="utf-8").read())
         after[src] = a
-        moved[src] = {sh: (sn, substitute(sn, subs)) for sh, sn in b.items() if sh not in a}
+        moved[src] = {sh: (sn, substitute(sn, subs, alone)) for sh, sn in b.items() if sh not in a}
     rp = os.path.join(root, cpl.READS_FILE)
     if os.path.exists(rp):
         lines = open(rp, encoding="utf-8").read().split("\n")
@@ -3411,6 +3435,47 @@ def _self_test_inner():
         check("SELF GUARDS: after the commit, the cite of the line that names its own stem reads DONE through the nested "
               "map: that cite was re-keyed once, by the line map, and not again by name",
               [(r["cls"], r["nested"]) for r in k2] == [("DONE", True)])
+    # A SELF CITE BESIDE A RUN-ON LIST WITH THE SAME HEAD, AND A HAND NUMBER BESIDE A DROPPED ONE (reader-gemini's read of
+    # salt #1018, HIGH-1 and MED-1). `foo` moves from 4 to 6; `foo` (:4, 9) is SELF-OFF, `foo` (:4) is read.
+    F = "theorem foo : True := trivial\n"
+    for tail, how in ((", 9", "a comma"), ("/:9", "a slash and a colon")):
+        ro = lambda one, lst, pre="": f"-- `foo` (:{one}) is read\n-- `foo` (:{lst}{tail}) is not\nl3\n{pre}{F}l5\n"
+        for hand, want_cls in (((4, 6), "RE-KEYED"), ((6, 4), "DONE"), ((6, 6), "DONE")):
+            with tempfile.TemporaryDirectory() as d:
+                cite_repo(d, {"Salt/A.lean": (ro(4, 4), ro(*hand, pre="i1\ni2\n"))}, {}, {})
+                _, rows, cls = census(d, "HEAD~1", "HEAD")
+                got = [(r["cite"], r["cls"], r["new"]) for r in rows if r["cls"] != "BARE"]
+                check(f"SELF RUN-ON ({how}): HEAD writes (:{hand[0]}) and (:{hand[1]}{tail}): the read cite is {want_cls}, "
+                      "whatever the list says", got == [("`foo` (:4", want_cls, "`foo` (:6")] and cls["SELF-OFF"] == 1)
+        with tempfile.TemporaryDirectory() as d:
+            cite_repo(d, {"Salt/A.lean": (ro(4, 4), ro(4, 4, pre="i1\ni2\n"))}, {}, {})
+            rc, _ = printed(lambda: main_rc(d, ["HEAD~1", "HEAD"], applied=True))
+            now = open(os.path.join(d, "Salt/A.lean"), encoding="utf-8").read()
+            check(f"SELF RUN-ON ({how}): --apply writes the read cite and leaves the list as written, rc 0 (before: REPORTED, "
+                  "`occurrences base 2 / head 2 differ`)", rc == 0 and now == ro(6, 4, pre="i1\ni2\n"))
+        check(f"SELF RUN-ON ({how}): a record's sentence is re-hashed on the same rule: the list in it stands",
+              substitute(f"`foo` (:4) and `foo` (:4{tail})", {"`foo` (:4": "`foo` (:6"}, {"`foo` (:4"})
+              == f"`foo` (:6) and `foo` (:4{tail})")
+        with tempfile.TemporaryDirectory() as d:          # the list edited by hand: a line around it is an edited line
+            cite_repo(d, {"Salt/A.lean": (ro(4, 4), ro(6, 6, pre="i1\ni2\n"))}, {"m.md": "A.lean:1 · A.lean:2\n"},
+                      {"m.md": "A.lean:1 · A.lean:2\n"})
+            _, rows, _ = census(d, "HEAD~1", "HEAD")
+            check(f"SELF RUN-ON ({how}): a line whose list was edited by hand is an edited line, not a nested re-key: a cite "
+                  "of it is REPORTED, and one of the read cite's line is KEPT",
+                  [(r["cite"], r["cls"]) for r in rows if r["src"] == "m.md"] == [("A.lean:1", "KEPT"), ("A.lean:2", "REPORTED")])
+    dg = lambda one, off, body: f"-- `foo` (:{one})\n-- {off}\nl3\n{body}l5\n"
+    for name, h1, h2, want_cls, *off in (
+            ("a fresh number (:55) in its place while an old off one (:99) goes", "`foo` (:55)", "gone", "REPORTED"),
+            ("the read cite made the head of a run-on list while an old off one goes", "`foo` (:4, 9)", "gone", "REPORTED"),
+            ("CONTROL: both cites go", "gone", "gone", "GONE"),
+            ("CONTROL: the read cite goes and the old off one stands", "gone", "`foo` (:99)", "GONE"),
+            ("CONTROL: the read cite goes and a list that runs on from the same number stands, as it did at BASE", "gone",
+             "`foo` (:4, 9)", "GONE", "`foo` (:4, 9)")):
+        with tempfile.TemporaryDirectory() as d:
+            cite_repo(d, {"Salt/A.lean": (dg(4, (off or ["`foo` (:99)"])[0], F), f"-- {h1}\n-- {h2}\nl3\nl5\n")}, {}, {})
+            _, rows, _ = census(d, "HEAD~1", "HEAD")
+            check(f"SELF GONE: the declaration is deleted, {name}: {want_cls} (each number is counted, not their sum)",
+                  [(r["cite"], r["cls"]) for r in rows if r["cls"] != "BARE"] == [("`foo` (:4", want_cls)])
     # ANOTHER FILE'S NAME (the second read of salt #1018): S.lean declares an `alpha` too, and cites `Other.alpha` (:N).
     T = "theorem alpha : True := trivial\n"
     fill = lambda q, a, b: "".join(f"{q}{i}\n" for i in range(a, b))
