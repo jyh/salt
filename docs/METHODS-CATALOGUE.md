@@ -95,7 +95,8 @@ P is FRAME iff its readable definition body (def/abbrev body after any `fun … 
 - `Salt.MR.DoorArithFrameRho_L`: **FRAME** (expected FRAME) · producers: none · conditional producers: 5 · hang count: 72
 - `Salt.MR.CofactorSocket`: **OPEN** (expected OPEN) · producers: none · conditional producers: 19 · hang count: 47
 - `Salt.Fulcrum.FulcrumQualityMin`: **OPEN** (expected OPEN) · producers: none · conditional producers: 2 · hang count: 2
-- `Salt.MR.ShortIntervalDatum`: **GUARDED** (expected AT-SOME-PARAMETER) · producers: `Salt.MR.shortIntervalDatum_of_le` · conditional producers: 0 · hang count: 98
+- `Salt.MR.ShortIntervalDatum`: **GUARDED** (expected GUARDED) · producers: `Salt.MR.shortIntervalDatum_of_le` · conditional producers: 0 · hang count: 98
+- `Salt.MR.S16CofactorSupply_L_gk`: **AT-SOME-PARAMETER** (expected AT-SOME-PARAMETER) · producers: none · conditional producers: 3 · hang count: 34
 
 ## THE O2 PAYOFF TABLE — OPEN hypotheses ranked by hang-count
 
