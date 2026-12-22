@@ -7316,7 +7316,7 @@ Purely additive: no landed declaration is touched. -/
   Salt.MR.logChowla2_conditional_sharp2_atK_gk_pinned_Mfl_flatRoot_L
   Salt.MR.flatWitFloor_log_ge
   Salt.MR.logChowla2_witnessed_scale_flat_L
-  Salt.MR.flat_L_width_of_base_at_design
+  Salt.MR.flat_L_width_of_base_at_design Salt.MR.flat_L_width_priced
   Salt.MR.flatWitFloor_loglog_ge_fifty
   Salt.MR.flatDoorM_pos_at_162
   Salt.MR.flat_L_regime_exists
