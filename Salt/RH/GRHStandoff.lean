@@ -19,7 +19,7 @@ that follow from it.
   for Dirichlet `L`-functions, which is a HYPOTHESIS here. Its proof term does not use Siegel's
   theorem: the certificate at the end checks each one against three names.
 * The five conclusions are theorems of this repository with no hypothesis, whose proofs reach
-  Siegel's theorem. What the hypothesis buys here is a proof without it, not a new conclusion.
+  Siegel's theorem. For those five the hypothesis buys a proof without it, not a new conclusion.
 * The standoff constant `(log 2)/8` is explicit; `N₀` in the two theorems that have one is not
   computed.
 * The mathematics is classical, and nothing here claims priority.
