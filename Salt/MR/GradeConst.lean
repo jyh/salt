@@ -58,6 +58,16 @@ def ShortIntervalDatum (Cb : ℝ) : Prop :=
 theorem exists_shortIntervalDatum : ∃ Cb : ℝ, 0 ≤ Cb ∧ ShortIntervalDatum Cb :=
   shortInterval_vonMangoldt_le
 
+/-- **The datum holds at every `Cb ≥ 250`** (`shortIntervalDatum_of_le`): the bound at `250`, and
+`0 ≤ H` in the regime, because `0 < u ≤ H · u^{1/8}`. -/
+theorem shortIntervalDatum_of_le {Cb : ℝ} (hCb : 250 ≤ Cb) : ShortIntervalDatum Cb := by
+  intro u H hu hr hH
+  have hH0 : 0 ≤ H := by
+    by_contra h
+    nlinarith [Real.sqrt_nonneg (Real.sqrt (Real.sqrt u))]
+  exact le_trans (shortInterval_vonMangoldt_le_250 u H hu hr hH)
+    (mul_le_mul_of_nonneg_right hCb hH0)
+
 /-- **The `hband` discharge at a NAMED short-interval constant** — `HeadGrade`'s
 `hband_discharge` with `shortInterval_vonMangoldt_le`'s existential lifted to a parameter.
 The proof is that file's verbatim, minus the `obtain`. -/
