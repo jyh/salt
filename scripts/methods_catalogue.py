@@ -304,7 +304,7 @@ def _eventual(parts: list):
 def producer_heads(d, props):
     """(corpus Prop names this declaration's conclusion produces, guarded?)."""
     bs, concl = rc.split_decl(d)
-    if concl is None: return [], False
+    if concl is None or rc.strip_parens(concl).startswith("¬"): return [], False   # `¬ ∀ n, A n → P n` refutes, and shows P nowhere
     parts = rc.arrow_parts(concl)
     guarded = any(op in ("(", "[") and t and _premise_like(t, d, props) for op, _, t in _used_vars(d) + bs) \
         or len(parts) > 1
@@ -1008,6 +1008,7 @@ def HInst (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 5
 def HEv (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 6
 def HEvWit (c n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + c * n + 7
 def HInner (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 8
+def HRefuted (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + y < n
 def HStructG (q : ℕ) (A : Finset ℕ) : Prop :=
   ∀ n ∈ A, n ≠ 1 ∧ Nat.Coprime n q
 end Salt.Fx
@@ -1046,6 +1047,7 @@ theorem loose_ite (n : ℕ) : fxw n = if n ≠ 0 ∧ HLoose n then 1 else 0 := b
 theorem loose_or (n : ℕ) : HLoose n ∧ True ∨ n = n := Or.inr rfl
 theorem loose_ex (n : ℕ) : n = n ∧ ∃ y, y = n ∧ HLoose y := ⟨rfl, n, rfl, fun x => ⟨x + 1, by omega⟩⟩
 theorem loose_neg (n : ℕ) : n = n ∧ ¬ ∃ y, y < n ∧ HLoose y := ⟨rfl, fun ⟨y, h, _⟩ => by omega⟩
+theorem refutes_all : ¬ ∀ n, 1 ≤ n → HRefuted n := fun h => by obtain ⟨y, hy⟩ := h 1 le_rfl 1; omega
 theorem eqconj_holds (n : ℕ) : fxw n = n ∧ HEqConj n := ⟨rfl, fun x => ⟨x + 1, by omega⟩⟩
 theorem conj_holds : HConj ∧ 1 ≤ 2 := ⟨fun x => rfl, by norm_num⟩
 theorem iff_only : HIff ↔ True := by simp [HIff]
@@ -1114,6 +1116,8 @@ EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HPt": "DISCHARGED",
                  "Salt.Fx.HDiag": "GUARDED", "Salt.Fx.HVar": "GUARDED", "Salt.Fx.HInst": "GUARDED",
                  # GUARDED: shown under `∀ᶠ`. OPEN: under `∀ᶠ` below an `∃` (a witness); from a theorem whose conclusion assumes HOpen
                  "Salt.Fx.HEv": "GUARDED", "Salt.Fx.HEvWit": "OPEN", "Salt.Fx.HInner": "OPEN",
+                 # OPEN: its one theorem refutes `∀ n, 1 ≤ n → HRefuted n`, and shows HRefuted nowhere
+                 "Salt.Fx.HRefuted": "OPEN",
                  # GUARDED before STRUCTURAL: HStruct's body, with a producer at one argument
                  "Salt.Fx.HStructG": "GUARDED"}
 # the payoff table counts the GUARDED Props that hang on an audited result (one here: HStructG, by top_f)
@@ -1218,6 +1222,7 @@ MUTANTS = [
      "loose_ex (n : ℕ) : n = n ∧ ∃ y, y = n ∧ HLoose y", "loose_ex (n : ℕ) : n = n ∧ n = n ∧ HLoose n", None),
     ("A negated binder conjunct: the ¬ ∃ dropped, its last conjunct made a producer", "Salt/Fx/Main.lean",
      "loose_neg (n : ℕ) : n = n ∧ ¬ ∃ y, y < n ∧ HLoose y", "loose_neg (n : ℕ) : n = n ∧ n < n ∧ HLoose n", None),
+    ("A refuted ∀: the ¬ before it dropped (GUARDED)", "Salt/Fx/Main.lean", "refutes_all : ¬ ∀ n,", "refutes_all : ∀ n,", None),
     ("A top-level ∨: the disjunction made its left side", "Salt/Fx/Main.lean",
      "loose_or (n : ℕ) : HLoose n ∧ True ∨ n = n", "loose_or (n : ℕ) : HLoose n ∧ True", None),
     ("A `=` conjunct: the conjunction made a disjunction", "Salt/Fx/Main.lean",

@@ -266,7 +266,7 @@ def render(B, base: str, digest: str) -> str:
       "an unfolded definition, `↔`, `≠`-style sugar, `∨` inside a binder, or a `∃` is NOT counted. `P x → False` in a "
       "BINDER is a ¬F-consumer; a declaration whose CONCLUSION is `False` is a refutation (¬F-producer `via False`) of "
       "the conjunction of its corpus premises, and its premises are not F-consumers.")
-    A("- **Arrows under an `∃` are split as item 1 splits them:** a conclusion `∃ c, 0 < c ∧ ∀ x, A x → ¬ P x` "
+    A("- **Arrows under an `∃` are split without regard to the scope of a quantifier:** a conclusion `∃ c, 0 < c ∧ ∀ x, A x → ¬ P x` "
       "is cut at its depth-0 `→`, so `A` counts as a premise (of the inner `∀`, which it is) and `¬ P` as the "
       "conclusion. Such a ¬F-producer is `conditional` whenever `A` is a corpus Prop, though the result proves the "
       "`∃` outright.")
