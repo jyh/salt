@@ -268,8 +268,9 @@ def kernel_lemma(root, ref, target):
     return None if any(x.split(".")[-1] == target for x in said) else f"`{lemma}` does not state `type_of% @{target}`"
 
 
-def load_baseline(root):
-    """-> ({key: (shape, class, line number)}, [(line number, message)])."""
+def load_baseline(root, kernels=True):
+    """-> ({key: (shape, class, line number)}, [(line number, message)]). `kernels=False` parses only: the `# kernel:`
+    lemma is not looked up. The catalogues read the file that way; this gate's own run looks every lemma up."""
     rows, bad, above = {}, [], ""
     p = os.path.join(root, BASELINE)
     if not os.path.exists(p):
@@ -294,7 +295,7 @@ def load_baseline(root):
         want = {"free": "# kernel: ", "ordinary": "# read: "}.get(c[2])
         if want and not (note.startswith(want) and note[len(want):].strip()):
             bad.append((i, f"class `{c[2]}` needs a `{want.strip()}` comment on the line above: {c[0]}"))
-        elif c[2] == "free":
+        elif c[2] == "free" and kernels:
             wrong = kernel_lemma(root, note[len(want):].strip(), c[0].split("::")[1])
             if wrong:
                 bad.append((i, f"{c[0]}: the `# kernel:` lemma: {wrong}"))
@@ -557,6 +558,9 @@ def _self_test_inner():
             (["BAD-BASELINE"],) * 3)
         arm("G8 a comment vouches for ONE line: the next line needs its own", 
             (run([K, A, "Salt/Fx.lean::b\trider\tfree", W, C]), run([K, A, W, C, "Salt/Fx.lean::b\trider\tordinary"])), (["BAD-BASELINE"],) * 2)
+        put(base, "# kernel: Salt/Wit.lean::gone\n" + A + "\n# x\nSalt/Fx.lean::b\trider\tordinary\n")
+        arm("G12 parse only: an absent `# kernel:` lemma is not looked up, a missing comment still reads bad",
+            tuple([i for i, _m in load_baseline(scratch, k)[1]] for k in (True, False)), ([2, 4], [4]))
         os.remove(base)
         arm("G9 no baseline file: BAD-BASELINE, and every statement NEW", sorted({c for _p, _l, c, _m in check(scratch)[0]}),
             ["BAD-BASELINE", "NEW-RIDER-SHAPED"])
