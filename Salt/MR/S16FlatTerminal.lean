@@ -623,7 +623,7 @@ and the payload then carries three predicates per `M`:
 * `S16BaseScaleCap96_gk 32000000 R M` — ⟦ITEM 3⟧'s base-scale cap at the divisor `9.60000096`.
 
 ⟦WHAT IS EXPORTED ABOUT THE DESIGN CONSTANT⟧ `0 < β ∧ 162 ≤ A ∧ A₀ ≤ A ∧ budgetAFlat ε β ≤ A`
-— `A` is SYMBOLIC (FLAT-REF §4: no numeral anywhere), above the caller's `A₀`, and the head's
+— `A` is SYMBOLIC (FLAT-REF §4: no numeral anywhere), at least the caller's `A₀`, and the head's
 own budget demand is exported so §1's price is readable at the terminal itself. -/
 theorem logChowla2_witnessed_scale_flat (hband : S16BandLaneCBounded 32000000)
     (A₀ : ℝ) (hA₀ : 162 ≤ A₀) :

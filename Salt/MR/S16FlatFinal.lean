@@ -127,7 +127,7 @@ again exactly the landed wide terminal's pair, at the LINEAR door and socket:
 ⟦WHAT IS EXPORTED, UNCHANGED FROM §6⟧ `R.eps = ε`, `R.Hlo = flatWitFloor ε β A Hopq`,
 `g R.Hhi R.ω ≤ R.x`, the road's WIDTH CERTIFICATE, `3.2A ≤ loglog H₋`, and the width line
 `loglog H₊ ≤ 2·e^{1.6A}` (itself REMOVED-BECAUSE-PROVEN in §6, kept as an export).
-`A` is SYMBOLIC and above the caller's `A₀`. -/
+`A` is SYMBOLIC and at least the caller's `A₀`. -/
 theorem logChowla2_witnessed_scale_flat_L_v2 (hband : S16BandLaneCBoundedL 32000000)
     (A₀ : ℝ) (hA₀ : 162 ≤ A₀) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (x₀ Hopq Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ),

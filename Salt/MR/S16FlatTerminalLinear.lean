@@ -1773,7 +1773,7 @@ design floor `A₀ ≥ 162`.  The inner implication asks for, in order:
    `S13CapGrid`/`S13FramesB` cap lane, which this wave does not re-cut.
 
 ⟦WHAT IS EXPORTED ABOUT THE DESIGN CONSTANT⟧ `0 < β ∧ 162 ≤ A ∧ A₀ ≤ A ∧ budgetAFlat ε β ≤ A`
-— `A` is SYMBOLIC, above the caller's `A₀`, and the head's own budget demand rides the
+— `A` is SYMBOLIC, at least the caller's `A₀`, and the head's own budget demand rides the
 prefix.  Plus the ARM CENSUS itself: `Hopq ≤ flatDesignBase A → flatWitFloor ε β A Hopq =
 flatDesignBase A`, so a caller who discharges the Siegel arm KNOWS the base.
 
