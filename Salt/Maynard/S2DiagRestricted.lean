@@ -38,17 +38,6 @@ namespace Salt.Maynard
 set_option linter.unusedSectionVars false
 variable [TupleChoice]
 
-/-- Move the innermost of three nested sums to the front (local copy; `private`
-in the `S2DiagLam` file). -/
-private theorem sum_move3R {α β γ δ : Type*} [AddCommMonoid δ]
-    (A : Finset α) (B : Finset β) (C : Finset γ) (F : α → β → γ → δ) :
-    (∑ a ∈ A, ∑ b ∈ B, ∑ c ∈ C, F a b c)
-      = ∑ c ∈ C, ∑ a ∈ A, ∑ b ∈ B, F a b c := by
-  rw [← Finset.sum_product']
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl; intro c _
-  exact Finset.sum_product' A B (fun a b => F a b c)
-
 /-- **The `m`-restricted contraction `Vₘ(u)`.** The `lam`-weighted `φ`-density
 sum restricted to the sub-lattice `dₘ = 1` and to multiples of `u`.  This is the
 `dₘ = 1`-filtered analog of `wsum_lam_phi`'s left-hand side. -/
@@ -175,7 +164,7 @@ theorem s2_diag_lam_restricted (k R W : ℕ) (m : Fin k) (y : (Fin k → ℕ) �
   -- then restrict the `u`-sum onto the `uₘ = 1` filter (killing the `uₘ ≠ 1` terms).
   rw [Finset.sum_congr rfl (fun d hd => Finset.sum_congr rfl (fun e he =>
     hMain d (Finset.mem_filter.mp hd).1 e (Finset.mem_filter.mp he).1))]
-  rw [sum_move3R]
+  rw [sum_move3]
   rw [Finset.sum_congr rfl (fun u hu => hInner u hu)]
   rw [Finset.sum_filter]
   apply Finset.sum_congr rfl; intro u hu

@@ -153,22 +153,6 @@ theorem M5_cert1 : 2 * Ical Fstar1 < ∑ m : Fin 5, Jcal m Fstar1 := by
 
 /-! ## `yF_Fstar1_abs_le_one` -/
 
-/-- `eval (ofPoly F) t` as a `t`-monomial `List.sum` (the budget power is `0`
-for `ofPoly`, so the `(1 − Σt)^d` factor collapses to `1`). -/
-private lemma eval_ofPoly' (F : Poly) (t : Fin 5 → ℝ) :
-    eval (ofPoly F) t = (F.map (fun a => (a.2 : ℝ) * ∏ i, t i ^ a.1 i)).sum := by
-  simp only [eval, ofPoly, List.map_map, Function.comp_def, pow_zero, mul_one]
-
-/-- Triangle inequality for a `List.sum` of reals. -/
-private lemma fn_list_abs_sum_le {γ : Type*} (L : List γ) (f : γ → ℝ) :
-    |(L.map f).sum| ≤ (L.map (fun a => |f a|)).sum := by
-  induction L with
-  | nil => simp
-  | cons a L ih =>
-      simp only [List.map_cons, List.sum_cons]
-      calc |f a + (L.map f).sum| ≤ |f a| + |(L.map f).sum| := abs_add_le _ _
-        _ ≤ |f a| + (L.map (fun a => |f a|)).sum := by linarith [ih]
-
 /-- The `ℚ → ℝ` cast of `Qabs F` as an explicit `ℝ`-valued `List.sum`. -/
 private lemma Qabs_cast (F : Poly) :
     ((Qabs F : ℚ) : ℝ) = (F.map (fun m => |(m.2 : ℝ)|)).sum := by
@@ -182,8 +166,8 @@ pointwise, `|eval (ofPoly F) t| ≤ Qabs F` (as a real number). -/
 private lemma eval_ofPoly_abs_le (F : Poly) (t : Fin 5 → ℝ)
     (ht0 : ∀ i, 0 ≤ t i) (ht1 : ∀ i, t i ≤ 1) :
     |eval (ofPoly F) t| ≤ ((Qabs F : ℚ) : ℝ) := by
-  rw [eval_ofPoly', Qabs_cast]
-  refine le_trans (fn_list_abs_sum_le F _) (list_sum_le_sum F _ _ (fun a _ => ?_))
+  rw [eval_ofPoly, Qabs_cast]
+  refine le_trans (jlist_abs_sum_le F _) (list_sum_le_sum F _ _ (fun a _ => ?_))
   have hprod0 : 0 ≤ ∏ i, t i ^ a.1 i := Finset.prod_nonneg (fun i _ => pow_nonneg (ht0 i) _)
   have hprod1 : ∏ i, t i ^ a.1 i ≤ 1 :=
     Finset.prod_le_one (fun i _ => pow_nonneg (ht0 i) _) (fun i _ => pow_le_one₀ (ht0 i) (ht1 i))

@@ -53,19 +53,10 @@ the primes dividing `N` are excluded, which is exactly what makes `Coprime d N` 
 noncomputable def goldPs (N z w' : ℕ) : ℕ :=
   ∏ p ∈ (Finset.Ico w' z).filter (fun q => q.Prime ∧ ¬ q ∣ N), p
 
-/-- A finite product of distinct primes is squarefree (local copy of the twin
-`Salt.Maynard.prod_primes_squarefree` pattern; kept local to stay independent). -/
-private theorem prod_primes_squarefree {s : Finset ℕ} (hs : ∀ p ∈ s, p.Prime) :
-    Squarefree (∏ p ∈ s, p) :=
-  Finset.squarefree_prod_of_pairwise_isCoprime
-    (fun p hp q hq hpq => Nat.coprime_iff_isRelPrime.mp
-      ((Nat.coprime_primes (hs p hp) (hs q hq)).mpr hpq))
-    (fun p hp => (hs p hp).squarefree)
-
 /-- **`goldPs` is squarefree** (a product of distinct primes). -/
 theorem goldPs_squarefree (N z w' : ℕ) : Squarefree (goldPs N z w') := by
   rw [goldPs]
-  exact prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2.1
+  exact Salt.Maynard.prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2.1
 
 /-- **The prime support of `goldPs`** is exactly the punctured prime window
 `{q : w' ≤ q < z, q ∤ N}`. -/

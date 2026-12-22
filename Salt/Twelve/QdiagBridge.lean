@@ -110,22 +110,6 @@ theorem qdiag_eq_yMsq_sum (R W' : ℕ) (m : Fin 5) (F : Poly) :
 
 /-! ## Steps 2–3: the pointwise contraction and the `|Inn|` bound -/
 
-/-- Triangle inequality for a `List.sum` of reals. -/
-private lemma qb_list_abs_sum_le {γ : Type*} (L : List γ) (f : γ → ℝ) :
-    |(L.map f).sum| ≤ (L.map (fun a => |f a|)).sum := by
-  induction L with
-  | nil => simp
-  | cons a L ih =>
-      simp only [List.map_cons, List.sum_cons]
-      calc |f a + (L.map f).sum| ≤ |f a| + |(L.map f).sum| := abs_add_le _ _
-        _ ≤ |f a| + (L.map (fun a => |f a|)).sum := by linarith [ih]
-
-/-- The evaluation of `ofPoly F` at `t` is the coefficient-list sum
-`Σ_{a ∈ F} a₂·∏_i t_i^{a₁ i}` (`eval` and `ofPoly` unfolded). -/
-private lemma eval_ofPoly_sum (F : Poly) (t : Fin 5 → ℝ) :
-    eval (ofPoly F) t = (F.map (fun a => (a.2 : ℝ) * ∏ i, t i ^ a.1 i)).sum := by
-  simp only [eval, ofPoly, List.map_map, Function.comp_def, pow_zero, mul_one]
-
 /-- The cast of `Qabs F` to `ℝ` is the sum of the cast coefficients' absolute values
 (`Rat.cast_list_sum`, `Rat.cast_abs`). -/
 private lemma Qabs_cast_R (F : Poly) :
@@ -155,8 +139,8 @@ theorem yF_abs_le_Qabs (R W' : ℕ) (F : Poly) (s : Fin 5 → ℕ) :
       rw [div_le_one hLpos]
       exact Real.log_le_log (by exact_mod_cast kSieveIndex_coord_pos hs i)
         (by exact_mod_cast (kSieveIndex_coord_lt hs i).le)
-    rw [eval_ofPoly_sum, Qabs_cast_R]
-    refine le_trans (qb_list_abs_sum_le F _) (list_sum_le_sum F _ _ (fun a _ => ?_))
+    rw [eval_ofPoly, Qabs_cast_R]
+    refine le_trans (jlist_abs_sum_le F _) (list_sum_le_sum F _ _ (fun a _ => ?_))
     have hprod0 : 0 ≤ ∏ i, (Real.log (s i) / Real.log R) ^ a.1 i :=
       Finset.prod_nonneg (fun i _ => pow_nonneg (ht0 i) _)
     have hprod1 : ∏ i, (Real.log (s i) / Real.log R) ^ a.1 i ≤ 1 :=

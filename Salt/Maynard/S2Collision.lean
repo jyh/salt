@@ -75,17 +75,6 @@ private theorem prod_ite_one_z {ι : Type*} (s : Finset ι) (P : ι → Prop)
     obtain ⟨hxs, hPx⟩ := Classical.not_imp.mp hx
     exact Finset.prod_eq_zero hxs (if_neg hPx)
 
-/-- Move the innermost of three nested sums to the front (local copy; `private`
-in the S₁ file). -/
-private theorem sum_move3S {α β γ δ : Type*} [AddCommMonoid δ]
-    (A : Finset α) (B : Finset β) (C : Finset γ) (F : α → β → γ → δ) :
-    (∑ a ∈ A, ∑ b ∈ B, ∑ c ∈ C, F a b c)
-      = ∑ c ∈ C, ∑ a ∈ A, ∑ b ∈ B, F a b c := by
-  rw [← Finset.sum_product']
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl; intro c _
-  exact Finset.sum_product' A B (fun a b => F a b c)
-
 /-! ## The S₂ diagonal summand and the three `m`-restricted quadratic forms -/
 
 /-- The S₂ diagonal summand for a pair `(d,e)`:
@@ -250,7 +239,7 @@ theorem inner_exact_S2 (k R W : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ)
           * (∑ e ∈ 𝒮,
               (if ∀ i, Nat.lcm (u i) (τ i) ∣ e i then (1:ℝ) else 0)
                 * (lam k R W y e / ∏ i, (Nat.totient (e i) : ℝ))) := by
-        rw [sum_move3S]
+        rw [sum_move3]
         apply Finset.sum_congr rfl; intro u _
         rw [mul_assoc, Finset.sum_mul_sum, Finset.mul_sum]
         apply Finset.sum_congr rfl; intro d _
@@ -325,7 +314,7 @@ theorem compat_moebius_expansion_M (k R W : ℕ) (m : Fin k) (y : (Fin k → ℕ
     _ = ∑ t ∈ collisionModuli k R, ∑ d ∈ 𝒮,
           ∑ e ∈ 𝒮, ((μ t : ℤ) : ℝ)
             * (if t ∣ cRad d e then s2Summand k R W y d e else 0) :=
-        sum_move3S _ _ _ _
+        sum_move3 _ _ _ _
     _ = ∑ t ∈ collisionModuli k R, ((μ t : ℤ) : ℝ)
           * ∑ d ∈ 𝒮, ∑ e ∈ 𝒮,
               (if t ∣ cRad d e then s2Summand k R W y d e else 0) := by
@@ -431,7 +420,7 @@ theorem inner_collision_expand_M (k R W : ℕ) (m : Fin k) (y : (Fin k → ℕ) 
             (if ∀ i, slotProd t α Prod.fst i ∣ d i then (1 : ℝ) else 0)
               * (if ∀ i, slotProd t α Prod.snd i ∣ e i then (1 : ℝ) else 0)
               * s2Summand k R W y d e :=
-        sum_move3S _ _ _ _
+        sum_move3 _ _ _ _
     _ = ∑ α ∈ assignments k t,
           ∑ d ∈ 𝒮.filter (fun d => ∀ i, slotProd t α Prod.fst i ∣ d i),
             ∑ e ∈ 𝒮.filter (fun e => ∀ i, slotProd t α Prod.snd i ∣ e i),

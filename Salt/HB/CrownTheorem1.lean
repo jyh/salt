@@ -563,12 +563,6 @@ private lemma n9_log_le_div {t M : ℝ} (hM : 0 < M) (ht : 4 * M ^ 2 ≤ t) :
   have h := Real.log_le_log htpos (le_trans hkey hprod)
   rwa [Real.log_exp] at h
 
-/-- `log T ≤ log Y` transports to `T ≤ Y` on the positives. -/
-private lemma n9_le_of_log_le {T Y : ℝ} (hT : 0 < T) (hY : 0 < Y)
-    (h : Real.log T ≤ Real.log Y) : T ≤ Y := by
-  have h2 := Real.exp_le_exp.mpr h
-  rwa [Real.exp_log hT, Real.exp_log hY] at h2
-
 /-- The regime facts the `z` packet needs, derived here because §3's `n9_two_le_q` and
 `n9_num_facts` come LATER in the file: `q ≥ 2`, `L > 0`, `ℓ′ ≥ e^{3·10⁶}`, `e^{3·10⁶} ≤ 2L`
 (so `L` is astronomically large), and `log ℓ′ ≤ log L` (from `ℓ′ ≤ L`). -/
@@ -740,7 +734,7 @@ theorem hbZ_packet [NeZero q] {χ : DirichletCharacter ℂ q} {β₀ η : ℝ} (
   have hlog2z : Real.log 2 ≤ Real.log (hbZ q η : ℝ) := by
     have hl2 := Real.log_two_lt_d9
     linarith only [hl2, hlogzge, hWhuge]
-  have hz2R : (2 : ℝ) ≤ (hbZ q η : ℝ) := n9_le_of_log_le (by norm_num) hzpos hlog2z
+  have hz2R : (2 : ℝ) ≤ (hbZ q η : ℝ) := Salt.Vk.vk_exp_mono_le (by norm_num) hzpos hlog2z
   have hz2 : 2 ≤ hbZ q η := by exact_mod_cast hz2R
   -- (2) `100^16 ≤ z`
   have hlog100 : Real.log ((100 : ℝ) ^ 16) ≤ Real.log (hbZ q η : ℝ) := by
@@ -751,7 +745,7 @@ theorem hbZ_packet [NeZero q] {χ : DirichletCharacter ℂ q} {β₀ η : ℝ} (
       linarith only [h]
     linarith only [h1, h2, hlogzge, hWhuge]
   have hz100R : ((100 : ℝ)) ^ 16 ≤ (hbZ q η : ℝ) :=
-    n9_le_of_log_le (by positivity) hzpos hlog100
+    Salt.Vk.vk_exp_mono_le (by positivity) hzpos hlog100
   have hz100 : 100 ^ 16 ≤ hbZ q η := by
     have hcast : (((100 ^ 16 : ℕ)) : ℝ) ≤ (hbZ q η : ℝ) := by
       push_cast; linarith only [hz100R]
@@ -824,7 +818,7 @@ theorem hbZ_packet [NeZero q] {χ : DirichletCharacter ℂ q} {β₀ η : ℝ} (
     have hpow : Real.log ((502 * Real.log q) ^ 8) = 8 * Real.log (502 * Real.log q) := by
       rw [Real.log_pow]; push_cast; ring
     have hpowle : (502 * Real.log q) ^ 8 ≤ (hbZ q η : ℝ) := by
-      refine n9_le_of_log_le (by positivity) hzpos ?_
+      refine Salt.Vk.vk_exp_mono_le (by positivity) hzpos ?_
       rw [hpow]
       linarith only [hstep, hlogzge]
     have hLw : Lwin x ^ 8 ≤ (502 * Real.log q) ^ 8 :=
@@ -832,7 +826,7 @@ theorem hbZ_packet [NeZero q] {χ : DirichletCharacter ℂ q} {β₀ η : ℝ} (
     linarith only [hLw, hpowle]
   -- (4) `z³ ≤ x`
   have hz3 : (hbZ q η : ℝ) ^ 3 ≤ (x : ℝ) := by
-    refine n9_le_of_log_le (by positivity) (by linarith only [hx0]) ?_
+    refine Salt.Vk.vk_exp_mono_le (by positivity) (by linarith only [hx0]) ?_
     have h1 : Real.log ((hbZ q η : ℝ) ^ 3) = 3 * Real.log (hbZ q η : ℝ) := by
       rw [Real.log_pow]; push_cast; ring
     have h2 : Real.log ((q : ℝ) ^ 250) ≤ Real.log (x : ℝ) :=

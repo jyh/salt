@@ -433,26 +433,6 @@ theorem mrtUniformityXiL2AffW_one_zero_eq (h : ℕ) (R : ChowlaRegime) (hR1 : R.
 
 /-! ## F3-P13–P16 — the measure transport: plain door over the affine set ⇒ affine door -/
 
-/-- **F3-P13 (class A, a private copy).**  `ChowlaFailure.lean:40`'s `logMeasure_integral_eq`,
-which is `private` to its module and was copied verbatim as `logMeasure_integral_eq_aff` in
-`StrideFork.lean:112` — ALSO private there.  Copy the 12-line body a third time (its proof is
-`f`-generic: `logMeasure` is a scaled finite sum of Dirac masses). -/
-private theorem logMeasure_integral_eq_pair (f : ℕ → ℝ) (x ω : ℕ) :
-    ∫ n, f n ∂(logMeasure x ω)
-      = (∑ n ∈ Finset.Ioc (x / ω) x, (n : ℝ)⁻¹)⁻¹
-          * ∑ n ∈ Finset.Ioc (x / ω) x, f n * (n : ℝ)⁻¹ := by
-  have hf : ∀ n ∈ Finset.Ioc (x / ω) x,
-      Integrable f ((n : ENNReal)⁻¹ • Measure.dirac n) := fun n hn =>
-    (integrable_dirac (by simp)).smul_measure
-      (ENNReal.inv_ne_top.mpr (by exact_mod_cast Nat.one_le_iff_ne_zero.mp (window_one_le hn)))
-  unfold logMeasure
-  rw [integral_smul_measure, integral_finsetSum_measure hf]
-  simp only [integral_smul_measure, integral_dirac, smul_eq_mul, ENNReal.toReal_inv,
-    ENNReal.toReal_natCast]
-  rw [norm_toReal]
-  congr 1
-  exact Finset.sum_congr rfl (fun n _ => mul_comm _ _)
-
 /-- **F3-P14 (class A — v2, was B) — the image window sits INSIDE the scaled window.**
 For `0 ≤ f ≤ M` and `x = a * x'`: the image `{a·n : x'/ω < n ≤ x'}` (F1-S1's window) is a
 SUBSET of the plain window `(a·x'/ω, a·x']` at `(a·x', ω)`, unconditionally: writing `x' = qω + r`
@@ -501,7 +481,7 @@ theorem sum_window_image_le (a x' ω : ℕ) (ha : 0 < a) (f : ℕ → ℝ) (M : 
 For `0 ≤ f ≤ M`, with `Z(x, ω) := Σ_{n ∈ Ioc (x/ω) x} 1/n`:
 `∫ f dμ_aff(a, x', ω) ≤ a·(Z(a x', ω)/Z(x', ω))·∫ f dμ(a x', ω) + a·M/((a·(x'/ω)+1)·Z(x', ω))`.
 Proof: `integral_logMeasureAff` (F1-M3) turns the left side into `∫ f(a n) dμ(x', ω)`;
-`logMeasure_integral_eq_pair` writes both integrals as normalised sums; `sum_window_aff_eq`
+`integral_logMeasure_eq` writes both integrals as normalised sums; `sum_window_aff_eq`
 (F1-S1, with `f m / m` spelled as `f m * m⁻¹` — `div_eq_mul_inv`) reindexes the left sum to the
 image; `sum_window_image_le` bounds the image sum; multiply through by `Z(x', ω)⁻¹ > 0`
 (`harmonic_window_bounds` gives `Z ≥ log ω − 1 > 0` at `log ω ≥ 2`, i.e. `hω : 8 ≤ ω`).  Every
@@ -547,7 +527,7 @@ theorem integral_logMeasureAff_le_plain (a x' ω : ℕ) (ha : 0 < a) (hx : 2 ≤
     refine mul_le_mul_of_nonneg_left ?_ (le_of_lt (inv_pos.mpr hZp'))
     rw [← mul_add]
     exact mul_le_mul_of_nonneg_left hSi hAv
-  rw [integral_logMeasureAff, logMeasure_integral_eq_pair, logMeasure_integral_eq_pair]
+  rw [integral_logMeasureAff, integral_logMeasure_eq, integral_logMeasure_eq]
   have hre : ∑ n ∈ Finset.Ioc (x' / ω) x', f (a * n) * (n : ℝ)⁻¹
       = (a : ℝ) * ∑ m ∈ (Finset.Ioc (x' / ω) x').image (fun n => a * n), f m / (m : ℝ) := by
     rw [← sum_window_aff_eq a x' ω ha f]

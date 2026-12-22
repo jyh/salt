@@ -312,14 +312,6 @@ private lemma eR_natCast_mul (a : ℕ) (x : ℝ) : eR ((a : ℝ) * x) = (eR x) ^
       have hstep : ((a + 1 : ℕ) : ℝ) * x = (a : ℝ) * x + x := by push_cast; ring
       rw [hstep, eR_add, ih, pow_succ]
 
-/-- `e(m) = 1` at every integer. -/
-private lemma eR_intCast (m : ℤ) : eR ((m : ℝ)) = 1 := by
-  have h := Complex.exp_int_mul_two_pi_mul_I m
-  simp only [eR]
-  rw [show (2 * ((Real.pi : ℝ) : ℂ) * Complex.I * (((m : ℝ)) : ℂ))
-        = (m : ℂ) * (2 * ((Real.pi : ℝ) : ℂ) * Complex.I) from by push_cast; ring]
-  exact h
-
 /-- `e(y) = 1` forces `y` to be an integer. -/
 private lemma eR_eq_one_imp {y : ℝ} (h : eR y = 1) : ∃ m : ℤ, y = (m : ℝ) := by
   simp only [eR] at h
@@ -480,15 +472,6 @@ theorem char_sum_fourier_le {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
 
 /-! ## §3 — sign symmetry and the truncation -/
 
-/-- Conjugation passes through a positive-integer cpow. -/
-private lemma conj_natCast_cpow {n : ℕ} (hn : 1 ≤ n) (w : ℂ) :
-    (starRingEnd ℂ) ((n : ℂ) ^ w) = (n : ℂ) ^ ((starRingEnd ℂ) w) := by
-  have hn0 : (n : ℂ) ≠ 0 := by exact_mod_cast (by omega : n ≠ 0)
-  have hlog : Complex.log (n : ℂ) = ((Real.log (n : ℝ) : ℝ) : ℂ) := by
-    rw [← Complex.ofReal_natCast, Complex.ofReal_log (Nat.cast_nonneg n)]
-  rw [Complex.cpow_def_of_ne_zero hn0, Complex.cpow_def_of_ne_zero hn0, ← Complex.exp_conj,
-    map_mul, hlog, Complex.conj_ofReal]
-
 /-- **The twisted head bound at either sign of the frequency.**  The twist family is closed
 under `β ↦ −β`, so conjugating the whole sum turns `(β, T)` into `(−β, −T)` and the positive
 branch covers both. -/
@@ -509,7 +492,7 @@ theorem vk_twist_head_abs_le {σ T β : ℝ} {N : ℕ}
       rw [map_sum]
       refine Finset.sum_congr rfl (fun n hn => ?_)
       rw [Finset.mem_Icc] at hn
-      rw [map_mul, conj_eR, conj_natCast_cpow hn.1, neg_mul]
+      rw [map_mul, conj_eR, conj_ncast_cpow hn.1, neg_mul]
       congr 1
       congr 1
       simp only [map_neg, map_add, map_mul, Complex.conj_I, Complex.conj_ofReal]

@@ -918,13 +918,9 @@ KDESIGN, and the ⟦C3⟧ constant is ALPHA-RENAMED to `Kar` in the twins.  Noth
 variable's name changes; every twin's statement is alpha-equivalent to the landed one with the
 grade symbol swapped.
 
-⚠ ⟦THE ONE LOCAL BRIDGE — NOW A DUPLICATE, DELIBERATELY KEPT⟧
 `M4ArithPage.m4_chiSummedFreeRowBig_of_doorGradeGated` — the socket wire re-quantified over
-`SocketBase` — owed a `_gk` sibling that `M4ArithPage`'s `§GK` recorded as BLOCKED.  That
-sibling has since landed (`m4_chiSummedFreeRowBig_of_doorGradeGated_gk`, at the binder
-`Klev`).  The wire re-proved HERE as a **private** bridge (`doorGradeGated_bridge_gk`) is
-therefore now a duplicate; being private it cannot collide, and removing it is a maestro
-call, not an executor's — nothing downstream reads it but this file. -/
+`SocketBase` — now has its `_gk` sibling `m4_chiSummedFreeRowBig_of_doorGradeGated_gk` landed
+in `M4ArithPage`, and `m4_chiSummedFreeRow_of_doorArithRho_gk` calls it directly. -/
 
 set_option linter.unusedVariables false in
 /-- `doorGrade_summand2_priced_rho` (:308), at the lever.  `a2Level1 M` is LEVEL 1, so the
@@ -953,35 +949,6 @@ theorem m4_arith_henv_rho_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {C₁ M₀ :
         ≤ RSanDoorRho ρ H :=
   fun H L q j A s hb => a2DoorGrade_priced_rho_gk K (harith H L q j A s hb)
 
-/-- ⟦LOCAL BRIDGE, M4ArithPage-SIDE⟧ `M4ArithPage.m4_chiSummedFreeRowBig_of_doorGradeGated`
-at the lever, re-proved here because `M4ArithPage` is another group's file.  Private:
-it does not collide with the public twin that file has since grown (its `_gk` theorem). -/
-private theorem doorGradeGated_bridge_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {C₁ M₀ : ℕ → ℝ}
-    {RSbig : ℕ → ℕ → ℝ}
-    (hgrade : ∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-      ∑ χ : DirichletCharacter ℂ q, chiFreeRowSq_gk K χ M j (A + s)
-        ≤ (q.totient : ℝ)
-            * a2DoorGrade_gk K M (((A + s : ℕ)) : ℝ) ((2 ^ j : ℕ) : ℝ) (C₁ (A + s))
-                (M₀ (A + s)))
-    (henv : ∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-      arcDen 12 H * a2DoorGrade_gk K M (((A + s : ℕ)) : ℝ) ((2 ^ j : ℕ) : ℝ) (C₁ (A + s))
-          (M₀ (A + s))
-        ≤ RSbig j H) :
-    M4ChiSummedFreeRowBig_gk K R M RSbig := by
-  intro H hlo hhi L hLH q hq hqQ j hjL hjfl A hA hAj hAsq hAx hAcap s hsL
-  have hb : SocketBase R M H L q j A s :=
-    ⟨hlo, hhi, hLH, hq, hqQ, hjL, hjfl, hA, hAj, hAsq, hAx, hAcap, hsL⟩
-  have hh1 : (1 : ℝ) ≤ ((2 ^ j : ℕ) : ℝ) := by
-    exact_mod_cast (Nat.one_le_two_pow : 1 ≤ 2 ^ j)
-  have hh0 : (0 : ℝ) < ((2 ^ j : ℕ) : ℝ) := by linarith
-  have hG0 : 0 ≤ a2DoorGrade_gk K M (((A + s : ℕ)) : ℝ) ((2 ^ j : ℕ) : ℝ) (C₁ (A + s))
-      (M₀ (A + s)) := a2DoorGrade_nonneg_gk K M (log_natCast_nonneg' (A + s)) hh0
-  have hφq : (q.totient : ℝ) ≤ (q : ℝ) := by exact_mod_cast Nat.totient_le q
-  have hφarc : (q.totient : ℝ) ≤ arcDen 12 H := le_trans hφq hqQ
-  refine le_trans (hgrade H L q j A s hb) ?_
-  refine le_trans (mul_le_mul_of_nonneg_right hφarc hG0) ?_
-  exact henv H L q j A s hb
-
 /-- `m4_chiSummedFreeRow_of_doorArithRho` (:651), at the lever. -/
 theorem m4_chiSummedFreeRow_of_doorArithRho_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
     {Cs Ccc C₁ M₀ ε : ℕ → ℝ} {Kar ρ : ℝ}
@@ -1006,7 +973,8 @@ theorem m4_chiSummedFreeRow_of_doorArithRho_gk (K : ℕ) {R : ChowlaRegime} {M :
       DoorArithFrameRho M H j (((A + s : ℕ)) : ℝ) (C₁ (A + s)) (M₀ (A + s)) Kar ρ) :
     M4ChiSummedFreeRow_gk K R M (m4ChiRowGraded M (fun _ H => RSanDoorRho ρ H)) := by
   refine m4_chiSummedFreeRow_of_big_gk K
-    (doorGradeGated_bridge_gk K (C₁ := C₁) (M₀ := M₀) ?_ (m4_arith_henv_rho_gk K harith))
+    (m4_chiSummedFreeRowBig_of_doorGradeGated_gk K (C₁ := C₁) (M₀ := M₀)
+      ?_ (m4_arith_henv_rho_gk K harith))
   intro H L q j A s hb
   obtain ⟨hlo, hhi, hLH, hq, hqQ, hjL, hjfl, hA, hAj, hAsq, hAx, hAcap, hsL⟩ := hb
   haveI : NeZero q := ⟨hq.ne'⟩

@@ -72,14 +72,6 @@ private lemma list_abs_sum_le (l : List ℝ) : |l.sum| ≤ (l.map (fun x => |x|)
     simp only [List.sum_cons, List.map_cons]
     exact (abs_add_le a l.sum).trans (by linarith [ih])
 
-/-- A difference of two mapped `List` sums is the mapped sum of the termwise differences
-(induction on `l`). -/
-private lemma list_sum_map_sub {γ : Type*} (l : List γ) (f g : γ → ℝ) :
-    (l.map f).sum - (l.map g).sum = (l.map (fun x => f x - g x)).sum := by
-  induction l with
-  | nil => simp
-  | cons a l ih => simp only [List.map_cons, List.sum_cons]; rw [← ih]; ring
-
 /-- Swap a `Finset` sum over the box `B` with an inner `List` sum over `P` (induction on `P`,
 `Finset.sum_add_distrib`). -/
 private lemma sum_finset_list_swap {k : ℕ} {γ : Type*} (B : Finset (Fin k → ℕ))
@@ -503,7 +495,7 @@ theorem mv_I_split_k (k : ℕ) (hk : 2 ≤ k) (P : BPoly k) :
           mul_le_mul_of_nonneg_left htri (abs_nonneg _)
       _ = |(m.2.2 : ℝ)| * Drop + |(m.2.2 : ℝ)| * Cfun m * (1 + X) ^ (k - 1) := by ring
   -- assembly
-  rw [hLHS, hMainSum, list_sum_map_sub]
+  rw [hLHS, hMainSum, jlist_sum_map_sub]
   calc |(P.map (fun m => (m.2.2 : ℝ) * MSK m
           - X ^ k * ((m.2.2 : ℝ) * ((DInt' m.1 m.2.1 : ℚ) : ℝ)))).sum|
       ≤ (P.map (fun m => |(m.2.2 : ℝ) * MSK m
@@ -1059,7 +1051,7 @@ theorem inner_contract_rel (F : Poly) (m : Fin 5) :
       funext a; ring
     rw [hsplit, list_sum_map_add, List.sum_map_mul_right, ← hCabsdef, ← hcFdef]
     ring
-  rw [hFull, hTarget, list_sum_map_sub]
+  rw [hFull, hTarget, jlist_sum_map_sub]
   refine le_trans (jlist_abs_sum_le F _) ?_
   refine le_trans (list_sum_le_sum F _ _ hpera) ?_
   rw [hbndsum]
