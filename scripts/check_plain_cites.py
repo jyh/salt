@@ -116,7 +116,10 @@ DELTA_LIMITS = ("DELTA LIMITS: REV is taken as given, so it must be the merge-ba
                 "followed only where `git diff -M` pairs it (a rename it misses reds that file's stale rows); a row the "
                 "pull request re-worded is paired with a row at REV left over in the same (citing file, locator, N), a "
                 "stale one with a stale one first (so are verbatim twins that no one commit wrote on both sides), so a stale cite deleted "
-                "and another written to the same locator in one citing file reads as the same row; the root must be the "
+                "and another written to the same locator in one citing file reads as the same row; a stale row at the head is "
+                "paired first with a row at REV that has its own words, also one that held, so a pull request that re-words a "
+                "stale cite and in the same change adds or deletes a cite of the same words that holds can read NEW STALE (a "
+                "false red, taken over the false green of pairing by place first); the root must be the "
                 "work tree's top level (else rc 3); NAME OTHER on lines the pull request wrote is printed and never red; a wrong re-key "
                 "onto a non-blank line reads HOLDS (C is the re-key) and only that NAME list can show it; a range "
                 "(File.lean:N-M) is reported at the head and never compared, so one that a pull request leaves stale does "
@@ -1150,6 +1153,14 @@ def _self_test_inner():
         check(f"two twins written again below, one in other words: no new stale row (rc {rc17}, base {seen17[0]}, head "
               f"{seen17[1]}, commits in common {len(mine17)}, new {len(new17)})", rc17 == 0 and not new17 and not mine17
               and seen17 == [["BORN-BLANK", "HOLDS"], ["HOLDS", "BORN-BLANK"]])
+        # the second stage alone: a cite that held is stale at the head under its own words (its line was written again),
+        # and a stale cite in other words is gone. Paired by its text it is NEW STALE; by place alone it would pass as old.
+        kk = lambda words: ("W.lean", words, "Y.lean", 2)
+        got18 = pair([(kk("-- see Y.lean:2"), {"cls": "DRIFTED", "C": "c9"})],
+                     [(kk("-- other words, Y.lean:2"), {"cls": "BORN-BLANK", "C": "c1"}),
+                      (kk("-- see Y.lean:2"), {"cls": "HOLDS", "C": "c2"})])[0]
+        check(f"a cite gone stale is paired with its own text, not with a deleted stale one (at the base: {got18['cls']})",
+              got18["cls"] == "HOLDS")
         # reader-gemini (MED-2): below the top of the work tree the two reads would be of two different trees.
         os.makedirs(os.path.join(t, "Sub"))
         put("Sub/A.lean", ["-- see B.lean:1"])
