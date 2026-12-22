@@ -43,11 +43,11 @@ The first stone of the MRT §4 port (`docs/exploration/s9-freeze-0726.md`,
   (`BigXiArc.lean:148`), at the frozen `B₅ = 12`.  No `log X`, no `log x`.
 * **The sign seam** fires exactly once, in `nearRatTight_of_bigXiArcTight`:
   `BigXiArcTight` speaks at `+ξ.val/H`, the door at `−ξ.val/H`, and
-  `nearRatTight_neg` (`BigXiArc.lean:614`) is the only bridge used.
+  `nearRatTight_neg` (`BigXiArc.lean:606`) is the only bridge used.
 * **NOT here** (freeze `:274`, and the trap at `:152–156`): no `q ∣ H` clause,
   no exact-denominator route.  The approximant is the tight, `q`-dependent
   Dirichlet radius `|α − a/q| ≤ (log H)^{12}/(qH)` with `q ≤ (log H)^{12}`,
-  i.e. `NearRatTight (arcDen 12 H) H α` (`BigXiArc.lean:566`), and nothing
+  i.e. `NearRatTight (arcDen 12 H) H α` (`BigXiArc.lean:558`), and nothing
   stronger is assumed or produced.
 
 ## What this file does NOT prove
@@ -213,7 +213,7 @@ theorem norm_windowExpSum_le (H n : ℕ) (α : ℝ) : ‖windowExpSum H n α‖ 
 
 /-- **The sign seam, fired once.**  `BigXiArcTight B₅` states the tight
 Dirichlet approximant at `+ξ.val/H`; the MRT door is fired at `−ξ.val/H`
-(`MRTDoor.lean:107, 115`).  `nearRatTight_neg` (`BigXiArc.lean:614`) transports
+(`MRTDoor.lean:107, 115`).  `nearRatTight_neg` (`BigXiArc.lean:606`) transports
 it, the witness denominator `q` unchanged.  This is the only place in the M4
 chain where the door frequency's sign is touched. -/
 theorem nearRatTight_of_bigXiArcTight {B₅ : ℝ} (harc : BigXiArcTight B₅)

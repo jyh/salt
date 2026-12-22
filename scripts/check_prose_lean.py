@@ -30,7 +30,8 @@ THE BASELINE  .prose-lean-baseline, one accepted-debt claim per line: claim-sha1
   shrinks the file and cannot be un-shrunk.
 
 THE LEDGERS  .prose-lean-ledgers, one path prefix per line: working logs that are public in the repo.
-  Their claim sentences are COUNTED beside the verdict and NOT gated. Lean docstrings are the same tier.
+  Their claim sentences are COUNTED beside the verdict and NOT gated. Lean docstring claim sentences are
+  GATED (since lexicon epoch 3, below), as a carrier's are.
 
 REFUSALS (each printed with its class):
   UNREAD           a claim sentence with no record and no baseline line
@@ -55,7 +56,7 @@ DECLARED LIMITS (printed beside every verdict):
   * it checks that a statement is NAMED and UNCHANGED since the read, never that it is the RIGHT one;
   * the shape lexicon is fixed and was read off the census it is calibrated on; a claim in other words
     is not seen; a sentence the splitter cuts differently hashes differently;
-  * ledgers and Lean docstrings are counted, not gated;
+  * ledgers are counted, not gated (Lean docstrings are gated since epoch 3);
   * "a machine-checked result" is not decidable from prose; carrier + shape is a proxy;
   * a TeX sentence's own \\src{...} tag and a glued alltt listing are NOT matched for claim words (they cite;
     the hash still includes them), but a \\section, \\paragraph or \\item glued to a sentence IS: its words count

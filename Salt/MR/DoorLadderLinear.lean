@@ -58,11 +58,6 @@ open scoped BigOperators
 here verbatim (it is door-free, so no `_L` is warranted in its name). `DoorFrameH1`'s other
 helper stones are read from there. -/
 
-/-- `(x^a)^n = x^b` whenever `a·n = b` — the rpow-gate idiom, on an abstract base. -/
-private lemma rpow_pow_eq {x : ℝ} (hx : 0 ≤ x) {a b : ℝ} (n : ℕ) (h : a * (n : ℝ) = b) :
-    (x ^ a) ^ n = x ^ b := by
-  rw [← Real.rpow_natCast (x ^ a) n, ← Real.rpow_mul hx, h]
-
 /-! ## §1 — `DoorFrameH1` at the linear anchor -/
 
 /-- **The linear door anchor's quarter** `K_L(M) := 2^34·M`, so that `AdoorL M = 4·K_L(M)`

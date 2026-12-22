@@ -422,7 +422,7 @@ theorem mrtUniformityXiL2H_of_absWindowSqBound (h : ℕ) (R : ChowlaRegime) (a e
 same measure, same grade shape.
 
 ⛔⛔ **THIS HAS NO PRODUCER AND NONE CAN BE MANUFACTURED FROM THE LANDED SOCKET.**
-`nearRatTight_mono` (`BigXiArc.lean:604-611`) raises caps ONE WAY, so the `α`-set at
+`nearRatTight_mono` (`BigXiArc.lean:596-603`) raises caps ONE WAY, so the `α`-set at
 `h · arcDen 12 H` STRICTLY CONTAINS the landed socket's: an inhabitant of `M4SievedDoorSq`
 grades fewer `α` than this asks for, and the implication runs backwards.  Discharging N5's
 `hsock` from the landed socket, directly or through `mono`, is a CORRECTNESS ERROR — not a

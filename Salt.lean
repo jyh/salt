@@ -55,6 +55,7 @@ import Salt.MR.FreeWitnessesNested
 import Salt.MR.FreeWitnessesGrade
 import Salt.MR.FreeWitnessesMoment
 import Salt.Chen.FreeWitnessesW
+import Salt.Maynard.FreeWitnessesS2
 import Salt.MR.T0RegisterEmpty
 import Salt.MR.SievedDoorSqLW
 import Salt.MR.DoorFuseFrameKill
@@ -64,6 +65,13 @@ import Salt.MR.DoorFuseFrameReach
 import Salt.MR.DoorFuseFrameTerminals
 import Salt.MR.S15SupplyVacuity
 import Salt.MR.WidthRegisterVacuity
+import Salt.MR.MmuChiRateEps
+import Salt.MR.BandRiderBounded
+import Salt.MR.BandRiderBoundedL
 import Salt.MR.MRTLemmaA6Vacuity
 import Salt.MR.MRTPropA3Vacuity
 import Salt.BV.PsiToPiCoreHolds
+import Salt.TwinBar.WallLocal
+import Salt.MR.RiderWitnesses
+import Salt.MR.DoorOrderWitnesses
+import Salt.MR.RiderWitnessesSteps

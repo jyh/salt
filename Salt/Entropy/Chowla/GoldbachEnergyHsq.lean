@@ -96,7 +96,7 @@ lemma three_le_of_odd_prime {p : ℕ} (hp : p.Prime) (hodd : Odd p) : 3 ≤ p :=
 
 /-- For `S ⊆ P`, the per-element `if`-product splits as the product over `S`
 (true branch) times the product over `P \ S` (false branch). -/
-private lemma prod_ite_split {S P : Finset ℕ} (hSP : S ⊆ P) (f g : ℕ → ℝ) :
+lemma prod_ite_split {S P : Finset ℕ} (hSP : S ⊆ P) (f g : ℕ → ℝ) :
     (∏ p ∈ P, (if p ∈ S then f p else g p)) = (∏ p ∈ S, f p) * ∏ p ∈ P \ S, g p := by
   rw [← Finset.prod_sdiff hSP]
   have h1 : (∏ p ∈ P \ S, (if p ∈ S then f p else g p)) = ∏ p ∈ P \ S, g p :=
@@ -216,7 +216,7 @@ private lemma uu_nonneg {p : ℕ} (hp : 3 ≤ p) : 0 ≤ uu p := by
 /-- **The lcm identity.**  For squarefree `d₁, d₂`, the real cast of
 `lcm(d₁,d₂)` equals the product of the primes in `pf d₁ ∪ pf d₂` (the lcm is
 squarefree with exactly those prime factors). -/
-private lemma cast_lcm_eq_prod {d₁ d₂ : ℕ} (h1 : Squarefree d₁) (h2 : Squarefree d₂) :
+lemma cast_lcm_eq_prod {d₁ d₂ : ℕ} (h1 : Squarefree d₁) (h2 : Squarefree d₂) :
     (Nat.lcm d₁ d₂ : ℝ) = ∏ p ∈ d₁.primeFactors ∪ d₂.primeFactors, (p : ℝ) := by
   have hd1 : d₁ ≠ 0 := h1.ne_zero
   have hd2 : d₂ ≠ 0 := h2.ne_zero

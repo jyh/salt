@@ -1198,7 +1198,7 @@ theorem sum_lemma12RowsMR_pricedK_end' :
 
 /-- The `4 ≤ P` floor at the calibrated ladder: `2 ≤ A` gives `calE ≥ 2`, hence
 `calP = 2^{calE} ≥ 4`.  Free at the door (`Adoor M ≥ 2^36`). -/
-private lemma four_le_calP {A G j : ℕ} (hA : 2 ≤ A) (hG : 1 ≤ G) : 4 ≤ calP A G j := by
+lemma four_le_calP {A G j : ℕ} (hA : 2 ≤ A) (hG : 1 ≤ G) : 4 ≤ calP A G j := by
   have hE2 : 2 ≤ calE A G j := by
     rw [calE]
     calc (2 : ℕ) = 2 * 1 * 1 := by norm_num

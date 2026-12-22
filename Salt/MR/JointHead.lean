@@ -696,7 +696,7 @@ private noncomputable def offdiagKer (b : ℕ → ℂ) (c : ℝ) (m n : ℕ) : �
 
 /-- For a SYMMETRIC nonnegative kernel `T`, the full double sum is at most twice its
 lower-triangular part (the swap `m ↔ n` maps the strict-upper part onto the strict-lower). -/
-private lemma sum_sym_le_two_lower {F : Finset ℕ} {T : ℕ → ℕ → ℝ}
+lemma sum_sym_le_two_lower {F : Finset ℕ} {T : ℕ → ℕ → ℝ}
     (hsymm : ∀ m n, T m n = T n m) (hnn : ∀ m n, 0 ≤ T m n) :
     ∑ m ∈ F, ∑ n ∈ F, T m n
       ≤ 2 * ∑ m ∈ F, ∑ n ∈ F, (if m ≤ n then T m n else 0) := by

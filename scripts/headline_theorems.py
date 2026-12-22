@@ -90,7 +90,7 @@ HEADLINES = [
     ("Zeros and exponential sums", "Salt.Weil.norm_kloosterman_le_two_sqrt", "Salt/Weil/Descent.lean"),
     ("Multiplicative functions and the parity barrier", "Salt.MR.lambda_nonpret", "Salt/MR/NonPretClose.lean"),
     ("Multiplicative functions and the parity barrier", "Salt.TwinBar.M₂_squeeze", "Salt/TwinBar/Witness.lean"),
-    ("Multiplicative functions and the parity barrier", "Salt.TwinBar.parity_wall_unconditional", "Salt/TwinBar/WallUnconditional.lean"),
+    ("Multiplicative functions and the parity barrier", "Salt.TwinBar.parity_wall_unconditional_local", "Salt/TwinBar/WallLocal.lean"),
     ("Outside number theory", "Keller.jacobian_conjecture_counterexample", "Salt/Keller/Counterexample.lean"),
 ]
 
@@ -206,7 +206,7 @@ def ledger_line(name: str) -> str | None:
 
 def first_commit(path: str, name: str) -> tuple[str, str] | None:
     """(short sha, author date) of the first commit adding `theorem <short>` to `path`."""
-    r = subprocess.run(["git", "-C", REPO, "log", "--reverse", "--format=%h %as",
+    r = subprocess.run(["git", "-C", REPO, "log", "--reverse", "--abbrev=8", "--format=%h %as",
                         "-S", "theorem " + short(name), "--", path],
                        capture_output=True, text=True)
     rows = [x for x in r.stdout.splitlines() if x.strip()]

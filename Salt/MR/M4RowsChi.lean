@@ -742,7 +742,7 @@ private lemma m4_weight_gates {X h T Xd Q1 : ℝ} (hh4 : 4 ≤ h) (hX0 : 0 < X)
     rw [hid]; linarith
 
 /-- The row's five summands weigh independently. -/
-private lemma m4_row_weigh {w Sq A B C D s a b c d : ℝ}
+lemma m4_row_weigh {w Sq A B C D s a b c d : ℝ}
     (hS : w * Sq ≤ s) (hA : w * A ≤ a) (hB : w * B ≤ b) (hC : w * C ≤ c) (hD : w * D ≤ d) :
     w * (Sq + (A + B + C) + D) ≤ s + (a + b + c) + d := by
   have h : w * (Sq + (A + B + C) + D) = w * Sq + (w * A + w * B + w * C) + w * D := by ring
@@ -750,7 +750,7 @@ private lemma m4_row_weigh {w Sq A B C D s a b c d : ℝ}
 
 /-- The level-1 summand: the weight meets the `T`-carrying factor at the `9`-gate; the rest of
 the term is `T`-free and rides through. -/
-private lemma m4_level1_weigh {w Hq Lq R Pq Br : ℝ}
+lemma m4_level1_weigh {w Hq Lq R Pq Br : ℝ}
     (hHL : 0 ≤ 2 * (Hq * Lq + 1)) (hPq : 0 ≤ Pq) (hBr : 0 ≤ Br) (hR9 : w * R ≤ 9) :
     w * (2 * (Hq * Lq + 1) * R * Pq * Br) ≤ 18 * (Hq * Lq + 1) * Pq * Br := by
   have hid : w * (2 * (Hq * Lq + 1) * R * Pq * Br)
@@ -767,7 +767,7 @@ private lemma m4_term3_weigh {w R Z : ℝ} (hZ : 0 ≤ Z) (hR : w * R ≤ 3) :
   linarith [mul_le_mul_of_nonneg_left hR (mul_nonneg (by norm_num : (0 : ℝ) ≤ 480) hZ)]
 
 /-- The ball leg passes the weighting untouched (`w ≤ 1`). -/
-private lemma m4_ball_weigh {w S : ℝ} (hw1 : w ≤ 1) :
+lemma m4_ball_weigh {w S : ℝ} (hw1 : w ≤ 1) :
     w * (8 * S ^ 2) ≤ 8 * S ^ 2 := by nlinarith only [hw1, sq_nonneg S]
 
 /-- **THE PER-`χ` ROW NUMBER** (`m4MrowChi`).  The `T`-FREE bound the weighted seam row obeys
