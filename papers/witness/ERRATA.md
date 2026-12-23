@@ -5,6 +5,40 @@ This manuscript (`main.tex` beside this file; *The Pearl and the Toll*, publishe
 No Lean statement is wrong. Each place is corrected by the statement shown, which names the declaration it
 paraphrases. The manuscript itself is kept as published. Line numbers are `main.tex`'s.
 
+## Credit that the manuscript leaves out (2026-12-22)
+
+The Acknowledgments thank `mathlib` alone, and the introduction calls the proofs and their formalization "joint work of
+the author and Claude". Part of the Lean under the theorems is other people's work:
+
+- **The entropy library**: 15 files under `Salt/Entropy/` (`Basic.lean`, `Measure.lean`, `FiniteRange.lean`, `Kernel/`,
+  `Mathlib/`) are adapted from the Polynomial Freiman–Ruzsa (PFR) project (original authors: Terence Tao and the PFR
+  project contributors; upstream commit `a177b2e4abe4b31c8024b9afebe646bf6bb8f91b`; Apache 2.0, the text in
+  `Salt/Entropy/LICENSE-PFR-Apache-2.0`). Shannon entropy, conditional entropy, the chain rule and submodularity in
+  `Salt/Entropy/Basic.lean` are that project's definitions and proofs, unchanged. The entropy decrement under
+  the witnessed-scale theorem (`logChowla2_witnessed_scale_flat_L_v2`) uses them; the two bounds of the width law
+  (`towerFlat_width_ge`, `towerFlat_width_le`) do not.
+- **The Selberg sieve**: `Salt/Brun/SelbergPort.lean` is adapted from Arend Mellendijk's SelbergSieve project
+  (`github.com/amellendijk/selberg-sieve4`, `SelbergSieve/Selberg.lean`; Apache 2.0). The witnessed-scale theorem uses its
+  upper bound for sifted sets.
+
+Corrected, the last sentence of the Acknowledgments (:1581–1582):
+```text
+The formalization builds on \textsf{mathlib}, on the entropy library of the Polynomial Freiman--Ruzsa project (Terence
+Tao and the PFR project contributors), which was ported for it, and on Arend Mellendijk's Lean formalization of the
+Selberg sieve, which was adapted for it; this work stands on the shoulders of these communities.
+```
+
+Corrected, the sentence at :101–105:
+```text
+The mathematics---the designs, the proofs, and their formalization, apart from the parts credited in the
+Acknowledgments---is joint work of the author and Claude (Anthropic's Fable~5 and Opus models), carried out under the
+author's direction and ratification; the commit ledger records the collaboration line by line.
+```
+
+(The file headers have carried these notices since the files were added, 2026-07-07 and 2026-07-16; the manuscript never
+repeated them. "Under the theorems" is read from the names that the Lean text uses, not from Lean's own list of dependencies.
+The Zenodo records 10.5281/zenodo.22942698 and 10.5281/zenodo.21828638 do not name the two projects either.)
+
 ## The entries
 
 **W1. :571–574, §sec:toll, "What the toll means"**. The sentence:

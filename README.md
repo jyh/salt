@@ -78,6 +78,20 @@ binder (`N7Exit` itself stays open), and says nothing about twin primes.
   the sessions' private record repository, which is not public. It is a provenance
   pointer: no Lean statement depends on it.
 
+## Whose Lean this is
+
+Most of the Lean here was written by Claude models of Anthropic under the author's direction; the co-author lines of the
+commits name them. It is built on [mathlib](https://github.com/leanprover-community/mathlib4). Eighteen files are adapted from
+other people's projects, and each says so in its header:
+
+- `Salt/Entropy/`: 15 files (`Basic.lean`, `Measure.lean`, `FiniteRange.lean`, `Kernel/`, `Mathlib/`) from the
+  [Polynomial Freiman–Ruzsa project](https://github.com/teorth/pfr), by Terence Tao and the PFR project contributors
+  (Apache 2.0, `Salt/Entropy/LICENSE-PFR-Apache-2.0`).
+- `Salt/Brun/SelbergPort.lean` from Arend Mellendijk's
+  [SelbergSieve](https://github.com/amellendijk/selberg-sieve4) (Apache 2.0).
+- `Salt/ThreePrimes/Ramanujan.lean` and `SingularSeries.lean`, in part, from Gershon Bialer's
+  [ternary-goldbach-lean](https://github.com/gersh/ternary-goldbach-lean) (Apache 2.0).
+
 ## Development
 
 ```sh

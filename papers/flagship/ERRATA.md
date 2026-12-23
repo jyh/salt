@@ -7,6 +7,39 @@ Since submission, a later declaration (`logChowla2_v7_rated`, 2026-08-30) proves
 thm:spine with no hypothesis, at one opaque margin; see C1. A revised manuscript is in preparation. The
 manuscript itself is kept as submitted.
 
+## Credit that the manuscript leaves out (2026-12-22)
+
+The Acknowledgments thank `mathlib` alone, and the introduction calls the proofs and their formalization "joint work of
+the author and Claude". Part of the Lean under the theorems is other people's work:
+
+- **The entropy library**: 15 files under `Salt/Entropy/` (`Basic.lean`, `Measure.lean`, `FiniteRange.lean`, `Kernel/`,
+  `Mathlib/`) are adapted from the Polynomial Freiman–Ruzsa (PFR) project (original authors: Terence Tao and the PFR
+  project contributors; upstream commit `a177b2e4abe4b31c8024b9afebe646bf6bb8f91b`; Apache 2.0, the text in
+  `Salt/Entropy/LICENSE-PFR-Apache-2.0`). Shannon entropy, conditional entropy, the chain rule and submodularity in
+  `Salt/Entropy/Basic.lean` are that project's definitions and proofs, unchanged. The entropy decrement under
+  `log_chowla_two_door_only` uses them.
+- **The Selberg sieve**: `Salt/Brun/SelbergPort.lean` is adapted from Arend Mellendijk's SelbergSieve project
+  (`github.com/amellendijk/selberg-sieve4`, `SelbergSieve/Selberg.lean`; Apache 2.0). The same theorem uses its upper bound
+  for sifted sets.
+
+Corrected, the last sentence of the Acknowledgments (:1017–1018):
+```text
+The formalization builds on \textsf{mathlib}, on the entropy library of the Polynomial Freiman--Ruzsa project (Terence
+Tao and the PFR project contributors), which was ported for it, and on Arend Mellendijk's Lean formalization of the
+Selberg sieve, which was adapted for it; this work stands on the shoulders of these communities.
+```
+
+Corrected, the sentence at :190–194:
+```text
+The mathematics---the designs, the proofs, and their formalization, apart from the parts credited in the
+Acknowledgments---is joint work of the author and Claude (Anthropic's Fable~5 and Opus models), carried out under the
+author's direction and ratification; the commit ledger records the collaboration line by line.
+```
+
+(The file headers have carried these notices since the files were added, 2026-07-07 and 2026-07-16; the manuscript never
+repeated them. "Under the theorems" is read from the names that the Lean text uses, not from Lean's own list of dependencies.
+The Zenodo record 10.5281/zenodo.23106948 does not name the two projects either.)
+
 ## A claim dated after submission: the 7/8 claim (2026-10-22)
 
 OpenAI's preprints dated 2026-09-30 and 2026-10-01 (published with Lean sources at `github.com/openai/math` from
