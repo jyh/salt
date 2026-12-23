@@ -12,13 +12,15 @@ Campaign: the certificate layer (`Salt/Certs/All.lean`). Landed theorem certifie
 `Salt.HB.dh_repulsion_tall_at`, the Deuring–Heilbronn phenomenon with its two exponents given.
 
 ## WHAT IT SAYS, in one sentence
-**If the `L`-function of a real primitive character has a real zero very near `1`, then all its
-other zeros keep away from the line `Re s = 1`, and the nearer that zero is to `1`, the wider the
-strip that they leave free.**
+**If the `L`-function of a real primitive character modulo `q` has a real zero `β` with
+`(1 − β)·log q` very small, then its other zeros, up to a height that is a fixed power of `q`, keep
+away from the line `Re s = 1`, and the smaller that product is, the wider the strip that they leave
+free.**
 
 Write `Q = q(|Im ρ| + 2)` for a zero `ρ` of `L(s, χ)`, `χ` modulo `q`. The known zero-free region
 is `Re ρ ≤ 1 − c/log Q`. With a real zero `β`, `cert_zeros_pushed_away` puts in the place of `c`
-the number `log(c / ((1 − β)(log Q + 2))) / 680`, which grows without bound as `β` goes to `1`.
+the number `log(c / ((1 − β)(log Q + 2))) / 680`, which grows without bound as the product
+`(1 − β)(log Q + 2)` goes to `0`. That `β` is near to `1` is not enough: `Q` counts as well.
 
 ## WHAT IT DOES NOT SAY
 * **Nothing when `1 − β` is not small.** If `1 − β ≥ c/(log Q + 2)` the logarithm is `≤ 0` and the

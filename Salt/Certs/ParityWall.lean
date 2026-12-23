@@ -25,6 +25,8 @@ prime factors and `0` at the others. Its divisor sums are close to those of `1 +
 at every prime. A rule that cannot tell the two apart cannot give the first more than it may give
 the second, and the second has only `n = 1` left to count.
 
+`cert_parity_wall_fixed_level` has the same wall for divisor sums up to a fixed level, as `x` grows.
+
 ## HOW LARGE THE BOUND IS
 With `A = 3`, `B` is at most a constant times `x/(log x)²`, and the primes in `(√x, x]` are about
 `x/log x`. So the rule finds at most a share of them that tends to `0`. For `A ≤ 2` the bound need
@@ -42,9 +44,10 @@ carries a sifting range, a density and a total mass; here these are fixed at the
 No name of ours is left.
 
 `cert_parity_wall_fixed_level` is an implication too, from the second landed theorem. There the rule
-sees the divisor sums only up to a fixed `D`, and is one rule for all `x`; the conclusion is that it
-misses every positive share of the primes for arbitrarily large `x`. Its second condition holds with
-the larger of the two `E` in the place of a common bound `B`, which is the same thing.
+sees the divisor sums only up to a fixed `D`. It may use `x`, and it is given for every `x` at once,
+before the share is chosen; the conclusion is that it misses every positive share of the primes for
+arbitrarily large `x`. Its second condition holds with the larger of the two `E` in the place of a
+common bound `B`, which is the same thing.
 
 ## WITNESS (rule 6)
 Kind: **satisfiability, by hand**: `Φ = 0` meets both conditions, in both theorems. The first landed
