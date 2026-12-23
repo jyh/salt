@@ -24226,7 +24226,7 @@ Stated so the design tier checks exactly one thing: **which term supplies the `1
 
 ### ⚖️ AND THE HELM'S THREE ITEMS, MEASURED AT THE OBJECTS RATHER THAN QUOTED FROM MY BANK
 ① `¬MRTLemmaA7` + `MRTLemmaA7Fixed` — ✅ **LANDED**: `not_mrtLemmaA7Statement` (`MRTPropA3:3931`,
-audited `Salt/MR/All.lean:8686`), `MRTLemmaA7Fixed`/`…Statement` (`:4142`/`:4152`).
+audited `Salt/MR/All.lean:8686`), `MRTLemmaA7Fixed`/`…Statement` (`Salt/MR/MRTPropA3.lean:3886`/`:3896`).
 ② A5 at `θ = 3/4` — ✅ **LANDED**: five constants `MRTPropA3:4060–4091`, audited `Salt/MR/All.lean:8563–8567`.
 ③ W1-E3 port track — ✅ **WAVE B COMPLETE 08/25** (`45da8f7f`, five nodes, one attempt each). Its
 named residue is `GAP α`, `GAP A.1`, `GAP X`, the `6·MS H ≤ c` pricing line and `M4RowMeanSq_L` —
