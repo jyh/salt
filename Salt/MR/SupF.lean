@@ -1082,7 +1082,7 @@ trivial-seam identity `𝔻(seamCoeff f 1 t₀, costwist t; X)² = 𝔻(f, costw
 the shrunk-scale RHS into the bare `ℓ`-datum shifted-center form
 `𝔻(ellLin g, costwist(t+t₀); e^{1/σ})²` that `head_sigma_bound`'s g-datum decay consumes.
 
-`seamCoeff_trivial_dist_eq` (`HalaszHead:346`) is the landed keystone; `HalaszHead` is not in
+`seamCoeff_trivial_dist_eq` (`HalaszHead:340`) is the landed keystone; `HalaszHead` is not in
 `SupF`'s import closure, so the identity and the two `costwist`-algebra facts it needs
 (`costwist_add`/`costwist_conj`, `DistSplit`) are re-derived locally below as `private` copies —
 byte-for-byte the landed proofs, no statement change (Iron rule 1). -/
@@ -1117,7 +1117,7 @@ private lemma costwist_conj_local (a : ℝ) (n : ℕ) :
   push_cast
   ring
 
-/-- Local re-derivation of `seamCoeff_trivial_dist_eq` (`HalaszHead:346`, unreachable here):
+/-- Local re-derivation of `seamCoeff_trivial_dist_eq` (`HalaszHead:340`, unreachable here):
 the EXACT trivial-seam distance identity
 `𝔻(seamCoeff f 1 t₀, costwist t; X)² = 𝔻(f, costwist(t+t₀); X)²`.  The trivial indicator puts
 every prime in window (no out-of-window deficit), and the seam twist `n^{−it₀}` folds into the

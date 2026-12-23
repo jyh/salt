@@ -999,7 +999,7 @@ Last of the four sweep rows.  Measured: **57 landed `absWindowSum` theorems acro
 files.**  Opening the two that matter:
 
 ```
-  integral_logMeasure_absWindowSum_le_thresh   M4Dyadic.lean:684
+  integral_logMeasure_absWindowSum_le_thresh   M4Dyadic.lean:680
       (∫ n, ‖absWindowSum a H' n α‖ ∂(logMeasure x ω)) ≤ thr      from (H' : ℝ) ≤ thr
 ```
 This is the door's `hbd` shape **exactly** — and its own docstring calls it *"THE TRIVIAL

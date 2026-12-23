@@ -165,7 +165,7 @@ Kernel isolation of the error (`r3_level_error`): at `K = 0` and the freeze's ow
 | branch (a), sharp tower exp 3.7436 | 110 | ≤4.7e7 | 2^114 | **6.8e7** | ✓ (2.5× room) | `r3_towerA_lower`, `r3_branchA_landedK` |
 | branch (a), S2 bracket TOP 4.4077 | 110 | ≤1.6e9 | 2^114 | **2.4e9** | ✗ → needs S3's D4 (`1.789e8·115 = 2.06e10` ✓, 8.6×) | `r3_towerA_upper`, `r3_branchA_bracketTop` |
 
-The frame gate is not in the way at branch (a): `r3_frame_ok_at_branchA` is the corpus's **own** `CalFrameK` inhabitant `calFrameK_satisfiable_door_gk 68000000 (2^114)` (`DoorFrame.lean:356`), side condition `K ≤ 1.7e8`, no re-cut. And `half` hosts that `M`: `r3_half_ok_at_110` certifies `0.7·doorRowFloor(2^114) + 3·43 ≤ e^{110}/2`. The cap's RHS is monotone in `M` (`Adoor`, `s13GK` both nondecreasing), so `M = 2^L` probes are honest lower bounds for any admissible `M ≥ 2^L`.
+The frame gate is not in the way at branch (a): `r3_frame_ok_at_branchA` is the corpus's **own** `CalFrameK` inhabitant `calFrameK_satisfiable_door_gk 68000000 (2^114)` (`DoorFrame.lean:348`), side condition `K ≤ 1.7e8`, no re-cut. And `half` hosts that `M`: `r3_half_ok_at_110` certifies `0.7·doorRowFloor(2^114) + 3·43 ≤ e^{110}/2`. The cap's RHS is monotone in `M` (`Adoor`, `s13GK` both nondecreasing), so `M = 2^L` probes are honest lower bounds for any admissible `M ≥ 2^L`.
 
 **CLAIM 3's numbers, recomputed:** `e^{77}/2 = 1.379e33` (freeze: 1.5e33 — fine); "`K ≈ 4e33`" = `e^{77}/log 2` (the freeze dropped the /2) — **void**, wrong reduction; "`1.79e8·(L+1) ≈ 2e10` at `L+1 ≈ 105`" ✓ (1.88e10); `λ₋ = log(4·10^{31}) = 72.77` ✓. Everything is arithmetically self-consistent *given* the wrong inequality.
 

@@ -2319,9 +2319,9 @@ same integral · same dyadic range `[X,2X]` · same `1/X` normalisation · same 
   MRTUniformityXi
     ← mrtUniformityXi_of_absWindowBound_twelve  (M4Window:268)   — concludes the door from ONE L¹ estimate
        arc      bigXiArcTight_twelve      (ExitClose:779)        ✅ UNCONDITIONAL
-       Parseval parseval_insert_budget_door (M4ParsevalStone:341) ✅ + terminal twin consumed S16FlatTerminalLinear:263
+       Parseval parseval_insert_budget_door (M4ParsevalStone:334) ✅ + terminal twin consumed S16FlatTerminalLinear:263
        ⟦THE WALL⟧ m4_hrowsSum_chi_door_end_L (M4RowLinear:255)   ✅ landed · All.lean:7550 · consumed ×3
-                  (M4RowAssemblyLinear:3993 · :4632 _gk · :4552 _gk_kwide)
+                  (M4RowAssemblyLinear:3992 · :4632 _gk · :4552 _gk_kwide)
        ⟦CLASS PRICING⟧ M4ClassPrice.lean                          ✅ 41 thms, 0 sorry — design question ANSWERED  [42→41 erratum 08/25, see :196]
     ⛔ M4RowMeanSq_L (M4RowLinear:963) — NO PRODUCER; unprimed M4RowMeanSq has none either
 ```
@@ -2440,7 +2440,7 @@ same integral · same dyadic range `[X,2X]` · same `1/X` normalisation · same 
 
 17p. ⛔⛔⛔⭐⭐ **THE DOOR'S ROAD WALKED TO ITS END — AND I RETRACT MY OWN FRONTIER CLAIM, THIRD BEAT RUNNING.** Chain: `norm_absWindowSum_le_drift_tight` (`M4BridgePhase.lean:310`) → `subWindowSup_sq_le_strata` (`M4Gauss.lean:593`, **stated AT `doorSievedCoeff M`, the door's own coefficient**) → `strataTerm = ∑_χ (doorChiSup χ …)²` → `doorChiSup_sq_le_dyadic` (`M4Maximal.lean:423`, a **K-free dyadic maximal inequality**, Rademacher–Menshov shape) → a dyadic mean square of `liouChi`-twisted sieved window sums. **MEASURED: 20+ consumption sites for that one lemma across six files** (`M4BaseNarrow`/`M4RowLinear`/`M4ChiSummed`/`M4CoprimeSupply`/`M4RowAssemblyLinear`/`M4Maximal`); decoy control 0. **Not a frontier — a highway.** ⛔⛔ **THREE CLAIMS, THREE BEATS, EVERY ONE A LINK TOO EARLY, EVERY ONE MINE:** (1) *"no producer"* → it exists; (2) *"the corpus lacks the ANALYTIC estimates"* → `drift_tight`/`class_sum`; (3) *"what is missing is the TERMINAL CANCELLATION"* → strata→doorChiSup→dyadic. ⇒ **THE DEFECT IS IN MY METHOD: "MISSING" IS A CLAIM ABOUT A LEAF AND I KEPT MEASURING A LINK.** ⭐ **The one-command test I had never run: `grep` the CONSUMERS — a frontier has few downstream, this had twenty.** 📌 **I deliberately NAME NO FRONTIER here**; that would be the fourth instance of the error diagnosed. Docstring-only, no new declaration; introduced a `longLine` warning and cleared it (`⚠`→`✔` on the `Built` line). attempts 2/3 · `632e48ca` · stamped 08/22 15:17:12
 
-17o. ✅⭐⭐⛔ **THE DOOR'S `absWindowSum` RESIDUE OPENED — LAST SWEEP ROW, AND IT REFUTES MY OWN GENERALISATION.** Measured: **57 landed `absWindowSum` theorems across 14 files.** `integral_logMeasure_absWindowSum_le_thresh` (`M4Dyadic.lean:684`) has the door's `hbd` shape EXACTLY — but its OWN docstring calls it *"THE TRIVIAL CUT… discharged with no analysis at all"*, and at `thr := δ·H` its hypothesis forces `δ ≥ 1`, the OPPOSITE regime from the door's (pinned: `trivial_cut_needs_delta_ge_one`, [3 axioms]). ⛔⛔ **BUT MY ONE-BEAT-OLD GENERALISATION — *"the corpus holds the ALGEBRAIC identities and lacks the ANALYTIC estimates"* — IS TOO STRONG.** Two landed theorems refute it, both at the door's OWN `NearRatTight` hypothesis, neither trivial: `norm_absWindowSum_le_drift_tight` (`M4BridgePhase.lean:310`, phase-drift from arbitrary `α` down to a rational `b/q`) and `norm_absWindowSum_le_class_sum_of_nearRatTight` (`M4BridgeResidue.lean:288`, class-sum split). ⇒ **CORRECTED: the corpus holds the algebra AND the analytic REDUCTIONS; what is missing is the TERMINAL CANCELLATION** — the estimate making `subWindowSup` / the class sums actually small at small `δ`. Strictly narrower and more useful than either "no producer" or "no analysis". 🔑 *Found by opening the name most likely to refute me IMMEDIATELY AFTER the trivial-cut theorem CONFIRMED my prediction — an agreeing result is the one to doubt, and here the doubt paid inside one beat.* ✅ **ALL FOUR SWEEP ROWS NOW OPENED; NONE LEFT NAMED-BUT-UNOPENED.** attempts 1/3 · `f501c56a` · stamped 08/22 15:06:24
+17o. ✅⭐⭐⛔ **THE DOOR'S `absWindowSum` RESIDUE OPENED — LAST SWEEP ROW, AND IT REFUTES MY OWN GENERALISATION.** Measured: **57 landed `absWindowSum` theorems across 14 files.** `integral_logMeasure_absWindowSum_le_thresh` (`M4Dyadic.lean:680`) has the door's `hbd` shape EXACTLY — but its OWN docstring calls it *"THE TRIVIAL CUT… discharged with no analysis at all"*, and at `thr := δ·H` its hypothesis forces `δ ≥ 1`, the OPPOSITE regime from the door's (pinned: `trivial_cut_needs_delta_ge_one`, [3 axioms]). ⛔⛔ **BUT MY ONE-BEAT-OLD GENERALISATION — *"the corpus holds the ALGEBRAIC identities and lacks the ANALYTIC estimates"* — IS TOO STRONG.** Two landed theorems refute it, both at the door's OWN `NearRatTight` hypothesis, neither trivial: `norm_absWindowSum_le_drift_tight` (`M4BridgePhase.lean:310`, phase-drift from arbitrary `α` down to a rational `b/q`) and `norm_absWindowSum_le_class_sum_of_nearRatTight` (`M4BridgeResidue.lean:288`, class-sum split). ⇒ **CORRECTED: the corpus holds the algebra AND the analytic REDUCTIONS; what is missing is the TERMINAL CANCELLATION** — the estimate making `subWindowSup` / the class sums actually small at small `δ`. Strictly narrower and more useful than either "no producer" or "no analysis". 🔑 *Found by opening the name most likely to refute me IMMEDIATELY AFTER the trivial-cut theorem CONFIRMED my prediction — an agreeing result is the one to doubt, and here the doubt paid inside one beat.* ✅ **ALL FOUR SWEEP ROWS NOW OPENED; NONE LEFT NAMED-BUT-UNOPENED.** attempts 1/3 · `f501c56a` · stamped 08/22 15:06:24
 
 17n. ✅⭐⭐ **A.7 vs `Renormalise.lean` OPENED — THE RENORMALISATION FACTOR IS *LITERALLY* THE SAME
     OBJECT. `509a921d` 2026-08-22 14:5x. `[3 axioms]`, `EXIT=0`, zero errors, genuine `Built (6.1s)`,
@@ -5717,7 +5717,7 @@ same integral · same dyadic range `[X,2X]` · same `1/X` normalisation · same 
    THREAD · `m4_blockMeanSqSupQ_of_classMeanSq` THREAD · `m4_chiBlock_fixed_of_chiRow`
    (`M4WaveClosed:800`) THREAD — `hqQ` goes straight to `hrow` · `M4ChiRowMeanSq` (⟦R3⟧, the
    bottom) has `q` in the QUANTIFIER only, its bound `MS H` is `q`-FREE · **`thm_a2'_of_rows`
-   (`ThmA2.lean:511`) has NO `q` AT ALL** (a bare `a : ℕ → ℂ`) · `thm_a2'_of_rows_chiSummed`
+   (`ThmA2.lean:509`) has NO `q` AT ALL** (a bare `a : ℕ → ℂ`) · `thm_a2'_of_rows_chiSummed`
    takes `{q} [NeZero q]` with no cap, and **`arcDen` count in `ThmA2ChiSummed.lean`: 0**.
    ✅ **AND `M4ChiRowMeanSq` HAS NO PRODUCER — three searches, since it is an absence claim:**
    the only conclusion-position hit is a hypothesis binder (`M4WaveClosed:901`); a multi-line
@@ -7149,7 +7149,7 @@ numbering is UNVERIFIED.
      `Salt/MR/All.lean`. Statements elaborated sorry-bodied BEFORE the executor and byte-identical after.
    * ⛔✅ **S-2 — CLOSED AS SUPPLIED, NOT BUILT.** The form the road consumes is already on `main`:
      **`mrtUniformityXiL2AffW_holds_flat_stride_g12b` (`Salt/MR/StridePairReceiptG12b.lean:1026`, audited
-     `Salt/MR/All.lean:10521`, landed in `e23b45c5` — β W34 H1).** It carries the `ε` pin, `162 ≤ A ∧ A₀ ≤ A`,
+     `Salt/MR/All.lean:10522`, landed in `e23b45c5` — β W34 H1).** It carries the `ε` pin, `162 ≤ A ∧ A₀ ≤ A`,
      `Ra.a = a`, `Ra.b = b`, the `ρ` cap and the transported grade `a·Zr·ρ + E` with `Zr ≤ 1.02`, `E` bounded.
      ⛔ **The `b`-UNIFORM one-regime form is UNSUPPLIED and UNNEEDED:** every landed supplier is `∀b, ∃R`
      (~~the `A` depends on `b` through the `Hopq` arm~~ — ⛔ **REFUTED AT THE WITNESS 2026-09-14 by the census

@@ -924,7 +924,7 @@ cutoff sequences as arguments — so the lever reaches them by RE-INSTANTIATION 
 None of them acquires a `_gk` sibling.
 
 ⟦K-INVARIANT, KEEPS ITS LANDED NAME⟧ `calH (H1door M)` and `H1door M` are LEVEL 1;
-`doorCap_hXN` (:136) and `doorCap_hN2` (:142) read no ladder at all;
+`doorCap_hXN` (:130) and `doorCap_hN2` (:136) read no ladder at all;
 `M4Assembly.m4_hSup_door_at_zero` speaks an abstract datum.  All four are reused VERBATIM
 inside the twins below.
 
@@ -937,21 +937,21 @@ rides in from `M4SocketFused.m4_socket_discharged_fused_gk`.
 ⟦PROVISIONAL⟧ tag is discharged: they stay there, and `M4Assembly`'s own `§GK` records why a
 second declaration on its side would collide). -/
 
-/-- `norm_doorCoeffU_le_one` (:123), at the lever. -/
+/-- `norm_doorCoeffU_le_one` (:117), at the lever. -/
 theorem norm_doorCoeffU_le_one_gk (K M n : ℕ) : ‖doorCoeffU_gk K M n‖ ≤ 1 :=
   norm_memSCoeff_le_one liouvilleC_norm_le_one _ _ 2 n
 
-/-- `doorRowDatumU_supp0` (:127), at the lever. -/
+/-- `doorRowDatumU_supp0` (:121), at the lever. -/
 theorem doorRowDatumU_supp0_gk (K M Nd : ℕ) {n : ℕ} (h : (n : ℝ) ≤ ((Nd : ℕ) : ℝ)) :
     winCutH Nd (doorCoeffU_gk K M) n = 0 :=
   winCutH_supp0 _ h
 
-/-- `norm_doorRowDatumU_le_one` (:132), at the lever. -/
+/-- `norm_doorRowDatumU_le_one` (:126), at the lever. -/
 theorem norm_doorRowDatumU_le_one_gk (K M Nd n : ℕ) :
     ‖winCutH Nd (doorCoeffU_gk K M) n‖ ≤ 1 :=
   norm_winCutH_le (norm_doorCoeffU_le_one_gk K M) n
 
-/-- `DoorCapBase` (:179), at the lever.  Seven of the fifty-eight fields read the ladder and
+/-- `DoorCapBase` (:173), at the lever.  Seven of the fifty-eight fields read the ladder and
 move — `P_three`, `PQ`, `QTann`, `kappa30Q`, `VJ_bound`, `budget`, `E_binder`; the other
 fifty-one are VERBATIM (`calH (H1door M)` is LEVEL 1). -/
 structure DoorCapBase_gk (K : ℕ) (Cq cs T₀ Kq Ks : ℝ) (M Nd q Xd P Q Mr Jb : ℕ)
@@ -1114,7 +1114,7 @@ structure DoorCapBase_gk (K : ℕ) (Cq cs T₀ Kq Ks : ℝ) (M Nd q Xd P Q Mr Jb
 set_option maxHeartbeats 1000000 in
 -- Same cause as §3: one application of a ~45-binder capstone, whose whole hypothesis list is
 -- re-elaborated against the levered instantiation.
-/-- `m4_hcap_at_door` (:351), at the lever.  The capstone is `(P, Q)`-abstract, so this is one
+/-- `m4_hcap_at_door` (:345), at the lever.  The capstone is `(P, Q)`-abstract, so this is one
 RE-INSTANTIATION at `calP (Adoor M) (s13GK K M)` / `calQK (Adoor M) (s13GK K M) M`. -/
 theorem m4_hcap_at_door_gk (K : ℕ) :
     ∃ Cq cs T₀ Kq Ks : ℝ, 0 < Cq ∧ 0 < cs ∧ 3 ≤ T₀ ∧ 0 < Kq ∧ 0 < Ks ∧
@@ -1171,7 +1171,7 @@ theorem m4_hcap_at_door_gk (K : ℕ) :
   rw [chiBarCoeff_doorRowDatum_gk] at hres
   simpa using hres
 
-/-- `m4_capRbd_at_door` (:423), at the lever — the supplier is `(P, Q)`-abstract, so this is a
+/-- `m4_capRbd_at_door` (:417), at the lever — the supplier is `(P, Q)`-abstract, so this is a
 re-instantiation at the levered K-family. -/
 theorem m4_capRbd_at_door_gk (K : ℕ) {q M Nd Xd P Q : ℕ} {Tann Rrad Rbd : ℝ}
     (hs : ∀ (t₁ : ℝ) (χ : DirichletCharacter ℂ q),
@@ -1190,7 +1190,7 @@ theorem m4_capRbd_at_door_gk (K : ℕ) {q M Nd Xd P Q : ℕ} {Tann Rrad Rbd : �
   intro χ j hj t ht
   exact hbind j hj (χ, t) ht
 
-/-- `m4_capKS_at_door` (:450), at the lever — `USetPrice.KS_priced` is datum-abstract, so only
+/-- `m4_capKS_at_door` (:444), at the lever — `USetPrice.KS_priced` is datum-abstract, so only
 the datum symbol moves. -/
 theorem m4_capKS_at_door_gk (K : ℕ) {M Nd Xd P Q Mr : ℕ} {Tann : ℝ} (m₀ : ℕ → ℕ)
     (hlogX : 0 ≤ Real.log ((Nd : ℕ) : ℝ)) (hT : 1 ≤ Tann)
@@ -1218,7 +1218,7 @@ theorem m4_capKS_at_door_gk (K : ℕ) {M Nd Xd P Q Mr : ℕ} {Tann : ℝ} (m₀ 
     Tann ((Real.log ((Nd : ℕ) : ℝ)) ^ (-100 : ℝ)) hT
   rwa [hsq] at hbase
 
-/-- `m4_capE_at_door_of_hcoef` (:494), at the lever.  The mismatch the landed docstring reports
+/-- `m4_capE_at_door_of_hcoef` (:488), at the lever.  The mismatch the landed docstring reports
 is UNCHANGED by the lever: `M4Assembly.doorRows_global_hcoef_kills_block_gk` refutes the global
 `hcoef` at the levered block exactly as its landed original does at the landed one. -/
 theorem m4_capE_at_door_of_hcoef_gk (K : ℕ) {q M Nd Xd P Q : ℕ} [NeZero q] {b cf : ℕ → ℂ}
@@ -1246,7 +1246,7 @@ theorem m4_capE_at_door_of_hcoef_gk (K : ℕ) {q M Nd Xd P Q : ℕ} [NeZero q] {
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §5: the statement re-elaborates the fused terminal's full binder list.
-/-- `m4_socket_discharged_capwired` (:540), at the lever.  Carries the lever's own side
+/-- `m4_socket_discharged_capwired` (:534), at the lever.  Carries the lever's own side
 condition `hK : K ≤ 1.7·10⁸` (from `M4SocketFused.m4_socket_discharged_fused_gk`); the inner
 ⟦C3⟧ constant is alpha-renamed `Kar`. -/
 theorem m4_socket_discharged_capwired_gk (K : ℕ) (hK : K ≤ 170000000) (hMmu : MmuChiRate)
@@ -1296,7 +1296,7 @@ theorem m4_socket_discharged_capwired_gk (K : ℕ) (hK : K ≤ 170000000) (hMmu 
   exact hterm ε cU bU (fun _ _ => (0 : ℝ)) Kar δ₀ hδ₀ hHreg hb1 hc1 hframe hbase
     (hwire R M cU ε hc1 hcapbase) hbandbase harith
 
-/-- `DoorCapBasePerBlock` (:612), at the lever. -/
+/-- `DoorCapBasePerBlock` (:606), at the lever. -/
 structure DoorCapBasePerBlock_gk (K : ℕ) (Cq cs T₀ Kq Ks : ℝ) (M Nd q Xd P Q : ℕ)
     (Mr : ℕ → ℕ) (Jb : ℕ) (b cf : ℕ → ℂ)
     (Tann VJ V Lr η εd εr Rbd CR KS E EP2 : ℝ) : Prop where
@@ -1456,7 +1456,7 @@ structure DoorCapBasePerBlock_gk (K : ℕ) (Cq cs T₀ Kq Ks : ℝ) (M Nd q Xd P
         (chiBarCoeff q χ (winCutH Nd (doorCoeffU_gk K M))) (chiBarCoeff q χ b)
         (chiBarCoeff q χ cf) t‖ ^ 2) ≤ E
 
-/-- `m4_capKS_at_door_perBlock` (:778), at the lever. -/
+/-- `m4_capKS_at_door_perBlock` (:772), at the lever. -/
 theorem m4_capKS_at_door_perBlock_gk (K : ℕ) {M Nd Xd P Q : ℕ} {Mr : ℕ → ℕ} {Tann : ℝ}
     (m₀ : ℕ → ℕ)
     (hlogX : 0 ≤ Real.log ((Nd : ℕ) : ℝ)) (hT : 1 ≤ Tann)
@@ -1487,7 +1487,7 @@ theorem m4_capKS_at_door_perBlock_gk (K : ℕ) {M Nd Xd P Q : ℕ} {Mr : ℕ →
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §3: one application of a ~45-binder capstone.
-/-- `m4_hcap_at_door_perBlock` (:811), at the lever. -/
+/-- `m4_hcap_at_door_perBlock` (:805), at the lever. -/
 theorem m4_hcap_at_door_perBlock_gk (K : ℕ) :
     ∃ Cq cs T₀ Kq Ks : ℝ, 0 < Cq ∧ 0 < cs ∧ 3 ≤ T₀ ∧ 0 < Kq ∧ 0 < Ks ∧
       ∀ (R : ChowlaRegime) (M : ℕ) (cU : ℕ → ℂ) (ε : ℕ → ℝ),
@@ -1546,7 +1546,7 @@ theorem m4_hcap_at_door_perBlock_gk (K : ℕ) :
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §5.
-/-- `m4_socket_discharged_capwired_perBlock` (:873), at the lever. -/
+/-- `m4_socket_discharged_capwired_perBlock` (:867), at the lever. -/
 theorem m4_socket_discharged_capwired_perBlock_gk (K : ℕ) (hK : K ≤ 170000000)
     (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ Ct Cq cs T₀ Kq Ks : ℝ,

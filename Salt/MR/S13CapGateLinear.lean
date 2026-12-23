@@ -54,7 +54,7 @@ theorem doorCoeffU_seamCoefWS_band_H_L_gk (K : ℕ) (M Xd P Q : ℕ)
     (calQK (AdoorL M) (s13GK K M) M) 2 Xd P Q _ hgate
     (fun _ h1 h2 => winCutH_of_mem _ h1 h2)
 
-/-- `m4_capKS_at_door_perBlock_gk (M4CapWire:1472)` at the linear door — the `𝒯_S` price is
+/-- `m4_capKS_at_door_perBlock_gk (M4CapWire:1460)` at the linear door — the `𝒯_S` price is
 datum-abstract, so only the door datum's name moves. -/
 theorem m4_capKS_at_door_perBlock_L_gk (K : ℕ) {M Nd Xd P Q : ℕ} {Mr : ℕ → ℕ} {Tann : ℝ}
     (m₀ : ℕ → ℕ)

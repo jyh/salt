@@ -3455,7 +3455,7 @@ theorem norm_sum_doorSievedWindow_le_L_gk (K : ℕ) {q : ℕ} (χ : DirichletCha
   norm_sum_doorWinAZ_le (AdoorL M) (s13GK K M) χ M Kw n
 
 /-- **THE χ-UNIFORM FREE BLOCK MEAN SQUARE, NARROWED, AT THE LEVER** —
-`M4CoprimeChiBlockMeanSqN_L` (:3315). -/
+`M4CoprimeChiBlockMeanSqN_L` (:3310). -/
 def M4CoprimeChiBlockMeanSqN_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → (H : ℝ) ≤ arcDen 12 H * (L : ℝ) →
     ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H → ∀ χ : DirichletCharacter ℂ q,
@@ -3463,7 +3463,7 @@ def M4CoprimeChiBlockMeanSqN_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : 
         ∑ n ∈ Finset.Ioc A B, (doorChiSup_L_gk K χ M L n) ^ 2 ≤ Bcl H * (L : ℝ) ^ 2 * (A : ℝ)
 
 /-- **⟦W2⟧ THE χ-REDUCTION AT THE FREE BLOCK, AT THE LEVER** —
-`m4_coprimeMeanSqN_of_chiMeanSqN_L` (:3326). -/
+`m4_coprimeMeanSqN_of_chiMeanSqN_L` (:3321). -/
 theorem m4_coprimeMeanSqN_of_chiMeanSqN_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {Bcl : ℕ → ℝ}
     (hchi : M4CoprimeChiBlockMeanSqN_L_gk K R M Bcl) : M4CoprimeBlockMeanSqN_L_gk K R M Bcl := by
   intro H hlo hhi L hLH hnar q hq hqQ r _ hcop A B hA hfit
@@ -3492,7 +3492,7 @@ theorem m4_coprimeMeanSqN_of_chiMeanSqN_L_gk (K : ℕ) {R : ChowlaRegime} {M : �
   refine hstep1.trans ?_
   exact inv_totient_sum_le (fun χ => hchi H hlo hhi L hLH hnar q hq hqQ χ A B hA hfit)
 
-/-- **THE FREE-BASE ROW INPUT AT THE LEVER** — `M4ChiFreeRowMeanSq_L` (:3362). -/
+/-- **THE FREE-BASE ROW INPUT AT THE LEVER** — `M4ChiFreeRowMeanSq_L` (:3357). -/
 def M4ChiFreeRowMeanSq_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (MS : ℕ → ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
     (q : ℝ) ≤ arcDen 12 H → ∀ χ : DirichletCharacter ℂ q, ∀ j ≤ Nat.log 2 L,
@@ -3505,7 +3505,7 @@ def M4ChiFreeRowMeanSq_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (MS : ℕ →
           ≤ MS j H
 
 /-- **THE FREE SHIFTED FIXED-LENGTH DATUM AT THE LEVER** —
-`M4ChiFreeShiftBlockMeanSq_L` (:3381). -/
+`M4ChiFreeShiftBlockMeanSq_L` (:3376). -/
 def M4ChiFreeShiftBlockMeanSq_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (F : ℕ → ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
     (q : ℝ) ≤ arcDen 12 H → ∀ χ : DirichletCharacter ℂ q, ∀ j ≤ Nat.log 2 L, ∀ s ≤ L,
@@ -3516,14 +3516,14 @@ def M4ChiFreeShiftBlockMeanSq_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (F : �
             + (2 * F j H + 8) * ((2 ^ j : ℕ) : ℝ) ^ 2
 
 /-- **⟦W3⟧ THE FREE SHIFTED BRIDGE AT THE LEVER** —
-`m4_chiFreeShiftBlock_of_freeRow_L` (:3402). -/
+`m4_chiFreeShiftBlock_of_freeRow_L` (:3397). -/
 theorem m4_chiFreeShiftBlock_of_freeRow_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {MS : ℕ → ℕ → ℝ}
     (hrow : M4ChiFreeRowMeanSq_L_gk K R M MS) :
     M4ChiFreeShiftBlockMeanSq_L_gk K R M (fun j H => 2 * MS j H) :=
   m4_chiFreeShiftBlock_of_freeRow_AZ (AdoorL M) (s13GK K M) hrow
 
 /-- **⟦W4⟧ THE FREE MAXIMAL STEP AT THE LEVER** —
-`m4_coprimeChiN_of_freeShiftBlock_L` (:3416). -/
+`m4_coprimeChiN_of_freeShiftBlock_L` (:3411). -/
 theorem m4_coprimeChiN_of_freeShiftBlock_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {F : ℕ → ℕ → ℝ}
     {Fan Ftr : ℕ → ℝ} (j₀ : ℕ)
     (hFan0 : ∀ H : ℕ, 0 ≤ Fan H) (hFtr0 : ∀ H : ℕ, 0 ≤ Ftr H)
@@ -3536,7 +3536,7 @@ theorem m4_coprimeChiN_of_freeShiftBlock_L_gk (K : ℕ) {R : ChowlaRegime} {M : 
   m4_coprimeChiN_of_freeShiftBlock_AZ (AdoorL M) (s13GK K M)
     j₀ hFan0 hFtr0 han hG1 hG2 harc8 hfix
 
-/-- **THE COPRIME-SUPPLY ARM, SUPPLIED, AT THE LEVER** — `m4_coprimeN_supplied_L` (:3436). -/
+/-- **THE COPRIME-SUPPLY ARM, SUPPLIED, AT THE LEVER** — `m4_coprimeN_supplied_L` (:3431). -/
 theorem m4_coprimeN_supplied_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {MS : ℕ → ℕ → ℝ}
     {MSan MStr : ℕ → ℝ} (j₀ : ℕ)
     (hMSan0 : ∀ H : ℕ, 0 ≤ MSan H) (hMStr0 : ∀ H : ℕ, 0 ≤ MStr H)
@@ -4338,7 +4338,7 @@ theorem m4_wave_structurally_closed_L (Qm : ℕ) :
   intro H hlo hhi q hq hqQ i hik r hrq _hncop
   exact hnc H hlo hhi q hq hqQ i hik r hrq
 
-/-- **THE DOOR ROW'S CARRIED REGISTER AT THE LEVER** — `DoorRowCarried_L` (:3894). -/
+/-- **THE DOOR ROW'S CARRIED REGISTER AT THE LEVER** — `DoorRowCarried_L` (:3889). -/
 def DoorRowCarried_L_gk (K : ℕ) (Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ)
     {q : ℕ} (χ : DirichletCharacter ℂ q) (M Xd j : ℕ) (B : ℝ) : Prop :=
   ∃ (P Q : ℕ) (Mt kk Dd : ℕ → ℕ) (Xa : ℕ → ℝ)
@@ -4749,7 +4749,7 @@ theorem m4_door_meansq_carried_L_gk (K : ℕ) (hK : K ≤ 170000000) :
   intro Qm q χ e1 e2 M Xd j B hM
   exact hw Qm q χ e1 e2 M Xd j B hM (by omega)
 
-/-- **THE DOOR'S DYADIC ROW, CARRIED, AT THE LEVER** — `m4_dyadicRow_carried_L` (:4234). -/
+/-- **THE DOOR'S DYADIC ROW, CARRIED, AT THE LEVER** — `m4_dyadicRow_carried_L` (:4229). -/
 theorem m4_dyadicRow_carried_L_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (Cq cq T₀ Xcap Cs Ccc : ℝ) (Kfl : ℕ → ℝ) (Xsk : ℝ) (Kcf : ℕ → ℝ) (Ctail : ℝ),
       0 < Cq ∧ 0 < cq ∧ 3 ≤ T₀ ∧ 0 < Xcap ∧ 0 < Cs ∧ 0 < Ccc ∧ (∀ Qm : ℕ, 0 ≤ Kfl Qm) ∧
@@ -5983,18 +5983,18 @@ def chiFreeRowSq_L_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M j X
             * shortSum (doorChiCoeff_L_gk K χ M) (seamS0 (2 * X) ((X : ℕ) : ℝ)) y
                 ((2 ^ j : ℕ) : ℝ)‖ ^ 2)
 
-/-- `chiFreeRowSq_nonneg_L` (:5790), at the lever. -/
+/-- `chiFreeRowSq_nonneg_L` (:5785), at the lever. -/
 theorem chiFreeRowSq_nonneg_L_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M j : ℕ) {X : ℕ}
     (hX : 0 < X) : 0 ≤ chiFreeRowSq_L_gk K χ M j X := by
   have hX0 : (0 : ℝ) < ((X : ℕ) : ℝ) := by exact_mod_cast hX
   exact meanSq_nonneg (doorChiCoeff_L_gk K χ M) (seamS0 (2 * X) ((X : ℕ) : ℝ)) ((2 ^ j : ℕ) : ℝ) hX0
 
-/-- `chiFreeRowSq_le_four_L` (:5797), at the lever. -/
+/-- `chiFreeRowSq_le_four_L` (:5792), at the lever. -/
 theorem chiFreeRowSq_le_four_L_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M j : ℕ) {X : ℕ}
     (hX : 0 < X) : chiFreeRowSq_L_gk K χ M j X ≤ 4 :=
   doorRow_trivial_grade_L_gk K χ M j hX
 
-/-- `M4ChiSummedFreeRow_L` (:5821), at the lever. -/
+/-- `M4ChiSummedFreeRow_L` (:5816), at the lever. -/
 def M4ChiSummedFreeRow_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (RS : ℕ → ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
     (q : ℝ) ≤ arcDen 12 H → ∀ j ≤ Nat.log 2 L, ∀ A : ℕ, 0 < A →
@@ -6003,7 +6003,7 @@ def M4ChiSummedFreeRow_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (RS : ℕ →
       ∀ s ≤ L,
         ∑ χ : DirichletCharacter ℂ q, chiFreeRowSq_L_gk K χ M j (A + s) ≤ RS j H
 
-/-- `m4_chiSummedFreeRow_trivial_L` (:5838), at the lever. -/
+/-- `m4_chiSummedFreeRow_trivial_L` (:5833), at the lever. -/
 theorem m4_chiSummedFreeRow_trivial_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
     M4ChiSummedFreeRow_L_gk K R M (fun _ H => 4 * arcDen 12 H) := by
   intro H _ _ L _ q hq hqQ j _ A hA _ _ _ _ s _
@@ -6021,7 +6021,7 @@ theorem m4_chiSummedFreeRow_trivial_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) 
   have hφq : (q.totient : ℝ) ≤ (q : ℝ) := by exact_mod_cast Nat.totient_le q
   linarith
 
-/-- `chiFreeShift_pointwise_L` (:5862), at the lever. -/
+/-- `chiFreeShift_pointwise_L` (:5857), at the lever. -/
 theorem chiFreeShift_pointwise_L_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M : ℕ)
     {L j s A B : ℕ} {c : ℝ} (hjL : j ≤ Nat.log 2 L) (hsL : s ≤ L) (hA : 0 < A) (hL4 : 4 ≤ L)
     (hfit : B + L ≤ 2 * A + 4) (hc : chiFreeRowSq_L_gk K χ M j (A + s) ≤ c) :
@@ -6030,7 +6030,7 @@ theorem chiFreeShift_pointwise_L_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter
       ≤ 2 * c * ((2 ^ j : ℕ) : ℝ) ^ 2 * (A : ℝ) + (4 * c + 8) * ((2 ^ j : ℕ) : ℝ) ^ 2 :=
   chiFreeShift_pointwise_AZ (AdoorL M) (s13GK K M) χ M hjL hsL hA hL4 hfit hc
 
-/-- `M4ChiSummedFreeShiftBlock_L` (:5880), at the lever. -/
+/-- `M4ChiSummedFreeShiftBlock_L` (:5875), at the lever. -/
 def M4ChiSummedFreeShiftBlock_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (F : ℕ → ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
     (q : ℝ) ≤ arcDen 12 H → ∀ j ≤ Nat.log 2 L, ∀ s ≤ L,
@@ -6042,13 +6042,13 @@ def M4ChiSummedFreeShiftBlock_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (F : �
           ≤ F j H * ((2 ^ j : ℕ) : ℝ) ^ 2 * (A : ℝ)
             + (2 * F j H + 8 * arcDen 12 H) * ((2 ^ j : ℕ) : ℝ) ^ 2
 
-/-- `m4_chiSummedShiftBlock_of_freeRow_L` (:5899), at the lever. -/
+/-- `m4_chiSummedShiftBlock_of_freeRow_L` (:5894), at the lever. -/
 theorem m4_chiSummedShiftBlock_of_freeRow_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {RS : ℕ → ℕ → ℝ}
     (hrow : M4ChiSummedFreeRow_L_gk K R M RS) :
     M4ChiSummedFreeShiftBlock_L_gk K R M (fun j H => 2 * RS j H) :=
   m4_chiSummedShiftBlock_of_freeRow_AZ (AdoorL M) (s13GK K M) hrow
 
-/-- `M4ChiSummedBlockMeanSqN_L` (:5916), at the lever. -/
+/-- `M4ChiSummedBlockMeanSqN_L` (:5911), at the lever. -/
 def M4ChiSummedBlockMeanSqN_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → (H : ℝ) ≤ arcDen 12 H ^ 3 * (L : ℝ) →
     ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H →
@@ -6064,7 +6064,7 @@ set_option maxHeartbeats 3200000 in
 -- `∑_χ` as well as the free `(A, B]` and `L` — that re-elaboration is what costs the
 -- heartbeats (no tactic search below is unbounded: every arithmetic step is `linarith` or
 -- `nlinarith` with explicit hints)
-/-- `m4_chiSummedBlockN_of_shiftBlock_L` (:5941), at the lever. -/
+/-- `m4_chiSummedBlockN_of_shiftBlock_L` (:5936), at the lever. -/
 theorem m4_chiSummedBlockN_of_shiftBlock_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {F : ℕ → ℕ → ℝ}
     {Fan Ftr : ℕ → ℝ} (j₀ : ℕ)
     (hFan0 : ∀ H : ℕ, 0 ≤ Fan H) (hFtr0 : ∀ H : ℕ, 0 ≤ Ftr H)
@@ -6078,7 +6078,7 @@ theorem m4_chiSummedBlockN_of_shiftBlock_L_gk (K : ℕ) {R : ChowlaRegime} {M : 
   m4_chiSummedBlockN_of_shiftBlock_AZ (AdoorL M) (s13GK K M)
     j₀ hFan0 hFtr0 han hG1 hG2 harc8 hfix
 
-/-- `m4_chiSummedN_supplied_L` (:5960), at the lever. -/
+/-- `m4_chiSummedN_supplied_L` (:5955), at the lever. -/
 theorem m4_chiSummedN_supplied_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {RS : ℕ → ℕ → ℝ}
     {RSan RStr : ℕ → ℝ} (j₀ : ℕ)
     (hRSan0 : ∀ H : ℕ, 0 ≤ RSan H) (hRStr0 : ∀ H : ℕ, 0 ≤ RStr H)
@@ -6364,7 +6364,7 @@ theorem m4_chiSummedFreeRow_of_big_L {R : ChowlaRegime} {M : ℕ} {RSbig : ℕ �
     exact m4_chiSummedFreeRow_trivial_L R M H hlo hhi L hLH q hq hqQ j hjL A hA hAj hAsq hAx
       hAcap s hsL
 
-/-- `M4ChiSummedFreeRowBig_L` (:6322), at the lever. -/
+/-- `M4ChiSummedFreeRowBig_L` (:6317), at the lever. -/
 def M4ChiSummedFreeRowBig_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (RSbig : ℕ → ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
     (q : ℝ) ≤ arcDen 12 H → ∀ j ≤ Nat.log 2 L, doorRowFloorL M ≤ j → ∀ A : ℕ, 0 < A →
@@ -6373,7 +6373,7 @@ def M4ChiSummedFreeRowBig_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (RSbig : �
       ∀ s ≤ L,
         ∑ χ : DirichletCharacter ℂ q, chiFreeRowSq_L_gk K χ M j (A + s) ≤ RSbig j H
 
-/-- `m4_chiSummedFreeRow_of_big_L` (:6361), at the lever. -/
+/-- `m4_chiSummedFreeRow_of_big_L` (:6356), at the lever. -/
 theorem m4_chiSummedFreeRow_of_big_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {RSbig : ℕ → ℕ → ℝ}
     (hbig : M4ChiSummedFreeRowBig_L_gk K R M RSbig) :
     M4ChiSummedFreeRow_L_gk K R M (m4ChiRowGraded_L M RSbig) := by
@@ -6698,7 +6698,7 @@ theorem m4_freeBlockSup_of_chiSummed_L {R : ChowlaRegime} {M : ℕ} {Bcl : ℕ �
   m4_freeBlockSup_of_chiSummedAZ (AdoorL M) (3072 * M)
     (fun hq hqW hW b => subWindowSup_sq_le_strata_L hM hq hqW hW b) hBcl0 hgate hchi
 
-/-- `coprime_window_expansion_L` (:6400), at the lever. -/
+/-- `coprime_window_expansion_L` (:6395), at the lever. -/
 theorem coprime_window_expansion_L_gk (K : ℕ) {q : ℕ} [NeZero q] (M Kw n : ℕ) (b : ℤ) :
     ∑ r ∈ (Finset.range q).filter (fun r => Nat.Coprime q r),
         ratPhase b q r * ∑ m ∈ windowClass Kw n q r, doorSievedCoeff_L_gk K M m
@@ -6747,7 +6747,7 @@ theorem coprime_window_expansion_L_gk (K : ℕ) {q : ℕ} [NeZero q] (M Kw n : �
         rw [chiGaussSum, Finset.sum_mul, Finset.mul_sum]
         exact Finset.sum_congr rfl fun r _ => by ring
 
-/-- `norm_sq_coprime_window_le_L` (:6451), at the lever. -/
+/-- `norm_sq_coprime_window_le_L` (:6446), at the lever. -/
 theorem norm_sq_coprime_window_le_L_gk (K : ℕ) {q : ℕ} [NeZero q] (M : ℕ) {Kw Lw : ℕ} (hK : Kw ≤ Lw)
     (n : ℕ) (b : ℤ) :
     ‖∑ r ∈ (Finset.range q).filter (fun r => Nat.Coprime q r),
@@ -6761,7 +6761,7 @@ theorem norm_sq_coprime_window_le_L_gk (K : ℕ) {q : ℕ} [NeZero q] (M : ℕ) 
   have h0 : (0 : ℝ) ≤ ‖∑ m ∈ doorSievedWindow_L_gk K M Kw n, liouChi χ m‖ := norm_nonneg _
   nlinarith only [h, h0]
 
-/-- `class_rat_dilate_L` (:6479), at the lever. -/
+/-- `class_rat_dilate_L` (:6474), at the lever. -/
 theorem class_rat_dilate_L_gk (K : ℕ) {M Kw n q r : ℕ} {W : ℝ} (hM : 1 ≤ M) (hq : 0 < q)
     (hdW : ((Nat.gcd r q : ℕ) : ℝ) ≤ W)
     (hW : W < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ)) :
@@ -6795,7 +6795,7 @@ theorem class_rat_dilate_L_gk (K : ℕ) {M Kw n q r : ℕ} {W : ℝ} (hM : 1 ≤
 
 set_option maxHeartbeats 1600000 in
 -- same cause as the un-levered twin above
-/-- `stratum_sq_le_chiSummed_L` (:6526), at the lever. -/
+/-- `stratum_sq_le_chiSummed_L` (:6521), at the lever. -/
 theorem stratum_sq_le_chiSummed_L_gk (K : ℕ) {M Kw n q d Lw : ℕ} {W : ℝ} (hM : 1 ≤ M) (hq : 0 < q)
     (hd0 : 0 < d) (hdq : d ∣ q) (hdW : (d : ℝ) ≤ W)
     (hW : W < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ)) (b : ℤ)
@@ -6836,15 +6836,15 @@ theorem stratum_sq_le_chiSummed_L_gk (K : ℕ) {M Kw n q d Lw : ℕ} {W : ℝ} (
   rw [Finset.sum_congr rfl hround, norm_mul, liouvilleC_norm hd0.ne', one_mul]
   exact norm_sq_coprime_window_le_L_gk K M hlen (n / d) b
 
-/-- `strataTerm_L` (:6569), at the lever. -/
+/-- `strataTerm_L` (:6564), at the lever. -/
 def strataTerm_L_gk (K : ℕ) (M q L d n : ℕ) : ℝ :=
   ∑ χ : DirichletCharacter ℂ (q / d), (doorChiSup_L_gk K χ M (capL L d) (n / d)) ^ 2
 
-/-- `strataTerm_nonneg_L` (:6574), at the lever. -/
+/-- `strataTerm_nonneg_L` (:6569), at the lever. -/
 theorem strataTerm_nonneg_L_gk (K : ℕ) (M q L d n : ℕ) : 0 ≤ strataTerm_L_gk K M q L d n :=
   Finset.sum_nonneg fun _ _ => sq_nonneg _
 
-/-- `subWindowSup_sq_le_strata_L` (:6583), at the lever. -/
+/-- `subWindowSup_sq_le_strata_L` (:6578), at the lever. -/
 theorem subWindowSup_sq_le_strata_L_gk (K : ℕ) {M n q L : ℕ} {W : ℝ} (hM : 1 ≤ M) (hq : 0 < q)
     (hqW : (q : ℝ) ≤ W) (hW : W < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ)) (b : ℤ) :
     (subWindowSup (doorSievedCoeff_L_gk K M) L n ((b : ℝ) / (q : ℝ))) ^ 2
@@ -6917,7 +6917,7 @@ theorem subWindowSup_sq_le_strata_L_gk (K : ℕ) {M n q L : ℕ} {W : ℝ} (hM :
     _ ≤ (∑ d ∈ q.divisors, (1 : ℝ) / (d : ℝ))
           * ∑ d ∈ q.divisors, (d : ℝ) * strataTerm_L_gk K M q L d n := hcs
 
-/-- `m4_freeBlockSup_of_chiSummed_L` (:6689), at the lever. -/
+/-- `m4_freeBlockSup_of_chiSummed_L` (:6684), at the lever. -/
 theorem m4_freeBlockSup_of_chiSummed_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {Bcl : ℕ → ℝ}
     (hM : 1 ≤ M)
     (hBcl0 : ∀ H : ℕ, 0 ≤ Bcl H)
@@ -7311,7 +7311,7 @@ theorem m4_wave_closed_T0_discharged_L (Qm : ℕ) :
     (hcar H hlo hhi q hq hqQ i hik χ j hjL hj0 s hsH)
 
 /-- **THE DOOR ROW'S CARRIED REGISTER, ARM 1 DISCHARGED, AT THE G-LEVER**
-(`DoorRowCarriedT0_L_gk`) — `DoorRowCarriedT0_L` (:7071) with `(K : ℕ)` first and every
+(`DoorRowCarriedT0_L_gk`) — `DoorRowCarriedT0_L` (:7066) with `(K : ℕ)` first and every
 `3072·M` at `s13GK K M`.  `a2RowsSum_L M Xd`, `a2Level1_L M`, `calH (H1doorL M)` and
 `doorRowFloorL M` are LEVEL 1, hence K-INVARIANT, and keep their landed names — the same
 convention `M4DoorClose.DoorRowCarried_gk` fixes.  `DoorRowT0Gates` is `G`-FREE (it names no
