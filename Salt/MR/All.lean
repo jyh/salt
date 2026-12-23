@@ -8532,9 +8532,6 @@ open Salt.Tactic in
   Salt.MR.mrtA4ii_far_centre_cap
   Salt.MR.mrtA7_factor_conj
   Salt.MR.mrtA7_factors_differ
-  Salt.MR.mrtA8_of_mvt
-  Salt.MR.mrtA8_mvt_step
-  Salt.MR.mrtA8
   Salt.MR.mrtG
   Salt.MR.MRTLemmaA5
   Salt.MR.MRTLemmaA5_34
@@ -8617,7 +8614,6 @@ open Salt.Tactic in
   Salt.MR.mertens_block_difference
   Salt.MR.pretDistSq_ge_cos_average
   Salt.MR.integral_abs_cos_pi_unit
-  Salt.MR.mrtA4i_halving
   Salt.MR.mrtA4ii_high_M_sixteenth
   Salt.MR.mrt_exponent_gap
   Salt.MR.mrt_exponent_gap_at_Y

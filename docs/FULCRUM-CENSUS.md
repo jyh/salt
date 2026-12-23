@@ -1,7 +1,7 @@
 # THE FULCRUM-SHAPE CENSUS — by machine (O13 item 3, first cut)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/fulcrum_census.py` · staleness gate: `python3 scripts/fulcrum_census.py --check` · self-test: `python3 scripts/fulcrum_census.py --self-test`.
-> Base: last commit touching `Salt/` = `782594ef` · source digest `e35aab48c7f80bd7` (item 1's digest: sha256 over every `Salt/**/*.lean`, sorted by path). Built on `scripts/results_catalogue.py` + `scripts/methods_catalogue.py` (imported).
+> Base: last commit touching `Salt/` = `d1bec18c` · source digest `810f594eb92a211e` (item 1's digest: sha256 over every `Salt/**/*.lean`, sorted by path). Built on `scripts/results_catalogue.py` + `scripts/methods_catalogue.py` (imported).
 
 ⚠️ **Nothing here bears on twin primes until it does.** This is a CENSUS of candidates for the fulcrum sweep (QUEUE item 15 lane (a)); the seat prices each by class (A–D) before any Lean. A shape is not a result.
 
@@ -22,7 +22,7 @@
 
 | declarations indexed | corpus Prop-valued names | consumer declarations scanned | audited results | FULCRUM-SHAPED | HALF-SHAPED SOCKETS | HALF-SHAPED FRAMES | neither | disjunction/case-split sites |
 |---|---|---|---|---|---|---|---|---|
-| 25006 | 703 | 24292 | 9196 | 13 | 283 | 40 | 367 | 84 |
+| 24990 | 703 | 24276 | 9192 | 13 | 283 | 40 | 367 | 84 |
 
 Per-polarity totals over the 703 Props: with F-consumers 551 · with ¬F-consumers 21 · with F-producers (any kind) 569 · with ¬F-producers (any kind) 81.
 
@@ -165,13 +165,13 @@ A FRAME is a bundle of order relations over its own parameters; ¬P is 'the para
 | `Salt.MR.M4RowMeanSq_gk` | OPEN | HALF | 2 | 0/0/1 | `Salt.MR.m4_wave_False_gk` (Salt/MR/M4Join.lean:717) |
 | `Salt.MR.M4SievedDoorSq` | GUARDED | - | 14 | 0/0/1 | `Salt.MR.m4_door_False_of_live` (Salt/MR/M4Close.lean:552) |
 | `Salt.MR.M4SievedDoorSq_gk` | GUARDED | - | 11 | 0/0/1 | `Salt.MR.m4_door_False_of_live_gk` (Salt/MR/M4Close.lean:946) |
-| `Salt.MR.MRTBandCount` | OPEN | HALF | 1 | 0/0/1 | `Salt.MR.mrtBands_bandCount_incompatible_at_one` (Salt/MR/MRTPropA3.lean:599) |
-| `Salt.MR.MRTBands` | FRAME | FRAME | 6 | 0/0/1 | `Salt.MR.mrtBands_bandCount_incompatible_at_one` (Salt/MR/MRTPropA3.lean:599) |
-| `Salt.MR.MRTLargeRangeEquidistribution` | OPEN | - | 0 | 1/0/0 | `Salt.MR.not_mrtLargeRangeEquidistribution` (Salt/MR/MRTPropA3.lean:4528) |
-| `Salt.MR.MRTLemmaA4ii` | OPEN | - | 0 | 1/0/0 | `Salt.MR.not_mrtLemmaA4ii` (Salt/MR/MRTPropA3.lean:1480) |
+| `Salt.MR.MRTBandCount` | OPEN | HALF | 1 | 0/0/1 | `Salt.MR.mrtBands_bandCount_incompatible_at_one` (Salt/MR/MRTPropA3.lean:601) |
+| `Salt.MR.MRTBands` | FRAME | FRAME | 6 | 0/0/1 | `Salt.MR.mrtBands_bandCount_incompatible_at_one` (Salt/MR/MRTPropA3.lean:601) |
+| `Salt.MR.MRTLargeRangeEquidistribution` | OPEN | - | 0 | 1/0/0 | `Salt.MR.not_mrtLargeRangeEquidistribution` (Salt/MR/MRTPropA3.lean:4395) |
+| `Salt.MR.MRTLemmaA4ii` | OPEN | - | 0 | 1/0/0 | `Salt.MR.not_mrtLemmaA4ii` (Salt/MR/MRTPropA3.lean:1482) |
 | `Salt.MR.MRTLemmaA6` | OPEN | - | 0 | 1/0/0 | `Salt.MR.not_mrtLemmaA6` (Salt/MR/MRTLemmaA6Vacuity.lean:35) |
 | `Salt.MR.MRTLemmaA6Statement` | OPEN | - | 0 | 1/0/0 | `Salt.MR.not_mrtLemmaA6Statement` (Salt/MR/MRTLemmaA6Vacuity.lean:125) |
-| `Salt.MR.MRTLemmaA7Statement` | OPEN | - | 0 | 1/0/0 | `Salt.MR.not_mrtLemmaA7Statement` (Salt/MR/MRTPropA3.lean:4064) |
+| `Salt.MR.MRTLemmaA7Statement` | OPEN | - | 0 | 1/0/0 | `Salt.MR.not_mrtLemmaA7Statement` (Salt/MR/MRTPropA3.lean:3931) |
 | `Salt.MR.MRTPropA3` | OPEN | - | 0 | 1/0/0 | `Salt.MR.not_mrtPropA3` (Salt/MR/MRTPropA3Vacuity.lean:581) |
 | `Salt.MR.MRTPropA3Statement` | OPEN | - | 0 | 1/0/0 | `Salt.MR.not_mrtPropA3Statement` (Salt/MR/MRTPropA3Vacuity.lean:705) |
 | `Salt.MR.MSelect'` | GUARDED | - | 5 | 0/0/1 | `Salt.MR.s14_compose_stops_of_MSelect'` (Salt/MR/S14Compose.lean:379) |

@@ -1,15 +1,15 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `782594ef` · source digest `e35aab48c7f80bd7` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `d1bec18c` · source digest `810f594eb92a211e` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
 | ledgers read | ledgers with audit commands | names parsed | distinct names | resolved | unresolved | audited in 2+ ledgers | repeat mentions folded |
 |---|---|---|---|---|---|---|---|
-| 27 | 25 | 9253 | 9198 | 9196 | 2 | 0 | 55 |
+| 27 | 25 | 9249 | 9194 | 9192 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 25006 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 24990 · corpus Prop-valued names (the hypothesis universe): 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 47 (no-hypothesis-found 40, conditional 7).
 
@@ -21,12 +21,12 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| no-hypothesis-found | 6822 | 299 | 2100 | 4646 | 415 | 425 | 42 |
+| no-hypothesis-found | 6818 | 299 | 2100 | 4642 | 415 | 425 | 42 |
 | conditional | 1685 | 29 | 220 | 1455 | 101 | 26 | 24 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 477 | 0 | 68 | 367 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| **all** | 9198 | 328 | 2393 | 6667 | 576 | 468 | 67 |
+| **all** | 9194 | 328 | 2393 | 6663 | 576 | 468 | 67 |
 
 **`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: no premise says a proposition of this corpus, or `RiemannHypothesis`, by name. The premises are the binders and whatever the conclusion assumes at any depth (`∃ R, … ∧ (P R → goal)`), and each is read through `∀`, `∃`, `∀ᶠ`, `→` and `∧`. The parser can miss a proposition under `↔` or `∨`, or in an implicit binder. In 58 of these names a premise names a proposition where it is not assumed, or where the parser cannot tell; a section below lists them. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. The names whose premise a reader found open or unproved are marked and listed below; a name with no mark has not been cleared. Read the statement. Earlier versions of this page called this kind `unconditional`.
 
@@ -574,7 +574,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.regime_headroom_at_socket` | Salt/MR/MRTPort.lean:101 | `Salt.MR.NearRatTight` |
 | `Salt.MR.m4_exit_socket_split_of_sq` | Salt/MR/MRTPortSocketSq.lean:41 | `Salt.MR.NearRatTight` |
 | `Salt.MR.m4_exit_socket_split_sq_trivial` | Salt/MR/MRTPortTrivialSplit.lean:48 | `Salt.MR.NearRatTight` |
-| `Salt.MR.bridge_side_conditions_of_mrtA3_hyps` | Salt/MR/MRTPropA3.lean:2823 | `Salt.MR.MemS` |
+| `Salt.MR.bridge_side_conditions_of_mrtA3_hyps` | Salt/MR/MRTPropA3.lean:2741 | `Salt.MR.MemS` |
 | `Salt.MR.m4_exit_socket_split_45` | Salt/MR/S11Exit45.lean:69 | `Salt.MR.NearRatTight` |
 | `Salt.MR.m4_exit_socket_split_sq_arc` | Salt/MR/S11ExitL2.lean:121 | `Salt.MR.NearRatTight` |
 | `Salt.MR.m4_exit_socket_split_sq_arc_at_mrt_floors` | Salt/MR/S11ExitL2.lean:189 | `Salt.MR.NearRatTight` |
@@ -599,7 +599,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.TwinBar.parity_wall_unconditional` | Salt/TwinBar/WallUnconditional.lean:43 | `Salt.TwinBar.SieveAgree` |
 | `Salt.TwinBar.no_parity_beating_certificate_unconditional` | Salt/TwinBar/WallUnconditional.lean:56 | `Salt.TwinBar.SieveAgree` |
 
-## no-hypothesis-found (6822)
+## no-hypothesis-found (6818)
 
 | name | file:line | objects |
 |---|---|---|
@@ -1830,8 +1830,8 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.ExpSum.zeta_block_kusmin` | Salt/ExpSum/ZetaGrowth.lean:278 | zeros, exponential sums |
 | `Salt.Fulcrum.fulcrum_zero_real` | Salt/Fulcrum/Basic.lean:93 | characters |
 | `Salt.Fulcrum.fulcrum_zero_real_zfr` | Salt/Fulcrum/Basic.lean:170 | characters |
-| `Salt.Fulcrum.zero_free_region_all_numeral` | Salt/Fulcrum/CZeroNumeral.lean:385 | zeros, characters |
-| `Salt.Fulcrum.fulcrum_zero_real_numeral` | Salt/Fulcrum/CZeroNumeral.lean:425 | zeros, characters |
+| `Salt.Fulcrum.zero_free_region_all_numeral` | Salt/Fulcrum/CZeroNumeral.lean:48 | zeros, characters |
+| `Salt.Fulcrum.fulcrum_zero_real_numeral` | Salt/Fulcrum/CZeroNumeral.lean:88 | zeros, characters |
 | `Salt.Fulcrum.chen_omega_prod_le_three` | Salt/Fulcrum/ChenCorollary.lean:34 | other |
 | `Salt.Fulcrum.siegel_zeros_isolated_below` | Salt/Fulcrum/Gadget.lean:93 | characters |
 | `Salt.Goldbach.gold_A1_lower` | Salt/Goldbach/A1.lean:195 | sieves |
@@ -1850,7 +1850,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Goldbach.gold_band_hsym_slot_full` | Salt/Goldbach/Asm.lean:178 | sieves |
 | `Salt.Goldbach.gold_hBVblocksW_final` | Salt/Goldbach/Asm2.lean:261 | sieves |
 | `Salt.Goldbach.gold_hBVblocksW_at_op_closed` | Salt/Goldbach/Asm3.lean:504 | sieves |
-| `Salt.Goldbach.goldbach_of_hypotheses_W` | Salt/Goldbach/Asm4.lean:358 | sieves |
+| `Salt.Goldbach.goldbach_of_hypotheses_W` | Salt/Goldbach/Asm4.lean:258 | sieves |
 | `Salt.Goldbach.goldTriplePrimeSumW_le_sifted` | Salt/Goldbach/Asm5.lean:34 | sieves |
 | `Salt.Goldbach.gold_hA2_bundle` | Salt/Goldbach/Asm5.lean:167 | sieves |
 | `Salt.Goldbach.gold_hA3_bundle` | Salt/Goldbach/Asm5.lean:220 | sieves |
@@ -2124,8 +2124,8 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.EL_Tsw_bound` | Salt/HB/L2cELTsw.lean:1005 | characters |
 | `Salt.HB.ER_squarefull_junk` | Salt/HB/L2cER.lean:154 | characters |
 | `Salt.HB.ER_T1'_bound_mixed` | Salt/HB/L2cERT1.lean:703 | characters |
-| `Salt.HB.ER_T2'_bound` | Salt/HB/L2cERT2.lean:950 | characters |
-| `Salt.HB.ER_T3'_bound` | Salt/HB/L2cERT3.lean:472 | characters |
+| `Salt.HB.ER_T2'_bound` | Salt/HB/L2cERT2.lean:896 | characters |
+| `Salt.HB.ER_T3'_bound` | Salt/HB/L2cERT3.lean:443 | characters |
 | `Salt.HB.ER_Tsw'_bound_of_count` | Salt/HB/L2cERTsw.lean:371 | characters |
 | `Salt.HB.engineRoute_card_right` | Salt/HB/L2cEngineRoute.lean:176 | characters |
 | `Salt.HB.ER_Tsw'_bound_unconditional` | Salt/HB/L2cEngineRoute.lean:396 | characters |
@@ -4531,120 +4531,116 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.mrtA4_constant_pos` | Salt/MR/MRTPropA3.lean:309 | characters |
 | `Salt.MR.mrtA5_rho_margin` | Salt/MR/MRTPropA3.lean:342 | characters |
 | `Salt.MR.mrtA5_epsilon_ceiling` | Salt/MR/MRTPropA3.lean:359 | characters |
-| `Salt.MR.mrtA4i_holds` | Salt/MR/MRTPropA3.lean:429 | characters |
-| `Salt.MR.mrtLemmaA4i_holds` | Salt/MR/MRTPropA3.lean:473 | characters |
-| `Salt.MR.mrtM_le` | Salt/MR/MRTPropA3.lean:497 | characters |
-| `Salt.MR.mrtA4ii_sixteenth_suffices` | Salt/MR/MRTPropA3.lean:511 | characters |
-| `Salt.MR.mrtA4ii_high_M` | Salt/MR/MRTPropA3.lean:522 | characters |
-| `Salt.MR.mrtA4ii_high_M_target` | Salt/MR/MRTPropA3.lean:541 | characters |
-| `Salt.MR.memS_false_of_Qseq_one_le_one` | Salt/MR/MRTPropA3.lean:590 | characters |
-| `Salt.MR.integral_dpolyA_eq_zero_of_empty` | Salt/MR/MRTPropA3.lean:628 | characters |
-| `Salt.MR.exp_add_exp_neg_eq_two_cos` | Salt/MR/MRTPropA3.lean:645 | characters |
-| `Salt.MR.exp_neg_avg` | Salt/MR/MRTPropA3.lean:654 | characters |
-| `Salt.MR.mrtA6_inner_eq_sifted` | Salt/MR/MRTPropA3.lean:828 | characters |
-| `Salt.MR.mrtA6_F_sifted` | Salt/MR/MRTPropA3.lean:853 | characters |
-| `Salt.MR.trivial_cut_needs_delta_ge_one` | Salt/MR/MRTPropA3.lean:1035 | characters |
-| `Salt.MR.renormalise_error_logpower_stronger` | Salt/MR/MRTPropA3.lean:1082 | characters |
-| `Salt.MR.landed_halasz_exponent_weaker_than_a6` | Salt/MR/MRTPropA3.lean:1146 | characters |
-| `Salt.MR.landed_halasz_M_rate_weaker_than_a6` | Salt/MR/MRTPropA3.lean:1156 | characters |
-| `Salt.MR.theta_lift_head_rate_at_log_two` | Salt/MR/MRTPropA3.lean:1191 | characters |
-| `Salt.MR.b4_grade_cannot_reach_a6_from_head` | Salt/MR/MRTPropA3.lean:1219 | characters |
-| `Salt.MR.grade_cannot_reach_fiftieth_under_sigma_wall` | Salt/MR/MRTPropA3.lean:1247 | characters |
-| `Salt.MR.theta_lift_grade_at_log_two_still_weaker` | Salt/MR/MRTPropA3.lean:1255 | characters |
-| `Salt.MR.mrtA4i_loss_witness` | Salt/MR/MRTPropA3.lean:1384 | characters |
-| `Salt.MR.mrtA4i_loss_pos` | Salt/MR/MRTPropA3.lean:1405 | characters |
-| `Salt.MR.mrtA7_exact_at_center` | Salt/MR/MRTPropA3.lean:1438 | characters |
-| `Salt.MR.not_mrtLemmaA4ii` | Salt/MR/MRTPropA3.lean:1480 | characters |
-| `Salt.MR.recenter_then_halve_constant` | Salt/MR/MRTPropA3.lean:1547 | characters |
-| `Salt.MR.landed_route_below_a4ii_target` | Salt/MR/MRTPropA3.lean:1558 | characters |
-| `Salt.MR.lt_of_mem_mrtT0` | Salt/MR/MRTPropA3.lean:1614 | characters |
-| `Salt.MR.abs_sub_le_of_mem_mrtT0` | Salt/MR/MRTPropA3.lean:1622 | characters |
-| `Salt.MR.mrtA4iiFixed_high_M` | Salt/MR/MRTPropA3.lean:1667 | characters |
-| `Salt.MR.mrtA4ii_far_centre_cap` | Salt/MR/MRTPropA3.lean:1691 | characters |
-| `Salt.MR.mrtA7_factor_conj` | Salt/MR/MRTPropA3.lean:1724 | characters |
-| `Salt.MR.mrtA7_factors_differ` | Salt/MR/MRTPropA3.lean:1736 | characters |
-| `Salt.MR.mrtA8_of_mvt` | Salt/MR/MRTPropA3.lean:1767 | characters |
-| `Salt.MR.mrtA8_mvt_step` | Salt/MR/MRTPropA3.lean:1792 | characters |
-| `Salt.MR.mrtA8` | Salt/MR/MRTPropA3.lean:1827 | characters |
-| `Salt.MR.mrtA3_T0_pointwise_sq` | Salt/MR/MRTPropA3.lean:1920 | characters |
-| `Salt.MR.mrtA3_T0_exponent` | Salt/MR/MRTPropA3.lean:1942 | characters |
-| `Salt.MR.integral_inv_one_add_sq_le_one` | Salt/MR/MRTPropA3.lean:1948 | characters |
-| `Salt.MR.mrtA7_factors_same_norm` | Salt/MR/MRTPropA3.lean:2005 | characters |
-| `Salt.MR.mrtT0_subset_Icc` | Salt/MR/MRTPropA3.lean:2017 | characters |
-| `Salt.MR.mrtT0_Icc_length` | Salt/MR/MRTPropA3.lean:2029 | characters |
-| `Salt.MR.integral_inv_one_sub_sq_le_one` | Salt/MR/MRTPropA3.lean:2037 | characters |
-| `Salt.MR.integral_inv_one_add_abs_sq_le_two` | Salt/MR/MRTPropA3.lean:2070 | characters |
-| `Salt.MR.integral_inv_one_add_abs_sub_sq_le_two` | Salt/MR/MRTPropA3.lean:2107 | characters |
-| `Salt.MR.mrtA3_T0_integral_bound` | Salt/MR/MRTPropA3.lean:2131 | characters |
-| `Salt.MR.mrtA3_T0_setIntegral_bound` | Salt/MR/MRTPropA3.lean:2182 | characters |
-| `Salt.MR.measurableSet_mrtT1` | Salt/MR/MRTPropA3.lean:2214 | characters |
-| `Salt.MR.measurableSet_mrtT0` | Salt/MR/MRTPropA3.lean:2225 | characters |
-| `Salt.MR.continuous_a3_majorant` | Salt/MR/MRTPropA3.lean:2237 | characters |
-| `Salt.MR.mrtA3_T0_setIntegral_bound_onT0` | Salt/MR/MRTPropA3.lean:2257 | characters |
-| `Salt.MR.mrtT0_mono_T` | Salt/MR/MRTPropA3.lean:2303 | characters |
-| `Salt.MR.dpolyA_l2_mvt` | Salt/MR/MRTPropA3.lean:2344 | characters |
-| `Salt.MR.dpolyA_l2_mvt_Icc` | Salt/MR/MRTPropA3.lean:2361 | characters |
-| `Salt.MR.sum_sq_norm_div_le` | Salt/MR/MRTPropA3.lean:2378 | characters |
-| `Salt.MR.mrtA3_mvt_branch` | Salt/MR/MRTPropA3.lean:2408 | characters |
-| `Salt.MR.memS_false_of_band_inverted` | Salt/MR/MRTPropA3.lean:2472 | characters |
-| `Salt.MR.memS_false_of_prime_free_band` | Salt/MR/MRTPropA3.lean:2509 | characters |
-| `Salt.MR.band_8_10_prime_free` | Salt/MR/MRTPropA3.lean:2519 | characters |
-| `Salt.MR.mrtT1_subset_Icc` | Salt/MR/MRTPropA3.lean:2524 | characters |
-| `Salt.MR.integral_sq_le_of_pointwise_on_mrtT1` | Salt/MR/MRTPropA3.lean:2577 | characters |
-| `Salt.MR.mrtA3_split_bound` | Salt/MR/MRTPropA3.lean:2608 | characters |
-| `Salt.MR.band_eq_Icc` | Salt/MR/MRTPropA3.lean:2624 | characters |
-| `Salt.MR.mrtA3_split_bound_interval` | Salt/MR/MRTPropA3.lean:2632 | characters |
-| `Salt.MR.mrtM_nonneg` | Salt/MR/MRTPropA3.lean:2663 | characters |
-| `Salt.MR.mrtM_one_eq_zero` | Salt/MR/MRTPropA3.lean:2684 | characters |
-| `Salt.MR.mrtA3_bracket_nonneg` | Salt/MR/MRTPropA3.lean:2701 | characters |
-| `Salt.MR.mrtA3_first_term_of_Pseq1_zero` | Salt/MR/MRTPropA3.lean:2748 | characters |
-| `Salt.MR.band_zero_two_has_prime` | Salt/MR/MRTPropA3.lean:2756 | characters |
-| `Salt.MR.mrtA3_leading_factor_of_Qseq1_zero` | Salt/MR/MRTPropA3.lean:2782 | characters |
-| `Salt.MR.memS_false_of_Qseq1_zero` | Salt/MR/MRTPropA3.lean:2789 | characters |
-| `Salt.MR.bridge_side_conditions_of_mrtA3_hyps` | Salt/MR/MRTPropA3.lean:2823 | characters |
-| `Salt.MR.mrtT0_subset_band` | Salt/MR/MRTPropA3.lean:2858 | characters |
-| `Salt.MR.continuous_a3_twistedSum` | Salt/MR/MRTPropA3.lean:2869 | characters |
-| `Salt.MR.integrableOn_sq_mrtT0_of_continuous` | Salt/MR/MRTPropA3.lean:2877 | characters |
-| `Salt.MR.integrableOn_sq_mrtT1_of_continuous` | Salt/MR/MRTPropA3.lean:2883 | characters |
-| `Salt.MR.renormalise_hyx_of_mrtT0` | Salt/MR/MRTPropA3.lean:2937 | characters |
-| `Salt.MR.gJ_f_costwist_mul` | Salt/MR/MRTPropA3.lean:3024 | characters |
-| `Salt.MR.gJ_f_costwist_mul_coprime` | Salt/MR/MRTPropA3.lean:3044 | characters |
-| `Salt.MR.one_sub_re_le_norm_one_sub` | Salt/MR/MRTPropA3.lean:3087 | characters |
-| `Salt.MR.pretDistSq_one_le_sum_norm` | Salt/MR/MRTPropA3.lean:3093 | characters |
-| `Salt.MR.norm_one_sub_liouvilleC_prime` | Salt/MR/MRTPropA3.lean:3130 | characters |
-| `Salt.MR.sum_norm_one_sub_liouvilleC` | Salt/MR/MRTPropA3.lean:3137 | characters |
-| `Salt.MR.recenter_from_unit_floor` | Salt/MR/MRTPropA3.lean:3252 | characters |
-| `Salt.MR.unit_floor_route_above_a4ii_target` | Salt/MR/MRTPropA3.lean:3262 | characters |
-| `Salt.MR.sieved_primes_floor_le_pretDistSq_sifted` | Salt/MR/MRTPropA3.lean:3293 | characters |
-| `Salt.MR.gJ_prime_eq_zero_iff` | Salt/MR/MRTPropA3.lean:3331 | characters |
-| `Salt.MR.mertens_block_difference` | Salt/MR/MRTPropA3.lean:3367 | characters |
-| `Salt.MR.pretDistSq_ge_cos_average` | Salt/MR/MRTPropA3.lean:3395 | characters |
-| `Salt.MR.integral_abs_cos_pi_unit` | Salt/MR/MRTPropA3.lean:3458 | characters |
-| `Salt.MR.mrtA4i_halving` | Salt/MR/MRTPropA3.lean:3515 | characters |
-| `Salt.MR.mrtA4ii_high_M_sixteenth` | Salt/MR/MRTPropA3.lean:3564 | characters |
-| `Salt.MR.mrt_exponent_gap` | Salt/MR/MRTPropA3.lean:3580 | characters |
-| `Salt.MR.mrt_exponent_gap_at_Y` | Salt/MR/MRTPropA3.lean:3587 | characters |
-| `Salt.MR.mrtA4ii_constant_decomposition` | Salt/MR/MRTPropA3.lean:3606 | characters |
-| `Salt.MR.pretDistSq_ge_cos_average_restricted` | Salt/MR/MRTPropA3.lean:3621 | characters |
-| `Salt.MR.abs_cos_pi_mul_eq_cos_pi_mul_dist_round` | Salt/MR/MRTPropA3.lean:3643 | characters |
-| `Salt.MR.mrtA4_summand_matches_source` | Salt/MR/MRTPropA3.lean:3674 | characters |
-| `Salt.MR.mrtA4ii_far_of_cos_average` | Salt/MR/MRTPropA3.lean:3703 | characters |
-| `Salt.MR.mrtA4ii_far_of_either_estimate` | Salt/MR/MRTPropA3.lean:3827 | characters |
-| `Salt.MR.closed_open_window_card_le_one` | Salt/MR/MRTPropA3.lean:3936 | characters |
-| `Salt.MR.shortWindow_closed_sub_open_norm_le` | Salt/MR/MRTPropA3.lean:3954 | characters |
-| `Salt.MR.mrtM_costwist_self` | Salt/MR/MRTPropA3.lean:4051 | characters |
-| `Salt.MR.not_mrtLemmaA7Statement` | Salt/MR/MRTPropA3.lean:4064 | characters |
-| `Salt.MR.mrt_constant_factors` | Salt/MR/MRTPropA3.lean:4222 | characters |
-| `Salt.MR.vk34_constant_factors` | Salt/MR/MRTPropA3.lean:4229 | characters |
-| `Salt.MR.vk34_constant_fails_rho_margin` | Salt/MR/MRTPropA3.lean:4280 | characters |
-| `Salt.MR.vk34_constant_pos` | Salt/MR/MRTPropA3.lean:4291 | characters |
-| `Salt.MR.vk34_constant_clears_bar` | Salt/MR/MRTPropA3.lean:4299 | characters |
-| `Salt.MR.vk34_constant_lt_mrt` | Salt/MR/MRTPropA3.lean:4308 | characters |
-| `Salt.MR.mrtA5_rho_margin34` | Salt/MR/MRTPropA3.lean:4338 | characters |
-| `Salt.MR.mrtA5_epsilon_ceiling34` | Salt/MR/MRTPropA3.lean:4349 | characters |
-| `Salt.MR.vk34_bar_366_fails` | Salt/MR/MRTPropA3.lean:4357 | characters |
-| `Salt.MR.mrtA4ii_high_M_target34` | Salt/MR/MRTPropA3.lean:4374 | characters |
-| `Salt.MR.not_mrtLargeRangeEquidistribution` | Salt/MR/MRTPropA3.lean:4528 | characters |
+| `Salt.MR.mrtA4i_holds` | Salt/MR/MRTPropA3.lean:431 | characters |
+| `Salt.MR.mrtLemmaA4i_holds` | Salt/MR/MRTPropA3.lean:475 | characters |
+| `Salt.MR.mrtM_le` | Salt/MR/MRTPropA3.lean:499 | characters |
+| `Salt.MR.mrtA4ii_sixteenth_suffices` | Salt/MR/MRTPropA3.lean:513 | characters |
+| `Salt.MR.mrtA4ii_high_M` | Salt/MR/MRTPropA3.lean:524 | characters |
+| `Salt.MR.mrtA4ii_high_M_target` | Salt/MR/MRTPropA3.lean:543 | characters |
+| `Salt.MR.memS_false_of_Qseq_one_le_one` | Salt/MR/MRTPropA3.lean:592 | characters |
+| `Salt.MR.integral_dpolyA_eq_zero_of_empty` | Salt/MR/MRTPropA3.lean:630 | characters |
+| `Salt.MR.exp_add_exp_neg_eq_two_cos` | Salt/MR/MRTPropA3.lean:647 | characters |
+| `Salt.MR.exp_neg_avg` | Salt/MR/MRTPropA3.lean:656 | characters |
+| `Salt.MR.mrtA6_inner_eq_sifted` | Salt/MR/MRTPropA3.lean:830 | characters |
+| `Salt.MR.mrtA6_F_sifted` | Salt/MR/MRTPropA3.lean:855 | characters |
+| `Salt.MR.trivial_cut_needs_delta_ge_one` | Salt/MR/MRTPropA3.lean:1037 | characters |
+| `Salt.MR.renormalise_error_logpower_stronger` | Salt/MR/MRTPropA3.lean:1084 | characters |
+| `Salt.MR.landed_halasz_exponent_weaker_than_a6` | Salt/MR/MRTPropA3.lean:1148 | characters |
+| `Salt.MR.landed_halasz_M_rate_weaker_than_a6` | Salt/MR/MRTPropA3.lean:1158 | characters |
+| `Salt.MR.theta_lift_head_rate_at_log_two` | Salt/MR/MRTPropA3.lean:1193 | characters |
+| `Salt.MR.b4_grade_cannot_reach_a6_from_head` | Salt/MR/MRTPropA3.lean:1221 | characters |
+| `Salt.MR.grade_cannot_reach_fiftieth_under_sigma_wall` | Salt/MR/MRTPropA3.lean:1249 | characters |
+| `Salt.MR.theta_lift_grade_at_log_two_still_weaker` | Salt/MR/MRTPropA3.lean:1257 | characters |
+| `Salt.MR.mrtA4i_loss_witness` | Salt/MR/MRTPropA3.lean:1386 | characters |
+| `Salt.MR.mrtA4i_loss_pos` | Salt/MR/MRTPropA3.lean:1407 | characters |
+| `Salt.MR.mrtA7_exact_at_center` | Salt/MR/MRTPropA3.lean:1440 | characters |
+| `Salt.MR.not_mrtLemmaA4ii` | Salt/MR/MRTPropA3.lean:1482 | characters |
+| `Salt.MR.recenter_then_halve_constant` | Salt/MR/MRTPropA3.lean:1549 | characters |
+| `Salt.MR.landed_route_below_a4ii_target` | Salt/MR/MRTPropA3.lean:1560 | characters |
+| `Salt.MR.lt_of_mem_mrtT0` | Salt/MR/MRTPropA3.lean:1616 | characters |
+| `Salt.MR.abs_sub_le_of_mem_mrtT0` | Salt/MR/MRTPropA3.lean:1624 | characters |
+| `Salt.MR.mrtA4iiFixed_high_M` | Salt/MR/MRTPropA3.lean:1669 | characters |
+| `Salt.MR.mrtA4ii_far_centre_cap` | Salt/MR/MRTPropA3.lean:1693 | characters |
+| `Salt.MR.mrtA7_factor_conj` | Salt/MR/MRTPropA3.lean:1726 | characters |
+| `Salt.MR.mrtA7_factors_differ` | Salt/MR/MRTPropA3.lean:1738 | characters |
+| `Salt.MR.mrtA3_T0_pointwise_sq` | Salt/MR/MRTPropA3.lean:1838 | characters |
+| `Salt.MR.mrtA3_T0_exponent` | Salt/MR/MRTPropA3.lean:1860 | characters |
+| `Salt.MR.integral_inv_one_add_sq_le_one` | Salt/MR/MRTPropA3.lean:1866 | characters |
+| `Salt.MR.mrtA7_factors_same_norm` | Salt/MR/MRTPropA3.lean:1923 | characters |
+| `Salt.MR.mrtT0_subset_Icc` | Salt/MR/MRTPropA3.lean:1935 | characters |
+| `Salt.MR.mrtT0_Icc_length` | Salt/MR/MRTPropA3.lean:1947 | characters |
+| `Salt.MR.integral_inv_one_sub_sq_le_one` | Salt/MR/MRTPropA3.lean:1955 | characters |
+| `Salt.MR.integral_inv_one_add_abs_sq_le_two` | Salt/MR/MRTPropA3.lean:1988 | characters |
+| `Salt.MR.integral_inv_one_add_abs_sub_sq_le_two` | Salt/MR/MRTPropA3.lean:2025 | characters |
+| `Salt.MR.mrtA3_T0_integral_bound` | Salt/MR/MRTPropA3.lean:2049 | characters |
+| `Salt.MR.mrtA3_T0_setIntegral_bound` | Salt/MR/MRTPropA3.lean:2100 | characters |
+| `Salt.MR.measurableSet_mrtT1` | Salt/MR/MRTPropA3.lean:2132 | characters |
+| `Salt.MR.measurableSet_mrtT0` | Salt/MR/MRTPropA3.lean:2143 | characters |
+| `Salt.MR.continuous_a3_majorant` | Salt/MR/MRTPropA3.lean:2155 | characters |
+| `Salt.MR.mrtA3_T0_setIntegral_bound_onT0` | Salt/MR/MRTPropA3.lean:2175 | characters |
+| `Salt.MR.mrtT0_mono_T` | Salt/MR/MRTPropA3.lean:2221 | characters |
+| `Salt.MR.dpolyA_l2_mvt` | Salt/MR/MRTPropA3.lean:2262 | characters |
+| `Salt.MR.dpolyA_l2_mvt_Icc` | Salt/MR/MRTPropA3.lean:2279 | characters |
+| `Salt.MR.sum_sq_norm_div_le` | Salt/MR/MRTPropA3.lean:2296 | characters |
+| `Salt.MR.mrtA3_mvt_branch` | Salt/MR/MRTPropA3.lean:2326 | characters |
+| `Salt.MR.memS_false_of_band_inverted` | Salt/MR/MRTPropA3.lean:2390 | characters |
+| `Salt.MR.memS_false_of_prime_free_band` | Salt/MR/MRTPropA3.lean:2427 | characters |
+| `Salt.MR.band_8_10_prime_free` | Salt/MR/MRTPropA3.lean:2437 | characters |
+| `Salt.MR.mrtT1_subset_Icc` | Salt/MR/MRTPropA3.lean:2442 | characters |
+| `Salt.MR.integral_sq_le_of_pointwise_on_mrtT1` | Salt/MR/MRTPropA3.lean:2495 | characters |
+| `Salt.MR.mrtA3_split_bound` | Salt/MR/MRTPropA3.lean:2526 | characters |
+| `Salt.MR.band_eq_Icc` | Salt/MR/MRTPropA3.lean:2542 | characters |
+| `Salt.MR.mrtA3_split_bound_interval` | Salt/MR/MRTPropA3.lean:2550 | characters |
+| `Salt.MR.mrtM_nonneg` | Salt/MR/MRTPropA3.lean:2581 | characters |
+| `Salt.MR.mrtM_one_eq_zero` | Salt/MR/MRTPropA3.lean:2602 | characters |
+| `Salt.MR.mrtA3_bracket_nonneg` | Salt/MR/MRTPropA3.lean:2619 | characters |
+| `Salt.MR.mrtA3_first_term_of_Pseq1_zero` | Salt/MR/MRTPropA3.lean:2666 | characters |
+| `Salt.MR.band_zero_two_has_prime` | Salt/MR/MRTPropA3.lean:2674 | characters |
+| `Salt.MR.mrtA3_leading_factor_of_Qseq1_zero` | Salt/MR/MRTPropA3.lean:2700 | characters |
+| `Salt.MR.memS_false_of_Qseq1_zero` | Salt/MR/MRTPropA3.lean:2707 | characters |
+| `Salt.MR.bridge_side_conditions_of_mrtA3_hyps` | Salt/MR/MRTPropA3.lean:2741 | characters |
+| `Salt.MR.mrtT0_subset_band` | Salt/MR/MRTPropA3.lean:2776 | characters |
+| `Salt.MR.continuous_a3_twistedSum` | Salt/MR/MRTPropA3.lean:2787 | characters |
+| `Salt.MR.integrableOn_sq_mrtT0_of_continuous` | Salt/MR/MRTPropA3.lean:2795 | characters |
+| `Salt.MR.integrableOn_sq_mrtT1_of_continuous` | Salt/MR/MRTPropA3.lean:2801 | characters |
+| `Salt.MR.renormalise_hyx_of_mrtT0` | Salt/MR/MRTPropA3.lean:2855 | characters |
+| `Salt.MR.gJ_f_costwist_mul` | Salt/MR/MRTPropA3.lean:2942 | characters |
+| `Salt.MR.gJ_f_costwist_mul_coprime` | Salt/MR/MRTPropA3.lean:2962 | characters |
+| `Salt.MR.one_sub_re_le_norm_one_sub` | Salt/MR/MRTPropA3.lean:3005 | characters |
+| `Salt.MR.pretDistSq_one_le_sum_norm` | Salt/MR/MRTPropA3.lean:3011 | characters |
+| `Salt.MR.norm_one_sub_liouvilleC_prime` | Salt/MR/MRTPropA3.lean:3048 | characters |
+| `Salt.MR.sum_norm_one_sub_liouvilleC` | Salt/MR/MRTPropA3.lean:3055 | characters |
+| `Salt.MR.recenter_from_unit_floor` | Salt/MR/MRTPropA3.lean:3170 | characters |
+| `Salt.MR.unit_floor_route_above_a4ii_target` | Salt/MR/MRTPropA3.lean:3180 | characters |
+| `Salt.MR.sieved_primes_floor_le_pretDistSq_sifted` | Salt/MR/MRTPropA3.lean:3211 | characters |
+| `Salt.MR.gJ_prime_eq_zero_iff` | Salt/MR/MRTPropA3.lean:3249 | characters |
+| `Salt.MR.mertens_block_difference` | Salt/MR/MRTPropA3.lean:3285 | characters |
+| `Salt.MR.pretDistSq_ge_cos_average` | Salt/MR/MRTPropA3.lean:3313 | characters |
+| `Salt.MR.integral_abs_cos_pi_unit` | Salt/MR/MRTPropA3.lean:3376 | characters |
+| `Salt.MR.mrtA4ii_high_M_sixteenth` | Salt/MR/MRTPropA3.lean:3431 | characters |
+| `Salt.MR.mrt_exponent_gap` | Salt/MR/MRTPropA3.lean:3447 | characters |
+| `Salt.MR.mrt_exponent_gap_at_Y` | Salt/MR/MRTPropA3.lean:3454 | characters |
+| `Salt.MR.mrtA4ii_constant_decomposition` | Salt/MR/MRTPropA3.lean:3473 | characters |
+| `Salt.MR.pretDistSq_ge_cos_average_restricted` | Salt/MR/MRTPropA3.lean:3488 | characters |
+| `Salt.MR.abs_cos_pi_mul_eq_cos_pi_mul_dist_round` | Salt/MR/MRTPropA3.lean:3510 | characters |
+| `Salt.MR.mrtA4_summand_matches_source` | Salt/MR/MRTPropA3.lean:3541 | characters |
+| `Salt.MR.mrtA4ii_far_of_cos_average` | Salt/MR/MRTPropA3.lean:3570 | characters |
+| `Salt.MR.mrtA4ii_far_of_either_estimate` | Salt/MR/MRTPropA3.lean:3694 | characters |
+| `Salt.MR.closed_open_window_card_le_one` | Salt/MR/MRTPropA3.lean:3803 | characters |
+| `Salt.MR.shortWindow_closed_sub_open_norm_le` | Salt/MR/MRTPropA3.lean:3821 | characters |
+| `Salt.MR.mrtM_costwist_self` | Salt/MR/MRTPropA3.lean:3918 | characters |
+| `Salt.MR.not_mrtLemmaA7Statement` | Salt/MR/MRTPropA3.lean:3931 | characters |
+| `Salt.MR.mrt_constant_factors` | Salt/MR/MRTPropA3.lean:4089 | characters |
+| `Salt.MR.vk34_constant_factors` | Salt/MR/MRTPropA3.lean:4096 | characters |
+| `Salt.MR.vk34_constant_fails_rho_margin` | Salt/MR/MRTPropA3.lean:4147 | characters |
+| `Salt.MR.vk34_constant_pos` | Salt/MR/MRTPropA3.lean:4158 | characters |
+| `Salt.MR.vk34_constant_clears_bar` | Salt/MR/MRTPropA3.lean:4166 | characters |
+| `Salt.MR.vk34_constant_lt_mrt` | Salt/MR/MRTPropA3.lean:4175 | characters |
+| `Salt.MR.mrtA5_rho_margin34` | Salt/MR/MRTPropA3.lean:4205 | characters |
+| `Salt.MR.mrtA5_epsilon_ceiling34` | Salt/MR/MRTPropA3.lean:4216 | characters |
+| `Salt.MR.vk34_bar_366_fails` | Salt/MR/MRTPropA3.lean:4224 | characters |
+| `Salt.MR.mrtA4ii_high_M_target34` | Salt/MR/MRTPropA3.lean:4241 | characters |
+| `Salt.MR.not_mrtLargeRangeEquidistribution` | Salt/MR/MRTPropA3.lean:4395 | characters |
 | `Salt.MR.hMsup_of_propA3_shape` | Salt/MR/MRTPropA3Bridge.lean:56 | characters |
 | `Salt.MR.one_le_X_div_h` | Salt/MR/MRTPropA3Bridge.lean:126 | characters |
 | `Salt.MR.hMsup_of_propA3_shape_parseval` | Salt/MR/MRTPropA3Bridge.lean:140 | characters |
@@ -8301,14 +8297,14 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.m4_exit_lam_of_rowMeanSqLam` | Salt/MR/MRTPortExitLam.lean:76 | characters | `Salt.MR.M4RowMeanSqLam` |
 | `Salt.MR.m4_exit_lam_of_rowMeanSqLam_gated` | Salt/MR/MRTPortExitLamGated.lean:80 | characters | `Salt.MR.M4RowMeanSqLam` |
 | `Salt.MR.m4_doorSq_of_rowMeanSqLam` | Salt/MR/MRTPortRowLam.lean:68 | characters | `Salt.MR.M4RowMeanSqLam`, `Salt.MR.NearRatTight` |
-| `Salt.MR.mrtBands_bandCount_incompatible_at_one` | Salt/MR/MRTPropA3.lean:599 | characters | `Salt.MR.MRTBands`, `Salt.MR.MRTBandCount` |
-| `Salt.MR.sifted_empty_at_one` | Salt/MR/MRTPropA3.lean:612 | characters | `Salt.MR.MRTBands`, `Salt.MR.MRTBandCount` |
-| `Salt.MR.mrtA3_ambient_excludes_degeneracies` | Salt/MR/MRTPropA3.lean:2915 | characters | `Salt.MR.MRTPropA3Ambient` |
-| `Salt.MR.mrtA4ii_far_of_named_splitting` ·free-constant | Salt/MR/MRTPropA3.lean:3760 | characters | `Salt.MR.MRTShortSegmentSplitting` |
-| `Salt.MR.mrtThmA1_of_mrtThmA1GJ_empty` | Salt/MR/MRTPropA3.lean:3912 | characters | `Salt.MR.MRTThmA1GJ` |
-| `Salt.MR.mrtThmA1Statement_of_constantMatch` | Salt/MR/MRTPropA3.lean:4001 | characters | `Salt.MR.MRTParsevalConstantMatch` |
-| `Salt.MR.mrtThmA1_of_mrtThmA1GJ_empty_34` | Salt/MR/MRTPropA3.lean:4487 | characters | `Salt.MR.MRTThmA1GJ_34` |
-| `Salt.MR.mrtThmA1Statement_of_constantMatch_34` | Salt/MR/MRTPropA3.lean:4501 | characters | `Salt.MR.MRTParsevalConstantMatch_34` |
+| `Salt.MR.mrtBands_bandCount_incompatible_at_one` | Salt/MR/MRTPropA3.lean:601 | characters | `Salt.MR.MRTBands`, `Salt.MR.MRTBandCount` |
+| `Salt.MR.sifted_empty_at_one` | Salt/MR/MRTPropA3.lean:614 | characters | `Salt.MR.MRTBands`, `Salt.MR.MRTBandCount` |
+| `Salt.MR.mrtA3_ambient_excludes_degeneracies` | Salt/MR/MRTPropA3.lean:2833 | characters | `Salt.MR.MRTPropA3Ambient` |
+| `Salt.MR.mrtA4ii_far_of_named_splitting` ·free-constant | Salt/MR/MRTPropA3.lean:3627 | characters | `Salt.MR.MRTShortSegmentSplitting` |
+| `Salt.MR.mrtThmA1_of_mrtThmA1GJ_empty` | Salt/MR/MRTPropA3.lean:3779 | characters | `Salt.MR.MRTThmA1GJ` |
+| `Salt.MR.mrtThmA1Statement_of_constantMatch` | Salt/MR/MRTPropA3.lean:3868 | characters | `Salt.MR.MRTParsevalConstantMatch` |
+| `Salt.MR.mrtThmA1_of_mrtThmA1GJ_empty_34` | Salt/MR/MRTPropA3.lean:4354 | characters | `Salt.MR.MRTThmA1GJ_34` |
+| `Salt.MR.mrtThmA1Statement_of_constantMatch_34` | Salt/MR/MRTPropA3.lean:4368 | characters | `Salt.MR.MRTParsevalConstantMatch_34` |
 | `Salt.MR.mrtBands_log_Qseq_one_le` | Salt/MR/MRTSummandSupply.lean:57 | characters | `Salt.MR.MRTBands` |
 | `Salt.MR.mrtBands_log_Qseq_one_rpow_le` | Salt/MR/MRTSummandSupply.lean:71 | characters | `Salt.MR.MRTBands` |
 | `Salt.MR.mrtA3_first_summand_le_of_bands` | Salt/MR/MRTSummandSupply.lean:87 | characters | `Salt.MR.MRTBands` |
@@ -9257,22 +9253,22 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.MRTLemmaA7` | Salt/MR/MRTPropA3.lean:394 | characters |
 | `Salt.MR.MRTLemmaA6Statement` | Salt/MR/MRTPropA3.lean:408 | characters |
 | `Salt.MR.MRTLemmaA7Statement` | Salt/MR/MRTPropA3.lean:411 | characters |
-| `Salt.MR.MRTLemmaA4iiFixed` | Salt/MR/MRTPropA3.lean:1656 | characters |
-| `Salt.MR.MRTLemmaA5` | Salt/MR/MRTPropA3.lean:1870 | characters |
-| `Salt.MR.MRTLemmaA5Statement` | Salt/MR/MRTPropA3.lean:1886 | characters |
-| `Salt.MR.MRTShortSegmentSplitting` | Salt/MR/MRTPropA3.lean:3742 | characters |
-| `Salt.MR.MRTLargeRangeEquidistribution` | Salt/MR/MRTPropA3.lean:3802 | characters |
-| `Salt.MR.MRTThmA1GJ` | Salt/MR/MRTPropA3.lean:3890 | characters |
-| `Salt.MR.MRTParsevalConstantMatch` | Salt/MR/MRTPropA3.lean:3982 | characters |
-| `Salt.MR.MRTLemmaA7Fixed` | Salt/MR/MRTPropA3.lean:4019 | characters |
-| `Salt.MR.MRTLemmaA7FixedStatement` | Salt/MR/MRTPropA3.lean:4029 | characters |
-| `Salt.MR.MRTPropA3Ambient34` | Salt/MR/MRTPropA3.lean:4418 | characters |
-| `Salt.MR.MRTLemmaA4iiFixed34` | Salt/MR/MRTPropA3.lean:4424 | characters |
-| `Salt.MR.MRTLemmaA5_34` | Salt/MR/MRTPropA3.lean:4435 | characters |
-| `Salt.MR.MRTPropA3_34` | Salt/MR/MRTPropA3.lean:4449 | characters |
-| `Salt.MR.MRTThmA1GJ_34` | Salt/MR/MRTPropA3.lean:4475 | characters |
-| `Salt.MR.MRTParsevalConstantMatch_34` | Salt/MR/MRTPropA3.lean:4495 | characters |
-| `Salt.MR.MRTLargeRangeEquidistributionFixed` | Salt/MR/MRTPropA3.lean:4672 | characters |
+| `Salt.MR.MRTLemmaA4iiFixed` | Salt/MR/MRTPropA3.lean:1658 | characters |
+| `Salt.MR.MRTLemmaA5` | Salt/MR/MRTPropA3.lean:1788 | characters |
+| `Salt.MR.MRTLemmaA5Statement` | Salt/MR/MRTPropA3.lean:1804 | characters |
+| `Salt.MR.MRTShortSegmentSplitting` | Salt/MR/MRTPropA3.lean:3609 | characters |
+| `Salt.MR.MRTLargeRangeEquidistribution` | Salt/MR/MRTPropA3.lean:3669 | characters |
+| `Salt.MR.MRTThmA1GJ` | Salt/MR/MRTPropA3.lean:3757 | characters |
+| `Salt.MR.MRTParsevalConstantMatch` | Salt/MR/MRTPropA3.lean:3849 | characters |
+| `Salt.MR.MRTLemmaA7Fixed` | Salt/MR/MRTPropA3.lean:3886 | characters |
+| `Salt.MR.MRTLemmaA7FixedStatement` | Salt/MR/MRTPropA3.lean:3896 | characters |
+| `Salt.MR.MRTPropA3Ambient34` | Salt/MR/MRTPropA3.lean:4285 | characters |
+| `Salt.MR.MRTLemmaA4iiFixed34` | Salt/MR/MRTPropA3.lean:4291 | characters |
+| `Salt.MR.MRTLemmaA5_34` | Salt/MR/MRTPropA3.lean:4302 | characters |
+| `Salt.MR.MRTPropA3_34` | Salt/MR/MRTPropA3.lean:4316 | characters |
+| `Salt.MR.MRTThmA1GJ_34` | Salt/MR/MRTPropA3.lean:4342 | characters |
+| `Salt.MR.MRTParsevalConstantMatch_34` | Salt/MR/MRTPropA3.lean:4362 | characters |
+| `Salt.MR.MRTLargeRangeEquidistributionFixed` | Salt/MR/MRTPropA3.lean:4539 | characters |
 | `Salt.MR.MRTThmA1` | Salt/MR/MRTThmA1.lean:120 | characters |
 | `Salt.MR.MRTThmA1Statement` | Salt/MR/MRTThmA1.lean:203 | characters |
 | `Salt.MR.MRTThmA1_34` | Salt/MR/MRTThmA1.lean:210 | characters |
@@ -9670,15 +9666,15 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.mrtT0` | Salt/MR/MRTPropA3.lean:215 | characters |
 | `Salt.MR.mrtT1` | Salt/MR/MRTPropA3.lean:221 | characters |
 | `Salt.MR.mrtT0_union_mrtT1` | Salt/MR/MRTPropA3.lean:226 | characters |
-| `Salt.MR.blockOmega_eq_zero_of_le_one` | Salt/MR/MRTPropA3.lean:581 | characters |
-| `Salt.MR.costwist_conj_avg` | Salt/MR/MRTPropA3.lean:684 | characters |
-| `Salt.MR.mrtT0_eq_empty_of_high_M` | Salt/MR/MRTPropA3.lean:1607 | characters |
-| `Salt.MR.mrtG` | Salt/MR/MRTPropA3.lean:1863 | characters |
-| `Salt.MR.dpolyA_eq_dpolyS` | Salt/MR/MRTPropA3.lean:2323 | characters |
-| `Salt.MR.blockOmega_eq_zero_of_lt` | Salt/MR/MRTPropA3.lean:2463 | characters |
-| `Salt.MR.blockOmega_eq_zero_of_no_prime` | Salt/MR/MRTPropA3.lean:2499 | characters |
-| `Salt.MR.costwist_one` | Salt/MR/MRTPropA3.lean:3001 | characters |
-| `Salt.MR.costwist_mul` | Salt/MR/MRTPropA3.lean:3008 | characters |
+| `Salt.MR.blockOmega_eq_zero_of_le_one` | Salt/MR/MRTPropA3.lean:583 | characters |
+| `Salt.MR.costwist_conj_avg` | Salt/MR/MRTPropA3.lean:686 | characters |
+| `Salt.MR.mrtT0_eq_empty_of_high_M` | Salt/MR/MRTPropA3.lean:1609 | characters |
+| `Salt.MR.mrtG` | Salt/MR/MRTPropA3.lean:1781 | characters |
+| `Salt.MR.dpolyA_eq_dpolyS` | Salt/MR/MRTPropA3.lean:2241 | characters |
+| `Salt.MR.blockOmega_eq_zero_of_lt` | Salt/MR/MRTPropA3.lean:2381 | characters |
+| `Salt.MR.blockOmega_eq_zero_of_no_prime` | Salt/MR/MRTPropA3.lean:2417 | characters |
+| `Salt.MR.costwist_one` | Salt/MR/MRTPropA3.lean:2919 | characters |
+| `Salt.MR.costwist_mul` | Salt/MR/MRTPropA3.lean:2926 | characters |
 | `Salt.MR.mrtShortMean` | Salt/MR/MRTThmA1.lean:89 | characters |
 | `Salt.MR.pretFloorShape_def` | Salt/MR/MWindowBridge.lean:99 | characters |
 | `Salt.MR.M_rangeCap_at_self` | Salt/MR/MWindowBridge.lean:363 | characters |

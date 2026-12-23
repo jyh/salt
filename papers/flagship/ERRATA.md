@@ -886,7 +886,7 @@ $\tfrac12 \le \mathrm{Re}\,\rho < 1$; it lies in the exceptional position of Sie
 (Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`. The
 theorem is stated with no hypothesis, but `fulcrum_zero_real` (`Salt/Fulcrum/Basic.lean:93`) takes the zero-free
 region as the hypothesis `hZFR`, with 0 < c₀ ≤ 1 and 2 ≤ C·c₀, and requires 3 ≤ q; it concludes Im ρ = 0 ∧
-1/2 ≤ Re ρ ∧ Re ρ < 1. `fulcrum_zero_real_numeral` (`Salt/Fulcrum/CZeroNumeral.lean:425`) discharges the region at
+1/2 ≤ Re ρ ∧ Re ρ < 1. `fulcrum_zero_real_numeral` (`Salt/Fulcrum/CZeroNumeral.lean:88`) discharges the region at
 c₀ = 1/126848 through `zero_free_region_all_numeral` and asks C ≥ 253696, the 2/c₀ arm of C⋆, so it holds at C⋆;
 it keeps 3 ≤ q, which a witness at a modulus q > Q meets once Q ≥ 2. Definition def:fulcrum (:504–507) already names
 it. "The exceptional position" is not a Lean conjunct; it restates that the zero lies within 1/(C⋆ log q) of 1,
@@ -906,7 +906,7 @@ coprime to $q$ with $\chi(p) = -1$ for each prime $p \mid n$; over a finite wind
 
 (Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`. `LamTilde`
 (`Salt/HB/TwistChain.lean:98`) is the display's formula. For χ² = 1, `vonMangoldt_le_LamTilde`
-(`Salt/HB/TwistChain.lean:377`) proves Λ ≤ Λ̃ at every n and `lamTilde_nonneg` (`Salt/HB/L2cEL.lean:57`) proves
+(`Salt/HB/TwistChain.lean:377`) proves Λ ≤ Λ̃ at every n and `LamTilde_nonneg` (`Salt/HB/Transfer.lean:114`) proves
 0 ≤ Λ̃, so Λ̃ is a nonnegative majorant and "with sign" names no property it has; "λ-like" is not defined in the
 manuscript. The agreements the Lean proves: `lamTilde_sub_vonMangoldt_eq_zero_of_prime` (`Salt/HB/L2cCore.lean:92`) at
 every prime, `lamTilde_sub_vonMangoldt_eq_zero_of_one` (`L2cCore.lean:101`) at 1,

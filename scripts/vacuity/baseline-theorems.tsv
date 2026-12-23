@@ -397,7 +397,6 @@ tyHash	name
 3055180880	Salt.Goldbach.gold_mainA3_at_op
 3953846302	Salt.Goldbach.gold_prod_isUnit_of_residue_N
 2303391088	Salt.Goldbach.gold_switch_siftedSum_eq_sum_blocks
-2745428621	Salt.Goldbach.stripSum_le
 2381842468	Salt.Goldbach.window_two_thirds_lt
 401194381	Salt.HB.EL_T2_nonneg
 3352074128	Salt.HB.EL_T3_le_capped
@@ -1158,7 +1157,6 @@ tyHash	name
 180355441	Salt.MR.mrtA4ii_far_mid_unconditional
 3825447520	Salt.MR.mrtA4ii_far_of_cos_average
 3287281979	Salt.MR.mrtA4ii_high_M_sixteenth
-2681956811	Salt.MR.mrtA8
 1951204479	Salt.MR.mrtBandP_one
 615022233	Salt.MR.mrtBandQ_one
 7504746	Salt.MR.mrtBands_A1_binds_at_Pseq_one_three
