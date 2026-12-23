@@ -6553,11 +6553,11 @@ supply-side inputs the wires consume in place of the two hardest analytic fields
 antecedent.
 
 ⚠ ⟦THE BAND-WIDTH TENSION, banked in the file's header⟧ the gate is a faithful reduction, NOT
-a satisfiability certificate: `range` + `KS_binder` + `KS_gate` force `log Q ≤ log P +
-O(loglog X)` (the band a POINT in the log scale), while `DoorCapErrWS.E_ge`'s coprime-tail
-row then charges `≍ 7φ(q)/q` against an `E` that `E_row` + `EP2_gate` cap at `o(1)`.  That is
-`M4Band`'s own ⟦POINT-vs-BAND WALL⟧ met from the other side.  `KS_gate` and `E_ge` are the
-pair to adjudicate.
+a satisfiability certificate: `range` + `m0_bot` + `Mr_sharp` force `Q ≤ 4P` (the band a POINT
+in the log scale), and `E_ge`'s coprime-tail row then charges `≍ 7φ(q)/q` against an `E` that
+`E_row` + `EP2_gate` cap (`M4Band`'s own ⟦POINT-vs-BAND WALL⟧, met from the other side).  Decided
+at `q = 1` in `S13CapGateKill`: no point when `2·10¹³ ≤ M`, `εr ≤ θ₂₉₃`, `0 ≤ T_ann ≤ X` and
+`H₈₃ ≥ 700` (`s13CapGate_one_kill`).
 
 Additive: no landed declaration is touched. -/
 open Salt.Tactic in
