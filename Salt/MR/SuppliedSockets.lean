@@ -108,7 +108,8 @@ theorem s16_bandWindows_at_floor :
 /-! ## The case-A socket -/
 
 /-- **The case-A socket at the proved datum** (`exists_caseASocket2`): `caseASocket2_discharged`
-at the constant `250` (`shortIntervalDatum_of_le`), with the datum in the statement. What is left
+at the proved short-interval datum, which stays in the statement. The proof takes `Cb = 250`
+(`shortIntervalDatum_of_le`); the statement does not say so. What is left
 is what that theorem asks for: `‖g p‖ ≤ 1` at the primes, the gates on `c`, on `k₀` and `M`, and
 the sign of the floor value. -/
 theorem exists_caseASocket2 :
