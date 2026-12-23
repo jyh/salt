@@ -83,7 +83,7 @@ In v1 the witness `A` occurred only in `162 ≤ A ∧ A₀ ≤ A`, so the `A₀`
 `A₀ := 0` re-packed (`A := max 162 A₀`) to B at every `A₀`, while the identical re-pack on S-3 is
 refused at `flatDesignBase A ≤ Ra.Hlo`.  S-3 supplies the conjunct at no cost (its regime at class
 `0`, `y := x₀`: `Hhi₀ = Ra.Hhi ≥ Ra.Hlo ≥ flatDesignBase A`), and with it the ladder over `A₀ → ∞`
-has an unbounded roof (K2′).  A conjunct that HOLDS is not an EXPORT until something else in the
+has an unbounded roof (K2″).  A conjunct that HOLDS is not an EXPORT until something else in the
 conclusion mentions its variable.
 
 Route (math's P6, transcribed): H at `(a, h)` gives `A₁` and the arrow; S-3 at `max A₀ A₁`; the
@@ -162,7 +162,7 @@ theorem affFullRangeAt_band_of_not_fails (a b h : ℕ) (ha : 0 < a) (ε : ℚ) (
       * (ArithmeticFunction.liouville (a * n + b + h) : ℝ))
     hf (by omega) (by omega) hε' N hwin'
 
-/-! ## §3 — the non-inertness receipt K2′ (PROVED from B; math's P7 transcribed) -/
+/-! ## §3 — the receipts K2′ and K2″ (K2′ is math's P7, transcribed) -/
 
 /-- **⟦S-4 K2′⟧ (class A, PROVED from B).**  Every bound `M` is beaten by the band's `Hhi₀` at
 `A₀ := M`, by `M ≤ flatDesignBase M ≤ flatDesignBase A ≤ Hhi₀` (`nat_le_flatDesignBase` at
@@ -188,13 +188,13 @@ theorem band_Hhi_unbounded_g12b (a h : ℕ) (ha : 0 < a) (hh : 0 < h)
   exact le_trans hM (le_trans (flatDesignBase_mono hA0A) hfloor)
 
 /-- **⟦S-4 K2″⟧ (class A, PROVED from B) — THE EXPORT IS NOT INERT.**  For every `M` there is a band
-with `M ≤ Hhi₀`, at the one `ε = 1/(500·a·h)`, that carries every bound of B on its own data: so its
-roof `exp(31·Hhi₀/ε)/a` is unbounded along bands that are not empty (`y = x₀` is in each).
+with `M ≤ Hhi₀`, at the one `ε = 1/(500·a·h)`, that keeps B's floors on `x₀` and `ω₀` and its three
+ceilings: so its roof `exp(31·Hhi₀/ε)/a` is unbounded along bands that are not empty (`y = x₀`).
 
-Each bound is needed.  Without the value of `ε`, a large `ε` satisfies the last clause, since the
-sum is at most `log ω₀ + 1`; without the ceiling on `ω₀`, a large `ω₀` does; without the ceilings
-on `x₀`, one past the roof leaves no `y`.  This says that the bands climb, and nothing more
-about them than B does; it bears on no infinite set of scales by itself. -/
+What they refuse.  Without the value of `ε`, a large `ε` satisfies the last clause, since the sum is
+at most `log ω₀ + 1`; without the ceiling on `ω₀`, a large `ω₀` does; without `8 ≤ ω₀`, `ω₀ = 1`
+does (no term); without both ceilings on `x₀`, one past the roof leaves no `y`.  This says that the
+bands climb, and nothing more about them than B does; it bears on no infinite set of scales. -/
 theorem band_roof_unbounded_g12b (a h : ℕ) (ha : 0 < a) (hh : 0 < h)
     (hah9 : Real.log ((a * h : ℕ) : ℝ) ≤ 9) (ha2310 : a ≤ 2310) (M : ℕ) :
     ∃ ε : ℚ, ε = 1 / (500 * ((a * h : ℕ) : ℚ)) ∧
