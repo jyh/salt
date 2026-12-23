@@ -253,13 +253,12 @@ open Salt.Tactic in
   Salt.SW.psi1AP_main_bound
   Salt.SW.siegelWalfisz_holds Salt.SW.bounded_gaps_unconditional
   Salt.SW.zeta_box_divisor_le Salt.SW.zeta_box_count_half Salt.SW.psi_BV Salt.SW.hasLevel_half
-  Salt.SW.psi_BV_at_one Salt.SW.hasLevel_half_at_one
   Salt.SW.Zc_sphere_bound_wide
   Salt.SW.zeta_analyticOrderAt_one_sub Salt.SW.zeta_zero_one_sub_iff
   Salt.SW.zeta_fe_factor_ne_zero Salt.SW.zeta_box_count_full
   Salt.SW.zeta_log_bound Salt.SW.tail_psum_le
   Salt.SW.zeta_full_box_count Salt.SW.zeta_local_density
-  Salt.SW.zeta_local_density_card
+  Salt.SW.zeta_local_density_card Salt.SW.psi_BV_at_one Salt.SW.hasLevel_half_at_one
   Salt.SW.zeta_norm_le_zc Salt.SW.zeta_real_upper
   Salt.SW.zeta_anchor Salt.SW.zeta_deriv_bound
   Salt.SW.zeta_lower_shallow
