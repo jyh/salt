@@ -285,3 +285,27 @@ docstring-only commit of 2026-12-09 marks each of the six as a lower estimate an
 `docs/exploration/cmu-hunt-0802.md:5` and :45, `summit-dossier-0802.md:97` and :108 and `docs/blueprints/flags.md:18847`
 and :19851 state the figure, and `flags.md:18847` and :19255 its root 35 439; they are left as written. Not affected:
 the hypothesis's statement, the numeral 40, the window that replaced it, and every Lean name.)
+
+**W11. :869–930, Theorem thm:pearl, part (d), and its introduction form at :248–264; :1123–1167, Theorem
+thm:pearl-recut; :1345–1390, Corollary cor:v6**. The three statements bind their constants themselves and then assume
+bounds on them:
+```text
+there exist [...] $K_s$ [...] with [...] $0 < K_s$ [...] such that, under [...] $e^{-100} \le K_s$, [...]
+```
+
+Corrected: cite this in place of the three.
+```text
+For every $A_0$ there are a rational $\varepsilon$ with $\tfrac1{500} \le \varepsilon \le \tfrac12$, an $A \ge A_0$ and a
+Chowla regime $R$ with margin $\varepsilon$ and $R.H_- = \mathrm{flatDesignBase}(A)$ such that
+$\bigl|\sum_{x/\omega < n \le x} \lambda(n)\lambda(n+1)/n\bigr| \le \varepsilon\log\omega$ at $R$'s data.
+```
+
+(Read 2026-12-18 at salt main `6aeaa349`. **What is proved:** `logChowla2_v7_rated` (`Salt/MR/V7Rated.lean:896`,
+2026-08-30), the statement above, with no hypothesis and no rider. It postdates the manuscript's text and is built by the
+same construction, with every rider discharged inside. **What the three printed statements do not carry:** $K_s$ is
+chosen by the statement, and only $0 < K_s$ is said of it. A choice $K_s < e^{-100}$ makes the rider false, so everything
+after it holds whatever it says; the two theorems' band-lane hypotheses are not needed either. All three are true, and
+their proofs build, under the riders, the regime they describe, but a reader who has only the statement cannot recover
+it. The same holds of the steps of §sec:chain that end in a rider on $K_s$, and of the abstract's account of the second
+theorem. §sec:limit's discussion of the riders' truth is about the constants of the proof, which the statements do not
+name. Not affected: the toll theorems of §sec:toll, and every Lean name.)

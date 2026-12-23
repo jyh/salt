@@ -35,6 +35,8 @@ constant is chosen after their variables; `scripts/check_free_constants.py` read
 file current, and its baseline reader is IMPORTED here, never forked. A declaration whose `path::name` is a line
 of a class in FREE_MARKS (data) carries a suffix on its KIND cell wherever it has a result row, and the page
 lists every such line. DISPLAY ONLY: KIND stays item 1's in every count, and no status reads the mark.
+THE FREE-RIDER MARK (O114): the same suffix on the KIND cell for a line of `scripts/free_riders_baseline.tsv` (class
+`free`, a choice of the statement's own constants proves it); item 1 holds its marks and reader. That file is the list of them.
 
 Usage:
   python3 scripts/methods_catalogue.py              write docs/METHODS-CATALOGUE.md + docs/methods-catalogue.tsv
@@ -528,13 +530,15 @@ def hypothesis_status(decls, props, audited, kinds, hyps):
 # ---------------------------------------------------------------- FREE-CONSTANT MARK (O114)
 # The marked classes, the matcher and the baseline readers are item 1's (results_catalogue): one matcher for
 # both pages, imported and not forked. Here the suffix goes on a result's KIND cell.
-FREE_MARKS, FREE_SEP = rc.FREE_MARKS, rc.FREE_SEP
+FREE_MARKS, RIDER_MARKS, FREE_SEP = rc.FREE_MARKS, rc.RIDER_MARKS, rc.FREE_SEP
 free_marks, baseline_rows = rc.free_marks, rc.baseline_rows
+RIDERS = rc.fr.BASELINE
 
 
 def kind_cell(r) -> str:
-    """Item 1's KIND, with the free-constant suffix when the baseline lists the result under a marked class."""
-    return r["kind"] + (FREE_SEP + FREE_MARKS[r["free"]] if r.get("free") else "")
+    """Item 1's KIND, with the suffix of each baseline that lists the result under a marked class."""
+    return (r["kind"] + (FREE_SEP + FREE_MARKS[r["free"]] if r.get("free") else "")
+            + (FREE_SEP + RIDER_MARKS[r["rider"]] if r.get("rider") else ""))
 
 
 # ---------------------------------------------------------------- deliverable B
@@ -607,8 +611,8 @@ def propagate(names, succ, fam, audited_idx):
 
 
 # ---------------------------------------------------------------- the build
-def build(files: dict, ledgers: list, families=None, baseline=None):
-    """`baseline`: check_free_constants.load_baseline's rows (None: nothing is marked)."""
+def build(files: dict, ledgers: list, families=None, baseline=None, riders=None):
+    """`baseline`, `riders`: the rows of the free-constant and the free-rider baseline (None: nothing is marked)."""
     global FAMILIES
     saved = FAMILIES
     if families is not None: FAMILIES = families
@@ -616,6 +620,7 @@ def build(files: dict, ledgers: list, families=None, baseline=None):
         decls, props, audited, kinds, hyps = load_corpus(files, ledgers)
         status, producers, condp, hang, witness, frame = hypothesis_status(decls, props, audited, kinds, hyps)
         free, free_unmatched = free_marks(decls, baseline or {})
+        rider, rider_unmatched = free_marks(decls, riders or {}, RIDER_MARKS, RIDERS)
         names, idx, succ = build_graph(decls)
         fam = [family_of(decls[nm]) for nm in names]
         aud_list = sorted(audited)
@@ -626,7 +631,7 @@ def build(files: dict, ledgers: list, families=None, baseline=None):
             v = idx[a]
             dfam = 0
             for w in succ[v]: dfam |= famask[w]
-            results[a] = dict(kind=kinds[a], free=free.get(a), path=decls[a].path, line=decls[a].line,
+            results[a] = dict(kind=kinds[a], free=free.get(a), rider=rider.get(a), path=decls[a].path, line=decls[a].line,
                               refs=[names[w] for w in succ[v]], own=famask[v], direct=dfam,
                               trans=reach[v], indeg=bin(anc[v]).count("1"))
         nfam = len(FAMILIES)
@@ -650,7 +655,9 @@ def build(files: dict, ledgers: list, families=None, baseline=None):
         return dict(decls=decls, props=props, status=status, frame=frame, producers=producers, condp=condp, hang=hang, witness=witness,
                     results=results, fstats=fstats, receipt=receipt, audited=audited, families=list(FAMILIES),
                     free=free, free_unmatched=free_unmatched,
-                    free_lines=sum(1 for r in (baseline or {}).values() if r[1] in FREE_MARKS))
+                    free_lines=sum(1 for r in (baseline or {}).values() if r[1] in FREE_MARKS),
+                    rider=rider, rider_unmatched=rider_unmatched,
+                    rider_lines=sum(1 for r in (riders or {}).values() if r[1] in RIDER_MARKS))
     finally:
         FAMILIES = saved
 
@@ -694,6 +701,14 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
              % (fc.BASELINE, B["free_lines"], ", ".join("`%s`" % c for c in FREE_MARKS), len(fm), len(f_un), len(f_res),
                 ", ".join("%s %d" % (k, sum(1 for a in f_res if res[a]["kind"] == k)) for k in rc.KINDS
                           if any(res[a]["kind"] == k for a in f_res)) or "none", len(f_prod)))
+    L.append("")
+    r_res = [res[a] for a in res if res[a]["rider"]]
+    L.append("Free-rider baseline (`%s`, O114): %d lines of a marked class (%s) · declarations matched: %d · lines "
+             "matching no indexed declaration: %d · audited results carrying the mark: %d (%s) · marked names in a "
+             "producers list: %d."
+             % (RIDERS, B["rider_lines"], ", ".join("`%s`" % c for c in RIDER_MARKS), len(B["rider"]),
+                len(B["rider_unmatched"]), len(r_res), rc.by_kind(r_res),
+                len({n for ps in prod.values() for n, _ in ps if n in B["rider"]})))
     L.append("")
     L.append("## Hypothesis status (Deliverable A)")
     L.append("")
@@ -781,6 +796,12 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
              % (FREE_SEP, FREE_MARKS["free"], fc.BASELINE,
                 ", ".join("`%s`: `%s%s`" % (c, FREE_SEP, s) for c, s in FREE_MARKS.items()),
                 ", ".join("`%s`" % c for c in fc.CLASSES if c not in FREE_MARKS)))
+    L.append("- **A `%s%s` suffix on a KIND is the same kind of mark, from `%s`** (%s): class `free`, a choice "
+             "of the statement's own constants proves it; class `unread`, it has a shape that can allow this and no "
+             "reader has read it. Item 1's LIMITS say what that does and does not mean. DISPLAY ONLY, as above. This page has no section "
+             "for these lines: that file lists them, and for the class `free` it cites the lemma beside each."
+             % (FREE_SEP, RIDER_MARKS["free"], RIDERS,
+                ", ".join("`%s`: `%s%s`" % (c, FREE_SEP, s) for c, s in RIDER_MARKS.items())))
     L.append("- **Per-result rows on this page are CAPPED at %d** (the most depended-upon audited results); every "
              "audited result is in `%s` (direct references listed up to %d per row, the count always full)."
              % (RESULT_ROW_CAP, TSV, REF_CAP_TSV))
@@ -907,7 +928,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("## Free-constant statements — O114's baseline, the marked classes (%d)" % len(fm))
     L.append("")
     L.append("Every declaration that a line of `%s` of a marked class names, by path and name. Each is a theorem whose "
-             "real constant is chosen after its variables (class `free`), or one the nested rule lists and no person "
+             "real constant is chosen after its variables (class `free`), or one the nested rule lists and no reader "
              "has read yet (class `unread`). Read the statement before citing one as a bound." % fc.BASELINE)
     L.append("")
     L.append("**A baseline line's constant is chosen per point, so it is not a uniform estimate.** Its `∃` stands "
@@ -948,8 +969,9 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     T = ["# GENERATED by `%s` — base %s · digest %s. record=hyp: status/hang/producers (!g = GUARDED; status GUARDED = "
          "every producer is, so NOT proved as stated); "
          "record=result: methods; a result's kind ends in %s when %s lists it (O114: its constant is chosen after "
-         "its variables). Family codes: %s" % (COMMAND, base, digest,
-                                             " or ".join("`%s%s`" % (FREE_SEP, s) for s in FREE_MARKS.values()), fc.BASELINE,
+         "its variables), and in %s when %s does (O114: a choice of its own constants proves it, or `unread`). Family codes: %s"
+         % (COMMAND, base, digest, " or ".join("`%s%s`" % (FREE_SEP, s) for s in FREE_MARKS.values()), fc.BASELINE,
+                                             " or ".join("`%s%s`" % (FREE_SEP, s) for s in RIDER_MARKS.values()), RIDERS,
                                              " · ".join("F%02d=%s" % (i + 1, f) for i, (f, _) in enumerate(families))),
          "record\tname\tstatus_or_kind\tfile:line\thang_or_indeg\tproducers_or_refcount\town\tdirect_families"
          "\ttransitive_families\trefs"]
@@ -969,7 +991,8 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
 
 def generate():
     files, ledgers, digest = rc.load_repo()
-    B = build(files, ledgers, baseline=rc.load_free_baseline("methods_catalogue"))
+    B = build(files, ledgers, baseline=rc.load_free_baseline("methods_catalogue"),
+              riders=rc.load_rider_baseline("methods_catalogue"))
     base = rc.git("log", "-1", "--abbrev=8", "--format=%h", "--", "Salt") or "unknown"
     page, tsv = render(B, base, digest)
     return page, tsv, B
@@ -1099,6 +1122,13 @@ end Salt.Fx
         "Salt/Fx/Main.lean::free_o\tlast\tpositivity",
         "Salt/Fx/Main.lean::free_u\tlast\tfree",
         "Salt/Fx/Gone.lean::free_gone\tlast\tfree")),
+    # and its free-rider baseline: a marked line beside the other mark, one alone, a class that is not marked
+    RIDERS: "".join(ln + "\n" for ln in (
+        "# kernel: Salt/Fx/W.lean::free_c_isFree",
+        "Salt/Fx/Main.lean::free_c\trider\tfree",
+        "Salt/Fx/Main.lean::top_b\torder\tunread",
+        "# read: the constant alone does not satisfy it",
+        "Salt/Fx/Main.lean::top_a\trider\tordinary")),
 }
 EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HPt": "DISCHARGED",
                  # a top-level ↔ / if / ∨ produces nothing (OPEN); `=` binds tighter than ∧ (DISCHARGED)
@@ -1132,28 +1162,33 @@ EXPECT_GRAPH = {  # name -> (direct family mask, transitive family mask, transit
 EXPECT_FREE = {"Salt.Fx.free_c": "free", "Salt.Fx.free_k": "free", "Salt.Fx.free_n": "unread", "Salt.Fx.free_u": "free"}
 EXPECT_FREE_UNMATCHED = ["Salt/Fx/Gone.lean::free_gone"]
 EXPECT_KIND_CELL = {  # the TSV's kind cell; None = no result row (not audited)
-    "Salt.Fx.free_c": "no-hypothesis-found·free-constant", "Salt.Fx.free_k": "conditional·free-constant",
+    "Salt.Fx.free_c": "no-hypothesis-found·free-constant·free-rider", "Salt.Fx.free_k": "conditional·free-constant",
+    "Salt.Fx.top_b": "no-hypothesis-found·free-rider-unread",
     "Salt.Fx.free_n": "no-hypothesis-found·free-constant-unread", "Salt.Fx.free_o": "no-hypothesis-found",
     "Salt.LS.free_c": "no-hypothesis-found", "Salt.Fx.free_u": None, "Salt.Fx.top_a": "no-hypothesis-found"}
 EXPECT_FREE_PAGE = [
     "## Free-constant statements — O114's baseline, the marked classes (4)",
-    "| `Salt.Fx.free_c` | free | no-hypothesis-found·free-constant | 0 | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_c` | free | no-hypothesis-found·free-constant·free-rider | 0 | Salt/Fx/Main.lean:",
     "| `Salt.Fx.free_k` | free | conditional·free-constant | 0 | Salt/Fx/Main.lean:",
     "| `Salt.Fx.free_n` | unread | no-hypothesis-found·free-constant-unread | 0 | Salt/Fx/Main.lean:",
     "| `Salt.Fx.free_u` | free | — (not an audited result) | — | Salt/Fx/Main.lean:",
     "match NO indexed declaration (1; this catalogue indexes `Salt/` only): `Salt/Fx/Gone.lean::free_gone`.",
     "5 lines of a marked class (`free`, `unread`) · declarations matched: 4 · lines matching no indexed declaration: 1 · "
     "audited results carrying the mark: 3 (no-hypothesis-found 2, conditional 1) · marked names in a producers list: 0.",
-    "| `Salt.Fx.free_c` | no-hypothesis-found·free-constant | 0 | 0 |",       # the audited-results table carries it too
+    "| `Salt.Fx.free_c` | no-hypothesis-found·free-constant·free-rider | 0 | 0 |",   # the audited-results table carries both
+    "Free-rider baseline (`%s`, O114): 2 lines of a marked class (`free`, `unread`) · declarations matched: 2 · lines "
+    "matching no indexed declaration: 0 · audited results carrying the mark: 2 (no-hypothesis-found 2) · marked names in a "
+    "producers list: 0." % RIDERS,
 ]
 
 
 def check_fixture(fx, families=None) -> list:
     fx = dict(fx)
     rows, bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    ride, rbad = baseline_rows(fx.pop(RIDERS, ""), RIDERS, rc.parse_riders)
     ledgers = sorted(p for p in fx if p.endswith("All.lean"))
-    B = build(fx, ledgers, families, rows)
-    errs = ["baseline line %d: %s" % b for b in bad]
+    B = build(fx, ledgers, families, rows, ride)
+    errs = ["baseline line %d: %s" % b for b in bad + rbad]
     if B["free"] != EXPECT_FREE: errs.append("free marks %s" % sorted(B["free"].items()))
     if B["free_unmatched"] != EXPECT_FREE_UNMATCHED: errs.append("free unmatched %s" % B["free_unmatched"])
     page, tsv = render(B, "fixture", "fixture")
@@ -1303,6 +1338,10 @@ MUTANTS = [
      "free_k (h : HNested) (n : ℕ)", "free_k (n : ℕ)", None),
     ("FREE not audited: the unaudited theorem gains a ledger line", "Salt/Fx/All.lean",
      "Salt.Fx.free_o Salt.LS.free_c", "Salt.Fx.free_o Salt.LS.free_c Salt.Fx.free_u", None),
+    ("RIDER mark: a marked line removed from the baseline", RIDERS, "Salt/Fx/Main.lean::top_b\torder\tunread\n", "", None),
+    ("RIDER classes: the `ordinary` line made `unread`", RIDERS, "top_a\trider\tordinary", "top_a\trider\tunread", None),
+    ("RIDER beside FREE: free_c's rider line removed", RIDERS,
+     "# kernel: Salt/Fx/W.lean::free_c_isFree\nSalt/Fx/Main.lean::free_c\trider\tfree\n", "", None),
 ]
 
 
@@ -1325,7 +1364,9 @@ def self_test() -> int:
     # this generator's own main on a twin of a marked key: rc 2 by the refusal (results_catalogue's fixture)
     main_ok, why = rc.main_refuses_twin(main, rc, "methods_catalogue")
     print("main arm (--check on a twin): %s" % ("ok" if main_ok else "FAIL (%s)" % why))
-    return 0 if killed == len(MUTANTS) and main_ok else 1
+    ride_ok, why = rc.main_refuses_twin(main, rc, "methods_catalogue", RIDERS)
+    print("main arm (--check on a twin of a rider line): %s" % ("ok" if ride_ok else "FAIL (%s)" % why))
+    return 0 if killed == len(MUTANTS) and main_ok and ride_ok else 1
 
 
 def main(argv):
