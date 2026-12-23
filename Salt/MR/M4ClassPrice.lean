@@ -226,7 +226,7 @@ refutation collapsed it: **one** dilation already lands a coprime class, because
 single step, and the dilated frequency `d₀·0 = 0` needs no second split.  So the recursion
 has depth `1` and is a plain `by_cases`. -/
 
-/-- **THE NON-COPRIME BRANCH AT THE LEVER** — `norm_sum_windowClass_memS_dilate` (:256). -/
+/-- **THE NON-COPRIME BRANCH AT THE LEVER** — `norm_sum_windowClass_memS_dilate` (:258). -/
 theorem norm_sum_windowClass_memS_dilate_gk (K : ℕ) {M J q r H n : ℕ} {W : ℝ} (hM : 1 ≤ M)
     (hq : 0 < q) (hqW : (q : ℝ) ≤ W)
     (hW : W < ((calP (Adoor M) (s13GK K M) 1 : ℕ) : ℝ)) :
@@ -769,7 +769,7 @@ theorem m4_gradeGate_direct_of_sq {R : ChowlaRegime} {C δ : ℝ} {Braw : ℕ �
         Real.sqrt_le_sqrt (hdel H hlo hhi)
     _ = mrtDeliveredGrade (C / 2) H := Real.sqrt_sq hG0
 
-/-- **⟦U3, SPLIT⟧ `m4_gradeGate_direct_split`** — the twin of `m4_gradeGate_direct` (:736) at
+/-- **⟦U3, SPLIT⟧ `m4_gradeGate_direct_split`** — the twin of `m4_gradeGate_direct` (:731) at
 the head's constant grade (second-road freeze v2, wave ①; the family's contract is
 `M4Exit` §7).  **This is the critical-path step of the split road**: it is the discharge every
 register above the block level routes its budget line through.
@@ -1032,7 +1032,7 @@ theorem m4_blockMeanSqSupQ_of_classPrice_gk (K : ℕ) {R : ChowlaRegime} {M k : 
   have hQB : (0 : ℝ) ≤ (q : ℝ) ^ 2 * B H ^ 2 := by positivity
   exact mul_le_mul_of_nonneg_right hc hQB
 
-/-- **THE RE-CUT ROW INPUT AT THE LEVER** — `M4RowMeanSqUnphased` (:895). -/
+/-- **THE RE-CUT ROW INPUT AT THE LEVER** — `M4RowMeanSqUnphased` (:890). -/
 def M4RowMeanSqUnphased_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (MS : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ i < k,
     1 / (doorLadder R.x H (i + 1) : ℝ)
@@ -1043,7 +1043,7 @@ def M4RowMeanSqUnphased_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (MS : ℕ �
                       (doorLadder R.x H (i + 1) : ℝ)) y (H : ℝ)‖ ^ 2)
       ≤ MS H
 
-/-- **THE ORDER PIN AT THE LEVER** — `m4_rowMeanSqUnphased_eq_phased_zero` (:915). -/
+/-- **THE ORDER PIN AT THE LEVER** — `m4_rowMeanSqUnphased_eq_phased_zero` (:910). -/
 theorem m4_rowMeanSqUnphased_eq_phased_zero_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ)
     (MS : ℕ → ℝ) :
     M4RowMeanSqUnphased_gk K R M k MS
@@ -1058,7 +1058,7 @@ theorem m4_rowMeanSqUnphased_eq_phased_zero_gk (K : ℕ) (R : ChowlaRegime) (M k
   rw [doorCoeffPhase_zero]
   rfl
 
-/-- **THE COMPOSE'S SHAPE AT THE LEVER** — `m4_sievedDoorSq_of_classPrice` (:940), with the
+/-- **THE COMPOSE'S SHAPE AT THE LEVER** — `m4_sievedDoorSq_of_classPrice` (:935), with the
 sub-window binder α-renamed `K ↦ Kw`. -/
 theorem m4_sievedDoorSq_of_classPrice_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime} {M k : ℕ}
     {δ : ℝ} {B : ℕ → ℝ} {Braw : ℕ → ℝ}

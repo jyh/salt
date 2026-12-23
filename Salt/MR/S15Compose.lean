@@ -2636,7 +2636,7 @@ theorem logChowla2_conditional_sharp2_gk :
 
 /-! ### §GK.10-PINNED — ⟦REF-REPAIR (b)⟧ THE SAME COMPOSE ON THE PINNED CAPSTONE
 
-`logChowla2_conditional_sharp2_atK_gk` (:2568) with its capstone call redirected to
+`logChowla2_conditional_sharp2_atK_gk` (:2545) with its capstone call redirected to
 `S12ConstCompose.logChowla2_capstone_final_const'_graded_gk_pinned` — the twin that consumes
 `HloExportMR.m4_second_road_L2_hloCap_pinned_gk`.  The proof is BYTE-IDENTICAL; the statement
 gains the three EPSPIN conjuncts at the end of its `∃`-prefix, where the witness page turns

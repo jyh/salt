@@ -1,13 +1,15 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `4fe0864c` · source digest `5e46af23a21420dd` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `ba7f2d84` · source digest `276acdfd3434f55c` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
 Declarations indexed: 24790 · with a proof/definition body: 24790 · direct corpus references (edges): 91340 · audited results: 9199 · corpus Prop-valued names: 704.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited results carrying the mark: 46 (no-hypothesis-found 39, conditional 7) · marked names in a producers list: 0.
+
+Free-rider baseline (`scripts/free_riders_baseline.tsv`, O114): 98 lines of a marked class (`free`, `unread`) · declarations matched: 98 · lines matching no indexed declaration: 0 · audited results carrying the mark: 79 (no-hypothesis-found 13, conditional 66) · marked names in a producers list: 0.
 
 ## Hypothesis status (Deliverable A)
 
@@ -43,6 +45,7 @@ FRAME overlap (the FRAME rule is evaluated on EVERY corpus Prop, status-blind; p
 - **References are TOKENS in the proof body** that resolve in item 1's name index with item 1's namespace/`open` resolution. Dot/field notation (`h.foo`, `(x).bar`), notation, `simp` sets named by attribute, instance resolution and elaboration-time references are INVISIBLE; a local variable that shares a corpus declaration's name is a FALSE edge. mathlib is outside the graph.
 - **Transitive closure is STRICT** (a result's own family is reported separately as `own`) and within the corpus only. The family map is a CHOICE (below); a declaration may sit in several families or none. Transitive in-degree = number of AUDITED results whose strict closure contains the declaration.
 - **A `·free-constant` suffix on a KIND is O114's baseline, read as data, not this parser's reading.** A result whose path and written name are a line of `scripts/free_constants_baseline.tsv` carries the suffix of its class (`free`: `·free-constant`, `unread`: `·free-constant-unread`): its real constant is chosen after its variables, so a KIND of `no-hypothesis-found` says that no hypothesis bundle was found and does NOT say its bound has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's other classes (`positivity`, `probe`, `ordinary`) are not marked. The mark is DISPLAY ONLY: every count on this page uses item 1's KIND (Families × KIND counts a marked `no-hypothesis-found` result as such), and no status reads it; the Receipt prints how many marked names stand in a producers list. A line is matched by path AND name, so a name declared twice in one file (two namespaces) is marked at both. A baselined theorem that is not an audited result has no result row; the section `Free-constant statements` lists every marked line, audited or not.
+- **A `·free-rider` suffix on a KIND is the same kind of mark, from `scripts/free_riders_baseline.tsv`** (`free`: `·free-rider`, `unread`: `·free-rider-unread`): class `free`, a choice of the statement's own constants proves it; class `unread`, it has a shape that can allow this and no reader has read it. Item 1's LIMITS say what that does and does not mean. DISPLAY ONLY, as above. This page has no section for these lines: that file lists them, and for the class `free` it cites the lemma beside each.
 - **Per-result rows on this page are CAPPED at 300** (the most depended-upon audited results); every audited result is in `docs/methods-catalogue.tsv` (direct references listed up to 8 per row, the count always full).
 
 <details><summary>STRUCTURAL rule (data in the script)</summary>
@@ -1205,7 +1208,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 
 ## Free-constant statements — O114's baseline, the marked classes (71)
 
-Every declaration that a line of `scripts/free_constants_baseline.tsv` of a marked class names, by path and name. Each is a theorem whose real constant is chosen after its variables (class `free`), or one the nested rule lists and no person has read yet (class `unread`). Read the statement before citing one as a bound.
+Every declaration that a line of `scripts/free_constants_baseline.tsv` of a marked class names, by path and name. Each is a theorem whose real constant is chosen after its variables (class `free`), or one the nested rule lists and no reader has read yet (class `unread`). Read the statement before citing one as a bound.
 
 **A baseline line's constant is chosen per point, so it is not a uniform estimate.** Its `∃` stands after the statement's variables, so the witness may be a different number at every point, whatever the name or the docstring says. Read by elaborated type at main 2d50a299 (O114), 87 of the 90 lines are per point (one of them, `hbEulerLog_tendsto`, is a limit, so its witness is determined at each point rather than free); the other three are `last` lines of class `ordinary` whose `∃` mentions none of the variables before it: the two in `Salt/MR/FlatDoorStandoff.lean` and `not_fulcrum_siegelFree_SW`. A per-point statement cannot be consumed as one bound with one constant for every point. A proof that needs one constant takes it from a statement that puts the constant outside the variables or takes it as a hypothesis: the Chen count does this with `Salt.Chen.count_bound_uniformK` (`Salt/Chen/CountAtOp3.lean`), not with `tripleSum_le_weighted_pairSum` or its sharp twin.
 
@@ -1216,18 +1219,18 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.Chen.tripleSum_le_weighted_pairSum` | free | no-hypothesis-found·free-constant | 0 | Salt/Chen/WeightedCount.lean:324 |
 | `Salt.Chen.tripleSum_le_weighted_pairSum'` | free | no-hypothesis-found·free-constant | 2 | Salt/Chen/CountFinal.lean:177 |
 | `Salt.Chen.triple_count_le` | free | no-hypothesis-found·free-constant | 0 | Salt/Chen/TripleCount.lean:521 |
-| `Salt.Chen.twinA1_hBV` | free | no-hypothesis-found·free-constant | 0 | Salt/Chen/BVSum.lean:322 |
-| `Salt.Chen.twinA1_hBV_W` | free | no-hypothesis-found·free-constant | 0 | Salt/Chen/TwinA1W.lean:637 |
-| `Salt.Chen.twinA2_hBVagg_W` | free | no-hypothesis-found·free-constant | 0 | Salt/Chen/TwinA2W.lean:714 |
-| `Salt.Goldbach.goldA2_hBVagg_W` | free | no-hypothesis-found·free-constant | 0 | Salt/Goldbach/A2W.lean:417 |
-| `Salt.Goldbach.goldBVSum` | free | no-hypothesis-found·free-constant | 0 | Salt/Goldbach/A1.lean:318 |
-| `Salt.Goldbach.goldBVSum_W` | free | no-hypothesis-found·free-constant | 0 | Salt/Goldbach/A1W.lean:365 |
+| `Salt.Chen.twinA1_hBV` | free | no-hypothesis-found·free-constant·free-rider | 0 | Salt/Chen/BVSum.lean:322 |
+| `Salt.Chen.twinA1_hBV_W` | free | no-hypothesis-found·free-constant·free-rider | 0 | Salt/Chen/TwinA1W.lean:637 |
+| `Salt.Chen.twinA2_hBVagg_W` | free | no-hypothesis-found·free-constant·free-rider | 0 | Salt/Chen/TwinA2W.lean:714 |
+| `Salt.Goldbach.goldA2_hBVagg_W` | free | no-hypothesis-found·free-constant·free-rider | 0 | Salt/Goldbach/A2W.lean:417 |
+| `Salt.Goldbach.goldBVSum` | free | no-hypothesis-found·free-constant·free-rider | 0 | Salt/Goldbach/A1.lean:318 |
+| `Salt.Goldbach.goldBVSum_W` | free | no-hypothesis-found·free-constant·free-rider | 0 | Salt/Goldbach/A1W.lean:365 |
 | `Salt.Goldbach.goldTripleSum_le_cbar_final` | free | no-hypothesis-found·free-constant | 0 | Salt/Goldbach/CountFinal.lean:152 |
 | `Salt.HB.S2_sub_S3_honestWindow` | free | no-hypothesis-found·free-constant | 0 | Salt/HB/StarWindow.lean:432 |
 | `Salt.HB.S2_sub_S3_window` | free | — (not an audited result) | — | Salt/HB/StarWindow.lean:393 |
 | `Salt.HB.hstar_honestWindow` | free | — (not an audited result) | — | Salt/HB/StarWindow.lean:422 |
 | `Salt.HB.hstar_window` | free | no-hypothesis-found·free-constant | 1 | Salt/HB/StarWindow.lean:288 |
-| `Salt.HB.psiDefect_norm_le_rangeA` | free | no-hypothesis-found·free-constant | 0 | Salt/HB/Lemma7EF.lean:760 |
+| `Salt.HB.psiDefect_norm_le_rangeA` | free | no-hypothesis-found·free-constant·free-rider-unread | 0 | Salt/HB/Lemma7EF.lean:760 |
 | `Salt.MR.T1_head_supplied_joint` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/HExit.lean:1426 |
 | `Salt.MR.T1_head_wire` | free | no-hypothesis-found·free-constant | 1 | Salt/MR/HExit.lean:899 |
 | `Salt.MR.crossKer_grade_decayed` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/HeadGrade.lean:2202 |
@@ -1258,12 +1261,12 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.MR.prop21_unconditional_final` | free | no-hypothesis-found·free-constant | 3 | Salt/MR/HExit.lean:624 |
 | `Salt.MR.rampSliverMass_bound_unconditional` | free | no-hypothesis-found·free-constant | 4 | Salt/MR/ShortIntervalPsi.lean:606 |
 | `Salt.MR.ramp_sliver_bound` | free | no-hypothesis-found·free-constant | 5 | Salt/MR/RampSliver.lean:138 |
-| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling` | free | conditional·free-constant | 2 | Salt/MR/S13CapGateLinearLH.lean:3234 |
-| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0` | free | conditional·free-constant | 1 | Salt/MR/S16ComposeLH.lean:2298 |
-| `Salt.MR.s15_crossing_supplied_L_gk` | free | conditional·free-constant | 5 | Salt/MR/S16FlatFinal.lean:67 |
-| `Salt.MR.s15_crossing_supplied_L_gk_ceiling` | free | conditional·free-constant | 2 | Salt/MR/S16Compose.lean:1068 |
-| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0` | free | conditional·free-constant | 4 | Salt/MR/S16ComposeV4.lean:724 |
-| `Salt.MR.s15_crossing_supplied_L_gk_of_standoff` | free | conditional·free-constant | 2 | Salt/MR/V6SiegelFree.lean:2267 |
+| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling` | free | conditional·free-constant·free-rider | 2 | Salt/MR/S13CapGateLinearLH.lean:3234 |
+| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0` | free | conditional·free-constant·free-rider | 1 | Salt/MR/S16ComposeLH.lean:2298 |
+| `Salt.MR.s15_crossing_supplied_L_gk` | free | conditional·free-constant·free-rider | 5 | Salt/MR/S16FlatFinal.lean:67 |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling` | free | conditional·free-constant·free-rider | 2 | Salt/MR/S16Compose.lean:1068 |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0` | free | conditional·free-constant·free-rider | 4 | Salt/MR/S16ComposeV4.lean:724 |
+| `Salt.MR.s15_crossing_supplied_L_gk_of_standoff` | free | conditional·free-constant·free-rider | 2 | Salt/MR/V6SiegelFree.lean:2267 |
 | `Salt.MR.s15_crossing_supplied_bounded_gk` | free | — (not an audited result) | — | Salt/MR/S16Budget.lean:1362 |
 | `Salt.MR.s15_crossing_supplied_gk` | free | — (not an audited result) | — | Salt/MR/S16Budget.lean:687 |
 | `Salt.MR.s15_crossing_supplied_wide_gk` | free | — (not an audited result) | — | Salt/MR/S16Budget.lean:2268 |

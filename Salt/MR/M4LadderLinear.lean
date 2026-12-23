@@ -1660,7 +1660,7 @@ structure M4DoorGates_L (Cg : ℝ) (R : ChowlaRegime) (M k : ℕ) (δ : ℝ) : P
     SieveBlockGate (AdoorL M) (3072 * M) M 2 (doorLadder R.x H (i + 1))
 
 /-! ### `M4Close` :838 — `M4SievedDoorSq_gk` -/
-/-- **THE M4-7 SOCKET AT THE LEVER** — `M4SievedDoorSq_L` (:1774) at `G := s13GK K M`.  The
+/-- **THE M4-7 SOCKET AT THE LEVER** — `M4SievedDoorSq_L` (:1625) at `G := s13GK K M`.  The
 sieve set moves with `K`; the shape does not. -/
 def M4SievedDoorSq_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Braw : ℕ → ℝ) : Prop :=
   M4BandTransport →
@@ -1672,7 +1672,7 @@ def M4SievedDoorSq_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Braw : ℕ → �
           ≤ Braw H * (H : ℝ) ^ 2
 
 /-! ### `M4Close` :862 — `M4DoorGates_gk` -/
-/-- **THE DOOR-DATA GATE BUNDLE AT THE LEVER** — `M4DoorGates_L` (:1792) with the per-block
+/-- **THE DOOR-DATA GATE BUNDLE AT THE LEVER** — `M4DoorGates_L` (:1643) with the per-block
 `SieveBlockGate` read at `G := s13GK K M`. -/
 structure M4DoorGates_L_gk (K : ℕ) (Cg : ℝ) (R : ChowlaRegime) (M k : ℕ) (δ : ℝ) : Prop where
   /-- the K-family's re-pin parameter is a genuine modulus -/
@@ -2169,7 +2169,7 @@ def doorSievedCoeff_L (M : ℕ) : ℕ → ℂ :=
   memSCoeff (calP (AdoorL M) (3072 * M)) (calQK (AdoorL M) (3072 * M) M) 2 liouvilleC
 
 /-! ### `M4BridgeCover` :567 — `doorSievedCoeff_gk` -/
-/-- **THE DOOR'S SIEVED DATUM AT THE LEVER** — `doorSievedCoeff_L` (:2468) at `G := s13GK K M`.
+/-- **THE DOOR'S SIEVED DATUM AT THE LEVER** — `doorSievedCoeff_L` (:2168) at `G := s13GK K M`.
 Byte-exactly the coefficient sequence inside `M4Close.M4SievedDoorSq_L_gk`. -/
 def doorSievedCoeff_L_gk (K M : ℕ) : ℕ → ℂ :=
   memSCoeff (calP (AdoorL M) (s13GK K M)) (calQK (AdoorL M) (s13GK K M) M) 2 liouvilleC
@@ -2198,7 +2198,7 @@ def M4SievedDoorSqSup_L (R : ChowlaRegime) (M : ℕ) (Braw : ℕ → ℝ) : Prop
           ≤ Braw H * (q : ℝ) ^ 2 * (H : ℝ) ^ 2
 
 /-! ### `M4BridgePhase` :517 — `M4SievedDoorSqSup_gk` -/
-/-- **THE SUB-WINDOW-UNIFORM SOCKET AT THE LEVER** — `M4SievedDoorSqSup_L` (:2491) at
+/-- **THE SUB-WINDOW-UNIFORM SOCKET AT THE LEVER** — `M4SievedDoorSqSup_L` (:2191) at
 `G := s13GK K M`. -/
 def M4SievedDoorSqSup_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Braw : ℕ → ℝ) : Prop :=
   M4BandTransport →
@@ -2742,7 +2742,7 @@ theorem norm_absWindowSum_dilCoeff_memS_door_L {M J d q q₀ r₀ H₀ n₀ : �
     norm_mul, liouvilleC_norm hd, one_mul]
 
 /-! ### `M4BridgeDilate` :703 — `door_gate_blocks_gk` -/
-/-- **The door gate at every block index, at the lever** — `door_gate_blocks_L` (:3133). -/
+/-- **The door gate at every block index, at the lever** — `door_gate_blocks_L` (:2683). -/
 theorem door_gate_blocks_L_gk (K : ℕ) {M J d q : ℕ} {W : ℝ} (hM : 1 ≤ M) (hdq : d ≤ q)
     (hqW : (q : ℝ) ≤ W) (hW : W < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ)) :
     ∀ j ∈ Finset.Icc 1 J, d < calP (AdoorL M) (s13GK K M) j := by
@@ -2752,7 +2752,7 @@ theorem door_gate_blocks_L_gk (K : ℕ) {M J d q : ℕ} {W : ℝ} (hM : 1 ≤ M)
   exact door_dilation_gate_calP_L (M := M) hdq hqW hW
 
 /-! ### `M4BridgeDilate` :712 — `dilCoeff_memS_door_gk` -/
-/-- **THE DILATED DATUM FACTORS, AT THE LEVER** — `dilCoeff_memS_door_L` (:3149). -/
+/-- **THE DILATED DATUM FACTORS, AT THE LEVER** — `dilCoeff_memS_door_L` (:2699). -/
 theorem dilCoeff_memS_door_L_gk (K : ℕ) {M J d q q₀ r₀ : ℕ} {W : ℝ} (hM : 1 ≤ M) (hd : d ≠ 0)
     (hdq : d ≤ q) (hqW : (q : ℝ) ≤ W)
     (hW : W < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ))
@@ -2769,7 +2769,7 @@ theorem dilCoeff_memS_door_L_gk (K : ℕ) {M J d q q₀ r₀ : ℕ} {W : ℝ} (h
 
 /-! ### `M4BridgeDilate` :727 — `absWindowSum_dilCoeff_memS_door_gk` -/
 /-- **The factorisation under the window sum, at the lever** —
-`absWindowSum_dilCoeff_memS_door_L` (:3165). -/
+`absWindowSum_dilCoeff_memS_door_L` (:2715). -/
 theorem absWindowSum_dilCoeff_memS_door_L_gk (K : ℕ) {M J d q q₀ r₀ H₀ n₀ : ℕ} {W : ℝ}
     (hM : 1 ≤ M) (hd : d ≠ 0) (hdq : d ≤ q) (hqW : (q : ℝ) ≤ W)
     (hW : W < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ)) (β : ℝ) :
@@ -2788,7 +2788,7 @@ theorem absWindowSum_dilCoeff_memS_door_L_gk (K : ℕ) {M J d q q₀ r₀ H₀ n
 
 /-! ### `M4BridgeDilate` :745 — `norm_absWindowSum_dilCoeff_memS_door_gk` -/
 /-- **The dilation is invisible to the modulus, at the lever** —
-`norm_absWindowSum_dilCoeff_memS_door_L` (:3184). -/
+`norm_absWindowSum_dilCoeff_memS_door_L` (:2734). -/
 theorem norm_absWindowSum_dilCoeff_memS_door_L_gk (K : ℕ) {M J d q q₀ r₀ H₀ n₀ : ℕ} {W : ℝ}
     (hM : 1 ≤ M) (hd : d ≠ 0) (hdq : d ≤ q) (hqW : (q : ℝ) ≤ W)
     (hW : W < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ)) (β : ℝ) :
@@ -2801,7 +2801,7 @@ theorem norm_absWindowSum_dilCoeff_memS_door_L_gk (K : ℕ) {M J d q q₀ r₀ H
 
 /-! ### `M4BridgeDilate` :757 — `m4_class_dilate_exit_gk` -/
 /-- **THE ROW'S EXIT AT THE LEVER — the per-class dilated statement** —
-`m4_class_dilate_exit_L` (:3293). -/
+`m4_class_dilate_exit_L` (:2843). -/
 theorem m4_class_dilate_exit_L_gk (K : ℕ) {M J q r H n : ℕ} {W : ℝ} (hM : 1 ≤ M) (hq : 0 < q)
     (hqW : (q : ℝ) ≤ W) (hW : W < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ)) (α : ℝ) :
     ‖classWindowSum (memSCoeff (calP (AdoorL M) (s13GK K M))
@@ -2857,7 +2857,7 @@ theorem m4_class_dilate_exit_L {M J q r H n : ℕ} {W : ℝ} (hM : 1 ≤ M) (hq 
   simpa only [s13GK_zero] using m4_class_dilate_exit_L_gk 0 hM hq hqW hW α
 
 /-! ### `M4ClassPrice` :229 — `norm_sum_windowClass_memS_dilate_gk` -/
-/-- **THE NON-COPRIME BRANCH AT THE LEVER** — `norm_sum_windowClass_memS_dilate_L` (:3340). -/
+/-- **THE NON-COPRIME BRANCH AT THE LEVER** — `norm_sum_windowClass_memS_dilate_L` (:2890). -/
 theorem norm_sum_windowClass_memS_dilate_L_gk (K : ℕ) {M J q r H n : ℕ} {W : ℝ} (hM : 1 ≤ M)
     (hq : 0 < q) (hqW : (q : ℝ) ≤ W)
     (hW : W < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ)) :
@@ -2899,7 +2899,7 @@ theorem norm_sum_windowClass_memS_dilate_L {M J q r H n : ℕ} {W : ℝ} (hM : 1
 
 /-! ### `M4ClassPrice` :268 — `m4_class_price_gk` -/
 
-/-- **THE PER-CLASS PRICE AT THE LEVER, both cases** — `m4_class_price_L` (:3394). -/
+/-- **THE PER-CLASS PRICE AT THE LEVER, both cases** — `m4_class_price_L` (:2944). -/
 theorem m4_class_price_L_gk (K : ℕ) {M J q r H n : ℕ} {W : ℝ} {B : ℝ} (hM : 1 ≤ M) (hq : 0 < q)
     (hqW : (q : ℝ) ≤ W) (hW : W < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ))
     (hcop : ∀ χ : DirichletCharacter ℂ q,

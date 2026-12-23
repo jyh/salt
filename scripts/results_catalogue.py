@@ -31,6 +31,10 @@ ledgers `Salt/*/All.lean` -- resolves each to its declaration site, and classifi
   `unproved-premise` (it is a theorem elsewhere, and no proof in this corpus supplies it). A READER's
   list, not this parser's: each line holds a hash of the statement that was read, and a statement that
   has moved since, or a line that names no declaration, stops the generation. DISPLAY ONLY, as above.
+  THE FREE-RIDER MARK (O114): the same, for a line of class `free` or `unread` in
+  scripts/free_riders_baseline.tsv (read through check_free_riders.load_baseline, parse only): `free`, a choice
+  of the statement's OWN constants proves it; `unread`, it has that shape and no reader has read it. A name can
+  carry both marks.
 
 Pure Python 3 stdlib. Source-level parse only -- NO Lean elaboration -- so every limit of
 that is printed on the page beside the counts.
@@ -56,6 +60,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_free_constants as fc  # noqa: E402  (O114: the free-constant baseline's reader, reused, not forked)
+import check_free_riders as fr  # noqa: E402  (O114: the free-rider baseline's reader, reused, not forked)
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join("docs", "CATALOGUE.md")
@@ -737,15 +742,21 @@ def git(*args):
 # are not marked: by their reader's class those statements say more than "a witness exists".
 FREE_MARKS = {"free": "free-constant", "unread": "free-constant-unread"}
 FREE_SEP = "·"
+# the sibling baseline's (scripts/free_riders_baseline.tsv); its class `ordinary` is not marked: a reader noted why the
+# constant alone does not satisfy the statement
+RIDER_MARKS = {"free": "free-rider", "unread": "free-rider-unread"}
 
 
 class AmbiguousBaselineKey(Exception):
-    """A baseline key of a marked class names more than one indexed declaration."""
+    """A baseline key of a marked class names more than one indexed declaration. `source`: that baseline's path."""
+    def __init__(self, text, source):
+        super().__init__(text)
+        self.source = source
 
 
-def free_marks(decls, rows):
+def free_marks(decls, rows, marks=FREE_MARKS, source=fc.BASELINE):
     """(full name -> baseline class, baseline keys of a marked class that match no indexed declaration).
-    `rows` is check_free_constants.load_baseline's dict. A key is `<path>::<name as written>`: a declaration
+    `rows` is check_free_constants.load_baseline's dict, or check_free_riders' with `marks` RIDER_MARKS. A key is `<path>::<name as written>`: a declaration
     matches by its path AND that name, never by the name alone. A marked key that names MORE than one
     declaration (one short name in two namespaces of one file) raises AmbiguousBaselineKey: the key cannot say
     which of them the reader classed, and marking both would mark a statement nobody read."""
@@ -754,33 +765,38 @@ def free_marks(decls, rows):
     marked, unmatched, twice = {}, [], []
     for key in sorted(rows):
         cls = rows[key][1]
-        if cls not in FREE_MARKS: continue
+        if cls not in marks: continue
         if key not in by_key: unmatched.append(key)
         elif len(by_key[key]) > 1: twice.append("%s is %s" % (key, " and ".join(sorted(by_key[key]))))
         for n in by_key.get(key, ()): marked[n] = cls
-    if twice: raise AmbiguousBaselineKey("; ".join(twice))
+    if twice: raise AmbiguousBaselineKey("; ".join(twice), source)
     return marked, unmatched
 
 
-def baseline_rows(text: str):
-    """check_free_constants.load_baseline on a baseline given as TEXT (a fixture's): (rows, bad lines)."""
+def parse_riders(root):
+    """check_free_riders.load_baseline without its `# kernel:` lookup, which is that gate's own check."""
+    return fr.load_baseline(root, kernels=False)
+
+
+def baseline_rows(text: str, source=fc.BASELINE, load=fc.load_baseline):
+    """A baseline's own reader on a baseline given as TEXT (a fixture's): (rows, bad lines)."""
     scratch = tempfile.mkdtemp(prefix="catalogue-baseline-")
     try:
-        p = os.path.join(scratch, fc.BASELINE)
+        p = os.path.join(scratch, source)
         os.makedirs(os.path.dirname(p))
         with open(p, "w", encoding="utf-8") as fh: fh.write(text)
-        return fc.load_baseline(scratch)
+        return load(scratch)
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
 
 
-def load_free_baseline(who: str = "results_catalogue"):
-    """The repository's free-constant baseline. A file that is missing or does not parse stops the generation:
+def load_marked_baseline(who: str, source: str, load):
+    """A baseline of the repository. A file that is missing or does not parse stops the generation:
     a page marked from half a baseline would read as a page with fewer marks."""
-    rows, bad = fc.load_baseline(REPO)
+    rows, bad = load(REPO)
     if bad:
         print("%s: %s line %d: %s — the page is not generated from a baseline that does not parse"
-              % (who, fc.BASELINE, bad[0][0], bad[0][1]), file=sys.stderr)
+              % (who, source, bad[0][0], bad[0][1]), file=sys.stderr)
         sys.exit(2)
     return rows
 
@@ -853,14 +869,24 @@ def load_premises(who: str = "results_catalogue"):
     return rows
 
 
-def build(files: dict[str, str], ledgers: list[str], baseline=None, premises=None):
-    """`baseline`: check_free_constants.load_baseline's rows; `premises`: premise_rows' (None: nothing is marked)."""
+def load_free_baseline(who: str = "results_catalogue"):
+    return load_marked_baseline(who, fc.BASELINE, fc.load_baseline)
+
+
+def load_rider_baseline(who: str = "results_catalogue"):
+    return load_marked_baseline(who, fr.BASELINE, parse_riders)
+
+
+def build(files: dict[str, str], ledgers: list[str], baseline=None, premises=None, riders=None):
+    """`baseline`, `riders`: the rows of the free-constant and the free-rider baseline; `premises`: premise_rows' (None: nothing
+    is marked)."""
     decls: dict = {}
     for p in sorted(files):
         index_file(p, files[p], decls, {})
     propdefs = build_propdefs(decls)
     free, free_unmatched = free_marks(decls, baseline or {})
     prem = premise_marks(decls, premises or {})
+    rider, rider_unmatched = free_marks(decls, riders or {}, RIDER_MARKS, fr.BASELINE)
     audited = {}  # name -> (first ledger, line) ; plus ledgers list
     raw_count, per_ledger = 0, {}
     unresolved_ctx = {}
@@ -881,12 +907,12 @@ def build(files: dict[str, str], ledgers: list[str], baseline=None, premises=Non
         a = audited[name]
         if not a["resolved"]:
             lp, ln = unresolved_ctx[name]
-            rows.append(dict(name=name, kind="unresolved", free=None, premise=None, path=lp, line=ln, hyps=[], elsewhere=[],
+            rows.append(dict(name=name, kind="unresolved", free=None, premise=None, rider=None, path=lp, line=ln, hyps=[], elsewhere=[],
                              objects=objects_for(lp, "")))
             continue
         d = decls[name]
         kind, hyps = classify(d, propdefs)
-        rows.append(dict(name=name, kind=kind, free=free.get(name), premise=prem.get(name), path=d.path, line=d.line, hyps=hyps,
+        rows.append(dict(name=name, kind=kind, free=free.get(name), premise=prem.get(name), rider=rider.get(name), path=d.path, line=d.line, hyps=hyps,
                          elsewhere=named_elsewhere(d, propdefs) if kind == PLAIN else [],
                          objects=objects_for(d.path, d.stmt)))
     receipt = dict(ledgers=len(ledgers), with_commands=sum(1 for v in per_ledger.values() if v),
@@ -900,13 +926,23 @@ def build(files: dict[str, str], ledgers: list[str], baseline=None, premises=Non
                    free_matched=len(free), free_unmatched=len(free_unmatched),
                    free_audited=sum(1 for r in rows if r["free"]),
                    premise_lines=len(premises or {}), premise_audited=sum(1 for r in rows if r["premise"]),
-                   shadows=shadowed(decls, propdefs))
+                   shadows=shadowed(decls, propdefs),
+                   rider_lines=sum(1 for r in (riders or {}).values() if r[1] in RIDER_MARKS),
+                   rider_matched=len(rider), rider_unmatched=len(rider_unmatched),
+                   rider_audited=sum(1 for r in rows if r["rider"]))
     return rows, receipt
 
 
 def free_suffix(x) -> str:
-    """The suffix a marked row's name carries on the page (empty for an unmarked row)."""
-    return " %s%s" % (FREE_SEP, FREE_MARKS[x["free"]]) if x.get("free") else ""
+    """The suffixes a marked row's name carries on the page (empty for an unmarked row)."""
+    return "".join(" %s%s" % (FREE_SEP, marks[x[k]]) for k, marks in (("free", FREE_MARKS), ("rider", RIDER_MARKS))
+                   if x.get(k))
+
+
+def by_kind(marked) -> str:
+    """`no-hypothesis-found 3, conditional 1` for a list of rows, or `none`."""
+    return ", ".join("%s %d" % (k, sum(1 for x in marked if x["kind"] == k)) for k in KINDS
+                     if any(x["kind"] == k for x in marked)) or "none"
 
 
 def premise_suffix(x) -> str:
@@ -942,9 +978,13 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
     L.append("Free-constant baseline (`%s`, O114): %d lines of a marked class (%s) · declarations matched: %d · lines "
              "matching no indexed declaration: %d · audited names carrying the mark below: %d (%s)."
              % (fc.BASELINE, r["free_lines"], ", ".join("`%s`" % c for c in FREE_MARKS), r["free_matched"],
-                r["free_unmatched"], len(marked),
-                ", ".join("%s %d" % (k, sum(1 for x in marked if x["kind"] == k)) for k in KINDS
-                          if any(x["kind"] == k for x in marked)) or "none"))
+                r["free_unmatched"], len(marked), by_kind(marked)))
+    L.append("")
+    ridden = [x for x in rows if x.get("rider")]
+    L.append("Free-rider baseline (`%s`, O114): %d lines of a marked class (%s) · declarations matched: %d · lines "
+             "matching no indexed declaration: %d · audited names carrying the mark below: %d (%s)."
+             % (fr.BASELINE, r["rider_lines"], ", ".join("`%s`" % c for c in RIDER_MARKS), r["rider_matched"],
+                r["rider_unmatched"], len(ridden), by_kind(ridden)))
     L.append("")
     withp = sorted((x for x in rows if x.get("premise")), key=lambda x: (list(PREMISE_MARKS).index(x["premise"][0]), x["path"], x["line"]))
     L.append("Written-out premises (`%s`, O88): %d lines, read one by one · audited names carrying the mark below: %d (%s)."
@@ -1025,6 +1065,16 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
              "statement has moved. It cannot see that a premise was proved since: the pull request that proves one "
              "deletes its line. Nor can it see that a definition moved which the statement names: the hash covers the name. DISPLAY ONLY: no KIND and no count changes."
              % (FREE_SEP, PREMISE_MARKS["open"], FREE_SEP, PREMISE_MARKS["unproved"], PREMISES))
+    L.append("- **A `%s%s` suffix after a name is the same kind of mark, from `%s`** (%s). Class "
+             "`free`: a choice of the statement's own `∃` constants proves it, for example one that makes an antecedent "
+             "of its own false; the line above the name in that file cites the lemma that does so. Class `unread`: the "
+             "statement has a shape that can allow this, and no reader has read it; not a verdict. So `no-hypothesis-found` "
+             "says that no hypothesis bundle was found and does NOT say its bound has content. The mark is about the "
+             "STATEMENT: the theorem is true, and its proof may build a better constant than the statement exports. "
+             "`scripts/check_free_riders.py` reads the statements and refuses a line gone stale; the class `ordinary` "
+             "is not marked. DISPLAY ONLY, as above."
+             % (FREE_SEP, RIDER_MARKS["free"], fr.BASELINE,
+                ", ".join("`%s`: `%s%s`" % (c, FREE_SEP, s) for c, s in RIDER_MARKS.items())))
     L.append("- **The object map is a CHOICE**, reproduced verbatim below. `characters` includes multiplicative "
              "twists (`liouville`, `moebius`); symbol tags are plain substrings of the statement.")
     L.append("")
@@ -1100,7 +1150,7 @@ def load_repo():
 
 def generate():
     files, ledgers, digest = load_repo()
-    rows, receipt = build(files, ledgers, load_free_baseline(), load_premises())
+    rows, receipt = build(files, ledgers, load_free_baseline(), load_premises(), load_rider_baseline())
     base = git("log", "-1", "--abbrev=8", "--format=%h", "--", "Salt") or "unknown"
     return render(rows, receipt, base, digest), rows, receipt
 
@@ -1224,6 +1274,19 @@ end Salt.Fx
         "Salt/Fx/Main.lean::prem_var\topen\tf49899d5a7d9\tone over a section variable",
         "Salt/Fx/Main.lean::prem_dot\topen\tcfa5799a49b2\tone over variables that it uses through a dot, a type, an instance and an include",
         "Salt/Fx/Main.lean::prem_bare\topen\tba90185cf539\tnot audited")),
+    # and its free-rider baseline (the matcher reads path, name and class, so the shapes need not be the statements'):
+    # a `free` line on a name with no hypothesis found and on one the other baseline marks too, an `unread` line on a
+    # conditional one, a class that is not marked, and a line whose declaration is not in the corpus.
+    fr.BASELINE: "".join(ln + "\n" for ln in (
+        "# kernel: Salt/Fx/W.lean::uncond_plain_isFree",
+        "Salt/Fx/Main.lean::uncond_plain\trider\tfree",
+        "# kernel: Salt/Fx/W.lean::free_c_isFree",
+        "Salt/Fx/Main.lean::free_c\torder\tfree",
+        "Salt/Fx/Main.lean::cond_simple\trider\tunread",
+        "# read: the constant alone does not satisfy it",
+        "Salt/Fx/Main.lean::cond_neg\trider\tordinary",
+        "# kernel: Salt/Fx/W.lean::ride_gone_isFree",
+        "Salt/Fx/Gone.lean::ride_gone\trider\tfree")),
 }
 EXPECT = {
     "Salt.Fx.SWHyp": "statement-only", "Salt.Fx.PairHyp": "statement-only", "Salt.Fx.Bundle": "statement-only",
@@ -1259,8 +1322,16 @@ EXPECT = {
 }
 # the free-constant mark (O114): audited name -> baseline class, for the marked classes only
 EXPECT_FREE = {"Salt.Fx.free_c": "free", "Salt.Fx.free_k": "unread"}
+# the free-rider mark (O114): the same, from the other baseline
+EXPECT_RIDER = {"Salt.Fx.uncond_plain": "free", "Salt.Fx.free_c": "free", "Salt.Fx.cond_simple": "unread"}
 EXPECT_FREE_PAGE = [
-    "| `Salt.Fx.free_c` ·free-constant | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_c` ·free-constant ·free-rider | Salt/Fx/Main.lean:",      # a line of each baseline: both marks
+    "| `Salt.Fx.uncond_plain` ·free-rider | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.cond_simple` ·free-rider-unread | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.cond_neg` | Salt/Fx/Main.lean:",                   # the class `ordinary`: the bare name
+    "Free-rider baseline (`%s`, O114): 4 lines of a marked class (`free`, `unread`) · declarations matched: 3 · lines "
+    "matching no indexed declaration: 1 · audited names carrying the mark below: 3 (no-hypothesis-found 2, conditional 1)."
+    % fr.BASELINE,
     "| `Salt.Fx.free_k` ·free-constant-unread | Salt/Fx/Main.lean:",
     "| `Salt.Fx.free_o` | Salt/Fx/Main.lean:",                     # a class that is not marked: the bare name
     "4 lines of a marked class (`free`, `unread`) · declarations matched: 3 · lines matching no indexed declaration: 1 · "
@@ -1295,17 +1366,20 @@ def check_fixture(fx) -> list[str]:
     fx = dict(fx)
     base, bad = baseline_rows(fx.pop(fc.BASELINE, ""))
     prem, pbad = premise_rows(fx.pop(PREMISES, ""))
+    ride, rbad = baseline_rows(fx.pop(fr.BASELINE, ""), fr.BASELINE, parse_riders)
     ledgers = sorted(p for p in fx if p.endswith("All.lean"))
     try:
-        rows, rc = build(fx, ledgers, base, prem)
+        rows, rc = build(fx, ledgers, base, prem, ride)
     except StalePremiseLine as e:
         return ["premise list: %s" % e]
     got = {r["name"]: r for r in rows}
-    errs = ["baseline line %d: %s" % b for b in bad] + ["premise line %d: %s" % b for b in pbad]
+    errs = ["baseline line %d: %s" % b for b in bad + rbad] + ["premise line %d: %s" % b for b in pbad]
     marks = {n: r["premise"][0] for n, r in got.items() if r["premise"]}
     if marks != EXPECT_PREMISE: errs.append("premise marks %s" % sorted(marks.items()))
     named = sorted(n for n, r in got.items() if r["elsewhere"])
     if named != EXPECT_ELSEWHERE: errs.append("named elsewhere %s" % named)
+    rider = {n: r["rider"] for n, r in got.items() if r["rider"]}
+    if rider != EXPECT_RIDER: errs.append("rider marks %s" % sorted(rider.items()))
     free = {n: r["free"] for n, r in got.items() if r["free"]}
     if free != EXPECT_FREE: errs.append("free marks %s" % sorted(free.items()))
     page = render(rows, rc, "fixture", "fixture")
@@ -1508,6 +1582,20 @@ MUTANTS = [
     ("PREMISE stale: the declaration renamed", "Salt/Fx/Main.lean", "theorem prem_bare", "theorem prem_bald"),
     ("PREMISE stale: a second declaration of the listed name", "Salt/Fx/Main.lean", "end Salt.Fx\n",
      "end Salt.Fx\nnamespace Salt.Fy\ntheorem prem_unp (h : ∀ x : ℝ, x ≤ 1) : True := trivial\nend Salt.Fy\n"),
+    ("RIDER mark: a marked line removed from the baseline", fr.BASELINE,
+     "# kernel: Salt/Fx/W.lean::uncond_plain_isFree\nSalt/Fx/Main.lean::uncond_plain\trider\tfree\n", ""),
+    ("RIDER classes: the `ordinary` line made `unread`", fr.BASELINE, "cond_neg\trider\tordinary",
+     "cond_neg\trider\tunread"),
+    ("RIDER suffix by class: the `unread` line made `ordinary`", fr.BASELINE,
+     "Salt/Fx/Main.lean::cond_simple\trider\tunread", "# read: x\nSalt/Fx/Main.lean::cond_simple\trider\tordinary"),
+    ("RIDER both marks: free_c's line leaves the FREE baseline only", fc.BASELINE,
+     "Salt/Fx/Main.lean::free_c\tlast\tfree\n", ""),
+    ("RIDER both marks: free_c's line leaves the RIDER baseline only", fr.BASELINE,
+     "# kernel: Salt/Fx/W.lean::free_c_isFree\nSalt/Fx/Main.lean::free_c\torder\tfree\n", ""),
+    ("RIDER receipt: the line with no declaration removed", fr.BASELINE,
+     "# kernel: Salt/Fx/W.lean::ride_gone_isFree\nSalt/Fx/Gone.lean::ride_gone\trider\tfree\n", ""),
+    ("RIDER baseline: a `free` line without its comment (no mark changes)", fr.BASELINE,
+     "# kernel: Salt/Fx/W.lean::uncond_plain_isFree\n", ""),
 ]
 
 
@@ -1529,6 +1617,7 @@ def self_test() -> int:
     fx = dict(FIXTURE)
     fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_c : True := trivial\nend Salt.Fy\n"
     base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); fx.pop(PREMISES)
+    del fx[fr.BASELINE]
     try:
         build(fx, sorted(q for q in fx if q.endswith("All.lean")), base)
         twin = "NOT REFUSED"
@@ -1541,6 +1630,7 @@ def self_test() -> int:
     fx = dict(FIXTURE)
     fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_k : True := trivial\nend Salt.Fy\n"
     base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); fx.pop(PREMISES)
+    del fx[fr.BASELINE]
     try:
         build(fx, sorted(q for q in fx if q.endswith("All.lean")), base)
         twin = "NOT REFUSED"
@@ -1550,6 +1640,8 @@ def self_test() -> int:
     print("twin arm, the `unread` class: %s" % ("ok" if utwin_ok else "FAIL (%s)" % twin))
     main_ok, why = main_refuses_twin(main, sys.modules[__name__], "results_catalogue")
     print("main arm (--check on a twin): %s" % ("ok" if main_ok else "FAIL (%s)" % why))
+    ride_ok, why = main_refuses_twin(main, sys.modules[__name__], "results_catalogue", fr.BASELINE)
+    print("main arm (--check on a twin of a rider line): %s" % ("ok" if ride_ok else "FAIL (%s)" % why))
     # an UNMARKED class may name two declarations: nothing is marked from it, so nothing is refused
     fx = dict(FIXTURE)
     fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_o : True := trivial\nend Salt.Fy\n"
@@ -1577,7 +1669,7 @@ def self_test() -> int:
     print("object arm: %s" % ("ok" if not oerrs else oerrs))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
     return 0 if killed == len(MUTANTS) and not oerrs and twin_ok and untwin_ok and utwin_ok and main_ok \
-        and sha_ok and not flow_errs and stale_ok else 1
+        and sha_ok and not flow_errs and stale_ok and ride_ok else 1
 
 
 def short_sha_is_pinned():
@@ -1596,20 +1688,22 @@ def short_sha_is_pinned():
     return len(got) == 8, "the short sha has %d digits, want 8" % len(got)
 
 
-def main_refuses_twin(main_fn, mod, who: str):
+def main_refuses_twin(main_fn, mod, who: str, source=fc.BASELINE):
     """The generator's OWN `main(["--check"])` on the fixture with a twin of a marked key: (ok, why). `mod` is the
-    module whose `load_repo` and `load_free_baseline` that generator's `generate` calls; both are stubbed to the
-    fixture for the call and restored after it. `--check` writes nothing, so a mutant here cannot touch the tree.
+    module whose `load_repo`, `load_free_baseline`, `load_premises` and `load_rider_baseline` that generator's `generate` calls;
+    all are stubbed for the call and restored after it, the baseline named by `source` to the fixture's, the others to none. `--check` writes nothing, so a mutant here cannot touch the tree.
     ok = rc 2 and the refusal names the key: a `main` that lets the exception out, or a refusal that returns 0,
     fails this arm (both survived every command CI ran before it)."""
     fx = dict(FIXTURE)
     fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_c : True := trivial\nend Salt.Fy\n"
     base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); fx.pop(PREMISES)
+    ride, _bad = baseline_rows(fx.pop(fr.BASELINE, ""), fr.BASELINE, parse_riders)
     ledgers = sorted(q for q in fx if q.endswith("All.lean"))
-    saved = mod.load_repo, mod.load_free_baseline, mod.load_premises
+    saved = mod.load_repo, mod.load_free_baseline, mod.load_premises, mod.load_rider_baseline
     mod.load_repo = lambda: (dict(fx), list(ledgers), "fixture")
-    mod.load_free_baseline = lambda *a, **k: base
+    mod.load_free_baseline = lambda *a, **k: base if source == fc.BASELINE else {}
     mod.load_premises = lambda *a, **k: {}
+    mod.load_rider_baseline = lambda *a, **k: ride if source == fr.BASELINE else {}
     err = io.StringIO()
     try:
         with contextlib.redirect_stderr(err):
@@ -1617,30 +1711,30 @@ def main_refuses_twin(main_fn, mod, who: str):
     except AmbiguousBaselineKey as e:
         return False, "the exception left main: %s" % e
     finally:
-        mod.load_repo, mod.load_free_baseline, mod.load_premises = saved
+        mod.load_repo, mod.load_free_baseline, mod.load_premises, mod.load_rider_baseline = saved
     if code != 2: return False, "rc %s, want 2" % code
-    if "%s: " % who not in err.getvalue() or "Salt/Fx/Main.lean::free_c" not in err.getvalue():
-        return False, "the refusal does not name %s and the key: %r" % (who, err.getvalue()[:120])
+    if "%s: %s: " % (who, source) not in err.getvalue() or "Salt/Fx/Main.lean::free_c" not in err.getvalue():
+        return False, "the refusal does not name %s, %s and the key: %r" % (who, source, err.getvalue()[:120])
     return True, ""
 
 
 def main_refuses_stale_premise():
     """This generator's OWN `main(["--check"])` on the fixture with one listed statement moved: (ok, why). rc 2, and the
     refusal names the list and the key. The loaders are stubbed as in main_refuses_twin, and restored."""
-    global load_repo, load_free_baseline, load_premises
+    global load_repo, load_free_baseline, load_premises, load_rider_baseline
     fx = dict(FIXTURE)
     fx["Salt/Fx/Main.lean"] = fx["Salt/Fx/Main.lean"].replace("x ≤ 7", "x ≤ 8")
-    base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); prem, _pbad = premise_rows(fx.pop(PREMISES))
-    saved = load_repo, load_free_baseline, load_premises
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); prem, _pbad = premise_rows(fx.pop(PREMISES)); del fx[fr.BASELINE]
+    saved = load_repo, load_free_baseline, load_premises, load_rider_baseline
     load_repo = lambda: (dict(fx), sorted(q for q in fx if q.endswith("All.lean")), "fixture")
-    load_free_baseline, load_premises = (lambda *a, **k: base), (lambda *a, **k: prem)
+    load_free_baseline, load_premises, load_rider_baseline = (lambda *a, **k: base), (lambda *a, **k: prem), (lambda *a, **k: {})
     err = io.StringIO()
     try:
         with contextlib.redirect_stderr(err): code = main(["--check"])
     except StalePremiseLine as e:
         return False, "the exception left main: %s" % e
     finally:
-        load_repo, load_free_baseline, load_premises = saved
+        load_repo, load_free_baseline, load_premises, load_rider_baseline = saved
     if code != 2: return False, "rc %s, want 2" % code
     if PREMISES not in err.getvalue() or "Salt/Fx/Main.lean::prem_bare" not in err.getvalue():
         return False, "the refusal does not name the list and the key: %r" % err.getvalue()[:120]
@@ -1649,7 +1743,7 @@ def main_refuses_stale_premise():
 
 def refuse_ambiguous(who: str, e) -> int:
     print("%s: %s: a line of a marked class names more than one declaration (%s) — the page is not generated: "
-          "the key `path::name` cannot tell them apart" % (who, fc.BASELINE, e), file=sys.stderr)
+          "the key `path::name` cannot tell them apart" % (who, e.source, e), file=sys.stderr)
     return 2
 
 
