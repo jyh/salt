@@ -47,8 +47,9 @@ Every line of those files, four forms only:
          habit of naming a declaration of the same file and then its line. Also WRAPPED: the name ends its line and
          the parenthesis opens the next one (after a leading `--` or `>`); printed at the name's line. A range or a
          list after the number is not read, as for LEAF. A cite that is LEAF, or a BARE member of a file that
-         declares the name (or of a leaf several files here share), is that form's and not this one's; a member of a
-         file that does not declare the name, when the citing file does, is SELF. rekey_cites re-keys such a cite
+         declares the name, of a leaf several files here share or of a file that is not here (nobody read whether it
+         declares the name), is that form's and not this one's; a member of a file here that does not declare the
+         name, when the citing file does, is SELF. rekey_cites re-keys such a cite
          only while its number was right at the base and stands on the name's own line, so a number that a branch
          writes itself, one that a merge leaves behind (each side right alone, the merged file neither's) and a
          wrapped one are seen here and nowhere else (88 of them in one batch of merges, 2026-12-22).
@@ -392,7 +393,7 @@ def scan(root, skip=(), tree=None):
                 where = lambda pos: next(l for l, end in at if pos <= end)
                 for pos, name, n, s, e in sorted(members):
                     st, f, offs = classify(tree, pm.group(1), name, n)
-                    if st in ("NOT-DECLARED", "FOREIGN") and last(name) in own:
+                    if st == "NOT-DECLARED" and last(name) in own:
                         continue                                   # the citing file's own name: a SELF cite, read below
                     claimed.add((where(pos), name, n))
                     add((rel, where(pos), "BARE", name, n, st, f, offs, pm.group(1)),
@@ -1407,7 +1408,7 @@ def _self_test_inner():
           "",                                                                    # 23
           "-- `K.lean:1` then `k1` (:1) and `both` (:1): K declares them",       # 24
           "",                                                                    # 25
-          "-- `Mathlib/Foo.lean:7` then `alpha` (:3): no file here, this file's own name",  # 26
+          "-- `Mathlib/Foo.lean:7` then `alpha` (:3): a line of a file that is not here",  # 26
           "",                                                                    # 27
           "theorem both : True := trivial",                                      # 28
           "-- `both` (:28) with no file cite above it, `L.alpha` (:1) by its stem", # 29
@@ -1441,8 +1442,10 @@ def _self_test_inner():
         check("SELF: a name the citing file does not declare, a range and a list are not read (LIMITS says so)",
               at(19, 20) == [] and "a SELF cite whose number is a range or a list" in LIMITS)
         check("SELF: in a file cite's member region a name that file does not declare and the citing file does is the "
-              "citing file's, read once, as SELF; the same after a cite of a file that is not here",
-              at(22, 26) == [(22, "SELF", "alpha", "OFFSET", (1,)), (26, "SELF", "alpha", "OFFSET", (2,))])
+              "citing file's, read once, as SELF",
+              at(22) == [(22, "SELF", "alpha", "OFFSET", (1,))])
+        check("SELF: ... but after a cite of a file that is NOT HERE it stays that cite's member, FOREIGN and not judged",
+              at(26) == [(26, "BARE", "alpha", "FOREIGN", ())])
         check("SELF: a member the cited file declares stays that file's, read once, as BARE, though the citing file "
               "declares the name too (LIMITS says so)",
               at(24) == [(24, "BARE", "both", "ON", ()), (24, "BARE", "k1", "OFFSET", (-1,))]
@@ -1456,7 +1459,7 @@ def _self_test_inner():
         check("SELF: an off cite of the form is an OFF line and rc 1, and takes one pins row like any cite",
               full[0] == 0 and bare_[0] == 1
               and [x for x in bare_[1] if x.startswith("OFF ") and "SELF `S.head` (Salt/L.lean:2)" in x] != []
-              and sum(x.startswith("OFF ") for x in bare_[1]) == len(offS) == 10)
+              and sum(x.startswith("OFF ") for x in bare_[1]) == len(offS) == 9)
     # a sixth tree: the LEAF form, `Leaf.decl` (:N) in its three shapes (row 594): the file is named by its stem only
     lf = [f"-- `A.foo` (:{kfoo}) the plain shape on its keyword line",                                  # 1
           f"-- `A.foo` (`:{kfoo}`) the number in its own backticks",                                    # 2
