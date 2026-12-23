@@ -20,8 +20,9 @@ them.**
 
 `cert_Z_written_out` says what `Z` is. It asks for some property of weights that is true of the
 weight `1` and that gives twin primes to every weight that has it and is evenly spread in the sense
-of a sieve. `Salt/Certs/ParityGap.lean` is about such properties: one that holds for every evenly
-spread weight cannot give twin primes.
+of a sieve. `Salt/Certs/ParityGap.lean` is about such properties: for `0 < θ < 1/2` and `A₀ ≤ 2`,
+one that holds for every evenly spread weight cannot give twin primes. For `A₀ > 2` the corpus does
+not prove that.
 
 ## WHAT IT DOES NOT SAY
 * **Nothing here is progress on the conjecture.** `cert_Z_iff_twin_primes` is an equivalence with an

@@ -77,7 +77,10 @@ its docstring exactly what, if anything, was traded for readability.
   `|∑ λ(n)λ(n+1)/n| ≤ ε·log ω` itself. *That the unfolded form closes by `exact` is the
   proof the unfolding is definitional, not merely plausible.* **TWO certs in this file** —
   `thm:spine` names two declarations under one label, and evidence's adequacy arm caught
-  that the first version covered only one.
+  that the first version covered only one. ⚠️ **The first carries no content as stated**: its
+  `δ₀` may depend on the regime, and for a small `δ₀` its hypothesis is false
+  (`Salt.MR.cert_log_chowla_door_only_isFree`). The one to cite is the second,
+  `cert_log_chowla_budget_head`, where `ε` and `δ₀` are fixed before the regime.
 
 * `Salt/Certs/BoundedGaps.lean` — `cert_bounded_gaps` (+ `_iff`,
   `_infinitely_many`, `_infinitely_many_iff`), certifying

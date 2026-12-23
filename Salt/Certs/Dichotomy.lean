@@ -26,9 +26,9 @@ A Siegel zero is a real zero `β` of `L(s, χ)`, `χ` a real primitive character
 ## HOW THE TWO CASES GO
 Fix `C > 0` and ask whether real primitive characters with a zero within `1/(C·log q)` of `1` occur
 for arbitrarily large `q`. If they do, the hypothesis gives twin primes. If they do not, there are
-no Siegel zeros for some `c > 0`: this half, `cert_no_siegel_zeros_of_zeros_away`, has no open
-hypothesis. It is not a formality, because the moduli up to a bound may still have real zeros near
-`1`; there are finitely many such characters, and `L(1, χ) ≠ 0` for each.
+no Siegel zeros for some `c > 0`: this step, `cert_no_siegel_zeros_of_zeros_away`, is proved with
+no further assumption. It is not a formality, because the moduli up to a bound may still have real
+zeros near `1`; there are finitely many such characters, and `L(1, χ) ≠ 0` for each.
 
 ## WHAT IT DOES NOT SAY
 * **The hypothesis of `cert_dichotomy` is not proved here.** The corpus proves it, at one `C`, from
