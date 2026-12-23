@@ -116,7 +116,7 @@ theorem gaps_le_270 : ∀ N : ℕ, ∃ p q : ℕ, N < p ∧ N < q ∧ p ≠ q �
 
 ### `Salt.ThreePrimes.three_primes`
 
-**Vinogradov's three-primes theorem** in Lean 4: every sufficiently large odd number is a sum of three primes.
+**Vinogradov's three-primes theorem** in Lean 4: every sufficiently large odd number is a sum of three primes. Declared with `sorry` on 2026-10-16 (`ffd517c`, the date and commit cells, by law 2) and proved the same day (`37324439`).
 
 `Salt/ThreePrimes/Assembly.lean:800` · commit `ffd517c4` · 2026-10-16 · ledger `Salt/ThreePrimes/All.lean:30`
 
@@ -160,7 +160,7 @@ def VmvtBound (k r x : ℕ) : Prop :=
 
 ### `Salt.Weil.norm_kloosterman_le_two_sqrt`
 
-**The Weil bound** for Kloosterman sums: `‖S(a,b;p)‖ ≤ 2√p` for odd `p` and `a, b ≠ 0`.
+**The Weil bound** for Kloosterman sums: `‖S(a,b;p)‖ ≤ 2√p` for odd `p` and `a, b ≠ 0`. `norm_kloosterman_prime_unit` (Salt/Weil/CompositeFull.lean) has it at `p = 2` too, and for every `b` when `a ≠ 0`.
 
 `Salt/Weil/Descent.lean:210` · commit `6557fc2b` · 2026-07-17 · ledger `Salt/Weil/All.lean:53`
 
