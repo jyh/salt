@@ -14,8 +14,9 @@ Campaign: the certificate layer (`Salt/Certs/All.lean`). Landed theorems certifi
 `Salt.TwinBar.twinB_min_implies_twins` (`cert_twins_of_asymptotic`).
 
 ## WHAT IT SAYS, in one sentence
-**The statement `Z θ A₀` of the corpus is the twin prime conjecture under another name, and the
-Hardy–Littlewood asymptotic for twin primes gives infinitely many of them.**
+**For `0 < θ < 1/2` and `A₀ ≥ 0` the statement `Z θ A₀` of the corpus is the twin prime conjecture
+under another name, and the Hardy–Littlewood asymptotic for twin primes gives infinitely many of
+them.**
 
 `cert_Z_written_out` says what `Z` is. It asks for some property of weights that is true of the
 weight `1` and that gives twin primes to every weight that has it and is evenly spread in the sense
@@ -62,9 +63,9 @@ theorem cert_twin_prime_conjecture_iff :
 
 /-- **What `Z θ A₀` says.** There is a property `E` of weights that the constant weight `1` has, and
 that forces twin primes: whenever `a ≥ 0` has the property and is spread evenly enough (the second
-condition: for `d ≤ x^θ`, the sum of `a n` over the `n ≤ x` with `d ∣ n(n+2)` is, with a small total
-error, `x/d` times the number of residues `r` mod `d` with `d ∣ r(r+2)`), the sum of `a p` over the
-twin primes `p ≤ x` is unbounded. -/
+condition: for `d ≤ x^θ`, the sum of `a n` over the `n ≤ x` with `d ∣ n(n+2)` is `x/d` times the
+number of residues `r` mod `d` with `d ∣ r(r+2)`, up to errors that add up to at most
+`C·x/(log x)^{A₀}` for some `C`), the sum of `a p` over the twin primes `p ≤ x` is unbounded. -/
 theorem cert_Z_written_out (θ A₀ : ℝ) :
     Salt.Parity.Z θ A₀ ↔ ∃ E : (ℕ → ℝ) → Prop,
       (∀ a : ℕ → ℝ, (∀ n, 0 ≤ a n) →

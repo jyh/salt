@@ -184,18 +184,18 @@ they have no row in the anchor table. Each says in its header what its theorem d
 * `Salt/Certs/TwinPrimes.lean` — `cert_twin_prime_conjecture_iff`, `cert_Z_written_out`,
   `cert_Z_iff_twin_primes`, `cert_twins_of_asymptotic`, certifying `Salt.Parity.Z_implies_TPC`,
   `Salt.Parity.TPC_implies_Z` and `Salt.TwinBar.twinB_min_implies_twins`. Direction:
-  **equivalences** for the first three, the last an implication from an open conjecture. `Z` is the
-  twin prime conjecture under another name.
+  **equivalences** for the first three, the last an implication from an open conjecture. `Z θ A₀`
+  is the twin prime conjecture under another name, for `0 < θ < 1/2` and `A₀ ≥ 0`.
 
 * `Salt/Certs/Dichotomy.lean` — `cert_fulcrum_iff`, `cert_no_siegel_zeros_of_zeros_away`,
   `cert_dichotomy_iff`, `cert_dichotomy`, certifying `Salt.Fulcrum.fulcrum_dichotomy` and
   `Salt.Fulcrum.not_fulcrum_implies_noSiegelZeros`. Direction: **same implications**. The hypothesis
-  of `cert_dichotomy` is open.
+  of `cert_dichotomy` is not proved in this library.
 
 * `Salt/Certs/BlindWeights.lean` — `cert_sign_weight_iff`, `cert_blind_iff_one`,
   `cert_one_minus_sign_iff`, `cert_liouville_not_blind`, `cert_blind_needs_one_le`, certifying four
-  names of `Salt/Entropy/Chowla/PinDichotomy.lean`. Direction: **equivalences**, with the class of
-  weights written out.
+  names of `Salt/Entropy/Chowla/PinDichotomy.lean`. Direction: **equivalences** for the first three,
+  with the class of weights written out; the last two are an example and a counterexample.
 
 * `Salt/Certs/Repulsion.lean` — `cert_deuring_heilbronn`, `cert_zeros_pushed_away`, certifying
   `Salt.HB.dh_repulsion_tall_at`. Direction: **an implication**, with fewer conditions than the

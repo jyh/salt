@@ -14,8 +14,8 @@ Campaign: the certificate layer (`Salt/Certs/All.lean`). Landed theorems certifi
 `blind_iff_const_fails_unguarded` (`cert_blind_needs_one_le`).
 
 ## WHAT IT SAYS, in one sentence
-**Among the weights with `w n = ±1` and `w (m·n) = w m · w n`, only the constant weight `1` has
-`w n · w (n+2)` equal at all twin primes and at all other `n ≥ 1`.**
+**Among the weights with `w n = ±1` and `w (m·n) = w m · w n` for `m, n ≥ 1`, only the weight that
+is `1` at every `n ≥ 1` has `w n · w (n+2)` equal at all twin primes and at all other `n ≥ 1`.**
 
 So a single value `w n = −1` is enough for a difference somewhere. Liouville's function
 `λ(n) = (−1)^{Ω(n)}` is such a weight: `λ(3)·λ(5) = 1` at the twin prime `3`, and
@@ -28,8 +28,10 @@ So a single value `w n = −1` is enough for a difference somewhere. Liouville's
 * **Nothing about a weight that is not completely multiplicative.**
 
 ## DIRECTION (rule 3)
-**Equivalences**, from the landed ones. The landed theorems state the class by `PmNormalized` and
-`PairCollapse`; `cert_sign_weight_iff` proves that it is the class above. Their two notions of
+`cert_sign_weight_iff`, `cert_blind_iff_one` and `cert_one_minus_sign_iff`: **equivalences**, from
+the landed ones. `cert_liouville_not_blind` and `cert_blind_needs_one_le`: **the same facts** as the
+landed ones, an example and a counterexample. The landed theorems state the class by `PmNormalized`
+and `PairCollapse`; `cert_sign_weight_iff` proves that it is the class above. Their two notions of
 detection differ in the condition `1 ≤ n` alone, which is why the landed `twinDetecting'_imp`, from
 the notion with the condition to the one without, has a one-line proof.
 
@@ -66,8 +68,8 @@ theorem cert_sign_weight_iff (w : ℕ → ℝ) :
 
 /-- **Only the constant weight `1` is blind to twin primes.** Let `w n = ±1` and
 `w (m·n) = w m · w n` for `m, n ≥ 1`. If `w n · w (n+2)` takes the same value whenever `n` is a twin
-prime and whenever it is not, then `w` is `1` everywhere, and conversely. Here a twin prime is a
-prime `m` with `m + 2` prime, and `n ≥ 1`. -/
+prime and whenever it is not, then `w n = 1` for every `n ≥ 1`, and conversely. Here a twin prime is
+a prime `m` with `m + 2` prime, the other numbers `n` begin at `1`, and nothing is said of `w 0`. -/
 theorem cert_blind_iff_one (w : ℕ → ℝ) (hs : ∀ n, 1 ≤ n → w n = 1 ∨ w n = -1)
     (hm : ∀ m n, 1 ≤ m → 1 ≤ n → w (m * n) = w m * w n) :
     (∀ m n, (m.Prime ∧ (m + 2).Prime) → ¬ (n.Prime ∧ (n + 2).Prime) → 1 ≤ n →

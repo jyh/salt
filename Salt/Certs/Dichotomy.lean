@@ -42,9 +42,10 @@ hypothesis. It is not a formality, because the moduli up to a bound may still ha
 equivalences. The landed definitions also ask that `χ ≠ 1`; that follows from the rest.
 
 ## WITNESS (rule 6)
-None is possible for the hypothesis of `cert_dichotomy`, which is open; it holds if there are
-infinitely many twin primes. The hypothesis of the other half, that such zeros do not occur for
-arbitrarily large `q`, is open as well.
+None is given. The hypothesis of `cert_dichotomy` is not proved in this library. For `C` large
+enough it is Heath-Brown's theorem of 1983, and for every `C` it holds if there are infinitely many
+twin primes. The hypothesis of the other half, that such zeros do not occur for arbitrarily large
+`q`, is an open problem.
 
 ## AXIOMS
 `[propext, Classical.choice, Quot.sound]` — the standard three.
@@ -102,7 +103,7 @@ theorem cert_dichotomy_iff :
           ∀ β : ℝ, 1 - c / Real.log q < β → β < 1 → χ.LFunction β ≠ 0 :=
   or_congr cert_twin_prime_conjecture_iff cert_no_siegel_zeros_iff
 
-/-- **The dichotomy, from one open implication.** Let `C > 0`. Suppose that zeros within
+/-- **The dichotomy, from one implication, assumed.** Let `C > 0`. Suppose that zeros within
 `1/(C·log q)` of `1`, for real primitive characters modulo arbitrarily large `q`, would give
 infinitely many twin primes. Then there are infinitely many twin primes, or there are no Siegel
 zeros. -/
