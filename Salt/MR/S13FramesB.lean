@@ -113,8 +113,8 @@ band width `log Q / log P`:
 
 That is `M4Band`'s own ⟦POINT-vs-BAND WALL⟧ met from the other side: there the point was
 refused because the coprime tail's charge is `O(1)` and no `ε`-window absorbs it; here
-`range` with `Mr_sharp` forces the point (§8; at the pinned `KS` the gate has room, §8c).  Decided
-in `S13CapGateKill`: at `q = 1`, for large `M` and `εr ≤ θ₂₉₃`, the family's gate can not be met.
+`range`, `m0_two`, `m0_bot` and `Mr_sharp` force the point (§8; the pinned `KS` has room, §8c).  At
+`q = 1`, `εr ≤ θ₂₉₃`, `2·10¹³ ≤ M ≤ 2^62482`, `loglogFloor50 ≤ R.Hlo`: no gate (`S13CapGateKill`).
 
 ⟦THE FOUR LOG SCALES⟧ stay apart: `log X` (the base), `log(q·T_ann)` (the razor/floor scale,
 reaching `Lr`), `log Q_base` (the ram-block scale) and `log H` — which enters ONLY through
@@ -242,8 +242,8 @@ of a harder field (`Rbd_socket` for `Rbd_binder`; `m0_two`/`m0_bot`/`Mr_sharp` f
 `KS_binder`; `Q2_reg` — `DoorRowZeroBase.reg`, already carried by the spine's row bundle —
 for §1's band gate).
 
-⚠ The header's ⟦BAND-WIDTH TENSION⟧: `range` with `Mr_sharp` makes the band a point, and `E_ge`
-then asks too much.  `s13CapGate_one_kill` (`S13CapGateKill`) refutes the fields at `q = 1` when
+⚠ The header's ⟦BAND-WIDTH TENSION⟧: `range`, `m0_two`, `m0_bot`, `Mr_sharp` make the band a point;
+`E_ge` then asks too much.  `s13CapGate_one_kill` (`S13CapGateKill`) refutes them at `q = 1` when
 `2·10¹³ ≤ M`, `εr ≤ θ₂₉₃`, `0 ≤ T_ann ≤ X` and `H₈₃ ≥ 700`; elsewhere nothing is asserted. -/
 structure S13CapGate (Cq cs T₀ Kq Ks : ℝ) (M Nd q P Q Mr : ℕ) (m₀ : ℕ → ℕ)
     (Tann Rrad Rbd CR EP2 εr : ℝ) : Prop where
