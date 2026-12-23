@@ -219,7 +219,7 @@ theorem gold_d0_window_z {Ne Nb M X k z : ℕ}
   set L := Real.log ((X : ℝ) * (M : ℝ)) with hLdef
   -- ③ `t − 1 ≤ L ≤ t + 3`.
   obtain ⟨hL_lo, hL_up⟩ : Real.log x - 1 ≤ L ∧ L ≤ Real.log x + 3 :=
-    Salt.Chen.xm_log_bounds_of_le hx2 h2 hXM4x
+    Salt.Chen.xm_log_bounds_of_le h2 hXM4x
   -- ④ the z-dependent block-floor log: `W := ½(log x − log(8z)) ≤ log Nb`.
   have h8zpos : (0 : ℝ) < 8 * (z : ℝ) := by
     have : (1 : ℝ) ≤ (z : ℝ) := by exact_mod_cast hz1

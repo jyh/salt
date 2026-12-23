@@ -32,16 +32,16 @@ and every consumer is twinned ADDITIVELY at `G := s13GK K M` (the `_gk` family).
 ## G-monotonicity
 
 The corpus carries only the `j`-monotonicity of the ladders (`calE_mono`, `calQK_mono`).  The
-lever needs the OTHER variable: `calE`, `calP`, `calQK` are monotone in `G` at fixed `j`
-(`calE_mono_G`, `calP_mono_G`, `calQK_mono_G`), and `3072M ≤ s13GK K M` (`le_s13GK`), so every
+lever needs the OTHER variable: `calE` and `calP` are monotone in `G` at fixed `j`
+(`calE_mono_G`, `calP_mono_G`), and `3072M ≤ s13GK K M` (`le_s13GK`), so every
 gate that is a LOWER bound on `G` (`CalFrameK.G_gateK`, `64·Jb²M ≤ ηG`) survives the lever a
 fortiori, and every read of `1/𝒫` or `1/𝒬` only shrinks.
 
 ## The stones
 
 * `s13GK`, `s13GK_zero`, `s13GK_pos`, `one_le_s13GK`, `le_s13GK` — the base.
-* `calE_mono_G`, `calP_mono_G`, `calQK_mono_G` — G-monotonicity (NEW; class A).
-* `calE_le_gk`, `calP_le_gk`, `calQK_le_gk` — the three at the lever.
+* `calE_mono_G`, `calP_mono_G` — G-monotonicity (NEW; class A).
+* `calP_le_gk` — the second of the two at the lever.
 * `calE_gk_one`, `calP_gk_one_eq`, `calQK_gk_one_eq` — the level-1 transport.
 * `calE_gk_two` — the level-2 identity.
 
@@ -88,25 +88,10 @@ lemma calP_mono_G (A j : ℕ) {G G' : ℕ} (h : G ≤ G') : calP A G j ≤ calP 
   rw [calP, calP]
   exact Nat.pow_le_pow_right (by norm_num) (calE_mono_G A j h)
 
-/-- `calQK A G M j = 2^{(j²M)e_j}` is monotone in the base `G`. -/
-lemma calQK_mono_G (A M j : ℕ) {G G' : ℕ} (h : G ≤ G') : calQK A G M j ≤ calQK A G' M j := by
-  rw [calQK, calQK]
-  exact Nat.pow_le_pow_right (by norm_num) (Nat.mul_le_mul le_rfl (calE_mono_G A j h))
-
-/-- `calE A (3072 * M) j ≤ calE A (s13GK K M) j`: the exponent ladder is monotone in `G`
-(`calE_mono_G`, `le_s13GK`). No consumer at `main`, in this file or outside it. -/
-lemma calE_le_gk (A j K M : ℕ) : calE A (3072 * M) j ≤ calE A (s13GK K M) j :=
-  calE_mono_G A j (le_s13GK K M)
-
 /-- `calP A (3072 * M) j ≤ calP A (s13GK K M) j`: the `P`-ladder is monotone in `G`
 (`calP_mono_G`, `le_s13GK`). Read by `ThmA2`; not read in this file. -/
 lemma calP_le_gk (A j K M : ℕ) : calP A (3072 * M) j ≤ calP A (s13GK K M) j :=
   calP_mono_G A j (le_s13GK K M)
-
-/-- `calQK A (3072 * M) M' j ≤ calQK A (s13GK K M) M' j`: the `Q`-ladder is monotone in `G`
-(`calQK_mono_G`, `le_s13GK`). No consumer at `main`, in this file or outside it. -/
-lemma calQK_le_gk (A M' j K M : ℕ) : calQK A (3072 * M) M' j ≤ calQK A (s13GK K M) M' j :=
-  calQK_mono_G A M' j (le_s13GK K M)
 
 /-! ## §2 — LEVEL 1 IS K-INVARIANT -/
 

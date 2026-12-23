@@ -5,6 +5,10 @@ stones of node **L11** — by extending `Salt/MR/HalaszPrimesCore.lean`.
 **Branch:** `cloud-shift/afternoon-1` (from `origin/main`). All commits `[skip ci]`,
 single Lean file (append-only; landed region byte-identical), plus this report.
 
+> **Note (2026-12-21):** Historical shift report. The residual absorption step described below
+> has since landed: `Salt.MR.halasz_primes_pow` (`Salt/MR/HalaszPrimesCore.lean:3431`;
+> hypotheses: none; 3 standard axioms).
+
 ---
 
 ## Setup (the per-session cost)
@@ -130,6 +134,9 @@ term bounds is the path. Stopped here per the "give up early, loudly" discipline
 rather than grind the 20-min-rebuild loop; the machinery is banked so a successor
 closes the assembly directly. `primal_raw` remains the faithful primal exit — the
 absorption is repackaging only, no new mathematics.
+
+> **Note (2026-12-21):** Closed since this shift: `Salt.MR.halasz_primes_pow` landed in the
+> same file (`Salt/MR/HalaszPrimesCore.lean:3431`; hypotheses: none).
 
 ---
 

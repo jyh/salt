@@ -23,7 +23,7 @@ This file lands (the `(A)+(B)` split, `BandClose.lean`):
   non-vanishing survivor).  The mechanism: the carrier vanishes identically
   (`blockAlphaLow_eq_zero_of_cap_le` / `blockAlphaSym_eq_zero_of_cap_le`), so
   `apDiscBilinCutoff_eq_zero_of_alpha` collapses the price to `0`.
-* **(B) the high-pass ratios** — `gold_band_hratio` / `gold_band_hNXM`: the `hratio`/`hNXM`
+* **(B) the high-pass ratios** — `gold_band_geoN_inputs` (Part B): the `hratio`/`hNXM`
   hypotheses of `gold_band_survsum_geoN` at the floored `kp`, via the boundary corner
   `2^i·(Ne+1) ≤ goldCut N (k+1) ≤ N/2` and the `kp`-floor (the `(10/31)` ratio WITHOUT liveness).
 

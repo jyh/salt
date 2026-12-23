@@ -700,7 +700,7 @@ moves is the ladder at a free level `j`, i.e. `calP_door_mono_gk` — already la
 `M4Residue`'s own `§GK`.  The dilation machinery (`dilCoeff`, `classCoeff`,
 `classWindowSum_dilate`, `dilLen`) is datum-abstract and is re-instantiated. -/
 
-/-- **The door gate at every block index, at the lever** — `door_gate_blocks` (:363). -/
+/-- **The door gate at every block index, at the lever** — `door_gate_blocks` (:365). -/
 theorem door_gate_blocks_gk (K : ℕ) {M J d q : ℕ} {W : ℝ} (hM : 1 ≤ M) (hdq : d ≤ q)
     (hqW : (q : ℝ) ≤ W) (hW : W < ((calP (Adoor M) (s13GK K M) 1 : ℕ) : ℝ)) :
     ∀ j ∈ Finset.Icc 1 J, d < calP (Adoor M) (s13GK K M) j := by
@@ -709,7 +709,7 @@ theorem door_gate_blocks_gk (K : ℕ) {M J d q : ℕ} {W : ℝ} (hM : 1 ≤ M) (
   rw [calP_gk_one_eq] at hW ⊢
   exact door_dilation_gate_calP (M := M) hdq hqW hW
 
-/-- **THE DILATED DATUM FACTORS, AT THE LEVER** — `dilCoeff_memS_door` (:378). -/
+/-- **THE DILATED DATUM FACTORS, AT THE LEVER** — `dilCoeff_memS_door` (:380). -/
 theorem dilCoeff_memS_door_gk (K : ℕ) {M J d q q₀ r₀ : ℕ} {W : ℝ} (hM : 1 ≤ M) (hd : d ≠ 0)
     (hdq : d ≤ q) (hqW : (q : ℝ) ≤ W)
     (hW : W < ((calP (Adoor M) (s13GK K M) 1 : ℕ) : ℝ))

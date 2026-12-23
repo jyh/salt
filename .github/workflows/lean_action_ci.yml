@@ -275,14 +275,8 @@ jobs:
           python3 scripts/vacuity_census.py selftest
           python3 scripts/vacuity_census.py plants
           python3 scripts/vacuity_census.py census --out "$P/head"
-          # A census that read nothing (a wrong tree, no rows) must not read as a green gate. The head's table lists the
-          # corpus's theorems that carry a hypothesis and the baseline list is, row for row, a census of main; the baseline
-          # can fall behind (a listed theorem deleted) but not by half. The one-half is TYPED, a sanity floor and not a measurement.
-          H=$(wc -l < "$P/head-theorems.tsv"); B=$(wc -l < scripts/vacuity/baseline-theorems.tsv)
-          if [ "$H" -lt $((B / 2)) ]; then
-            echo "VACUITY CENSUS TOO SMALL: $H theorem rows against a baseline list of $B (a census that read nothing is not a green gate)" | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
+          # A census that read nothing (a wrong tree, no rows) does not read as a green gate: the gate itself ends rc 2 when the
+          # table holds under a third of the theorem names that Salt/*.lean declares.
           python3 scripts/vacuity_census.py gate --head "$P/head" --base-ref HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY"
           echo "verdict=GREEN" >> "$GITHUB_OUTPUT"
       - name: Upload the vacuity census tables

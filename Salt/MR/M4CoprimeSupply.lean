@@ -28,24 +28,24 @@ length-generic (`M4WaveClosed.classSup_le_inv_totient_sum_doorChiSup`,
 
 ## ⟦THE LEDGER⟧ — where the free block's four units of slack go
 
-Write `Λ = log₂L + 1`, `P = 4^{j₀}`, `α = arcDen 12 H`, and read ⟦THE NARROWING⟧
+Write `g = (3/2)^{log₂L}`, `α = arcDen 12 H`, and read ⟦THE NARROWING⟧
 `H ≤ α·L` (the ONE hypothesis `M4CoprimeBlockMeanSqN` adds).  The assembly produces three
 charges against the grade
 `m4BclGraded j₀ Fan Ftr H = (54/5)·Fan H + ((9/2)G(4/3)^{j₀}/H + (9/5)G(8/3)^{j₀}/H²)·Ftr H`
 (`G = (3/2)^{log₂H}`, ⟦LEVER 1′⟧'s weighted head):
 
-1. **the analytic half** (`j₀ ≤ j`) — `Λ·Fan H·A·3L²`, which lands on the NOSE against the
-   grade's first summand `3Λ_H·Fan H·L²·A`, because `L ≤ H` gives `Λ ≤ Λ_H`.  There is no
+1. **the analytic half** (`j₀ ≤ j`) — `(54/5)·Fan H·A·L²`, which lands on the NOSE against the
+   grade's constant summand `(54/5)·Fan H`, read at the scale `L²·A`.  There is no
    slack in this summand and none is asked for;
 2. **the trivial half** (`j < j₀`) — charged at the ABSOLUTE grade `1` (the capstone is
-   never consulted below its own floor, so no row datum is read there at all): `Λ·A·2L·P`,
-   which is at most HALF the grade's second summand, by ⟦G1⟧ and ⟦THE NARROWING⟧
-   (`H ≤ α·L ≤ Ftr H·L/2`);
+   never consulted below its own floor, so no row datum is read there at all):
+   `(9/2)·A·L·g·(4/3)^{j₀}`, at most HALF the grade's `(4/3)^{j₀}` piece; `(9/5)·A·g·(8/3)^{j₀}`,
+   at most its `(8/3)^{j₀}` piece, by ⟦G1⟧ and ⟦THE NARROWING⟧ (`H ≤ α·L ≤ Ftr H·L/2`);
 3. **the slack-`4` residue** — the free block's fit `B + L ≤ 2A + 4` costs the exchange a
    `+4` (`(2A+4)` in place of the ladder's `2A`) and the drop lemma
    `M4ClassPrice.sum_Ioc_absWindowSum_sq_div_le_slack4` costs `4·L²/A` per instance; both
-   are `O((2^j)²)` with NO factor `A`, and together they total `Λ·(6·Fan H + 24)·L²`.
-   This is paid by the OTHER half of the grade's second summand, and ⟦G2⟧ is exactly the
+   are `O((2^j)²)` with NO factor `A`, and together they total `(54/5)·(2·Fan H + 8)·L²`.
+   This is paid by the OTHER half of the grade's `(4/3)^{j₀}` piece, and ⟦G2⟧ is exactly the
    comparison that closes it.
 
 ## ⟦THE TWO GATES⟧ (class (a) of ⟦THE FINAL REGISTER⟧ — `H`-only, consumer-choosable)
@@ -58,8 +58,8 @@ charges against the grade
   so the strengthening is free to supply.  The trivial grade is `≍ 1` (the
   block density) and `arcDen` is a fixed power of `log H`, so this is a threshold, not a
   saving.
-* **⟦G2⟧** `6·Fan H + 24 ≤ 4^{j₀}` — the slack residue against the floor's own constant.
-  At the door `j₀ = M·Adoor M ≥ 2^18`, so `4^{j₀}` is astronomically large and the gate is
+* **⟦G2⟧** `(108/5)·Fan H + 432/5 ≤ (4/3)^{j₀}` — the slack residue against the floor's constant.
+  At the door `j₀ = M·Adoor M ≥ 2^18`, so `(4/3)^{j₀}` is astronomically large and the gate is
   a formality; it is carried named because `j₀` is a PARAMETER here, never a numeral.
 
 Both are stated on the envelopes `Fan`/`Ftr` (not on `MSan`/`MStr`) so the assembly reads

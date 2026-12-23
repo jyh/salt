@@ -18,7 +18,7 @@ still hides `rankinC = (rankin_bound 1).choose` and `mertensC =
 This file removes the opacity by re-deriving the whole contraction cascade with an
 EXPLICIT Rankin constant `rankinK = exp 20`, obtained from an explicit Mertens
 bound (`mertensC ≤ 20`).  It then discharges the item-6 regime for `k` past the
-`300 ≤ log k` floor and assembles the unconditional
+`300 ≤ log k` floor and assembles (conditional on `EH (1/2)` alone)
 
   `bounded_gaps_from_eh_complete : BoundedGapsFromEH`.
 
@@ -879,7 +879,7 @@ private lemma sumFTilde_le_B1'' (k R : ℕ) (T : ℝ) (hR : 2 ≤ R) :
     exact div_nonneg (fWt_nonneg hr hR) (Nat.cast_nonneg _)
 
 /-- `Σ_{am < R} yTensor (update u m am) / φ(am) ≤ (∏_{i ≠ m} fTilde(uᵢ)) · B₁`: termwise
-`yTensor_update_le''`, the factor `P = ∏_{i ≠ m} fTilde(uᵢ) ≥ 0` pulled out of the sum, then
+`yTensor_update_le`, the factor `P = ∏_{i ≠ m} fTilde(uᵢ) ≥ 0` pulled out of the sum, then
 `sumFTilde_le_B1''`. Local copy. -/
 private lemma contraction_le'' (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
     (u : Fin k → ℕ) :
@@ -906,7 +906,7 @@ private lemma contraction_le'' (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
 
 /-- **The error box.** Under `12 · k² ≤ D₀ k`,
 `Σ_{u ∈ 𝒟, u_m = 1} (∏_{i ≠ m} fTilde(uᵢ)) · |contraction(u)| / ∏ᵢ φ(uᵢ) ≤ B₁ · 2 · A₁^{k−1}`:
-per tuple, `contraction_le''` (and `contraction_nonneg''` for the absolute value) give
+per tuple, `contraction_le''` (and `contraction_nonneg` for the absolute value) give
 `≤ B₁ · ∏_{i ≠ m} fTilde(uᵢ)² / φ(uᵢ)` (the `m`-th factor is `φ(1) = 1`), and `g(uᵢ) ≤ φ(uᵢ)` at
 primes `≥ 3` (`gMult_le_totient`, `D₀_lt_of_prime_dvd_coord`) turns it into
 `B₁ · ∏ fTilde² / g`; summed over the box that is `B₁ · Gdiag`, and `Gdiag_le` gives
@@ -1429,7 +1429,7 @@ theorem compatFrontier_holds (k₀ : ℕ) (hk3072 : 3072 ≤ k₀) (hlogk : 300 
 
 omit [Salt.Maynard.TupleChoice] in
 /-- **The Maynard capstone.** `bounded_gaps_from_eh_complete : BoundedGapsFromEH`,
-unconditional (no residual hypotheses): `bounded_gaps_from_eh_final` fed with the
+conditional on `EH (1/2)` and on nothing else: `bounded_gaps_from_eh_final` fed with the
 now-proved `CompatFrontier` atom for every regime tuple width. -/
 theorem bounded_gaps_from_eh_complete : BoundedGapsFromEH :=
   bounded_gaps_from_eh_final (fun k₀ hk hlogk => compatFrontier_holds k₀ hk hlogk)

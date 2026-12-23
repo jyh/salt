@@ -451,9 +451,9 @@ recorded at `JointHead.lean:605-657`: its items 1 (the parameter relations `c₀
 
 **The ONE remaining input is the record's item 3, unchanged: a CONCRETE `Fbound`.**  The
 adapter consumes it as `hFdom : supF α β ≤ Fbound (β + 1/L)` together with `sigma_wiring`'s
-own `hpret`/`htriv` for that same `Fbound`; supplying it is SupF's pending pretentious
-residual (`docs/exploration/supf-design.md`, SF-2/SF-3, on HOLD — `head_pin_bound` lands the
-pin `σ = 1/L`, the `loglog X − M(t)` evaluation is available only at the principal datum).
+own `hpret`/`htriv` for that same `Fbound`; supplying it was SupF's pretentious
+residual (`docs/exploration/supf-design.md`).  Since: `PretSupply.supF_pret_majorant_sigma`, whose
+bound `C·σ⁻¹·e^{−c(M−2·log(σL)−48)}` goes to `joint_sigma_integral`, not to `sigma_wiring`.
 Nothing in this file assumes it; nothing in this file weakens it.
 
 The `hIshift` socket is pure plumbing (interval-integrability of the translated integrand);
@@ -559,17 +559,6 @@ theorem loglog_absorb_pow {C ε : ℝ} (hC : 0 ≤ C) (hε : 0 < ε) (a : ℝ) :
       = Real.log X ^ (-a) * (C * Real.log (Real.log X)) := by ring
     _ ≤ Real.log X ^ (-a) * Real.log X ^ ε :=
         mul_le_mul_of_nonneg_left hmain (Real.rpow_nonneg ht0.le _)
-
-/-- **A-6 at the PIN `ε = 1/1000`** (V2 repair 3).  The instance the `HCENTER` supplier
-cites; `1/1000` sits below both caps (`1/(192e) ≈ 0.00184`, `1/(64e) − 1/500 ≈ 0.00375`). -/
-theorem loglog_le_log_rpow_pin :
-    ∃ X₀ : ℝ, 0 < X₀ ∧ ∀ X : ℝ, X₀ ≤ X →
-      1 ≤ Real.log X ∧ Real.log (Real.log X) ≤ Real.log X ^ ((1 : ℝ) / 1000) := by
-  obtain ⟨X₀, hX₀0, hX₀⟩ := loglog_absorb (C := 1) (ε := (1 : ℝ) / 1000)
-    (by norm_num) (by norm_num)
-  refine ⟨X₀, hX₀0, fun X hX => ?_⟩
-  obtain ⟨hlog1, hmain⟩ := hX₀ X hX
-  exact ⟨hlog1, by linarith⟩
 
 /-- **A-6 at the pin, consumer shape.**  `C·loglog X·(log X)^{−a} ≤ (log X)^{−a+1/1000}`
 eventually, for every `C ≥ 0` and every `a`. -/

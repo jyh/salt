@@ -71,17 +71,17 @@ target is `≤ 9e A²` uniformly — no corner is checked separately.
 **What is NOT claimed.**  The refuted `(X/y)^{2β}` shape of the `JointHead` residual record
 (`JointHead.lean:620`) is not stated anywhere here (freeze ruling 3: TRUE but UNCOMPOSABLE).
 
-## The `hbridge` adapter — residual
+## The `hbridge` adapter — landed downstream
 
 `sigma_wiring`'s `hbridge` (`JointHead.lean:280`) is an *integral*-level binder
-(`∫β supF·crossKer ≤ Kα·∫σ Fbound/σ`).  Reaching it from this file's mass product still
-needs the S-ladder's remaining links, exactly as the `JointHead` residual record lists them:
-gate (c)'s chaining (`mixed_weight_cs` ∘ `lorentz_compare` ∘ `k4_plan_le_diag_sharp` ∘
-`norm_hatKernel_le`) to descend `crossKer α β` onto `S₋·S₊`; the `σ = β+1/L` ⇄ `[1/L, 2η]`
-reparametrization (needs `1/L ≤ η` and `Fbound ≥ 0` on `[η+1/L, 2η]`); and a CONCRETE
-`Fbound` from SupF (SF-2/SF-3, on HOLD).  What this file removes from that list is the
-record's item 1: the parameter relations `c₀ = 1+1/L`, `L = log X` are now *hypotheses of a
-landed lemma*, and gate (b) is discharged against them with an absolute constant.
+(`∫β supF·crossKer ≤ Kα·∫σ Fbound/σ`). All three links from this file's mass product have since
+landed downstream: `Salt/MR/BridgeAdapt.lean` (`crossKer_le_mass_kernel`, `crossKer_le_amp_sharp`,
+`crossKer_bridge_pinned`, `sigma_reparam_le`, `bridge_adapter`, refined in
+`WidthGrade`/`GradeConst`) supplies the descent onto `S₋·S₊`, the `σ = β+1/L` reparametrization and
+the adapter; `Salt/MR/PretSupply.lean` (`supF_pret_majorant_sigma`, `joint_sigma_integral`) the
+majorant behind a concrete `Fbound`, in place of `SupF`'s SF-2/SF-3; and `SupStation`'s
+`seam_ball_leg_station` composes the ball leg. This file discharges gate (b) against `c₀ = 1+1/L`,
+`L = log X` as hypotheses of a landed lemma.
 -/
 
 namespace Salt.MR

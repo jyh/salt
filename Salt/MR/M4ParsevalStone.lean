@@ -90,13 +90,6 @@ theorem absWindowSum_sub (a b : ℕ → ℂ) (H n : ℕ) (α : ℝ) :
   simp only [absWindowSum, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun i _ => by ring
 
-/-- The window sums are additive in the datum (`offWindowSum`, the re-based form). -/
-theorem offWindowSum_sub (a b : ℕ → ℂ) (H n : ℕ) (α : ℝ) :
-    offWindowSum (fun m => a m - b m) H n α
-      = offWindowSum a H n α - offWindowSum b H n α := by
-  simp only [offWindowSum, ← Finset.sum_sub_distrib]
-  exact Finset.sum_congr rfl fun i _ => by ring
-
 /-! ## §2 — the carrier bridge: the window sum at `α = −ξ.val/H` IS a `ZMod.dft` -/
 
 /-- The window datum on `ZMod H`: `j ↦ a(n + j.val + 1)` (the half-open window `(n, n+H]`,

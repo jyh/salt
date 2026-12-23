@@ -1190,7 +1190,7 @@ three on constants THIS THEOREM produces, and all three open traces over unbound
 compactness/VK leaves (the `cs`/`T₀`/`Ks` lane, untouched by the numeral wave).
 Conclusion-side: the two carried predicates `S16CofactorSupply_L_gk` and
 `S16BaseScaleCap96_L_gk` at `flatDoorM A`.  **No band rider.  No `x₀`.  No `Hopq`.  No Siegel
-hypothesis.  No `Kc`, no `Ct`, no `Kq`.** -/
+window.  No `Kc`, no `Ct`, no `Kq`.** -/
 theorem logChowla2_ineffective_v3 (A₀ : ℝ) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧

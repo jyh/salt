@@ -112,7 +112,7 @@ private lemma totient_reindex {p r : ℕ} (hp : p.Prime) (hrsf : Squarefree r)
 
 /-- **W2-2 (P3.b), the `φ`-weighted marked-prime sum.** For a prime `p ∤ W'`,
 the sub-sum of the one-dimensional moment atom restricted to multiples of
-`p` is at most `(1/(p−1))` times an explicit `(W', a)`-uniform constant
+`p` is at most `(1/(p−1))` times a constant `c_up ≥ 0` free of `z` (in the proof, free of `p` too)
 times `(log z)^{a+1}`. -/
 theorem marked_prime_phi (W' : ℕ) (_hW' : Squarefree W') (hpos : 0 < W')
     (p : ℕ) (hp : p.Prime) (_hpW' : ¬ p ∣ W') (a : ℕ) :

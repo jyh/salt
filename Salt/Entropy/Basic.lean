@@ -8,7 +8,7 @@ Derivative work notice. This file is adapted from the Polynomial Freiman–Ruzsa
 a177b2e4abe4b31c8024b9afebe646bf6bb8f91b (upstream toolchain
 `leanprover/lean4:v4.33.0-rc1`).
 
-Original authors: Terence Tao and the PFR project contributors.
+Original authors: the 24 of its CITATION.cff; organized by Yaël Dillies and Terence Tao.
 
 Modifications for Salt (ported to mathlib v4.32.0-rc1, toolchain
 `leanprover/lean4:v4.32.0-rc1`):
@@ -28,12 +28,12 @@ Modifications for Salt (ported to mathlib v4.32.0-rc1, toolchain
   instance context; unported (reachable but out-of-subset) lemmas are omitted.
   Declarations that consume the dropped imports are skipped — see the
   FROZEN-SUBSET note below.
-- All ported declarations, names, notation, and proof bodies are verbatim from
-  upstream; drift v4.33-rc1 → v4.32.0-rc1 required no statement or proof
-  changes, and this file has no measure-finite-support `.support` projections,
-  so the `Measure.finSupport` rename does not apply.
+- All ported declarations, names and proof bodies are verbatim from upstream but for one
+  notation: 12 declarations write its pair `⟨X, Y⟩` (`PFR/ForMathlib/Pair.lean`, not ported) out
+  as `fun ω ↦ (X ω, Y ω)`. The drift v4.33-rc1 → v4.32.0-rc1 required nothing else, and no
+  finite-support `.support` projection is here: the `Measure.finSupport` rename does not apply.
 - Docstrings added by Salt (2026-11-01, the O83 documentation lane) to the 4 upstream
-  declarations that carried none; names, statements and bodies are unchanged.
+  declarations that carried none; the three `example`s at the end are Salt's too.
 -/
 import Mathlib
 import Salt.Entropy.Kernel.MutualInfo
@@ -64,7 +64,7 @@ import Salt.Entropy.Mathlib.ConditionalProbability
 ## Main statements
 
 * `chain_rule`: $H[⟨X, Y⟩] = H[Y] + H[X | Y]$
-* `entropy_cond_le_entropy`: $H[X | Y] ≤ H[X]$. (Chain rule another way.)
+* `condEntropy_le_entropy`: $H[X | Y] ≤ H[X]$. (Chain rule another way.)
 * `entropy_triple_add_entropy_le` (Submodularity of entropy.) :
   $H[X, Y, Z] + H[Z] ≤ H[X, Z] + H[Y, Z]$.
 
@@ -121,8 +121,8 @@ lemma entropy_le_log_card [Fintype S] [MeasurableSingletonClass S]
 
 /-- If `X`, `Y` are `S`-valued and `T`-valued random variables, and `Y = f(X)` for
 some injection `f : S \to T`, then `H[Y] = H[X]`.
-One can also use `entropy_of_comp_eq_of_comp` as an alternative if verifying injectivity is fiddly.
-For the upper bound only, see `entropy_comp_le`. -/
+For kernels, `Kernel.entropy_of_map_eq_of_map` is an alternative if verifying injectivity is
+fiddly; for the upper bound only, see `Kernel.entropy_map_le`. -/
 lemma entropy_comp_of_injective [MeasurableSpace T] [Countable S] [MeasurableSingletonClass S]
     [MeasurableSingletonClass T]
     (μ : Measure Ω) (hX : Measurable X) (f : S → T) (hf : Function.Injective f) :

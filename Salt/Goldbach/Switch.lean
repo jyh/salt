@@ -264,20 +264,6 @@ end Facts
 
 /-! ## Part C — the sieve-class side conditions and the sharp cB upper keystone -/
 
-/-- **`hnu`** — `ν(q) ≤ 1/(q−1)` at every sifting prime (the same `nuChen`, so `twinA1_hnu`
-transfers verbatim). -/
-lemma gold_switch_hnu (Ps : ℕ) : ∀ q ∈ Ps.primeFactors, nuChen q ≤ 1 / ((q : ℝ) - 1) :=
-  twinA1_hnu Ps
-
-/-- **`hguard`** — the hypothesis-(4) threshold guard at every sifting prime, from the ℚ-window
-floor `q ≥ w₀(ε)` (the `twinA1_hguard` route; the guard is generic in the modulus). -/
-lemma gold_switch_hguard {Ps : ℕ} {ε : ℝ} (hε : 0 < ε) (hw0 : 3 ≤ w0R ε)
-    (hPodd : ∀ p ∈ Ps.primeFactors, 3 ≤ p)
-    (hPlow : ∀ p ∈ Ps.primeFactors, w0R ε ≤ (p : ℝ)) :
-    ∀ q ∈ Ps.primeFactors,
-      3 ≤ (q : ℝ) ∧ 19 / Real.log q + 4 / ((q : ℝ) - 1) ≤ Real.log (1 + ε) :=
-  twinA1_hguard hε hw0 hPodd hPlow
-
 /-- **`gold_switch_upper_B` — the sharp (cB) upper linear sieve at the Goldbach switched
 instance.**  A verbatim instantiation of `switch_upper_B`: `twin_A2_per_prime_B` is generic in
 the `BoundingSieve`, the guards are Ps-based, and `totalMass ≥ 0` is `goldSwitch_totalMass_nonneg`.
@@ -305,8 +291,8 @@ theorem gold_switch_upper_B (N z y Ps Dlev : ℕ) (ε K Q : ℝ)
   have hzTop : ∀ q ∈ s.prodPrimes.primeFactors, q < y := hPy
   have hguard : ∀ q ∈ s.prodPrimes.primeFactors,
       3 ≤ (q : ℝ) ∧ 19 / Real.log q + 4 / ((q : ℝ) - 1) ≤ Real.log (1 + ε) :=
-    gold_switch_hguard hε hw0 hPodd hPlow
-  have hnu : ∀ q ∈ s.prodPrimes.primeFactors, s.nu q ≤ 1 / ((q : ℝ) - 1) := gold_switch_hnu Ps
+    twinA1_hguard hε hw0 hPodd hPlow
+  have hnu : ∀ q ∈ s.prodPrimes.primeFactors, s.nu q ≤ 1 / ((q : ℝ) - 1) := twinA1_hnu Ps
   have htm : 0 ≤ s.totalMass := goldSwitch_totalMass_nonneg N z y Ps hPs hPodd
   have h := twin_A2_per_prime_B s y Dlev ε K Q hD2 htm hQ hzTop hguard hnu hε.le
     (lt_of_le_of_lt hεsmall (by norm_num)) hKe (stepHypWPC_sharpB ε hε.le hεsmall) h4 hStop
@@ -549,8 +535,8 @@ theorem gold_block_switch_upper_B (N z y : ℕ) (ε₀ : ℝ) (j Ps Dlev : ℕ) 
   have hzTop : ∀ q ∈ s.prodPrimes.primeFactors, q < y := hPy
   have hguard : ∀ q ∈ s.prodPrimes.primeFactors,
       3 ≤ (q : ℝ) ∧ 19 / Real.log q + 4 / ((q : ℝ) - 1) ≤ Real.log (1 + ε) :=
-    gold_switch_hguard hε hw0 hPodd hPlow
-  have hnu : ∀ q ∈ s.prodPrimes.primeFactors, s.nu q ≤ 1 / ((q : ℝ) - 1) := gold_switch_hnu Ps
+    twinA1_hguard hε hw0 hPodd hPlow
+  have hnu : ∀ q ∈ s.prodPrimes.primeFactors, s.nu q ≤ 1 / ((q : ℝ) - 1) := twinA1_hnu Ps
   have htm : 0 ≤ s.totalMass := goldBlock_totalMass_nonneg N z y ε₀ j Ps hPs hPodd
   have h := twin_A2_per_prime_B s y Dlev ε K Q hD2 htm hQ hzTop hguard hnu hε.le
     (lt_of_le_of_lt hεsmall (by norm_num)) hKe (stepHypWPC_sharpB ε hε.le hεsmall) h4 hStop
@@ -585,8 +571,8 @@ theorem gold_block_switch_upper_B_W (N z y : ℕ) (ε₀ : ℝ) (j Q a Ps Dlev :
   have hzTop : ∀ q ∈ s.prodPrimes.primeFactors, q < y := hPy
   have hguard : ∀ q ∈ s.prodPrimes.primeFactors,
       3 ≤ (q : ℝ) ∧ 19 / Real.log q + 4 / ((q : ℝ) - 1) ≤ Real.log (1 + ε) :=
-    gold_switch_hguard hε hw0 hPodd hPlow
-  have hnu : ∀ q ∈ s.prodPrimes.primeFactors, s.nu q ≤ 1 / ((q : ℝ) - 1) := gold_switch_hnu Ps
+    twinA1_hguard hε hw0 hPodd hPlow
+  have hnu : ∀ q ∈ s.prodPrimes.primeFactors, s.nu q ≤ 1 / ((q : ℝ) - 1) := twinA1_hnu Ps
   have htm : 0 ≤ s.totalMass := goldBlockW_totalMass_nonneg N z y ε₀ j Q a Ps hPs hPodd
   have h := twin_A2_per_prime_B s y Dlev ε K QR hD2 htm hQR hzTop hguard hnu hε.le
     (lt_of_le_of_lt hεsmall (by norm_num)) hKe (stepHypWPC_sharpB ε hε.le hεsmall) h4 hStop
