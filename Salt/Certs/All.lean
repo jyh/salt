@@ -31,6 +31,7 @@ import Salt.Certs.BlindWeights
 import Salt.Certs.Repulsion
 import Salt.Certs.TwinCount
 import Salt.Certs.LinearSieve
+import Salt.Certs.FundamentalLemma
 
 /-!
 # `Salt/Certs/` — the comprehensibility-certificate layer, roll-call
@@ -134,7 +135,7 @@ its docstring exactly what, if anything, was traded for readability.
   and the bar reads `2/3 ≤ log 2` — **non-vacuous AND near-sharp, a 3.9 % margin.**
   The other two certs are hypothesis-free ⇒ EXEMPT.
 
-The fifteen files below certify headline names of `docs/RESULTS.md` that neither paper pins, so
+The sixteen files below certify headline names of `docs/RESULTS.md` that neither paper pins, so
 they have no row in the anchor table. Each says in its header what its theorem does not say.
 
 * `Salt/Certs/ChowlaSingleScale.lean` — `cert_log_chowla_windows`, `cert_log_chowla_along_sequence`,
@@ -213,6 +214,11 @@ they have no row in the anchor table. Each says in its header what its theorem d
   `Salt.Chen.linear_sieve_lower_rosser` together with the comparison of the main terms that they
   assume. Direction: **a composition**: Rosser's weights and large primes only, and no comparison
   left as a hypothesis.
+
+* `Salt/Certs/FundamentalLemma.lean` — `cert_fundamental_lemma`, with the application
+  `cert_fundamental_lemma_interval`, certifying `Salt.HB.fl_dim4_lower` and
+  `Salt.HB.fl_dim4_upper` together with the two facts that they assume. Direction: **a
+  composition**, at the weight parameter `1/4` and for `z ≥ e^{e^{1500}}`.
 
 ## OWED (target list v1, anchored rows remaining)
 `psiTot_pnt` [parked pending anchor ruling] — and NOTHING ELSE anchored.
@@ -309,4 +315,5 @@ open Salt.Tactic in
   Salt.Certs.cert_twin_prime_counting_eq Salt.Certs.cert_twin_count
   Salt.Certs.cert_linear_sieve Salt.Certs.cert_linear_sieve_functions
   Salt.Certs.cert_linear_sieve_witness
+  Salt.Certs.cert_fundamental_lemma Salt.Certs.cert_fundamental_lemma_interval
 
