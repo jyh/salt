@@ -810,7 +810,7 @@ theorem s13_band_log_calP_one_gk (K M : ℕ) :
   rw [calP_gk_one_eq]
   exact s11_log_calP_door_one M
 
-/-- `s13_band_loglog_calP_one` (:239) TRANSPORTED to the lever — the `𝒫₁` floor `24.58` is
+/-- `s13_band_loglog_calP_one` (:232) TRANSPORTED to the lever — the `𝒫₁` floor `24.58` is
 LEVEL 1 and therefore does not move. -/
 theorem s13_band_loglog_calP_one_gk (K M : ℕ) :
     (2458 / 100 : ℝ) ≤ Real.log (Real.log ((calP (Adoor M) (s13GK K M) 1 : ℕ) : ℝ)) := by
