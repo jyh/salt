@@ -641,9 +641,9 @@ def CompatFrontier (k₀ : ℕ) (T : ℝ) : Prop :=
 
 /-! ## The analytic frontier (with the sharp `k₀` floor) -/
 
-/-- **The analytic frontier**, proved for a tuple width with the floor `300 ≤ log k₀` (the sharp
-regime needs it; `3072 ≤ k₀` alone does not, but `_hdom` and `hckey` force it once a Chebyshev
-bound caps `c` below 178, unproved here).  Modulo the Part-A port-blocker `CompatFrontier`. -/
+/-- **The analytic frontier** from `EH (1 / 2)`, at a tuple width with `300 ≤ log k₀`, which the
+proof uses (`3072 ≤ k₀` alone does not give it; `_hdom` and `hckey` do, once a Chebyshev bound
+caps `c` below 178, unproved here).  Modulo the Part-A port-blocker `CompatFrontier`. -/
 theorem analyticFrontier_holds' (k₀ : ℕ) (c : ℝ) (Nc : ℕ) (hEH : EH (1 / 2))
     (hk3072 : 3072 ≤ k₀) (hlogk : 300 ≤ Real.log k₀) (hc0 : 0 < c)
     (_hdom : (282175488 : ℝ) ≤ c * Real.log k₀)
