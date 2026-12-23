@@ -700,7 +700,7 @@ theorem m4_hrowsSum_chi_door_zero'_L_gk_kwide (K : ℕ) :
   exact m4MrowChiEnd'_le_a2Mrow'_L_gk K hM hXd1 hCp
 
 /-- **⟦THE `a2Mrow'`-GENRE ROW FAMILY AT THE LINEAR DOOR, DENSITY-FREE⟧ AT THE G-LEVER**
-(`m4_hrowsSum_chi_door_zero'_L_gk`).  `m4_hrowsSum_chi_door_zero'_L` (:269) at the levered
+(`m4_hrowsSum_chi_door_zero'_L_gk`).  `m4_hrowsSum_chi_door_zero'_L` (:266) at the levered
 `G = s13GK K M`; frame `ThmA2Linear.calFrameK_doorH1_at_L_gk`, whence `K ≤ 1.7·10⁸`. -/
 theorem m4_hrowsSum_chi_door_zero'_L_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Ct : ℝ, 0 < Ct ∧
@@ -790,7 +790,7 @@ theorem m4_hrowsSlot_at_door_zero'_L_gk_kwide (K : ℕ) :
   simpa only [chiBarCoeff_doorRowDatum_L_gk] using hslot
 
 /-- **⟦THE SLOT, MET, DENSITY-FREE, AT THE LINEAR DOOR⟧ AT THE G-LEVER**
-(`m4_hrowsSlot_at_door_zero'_L_gk`).  `m4_hrowsSlot_at_door_zero'_L` (:317) at the lever —
+(`m4_hrowsSlot_at_door_zero'_L_gk`).  `m4_hrowsSlot_at_door_zero'_L` (:314) at the lever —
 the missing cross-group twin consumed by `M4ClosureRepairLinear` and `S16FlatTerminalLinear`. -/
 theorem m4_hrowsSlot_at_door_zero'_L_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Ct : ℝ, 0 < Ct ∧
@@ -879,7 +879,7 @@ theorem m4_chiSummedFreeRow_of_doorAssembly_pool_end'_L_gk_kwide (K : ℕ) :
 
 /-- **⟦A4 — ITEM 11 AT THE R1×R2 JOIN, AT THE LINEAR DOOR⟧ AT THE G-LEVER**
 (`m4_chiSummedFreeRow_of_doorAssembly_pool_end'_L_gk`) — THE FUSE, at `AdoorL` and the levered
-`G = s13GK K M`.  `m4_chiSummedFreeRow_of_doorAssembly_pool_end'_L` (:220) at the lever. -/
+`G = s13GK K M`.  `m4_chiSummedFreeRow_of_doorAssembly_pool_end'_L` (:217) at the lever. -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_pool_end'_L_gk (K : ℕ)
     (hK : K ≤ 170000000) :
     ∃ Ct Cp : ℝ, 0 < Ct ∧ 0 < Cp ∧
@@ -975,7 +975,7 @@ theorem m4_chiSummedFreeRow_of_doorAssembly_pool_zero'_L_gk_kwide (K : ℕ) :
 
 /-- **⟦A4 — ITEM 11 AT A FREE DENSITY CONSTANT AND THE FREE POOL, AT THE LINEAR DOOR⟧ AT THE
 G-LEVER** (`m4_chiSummedFreeRow_of_doorAssembly_pool_zero'_L_gk`).
-`m4_chiSummedFreeRow_of_doorAssembly_pool_zero'_L` (:368) at the lever. -/
+`m4_chiSummedFreeRow_of_doorAssembly_pool_zero'_L` (:361) at the lever. -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_pool_zero'_L_gk (K : ℕ)
     (hK : K ≤ 170000000) :
     ∃ Ct : ℝ, 0 < Ct ∧

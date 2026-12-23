@@ -932,7 +932,7 @@ The class machinery of §1 (`classSup`, `subWindowSup_le_sum_classSup`,
 `sq_inv_totient_sum_le_sum_sq`, `classSup_le_of_norm_le_one`) is datum-abstract and is
 re-instantiated at the lever's datum, never twinned. -/
 
-/-- **THE ANALYTIC ITEM AT THE LEVER** — `M4ClassBlockMeanSq` (:198). -/
+/-- **THE ANALYTIC ITEM AT THE LEVER** — `M4ClassBlockMeanSq` (:201). -/
 def M4ClassBlockMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (Bcl : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H →
     ∀ i < k, ∀ r, r < q →
@@ -983,7 +983,7 @@ theorem m4_sievedDoorSq_of_classMeanSq_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime
   m4_sievedDoorSq_of_sup_gk K hdrift
     (m4_cover_assembly_supQ_gk K hgates hBcl0 (m4_blockMeanSqSupQ_of_classMeanSq_gk K hcl))
 
-/-- **THE DOOR'S SIEVED WINDOW AT THE LEVER** — `doorSievedWindow` (:364), with the
+/-- **THE DOOR'S SIEVED WINDOW AT THE LEVER** — `doorSievedWindow` (:389), with the
 sub-window binder α-renamed `K ↦ Kw`.  THE SIEVE SET GENUINELY MOVES: `𝒫`, `𝒬` grow with the
 lever, so this is a different `Finset`. -/
 def doorSievedWindow_gk (K M Kw n : ℕ) : Finset ℕ :=
@@ -1223,7 +1223,7 @@ theorem m4_wave_closed_of_chi_split_gk (K : ℕ) :
   · exact m4_classMeanSq_of_chiMeanSq_gk K hchi H hlo hhi q hq hqQ i hik r hcop
   · exact hnoncop H hlo hhi q hq hqQ i hik r hr hcop
 
-/-- **THE SIEVED, χ-TWISTED DATUM AT THE LEVER** — `doorChiCoeff` (:708). -/
+/-- **THE SIEVED, χ-TWISTED DATUM AT THE LEVER** — `doorChiCoeff` (:760). -/
 def doorChiCoeff_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M : ℕ) : ℕ → ℂ :=
   memSCoeff (calP (Adoor M) (s13GK K M)) (calQK (Adoor M) (s13GK K M) M) 2 (liouChi χ)
 
@@ -1236,7 +1236,7 @@ theorem absWindowSum_doorChiCoeff_zero_gk (K : ℕ) {q : ℕ} (χ : DirichletCha
   rw [absWindowSum_zero, doorSievedWindow_gk, sievedWindow, Finset.sum_filter]
   rfl
 
-/-- **THE ROW INPUT, PER CHARACTER, AT THE LEVER** — `M4ChiRowMeanSq` (:726). -/
+/-- **THE ROW INPUT, PER CHARACTER, AT THE LEVER** — `M4ChiRowMeanSq` (:778). -/
 def M4ChiRowMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (MS : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H →
     ∀ i < k, ∀ χ : DirichletCharacter ℂ q,

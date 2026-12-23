@@ -3921,7 +3921,7 @@ theorem m4_rowDatum_dilated_L_gk_kwide (K : ℕ) :
       (by omega) hdA s hsL
 
 /-- **THE ROW DATUM AT EVERY DILATED BASE, AT THE LEVER** — `m4_rowDatum_dilated_L`
-(:3621). -/
+(:3426). -/
 theorem m4_rowDatum_dilated_L_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (Cq cq T₀ Xcap Cs Ccc : ℝ) (Kfl : ℕ → ℝ) (Xsk : ℝ) (Kcf : ℕ → ℝ) (Ctail : ℝ)
         (Kbox X₀w : ℕ → ℝ),
