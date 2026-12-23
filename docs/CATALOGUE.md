@@ -1,15 +1,15 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `ba7f2d84` · source digest `276acdfd3434f55c` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `168661d1` · source digest `a3ccface4aedcda3` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
 | ledgers read | ledgers with audit commands | names parsed | distinct names | resolved | unresolved | audited in 2+ ledgers | repeat mentions folded |
 |---|---|---|---|---|---|---|---|
-| 27 | 25 | 9256 | 9201 | 9199 | 2 | 0 | 55 |
+| 27 | 25 | 9252 | 9197 | 9195 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 24790 · corpus Prop-valued names (the hypothesis universe): 704.
+Declarations indexed across the tree: 24787 · corpus Prop-valued names (the hypothesis universe): 704.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 46 (no-hypothesis-found 39, conditional 7).
 
@@ -21,12 +21,12 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| no-hypothesis-found | 6818 | 299 | 2098 | 4644 | 415 | 425 | 42 |
-| conditional | 1692 | 29 | 220 | 1456 | 102 | 26 | 30 |
+| no-hypothesis-found | 6820 | 299 | 2100 | 4644 | 415 | 425 | 42 |
+| conditional | 1686 | 29 | 220 | 1456 | 102 | 26 | 24 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 477 | 0 | 68 | 367 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| **all** | 9201 | 328 | 2391 | 6666 | 577 | 468 | 73 |
+| **all** | 9197 | 328 | 2393 | 6666 | 577 | 468 | 67 |
 
 **`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: no premise says a proposition of this corpus, or `RiemannHypothesis`, by name. The premises are the binders and whatever the conclusion assumes at any depth (`∃ R, … ∧ (P R → goal)`), and each is read through `∀`, `∃`, `∀ᶠ`, `→` and `∧`. The parser can miss a proposition under `↔` or `∨`, or in an implicit binder. In 58 of these names a premise names a proposition where it is not assumed, or where the parser cannot tell; a section below lists them. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. The names whose premise a reader found open or unproved are marked and listed below; a name with no mark has not been cleared. Read the statement. Earlier versions of this page called this kind `unconditional`.
 
@@ -163,7 +163,6 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.S16BandLaneCBoundedL` | 17 |
 | `Salt.Entropy.Chowla.XCeilRider` | 16 |
 | `Salt.MR.DoorArithFrameRho` | 16 |
-| `Salt.RH.GRHDirichlet` | 16 |
 | `Salt.MR.A2Frame3` | 15 |
 | `Salt.Chen.StepHypWPC` | 14 |
 | `Salt.MR.CapFreeFloor3` | 14 |
@@ -181,6 +180,7 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.LevelGates` | 11 |
 | `Salt.MR.M4ChiSummedFreeRowH_L_gk` | 10 |
 | `Salt.MR.S16BandLaneCBoundedL_win` | 10 |
+| `Salt.RH.GRHDirichlet` | 10 |
 | `Salt.Twelve.PhiUpperAtom` | 10 |
 | `Salt.BV.SiegelWalfisz` | 9 |
 | `Salt.HB.N7Exit` | 9 |
@@ -598,7 +598,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.TwinBar.parity_wall_unconditional` | Salt/TwinBar/WallUnconditional.lean:43 | `Salt.TwinBar.SieveAgree` |
 | `Salt.TwinBar.no_parity_beating_certificate_unconditional` | Salt/TwinBar/WallUnconditional.lean:56 | `Salt.TwinBar.SieveAgree` |
 
-## no-hypothesis-found (6818)
+## no-hypothesis-found (6820)
 
 | name | file:line | objects |
 |---|---|---|
@@ -6226,6 +6226,8 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.SW.LFunction_partialFraction_remainder_diff` | Salt/SW/BCSup.lean:229 | sieves, characters |
 | `Salt.SW.psi_BV` | Salt/SW/BombieriVinogradov.lean:31 | sieves |
 | `Salt.SW.hasLevel_half` | Salt/SW/BombieriVinogradov.lean:39 | sieves |
+| `Salt.SW.psi_BV_at_one` | Salt/SW/BombieriVinogradov.lean:43 | sieves |
+| `Salt.SW.hasLevel_half_at_one` | Salt/SW/BombieriVinogradov.lean:47 | sieves |
 | `Salt.SW.zeta_full_box_count` | Salt/SW/BoxCompose.lean:193 | sieves |
 | `Salt.SW.zeta_local_density` | Salt/SW/BoxCompose.lean:201 | sieves |
 | `Salt.SW.zeta_local_density_card` | Salt/SW/BoxCompose.lean:208 | zeros, sieves |
@@ -7421,7 +7423,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Weil.stepanov_one_sided_card_le` | Salt/Weil/StepanovSolve.lean:254 | exponential sums |
 | `Salt.Weil.weil_stepanov` | Salt/Weil/WeilStepanov.lean:77 | exponential sums |
 
-## conditional (1692)
+## conditional (1686)
 
 | name | file:line | objects | hypotheses |
 |---|---|---|---|
@@ -9035,12 +9037,6 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.RH.psiTwist_le_halfint` | Salt/RH/GRHPsi.lean:423 | characters | `Salt.RH.GRHDirichlet` |
 | `Salt.RH.psiTwist_le_fine_of_GRH` | Salt/RH/GRHPsi.lean:447 | characters | `Salt.RH.GRHDirichlet` |
 | `Salt.RH.psiTwist_le_of_GRH` | Salt/RH/GRHPsi.lean:553 | characters | `Salt.RH.GRHDirichlet` |
-| `Salt.RH.noSiegelZerosAt_of_GRH` | Salt/RH/GRHStandoff.lean:32 | other | `Salt.RH.GRHDirichlet` |
-| `Salt.RH.three_primes_of_GRH` | Salt/RH/GRHStandoff.lean:36 | other | `Salt.RH.GRHDirichlet` |
-| `Salt.RH.gaps_le_636_of_GRH` | Salt/RH/GRHStandoff.lean:42 | other | `Salt.RH.GRHDirichlet` |
-| `Salt.RH.gaps_le_600_of_GRH` | Salt/RH/GRHStandoff.lean:48 | other | `Salt.RH.GRHDirichlet` |
-| `Salt.RH.chen_headline_of_GRH` | Salt/RH/GRHStandoff.lean:54 | other | `Salt.RH.GRHDirichlet` |
-| `Salt.RH.chen_goldbach_of_GRH` | Salt/RH/GRHStandoff.lean:59 | other | `Salt.RH.GRHDirichlet` |
 | `Salt.RH.deterministicMR_of_smallNonMember` | Salt/RH/MillerRabin.lean:21 | other | `Salt.RH.SmallNonMember` |
 | `Salt.RH.piLi2_three_of_RH` | Salt/RH/PiLi.lean:235 | other | `RiemannHypothesis` |
 | `Salt.RH.piLi2_two_of_RH` | Salt/RH/PiLi.lean:304 | other | `RiemannHypothesis` |
