@@ -1255,8 +1255,8 @@ is pure slack.  The window is then satisfied BY CONSTRUCTION at
 `Awin := max 162 ((log Cband + 20)/0.64)` — a real number, because `C_mu` carries no `A`
 (CMU-HUNT §1: every leaf of both rows is a closed form in the corpus's own literals).
 
-⟦WHAT IS INEFFECTIVE HERE⟧ nothing that was not already: `Cb` is a `Classical.choose`, so
-`Awin` is not a numeral — exactly the price §8 pays for `x₀` and `Hopq`.
+⟦WHAT IS INEFFECTIVE HERE⟧ nothing new: `Cb` is a `Classical.choose`, so this `Awin` is no numeral
+(§8 pays the same for `x₀`, `Hopq`).  `s16BandLaneCBoundedL_win_holds` has every `Awin ≥ 93.75`.
 
 Proof: the instance at `K` of `s16_bandLaneWinL_holds_uniform` (§9u, above). -/
 theorem s16_bandLaneWinL_holds (K : ℕ) :

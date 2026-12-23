@@ -1397,7 +1397,7 @@ carries) re-cut through `ramErr_moment_split` — is a design question, not an e
 
 Note also: the brief's named supplier `HybridMoments.lemma12_meansq_all_chi` (`:723`) does NOT
 fit this slot at all — its left-hand side is `∑_χ ∫ ‖spoly N (χ̄a)‖²`, not the capstone's
-`∑_χ ∫ ‖ramErr …‖²`.  `ramErr_meanSq_all_chi` (`:604`) is the shape-correct one. -/
+`∑_χ ∫ ‖ramErr …‖²`.  `ramErr_meanSq_all_chi` (`:615`) is the shape-correct one. -/
 theorem m4_capE_at_door_of_hcoef_L {q M Nd Xd P Q : ℕ} [NeZero q] {b cf : ℕ → ℂ} {Tann : ℝ}
     (hH : 0 < H83 ((Nd : ℕ) : ℝ) theta293) (hP : 1 ≤ P) (hT : 0 ≤ Tann)
     (hcoef : ∀ p m : ℕ, p.Prime → P ≤ p → p ≤ Q → ¬ p ∣ m →

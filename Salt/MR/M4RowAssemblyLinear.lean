@@ -235,7 +235,7 @@ theorem a2DoorGrade_nonneg_L_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) {X h C₁ M�
     (hh : 0 < h) : 0 ≤ a2DoorGrade_L_gk K M X h C₁ M₀ :=
   a2DoorGrade_L_nonneg hM hX hh
 
-/-- `m4_chiFreeRowSq_sum_at_door_L` (:289), at the lever. -/
+/-- `m4_chiFreeRowSq_sum_at_door_L` (:126), at the lever. -/
 theorem m4_chiFreeRowSq_sum_at_door_L_gk (K : ℕ) {q : ℕ} [NeZero q] {M Xd j : ℕ}
     {Cs Ccc C₁ M₀ ε : ℝ}
     (hM : 1 ≤ M)
@@ -278,7 +278,7 @@ theorem m4_chiFreeRowSq_sum_at_door_L_gk (K : ℕ) {q : ℕ} [NeZero q] {M Xd j 
   unfold a2DoorGrade_L_gk
   ring
 
-/-- `DoorFuseFrame_L` (:440), at the lever.  Two of the eleven fields move: `gP1`'s `𝒫₁` is
+/-- `DoorFuseFrame_L` (:171), at the lever.  Two of the eleven fields move: `gP1`'s `𝒫₁` is
 written at the levered base and `gRows` reads `ThmA2.a2RowsSum_gk`. -/
 structure DoorFuseFrame_L_gk (K : ℕ) (M Xd j : ℕ) (Cs Ccc ε : ℝ) : Prop where
   /-- `e ≤ X_d` — the frozen interface's lower scale pin. -/
