@@ -6,7 +6,6 @@ Authors: Jason Hickey, Claude
 import Salt.MR.M4RowLinear
 import Salt.MR.M4Assembly
 import Salt.MR.M4Collapse
-import Salt.MR.M4DoorClosePool
 import Salt.MR.M4AssemblyPool
 import Salt.MR.M4BaseNarrow
 import Salt.MR.M4RowsChiEnd
