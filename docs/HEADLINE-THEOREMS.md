@@ -65,7 +65,7 @@ theorem chen_goldbach : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N →
 
 **Siegel–Walfisz, unconditional**: for every `A > 0` and `C > 0` there is a `K` such that, at every `x ≥ 2`, `|ψ(x;q,a) − x/φ(q)| ≤ K·x/(log x)^A` uniformly for `1 ≤ q ≤ (log x)^C`, `a` reduced.
 
-`Salt/SW/Gate.lean:150` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:254`
+`Salt/SW/Gate.lean:150` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:256`
 
 ```lean
 theorem siegelWalfisz_holds : Salt.BV.SiegelWalfisz
@@ -84,7 +84,7 @@ def SiegelWalfisz : Prop :=
 
 **Bounded prime gaps, unconditionally**: `∃ C`, infinitely many prime pairs within `C`. The gate composed with the BV+Maynard chain.
 
-`Salt/SW/Gate.lean:376` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:254`
+`Salt/SW/Gate.lean:376` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:256`
 
 ```lean
 theorem bounded_gaps_unconditional :
