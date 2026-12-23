@@ -73,7 +73,7 @@ DECLARED LIMITS (printed beside every verdict):
   * An antecedent that is neither a plain relation nor a HIDDEN bound is not seen, whatever it names: a predicate of a
     chosen structure (`Door R → P`, `(∀ H, R.Hlo ≤ H → …) → P`), a membership (`K ∈ Set.Ici 2`).
   * Definitions are matched by last name and number of explicit arguments; two of one name are both read.
-  * Any written bound on v in the rider's direction, however weak, takes v out of the shape, and so does `-10 ≤ 1 / v` beside `0 < v`, which always holds. A factor without v is taken
+  * Any written bound on v in the rider's direction, however weak, takes v out of the shape, and so does `-10 ≤ 1 / v` beside `0 < v`, which always holds; the same written of a partner that bounds v (`-10 ≤ 1 / w ∧ 0 < w ∧ v ≤ w`) takes v out too. A factor without v is taken
     positive unless it is written with a minus sign or names a constant of an `∃`: `5 ≤ A - A * K` is read as a bound from above
     for every A.
   * The shape does not say the statement is free: the rider's other side may depend on v's partners, H may hold for
@@ -699,7 +699,7 @@ LIMITS = [
     "    levels; an antecedent on a chosen structure that is no plain relation (`Door R`, `∀ H, R.Hlo ≤ H → …`) and a",
     "    membership (`K ∈ S`) are not seen, and that is the largest unseen class; a function type behind an `abbrev`, a",
     "    `let`, a definition of type `ℕ → Prop` and a conclusion that names the ORDER variable idly are not seen; any written",
-    "    bound on the constant in the rider's direction, however weak, takes it out (a factor without the constant is taken positive); the shape is not a verdict, and this gate kernel-checks no",
+    "    bound on the constant in the rider's direction, or on a partner that bounds it there, however weak, takes it out (a factor without the constant is taken positive); the shape is not a verdict, and this gate kernel-checks no",
     "    class (it reads that a `# kernel:` lemma is there and names the statement); a baselined statement edited into another of the same shape keeps its line.",
 ]
 
