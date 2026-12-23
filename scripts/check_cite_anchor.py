@@ -5,6 +5,8 @@
   python3 scripts/check_cite_anchor.py --base REV   and the pins ratchet: rc 1 if the pins file has more rows than at REV
   python3 scripts/check_cite_anchor.py --list       print each OFF cite as a pins row (class `owed`); rc 0
   python3 scripts/check_cite_anchor.py --verbose    also print the pinned cites and the cites not judged
+  python3 scripts/check_cite_anchor.py --mend       write the keyword line into each OFF cite of the forms SELF and
+                                                    AWAY, print each, then the gate
   python3 scripts/check_cite_anchor.py --self-test
 
 WHY. scripts/rekey_cites.py re-keys a cite by the offset an EDIT moves its line, and reads only the cites into
@@ -81,6 +83,14 @@ THE TEST. With K a keyword line of the name in the cited file:
            that is not the cite's subject). Counted, never OFF. A NOT-DECLARED cite whose name another file
            here declares is counted beside it and printed by --verbose (`ELSEWHERE`, with that file and
            line): a candidate for a reader, not a verdict, since a field or a binder can share a name.
+
+THE MENDER (--mend). A deletion above a declaration moves it, and every `name` (:N) that stands for it in this file or
+in another goes off; rekey_cites re-keys the first kind only, and the second not at all. --mend writes the keyword line
+into the number, digits only, for an OFF cite of the form SELF or AWAY whose name has ONE keyword line, and prints
+`MENDED` with the old and the new number. It does not know what the author meant: a number that was put on purpose on
+another line, or that stands beside the wrong name, gets the name's line too. Read each printed cite in its sentence,
+or pin it. The other forms, and a name with several keyword lines, are left OFF and counted; so is a cite that shares
+its line, name and number with a pinned one.
 
 THE PINS FILE (scripts/cite_anchor_pins.tsv; tab-separated; `#` lines are comments):
   citing <TAB> cited <TAB> name <TAB> offset <TAB> class <TAB> note
@@ -569,6 +579,49 @@ def judge(cites, pins):
             pinned.append((r, key[3]))
     unused = [(k, n) for k, n in sorted(left.items(), key=lambda kv: tuple(map(str, kv[0]))) if n > 0]
     return off, pinned, unused
+
+
+def mend(tree, off, pinned=()):
+    """(texts, edits, left). For each cite of OFF of the form SELF or AWAY whose name has one keyword line: its number
+    becomes that line, digits only. texts: citing file -> its new lines; edits: (citing, the line the number stands on,
+    name, old, new); left: how many OFF cites stay (another form, several keyword lines, a pinned twin on the line)."""
+    texts, edits, left = {}, [], 0
+    twins = {(r[0], r[1], r[3], r[4]) for r, _o in pinned}
+    for r in off:
+        rel, ln, form, name, n, _st, _f, offs, _path = r
+        if form not in ("SELF", "AWAY") or len(offs) != 1 or (rel, ln, name, n) in twins:
+            left += 1
+            continue
+        L, i, new = texts.get(rel) or list(tree.lines(rel)), ln - 1, str(n - offs[0])
+        head = L[i].rstrip()
+        ext = with_next(L, i)[1] if head.endswith("`") else head      # as scan reads it
+        m = next(m for m in SELF.finditer(ext) if m.start() < len(head) and m.group(1) == name
+                 and int(m.group(2) or m.group(3)) == n)
+        s, e = m.span(2) if m.group(2) else m.span(3)
+        if s >= len(head):                                            # the number stands on the next line
+            i, cut = i + 1, len(head) + 1 - CONT.match(L[i + 1]).end()
+            s, e = s - cut, e - cut
+        L[i] = L[i][:s] + new + L[i][e:]
+        texts[rel] = L
+        edits.append((rel, i + 1, name, n, int(new)))
+    return texts, edits, left
+
+
+def run_mend(root, pins_text, only=None, why=None, out=print):
+    """--mend: write what mend() gives, print each edit, then the gate's own verdict on the mended tree."""
+    tree = Tree(root, only)
+    off, pinned, _unused = judge(scan(root, tree=tree), parse_pins(pins_text)[0] if pins_text is not None else [])
+    texts, edits, left = mend(tree, off, pinned)
+    for rel, L in texts.items():
+        with open(os.path.join(root, rel), "w", encoding="utf-8", newline="") as fh:
+            fh.write("\n".join(L))
+    for rel, ln, name, old, new in edits:
+        out(f"MENDED  {rel}:{ln}  `{name}` (:{old}) -> (:{new})"
+            + ("  [the line is over 100 characters now]"
+               if len(tree.lines(rel)[ln - 1]) <= 100 < len(texts[rel][ln - 1]) else ""))
+    out(f"mended: {len(edits)} cite(s) in {len(texts)} file(s), digits only; {left} OFF cite(s) of another form, with several "
+        f"keyword lines or beside a pinned twin are left. Read each in its sentence: the number is the NAME's line now")
+    return run(root, pins_text, only=only, why=why, out=out)
 
 
 def ratchet(base_text, head_text):
@@ -1601,6 +1654,53 @@ def _self_test_inner():
               full[0] == 0 and bare_[0] == 1 and len(offA) == 8
               and [x for x in bare_[1] if x.startswith("OFF ") and "AWAY `F.far` (Salt/F.lean:2)" in x] != []
               and sum(x.startswith("OFF ") for x in bare_[1]) == 8)
+        # --mend on the same tree: eight OFF cites, seven SELF or AWAY (two of them on line 9, one wrapped) and one BARE
+        read_ = lambda rel: open(os.path.join(da, rel), encoding="utf-8", newline="").read().split("\n")
+        before, sinkM = {rel: read_(rel) for rel in treeA.files}, []
+        # first with one of them pinned: it stays as it is
+        bareA = [x for x in offA if x[2] == "BARE"]
+        awayA = [x for x in offA if x[1] == 3]
+        treeM = Tree(da)
+        _tx, ed, stay = mend(treeM, *judge(scan(da), parse_pins(hdA + rowA(awayA[0]))[0])[:2])
+        check("mend: a pinned cite is not mended, a BARE one is left and counted, and mend() itself writes nothing",
+              len(bareA) == 1 and len(ed) == 6 and stay == 1 and 3 not in [e[1] for e in ed]
+              and {rel: read_(rel) for rel in treeA.files} == before
+              and {rel: treeM.lines(rel) for rel in treeA.files} == before)
+        pinB = hdA + rowA(bareA[0])                                   # from here the BARE one has its row
+        rcM = run_mend(da, pinB, out=sinkM.append)
+        after = {rel: read_(rel) for rel in treeA.files}
+        digits = lambda l: re.sub(r"\d+", "#", l)
+        check("mend: every OFF cite of the two forms gets its name's keyword line, the wrapped one on its second line and "
+              "both of one line; the gate after it is rc 0",
+              rcM == 0 and sum(x.startswith("MENDED ") for x in sinkM) == 7
+              and [x for x in scan(da) if x[5] == "OFFSET" and x[2] in ("SELF", "AWAY")] == []
+              and "Salt/L.lean:5  `F.far` (:2) -> (:3)" in "\n".join(sinkM)
+              and "(:3)" in after["Salt/L.lean"][4] and before["Salt/L.lean"][3] == after["Salt/L.lean"][3])
+        check("mend: only digits change, and only on the lines it prints",
+              all(list(map(digits, before[rel])) == list(map(digits, after[rel])) for rel in before)
+              and sorted({f"{rel}:{i + 1}" for rel in before for i, (x, y) in enumerate(zip(before[rel], after[rel])) if x != y})
+              == sorted({x.split()[1] for x in sinkM if x.startswith("MENDED ")}))
+        sinkN = []
+        check("mend: a second run writes nothing", run_mend(da, pinB, out=sinkN.append) == 0
+              and sinkN[0].startswith("mended: 0 cite(s)") and {rel: read_(rel) for rel in treeA.files} == after)
+        with open(os.path.join(da, "Salt/M.lean"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(["-- `far` (:3) ON, `far` (:1) AWAY, `F.far` (:1) LEAF, `two` (:9) of two keyword lines", "",
+                                "-- `far` (`Salt/F.lean:1`) NAMED", "theorem A.two : True := trivial",
+                                "theorem B.two : True := trivial", ""]))
+        sinkO = []
+        rcO = run_mend(da, pinB, out=sinkO.append)
+        check("mend: the other forms and a name with two keyword lines stay OFF, are counted, and the rc stays 1",
+              rcO == 1 and [x for x in sinkO if x.startswith("MENDED ")] == ["MENDED  Salt/M.lean:1  `far` (:1) -> (:3)"]
+              and any("3 OFF cite(s) of another form" in x for x in sinkO)
+              and read_("Salt/M.lean")[:3] == ["-- `far` (:3) ON, `far` (:3) AWAY, `F.far` (:1) LEAF, `two` (:9) of two keyword lines", "",
+                                               "-- `far` (`Salt/F.lean:1`) NAMED"])
+        with open(os.path.join(da, "Salt/N.lean"), "w", encoding="utf-8") as fh:
+            fh.write("-- `far` (:1) and `far` (:1)\n")
+        rowN = "\t".join(["Salt/N.lean", F, "far", "-2", "hand", "self-test"]) + "\n"
+        offN, pinnedN, _u = judge([x for x in scan(da) if x[0] == "Salt/N.lean"], parse_pins(hdA + rowN)[0])
+        check("mend: of two equal cites on one line with one pins row, the unpinned one is left: nobody can tell them apart",
+              len(offN) == 1 and len(pinnedN) == 1 and mend(Tree(da), offN, pinnedN) == ({}, [], 1)
+              and len(mend(Tree(da), offN)[1]) == 1)
     # a sixth tree: the LEAF form, `Leaf.decl` (:N) in its three shapes (row 594): the file is named by its stem only
     lf = [f"-- `A.foo` (:{kfoo}) the plain shape on its keyword line",                                  # 1
           f"-- `A.foo` (`:{kfoo}`) the number in its own backticks",                                    # 2
@@ -2001,7 +2101,7 @@ def main(argv):
     if "--self-test" in argv:
         return self_test()
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    base, verbose, listing, i = False, False, False, 0
+    base, verbose, listing, mending, i = False, False, False, False, 0
     while i < len(argv):
         a = argv[i]
         if a == "--base" and i + 1 < len(argv):
@@ -2011,6 +2111,8 @@ def main(argv):
             verbose = True
         elif a == "--list":
             listing = True
+        elif a == "--mend" and len(argv) == 1:
+            mending = True
         else:
             print(__doc__.split("\n\n")[1])
             return 2
@@ -2023,6 +2125,8 @@ def main(argv):
     base_text = show_base(root, base) if base is not False else False
     base_read = (lambda: base_reader_cites(root, base)) if base is not False else None
     only, why = candidates(root)
+    if mending:
+        return run_mend(root, pins_text, only=only, why=why)
     return run(root, pins_text, base_text=base_text, verbose=verbose, listing=listing, base_read=base_read,
                only=only, why=why)
 
