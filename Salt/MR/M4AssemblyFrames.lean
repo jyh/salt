@@ -676,7 +676,7 @@ remains is exactly three groups, and every member of each is named:
 
 /-! ## §GK — the G-lever twin -/
 
-/-- `gP1_at_socketBase_decay (:296)` at the lever. -/
+/-- `gP1_at_socketBase_decay (:292)` at the lever. -/
 theorem gP1_at_socketBase_decay_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s : ℕ} {Cs : ℝ}
     (hb : SocketBase R M H L q j A s) (hX1 : (1 : ℝ) ≤ Real.log (((A + s : ℕ)) : ℝ))
     (htop : 374784 * Cs * Real.exp 3 * (1 / ((calP (Adoor M) (s13GK K M) 1 : ℕ) : ℝ))
@@ -691,7 +691,7 @@ Four slots.  `level1`, `p2` and `dens` are base UPPER caps and go through §3's 
 `endpt` reads the base on BOTH sides (`1/X_d` against `(log X_d)^{−θ₂₉₃}/4`) and is a
 base-LOWER demand, discharged outright from the ARM's floor. -/
 
-/-- `gRowsZeroGate'''_at_socket (:356)` at the lever. -/
+/-- `gRowsZeroGate'''_at_socket (:352)` at the lever. -/
 theorem gRowsZeroGate'''_at_socket_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s : ℕ} {Ccc : ℝ}
     (hb : SocketBase R M H L q j A s)
     (hL : (10000000000 : ℝ) ≤ Real.log (((A + s : ℕ)) : ℝ))
@@ -719,7 +719,7 @@ is a base-LOWER demand: taking logs it reads `12·log 2 ≤ (1−1/500−θ₂�
 `loglog X_d ≥ 8.37`.  The ARM delivers `356600`.  ⟦THE DIRECTION IS AS HOPED⟧ — the examiner's
 corrected exponent does not flip the demand's sign. -/
 
-/-- `ege_line_of_capGatePerBlock (:575)` at the lever. -/
+/-- `ege_line_of_capGatePerBlock (:571)` at the lever. -/
 theorem ege_line_of_capGatePerBlock_gk (K : ℕ) {Cq cs T₀ Kq Ks C : ℝ} {M Nd q P Q Hreg : ℕ}
     {Tann Rrad Rbd CR EP2 epsr : ℝ}
     (hg : S13CapGatePerBlock_gk K Cq cs T₀ Kq Ks C M Nd q P Q Hreg Tann Rrad Rbd CR EP2 epsr) :
@@ -749,7 +749,7 @@ floor is linear in `Adoor M·M`, this one quadratic).  It is therefore carried a
 binder of the same genre as ⟦gate 8⟧ and the `gP1` top instance — the consumer's arithmetic,
 in the open. -/
 
-/-- `doorRowZeroBase_at_socket (:605)` at the lever. -/
+/-- `doorRowZeroBase_at_socket (:601)` at the lever. -/
 theorem doorRowZeroBase_at_socket_gk (K : ℕ) {M Xd j : ℕ} {cU : ℕ → ℂ} {bU : ℕ → ℕ → ℂ}
     (hM : 1 ≤ M) (hXd : s13BlockFloor_gk K M ≤ Xd) (hj : doorRowFloor M ≤ j)
     (hcoef : ∀ i ∈ Finset.Icc 1 2,
@@ -759,7 +759,7 @@ theorem doorRowZeroBase_at_socket_gk (K : ℕ) {M Xd j : ℕ} {cU : ℕ → ℂ}
   obtain ⟨hQ2, hreg, hbig, hfour, hQ1⟩ := s13_doorRowZeroBase_five_gk K hM hXd hj
   exact ⟨hQ2, hcoef, hreg, hbig, hfour, hQ1⟩
 
-/-- `doorRowEndBase_at_socket (:616)` at the lever. -/
+/-- `doorRowEndBase_at_socket (:612)` at the lever. -/
 theorem doorRowEndBase_at_socket_gk (K : ℕ) {M Xd j : ℕ} {cU : ℕ → ℂ} {bU : ℕ → ℕ → ℂ}
     (hM : 1 ≤ M) (hXd : s13BlockFloor_gk K M ≤ Xd) (hj : doorRowFloor M ≤ j)
     (hcoef : ∀ i ∈ Finset.Icc 1 2,
@@ -775,7 +775,7 @@ theorem doorRowEndBase_at_socket_gk (K : ℕ) {M Xd j : ℕ} {cU : ℕ → ℂ} 
   obtain ⟨hQ2, hreg, hbig, hfour, hQ1⟩ := s13_doorRowZeroBase_five_gk K hM hXd hj
   exact ⟨hQ2, hcoef, hreg, hbig, hdom, hfour, hQ1⟩
 
-/-- `doorRowZeroBase_family (:632)` at the lever. -/
+/-- `doorRowZeroBase_family (:628)` at the lever. -/
 theorem doorRowZeroBase_family_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {cU : ℕ → ℂ} {bU : ℕ → ℕ → ℂ}
     (hM : 1 ≤ M)
     (hblock : ∀ H L q j A s : ℕ, SocketBase R M H L q j A s → s13BlockFloor_gk K M ≤ A + s)
@@ -788,7 +788,7 @@ theorem doorRowZeroBase_family_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {cU : �
     doorRowZeroBase_at_socket_gk K hM (hblock H L q j A s hb) hb.2.2.2.2.2.2.1
       (hcoef H L q j A s hb)
 
-/-- `doorRowEndBase_family (:645)` at the lever. -/
+/-- `doorRowEndBase_family (:641)` at the lever. -/
 theorem doorRowEndBase_family_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {cU : ℕ → ℂ} {bU : ℕ → ℕ → ℂ}
     (hM : 1 ≤ M)
     (hblock : ∀ H L q j A s : ℕ, SocketBase R M H L q j A s → s13BlockFloor_gk K M ≤ A + s)

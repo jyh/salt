@@ -4490,7 +4490,7 @@ theorem norm_doorChiCoeff_le_one_L_gk (K : ℕ) {q : ℕ} (χ : DirichletCharact
   norm_memSCoeff_le_one (norm_liouChi_le_one χ) _ _ 2 n
 
 /-- **THE TRIVIAL GRADE AT THE DOOR ROW, AT THE LEVER** — `doorRow_trivial_grade_L`
-(:4041). -/
+(:4036). -/
 theorem doorRow_trivial_grade_L_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) (M : ℕ)
     {Xd : ℕ} (j : ℕ) (hXd : 0 < Xd) :
     1 / ((Xd : ℕ) : ℝ)
@@ -4728,7 +4728,7 @@ set_option maxHeartbeats 4000000 in
 -- ~85-conjunct destructuring plus the capstone's 86-argument application) is the whole
 -- cost — no tactic search happens here, every step is `exact`-shaped
 /-- **THE DOOR ROW'S MEAN SQUARE, CARRIED, AT THE LEVER** — `m4_door_meansq_carried_L`
-(:4118). -/
+(:4113). -/
 theorem m4_door_meansq_carried_L_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (Cq cq T₀ Xcap Cs Ccc : ℝ) (Kfl : ℕ → ℝ) (Xsk : ℝ) (Kcf : ℕ → ℝ) (Ctail : ℝ),
       0 < Cq ∧ 0 < cq ∧ 3 ≤ T₀ ∧ 0 < Xcap ∧ 0 < Cs ∧ 0 < Ccc ∧ (∀ Qm : ℕ, 0 ≤ Kfl Qm) ∧
@@ -4845,7 +4845,7 @@ set_option maxHeartbeats 1600000 in
 -- same cause as the landed §5: elaborating the register (which mentions `DoorRowCarried_L_gk`
 -- under six binders) against `m4_wave_closed_of_dyadicRow_L_gk`'s own list is the whole cost
 /-- **THE M4 WAVE, STRUCTURALLY CLOSED, AT THE LEVER** — `m4_wave_structurally_closed_L`
-(:4283).  The register is the landed one at `G := s13GK K M`; the two analytic arms and every
+(:4278).  The register is the landed one at `G := s13GK K M`; the two analytic arms and every
 regime gate are unchanged in shape. -/
 theorem m4_wave_structurally_closed_L_gk (K : ℕ) (hK : K ≤ 170000000) (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ),
@@ -7655,7 +7655,7 @@ set_option maxHeartbeats 1600000 in
 -- `m4_wave_structurally_closed_L_gk`'s own budget: the register mentions `DoorRowCarriedT0_L_gk`
 -- under six binders, and that is the whole cost
 /-- **THE M4 WAVE, `T₀`-ARM DISCHARGED, AT THE LEVER** — `m4_wave_closed_T0_discharged_L`
-(:7260). -/
+(:7255). -/
 theorem m4_wave_closed_T0_discharged_L_gk (K : ℕ) (hK : K ≤ 170000000) (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧

@@ -702,7 +702,7 @@ theorem m4_wave_closed_coprime_discharged_False_L_gk_kwide (K : ℕ)
     hK0, hX₀0, hmain⟩
 
 /-- **THE M4 WAVE, BOTH ARMS DISCHARGED, AT THE LEVER** — `m4_wave_closed_coprime_discharged_L`
-(:426). -/
+(:425). -/
 theorem m4_wave_closed_coprime_discharged_L_gk (K : ℕ) (hK : K ≤ 170000000) (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
@@ -3920,7 +3920,7 @@ theorem m4_rowDatum_dilated_L_gk_kwide (K : ℕ) :
       (by omega) hdA s hsL
 
 /-- **THE ROW DATUM AT EVERY DILATED BASE, AT THE LEVER** — `m4_rowDatum_dilated_L`
-(:3426). -/
+(:3425). -/
 theorem m4_rowDatum_dilated_L_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (Cq cq T₀ Xcap Cs Ccc : ℝ) (Kfl : ℕ → ℝ) (Xsk : ℝ) (Kcf : ℕ → ℝ) (Ctail : ℝ)
         (Kbox X₀w : ℕ → ℝ),
