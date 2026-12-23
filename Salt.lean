@@ -79,3 +79,4 @@ import Salt.MR.RiderWitnesses
 import Salt.MR.DoorOrderWitnesses
 import Salt.MR.RiderWitnessesSteps
 import Salt.MR.StandaloneWitnesses
+import Salt.MR.StandaloneWitnessesB36

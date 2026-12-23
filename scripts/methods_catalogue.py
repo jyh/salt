@@ -387,7 +387,8 @@ INHABITANT_FILES = ("Salt/MR/VacuityWitnesses.lean", "Salt/MR/DoorFailsWitnesses
                     "Salt/MR/JointWitnessesSide.lean", "Salt/MR/JointWitnessesTower.lean",
                     "Salt/MR/JointWitnessesField.lean",
                     "Salt/MR/StandaloneWitnessesB37.lean",
-                    "Salt/MR/StandaloneWitnesses.lean")
+                    "Salt/MR/StandaloneWitnesses.lean",
+                    "Salt/MR/StandaloneWitnessesB36.lean")
 
 
 def def_body(d, decls):
