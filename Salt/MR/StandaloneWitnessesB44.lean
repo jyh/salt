@@ -86,7 +86,8 @@ theorem one_cast_le_arcDen_b44 (R : ChowlaRegime) : ((1 : ℕ) : ℝ) ≤ arcDen
   rw [Nat.cast_one]
   exact one_le_arcDen_of_regime (R := R) le_rfl
 
-/-- `m4ChiFreeRowMeanSqAZ_trivial_witness` USED at `L = H₋`, `q = 1`, `j = 0`, `A = 1`, `s = 0`. -/
+/-- `m4ChiFreeRowMeanSqAZ_trivial_witness` USED at `L = H₋`, `q = 1`,
+`χ = 1`, `j = 0`, `A = 1`, `s = 0`. -/
 theorem m4ChiFreeRowMeanSqAZ_trivial_witness_at (Ad zd : ℕ) (R : ChowlaRegime) (M : ℕ) :
     type_of% (m4ChiFreeRowMeanSqAZ_trivial_witness Ad zd R M R.Hlo le_rfl R.hHlohi R.Hlo le_rfl 1
       one_pos (one_cast_le_arcDen_b44 R) 1 0 (Nat.zero_le _) 1 one_pos 0 (Nat.zero_le _)) :=

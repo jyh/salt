@@ -1,15 +1,15 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `13b90cd8` · source digest `eac8e16f136e35b9` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `1d195534` · source digest `f5e538536a4d1068` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 24992 · with a proof/definition body: 24992 · direct corpus references (edges): 92207 · audited results: 9197 · corpus Prop-valued names: 703.
+Declarations indexed: 25013 · with a proof/definition body: 25013 · direct corpus references (edges): 92295 · audited results: 9197 · corpus Prop-valued names: 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited results carrying the mark: 47 (no-hypothesis-found 40, conditional 7) · marked names in a producers list: 0.
 
-Free-rider baseline (`scripts/free_riders_baseline.tsv`, O114): 98 lines of a marked class (`free`, `unread`) · declarations matched: 98 · lines matching no indexed declaration: 0 · audited results carrying the mark: 79 (no-hypothesis-found 13, conditional 66) · marked names in a producers list: 0.
+Free-rider baseline (`scripts/free_riders_baseline.tsv`, O114): 133 lines of a marked class (`free`, `unread`) · declarations matched: 133 · lines matching no indexed declaration: 0 · audited results carrying the mark: 100 (no-hypothesis-found 15, conditional 85) · marked names in a producers list: 0.
 
 ## Hypothesis status (Deliverable A)
 
@@ -316,7 +316,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.TwinBar.FourBar` | DISCHARGED | 1 | `Salt.TwinBar.fourBar_holds` ✓audited (Salt/TwinBar/FourBarAsm.lean:494) |
 | `Salt.TwinBar.TripleBar` | DISCHARGED | 1 | `Salt.TwinBar.tripleBar_holds` ✓audited (Salt/TwinBar/ThreeBarAsm.lean:743) |
 | `Salt.Vk.ZetaGrowthPow` | DISCHARGED | 1 | `Salt.Vk.zeta_growth_pow` ✓audited (Salt/Vk/GrowthPow.lean:358) |
-| `Salt.MR.TannGate` | GUARDED | 169 | `Salt.MR.TannGate_of_row_height` ✓audited GUARDED (Salt/MR/USetPins.lean:345) |
+| `Salt.MR.TannGate` | GUARDED | 169 | `Salt.MR.capGate_half_height` GUARDED (Salt/MR/S13CapGateKill.lean:621) · `Salt.MR.TannGate_of_row_height` ✓audited GUARDED (Salt/MR/USetPins.lean:345) |
 | `Salt.MR.SocketBaseLH` | GUARDED | 163 | `Salt.MR.socketBaseLH_inhabited_at_twice_x` ✓audited GUARDED (Salt/MR/TierSSocket.lean:114) |
 | `Salt.MR.ShortIntervalDatum` | GUARDED | 98 | `Salt.MR.shortIntervalDatum_of_le` ✓audited GUARDED (Salt/MR/GradeConst.lean:63) |
 | `Salt.MR.M4DoorGates` | GUARDED | 55 | `Salt.MR.s13_doorGates_of_arm` ✓audited GUARDED (Salt/MR/S13FramesA.lean:379) · `Salt.MR.s13_doorGates_of_arm'` ✓audited GUARDED (Salt/MR/S13FramesA.lean:861) |
@@ -527,7 +527,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.M4SievedDoorSqH_L_gk` | OPEN | 5 | — · witness `Salt.MR.m4SievedDoorSqH_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB38.lean:558) |
 | `Salt.Entropy.Chowla.logChowlaFailsAff` | OPEN | 4 | — · witness `Salt.MR.logChowlaFailsAff_witness` (Salt/MR/StandaloneWitnessesB37.lean:169) |
 | `Salt.MR.DoorCapBasePerBlock_gk` | OPEN | 4 | — · witness `Salt.MR.doorCapBasePerBlock_gk_witness` (Salt/MR/DoorCapBasePerBlockW.lean:635) |
-| `Salt.MR.DoorFuseFrame_pool` | OPEN | 4 | — · witness `Salt.MR.doorFuseFrame_pool_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:226) |
+| `Salt.MR.DoorFuseFrame_pool` | OPEN | 4 | — · witness `Salt.MR.doorFuseFrame_pool_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:227) |
 | `Salt.MR.M4ChiDyadicRowMeanSq` | OPEN | 4 | — · witness `Salt.MR.m4ChiDyadicRowMeanSq_four` (Salt/MR/VacuityWitnesses.lean:2002) |
 | `Salt.MR.M4ChiFreeRowMeanSq` | OPEN | 4 | — · witness `Salt.MR.m4ChiFreeRowMeanSq_four` (Salt/MR/VacuityWitnesses.lean:392) |
 | `Salt.MR.M4CoprimeBlockMeanSq_L_gk` | OPEN | 4 | — · witness `Salt.MR.m4CoprimeBlockMeanSq_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:301) |
@@ -585,7 +585,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.Parity.TwinSufficient` | OPEN | 2 | — |
 | `Salt.Twelve.PiAsymp` | OPEN | 2 | — · witness `Salt.MR.piAsymp_witness` (Salt/MR/VacuityWitnesses.lean:2701) |
 | `Salt.TwinBar.InfinitelyManySiegelZeros` | OPEN | 2 | — |
-| `Salt.TwinBar.SieveAgreeCorr` | OPEN | 2 | — · witness `Salt.MR.sieveAgreeCorr_pair_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:247) |
+| `Salt.TwinBar.SieveAgreeCorr` | OPEN | 2 | — · witness `Salt.MR.sieveAgreeCorr_pair_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:248) |
 | `Salt.TwinBar.TwinB_min` | OPEN | 2 | — |
 | `Salt.Chen.TripleP` | OPEN | 1 | — · witness `Salt.MR.tripleP_witness` (Salt/MR/VacuityWitnesses.lean:2338) |
 | `Salt.Entropy.Chowla.MRTUniformityXiAff` | OPEN | 1 | — |
@@ -805,7 +805,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.DoorFuseFrame_gk` | OPEN | — |
 | `Salt.MR.DoorFuseFrame_pool'_gk` | OPEN | — · witness `Salt.MR.doorFuseFrame_pool'_gk_witness` (Salt/MR/StandaloneWitnessesB36.lean:247) +1 |
 | `Salt.MR.DoorFuseFrame_pool_L_gk` | OPEN | — · witness `Salt.MR.doorFuseFrame_pool_L_gk_witness` (Salt/MR/GatedWitnesses.lean:186) |
-| `Salt.MR.DoorFuseFrame_pool_gk` | OPEN | — · witness `Salt.MR.doorFuseFrame_pool_gk_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:235) |
+| `Salt.MR.DoorFuseFrame_pool_gk` | OPEN | — · witness `Salt.MR.doorFuseFrame_pool_gk_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:236) |
 | `Salt.MR.DoorRowCarriedJoin` | OPEN | — · witness `Salt.MR.doorRowCarriedJoin_witness` (Salt/MR/DoorRowCarriedPoolW.lean:139) |
 | `Salt.MR.DoorRowCarriedJoin_L` | OPEN | — · witness `Salt.MR.doorRowCarriedJoin_L_witness` (Salt/MR/DoorRowCarriedLW.lean:608) |
 | `Salt.MR.DoorRowCarriedJoin_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedJoin_gk_witness` (Salt/MR/DoorRowCarriedPoolW.lean:190) |
@@ -1013,7 +1013,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | Mertens / PNT-type | 254 | 67 | 869 | 831 | 4 | 16 | 0 | 1720 | 1663 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
 | explog/lognum numeral tactic | 53 | 0 | 656 | 801 | 1 | 5 | 0 | 1463 | 1463 |
-| Matomaki-Radziwill / Halasz (short intervals) | 11351 | 5423 | 2950 | 1323 | 168 | 189 | 0 | 4630 | 84 |
+| Matomaki-Radziwill / Halasz (short intervals) | 11372 | 5423 | 2950 | 1323 | 168 | 189 | 0 | 4630 | 84 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
@@ -1193,7 +1193,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | external dependents | audited members | decls |
 |---|---|---|---|
 | certificates / explicit numerics | 0 | 32 | 50 |
-| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5423 | 11351 |
+| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5423 | 11372 |
 | entropy decrement | 717 | 573 | 1409 |
 | character sums / L-functions | 984 | 2198 | 4392 |
 | circle method / Fourier | 1187 | 84 | 179 |

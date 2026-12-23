@@ -126,6 +126,8 @@ Salt/MR/SeamSplit.lean::prop_A3_T1_row_split	last	ordinary
 Salt/MR/SeamSplit.lean::prop_A3_T1_row_split_crude	last	ordinary
 # kernel: free by its witness alone, Salt/MR/FreeWitnessesRamp.lean::rampSliverMass_bound_unconditional_isFree
 Salt/MR/ShortIntervalPsi.lean::rampSliverMass_bound_unconditional	last	free
+# the producer `s16_bandLaneWinLH_holds` at h = 1, in its class
+Salt/MR/StandaloneWitnesses.lean::s16BandLaneCBoundedLH_win_witness	last	ordinary
 Salt/MR/StrideDoorAllGrades.lean::strideDoor_zero_level_flat	last	ordinary
 # read 2026-12-21: Ks = exp(-101) makes the premise `exp(-100) ≤ Ks` false
 Salt/MR/V6SiegelFree.lean::s15_crossing_supplied_L_gk_of_standoff	last	free

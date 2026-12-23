@@ -104,8 +104,8 @@ fields at the working point exhibits a collision on the ONE axis the two bundles
 band width `log Q / log P`:
 
 * `range` puts `Mr ≳ 2X/P` (the co-factor range at the BOTTOM block `j ≈ H₈₃ log P`), and
-  then `KS_binder` read at the TOP block (`Σ_m ≍ Q/X`) makes `KS ≳ (log X)^{−199}·Q/P`, so
-  `KS_gate` (`KS ≤ (log X)^{−2−3θ}/32`) forces `log Q ≤ log P + O(log log X)` — the band is a
+  `Mr_sharp` with `m0_bot`, read at the TOP block (`j ≈ H₈₃ log Q`), puts `Mr ≲ 4X/Q`, so that
+  `Q ≤ 4P` (`band_le_four_mul` in `S13CapGateKill`; `KS_gate` plays no part) — the band is a
   POINT in the log scale;
 * `DoorCapErrWS.E_ge`'s coprime-tail row `(7φ(q)·2N_d/q)·Mtail` is then `≍ φ(q)/q · 7`
   (the block-free density is `≍ log P/log Q ≍ 1`, so `Mtail ≍ 1/(2N_d)`), i.e. `E ≳ 1`,
@@ -113,8 +113,8 @@ band width `log Q / log P`:
 
 That is `M4Band`'s own ⟦POINT-vs-BAND WALL⟧ met from the other side: there the point was
 refused because the coprime tail's charge is `O(1)` and no `ε`-window absorbs it; here
-`KS_gate` is what forces the point.  The two gate fields `KS_gate` and `E_ge` are therefore
-flagged as the pair to adjudicate; nothing in this file assumes either is met.
+`range` with `Mr_sharp` forces the point (§8; at the pinned `KS` the gate has room, §8c).  Decided
+in `S13CapGateKill`: at `q = 1`, for large `M` and `εr ≤ θ₂₉₃`, the family's gate can not be met.
 
 ⟦THE FOUR LOG SCALES⟧ stay apart: `log X` (the base), `log(q·T_ann)` (the razor/floor scale,
 reaching `Lr`), `log Q_base` (the ram-block scale) and `log H` — which enters ONLY through
@@ -242,9 +242,9 @@ of a harder field (`Rbd_socket` for `Rbd_binder`; `m0_two`/`m0_bot`/`Mr_sharp` f
 `KS_binder`; `Q2_reg` — `DoorRowZeroBase.reg`, already carried by the spine's row bundle —
 for §1's band gate).
 
-⚠ `KS_gate` and `E_ge` are the pair flagged in the header's ⟦BAND-WIDTH TENSION⟧: they pull
-`log Q/log P` in opposite directions.  This structure asserts nothing about their joint
-satisfiability. -/
+⚠ The header's ⟦BAND-WIDTH TENSION⟧: `range` with `Mr_sharp` makes the band a point, and `E_ge`
+then asks too much.  `s13CapGate_one_kill` (`S13CapGateKill`) refutes the fields at `q = 1` when
+`2·10¹³ ≤ M`, `εr ≤ θ₂₉₃`, `0 ≤ T_ann ≤ X` and `H₈₃ ≥ 700`; elsewhere nothing is asserted. -/
 structure S13CapGate (Cq cs T₀ Kq Ks : ℝ) (M Nd q P Q Mr : ℕ) (m₀ : ℕ → ℕ)
     (Tann Rrad Rbd CR EP2 εr : ℝ) : Prop where
   -- ⟦THE SCALE FLOOR — the one line every discharged field reads⟧

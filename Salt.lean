@@ -67,6 +67,7 @@ import Salt.MR.DoorFuseFrameKillL
 import Salt.MR.DoorFuseFrameReach
 import Salt.MR.DoorFuseFrameTerminals
 import Salt.MR.S15SupplyVacuity
+import Salt.MR.S13CapGateKill
 import Salt.MR.WidthRegisterVacuity
 import Salt.MR.MmuChiRateEps
 import Salt.MR.BandRiderBounded
