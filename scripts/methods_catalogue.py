@@ -798,7 +798,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
                 ", ".join("`%s`" % c for c in fc.CLASSES if c not in FREE_MARKS)))
     L.append("- **A `%s%s` suffix on a KIND is the same kind of mark, from `%s`** (%s): class `free`, a choice "
              "of the statement's own constants proves it; class `unread`, it has a shape that can allow this and no "
-             "person has read it. Item 1's LIMITS say what that does and does not mean. DISPLAY ONLY, as above. This page has no section "
+             "reader has read it. Item 1's LIMITS say what that does and does not mean. DISPLAY ONLY, as above. This page has no section "
              "for these lines: that file lists them, and for the class `free` it cites the lemma beside each."
              % (FREE_SEP, RIDER_MARKS["free"], RIDERS,
                 ", ".join("`%s`: `%s%s`" % (c, FREE_SEP, s) for c, s in RIDER_MARKS.items())))
@@ -928,7 +928,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("## Free-constant statements — O114's baseline, the marked classes (%d)" % len(fm))
     L.append("")
     L.append("Every declaration that a line of `%s` of a marked class names, by path and name. Each is a theorem whose "
-             "real constant is chosen after its variables (class `free`), or one the nested rule lists and no person "
+             "real constant is chosen after its variables (class `free`), or one the nested rule lists and no reader "
              "has read yet (class `unread`). Read the statement before citing one as a bound." % fc.BASELINE)
     L.append("")
     L.append("**A baseline line's constant is chosen per point, so it is not a uniform estimate.** Its `∃` stands "

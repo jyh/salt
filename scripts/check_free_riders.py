@@ -25,8 +25,8 @@ THE BASELINE  scripts/free_riders_baseline.tsv, one rider-shaped statement per l
   shape: `rider`, `order` or `rider+order`. class:
     free      a lemma of the corpus proves the statement's exact type from a choice of its constants. The line above
               reads `# kernel: <path>::<lemma>`, and the lemma's statement must hold `type_of% @<declaration name>`;
-    unread    rider-shaped, not yet read by a person. Not a verdict either way;
-    ordinary  read by a person: that constant alone does not satisfy the statement. The line above reads
+    unread    rider-shaped, not yet read by a reader. Not a verdict either way;
+    ordinary  read by a reader: that constant alone does not satisfy the statement. The line above reads
               `# read: <why>`.
   The file is the census of main at its birth. It shrinks when a statement is re-stated or deleted.
 

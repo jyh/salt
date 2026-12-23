@@ -28,7 +28,7 @@ ledgers `Salt/*/All.lean` -- resolves each to its declaration site, and classifi
 
   THE FREE-RIDER MARK (O114): the same, for a line of class `free` or `unread` in
   scripts/free_riders_baseline.tsv (read through check_free_riders.load_baseline, parse only): `free`, a choice
-  of the statement's OWN constants proves it; `unread`, it has that shape and no person has read it. A name can
+  of the statement's OWN constants proves it; `unread`, it has that shape and no reader has read it. A name can
   carry both marks.
 
 Pure Python 3 stdlib. Source-level parse only -- NO Lean elaboration -- so every limit of
@@ -698,7 +698,7 @@ def git(*args):
 # are not marked: by their reader's class those statements say more than "a witness exists".
 FREE_MARKS = {"free": "free-constant", "unread": "free-constant-unread"}
 FREE_SEP = "·"
-# the sibling baseline's (scripts/free_riders_baseline.tsv); its class `ordinary` is not marked: a person read why the
+# the sibling baseline's (scripts/free_riders_baseline.tsv); its class `ordinary` is not marked: a reader noted why the
 # constant alone does not satisfy the statement
 RIDER_MARKS = {"free": "free-rider", "unread": "free-rider-unread"}
 
@@ -932,7 +932,7 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
     L.append("- **A `%s%s` suffix after a name is the same kind of mark, from `%s`** (%s). Class "
              "`free`: a choice of the statement's own `∃` constants proves it, for example one that makes an antecedent "
              "of its own false; the line above the name in that file cites the lemma that does so. Class `unread`: the "
-             "statement has a shape that can allow this, and no person has read it; not a verdict. So `no-hypothesis-found` "
+             "statement has a shape that can allow this, and no reader has read it; not a verdict. So `no-hypothesis-found` "
              "says that no hypothesis bundle was found and does NOT say its bound has content. The mark is about the "
              "STATEMENT: the theorem is true, and its proof may build a better constant than the statement exports. "
              "`scripts/check_free_riders.py` reads the statements and refuses a line gone stale; the class `ordinary` "
