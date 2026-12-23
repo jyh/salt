@@ -59,7 +59,8 @@ Every line of those files, five forms only:
          of a namespace it opens (`Salt.T.tail`; not `M.tail`). When several files declare it the cite is
          AMBIGUOUS, not judged; when none does it is not a cite (a binder, a Mathlib name). A range or a list is not
          read. A cite that is LEAF or a BARE member is that form's; a member of a file here that does not declare
-         the name, when one other file does, is AWAY. rekey_cites does not read this form: 22 of 71 were off when it
+         the name, when one other file does, is AWAY; so is a `T.tail` that one other file declares when the citing
+         file has only a `U.tail`. rekey_cites does not read this form: 22 of 71 were off when it
          was first read (2026-12-22), six of them moved by a deletion that every gate had passed.
 The cited file is the one file read (above) whose path ends with the path as written; a BARE leaf (no directory)
 with no such file is the one file with that leaf name, else (several) the one of them that declares the name. A
@@ -189,7 +190,7 @@ LIMITS = ("LIMITS: a plain `File.lean:N` without a backticked name, a range or a
           "(`name` (stated, :N)), or whose name the citing file does not declare, is not read and not counted, and one that "
           "follows a cite of ANOTHER file which declares the same name is read against that file; an AWAY cite whose number is a range or a list, or "
           "whose name no file here declares, is not read and not counted, and one whose name several files declare is "
-          "not judged; not-judged cites are counted, not examined (those whose name another file "
+          "not judged, and the order of the parts before a name is not read; not-judged cites are counted, not examined (those whose name another file "
           "declares are candidates only); text only")
 
 
@@ -322,16 +323,20 @@ def leaf_path(tree, stem, name):
     return path if c is None and last(name) in tree.decls(f) else None
 
 
+def agrees(tree, f, w, name):
+    """Can a cite of NAME mean the declaration that file F writes as W? See away()."""
+    return w == name or w.endswith("." + name) or (
+        name.endswith("." + w) and set(name[:-len(w) - 1].split(".")) <= tree.qualifiers(f))
+
+
 def away(tree, name):
-    """(file, keyword lines) of what an AWAY cite names, asked only when the citing file does not declare the name's
-    last component: the declarations of that name in the ONE file here that has any; (None, ()) when several files have one; None when none does, and the text is not a cite of
+    """(file, keyword lines) of what an AWAY cite names, asked only when the citing file has no declaration that agrees
+    with the name: the declarations of that name in the ONE file here that has any; (None, ()) when several files have one; None when none does, and the text is not a cite of
     this form. A name agrees with a declaration written `T.tail` when it is that, or its end (`tail`), or that behind
     qualifiers that are the file's own (`Salt.T.tail`): each a directory or the stem of its path, or a part of a
-    namespace it opens. `M.tail` is not `T.tail`, and Mathlib's `Finset.x` is not a file's `x`."""
-    def agree(f, w):
-        return w == name or w.endswith("." + name) or (
-            name.endswith("." + w) and set(name[:-len(w) - 1].split(".")) <= tree.qualifiers(f))
-    hits = [(f, k) for f, w, k in tree.declared().get(last(name), ()) if agree(f, w)]
+    namespace it opens. `M.tail` is not `T.tail`, and Mathlib's `Finset.x` is not a file's `x`. The parts are a set:
+    their order, and which namespace a declaration stands in, are not read (a false OFF is possible, never a false ON)."""
+    hits = [(f, k) for f, w, k in tree.declared().get(last(name), ()) if agrees(tree, f, w, name)]
     files = {f for f, _k in hits}
     if not files:
         return None
@@ -442,7 +447,8 @@ def scan(root, skip=(), tree=None):
                         continue                                   # the citing file's own name: a SELF cite, read below
                     if st == "NOT-DECLARED" and SELF.match(region, s) and away(tree, name):
                         continue                                   # another file's name: an AWAY cite, read below
-                    claimed.add((where(pos), name, n))
+                    if st != "NOT-DECLARED":
+                        claimed.add((where(pos), name, n))
                     add((rel, where(pos), "BARE", name, n, st, f, offs, pm.group(1)),
                         {i + 1} | set(range(where(s), where(e - 1) + 1)))
         for i, line in enumerate(L):
@@ -452,7 +458,10 @@ def scan(root, skip=(), tree=None):
                 name, n = m.group(1), int(m.group(2) or m.group(3))
                 if m.start() >= len(head) or (i + 1, name, n) in claimed:
                     continue
-                if last(name) in own:
+                mine = last(name) in own
+                if mine and not any(agrees(tree, rel, w, name) for w in tree.written(rel) if last(w) == last(name)):
+                    mine = away(tree, name) is None                # `U.tail` is here and `T.tail` is another file's
+                if mine:
                     form, f = "SELF", rel
                     ks = tree.written(rel).get(name) or own[last(name)]   # `S.head` beside `T.head`: the name as written
                 else:
@@ -1523,7 +1532,7 @@ def _self_test_inner():
           "theorem here : True := trivial",                                         # 6
           "-- `here` (:6) this file's own, SELF; `twice` (:1) two files declare it",  # 7
           "-- `M.tail` (:4) by its last part only: F writes `T.tail`, not the same name",  # 8
-          "-- `tail` (:4) and `Salt.Sp.T.tail` (:4) agree with `T.tail`, `T.tail` (:1) is off",  # 9
+          "-- `tail` (:4) and `Salt.Sp.T.tail` (:4) agree with `T.tail`, `T.tail` (:1) is off, `toe` (:7) is `T.toe`",  # 9
           "-- `nowhere` (:1) a binder; `Finset.far` (:1) Mathlib's: Finset is no part of F",  # 10
           "-- `far` (:3-9) a range, `far` (:3, :4) a list",                         # 11
           "",                                                                       # 12
@@ -1536,12 +1545,17 @@ def _self_test_inner():
           "-- `G.lean:1` then `far` (:9, :12): a list stays that cite's member",    # 19
           "",                                                                       # 20
           "-- `F.far` (:3) by its stem is LEAF; `prose` (:2) is a word in a comment of F",  # 21
+          "",                                                                       # 22
+          "-- `G.lean:1` then `far` (:8) alone, and `far` / `twice` (`:8` / `:1`) in a pair",  # 23
+          "",                                                                       # 24
+          "theorem U.tail : True := trivial",                                       # 25
+          "-- `T.tail` (:4) is F's, `U.tail` (:25) and `tail` (:25) are this file's, `W.tail` (:25) nobody's",  # 26
           ""]
     with tempfile.TemporaryDirectory() as da:
         for rel, body in (("Salt/L.lean", aw),
                           ("Salt/F.lean", ["/-- a comment of F:", "theorem prose the word in it -/",
                                            "private theorem far : True := trivial", "theorem T.tail : True := trivial",
-                                           "theorem twice : True := trivial", "namespace Sp", ""]),
+                                           "theorem twice : True := trivial", "namespace Sp", "theorem T.toe : True := trivial", ""]),
                           ("Salt/G.lean", ["theorem twice : True := trivial", ""])):
             os.makedirs(os.path.dirname(os.path.join(da, rel)), exist_ok=True)
             with open(os.path.join(da, rel), "w", encoding="utf-8") as fh:
@@ -1559,8 +1573,9 @@ def _self_test_inner():
               at(7) == [(7, "AWAY", "twice", "AMBIGUOUS", None, ()), (7, "SELF", "here", "ON", "Salt/L.lean", ())])
         check("AWAY: the front of the name may be missing, and what stands before it must be the file's own (its path, a "
               "namespace); the last part alone is not enough",
-              at(8, 9) == [(9, "AWAY", "Salt.Sp.T.tail", "ON", F, ()), (9, "AWAY", "T.tail", "OFFSET", F, (-3,)),
-                           (9, "AWAY", "tail", "ON", F, ())])
+              at(8, 9) == [(8, "SELF", "M.tail", "OFFSET", "Salt/L.lean", (-21,)), (9, "AWAY", "Salt.Sp.T.tail", "ON", F, ()),
+                           (9, "AWAY", "T.tail", "OFFSET", F, (-3,)), (9, "AWAY", "toe", "ON", F, ()),
+                           (9, "SELF", "tail", "OFFSET", "Salt/L.lean", (-21,))])
         check("AWAY: a name that no file here declares, one behind another library's qualifier, a word in a comment, a range and a list are not read (LIMITS says so)",
               at(10, 11) == [] and [g for g in ga if g[2] == "prose"] == []
               and "no file here declares" in LIMITS and "AWAY cite whose number is a range or a list" in LIMITS)
@@ -1572,13 +1587,20 @@ def _self_test_inner():
               at(17, 19) == [(17, "BARE", "far", "FOREIGN", None, ()), (19, "BARE", "far", "NOT-DECLARED", "Salt/G.lean", ())])
         check("AWAY: a name by its file's stem stays LEAF, read once",
               at(21) == [(21, "LEAF", "F.far", "ON", F, ())])
+        check("AWAY: a member read as NOT-DECLARED in a pair does not hide the same name and number standing alone",
+              at(23) == [(23, "AWAY", "far", "OFFSET", F, (5,)), (23, "BARE", "far", "NOT-DECLARED", "Salt/G.lean", ()),
+                         (23, "BARE", "twice", "ON", "Salt/G.lean", ())])
+        check("AWAY: where the citing file declares only another name with that last part, the whole name decides; when "
+              "nobody declares the whole name the citing file's stays the reading",
+              at(26) == [(26, "AWAY", "T.tail", "ON", F, ()), (26, "SELF", "U.tail", "ON", "Salt/L.lean", ()),
+                         (26, "SELF", "W.tail", "ON", "Salt/L.lean", ()), (26, "SELF", "tail", "ON", "Salt/L.lean", ())])
         rowA = lambda x: "\t".join([x[0], x[6], last(x[3]), f"{x[7][0]:+d}", "hand", "self-test"]) + "\n"
         hdA, offA = "\t".join(HEADER) + "\n", [x for x in ca if x[5] == "OFFSET"]
         full, bare_ = gate(da, hdA + "".join(map(rowA, offA))), gate(da, hdA)
         check("AWAY: an off cite of the form is an OFF line that names the other file and rc 1, and takes one pins row",
-              full[0] == 0 and bare_[0] == 1 and len(offA) == 5
+              full[0] == 0 and bare_[0] == 1 and len(offA) == 8
               and [x for x in bare_[1] if x.startswith("OFF ") and "AWAY `F.far` (Salt/F.lean:2)" in x] != []
-              and sum(x.startswith("OFF ") for x in bare_[1]) == 5)
+              and sum(x.startswith("OFF ") for x in bare_[1]) == 8)
     # a sixth tree: the LEAF form, `Leaf.decl` (:N) in its three shapes (row 594): the file is named by its stem only
     lf = [f"-- `A.foo` (:{kfoo}) the plain shape on its keyword line",                                  # 1
           f"-- `A.foo` (`:{kfoo}`) the number in its own backticks",                                    # 2
