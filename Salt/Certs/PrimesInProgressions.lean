@@ -5,6 +5,7 @@ Authors: Jason Hickey, Claude
 -/
 import Salt.SW.BombieriVinogradov
 import Salt.Twelve.GapsUncond
+import Salt.Maynard.Complete
 import Salt.Maynard.GehWindowPnt
 import Salt.LS.BDH
 
@@ -14,6 +15,7 @@ import Salt.LS.BDH
 Campaign: the certificate layer (`Salt/Certs/All.lean`). Landed theorems certified:
 * `Salt.SW.hasLevel_half` — Bombieri–Vinogradov at level 1/2;
 * `Salt.Twelve.gaps_le_twelve` — prime gaps of at most 12, from the Elliott–Halberstam conjecture;
+* `Salt.Maynard.bounded_gaps_from_eh_complete` — bounded gaps from the case `θ = 1/2` of it alone;
 * `Salt.LS.bdh` — a bound for the variance over all residues.
 
 ## WHAT THEY SAY
@@ -22,7 +24,8 @@ Campaign: the certificate layer (`Salt/Certs/All.lean`). Landed theorems certifi
    each `q`, is smaller than `x` by any power of `log x`.
 2. **If the same held up to `x^θ` for every `θ < 1`, there would be infinitely many pairs of primes
    at most 12 apart.**
-3. The square of the error, summed over all residues and all `q ≤ Q`, is at most
+3. **The case `θ = 1/2` alone gives infinitely many pairs of primes within some fixed distance.**
+4. The square of the error, summed over all residues and all `q ≤ Q`, is at most
    `6000·(Qx + x²)·(log x)²`.
 
 ## HOW THE WORST RESIDUE IS WRITTEN
@@ -35,7 +38,10 @@ the same, with the same constants: `sum_max_iff` below proves it in both directi
 * **Not the classical theorem's maximum over `y ≤ x`**: the first is a statement about `x` alone.
 * **The hypothesis of the second is an open conjecture**, and nothing here bears on it. The first
   theorem is weaker than its case `θ = 1/2`, because of the factor `(log x)^B`.
-* **The third saves nothing when `Q ≤ x`**: `x²` is then the larger term, and it is of the order of
+* **The hypothesis of the third is not proved in the corpus**: the first theorem has the factor
+  `(log x)^B`, and it has none. The conclusion of the third is proved without it, by another road:
+  `cert_bounded_gaps` (`Salt/Certs/BoundedGaps.lean`).
+* **The fourth saves nothing when `Q ≤ x`**: `x²` is then the larger term, and it is of the order of
   the trivial bound. It is not the Barban–Davenport–Halberstam theorem.
 
 ## DIRECTION (rule 3)
@@ -45,13 +51,16 @@ the same, with the same constants: `sum_max_iff` below proves it in both directi
   lower bound for the number of primes in `(N, 64N]`, is proved in the corpus
   (`Salt.Maynard.windowPNT_holds`) and left out. Its pair `p ≠ q` with `|q − p| ≤ 12` is put in
   order.
+* `cert_bounded_gaps_of_half`: **an implication from the landed theorem**, with the hypothesis
+  written out (`x^(1/2)` as `√x`) and the pair put in order.
 * `cert_variance_in_progressions`: **same inequality**, written with real numbers: the landed one
   has a complex norm, and the principal character where this has the condition that `n` be prime to
   `q`.
 
 ## WITNESS (rule 6)
-The first has only the condition `0 < A`, and the third holds for example at `x = Q = 2`. The second
-has an open conjecture as its hypothesis, so there is no witness to give, and none is claimed.
+The first has only the condition `0 < A`, and the fourth holds for example at `x = Q = 2`. The
+second and the third have hypotheses that are not proved, so there is no witness to give, and none
+is claimed.
 
 ## AXIOMS
 `[propext, Classical.choice, Quot.sound]` — the standard three.
@@ -143,6 +152,30 @@ theorem cert_gaps_le_twelve
     exact ⟨C, fun x hx => (sum_max_iff x _ _).mpr (hC x hx)⟩
   obtain ⟨p, q, hp, hq, hne, hpp, hqp, hlo, hhi⟩ :=
     Salt.Twelve.gaps_le_twelve Salt.Maynard.windowPNT_holds hE N
+  rcases lt_or_gt_of_ne hne with h | h
+  · exact ⟨p, q, hp, h, by omega, hpp, hqp⟩
+  · exact ⟨q, p, hq, h, by omega, hqp, hpp⟩
+
+/-- **The level `1/2` alone gives bounded gaps.** The hypothesis is the bound of
+`cert_bombieri_vinogradov` with every modulus up to `√x`, no power of `log x` taken off. It is not
+proved in the corpus. The conclusion holds without it: `cert_bounded_gaps`
+(`Salt/Certs/BoundedGaps.lean`). -/
+theorem cert_bounded_gaps_of_half
+    (hEH : ∀ A : ℝ, 0 < A →
+      ∃ C : ℝ, ∀ x : ℕ, 2 ≤ x → ∀ a : ℕ → ℕ, (∀ q, (a q).Coprime q) →
+        ∑ q ∈ Icc 1 ⌊√(x : ℝ)⌋₊,
+            |(#{p ∈ Icc 1 x | p.Prime ∧ p ≡ a q [MOD q]} : ℝ)
+              - (Nat.primeCounting x : ℝ) / q.totient|
+          ≤ C * x / Real.log x ^ A) :
+    ∃ C : ℕ, ∀ N : ℕ, ∃ p q : ℕ, N < p ∧ p < q ∧ q ≤ p + C ∧ p.Prime ∧ q.Prime := by
+  have hE : EH (1 / 2) := fun A hA => by
+    obtain ⟨C, hC⟩ := hEH A hA
+    refine ⟨C, fun x hx => ?_⟩
+    rw [← Real.sqrt_eq_rpow]
+    exact (sum_max_iff x _ _).mpr (hC x hx)
+  obtain ⟨C, h⟩ := Salt.Maynard.bounded_gaps_from_eh_complete hE
+  refine ⟨C, fun N => ?_⟩
+  obtain ⟨p, q, hp, hq, hne, hpp, hqp, hlo, hhi⟩ := h N
   rcases lt_or_gt_of_ne hne with h | h
   · exact ⟨p, q, hp, h, by omega, hpp, hqp⟩
   · exact ⟨q, p, hq, h, by omega, hqp, hpp⟩

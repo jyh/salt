@@ -4,12 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 -/
 import Salt.TwinBar.WallLocal
+import Salt.TwinBar.WallUnconditional
 
 /-!
 # COMPREHENSIBILITY CERTIFICATE — the parity wall
 
 Campaign: the certificate layer (`Salt/Certs/All.lean`). Landed theorems certified:
 * `Salt.TwinBar.parity_wall_unconditional_local` — the wall;
+* `Salt.TwinBar.no_parity_beating_certificate_unconditional` — the wall at a level that stays fixed
+  while `x` grows;
 * `Salt.TwinBar.siftedSum_sMinus` — what the wall hides.
 
 ## WHAT IT SAYS, in one sentence
@@ -38,10 +41,15 @@ carries a sifting range, a density and a total mass; here these are fixed at the
 `1/d` and `x`, and `Φ` sees a finite set with weights. `E` is the landed remainder at level `⌊√x⌋`.
 No name of ours is left.
 
+`cert_parity_wall_fixed_level` is an implication too, from the second landed theorem. There the rule
+sees the divisor sums only up to a fixed `D`, and is one rule for all `x`; the conclusion is that it
+misses every positive share of the primes for arbitrarily large `x`. Its second condition holds with
+the larger of the two `E` in the place of a common bound `B`, which is the same thing.
+
 ## WITNESS (rule 6)
-Kind: **satisfiability, by hand**: `Φ = 0` meets both conditions. The landed theorem's own control,
-`Salt.TwinBar.exists_local_certificate_pos_at_sMinus`, shows more for sieves: there the bound is
-attained within `2`.
+Kind: **satisfiability, by hand**: `Φ = 0` meets both conditions, in both theorems. The first landed
+theorem's own control, `Salt.TwinBar.exists_local_certificate_pos_at_sMinus`, shows more for sieves:
+there the bound is attained within `2`.
 
 ## AXIOMS
 `[propext, Classical.choice, Quot.sound]` — the standard three.
@@ -63,10 +71,11 @@ private theorem coprime_primorial_iff (m n : ℕ) :
     obtain ⟨h1, h2⟩ := mem_filter.mp hp
     exact (Nat.Prime.coprime_iff_not_dvd h2).mpr (h p h2 (by have := mem_range.mp h1; omega))
 
-/-- The divisors below `m` of the product of the primes up to `m` are the squarefree `d < m`. -/
-private theorem divisors_primorial_lt (m : ℕ) :
-    (primorial m).divisors.filter (fun d : ℕ => (d : ℝ) < (m : ℝ))
-      = (Ico 1 m).filter (fun d : ℕ => Squarefree d) := by
+/-- For `D ≤ m`, the divisors below `D` of the product of the primes up to `m` are the squarefree
+`d < D`. -/
+private theorem divisors_primorial_lt {D m : ℕ} (h : D ≤ m) :
+    (primorial m).divisors.filter (fun d : ℕ => (d : ℝ) < (D : ℝ))
+      = (Ico 1 D).filter (fun d : ℕ => Squarefree d) := by
   ext d
   simp only [mem_filter, Nat.mem_divisors, mem_Ico, Nat.cast_lt]
   constructor
@@ -114,7 +123,7 @@ theorem cert_parity_wall (A : ℝ) (hA : 0 < A) :
   have hR : ∀ s : BoundingSieve, P s →
       Salt.Chen.rosserRemainder s (Nat.sqrt x : ℝ) = E s.support s.weights := by
     rintro s ⟨h1, h2, h3⟩
-    rw [hE, Salt.Chen.rosserRemainder, h1, ← sum_filter, divisors_primorial_lt]
+    rw [hE, Salt.Chen.rosserRemainder, h1, ← sum_filter, divisors_primorial_lt le_rfl]
     refine sum_congr rfl fun d _ => ?_
     rw [BoundingSieve.rem, BoundingSieve.multSum, h2, h3, nuDiv_apply, ← sum_filter,
       one_div_mul_eq_div]
@@ -151,5 +160,71 @@ theorem cert_parity_wall_count (x : ℕ) (hx : 2 ≤ x) :
       = 2 * ((Nat.primeCounting x : ℝ) - Nat.primeCounting (Nat.sqrt x)) := by
   rw [← siftedSum_sMinus x hx, BoundingSieve.siftedSum, ← sum_filter]
   exact sum_congr (filter_congr fun n _ => (coprime_primorial_iff _ n).symm) fun _ _ => rfl
+
+open Classical in
+/-- **The wall at a fixed level.** Fix a level `D ≥ 2`. For each `x`, a finite set `S` and weights
+`a(n) ≥ 0`, let `E(x, S, a) = ∑ |∑_{n ∈ S, d ∣ n} a(n) − x/d|`, over the squarefree `d < D`. Let `Φ`
+be any rule that gives a number to each `(x, S, a)`, and suppose that
+* `Φ` is a lower bound: `Φ(x, S, a)` is at most the sum of `a(n)` over the `n ∈ S` that have no
+  prime factor `≤ √x`;
+* `Φ` reads the divisor sums only: `Φ(x, S, a)` and `Φ(x, T, b)` differ by at most twice the larger
+  of `E(x, S, a)` and `E(x, T, b)`.
+
+Then, whatever `c > 0` is, there are arbitrarily large `x` at which `Φ`, on `S = {1, …, x}` and
+`a(n) = 1 − λ(n)`, is less than `c` times the number of primes in `(√x, x]`. -/
+theorem cert_parity_wall_fixed_level (D : ℕ) (hD : 2 ≤ D) (E : ℕ → Finset ℕ → (ℕ → ℝ) → ℝ)
+    (hE : ∀ x S a, E x S a = ∑ d ∈ Ico 1 D with Squarefree d,
+      |∑ n ∈ S with d ∣ n, a n - x / d|)
+    (Φ : ℕ → Finset ℕ → (ℕ → ℝ) → ℝ)
+    (hlow : ∀ x S a, (∀ n, 0 ≤ a n) →
+      Φ x S a ≤ ∑ n ∈ S with ∀ p : ℕ, p.Prime → p ≤ Nat.sqrt x → ¬ p ∣ n, a n)
+    (htol : ∀ x S a T b, (∀ n, 0 ≤ a n) → (∀ n, 0 ≤ b n) →
+      |Φ x S a - Φ x T b| ≤ 2 * max (E x S a) (E x T b))
+    (c : ℝ) (hc : 0 < c) (N : ℕ) :
+    ∃ x ≥ N, Φ x (Icc 1 x) (fun n => 1 - (liouville n : ℝ))
+      < c * ((Nat.primeCounting x : ℝ) - Nat.primeCounting (Nat.sqrt x)) := by
+  -- the sieves with the three fields of `sMinus x`; the rule is `Φ x` there and `0` elsewhere
+  let P : ℕ → BoundingSieve → Prop := fun x s =>
+    D ≤ Nat.sqrt x ∧ s.prodPrimes = primorial (Nat.sqrt x) ∧ s.nu = nuDiv ∧ s.totalMass = (x : ℝ)
+  have hR : ∀ (x : ℕ) (s : BoundingSieve), P x s →
+      Salt.Chen.rosserRemainder s (D : ℝ) = E x s.support s.weights := by
+    rintro x s ⟨h0, h1, h2, h3⟩
+    rw [hE, Salt.Chen.rosserRemainder, h1, ← sum_filter, divisors_primorial_lt h0]
+    refine sum_congr rfl fun d _ => ?_
+    rw [BoundingSieve.rem, BoundingSieve.multSum, h2, h3, nuDiv_apply, ← sum_filter,
+      one_div_mul_eq_div]
+  by_contra! hcon
+  refine no_parity_beating_certificate_unconditional 3 (by norm_num) D hD
+    (fun s => if P ⌊s.totalMass⌋₊ s then Φ ⌊s.totalMass⌋₊ s.support s.weights else 0) ?_ ?_
+    ⟨c / 2, by positivity, Filter.eventually_atTop.mpr ⟨max N (max 2 (D ^ 2)), fun x hx => ?_⟩⟩
+  · rintro s t B ⟨h1, h2, h3, h4, h5⟩
+    have hiff : P ⌊s.totalMass⌋₊ s ↔ P ⌊s.totalMass⌋₊ t := by simp only [P, h1, h2, h3]
+    simp only [← h3]
+    by_cases hs : P ⌊s.totalMass⌋₊ s
+    · have ht := hiff.mp hs
+      simp only [if_pos hs, if_pos ht]
+      refine (htol _ _ _ _ _ s.weights_nonneg t.weights_nonneg).trans ?_
+      have := max_le ((hR _ s hs).symm.le.trans h4) ((hR _ t ht).symm.le.trans h5)
+      linarith
+    · have ht := fun h => hs (hiff.mpr h)
+      simp only [if_neg hs, if_neg ht, sub_zero, abs_zero]
+      have : 0 ≤ Salt.Chen.rosserRemainder s (D : ℝ) :=
+        sum_nonneg fun d _ => by split_ifs <;> positivity
+      linarith
+  · intro s
+    by_cases hs : P ⌊s.totalMass⌋₊ s
+    · simp only [if_pos hs]
+      refine (hlow _ _ _ s.weights_nonneg).trans (le_of_eq ?_)
+      rw [BoundingSieve.siftedSum, ← sum_filter, hs.2.1]
+      exact sum_congr (filter_congr fun n _ => (coprime_primorial_iff _ n).symm) fun _ _ => rfl
+    · simp only [if_neg hs]
+      exact siftedSum_nonneg s
+  · obtain ⟨hxN, hx2, hxD⟩ : N ≤ x ∧ 2 ≤ x ∧ D ^ 2 ≤ x := by simpa using hx
+    have hfl : ⌊(sMinus x).totalMass⌋₊ = x := Nat.floor_natCast x
+    have hP : P x (sMinus x) := ⟨Nat.le_sqrt'.mpr hxD, rfl, rfl, rfl⟩
+    simp only [hfl, if_pos hP]
+    refine le_trans (le_of_eq ?_) (hcon x hxN)
+    rw [siftedSum_sMinus x hx2]
+    ring
 
 end Salt.Certs
