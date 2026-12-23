@@ -24,7 +24,7 @@ D11's sketch proposed the **Prachar disc count**: two zeros (with multiplicity) 
 `|s − 1| ≤ 2(1−β₀)` would force `2 ≤ C·(1 + 2/η)`, hoping the corpus constant kills it.
 **That route is dead at any `η`, and the obstruction is structural, not a slack in our
 constants.** The landed count (`Salt.SW.LFunction_zero_count_near_one`,
-`Salt/SW/ZeroCountNearOne.lean:98`) reads
+`Salt/SW/ZeroCountNearOne.lean:98`) reads, at the constant that its proof takes,
 
     count (closedBall 1 r) ≤ 7200·(1 + r·log(q+2)),
 

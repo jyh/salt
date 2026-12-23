@@ -573,8 +573,8 @@ theorem s11_one_le_rpow_M (M : ℕ) (hM : 1 ≤ M) : (1 : ℝ) ≤ (M : ℝ) ^ (
 
 /-- **⟦THE `hband` SLOT, SPLIT-HOISTED + GRADED — THE SEPARATION POINT⟧**
 (`m4_hband_at_door_slot_split_graded`) — §5's link 5 with the band constant's `M`-slope
-EXPLICIT: `C' ≤ Cb·M^{2.1}`, `Cb := (C·4^{Aexp}·exp 26.25·49152^{1.05}) + 1` in the top
-constant block beside `x₀`.  The body is §5's byte for byte. -/
+EXPLICIT: `C' ≤ Cb·M^{2.1}`, `Cb > 0` (proof: `(C·4^{Aexp}·exp 26.25·49152^{1.05}) + 1`) in the
+top constant block beside `x₀`.  The body is §5's byte for byte. -/
 theorem m4_hband_at_door_slot_split_graded (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (x₀ : ℕ) (Cb : ℝ), 0 < Cb ∧ ∀ (M : ℕ), 1 ≤ M →
       ∃ C' : ℝ, 0 < C' ∧ C' ≤ Cb * (M : ℝ) ^ (2.1 : ℝ) ∧

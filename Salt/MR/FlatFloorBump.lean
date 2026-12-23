@@ -122,8 +122,8 @@ theorem flatDoorM_ge_pow355 {A : ℝ} (hA : 162 ≤ A) : (2 : ℕ) ^ 355 ≤ fla
 
 set_option exponentiation.threshold 4000 in
 /-- **⟦BUMP 1, AT THE TERMINAL'S OWN PINS⟧** — `s15_sel''_L_gk_witness_flat_wide`'s `hbfl`
-slot, discharged from `Cg ≤ 2·10¹²` and `1/838400 ≤ δ₀` at any `A ≥ 37`.  The two sides meet
-EXACTLY at the pins (`24·2·10¹²·838400 = 4.02432·10¹⁹`), so no numeral here is slack. -/
+slot, from `Cg ≤ 2·10¹²` and `1/(838400·c²) ≤ δ₀` with `1 ≤ c ≤ 1096`, at any `A ≥ 162`.  The
+demand is at most `4.02432·10¹⁹·c² ≤ 4.84·10²⁵`; `flatDoorM_ge_pow355` supplies `2^355`. -/
 theorem flatDoorM_bfloor_bump {A Cg δ₀ : ℝ} {c : ℕ} (hc1 : 1 ≤ c) (hcb : c ≤ 1096)
     (hA : 162 ≤ A) (hδ : 0 < δ₀)
     (hδb : 1 / (838400 * (c : ℝ) ^ 2) ≤ δ₀) (hCg : Cg ≤ 2 * 10 ^ 12) :
@@ -171,7 +171,7 @@ theorem flat162_ge_26 {A : ℝ} (hA : 162 ≤ A) : (26 : ℝ) ≤ A := by linari
 the graded twin's `Mfl` floor — and that pin is itself the image of the band-lane rider
 `log Cband ≤ 40` under `S11HoistGrade.s11_grade_floor_hoistCb_prod_le`.  CMU-HUNT traced the
 constant the corpus's own chain produces (`log Cband ≳ 22 661`, witness ERRATA W10, dominated by
-`PowRegion`'s literal double-exponential `T₀`), so the `40` is unsatisfiable AT `40` while the
+`PowRegion`'s literal double-exponential `T₀`), so the `40` fails AT THAT CONSTANT while the
 door modulus `flatDoorM A = ⌊e^{1.6A}/310301⌋₊` grows without bound in `A`.  This section
 prices the trade: **how large a band constant does a given design constant `A` tolerate?**
 

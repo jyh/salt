@@ -580,7 +580,7 @@ THE `L²` FORK.  `MRTUniformityXiL2H h` is the Ξ-summed `L²` door
 the landed door as its `h = 1` member, and `contradiction_of_mrtDoorXiL2H` is its seam
 with the lower bound transcribed from the landed one at the untwisted `−ξ.val/H`.  For
 `h ≥ 2` it binds the `μ_h`-PREIMAGE of `Ξ_H` — INCOMPARABLE to `Ξ_H` in general, of
-cardinality `≤ gcd(h,H)·|Ξ_H|` — an independent open hypothesis, implied by the `∀ α` door
+cardinality `≤ gcd(h,H)·|Ξ_H|` — an independent hypothesis, implied by the `∀ α` door
 and neither implying nor implied by `MRTUniformityXiL2`.  ⚠ The landed prose at
 `ShiftFork.lean:281-284` and at `:502-505` of this file calls the `h`-door "strictly
 stronger"; that claim is WRONG for the same reason, and its repair is recorded in
@@ -637,8 +637,8 @@ inequality.  `sign_split_fifth` restates the content against the window's own ma
 `Z = Σ 1/n` — each class carries at least `Z/5` — and the constant `5` is what this
 route yields, not a sharpness claim.
 
-SCOPE, SAID OUT LOUD.  Log-weighted, at the single `ε` the spine fixes, at ONE regime,
-conditional on the door.  It is a non-degeneracy bound: neither sign class is
+SCOPE, SAID OUT LOUD.  Log-weighted, given the two-point bound at the regime; ONE regime and
+the door: `sign_split_door_only`.  It is a non-degeneracy bound: neither sign class is
 asymptotically empty in the harmonic weighting on that window.  No statement is made or
 moved about Chowla's conjecture, about the supply of the door, or about twins. -/
 #audit_axioms Salt.Entropy.Chowla.agreeMass_add_disagreeMass
@@ -885,9 +885,9 @@ another hit, so the census gets one file harder to read each time somebody does 
     ⚠️ WITHOUT the trailing whitespace class that pattern returns 4 — `defeq`, `definition`,
     `definitionally`, `defect`: ENGLISH PROSE AT COLUMN 0.  The word boundary is load-bearing.)
 
-⛔ AND THE BYTE-IDENTITY CLAIM CARRIES ONE NAMED EXCEPTION — 15/16, NOT 16/16.  `HBudget:1406`
+⛔ AND THE BYTE-IDENTITY CLAIM CARRIES ONE NAMED EXCEPTION — 15/16, NOT 16/16.  `HBudget:1386`
 spells the shifted offset `(j + p * h) : ℝ)` with a BARE `p`, because it faithfully mirrors the
-FROZEN `(j + p) : ℝ)` at `HBudget:664`.  ⇒ THE FROZEN SIDE WAS NEVER BYTE-UNIFORM EITHER: this
+FROZEN `(j + p) : ℝ)` at `HBudget:644`.  ⇒ THE FROZEN SIDE WAS NEVER BYTE-UNIFORM EITHER: this
 file holds 14 of `(j + (p : ℕ)) : ℝ)` and 1 of `(j + p) : ℝ)`.  The port was right to mirror the
 spelling it found rather than normalise it — but every "byte-identical across N files" sentence
 in this wave, including the ones above, was asserted about a population NOBODY HAD CHECKED FOR
@@ -929,9 +929,9 @@ THE `(2.11)` AT SHIFT `h`, STATED PRECISELY.  There is no standalone `(2.11)` de
 `(2.11)` enters as `outer_combine`'s hypothesis `h211`.  `outer_combine_h` restates it at shift
 `h` by carrying `fBridgeF_h eps H h` in place of `fBridgeF` — that is the whole roster item.
 The `(2.11)` PRODUCER chain (`ChowlaFailure.lean`, including its `outer_combine` seam
-kill-check) and every `h = 1` consumer of `outer_combine` (`Theorem23Shell` ×3, `SpineClose`,
-`SpineFinal`, `HloExport*`, `S16Uniform`) are UNTOUCHED and remain at `h = 1`: door/wave-C
-surfaces, named here so the next wave does not have to rediscover them.
+kill-check) and every `h = 1` consumer of `outer_combine` (`Theorem23Shell`, `SpineClose`,
+`SpineFinal`, `HloExport*`, `S16Uniform`) were UNTOUCHED by B-4, left at `h = 1` for downstream
+waves (the `h` lane is proved since, for `log h ≤ 7`: `logChowla2_v7_rated_h`).
 
 THE `h = 1` RECOVERY IS A THIRD SHAPE — ONE REWRITE LEMMA, NOT TWO.  B-1 needed
 `fBridgeF_h_one` + `Nat.mul_one`; B-2/B-3 needed that pair or `fBridgeF_h_one` +
@@ -1091,7 +1091,7 @@ claim about Chowla, about the door's supply, or about twins is made or moved her
   -- cross of `log_chowla_two_shell_xi_sq` (`:516`) and `log_chowla_two_shell_xi_h` (`:595`).
   -- Registered HERE, in the same commit that lands it, because an unregistered name is invisible
   -- to this gate forever and its absence looks exactly like a name that passed (the 08/31 catch).
-  -- ⛔ It is a CONSUMER: it asserts no supply for `MRTUniformityXiL2H`, which stays an open
+  -- ⛔ It is a CONSUMER: it asserts no supply for `MRTUniformityXiL2H`, which it takes as a
   -- hypothesis at every `h`. Placed at the END of the list on the same reasoning as its
   -- neighbours — `#audit_axioms` aborts its remainder on the first non-whitelisted dependency.
   Salt.Entropy.Chowla.log_chowla_two_shell_xi_sq_h
@@ -1131,7 +1131,7 @@ stated binder.  The conclusion is `¬ logChowlaFails h` (`ShiftFork.lean:62`), N
 seed.  ⛔ `hh7 : log h ≤ 7` is NOT carried into this wave: nothing here pays for it.
 ⛔ NOT here: the compose into the register, which lives on the MR side
 (`Salt/MR/S16FlatTerminalExitH.lean`) because the import gate runs MR → Entropy only.
-Nothing bears on twin primes: the exit at shift `h` is conditional on the same open door
+Nothing bears on twin primes: the exit at shift `h` is conditional on the same `L²` door
 (`MRTUniformityXiL2H h R ρ`) its `h = 1` twin is conditional on.  Purely additive. -/
 #audit_axioms Salt.Entropy.Chowla.hbudget_holds_h_bounded
   Salt.Entropy.Chowla.hreduce_holds_final_h_bounded
@@ -1462,9 +1462,9 @@ on F4b through the slot; nothing here proves an estimate, moves a door, or bears
 16:2x, v1.1 cut on the helm's refuter verdict REPAIR-THEN-FIRE 4/4 at 17:2x, fired 17:2x — ONE
 Opus executor in file order).
 
-Tao 1509.05422 Lemma 3.4 at the class filter `j + 1 ≡ p·b (mod a)` over the affine large-spectrum
-set `bigXiAff a b h eps H`, with the `h`-lane's constant `h·(1 + 2·C₀)` — `a`-FREE in the kernel
-(`a` is bound outside the `∃ C`; the cap conjunct `C ≤ h·(1 + 2·C₀)` is the certificate).  The
+Tao 1509.05422v1 Lemma 3.4 at the class filter `j + 1 ≡ p·b (mod a)` over the affine large-spectrum
+set `bigXiAff a b h eps H`, with cap `C ≤ h·(1 + 2·C₀)` (`a` is bound BEFORE the `∃ C`, so `C`
+may depend on `a`; what is `a`-free in the kernel is the cap conjunct `C ≤ h·(1 + 2·C₀)`).  The
 class filter expanded over `η ∈ ℤ/aℤ` by orthogonality LIFTED through `a ∣ H` (`twistOffset`,
 `stdAddChar_lift_of_dvd`, `classFilter_expand`); the twist lands on the SECOND window factor and
 TRANSLATES its DFT (`dft_twist`: `𝓕(χ_d·Φ)(k) = 𝓕Φ(k − d)`), so the `h`-lane's diagonal collapse
@@ -1605,3 +1605,26 @@ open Salt.Tactic in
   Salt.Entropy.Chowla.log_chowla_two_budget_head_of_sevenEighths
   Salt.Entropy.Chowla.log_chowla_two_door_only_of_sevenEighths
   Salt.Entropy.Chowla.spine_eps_constant_floor_of_sevenEighths
+
+-- Lemmas that Appendix A of the witness paper lists, most of them on the flat and shaped towers.
+open Salt.Tactic in
+#audit_axioms Salt.Entropy.Chowla.towerFlat_crossing_at_Jstar
+  Salt.Entropy.Chowla.towerFlat_crossing_exists Salt.Entropy.Chowla.towerFlatJmin_spec
+  Salt.Entropy.Chowla.towerFlatJmin_pos Salt.Entropy.Chowla.towerDropSumFlat_le_log_two_of_lt_Jmin
+  Salt.Entropy.Chowla.towerFlat_width_export Salt.Entropy.Chowla.flatWidth_coef
+  Salt.Entropy.Chowla.flatWidth_engine_at Salt.Entropy.Chowla.flatWidth_engine
+  Salt.Entropy.Chowla.flatFloor_of_design Salt.Entropy.Chowla.flatStep_logMul_le
+  Salt.Entropy.Chowla.flatStep_logMul_ge Salt.Entropy.Chowla.towerFlat_inv
+  Salt.Entropy.Chowla.flatStep_dw_le Salt.Entropy.Chowla.flatStep_dw_ge
+  Salt.Entropy.Chowla.towerStepF_dw_le Salt.Entropy.Chowla.towerStepF_dw_ge
+  Salt.Entropy.Chowla.flatMul_ge_two Salt.Entropy.Chowla.chowlaTowerFlat_base_floor
+  Salt.Entropy.Chowla.towerLF_succ Salt.Entropy.Chowla.towerLF_ge_add
+  Salt.Entropy.Chowla.towerLF_ge_fifteen Salt.Entropy.Chowla.towerLamF_ge_two
+  Salt.Entropy.Chowla.flatLevel_s_ge_three Salt.Entropy.Chowla.flat_hkey
+  Salt.Entropy.Chowla.entropy_nonneg_per_symbol Salt.Entropy.Chowla.tower_telescopeFlat
+  Salt.Entropy.Chowla.towerShape_dropSum_le Salt.Entropy.Chowla.towerShape_inv
+  Salt.Entropy.Chowla.shapeStep_logMul_ge_abs Salt.Entropy.Chowla.shapeStep_logMul_ge
+  Salt.Entropy.Chowla.shapeStep_dw_ge Salt.Entropy.Chowla.towerStepS_dw_ge
+  Salt.Entropy.Chowla.shapeMul_ge_two Salt.Entropy.Chowla.chowlaTowerShape_base_floor
+  Salt.Entropy.Chowla.towerLS_ge_fifteen Salt.Entropy.Chowla.towerLamS_ge_two
+  Salt.Entropy.Chowla.towerLS_succ

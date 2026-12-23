@@ -579,19 +579,10 @@ theorem doorCoeffU_eq_L_gk (K M : ℕ) :
       = memSCoeff (calP (AdoorL M) (s13GK K M)) (calQK (AdoorL M) (s13GK K M) M) 2 liouvilleC :=
   rfl
 
-/-- `norm_doorCoeffU_le_one` (:123), at the lever. -/
-theorem norm_doorCoeffU_le_one_L_gk (K M n : ℕ) : ‖doorCoeffU_L_gk K M n‖ ≤ 1 :=
-  norm_memSCoeff_le_one liouvilleC_norm_le_one _ _ 2 n
-
 /-- `doorRowDatumU_supp0` (:127), at the lever. -/
 theorem doorRowDatumU_supp0_L_gk (K M Nd : ℕ) {n : ℕ} (h : (n : ℝ) ≤ ((Nd : ℕ) : ℝ)) :
     winCutH Nd (doorCoeffU_L_gk K M) n = 0 :=
   winCutH_supp0 _ h
-
-/-- `norm_doorRowDatumU_le_one` (:132), at the lever. -/
-theorem norm_doorRowDatumU_le_one_L_gk (K M Nd n : ℕ) :
-    ‖winCutH Nd (doorCoeffU_L_gk K M) n‖ ≤ 1 :=
-  norm_winCutH_le (norm_doorCoeffU_le_one_L_gk K M) n
 
 /-- `DoorCapBase` (:179), at the lever.  Seven of the fifty-eight fields read the ladder and
 move — `P_three`, `PQ`, `QTann`, `kappa30Q`, `VJ_bound`, `budget`, `E_binder`; the other

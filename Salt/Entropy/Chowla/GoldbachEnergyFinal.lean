@@ -171,8 +171,8 @@ theorem hsq_holds_gen' (eps : ℚ) (heps : 0 < eps) (C₁ : ℝ) (hC₁ : 0 < C�
 
 /-- **The no-`if` `hsq` keystone at `h = hFac2`** (the GB-6 re-frozen weight,
 GB-7 no-parity re-freeze).  Discharges `hsq` at the re-frozen `rbound`
-`C₁·(ε²H/log²H)·sTrunc2 n` (no `if Even n`), via `hFac2_lcm_sum_le`
-(`K = exp(24·ζ(2))`).  `C = 2·exp(24·ζ(2))·C₁²·ε⁶`, `H₀ = 2`. -/
+`C₁·(ε²H/log²H)·sTrunc2 n` (no `if Even n`), via `hFac2_lcm_sum_le`:
+there are `C > 0` and `H₀ ≥ 2` (the proof takes `C = 2·exp(24·ζ(2))·C₁²·ε⁶`, `H₀ = 2`). -/
 theorem hsq_holds3 (eps : ℚ) (heps : 0 < eps) (C₁ : ℝ) (hC₁ : 0 < C₁) :
     ∃ C : ℝ, 0 < C ∧ ∃ H₀ : ℕ, 2 ≤ H₀ ∧ ∀ H : ℕ, H₀ ≤ H →
       ∑ n ∈ primeWindow eps H + primeWindow eps H,

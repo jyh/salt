@@ -1,5 +1,13 @@
 # The Chen rung — `p + 2 = P₂` modulo SW (`chen`)
 
+> **Note (2026-12-21):** This rung is closed in `Salt/`: `Salt.Chen.cbar_lt`
+> (`Salt/Chen/CbarCert.lean:21117`; hypotheses: none),
+> `Salt.Chen.general_BV_cutoff_unconditional` (`Salt/Chen/WindowSmallChi.lean:515`; hyps
+> `{A C0 : ℝ} (hA : 0 < A) (hC0 : 0 < C0)`), `Salt.Chen.chen_headline_of_SW`
+> (`Salt/Chen/ChenTheorem.lean:32`; hyp `hSWall : Salt.BV.SiegelWalfisz`), and
+> unconditional `Salt.Chen.chen_headline` (`Salt/Chen/ChenTheorem.lean:38`;
+> type `{p : ℕ | p.Prime ∧ IsP2 2 (p + 2)}.Infinite`, hypotheses: none).
+
 *Fable, 2026-07-12. ROUTE FREEZE after the three-scout recon
 (`wf_ecc8ad60-c46`: sources / P2-scope / switching — full reports in the
 session workflow journal). Constants below marked ⏳ are PENDING the
@@ -615,3 +623,6 @@ Q ≤ 4^{w₀}. Ratified corrections:
 - **C7 (D4)**: honest crude main scale 32e^{−70}·x/L³ (BV crumb room = L⁷/e^{70}, decisive).
 Extraction (surface 7) and findings 3–5 compat (surface 8) PASSED clean. WAVE ORDER:
 H4C ∥ W-SURG first, then A1W/A2W′/A3W/CNTW, then GLU-2W.
+
+> **Note (2026-12-21):** The wave order above is complete; the unconditional headline is
+> `Salt.Chen.chen_headline` (`Salt/Chen/ChenTheorem.lean:38`; hypotheses: none).

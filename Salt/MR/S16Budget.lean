@@ -137,15 +137,6 @@ theorem s16_logQK2 (A G M : ℕ) :
   push_cast
   ring
 
-/-- `log 𝒫₁ = A·log 2` for `𝒫₁ = calP A G 1`: `calE_one` and `Real.log_pow`. The level-1 base of
-`s16_logP1_le_logP2` (`log 𝒫₁ ≤ log 𝒫₂/12288`) and of its linear twin
-`S13CapGateLinear.s16_logP1_le_logP2_L`. -/
-theorem s16_logP1 (A G : ℕ) :
-    Real.log ((calP A G 1 : ℕ) : ℝ) = (A : ℝ) * Real.log 2 := by
-  rw [calP, calE_one]
-  push_cast
-  rw [Real.log_pow]
-
 /-- `calH H1 2 = 4·H1`: the calibrated width `H_j = j²·H₁` at `j = 2`, by `norm_num`. Consumed
 by `s16_logH2_le` (`log H₂ ≤ 2 + log 𝒫₂/73728`), by the card factor's `0 < calH (H1door M) 2`
 inside `s16_budget_field_gk` and `s16_budget_field_gk_96`, and by their linear twins in
@@ -157,7 +148,7 @@ theorem s16_calH_two (H1 : ℝ) : calH H1 2 = 4 * H1 := by
 theorem s16_logP1_le_logP2 (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :
     Real.log ((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ)
       ≤ Real.log ((calP (Adoor M) (s13GK K M) 2 : ℕ) : ℝ) / 12288 := by
-  rw [s16_logP1, s16_logP2]
+  rw [log_calP_one_gen, s16_logP2]
   have hlog2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
   have hG : 3072 ≤ s13GK K M := by
     rw [s13GK]
@@ -608,11 +599,10 @@ theorem s16_capGate_supply_gk (K : ℕ) {Cq cs T₀ Kq Ks C : ℝ} {R : ChowlaRe
     ∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
       ∀ T : ℝ, (((A + s : ℕ)) : ℝ) / ((2 ^ j : ℕ) : ℝ) ≤ T →
         2 * T ≤ (((A + s : ℕ)) : ℝ) → TannGate (((A + s : ℕ)) : ℝ) (2 * T) →
-        5 ≤ Real.log (Real.log (2 * T)) →
         ∃ (P Q : ℕ) (Rrad Rbd CR EP2 : ℝ),
           S13CapGatePerBlock_gk K Cq cs T₀ Kq Ks C M (A + s) q P Q H (2 * T)
             Rrad Rbd CR EP2 (epsf (A + s)) := by
-  intro H L q j A s hb T hTlo hThi hTgate hTll
+  intro H L q j A s hb T hTlo hThi hTgate
   obtain ⟨Rrad, Rbd, CR, hRbd0, hRbdg, hCqg, hRsock⟩ := hcof H L q j A s hb T hTlo hThi
   -- the grid wave
   obtain ⟨g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, g15, g16, g17, g18⟩ :=
@@ -710,7 +700,7 @@ theorem s15_crossing_supplied_gk (K : ℕ) :
     (fun _ => le_rfl) hcap hcof
   refine hwire R M liouvilleC (fun _ => theta293 - 1 / 500) liouvilleC_norm_le_one ?_
   intro H L q j A s hsb T hTlo hThi hTgate hTll
-  obtain ⟨P, Q, Rrad, Rbd, CR, EP2, hg⟩ := hgate H L q j A s hsb T hTlo hThi hTgate hTll
+  obtain ⟨P, Q, Rrad, Rbd, CR, EP2, hg⟩ := hgate H L q j A s hsb T hTlo hThi hTgate
   obtain ⟨hq, hA, hNd, hlogX0, hpow, hexp⟩ := socketLogFrame_facts s hsb hg.logX_eight
   have hgate2 : Real.exp (30 * (Real.log (((A + s : ℕ)) : ℝ)) ^ ((1 : ℝ) / 2)) ≤ 2 * T := hTgate
   have hT1 : (1 : ℝ) < 2 * T := by linarith
@@ -879,7 +869,7 @@ repairs 1–3 of §6 in place, at the re-cut pin `K = 3.2·10^7`.
 ⟦THE HYPOTHESIS LIST, EXACT AND COMPLETE⟧ everything the inner implication asks for:
 
 * `Kc ≤ 2^20`, `Ct ≤ 2^20` — the two constant-pool numerals (EPSPIN/CgPin genre);
-* `(x₀ : ℝ) ≤ e^{e^{275}}` — ⟦`hx0win`⟧ **the one Siegel item**: `x₀` is Siegel-ineffective,
+* `(x₀ : ℝ) ≤ e^{e^{275}}` — ⟦`hx0win`⟧ **a Siegel item** (`Ks` is another): `x₀` is ineffective,
   no theorem places it in any window, and the conditional carries it named;
 * `Mfl ≤ 2^355` — ⚠ see §6's warning: NOT satisfiable at this `K`;
 * `Hcap ≤ s15WitFloor2` — the road's own base cap against the witness floor;
@@ -965,7 +955,7 @@ that is flagged per rider.
 
 Seventeen hops, every one a verbatim pass-through except the one marked:
 `final'` ← `S15Witness.logChowla2_conditional_sharp2_nonvacuous_gk'`
-← `S15Compose.logChowla2_conditional_sharp2_atK_gk_pinned` (:2673)
+← `S15Compose.logChowla2_conditional_sharp2_atK_gk_pinned` (:2650)
 ← `S12ConstCompose.logChowla2_capstone_final_const'_graded_gk_pinned` (:1284)
 ← `S12ConstCompose.m4_closure_fuse_zero'_const_nonneg_gk` (:852)
 ← `M4RowsChiZeroPrime.m4_hrowsSlot_at_door_zero'_gk` (:795)
@@ -1386,7 +1376,7 @@ theorem s15_crossing_supplied_bounded_gk (K : ℕ) :
     (fun _ => le_rfl) hcap hcof
   refine hwire R M liouvilleC (fun _ => theta293 - 1 / 500) liouvilleC_norm_le_one ?_
   intro H L q j A s hsb T hTlo hThi hTgate hTll
-  obtain ⟨P, Q, Rrad, Rbd, CR, EP2, hg⟩ := hgate H L q j A s hsb T hTlo hThi hTgate hTll
+  obtain ⟨P, Q, Rrad, Rbd, CR, EP2, hg⟩ := hgate H L q j A s hsb T hTlo hThi hTgate
   obtain ⟨hq, hA, hNd, hlogX0, hpow, hexp⟩ := socketLogFrame_facts s hsb hg.logX_eight
   have hgate2 : Real.exp (30 * (Real.log (((A + s : ℕ)) : ℝ)) ^ ((1 : ℝ) / 2)) ≤ 2 * T := hTgate
   have hT1 : (1 : ℝ) < 2 * T := by linarith
@@ -1455,16 +1445,16 @@ constant** — a DIFFERENT constant from §6.4's coprime-tail `C` (which is now 
 `m4_hpiece_at_door_split_graded_prod_gk` ← `piece_partial_sum_rate_split_graded_prod` ←
 `LambdaRateTwisted.MlambdaChi_rate` (`:713`: `refine ⟨2·C_mu·4^A + 1, …⟩`), where `C_mu` is
 the `∃`-witness of the slot `MmuChiRate` — a `Prop` whose constant is opaque even though the
-slot itself is LANDED (`PortClose.mmuChiRate_holds_gated`).  No theorem of the corpus bounds
-it, so it is CARRIED, and carried where the band chain's `∃` produces it: the rider is
+slot itself is LANDED (`PortClose.mmuChiRate_holds_gated`).  No theorem bounded it when this
+section landed, so it is CARRIED, where the band chain's `∃` produces it: the rider is
 exactly the graded hoist's own statement, at its own witness shape, with `log C ≤ 40` beside
 `0 < C`.  It is minted TWICE — at the hoist (`S16BandLaneCBounded`, what the hops consume)
 and one hop lower at the site that actually mints the constant (`S16BandT0CBounded`, the
 `M4T0DatumDischarge` `∃`) — and the bridge `s16_bandRider_of_T0CBounded` derives the first
 from the second by the landed hoist's own proof.  So the whole discharge rests on ONE
-inequality about ONE named constant, kernel-visibly.  ⟦WHAT WOULD DISCHARGE IT⟧ a `_bounded`
-twin of the `MlambdaChi_rate` chain (five links) once `MmuChiRate`'s witness is exposed with
-a numeral — the same genre as §6.4's, and the cheapest open item of this lane.
+inequality about ONE named constant, kernel-visibly.  ⟦WHAT DISCHARGED IT, 2026-12-21⟧ twins of
+the chain's five links at an explicit constant, fed `C_mu = 1` by `mmuChiRate_eps` (one unit of
+saving spent, the threshold raised): `BandRiderBounded.s16BandLaneCBounded_holds`.
 
 ⟦THE PLUMBING CHOICE, DOCUMENTED⟧ the alternative was to carry the rider at the terminal
 only, as a bare `log Cband ≤ 40` on a constant the `∃`-prefix would have to export.  That
@@ -1492,8 +1482,8 @@ witness is written out here) with ONE conjunct added: `log C ≤ 40` on the band
 constant.
 
 Everything BUT that conjunct is a THEOREM (the landed hoist proves it verbatim at this very
-witness); the conjunct is the honest rider, on `MlambdaChi_rate`'s `2·C_mu·4^A + 1` through
-`MmuChiRate`'s opaque `C_mu`.  Under it, `s11_grade_floor_hoistCb_prod_le` gives
+witness); the conjunct is the rider, on `MlambdaChi_rate`'s `2·C_mu·4^A + 1` (a theorem since
+2026-12-21: `s16BandLaneCBounded_holds`).  Under it, `s11_grade_floor_hoistCb_prod_le` gives
 `Mfl = s11GradeFloor Cb ≤ 2^355` at 49 orders of margin. -/
 def S16BandLaneCBounded (K : ℕ) : Prop :=
   ∃ (x₀ : ℕ) (Cband : ℝ), 0 < Cband ∧ Real.log Cband ≤ 40 ∧ ∀ (M : ℕ), 1 ≤ M →
@@ -1517,7 +1507,7 @@ hop LOWER, at the `∃` that actually MINTS the opaque constant:
 `M4T0DatumDischarge.m4_hT0band_at_door_discharged_split_graded_prod_gk` (:1309) at
 `A := s13Aexp`, with `Real.log C ≤ 40` inserted after `0 < C`.  Every other conjunct is a
 LANDED THEOREM at this very `C`; this def differs from that theorem by exactly one
-inequality. -/
+inequality.  It is a theorem since 2026-12-21: `BandRiderBounded.s16BandT0CBounded_holds`. -/
 def S16BandT0CBounded (K : ℕ) : Prop :=
 ∃ (x₀ : ℕ) (C : ℝ), 0 < C ∧ Real.log C ≤ 40 ∧ ∀ (P Q P₁ Q₁ P₂ Q₂ : ℕ), 4 ≤ P → P ≤ Q →
     4 ≤ P₁ → P₁ ≤ Q₁ → 4 ≤ P₂ → P₂ ≤ Q₂ →
@@ -1602,7 +1592,7 @@ set_option maxHeartbeats 1000000 in
 /-- **⟦HOP 3⟧** (`logChowla2_capstone_final_const'_graded_gk_pinned_Mfl`) —
 `S12ConstCompose.logChowla2_capstone_final_const'_graded_gk_pinned` (:1284) at
 `Aexp := s13Aexp`, with the band leg taken from the rider instead of
-`m4_fuse_hband_of_bandBase_graded_gk`, and ONE conjunct added to the `∃`-prefix:
+`m4_hband_at_door_slot_split_graded_gk`, and ONE conjunct added to the `∃`-prefix:
 `Mfl ≤ 2^355`, discharged by `s11_grade_floor_hoistCb_prod_le` at the rider's `C`.  The proof
 is the landed one, byte-for-byte, except the band `obtain` and the two `refine`s that name
 the floor. -/
@@ -1795,7 +1785,7 @@ theorem logChowla2_capstone_final_const'_graded_gk_pinned_Mfl (K : ℕ)
 set_option maxHeartbeats 1000000 in
 -- ⟦HOP 4⟧ same cause as the landed §GK.10-PINNED: the residue re-elaborates against the prefix
 /-- **⟦HOP 4⟧** (`logChowla2_conditional_sharp2_atK_gk_pinned_Mfl`) —
-`S15Compose.logChowla2_conditional_sharp2_atK_gk_pinned` (:2673) reading HOP 3's twin, so the
+`S15Compose.logChowla2_conditional_sharp2_atK_gk_pinned` (:2650) reading HOP 3's twin, so the
 `∃`-prefix carries `Mfl ≤ 2^355` one level higher.  Proof: the landed one, with `hMflb`
 threaded through the `obtain`/`refine`. -/
 theorem logChowla2_conditional_sharp2_atK_gk_pinned_Mfl (K : ℕ) (hK : K ≤ 170000000)
@@ -1935,7 +1925,7 @@ set_option maxHeartbeats 1000000 in
 `logChowla2_witnessed_scale_final'_Cproven` with `Mfl ≤ 2^355` ALSO gone from the hypothesis
 list, REMOVED-BECAUSE-PROVEN under the band-lane rider `S16BandLaneCBounded 32000000`
 (honestly: `log C ≤ 40` on `MlambdaChi_rate`'s opaque constant — §6.5's header traces it to
-`MmuChiRate`'s `C_mu`, which no theorem of the corpus bounds; `s16_bandRider_of_T0CBounded`
+`MmuChiRate`'s `C_mu` and names the theorem that discharged it; `s16_bandRider_of_T0CBounded`
 traces it to the single inequality `log C ≤ 40` at `M4T0DatumDischarge`'s own witness).
 `Mfl ≤ 2^355` now rides the `∃`-prefix, where a consumer reads it off.
 
@@ -1955,8 +1945,8 @@ traces it to the single inequality `log C ≤ 40` at `M4T0DatumDischarge`'s own 
 
 ⟦WHAT LEFT THE LIST, EACH REMOVED-BECAUSE-PROVEN⟧ `(1:ℚ)/2^9 ≤ ε`, `1/2^20 ≤ δ₀`,
 `24·Cg/δ₀ ≤ 2^355` (§6.2), `log C ≤ 40` on the coprime-tail constant (§6.4), and now
-`Mfl ≤ 2^355` (§6.5).  ⟦WHAT IS TRADED FOR THE LAST⟧ the rider `S16BandLaneCBounded`, which
-is NOT a theorem — it is the band lane's own opaque constant, named.  The trade is honest
+`Mfl ≤ 2^355` (§6.5).  ⟦WHAT IS TRADED FOR THE LAST⟧ the rider `S16BandLaneCBounded`, the band
+lane's own opaque constant, named (a theorem only since 2026-12-21, §6.5).  The trade is honest
 because the first wall was an ARITHMETIC conflict (`Mfl` vs the base-scale cap, jointly
 unsatisfiable at every `K`) and it is now GONE: at the `K`-free per-block witness the floor
 is `≤ 10^{58}` against `2^{355} = 7.3·10^{106}`, 49 orders clear, for ANY `K`. -/
@@ -2031,9 +2021,9 @@ landed declaration:
   consumer of the cap.
 
 ⟦THE DELIVERABLE⟧ `logChowla2_witnessed_scale_final'_v3`: §6.5's `v2` with `Kc`, `Ct` and
-`cs` at their honest values and the cap relaxed.  After it, exactly ONE numeral rider of the
-terminal is still false at the proof's own witness — `Hcap ≤ s15WitFloor2`, the wall's third
-face — beside the two Siegel items (`x₀`, `Ks`) and the two carried predicates.
+`cs` at their honest values and the cap relaxed.  After it, two numeral riders of the
+terminal are false at the proof's own witness: `T₀` (`RiderTrace`) and `Hcap`, the wall's third
+face, beside the two Siegel items (`x₀`, `Ks`) and the two carried predicates.
 
 **PURELY ADDITIVE.**  No landed declaration is touched. -/
 
@@ -2196,11 +2186,10 @@ theorem s16_capGate_supply_wide_gk (K : ℕ) {Cq cs T₀ Kq Ks C : ℝ} {R : Cho
     ∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
       ∀ T : ℝ, (((A + s : ℕ)) : ℝ) / ((2 ^ j : ℕ) : ℝ) ≤ T →
         2 * T ≤ (((A + s : ℕ)) : ℝ) → TannGate (((A + s : ℕ)) : ℝ) (2 * T) →
-        5 ≤ Real.log (Real.log (2 * T)) →
         ∃ (P Q : ℕ) (Rrad Rbd CR EP2 : ℝ),
           S13CapGatePerBlock_gk K Cq cs T₀ Kq Ks C M (A + s) q P Q H (2 * T)
             Rrad Rbd CR EP2 (epsf (A + s)) := by
-  intro H L q j A s hb T hTlo hThi hTgate hTll
+  intro H L q j A s hb T hTlo hThi hTgate
   obtain ⟨Rrad, Rbd, CR, hRbd0, hRbdg, hCqg, hRsock⟩ := hcof H L q j A s hb T hTlo hThi
   -- the grid wave
   obtain ⟨g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, g15, -, g17, g18⟩ :=
@@ -2293,7 +2282,7 @@ theorem s15_crossing_supplied_wide_gk (K : ℕ) :
     (fun _ => le_rfl) hcap hcof
   refine hwire R M liouvilleC (fun _ => theta293 - 1 / 500) liouvilleC_norm_le_one ?_
   intro H L q j A s hsb T hTlo hThi hTgate hTll
-  obtain ⟨P, Q, Rrad, Rbd, CR, EP2, hg⟩ := hgate H L q j A s hsb T hTlo hThi hTgate hTll
+  obtain ⟨P, Q, Rrad, Rbd, CR, EP2, hg⟩ := hgate H L q j A s hsb T hTlo hThi hTgate
   obtain ⟨hq, hA, hNd, hlogX0, hpow, hexp⟩ := socketLogFrame_facts s hsb hg.logX_eight
   have hgate2 : Real.exp (30 * (Real.log (((A + s : ℕ)) : ℝ)) ^ ((1 : ℝ) / 2)) ≤ 2 * T := hTgate
   have hT1 : (1 : ℝ) < 2 * T := by linarith
@@ -2493,7 +2482,7 @@ their honest values and the base-scale cap widened `2.5×`.
   re-carry is paid inside `S13CapGrid`'s own `gate` exponent margin `3/40 − 2θ₂₉₃ ≥ 0.068`
   (`s16_capgrid_gate_numeric_cs`), so `e^{-100}` is spent, not floored;
 * `T₀ ≤ e^{e^{100}}`, `Kq ≤ e^{100}`, `e^{−100} ≤ Ks` — the fuse's three, unchanged
-  (`Kq` TRUE with 46 orders spare, `Ks` a second Siegel item, `T₀` forced-equality);
+  (`Kq` TRUE with 46 orders spare, `Ks` a second Siegel item, `T₀` out of reach: `RiderTrace`);
 * `S16CofactorSupply_gk` — ⟦RULING 9⟧'s shelved `Rbd`/`Cq` debt, carried;
 * `S16BaseScaleCap96_gk` — ⟦ITEM 3⟧ the base-scale cap at the divisor `9.60000096`
   (`Lp ≥ 9.6Λ·(1 + 10^{-8})`) instead of `24`: `2.5×` more room for every consumer, at the
@@ -2502,8 +2491,8 @@ their honest values and the base-scale cap widened `2.5×`.
 
 ⟦WHAT LEFT THE LIST, EACH REMOVED-BECAUSE-PROVEN⟧ unchanged from `v2`: `(1:ℚ)/2^9 ≤ ε`,
 `1/2^20 ≤ δ₀`, `24·Cg/δ₀ ≤ 2^355` (§6.2), `log C ≤ 40` (§6.4), `Mfl ≤ 2^355` (§6.5, under
-`S16BandLaneCBounded`).  ⟦WHAT REMAINS FALSE⟧ exactly ONE numeral rider — `Hcap` — plus the
-two Siegel items (`x₀`, `Ks`) and the two carried predicates. -/
+`S16BandLaneCBounded`).  ⟦WHAT REMAINS⟧ FALSE: TWO numeral riders, `Hcap` and (`RiderTrace`,
+along this proof) `T₀`; OPEN: the two Siegel items (`x₀`, `Ks`), the two carried predicates. -/
 theorem logChowla2_witnessed_scale_final'_v3 (hband : S16BandLaneCBounded 32000000) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧

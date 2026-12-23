@@ -11,7 +11,7 @@ import Salt.MR.HExit
 
 **The repair of `flags.md`'s "hfloor's seam-datum provenance" entry (2026-07-25,
 GRADE-REF UNASSIGNED-2).**  The prop-A3 column's floor binder — byte-for-byte
-`Prop1Assembly:409`, `HExit:1472`, `HalaszHead:426`, `AnnHead:306`… —
+`Prop1Assembly:362`, `HExit:1472`, `HalaszHead:426`, `AnnHead:306`… —
 
   `(1/32)·loglog X ≤ M_range (seamCoeff (ellLin g) (fun _ => 1) t₀) X T`
 
@@ -52,9 +52,9 @@ lands the chain that actually connects them, with every price in the open.
 
 ## The chain
 
-* **§0** the triple-log bookkeeping — `fp_expexp_le_two_X`, `fp_logloglog_two_X_nonneg`,
-  `fp_logloglog_mono_of_le`: verbatim re-derivations of `PropA3Core`'s privates (unreachable
-  across files; the statements are byte-identical).
+* **§0** the triple-log bookkeeping — `fp_logloglog_two_X_nonneg`, a verbatim re-derivation of
+  `PropA3Core`'s private `logloglog_two_X_nonneg` (unreachable across files; the statement is
+  byte-identical); `expexp_le_two_X` and `logloglog_mono_of_le` are read from `PropA3Core`.
 * **§1** `dist_one_floor_uniform` — the constant-datum floor made `b`-UNIFORM on the capped
   height range `1 ≤ |b| ≤ X`:
   `(1/4)loglog X − 5·logloglog(2X+16) − C ≤ 𝔻²(1, n^{ib}; X)`.  The `(3/4)·loglog(|b|+3)`
@@ -91,8 +91,8 @@ namespace Salt.MR
 
 /-! ## §0 — the triple-log bookkeeping
 
-Verbatim re-derivations of `PropA3Core`'s private helpers (`private` there, so unreachable
-across files).  The statements are byte-identical to the originals. -/
+A verbatim, byte-identical re-derivation of `PropA3Core`'s private `logloglog_two_X_nonneg`. Its
+siblings `expexp_le_two_X` and `logloglog_mono_of_le` are public since O13-e batch 2. -/
 
 /-- `logloglog(2X+16) ≥ 0` for `X ≥ e` (verbatim `PropA3Core.logloglog_two_X_nonneg`) — what
 makes the in-statement `−5·logloglog(2X+16)` a genuine downward correction. -/
@@ -318,7 +318,7 @@ theorem cap_gate_satisfiable {X : ℝ} (hX : Real.exp 1 ≤ X) :
 /-- **F-3 — THE COLUMN'S BINDER (`Mrange_seam_floor_column`).**  `Mrange_seam_floor_of_cap` at
 the column's datum `f = ellLin g` (1-bounded by `ellLin_norm_le_one` from the corpus-standard
 PRIME bound on `g`).  The conclusion is the prop-A3 column's `hfloor` binder BYTE-FOR-BYTE
-(`Prop1Assembly:409`, `HExit:1472`, `HalaszHead:426`, `AnnHead:306/343/401/…`):
+(`Prop1Assembly:362`, `HExit:1472`, `HalaszHead:426`, `AnnHead:306/343/401/…`):
 
   `(1 / 32) * Real.log (Real.log X) ≤ M_range (seamCoeff (ellLin g) (fun _ => 1) t₀) X T`.
 

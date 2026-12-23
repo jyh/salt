@@ -42,7 +42,7 @@ its SIXTEEN residue binders as the landed supply allows, naming every survivor e
 | 1 | `hgates` | `s13_doorGates_of_MSelect'` + `S15Sel` | `S13MSelect2.lean:391` |
 | 2 | `hend` | `s13_endpoint_of_arm'` (the demoted arm) | `S13FramesA.lean:896` |
 | 3 | `hj0` | `s13_g2_jfloor` at `Λ := loglog H₊` | `S13FramesA.lean:504` |
-| 4 | `hdgate` | `s13_gate8` at `Λ := loglog H₊` | `S13FramesA.lean:532` |
+| 4 | `hdgate` | `s13_gate8` at `Λ := loglog H₊` | `S13FramesA.lean` (`s13_gate8`) |
 | 5 | `hfit` | `s13_smallGradeFits_of_MSelect'` | `S13MSelect2.lean:405` |
 | 6 | `hbf` | `doorBaseFrame_at_socket` | `M4AssemblyFrames.lean` |
 | 7 | `hgP1` | `s15_gP1_of_budget` (CONST-VERDICT §C) | §1 below |
@@ -53,7 +53,7 @@ its SIXTEEN residue binders as the landed supply allows, naming every survivor e
 | 12 | `_hepsr` | `s13_theta293_margin_lo` + `le_rfl` | `S13MSelect2.lean:66` |
 | 13 | `hbase5` | `s13_doorRowZeroBase_five` + `s15_block_at_socket` | `S13FramesA.lean:764` |
 | 14 | `hcapraw` | **THE SURVIVOR** — see §C | — |
-| 15 | `hbandbase` | `doorBandBase_family` + `s15_bandGate_of_grade` | `S13BandBase.lean:509` |
+| 15 | `hbandbase` | `doorBandBase_family` + `s15_bandGate_of_grade` | `S13BandBase.lean:502` |
 | 16 | `harith` | `s15_doorArithFrameRho_family` | §2 below |
 
 ## §C — THE ONE SURVIVOR, AND THE CARRIED REGISTER
@@ -72,10 +72,10 @@ out, in TWO named bundles and nowhere else:
 * `S15Sel` (§4) — the `M`-selection system: eleven explicit inequalities (three `M`-lowers,
   two `M`-uppers, the clearing charge and four budget lines, plus `1 ≤ M`).  Nothing opaque is
   hidden inside any field.
-* ONE line of `S13BandGate` (`S13BandBase.lean:481`), carried beside the crossing bound:
+* ONE line of `S13BandGate` (`S13BandBase.lean:474`), carried beside the crossing bound:
   `grade`, `8·C' ≤ (log 2·doorRowFloor M)^{2.501}`.  This is the ⟦B5⟧ item `S14Compose`'s
   frontier names — the twin reveals `C'` AFTER `M`, so `S11HoistGrade.s11_grade_absorption`
-  (which closes it at the GRADED wire `m4_fuse_hband_of_bandBase_graded`, `C' ≤ Cb·M^{2.1}`
+  (which closes it at the GRADED wire `m4_hband_at_door_slot_split_graded`, `C' ≤ Cb·M^{2.1}`
   with `Cb` in the top constant block) cannot be spent at the UNGRADED wire the landed const
   twin consumes.  The other four band lines ARE discharged: `x0_le` by the `M`-floor
   `x₀ ≤ M` (§3b), `C1_one` free at `C₁ ≡ 1`, `err_res` by `S15Sel.err`, `block` (⟦F3⟧) by
@@ -211,7 +211,7 @@ theorem s15_a2Level1_exp {M : ℕ} (hM : 1 ≤ M) :
     exact_mod_cast h
   have hLQ := s15_log_calQK_one_pos hM
   rw [a2Level1, Real.rpow_def_of_pos hLQ, Real.rpow_def_of_pos hP1pos,
-    s13_band_log_calP_one M, ← Real.exp_sub]
+    s11_log_calP_door_one M, ← Real.exp_sub]
   ring_nf
 
 /-- **⟦THE `level1` SLOT AT `constPool`, MET⟧** — budget form. -/
@@ -244,7 +244,7 @@ theorem s15_level1_of_budget {M Hhi : ℕ} {ρ : ℝ} (hM : 1 ≤ M) (hρ : 0 < 
     _ ≤ Real.exp (Real.log ρ) := Real.exp_le_exp.mpr (by linarith)
     _ = ρ := hρexp.symm
 
-/-- `log 𝒫₁ = A·log 2` at an arbitrary anchor (`s13_band_log_calP_one`, anchor-generic). -/
+/-- `log 𝒫₁ = A·log 2` at an arbitrary anchor (`s11_log_calP_door_one`, anchor-generic). -/
 theorem log_calP_one_gen (A G : ℕ) :
     Real.log ((calP A G 1 : ℕ) : ℝ) = (A : ℝ) * Real.log 2 := by
   rw [calP, calE_one]
@@ -882,7 +882,7 @@ keeps the road's own `g R.Hhi R.ω ≤ R.x` conjunct — which is what §6 needs
 `R.Hlo ≤ max Hcap U1floor` pins `R.Hlo = U1floor` exactly, so every `λ₋`-reading line of
 `S15Sel` is a statement about a scale the CALLER chose, not about an opaque one.
 
-⟦WHAT IS CARRIED⟧ `S15Sel` (§4) and `S13BandGate` (`S13BandBase.lean:481`) — nine plus five
+⟦WHAT IS CARRIED⟧ `S15Sel` (§4) and `S13BandGate` (`S13BandBase.lean:474`) — nine plus five
 explicit inequalities — and `S15CrossingBound`.  Nothing else.
 
 **⟦SUPERSEDED⟧** Superseded by `logChowla2_conditional_graded`. Here `C'` is chosen after `M` and
@@ -975,9 +975,9 @@ campaign recorded for exactly this moment. -/
 band register at EVERY positive `C'`.
 
 ⚠ the `∀ C'` is not slack — it is the ⟦B5 `grade`⟧ wall stated precisely.  The twin reveals
-`C'` AFTER `M` (`m4_fuse_hband_of_bandBase`'s prefix), so a supplier that fixes `M` first must
+`C'` AFTER `M` (`m4_hband_at_door_slot_split`'s prefix), so a supplier that fixes `M` first must
 cover whatever `C'` the band wire then produces.  `S11HoistGrade.s11_grade_absorption` closes
-exactly this at the GRADED wire (`m4_fuse_hband_of_bandBase_graded`, `C' ≤ Cb·M^{2.1}`, `Cb`
+exactly this at the GRADED wire (`m4_hband_at_door_slot_split_graded`, `C' ≤ Cb·M^{2.1}`, `Cb`
 in the top block) — which the landed const twin does not consume.  A const twin re-cut at the
 graded wire would remove this `∀ C'` and nothing else.
 
@@ -1086,7 +1086,7 @@ theorem s15_compose_nonvacuous :
 /-! ## §8 — ⟦GRADE-RECUT⟧ THE SAME COMPOSE AT THE GRADED TWIN
 
 `S12ConstCompose` §5 re-cuts the const capstone twin onto the GRADED band wire
-(`S12FuseCompose.m4_fuse_hband_of_bandBase_graded`, `C' ≤ Cb·M^{2.1}` with `Cb` in the top
+(`S11Hoist.m4_hband_at_door_slot_split_graded`, `C' ≤ Cb·M^{2.1}` with `Cb` in the top
 constant block), so `S11HoistGrade.s11_grade_absorption` pays `S13BandGate.grade` INSIDE the
 twin at an explicit `M`-floor `Mfl`.  This section fires that twin at §5's working point.
 
@@ -1462,7 +1462,7 @@ exactly as landed.
 suppliers carry, and each discard is a wall:
 
 * **`x0M`** reads `x₀ ≤ M` — a `2^{doorRowFloor M}`-fold strengthening of what
-  `S13BandGate'.x0_le` actually asks (`x₀ ≤ 2^{doorRowFloor M}`, `S13BandBase.lean:725`).
+  `S13BandGate'.x0_le` actually asks (`x₀ ≤ 2^{doorRowFloor M}`, `S13BandBase.lean:718`).
   `s15_x0_le` (§3b) is the throwaway bridge between them.  The analytic chain's own `x₀` is
   `≥ exp (exp 100)`, so at the weak form no window admits it and at the tolerant form the
   room is `doorRowFloor M` DOUBLE-LOG units.
@@ -2296,8 +2296,7 @@ theorem s15_bandGate'_of_grade_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : �
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §5 and §8: the twin's residue re-elaborates against the instantiated prefix.
-/-- `logChowla2_conditional_sharp` (:1338) at the lever, UNIFORM IN `K` — the pin
-`K := 500000` is taken one declaration below, in `logChowla2_conditional_sharp_gk`. -/
+/-- `logChowla2_conditional_sharp` (:1338) at the lever, UNIFORM IN `K` (`K ≤ 1.7·10⁸`). -/
 theorem logChowla2_conditional_sharp_atK_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧
@@ -2369,28 +2368,6 @@ theorem logChowla2_conditional_sharp_atK_gk (K : ℕ) (hK : K ≤ 170000000) :
     (doorBandBase_family'_gk K hsel.hM hρ0 hρ1 (fun _ => le_rfl) hHreg
       (hgarm R.Hhi R.hHlohi le_rfl) harith hgate)
     harith
-
-/-- **⟦THE PIN⟧** (`logChowla2_conditional_sharp_gk`) — `logChowla2_conditional_sharp` (:1338)
-at the lever, with `K` MOVED INTO THE ∃-PREFIX and instantiated at the working value
-`K = 500000` (which clears `DoorFrame`'s `A_gate_logK` side condition `K ≤ 1.7·10⁸` by ~340×,
-discharged here by `norm_num`).  The ℝ-valued constant the landed statement called `K` is
-written `Kc` so the lever's binder is unshadowed.
-
-Below this point the family is no longer uniform in `K`: this is where the numeral enters. -/
-theorem logChowla2_conditional_sharp_gk :
-    ∃ (K : ℕ) (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),
-      0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧
-      ∀ (U1floor : ℕ) (g : ℕ → ℕ → ℕ),
-        max Hcap (max arcFloor36 loglogFloor50) ≤ U1floor →
-        ∃ R : ChowlaRegime, R.eps = ε ∧ R.Hlo = U1floor ∧ g R.Hhi R.ω ≤ R.x ∧
-          (50 ≤ Real.log (Real.log (R.Hlo : ℝ)) →
-            Real.log (Real.log (R.Hhi : ℝ))
-              ≤ Real.log (Real.log (R.Hlo : ℝ)) ^ ((9 : ℝ) / 2)) ∧
-          ∀ M : ℕ, S15Sel'_gk K Cg δ₀ Ct (doorRhoOfDelta (s12DeltaSock δ₀ Kc)) x₀ Mfl R M →
-            S15CrossingBound_gk K R M → ¬ logChowla2Fails R.eps R.x R.ω := by
-  obtain ⟨ε, Cg, Kc, δ₀, Ct, x₀, Hcap, Mfl, hε, hCg, hKc, hδ₀, hCt, hMfl, hbody⟩ :=
-    logChowla2_conditional_sharp_atK_gk 500000 (by norm_num)
-  exact ⟨500000, ε, Cg, Kc, δ₀, Ct, x₀, Hcap, Mfl, hε, hCg, hKc, hδ₀, hCt, hMfl, hbody⟩
 
 /-- `s15_socketBase_inhabited' (:1352)` at the lever. -/
 theorem s15_socketBase_inhabited'_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ}
@@ -2659,7 +2636,7 @@ theorem logChowla2_conditional_sharp2_gk :
 
 /-! ### §GK.10-PINNED — ⟦REF-REPAIR (b)⟧ THE SAME COMPOSE ON THE PINNED CAPSTONE
 
-`logChowla2_conditional_sharp2_atK_gk` (:2568) with its capstone call redirected to
+`logChowla2_conditional_sharp2_atK_gk` (:2545) with its capstone call redirected to
 `S12ConstCompose.logChowla2_capstone_final_const'_graded_gk_pinned` — the twin that consumes
 `HloExportMR.m4_second_road_L2_hloCap_pinned_gk`.  The proof is BYTE-IDENTICAL; the statement
 gains the three EPSPIN conjuncts at the end of its `∃`-prefix, where the witness page turns

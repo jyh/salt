@@ -317,16 +317,6 @@ theorem vtail_single_meansq_damped {A : ℝ → ℂ} (hA : Continuous A) {X h α
 
 /-! ## S-1d — the arm / glue / kernel exits at ONE `h` -/
 
-/-- Adjacent frequency segments add (re-derived; `KernelCarry`'s copy is `private`). -/
-private lemma vSeg_add_adj' {A : ℝ → ℂ} (hA : Continuous A) {x h : ℝ}
-    (hx : 0 < x) (hxh : 0 < x + h) (p q r : ℝ) :
-    vSeg A x h p q + vSeg A x h q r = vSeg A x h p r := by
-  have hc : Continuous (fun t : ℝ => A t * uKernel x h t) :=
-    hA.mul (uKernel_continuous hx hxh)
-  rw [vSeg, vSeg, vSeg, ← mul_add,
-    intervalIntegral.integral_add_adjacent_intervals (hc.intervalIntegrable _ _)
-      (hc.intervalIntegrable _ _)]
-
 /-- **The per-segment arm, single `h`.**  Either certificate — the mid-range
 `1 ≤ (X/h)²·k(t)²` (paid by the weight-1 separation) or the far `1/(1+t²) ≤ k(t)²` (paid by
 the damped arm) — gives `≤ 1476π·(X/h)²·∫‖A‖²k²`. -/
@@ -401,7 +391,7 @@ private lemma vtail_single_meansq_glue {A : ℝ → ℂ} (hA : Continuous A) {X 
       ((1 / h : ℝ) : ℂ) * vSeg A x h α β
         = ((1 / h : ℝ) : ℂ) * vSeg A x h α m + ((1 / h : ℝ) : ℂ) * vSeg A x h m β := by
     intro x hx0
-    rw [← vSeg_add_adj' hA hx0 (by linarith : (0 : ℝ) < x + h) α m β]
+    rw [← vSeg_add_adjacent hA hx0 (by linarith : (0 : ℝ) < x + h) α m β]
     ring
   have hpt : ∀ x : ℝ, X ≤ x →
       ‖((1 / h : ℝ) : ℂ) * vSeg A x h α β‖ ^ 2
@@ -557,54 +547,8 @@ theorem vtail_single_meansq_kernel_neg {A : ℝ → ℂ} (hA : Continuous A) {X 
 
 /-! ## S-3 — the five-way assembly at ONE `h`
 
-The `KernelCarry` privates are re-derived at one scale.  The `|t| ≤ T₀` block is NOT a Taylor
-main term here: it is the third frequency-integral summand. -/
-
-/-- `‖z₁+z₂+z₃+z₄+z₅‖² ≤ 5·(‖z₁‖²+⋯+‖z₅‖²)`. -/
-private lemma norm_sum_five_sq_le' (z₁ z₂ z₃ z₄ z₅ : ℂ) :
-    ‖z₁ + z₂ + z₃ + z₄ + z₅‖ ^ 2
-      ≤ 5 * (‖z₁‖ ^ 2 + ‖z₂‖ ^ 2 + ‖z₃‖ ^ 2 + ‖z₄‖ ^ 2 + ‖z₅‖ ^ 2) := by
-  have htri : ‖z₁ + z₂ + z₃ + z₄ + z₅‖ ≤ ‖z₁‖ + ‖z₂‖ + ‖z₃‖ + ‖z₄‖ + ‖z₅‖ := by
-    refine le_trans (norm_add_le _ _) ?_
-    have h4 : ‖z₁ + z₂ + z₃ + z₄‖ ≤ ‖z₁‖ + ‖z₂‖ + ‖z₃‖ + ‖z₄‖ := by
-      refine le_trans (norm_add_le _ _) ?_
-      have h3 : ‖z₁ + z₂ + z₃‖ ≤ ‖z₁‖ + ‖z₂‖ + ‖z₃‖ := by
-        refine le_trans (norm_add_le _ _) ?_
-        linarith [norm_add_le z₁ z₂]
-      linarith
-    linarith
-  have hsq := pow_le_pow_left₀ (norm_nonneg _) htri 2
-  refine hsq.trans ?_
-  linarith only [sq_nonneg (‖z₁‖ - ‖z₂‖),
-      sq_nonneg (‖z₁‖ - ‖z₃‖), sq_nonneg (‖z₁‖ - ‖z₄‖), sq_nonneg (‖z₁‖ - ‖z₅‖),
-      sq_nonneg (‖z₂‖ - ‖z₃‖), sq_nonneg (‖z₂‖ - ‖z₄‖), sq_nonneg (‖z₂‖ - ‖z₅‖),
-      sq_nonneg (‖z₃‖ - ‖z₄‖), sq_nonneg (‖z₃‖ - ‖z₅‖), sq_nonneg (‖z₄‖ - ‖z₅‖)]
-
-/-- Additivity of an interval integral over a five-term sum. -/
-private lemma integral_five_add' {f₁ f₂ f₃ f₄ f₅ : ℝ → ℝ} {p q : ℝ}
-    (h₁ : IntervalIntegrable f₁ volume p q) (h₂ : IntervalIntegrable f₂ volume p q)
-    (h₃ : IntervalIntegrable f₃ volume p q) (h₄ : IntervalIntegrable f₄ volume p q)
-    (h₅ : IntervalIntegrable f₅ volume p q) :
-    (∫ x in p..q, (f₁ x + f₂ x + f₃ x + f₄ x + f₅ x))
-      = (∫ x in p..q, f₁ x) + (∫ x in p..q, f₂ x) + (∫ x in p..q, f₃ x)
-        + (∫ x in p..q, f₄ x) + ∫ x in p..q, f₅ x := by
-  rw [intervalIntegral.integral_add (((h₁.add h₂).add h₃).add h₄) h₅,
-    intervalIntegral.integral_add ((h₁.add h₂).add h₃) h₄,
-    intervalIntegral.integral_add (h₁.add h₂) h₃,
-    intervalIntegral.integral_add h₁ h₂]
-
-/-- The `U`-slab at truncation `T` IS the `V`-segment on `[−T, T]`. -/
-private lemma uSlab_eq_vSeg' (A : ℝ → ℂ) (x h T : ℝ) : uSlab A x h T = vSeg A x h (-T) T := rfl
-
-/-- The five-way frequency split. -/
-private lemma vSeg_split_five' {A : ℝ → ℂ} (hA : Continuous A) {x h : ℝ}
-    (hx : 0 < x) (hxh : 0 < x + h) (T₀ W Tc : ℝ) :
-    vSeg A x h (-Tc) Tc
-      = vSeg A x h (-Tc) (-W) + vSeg A x h (-W) (-T₀) + vSeg A x h (-T₀) T₀
-        + vSeg A x h T₀ W + vSeg A x h W Tc := by
-  have e : ∀ p q r : ℝ, vSeg A x h p q + vSeg A x h q r = vSeg A x h p r :=
-    fun p q r => vSeg_add_adj' hA hx hxh p q r
-  rw [← e (-Tc) W Tc, ← e (-Tc) T₀ W, ← e (-Tc) (-T₀) T₀, ← e (-Tc) (-W) (-T₀)]
+Uses the five-way split helpers from `KernelCarry` at one scale.  The `|t| ≤ T₀` block is NOT a
+Taylor main term here: it is the third frequency-integral summand. -/
 
 /-- The five-way split of the `x`-integrated squared weighted single-`h` Perron slab. -/
 private lemma five_split_single_bound {A : ℝ → ℂ} (hA : Continuous A) {X h : ℝ}
@@ -627,8 +571,8 @@ private lemma five_split_single_bound {A : ℝ → ℂ} (hA : Continuous A) {X h
     intro x hx
     have hx0 : (0 : ℝ) < x := lt_of_lt_of_le hX hx
     rw [vsingR_eq hA hX hx hh.le, vsingR_eq hA hX hx hh.le, vsingR_eq hA hX hx hh.le,
-      vsingR_eq hA hX hx hh.le, vsingR_eq hA hX hx hh.le, uSlab_eq_vSeg',
-      vSeg_split_five' hA hx0 (show (0 : ℝ) < x + h by linarith) T₀ W Tc]
+      vsingR_eq hA hX hx hh.le, vsingR_eq hA hX hx hh.le, uSlab_eq_vSeg,
+      vSeg_split_five hA hx0 (show (0 : ℝ) < x + h by linarith) T₀ W Tc]
     ring
   have hcongr : (∫ x in X..(2 * X), ‖((1 / h : ℝ) : ℂ) * uSlab A x h Tc‖ ^ 2)
       = ∫ x in X..(2 * X),
@@ -649,10 +593,10 @@ private lemma five_split_single_bound {A : ℝ → ℂ} (hA : Continuous A) {X h
     continuous_const.mul
       (((((hsq _ _).add (hsq _ _)).add (hsq _ _)).add (hsq _ _)).add (hsq _ _))
   refine le_trans (intervalIntegral.integral_mono_on hX2 (hcs.intervalIntegrable _ _)
-    (hcm.intervalIntegrable _ _) (fun x _ => norm_sum_five_sq_le' _ _ _ _ _)) (le_of_eq ?_)
+    (hcm.intervalIntegrable _ _) (fun x _ => norm_sum_five_sq_le _ _ _ _ _)) (le_of_eq ?_)
   rw [intervalIntegral.integral_const_mul]
   congr 1
-  exact integral_five_add' ((hsq _ _).intervalIntegrable _ _) ((hsq _ _).intervalIntegrable _ _)
+  exact integral_five_add ((hsq _ _).intervalIntegrable _ _) ((hsq _ _).intervalIntegrable _ _)
     ((hsq _ _).intervalIntegrable _ _) ((hsq _ _).intervalIntegrable _ _)
     ((hsq _ _).intervalIntegrable _ _)
 

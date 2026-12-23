@@ -17,8 +17,8 @@ import Salt.MR.SocketFrame
 # `M4RowSpineLinear` — THE SECOND ROAD / ARITHMETIC PAGE / SPINE at the LINEAR door
 
 ⟦LADDER-L, lane G2, layer 3⟧  The last of the three G2 pages: the second road
-(`m4_second_road_L`, `_gk`, the tower), the arithmetic page's door exit
-(`m4_arith_door_exit_L`), the prime/zero row bases and the spine's endpoint interval.  Same
+(`m4_second_road_L`, `_gk`, the tower), the arithmetic page's gate 4
+(`m4_arith_gate4_L`), the prime/zero row bases and the spine's endpoint interval.  Same
 convention: `AdoorL M = 2^36·M`, `G`-slot untouched, landed body replayed, purely additive.
 -/
 
@@ -358,7 +358,7 @@ theorem m4_second_road_L :
 block `calP (AdoorL M) (3072M) 1 = 2^{AdoorL M}` with `AdoorL M ≥ 2^18 = 262144` the gate
 `D₀ < 2^{AdoorL M}` is free by 261 974 bits — which is exactly why the truncation was worth
 testing. -/
-def truncD_L (δ₀ : ℝ) : ℕ := ⌈2 / Real.sqrt (truncBudget δ₀)⌉₊
+abbrev truncD_L (δ₀ : ℝ) : ℕ := truncD δ₀
 
 /-- `2/√(truncBudget δ₀) ≤ truncD_L δ₀`: `Nat.le_ceil`. Consumed by `truncD_admissible_L`,
 ⟦T-1⟧'s admissibility of the truncation ceiling. -/

@@ -144,11 +144,11 @@ lemma psi_diff_le (y : ℕ) :
 
 /-! ## The Chebyshev-grade interval prime-count lower bound -/
 
-/-- **`π(2y) − π(y) ≥ c·y/log y` for large `y`** (`c = 1/8`).  Chains the
-unconditional PNT bound `psiTot_pnt` (giving `ψ(2y) − ψ(y) ≥ y/2` once
+/-- **`π(2y) − π(y) ≥ c·y/log y` for large `y`** (some `c > 0`; proof takes `c = 1/8`).  Chains
+the unconditional PNT bound `psiTot_pnt` (giving `ψ(2y) − ψ(y) ≥ y/2` once
 `log y ≥ 6K`) through the prime/strip split `psi_diff_le` and the strip estimate
 `stripMass_le`+`sqrt_one_add_log_le` (giving the strip `≤ y/4` once
-`y ≥ 1280000`).  The threshold `y₀ = max(⌈e^{6K}⌉, 1280000)` folds both. -/
+`y ≥ 1280000`).  The proof takes `y₀ = max(⌈e^{6K}⌉, 1280000)` to fold both. -/
 theorem primes_in_Ioc_ge :
     ∃ c : ℝ, 0 < c ∧ ∃ y₀ : ℕ, ∀ y : ℕ, y₀ ≤ y →
       (c * y / Real.log y) ≤ (((Finset.Ioc y (2 * y)).filter Nat.Prime).card : ℝ) := by

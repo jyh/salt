@@ -23,8 +23,8 @@ set) it counts, over EVERY declaration in `Salt/` (not only audited ones):
   FULCRUM-SHAPED  F-consumers >= 1 AND ¬F-consumers >= 1 (both horns deliver something)
   HALF-SHAPED     item 2 status OPEN, F-consumers >= 1, ¬F-consumers = 0 (the pull question: what would ¬P give?)
                   -- a SOCKET; the same shape at item 2 status FRAME is a HALF-SHAPED FRAME, counted and
-                  listed but never ranked (¬P is "the parameters are out of range"). At item 2 status GUARDED
-                  the same shape is counted in `neither`; the page prints how many.
+                  listed but never ranked (¬P is "the parameters are out of range"). At item 2 status GUARDED or
+                  AT-SOME-PARAMETER the same shape is counted in `neither`; the page prints how many.
 
 Pure Python 3 stdlib, source-level only -- every limit is printed at the TOP of the page.
 
@@ -70,11 +70,22 @@ def neg_inner(s: str):
 def flip(p): return NEG if p == POS else POS
 
 
+def cut_parts(t: str) -> list:
+    """`rc.arrow_parts` with every depth-0 arrow cut, one below a quantifier too: `∃ c, 0 < c ∧ ∀ x, A x → ¬ P x` gives
+    the premise `… A x` and the conclusion `¬ P x`. The page needs both; its LIMITS say what the cut gets wrong."""
+    t = rc.strip_parens(t)
+    q = rc.quantified(t)
+    if q and q[0] == "∀":
+        return [typ for _, _, typ in rc.parse_binders(q[1])[0] if typ] + cut_parts(q[2])
+    parts = [p.strip() for p in rc.split_top(t, "→")]
+    return parts[:-1] + cut_parts(parts[-1]) if len(parts) > 1 else [t]
+
+
 def occurrences(t: str, pol: str, mode: str, d, props, out: list):
     """Record (P, polarity, mode) for every corpus Prop P reachable in type t by the polarity walk:
     leading ∀/→ (premises of THIS type become `engine` occurrences at the same polarity), a final
     `False` (premises flip), `¬`/`Not` (flip), top-level `∧` (split); the head is resolved against P."""
-    parts = rc.arrow_parts(t)
+    parts = cut_parts(t)
     final = rc.strip_parens(parts[-1])
     if final == "False" and len(parts) > 1:
         for p in parts[:-1]: occurrences(p, flip(pol), mode, d, props, out)
@@ -101,7 +112,7 @@ def binder_types(d):
     types = [typ for op, _, typ in used + bs if op in ("(", "[") and typ]
     final = None
     if concl is not None:
-        parts = rc.arrow_parts(concl)
+        parts = cut_parts(concl)
         types += parts[:-1]
         final = rc.strip_parens(parts[-1])
     return types, final
@@ -220,7 +231,7 @@ def census(decls, props, status, prod, condp, witness):
 
 def build(files, ledgers):
     decls, props, audited, kinds, hyps = mc.load_corpus(files, ledgers)
-    status, prod, condp, hang, witness, frame = mc.hypothesis_status(decls, props, audited, kinds, hyps)
+    status, prod, condp, hang, witness, *_ = mc.hypothesis_status(decls, props, audited, kinds, hyps)
     rows, sites, negb = census(decls, props, status, prod, condp, witness)
     for P in rows: rows[P]["hang"] = len(hang.get(P, []))
     aud_uncond_neg = sorted(n for n in negb if n in audited and kinds.get(n) == rc.PLAIN)
@@ -266,7 +277,7 @@ def render(B, base: str, digest: str) -> str:
       "an unfolded definition, `↔`, `≠`-style sugar, `∨` inside a binder, or a `∃` is NOT counted. `P x → False` in a "
       "BINDER is a ¬F-consumer; a declaration whose CONCLUSION is `False` is a refutation (¬F-producer `via False`) of "
       "the conjunction of its corpus premises, and its premises are not F-consumers.")
-    A("- **Arrows under an `∃` are split without regard to the scope of a quantifier:** a conclusion `∃ c, 0 < c ∧ ∀ x, A x → ¬ P x` "
+    A("- **For consumers and ¬F-producers, arrows under an `∃` are split without regard to the scope of a quantifier:** a conclusion `∃ c, 0 < c ∧ ∀ x, A x → ¬ P x` "
       "is cut at its depth-0 `→`, so `A` counts as a premise (of the inner `∀`, which it is) and `¬ P` as the "
       "conclusion. Such a ¬F-producer is `conditional` whenever `A` is a corpus Prop, though the result proves the "
       "`∃` outright.")
@@ -276,8 +287,8 @@ def render(B, base: str, digest: str) -> str:
     A("- **Consumers are counted over EVERY declaration in `Salt/`** (theorem/lemma/def/abbrev/instance/opaque, "
       "not Prop-valued definitions themselves), not only audited results. Item 2's `hang` column (audited "
       "conditional results only) is carried beside it.")
-    A("- **F-producers are item 2's, verbatim** (no named hypothesis found, or `RiemannHypothesis` alone, which is guarded; `!g` guarded: P is DISCHARGED if one of them is not guarded, else GUARDED; conditional; witness = an `∃ w, … P w` "
-      "conclusion or an inhabitant in item 2's INHABITANT files, never a discharge). "
+    A("- **F-producers are item 2's, verbatim** (no named hypothesis found, or `RiemannHypothesis` alone, which is guarded; `!g` guarded: P is DISCHARGED if one of them is not guarded, else GUARDED; conditional, at P's own arguments or under an `∃`; witness = a conclusion that gives P under an `∃` "
+      "or an inhabitant in item 2's INHABITANT files, never a discharge). "
       "¬F-producers are this script's: `¬ P` conclusions (one level of `∧` under the `¬`), counted as `no hypothesis found` unless "
       "another corpus Prop sits as a direct positive binder.")
     A("- **Disjunction sites are VISIBLE ONLY:** a theorem conclusion that is a top-level `∨`, or a Prop-def body "
@@ -318,10 +329,10 @@ def render(B, base: str, digest: str) -> str:
           sum(1 for x in R.values() if x["fprod_u"] or x["fprod_c"] or x["fprod_w"]),
           sum(1 for x in R.values() if x["nprod_u"] or x["nprod_c"] or x["nprod_f"])))
     A("")
-    A("`neither` holds %d GUARDED Props with an F-consumer and no ¬F-consumer. Every producer they have asks for more "
-      "or shows them at chosen arguments, so they are not proved as stated; HALF-SHAPED asks for status OPEN, and no "
-      "table on this page lists them." % sum(1 for x in R.values()
-                                             if x["cls"] == "-" and x["status"] == "GUARDED" and x["fc"]))
+    A("`neither` holds %d GUARDED and %d AT-SOME-PARAMETER Props with an F-consumer and no ¬F-consumer. Every theorem that gives "
+      "one of them asks for more, or shows it at chosen arguments or at a parameter that the theorem picks, so they are not "
+      "proved as stated; HALF-SHAPED asks for status OPEN, and no table on this page lists them."
+      % tuple(sum(1 for x in R.values() if x["cls"] == "-" and x["status"] == s and x["fc"]) for s in ("GUARDED", mc.SOME)))
     A("")
     fl = sorted((P for P, x in R.items() if x["cls"] == "FULCRUM"), key=lambda P: (-len(R[P]["nc"]) - len(R[P]["fc"]), P))
     A("## FULCRUM-SHAPED (%d) — both polarities consumed" % len(fl))
@@ -421,6 +432,9 @@ def HN (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + n < y
 def HR : Prop := ∀ x : ℕ, ∃ y, x + 2 < y
 def HFr (X j : ℕ) : Prop := 3 ≤ X ∧ 4 ≤ 2 ^ j
 def HGd (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + n < y + 1
+def HSome (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + n < y + 2
+def HRe (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + n < y + 3
+def HCe (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + n < y + 4
 end Salt.Fx
 ''',
     "Salt/Fx/Main.lean": '''
@@ -437,11 +451,15 @@ theorem uses_frame (h : HFr 5 2) : True := trivial
 theorem uses_open2 (h : HOpen) (h2 : HA 1) : True := trivial
 theorem hgd_at : HGd 3 := sorry
 theorem uses_gd (h : HGd 2) : True := trivial
+theorem hsome_ex : ∃ n : ℕ, 1 ≤ n ∧ HSome n := sorry
+theorem uses_some (h : HSome 2) : True := trivial
 theorem neg_as_arrow (h : HA 1 → False) : True := trivial
 theorem prem_neg : ¬ HP → True := fun _ => trivial
 theorem prem_pos : HP → True := fun _ => trivial
 theorem neg_prod : ¬ HN 3 := sorry
 theorem refute (h : HR) : False := sorry
+theorem neg_prod_ex : ∃ c : ℕ, 0 < c ∧ ∀ x : ℕ, x ≤ c → ¬ HRe x := sorry
+theorem cons_ex : ∃ c : ℕ, 0 < c ∧ ∀ x : ℕ, HCe x → x ≤ c := sorry
 theorem disj : HOpen ∨ ¬ HA 2 := sorry
 theorem iff_not_disj : HN 1 ↔ HOpen ∨ HP := sorry
 theorem em_site : True := by
@@ -460,15 +478,19 @@ EXPECT = {
     "Salt.Fx.HOpen": ("HALF", 2, 0, 0, 1, 1),
     "Salt.Fx.HN": ("-", 0, 0, 1, 0, 0),
     "Salt.Fx.HR": ("-", 0, 0, 1, 0, 0),
+    # refuted, and assumed, below an `∃ c, … ∧ ∀ x, … → …`: the shape of most of the corpus's capstones
+    "Salt.Fx.HRe": ("-", 0, 0, 1, 0, 0), "Salt.Fx.HCe": ("HALF", 1, 0, 0, 0, 0),
     "Salt.Fx.TPC": ("HALF", 1, 0, 0, 1, 0),
     "Salt.Fx.NSZ": ("-", 0, 0, 0, 1, 0),
     "Salt.Fx.HFr": ("FRAME", 1, 0, 0, 0, 0),
     "Salt.Fx.HGd": ("-", 1, 0, 0, 0, 0),       # GUARDED with an F-consumer: in `neither`, and counted on the page
+    "Salt.Fx.HSome": ("-", 1, 0, 0, 0, 0),     # AT-SOME-PARAMETER with an F-consumer: the same
 }
-EXPECT_PAGE = "`neither` holds 1 GUARDED Props with an F-consumer and no ¬F-consumer."
+EXPECT_PAGE = "`neither` holds 1 GUARDED and 1 AT-SOME-PARAMETER Props with an F-consumer and no ¬F-consumer."
 EXPECT_KINDS = {  # (P, key) -> names
     ("Salt.Fx.FQ", "ncons_d"): ["Salt.Fx.not_fq"], ("Salt.Fx.FQ", "fcons_e"): ["Salt.Fx.dich"],
     ("Salt.Fx.HA", "ncons_d"): ["Salt.Fx.neg_as_arrow"], ("Salt.Fx.HP", "ncons_d"): ["Salt.Fx.prem_neg"],
+    ("Salt.Fx.HRe", "nprod_u"): ["Salt.Fx.neg_prod_ex"],
     ("Salt.Fx.HN", "nprod_u"): ["Salt.Fx.neg_prod"], ("Salt.Fx.HR", "nprod_f"): ["Salt.Fx.refute"],
 }
 
@@ -486,7 +508,7 @@ def check_fixture(fx) -> list:
         if got != (cls, fc, nc, npd, dj, sp): errs.append("%s: %s, want %s" % (P, got, (cls, fc, nc, npd, dj, sp)))
     for (P, k), ns in EXPECT_KINDS.items():
         if P in R and sorted(set(R[P][k])) != ns: errs.append("%s %s: %s, want %s" % (P, k, R[P][k], ns))
-    if EXPECT_PAGE not in render(B, "fixture", "fixture"): errs.append("the page's GUARDED-in-neither count is not 1")
+    if EXPECT_PAGE not in render(B, "fixture", "fixture"): errs.append("the page's counts in `neither` are not 1 and 1")
     if B["aud_uncond_neg"] != []: errs.append("aud_uncond_neg %s (item 1 ¬-walk regressed)" % B["aud_uncond_neg"])
     return errs
 
@@ -500,6 +522,8 @@ MUTANTS = [
     ("F-consumer arm (direct binder)", "Salt/Fx/Main.lean", "uses_open (h : HOpen)", "uses_open (h : 1 ≤ 2)"),
     ("¬F-producer arm (¬ conclusion)", "Salt/Fx/Main.lean", "neg_prod : ¬ HN 3", "neg_prod : HN 3"),
     ("¬F-producer arm (via False)", "Salt/Fx/Main.lean", "(h : HR) : False", "(h : HR) : True"),
+    ("¬F-producer arm below an ∃: ¬ dropped", "Salt/Fx/Main.lean", "x ≤ c → ¬ HRe x", "x ≤ c → HRe x"),
+    ("F-consumer arm below an ∃: premise dropped", "Salt/Fx/Main.lean", "HCe x → x ≤ c", "x ≤ c"),
     ("disjunction arm (theorem)", "Salt/Fx/Main.lean", "HOpen ∨ ¬ HA 2", "HOpen ∧ ¬ HA 2"),
     ("disjunction arm (↔ exclusion): iff becomes a disjunction", "Salt/Fx/Main.lean",
      "HN 1 ↔ HOpen ∨ HP", "HN 1 ∨ HOpen ∨ HP"),
@@ -517,6 +541,8 @@ MUTANTS = [
      "hgd_at : HGd 3", "hgd_at (n : ℕ) : HGd n"),
     ("GUARDED in neither: its F-consumer turns negative (FULCRUM side)", "Salt/Fx/Main.lean",
      "uses_gd (h : HGd 2)", "uses_gd (h : ¬ HGd 2)"),
+    ("AT-SOME-PARAMETER in neither: its supply loses the Prop (HALF)", "Salt/Fx/Main.lean",
+     "hsome_ex : ∃ n : ℕ, 1 ≤ n ∧ HSome n", "hsome_ex : ∃ n : ℕ, 1 ≤ n"),
     ("comment stripping: commented ¬ consumer made live", "Salt/Fx/Main.lean",
      "-- theorem fake (h : ¬ HOpen) : True := trivial", "theorem fake (h : ¬ HOpen) : True := trivial"),
 ]

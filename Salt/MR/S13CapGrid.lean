@@ -89,7 +89,7 @@ theorem capgrid_log_le_sqrt {x : ℝ} (hx : 1 ≤ x) : Real.log x ≤ Real.sqrt 
   have : Real.log x ≤ 4 * w - 4 := by rw [hlr] at hlw; linarith
   nlinarith [hw2, sq_nonneg (w - 2)]
 
-/-- **⟦P1c, PORTED⟧ THE `gate` NUMERIC** (`capgate_gate_numeric`) — the `Λ`-polynomial the
+/-- **⟦P1c, PORTED⟧ THE `gate` NUMERIC** (`capgrid_gate_numeric`) — the `Λ`-polynomial the
 `gate` field carries is swallowed by the margin exponent already at `Λ ≥ 7800`.  Certified
 margin at the floor: `~6600×`; at the socket base `Λ ≥ 2.6·10²¹`. -/
 theorem capgrid_gate_numeric {Λ : ℝ} (hΛ : 7800 ≤ Λ) :

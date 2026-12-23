@@ -75,32 +75,6 @@ lemma exp_five_quarters_lt : Real.exp (5/4 : ℝ) < 4 := by
   have h : (Real.exp (5/4:ℝ)) ^ 4 < (4:ℝ) ^ 4 := by rw [hpow]; linarith only [exp_five_lt]
   exact (pow_lt_pow_iff_left₀ (Real.exp_pos _).le (by norm_num) (by norm_num)).mp h
 
-/-- The second-order lower bound `1 + x + x²/2 ≤ exp x` for `x ≥ 0` (the load-bearing
-convexity fact: it beats `1 + x` by enough to keep `2/(e^Λ - 1)` below `7.2`). -/
-lemma exp_quad_lower {x : ℝ} (hx : 0 ≤ x) : 1 + x + x ^ 2 / 2 ≤ Real.exp x := by
-  have hmono : MonotoneOn (fun t => Real.exp t - (1 + t + t ^ 2 / 2)) (Set.Ici 0) := by
-    apply monotoneOn_of_deriv_nonneg (convex_Ici 0)
-    · exact (Real.continuous_exp.sub (by fun_prop)).continuousOn
-    · intro t _
-      exact ((Real.differentiable_exp t).sub (by fun_prop)).differentiableWithinAt
-    · intro t ht
-      rw [interior_Ici] at ht
-      have hd : HasDerivAt (fun t => Real.exp t - (1 + t + t ^ 2 / 2))
-          (Real.exp t - (1 + t)) t := by
-        have e1 : HasDerivAt (fun t : ℝ => t ^ 2 / 2) t t := by
-          have h := (hasDerivAt_pow 2 t).div_const 2
-          have he : ((2:ℕ):ℝ) * t ^ (2 - 1) / 2 = t := by norm_num
-          rwa [he] at h
-        have e2 : HasDerivAt (fun t : ℝ => (1:ℝ) + t) 1 t := by
-          simpa using (hasDerivAt_id t).const_add (1:ℝ)
-        exact (Real.hasDerivAt_exp t).sub (e2.add e1)
-      rw [hd.deriv]
-      have := Real.add_one_le_exp t
-      linarith
-  have := hmono (Set.self_mem_Ici) (Set.mem_Ici.mpr hx) hx
-  simp only [Real.exp_zero] at this
-  linarith only [this]
-
 /-! ## `π(m) ≤ m + 1` and `z^{Ω m} ≤ m` -/
 
 /-- Crude prime-counting bound `π(m) ≤ m + 1` (all we need for the remainder numerics —
@@ -522,7 +496,7 @@ lemma crux_numeric {L Lam : ℝ} {r : ℕ} (hLpos : 0 < L)
       rw [show (1.65:ℝ) = 1 + 0.65 by norm_num, Real.exp_add]
       have h1 : (2.7:ℝ) < Real.exp 1 := by have := Real.exp_one_gt_d9; linarith
       have h2 : (1.86:ℝ) ≤ Real.exp 0.65 := by
-        have h := exp_quad_lower (show (0:ℝ) ≤ 0.65 by norm_num); linarith only [h]
+        have h := Real.quadratic_le_exp_of_nonneg (show (0:ℝ) ≤ 0.65 by norm_num); linarith only [h]
       have hp : (2.7:ℝ) * 1.86 ≤ Real.exp 1 * Real.exp 0.65 :=
         mul_le_mul h1.le h2 (by norm_num) (Real.exp_pos 1).le
       linarith [hp]
@@ -671,7 +645,7 @@ lemma twin_survivor {z : ℝ} (hz : zOne ≤ z) :
       * ∏ n ∈ Finset.Ico 1 r,
           (1 + 2 * (Nat.primeCounting ⌊zLev (LamTwin (1/4) z) z n⌋₊ : ℝ)) ^ 2 with hRemdef
   -- The level exponent `3 + 2/(e^Λ-1) ≤ 10.2`.
-  have hquadE := exp_quad_lower hLam0.le
+  have hquadE := Real.quadratic_le_exp_of_nonneg hLam0.le
   have hEm1 : (0.2805:ℝ) ≤ Real.exp (LamTwin (1/4) z) - 1 := by nlinarith [hquadE, hLam_lb]
   have hInvBd : (Real.exp (LamTwin (1/4) z) - 1)⁻¹ ≤ 1/0.2805 := by
     rw [inv_eq_one_div]; exact one_div_le_one_div_of_le (by norm_num) hEm1

@@ -339,16 +339,16 @@ theorem zeta_zero_free_pow_core {K t₀ : ℝ} (hK : 1 ≤ K) (ht₀ : 3 ≤ t�
     le_trans hwidth (by linarith [hreg])
   linarith [hfin]
 
-/-! ## THE POWER ZERO-FREE REGION (conditional on the VK growth `zeta_growth_pow`) -/
+/-! ## THE POWER ZERO-FREE REGION (from the VK growth; `zeta_growth_pow` proves it since) -/
 
 /-- **The power zero-free region, emitted from the VK growth.**  GIVEN the Vinogradov–Korobov strip
-growth `zeta_growth_pow` (`ZetaGrowthPow`), there is an explicit `c > 0` and threshold `T₀` such that
+growth `zeta_growth_pow` (`ZetaGrowthPow`), there are a `c > 0` and a threshold `T₀` such that
 every ζ-zero `ρ` of height `|Im ρ| ≥ T₀` satisfies
 `Re ρ ≤ 1 − c/((log|Im ρ|)^{3/4}(log log|Im ρ|)³)` — the **power** shape `θ = 3/4 < 1`.
 
 This is the *emission*: the whole content of the power region modulo the growth input.  The growth
 `zeta_growth_pow` (rung R6) is what the block ladder R5b feeds; this theorem shows the region follows.
-`c = 1/10⁹`, `T₀ = exp(exp(8·log(20000K) + 1100)) + t₀ + 3` are design-grade and astronomically lazy;
+The proof's `c = 1/10⁹`, `T₀ = exp(exp(8·log(20000K) + 1100)) + t₀ + 3` are design-grade and lazy;
 only the width SHAPE `1/((log t)^{3/4}(log log t)³)` (`θ = 3/4`) is the content — and that shape is
 what the Matomäki–Radziwiłł gate consumes.  Negative-height zeros via `riemannZeta_conj_zero`. -/
 theorem zeta_zero_free_region_pow_of_growth (hgrow : ZetaGrowthPow) :

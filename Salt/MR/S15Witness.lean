@@ -1423,8 +1423,8 @@ set_option maxHeartbeats 800000 in
 /-- **⟦THE TERMINAL TWIN⟧** (`logChowla2_conditional_sharp_nonvacuous_gk`) —
 `logChowla2_conditional_sharp_nonvacuous` at the lever, INHERITING THE PIN: the proof
 fires `logChowla2_conditional_sharp_atK_gk` at `K = 500000` (whose `K ≤ 1.7·10⁸` side
-condition is `norm_num`), and `K` is exported as the FIRST component of the ∃-prefix, exactly
-as at `S15Compose.logChowla2_conditional_sharp_gk`.
+condition is `norm_num`), and `K` is exported as the FIRST component of the ∃-prefix
+(pinned from `S15Compose.logChowla2_conditional_sharp_atK_gk`).
 
 The numeral block is re-derived at that `K`: `s15_sel'_witness_gk` carries the levered block
 exponent `2^(2·500000+342) = 2^1000342`, paid by `s15WitFloor`'s `log H₋ ≥ 10^30`. -/

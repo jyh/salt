@@ -134,7 +134,7 @@ k-side short-interval Chebyshev bound `Σ_{k∈(X/l,(X+h)/l]} Λ(k) ≤ C_cheb·
 the sole hypothesis (`hgrain`, THE GRAIN — the stone's named residual, see the module
 docstring); everything else — the l-count `≤ y·L^{-1/2}+1`, the partner mass
 `Λ_ℓ(l) ≤ log(2y)`, and the geometric assembly `(y·h/X+1)·(h/y) ≤ 2X/log X` — is
-elementary.  Concretely `C = 4·C_cheb`. -/
+elementary.  The proof takes `C = 4·C_cheb` (the statement binds `C` last, after `X`, `h`, `y`). -/
 theorem ramp_sliver_bound (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1)
     {X h y : ℝ} (hX : Real.exp 1 ≤ X) (hh : h = X / Real.sqrt (Real.log X))
     (hy10 : (10 : ℝ) ≤ y) (hygate : Real.sqrt (Real.log X) ≤ y)

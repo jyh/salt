@@ -98,13 +98,13 @@ carried to the crown's window by the bridge `hbDataHB_S3_le_S3_window`.
    2026-09-06, finding 4's price; design (γ) — the row-(iv) shell re-grade, §3b — pays that price
    with a `q`-free threshold instead and brought it back to `k = 14`.)*
 3. **`(L2)`'s six binders are not "every piece proved".**  `hcorr`'s producer needs `hlimP`
-   (never produced — the CHAR-TRIO flag), `htail`'s only producer is the RANGE-B tail
+   (proved since: `hbEulerLog_tendsto`), `htail`'s only producer is the RANGE-B tail
    `logChiSum_tendsto_zfr_hundred`, whose threshold `X₀` is `q`-dependent and superpolynomial in
-   `q` (the verdict's one FATAL: `log X₀ ≥ (log q + 7)²`, so NO `x ∈ [q^250, q^500]` clears it,
-   ever — the Range-B ceiling decays only above `exp(20·L·log L/c₀)`), and a `hreal` binder with
-   no producer; `hseg`'s feeder carries the same zero-side antecedents as `(L1)`.  §4 books each
-   as a row; the tail is built here at the REPULSION ceiling (Range A, `C2`), where the decay is
-   real from `q^250` on.
+   `q` (the verdict's one FATAL: `log X₀ ≥ (log q + 7)²`, so at the regime's `log q ≥ 1500000` NO
+   `x ∈ [q^250, q^500]` clears it — the Range-B ceiling decays only above `exp(20·L·log L/c₀)`),
+   and a `hreal` binder (produced since: `real_zeros_below_zfrCeil`); `hseg`'s feeder carries the
+   same zero-side antecedents as `(L1)`.  §4 books each as a row; the tail is built here at the
+   REPULSION ceiling (Range A, `C2`), where the decay is real from `q^250` on.
 4. **THE TAIL CARRIES A `k`-INDEPENDENT POWER OF `log q`, AND THE REGIME MUST PAY IT (v3).**  The
    Range-A ledger's row (iv) is `10³·M³·N·u^{bceil−1}` (`efEnvelope_le_ledger_sharp`,
    `Lemma7EF.lean:2684-2692`; `M = log(qu)+2 ≈ 251·L` at `u = q^250`, `N ≈ L`) — the CRUDE zero
@@ -563,12 +563,6 @@ private lemma n9_log_le_div {t M : ℝ} (hM : 0 < M) (ht : 4 * M ^ 2 ≤ t) :
   have h := Real.log_le_log htpos (le_trans hkey hprod)
   rwa [Real.log_exp] at h
 
-/-- `log T ≤ log Y` transports to `T ≤ Y` on the positives. -/
-private lemma n9_le_of_log_le {T Y : ℝ} (hT : 0 < T) (hY : 0 < Y)
-    (h : Real.log T ≤ Real.log Y) : T ≤ Y := by
-  have h2 := Real.exp_le_exp.mpr h
-  rwa [Real.exp_log hT, Real.exp_log hY] at h2
-
 /-- The regime facts the `z` packet needs, derived here because §3's `n9_two_le_q` and
 `n9_num_facts` come LATER in the file: `q ≥ 2`, `L > 0`, `ℓ′ ≥ e^{3·10⁶}`, `e^{3·10⁶} ≤ 2L`
 (so `L` is astronomically large), and `log ℓ′ ≤ log L` (from `ℓ′ ≤ L`). -/
@@ -740,7 +734,7 @@ theorem hbZ_packet [NeZero q] {χ : DirichletCharacter ℂ q} {β₀ η : ℝ} (
   have hlog2z : Real.log 2 ≤ Real.log (hbZ q η : ℝ) := by
     have hl2 := Real.log_two_lt_d9
     linarith only [hl2, hlogzge, hWhuge]
-  have hz2R : (2 : ℝ) ≤ (hbZ q η : ℝ) := n9_le_of_log_le (by norm_num) hzpos hlog2z
+  have hz2R : (2 : ℝ) ≤ (hbZ q η : ℝ) := Salt.Vk.vk_exp_mono_le (by norm_num) hzpos hlog2z
   have hz2 : 2 ≤ hbZ q η := by exact_mod_cast hz2R
   -- (2) `100^16 ≤ z`
   have hlog100 : Real.log ((100 : ℝ) ^ 16) ≤ Real.log (hbZ q η : ℝ) := by
@@ -751,7 +745,7 @@ theorem hbZ_packet [NeZero q] {χ : DirichletCharacter ℂ q} {β₀ η : ℝ} (
       linarith only [h]
     linarith only [h1, h2, hlogzge, hWhuge]
   have hz100R : ((100 : ℝ)) ^ 16 ≤ (hbZ q η : ℝ) :=
-    n9_le_of_log_le (by positivity) hzpos hlog100
+    Salt.Vk.vk_exp_mono_le (by positivity) hzpos hlog100
   have hz100 : 100 ^ 16 ≤ hbZ q η := by
     have hcast : (((100 ^ 16 : ℕ)) : ℝ) ≤ (hbZ q η : ℝ) := by
       push_cast; linarith only [hz100R]
@@ -824,7 +818,7 @@ theorem hbZ_packet [NeZero q] {χ : DirichletCharacter ℂ q} {β₀ η : ℝ} (
     have hpow : Real.log ((502 * Real.log q) ^ 8) = 8 * Real.log (502 * Real.log q) := by
       rw [Real.log_pow]; push_cast; ring
     have hpowle : (502 * Real.log q) ^ 8 ≤ (hbZ q η : ℝ) := by
-      refine n9_le_of_log_le (by positivity) hzpos ?_
+      refine Salt.Vk.vk_exp_mono_le (by positivity) hzpos ?_
       rw [hpow]
       linarith only [hstep, hlogzge]
     have hLw : Lwin x ^ 8 ≤ (502 * Real.log q) ^ 8 :=
@@ -832,7 +826,7 @@ theorem hbZ_packet [NeZero q] {χ : DirichletCharacter ℂ q} {β₀ η : ℝ} (
     linarith only [hLw, hpowle]
   -- (4) `z³ ≤ x`
   have hz3 : (hbZ q η : ℝ) ^ 3 ≤ (x : ℝ) := by
-    refine n9_le_of_log_le (by positivity) (by linarith only [hx0]) ?_
+    refine Salt.Vk.vk_exp_mono_le (by positivity) (by linarith only [hx0]) ?_
     have h1 : Real.log ((hbZ q η : ℝ) ^ 3) = 3 * Real.log (hbZ q η : ℝ) := by
       rw [Real.log_pow]; push_cast; ring
     have h2 : Real.log ((q : ℝ) ^ 250) ≤ Real.log (x : ℝ) :=
@@ -1795,20 +1789,6 @@ theorem hb_L1_lower_at_hb_point [NeZero q] {χ : DirichletCharacter ℂ q} {β�
       = (1606 + 8 * n9Cs) * (Real.log q / Real.sqrt (n9Ell q η)) := by ring
   linarith only [hmain, hcol, hpole, hrate]
 
-/-- **The `s′`-side input, LOWER form** — the mirror of `neg_re_logDeriv_LFunction_le`:
-`−Re L′/L(σ,χ) ≥ −(1/(σ−1) + 1)` on `1 < σ ≤ 2`.  Class **A**, cap 60.  Red-first (the verdict's
-A6 — the `tsum` route runs through four `private` lemmas of `TwistedMertens.lean` and cannot be
-cited from here): the PUBLIC `vmPairS_le_pole` (`TwistedMertens.lean:254`) at `N := 0`,
-`0 ≤ vmPairS χ 0 σ` by `Finset.sum_nonneg` from `one_add_chiRe_nonneg` and `vonMangoldt_nonneg`,
-and `linarith`.  Consumer: `neg_re_logDeriv_differenced_mult_ge`. -/
-theorem neg_re_logDeriv_LFunction_ge {f : ℕ} [NeZero f] (χ : DirichletCharacter ℂ f)
-    {σ : ℝ} (h1 : 1 < σ) (h2 : σ ≤ 2) :
-    -(1 / (σ - 1) + 1) ≤ (-logDeriv (DirichletCharacter.LFunction χ) (σ : ℂ)).re := by
-  have h := vmPairS_le_pole χ 0 h1 h2
-  have h0 : vmPairS χ 0 σ = 0 := by simp [vmPairS, vmPairW]
-  rw [h0] at h
-  linarith
-
 /-- **The differencing, LOWER form** — the mirror of `neg_re_logDeriv_differenced_mult`
 (`TwistedMertens.lean:488`): the same partial-fraction difference with every inequality reversed;
 the zero-difference sum is bounded in ABSOLUTE value by `4(σ′−σ)·Sinv` there already, and the
@@ -1989,7 +1969,7 @@ theorem hb_L1_upper_at_hb_point [NeZero q] {χ : DirichletCharacter ℂ q} {β�
       = (1 + Real.sqrt (n9Ell q η) / (2 * Real.log q)) - 1 := by
     rw [abs_of_nonpos (by linarith only [hd0])]; ring
   rw [habs] at hrem
-  have hs'bot := neg_re_logDeriv_LFunction_ge χ hσ'1 hσ'2
+  have hs'bot := landau_neg_logDeriv_re_lower χ hσ'1 hσ'2
   have hmain := neg_re_logDeriv_differenced_mult_ge
     (Lf := DirichletCharacter.LFunction χ) (Z := Z) (m := m)
     (σ := 1) (σ' := 1 + Real.sqrt (n9Ell q η) / (2 * Real.log q)) (β₀ := β₀)
@@ -2228,7 +2208,7 @@ theorem chiOne_kill_at_hb_point [NeZero q] {χ : DirichletCharacter ℂ q} {β�
 /-! ## §4 — N4's COMPOSITION: `(L2)` at HB's operating point -/
 
 /-- **Real zeros other than `β₀` lie below every EF ceiling** — the `hreal` binder of
-`logChiSum_tendsto_zfr_hundred`, which has NO producer in the corpus.  Class **B**, cap 120.
+`logChiSum_tendsto_zfr_hundred`, which this theorem supplies.  Class **B**, cap 120.
 Red-first: for real `ρ ≠ β₀`, `ηmax` gives `ρ < β₀`; `landau_one_exceptional_at` (contrapositive,
 `β₀ ≥ 1 − (1/5000)/log 4q` from `ellBig`) gives `ρ ≤ 1 − (1/5000)/log(4q)`, and
 `1/5000 ≥ c₀·log(4q)/log(q(efT0 q t + 3))` at `c₀ = 1/126848`.  Character-for-character the
@@ -3585,8 +3565,8 @@ private lemma n9_window_tendsto {N : ℕ} {g : ℕ → ℝ} (hg : Summable g)
     have hlt : ¬ N < n := fun h => hn' (Finset.mem_Ioc.mpr ⟨h, by omega⟩)
     exact hzero n (not_lt.mp hlt)
 
-/-- **`hlimP` — the ordered Euler log-product converges** (the CHAR-TRIO flag's step 1, never
-produced — every occurrence in the corpus is a hypothesis; `hb_hcorr_closed` carries it).
+/-- **`hlimP` — the ordered Euler log-product converges** (the CHAR-TRIO flag's step 1, proved
+here from the regime at `z ≥ 3`; `hb_hcorr_closed` takes it as a hypothesis).
 Class **C**, cap 300.  Red-first (the verdict's A1 re-route — NOT through
 `logChiSum_tail_at_window`; a pure convergence statement needs no printed threshold):
 `hbEulerLog χ z Y = P(z,Y) + R(Y)` with `R(Y) = Σ_{z<p≤Y}(−log(1−χ(p)/p) − χ(p)/p)` termwise
@@ -3656,7 +3636,7 @@ theorem hbEulerLog_tendsto [NeZero q] {χ : DirichletCharacter ℂ q} {β₀ η 
     have hp2 : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn.two_le
     have hp0 : (0 : ℝ) < (n : ℝ) := by linarith
     rw [abs_div, abs_of_pos hp0, div_le_div_iff₀ hp0 (by norm_num)]
-    linarith [chiReTB_abs_le_one χ n]
+    linarith [chiRe_abs_le_one χ n]
   have hepos : ∀ n, 0 ≤ e n := by
     intro n
     simp only [he]

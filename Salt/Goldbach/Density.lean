@@ -53,19 +53,10 @@ the primes dividing `N` are excluded, which is exactly what makes `Coprime d N` 
 noncomputable def goldPs (N z w' : ℕ) : ℕ :=
   ∏ p ∈ (Finset.Ico w' z).filter (fun q => q.Prime ∧ ¬ q ∣ N), p
 
-/-- A finite product of distinct primes is squarefree (local copy of the twin
-`opf_prod_primes_squarefree` pattern; that one lives downstream in `HeadlineW2`). -/
-private theorem prod_primes_squarefree {s : Finset ℕ} (hs : ∀ p ∈ s, p.Prime) :
-    Squarefree (∏ p ∈ s, p) :=
-  Finset.squarefree_prod_of_pairwise_isCoprime
-    (fun p hp q hq hpq => Nat.coprime_iff_isRelPrime.mp
-      ((Nat.coprime_primes (hs p hp) (hs q hq)).mpr hpq))
-    (fun p hp => (hs p hp).squarefree)
-
 /-- **`goldPs` is squarefree** (a product of distinct primes). -/
 theorem goldPs_squarefree (N z w' : ℕ) : Squarefree (goldPs N z w') := by
   rw [goldPs]
-  exact prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2.1
+  exact Salt.Maynard.prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2.1
 
 /-- **The prime support of `goldPs`** is exactly the punctured prime window
 `{q : w' ≤ q < z, q ∤ N}`. -/
@@ -337,10 +328,6 @@ theorem window_prod_upper_punctured_folded {zr yr : ℝ} (hz18 : 18 ≤ zr) (hzy
   exact mul_le_mul_of_nonneg_left (exp_correction_le hz18) hupper0
 
 /-! ## Part D — the density instance facts at the punctured modulus -/
-
-/-- `nuChen` is reused verbatim: `ν(d) = 1/φ(d)`, N-independent (nothing about `N` enters the
-sifting density — the singular-series invariance of the reuse contract, D1). -/
-theorem goldPs_nu_eq (d : ℕ) : nuChen d = 1 / (d.totient : ℝ) := rfl
 
 /-- **The `hnu` bracket at the punctured modulus** (`vratio_prod_le` Hyp4:124 consumption).
 `ν(q) ≤ 1/(q−1)` at every sifting prime — an equality (`ν(q) = 1/(q−1)`), so tight.  Delegates

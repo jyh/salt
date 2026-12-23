@@ -313,7 +313,7 @@ section ByteLock
 -- item 4 (per-box `hprice` discharge) — the general engine + the QImage-specialized terminal form
 #check @Salt.Goldbach.gold_box_price_wide_or_dead
 #check @Salt.Goldbach.gold_box_hprice_op
--- the geometric `hSum` slot (byte-locked to the terminal in `GeoSum2.gold_hSum_geo_slot`)
+-- the geometric `hSum` slot (byte-locked to the terminal by the `example` in `GeoSum2`)
 #check @Salt.Goldbach.gold_hSum_geo
 -- the terminal whose `hprice` slot `gold_box_hprice_op` fills and whose `hSum` slot `gold_hSum_geo`
 -- fills (both character-for-character)

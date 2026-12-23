@@ -789,9 +789,9 @@ For every character in the door's modulus range, every sieve depth `J`, and the 
 constant `S` and the block ladder's gates hold, then the door's own co-factor datum
 `1_𝒮(P·m)·λ(m)χ̄(m)` carries `CofactorSocket` at `2^J·R̄₀`.
 
-The floor side is DISCHARGED, not assumed: `capFreeFloor3_pieceDatum` supplies
-`CapFreeFloor3` at every piece from the χ-floor's own margin, and `pocketSocket3Gen_of_floor3`
-turns it into the collision socket vacuously. -/
+The floor side is the hypothesis `hfloor`: `capFreeFloor3_pieceDatum` gives `CapFreeFloor3` at
+every piece from the χ-floor's own margin, and `pocketSocket3Gen_of_floor3` turns it into the
+collision socket vacuously. -/
 theorem cofactorSocket_door {q : ℕ} (χ : DirichletCharacter ℂ q) (Pseq Qseq : ℕ → ℕ)
     {H : ℝ} {N Xd P Q J : ℕ} {Mt kk : ℕ → ℕ}
     {cq L cg Cb X θ Rrad Tann t₁ Rbar0 S : ℝ}
@@ -939,7 +939,7 @@ multiplicativity is `RamWeight.blockOmega_pow_mul_coprime` — and its linearisa
 LANDED slot `ellLin (g_x)`, because `ellLin` reads its datum at primes only.  So what is left
 is exactly the `y₂`-pin CASE-A supply at a WIDE scale window (the dissection walks `[k/D, k]`,
 not a dyadic window), which is `CaseASocket.caseA_partial_supply2`'s clone at
-`SPartStation.center_halasz_supply_wide`'s window — item 3 of the supplier wave.
+`SPartStation.center_halasz_supply_wide`'s window; since: `caseA_partial_supply_wide`.
 
 ⚠ THE TRAP (design v4): the damped datum is multiplicative on COPRIMES only, never completely
 multiplicative (`x^{ω(p^k)} = x ≠ x^k`), so the cheap completely-multiplicative constant does

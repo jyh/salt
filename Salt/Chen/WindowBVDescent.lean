@@ -31,13 +31,9 @@ it only touches `shellBound`).
 2. `dyadic_large_reduction_cutoff` — the dyadic block decomposition of
    `∑_{D0<f≤D} (1/φf)·cutoffPrimEnergy` (mirror of `dyadic_large_reduction`, consuming
    `block_energy_le_cutoff`).
-3. `geom_shell_sum_le_cutoff` — the geometric block-sum with the four terms explicit.  The
-   geometric sum touches only `shellBound` (no energy), so this is **cutoff-agnostic**: it is
-   the landed `geom_shell_sum_le`, restated under a parallel name so WBV4's assembly mirrors
-   the `dvd` chain's `geom_shell_sum_le_dvd`.
-4. `dyadic_energy_le_cutoff` — the RAW composed four-term (mirror of
+3. `dyadic_energy_le_cutoff` — the RAW composed four-term (mirror of
    `Salt.Chen.efold_large_fourterm` / `Salt.Chen.dyadic_energy_le_dvd`):
-   `dyadic_large_reduction_cutoff` ∘ `geom_shell_sum_le_cutoff`, diagonal `4·2^{K+1}` kept
+   `dyadic_large_reduction_cutoff` ∘ `geom_shell_sum_le`, diagonal `4·2^{K+1}` kept
    **explicit and rational**, **no**
    level cut `D ≤ √(XY)/(log)^B` absorbed (the catch-#44 lesson: that cut dies at the window's
    shifted `T`-cutoffs).  This is the large-conductor input WBV4 combines with WBV3's small side;
@@ -167,27 +163,10 @@ theorem dyadic_large_reduction_cutoff {X Y T D0 D k0 K : ℕ} (hD0 : D0 = 2 ^ k0
           (b := 2 ^ (k + 1)) h2k h2k1 hY α β hα hβ
         rwa [hcast] at hbk
 
-/-! ## 3. The dyadic geometric sum (cutoff-agnostic restatement of `geom_shell_sum_le`) -/
-
-/-- **Dyadic geometric cutoff sum (cutoff-agnostic; = `geom_shell_sum_le`).**  The geometric
-block sum `∑_{k=k0}^{K} (1/2^k)·shellBound X Y (2^{k+1})` is bounded by the classical four-term
-endgame in explicit form.  This lemma touches ONLY `shellBound` (no energy at all), so it is
-identical to the landed `geom_shell_sum_le`; it is restated under a WBV-parallel name so the
-window assembly (WBV4) mirrors the `dvd` chain's `geom_shell_sum_le_dvd`. -/
-theorem geom_shell_sum_le_cutoff {X Y k0 K : ℕ} (hY : 0 < Y) :
-    ∑ k ∈ Finset.Icc k0 K, (1 / (2 ^ k : ℝ)) * shellBound X Y (2 ^ (k + 1))
-      ≤ (2 * (1 + Real.log Y) * Real.sqrt X * Real.sqrt Y)
-          * (4 * (2 : ℝ) ^ (K + 1)
-            + 2 * ((K + 1 : ℕ) : ℝ) * Real.sqrt (13 * ((X : ℝ) + 1))
-            + 2 * ((K + 1 : ℕ) : ℝ) * Real.sqrt (13 * ((Y : ℝ) + 1))
-            + Real.sqrt (13 * ((X : ℝ) + 1)) * Real.sqrt (13 * ((Y : ℝ) + 1))
-                * (2 / (2 : ℝ) ^ k0)) :=
-  geom_shell_sum_le hY
-
 /-! ## 4. The raw composed cutoff four-term (the shape WBV4 consumes) -/
 
 /-- **WBV2 (FULL) — the raw windowed dyadic energy four-term.**  Composing
-`dyadic_large_reduction_cutoff` with `geom_shell_sum_le_cutoff`: the windowed large-conductor
+`dyadic_large_reduction_cutoff` with `geom_shell_sum_le`: the windowed large-conductor
 block energy is bounded by the explicit **four-term** expression at the given scale `(X, Y)`,
 `D0 = 2^{k0}`, `K = ⌊log₂ D⌋`, with the diagonal `4·2^{K+1}` term **kept explicit and rational**
 — **no** level cut `D ≤ √(XY)/(log)^B` absorbed (catch #44: the cut dies at the window's shifted
@@ -215,7 +194,7 @@ theorem dyadic_energy_le_cutoff {X Y T D0 D k0 K : ℕ} (hD0 : D0 = 2 ^ k0)
             + 2 * ((K + 1 : ℕ) : ℝ) * Real.sqrt (13 * ((Y : ℝ) + 1))
             + Real.sqrt (13 * ((X : ℝ) + 1)) * Real.sqrt (13 * ((Y : ℝ) + 1))
                 * (2 / (2 : ℝ) ^ k0)) :=
-  le_trans (dyadic_large_reduction_cutoff hD0 hK hY α β hα hβ) (geom_shell_sum_le_cutoff hY)
+  le_trans (dyadic_large_reduction_cutoff hD0 hK hY α β hα hβ) (geom_shell_sum_le hY)
 
 /-! ## 5. The δ-restricted co-extension (window + δ-fibered, orthogonal composition) -/
 
