@@ -13,7 +13,7 @@ import Salt.Entropy.Chowla.HloExportFlatH
 `MRTUniformityXiL2H h R ρ` at the budget line `ρ = 2·Kb·Bceil + δ/2 + 8·2^k/x`, because when
 it landed nothing at shift `h` consumed a door.  `HloExportFlatH` is now that consumer.  This
 file composes the two into the `h`-twin of `S16FlatTerminalLinear.m4_second_road_L2_gk_flatRoot_L`
-(`:239`) — the terminal register in `¬ Fails` form, at shift `h`.
+(`:307`) — the terminal register in `¬ Fails` form, at shift `h`.
 
 ⟦WHAT THE COMPOSE COST, AND WHY (iii) IS NOT TWO LEMMAS⟧  The commission priced part (iii) as
 `h`-twins of `HloExportMRFlatRoot.m4_exit_socket_split_sq_arc_flatRoot` (`:71`) and
@@ -55,7 +55,7 @@ open Salt.Entropy.Chowla
 /-! ## §0 — the floor shuffle -/
 
 /-- The register's own floor absorbed into the cap's opaque arm — `HloExportMRFlatRoot`'s
-`flatRootCap_arc` (`:54`, `private` there), restated for this file.  Pure `ℕ` lattice
+`flatRootCap_arc` (`:55`, `private` there), restated for this file.  Pure `ℕ` lattice
 arithmetic; no shift enters. -/
 private lemma flatRootCapH_arc (d p b c f : ℕ) :
     max (max d (max (max p b) c)) f ≤ max d (max (max (max p f) b) c) := by

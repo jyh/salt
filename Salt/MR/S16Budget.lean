@@ -1020,7 +1020,7 @@ independent of it.
 
 ### ⟦THE FIVE CONSTANT RIDERS⟧ (`S16Budget` §4's supply)
 
-`cs`/`T₀`/`Kq`/`Ks` share a nine-hop pass-through from `m4_fuse_hcap_of_capWS_gk` (:754 of
+`cs`/`T₀`/`Kq`/`Ks` share a nine-hop pass-through from `m4_fuse_hcap_of_capWS_gk` (:668 of
 `S12FuseCompose`) down to `PortAssembly.halasz_primes_chi_pair_of_gates` (:1468).
 * `cs` — minted at `PortAssembly.halaszPrimesChiGated_of_price_of` (:824) as
   `min (min (c_vk/(2·K₄)) (c₀/(2·Cκ))) (1/10)` at the LITERAL `c_vk = 1/10^8`, so
