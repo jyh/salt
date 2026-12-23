@@ -6552,8 +6552,8 @@ supply-side inputs the wires consume in place of the two hardest analytic fields
 (`M4CapWire.m4_capRbd_at_door`, `m4_capKS_at_door`); `E_binder` is the implication's own
 antecedent.
 
-⚠ ⟦THE BAND-WIDTH TENSION, banked in the file's header⟧ the gate is a faithful reduction, NOT
-a satisfiability certificate: `range` + `m0_bot` + `Mr_sharp` force `Q ≤ 4P` (the band a POINT
+⚠ ⟦THE BAND-WIDTH TENSION, banked in the file's header⟧ the gate is a faithful reduction, NOT a
+satisfiability certificate: `range`, `m0_two`, `m0_bot`, `Mr_sharp` force `Q ≤ 4P` (the band a POINT
 in the log scale), and `E_ge`'s coprime-tail row then charges `≍ 7φ(q)/q` against an `E` that
 `E_row` + `EP2_gate` cap (`M4Band`'s own ⟦POINT-vs-BAND WALL⟧, met from the other side).  Decided
 at `q = 1` in `S13CapGateKill`: no point when `2·10¹³ ≤ M`, `εr ≤ θ₂₉₃`, `0 ≤ T_ann ≤ X` and
