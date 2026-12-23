@@ -3,14 +3,14 @@ Copyright (c) 2026 Jason Hickey. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 -/
-import Salt.Entropy.Chowla.TowerFlat
+import Salt.Entropy.Chowla.TowerShape
 
 /-!
 # COMPREHENSIBILITY CERTIFICATE — how far the flat tower has to climb
 
 Campaign: the certificate layer (`Salt/Certs/All.lean`). Landed theorems certified, all in
 `Salt.Entropy.Chowla`: `towerDropSumFlat_ge_log_ratio`, `towerDropSumFlat_le_log_ratio_mul`,
-`towerFlat_crossing_exists`, `towerFlat_width_ge`, `towerFlat_width_le`.
+`towerFlat_crossing_exists`, `towerFlat_width_ge`, `towerFlat_width_le`, `towerShape_width_ge`.
 
 ## WHAT IT SAYS, in one sentence
 **Start at `H_0`, large against `A ≥ 1`, multiply `H` at every step by about `m = 2A·log H`, and
@@ -21,6 +21,9 @@ This is the price of the entropy decrement argument in this library: a scale `H`
 every step, a step of size `m` brings `1/m`, and the argument ends when more than `log 2` has been
 collected. Since `log m = log(2A) + log log H` and `log(2A) > 0`, `log log H` grows by at least the
 same factor as `log m`, and by much more when `log(2A)` is large against `log log H_0`.
+
+`cert_tower_any_schedule` says that another choice of steps does not help: with
+`m_j = 2·φ_j·log H_j` and any `φ_j ≥ A`, the growth is at least by `4^{(20/21)A}`.
 
 ## WHAT IT DOES NOT SAY
 * **Nothing about `λ` or about entropy.** It is a statement about one sequence of integers.
@@ -33,6 +36,7 @@ same factor as `log m`, and by much more when `log(2A)` is large against `log lo
 and `λ_j = log log H_j`; that is `log m_j`. Their potential `w_j = log(c + λ_j)` is `log log m_j`,
 and the difference of two of its values is written as the logarithm of a quotient. The first `J` is
 the landed `towerFlatJmin`. The starting scale of the tower is `H_0`, with no factor in front.
+`cert_tower_any_schedule` is `towerShape_width_ge` in the same words.
 
 ## WITNESS (rule 6)
 Kind: **satisfiability**, `cert_flat_tower_witness`: `A = 1` and `H_0 = 2^k`, for any `k ≥ 2048`,
@@ -103,6 +107,52 @@ theorem cert_flat_tower {A : ℝ} (hA : 1 ≤ A) {H : ℕ → ℕ} {m S : ℕ �
     rw [hJ', ← hlog, ← hlog] at h
     rw [mul_assoc]
     exact h
+
+/-- **No schedule of steps pays less.** Let the step be `⌊m_j⌋` with `m_j = 2·φ_j·log H_j`, where
+the `φ_j ≥ A ≥ 1` may be chosen in any way, one for each step. Let `H_0 ≥ 4·10⁶` with
+`100·log(2A·log H_0) ≤ log H_0`. If `S_J = ∑_{j < J} 1/m_j` is above `log 2`, then
+`log(2A·log H_J) ≥ 4^{(20/21)A}·log(2A·log H_0)`. For `φ_j = A` this is part 3 of
+`cert_flat_tower`. -/
+theorem cert_tower_any_schedule {A : ℝ} (hA : 1 ≤ A) {φ : ℕ → ℝ} (hφ : ∀ j, A ≤ φ j)
+    {H : ℕ → ℕ} {m S : ℕ → ℝ} (h0 : 4000000 ≤ H 0) (hstep : ∀ j, H (j + 1) = H j * ⌊m j⌋₊)
+    (hm : ∀ j, m j = 2 * φ j * Real.log (H j)) (hS : ∀ J, S J = ∑ j ∈ range J, 1 / m j)
+    (hfloor : 100 * Real.log (2 * A * Real.log (H 0)) ≤ Real.log (H 0)) {J : ℕ}
+    (hJ : Real.log 2 < S J) :
+    4 ^ (20 / 21 * A) * Real.log (2 * A * Real.log (H 0)) ≤ Real.log (2 * A * Real.log (H J)) := by
+  have hH : ∀ j, H j = chowlaTowerShape φ (H 0) j := by
+    intro j
+    induction j with
+    | zero => rw [chowlaTowerShape_zero]
+    | succ j ih => rw [hstep, hm, chowlaTowerShape_succ_raw, ← ih]
+  have hL : ∀ j, towerLS φ (H 0) j = Real.log (H j) := fun j => by rw [towerLS, ← hH]
+  have hmono : ∀ j, H 0 ≤ H j := by
+    intro j
+    induction j with
+    | zero => exact le_rfl
+    | succ j ih =>
+      have h1 : (1 : ℝ) ≤ Real.log (H j) := by
+        have h4 : (4000000 : ℝ) ≤ H j := by exact_mod_cast h0.trans ih
+        rw [Real.le_log_iff_exp_le (by linarith)]
+        linarith [Real.exp_one_lt_d9]
+      have hm1 : 1 ≤ ⌊m j⌋₊ := by
+        rw [Nat.one_le_floor_iff, hm]
+        nlinarith [hφ j]
+      rw [hstep]
+      exact ih.trans (Nat.le_mul_of_pos_right _ hm1)
+  have hlog : ∀ j, Real.log (2 * A * Real.log (H j)) = flatC A + towerLamS φ (H 0) j := fun j => by
+    have h4 : (4000000 : ℝ) ≤ H j := by exact_mod_cast h0.trans (hmono j)
+    rw [flatC, towerLamS, hL, Real.log_mul (by positivity) (Real.log_pos (by linarith)).ne']
+  have hSe : S J = towerDropSumShape φ (H 0) J := by
+    rw [hS, towerDropSumShape]
+    exact sum_congr rfl fun j _ => by rw [hm, hL]
+  have hfl : 100 * (flatC A + Real.log (Real.log (H 0 : ℝ))) ≤ Real.log (H 0 : ℝ) := by
+    have h := hlog 0
+    rw [towerLamS, hL] at h
+    rw [← h]
+    exact hfloor
+  rw [hSe] at hJ
+  rw [hlog, hlog, mul_comm]
+  exact towerShape_width_ge hA hφ h0 hfl hJ
 
 /-- **The condition on `H_0` can be met**: for `A = 1`, `H_0 = 2^k` is large enough for every
 `k ≥ 2048`. -/

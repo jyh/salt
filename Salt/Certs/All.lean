@@ -176,9 +176,10 @@ they have no row in the anchor table. Each says in its header what its theorem d
   `cert_liouville_away_from_twists_rate`, certifying `Salt.MR.lambda_nonpret`. Direction: **same
   inequality**; the last is an implication that keeps one error term.
 
-* `Salt/Certs/FlatTower.lean` — `cert_flat_tower`, certifying five names of
-  `Salt/Entropy/Chowla/TowerFlat.lean` in one statement about one sequence. Direction: **same
-  inequalities**. `cert_flat_tower_witness` shows that its condition on the start can be met.
+* `Salt/Certs/FlatTower.lean` — `cert_flat_tower`, `cert_tower_any_schedule`, certifying five
+  names of `Salt/Entropy/Chowla/TowerFlat.lean` in one statement about one sequence, and
+  `Salt.Entropy.Chowla.towerShape_width_ge`. Direction: **same inequalities**.
+  `cert_flat_tower_witness` shows that the condition on the start can be met.
 
 * `Salt/Certs/TwinPrimes.lean` — `cert_twin_prime_conjecture_iff`, `cert_Z_written_out`,
   `cert_Z_iff_twin_primes`, `cert_twins_of_asymptotic`, certifying `Salt.Parity.Z_implies_TPC`,
@@ -292,6 +293,7 @@ open Salt.Tactic in
   Salt.Certs.cert_prime_distance Salt.Certs.cert_liouville_away_from_twists
   Salt.Certs.cert_liouville_away_from_twists_rate
   Salt.Certs.cert_flat_tower Salt.Certs.cert_flat_tower_witness
+  Salt.Certs.cert_tower_any_schedule
   Salt.Certs.cert_twin_prime_conjecture_iff Salt.Certs.cert_Z_written_out
   Salt.Certs.cert_Z_iff_twin_primes Salt.Certs.cert_twins_of_asymptotic
   Salt.Certs.cert_fulcrum_iff Salt.Certs.cert_no_siegel_zeros_of_zeros_away
