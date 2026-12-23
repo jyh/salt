@@ -1,7 +1,7 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `af8a48eb` · source digest `7152a0fd4b825d28` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `be171c86` · source digest `3c73f3c4531d9d96` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
