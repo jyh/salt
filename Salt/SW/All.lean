@@ -112,6 +112,7 @@ import Salt.SW.JutilaDetector
 import Salt.SW.StandoffCert
 import Salt.SW.GapsStandoff
 import Salt.SW.BombieriVinogradovStandoff
+import Salt.SW.StandoffRange
 import Salt.Tactic.AuditAxioms
 
 /-!
@@ -949,6 +950,11 @@ open Salt.Tactic in
 open Salt.Tactic in
 #audit_axioms Salt.SW.hasLevel_half_of_standoff Salt.SW.psi_BV_choice_of_standoff
   Salt.SW.pi_BV_choice_of_standoff
+
+-- The range of the standoff constant (StandoffRange): `NoSiegelZerosAt c` is false for `c > log 5`.
+open Salt.Tactic in
+#audit_axioms Salt.SW.LFunction_zero_of_even Salt.SW.NoSiegelZerosAt.le_log_of_even
+  Salt.SW.not_noSiegelZerosAt_of_log_five_lt Salt.SW.not_noSiegelZerosAt_two
 
 -- O88 batch 28/29 DH rows: the "axiom-clean" headers of DHFinal, DHMollified and DHTrunc name
 -- these declarations (DHTrunc's eight more on math's #521 observation); audited here so the
