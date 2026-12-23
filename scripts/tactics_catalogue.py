@@ -538,7 +538,7 @@ def generate():
     files, _, digest = rc.load_repo()
     with open(os.path.join(REPO, LEDGER), encoding="utf-8") as fh: md = fh.read()
     B = build(files, md)
-    base = rc.git("log", "-1", "--format=%h", "--", "Salt") or "unknown"
+    base = rc.git("log", "-1", "--abbrev=8", "--format=%h", "--", "Salt") or "unknown"
     return render(B, base, digest), B
 
 

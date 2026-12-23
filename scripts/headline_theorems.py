@@ -206,7 +206,7 @@ def ledger_line(name: str) -> str | None:
 
 def first_commit(path: str, name: str) -> tuple[str, str] | None:
     """(short sha, author date) of the first commit adding `theorem <short>` to `path`."""
-    r = subprocess.run(["git", "-C", REPO, "log", "--reverse", "--format=%h %as",
+    r = subprocess.run(["git", "-C", REPO, "log", "--reverse", "--abbrev=8", "--format=%h %as",
                         "-S", "theorem " + short(name), "--", path],
                        capture_output=True, text=True)
     rows = [x for x in r.stdout.splitlines() if x.strip()]
@@ -583,6 +583,20 @@ def self_test() -> int:
     ]:
         check(label + " is refused", receipt_problems(ent, mut) != [])
     check("no receipt is refused", receipt_problems(ent, None) != [])
+    # the short sha has ONE length whatever git would pick (it picks 8 below 65,536 objects and 9 from there). The environment asks
+    # git for 12 digits, as any clone's own config could; the arm only reads this repository: this file's own first `theorem foo`.
+    keys = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.abbrev", "GIT_CONFIG_VALUE_0": "12"}
+    saved = {k: os.environ.get(k) for k in keys}
+    os.environ.update(keys)
+    try:
+        plain = subprocess.run(["git", "-C", REPO, "log", "-1", "--format=%h"], capture_output=True, text=True).stdout.strip()
+        row = first_commit("scripts/headline_theorems.py", "X.foo")
+    finally:
+        for k, v in saved.items():
+            os.environ.pop(k) if v is None else os.environ.__setitem__(k, v)
+    # the control: a caller's own `git -c core.abbrev=8` outranks the environment, and the next check would then pass with no pin at all
+    check(f"the short-sha arm reaches its case: git itself prints 12 digits here (it printed {len(plain)})", len(plain) == 12)
+    check("first_commit prints an 8-digit sha where git would print 12 (needs the full history)", row is not None and len(row[0]) == 8)
     print(f"self-test: {'OK' if fails == 0 else f'{fails} FAILED'}")
     return 1 if fails else 0
 
