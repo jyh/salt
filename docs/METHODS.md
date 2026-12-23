@@ -314,6 +314,11 @@ cost visibly dropped and the frontier became two enumerable leaves):
    that stood when the gate was introduced are listed in
    `scripts/vacuity/baseline-*.tsv` and exempt; those lists only
    shrink, and a listed bundle whose body changes is gated again.
+   A listed theorem is one that had no use then and has none now, so
+   a theorem that loses its last use is gated like a new one. A
+   theorem that is meant to have no use has a row with the reason in
+   `scripts/vacuity/DECLARED-UNUSED.tsv`; a row of any of these lists
+   that exempts nothing is refused.
    Joint inhabitability of several bundles, and non-degeneracy, stay
    with review, and so does a hypothesis whose head is not a bundle
    (a relation on the theorem's own binders, a connective, an
