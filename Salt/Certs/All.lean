@@ -16,6 +16,22 @@ import Salt.Certs.SiegelWalfisz
 import Salt.Certs.LargeSieve
 import Salt.Certs.ChenGoldbach
 import Salt.Certs.TwinBar
+import Salt.Certs.ChowlaSingleScale
+import Salt.Certs.SignTransfer
+import Salt.Certs.TwistedTwinSum
+import Salt.Certs.PrimesInProgressions
+import Salt.Certs.Standoff
+import Salt.Certs.ParityWall
+import Salt.Certs.TwinRatio
+import Salt.Certs.NotPretentious
+import Salt.Certs.FlatTower
+import Salt.Certs.TwinPrimes
+import Salt.Certs.Dichotomy
+import Salt.Certs.BlindWeights
+import Salt.Certs.Repulsion
+import Salt.Certs.TwinCount
+import Salt.Certs.LinearSieve
+import Salt.Certs.FundamentalLemma
 
 /-!
 # `Salt/Certs/` — the comprehensibility-certificate layer, roll-call
@@ -62,7 +78,10 @@ its docstring exactly what, if anything, was traded for readability.
   `|∑ λ(n)λ(n+1)/n| ≤ ε·log ω` itself. *That the unfolded form closes by `exact` is the
   proof the unfolding is definitional, not merely plausible.* **TWO certs in this file** —
   `thm:spine` names two declarations under one label, and evidence's adequacy arm caught
-  that the first version covered only one.
+  that the first version covered only one. ⚠️ **The first carries no content as stated**: its
+  `δ₀` may depend on the regime, and for a small `δ₀` its hypothesis is false
+  (`Salt.MR.cert_log_chowla_door_only_isFree`). The one to cite is the second,
+  `cert_log_chowla_budget_head`, where `ε` and `δ₀` are fixed before the regime.
 
 * `Salt/Certs/BoundedGaps.lean` — `cert_bounded_gaps` (+ `_iff`,
   `_infinitely_many`, `_infinitely_many_iff`), certifying
@@ -115,6 +134,91 @@ its docstring exactly what, if anything, was traded for readability.
   and makes the bound read `0 ≤ 0`. The witness is `F ≡ 1`, where the mass is `1/2 > 0`
   and the bar reads `2/3 ≤ log 2` — **non-vacuous AND near-sharp, a 3.9 % margin.**
   The other two certs are hypothesis-free ⇒ EXEMPT.
+
+The sixteen files below certify headline names of `docs/RESULTS.md` that neither paper pins, so
+they have no row in the anchor table. Each says in its header what its theorem does not say.
+
+* `Salt/Certs/ChowlaSingleScale.lean` — `cert_log_chowla_windows`, `cert_log_chowla_along_sequence`,
+  `cert_log_chowla_rated_iff`, `cert_log_chowla_rated`, certifying
+  `Salt.MR.logChowla2_epsFamily_flatDoor_floor_holds` (the first two: an implication, no `Salt.*`
+  name left) and `Salt.MR.logChowla2_v7_rated` (an equivalence: twelve of its fifteen existential
+  variables say nothing about the sum). The windows are ones that the proof chooses, so this is not
+  Tao's theorem.
+
+* `Salt/Certs/SignTransfer.lean` — `cert_sign_function_iff`, `cert_sign_transfer`,
+  `cert_sign_transfer_liouville`, certifying `Salt.HB.S1_le_S2Gen` and
+  `Salt.HB.LamTildeGen_lamR_eq_vonMangoldt`. Direction: **same statements**, written out.
+  `cert_sign_transfer_strict` is the witness: the inequality can be strict.
+
+* `Salt/Certs/TwistedTwinSum.lean` — `cert_twisted_twin_sum`, certifying
+  `Salt.HB.hb_l2c_master_unconditional` and, on its window, `Salt.HB.S1_le_S2`. Direction: **same
+  inequalities**, with the window, the twisted weight and the sum over primes described in the
+  statement.
+
+* `Salt/Certs/PrimesInProgressions.lean` — `cert_bombieri_vinogradov`, `cert_gaps_le_twelve`,
+  `cert_bounded_gaps_of_half`, `cert_variance_in_progressions`, certifying `Salt.SW.hasLevel_half`,
+  `Salt.Twelve.gaps_le_twelve`, `Salt.Maynard.bounded_gaps_from_eh_complete` and `Salt.LS.bdh`. The
+  maximum over residues is written as a bound for every choice of one residue to each modulus, which
+  is the same statement; the second and the third rest on hypotheses that are not proved and say
+  so.
+
+* `Salt/Certs/Standoff.lean` — `cert_standoff_iff`, `cert_no_siegel_zeros_iff`: what the hypothesis
+  of the `_of_standoff` theorems says. Direction: **equivalences**. It certifies a hypothesis, and
+  nothing in it says that the hypothesis is true.
+
+* `Salt/Certs/ParityWall.lean` — `cert_parity_wall`, `cert_parity_wall_count`,
+  `cert_parity_wall_fixed_level`, certifying `Salt.TwinBar.parity_wall_unconditional_local`,
+  `Salt.TwinBar.siftedSum_sMinus` and
+  `Salt.TwinBar.no_parity_beating_certificate_unconditional`. Direction: **implication** for the
+  first and the third (the sifting range, the density and the total mass are fixed), and the same
+  equality for the second. It is the wall for primes, not for twin primes.
+
+* `Salt/Certs/TwinRatio.lean` — `cert_twin_ratio_squeeze`, certifying `Salt.TwinBar.M₂_squeeze`.
+  Direction: the same upper bound, and a stronger lower one (the weight is written down).
+
+* `Salt/Certs/NotPretentious.lean` — `cert_prime_distance`, `cert_liouville_away_from_twists`,
+  `cert_liouville_away_from_twists_rate`, certifying `Salt.MR.lambda_nonpret`. Direction: **same
+  inequality**; the last is an implication that keeps one error term.
+
+* `Salt/Certs/FlatTower.lean` — `cert_flat_tower`, `cert_tower_any_schedule`, certifying five
+  names of `Salt/Entropy/Chowla/TowerFlat.lean` in one statement about one sequence, and
+  `Salt.Entropy.Chowla.towerShape_width_ge`. Direction: **same inequalities**.
+  `cert_flat_tower_witness` shows that the condition on the start can be met.
+
+* `Salt/Certs/TwinPrimes.lean` — `cert_twin_prime_conjecture_iff`, `cert_Z_written_out`,
+  `cert_Z_iff_twin_primes`, `cert_twins_of_asymptotic`, certifying `Salt.Parity.Z_implies_TPC`,
+  `Salt.Parity.TPC_implies_Z` and `Salt.TwinBar.twinB_min_implies_twins`. Direction:
+  **equivalences** for the first three, the last an implication from an open conjecture. `Z θ A₀`
+  is the twin prime conjecture under another name, for `0 < θ < 1/2` and `A₀ ≥ 0`.
+
+* `Salt/Certs/Dichotomy.lean` — `cert_fulcrum_iff`, `cert_no_siegel_zeros_of_zeros_away`,
+  `cert_dichotomy_iff`, `cert_dichotomy`, certifying `Salt.Fulcrum.fulcrum_dichotomy` and
+  `Salt.Fulcrum.not_fulcrum_implies_noSiegelZeros`. Direction: **same implications**. The hypothesis
+  of `cert_dichotomy` is not proved in this library.
+
+* `Salt/Certs/BlindWeights.lean` — `cert_sign_weight_iff`, `cert_blind_iff_one`,
+  `cert_one_minus_sign_iff`, `cert_liouville_not_blind`, `cert_blind_needs_one_le`, certifying four
+  names of `Salt/Entropy/Chowla/PinDichotomy.lean`. Direction: **equivalences** for the first three,
+  with the class of weights written out; the last two are an example and a counterexample.
+
+* `Salt/Certs/Repulsion.lean` — `cert_deuring_heilbronn`, `cert_zeros_pushed_away`, certifying
+  `Salt.HB.dh_repulsion_tall_at`. Direction: **an implication**, with fewer conditions than the
+  landed theorem: the zero-free region and Landau's theorem supply them.
+
+* `Salt/Certs/TwinCount.lean` — `cert_twin_prime_counting_eq`, `cert_twin_count`, certifying
+  `Salt.HardyLittlewood.twinCounting_upper_sharp`. Direction: an equality for the first; the second
+  is an **implication**, with `100` in the place of a constant `C ≤ 100`.
+
+* `Salt/Certs/LinearSieve.lean` — `cert_linear_sieve`, `cert_linear_sieve_functions`, with the
+  witness `cert_linear_sieve_witness`, certifying `Salt.Chen.linear_sieve_upper_rosser` and
+  `Salt.Chen.linear_sieve_lower_rosser` together with the comparison of the main terms that they
+  assume. Direction: **a composition**: Rosser's weights and large primes only, and no comparison
+  left as a hypothesis.
+
+* `Salt/Certs/FundamentalLemma.lean` — `cert_fundamental_lemma`, with the application
+  `cert_fundamental_lemma_interval`, certifying `Salt.HB.fl_dim4_lower` and
+  `Salt.HB.fl_dim4_upper` together with the two facts that they assume. Direction: **a
+  composition**, at the weight parameter `1/4` and for `z ≥ e^{e^{1500}}`.
 
 ## OWED (target list v1, anchored rows remaining)
 `psiTot_pnt` [parked pending anchor ruling] — and NOTHING ELSE anchored.
@@ -184,4 +288,32 @@ open Salt.Tactic in
   -- the obvious F ≡ 0 satisfies every hypothesis and makes the bound read 0 ≤ 0
   Salt.Certs.cert_twin_bar Salt.Certs.cert_no_twin_weight Salt.Certs.cert_least_k
   Salt.Certs.cert_twin_bar_witness
+  -- headline names of docs/RESULTS.md that neither paper pins (no row in the anchor table)
+  Salt.Certs.cert_log_chowla_windows Salt.Certs.cert_log_chowla_along_sequence
+  Salt.Certs.cert_log_chowla_rated_iff Salt.Certs.cert_log_chowla_rated
+  Salt.Certs.cert_sign_function_iff Salt.Certs.cert_sign_transfer
+  Salt.Certs.cert_sign_transfer_liouville Salt.Certs.cert_sign_transfer_strict
+  Salt.Certs.cert_twisted_twin_sum
+  Salt.Certs.cert_bombieri_vinogradov Salt.Certs.cert_gaps_le_twelve
+  Salt.Certs.cert_variance_in_progressions
+  Salt.Certs.cert_standoff_iff Salt.Certs.cert_no_siegel_zeros_iff
+  Salt.Certs.cert_parity_wall Salt.Certs.cert_parity_wall_count
+  Salt.Certs.cert_twin_ratio_squeeze
+  Salt.Certs.cert_prime_distance Salt.Certs.cert_liouville_away_from_twists
+  Salt.Certs.cert_liouville_away_from_twists_rate
+  Salt.Certs.cert_flat_tower Salt.Certs.cert_flat_tower_witness
+  Salt.Certs.cert_tower_any_schedule
+  Salt.Certs.cert_twin_prime_conjecture_iff Salt.Certs.cert_Z_written_out
+  Salt.Certs.cert_Z_iff_twin_primes Salt.Certs.cert_twins_of_asymptotic
+  Salt.Certs.cert_fulcrum_iff Salt.Certs.cert_no_siegel_zeros_of_zeros_away
+  Salt.Certs.cert_dichotomy_iff Salt.Certs.cert_dichotomy
+  Salt.Certs.cert_sign_weight_iff Salt.Certs.cert_blind_iff_one
+  Salt.Certs.cert_one_minus_sign_iff Salt.Certs.cert_liouville_not_blind
+  Salt.Certs.cert_blind_needs_one_le
+  Salt.Certs.cert_bounded_gaps_of_half Salt.Certs.cert_parity_wall_fixed_level
+  Salt.Certs.cert_deuring_heilbronn Salt.Certs.cert_zeros_pushed_away
+  Salt.Certs.cert_twin_prime_counting_eq Salt.Certs.cert_twin_count
+  Salt.Certs.cert_linear_sieve Salt.Certs.cert_linear_sieve_functions
+  Salt.Certs.cert_linear_sieve_witness
+  Salt.Certs.cert_fundamental_lemma Salt.Certs.cert_fundamental_lemma_interval
 
