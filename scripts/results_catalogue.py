@@ -26,15 +26,16 @@ ledgers `Salt/*/All.lean` -- resolves each to its declaration site, and classifi
   imported, not forked) carries a suffix after its name on the page. DISPLAY ONLY: the KIND and
   every count are unchanged. The matcher lives here; item 2 (methods_catalogue) uses this one.
 
+  THE FREE-RIDER MARK (O114): the same, for a line of class `free` or `unread` in
+  scripts/free_riders_baseline.tsv (read through check_free_riders.load_baseline, parse only): `free`, a choice
+  of the statement's OWN constants proves it; `unread`, it has that shape and no reader has read it. A name can
+  carry all three marks.
+
   THE PREMISE MARK (O88): a name whose `path::name` is a line of scripts/open_premises.tsv carries a
   suffix too: `open-premise` (a premise written out in the statement is an open problem) or
   `unproved-premise` (it is a theorem elsewhere, and no proof in this corpus supplies it). A READER's
   list, not this parser's: each line holds a hash of the statement that was read, and a statement that
   has moved since, or a line that names no declaration, stops the generation. DISPLAY ONLY, as above.
-  THE FREE-RIDER MARK (O114): the same, for a line of class `free` or `unread` in
-  scripts/free_riders_baseline.tsv (read through check_free_riders.load_baseline, parse only): `free`, a choice
-  of the statement's OWN constants proves it; `unread`, it has that shape and no reader has read it. A name can
-  carry both marks.
 
 Pure Python 3 stdlib. Source-level parse only -- NO Lean elaboration -- so every limit of
 that is printed on the page beside the counts.
@@ -1019,14 +1020,6 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
              % (FREE_SEP, FREE_MARKS["free"], fc.BASELINE,
                 ", ".join("`%s`: `%s%s`" % (c, FREE_SEP, s) for c, s in FREE_MARKS.items()),
                 ", ".join("`%s`" % c for c in fc.CLASSES if c not in FREE_MARKS)))
-    L.append("- **A `%s%s` or `%s%s` suffix is a READER's, from `%s`.** `open`: a premise written out in the statement is an "
-             "open problem for a general value of the parameters, or gives one. `unproved`: it is a theorem in the "
-             "literature, or true by a known argument, and no proof in this corpus supplies it. The list holds what a reader "
-             "found among the quantified premises on 2026-12-22, and it is not a proof that no other name belongs on it. "
-             "Each line carries a hash of the statement that was read: this script refuses to write the page when the "
-             "statement has moved. It cannot see that a premise was proved since: the pull request that proves one "
-             "deletes its line. DISPLAY ONLY: no KIND and no count changes."
-             % (FREE_SEP, PREMISE_MARKS["open"], FREE_SEP, PREMISE_MARKS["unproved"], PREMISES))
     L.append("- **A `%s%s` suffix after a name is the same kind of mark, from `%s`** (%s). Class "
              "`free`: a choice of the statement's own `∃` constants proves it, for example one that makes an antecedent "
              "of its own false; the line above the name in that file cites the lemma that does so. Class `unread`: the "
@@ -1037,6 +1030,14 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
              "is not marked. DISPLAY ONLY, as above."
              % (FREE_SEP, RIDER_MARKS["free"], fr.BASELINE,
                 ", ".join("`%s`: `%s%s`" % (c, FREE_SEP, s) for c, s in RIDER_MARKS.items())))
+    L.append("- **A `%s%s` or `%s%s` suffix is a READER's, from `%s`.** `open`: a premise written out in the statement is an "
+             "open problem for a general value of the parameters, or gives one. `unproved`: it is a theorem in the "
+             "literature, or true by a known argument, and no proof in this corpus supplies it. The list holds what a reader "
+             "found among the quantified premises on 2026-12-22, and it is not a proof that no other name belongs on it. "
+             "Each line carries a hash of the statement that was read: this script refuses to write the page when the "
+             "statement has moved. It cannot see that a premise was proved since: the pull request that proves one "
+             "deletes its line. DISPLAY ONLY: no KIND and no count changes."
+             % (FREE_SEP, PREMISE_MARKS["open"], FREE_SEP, PREMISE_MARKS["unproved"], PREMISES))
     L.append("- **The object map is a CHOICE**, reproduced verbatim below. `characters` includes multiplicative "
              "twists (`liouville`, `moebius`); symbol tags are plain substrings of the statement.")
     L.append("")
@@ -1229,6 +1230,7 @@ end Salt.Fx
         "Salt/Fx/Main.lean::prem_open\topen\t23a521a41036\tan | open one",
         "Salt/Fx/Main.lean::prem_unp\tunproved\t7fc359afd6f4\tan unproved one",
         "Salt/Fx/Main.lean::prem_var\topen\tf49899d5a7d9\tone over a section variable",
+        "Salt/Fx/Main.lean::free_c\topen\t4423df3c11b9\tbeside both other marks",
         "Salt/Fx/Main.lean::prem_bare\topen\tba90185cf539\tnot audited")),
     # and its free-rider baseline (the matcher reads path, name and class, so the shapes need not be the statements'):
     # a `free` line on a name with no hypothesis found and on one the other baseline marks too, an `unread` line on a
@@ -1281,7 +1283,7 @@ EXPECT_FREE = {"Salt.Fx.free_c": "free", "Salt.Fx.free_k": "unread"}
 # the free-rider mark (O114): the same, from the other baseline
 EXPECT_RIDER = {"Salt.Fx.uncond_plain": "free", "Salt.Fx.free_c": "free", "Salt.Fx.cond_simple": "unread"}
 EXPECT_FREE_PAGE = [
-    "| `Salt.Fx.free_c` ·free-constant ·free-rider | Salt/Fx/Main.lean:",      # a line of each baseline: both marks
+    "| `Salt.Fx.free_c` ·free-constant ·free-rider ·open-premise | Salt/Fx/Main.lean:",      # a line of each list: all three marks
     "| `Salt.Fx.uncond_plain` ·free-rider | Salt/Fx/Main.lean:",
     "| `Salt.Fx.cond_simple` ·free-rider-unread | Salt/Fx/Main.lean:",
     "| `Salt.Fx.cond_neg` | Salt/Fx/Main.lean:",                   # the class `ordinary`: the bare name
@@ -1294,11 +1296,11 @@ EXPECT_FREE_PAGE = [
     "audited names carrying the mark below: 2 (no-hypothesis-found 1, conditional 1).",
 ]
 # the premise mark (O88): audited name -> class
-EXPECT_PREMISE = {"Salt.Fx.prem_open": "open", "Salt.Fx.prem_unp": "unproved", "Salt.Fx.prem_var": "open"}
+EXPECT_PREMISE = {"Salt.Fx.prem_open": "open", "Salt.Fx.prem_unp": "unproved", "Salt.Fx.prem_var": "open", "Salt.Fx.free_c": "open"}
 EXPECT_PREMISE_PAGE = [
     "| `Salt.Fx.prem_open` ·open-premise | Salt/Fx/Main.lean:", "| `Salt.Fx.prem_unp` ·unproved-premise | Salt/Fx/Main.lean:",
-    "4 lines, read one by one · audited names carrying the mark below: 3 (open 2, unproved 1).",
-    "## Written-out premises that are open or unproved (3)", " | open | an \\| open one |", " | unproved | an unproved one |",
+    "5 lines, read one by one · audited names carrying the mark below: 4 (open 3, unproved 1).",
+    "## Written-out premises that are open or unproved (4)", " | open | an \\| open one |", " | unproved | an unproved one |",
     "| `Salt.Fx.uncond_named` | Salt/Fx/Main.lean:",               # a name that is not listed: bare
 ]
 EXPECT_HYPS = {"Salt.Fx.cond_simple": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_forall": ["Salt.Fx.SWHyp"],
@@ -1341,6 +1343,10 @@ def check_fixture(fx) -> list[str]:
     page = render(rows, rc, "fixture", "fixture")
     for want in EXPECT_FREE_PAGE + EXPECT_PREMISE_PAGE + EXPECT_ELSEWHERE_PAGE:
         if want not in page: errs.append("the page lacks: %s" % want[:70])
+    # "the same kind of mark" is said of the bullet above it: the free-constant one, not the premise one
+    bl = [ln for ln in page.split("\n") if ln.startswith("- **A `") and " suffix" in ln[:90]]
+    if [("O114's baseline" in ln, "the same kind of mark" in ln, "a READER's" in ln) for ln in bl] != [(True, False, False), (False, True, False), (False, False, True)]:
+        errs.append("the bullets of the three marks are out of order: %s" % [ln[:60] for ln in bl])
     for n, k in EXPECT.items():
         if n not in got: errs.append("missing %s" % n); continue
         if got[n]["kind"] != k: errs.append("%s: kind %s, want %s" % (n, got[n]["kind"], k))
