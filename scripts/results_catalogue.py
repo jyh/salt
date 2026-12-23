@@ -284,16 +284,18 @@ def arrow_parts(t: str) -> list[str]:
 
 
 def heads(t: str) -> list[str]:
-    """Head symbol(s) of a type, walking through ∀/→ to the conclusion and through ∧."""
+    """Head symbol(s) of a type, walking through ∀/→ to the conclusion and through ∧. An `∃` is the head of all that
+    stands in its scope: `∃ c, 0 < c ∧ P c` has the head `Exists`, not `<` and P."""
     concl = strip_parens(arrow_parts(t)[-1])
-    conj = split_top(concl, "∧")
+    if concl.startswith("∃"): return ["Exists"]
+    conj = split_scoped(concl, "∧")
     if len(conj) > 1:
         out = []
         for c in conj: out += heads(c)
         return out
-    for rel in RELATIONS + ("∨", "¬", "∃"):
-        if rel in ("¬", "∃"):
-            if concl.startswith(rel): return [{"¬": "Not", "∃": "Exists"}[rel]]
+    for rel in RELATIONS + ("∨", "¬"):
+        if rel == "¬":
+            if concl.startswith(rel): return ["Not"]
         elif find_top(concl, lambda s, i, r=rel: s.startswith(r, i)) >= 0:
             return [rel]
     s = concl.lstrip("@").strip()
@@ -1491,6 +1493,12 @@ def check_ends() -> list[str]:
 
 
 # one mutant per arm: each must make the fixture check FAIL (the arm is shown able to fail)
+# a type -> its head symbols (`heads`): no page of the corpus turns on these, so they are pinned here (row 689)
+HEADS_ARM = [
+    ("P a ∧ (Q b ∧ R c)", ["P", "Q", "R"]), ("∀ n, A n → P n ∧ Q n", ["P", "Q"]), ("a ≤ b", ["≤"]), ("¬ P a", ["Not"]),
+    ("∃ c, 0 < c ∧ P c", ["Exists"]), ("P a ∧ ∃ c, 0 < c ∧ Q c", ["P", "Exists"]), ("∀ n, A n → ∃ c, Q c ∧ R n c", ["Exists"]),
+    ("P a ∧ (∃ c, Q c) ∧ R b", ["P", "Exists", "R"]),
+]
 MUTANTS = [
     ("statement-only arm: SWHyp's `: Prop` removed", "Salt/Fx/Defs.lean",
      "def SWHyp (q : ℕ) : Prop := ∀ a, a ≤ q", "def SWHyp (q : ℕ) : ℕ := q"),
@@ -1667,9 +1675,12 @@ def self_test() -> int:
     if objects_for("Salt/Fx/X.lean", "x ≤ y") != ["other"]: oerrs.append("fallback other")
     if "zeros" in objects_for("Salt/Fx/X.lean", "x ≤ y"): oerrs.append("object mutant: zeros from nothing")
     print("object arm: %s" % ("ok" if not oerrs else oerrs))
+    # head arm: the head of a type is read in its own scope, and what stands under an `∃` is no head
+    herrs = ["heads(%s) = %s, want %s" % (t, heads(t), w) for t, w in HEADS_ARM if heads(t) != w]
+    print("head arm: %s" % ("ok (%d types)" % len(HEADS_ARM) if not herrs else "FAIL (%s)" % "; ".join(herrs)))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
     return 0 if killed == len(MUTANTS) and not oerrs and twin_ok and untwin_ok and utwin_ok and main_ok \
-        and sha_ok and not flow_errs and stale_ok and ride_ok else 1
+        and sha_ok and not flow_errs and stale_ok and ride_ok and not herrs else 1
 
 
 def short_sha_is_pinned():
