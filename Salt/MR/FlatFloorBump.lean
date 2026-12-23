@@ -22,7 +22,7 @@ kernelizes them.  The verdicts:
 | demand | value | needs `e^{1.6A} ≥` | least integer `A` |
 |---|---|---|---|
 | `24·Cg/δ₀` | `4.02432·10¹⁹` | `1.2488·10²⁵` | `A ≥ 36.117`, so **37** |
-| `Mfl` | `7.3379·10¹⁰⁶` | `2.2770·10¹¹²` | `A ≥ 161.696`, so **162** |
+| `Mfl` | `7.3379·10¹⁰⁶` | `2.2774·10¹¹²` | `A ≥ 161.696`, so **162** |
 
 So `162 ≤ A` clears both, and the flat terminal chain's design floor is raised from `26` to
 `162` in place (`HloExportMRFlatRoot` §1–§3, `S16FlatTerminal` §5–§7).  `162 ≥ 26`, so
@@ -33,7 +33,7 @@ for, and the terminal's own export `162 ≤ A` is what the re-fire reads.
 ⟦THE EXPONENTIAL LADDER⟧ the bumps are `Nat.le_floor` against `flatDoorM`'s definition, so
 the whole cost is one lower bound on `Real.exp`.  At `A = 37` the crude `2.7 < e` suffices
 (`2.7^59 ≈ 2.85·10²⁵` against `1.2488·10²⁵`); at `A = 162` it does NOT — `2.7^259 ≈ 5.3·10¹¹¹`
-falls short of `2.2770·10¹¹²` by a factor `4.3`, because `(e/2.7)^259 = 5.7`.  So the second
+falls short of `2.2774·10¹¹²` by a factor `4.3`, because `(e/2.7)^259 = 5.7`.  So the second
 bump is routed through `e^4 ≥ 54.598` (`Real.exp_one_gt_d9` to the fourth power, exact to
 `5·10⁻⁵`), giving `e^259 ≥ 54.598^64·2.718^3 ≈ 3.03·10¹¹²` — a `1.33×` margin, and numerals
 of ~300 digits rather than ~2850.
@@ -107,7 +107,7 @@ theorem flatDoorM_ge_bfloorConst {A : ℝ} (hA : 37 ≤ A) :
 /-! ## §2 — ⟦BUMP 2⟧ the `Mfl` floor at the terminal's `2^355` -/
 
 set_option exponentiation.threshold 4000 in
-/-- **THE DOOR MODULUS CLEARS `2^355` AT `A ≥ 162`** — `310301·(2^355+1) ≈ 2.2770·10¹¹²`
+/-- **THE DOOR MODULUS CLEARS `2^355` AT `A ≥ 162`** — `310301·(2^355+1) ≈ 2.2774·10¹¹²`
 against `e^{259.2} ≥ e^{259} ≥ 3·10¹¹²`, a `1.32×` margin.  `A ≥ 161.696` is the exact
 threshold, so `162` is the least integer that works. -/
 theorem flatDoorM_ge_pow355 {A : ℝ} (hA : 162 ≤ A) : (2 : ℕ) ^ 355 ≤ flatDoorM A := by
