@@ -459,6 +459,9 @@ import Salt.MR.FlatDoorSevenEighths
 import Salt.MR.V7SiegelFree
 import Salt.MR.V6SiegelFree
 import Salt.MR.DoorReceiptSiegelFree
+import Salt.MR.V7RatedHSiegelFree
+import Salt.MR.StrideDoorSiegelFree
+import Salt.MR.StrideG12bSiegelFree
 
 /-!
 # The Matomäki–Radziwiłł gate track (`MR`) — aggregate import + axiom audit
@@ -11458,3 +11461,49 @@ open Salt.Tactic in
   Salt.MR.mrtUniformityXiL2_holds_flat_of_standoff Salt.MR.mrtDoorReceipt_v7_form_of_standoff
   Salt.MR.flat_chain_generic_of_standoff Salt.MR.flat_v7_generic_of_standoff
   Salt.MR.flat_kswin_generic_of_standoff Salt.MR.mrtUniformityXi_holds_flat_of_sevenEighths
+
+-- The rated spine at every shift, and the flat door at every grade, under a Siegel standoff
+-- (V7RatedHSiegelFree), by proof terms that do not use Siegel's theorem (O13).
+open Salt.Tactic in
+#audit_axioms Salt.MR.s16_bandLaneWinLH_holdsU_of_standoff
+  Salt.Entropy.Chowla.hbudget_holds_h_bounded_of_standoff
+  Salt.Entropy.Chowla.hreduce_holds_final_h_bounded_of_standoff
+  Salt.MR.flat_head_uniform_xceil_h_of_standoff
+  Salt.MR.m4_second_road_L2_H_gk_flatRoot_L_exit_uniform_xceil_khoist_of_standoff
+  Salt.MR.flat_capstone_uniform_win_xceil_kwide_khoist_h_of_standoff
+  Salt.MR.flat_conditional_uniform_win_xceil_kwide_khoist_h_of_standoff
+  Salt.MR.m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_b9_of_standoff
+  Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_b9_of_standoff
+  Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_b9_of_standoff
+  Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_kswin_h_of_standoff
+  Salt.MR.logChowla2_v7_rated_h_of_standoff Salt.MR.flatDoorAllGradesW_holds_of_standoff
+
+-- The stride door and the stride supply at every grade under a Siegel standoff
+-- (StrideDoorSiegelFree), by proof terms that do not use Siegel's theorem (O13).
+open Salt.Tactic in
+#audit_axioms Salt.MR.flat_v7_generic_h_Z_of_standoff
+  Salt.MR.m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_L_of_standoff
+  Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_L_of_standoff
+  Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_L_of_standoff
+  Salt.MR.flat_kswin_generic_h_Z_of_standoff Salt.MR.flat_chain_generic_h_Z_of_standoff
+  Salt.MR.strideDoorAllGradesW_holds_of_standoff
+  Salt.MR.strideSupplyAllStridesW_of_arrow_of_standoff
+  Salt.Entropy.Chowla.hbudget_holds_aff_of_standoff
+  Salt.Entropy.Chowla.hreduce_holds_final_aff_of_standoff
+  Salt.Entropy.Chowla.log_chowla_aff_of_door_at_regime_uncapped_of_standoff
+  Salt.MR.s4ArrowUncapped_holds_of_standoff Salt.MR.strideSupplyAllStridesW_holds_of_standoff
+  Salt.MR.twinLogWeight_support_infinite_all_P_of_standoff
+
+-- The odd-`Ω` mass on a residue class under a Siegel standoff
+-- (StrideG12bSiegelFree), by proof terms that do not use Siegel's theorem (O13).
+open Salt.Tactic in
+#audit_axioms Salt.Entropy.Chowla.log_chowla_aff_of_door_K_of_standoff
+  Salt.Entropy.Chowla.log_chowla_aff_of_door_g12b_of_standoff
+  Salt.Entropy.Chowla.log_chowla_aff_of_door_unslotted_g12b_of_standoff
+  Salt.MR.flat_v7_generic_h_g12b_of_standoff Salt.MR.flat_kswin_generic_h_g12b_of_standoff
+  Salt.MR.flat_chain_generic_h_g12b_of_standoff
+  Salt.MR.mrtUniformityXiL2Set_holds_flat_floor_g12b_of_standoff
+  Salt.MR.mrtUniformityXiL2AffSet_holds_flat_floor_g12b_of_standoff
+  Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride_g12b_of_standoff
+  Salt.MR.log_chowla_aff_of_door_crowned_unslotted_g12b_of_standoff
+  Salt.MR.zRough_oddOmega_logMass_class_of_standoff
