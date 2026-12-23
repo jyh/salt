@@ -40,7 +40,7 @@ variable [TupleChoice]
 /-- `∑_{a<R} fTilde(a)/φ(a) ≤ B₁`: `fTilde = fWt` on `sqfCop(R₀,W)` and `0` off
 it, and the box `sqfCop(R₀,W)` may only contribute a subset of `range R` (all
 terms nonnegative). -/
-private lemma sumFTilde_le_B1 (k R : ℕ) (T : ℝ) (hR : 2 ≤ R) :
+lemma sumFTilde_le_B1 (k R : ℕ) (T : ℝ) (hR : 2 ≤ R) :
     (∑ am ∈ Finset.range R, fTilde k R T am / (Nat.totient am : ℝ)) ≤ B1 k R (W k) T := by
   classical
   have hfe : ∀ am : ℕ, fTilde k R T am / (Nat.totient am : ℝ)
@@ -96,7 +96,7 @@ lemma contraction_nonneg (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
 
 /-- The contraction is `≤ P_u · B₁` for the tensor, where
 `P_u = ∏_{i≠m} fTilde(uᵢ)`. -/
-private lemma contraction_le (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
+lemma contraction_le (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
     (u : Fin k → ℕ) :
     (∑ am ∈ Finset.range R,
         yTensor k R T (Function.update u m am) / (Nat.totient am : ℝ))
@@ -124,7 +124,7 @@ private lemma contraction_le (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
 Steps: `|contraction u| = contraction u ≤ P_u·B₁`; `∏ᵢφ = ∏_{i≠m}φ` (`uₘ=1`) and
 `P_u² = ∏_{i≠m}fTilde²`; `1/φ ≤ 1/g` per coordinate (`gMult_le_totient`) collapses
 the fibre to `Gdiag ≤ 2·A₁^{k−1}` (`Gdiag_le`). -/
-private lemma errbox_le (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
+lemma errbox_le (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
     (hD : 12 * k ^ 2 ≤ D₀ k) :
     (∑ u ∈ (kSieveIndex k R (W k)).filter (fun u => u m = 1),
         (∏ i ∈ Finset.univ.erase m, fTilde k R T (u i))

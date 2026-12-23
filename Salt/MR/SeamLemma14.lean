@@ -39,8 +39,9 @@ Three shape gaps sit between supply and demand; this file closes all three.
   binder **once**, at `T = X/h₁` (where the weight is `1`).  The seam row supplies ONE
   annulus height at a time, so the `∀T` form is unsuppliable while the single instance is
   free.  `lemma14_contour_of_Msup_at` is the additive variant taking exactly that instance;
-  its proof mirrors `lemma14_contour`'s and uses `Lemma14`'s five-way-split scaffolding
-  (`vdiffR`, `vSeg_split_five`, …), imported from `Salt.MR.Lemma14` (§3).
+  its proof mirrors `lemma14_contour`'s and reads `Lemma14`'s five-way-split scaffolding
+  (`vdiffR`, and `five_split_integral_bound`, which carries `vSeg_split_five`), imported from
+  `Salt.MR.Lemma14` (§3).
 
 ## The gates the junction adds (flagged, never silent)
 

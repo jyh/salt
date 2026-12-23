@@ -139,7 +139,7 @@ theorem qdiag_gap_gen (n : ℕ) (m : Fin (n + 1)) (y : (Fin (n + 1) → ℕ) →
   have hDpos : (0 : ℝ) < (D : ℝ) := by
     have h : (12 : ℝ) ≤ (D : ℝ) := by exact_mod_cast hD12
     linarith
-  have hPAS00 : 0 ≤ Salt.Maynard.phiAtomSum R W' := pas_nn R W'
+  have hPAS00 : 0 ≤ Salt.Maynard.phiAtomSum R W' := phiAtomSum_nonneg R W'
   set c₀ : ℝ := lemma53Const * ((n + 1 : ℕ) : ℝ) with hc₀def
   set κinv : ℝ := (W' : ℝ) / W'.totient with hκinvdef
   set X : ℝ := (W'.totient : ℝ) / W' * Real.log R with hXdef
@@ -309,7 +309,7 @@ theorem qdiag_bridge_gen_of (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fi
     simpa using (by exact_mod_cast Nat.totient_le W' : (W'.totient : ℝ) ≤ (W' : ℝ))
   have hY6nn : 0 ≤ Y6 := by
     rw [hY6def]
-    have := pas_nn R W'
+    have := phiAtomSum_nonneg R W'
     have : 0 ≤ (W'.totient : ℝ) / W' * Real.log R :=
       mul_nonneg (by positivity) (by linarith)
     positivity

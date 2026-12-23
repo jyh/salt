@@ -178,7 +178,7 @@ theorem hcount_Lval_rows (N₀ : ℕ) :
   have hxN6 : (4 * N₀) ^ 6 ≤ x := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hx
   have hx48 : (10 : ℝ) ^ 48 ≤ (x : ℝ) := by exact_mod_cast hx48N
   have hxpos : (0 : ℝ) < (x : ℝ) := lt_of_lt_of_le (by positivity) hx48
-  have hL96 : (96 : ℝ) ≤ Real.log (x : ℝ) := opf_log_ge_96 x hx48
+  have hL96 : (96 : ℝ) ≤ Real.log (x : ℝ) := log_ge_96 x hx48
   have hlog2 : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
   have hlogLval := logLval_op_ge hx48
   have hLval_ge := Lval_op_ge hx48

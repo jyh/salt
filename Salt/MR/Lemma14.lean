@@ -216,7 +216,7 @@ lemma vdiffR_eq {A : ℝ → ℂ} (hA : Continuous A) {X x h₁ h₂ : ℝ}
   rw [key h₁ hh1, key h₂ hh2]
 
 /-- The `x`-integrability of the squared weighted Perron difference (through `vdiffR`). -/
-private lemma uSlab_diff_sq_integrable {A : ℝ → ℂ} (hA : Continuous A) {X h₁ h₂ : ℝ}
+lemma uSlab_diff_sq_integrable {A : ℝ → ℂ} (hA : Continuous A) {X h₁ h₂ : ℝ}
     (hX : 0 < X) (hh1 : 0 < h₁) (hh2 : 0 < h₂) (T : ℝ) :
     IntervalIntegrable (fun x : ℝ =>
         ‖((1 / h₁ : ℝ) : ℂ) * uSlab A x h₁ T - ((1 / h₂ : ℝ) : ℂ) * uSlab A x h₂ T‖ ^ 2)
@@ -590,7 +590,7 @@ private lemma shortSum_norm_le (a : ℕ → ℂ) (s0 : Finset ℕ) (x h : ℝ) :
     (fun m _ _ => norm_nonneg _)
 
 /-- A bounded measurable real function is interval-integrable. -/
-private lemma bounded_measurable_intervalIntegrable {f : ℝ → ℝ} {C : ℝ} (p q : ℝ)
+lemma bounded_measurable_intervalIntegrable {f : ℝ → ℝ} {C : ℝ} (p q : ℝ)
     (hm : Measurable f) (hb : ∀ x, ‖f x‖ ≤ C) : IntervalIntegrable f volume p q :=
   ⟨MeasureTheory.Integrable.mono'
       (_root_.intervalIntegrable_const (μ := volume) (c := C) (a := p) (b := q)).1

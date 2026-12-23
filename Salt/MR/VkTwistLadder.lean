@@ -138,14 +138,6 @@ lemma vk_twist_block_le {σ t β : ℝ} {M x' : ℕ}
         mul_le_mul_of_nonneg_right hstep (by norm_num)
     _ = 1348 * (M : ℝ) ^ (-(Θ / 2)) := by ring
 
-/-- `((2^J)^{−Θ/2}) = (2^{−Θ/2})^J`. -/
-private lemma vk_pow2_rpow_eq (Θ : ℝ) (J : ℕ) :
-    ((2 ^ J : ℕ) : ℝ) ^ (-(Θ / 2)) = ((2 : ℝ) ^ (-(Θ / 2))) ^ J := by
-  rw [show ((2 ^ J : ℕ) : ℝ) = (2 : ℝ) ^ J from by push_cast; ring,
-    ← Real.rpow_natCast ((2 : ℝ) ^ (-(Θ / 2))) J, ← Real.rpow_natCast (2 : ℝ) J,
-    ← Real.rpow_mul (by norm_num), ← Real.rpow_mul (by norm_num)]
-  ring_nf
-
 /-- **The geometric dyadic ladder, summand-generic.**  Given the per-block bound
 `1348·M^{−Θ/2}` for every dyadic block inside `(1, N]`, the whole tail obeys
 `1348/(1 − 2^{−Θ/2})`.  The proof never inspects the summand — this is
@@ -190,7 +182,7 @@ private lemma vk_twist_ladder {g : ℕ → ℂ} {N : ℕ} {Θ : ℝ} (hΘ0 : 0 <
           have hY2M : Y ≤ 2 * 2 ^ J := by
             rw [show 2 * 2 ^ J = 2 ^ (J + 1) from by rw [pow_succ]; ring]; exact hY1
           have hb2 := hblock (2 ^ J) Y hmid hc hY2M hYN
-          rw [vk_pow2_rpow_eq Θ J, ← hrdef] at hb2
+          rw [pow2_rpow_eq Θ J, ← hrdef] at hb2
           calc _ ≤ 1348 * ∑ j ∈ Finset.range J, r ^ j + 1348 * r ^ J := add_le_add hb1 hb2
             _ = 1348 * ∑ j ∈ Finset.range (J + 1), r ^ j := by
                 rw [Finset.sum_range_succ]; ring
@@ -207,55 +199,6 @@ private lemma vk_twist_ladder {g : ℕ → ℂ} {N : ℕ} {Θ : ℝ} (hΘ0 : 0 <
     rw [hval, div_le_iff₀ h1r, inv_mul_cancel₀ (ne_of_gt h1r)]
     linarith [pow_nonneg hr0.le J]
   exact le_trans hmain (mul_le_mul_of_nonneg_left hgeom (by norm_num))
-
-/-- **The geometric tail, evaluated.**  `1348/(1 − 2^{−Θ/2}) ≤ 8·10⁶·(log t)^{3/4}(loglog t)²`
-(the twin of `OneLinePowGrowth`'s private `tail_geom_bound`, same constant). -/
-private lemma vk_twist_tail_geom {t : ℝ} (hL1 : 1 ≤ Real.log t)
-    (hℓ1 : 1 ≤ Real.log (Real.log t)) :
-    1348 * (1 - (2 : ℝ) ^ (-(vkTheta t / 2)))⁻¹
-      ≤ 8000000 * ((Real.log t) ^ ((3 : ℝ) / 4) * (Real.log (Real.log t)) ^ (2 : ℕ)) := by
-  set D : ℝ := (Real.log t) ^ ((3 : ℝ) / 4) * (Real.log (Real.log t)) ^ (2 : ℕ) with hDdef
-  have hLpow1 : (1 : ℝ) ≤ (Real.log t) ^ ((3 : ℝ) / 4) := Real.one_le_rpow hL1 (by norm_num)
-  have hℓpow1 : (1 : ℝ) ≤ (Real.log (Real.log t)) ^ (2 : ℕ) := one_le_pow₀ hℓ1
-  have hD1 : (1 : ℝ) ≤ D := by rw [hDdef]; nlinarith [hLpow1, hℓpow1]
-  have hDpos : (0 : ℝ) < D := by linarith
-  have hΘeq : vkTheta t = (1 / 1000) / D := by rw [hDdef, vkTheta]
-  set Θ : ℝ := vkTheta t with hΘdef
-  have hΘpos : 0 < Θ := by rw [hΘeq]; positivity
-  have hlog2pos : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
-  have hlog2gt : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
-  have hlog2le : Real.log 2 ≤ 1 := by
-    linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num)]
-  set x : ℝ := (Θ / 2) * Real.log 2 with hxdef
-  have hxpos : 0 < x := by rw [hxdef]; positivity
-  have hΘle : Θ ≤ 1 / 1000 := by
-    rw [hΘeq, div_le_iff₀ hDpos]; linarith only [hD1]
-  have hx1 : x ≤ 1 := by rw [hxdef]; nlinarith only [hΘpos, hlog2le, hΘle]
-  have hrx : (2 : ℝ) ^ (-(Θ / 2)) = Real.exp (-x) := by
-    have hlx : Real.log 2 * (-(Θ / 2)) = -x := by rw [hxdef]; ring
-    rw [Real.rpow_def_of_pos (by norm_num), hlx]
-  have hexpx : Real.exp (-x) ≤ 1 / (1 + x) := by
-    rw [Real.exp_neg, ← one_div]
-    exact one_div_le_one_div_of_le (by linarith) (by linarith [Real.add_one_le_exp x])
-  have h1xpos : (0 : ℝ) < 1 + x := by linarith
-  have h2 : (1 : ℝ) / (1 + x) ≤ 1 - x / 2 := by
-    rw [div_le_iff₀ h1xpos]; nlinarith only [hxpos, hx1]
-  have hden : x / 2 ≤ 1 - (2 : ℝ) ^ (-(Θ / 2)) := by rw [hrx]; linarith [hexpx, h2]
-  have hx2pos : (0 : ℝ) < x / 2 := by linarith
-  have hinv : (1 - (2 : ℝ) ^ (-(Θ / 2)))⁻¹ ≤ 2 / x := by
-    rw [← one_div]
-    calc (1 : ℝ) / (1 - (2 : ℝ) ^ (-(Θ / 2))) ≤ 1 / (x / 2) :=
-          one_div_le_one_div_of_le hx2pos hden
-      _ = 2 / x := by rw [one_div_div]
-  have hxval : x = Real.log 2 / (2000 * D) := by
-    rw [hxdef, hΘeq]; field_simp; ring
-  have h2overx : 2 / x ≤ 5772 * D := by
-    rw [hxval, div_div_eq_mul_div, div_le_iff₀ hlog2pos]
-    nlinarith only [hD1, hlog2gt, hlog2pos, hΘle, hΘpos]
-  calc 1348 * (1 - (2 : ℝ) ^ (-(Θ / 2)))⁻¹
-      ≤ 1348 * (2 / x) := mul_le_mul_of_nonneg_left hinv (by norm_num)
-    _ ≤ 1348 * (5772 * D) := mul_le_mul_of_nonneg_left h2overx (by norm_num)
-    _ ≤ 8000000 * D := by linarith only [hΘle, hΘpos, hD1]
 
 /-- **§1's EXIT — the twisted Dirichlet head bound.**  For `t ≥ exp(exp 100)`, `σ ≥ 1`,
 every twist `β` and every `N` with `N ≤ t² + 1`,
@@ -291,7 +234,7 @@ theorem vk_twist_head_le {σ t β : ℝ} {N : ℕ}
   have htail := vk_twist_ladder (g := fun n : ℕ =>
       eR (β * (n : ℝ)) * (n : ℂ) ^ (-((σ : ℂ) + (t : ℂ) * I)))
     (N := N) (Θ := vkTheta t) hΘpos hN1 hblock
-  have hgeom := vk_twist_tail_geom (t := t) hL1 hℓ1
+  have hgeom := tail_geom_bound (t := t) hL1 hℓ1
   have hins : Finset.Icc 1 N = insert 1 (Finset.Ioc 1 N) := by
     ext n; simp only [Finset.mem_Icc, Finset.mem_insert, Finset.mem_Ioc]; omega
   have h1notin : (1 : ℕ) ∉ Finset.Ioc 1 N := by simp

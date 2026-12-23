@@ -30,13 +30,13 @@ as the cross-integral
   `crossKer α β := ∫_t ‖P(s−β)‖·‖P(s+β)‖·‖hatKernel X h (c₀−α−β) (t−t₀)‖ dt`,
 
 so that `‖prop21RHS‖ ≤ (1/π)·∫₀^η∫₀^η supF α β · crossKer α β dβ dα`.  The kernel's
-Poisson weight is kept WITH the `P·P` (the `k4_cross_CS` pattern J2 re-runs on `crossKer`).
+Poisson weight is kept WITH the `P·P` (the `k4_cross_le_sqrt` pattern J2 re-runs on `crossKer`).
 
 ## The mixed-line residual (J2's ONE medium risk — socketed)
 
 `crossKer`'s two window legs sit on the DISTINCT lines `c₀−β`, `c₀+β`, and the kernel's
 Poisson weight (dominant branch of `hat_mellin_bound`) on a THIRD line `c₀−α−β`.  The
-landed diagonalization `dirichlet_plancherel`/`k4_cross_CS` is single-line (one `c` for
+landed diagonalization `dirichlet_plancherel`/`k4_cross_le_sqrt` is single-line (one `c` for
 both polynomials and the weight); the three-line cross-integral is a genuinely new
 Plancherel variant.  Per the campaign law ("STOP if a genuinely new Plancherel variant is
 needed"), the `crossKer → (x/y)^{2β}·min(L²,1/β²)` identification is carried as a NAMED
@@ -71,7 +71,7 @@ lemma prop21RHS_eq_jointIntegrand (g : ℕ → ℂ) (t₀ X h c₀ y η : ℝ) :
 Dirichlet polynomials `P(s−β)`, `P(s+β)` against the kernel norm at the shifted line
 `c₀−α−β`, `s = c₀+(t−t₀)·I`.  This is the object J1 separates out of `prop21RHS`'s
 integrand and J2 identifies (via the mixed-line Plancherel, socketed) with the
-`(x/y)^{2β}·min(L²,1/β²)` shape.  Poisson weight kept WITH `P·P` (the `k4_cross_CS`
+`(x/y)^{2β}·min(L²,1/β²)` shape.  Poisson weight kept WITH `P·P` (the `k4_cross_le_sqrt`
 pattern). -/
 def crossKer (g : ℕ → ℂ) (X h y c₀ t₀ α β : ℝ) : ℝ :=
   ∫ t : ℝ,
@@ -262,7 +262,7 @@ the per-`α` window cross-integral.  The `β`-integral of `supF·crossKer` is ma
 **mixed-line bridge** `hbridge` — the campaign's ONE flagged medium risk, socketed here:
 `crossKer`'s two window legs live on the distinct lines `c₀∓β` with the kernel Poisson
 weight on `c₀−α−β`, a THREE-line cross-integral the single-line `dirichlet_plancherel` /
-`k4_cross_CS` cannot diagonalize (a genuinely new Plancherel variant — STOP + socket, per
+`k4_cross_le_sqrt` cannot diagonalize (a genuinely new Plancherel variant — STOP + socket, per
 the campaign law).  The pretentious socket `hpret` (`Fbound σ ≤ e^{−M}·L`) is SupF's
 general-`g` distance split; since, `PretSupply.supF_pret_majorant_sigma` has another bound,
 `C·σ⁻¹·e^{−c(M−2·log(σL)−48)}` with `c ≤ 1/e`, which feeds `joint_sigma_integral` and not this
@@ -524,7 +524,7 @@ end Salt.MR
 
 Two route-independent building blocks for the confirmed CS+Lorentzian route to `hbridge`
 (`sigma_wiring`'s mixed-line residual): the pointwise Lorentzian comparison `lorentz_compare`
-(kernel leg) and the decoupled weighted Cauchy–Schwarz `mixed_weight_cs` (the `k4_cross_CS`
+(kernel leg) and the decoupled weighted Cauchy–Schwarz `mixed_weight_cs` (the `k4_cross_le_sqrt`
 Hölder-2-2 pattern with the weight peeled off the line, so the two window legs may sit on the
 DISTINCT lines `c₀∓β`).  Both land unconditionally.  The full discharge is NOT completed —
 see the residual record after `mixed_weight_cs` for the exact structural gap (append-only; the
@@ -557,7 +557,7 @@ theorem lorentz_compare {a b τ : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     le_div_iff₀ (by positivity : (0 : ℝ) < a ^ 2)]
   nlinarith [mul_nonneg (sq_nonneg τ) (sub_nonneg.mpr hab2)]
 
-/-- **S2 — the decoupled weighted Cauchy–Schwarz (`mixed_weight_cs`).**  The `k4_cross_CS`
+/-- **S2 — the decoupled weighted Cauchy–Schwarz (`mixed_weight_cs`).**  The `k4_cross_le_sqrt`
 Hölder-2-2 pattern with the weight `w` DECOUPLED from the line (so the two legs may live on
 distinct lines — the mixed-line content of `crossKer`): for `w ≥ 0` and nonneg `f, g` whose
 `√w`-scalings are `L²`,
@@ -566,7 +566,7 @@ distinct lines — the mixed-line content of `crossKer`): for `w ≥ 0` and nonn
 
 Setting `u = f·√w`, `v = g·√w` gives `u·v = f·g·w`, `u² = f²·w`, `v² = g²·w`, and the bound is
 `integral_mul_le_Lp_mul_Lq_of_nonneg` at the self-conjugate exponent `2`.  The `L²` sockets are
-supplied for the window legs by `k4Poly_sqInt` (with `w` the kernel's Poisson weight). -/
+supplied for the window legs by `k4Poly_sq_integrable` (with `w` the kernel's Poisson weight). -/
 theorem mixed_weight_cs {f g w : ℝ → ℝ}
     (hw : ∀ t, 0 ≤ w t) (hfnn : ∀ t, 0 ≤ f t) (hgnn : ∀ t, 0 ≤ g t)
     (hu : MemLp (fun t => f t * Real.sqrt (w t)) 2 volume)

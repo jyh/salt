@@ -31,7 +31,7 @@ the wave's declarations live here and `FlatDoorEpsFamily`'s capped rung is assem
 place.  Nothing here bears on twin primes (the frozen file's honest label, first line).
 -/
 
-open private uniformCap_arc uniformCap_shuffle spine_False_core_xi_sq_uniform from
+open private uniformCap_arc spine_False_core_xi_sq_uniform from
   Salt.MR.S16Uniform
 
 noncomputable section
@@ -646,7 +646,7 @@ theorem flat_head_uniform_xceil_eps (ε : ℚ) (hε0 : 0 < ε) (hε : ε ≤ 1 /
     exact hxi H' (le_trans hxiHlo hlo')
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact uniformCap_shuffle _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   -- ⟦THE SLOT⟧ `P R` from the door AT THE MINT and the tail AT THE MINT
   intro ρ _hρpos hρ hdoor
   refine hP Rf.toChowlaRegime hReps

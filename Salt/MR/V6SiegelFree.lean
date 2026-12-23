@@ -68,8 +68,8 @@ namespace Salt.Entropy.Chowla
 section
 open MeasureTheory ProbabilityTheory
 open scoped BigOperators
-open private flatCap_shuffle spine_False_core_xi_sq_flat from Salt.Entropy.Chowla.HloExportFlat
-/-- **⟦STANDOFF TWIN⟧** `log_chowla_two_budget_head_g_sq_count_hloCap_pinned_flat` (`Salt/Entropy/Chowla/HloExportFlat.lean:228`): its statement under the three standoff
+open private spine_False_core_xi_sq_flat from Salt.Entropy.Chowla.HloExportFlat
+/-- **⟦STANDOFF TWIN⟧** `log_chowla_two_budget_head_g_sq_count_hloCap_pinned_flat` (`Salt/Entropy/Chowla/HloExportFlat.lean:222`): its statement under the three standoff
 binders, its proof verbatim with `hreduce_holds_final_bounded` · `primeWindow_sum_inv_ge_bounded` replaced by their twins. -/
 theorem log_chowla_two_budget_head_g_sq_count_hloCap_pinned_flat_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) (A₀ : ℝ) (hA₀ : 26 ≤ A₀) :
@@ -135,7 +135,7 @@ theorem log_chowla_two_budget_head_g_sq_count_hloCap_pinned_flat_of_standoff {cS
     exact hxi H' (le_trans hxiHlo hlo')
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact flatCap_shuffle _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   intro ρ _hρpos hρ hdoor hfail
   obtain ⟨H, hlo, hhi, _hdvd, hMI⟩ := entropy_decrementFlat Rf
   have hH4 : 4000000 ≤ H := le_trans Rf.hHlo_floor hlo

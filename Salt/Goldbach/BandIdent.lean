@@ -23,8 +23,8 @@ aggregate (G-PDIAG) consumes.
 * `blockAlphaLow`, `blockAlphaSym`, `norm_blockAlphaLow_le_one`, `norm_blockAlphaSym_le_one`,
   `lowPairPred`, `symPairPred`, `bandP1Set`, `bandLargeSet` (Chen) — carrier-agnostic PUBLIC defs,
   REUSED (with the ambient `Ne`).
-* The private twin summand/pairTerm/uniqueness lemmas hit the PRIVATE WALL (fourth occurrence) and
-  are RESTATED locally.
+* The private twin summand/pairTerm lemmas hit the PRIVATE WALL (fourth occurrence) and are
+  RESTATED locally. The uniqueness kernel is the twin's public `prime_pair_unique` (PairBijection).
 * The pair bijections + cutoff identifications are `goldTripleSet`-tied and RE-DERIVED here, at the
   GENERAL cutoffs `(Tlo, Thi]` (the twin's hard-wired `(x/2+1, x]` generalized, per WindowSW), with
   the window supplied by an `hPwin`; the residue slot is a FREE `R₀` (G-PDIAG takes `crtClassG`).

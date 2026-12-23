@@ -274,7 +274,7 @@ the bare `ℓ`-datum shifted-center form `𝔻(ellLin g, costwist(t+t₀); e^{1/
 `𝔻(f, costwist t; X)²` form.  Per prime, `Re(1·conj(f·costwist(−t))) = Re(f·conj(costwist t))`
 via `conj (costwist t) = costwist (−t)` (`costwist_conj`) and `Re(conj z) = Re z`
 (`Complex.conj_re`). -/
-private lemma dist_triv_left_eq (f : ℕ → ℂ) (t X : ℝ) :
+lemma dist_triv_left_eq (f : ℕ → ℂ) (t X : ℝ) :
     pretDistSq (fun _ => 1) (fun n => f n * costwist (-t) n) X
       = pretDistSq f (costwist t) X := by
   unfold pretDistSq

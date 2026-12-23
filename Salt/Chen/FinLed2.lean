@@ -451,7 +451,7 @@ theorem logRatio_A2_topwindow_mem : ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →
   refine ⟨10 ^ 48, fun x hx => ?_⟩
   have hxR : (10 : ℝ) ^ 48 ≤ (x : ℝ) := by exact_mod_cast hx
   have hxpos : (0 : ℝ) < (x : ℝ) := lt_of_lt_of_le (by norm_num) hxR
-  have hL96 : (96 : ℝ) ≤ Real.log (x : ℝ) := opf_log_ge_96 x hxR
+  have hL96 : (96 : ℝ) ≤ Real.log (x : ℝ) := log_ge_96 x hxR
   obtain ⟨-, -, hz_le, hz_ge⟩ := opf_window_floor_bounds x hxR (γ := (1 : ℝ) / 8) (by norm_num)
   obtain ⟨-, hy6, hy_le, -⟩ := opf_window_floor_bounds x hxR (γ := (1 : ℝ) / 3) (by norm_num)
   -- expose the floors

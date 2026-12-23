@@ -349,14 +349,13 @@ end Salt.Entropy.Chowla
 
 namespace Salt.MR
 noncomputable section
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
 set_option exponentiation.threshold 4000
-/-- **⟦STANDOFF TWIN⟧** `flat_v7_generic_h_g12b` (`Salt/MR/StridePairReceiptG12b.lean:758`): its
+/-- **⟦STANDOFF TWIN⟧** `flat_v7_generic_h_g12b` (`Salt/MR/StridePairReceiptG12b.lean:757`): its
 statement under the three standoff binders, its proof verbatim with `s16_bandLaneWinLH_holdsU`
 replaced by its twin. -/
 theorem flat_v7_generic_h_g12b_of_standoff {cS : ℝ} (hcS : 0 < cS)
@@ -439,14 +438,13 @@ end Salt.MR
 
 namespace Salt.MR
 noncomputable section
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
 set_option exponentiation.threshold 4000
-/-- **⟦STANDOFF TWIN⟧** `flat_kswin_generic_h_g12b` (`Salt/MR/StridePairReceiptG12b.lean:665`): its
+/-- **⟦STANDOFF TWIN⟧** `flat_kswin_generic_h_g12b` (`Salt/MR/StridePairReceiptG12b.lean:664`): its
 statement under the three standoff binders, its proof verbatim with
 `s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_b9` replaced by its twin. -/
 theorem flat_kswin_generic_h_g12b_of_standoff {cS : ℝ} (hcS : 0 < cS)
@@ -545,14 +543,13 @@ end Salt.MR
 
 namespace Salt.MR
 noncomputable section
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
 set_option exponentiation.threshold 4000
-/-- **⟦STANDOFF TWIN⟧** `flat_chain_generic_h_g12b` (`Salt/MR/StridePairReceiptG12b.lean:931`): its
+/-- **⟦STANDOFF TWIN⟧** `flat_chain_generic_h_g12b` (`Salt/MR/StridePairReceiptG12b.lean:930`): its
 statement under the three standoff binders, its proof verbatim with `flat_v7_generic_h_g12b` ·
 `flat_kswin_generic_h_g12b` replaced by their twins. -/
 theorem flat_chain_generic_h_g12b_of_standoff {cS : ℝ} (hcS : 0 < cS)
@@ -572,7 +569,6 @@ end Salt.MR
 
 namespace Salt.MR
 noncomputable section
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 open scoped BigOperators
@@ -580,7 +576,7 @@ open MeasureTheory
 open Salt.Entropy.Chowla
 set_option exponentiation.threshold 4000
 /-- **⟦STANDOFF TWIN⟧** `mrtUniformityXiL2Set_holds_flat_floor_g12b`
-(`Salt/MR/StridePairReceiptG12b.lean:947`): its statement under the three standoff binders, its
+(`Salt/MR/StridePairReceiptG12b.lean:946`): its statement under the three standoff binders, its
 proof verbatim with `flat_chain_generic_h_g12b` replaced by its twin. -/
 theorem mrtUniformityXiL2Set_holds_flat_floor_g12b_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) (h : ℕ) (hh : 0 < h)
@@ -626,7 +622,6 @@ end Salt.MR
 
 namespace Salt.MR
 noncomputable section
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 open scoped BigOperators
@@ -634,7 +629,7 @@ open MeasureTheory
 open Salt.Entropy.Chowla
 set_option exponentiation.threshold 4000
 /-- **⟦STANDOFF TWIN⟧** `mrtUniformityXiL2AffSet_holds_flat_floor_g12b`
-(`Salt/MR/StridePairReceiptG12b.lean:991`): its statement under the three standoff binders, its
+(`Salt/MR/StridePairReceiptG12b.lean:990`): its statement under the three standoff binders, its
 proof verbatim with `mrtUniformityXiL2Set_holds_flat_floor_g12b` replaced by its twin. -/
 theorem mrtUniformityXiL2AffSet_holds_flat_floor_g12b_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) (a b h : ℕ) (ha : 0 < a) (hh : 0 < h)
@@ -667,7 +662,6 @@ end Salt.MR
 
 namespace Salt.MR
 noncomputable section
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 open scoped BigOperators
@@ -675,7 +669,7 @@ open MeasureTheory
 open Salt.Entropy.Chowla
 set_option exponentiation.threshold 4000
 /-- **⟦STANDOFF TWIN⟧** `mrtUniformityXiL2AffW_holds_flat_stride_g12b`
-(`Salt/MR/StridePairReceiptG12b.lean:1026`): its statement under the three standoff binders, its
+(`Salt/MR/StridePairReceiptG12b.lean:1025`): its statement under the three standoff binders, its
 proof verbatim with `mrtUniformityXiL2AffSet_holds_flat_floor_g12b` replaced by its twin. -/
 theorem mrtUniformityXiL2AffW_holds_flat_stride_g12b_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) (a b h : ℕ) (ha : 0 < a) (hh : 0 < h)

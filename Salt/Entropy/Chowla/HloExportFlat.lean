@@ -46,15 +46,9 @@ namespace Salt.Entropy.Chowla
 
 /-! ### §1 — the two re-stated `private` helpers -/
 
-/-- The `max`-lattice shuffle (`HloExport.hloCap_shuffle`, re-stated: `private`
-blocks the citation).  Here `a = flatDesignFloor A`. -/
-private lemma flatCap_shuffle (a b c d e : ℕ) :
-    max a (max (max b (max d e)) c) ≤ max (max a (max b c)) (max d e) := by
-  omega
-
 /-- **The `L²` spine contradiction core, flat-file twin**
 (`spine_False_core_xi_sq_flat`) — `HloExport.spine_False_core_xi_sq_cap`
-(itself `SpineFinal.lean:1117`'s `private` core) VERBATIM under a fresh name.
+(itself `SpineFinal.lean:1106`'s `private` core) VERBATIM under a fresh name.
 The core takes `κ` as an EXPLICIT ARGUMENT, so it is threshold-agnostic: the flat
 head fires it at `κ = H/(A·log H)` exactly as the landed head fires it at
 `κ = H/(log H·logloglog H)`.  Nothing in the body reads the threshold. -/
@@ -288,7 +282,7 @@ theorem log_chowla_two_budget_head_g_sq_count_hloCap_pinned_flat (A₀ : ℝ) (h
     exact hxi H' (le_trans hxiHlo hlo')
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact flatCap_shuffle _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   intro ρ _hρpos hρ hdoor hfail
   obtain ⟨H, hlo, hhi, _hdvd, hMI⟩ := entropy_decrementFlat Rf
   have hH4 : 4000000 ≤ H := le_trans Rf.hHlo_floor hlo

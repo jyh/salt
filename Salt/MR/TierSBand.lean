@@ -15,8 +15,7 @@ import Salt.MR.RegimeScaleReads
 import Salt.MR.DesignEightArms
 
 -- Needed to transcribe B1/B2/H0/hop1's proofs, the same private names
--- `StridePairReceiptG12b.lean:34-36` opens for the identical purpose.
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
+-- `StridePairReceiptG12b.lean:34-35` opens for the identical purpose.
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 
@@ -94,11 +93,11 @@ def xTightCeil (ε : ℚ) (Hhi : ℕ) : ℝ :=
     + 2 * Real.log (((4 ^ ⌊ε ^ 2 * (Hhi : ℚ)⌋₊ : ℕ) : ℝ) + 1)
 
 /-- **⟦S-1⟧ THE TIGHT CEILING WITH THE ARM'S SLACK** — what survives hop 3's rider inflation
-(`StridePairReceiptG12b.lean:588`, `g ↦ s15ArmH h δ₀ ρ + g`): `log (a · s15ArmH …) ≤ 9 + log ω +
+(`StridePairReceiptG12b.lean:587`, `g ↦ s15ArmH h δ₀ ρ + g`): `log (a · s15ArmH …) ≤ 9 + log ω +
 log h + H₊/10²⁰` (`s15ArmH_log_le_g12b`) with `log ω ≤ xTightCeil ε H₊` (the (i-ω) export) and
 `log h ≤ 9`, plus `log 2` for the sum's larger summand.  The shift's cost is the second `9` in the
 `18`, so the definition takes NO shift argument: at C1 the operative shift is `h`, at C2 and the
-crown it is `a·h` (`StridePairReceiptG12b.lean:1014`); both are covered by `log (·) ≤ 9`. -/
+crown it is `a·h` (`StridePairReceiptG12b.lean:1013`); both are covered by `log (·) ≤ 9`. -/
 def xTightCeilArm (ε : ℚ) (Hhi : ℕ) : ℝ :=
   xTightCeil ε Hhi + 18 + Real.log 2 + ((Hhi : ℕ) : ℝ) / 10 ^ 20
 
@@ -657,7 +656,7 @@ theorem chowlaRegimeFlat_exists_param_head_xceil_mul_b9_tight (a : ℕ) (ha : 1 
 /-! ## §4 — the head, the five hops, the chain (each: the `_g12b` source's binders, the band forms)
 -/
 
-/-- **⟦S-1 H0⟧** `flat_door_head_xceil_h_g12b` (`:841`) at the band head form: the builder B2
+/-- **⟦S-1 H0⟧** `flat_door_head_xceil_h_g12b` (`:840`) at the band head form: the builder B2
 supplies
 the tight conjunct; for each `x'` in the band the receipt at `regimeEnlargeX R hx'` is the door at
 `regimeEnlargeX R hx'` plus the count (which reads `Hlo`, `Hhi`, `eps` only) and the pin. -/
@@ -728,7 +727,7 @@ theorem flat_door_head_xceil_h_g12b_band (h : ℕ) (hh : 0 < h) (_hh9 : Real.log
     hRωtight, hRxtight, hcountR, fun _ => hRwid, ?_, ?_⟩
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact flatCapH_shuffle _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   · -- ⟦THE DOOR, HANDED OUT INSTEAD OF SPENT⟧ at every `x'` in the band, with the pin and the
     -- count beside it — both `rfl`-transported through `regimeEnlargeX` (it reads no field but
     -- `Hlo`, `Hhi`, `eps`)
@@ -739,7 +738,7 @@ theorem flat_door_head_xceil_h_g12b_band (h : ℕ) (hh : 0 < h) (_hh9 : Real.log
     · simp only [regimeEnlargeX_Hlo, regimeEnlargeX_Hhi, regimeEnlargeX_eps]
       exact hcountR
 
-/-- **⟦S-1 H0→H1⟧** `flat_roadExit_generic_h_g12b` (`:326`) at the band forms. -/
+/-- **⟦S-1 H0→H1⟧** `flat_roadExit_generic_h_g12b` (`:325`) at the band forms. -/
 theorem flat_roadExit_generic_h_g12b_band (h : ℕ) (hh : 0 < h) (_hh9 : Real.log (h : ℝ) ≤ 9)
     (Xi : XiFamily)
     (harcXi : ∀ eps : ℚ, 0 < eps → ∃ H₀ : ℕ, ∀ H : ℕ, ∀ [NeZero H], H₀ ≤ H →
@@ -769,7 +768,7 @@ theorem flat_roadExit_generic_h_g12b_band (h : ℕ) (hh : 0 < h) (_hh9 : Real.lo
   intro H _ hlo hhi
   exact le_trans (hdoor H hlo hhi) hbudget
 
-/-- **⟦S-1 H1→H2⟧** `flat_capstone_generic_h_g12b` (`:357`) at the band forms. -/
+/-- **⟦S-1 H1→H2⟧** `flat_capstone_generic_h_g12b` (`:356`) at the band forms. -/
 theorem flat_capstone_generic_h_g12b_band (h : ℕ) (hh : 0 < h) (hh9 : Real.log (h : ℝ) ≤ 9)
     (Awin : ℝ) (hband : S16BandLaneCBoundedLH_winU h Awin) (P : ChowlaRegime → Prop)
     (hroad : FlatRoadExitFormHG_g12b_band h P) :
@@ -893,7 +892,7 @@ theorem flat_capstone_generic_h_g12b_band (h : ℕ) (hh : 0 < h) (hh9 : Real.log
   · -- ⟦gate 10b⟧ the budget line: the share table sums to `δ₀` exactly
     linarith [hend, show 2 * Kc * (δ₀ / (8 * Kc)) = δ₀ / 4 by field_simp; ring]
 
-/-- **⟦S-1 H2→H3⟧** `flat_conditional_generic_h_g12b` (`:486`) at the band forms. -/
+/-- **⟦S-1 H2→H3⟧** `flat_conditional_generic_h_g12b` (`:485`) at the band forms. -/
 theorem flat_conditional_generic_h_g12b_band (h : ℕ) (hh : 0 < h) (hh9 : Real.log (h : ℝ) ≤ 9)
     (Awin : ℝ) (_hband : S16BandLaneCBoundedLH_winU h Awin) (P : ChowlaRegime → Prop)
     (hcap : FlatCapstoneFormHG_g12b_band h Awin P) :
@@ -1123,7 +1122,7 @@ theorem flat_conditional_generic_h_g12b_band (h : ℕ) (hh : 0 < h) (hh9 : Real.
         s15_block_at_socketH_L_gk_b9 K hh hh9 hb (hHreg H hb.1 hb.2.1) hsel.blk))
     harith
 
-/-- **⟦S-1 H3→H4⟧** `flat_kswin_generic_h_g12b` (`:665`) at the band forms. -/
+/-- **⟦S-1 H3→H4⟧** `flat_kswin_generic_h_g12b` (`:664`) at the band forms. -/
 theorem flat_kswin_generic_h_g12b_band (h : ℕ) (hh : 0 < h) (hh9 : Real.log (h : ℝ) ≤ 9)
     (Awin : ℝ) (_hband : S16BandLaneCBoundedLH_winU h Awin) (P : ChowlaRegime → Prop)
     (hcond : FlatConditionalFormHG_g12b_band h Awin P) :
@@ -1215,7 +1214,7 @@ theorem flat_kswin_generic_h_g12b_band (h : ℕ) (hh : 0 < h) (hh9 : Real.log (h
         linarith)
       hblk hcof hcapsc)
 
-/-- **⟦S-1 H4→H5⟧** `flat_v7_generic_h_g12b` (`:758`) at the band forms.  The two suppliers it fires
+/-- **⟦S-1 H4→H5⟧** `flat_v7_generic_h_g12b` (`:757`) at the band forms.  The two suppliers it fires
 at `R` — `cofkR_cofactorSupply_L_gk_rated_h_b9` and `s16_baseScaleCap96_LH_at_klevF_b9 … hxceil
 hwin` —
 are fired at `regimeEnlargeX R hx'`, the second reading its ceiling FROM THE BAND HYPOTHESIS. -/
@@ -1301,7 +1300,7 @@ theorem flat_v7_generic_h_g12b_band (h : ℕ) (hh : 0 < h) (hh9 : Real.log (h : 
     (s16_baseScaleCap96_LH_at_klevF_b9 (R := regimeEnlargeX R hx') hh hh9 hA26
       (flatDoorM_one_le hA26) heps500 hxceil hwin)
 
-/-- **⟦S-1 CHAIN⟧** `flat_chain_generic_h_g12b` (`:931`) at the band forms. -/
+/-- **⟦S-1 CHAIN⟧** `flat_chain_generic_h_g12b` (`:930`) at the band forms. -/
 theorem flat_chain_generic_h_g12b_band (h : ℕ) (hh : 0 < h) (hh9 : Real.log (h : ℝ) ≤ 9)
     (Xi : XiFamily)
     (harcXi : ∀ eps : ℚ, 0 < eps → ∃ H₀ : ℕ, ∀ H : ℕ, ∀ [NeZero H], H₀ ≤ H →
@@ -1316,7 +1315,7 @@ theorem flat_chain_generic_h_g12b_band (h : ℕ) (hh : 0 < h) (hh9 : Real.log (h
 
 /-! ## §5 — the crown side: the receipt at every scale of the band -/
 
-/-- **⟦S-1 C1⟧** `mrtUniformityXiL2Set_holds_flat_floor_g12b` (`:947`) at the band chain: ONE
+/-- **⟦S-1 C1⟧** `mrtUniformityXiL2Set_holds_flat_floor_g12b` (`:946`) at the band chain: ONE
 regime
 `R` whose door holds at EVERY `x'` in the band, with the tight ceiling on `R.x` exported. -/
 theorem mrtUniformityXiL2Set_holds_flat_floor_g12b_band (h : ℕ) (hh : 0 < h)
@@ -1371,7 +1370,7 @@ theorem mrtUniformityXiL2Set_holds_flat_floor_g12b_band (h : ℕ) (hh : 0 < h)
   obtain ⟨-, -, ρ, hρpos, hρle, hdoor⟩ := hPband x' hx' hdvd hlogx'
   exact ⟨ρ, hρpos, hρle, hdoor⟩
 
-/-- **⟦S-1 C2⟧** `mrtUniformityXiL2AffSet_holds_flat_floor_g12b` (`:991`) at the band: C1 at the
+/-- **⟦S-1 C2⟧** `mrtUniformityXiL2AffSet_holds_flat_floor_g12b` (`:990`) at the band: C1 at the
 affine set `bigXiAffD a b h`, `k = a·h`. -/
 theorem mrtUniformityXiL2AffSet_holds_flat_floor_g12b_band (a b h : ℕ) (ha : 0 < a) (hh : 0 < h)
     (hah9 : Real.log ((a * h : ℕ) : ℝ) ≤ 9) (A₀ : ℝ) :
@@ -1406,7 +1405,7 @@ theorem mrtUniformityXiL2AffSet_holds_flat_floor_g12b_band (a b h : ℕ) (ha : 0
   refine le_trans ?_ (hcard H hH)
   exact_mod_cast bigXiAffD_card_le a b h _ H
 
-/-- **⟦S-1 CROWN⟧** `mrtUniformityXiL2AffW_holds_flat_stride_g12b` (`:1026`) at the band, stated
+/-- **⟦S-1 CROWN⟧** `mrtUniformityXiL2AffW_holds_flat_stride_g12b` (`:1025`) at the band, stated
 over
 the AFFINE scale `y = x'/a`: the band's BOTTOM `x₀` carries the tight ceiling WITH THE ARM'S
 SLACK (hop 3's inflation; at the crown's own `g ≡ 0` the MAX collapses), the width the bare one,

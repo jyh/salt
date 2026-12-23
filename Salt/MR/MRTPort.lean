@@ -169,7 +169,7 @@ family member's non-uniformity was generalised to the family, and
 * `chi_floor_all_unconditional_twisted` (`Salt/MR/ChiLLower.lean:718-726`) really does
   carry `((2 * orderOf χ : ℕ) : ℝ) ^ 2` in a denominator and subtract `primeDivSum q X`
   — that half was true, and is why it cannot feed this lemma.
-* But `capFreeFloor_all_chi_vt` (`Salt/MR/VkMidSharp.lean:442`) binds `∃ K` **outside**
+* But `capFreeFloor_all_chi_vt` (`Salt/MR/VkMidSharp.lean:434`) binds `∃ K` **outside**
   `∀ (q) [NeZero q] (χ) (X)`, so its floor value is uniform in `q` and `χ`; and
   `CapFreeFloor` (`Salt/MR/CapFreeArm.lean:111-113`) is stated over the box `|v| ≤ X`,
   which is this lemma's `|t| ≤ X`.  The two objects meet definitionally, by
@@ -177,7 +177,7 @@ family member's non-uniformity was generalised to the family, and
   `pretDistSq_lam_eq_lamCoeff`.
 
 ⛔ **THE RESIDUAL, STATED SO IT IS NOT MISTAKEN FOR CLOSURE.**  That floor is gated by a
-**per-`q` threshold hypothesis** (`VkMidSharp.lean:445-450`), which this lemma's `∀ q ≤ Q`
+**per-`q` threshold hypothesis** (`VkMidSharp.lean:437-442`), which this lemma's `∀ q ≤ Q`
 needs discharged at *every* `q`.  A `q ≤ Q`-shaped discharge of it was **NOT FOUND UNDER
 THREE ARMS**; the nearest landed instrument, `pieceFloor_vt_threshold_of_loglog`
 (`Salt/MR/RbdSupply.lean:492`), does exactly this job but at the arc-denominator cap
@@ -336,7 +336,7 @@ The chain, all three links landed:
 ⛔ **SCOPE.**  `mrtQuality_lower_of_capFreeFloor` turns a cap-free datum floor, its hypothesis
 `hfloor`, into a `mrtQuality` floor: the *shape* of design-block gap G1.  At every FIXED `Q`, for
 `X` past a threshold that depends on `Q`, `capFreeFloor_lamChi_eventually` supplies `hfloor` from
-`capFreeFloor_all_chi_vt` (`Salt/MR/VkMidSharp.lean:442`), and `mrtQuality_lamCoeff_ge` is the
+`capFreeFloor_all_chi_vt` (`Salt/MR/VkMidSharp.lean:434`), and `mrtQuality_lamCoeff_ge` is the
 composition.  For a `Q` that grows with `X`, `hfloor` still costs a bound on that threshold in
 terms of `Q`, and this file has none.
 -/

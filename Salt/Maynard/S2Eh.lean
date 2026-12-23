@@ -89,12 +89,6 @@ noncomputable def Qdiag_m (k R : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ) 
       lam k R (W k) y d * lam k R (W k) y e
         / ∏ i, (Nat.totient (Nat.lcm (d i) (e i)) : ℝ)
 
-/-- `lcm a b ∣ c ↔ a ∣ c ∧ b ∣ c` for naturals (reproved locally; the S1Bound
-copy is private). -/
-private theorem nat_lcm_dvd_iff' (a b c : ℕ) : Nat.lcm a b ∣ c ↔ a ∣ c ∧ b ∣ c :=
-  ⟨fun h => ⟨(Nat.dvd_lcm_left a b).trans h, (Nat.dvd_lcm_right a b).trans h⟩,
-    fun ⟨h1, h2⟩ => Nat.lcm_dvd h1 h2⟩
-
 /-! ## Step 1 — expand `S₂^(m)` into the `(d,e)` double sum -/
 
 /-- **Step 1.** Genuine square-expansion of `weightSq` with the prime indicator
@@ -153,10 +147,10 @@ theorem S2m_eq_sum_dd (k K₀ N R ν₀ : ℕ) (m : Fin k) (y : (Fin k → ℕ) 
     intro n _
     constructor
     · rintro ⟨hmod, hp, hd', he'⟩
-      exact ⟨hmod, hp, fun i => (nat_lcm_dvd_iff' _ _ _).mpr ⟨hd' i, he' i⟩⟩
+      exact ⟨hmod, hp, fun i => (nat_lcm_dvd_iff _ _ _).mpr ⟨hd' i, he' i⟩⟩
     · rintro ⟨hmod, hp, hlcm⟩
-      refine ⟨hmod, hp, fun i => ((nat_lcm_dvd_iff' _ _ _).mp (hlcm i)).1,
-        fun i => ((nat_lcm_dvd_iff' _ _ _).mp (hlcm i)).2⟩
+      refine ⟨hmod, hp, fun i => ((nat_lcm_dvd_iff _ _ _).mp (hlcm i)).1,
+        fun i => ((nat_lcm_dvd_iff _ _ _).mp (hlcm i)).2⟩
   rw [hcard, nsmul_eq_mul]
   ring
 
@@ -747,10 +741,10 @@ theorem S2mW_eq_sum_dd (k K₀ N R ν₀ W' : ℕ) (m : Fin k) (y : (Fin k → �
     intro n _
     constructor
     · rintro ⟨hmod, hp, hd', he'⟩
-      exact ⟨hmod, hp, fun i => (nat_lcm_dvd_iff' _ _ _).mpr ⟨hd' i, he' i⟩⟩
+      exact ⟨hmod, hp, fun i => (nat_lcm_dvd_iff _ _ _).mpr ⟨hd' i, he' i⟩⟩
     · rintro ⟨hmod, hp, hlcm⟩
-      refine ⟨hmod, hp, fun i => ((nat_lcm_dvd_iff' _ _ _).mp (hlcm i)).1,
-        fun i => ((nat_lcm_dvd_iff' _ _ _).mp (hlcm i)).2⟩
+      refine ⟨hmod, hp, fun i => ((nat_lcm_dvd_iff _ _ _).mp (hlcm i)).1,
+        fun i => ((nat_lcm_dvd_iff _ _ _).mp (hlcm i)).2⟩
   rw [hcard, nsmul_eq_mul]
   ring
 

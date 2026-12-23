@@ -22,10 +22,11 @@ the a=0 crude atom `Salt.Maynard.phiAtomSum z W'` instead of an opaque
 `∃ c, ...` constant. No `∃` appears anywhere; every coefficient is a literal
 (`1`, `2`, `4/D`).
 
-The Euler tail bound, the box and `h/φ` facts and `gMult_mul_coprime` are read
-from `BudgetMomentG.lean`. The rest of the shared machinery (log/reindex facts,
-the `1/g` divisor expansion) is `private` to its own files, so it is
-re-derived here verbatim.
+The Euler tail bound, the box and `h/φ` facts, `gMult_mul_coprime` and the `1/g`
+divisor expansion (`inv_gMult_expand`) are read from `BudgetMomentG.lean`, the
+reindex facts (`reindex_coprime`, `totient_reindex`) from `W3Prep.lean`, and the
+log facts (`log_nat_nonneg`, `log_nat_mono_le`) from `MarkedPrime.lean`, all public
+there.
 -/
 
 open Finset
@@ -41,7 +42,7 @@ open Salt.Maynard
 `inv_gMult_expand` in `Salt.Twelve.BudgetMomentG`) -/
 
 /-- `phiAtomSum` is nonnegative (a sum of nonnegative terms). -/
-private lemma phiAtomSum_nonneg (z W' : ℕ) : 0 ≤ Salt.Maynard.phiAtomSum z W' := by
+lemma phiAtomSum_nonneg (z W' : ℕ) : 0 ≤ Salt.Maynard.phiAtomSum z W' := by
   unfold Salt.Maynard.phiAtomSum
   exact Finset.sum_nonneg fun r _ => by positivity
 

@@ -1,7 +1,7 @@
 # Blueprint: bounded gaps between primes, conditional on level of distribution
 
 > **Note (2026-12-21):** This track is closed and merged on `main`:
-> `Salt.Maynard.bounded_gaps_from_eh_complete` (`Salt/Maynard/Complete.lean:1434`; type
+> `Salt.Maynard.bounded_gaps_from_eh_complete` (`Salt/Maynard/Complete.lean:1272`; type
 > `BoundedGapsFromEH`, i.e. `EH (1/2) → ∃ C, ∀ N, ...`, outer hypotheses: none),
 > `Salt.Maynard.bounded_gaps_from_level` (`Salt/Maynard/LevelConsume.lean:654`; type
 > `HasLevel (1 / 2) → ∃ C, ∀ N, ...`, outer hypotheses: none), and unconditionally

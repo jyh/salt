@@ -143,8 +143,7 @@ noncomputable section
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
-open private flatCapH_shuffle_x from Salt.MR.S16ComposeLH
-/-- **⟦STANDOFF TWIN⟧** `flat_head_uniform_xceil_h` (`Salt/MR/S16ComposeLH.lean:1445`): its
+/-- **⟦STANDOFF TWIN⟧** `flat_head_uniform_xceil_h` (`Salt/MR/S16ComposeLH.lean:1440`): its
 statement under the three standoff binders, its proof verbatim with `hreduce_holds_final_h_bounded`
 · `primeWindow_sum_inv_ge_bounded` replaced by their twins. -/
 theorem flat_head_uniform_xceil_h_of_standoff {cS : ℝ} (hcS : 0 < cS)
@@ -261,7 +260,7 @@ theorem flat_head_uniform_xceil_h_of_standoff {cS : ℝ} (hcS : 0 < cS)
     exact hxi H' (le_trans hxiHlo hlo')
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact flatCapH_shuffle_x _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   intro ρ _hρpos hρ hdoor hfail
   obtain ⟨H, hlo, hhi, _hdvd, hMI⟩ := entropy_decrementFlat Rf
   have hH4 : 4000000 ≤ H := le_trans Rf.hHlo_floor hlo
@@ -305,7 +304,7 @@ open MeasureTheory
 open Salt.Entropy.Chowla
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 /-- **⟦STANDOFF TWIN⟧** `m4_second_road_L2_H_gk_flatRoot_L_exit_uniform_xceil_khoist`
-(`Salt/MR/S16ComposeLH.lean:1601`): its statement under the three standoff binders, its proof
+(`Salt/MR/S16ComposeLH.lean:1596`): its statement under the three standoff binders, its proof
 verbatim with `flat_head_uniform_xceil_h` replaced by its twin. -/
 theorem m4_second_road_L2_H_gk_flatRoot_L_exit_uniform_xceil_khoist_of_standoff {cS : ℝ}
     (hcS : 0 < cS)
@@ -370,7 +369,7 @@ open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
 /-- **⟦STANDOFF TWIN⟧** `flat_capstone_uniform_win_xceil_kwide_khoist_h`
-(`Salt/MR/S16ComposeLH.lean:1660`): its statement under the three standoff binders, its proof
+(`Salt/MR/S16ComposeLH.lean:1655`): its statement under the three standoff binders, its proof
 verbatim with `m4_second_road_L2_H_gk_flatRoot_L_exit_uniform_xceil_khoist` replaced by its twin. -/
 theorem flat_capstone_uniform_win_xceil_kwide_khoist_h_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) (h : ℕ) (hh : 0 < h)
@@ -595,7 +594,7 @@ open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
 /-- **⟦STANDOFF TWIN⟧** `flat_conditional_uniform_win_xceil_kwide_khoist_h`
-(`Salt/MR/S16ComposeLH.lean:1888`): its statement under the three standoff binders, its proof
+(`Salt/MR/S16ComposeLH.lean:1883`): its statement under the three standoff binders, its proof
 verbatim with `flat_capstone_uniform_win_xceil_kwide_khoist_h` replaced by its twin. -/
 theorem flat_conditional_uniform_win_xceil_kwide_khoist_h_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) (h : ℕ) (hh : 0 < h)
@@ -758,7 +757,7 @@ open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
 /-- **⟦STANDOFF TWIN⟧** `m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_b9`
-(`Salt/MR/S16ComposeLH.lean:2762`): its statement under the three standoff binders, its proof
+(`Salt/MR/S16ComposeLH.lean:2757`): its statement under the three standoff binders, its proof
 verbatim with `m4_rowChi_capstone_perBlock_bounded_cs` replaced by its twin. -/
 theorem m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_b9_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) {h : ℕ} (_hh : 0 < h)
@@ -828,7 +827,7 @@ open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
 /-- **⟦STANDOFF TWIN⟧** `m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_b9`
-(`Salt/MR/S16ComposeLH.lean:2827`): its statement under the three standoff binders, its proof
+(`Salt/MR/S16ComposeLH.lean:2822`): its statement under the three standoff binders, its proof
 verbatim with `m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_b9` replaced by its twin. -/
 theorem m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_b9_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) {h : ℕ} (hh : 0 < h)
@@ -886,7 +885,7 @@ open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
 /-- **⟦STANDOFF TWIN⟧** `s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_b9`
-(`Salt/MR/S16ComposeLH.lean:3160`): its statement under the three standoff binders, its proof
+(`Salt/MR/S16ComposeLH.lean:3155`): its statement under the three standoff binders, its proof
 verbatim with `m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_b9` replaced by its twin. -/
 theorem s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_b9_of_standoff {cS : ℝ}
     (hcS : 0 < cS)
@@ -929,7 +928,7 @@ open MeasureTheory
 open Salt.Entropy.Chowla
 /-- **⟦STANDOFF TWIN⟧**
 `logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_kswin_h`
-(`Salt/MR/S16ComposeLH.lean:3218`): its statement under the three standoff binders, its proof
+(`Salt/MR/S16ComposeLH.lean:3213`): its statement under the three standoff binders, its proof
 verbatim with `flat_conditional_uniform_win_xceil_kwide_khoist_h` ·
 `s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_b9` replaced by their twins. -/
 theorem logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_kswin_h_of_standoff

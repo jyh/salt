@@ -477,7 +477,7 @@ theorem band_price_rows_at_op :
   -- the scale facts (`ChenFinal` scaffold)
   obtain ⟨hLlo, hLub⟩ := xm_log_bounds hx2 hXMlo hXMhi
   obtain ⟨hsqrtlo, -⟩ := xm_sqrt_bounds hXMlo hXMhi
-  have hL96 : (96 : ℝ) ≤ Real.log x := opf_log_ge_96 x hxR
+  have hL96 : (96 : ℝ) ≤ Real.log x := log_ge_96 x hxR
   set L : ℝ := Real.log ((X : ℝ) * (M : ℝ)) with hLdef
   have hLnn : (0 : ℝ) ≤ L := by rw [hLdef]; linarith
   have hLlub : L ≤ Real.log x + 3 := by rw [hLdef]; linarith
@@ -633,7 +633,7 @@ theorem low_rows_at_op (z y Ps Q a : ℕ) (hQ1 : 1 ≤ Q) (hPspos : 0 < Ps)
   rw [← hXdef] at hXMlo hXMhi
   obtain ⟨hLlo, hLub⟩ := boundary_log_bounds hx2 hi
   rw [← hXdef] at hLlo hLub
-  have hL96 : (96 : ℝ) ≤ Real.log x := opf_log_ge_96 x hxR
+  have hL96 : (96 : ℝ) ≤ Real.log x := log_ge_96 x hxR
   have hL2 : 2 ≤ Real.log ((X : ℝ) * (pieceM k : ℝ)) := by linarith [hLlo]
   -- M-floor `x^{1/3}/8 ≤ pieceM k`
   have hMlo : (x : ℝ) ^ ((1 : ℝ) / 3) / 8 ≤ (pieceM k : ℝ) := by
@@ -743,7 +743,7 @@ theorem sym_rows_at_op (z y Ps Q a : ℕ) (hQ1 : 1 ≤ Q) (hPspos : 0 < Ps)
   rw [← hXdef] at hXMlo hXMhi
   obtain ⟨hLlo, hLub⟩ := boundary_log_bounds hx2 hi
   rw [← hXdef] at hLlo hLub
-  have hL96 : (96 : ℝ) ≤ Real.log x := opf_log_ge_96 x hxR
+  have hL96 : (96 : ℝ) ≤ Real.log x := log_ge_96 x hxR
   have hL2 : 2 ≤ Real.log ((X : ℝ) * (pieceM k : ℝ)) := by linarith [hLlo]
   have hMlo : (x : ℝ) ^ ((1 : ℝ) / 3) / 8 ≤ (pieceM k : ℝ) := by
     have h2kM : ((2 ^ k : ℕ) : ℝ) ≤ (pieceM k : ℝ) := by exact_mod_cast two_pow_le_pieceM k

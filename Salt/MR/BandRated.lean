@@ -300,9 +300,9 @@ theorem chi_floor_band_realclass_rated :
 
 /-! ## §6 — step (iii)a: the floor in the consumer's shape, `(1/4)·loglog X − (X-free) − K` -/
 
-/-- `log (1 + log X) ≤ log 2 + loglog X`.  `VkMidSharp.vt_log_one_add_log_le` and
-`VkTwistClose.vk_log_one_add_log_le` are both `private`; this is the same three lines, which is
-the idiom those two files already established for it. -/
+/-- `log (1 + log X) ≤ log 2 + loglog X`.  `VkTwistClose.vk_log_one_add_log_le` (which
+`VkMidSharp` reads) is not imported here; this is the same three lines, which is
+the idiom those two files had established for it. -/
 private lemma br_log_one_add_log_le {X : ℝ} (hX : Real.exp 1 ≤ X) :
     Real.log (1 + Real.log X) ≤ Real.log 2 + Real.log (Real.log X) := by
   have hlogX1 : (1 : ℝ) ≤ Real.log X := le_log_of_exp_le hX

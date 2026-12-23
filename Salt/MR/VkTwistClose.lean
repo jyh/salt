@@ -479,8 +479,8 @@ lemma vkDebitConst_vkEulerCorr {C : ℝ} (hC : 0 < C) (q : ℕ) :
   ring
 
 /-- `log (1 + log X) ≤ log 2 + log (log X)` at `exp 1 ≤ X`: `1 + log X ≤ 2 * log X` and
-`Real.log_mul`. Private; read twice in this file. -/
-private lemma vk_log_one_add_log_le {X : ℝ} (hX : Real.exp 1 ≤ X) :
+`Real.log_mul`. Read twice in this file and by `VkMidSharp`. -/
+lemma vk_log_one_add_log_le {X : ℝ} (hX : Real.exp 1 ≤ X) :
     Real.log (1 + Real.log X) ≤ Real.log 2 + Real.log (Real.log X) := by
   have hlogX1 : (1 : ℝ) ≤ Real.log X := le_log_of_exp_le hX
   have h1 : (0 : ℝ) < 1 + Real.log X := by linarith

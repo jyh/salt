@@ -254,27 +254,10 @@ theorem rankinK_bound (Q : ℕ) (hQ : 2 ≤ Q) :
 /-! ## Part D — the explicit contraction cascade (`rankinK` in place of `rankinC`)
 
 Re-derivation of the `Lemma53Tight` cascade with the EXPLICIT constant `rankinK`.
-The `rankinC`-free private helpers are re-copied here (they are `private` in
-`Lemma53Tight`); the constant-carrying lemmas are the tight proofs verbatim with
+The `rankinC`-free helpers are read where they are stated (`gr_ratio_mem` and
+`tail_factor_le` from `Lemma53`, `errbox_le` from `S2MainLowerRel`); the
+constant-carrying lemmas are the tight proofs verbatim with
 `rankinC → rankinK` and `lemma53Const → lemma53KConst`. -/
-
-/-- Local copy of `gr_ratio_mem'` (no constant). -/
-private theorem gr_ratio_mem'' {ρ : ℕ} (hρ : Squarefree ρ)
-    (hodd : ∀ p ∈ ρ.primeFactors, 3 ≤ p) :
-    0 ≤ (gMult ρ : ℝ) * (ρ : ℝ) / (Nat.totient ρ : ℝ) ^ 2
-      ∧ (gMult ρ : ℝ) * (ρ : ℝ) / (Nat.totient ρ : ℝ) ^ 2 ≤ 1 := by
-  rw [g_factor_prod hρ hodd]
-  refine ⟨Finset.prod_nonneg (fun p hp => ?_),
-    Finset.prod_le_one (fun p hp => ?_) (fun p hp => ?_)⟩
-  · have h3 : (3 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hodd p hp
-    have h0 : (0 : ℝ) ≤ ((p : ℝ) - 1)⁻¹ := inv_nonneg.mpr (by linarith)
-    have h1 : ((p : ℝ) - 1)⁻¹ ≤ 1 := by rw [inv_le_one_iff₀]; right; linarith
-    nlinarith [h0, h1]
-  · have h3 : (3 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hodd p hp
-    have h0 : (0 : ℝ) ≤ ((p : ℝ) - 1)⁻¹ := inv_nonneg.mpr (by linarith)
-    have h1 : ((p : ℝ) - 1)⁻¹ ≤ 1 := by rw [inv_le_one_iff₀]; right; linarith
-    nlinarith [h0, h1]
-  · nlinarith [sq_nonneg (((p : ℝ) - 1)⁻¹)]
 
 /-- **`abs_mainSum_le`, explicit constant.** Copy of `abs_mainSum_le_tight` with
 `rankinC → rankinK`. -/
@@ -502,7 +485,7 @@ theorem htail_K (k R : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ)
       calc ((gMult (r j) : ℝ) * (r j : ℝ) / (Nat.totient (r j) : ℝ) ^ 2)
               * (4 / (D₀ k : ℝ))
           ≤ 1 * (4 / (D₀ k : ℝ)) :=
-            mul_le_mul_of_nonneg_right (gr_ratio_mem'' (hsq j) (hodd j)).2 (by positivity)
+            mul_le_mul_of_nonneg_right (gr_ratio_mem (hsq j) (hodd j)).2 (by positivity)
         _ = 4 / (D₀ k : ℝ) := one_mul _
     -- the rest of the coordinates `≤ exp 4`
     have hrestfac : ∏ i ∈ (Finset.univ.erase m).erase j, ((gMult (r i) : ℝ) * U i)
@@ -531,7 +514,7 @@ theorem htail_K (k R : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ)
                     * ((1 / (Nat.totient (r i) : ℝ) ^ 2) * (1 + 4 / (D₀ k : ℝ))))
                     = ((gMult (r i) : ℝ) * (r i : ℝ) / (Nat.totient (r i) : ℝ) ^ 2)
                       * (1 + 4 / (D₀ k : ℝ)) from by ring]
-              have hge := (gr_ratio_mem'' (hsq i) (hodd i)).2
+              have hge := (gr_ratio_mem (hsq i) (hodd i)).2
               nlinarith [hge, (by positivity : (0:ℝ) ≤ 1 + 4 / (D₀ k : ℝ))]
         _ = (1 + 4 / (D₀ k : ℝ)) ^ ((Finset.univ.erase m).erase j).card := by
             rw [Finset.prod_const]
@@ -848,152 +831,7 @@ theorem lemma53_rel_K (k R : ℕ) (T : ℝ) (m : Fin k)
         ≤ (lemma53KConst * (k : ℝ)) * Real.log R / (D₀ k : ℝ) * P := hbound
       _ = P * ((lemma53KConst * (k : ℝ)) * Real.log R / (D₀ k : ℝ)) := by ring
 
-/-! ### S₂ main lower bound helpers (verbatim copies of the private helpers) -/
-
-/-- `Σ_{am < R} fTilde(am) / φ(am) ≤ B₁`: `fTilde` is `fWt` on `sqfCop R₀ (W k)` and `0` off it,
-so the sum over `range R` is a subsum of `B₁`'s with nonnegative terms
-(`Finset.sum_le_sum_of_subset_of_nonneg`, `fWt_nonneg`). Local copy of `S2MainLowerRel`'s
-private helper. -/
-private lemma sumFTilde_le_B1'' (k R : ℕ) (T : ℝ) (hR : 2 ≤ R) :
-    (∑ am ∈ Finset.range R, fTilde k R T am / (Nat.totient am : ℝ)) ≤ B1 k R (W k) T := by
-  classical
-  have hfe : ∀ am : ℕ, fTilde k R T am / (Nat.totient am : ℝ)
-      = if am ∈ sqfCop (R0 k R T) (W k) then fWt k R am / (Nat.totient am : ℝ) else 0 := by
-    intro am
-    simp only [fTilde]
-    split_ifs <;> simp
-  have hrewrite : (∑ am ∈ Finset.range R, fTilde k R T am / (Nat.totient am : ℝ))
-      = ∑ am ∈ Finset.range R,
-          if am ∈ sqfCop (R0 k R T) (W k) then fWt k R am / (Nat.totient am : ℝ) else 0 :=
-    Finset.sum_congr rfl (fun am _ => hfe am)
-  rw [hrewrite, ← Finset.sum_filter]
-  unfold B1
-  apply Finset.sum_le_sum_of_subset_of_nonneg
-  · intro am ham
-    rw [Finset.mem_filter] at ham
-    exact ham.2
-  · intro am ham _
-    have hr : 1 ≤ am := by
-      rw [sqfCop, Finset.mem_filter] at ham
-      exact Nat.one_le_iff_ne_zero.mpr ham.2.1.ne_zero
-    exact div_nonneg (fWt_nonneg hr hR) (Nat.cast_nonneg _)
-
-/-- `Σ_{am < R} yTensor (update u m am) / φ(am) ≤ (∏_{i ≠ m} fTilde(uᵢ)) · B₁`: termwise
-`yTensor_update_le`, the factor `P = ∏_{i ≠ m} fTilde(uᵢ) ≥ 0` pulled out of the sum, then
-`sumFTilde_le_B1''`. Local copy. -/
-private lemma contraction_le'' (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
-    (u : Fin k → ℕ) :
-    (∑ am ∈ Finset.range R,
-        yTensor k R T (Function.update u m am) / (Nat.totient am : ℝ))
-      ≤ (∏ i ∈ Finset.univ.erase m, fTilde k R T (u i)) * B1 k R (W k) T := by
-  set P := ∏ i ∈ Finset.univ.erase m, fTilde k R T (u i) with hP
-  have hPnn : 0 ≤ P := Finset.prod_nonneg (fun i _ => fTilde_nonneg k R T _ hR)
-  calc (∑ am ∈ Finset.range R,
-          yTensor k R T (Function.update u m am) / (Nat.totient am : ℝ))
-      ≤ ∑ am ∈ Finset.range R, (fTilde k R T am * P) / (Nat.totient am : ℝ) := by
-        apply Finset.sum_le_sum
-        intro am _
-        rw [div_eq_mul_inv, div_eq_mul_inv]
-        exact mul_le_mul_of_nonneg_right (yTensor_update_le k R T m hR u am)
-          (inv_nonneg.mpr (Nat.cast_nonneg _))
-    _ = P * ∑ am ∈ Finset.range R, fTilde k R T am / (Nat.totient am : ℝ) := by
-        rw [Finset.mul_sum]
-        apply Finset.sum_congr rfl
-        intro am _
-        rw [mul_comm (fTilde k R T am) P, mul_div_assoc]
-    _ ≤ P * B1 k R (W k) T :=
-        mul_le_mul_of_nonneg_left (sumFTilde_le_B1'' k R T hR) hPnn
-
-/-- **The error box.** Under `12 · k² ≤ D₀ k`,
-`Σ_{u ∈ 𝒟, u_m = 1} (∏_{i ≠ m} fTilde(uᵢ)) · |contraction(u)| / ∏ᵢ φ(uᵢ) ≤ B₁ · 2 · A₁^{k−1}`:
-per tuple, `contraction_le''` (and `contraction_nonneg` for the absolute value) give
-`≤ B₁ · ∏_{i ≠ m} fTilde(uᵢ)² / φ(uᵢ)` (the `m`-th factor is `φ(1) = 1`), and `g(uᵢ) ≤ φ(uᵢ)` at
-primes `≥ 3` (`gMult_le_totient`, `D₀_lt_of_prime_dvd_coord`) turns it into
-`B₁ · ∏ fTilde² / g`; summed over the box that is `B₁ · Gdiag`, and `Gdiag_le` gives
-`2 · A₁^{k−1}`. The error-box term of the explicit-constant S₂ main lower bound. Local copy. -/
-private lemma errbox_le'' (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
-    (hD : 12 * k ^ 2 ≤ D₀ k) :
-    (∑ u ∈ (kSieveIndex k R (W k)).filter (fun u => u m = 1),
-        (∏ i ∈ Finset.univ.erase m, fTilde k R T (u i))
-          * |∑ am ∈ Finset.range R,
-              yTensor k R T (Function.update u m am) / (Nat.totient am : ℝ)|
-          / ∏ i, (Nat.totient (u i) : ℝ))
-      ≤ B1 k R (W k) T * (2 * (A1 k R (W k) T) ^ (k - 1)) := by
-  classical
-  have hk2 : 1 ≤ k ^ 2 := Nat.one_le_pow 2 k m.pos
-  have hD12 : 12 ≤ D₀ k := by omega
-  have hB1nn : 0 ≤ B1 k R (W k) T := B1_nonneg k R (W k) T hR
-  have hclaimA : ∀ u ∈ (kSieveIndex k R (W k)).filter (fun u => u m = 1),
-      (∏ i ∈ Finset.univ.erase m, fTilde k R T (u i))
-        * |∑ am ∈ Finset.range R,
-            yTensor k R T (Function.update u m am) / (Nat.totient am : ℝ)|
-        / ∏ i, (Nat.totient (u i) : ℝ)
-      ≤ B1 k R (W k) T
-          * ∏ i ∈ Finset.univ.erase m, (fTilde k R T (u i)) ^ 2 / (gMult (u i) : ℝ) := by
-    intro u hu
-    rw [Finset.mem_filter] at hu
-    obtain ⟨husupp, hum⟩ := hu
-    have hsq : ∀ i, Squarefree (u i) := fun i => ((mem_kSieveIndex_iff u).mp husupp).1 i
-    have hodd : ∀ i, ∀ p ∈ (u i).primeFactors, 3 ≤ p := by
-      intro i p hp
-      have := D₀_lt_of_prime_dvd_coord husupp (Nat.prime_of_mem_primeFactors hp)
-        (Nat.dvd_of_mem_primeFactors hp)
-      omega
-    have hgpos : ∀ i, 0 < (gMult (u i) : ℝ) := by
-      intro i
-      have hpos : 0 < gMult (u i) := by
-        rw [gMult]; apply Finset.prod_pos; intro p hp; have := hodd i p hp; omega
-      exact_mod_cast hpos
-    have hφpos : ∀ i, 0 < (Nat.totient (u i) : ℝ) := by
-      intro i; exact_mod_cast Nat.totient_pos.mpr (kSieveIndex_coord_pos husupp i)
-    set P := ∏ i ∈ Finset.univ.erase m, fTilde k R T (u i) with hPdef
-    have hPnn : 0 ≤ P := Finset.prod_nonneg (fun i _ => fTilde_nonneg k R T _ hR)
-    set Φ := ∏ i, (Nat.totient (u i) : ℝ) with hΦdef
-    have hΦpos : 0 < Φ := Finset.prod_pos (fun i _ => hφpos i)
-    have hbnn := contraction_nonneg k R T m hR u
-    have hble := contraction_le'' k R T m hR u
-    set b := ∑ am ∈ Finset.range R,
-        yTensor k R T (Function.update u m am) / (Nat.totient am : ℝ) with hbdef
-    rw [abs_of_nonneg hbnn]
-    have hΦerase : Φ = ∏ i ∈ Finset.univ.erase m, (Nat.totient (u i) : ℝ) := by
-      rw [hΦdef, ← Finset.mul_prod_erase Finset.univ
-        (fun i => (Nat.totient (u i) : ℝ)) (Finset.mem_univ m), hum]
-      simp
-    have hP2Φ : P ^ 2 / Φ
-        = ∏ i ∈ Finset.univ.erase m, (fTilde k R T (u i)) ^ 2 / (Nat.totient (u i) : ℝ) := by
-      rw [hPdef, hΦerase, ← Finset.prod_pow, ← Finset.prod_div_distrib]
-    calc P * b / Φ
-        = (P / Φ) * b := by ring
-      _ ≤ (P / Φ) * (P * B1 k R (W k) T) :=
-          mul_le_mul_of_nonneg_left hble (div_nonneg hPnn hΦpos.le)
-      _ = B1 k R (W k) T * (P ^ 2 / Φ) := by ring
-      _ = B1 k R (W k) T
-            * ∏ i ∈ Finset.univ.erase m, (fTilde k R T (u i)) ^ 2 / (Nat.totient (u i) : ℝ) := by
-          rw [hP2Φ]
-      _ ≤ B1 k R (W k) T
-            * ∏ i ∈ Finset.univ.erase m, (fTilde k R T (u i)) ^ 2 / (gMult (u i) : ℝ) := by
-          apply mul_le_mul_of_nonneg_left _ hB1nn
-          apply Finset.prod_le_prod
-          · intro i _; exact div_nonneg (sq_nonneg _) (hφpos i).le
-          · intro i _
-            exact div_le_div_of_nonneg_left (sq_nonneg _) (hgpos i)
-              (gMult_le_totient (hsq i) (hodd i))
-  calc (∑ u ∈ (kSieveIndex k R (W k)).filter (fun u => u m = 1),
-          (∏ i ∈ Finset.univ.erase m, fTilde k R T (u i))
-            * |∑ am ∈ Finset.range R,
-                yTensor k R T (Function.update u m am) / (Nat.totient am : ℝ)|
-            / ∏ i, (Nat.totient (u i) : ℝ))
-      ≤ ∑ u ∈ (kSieveIndex k R (W k)).filter (fun u => u m = 1),
-          B1 k R (W k) T
-            * ∏ i ∈ Finset.univ.erase m, (fTilde k R T (u i)) ^ 2 / (gMult (u i) : ℝ) :=
-        Finset.sum_le_sum hclaimA
-    _ = B1 k R (W k) T
-          * ∑ u ∈ (kSieveIndex k R (W k)).filter (fun u => u m = 1),
-              ∏ i ∈ Finset.univ.erase m, (fTilde k R T (u i)) ^ 2 / (gMult (u i) : ℝ) := by
-        rw [← Finset.mul_sum]
-    _ = B1 k R (W k) T * Gdiag k R T m := by simp only [Gdiag]
-    _ ≤ B1 k R (W k) T * (2 * (A1 k R (W k) T) ^ (k - 1)) :=
-        mul_le_mul_of_nonneg_left (Gdiag_le k R T m hR hD) hB1nn
+/-! ### S₂ main lower bound, explicit constant -/
 
 /-- **S₂ main lower bound, relative, explicit constant.** Copy of
 `s2main_lower_rel_tight` with `lemma53_rel_tight → lemma53_rel_K`,
@@ -1122,7 +960,7 @@ theorem s2main_lower_rel_K (k R : ℕ) (m : Fin k) (T : ℝ)
           (∏ i, (gMult (u i) : ℝ)) * (lamPhiContractM k R (W k) m (yTensor k R T) u) ^ 2 := by
     unfold Qdiag_m
     exact s2_diag_lam_restricted k R (W k) m (yTensor k R T)
-  have hE := errbox_le'' k R T m hR hD
+  have hE := errbox_le k R T m hR hD
   have hK0 : 0 ≤ K := by
     rw [hKdef]
     exact div_nonneg (mul_nonneg (mul_nonneg (by norm_num) hC0) hlognn) hD0R.le

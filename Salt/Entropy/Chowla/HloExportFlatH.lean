@@ -50,16 +50,9 @@ open scoped BigOperators
 
 namespace Salt.Entropy.Chowla
 
-/-- The max-lattice shuffle of the flat cap, `h`-file copy: `HloExportFlat.flatCap_shuffle`
-(`HloExportFlat.lean:51`) is `private` to its own module, so the twin restates it here.
-Pure `ℕ` lattice arithmetic — no shift enters. -/
-private lemma flatCapH_shuffle (a b c d e : ℕ) :
-    max a (max (max b (max d e)) c) ≤ max (max a (max b c)) (max d e) := by
-  omega
-
 /-- **The `L²` spine contradiction core, flat-file twin, AT SHIFT `h`**
 (`spine_False_core_xi_sq_flat_h`) — `HloExportFlat.spine_False_core_xi_sq_flat` (`private`,
-`HloExportFlat.lean:61`) VERBATIM under a fresh name with the shift threaded: the seed is
+`HloExportFlat.lean:55`) VERBATIM under a fresh name with the shift threaded: the seed is
 `singleCorr_of_fails_h`, the reduce arrives from `hreduce_holds_final_h_bounded` at the gate
 `ε·h ≤ cE/(32·log 4)`, the circle estimate sums over `bigXiH h`, and the shell is
 `log_chowla_two_shell_xi_sq_h`.  The bridge is `fBridgeF_h eps H h`; the failure Prop is
@@ -339,7 +332,7 @@ theorem log_chowla_two_budget_head_g_sq_count_hloCap_pinned_flat_h (h : ℕ) (hh
     exact hxi H' (le_trans hxiHlo hlo')
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact flatCapH_shuffle _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   intro ρ _hρpos hρ hdoor hfail
   obtain ⟨H, hlo, hhi, _hdvd, hMI⟩ := entropy_decrementFlat Rf
   have hH4 : 4000000 ≤ H := le_trans Rf.hHlo_floor hlo
@@ -392,9 +385,10 @@ returns hits in exactly two — this file (the binder and its three reads) and
 (S16FlatTerminalLinearH:1517) has no `A` in its statement at all.  So this one `intro` is what
 the `A`-uniform `h` road costs — wave H2b/H2c's §3 priced it as the design block of H3.
 
-⛔ It lives HERE rather than in a sibling file because the landed body calls two `private`
-helpers of this file (`flatCapH_shuffle`, `spine_False_core_xi_sq_flat_h`); a sibling would have
-to re-prove them.  **Purely additive: no landed declaration is touched.** -/
+⛔ It lives HERE rather than in a sibling file because the landed body calls a `private`
+helper of this file (`spine_False_core_xi_sq_flat_h`); a sibling would have to re-prove it. (Its
+cap shuffle is `HloExport`'s public `hloCap_shuffle`.)  **Purely additive: no landed declaration
+is touched.** -/
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as the landed head: the `∃`-prefix and the regime witness re-elaborate, here
@@ -520,7 +514,7 @@ theorem flat_head_uniform_h (h : ℕ) (hh : 0 < h) (hh7 : Real.log (h : ℝ) ≤
     exact hxi H' (le_trans hxiHlo hlo')
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact flatCapH_shuffle _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   intro ρ _hρpos hρ hdoor hfail
   obtain ⟨H, hlo, hhi, _hdvd, hMI⟩ := entropy_decrementFlat Rf
   have hH4 : 4000000 ≤ H := le_trans Rf.hHlo_floor hlo
@@ -564,10 +558,9 @@ not a cycle: zero `import Salt.MR` lines under `Salt/Entropy` on 09-02; `SiegelF
 one since 10-24).  So the `h` lane's `x`-ceilinged head was not built here — it was
 built in MR, beside its `h = 1` sibling `XThread.flat_head_uniform_xceil`.
 
-But `flat_head_uniform_h`'s body calls two `private` helpers of this module.  The 3-line
-`flatCapH_shuffle` is re-proved at the MR site (the corpus's own practice — `S16UniformLH`
-re-proves `flatRootCapH_arc` as `flatRootCapH_arc_u`).  `spine_False_core_xi_sq_flat_h` is 138
-lines and re-proving it would be waste, so it is RE-EXPORTED here under a public name.
+But `flat_head_uniform_h`'s body calls a `private` helper of this module (its cap shuffle is
+`HloExport`'s public `hloCap_shuffle`).  `spine_False_core_xi_sq_flat_h` is 138 lines and
+re-proving it would be waste, so it is RE-EXPORTED here under a public name.
 
 **PURELY ADDITIVE, and deliberately the smallest possible edit: a new declaration, not a
 visibility change.**  No landed line is touched and no `private` marker is lifted. -/

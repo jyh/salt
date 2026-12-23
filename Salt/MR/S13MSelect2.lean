@@ -483,16 +483,6 @@ theorem s13_winFit_of_halfWindow {R : ChowlaRegime} {M : ℕ} {ρ : ℝ}
         ≤ Real.log (H : ℝ) :=
   s13_winFit_of_halfWindow_gen hfl hhalf
 
-/-- `8·(4^m)² = 2^{4m+3}` — the headroom field's exponent, normalised. -/
-private theorem s13_headroom_pow' (m : ℕ) : 8 * (4 ^ m) ^ 2 = 2 ^ (4 * m + 3) := by
-  have h1 : (4 : ℕ) ^ m = 2 ^ (2 * m) := by rw [pow_mul]; norm_num
-  have h2 : ((2 : ℕ) ^ (2 * m)) ^ 2 = 2 ^ (4 * m) := by
-    rw [← pow_mul]
-    congr 1
-    ring
-  rw [h1, h2, pow_add]
-  ring
-
 /-- **⟦`MSelect'` IS NONEMPTY AT THE REGIME'S HEADROOM⟧** (`s13_MSelect'_of_headroom`) — the
 mirror of `s13_MSelect_of_headroom`, MINUS the `absorb` discharge (§2 re-homes it at the
 socket base).  The three demands that do not read the regime's scale ride as hypotheses; the
@@ -514,7 +504,7 @@ theorem s13_MSelect'_of_headroom {Cg δ₀ Λ ρ : ℝ} {R : ChowlaRegime} {M : 
   have hnat : 4 * s13BlockFloor M ≤ 8 * (4 ^ m) ^ 2 := by
     have h1 : 4 * s13BlockFloor M = 2 ^ (s13BlockExp M + 2) := by
       rw [s13BlockFloor, pow_add]; ring
-    rw [h1, s13_headroom_pow']
+    rw [h1, s13_headroom_pow]
     exact Nat.pow_le_pow_right (by norm_num) (by omega)
   have hcast : ((4 * s13BlockFloor M : ℕ) : ℝ) ≤ ((8 * (4 ^ m) ^ 2 : ℕ) : ℝ) := by
     exact_mod_cast hnat
@@ -579,7 +569,7 @@ theorem s13_gate8_of_MSelect'_gk (K : ℕ) {Cg δ₀ Λ ρ : ℝ} {R : ChowlaReg
   have h := hS.gRows
   nlinarith [hΛ, h, hlog2]
 
-/-- `s13_g2_jfloor_of_MSelect' (:598)` at the lever. -/
+/-- `s13_g2_jfloor_of_MSelect' (:588)` at the lever. -/
 theorem s13_g2_jfloor_of_MSelect'_gk (K : ℕ) {Cg δ₀ Λ ρ : ℝ} {R : ChowlaRegime} {M : ℕ} (hM : 1 ≤ M)
     (hΛ : 1 ≤ Λ) (hS : MSelect'_gk K Cg δ₀ Λ ρ R M) :
     4 * Real.log 263 + 48 * Λ ≤ ((doorRowFloor M : ℕ) : ℝ) := by
@@ -629,7 +619,7 @@ At the certified point `(7/10)·j₀ = 1.43·10³²` against `½·log H₋ = 9.5
 clears with 665× slack, and the `G`-side charge is `6.5·10³`.  Nothing here reads a numeral
 the tables do not carry. -/
 
-/-- `s13_MSelect'_of_headroom (:501)` at the lever. -/
+/-- `s13_MSelect'_of_headroom (:491)` at the lever. -/
 theorem s13_MSelect'_of_headroom_gk (K : ℕ) {Cg δ₀ Λ ρ : ℝ} {R : ChowlaRegime} {M : ℕ}
     (hbf : 24 * Cg / δ₀ ≤ (M : ℝ))
     (hgr : 242 * Λ ≤ (Adoor M : ℝ))
@@ -646,7 +636,7 @@ theorem s13_MSelect'_of_headroom_gk (K : ℕ) {Cg δ₀ Λ ρ : ℝ} {R : Chowla
   have hnat : 4 * s13BlockFloor_gk K M ≤ 8 * (4 ^ m) ^ 2 := by
     have h1 : 4 * s13BlockFloor_gk K M = 2 ^ (s13BlockExp_gk K M + 2) := by
       rw [s13BlockFloor_gk, pow_add]; ring
-    rw [h1, s13_headroom_pow']
+    rw [h1, s13_headroom_pow]
     exact Nat.pow_le_pow_right (by norm_num) (by omega)
   have hcast : ((4 * s13BlockFloor_gk K M : ℕ) : ℝ) ≤ ((8 * (4 ^ m) ^ 2 : ℕ) : ℝ) := by
     exact_mod_cast hnat
@@ -656,7 +646,7 @@ theorem s13_MSelect'_of_headroom_gk (K : ℕ) {Cg δ₀ Λ ρ : ℝ} {R : Chowla
     nlinarith [hcast, hfield, hω0]
   exact_mod_cast hchain
 
-/-- `s13_MSelect'_of_halfWindow (:531)` at the lever. -/
+/-- `s13_MSelect'_of_halfWindow (:521)` at the lever. -/
 theorem s13_MSelect'_of_halfWindow_gk (K : ℕ) {Cg δ₀ Λ ρ : ℝ} {R : ChowlaRegime} {M : ℕ}
     (hfl : loglogFloor50 ≤ R.Hlo)
     (hbf : 24 * Cg / δ₀ ≤ (M : ℝ))

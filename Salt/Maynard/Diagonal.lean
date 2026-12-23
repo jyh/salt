@@ -37,7 +37,7 @@ theorem sum_move3 {α β γ δ : Type*} [AddCommMonoid δ]
   exact Finset.sum_product' A B (fun a b => F a b c)
 
 /-- Move the outer pair of four nested sums (over one common set) to the back. -/
-private theorem sum_move4 {α δ : Type*} [AddCommMonoid δ] (A : Finset α)
+theorem sum_move4 {α δ : Type*} [AddCommMonoid δ] (A : Finset α)
     (F : α → α → α → α → δ) :
     (∑ d ∈ A, ∑ e ∈ A, ∑ r ∈ A, ∑ s ∈ A, F d e r s)
       = ∑ r ∈ A, ∑ s ∈ A, ∑ d ∈ A, ∑ e ∈ A, F d e r s := by

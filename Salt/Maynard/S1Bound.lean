@@ -62,7 +62,7 @@ noncomputable def S1 (k K₀ N R W ν₀ : ℕ) (y : (Fin k → ℕ) → ℝ) : 
   ∑ n ∈ windowSet K₀ N W ν₀, weightSq k R W y n
 
 /-- `lcm a b ∣ c ↔ a ∣ c ∧ b ∣ c` for naturals. -/
-private theorem nat_lcm_dvd_iff (a b c : ℕ) : Nat.lcm a b ∣ c ↔ a ∣ c ∧ b ∣ c :=
+theorem nat_lcm_dvd_iff (a b c : ℕ) : Nat.lcm a b ∣ c ↔ a ∣ c ∧ b ∣ c :=
   ⟨fun h => ⟨(Nat.dvd_lcm_left a b).trans h, (Nat.dvd_lcm_right a b).trans h⟩,
     fun ⟨h1, h2⟩ => Nat.lcm_dvd h1 h2⟩
 

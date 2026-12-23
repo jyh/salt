@@ -50,7 +50,7 @@ those hooks through the uniform lane and mints
 * **`Ct`** — `m4_hrowsSlot_at_door_zero'_L_gk_ceiling` drops into
   `m4_closure_fuse_zero'_const_nonneg_L_gk` (§5 here), whose twin then feeds §6–§9.
 * **`Kq`** — ⟦THE ONE CORRECTION TO THE MISSION BRIEF⟧ the `Kq` of the terminal's `∃`-prefix
-  is **not** the one `S16Uniform` :628 opens: that `obtain`'s payload is DISCARDED (`… , -⟩`)
+  is **not** the one `S16Uniform` :623 opens: that `obtain`'s payload is DISCARDED (`… , -⟩`)
   and its five constants are re-exported only to be dropped again by `flat_conditional_*`.
   The terminal's `Kq` is minted by `S16FlatFinal.s15_crossing_supplied_L_gk`, off the LINEAR
   wire `S16FlatTerminalLinear.m4_fuse_hcap_of_capWS_L_gk` → `M4CapWireLinear.
@@ -72,7 +72,7 @@ landed one with the named `obtain`/`refine` widened by one conjunct.
 -- is auditable against its original line for line.  The three `private` helpers of
 -- `S16Uniform` §0 are reached by `open private` (Batteries), the corpus's sanctioned device
 -- (`GoldbachEnergyKc`, `HeadPinLeaves`) — no landed file gains a declaration.
-open private spine_False_core_xi_sq_uniform uniformCap_arc uniformCap_shuffle from
+open private spine_False_core_xi_sq_uniform uniformCap_arc from
   Salt.MR.S16Uniform
 
 noncomputable section
@@ -153,7 +153,7 @@ theorem flat_head_uniform_ceiling :
     exact hxi H' (le_trans hxiHlo hlo')
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact uniformCap_shuffle _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   intro ρ _hρpos hρ hdoor hfail
   obtain ⟨H, hlo, hhi, _hdvd, hMI⟩ := entropy_decrementFlat Rf
   have hH4 : 4000000 ≤ H := le_trans Rf.hHlo_floor hlo

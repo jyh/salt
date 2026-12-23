@@ -49,7 +49,8 @@ hypothesis lists BYTE FOR BYTE.
 * §2 `m4_rowChi_number_of_capstone_end'` — the per-`χ` seam row as a number
   (`M4RowsChiEnd` §3's twin);
 * §3 `m4MrowChiEnd'` and `m4_rowChi_weighed_end'` — the weighting page
-  (`M4RowsChiEnd` §4's twin; its weighing gates are `private` there, so they are re-minted here);
+  (`M4RowsChiEnd` §4's twin; its gate lemma is `private` there, so it is re-minted here; the
+  Lemma-12 weigh is read from there, and the row, level-1 and ball weighs from `M4RowsChi`);
 * §4 `m4_hrowsSum_chi_end'` — the `hrowsSum` slot per character;
 * §5 `m4MrowChiEnd'_le_a2Mrow'` and `m4_hrowsSum_chi_door_end'` — the door instance;
 * §6 **THE FUSE**: `m4_hrowsSlot_at_door_end'` meets

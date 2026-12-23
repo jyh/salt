@@ -74,79 +74,9 @@ open scoped BigOperators
 /-! ## T-0b — the sharp diagonal
 
 The primary content: sharpen `k4_plan_le_diag` by retaining the `n^{−c}` decay.
-The Cauchy–Schwarz cross bound (`k4_cross_le_sqrt` in `HalaszSeam`, private there)
-is re-derived here as `k4_cross_CS` so `contour_A13_A14_head_sharp` is
+The Cauchy–Schwarz cross bound `k4_cross_le_sqrt` and its integrability gates are
+read from `HalaszSeam`, so `contour_A13_A14_head_sharp` is
 unconditional, a true drop-in for `contour_A13_A14_head_wired`. -/
-
-/-- Poisson-weighted square integrability (re-derivation of `k4Poly_sq_integrable`). -/
-private lemma k4Poly_sqInt {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc : 0 < c)
-    (hF : ∀ n ∈ F, 1 ≤ n) :
-    Integrable (fun t : ℝ => ‖k4Poly F b c t‖ ^ 2 / (c ^ 2 + t ^ 2)) := by
-  have hcont : Continuous (fun t : ℝ => ‖k4Poly F b c t‖ ^ 2 / (c ^ 2 + t ^ 2)) :=
-    (((k4Poly_continuous (c := c) F b hF).norm).pow 2).div (by fun_prop)
-      (fun t => by positivity)
-  refine ((Salt.SW.integrable_inv_c_sq_add_sq hc).const_mul ((∑ n ∈ F, ‖b n‖) ^ 2)).mono'
-    hcont.aestronglyMeasurable ?_
-  filter_upwards with t
-  rw [Real.norm_of_nonneg (by positivity), div_eq_mul_inv]
-  refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-  exact pow_le_pow_left₀ (norm_nonneg _) (k4Poly_norm_le hc.le hF t) 2
-
-/-- **CS cross bound** (re-derivation of `HalaszSeam`'s private `k4_cross_le_sqrt`).
-The weighted `L²` Cauchy–Schwarz on the Poisson kernel; EXACT (no log). -/
-private lemma k4_cross_CS {F G : Finset ℕ} {bA bB : ℕ → ℂ} {c : ℝ} (hc : 0 < c)
-    (hF : ∀ n ∈ F, 1 ≤ n) (hG : ∀ n ∈ G, 1 ≤ n) :
-    (∫ t : ℝ, ‖k4Poly F bA c t‖ * ‖k4Poly G bB c t‖ / (c ^ 2 + t ^ 2))
-      ≤ Real.sqrt (∫ t : ℝ, ‖k4Poly F bA c t‖ ^ 2 / (c ^ 2 + t ^ 2))
-        * Real.sqrt (∫ t : ℝ, ‖k4Poly G bB c t‖ ^ 2 / (c ^ 2 + t ^ 2)) := by
-  have hwpos : ∀ t : ℝ, (0 : ℝ) < c ^ 2 + t ^ 2 := fun t => by positivity
-  have hden : Continuous (fun t : ℝ => Real.sqrt (c ^ 2 + t ^ 2)) := by fun_prop
-  set u : ℝ → ℝ := fun t => ‖k4Poly F bA c t‖ / Real.sqrt (c ^ 2 + t ^ 2) with hu
-  set v : ℝ → ℝ := fun t => ‖k4Poly G bB c t‖ / Real.sqrt (c ^ 2 + t ^ 2) with hv
-  have huv : ∀ t : ℝ, u t * v t
-      = ‖k4Poly F bA c t‖ * ‖k4Poly G bB c t‖ / (c ^ 2 + t ^ 2) := by
-    intro t; simp only [hu, hv, div_mul_div_comm, Real.mul_self_sqrt (hwpos t).le]
-  have husq : ∀ t : ℝ, u t ^ (2 : ℝ) = ‖k4Poly F bA c t‖ ^ 2 / (c ^ 2 + t ^ 2) := by
-    intro t; simp only [hu, Real.rpow_two, div_pow, Real.sq_sqrt (hwpos t).le]
-  have hvsq : ∀ t : ℝ, v t ^ (2 : ℝ) = ‖k4Poly G bB c t‖ ^ 2 / (c ^ 2 + t ^ 2) := by
-    intro t; simp only [hv, Real.rpow_two, div_pow, Real.sq_sqrt (hwpos t).le]
-  have husq2 : ∀ t : ℝ, u t ^ 2 = ‖k4Poly F bA c t‖ ^ 2 / (c ^ 2 + t ^ 2) := by
-    intro t; simp only [hu, div_pow, Real.sq_sqrt (hwpos t).le]
-  have hvsq2 : ∀ t : ℝ, v t ^ 2 = ‖k4Poly G bB c t‖ ^ 2 / (c ^ 2 + t ^ 2) := by
-    intro t; simp only [hv, div_pow, Real.sq_sqrt (hwpos t).le]
-  have hcontu : Continuous u :=
-    (k4Poly_continuous (c := c) F bA hF).norm.div hden
-      (fun t => (Real.sqrt_pos.mpr (hwpos t)).ne')
-  have hcontv : Continuous v :=
-    (k4Poly_continuous (c := c) G bB hG).norm.div hden
-      (fun t => (Real.sqrt_pos.mpr (hwpos t)).ne')
-  have humem : MemLp u 2 volume := by
-    rw [memLp_two_iff_integrable_sq hcontu.aestronglyMeasurable]
-    exact (k4Poly_sqInt hc hF).congr
-      (Filter.Eventually.of_forall (fun t => (husq2 t).symm))
-  have hvmem : MemLp v 2 volume := by
-    rw [memLp_two_iff_integrable_sq hcontv.aestronglyMeasurable]
-    exact (k4Poly_sqInt hc hG).congr
-      (Filter.Eventually.of_forall (fun t => (hvsq2 t).symm))
-  have humem2 : MemLp u (ENNReal.ofReal 2) volume := by
-    rw [show ENNReal.ofReal 2 = 2 from by simp]; exact humem
-  have hvmem2 : MemLp v (ENNReal.ofReal 2) volume := by
-    rw [show ENNReal.ofReal 2 = 2 from by simp]; exact hvmem
-  have hunn : (0 : ℝ → ℝ) ≤ᵐ[volume] u :=
-    Filter.Eventually.of_forall (fun t => by simp only [hu, Pi.zero_apply]; positivity)
-  have hvnn : (0 : ℝ → ℝ) ≤ᵐ[volume] v :=
-    Filter.Eventually.of_forall (fun t => by simp only [hv, Pi.zero_apply]; positivity)
-  have hholder := integral_mul_le_Lp_mul_Lq_of_nonneg
-    Real.HolderConjugate.two_two hunn hvnn humem2 hvmem2
-  have eLHS : (∫ t : ℝ, ‖k4Poly F bA c t‖ * ‖k4Poly G bB c t‖ / (c ^ 2 + t ^ 2))
-      = ∫ t : ℝ, u t * v t :=
-    integral_congr_ae (Filter.Eventually.of_forall (fun t => (huv t).symm))
-  have eA : (∫ t : ℝ, u t ^ (2 : ℝ)) = ∫ t : ℝ, ‖k4Poly F bA c t‖ ^ 2 / (c ^ 2 + t ^ 2) :=
-    integral_congr_ae (Filter.Eventually.of_forall husq)
-  have eB : (∫ t : ℝ, v t ^ (2 : ℝ)) = ∫ t : ℝ, ‖k4Poly G bB c t‖ ^ 2 / (c ^ 2 + t ^ 2) :=
-    integral_congr_ae (Filter.Eventually.of_forall hvsq)
-  rw [eLHS, ← eA, ← eB, Real.sqrt_eq_rpow, Real.sqrt_eq_rpow]
-  exact hholder
 
 /-- **T-0b — the sharp diagonal (`k4_plan_le_diag_sharp`).**  The Plancherel
 integral bounded by the `n^{−c}`-WEIGHTED coefficient-mass square.  Where the crude
@@ -200,7 +130,7 @@ theorem k4_plan_le_diag_sharp {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc :
 reconciliation `contour_A13_A14_head_wired` (`HalaszSeam.lean:556`) with the crude
 coefficient-mass² diagonal `(π/c)·((log 4+4)·b)²` REPLACED by the sharp
 `n^{−c}`-weighted diagonal `(π/c)·(∑_{n∈window} ‖lambdaLin g n‖/nᶜ)²`.  The CS cross
-bound (`k4_cross_CS`) and both diagonal bounds (`k4_plan_le_diag_sharp`) are
+bound (`k4_cross_le_sqrt`) and both diagonal bounds (`k4_plan_le_diag_sharp`) are
 discharged, so this is unconditional — a drop-in sharpening of the wired head.  The
 window coefficient mass is kept `n^{−c}`-weighted (NOT collapsed to `(log 4+4)·b`);
 that retained decay is the M-independent factor the terminal chain needs. -/
@@ -218,7 +148,7 @@ theorem contour_A13_A14_head_sharp
   have hGmem : ∀ n ∈ Finset.Ioc aB bB, 1 ≤ n := fun n hn => by
     have := (Finset.mem_Ioc.mp hn).1; omega
   exact contour_A13_A14_head hX hsupF
-    (k4_cross_CS (F := Finset.Ioc aA bA) (G := Finset.Ioc aB bB)
+    (k4_cross_le_sqrt (F := Finset.Ioc aA bA) (G := Finset.Ioc aB bB)
       (bA := lambdaLin gA) (bB := lambdaLin gB) hc hFmem hGmem)
     (k4_plan_le_diag_sharp (F := Finset.Ioc aA bA) (b := lambdaLin gA) hc hFmem)
     (k4_plan_le_diag_sharp (F := Finset.Ioc aB bB) (b := lambdaLin gB) hc hGmem)

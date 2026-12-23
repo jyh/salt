@@ -65,7 +65,7 @@ private lemma T1_rel_g (n : ℕ) (hn : 1 ≤ n) (W' : ℕ) (hW' : Squarefree W')
         (∑ p ∈ (∏ i, ρ i).primeFactors, (1 / ((p:ℝ) - 1))) / ∏ i, (gMult (ρ i) : ℝ))
       ≤ (8 * (n:ℝ) * 2 ^ (n - 1)) * (Salt.Maynard.phiAtomSum R W') ^ n / (D:ℝ) := by
   set PAS := Salt.Maynard.phiAtomSum R W' with hPAS
-  have hPAS0 : 0 ≤ PAS := pas_nonneg R W'
+  have hPAS0 : 0 ≤ PAS := phiAtomSum_nonneg R W'
   have hDR : (3:ℝ) ≤ (D:ℝ) := by exact_mod_cast hD
   have hDpos : (0:ℝ) < (D:ℝ) := by linarith
   set F_R := (Finset.range R).filter (fun x => Squarefree x ∧ x.Coprime W') with hF_R
@@ -121,7 +121,7 @@ private lemma T2_rel_g (n : ℕ) (hn : 1 ≤ n) (W' : ℕ) (hW' : Squarefree W')
         (∑ p ∈ (∏ i, ρ i).primeFactors, (1 / ((p:ℝ) - 1))) ^ 2 / ∏ i, (gMult (ρ i) : ℝ))
       ≤ (40 * (n:ℝ) ^ 2 * 2 ^ (n - 1)) * (Salt.Maynard.phiAtomSum R W') ^ n / (D:ℝ) := by
   set PAS := Salt.Maynard.phiAtomSum R W' with hPAS
-  have hPAS0 : 0 ≤ PAS := pas_nonneg R W'
+  have hPAS0 : 0 ≤ PAS := phiAtomSum_nonneg R W'
   have hDR : (3:ℝ) ≤ (D:ℝ) := by exact_mod_cast hD
   have hDpos : (0:ℝ) < (D:ℝ) := by linarith
   set F_R := (Finset.range R).filter (fun x => Squarefree x ∧ x.Coprime W') with hF_R
@@ -297,7 +297,7 @@ theorem mv_J_split_gen_of (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fin 
   set L : ℝ := Real.log R with hLdef
   set X : ℝ := κ * L with hXdef
   set PAS : ℝ := Salt.Maynard.phiAtomSum R W' with hPASdef
-  have hPAS0 : 0 ≤ PAS := pas_nonneg R W'
+  have hPAS0 : 0 ≤ PAS := phiAtomSum_nonneg R W'
   have hL1 : 1 ≤ L := hlogR
   have hLpos : 0 < L := by linarith
   have hLne : L ≠ 0 := ne_of_gt hLpos

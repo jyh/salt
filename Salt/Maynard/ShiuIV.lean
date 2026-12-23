@@ -147,19 +147,6 @@ The `card_div_le_two_pow_Omega` piece is `private` in `ShiuClasses` and is repro
 open ArithmeticFunction
 open scoped ArithmeticFunction.Omega
 
-/-- `τ(m) ≤ 2^Ω(m)` (local reproof). -/
-private lemma card_div_le_two_pow_Omega' {m : ℕ} (hm : m ≠ 0) :
-    m.divisors.card ≤ 2 ^ Ω m := by
-  rw [Nat.card_divisors hm, cardFactors_eq_sum_factorization, Finsupp.sum,
-    ← Nat.support_factorization]
-  calc m.factorization.support.prod (fun p => m.factorization p + 1)
-      ≤ m.factorization.support.prod (fun p => 2 ^ m.factorization p) := by
-        apply Finset.prod_le_prod (fun _ _ => by omega)
-        intro p _
-        exact Nat.succ_le_of_lt Nat.lt_two_pow_self
-    _ = 2 ^ (∑ p ∈ m.factorization.support, m.factorization p) := by
-        rw [← Finset.prod_pow_eq_pow_sum]
-
 /-- **The per-bin `τ(d)` bound.**  For `1 ≤ d ≤ z` free of primes `≤ t` (`2 ≤ t`),
 `Ω(d)·log(t+1) ≤ log d ≤ log z`; combined with the calibrated
 `log z ≤ ((r:ℝ)+1)·K·log(t+1)` this gives `Ω(d) ≤ ((r:ℝ)+1)·K`, hence
@@ -201,7 +188,7 @@ theorem tau_rough_bin_le {d z t r : ℕ} {K : ℝ}
   -- τ(d) ≤ 2^{Ω d} = exp(Ω d · log 2) ≤ exp((r+1) K log 2)
   have hlog2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
   calc (d.divisors.card : ℝ) ≤ ((2 ^ Ω d : ℕ) : ℝ) := by
-        exact_mod_cast card_div_le_two_pow_Omega' hd0
+        exact_mod_cast card_div_le_two_pow_Omega hd0
     _ = Real.exp ((Ω d : ℝ) * Real.log 2) := by
         rw [show ((2 ^ Ω d : ℕ) : ℝ) = (2 : ℝ) ^ (Ω d) by push_cast; ring,
           ← Real.rpow_natCast (2 : ℝ) (Ω d), Real.rpow_def_of_pos (by norm_num)]

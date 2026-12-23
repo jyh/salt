@@ -930,7 +930,7 @@ private lemma cont_logqu {q : ℕ} (hq : 2 ≤ q) :
 
 /-- `3 ≤ log(q·u) + 2` — the scale `M` of §10 is at least `3` — for `2 ≤ q` (`hq`) and `3 ≤ u`
 (`hu`): `q · u ≥ 6 > e`, so `log(q·u) ≥ 1`. -/
-private lemma logqu_ge {q : ℕ} (hq : 2 ≤ q) {u : ℝ} (hu : 3 ≤ u) :
+lemma logqu_ge {q : ℕ} (hq : 2 ≤ q) {u : ℝ} (hu : 3 ≤ u) :
     (3 : ℝ) ≤ Real.log ((q : ℝ) * u) + 2 := by
   have hq2 : (2 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq
   have hqu : (6 : ℝ) ≤ (q : ℝ) * u := by nlinarith only [hu, hq2, (Nat.cast_nonneg _ : 0 ≤ ↑q)]
@@ -941,14 +941,14 @@ private lemma logqu_ge {q : ℕ} (hq : 2 ≤ q) {u : ℝ} (hu : 3 ≤ u) :
 
 /-- `u ↦ T₀(u)` is continuous on `[3, ∞)` for `2 ≤ q` (`hq`): the sixth power of the continuous
 `log(q·u) + 2` (`cont_logqu`). -/
-private lemma cont_efT0 {q : ℕ} (hq : 2 ≤ q) :
+lemma cont_efT0 {q : ℕ} (hq : 2 ≤ q) :
     ContinuousOn (fun u : ℝ => efT0 q u) (Set.Ici (3 : ℝ)) := by
   simp only [efT0]
   exact ((cont_logqu hq).add continuousOn_const).pow 6
 
 /-- `u ↦ h(u)` is continuous on `[3, ∞)` for `2 ≤ q` (`hq`): `u` over the cube of `log(q·u) + 2`
 (`cont_logqu`), which is at least `3` there (`logqu_ge`). -/
-private lemma cont_efH {q : ℕ} (hq : 2 ≤ q) :
+lemma cont_efH {q : ℕ} (hq : 2 ≤ q) :
     ContinuousOn (fun u : ℝ => efH q u) (Set.Ici (3 : ℝ)) := by
   simp only [efH]
   refine continuousOn_id.div (((cont_logqu hq).add continuousOn_const).pow 3) (fun u hu => ?_)
@@ -969,7 +969,7 @@ private lemma cont_logQT {q : ℕ} (hq : 2 ≤ q) (a : ℝ) (ha : 0 ≤ a) :
 the edge constant are continuous in `u` through `T₀(u)` (`cont_efT0`), `log(q · (T₀(u) + 5))`
 (`cont_logQT`) and the outer logarithm (`cont_log_comp`, its argument positive by
 `two_le_efT0`); `σa`, `σb` are constants and need no hypothesis. -/
-private lemma cont_efShiftB {q : ℕ} (hq : 2 ≤ q) {σa σb : ℝ} :
+lemma cont_efShiftB {q : ℕ} (hq : 2 ≤ q) {σa σb : ℝ} :
     ContinuousOn (fun u : ℝ => efShiftB q (efT0 q u) σa σb) (Set.Ici (3 : ℝ)) := by
   have hq2 : (2 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq
   have hsq : (1 : ℝ) ≤ Real.sqrt q := by

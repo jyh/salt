@@ -437,7 +437,7 @@ lemma k4Poly_norm_le {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc : 0 ≤ c)
 
 /-- The Poisson-weighted square `‖k4Poly F b c‖²/(c²+t²)` is integrable (dominated by
 the constant `(Σ‖bₙ‖)²` times the integrable Cauchy kernel). -/
-private lemma k4Poly_sq_integrable {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc : 0 < c)
+lemma k4Poly_sq_integrable {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc : 0 < c)
     (hF : ∀ n ∈ F, 1 ≤ n) :
     Integrable (fun t : ℝ => ‖k4Poly F b c t‖ ^ 2 / (c ^ 2 + t ^ 2)) := by
   have hcont : Continuous (fun t : ℝ => ‖k4Poly F b c t‖ ^ 2 / (c ^ 2 + t ^ 2)) :=
@@ -453,7 +453,7 @@ private lemma k4Poly_sq_integrable {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} 
 /-- **`hCS` discharge** — the weighted `L²` Cauchy–Schwarz on the Poisson kernel.
 The cross integral is bounded by the geometric mean of the two Plancherel integrals.
 Consumes mathlib's Hölder inequality at `p = q = 2`; EXACT (no log). -/
-private lemma k4_cross_le_sqrt {F G : Finset ℕ} {bA bB : ℕ → ℂ} {c : ℝ} (hc : 0 < c)
+lemma k4_cross_le_sqrt {F G : Finset ℕ} {bA bB : ℕ → ℂ} {c : ℝ} (hc : 0 < c)
     (hF : ∀ n ∈ F, 1 ≤ n) (hG : ∀ n ∈ G, 1 ≤ n) :
     (∫ t : ℝ, ‖k4Poly F bA c t‖ * ‖k4Poly G bB c t‖ / (c ^ 2 + t ^ 2))
       ≤ Real.sqrt (∫ t : ℝ, ‖k4Poly F bA c t‖ ^ 2 / (c ^ 2 + t ^ 2))

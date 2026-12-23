@@ -418,7 +418,7 @@ theorem phiSq_tail_bound (k M : ℕ) (hk : 1 ≤ k) (hD : 12 * k ^ 2 ≤ D₀ k)
 /-! ## D3 — `stepB_identity` (exact algebra, no estimates) -/
 
 /-- `μ(n)² = 1` (real-valued) for squarefree `n`. -/
-private theorem moebius_sq_one {n : ℕ} (hn : Squarefree n) :
+theorem moebius_sq_one {n : ℕ} (hn : Squarefree n) :
     ((μ n : ℤ) : ℝ) ^ 2 = 1 := by
   rw [ArithmeticFunction.moebius_apply_of_squarefree hn]
   push_cast
@@ -621,7 +621,7 @@ noncomputable def tailCoordSet (k R : ℕ) (r : Fin k → ℕ) (j i : Fin k) : F
 
 /-- For a squarefree coordinate value `ρ` with all prime factors `≥ 3`,
 `g(ρ)·ρ/φ(ρ)² ∈ [0,1]` (it is `∏_{p∣ρ}(1 − (p−1)⁻²)`). -/
-private theorem gr_ratio_mem {ρ : ℕ} (hρ : Squarefree ρ)
+theorem gr_ratio_mem {ρ : ℕ} (hρ : Squarefree ρ)
     (hodd : ∀ p ∈ ρ.primeFactors, 3 ≤ p) :
     0 ≤ (gMult ρ : ℝ) * (ρ : ℝ) / (Nat.totient ρ : ℝ) ^ 2
       ∧ (gMult ρ : ℝ) * (ρ : ℝ) / (Nat.totient ρ : ℝ) ^ 2 ≤ 1 := by

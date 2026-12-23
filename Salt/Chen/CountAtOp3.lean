@@ -176,7 +176,7 @@ theorem op_at_facts : ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →
   have hx48R : (10 : ℝ) ^ 48 ≤ (x : ℝ) := by exact_mod_cast hx48
   have hxpos : (0 : ℝ) < (x : ℝ) := lt_of_lt_of_le (by positivity) hx48R
   have hx1R : (1 : ℝ) ≤ (x : ℝ) := le_trans (by norm_num) hx48R
-  have hL96 : (96 : ℝ) ≤ Real.log x := opf_log_ge_96 x hx48R
+  have hL96 : (96 : ℝ) ≤ Real.log x := log_ge_96 x hx48R
   obtain ⟨_, _, hZlog_le, hZlog_ge⟩ := opf_window_floor_bounds x hx48R (γ := 1 / 8) (le_refl _)
   obtain ⟨_, _, hYlog_le, hYlog_ge⟩ := opf_window_floor_bounds x hx48R (γ := 1 / 3) (by norm_num)
   -- `log x ≤ x^{1/16}` and `2 ≤ x^{1/16}`
@@ -634,7 +634,7 @@ theorem op_ls_facts (Ksw : ℝ) : ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →
     le_trans (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) (le_max_right _ _)) hx
   have hx48R : (10 : ℝ) ^ 48 ≤ (x : ℝ) := by exact_mod_cast hx48
   have hxpos : (0 : ℝ) < (x : ℝ) := lt_of_lt_of_le (by positivity) hx48R
-  have hL96 : (96 : ℝ) ≤ Real.log x := opf_log_ge_96 x hx48R
+  have hL96 : (96 : ℝ) ≤ Real.log x := log_ge_96 x hx48R
   have hLpos : 0 < Real.log x := lt_of_lt_of_le (by norm_num) hL96
   -- `x^{1/12} ≥ log x`, `x^{1/12} ≥ (log x)^3`, `x^{1/12} ≥ 10^4`
   have h12a : Real.log x ≤ (x : ℝ) ^ ((1 : ℝ) / 12) := by

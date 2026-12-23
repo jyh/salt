@@ -21,7 +21,7 @@ door `MRTUniformityXiL2`, supplied at flat regimes only (`mrtUniformityXiL2_hold
 This file changes the SCALE QUANTIFIER ONLY.
 -/
 
-open private spine_False_core_xi_sq mutualInfo_window_comm' from
+open private spine_False_core_xi_sq from
   Salt.Entropy.Chowla.SpineFinal
 
 noncomputable section
@@ -95,7 +95,7 @@ theorem log_chowla_two_budget_head_forallX_sq_count :
   haveI : NeZero H := ⟨by omega⟩
   have hI : I[residueWindow R.eps H : liouvilleWindow H ; logMeasure R.x R.ω]
       ≤ (H : ℝ) / (Real.log H * Real.log (Real.log (Real.log H))) := by
-    rw [mutualInfo_window_comm']; exact hMI
+    rw [mutualInfo_window_comm]; exact hMI
   have hepscR : (R.eps : ℝ) ≤ cE / (32 * Real.log 4) := by rw [hReps]; exact hεcE
   have hH₀ : max H₀red H₀D3 ≤ H :=
     le_trans (le_trans (le_trans (le_trans (le_max_left _ _) (le_max_left _ _))

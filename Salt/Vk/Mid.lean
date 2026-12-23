@@ -183,52 +183,10 @@ theorem vk_ladder_prefix {E : Type*} [NormedAddCommGroup E] (f : ℤ → E)
 
 /-! ## The prefix window bound (schedule-agnostic) -/
 
-/-- Per-block `vk_block_core` at an interior block `N₀ ∈ [N, 2N]` (copy of `Window.vk_block_at`,
-the private full-window helper, re-exposed here to feed the prefix ladder). -/
-private lemma vk_block_prefix_at {k r P P' Y N N₀ : ℕ} {t ρ : ℝ} {js : ℕ}
-    (hk : 19 ≤ k) (hr : r = ⌈(k : ℝ) * Real.log (4 * (k : ℝ) ^ 2)⌉₊)
-    (hρ : ρ = 1 / (16 * (k : ℝ) * r)) (hP' : P' ≤ P)
-    (hY : Y = ⌈(P : ℝ) ^ ((1 : ℝ) / 2)⌉₊)
-    (hNle : N ≤ N₀) (hN₀le : N₀ ≤ 2 * N) (hN1 : 1 ≤ N)
-    (hjs2 : 2 ≤ js) (hjsk : js ≤ k - 1) (htpos : 0 < t)
-    (hD : 8 * ((k : ℝ) * Real.log (16 * k) + 24 * (k : ℝ) ^ 2 * r * Real.log k) ≤ Real.log P)
-    (hW1 : t * (((P + Y : ℕ) : ℝ)) ^ (k + 1) ≤ (N : ℝ) ^ k)
-    (hW2a : (P : ℝ) ^ (-(js : ℝ) - ρ) / (4 * k)
-      ≤ t / (2 * π * ((2 * N : ℝ)) ^ (js + 1)))
-    (hW2b : t * (Y : ℝ) / (2 * π * ((N : ℝ)) ^ (js + 1)) ≤ 1 / 6)
-    (hW2c : 4 * (k : ℝ) ^ 2 * (Y : ℝ) ≤ (N : ℝ)) :
-    ‖∑ n ∈ Finset.Ioc (N₀ : ℤ) (N₀ + P'), eR (phi t n)‖ ≤ 8 * (P : ℝ) ^ (1 - ρ) := by
-  have hN0pos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast Nat.lt_of_lt_of_le Nat.zero_lt_one hN1
-  have hN₀0 : (0 : ℝ) < (N₀ : ℝ) := lt_of_lt_of_le hN0pos (by exact_mod_cast hNle)
-  have hNleR : (N : ℝ) ≤ (N₀ : ℝ) := by exact_mod_cast hNle
-  have hN₀leR : (N₀ : ℝ) ≤ (2 * N : ℝ) := by exact_mod_cast hN₀le
-  have hπ : (0 : ℝ) < 2 * π := by positivity
-  refine vk_block_core hk hr hρ hP' hY hD ?_ ⟨js, ?_, ?_, ?_, ?_⟩
-  · have hkey : t * (((P + Y : ℕ) : ℝ)) ^ (k + 1) ≤ (N₀ : ℝ) ^ k :=
-      le_trans hW1 (by gcongr)
-    rw [div_pow, ← mul_div_assoc, div_le_iff₀ (by positivity)]
-    calc t * (((P + Y : ℕ) : ℝ)) ^ (k + 1) ≤ (N₀ : ℝ) ^ k := hkey
-      _ = ((N₀ : ℝ))⁻¹ * (N₀ : ℝ) ^ (k + 1) := by
-          rw [pow_succ, mul_comm ((N₀ : ℝ) ^ k) (N₀ : ℝ), ← mul_assoc,
-            inv_mul_cancel₀ (ne_of_gt hN₀0), one_mul]
-  · rw [Finset.mem_Icc]; exact ⟨hjs2, hjsk⟩
-  · have hpow : ((N₀ : ℝ)) ^ (js + 1) ≤ ((2 * N : ℝ)) ^ (js + 1) :=
-      pow_le_pow_left₀ hN₀0.le hN₀leR _
-    calc (P : ℝ) ^ (-(js : ℝ) - ρ) / (4 * k)
-        ≤ t / (2 * π * ((2 * N : ℝ)) ^ (js + 1)) := hW2a
-      _ ≤ t / (2 * π * ((N₀ : ℝ)) ^ (js + 1)) := by gcongr
-  · have hpow : ((N : ℝ)) ^ (js + 1) ≤ ((N₀ : ℝ)) ^ (js + 1) :=
-      pow_le_pow_left₀ hN0pos.le hNleR _
-    calc t * (Y : ℝ) / (2 * π * ((N₀ : ℝ)) ^ (js + 1))
-        ≤ t * (Y : ℝ) / (2 * π * ((N : ℝ)) ^ (js + 1)) := by gcongr
-      _ ≤ 1 / 6 := hW2b
-  · calc 4 * (k : ℝ) ^ 2 * (Y : ℝ) ≤ (N : ℝ) := hW2c
-      _ ≤ (N₀ : ℝ) := hNleR
-
 /-- **Prefix window bound.**  Prefix-of-window analogue of `vk_window_bound`: same five per-scale
 worst-case `vk_block_core` hypotheses, but concluding the *prefix* bound
 `‖∑_{(N,y]} eR(phi t n)‖ ≤ 10·N·P^{−ρ}` for every `N < y ≤ 2N`.  Via `vk_ladder_prefix` with the
-per-sub-block prefix bounds from `vk_block_prefix_at`. -/
+per-sub-block prefix bounds from `vk_block_at`. -/
 theorem vk_window_prefix {k r P Y N : ℕ} {t ρ : ℝ} {js : ℕ}
     (hk : 19 ≤ k) (hr : r = ⌈(k : ℝ) * Real.log (4 * (k : ℝ) ^ 2)⌉₊)
     (hρ : ρ = 1 / (16 * (k : ℝ) * r)) (hY : Y = ⌈(P : ℝ) ^ ((1 : ℝ) / 2)⌉₊)
@@ -270,7 +228,7 @@ theorem vk_window_prefix {k r P Y N : ℕ} {t ρ : ℝ} {js : ℕ}
     have : (P' : ℤ) ≤ (P : ℤ) := by rw [hP'val]; linarith [hz2, hbma]
     exact_mod_cast this
   rw [haN₀.symm, hzval]
-  exact vk_block_prefix_at hk hr hρ hP'le hY hNleN₀ hN₀le2N hN1 hjs2 hjsk htpos hD hW1 hW2a hW2b
+  exact vk_block_at hk hr hρ hP'le hY hNleN₀ hN₀le2N hN1 hjs2 hjsk htpos hD hW1 hW2a hW2b
     hW2c
 
 /-! ## The per-scale prefix discharge (schedule witness) -/

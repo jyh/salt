@@ -11,7 +11,7 @@ import Salt.MR.HExit
 
 **The repair of `flags.md`'s "hfloor's seam-datum provenance" entry (2026-07-25,
 GRADE-REF UNASSIGNED-2).**  The prop-A3 column's floor binder — byte-for-byte
-`Prop1Assembly:357`, `HExit:1472`, `HalaszHead:420`, `AnnHead:306`… —
+`Prop1Assembly:357`, `HExit:1472`, `HalaszHead:350`, `AnnHead:306`… —
 
   `(1/32)·loglog X ≤ M_range (seamCoeff (ellLin g) (fun _ => 1) t₀) X T`
 
@@ -37,7 +37,7 @@ lands the chain that actually connects them, with every price in the open.
    `logloglog_two_X_nonneg`), and its `(1/16)` branch numeral is frozen, so it cannot be
    re-run with slack.  The gap is the HALVING: `dist_split_A4` pays a factor `2` to move a
    floor from `f` onto a windowed factor `fg_J`.  **On this column the window is the TRIVIAL
-   indicator, so no halving is owed** — `seamCoeff_trivial_dist_eq` (`HalaszHead:340`) is an
+   indicator, so no halving is owed** — `seamCoeff_trivial_dist_eq` (`HalaszHead:270`) is an
    EXACT identity, not an inequality.  The repair therefore re-runs the frozen stone's own
    components (`dist_one_floor_pow` → `dist_recenter_sq` → `recenter_sq_floor`) one level
    down, where the recentring output `(1/16)loglog X − δ` has a full factor-2 of room above
@@ -52,9 +52,8 @@ lands the chain that actually connects them, with every price in the open.
 
 ## The chain
 
-* **§0** the triple-log bookkeeping — `fp_logloglog_two_X_nonneg`, a verbatim re-derivation of
-  `PropA3Core`'s private `logloglog_two_X_nonneg` (unreachable across files; the statement is
-  byte-identical); `expexp_le_two_X` and `logloglog_mono_of_le` are read from `PropA3Core`.
+* **§0** the triple-log bookkeeping — `expexp_le_two_X`, `logloglog_two_X_nonneg`,
+  `logloglog_mono_of_le`, read from `PropA3Core`.
 * **§1** `dist_one_floor_uniform` — the constant-datum floor made `b`-UNIFORM on the capped
   height range `1 ≤ |b| ≤ X`:
   `(1/4)loglog X − 5·logloglog(2X+16) − C ≤ 𝔻²(1, n^{ib}; X)`.  The `(3/4)·loglog(|b|+3)`
@@ -91,20 +90,8 @@ namespace Salt.MR
 
 /-! ## §0 — the triple-log bookkeeping
 
-A verbatim, byte-identical re-derivation of `PropA3Core`'s private `logloglog_two_X_nonneg`. Its
-siblings `expexp_le_two_X` and `logloglog_mono_of_le` are public since O13-e batch 2. -/
-
-/-- `logloglog(2X+16) ≥ 0` for `X ≥ e` (verbatim `PropA3Core.logloglog_two_X_nonneg`) — what
-makes the in-statement `−5·logloglog(2X+16)` a genuine downward correction. -/
-private lemma fp_logloglog_two_X_nonneg {X : ℝ} (hX : Real.exp 1 ≤ X) :
-    0 ≤ Real.log (Real.log (Real.log (2 * X + 16))) := by
-  have hXpos : 0 < X := lt_of_lt_of_le (Real.exp_pos 1) hX
-  have hlogpos : 0 < Real.log (2 * X + 16) := Real.log_pos (by linarith)
-  have h1 : Real.exp 1 ≤ Real.log (2 * X + 16) :=
-    (Real.le_log_iff_exp_le (by linarith)).mpr (expexp_le_two_X hX)
-  have h2 : (1 : ℝ) ≤ Real.log (Real.log (2 * X + 16)) :=
-    (Real.le_log_iff_exp_le hlogpos).mpr h1
-  exact Real.log_nonneg h2
+`PropA3Core`'s `expexp_le_two_X`, `logloglog_two_X_nonneg` and `logloglog_mono_of_le`, read from
+there. -/
 
 /-! ## §1 — the constant-datum floor, made height-uniform -/
 
@@ -181,7 +168,7 @@ theorem seam_floor_of_cap_pointwise :
   intro f hf t₀ t t₁ X hX hb1 hbX hcap hgate
   have hlogX1 : (1 : ℝ) ≤ Real.log X := le_log_of_exp_le hX
   have hℓnn : 0 ≤ Real.log (Real.log X) := Real.log_nonneg hlogX1
-  have hL3nn : 0 ≤ Real.log (Real.log (Real.log (2 * X + 16))) := fp_logloglog_two_X_nonneg hX
+  have hL3nn : 0 ≤ Real.log (Real.log (Real.log (2 * X + 16))) := logloglog_two_X_nonneg hX
   -- the height, in the bare frame: the `t₀`-shift cancels
   have hshift : t + t₀ - (t₁ + t₀) = t - t₁ := by ring
   have hfl : (1 / 4) * Real.log (Real.log X)
@@ -318,7 +305,7 @@ theorem cap_gate_satisfiable {X : ℝ} (hX : Real.exp 1 ≤ X) :
 /-- **F-3 — THE COLUMN'S BINDER (`Mrange_seam_floor_column`).**  `Mrange_seam_floor_of_cap` at
 the column's datum `f = ellLin g` (1-bounded by `ellLin_norm_le_one` from the corpus-standard
 PRIME bound on `g`).  The conclusion is the prop-A3 column's `hfloor` binder BYTE-FOR-BYTE
-(`Prop1Assembly:357`, `HExit:1472`, `HalaszHead:420`, `AnnHead:306/343/401/…`):
+(`Prop1Assembly:357`, `HExit:1472`, `HalaszHead:350`, `AnnHead:306/343/401/…`):
 
   `(1 / 32) * Real.log (Real.log X) ≤ M_range (seamCoeff (ellLin g) (fun _ => 1) t₀) X T`.
 

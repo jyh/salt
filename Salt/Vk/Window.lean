@@ -32,7 +32,7 @@ open scoped BigOperators
 /-- **Per-block `vk_block_core` at an interior block `N₀ ∈ [N, 2N]`.**  Given the per-scale
 worst-case hypotheses (`hW1` at `N`, `hW2a` at `2N`, `hW2b`/`hW2c` at `N`), monotonicity in `N₀`
 recovers the block-specific `vk_block_core` hypotheses, so the per-block Weyl bound holds. -/
-private lemma vk_block_at {k r P P' Y N N₀ : ℕ} {t ρ : ℝ} {js : ℕ}
+lemma vk_block_at {k r P P' Y N N₀ : ℕ} {t ρ : ℝ} {js : ℕ}
     (hk : 19 ≤ k) (hr : r = ⌈(k : ℝ) * Real.log (4 * (k : ℝ) ^ 2)⌉₊)
     (hρ : ρ = 1 / (16 * (k : ℝ) * r)) (hP' : P' ≤ P)
     (hY : Y = ⌈(P : ℝ) ^ ((1 : ℝ) / 2)⌉₊)

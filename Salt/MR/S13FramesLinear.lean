@@ -436,17 +436,6 @@ theorem s13_g2_jfloor_of_MSelect_L {Cg δ₀ Λ : ℝ} {R : ChowlaRegime} {M : �
     4 * Real.log 263 + 48 * Λ ≤ ((doorRowFloorL M : ℕ) : ℝ) := by
   exact s13_g2_jfloor_of_MSelect_L_gk 0 hΛ hS.to_gk0
 
-/-- `8·(4^m)² = 2^{4m+3}` — the headroom field's exponent, normalised (the landed
-`s13_headroom_pow` is private to `S13FramesA`, so it is re-derived here). -/
-private theorem s13_headroom_pow_L (m : ℕ) : 8 * (4 ^ m) ^ 2 = 2 ^ (4 * m + 3) := by
-  have h1 : (4 : ℕ) ^ m = 2 ^ (2 * m) := by rw [pow_mul]; norm_num
-  have h2 : ((2 : ℕ) ^ (2 * m)) ^ 2 = 2 ^ (4 * m) := by
-    rw [← pow_mul]
-    congr 1
-    ring
-  rw [h1, h2, pow_add]
-  ring
-
 /-- **⟦THE LINEAR `M`-SELECTION SYSTEM IS NONEMPTY AT THE REGIME'S HEADROOM⟧**
 (`s13_MSelect_L_of_headroom`) — the landed walk at the LINEAR block exponent.  The four
 non-scale demands are carried; the block ceiling is discharged from `R.hPHheadroom`. -/
@@ -464,7 +453,7 @@ theorem s13_MSelect_L_of_headroom {Cg δ₀ Λ : ℝ} {R : ChowlaRegime} {M : �
   have hnat : 4 * s13BlockFloor_L M ≤ 8 * (4 ^ m) ^ 2 := by
     have h1 : 4 * s13BlockFloor_L M = 2 ^ (s13BlockExp_L M + 2) := by
       rw [s13BlockFloor_L, pow_add]; ring
-    rw [h1, s13_headroom_pow_L]
+    rw [h1, s13_headroom_pow]
     exact Nat.pow_le_pow_right (by norm_num) (by omega)
   have hcast : ((4 * s13BlockFloor_L M : ℕ) : ℝ) ≤ ((8 * (4 ^ m) ^ 2 : ℕ) : ℝ) := by
     exact_mod_cast hnat
@@ -490,7 +479,7 @@ theorem s13_MSelect_L_of_headroom_gk (K : ℕ) {Cg δ₀ Λ : ℝ} {R : ChowlaRe
   have hnat : 4 * s13BlockFloor_L_gk K M ≤ 8 * (4 ^ m) ^ 2 := by
     have h1 : 4 * s13BlockFloor_L_gk K M = 2 ^ (s13BlockExp_L_gk K M + 2) := by
       rw [s13BlockFloor_L_gk, pow_add]; ring
-    rw [h1, s13_headroom_pow_L]
+    rw [h1, s13_headroom_pow]
     exact Nat.pow_le_pow_right (by norm_num) (by omega)
   have hcast : ((4 * s13BlockFloor_L_gk K M : ℕ) : ℝ) ≤ ((8 * (4 ^ m) ^ 2 : ℕ) : ℝ) := by
     exact_mod_cast hnat
@@ -618,7 +607,7 @@ theorem s13_MSelect'_L_of_headroom {Cg δ₀ Λ ρ : ℝ} {R : ChowlaRegime} {M 
   have hnat : 4 * s13BlockFloor_L M ≤ 8 * (4 ^ m) ^ 2 := by
     have h1 : 4 * s13BlockFloor_L M = 2 ^ (s13BlockExp_L M + 2) := by
       rw [s13BlockFloor_L, pow_add]; ring
-    rw [h1, s13_headroom_pow_L]
+    rw [h1, s13_headroom_pow]
     exact Nat.pow_le_pow_right (by norm_num) (by omega)
   have hcast : ((4 * s13BlockFloor_L M : ℕ) : ℝ) ≤ ((8 * (4 ^ m) ^ 2 : ℕ) : ℝ) := by
     exact_mod_cast hnat
@@ -646,7 +635,7 @@ theorem s13_MSelect'_L_of_headroom_gk (K : ℕ) {Cg δ₀ Λ ρ : ℝ} {R : Chow
   have hnat : 4 * s13BlockFloor_L_gk K M ≤ 8 * (4 ^ m) ^ 2 := by
     have h1 : 4 * s13BlockFloor_L_gk K M = 2 ^ (s13BlockExp_L_gk K M + 2) := by
       rw [s13BlockFloor_L_gk, pow_add]; ring
-    rw [h1, s13_headroom_pow_L]
+    rw [h1, s13_headroom_pow]
     exact Nat.pow_le_pow_right (by norm_num) (by omega)
   have hcast : ((4 * s13BlockFloor_L_gk K M : ℕ) : ℝ) ≤ ((8 * (4 ^ m) ^ 2 : ℕ) : ℝ) := by
     exact_mod_cast hnat

@@ -135,22 +135,12 @@ lemma nearBump_measurable (c δ B : ℝ) : Measurable (nearBump c δ B) := by
   rw [nearBump_eq_indicator]
   exact (measurable_const.indicator measurableSet_Ioo)
 
-/-- A bounded measurable real function is interval-integrable (the `Lemma14` device, re-derived
-here because that file's copy is `private`). -/
-lemma bdd_meas_intervalIntegrable {f : ℝ → ℝ} {C : ℝ} (p q : ℝ)
-    (hm : Measurable f) (hb : ∀ x, ‖f x‖ ≤ C) : IntervalIntegrable f volume p q :=
-  ⟨MeasureTheory.Integrable.mono'
-      (_root_.intervalIntegrable_const (μ := volume) (c := C) (a := p) (b := q)).1
-      hm.aestronglyMeasurable (Filter.Eventually.of_forall hb),
-   MeasureTheory.Integrable.mono'
-      (_root_.intervalIntegrable_const (μ := volume) (c := C) (a := p) (b := q)).2
-      hm.aestronglyMeasurable (Filter.Eventually.of_forall hb)⟩
-
 /-- `nearBump c δ B` is interval integrable on any `[p, q]` at `0 ≤ B`: measurable and bounded
-by `B` (`bdd_meas_intervalIntegrable`). Read once in this file; no consumer outside it. -/
+by `B` (`bounded_measurable_intervalIntegrable`). Read once in this file; no consumer outside it. -/
 lemma nearBump_intervalIntegrable {c δ B : ℝ} (hB : 0 ≤ B) (p q : ℝ) :
     IntervalIntegrable (nearBump c δ B) volume p q := by
-  refine bdd_meas_intervalIntegrable (C := B) p q (nearBump_measurable c δ B) (fun y => ?_)
+  refine bounded_measurable_intervalIntegrable (C := B) p q (nearBump_measurable c δ B)
+    (fun y => ?_)
   rw [Real.norm_of_nonneg (nearBump_nonneg hB)]
   exact nearBump_le hB
 
@@ -574,7 +564,7 @@ lemma bumpSum_cap (s0 : Finset ℕ) {δ B c y : ℝ} (hB : 0 ≤ B) (hδ0 : 0 �
 by `s0.card * B` (`bumpSum_le_card`). Read once in this file; no consumer outside it. -/
 lemma bumpSum_intervalIntegrable (s0 : Finset ℕ) {δ B : ℝ} (hB : 0 ≤ B) (c p q : ℝ) :
     IntervalIntegrable (bumpSum s0 δ B c) volume p q := by
-  refine bdd_meas_intervalIntegrable (C := (s0.card : ℝ) * B) p q
+  refine bounded_measurable_intervalIntegrable (C := (s0.card : ℝ) * B) p q
     (bumpSum_measurable s0 δ B c) (fun y => ?_)
   rw [Real.norm_of_nonneg (bumpSum_nonneg s0 hB)]
   exact bumpSum_le_card s0 hB
@@ -715,7 +705,7 @@ Read twice in this file and by `KernelCarry` and `ParsevalSingle`. -/
 lemma gapMaj_sq_intervalIntegrable (s0 : Finset ℕ) {X T δ : ℝ} (hX : 1 ≤ X) (hT : 0 < T)
     (hδ0 : 0 < δ) (h₁ h₂ p q : ℝ) :
     IntervalIntegrable (fun x : ℝ => gapMaj s0 X T δ h₁ h₂ x ^ 2) volume p q := by
-  refine bdd_meas_intervalIntegrable
+  refine bounded_measurable_intervalIntegrable
     (C := (24 * (s0.card : ℝ) * (Real.pi + 2 * Real.log (1 + T))
       + 24 * (12 * X / (T * δ) + (8 * X / T) * (1 + Real.log (3 * X)))) ^ 2) p q
     ((gapMaj_measurable s0 X T δ h₁ h₂).pow_const 2) (fun x => ?_)
@@ -883,55 +873,6 @@ theorem gapMaj_meansq_sqrt (s0 : Finset ℕ) {X T h₁ h₂ : ℝ} (hX : 1 ≤ X
 
 /-! ## Part G — X4: the consumer exit, with the gap entering in mean square -/
 
-/-- The `max`-regularized weighted `V`-difference (a local copy of `Lemma14`'s `vdiffR`,
-written when that copy was `private`).  Globally continuous in `x`, and equal to the honest
-weighted difference for `x ≥ X`. -/
-private def vdiffQ (A : ℝ → ℂ) (X h₁ h₂ α β x : ℝ) : ℂ :=
-  ((1 / h₁ : ℝ) : ℂ) * (I * ∫ u in x..(x + h₁), tailTr A α β (X / 2) u)
-    - ((1 / h₂ : ℝ) : ℂ) * (I * ∫ u in x..(x + h₂), tailTr A α β (X / 2) u)
-
-/-- `x ↦ vdiffQ A X h₁ h₂ α β x` is continuous for a continuous `A` and `0 < X`: a difference of
-two window integrals of the continuous `tailTr A α β (X / 2)`. Private; read once in this
-file. -/
-private lemma vdiffQ_continuous {A : ℝ → ℂ} (hA : Continuous A) {X : ℝ} (hX : 0 < X)
-    (h₁ h₂ α β : ℝ) : Continuous (fun x : ℝ => vdiffQ A X h₁ h₂ α β x) := by
-  have hFr : Continuous (tailTr A α β (X / 2)) := tailTr_continuous hA α β (by linarith)
-  simp only [vdiffQ]
-  exact (continuous_const.mul (continuous_const.mul (continuous_window_integral hFr h₁))).sub
-    (continuous_const.mul (continuous_const.mul (continuous_window_integral hFr h₂)))
-
-/-- For `X ≤ x` and `0 ≤ h₁`, `0 ≤ h₂`, `vdiffQ A X h₁ h₂ α β x` is `(1 / h₁) * vSeg A x h₁ α β`
-minus `(1 / h₂) * vSeg A x h₂ α β`: on `[x, x + h]` the regularized `tailTr` is the tail
-transform (`tailTr_eq`, `vSeg_eq_tailT_integral`). Private; read once in this file. -/
-private lemma vdiffQ_eq {A : ℝ → ℂ} (hA : Continuous A) {X x h₁ h₂ : ℝ}
-    (hX : 0 < X) (hx : X ≤ x) (hh1 : 0 ≤ h₁) (hh2 : 0 ≤ h₂) {α β : ℝ} :
-    vdiffQ A X h₁ h₂ α β x
-      = ((1 / h₁ : ℝ) : ℂ) * vSeg A x h₁ α β - ((1 / h₂ : ℝ) : ℂ) * vSeg A x h₂ α β := by
-  have hx0 : (0 : ℝ) < x := lt_of_lt_of_le hX hx
-  have key : ∀ h : ℝ, 0 ≤ h →
-      vSeg A x h α β = I * ∫ u in x..(x + h), tailTr A α β (X / 2) u := by
-    intro h hh
-    rw [vSeg_eq_tailT_integral hA hx0 hh]
-    congr 1
-    refine intervalIntegral.integral_congr (fun u hu => ?_)
-    rw [Set.uIcc_of_le (by linarith : x ≤ x + h), Set.mem_Icc] at hu
-    exact (tailTr_eq A α β (by linarith [hu.1] : X / 2 ≤ u)).symm
-  simp only [vdiffQ]
-  rw [key h₁ hh1, key h₂ hh2]
-
-/-- `x`-integrability of the squared weighted Perron difference. -/
-private lemma uSlab_diff_sq_intervalIntegrable {A : ℝ → ℂ} (hA : Continuous A) {X h₁ h₂ : ℝ}
-    (hX : 0 < X) (hh1 : 0 < h₁) (hh2 : 0 < h₂) (T : ℝ) :
-    IntervalIntegrable (fun x : ℝ =>
-        ‖((1 / h₁ : ℝ) : ℂ) * uSlab A x h₁ T - ((1 / h₂ : ℝ) : ℂ) * uSlab A x h₂ T‖ ^ 2)
-      volume X (2 * X) := by
-  have hc : Continuous (fun x : ℝ => ‖vdiffQ A X h₁ h₂ (-T) T x‖ ^ 2) :=
-    ((vdiffQ_continuous hA hX h₁ h₂ (-T) T).norm).pow 2
-  refine (hc.intervalIntegrable X (2 * X)).congr (fun x hx => ?_)
-  rw [Set.uIoc_of_le (by linarith : X ≤ 2 * X), Set.mem_Ioc] at hx
-  rw [vdiffQ_eq hA hX hx.1.le hh1.le hh2.le]
-  rfl
-
 /-- **X4 — Lemma 14 in the frozen `Sⱼ` form, with the Perron defect entering in MEAN SQUARE.**
 
 The consumer-side restatement of `lemma14_shortInterval_of_perron`: instead of a single
@@ -1024,7 +965,7 @@ theorem lemma14_shortInterval_meansq (a : ℕ → ℂ) (s0 : Finset ℕ)
       * uSlab (dpolyA a s0) x h₁ (2 * (X / h₁))
       - ((1 / h₂ : ℝ) : ℂ) * uSlab (dpolyA a s0) x h₂ (2 * (X / h₁))‖ - G x)]
   -- integrate the pointwise transfer
-  have hPint := uSlab_diff_sq_intervalIntegrable hAc hXpos hh1' hh2' (2 * (X / h₁))
+  have hPint := uSlab_diff_sq_integrable hAc hXpos hh1' hh2' (2 * (X / h₁))
   have hRint : IntervalIntegrable (fun x : ℝ => 1 / (2 * Real.pi ^ 2)
       * (‖((1 / h₁ : ℝ) : ℂ) * uSlab (dpolyA a s0) x h₁ (2 * (X / h₁))
           - ((1 / h₂ : ℝ) : ℂ) * uSlab (dpolyA a s0) x h₂ (2 * (X / h₁))‖ ^ 2 + G x ^ 2))
