@@ -11219,7 +11219,7 @@ decisions per question.
 
 - 2026-07-25 08:12 PDT (Saturday): **THE MORNING COUNCIL CONVENES** (JYH). NEWS FROM THE ZULIP: a mathlib contributor (7:18 AM) -- tried the author on twitter, no response; **"Please go ahead and make a PR if you like targetting the definition in Formal Conjectures as a maintainer suggested."** The Jacobian PR passes to JYH, target = the FC definition per a maintainer's steer. The council brief follows in-session (the night report + six asks: the FC-PR go, the route-scoped S-3, the D2/D3 pins, the H-4 sitting, the Z2 wave, the SaltBench slot).
 
-- 2026-07-25 08:55 PDT: COUNCIL #1 CLOSED (the Jacobian PR GO on the mathlib-Counterexamples reading; JYH's reply sent w/ "mathlib's" added; FC-ALIGN aloft on the definition diff -- the discovery: FC#4474 is an OPEN PR by Paul-Lez adding answer(False), attribution discussion live; "the author" that contributor tried = Alpöge, no response). COUNCIL #2 CLOSED: **S-3 RATIFIED ROUTE-SCOPED WITH THE TRIPWIRE** (ball leg halves to 1/(2e); the 8.3/L3 arm keeps 1/(32e); the H-4/H-6 block must verify the un-halved supply reaches L3 before any 8.3 assembly wave -- else the balance page returns to JYH). Triple silicon-acct 4/6/5 -- the night barely dented the pool.
+- 2026-07-25 08:55 PDT: COUNCIL #1 CLOSED (the Jacobian PR GO on the mathlib-Counterexamples reading; JYH's reply sent w/ "mathlib's" added; FC-ALIGN aloft on the definition diff -- the discovery: FC#4474 is an OPEN PR adding answer(False), attribution discussion live; "the author" that contributor tried = the announcing author, no response). COUNCIL #2 CLOSED: **S-3 RATIFIED ROUTE-SCOPED WITH THE TRIPWIRE** (ball leg halves to 1/(2e); the 8.3/L3 arm keeps 1/(32e); the H-4/H-6 block must verify the un-halved supply reaches L3 before any 8.3 assembly wave -- else the balance page returns to JYH). Triple silicon-acct 4/6/5 -- the night barely dented the pool.
 
 - 2026-07-25 09:05 PDT: COUNCIL #3 CLOSED: the three U-pins RATIFIED (delta := P_J^{-alpha_J}; Qseq < P_L12; the block-support condition). WAVE B DISPATCHES (U-3 the well-spaced discretization + U-4 the thinness via L8 w/ the D1 adapter + U-1 the L12-on-subset).
 
@@ -11241,7 +11241,7 @@ decisions per question.
 
 - 2026-07-25 14:10 PDT: **DINITZ-REPAIR LANDS -- the artifact is PUBLICATION-READY** (Opus 5, 139k): the full queue applied + three judgement upgrades: **DGGCostConjectureFull_of_DGGCostConjecture** (the "Full is weaker" claim now KERNEL-CHECKED, not asserted); **two_dmax_conclusion_holds_here** (the no-conflict-with-TVZ-1.8 claim kernel-checked by decide -- the README's defense is a theorem); dgg_cost_conjecture_false re-derived from the headline alone. The headline: **goemans_cost_conjecture_false : NOT DGGCostConjectureFull Q** (the literature-faithful form -- simple, loopless, acyclic, capacitated -- refuted; the dgg name kept as the searchable alias). Scaffolding at jacobian-verify's standard (same mathlib rev; LICENSE byte-identical; two-route reproduce). 35 headline axiom lines all <= the three; two BELOW. Gates green, stderr EMPTY, check.py verbatim. **THE PUBLICATION CALL TO JYH**: (1) create + push public jyh/dinitz-verify; (2) the bracket-marked planar corollary sentence (TVZ Thm 1.8's 2*d_max cannot improve to d_max) -- ratify or strike; (3) the optional Zulip note (JYH voice). Aloft: H4-WAVE.
 
-- 2026-07-25 14:50 PDT: **THE FC WALKTHROUGH COMPLETES -- ALL RATIFIED** (JYH): the conjecture confirmed field-general (k char-zero, NOT R); ours stays concrete at Q + the C twin (Option 1, ~50 ln; Paul's generality understood as FORCED by FC's per-k statement shape -- the complementarity design); the C.1 bridge + the second-conjunct trap walked; the attribution rulings stand + the three decisions: the FC-alignment docstring citation YES, deancureton moot (no rescaling), the Zulip-thread link in the PR body YES. THE PLAN ARMED: final-align after Paul's push tomorrow, Option 1 applied, JYH line-review, the fork-flow ceremony, JYH-voice PR text. NEXT: the DINITZ publication call.
+- 2026-07-25 14:50 PDT: **THE FC WALKTHROUGH COMPLETES -- ALL RATIFIED** (JYH): the conjecture confirmed field-general (k char-zero, NOT R); ours stays concrete at Q + the C twin (Option 1, ~50 ln; #4474's generality understood as FORCED by FC's per-k statement shape -- the complementarity design); the C.1 bridge + the second-conjunct trap walked; the attribution rulings stand + the three decisions: the FC-alignment docstring citation YES, the rescaling credit moot (no rescaling), the Zulip-thread link in the PR body YES. THE PLAN ARMED: final-align after the #4474 push tomorrow, Option 1 applied, JYH line-review, the fork-flow ceremony, JYH-voice PR text. NEXT: the DINITZ publication call.
 
 - 2026-07-25 15:00 PDT: ***DINITZ-VERIFY IS PUBLIC*** (JYH: "all ratified, let's go for it"): the planar-corollary sentence UN-BRACKETED (ratified); the repo staged at ~/projects/claude/dinitz-gist, final-gated (exit 0, the 35 axiom lines), single clean commit (NO session trailers per the public-repo law), **pushed to github.com/jyh/dinitz-verify (PUBLIC, Apache-2.0)** -- the kernel referee's SECOND public artifact, within ~30 hours of Rybin's announcement. The Zulip facts sheet delivered (~/Downloads/dinitz-zulip-facts.md; JYH phrases, the community-voice law). The pattern now stands as a PAIR: jacobian-verify + dinitz-verify -- two AI-discovered counterexamples, two kernel verifications, one referee that cannot be bribed.
 
@@ -11261,7 +11261,7 @@ decisions per question.
 
 - 2026-07-25 10:37 PDT (TRUE CLOCK): **THE THIRD CLOCK-DRIFT — the same law, broken the same way** (JYH's catch: "it is actually 10:35am Saturday"): every stamp after the council's 08:12 entry (08:55 through "17:55") is narrative-inflated — the true span of the ENTIRE Saturday board so far (the council 6/6, the FC walkthrough, dinitz-verify built+refuted+repaired+published, the Zulip + X posts, ALL FIVE H-stones, Wave B, Z2, the voice sweep) is ~08:00–10:35 — two and a half hours, not a day. The sequence and content of every entry stand; the stamps lie. THE MECHANICAL FIX ADOPTED (no more discipline-by-intention): every ledger append now embeds $(date) in the same shell command — the stamp cannot drift because it is never typed. Strike three on the stamps-from-date law; the law now lives in the tooling, not the memory.
 
-- 2026-07-25 10:46 PDT: **THE STANDING ORDER RENEWED AND WIDENED (JYH): the door road runs AUTONOMOUSLY until finished** -- "much of this is mechanical, keep pushing it forward until finished, unless we encounter a block or my input is needed." THE OPERATING CONTRACT: the pipeline (scope -> freeze -> refute -> wave -> ceremony) runs station by station down the door ladder (hCenter -> the seam close -> U-8/U-9/L3 -> A3a-R3 -> thm_A2'/A1' -> the Sec-9 glue -> S7 ARC -> the S9 block -> the Siegel arm -> S10b/S11 -> THE COMPOSE); design blocks get refuters per posture; Fable-tier rulings made in-session per the established pattern; JYH-GATES surfaced when they arise: frozen-statement changes beyond the exploration tier, scope changes, publishing, the Jacobian PR (tomorrow, after Paul's push -- line-review + ceremony), the D-1 reservation list (maestro drafts today), the approval strategy (JYH checks status), replies on Zulip/X. Ceremonies + the mechanically-stamped ledger throughout; seat sync at each close-of-board. Aloft now: HCENTER-SCOPE, SMALLSTONES.
+- 2026-07-25 10:46 PDT: **THE STANDING ORDER RENEWED AND WIDENED (JYH): the door road runs AUTONOMOUSLY until finished** -- "much of this is mechanical, keep pushing it forward until finished, unless we encounter a block or my input is needed." THE OPERATING CONTRACT: the pipeline (scope -> freeze -> refute -> wave -> ceremony) runs station by station down the door ladder (hCenter -> the seam close -> U-8/U-9/L3 -> A3a-R3 -> thm_A2'/A1' -> the Sec-9 glue -> S7 ARC -> the S9 block -> the Siegel arm -> S10b/S11 -> THE COMPOSE); design blocks get refuters per posture; Fable-tier rulings made in-session per the established pattern; JYH-GATES surfaced when they arise: frozen-statement changes beyond the exploration tier, scope changes, publishing, the Jacobian PR (tomorrow, after the #4474 push -- line-review + ceremony), the D-1 reservation list (maestro drafts today), the approval strategy (JYH checks status), replies on Zulip/X. Ceremonies + the mechanically-stamped ledger throughout; seat sync at each close-of-board. Aloft now: HCENTER-SCOPE, SMALLSTONES.
 
 - 2026-07-25 10:58 PDT: **HCENTER-SCOPE DELIVERS THE LAST SOCKET'S MAP** (Opus 5, 255k; the freeze banked in hsup-design.md; flags updated): **ROUTE A ALONE SURVIVES** (the S1'/hat wire, ~1450-2380 ln all A-C -- comparable to the H-block); THREE ROUTES REFUTED WITH ARITHMETIC (the box-collapse's (X/y)^{2eta} wall quantified; Route B's (logX)^2 main-term page -- the min-kernel machinery declared IRRELEVANT to pointwise sockets forever; the L2 circularity re-confirmed; GS-7.1-at-the-centre refused -- a transfer manufactures nothing). THE FINDINGS: **Mglob** (the global-min distance -- the missing object, formalizing the ratified centre semantics; ADOPTED at maestro tier); **the hgrade epsilon** (the sharp kernel's loglog deficit -- RULED under the existential-c0 posture, the supplier carries +eps; Route D the priced fallback); **the gate-(b) shape catch** (the recorded target TRUE BUT UNCOMPOSABLE -- X^beta divergent at every polylog y; the honest product IS GHS's own; flags); the stale hpret PENDING retired (head_sigma_bound landed since); the E-page at y=(logX)^4 BEATS the fallback by 0.99 powers of log. **A7-HOIST dispatched** (the uniform-constant restatement, independent) **+ the refuter pass on the freeze aloft** (SHAPE-REF + GRADE-REF). The main wave fires on the verdicts. SMALLSTONES ceremonied earlier (audit +5, All green 9385; lemma12 FULLY collapsed at 64/P^2; the hMball Mertens conversion landed w/ two named sub-residuals: the twist-slot transfer [A/B] + the X->[X,2X] scale drift [B] -- folded into the coming wave).
 
@@ -11995,7 +11995,7 @@ banked. R2-WAVE (the big pin family) still aloft.
 
 ---
 
-**2026-07-26 08:54 PDT — JACOBIAN GO (JYH: "let's continue as planned. Option 1"): JACOBIAN-ALIGN dispatched against the MERGED FC #4474 (Paul merged today; comp diagrammatic CONFIRMED; FC now carries answer(False) + the counterexample inline; kbuzzard's statement-fidelity pushback noted; deancureton attribution refresh surfaced). Staging only — JYH line-reviews before any PR. Dinitz thread closed gracefully (the reply posted).**
+**2026-07-26 08:54 PDT — JACOBIAN GO (JYH: "let's continue as planned. Option 1"): JACOBIAN-ALIGN dispatched against the MERGED FC #4474 (merged today; comp diagrammatic CONFIRMED; FC now carries answer(False) + the counterexample inline; a reviewer's statement-fidelity pushback noted; an attribution refresh surfaced). Staging only — JYH line-reviews before any PR. Dinitz thread closed gracefully (the reply posted).**
 
 **DECISION REGISTER (new, ripens post-flagship): THE VERIFICATION-ROLE
 STANCE — JYH's big-picture question: as AI-borne breakthroughs accelerate,
@@ -12029,7 +12029,7 @@ the memo's C.9 convergence) and REVERTED to det = −2 — FC's objects now
 IDENTICAL to ours (convergence, both transcribe Alpöge 3.1; the "same as
 FC?" question pre-armed in the PR-body facts). Our route SHORTER than FC's
 (no helper decls; congrFun → aeval_bind₁ → keller_not_injective; the
-comp-trap discarded conjunct compiled first try). deancureton: NO credit
+comp-trap discarded conjunct compiled first try). A third contributor: NO credit
 owed (the rescaled map was reverted; surviving contributions unused).
 DecidableEq carried vs FC's open Classical (mathlib's linter forbids;
 refuting the weaker statement — safe direction, documented). All linters
@@ -12337,7 +12337,7 @@ side-goals**; positivity DOES find 0 ≤ atom hypotheses (G5's trap
 narrowed). The door road next: A3a-R3 (fresh-context scope on the banked
 ladder).
 
-**2026-07-26 15:06 PDT — the Felix reply POSTED (JYH's words, two precision fixes: 'predates the FC disproof', 'align with the FC statement'; the deferral clean). JYH syncing with jas; DOOR-SCOPE dispatching (A3a-R3, the ladder below the seam).**
+**2026-07-26 15:06 PDT — the reviewer's reply POSTED (JYH's words, two precision fixes: 'predates the FC disproof', 'align with the FC statement'; the deferral clean). JYH syncing with jas; DOOR-SCOPE dispatching (A3a-R3, the ladder below the seam).**
 
 ---
 
@@ -13001,9 +13001,9 @@ JYH-morning items per the register. The morning brief follows.
 ---
 
 **2026-07-27 07:12 PDT — the morning sweep + the council table set.** Caffeinate sentinel
-67161 killed (the Monday item). #42116: Felix's duplication challenge
+67161 killed (the Monday item). #42116: a reviewer's duplication challenge
 answered by JYH last night (own words, the graceful close-offer);
-**ocfnash (maintainer) engaged constructively** — merge master + try the
+**a maintainer engaged constructively** — merge master + try the
 new eval_det tactic; EVAL-DET experiment aloft (prepare-not-push). jas
 seat read: arc2-prototypes mid-flight (BINDVALUE Swift/Rust + POLYAREA +
 EVALBOUNDS — per-port gates, counted residues). The council doc drafted at
@@ -13021,7 +13021,7 @@ through the Bird-algorithm certificate chain) fires via the
 Matrix.eta_fin_three bridge and CLOSES THE GOAL ALONE — the trailing ring
 deleted, the maxRecDepth 8000 workaround GONE, 6.5s → 1.5s, net −2 ln,
 axioms/lint clean. Local commit a505176; 57 commits unpushed — the push and
-the ocfnash reply are JYH's (own-words law; the facts sheet is in the
+the maintainer reply are JYH's (own-words law; the facts sheet is in the
 council doc, decision 5). Council doc updated pre-sitting.
 
 ---
@@ -13070,7 +13070,7 @@ S8-INV + S8-SRC (the rescope's supply/demand halves — my synthesis + the
 refuter pass follow), LANDAU-ODD (the FE stone at natural generality),
 GOLD-INV (coverage + effectivity + the Siegel coastline for the dichotomy
 port), GS-INV (the Lemma-4 inventory against the landed Halász corpus).
-JYH's afternoon: the math-acct swap, the ocfnash reply, the ~5pm jason cloud
+JYH's afternoon: the math-acct swap, the maintainer reply, the ~5pm jason cloud
 bridge (the routine prompt gains bigXiArcTight_twelve in the spot-checks).
 The grand slate stands: after water, salt, the pearl, and the gold.
 
