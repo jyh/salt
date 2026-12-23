@@ -26,8 +26,10 @@ that none of them is.
   factor `(log(5T+1))^{3/4}·(loglog(5T+1))^4`.  The `4/3` is what pays for the `3/4`.
 * `socket_nonvacuous` — the composition: there are absolute `C, c > 0` such that for EVERY
   modulus `q ≠ 0` there is a height `T ≥ 3` at which `HalaszPrimesChi C c q T` holds
-  OUTRIGHT, with no hypothesis in front of it.  The gated pair row really does inhabit the
-  socket, at every modulus.
+  OUTRIGHT, with no hypothesis in front of it.  ⚠ It says too little: `T = 3` satisfies it by
+  Cauchy–Schwarz (`SocketFreeWitness.lean`).
+* `halaszPrimesChi_eventually` — the certificate: the same `C, c`, and for every modulus the socket
+  at EVERY height from some `T₁(q)` on.  The gated pair row really does inhabit the socket.
 * `mmuChiRate_instantiated` — the `χ`-twisted Möbius rate fired at the EXTREME height
   `t = y` (the top of `MmuChiRate`'s `|t| ≤ y` window), at saving `A = 1`.
 * `q_one_in_range` — the conductor gate `q ≤ (log y)^12` is met by `q = 1` from `y = 3` on,
@@ -144,16 +146,17 @@ theorem gates_jointly_satisfiable {T₀ Kq Ks : ℝ} (hT₀ : 3 ≤ T₀) (hKs :
       le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hprod
     exact mul_le_mul_of_nonneg_left hb hKs.le
 
-/-- **THE NON-VACUITY CERTIFICATE.**  The gated pair row really does deliver the pointwise
-socket: there are absolute `C, c > 0` such that for EVERY modulus `q ≠ 0` there is a height
+/-- **THE SOCKET AT ONE HEIGHT PER MODULUS.**  ⚠ Not a certificate: as stated, `T = 3` satisfies it
+by Cauchy–Schwarz (`socket_nonvacuous_isFree`).  The certificate is `halaszPrimesChi_eventually`,
+below.  There are absolute `C, c > 0` such that for EVERY modulus `q ≠ 0` there is a height
 `T ≥ 3` at which `USetChi.HalaszPrimesChi C c q T` holds outright — no gate, no floor, no
 hypothesis in front of it.
 
 Composition only: `halaszPrimesChi_pointwise_of_gates` supplies `(C, c, T₀, Kq, Ks)` and the
 gated row, `gates_jointly_satisfiable` supplies the `T` that clears all five conditions at
-once, and `3 ≤ T₀ ≤ T` gives the socket's own height floor.  The `T` it produces is the
-astronomical one named in the header (`T ≳ exp(10^66)` at `q = 1`); non-vacuity is a
-statement about inhabitation, not about size. -/
+once, and `3 ≤ T₀ ≤ T` gives the socket's own height floor.  The `T` the proof produces is the
+astronomical one named in the header (`T ≳ exp(10^66)` at `q = 1`); the statement does not say
+so. -/
 theorem socket_nonvacuous :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ (q : ℕ) [NeZero q], ∃ T : ℝ, 3 ≤ T ∧ HalaszPrimesChi C c q T := by
@@ -162,6 +165,39 @@ theorem socket_nonvacuous :
   intro q _
   obtain ⟨T, hT, hG1, hG2, hG3, hG4⟩ := gates_jointly_satisfiable (Kq := Kq) hT₀ hKs q
   exact ⟨T, le_trans hT₀ hT, hpt q T hT hG1 hG2 hG3 hG4⟩
+
+/-- **THE NON-VACUITY CERTIFICATE.**  The gated pair row really does deliver the pointwise socket:
+there are absolute `C, c > 0` such that for every modulus `q ≠ 0` the socket
+`HalaszPrimesChi C c q T` holds at EVERY height `T` from some `T₁(q)` on.  `C` and `c` are chosen
+before `q` and `T`, so a large `C` or a small `c` does not give it: at `P = T^10` the decay
+`exp(−c·log P/((log qT)^{3/4}(loglog qT)^4))` beats every power of `log T`.
+
+The five conditions of `halaszPrimesChi_pointwise_of_gates` hold together at the height that
+`gates_jointly_satisfiable` gives, and each is monotone in `T` from there on: `loglog(5T+1) ≥ 8` by
+the second gate, so `(log(5T+1))^{3/4}·(loglog(5T+1))^4` grows. -/
+theorem halaszPrimesChi_eventually :
+    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
+      ∀ (q : ℕ) [NeZero q], ∃ T₁ : ℝ, 3 ≤ T₁ ∧ ∀ T : ℝ, T₁ ≤ T → HalaszPrimesChi C c q T := by
+  obtain ⟨C, c, T₀, Kq, Ks, hC, hc, hT₀, hKq, hKs, hpt⟩ := halaszPrimesChi_pointwise_of_gates
+  refine ⟨C, c, hC, hc, ?_⟩
+  intro q _
+  obtain ⟨T₁, hT, hG1, hG2, hG3, hG4⟩ := gates_jointly_satisfiable (Kq := Kq) hT₀ hKs q
+  refine ⟨T₁, le_trans hT₀ hT, fun T hTT => ?_⟩
+  have hv : 1 ≤ vkStripConst q := one_le_vkStripConst
+  have hlv : 0 ≤ Real.log (20000 * (vkStripConst q + 8104)) := Real.log_nonneg (by linarith)
+  have hll : 0 ≤ Real.log (Real.log (5 * T₁ + 1)) := by linarith
+  have hl0 : 0 < Real.log (5 * T₁ + 1) := Real.log_pos (by linarith)
+  have hl : Real.log (5 * T₁ + 1) ≤ Real.log (5 * T + 1) :=
+    Real.log_le_log (by linarith) (by linarith)
+  have hL : Real.log (Real.log (5 * T₁ + 1)) ≤ Real.log (Real.log (5 * T + 1)) :=
+    Real.log_le_log hl0 hl
+  have hg : (Real.log (5 * T₁ + 1)) ^ ((3 : ℝ) / 4)
+        * (Real.log (Real.log (5 * T₁ + 1))) ^ (4 : ℕ)
+      ≤ (Real.log (5 * T + 1)) ^ ((3 : ℝ) / 4) * (Real.log (Real.log (5 * T + 1))) ^ (4 : ℕ) :=
+    mul_le_mul (Real.rpow_le_rpow hl0.le hl (by norm_num)) (pow_le_pow_left₀ hll hL 4)
+      (pow_nonneg hll 4) (Real.rpow_nonneg (hl0.le.trans hl) _)
+  exact hpt q T (hT.trans hTT) (hG1.trans hL) (hG2.trans hL) (hG3.trans hg)
+    (hG4.trans (mul_le_mul_of_nonneg_left hg hKs.le))
 
 /-! ## §2 — the twisted Möbius rate, fired inside its own windows -/
 

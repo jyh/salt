@@ -93,7 +93,8 @@ Salt/MR/MRTPropA3.lean::mrtA4ii_far_of_named_splitting	last	free
 Salt/MR/PortAssembly.lean::halaszPrimesChiGated_of_price	last	ordinary
 Salt/MR/PortAssembly.lean::halaszPrimesChiGated_of_price_of	last	ordinary
 Salt/MR/PortNonVacuous.lean::gates_jointly_satisfiable	last	ordinary
-Salt/MR/PortNonVacuous.lean::socket_nonvacuous	nested	ordinary
+# kernel: free by its witness alone, Salt/MR/SocketFreeWitness.lean::socket_nonvacuous_isFree
+Salt/MR/PortNonVacuous.lean::socket_nonvacuous	nested	free
 # kernel: free by its witness alone, Salt/MR/FreeWitnessesRamp.lean::ramp_sliver_bound_isFree
 Salt/MR/RampSliver.lean::ramp_sliver_bound	last	free
 # read 2026-12-21: Ks = exp(-101) makes the premise `exp(-100) ≤ Ks` false
