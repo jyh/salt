@@ -1,0 +1,6 @@
+# Cites that a non-author has read, for scripts/rekey_cites.py (its docstring, A READ CITE, has the rules). That gate follows
+# lines, so a cite whose target line was reworded in place, or that was wrong and was mended by hand, stays stale until somebody
+# has read it. One TAB-separated row each, added by the pull request that needs it:
+#   id, page, cite at BASE, cite at HEAD (or SAME | NONE | QUOTE), line-sha12, target-sha12, author, reader, YYYY-MM-DD
+# `python3 scripts/rekey_cites.py BASE HEAD --draft-reads` prints the rows of what is stale, with `?` where a person writes.
+# A row binds only in the pull request that adds it. Once it is on the base branch it is SPENT: a record, which takes nothing.
