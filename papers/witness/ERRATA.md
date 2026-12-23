@@ -230,6 +230,10 @@ $22\,661$ is a lower estimate of the value a trace at a proven floor would give.
 payable as stated.
 ```
 
+(Added 2026-12-22. The last sentence of this correction is out of date. `Salt.MR.s16BandLaneCBoundedL_holds`
+(`Salt/MR/BandRiderBoundedL.lean`), on main since 2026-12-21, proves the hypothesis with the numeral 40 at every `K`, by
+another route, with the constant 129.)
+
 :1291–1293. The sentence:
 ```text
 The band constant is $A$-free and $K$-free, a property that Step 4 will need in the stronger form of one witness
