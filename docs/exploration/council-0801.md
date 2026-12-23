@@ -77,5 +77,5 @@ refuter). All mechanical or certified.
 ## C5 — HOUSEKEEPING
 
 The ceremony stands at 1029/1031 + GOLD PASS (the two fails are the
-cache olean, C3). The jason account resets on its weekly cycle;
+cache olean, C3). The main-acct resets on its weekly cycle;
 silicon-acct carries the build wave if C1 fires this weekend.

@@ -75,7 +75,7 @@ died under refutation before any executor burned a line.*
 
 ## Standing state
 
-Cloud: the jason-account verification run had produced no branch by the
+Cloud: the main-acct verification run had produced no branch by the
 last sentinel window; the loose sentinel is re-armed (known six branches
 excluded). Accounts: silicon-acct (we stay, per last night's ruling),
 triple was silicon-acct,6,63,41 at close. Tuesday: the approval 1:1 (brief
@@ -101,4 +101,4 @@ after the council.
 
 Also this morning: the personal-time record prepared for the 1:1
 (Record A′ the headline; uncommitted by design). The cloud verification
-run confirmed stalled — re-fire from the jason seat at a natural break.
+run confirmed stalled — re-fire from the main-acct seat at a natural break.
