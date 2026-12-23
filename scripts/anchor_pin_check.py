@@ -586,16 +586,17 @@ def self_test() -> int:
             with _tf.TemporaryDirectory() as td2:
                 planted = Path(td2) / "All_planted.lean"
                 src = real_all.read_text(encoding="utf-8", errors="replace")
-                planted.write_text(
-                    src.replace("`twin_bar/no_twin_weight/least_k_theorem`",
-                                "`siegelWalfisz_holds` · `twin_bar/no_twin_weight/least_k_theorem`",
-                                1),
-                    encoding="utf-8")
+                # The plant goes under the heading itself, and its count is read: a plant
+                # keyed to a phrase of the list stopped changing anything when the phrase left.
+                mut, n_mut = re.subn(r"(?m)^(##\s*OWED[^\n]*\n)",
+                                     r"\1`siegelWalfisz_holds` · ", src, count=1)
+                planted.write_text(mut, encoding="utf-8")
                 ALL_LEAN = planted
                 b2 = _io.StringIO()
                 with _cl.redirect_stdout(b2):
                     n_planted = arm7(doc_real)
-                arm7_pos = n_planted >= 1
+                arm7_pos = (n_mut == 1 and n_planted >= 1
+                            and "`siegelWalfisz_holds`" in b2.getvalue())
                 ALL_LEAN = real_all
                 b3 = _io.StringIO()
                 with _cl.redirect_stdout(b3):
@@ -611,6 +612,35 @@ def self_test() -> int:
              "must stay CLEAN — else T8 proves only that the arm flags everything",
              lambda _o: arm7_neg),
         ]
+
+    # In the public tree a paper can have no path (None): the arms that look a paper up
+    # by its file name must pass over it and still answer.
+    saved = dict(PAPERS)
+    nopath4 = nopath_rev = ""
+    try:
+        with _tf.TemporaryDirectory() as td3:
+            pi = Path(td3) / "pi.tex"
+            pi.write_text(_SELF_PI, encoding="utf-8")
+            PAPERS.clear()
+            PAPERS.update({"Nature": None, "Pi": pi})
+            b4 = _io.StringIO()
+            with _cl.redirect_stdout(b4):
+                arm4("a pin in prose: pi.tex:2, and one of no paper: gone.tex:3\n")
+            nopath4 = b4.getvalue()
+            nopath_rev = check_at_revision("HEAD", "gone.tex", "a phrase")[1]
+    except AttributeError as e:
+        nopath4 = nopath_rev = f"CRASH {e}"
+    finally:
+        PAPERS.clear()
+        PAPERS.update(saved)
+    cases = cases + [
+        ("T10 a paper with no path, ARM 4",
+         "must read the pin of the paper that is here and call the other UNRESOLVED",
+         lambda _o: "pi.tex:2" in nopath4 and "gone.tex:3 — UNRESOLVED" in nopath4),
+        ("T11 a paper with no path, a pin at a revision",
+         "must say that the file is not a known paper, not crash",
+         lambda _o: "not a known paper" in nopath_rev),
+    ]
 
     npass = 0
     for name, expect, pred in cases:
@@ -648,7 +678,7 @@ def check_at_revision(rev: str, relpath: str, phrase: str) -> tuple[bool, str]:
     """
     import subprocess
     name = Path(relpath).name
-    target = next((p for p in PAPERS.values() if p.name == name), None)
+    target = next((p for p in PAPERS.values() if p is not None and p.name == name), None)
     if target is None:
         return False, f"pinned to {relpath}, which is not a known paper — UNRESOLVED"
     repo = REPO if REPO in target.parents else REPO.parent
@@ -999,7 +1029,9 @@ def arm7(doc_text: str) -> int:
     owed_pat = re.compile(r"`([A-Za-z][A-Za-z0-9_:./']*)`")
     parked = {n for n in owed_pat.findall(body)
               if re.search(re.escape("`" + n + "`") + r"\s*\[parked", body)}
-    owed = {n for n in owed_pat.findall(body) if n not in parked and len(n) > 3}
+    # A commit sha in the section's prose ("LANDED at `de7429b`") is not a target.
+    owed = {n for n in owed_pat.findall(body) if n not in parked and len(n) > 3
+            and not re.fullmatch(r"[0-9a-f]{7,40}", n)}
 
     open_rows: dict[int, set[str]] = {}
     for rownum, line in table_rows(doc_text):
@@ -1064,7 +1096,8 @@ def arm4(doc_text: str) -> int:
             # A pin is often written as a bare basename ("main.tex:1261"), so
             # resolve against the papers this table already names before giving up.
             cand = [REPO / rel, REPO.parent / rel]
-            cand += [p for p in PAPERS.values() if p.name == Path(rel).name]
+            cand += [p for p in PAPERS.values()
+                     if p is not None and p.name == Path(rel).name]
             path = next((c for c in cand if c.exists()), None)
             if path is None:
                 print(f"   ?? :{i:<4} {rel}:{pin} — UNRESOLVED, no file at "

@@ -98,7 +98,7 @@ three declarations, and the certificate is where that correspondence becomes che
 ⛔ **THIS PARAGRAPH CARRIED BOTH DEFECT KINDS AT ONCE, AND A TOOL FOUND THEM, NOT A READER.**
 It pinned `:1261` (which is `\end{alltt}}`) and it put *"the certified `A₀` range"* in
 quotation marks as **Pi's words**. *Pi has never contained that string.* Its actual words
-are *"the certified grade window"* (`main.tex:657`) and the binder sentence at `:1265`; the
+are *"the certified grade window"* (`main.tex:797`) and the binder sentence at `:1265`; the
 phrase traces to `docs/exploration/fresh-eyes-0724.md:84`, a 7/24 reading citing L533/L543
 — lines that no longer exist. **A stale pin announces nothing and a stale QUOTE announces
 less**: it looks like evidence, because quotation marks are how this table promises "the
