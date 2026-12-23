@@ -24,7 +24,7 @@ for a constant v bound by an `∃`:
          tree, three levels deep, with the arguments put in for the parameters. The hidden bound is a relation found
          there with v on one side only, that is no sign condition: `∃ x₀, (∀ b, Base b → Gate x₀ b) → P`, where `Gate`
          has a field `x₀ ≤ b`. An equation with v on one side only is read as well, also when H itself is one (`c = v`),
-         and so is `v ≠ E` for an E that is not 0. An equation is dropped only where v is held on both sides, a `≠` where on either.
+         and so is `v ≠ E` for an E that is not 0. An equation is dropped where v is held on both sides (and `0 = v` as a sign condition), a `≠` where on either.
          H may name no variable bound by a `∀` after v, and no constant bound after v with a `∀` between (the ORDER
          rule's condition).
          When v stands inside the call of a function (`dist f (twist v) ≤ c`, a cap at a chosen centre), a bound on v
@@ -74,14 +74,14 @@ DECLARED LIMITS (printed beside every verdict):
     chosen structure (`Door R → P`, `(∀ H, R.Hlo ≤ H → …) → P`), a membership (`K ∈ Set.Ici 2`).
   * Definitions are matched by last name and number of explicit arguments; two of one name are both read.
   * Any written bound on v in the rider's direction, however weak, takes v out of the shape, and so does `-10 ≤ 1 / v` beside `0 < v`, which always holds; the same written of a partner that bounds v (`-10 ≤ 1 / w ∧ 0 < w ∧ v ≤ w`) takes v out too. A factor without v is taken
-    positive unless it is written with a minus sign or names a constant of an `∃`: `5 ≤ A - A * K` is read as a bound from above
+    positive unless it is written with a minus sign (a power of one is taken positive: `(-5) ^ 3`) or names a constant of an `∃`: `5 ≤ A - A * K` is read as a bound from above
     for every A.
   * The shape does not say the statement is free: the rider's other side may depend on v's partners, H may hold for
     every w (`0 ≤ δ ^ 2`), the antecedent may hold at every v shown (`-1 ≤ v` beside `0 < v`), or a conjunct this reader
     does not open may hold v (a named predicate, a `∀`). Such a statement is listed `ordinary`, with
     the reason. THIS GATE kernel-checks no class: it reads that the `# kernel:` lemma is there and names the statement,
     and the lemma's own build checks the rest.
-  * A baselined statement edited into another rider-shaped statement of the same shape keeps its line. `hidden` is said only where the statement has no other shape: a hidden bound beside a rider, on whatever constant, is not told. An equation as the antecedent is not read where v is held on both sides, nor a `≠` where on either, though a value inside the bounds may do (`1 / 2 ≤ K ∧ (K ≠ 1 → P)`). For a centre, a bound on the cap's own function at v counts at whatever other argument (`dist f (twist v) 1 ≤ 9` beside a cap at X), and so does one under a `∀` with a premise of its own. An ORDER threshold is read only as `δ₀` or a multiple of it: `δ ≤ min δ₀ 1` and `δ ∈ Set.Ioc 0 δ₀` are not. A bound is read through `Real.exp`, `Real.log`, `Real.sqrt` and a cast as written: one written through `|·|`, `⌈·⌉`, `v * v`, `2 ^ v`, `√` or an opened `log` is not read as a bound on v, and such a statement is listed though it exports one.
+  * A baselined statement edited into another rider-shaped statement of the same shape keeps its line. `hidden` is said only where the statement has no other shape: a hidden bound beside a rider, on whatever constant, is not told. An equation as the antecedent is not read where v is held on both sides, nor a `≠` where on either, though a value inside the bounds may do (`1 / 2 ≤ K ∧ (K ≠ 1 → P)`). For a centre, a bound on the cap's own function at v counts at whatever other argument (`dist f (twist v) 1 ≤ 9` beside a cap at X), and so does one under a `∀` with a premise of its own, or one that the rider itself concludes where its arrow stands under a `∀` or inside a bracket (`T ∧ (cap → D ≤ h ∧ S)`). The centre's function is found only where operators have spaces around them and no bracket wraps the call: `2*dist …` and `-dist …` give the inner function, so a bound on that one answers the cap, and `(dist …)^2` gives none, so nothing answers it, a minimiser included. A cap of two functions (`h v + dist f (twist v) X ≤ c`) is answered by a bound on either. What follows an arrow is not read as shown, also where the rider follows the same arrow: `T → S ∧ K = 3 ∧ (2 ≤ K → P)` is listed. An ORDER threshold written `δ ≤ min δ₀ 1` or `δ ∈ Set.Ioc 0 δ₀` is not read. A bound is read through `Real.exp`, `Real.log`, `Real.sqrt` and a cast as written: one written through `|·|`, `⌈·⌉`, `v * v`, `2 ^ v`, `√` or an opened `log` is not read as a bound on v, and such a statement is listed though it exports one.
 
 Exit: 0 clean, 1 findings, 2 usage or an input that cannot be read.
 Usage: check_free_riders.py [--root DIR] [--list] [--explain] [--self-test]
@@ -413,7 +413,8 @@ def callers(v, text):
 
 def outer_call(v, text):
     """The outermost function that v stands inside a call of, in each place: `dist` in `3 * (dist f (twist v) X)`, not
-    `twist`. Arithmetic, brackets and the ELEMENTARY functions are gone through."""
+    `twist`. Arithmetic, brackets and the ELEMENTARY functions are gone through, where operators have spaces around them
+    (`2*dist …` gives `twist`, `(dist …)^2` nothing: declared limits)."""
     t = fc.unparen(text)
     if not names(v, t) or t == v:
         return set()
@@ -537,7 +538,8 @@ def parts_of(v, text):
 
 def shown_parts(text):
     """The conjuncts that a text written beside an antecedent shows. None when an arrow joins the whole: what follows it
-    is concluded, the rider's own conclusion included. A text under `∨` or `↔` is one part, which is no relation."""
+    is concluded, the rider's own conclusion included. A text under `∨` or `↔` is one part, which is no relation. An arrow
+    under a `∀` or inside a bracket is not seen here (a declared limit)."""
     return [] if fc.split_top(head_of(fc.unparen(text)), "→") is not None else conjuncts(text)
 
 
@@ -725,8 +727,8 @@ LIMITS = [
     "    or an iff is not seen, nor a hidden one under an `∃`, in a parent structure, in mathlib's definitions, in one written by cases, in dot notation or past three",
     "    levels; a hidden bound is read only for a constant whose number type is written, and told only where the statement has no other shape; definitions are matched by last name and number of arguments; an antecedent that is no plain relation and no hidden bound (`Door R`, `∀ H, R.Hlo ≤ H → …`, `∀ n, 2 ≤ f n`) and a",
     "    membership (`K ∈ S`) are not seen, and that is the largest unseen class; a function type behind an `abbrev`, a",
-    "    `let`, a definition of type `ℕ → Prop` and a conclusion that names the ORDER variable idly are not seen; an ORDER threshold is read only as `δ₀` or a multiple of it; any written",
-    "    bound on the constant in the rider's direction, or on a partner that bounds it there, however weak, takes it out (a factor without the constant is taken positive), but one written through `|·|`, `⌈·⌉`, a product or power of the constant, `√` or an opened `log` is not read; an equation as antecedent is not read where the constant is held on both sides, nor a `≠` where on either; for a centre a bound on the same function at another argument, or under a `∀` with its own premise, counts; the shape is not a verdict, and this gate kernel-checks no",
+    "    `let`, a definition of type `ℕ → Prop` and a conclusion that names the ORDER variable idly are not seen; an ORDER threshold written `min δ₀ 1` or `δ ∈ Set.Ioc 0 δ₀` is not read; any written",
+    "    bound on the constant in the rider's direction, or on a partner that bounds it there, however weak, takes it out (a factor without the constant is taken positive), but one written through `|·|`, `⌈·⌉`, `K * K`, `2 ^ K`, `√` or an opened `log` is not read; an equation as antecedent is not read where the constant is held on both sides, nor a `≠` where on either; for a centre a bound on the same function at another argument counts, and so does one under a `∀` with a premise, or one that the rider itself concludes where its arrow stands under a `∀` or inside a bracket; the centre's function is found only where operators have spaces and no bracket wraps the call (`2*dist …` gives the inner function, `(dist …)^2` none), and a cap of two functions is answered by a bound on either; what follows an arrow is not read as shown, also where the rider follows the same arrow; the shape is not a verdict, and this gate kernel-checks no",
     "    class (it reads that a `# kernel:` lemma is there and names the statement); a baselined statement edited into another of the same shape keeps its line.",
 ]
 
@@ -1111,7 +1113,7 @@ def _self_test_inner():
     arm("W3 an arrow before the first quantifier joins the whole: what follows it is concluded and not exported",
         R("∃ K : ℝ, 2 ≤ K → P ∧ 3 ≤ K ∧ ∀ x : ℝ, Q x", "∃ K : ℝ, 0 < K ∧ T ∧ 5 ≤ K ∧ ∀ x : ℝ, 2 ≤ K → P", "∃ K : ℝ, T ∨ T ∧ 5 ≤ K ∧ ∀ x : ℝ, 2 ≤ K → P"),
         ("rider", None, None))
-    arm("W8 an equation in the rider's own conclusion, in another arrow's, or under a `∨`, pins nothing and shows no sign; a bound concluded shows nothing of a centre",
+    arm("W8 an equation in the rider's own conclusion, in another arrow's, or under a `∨`, pins nothing and shows no sign; a bound concluded by an arrow at the top of its conjunct shows nothing of a centre",
         R("∃ K : ℝ, 0 < K ∧ (2 ≤ K → P ∧ K = 3)", "∃ K : ℝ, 2 ≤ K → P ∧ K = 3", "∃ K : ℝ, 0 < K ∧ (K = 3 ∧ S ∨ K = 1) ∧ (2 ≤ K → P)",
           "∃ K : ℝ, 0 < K ∧ (5 ≤ K → S ∧ K = 7) ∧ (2 ≤ K → P)", "∃ K : ℝ, (0 < K ∧ S ∨ K = -1) ∧ 1 / K ≤ 1 ∧ (1 ≤ K → P)",
           "∃ t₁ : ℝ, |t₁| ≤ X ∧ (dist f (twist t₁) X ≤ 1 / 16 * g X → dist f (twist t₁) X ≤ h X ∧ S t₁)",
@@ -1125,6 +1127,14 @@ def _self_test_inner():
           "∃ t₁ : ℝ, |t₁| ≤ X ∧ (∀ u : ℝ, 3 * (dist f (twist t₁) X) ≤ 3 * (dist f (twist u) X) + 1) ∧ (3 * (dist f (twist t₁) X) ≤ g X → S t₁)",
           "∃ t₁ : ℝ, |t₁| ≤ X ∧ c * ‖twist t₁ 5‖ ≤ 1 ∧ (c * dist f (twist t₁) X ≤ g X → S t₁)"),
         ("hidden", "hidden", None, None, "hidden", "hidden", None, "hidden"))
+    c2 = "∃ t₁ : ℝ, |t₁| ≤ X ∧ %s ∧ (%s ≤ g X → S t₁)"
+    D = "dist f (twist t₁) X"
+    arm("H20 the centre's function: through norm bars, an ELEMENTARY function, a bracket and a sum; not a function of the call. Limits: either function of a sum answers, `2*dist` reads the inner one, `(dist …)^2` none, a conclusion inside a bracket counts",
+        R(c2 % ("‖F t₁ 5‖ ≤ 3", "‖F t₁ 5‖"), c2 % ("‖H (F t₁)‖ ≤ 1", "‖F t₁‖"), c2 % (D + " ≤ h X", "Real.log (" + D + ")"),
+          c2 % ("(∀ u : ℝ, ‖(" + D + ")‖ ≤ ‖(dist f (twist u) X)‖ + 1)", "‖(" + D + ")‖"), c2 % (D + " ≤ h X", "(h t₁) + " + D),
+          c2 % ("‖twist t₁ 5‖ ≤ 1", "2*" + D), c2 % ("(∀ u : ℝ, (" + D + ")^2 ≤ (dist f (twist u) X)^2 + 1)", "(" + D + ")^2"),
+          "∃ t₁ : ℝ, |t₁| ≤ X ∧ (T ∧ (" + D + " ≤ g X → " + D + " ≤ h X ∧ S t₁))"),
+        (None, "hidden", None, None, None, None, "hidden", None))
     arm("W4 an `∃` that is a later conjunct is walked with its own binders; one under a `∨` or a `¬` is not",
         R("A ∧ ∃ K : ℝ, 0 < K ∧ ∀ x : ℝ, 0 < x → 2 ≤ K → P x", "A ∧ ∃ (δ₀ : ℝ) (R : Reg), " + door, "A ∨ ∃ K : ℝ, 0 < K ∧ (2 ≤ K → P)",
           "A ∧ ¬ ∃ K : ℝ, 0 < K ∧ (2 ≤ K → P)"), ("rider", "order", None, None))
