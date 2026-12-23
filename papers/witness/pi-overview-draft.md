@@ -1,6 +1,8 @@
 # Pi submission — Overview draft (350–500 words)
 ### Drafted 2026-08-05 (Sancho) for JYH's voicing pass. Facts are
 ### paper-true; every claim below appears in main.tex. ~430 words.
+*(Dated note, 2026-12-22: a draft of 2026-08-05, kept as written. The paper is on Zenodo,
+[10.5281/zenodo.22942698](https://doi.org/10.5281/zenodo.22942698), and its corrections are in [ERRATA.md](ERRATA.md).)*
 
 ---
 

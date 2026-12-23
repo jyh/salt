@@ -380,7 +380,7 @@ the *absence* is what a reader looks for); **G17** anonymity N/A;
 The gate is **arXiv endorsement only** — publishing approval is in hand
 (7/30), the copyright-waiver filing copyright waiver in hand (7/31). The endorsement decision
 (nudge + third endorser) sits on **Tue 2026-08-04**
-(`council-0803.md:68`); Loeffler was the first approach, with a
+(`council-0803.md:68`); an endorser was asked first, with a
 shortlist fallback (`flags.md:15671`). One the copyright-waiver filing item is scheduled but
 explicitly **not a blocker**: the reapplication naming Claude under the
 waiver's GenAI clause 6, joined to the 8/4–8/5 sitting — JYH ruled arXiv
