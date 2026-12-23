@@ -1514,11 +1514,11 @@ road's envelope `doorRhoOfDelta` carries the `2^11` (the α″ re-cut, ruled by 
 `log_chowla_aff_composed_of_headG` COMPOSES it: the door at `a·Zr·ρ + E` meets `δ₀` through ONE
 witness `Ra` (`a ≤ 1096` from `log(ah) ≤ 7`; `E ≤ 2^{-61}` at `flatDesignBase A ≥ 2^600` and
 `log ω ≥ 129`), so `¬ logChowlaFailsAff` at the crown's regime; `logChowlaAffSupplyW_of_headG` is
-the stride supply at `a ≥ 2` FROM THAT BINDER.  Nothing here discharges the binder: the supply at
-`a ≥ 2` is still held by nobody until the envelope re-cut lands; the prize when it lands is
-`z`-rough + odd `Ω(n(n+2))` at `primorial z ≤ 548`, i.e. `z ≤ 10` (Tao Thm 2.3 at one class, NOT
-almost-primality); nothing
-here bears on twin primes.  9 declarations (2 defs), 7 obligations, 7 landed. -/
+the stride supply at `a ≥ 2` FROM THAT BINDER.  `Salt/MR/StrideGradeReceipt.lean` discharges it at
+`b < a`, `gcd(b+h, a) ∣ h`, `log(ah) ≤ 7` (`log_chowla_aff_of_door_crowned_unslotted_g`; the supply
+is `logChowlaAffSupplyW_holds`); the prize, `zRough_oddOmega_infinite_primorial`, is `z`-rough + odd
+`Ω(n(n+2))` at `primorial z ≤ 548`, i.e. `z ≤ 10` (Tao Thm 2.3 at one class, NOT almost-primality);
+nothing here bears on twin primes.  9 declarations (2 defs), 7 obligations, 7 landed. -/
 #audit_axioms Salt.Entropy.Chowla.flatDesignBase_ge_pow600
   Salt.Entropy.Chowla.LogChowlaAffSupplyW
   Salt.Entropy.Chowla.logChowlaAffSupplyW_of_supply

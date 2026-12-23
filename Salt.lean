@@ -54,8 +54,11 @@ import Salt.MR.FreeWitnessesRamp
 import Salt.MR.FreeWitnessesNested
 import Salt.MR.FreeWitnessesGrade
 import Salt.MR.FreeWitnessesMoment
+import Salt.MR.SocketFreeWitness
 import Salt.Chen.FreeWitnessesW
 import Salt.Maynard.FreeWitnessesS2
+import Salt.Maynard.FreeWitnessesRel
+import Salt.MR.FreeWitnessesFibre
 import Salt.MR.T0RegisterEmpty
 import Salt.MR.SievedDoorSqLW
 import Salt.MR.DoorFuseFrameKill
@@ -77,3 +80,14 @@ import Salt.TwinBar.WallLocal
 import Salt.MR.RiderWitnesses
 import Salt.MR.DoorOrderWitnesses
 import Salt.MR.RiderWitnessesSteps
+import Salt.MR.StandaloneWitnesses
+import Salt.MR.StandaloneWitnessesB36
+import Salt.MR.StandaloneWitnessesB38
+import Salt.MR.A2FrameVacuity
+import Salt.MR.StandaloneWitnessesB39
+import Salt.MR.A2Frame3W
+import Salt.MR.StandaloneWitnessesB40
+import Salt.MR.StandaloneWitnessesB41
+import Salt.MR.StandaloneWitnessesB42
+import Salt.MR.StandaloneWitnessesB43
+import Salt.MR.StandaloneWitnessesB44

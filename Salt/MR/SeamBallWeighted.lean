@@ -76,9 +76,6 @@ the whole page is two interval integrals over `[0,r]` and `[−r,0]`, each `≤ 
 lemma continuous_ballWeight : Continuous fun u : ℝ => 1 / (1 + |u|) ^ 2 :=
   continuous_const.div ((continuous_const.add continuous_abs).pow 2) fun _ => by positivity
 
-/-- The weight is nonnegative. -/
-lemma ballWeight_nonneg (u : ℝ) : 0 ≤ 1 / (1 + |u|) ^ 2 := by positivity
-
 /-- **The right half** — `∫_0^r (1+|u|)^{−2} du = 1 − (1+r)^{−1} ≤ 1`.  On `[0,r]` the weight
 is `(1+u)^{−2}`; the shift `v = 1+u` (`integral_comp_add_left`) turns it into `∫_1^{1+r}
 v^{−2}`, whose closed form is `integral_zpow`'s. -/
@@ -407,7 +404,7 @@ by APPLICATION (not by prose citation):
 ```
   _of_gen  c = 1/e      HalaszDirect:422 (§8.3/L3 arm) · CenterCore:358
   _half    c = 1/(2e)   HalaszDirect:487 (ball arm)    · CenterCore:294
-  _gen     parametric   PretSupply:474 (caller's own c) · SeamBallWeighted:450, :473
+  _gen     parametric   PretSupply:474 (caller's own c) · SeamBallWeighted:447, :470
   _crit    c = 1/2      ⛔ NO CONSUMERS. New, and deliberately unwired.
 ```
 ⛔ **IT IS NOT A DROP-IN FOR ANY OF THEM, AND NOT A GENERALISATION OF `_gen`.**  `_gen`'s `hc1 :

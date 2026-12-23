@@ -167,7 +167,7 @@ supply chain is the price (scoped before dispatch).
 **MIXED, favorably:** the engine (prop21 chain) is ellLin-specialized
 LOAD-BEARING (the κ=1 disarmament — no re-proof attempted), but the
 general-multiplicative face is ALREADY LANDED as Route III:
-hCenter_dissected (SPartStation:603, general 1-bounded multiplicative
+hCenter_dissected (SPartStation:602, general 1-bounded multiplicative
 F), center_halasz_supply_wide (:302, Y-GENERIC), the sPart dissection
 at cSq = 20736. The damped datum b·x^ω is multiplicative-on-coprimes
 (NOT CM — the cheap constant 3 does NOT apply; pay 20736). The floor

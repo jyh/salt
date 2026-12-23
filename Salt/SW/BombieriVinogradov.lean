@@ -39,4 +39,12 @@ most `C · x / (log x)^A` for all `x ≥ 2`. No hypothesis. -/
 theorem hasLevel_half : HasLevel (1 / 2) :=
   Salt.BV.hasLevel_half_of_siegelWalfisz siegelWalfisz_holds
 
+/-- `psi_BV` USED at `A = 1`: its one condition is `0 < A`. The use shows that it can be met. -/
+theorem psi_BV_at_one : type_of% (psi_BV 1 one_pos) :=
+  psi_BV 1 one_pos
+
+/-- `hasLevel_half` USED at `A = 1`, likewise. -/
+theorem hasLevel_half_at_one : type_of% (hasLevel_half 1 one_pos) :=
+  hasLevel_half 1 one_pos
+
 end Salt.SW

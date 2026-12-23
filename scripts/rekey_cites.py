@@ -28,7 +28,8 @@ naming a declaration and then its line, with the number in its own backticks too
 parenthesis inside the backticks after a declaration name (`` `Leaf.decl (:N)` ``). So is the SELF form `` `name` (:N) ``
 in an edited `.lean` file that itself declares `name`: while N is the keyword line of the one declaration of that name in
 the file at BASE, the cite is keyed by the NAME and goes to that declaration's keyword line at HEAD (KEPT, RE-KEYED, or
-REPORTED when the name is gone or declared twice at HEAD and the cite still stands; GONE when the cite went too). One that
+REPORTED when the name is gone or declared twice at HEAD and the cite, or a moved bare member of its sentence, still stands;
+GONE when they went too). One that
 is off its declaration at BASE is counted SELF-OFF and not read. This file's own text is not read: its cites are
 quotations. A prefix must match the
 edited file's path; a bare leaf counts only when one tracked `.lean` file has that leaf name. Each
@@ -71,7 +72,7 @@ cite is classed:
   PINNED     the citing file says its citations refer to an ARCHIVED snapshot (a published
              manuscript): its cites are correct against the archive, so never re-keyed; counted
   FOREIGN    a `.rekey-pins` row of tier `foreign` declares the cite to be of ANOTHER PROJECT'S file (its path
-             also parses as a path here): never read as a cite of this tree, never rewritten; counted, never stale
+             also parses as a path here) or of another commit's tree: never read as a cite of this tree, never rewritten; counted, never stale
   BARE       not a cite class: a `:N` (or `:N–M`) LATER in a KEPT or RE-KEYED cite's sentence, after other words
              (`X.lean:5025 · :5332 _gk`), whose line this edit moved or edited: PRINTED with the number the cite's
              file maps it to (or `read by hand`), never rewritten, never counted stale, because a member can mean a
@@ -688,6 +689,7 @@ def refusals(root, base, head, published=PUBLISHED):
 TAIL = r"((?:(?:,\s*:|/)\d+(?:[–-]\d+)?)*)"
 MEMBER = re.compile(r"(,\s*:|/)(\d+)(?:([–-])(\d+))?")
 RUNON = re.compile(r",\s*\d|/:\d")     # a member written without its colon, or `/:K`: not read
+RUNON_LINE = re.compile(RUNON.pattern + r"|,\s*$")     # ... where one LINE is read: the list may go on below
 RUNTAIL = re.compile(r"(,\s*|/:)(\d+)(?:([–-])(\d+))?")
 
 
@@ -834,8 +836,10 @@ def name_before(lead):
 def member_file(name, f, src, decls, lean_files, by_stem):
     """(file, clause) for the file the NAME before a bare member gives, or (None, clause) when it gives none. `f` is
     the file of the cite before the member, `src` the citing file. In order: a token ending in `.lean` is that file
-    (one tracked file of that path or leaf); a qualified name `Stem.x` whose stem is ONE tracked file that declares
-    `x`; the cite's file, if it declares the last component; the citing file, if it does; the one file that does."""
+    (one tracked file of that path or leaf); a qualified name `Stem.x` whose stem is a tracked file's: the ONE file of
+    that stem that declares `x`, or the citing file when it is one of several, else none of them (a name
+    qualified by another file's stem is never the cite's or the citing file's by default); the cite's file, if it
+    declares the last component; the citing file, if it does; the one file that does."""
     raw = name.lstrip("…").rstrip(".")
     if raw.endswith(".lean"):
         c = [x for x in lean_files if x == raw or x.endswith("/" + raw)]
@@ -844,8 +848,15 @@ def member_file(name, f, src, decls, lean_files, by_stem):
     files = decls.get(last, set())
     if "." in raw:
         q = by_stem.get(raw.rsplit(".", 1)[0].rsplit(".", 1)[-1], ())
-        if len(q) == 1 and q[0] in files:
-            return q[0], f"`{raw}` is declared in {q[0]} (the file its qualified name gives)"
+        named = [x for x in q if x in files]
+        if len(named) > 1:
+            named = [x for x in named if x == src]
+            if not named:
+                return None, f"{len(q)} files are named like the stem of `{raw}`, and more than one declares `{last}`"
+        if named:
+            return named[0], f"`{raw}` is declared in {named[0]} (the file its qualified name gives)"
+        if q and len(files) > 1:
+            return None, f"no file named like the stem of `{raw}` declares `{last}`, and {len(files)} others do"
     if f in files:
         return f, f"`{last}` is declared in {f} (the cite's file)"
     if src in files:
@@ -875,7 +886,8 @@ def bare_by_name(f, src, maps, nbase, text, mt, head_text, rep, stems, whose):
         member = lambda new: (":" + str(new[0]) + (f"{bm.group(3)}{new[1]}" if ranged else "")) if new else None
         cf, newf = span_class(maps[f], nbase[f], a, b, ranged)
         lead = region[:bm.start()]
-        name = name_before(lead.replace("`", "", 1) if mt.group(0).count("`") % 2 else lead)   # the cite's own closer
+        cut = mt.group(0).startswith("`") if mt.group(0).count("`") % 2 else lead[:1] == "`" and "`" not in mt.group(0)
+        name = name_before(lead.replace("`", "", 1) if cut else lead)      # the cite's own closer, when it stands in `lead`
         g, clause = whose(name, f, src) if name else (None, None)
         if g is None or g == f:
             if cf in live:
@@ -966,6 +978,19 @@ def decl_lines(text):
         if name:
             out.setdefault(name.rsplit(".", 1)[-1], []).append(i)
     return out
+
+
+def gone_members(m, nb, text, mt, head_text, stems, spans):
+    """For a self cite `mt` that HEAD dropped with its declaration, the bare members of its sentence whose line this edit
+    moved or edited: ([`:N -> :K` of each that still stands], [(place, member, new) of each that neither stands nor is
+    re-keyed]). By counts, like `mark_gone`. A `:N` inside another cite (`spans`, or a self cite) is that cite's."""
+    taken = [*spans, *((x.start(), x.end()) for x in SELF_RE.finditer(text))]
+    ms = [(mt.end() + bm.start(), bm.group(0), newm) for bm, _, newm in bare_moved(m, nb, text, mt, stems)[1]]
+    ms = [x for x in ms if not any(a <= x[0] < b for a, b in taken)]
+    was, now = (Counter(x.group(0) for x in BARE.finditer(t)) for t in (text, head_text))
+    mine = Counter(t for _, t, _ in ms)
+    stands = sorted({f"{t} -> {newm or 'read by hand'}" for _, t, newm in ms if now[t] > max(was[t] - mine[t], 0)})
+    return stands, [x for x in ms if not (x[2] and now[x[2]] > was[x[2]])]
 
 
 def self_last(mt):
@@ -1082,7 +1107,7 @@ def self_texts(text, tok):
     for m in SELF_RE.finditer(text):
         if self_token(m) == tok:
             at = m.end()
-            while (rm := RUNTAIL.match(text, at)):
+            while (rm := RUNTAIL.match(text, at) or MEMBER.match(text, at)):
                 at = rm.end()
             out[text[m.start():at]] += 1
     return out
@@ -1096,7 +1121,7 @@ def self_blank(line, kh, at_head, own=lambda tok: True):
     exactly when they differ at most in self cites that HEAD carries on their declarations."""
     def sub(mt):
         k = kh.get(self_last(mt), [])
-        if (mt.group(3) or mt.group(5) or RUNON.match(line, mt.end()) or len(k) != 1
+        if (mt.group(3) or mt.group(5) or RUNON_LINE.match(line, mt.end()) or len(k) != 1
                 or (at_head and int(mt.group(2)) != k[0]) or not own(self_token(mt))):
             return mt.group(0)
         return mt.group(0).rsplit(":", 1)[0] + ":@"
@@ -1122,7 +1147,7 @@ def nested_map(root, base, head, edited, maps, nbase, leaves, kws=None, repaired
     def rekeyed(line, owner=None):
         if kws and owner in kws:                    # a SELF cite of the line's own file, re-keyed by name (`self_rekey`)
             def sub_self(mt):
-                if RUNON.match(mt.string, mt.end()):
+                if RUNON_LINE.match(mt.string, mt.end()):
                     return mt.group(0)              # a list that runs on: `census` does not read it
                 if self_token(mt).startswith(owner.rsplit("/", 1)[-1][:-len("lean")]) or not mine(self_token(mt), owner):
                     return mt.group(0)              # the file's own stem (`paren_re` re-keys it below), or another file's name
@@ -1148,6 +1173,7 @@ def nested_map(root, base, head, edited, maps, nbase, leaves, kws=None, repaired
     blocks = {f: [op for op in difflib.SequenceMatcher(None, *texts[f], autojunk=False).get_opcodes()
                   if op[0] == "replace"] for f in edited}
     via, grew = set(), True
+    have = {f: set(maps[f].values()) for f in edited}       # a head line is one base line's, never two's
     while grew:
         grew = False
         for f in edited:
@@ -1159,8 +1185,9 @@ def nested_map(root, base, head, edited, maps, nbase, leaves, kws=None, repaired
                         continue
                     for k in range(p2 - p1):
                         n = i1 + p1 + k + 1
-                        if n not in maps[f] and ra[p1 + k] != a[i1 + p1 + k]:
+                        if n not in maps[f] and ra[p1 + k] != a[i1 + p1 + k] and j1 + q1 + k + 1 not in have[f]:
                             maps[f][n] = j1 + q1 + k + 1
+                            have[f].add(maps[f][n])
                             via.add((f, n))
                             grew = True
                 if not kws or f not in kws:
@@ -1173,8 +1200,9 @@ def nested_map(root, base, head, edited, maps, nbase, leaves, kws=None, repaired
                         continue
                     for k in range(p2 - p1):
                         n = i1 + p1 + k + 1
-                        if n not in maps[f] and ra[p1 + k] != b[j1 + q1 + k]:
+                        if n not in maps[f] and ra[p1 + k] != b[j1 + q1 + k] and j1 + q1 + k + 1 not in have[f]:
                             maps[f][n] = j1 + q1 + k + 1
+                            have[f].add(maps[f][n])
                             if repaired is not None:
                                 repaired.add((f, n))
                             grew = True
@@ -1329,6 +1357,18 @@ def census(root, base, head, published=PUBLISHED):
                            + ("gone from this file" if not at_head else f"declared {len(at_head)} times in this file")
                            + " at HEAD" + (": read by hand" if c == "REPORTED"
                                            else ", and HEAD's file no longer carries the cite: not stale"))
+                    if c == "GONE":                   # its sentence is not read again: what of the moved members in it?
+                        stands, owed = gone_members(maps[f], nbase[f], text, mt, head_src or "", stems, seen.get(src, ()))
+                        if stands:
+                            c, why = "REPORTED", (f"`{self_last(mt)}` is gone from this file with this cite, but a bare member of "
+                                                  "the cite's sentence still stands and this edit moved or edited its line ("
+                                                  + ", ".join(stands) + "): key the member by its name or its writing commit")
+                        for at, mem, newm in owed if not stands else ():
+                            bare.append(dict(src=src, target=f, cite=f"{mt.group(0)} … {mem}", cls="BARE", new=newm,
+                                             why="a bare member of a self cite that went with its declaration: by counts it does "
+                                                 "not stand as written, and HEAD does not carry its re-key more often than BASE "
+                                                 "did: its sentence went too, or it was re-keyed by hand to another number",
+                                             nested=False, runon=False, at=at, owner=mt.end()))
                 cls[c] += 1
                 rows.append(dict(src=src, target=f, cite=mt.group(0), cls=c, new=rep, nested=False, runon=False,
                                  img=None, alone=True, **({"why": why} if why else {})))
@@ -1671,7 +1711,7 @@ def apply(root, base, head, rows, log=None):
             nb, nh = len(occ.findall(btext)), len(hits)
             if nb != nh or len(want) != nb or len({r["new"] for r in want}) != 1:
                 for r in want:
-                    r["cls"] = "REPORTED"
+                    r["cls"], r["nested"], r["repaired"] = "REPORTED", False, False     # those two count KEPT and RE-KEYED
                     r["why"] = f"occurrences base {nb} / head {nh} differ"
                 unapplied += len(want)
                 continue
@@ -3995,6 +4035,101 @@ def _self_test_inner():
             _, rows, _ = census(d, "HEAD~1", "HEAD")
             check(f"SELF GONE: the declaration is deleted, {name}: {want_cls} (each number is counted, not their sum)",
                   [(r["cite"], r["cls"]) for r in rows if r["cls"] != "BARE"] == [("`foo` (:4", want_cls)])
+    # FIVE FROM A SEALED READ (gemini's guest, salt #1018 at 97c0ebd3): a shared stem, the cite's own closer, two lines on one,
+    # a flag left on a REPORTED row, and a bare member beside a self cite that went.
+    thm = lambda n: f"theorem {n} : True := trivial\n"
+    ln = lambda q, a, b: "".join(f"{q}{i}\n" for i in range(a, b + 1))
+    oa = ln("o", 1, 9) + thm("alpha")
+    sx = lambda tok, pre="": f"s1\n/-- `{tok}` (:10) -/\ns3\n{pre}" + ln("s", 4, 9) + thm("alpha")
+    for others, tok, want, what in (
+            ({"Salt/A/Other.lean": oa, "Salt/B/Other.lean": oa}, "Other.alpha", [], "a stem two files share, both declaring the name, is neither's and not the citing file's"),
+            ({"Salt/A/Other.lean": oa, "Salt/B/Other.lean": "x\n"}, "Other.alpha", [], "a shared stem of which ONE file declares the name is that file's"),
+            ({"Salt/Other.lean": "x\n", "Salt/C.lean": oa}, "Other.alpha", [], "a stem whose file does not declare the name falls through to no file while two others do"),
+            ({"Salt/Other.lean": "x\n"}, "Other.alpha", ["RE-KEYED"], "CONTROL: ... and to the ONE file that declares it (a namespace named like a file)"),
+            ({"Salt/B/S.lean": oa}, "S.alpha", [], "CONTROL: a shared stem that is the citing file's own is the older form's (AMBIGUOUS), not a self cite"),
+            ({"Salt/C.lean": oa}, "Ns.alpha", ["RE-KEYED"], "CONTROL: a qualifier that is no file's stem leaves the name the citing file's")):
+        with tempfile.TemporaryDirectory() as d:
+            cite_repo(d, {"Salt/S.lean": (sx(tok), sx(tok, "i1\ni2\n")), **{k: (v, v) for k, v in others.items()}}, {}, {})
+            _, rows, _ = census(d, "HEAD~1", "HEAD")
+            check(f"SHARED STEM: {what}", [r["cls"] for r in rows if r["cls"] not in ("BARE", "AMBIGUOUS")] == want)
+    hb, ub, nb_ = ln("h", 1, 19), ln("u", 1, 4) + thm("only_u"), ln("n", 1, 19) + thm("only_n")
+    for cite in ("`H`:12", "`H` :12", "`H.lean:12`", "`H:12`", "H.lean:12", "`H.x` (:12)", "`H.x (:12)`", "`H.x` (`:12`)"):
+        with tempfile.TemporaryDirectory() as d:
+            cit = {"a.md": f"{cite} and `only_u` (:5)\n", "b.md": f"{cite} and `N.only_n` (:15)\n", "c.md": f"{cite} and `only_u :5`\n"}
+            cite_repo(d, {"Salt/H.lean": (hb, hb.replace("h10\n", "")), "Salt/U.lean": (ub, "top\n" + ub), "Salt/N.lean": (nb_, nb_)}, cit, cit)
+            _, rows, _ = census(d, "HEAD~1", "HEAD")
+            check(f"THE CITE'S CLOSER: after {cite} a bare member's own name is read, closed or open",
+                  [(r["src"], r["target"], r["new"]) for r in rows if r["cls"] == "BARE"]
+                  == [("a.md", "Salt/U.lean", ":6"), ("b.md", "Salt/N.lean", None), ("c.md", "Salt/U.lean", ":6")])
+    with tempfile.TemporaryDirectory() as d:
+        sb = "s1\n/-- `alpha` (:3) -/\n/-- `alpha` (:10) -/\n" + ln("s", 4, 9) + thm("alpha")
+        sh = "s1\n/-- `alpha` (:11) -/\ns4\ns5\ni1\ni2\n" + ln("s", 6, 9) + thm("alpha")
+        cite_repo(d, {"Salt/S.lean": (sb, sh)}, {"m.md": "S.lean:2 and S.lean:3\n"}, {"m.md": "S.lean:2 and S.lean:3\n"})
+        _, rows, _ = census(d, "HEAD~1", "HEAD")
+        check("ONE HEAD LINE, ONE BASE LINE: a deleted line does not take the head line its neighbour already has: REPORTED",
+              [(r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == "m.md"] == [("S.lean:2", "REPORTED", None), ("S.lean:3", "RE-KEYED", "S.lean:2")])
+    with tempfile.TemporaryDirectory() as d:
+        sb = "r1\n/-- `alpha` (:3) -/\nr3\nr4\n" + thm("alpha")
+        cite_repo(d, {"Salt/S.lean": (sb, "top\n" + sb.replace("(:3)", "(:6)"))}, {"m.md": "see S.lean:2\n"}, {"m.md": "see S.lean:2 and S.lean:2\n"})
+        printed(lambda: main_rc(d, ["HEAD~1", "HEAD"], applied=True))
+        check("REFUSED BY --apply: a row it turns REPORTED leaves the NESTED and REPAIRED counts",
+              (LAST["cls"]["REPORTED"], LAST["cls"]["REPAIRED"], LAST["cls"]["NESTED"]) == (1, 0, 0))
+    dl = lambda one, body: f"s1\n/-- {one} -/\n" + ln("s", 3, 9) + body + "s11\ndef twelve := 12\n"
+    for one, want, what in (("see :12", ("REPORTED", []), "still stands: the cite is held"),
+                            ("see :13", ("GONE", []), "is re-keyed: cleared"),
+                            ("see it", ("GONE", [":13"]), "went too: cleared, and the member printed"),
+                            ("see :14", ("GONE", [":13"]), "is re-keyed to another number: cleared, and the member printed")):
+        with tempfile.TemporaryDirectory() as d:
+            cite_repo(d, {"Salt/S.lean": (dl("`delta` (:10) and :12", thm("delta")), dl(one, thm("eps") + "ins\n"))}, {}, {})
+            rc, _ = printed(lambda: main_rc(d, ["HEAD~1", "HEAD"]))
+            _, rows, _ = census(d, "HEAD~1", "HEAD")
+            check(f"SELF GONE, ITS MEMBER: `delta` (:10) went with its declaration and the moved `:12` of its sentence {what}",
+                  ([r["cls"] for r in rows if r["cite"] == "`delta` (:10"][0], [r["new"] for r in rows if r["cls"] == "BARE"]) == want
+                  and rc == (want[0] == "REPORTED"))
+    ht = "".join(f"h{i}\n" for i in range(1, 9)) + thm("alpha")      # H declares `alpha` at 9 and moves down one line
+    page = "H.lean:4 and `Other.alpha` (:10)\n"
+    for b_other, src, want, what in (
+            (oa, "m.md", ("Salt/H.lean", ":11", True), "two files of the stem declare it: no file, and the cite's as an IF"),
+            ("x\n", "m.md", ("Salt/A/Other.lean", None, False), "one of the two declares it: that file, where it stands"),
+            (oa, "Salt/A/Other.lean", ("Salt/A/Other.lean", None, False), "two declare it and the citing file is one of them: that one")):
+        with tempfile.TemporaryDirectory() as d:
+            a_other = oa + ("-- " + page if src != "m.md" else "")
+            cit = {"m.md": page if src == "m.md" else "none\n"}
+            cite_repo(d, {"Salt/H.lean": (ht + "z\n", "top\n" + ht + "z\n"), "Salt/A/Other.lean": (a_other, a_other), "Salt/B/Other.lean": (b_other, b_other)}, cit, cit)
+            _, rows, _ = census(d, "HEAD~1", "HEAD")
+            check(f"SHARED STEM, A BARE MEMBER: {what}", [(r["target"], r["new"], "file unresolved" in r["why"]) for r in rows
+                                                          if r["cls"] == "BARE" and r["src"] == src] == [want])
+    # paper's read of the delta (three LOWs)
+    dg = lambda one, body: f"-- `foo` (:4) here\n-- {one}\nl3\n{body}l5\n"
+    for a, b, want in (("`foo` (:4, 9, :11)", "`foo` (:4, 9, :55)", "REPORTED"), ("`foo` (:4, 9/11)", "`foo` (:4, 9/55)", "REPORTED"),
+                       ("`foo` (:4, 9, :11)", "`foo` (:4, 9, :11)", "GONE")):
+        with tempfile.TemporaryDirectory() as d:
+            cite_repo(d, {"Salt/A.lean": (dg(a, thm("foo")), dg(b, "").replace("`foo` (:4) here", "here"))}, {}, {})
+            _, rows, _ = census(d, "HEAD~1", "HEAD")
+            check(f"SELF GONE: a run-on list is taken whole, past a member with a colon or a slash: {a} at BASE, {b} at HEAD: {want}",
+                  [(r["cite"], r["cls"]) for r in rows if r["cls"] != "BARE"] == [("`foo` (:4", want)])
+    for one, two, what in (("(:10,", "(:12,", "re-keyed"), ("(:3,", "(:12,", "repaired")):
+        with tempfile.TemporaryDirectory() as d:
+            w = lambda c, pre="": f"s1\n/-- `alpha` {c}\n12) -/\ns4\n{pre}" + ln("s", 5, 9) + thm("alpha")
+            cite_repo(d, {"Salt/S.lean": (w(one), w(two, "i1\ni2\n"))}, {"m.md": "S.lean:2\n"}, {"m.md": "S.lean:2\n"})
+            _, rows, _ = census(d, "HEAD~1", "HEAD")
+            check(f"SELF RUN-ON, WRAPPED: a list that goes on on the next line is not a cite {what} by hand: its line is an edited line",
+                  [r["cls"] for r in rows if r["src"] == "m.md"] == ["REPORTED"])
+    with tempfile.TemporaryDirectory() as d:
+        cpl = _cpl()
+        rs = "/-- **Proved.** `foo` (:4) and `foo` (:4, 9) are proved. -/\nr2\nr3\n" + thm("foo")
+        old = claim_shas(cpl, "Salt/A.lean", rs)
+        rec = "".join(f"r{i}\tSalt/A.lean\t{h}\tSalt/A.lean::foo\t0\tmath\tpaper\t2026-10-27\n" for i, h in enumerate(old, 1))
+        cite_repo(d, {"Salt/A.lean": (rs, "top\n" + rs)}, {".prose-lean-reads": rec}, {".prose-lean-reads": rec})
+        printed(lambda: main_rc(d, ["HEAD~1", "HEAD"], applied=True))
+        check("SELF RUN-ON: --apply re-hashes the record of a sentence that holds a read cite beside a list with the same head",
+              len(old) > 0 and [len(x) for x in LAST["recs"]] == [sum("(:4)" in t for t in old.values()), 0, 0])
+    with tempfile.TemporaryDirectory() as d:              # the own number of a LATER self cite is that cite's
+        two = lambda a, body: f"s1\n/-- {a}`eta` (:12) -/\n" + ln("s", 3, 9) + body + "s11\n" + thm("eta")
+        cite_repo(d, {"Salt/S.lean": (two("`delta` (:10) and ", thm("delta")), two("", thm("eps") + "ins\n"))}, {}, {})
+        _, rows, _ = census(d, "HEAD~1", "HEAD")
+        check("SELF GONE, ITS MEMBER: ... and the own number of a later self cite holds nothing",
+              sorted((r["cite"], r["cls"]) for r in rows) == [("`delta` (:10", "GONE"), ("`eta` (:12", "RE-KEYED")])
     # ANOTHER FILE'S NAME (the second read of salt #1018): S.lean declares an `alpha` too, and cites `Other.alpha` (:N).
     T = "theorem alpha : True := trivial\n"
     fill = lambda q, a, b: "".join(f"{q}{i}\n" for i in range(a, b))

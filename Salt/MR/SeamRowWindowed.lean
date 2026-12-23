@@ -71,7 +71,7 @@ goes `3 → 4`.  **The second-window price the freeze asked for is therefore alr
 
 What `RamareMR` did NOT do is relativize `hcoef`: `lemma12_meansq_mr` still takes it globally,
 so it is still unsatisfiable at the S8 datum.  Its single use is
-`spoly_ramare_split_mr`:598 — inside a `Finset.sum_congr` over `ramHonMR N X p`, i.e. **only
+`spoly_ramare_split_mr`:603 — inside a `Finset.sum_congr` over `ramHonMR N X p`, i.e. **only
 at cofactors with `X ≤ pm ≤ 2X`**.  §3 below is exactly that: the split, the four-row
 `ramErr` identity, and the three mean-square exits, re-cut at `SeamCoefW`.  The one changed
 line is the congr binder (`fun m _` → `fun m hm`, reading the window out of `hm`).

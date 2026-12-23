@@ -268,11 +268,6 @@ lemma blockSum_one_eq_primeBlockPoly (f : ℕ → ℂ) (P Q : ℕ) (t : ℝ) :
     blockSum f (jBlock P Q) 1 t = primeBlockPoly f P Q t := by
   simp only [blockSum, jBlock, primeBlockPoly, Complex.ofReal_one]
 
-/-- `0 ≤ blockMass B σ`: a sum of real powers of naturals, each `≥ 0`. No consumer at `main`, in
-this file or outside it. -/
-lemma blockMass_nonneg (B : Finset ℕ) (σ : ℝ) : 0 ≤ blockMass B σ :=
-  Finset.sum_nonneg (fun p _ => Real.rpow_nonneg (Nat.cast_nonneg p) _)
-
 /-- **J3 (the triangle inequality of (A.11)).**  For a `1`-bounded `f`,
 `‖z_B‖ ≤ ∑_{p∈B} p^{-σ}` — MRT's `α_j² + θ_j² ≤ (∑ p^{-σ})²` in norm form. -/
 theorem norm_blockSum_le {f : ℕ → ℂ} (hf : ∀ p, ‖f p‖ ≤ 1) {B : Finset ℕ}
@@ -410,13 +405,6 @@ lemma norm_le_sqrt_mul_sqrt {E : ℂ} {W : ℝ} (h : ‖E‖ ≤ W) :
   rw [← Real.sqrt_mul (norm_nonneg E)]
   calc ‖E‖ = Real.sqrt (‖E‖ * ‖E‖) := (Real.sqrt_mul_self (norm_nonneg E)).symm
     _ ≤ Real.sqrt (‖E‖ * W) := Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left h (norm_nonneg E))
-
-/-- `0 ≤ smoothMass y σ`: a product of factors `1 + p ^ (-σ)`, each `≥ 0`. No consumer at
-`main`, in this file or outside it. -/
-lemma smoothMass_nonneg (y : ℕ) (σ : ℝ) : 0 ≤ smoothMass y σ := by
-  refine Finset.prod_nonneg (fun p _ => ?_)
-  have : (0 : ℝ) ≤ (p : ℝ) ^ (-σ) := Real.rpow_nonneg (Nat.cast_nonneg p) _
-  linarith
 
 /-- **J4 — the (A.13) exit.**  Given MRT's (A.11) factorisation `hA11` — the alternating
 `𝒥`-sum bounded by `C · ‖𝒮_∅‖^{1/2} · W^{1/2}` times the product of the block

@@ -81,7 +81,9 @@ LIMITS = """LIMITS (printed with every verdict):
     is gated by no tier, for a new theorem as for a baselined one: Tier B asks only for a use, and
     a use may pass the hypothesis on. (`∀ q, B q` with `B` a bundle IS read, as a use of `B`; the
     report-only gated arm lists a bundle that every use reaches through a premise, an `∃` or an `∧`;
-    its walk never enters an `∨`, an `↔` or a `¬`.)
+    its walk never enters an `∨`, an `↔` or a `¬`.) The census COUNTS the ones that carry their own
+    premise or an `∃`, `∧`, `∨` or `↔` head (the `nUnread` column and its VAC line, report-only); a
+    relation or a non-bundle predicate is not counted, so that count is a lower bound.
   - Tier A reads a hypothesis's HEAD (after leading data binders): two satisfiable bundles that are
     jointly empty (`B₁ x ∧ B₂ x`) pass; that case stays with review.
   - A refutation matches only by its own data binders (wildcards) and equal closed arguments; an
@@ -148,6 +150,11 @@ def read_census(prefix: str) -> tuple[list[dict], list[dict]]:
         # the gated arm's column, by the same rule: absent stays absent (the arm reads UNMEASURED there)
         if "usesGated" in r:
             r["usesGated"] = int(r["usesGated"] or 0)
+    # the unread count's columns (row 529, report-only), by the same rule: absent stays absent
+    for r in thms:
+        for k in ("nUnread", "nUnreadGated"):
+            if k in r:
+                r[k] = int(r[k] or 0)
     return thms, buns
 
 
@@ -590,6 +597,12 @@ PLANT_EXPECT = {
     "refU": {"VacBunRefStr": 0, "VacBunEmpty": 1, "VacBunNe": 1, "VacBunTri": 1, "VacBunU": 1},
     "conditional_only": {"VacBunStrOnly"},
     "grown": {"VacBunOld"},
+    # the unread count (report-only, row 529): (nUnread, nUnreadGated) per theorem. The zeros are the binders it
+    # must NOT count: a bare relation (vacPlant_orphan, vacPlant_unreadNeg's `¬` and `≠`) and a bundle head
+    # (vacBun_useSat).
+    "unread": {"vacPlant_unreadPrem": (1, 0), "vacPlant_unreadConn": (4, 0), "vacPlant_unreadDeep": (1, 0),
+               "vacPlant_gatedBin": (1, 1), "vacPlant_unreadNeg": (0, 0), "vacPlant_orphan": (0, 0),
+               "vacBun_useSat": (0, 0)},
 }
 PLANT_REGISTRY = {b: {"bundle": b, "kind": "OPEN", "source": "plant", "nondegeneracy": "plant"}
                   for b in ("VacBunDeclared", "VacBunRef", "VacBunEmpty", "VacBunImp", "VacBunRefStr")}
@@ -680,6 +693,14 @@ def check_plants(thms, buns) -> list[str]:
             bad.append(f"gated: VacBunGatedInh should be used gated and inhabited, read {gi}")
     else:
         bad.append("the census has no usesGated column: the gated plants test nothing")
+    # the unread count (report-only, row 529): each plant's two counts, the must-not-count zeros included
+    if any("nUnread" in r for r in pt):
+        for n, (u, g) in PLANT_EXPECT["unread"].items():
+            r = byuser.get(n, {})
+            if (r.get("nUnread"), r.get("nUnreadGated")) != (u, g):
+                bad.append(f"unread {n}: expected ({u}, {g}), read ({r.get('nUnread')}, {r.get('nUnreadGated')})")
+    else:
+        bad.append("the census has no nUnread column: the unread plants test nothing")
     return bad
 
 

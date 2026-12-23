@@ -808,13 +808,6 @@ landed, so the three twins are the mechanical rewire — landed in `§GK.1–2` 
 in question.  ⚠ Their statements bind an inner `K : ℝ` (`DoorArithFrame`'s constant); the
 lever's binder is therefore threaded past that shadow as `Klev`. -/
 
-/-- `log_calP_door_one` (:307), at the lever.  Same numeral: `𝒫₁ = 2^{Adoor M}` is LEVEL 1. -/
-lemma log_calP_door_one_gk (K M : ℕ) :
-    Real.log ((calP (Adoor M) (s13GK K M) 1 : ℕ) : ℝ) = (Adoor M : ℝ) * Real.log 2 := by
-  rw [calP, calE_gk_one]
-  push_cast
-  rw [Real.log_pow]
-
 /-- `calP_door_one_le_two` (:314), at the lever.  `e₂ = 4·A·G ≥ A = e₁` needs `0 < G`, which
 `GLever.s13GK_pos` supplies. -/
 lemma calP_door_one_le_two_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :

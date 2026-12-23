@@ -670,7 +670,7 @@ Disposition: **B-5 HELD**, B-1…B-4 CLEAR and proceeding.)*
 
 **R-2 CONFIRMED-FATAL, and the kill I could not have argued with:**
 - ⛔ **THE LANDED `1/2` IS NOT A MASS RATIO. It is `1 − 2·(error budget)`** — `hmain` carries mass
-  ratio 1 (`HMainAssembly.lean:119`), `hbudget ≤ (1/4)·SP·H·ε` (`:93`), `hseed ε/2 ≤ |X|` (`:86`),
+  ratio 1 (`HMainAssembly.lean:118`), `hbudget ≤ (1/4)·SP·H·ε` (`:93`), `hseed ε/2 ≤ |X|` (`:86`),
   so `1/2 = 1 − 2·(1/4)`. ***R2 put a mass ratio into a SLACK slot.*** Replacing the `1/2` by the
   ramp factor leaves **zero slack**: the replacement constant IS the deliverable.
 - ⛔ **AND THE ONE-LINE TEST THAT WOULD HAVE CAUGHT IT: R2 DOES NOT REDUCE TO THE `h = 1` OBJECT.**

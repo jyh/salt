@@ -288,14 +288,6 @@ on `G`, so it survives the lever a fortiori (`le_s13GK`).
 `log_calQK_door_one` is LEVEL 1 and therefore **K-INVARIANT**: `calQK_gk_one_eq` transports
 it, and it gets NO twin.  Same for every level-1 read downstream. -/
 
-/-- **THE LEVEL-1 TRANSPORT AT THE DOOR** — `log Q₁` does not move under the lever, so
-`log_calQK_door_one` is reused verbatim inside every `_gk` consumer. -/
-lemma log_calQK_door_one_gk (K M : ℕ) :
-    Real.log ((calQK (Adoor M) (s13GK K M) M 1 : ℕ) : ℝ)
-      = (M : ℝ) * ((Adoor M : ℕ) : ℝ) * Real.log 2 := by
-  rw [calQK_gk_one_eq]
-  exact log_calQK_door_one M
-
 /-- **THE LEVEL-1 `𝒫` TRANSPORT AT THE DOOR** — `P₁` does not move under the lever. -/
 lemma calP_door_one_gk (K M : ℕ) :
     calP (Adoor M) (s13GK K M) 1 = calP (Adoor M) (3072 * M) 1 :=

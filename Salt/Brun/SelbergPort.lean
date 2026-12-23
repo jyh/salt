@@ -3,9 +3,9 @@ Copyright (c) 2026 Jason Hickey. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 
-The definitions and results in this file are adapted from Arend Mellendijk's
-SelbergSieve project (https://github.com/amellendijk/selberg-sieve4,
-`SelbergSieve/Selberg.lean`, Copyright (c) 2023 Arend Mellendijk, Apache 2.0),
+The definitions and results in this file are adapted from Arend Mellendijk's SelbergSieve project
+(https://github.com/amellendijk/selberg-sieve4, `Selberg.lean`, `AuxResults.lean` and
+`SieveLemmas.lean` in `SelbergSieve/`, Copyright (c) 2023 Arend Mellendijk, Apache 2.0),
 whose sieve-foundation layer is already part of mathlib as
 `Mathlib/NumberTheory/SelbergSieve.lean`.
 -/

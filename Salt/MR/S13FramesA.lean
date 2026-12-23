@@ -1362,12 +1362,6 @@ theorem s13_endpoint_of_arm_gk (K : ℕ) {δ : ℝ} {R : ChowlaRegime} {M : ℕ}
     linarith
   linarith
 
-/-- `s13GArm'_le` (:855) at the lever.  `s13GArm'` is `M`- and `G`-free, so only the right
-side moves. -/
-theorem s13GArm'_le_gk (K M : ℕ) (δ : ℝ) (Hhi ω : ℕ) :
-    s13GArm' δ Hhi ω ≤ s13GArm_gk K M δ Hhi ω := by
-  rw [s13GArm', s13GArm_gk]; omega
-
 /-- `s13_doorGates_of_arm'` (:861) at the lever. -/
 theorem s13_doorGates_of_arm'_gk (K : ℕ) {Cg δ : ℝ} {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M) (hδ : 0 < δ) (hMδ : 24 * Cg / δ ≤ (M : ℝ))
@@ -1496,7 +1490,7 @@ theorem s13_gate8_of_MSelect_gk (K : ℕ) {Cg δ₀ Λ : ℝ} {R : ChowlaRegime}
   have h := hS.gRows
   nlinarith [hΛ, h, hlog2]
 
-/-- `s13_g2_jfloor_of_MSelect` (:1516) at the lever. -/
+/-- `s13_g2_jfloor_of_MSelect` (:1510) at the lever. -/
 theorem s13_g2_jfloor_of_MSelect_gk (K : ℕ) {Cg δ₀ Λ : ℝ} {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M) (hΛ : 1 ≤ Λ) (hS : MSelect_gk K Cg δ₀ Λ R M) :
     4 * Real.log 263 + 48 * Λ ≤ ((doorRowFloor M : ℕ) : ℝ) := by

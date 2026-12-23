@@ -340,11 +340,6 @@ def a2DoorGrade_pool_gk (K : ℕ) (M : ℕ) (X h C₁ M₀ π₀ : ℝ) : ℝ :=
 theorem a2DoorGrade_pool_gk_eq (K : ℕ) (M : ℕ) (X h C₁ M₀ π₀ : ℝ) :
     a2DoorGrade_pool_gk K M X h C₁ M₀ π₀ = a2DoorGrade_pool M X h C₁ M₀ π₀ := rfl
 
-/-- `a2DoorGrade_pool_at_decay` (:71), at the lever. -/
-theorem a2DoorGrade_pool_at_decay_gk (K : ℕ) (M : ℕ) (X h C₁ M₀ : ℝ) :
-    a2DoorGrade_pool_gk K M X h C₁ M₀ ((Real.log X) ^ (-(1 : ℝ) / 500))
-      = a2DoorGrade_gk K M X h C₁ M₀ := rfl
-
 /-- `a2DoorGrade_pool_nonneg` (:77), at the lever. -/
 theorem a2DoorGrade_pool_nonneg_gk (K : ℕ) (M : ℕ) {X h C₁ M₀ π₀ : ℝ} (hX : 0 ≤ Real.log X)
     (hh : 0 < h) (hπ : 0 ≤ π₀) : 0 ≤ a2DoorGrade_pool_gk K M X h C₁ M₀ π₀ :=

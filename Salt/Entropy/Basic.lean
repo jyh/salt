@@ -8,7 +8,7 @@ Derivative work notice. This file is adapted from the Polynomial Freiman–Ruzsa
 a177b2e4abe4b31c8024b9afebe646bf6bb8f91b (upstream toolchain
 `leanprover/lean4:v4.33.0-rc1`).
 
-Original authors: Terence Tao and the PFR project contributors.
+Original authors: the 24 of its CITATION.cff; organized by Yaël Dillies and Terence Tao.
 
 Modifications for Salt (ported to mathlib v4.32.0-rc1, toolchain
 `leanprover/lean4:v4.32.0-rc1`):
@@ -28,12 +28,12 @@ Modifications for Salt (ported to mathlib v4.32.0-rc1, toolchain
   instance context; unported (reachable but out-of-subset) lemmas are omitted.
   Declarations that consume the dropped imports are skipped — see the
   FROZEN-SUBSET note below.
-- All ported declarations, names, notation, and proof bodies are verbatim from
-  upstream; drift v4.33-rc1 → v4.32.0-rc1 required no statement or proof
-  changes, and this file has no measure-finite-support `.support` projections,
-  so the `Measure.finSupport` rename does not apply.
+- All ported declarations, names and proof bodies are verbatim from upstream but for one
+  notation: 12 declarations write its pair `⟨X, Y⟩` (`PFR/ForMathlib/Pair.lean`, not ported) out
+  as `fun ω ↦ (X ω, Y ω)`. The drift v4.33-rc1 → v4.32.0-rc1 required nothing else, and no
+  finite-support `.support` projection is here: the `Measure.finSupport` rename does not apply.
 - Docstrings added by Salt (2026-11-01, the O83 documentation lane) to the 4 upstream
-  declarations that carried none; names, statements and bodies are unchanged.
+  declarations that carried none; the three `example`s at the end are Salt's too.
 -/
 import Mathlib
 import Salt.Entropy.Kernel.MutualInfo

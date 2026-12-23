@@ -49,7 +49,7 @@ theorem m4_arith_gate4_rho_L (M : ℕ) (ρ : ℝ) :
 
 /-- **⟦A4ρ — THE ASSEMBLY, ARITHMETIC INCLUDED, AT THE LINEAR DOOR⟧**
 (`m4_chiSummedFreeRow_of_doorArithRho_L`).  `M4ArithRho.m4_chiSummedFreeRow_of_doorArithRho`
-(:617) at `AdoorL`: ⟦item 11⟧ of `m4_second_road_L` at the spliced grade
+(:651) at `AdoorL`: ⟦item 11⟧ of `m4_second_road_L` at the spliced grade
 `m4ChiRowGraded_L M (fun _ H => RSanDoorRho ρ H)`.
 
 THE COMPLETE HYPOTHESIS LIST — `hM`, `hframe`, `hrows`, `hband` are the linear assembly's own

@@ -48,7 +48,7 @@ of the `∃`-prefix:
 landed one with `intro A hA hAge` moved to where the landed proof chose `A`:
 
 * §1 `flat_head_uniform`         ← `HloExportFlat.…_hloCap_pinned_flat` (:227)
-* §2 `flat_socket_uniform`       ← `HloExportMRFlatRoot.m4_exit_socket_split_sq_arc_flatRoot` (:72)
+* §2 `flat_socket_uniform`       ← `HloExportMRFlatRoot.m4_exit_socket_split_sq_arc_flatRoot` (:71)
 * §3 `flat_doorL2_uniform`       ← `S16FlatTerminalLinear.m4_doorL2_close_split_sq_…_L`
 * §4 `flat_road_uniform`         ← `S16FlatTerminalLinear.m4_second_road_L2_gk_flatRoot_L`
 * §5 `flat_capstone_uniform`     ← `S16FlatTerminalLinear.logChowla2_capstone_…_flatRoot_L`
@@ -1255,8 +1255,8 @@ is pure slack.  The window is then satisfied BY CONSTRUCTION at
 `Awin := max 162 ((log Cband + 20)/0.64)` — a real number, because `C_mu` carries no `A`
 (CMU-HUNT §1: every leaf of both rows is a closed form in the corpus's own literals).
 
-⟦WHAT IS INEFFECTIVE HERE⟧ nothing that was not already: `Cb` is a `Classical.choose`, so
-`Awin` is not a numeral — exactly the price §8 pays for `x₀` and `Hopq`.
+⟦WHAT IS INEFFECTIVE HERE⟧ nothing new: `Cb` is a `Classical.choose`, so this `Awin` is no numeral
+(§8 pays the same for `x₀`, `Hopq`).  `s16BandLaneCBoundedL_win_holds` has every `Awin ≥ 93.75`.
 
 Proof: the instance at `K` of `s16_bandLaneWinL_holds_uniform` (§9u, above). -/
 theorem s16_bandLaneWinL_holds (K : ℕ) :

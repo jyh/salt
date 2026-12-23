@@ -63,7 +63,7 @@ consequences, both structural:
   `seam_TU_splitG`.  Mirrors `SeamSplit` :424–558.  `far_leg_collapse` (`SeamSplit` :571)
   is **predicate-free** and is reused verbatim — no graded twin is needed or wanted.
 * **G0c** — `prop_A3_T1_row_split_weightedG` (+ the crude twin).  Mirrors
-  `SeamBallWeighted` :248/:283.  `annulus_ball_far_split` and `ball_leg_of_sup_weighted` are
+  `SeamBallWeighted` :245/:280.  `annulus_ball_far_split` and `ball_leg_of_sup_weighted` are
   predicate-free and are reused verbatim; ONLY the `Uset`/`seamTtot` slots move to the
   G-family.  The `hU` binder and the `hSup` binder are unchanged in shape.
 

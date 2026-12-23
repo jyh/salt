@@ -435,12 +435,6 @@ theorem doorRowZeroBase_coefWS_witness_L {M : ℕ} (Xd : ℕ) (hM : 1 ≤ M) :
           liouvilleC) liouvilleC :=
   doorCoeffU_seamCoefWS_punct_H_L hM (fun _ h1 h2 => winCutH_of_mem _ h1 h2)
 
-/-- The linear witness's `b`-slot is `1`-bounded (`norm_doorPunctCoeffU_le_one_L`). -/
-theorem norm_doorPunctCoeffU_le_one_L (M i n : ℕ) :
-    ‖memSPunctCoeff (calP (AdoorL M) (3072 * M)) (calQK (AdoorL M) (3072 * M) M) 2 i
-      liouvilleC n‖ ≤ 1 :=
-  norm_memSPunctCoeff_le_one liouvilleC_norm_le_one _ _ 2 i n
-
 /-! ## §GK — the `G`-lever twins -/
 
 /-- **THE PER-BASE GATE BUNDLE OF THE `T₀`-BAND SUPPLIER, AT THE LINEAR DOOR AND THE LEVER**
@@ -855,7 +849,7 @@ theorem doorRowZeroBase_coefWS_witness_L_gk (K : ℕ) {M : ℕ} (Xd : ℕ) (hM :
           liouvilleC) liouvilleC :=
   doorCoeffU_seamCoefWS_punct_H_L_gk K hM (fun _ h1 h2 => winCutH_of_mem _ h1 h2)
 
-/-- `norm_doorPunctCoeffU_le_one_L`, at the lever. -/
+/-- The linear witness's `b`-slot at the lever is `1`-bounded. -/
 theorem norm_doorPunctCoeffU_le_one_L_gk (K : ℕ) (M i n : ℕ) :
     ‖memSPunctCoeff (calP (AdoorL M) (s13GK K M)) (calQK (AdoorL M) (s13GK K M) M) 2 i
       liouvilleC n‖ ≤ 1 :=
