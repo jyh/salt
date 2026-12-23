@@ -347,7 +347,6 @@ end Salt.MR
   Salt.MR.m4ClassBlockMeanSq_L_gk_trivial_witness
   Salt.MR.m4CoprimeBlockMeanSqAZ_trivial_witness Salt.MR.m4CoprimeBlockMeanSqNAZ_trivial_witness
   Salt.MR.m4_coprimeChiBlockMeanSqNAZ_trivial_b41
- 
   Salt.MR.m4CoprimeBlockMeanSq_L_trivial_witness Salt.MR.m4CoprimeBlockMeanSq_L_gk_trivial_witness
   Salt.MR.m4CoprimeBlockMeanSqN_L_trivial_witness
   Salt.MR.m4CoprimeBlockMeanSqN_L_gk_trivial_witness

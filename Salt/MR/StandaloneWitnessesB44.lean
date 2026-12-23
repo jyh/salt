@@ -81,5 +81,3 @@ end Salt.MR
 #audit_axioms Salt.MR.m4ChiFreeRowMeanSqAZ_trivial_witness
   Salt.MR.m4RowMeanSq_L_trivial_witness Salt.MR.m4RowMeanSq_L_gk_trivial_witness
   Salt.MR.m4RowMeanSqLam_trivial_witness
- 
- 
