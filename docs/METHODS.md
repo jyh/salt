@@ -313,7 +313,9 @@ cost visibly dropped and the frontier became two enumerable leaves):
    `scripts/vacuity/DECLARED-OPEN.tsv`. The bundles and statements
    that stood when the gate was introduced are listed in
    `scripts/vacuity/baseline-*.tsv` and exempt; those lists only
-   shrink, and a listed bundle whose body changes is gated again.
+   shrink. A bundle on the declared list or on `baseline-bundles.tsv`
+   whose body changes is gated again, and so is one on the declared
+   list when a definition of `Salt` that its body names changes.
    A listed theorem is one that had no use then and has none now, so
    a theorem that loses its last use is gated like a new one. A
    theorem that is meant to have no use has a row with the reason in
