@@ -425,7 +425,9 @@ with `A := Re(f(p)·conj(costwist t p))` and `|A| ≤ 1` from `‖f‖ ≤ 1`, `
 *The cancellation MRT arrange globally is, per prime, just the two ends of `|A| ≤ 1`.* -/
 
 /-- **MRT Lemma A.4 (i), PROVED.**  Twisting by the `{0,1}` indicator `g_𝒥` costs
-at most a factor `2` in the pretentious distance. -/
+at most a factor `2` in the pretentious distance (their display (A.3)).  There is no loss term:
+the corpus's `dist_split_A4` (DistSplit.lean) carries one and is about `𝔻(g_𝒥, ·)`, not the
+product.  This is the `½` of `1/6 − 1/(3π) = (½)·(1 − 2/π)·(⅓)`. -/
 theorem mrtA4i_holds (f : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (𝒥 : Finset ℕ) (X t : ℝ)
     (hf : ∀ n, ‖f n‖ ≤ 1) :
     (1 / 2) * pretDistSq f (costwist t) X
@@ -1740,94 +1742,10 @@ theorem mrtA7_factors_differ :
         / (1 + (((0 - 1 : ℝ) : ℂ)) * Complex.I) := by
   norm_num [Complex.ext_iff]
 
-/-! ## MRT Lemma A.8 — the elementary half, with the MVT step carried as a hypothesis
+/-! ## MRT Lemma A.8
 
-`Lemma A.8` (p.27): `e^α + e^{−α} − 2cos θ ≤ exp(√(α²+θ²))` for all real `α, θ`.
-
-MRT's proof has exactly two moving parts, and only one of them is elementary:
-
-* **the MVT step** — `x ↦ e^{√x}` has derivative `½x^{−1/2}e^{√x}`, which
-  differentiated again is minimised at `x = 1` with value `e/2`; the mean value
-  theorem on `[α², α²+θ²]` then gives `e^{√(α²+θ²)} ≥ e^α + (e/2)θ²`.
-  **This needs a `deriv` computation and a second-derivative minimisation — it is
-  NOT class A, and it is carried below as the named hypothesis `hmvt`.**
-* **the reduction** — `cos θ ≥ 1 − θ²/2` and `e^{−α} ≤ 1` collapse the claim to
-  `2 − e^{−α} + θ²(e/2 − 1) ≥ 0`, immediate from `2 ≥ e^{−α}` and `e ≥ 2`.
-  **That half is proved here, unconditionally.**
-
-⚠️ I priced this lemma "class A/B, no arithmetic apparatus" from its STATEMENT
-before reading its proof, and withdrew that. The split below is what the proof
-actually contains; naming `hmvt` rather than hiding it keeps the remaining cost
-visible instead of absorbed. -/
-
-/-- **MRT Lemma A.8, reduced to its MVT step.**  Given the mean-value bound
-`e^α + (e/2)θ² ≤ exp(√(α²+θ²))` (MRT's own first move, p.27), the rest of A.8 is
-elementary: `cos θ ≥ 1 − θ²/2` and `e^{−α} ≤ 1` for `α ≥ 0`, then `e ≥ 2` makes
-the `θ²` coefficient nonnegative. -/
-theorem mrtA8_of_mvt (α θ : ℝ) (hα : 0 ≤ α)
-    (hmvt : Real.exp α + (Real.exp 1 / 2) * θ ^ 2
-              ≤ Real.exp (Real.sqrt (α ^ 2 + θ ^ 2))) :
-    Real.exp α + Real.exp (-α) - 2 * Real.cos θ
-      ≤ Real.exp (Real.sqrt (α ^ 2 + θ ^ 2)) := by
-  have hcos : 1 - θ ^ 2 / 2 ≤ Real.cos θ := Real.one_sub_sq_div_two_le_cos
-  have hexp : Real.exp (-α) ≤ 1 := by
-    rw [Real.exp_le_one_iff]; linarith
-  have he2 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
-  nlinarith [hmvt, hcos, hexp, he2, sq_nonneg θ]
-
-/-- **A.8's MVT STEP — DISCHARGED, AND WITHOUT MRT's SECOND-DERIVATIVE MINIMISATION.**
-
-MRT reach `e^{√(α²+θ²)} ≥ e^α + (e/2)θ²` by differentiating `x ↦ e^{√x}` twice and
-minimising the derivative at `x = 1`.  That is avoidable.  With
-`r = √(α²+θ²) ≥ α` and `r² = α² + θ²`, the claim is exactly
-
-  `g α ≤ g r`   where `g x = e^x − (e/2)x²`,
-
-and `g' x = e^x − e·x ≥ 0` is **one mathlib lemma**: `Real.add_one_le_exp` at
-`x − 1` gives `x ≤ e^{x−1}`, i.e. `e·x ≤ e^x`.  Monotonicity then finishes it.
-
-*The minimum of `e^x − e·x` is `0`, attained at `x = 1` — the same `x = 1` and the
-same value `e/2` MRT locate by the second derivative.  The two routes meet at the
-same constant; this one never has to compute a second derivative.* -/
-theorem mrtA8_mvt_step (α θ : ℝ) (hα : 0 ≤ α) :
-    Real.exp α + (Real.exp 1 / 2) * θ ^ 2
-      ≤ Real.exp (Real.sqrt (α ^ 2 + θ ^ 2)) := by
-  have key : ∀ x : ℝ, Real.exp 1 * x ≤ Real.exp x := by
-    intro x
-    have h := Real.add_one_le_exp (x - 1)
-    rw [Real.exp_sub, le_div_iff₀ (Real.exp_pos 1)] at h
-    linarith
-  have hderiv : ∀ x : ℝ, HasDerivAt (fun y : ℝ => Real.exp y - (Real.exp 1 / 2) * y ^ 2)
-      (Real.exp x - Real.exp 1 * x) x := by
-    intro x
-    have ha : HasDerivAt Real.exp (Real.exp x) x := Real.hasDerivAt_exp x
-    have hb0 := (hasDerivAt_pow 2 x).const_mul (Real.exp 1 / 2)
-    have hfix : (Real.exp 1 / 2) * ((2 : ℕ) * x ^ (2 - 1)) = Real.exp 1 * x := by
-      push_cast
-      ring
-    rw [hfix] at hb0
-    exact ha.sub hb0
-  have hmono : Monotone (fun x : ℝ => Real.exp x - (Real.exp 1 / 2) * x ^ 2) := by
-    refine monotone_of_deriv_nonneg (fun x => (hderiv x).differentiableAt) (fun x => ?_)
-    rw [(hderiv x).deriv]
-    linarith [key x]
-  have hnn : (0 : ℝ) ≤ α ^ 2 + θ ^ 2 := by positivity
-  have hr2 : Real.sqrt (α ^ 2 + θ ^ 2) ^ 2 = α ^ 2 + θ ^ 2 := Real.sq_sqrt hnn
-  have hαr : α ≤ Real.sqrt (α ^ 2 + θ ^ 2) := by
-    calc α = Real.sqrt (α ^ 2) := (Real.sqrt_sq hα).symm
-      _ ≤ Real.sqrt (α ^ 2 + θ ^ 2) := Real.sqrt_le_sqrt (by nlinarith [sq_nonneg θ])
-  have hstep : Real.exp α - (Real.exp 1 / 2) * α ^ 2
-      ≤ Real.exp (Real.sqrt (α ^ 2 + θ ^ 2))
-        - (Real.exp 1 / 2) * (Real.sqrt (α ^ 2 + θ ^ 2)) ^ 2 := hmono hαr
-  rw [hr2] at hstep
-  linarith
-
-/-- **MRT LEMMA A.8, UNCONDITIONAL.**  `mrtA8_of_mvt` composed with the discharged
-MVT step: `e^α + e^{−α} − 2cos θ ≤ exp(√(α²+θ²))` for `α ≥ 0`, no hypotheses. -/
-theorem mrtA8 (α θ : ℝ) (hα : 0 ≤ α) :
-    Real.exp α + Real.exp (-α) - 2 * Real.cos θ
-      ≤ Real.exp (Real.sqrt (α ^ 2 + θ ^ 2)) :=
-  mrtA8_of_mvt α θ hα (mrtA8_mvt_step α θ hα)
+`e^α + e^{−α} − 2cos θ ≤ exp(√(α²+θ²))` for all real `α, θ` (p.27) is
+`Salt.MR.halasz_cosh_ineq` (HalaszCore.lean); its mean-value step is `exp_sqrt_lower` there. -/
 
 /-! ## MRT Lemma A.5 — the `T₁` bound, stated
 
@@ -3499,62 +3417,11 @@ theorem integral_abs_cos_pi_unit :
   rw [← hsplit, h1, h2]
   ring
 
-/-- ⭐⭐ **MRT'S A.4(i) — THE LOSS-FREE HALVING `𝔻(f·g_𝒥, p^{it})² ≥ ½·𝔻(f, p^{it})²`.**
-
-Third piece of MRT's own road (source display (A.3)).  The corpus's `dist_split_A4`
-(`DistSplit.lean:174`) is a DIFFERENT statement: it carries a window-loss term `W` and
-concludes about `𝔻(g_𝒥, ·)`.  MRT's (i) has **no loss term at all** and is about the
-PRODUCT — which works precisely because `g_𝒥` is `0/1`-valued.
-
-Termwise, with `a = ℜ(f(p)·conj(p^{it})) ∈ [−1, 1]`:
-* where `g_𝒥(p) = 1` the summand is `(1−a)/p`, and `(1−a)/2 ≤ (1−a)` since `a ≤ 1`;
-* where `g_𝒥(p) = 0` the summand is `1/p`, and `(1−a)/2 ≤ 1` since `−1 ≤ a`.
-
-This is the `½` of `1/6 − 1/(3π) = (½)·(1 − 2/π)·(⅓)`.  Composed with `M ≥ ⅛·loglog X` it is
-MRT's high-`M` remark verbatim: `𝔻(f g_𝒥, p^{it})² ≥ (1/16)·loglog X`. -/
-theorem mrtA4i_halving (f : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (𝒥 : Finset ℕ) (X t : ℝ)
-    (hf : ∀ n, ‖f n‖ ≤ 1) :
-    (1 / 2) * pretDistSq f (costwist t) X
-      ≤ pretDistSq (fun n => f n * gJ 𝒥 Pseq Qseq n) (costwist t) X := by
-  unfold pretDistSq
-  rw [Finset.mul_sum]
-  refine Finset.sum_le_sum ?_
-  intro p hp
-  dsimp only
-  have hprime : Nat.Prime p := (Finset.mem_filter.mp hp).2
-  have hppos : (0 : ℝ) < (p : ℝ) := by exact_mod_cast hprime.pos
-  set z : ℂ := f p * (starRingEnd ℂ) (costwist t p) with hzdef
-  set a : ℝ := z.re with hadef
-  have hzn : ‖z‖ ≤ 1 := by
-    rw [hzdef, costwist_conj, norm_mul, costwist_norm, mul_one]
-    exact hf p
-  have ha1 : a ≤ 1 := by
-    have := Complex.re_le_norm z
-    rw [hadef]; linarith
-  have ha2 : -1 ≤ a := by
-    have h := Complex.re_le_norm (-z)
-    rw [Complex.neg_re, norm_neg] at h
-    rw [hadef]; linarith
-  by_cases hg : ∀ j ∈ 𝒥, blockOmega (Pseq j) (Qseq j) p = 0
-  · -- the prime survives the sieve: `g_𝒥(p) = 1`, both sides share the summand
-    have h1 : gJ 𝒥 Pseq Qseq p = 1 := by simp only [gJ, if_pos hg]
-    rw [h1, mul_one, ← hzdef, ← hadef]
-    have hnn : 0 ≤ (1 - a) / (p : ℝ) := div_nonneg (by linarith) hppos.le
-    linarith
-  · -- the prime is sieved out: `g_𝒥(p) = 0`, the summand is `1/p` and `f` is annihilated
-    have h0 : gJ 𝒥 Pseq Qseq p = 0 := by simp only [gJ, if_neg hg]
-    rw [h0, mul_zero, zero_mul, Complex.zero_re]
-    have hdiff : (1 - 0) / (p : ℝ) - (1 / 2) * ((1 - a) / (p : ℝ))
-        = ((1 + a) / 2) / (p : ℝ) := by
-      field_simp; ring
-    have hnn : 0 ≤ ((1 + a) / 2) / (p : ℝ) := div_nonneg (by linarith) hppos.le
-    linarith
-
 /-- ⭐ **MRT'S HIGH-`M` REMARK, VERBATIM: `𝔻(f g_𝒥, p^{it})² ≥ (1/16)·loglog X`.**
 
 Source, Lemma A.4(ii)'s opening: *"when `M(f;X) ≥ ⅛ log log X`, part (i) implies that,
 whenever `|t| ≤ X`, we have `D(f g_𝒥, p^{it}; X)² ≥ (1/16) log log X` which is sufficient."*
-This is that sentence, composed from `mrtA4i_halving` in one step.
+This is that sentence, composed from `mrtA4i_holds` in one step.
 
 `hinf` is the minimality of `mrtM` at the frequency `t`, supplied by the caller — the
 `|t| ≤ X` side condition of MRT's sentence lives there.
@@ -3567,7 +3434,7 @@ theorem mrtA4ii_high_M_sixteenth (f : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (�
     (hinf : mrtM f X ≤ pretDistSq f (costwist t) X) :
     (1 / 16) * Real.log (Real.log X)
       ≤ pretDistSq (fun n => f n * gJ 𝒥 Pseq Qseq n) (costwist t) X := by
-  have h := mrtA4i_halving f Pseq Qseq 𝒥 X t hf
+  have h := mrtA4i_holds f Pseq Qseq 𝒥 X t hf
   linarith
 
 /-- ⭐ **THE `⅓` OF MRT'S CONSTANT — THE EXPONENT GAP AT `Y = exp((log X)^{2/3+ε})`.**
@@ -3595,7 +3462,7 @@ theorem mrt_exponent_gap_at_Y (X ε : ℝ) (hX : 1 < Real.log X) :
 `1/6 − 1/(3π) = (½)·(1 − 2/π)·(⅓)`, where each factor is a distinct step of MRT's own
 proof and each is in the kernel:
 
-* `½` — `mrtA4i_halving` (their display (A.3), the loss-free halving);
+* `½` — `mrtA4i_holds` (their display (A.3), the loss-free halving);
 * `1 − 2/π` — `integral_abs_cos_pi_unit` (`∫₀¹|cos πt| dt = 2/π`, their display (A.5));
 * `⅓` — `mrt_exponent_gap` (the gap at `Y = exp((log X)^{2/3+ε})`).
 
@@ -3687,7 +3554,7 @@ Everything MRT's mid-range argument needs, *except* the short-segment splitting 
 now landed — so the splitting can be carried as a single explicit hypothesis and the rest
 composes in the kernel:
 
-* `mrtA4i_halving` — `𝔻(f·g_𝒥)² ≥ ½·𝔻(f)²` (their (A.3));
+* `mrtA4i_holds` — `𝔻(f·g_𝒥)² ≥ ½·𝔻(f)²` (their (A.3));
 * `pretDistSq_ge_cos_average_restricted` — the `f`-free cos bound over `Y < p ≤ X` (their (A.4));
 * `hsplit` — **THE ONE OPEN PIECE**: their (A.5), the short-segment splitting, whose value is
   `(1 − 2/π)·log(log X / log Y)`.  *Assumed here, NOT proved.*
@@ -3709,7 +3576,7 @@ theorem mrtA4ii_far_of_cos_average
             (1 - |Real.cos ((t - t₁) * Real.log p / 2)|) / (p : ℝ)) :
     (1 / 2) * ((1 - 2 / Real.pi) * Real.log (Real.log X / Real.log Y))
       ≤ pretDistSq (fun n => f n * gJ 𝒥 Pseq Qseq n) (costwist t) X := by
-  have hhalf := mrtA4i_halving f Pseq Qseq 𝒥 X t hf
+  have hhalf := mrtA4i_holds f Pseq Qseq 𝒥 X t hf
   have hcos := pretDistSq_ge_cos_average_restricted (Y := Y) hf hmin
   linarith
 
@@ -3771,7 +3638,7 @@ theorem mrtA4ii_far_of_named_splitting (hsplit : MRTShortSegmentSplitting)
   obtain ⟨C, hC0, hC⟩ := hsplit
   refine ⟨C, hC0, ?_⟩
   have hs := hC X (Real.exp ((Real.log X) ^ ((2 : ℝ) / 3 + ε))) (t - t₁) ε hε hXe rfl hlo hhi
-  have hhalf := mrtA4i_halving f Pseq Qseq 𝒥 X t hf
+  have hhalf := mrtA4i_holds f Pseq Qseq 𝒥 X t hf
   have hcos := pretDistSq_ge_cos_average_restricted
     (Y := Real.exp ((Real.log X) ^ ((2 : ℝ) / 3 + ε))) hf hmin
   linarith
@@ -3834,7 +3701,7 @@ theorem mrtA4ii_far_of_either_estimate
             (1 - |Real.cos ((t - t₁) * Real.log p / 2)|) / (p : ℝ)) :
     (1 / 2) * ((1 - 2 / Real.pi) * Real.log (Real.log X / Real.log Y) - C)
       ≤ pretDistSq (fun n => f n * gJ 𝒥 Pseq Qseq n) (costwist t) X := by
-  have hhalf := mrtA4i_halving f Pseq Qseq 𝒥 X t hf
+  have hhalf := mrtA4i_holds f Pseq Qseq 𝒥 X t hf
   have hcos := pretDistSq_ge_cos_average_restricted (Y := Y) hf hmin
   linarith
 

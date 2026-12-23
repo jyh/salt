@@ -684,7 +684,7 @@ lemma cpair_summand_cap (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x 
             (fun p hp hpd hchi => l2cWindow_rough χ hnwin hp hpd hchi) hvpp
   have hR : LamTilde χ (n + 2) ≤ Real.exp (Real.log 2 * z0 z x) * Lwin x :=
     lamTilde_cap_window_add_two χ hsq hz2 hnwin
-  have hLnn : 0 ≤ LamTilde χ (n + 2) := lamTilde_nonneg χ hsq (n + 2)
+  have hLnn : 0 ≤ LamTilde χ (n + 2) := LamTilde_nonneg χ hsq (n + 2)
   have hRnn : 0 ≤ Real.exp (Real.log 2 * z0 z x) * Λ (nMinus χ n) :=
     mul_nonneg (Real.exp_pos _).le vonMangoldt_nonneg
   calc (LamTilde χ n - Λ n) * LamTilde χ (n + 2)
