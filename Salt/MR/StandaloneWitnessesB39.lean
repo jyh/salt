@@ -27,8 +27,9 @@ witnesses, not producers: no consumer outside this file reads them (§5 uses thr
   `seqDiscrepancy_vonMangoldt_eq_dispDisc` says the two discrepancy summands agree at `q ≥ 1`.
 * `Salt.Twelve.S2InnerBoundQC` at `k = 5`, `m = 0`, `W' = primorial D`, `y = yF R W' Fstar1`:
   `qdiag_cmp` composed with `s2_inner_termwise`, as in `s2_collision_floor`'s `hInner`.
-* `SWAtData` at the spike `β x n = [n = 1]`, `M x = x`, `j = 0`, `KF A = 2 A ^ A`: the crude
-  bound `seqDiscrepancy_le_two_mul_sum_abs` and `(log x) ^ A ≤ A ^ A x`.
+* `SWAtData` at the spike `β x n = [n = ⌊√x⌋ + 1]`, `M x = ⌊√x⌋`, `j = 0`: the crude bound
+  `seqDiscrepancy_le_two_mul_sum_abs` and `(log x) ^ A ≤ 2 ^ A A ^ A √x`; the same `β` and `M`
+  satisfy `CoeffAt`, which its consumers ask beside it.
 * `CaseASocketGen` at the trivial grade `S = 1`, at the door's piece datum: the triangle
   inequality with `‖dampDatum‖ ≤ 1` and `‖eIu‖ = 1`.
 -/
@@ -151,17 +152,20 @@ theorem log_rpow_le_pow_mul (A x : ℝ) (hA : 0 < A) (hx : 1 ≤ x) :
     _ = A ^ A * (x ^ (1 / A)) ^ A := Real.mul_rpow hA.le (Real.rpow_nonneg hx0 _)
     _ = A ^ A * x := by rw [← Real.rpow_mul hx0, one_div_mul_cancel hA.ne', Real.rpow_one]
 
-/-- **Witness.** `SWAtData` holds at the spike `β x n = [n = 1]`, `M x = x`, `j = 0`,
-`KF A = 2 A ^ A`, from `seqDiscrepancy_le_two_mul_sum_abs` and `log_rpow_le_pow_mul`. -/
+/-- **Witness.** `SWAtData` holds at the spike `β x n = [n = ⌊√x⌋ + 1]` (`0` at `x = 0`),
+`M x = ⌊√x⌋`, `j = 0`, `KF A = 4 · 2 ^ A · A ^ A`, from `seqDiscrepancy_le_two_mul_sum_abs` and
+`log_rpow_le_pow_mul` at `√x`. The consumers also ask `CoeffAt` of the same `β` and `M`: that is
+`sWAtData_spike_coeffAt`. -/
 theorem sWAtData_spike_witness :
-    SWAtData (fun _ n => if n = 1 then 1 else 0) (fun x => x) 0 (fun A => 2 * A ^ A) := by
+    SWAtData (fun x n => if n = Nat.sqrt x + 1 then (if x = 0 then 0 else 1) else 0) Nat.sqrt 0
+      (fun A => 4 * (2 ^ A * A ^ A)) := by
   intro A hA x r q hx _ _
   refine le_trans (seqDiscrepancy_le_two_mul_sum_abs _ x q) ?_
-  have hS : ∑ n ∈ Finset.Icc 1 x,
-      |(if Nat.Coprime n r then (if n = 1 then (1 : ℝ) else 0) else 0)| ≤ 1 := by
-    calc ∑ n ∈ Finset.Icc 1 x,
-          |(if Nat.Coprime n r then (if n = 1 then (1 : ℝ) else 0) else 0)|
-        ≤ ∑ n ∈ Finset.Icc 1 x, (if n = 1 then (1 : ℝ) else 0) :=
+  have hS : ∑ n ∈ Finset.Icc 1 x, |(if Nat.Coprime n r then
+      (if n = Nat.sqrt x + 1 then (if x = 0 then (0 : ℝ) else 1) else 0) else 0)| ≤ 1 := by
+    calc ∑ n ∈ Finset.Icc 1 x, |(if Nat.Coprime n r then
+          (if n = Nat.sqrt x + 1 then (if x = 0 then (0 : ℝ) else 1) else 0) else 0)|
+        ≤ ∑ n ∈ Finset.Icc 1 x, (if n = Nat.sqrt x + 1 then (1 : ℝ) else 0) :=
           Finset.sum_le_sum (fun n _ => by split_ifs <;> norm_num)
       _ ≤ 1 := by
           rw [Finset.sum_ite_eq']
@@ -169,10 +173,44 @@ theorem sWAtData_spike_witness :
   have hx1 : (1 : ℝ) < (x : ℝ) := by exact_mod_cast (by omega : 1 < x)
   have hL : 0 < Real.log (x : ℝ) := Real.log_pos hx1
   have hLA : 0 < Real.log (x : ℝ) ^ A := Real.rpow_pos_of_pos hL A
-  have key := log_rpow_le_pow_mul A (x : ℝ) hA hx1.le
+  have hC : (0 : ℝ) ≤ 2 ^ A * A ^ A := by positivity
+  have hs1 : 1 ≤ √(x : ℝ) := Real.one_le_sqrt.mpr hx1.le
+  have hsq : √(x : ℝ) ≤ 2 * (Nat.sqrt x : ℝ) := by
+    have h1 := Real.real_sqrt_le_nat_sqrt_succ (a := x)
+    have h2 : (1 : ℝ) ≤ (Nat.sqrt x : ℝ) := by
+      exact_mod_cast Nat.sqrt_pos.mpr (by omega : 0 < x)
+    linarith
+  have key : Real.log (x : ℝ) ^ A ≤ 2 ^ A * A ^ A * √(x : ℝ) := by
+    have hl : Real.log (x : ℝ) = 2 * Real.log (√(x : ℝ)) := by
+      rw [Real.log_sqrt (Nat.cast_nonneg x)]
+      ring
+    rw [hl, Real.mul_rpow (by norm_num) (Real.log_nonneg hs1), mul_assoc]
+    exact mul_le_mul_of_nonneg_left (log_rpow_le_pow_mul A _ hA hs1) (by positivity)
+  have h3 := mul_le_mul_of_nonneg_left hsq hC
   dsimp only
   rw [pow_zero, mul_one, le_div_iff₀ hLA]
-  nlinarith [hS, key, hLA]
+  have h4 := mul_le_mul_of_nonneg_right hS hLA.le
+  linarith
+
+/-- The spike of `sWAtData_spike_witness` is also a `CoeffAt` family at `k = 0`: its support lies
+in `(M x, 2 M x]` and its values are at most `1`. So the two hypotheses that each consumer of
+`SWAtData` puts on `β` and `M` hold together. -/
+theorem sWAtData_spike_coeffAt :
+    CoeffAt (fun x n => if n = Nat.sqrt x + 1 then (if x = 0 then 0 else 1) else 0)
+      Nat.sqrt 0 := by
+  intro x n
+  constructor
+  · intro h
+    by_cases hn : n = Nat.sqrt x + 1
+    · by_cases hx : x = 0
+      · simp [hx] at h
+      · have h0 : 0 < Nat.sqrt x := Nat.sqrt_pos.mpr (Nat.pos_of_ne_zero hx)
+        rw [Finset.mem_Ioc]
+        omega
+    · simp [hn] at h
+  · rw [pow_zero, pow_zero, mul_one]
+    dsimp only
+    split_ifs <;> norm_num
 
 /-! ## 4. `CaseASocketGen` at the trivial grade -/
 
@@ -237,6 +275,7 @@ end Salt.MR
   Salt.MR.s2InnerBoundQC_witness
   Salt.MR.log_rpow_le_pow_mul
   Salt.MR.sWAtData_spike_witness
+  Salt.MR.sWAtData_spike_coeffAt
   Salt.MR.caseASocketGen_trivial_witness
   Salt.MR.lambdaLevelU_half_witness_at Salt.MR.sWAtData_spike_witness_at
   Salt.MR.pretDistSq_one_b39 Salt.MR.cofactorMfl_one_one_b39

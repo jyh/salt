@@ -36,6 +36,8 @@ import Salt.MR.GradeConst
 import Salt.MR.M4Residue
 import Salt.MR.CofactorDist
 import Salt.MR.VkTwistLadder
+import Salt.MR.Transfer34
+import Salt.MR.M4AssemblyFrames
 import Salt.MR.S16UniformLH
 
 /-!
@@ -63,7 +65,7 @@ the named point.
 | `WinFrontierMW` | `D = D₀` of `winSlackM_ev` | `winFrontierMW_of` |
 | `SiegelModulusUnbounded` | (no parameters) | `siegel_zeros_isolated_below`, contrapositive |
 | `shiuClassII` | `(w, W, n) = (4, 2, 8)` | direct computation |
-| `VkSpaced` | `(π·72³/6, 72, 2, 2, 2, 0, 3)` | direct computation |
+| `VkSpaced` | `k = 19`, `js = 2`, `ρbl = 1/(16 k r)`, `P = ⌈exp B⌉` | `vkSpaced_of_box_b34` |
 -/
 
 namespace Salt.MR
@@ -71,7 +73,8 @@ namespace Salt.MR
 open Salt.Entropy.Chowla
 
 /-- **Witness.** `PieceObligation` holds at `θ = 3999/4000` for the head weight
-`vErr (cbrt x) (cbrt x)`: `head_obligation` at `y := x`. -/
+`vErr (cbrt x) (cbrt x)`: `head_obligation` at `y := x`. The consumer takes
+the bundle at four weights together (`vErr`, `vP1`, `vP2`, `vP3`); this is the first. -/
 theorem pieceObligation_witness :
     PieceObligation (3999 / 4000) (fun x n => vErr (cbrt x) (cbrt x) n) := by
   intro A hA
@@ -210,20 +213,69 @@ theorem shiuClassII_witness : Salt.Maynard.shiuClassII 4 2 8 := by
   rw [hD, hC]
   exact ⟨by norm_num, Nat.minFac_le_of_dvd le_rfl ⟨4, by norm_num⟩, by norm_num⟩
 
-/-- **Witness.** `VkSpaced` holds at `(t, N₀, P, Y, js, ρbl, k) = (π·72³/6, 72, 2, 2, 2, 0, 3)`:
-`W2a` is `1/48 ≤ 1/12`, `W2b` is `1/6 ≤ 1/6`, `W2c` is `72 ≤ 72`. -/
-theorem vkSpaced_witness : Salt.Vk.VkSpaced (Real.pi * 72 ^ 3 / 6) 72 2 2 2 0 3 := by
+/-- `VkSpaced` at `t = 2π N₀ ^ (js + 1) / (6 Y)`, for every `k ≥ 2`, `js ≥ 1`, `ρbl ≥ 0`,
+`1 ≤ Y ≤ P` and `N₀ ≥ 4 k² Y`: the step is `1 / (6 Y)`, so `W2b` is an equality. -/
+theorem vkSpaced_of_box_b34 {k P Y js N₀ : ℕ} {ρ : ℝ} (hk : 2 ≤ k) (hY : 1 ≤ Y) (hYP : Y ≤ P)
+    (hjs : 1 ≤ js) (hρ : 0 ≤ ρ) (hN : 4 * k ^ 2 * Y ≤ N₀) :
+    Salt.Vk.VkSpaced (2 * Real.pi * (N₀ : ℝ) ^ (js + 1) / (6 * (Y : ℝ))) N₀ P Y js ρ k := by
+  have hk0 : 0 < k := by omega
+  have hYn : 0 < Y := hY
+  have hY0 : (0 : ℝ) < (Y : ℝ) := by exact_mod_cast hYn
+  have hYPR : (Y : ℝ) ≤ (P : ℝ) := by exact_mod_cast hYP
+  have hP1 : (1 : ℝ) ≤ (P : ℝ) := by exact_mod_cast le_trans hY hYP
+  have hkR : (2 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
+  have hjR : (1 : ℝ) ≤ (js : ℝ) := by exact_mod_cast hjs
+  have hNn : 0 < N₀ := lt_of_lt_of_le (by positivity) hN
+  have hN0 : (0 : ℝ) < (N₀ : ℝ) := by exact_mod_cast hNn
+  have hD : (0 : ℝ) < 2 * Real.pi * (N₀ : ℝ) ^ (js + 1) := by positivity
   unfold Salt.Vk.VkSpaced
-  have hD : (2 * Real.pi * ((72 : ℕ) : ℝ) ^ (2 + 1)) ≠ 0 := by positivity
-  refine ⟨?_, ?_, ?_⟩
-  · rw [sub_zero, Real.rpow_neg (show (0 : ℝ) ≤ ((2 : ℕ) : ℝ) by positivity),
-      Real.rpow_natCast]
-    have hR : (1 : ℝ) / 12 ≤ Real.pi * 72 ^ 3 / 6 / (2 * Real.pi * ((72 : ℕ) : ℝ) ^ (2 + 1)) :=
-      le_of_eq (by rw [div_eq_div_iff (by norm_num) hD]; push_cast; ring)
-    refine le_trans ?_ hR
-    norm_num
-  · exact le_of_eq (by rw [div_eq_div_iff hD (by norm_num)]; push_cast; ring)
-  · norm_num
+  generalize 2 * Real.pi * (N₀ : ℝ) ^ (js + 1) = D at hD ⊢
+  have hs : D / (6 * (Y : ℝ)) / D = 1 / (6 * (Y : ℝ)) := by
+    field_simp
+  refine ⟨?_, ?_, by exact_mod_cast hN⟩
+  · have hle : (P : ℝ) ^ (-(js : ℝ) - ρ) ≤ 1 / (Y : ℝ) := by
+      calc (P : ℝ) ^ (-(js : ℝ) - ρ) ≤ (P : ℝ) ^ (-1 : ℝ) :=
+            Real.rpow_le_rpow_of_exponent_le hP1 (by linarith)
+        _ = 1 / (P : ℝ) := by rw [Real.rpow_neg_one, one_div]
+        _ ≤ 1 / (Y : ℝ) := one_div_le_one_div_of_le hY0 hYPR
+    rw [hs]
+    calc (P : ℝ) ^ (-(js : ℝ) - ρ) / (4 * (k : ℝ)) ≤ 1 / (Y : ℝ) / (4 * (k : ℝ)) :=
+          div_le_div_of_nonneg_right hle (by positivity)
+      _ = 1 / ((Y : ℝ) * (4 * (k : ℝ))) := by rw [div_div]
+      _ ≤ 1 / (6 * (Y : ℝ)) :=
+          one_div_le_one_div_of_le (by positivity)
+            (by nlinarith only [mul_le_mul_of_nonneg_left hkR hY0.le, hY0])
+  · refine le_of_eq ?_
+    field_simp
+
+/-- **Witness.** `VkSpaced` holds at `k = 19`, `js = 2`, at the `r`, `ρbl`, `Y` and size of `P`
+that `Salt.Vk.vk_block_core` and its twist ask beside it: `vkSpaced_of_box_b34` with
+`P = ⌈exp B⌉` and `N₀ = 4 · 19² Y`. Their gate `hW1` on `t` is not claimed here. -/
+theorem vkSpaced_witness :
+    ∃ (r N₀ P Y : ℕ) (t ρbl : ℝ),
+      r = ⌈((19 : ℕ) : ℝ) * Real.log (4 * ((19 : ℕ) : ℝ) ^ 2)⌉₊ ∧
+      ρbl = 1 / (16 * ((19 : ℕ) : ℝ) * r) ∧ Y = ⌈(P : ℝ) ^ ((1 : ℝ) / 2)⌉₊ ∧
+      8 * (((19 : ℕ) : ℝ) * Real.log (16 * ((19 : ℕ) : ℝ))
+        + 24 * ((19 : ℕ) : ℝ) ^ 2 * r * Real.log ((19 : ℕ) : ℝ)) ≤ Real.log P ∧
+      Salt.Vk.VkSpaced t N₀ P Y 2 ρbl 19 := by
+  obtain ⟨r, hr⟩ : ∃ r : ℕ, r = ⌈((19 : ℕ) : ℝ) * Real.log (4 * ((19 : ℕ) : ℝ) ^ 2)⌉₊ := ⟨_, rfl⟩
+  obtain ⟨B, hB⟩ : ∃ B : ℝ, B = 8 * (((19 : ℕ) : ℝ) * Real.log (16 * ((19 : ℕ) : ℝ))
+      + 24 * ((19 : ℕ) : ℝ) ^ 2 * r * Real.log ((19 : ℕ) : ℝ)) := ⟨_, rfl⟩
+  obtain ⟨P, hP⟩ : ∃ P : ℕ, Real.exp B ≤ (P : ℝ) := ⟨_, Nat.le_ceil _⟩
+  have hP0 : (0 : ℝ) < (P : ℝ) := lt_of_lt_of_le (Real.exp_pos B) hP
+  have hPn : 1 ≤ P := by exact_mod_cast hP0
+  have hP1 : (1 : ℝ) ≤ (P : ℝ) := by exact_mod_cast hPn
+  have hY1 : 1 ≤ ⌈(P : ℝ) ^ ((1 : ℝ) / 2)⌉₊ :=
+    Nat.one_le_ceil_iff.mpr (Real.rpow_pos_of_pos hP0 _)
+  have hYP : ⌈(P : ℝ) ^ ((1 : ℝ) / 2)⌉₊ ≤ P := by
+    refine Nat.ceil_le.mpr ?_
+    calc (P : ℝ) ^ ((1 : ℝ) / 2) ≤ (P : ℝ) ^ (1 : ℝ) :=
+          Real.rpow_le_rpow_of_exponent_le hP1 (by norm_num)
+      _ = (P : ℝ) := Real.rpow_one _
+  refine ⟨r, _, P, _, _, _, hr, rfl, rfl, ?_,
+    vkSpaced_of_box_b34 (by norm_num) hY1 hYP (by norm_num) (by positivity) le_rfl⟩
+  rw [← hB]
+  exact (Real.le_log_iff_exp_le hP0).mpr hP
 
 /-! ### Batch b35: Salt.MR rows with landed producers
 
@@ -243,7 +295,7 @@ Sixteen `Salt.MR` bundles, each at the point its landed producer gives.
 | `S13BandGate'_L_gk` | as above, `selRegime2`, `flatDoorM 26` | `s15_bandGate''_of_grade_L_gk` |
 | `S16BaseScaleCap96_L_gk` | `K = KlevF 162`, `M = 1` | `s16_baseScaleCap96_L_at_klevF` |
 | `S16BaseScaleCap96_LH_gk` | `h = 1`, as above | `…_LH_at_klevF_b9` |
-| `CaseASocket2` | `λ`, `P = Q = 2`, `c = 1/e`, `θ₂₉₃`, `t = 0` | `caseASocket2_discharged` |
+| `CaseASocket2` | `λ`, `P = Q = 2`, `c = 1/e`, `t = 0`, `X = M = 2k₀` | `caseASocket2_discharged` |
 | `VkTwistUB` | a nonprincipal `ψ` mod `3`, `X = e`, `t = exp (exp 100)` | `vkTwistUB_holds` |
 | `S16BandLaneCBoundedLH_win` | `h = 1`, every `K` | `s16_bandLaneWinLH_holds` |
 | `S16BandLaneCBoundedLH_winU` | `h = 1` | `s16_bandLaneWinLH_holdsU` |
@@ -395,33 +447,64 @@ theorem s16BaseScaleCap96_LH_gk_witness :
   · simp
   · rw [hReps]; norm_num
 
+/-- `S(2k) − S(k) ≤ 1` for `S(t) = ∑_{p ≤ t} 1/p`: at most `k` primes lie in `(k, 2k]`, and each
+gives at most `1/k`. -/
+theorem sPartial_two_mul_sub_le_one_b34 {k : ℕ} (hk : 0 < k) :
+    Salt.Mertens.SPartial (2 * (k : ℝ)) - Salt.Mertens.SPartial (k : ℝ) ≤ 1 := by
+  have hk0 : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk
+  have hf2 : ⌊2 * (k : ℝ)⌋₊ = 2 * k := by
+    rw [show 2 * (k : ℝ) = ((2 * k : ℕ) : ℝ) by push_cast; ring]
+    exact Nat.floor_natCast _
+  have hsub : (Finset.range (k + 1)).filter Nat.Prime
+      ⊆ (Finset.range (2 * k + 1)).filter Nat.Prime :=
+    Finset.filter_subset_filter _ (Finset.range_subset_range.mpr (by omega))
+  unfold Salt.Mertens.SPartial
+  rw [hf2, Nat.floor_natCast, ← Finset.sum_sdiff hsub, add_sub_cancel_right]
+  calc ∑ p ∈ (Finset.range (2 * k + 1)).filter Nat.Prime \ (Finset.range (k + 1)).filter Nat.Prime,
+        (1 : ℝ) / (p : ℝ)
+      ≤ ∑ p ∈ Finset.Ioc k (2 * k), (1 : ℝ) / (p : ℝ) := by
+        refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun p _ _ => by positivity)
+        intro p hp
+        simp only [Finset.mem_sdiff, Finset.mem_filter, Finset.mem_range] at hp
+        have h2 : ¬ p < k + 1 := fun h => hp.2 ⟨h, hp.1.2⟩
+        rw [Finset.mem_Ioc]
+        omega
+    _ ≤ ∑ _p ∈ Finset.Ioc k (2 * k), (1 : ℝ) / (k : ℝ) := by
+        refine Finset.sum_le_sum (fun p hp => ?_)
+        exact one_div_le_one_div_of_le hk0 (by exact_mod_cast (Finset.mem_Ioc.mp hp).1.le)
+    _ = 1 := by
+        rw [Finset.sum_const, Nat.card_Ioc, nsmul_eq_mul, show 2 * k - k = k by omega]
+        exact mul_one_div_cancel hk0.ne'
+
 /-- **Witness.** `CaseASocket2` holds at `g = λ`, `P = Q = 2`, `c = 1/e`, `θ = θ₂₉₃`, `t = 0`,
-`X = M = k₀`, at some `k₀` above the opaque floor of `caseASocket2_discharged` and above
-`pin2Gate`, and the short-interval constant of `exists_shortIntervalDatum`. -/
+`X = M = 2 k₀`, at some `k₀ ≥ ballQuarterThreshold` above the opaque floor of
+`caseASocket2_discharged`, and the short-interval constant of `exists_shortIntervalDatum`. The
+range `[k₀, 2 k₀]` and the threshold are those of `cofactor_Rbd34_local_nocap`. -/
 theorem caseASocket2_witness :
-    ∃ (Cb : ℝ) (k₀ : ℕ),
-      CaseASocket2 liouvilleC 2 2 (1 / Real.exp 1) Cb (k₀ : ℝ) theta293 k₀ k₀ 0 := by
+    ∃ (Cb : ℝ) (k₀ : ℕ), ballQuarterThreshold ≤ (k₀ : ℝ) ∧
+      CaseASocket2 liouvilleC 2 2 (1 / Real.exp 1) Cb (2 * (k₀ : ℝ)) theta293 k₀ (2 * k₀) 0 := by
   obtain ⟨X₀, -, hsock⟩ := caseASocket2_discharged
   obtain ⟨Cb, hCb0, hCb⟩ := exists_shortIntervalDatum
-  obtain ⟨k₀, hk⟩ : ∃ k : ℕ, max X₀ pin2Gate ≤ (k : ℝ) := ⟨_, Nat.le_ceil _⟩
+  obtain ⟨k₀, hk⟩ : ∃ k : ℕ, max X₀ ballQuarterThreshold ≤ (k : ℝ) := ⟨_, Nat.le_ceil _⟩
   have hX₀k : X₀ ≤ (k₀ : ℝ) := le_trans (le_max_left _ _) hk
-  have hpin : pin2Gate ≤ (k₀ : ℝ) := le_trans (le_max_right _ _) hk
+  have hth : ballQuarterThreshold ≤ (k₀ : ℝ) := le_trans (le_max_right _ _) hk
+  have hk0R : (0 : ℝ) < (k₀ : ℝ) := by linarith [three_le_ballQuarterThreshold]
   have he2 : (2 : ℝ) < Real.exp 1 := by linarith [Real.exp_one_gt_d9]
   have hc0 : (0 : ℝ) < 1 / Real.exp 1 := by positivity
   have hc1 : 2 * (1 / Real.exp 1) < 1 := by
     rw [mul_one_div, div_lt_one (by linarith)]; linarith
-  have hlog : 1 ≤ Real.log (k₀ : ℝ) := by
-    have hpin' : Real.exp 32768 ≤ (k₀ : ℝ) := hpin
-    have h := Real.log_le_log (Real.exp_pos _) hpin'
-    rw [Real.log_exp] at h
-    linarith
-  have hMfl : 0 ≤ cofactorMfl (k₀ : ℝ) theta293 (k₀ : ℝ) := by
+  have hMfl : 0 ≤ cofactorMfl (2 * (k₀ : ℝ)) theta293 (k₀ : ℝ) := by
+    have hS := sPartial_two_mul_sub_le_one_b34 (k := k₀) (by exact_mod_cast hk0R)
+    have hll := (loglog_ge_oneSixtyFive (X := 2 * (k₀ : ℝ)) (by linarith)).2
+    have hθ := frames_theta293_le
+    have hm : (1 / 32 - 1 / 100 : ℝ) * 165
+        ≤ (1 / 32 - theta293) * Real.log (Real.log (2 * (k₀ : ℝ))) :=
+      mul_le_mul (by linarith) hll (by norm_num) (by linarith)
     unfold cofactorMfl
-    simp only [sub_self, mul_zero, sub_zero]
-    exact mul_nonneg (by linarith [theta293_lt_one_div_32]) (Real.log_nonneg hlog)
-  have hk0 : (0 : ℝ) ≤ (k₀ : ℝ) := Nat.cast_nonneg _
-  exact ⟨Cb, k₀, hsock liouvilleC (fun p _ => liouvilleC_norm_le_one p) 2 2 _ Cb _ theta293 k₀ k₀
-    0 hc0 le_rfl hc1 hCb0 hCb hX₀k hpin le_rfl (by linarith) hMfl⟩
+    linarith
+  exact ⟨Cb, k₀, hth, hsock liouvilleC (fun p _ => liouvilleC_norm_le_one p) 2 2 _ Cb _ theta293
+    k₀ (2 * k₀) 0 hc0 le_rfl hc1 hCb0 hCb hX₀k (le_trans pin2Gate_le_ballQuarterThreshold hth)
+    (by omega) (by push_cast; exact le_rfl) hMfl⟩
 
 /-- **Witness.** `VkTwistUB` holds at a nonprincipal character `ψ` mod `3` (there are two
 characters mod `3`), `X = e`, `t = exp (exp 100)`: `vkTwistUB_holds`. -/
@@ -536,13 +619,14 @@ end Salt.MR
   Salt.MR.mrtUniformityXiL2H_witness Salt.MR.mrtUniformityXiL2Set_witness
   Salt.MR.mrtUniformityXiL2AffW_witness Salt.MR.winFrontierMW_witness
   Salt.MR.siegelModulusUnbounded_witness Salt.MR.shiuClassII_witness
-  Salt.MR.vkSpaced_witness
+  Salt.MR.vkSpaced_of_box_b34 Salt.MR.vkSpaced_witness
   Salt.MR.bigXiArc_witness Salt.MR.minorArcBound_witness
   Salt.MR.m4LiveAgree_witness Salt.MR.mrtGate_witness
   Salt.MR.doorRowEndBase_witness Salt.MR.doorRowEndBase_gk_witness
   Salt.MR.levelGates_witness Salt.MR.s13BandGate'_witness
   Salt.MR.s13BandGate'_gk_witness Salt.MR.s13BandGate'_L_gk_witness
   Salt.MR.s16BaseScaleCap96_L_gk_witness Salt.MR.s16BaseScaleCap96_LH_gk_witness
+  Salt.MR.sPartial_two_mul_sub_le_one_b34
   Salt.MR.caseASocket2_witness Salt.MR.vkTwistUB_witness
   Salt.MR.s16BandLaneCBoundedLH_win_witness Salt.MR.s16BandLaneCBoundedLH_winU_witness
   Salt.MR.pieceObligation_witness_at Salt.MR.bigXiArc_witness_at

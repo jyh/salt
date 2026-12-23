@@ -20,8 +20,8 @@ import Salt.Entropy.Chowla.Diverge
 An O114 INHABITANT file: each `_trivial_witness` below is a witness of one hypothesis bundle at
 its trivial grade, from `1`-bounded data, and not a producer.  The trivial grade fails every
 consumer's grade gate, so no consumer chain is discharged here; all of each bundle's content is
-its grade.  Each witness is used at the unconditional regime `chowlaRegime_exists` gives
-(`Salt.Entropy.Chowla.Diverge`), so the regime it binds is supplied, not assumed.
+its grade.  The forms over `(Ad, zd)` hold at every regime; the others at the regime that
+`chowlaRegime_exists` gives (`Salt.Entropy.Chowla.Diverge`), supplied and not assumed.
 
 Five families, with generic cores (names ending `_b42`) and one witness per bundle:
 
@@ -132,7 +132,7 @@ theorem chiFreeRowSqAZ_le_four_b42 (Ad zd : ℕ) {q : ℕ} (χ : DirichletCharac
 
 /-- **THE χ-SUMMED FREE ROW AT GRADE `4 * arcDen 12 H`, OVER `(Ad, zd)`** —
 `m4_chiSummedFreeRow_trivial` (`M4ChiSummed`) at every door parameter pair. -/
-theorem m4_chiSummedFreeRowAZ_trivial_b42 (Ad zd : ℕ) (R : ChowlaRegime) (M : ℕ) :
+theorem m4ChiSummedFreeRowAZ_trivial_witness (Ad zd : ℕ) (R : ChowlaRegime) (M : ℕ) :
     M4ChiSummedFreeRowAZ Ad zd R M (fun _ H => 4 * arcDen 12 H) := by
   intro H _ _ L _ q hq hqQ j _ A hA _ _ _ _ s _
   haveI : NeZero q := ⟨hq.ne'⟩
@@ -149,13 +149,6 @@ theorem m4_chiSummedFreeRowAZ_trivial_b42 (Ad zd : ℕ) (R : ChowlaRegime) (M : 
   rw [card_dirichletCharacter_nat q] at hsum
   have hφq : (q.totient : ℝ) ≤ (q : ℝ) := by exact_mod_cast Nat.totient_le q
   linarith
-
-/-- **Witness.** `M4ChiSummedFreeRowAZ` at the trivial grade, at every `(Ad, zd)`:
-`m4_chiSummedFreeRowAZ_trivial_b42` (`m4_chiSummedFreeRow_trivial`'s shape). -/
-theorem m4ChiSummedFreeRowAZ_trivial_witness (Ad zd M : ℕ) :
-    ∃ R : ChowlaRegime, M4ChiSummedFreeRowAZ Ad zd R M (fun _ H => 4 * arcDen 12 H) := by
-  obtain ⟨R, -⟩ := chowlaRegime_exists
-  exact ⟨R, m4_chiSummedFreeRowAZ_trivial_b42 Ad zd R M⟩
 
 /-! ## §3 — the χ-summed BIG rows -/
 
@@ -242,7 +235,7 @@ end Salt.MR
 #audit_axioms Salt.MR.le_qsq_grade_b42 Salt.MR.m4BlockMeanSqSupQ_trivial_witness
   Salt.MR.m4BlockMeanSqSupQ_gk_trivial_witness
   Salt.MR.meanSq_shortSum_le_four_b42 Salt.MR.chiFreeRowSqAZ_le_four_b42
-  Salt.MR.m4_chiSummedFreeRowAZ_trivial_b42 Salt.MR.m4ChiSummedFreeRowAZ_trivial_witness
+  Salt.MR.m4ChiSummedFreeRowAZ_trivial_witness
   Salt.MR.m4ChiSummedFreeRowBig_trivial_witness Salt.MR.m4ChiSummedFreeRowBig_gk_trivial_witness
   Salt.MR.m4ChiSummedFreeRowBigH_L_gk_trivial_witness
   Salt.MR.sievedDoorSqSup_le_b42 Salt.MR.m4SievedDoorSqSup_L_trivial_witness

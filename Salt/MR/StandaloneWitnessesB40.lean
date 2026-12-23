@@ -21,8 +21,8 @@ import Salt.Entropy.Chowla.Diverge
 An O114 INHABITANT file: each `_trivial_witness` below is a witness of one hypothesis bundle at
 the trivial grade `1`, from `1`-bounded data, and not a producer.  The trivial grade fails every
 consumer's grade gate, so no consumer chain is discharged here; all of each bundle's content is
-its grade.  Each witness is used at the unconditional regime `chowlaRegime_exists` gives
-(`Salt.Entropy.Chowla.Diverge`), so the regime it binds is supplied, not assumed.
+its grade.  The forms over `(Ad, zd)` hold at every regime; the others at the regime that
+`chowlaRegime_exists` gives (`Salt.Entropy.Chowla.Diverge`), supplied and not assumed.
 
 Seven families, each one generic core (names ending `_b40`) and one witness per bundle:
 
@@ -321,7 +321,7 @@ theorem m4BlockMeanSqSupQ_L_gk_trivial_witness (K M k : ℕ) :
 
 /-- **THE SHIFTED FAMILY AT GRADE `1`, OVER `(Ad, zd)`** — `m4_chiShiftBlock_trivial`
 (`M4Maximal`) at every door parameter pair, with `norm_sum_doorWinAZ_le` as the window bound. -/
-theorem m4_chiShiftBlockAZ_trivial_b40 (Ad zd : ℕ) (R : ChowlaRegime) (M k : ℕ) :
+theorem m4ChiShiftBlockMeanSqAZ_trivial_witness (Ad zd : ℕ) (R : ChowlaRegime) (M k : ℕ) :
     M4ChiShiftBlockMeanSqAZ Ad zd R M k (fun _ _ => 1) := by
   intro H _ _ q _ _ i _ χ j _ s _
   have hfit := doorLadder_fit R.x H i
@@ -344,26 +344,19 @@ theorem m4_chiShiftBlockAZ_trivial_b40 (Ad zd : ℕ) (R : ChowlaRegime) (M k : �
       ≤ (A : ℝ) * ((2 ^ j : ℕ) : ℝ) ^ 2 := mul_le_mul_of_nonneg_right hcast h2j
     _ = 1 * ((2 ^ j : ℕ) : ℝ) ^ 2 * (A : ℝ) := by ring
 
-/-- **Witness.** `M4ChiShiftBlockMeanSqAZ` at the trivial grade, at every `(Ad, zd)`:
-`m4_chiShiftBlockAZ_trivial_b40` (`m4_chiShiftBlock_trivial`'s shape). -/
-theorem m4ChiShiftBlockMeanSqAZ_trivial_witness (Ad zd M k : ℕ) :
-    ∃ R : ChowlaRegime, M4ChiShiftBlockMeanSqAZ Ad zd R M k (fun _ _ => 1) := by
-  obtain ⟨R, -⟩ := chowlaRegime_exists
-  exact ⟨R, m4_chiShiftBlockAZ_trivial_b40 Ad zd R M k⟩
-
 /-- **Witness.** `M4ChiShiftBlockMeanSq_L` at the trivial grade: the `AZ` corner at
 `(AdoorL M, 3072 * M)` (`m4_chiShiftBlock_trivial`'s shape). -/
 theorem m4ChiShiftBlockMeanSq_L_trivial_witness (M k : ℕ) :
     ∃ R : ChowlaRegime, M4ChiShiftBlockMeanSq_L R M k (fun _ _ => 1) := by
   obtain ⟨R, -⟩ := chowlaRegime_exists
-  exact ⟨R, m4_chiShiftBlockAZ_trivial_b40 (AdoorL M) (3072 * M) R M k⟩
+  exact ⟨R, m4ChiShiftBlockMeanSqAZ_trivial_witness (AdoorL M) (3072 * M) R M k⟩
 
 /-- **Witness.** `M4ChiShiftBlockMeanSq_L_gk` at the trivial grade: the `AZ` corner at
 `(AdoorL M, s13GK K M)` (`m4_chiShiftBlock_trivial`'s shape). -/
 theorem m4ChiShiftBlockMeanSq_L_gk_trivial_witness (K M k : ℕ) :
     ∃ R : ChowlaRegime, M4ChiShiftBlockMeanSq_L_gk K R M k (fun _ _ => 1) := by
   obtain ⟨R, -⟩ := chowlaRegime_exists
-  exact ⟨R, m4_chiShiftBlockAZ_trivial_b40 (AdoorL M) (s13GK K M) R M k⟩
+  exact ⟨R, m4ChiShiftBlockMeanSqAZ_trivial_witness (AdoorL M) (s13GK K M) R M k⟩
 
 /-! ## §6 — the χ-twisted free shifted block over `(Ad, zd)` -/
 
@@ -480,7 +473,7 @@ end Salt.MR
   Salt.MR.m4BlockMeanSq_L_trivial_witness Salt.MR.m4BlockMeanSq_L_gk_trivial_witness
   Salt.MR.subWindowSup_ladder_sum_le_b40 Salt.MR.m4BlockMeanSqSup_L_trivial_witness
   Salt.MR.m4BlockMeanSqSupQ_L_trivial_witness Salt.MR.m4BlockMeanSqSupQ_L_gk_trivial_witness
-  Salt.MR.m4_chiShiftBlockAZ_trivial_b40 Salt.MR.m4ChiShiftBlockMeanSqAZ_trivial_witness
+  Salt.MR.m4ChiShiftBlockMeanSqAZ_trivial_witness
   Salt.MR.m4ChiShiftBlockMeanSq_L_trivial_witness Salt.MR.m4ChiShiftBlockMeanSq_L_gk_trivial_witness
   Salt.MR.m4_chiFreeShiftBlockAZ_trivial_b40
   Salt.MR.m4ChiFreeShiftBlockMeanSq_L_trivial_witness

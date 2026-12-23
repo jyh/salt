@@ -20,8 +20,8 @@ import Salt.Entropy.Chowla.Diverge
 An O114 INHABITANT file: each `_trivial_witness` below is a witness of one hypothesis bundle at
 its trivial grade, from `1`-bounded data, and not a producer.  The trivial grade fails every
 consumer's grade gate, so no consumer chain is discharged here; all of each bundle's content is
-its grade.  Each witness is used at the unconditional regime `chowlaRegime_exists` gives
-(`Salt.Entropy.Chowla.Diverge`), so the regime it binds is supplied, not assumed.
+its grade.  The forms over `(Ad, zd)` hold at every regime; the others at the regime that
+`chowlaRegime_exists` gives (`Salt.Entropy.Chowla.Diverge`), supplied and not assumed.
 
 Five families, each with generic cores (names ending `_b41`) and one witness per bundle:
 
@@ -196,7 +196,7 @@ theorem norm_doorSievedCoeffAZ_le_one_b41 (Ad zd M : ℕ) (m : ℕ) :
 
 /-- **THE CLASS SUP AT GRADE `1`, OVER `(Ad, zd)`** — `m4_classBlockMeanSq_trivial`
 (`M4WaveClosed`) at every door parameter pair. -/
-theorem m4_classBlockMeanSqAZ_trivial_b41 (Ad zd : ℕ) (R : ChowlaRegime) (M k : ℕ) :
+theorem m4ClassBlockMeanSqAZ_trivial_witness (Ad zd : ℕ) (R : ChowlaRegime) (M k : ℕ) :
     M4ClassBlockMeanSqAZ Ad zd R M k (fun _ => 1) := by
   intro H _ hhi q _ _ i _ r _
   have hxH : H + 1 ≤ R.x := regime_window_headroom R hhi
@@ -220,32 +220,25 @@ theorem m4_classBlockMeanSqAZ_trivial_b41 (Ad zd : ℕ) (R : ChowlaRegime) (M k 
   have hpos := doorLadder_pos hxH (i + 1)
   nlinarith only [hc, hsum, sq_nonneg (H : ℝ)]
 
-/-- **Witness.** `M4ClassBlockMeanSqAZ` at the trivial grade, at every `(Ad, zd)`:
-`m4_classBlockMeanSqAZ_trivial_b41` (`m4_classBlockMeanSq_trivial`'s shape). -/
-theorem m4ClassBlockMeanSqAZ_trivial_witness (Ad zd M k : ℕ) :
-    ∃ R : ChowlaRegime, M4ClassBlockMeanSqAZ Ad zd R M k (fun _ => 1) := by
-  obtain ⟨R, -⟩ := chowlaRegime_exists
-  exact ⟨R, m4_classBlockMeanSqAZ_trivial_b41 Ad zd R M k⟩
-
 /-- **Witness.** `M4ClassBlockMeanSq_L` at the trivial grade: the `AZ` corner at
 `(AdoorL M, 3072 * M)` (`m4_classBlockMeanSq_trivial`'s shape). -/
 theorem m4ClassBlockMeanSq_L_trivial_witness (M k : ℕ) :
     ∃ R : ChowlaRegime, M4ClassBlockMeanSq_L R M k (fun _ => 1) := by
   obtain ⟨R, -⟩ := chowlaRegime_exists
-  exact ⟨R, m4_classBlockMeanSqAZ_trivial_b41 (AdoorL M) (3072 * M) R M k⟩
+  exact ⟨R, m4ClassBlockMeanSqAZ_trivial_witness (AdoorL M) (3072 * M) R M k⟩
 
 /-- **Witness.** `M4ClassBlockMeanSq_L_gk` at the trivial grade: the `AZ` corner at
 `(AdoorL M, s13GK K M)` (`m4_classBlockMeanSq_trivial`'s shape). -/
 theorem m4ClassBlockMeanSq_L_gk_trivial_witness (K M k : ℕ) :
     ∃ R : ChowlaRegime, M4ClassBlockMeanSq_L_gk K R M k (fun _ => 1) := by
   obtain ⟨R, -⟩ := chowlaRegime_exists
-  exact ⟨R, m4_classBlockMeanSqAZ_trivial_b41 (AdoorL M) (s13GK K M) R M k⟩
+  exact ⟨R, m4ClassBlockMeanSqAZ_trivial_witness (AdoorL M) (s13GK K M) R M k⟩
 
 /-! ## §5 — the coprime class sups over `(Ad, zd)` -/
 
 /-- **THE COPRIME FAMILY AT GRADE `5`, OVER `(Ad, zd)`** — `m4_coprimeBlockMeanSq_trivial`
 (`M4NonCoprime`) at every door parameter pair. -/
-theorem m4_coprimeBlockMeanSqAZ_trivial_b41 (Ad zd : ℕ) (R : ChowlaRegime) (M : ℕ) :
+theorem m4CoprimeBlockMeanSqAZ_trivial_witness (Ad zd : ℕ) (R : ChowlaRegime) (M : ℕ) :
     M4CoprimeBlockMeanSqAZ Ad zd R M (fun _ => 5) := by
   intro _ _ _ L _ q _ _ r _ _ A B hA hfit
   have hterm : ∀ n ∈ Finset.Ioc A B,
@@ -268,10 +261,10 @@ theorem m4_coprimeBlockMeanSqAZ_trivial_b41 (Ad zd : ℕ) (R : ChowlaRegime) (M 
 
 /-- **THE NARROWED COPRIME FAMILY AT GRADE `5`, OVER `(Ad, zd)`** — the full family with the
 narrowing binder dropped (`m4_coprimeBlockMeanSqN_trivial`'s route). -/
-theorem m4_coprimeBlockMeanSqNAZ_trivial_b41 (Ad zd : ℕ) (R : ChowlaRegime) (M : ℕ) :
+theorem m4CoprimeBlockMeanSqNAZ_trivial_witness (Ad zd : ℕ) (R : ChowlaRegime) (M : ℕ) :
     M4CoprimeBlockMeanSqNAZ Ad zd R M (fun _ => 5) :=
   fun H hlo hhi L hLH _ q hq hqQ r hrq hcop A B hA hfit =>
-    m4_coprimeBlockMeanSqAZ_trivial_b41 Ad zd R M H hlo hhi L hLH q hq hqQ r hrq hcop A B hA
+    m4CoprimeBlockMeanSqAZ_trivial_witness Ad zd R M H hlo hhi L hLH q hq hqQ r hrq hcop A B hA
       hfit
 
 /-- **THE χ-LAYER AT GRADE `5`, OVER `(Ad, zd)`** — `m4_coprimeChiBlockMeanSqN_trivial`
@@ -296,47 +289,33 @@ theorem m4_coprimeChiBlockMeanSqNAZ_trivial_b41 (Ad zd : ℕ) (R : ChowlaRegime)
     exact_mod_cast hn
   nlinarith only [hc, hsum, sq_nonneg (L : ℝ)]
 
-/-- **Witness.** `M4CoprimeBlockMeanSqAZ` at the trivial grade, at every `(Ad, zd)`:
-`m4_coprimeBlockMeanSqAZ_trivial_b41` (`m4_coprimeBlockMeanSq_trivial`'s shape). -/
-theorem m4CoprimeBlockMeanSqAZ_trivial_witness (Ad zd M : ℕ) :
-    ∃ R : ChowlaRegime, M4CoprimeBlockMeanSqAZ Ad zd R M (fun _ => 5) := by
-  obtain ⟨R, -⟩ := chowlaRegime_exists
-  exact ⟨R, m4_coprimeBlockMeanSqAZ_trivial_b41 Ad zd R M⟩
-
-/-- **Witness.** `M4CoprimeBlockMeanSqNAZ` at the trivial grade, at every `(Ad, zd)`:
-`m4_coprimeBlockMeanSqNAZ_trivial_b41` (`m4_coprimeBlockMeanSqN_trivial`'s shape). -/
-theorem m4CoprimeBlockMeanSqNAZ_trivial_witness (Ad zd M : ℕ) :
-    ∃ R : ChowlaRegime, M4CoprimeBlockMeanSqNAZ Ad zd R M (fun _ => 5) := by
-  obtain ⟨R, -⟩ := chowlaRegime_exists
-  exact ⟨R, m4_coprimeBlockMeanSqNAZ_trivial_b41 Ad zd R M⟩
-
 /-- **Witness.** `M4CoprimeBlockMeanSq_L` at the trivial grade: the `AZ` corner at
 `(AdoorL M, 3072 * M)` (`m4_coprimeBlockMeanSq_trivial`'s shape). -/
 theorem m4CoprimeBlockMeanSq_L_trivial_witness (M : ℕ) :
     ∃ R : ChowlaRegime, M4CoprimeBlockMeanSq_L R M (fun _ => 5) := by
   obtain ⟨R, -⟩ := chowlaRegime_exists
-  exact ⟨R, m4_coprimeBlockMeanSqAZ_trivial_b41 (AdoorL M) (3072 * M) R M⟩
+  exact ⟨R, m4CoprimeBlockMeanSqAZ_trivial_witness (AdoorL M) (3072 * M) R M⟩
 
 /-- **Witness.** `M4CoprimeBlockMeanSq_L_gk` at the trivial grade: the `AZ` corner at
 `(AdoorL M, s13GK K M)` (`m4_coprimeBlockMeanSq_trivial`'s shape). -/
 theorem m4CoprimeBlockMeanSq_L_gk_trivial_witness (K M : ℕ) :
     ∃ R : ChowlaRegime, M4CoprimeBlockMeanSq_L_gk K R M (fun _ => 5) := by
   obtain ⟨R, -⟩ := chowlaRegime_exists
-  exact ⟨R, m4_coprimeBlockMeanSqAZ_trivial_b41 (AdoorL M) (s13GK K M) R M⟩
+  exact ⟨R, m4CoprimeBlockMeanSqAZ_trivial_witness (AdoorL M) (s13GK K M) R M⟩
 
 /-- **Witness.** `M4CoprimeBlockMeanSqN_L` at the trivial grade: the `AZ` corner at
 `(AdoorL M, 3072 * M)` (`m4_coprimeBlockMeanSqN_trivial`'s shape). -/
 theorem m4CoprimeBlockMeanSqN_L_trivial_witness (M : ℕ) :
     ∃ R : ChowlaRegime, M4CoprimeBlockMeanSqN_L R M (fun _ => 5) := by
   obtain ⟨R, -⟩ := chowlaRegime_exists
-  exact ⟨R, m4_coprimeBlockMeanSqNAZ_trivial_b41 (AdoorL M) (3072 * M) R M⟩
+  exact ⟨R, m4CoprimeBlockMeanSqNAZ_trivial_witness (AdoorL M) (3072 * M) R M⟩
 
 /-- **Witness.** `M4CoprimeBlockMeanSqN_L_gk` at the trivial grade: the `AZ` corner at
 `(AdoorL M, s13GK K M)` (`m4_coprimeBlockMeanSqN_trivial`'s shape). -/
 theorem m4CoprimeBlockMeanSqN_L_gk_trivial_witness (K M : ℕ) :
     ∃ R : ChowlaRegime, M4CoprimeBlockMeanSqN_L_gk K R M (fun _ => 5) := by
   obtain ⟨R, -⟩ := chowlaRegime_exists
-  exact ⟨R, m4_coprimeBlockMeanSqNAZ_trivial_b41 (AdoorL M) (s13GK K M) R M⟩
+  exact ⟨R, m4CoprimeBlockMeanSqNAZ_trivial_witness (AdoorL M) (s13GK K M) R M⟩
 
 /-- **Witness.** `M4CoprimeChiBlockMeanSqN_L` at the trivial grade: the `AZ` corner at
 `(AdoorL M, 3072 * M)` (`m4_coprimeChiBlockMeanSqN_trivial`'s shape). -/
@@ -363,12 +342,12 @@ end Salt.MR
   Salt.MR.m4ChiSummedBlockMeanSqN_L_gk_trivial_witness
   Salt.MR.m4ChiSummedFreeRowBig_L_trivial_witness
   Salt.MR.m4ChiSummedFreeRowBig_L_gk_trivial_witness
-  Salt.MR.norm_doorSievedCoeffAZ_le_one_b41 Salt.MR.m4_classBlockMeanSqAZ_trivial_b41
-  Salt.MR.m4ClassBlockMeanSqAZ_trivial_witness Salt.MR.m4ClassBlockMeanSq_L_trivial_witness
+  Salt.MR.norm_doorSievedCoeffAZ_le_one_b41 Salt.MR.m4ClassBlockMeanSqAZ_trivial_witness
+  Salt.MR.m4ClassBlockMeanSq_L_trivial_witness
   Salt.MR.m4ClassBlockMeanSq_L_gk_trivial_witness
-  Salt.MR.m4_coprimeBlockMeanSqAZ_trivial_b41 Salt.MR.m4_coprimeBlockMeanSqNAZ_trivial_b41
-  Salt.MR.m4_coprimeChiBlockMeanSqNAZ_trivial_b41
   Salt.MR.m4CoprimeBlockMeanSqAZ_trivial_witness Salt.MR.m4CoprimeBlockMeanSqNAZ_trivial_witness
+  Salt.MR.m4_coprimeChiBlockMeanSqNAZ_trivial_b41
+ 
   Salt.MR.m4CoprimeBlockMeanSq_L_trivial_witness Salt.MR.m4CoprimeBlockMeanSq_L_gk_trivial_witness
   Salt.MR.m4CoprimeBlockMeanSqN_L_trivial_witness
   Salt.MR.m4CoprimeBlockMeanSqN_L_gk_trivial_witness

@@ -148,7 +148,9 @@ private theorem a2f3w_one_lt_ℓ : 1 < Real.log wX := by
 /-! ## The witness -/
 
 /-- **Witness.** `A2Frame3` holds at the w474 scale with `h = 4` (the window `[X/2, X]`), the
-door datum, `T₀ = 0` and `EP2` the producer's own budget; the producer is `a2Frame3_witness`. -/
+door datum, `T₀ = 0` and `EP2` the producer's own budget; the producer is `a2Frame3_witness`.
+The first argument is the door's `doorChiCoeff`; three of the five consumers fix
+`ellLin (liouChi χ)` there. -/
 theorem a2Frame3_w474_witness :
     A2Frame3 (doorChiCoeff w474χ w474M) (liouChi w474χ)
       (winCut w474Xd (doorChiCoeff w474χ w474M)) (2 * w474Xd) w474Xd wP wQ (Adoor w474M)

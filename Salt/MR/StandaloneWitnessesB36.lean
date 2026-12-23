@@ -42,9 +42,12 @@ open Salt.Entropy.Chowla
 
 /-! ## The Chowla supply and the affine door -/
 
-/-- `LogChowlaAffSupply` holds at `(a, b, h) = (1, 0, 1)`: `logChowlaAffSupply_one_zero`. -/
-theorem logChowlaAffSupply_witness : LogChowlaAffSupply 1 0 1 :=
-  logChowlaAffSupply_one_zero 1 one_pos (by norm_num)
+/-- `LogChowlaAffSupply` holds at `(a, b, h) = (1, 0, 2)`, the shift that two of its three
+consumers fix: `logChowlaAffSupply_one_zero` at `log 2 ≤ 7`. -/
+theorem logChowlaAffSupply_witness : LogChowlaAffSupply 1 0 2 :=
+  logChowlaAffSupply_one_zero 2 two_pos (by
+    rw [Nat.cast_ofNat]
+    linarith [Real.log_two_lt_d9])
 
 /-- `MRTUniformityXiL2Aff` holds at `h = 1`, `(a, b) = (1, 0)`, at the regime and grade of
 `mrtUniformityXiL2AffW_holds_flat_stride 1 0 1` (at `a = 1` its range is the wide one). -/
@@ -62,20 +65,13 @@ theorem mrtUniformityXiL2Aff_witness :
 /-- `S1InnerBound` holds at every `k`, `R`, `W'`, for the tensor weight of `f₀ ≡ 1` on the sieve
 index: `inner_abs_le`, with the weight passed explicitly. Stated with binders so no tactic sees
 a concrete index. -/
-theorem s1InnerBound_indicator_b36 (k R W' : ℕ) :
+theorem s1InnerBound_witness (k R W' : ℕ) :
     Salt.Maynard.S1InnerBound k R W'
       (fun r => if r ∈ Salt.Maynard.kSieveIndex k R W' then ∏ _i : Fin k, (1 : ℝ) else 0) := by
   intro s hs α hα
   exact Salt.Maynard.inner_abs_le k R W'
     (fun r => if r ∈ Salt.Maynard.kSieveIndex k R W' then ∏ _i : Fin k, (1 : ℝ) else 0)
     (fun _ => 1) (fun _ => zero_le_one) (fun _ _ _ _ => le_rfl) (fun _ => rfl) hs α hα
-
-/-- `S1InnerBound` holds at `k = 2`, `R = 2`, `W' = 1`, for the tensor weight of `f₀ ≡ 1`:
-`s1InnerBound_indicator_b36` (from `inner_abs_le`) at that point. -/
-theorem s1InnerBound_witness :
-    Salt.Maynard.S1InnerBound 2 2 1
-      (fun r => if r ∈ Salt.Maynard.kSieveIndex 2 2 1 then ∏ _i : Fin 2, (1 : ℝ) else 0) :=
-  s1InnerBound_indicator_b36 2 2 1
 
 /-! ## The base-scale caps in endpoint form -/
 
@@ -294,13 +290,13 @@ theorem m4GradeGateL2_witness (R : ChowlaRegime) :
 
 /-! ## Three witnesses used (the vacuity gate's Tier B) -/
 
-/-- `s1InnerBound_witness` USED at `s = 1`, whose one assignment is the empty one (`1` has no
-prime factor): its hypotheses, `Squarefree 1` and the membership, hold there. The use shows that
-they are jointly satisfiable, and nothing more. -/
+/-- `s1InnerBound_witness` USED at `k = R = 2`, `W' = primorial 48` and `s = 1`, whose one
+assignment is the empty one (`1` has no prime factor): its hypotheses, `Squarefree 1` and the
+membership, hold there. The use shows that they are jointly satisfiable, and nothing more. -/
 theorem s1InnerBound_witness_at :
-    type_of% (s1InnerBound_witness (s := 1) squarefree_one (fun _ hp => absurd hp (by simp))
-      (Finset.mem_pi.mpr fun _ hp => absurd hp (by simp))) :=
-  s1InnerBound_witness (s := 1) squarefree_one (fun _ hp => absurd hp (by simp))
+    type_of% (s1InnerBound_witness 2 2 (primorial 48) (s := 1) squarefree_one
+      (fun _ hp => absurd hp (by simp)) (Finset.mem_pi.mpr fun _ hp => absurd hp (by simp))) :=
+  s1InnerBound_witness 2 2 (primorial 48) (s := 1) squarefree_one (fun _ hp => absurd hp (by simp))
     (Finset.mem_pi.mpr fun _ hp => absurd hp (by simp))
 
 /-- `m4GradeGateL2_witness` USED at every regime, at `H = H₋`: its hypotheses `H₋ ≤ H ≤ H₊`
@@ -318,7 +314,7 @@ theorem m4GradeGateSplit_witness_at (R : ChowlaRegime) :
 end Salt.MR
 
 #audit_axioms Salt.MR.logChowlaAffSupply_witness Salt.MR.mrtUniformityXiL2Aff_witness
-  Salt.MR.s1InnerBound_indicator_b36 Salt.MR.s1InnerBound_witness
+  Salt.MR.s1InnerBound_witness
   Salt.MR.s16BaseScaleCapEnd_L_gk_witness Salt.MR.s16BaseScaleCapEnd_LH_gk_witness
   Salt.MR.endpt_numeral_b36 Salt.MR.log_two_pow_twenty_facts Salt.MR.gRows_numerals_b36
   Salt.MR.gRowsZeroGate_witness Salt.MR.gRowsZeroGate'_witness Salt.MR.gRowsZeroGate_gk_witness

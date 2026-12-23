@@ -464,7 +464,7 @@ theorem chiSummedNH_b38 {R : ChowlaRegime} (hfl : arcFloor36 ≤ R.Hlo) {j₀ : 
 
 /-- `M4ChiSummedBlockMeanSqNH_L_gk` holds at `h = 1`, `K = 0`, `M = 1`, at the regime and rung of
 `regime_arc_b38`, with `Bcl = m4BclGraded j₀ (8·arcDen) (2·arcDen⁷)`: `chiSummedNH_b38`. -/
-theorem m4ChiSummedBlockMeanSqNH_L_gk_witness :
+theorem m4ChiSummedBlockMeanSqNH_L_gk_trivial_witness :
     ∃ (R : ChowlaRegime) (j₀ : ℕ), M4ChiSummedBlockMeanSqNH_L_gk 1 0 R 1
       (m4BclGraded j₀ (fun H => 2 * (4 * (((1 : ℕ) : ℝ) * arcDen 12 H)))
         (fun H => 2 * (((1 : ℕ) : ℝ) * arcDen 12 H) ^ 7)) := by
@@ -474,7 +474,7 @@ theorem m4ChiSummedBlockMeanSqNH_L_gk_witness :
 /-- `M4BlockMeanSqBlk2H_L_gk` holds at `h = 1`, `K = 0`, `M = H₊`, `k = 1`, `ℓ = blockLenH 1`, at
 the regime and rung of `regime_arc_b38`: `m4_blockMeanSqBlk2_of_chiSummedH_L_gk` on
 `chiSummedNH_b38`. The door gate `arcDen 12 H < 𝒫₁ = 2 ^ (2^36·M)` is paid by `M = H₊`. -/
-theorem m4BlockMeanSqBlk2H_L_gk_witness :
+theorem m4BlockMeanSqBlk2H_L_gk_trivial_witness :
     ∃ (R : ChowlaRegime) (j₀ : ℕ), M4BlockMeanSqBlk2H_L_gk 1 0 R R.Hhi 1 (blockLenH 1)
       (fun H => 8 * strataResidualH 1 H ^ 2 *
         m4BclGraded j₀ (fun H => 2 * (4 * (((1 : ℕ) : ℝ) * arcDen 12 H)))
@@ -533,7 +533,7 @@ measure is a probability measure. These are the bundles at grade `1`, the trivia
 
 /-- `M4SievedDoorSqBlk2H_L_gk` holds at `h = 1`, `K = 0`, `M = 1`, `ℓ = blockLenH 1`,
 `Bblk ≡ 1`, at every regime: `blockSupSq_le_of_norm_le_one` under `logMeasure`. -/
-theorem m4SievedDoorSqBlk2H_L_gk_witness (R : ChowlaRegime) :
+theorem m4SievedDoorSqBlk2H_L_gk_trivial_witness (R : ChowlaRegime) :
     M4SievedDoorSqBlk2H_L_gk 1 0 R 1 (blockLenH 1) (fun _ => 1) := by
   intro _ H _ _ _ b q _ _ _ _ _
   haveI := isProbabilityMeasure_logMeasure R.hx R.hω
@@ -555,7 +555,7 @@ theorem m4SievedDoorSqBlk2H_L_gk_witness (R : ChowlaRegime) :
 
 /-- `M4SievedDoorSqH_L_gk` holds at `h = 1`, `K = 0`, `M = 1`, `Braw ≡ 1`, at every regime:
 `norm_absWindowSum_le` under `logMeasure`. -/
-theorem m4SievedDoorSqH_L_gk_witness (R : ChowlaRegime) :
+theorem m4SievedDoorSqH_L_gk_trivial_witness (R : ChowlaRegime) :
     M4SievedDoorSqH_L_gk 1 0 R 1 (fun _ => 1) := by
   intro _ H _ _ _ α _
   haveI := isProbabilityMeasure_logMeasure R.hx R.hω
@@ -671,11 +671,11 @@ theorem blockLenH_narrow_of_four_b38 {h H q : ℕ} (harc4 : (4 : ℝ) ≤ (h : �
   have hk2 := mul_nonneg (by linarith : (0 : ℝ) ≤ (h : ℝ) * arcDen 12 H) hk
   nlinarith only [hchain, hk2]
 
-/-- `m4SievedDoorSqBlk2H_L_gk_witness` USED at every regime, at `H = H₋`, `b = 0`, `q = 1`: its
-hypotheses hold there (the band transport by `m4_bandTransport`, the cap and the count binders
-from the regime's floor `H₋ ≥ 4·10⁶`). The use shows that they are jointly satisfiable, and
-nothing more. -/
-theorem m4SievedDoorSqBlk2H_L_gk_witness_at (R : ChowlaRegime) :
+/-- `m4SievedDoorSqBlk2H_L_gk_trivial_witness` USED at every regime, at `H = H₋`, `b = 0`, `q = 1`:
+its hypotheses hold there (the band transport by `m4_bandTransport`, the cap and the count binders
+from the regime's floor `H₋ ≥ 4·10⁶`). The use shows that they are jointly satisfiable, and nothing
+more. -/
+theorem m4SievedDoorSqBlk2H_L_gk_trivial_witness_at (R : ChowlaRegime) :
     (∫ n, blockSupSq (doorSievedCoeff_L_gk 0 1) R.Hlo (blockLenH 1 R.Hlo 1) n
         (((0 : ℤ) : ℝ) / ((1 : ℕ) : ℝ)) ∂(logMeasure R.x R.ω))
       ≤ 1 * (numBlocks R.Hlo (blockLenH 1 R.Hlo 1) : ℝ) * (blockLenH 1 R.Hlo 1 : ℝ) ^ 2 := by
@@ -684,21 +684,21 @@ theorem m4SievedDoorSqBlk2H_L_gk_witness_at (R : ChowlaRegime) :
   have hcap : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) * arcDen 12 R.Hlo := by
     have := one_le_hArcDen_of_regime (h := 1) le_rfl (le_refl R.Hlo)
     simpa using this
-  exact m4SievedDoorSqBlk2H_L_gk_witness R m4_bandTransport R.Hlo le_rfl R.hHlohi 0 1 one_pos
-    hcap (one_le_blockLenH 1 R.Hlo 1) (blockLenH_le 1 R.Hlo 1 hlo1)
+  exact m4SievedDoorSqBlk2H_L_gk_trivial_witness R m4_bandTransport R.Hlo le_rfl R.hHlohi 0 1
+    one_pos hcap (one_le_blockLenH 1 R.Hlo 1) (blockLenH_le 1 R.Hlo 1 hlo1)
     (blockLenH_narrow_of_four_b38 (four_le_hArcDen_of_regime (h := 1) le_rfl (le_refl R.Hlo)))
 
-/-- `m4SievedDoorSqH_L_gk_witness` USED at every regime, at `H = H₋`, `α = 0`: its hypotheses
-hold there (the band transport by `m4_bandTransport`, `α = 0` tight-major at a cap `≥ 1`). The
-use shows that they are jointly satisfiable, and nothing more. -/
-theorem m4SievedDoorSqH_L_gk_witness_at (R : ChowlaRegime) :
+/-- `m4SievedDoorSqH_L_gk_trivial_witness` USED at every regime, at `H = H₋`, `α = 0`: its
+hypotheses hold there (the band transport by `m4_bandTransport`, `α = 0` tight-major at a cap `≥
+1`). The use shows that they are jointly satisfiable, and nothing more. -/
+theorem m4SievedDoorSqH_L_gk_trivial_witness_at (R : ChowlaRegime) :
     (∫ n, ‖absWindowSum (memSCoeff (calP (AdoorL 1) (s13GK 0 1))
           (calQK (AdoorL 1) (s13GK 0 1) 1) 2 liouvilleC) R.Hlo n 0‖ ^ 2
         ∂(logMeasure R.x R.ω))
       ≤ 1 * (R.Hlo : ℝ) ^ 2 := by
   have hlo1 : 1 ≤ R.Hlo := by have := R.hHlo_floor; omega
   haveI : NeZero R.Hlo := ⟨by omega⟩
-  exact m4SievedDoorSqH_L_gk_witness R m4_bandTransport R.Hlo le_rfl R.hHlohi 0
+  exact m4SievedDoorSqH_L_gk_trivial_witness R m4_bandTransport R.Hlo le_rfl R.hHlohi 0
     (nearRatTight_zero (one_le_hArcDen_of_regime (h := 1) le_rfl (le_refl R.Hlo)))
 
 end Salt.MR
@@ -712,8 +712,9 @@ end Salt.MR
   Salt.MR.mSelect_L_of_pow_b38 Salt.MR.mSelect_L_witness Salt.MR.mSelect_L_gk_witness
   Salt.MR.s16BaseScaleCap_gk_of_xceil_b38 Salt.MR.s16BaseScaleCap_gk_witness
   Salt.MR.s16BaseScaleCap96_gk_witness Salt.MR.arcDen_nonneg_b38 Salt.MR.arcDen_le_hi_b38
-  Salt.MR.regime_arc_b38 Salt.MR.chiSummedNH_b38 Salt.MR.m4ChiSummedBlockMeanSqNH_L_gk_witness
-  Salt.MR.m4BlockMeanSqBlk2H_L_gk_witness Salt.MR.m4SievedDoorSqBlk2H_L_gk_witness
-  Salt.MR.m4SievedDoorSqH_L_gk_witness Salt.MR.halaszPrimesChi_witness
-  Salt.MR.blockLenH_narrow_of_four_b38 Salt.MR.m4SievedDoorSqBlk2H_L_gk_witness_at
-  Salt.MR.m4SievedDoorSqH_L_gk_witness_at
+  Salt.MR.regime_arc_b38 Salt.MR.chiSummedNH_b38
+  Salt.MR.m4ChiSummedBlockMeanSqNH_L_gk_trivial_witness
+  Salt.MR.m4BlockMeanSqBlk2H_L_gk_trivial_witness Salt.MR.m4SievedDoorSqBlk2H_L_gk_trivial_witness
+  Salt.MR.m4SievedDoorSqH_L_gk_trivial_witness Salt.MR.halaszPrimesChi_witness
+  Salt.MR.blockLenH_narrow_of_four_b38 Salt.MR.m4SievedDoorSqBlk2H_L_gk_trivial_witness_at
+  Salt.MR.m4SievedDoorSqH_L_gk_trivial_witness_at

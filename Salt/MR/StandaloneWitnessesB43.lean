@@ -32,8 +32,8 @@ Four families, with generic cores (names ending `_b43`) and one witness per bund
    both at the lever `K = 0`), `E` and `Mtail` set to their own left sides, four bundles;
 2. the linear door error bundle at the w474 point (`DoorCapErrWS_L`, and at the lever `K = 1`),
    `E` and `Mtail` set to their own left sides, two bundles;
-3. the pooled fuse frame at the frame point (`DoorFuseFrame_pool_L`), `π₀` the maximum of its
-   four gate left sides, one bundle;
+3. the pooled fuse frame at the frame point (`DoorFuseFrame_pool_L`, `DoorFuseFrame_pool` and
+   its form at the lever `K = 1`), `π₀` the maximum of the four gate left sides, three bundles;
 4. the widened sieve agreement at the parity-wall pair (`SieveAgreeCorr`), both budgets set to
    the measured values, one bundle.
 -/
@@ -82,7 +82,7 @@ theorem w474_door_gate_gk_b43 :
 
 /-- `DoorCapErrWS` holds at the w474 point (`q = 1`, `T_ann = 1`); `E` and `Mtail` are set to
 their own left sides: no claim on their size. -/
-theorem doorCapErrWS_w474_witness :
+theorem doorCapErrWS_w474_freeSlot_witness :
     ∃ E Mtail : ℝ,
       DoorCapErrWS w474M w474Xd 1 w474Xd wP wQ (doorCoeffU w474M) liouvilleC 1 E Mtail :=
   ⟨_, _,
@@ -100,7 +100,7 @@ theorem doorCapErrWS_w474_witness :
 
 /-- `DoorCapErrWS'` holds at the w474 point (`q = 1`, `T_ann = 1`); `E` and `Mtail` are set to
 their own left sides: no claim on their size. -/
-theorem doorCapErrWS'_w474_witness :
+theorem doorCapErrWS'_w474_freeSlot_witness :
     ∃ E Mtail : ℝ,
       DoorCapErrWS' w474M w474Xd 1 w474Xd wP wQ (doorCoeffU w474M) liouvilleC 1 E Mtail :=
   ⟨_, _,
@@ -118,7 +118,7 @@ theorem doorCapErrWS'_w474_witness :
 
 /-- `DoorCapErrWS_gk 0` holds at the w474 point (`q = 1`, `T_ann = 1`); `E` and `Mtail` are set
 to their own left sides: no claim on their size. -/
-theorem doorCapErrWS_gk_w474_witness :
+theorem doorCapErrWS_gk_w474_freeSlot_witness :
     ∃ E Mtail : ℝ,
       DoorCapErrWS_gk 0 w474M w474Xd 1 w474Xd wP wQ (doorCoeffU_gk 0 w474M) liouvilleC 1
         E Mtail :=
@@ -137,7 +137,7 @@ theorem doorCapErrWS_gk_w474_witness :
 
 /-- `DoorCapErrWS'_gk 0` holds at the w474 point (`q = 1`, `T_ann = 1`); `E` and `Mtail` are set
 to their own left sides: no claim on their size. -/
-theorem doorCapErrWS'_gk_w474_witness :
+theorem doorCapErrWS'_gk_w474_freeSlot_witness :
     ∃ E Mtail : ℝ,
       DoorCapErrWS'_gk 0 w474M w474Xd 1 w474Xd wP wQ (doorCoeffU_gk 0 w474M) liouvilleC 1
         E Mtail :=
@@ -158,7 +158,7 @@ theorem doorCapErrWS'_gk_w474_witness :
 
 /-- `DoorCapErrWS_L` holds at the w474 point at the linear door's level-1 block (`q = 1`,
 `T_ann = 1`); `E` and `Mtail` are set to their own left sides: no claim on their size. -/
-theorem doorCapErrWS_L_w474_witness :
+theorem doorCapErrWS_L_w474_freeSlot_witness :
     ∃ E Mtail : ℝ,
       DoorCapErrWS_L w474LM w474Xd 1 w474Xd (calP (AdoorL w474LM) (3072 * w474LM) 1)
         (calQK (AdoorL w474LM) (3072 * w474LM) w474LM 1)
@@ -180,7 +180,7 @@ theorem doorCapErrWS_L_w474_witness :
 
 /-- `DoorCapErrWS_L_gk 1` holds at the w474 point at the linear door's level-1 block (`q = 1`,
 `T_ann = 1`); `E` and `Mtail` are set to their own left sides: no claim on their size. -/
-theorem doorCapErrWS_L_gk_w474_witness :
+theorem doorCapErrWS_L_gk_w474_freeSlot_witness :
     ∃ E Mtail : ℝ,
       DoorCapErrWS_L_gk 1 w474LM w474Xd 1 w474Xd (calP (AdoorL w474LM) (s13GK 1 w474LM) 1)
         (calQK (AdoorL w474LM) (s13GK 1 w474LM) w474LM 1)
@@ -216,15 +216,35 @@ theorem doorFuseFrame_pool_L_of_base {M Xd j : ℕ} {Cs Ccc ε : ℝ} (h : DoorB
 
 /-- `DoorFuseFrame_pool_L` holds at the frame point of `doorBaseFrame_witness`; `π₀` is the
 maximum of the four gate left sides: no claim on its size. -/
-theorem doorFuseFrame_pool_L_witness :
+theorem doorFuseFrame_pool_L_freeSlot_witness :
     ∃ π₀ : ℝ, DoorFuseFrame_pool_L 2 (2 * frameRegime.x + 0) (doorRowFloorL 2) 1 1 (1 / 500) π₀ :=
   ⟨_, doorFuseFrame_pool_L_of_base doorBaseFrame_witness⟩
+
+/-- `DoorFuseFrame_pool` holds at the frame point of `doorBaseFrame_witness`; `π₀` is the maximum
+of the four gate left sides: no claim on its size. At `π₀ ≤ 1`, which its consumers use, `gRows`
+fails at every socket base past the regime floor. -/
+theorem doorFuseFrame_pool_freeSlot_witness :
+    ∃ π₀ : ℝ, DoorFuseFrame_pool 2 (2 * frameRegime.x + 0) (doorRowFloorL 2) 1 1 (1 / 500) π₀ :=
+  have h := doorBaseFrame_witness
+  ⟨max (max _ _) (max _ _), h.X_exp, h.X_three, h.h_four, h.h_window, h.tann, h.ceil5,
+    le_trans (le_max_left _ _) (le_max_left _ _), le_trans (le_max_right _ _) (le_max_left _ _),
+    le_trans (le_max_left _ _) (le_max_right _ _), le_trans (le_max_right _ _) (le_max_right _ _)⟩
+
+/-- `DoorFuseFrame_pool_gk` holds at the lever `K = 1` and the point of
+`doorFuseFrame_pool_freeSlot_witness`: no claim on the size of `π₀`. -/
+theorem doorFuseFrame_pool_gk_freeSlot_witness :
+    ∃ π₀ : ℝ,
+      DoorFuseFrame_pool_gk 1 2 (2 * frameRegime.x + 0) (doorRowFloorL 2) 1 1 (1 / 500) π₀ :=
+  have h := doorBaseFrame_witness
+  ⟨max (max _ _) (max _ _), h.X_exp, h.X_three, h.h_four, h.h_window, h.tann, h.ceil5,
+    le_trans (le_max_left _ _) (le_max_left _ _), le_trans (le_max_right _ _) (le_max_left _ _),
+    le_trans (le_max_left _ _) (le_max_right _ _), le_trans (le_max_right _ _) (le_max_right _ _)⟩
 
 /-! ## §4 — the widened sieve agreement at the parity-wall pair -/
 
 /-- `SieveAgreeCorr` holds at the parity-wall pair `sPlus 100`, `sMinus 100` (twin-carrying vs
 twin-free), equal on `prodPrimes`, `nu`, `totalMass`; `B` and `B₂` are the measured values. -/
-theorem sieveAgreeCorr_pair_witness :
+theorem sieveAgreeCorr_pair_freeSlot_witness :
     ∃ B B₂ : ℝ, Salt.TwinBar.SieveAgreeCorr (Salt.TwinBar.sPlus 100)
       (Salt.TwinBar.sMinus 100) 100 B B₂ :=
   ⟨max (Salt.Chen.rosserRemainder (Salt.TwinBar.sPlus 100) ((100 : ℕ) : ℝ))
@@ -235,8 +255,9 @@ end Salt.MR
 
 #audit_axioms Salt.MR.w474_one_lt_log_b43 Salt.MR.w474_P_four_b43 Salt.MR.w474_door_gate_b43
   Salt.MR.w474_door_gate_gk_b43
-  Salt.MR.doorCapErrWS_w474_witness Salt.MR.doorCapErrWS'_w474_witness
-  Salt.MR.doorCapErrWS_gk_w474_witness Salt.MR.doorCapErrWS'_gk_w474_witness
-  Salt.MR.doorCapErrWS_L_w474_witness Salt.MR.doorCapErrWS_L_gk_w474_witness
-  Salt.MR.doorFuseFrame_pool_L_of_base Salt.MR.doorFuseFrame_pool_L_witness
-  Salt.MR.sieveAgreeCorr_pair_witness
+  Salt.MR.doorCapErrWS_w474_freeSlot_witness Salt.MR.doorCapErrWS'_w474_freeSlot_witness
+  Salt.MR.doorCapErrWS_gk_w474_freeSlot_witness Salt.MR.doorCapErrWS'_gk_w474_freeSlot_witness
+  Salt.MR.doorCapErrWS_L_w474_freeSlot_witness Salt.MR.doorCapErrWS_L_gk_w474_freeSlot_witness
+  Salt.MR.doorFuseFrame_pool_L_of_base Salt.MR.doorFuseFrame_pool_L_freeSlot_witness
+  Salt.MR.doorFuseFrame_pool_freeSlot_witness Salt.MR.doorFuseFrame_pool_gk_freeSlot_witness
+  Salt.MR.sieveAgreeCorr_pair_freeSlot_witness
