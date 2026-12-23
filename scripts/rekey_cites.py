@@ -291,7 +291,9 @@ LIMITS = ("LIMITS: .lean targets only; forms Leaf.lean:N and :N–M / :N-M, and 
           "read it; its two hashes mask every `:N`, so a number changed beside the cite or inside the target line does "
           "not undo the read, and a cite moved after it onto a second line of the same text is not seen; a sentence is hashed "
           "only as far as the lines next to its cite; which line a NONE row is signed on is its reader's word; a row counts as new when BASE does not hold it, so a run from an older BASE reads rows "
-          "that were spent long ago and can refuse them; and a SELF cite is never taken by a row: put its number right.")
+          "that were spent long ago and can refuse them; and a SELF cite by its bare name is never "
+          "taken by a row: put its number right (one that carries its file's stem, `S.name` (:N) in S.lean, is a cite of that file: "
+          "a row takes it).")
 
 
 LAST = {}                     # the last --apply's record verdicts (read by the self-test)
@@ -459,8 +461,10 @@ def target_sha(root, head, files, cite, more):
     tail, hashed with the rest (past the file's end they count as empty: `X.lean:5, 2026` is no list)."""
     hit = cite_targets(cite, files)
     if len(hit) != 1:
-        return None, (f"`{cite}` names no tracked .lean file (spell it as this tool prints it)" if not hit else
-                      f"`{cite}` names {len(hit)} files: write the path")
+        return None, (f"`{cite}` names {len(hit)} files: write the path" if hit else
+                      f"`{cite}` is a self cite by its bare name, which no read takes: put its number right"
+                      if SELF_RE.fullmatch(cite) else
+                      f"`{cite}` names no tracked .lean file (spell it as this tool prints it)")
     f, spans = hit[0]
     lines = show(root, head, f).split("\n")
     if lines and not lines[-1]:
@@ -606,7 +610,7 @@ def draft_reads(root, base, head, rows):
     files = git(root, "ls-tree", "-r", "--name-only", head).split()
     tag, out, used = git(root, "rev-parse", head).strip()[:8], [], Counter()
     for r in rows:
-        if r["cls"] not in STALE or r.get("pin"):
+        if r["cls"] not in STALE or r.get("pin") or r.get("alone"):      # no read answers a pin question or a bare self cite
             continue
         b, h = show(root, base, r["src"]), show(root, head, r["src"])
         now, word, spot, sha = None, "?", None, None
@@ -3758,13 +3762,23 @@ def _self_test_inner():
         check("SELF CITE: a declaration RENAMED away at HEAD while the cite stands is REPORTED (no line to give)",
               ("`delta` (:35", "REPORTED", None) in got("Salt/S.lean") and "gone from this file at HEAD: read by hand"
               in why("`delta` (:35"))
-        open(os.path.join(d, READS_FILE), "w").write("\t".join(
-            ["x1", "Salt/S.lean", "`delta` (:35", "SAME", read_sha(plan[6]), "0" * 12, "author-a", "reader-b", "2026-12-22"]) + "\n")
+        drafted = [x.split("\t") for x in draft_reads(d, "HEAD~1", "HEAD", rows)]
+        check("SELF CITE: ... --draft-reads prints no row for a self cite by its bare name (no hand could fill it), and one for "
+              "the cite by the file's stem", [(x[1], x[2], x[3]) for x in drafted] == [("Salt/S.lean", "`S.alpha` (:10", "SAME")])
+        named = ["author-a", "reader-b", "2026-12-22"]
+        open(os.path.join(d, READS_FILE), "w").write("".join("\t".join(x) + "\n" for x in (
+            ["x1", "Salt/S.lean", "`delta` (:35", "SAME", carried(sh, "`delta` (:35")[0][1], "0" * 12] + named,
+            drafted[0][:6] + named)))
         git(d, "add", "-A"); git(d, "commit", "-q", "-m", "a read")
         _, rs, cs = census(d, "HEAD~2", "HEAD")
-        check("SELF CITE: ... a row of the reads file does not take it: the row is refused and the cite stays REPORTED",
-              cs["READ"] == 0 and [r["cls"] for r in rs if r["cite"] == "`delta` (:35"] == ["REPORTED"]
-              and [r["cls"] for r in rs if r["src"] == READS_FILE] == ["REPORTED"])
+        no = [(r["cite"], r["cls"], r["why"]) for r in rs if r["src"] == READS_FILE]
+        check("SELF CITE: ... a row of the reads file does not take it, though its place hash is right: the row is refused by "
+              "that rule and the cite stays REPORTED",
+              [r["cls"] for r in rs if r["cite"] == "`delta` (:35"] == ["REPORTED"]
+              and [x[:2] for x in no] == [("x1", "REPORTED")] and "a self cite by its bare name, which no read takes" in no[0][2])
+        check("SELF CITE: ... CONTROL: the row of the cite by the file's stem is taken, and LIMITS says both",
+              cs["READ"] == 1 and [r["cls"] for r in rs if r["cite"] == "`S.alpha` (:10"] == ["READ"]
+              and "a SELF cite by its bare name is never taken by a row" in LIMITS)
         git(d, "reset", "-q", "--hard", "HEAD~1")
         check("SELF CITE: ... and one whose cite went with it is GONE: printed, not stale",
               ("`eps` (:36", "GONE", None) in got("Salt/S.lean") and "no longer carries the cite" in why("`eps` (:36"))
@@ -3847,6 +3861,17 @@ def _self_test_inner():
         check("SELF REPAIR: a repair that changes the NAME with the number is an edit, though the new number is the new "
               "name's keyword line: REPORTED", bm["S.lean:11"]["cls"] == "REPORTED")
         check("SELF REPAIR: LIMITS names the rule", "repaired to the keyword line" in LIMITS)
+    with tempfile.TemporaryDirectory() as d:             # ... AND A CITE OF THE REPAIRED LINE THAT A READER HAS READ
+        sb = "r1\n/-- `alpha` (:3) -/\nr3\nr4\n" + thm("alpha") + "\n"
+        cite_repo(d, {"Salt/S.lean": (sb, "top\n" + sb.replace("(:3)", "(:6)"))}, {"m.md": "see S.lean:2\n"},
+                  {"m.md": "see S.lean:2\n"})
+        _, r0, c0 = census(d, "HEAD~1", "HEAD")
+        rd = [x.split("\t")[:6] + ["author-a", "reader-b", "2026-12-22"] for x in draft_reads(d, "HEAD~1", "HEAD", r0)]
+        open(os.path.join(d, READS_FILE), "w").write("".join("\t".join(x) + "\n" for x in rd))
+        git(d, "add", "-A"); git(d, "commit", "-q", "-m", "a read")
+        _, _, c1 = census(d, "HEAD~2", "HEAD")
+        check("SELF REPAIR: a re-key through a repaired line that a reader has read is READ and leaves that count",
+              len(rd) == 1 and (c0["REPAIRED"], c0["READ"], c1["REPAIRED"], c1["READ"], c1["REPORTED"]) == (1, 0, 0, 1, 0))
     with tempfile.TemporaryDirectory() as d:             # THE SELF CITE'S GUARDS (paper's read of salt #1018)
         thm = lambda n, k="theorem": f"{k} {n} : True := trivial"
         plan = {2: "/-- `pro` (:20) and `…pro` (:20): a modifier, an elided name -/", 3: "/-- `str` (:21) -/",
