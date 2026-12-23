@@ -81,3 +81,6 @@ import Salt.MR.RiderWitnessesSteps
 import Salt.MR.StandaloneWitnesses
 import Salt.MR.StandaloneWitnessesB36
 import Salt.MR.StandaloneWitnessesB38
+import Salt.MR.A2FrameVacuity
+import Salt.MR.StandaloneWitnessesB39
+import Salt.MR.A2Frame3W
