@@ -551,7 +551,6 @@ o88-math-2026-10-25-325	Salt/MR/MRTPropA3.lean	6d572487cf24	Salt/MR/MRTPropA3.le
 o88-math-2026-10-25-326	Salt/MR/MRTPropA3.lean	361956bc4e61	Salt/MR/MRTPropA3.lean::mrtA4i_holds	f45b4a44499f	math	paper	2026-10-25
 o88-math-2026-10-25-327	Salt/MR/MRTPropA3.lean	6cd6ee9a3def	Salt/MR/MRTPropA3.lean::mrtA4ii_sixteenth_suffices	76875a5ff78f	math	paper	2026-10-25
 o88-math-2026-10-25-328	Salt/MR/MRTPropA3.lean	bbe2cb856e89	Salt/MR/MRTPropA3.lean::mrtA4ii_high_M	4e3ae068ab99	math	paper	2026-10-25
-o88-math-2026-10-25-329	Salt/MR/MRTPropA3.lean	1214bafb14da	Salt/MR/MRTPropA3.lean::mrtA8_of_mvt	39adcede41b1	math	paper	2026-10-25
 o88-math-2026-10-25-330	Salt/MR/EvenChiAlgebra.lean	6a50ead2130c	Salt/MR/EvenChiCyclotomic.lean::e4a_zeta_pow_val_mul	4cbd242f3b0f	math	paper	2026-10-25
 o88-math-2026-10-25-331	Salt/MR/EvenChiAlgebra.lean	e1c2edea9a60	Salt/MR/EvenChiEta.lean::e4a_eta_gal	8a4379c857a9	math	paper	2026-10-25
 o88-math-2026-10-26-02	Salt/MR/MRTPropA3.lean	2cca3ac8d2ed	Salt/MR/MRTPropA3.lean::mrtA7_factors_differ	25718c7e19a6	math	paper	2026-10-26
