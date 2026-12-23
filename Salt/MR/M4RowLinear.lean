@@ -3303,11 +3303,6 @@ open G2Scaffold
 
 /-! ## §1 — `M4CoprimeSupply` -/
 
-/-- A sieved χ-twisted window sum is bounded by its window length. -/
-theorem norm_sum_doorSievedWindow_le_L {q : ℕ} (χ : DirichletCharacter ℂ q) (M K n : ℕ) :
-    ‖∑ m ∈ doorSievedWindow_L M K n, liouChi χ m‖ ≤ (K : ℝ) :=
-  norm_sum_doorWinAZ_le (AdoorL M) (3072 * M) χ M K n
-
 /-- **THE χ-UNIFORM FREE BLOCK MEAN SQUARE, NARROWED** — `M4CoprimeBlockMeanSqN_L`'s χ-layer:
 the same free half-open block `(A, B]`, the same free window length `L` with ⟦THE
 NARROWING⟧, the same slack-`4` fit, with the sub-window sup `doorChiSup_L` in place of the
@@ -3452,8 +3447,8 @@ theorem m4_coprimeN_supplied_L {R : ChowlaRegime} {M : ℕ} {MS : ℕ → ℕ �
   · intro H hlo hhi; have := hG1 H hlo hhi; linarith
   · intro H hlo hhi; have := hG2 H hlo hhi; have := hMSan0 H; linarith
 
-/-- A sieved χ-twisted window sum at the lever is bounded by its window length —
-`norm_sum_doorSievedWindow_le_L` (:3307). -/
+/-- A sieved χ-twisted window sum at the lever is bounded by its window length
+(`norm_sum_doorWinAZ_le`). -/
 theorem norm_sum_doorSievedWindow_le_L_gk (K : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q)
     (M Kw n : ℕ) :
     ‖∑ m ∈ doorSievedWindow_L_gk K M Kw n, liouChi χ m‖ ≤ (Kw : ℝ) :=

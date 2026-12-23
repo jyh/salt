@@ -560,17 +560,6 @@ theorem loglog_absorb_pow {C ε : ℝ} (hC : 0 ≤ C) (hε : 0 < ε) (a : ℝ) :
     _ ≤ Real.log X ^ (-a) * Real.log X ^ ε :=
         mul_le_mul_of_nonneg_left hmain (Real.rpow_nonneg ht0.le _)
 
-/-- **A-6 at the PIN `ε = 1/1000`** (V2 repair 3).  The instance the `HCENTER` supplier
-cites; `1/1000` sits below both caps (`1/(192e) ≈ 0.00184`, `1/(64e) − 1/500 ≈ 0.00375`). -/
-theorem loglog_le_log_rpow_pin :
-    ∃ X₀ : ℝ, 0 < X₀ ∧ ∀ X : ℝ, X₀ ≤ X →
-      1 ≤ Real.log X ∧ Real.log (Real.log X) ≤ Real.log X ^ ((1 : ℝ) / 1000) := by
-  obtain ⟨X₀, hX₀0, hX₀⟩ := loglog_absorb (C := 1) (ε := (1 : ℝ) / 1000)
-    (by norm_num) (by norm_num)
-  refine ⟨X₀, hX₀0, fun X hX => ?_⟩
-  obtain ⟨hlog1, hmain⟩ := hX₀ X hX
-  exact ⟨hlog1, by linarith⟩
-
 /-- **A-6 at the pin, consumer shape.**  `C·loglog X·(log X)^{−a} ≤ (log X)^{−a+1/1000}`
 eventually, for every `C ≥ 0` and every `a`. -/
 theorem loglog_absorb_pow_pin {C : ℝ} (hC : 0 ≤ C) (a : ℝ) :

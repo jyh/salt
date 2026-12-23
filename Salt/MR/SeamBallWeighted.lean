@@ -76,9 +76,6 @@ the whole page is two interval integrals over `[0,r]` and `[−r,0]`, each `≤ 
 lemma continuous_ballWeight : Continuous fun u : ℝ => 1 / (1 + |u|) ^ 2 :=
   continuous_const.div ((continuous_const.add continuous_abs).pow 2) fun _ => by positivity
 
-/-- The weight is nonnegative. -/
-lemma ballWeight_nonneg (u : ℝ) : 0 ≤ 1 / (1 + |u|) ^ 2 := by positivity
-
 /-- **The right half** — `∫_0^r (1+|u|)^{−2} du = 1 − (1+r)^{−1} ≤ 1`.  On `[0,r]` the weight
 is `(1+u)^{−2}`; the shift `v = 1+u` (`integral_comp_add_left`) turns it into `∫_1^{1+r}
 v^{−2}`, whose closed form is `integral_zpow`'s. -/

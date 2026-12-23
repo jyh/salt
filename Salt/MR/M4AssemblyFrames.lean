@@ -89,10 +89,6 @@ open Salt.Entropy.Chowla
 The ARM gives `loglog X_d ≥ 356600`; every base-LOWER demand below is met through the single
 numeral `log X_d ≥ 10¹⁰` this section extracts from it. -/
 
-/-- `t ≤ e^t` — the shadow of the same step, used for `loglog X ≤ log X`. -/
-theorem frames_le_exp (t : ℝ) : t ≤ Real.exp t := by
-  have := Real.add_one_le_exp t; linarith
-
 /-- **⟦THE ARM'S FLOOR AS A `log`-NUMERAL⟧** (`frames_logX_ge`) — `DoorArithFrameRho`'s own
 `loglogX_ge` (`356600 ≤ loglog X`) gives `log X ≥ 10¹⁰`, with `3.17×` to spare
 (`356600²/4 = 3.179·10¹⁰`).  Every base-LOWER demand of the decay road is met at this

@@ -673,19 +673,6 @@ theorem stratum_sq_le_chiSummed_at_truncD_L_gk (K : ℕ) {M Kw n q d Lw : ℕ} {
   stratum_sq_le_chiSummed_L_gk K hM hq hd0 hdq hdD hgate b hlen
 /-! ## §2 — `M4ArithPage` -/
 
-/-- `calP (AdoorL M) (3072·M) 1 = 2^{AdoorL M}`: `calE_one`. The level-1 door numeral at the
-linear anchor; `calP_door_one_at_lever_L` re-reads it at `s13GK K M`. No proof in `Salt/`
-applies this form. -/
-theorem calP_door_one_L (M : ℕ) : calP (AdoorL M) (3072 * M) 1 = 2 ^ AdoorL M := by
-  rw [calP, calE_one]
-
-/-- `calQK (AdoorL M) (3072·M) M 1 = 2^{M·AdoorL M}`: `calE_one` and `norm_num`
-(`1²·M·e₁ = M·AdoorL M`). `calQK_door_one_at_lever_L` re-reads it at `s13GK K M`. No proof in
-`Salt/` applies this form. -/
-theorem calQK_door_one_L (M : ℕ) : calQK (AdoorL M) (3072 * M) M 1 = 2 ^ (M * AdoorL M) := by
-  rw [calQK, calE_one]
-  norm_num
-
 /-- **⟦THE GATED SOCKET⟧** (`m4_chiSummedFreeRowBig_of_doorGradeGated_L`) — `M4Assembly`'s
 socket wire with `hgrade` and `henv` both taken only where the socket actually applies them.
 The proof is `M4Assembly.m4_chiSummedFreeRowBig_of_doorGrade`'s, with `SocketBaseL` assembled
@@ -723,16 +710,6 @@ theorem m4_arith_gate4_L (M : ℕ) :
     ∀ j H : ℕ, doorRowFloorL M ≤ j →
       m4ChiRowGraded_L M (fun _ H => RSanDoor H) j H ≤ RSanDoor H :=
   m4ChiRowGraded_an_L (fun _ _ _ => le_rfl)
-
-/-- **`P₁` AT THE LEVER IS THE SAME NUMERAL** — `calP_door_one_L` re-read at `s13GK K M`. -/
-theorem calP_door_one_at_lever_L (K M : ℕ) : calP (AdoorL M) (s13GK K M) 1 = 2 ^ AdoorL M := by
-  rw [calP, calE_gk_one]
-
-/-- **`Q₁` AT THE LEVER IS THE SAME NUMERAL** — `calQK_door_one_L` re-read at `s13GK K M`. -/
-theorem calQK_door_one_at_lever_L (K M : ℕ) :
-    calQK (AdoorL M) (s13GK K M) M 1 = 2 ^ (M * AdoorL M) := by
-  rw [calQK, calE_gk_one]
-  norm_num
 
 /-- **⟦THE GATED SOCKET⟧ AT THE LEVER** — `m4_chiSummedFreeRowBig_of_doorGradeGated_L`
 (:693). -/

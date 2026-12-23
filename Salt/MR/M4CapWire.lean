@@ -113,12 +113,6 @@ open Salt.Entropy.Chowla
 `M4Assembly.doorCoeffU` is the untwisted door coefficient; the capstone's datum slot `a` is
 its half-open dyadic cut.  Three of the capstone's binders are facts about it. -/
 
-/-- `doorCoeffU` unfolded — the shape `RbdSupply.rbd_binder_of_doorSocket_free` produces. -/
-theorem doorCoeffU_eq (M : ℕ) :
-    doorCoeffU M
-      = memSCoeff (calP (Adoor M) (3072 * M)) (calQK (Adoor M) (3072 * M) M) 2 liouvilleC :=
-  rfl
-
 /-- The untwisted door coefficient is `1`-bounded (`memSCoeff` only deletes terms). -/
 theorem norm_doorCoeffU_le_one (M n : ℕ) : ‖doorCoeffU M n‖ ≤ 1 :=
   norm_memSCoeff_le_one liouvilleC_norm_le_one _ _ 2 n
@@ -942,12 +936,6 @@ rides in from `M4SocketFused.m4_socket_discharged_fused_gk`.
 ⚠ `doorCoeffU_gk` and `chiBarCoeff_doorRowDatum_gk` are `M4RowsChiEnd`'s CANONICAL mints (the
 ⟦PROVISIONAL⟧ tag is discharged: they stay there, and `M4Assembly`'s own `§GK` records why a
 second declaration on its side would collide). -/
-
-/-- `doorCoeffU_eq` (:117), at the lever. -/
-theorem doorCoeffU_eq_gk (K M : ℕ) :
-    doorCoeffU_gk K M
-      = memSCoeff (calP (Adoor M) (s13GK K M)) (calQK (Adoor M) (s13GK K M) M) 2 liouvilleC :=
-  rfl
 
 /-- `norm_doorCoeffU_le_one` (:123), at the lever. -/
 theorem norm_doorCoeffU_le_one_gk (K M n : ℕ) : ‖doorCoeffU_gk K M n‖ ≤ 1 :=

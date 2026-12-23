@@ -1362,12 +1362,6 @@ theorem s13_endpoint_of_arm_gk (K : ℕ) {δ : ℝ} {R : ChowlaRegime} {M : ℕ}
     linarith
   linarith
 
-/-- `s13GArm'_le` (:855) at the lever.  `s13GArm'` is `M`- and `G`-free, so only the right
-side moves. -/
-theorem s13GArm'_le_gk (K M : ℕ) (δ : ℝ) (Hhi ω : ℕ) :
-    s13GArm' δ Hhi ω ≤ s13GArm_gk K M δ Hhi ω := by
-  rw [s13GArm', s13GArm_gk]; omega
-
 /-- `s13_doorGates_of_arm'` (:861) at the lever. -/
 theorem s13_doorGates_of_arm'_gk (K : ℕ) {Cg δ : ℝ} {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M) (hδ : 0 < δ) (hMδ : 24 * Cg / δ ≤ (M : ℝ))

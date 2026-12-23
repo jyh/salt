@@ -38,12 +38,6 @@ open Salt.Entropy.Chowla
 `doorCap_hXN` and `doorCap_hN2` are door-FREE and are the landed lemmas, reused. -/
 
 
-/-- `doorCoeffU` unfolded — the shape `RbdSupply.rbd_binder_of_doorSocket_free` produces. -/
-theorem doorCoeffU_eq_L (M : ℕ) :
-    doorCoeffU_L M
-      = memSCoeff (calP (AdoorL M) (3072 * M)) (calQK (AdoorL M) (3072 * M) M) 2 liouvilleC :=
-  rfl
-
 /-- The untwisted door coefficient is `1`-bounded (`memSCoeff` only deletes terms). -/
 theorem norm_doorCoeffU_le_one_L (M n : ℕ) : ‖doorCoeffU_L M n‖ ≤ 1 :=
   norm_memSCoeff_le_one liouvilleC_norm_le_one _ _ 2 n
@@ -52,10 +46,6 @@ theorem norm_doorCoeffU_le_one_L (M n : ℕ) : ‖doorCoeffU_L M n‖ ≤ 1 :=
 theorem doorRowDatumU_supp0_L (M Nd : ℕ) {n : ℕ} (h : (n : ℝ) ≤ ((Nd : ℕ) : ℝ)) :
     winCutH Nd (doorCoeffU_L M) n = 0 :=
   winCutH_supp0 _ h
-
-/-- The door row datum is `1`-bounded. -/
-theorem norm_doorRowDatumU_le_one_L (M Nd n : ℕ) : ‖winCutH Nd (doorCoeffU_L M) n‖ ≤ 1 :=
-  norm_winCutH_le (norm_doorCoeffU_le_one_L M) n
 
 /-! ## §2 — ⟦THE RESIDUE BUNDLE⟧ `DoorCapBase_L`
 
@@ -572,12 +562,6 @@ theorem m4_hcap_at_door_perBlock_L :
 
 /-! ## §GK — the `G`-lever twins, at the LINEAR door -/
 
-
-/-- `doorCoeffU_eq` (:117), at the lever. -/
-theorem doorCoeffU_eq_L_gk (K M : ℕ) :
-    doorCoeffU_L_gk K M
-      = memSCoeff (calP (AdoorL M) (s13GK K M)) (calQK (AdoorL M) (s13GK K M) M) 2 liouvilleC :=
-  rfl
 
 /-- `doorRowDatumU_supp0` (:127), at the lever. -/
 theorem doorRowDatumU_supp0_L_gk (K M Nd : ℕ) {n : ℕ} (h : (n : ℝ) ≤ ((Nd : ℕ) : ℝ)) :

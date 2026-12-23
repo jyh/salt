@@ -1043,21 +1043,6 @@ def M4RowMeanSqUnphased_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (MS : ℕ �
                       (doorLadder R.x H (i + 1) : ℝ)) y (H : ℝ)‖ ^ 2)
       ≤ MS H
 
-/-- **THE ORDER PIN AT THE LEVER** — `m4_rowMeanSqUnphased_eq_phased_zero` (:910). -/
-theorem m4_rowMeanSqUnphased_eq_phased_zero_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ)
-    (MS : ℕ → ℝ) :
-    M4RowMeanSqUnphased_gk K R M k MS
-      = ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ i < k,
-          1 / (doorLadder R.x H (i + 1) : ℝ)
-              * (∫ y in (doorLadder R.x H (i + 1) : ℝ)..(2 * (doorLadder R.x H (i + 1) : ℝ)),
-                  ‖((1 / (H : ℝ) : ℝ) : ℂ)
-                      * shortSum (doorCoeffPhase (doorSievedCoeff_gk K M) 0)
-                          (seamS0 (2 * doorLadder R.x H (i + 1))
-                            (doorLadder R.x H (i + 1) : ℝ)) y (H : ℝ)‖ ^ 2)
-            ≤ MS H := by
-  rw [doorCoeffPhase_zero]
-  rfl
-
 /-- **THE COMPOSE'S SHAPE AT THE LEVER** — `m4_sievedDoorSq_of_classPrice` (:935), with the
 sub-window binder α-renamed `K ↦ Kw`. -/
 theorem m4_sievedDoorSq_of_classPrice_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime} {M k : ℕ}

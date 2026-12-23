@@ -150,10 +150,6 @@ def dyadIdx (W : ℝ) : ℕ := ⌈10 * Real.log W / Real.log 2⌉₊
 runs over `dyadCount W` values, index `0` included.) -/
 def dyadCount (W : ℝ) : ℕ := dyadIdx W + 1
 
-/-- `0 < dyadCount W`: it is `dyadIdx W + 1`. No consumer at `main`, in this file or outside
-it. -/
-theorem dyadCount_pos (W : ℝ) : 0 < dyadCount W := Nat.succ_pos _
-
 /-- `dyadIdx W < dyadCount W`: the top index of the cover is an admissible one. Read four times
 in this file; no consumer outside it. -/
 theorem dyadIdx_lt_dyadCount (W : ℝ) : dyadIdx W < dyadCount W := Nat.lt_succ_self _
