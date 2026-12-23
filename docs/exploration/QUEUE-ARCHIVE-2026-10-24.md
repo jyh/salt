@@ -1416,7 +1416,7 @@ RESURRECTS THEM:**
     `Salt/MR/MRTProp24.lean:327` **`mrtS_dilate`** (the membership half, an iff, no lower bound on
     `m`) and `:386` **`mrtS_indicator_mul_dilate`** (the summand form the arc consumer takes),
     landed `e0fea691` 08/27 10:29, ancestor of main since the 08/29 merge `b2340108`. **Both
-    `[propext, Classical.choice, Quot.sound]`**, audited by name at `Salt/MR/All.lean:8689-8690`.
+    `[propext, Classical.choice, Quot.sound]`**, audited by name at `Salt/MR/All.lean:8692-8693`.
     The statement act WAS performed at the proper tier: the helm drafted it, the Captain ratified it
     as drafted on all five questions, and the file's own header records that the Lean text is
     VERBATIM from that draft. **Iron rule 1 was satisfied, not bypassed.**
@@ -5040,7 +5040,7 @@ same integral · same dyadic range `[X,2X]` · same `1/X` normalisation · same 
       `MRShort`/`mrCore`/`MRgate`). ⇒ **THE PARTS ARE LANDED; THE ASSEMBLY IS NOT.**
       **CLASS: B/C for the assembly, pending a targeted read. NOT `D`.** *v1 classed the arcs `D`
       on mathlib-emptiness; on the right corpus that classing is refuted, not merely unsupported.*
-      ⭐⭐ **AND THE CHARTER ANSWERS THE OPEN PRECISION.** `Salt/MR/All.lean:466-468`, verbatim:
+      ⭐⭐ **AND THE CHARTER ANSWERS THE OPEN PRECISION.** `Salt/MR/All.lean:469-471`, verbatim:
       the MR-gate campaign *"opens the road from the landed power zero-free region
       (`Salt.Vk.zeta_zero_free_region_pow`, θ = 3/4 < 1) toward unconditional log-Chowla-2, **by
       discharging the pretentious non-pretentiousness hypothesis (1.6) of Tao arXiv:1509.05422v2 and the
@@ -7149,7 +7149,7 @@ numbering is UNVERIFIED.
      `Salt/MR/All.lean`. Statements elaborated sorry-bodied BEFORE the executor and byte-identical after.
    * ⛔✅ **S-2 — CLOSED AS SUPPLIED, NOT BUILT.** The form the road consumes is already on `main`:
      **`mrtUniformityXiL2AffW_holds_flat_stride_g12b` (`Salt/MR/StridePairReceiptG12b.lean:1026`, audited
-     `Salt/MR/All.lean:10518`, landed in `e23b45c5` — β W34 H1).** It carries the `ε` pin, `162 ≤ A ∧ A₀ ≤ A`,
+     `Salt/MR/All.lean:10521`, landed in `e23b45c5` — β W34 H1).** It carries the `ε` pin, `162 ≤ A ∧ A₀ ≤ A`,
      `Ra.a = a`, `Ra.b = b`, the `ρ` cap and the transported grade `a·Zr·ρ + E` with `Zr ≤ 1.02`, `E` bounded.
      ⛔ **The `b`-UNIFORM one-regime form is UNSUPPLIED and UNNEEDED:** every landed supplier is `∀b, ∃R`
      (~~the `A` depends on `b` through the `Hopq` arm~~ — ⛔ **REFUTED AT THE WITNESS 2026-09-14 by the census

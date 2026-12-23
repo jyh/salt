@@ -18935,7 +18935,7 @@ Build: full `lake build` **EXIT 0** taken from `$?` through redirection (NEVER a
 
 **THE FINDING — EIGHT ROWS ARE `⚠ unaudited`.** Building the Axioms column meant mapping each name to the `#audit_axioms` block that certifies it (nearest preceding block in each `Salt/*/All.lean`, plus `blueprint_lint.py`'s HEADLINERS for phase-3 and the brun-guide cards for phase-1). Eight headline theorems are named by **no ledger and no known audited dependent**: `Salt.Maynard.bounded_gaps_from_eh_complete` (**`Salt/Maynard/All.lean` has no `#audit_axioms` block at all**), `Salt.Entropy.Chowla.log_chowla_two_budget_head` and `…log_chowla_two_door_only` (the Entropy ledger carries only the `_g` / `_g_45` / `_xi`-adjacent variants, not these two), and all five tower laws (`towerDropSumFlat_ge_log_ratio`, `…_le_log_ratio_mul`, `towerFlat_width_ge`, `towerFlat_width_le`, `towerShape_width_ge` — consistent with the TowerShape entry above, which recorded that no ledger row was added). Their consumers `budget_head_at_H0door` / `budget_head_grade_closed` (`Salt/MR/DoorFloor.lean`) are not in the MR ledger either, so there is no transitive cover. These are sorry-free and were scratch-verified at 3 axioms when they landed; what is missing is the STANDING certification. Recorded as a standing chore at the foot of RESULTS.md rather than papered over — the registry's first job is to make gaps visible.
 
-⟦**CLOSED 08/15 at the sitting — STALE-ON-ARRIVAL**⟧ The standing certification this entry demands was added THE SAME DAY it was written. At the bytes: the `⟦AUDIT-ROWS 0802⟧` blocks at `Salt/Entropy/All.lean:403-418` (both spine terminals + the five tower laws), `Salt/Maynard/All.lean:106-133` (the capstone — **the "`Salt/Maynard/All.lean` has no `#audit_axioms` block at all" claim above NO LONGER HOLDS**), and `Salt/MR/All.lean:1563-1565` (all three consumers: `budget_head_at_H0door`, `budget_head_grade_closed`, `budget_head_grade_closed_g` — so the "no transitive cover" reading is retired too). **FRESH RE-VERIFICATION 08/15**, not a replayed ledger line: `lake env lean` through the wrapper's AUDIT arm (the green-exit-≠-verification law honoured — the audit EXECUTED on these bytes) — **ALL TWELVE declarations at `[propext, Classical.choice, Quot.sound]`**. Receipt in `.saltbuild-audit.log`: `2026-08-15 11:27:03 | audit | /Users/jyh/projects/claude/salt | sha256=5a7fcbafb580 | HEAD=82fedba | EXIT=0`, `saltbuild EXIT=0`. THE ONE COSMETIC RESIDUAL, closed in THIS SAME COMMIT: `Salt.Entropy.Chowla.log_chowla_two_door_only_xi` — the Ξ_H-restricted door-only terminal that `log_chowla_two_door_only` (Pi's `thm:spine` surface, certified at `Salt/Certs/ChowlaSpine.lean:14`) is derived from — was covered only TRANSITIVELY; it now carries its own ledger row in the Entropy block. Nothing mathematical moved; this entry's finding was a bookkeeping lag, and the lag is the thing that was real.
+⟦**CLOSED 08/15 at the sitting — STALE-ON-ARRIVAL**⟧ The standing certification this entry demands was added THE SAME DAY it was written. At the bytes: the `⟦AUDIT-ROWS 0802⟧` blocks at `Salt/Entropy/All.lean:403-418` (both spine terminals + the five tower laws), `Salt/Maynard/All.lean:106-133` (the capstone — **the "`Salt/Maynard/All.lean` has no `#audit_axioms` block at all" claim above NO LONGER HOLDS**), and `Salt/MR/All.lean:1566-1568` (all three consumers: `budget_head_at_H0door`, `budget_head_grade_closed`, `budget_head_grade_closed_g` — so the "no transitive cover" reading is retired too). **FRESH RE-VERIFICATION 08/15**, not a replayed ledger line: `lake env lean` through the wrapper's AUDIT arm (the green-exit-≠-verification law honoured — the audit EXECUTED on these bytes) — **ALL TWELVE declarations at `[propext, Classical.choice, Quot.sound]`**. Receipt in `.saltbuild-audit.log`: `2026-08-15 11:27:03 | audit | /Users/jyh/projects/claude/salt | sha256=5a7fcbafb580 | HEAD=82fedba | EXIT=0`, `saltbuild EXIT=0`. THE ONE COSMETIC RESIDUAL, closed in THIS SAME COMMIT: `Salt.Entropy.Chowla.log_chowla_two_door_only_xi` — the Ξ_H-restricted door-only terminal that `log_chowla_two_door_only` (Pi's `thm:spine` surface, certified at `Salt/Certs/ChowlaSpine.lean:14`) is derived from — was covered only TRANSITIVELY; it now carries its own ledger row in the Entropy block. Nothing mathematical moved; this entry's finding was a bookkeeping lag, and the lag is the thing that was real.
 
 **ALSO.** `docs/CAMPAIGNS.md` gained one pointer line under its header (append-only, no restructure): *Headline registry: docs/RESULTS.md (lint: scripts/results_lint.py) — read before asserting absence.* No Lean file touched.
 
@@ -21008,7 +21008,7 @@ odd_cofactors`, `GcdBranch.lean:355`) whose numeric collapse is gated elsewhere.
 congruence-restricted completion `Σ_{n∈I₀, q∣n−b} e(−sn/k) ≪ Min(E, ‖sq/k‖^{−1})` (`hb1983-notes:
 776`) — is recorded as "nothing serving" in both `n6-scout-dossier-0805.md:410-413` and D5. That
 looks too pessimistic: `Salt.MR.geom_phase_bound` (`Salt/MR/MinorArcVaughan.lean:298`, landed AND
-audited at `Salt/MR/All.lean:1732`) is Montgomery p.40 eq.(2) with the `‖0‖` case carried honestly
+audited at `Salt/MR/All.lean:1735`) is Montgomery p.40 eq.(2) with the `‖0‖` case carried honestly
 by `minTerm` (`:271`), and `dist₁` (`Salt/LS/Dist.lean:34`) is literally HB §7's `‖·‖`. The
 restricted sum reindexes as `n = b + qm` ⟹ `e(−sb/k)·Σ_m e((−sq/k)·m)`, i.e. **exactly
 `geom_phase_bound` at `θ = −sq/k`**. Also landed: the exact sawtooth Fourier series
@@ -23104,7 +23104,7 @@ drafted. Rung 1a's law binds every row in this sweep: **the rider count LEADS.**
 
 **THE SENTENCE OF RECORD**, now the `RESULTS.md` §8 row for
 `Salt.MR.logChowla2_ineffective_v7` (`Salt/MR/V7E.lean:76`, landed `8548842`, ledger
-`Salt/MR/All.lean:7901`):
+`Salt/MR/All.lean:7904`):
 
 > A machine-checked, witnessed-scale instance of the logarithmically averaged two-point
 > Chowla bound, carrying **three named inner riders** (`e^{-100} ≤ Ks`; the caller-side
@@ -23143,8 +23143,8 @@ sitting**. Two rows added to `RESULTS.md` §8, both dated by pickaxe rather than
 ceremony that followed them:
 
 ```
-logChowla2_ineffective_v6_T0arm   Salt/MR/V7C.lean:179    2026-08-14  8b0bd31  ledger MR/All.lean:7973
-logChowla2_ineffective_v6_csarm   Salt/MR/V7B.lean:886   2026-08-14  8b03281  ledger MR/All.lean:8008
+logChowla2_ineffective_v6_T0arm   Salt/MR/V7C.lean:179    2026-08-14  8b0bd31  ledger MR/All.lean:7976
+logChowla2_ineffective_v6_csarm   Salt/MR/V7B.lean:886   2026-08-14  8b03281  ledger MR/All.lean:8011
 ```
 
 **FOUR NAMED INNER RIDERS EACH, outer hypotheses none.** `_csarm` (V7-B): the
@@ -24226,8 +24226,8 @@ Stated so the design tier checks exactly one thing: **which term supplies the `1
 
 ### ⚖️ AND THE HELM'S THREE ITEMS, MEASURED AT THE OBJECTS RATHER THAN QUOTED FROM MY BANK
 ① `¬MRTLemmaA7` + `MRTLemmaA7Fixed` — ✅ **LANDED**: `not_mrtLemmaA7Statement` (`MRTPropA3:3931`,
-audited `Salt/MR/All.lean:8686`), `MRTLemmaA7Fixed`/`…Statement` (`Salt/MR/MRTPropA3.lean:3886`/`:3896`).
-② A5 at `θ = 3/4` — ✅ **LANDED**: five constants `MRTPropA3:4060–4091`, audited `Salt/MR/All.lean:8563–8567`.
+audited `Salt/MR/All.lean:8689`), `MRTLemmaA7Fixed`/`…Statement` (`Salt/MR/MRTPropA3.lean:3886`/`:3896`).
+② A5 at `θ = 3/4` — ✅ **LANDED**: five constants `MRTPropA3:4060–4091`, audited `Salt/MR/All.lean:8566–8570`.
 ③ W1-E3 port track — ✅ **WAVE B COMPLETE 08/25** (`45da8f7f`, five nodes, one attempt each). Its
 named residue is `GAP α`, `GAP A.1`, `GAP X`, the `6·MS H ≤ c` pricing line and `M4RowMeanSq_L` —
 **all class D or design-tier by the queue's own rows**, none at executor tier.
@@ -24500,7 +24500,7 @@ lands beside it. The def is not improvised; the conditional is flagged here for 
 ### 📥 09-01 — `zeta_neg_re_logDeriv_ge` is a STANDALONE DEPOSIT: true, kernel-clean, consumed by nothing
 DESK row AX, the PR #5/#6 review's second finding, recorded rather than wired — and the choice is
 the finding, not a shrug. `Salt.MR.zeta_neg_re_logDeriv_ge` (`ZetaNegLogDerivLower.lean:53`) is
-landed and audited (`Salt/MR/All.lean:8637`, `[3 axioms]`); its ONLY appearances in the corpus are
+landed and audited (`Salt/MR/All.lean:8640`, `[3 axioms]`); its ONLY appearances in the corpus are
 its own declaration and that registry row — **zero consumers, zero docs mentions** (three search
 shapes, re-run at the bytes 09-01: the fully-qualified name, the `logDeriv_ge` substring, and
 `ZetaNegLogDerivLower` as an import). ⚠️ **The import shape is not silent and the count matters:**

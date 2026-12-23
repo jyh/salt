@@ -1,8 +1,8 @@
 # THE TACTICS CATALOGUE — by machine (O13 item 4)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/tactics_catalogue.py` · staleness gate: `python3 scripts/tactics_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `270db057` · source digest `a3826e485eefa562` (the same digest as items 1–3).
-> Receipt: files 1505 · decls 25016 · with_body 25016 · tactic_lines 307796 · runs 36267 · blocks 1111.
+> Base: last commit touching `Salt/` = `ce39dfce` · source digest `5f26ef55fc8a3c33` (the same digest as items 1–3).
+> Receipt: files 1508 · decls 25054 · with_body 25054 · tactic_lines 309198 · runs 36443 · blocks 1166.
 
 ## LIMITS (read before any number below)
 
@@ -36,7 +36,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 
 | module | T | surface name | sites | forms | files |
 |---|---|---|---:|---|---|
-| `AuditAxioms.lean` | T5 | `#audit_axioms` | 752 | command 752 | `MR/All.lean` 203, `HB/All.lean` 132, `MR/VacuityWitnesses.lean` 119, `MR/GatedWitnesses.lean` 45 (+84 files) |
+| `AuditAxioms.lean` | T5 | `#audit_axioms` | 755 | command 755 | `MR/All.lean` 206, `HB/All.lean` 132, `MR/VacuityWitnesses.lean` 119, `MR/GatedWitnesses.lean` 45 (+84 files) |
 | `CertEval.lean` | T1 | `Salt.CertEval.CMono` | 0 | - | - |
 | `CertEval.lean` | T1 | `Salt.CertEval.CPoly` | 0 | - | - |
 | `CertEval.lean` | T1 | `Salt.CertEval.Exp5` | 0 | - | - |
@@ -85,7 +85,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | `LogNum.lean` | T3 | `Salt.Tactic.LogNum.lt_log_two_pow` | 0 | - | - |
 | `NlinarithSuggest.lean` | T3 | `nlinarith?` | 0 | - | - |
 
-`#audit_axioms` in detail: **752 commands auditing 10416 identifiers** across 88 files; in the `All.lean` ledgers **458 commands, 9261 identifiers**.
+`#audit_axioms` in detail: **755 commands auditing 10454 identifiers** across 88 files; in the `All.lean` ledgers **461 commands, 9299 identifiers**.
 
 **Landed surface with ZERO call sites outside `Salt/Tactic/` (36) — each is a finding, not a defect of the count:** `Salt.CertEval.CMono`, `Salt.CertEval.CPoly`, `Salt.CertEval.Exp5`, `Salt.CertEval.FstarC`, `Salt.CertEval.J_Fstar_0_reflective`, `Salt.CertEval.cJD`, `Salt.CertEval.cJD_eq`, `Salt.CertEval.evalJcal`, `Salt.CertEval.evalJcal_FstarC_0`, `Salt.CertEval.evalJcal_eq`, `Salt.CertEval.toE`, `Salt.CertEval.toPoly`, `Salt.CertEval.toPoly_FstarC`, `Salt.Tactic.dyadic_cover_sum_le_range`, `Salt.Tactic.dyadic_interval_rec`, `Salt.Tactic.geom_half_range_le`, `Salt.Tactic.geom_inv_sqrt_two_le`, `Salt.Tactic.geom_sqrt_two_pow_le`, `Salt.Tactic.geom_sum_le_bot`, `Salt.Tactic.geom_sum_le_top`, `Salt.Tactic.eventually_add_le`, `Salt.Tactic.eventually_finset_sum_le`, `Salt.Tactic.eventually_ge_of_tendsto_gt`, `Salt.Tactic.eventually_le_of_eventually_le_const`, `Salt.Tactic.eventually_le_of_tendsto_zero`, `Salt.Tactic.eventually_lt_of_eventually_le_const`, `Salt.Tactic.eventually_sum_lt_of_pieces`, `Salt.Tactic.exists_forall_ge_of_eventually`, `eventually_budget`, `Salt.Tactic.exp_nat_eq_pow`, `Salt.Tactic.LogNum.le_log_two_pow`, `Salt.Tactic.LogNum.log_eq_nat_mul_log`, `Salt.Tactic.LogNum.log_two_pow_le`, `Salt.Tactic.LogNum.log_two_pow_lt`, `Salt.Tactic.LogNum.lt_log_two_pow`, `nlinarith?`
 
@@ -100,40 +100,40 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 
 ## 2. Tactic usage (first token of each tactic line)
 
-307796 tactic lines. Top 30:
+309198 tactic lines. Top 30:
 
 | # | tactic | lines | share |
 |---:|---|---:|---:|
-| 1 | `have` | 133977 | 43.5% |
-| 2 | `rw` | 49451 | 16.1% |
-| 3 | `exact` | 18004 | 5.8% |
-| 4 | `intro` | 14180 | 4.6% |
-| 5 | `refine` | 12983 | 4.2% |
-| 6 | `linarith` | 10584 | 3.4% |
-| 7 | `obtain` | 9535 | 3.1% |
-| 8 | `calc` | 7863 | 2.6% |
-| 9 | `set` | 5576 | 1.8% |
-| 10 | `simp` | 5225 | 1.7% |
-| 11 | `apply` | 4510 | 1.5% |
-| 12 | `nlinarith` | 3404 | 1.1% |
-| 13 | `unfold` | 2843 | 0.9% |
-| 14 | `exact_mod_cast` | 2456 | 0.8% |
-| 15 | `rcases` | 2151 | 0.7% |
-| 16 | `ring` | 2065 | 0.7% |
-| 17 | `push_cast` | 1980 | 0.6% |
-| 18 | `field_simp` | 1864 | 0.6% |
+| 1 | `have` | 134647 | 43.5% |
+| 2 | `rw` | 49613 | 16.0% |
+| 3 | `exact` | 18081 | 5.8% |
+| 4 | `intro` | 14249 | 4.6% |
+| 5 | `refine` | 13077 | 4.2% |
+| 6 | `linarith` | 10652 | 3.4% |
+| 7 | `obtain` | 9684 | 3.1% |
+| 8 | `calc` | 7871 | 2.5% |
+| 9 | `set` | 5585 | 1.8% |
+| 10 | `simp` | 5227 | 1.7% |
+| 11 | `apply` | 4514 | 1.5% |
+| 12 | `nlinarith` | 3412 | 1.1% |
+| 13 | `unfold` | 2846 | 0.9% |
+| 14 | `exact_mod_cast` | 2471 | 0.8% |
+| 15 | `rcases` | 2153 | 0.7% |
+| 16 | `ring` | 2070 | 0.7% |
+| 17 | `push_cast` | 1981 | 0.6% |
+| 18 | `field_simp` | 1872 | 0.6% |
 | 19 | `norm_num` | 1704 | 0.6% |
-| 20 | `by_cases` | 1640 | 0.5% |
-| 21 | `rwa` | 1601 | 0.5% |
-| 22 | `omega` | 1274 | 0.4% |
+| 20 | `by_cases` | 1642 | 0.5% |
+| 21 | `rwa` | 1613 | 0.5% |
+| 22 | `omega` | 1276 | 0.4% |
 | 23 | `show` | 1259 | 0.4% |
-| 24 | `classical` | 1228 | 0.4% |
+| 24 | `classical` | 1229 | 0.4% |
 | 25 | `rintro` | 1145 | 0.4% |
-| 26 | `congr` | 911 | 0.3% |
-| 27 | `simpa` | 893 | 0.3% |
-| 28 | `positivity` | 794 | 0.3% |
-| 29 | `constructor` | 656 | 0.2% |
-| 30 | `by_contra` | 570 | 0.2% |
+| 26 | `congr` | 913 | 0.3% |
+| 27 | `simpa` | 901 | 0.3% |
+| 28 | `positivity` | 797 | 0.3% |
+| 29 | `constructor` | 657 | 0.2% |
+| 30 | `haveI` | 577 | 0.2% |
 
 ### Per method family (top 8 each)
 
@@ -145,17 +145,17 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | Selberg/Brun sieve | 70096 | `have` 30152, `rw` 11999, `exact` 3801, `intro` 3250, `apply` 2296, `calc` 2260, `refine` 1706, `obtain` 1452 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 35329 | `have` 15747, `rw` 6527, `exact` 1892, `refine` 1457, `intro` 1446, `linarith` 1126, `calc` 1096, `set` 874 |
 | zero-density / zero-free regions | 13250 | `have` 6066, `rw` 2323, `exact` 691, `intro` 611, `linarith` 543, `refine` 438, `set` 395, `calc` 375 |
-| character sums / L-functions | 62920 | `have` 26377, `rw` 9925, `exact` 4081, `refine` 3598, `intro` 3349, `obtain` 2407, `linarith` 2128, `calc` 1456 |
+| character sums / L-functions | 63011 | `have` 26400, `rw` 9928, `exact` 4086, `refine` 3610, `intro` 3364, `obtain` 2423, `linarith` 2132, `calc` 1456 |
 | exponential sums | 8291 | `have` 3158, `rw` 1694, `exact` 503, `intro` 409, `refine` 391, `linarith` 232, `set` 228, `simp` 210 |
 | Mertens / PNT-type | 3305 | `have` 1535, `rw` 558, `exact` 174, `linarith` 148, `intro` 127, `refine` 103, `apply` 93, `simp` 73 |
 | certificates / explicit numerics | 129 | `exact` 22, `rw` 22, `have` 13, `obtain` 10, `simp` 10, `refine` 8, `intro` 6, `rintro` 6 |
 | explog/lognum numeral tactic | 106 | `have` 33, `rw` 20, `exact` 15, `intro` 6, `filter_upwards` 5, `refine` 5, `nlinarith` 4, `calc` 3 |
-| Matomaki-Radziwill / Halasz (short intervals) | 119589 | `have` 53858, `rw` 16449, `exact` 7195, `refine` 6681, `intro` 5858, `linarith` 5425, `obtain` 5289, `calc` 2340 |
+| Matomaki-Radziwill / Halasz (short intervals) | 120991 | `have` 54528, `rw` 16611, `exact` 7272, `refine` 6775, `intro` 5927, `linarith` 5493, `obtain` 5438, `calc` 2348 |
 | (no family) | 28848 | `have` 11357, `rw` 5044, `exact` 1757, `intro` 1534, `obtain` 994, `refine` 986, `set` 912, `linarith` 804 |
 
 ## 3. Macro candidates (repeated normalised tactic blocks)
 
-Blocks of 3–20 consecutive tactic lines, repeated ≥ 5 times (non-overlapping) in ≥ 3 files, maximal only (a block is dropped when a one-line-longer block has exactly its occurrences). `$n` = a local name (numbered by first appearance, so equal blocks bind alike), `#` = a numeral. 1111 candidates; top 25 by the UPPER-BOUND saving.
+Blocks of 3–20 consecutive tactic lines, repeated ≥ 5 times (non-overlapping) in ≥ 3 files, maximal only (a block is dropped when a one-line-longer block has exactly its occurrences). `$n` = a local name (numbered by first appearance, so equal blocks bind alike), `#` = a numeral. 1166 candidates; top 25 by the UPPER-BOUND saving.
 
 ⚠️ **Lines saved is an UPPER bound, never a price:** a macro call is ≥ 1 line; sites whose placeholders bind differently may not share a macro; generic blocks may cost more to name than to repeat.
 
@@ -218,7 +218,18 @@ exact_mod_cast (show (# : ℝ) ≤ ((($8 + $9 : ℕ)) : ℝ) by linarith [$3.X40
 exact $12 $1 $13 $14 ($8 + $9) (# * ($8 + $9)) rfl $3.X400 (by omega) le_rfl $3.C₁_one
 ```
 
-**6.** 5 lines × 18 occurrences in 15 files · lines saved ≤ **72** · e.g. `Salt/MR/DoorReceipt.lean:799` · `Salt/MR/DoorReceiptSiegelFree.lean:81`
+**6.** 6 lines × 16 occurrences in 15 files · lines saved ≤ **80** · e.g. `Salt/MR/DoorReceipt.lean:716` · `Salt/MR/DoorReceiptSiegelFree.lean:144`
+
+```lean
+intro $1
+obtain ⟨$2, $3, $4, $5⟩ := $6 $1
+have $7 := $8 $1
+refine ⟨$2, $3, ?_⟩
+intro $9 $10 $11 $12 $13
+obtain ⟨$14, $15, $16⟩ := $5 $9 $10 $12
+```
+
+**7.** 5 lines × 19 occurrences in 16 files · lines saved ≤ **76** · e.g. `Salt/MR/DoorReceipt.lean:799` · `Salt/MR/DoorReceiptSiegelFree.lean:81`
 
 ```lean
 have $1 : $2 ≤ flatDesignBase $3 := le_flatDesignBase_of_le $4
@@ -228,7 +239,26 @@ obtain ⟨$7, $8, $9⟩ := $10 (KlevF $3)
 obtain ⟨$11, $12⟩ := $9 $3 $13 $14 $15 $6
 ```
 
-**7.** 7 lines × 12 occurrences in 4 files · lines saved ≤ **72** · e.g. `Salt/MR/M4DoorClose.lean:425` · `Salt/MR/M4DoorClosePool.lean:285`
+**8.** 4 lines × 24 occurrences in 21 files · lines saved ≤ **72** · e.g. `Salt/MR/DoorReceipt.lean:799` · `Salt/MR/DoorReceiptSiegelFree.lean:81` · ⚠️ shares source lines with #7
+
+```lean
+have $1 : $2 ≤ flatDesignBase $3 := le_flatDesignBase_of_le $4
+have $5 : (# : ℝ) ≤ $3 := by linarith
+have $6 : KlevF $3 ≤ # * flatDoorM $3 := KlevF_le_wideCeiling $5
+obtain ⟨$7, $8, $9⟩ := $10 (KlevF $3)
+```
+
+**9.** 5 lines × 18 occurrences in 16 files · lines saved ≤ **72** · e.g. `Salt/Entropy/Chowla/HloExport.lean:419` · `Salt/Entropy/Chowla/HloExportFlat.lean:314`
+
+```lean
+have $1 : $2 < $3 / (# * $4) * ($5.eps : ℝ) := by
+rw [$6]
+have $7 : (# : ℝ) < $3 / (# * $4) := div_pos $8 (mul_pos (by norm_num) $9)
+have $10 : (# : ℝ) < $3 / (# * $4) * ($11 : ℝ) := mul_pos $7 $12
+linarith [$13, $10]
+```
+
+**10.** 7 lines × 12 occurrences in 4 files · lines saved ≤ **72** · e.g. `Salt/MR/M4DoorClose.lean:425` · `Salt/MR/M4DoorClosePool.lean:285`
 
 ```lean
 subst $1
@@ -240,37 +270,7 @@ have $13 : # ≤ $12 := by omega
 have $14 : # ≤ $15 := by
 ```
 
-**8.** 6 lines × 14 occurrences in 13 files · lines saved ≤ **70** · e.g. `Salt/MR/DoorReceipt.lean:716` · `Salt/MR/DoorReceiptSiegelFree.lean:144`
-
-```lean
-intro $1
-obtain ⟨$2, $3, $4, $5⟩ := $6 $1
-have $7 := $8 $1
-refine ⟨$2, $3, ?_⟩
-intro $9 $10 $11 $12 $13
-obtain ⟨$14, $15, $16⟩ := $5 $9 $10 $12
-```
-
-**9.** 5 lines × 17 occurrences in 15 files · lines saved ≤ **68** · e.g. `Salt/Entropy/Chowla/HloExport.lean:419` · `Salt/Entropy/Chowla/HloExportFlat.lean:314`
-
-```lean
-have $1 : $2 < $3 / (# * $4) * ($5.eps : ℝ) := by
-rw [$6]
-have $7 : (# : ℝ) < $3 / (# * $4) := div_pos $8 (mul_pos (by norm_num) $9)
-have $10 : (# : ℝ) < $3 / (# * $4) * ($11 : ℝ) := mul_pos $7 $12
-linarith [$13, $10]
-```
-
-**10.** 4 lines × 22 occurrences in 19 files · lines saved ≤ **66** · e.g. `Salt/MR/DoorReceipt.lean:799` · `Salt/MR/DoorReceiptSiegelFree.lean:81` · ⚠️ shares source lines with #6
-
-```lean
-have $1 : $2 ≤ flatDesignBase $3 := le_flatDesignBase_of_le $4
-have $5 : (# : ℝ) ≤ $3 := by linarith
-have $6 : KlevF $3 ≤ # * flatDoorM $3 := KlevF_le_wideCeiling $5
-obtain ⟨$7, $8, $9⟩ := $10 (KlevF $3)
-```
-
-**11.** 6 lines × 13 occurrences in 10 files · lines saved ≤ **65** · e.g. `Salt/MR/DoorReceipt.lean:556` · `Salt/MR/FlatDoorEpsChain.lean:933`
+**11.** 6 lines × 14 occurrences in 11 files · lines saved ≤ **70** · e.g. `Salt/MR/DoorReceipt.lean:556` · `Salt/MR/FlatDoorEpsChain.lean:933`
 
 ```lean
 intro $1
@@ -281,7 +281,7 @@ obtain ⟨$10, $11, $12⟩ := $5 $7 $8 $9
 refine ⟨$10, $11, ?_⟩
 ```
 
-**12.** 6 lines × 13 occurrences in 12 files · lines saved ≤ **65** · e.g. `Salt/MR/FlatDoorStandoff.lean:941` · `Salt/MR/RegisterCompose.lean:185`
+**12.** 6 lines × 14 occurrences in 13 files · lines saved ≤ **70** · e.g. `Salt/MR/FlatDoorStandoff.lean:941` · `Salt/MR/RegisterCompose.lean:185`
 
 ```lean
 intro $1 $2 $3 $4 $5 $6 $7 $8 $9 $10 $11 $12
@@ -292,7 +292,64 @@ have $28 : (# : ℝ) < # * $8 := by linarith
 exact doorCapBundle_at_workingPoint_perBlock_L_gk $29 $30 $31 $23 $21 $19 $28 $10 $12
 ```
 
-**13.** 5 lines × 16 occurrences in 4 files · lines saved ≤ **64** · e.g. `Salt/MR/BandRiderBounded.lean:516` · `Salt/MR/BandRiderBoundedL.lean:195`
+**13.** 15 lines × 5 occurrences in 5 files · lines saved ≤ **70** · e.g. `Salt/Entropy/Chowla/StrideShell.lean:489` · `Salt/Entropy/Chowla/StrideShellBand.lean:136`
+
+```lean
+rw [$1]; linarith
+have $2 : ($3 : ℝ) = # / (# * (($4 * $5 : ℕ) : ℝ)) := by
+rw [$6]; push_cast; ring
+have $7 : (# : ℝ) < ($3 : ℝ) := by rw [$2]; positivity
+have $8 : ($3 : ℝ) * (($4 * $5 : ℕ) : ℝ) = # / # := by rw [$2]; field_simp
+have $9 : ($3 : ℝ) * (($4 : ℝ) * ($5 : ℝ)) = # / # := by rw [← $10]; exact $8
+have $11 : ($3 : ℝ) ≤ # / # := by
+rw [$2]
+exact one_div_le_one_div_of_le (by norm_num) (by nlinarith)
+have $12 : ($3 : ℝ) ≤ # / # := by linarith
+have $13 : ($3 : ℝ) ≤ # / # := by linarith
+have $14 : ($3 : ℝ) * ($4 : ℝ) ≤ # / # := by
+nlinarith [$9, mul_nonneg (mul_pos $7 $15).$16 (by linarith : (#:ℝ) ≤ ($5:ℝ) - #)]
+have $17 : ($3 : ℝ) * ($4 : ℝ) * ($5 : ℝ) ≤ $18 / (# * Real.log #) := by
+rw [show ($3 : ℝ) * ($4 : ℝ) * ($5 : ℝ) = ($3 : ℝ) * (($4 : ℝ) * ($5 : ℝ)) by ring, $9,
+```
+
+**14.** 4 lines × 22 occurrences in 13 files · lines saved ≤ **66** · e.g. `Salt/MR/FlatDoorStandoff.lean:828` · `Salt/MR/M4CapWire.lean:376`
+
+```lean
+haveI : NeZero $1 := ⟨$2.2.2.2.1.ne'⟩
+have $3 : (# : ℝ) < Real.log ((($4 + $5 : ℕ)) : ℝ) := by
+have := $6.logX_four
+linarith
+```
+
+**15.** 4 lines × 22 occurrences in 21 files · lines saved ≤ **66** · e.g. `Salt/MR/DoorReceipt.lean:716` · `Salt/MR/DoorReceiptSiegelFree.lean:144` · ⚠️ shares source lines with #6
+
+```lean
+intro $1
+obtain ⟨$2, $3, $4, $5⟩ := $6 $1
+have $7 := $8 $1
+refine ⟨$2, $3, ?_⟩
+```
+
+**16.** 14 lines × 5 occurrences in 5 files · lines saved ≤ **65** · e.g. `Salt/Entropy/Chowla/StrideShell.lean:446` · `Salt/Entropy/Chowla/StrideShellBand.lean:105`
+
+```lean
+have $1 : # < Real.log # := Real.log_pos (by norm_num)
+have $2 : Real.log # < # := Real.log_two_lt_d9
+have $3 : Real.log # = # * Real.log # := by
+rw [show (# : ℝ) = # ^ # by norm_num, Real.log_pow]; norm_num
+have $4 : (# : ℝ) < ($5 : ℝ) := by exact_mod_cast $6
+have $7 : (# : ℝ) < ($8 : ℝ) := by exact_mod_cast $9
+have $10 : ($5 : ℝ) ≠ # := ne_of_gt $4
+have $11 : ($8 : ℝ) ≠ # := ne_of_gt $7
+have $12 : (# : ℝ) ≤ ($5 : ℝ) := by exact_mod_cast $6
+have $13 : (# : ℝ) ≤ ($8 : ℝ) := by exact_mod_cast $9
+have $14 : (($5 * $8 : ℕ) : ℝ) = ($5 : ℝ) * ($8 : ℝ) := by push_cast; ring
+have $15 : (# : ℝ) < (($5 * $8 : ℕ) : ℝ) := by rw [$14]; positivity
+have $16 : (($5 * $8 : ℕ) : ℝ) ≠ # := ne_of_gt $15
+have $17 : (# : ℝ) ≤ (($5 * $8 : ℕ) : ℝ) := by rw [$14]; nlinarith
+```
+
+**17.** 5 lines × 16 occurrences in 4 files · lines saved ≤ **64** · e.g. `Salt/MR/BandRiderBounded.lean:516` · `Salt/MR/BandRiderBoundedL.lean:195`
 
 ```lean
 have $1 : (# : ℝ) ≤ $2 := by linarith
@@ -302,7 +359,7 @@ have $6 : (# : ℝ) ≤ $7 / (Real.log $2) ^ $5 := le_of_lt (div_pos $8 $4)
 have $9 : # * ($7 / (Real.log $2) ^ $5)
 ```
 
-**14.** 9 lines × 8 occurrences in 6 files · lines saved ≤ **64** · e.g. `Salt/Entropy/Chowla/HloExport.lean:277` · `Salt/Entropy/Chowla/HloExportFlat.lean:152`
+**18.** 9 lines × 8 occurrences in 6 files · lines saved ≤ **64** · e.g. `Salt/Entropy/Chowla/HloExport.lean:277` · `Salt/Entropy/Chowla/HloExportFlat.lean:152`
 
 ```lean
 set $1 : ℝ := ∑ $2 ∈ $3 $4.eps $5, (# / ($2 : ℝ)) with $6
@@ -316,7 +373,16 @@ rcases ($3 $4.eps $5).$18 with $19 | $20
 set $21 : ℝ := |∫ $22, (ArithmeticFunction.liouville $22 : ℝ)
 ```
 
-**15.** 8 lines × 9 occurrences in 5 files · lines saved ≤ **63** · e.g. `Salt/MR/M4BridgeBlock.lean:430` · `Salt/MR/M4RowLinear.lean:1658`
+**19.** 4 lines × 21 occurrences in 18 files · lines saved ≤ **63** · e.g. `Salt/MR/DoorReceipt.lean:800` · `Salt/MR/DoorReceiptSiegelFree.lean:82` · ⚠️ shares source lines with #7, #8
+
+```lean
+have $1 : (# : ℝ) ≤ $2 := by linarith
+have $3 : KlevF $2 ≤ # * flatDoorM $2 := KlevF_le_wideCeiling $1
+obtain ⟨$4, $5, $6⟩ := $7 (KlevF $2)
+obtain ⟨$8, $9⟩ := $6 $2 $10 $11 $12 $3
+```
+
+**20.** 8 lines × 9 occurrences in 5 files · lines saved ≤ **63** · e.g. `Salt/MR/M4BridgeBlock.lean:430` · `Salt/MR/M4RowLinear.lean:1658`
 
 ```lean
 intro $1 $2 _ $3 $4 $5 $6
@@ -329,7 +395,7 @@ have $19 := $20 $2 $9 $3 $4 $10 $11
 have $21 : # < $22 $2 $9 := $13
 ```
 
-**16.** 8 lines × 9 occurrences in 7 files · lines saved ≤ **63** · e.g. `Salt/Entropy/Chowla/HloExport.lean:277` · `Salt/Entropy/Chowla/HloExportFlat.lean:152` · ⚠️ shares source lines with #14
+**21.** 8 lines × 9 occurrences in 7 files · lines saved ≤ **63** · e.g. `Salt/Entropy/Chowla/HloExport.lean:277` · `Salt/Entropy/Chowla/HloExportFlat.lean:152` · ⚠️ shares source lines with #18
 
 ```lean
 set $1 : ℝ := ∑ $2 ∈ $3 $4.eps $5, (# / ($2 : ℝ)) with $6
@@ -342,16 +408,15 @@ rcases ($3 $4.eps $5).$18 with $19 | $20
 · exact $20
 ```
 
-**17.** 4 lines × 20 occurrences in 11 files · lines saved ≤ **60** · e.g. `Salt/MR/FlatDoorStandoff.lean:828` · `Salt/MR/M4CapWire.lean:376`
+**22.** 3 lines × 30 occurrences in 23 files · lines saved ≤ **60** · e.g. `Salt/MR/DoorReceipt.lean:456` · `Salt/MR/FlatDoorAllGradesBand.lean:833`
 
 ```lean
-haveI : NeZero $1 := ⟨$2.2.2.2.1.ne'⟩
-have $3 : (# : ℝ) < Real.log ((($4 + $5 : ℕ)) : ℝ) := by
-have := $6.logX_four
-linarith
+obtain ⟨$1, $2, $3, $4⟩ := door_socket_facts $5 $6
+set $7 : ℝ := s12DeltaSock $8 $9 with $10
+set $11 : ℝ := doorRhoOfDelta $7 with $12
 ```
 
-**18.** 6 lines × 12 occurrences in 3 files · lines saved ≤ **60** · e.g. `Salt/MR/S12Compose.lean:418` · `Salt/MR/S12ConstCompose.lean:608`
+**23.** 6 lines × 12 occurrences in 3 files · lines saved ≤ **60** · e.g. `Salt/MR/S12Compose.lean:418` · `Salt/MR/S12ConstCompose.lean:608`
 
 ```lean
 have $1 : (# : ℝ) < # * $2 := by linarith
@@ -362,7 +427,7 @@ ring
 linarith [$7, $3.le, $3.ge]
 ```
 
-**19.** 11 lines × 6 occurrences in 6 files · lines saved ≤ **60** · e.g. `Salt/Entropy/Chowla/HloExport.lean:243` · `Salt/Entropy/Chowla/HloExportFlat.lean:118`
+**24.** 11 lines × 6 occurrences in 6 files · lines saved ≤ **60** · e.g. `Salt/Entropy/Chowla/HloExport.lean:243` · `Salt/Entropy/Chowla/HloExportFlat.lean:118`
 
 ```lean
 have $1 : # ≤ $2 := le_trans $3.hHlo_floor $4
@@ -378,7 +443,7 @@ have $14 : # < Real.log ($2 : ℝ) := by linarith
 have $15 : Real.sqrt ($2 : ℝ) ≤ ($3.eps : ℝ) ^ # * ($2 : ℝ) / # :=
 ```
 
-**20.** 11 lines × 6 occurrences in 6 files · lines saved ≤ **60** · e.g. `Salt/Entropy/Chowla/HloExport.lean:273` · `Salt/Entropy/Chowla/HloExportFlat.lean:148` · ⚠️ shares source lines with #14, #16
+**25.** 11 lines × 6 occurrences in 6 files · lines saved ≤ **60** · e.g. `Salt/Entropy/Chowla/HloExport.lean:273` · `Salt/Entropy/Chowla/HloExportFlat.lean:148` · ⚠️ shares source lines with #18, #21
 
 ```lean
 have $1 : (# : ℝ) ≤ # / ($2.eps : ℝ) := by
@@ -392,58 +457,6 @@ have $23 : ($10 $2.eps $11).Nonempty := by
 rcases ($10 $2.eps $11).$24 with $25 | $26
 · exact absurd ($12.trans (by rw [$25, Finset.sum_empty])) (ne_of_gt $20)
 · exact $26
-```
-
-**21.** 13 lines × 5 occurrences in 5 files · lines saved ≤ **60** · e.g. `Salt/SW/EFSharpMult.lean:480` · `Salt/SW/EFSharpZeros.lean:354`
-
-```lean
-set $1 : ℂ := ($2 : ℂ) - ($3 : ℂ) * $4 with $5
-set $6 : ℂ := ($7 : ℂ) + ($3 : ℂ) * $4 with $8
-have $9 : $1.re = $2 := by rw [$5]; simp
-have $10 : $1.im = -$3 := by rw [$5]; simp
-have $11 : $6.re = $7 := by rw [$8]; simp
-have $12 : $6.im = $3 := by rw [$8]; simp
-have $13 : DifferentiableOn ℂ $14 (closedRect $1 $6) := by
-intro $15 $16
-rw [closedRect, $9, $10, $11, $12, mem_reProdIm] at $16
-rw [Set.uIcc_of_le $17.le] at $16
-rw [Set.uIcc_of_le (by linarith : -$3 ≤ $3)] at $16
-obtain ⟨$18, $19⟩ := $16
-simp only [Set.mem_Icc] at $18 $19
-```
-
-**22.** 3 lines × 29 occurrences in 21 files · lines saved ≤ **58** · e.g. `Salt/MR/DoorReceipt.lean:300` · `Salt/MR/FlatDoorAllGradesBand.lean:768`
-
-```lean
-intro $1
-have := $2 $1
-positivity
-```
-
-**23.** 3 lines × 29 occurrences in 22 files · lines saved ≤ **58** · e.g. `Salt/MR/DoorReceipt.lean:456` · `Salt/MR/FlatDoorAllGradesBand.lean:833`
-
-```lean
-obtain ⟨$1, $2, $3, $4⟩ := door_socket_facts $5 $6
-set $7 : ℝ := s12DeltaSock $8 $9 with $10
-set $11 : ℝ := doorRhoOfDelta $7 with $12
-```
-
-**24.** 4 lines × 19 occurrences in 16 files · lines saved ≤ **57** · e.g. `Salt/MR/DoorReceipt.lean:800` · `Salt/MR/DoorReceiptSiegelFree.lean:82` · ⚠️ shares source lines with #6, #10
-
-```lean
-have $1 : (# : ℝ) ≤ $2 := by linarith
-have $3 : KlevF $2 ≤ # * flatDoorM $2 := KlevF_le_wideCeiling $1
-obtain ⟨$4, $5, $6⟩ := $7 (KlevF $2)
-obtain ⟨$8, $9⟩ := $6 $2 $10 $11 $12 $3
-```
-
-**25.** 4 lines × 19 occurrences in 18 files · lines saved ≤ **57** · e.g. `Salt/MR/DoorReceipt.lean:716` · `Salt/MR/DoorReceiptSiegelFree.lean:144` · ⚠️ shares source lines with #8
-
-```lean
-intro $1
-obtain ⟨$2, $3, $4, $5⟩ := $6 $1
-have $7 := $8 $1
-refine ⟨$2, $3, ?_⟩
 ```
 
 ## Whitelist (data)

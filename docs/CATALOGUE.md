@@ -1,15 +1,15 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `270db057` · source digest `a3826e485eefa562` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `ce39dfce` · source digest `5f26ef55fc8a3c33` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
 | ledgers read | ledgers with audit commands | names parsed | distinct names | resolved | unresolved | audited in 2+ ledgers | repeat mentions folded |
 |---|---|---|---|---|---|---|---|
-| 27 | 25 | 9261 | 9206 | 9204 | 2 | 0 | 55 |
+| 27 | 25 | 9299 | 9244 | 9242 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 25016 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 25054 · corpus Prop-valued names (the hypothesis universe): 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 47 (no-hypothesis-found 40, conditional 7).
 
@@ -22,11 +22,11 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
 | no-hypothesis-found | 6824 | 299 | 2106 | 4642 | 415 | 425 | 42 |
-| conditional | 1691 | 29 | 226 | 1455 | 101 | 26 | 24 |
+| conditional | 1729 | 29 | 226 | 1493 | 101 | 26 | 24 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 477 | 0 | 68 | 367 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| **all** | 9206 | 328 | 2405 | 6663 | 576 | 468 | 67 |
+| **all** | 9244 | 328 | 2405 | 6701 | 576 | 468 | 67 |
 
 **`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: no premise says a proposition of this corpus, or `RiemannHypothesis`, by name. The premises are the binders and whatever the conclusion assumes at any depth (`∃ R, … ∧ (P R → goal)`), and each is read through `∀`, `∃`, `∀ᶠ`, `→` and `∧`. The parser can miss a proposition under `↔` or `∨`, or in an implicit binder. In 58 of these names a premise names a proposition where it is not assumed, or where the parser cannot tell; a section below lists them. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. The names whose premise a reader found open or unproved are marked and listed below; a name with no mark has not been cleared. Read the statement. Earlier versions of this page called this kind `unconditional`.
 
@@ -121,66 +121,66 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 
 | hypothesis | conditional results |
 |---|---|
-| `Salt.MR.TannGate` | 169 |
-| `Salt.MR.SocketBaseLH` | 163 |
+| `Salt.MR.TannGate` | 173 |
+| `Salt.MR.SocketBaseLH` | 167 |
+| `Salt.SW.NoSiegelZerosAt` | 131 |
 | `Salt.MR.ShortIntervalDatum` | 98 |
-| `Salt.SW.NoSiegelZerosAt` | 93 |
-| `Salt.MR.DoorArithFrameRho_L` | 72 |
+| `Salt.MR.DoorArithFrameRho_L` | 73 |
 | `Salt.MR.M4DoorGates` | 55 |
 | `Salt.MR.SocketBaseL` | 55 |
 | `Salt.MR.WellSpaced` | 53 |
+| `Salt.MR.M4DoorGates_L_gk` | 52 |
 | `Salt.MR.MmuChiRate` | 51 |
-| `Salt.MR.M4DoorGates_L_gk` | 50 |
 | `Salt.MR.CofactorSocket` | 47 |
-| `Salt.MR.NearRatTight` | 44 |
-| `Salt.MR.DoorBaseFrame` | 43 |
+| `Salt.MR.NearRatTight` | 47 |
+| `Salt.MR.DoorBaseFrame` | 44 |
+| `Salt.Entropy.Chowla.XCeilRiderStrict` | 41 |
 | `Salt.MR.FibreWellSpaced` | 40 |
-| `Salt.Entropy.Chowla.XCeilRiderStrict` | 37 |
 | `Salt.MR.TLBlockGates34` | 37 |
 | `Salt.MR.DoorRowZeroBase_L_gk` | 35 |
+| `Salt.MR.GRowsZeroGate'''_L_gk` | 34 |
 | `Salt.MR.S16CofactorSupply_L_gk` | 34 |
-| `Salt.MR.GRowsZeroGate'''_L_gk` | 33 |
 | `Salt.MR.collisionGate` | 33 |
+| `Salt.MR.DoorBandBase_L_gk` | 32 |
 | `Salt.MR.SocketBase` | 32 |
-| `Salt.MR.DoorBandBase_L_gk` | 31 |
 | `Salt.MR.SeamCoefW` | 31 |
 | `Salt.MR.S16BaseScaleCap96_L_gk` | 30 |
+| `Salt.MR.S16BandLaneCBoundedLH_winU` | 27 |
 | `Salt.MR.DoorArithFrame` | 26 |
+| `Salt.MR.DoorCapBasePerBlock_L_gk` | 26 |
 | `Salt.MR.SeamCoefWS` | 26 |
 | `Salt.Entropy.Chowla.MRTUniformityXiL2` | 24 |
+| `Salt.MR.m4SmallGradeFits` | 24 |
 | `Salt.Entropy.Chowla.MRTUniformityXi` | 23 |
-| `Salt.MR.m4SmallGradeFits` | 23 |
 | `Salt.MR.CalFrameK` | 22 |
-| `Salt.MR.DoorCapBasePerBlock_L_gk` | 22 |
-| `Salt.MR.S16BandLaneCBoundedLH_winU` | 22 |
+| `Salt.MR.S15Sel''_L_gk` | 22 |
+| `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` | 21 |
 | `Salt.MR.DoorFuseFrame` | 21 |
 | `Salt.MR.JointIntegrableAt` | 21 |
-| `Salt.MR.S15Sel''_L_gk` | 21 |
 | `Salt.TwinBar.DirichletSevenEighths` | 21 |
+| `Salt.Entropy.Chowla.XCeilRider` | 19 |
 | `Salt.HB.N9Regime` | 19 |
 | `Salt.MR.S16BandLaneCBoundedL_winU` | 19 |
 | `Salt.MR.DoorFuseFrame_L_gk` | 18 |
-| `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` | 17 |
 | `Salt.MR.S16BandLaneCBoundedL` | 17 |
-| `Salt.Entropy.Chowla.XCeilRider` | 16 |
 | `Salt.MR.DoorArithFrameRho` | 16 |
+| `Salt.MR.S16BaseScaleCap96_LH_gk` | 16 |
+| `Salt.MR.S16CofactorSupply_LH_gk` | 16 |
 | `Salt.MR.A2Frame3` | 15 |
 | `Salt.Chen.StepHypWPC` | 14 |
 | `Salt.MR.CapFreeFloor3` | 14 |
 | `Salt.MR.DoorBandBase` | 14 |
 | `Salt.MR.DoorRowEndBase_L_gk` | 13 |
+| `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk` | 13 |
 | `Salt.MR.S15CrossingBound_L_gk` | 13 |
-| `Salt.MR.S16BaseScaleCap96_LH_gk` | 13 |
-| `Salt.MR.S16CofactorSupply_LH_gk` | 13 |
 | `Salt.BV.SiegelWalfisz` | 12 |
 | `Salt.MR.CaseASocket2` | 12 |
 | `Salt.MR.DoorRowZeroBase` | 12 |
 | `Salt.MR.M4GradeGateSplit` | 12 |
 | `Salt.MR.M4SievedDoorSq` | 12 |
 | `Salt.Entropy.Chowla.MRTUniformity` | 11 |
-| `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk` | 11 |
 | `Salt.MR.LevelGates` | 11 |
-| `Salt.MR.M4ChiSummedFreeRowH_L_gk` | 10 |
+| `Salt.MR.M4ChiSummedFreeRowH_L_gk` | 11 |
 | `Salt.MR.S16BandLaneCBoundedL_win` | 10 |
 | `Salt.RH.GRHDirichlet` | 10 |
 | `Salt.Twelve.PhiUpperAtom` | 10 |
@@ -195,6 +195,7 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.M4DoorGates_L` | 8 |
 | `Salt.MR.PocketSocket` | 8 |
 | `FiniteRange` | 7 |
+| `Salt.Entropy.Chowla.MRTUniformityXiL2H` | 7 |
 | `Salt.Entropy.Chowla.PmNormalized` | 7 |
 | `Salt.HB.CoprimeSupport` | 7 |
 | `Salt.MR.BigXiArcTight` | 7 |
@@ -203,10 +204,10 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.M4SievedDoorSq_L_gk` | 7 |
 | `Salt.MR.MRTBands` | 7 |
 | `Salt.MR.MSelect'_L_gk` | 7 |
+| `Salt.MR.S15CrossingBound_LH_gk` | 7 |
 | `Salt.MR.TwistedWindowPriceGated` | 7 |
 | `Salt.MR.VkTwistUB` | 7 |
 | `Salt.MR.XiCarveWidth` | 7 |
-| `Salt.Entropy.Chowla.MRTUniformityXiL2H` | 6 |
 | `Salt.Entropy.Chowla.PairCollapse` | 6 |
 | `Salt.Entropy.Chowla.StrideScale` | 6 |
 | `Salt.MR.CapFreeFloor` | 6 |
@@ -215,7 +216,6 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.DoorRowCarriedT0_L` | 6 |
 | `Salt.MR.M4ChiSummedFreeRow` | 6 |
 | `Salt.MR.M4GradeGate` | 6 |
-| `Salt.MR.S15CrossingBound_LH_gk` | 6 |
 | `Salt.MR.S15Sel''_L` | 6 |
 | `Salt.MR.SawtoothOdd` | 6 |
 | `Salt.MR.SieveBlockGate` | 6 |
@@ -250,6 +250,7 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.DoorFuseFrame_pool` | 4 |
 | `Salt.MR.FlatDoorEpsFamilyW` | 4 |
 | `Salt.MR.FlatHeadFormEpsW` | 4 |
+| `Salt.MR.FlatHeadFormHG_Z` | 4 |
 | `Salt.MR.HalaszPrimesChi` | 4 |
 | `Salt.MR.M4BlockMeanSq` | 4 |
 | `Salt.MR.M4ChiDyadicRowMeanSq` | 4 |
@@ -280,7 +281,7 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.FlatHeadFormEpsW_band` | 3 |
 | `Salt.MR.FlatHeadFormH` | 3 |
 | `Salt.MR.FlatHeadFormHG` | 3 |
-| `Salt.MR.FlatHeadFormHG_Z` | 3 |
+| `Salt.MR.FlatHeadFormHG_g12b` | 3 |
 | `Salt.MR.FlatHeadFormHG_g12b_band` | 3 |
 | `Salt.MR.FlatHeadFormU` | 3 |
 | `Salt.MR.GRowsZeroGate''` | 3 |
@@ -335,11 +336,14 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.FlatCapstoneFormHG_g12b_band` | 2 |
 | `Salt.MR.FlatConditionalForm` | 2 |
 | `Salt.MR.FlatConditionalFormEpsW` | 2 |
+| `Salt.MR.FlatConditionalFormHG_Z` | 2 |
+| `Salt.MR.FlatConditionalFormHG_g12b` | 2 |
 | `Salt.MR.FlatConditionalFormHG_g12b_band` | 2 |
 | `Salt.MR.FlatHeadFormEps` | 2 |
-| `Salt.MR.FlatHeadFormHG_g12b` | 2 |
 | `Salt.MR.FlatKswinForm` | 2 |
 | `Salt.MR.FlatKswinFormEpsW` | 2 |
+| `Salt.MR.FlatKswinFormHG_Z` | 2 |
+| `Salt.MR.FlatKswinFormHG_g12b` | 2 |
 | `Salt.MR.FlatKswinFormHG_g12b_band` | 2 |
 | `Salt.MR.FlatRoadExitFormH` | 2 |
 | `Salt.MR.FlatRoadExitFormHG_g12b_band` | 2 |
@@ -370,6 +374,7 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.S15Sel''_gk` | 2 |
 | `Salt.MR.S16BaseScaleCap96_gk` | 2 |
 | `Salt.MR.S16BaseScaleCapEnd_L_gk` | 2 |
+| `Salt.MR.S4ArrowUncapped` | 2 |
 | `Salt.MR.StrideDoorAllGradesW` | 2 |
 | `Salt.MR.XCeilRiderStrictAt` | 2 |
 | `Salt.Parity.TwinSufficient` | 2 |
@@ -417,8 +422,6 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.FlatConditionalFormEpsW_band` | 1 |
 | `Salt.MR.FlatConditionalFormH` | 1 |
 | `Salt.MR.FlatConditionalFormHG` | 1 |
-| `Salt.MR.FlatConditionalFormHG_Z` | 1 |
-| `Salt.MR.FlatConditionalFormHG_g12b` | 1 |
 | `Salt.MR.FlatConditionalFormU` | 1 |
 | `Salt.MR.FlatDoorAllGradesBandW` | 1 |
 | `Salt.MR.FlatDoorL2Form` | 1 |
@@ -432,8 +435,6 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.FlatKswinFormEpsW_band` | 1 |
 | `Salt.MR.FlatKswinFormH` | 1 |
 | `Salt.MR.FlatKswinFormHG` | 1 |
-| `Salt.MR.FlatKswinFormHG_Z` | 1 |
-| `Salt.MR.FlatKswinFormHG_g12b` | 1 |
 | `Salt.MR.FlatKswinFormU` | 1 |
 | `Salt.MR.FlatRoadExitFormHG` | 1 |
 | `Salt.MR.FlatRoadExitFormHG_Z` | 1 |
@@ -485,7 +486,6 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.S16BaseScaleCapL_gk` | 1 |
 | `Salt.MR.S16BaseScaleCap_gk` | 1 |
 | `Salt.MR.S16CofactorSupply_gk` | 1 |
-| `Salt.MR.S4ArrowUncapped` | 1 |
 | `Salt.MR.StrideSupplyAllStridesW` | 1 |
 | `Salt.MR.V7RatedFormHG_g12b_band` | 1 |
 | `Salt.MR.XCeilGateAt` | 1 |
@@ -7428,7 +7428,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Weil.stepanov_one_sided_card_le` | Salt/Weil/StepanovSolve.lean:254 | exponential sums |
 | `Salt.Weil.weil_stepanov` | Salt/Weil/WeilStepanov.lean:77 | exponential sums |
 
-## conditional (1691)
+## conditional (1729)
 
 | name | file:line | objects | hypotheses |
 |---|---|---|---|
@@ -8748,8 +8748,33 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.flat_chain_generic_h_Z` | Salt/MR/StrideDoorAllGrades.lean:5179 | characters | `Salt.MR.NearRatTight`, `Salt.MR.FlatHeadFormHG_Z` |
 | `Salt.MR.strideDoor_zero_level_g12b` | Salt/MR/StrideDoorAllGrades.lean:5414 | characters | `Salt.MR.StrideDoorAllGradesW` |
 | `Salt.MR.strideDoor_zero_level_flat` | Salt/MR/StrideDoorAllGrades.lean:5486 | characters | `Salt.MR.StrideDoorAllGradesW` |
+| `Salt.MR.flat_v7_generic_h_Z_of_standoff` | Salt/MR/StrideDoorSiegelFree.lean:48 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.FlatKswinFormHG_Z` |
+| `Salt.MR.m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_L_of_standoff` | Salt/MR/StrideDoorSiegelFree.lean:196 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_L_of_standoff` | Salt/MR/StrideDoorSiegelFree.lean:272 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
+| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_L_of_standoff` | Salt/MR/StrideDoorSiegelFree.lean:336 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.S16BaseScaleCap96_LH_gk` |
+| `Salt.MR.flat_kswin_generic_h_Z_of_standoff` | Salt/MR/StrideDoorSiegelFree.lean:385 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedLH_winU`, `Salt.MR.FlatConditionalFormHG_Z` |
+| `Salt.MR.flat_chain_generic_h_Z_of_standoff` | Salt/MR/StrideDoorSiegelFree.lean:559 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.NearRatTight`, `Salt.MR.FlatHeadFormHG_Z` |
+| `Salt.MR.strideDoorAllGradesW_holds_of_standoff` | Salt/MR/StrideDoorSiegelFree.lean:587 | characters | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.MR.strideSupplyAllStridesW_of_arrow_of_standoff` | Salt/MR/StrideDoorSiegelFree.lean:763 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S4ArrowUncapped` |
+| `Salt.Entropy.Chowla.hbudget_holds_aff_of_standoff` | Salt/MR/StrideDoorSiegelFree.lean:792 | characters | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.Entropy.Chowla.hreduce_holds_final_aff_of_standoff` | Salt/MR/StrideDoorSiegelFree.lean:1279 | characters | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.Entropy.Chowla.log_chowla_aff_of_door_at_regime_uncapped_of_standoff` | Salt/MR/StrideDoorSiegelFree.lean:1318 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` |
+| `Salt.MR.s4ArrowUncapped_holds_of_standoff` | Salt/MR/StrideDoorSiegelFree.lean:1511 | characters | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.MR.strideSupplyAllStridesW_holds_of_standoff` | Salt/MR/StrideDoorSiegelFree.lean:1526 | characters | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.MR.twinLogWeight_support_infinite_all_P_of_standoff` | Salt/MR/StrideDoorSiegelFree.lean:1542 | characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.MR.log_chowla_aff_of_door_crowned` | Salt/MR/StrideEntropyReceipt.lean:36 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` |
 | `Salt.MR.log_chowla_aff_of_door_crowned_unslotted` | Salt/MR/StrideEntropyReceipt.lean:74 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` |
+| `Salt.Entropy.Chowla.log_chowla_aff_of_door_K_of_standoff` | Salt/MR/StrideG12bSiegelFree.lean:43 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` |
+| `Salt.Entropy.Chowla.log_chowla_aff_of_door_g12b_of_standoff` | Salt/MR/StrideG12bSiegelFree.lean:270 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` |
+| `Salt.Entropy.Chowla.log_chowla_aff_of_door_unslotted_g12b_of_standoff` | Salt/MR/StrideG12bSiegelFree.lean:318 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` |
+| `Salt.MR.flat_v7_generic_h_g12b_of_standoff` | Salt/MR/StrideG12bSiegelFree.lean:362 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.FlatKswinFormHG_g12b` |
+| `Salt.MR.flat_kswin_generic_h_g12b_of_standoff` | Salt/MR/StrideG12bSiegelFree.lean:452 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedLH_winU`, `Salt.MR.FlatConditionalFormHG_g12b` |
+| `Salt.MR.flat_chain_generic_h_g12b_of_standoff` | Salt/MR/StrideG12bSiegelFree.lean:558 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.NearRatTight`, `Salt.MR.FlatHeadFormHG_g12b` |
+| `Salt.MR.mrtUniformityXiL2Set_holds_flat_floor_g12b_of_standoff` | Salt/MR/StrideG12bSiegelFree.lean:585 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.NearRatTight`, `Salt.Entropy.Chowla.XCeilRiderStrict` |
+| `Salt.MR.mrtUniformityXiL2AffSet_holds_flat_floor_g12b_of_standoff` | Salt/MR/StrideG12bSiegelFree.lean:639 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.XCeilRiderStrict` |
+| `Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride_g12b_of_standoff` | Salt/MR/StrideG12bSiegelFree.lean:680 | characters | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.MR.log_chowla_aff_of_door_crowned_unslotted_g12b_of_standoff` | Salt/MR/StrideG12bSiegelFree.lean:805 | characters | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.MR.zRough_oddOmega_logMass_class_of_standoff` | Salt/MR/StrideG12bSiegelFree.lean:825 | characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.MR.xceilRider_mul_of_strict` | Salt/MR/StridePairReceipt.lean:173 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict` |
 | `Salt.MR.chowlaRegimeFlat_exists_param_head_xceil_mul_b9` | Salt/MR/StridePairReceipt.lean:457 | characters | `Salt.Entropy.Chowla.XCeilRider` |
 | `Salt.MR.nearRatTight_of_bigXiAffArcTight` | Salt/MR/StridePairReceipt.lean:541 | characters | `Salt.MR.BigXiArcTight` |
@@ -8983,6 +9008,19 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.logChowla2_ineffective_v7_of_ksarm` ·free-rider | Salt/MR/V7Ks.lean:521 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict` |
 | `Salt.MR.s16_baseScaleCap96_LH_of_end` | Salt/MR/V7RatedH.lean:256 | characters | `Salt.MR.S16BaseScaleCapEnd_LH_gk` |
 | `Salt.MR.cofkL_socket_floors_h_b9` | Salt/MR/V7RatedH.lean:332 | characters | `Salt.MR.SocketBaseLH` |
+| `Salt.MR.s16_bandLaneWinLH_holdsU_of_standoff` | Salt/MR/V7RatedHSiegelFree.lean:46 | characters | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.Entropy.Chowla.hbudget_holds_h_bounded_of_standoff` | Salt/MR/V7RatedHSiegelFree.lean:87 | characters | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.Entropy.Chowla.hreduce_holds_final_h_bounded_of_standoff` | Salt/MR/V7RatedHSiegelFree.lean:115 | characters | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.MR.flat_head_uniform_xceil_h_of_standoff` | Salt/MR/V7RatedHSiegelFree.lean:150 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.XCeilRider`, `Salt.Entropy.Chowla.MRTUniformityXiL2H` |
+| `Salt.MR.m4_second_road_L2_H_gk_flatRoot_L_exit_uniform_xceil_khoist_of_standoff` | Salt/MR/V7RatedHSiegelFree.lean:310 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.XCeilRider`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.M4ChiSummedFreeRowH_L_gk` |
+| `Salt.MR.flat_capstone_uniform_win_xceil_kwide_khoist_h_of_standoff` | Salt/MR/V7RatedHSiegelFree.lean:375 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedLH_winU`, `Salt.Entropy.Chowla.XCeilRider`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.m4SmallGradeFits`, `Salt.MR.DoorBaseFrame`, `Salt.MR.GRowsZeroGate'''_L_gk`, `Salt.MR.DoorBandBase_L_gk`, `Salt.MR.DoorArithFrameRho_L` |
+| `Salt.MR.flat_conditional_uniform_win_xceil_kwide_khoist_h_of_standoff` | Salt/MR/V7RatedHSiegelFree.lean:600 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedLH_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S15Sel''_L_gk`, `Salt.MR.S15CrossingBound_LH_gk` |
+| `Salt.MR.m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_b9_of_standoff` | Salt/MR/V7RatedHSiegelFree.lean:763 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
+| `Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_b9_of_standoff` | Salt/MR/V7RatedHSiegelFree.lean:833 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk`, `Salt.MR.DoorCapBasePerBlock_L_gk`, `Salt.MR.SocketBaseLH`, `Salt.MR.TannGate` |
+| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_b9_of_standoff` | Salt/MR/V7RatedHSiegelFree.lean:891 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.S16BaseScaleCap96_LH_gk` |
+| `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_kswin_h_of_standoff` | Salt/MR/V7RatedHSiegelFree.lean:935 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.MR.S16BandLaneCBoundedLH_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S16CofactorSupply_LH_gk`, `Salt.MR.S16BaseScaleCap96_LH_gk` |
+| `Salt.MR.logChowla2_v7_rated_h_of_standoff` | Salt/MR/V7RatedHSiegelFree.lean:1033 | characters | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.MR.flatDoorAllGradesW_holds_of_standoff` | Salt/MR/V7RatedHSiegelFree.lean:1132 | characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.MR.flat_head_uniform_xceil_of_standoff` | Salt/MR/V7SiegelFree.lean:65 | characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.XCeilRider`, `Salt.Entropy.Chowla.MRTUniformityXiL2` |
 | `Salt.MR.flat_socket_uniform_xceil_of_standoff` | Salt/MR/V7SiegelFree.lean:175 | sieves, characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.XCeilRider` |
 | `Salt.MR.flat_doorL2_uniform_xceil_khoist_of_standoff` | Salt/MR/V7SiegelFree.lean:235 | sieves, characters | `Salt.SW.NoSiegelZerosAt`, `Salt.Entropy.Chowla.XCeilRider`, `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.M4SievedDoorSq_L_gk` |
@@ -9828,5 +9866,5 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | name | file:line | objects |
 |---|---|---|
 | `Salt.Entropy.Chowla.spine_False_core_xi_sq_flat_h_export` | (audited at) Salt/Entropy/All.lean:1202 | entropy |
-| `Real.log_natCast_nonneg` | (audited at) Salt/MR/All.lean:1761 | characters |
+| `Real.log_natCast_nonneg` | (audited at) Salt/MR/All.lean:1764 | characters |
 
