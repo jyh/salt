@@ -1,7 +1,7 @@
 # O114 DECLARED-OPEN registry: the hypothesis bundles with no inhabitant in this repository, of two
 # kinds: those whose truth IS the open question (RH, GRH, a conjectured door), which can have none,
 # and published theorems whose proof is not formalized here (the source names the paper and the
-# theorem; a row leaves when a proof lands, as STALE below). A row here stands in for an inhabitant in the
+# theorem; a row leaves when a proof lands, see below). A row here stands in for an inhabitant in the
 # vacuity gate's Tier A (scripts/vacuity_census.py). Each row is READ BY REVIEW: the gate checks only
 # that the bundle is used as a hypothesis and that the row has a source and a non-degeneracy note.
 #   bundle          the full Lean name
@@ -9,7 +9,7 @@
 #   source          where the statement comes from (a paper, a conjecture's standard form, a design note)
 #   nondegeneracy   why the family is not empty in disguise: a weaker parameter where it IS a theorem
 #                   (name it), or a known consequence it implies
-# A row whose bundle gains an inhabitant, or stops being used, is reported STALE: delete it.
+# A row whose bundle gains an inhabitant, or stops being used, is RED (RED L): delete it.
 bundle	kind	source	nondegeneracy
 Salt.TwinBar.TwinTypeII	OPEN	The Hardy-Littlewood twin-prime conjecture (1923) as an asymptotic, log-weighted on the window [x/2, x-2] (Salt/TwinBar/TwinDoor.lean): for every eps > 0, eventually |p1PrimeSum x 1 - twinC2 * x / log x| <= eps * x / log x. No error term is asked. With P = 1 the keep weight is n prime, so p1PrimeSum x 1 sums log p over twin pairs p, p+2 there. The conjecture's main term on the window, 2 * twinC2 * (the integral of dt / log t over [x/2, x]), exceeds twinC2 * x / log x by twinC2 * (1 - log 2) * x / (log x)^2 to first order, which is o(x / log x), so the statement is the same with either main term.	Open; believed TRUE (it is the conjecture's asymptotic, with no saving). It implies TwinPrimeConjecture in the kernel (Salt.TwinBar.twinB_min_implies_twins), through Salt.TwinBar.twinTypeII_eventually_pos at eps = twinC2 / 2, and twinC2 > 0 (Salt.TwinBar.twinC2_pos), so the main term is not zero. Until 2026-12-02 the definition asked a saving (log x)^(-A) at every A > 0, believed FALSE at every A > 2 (docs/blueprints/flags.md, the TWIN DOOR entry).
 Salt.TwinBar.TwinB_min	OPEN	Defined as TwinTypeII (Salt/TwinBar/TwinDoor.lean).	The same statement as TwinTypeII (the conjecture's asymptotic, believed TRUE); see that row.
