@@ -26,7 +26,7 @@ every `K`.
   `s16BandLaneCBoundedL_win_holds`, `s16BandLaneCBoundedLH_win_holds`: the four riders.
 
 `CaseASocket2` is the one page that `USetGradedPrice` carries as a socket. `caseASocket2_discharged`
-proves it from `ShortIntervalDatum Cb`, and `exists_shortIntervalDatum` proves that datum:
+proves it from `ShortIntervalDatum Cb`, and `shortIntervalDatum_of_le` proves that datum:
 `exists_caseASocket2` is the two together. The gates on the block data stay in the statement.
 -/
 
@@ -97,10 +97,18 @@ theorem s16BandLaneCBoundedLH_win_holds (h K : ℕ) {Awin : ℝ} (hAwin : 93.75 
   obtain ⟨x₀, Cband, hC0, hw, hbody⟩ := s16BandLaneCBoundedLH_winU_holds h hAwin
   exact ⟨x₀, Cband, hC0, hw, hbody K⟩
 
+/-- Three of the riders USED at the floor of the window, `Awin = 93.75`, with `K = 0` and `h = 1`.
+The use shows that `93.75 ≤ Awin` can be met, and nothing more. -/
+theorem s16_bandWindows_at_floor :
+    S16BandLaneCBoundedL_winU 93.75 ∧ S16BandLaneCBoundedL_win 93.75 0 ∧
+      S16BandLaneCBoundedLH_win 1 93.75 0 :=
+  ⟨s16BandLaneCBoundedL_winU_holds le_rfl, s16BandLaneCBoundedL_win_holds 0 le_rfl,
+    s16BandLaneCBoundedLH_win_holds 1 0 le_rfl⟩
+
 /-! ## The case-A socket -/
 
 /-- **The case-A socket at the proved datum** (`exists_caseASocket2`): `caseASocket2_discharged`
-at the constant of `exists_shortIntervalDatum`, with the datum kept in the statement. What is left
+at the constant `250` (`shortIntervalDatum_of_le`), with the datum in the statement. What is left
 is what that theorem asks for: `‖g p‖ ≤ 1` at the primes, the gates on `c`, on `k₀` and `M`, and
 the sign of the floor value. -/
 theorem exists_caseASocket2 :
@@ -111,10 +119,11 @@ theorem exists_caseASocket2 :
         X₀ ≤ (k₀ : ℝ) → pin2Gate ≤ (k₀ : ℝ) → k₀ ≤ M → (M : ℝ) ≤ 2 * (k₀ : ℝ) →
         0 ≤ cofactorMfl X θ (k₀ : ℝ) →
         CaseASocket2 g P Q c Cb X θ k₀ M t := by
-  obtain ⟨Cb, hCb0, hCb⟩ := exists_shortIntervalDatum
+  have hCb0 : (0 : ℝ) ≤ 250 := by norm_num
+  have hCb : ShortIntervalDatum 250 := shortIntervalDatum_of_le le_rfl
   obtain ⟨X₀, hX₀, h⟩ := caseASocket2_discharged
-  exact ⟨Cb, X₀, hCb0, hCb, hX₀, fun g hg P Q c X θ k₀ M t hc hce hc1 =>
-    h g hg P Q c Cb X θ k₀ M t hc hce hc1 hCb0 hCb⟩
+  exact ⟨250, X₀, hCb0, hCb, hX₀, fun g hg P Q c X θ k₀ M t hc hce hc1 =>
+    h g hg P Q c 250 X θ k₀ M t hc hce hc1 hCb0 hCb⟩
 
 end Salt.MR
 
@@ -122,4 +131,5 @@ open Salt.Tactic in
 #audit_axioms Salt.MR.s16BandLaneCBoundedL_uniform_at_socket
   Salt.MR.s16BandLaneCBoundedL_winU_holds Salt.MR.s16BandLaneCBoundedLH_winU_holds
   Salt.MR.s16BandLaneCBoundedL_win_holds Salt.MR.s16BandLaneCBoundedLH_win_holds
+  Salt.MR.s16_bandWindows_at_floor
   Salt.MR.exists_caseASocket2
