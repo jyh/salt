@@ -76,8 +76,48 @@ theorem m4RowMeanSqLam_trivial_witness (R : ChowlaRegime) (k : ℕ) :
   exact meanSq_shortSum_le_four (norm_doorCoeffPhase_le_one norm_lamCoeff_le_one α)
     _ (Nat.cast_nonneg _) H
 
+/-! ## §3 — each witness used at a point (the vacuity gate's Tier B)
+
+Each of the four is used at every regime, at `H = H₋`. The uses show that the hypotheses of each
+hold together there, and nothing more. -/
+
+/-- `1 ≤ arcDen 12 H₋`, at the cast that the modulus gate has at `q = 1`. -/
+theorem one_cast_le_arcDen_b44 (R : ChowlaRegime) : ((1 : ℕ) : ℝ) ≤ arcDen 12 R.Hlo := by
+  rw [Nat.cast_one]
+  exact one_le_arcDen_of_regime (R := R) le_rfl
+
+/-- `m4ChiFreeRowMeanSqAZ_trivial_witness` USED at `L = H₋`, `q = 1`, `j = 0`, `A = 1`, `s = 0`. -/
+theorem m4ChiFreeRowMeanSqAZ_trivial_witness_at (Ad zd : ℕ) (R : ChowlaRegime) (M : ℕ) :
+    type_of% (m4ChiFreeRowMeanSqAZ_trivial_witness Ad zd R M R.Hlo le_rfl R.hHlohi R.Hlo le_rfl 1
+      one_pos (one_cast_le_arcDen_b44 R) 1 0 (Nat.zero_le _) 1 one_pos 0 (Nat.zero_le _)) :=
+  m4ChiFreeRowMeanSqAZ_trivial_witness Ad zd R M R.Hlo le_rfl R.hHlohi R.Hlo le_rfl 1
+    one_pos (one_cast_le_arcDen_b44 R) 1 0 (Nat.zero_le _) 1 one_pos 0 (Nat.zero_le _)
+
+/-- `m4RowMeanSq_L_trivial_witness` USED at the depth `k = 1`, at `α = 0` and `i = 0`. -/
+theorem m4RowMeanSq_L_trivial_witness_at (R : ChowlaRegime) (M : ℕ) :
+    type_of% (m4RowMeanSq_L_trivial_witness R M 1 R.Hlo le_rfl R.hHlohi 0
+      (nearRatTight_zero (one_le_arcDen_of_regime (R := R) le_rfl)) 0 one_pos) :=
+  m4RowMeanSq_L_trivial_witness R M 1 R.Hlo le_rfl R.hHlohi 0
+    (nearRatTight_zero (one_le_arcDen_of_regime (R := R) le_rfl)) 0 one_pos
+
+/-- `m4RowMeanSq_L_gk_trivial_witness` USED at the same point, at every lever. -/
+theorem m4RowMeanSq_L_gk_trivial_witness_at (K : ℕ) (R : ChowlaRegime) (M : ℕ) :
+    type_of% (m4RowMeanSq_L_gk_trivial_witness K R M 1 R.Hlo le_rfl R.hHlohi 0
+      (nearRatTight_zero (one_le_arcDen_of_regime (R := R) le_rfl)) 0 one_pos) :=
+  m4RowMeanSq_L_gk_trivial_witness K R M 1 R.Hlo le_rfl R.hHlohi 0
+    (nearRatTight_zero (one_le_arcDen_of_regime (R := R) le_rfl)) 0 one_pos
+
+/-- `m4RowMeanSqLam_trivial_witness` USED at the same point. -/
+theorem m4RowMeanSqLam_trivial_witness_at (R : ChowlaRegime) :
+    type_of% (m4RowMeanSqLam_trivial_witness R 1 R.Hlo le_rfl R.hHlohi 0
+      (nearRatTight_zero (one_le_arcDen_of_regime (R := R) le_rfl)) 0 one_pos) :=
+  m4RowMeanSqLam_trivial_witness R 1 R.Hlo le_rfl R.hHlohi 0
+    (nearRatTight_zero (one_le_arcDen_of_regime (R := R) le_rfl)) 0 one_pos
+
 end Salt.MR
 
-#audit_axioms Salt.MR.m4ChiFreeRowMeanSqAZ_trivial_witness
+#audit_axioms Salt.MR.one_cast_le_arcDen_b44 Salt.MR.m4ChiFreeRowMeanSqAZ_trivial_witness_at
+  Salt.MR.m4RowMeanSq_L_trivial_witness_at Salt.MR.m4RowMeanSq_L_gk_trivial_witness_at
+  Salt.MR.m4RowMeanSqLam_trivial_witness_at Salt.MR.m4ChiFreeRowMeanSqAZ_trivial_witness
   Salt.MR.m4RowMeanSq_L_trivial_witness Salt.MR.m4RowMeanSq_L_gk_trivial_witness
   Salt.MR.m4RowMeanSqLam_trivial_witness

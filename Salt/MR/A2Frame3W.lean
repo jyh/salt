@@ -179,11 +179,28 @@ theorem a2Frame3_w474_witness :
     (fun n hn => winCut_supp w474Xd _ hn)
     _ hMtail0 le_rfl le_rfl
 
-/-- `A2Frame3.box_at` USED at this witness, at the top height `Tann = X`: its hypotheses hold
-together at the w474 point. The use shows that, and nothing more (row 534's side list). -/
+/-- The lowest block index is in the grid when `P ≤ Q`. -/
+private theorem a2f3w_bottom_mem {H : ℝ} {P Q : ℕ} (hH : 0 ≤ H) (hPQ : P ≤ Q) :
+    ⌊H * Real.log (P : ℝ)⌋₊ ∈ ramI H P Q := by
+  rw [ramI, Finset.mem_Icc]
+  refine ⟨le_rfl, Nat.floor_le_floor (mul_le_mul_of_nonneg_left ?_ hH)⟩
+  rcases Nat.eq_zero_or_pos P with h | h
+  · rw [h, Nat.cast_zero, Real.log_zero]
+    exact Real.log_natCast_nonneg Q
+  · exact Real.log_le_log (by exact_mod_cast h) (by exact_mod_cast hPQ)
+
+/-- `0 ≤ H₈₃` at the scale. -/
+private theorem a2f3w_H83_nonneg : 0 ≤ H83 wX theta293 := by
+  rw [H83]
+  exact Real.rpow_nonneg a2f3w_ℓpos.le _
+
+/-- `A2Frame3.box_at` USED at this witness, at the top height `Tann = X`, at the lowest block and
+`t = 0`: its hypotheses hold together at the w474 point. The use shows that, and nothing more. -/
 theorem a2Frame3_box_at_w474 :
-    type_of% (A2Frame3.box_at a2Frame3_w474_witness (Tann := wX) le_rfl) :=
-  A2Frame3.box_at a2Frame3_w474_witness (Tann := wX) le_rfl
+    type_of% (A2Frame3.box_at a2Frame3_w474_witness (Tann := wX) le_rfl _
+      (a2f3w_bottom_mem a2f3w_H83_nonneg w474_c22) 0 (by rw [abs_zero]; exact a2f3w_Xpos.le)) :=
+  A2Frame3.box_at a2Frame3_w474_witness (Tann := wX) le_rfl _
+    (a2f3w_bottom_mem a2f3w_H83_nonneg w474_c22) 0 (by rw [abs_zero]; exact a2f3w_Xpos.le)
 
 end Salt.MR
 

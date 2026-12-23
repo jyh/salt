@@ -12,6 +12,7 @@ import Salt.MR.M4LadderLinear
 import Salt.MR.M4BridgePhase
 import Salt.MR.M4CoprimeSupply
 import Salt.MR.S16FlatTerminalLinearH
+import Salt.MR.TierSSocket
 import Salt.Entropy.Chowla.Diverge
 
 /-!
@@ -150,6 +151,19 @@ theorem m4ChiSummedFreeRowAZ_trivial_witness (Ad zd : ℕ) (R : ChowlaRegime) (M
   have hφq : (q.totient : ℝ) ≤ (q : ℝ) := by exact_mod_cast Nat.totient_le q
   linarith
 
+/-- `m4ChiSummedFreeRowAZ_trivial_witness` USED at every regime, at `H = L = H₋`, `q = 1`, `j = 0`,
+`A = 2x` and `s = 0` (the vacuity gate's Tier B): its gates hold together there, by the three facts
+of `TierSSocket` about `A = 2x`. The use shows that, and nothing more. -/
+theorem m4ChiSummedFreeRowAZ_trivial_witness_at (Ad zd : ℕ) (R : ChowlaRegime) (M : ℕ) :
+    ∑ χ : DirichletCharacter ℂ 1, chiFreeRowSqAZ Ad zd χ M 0 (2 * R.x + 0)
+      ≤ 4 * arcDen 12 R.Hlo := by
+  have hx : 0 < 2 * R.x := Nat.mul_pos two_pos (lt_of_lt_of_le two_pos R.hx)
+  have hD : (1 : ℝ) ≤ arcDen 12 R.Hlo := one_le_arcDen_of_regime (R := R) le_rfl
+  exact m4ChiSummedFreeRowAZ_trivial_witness Ad zd R M R.Hlo le_rfl R.hHlohi R.Hlo le_rfl 1 one_pos
+    (by rw [Nat.cast_one]; exact hD) 0 (Nat.zero_le _) (2 * R.x) hx (by rw [pow_zero]; exact hx)
+    (tierS_sqrt_le_twice_x R.hHlohi) (tierS_window_of_one_le hD) (by push_cast; exact le_rfl) 0
+    (Nat.zero_le _)
+
 /-! ## §3 — the χ-summed BIG rows -/
 
 /-- **Witness.** `M4ChiSummedFreeRowBig` at the trivial grade: the landed
@@ -235,7 +249,7 @@ end Salt.MR
 #audit_axioms Salt.MR.le_qsq_grade_b42 Salt.MR.m4BlockMeanSqSupQ_trivial_witness
   Salt.MR.m4BlockMeanSqSupQ_gk_trivial_witness
   Salt.MR.meanSq_shortSum_le_four_b42 Salt.MR.chiFreeRowSqAZ_le_four_b42
-  Salt.MR.m4ChiSummedFreeRowAZ_trivial_witness
+  Salt.MR.m4ChiSummedFreeRowAZ_trivial_witness Salt.MR.m4ChiSummedFreeRowAZ_trivial_witness_at
   Salt.MR.m4ChiSummedFreeRowBig_trivial_witness Salt.MR.m4ChiSummedFreeRowBig_gk_trivial_witness
   Salt.MR.m4ChiSummedFreeRowBigH_L_gk_trivial_witness
   Salt.MR.sievedDoorSqSup_le_b42 Salt.MR.m4SievedDoorSqSup_L_trivial_witness

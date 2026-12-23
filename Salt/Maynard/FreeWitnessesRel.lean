@@ -212,6 +212,12 @@ theorem W_one_eq_one_free (c : TupleChoice) : @W (oneAtZeroFree c) 1 = 1 := by
   rw [W, hD]
   decide
 
+/-- `disc_multiplier_vanishes_free` USED at the tuple choice `oneAtZeroFree c` and
+`K₀ = N = R = 1`: its hypothesis `W 1 = 1` holds there (`W_one_eq_one_free`). -/
+theorem disc_multiplier_vanishes_free_at (c : TupleChoice) :
+    type_of% (@disc_multiplier_vanishes_free (oneAtZeroFree c) (W_one_eq_one_free c) 1 1 1 0) :=
+  @disc_multiplier_vanishes_free (oneAtZeroFree c) (W_one_eq_one_free c) 1 1 1 0
+
 end Salt.Maynard
 
 /-! ## Axiom audit (the build is the receipt) -/
@@ -219,3 +225,4 @@ end Salt.Maynard
 #audit_axioms Salt.Maynard.lemma53_rel_isFree Salt.Maynard.s2main_lower_isFree
   Salt.Maynard.lam_abs_le_sharp_isFree
   Salt.Maynard.disc_multiplier_vanishes_free Salt.Maynard.W_one_eq_one_free
+  Salt.Maynard.disc_multiplier_vanishes_free_at
