@@ -11,6 +11,12 @@ name: Reach census
 #     red-first check, kept. A dispatch runs ONE walk (planted iff `drop_by_design`).
 # Red on an owed row (parse rc 1) or on a run that is not clean (rc 2). It is not a required
 # check and blocks no merge. Not on workflow_run: one walk a night, not one per merge.
+# OWED BY NAME (2026-12-23): `OWED_BY_NAME` in the script lists REACHES rows whose twin is owed, each
+# with a date, an owner and a reason. `parse` prints a listed row with its date and does not count it
+# as owed through that day (the UTC day of the run); from the next day the row is red again, and a
+# name that is not listed is red as before. The walk and `gen` do not read the list, so the advisory
+# rule below stands as written; an edit of the list changes a verdict and not `gen`, and its check is
+# the run on that pull request and main's next run.
 # The build cache is RESTORED from main's Lean job and never saved here.
 # TIMEOUT: 300 min on every run. A pull request that edits low modules misses most of main's
 # prefix cache and rebuilds the corpus inside this job (measured 10-27: #544's imports took 146 min
