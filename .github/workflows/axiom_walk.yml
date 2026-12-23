@@ -42,9 +42,12 @@ jobs:
           restore-keys: |
             salt-lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
       # Builds what the restored files do not cover, so that every tracked file under Salt/ has a compiled file of this commit.
+      # `use-github-cache: false`: left on, the action saves the whole .lake as a cache of its own after the build (3.4 GB under the
+      # pull request's ref on this workflow's first run), and this report needs none.
       - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: true
+          use-github-cache: false
       - name: The walk on planted faults
         run: |
           set -eo pipefail
