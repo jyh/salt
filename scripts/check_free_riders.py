@@ -20,15 +20,15 @@ for a constant v bound by an `∃`:
          Door R δ → P`: at a fixed R the door may fail for small δ, and then a small δ₀ satisfies the statement.
   HIDDEN read only when the statement is neither of the two above, and only for a v whose written type is ℝ, ℕ, ℤ, ℚ or
          NNReal: an antecedent H bounds v where no plain relation of the statement shows it. H is opened: past its own `∀` and
-         `→`, into each conjunct, and into the fields of a `structure … : Prop` or the body of a `def … : Prop` of this
+         `→`, into each conjunct, and into the fields of a `structure … : Prop` (or `class`) or the body of a `def … : Prop` (or `abbrev`) of this
          tree, three levels deep, with the arguments put in for the parameters. The hidden bound is a relation found
          there with v on one side only, that is no sign condition: `∃ x₀, (∀ b, Base b → Gate x₀ b) → P`, where `Gate`
          has a field `x₀ ≤ b`. An equation with v on one side only is read as well, also when H itself is one (`c = v`),
-         and so is `v ≠ E` for an E that is not 0.
+         and so is `v ≠ E` for an E that is not 0. An equation is dropped only where v is held on both sides, a `≠` where on either.
          H may name no variable bound by a `∀` after v, and no constant bound after v with a `∀` between (the ORDER
          rule's condition).
          When v stands inside the call of a function (`dist f (twist v) ≤ c`, a cap at a chosen centre), a bound on v
-         itself says nothing of the cap: here only a bound on a call of that function at v, written beside H, takes v out
+         itself says nothing of the cap: here only a bound whose outermost function at v is the cap's own (`dist`), shown beside H, takes v out
          (`∀ u, dist f (twist v) ≤ dist f (twist u)`: v is a minimiser). A plain relation is read for this case too.
   A bound on v in the rider's own direction, written as a conjunct beside it (`1/4 ≤ v` beside `E ≤ v`), takes v out
   of every shape, but for the centre case above. A relation is read as `large side - small side ≥ 0`: it bounds v from
@@ -50,7 +50,7 @@ THE BASELINE  scripts/free_riders_baseline.tsv, one rider-shaped statement per l
     unread    rider-shaped, not yet read by a reader. Not a verdict either way;
     ordinary  read by a reader: that constant alone does not satisfy the statement. The line above reads
               `# read: <why>`.
-  The file is the census of main at its birth. It shrinks when a statement is re-stated or deleted.
+  The file is the census of main at its birth (2026-12-21), and of the shape `hidden` when that was added. It shrinks when a statement is re-stated or deleted.
 
 REFUSALS (each printed with its class; exit 1):
   NEW-RIDER-SHAPED  a rider-shaped statement with no baseline line. Export the bound the rider asks for (a conjunct
@@ -69,7 +69,7 @@ DECLARED LIMITS (printed beside every verdict):
   * Not seen either: a function type behind an `abbrev`, a relation that needs a `let` written in the statement, a
     definition whose last argument stands in its type (`def G (x : ℕ) : ℕ → Prop`), and an ORDER shape whose conclusion
     names w to no purpose (`P ∧ δ = δ`). Each was planted and passed; none of the four hides a statement of Salt/ at
-    b721c53e (a search by another author, 20,410 theorems).
+    b721c53e (a search by another author over its 20,410 theorems and lemmas that are not private).
   * An antecedent that is neither a plain relation nor a HIDDEN bound is not seen, whatever it names: a predicate of a
     chosen structure (`Door R → P`, `(∀ H, R.Hlo ≤ H → …) → P`), a membership (`K ∈ Set.Ici 2`).
   * Definitions are matched by last name and number of explicit arguments; two of one name are both read.
@@ -81,7 +81,7 @@ DECLARED LIMITS (printed beside every verdict):
     does not open may hold v (a named predicate, a `∀`). Such a statement is listed `ordinary`, with
     the reason. THIS GATE kernel-checks no class: it reads that the `# kernel:` lemma is there and names the statement,
     and the lemma's own build checks the rest.
-  * A baselined statement edited into another rider-shaped statement of the same shape keeps its line.
+  * A baselined statement edited into another rider-shaped statement of the same shape keeps its line. `hidden` is said only where the statement has no other shape: a hidden bound beside a rider, on whatever constant, is not told. An equation as the antecedent is not read where v is held on both sides, nor a `≠` where on either, though a value inside the bounds may do (`1 / 2 ≤ K ∧ (K ≠ 1 → P)`). For a centre, a bound on the cap's own function at v counts at whatever other argument (`dist f (twist v) 1 ≤ 9` beside a cap at X), and so does one under a `∀` with a premise of its own. An ORDER threshold is read only as `δ₀` or a multiple of it: `δ ≤ min δ₀ 1` and `δ ∈ Set.Ioc 0 δ₀` are not. A bound is read through `Real.exp`, `Real.log`, `Real.sqrt` and a cast as written: one written through `|·|`, `⌈·⌉`, `v * v`, `2 ^ v`, `√` or an opened `log` is not read as a bound on v, and such a statement is listed though it exports one.
 
 Exit: 0 clean, 1 findings, 2 usage or an input that cannot be read.
 Usage: check_free_riders.py [--root DIR] [--list] [--explain] [--self-test]
@@ -722,11 +722,11 @@ def load_baseline(root, kernels=True):
 
 LIMITS = [
     "  LIMITS: text, not elaboration (check_free_constants.py's reading limits hold); a bound under a disjunction, a negation",
-    "    or an iff is not seen, nor a hidden one under an `∃`, in a parent structure, in mathlib's definitions or past three",
-    "    levels; an antecedent on a chosen structure that is no plain relation (`Door R`, `∀ H, R.Hlo ≤ H → …`) and a",
+    "    or an iff is not seen, nor a hidden one under an `∃`, in a parent structure, in mathlib's definitions, in one written by cases, in dot notation or past three",
+    "    levels; a hidden bound is read only for a constant whose number type is written, and told only where the statement has no other shape; definitions are matched by last name and number of arguments; an antecedent that is no plain relation and no hidden bound (`Door R`, `∀ H, R.Hlo ≤ H → …`, `∀ n, 2 ≤ f n`) and a",
     "    membership (`K ∈ S`) are not seen, and that is the largest unseen class; a function type behind an `abbrev`, a",
-    "    `let`, a definition of type `ℕ → Prop` and a conclusion that names the ORDER variable idly are not seen; any written",
-    "    bound on the constant in the rider's direction, or on a partner that bounds it there, however weak, takes it out (a factor without the constant is taken positive); the shape is not a verdict, and this gate kernel-checks no",
+    "    `let`, a definition of type `ℕ → Prop` and a conclusion that names the ORDER variable idly are not seen; an ORDER threshold is read only as `δ₀` or a multiple of it; any written",
+    "    bound on the constant in the rider's direction, or on a partner that bounds it there, however weak, takes it out (a factor without the constant is taken positive), but one written through `|·|`, `⌈·⌉`, a product or power of the constant, `√` or an opened `log` is not read; an equation as antecedent is not read where the constant is held on both sides, nor a `≠` where on either; for a centre a bound on the same function at another argument, or under a `∀` with its own premise, counts; the shape is not a verdict, and this gate kernel-checks no",
     "    class (it reads that a `# kernel:` lemma is there and names the statement); a baselined statement edited into another of the same shape keeps its line.",
 ]
 

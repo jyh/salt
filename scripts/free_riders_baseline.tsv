@@ -1,4 +1,4 @@
-# Rider-shaped statements at the census of 2026-12-21 (main 26b5458c): path::name, shape, class.
+# Rider-shaped statements at the census of 2026-12-21 (main 26b5458c), and those of the shape `hidden` when it was added: path::name, shape, class.
 # See scripts/check_free_riders.py for the shapes, the classes and the limits. `unread` is not a verdict. The file
 # shrinks when a statement is re-stated or deleted; a new line needs a class.
 # kernel: Salt/MR/DoorOrderWitnesses.lean::cert_log_chowla_door_only_isFree
