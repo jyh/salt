@@ -59,9 +59,9 @@ authoritative brief; read it whole). The headlines for the sitting:
 
 ### jacobian-verify — PUBLIC (github.com/jyh/jacobian-verify + mathlib PR #42116)
 
-PR state this morning: OPEN; JYH's own-words reply to felixpernegger's
+PR state this morning: OPEN; JYH's own-words reply to a reviewer's
 duplication challenge posted last night (the graceful close-offer included).
-**ocfnash (maintainer) engaged constructively**: an inline suggestion to
+**A maintainer engaged constructively**: an inline suggestion to
 merge master and use the new `eval_det` tactic — the PR is being reviewed on
 its merits. The maestro has an experiment aloft preparing (NOT pushing) the
 merge + tactic test; results to JYH for the decision and the own-words
@@ -281,9 +281,9 @@ the scoper prices what the landed Halász corpus supplies of GS Thm 4/
 Cor 3.
 
 **Item 5 — #42116: RULED and EXECUTED.** Master pulled into the branch +
-ocfnash's suggestion PUSHED (f023d30 → a505176 on jyh/mathlib4:
+the maintainer's suggestion PUSHED (f023d30 → a505176 on jyh/mathlib4:
 keller-jacobian; the PR updates itself; CI re-runs). JYH posts the reply
-in own words (facts sheet in decision 5 above). The Felix posture: the
+in own words (facts sheet in decision 5 above). The posture: the
 close-offer stands exactly where it is — neither withdrawn nor repeated;
 the maintainers own the homes question. Both executor judgment calls
 KEPT (the corrected docstring; the honest direct import).
@@ -403,6 +403,6 @@ the first letter to Stubb + the Arc-3 founding doc → the commons; the
 seat mirror synced; then the ratified salt dispatches fire (S8 design
 block scopers ×2, odd-χ FE, the Goldfeld/Siegel-recon scoper, the
 Lemma-4/GS inventory scoper). JYH: jas→math-acct swap now; the reply to
-ocfnash; the jason cloud bridge ~5pm.
+the maintainer; the jason cloud bridge ~5pm.
 
 *Note, 2026-10-26: this is a dated working record. Its priority statements ("first …", "never formalized …") are as of its date; the survey-dated forms are in `docs/RESULTS.md` and the priority surveys (`docs/priority-survey-2026-08-11.md`, `docs/priority-survey-2026-08-17-delta.md`), and several of those rows have since fallen (the delta's rows 7–9; the 2026-10-11 note at the head of the 08-11 survey).*
