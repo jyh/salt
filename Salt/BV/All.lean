@@ -35,8 +35,8 @@ into `Salt.lean` from the first commit so the bare `lake build` covers the track
 `∃ C, ∀ N, ∃ p q, N < p ∧ N < q ∧ p ≠ q ∧ p.Prime ∧ q.Prime ∧ |q − p| ≤ C` —
 from the one hypothesis `SiegelWalfisz` (proved since: `Salt.SW.siegelWalfisz_holds`), no `sorry`;
 the first Bombieri–Vinogradov chain consumed by a downstream theorem, in any public artifact as
-of 2026-08-11 (priority survey row 2). The chain: `psi_BV_of_siegelWalfisz'` (ψ-form BV) →
-`psiToPiTransfer_holds` (the Abel ψ→π bridge) →
+of 2026-08-11 (priority survey row 2). The chain: `psi_BV_of_siegelWalfisz'` (ψ-form BV, for
+each fixed `y ≤ x`) → `psiToPiTransfer_holds` (the Abel ψ→π bridge) →
 `hasLevel_half_of_siegelWalfisz : HasLevel (1/2)` → the landed Rung-4b consumer
 `Salt.Maynard.bounded_gaps_from_level`. Also en route (no priority claim): Pólya–Vinogradov
 (`polya_vinogradov`), the maximal and bilinear large sieves (`char_LS_max`,

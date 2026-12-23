@@ -20,8 +20,6 @@ Salt/Entropy/Chowla/SiegelFree.lean::log_chowla_two_door_only_xi_of_standoff	ord
 Salt/Entropy/Chowla/SignSplit.lean::sign_split_door_only	order	free
 # kernel: Salt/MR/RiderWitnessesSteps.lean::log_chowla_two_conditional_isFree
 Salt/Entropy/Chowla/SpineClose.lean::log_chowla_two_conditional	rider	free
-# kernel: Salt/MR/RiderWitnessesSteps.lean::log_chowla_two_conditional_regime_isFree
-Salt/Entropy/Chowla/SpineClose.lean::log_chowla_two_conditional_regime	rider	free
 # kernel: Salt/MR/DoorOrderWitnesses.lean::log_chowla_two_door_only_isFree
 Salt/Entropy/Chowla/SpineFinal.lean::log_chowla_two_door_only	order	free
 # kernel: Salt/MR/DoorOrderWitnesses.lean::log_chowla_two_door_only_xi_isFree

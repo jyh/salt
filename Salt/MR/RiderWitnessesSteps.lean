@@ -29,7 +29,7 @@ Four more constants of the same kind (`Kc`, `Ct`, `Kvt`, `H₀`), in three group
   `Ct ≤ 2^23` of constants they export as positive only: `Kc = 2^21`, `Ct = 2^24`. The names say
   `nonvacuous`; as stated they do not give a regime.
 * the two `cofkL_cofactorSupply_L_gk_…` supplies: `Kvt K Q = Q`, as in `RiderWitnesses.lean`.
-* `log_chowla_two_conditional` and its `_regime` form choose `H₀ = H₊ + 1` above the range;
+* `log_chowla_two_conditional` chooses `H₀ = H₊ + 1` above the range;
   `log_chowla_two_of_door` and `log_chowla_two_of_doorFlat` choose `H = H₋`, `H₀ = H₋ + 1` above
   `H`, as their docstrings say.
 
@@ -474,12 +474,6 @@ theorem log_chowla_two_conditional_isFree : type_of% @log_chowla_two_conditional
   fun R _ _ => ⟨1, 1, 1, 1, R.Hhi + 1, one_pos, one_pos, one_pos, one_pos,
     fun _ _ _ hhi h0 => absurd h0 (by omega)⟩
 
-/-- `log_chowla_two_conditional_regime` (SpineClose.lean) is satisfied by `H₀ = H₊ + 1`. -/
-theorem log_chowla_two_conditional_regime_isFree :
-    type_of% @log_chowla_two_conditional_regime :=
-  fun R _ _ => ⟨1, 1, 1, 1, R.Hhi + 1, one_pos, one_pos, one_pos, one_pos,
-    fun _ _ _ hhi h0 => absurd h0 (by omega)⟩
-
 /-- `log_chowla_two_of_door` (TowerDischarge.lean) is satisfied by `H = H₋`, `H₀ = H₋ + 1` and
 `κ` the mutual information itself. -/
 theorem log_chowla_two_of_door_isFree : type_of% @log_chowla_two_of_door :=
@@ -555,7 +549,6 @@ end Salt.MR
   Salt.MR.cofkL_cofactorSupply_L_gk_of_bulk_isFree
   Salt.MR.cofkL_cofactorSupply_L_gk_flat_isFree
   Salt.MR.log_chowla_two_conditional_isFree
-  Salt.MR.log_chowla_two_conditional_regime_isFree
   Salt.MR.log_chowla_two_of_door_isFree
   Salt.MR.log_chowla_two_of_doorFlat_isFree
   Salt.MR.logChowla2_ineffective_v3_h_isFree_at

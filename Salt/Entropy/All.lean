@@ -224,7 +224,7 @@ open Salt.Tactic in
   Salt.Entropy.Chowla.hbudget_holds
   Salt.Entropy.Chowla.hreduce_holds_final
   Salt.Entropy.Chowla.log_chowla_two_conditional
-  Salt.Entropy.Chowla.log_chowla_two_conditional_regime
+   -- the doors: MRTDoor.lean, TowerDischarge.lean
   Salt.Entropy.Chowla.mrtUniformity_implies_xi
   Salt.Entropy.Chowla.contradiction_of_mrtDoorXi
   Salt.Entropy.Chowla.log_chowla_two_of_door
