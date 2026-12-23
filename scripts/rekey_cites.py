@@ -1629,7 +1629,9 @@ def stands_moved(b, h, kinds, alone, targets, moves):
     but for the re-keys of its other cites (`moves`, every re-key of the citing file): a cite mended wrong beside a fresh
     right one, or left in another spelling, answers False. `kinds` counts the re-keys (old, new) of the group; a cite that
     the lines do not account for (one wrapped over two lines) answers False.
-    LIMITS: a row renamed with a wrong number, while a new row takes its old name, passes. Stale though right (the safe
+    LIMITS: a row renamed with a wrong number, while a new row takes its old name, passes. A SWAP passes: two cites that
+    moved and carry each other's new number, in one line or in two of which a new row makes up the count, because numbers
+    are compared and not which cite carries which (the counts of `mark_done` have the same limit). Stale though right (the safe
     side): a cite in a table row's own first cell; a new row that cites the middle number of a chain; a row that cites an
     EDITED line too, mended by hand to a number that BASE's row lacks."""
     at_b, at_h = {}, {}
@@ -2503,6 +2505,8 @@ def _self_test_inner():
              "| a | T.lean:7 |\n| new | T.lean:7 |\n| new2 | T.lean:7 |\n| b | T.lean:9 |\n", 0, 2),
             ("... a moved row that is gone is not made up for by new rows",
              "| a | T.lean:7 |\n| new | T.lean:7 |\n| new2 | T.lean:7 |\n", 0, 2),
+            ("... nor is one that stands and has dropped its cite",
+             "| a | T.lean:7 |\n| new | T.lean:7 |\n| new2 | T.lean:7 |\n| b | no cite |\n", 0, 2),
             ("... a moved row that stands twice at HEAD is not looked up: neither reads DONE",
              "| a | T.lean:7 |\n| a | T.lean:9 |\n| new | T.lean:7 |\n| b | T.lean:7 |\n", 0, 2)):
         with tempfile.TemporaryDirectory() as d:
@@ -2534,6 +2538,8 @@ def _self_test_inner():
              "| a | T.lean:5 and T.lean:1 |\n", "| a | T.lean:7 and T.lean:3 |\n| new | T.lean:7 |\n", False, (2, 0, 0, 0)),
             ("... and with the second one mended wrong: neither",
              "| a | T.lean:5 and T.lean:1 |\n", "| a | T.lean:7 and T.lean:9 |\n| new | T.lean:7 |\n", False, (0, 2, 0, 0)),
+            ("... a moved row that also got ANOTHER moved row's new number: it does not read DONE, the other one does",
+             "| a | T.lean:5 |\n| b | T.lean:1 |\n", "| a | T.lean:7, T.lean:3 |\n| b | T.lean:3 |\n| new | T.lean:7 |\n", False, (1, 1, 0, 0)),
             ("... a cite of the edited line that is really gone, and no new row: still GONE",
              two, "| a | T.lean:7 |\n| c | no cite |\n", True, (1, 0, 0, 1)),
             ("a row with a moved cite and one of a line that did not move (two lines go in above line 3), and a new row",
