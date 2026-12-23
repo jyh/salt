@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `782594ef` · source digest `e35aab48c7f80bd7` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `d1bec18c` · source digest `810f594eb92a211e` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 25006 · with a proof/definition body: 25006 · direct corpus references (edges): 92275 · audited results: 9196 · corpus Prop-valued names: 703.
+Declarations indexed: 24990 · with a proof/definition body: 24990 · direct corpus references (edges): 92221 · audited results: 9192 · corpus Prop-valued names: 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited results carrying the mark: 47 (no-hypothesis-found 40, conditional 7) · marked names in a producers list: 0.
 
@@ -199,7 +199,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | 89 | `Salt.MR.M4DoorL2HeadDemand` | 2 | 0 | `Salt.MR.m4DoorL2HeadDemand_witness` | Salt/MR/M4DoorL2.lean:427 |
 | 90 | `Salt.MR.MRTBandCount` | 2 | 0 | `Salt.MR.mrtBandCount_witness`, `Salt.MR.a3v_bandCount` | Salt/MR/MRTPropA3.lean:69 |
 | 91 | `Salt.MR.MRTDoorAllGrades` | 2 | 0 | — | Salt/MR/DoorReceipt.lean:1053 |
-| 92 | `Salt.MR.MRTLargeRangeEquidistributionFixed` | 2 | 0 | — | Salt/MR/MRTPropA3.lean:4672 |
+| 92 | `Salt.MR.MRTLargeRangeEquidistributionFixed` | 2 | 0 | — | Salt/MR/MRTPropA3.lean:4539 |
 | 93 | `Salt.MR.MRTThmA1` | 2 | 1 | — | Salt/MR/MRTThmA1.lean:120 |
 | 94 | `Salt.MR.PocketSocket3` | 2 | 1 | `Salt.MR.pocketSocket3_witness` | Salt/MR/CapFreeArm3.lean:143 |
 | 95 | `Salt.Parity.TwinSufficient` | 2 | 0 | — | Salt/Parity/Z.lean:77 |
@@ -269,10 +269,10 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | 159 | `Salt.MR.M4SievedDoorSqBlk2` | 1 | 1 | `Salt.MR.m4SievedDoorSqBlk2_trivial_witness` | Salt/MR/M4SecondRoad.lean:324 |
 | 160 | `Salt.MR.M4SievedDoorSqBlk2H_L_gk` | 1 | 1 | `Salt.MR.m4SievedDoorSqBlk2H_L_gk_trivial_witness` | Salt/MR/S16FlatTerminalLinearH.lean:405 |
 | 161 | `Salt.MR.MRTLemmaA4iiFixed34T` | 1 | 1 | — | Salt/MR/A4FThreshold.lean:62 |
-| 162 | `Salt.MR.MRTParsevalConstantMatch` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:3982 |
-| 163 | `Salt.MR.MRTParsevalConstantMatch_34` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:4495 |
-| 164 | `Salt.MR.MRTThmA1GJ` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:3890 |
-| 165 | `Salt.MR.MRTThmA1GJ_34` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:4475 |
+| 162 | `Salt.MR.MRTParsevalConstantMatch` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:3849 |
+| 163 | `Salt.MR.MRTParsevalConstantMatch_34` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:4362 |
+| 164 | `Salt.MR.MRTThmA1GJ` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:3757 |
+| 165 | `Salt.MR.MRTThmA1GJ_34` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:4342 |
 | 166 | `Salt.MR.MinorArcBound` | 1 | 1 | `Salt.MR.minorArcBound_witness` | Salt/MR/BigXiArc.lean:179 |
 | 167 | `Salt.MR.S13BandGate'_L_gk` | 1 | 3 | `Salt.MR.s13BandGate'_L_gk_witness` | Salt/MR/S16FlatTerminalLinear.lean:850 |
 | 168 | `Salt.MR.S15CrossingBound_gk` | 1 | 3 (3 ∃) | — | Salt/MR/S15Compose.lean:1956 |
@@ -524,7 +524,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.DoorRowEndBase` | OPEN | 5 | — · witness `Salt.MR.doorRowEndBase_witness` (Salt/MR/StandaloneWitnesses.lean:329) |
 | `Salt.MR.DoorRowEndBase_L` | OPEN | 5 | — · witness `Salt.MR.doorRowEndBase_L_witness` (Salt/MR/GatedWitnesses.lean:313) |
 | `Salt.MR.Lemma4Comparison` | OPEN | 5 | — |
-| `Salt.MR.M4SievedDoorSqH_L_gk` | OPEN | 5 | — · witness `Salt.MR.m4SievedDoorSqH_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB38.lean:558) |
+| `Salt.MR.M4SievedDoorSqH_L_gk` | OPEN | 5 | — · witness `Salt.MR.m4SievedDoorSqH_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB38.lean:549) |
 | `Salt.Entropy.Chowla.logChowlaFailsAff` | OPEN | 4 | — · witness `Salt.MR.logChowlaFailsAff_witness` (Salt/MR/StandaloneWitnessesB37.lean:169) |
 | `Salt.MR.DoorCapBasePerBlock_gk` | OPEN | 4 | — · witness `Salt.MR.doorCapBasePerBlock_gk_witness` (Salt/MR/DoorCapBasePerBlockW.lean:635) |
 | `Salt.MR.DoorFuseFrame_pool` | OPEN | 4 | — · witness `Salt.MR.doorFuseFrame_pool_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:227) |
@@ -574,7 +574,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.M4ChiFreeRowMeanSq_L` | OPEN | 2 | — · witness `Salt.MR.m4ChiFreeRowMeanSq_L_four` (Salt/MR/VacuityWitnesses.lean:1910) |
 | `Salt.MR.M4ChiFreeRowMeanSq_L_gk` | OPEN | 2 | — · witness `Salt.MR.m4ChiFreeRowMeanSq_L_gk_four` (Salt/MR/VacuityWitnesses.lean:1927) |
 | `Salt.MR.M4ChiMaximalStep` | OPEN | 2 | — |
-| `Salt.MR.M4ChiSummedBlockMeanSqNH_L_gk` | OPEN | 2 | — · witness `Salt.MR.m4ChiSummedBlockMeanSqNH_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB38.lean:467) +1 |
+| `Salt.MR.M4ChiSummedBlockMeanSqNH_L_gk` | OPEN | 2 | — · witness `Salt.MR.m4ChiSummedBlockMeanSqNH_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB38.lean:458) +1 |
 | `Salt.MR.M4CoprimeBlockMeanSq_L` | OPEN | 2 | — · witness `Salt.MR.m4CoprimeBlockMeanSq_L_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:294) |
 | `Salt.MR.M4DoorL2HeadDemand` | OPEN | 2 | — · witness `Salt.MR.m4DoorL2HeadDemand_witness` (Salt/MR/GatedWitnesses.lean:291) |
 | `Salt.MR.MRTBandCount` | OPEN | 2 | — · witness `Salt.MR.mrtBandCount_witness` (Salt/MR/MRTPropA3Vacuity.lean:722) +1 |
@@ -641,13 +641,13 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.FlatSocketFormU` | OPEN | 1 | — · witness `Salt.MR.flatSocketFormU_witness` (Salt/MR/GatedWitnesses.lean:1040) |
 | `Salt.MR.L2KernelUniform` | OPEN | 1 | — |
 | `Salt.MR.M4BlockMeanSqBlk2` | OPEN | 1 | — · witness `Salt.MR.m4BlockMeanSqBlk2_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:101) |
-| `Salt.MR.M4BlockMeanSqBlk2H_L_gk` | OPEN | 1 | — · witness `Salt.MR.m4BlockMeanSqBlk2H_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB38.lean:477) |
+| `Salt.MR.M4BlockMeanSqBlk2H_L_gk` | OPEN | 1 | — · witness `Salt.MR.m4BlockMeanSqBlk2H_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB38.lean:468) |
 | `Salt.MR.M4ChiSummedBlockMeanSqN_L` | OPEN | 1 | — · witness `Salt.MR.m4ChiSummedBlockMeanSqN_L_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:158) |
 | `Salt.MR.M4ChiSummedBlockMeanSqN_L_gk` | OPEN | 1 | — · witness `Salt.MR.m4ChiSummedBlockMeanSqN_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:165) |
 | `Salt.MR.M4ChiSummedFreeShiftBlockH_L_gk` | OPEN | 1 | — · witness `Salt.MR.m4ChiSummedFreeShiftBlockH_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB42.lean:240) |
 | `Salt.MR.M4CoprimeBlockMeanSqN_L` | OPEN | 1 | — · witness `Salt.MR.m4CoprimeBlockMeanSqN_L_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:308) |
 | `Salt.MR.M4SievedDoorSqBlk2` | OPEN | 1 | — · witness `Salt.MR.m4SievedDoorSqBlk2_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:168) |
-| `Salt.MR.M4SievedDoorSqBlk2H_L_gk` | OPEN | 1 | — · witness `Salt.MR.m4SievedDoorSqBlk2H_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB38.lean:536) |
+| `Salt.MR.M4SievedDoorSqBlk2H_L_gk` | OPEN | 1 | — · witness `Salt.MR.m4SievedDoorSqBlk2H_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB38.lean:527) |
 | `Salt.MR.MRTLemmaA4iiFixed34T` | OPEN | 1 | — |
 | `Salt.MR.MRTParsevalConstantMatch` | OPEN | 1 | — |
 | `Salt.MR.MRTParsevalConstantMatch_34` | OPEN | 1 | — |
@@ -675,7 +675,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.LFunctionInvShallowVkSharp` | DISCHARGED | `Salt.MR.lFunctionInvShallowVkSharp_holds` ✓audited (Salt/MR/LFunctionInvShallow.lean:1215) |
 | `Salt.MR.M4BandTransport` | DISCHARGED | `Salt.MR.m4_bandTransport` ✓audited (Salt/MR/M4Close.lean:360) |
 | `Salt.MR.MRTLargeRangeEquidistributionFixedEps` | DISCHARGED | `Salt.MR.mrtLargeRangeEquidistributionFixedEps_holds` ✓audited (Salt/MR/A4FLargeRange.lean:458) |
-| `Salt.MR.MRTLemmaA4i` | DISCHARGED | `Salt.MR.mrtLemmaA4i_holds` ✓audited (Salt/MR/MRTPropA3.lean:473) |
+| `Salt.MR.MRTLemmaA4i` | DISCHARGED | `Salt.MR.mrtLemmaA4i_holds` ✓audited (Salt/MR/MRTPropA3.lean:475) |
 | `Salt.MR.MRTLemmaA4iiFixed34E` | DISCHARGED | `Salt.MR.mrtLemmaA4iiFixed34E_holds` ✓audited (Salt/MR/A4FLargeRange.lean:535) |
 | `Salt.MR.S16BandT0CBounded` | DISCHARGED | `Salt.MR.s16BandT0CBounded_holds` (Salt/MR/BandRiderBounded.lean:532) |
 | `Salt.Maynard.ShiuCore` | DISCHARGED | `Salt.Maynard.sum_tau_in_ap_le` (Salt/Maynard/ShiuS5b.lean:628) |
@@ -1007,13 +1007,13 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | large sieve | 136 | 18 | 706 | 621 | 1 | 22 | 0 | 1350 | 1336 |
 | Selberg/Brun sieve | 5704 | 951 | 3784 | 1389 | 65 | 94 | 0 | 5332 | 4466 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 1613 | 750 | 1482 | 758 | 4 | 19 | 0 | 2263 | 1611 |
-| zero-density / zero-free regions | 719 | 295 | 1004 | 788 | 2 | 20 | 0 | 1814 | 1560 |
-| character sums / L-functions | 4390 | 2198 | 1810 | 887 | 81 | 99 | 0 | 2877 | 983 |
+| zero-density / zero-free regions | 717 | 295 | 1004 | 788 | 2 | 20 | 0 | 1814 | 1560 |
+| character sums / L-functions | 4381 | 2198 | 1810 | 887 | 81 | 99 | 0 | 2877 | 983 |
 | exponential sums | 592 | 223 | 785 | 648 | 31 | 34 | 0 | 1498 | 1313 |
 | Mertens / PNT-type | 254 | 67 | 869 | 830 | 4 | 16 | 0 | 1719 | 1662 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
 | explog/lognum numeral tactic | 53 | 0 | 656 | 800 | 1 | 5 | 0 | 1462 | 1462 |
-| Matomaki-Radziwill / Halasz (short intervals) | 11369 | 5423 | 2950 | 1323 | 168 | 189 | 0 | 4630 | 84 |
+| Matomaki-Radziwill / Halasz (short intervals) | 11364 | 5419 | 2948 | 1323 | 168 | 189 | 0 | 4628 | 84 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
@@ -1193,14 +1193,14 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | external dependents | audited members | decls |
 |---|---|---|---|
 | certificates / explicit numerics | 0 | 32 | 50 |
-| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5423 | 11369 |
+| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5419 | 11364 |
 | entropy decrement | 717 | 572 | 1408 |
-| character sums / L-functions | 983 | 2198 | 4390 |
+| character sums / L-functions | 983 | 2198 | 4381 |
 | circle method / Fourier | 1186 | 84 | 179 |
 | exponential sums | 1313 | 223 | 592 |
 | large sieve | 1336 | 18 | 136 |
 | explog/lognum numeral tactic | 1462 | 0 | 53 |
-| zero-density / zero-free regions | 1560 | 295 | 719 |
+| zero-density / zero-free regions | 1560 | 295 | 717 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 1611 | 750 | 1613 |
 | Mertens / PNT-type | 1662 | 67 | 254 |
 | Selberg/Brun sieve | 4466 | 951 | 5704 |
@@ -1250,7 +1250,7 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.MR.lowerTail_le` | free | — (not an audited result) | — | Salt/MR/DistWindow.lean:180 |
 | `Salt.MR.mrtA4ii_far_mid34_unconditional` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/A4FMidRange.lean:473 |
 | `Salt.MR.mrtA4ii_far_mid_unconditional` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/A4FMidRange.lean:453 |
-| `Salt.MR.mrtA4ii_far_of_named_splitting` | free | conditional·free-constant | 1 | Salt/MR/MRTPropA3.lean:3760 |
+| `Salt.MR.mrtA4ii_far_of_named_splitting` | free | conditional·free-constant | 1 | Salt/MR/MRTPropA3.lean:3627 |
 | `Salt.MR.offdiag_widthA_final` | free | no-hypothesis-found·free-constant | 6 | Salt/MR/HeadGrade.lean:1153 |
 | `Salt.MR.offdiag_widthA_final_low` | free | no-hypothesis-found·free-constant | 6 | Salt/MR/HeadGrade.lean:2015 |
 | `Salt.MR.out_of_window_mass_le` | free | no-hypothesis-found·free-constant | 2 | Salt/MR/DistWindow.lean:261 |
