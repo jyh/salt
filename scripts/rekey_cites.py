@@ -143,7 +143,7 @@ LIMITS, printed with every verdict: only `.lean` targets; cites in other forms (
 without its colon or slash, `:N, M`; "line N" prose) are not read; a cite written fresh at HEAD is not checked; content equality is per
 line, so a cite of a line whose MEANING moved while its text stayed is KEPT or RE-KEYED as text;
 a line that changed only by this tool's own re-key of a cite inside it counts as unchanged (NESTED), and so does
-a line whose only change is a self cite repaired to its declaration's keyword line at HEAD (REPAIRED);
+a line whose only change is a self cite repaired to its declaration's keyword line at HEAD (REPAIRED); where the NESTED pass has a choice of lines the order the files are read in decides;
 a cite already WRONG at BASE moves with its line and stays wrong: the map is faithful to the number,
 never to the declaration the sentence names (h2c's hand read of salt #636).
 """
@@ -207,7 +207,7 @@ LIMITS = ("LIMITS: .lean targets only; forms Leaf.lean:N and :N–M / :N-M, and 
           "under --apply (a re-key made by hand, read DONE, leaves its records to the prose check); a line "
           "changed only by this tool's re-key of a cite inside it counts as unchanged (NESTED), and so does a line whose "
           "only change is a self cite `name` (:N) repaired to the keyword line of the one declaration of that name in "
-          "its file at HEAD (REPAIRED; any other hand number is an edit); a cite already WRONG at "
+          "its file at HEAD (REPAIRED; any other hand number is an edit); where one head line could be two base lines', or one base line could take two head lines, the NESTED pass serves the first it meets, so the answer turns on the order the files are read in (their paths' order); a cite already WRONG at "
           "BASE moves with its line and stays wrong (the map is faithful to the number, not to the name the sentence "
           "gives: salt #636, QUEUE-ARCHIVE :5654 and :1586); a BARE member is printed, never rewritten, read only through "
           "its paragraph's next 3 lines and only up to the next named cite (a `Word :N` stops it only when Word is a .lean stem), "
@@ -3553,8 +3553,8 @@ def _self_test_inner():
     for y in ("Y", "A"):                            # the same in the NESTED pass (paper on salt #1065): W has one line twice in a replaced
         with tempfile.TemporaryDirectory() as d:    # block, a cite of Y between the two; Y's line is mapped by Y's own nested pass, so W's
             xb = ln("x", 1, 12)                     # second pass aligns a longer run and offers the kept head line again. WHICH twin has it
-            cite_repo(d, {"Salt/X.lean": (xb, ln("n", 1, 4) + xb),        # by then turns on the order the files are read in (named A, Y
-                          f"Salt/{y}.lean": ("y1\ny2\nref X.lean:5\ny4\n", "top\ny1\ny2\nref X.lean:9\ny4\n"),    # is read before W)
+            cite_repo(d, {"Salt/X.lean": (xb, ln("n", 1, 4) + xb),        # by then turns on the order the files are read in (under the
+                          f"Salt/{y}.lean": ("y1\ny2\nref X.lean:5\ny4\n", "top\ny1\ny2\nref X.lean:9\ny4\n"),    # name A it is read before W)
                           "Salt/W.lean": (f"w1\nsee X.lean:5\nmid {y}.lean:3\nsee X.lean:5\nw5\n", f"w1\nmid {y}.lean:4\nsee X.lean:9\nw5\n")},
                       {"m.md": "W.lean:2, then W.lean:3, then W.lean:4\n"}, {"m.md": "W.lean:2, then W.lean:3, then W.lean:4\n"})
             _, rows, _ = census(d, "HEAD~1", "HEAD")
@@ -3565,6 +3565,56 @@ def _self_test_inner():
     check("ONE HEAD LINE, ONE BASE LINE: ... nor in the nested pass: the line between two twin lines is RE-KEYED, and of the twins, of "
           "which HEAD keeps one, exactly one is given its head line and the other is REPORTED, whichever file is read first",
           all(by_name[y] in one_twin for y in ("Y", "A")))
+    xs, wcites = (xb, ln("n", 1, 4) + xb), lambda rows: sorted(((r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == "m.md"), key=str)
+    with tempfile.TemporaryDirectory() as d:        # a head line the MOVE rule gave (`line_map`: W's line 1, unmatched by the differ, its text
+        t = "see X.lean:%d from a line that moves\n"                # once in each file) stands inside a replaced block, and W's line 5
+        cite_repo(d, {"Salt/X.lean": xs, "Salt/W.lean": (t % 9 + "w2\nw3\nw4\n" + t % 5, "w2\nw3\nw4\n" + t % 9)},     # re-keys to its text
+                  {"m.md": "W.lean:1, then W.lean:5\n"}, {"m.md": "W.lean:1, then W.lean:5\n"})
+        _, rows, _ = census(d, "HEAD~1", "HEAD")
+        check("ONE HEAD LINE, ONE BASE LINE: ... nor a head line that a MOVED line has: the line that re-keys to the same text is REPORTED",
+              wcites(rows) == [("W.lean:1", "RE-KEYED", "W.lean:4"), ("W.lean:5", "REPORTED", None)])
+    by_name, by_rep = {}, {}
+    for y in ("Y", "A"):
+        ys = ("y1\ny2\nref X.lean:5\ny4\n", "top\ny1\ny2\nref X.lean:9\ny4\n")
+        with tempfile.TemporaryDirectory() as d:    # ONE base `see`, TWO at HEAD, the cite of Y between (reader-gemini on salt #1073): read
+            cite_repo(d, {"Salt/X.lean": xs, f"Salt/{y}.lean": ys,          # before Y, W's `see` takes the upper head line in its first pass
+                          "Salt/W.lean": (f"w1\nmid {y}.lean:3\nsee X.lean:5\nw5\n", f"w1\nsee X.lean:9\nmid {y}.lean:4\nsee X.lean:9\nw5\n")},
+                      {"m.md": "W.lean:2, then W.lean:3\n"}, {"m.md": "W.lean:2, then W.lean:3\n"})
+            _, rows, _ = census(d, "HEAD~1", "HEAD")
+            by_name[y] = wcites(rows)
+        with tempfile.TemporaryDirectory() as d:    # W's line 2 is REPAIRED onto head line 2 in the first pass (read before Y), and its line 3
+            w4 = "w4\nw5\n" + thm("alpha")          # re-keys to that head line's text once Y's line 3 is mapped; read after Y, line 3 is first
+            cite_repo(d, {"Salt/X.lean": xs, f"Salt/{y}.lean": (ys[0], "y1\ny2\ntop\nref X.lean:9\n"),
+                          "Salt/W.lean": (f"w1\n/-- `alpha` (:3) see {y}.lean:4 -/\n/-- `alpha` (:6) see {y}.lean:3 -/\n" + w4,
+                                          f"w1\n/-- `alpha` (:6) see {y}.lean:4 -/\nfresh\n" + w4)},
+                      {"m.md": "W.lean:2, then W.lean:3\n"}, {"m.md": "W.lean:2, then W.lean:3\n"})
+            _, rows, _ = census(d, "HEAD~1", "HEAD")
+            by_rep[y] = wcites(rows)
+    check("A MAPPED LINE KEEPS ITS HEAD LINE (a LIMIT, held here as the value): a later pass's longer run does not move a base line the "
+          "nested pass has mapped, so where one base line could take two head lines the answer turns on the order the files are read in: "
+          "read before the file its neighbour cites it takes the upper one and crosses that neighbour, read after it the lower one; LIMITS says so",
+          by_name == {"Y": [("W.lean:2", "RE-KEYED", "W.lean:3"), ("W.lean:3", "RE-KEYED", "W.lean:2")],
+                      "A": [("W.lean:2", "RE-KEYED", "W.lean:3"), ("W.lean:3", "RE-KEYED", "W.lean:4")]}
+          and "the order the files are read in" in LIMITS)
+    check("ONE HEAD LINE, ONE BASE LINE: ... nor a head line that a REPAIRED line has, nor the other way round: of the repaired line and "
+          "the line that re-keys to its text exactly one is given the head line and the other is REPORTED, whichever file is read first",
+          all(by_rep[y] in ([("W.lean:2", "KEPT", "W.lean:2"), ("W.lean:3", "REPORTED", None)],
+                            [("W.lean:2", "REPORTED", None), ("W.lean:3", "RE-KEYED", "W.lean:2")]) for y in ("Y", "A")))
+    with tempfile.TemporaryDirectory() as d:        # W's line 2 re-keys to head line 3 to the letter (its `alpha` number, 4, is no
+        w3 = "w3\nw4\n" + thm("alpha")              # keyword line and stands); head line 2 is what a repair of it would read (:6)
+        cite_repo(d, {"Salt/X.lean": xs, "Salt/W.lean": ("w1\n/-- `alpha` (:4) see X.lean:5 -/\n" + w3,
+                                                         "w1\n/-- `alpha` (:6) see X.lean:9 -/\n/-- `alpha` (:4) see X.lean:9 -/\n" + w3)},
+                  {"m.md": "W.lean:2\n"}, {"m.md": "W.lean:2\n"})
+        _, rows, _ = census(d, "HEAD~1", "HEAD")
+        check("A MAPPED LINE KEEPS ITS HEAD LINE: ... in the second loop too: a line the first loop mapped to its text at HEAD to the "
+              "letter is not moved onto a line that only a repair of its self cite would give", wcites(rows) == [("W.lean:2", "RE-KEYED", "W.lean:3")])
+    with tempfile.TemporaryDirectory() as d:        # A is read before S and its line 2 cites S's line 2, which only S's second loop maps
+        sb = "r1\n/-- `alpha` (:3) -/\nr3\nr4\n" + thm("alpha")
+        cite_repo(d, {"Salt/S.lean": (sb, "top\n" + sb.replace("(:3)", "(:6)")), "Salt/A.lean": ("a1\nsee S.lean:2\na3\n", "a1\nsee S.lean:3\na3\n")},
+                  {"m.md": "A.lean:2\n"}, {"m.md": "A.lean:2\n"})
+        _, rows, _ = census(d, "HEAD~1", "HEAD")
+        check("A REPAIRED LINE ASKS FOR ANOTHER PASS: a line of a file read before it that cites it is mapped on the next pass (NESTED), "
+              "and a cite of that line is KEPT", wcites(rows) == [("A.lean:2", "KEPT", "A.lean:2")])
     with tempfile.TemporaryDirectory() as d:
         sb = "r1\n/-- `alpha` (:3) -/\nr3\nr4\n" + thm("alpha")
         cite_repo(d, {"Salt/S.lean": (sb, "top\n" + sb.replace("(:3)", "(:6)"))}, {"m.md": "see S.lean:2\n"}, {"m.md": "see S.lean:2 and S.lean:2\n"})
