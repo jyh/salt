@@ -1524,7 +1524,9 @@ def mark_gone(root, base, head, rows, cls, renamed=()):
           checked. A number this tool only WOULD write is fresh too: the re-key of an AMBIGUOUS row (printed, never
           rewritten), the re-key a RE-KEYED row is still owed (under --apply the run would exit 0 over a tree its own
           next census reads stale), a range image HEAD carries more often than one hand re-key explains (a non-author
-          re-read of salt #831).
+          re-read of salt #831), and the re-key of a row read DONE line by line (`by_line`: HEAD carries that number
+          more often than the re-keys explain, and one of the extra ones may be this cite mended wrong; evidence's
+          read of a122cffe; so a cite that is truly gone stays REPORTED beside such a group, the safe side).
     Then, per citing file, (3): no bare member of a cleared cite's sentence (a later `:N`, as BARE reads it) whose
     line this edit moved or edited still stands. A cleared cite's sentence is not read again, so the cite dropped
     and the member kept would leave a moved number unread. Decided by counts, like (1): if HEAD carries the
@@ -1561,7 +1563,7 @@ def mark_gone(root, base, head, rows, cls, renamed=()):
         allowed = set(target_cites(b, f))
         for r in rows:
             if r["src"] == src and r.get("target") == f:
-                allowed |= {x for x in ((r.get("new") if r["cls"] == "DONE" else None),
+                allowed |= {x for x in ((r.get("new") if r["cls"] == "DONE" and not r.get("by_line") else None),
                                         (r.get("img") if r["cls"] == "HAND" else None)) if x}
         if any(t not in allowed for t in target_cites(h, f)):
             continue
@@ -1621,10 +1623,15 @@ def line_key(line):
     return "| " + flat(cells[1]) if cells[0] == "" and len(cells) > 2 else MASK.sub(":#", flat(line))
 
 
-def stands_moved(b, h, kinds, alone):
+def stands_moved(b, h, kinds, alone, targets, moves):
     """Line by line: every line of BASE that carries an old cite of the group is one line there and one line at HEAD
-    (line_key), and carries each new cite where the old one stood. `kinds` counts the re-keys (old, new); a cite that the
-    lines do not account for (one wrapped over two lines) answers False."""
+    (line_key), carries each new cite where the old one stood, and no other cite of the `targets` that it lacked at BASE,
+    but for the re-keys of its other cites (`moves`, every re-key of the citing file): a cite mended wrong beside a fresh
+    right one, or left in another spelling, answers False. `kinds` counts the re-keys (old, new) of the group; a cite that
+    the lines do not account for (one wrapped over two lines) answers False.
+    LIMITS: a row renamed with a wrong number, while a new row takes its old name, passes. Stale though right (the safe
+    side): a cite in a table row's own first cell; a new row that cites the middle number of a chain; a row that cites an
+    EDITED line too, mended by hand to a number that BASE's row lacks."""
     at_b, at_h = {}, {}
     for text, at in ((b, at_b), (h, at_h)):
         for line in text.split("\n"):
@@ -1644,6 +1651,9 @@ def stands_moved(b, h, kinds, alone):
         if len(lines) != 1 or len(there) != 1:
             return False
         if any(n(new, there[0]) < c + (0 if new in olds else n(new, lines[0])) for new, c in want.items()):
+            return False
+        own = {new for old, new in moves if occ_re(old).search(lines[0])}
+        if any(set(target_cites(there[0], f)) - set(target_cites(lines[0], f)) - own for f in targets):
             return False
     return met == kinds
 
@@ -1696,19 +1706,21 @@ def mark_done(root, base, head, rows, cls):
                 vec = best[0] if len(best) == 1 else None
             else:
                 vec = tuple(kinds[k] for k in ks) if fits(tuple(kinds[k] for k in ks)) else None
+            by_line = False
             if vec is None:
                 olds, want = {old for old, _ in ks}, dict(nb)
                 for (old, nw), c in kinds.items():
                     want[old] -= c
                     want[nw] += c
-                if all(nh[k] == want[k] if k in olds else nh[k] >= want[k] for k in keys) and stands_moved(b, h, kinds, alone):
-                    vec = tuple(kinds[k] for k in ks)
+                if (all(nh[k] == want[k] if k in olds else nh[k] >= want[k] for k in keys)
+                        and stands_moved(b, h, kinds, alone, {r["target"] for r in grp}, {(r["cite"], r["new"]) for r in rs})):
+                    vec, by_line = tuple(kinds[k] for k in ks), True
             take = dict(zip(ks, vec)) if vec else {}
             for r in grp:
                 k = (r["cite"], r["new"])
                 if take.get(k, 0) > 0:
                     take[k] -= 1
-                    r["cls"] = "DONE"
+                    r["cls"], r["by_line"] = "DONE", by_line
                     cls["RE-KEYED"] -= 1
                     cls["DONE"] += 1
 
@@ -2506,6 +2518,42 @@ def _self_test_inner():
             g("commit", "-q", "-am", "head")
             _, _, c10 = census(d, "HEAD~1", "HEAD")
             check(f"{label} (DONE {c10['DONE']}, RE-KEYED {c10['RE-KEYED']})", c10["DONE"] == done and c10["RE-KEYED"] == stale)
+    # ... and what that rule must not hide (evidence's read of a122cffe, 2026-12-23): line 5 moves to 7, a new row has 7 too, and
+    # another cite of the same file is mended by hand to a wrong number
+    one, two = "| a | T.lean:5 |\n", "| a | T.lean:5 |\n| c | T.lean:3 |\n"
+    for label, base, page, edited, want in (
+            ("a cite of an EDITED line mended to the moved row's number stays REPORTED",
+             two, "| a | T.lean:7 |\n| c | T.lean:7 |\n", True, (1, 0, 1, 0)),
+            ("... and beside two moved rows",
+             moved + "| c | T.lean:3 |\n", "| a | T.lean:7 |\n| b | T.lean:7 |\n| c | T.lean:7 |\n", True, (2, 0, 1, 0)),
+            ("a moved cite mended wrong beside a fresh right one, in one row, does not read DONE",
+             one, "| a | T.lean:9, and T.lean:7 |\n| new | T.lean:7 |\n", False, (0, 1, 0, 0)),
+            ("... nor with the old number left in another spelling",
+             one, "| a | T.lean:7, Salt/T.lean:5 |\n| new | T.lean:7 |\n", False, (0, 1, 0, 0)),
+            ("a row that cites two moved lines, both re-keyed, and a new row with one of the numbers: both read DONE",
+             "| a | T.lean:5 and T.lean:1 |\n", "| a | T.lean:7 and T.lean:3 |\n| new | T.lean:7 |\n", False, (2, 0, 0, 0)),
+            ("... and with the second one mended wrong: neither",
+             "| a | T.lean:5 and T.lean:1 |\n", "| a | T.lean:7 and T.lean:9 |\n| new | T.lean:7 |\n", False, (0, 2, 0, 0)),
+            ("... a cite of the edited line that is really gone, and no new row: still GONE",
+             two, "| a | T.lean:7 |\n| c | no cite |\n", True, (1, 0, 0, 1)),
+            ("a row with a moved cite and one of a line that did not move (two lines go in above line 3), and a new row",
+             "| a | T.lean:5 and T.lean:1 |\n", "| a | T.lean:7 and T.lean:1 |\n| new | T.lean:7 |\n", None, (1, 0, 0, 0))):
+        with tempfile.TemporaryDirectory() as d:
+            g = lambda *a: git(d, *a)
+            g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+            os.makedirs(os.path.join(d, "Salt"))
+            ten = "".join(f"line {i} of the file, long enough\n" for i in range(1, 11))
+            open(os.path.join(d, "Salt/T.lean"), "w").write(ten)
+            open(os.path.join(d, "t.md"), "w").write(base)
+            g("add", "-A"); g("commit", "-q", "-m", "base")
+            there = ten.replace("line 3 of the file, long enough", "line three, written anew") if edited else ten
+            cut = there.index("line 3 ") if edited is None else 0
+            open(os.path.join(d, "Salt/T.lean"), "w").write(there[:cut] + "x\ny\n" + there[cut:])
+            open(os.path.join(d, "t.md"), "w").write(page)
+            g("commit", "-q", "-am", "head")
+            _, _, c11 = census(d, "HEAD~1", "HEAD")
+            got = tuple(c11[k] for k in ("DONE", "RE-KEYED", "REPORTED", "GONE"))
+            check(f"{label} (DONE, RE-KEYED, REPORTED, GONE = {got})", got == want)
     # RECORDS: a re-key inside a read sentence re-hashes its record (paper's root, 10-27: three PRs went red on it)
     cpl = _cpl()
     with tempfile.TemporaryDirectory() as d:
