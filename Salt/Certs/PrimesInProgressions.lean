@@ -41,9 +41,10 @@ the same, with the same constants: `sum_max_iff` below proves it in both directi
 ## DIRECTION (rule 3)
 * `cert_bombieri_vinogradov`: **same proposition**, by `sum_max_iff`; the landed `x^(1/2)` is
   written `√x`.
-* `cert_gaps_le_twelve`: **an implication from the landed theorem**. Its first hypothesis, a count
-  of the primes in `(N, 64N]`, is proved in the corpus (`Salt.Maynard.windowPNT_holds`) and left
-  out. Its pair `p ≠ q` with `|q − p| ≤ 12` is put in order.
+* `cert_gaps_le_twelve`: **an implication from the landed theorem**. Its first hypothesis, a
+  lower bound for the number of primes in `(N, 64N]`, is proved in the corpus
+  (`Salt.Maynard.windowPNT_holds`) and left out. Its pair `p ≠ q` with `|q − p| ≤ 12` is put in
+  order.
 * `cert_variance_in_progressions`: **same inequality**, written with real numbers: the landed one
   has a complex norm, and the principal character where this has the condition that `n` be prime to
   `q`.

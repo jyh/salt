@@ -7,7 +7,7 @@ import Salt.MR.V7Rated
 import Salt.MR.FlatDoorEpsRung2
 
 /-!
-# COMPREHENSIBILITY CERTIFICATE — log-Chowla with no hypothesis: what the two headlines say
+# COMPREHENSIBILITY CERTIFICATE — log-Chowla along some windows, with no hypothesis
 
 Campaign: the certificate layer (`Salt/Certs/All.lean`). Landed theorems certified:
 * `Salt.MR.logChowla2_epsFamily_flatDoor_floor_holds` — one witnessed regime for each margin;
