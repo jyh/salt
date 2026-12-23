@@ -6081,59 +6081,13 @@ theorem m4_chiSummedN_supplied_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {RS :
     linarith
 /-! ## §6 — `M4RowsChi` -/
 
-/-- **THE DOOR BRIDGE** (`m4MrowChi_le_a2Mrow_L`).  At the door family and the vacuous ball,
-the per-`χ` row number sits inside the frozen interface's `a2Mrow_L`. -/
-theorem m4MrowChi_le_a2Mrow_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd) {Ct Cp X ε : ℝ}
-    (hCp : 0 ≤ Cp) :
-    m4MrowChi Ct Cp (AdoorL M) (3072 * M) M 2 Xd (H1doorL M) (1 / 12) X ε 0
-      ≤ a2Mrow_L Ct Cp M Xd X ε := by
-  have hM0 : (0 : ℝ) < (M : ℝ) := by exact_mod_cast hM
-  have hlvl := level1_term_door_decays_L (M := M) hM (R := 9) (by norm_num)
-  have hRS0 : (0 : ℝ) ≤ (∑ j ∈ Finset.Icc 1 2,
-      ((Xd : ℝ) * ((2 * Real.exp 1 * (Xd : ℝ) / calH (H1doorL M) j + 1)
-          * (Real.exp 1 / (Xd : ℝ) ^ 2))
-        + 16 * Real.logb 2 (2 * (Xd : ℝ))
-            / ((calP (AdoorL M) (3072 * M) j : ℕ) : ℝ)
-        + 1 / (Xd : ℝ))) + Cp * (2 / (M : ℝ)) := by
-    have h2 : (0 : ℝ) ≤ Cp * (2 / (M : ℝ)) := by positivity
-    linarith [m4_rowsSum_nonneg (A := AdoorL M) (G := 3072 * M) (Jb := 2) (Xd := Xd)
-      (H1 := H1doorL M) hXd (H1door_two_L hM)]
-  unfold m4MrowChi a2Mrow_L a2Level1_L a2RowsSum_L
-  have hlvl' : 18 * (calH (H1doorL M) 1
-        * Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ) + 1)
-      * ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) ^ (-(2 * mrAlpha (1 / 12 : ℝ) 1))
-      * (4 * (calH (H1doorL M) 1 / (1 - 2 * mrAlpha (1 / 12 : ℝ) 1))
-            * Real.exp ((1 - 2 * mrAlpha (1 / 12 : ℝ) 1) / calH (H1doorL M) 1)
-          + 60 * (calH (H1doorL M) 1 / mrAlpha (1 / 12 : ℝ) 1)
-              * Real.exp (4 * mrAlpha (1 / 12 : ℝ) 1 / calH (H1doorL M) 1))
-      ≤ 47520 * ((Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ)) ^ ((1 : ℝ) / 3)
-          / ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 12)) := by
-    calc 18 * (calH (H1doorL M) 1
-            * Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ) + 1)
-          * ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) ^ (-(2 * mrAlpha (1 / 12 : ℝ) 1))
-          * (4 * (calH (H1doorL M) 1 / (1 - 2 * mrAlpha (1 / 12 : ℝ) 1))
-                * Real.exp ((1 - 2 * mrAlpha (1 / 12 : ℝ) 1) / calH (H1doorL M) 1)
-              + 60 * (calH (H1doorL M) 1 / mrAlpha (1 / 12 : ℝ) 1)
-                  * Real.exp (4 * mrAlpha (1 / 12 : ℝ) 1 / calH (H1doorL M) 1))
-        = 2 * (calH (H1doorL M) 1
-              * Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ) + 1) * 9
-            * ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) ^ (-(2 * mrAlpha (1 / 12 : ℝ) 1))
-            * (4 * (calH (H1doorL M) 1 / (1 - 2 * mrAlpha (1 / 12 : ℝ) 1))
-                  * Real.exp ((1 - 2 * mrAlpha (1 / 12 : ℝ) 1) / calH (H1doorL M) 1)
-                + 60 * (calH (H1doorL M) 1 / mrAlpha (1 / 12 : ℝ) 1)
-                    * Real.exp (4 * mrAlpha (1 / 12 : ℝ) 1 / calH (H1doorL M) 1)) := by ring
-      _ ≤ 5280 * 9 * ((Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ)) ^ ((1 : ℝ) / 3)
-            / ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 12)) := hlvl
-      _ = 47520 * ((Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ)) ^ ((1 : ℝ) / 3)
-            / ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 12)) := by ring
-  linarith
-
-/-- **THE DOOR BRIDGE, AT THE G-LEVER** (`m4MrowChi_le_a2Mrow_L_gk`).  The
-landed proof at `G := s13GK K M`: `level1_term_door_decays_L_gk` supplies the level-1 leg
+/-- **THE DOOR BRIDGE, AT THE G-LEVER** (`m4MrowChi_le_a2Mrow_L_gk`).  At
+the door family and the vacuous ball, the per-`χ` row number sits inside the frozen interface's
+`a2Mrow_L_gk`.  `level1_term_door_decays_L_gk` supplies the level-1 leg
 (K-INVARIANT, `ThmA2.a2Level1_gk_eq` puts it back as `a2Level1_L M`), and the Lemma-12 rows land
-in `a2RowsSum_L_gk`.  NOTE THE POLARITY: this is NOT `a2Mrow_L_gk_le` composed with the landed
-bridge — the target `a2Mrow_L_gk` is the SMALLER number, so the estimate is re-derived, not
-weakened through. -/
+in `a2RowsSum_L_gk`.  NOTE THE POLARITY: this does NOT follow by `a2Mrow_L_gk_le` from the bound
+by `a2Mrow_L` — the target `a2Mrow_L_gk` is the SMALLER number, so the estimate is derived at
+`G := s13GK K M`. -/
 theorem m4MrowChi_le_a2Mrow_L_gk (K : ℕ) {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd) {Ct Cp X ε : ℝ}
     (hCp : 0 ≤ Cp) :
     m4MrowChi Ct Cp (AdoorL M) (s13GK K M) M 2 Xd (H1doorL M) (1 / 12) X ε 0

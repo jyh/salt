@@ -32,16 +32,16 @@ and every consumer is twinned ADDITIVELY at `G := s13GK K M` (the `_gk` family).
 ## G-monotonicity
 
 The corpus carries only the `j`-monotonicity of the ladders (`calE_mono`, `calQK_mono`).  The
-lever needs the OTHER variable: `calE`, `calP`, `calQK` are monotone in `G` at fixed `j`
-(`calE_mono_G`, `calP_mono_G`, `calQK_mono_G`), and `3072M ≤ s13GK K M` (`le_s13GK`), so every
+lever needs the OTHER variable: `calE` and `calP` are monotone in `G` at fixed `j`
+(`calE_mono_G`, `calP_mono_G`), and `3072M ≤ s13GK K M` (`le_s13GK`), so every
 gate that is a LOWER bound on `G` (`CalFrameK.G_gateK`, `64·Jb²M ≤ ηG`) survives the lever a
 fortiori, and every read of `1/𝒫` or `1/𝒬` only shrinks.
 
 ## The stones
 
 * `s13GK`, `s13GK_zero`, `s13GK_pos`, `one_le_s13GK`, `le_s13GK` — the base.
-* `calE_mono_G`, `calP_mono_G`, `calQK_mono_G` — G-monotonicity (NEW; class A).
-* `calP_le_gk` — the second of the three at the lever.
+* `calE_mono_G`, `calP_mono_G` — G-monotonicity (NEW; class A).
+* `calP_le_gk` — the second of the two at the lever.
 * `calE_gk_one`, `calP_gk_one_eq`, `calQK_gk_one_eq` — the level-1 transport.
 * `calE_gk_two` — the level-2 identity.
 
@@ -87,11 +87,6 @@ lemma calE_mono_G (A j : ℕ) {G G' : ℕ} (h : G ≤ G') : calE A G j ≤ calE 
 lemma calP_mono_G (A j : ℕ) {G G' : ℕ} (h : G ≤ G') : calP A G j ≤ calP A G' j := by
   rw [calP, calP]
   exact Nat.pow_le_pow_right (by norm_num) (calE_mono_G A j h)
-
-/-- `calQK A G M j = 2^{(j²M)e_j}` is monotone in the base `G`. -/
-lemma calQK_mono_G (A M j : ℕ) {G G' : ℕ} (h : G ≤ G') : calQK A G M j ≤ calQK A G' M j := by
-  rw [calQK, calQK]
-  exact Nat.pow_le_pow_right (by norm_num) (Nat.mul_le_mul le_rfl (calE_mono_G A j h))
 
 /-- `calP A (3072 * M) j ≤ calP A (s13GK K M) j`: the `P`-ladder is monotone in `G`
 (`calP_mono_G`, `le_s13GK`). Read by `ThmA2`; not read in this file. -/

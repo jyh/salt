@@ -560,9 +560,9 @@ rewritten to `s13GK K M`; nothing else moves.
 The covering machinery of §1–§4 (`integral_door_cover_le_clean`, `door_weight_absorb`,
 `block_weight_exchange`) is datum-abstract — it never reads `G` — so the assembly transfers
 byte-for-byte once `doorSievedCoeff_gk` is in place.  What genuinely moves is the SIEVE SET:
-`calP (Adoor M) (s13GK K M) 2` and `calQK (Adoor M) (s13GK K M) M 2` grow with `K`
-(`calP_mono_G`, `calQK_mono_G`), so `𝒮` is a different set and these are true twins, not
-transports. -/
+`calP (Adoor M) (s13GK K M) 2` and `calQK (Adoor M) (s13GK K M) M 2` grow with `K` (powers of 2
+with the factor `calE` in the exponent, `calE_mono_G`), so `𝒮` is a different set and these are
+true twins, not transports. -/
 
 /-- **THE DOOR'S SIEVED DATUM AT THE LEVER** — `doorSievedCoeff` (:359) at `G := s13GK K M`.
 Byte-exactly the coefficient sequence inside `M4Close.M4SievedDoorSq_gk`. -/
