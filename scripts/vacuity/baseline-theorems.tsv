@@ -421,8 +421,6 @@ tyHash	name
 1656180476	Salt.HB.crtFactor₁_unique
 305896773	Salt.HB.crtFactor₂_unique
 2910432713	Salt.HB.efZfrCeil_le_one
-1577130670	Salt.HB.ert2_log_Zz_ge
-2332800915	Salt.HB.ert2_log_le_rpow_eighth
 3211982357	Salt.HB.evenCornerSum_eq_zero_of_chiRe_two_ne
 3552827497	Salt.HB.evenCornerSum_le_crude
 516283379	Salt.HB.evenCorner_exponent_split
@@ -592,7 +590,6 @@ tyHash	name
 2837114043	Salt.MR.calFrameK_satisfiable_scaled_L_gk
 3317261940	Salt.MR.calFrameK_satisfiable_scaled_gk
 4278390671	Salt.MR.calP_door_one_le_two_gk
-2395088469	Salt.MR.calQK_mono_G
 2974710293	Salt.MR.calibrated_block_nonempty
 3956826202	Salt.MR.calibrated_block_nonemptyK
 3024418510	Salt.MR.calibrated_ratio_not_MR_shape
@@ -926,7 +923,6 @@ tyHash	name
 1120947498	Salt.MR.lorentz_compare
 823744098	Salt.MR.low_leg_shift
 1035590373	Salt.MR.m4Demand_nonneg
-4043641659	Salt.MR.m4MrowChi_le_a2Mrow_L
 2806493628	Salt.MR.m4Wnat_mono
 3168360768	Salt.MR.m4_arith_M0_window_nonempty
 1246907993	Salt.MR.m4_arith_M0_window_nonempty_rho
@@ -1592,7 +1588,6 @@ tyHash	name
 249047279	Salt.SW.fourfold_pos_of_one_lt
 2486041816	Salt.SW.fourfold_vonMangoldt_nonneg
 3070815439	Salt.SW.hCoef_prime_of_not_dvd
-1873389977	Salt.SW.isRelPrime_of_primes_ne
 4189845828	Salt.SW.jutilaDetector_floor_F5
 2558254971	Salt.SW.jutilaLocal_mul_of_coprime
 3508340049	Salt.SW.jutilaLocal_prime

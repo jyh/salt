@@ -6081,59 +6081,13 @@ theorem m4_chiSummedN_supplied_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {RS :
     linarith
 /-! ## §6 — `M4RowsChi` -/
 
-/-- **THE DOOR BRIDGE** (`m4MrowChi_le_a2Mrow_L`).  At the door family and the vacuous ball,
-the per-`χ` row number sits inside the frozen interface's `a2Mrow_L`. -/
-theorem m4MrowChi_le_a2Mrow_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd) {Ct Cp X ε : ℝ}
-    (hCp : 0 ≤ Cp) :
-    m4MrowChi Ct Cp (AdoorL M) (3072 * M) M 2 Xd (H1doorL M) (1 / 12) X ε 0
-      ≤ a2Mrow_L Ct Cp M Xd X ε := by
-  have hM0 : (0 : ℝ) < (M : ℝ) := by exact_mod_cast hM
-  have hlvl := level1_term_door_decays_L (M := M) hM (R := 9) (by norm_num)
-  have hRS0 : (0 : ℝ) ≤ (∑ j ∈ Finset.Icc 1 2,
-      ((Xd : ℝ) * ((2 * Real.exp 1 * (Xd : ℝ) / calH (H1doorL M) j + 1)
-          * (Real.exp 1 / (Xd : ℝ) ^ 2))
-        + 16 * Real.logb 2 (2 * (Xd : ℝ))
-            / ((calP (AdoorL M) (3072 * M) j : ℕ) : ℝ)
-        + 1 / (Xd : ℝ))) + Cp * (2 / (M : ℝ)) := by
-    have h2 : (0 : ℝ) ≤ Cp * (2 / (M : ℝ)) := by positivity
-    linarith [m4_rowsSum_nonneg (A := AdoorL M) (G := 3072 * M) (Jb := 2) (Xd := Xd)
-      (H1 := H1doorL M) hXd (H1door_two_L hM)]
-  unfold m4MrowChi a2Mrow_L a2Level1_L a2RowsSum_L
-  have hlvl' : 18 * (calH (H1doorL M) 1
-        * Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ) + 1)
-      * ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) ^ (-(2 * mrAlpha (1 / 12 : ℝ) 1))
-      * (4 * (calH (H1doorL M) 1 / (1 - 2 * mrAlpha (1 / 12 : ℝ) 1))
-            * Real.exp ((1 - 2 * mrAlpha (1 / 12 : ℝ) 1) / calH (H1doorL M) 1)
-          + 60 * (calH (H1doorL M) 1 / mrAlpha (1 / 12 : ℝ) 1)
-              * Real.exp (4 * mrAlpha (1 / 12 : ℝ) 1 / calH (H1doorL M) 1))
-      ≤ 47520 * ((Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ)) ^ ((1 : ℝ) / 3)
-          / ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 12)) := by
-    calc 18 * (calH (H1doorL M) 1
-            * Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ) + 1)
-          * ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) ^ (-(2 * mrAlpha (1 / 12 : ℝ) 1))
-          * (4 * (calH (H1doorL M) 1 / (1 - 2 * mrAlpha (1 / 12 : ℝ) 1))
-                * Real.exp ((1 - 2 * mrAlpha (1 / 12 : ℝ) 1) / calH (H1doorL M) 1)
-              + 60 * (calH (H1doorL M) 1 / mrAlpha (1 / 12 : ℝ) 1)
-                  * Real.exp (4 * mrAlpha (1 / 12 : ℝ) 1 / calH (H1doorL M) 1))
-        = 2 * (calH (H1doorL M) 1
-              * Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ) + 1) * 9
-            * ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) ^ (-(2 * mrAlpha (1 / 12 : ℝ) 1))
-            * (4 * (calH (H1doorL M) 1 / (1 - 2 * mrAlpha (1 / 12 : ℝ) 1))
-                  * Real.exp ((1 - 2 * mrAlpha (1 / 12 : ℝ) 1) / calH (H1doorL M) 1)
-                + 60 * (calH (H1doorL M) 1 / mrAlpha (1 / 12 : ℝ) 1)
-                    * Real.exp (4 * mrAlpha (1 / 12 : ℝ) 1 / calH (H1doorL M) 1)) := by ring
-      _ ≤ 5280 * 9 * ((Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ)) ^ ((1 : ℝ) / 3)
-            / ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 12)) := hlvl
-      _ = 47520 * ((Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ)) ^ ((1 : ℝ) / 3)
-            / ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 12)) := by ring
-  linarith
-
-/-- **THE DOOR BRIDGE, AT THE G-LEVER** (`m4MrowChi_le_a2Mrow_L_gk`).  The
-landed proof at `G := s13GK K M`: `level1_term_door_decays_L_gk` supplies the level-1 leg
+/-- **THE DOOR BRIDGE, AT THE G-LEVER** (`m4MrowChi_le_a2Mrow_L_gk`).  At
+the door family and the vacuous ball, the per-`χ` row number sits inside the frozen interface's
+`a2Mrow_L_gk`.  `level1_term_door_decays_L_gk` supplies the level-1 leg
 (K-INVARIANT, `ThmA2.a2Level1_gk_eq` puts it back as `a2Level1_L M`), and the Lemma-12 rows land
-in `a2RowsSum_L_gk`.  NOTE THE POLARITY: this is NOT `a2Mrow_L_gk_le` composed with the landed
-bridge — the target `a2Mrow_L_gk` is the SMALLER number, so the estimate is re-derived, not
-weakened through. -/
+in `a2RowsSum_L_gk`.  NOTE THE POLARITY: this does NOT follow by `a2Mrow_L_gk_le` from the bound
+by `a2Mrow_L` — the target `a2Mrow_L_gk` is the SMALLER number, so the estimate is derived at
+`G := s13GK K M`. -/
 theorem m4MrowChi_le_a2Mrow_L_gk (K : ℕ) {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd) {Ct Cp X ε : ℝ}
     (hCp : 0 ≤ Cp) :
     m4MrowChi Ct Cp (AdoorL M) (s13GK K M) M 2 Xd (H1doorL M) (1 / 12) X ε 0
@@ -6341,7 +6295,7 @@ theorem m4_chiSummedFreeRow_of_big_L {R : ChowlaRegime} {M : ℕ} {RSbig : ℕ �
     exact m4_chiSummedFreeRow_trivial_L R M H hlo hhi L hLH q hq hqQ j hjL A hA hAj hAsq hAx
       hAcap s hsL
 
-/-- `M4ChiSummedFreeRowBig_L` (:6294), at the lever. -/
+/-- `M4ChiSummedFreeRowBig_L` (:6248), at the lever. -/
 def M4ChiSummedFreeRowBig_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (RSbig : ℕ → ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
     (q : ℝ) ≤ arcDen 12 H → ∀ j ≤ Nat.log 2 L, doorRowFloorL M ≤ j → ∀ A : ℕ, 0 < A →
@@ -6350,7 +6304,7 @@ def M4ChiSummedFreeRowBig_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (RSbig : �
       ∀ s ≤ L,
         ∑ χ : DirichletCharacter ℂ q, chiFreeRowSq_L_gk K χ M j (A + s) ≤ RSbig j H
 
-/-- `m4_chiSummedFreeRow_of_big_L` (:6333), at the lever. -/
+/-- `m4_chiSummedFreeRow_of_big_L` (:6287), at the lever. -/
 theorem m4_chiSummedFreeRow_of_big_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {RSbig : ℕ → ℕ → ℝ}
     (hbig : M4ChiSummedFreeRowBig_L_gk K R M RSbig) :
     M4ChiSummedFreeRow_L_gk K R M (m4ChiRowGraded_L M RSbig) := by
@@ -6675,7 +6629,7 @@ theorem m4_freeBlockSup_of_chiSummed_L {R : ChowlaRegime} {M : ℕ} {Bcl : ℕ �
   m4_freeBlockSup_of_chiSummedAZ (AdoorL M) (3072 * M)
     (fun hq hqW hW b => subWindowSup_sq_le_strata_L hM hq hqW hW b) hBcl0 hgate hchi
 
-/-- `coprime_window_expansion_L` (:6372), at the lever. -/
+/-- `coprime_window_expansion_L` (:6326), at the lever. -/
 theorem coprime_window_expansion_L_gk (K : ℕ) {q : ℕ} [NeZero q] (M Kw n : ℕ) (b : ℤ) :
     ∑ r ∈ (Finset.range q).filter (fun r => Nat.Coprime q r),
         ratPhase b q r * ∑ m ∈ windowClass Kw n q r, doorSievedCoeff_L_gk K M m
@@ -6724,7 +6678,7 @@ theorem coprime_window_expansion_L_gk (K : ℕ) {q : ℕ} [NeZero q] (M Kw n : �
         rw [chiGaussSum, Finset.sum_mul, Finset.mul_sum]
         exact Finset.sum_congr rfl fun r _ => by ring
 
-/-- `norm_sq_coprime_window_le_L` (:6423), at the lever. -/
+/-- `norm_sq_coprime_window_le_L` (:6377), at the lever. -/
 theorem norm_sq_coprime_window_le_L_gk (K : ℕ) {q : ℕ} [NeZero q] (M : ℕ) {Kw Lw : ℕ} (hK : Kw ≤ Lw)
     (n : ℕ) (b : ℤ) :
     ‖∑ r ∈ (Finset.range q).filter (fun r => Nat.Coprime q r),
@@ -6738,7 +6692,7 @@ theorem norm_sq_coprime_window_le_L_gk (K : ℕ) {q : ℕ} [NeZero q] (M : ℕ) 
   have h0 : (0 : ℝ) ≤ ‖∑ m ∈ doorSievedWindow_L_gk K M Kw n, liouChi χ m‖ := norm_nonneg _
   nlinarith only [h, h0]
 
-/-- `class_rat_dilate_L` (:6451), at the lever. -/
+/-- `class_rat_dilate_L` (:6405), at the lever. -/
 theorem class_rat_dilate_L_gk (K : ℕ) {M Kw n q r : ℕ} {W : ℝ} (hM : 1 ≤ M) (hq : 0 < q)
     (hdW : ((Nat.gcd r q : ℕ) : ℝ) ≤ W)
     (hW : W < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ)) :
@@ -6772,7 +6726,7 @@ theorem class_rat_dilate_L_gk (K : ℕ) {M Kw n q r : ℕ} {W : ℝ} (hM : 1 ≤
 
 set_option maxHeartbeats 1600000 in
 -- same cause as the un-levered twin above
-/-- `stratum_sq_le_chiSummed_L` (:6498), at the lever. -/
+/-- `stratum_sq_le_chiSummed_L` (:6452), at the lever. -/
 theorem stratum_sq_le_chiSummed_L_gk (K : ℕ) {M Kw n q d Lw : ℕ} {W : ℝ} (hM : 1 ≤ M) (hq : 0 < q)
     (hd0 : 0 < d) (hdq : d ∣ q) (hdW : (d : ℝ) ≤ W)
     (hW : W < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ)) (b : ℤ)
@@ -6813,15 +6767,15 @@ theorem stratum_sq_le_chiSummed_L_gk (K : ℕ) {M Kw n q d Lw : ℕ} {W : ℝ} (
   rw [Finset.sum_congr rfl hround, norm_mul, liouvilleC_norm hd0.ne', one_mul]
   exact norm_sq_coprime_window_le_L_gk K M hlen (n / d) b
 
-/-- `strataTerm_L` (:6541), at the lever. -/
+/-- `strataTerm_L` (:6495), at the lever. -/
 def strataTerm_L_gk (K : ℕ) (M q L d n : ℕ) : ℝ :=
   ∑ χ : DirichletCharacter ℂ (q / d), (doorChiSup_L_gk K χ M (capL L d) (n / d)) ^ 2
 
-/-- `strataTerm_nonneg_L` (:6546), at the lever. -/
+/-- `strataTerm_nonneg_L` (:6500), at the lever. -/
 theorem strataTerm_nonneg_L_gk (K : ℕ) (M q L d n : ℕ) : 0 ≤ strataTerm_L_gk K M q L d n :=
   Finset.sum_nonneg fun _ _ => sq_nonneg _
 
-/-- `subWindowSup_sq_le_strata_L` (:6555), at the lever. -/
+/-- `subWindowSup_sq_le_strata_L` (:6509), at the lever. -/
 theorem subWindowSup_sq_le_strata_L_gk (K : ℕ) {M n q L : ℕ} {W : ℝ} (hM : 1 ≤ M) (hq : 0 < q)
     (hqW : (q : ℝ) ≤ W) (hW : W < ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ)) (b : ℤ) :
     (subWindowSup (doorSievedCoeff_L_gk K M) L n ((b : ℝ) / (q : ℝ))) ^ 2
@@ -6894,7 +6848,7 @@ theorem subWindowSup_sq_le_strata_L_gk (K : ℕ) {M n q L : ℕ} {W : ℝ} (hM :
     _ ≤ (∑ d ∈ q.divisors, (1 : ℝ) / (d : ℝ))
           * ∑ d ∈ q.divisors, (d : ℝ) * strataTerm_L_gk K M q L d n := hcs
 
-/-- `m4_freeBlockSup_of_chiSummed_L` (:6661), at the lever. -/
+/-- `m4_freeBlockSup_of_chiSummed_L` (:6615), at the lever. -/
 theorem m4_freeBlockSup_of_chiSummed_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {Bcl : ℕ → ℝ}
     (hM : 1 ≤ M)
     (hBcl0 : ∀ H : ℕ, 0 ≤ Bcl H)
@@ -7288,7 +7242,7 @@ theorem m4_wave_closed_T0_discharged_L (Qm : ℕ) :
     (hcar H hlo hhi q hq hqQ i hik χ j hjL hj0 s hsH)
 
 /-- **THE DOOR ROW'S CARRIED REGISTER, ARM 1 DISCHARGED, AT THE G-LEVER**
-(`DoorRowCarriedT0_L_gk`) — `DoorRowCarriedT0_L` (:7043) with `(K : ℕ)` first and every
+(`DoorRowCarriedT0_L_gk`) — `DoorRowCarriedT0_L` (:6997) with `(K : ℕ)` first and every
 `3072·M` at `s13GK K M`.  `a2RowsSum_L M Xd`, `a2Level1_L M`, `calH (H1doorL M)` and
 `doorRowFloorL M` are LEVEL 1, hence K-INVARIANT, and keep their landed names — the same
 convention `M4DoorClose.DoorRowCarried_gk` fixes.  `DoorRowT0Gates` is `G`-FREE (it names no
@@ -7632,7 +7586,7 @@ set_option maxHeartbeats 1600000 in
 -- `m4_wave_structurally_closed_L_gk`'s own budget: the register mentions `DoorRowCarriedT0_L_gk`
 -- under six binders, and that is the whole cost
 /-- **THE M4 WAVE, `T₀`-ARM DISCHARGED, AT THE LEVER** — `m4_wave_closed_T0_discharged_L`
-(:7232). -/
+(:7186). -/
 theorem m4_wave_closed_T0_discharged_L_gk (K : ℕ) (hK : K ≤ 170000000) (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧

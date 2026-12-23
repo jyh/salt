@@ -83,16 +83,6 @@ lemma ert2_Zz_pow8_le {z : ℕ} (hz1 : 1 ≤ z) : (Zz z : ℝ) ^ 8 ≤ (z : ℝ)
     rw [← Real.rpow_natCast ((z : ℝ) ^ ((1 : ℝ) / 16)) 8, ← Real.rpow_mul hzpos.le]; norm_num
   rw [h2] at h1; exact h1
 
-/-- `log z ≤ 8·z^{1/8}` (T2′-local copy). -/
-lemma ert2_log_le_rpow_eighth {z : ℕ} (hz1 : 1 ≤ z) :
-    Real.log z ≤ 8 * (z : ℝ) ^ ((1 : ℝ) / 8) := by
-  have hzpos : (0 : ℝ) < z := by exact_mod_cast hz1
-  have hr : (0 : ℝ) < (z : ℝ) ^ ((1 : ℝ) / 8) := Real.rpow_pos_of_pos hzpos _
-  have hstep : Real.log ((z : ℝ) ^ ((1 : ℝ) / 8)) ≤ (z : ℝ) ^ ((1 : ℝ) / 8) - 1 :=
-    Real.log_le_sub_one_of_pos hr
-  rw [Real.log_rpow hzpos] at hstep
-  linarith
-
 /-- `Zz z < z` (T2′-local copy: `z^{1/16} < z` for `z ≥ 2`). -/
 lemma ert2_Zz_lt_z {z : ℕ} (hz2 : 2 ≤ z) : Zz z < z := by
   have hzR : (1 : ℝ) < (z : ℝ) := by exact_mod_cast (by omega : 1 < z)
@@ -121,35 +111,6 @@ lemma ert2_one_le_K {z : ℕ} (hz100 : 100 ^ 16 ≤ z) : 1 ≤ ert2K z := by
   refine Nat.le_floor ?_
   calc ((1 : ℕ) : ℝ) = (1 : ℝ) ^ ((1 : ℝ) / 4) := by rw [Real.one_rpow]; norm_num
     _ ≤ (z : ℝ) ^ ((1 : ℝ) / 4) := Real.rpow_le_rpow (by norm_num) hz1 (by norm_num)
-
-/-- **The sift-floor conversion** (T2′-local copy): `(log z)/32 ≤ log (Zz z)`. -/
-lemma ert2_log_Zz_ge {z : ℕ} (hz100 : 100 ^ 16 ≤ z) : Real.log z / 32 ≤ Real.log (Zz z) := by
-  have hz1 : 1 ≤ z := le_trans (Nat.one_le_pow _ _ (by norm_num)) hz100
-  have hzpos : (0 : ℝ) < z := by exact_mod_cast hz1
-  have hZz100 : 100 ≤ Zz z := Zz_ge_100 hz100
-  have hfl : (z : ℝ) ^ ((1 : ℝ) / 16) - 1 ≤ (Zz z : ℝ) := by
-    rw [Zz]; exact le_of_lt (Nat.sub_one_lt_floor _)
-  have hr2 : (2 : ℝ) ≤ (z : ℝ) ^ ((1 : ℝ) / 16) := by
-    have h100 : ((100 : ℕ) : ℝ) ≤ (Zz z : ℝ) := by exact_mod_cast hZz100
-    calc (2 : ℝ) ≤ ((100 : ℕ) : ℝ) := by norm_num
-      _ ≤ (Zz z : ℝ) := h100
-      _ ≤ (z : ℝ) ^ ((1 : ℝ) / 16) := ert2_Zz_le_rpow
-  have hhalf : (z : ℝ) ^ ((1 : ℝ) / 16) / 2 ≤ (Zz z : ℝ) := by linarith
-  have hlog1 : Real.log ((z : ℝ) ^ ((1 : ℝ) / 16) / 2) ≤ Real.log (Zz z) :=
-    Real.log_le_log (by positivity) hhalf
-  have hlog2 : Real.log ((z : ℝ) ^ ((1 : ℝ) / 16) / 2)
-      = (1 / 16) * Real.log z - Real.log 2 := by
-    rw [Real.log_div (by positivity) (by norm_num), Real.log_rpow hzpos]
-  have hlz : 32 * Real.log 2 ≤ Real.log z := by
-    have h216 : ((2 : ℝ) ^ 32) ≤ ((100 : ℝ) ^ 16) := by norm_num
-    have hz100R : ((100 : ℝ) ^ 16) ≤ (z : ℝ) := by exact_mod_cast hz100
-    calc 32 * Real.log 2 = Real.log ((2 : ℝ) ^ 32) := by rw [Real.log_pow]; push_cast; ring
-      _ ≤ Real.log ((100 : ℝ) ^ 16) := Real.log_le_log (by positivity) h216
-      _ ≤ Real.log z := Real.log_le_log (by positivity) hz100R
-  calc Real.log z / 32 = (1 / 16) * Real.log z - Real.log z / 32 := by ring
-    _ ≤ (1 / 16) * Real.log z - Real.log 2 := by linarith
-    _ = Real.log ((z : ℝ) ^ ((1 : ℝ) / 16) / 2) := hlog2.symm
-    _ ≤ Real.log (Zz z) := hlog1
 
 /-- `z ≤ x` in-regime (`z ≤ z³ ≤ x`). -/
 lemma ert2_z_le_x {z x : ℕ} (hz100 : 100 ^ 16 ≤ z) (hzx : (z : ℝ) ^ 3 ≤ x) : z ≤ x := by
