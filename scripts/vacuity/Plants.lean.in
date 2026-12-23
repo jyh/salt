@@ -28,9 +28,15 @@ def VacBunOpen (n : Nat) : Prop := n < 0
 theorem vacBun_useOpen (n : Nat) (h : VacBunOpen n) : n = 7 := absurd h (Nat.not_lt_zero n)
 def VacBunDeclared (n : Nat) : Prop := n < 0
 theorem vacBun_useDeclared (n : Nat) (h : VacBunDeclared n) : n = 9 := absurd h (Nat.not_lt_zero n)
--- a declared body is read THROUGH what it names: `plants` runs a second time with another `vacDeepLeaf`,
--- which leaves the own hash of these two bundles and must move their deep hash, one by definitions, one by a structure
+-- a declared body is read THROUGH what it names: `plants` runs a second time with other bodies for the first three of
+-- these four lines and another name for the last. The own hash of the four bundles below stays. The deep hash must move
+-- for three: one names `vacDeepLeaf` by definitions, one by a structure, and one names two definitions that trade their
+-- bodies. It must stay for the fourth, `VacBunLent`: `vacBorrower` takes over the small proof inside `vacLender`, and
+-- the name of the lender is not part of what the borrower says.
 def vacDeepLeaf : Nat := 1
+def vacTradeA : Nat := 1
+def vacTradeB : Nat := 2
+def vacLender : Fin 77 := ⟨5, by omega⟩
 def vacDeepMid (n : Nat) : Nat := n + vacDeepLeaf
 def VacBunDeep (n : Nat) : Prop := vacDeepMid n < 0
 theorem vacBun_useDeep (n : Nat) (h : VacBunDeep n) : n = 19 := absurd h (Nat.not_lt_zero _)
@@ -39,6 +45,18 @@ structure VacDeepBox where
 def VacBunDeepS (n : Nat) : Prop := VacDeepBox → n < 0
 theorem vacBun_useDeepS (n : Nat) (h : VacBunDeepS n) : n = 20 :=
   absurd (h ⟨⟨0, Nat.succ_pos _⟩⟩) (Nat.not_lt_zero n)
+def VacBunTrade (n : Nat) : Prop := n + vacTradeA < vacTradeB
+theorem vacBun_useTrade (n : Nat) (_ : VacBunTrade n) : n + 0 = n := rfl
+def vacBorrower : Fin 77 := ⟨5, by omega⟩
+def VacBunLent (n : Nat) : Prop := vacBorrower.val + n < 0
+theorem vacBun_useLent (n : Nat) (h : VacBunLent n) : n = 24 := absurd h (Nat.not_lt_zero _)
+-- without the loan the plant tests nothing: the borrower must name a theorem that is not its own
+#eval show Lean.CoreM Unit from do
+  let env ← Lean.getEnv
+  let some ci := env.find? `vacBorrower | throwError "no vacBorrower"
+  let lent := (ci.value?.getD ci.type).getUsedConstants.filter fun c =>
+    (env.find? c matches some (.thmInfo _)) && !(`vacBorrower).isPrefixOf c
+  if lent.isEmpty then throwError "vacBorrower has borrowed no proof: VacBunLent tests nothing"
 def VacBunOld (n : Nat) : Prop := n < 0
 theorem vacBun_useOld (n : Nat) (h : VacBunOld n) : n = 10 := absurd h (Nat.not_lt_zero n)
 def VacBunRef (n : Nat) : Prop := n < 0

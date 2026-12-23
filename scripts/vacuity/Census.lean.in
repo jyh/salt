@@ -176,13 +176,24 @@ def proofCarrying (env : Environment) (structs : Array Name) : MetaM (Std.HashSe
         changed := true
   return pcs
 
+/-- `e` with one name for every theorem that it names. Which proof stands in a body says nothing: what is
+proved is in the term itself wherever a value depends on it. And Lean lends a helper proof of one
+definition (`A._proof_1`) to the next that needs the same, so that the name of a theorem would tie the
+borrower's hash to a definition that it does not use. -/
+def noThm (env : Environment) (e : Expr) : Expr :=
+  e.replace fun
+    | .const c _ => match env.find? c with
+      | some (.thmInfo _) => some (.const `theorem [])
+      | _ => none
+    | _ => none
+
 /-- What `n` says by itself: the hash of its name, its type and its body (a definition's value, the
-constructors' types of an inductive type), and the constants of OURS that these name. Nothing for a
-theorem: its proof is no part of what a definition says, and its name is in the hash of who names it. -/
+constructors' types of an inductive type), with one name for all theorems, and the constants of OURS
+that these name. Nothing for a theorem. -/
 def ownHash (env : Environment) (n : Name) : Option (UInt64 × Array Name) :=
   let of (ci : ConstantInfo) (bodies : Array Expr) :=
     let es := #[ci.type] ++ bodies
-    some (es.foldl (fun h e => mixHash h e.hash) n.hash,
+    some (es.foldl (fun h e => mixHash h (noThm env e).hash) n.hash,
       es.foldl (fun s e => s ++ e.getUsedConstants.filter (isOurs env)) #[])
   match env.find? n with
   | none | some (.thmInfo _) => none

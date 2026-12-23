@@ -131,7 +131,9 @@ LIMITS = """LIMITS (printed with every verdict):
     changed is printed (DECLARED) by a run with --base-ref, not gated.
   - A row of DECLARED-OPEN.tsv holds the bundle's DEEP hash: of its type and body, and of those of
     every `Salt` definition, structure and inductive type that they name, through any number of names.
-    A theorem enters by its name only, and so does everything of core and mathlib.
+    Everything of core and mathlib enters by its name only. A theorem does not enter at all: which
+    proof stands in a body is not read (what is proved is in the term where a value depends on it).
+    A private definition has the name of its file in its own, so moving the file moves the hash.
   - The body hash of the baseline list is of the bundle's own type and body: a definition that the
     body NAMES can change under it unseen. (`TwinB_min := TwinTypeII` kept its body hash on
     2026-12-02, when the body of `TwinTypeII` changed.)
@@ -774,16 +776,21 @@ PLANT_EXPECT = {
                "vacPlant_gatedBin": (1, 1), "vacPlant_unreadNeg": (0, 0), "vacPlant_orphan": (0, 0),
                "vacBun_useSat": (0, 0)},
 }
-PLANT_DEEP = ("VacBunDeep", "VacBunDeepS")
-PLANT_EDIT = ("def vacDeepLeaf : Nat := 1\n", "def vacDeepLeaf : Nat := 2\n")  # the second run: both of PLANT_DEEP name it, through others
-PLANT_REGISTRY = ("VacBunDeclared", "VacBunRef", "VacBunEmpty", "VacBunImp", "VacBunRefStr", *PLANT_DEEP)  # each at its own deep hash
+PLANT_DEEP = ("VacBunDeep", "VacBunDeepS", "VacBunTrade")  # these move in the second run, and no other
+# the second run: another value for a definition that two of PLANT_DEEP name through others, two definitions that trade
+# their bodies (a sum of hashes without the names would not see it), and another name for a definition that only LENDS a proof
+PLANT_EDIT = ("def vacDeepLeaf : Nat := 1\ndef vacTradeA : Nat := 1\ndef vacTradeB : Nat := 2\ndef vacLender : ",
+              "def vacDeepLeaf : Nat := 2\ndef vacTradeA : Nat := 2\ndef vacTradeB : Nat := 1\ndef vacLenderNew : ")
+PLANT_REGISTRY = ("VacBunDeclared", "VacBunRef", "VacBunEmpty", "VacBunImp", "VacBunRefStr", "VacBunLent", *PLANT_DEEP)  # each at its own deep hash
 
 
 def check_edited(buns, edited) -> list[str]:
-    """Two runs of the plants, the second with another `vacDeepLeaf`: only the deep hashes of PLANT_DEEP move, and a row that
-    was written for the first run reads RED in the second."""
+    """Two runs of the plants, the second with PLANT_EDIT: only the deep hashes of PLANT_DEEP move (VacBunLent's stays, though
+    the definition that lent it a proof has another name), and a row that was written for the first run reads RED in the second."""
     one, two = ({b["bundle"]: b for b in t if b["module"] == "PLANTS"} for t in (buns, edited))
     bad = [] if one and one.keys() == two.keys() else [f"edited run: other bundles ({len(one)} and {len(two)})"]
+    if "VacBunLent" not in one:
+        bad.append("edited run: no VacBunLent, so nothing says that a lent proof stays out of the hash")
     for n in sorted(one.keys() & two.keys()):
         if one[n]["bodyHash"] != two[n]["bodyHash"]:
             bad.append(f"edited run: the body hash of {n} moved")
