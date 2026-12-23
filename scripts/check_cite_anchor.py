@@ -89,8 +89,10 @@ in another goes off; rekey_cites re-keys the first kind only, and the second not
 into the number, digits only, for an OFF cite of the form SELF or AWAY whose name has ONE keyword line, and prints
 `MENDED` with the old and the new number. It does not know what the author meant: a number that was put on purpose on
 another line, or that stands beside the wrong name, gets the name's line too. Read each printed cite in its sentence,
-or pin it. The other forms, and a name with several keyword lines, are left OFF and counted; so is a cite that shares
-its line, name and number with a pinned one.
+or pin it. The other forms, and a name with several keyword lines, are left OFF and counted. So is every OFF cite whose
+(citing file, cited file, name) has a pins row of another class than `owed`, whether the row covers a cite now or not:
+the edit that puts a cite off also takes a pinned one from under its row, and nobody but its reader knows which it was.
+So is a cite in a file whose bytes this script would not write back as they are (CRLF, a byte that is not UTF-8).
 
 THE PINS FILE (scripts/cite_anchor_pins.tsv; tab-separated; `#` lines are comments):
   citing <TAB> cited <TAB> name <TAB> offset <TAB> class <TAB> note
@@ -254,6 +256,11 @@ class Tree:
             with open(os.path.join(self.root, rel), encoding="utf-8", errors="replace") as fh:
                 self._lines[rel] = fh.read().split("\n")
         return self._lines[rel]
+
+    def exact(self, rel):
+        """True if the file's bytes are its lines joined by a newline: only then does writing the lines back change nothing."""
+        with open(os.path.join(self.root, rel), "rb") as fh:
+            return fh.read() == "\n".join(self.lines(rel)).encode("utf-8", "replace")
 
     def decls(self, rel):
         """last name component -> the keyword lines (1-based) that declare it."""
@@ -581,15 +588,16 @@ def judge(cites, pins):
     return off, pinned, unused
 
 
-def mend(tree, off, pinned=()):
+def mend(tree, off, pins=()):
     """(texts, edits, left). For each cite of OFF of the form SELF or AWAY whose name has one keyword line: its number
     becomes that line, digits only. texts: citing file -> its new lines; edits: (citing, the line the number stands on,
-    name, old, new); left: how many OFF cites stay (another form, several keyword lines, a pinned twin on the line)."""
+    name, old, new); left: how many OFF cites stay (another form, several keyword lines, a pins row that somebody read
+    for that name between those two files, a file that would not be written back byte for byte)."""
     texts, edits, left = {}, [], 0
-    twins = {(r[0], r[1], r[3], r[4]) for r, _o in pinned}
+    held = {(p[0], p[1], p[2]) for p in pins if p[4] != "owed"}
     for r in off:
-        rel, ln, form, name, n, _st, _f, offs, _path = r
-        if form not in ("SELF", "AWAY") or len(offs) != 1 or (rel, ln, name, n) in twins:
+        rel, ln, form, name, n, _st, f, offs, _path = r
+        if form not in ("SELF", "AWAY") or len(offs) != 1 or (rel, f, last(name)) in held or not tree.exact(rel):
             left += 1
             continue
         L, i, new = texts.get(rel) or list(tree.lines(rel)), ln - 1, str(n - offs[0])
@@ -610,8 +618,8 @@ def mend(tree, off, pinned=()):
 def run_mend(root, pins_text, only=None, why=None, out=print):
     """--mend: write what mend() gives, print each edit, then the gate's own verdict on the mended tree."""
     tree = Tree(root, only)
-    off, pinned, _unused = judge(scan(root, tree=tree), parse_pins(pins_text)[0] if pins_text is not None else [])
-    texts, edits, left = mend(tree, off, pinned)
+    pins = parse_pins(pins_text)[0] if pins_text is not None else []
+    texts, edits, left = mend(tree, judge(scan(root, tree=tree), pins)[0], pins)
     for rel, L in texts.items():
         with open(os.path.join(root, rel), "w", encoding="utf-8", newline="") as fh:
             fh.write("\n".join(L))
@@ -619,8 +627,9 @@ def run_mend(root, pins_text, only=None, why=None, out=print):
         out(f"MENDED  {rel}:{ln}  `{name}` (:{old}) -> (:{new})"
             + ("  [the line is over 100 characters now]"
                if len(tree.lines(rel)[ln - 1]) <= 100 < len(texts[rel][ln - 1]) else ""))
-    out(f"mended: {len(edits)} cite(s) in {len(texts)} file(s), digits only; {left} OFF cite(s) of another form, with several "
-        f"keyword lines or beside a pinned twin are left. Read each in its sentence: the number is the NAME's line now")
+    out(f"mended: {len(edits)} cite(s) in {len(texts)} file(s), digits only; {left} OFF cite(s) are left: of another form, with "
+        f"several keyword lines, with a pins row for that name, or in a file that is not plain UTF-8 with newlines. Read each "
+        f"mended one in its sentence: the number is the NAME's line now")
     return run(root, pins_text, only=only, why=why, out=out)
 
 
@@ -1661,9 +1670,12 @@ def _self_test_inner():
         bareA = [x for x in offA if x[2] == "BARE"]
         awayA = [x for x in offA if x[1] == 3]
         treeM = Tree(da)
-        _tx, ed, stay = mend(treeM, *judge(scan(da), parse_pins(hdA + rowA(awayA[0]))[0])[:2])
-        check("mend: a pinned cite is not mended, a BARE one is left and counted, and mend() itself writes nothing",
-              len(bareA) == 1 and len(ed) == 6 and stay == 1 and 3 not in [e[1] for e in ed]
+        pinsA = parse_pins(hdA + rowA(awayA[0]))[0]
+        _tx, ed, stay = mend(treeM, judge(scan(da), pinsA)[0], pinsA)
+        farA = [x for x in offA if last(x[3]) == "far" and x[1] != 3]
+        check("mend: a pinned cite is not mended, nor another of that name; a BARE one is left; all are counted, and mend() "
+              "itself writes nothing",
+              len(bareA) == 1 and len(farA) == 3 and len(ed) == 3 and stay == 4 and "far" not in [last(e[2]) for e in ed]
               and {rel: read_(rel) for rel in treeA.files} == before
               and {rel: treeM.lines(rel) for rel in treeA.files} == before)
         pinB = hdA + rowA(bareA[0])                                   # from here the BARE one has its row
@@ -1691,16 +1703,45 @@ def _self_test_inner():
         rcO = run_mend(da, pinB, out=sinkO.append)
         check("mend: the other forms and a name with two keyword lines stay OFF, are counted, and the rc stays 1",
               rcO == 1 and [x for x in sinkO if x.startswith("MENDED ")] == ["MENDED  Salt/M.lean:1  `far` (:1) -> (:3)"]
-              and any("3 OFF cite(s) of another form" in x for x in sinkO)
+              and any("; 3 OFF cite(s) are left" in x for x in sinkO)
               and read_("Salt/M.lean")[:3] == ["-- `far` (:3) ON, `far` (:3) AWAY, `F.far` (:1) LEAF, `two` (:9) of two keyword lines", "",
                                                "-- `far` (`Salt/F.lean:1`) NAMED"])
-        with open(os.path.join(da, "Salt/N.lean"), "w", encoding="utf-8") as fh:
-            fh.write("-- `far` (:1) and `far` (:1)\n")
         rowN = "\t".join(["Salt/N.lean", F, "far", "-2", "hand", "self-test"]) + "\n"
-        offN, pinnedN, _u = judge([x for x in scan(da) if x[0] == "Salt/N.lean"], parse_pins(hdA + rowN)[0])
+        def pinned_(rel, text, row):
+            with open(os.path.join(da, rel), "wb") as fh:
+                fh.write(text)
+            pp = parse_pins(hdA + row)[0]
+            o, p, _u = judge([x for x in scan(da) if x[0] == rel], pp)
+            return o, p, pp
+        offN, pinnedN, ppN = pinned_("Salt/N.lean", b"-- `far` (:1) and `far` (:1)\n", rowN)
         check("mend: of two equal cites on one line with one pins row, the unpinned one is left: nobody can tell them apart",
-              len(offN) == 1 and len(pinnedN) == 1 and mend(Tree(da), offN, pinnedN) == ({}, [], 1)
+              len(offN) == 1 and len(pinnedN) == 1 and mend(Tree(da), offN, ppN) == ({}, [], 1)
               and len(mend(Tree(da), offN)[1]) == 1)
+        offN, pinnedN, ppN = pinned_("Salt/N.lean", b"-- `far` (:1)\n-- `far` (:1)\n", rowN)
+        check("mend: ... and so on two lines, where the row went to the first",
+              len(offN) == 1 and len(pinnedN) == 1 and mend(Tree(da), offN, ppN) == ({}, [], 1))
+        # the edit that puts the cite off takes it from under its row: `far` was on line 4 and pinned at (:6), +2; it is on 3 now
+        rowP = rowN.replace("\t-2\t", "\t+2\t")
+        offN, pinnedN, ppN = pinned_("Salt/N.lean", b"-- `far` (:6)\n", rowP)
+        check("mend: a cite whose row covers it no more is left, not taken for a plain drift; an `owed` row holds nothing",
+              len(offN) == 1 and pinnedN == [] and mend(Tree(da), offN, ppN) == ({}, [], 1)
+              and [e[3:] for e in mend(Tree(da), offN, parse_pins(hdA + rowP.replace("\thand\t", "\towed\t"))[0])[1]] == [(6, 3)])
+        sinkP = []
+        rcP = run_mend(da, hdA + rowP, only={"Salt/N.lean", "Salt/F.lean"}, out=sinkP.append)
+        with open(os.path.join(da, "Salt/N.lean"), "rb") as fh:
+            check("mend: ... the command itself leaves it too, says so, and the gate after it is red",
+                  fh.read() == b"-- `far` (:6)\n" and rcP == 1 and sinkP[0].startswith("mended: 0 cite(s)")
+                  and "; 1 OFF cite(s) are left" in sinkP[0])
+        raw_ = (b"-- `far` (:1)\r\n-- end\r\n", b"-- caf\xe9 `far` (:1)\n", b"-- caf\xc3\xa9 `far` (:1)\n")
+        got = []
+        for text in raw_:
+            o, _p, _pp = pinned_("Salt/N.lean", text, "")
+            left_, sinkR = mend(Tree(da), o)[2], []
+            run_mend(da, hdA, only={"Salt/N.lean", "Salt/F.lean"}, out=sinkR.append)
+            with open(os.path.join(da, "Salt/N.lean"), "rb") as fh:
+                got.append((len(o), left_, fh.read() == text))
+        check("mend: a file with CRLF or a byte that is not UTF-8 is left as it is, byte for byte; plain UTF-8 is mended",
+              got == [(1, 1, True), (1, 1, True), (1, 0, False)])
     # a sixth tree: the LEAF form, `Leaf.decl` (:N) in its three shapes (row 594): the file is named by its stem only
     lf = [f"-- `A.foo` (:{kfoo}) the plain shape on its keyword line",                                  # 1
           f"-- `A.foo` (`:{kfoo}`) the number in its own backticks",                                    # 2
