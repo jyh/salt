@@ -143,6 +143,9 @@ LIMITS = """LIMITS (printed with every verdict):
 def read_tsv(path: str) -> list[dict[str, str]]:
     with open(path, encoding="utf-8") as f:
         lines = [ln for ln in f if ln.strip() and not ln.startswith("#")]
+    cols = lines[0].rstrip("\n").split("\t") if lines else []
+    if len(set(cols)) != len(cols):  # DictReader would take the last of two; the ratchet reads the first
+        raise ValueError(f"{os.path.relpath(path, ROOT)}: a column twice in the header: {cols}")
     return list(csv.DictReader(lines, delimiter="\t"))
 
 
@@ -421,10 +424,11 @@ def ratchet(base_ref: str, paths: tuple[str, str] = (BL_THMS, BL_BUNS), allow_re
             # the base is a real commit and the file is not in it: this range INTRODUCES the list
             print(f"INTRODUCED {rel}: absent at {base_ref}, so this range writes the first list (not a ratchet red)")
             continue
-        # the KEY is the first column (a statement hash, a bundle name); the other columns are
-        # information (uses, conditional inhabitants) and may change without the list growing. Rows are COUNTED: a
-        # row stands for one theorem, so a second row with a listed statement is growth
-        old = collections.Counter(ln.split("\t")[0] for ln in p.stdout.splitlines() if ln and not ln.startswith("#"))
+        # a bundle's KEY is its name, the first column; the others are information (uses, conditional inhabitants) and may
+        # change. A theorem's row is compared WHOLE: with the name edited it would exempt another theorem of that statement,
+        # and a rename needs no edit (`settle` hands the row on when its theorem is gone). Rows are COUNTED: one stands for one
+        key = (lambda ln: ln) if default == BL_THMS else (lambda ln: ln.split("\t")[0])
+        old = collections.Counter(key(ln) for ln in p.stdout.splitlines() if ln and not ln.startswith("#"))
         try:
             with open(path, encoding="utf-8") as f:
                 new = [ln.rstrip("\n") for ln in f if ln.strip() and not ln.startswith("#")]
@@ -433,9 +437,9 @@ def ratchet(base_ref: str, paths: tuple[str, str] = (BL_THMS, BL_BUNS), allow_re
             continue
         shown = rel if os.path.abspath(path) == default else f"{os.path.relpath(path, ROOT)} (read in place of {rel})"
         for ln in new:
-            old[ln.split("\t")[0]] -= 1
-            if old[ln.split("\t")[0]] < 0:
-                added.append(f"{shown}: a key added since {base_ref}: {ln[:160]}")
+            old[key(ln)] -= 1
+            if old[key(ln)] < 0:
+                added.append(f"{shown}: a row added or edited since {base_ref}: {ln[:160]}")
         # a kept bundle's body hash is a PIN: a pull request that changes the body may not re-pin it
         if default == BL_BUNS:
             olines = [ln for ln in p.stdout.splitlines() if ln.strip() and not ln.startswith("#")]
@@ -1168,6 +1172,8 @@ def cmd_selftest(_a) -> int:
             fails.append(f"lists: {what} was not UNMEASURED (rc 2)")
     if gate_rc(full, [], registry="bundle\tkind\tsource\tnondegeneracy\nInh\tOPEN\ts\tn\n") != 1:
         fails.append("lists: a DECLARED-OPEN row of an inhabited bundle did not read RED (rc 1)")
+    if gate_rc(full, [], bundles="bundle\tbundle\tkind\tuses\tinhC\tbodyHash\nOld\tInh\tDEF\t1\t0\t7\n", report_only=True) != 2:
+        fails.append("lists: a bundle list with a doubled column was not UNMEASURED (the ratchet reads the first, the gate the last)")
     if gate_rc(full, [], bundles="bundle\tkind\tuses\tinhC\tbodyHash\nInh\tDEF\t1\t0\t7\n") != 1:
         fails.append("lists: a baseline row of an inhabited bundle did not read RED (rc 1)")
     # prune deletes the rows that exempt nothing and only those; on a foreign census it writes nothing
@@ -1209,7 +1215,12 @@ def cmd_selftest(_a) -> int:
                 f.write(body.rstrip("\n") + "\n" + again + "\n")
             if not any(again in ln for ln in ratchet("HEAD", (cp, BL_BUNS))):
                 fails.append("ratchet: a second row with a listed statement stayed green")
-            nratchet = 3
+            first = next(ln for ln in body.splitlines() if ln[:1].isdigit())
+            with open(cp, "w", encoding="utf-8") as f:
+                f.write(body.replace(first + "\n", first.split("\t")[0] + "\tselftest_other_name\n", 1))
+            if not any("selftest_other_name" in ln for ln in ratchet("HEAD", (cp, BL_BUNS))):
+                fails.append("ratchet: a row whose name was edited, to exempt another theorem of its statement, stayed green")
+            nratchet = 4
     # a row that DECLARED-UNUSED gains, or whose hash or reason changes, is printed for a reader; an unchanged list prints none
     if have_head and os.path.exists(UNUSED):
         with tempfile.TemporaryDirectory() as td:
@@ -1377,7 +1388,7 @@ def cmd_selftest(_a) -> int:
                          f"{out.getvalue().strip()[:70]!r}, not UNMEASURED")
     for f in fails:
         print(f"SELFTEST FAIL {f}")
-    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (gated arm: 3 arms + 3 mutants + the absent column; nested arm: 3 arms + 3 mutants + the absent column; 7 arms, 8 mutants, coverage, 20 gate exits, 26 arms of the two lists, 2 of prune, the SINGLE line and its closed uses, the ONE-POINT line and 4 mutants, "
+    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (gated arm: 3 arms + 3 mutants + the absent column; nested arm: 3 arms + 3 mutants + the absent column; 7 arms, 8 mutants, coverage, 20 gate exits, 27 arms of the lists, 2 of prune, the SINGLE line and its closed uses, the ONE-POINT line and 4 mutants, "
           f"{nratchet} ratchet arms)")
     return 0 if not fails else 1
 
