@@ -146,7 +146,7 @@ def read_tsv(path: str) -> list[dict[str, str]]:
     cols = lines[0].rstrip("\n").split("\t") if lines else []
     if len(set(cols)) != len(cols):  # DictReader would take the last of two; the ratchet reads the first
         raise ValueError(f"{os.path.relpath(path, ROOT)}: a column twice in the header: {cols}")
-    return list(csv.DictReader(lines, delimiter="\t"))
+    return list(csv.DictReader(lines, delimiter="\t", quoting=csv.QUOTE_NONE))  # a quote is a character: the ratchet cuts at tabs
 
 
 def read_census(prefix: str) -> tuple[list[dict], list[dict]]:
@@ -439,7 +439,7 @@ def ratchet(base_ref: str, paths: tuple[str, str] = (BL_THMS, BL_BUNS), allow_re
         for ln in new:
             old[key(ln)] -= 1
             if old[key(ln)] < 0:
-                added.append(f"{shown}: a row added or edited since {base_ref}: {ln[:160]}")
+                added.append(f"{shown}: a row added or edited since {base_ref}{' (a rename needs no edit)' if default == BL_THMS else ''}: {ln[:160]}")
         # a kept bundle's body hash is a PIN: a pull request that changes the body may not re-pin it
         if default == BL_BUNS:
             olines = [ln for ln in p.stdout.splitlines() if ln.strip() and not ln.startswith("#")]
@@ -1172,8 +1172,10 @@ def cmd_selftest(_a) -> int:
             fails.append(f"lists: {what} was not UNMEASURED (rc 2)")
     if gate_rc(full, [], registry="bundle\tkind\tsource\tnondegeneracy\nInh\tOPEN\ts\tn\n") != 1:
         fails.append("lists: a DECLARED-OPEN row of an inhabited bundle did not read RED (rc 1)")
-    if gate_rc(full, [], bundles="bundle\tbundle\tkind\tuses\tinhC\tbodyHash\nOld\tInh\tDEF\t1\t0\t7\n", report_only=True) != 2:
-        fails.append("lists: a bundle list with a doubled column was not UNMEASURED (the ratchet reads the first, the gate the last)")
+    for twice in ("bundle\tbundle", "bundle\t\"bundle\""):  # quoted, the second is another name to the ratchet and the same to a csv reader
+        if gate_rc([row("H", "1"), row("H", "2")], [], bundle_rows=BROW.replace("\t1\t0\t0\t0\t7", "\t0\t0\t0\t0\t7"), report_only=False,
+                   bundles=twice + "\tkind\tuses\tinhC\tbodyHash\nOld\tInh\tDEF\t1\t0\t7\n") == 0:
+            fails.append(f"lists: a bundle list headed {twice!r} exempted the name in its second column (the ratchet reads the first)")
     if gate_rc(full, [], bundles="bundle\tkind\tuses\tinhC\tbodyHash\nInh\tDEF\t1\t0\t7\n") != 1:
         fails.append("lists: a baseline row of an inhabited bundle did not read RED (rc 1)")
     # prune deletes the rows that exempt nothing and only those; on a foreign census it writes nothing
