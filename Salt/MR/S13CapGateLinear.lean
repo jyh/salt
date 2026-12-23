@@ -40,11 +40,6 @@ open Salt.Entropy.Chowla
 def s13VJ_L_gk (K : ℕ) (M : ℕ) : ℝ :=
   Real.exp (mrAlpha (1 / 12) 2 * Real.log ((calQK (AdoorL M) (s13GK K M) M 2 : ℕ) : ℝ))
 
-/-- `s13Mtail_gk (S13FramesB:1515)` at the linear door. -/
-def s13Mtail_L_gk (K : ℕ) (M Nd P Q : ℕ) : ℝ :=
-  ∑ n ∈ (Finset.Icc 1 (2 * Nd)).filter (fun n => blockOmega P Q n = 0),
-    ‖winCutH Nd (doorCoeffU_L_gk K M) n‖ ^ 2 / (n : ℝ) ^ 2
-
 /-- `doorCoeffU_seamCoefWS_band_H_gk (S13FramesB:1501)` at the linear door.  The band pair
 law is `(Pseq, Qseq)`-abstract, so this is a re-instantiation. -/
 theorem doorCoeffU_seamCoefWS_band_H_L_gk (K : ℕ) (M Xd P Q : ℕ)

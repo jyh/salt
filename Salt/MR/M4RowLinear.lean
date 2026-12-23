@@ -1332,29 +1332,6 @@ theorem door_smallGrade_fits_L {M H : ℕ} {MSan MStr : ℕ → ℝ} {D : ℝ}
     m4SmallGradeFits (doorRowFloorL M) MSan MStr H :=
   m4SmallGradeFits_of_threshold hMStr hMSan hthr
 
-/-- **THE FIVE RAW SUMMANDS**, byte-verbatim from `M4MeanSq.m4_meansq_per_chi_gen`'s
-right-hand side: the quality term, the level-1 term, the `(log X)^{−1/500}` term, the
-`(log X)^{−43/45}` ball term, and `C₅/h`. -/
-def m4RawMS_L (C₁' M₀ : ℝ) (M : ℕ) (X h : ℝ) : ℝ :=
-  8448 * C₁' ^ 2 * Real.exp (-(1 / Real.exp 1) * M₀)
-    + 1787702400 * a2Level1_L M
-    + 188133 * (Real.log X) ^ (-(1 : ℝ) / 500)
-    + 304128 * ballSupC ^ 2
-        * ((Real.log X) ^ (-(43 : ℝ) / 45) * (1 + Real.log (Real.log X)) ^ 2)
-    + 6315000 / h
-
-set_option linter.unusedVariables false in
-/-- **`m4RawMS_L` AT THE LEVER.**  The five raw summands do not read `G` at all: the level-1
-summand is `a2Level1_L M`, which is K-INVARIANT.  The twin exists for uniformity of the
-family's shape (`K` first, everywhere), and is definitionally the landed constant. -/
-def m4RawMS_L_gk (K : ℕ) (C₁' M₀ : ℝ) (M : ℕ) (X h : ℝ) : ℝ :=
-  8448 * C₁' ^ 2 * Real.exp (-(1 / Real.exp 1) * M₀)
-    + 1787702400 * a2Level1_L M
-    + 188133 * (Real.log X) ^ (-(1 : ℝ) / 500)
-    + 304128 * ballSupC ^ 2
-        * ((Real.log X) ^ (-(43 : ℝ) / 45) * (1 + Real.log (Real.log X)) ^ 2)
-    + 6315000 / h
-
 /-- **§3's EXIT** (`m4_blockMeanSq_of_rowMeanSq_L`).  The row input, block by block, IS
 `M4BridgeCover.M4BlockMeanSq` at the grade `2·MS` — B-4's ladder lemma (the coverage datum
 discharged by `hcov_of_seamS0`, both fits by the ladder) followed by §3's exchange.

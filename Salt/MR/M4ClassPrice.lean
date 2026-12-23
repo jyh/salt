@@ -1032,17 +1032,6 @@ theorem m4_blockMeanSqSupQ_of_classPrice_gk (K : ℕ) {R : ChowlaRegime} {M k : 
   have hQB : (0 : ℝ) ≤ (q : ℝ) ^ 2 * B H ^ 2 := by positivity
   exact mul_le_mul_of_nonneg_right hc hQB
 
-/-- **THE RE-CUT ROW INPUT AT THE LEVER** — `M4RowMeanSqUnphased` (:890). -/
-def M4RowMeanSqUnphased_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (MS : ℕ → ℝ) : Prop :=
-  ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ i < k,
-    1 / (doorLadder R.x H (i + 1) : ℝ)
-        * (∫ y in (doorLadder R.x H (i + 1) : ℝ)..(2 * (doorLadder R.x H (i + 1) : ℝ)),
-            ‖((1 / (H : ℝ) : ℝ) : ℂ)
-                * shortSum (doorSievedCoeff_gk K M)
-                    (seamS0 (2 * doorLadder R.x H (i + 1))
-                      (doorLadder R.x H (i + 1) : ℝ)) y (H : ℝ)‖ ^ 2)
-      ≤ MS H
-
 /-- **THE COMPOSE'S SHAPE AT THE LEVER** — `m4_sievedDoorSq_of_classPrice` (:935), with the
 sub-window binder α-renamed `K ↦ Kw`. -/
 theorem m4_sievedDoorSq_of_classPrice_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime} {M k : ℕ}
