@@ -40,7 +40,7 @@ for a constant v bound by an `∃`:
          other side by an E that names neither v nor w, and nothing bound after v but a constant chosen with v, no `∀`
          between. `∃ x₀, ∀ x, x₀ ≤ x → x ≤ X → P x`: at x₀ > X no x passes both. Not read when a conjunct beside is the
          second antecedent at w := v, as strict as it (`0 < δ₀` beside `0 < δ → δ ≤ δ₀`, the ordinary small parameter;
-         `g x₀ ≤ X` beside `g x ≤ X`): then v itself passes both. Nor when a conjunct bounds v on the side it would
+         `g x₀ ≤ X` beside `g x ≤ X`): then v itself passes both, if it is of w's type (a real v under a natural w need not: a miss). Nor when a conjunct bounds v on the side it would
          leave the window by.
   A bound on v in the rider's own direction, written as a conjunct beside it (`1/4 ≤ v` beside `E ≤ v`), takes v out
   of every shape, but for the centre case above. A relation is read as `large side - small side ≥ 0`: it bounds v from
@@ -94,11 +94,11 @@ DECLARED LIMITS (printed beside every verdict):
     the reason. THIS GATE kernel-checks no class: it reads that the `# kernel:` lemma is there and names the statement,
     and the lemma's own build checks the rest.
   * A baselined statement edited into another rider-shaped statement of the same shape keeps its line. `hidden` is said only where the statement has no other shape: a hidden bound beside a rider, on whatever constant, is not told. An equation as the antecedent is not read where v is held on both sides, nor a `≠` where on either, though a value inside the bounds may do (`1 / 2 ≤ K ∧ (K ≠ 1 → P)`). For a centre, a bound on the cap's own function at v counts at whatever other argument (`dist f (twist v) 1 ≤ 9` beside a cap at X), and so does one under a `∀` with a premise of its own, or one that the rider itself concludes where its arrow stands under a `∀` or inside a bracket (`T ∧ (cap → D ≤ h ∧ S)`). The centre's function is found only where operators have spaces around them and no bracket wraps the call: `2*dist …` and `-dist …` give the inner function, so a bound on that one answers the cap, and `(dist …)^2` gives none, so nothing answers it, a minimiser included. A cap of two functions (`h v + dist f (twist v) X ≤ c`) is answered by a bound on either. What follows an arrow is not read as shown, also where the rider follows the same arrow: `T → S ∧ K = 3 ∧ (2 ≤ K → P)` is listed. An ORDER threshold written `δ ≤ min δ₀ 1` or `δ ∈ Set.Ioc 0 δ₀` is not read. A bound is read through `Real.exp`, `Real.log`, `Real.sqrt` and a cast as written: one written through `|·|`, `⌈·⌉`, `v * v`, `2 ^ v`, `√` or an opened `log` is not read as a bound on v, and such a statement is listed though it exports one.
-  * LATER is a lower bound. A window is read for a bare threshold only (`2 * x₀ ≤ x` is not), and the second bound's
-    near side is taken to grow with w whatever is written there (`1 / w ≤ E` is read as a bound from above). A bound
+  * LATER is a lower bound, but for the places named here where it lists a statement that no choice frees. A window is read for a bare threshold only (`2 * x₀ ≤ x` is not), and the second bound's
+    near side is taken to grow with w whatever is written there (`1 / w ≤ E` is read as a bound from above); a conjunct that keeps it open is asked word for word (beside `0 < N₀` with `1 ≤ n → n ≤ N₀`, or `x₀ + 1 ≤ E` between two chosen constants, the statement is listed). A bound
     through two later variables, or under `∨` or `↔`, is not read. A zero factor is read bare, through a cast, a type
     ascription or brackets round it alone (`↑k`, `(k : ℝ)`): `k⁻¹`, `k ^ 2`, `|k|` and `(k + 1)` are not, nor a later variable that anything but a zero factor switches off (`min`, a bounded
-    function). Only a bound that shows the factor positive takes it out: beside `k ≠ 0`, `k < 0` or `k ≤ 0` the statement is listed, though the first two exclude k = 0. A statement of another shape is not read for LATER: its line's class speaks of the constant of the
+    function). Its sign or a numeral bound beside takes it out (`0 < k`, `1 ≤ k`); a bound by a quotient, by another constant or by an equation does not (`1 / 2 ≤ k`, `c ≤ k` or `k = 2 * c` with `0 < c`), nor `k ≠ 0`, `k < 0` or `k ≤ 0`: the statement is listed, though all of these but the last exclude k = 0. A statement of another shape is not read for LATER: its line's class speaks of the constant of the
     shape it is listed with.
 
 Exit: 0 clean, 1 findings, 2 usage or an input that cannot be read.
@@ -656,7 +656,7 @@ def window(ants, scope, pos, v, i, exported, beside, own):
     is `v ≤ w` or `w ≤ v`, both sides bare names, w bound by a `∀` after v; the other bounds the same w from the other
     side, and the newest antecedent is one of the two. The other's far side names neither v nor w; it names nothing bound
     after v but a constant chosen with v, no `∀` between. Not when a conjunct beside is that other antecedent at w := v
-    (then v itself passes both), nor when one bounds v on the side v would leave the window by."""
+    (then v itself passes both, if it is of w's type), nor when one bounds v on the side v would leave the window by."""
     out, rels = [], [(a, relation(a)) for a in ants]
     for a, r in rels:
         if not r:
@@ -697,7 +697,7 @@ def judge(ants, scope, exported, rest, out, beside=(), table=None):
     if r:
         for v, i, fun in ev:
             out.update(("later", v, why) for why in window(ants, scope, pos, v, i, exported, beside, own))
-            later =[n for n, j in pos.items() if j > i and scope[j][0] == "A"]
+            later = [n for n, j in pos.items() if j > i and scope[j][0] == "A"]
             if fun != "fun" and any(names(n, ant) for n in later):
                 off = switched_off(v, r, [n for n in later if names(n, ant)], own, beside)
                 for side, mine, other in (("lower", r[1], r[0]), ("upper", r[0], r[1])) if off else ():
@@ -822,7 +822,7 @@ LIMITS = [
     "    `let`, a definition of type `ℕ → Prop` and a conclusion that names the ORDER variable idly are not seen; an ORDER threshold written `min δ₀ 1` or `δ ∈ Set.Ioc 0 δ₀` is not read; any written",
     "    bound on the constant in the rider's direction, or on a partner that bounds it there, however weak, takes it out (a factor without the constant is taken positive), but one written through `|·|`, `⌈·⌉`, `K * K`, `2 ^ K`, `√` or an opened `log` is not read; an equation as antecedent is not read where the constant is held on both sides, nor a `≠` where on either; for a centre a bound on the same function at another argument counts, and so does one under a `∀` with a premise, or one that the rider itself concludes where its arrow stands under a `∀` or inside a bracket; the centre's function is found only where operators have spaces and no bracket wraps the call (`2*dist …` gives the inner function, `(dist …)^2` none), and a cap of two functions is answered by a bound on either; what follows an arrow is not read as shown, also where the rider follows the same arrow; the shape is not a verdict, and this gate kernel-checks no",
     "    class (it reads that a `# kernel:` lemma is there and names the statement); a baselined statement edited into another of the same shape keeps its line;",
-    "    LATER is a lower bound: a bare threshold only, the second bound's near side taken to grow with the variable, a bare zero factor only (read through a cast; listed also beside `k ≠ 0` or `k < 0`),",
+    "    LATER is a lower bound: a bare threshold only, the second bound's near side taken to grow with the variable, a bare zero factor only (read through a cast; listed also beside `k ≠ 0`, `k < 0` or `1 / 2 ≤ k`, and a window beside a conjunct that keeps it open in other words),",
     "    nothing under `∨` or `↔` or through two later variables, and no statement that has another shape.",
 ]
 
@@ -1138,6 +1138,13 @@ theorem window_later_far : ∃ x₀ : ℝ, ∀ (x y : ℝ), x₀ ≤ x → x ≤
 theorem window_after : ∃ x₀ : ℝ, ∀ N : ℕ, ∃ E : ℝ, (N : ℝ) ≤ E ∧ ∀ x : ℝ, x₀ ≤ x → x ≤ E → P x := sorry
 theorem window_scaled (X : ℝ) : ∃ x₀ : ℝ, ∀ x : ℝ, 2 * x₀ ≤ x → x ≤ X → P x := sorry
 theorem window_same_side (X : ℝ) : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → X ≤ x → P x := sorry
+theorem window_far_itself : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → x ≤ g x → P x := sorry
+theorem window_far_threshold : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → x ≤ 2 * x₀ → P x := sorry
+theorem window_near_threshold (X : ℝ) : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → x - x₀ ≤ X → P x := sorry
+theorem window_far_before : ∃ x₀ : ℝ, ∀ (y x : ℝ), x₀ ≤ x → x ≤ y → P x y := sorry
+theorem small_parameter_gt : ∃ δ₀ : ℝ, δ₀ > 0 ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → P δ := sorry
+theorem zero_both_sides : ∃ (c k : ℝ), 0 ≤ k ∧ ∀ T : ℝ, c ≤ 2 + c - k * g T → P T := sorry
+theorem zero_upper : ∃ (c k : ℝ), 0 ≤ k ∧ ∀ T : ℝ, c + k * g T ≤ 2 → P T := sorry
 theorem rider_first (X : ℝ) : ∃ (K x₀ : ℝ), 0 < K ∧ (2 ≤ K → ∀ x : ℝ, x₀ ≤ x → x ≤ X → P x) := sorry
 theorem hidden_first : ∃ x₀ : ℕ, 0 < x₀ ∧ (Gate x₀ 1 3 → ∀ x : ℕ, x₀ ≤ x → x ≤ 3 → P x) := sorry
 """
@@ -1331,6 +1338,9 @@ def _self_test_inner():
         ([("later", "x₀", "x₀ ≤ x ∧ x ≤ X")], [("later", "c", "2 ≤ c - k * g T (at k = 0)")]))
     arm("L10 a factor is read through a cast and a type ascription; `k ≠ 0` beside does not take it out, and the statement is listed (a declared limit)",
         (shapes["zero_cast"], shapes["zero_ne"]), ("later", "later"))
+    arm("L11 a far side that names the variable itself, or the threshold; a near side that names the threshold; a far side bound by a `∀` before the variable's; "
+        "a sign written `δ₀ > 0`; a zero factor with the constant on both sides: not read. A zero factor on the upper side: later",
+        S("window_far_itself", "window_far_threshold", "window_near_threshold", "window_far_before", "small_parameter_gt", "zero_both_sides", "zero_upper"), (None,) * 6 + ("later",))
     scratch = tempfile.mkdtemp(prefix="free-riders-selftest-")
     try:
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
