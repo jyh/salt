@@ -130,6 +130,8 @@ change meaning".
   `ChowlaRegime`, Salt/Entropy/Chowla/Regime.lean.
 - **`logChowla2Fails ε x ω`**: `|Σ_{x/ω<n≤x} λ(n)λ(n+1)/n| > ε·log ω`. With `¬` before it, the bound
   holds. `logChowla2Fails`, Salt/Entropy/Chowla/ChowlaFailure.lean.
+- **`λ(an+b)λ(an+b+h)`**: the same sum with `n` in the class index: `logChowlaFailsAff a b h ε x ω`, and at
+  `a = 1`, `b = 0` `logChowlaFails h ε x ω`. `logChowlaFailsAff`, Salt/Entropy/Chowla/AffineFork.lean.
 - **`𝔻(f, g; x)²`** `= Σ_{p≤x} (1 − Re f(p)·conj g(p))/p`, the pretentious distance. `pretDistSq`,
   Salt/MR/Dist.lean.
 - **`M_range f X T`**: the infimum of `𝔻(f, n^{it}; X)²` over the `t` with
@@ -143,6 +145,16 @@ change meaning".
   at most `δH`. `MRTUniformity`, Salt/Entropy/Chowla/MRTDoor.lean.
 - **`MRTUniformityXi R δ`**: the same, asked only at the frequencies of `Ξ_H`. `MRTUniformityXi`,
   Salt/Entropy/Chowla/MRTDoor.lean.
+- **`MRTUniformityXiL2 R ρ`**: for every `H` from `R.Hlo` to `R.Hhi`, the sum over the frequencies of `Ξ_H` of
+  `1/H²` times the logarithmic mean square over the window of the exponential sum of `λ` over `H`
+  consecutive integers is at most `ρ`, the grade. `MRTUniformityXiL2`, Salt/Entropy/Chowla/MRTDoor.lean.
+- **`MRTUniformityXiL2AffW h R ρ`**: the same for blocks that start at multiples of the stride `a`, for the `H`
+  from `a·R.Hlo` to `R.Hhi` that `a` divides, at the `ξ` for which `hξ`, moved by one of `a` offsets that `b`
+  and `h` fix, is in `Ξ_H`.
+  `MRTUniformityXiL2AffW`, Salt/Entropy/Chowla/StridePair.lean.
+- **`primorial z`**: the product of the primes up to `z`. **`Ω(n)`**: the number of prime factors of `n`, each
+  counted as often as it divides. **`twinLogWeight P n`**: `(1 − λ(n(n+2)))/n` if `gcd(n(n+2), P) = 1`,
+  else 0. `twinLogWeight`, Salt/TwinBar/TwinParitySieve.lean.
 - **`MRTDoorAllGrades`**: `MRTUniformityXi R δ` for every `δ > 0` and every `ε` in `(0, 1/2]`, at every
   regime with `R.eps = ε` whose `R.Hlo` is past a threshold. `MRTDoorAllGrades`,
   Salt/MR/DoorReceipt.lean.
