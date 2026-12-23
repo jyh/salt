@@ -794,7 +794,7 @@ def run(root, pins_text, base_text=False, verbose=False, listing=False, out=prin
                 f"{rel}:{','.join(map(str, ks))}" for rel, ks in hits[:3]) + (" ..." if len(hits) > 3 else ""))
     for (citing, cited, name, o), n in unused:
         out(f"UNUSED  pins row covers no cite ({n}x): {citing} -> {cited} `{name}` offset "
-            f"{o if o == '*' else format(o, '+d')}: remove it")
+            f"{o if o == '*' else format(o, '+d')}: give it the new offset if its cite still stands, else remove it")
     grew = ratchet(base_text, pins_text or "") if base_text is not False else None
     waived, cover = False, None
     if grew and base_read is not None:
