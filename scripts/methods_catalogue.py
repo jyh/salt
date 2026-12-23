@@ -110,7 +110,8 @@ FAMILY_NAMES = [f for f, _ in FAMILIES]
 STRUCTURAL_RULE = dict(
     max_body_chars=600,
     allowed_heads=list(rc.RELATIONS) + ["∨", "Not", "Nat.Coprime", "Coprime", "IsCoprime", "Squarefree",
-                                        "Nat.Prime", "Prime", "Even", "Odd", "Disjoint", "True", "False"],
+                                        "Nat.Prime", "Prime", "Even", "Odd", "Disjoint", "True", "False",
+                                        "Fin"],   # the type of a bound `(k : Fin n)`, which (iv) allows
     forbidden_substrings=["Tendsto", "atTop", "=O[", "=o[", "∫", "∑'", "tsum", "limsup", "liminf", "Summable",
                           "HasSum", "deriv", "Filter", "∀ᶠ", "∃ᶠ", "volume", "Measure", "Real.exp", "Real.log",
                           "∑", "∏"],
@@ -1103,7 +1104,7 @@ def HBeside (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 15
 def HRefuted (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + y < n
 def HStructG (q : ℕ) (A : Finset ℕ) : Prop :=
   ∀ n ∈ A, n ≠ 1 ∧ Nat.Coprime n q
-def HStructE (n : ℕ) : Prop := n ≠ 1 ∧ ∃ k ∈ Finset.range n, n ≤ 2 * k ∧ Nat.Coprime k n
+def HStructE (n : ℕ) : Prop := n ≠ 1 ∧ ∃ k ∈ Finset.range n, n ≤ 2 * k ∧ Nat.Coprime k n ∧ ∀ (j : Fin n), j.1 ≤ n
 end Salt.Fx
 ''',
     "Salt/LS/Fx.lean": '''
@@ -1243,7 +1244,7 @@ EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HPt": "DISCHARGED",
                  "Salt.Fx.HRefuted": "OPEN",
                  # GUARDED before STRUCTURAL: HStruct's body, with a producer at one argument
                  "Salt.Fx.HStructG": "GUARDED",
-                 # a bounded `∃` in a conjunct: what stands under it is read, and may stand there
+                 # a bounded `∃` in a conjunct: what stands under it is read, and may stand there, a `∀` over `Fin n` too
                  "Salt.Fx.HStructE": "STRUCTURAL"}
 # the payoff table counts the GUARDED and the AT-SOME-PARAMETER Props that hang on an audited result (HStructG by top_f, HScope by top_g)
 EXPECT_GUARDED_HUNG = "and are NOT ranked here: 1 and 1 of them hang on at least one audited conditional result (next table)."
