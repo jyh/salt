@@ -173,6 +173,7 @@ never to the declaration the sentence names (h2c's hand read of salt #636).
 from __future__ import annotations
 
 import difflib
+import functools
 import hashlib
 import os
 import re
@@ -1024,6 +1025,7 @@ def paren_re(leaf):
                       + r"(?:(?:\.[^`\s]+)?` \(`?|\.[^`\s]+ \()" + r":(\d+)(?:([–-])(\d+))?" + TAIL)
 
 
+@functools.lru_cache(maxsize=None)             # re keeps 512 patterns; an edit of 571 files needs 1,713
 def cite_res(leaf):
     return (cite_re(leaf), short_re(leaf), paren_re(leaf))
 
@@ -1136,6 +1138,8 @@ def nested_map(root, base, head, edited, maps, nbase, leaves, kws=None, repaired
                     return mt.group(0)
                 c, rep = resolve(maps[f], nbase[f], mt)
                 return rep if c in ("KEPT", "RE-KEYED") else mt.group(0)
+            if leaf[:-len(".lean")] not in line:          # each form of `cite_res` carries the stem as written
+                continue
             for pat in pats[f]:
                 line = pat.sub(sub, line)
         return line
@@ -1251,6 +1255,8 @@ def census(root, base, head, published=PUBLISHED):
         def cites():                                      # (target file, match, HEAD's keyword lines if a SELF cite)
             for f in edited + renamed:
                 leaf = f.rsplit("/", 1)[-1]
+                if leaf[:-len(".lean")] not in text:      # each form of `cite_res` carries the stem as written
+                    continue
                 for mt in (m for pat in cite_res(leaf) for m in pat.finditer(text)):
                     if not mt.group(1) or f.endswith(mt.group(1) + leaf):
                         yield f, mt, None
