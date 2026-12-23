@@ -8,7 +8,7 @@ The proof of `ramanujanSum_of_coprime` and its helper declarations (`om`, `isPri
 `divisors_gcd_eq_filter`, `coprime_indicator`, `inner_sum_value`) are adapted from commit
 27df23af6a712895f22204d0d81102baa74f0ebe of gersh/ternary-goldbach-lean (Apache 2.0), file
 ext/analytic_nt/AnalyticNT/MeanValue/RamanujanSumCoprimeValue.lean, Copyright (c) 2026
-Gershon Bialer. Its NOTICE: "Ternary Goldbach in Lean 4 / Copyright 2026 Gershon Bialer".
+Gershon Bialer. From its NOTICE: "Ternary Goldbach in Lean 4 / Copyright 2026 Gershon Bialer".
 -/
 import Mathlib
 import Salt.ExpSum.Basic

@@ -6,7 +6,7 @@ Authors: Jason Hickey, Claude
 Proofs in this file are adapted from gersh/ternary-goldbach-lean (Apache 2.0), commit
 27df23af6a712895f22204d0d81102baa74f0ebe, Math/Problems/TernaryGoldbach/Core/Lemmas.lean and
 Math/Problems/TernaryGoldbach/CircleMethodDecomposition/Core.lean,
-Copyright (c) 2026 Gershon Bialer. The NOTICE of that project:
+Copyright (c) 2026 Gershon Bialer. From the NOTICE of that project:
 "Ternary Goldbach in Lean 4 / Copyright 2026 Gershon Bialer".
 -/
 import Mathlib

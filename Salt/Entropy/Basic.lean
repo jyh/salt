@@ -33,7 +33,7 @@ Modifications for Salt (ported to mathlib v4.32.0-rc1, toolchain
   as `fun ω ↦ (X ω, Y ω)`. The drift v4.33-rc1 → v4.32.0-rc1 required nothing else, and no
   finite-support `.support` projection is here: the `Measure.finSupport` rename does not apply.
 - Docstrings added by Salt (2026-11-01, the O83 documentation lane) to the 4 upstream
-  declarations that carried none; names, statements and bodies are unchanged.
+  declarations that carried none; the three `example`s at the end are Salt's too.
 -/
 import Mathlib
 import Salt.Entropy.Kernel.MutualInfo
