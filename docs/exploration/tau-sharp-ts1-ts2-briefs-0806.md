@@ -144,7 +144,7 @@ three lines — no uniformity trap.
 | **MAX** | **631.58** | **86.23** |
 
 `c₀ = 1/126848` (`ZeroFreeReal.lean:602/:611`), `log(1/c₀) = 11.7507`;
-`KEβ = 16·(328+48·5)·627^9`, `KEρ = 16·636·627^9` (`TBalTall:1364-1365`).
+`KEβ = 16·(328+48·5)·627^9`, `KEρ = 16·636·627^9` (`TBalTall:1364-1365`). [2026-12-23: as written 2026-08-06; since 899d8f18, later that day, the two lines read `16 * (328 + 48 * 5) * 248 ^ 9` and `16 * 570 * 248 ^ 9`.]
 
 **Read this before budgeting effort:** **S1 is the load-bearing stone.** Without it the
 `2^{−250}` arm at 173.29 becomes binding after TS-2 and the whole program stalls there instead of
