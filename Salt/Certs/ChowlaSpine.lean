@@ -51,6 +51,12 @@ two opaque predicates replaced by their definitions at the statement. Proved by 
 **no generality traded.**
 
 ## WHAT THIS CERTIFICATE DOES **NOT** CLAIM
+* **The first theorem, `cert_log_chowla_door_only`, carries no content as stated.** Its `δ₀` is
+  chosen after the regime `R`, and at a fixed `R` its hypothesis fails for every small enough `δ`:
+  for fixed `H` and `n` the window sum is a polynomial in `e^{2πiα}` with coefficients `±1`, so at
+  some `α` it is not zero and its average is more than `δ·H`. (An argument of this header, not a
+  theorem of the corpus.) The one to cite is `cert_log_chowla_budget_head`, below, where `ε` and
+  `δ₀` are fixed before `R`.
 * **Not a proof of Chowla.** `MRTUniformity` is a *hypothesis*: this is a **reduction**. The
   ∀ α door is proved nowhere here; the Ξ-door is, at flat regimes (`mrtUniformityXi_holds_flat`).
 * **Not a claim that the regime `R` is unique or optimal** — `R` is existentially bound,
@@ -70,7 +76,8 @@ open Salt.Entropy.Chowla
 There are `δ₀ > 0` and a regime `R` such that for every `0 < δ ≤ δ₀`: **if** every window
 length `H ∈ [R.Hlo, R.Hhi]` and every frequency `α` satisfy the log-averaged bound
 `∫ ‖windowExpSum H n α‖ ≤ δ·H`, **then** the two-point Liouville correlation obeys
-`|∑_{n ∈ (x/ω, x]} λ(n)λ(n+1)/n| ≤ ε·log ω`. -/
+`|∑_{n ∈ (x/ω, x]} λ(n)λ(n+1)/n| ≤ ε·log ω`. As stated this has no content, because `δ₀` is chosen
+after `R` (see the header): cite `cert_log_chowla_budget_head`. -/
 theorem cert_log_chowla_door_only :
     ∃ (δ₀ : ℝ) (R : ChowlaRegime), 0 < δ₀ ∧
       ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →

@@ -25,6 +25,9 @@ import Salt.Certs.ParityWall
 import Salt.Certs.TwinRatio
 import Salt.Certs.NotPretentious
 import Salt.Certs.FlatTower
+import Salt.Certs.TwinPrimes
+import Salt.Certs.Dichotomy
+import Salt.Certs.BlindWeights
 
 /-!
 # `Salt/Certs/` — the comprehensibility-certificate layer, roll-call
@@ -125,7 +128,7 @@ its docstring exactly what, if anything, was traded for readability.
   and the bar reads `2/3 ≤ log 2` — **non-vacuous AND near-sharp, a 3.9 % margin.**
   The other two certs are hypothesis-free ⇒ EXEMPT.
 
-The nine files below certify headline names of `docs/RESULTS.md` that neither paper pins, so they
+The twelve files below certify headline names of `docs/RESULTS.md` that neither paper pins, so they
 have no row in the anchor table. Each says in its header what its theorem does not say.
 
 * `Salt/Certs/ChowlaSingleScale.lean` — `cert_log_chowla_windows`, `cert_log_chowla_along_sequence`,
@@ -169,6 +172,22 @@ have no row in the anchor table. Each says in its header what its theorem does n
 * `Salt/Certs/FlatTower.lean` — `cert_flat_tower`, certifying five names of
   `Salt/Entropy/Chowla/TowerFlat.lean` in one statement about one sequence. Direction: **same
   inequalities**. `cert_flat_tower_witness` shows that its condition on the start can be met.
+
+* `Salt/Certs/TwinPrimes.lean` — `cert_twin_prime_conjecture_iff`, `cert_Z_written_out`,
+  `cert_Z_iff_twin_primes`, `cert_twins_of_asymptotic`, certifying `Salt.Parity.Z_implies_TPC`,
+  `Salt.Parity.TPC_implies_Z` and `Salt.TwinBar.twinB_min_implies_twins`. Direction: **equivalences**
+  for the first three, the last an implication from an open conjecture. `Z` is the twin prime
+  conjecture under another name.
+
+* `Salt/Certs/Dichotomy.lean` — `cert_fulcrum_iff`, `cert_no_siegel_zeros_of_zeros_away`,
+  `cert_dichotomy_iff`, `cert_dichotomy`, certifying `Salt.Fulcrum.fulcrum_dichotomy` and
+  `Salt.Fulcrum.not_fulcrum_implies_noSiegelZeros`. Direction: **same implications**. The hypothesis
+  of `cert_dichotomy` is open.
+
+* `Salt/Certs/BlindWeights.lean` — `cert_sign_weight_iff`, `cert_blind_iff_one`,
+  `cert_one_minus_sign_iff`, `cert_liouville_not_blind`, `cert_blind_needs_one_le`, certifying four
+  names of `Salt/Entropy/Chowla/PinDichotomy.lean`. Direction: **equivalences**, with the class of
+  weights written out.
 
 ## OWED (target list v1, anchored rows remaining)
 `psiTot_pnt` [parked pending anchor ruling] — and NOTHING ELSE anchored.
@@ -252,4 +271,11 @@ open Salt.Tactic in
   Salt.Certs.cert_prime_distance Salt.Certs.cert_liouville_away_from_twists
   Salt.Certs.cert_liouville_away_from_twists_rate
   Salt.Certs.cert_flat_tower Salt.Certs.cert_flat_tower_witness
+  Salt.Certs.cert_twin_prime_conjecture_iff Salt.Certs.cert_Z_written_out
+  Salt.Certs.cert_Z_iff_twin_primes Salt.Certs.cert_twins_of_asymptotic
+  Salt.Certs.cert_fulcrum_iff Salt.Certs.cert_no_siegel_zeros_of_zeros_away
+  Salt.Certs.cert_dichotomy_iff Salt.Certs.cert_dichotomy
+  Salt.Certs.cert_sign_weight_iff Salt.Certs.cert_blind_iff_one
+  Salt.Certs.cert_one_minus_sign_iff Salt.Certs.cert_liouville_not_blind
+  Salt.Certs.cert_blind_needs_one_le
 
