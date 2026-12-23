@@ -9,7 +9,7 @@ bound first and is used in an antecedent of the body, which that gate does not s
 WHAT IS READ. Every tracked .lean file under Salt/ and SaltC1/, as TEXT, with check_free_constants.py's reader: each
 `theorem` and `lemma`, its statement after the first colon outside brackets. The statement is walked from the left:
 `∀` binders, antecedents, `∃` binders, and each conjunct. A hypothesis written as a `∀` binder (`(h : 2 ≤ K)`) is an
-antecedent: it is known by its type, or by a name `_` or `h…` before the application of a predicate. Three shapes,
+antecedent: it is known by its type, or by a name `_` or `h…` before the application of a predicate. Four shapes,
 for a constant v bound by an `∃`:
   RIDER  an antecedent in the scope of v is a plain relation with v on one side (`E ≤ v`, `v ≤ E`, `<`, `≥`, `>`), and
          names no variable bound by a `∀` after v (that is the ordinary threshold `∃ x₀, ∀ x, x₀ ≤ x → …`; a
@@ -30,6 +30,18 @@ for a constant v bound by an `∃`:
          When v stands inside the call of a function (`dist f (twist v) ≤ c`, a cap at a chosen centre), a bound on v
          itself says nothing of the cap: here only a bound whose outermost function at v is the cap's own (`dist`), shown beside H, takes v out
          (`∀ u, dist f (twist v) ≤ dist f (twist u)`: v is a minimiser). A plain relation is read for this case too.
+  LATER  read only when the statement is none of the three above. The RIDER rule drops an antecedent that names a
+         variable w bound by a `∀` after v: that is the ordinary threshold. Two forms of it are no threshold.
+         A ZERO FACTOR: every term of the relation that names such a w is a product with a bare factor or divisor k,
+         another constant of the statement's `∃`s that nothing beside shows positive; and v stands in a term that names
+         no such w, on one side of the relation only, free on that side. `∃ c k, 0 < c ∧ 0 ≤ k ∧ ∀ T, 2 ≤ c - k * g T →
+         P T`: at k = 0 the antecedent is a rider on c.
+         A WINDOW: one antecedent is `v ≤ w` or `w ≤ v`, both sides bare names, and another bounds the same w from the
+         other side by an E that names neither v nor w, and nothing bound after v but a constant chosen with v, no `∀`
+         between. `∃ x₀, ∀ x, x₀ ≤ x → x ≤ X → P x`: at x₀ > X no x passes both. Not read when a conjunct beside is the
+         second antecedent at w := v, as strict as it (`0 < δ₀` beside `0 < δ → δ ≤ δ₀`, the ordinary small parameter;
+         `g x₀ ≤ X` beside `g x ≤ X`): then v itself passes both. Nor when a conjunct bounds v on the side it would
+         leave the window by.
   A bound on v in the rider's own direction, written as a conjunct beside it (`1/4 ≤ v` beside `E ≤ v`), takes v out
   of every shape, but for the centre case above. A relation is read as `large side - small side ≥ 0`: it bounds v from
   below where v stands in that with a plus sign and from above where with a minus sign (`-2 ≤ -K` and `0 < 1 - K` bound K
@@ -44,7 +56,7 @@ A statement of any of these shapes is RIDER-SHAPED. That is a shape, not a verdi
 
 THE BASELINE  scripts/free_riders_baseline.tsv, one rider-shaped statement per line, TAB-separated:
     <tracked .lean path>::<declaration name>  shape  class
-  shape: `rider`, `order`, `rider+order` or `hidden`. class:
+  shape: `rider`, `order`, `rider+order`, `hidden` or `later`. class:
     free      a lemma of the corpus proves the statement's exact type from a choice of its constants. The line above
               reads `# kernel: <path>::<lemma>`, and the lemma's statement must hold `type_of% @<declaration name>`;
     unread    rider-shaped, not yet read by a reader. Not a verdict either way;
@@ -82,6 +94,12 @@ DECLARED LIMITS (printed beside every verdict):
     the reason. THIS GATE kernel-checks no class: it reads that the `# kernel:` lemma is there and names the statement,
     and the lemma's own build checks the rest.
   * A baselined statement edited into another rider-shaped statement of the same shape keeps its line. `hidden` is said only where the statement has no other shape: a hidden bound beside a rider, on whatever constant, is not told. An equation as the antecedent is not read where v is held on both sides, nor a `≠` where on either, though a value inside the bounds may do (`1 / 2 ≤ K ∧ (K ≠ 1 → P)`). For a centre, a bound on the cap's own function at v counts at whatever other argument (`dist f (twist v) 1 ≤ 9` beside a cap at X), and so does one under a `∀` with a premise of its own, or one that the rider itself concludes where its arrow stands under a `∀` or inside a bracket (`T ∧ (cap → D ≤ h ∧ S)`). The centre's function is found only where operators have spaces around them and no bracket wraps the call: `2*dist …` and `-dist …` give the inner function, so a bound on that one answers the cap, and `(dist …)^2` gives none, so nothing answers it, a minimiser included. A cap of two functions (`h v + dist f (twist v) X ≤ c`) is answered by a bound on either. What follows an arrow is not read as shown, also where the rider follows the same arrow: `T → S ∧ K = 3 ∧ (2 ≤ K → P)` is listed. An ORDER threshold written `δ ≤ min δ₀ 1` or `δ ∈ Set.Ioc 0 δ₀` is not read. A bound is read through `Real.exp`, `Real.log`, `Real.sqrt` and a cast as written: one written through `|·|`, `⌈·⌉`, `v * v`, `2 ^ v`, `√` or an opened `log` is not read as a bound on v, and such a statement is listed though it exports one.
+  * LATER is a lower bound. A window is read for a bare threshold only (`2 * x₀ ≤ x` is not), and the second bound's
+    near side is taken to grow with w whatever is written there (`1 / w ≤ E` is read as a bound from above). A bound
+    through two later variables, or under `∨` or `↔`, is not read. A zero factor is read bare, through a cast, a type
+    ascription or brackets round it alone (`↑k`, `(k : ℝ)`): `k⁻¹`, `k ^ 2`, `|k|` and `(k + 1)` are not, nor a later variable that anything but a zero factor switches off (`min`, a bounded
+    function). Only a bound that shows the factor positive takes it out: beside `k ≠ 0`, `k < 0` or `k ≤ 0` the statement is listed, though the first two exclude k = 0. A statement of another shape is not read for LATER: its line's class speaks of the constant of the
+    shape it is listed with.
 
 Exit: 0 clean, 1 findings, 2 usage or an input that cannot be read.
 Usage: check_free_riders.py [--root DIR] [--list] [--explain] [--self-test]
@@ -104,7 +122,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_free_constants as fc  # noqa: E402  (its reader, reused, not forked)
 
 BASELINE = "scripts/free_riders_baseline.tsv"
-SHAPES = ("rider", "order", "rider+order", "hidden")
+SHAPES = ("rider", "order", "rider+order", "hidden", "later")
 CLASSES = ("free", "unread", "ordinary")
 IDENT = r"[^\W\d][\w'₀-₉]*"
 NUMBER = ("ℝ", "ℕ", "ℤ", "ℚ", "Real", "Nat", "Int", "Rat", "NNReal", "ℝ≥0")
@@ -595,8 +613,78 @@ def free_side(v, side, exported, mine, shown, own):
     return not want or not all(is_held(x, side if k == 1 else other, held) for k, x in want)
 
 
+def squeezed(text):
+    """`text` bare and without white space, for comparing two written sides."""
+    return re.sub(r"\s+", "", bare(text))
+
+
+def is_strict(text):
+    """Is the plain relation written with `<` or `>`?"""
+    t, depth = fc.unparen(text), 0
+    for ch in t:
+        depth += (ch in fc.OPEN) - (ch in fc.CLOSE)
+        if depth == 0 and ch in "≤<≥>":
+            return ch in "<>"
+    return False
+
+
+def switched_off(v, r, later, own, shown):
+    """LATER, the zero factor. The constants that take every variable of `later` out of the relation r when they are 0:
+    each term that names one is a product with a bare factor or divisor k, a constant of `own` other than v that `shown`
+    does not show positive. [] when one such term has no k, or when v stands in no term that stays."""
+    ks, sure, stays = set(), positive(tuple(shown)), False
+    for side in r:
+        for _s, term in terms(side):
+            if not any(names(w, term) for w in later):
+                stays = stays or names(v, term)
+                continue
+            ops, last, depth = [], 0, 0
+            for i, ch in enumerate(term + "*"):
+                depth += (ch in fc.OPEN) - (ch in fc.CLOSE)
+                if depth == 0 and ch in "*/":
+                    ops.append(bare(term[last:i]))
+                    last = i + 1
+            k = [x for x in ops if x in own and x != v and x not in sure]
+            if len(ops) < 2 or not k:
+                return []
+            ks.update(k)
+    return sorted(ks) if stays else []
+
+
+def window(ants, scope, pos, v, i, exported, beside, own):
+    """LATER, the window. [the two antecedents, written `A ∧ B`] for a constant v at place i of the scope: one antecedent
+    is `v ≤ w` or `w ≤ v`, both sides bare names, w bound by a `∀` after v; the other bounds the same w from the other
+    side, and the newest antecedent is one of the two. The other's far side names neither v nor w; it names nothing bound
+    after v but a constant chosen with v, no `∀` between. Not when a conjunct beside is that other antecedent at w := v
+    (then v itself passes both), nor when one bounds v on the side v would leave the window by."""
+    out, rels = [], [(a, relation(a)) for a in ants]
+    for a, r in rels:
+        if not r:
+            continue
+        small, large = bare(r[0]), bare(r[1])
+        for w, below in ((large, True), (small, False)):   # v ≤ w: v below  |  w ≤ v: v above
+            if (small if below else large) != v or w not in pos or pos[w] <= i or scope[pos[w]][0] != "A":
+                continue
+            for b, q in rels:
+                if b == a or not q or ants[-1] not in (a, b):
+                    continue
+                near, far = (q[0], q[1]) if below else (q[1], q[0])
+                if not names(w, near) or names(w, far) or names(v, near) or names(v, far):
+                    continue
+                used = [pos[n] for n in pos if n not in (v, w) and names(n, b) and pos[n] > i]
+                if any(scope[j][0] == "A" or any(scope[m][0] == "A" for m in range(i, j)) for j in used):
+                    continue
+                at_v = tuple(squeezed(WORD.sub(lambda m: v if m.group(1) == w else m.group(1), x)) for x in q)
+                passes = any(tuple(map(squeezed, e)) == at_v and (is_strict(x) or not is_strict(b))
+                             for x in beside for e in (relation(x),) if e)
+                if passes or not free_side(v, "upper" if below else "lower", exported, v, beside, own):
+                    continue
+                out.append(f"{a} ∧ {b}")
+    return out
+
+
 def judge(ants, scope, exported, rest, out, beside=(), table=None):
-    """Read the newest antecedent: a rider on an `∃`-bound v, the H of an ORDER shape, or a HIDDEN bound?"""
+    """Read the newest antecedent: a rider on an `∃`-bound v, the H of an ORDER shape, a HIDDEN bound, or a LATER form?"""
     ant = ants[-1]
     out.update(("hidden", v, why) for v, why in hidden(ant, scope, exported, beside, table or {},
                                                           [n for k, n, _f in scope if k == "E"]))
@@ -608,8 +696,13 @@ def judge(ants, scope, exported, rest, out, beside=(), table=None):
     r = relation(ant)
     if r:
         for v, i, fun in ev:
-            later = [n for n, j in pos.items() if j > i and scope[j][0] == "A"]
+            out.update(("later", v, why) for why in window(ants, scope, pos, v, i, exported, beside, own))
+            later =[n for n, j in pos.items() if j > i and scope[j][0] == "A"]
             if fun != "fun" and any(names(n, ant) for n in later):
+                off = switched_off(v, r, [n for n in later if names(n, ant)], own, beside)
+                for side, mine, other in (("lower", r[1], r[0]), ("upper", r[0], r[1])) if off else ():
+                    if names(v, mine) and not names(v, other) and free_side(v, side, exported, mine, beside, own):
+                        out.add(("later", v, f"{ant} (at {', '.join(off)} = 0)"))
                 continue
             for side, mine, other in (("lower", r[1], r[0]), ("upper", r[0], r[1])):
                 if not names(v, mine) or names(v, other) or not free_side(v, side, exported, mine, beside, own):
@@ -636,17 +729,16 @@ def judge(ants, scope, exported, rest, out, beside=(), table=None):
 
 
 def rider_shape(sig, table=None):
-    """(shape or None, sorted reasons) for the text after a theorem's name. `hidden` is said only when it stands alone."""
+    """(shape or None, sorted reasons) for the text after a theorem's name. `hidden` is said only where there is neither a
+    rider nor an order shape, and `later` only where there is none of the three; the reasons are those of the shape said."""
     _b, concl = fc.statement(spelled(sig))
     if concl is None or "∃" not in concl:
         return None, []
     out = set()
     walk(concl, [], [], [], out, (), table)
     got = {s for s, _v, _a in out}
-    if got == {"hidden"}:
-        return "hidden", sorted(out)
-    out = {x for x in out if x[0] != "hidden"}
-    return ("+".join(s for s in ("rider", "order") if s in got) or None), sorted(out)
+    said = [s for s in ("rider", "order") if s in got] or [s for s in ("hidden", "later") if s in got][:1]
+    return ("+".join(said) or None), sorted(x for x in out if x[0] in said)
 
 
 def read_tree(root):
@@ -729,7 +821,9 @@ LIMITS = [
     "    membership (`K ∈ S`) are not seen, and that is the largest unseen class; a function type behind an `abbrev`, a",
     "    `let`, a definition of type `ℕ → Prop` and a conclusion that names the ORDER variable idly are not seen; an ORDER threshold written `min δ₀ 1` or `δ ∈ Set.Ioc 0 δ₀` is not read; any written",
     "    bound on the constant in the rider's direction, or on a partner that bounds it there, however weak, takes it out (a factor without the constant is taken positive), but one written through `|·|`, `⌈·⌉`, `K * K`, `2 ^ K`, `√` or an opened `log` is not read; an equation as antecedent is not read where the constant is held on both sides, nor a `≠` where on either; for a centre a bound on the same function at another argument counts, and so does one under a `∀` with a premise, or one that the rider itself concludes where its arrow stands under a `∀` or inside a bracket; the centre's function is found only where operators have spaces and no bracket wraps the call (`2*dist …` gives the inner function, `(dist …)^2` none), and a cap of two functions is answered by a bound on either; what follows an arrow is not read as shown, also where the rider follows the same arrow; the shape is not a verdict, and this gate kernel-checks no",
-    "    class (it reads that a `# kernel:` lemma is there and names the statement); a baselined statement edited into another of the same shape keeps its line.",
+    "    class (it reads that a `# kernel:` lemma is there and names the statement); a baselined statement edited into another of the same shape keeps its line;",
+    "    LATER is a lower bound: a bare threshold only, the second bound's near side taken to grow with the variable, a bare zero factor only (read through a cast; listed also beside `k ≠ 0` or `k < 0`),",
+    "    nothing under `∨` or `↔` or through two later variables, and no statement that has another shape.",
 ]
 
 
@@ -1018,6 +1112,35 @@ theorem unequal_centre (X : ℝ) : ∃ t₁ : ℝ, |t₁| ≤ X ∧ dist f (twis
 theorem log_only (X : ℝ) : ∃ t₁ : ℝ, 0 < t₁ ∧ t₁ ≤ X ∧ (Real.log t₁ ≤ 1 / 16 * g X → S t₁) := sorry
 theorem spine (X : ℝ) : ∃ t₁ : ℝ, t₁ ≤ X ∧ (g X + t₁ ≤ 3 * g X → S t₁) := sorry
 """
+FIXTURE_LATER = """
+theorem zero_factor : ∃ (c k : ℝ), 0 < c ∧ 0 ≤ k ∧ ∀ T : ℝ, 2 ≤ c - k * g T → P T := sorry
+theorem zero_divisor : ∃ (c k : ℝ), 0 < c ∧ ∀ T : ℝ, 2 ≤ c - g T / k → P T := sorry
+theorem zero_shown : ∃ (c k : ℝ), 0 < c ∧ 0 < k ∧ ∀ T : ℝ, 2 ≤ c - k * g T → P T := sorry
+theorem zero_itself : ∃ k : ℝ, 0 ≤ k ∧ ∀ T : ℝ, k - k * g T ≤ 2 → P T := sorry
+theorem zero_part : ∃ (c k : ℝ), 0 < c ∧ 0 ≤ k ∧ ∀ T : ℝ, 2 ≤ c - k * g T - T → P T := sorry
+theorem zero_gone (A : ℝ) : ∃ (c k : ℝ), 0 ≤ k ∧ ∀ T : ℝ, 2 ≤ A - k * c * g T → P T := sorry
+theorem zero_held : ∃ (c k : ℝ), 5 ≤ c ∧ 0 ≤ k ∧ ∀ T : ℝ, 2 ≤ c - k * g T → P T := sorry
+theorem zero_power : ∃ (c k : ℝ), 0 < c ∧ 0 ≤ k ∧ ∀ T : ℝ, 2 ≤ c - k ^ 2 * g T → P T := sorry
+theorem zero_cast : ∃ (c : ℝ) (k : ℕ), 0 < c ∧ ∀ T : ℝ, 2 ≤ c - (↑k : ℝ) * g T → P T := sorry
+theorem zero_ne : ∃ (c k : ℝ), 0 < c ∧ k ≠ 0 ∧ ∀ T : ℝ, 2 ≤ c - k * g T → P T := sorry
+theorem window (X : ℝ) : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → x ≤ X → P x := sorry
+theorem window_mirror (X : ℝ) : ∃ δ₀ : ℝ, ∀ δ : ℝ, X ≤ δ → δ ≤ δ₀ → P δ := sorry
+theorem window_power (D : ℝ) : ∃ x₁ : ℝ, ∀ x : ℕ, x₁ ≤ (x : ℝ) → (x : ℝ) ^ ((11 : ℝ) / 24) / 8 ≤ D → P x := sorry
+theorem window_chosen : ∃ (E x₀ : ℝ), ∀ x : ℝ, x₀ ≤ x → x ≤ E → P x := sorry
+theorem window_binder (X : ℝ) : ∃ x₀ : ℝ, ∀ x ≥ x₀, x ≤ X → P x := sorry
+theorem window_weak_sign : ∃ δ₀ : ℝ, 0 ≤ δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → P δ := sorry
+theorem window_wrong_side (X : ℝ) : ∃ x₀ : ℝ, 7 ≤ x₀ ∧ ∀ x : ℝ, x₀ ≤ x → x ≤ X → P x := sorry
+theorem small_parameter : ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → P δ := sorry
+theorem small_parameter_weak : ∃ δ₀ : ℝ, 0 ≤ δ₀ ∧ ∀ δ : ℝ, 0 ≤ δ → δ ≤ δ₀ → P δ := sorry
+theorem ceiling (X : ℝ) : ∃ x₀ : ℝ, g x₀ ≤ X ∧ ∀ x : ℝ, x₀ ≤ x → g x ≤ X → P x := sorry
+theorem window_held (X : ℝ) : ∃ x₀ : ℝ, x₀ ≤ 7 ∧ ∀ x : ℝ, x₀ ≤ x → x ≤ X → P x := sorry
+theorem window_later_far : ∃ x₀ : ℝ, ∀ (x y : ℝ), x₀ ≤ x → x ≤ y → P x y := sorry
+theorem window_after : ∃ x₀ : ℝ, ∀ N : ℕ, ∃ E : ℝ, (N : ℝ) ≤ E ∧ ∀ x : ℝ, x₀ ≤ x → x ≤ E → P x := sorry
+theorem window_scaled (X : ℝ) : ∃ x₀ : ℝ, ∀ x : ℝ, 2 * x₀ ≤ x → x ≤ X → P x := sorry
+theorem window_same_side (X : ℝ) : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → X ≤ x → P x := sorry
+theorem rider_first (X : ℝ) : ∃ (K x₀ : ℝ), 0 < K ∧ (2 ≤ K → ∀ x : ℝ, x₀ ≤ x → x ≤ X → P x) := sorry
+theorem hidden_first : ∃ x₀ : ℕ, 0 < x₀ ∧ (Gate x₀ 1 3 → ∀ x : ℕ, x₀ ≤ x → x ≤ 3 → P x) := sorry
+"""
 
 
 def _self_test_inner():
@@ -1188,6 +1311,26 @@ def _self_test_inner():
     arm("H12 the reason names the constant, the relation found and the definitions gone through",
         (why, rider_shape(": ∃ K : ℕ, 0 < K ∧ (Exact K 3 → P) := sorry", table)[1]),
         ([("hidden", "x₀", "(x₀) ≤ (3) (inside Two.Gate)")], [("hidden", "K", "(3) = (K) (inside Exact)")]))
+    later = {n: rider_shape(sig, table) for n, _l, sig in fc.theorems(fc.strip_comments(FIXTURE_LATER))}
+    shapes = {n: x[0] for n, x in later.items()}
+    arm("L1 a later variable under a zero factor or a zero divisor, the other constant free: later", S("zero_factor", "zero_divisor"), ("later", "later"))
+    arm("L2 the factor shown positive, or the constant itself; a term that names the variable with no such factor; the constant only in a term that goes; the constant bounded on its side: not read",
+        S("zero_shown", "zero_itself", "zero_part", "zero_gone", "zero_held"), (None,) * 5)
+    arm("L3 a factor under a power is not bare (a declared limit)", S("zero_power"), (None,))
+    arm("L4 a threshold and a bound on the same variable from the other side: either way round, through a power, by a bounded binder, against a constant chosen with it",
+        S("window", "window_mirror", "window_power", "window_binder", "window_chosen"), ("later",) * 5)
+    arm("L5 the second antecedent shown at the threshold itself, as strict as it is: the ordinary small parameter, and a ceiling. Not read",
+        S("small_parameter", "small_parameter_weak", "ceiling"), (None,) * 3)
+    arm("L6 `0 ≤ δ₀` beside `0 < δ` leaves δ₀ = 0, and a bound on the threshold's other side leaves it free: later", S("window_weak_sign", "window_wrong_side"), ("later", "later"))
+    arm("L7 the threshold bounded on the side it would leave by; a far side that names a later variable, or a constant chosen after a `∀`; a threshold that is not bare; two bounds from one side: not read",
+        S("window_held", "window_later_far", "window_after", "window_scaled", "window_same_side"), (None,) * 5)
+    arm("L8 `later` is said only where no other shape is, and the reasons are those of the shape said",
+        (later["rider_first"], shapes["hidden_first"]), (("rider", [("rider", "K", "2 ≤ K")]), "hidden"))
+    arm("L9 the reason names the constant and the two antecedents, or the antecedent and the factor that goes",
+        (later["window"][1], later["zero_factor"][1]),
+        ([("later", "x₀", "x₀ ≤ x ∧ x ≤ X")], [("later", "c", "2 ≤ c - k * g T (at k = 0)")]))
+    arm("L10 a factor is read through a cast and a type ascription; `k ≠ 0` beside does not take it out, and the statement is listed (a declared limit)",
+        (shapes["zero_cast"], shapes["zero_ne"]), ("later", "later"))
     scratch = tempfile.mkdtemp(prefix="free-riders-selftest-")
     try:
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
@@ -1250,6 +1393,13 @@ def _self_test_inner():
             (run(good), run(good + ["Salt/Hid.lean::h\thidden\tunread"]), run(good + ["Salt/Hid.lean::h\trider\tunread"])),
             (["NEW-RIDER-SHAPED"], [], ["BAD-BASELINE"]))
         git("rm", "-q", "--cached", "Salt/Hid.lean", "Salt/Gate.lean")
+        put(os.path.join(scratch, "Salt", "Lat.lean"), "theorem w (X : ℝ) : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → x ≤ X → P x := sorry\n")
+        git("add", "Salt/Lat.lean")
+        arm("G15 a later-shaped statement: NEW-RIDER-SHAPED, its own line answers it, and a line of another shape does not",
+            (run(good), run(good + ["Salt/Lat.lean::w\tlater\tunread"]), run(good + ["Salt/Lat.lean::w\trider\tunread"])),
+            (["NEW-RIDER-SHAPED"], [], ["BAD-BASELINE"]))
+        git("rm", "-q", "--cached", "Salt/Lat.lean")
+        os.remove(os.path.join(scratch, "Salt", "Lat.lean"))
         with open(src, "a", encoding="utf-8") as fh:
             fh.write("namespace Fy\ntheorem a : ∃ K : ℝ, 0 < K ∧ (2 ≤ K → P) := sorry\nend Fy\n")
         arm("G11 a second rider-shaped statement of the same name in one file: DUPLICATE-KEY", run(good), ["DUPLICATE-KEY"])

@@ -118,8 +118,9 @@ jobs:
       # O114, the sibling shape: a constant the statement's own `∃` binds FIRST and an antecedent of its body then
       # bounds (`∃ K, 0 < K ∧ (2 ≤ K → P)`), or a `δ₀` chosen together with the regime whose door it bounds. The
       # witness makes the antecedent false, so the statement holds whatever P says. A bound that stands inside a structure
-      # or a definition of this tree is opened and read too (shape `hidden`). The step above reads only the last
-      # quantifier. scripts/free_riders_baseline.tsv is the census at its birth, and of `hidden` when added. REPORT-ONLY, as the step above.
+      # or a definition of this tree is opened and read too (shape `hidden`). A threshold that a second antecedent
+      # bounds from the other side, or whose later variable another constant switches off at 0, is read as well (shape
+      # `later`). The step above reads only the last quantifier. scripts/free_riders_baseline.tsv is the census at its birth, and of `hidden` and `later` when added. REPORT-ONLY, as the step above.
       - name: no NEW theorem that a constant of its own satisfies (report-only)
         if: ${{ !cancelled() }}
         continue-on-error: true

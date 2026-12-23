@@ -3,8 +3,13 @@
 # shrinks when a statement is re-stated or deleted; a new line needs a class.
 # kernel: Salt/MR/DoorOrderWitnesses.lean::cert_log_chowla_door_only_isFree
 Salt/Certs/ChowlaSpine.lean::cert_log_chowla_door_only	order	free
+Salt/Chen/AssembleA3.lean::box_price_at_op	later	unread
+Salt/Chen/AssembleA3b.lean::low_price_at_op	later	unread
+Salt/Chen/AssembleA3b.lean::sym_price_at_op	later	unread
 # kernel: Salt/Chen/FreeWitnesses.lean::twinA1_hBV_isFree
 Salt/Chen/BVSum.lean::twinA1_hBV	rider	free
+Salt/Chen/ChenRows2.lean::low_rows_at_op	later	unread
+Salt/Chen/ChenRows2.lean::sym_rows_at_op	later	unread
 Salt/Chen/MiddleK.lean::middle_k_price	rider	unread
 # kernel: Salt/Chen/FreeWitnesses.lean::twinA1_hBV_W_isFree
 Salt/Chen/TwinA1W.lean::twinA1_hBV_W	rider	free
@@ -22,6 +27,7 @@ Salt/Entropy/Chowla/SignSplit.lean::sign_split_door_only	order	free
 Salt/Entropy/Chowla/SpineClose.lean::log_chowla_two_conditional	rider	free
 # kernel: Salt/MR/RiderWitnessesSteps.lean::log_chowla_two_conditional_regime_isFree
 Salt/Entropy/Chowla/SpineClose.lean::log_chowla_two_conditional_regime	rider	free
+Salt/Entropy/Chowla/SpineFinal.lean::log_chowla_two_conditional_hoisted	later	unread
 # kernel: Salt/MR/DoorOrderWitnesses.lean::log_chowla_two_door_only_isFree
 Salt/Entropy/Chowla/SpineFinal.lean::log_chowla_two_door_only	order	free
 # kernel: Salt/MR/DoorOrderWitnesses.lean::log_chowla_two_door_only_xi_isFree
@@ -52,6 +58,7 @@ Salt/HB/Lemma3Uncond.lean::hb_lemma3_unconditional	rider	ordinary
 Salt/HB/Lemma3Uncond.lean::hb_lemma3_unconditional_absorbed	rider	ordinary
 # read: the `∃` binds a finite set of zeros `Z` with `m ≤ zeroMult`, not a free real; a caller who bounds every zero other than `β₀` (distance `r0` from 1, weighted sum `Sinv`) discharges both riders at whatever `Z` the proof picks
 Salt/HB/Lemma3Uncond.lean::pretenseSum_unconditional_absorbed	rider	ordinary
+Salt/HB/Lemma7EF.lean::exists_repulsion_ceiling_of_ne	later	unread
 Salt/HB/Lemma7EF.lean::psiDefect_norm_le_rangeA	rider	unread
 # read: the `∃` binds a finite set of zeros `Z` with `m ≤ zeroMult`, not a free real; a caller who bounds every zero other than `β₀` (distance `r0` from 1, weighted sum `Sinv`) discharges both riders at whatever `Z` the proof picks
 Salt/HB/Lemma7F.lean::hb_chiOne_kill_at_window	rider	ordinary
@@ -252,6 +259,7 @@ Salt/MR/SeamTerminal.lean::seam_terminal_dichotomy	hidden	unread
 Salt/MR/SeamTerminal.lean::seam_terminal_row	hidden	unread
 Salt/MR/SupStation.lean::prop_A3_T1_row_station	hidden	unread
 Salt/MR/SupStation.lean::seam_ball_leg_station_M	hidden	unread
+Salt/MR/TierSBridge.lean::band_Hhi_unbounded_g12b	later	unread
 # read: an `∃ T₀, …, ∀ T, T₀ ≤ T → …` threshold: the statement has no binders before its `∃`, its only upper bound on `T` (`log T ≤ L`) names a variable bound after `T`, so no `T₀` empties the range of `T`, and `1 ≤ log T` holds at every large `T`; its own `C` stands only in `collisionGate Xg 25 C`, `(terms in Xg) + C < 0.0678·loglog Xg` with `Xg` bound after `C`, which a large `Xg` meets for any `C`; its `cq` stands only in `420·L·L^(3/4)·(log L)^5 ≤ cq·(log ramQbase H P j)^2`, met for any `cq > 0` at a large `ramQbase` (with `log T = 30·log ramQbase`, `L = log T`)
 Salt/MR/USetGradedPrice.lean::tL_supply_discharged34_local	order	ordinary
 # read: an `∃ T₀, …, ∀ T, T₀ ≤ T → …` threshold: the statement has no binders before its `∃`, its only upper bound on `T` (`log T ≤ L`) names a variable bound after `T`, so no `T₀` empties the range of `T`, and `1 ≤ log T` holds at every large `T`; its `c` stands only in `420·L·L^(3/4)·(log L)^5 ≤ c·(log ramQbase H P j)^2`, met for any `c > 0` at a large `ramQbase` (with `log T = 30·log ramQbase`, `L = log T`)
