@@ -9,7 +9,8 @@ change meaning".
   authority; the words here are a paraphrase.
 - A row of the results page is named by the last part of its Lean name.
 - Not listed: a letter that its own row explains, and the usual letters of the subject (`ζ`,
-  `L(s, χ)`, `μ`, `ψ(x; q, a)`, `π(x)`, `Ω(n)`, `Re`, `Im`, `e(x) = e^{2πix}`).
+  `L(s, χ)`, `μ`, `ψ(x; q, a)`, `π(x)`, `Ω(n)`, `Re`, `Im`, `e(x) = e^{2πix}`,
+  Euler's constant `γ`).
 
 ## 1. Sieve / Brun
 
