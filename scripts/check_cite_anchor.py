@@ -18,7 +18,7 @@ tree's: it is counted and not read. An untracked file git does not ignore IS rea
 committed. Otherwise (no git, no work tree, or a copy of the tree that sits inside another work tree, where git
 lists nothing for a directory that work tree ignores): every `.lean` file under the root. Either way directories
 whose name starts with `.` are skipped, and a line `files:` above every verdict says which was read and how many.
-Every line of those files, three forms only:
+Every line of those files, four forms only:
   NAMED  `Name` (`File.lean:N`)      a backticked name, then a parenthesised file and line; also WRAPPED: the
          name ends its line and the parenthesis opens the next one (after a leading `--` or `>`); printed at
          the name's line. Also with a REMARK: `Name` (`File.lean:N`, a remark) or (`File.lean:N`; a remark):
@@ -43,6 +43,15 @@ Every line of those files, three forms only:
          `,`, `;`, `/` or `and` and then a second number; other text after it is a remark, and the number is read
          (`(:12 or 14)` is read at 12). A LEAF cite in a BARE member region is read once, as LEAF, against its own
          file, never as a member of the region's file.
+  SELF   `name` (:N), `name` (`:N`) or `name (:N)`  where the CITING file itself declares the name: the docstring
+         habit of naming a declaration of the same file and then its line. Also WRAPPED: the name ends its line and
+         the parenthesis opens the next one (after a leading `--` or `>`); printed at the name's line. A range or a
+         list after the number is not read, as for LEAF. A cite that is LEAF, or a BARE member of a file that
+         declares the name (or of a leaf several files here share), is that form's and not this one's; a member of a
+         file that does not declare the name, when the citing file does, is SELF. rekey_cites re-keys such a cite
+         only while its number was right at the base and stands on the name's own line, so a number that a branch
+         writes itself, one that a merge leaves behind (each side right alone, the merged file neither's) and a
+         wrapped one are seen here and nowhere else (88 of them in one batch of merges, 2026-12-22).
 The cited file is the one file read (above) whose path ends with the path as written; a BARE leaf (no directory)
 with no such file is the one file with that leaf name, else (several) the one of them that declares the name. A
 path written with directories that no tracked file ends with is another project's. A declaration line begins, after attributes and modifiers, with
@@ -154,6 +163,10 @@ PAIR = re.compile(r"`(" + NAME + r")`\s*/\s*`(" + NAME + r")`\s*\(`?:(\d+)`?\s*/
 # finds the file and the file declares the name.
 LEAF_LIST = r"`?\s*(?:[,;/–-]|and\b)\s*`?:?\d"
 LEAF = re.compile(r"`([A-Z][A-Za-z0-9_]*)\.(" + NAME + r")(?:` \(`?:(\d+)(?![0-9:]|" + LEAF_LIST + r")| \(:(\d+)\)`)")
+# SELF (row 695): a declaration of the CITING file and its line, in the three shapes of LEAF; the name is any backticked
+# token without white space, a parenthesis, a comma, a `;` or a `:` (the file must declare it, so a wide class is safe).
+# Group 1 the name, 2 or 3 the number.
+SELF = re.compile(r"`([^`\s(),;:]+)(?:`\s*\(`?:(\d+)(?![0-9:]|" + LEAF_LIST + r")| \(:(\d+)\)`)")
 LIMITS = ("LIMITS: a plain `File.lean:N` without a backticked name, a range or a list inside the parentheses, text after "
           "the number that no `,` or `;` opens, a remark that begins with a digit or a `:`, a second file inside the "
           "parenthesis of (`Name`, `File.lean:N`, ...) (looked for only up to the next parenthesis of either kind, on "
@@ -163,7 +176,9 @@ LIMITS = ("LIMITS: a plain `File.lean:N` without a backticked name, a range or a
           "or `and` and then a second number; any other joining word is read as a remark and the first number is "
           "judged), two spaces before its "
           "parenthesis, a stem several files share unless exactly one of them declares the name, or a name its leaf does not "
-          "declare is not read and not counted; not-judged cites are counted, not examined (those whose name another file "
+          "declare is not read and not counted; a SELF cite whose number is a range or a list, or stands after other words "
+          "(`name` (stated, :N)), or whose name the citing file does not declare, is not read and not counted, and one that "
+          "follows a cite of ANOTHER file which declares the same name is read against that file; not-judged cites are counted, not examined (those whose name another file "
           "declares are candidates only); text only")
 
 
@@ -210,7 +225,7 @@ class Tree:
                         continue
                     self.files.append(rel)
                     self.leaf[f].append(rel)
-        self._lines, self._decls = {}, {}
+        self._lines, self._decls, self._written = {}, {}, {}
 
     def lines(self, rel):
         if rel not in self._lines:
@@ -230,6 +245,16 @@ class Tree:
                     m[last(g.group(1))].append(i + 1)
             self._decls[rel] = m
         return self._decls[rel]
+
+    def written(self, rel):
+        """declared name as its line writes it (`S15Sel.head`) -> its keyword lines (1-based)."""
+        if rel not in self._written:
+            L, m = self.lines(rel), collections.defaultdict(list)
+            for ks in self.decls(rel).values():
+                for k in ks:
+                    m[DECL.match(L[k - 1]).group(1)].append(k)
+            self._written[rel] = {x: sorted(ks) for x, ks in m.items()}
+        return self._written[rel]
 
     def resolve(self, path, name):
         """(None, the one file) or ("FOREIGN" | "AMBIGUOUS", None)."""
@@ -294,7 +319,7 @@ def inparen_name(ext, m):
 
 
 def scan(root, skip=(), tree=None):
-    """Every cite of the three forms: (citing, line, form, name, n, status, cited file, offsets, path as written).
+    """Every cite of the four forms: (citing, line, form, name, n, status, cited file, offsets, path as written).
     Beside each, in tree.spans: the lines its text stands on (the name's line; the next one too when the file and
     the number are there; for a BARE member the lines of the member and the line of its file cite)."""
     tree, rows = tree or Tree(root), []
@@ -307,6 +332,7 @@ def scan(root, skip=(), tree=None):
         if rel in skip:
             continue
         L = tree.lines(rel)
+        own, claimed = tree.decls(rel), set()          # claimed: (line, name, n) of every LEAF and BARE cite, for SELF
         for i, line in enumerate(L):
             for m in NAMED.finditer(line):
                 name, path, n = m.group(1), m.group(2), int(m.group(3))
@@ -340,6 +366,7 @@ def scan(root, skip=(), tree=None):
                 if path is not None:
                     n = int(m.group(3) or m.group(4))
                     st, f, offs = classify(tree, path, name, n)
+                    claimed.add((i + 1, name, n))
                     add((rel, i + 1, "LEAF", name, n, st, f, offs, path), (i + 1,))
             for pm in PLAIN.finditer(line):
                 region, at = line[pm.end():], [(i + 1, len(line) - pm.end())]
@@ -365,8 +392,22 @@ def scan(root, skip=(), tree=None):
                 where = lambda pos: next(l for l, end in at if pos <= end)
                 for pos, name, n, s, e in sorted(members):
                     st, f, offs = classify(tree, pm.group(1), name, n)
+                    if st in ("NOT-DECLARED", "FOREIGN") and last(name) in own:
+                        continue                                   # the citing file's own name: a SELF cite, read below
+                    claimed.add((where(pos), name, n))
                     add((rel, where(pos), "BARE", name, n, st, f, offs, pm.group(1)),
                         {i + 1} | set(range(where(s), where(e - 1) + 1)))
+        for i, line in enumerate(L):
+            head = line.rstrip()
+            ext = with_next(L, i)[1] if head.endswith("`") else head
+            for m in SELF.finditer(ext):
+                name, n = m.group(1), int(m.group(2) or m.group(3))
+                if m.start() >= len(head) or last(name) not in own or (i + 1, name, n) in claimed:
+                    continue
+                ks = tree.written(rel).get(name) or own[last(name)]       # `S.head` beside `T.head`: the name as written
+                offs = () if n in ks else tuple(sorted(n - k for k in ks))
+                add((rel, i + 1, "SELF", name, n, "OFFSET" if offs else "ON", rel, offs, rel),
+                    (i + 1,) if m.end() <= len(head) else (i + 1, i + 2))
     return rows
 
 
@@ -1340,6 +1381,82 @@ def _self_test_inner():
               "being read (LIMITS says so)",
               [g for g in got5 if g[0] in (7, 8)] == [(7, "foo", "ON", ()), (8, "foo", "ON", ())]
               and "up to the next parenthesis" in LIMITS)
+    # a tree for the SELF form: `name` (:N) in a file that declares `name` itself (row 695)
+    sf = ["theorem alpha : True := trivial",                                     # 1
+          "theorem T.head : True := trivial",                                    # 2
+          "theorem S.head : True := trivial",                                    # 3
+          "theorem κ_floor' : True := trivial",                                  # 4
+          "/-- `alpha` (:1) the plain shape on the keyword line",                 # 5
+          "`alpha` (`:1`) the number in its own backticks",                      # 6
+          "`alpha (:1)` the parenthesis inside the backticks",                   # 7
+          "`alpha` (:4) three lines below it",                                   # 8
+          "`alpha` (`:3`) two lines below it",                                   # 9
+          "`alpha (:2)` one line below it",                                      # 10
+          "a wrapped cite, the name ends its line: `alpha`",                     # 11
+          "(:1), `T.head` (:2) whole, and one whose number is off: `alpha`",      # 12
+          "(:5) here. -/",                                                       # 13
+          "-- after a line-comment leader: `alpha`",                             # 14
+          "-- (:6) it is read too",                                              # 15
+          "-- `S.head` (:3) is the name as written, `S.head` (:2) is not",       # 16
+          "-- `Z.head` (:2) is written nowhere: by its last component it is on",  # 17
+          "-- `κ_floor'` (:4) a name in any letters, `κ_floor'` (:3) off",       # 18
+          "-- `nowhere` (:1) a name this file does not declare",                 # 19
+          "-- `alpha` (:1-3) a range, `alpha` (:4, :5) a list",                  # 20
+          "",                                                                    # 21
+          "-- `K.lean:1` then `alpha` (:2): K does not declare it, this file does",       # 22
+          "",                                                                    # 23
+          "-- `K.lean:1` then `k1` (:1) and `both` (:1): K declares them",       # 24
+          "",                                                                    # 25
+          "-- `Mathlib/Foo.lean:7` then `alpha` (:3): no file here, this file's own name",  # 26
+          "",                                                                    # 27
+          "theorem both : True := trivial",                                      # 28
+          "-- `both` (:28) with no file cite above it, `L.alpha` (:1) by its stem", # 29
+          ""]
+    with tempfile.TemporaryDirectory() as ds:
+        for rel, body in (("Salt/L.lean", sf), ("Salt/K.lean", ["theorem both : True := trivial", "theorem k1 : True := trivial", ""])):
+            os.makedirs(os.path.dirname(os.path.join(ds, rel)), exist_ok=True)
+            with open(os.path.join(ds, rel), "w", encoding="utf-8") as fh:
+                fh.write("\n".join(body))
+        treeS = Tree(ds)
+        cs = [x for x in scan(ds, tree=treeS) if x[0] == "Salt/L.lean"]
+        gs = sorted((x[1], x[2], x[3], x[5], x[7]) for x in cs)
+        at = lambda *lns: [g for g in gs if g[0] in lns]
+        check("SELF: the three shapes on the keyword line of the citing file's own declaration are ON, each read once",
+              at(5, 6, 7) == [(k, "SELF", "alpha", "ON", ()) for k in (5, 6, 7)])
+        check("SELF: each shape off the keyword line is an OFFSET by its own offset",
+              at(8, 9, 10) == [(8, "SELF", "alpha", "OFFSET", (3,)), (9, "SELF", "alpha", "OFFSET", (2,)),
+                               (10, "SELF", "alpha", "OFFSET", (1,))])
+        check("SELF: a wrapped cite is read at the name's line, off its keyword line too, inside a docstring and after a "
+              "`--` leader, and it stands on both lines; a whole cite on the second line is read once, at its own",
+              at(11, 12, 13, 14, 15) == [(11, "SELF", "alpha", "ON", ()), (12, "SELF", "T.head", "ON", ()),
+                                         (12, "SELF", "alpha", "OFFSET", (4,)),
+                                         (14, "SELF", "alpha", "OFFSET", (5,))]
+              and [sorted(treeS.spans[x]) for x in cs if x[1] == 12 and x[4] == 5] == [[12, 13]])
+        check("SELF: of two declarations with one last component the one written as the cite writes it is meant",
+              at(16) == [(16, "SELF", "S.head", "OFFSET", (-1,)), (16, "SELF", "S.head", "ON", ())])
+        check("SELF: a qualified name no line writes is compared by its last component, as in the other forms",
+              at(17) == [(17, "SELF", "Z.head", "ON", ())])
+        check("SELF: a name in letters outside NAME is read, since the file must declare it",
+              at(18) == [(18, "SELF", "κ_floor'", "OFFSET", (-1,)), (18, "SELF", "κ_floor'", "ON", ())])
+        check("SELF: a name the citing file does not declare, a range and a list are not read (LIMITS says so)",
+              at(19, 20) == [] and "a SELF cite whose number is a range or a list" in LIMITS)
+        check("SELF: in a file cite's member region a name that file does not declare and the citing file does is the "
+              "citing file's, read once, as SELF; the same after a cite of a file that is not here",
+              at(22, 26) == [(22, "SELF", "alpha", "OFFSET", (1,)), (26, "SELF", "alpha", "OFFSET", (2,))])
+        check("SELF: a member the cited file declares stays that file's, read once, as BARE, though the citing file "
+              "declares the name too (LIMITS says so)",
+              at(24) == [(24, "BARE", "both", "ON", ()), (24, "BARE", "k1", "OFFSET", (-1,))]
+              and "is read against that file" in LIMITS)
+        check("SELF: with no file cite above it that name is the citing file's; a name by the file's own stem stays LEAF",
+              at(29) == [(29, "LEAF", "L.alpha", "ON", ()), (29, "SELF", "both", "ON", ())])
+        offS = [x for x in cs if x[5] == "OFFSET"]
+        rowS = lambda x: "\t".join([x[0], x[6], last(x[3]), f"{x[7][0]:+d}", "hand", "self-test"]) + "\n"
+        hdS = "\t".join(HEADER) + "\n"
+        full, bare_ = gate(ds, hdS + "".join(map(rowS, offS))), gate(ds, hdS)
+        check("SELF: an off cite of the form is an OFF line and rc 1, and takes one pins row like any cite",
+              full[0] == 0 and bare_[0] == 1
+              and [x for x in bare_[1] if x.startswith("OFF ") and "SELF `S.head` (Salt/L.lean:2)" in x] != []
+              and sum(x.startswith("OFF ") for x in bare_[1]) == len(offS) == 10)
     # a sixth tree: the LEAF form, `Leaf.decl` (:N) in its three shapes (row 594): the file is named by its stem only
     lf = [f"-- `A.foo` (:{kfoo}) the plain shape on its keyword line",                                  # 1
           f"-- `A.foo` (`:{kfoo}`) the number in its own backticks",                                    # 2
@@ -1417,7 +1534,7 @@ def _self_test_inner():
     want = ("git: the fixture", "git N:", "git W:", "git C:", "git O:", "git R:", "git R-indent:", "git R-new:",
             "git R-newfile:", "git R2:", "git X:", "git Z:", "git Z-new:", "git R-indent-head:", "git WS:", "git WR:",
             "git WR-first:", "git DUP:", "git DUP-2:", "git P:", "git P-ignored:", "git P-env:", "git P-untracked:",
-            "git P-leaf:", "git P-nested:", "git P-nested-base:", "git P-nogit:", "git P-nopath:", "git P-index:")
+            "git M:", "git P-leaf:", "git P-nested:", "git P-nested-base:", "git P-nogit:", "git P-nopath:", "git P-index:")
     check("every arm that drives main() through git ran (a self-test that dropped them would read green)",
           [w for w in want if not any(x.startswith(w) for x in ran)] == [] and len(ran) == len(want))
     print(f"check_cite_anchor --self-test: {'FAIL' if fails else 'OK'} ({len(fails)} failed)")
@@ -1701,6 +1818,29 @@ def git_arms(check):
         check("git P-nogit: a tree git cannot place in a work tree (its `.git` is not a repository) is not read as "
               "an empty one: every file under it is read, and the line says why",
               walked(*bare_run(ng), "the root is not in a git work tree"))
+        mg = os.path.join(t, "mg")
+        built = repo(mg, me, [on])
+        g = ["git", "-C", mg, "-c", "user.name=self-test", "-c", "user.email=self-test@example.invalid",
+             "-c", "commit.gpgsign=false"]
+        do = lambda *c: subprocess.run(g + list(c), capture_output=True).returncode == 0
+        s0 = [f"-- line {k} of the file" for k in range(1, 12)] + ["theorem sigma : True := trivial", ""]
+        ours = s0[:2] + ["-- two lines of ours,", f"-- the cite: `sigma` (:{len(s0) + 1})"] + s0[2:]
+        theirs = s0[:9] + ["-- three", "-- lines", "-- of theirs"] + s0[9:]
+        put(mg, "Salt/S.lean", "\n".join(s0))
+        steps = [do("add", "-A"), do("commit", "-q", "-m", "S"), do("branch", "theirs")]
+        put(mg, "Salt/S.lean", "\n".join(ours))
+        ours_rc = at_base(mg)[0]
+        steps += [do("commit", "-q", "-a", "-m", "ours"), do("checkout", "-q", "theirs")]
+        put(mg, "Salt/S.lean", "\n".join(theirs))
+        theirs_rc = at_base(mg)[0]
+        steps += [do("commit", "-q", "-a", "-m", "theirs"), do("merge", "-q", "--no-edit", "master" if do(
+            "rev-parse", "--verify", "--quiet", "refs/heads/master") else "main")]
+        rc, sink = at_base(mg)
+        check("git M: a cite written on one side of a merge while the other side moved the declaration's lines: each side "
+              "is green alone, git merges them without a conflict, and the merged tree is rc 1 with that one cite OFF by "
+              "the other side's three lines",
+              built and all(steps) and ours_rc == 0 and theirs_rc == 0 and rc == 1
+              and [x.split("  (offset ")[1] for x in sink if x.startswith("OFF ")] == ["-3 from the keyword line)"])
         px = os.path.join(t, "px")
         built = repo(px, me, [on, offc])
         os.makedirs(os.path.join(t, "no-git-here"))
