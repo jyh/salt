@@ -172,7 +172,7 @@ theorem doorCapErrWS_L_w474_witness :
       H83_le := w474_c24
       P_one := by unfold calP; exact Nat.one_le_two_pow
       Tann_nonneg := zero_le_one
-      b_one := norm_doorPunctCoeffU_le_one_L w474LM 1
+      b_one := norm_memSPunctCoeff_le_one liouvilleC_norm_le_one _ _ 2 1
       cf_one := liouvilleC_norm_le_one
       coefWS := doorRowZeroBase_coefWS_witness_L w474Xd w474L_M_pos 1 (by simp)
       tail := le_rfl

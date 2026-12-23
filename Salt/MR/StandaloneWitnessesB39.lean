@@ -106,7 +106,7 @@ theorem s2InnerBoundQC_witness :
         (Salt.Twelve.yF R (primorial D) Salt.Twelve.Fstar1) CF := by
   obtain ⟨CF, hCF, D, h300, hcmp⟩ := Salt.Twelve.qdiag_cmp 0
   have hsq := Salt.Twelve.primorial_sqf' D
-  have hpos := Salt.Twelve.primorial_pos'' D
+  have hpos := primorial_pos D
   have hDlt := Salt.Twelve.primorial_hDlt D
   obtain ⟨R₀, hR₀⟩ := hcmp (primorial D) D hsq hpos
     (Salt.Twelve.phiUpperAtom_final _ hpos.ne') le_rfl hDlt
