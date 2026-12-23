@@ -14,6 +14,8 @@ name: C1 certificates
 # `SaltC1/Cert54/`. The Lean workflow is not edited.
 # Between two nightly runs the certificate is replayed from its own cache while nothing it is built
 # from has changed (the key names those files), and built again when one of them has.
+# So a RED NIGHTLY RUN is news that no later merge repeats: those replay green. Whoever merges reads
+# the last nightly run of this workflow beside the run on main's tip, and holds while it is red.
 # The cold and warm durations are measured by the pull request that lands this file.
 on:
   workflow_run:
@@ -173,6 +175,7 @@ jobs:
             .lake/build/ir/SaltC1/Cert54
           key: c1-cert-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'SaltC1/Cert54/data/**') }}-${{ hashFiles('SaltC1/Cert54/**/*.lean') }}
       # The rest of `SaltC1` (the k = 54 layer of Maynard's argument, the tuple, the gap theorem)
-      # imports `Salt`. No module here needs the one-thread rule above, which is the certificate's.
+      # imports `Salt`. The one-thread rule above is the certificate's: these 20 modules took 140 s
+      # together at one thread, the longest 39 s (run 51322837405). Their memory is not measured.
       - name: Build the library that uses the certificate
         run: lake build SaltC1
