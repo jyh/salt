@@ -411,6 +411,27 @@ def callers(v, text):
     return out
 
 
+def outer_call(v, text):
+    """The outermost function that v stands inside a call of, in each place: `dist` in `3 * (dist f (twist v) X)`, not
+    `twist`. Arithmetic, brackets and the ELEMENTARY functions are gone through."""
+    t = fc.unparen(text)
+    if not names(v, t) or t == v:
+        return set()
+    out, at = set(), atoms(t)
+    for i, a in enumerate(at):
+        if not names(v, a):
+            continue
+        j = i
+        while j and not re.search(r"[-+*/^·,∑∏∫|‖]$", at[j - 1]):
+            j -= 1
+        f = at[j].lstrip("|‖")
+        if j < i and re.match(IDENT, f) and f not in ELEMENTARY:
+            out.add(f)
+        elif a.strip("|‖") != t:
+            out |= outer_call(v, a.strip("|‖"))
+    return out
+
+
 def hidden(ant, scope, exported, beside, table, own=()):
     """[(v, reason)] for every number constant of an `∃` that the antecedent bounds where the statement does not show it."""
     pos = {n: i for i, (_k, n, _f) in enumerate(scope)}
@@ -430,11 +451,11 @@ def hidden(ant, scope, exported, beside, table, own=()):
                 inside = callers(v, mine)
                 if sign == "≠" and re.fullmatch(r"\(?\s*0\s*(:[^()]*)?\)?", other):
                     continue                                # `K ≠ 0 → P`: beside `0 < K` it always holds
-                if sign != "≤":                                   # `K = 3 → P`: any other K will do, unless K is shown
-                    free = free_side(v, "lower", exported, mine, beside, own) and free_side(v, "upper", exported, mine, beside, own)
+                if sign != "≤":       # `K = 3 → P`: another K will do unless K is held on both sides; `K ≠ 1 → P` asks for K = 1
+                    free = (all if sign == "≠" else any)(free_side(v, d, exported, mine, beside, own) for d in ("lower", "upper"))
                 elif inside:
-                    said = [r[side == "lower"] for x in beside for r, _b, w in opened(x, {}) if w != ("≠",)]
-                    free = not any(inside & callers(v, x) for x in said)
+                    said = [r[side == "lower"] for y in beside for x in shown_parts(y) for r, _b, w in opened(x, {}) if w != ("≠",)]
+                    free = not any(outer_call(v, mine) & outer_call(v, x) for x in said)
                 else:
                     free = free_side(v, side, exported, mine, beside, own)
                 if free:
@@ -514,12 +535,18 @@ def parts_of(v, text):
     return {m.group(0) for m in re.finditer(r"(?<![\w.'₀-₉])" + re.escape(v) + r"(?:\.[\w'₀-₉]+)*(?![\w'₀-₉])", text)}
 
 
+def shown_parts(text):
+    """The conjuncts that a text written beside an antecedent shows. None when an arrow joins the whole: what follows it
+    is concluded, the rider's own conclusion included. A text under `∨` or `↔` is one part, which is no relation."""
+    return [] if fc.split_top(head_of(fc.unparen(text)), "→") is not None else conjuncts(text)
+
+
 @functools.lru_cache(maxsize=64)
 def positive(shown):
     """The texts that `shown`, a tuple of propositions, shows to be positive: `0 < x`, `1 ≤ x`, `x = 3`."""
     out = set()
     for c in shown:
-        for x in fc.split_all_top(fc.unparen(c), "∧"):
+        for x in shown_parts(c):
             r, two = relation(x), equation(x)
             for a, b in [r] if r else [two, two[::-1]] if two else []:
                 n = numeral(a)
@@ -535,7 +562,7 @@ def bounds(exported, shown, own):
     one with - from above, when every other leaf is bounded on the side its own sign asks for. `K₂ ≤ K₁` bounds K₁ from
     below only where K₂ is bounded from below, and a ring of such facts bounds nothing. A leaf with both signs is not
     bounded by that fact. An equation is two facts, a sign condition none."""
-    pins = [e for c in shown for x in fc.split_all_top(fc.unparen(c), "∧") for e in (equation(x),) if e]
+    pins = [e for c in shown for x in shown_parts(c) for e in (equation(x),) if e]
     facts, held = [], set()
     for small, large in [*exported, *pins, *(e[::-1] for e in pins)]:
         f = {}
@@ -1060,8 +1087,8 @@ def _self_test_inner():
     arm("H10 the centre shown to be a minimiser; a cap on the constant itself, through a logarithm or arithmetic, with its size shown: not rider-shaped",
         S("minimiser", "log_only", "spine"), (None,) * 3)
     arm("H13 an equation on the constant, inside a definition, or on a function of it: hidden", S("equal", "equal_inside", "equal_call"), ("hidden",) * 3)
-    arm("H14 the same with the constant pinned or bounded on either side, on both sides, or against a later variable; a membership: not read",
-        S("equal_pinned", "equal_below", "equal_above", "equal_both", "equal_later", "member"), (None,) * 6)
+    arm("H14 the same with the constant pinned, bounded on both sides, or against a later variable; a membership: not read. Bounded on one side only it is still hidden",
+        S("equal_pinned", "equal_below", "equal_above", "equal_both", "equal_later", "member"), (None, "hidden", "hidden", None, None, None))
     arm("H15 `0 ≤ K - 2` is a bound and no sign; a constant of type NNReal; an antecedent `K ≠ 1`",
         S("shifted_inside", "equal_named", "unequal_one"), ("hidden",) * 3)
     arm("H16 `K ≠ 0`, and `K ≠ 1` beside a bound on K: not read; a `≠` written beside an antecedent bounds nothing",
@@ -1084,6 +1111,20 @@ def _self_test_inner():
     arm("W3 an arrow before the first quantifier joins the whole: what follows it is concluded and not exported",
         R("∃ K : ℝ, 2 ≤ K → P ∧ 3 ≤ K ∧ ∀ x : ℝ, Q x", "∃ K : ℝ, 0 < K ∧ T ∧ 5 ≤ K ∧ ∀ x : ℝ, 2 ≤ K → P", "∃ K : ℝ, T ∨ T ∧ 5 ≤ K ∧ ∀ x : ℝ, 2 ≤ K → P"),
         ("rider", None, None))
+    arm("W8 an equation in the rider's own conclusion, in another arrow's, or under a `∨`, pins nothing and shows no sign; a bound concluded shows nothing of a centre",
+        R("∃ K : ℝ, 0 < K ∧ (2 ≤ K → P ∧ K = 3)", "∃ K : ℝ, 2 ≤ K → P ∧ K = 3", "∃ K : ℝ, 0 < K ∧ (K = 3 ∧ S ∨ K = 1) ∧ (2 ≤ K → P)",
+          "∃ K : ℝ, 0 < K ∧ (5 ≤ K → S ∧ K = 7) ∧ (2 ≤ K → P)", "∃ K : ℝ, (0 < K ∧ S ∨ K = -1) ∧ 1 / K ≤ 1 ∧ (1 ≤ K → P)",
+          "∃ t₁ : ℝ, |t₁| ≤ X ∧ (dist f (twist t₁) X ≤ 1 / 16 * g X → dist f (twist t₁) X ≤ h X ∧ S t₁)",
+          "∃ K : ℝ, 0 < K ∧ (2 ≤ K → P ∧ K ≤ 3)", "∃ K : ℝ, K = 3 ∧ (2 ≤ K → P)", "∃ K : ℝ, (K = 3 ∧ T) ∧ (2 ≤ K → P)"),
+        ("rider",) * 5 + ("hidden", "rider", None, None))
+    centre = "∃ t₁ : ℝ, |t₁| ≤ X ∧ %s(dist f (twist t₁) X ≤ 1 / 16 * g X → S t₁)"
+    arm("H19 for a centre only a bound on the cap's own function at it counts: a size of the twist does not, at any factor or through a bracket; the same function at another argument does (a limit)",
+        R(centre % "‖twist t₁ 5‖ ≤ 1 ∧ ", centre % "3 * ‖twist t₁ 5‖ ≤ 1 ∧ ", centre % "(∀ u : ℝ, dist f (twist t₁) X ≤ dist f (twist u) X + 1) ∧ ",
+          centre % "dist f (twist t₁) 1 ≤ 9 * X ∧ ", centre % "",
+          "∃ t₁ : ℝ, |t₁| ≤ X ∧ 3 * ‖twist t₁ 5‖ ≤ 1 ∧ (3 * (dist f (twist t₁) X) ≤ g X → S t₁)",
+          "∃ t₁ : ℝ, |t₁| ≤ X ∧ (∀ u : ℝ, 3 * (dist f (twist t₁) X) ≤ 3 * (dist f (twist u) X) + 1) ∧ (3 * (dist f (twist t₁) X) ≤ g X → S t₁)",
+          "∃ t₁ : ℝ, |t₁| ≤ X ∧ c * ‖twist t₁ 5‖ ≤ 1 ∧ (c * dist f (twist t₁) X ≤ g X → S t₁)"),
+        ("hidden", "hidden", None, None, "hidden", "hidden", None, "hidden"))
     arm("W4 an `∃` that is a later conjunct is walked with its own binders; one under a `∨` or a `¬` is not",
         R("A ∧ ∃ K : ℝ, 0 < K ∧ ∀ x : ℝ, 0 < x → 2 ≤ K → P x", "A ∧ ∃ (δ₀ : ℝ) (R : Reg), " + door, "A ∨ ∃ K : ℝ, 0 < K ∧ (2 ≤ K → P)",
           "A ∧ ¬ ∃ K : ℝ, 0 < K ∧ (2 ≤ K → P)"), ("rider", "order", None, None))
