@@ -425,9 +425,9 @@ with `A := Re(f(p)·conj(costwist t p))` and `|A| ≤ 1` from `‖f‖ ≤ 1`, `
 *The cancellation MRT arrange globally is, per prime, just the two ends of `|A| ≤ 1`.* -/
 
 /-- **MRT Lemma A.4 (i), PROVED.**  Twisting by the `{0,1}` indicator `g_𝒥` costs
-at most a factor `2` in the pretentious distance (their display (A.3)).  There is no loss term:
-the corpus's `dist_split_A4` (DistSplit.lean) carries one and is about `𝔻(g_𝒥, ·)`, not the
-product.  This is the `½` of `1/6 − 1/(3π) = (½)·(1 − 2/π)·(⅓)`. -/
+at most a factor `2` in the pretentious distance.  This is their display (A.3), with no loss
+term: the corpus's `dist_split_A4` (DistSplit.lean) carries one and is about `𝔻(g_𝒥, ·)`, not the
+product.  It is the `½` of `1/6 − 1/(3π) = (½)·(1 − 2/π)·(⅓)`. -/
 theorem mrtA4i_holds (f : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (𝒥 : Finset ℕ) (X t : ℝ)
     (hf : ∀ n, ‖f n‖ ≤ 1) :
     (1 / 2) * pretDistSq f (costwist t) X
@@ -1821,7 +1821,7 @@ The step has three parts:
 * `∫ dt/(1+|t−t₁|)² ≤ 2` over any interval centred at `t₁` — named, and proved later in this file;
 * `|T₀| ≤ 2(log X)^{1/16}` — the radius, available from `abs_sub_le_of_mem_mrtT0`.
 
-⚠️ When written, only the first was landed; `integral_inv_one_add_abs_sub_sq_le_two` (:2107)
+⚠️ When written, only the first was landed; `integral_inv_one_add_abs_sub_sq_le_two` (:2025)
 now proves the integral. It is elementary (`∫₀^c (1+x)^{−2} = 1 − 1/(1+c) ≤ 1`) but needs
 interval-integral machinery, and I did not claim it by asserting it in prose. -/
 
