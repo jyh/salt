@@ -22,6 +22,9 @@ import Salt.Certs.TwistedTwinSum
 import Salt.Certs.PrimesInProgressions
 import Salt.Certs.Standoff
 import Salt.Certs.ParityWall
+import Salt.Certs.TwinRatio
+import Salt.Certs.NotPretentious
+import Salt.Certs.FlatTower
 
 /-!
 # `Salt/Certs/` — the comprehensibility-certificate layer, roll-call
@@ -122,7 +125,7 @@ its docstring exactly what, if anything, was traded for readability.
   and the bar reads `2/3 ≤ log 2` — **non-vacuous AND near-sharp, a 3.9 % margin.**
   The other two certs are hypothesis-free ⇒ EXEMPT.
 
-The six files below certify headline names of `docs/RESULTS.md` that neither paper pins, so they
+The nine files below certify headline names of `docs/RESULTS.md` that neither paper pins, so they
 have no row in the anchor table. Each says in its header what its theorem does not say.
 
 * `Salt/Certs/ChowlaSingleScale.lean` — `cert_log_chowla_windows`, `cert_log_chowla_along_sequence`,
@@ -155,6 +158,17 @@ have no row in the anchor table. Each says in its header what its theorem does n
   `Salt.TwinBar.parity_wall_unconditional_local` and `Salt.TwinBar.siftedSum_sMinus`. Direction:
   **implication** for the first (the sifting range, the density and the total mass are fixed), and
   the same equality for the second. It is the wall for primes, not for twin primes.
+
+* `Salt/Certs/TwinRatio.lean` — `cert_twin_ratio_squeeze`, certifying `Salt.TwinBar.M₂_squeeze`.
+  Direction: the same upper bound, and a stronger lower one (the weight is written down).
+
+* `Salt/Certs/NotPretentious.lean` — `cert_prime_distance`, `cert_liouville_away_from_twists`,
+  `cert_liouville_away_from_twists_rate`, certifying `Salt.MR.lambda_nonpret`. Direction: **same
+  inequality**; the last is an implication that keeps one error term.
+
+* `Salt/Certs/FlatTower.lean` — `cert_flat_tower`, certifying five names of
+  `Salt/Entropy/Chowla/TowerFlat.lean` in one statement about one sequence. Direction: **same
+  inequalities**. `cert_flat_tower_witness` shows that its condition on the start can be met.
 
 ## OWED (target list v1, anchored rows remaining)
 `psiTot_pnt` [parked pending anchor ruling] — and NOTHING ELSE anchored.
@@ -234,4 +248,8 @@ open Salt.Tactic in
   Salt.Certs.cert_variance_in_progressions
   Salt.Certs.cert_standoff_iff Salt.Certs.cert_no_siegel_zeros_iff
   Salt.Certs.cert_parity_wall Salt.Certs.cert_parity_wall_count
+  Salt.Certs.cert_twin_ratio_squeeze
+  Salt.Certs.cert_prime_distance Salt.Certs.cert_liouville_away_from_twists
+  Salt.Certs.cert_liouville_away_from_twists_rate
+  Salt.Certs.cert_flat_tower Salt.Certs.cert_flat_tower_witness
 
