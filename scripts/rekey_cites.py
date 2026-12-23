@@ -3615,6 +3615,18 @@ def _self_test_inner():
         _, rows, _ = census(d, "HEAD~1", "HEAD")
         check("A REPAIRED LINE ASKS FOR ANOTHER PASS: a line of a file read before it that cites it is mapped on the next pass (NESTED), "
               "and a cite of that line is KEPT", wcites(rows) == [("A.lean:2", "KEPT", "A.lean:2")])
+    with tempfile.TemporaryDirectory() as d:        # W's lines 2 to 4 stand in another order at HEAD. The first loop's differ pairs `see`
+        t = "w5\nw6\n" + thm("alpha")               # (2 -> 4) and can not pair `say` across it; the second loop's run offers `say` (3 -> 2)
+        page = {"m.md": "W.lean:2, then W.lean:3, then W.lean:4\n"}        # beside the docstring (4 -> 3, its self cite repaired). `say`
+        cite_repo(d, {"Salt/X.lean": xs,                                  # re-keys to its head text to the letter: nothing of it was repaired
+                      "Salt/W.lean": ("w1\nsee X.lean:5\nsay X.lean:6\n/-- `alpha` (:3) -/\n" + t,
+                                      "w1\nsay X.lean:10\n/-- `alpha` (:7) -/\nsee X.lean:9\n" + t)}, page, page)
+        _, rows, cls = census(d, "HEAD~1", "HEAD")
+        check("REPAIRED IS A LINE WHOSE SELF CITE WAS REPAIRED (a LIMIT, held here as the value): the second loop does not map a line that "
+              "re-keys to its head text to the letter, so of two re-keyed lines that changed places the one the first loop's differ did "
+              "not pair is REPORTED, though its text stands at HEAD, and it is not counted REPAIRED",
+              wcites(rows) == [("W.lean:2", "RE-KEYED", "W.lean:4"), ("W.lean:3", "REPORTED", None), ("W.lean:4", "RE-KEYED", "W.lean:3")]
+              and (cls["NESTED"], cls["REPAIRED"]) == (1, 1))
     with tempfile.TemporaryDirectory() as d:
         sb = "r1\n/-- `alpha` (:3) -/\nr3\nr4\n" + thm("alpha")
         cite_repo(d, {"Salt/S.lean": (sb, "top\n" + sb.replace("(:3)", "(:6)"))}, {"m.md": "see S.lean:2\n"}, {"m.md": "see S.lean:2 and S.lean:2\n"})
