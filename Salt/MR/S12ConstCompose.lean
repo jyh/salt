@@ -821,7 +821,7 @@ theorem logChowla2_capstone_final_const'_graded (Aexp : ℝ) (hAexp : 0 < Aexp) 
 
 /-! ## §GK — the G-lever twin -/
 
-/-- `doorFuseFrame_pool'_of_gates_const_pos (:307)` at the lever. -/
+/-- `doorFuseFrame_pool'_of_gates_const_pos (:311)` at the lever. -/
 theorem doorFuseFrame_pool'_of_gates_const_pos_gk (K : ℕ) {M Xd j Hhi : ℕ} {Cs Ccc ε ρ : ℝ}
     (hb : DoorBaseFrame Xd j)
     (hgP1 : 374784 * Cs * Real.exp 3 * (1 / ((calP (Adoor M) (s13GK K M) 1 : ℕ) : ℝ))
@@ -848,7 +848,7 @@ theorem doorFuseFrame_pool'_of_gates_const_pos_gk (K : ℕ) {M Xd j Hhi : ℕ} {
 
 /-! ## §3 — ⟦PIECE 3⟧ THE FUSE AT `constPool`, `0 ≤ C_p`, POSITIVE `ε` -/
 
-/-- `m4_closure_fuse_zero'_const_nonneg (:351)` at the lever. -/
+/-- `m4_closure_fuse_zero'_const_nonneg (:355)` at the lever. -/
 theorem m4_closure_fuse_zero'_const_nonneg_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Ct : ℝ, 0 < Ct ∧
       ∀ (Cp : ℝ), 0 ≤ Cp →
@@ -914,7 +914,7 @@ theorem m4_closure_fuse_zero'_const_nonneg_gk (K : ℕ) (hK : K ≤ 170000000) :
 set_option maxHeartbeats 1000000 in
 -- Same cause as `S12FuseCompose` §4/§5: the statement re-elaborates the full residue against
 -- the re-cut prefix.
-/-- `logChowla2_capstone_final_const' (:449)` at the lever. -/
+/-- `logChowla2_capstone_final_const' (:451)` at the lever. -/
 theorem logChowla2_capstone_final_const'_gk (K : ℕ) (hK : K ≤ 170000000)
     (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (Kc δ₀ Ct Cq cs T₀ Kq Ks : ℝ) (x₀ Hcap : ℕ),
@@ -1082,7 +1082,7 @@ theorem logChowla2_capstone_final_const'_gk (K : ℕ) (hK : K ≤ 170000000)
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §4: the statement re-elaborates the full residue against the re-cut prefix.
-/-- `logChowla2_capstone_final_const'_graded (:691)` at the lever.  THE LAST
+/-- `logChowla2_capstone_final_const'_graded (:651)` at the lever.  THE LAST
 K-UNIFORM STATEMENT: no numeral in `K` anywhere below the pin. -/
 theorem logChowla2_capstone_final_const'_graded_gk (K : ℕ) (hK : K ≤ 170000000)
     (Aexp : ℝ) (hAexp : 0 < Aexp) :
@@ -1278,7 +1278,7 @@ See the REF-REPAIR report for the `Mfl`-vs-`K` conflict this exposes.
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §5: the statement re-elaborates the full residue against the re-cut prefix.
-/-- `logChowla2_capstone_final_const'_graded_gk (:1217)` on the PINNED road, with the grade
+/-- `logChowla2_capstone_final_const'_graded_gk (:1087)` on the PINNED road, with the grade
 absorption at the restored floor.  Statement = §GK's, plus the three EPSPIN conjuncts
 `Cg ≤ 2·10^{12}`, `1/500 ≤ ε`, `1/838400 ≤ δ₀` at the END of the `∃`-prefix. -/
 theorem logChowla2_capstone_final_const'_graded_gk_pinned (K : ℕ) (hK : K ≤ 170000000)

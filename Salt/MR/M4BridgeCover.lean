@@ -564,7 +564,7 @@ byte-for-byte once `doorSievedCoeff_gk` is in place.  What genuinely moves is th
 (`calP_mono_G`, `calQK_mono_G`), so `𝒮` is a different set and these are true twins, not
 transports. -/
 
-/-- **THE DOOR'S SIEVED DATUM AT THE LEVER** — `doorSievedCoeff` (:361) at `G := s13GK K M`.
+/-- **THE DOOR'S SIEVED DATUM AT THE LEVER** — `doorSievedCoeff` (:359) at `G := s13GK K M`.
 Byte-exactly the coefficient sequence inside `M4Close.M4SievedDoorSq_gk`. -/
 def doorSievedCoeff_gk (K M : ℕ) : ℕ → ℂ :=
   memSCoeff (calP (Adoor M) (s13GK K M)) (calQK (Adoor M) (s13GK K M) M) 2 liouvilleC

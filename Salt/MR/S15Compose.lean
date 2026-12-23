@@ -1782,7 +1782,7 @@ theorem s15_gate8_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {Λ : ℝ}
   exact s13_gate8 hΛ hgate H hlo hhi
 
 
-/-- `s15_calP_one_le_two (:146)` at the lever. -/
+/-- `s15_calP_one_le_two (:149)` at the lever. -/
 theorem s15_calP_one_le_two_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :
     (calP (Adoor M) (s13GK K M) 1) ≤ (calP (Adoor M) (s13GK K M) 2) := by
   have hE : calE (Adoor M) (s13GK K M) 1 ≤ calE (Adoor M) (s13GK K M) 2 := by
@@ -1839,7 +1839,7 @@ theorem s15_p2_of_budget_gk (K : ℕ) {M Hhi : ℕ} {ρ : ℝ} (hM : 1 ≤ M) (h
     nlinarith [hkey]
   nlinarith [hinv, hhalf, hP1pos]
 
-/-- `s15_gRows_const_at_socket (:447)` at the lever. -/
+/-- `s15_gRows_const_at_socket (:469)` at the lever. -/
 theorem s15_gRows_const_at_socket_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s : ℕ} {ρ : ℝ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hb : SocketBase R M H L q j A s) (hM : 1 ≤ M)
     (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1)
@@ -1877,7 +1877,7 @@ theorem s15_gRows_const_at_socket_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s
     linarith [hbud, hQ0, hL50, hlogρ]
   · exact s15_dens_at_zero hρ0.le
 
-/-- `s15_block_at_socket (:654)` at the lever. RE-READ at the LEVERED block exponent.
+/-- `s15_block_at_socket (:735)` at the lever. RE-READ at the LEVERED block exponent.
 Proof: the instance of `s15_block_at_socket_gen` (above) at `E := s13BlockExp_gk K M`. -/
 theorem s15_block_at_socket_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s : ℕ}
     (hb : SocketBase R M H L q j A s)
@@ -1888,7 +1888,7 @@ theorem s15_block_at_socket_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s : ℕ
     s13BlockFloor_gk K M ≤ A + s := by
   exact s15_block_at_socket_gen (E := s13BlockExp_gk K M) hb hHreg hblk
 
-/-- `S15Sel (:724)` at the lever. -/
+/-- `S15Sel (:770)` at the lever. -/
 structure S15Sel_gk (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ : ℕ) (R : ChowlaRegime) (M : ℕ) : Prop where
   /-- the door's parameter is a modulus. -/
   hM : 1 ≤ M
@@ -1919,7 +1919,7 @@ structure S15Sel_gk (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ : ℕ) (R : ChowlaReg
       + (-Real.log ρ)
     ≤ (1 / 12) * ((Adoor M : ℕ) : ℝ) * Real.log 2
 
-/-- `S15Sel.head (:755)` at the lever. -/
+/-- `S15Sel.head (:801)` at the lever. -/
 theorem S15Sel_gk.head {K : ℕ} {Cg δ₀ Ct ρ : ℝ} {x₀ : ℕ} {R : ChowlaRegime} {M : ℕ}
     (hsel : S15Sel_gk K Cg δ₀ Ct ρ x₀ R M) (hΛ : 0 ≤ Real.log (Real.log ((R.Hhi : ℕ) : ℝ))) :
     s13BlockExp_gk K M ≤ 4 * ⌊R.eps ^ 2 * (R.Hhi : ℚ)⌋₊ + 1 := by
@@ -1929,7 +1929,7 @@ theorem S15Sel_gk.head {K : ℕ} {Cg δ₀ Ct ρ : ℝ} {x₀ : ℕ} {R : Chowla
   have : s13BlockExp_gk K M ≤ 4 * ⌊R.eps ^ 2 * (R.Hhi : ℚ)⌋₊ := by exact_mod_cast hR
   omega
 
-/-- `s15_bandGate_of_grade (:767)` at the lever. -/
+/-- `s15_bandGate_of_grade (:813)` at the lever. -/
 theorem s15_bandGate_of_grade_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ : ℕ} {R : ChowlaRegime}
     {M : ℕ} {C' : ℝ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hsel : S15Sel_gk K Cg δ₀ Ct ρ x₀ R M)
@@ -1975,7 +1975,7 @@ def S15CrossingBound_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) : Prop :=
 set_option maxHeartbeats 1000000 in
 -- Same cause as `S12ConstCompose` §4: the twin's sixteen-binder residue re-elaborates against
 -- the instantiated prefix.
-/-- `logChowla2_conditional (:841)` at the lever.
+/-- `logChowla2_conditional (:891)` at the lever.
 
 **⟦SUPERSEDED⟧** Superseded by `logChowla2_conditional_graded_gk`; the supply that meets its
 antecedent at every `C'` is empty (`S15Supply_gk_empty`). -/
@@ -2054,7 +2054,7 @@ theorem logChowla2_conditional_gk (K : ℕ) (hK : K ≤ 170000000) :
     (doorBandBase_family_gk K hsel.hM harith hgate)
     harith
 
-/-- `S15Supply (:954)` at the lever.
+/-- `S15Supply (:987)` at the lever.
 
 **⟦SUPERSEDED, AND EMPTY⟧** Superseded by `S15SupplyGraded_gk`; no inhabitant at any lever,
 constants and regime (`S15Supply_gk_empty`). -/
@@ -2075,7 +2075,7 @@ theorem S15Supply_gk_not_forall (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ : ℕ) :
     ¬ ∀ R : ChowlaRegime, S15Supply_gk K Cg δ₀ Ct ρ x₀ R := fun h =>
   S15Supply_gk_empty K Cg δ₀ Ct ρ x₀ chowlaRegime_nonempty.some (h _)
 
-/-- `logChowla2_witnessed_scale_conditional (:962)` at the lever.
+/-- `logChowla2_witnessed_scale_conditional (:1026)` at the lever.
 
 **⟦SUPERSEDED, AND VACUOUS⟧** Superseded by `logChowla2_witnessed_scale_conditional_graded_gk`; its
 hypothesis is false at every lever and constant (`S15Supply_gk_not_forall`). -/
@@ -2095,7 +2095,7 @@ theorem logChowla2_witnessed_scale_conditional_gk (K : ℕ) (hK : K ≤ 17000000
   obtain ⟨C', hC'pos, hfin⟩ := hM M hsel
   exact ⟨R, hReps, by omega, hRg, hfin (hgate C' hC'pos) hcap⟩
 
-/-- `s15_socketBase_inhabited (:986)` at the lever. -/
+/-- `s15_socketBase_inhabited (:1050)` at the lever. -/
 theorem s15_socketBase_inhabited_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ : ℕ} {R : ChowlaRegime} {M : ℕ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1)
     (hsel : S15Sel_gk K Cg δ₀ Ct ρ x₀ R M) :
@@ -2108,7 +2108,7 @@ theorem s15_socketBase_inhabited_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ : ℕ
     s14_window_floor_of_winFit hρ0 hρ1 (hS.winFit R.Hlo le_rfl R.hHlohi)
   exact s14_socketBase_witness (le_trans hwin R.hHlohi)
 
-/-- `s15_compose_nonvacuous (:1001)` at the lever. -/
+/-- `s15_compose_nonvacuous (:1065)` at the lever. -/
 theorem s15_compose_nonvacuous_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧
@@ -2132,7 +2132,7 @@ theorem s15_compose_nonvacuous_gk (K : ℕ) (hK : K ≤ 170000000) :
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §5: the twin's residue re-elaborates against the instantiated prefix.
-/-- `logChowla2_conditional_graded (:1054)` at the lever. -/
+/-- `logChowla2_conditional_graded (:1118)` at the lever. -/
 theorem logChowla2_conditional_graded_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧
@@ -2205,7 +2205,7 @@ theorem logChowla2_conditional_graded_gk (K : ℕ) (hK : K ≤ 170000000) :
     (doorBandBase_family_gk K hsel.hM harith hgate)
     harith
 
-/-- `S15SupplyGraded (:1152)` at the lever. -/
+/-- `S15SupplyGraded (:1195)` at the lever. -/
 def S15SupplyGraded_gk (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ Mfl : ℕ) (R : ChowlaRegime) : Prop :=
   ∃ M : ℕ, Mfl ≤ M ∧ S15Sel_gk K Cg δ₀ Ct ρ x₀ R M ∧ S15CrossingBound_gk K R M
 
@@ -2231,7 +2231,7 @@ theorem logChowla2_witnessed_scale_conditional_graded_gk (K : ℕ) (hK : K ≤ 1
   obtain ⟨M, hMfloor, hsel, hcap⟩ := hsup R
   exact ⟨R, hReps, by omega, hRg, hM M hMfloor hsel hcap⟩
 
-/-- `S15Sel' (:1217)` at the lever. -/
+/-- `S15Sel' (:1265)` at the lever. -/
 structure S15Sel'_gk (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ Mfl : ℕ) (R : ChowlaRegime) (M : ℕ) : Prop where
   /-- the door's parameter is a modulus. -/
   hM : 1 ≤ M
@@ -2270,7 +2270,7 @@ theorem S15Sel'.to_gk0 {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ} {R : ChowlaRegime
     blk := by simpa only [s13BlockExp_gk, s13GK_zero, s13BlockExp] using h.blk
     lvl := by simpa only [s13GK_zero] using h.lvl }
 
-/-- `S15Sel'.head (:1249)` at the lever. -/
+/-- `S15Sel'.head (:1297)` at the lever. -/
 theorem S15Sel'_gk.head {K : ℕ} {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ} {R : ChowlaRegime} {M : ℕ}
     (hsel : S15Sel'_gk K Cg δ₀ Ct ρ x₀ Mfl R M)
     (hΛ : 0 ≤ Real.log (Real.log ((R.Hhi : ℕ) : ℝ))) :
@@ -2281,7 +2281,7 @@ theorem S15Sel'_gk.head {K : ℕ} {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ} {R : C
   have : s13BlockExp_gk K M ≤ 4 * ⌊R.eps ^ 2 * (R.Hhi : ℚ)⌋₊ := by exact_mod_cast hR
   omega
 
-/-- `s15_bandGate'_of_grade (:1263)` at the lever. -/
+/-- `s15_bandGate'_of_grade (:1311)` at the lever. -/
 theorem s15_bandGate'_of_grade_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ} {R : ChowlaRegime} {M : ℕ}
     {C' : ℝ} (hfl : loglogFloor50 ≤ R.Hlo) (hsel : S15Sel'_gk K Cg δ₀ Ct ρ x₀ Mfl R M)
     (hgrade : 8 * C' ≤ (Real.log 2 * ((doorRowFloor M : ℕ) : ℝ))
@@ -2369,7 +2369,7 @@ theorem logChowla2_conditional_sharp_atK_gk (K : ℕ) (hK : K ≤ 170000000) :
       (hgarm R.Hhi R.hHlohi le_rfl) harith hgate)
     harith
 
-/-- `s15_socketBase_inhabited' (:1352)` at the lever. -/
+/-- `s15_socketBase_inhabited' (:1414)` at the lever. -/
 theorem s15_socketBase_inhabited'_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ}
     {R : ChowlaRegime} {M : ℕ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1)
@@ -2383,7 +2383,7 @@ theorem s15_socketBase_inhabited'_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl 
     s14_window_floor_of_winFit hρ0 hρ1 (hS.winFit R.Hlo le_rfl R.hHlohi)
   exact s14_socketBase_witness (le_trans hwin R.hHlohi)
 
-/-- `s15_sel'_anchor_cap (:1380)` at the lever. -/
+/-- `s15_sel'_anchor_cap (:2419)` at the lever. -/
 theorem s15_sel'_anchor_cap_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ} {R : ChowlaRegime} {M : ℕ}
     (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1)
     (h50 : 50 ≤ Real.log (Real.log (R.Hlo : ℝ)))
@@ -2424,7 +2424,7 @@ theorem s15_sel'_anchor_cap {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ} {R : ChowlaR
     Real.log (Real.log (R.Hlo : ℝ)) ≤ 654 := by
   exact s15_sel'_anchor_cap_gk 0 hρ0 hρ1 h50 hwidth hsel.to_gk0
 
-/-- `S15SupplySharp (:1402)` at the lever. -/
+/-- `S15SupplySharp (:1429)` at the lever. -/
 def S15SupplySharp_gk (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ Mfl : ℕ) (R : ChowlaRegime) : Prop :=
   ∃ M : ℕ, S15Sel'_gk K Cg δ₀ Ct ρ x₀ Mfl R M ∧ S15CrossingBound_gk K R M
 
@@ -2471,7 +2471,7 @@ bundle at the gate's own tolerant `x0_le` (`s15_bandGate''_of_grade_gk`, below).
 `logChowla2_conditional_sharp2_atK_gk` is `logChowla2_conditional_sharp_atK_gk` byte for
 byte. -/
 
-/-- `S15Sel'' (:1536)` at the lever.  Two lines move — `blk` at `s13BlockExp_gk K M` and
+/-- `S15Sel'' (:1566)` at the lever.  Two lines move — `blk` at `s13BlockExp_gk K M` and
 `lvl`'s `𝒬₁` at `s13GK K M` — and the two RESTORED lines (`x0M` at the tolerant
 `2 ^ doorRowFloor M`, `anchor` at the frame's own `(log₂M + 1)`) are `G`-free and carry
 across unchanged. -/
@@ -2507,7 +2507,7 @@ structure S15Sel''_gk (K : ℕ) (Cg δ₀ Ct ρ : ℝ) (x₀ Mfl : ℕ) (R : Cho
       + (-Real.log ρ)
     ≤ (1 / 12) * ((Adoor M : ℕ) : ℝ) * Real.log 2
 
-/-- `S15Sel''.head (:1568)` at the lever. -/
+/-- `S15Sel''.head (:1598)` at the lever. -/
 theorem S15Sel''_gk.head {K : ℕ} {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ} {R : ChowlaRegime} {M : ℕ}
     (hsel : S15Sel''_gk K Cg δ₀ Ct ρ x₀ Mfl R M)
     (hΛ : 0 ≤ Real.log (Real.log ((R.Hhi : ℕ) : ℝ))) :
@@ -2518,7 +2518,7 @@ theorem S15Sel''_gk.head {K : ℕ} {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ} {R : 
   have : s13BlockExp_gk K M ≤ 4 * ⌊R.eps ^ 2 * (R.Hhi : ℚ)⌋₊ := by exact_mod_cast hR
   omega
 
-/-- `s15_bandGate''_of_grade (:1581)` at the lever — `x0_le` read from the register
+/-- `s15_bandGate''_of_grade (:1611)` at the lever — `x0_le` read from the register
 DIRECTLY, at `S13BandGate'_gk`'s own tolerant form. -/
 theorem s15_bandGate''_of_grade_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ}
     {R : ChowlaRegime} {M : ℕ}
@@ -2644,7 +2644,7 @@ them into discharges of the `ε`/`δ₀`/`Cg` riders.  PURELY ADDITIVE. -/
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as the landed §GK.10: the twin's residue re-elaborates against the prefix.
-/-- `logChowla2_conditional_sharp2_atK_gk (:2628)` on the pinned road.  ⟦WHAT IS CARRIED⟧
+/-- `logChowla2_conditional_sharp2_atK_gk (:2545)` on the pinned road.  ⟦WHAT IS CARRIED⟧
 `S15Sel''_gk K` and `S15CrossingBound_gk K`; ⟦WHAT IS NOW CERTIFIED⟧ `Cg ≤ 2·10^{12}`,
 `1/500 ≤ ε`, `1/838400 ≤ δ₀`. -/
 theorem logChowla2_conditional_sharp2_atK_gk_pinned (K : ℕ) (hK : K ≤ 170000000) :

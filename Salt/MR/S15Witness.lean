@@ -431,7 +431,7 @@ spine's `hMδ` floor `24·Cg/δ₀` by the window scale `log H₋`, because `hal
 `bfloor` is a floor on the same `M`.  Sharpened by `anchor` (which through the compose's
 `9/2` tower caps `λ₋`), this is the exact arithmetic the road must beat. -/
 
-/-- `s15_sel'_bfloor_window (:399)` at the lever. -/
+/-- `s15_sel'_bfloor_window (:463)` at the lever. -/
 theorem s15_sel'_bfloor_window_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ Mfl : ℕ} {R : ChowlaRegime} {M : ℕ}
     (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1) (hsel : S15Sel'_gk K Cg δ₀ Ct ρ x₀ Mfl R M) :
     24 * Cg / δ₀ ≤ Real.log ((R.Hlo : ℕ) : ℝ) / (14 / 10 * 2 ^ 36) := by
@@ -1737,7 +1737,7 @@ was calibrated to the OLD witness (`λ₋ = 69`) and never re-cut when `s15WitFl
 `λ₋` to `277.2589`.  This twin leaves `K` free so the pin is taken once, at the terminal,
 where the base-scale cap's demand can be read off. -/
 
-/-- `s15w2_lvl_num (:926)` at the relaxed `ρ`-charge `43`. -/
+/-- `s15w2_lvl_num (:982)` at the relaxed `ρ`-charge `43`. -/
 theorem s15w2_lvl_num' {X Q Y : ℝ} (hX : X ≤ 987 * 10 ^ 8) (hQ : Q ≤ 277) (hY : -Y ≤ 43) :
     26 + 14 * X + 1 / 3 * Q + -Y ≤ 1 / 12 * 24464133718016 * Real.log 2 := by
   linarith only [Real.log_two_gt_d9, hX, hQ, hY]
