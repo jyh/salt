@@ -194,7 +194,8 @@ theorem sWAtData_spike_witness :
 
 /-- The spike of `sWAtData_spike_witness` is also a `CoeffAt` family at `k = 0`: its support lies
 in `(M x, 2 M x]` and its values are at most `1`. So the two hypotheses that each consumer of
-`SWAtData` puts on `β` and `M` hold together. -/
+`SWAtData` puts on `β` and `M` hold together. The consumers in `GehMulti` also bound `M x` by
+powers of `x`; that is not claimed here. -/
 theorem sWAtData_spike_coeffAt :
     CoeffAt (fun x n => if n = Nat.sqrt x + 1 then (if x = 0 then 0 else 1) else 0)
       Nat.sqrt 0 := by

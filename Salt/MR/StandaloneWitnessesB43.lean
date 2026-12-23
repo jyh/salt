@@ -222,7 +222,8 @@ theorem doorFuseFrame_pool_L_freeSlot_witness :
 
 /-- `DoorFuseFrame_pool` holds at the frame point of `doorBaseFrame_witness`; `π₀` is the maximum
 of the four gate left sides: no claim on its size. At `π₀ ≤ 1`, which its consumers use, `gRows`
-fails at every socket base past the regime floor. -/
+fails at a socket base by the argument of `doorFuseFrame_gRows_kill`; that theorem is stated for
+`DoorFuseFrame`, under `loglogFloor50 ≤ R.Hlo`, `1 ≤ M` and `0 ≤ Ccc`. -/
 theorem doorFuseFrame_pool_freeSlot_witness :
     ∃ π₀ : ℝ, DoorFuseFrame_pool 2 (2 * frameRegime.x + 0) (doorRowFloorL 2) 1 1 (1 / 500) π₀ :=
   have h := doorBaseFrame_witness
