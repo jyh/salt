@@ -4,13 +4,16 @@ name: C1 certificates
 # kernel work never rides on the main Lean job. It runs:
 #   * after every GREEN "Lean Action CI" run on main, on that run's own sha (workflow_run), unless
 #     main has moved past that sha by then: that run skips, named, and the newer head's run counts;
-#   * nightly, at the main job's cron hour;
+#   * nightly, at the main job's cron hour, from nothing: that run reads no stored certificate;
 #   * on demand (workflow_dispatch, input `sha`);
 #   * on a pull request that touches the certificate, its scripts, the lakefile, the toolchain,
 #     the manifest or this file.
-# It builds `SaltC1` (the certificate) and `SaltC1.Cert54.Audit` (`#print axioms` on every
-# theorem), refuses any axiom beyond propext / Classical.choice / Quot.sound, and refuses any
-# import of `Salt` or `SaltC1.MaynardK` under `SaltC1/Cert54/`. The Lean workflow is not edited.
+# It builds the certificate (`SaltC1.Cert54`) and `SaltC1.Cert54.Audit` (`#print axioms` on every
+# theorem), refuses any axiom beyond propext / Classical.choice / Quot.sound, and THEN builds the
+# rest of `SaltC1`, which imports `Salt`. It refuses any import of `Salt` or `SaltC1.MaynardK` under
+# `SaltC1/Cert54/`. The Lean workflow is not edited.
+# Between two nightly runs the certificate is replayed from its own cache while nothing it is built
+# from has changed (the key names those files), and built again when one of them has.
 # The cold and warm durations are measured by the pull request that lands this file.
 on:
   workflow_run:
@@ -37,7 +40,9 @@ on:
       - '.github/workflows/c1_certificates.yml'
 
 concurrency:
-  group: c1-certs-${{ github.ref }}
+  # The nightly run builds the certificate from nothing (about an hour), so it has its own group: a
+  # merge's run does not queue behind it.
+  group: c1-certs-${{ github.ref }}${{ github.event_name == 'schedule' && '-nightly' || '' }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
@@ -109,19 +114,29 @@ jobs:
           key: salt-lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ steps.sha.outputs.sha }}
           restore-keys: |
             salt-lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
-      # The certificate's own build products, keyed by the sha under check (saved on main only,
-      # so a pull request can never evict main's entries).
-      - name: Restore certificate build cache
+      # The certificate's own build products, keyed by what they are built FROM and by no commit
+      # (saved on main only, so a pull request can never evict main's entry). The key ended in the
+      # commit until 2026-12-23, and `scripts/cache_retention.py` deletes every entry of an older
+      # commit when the next main build ends, which is before that commit's run of this job can read
+      # it: run 51322837405 found no entry and spent 61 minutes on a certificate no file of which had
+      # changed. The fallback stays inside ONE hash of the data files: `lake` does not know that the
+      # certificate reads them, so an entry from other data would be replayed as if it were current.
+      # The `path` list is part of a cache's identity: reach_census.yml reads this entry and must
+      # spell it the same way.
+      - name: Restore the certificate's build cache (not on the nightly run)
+        id: cert-cache
+        if: ${{ github.event_name != 'schedule' }}
         uses: actions/cache/restore@v4
         with:
           path: |
-            .lake/build/lib/lean/SaltC1
-            .lake/build/lib/lean/SaltC1.*
-            .lake/build/ir/SaltC1
-            .lake/build/ir/SaltC1.*
-          key: c1-lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'SaltC1/Cert54/data/**') }}-${{ steps.sha.outputs.sha }}
+            .lake/build/lib/lean/SaltC1/Cert54
+            .lake/build/ir/SaltC1/Cert54
+          key: c1-cert-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'SaltC1/Cert54/data/**') }}-${{ hashFiles('SaltC1/Cert54/**/*.lean') }}
           restore-keys: |
-            c1-lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'SaltC1/Cert54/data/**') }}-
+            c1-cert-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'SaltC1/Cert54/data/**') }}-
+      - name: The certificate from nothing (nightly)
+        if: ${{ github.event_name == 'schedule' }}
+        run: rm -rf .lake/build/lib/lean/SaltC1 .lake/build/ir/SaltC1
       - name: Install elan
         run: |
           curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
@@ -138,21 +153,26 @@ jobs:
       # memory (measured one theorem per process), and the theorem files elaborate synchronously
       # (`Elab.async false`), so a module's peak is its largest theorem's. Several modules at once
       # multiply that, which a hosted runner's memory does not hold.
+      # The certificate and its audit FIRST and alone: they import Mathlib only. In one command with
+      # the rest of `SaltC1`, a pull request that changed much of `Salt` spent the job's 120 minutes on
+      # 398 `Salt` modules at one thread and was cut before the axioms were read (run 51320909220).
       - name: Build the certificate and its axiom audit
         env:
           LEAN_NUM_THREADS: "1"
         run: |
           set -o pipefail
-          lake build SaltC1 SaltC1.Cert54.Audit SaltC1.Cert54.Arms 2>&1 | tee c1-build.log
+          lake build SaltC1.Cert54.All SaltC1.Cert54.Audit SaltC1.Cert54.Arms 2>&1 | tee c1-build.log
       - name: Axioms (propext, Classical.choice, Quot.sound only)
         run: python3 scripts/c1/check_axioms.py c1-build.log SaltC1/Cert54/Audit.lean
-      - name: Save certificate build cache (default branch only)
-        if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Save the certificate's build cache (default branch only, when it holds none for this key)
+        if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'schedule' && steps.cert-cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@v4
         with:
           path: |
-            .lake/build/lib/lean/SaltC1
-            .lake/build/lib/lean/SaltC1.*
-            .lake/build/ir/SaltC1
-            .lake/build/ir/SaltC1.*
-          key: c1-lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'SaltC1/Cert54/data/**') }}-${{ steps.sha.outputs.sha }}
+            .lake/build/lib/lean/SaltC1/Cert54
+            .lake/build/ir/SaltC1/Cert54
+          key: c1-cert-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'SaltC1/Cert54/data/**') }}-${{ hashFiles('SaltC1/Cert54/**/*.lean') }}
+      # The rest of `SaltC1` (the k = 54 layer of Maynard's argument, the tuple, the gap theorem)
+      # imports `Salt`. No module here needs the one-thread rule above, which is the certificate's.
+      - name: Build the library that uses the certificate
+        run: lake build SaltC1
