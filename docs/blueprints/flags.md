@@ -20690,7 +20690,7 @@ obligation the repulsion ceiling discharges that `efZfrCeil` cannot. (It cannot 
 1. **THE DOSSIER'S S1/S2 EDIT LISTS OMIT THE ENTIRE TWIN.** §2.4 says `hc_t1` is "consumed at
    EXACTLY ONE site". FALSE: there is a second, identical site at **`TBalR8.lean:1457-1460`**,
    inside `dh_repulsion_inst` (`:1373`), the body of the **LANDED `dh_repulsion_ordered`**
-   (`:1752`) — consumed at `TauExt.lean:353`, audited in `Salt/SW/All.lean:343`. Four of the five
+   (`:1752`) — consumed at `TauExt.lean:353`, audited in `Salt/SW/All.lean:344`. Four of the five
    row caps are SHARED verbatim by both assemblies (`row_rho_main_cap`, `row_A_cap`, `row_1x_cap`,
    `row_Eβ_cap`); only the Eρ row is forked. There are **two** `c`-min towers, an **11-fold** at
    `TBalR8:2603-2660` and a **10-fold** at `TBalTall:1395-1446`, and TBalR8's KEβ/KEρ arms carry a
@@ -21361,7 +21361,7 @@ else, no statement outside these two towers.
   gives `log y ≤ y/e`; then `Real.log_rpow` + `le_div_iff₀`; `Real.exp_one_gt_d9` turns `600/e`
   into the numeral `221`, so `logz_factor_le`'s constant is `3 + 24 + 221 = 248`, **was `627`**.
   Propagated through `logz_factor_pow9_le` (`248^9`) into `row_Eβ_cap`, `row_Eρ_cap`,
-  `row_Eρ_cap_tall`, and both `KEβ`/`KEρ`. Roll-call row added at `Salt/SW/All.lean:335`.
+  `row_Eρ_cap_tall`, and both `KEβ`/`KEρ`. Roll-call row added at `Salt/SW/All.lean:336`.
 - **S6 — `C2Rho_le_tall` `636 → 570`** (`TBalTall:93`). Its own `hfold2` always proved
   `102 + 108 + 162 + 198 = 570`; the `636` was slack the assembly never read.
   `hfold2`/`hfold2r`/`hfinaleq` are numeral-agnostic, so the retirement cost **zero** proof steps.
@@ -21887,7 +21887,7 @@ TS-0 predicted `680` at ~63 sites and `(14 : ℝ)` at ~101. Measured (lines, `gr
 3. The corpus's **190** warnings are unchanged and **none** is in `Salt/SW/TBalR8.lean`,
    `Salt/SW/TBalTall.lean` or `Salt/SW/All.lean` (grepped by filename on the full build log).
 4. `#print axioms` on all **nine** touched/delivered declarations = `[propext, Classical.choice,
-   Quot.sound]`, via `saltbuild.sh ScratchTS3P.lean` (**not committed**); `Salt/SW/All.lean:154`'s
+   Quot.sound]`, via `saltbuild.sh ScratchTS3P.lean` (**not committed**); `Salt/SW/All.lean:155`'s
    roll-call independently reports `✓ … [3 axioms]` for every one in the full build. (The two
    per-instance bodies are `private`, so they are audited transitively through the contracts.)
 5. **Neither arm table moved by one digit.** `TBalR8:2588`/`TBalTall:1379` still read

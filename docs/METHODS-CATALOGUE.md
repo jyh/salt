@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `ce39dfce` · source digest `5f26ef55fc8a3c33` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `0a9be2d9` · source digest `6f9138cbfd6d647e` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 25054 · with a proof/definition body: 25054 · direct corpus references (edges): 92770 · audited results: 9242 · corpus Prop-valued names: 703.
+Declarations indexed: 25058 · with a proof/definition body: 25058 · direct corpus references (edges): 92772 · audited results: 9246 · corpus Prop-valued names: 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited results carrying the mark: 47 (no-hypothesis-found 40, conditional 7) · marked names in a producers list: 0.
 
@@ -20,8 +20,8 @@ Free-rider baseline (`scripts/free_riders_baseline.tsv`, O114): 132 lines of a m
 | STRUCTURAL | 4 | 4 | 97 |
 | FRAME | 48 | 24 | 167 |
 | AT-SOME-PARAMETER | 15 | 11 | 151 |
-| OPEN | 404 | 176 | 649 |
-| **all** | 703 | 375 | 1699 |
+| OPEN | 404 | 176 | 650 |
+| **all** | 703 | 375 | 1700 |
 
 **GUARDED does not mean proved.** Every producer of a GUARDED Prop carries non-corpus Prop premises (`2 ≤ q → P q`) or shows P at specific arguments only. The premise can be as strong as P or stronger: `TwinPrimeConjecture` is GUARDED because two theorems derive it from premises that are themselves open. Until pull request #1048 this page counted these Props as DISCHARGED.
 
@@ -108,7 +108,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 
 | rank | hypothesis | hang count | cond. producers | witnesses (∃ / inhabitant) | defined at |
 |---|---|---|---|---|---|
-| 1 | `Salt.SW.NoSiegelZerosAt` | 131 | 2 (1 ∃) | — | Salt/SW/StandoffGate.lean:88 |
+| 1 | `Salt.SW.NoSiegelZerosAt` | 132 | 2 (1 ∃) | — | Salt/SW/StandoffGate.lean:88 |
 | 2 | `Salt.MR.CofactorSocket` | 47 | 19 (3 ∃) | `Salt.MR.cofactorSocket_trivial`, `Salt.MR.capw_socket` | Salt/MR/CapFreeArm3.lean:258 |
 | 3 | `Salt.MR.DoorRowZeroBase_L_gk` | 35 | 0 | `Salt.MR.doorRowZeroBase_L_gk_witness` | Salt/MR/M4RowSpineLinear.lean:1170 |
 | 4 | `Salt.MR.DoorCapBasePerBlock_L_gk` | 26 | 2 (1 ∃) | `Salt.MR.doorCapBasePerBlock_L_gk_witness` | Salt/MR/M4CapWireLinear.lean:811 |
@@ -488,7 +488,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.TwinBar.AffFullRangeAt` | AT-SOME-PARAMETER | 5 | under `∃`: `Salt.MR.ladder_affFullRange_g12b` (Salt/MR/TierSLadder.lean:255) |
 | `Salt.Twelve.WinSlackM` | AT-SOME-PARAMETER | 1 | under `∃`: `Salt.Twelve.winSlackM_ev` (Salt/Twelve/GapsUncond.lean:448) |
 | `Salt.TwinBar.Admissible` | AT-SOME-PARAMETER | 1 | under `∃`: `Salt.TwinBar.admissible_witness` (Salt/TwinBar/Constrained.lean:377) |
-| `Salt.SW.NoSiegelZerosAt` | OPEN | 131 | — |
+| `Salt.SW.NoSiegelZerosAt` | OPEN | 132 | — |
 | `Salt.MR.CofactorSocket` | OPEN | 47 | — · witness `Salt.MR.cofactorSocket_trivial` (Salt/MR/VacuityWitnesses.lean:847) +1 |
 | `Salt.MR.DoorRowZeroBase_L_gk` | OPEN | 35 | — · witness `Salt.MR.doorRowZeroBase_L_gk_witness` (Salt/MR/GatedWitnesses.lean:119) |
 | `Salt.MR.DoorCapBasePerBlock_L_gk` | OPEN | 26 | — · witness `Salt.MR.doorCapBasePerBlock_L_gk_witness` (Salt/MR/DoorCapBasePerBlockW.lean:647) |
@@ -1006,9 +1006,9 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | entropy decrement | 1408 | 572 | 583 | 543 | 78 | 39 | 0 | 1243 | 750 |
 | large sieve | 136 | 18 | 712 | 665 | 1 | 22 | 0 | 1400 | 1386 |
 | Selberg/Brun sieve | 5704 | 951 | 3790 | 1433 | 65 | 94 | 0 | 5382 | 4516 |
-| Bombieri-Vinogradov / Siegel-Walfisz | 1639 | 762 | 1488 | 802 | 4 | 19 | 0 | 2313 | 1649 |
+| Bombieri-Vinogradov / Siegel-Walfisz | 1643 | 766 | 1489 | 803 | 4 | 19 | 0 | 2315 | 1649 |
 | zero-density / zero-free regions | 717 | 295 | 1010 | 829 | 2 | 20 | 0 | 1861 | 1607 |
-| character sums / L-functions | 4387 | 2203 | 1816 | 931 | 81 | 99 | 0 | 2927 | 1028 |
+| character sums / L-functions | 4389 | 2205 | 1816 | 932 | 81 | 99 | 0 | 2928 | 1028 |
 | exponential sums | 592 | 223 | 791 | 688 | 31 | 34 | 0 | 1544 | 1359 |
 | Mertens / PNT-type | 254 | 67 | 875 | 868 | 4 | 16 | 0 | 1763 | 1706 |
 | certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
@@ -1195,13 +1195,13 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | certificates / explicit numerics | 0 | 32 | 50 |
 | Matomaki-Radziwill / Halasz (short intervals) | 84 | 5457 | 11402 |
 | entropy decrement | 750 | 572 | 1408 |
-| character sums / L-functions | 1028 | 2203 | 4387 |
+| character sums / L-functions | 1028 | 2205 | 4389 |
 | circle method / Fourier | 1232 | 84 | 179 |
 | exponential sums | 1359 | 223 | 592 |
 | large sieve | 1386 | 18 | 136 |
 | explog/lognum numeral tactic | 1509 | 0 | 53 |
 | zero-density / zero-free regions | 1607 | 295 | 717 |
-| Bombieri-Vinogradov / Siegel-Walfisz | 1649 | 762 | 1639 |
+| Bombieri-Vinogradov / Siegel-Walfisz | 1649 | 766 | 1643 |
 | Mertens / PNT-type | 1706 | 67 | 254 |
 | Selberg/Brun sieve | 4516 | 951 | 5704 |
 

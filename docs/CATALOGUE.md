@@ -1,15 +1,15 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `ce39dfce` · source digest `5f26ef55fc8a3c33` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `0a9be2d9` · source digest `6f9138cbfd6d647e` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
 | ledgers read | ledgers with audit commands | names parsed | distinct names | resolved | unresolved | audited in 2+ ledgers | repeat mentions folded |
 |---|---|---|---|---|---|---|---|
-| 27 | 25 | 9299 | 9244 | 9242 | 2 | 0 | 55 |
+| 27 | 25 | 9303 | 9248 | 9246 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 25054 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 25058 · corpus Prop-valued names (the hypothesis universe): 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 47 (no-hypothesis-found 40, conditional 7).
 
@@ -21,12 +21,12 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| no-hypothesis-found | 6824 | 299 | 2106 | 4642 | 415 | 425 | 42 |
-| conditional | 1729 | 29 | 226 | 1493 | 101 | 26 | 24 |
+| no-hypothesis-found | 6827 | 299 | 2109 | 4643 | 415 | 425 | 42 |
+| conditional | 1730 | 29 | 227 | 1494 | 101 | 26 | 24 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 477 | 0 | 68 | 367 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| **all** | 9244 | 328 | 2405 | 6701 | 576 | 468 | 67 |
+| **all** | 9248 | 328 | 2409 | 6703 | 576 | 468 | 67 |
 
 **`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: no premise says a proposition of this corpus, or `RiemannHypothesis`, by name. The premises are the binders and whatever the conclusion assumes at any depth (`∃ R, … ∧ (P R → goal)`), and each is read through `∀`, `∃`, `∀ᶠ`, `→` and `∧`. The parser can miss a proposition under `↔` or `∨`, or in an implicit binder. In 58 of these names a premise names a proposition where it is not assumed, or where the parser cannot tell; a section below lists them. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. The names whose premise a reader found open or unproved are marked and listed below; a name with no mark has not been cleared. Read the statement. Earlier versions of this page called this kind `unconditional`.
 
@@ -123,7 +123,7 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 |---|---|
 | `Salt.MR.TannGate` | 173 |
 | `Salt.MR.SocketBaseLH` | 167 |
-| `Salt.SW.NoSiegelZerosAt` | 131 |
+| `Salt.SW.NoSiegelZerosAt` | 132 |
 | `Salt.MR.ShortIntervalDatum` | 98 |
 | `Salt.MR.DoorArithFrameRho_L` | 73 |
 | `Salt.MR.M4DoorGates` | 55 |
@@ -599,7 +599,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.TwinBar.parity_wall_unconditional` | Salt/TwinBar/WallUnconditional.lean:43 | `Salt.TwinBar.SieveAgree` |
 | `Salt.TwinBar.no_parity_beating_certificate_unconditional` | Salt/TwinBar/WallUnconditional.lean:56 | `Salt.TwinBar.SieveAgree` |
 
-## no-hypothesis-found (6824)
+## no-hypothesis-found (6827)
 
 | name | file:line | objects |
 |---|---|---|
@@ -6827,6 +6827,9 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.SW.fourfold_disk_bound` | Salt/SW/SiegelFinal.lean:272 | sieves, characters |
 | `Salt.SW.siegel_L_one_exceptional` | Salt/SW/SiegelFinal.lean:327 | sieves, characters |
 | `Salt.SW.siegel_zero_free_exceptional` | Salt/SW/SiegelFinal.lean:443 | sieves, characters |
+| `Salt.SW.LFunction_zero_of_even` | Salt/SW/StandoffRange.lean:32 | sieves, characters |
+| `Salt.SW.not_noSiegelZerosAt_of_log_five_lt` | Salt/SW/StandoffRange.lean:53 | sieves |
+| `Salt.SW.not_noSiegelZerosAt_two` | Salt/SW/StandoffRange.lean:83 | sieves |
 | `Salt.SW.tendsto_partialLSeries` | Salt/SW/StripConvergence.lean:372 | sieves |
 | `Salt.SW.norm_LFunction_sub_partial_le_strip` | Salt/SW/StripConvergence.lean:438 | sieves |
 | `Salt.SW.dhW_detector_floor_beta0` | Salt/SW/TBalClose.lean:43 | sieves, characters |
@@ -7428,7 +7431,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Weil.stepanov_one_sided_card_le` | Salt/Weil/StepanovSolve.lean:254 | exponential sums |
 | `Salt.Weil.weil_stepanov` | Salt/Weil/WeilStepanov.lean:77 | exponential sums |
 
-## conditional (1729)
+## conditional (1730)
 
 | name | file:line | objects | hypotheses |
 |---|---|---|---|
@@ -9100,6 +9103,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.SW.psi1AP_main_bound_of_standoff` | Salt/SW/StandoffGate.lean:111 | sieves | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.SW.siegelWalfisz_of_standoff` | Salt/SW/StandoffGate.lean:484 | sieves | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.SW.not_fulcrum_siegelFree_SW` | Salt/SW/StandoffGate.lean:713 | sieves | `¬Salt.Fulcrum.FulcrumQualityMin` |
+| `Salt.SW.NoSiegelZerosAt.le_log_of_even` | Salt/SW/StandoffRange.lean:41 | sieves, characters | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.SW.sum_inv_sq_sub_le_of_wellSpacedAt` | Salt/SW/WellSpacedAt.lean:93 | sieves | `Salt.SW.WellSpacedAt` |
 | `Salt.ThreePrimes.three_primes_of_standoff` | Salt/ThreePrimes/SiegelFree.lean:44 | other | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.Twelve.winFrontierMW_of` | Salt/Twelve/FrontierM.lean:132 | sieves | `Salt.Twelve.WinSlackM` |

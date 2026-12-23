@@ -118,7 +118,7 @@ site at **`TBalR8.lean:1457-1460`** (`exact mul_le_mul_of_nonneg_right hc_t1
 hbase_nn` at `:1427`), inside `dh_repulsion_inst` (`TBalR8:1405`), the body of
 the **LANDED `dh_repulsion_ordered`** (`TBalR8:1784`) — which is consumed
 downstream at `TauExt.lean:353` (`boxZeros_re_le_unit_box`) and audited in
-`Salt/SW/All.lean:317`.
+`Salt/SW/All.lean:318`.
 
 S1's edit list names only `TBalTall:314, :733, :748` and the `:1070-1073`
 block. **An executor following S1 literally restates `tbal_tau_le_split` and
