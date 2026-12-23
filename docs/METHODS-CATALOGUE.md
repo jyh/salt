@@ -1,7 +1,7 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `260e6263` · source digest `943bbe1c41e23152` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `13b90cd8` · source digest `eac8e16f136e35b9` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
@@ -481,7 +481,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.Entropy.Chowla.MRTUniformityXi` | AT-SOME-PARAMETER | 23 | under `∃`: `Salt.MR.mrtUniformityXi_holds_flat` (Salt/MR/DoorReceipt.lean:1013) +1 |
 | `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` | AT-SOME-PARAMETER | 17 | under `∃`: `Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride` (Salt/MR/StridePairReceipt.lean:2088) +5 |
 | `Salt.MR.S16CofactorSupply_LH_gk` | AT-SOME-PARAMETER | 13 | under `∃`: `Salt.MR.cofkR_cofactorSupply_L_gk_rated_h_b9` (Salt/MR/V7RatedH.lean:478) +1 |
-| `Salt.MR.CaseASocket2` | AT-SOME-PARAMETER | 12 | under `∃`: `Salt.MR.exists_caseASocket2` (Salt/MR/SuppliedSockets.lean:114) |
+| `Salt.MR.CaseASocket2` | AT-SOME-PARAMETER | 12 | under `∃`: `Salt.MR.exists_caseASocket2` (Salt/MR/SuppliedSockets.lean:115) |
 | `Salt.MR.TwistedWindowPriceGated` | AT-SOME-PARAMETER | 7 | under `∃`: `Salt.MR.twisted_window_price_gated_holds` (Salt/MR/TwistedEdge.lean:1108) |
 | `Salt.Entropy.Chowla.MRTUniformityXiL2H` | AT-SOME-PARAMETER | 6 | under `∃`: `Salt.MR.mrtUniformityXiL2H_holds_flat` (Salt/MR/StridePairReceipt.lean:2003) +1 |
 | `Salt.TwinBar.AffFullRangeAt` | AT-SOME-PARAMETER | 5 | under `∃`: `Salt.MR.ladder_affFullRange_g12b` (Salt/MR/TierSLadder.lean:255) |
