@@ -129,9 +129,12 @@ LIMITS = """LIMITS (printed with every verdict):
     are filled, that its theorem has no use (its bundle has one, and no inhabitant), and that the
     statement (the body) is the listed one, never that the words are true. A row that is new or
     changed is printed (DECLARED) by a run with --base-ref, not gated.
-  - A body hash is of the bundle's own type and body: a definition that the body NAMES can change
-    under it unseen, for a declared bundle as for a listed one. (`TwinB_min := TwinTypeII` kept its
-    hash on 2026-12-02, when the body of `TwinTypeII` changed.)
+  - A row of DECLARED-OPEN.tsv holds the bundle's DEEP hash: of its type and body, and of those of
+    every `Salt` definition, structure and inductive type that they name, through any number of names.
+    A theorem enters by its name only, and so does everything of core and mathlib.
+  - The body hash of the baseline list is of the bundle's own type and body: a definition that the
+    body NAMES can change under it unseen. (`TwinB_min := TwinTypeII` kept its body hash on
+    2026-12-02, when the body of `TwinTypeII` changed.)
   - Two private theorems of one short name and one statement share a row of the theorem list, which
     has the short name: they can change places unseen.
   - A listed bundle is exempt while its body hash is the listed one, and the ratchet refuses a
@@ -159,8 +162,9 @@ def read_census(prefix: str) -> tuple[list[dict], list[dict]]:
     for r in thms:
         for k in ("nProp", "nSub", "nStr", "hidden", "uses"):
             r[k] = int(r.get(k) or 0)
-    if buns and "bodyHash" not in buns[0]:
-        raise ValueError(f"{prefix}-bundles.tsv has no bodyHash column, and two lists are read by it")
+    for k in ("bodyHash", "deepHash"):
+        if buns and k not in buns[0]:
+            raise ValueError(f"{prefix}-bundles.tsv has no {k} column, and a list is read by it")
     for r in buns:
         for k in ("arity", "uses", "usesClosed", "inhU", "inhC", "refU", "alarms"):
             r[k] = int(r[k])
@@ -248,7 +252,7 @@ def rows_under(path: str, header: list[str]) -> list[list[str]]:
     if not rows or rows[0] != header:
         raise ValueError(f"{rel}: the header is {rows[0] if rows else 'missing'}, not {header}")
     for c in rows[1:]:
-        if len(c) != len(header) or not all(x.strip() for x in c):
+        if len(c) != len(header) or not all(any(ch.isalnum() for ch in x) for x in c):  # "-" fills no cell
             raise ValueError(f"{rel}: a row without {len(header)} filled cells: {c}")
     return rows[1:]
 
@@ -272,22 +276,22 @@ def read_unused(path: str) -> dict[str, str]:
     return out
 
 
-OPEN_COLS = ["bundle", "kind", "bodyHash", "source", "nondegeneracy"]
+OPEN_COLS = ["bundle", "kind", "deepHash", "source", "nondegeneracy"]
 
 
 def read_registry(path: str) -> dict[str, str]:
-    """The bundles declared open, with the hash of the body that the row was written for."""
+    """The bundles declared open, with the deep hash of the body that the row was written for."""
     out: dict[str, str] = {}
-    for name, _kind, bodyhash, _source, _note in rows_under(path, OPEN_COLS):
+    for name, _kind, deephash, _source, _note in rows_under(path, OPEN_COLS):
         if name in out:
             raise ValueError(f"{os.path.relpath(path, ROOT)}: a second row for {name}")
-        out[name] = bodyhash
+        out[name] = deephash
     return out
 
 
 def open_here(registry: dict[str, str], buns) -> set[str]:
-    """The declared bundles that a row stands for: the body is the listed one."""
-    return {b["bundle"] for b in buns if b["bundle"] in registry and registry[b["bundle"]] == b["bodyHash"]}
+    """The declared bundles that a row stands for: the body is the listed one, with all that it names."""
+    return {b["bundle"] for b in buns if b["bundle"] in registry and registry[b["bundle"]] == b["deepHash"]}
 
 
 def without_use(thms) -> list[dict]:
@@ -397,13 +401,15 @@ def evaluate(head_thms, head_buns, base_rows, registry, bl_bundles, listed=(), u
         elif b["inhU"] > 0:
             stale_reg.append((name, f"now inhabited ({b['sampleInh']})"))
         elif name not in declared_open:
-            stale_reg.append((name, f"its body has changed (listed {registry[name]}, now {b['bodyHash']}), and the row was written for the old one"))
+            stale_reg.append((name, f"its body, or a definition that it names, has changed (listed {registry[name]}, now {b['deepHash']}), and the row was written for the old one"))
     for name in sorted(bl_bundles):
         b = used.get(name)
         if b is None or b["uses"] == 0:
             stale_bl.append((name, "not used as a hypothesis at the head"))
         elif b["inhU"] > 0:
             stale_bl.append((name, f"now inhabited ({b['sampleInh']})"))
+        elif name in declared_open:
+            stale_bl.append((name, "it has a row in DECLARED-OPEN.tsv"))
     # a parametrised bundle used as a hypothesis whose ONLY producer is one unconditional inhabitant: Tier A
     # read that one point for it and nothing else (disclosed with the verdict, never gated; no degeneracy judged)
     single = sorted((b["bundle"], b["module"], b["sampleInh"], b["usesClosed"], b["uses"]) for b in head_buns
@@ -529,7 +535,7 @@ def cmd_gate(a) -> int:
         print(f"RED A1 {b['bundle']} ({b.get('kind', 'DEF')}, {b['module']}): used as a hypothesis {b['uses']}x "
               f"(e.g. {b['sampleUse']}), no unconditional inhabitant; {why}. Add `theorem …_sat : {b['bundle']} <p₀>` "
               f"(for a structure: a closed `def` of it, or `∃ s : {b['bundle']}, …`) or a row in "
-              f"{os.path.relpath(a.registry, ROOT)} (bodyHash {b['bodyHash']})")
+              f"{os.path.relpath(a.registry, ROOT)} (deepHash {b['deepHash']})")
     for b in v["red_a2"]:
         print(f"RED A2 {b['bundle']} ({b['module']}): {b['alarms']} hypothesis use(s) refuted AT THEIR PARAMETERS "
               f"(e.g. {b['sampleAlarm']} against {b['sampleRef']}): every theorem on such a use is vacuous")
@@ -594,13 +600,18 @@ def print_nested(head_buns, registry, path) -> None:
 
 # ---------------------------------------------------------------- running the census
 
-def run_census(out: str, plants: bool, salt: bool, root: str = ROOT) -> int:
+def run_census(out: str, plants: bool, salt: bool, root: str = ROOT, edit: tuple[str, str] | None = None) -> int:
     with open(TEMPLATE, encoding="utf-8") as f:
         src = f.read()
     plant_src = ""
     if plants:
         with open(PLANTS, encoding="utf-8") as f:
             plant_src = f.read()
+        if edit:
+            if plant_src.count(edit[0]) != 1:
+                print(f"vacuity census: the plants do not hold {edit[0]!r} once")
+                return 2
+            plant_src = plant_src.replace(*edit)
     if src.count("--@PLANTS@") != 1 or '"@OUT@"' not in src:
         print("vacuity census: the template lost a marker (--@PLANTS@ or @OUT@)")
         return 2
@@ -763,7 +774,25 @@ PLANT_EXPECT = {
                "vacPlant_gatedBin": (1, 1), "vacPlant_unreadNeg": (0, 0), "vacPlant_orphan": (0, 0),
                "vacBun_useSat": (0, 0)},
 }
-PLANT_REGISTRY = ("VacBunDeclared", "VacBunRef", "VacBunEmpty", "VacBunImp", "VacBunRefStr")  # each at its own body hash
+PLANT_DEEP = ("VacBunDeep", "VacBunDeepS")
+PLANT_EDIT = ("def vacDeepLeaf : Nat := 1\n", "def vacDeepLeaf : Nat := 2\n")  # the second run: both of PLANT_DEEP name it, through others
+PLANT_REGISTRY = ("VacBunDeclared", "VacBunRef", "VacBunEmpty", "VacBunImp", "VacBunRefStr", *PLANT_DEEP)  # each at its own deep hash
+
+
+def check_edited(buns, edited) -> list[str]:
+    """Two runs of the plants, the second with another `vacDeepLeaf`: only the deep hashes of PLANT_DEEP move, and a row that
+    was written for the first run reads RED in the second."""
+    one, two = ({b["bundle"]: b for b in t if b["module"] == "PLANTS"} for t in (buns, edited))
+    bad = [] if one and one.keys() == two.keys() else [f"edited run: other bundles ({len(one)} and {len(two)})"]
+    for n in sorted(one.keys() & two.keys()):
+        if one[n]["bodyHash"] != two[n]["bodyHash"]:
+            bad.append(f"edited run: the body hash of {n} moved")
+        if (one[n]["deepHash"] != two[n]["deepHash"]) != (n in PLANT_DEEP):
+            bad.append(f"edited run: the deep hash of {n} {'stayed' if n in PLANT_DEEP else 'moved'}")
+    v = evaluate([], list(two.values()), [], {n: one.get(n, {}).get("deepHash", "") for n in PLANT_REGISTRY}, {})
+    if {n for n, why in v["stale_reg"] if "has changed" in why} != set(PLANT_DEEP) or not set(PLANT_DEEP) <= {b["bundle"] for b in v["red_a1"]}:
+        bad.append(f"edited run: the rows of {', '.join(PLANT_DEEP)} should read RED A1 and RED L, and no other row changed; read {v['stale_reg']}")
+    return bad
 
 
 def check_plants(thms, buns) -> list[str]:
@@ -814,7 +843,7 @@ def check_plants(thms, buns) -> list[str]:
     head = [r for r in pt if r["user"] != "vacPlant_renameBase"]
     if byuser.get("vacPlant_changed", {}).get("tyHash") in {r["tyHash"] for r in old}:
         bad.append("vacPlant_changed's hash is in the base: the changed-statement plant tests nothing")
-    reg = {n: bybun.get(n, {}).get("bodyHash", "") for n in PLANT_REGISTRY}
+    reg = {n: bybun.get(n, {}).get("deepHash", "") for n in PLANT_REGISTRY}
     v = evaluate(head, pb, base, reg, bl_buns)
     other = evaluate(head, pb, base, {**reg, "VacBunDeclared": "0"}, bl_buns)
     if "VacBunDeclared" not in {b["bundle"] for b in other["red_a1"]} or "VacBunDeclared" not in dict(other["stale_reg"]):
@@ -951,11 +980,11 @@ def cmd_plants(a) -> int:
         out = a.src  # a census already run with --plants: judge its PLANTS rows
     else:
         out = os.path.join(tempfile.mkdtemp(prefix="vacuity-plants-"), "plants")
-        rc = run_census(out, plants=True, salt=a.with_salt)
+        rc = run_census(out, plants=True, salt=a.with_salt) or run_census(out + "-edited", plants=True, salt=False, edit=PLANT_EDIT)
         if rc != 0:
             return rc
     thms, buns = read_census(out)
-    bad = check_plants(thms, buns)
+    bad = check_plants(thms, buns) + check_edited(buns, read_census(out + "-edited")[1])
     for b in bad:
         print(f"PLANT FAIL {b}")
     print(f"vacuity plants: {'PASS' if not bad else 'FAIL'} ({len(bad)} failures); tables at {out}-*.tsv")
@@ -966,9 +995,9 @@ def cmd_selftest(_a) -> int:
     """Each arm on a synthetic table, then a mutant of each arm: the arm must fire, the mutant must not."""
     T = lambda u, c, uses, h: {"user": u, "name": u, "module": "M", "class": c, "nProp": 1, "nSub": 0, "nStr": 0,
                                "hidden": 0, "uses": uses, "tyHash": h}
-    B = lambda n, uses, inh, alarms, bh="7": {"bundle": n, "kind": "DEF", "module": "M", "arity": 1, "uses": uses,
+    B = lambda n, uses, inh, alarms, bh="7", dh="d7": {"bundle": n, "kind": "DEF", "module": "M", "arity": 1, "uses": uses,
                                              "usesClosed": 0, "inhU": inh, "inhC": 0, "refU": 1 if alarms else 0,
-                                             "alarms": alarms, "bodyHash": bh, "sampleUse": "u",
+                                             "alarms": alarms, "bodyHash": bh, "deepHash": dh, "sampleUse": "u",
                                              "sampleInh": "i" if inh else "", "sampleRef": "r",
                                              "sampleAlarm": "a" if alarms else ""}
     thms = [T("new_orphan", "H", 0, "1"), T("old_orphan", "H", 0, "2"), T("new_used", "H", 3, "3"),
@@ -976,7 +1005,7 @@ def cmd_selftest(_a) -> int:
     buns = [B("Open", 2, 0, 0), B("Inh", 2, 1, 0), B("Decl", 1, 0, 0), B("Old", 1, 0, 0), B("Refd", 1, 0, 1),
             B("GoneDecl", 0, 0, 0), B("Moved", 1, 0, 0, bh="8"), B("Grew", 5, 0, 0),
             dict(B("Pt", 2, 1, 0), inhC=2)]
-    reg = {"Decl": "7", "Refd": "7", "GoneDecl": "7"}
+    reg = {"Decl": "d7", "Refd": "d7", "GoneDecl": "d7"}
     bl = {"Old": {"uses": "1", "bodyHash": "7"}, "Moved": {"uses": "1", "bodyHash": "7"},
           "Grew": {"uses": "2", "bodyHash": "7"}}
     OLD = [("2", "old_orphan")]
@@ -1001,7 +1030,7 @@ def cmd_selftest(_a) -> int:
     m2 = evaluate(thms, buns, OLD, {}, bl)
     if "Decl" not in {b["bundle"] for b in m2["red_a1"]}:
         fails.append("mutant 2 (empty registry): Decl stayed green")
-    m5 = evaluate(thms, buns, OLD, {**reg, "Decl": "8"}, bl)
+    m5 = evaluate(thms, buns, OLD, {**reg, "Decl": "7"}, bl)
     if "Decl" not in {b["bundle"] for b in m5["red_a1"]} or "Decl" not in dict(m5["stale_reg"]):
         fails.append("mutant 5 (a row for another body): Decl stayed green")
     m3 = evaluate(thms, buns, OLD, reg, {})
@@ -1034,10 +1063,10 @@ def cmd_selftest(_a) -> int:
     import contextlib, io
     THDR = "name\tuser\tmodule\tclass\tnProp\tnSub\tnStr\thidden\tuses\ttyHash\n"
     BHDR = ("bundle\tkind\tmodule\tarity\tuses\tusesClosed\tinhU\tinhC\trefU\talarms\tbodyHash\t"
-            "sampleUse\tsampleInh\tsampleRef\tsampleAlarm\n")
+            "sampleUse\tsampleInh\tsampleRef\tsampleAlarm\tdeepHash\n")
     UHDR = "theorem\ttyHash\treason\tdate\n"
-    RHDR = "bundle\tkind\tbodyHash\tsource\tnondegeneracy\n"
-    BROW = "Inh\tDEF\tM\t1\t1\t0\t1\t0\t0\t0\t7\tu\ti\t\t\n"
+    RHDR = "bundle\tkind\tdeepHash\tsource\tnondegeneracy\n"
+    BROW = "Inh\tDEF\tM\t1\t1\t0\t1\t0\t0\t0\t7\tu\ti\t\t\td7\n"
 
     def gate_rc(rows: list[str], listed: list[tuple[str, str]], report_only: bool = False, base_rows: list[str] | None = None,
                 bundle_rows: str = BROW, registry: str | None = RHDR, missing_head: bool = False,
@@ -1181,10 +1210,13 @@ def cmd_selftest(_a) -> int:
                      ("another DECLARED-UNUSED header", {"unused": "theorem\treason\tdate\no\ta\td\n"}),
                      ("no DECLARED-UNUSED file", {"unused": None}),
                      ("a DECLARED-OPEN row with no source", {"registry": RHDR + "X\tOPEN\t7\t \tn\n"}),
-                     ("a second DECLARED-OPEN row for one bundle", {"registry": RHDR + "X\tOPEN\t7\ts\tn\nX\tOPEN\t8\ts\tn\n"}),
+                     ("a DECLARED-OPEN row with a mark for its source", {"registry": RHDR + "X\tOPEN\t7\t-\tn\n"}),
+                     ("a DECLARED-UNUSED row with a mark for its reason", {"unused": UHDR + "o\t77\t?\td\n"}),
+                     ("a second DECLARED-OPEN row for one bundle", {"registry": RHDR + "X\tOPEN\td7\ts\tn\nX\tOPEN\td8\ts\tn\n"}),
                      ("a DECLARED-OPEN list without the body hash", {"registry": "bundle\tkind\tsource\tnondegeneracy\nX\tOPEN\ts\tn\n"}),
                      ("no DECLARED-OPEN file", {"registry": None}),
                      ("a census without the body hash", {"bhdr": BHDR.replace("bodyHash", "hash")}),
+                     ("a census without the deep hash", {"bhdr": BHDR.replace("deepHash", "hash")}),
                      ("another header of the theorem list", {"bl_text": "hash\tname\n77\to\n"}),
                      ("a theorem list with no header", {"bl_text": "# nothing\n"}),
                      ("a theorem list row with no name", {"bl_text": "tyHash\tname\n77\t\n"})):
@@ -1192,12 +1224,14 @@ def cmd_selftest(_a) -> int:
             fails.append(f"lists: {what} was not UNMEASURED (rc 2)")
     # DECLARED-OPEN (bundles with no inhabitant): what, the row's hash, a baseline list, the exit, the lines that must be printed, one that must not be
     un_inh, blist = BROW.replace("\t1\t0\t0\t0\t7", "\t0\t0\t0\t0\t7"), "bundle\tkind\tuses\tinhC\tbodyHash\nInh\tDEF\t1\t0\t7\n"
-    changed = "RED L  DECLARED-OPEN Inh: its body has changed (listed 8, now 7)"
+    changed = "RED L  DECLARED-OPEN Inh: its body, or a definition that it names, has changed (listed d8, now d7)"
     for what, h, brow, bl_, rc_, must, never in (
-        ("a declared bundle", "7", un_inh, None, 0, [], "RED "),
-        ("a declared bundle with another body", "8", un_inh, None, 1, ["RED A1 Inh (DEF, M)", "(bodyHash 7)", changed], "RED B"),
-        ("the same, on the baseline list too", "8", un_inh, blist, 1, [changed], "RED A"),
-        ("a declared bundle with an inhabitant", "7", BROW, None, 1, ["RED L  DECLARED-OPEN Inh: now inhabited (i)"], "RED A"),
+        ("a declared bundle", "d7", un_inh, None, 0, [], "RED "),
+        ("a declared bundle with another body", "d8", un_inh, None, 1, ["RED A1 Inh (DEF, M)", "(deepHash d7)", changed], "RED B"),
+        ("a declared bundle listed with its body hash", "7", un_inh, None, 1, ["RED A1 Inh (DEF, M)"], "RED B"),
+        ("the same, on the baseline list too", "d8", un_inh, blist, 1, [changed], "RED A"),
+        ("a bundle on both lists", "d7", un_inh, blist, 1, ["RED L  baseline bundle Inh: it has a row in DECLARED-OPEN.tsv"], "RED A"),
+        ("a declared bundle with an inhabitant", "d7", BROW, None, 1, ["RED L  DECLARED-OPEN Inh: now inhabited (i)"], "RED A"),
     ):
         gout = []
         rc = gate_rc(full, [], registry=RHDR + f"Inh\tOPEN\t{h}\ts\tn\n", bundle_rows=brow, bundles=bl_, out=gout)
@@ -1258,7 +1292,7 @@ def cmd_selftest(_a) -> int:
     # a run with --base-ref prints the new rows of both lists of declarations
     if have_head:
         gout = []
-        gate_rc(full, [], registry=RHDR + "Inh\tOPEN\t7\ts\tn\n", unused=UHDR + "o\t77\twhy\td\n", base_ref="HEAD", out=gout)
+        gate_rc(full, [], registry=RHDR + "Inh\tOPEN\td7\ts\tn\n", unused=UHDR + "o\t77\twhy\td\n", base_ref="HEAD", out=gout)
         for default in (UNUSED, REGISTRY):
             if f"DECLARED  {os.path.relpath(default, ROOT)}" not in "".join(gout):
                 fails.append(f"declared: the gate did not print a new row of {os.path.relpath(default, ROOT)}")
@@ -1271,7 +1305,7 @@ def cmd_selftest(_a) -> int:
         with open(default, encoding="utf-8") as f:
             body = f.read()
         last = body.rstrip("\n").split("\n")[-1].split("\t")
-        edited = "\t".join(last[:cols.index("bodyHash" if "bodyHash" in cols else "tyHash")] + ["12345"] + last[-2:])
+        edited = "\t".join(last[:cols.index("deepHash" if "deepHash" in cols else "tyHash")] + ["12345"] + last[-2:])
         with tempfile.TemporaryDirectory() as td:
             cp = os.path.join(td, "list.tsv")
             def since(text: str) -> list[str]:
@@ -1367,7 +1401,7 @@ def cmd_selftest(_a) -> int:
     nbuns = [NB("NestOnly", 0, 0, 2, 0), NB("NestInh", 0, 1, 1, 0), NB("NestReg", 0, 0, 1, 0),
              NB("NestBl", 0, 0, 3, 0), NB("NestAlarm", 0, 0, 2, 2), NB("NestNowBinder", 1, 0, 1, 0),
              NB("Plain", 2, 0, 0, 0)]
-    nv = nested_report(nbuns, {"NestReg": "7"}, {"NestBl": {}, "NestNowBinder": {}})
+    nv = nested_report(nbuns, {"NestReg": "d7"}, {"NestBl": {}, "NestNowBinder": {}})
     nwant = {"new": {"NestOnly", "NestAlarm"}, "alarms": {"NestAlarm"}, "stale": {"NestNowBinder"}}
     ngot = {"new": {x[0] for x in nv["new"]}, "alarms": {x[0] for x in nv["alarms"]},
             "stale": {x[0] for x in nv["stale"]}}
@@ -1376,14 +1410,14 @@ def cmd_selftest(_a) -> int:
             fails.append(f"nested {k}: expected {sorted(nwant[k])}, read {sorted(ngot[k])}")
     if nv["only"] != 5:
         fails.append(f"nested only: expected 5, read {nv['only']}")
-    for nreg, what in (({}, "empty registry"), ({"NestReg": "8"}, "a row for another body")):
+    for nreg, what in (({}, "empty registry"), ({"NestReg": "7"}, "a row for another body")):
         nm1 = nested_report(nbuns, nreg, {"NestBl": {}, "NestNowBinder": {}})
         if "NestReg" not in {x[0] for x in nm1["new"]}:
             fails.append(f"nested mutant 1 ({what}): NestReg stayed silent")
-    nm2 = nested_report(nbuns, {"NestReg": "7"}, {})
+    nm2 = nested_report(nbuns, {"NestReg": "d7"}, {})
     if "NestBl" not in {x[0] for x in nm2["new"]}:
         fails.append("nested mutant 2 (empty baseline): NestBl stayed silent")
-    nm3 = nested_report([dict(b, usesNested=0, alarmsNested=0) for b in nbuns], {"NestReg": "7"}, {"NestBl": {}})
+    nm3 = nested_report([dict(b, usesNested=0, alarmsNested=0) for b in nbuns], {"NestReg": "d7"}, {"NestBl": {}})
     if nm3["new"] or nm3["alarms"]:
         fails.append(f"nested mutant 3 (no nested column values): still reported {nm3['new']} {nm3['alarms']}")
     # the gated arm (report-only): a bundle used ONLY gated with no inhabitant is NEW; a registry row, a baseline row
@@ -1394,7 +1428,7 @@ def cmd_selftest(_a) -> int:
     gbuns = [GB("GateOnly", 0, 0, 0, 2), GB("GateInh", 0, 1, 0, 1), GB("GateReg", 0, 0, 0, 1),
              GB("GateBl", 0, 0, 0, 3), GB("GateAlsoDirect", 1, 0, 0, 1), GB("GateAlsoNested", 0, 0, 1, 1),
              GB("GateNowDirect", 1, 0, 0, 2), GB("Plain", 2, 0, 0, 0)]
-    gv = gated_report(gbuns, {"GateReg": "7"}, {"GateBl": {}, "GateNowDirect": {}})
+    gv = gated_report(gbuns, {"GateReg": "d7"}, {"GateBl": {}, "GateNowDirect": {}})
     gwant = {"new": {"GateOnly"}, "listed": {"GateBl"}, "stale": {"GateNowDirect"}}
     ggot = {"new": {x[0] for x in gv["new"]}, "listed": set(gv["listed"]), "stale": {x[0] for x in gv["stale"]}}
     for k in gwant:
@@ -1402,14 +1436,14 @@ def cmd_selftest(_a) -> int:
             fails.append(f"gated {k}: expected {sorted(gwant[k])}, read {sorted(ggot[k])}")
     if gv["only"] != 4:
         fails.append(f"gated only: expected 4, read {gv['only']}")
-    for greg, what in (({}, "empty registry"), ({"GateReg": "8"}, "a row for another body")):
+    for greg, what in (({}, "empty registry"), ({"GateReg": "7"}, "a row for another body")):
         gm1 = gated_report(gbuns, greg, {"GateBl": {}, "GateNowDirect": {}})
         if "GateReg" not in {x[0] for x in gm1["new"]}:
             fails.append(f"gated mutant 1 ({what}): GateReg stayed silent")
-    gm2 = gated_report(gbuns, {"GateReg": "7"}, {})
+    gm2 = gated_report(gbuns, {"GateReg": "d7"}, {})
     if "GateBl" not in {x[0] for x in gm2["new"]}:
         fails.append("gated mutant 2 (empty baseline): GateBl stayed silent")
-    gm3 = gated_report([dict(b, usesGated=0) for b in gbuns], {"GateReg": "7"}, {"GateBl": {}})
+    gm3 = gated_report([dict(b, usesGated=0) for b in gbuns], {"GateReg": "d7"}, {"GateBl": {}})
     if gm3["new"] or gm3["only"]:
         fails.append(f"gated mutant 3 (no gated column values): still reported {gm3['new']}")
     # the arm's ABSENCE: a census older than the arm (no nested columns) must read UNMEASURED, never a count;
@@ -1420,8 +1454,8 @@ def cmd_selftest(_a) -> int:
             f.write("name\tuser\tmodule\tclass\tnProp\tnSub\tnStr\thidden\tuses\ttyHash\n")
         with open(pre + "-bundles.tsv", "w", encoding="utf-8") as f:
             f.write("bundle\tkind\tmodule\tarity\tuses\tusesClosed\tinhU\tinhC\trefU\talarms\tbodyHash"
-                    "\tsampleUse\tsampleInh\tsampleRef\tsampleAlarm\n"
-                    "Old\tDEF\tM\t1\t1\t0\t0\t0\t0\t0\t7\tu\t[anonymous]\t[anonymous]\t[anonymous]\n")
+                    "\tsampleUse\tsampleInh\tsampleRef\tsampleAlarm\tdeepHash\n"
+                    "Old\tDEF\tM\t1\t1\t0\t0\t0\t0\t0\t7\tu\t[anonymous]\t[anonymous]\t[anonymous]\td7\n")
         _, obuns = read_census(pre)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -1437,7 +1471,7 @@ def cmd_selftest(_a) -> int:
                          f"{out.getvalue().strip()[:70]!r}, not UNMEASURED")
     for f in fails:
         print(f"SELFTEST FAIL {f}")
-    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (gated arm: 3 arms + 4 mutants + the absent column; nested arm: 3 arms + 4 mutants + the absent column; 7 arms, 9 mutants, coverage, 19 gate exits, 35 arms of the lists, 2 of prune, the SINGLE line and its closed uses, the ONE-POINT line and 4 mutants, "
+    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (gated arm: 3 arms + 4 mutants + the absent column; nested arm: 3 arms + 4 mutants + the absent column; 7 arms, 9 mutants, coverage, 19 gate exits, 40 arms of the lists, 2 of prune, the SINGLE line and its closed uses, the ONE-POINT line and 4 mutants, "
           f"{nratchet} ratchet arms)")
     return 0 if not fails else 1
 
@@ -1491,7 +1525,7 @@ def main() -> int:
     gb.set_defaults(fn=cmd_gated_baseline)
     p = sp.add_parser("plants")
     p.add_argument("--with-salt", action="store_true")
-    p.add_argument("--from", dest="src", help="judge the PLANTS rows of a census already run with --plants")
+    p.add_argument("--from", dest="src", help="judge the tables of an earlier run (PREFIX and PREFIX-edited)")
     p.set_defaults(fn=cmd_plants)
     s = sp.add_parser("selftest")
     s.set_defaults(fn=cmd_selftest)

@@ -28,6 +28,17 @@ def VacBunOpen (n : Nat) : Prop := n < 0
 theorem vacBun_useOpen (n : Nat) (h : VacBunOpen n) : n = 7 := absurd h (Nat.not_lt_zero n)
 def VacBunDeclared (n : Nat) : Prop := n < 0
 theorem vacBun_useDeclared (n : Nat) (h : VacBunDeclared n) : n = 9 := absurd h (Nat.not_lt_zero n)
+-- a declared body is read THROUGH what it names: `plants` runs a second time with another `vacDeepLeaf`,
+-- which leaves the own hash of these two bundles and must move their deep hash, one by definitions, one by a structure
+def vacDeepLeaf : Nat := 1
+def vacDeepMid (n : Nat) : Nat := n + vacDeepLeaf
+def VacBunDeep (n : Nat) : Prop := vacDeepMid n < 0
+theorem vacBun_useDeep (n : Nat) (h : VacBunDeep n) : n = 19 := absurd h (Nat.not_lt_zero _)
+structure VacDeepBox where
+  val : Fin (vacDeepLeaf + 1)
+def VacBunDeepS (n : Nat) : Prop := VacDeepBox → n < 0
+theorem vacBun_useDeepS (n : Nat) (h : VacBunDeepS n) : n = 20 :=
+  absurd (h ⟨⟨0, Nat.succ_pos _⟩⟩) (Nat.not_lt_zero n)
 def VacBunOld (n : Nat) : Prop := n < 0
 theorem vacBun_useOld (n : Nat) (h : VacBunOld n) : n = 10 := absurd h (Nat.not_lt_zero n)
 def VacBunRef (n : Nat) : Prop := n < 0

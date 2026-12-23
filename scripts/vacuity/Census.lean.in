@@ -43,7 +43,8 @@ It writes two tables:
   with no other hypothesis); `alarms` the hypothesis uses that a refutation MATCHES AT ITS PARAMETERS
   (a refutation argument that is one of its own data binders matches anything; a closed argument
   matches only an equal closed argument). `bodyHash` mixes the hashes of the bundle's type and its
-  body (a definition's value; a structure's constructor type).
+  body (a definition's value; a structure's constructor type). `deepHash` goes on through everything
+  of ours that they name (`deepHash` below), and `nNamed` counts how many that is.
   `usesGated` (the gated arm, report-only) counts the hypotheses, binder or nested, that assert the
   bundle only behind a `Prop` binder (`∀ x, P x → B x`) or under `∃`/`∧` (`∃ y, B y`), which
   `hypHead` does not read; such a site is never an alarm.
@@ -174,6 +175,48 @@ def proofCarrying (env : Environment) (structs : Array Name) : MetaM (Std.HashSe
         pcs := pcs.insert s
         changed := true
   return pcs
+
+/-- What `n` says by itself: the hash of its name, its type and its body (a definition's value, the
+constructors' types of an inductive type), and the constants of OURS that these name. Nothing for a
+theorem: its proof is no part of what a definition says, and its name is in the hash of who names it. -/
+def ownHash (env : Environment) (n : Name) : Option (UInt64 × Array Name) :=
+  let of (ci : ConstantInfo) (bodies : Array Expr) :=
+    let es := #[ci.type] ++ bodies
+    some (es.foldl (fun h e => mixHash h e.hash) n.hash,
+      es.foldl (fun s e => s ++ e.getUsedConstants.filter (isOurs env)) #[])
+  match env.find? n with
+  | none | some (.thmInfo _) => none
+  | some ci => match ci with
+    | .defnInfo v => of ci #[v.value]
+    | .opaqueInfo v => of ci #[v.value]
+    | .inductInfo v => of ci (v.ctors.toArray.filterMap fun c => (env.find? c).map (·.type))
+    | _ => of ci #[]
+
+/-- What `n` says with everything of OURS that it names, through any number of names: the sum of their
+own hashes (a sum, so that no order of the walk enters it), and how many they are beside `n`. -/
+def deepHash (env : Environment) (n : Name) :
+    StateM (Std.HashMap Name (Option (UInt64 × Array Name))) (UInt64 × Nat) := do
+  let mut seen : Std.HashSet Name := (∅ : Std.HashSet Name).insert n
+  let mut todo : Array Name := #[n]
+  let mut h : UInt64 := 0
+  let mut k := 0
+  while !todo.isEmpty do
+    let m := todo.back!
+    todo := todo.pop
+    let own ← match (← get)[m]? with
+      | some r => pure r
+      | none => do
+        let r := ownHash env m
+        modify (·.insert m r)
+        pure r
+    if let some (hm, named) := own then
+      h := h + hm
+      k := k + 1
+      for c in named do
+        unless seen.contains c do
+          seen := seen.insert c
+          todo := todo.push c
+  return (h, k - 1)
 
 /-- A refutation pattern: the refuting theorem, and per argument either `none` (one of the
 refutation's own data binders: matches anything) or `some e` (a closed argument: matches only `e`).
@@ -612,9 +655,12 @@ def run (out : String) : CoreM Unit := do
   let used := bundles.toList.filter fun (_, r) => r.uses > 0 || r.refU > 0 || r.usesNested > 0 || r.usesGated > 0
   let used := used.toArray.qsort fun a b => a.1.toString < b.1.toString
   let mut bl : Array String :=
-    #["bundle\tkind\tmodule\tarity\tuses\tusesClosed\tinhU\tinhC\trefU\talarms\tbodyHash\tsampleUse\tsampleInh\tsampleRef\tsampleAlarm\tusesNested\talarmsNested\tsampleNested\tusesGated\tsampleGated"]
+    #["bundle\tkind\tmodule\tarity\tuses\tusesClosed\tinhU\tinhC\trefU\talarms\tbodyHash\tsampleUse\tsampleInh\tsampleRef\tsampleAlarm\tusesNested\talarmsNested\tsampleNested\tusesGated\tsampleGated\tdeepHash\tnNamed"]
+  let mut memo : Std.HashMap Name (Option (UInt64 × Array Name)) := {}
   for (n, r) in used do
-    bl := bl.push s!"{n}\t{r.kind}\t{modOf env n}\t{r.arity}\t{r.uses}\t{r.usesClosed}\t{r.inhU}\t{r.inhC}\t{r.refU}\t{r.alarms}\t{r.bodyHash}\t{r.sampleUse}\t{r.sampleInh}\t{r.sampleRef}\t{r.sampleAlarm}\t{r.usesNested}\t{r.alarmsNested}\t{r.sampleNested}\t{r.usesGated}\t{r.sampleGated}"
+    let ((deep, nNamed), memo') := (deepHash env n).run memo
+    memo := memo'
+    bl := bl.push s!"{n}\t{r.kind}\t{modOf env n}\t{r.arity}\t{r.uses}\t{r.usesClosed}\t{r.inhU}\t{r.inhC}\t{r.refU}\t{r.alarms}\t{r.bodyHash}\t{r.sampleUse}\t{r.sampleInh}\t{r.sampleRef}\t{r.sampleAlarm}\t{r.usesNested}\t{r.alarmsNested}\t{r.sampleNested}\t{r.usesGated}\t{r.sampleGated}\t{deep}\t{nNamed}"
   IO.FS.writeFile s!"{out}-bundles.tsv" ("\n".intercalate bl.toList ++ "\n")
   let hb := used.filter fun (_, r) => r.uses > 0
   let byKind (k : String) := (hb.filter fun (_, r) => r.kind == k).size
