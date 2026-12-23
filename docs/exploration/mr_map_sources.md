@@ -61,7 +61,7 @@ Matomäki hits are bibliographic only [G grep].
   `0 < δ ≤ δ₀` (with `δ₀ = ε/(2K)`, docstring :251), plus the explicit
   entropy-decrement AM–GM residual `t, g` + budget `hbudget1`
   (docstring :254–258 — "Tao's Lemma-3.x quantitative close"). Every other
-  input proven from mathlib, axioms `[propext, Classical.choice, Quot.sound]`.
+  input proven from mathlib, axioms `[propext, Classical.choice, Quot.sound]`. (2026-12-23: that residual cannot be met at `c₀ = 1`; the theorem's docstring says so since 2026-07-19 and names what to cite instead, `log_chowla_two_door_only`.)
 - `Salt/Entropy/Chowla/MRTDoor.lean:48` — `MRTUniformity` (the `∀α`-OUTSIDE
   door = Tao Prop 2.4, p. 12); `:109` — `MRTUniformityXi` (the Ξ_H-restricted
   Tao-faithful weakening; fires only at `α = −ξ/H`, Tao p. 24); `:116`
