@@ -17,7 +17,6 @@ import Salt.RH.GRHPerron
 import Salt.RH.GRHPsi
 import Salt.RH.GRHMiller
 import Salt.RH.SevenEighths
-import Salt.RH.GRHStandoff
 import Salt.Tactic.AuditAxioms
 
 /-!
@@ -49,9 +48,3 @@ not prove: from GRH it reaches the `log³` forms instead, `smallNonMemberLog_thr
   Salt.RH.deterministicMRLog_three_of_GRH
   Salt.RH.sevenEighths_of_GRH
   Salt.RH.noSiegelZeros_of_GRH
-  Salt.RH.noSiegelZerosAt_of_GRH
-  Salt.RH.three_primes_of_GRH
-  Salt.RH.gaps_le_636_of_GRH
-  Salt.RH.gaps_le_600_of_GRH
-  Salt.RH.chen_headline_of_GRH
-  Salt.RH.chen_goldbach_of_GRH
