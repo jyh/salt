@@ -12,12 +12,13 @@ Campaign: the certificate layer (`Salt/Certs/All.lean`). Landed theorem certifie
 `Salt.MR.lambda_nonpret`.
 
 ## WHAT IT SAYS, in one sentence
-**On the primes up to `x`, `λ` does not imitate any function `n^{it}` with `|t| ≤ Q·x`: the sum of
-`|λ(p) − p^{it}|²/(2p)` over `p ≤ x` is at least about a quarter of `log log x`.**
+**Fix `Q ≥ 1`. For large `x`, `λ` does not imitate on the primes up to `x` any function `n^{it}`
+with `|t| ≤ Q·x`: the sum of `|λ(p) − p^{it}|²/(2p)` over `p ≤ x` is at least about a quarter of
+`log log x`.**
 
 `λ` is Liouville's function, `−1` at every prime. The sum is the square of what is called the
 pretentious distance between `λ` and `n^{it}`; the sum of `1/p` over the primes up to `x` is itself
-about `log log x`, so the bound is a fixed share of the largest order that the distance can have.
+about `log log x`, so the bound is a fixed share of the largest order that the sum can have.
 
 ## WHAT IT DOES NOT SAY
 * **No value of `x₀` or `C`.** The theorem says that they exist, for each `Q`.
@@ -27,9 +28,9 @@ about `log log x`, so the bound is a fixed share of the largest order that the d
   Halász's type take in, and none of them is part of this one.
 
 ## DIRECTION (rule 3)
-* `cert_liouville_away_from_twists`: **same inequality**. The landed distance is the sum of
-  `(1 − Re(λ(p)·conj(p^{it})))/p`, which is the same number, because both values have modulus `1`;
-  `cert_prime_distance` gives it as `(1 + cos(t·log p))/p`.
+* `cert_liouville_away_from_twists`: **same inequality**. The landed `pretDistSq` is the sum
+  of `(1 − Re(λ(p)·conj(p^{it})))/p`, which is the same number, because both values have modulus
+  `1`; `cert_prime_distance` gives the numerator as `1 + cos(t·log p)`.
 * `cert_liouville_away_from_twists_rate`: **an implication**. The term in `log log log` and the
   constant `C` are put into `ε·log log x`.
 
@@ -63,7 +64,7 @@ theorem cert_prime_distance {p : ℕ} (hp : p.Prime) (t : ℝ) :
     Complex.one_im]
   linarith
 
-/-- The distance of `Salt.MR` between `λ` and `n^{it}` up to `x`, written out. -/
+/-- `pretDistSq` between `λ` and `n^{it}` up to `x`, the square of the distance, written out. -/
 private theorem pretDistSq_eq (x t : ℝ) :
     pretDistSq lam (costwist t) x
       = ∑ p ∈ Icc 1 ⌊x⌋₊ with p.Prime,

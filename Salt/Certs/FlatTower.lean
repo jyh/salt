@@ -13,13 +13,14 @@ Campaign: the certificate layer (`Salt/Certs/All.lean`). Landed theorems certifi
 `towerFlat_crossing_exists`, `towerFlat_width_ge`, `towerFlat_width_le`.
 
 ## WHAT IT SAYS, in one sentence
-**Start at `H_0`, multiply `H` at every step by about `m = 2A·log H`, and collect `1/m` for the
-step: to collect `log 2` in all, `log m` has to grow by a factor of about `4^A`.**
+**Start at `H_0`, large against `A ≥ 1`, multiply `H` at every step by about `m = 2A·log H`, and
+collect `1/m` for the step: to collect `log 2` in all, `log m` has to grow by a factor of about
+`4^A`.**
 
 This is the price of the entropy decrement argument in this library: a scale `H` is given up at
 every step, a step of size `m` brings `1/m`, and the argument ends when more than `log 2` has been
-collected. Since `log m = log(2A) + log log H`, a growth of `log m` by the factor `4^A` takes
-`log log H` to about `4^A` times its first size.
+collected. Since `log m = log(2A) + log log H` and `log(2A) > 0`, `log log H` grows by at least the
+same factor as `log m`, and by much more when `log(2A)` is large against `log log H_0`.
 
 ## WHAT IT DOES NOT SAY
 * **Nothing about `λ` or about entropy.** It is a statement about one sequence of integers.

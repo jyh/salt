@@ -12,19 +12,21 @@ Campaign: the certificate layer (`Salt/Certs/All.lean`). Landed theorem certifie
 `Salt.TwinBar.M₂_squeeze`. Its upper half alone is `cert_twin_bar` (`Salt/Certs/TwinBar.lean`).
 
 ## WHAT IT SAYS, in one sentence
-**The largest ratio that the method of Maynard and Tao can reach for the pair `n`, `n + 2` lies
-between `1.383` and `2·log 2 = 1.38629…`.**
+**No continuous weight in the method of Maynard and Tao has a ratio above `2·log 2 = 1.38629…` for
+the pair `n`, `n + 2`, and one weight has a ratio of at least `1.383`.**
 
 The method finds two primes among `n` and `n + 2` when some weight has a ratio above `2`, and that
 is with the Elliott–Halberstam conjecture granted. So for twin primes it falls short, and the lower
 bound here says that the upper one, `2·log 2`, is nearly the whole truth.
 
 ## WHAT IT DOES NOT SAY
-* **No exact value of the largest ratio.** The literature has one, about `1.38593`; it is not
-  proved here.
+* **No exact value of the supremum of the ratios.** The literature has one, about `1.38593`; it is
+  not proved here.
+* **No decimals of `2·log 2`.** The theorem has the number itself; its decimals are a gloss.
 * **Nothing about twin primes themselves.** It is a statement about integrals. That the method needs
   a ratio above `2` is a remark of this header, not a part of the theorem.
-* **Nothing about other weights**: `F` is continuous on the triangle `t₁ + t₂ ≤ 1`.
+* **Nothing about other weights**: `F` is continuous on the triangle `0 ≤ t₁`, `0 ≤ t₂`,
+  `t₁ + t₂ ≤ 1`.
 
 ## DIRECTION (rule 3)
 **The same upper bound, and a stronger lower one**: the landed theorem says that some continuous
@@ -49,8 +51,8 @@ sum of two integrals: integrate `F` over `T` in one variable, square, integrate 
 * for every `F` continuous on `T`, `J(F) ≤ 2·log 2·M(F)`, and `2·log 2 = 1.38629…`;
 * for `F(t₁, t₂) = 1 + (9/7)(1 − t₁ − t₂)`, `M(F) > 0` and `J(F) ≥ 1.383·M(F)`.
 
-So the largest value of `J/M`, over continuous `F` with `M(F) > 0`, lies between `1.383` and
-`1.3863`. The method of Maynard and Tao would need a value above `2` here. -/
+So the supremum of `J/M`, over continuous `F` with `M(F) > 0`, lies between `1.383` and
+`2·log 2`. The method of Maynard and Tao would need a value above `2` here. -/
 theorem cert_twin_ratio_squeeze (M J : (ℝ → ℝ → ℝ) → ℝ)
     (hM : ∀ F, M F = ∫ t₂ in (0 : ℝ)..1, ∫ t₁ in (0 : ℝ)..(1 - t₂), F t₁ t₂ ^ 2)
     (hJ : ∀ F, J F = (∫ t₂ in (0 : ℝ)..1, (∫ t₁ in (0 : ℝ)..(1 - t₂), F t₁ t₂) ^ 2)
