@@ -1,19 +1,19 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `1d195534` · source digest `f5e538536a4d1068` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `af8a48eb` · source digest `7152a0fd4b825d28` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
 | ledgers read | ledgers with audit commands | names parsed | distinct names | resolved | unresolved | audited in 2+ ledgers | repeat mentions folded |
 |---|---|---|---|---|---|---|---|
-| 27 | 25 | 9254 | 9199 | 9197 | 2 | 0 | 55 |
+| 27 | 25 | 9253 | 9198 | 9196 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 25013 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 25006 · corpus Prop-valued names (the hypothesis universe): 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 47 (no-hypothesis-found 40, conditional 7).
 
-Free-rider baseline (`scripts/free_riders_baseline.tsv`, O114): 133 lines of a marked class (`free`, `unread`) · declarations matched: 133 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 100 (no-hypothesis-found 15, conditional 85).
+Free-rider baseline (`scripts/free_riders_baseline.tsv`, O114): 132 lines of a marked class (`free`, `unread`) · declarations matched: 132 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 99 (no-hypothesis-found 15, conditional 84).
 
 Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by one · audited names carrying the mark below: 16 (open 14, unproved 2).
 
@@ -22,11 +22,11 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
 | no-hypothesis-found | 6822 | 299 | 2100 | 4646 | 415 | 425 | 42 |
-| conditional | 1686 | 29 | 220 | 1456 | 102 | 26 | 24 |
+| conditional | 1685 | 29 | 220 | 1455 | 101 | 26 | 24 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 477 | 0 | 68 | 367 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| **all** | 9199 | 328 | 2393 | 6668 | 577 | 468 | 67 |
+| **all** | 9198 | 328 | 2393 | 6667 | 576 | 468 | 67 |
 
 **`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: no premise says a proposition of this corpus, or `RiemannHypothesis`, by name. The premises are the binders and whatever the conclusion assumes at any depth (`∃ R, … ∧ (P R → goal)`), and each is read through `∀`, `∃`, `∀ᶠ`, `→` and `∧`. The parser can miss a proposition under `↔` or `∨`, or in an implicit binder. In 58 of these names a premise names a proposition where it is not assumed, or where the parser cannot tell; a section below lists them. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. The names whose premise a reader found open or unproved are marked and listed below; a name with no mark has not been cleared. Read the statement. Earlier versions of this page called this kind `unconditional`.
 
@@ -172,11 +172,11 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.S15CrossingBound_L_gk` | 13 |
 | `Salt.MR.S16BaseScaleCap96_LH_gk` | 13 |
 | `Salt.MR.S16CofactorSupply_LH_gk` | 13 |
-| `Salt.Entropy.Chowla.MRTUniformity` | 12 |
 | `Salt.MR.CaseASocket2` | 12 |
 | `Salt.MR.DoorRowZeroBase` | 12 |
 | `Salt.MR.M4GradeGateSplit` | 12 |
 | `Salt.MR.M4SievedDoorSq` | 12 |
+| `Salt.Entropy.Chowla.MRTUniformity` | 11 |
 | `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk` | 11 |
 | `Salt.MR.LevelGates` | 11 |
 | `Salt.MR.M4ChiSummedFreeRowH_L_gk` | 10 |
@@ -2124,7 +2124,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.EL_Tsw_bound` | Salt/HB/L2cELTsw.lean:1005 | characters |
 | `Salt.HB.ER_squarefull_junk` | Salt/HB/L2cER.lean:154 | characters |
 | `Salt.HB.ER_T1'_bound_mixed` | Salt/HB/L2cERT1.lean:703 | characters |
-| `Salt.HB.ER_T2'_bound` | Salt/HB/L2cERT2.lean:989 | characters |
+| `Salt.HB.ER_T2'_bound` | Salt/HB/L2cERT2.lean:950 | characters |
 | `Salt.HB.ER_T3'_bound` | Salt/HB/L2cERT3.lean:472 | characters |
 | `Salt.HB.ER_Tsw'_bound_of_count` | Salt/HB/L2cERTsw.lean:371 | characters |
 | `Salt.HB.engineRoute_card_right` | Salt/HB/L2cEngineRoute.lean:176 | characters |
@@ -6501,14 +6501,14 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.SW.sqfree_rpow_prod` | Salt/SW/EulerEff.lean:54 | sieves |
 | `Salt.SW.alpha_weighted_divprod` | Salt/SW/EulerEff.lean:64 | sieves |
 | `Salt.SW.rankin_tail_le` | Salt/SW/EulerEff.lean:86 | sieves |
-| `Salt.SW.sqfree_le_eq_primorial_divisors` | Salt/SW/EulerEff.lean:137 | sieves |
-| `Salt.SW.selHSum_eq_primorial_le` | Salt/SW/EulerEff.lean:149 | sieves, characters |
-| `Salt.SW.selHFull_eq_zetaL` | Salt/SW/EulerEff.lean:161 | sieves, characters |
-| `Salt.SW.selHFull_eq_add_tail` | Salt/SW/EulerEff.lean:169 | sieves, characters |
-| `Salt.SW.selHSum_ge_full_sub_rankin` | Salt/SW/EulerEff.lean:180 | sieves, characters |
-| `Salt.SW.selHSum_ge_zetaL_sub_rankin` | Salt/SW/EulerEff.lean:205 | sieves, characters |
-| `Salt.SW.primorial_primeFactors` | Salt/SW/EulerEff.lean:223 | sieves |
-| `Salt.SW.selHFull_eq_zeta_mul_L` | Salt/SW/EulerEff.lean:231 | sieves, characters |
+| `Salt.SW.sqfree_le_eq_primorial_divisors` | Salt/SW/EulerEff.lean:129 | sieves |
+| `Salt.SW.selHSum_eq_primorial_le` | Salt/SW/EulerEff.lean:141 | sieves, characters |
+| `Salt.SW.selHFull_eq_zetaL` | Salt/SW/EulerEff.lean:153 | sieves, characters |
+| `Salt.SW.selHFull_eq_add_tail` | Salt/SW/EulerEff.lean:161 | sieves, characters |
+| `Salt.SW.selHSum_ge_full_sub_rankin` | Salt/SW/EulerEff.lean:172 | sieves, characters |
+| `Salt.SW.selHSum_ge_zetaL_sub_rankin` | Salt/SW/EulerEff.lean:197 | sieves, characters |
+| `Salt.SW.primorial_primeFactors` | Salt/SW/EulerEff.lean:215 | sieves |
+| `Salt.SW.selHFull_eq_zeta_mul_L` | Salt/SW/EulerEff.lean:223 | sieves, characters |
 | `Salt.SW.zeta_side_prod_eq` | Salt/SW/EulerLink.lean:39 | sieves |
 | `Salt.SW.mertens_prod_pos` | Salt/SW/EulerLink.lean:45 | sieves |
 | `Salt.SW.zeta_side_ge` | Salt/SW/EulerLink.lean:57 | sieves |
@@ -7426,7 +7426,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Weil.stepanov_one_sided_card_le` | Salt/Weil/StepanovSolve.lean:254 | exponential sums |
 | `Salt.Weil.weil_stepanov` | Salt/Weil/WeilStepanov.lean:77 | exponential sums |
 
-## conditional (1686)
+## conditional (1685)
 
 | name | file:line | objects | hypotheses |
 |---|---|---|---|
@@ -7524,8 +7524,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Entropy.Chowla.sign_split_door_only` ·free-rider | Salt/Entropy/Chowla/SignSplit.lean:230 | entropy | `Salt.Entropy.Chowla.MRTUniformityXi` |
 | `Salt.Entropy.Chowla.sign_split_quarter_log` | Salt/Entropy/Chowla/SignSplit.lean:252 | entropy | `¬Salt.Entropy.Chowla.logChowla2Fails` |
 | `Salt.Entropy.Chowla.sign_split_fifth` | Salt/Entropy/Chowla/SignSplit.lean:278 | entropy | `¬Salt.Entropy.Chowla.logChowla2Fails` |
-| `Salt.Entropy.Chowla.log_chowla_two_conditional` ·free-rider | Salt/Entropy/Chowla/SpineClose.lean:28 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformity` |
-| `Salt.Entropy.Chowla.log_chowla_two_conditional_regime` ·free-rider | Salt/Entropy/Chowla/SpineClose.lean:177 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformity` |
+| `Salt.Entropy.Chowla.log_chowla_two_conditional` ·free-rider | Salt/Entropy/Chowla/SpineClose.lean:58 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformity` |
 | `Salt.Entropy.Chowla.log_chowla_two_budget_head_g_sq_count_hloCap_epsFamily` | Salt/Entropy/Chowla/SpineEpsFamily.lean:65 | entropy | `Salt.Entropy.Chowla.MRTUniformityXiL2` |
 | `Salt.Entropy.Chowla.spine_eps_constant_floor` | Salt/Entropy/Chowla/SpineEpsFence.lean:102 | entropy | `Salt.Entropy.Chowla.MRTUniformityXi` |
 | `Salt.Entropy.Chowla.log_chowla_two_conditional_hoisted` | Salt/Entropy/Chowla/SpineFinal.lean:361 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformity` |
@@ -8203,12 +8202,12 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.m4_hpiece_at_door_split_graded_prod_L_gk_uniform` | Salt/MR/M4RowLinear.lean:5571 | characters | `Salt.MR.MmuChiRate` |
 | `Salt.MR.m4_hT0band_at_door_discharged_split_graded_prod_L_gk_uniform` | Salt/MR/M4RowLinear.lean:5673 | characters | `Salt.MR.MmuChiRate` |
 | `Salt.MR.m4_hT0band_at_door_discharged_split_graded_prod_L_gk` | Salt/MR/M4RowLinear.lean:5726 | characters | `Salt.MR.MmuChiRate` |
-| `Salt.MR.m4_hrowsSum_chi_door_L_gk_kwide` | Salt/MR/M4RowLinear.lean:6187 | characters | `Salt.MR.TannGate` |
-| `Salt.MR.m4_freeBlockSup_of_chiSummed_L` | Salt/MR/M4RowLinear.lean:6661 | sieves, characters | `Salt.MR.M4ChiSummedBlockMeanSqN_L` |
-| `Salt.MR.m4_freeBlockSup_of_chiSummed_L_gk` | Salt/MR/M4RowLinear.lean:6898 | sieves, characters | `Salt.MR.M4ChiSummedBlockMeanSqN_L_gk` |
-| `Salt.MR.m4_wave_closed_T0_discharged_L` | Salt/MR/M4RowLinear.lean:7232 | characters | `Salt.MR.M4DoorGates_L`, `Salt.MR.DoorRowCarriedT0_L`, `Salt.MR.M4CoprimeBlockMeanSq_L` |
-| `Salt.MR.m4_wave_closed_T0_discharged_L_gk_kwide` | Salt/MR/M4RowLinear.lean:7573 | characters | `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.DoorRowCarriedT0_L_gk`, `Salt.MR.M4CoprimeBlockMeanSq_L_gk` |
-| `Salt.MR.m4_wave_closed_T0_discharged_L_gk` | Salt/MR/M4RowLinear.lean:7636 | characters | `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.DoorRowCarriedT0_L_gk`, `Salt.MR.M4CoprimeBlockMeanSq_L_gk` |
+| `Salt.MR.m4_hrowsSum_chi_door_L_gk_kwide` | Salt/MR/M4RowLinear.lean:6141 | characters | `Salt.MR.TannGate` |
+| `Salt.MR.m4_freeBlockSup_of_chiSummed_L` | Salt/MR/M4RowLinear.lean:6615 | sieves, characters | `Salt.MR.M4ChiSummedBlockMeanSqN_L` |
+| `Salt.MR.m4_freeBlockSup_of_chiSummed_L_gk` | Salt/MR/M4RowLinear.lean:6852 | sieves, characters | `Salt.MR.M4ChiSummedBlockMeanSqN_L_gk` |
+| `Salt.MR.m4_wave_closed_T0_discharged_L` | Salt/MR/M4RowLinear.lean:7186 | characters | `Salt.MR.M4DoorGates_L`, `Salt.MR.DoorRowCarriedT0_L`, `Salt.MR.M4CoprimeBlockMeanSq_L` |
+| `Salt.MR.m4_wave_closed_T0_discharged_L_gk_kwide` | Salt/MR/M4RowLinear.lean:7527 | characters | `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.DoorRowCarriedT0_L_gk`, `Salt.MR.M4CoprimeBlockMeanSq_L_gk` |
+| `Salt.MR.m4_wave_closed_T0_discharged_L_gk` | Salt/MR/M4RowLinear.lean:7590 | characters | `Salt.MR.M4DoorGates_L_gk`, `Salt.MR.DoorRowCarriedT0_L_gk`, `Salt.MR.M4CoprimeBlockMeanSq_L_gk` |
 | `Salt.MR.lemma12_meansq_on_subset_mr_windowed` | Salt/MR/M4RowMR.lean:108 | characters | `Salt.MR.SeamCoefW` |
 | `Salt.MR.lemma12_on_TsetG_mr_windowed` | Salt/MR/M4RowMR.lean:131 | characters | `Salt.MR.SeamCoefW` |
 | `Salt.MR.lemma12_meansq_on_subset_mr_windowed_end` | Salt/MR/M4RowMR.lean:324 | characters | `Salt.MR.SeamCoefWS` |
