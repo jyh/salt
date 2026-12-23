@@ -87,3 +87,5 @@ import Salt.MR.A2Frame3W
 import Salt.MR.StandaloneWitnessesB40
 import Salt.MR.StandaloneWitnessesB41
 import Salt.MR.StandaloneWitnessesB42
+import Salt.MR.StandaloneWitnessesB43
+import Salt.MR.StandaloneWitnessesB44
