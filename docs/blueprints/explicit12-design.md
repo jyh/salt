@@ -1414,9 +1414,9 @@ def S1InnerBound (k R W' : ℕ) (y : (Fin k → ℕ) → ℝ) : Prop :=
 ```
 (the EXACT conclusion of `inner_abs_le`, `CollisionQuant.lean:1127–1136` — READ
 it and transcribe verbatim). Then land `collision_lower_orderW_of` : the current
-`collision_lower_orderW` (`:2310`) with `hf01`/`hfmono`/`hy` REPLACED by
+`collision_lower_orderW` with `hf01`/`hfmono`/`hy` REPLACED by
 `(hInner : S1InnerBound k R W' y)` and `hy0` (off-support). Body UNCHANGED except
-the one call at `:2423` becomes `hInner …`. Propagate the swap up:
+its one call of `inner_abs_le` becomes `hInner …`. (2026-12-23: this has landed. The body is `collision_lower_orderW_of` (`CollisionQuant.lean:2357`), where that call reads `exact hInner hsq α hα`; `collision_lower_orderW` (`CollisionQuant.lean:2581`) is now a short wrapper that passes `inner_abs_le` as `hInner`. The two line numbers this sentence carried, 2310 and 2423, were the file's on 2026-07-10, before the split.) Propagate the swap up:
 `crossCollisionControlled_holds_of`, `compat_le_two_yside_of`, `S1_le_of`,
 `S1_upper_of` (each drops the tensor hyps, takes `S1InnerBound`). Verify: the old
 `collision_lower_orderW` still builds (keep it; the `_of` versions are parallel).
@@ -1440,7 +1440,7 @@ Free-`W'` mirrors: `abs_S2mW_sub_compatMainW_le` (mirror `S2CompatEH.lean:88`),
 reuse free-`W` `lam_abs_le_sharp_uniform` + landed `s2PrimeCountW_approx'`),
 **`compat_pair_fiber_leW`** (mirror `S2FiberCount.lean:418` — the free-`W'` CRT
 `(3k)^{ω(q)}`-multiplicity fiber count, the ONE intricate atom),
-`S2mW_ge_compatMain_theta_uniform` (mirror `:289`/`LevelConsume.lean:331`,
+`S2mW_ge_compatMain_theta_uniform` (mirror `S2CompatEHFinal.lean:138`/`LevelConsume.lean:331`,
 consuming `lod_error_pow_theta` at level θ₊). `S2mW_lower` itself is already free
 and needs no change. λ-bound discharge via `yF_Fstar1_abs_le_one`. PB floor:
 `compat_pair_fiber_leW` may need care (CRT bookkeeping); flag if it fights.
