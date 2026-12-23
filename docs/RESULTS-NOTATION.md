@@ -118,7 +118,8 @@ change meaning".
 ## 8. The MR / Chowla campaign
 
 - **The names in the row of `thm_a2'`**:
-  - `A2Frame`: a list of size conditions on the scales. `A2Frame`, Salt/MR/ThmA2.lean.
+  - `A2Frame`: a list of size conditions on the scales, false wherever `thm_a2'` asks for it.
+    `A2Frame`, Salt/MR/ThmA2.lean.
   - `TannGate`: the height is at least `exp(30·(log X)^{1/2})`. `TannGate`, Salt/MR/USetPins.lean.
   - `ShortIntervalDatum Cb`: `Σ Λ(m) ≤ Cb·H` over `u < m ≤ u + H`, for `u ≥ 65536` and `u^{7/8} ≤ H ≤ u`.
     `ShortIntervalDatum`, Salt/MR/GradeConst.lean.
