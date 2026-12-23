@@ -17,7 +17,9 @@ suffixes `<root>_of_standoff` / `<root>_of_sevenEighths`:
          every REACHES row is by design or is owed by name and not past its date (OWED_BY_NAME);
          exit 1 on an owed row; exit 2 if the log is not a clean
          run of THIS scratch (no `saltbuild EXIT=0` / `o13-ci EXIT=0`, a tagged error, a control that did not print,
-         a count that does not match the manifest) or OWED_BY_NAME has a defect.
+         a count that does not match the manifest) or OWED_BY_NAME has a defect; exit 2 also, with the reason
+         on stderr, for a call it cannot read (an argument it does not know, a --today that is no day, a log
+         or a manifest that cannot be read): a refused call never leaves with 1, an owed row's code.
 
 The build between them is `../saltbuild.sh <scratch>` (never bare lake, never piped). A scratch run cannot
 build its dependencies, so build the scratch's imports first, through the build arm in the same tree
@@ -63,11 +65,14 @@ LIMITS, printed with every verdict:
 """
 from __future__ import annotations
 
+import contextlib
 import datetime
+import io
 import json
 import os
 import re
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = os.path.join(ROOT, "docs", "RESULTS.md")
@@ -503,11 +508,17 @@ def classify_log(text: str, manifest: dict, owed_by_name=None, today=None):
     return (1 if owed else 0), out
 
 
+def refuse(text):
+    """A call this script cannot read: the reason on stderr and code 2. Never 1, which says an owed row."""
+    sys.stderr.write(text + "\n")
+    sys.exit(2)
+
+
 def parse_args(args):
-    """(log, manifest, today or None) from `parse`'s arguments; anything else is refused."""
+    """(log, manifest, today or None) from `parse`'s arguments; anything else is refused (code 2)."""
     usage = "o13_census parse: LOG [--manifest FILE] [--today YYYY-MM-DD]"
     if not args or args[0].startswith("--"):
-        sys.exit(usage)
+        refuse(usage)
     log, man, today = args[0], "Scratch.lean.json", None
     i = 1
     while i < len(args):
@@ -516,17 +527,29 @@ def parse_args(args):
         elif args[i] == "--today" and i + 1 < len(args):
             today = day(args[i + 1])
             if today is None:
-                sys.exit(f"o13_census parse: --today {args[i + 1]!r} is not a day written YYYY-MM-DD")
+                refuse(f"o13_census parse: --today {args[i + 1]!r} is not a day written YYYY-MM-DD")
         else:
-            sys.exit(usage)
+            refuse(usage)
         i += 2
     return log, man, today
 
 
 def parse(args):
     log, man, today = parse_args(args)
-    rc, lines = classify_log(open(log, encoding="utf-8", errors="replace").read(),
-                             json.load(open(man, encoding="utf-8")), today=today)
+    try:
+        with open(log, encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+    except OSError as e:
+        refuse(f"o13_census parse: the log cannot be read: {e}")
+    try:
+        with open(man, encoding="utf-8") as fh:
+            manifest = json.load(fh)
+    except (OSError, ValueError) as e:
+        refuse(f"o13_census parse: the manifest {man} cannot be read: {e}")
+    control = manifest.get("control") if isinstance(manifest, dict) else None
+    if not (isinstance(control, list) and len(control) == 2 and "roots" in manifest):
+        refuse(f"o13_census parse: {man} is not a manifest that gen wrote (it has no roots or no control pair)")
+    rc, lines = classify_log(text, manifest, today=today)
     print("\n".join(lines))
     print(f"o13_census parse: rc {rc}")
     return rc
@@ -697,16 +720,50 @@ def self_test():
           parse_args(["c.log", "--today", "2026-12-29", "--manifest", "m.json"]) == ("c.log", "m.json", D(2026, 12, 29))
           and parse_args(["c.log", "--manifest", "m.json"]) == ("c.log", "m.json", None)
           and parse_args(["c.log"]) == ("c.log", "Scratch.lean.json", None))
+
+    def left_with(call, argv):
+        """(the exit code, what stderr got) of a call that leaves; ("returned", its value); ("raised", the kind)."""
+        err = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+                value = call(argv)
+        except SystemExit as e:
+            return e.code, err.getvalue()
+        except Exception as e:  # an arm reads a traceback as BAD, it does not end the self-test
+            return "raised", type(e).__name__
+        return "returned", value
+
     for what, argv in [("a --today that is no day", ["c.log", "--today", "2026-02-30"]),
                        ("a --today with no value", ["c.log", "--today"]),
                        ("an argument it does not know", ["c.log", "--no-owed-by-name"]),
                        ("a flag where the log should be", ["--manifest"]),
                        ("no argument", [])]:
-        try:
-            parse_args(argv); refused = False
-        except SystemExit as e:
-            refused = isinstance(e.code, str)
-        check(f"parse refuses {what}", refused)
+        code, said = left_with(parse_args, argv)
+        check(f"parse refuses {what} with code 2 and the reason on stderr (never 1, an owed row's code)",
+              code == 2 and said.startswith("o13_census parse: "))
+    code, said = left_with(main, ["parsee", "c.log"])
+    check("a command it does not know is refused with code 2", code == 2 and said.startswith("o13_census: unknown "))
+    with tempfile.TemporaryDirectory() as td:
+        def put(name, text):
+            with open(os.path.join(td, name), "w", encoding="utf-8") as fh:
+                fh.write(text)
+            return os.path.join(td, name)
+        lg, mn, day0 = put("c.log", owed), put("m.json", json.dumps(man)), ["--today", "2026-12-23"]
+        check("parse of files: an owed row leaves with 1 and a clean log with 0 (the controls of the refusals below)",
+              left_with(parse, [lg, "--manifest", mn] + day0) == ("returned", 1)
+              and left_with(parse, [put("g.log", good), "--manifest", mn] + day0) == ("returned", 0))
+        for what, argv in [
+            ("a log that is not there", [os.path.join(td, "no.log"), "--manifest", mn]),
+            ("a manifest that is not there", [lg, "--manifest", os.path.join(td, "no.json")]),
+            ("a manifest that is not JSON", [lg, "--manifest", lg]),
+            ("a manifest that is a list", [lg, "--manifest", put("l.json", "[]")]),
+            ("a manifest with no control", [lg, "--manifest", put("n.json", json.dumps({"roots": 3}))]),
+            ("a manifest whose control is one name", [lg, "--manifest", put("o.json", json.dumps(dict(man, control=["a"])))]),
+            ("a manifest with no roots", [lg, "--manifest", put("r.json", json.dumps({"control": man["control"]}))]),
+        ]:
+            code, said = left_with(parse, argv + day0)
+            check(f"parse refuses {what} with code 2 (never 1, an owed row's code)",
+                  code == 2 and said.startswith("o13_census parse: "))
     k0 = sorted(BY_DESIGN)[0]
     check("a plant drops exactly its row",
           k0 not in drop_by_design([k0]) and len(drop_by_design([k0])) == len(BY_DESIGN) - 1)
@@ -753,7 +810,7 @@ def main(argv):
         return parse(argv[1:])
     if argv[0] == "texnames":
         return texnames(argv[1:])
-    sys.exit(f"o13_census: unknown command {argv[0]}")
+    refuse(f"o13_census: unknown command {argv[0]}")
 
 
 if __name__ == "__main__":
