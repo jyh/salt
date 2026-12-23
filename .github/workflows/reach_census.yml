@@ -9,6 +9,10 @@ name: Reach census
 #     request runs the census TWICE: clean, which must read rc 0, and planted (`--drop-by-design`,
 #     one BY_DESIGN row left out), which must read rc 1 naming that row. The planted arm is the
 #     red-first check, kept. A dispatch runs ONE walk (planted iff `drop_by_design`).
+# TWO ROADS ON A PULL REQUEST, one census. If the pull request changes an input of the Lean build, the
+# Lean workflow builds it, hands the build over and calls this file (`workflow_call`, input `handed`);
+# the run that this file's own trigger starts then stops in its first job and says so. If it changes
+# none (RESULTS.md or a census script alone), this file's own run walks from main's cache.
 # Red on an owed row (parse rc 1) or on a run that is not clean (rc 2). It is not a required
 # check and blocks no merge. Not on workflow_run: one walk a night, not one per merge.
 # The build cache is RESTORED from main's Lean job and never saved here.
@@ -23,7 +27,8 @@ name: Reach census
 # ROOT TRAINS (census owner, 2026-11-11): a PR census restores the NEWEST SAVED main cache, and in a
 # train of root PRs that cache lags the PR's base by one or more merges, so the import build pays every
 # root cone since that save (#665: 730 modules, 4 h 24 m; walks 20 min each). Neither a longer cap
-# (GitHub's hosted ceiling is 360) nor a split planted job (it pays the build again) fixes that. So a
+# (GitHub's hosted ceiling is 360) nor a split planted job (it pays the build again) fixes that; the
+# hand-over above does, for the modules of `Salt` (those of `SaltC1` are built here, minutes). And a
 # PR whose `gen` is byte-identical to main's rides the advisory road BY DESIGN (rule below), and a
 # cancelled run parses a finished clean walk in its No-verdict step.
 # WHEN A PULL REQUEST'S RUN IS ADVISORY (census owner's ruling, 2026-10-31): the pull-request trigger
@@ -85,21 +90,56 @@ on:
       - 'SaltC1/**/*.lean'
       - 'Salt.lean'
       - 'SaltC1.lean'
+  workflow_call:
+    inputs:
+      handed:
+        description: "the artifact of the calling run that holds its packed .lake/build"
+        type: string
+        required: true
 
 concurrency:
-  group: reach-census-${{ github.ref }}
+  # The two roads of one pull request have the same `github.ref`: in one group they would cancel each other.
+  group: reach-census-${{ inputs.handed && 'handed-' || '' }}${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
 
 jobs:
+  road:
+    name: which run walks
+    runs-on: ubuntu-latest
+    outputs:
+      walk: ${{ steps.road.outputs.walk }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2 # HEAD^1: on a pull_request, the base side of the merge ref
+      - name: Does the Lean workflow hand its build to a census of its own
+        id: road
+        env:
+          HANDED: ${{ inputs.handed }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" != pull_request ] || [ -n "$HANDED" ]; then echo "walk=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 scripts/lean_ci_paths_check.py --decide "$GITHUB_EVENT_NAME" > road.txt
+          if grep -qx 'run=true' road.txt; then
+            echo "walk=false" >> "$GITHUB_OUTPUT"
+            echo 'This pull request changes an input of the Lean build: its census is the job `reach census` of the run "Lean Action CI", on what that run builds. No walk here.' | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "walk=true" >> "$GITHUB_OUTPUT"
+          fi
+
   census:
+    needs: road
+    if: ${{ !cancelled() && needs.road.outputs.walk != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
       PLANT: Salt.HB.heathBrownDichotomy_of_N7
       FLR_REPORT_ONLY: 'false'
+      # the planted arm runs on a pull request, by either road, and on a dispatched Lean run that asked for the census
+      PLANTED_ARM: ${{ github.event_name == 'pull_request' || inputs.handed != '' }}
     steps:
       - name: Free runner disk space
         run: |
@@ -118,7 +158,34 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ steps.sha.outputs.sha }}
+      # The calling run's own build. A download or an archive that fails is said, and the job goes on from main's cache:
+      # slower, the same verdict (a re-run more than a day later meets this: the artifact is kept for one).
+      - name: Take the build that this run hands over
+        id: take
+        if: ${{ inputs.handed }}
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.handed }}
+          path: ${{ runner.temp }}/handed
+      - name: Unpack it
+        id: handed
+        if: ${{ inputs.handed }}
+        env:
+          TAKEN: ${{ steps.take.outcome }}
+        run: |
+          A="$RUNNER_TEMP/handed/salt-build.tar.zst"
+          if [ "$TAKEN" = success ] && tar -I zstd -xf "$A"; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            echo "the build of this run is unpacked"
+          else
+            rm -rf .lake/build
+            echo "::warning::no build was handed over (download: $TAKEN): this census starts from main's cache"
+          fi
+          find "$A" -delete || true
+          df -h /
       - name: Restore salt build cache (prefix, read only)
+        if: ${{ steps.handed.outputs.ok != 'true' }}
         uses: actions/cache/restore@v4
         with:
           path: .lake/build
@@ -160,13 +227,15 @@ jobs:
           else
             python3 scripts/o13_census.py gen --out O13Census.lean
           fi
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
+          if [ "$PLANTED_ARM" = true ]; then
             python3 scripts/o13_census.py gen --drop-by-design "$PLANT" --out O13Plant.lean
           fi
           python3 scripts/free_live_reach.py gen --out FreeLiveReach.lean
       # A scratch cannot build its own imports, so they are built first (cache hits after a green
       # main run; a stale cache rebuilds what changed).
       - name: Build the scratch's imports
+        env:
+          HANDED_OK: ${{ steps.handed.outputs.ok }}
         run: |
           mods=$(sed -n 's/^import //p' O13Census.lean FreeLiveReach.lean | sort -u | tr '\n' ' ')
           set -o pipefail
@@ -175,6 +244,11 @@ jobs:
           # (lake prints a line per module it BUILT; a silent replay prints nothing, so only builds are counted)
           echo "import build: $(grep -c ' Built ' import.log || true) modules built"
           grep -oE ' Built [A-Za-z0-9]+' import.log | sort | uniq -c || true
+          if [ "$HANDED_OK" = true ]; then
+            n=$(grep -cE ' Built Salt([. ]|$)' import.log || true)
+            echo "the build was handed over: $n module(s) of Salt built again (want 0)"
+            [ "$n" = 0 ] || echo "::warning::the build was handed over and $n module(s) of Salt were built again"
+          fi
       # The step writes its own exit line, which `parse` reads exactly as it reads the wrapper's.
       - name: Walk (clean)
         run: |
@@ -182,7 +256,7 @@ jobs:
           echo "o13-ci EXIT=$rc" >> census.log
           tail -3 census.log
       - name: Walk (planted, pull requests only)
-        if: ${{ github.event_name == 'pull_request' }}
+        if: ${{ env.PLANTED_ARM == 'true' }}
         run: |
           rc=0; lake env lean O13Plant.lean > plant.log 2>&1 || rc=$?
           echo "o13-ci EXIT=$rc" >> plant.log
@@ -226,7 +300,7 @@ jobs:
           elif [ "$rc" != 0 ]; then
             fail=1
           fi
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
+          if [ "$PLANTED_ARM" = true ]; then
             prc=0; python3 scripts/o13_census.py parse plant.log --manifest O13Plant.lean.json > plant.txt || prc=$?
             { echo '## Planted arm (red-first)'; echo; echo "parse rc=$prc, want 1 naming $PLANT"; echo;
               echo '```'; cat plant.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
