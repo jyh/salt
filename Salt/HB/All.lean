@@ -148,6 +148,7 @@ open Salt.Tactic in
   Salt.HB.cPairSum_bound_unconditional
   Salt.HB.EL_uncov_bound_unconditional
   Salt.HB.hb_l2c_master_unconditional
+  Salt.HB.glue_master
   Salt.HB.chi_log_le_level
   Salt.HB.chi_le_rpow_level
   Salt.HB.Gdens_le_four
@@ -239,7 +240,7 @@ open Salt.Tactic in
   Salt.HB.chiOne_prime_logWeighted_le Salt.HB.rankin_floor_le
   Salt.HB.two_mul_pretenseSum_le_at_window Salt.HB.hb_chiOne_kill_at_window
   Salt.HB.hb_logF_at_split_point
-  Salt.HB.chiReTB_abs_le_one Salt.HB.log_hbEulerProd Salt.HB.hbEulerProd_pos
+  Salt.HB.log_hbEulerProd Salt.HB.hbEulerProd_pos
   Salt.HB.hbLogF_eq_of_tendsto Salt.HB.tendsto_hbEulerProd_hbF
   Salt.HB.abs_neg_log_one_sub_sub_self_le Salt.HB.hbEulerLog_sub_primeSum_termwise
   Salt.HB.sum_two_div_sq_windowPrimes_le Salt.HB.ppDefect_nonneg
@@ -274,7 +275,7 @@ open Salt.Tactic in
   Salt.HB.hb_hrear Salt.HB.hb_L2_at_split_point_concrete
   Salt.HB.chiRe_eq_one_or_neg_one_or_zero Salt.HB.chiRe_eq_zero_iff_map_eq_zero
   Salt.HB.chiRe_eq_zero_iff_not_coprime Salt.HB.chiRe_prime_eq_zero_iff_dvd
-  Salt.HB.hb_hchi01 Salt.HB.hb_hchi0
+  Salt.HB.hb_hchi01
   Salt.HB.hbL1_eq Salt.HB.prod_one_sub_chiRe_div_Pz_pos Salt.HB.hbL1_pos
   Salt.HB.Pz_eq_union_windowPrimes Salt.HB.Pz_disjoint_windowPrimes
   Salt.HB.hbEulerProdBelow_split Salt.HB.tendsto_hbEulerProdBelow_hbL1
@@ -633,7 +634,6 @@ open Salt.Tactic
 #audit_axioms Salt.HB.sinv_ball
 #audit_axioms Salt.HB.hb_zero_data
 #audit_axioms Salt.HB.hb_L1_lower_at_hb_point
-#audit_axioms Salt.HB.neg_re_logDeriv_LFunction_ge
 #audit_axioms Salt.HB.neg_re_logDeriv_differenced_mult_ge
 #audit_axioms Salt.HB.hb_L1_upper_at_hb_point
 #audit_axioms Salt.HB.pretenseSum_at_hb_point

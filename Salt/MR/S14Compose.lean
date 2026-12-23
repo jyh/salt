@@ -23,7 +23,7 @@ frontier, plus the target statement (§5) written down and named.
 ## ⟦THE COMPOSE LEDGER⟧ — the instantiation table as designed, and its fate
 
 The maestro's table (dispatch of 2026-07-30) instantiated the twin
-(`S12FuseCompose.lean:508`) as follows; the right column is the state at the STOP.
+(`S12FuseCompose.lean:483`) as follows; the right column is the state at the STOP.
 
 | slot | choice | source | fate |
 |---|---|---|---|
@@ -154,7 +154,7 @@ theorem s14_loglogX_ge_of_socket {R : ChowlaRegime} {M H L q j A s : ℕ}
 `GRowsZeroGate'''.p2` at the decay pool is `138240·(1/𝒫₁ + 1/𝒫₂) ≤ ¼·(log X_d)^{−θ₂₉₃}`.
 Dropping the (positive) `𝒫₂` summand and taking logs turns it into ONE linear inequality —
 an UPPER cap on `loglog X_d`, with the pool's exponent as the coefficient and `log 𝒫₁ =
-Adoor M · log 2` (`S13BandBase.s13_band_log_calP_one`) on the right.  No constant of the
+Adoor M · log 2` (`S11Hoist.s11_log_calP_door_one`) on the right.  No constant of the
 compose survives the step: `Cp` never enters `p2`. -/
 
 /-- **⟦THE `p²` CAP, IN LOGS⟧** (`s14_p2_in_logs`) —
@@ -192,7 +192,7 @@ theorem s14_p2_in_logs {M Xd : ℕ} {Cp : ℝ} (hX1 : (1 : ℝ) < Real.log ((Xd 
       ≤ ((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ) := by linarith
   have hlog := Real.log_le_log (by positivity) hkey
   rw [Real.log_mul (by norm_num) (Real.exp_pos _).ne', Real.log_exp,
-    s13_band_log_calP_one M] at hlog
+    s11_log_calP_door_one M] at hlog
   linarith
 
 /-! ## §3 — ⟦THE KILL⟧
@@ -221,7 +221,7 @@ theorem s14_exp50_ge : (10 : ℝ) ^ 21 ≤ Real.exp 50 := by
 `loglogFloor50` floor, `GRowsZeroGate''' M X_d Cp (decayPool X_d)` is FALSE at every socket
 base, for every `M` and every `Cp`.
 
-This is the compose road's ⟦B1'-3⟧ binder (`S12FuseCompose.lean:538`), refuted.  Nothing
+This is the compose road's ⟦B1'-3⟧ binder (`S12FuseCompose.lean:513`), refuted.  Nothing
 opaque enters: the `p²` slot carries only numerals and `𝒫₁`. -/
 theorem s14_gRows_kill {R : ChowlaRegime} {M H L q j A s : ℕ} {Cp : ℝ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hb : SocketBase R M H L q j A s)

@@ -194,7 +194,7 @@ Meissel–Mertens numeral `RbdSupply.mertensM_le_two_thirds`. -/
 /-- `renormaliseConst ≤ e¹⁷`: the exit constant `28·(1 + 2(log 4 + 36))·e⁸`
 (`Renormalise.renormaliseConst`) has coefficient `≤ 2123` once `log 4 ≤ 1.4`
 (`Real.log_two_lt_d9`), and `2123 ≤ e⁹` (`Salt.Tactic.le_exp_nat_of_le_pow`), so the whole is
-`≤ e⁹·e⁸`. Read once in this file; no consumer outside it. -/
+`≤ e⁹·e⁸`. Read once in this file, and outside it. -/
 theorem renormaliseConst_le_exp17 : renormaliseConst ≤ Real.exp 17 := by
   have hlog4 : Real.log 4 ≤ 1.4 := by
     have h : Real.log 4 = 2 * Real.log 2 := by

@@ -558,7 +558,7 @@ stopped *before* the `1/‖ρ‖ ≤ 1/a` collapse:
 
     ‖∑_{ρ∈Z} m_ρ·y^ρ/ρ‖ ≤ y^β · ∑_{ρ∈Z} m_ρ/‖ρ‖.
 
-Keeping the harmonic weight is what lets A3's batching (`efMultTotal_harmonic_box_le`) price the
+Keeping the harmonic weight is what lets A3's batching (`efMultHarmonic_box_le`) price the
 sum at `log(qT)·log T` grade rather than at the left-edge-divided count `T·log(qT)/a` — the
 difference between a `T`-sized and a `log T`-sized prefactor in the Range-B tail. No hypothesis
 on `ρ ≠ 0` is needed: at `ρ = 0` both sides' terms are `0`. -/

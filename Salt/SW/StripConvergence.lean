@@ -22,7 +22,7 @@ Everything is stated *parametrically* in a bound `M` on the partial character su
 
 The heart is the summation-by-parts identity
 `∑_{n=1}^{N} χ(n) n^{-s} = N^{-s}·(∑_{k≤N} χ(k)) + ∑_{i<N} growthTerm χ s i`
-(`partial_eq`, `growthTerm` from `Salt/SW/Growth.lean`). As `N → ∞`:
+(`partial_summation` below; `growthTerm` from `Salt/SW/Growth.lean`). As `N → ∞`:
 
 * the boundary term `N^{-s}·(∑_{k≤N} χ(k))` tends to `0` (its norm is `≤ M·N^{-Re s}`);
 * the growth-series partial sums tend to `∑' i, growthTerm χ s i`, which equals `LFunction χ s`

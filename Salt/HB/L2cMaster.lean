@@ -99,12 +99,6 @@ The `E_R` decomposition is *complete* (no residual): `E_R_split` peels the squar
 and `singleBlock_cover` (below) covers the single-block class by `T2' ∪ T3' ∪ Tsw' ∪ w-junk`.
 -/
 
-/-- On a window element, `(n+2)₋ ∣ (n+2)`. -/
-lemma master_nMinus_np2_dvd (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x n : ℕ}
-    (hn : n ∈ l2cWindow χ z x) : nMinus χ (n + 2) ∣ (n + 2) :=
-  ⟨nPlus χ (n + 2), by
-    rw [mul_comm]; exact eq_nPlus_mul_nMinus χ hsq (by omega) (l2cWindow_np2_coprime_q χ hn)⟩
-
 /-- A junk block on `(n+2)₋` puts `n` into `wJunkSet`. -/
 lemma master_mem_wJunkSet (χ : DirichletCharacter ℂ q) {z x n : ℕ}
     (hn : n ∈ l2cWindow χ z x) {p e : ℕ} (hp : p.Prime) (hpZ : p ≤ Zz z) (he : 2 ≤ e)
@@ -122,7 +116,7 @@ lemma master_not_junkBlock (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z
   rintro ⟨p, e, hp, hpZ, he, heq, hgt⟩
   refine hnw (master_mem_wJunkSet χ hn hp hpZ he ?_ ?_)
   · rw [← heq]; exact hgt
-  · rw [← heq]; exact master_nMinus_np2_dvd χ hsq hn
+  · rw [← heq]; exact ert2_w_dvd χ hsq hn
 
 open Classical in
 /-- **The single-block cover** (`ER_prime_cover`'s second summand).  Every single-block
@@ -206,7 +200,7 @@ lemma E_R_cover (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : ℕ} (
   rw [E_R_split χ z x, ER_prime_cover χ hsq z x]
   linarith [singleBlock_cover χ hsq (z := z) (x := x) hx2]
 
-/-! ## §3 (R7b, E_L odd side) — the six-slice cover and the isolated residual
+/-! ## §3 (R7b, E_L odd side) — the six-slice cover, its residual (`EL_uncov_bound_unconditional`)
 
 The odd left family `E_L^{odd}` is covered by the six landed slices (`T1`, `T2`, `T3F`,
 `Tsw`, `(c)`-junk, corners) *up to a precise residual* `L2cELuncov` — the odd window
@@ -360,7 +354,7 @@ open Classical in
     Over the honest window `W = l2cWindow χ z x`, under the frozen hypothesis packet, the
     twin-sum gap obeys the `J1 + J2 + junk` bound with the absolute constant `L2cCmain`.
 
-    Conditional on two named residuals:
+    Conditional on two named residuals (`hb_l2c_master_unconditional`, since, asks for neither):
     * `hcount` — the `ER_Tsw'` count residual (engine-blocked at `(log z)²`; see
       `L2cERTsw`'s NOTES), fixed at the ledger constant `524288`;
     * `hEL_uncov` — the `E_L` odd-cover residual `L2cELuncov` (the two freeze gaps, the

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 -/
 import Salt.HB.L2cER
+import Salt.HB.L2cELT2
 
 /-!
 # HB-L2c — the `E_R` T3′ family budget (node HB-L2c-M-T3, the mirror campaign)
@@ -56,8 +57,7 @@ variable {q : ℕ}
     `Zz`-sift (their base prime is inside the sieve) and are owned by the junk row
     `ER_wJunk_bound`, not the `J2` budget.  Family-prefixed local predicate (the
     single-writer law extends to names; W3 reconciles via iff-lemmas). -/
-def ERT3'JunkBlock (z w : ℕ) : Prop :=
-  ∃ p e : ℕ, p.Prime ∧ p ≤ Zz z ∧ 2 ≤ e ∧ w = p ^ e ∧ (z : ℝ) ^ ((1 : ℝ) / 4) < (w : ℝ)
+abbrev ERT3'JunkBlock (z w : ℕ) : Prop := T2JunkBlock z w
 
 /-- **The `E_R` T3′ family predicate** (freeze §S4, roles swapped; L2cER §5 NOTES):
     `n` prime, the shifted partner `n+2` single-block with prime all-plus part

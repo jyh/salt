@@ -238,7 +238,7 @@ Reality alone (piece 2) does not produce a `√q`; it produces `τ.re`.  The `�
 here rather than at assembly time, because "the sign is free" is true and has been quoted in
 a way that can hide WHERE the magnitude comes from. -/
 
-/-- Evenness moves through the sign map: `signOf χ (−u) = signOf χ u`. -/
+/-- Evenness moves through the sign map: `e4a_signOf χ (−u) = e4a_signOf χ u`. -/
 theorem e4a_signOf_neg {q : ℕ} [NeZero q] (χ : DirichletCharacter ℝ q) (heven : χ (-1) = 1)
     (u : (ZMod q)ˣ) :
     E4aChiBridge.e4a_signOf χ (u * (-1)) = E4aChiBridge.e4a_signOf χ u := by

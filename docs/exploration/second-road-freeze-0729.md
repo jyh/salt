@@ -221,7 +221,7 @@ growth law is a `loglog` where the divisor tail forces a `log`.
 **⟦THE CONSEQUENCE⟧ ⟦gate 8⟧ stands at
 `arcDen 12 H < calP (Adoor M) (3072M) 1`. The door-anchor ask goes back
 to JYH: REF-SAND's 2^34 minimum / 2^36 for ≥2× headroom at the landed
-tower exponent 5 (the Ah route of Eq26Compose:874 remains the
+tower exponent 5 (the Ah route of Eq26Compose:863 remains the
 unpriced structural alternative).** No statement of §1–§4 moved; the
 gate re-cut D-6 authorised was not taken.
 

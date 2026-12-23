@@ -445,8 +445,8 @@ lemma shiu_moment_reduce (Y₁ M : ℕ) :
 
 /-- **`shiu_moment_sq` — the exit stone (S8/MR-CORE node P2).**
 `Σ_{Y ≤ n ≤ 2Y} g(n)² ≤ C · Y` for the block-divisor `g = blockDiv Y₁`, with an
-**absolute** constant `C = 2·exp 14` (independent of the block scale `Y₁` and the
-length `Y`).  This is MR eq (18) / Shiu's bound for the block-divisor function.
+**absolute** constant `C > 0` (the proof takes `C = 2·exp 14`, independent of the block scale `Y₁`
+and the length `Y`).  This is MR eq (18) / Shiu's bound for the block-divisor function.
 Feeds wave-3/4 A2's Lemma-13 moment (with the admitted `C^ℓ` slop). -/
 theorem shiu_moment_sq :
     ∃ C : ℝ, 0 < C ∧ ∀ (Y₁ Y : ℕ), 1 ≤ Y₁ →

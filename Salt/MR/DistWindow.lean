@@ -380,9 +380,9 @@ T-1 chain UNCONDITIONAL above an explicit `A`-dependent threshold
 
 /-- **HUPPER (analytic core) — threshold + structural log bounds (`upper_tail_analytic`).**
 The pure real-analysis half of `upper_tail_le`, split off for the heartbeat budget:
-above `X₀ = exp(s₀²)` (the explicit √-device threshold), for `2 ≤ y ≤ (log X)^A`, it
-produces `(log X)^A ≤ X`, `20·C₀ + 20 ≤ log X`, `X/y ≥ 4`, and the two structural log
-bounds `log ⌊X⌋₊ , log(⌊X/y⌋₊ − 1) ≥ (1/2)·log X` (the `log y = o(log X)` gain). -/
+there is `X₀ ≥ e` (the proof takes `X₀ = exp(s₀²)` via the √-device) above which, for
+`2 ≤ y ≤ (log X)^A`, it produces `(log X)^A ≤ X`, `20·C₀ + 20 ≤ log X`, `X/y ≥ 4`, and the two
+structural log bounds `log ⌊X⌋₊ , log(⌊X/y⌋₊ − 1) ≥ (1/2)·log X` (the `log y = o(log X)` gain). -/
 private lemma upper_tail_analytic {A C₀ : ℝ} (hA : 0 < A) (hC₀ : 0 ≤ C₀) :
     ∃ X₀ : ℝ, Real.exp 1 ≤ X₀ ∧ ∀ (X y : ℝ), X₀ ≤ X → 2 ≤ y → y ≤ (Real.log X) ^ A →
       (Real.log X) ^ A ≤ X ∧
@@ -479,8 +479,8 @@ private lemma upper_tail_analytic {A C₀ : ℝ} (hA : 0 < A) (hC₀ : 0 ≤ C�
   exact ⟨hII, hlogX_C, hr4, hlogN_half, hlogmm_half⟩
 
 /-- **HUPPER — the upper prime tail `o(1)` bound (`upper_tail_le`).**  For `y ≤ (log X)^A`,
-the upper prime tail `Σ_{X/y ≤ p ≤ X} 1/p` is at most `1` once `X` exceeds an explicit
-`A`-dependent threshold `X₀`.  (It also carries `(log X)^A ≤ X`, the `⌊y⌋₊ ≤ ⌊X⌋₊`
+the upper prime tail `Σ_{X/y ≤ p ≤ X} 1/p` is at most `1` once `X` exceeds an
+`A`-dependent threshold `X₀ ≥ e`.  (It also carries `(log X)^A ≤ X`, the `⌊y⌋₊ ≤ ⌊X⌋₊`
 feeder for the assembled chain.)  This is the genuine two-sided-`mertens_second_sharp`
 residual that `out_of_window_mass_le` isolated in `hupper`.
 
@@ -586,7 +586,7 @@ theorem upper_tail_le {A : ℝ} (hA : 0 < A) :
 
 /-- **HUPPER discharged — the UNCONDITIONAL W-vanishing floor (`dist_split_A4_N2_final`).**
 The assembled T-1 chain with the last residual hypothesis `hupper` DISCHARGED (via
-`upper_tail_le`): above an explicit `A`-dependent threshold `X₀ ≥ e`, for `2 ≤ y ≤ (log X)^A`
+`upper_tail_le`): above an `A`-dependent threshold `X₀ ≥ e`, for `2 ≤ y ≤ (log X)^A`
 and the branch `f`-floor at the shifted frequency `t+t₀` (hypothesis `hfloor`, from H3's
 branch-a/b), the frozen N2 floor holds with NO `W` and NO named tail hypothesis:
 

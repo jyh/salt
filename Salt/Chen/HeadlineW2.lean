@@ -177,28 +177,19 @@ theorem opf_Q_le : opQ ≤ opW' ^ opW' := by
 
 /-! ### Part 3 — the sifting moduli `P`, `P⋆` (squarefree, supports, coprimality) -/
 
-/-- A finite product of distinct primes is squarefree (local copy of the landed
-`Salt.M5Assembly.prod_primes_squarefree` pattern — that one lives on the Brun track). -/
-theorem opf_prod_primes_squarefree {s : Finset ℕ} (hs : ∀ p ∈ s, p.Prime) :
-    Squarefree (∏ p ∈ s, p) :=
-  Finset.squarefree_prod_of_pairwise_isCoprime
-    (fun p hp q hq hpq => Nat.coprime_iff_isRelPrime.mp
-      ((Nat.coprime_primes (hs p hp) (hs q hq)).mpr hpq))
-    (fun p hp => (hs p hp).squarefree)
-
 /-- **Deliverable 6a**: `opP x` is squarefree. -/
 theorem opf_P_sq : ∀ x, Squarefree (opP x) := by
   intro x
   have h : opP x = ∏ p ∈ (Finset.Ico opW' (opZ x)).filter Nat.Prime, p := rfl
   rw [h]
-  exact opf_prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2
+  exact Salt.Maynard.prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2
 
 /-- **Deliverable 6b**: `opPs x` is squarefree. -/
 theorem opf_Ps_sq : ∀ x, Squarefree (opPs x) := by
   intro x
   have h : opPs x = ∏ p ∈ (Finset.Ico opW' (opY x)).filter Nat.Prime, p := rfl
   rw [h]
-  exact opf_prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2
+  exact Salt.Maynard.prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2
 
 /-- **Deliverable 7a**: the prime support of `opP x` is the prime window `[opW', opZ x)`. -/
 theorem opf_P_primeFactors :
@@ -672,38 +663,17 @@ theorem a12_pow27_le_exp (n : ℕ) : ((27 : ℝ) / 10) ^ n ≤ Real.exp n := by
 
 /-! ### Part 1 — the frozen-point ε/Q constants -/
 
-/-- `0 < ε` at `opEps`, by `norm_num` — fragment A1A2's mirror of `opf_eps_pos` (Part 1 keeps
-its own copies of the ε rows). Read by `Goldbach/Omega`. -/
-theorem a12_eps_pos : (0 : ℝ) < opEps := by simp only [opEps]; norm_num
-
 /-- `ε ≤ 1/1000` at `opEps`, by `norm_num` (`opf_eps1000`'s mirror). The `stepHypWPC_sharpB`
 input in `Goldbach/Op`; also read by `Asm5`, `Asm6`, `Omega`. -/
 theorem a12_eps_le_1000 : opEps ≤ 1 / 1000 := by simp only [opEps]; norm_num
 
 /-- `ε < 1/249` at `opEps`, by `norm_num` (`opf_eps49`'s mirror). Read by `Goldbach/Op` (beside
-`a12_hw0`), `Asm6`, `Omega`. -/
+`opf_w0R3`), `Asm6`, `Omega`. -/
 theorem a12_eps_lt_249 : opEps < 1 / 249 := by simp only [opEps]; norm_num
-
-/-- `3 ≤ w0R opEps`: `log(1+ε) ≤ ε ≤ 20` gives `40/log(1+ε) ≥ 2`, so `w0R ≥ e² ≥ 3`.
-(Margin: at ε = 2·10⁻⁸ the true value is `≈ exp(2·10⁹)`.) -/
-theorem a12_hw0 : (3 : ℝ) ≤ w0R opEps := by
-  have hεpos := a12_eps_pos
-  have hlogpos : 0 < Real.log (1 + opEps) := Real.log_pos (by linarith)
-  have hlogle : Real.log (1 + opEps) ≤ opEps := by
-    have h := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 1 + opEps by linarith)
-    linarith
-  have hεle := a12_eps_le_1000
-  have h2 : (2 : ℝ) ≤ 40 / Real.log (1 + opEps) := by
-    rw [le_div_iff₀ hlogpos]
-    linarith
-  have h3 : (3 : ℝ) ≤ Real.exp 2 := by linarith only [Real.add_one_le_exp (2 : ℝ)]
-  calc (3 : ℝ) ≤ Real.exp 2 := h3
-    _ ≤ Real.exp (40 / Real.log (1 + opEps)) := Real.exp_le_exp.mpr h2
-    _ = w0R opEps := by rw [w0R]
 
 /-- `1 ≤ log(w0R opEps) = 40/log(1+ε)` (margin: the true value is `≈ 2·10⁹`). -/
 theorem a12_logw0_ge_one : (1 : ℝ) ≤ Real.log (w0R opEps) := by
-  have hεpos := a12_eps_pos
+  have hεpos := opf_eps_pos
   have hlogpos : 0 < Real.log (1 + opEps) := Real.log_pos (by linarith)
   have hlogle : Real.log (1 + opEps) ≤ opEps := by
     have h := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 1 + opEps by linarith)
@@ -716,7 +686,7 @@ theorem a12_logw0_ge_one : (1 : ℝ) ≤ Real.log (w0R opEps) := by
 
 /-- `2 ≤ opQ`: `2` is a prime below `w0N opEps ≥ 3`, so it divides the positive `Qval`. -/
 theorem a12_Q2 : 2 ≤ opQ := by
-  have h3 : (3 : ℝ) ≤ (w0N opEps : ℝ) := le_trans a12_hw0 (w0R_le_w0N opEps)
+  have h3 : (3 : ℝ) ≤ (w0N opEps : ℝ) := le_trans opf_w0R3 (w0R_le_w0N opEps)
   have h3N : 3 ≤ w0N opEps := by exact_mod_cast h3
   have hmem : 2 ∈ (Finset.range (w0N opEps)).filter Nat.Prime :=
     Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), Nat.prime_two⟩
@@ -1185,14 +1155,14 @@ term is `≤ 12·L³` (`ω(Q) ≤ Q ≤ L` by `a12_omega_le`, `log(QD) ≤ 2L`, 
 `(1 + ε)·log z ≤ 2L`, `log w₀ ≥ 1` by `a12_logw0_ge_one`); and `24·L¹³ ≤ x` from
 `a12_logpow_le_rpow 13 (1/2)` with `24 ≤ √x` at `log x ≥ 200`. The `hcl` slot of `Goldbach/Op`
 and `Asm6`. -/
-theorem a12_close : ∀ C : ℝ, 0 ≤ C → ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →
+theorem a12_close : ∀ C : ℝ, ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →
     (opQ : ℝ) ≤ Real.log x →
     C * (x : ℝ) / (Real.log x) ^ (11 : ℝ) + C * (x : ℝ) / (Real.log x) ^ (11 : ℝ)
         + 2 * Real.log x
             * ((opQ.primeFactors.card : ℝ) + Real.log ((opQ : ℝ) * (opD x)) / Real.log 3)
             * ((1 + opEps) * Real.log ((opZ x : ℕ) : ℝ) / Real.log (w0R opEps))
       ≤ (x : ℝ) / (Real.log x) ^ 10 := by
-  intro C hC
+  intro C
   obtain ⟨x₂, h₂⟩ := a12_log_ge (max 200 (4 * C))
   obtain ⟨x₃, h₃⟩ := a12_logpow_le_rpow 13 (1 / 2) (by norm_num) (by norm_num)
   refine ⟨max x₂ x₃, ?_⟩
@@ -1287,7 +1257,7 @@ theorem a12_close : ∀ C : ℝ, 0 ≤ C → ∃ x₁ : ℕ, ∀ x : ℕ, x₁ �
       linarith
     · exact Real.log_le_log (by exact_mod_cast hposz) hzleR
   have hznn : (0 : ℝ) ≤ Real.log ((opZ x : ℕ) : ℝ) := Real.log_natCast_nonneg _
-  have h1eps_nn : (0 : ℝ) ≤ 1 + opEps := by linarith [a12_eps_pos]
+  have h1eps_nn : (0 : ℝ) ≤ 1 + opEps := by linarith [opf_eps_pos]
   have h1eps2 : (1 : ℝ) + opEps ≤ 2 := by linarith [a12_eps_le_1000]
   have hnumnn : 0 ≤ (1 + opEps) * Real.log ((opZ x : ℕ) : ℝ) := mul_nonneg h1eps_nn hznn
   have hf3 : (1 + opEps) * Real.log ((opZ x : ℕ) : ℝ) / Real.log (w0R opEps)
@@ -1411,7 +1381,7 @@ the sum is `≤ 4L` (`a12_primeInv_le`), `log(Q·(D + y)) ≤ 3L`, so the third 
 and `128·L¹⁴ ≤ x` from `a12_logpow_le_rpow 14 (1/2)` with `128 ≤ (27/10)⁵ ≤ e¹⁰⁰ ≤ √x`
 (`a12_pow27_le_exp`) at `log x ≥ 200`; the `C` terms as in `a12_close`. The `hcl` slot of
 `Goldbach/Omega`. -/
-theorem a12_close2 : ∀ C : ℝ, 0 ≤ C → ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →
+theorem a12_close2 : ∀ C : ℝ, ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →
     (opQ : ℝ) ≤ Real.log x →
     C * (x : ℝ) / (Real.log x) ^ (11 : ℝ) + C * (x : ℝ) / (Real.log x) ^ (11 : ℝ)
         + 2 * Real.log x
@@ -1420,7 +1390,7 @@ theorem a12_close2 : ∀ C : ℝ, 0 ≤ C → ∃ x₁ : ℕ, ∀ x : ℕ, x₁ 
             * ((1 + opEps) * Real.log ((opZ x : ℕ) : ℝ) / Real.log (w0R opEps))
             * (∑ p ∈ (Finset.Icc (opZ x) (opY x)).filter Nat.Prime, 1 / ((p : ℝ) - 1))
       ≤ (x : ℝ) / (Real.log x) ^ 10 := by
-  intro C hC
+  intro C
   obtain ⟨x₂, h₂⟩ := a12_log_ge (max 200 (4 * C))
   obtain ⟨x₃, h₃⟩ := a12_logpow_le_rpow 14 (1 / 2) (by norm_num) (by norm_num)
   refine ⟨max x₂ x₃, ?_⟩
@@ -1529,7 +1499,7 @@ theorem a12_close2 : ∀ C : ℝ, 0 ≤ C → ∃ x₁ : ℕ, ∀ x : ℕ, x₁ 
       linarith
     · exact Real.log_le_log (by exact_mod_cast hposz) hzleR
   have hznn : (0 : ℝ) ≤ Real.log ((opZ x : ℕ) : ℝ) := Real.log_natCast_nonneg _
-  have h1eps_nn : (0 : ℝ) ≤ 1 + opEps := by linarith [a12_eps_pos]
+  have h1eps_nn : (0 : ℝ) ≤ 1 + opEps := by linarith [opf_eps_pos]
   have h1eps2 : (1 : ℝ) + opEps ≤ 2 := by linarith [a12_eps_le_1000]
   have hnumnn : 0 ≤ (1 + opEps) * Real.log ((opZ x : ℕ) : ℝ) := mul_nonneg h1eps_nn hznn
   have hf3 : (1 + opEps) * Real.log ((opZ x : ℕ) : ℝ) / Real.log (w0R opEps)
@@ -1689,14 +1659,14 @@ theorem a12_hA1_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ, ∀ x :
     ≤ A1primeSumW opQ opA x (opP x) := by
   obtain ⟨B, C, hB, hC, hbvfun⟩ := (a12_hBV_A1_of_SW hSWall)
   obtain ⟨x₂, hlev⟩ := a12_level B hB
-  obtain ⟨x₃, hcl⟩ := a12_close C hC
+  obtain ⟨x₃, hcl⟩ := a12_close C
   refine ⟨max (max x₂ x₃) 4, ?_⟩
   intro x hx hP hPodd hPz hPlow hQP hQma hz3 hzD hD1 hStop hwz hQ2 hQlog
   have hx4 : 4 ≤ x := by omega
   have hrow1 := hlev x (by omega) hQlog
   have hrow2 := hcl x (by omega) hQlog
-  have hε : (0 : ℝ) < opEps := a12_eps_pos
-  have hw0 : (3 : ℝ) ≤ w0R opEps := a12_hw0
+  have hε : (0 : ℝ) < opEps := opf_eps_pos
+  have hw0 : (3 : ℝ) ≤ w0R opEps := opf_w0R3
   have hQm1 : 1 ≤ opQ := by omega
   have hQlevR : (1 : ℝ) ≤ (opQ : ℝ) := by exact_mod_cast hQm1
   have hz2 : 2 ≤ opZ x := by omega
@@ -1763,7 +1733,7 @@ theorem a12_hA2_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ, ∀ x :
         + (x : ℝ) / (Real.log x) ^ 10 := by
   obtain ⟨B, C, hB, hC, hbvfun⟩ := (a12_hBV_A2_of_SW hSWall)
   obtain ⟨x₂, hlev⟩ := a12_level2 B hB
-  obtain ⟨x₃, hcl⟩ := a12_close2 C hC
+  obtain ⟨x₃, hcl⟩ := a12_close2 C
   obtain ⟨x₄, hcd2⟩ := a12_cdiv2
   obtain ⟨x₅, hcds⟩ := a12_cdivStop
   refine ⟨max (max (max x₂ x₃) (max x₄ x₅)) 4, ?_⟩
@@ -1774,8 +1744,8 @@ theorem a12_hA2_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ, ∀ x :
   have hrow2 := hcl x (by omega) hQlog
   have hD2 := hcd2 x (by omega)
   have hStopP := hcds x (by omega)
-  have hε : (0 : ℝ) < opEps := a12_eps_pos
-  have hw0 : (3 : ℝ) ≤ w0R opEps := a12_hw0
+  have hε : (0 : ℝ) < opEps := opf_eps_pos
+  have hw0 : (3 : ℝ) ≤ w0R opEps := opf_w0R3
   have hQm1 : 1 ≤ opQ := by omega
   have hQlevR : (1 : ℝ) ≤ (opQ : ℝ) := by exact_mod_cast hQm1
   classical

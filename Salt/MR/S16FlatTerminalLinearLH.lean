@@ -13,26 +13,26 @@ import Salt.MR.RegimeScaleReads
 /-!
 # THE FLAT-LINEAR LANE AT THE INFLATED SOCKET — the two riders, re-quantified
 
-⟦WHAT THIS FILE SETTLES⟧  `S16FlatTerminalLinear` carries the flat-linear lane's two open
+⟦WHAT THIS FILE SETTLES⟧  `S16FlatTerminalLinear` carries the flat-linear lane's two
 riders — the band-lane `C` rider `S16BandLaneCBoundedL` and the crossing bound
 `S15CrossingBound_L_gk` — both quantified over the LANDED linear socket `SocketBaseL`.  The
 `h`-lane's hops need the same two riders quantified over the INFLATED socket
 `HDoorSupply.SocketBaseLH h`, whose arc denominator is `h · arcDen 12 H`.  This file states
 them and pins each to its landed twin at `h = 1`.
 
-⛔ **NEITHER DEF IS A THEOREM AND NEITHER GAINS A PRODUCER HERE.**  `S16BandLaneCBoundedL`
-has **no producer anywhere in the corpus** at `h = 1` (34 binder sites across 9 modules, zero
-discharges); re-quantifying it at `SocketBaseLH h` re-states an open rider, it does not open a
-new one.  `S15CrossingBound_LH_gk` is H2c's target.  The `h`-lane's conditionality is therefore
-**exactly** the `h = 1` lane's conditionality, on the same two objects.
+⛔ **NEITHER DEF IS DISCHARGED IN THIS FILE.**  When it was written the band-lane rider was open at
+`h = 1` too (34 binder sites across 9 modules, zero discharges); it is a theorem since 2026-12-21,
+at `h = 1` (`s16BandLaneCBoundedL_holds`) and at every `h` (`s16BandLaneCBoundedLH_holds`), both in
+`BandRiderBoundedL`.  `S15CrossingBound_LH_gk` is H2c's target.  The `h`-lane's conditionality is
+**exactly** the `h = 1` lane's conditionality, and since that date on the crossing bound alone.
 
-⭐ **THE DIRECTION THAT HOLDS IS THE ONE THAT IS USELESS HERE.**
-`socketBaseLH_of_socketBaseL` gives `SocketBaseL → SocketBaseLH h`, so an `LH` rider — whose
-socket sits in HYPOTHESIS position under a `∀` — is a **STRONGER** Prop than its landed twin:
-`S16BandLaneCBoundedLH h K → S16BandLaneCBoundedL K` is the implication that would follow, and
-the converse, which is the one a consumer at `h ≥ 2` would want, is **NOT** claimed and is
-false in general at `h ≥ 2`.  Only the `h = 1` twin laws below are stated, and they are stated
-as theorems rather than left as docstring claims.
+⭐ **NO TRANSFER BETWEEN THE TWO BAND-LANE RIDERS IS CLAIMED AT `h ≥ 2`.**
+`socketBaseLH_of_socketBaseL` gives `SocketBaseL → SocketBaseLH h`, and each rider reads its
+socket twice, in its gate hypothesis and in its conclusion, so that inclusion alone carries
+neither rider to the other.  None is needed: `s16BandLaneCBoundedLH_holds` proves the inflated
+rider at every `h` from the chain itself.  (Until 2026-12-21 this paragraph called the implication
+from the landed rider to the inflated one false in general at `h ≥ 2`; both sides are theorems.)
+Only the `h = 1` twin laws below are stated, as theorems rather than docstring claims.
 
 ⟦IMPORT DIRECTION⟧  This file does **not** import `Salt.MR.HSeamCheck`.  `HSeamCheck` is a leaf
 (`All.lean` is its only importer) and it hosts the integration acceptance for this lane, so the
@@ -80,8 +80,8 @@ open Salt.Entropy.Chowla
 `log Cband ≤ 40` cap, the `C'` bound, the band base `DoorBandBase_L_gk` and the `t0BandB`
 conclusion — is byte-identical to the landed rider.
 
-The landed rider has no producer in the corpus; this one re-quantifies that same open rider at
-the inflated socket.  `s16BandLaneCBoundedLH_one_iff` pins it. -/
+Both riders are theorems since 2026-12-21 (`BandRiderBoundedL`); this file re-quantifies the landed
+one at the inflated socket.  `s16BandLaneCBoundedLH_one_iff` pins it. -/
 def S16BandLaneCBoundedLH (h K : ℕ) : Prop :=
   ∃ (x₀ : ℕ) (Cband : ℝ), 0 < Cband ∧ Real.log Cband ≤ 40 ∧ ∀ (M : ℕ), 1 ≤ M →
     ∃ C' : ℝ, 0 < C' ∧
@@ -649,20 +649,20 @@ below for exactly this reason. -/
 
 /-! ### `s13_winFit_h_of_halfWindow_gen` AT `log h ≤ 7` — RETIRED INTO ITS CAP-9 TWIN
 
-⟦XY debt lane, family 48 (2026-10-10)⟧
-`s13_winFit_h_of_halfWindow_gen {h : ℕ} (hh : 0 < h) (hh7 : Real.log (h : ℝ) ≤ 7) {R : ChowlaRegime}
-{jr ρ : ℝ} (hfl : loglogFloor50 ≤ R.Hlo) (hhalf : (7 / 10 : ℝ) * jr + 3 * Real.log (1 / ρ) ≤
-Real.log (R.Hlo : ℝ) / 2) : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → (7 / 10 : ℝ) * jr + 3 * (Real.log 9 +
-84 * Real.log (Real.log (H : ℝ)) + 2 * Real.log (strataResidualH h H) - Real.log ρ) + 7 * Real.log
-(h : ℝ) ≤ Real.log (H : ℝ)` stood here.  It is `s13_winFit_h_of_halfWindow_gen_b9` (in the
-⟦β W1 E3⟧ section below) with the hypothesis strengthened: the two statements differ in that ONE
-binder, `log h ≤ 7` against `log h ≤ 9`, and are token-identical elsewhere, so the twin implies it
-by `linarith` — kernel-checked from the retired statement's own bytes before the removal was
-committed.  The twin's body is this page's with the literal cap in `hSle` moved `+ 7 ↦ + 9` and the
-closing `nlinarith`'s `hh7` to `hh9`.  At this retirement the page had NO call site.  When the lane
-opened (main `93d7f312`, 2026-09-25) it had one caller, `s13_smallGradeFits_of_halfWindow_L_gk_h` of
-this file, which family 47 (2026-10-09) retired into its twin, noted where it stood below; that twin
-calls this page's twin.  This retirement leaves no name without a caller.
+⟦XY debt lane, family 48 (2026-10-10)⟧ `s13_winFit_h_of_halfWindow_gen {h : ℕ} (hh : 0 < h) (hh7 :
+Real.log (h : ℝ) ≤ 7) {R : ChowlaRegime} {jr ρ : ℝ} (hfl : loglogFloor50 ≤ R.Hlo) (hhalf : (7 / 10
+: ℝ) * jr + 3 * Real.log (1 / ρ) ≤ Real.log (R.Hlo : ℝ) / 2) : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → (7
+/ 10 : ℝ) * jr + 3 * (Real.log 9 + 84 * Real.log (Real.log (H : ℝ)) + 2 * Real.log (strataResidualH
+h H) - Real.log ρ) + 7 * Real.log (h : ℝ) ≤ Real.log (H : ℝ)` stood here. It is
+`s13_winFit_h_of_halfWindow_gen_b9` (in the ⟦β W1 E3⟧ section below) with the hypothesis
+strengthened: the two statements differed in that ONE binder, `log h ≤ 7` against `log h ≤ 9`, so
+the twin implies it by `linarith` — kernel-checked from the retired statement's own bytes before
+the removal was committed. (The twin has since dropped `H ≤ R.Hhi`, which no proof used.) The
+twin's body was this page's with the literal cap in `hSle` moved `+ 7 ↦ + 9` and the closing
+`nlinarith`'s `hh7` to `hh9`. At this retirement the page had NO call site. When the lane opened
+(main `93d7f312`, 2026-09-25) it had one caller, `s13_smallGradeFits_of_halfWindow_L_gk_h` of this
+file, which family 47 (2026-10-09) retired into its twin, noted where it stood below; that twin
+calls this page's twin. This retirement leaves no name without a caller.
 
 The page's docstring, verbatim:
 
@@ -975,13 +975,13 @@ theorem s13_winFit_h_of_halfWindow_gen_b9 {h : ℕ} (hh : 0 < h) (hh9 : Real.log
     {R : ChowlaRegime} {jr ρ : ℝ}
     (hfl : loglogFloor50 ≤ R.Hlo)
     (hhalf : (7 / 10 : ℝ) * jr + 3 * Real.log (1 / ρ) ≤ Real.log (R.Hlo : ℝ) / 2) :
-    ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
+    ∀ H : ℕ, R.Hlo ≤ H →
       (7 / 10 : ℝ) * jr
           + 3 * (Real.log 9 + 84 * Real.log (Real.log (H : ℝ))
               + 2 * Real.log (strataResidualH h H) - Real.log ρ)
           + 7 * Real.log (h : ℝ)
         ≤ Real.log (H : ℝ) := by
-  intro H hlo _
+  intro H hlo
   have hh1 : (1 : ℝ) ≤ (h : ℝ) := by exact_mod_cast hh
   have hlogh0 : (0 : ℝ) ≤ Real.log (h : ℝ) := Real.log_nonneg hh1
   have hHlo4 : 4000000 ≤ R.Hlo := R.hHlo_floor
@@ -1033,9 +1033,9 @@ theorem s13_smallGradeFits_of_halfWindow_L_gk_h_b9 {h : ℕ} (hh : 0 < h)
     ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
       m4SmallGradeFits (doorRowFloorL M) (fun H => 2 * RSanDoorRhoH ρ h H)
         (fun H => 2 * ((h : ℝ) ^ 7 * rStrWitness H)) H :=
-  fun H hlo hhi =>
+  fun H hlo _ =>
     s13_smallGradeFits_h_b9 hh hh9 hρ0 hρ1 hlo
-      (s13_winFit_h_of_halfWindow_gen_b9 hh hh9 hfl hhalf H hlo hhi)
+      (s13_winFit_h_of_halfWindow_gen_b9 hh hh9 hfl hhalf H hlo)
 
 /-! ## ⟦β W2 F3⟧ the cap-9 twins, h-lane B (build freeze v2 v1.1, 2026-09-13)
 

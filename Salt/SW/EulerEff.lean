@@ -131,17 +131,6 @@ lemma isRelPrime_of_primes_ne {p r : ℕ} (hp : p.Prime) (hr : r.Prime) (hpr : p
   · exact isUnit_one
   · exact absurd ((Nat.prime_dvd_prime_iff_eq hp hr).mp hdr) hpr
 
-/-- **The primorial is squarefree** (a product of distinct primes). -/
-lemma squarefree_primorial (z : ℕ) : Squarefree (primorial z) := by
-  rw [primorial]
-  refine Finset.squarefree_prod_of_pairwise_isCoprime ?_ ?_
-  · intro p hp r hr hpr
-    rw [Finset.mem_coe, Finset.mem_filter] at hp hr
-    exact isRelPrime_of_primes_ne hp.2 hr.2 hpr
-  · intro p hp
-    rw [Finset.mem_filter] at hp
-    exact hp.2.prime.irreducible.squarefree
-
 /-- **The support bridge (index sets).** The squarefree naturals `≤ z` are exactly the divisors of
 the primorial `z#` that are `≤ z`: a squarefree `r ≤ z` divides `z#` (its primes are `≤ r ≤ z`), and
 every divisor of the squarefree `z#` is squarefree. -/
@@ -153,7 +142,7 @@ lemma sqfree_le_eq_primorial_divisors (z : ℕ) :
   · rintro ⟨⟨_hr1, hrz⟩, hrsf⟩
     exact ⟨⟨hrsf.dvd_primorial.trans (primorial_dvd_primorial hrz), (primorial_pos z).ne'⟩, hrz⟩
   · rintro ⟨⟨hrdvd, _⟩, hrz⟩
-    have hrsf : Squarefree r := (squarefree_primorial z).squarefree_of_dvd hrdvd
+    have hrsf : Squarefree r := (Salt.M5Assembly.primorial_squarefree z).squarefree_of_dvd hrdvd
     exact ⟨⟨Nat.one_le_iff_ne_zero.mpr hrsf.ne_zero, hrz⟩, hrsf⟩
 
 /-- **`H(z)` as the primorial-restricted divisor sum.** `H(z) = Σ_{a∣z#, a≤z} g(a)`. -/
@@ -173,7 +162,7 @@ lemma selHFull_eq_zetaL (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) (z : 
     selHFull χ z
       = ∏ p ∈ (primorial z).primeFactors, 1 / ((1 - 1 / (p : ℝ)) * (1 - chiRe χ p / (p : ℝ))) := by
   rw [selHFull]
-  exact selHblock_divisors_eq χ hsq (squarefree_primorial z)
+  exact selHblock_divisors_eq χ hsq (Salt.M5Assembly.primorial_squarefree z)
 
 /-- **The split `P(z) = H(z) + tail(z)`.** The full smooth product decomposes into the `r ≤ z` part
 (`= H(z)`) and the `z`-smooth tail `Σ_{a∣z#, a>z} g(a)`. -/
@@ -200,7 +189,7 @@ theorem selHSum_ge_full_sub_rankin (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2
     simp only [not_le, Nat.cast_lt]
   have hfnn : ∀ p ∈ (primorial z).primeFactors, 0 ≤ selG χ p := fun p hp =>
     (selG_pos χ hsq (Nat.prime_of_mem_primeFactors hp).two_le).le
-  have hrankin := rankin_tail_le (squarefree_primorial z) hα hzR (f := selG χ) hfnn
+  have hrankin := rankin_tail_le (Salt.M5Assembly.primorial_squarefree z) hα hzR (f := selG χ) hfnn
   rw [selHFull_eq_add_tail χ z, htail_eq]
   have hbound : ∑ a ∈ (primorial z).divisors.filter (fun a : ℕ => (z : ℝ) < (a : ℝ)), selGmul χ a
       ≤ (z : ℝ) ^ (-α) * ∏ p ∈ (primorial z).primeFactors, (1 + selG χ p * (p : ℝ) ^ α) := by

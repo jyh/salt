@@ -54,7 +54,7 @@ The op conductor is `QR·Dlev = opQ · opD N` with `opD N = ⌊N^{1/2 − 9/1000
   reduces to the `N^{1/3}`-smooth divisor-band sum `Σ_{d'|Ps, d'∈(N^{7/16}, N^{1/2})} 1/d'`, a
   delicate estimate the ledger's `goldCut ≤ N^{7/8}` reasoning never establishes (and which is NOT
   the promised "polynomial room").  The split is therefore not house-verified for the top annuli:
-  its closure is unproven, resting on an unstated smooth-divisor estimate.
+  its closure is not proved here, resting on an unstated smooth-divisor estimate.
 
 ## Root cause + the actual fix (Fable/house tier)
 
@@ -82,7 +82,7 @@ ONE new file, WITHOUT touching existing files, is not feasible."
   the annulus worst-`W` absorb `boxPriceKerr Kc k' i ≤ Ccon_box·Kc·N/L^13`, the Goldbach mirror of
   the twin's `boxPriceKerr_worst_le` (`AggSum.lean:138`) — NOT yet wired for the annulus boundary).
 * terminal: `gold_hBVblocksW_discharge'` (PDiag Part D) — its `hprice`/`hpriceSym`/`hpriceLow` slots
-  are still OPEN (never invoked); this file does not fill them.
+  were OPEN when this landed (filled since: `gold_hBVblocksW_final`, `Asm2.lean`).
 * trivial per-modulus AP bound: tractable via `Nat.Ico_filter_modEq_card`
   (mathlib `Data/Int/CardIntervalMod`) — but orphan until the head reaches the BV level.
 -/
@@ -174,7 +174,7 @@ section ByteLock
 #check @Salt.Goldbach.gold_box_Mfloor
 -- the aggregate the concrete supplier must feed (constant worst-`W` price)
 #check @Salt.Goldbach.gold_hSum_discharged
--- the terminal whose `hprice`/`hpriceSym`/`hpriceLow` slots remain OPEN
+-- the terminal whose `hprice`/`hpriceSym`/`hpriceLow` slots `Asm2.lean` fills since
 #check @Salt.Goldbach.gold_hBVblocksW_discharge'
 -- the count-level honest disc (source of the trivial per-modulus AP bound)
 #check @Salt.Goldbach.goldBlockBoxHonestDisc

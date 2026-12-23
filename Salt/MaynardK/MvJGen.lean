@@ -46,26 +46,6 @@ noncomputable def yFg {n : ℕ} (R W' : ℕ) (P : BPoly (n + 1)) (s : Fin (n + 1
 
 /-! ## List-sum plumbing -/
 
-/-- Swap a `Finset` sum with an inner `List` sum. -/
-lemma sum_finset_list_sum {ι γ : Type*} (S : Finset ι) (L : List γ)
-    (f : ι → γ → ℝ) :
-    ∑ u ∈ S, (L.map (fun x => f u x)).sum = (L.map (fun x => ∑ u ∈ S, f u x)).sum := by
-  induction L with
-  | nil => simp
-  | cons a L ih =>
-      simp only [List.map_cons, List.sum_cons]
-      rw [Finset.sum_add_distrib, ih]
-
-/-- Triangle inequality for a `List.sum` of reals. -/
-lemma list_abs_sum_le {γ : Type*} (L : List γ) (f : γ → ℝ) :
-    |(L.map f).sum| ≤ (L.map (fun a => |f a|)).sum := by
-  induction L with
-  | nil => simp
-  | cons a L ih =>
-      simp only [List.map_cons, List.sum_cons]
-      calc |f a + (L.map f).sum| ≤ |f a| + |(L.map f).sum| := abs_add_le _ _
-        _ ≤ |f a| + (L.map (fun a => |f a|)).sum := by linarith [ih]
-
 /-- Additivity of `List.sum` over a pointwise sum of the mapped functions. -/
 lemma list_sum_map_add {γ : Type*} (L : List γ) (f g : γ → ℝ) :
     (L.map (fun a => f a + g a)).sum = (L.map f).sum + (L.map g).sum := by
@@ -562,19 +542,6 @@ lemma sum_log_update {n : ℕ} (r : Fin (n + 1) → ℕ) (m : Fin (n + 1)) (u : 
   congr 1
   exact Finset.sum_congr rfl (fun i _ => by rw [Function.update_of_ne (Fin.succAbove_ne m i)])
 
-/-- Division distributes into a mapped `List.sum`. -/
-lemma list_sum_div {γ : Type*} (L : List γ) (g : γ → ℝ) (c : ℝ) :
-    (L.map g).sum / c = (L.map (fun a => g a / c)).sum := by
-  rw [div_eq_mul_inv, ← List.sum_map_mul_right]
-  simp only [div_eq_mul_inv]
-
-/-- Subtractivity of `List.sum` over a pointwise difference. -/
-lemma list_sum_map_sub {γ : Type*} (L : List γ) (f g : γ → ℝ) :
-    (L.map f).sum - (L.map g).sum = (L.map (fun a => f a - g a)).sum := by
-  induction L with
-  | nil => simp
-  | cons a L ih => simp only [List.map_cons, List.sum_cons]; rw [← ih]; ring
-
 omit [Salt.Maynard.TupleChoice] in
 /-- The `∫dtₘ`-peel of one sieve coordinate of a budget polynomial. -/
 theorem inner_contract_b (W' : ℕ) (hW' : Squarefree W') (hpos : 0 < W')
@@ -671,8 +638,8 @@ theorem inner_contract_b (W' : ℕ) (hW' : Squarefree W') (hpos : 0 < W')
       split_ifs with h
       · rfl
       · simp
-    rw [e1, Finset.sum_congr rfl (fun u _ => by rw [eval_expand, list_sum_div]),
-      sum_finset_list_sum]
+    rw [e1, Finset.sum_congr rfl (fun u _ => by rw [eval_expand, jlist_sum_div]),
+      jsum_finset_list_sum]
     apply congrArg List.sum
     apply List.map_congr_left
     intro a _
@@ -762,8 +729,8 @@ theorem inner_contract_b (W' : ℕ) (hW' : Squarefree W') (hpos : 0 < W')
   have hqX : (W' : ℝ) / (Nat.totient W' : ℝ)
       * ((Nat.totient W' : ℝ) / W' * Real.log R) = Real.log R := by
     field_simp
-  rw [hFull, hTarget, list_sum_map_sub]
-  refine le_trans (list_abs_sum_le P _) ?_
+  rw [hFull, hTarget, jlist_sum_map_sub]
+  refine le_trans (jlist_abs_sum_le P _) ?_
   refine le_trans (list_sum_le_sum P _ _ hpera) ?_
   rw [hbndsum]
   have hmul : Real.log R * S

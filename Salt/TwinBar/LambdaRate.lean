@@ -12,7 +12,7 @@ import Salt.BV.Defs
 Design: `docs/exploration/q6a-design.md` (D3/D6) and the Q6a-GATE amendment
 (`docs/exploration/pilot.md`). The parity wall's analytic input is the effective
 *summatory* rate `|M_λ(y)| ≤ C·y/(log y)^A`, sourced (per the amendment) from the
-LANDED unconditional ψ-PNT `Salt.BV.siegelWalfisz_psiTot` via two bridge nodes:
+LANDED ψ-PNT `Salt.BV.siegelWalfisz_psiTot` (given `SiegelWalfisz`) via two bridge nodes:
 
 * **node 1** (`Mmu_rate`, ψ → M_μ): the effective Tauberian bridge, the classical
   "equivalent forms of PNT" argument made effective. This is the one genuinely deep

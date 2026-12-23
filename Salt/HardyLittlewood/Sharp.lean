@@ -798,10 +798,10 @@ lemma nat_absorb_sharp : ∃ N₁ : ℕ, ∀ N ≥ N₁,
   rw [hfinal]
   linarith [hcount, hNS, herr, herr2, hz2]
 
-/-- **HL-3b — the sharp-order twin upper bound.** There is an explicit constant
-`C ≤ 100` (here `C = 90`) with `twinPrimeCounting N ≤ C·N/(log N)²` for all large
-`N`.  This improves the landed `C = 25700` by a factor ≈ 285, using the sharp
-Selberg denominator (harmonic-square constant `1/16`) at level `N^(9/10)` together
+/-- **HL-3b — the sharp-order twin upper bound.** There is a constant
+`0 < C ≤ 100` (the proof takes `C = 90`) with `twinPrimeCounting N ≤ C·N/(log N)²` for all large
+`N`.  This improves `twinCounting_upper_order`'s proof witness `25700` by a factor ≈ 285, using the
+sharp Selberg denominator (harmonic-square constant `1/16`) at level `N^(9/10)` together
 with the divisor-power mean-value error bound. -/
 theorem twinCounting_upper_sharp :
     ∃ C : ℝ, C ≤ 100 ∧ 0 < C ∧ ∀ᶠ N : ℕ in Filter.atTop,

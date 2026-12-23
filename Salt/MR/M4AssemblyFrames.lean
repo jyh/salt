@@ -58,7 +58,7 @@ axis, absorbed by the same machinery.  No slot of the decay road jams on the bas
 
 ## Contents
 
-* §1 the scale stones (`frames_quarter_sq_le_exp`, `frames_logX_ge`, `frames_base_ge`);
+* §1 the scale stones (`sq_div_four_le_exp`, `frames_logX_ge`, `frames_base_ge`);
 * §2 ⟦ITEM (a)⟧ `doorBaseFrame_at_socket` — the six-field base page;
 * §3 ⟦ITEM (b)⟧ `decayPool_ge_top`, `gP1_at_socketBase_decay`;
 * §4 ⟦ITEM (c)⟧ `endpt_at_decayPool`, `gRowsZeroGate'''_at_socket`;
@@ -67,7 +67,8 @@ axis, absorbed by the same machinery.  No slot of the decay road jams on the bas
 * §7 ⟦ITEM (f)⟧ the `E_ge` line threaded: `gArmEge`, `ege_line_at_socket`,
   `ege_line_of_capGatePerBlock`;
 * §8 ⟦ITEM (g)⟧ `doorRowZeroBase_at_socket`/`_family`, `doorRowEndBase_at_socket`/`_family`;
-* §9 the composite: `m4_closure_fuse_end'_at_socket` / `m4_closure_fuse_zero'_at_socket`.
+* §GK the composite at the lever: `m4_closure_fuse_end'_at_socket_gk` /
+  `m4_closure_fuse_zero'_at_socket_gk`.
 
 ⟦PURELY ADDITIVE⟧ no landed declaration is touched; every statement below is new.
 -/
@@ -88,16 +89,6 @@ open Salt.Entropy.Chowla
 The ARM gives `loglog X_d ≥ 356600`; every base-LOWER demand below is met through the single
 numeral `log X_d ≥ 10¹⁰` this section extracts from it. -/
 
-/-- `t²/4 ≤ e^t` at `t ≥ 0` — the one convexity step that turns a `loglog` floor into a `log`
-floor without leaving `linarith`'s reach.  (`e^t = (e^{t/2})² ≥ (1 + t/2)² ≥ t²/4`.) -/
-theorem frames_quarter_sq_le_exp {t : ℝ} (ht : 0 ≤ t) : t ^ 2 / 4 ≤ Real.exp t := by
-  have h := Real.add_one_le_exp (t / 2)
-  have hsplit : Real.exp t = Real.exp (t / 2) * Real.exp (t / 2) := by
-    rw [← Real.exp_add]; ring_nf
-  have hpos : (0 : ℝ) < Real.exp (t / 2) := Real.exp_pos _
-  rw [hsplit]
-  nlinarith only [h, ht]
-
 /-- `t ≤ e^t` — the shadow of the same step, used for `loglog X ≤ log X`. -/
 theorem frames_le_exp (t : ℝ) : t ≤ Real.exp t := by
   have := Real.add_one_le_exp t; linarith
@@ -114,7 +105,7 @@ theorem frames_logX_ge {M H j : ℕ} {X C₁ M₀ K ρ : ℝ}
     have := Real.exp_le_exp.mpr hmu
     rwa [Real.exp_log (by linarith : (0 : ℝ) < Real.log X)] at this
   have hq : (356600 : ℝ) ^ 2 / 4 ≤ Real.exp (356600 : ℝ) :=
-    frames_quarter_sq_le_exp (by norm_num)
+    sq_div_four_le_exp (by norm_num)
   have : (10 : ℝ) ^ 10 ≤ (356600 : ℝ) ^ 2 / 4 := by norm_num
   linarith
 
@@ -330,7 +321,7 @@ theorem endpt_at_decayPool {Xd : ℕ} (hpos : 0 < Xd)
   have hX0 : (0 : ℝ) < ((Xd : ℕ) : ℝ) := by exact_mod_cast hpos
   have hL0 : (0 : ℝ) < Real.log ((Xd : ℕ) : ℝ) := by linarith
   have hXge : (Real.log ((Xd : ℕ) : ℝ)) ^ 2 / 4 ≤ ((Xd : ℕ) : ℝ) := by
-    have h := frames_quarter_sq_le_exp hL0.le
+    have h := sq_div_four_le_exp hL0.le
     rwa [Real.exp_log hX0] at h
   have hpowpos : (0 : ℝ) < (Real.log ((Xd : ℕ) : ℝ)) ^ theta293 :=
     Real.rpow_pos_of_pos hL0 _
@@ -676,7 +667,7 @@ theorem doorRowEndBase_family {R : ChowlaRegime} {M : ℕ} {cU : ℕ → ℂ} {b
 remains is exactly three groups, and every member of each is named:
 
 * ⟦REGISTER⟧ — `hHcap`, `hHreg`, `hg` (the `g`-arm floor: the `∀g ∃R` mechanism), and the
-  carried scalars `hK`, `hρ0`, `hρ1`, `hanchor`, `hρcap`, `hC1`, `hM0`;
+  carried scalars `hM`, `hK`, `hρ0`, `hρ1`, `hanchor`, `hρcap`, `heps`, `hC1`, `hM0`;
 * ⟦`M`-SIDE, FOUR NUMERALS⟧ — the top instances at `X_d = 3·R.x` of `gP1` and of
   `GRowsZeroGate'''`'s `level1`/`p2`/`dens`.  Each is ONE finite inequality on `Adoor M`, met
   by taking `M` large (⟦REF-SOCKET-2⟧'s window `[14728, 1.44·10¹¹]` in `log₂M + 1`, at the
@@ -686,144 +677,6 @@ remains is exactly three groups, and every member of each is named:
 
 **GONE**: `hbf`, `hgP1`'s and `hgRows`'s `∀`-quantification, `hL4096`, `harith`, `hone`,
 `hprice` — and no `sorry`, no new axiom, anywhere on the path. -/
-
-/-- **⟦THE `end'` FUSE, AT THE SOCKET⟧** (`m4_closure_fuse_end'_at_socket`) — ⟦item 11⟧ at
-`RSanDoorRho ρ`, with every frame-side binder of `M4ClosureRepair.m4_closure_fuse_end'`
-discharged from `SocketBase`, the `ρ`-frame's own suppliers and four `M`-side numerals. -/
-theorem m4_closure_fuse_end'_at_socket :
-    ∃ Ct Cp : ℝ, 0 < Ct ∧ 0 < Cp ∧
-      ∀ (R : ChowlaRegime) (M : ℕ) (C₁ M₀ ε : ℕ → ℝ) (x₀ K ρ : ℝ)
-        (cU : ℕ → ℂ) (bU : ℕ → ℕ → ℂ) (t₁ : ∀ q : ℕ, DirichletCharacter ℂ q → ℝ),
-        1 ≤ M → 0 ≤ K → 0 < ρ → ρ ≤ 1 → 2484 ≤ Nat.log 2 M + 1 →
-        Real.log (1 / ρ) ≤ 10 ^ 11 →
-        (∀ i m : ℕ, ‖bU i m‖ ≤ 1) → (∀ p : ℕ, ‖cU p‖ ≤ 1) → (∀ A : ℕ, ε A ≤ 0) →
-        (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → Real.log (Real.log (H : ℝ)) ≤ 10 ^ 11) →
-        (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
-          0 ≤ Real.log (H : ℝ) ∧ 50 ≤ Real.log (Real.log (H : ℝ))) →
-        (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → gArmDoorRho x₀ K (R.ω : ℝ) ρ H ≤ (R.x : ℝ)) →
-        (∀ n : ℕ, 0 ≤ C₁ n) →
-        (∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-          0.062 * Real.log (Real.log (((A + s : ℕ)) : ℝ))
-            + 40 * Real.log (Real.log (H : ℝ)) + 6 * Real.log (C₁ (A + s) + 1)
-            + 3 * Real.log (1 / ρ) + 33 ≤ M₀ (A + s)) →
-        374784 * Ct * Real.exp 3 * (1 / ((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ))
-          ≤ Real.log (3 * (R.x : ℝ)) ^ (-theta293) →
-        14400 * Real.exp 1 ^ 2 * a2Level1 M
-          ≤ 1 / 4 * Real.log (3 * (R.x : ℝ)) ^ (-theta293) →
-        138240 * (1 / ((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ)
-            + 1 / ((calP (Adoor M) (3072 * M) 2 : ℕ) : ℝ))
-          ≤ 1 / 4 * Real.log (3 * (R.x : ℝ)) ^ (-theta293) →
-        5760 * Cp * (2 / (M : ℝ)) ≤ 1 / 4 * Real.log (3 * (R.x : ℝ)) ^ (-theta293) →
-        (∀ H L q j A s : ℕ, SocketBase R M H L q j A s → DoorRowEndBase M (A + s) j cU bU) →
-        (∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-          ∀ χ : DirichletCharacter ℂ q, ∀ T : ℝ,
-            (((A + s : ℕ)) : ℝ) / ((2 ^ j : ℕ) : ℝ) ≤ T → 2 * T ≤ (((A + s : ℕ)) : ℝ) →
-            TannGate (((A + s : ℕ)) : ℝ) (2 * T) → 5 ≤ Real.log (Real.log (2 * T)) →
-            (∫ t in seamAnn (((A + s : ℕ)) : ℝ) (2 * T),
-                ‖spoly (2 * (A + s)) (winCutH (A + s) (doorChiCoeff χ M)) t‖ ^ 2)
-              ≤ 8 * (0 : ℝ) ^ 2
-                + (∫ t in (seamAnn (((A + s : ℕ)) : ℝ) (2 * T)
-                      \ seamBall (((A + s : ℕ)) : ℝ) (t₁ q χ))
-                    ∩ seamTtotG (chiBarCoeff q χ cU) (calP (Adoor M) (3072 * M))
-                        (calQK (Adoor M) (3072 * M) M) (calH (H1door M))
-                        (mrAlpha (1 / 12)) 2,
-                    ‖spoly (2 * (A + s)) (winCutH (A + s) (doorChiCoeff χ M)) t‖ ^ 2)
-                + 2 * ((2 * T / (((A + s : ℕ)) : ℝ) + 1)
-                    * (Real.log (((A + s : ℕ)) : ℝ)) ^ (-theta293 + ε (A + s)))) →
-        (∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-          ∀ χ : DirichletCharacter ℂ q,
-            (∫ t in (-(seamT0 (((A + s : ℕ)) : ℝ)))..(seamT0 (((A + s : ℕ)) : ℝ)),
-              ‖dpolyA (winCutH (A + s) (doorChiCoeff χ M))
-                (seamS0 (2 * (A + s)) (((A + s : ℕ)) : ℝ)) t‖ ^ 2)
-              ≤ t0BandB (((A + s : ℕ)) : ℝ) (cfbC₁ (((A + s : ℕ)) : ℝ) (C₁ (A + s)))
-                  (M₀ (A + s))) →
-        M4ChiSummedFreeRow R M (m4ChiRowGraded M (fun _ H => RSanDoorRho ρ H)) := by
-  obtain ⟨Ct, Cp, hCt, hCp, hfuse⟩ := m4_closure_fuse_end'
-  refine ⟨Ct, Cp, hCt, hCp, ?_⟩
-  intro R M C₁ M₀ ε x₀ K ρ cU bU t₁ hM hK hρ0 hρ1 hanchor hρcap hb1 hc1 heps hHcap hHreg hg
-    hC1 hM0 htopP1 htoplvl htopp2 htopdens hbase hcap hband
-  have harith := doorArithFrameRho_family hM hK hρ0 hρ1 hanchor hρcap hHcap hHreg hg hC1 hM0
-  refine hfuse R M C₁ M₀ ε K ρ cU bU t₁ hM hb1 hc1 ?_ ?_ ?_ heps ?_ hbase hcap hband harith
-  · intro H L q j A s hb
-    exact doorBaseFrame_at_socket hb (harith H L q j A s hb)
-  · intro H L q j A s hb
-    have hL := frames_logX_ge (harith H L q j A s hb)
-    exact gP1_at_socketBase_decay hb (le_trans (by norm_num) hL) htopP1
-  · intro H L q j A s hb
-    have hL := frames_logX_ge (harith H L q j A s hb)
-    exact gRowsZeroGate'''_at_socket hb (le_trans (by norm_num) hL) htoplvl htopp2 htopdens
-  · intro H L q j A s hb
-    exact hL4096_of_frame (harith H L q j A s hb)
-
-/-- **⟦THE `zero'` FUSE, AT THE SOCKET⟧** (`m4_closure_fuse_zero'_at_socket`) — the same at
-`M4RowsChiZeroPrime`'s density-free chain: `C_p` FREE and positive, the per-base bundle the
-six-field `DoorRowZeroBase`. -/
-theorem m4_closure_fuse_zero'_at_socket :
-    ∃ Ct : ℝ, 0 < Ct ∧
-      ∀ (Cp : ℝ), 0 < Cp →
-      ∀ (R : ChowlaRegime) (M : ℕ) (C₁ M₀ ε : ℕ → ℝ) (x₀ K ρ : ℝ)
-        (cU : ℕ → ℂ) (bU : ℕ → ℕ → ℂ) (t₁ : ∀ q : ℕ, DirichletCharacter ℂ q → ℝ),
-        1 ≤ M → 0 ≤ K → 0 < ρ → ρ ≤ 1 → 2484 ≤ Nat.log 2 M + 1 →
-        Real.log (1 / ρ) ≤ 10 ^ 11 →
-        (∀ i m : ℕ, ‖bU i m‖ ≤ 1) → (∀ p : ℕ, ‖cU p‖ ≤ 1) → (∀ A : ℕ, ε A ≤ 0) →
-        (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → Real.log (Real.log (H : ℝ)) ≤ 10 ^ 11) →
-        (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
-          0 ≤ Real.log (H : ℝ) ∧ 50 ≤ Real.log (Real.log (H : ℝ))) →
-        (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → gArmDoorRho x₀ K (R.ω : ℝ) ρ H ≤ (R.x : ℝ)) →
-        (∀ n : ℕ, 0 ≤ C₁ n) →
-        (∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-          0.062 * Real.log (Real.log (((A + s : ℕ)) : ℝ))
-            + 40 * Real.log (Real.log (H : ℝ)) + 6 * Real.log (C₁ (A + s) + 1)
-            + 3 * Real.log (1 / ρ) + 33 ≤ M₀ (A + s)) →
-        374784 * Ct * Real.exp 3 * (1 / ((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ))
-          ≤ Real.log (3 * (R.x : ℝ)) ^ (-theta293) →
-        14400 * Real.exp 1 ^ 2 * a2Level1 M
-          ≤ 1 / 4 * Real.log (3 * (R.x : ℝ)) ^ (-theta293) →
-        138240 * (1 / ((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ)
-            + 1 / ((calP (Adoor M) (3072 * M) 2 : ℕ) : ℝ))
-          ≤ 1 / 4 * Real.log (3 * (R.x : ℝ)) ^ (-theta293) →
-        5760 * Cp * (2 / (M : ℝ)) ≤ 1 / 4 * Real.log (3 * (R.x : ℝ)) ^ (-theta293) →
-        (∀ H L q j A s : ℕ, SocketBase R M H L q j A s → DoorRowZeroBase M (A + s) j cU bU) →
-        (∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-          ∀ χ : DirichletCharacter ℂ q, ∀ T : ℝ,
-            (((A + s : ℕ)) : ℝ) / ((2 ^ j : ℕ) : ℝ) ≤ T → 2 * T ≤ (((A + s : ℕ)) : ℝ) →
-            TannGate (((A + s : ℕ)) : ℝ) (2 * T) → 5 ≤ Real.log (Real.log (2 * T)) →
-            (∫ t in seamAnn (((A + s : ℕ)) : ℝ) (2 * T),
-                ‖spoly (2 * (A + s)) (winCutH (A + s) (doorChiCoeff χ M)) t‖ ^ 2)
-              ≤ 8 * (0 : ℝ) ^ 2
-                + (∫ t in (seamAnn (((A + s : ℕ)) : ℝ) (2 * T)
-                      \ seamBall (((A + s : ℕ)) : ℝ) (t₁ q χ))
-                    ∩ seamTtotG (chiBarCoeff q χ cU) (calP (Adoor M) (3072 * M))
-                        (calQK (Adoor M) (3072 * M) M) (calH (H1door M))
-                        (mrAlpha (1 / 12)) 2,
-                    ‖spoly (2 * (A + s)) (winCutH (A + s) (doorChiCoeff χ M)) t‖ ^ 2)
-                + 2 * ((2 * T / (((A + s : ℕ)) : ℝ) + 1)
-                    * (Real.log (((A + s : ℕ)) : ℝ)) ^ (-theta293 + ε (A + s)))) →
-        (∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-          ∀ χ : DirichletCharacter ℂ q,
-            (∫ t in (-(seamT0 (((A + s : ℕ)) : ℝ)))..(seamT0 (((A + s : ℕ)) : ℝ)),
-              ‖dpolyA (winCutH (A + s) (doorChiCoeff χ M))
-                (seamS0 (2 * (A + s)) (((A + s : ℕ)) : ℝ)) t‖ ^ 2)
-              ≤ t0BandB (((A + s : ℕ)) : ℝ) (cfbC₁ (((A + s : ℕ)) : ℝ) (C₁ (A + s)))
-                  (M₀ (A + s))) →
-        M4ChiSummedFreeRow R M (m4ChiRowGraded M (fun _ H => RSanDoorRho ρ H)) := by
-  obtain ⟨Ct, hCt, hfuse⟩ := m4_closure_fuse_zero'
-  refine ⟨Ct, hCt, ?_⟩
-  intro Cp hCp R M C₁ M₀ ε x₀ K ρ cU bU t₁ hM hK hρ0 hρ1 hanchor hρcap hb1 hc1 heps hHcap
-    hHreg hg hC1 hM0 htopP1 htoplvl htopp2 htopdens hbase hcap hband
-  have harith := doorArithFrameRho_family hM hK hρ0 hρ1 hanchor hρcap hHcap hHreg hg hC1 hM0
-  refine hfuse Cp hCp R M C₁ M₀ ε K ρ cU bU t₁ hM hb1 hc1 ?_ ?_ ?_ heps ?_ hbase hcap hband
-    harith
-  · intro H L q j A s hb
-    exact doorBaseFrame_at_socket hb (harith H L q j A s hb)
-  · intro H L q j A s hb
-    have hL := frames_logX_ge (harith H L q j A s hb)
-    exact gP1_at_socketBase_decay hb (le_trans (by norm_num) hL) htopP1
-  · intro H L q j A s hb
-    have hL := frames_logX_ge (harith H L q j A s hb)
-    exact gRowsZeroGate'''_at_socket hb (le_trans (by norm_num) hL) htoplvl htopp2 htopdens
-  · intro H L q j A s hb
-    exact hL4096_of_frame (harith H L q j A s hb)
 
 /-! ## §GK — the G-lever twin -/
 
@@ -965,7 +818,7 @@ theorem doorRowEndBase_family_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {cU : �
 remains is exactly three groups, and every member of each is named:
 
 * ⟦REGISTER⟧ — `hHcap`, `hHreg`, `hg` (the `g`-arm floor: the `∀g ∃R` mechanism), and the
-  carried scalars `hKar`, `hρ0`, `hρ1`, `hanchor`, `hρcap`, `hC1`, `hM0`;
+  carried scalars `hM`, `hKar`, `hρ0`, `hρ1`, `hanchor`, `hρcap`, `heps`, `hC1`, `hM0`;
 * ⟦`M`-SIDE, FOUR NUMERALS⟧ — the top instances at `X_d = 3·R.x` of `gP1` and of
   `GRowsZeroGate'''_gk K`'s `level1`/`p2`/`dens`.  Each is ONE finite inequality on `Adoor M`, met
   by taking `M` large (⟦REF-SOCKET-2⟧'s window `[14728, 1.44·10¹¹]` in `log₂M + 1`, at the
@@ -976,7 +829,8 @@ remains is exactly three groups, and every member of each is named:
 **GONE**: `hbf`, `hgP1`'s and `hgRows`'s `∀`-quantification, `hL4096`, `harith`, `hone`,
 `hprice` — and no `sorry`, no new axiom, anywhere on the path. -/
 
-/-- `m4_closure_fuse_end'_at_socket (:704)` at the lever. -/
+/-- **⟦THE `end'` FUSE, AT THE SOCKET, AT THE LEVER⟧**
+(`M4ClosureRepair.m4_closure_fuse_end'_gk` at `SocketBase_gk` and `RSanDoorRho ρ`). -/
 theorem m4_closure_fuse_end'_at_socket_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Ct Cp : ℝ, 0 < Ct ∧ 0 < Cp ∧
       ∀ (R : ChowlaRegime) (M : ℕ) (C₁ M₀ ε : ℕ → ℝ) (x₀ Kar ρ : ℝ)
@@ -1042,7 +896,8 @@ theorem m4_closure_fuse_end'_at_socket_gk (K : ℕ) (hK : K ≤ 170000000) :
   · intro H L q j A s hb
     exact hL4096_of_frame (harith H L q j A s hb)
 
-/-- `m4_closure_fuse_zero'_at_socket (:772)` at the lever. -/
+/-- **⟦THE `zero'` FUSE, AT THE SOCKET, AT THE LEVER⟧** (the density-free `DoorRowZeroBase`
+chain at `SocketBase_gk`, `C_p` free and positive). -/
 theorem m4_closure_fuse_zero'_at_socket_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Ct : ℝ, 0 < Ct ∧
       ∀ (Cp : ℝ), 0 < Cp →

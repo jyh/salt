@@ -38,7 +38,7 @@ def DirichletSevenEighths : Prop :=
   ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) {s : ℂ},
     (7 / 8 : ℝ) < s.re → ¬ (χ = 1 ∧ s = 1) → LFunction χ s ≠ 0
 
-/-- **The 7/8 statement implies `NoSiegelZeros`**, with `c = (log 2)/8`. -/
+/-- **The 7/8 statement implies `NoSiegelZeros`** (some `c > 0`; the proof takes `(log 2)/8`). -/
 theorem noSiegelZeros_of_sevenEighths (h : DirichletSevenEighths) : NoSiegelZeros := by
   refine ⟨Real.log 2 / 8, by positivity, ?_⟩
   intro q _ χ hq _ _ hχ β hβ _

@@ -123,10 +123,10 @@ lemma sum_inv_totient_le (Q : ℕ) (hQ : 1 ≤ Q) :
     ∑ q ∈ Finset.Icc 1 Q, (1 : ℝ) / (q.totient : ℝ) ≤ 4 * (1 + Real.log Q) :=
   Salt.LS.sum_inv_totient_le Q hQ
 
-/-! ## The remaining floor: primitive 1 and the assembly (obstruction ledger)
+/-! ## The floor left here: primitive 1 and the assembly (closed since: `ppLevel_holds`)
 
 Primitive 2 (all three sums) is landed above, sorry-free.  The two remaining pieces are
-recorded here as the honest floor; neither is landed (no `sorry` appears — these are the
+recorded here as the honest floor; neither is in this file (no `sorry` appears — these are the
 open obligations, delegated to a Fable/human-tier session).
 
 ### Primitive 1 — the composite-modulus square-root count (a spec correction, then a

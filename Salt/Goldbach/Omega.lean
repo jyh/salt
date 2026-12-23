@@ -442,7 +442,7 @@ theorem gold_a12_hA2_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ, �
         + (N : ℝ) / (Real.log N) ^ 10 := by
   obtain ⟨B, C, hB, hC, hbvfun⟩ := (gold_a12_hBV_A2_of_SW hSWall)
   obtain ⟨x₂, hlev⟩ := a12_level2 B hB
-  obtain ⟨x₃, hcl⟩ := a12_close2 C hC
+  obtain ⟨x₃, hcl⟩ := a12_close2 C
   obtain ⟨x₄, hcd2⟩ := a12_cdiv2
   obtain ⟨x₅, hcds⟩ := a12_cdivStop
   obtain ⟨x₆, hYhalf⟩ := gold_op_Yhalf
@@ -452,8 +452,8 @@ theorem gold_a12_hA2_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ, �
     htower N (by omega)
   have hQ1 : 1 ≤ opQ := by have := opf_Q2; omega
   have hQlevR : (1 : ℝ) ≤ (opQ : ℝ) := by exact_mod_cast hQ1
-  have hε : (0 : ℝ) < opEps := a12_eps_pos
-  have hw0 : (3 : ℝ) ≤ w0R opEps := a12_hw0
+  have hε : (0 : ℝ) < opEps := opf_eps_pos
+  have hw0 : (3 : ℝ) ≤ w0R opEps := opf_w0R3
   have hx1R : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast (by omega : 1 ≤ N)
   have hyD : opY N ≤ opD N := by
     rw [opY, opD]

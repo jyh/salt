@@ -731,7 +731,7 @@ bound on the UNTWISTED, NORM-form prime sum**; `mrtM` provably runs the wrong wa
 (`pretDistSq_one_le_sum_norm`), and at `f = λ` the route is vacuous by `(log x)^{2+1/10}`
 (`sum_norm_one_sub_liouvilleC`).
 
-**The door — walked to the corpus's own named residue.**  `M4RowMeanSq_L` (`M4RowLinear:965`),
+**The door — walked to the corpus's own named residue.**  `M4RowMeanSq_L` (`M4RowLinear:963`),
 labelled the wave's ⟦RESIDUE⟧ at its own definition site; of its two obstructions ⟦THE WALL⟧ is
 REPAIRED (07-28) and ⟦THE CLASS PRICING⟧ is OPEN and design-tier.
 
@@ -780,7 +780,7 @@ lengths, *"where the capstone is silent"*.  So the dyadic split is `j < j₀` tr
 `j₀ ≤ j` capstone (`M4CoprimeSupply.lean:40`, `M4Maximal.lean:1089`).
 
 **2. ⛔ TWO DIFFERENT OBJECTS ARE CALLED "THE CAPSTONE". THEY ARE NOT THE SAME.**
-* `logChowla2_capstone_final_rawcap'` (`S12FuseCompose.lean:508`) — the **S12** lane.  This is
+* `logChowla2_capstone_final_rawcap'` (`S12FuseCompose.lean:483`) — the **S12** lane.  This is
   the one carrying `S14Compose.lean:415`'s **`⚠ NOT DERIVED` … "refuted at ⟦B1'-3⟧ by §3"**.
 * `M4ChiDyadicRowMeanSq` (`M4Maximal.lean:1091`) — the **M4** lane, and *this* is the one the
   door's dyadic split consumes (`M4Maximal.lean:117`, length-graded `MS j H`).
@@ -897,7 +897,7 @@ earlier were all published first and corrected after.  **Fencing is cheap; retra
 /-! ### THE ROAD BOTTOMS OUT — AND THE CORPUS NAMES ITS OWN FRONTIER
 
 Walked the gates down: `M4SievedDoorSq_L → M4BlockMeanSq_L → M4RowMeanSq_L`.
-`M4RowMeanSq_L` (`M4RowLinear.lean:965`) has **no producer** — established by reading **all six
+`M4RowMeanSq_L` (`M4RowLinear.lean:963`) has **no producer** — established by reading **all six
 of its mentions**, not by a probe: docstring · def · a cross-ref · the `hrow` binder (`:1366`) ·
 an enumeration entry (`:2840`) · one arrow (`:2855`).
 
@@ -933,21 +933,21 @@ own standing rule is a trigger to check, not a finding.  **UNTESTED.** -/
 
 /-! ### THE DOOR'S FOUR GATES, MEASURED — TWO OF THREE REDUCE TO NAMED SMALLER THINGS
 
-`M4RowLinear.m4_hbd_of_live_L` (`:2156`) delivers the door's `hbd` from four bundles.  Probed
+`M4RowLinear.m4_hbd_of_live_L` (`:2154`) delivers the door's `hbd` from four bundles.  Probed
 each with the calibrated producer probe (control `MRTUniformityXi` → 6; decoy → 0):
 
-**`M4GradeGate`** (`M4Close.lean:426`) — `m4_gradeGate_direct` (`M4ClassPrice.lean:741`)
+**`M4GradeGate`** (`M4Close.lean:426`) — `m4_gradeGate_direct` (`M4ClassPrice.lean:736`)
 produces it from **two explicit inequalities and NO other gate**:
 `√(Braw H) ≤ mrtDeliveredGrade (C/2) H` and `δ/4 + 4·2^k/x ≤ mrtDeliveredGrade (C/2) H`.
 *It bottoms out in arithmetic about the delivered grade, not in another Prop socket.*
 
-**`M4SievedDoorSq_L`** (`M4LadderLinear.lean:1774`) — `m4_cover_assembly_L`
-(`M4RowLinear.lean:1488`) produces it from `M4DoorGates_L` + `Bblk ≥ 0` + **`M4BlockMeanSq_L`**.
+**`M4SievedDoorSq_L`** (`M4LadderLinear.lean:1625`) — `m4_cover_assembly_L`
+(`M4RowLinear.lean:1486`) produces it from `M4DoorGates_L` + `Bblk ≥ 0` + **`M4BlockMeanSq_L`**.
 Its own docstring states the gate bundle is *"the same bundle `m4_hbd_of_live_L` reads, so the
 join needs no new hypothesis"* — so this reduction is free at the seam.  ⇒ **it reduces to the
 BLOCK MEAN SQUARE**, which is what `M4Maximal.m4_chiBlockMeanSq_of_shiftBlock` produces.
 
-**`M4DoorGates_L`** (`M4LadderLinear.lean:1792`) is a **structure** — a bundle of regime data, so
+**`M4DoorGates_L`** (`M4LadderLinear.lean:1643`) is a **structure** — a bundle of regime data, so
 its "producer" is an instance construction rather than a theorem.  Not measured here.
 
 ⛔ **I AM NOT CALLING THE GATES CLOSED.**  Today I made four same-signed errors reading the
@@ -977,7 +977,7 @@ geometric weights.  **Measured: 20+ consumption sites for that one lemma across 
 
 ⛔⛔ **THREE CLAIMS, THREE BEATS, ALL ONE LINK TOO EARLY — AND ALL MINE:**
 1. *"the door has NO PRODUCER"* → `mrtUniformityXi_of_absWindowBound_twelve` produces it.
-2. *"the corpus lacks the ANALYTIC estimates"* → `drift_tight` / `class_sum_of_nearRatTight`.
+2. *"lacks ANALYTIC estimates"* → `norm_absWindowSum_le_class_sum_of_nearRatTight`, `…drift_tight`.
 3. *"what is missing is the TERMINAL CANCELLATION"* → strata → doorChiSup → dyadic maximal.
 
 ⇒ **THE DEFECT IS IN MY METHOD, NOT IN THE CORPUS.**  Each time I read to the edge of my own
@@ -3755,8 +3755,8 @@ Given `MRTShortSegmentSplitting` and the minimality of `t₁`, the far arm's bou
 already-landed pieces: the splitting supplies the `f`-free sum's lower bound, and
 `mrtA4ii_far_of_cos_average` turns it into a bound on `𝔻(f·g_𝒥, costwist t)²`.
 
-⇒ **the remaining analytic debt of A.4(ii)'s mid range is EXACTLY `MRTShortSegmentSplitting`**
-(the large-`|t−t₁|` branch, Erdős–Turán + VK, is a separate case and untouched here). -/
+⇒ **the analytic debt of A.4(ii)'s mid range was EXACTLY `MRTShortSegmentSplitting`** (proved
+since: `mrtShortSegmentSplitting_holds`; the large-`|t−t₁|` branch is a separate case). -/
 theorem mrtA4ii_far_of_named_splitting (hsplit : MRTShortSegmentSplitting)
     (f : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (𝒥 : Finset ℕ) (X t t₁ ε : ℝ)
     (hf : ∀ n, ‖f n‖ ≤ 1) (hε : 0 < ε) (hXe : Real.exp 1 ≤ X)
@@ -4388,7 +4388,7 @@ theorem mrtA4ii_high_M_target34 (f : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (�
 
 **Statement act under the helm's word, given in the E34 ladder-repair commission's refuter
 fold (2026-08-31, in the private record)** — the drafting authority the 08/31 sitting left
-on the helm's plate.  Every old name stays byte-untouched and citable; these are SIBLINGS.
+on the helm's plate.  Every old name stays byte-untouched; these are SIBLINGS.
 
 What moves, and what does not:
 * the A.4(ii)/A.5 constant: `1/6 − 1/(3π) − ε` (θ=2/3, MRT's VK) → `1/8 − 1/(4π) − ε`

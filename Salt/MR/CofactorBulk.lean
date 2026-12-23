@@ -14,7 +14,7 @@ ladder bundle `Mt`/`kk`/`Dd`/`Xa` with its ten per-block laws, `TLBlockGates34`,
 `c`/`Cb`/`ShortIntervalDatum` head, and the `S`/`R̄₀`/`C_R` grading register — the ~35 binders
 of `CaseAWide.m4_supplier_complete` that read neither `AdoorL` nor `s13GK` nor `χ`
 (⟦COFK-L⟧ §4: *"the BULK is anchor-blind and unbuilt at both doors; the L re-cut adds ZERO
-to it"*; the precedent is `M4RowLinear.DoorRowCarried_L_gk` (:4349), where this very bundle
+to it"*; the precedent is `M4RowLinear.DoorRowCarried_L_gk` (:4347), where this very bundle
 is CARRIED and never discharged, at BOTH doors).
 
 This file discharges what is discharge**able** and names the rest exactly.
@@ -329,8 +329,8 @@ set_option maxHeartbeats 2000000 in
 The three Skolem constants are hoisted ONCE, outside every quantifier: `Xsk` is
 `CaseAWide.m4_supplier_complete`'s opaque wide threshold, `Kvt K Qm` is
 `RegisterSupply.cofkL_capFreeFloor_at_socket`'s `_vt` floor constant (symbolic — no effective
-bound exists in the corpus, and it rides under the ONE explicit cushion), and `Cb` is
-`GradeConst.exists_shortIntervalDatum`'s short-interval constant at `Cb = 250`.
+bound exists in the corpus, and it rides under the ONE explicit cushion), and `Cb ≥ 0` is
+`GradeConst.exists_shortIntervalDatum`'s short-interval constant (its proof takes `Cb = 250`).
 
 Everything the theorem consumes beyond the register is the terminal's OWN export list
 (`1 ≤ M`, `ε ≥ 1/500`, `518 ≤ loglog H₋`, the cushion) — exactly `RegisterSupply` §4's inputs.
