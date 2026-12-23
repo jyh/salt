@@ -1373,3 +1373,5 @@ o88-math-2026-12-22-76	docs/RESULTS.md	f9f73b76f526	Salt/Maynard/Complete.lean::
 o88-math-2026-12-22-77	docs/RESULTS.md	eacda26e1dac	Salt/Vk/Littlewood.lean::zeta_zero_free_region_littlewood	922e6464bc9f	math	reader-gemini	2026-12-22
 o88-math-2026-12-22-80	docs/RESULTS.md	a7bc65216341	Salt/MR/S16FlatFinal.lean::logChowla2_witnessed_scale_flat_L_v2	6285b2967c71	paper	math	2026-12-22
 o88-math-2026-12-22-81	docs/RESULTS.md	deb3e1541b28	Salt/TwinBar/TwinDoor.lean::wall_or_door	20081a713b98	math	reader-gemini	2026-12-22
+o88-paper-2026-12-22-1	README.md	e2495bc292f2	result:docs/SALT-METHOD.md#the-creed-three-commitments-the-paper-s-5-form-ratified-8-11	8efdbfc012b7	paper	math	2026-12-22
+o88-paper-2026-12-22-2	README.md	2132feb5fd64	result:docs/SALT-METHOD.md#required-the-method-s-invariants-tool-agnostic	4b0e2568d648	paper	math	2026-12-22

@@ -74,8 +74,8 @@ binder (`N7Exit` itself stays open), and says nothing about twin primes.
   `cert54` (`SaltC1/Cert54/Forms.lean`), whose axioms `.github/workflows/c1_certificates.yml` audits.
 - Proofs are checked by the kernel. It cannot check that a statement means what we say it means: that is left to
   structured opposition, agents set to refute a design before it is built, and to the author, whose attention goes to
-  statements, designs and rulings ([the method](docs/SALT-METHOD.md)). No statement is weakened to admit a proof. The record
-  does not show that a person read each statement.
+  statements, designs and rulings ([the method](docs/SALT-METHOD.md)). By rule, no statement is weakened to admit a proof.
+  The record does not show that a person read each statement.
 - A sha cited as `seat` or `seat record` (in a docstring or a doc) names an object in
   the sessions' private record repository, which is not public. It is a provenance
   pointer: no Lean statement depends on it.

@@ -231,8 +231,9 @@ payable as stated.
 ```
 
 (Added 2026-12-22. The last sentence of this correction is out of date. `Salt.MR.s16BandLaneCBoundedL_holds`
-(`Salt/MR/BandRiderBoundedL.lean`), on main since 2026-12-21, proves the hypothesis with the numeral 40 at every `K`, by
-another route, with the constant 129.)
+(`Salt/MR/BandRiderBoundedL.lean`), on main since 2026-12-21, proves the hypothesis with the numeral 40 at every `K`,
+with the constant 129. The estimate is not sharper: the hypothesis leaves its threshold `x₀` free, and the proof takes a
+larger one, which is not computed.)
 
 :1291–1293. The sentence:
 ```text
