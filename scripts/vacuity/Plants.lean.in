@@ -50,13 +50,13 @@ theorem vacBun_useTrade (n : Nat) (_ : VacBunTrade n) : n + 0 = n := rfl
 def vacBorrower : Fin 77 := ⟨5, by omega⟩
 def VacBunLent (n : Nat) : Prop := vacBorrower.val + n < 0
 theorem vacBun_useLent (n : Nat) (h : VacBunLent n) : n = 24 := absurd h (Nat.not_lt_zero _)
--- without the loan the plant tests nothing: the borrower must name a theorem that is not its own
+-- without the loan the plant tests nothing: the borrower must name a theorem of the lender, under either of its names
 #eval show Lean.CoreM Unit from do
   let env ← Lean.getEnv
   let some ci := env.find? `vacBorrower | throwError "no vacBorrower"
   let lent := (ci.value?.getD ci.type).getUsedConstants.filter fun c =>
-    (env.find? c matches some (.thmInfo _)) && !(`vacBorrower).isPrefixOf c
-  if lent.isEmpty then throwError "vacBorrower has borrowed no proof: VacBunLent tests nothing"
+    (env.find? c matches some (.thmInfo _)) && [`vacLender, `vacLenderNew].any (·.isPrefixOf c)
+  if lent.isEmpty then throwError "vacBorrower has borrowed no proof of vacLender: VacBunLent tests nothing"
 def VacBunOld (n : Nat) : Prop := n < 0
 theorem vacBun_useOld (n : Nat) (h : VacBunOld n) : n = 10 := absurd h (Nat.not_lt_zero n)
 def VacBunRef (n : Nat) : Prop := n < 0
