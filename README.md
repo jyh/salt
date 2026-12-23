@@ -85,12 +85,18 @@ commits name them. It is built on [mathlib](https://github.com/leanprover-commun
 other people's projects, and each says so in its header:
 
 - `Salt/Entropy/`: 15 files (`Basic.lean`, `Measure.lean`, `FiniteRange.lean`, `Kernel/`, `Mathlib/`) from the
-  [Polynomial Freiman–Ruzsa project](https://github.com/teorth/pfr), by Terence Tao and the PFR project contributors
+  [Polynomial Freiman–Ruzsa project](https://github.com/teorth/pfr), organized by Yaël Dillies and Terence Tao; its 24
+  authors are listed in its [CITATION.cff](https://github.com/teorth/pfr/blob/a177b2e4abe4b31c8024b9afebe646bf6bb8f91b/CITATION.cff)
   (Apache 2.0, `Salt/Entropy/LICENSE-PFR-Apache-2.0`).
 - `Salt/Brun/SelbergPort.lean` from Arend Mellendijk's
   [SelbergSieve](https://github.com/amellendijk/selberg-sieve4) (Apache 2.0).
 - `Salt/ThreePrimes/Ramanujan.lean` and `SingularSeries.lean`, in part, from Gershon Bialer's
-  [ternary-goldbach-lean](https://github.com/gersh/ternary-goldbach-lean) (Apache 2.0).
+  [ternary-goldbach-lean](https://github.com/gersh/ternary-goldbach-lean) (Apache 2.0). From its NOTICE file:
+
+  ```text
+  Ternary Goldbach in Lean 4
+  Copyright 2026 Gershon Bialer
+  ```
 
 ## Development
 

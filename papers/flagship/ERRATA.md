@@ -13,19 +13,21 @@ The Acknowledgments thank `mathlib` alone, and the introduction calls the proofs
 the author and Claude". Part of the Lean under the theorems is other people's work:
 
 - **The entropy library**: 15 files under `Salt/Entropy/` (`Basic.lean`, `Measure.lean`, `FiniteRange.lean`, `Kernel/`,
-  `Mathlib/`) are adapted from the Polynomial Freiman–Ruzsa (PFR) project (original authors: Terence Tao and the PFR
-  project contributors; upstream commit `a177b2e4abe4b31c8024b9afebe646bf6bb8f91b`; Apache 2.0, the text in
-  `Salt/Entropy/LICENSE-PFR-Apache-2.0`). Shannon entropy, conditional entropy, the chain rule and submodularity in
-  `Salt/Entropy/Basic.lean` are that project's definitions and proofs, unchanged. The entropy decrement under
-  `log_chowla_two_door_only` uses them.
+  `Mathlib/`) are adapted from the Polynomial Freiman–Ruzsa (PFR) project, organized by Yaël Dillies and Terence Tao
+  (its 24 authors are listed in the `CITATION.cff` of `github.com/teorth/pfr`; upstream commit
+  `a177b2e4abe4b31c8024b9afebe646bf6bb8f91b`; Apache 2.0, the text in `Salt/Entropy/LICENSE-PFR-Apache-2.0`). Shannon
+  entropy, conditional entropy, the chain rule and submodularity in `Salt/Entropy/Basic.lean` are that project's
+  definitions and proofs, unchanged but for one notation (its pair `⟨X, Y⟩` is written out as a function). The entropy
+  decrement under `log_chowla_two_door_only` uses them.
 - **The Selberg sieve**: `Salt/Brun/SelbergPort.lean` is adapted from Arend Mellendijk's SelbergSieve project
-  (`github.com/amellendijk/selberg-sieve4`, `SelbergSieve/Selberg.lean`; Apache 2.0). The same theorem uses its upper bound
-  for sifted sets.
+  (`github.com/amellendijk/selberg-sieve4`, `Selberg.lean` and `AuxResults.lean`; Apache 2.0). The same theorem uses
+  its upper bound for sifted sets.
 
 Corrected, the last sentence of the Acknowledgments (:1017–1018):
 ```text
-The formalization builds on \textsf{mathlib}, on the entropy library of the Polynomial Freiman--Ruzsa project (Terence
-Tao and the PFR project contributors), which was ported for it, and on Arend Mellendijk's Lean formalization of the
+The formalization builds on \textsf{mathlib}, on the entropy library of the Polynomial Freiman--Ruzsa project
+(organized by Ya\"el Dillies and Terence Tao; its 24 authors are listed in the \texttt{CITATION.cff} of
+\texttt{github.com/teorth/pfr}), which was ported for it, and on Arend Mellendijk's Lean formalization of the
 Selberg sieve, which was adapted for it; this work stands on the shoulders of these communities.
 ```
 
