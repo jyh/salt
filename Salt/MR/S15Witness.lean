@@ -618,8 +618,8 @@ names `S15CrossingBound` as the ONLY surviving analytic hypothesis.
 ⟦WHAT MOVED⟧ `logChowla2_conditional_sharp` carried TWO objects (`S15Sel'` + `S15CrossingBound`)
 and no witness.  This carries ONE object plus a numeric window, and exhibits `(R, M)`.
 
-⟦WHAT DID NOT⟧ nothing claims the road's constants sit in the window; §5 measures the
-distance (529 bits at `b_floor_cert`). -/
+⟦WHAT DID NOT⟧ nothing puts the road's constants in the window (§5: 529 bits at `b_floor_cert`),
+so `K = 2^21` alone satisfies this (`…_isFree`); for `S15Sel'` see `s15Sel'_witness_reg`. -/
 theorem logChowla2_conditional_sharp_nonvacuous :
     ∃ (ε : ℚ) (Cg K δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < K ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧
@@ -1125,7 +1125,7 @@ names `S15CrossingBound` as the only surviving analytic hypothesis.
 window `x₀ ≤ e^{e^{275}}`, against a chain whose own `x₀` floor is `e^{e^{100}}`.
 
 ⟦WHAT DID NOT MOVE⟧ `hx0win` is a hypothesis, not a discharge: `x₀` is Siegel-ineffective.
-And `S15CrossingBound` is still the one analytic survivor. -/
+`S15CrossingBound` survives. As stated, `K = 2^21` alone satisfies this (`…_isFree`). -/
 theorem logChowla2_conditional_sharp2_nonvacuous :
     ∃ (ε : ℚ) (Cg K δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < K ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧
@@ -1424,7 +1424,7 @@ set_option maxHeartbeats 800000 in
 `logChowla2_conditional_sharp_nonvacuous` at the lever, INHERITING THE PIN: the proof
 fires `logChowla2_conditional_sharp_atK_gk` at `K = 500000` (whose `K ≤ 1.7·10⁸` side
 condition is `norm_num`), and `K` is exported as the FIRST component of the ∃-prefix
-(pinned from `S15Compose.logChowla2_conditional_sharp_atK_gk`).
+(from `S15Compose.logChowla2_conditional_sharp_atK_gk`). `Kc = 2^21` satisfies it (`…_isFree`).
 
 The numeral block is re-derived at that `K`: `s15_sel'_witness_gk` carries the levered block
 exponent `2^(2·500000+342) = 2^1000342`, paid by `s15WitFloor`'s `log H₋ ≥ 10^30`. -/
@@ -1675,7 +1675,7 @@ theorem s15_sel''_witness_gk (Klev : ℕ) (hKle : Klev ≤ 170000000) {Cg δ₀ 
 
 /-- `logChowla2_conditional_sharp2_nonvacuous` at the lever, at the pin
 `K = 500000`.  ⚠ `hx0win` rides inside as before: `x₀` is Siegel-ineffective and NO theorem
-discharges it — the field's wall, carried honestly and named. -/
+discharges it. As stated, `Kc = 2^21` alone satisfies this (`…_isFree`). -/
 theorem logChowla2_conditional_sharp2_nonvacuous_gk :
     ∃ (K : ℕ) (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧
@@ -1859,7 +1859,7 @@ theorem s15_sel''_witness_gk' (Klev : ℕ) (hKle : Klev ≤ 170000000) {Cg δ₀
 /-- **⟦THE RE-CUT CONDITIONAL, REPAIRED⟧** (`logChowla2_conditional_sharp2_nonvacuous_gk'`) —
 `logChowla2_conditional_sharp2_nonvacuous_gk` with the three EPSPIN riders DISCHARGED
 and `K` left free.  ⚠ `hx0win` rides as before: `x₀` is Siegel-ineffective and NO theorem
-discharges it — the field's wall, carried honestly and named. -/
+discharges it. As stated, `Kc = 2^21` alone satisfies this (`…_isFree`). -/
 theorem logChowla2_conditional_sharp2_nonvacuous_gk' (Klev : ℕ) (hKle : Klev ≤ 170000000) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧
