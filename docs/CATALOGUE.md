@@ -1,15 +1,15 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `d1bec18c` · source digest `810f594eb92a211e` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `270db057` · source digest `a3826e485eefa562` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
 | ledgers read | ledgers with audit commands | names parsed | distinct names | resolved | unresolved | audited in 2+ ledgers | repeat mentions folded |
 |---|---|---|---|---|---|---|---|
-| 27 | 25 | 9249 | 9194 | 9192 | 2 | 0 | 55 |
+| 27 | 25 | 9261 | 9206 | 9204 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 24990 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 25016 · corpus Prop-valued names (the hypothesis universe): 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 47 (no-hypothesis-found 40, conditional 7).
 
@@ -21,12 +21,12 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| no-hypothesis-found | 6818 | 299 | 2100 | 4642 | 415 | 425 | 42 |
-| conditional | 1685 | 29 | 220 | 1455 | 101 | 26 | 24 |
+| no-hypothesis-found | 6824 | 299 | 2106 | 4642 | 415 | 425 | 42 |
+| conditional | 1691 | 29 | 226 | 1455 | 101 | 26 | 24 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 477 | 0 | 68 | 367 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| **all** | 9194 | 328 | 2393 | 6663 | 576 | 468 | 67 |
+| **all** | 9206 | 328 | 2405 | 6663 | 576 | 468 | 67 |
 
 **`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: no premise says a proposition of this corpus, or `RiemannHypothesis`, by name. The premises are the binders and whatever the conclusion assumes at any depth (`∃ R, … ∧ (P R → goal)`), and each is read through `∀`, `∃`, `∀ᶠ`, `→` and `∧`. The parser can miss a proposition under `↔` or `∨`, or in an implicit binder. In 58 of these names a premise names a proposition where it is not assumed, or where the parser cannot tell; a section below lists them. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. The names whose premise a reader found open or unproved are marked and listed below; a name with no mark has not been cleared. Read the statement. Earlier versions of this page called this kind `unconditional`.
 
@@ -124,7 +124,7 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.TannGate` | 169 |
 | `Salt.MR.SocketBaseLH` | 163 |
 | `Salt.MR.ShortIntervalDatum` | 98 |
-| `Salt.SW.NoSiegelZerosAt` | 90 |
+| `Salt.SW.NoSiegelZerosAt` | 93 |
 | `Salt.MR.DoorArithFrameRho_L` | 72 |
 | `Salt.MR.M4DoorGates` | 55 |
 | `Salt.MR.SocketBaseL` | 55 |
@@ -172,6 +172,7 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.S15CrossingBound_L_gk` | 13 |
 | `Salt.MR.S16BaseScaleCap96_LH_gk` | 13 |
 | `Salt.MR.S16CofactorSupply_LH_gk` | 13 |
+| `Salt.BV.SiegelWalfisz` | 12 |
 | `Salt.MR.CaseASocket2` | 12 |
 | `Salt.MR.DoorRowZeroBase` | 12 |
 | `Salt.MR.M4GradeGateSplit` | 12 |
@@ -183,7 +184,6 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 | `Salt.MR.S16BandLaneCBoundedL_win` | 10 |
 | `Salt.RH.GRHDirichlet` | 10 |
 | `Salt.Twelve.PhiUpperAtom` | 10 |
-| `Salt.BV.SiegelWalfisz` | 9 |
 | `Salt.HB.N7Exit` | 9 |
 | `Salt.MR.A2Frame` | 9 |
 | `Salt.MR.DoorRowCarriedT0` | 9 |
@@ -599,7 +599,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.TwinBar.parity_wall_unconditional` | Salt/TwinBar/WallUnconditional.lean:43 | `Salt.TwinBar.SieveAgree` |
 | `Salt.TwinBar.no_parity_beating_certificate_unconditional` | Salt/TwinBar/WallUnconditional.lean:56 | `Salt.TwinBar.SieveAgree` |
 
-## no-hypothesis-found (6818)
+## no-hypothesis-found (6824)
 
 | name | file:line | objects |
 |---|---|---|
@@ -6227,6 +6227,12 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.SW.hasLevel_half` | Salt/SW/BombieriVinogradov.lean:39 | sieves |
 | `Salt.SW.psi_BV_at_one` | Salt/SW/BombieriVinogradov.lean:43 | sieves |
 | `Salt.SW.hasLevel_half_at_one` | Salt/SW/BombieriVinogradov.lean:47 | sieves |
+| `Salt.SW.psi_BV_max` | Salt/SW/BombieriVinogradovMax.lean:36 | sieves |
+| `Salt.SW.psi_BV_choice` | Salt/SW/BombieriVinogradovMax.lean:47 | sieves |
+| `Salt.SW.pi_BV_choice` | Salt/SW/BombieriVinogradovMax.lean:58 | sieves |
+| `Salt.SW.psi_BV_max_at_one` | Salt/SW/BombieriVinogradovMax.lean:66 | sieves |
+| `Salt.SW.psi_BV_choice_at_one` | Salt/SW/BombieriVinogradovMax.lean:71 | sieves |
+| `Salt.SW.pi_BV_choice_at_one` | Salt/SW/BombieriVinogradovMax.lean:80 | sieves |
 | `Salt.SW.zeta_full_box_count` | Salt/SW/BoxCompose.lean:193 | sieves |
 | `Salt.SW.zeta_local_density` | Salt/SW/BoxCompose.lean:201 | sieves |
 | `Salt.SW.zeta_local_density_card` | Salt/SW/BoxCompose.lean:208 | zeros, sieves |
@@ -7422,7 +7428,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Weil.stepanov_one_sided_card_le` | Salt/Weil/StepanovSolve.lean:254 | exponential sums |
 | `Salt.Weil.weil_stepanov` | Salt/Weil/WeilStepanov.lean:77 | exponential sums |
 
-## conditional (1685)
+## conditional (1691)
 
 | name | file:line | objects | hypotheses |
 |---|---|---|---|
@@ -7432,7 +7438,10 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.BV.siegelWalfisz_psiTot` | Salt/BV/Defs.lean:76 | sieves | `Salt.BV.SiegelWalfisz` |
 | `Salt.BV.psi_BV_of_siegelWalfisz` | Salt/BV/Dispersion.lean:781 | sieves | `Salt.BV.SiegelWalfisz` |
 | `Salt.BV.psi_BV_of_siegelWalfisz'` | Salt/BV/DispersionClose.lean:439 | sieves | `Salt.BV.SiegelWalfisz` |
+| `Salt.BV.psi_BV_max_of_siegelWalfisz` | Salt/BV/DispersionMax.lean:263 | sieves | `Salt.BV.SiegelWalfisz` |
+| `Salt.BV.psi_BV_choice_of_siegelWalfisz` | Salt/BV/DispersionMax.lean:491 | sieves | `Salt.BV.SiegelWalfisz` |
 | `Salt.BV.bounded_gaps_of_siegelWalfisz_of_bridge` | Salt/BV/Headline.lean:26 | sieves | `Salt.BV.SiegelWalfisz`, `Salt.BV.PsiToPiTransfer` |
+| `Salt.BV.pi_BV_choice_of_siegelWalfisz` | Salt/BV/PrimesMax.lean:110 | sieves | `Salt.BV.SiegelWalfisz` |
 | `Salt.BV.hasLevel_half_of_siegelWalfisz_of_bridge` | Salt/BV/PsiToPi.lean:139 | sieves | `Salt.BV.SiegelWalfisz`, `Salt.BV.PsiToPiTransfer` |
 | `Salt.BV.psiChi_le_of_siegelWalfisz` | Salt/BV/SWChar.lean:96 | sieves, characters | `Salt.BV.SiegelWalfisz` |
 | `Salt.BV.psiChi_le_of_siegelWalfisz_absorbed` | Salt/BV/SWChar.lean:157 | sieves, characters | `Salt.BV.SiegelWalfisz` |
@@ -9042,6 +9051,9 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.RH.noSiegelZeros_of_GRH` | Salt/RH/SevenEighths.lean:45 | other | `Salt.RH.GRHDirichlet` |
 | `Salt.RH.riemannHypothesis_of_GRHDirichlet` | Salt/RH/Targets.lean:201 | other | `Salt.RH.GRHDirichlet` |
 | `Salt.RH.vonKochPsi_three_of_RH` | Salt/RH/VonKochFinal.lean:271 | other | `RiemannHypothesis` |
+| `Salt.SW.hasLevel_half_of_standoff` | Salt/SW/BombieriVinogradovStandoff.lean:34 | sieves | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.SW.psi_BV_choice_of_standoff` | Salt/SW/BombieriVinogradovStandoff.lean:41 | sieves | `Salt.SW.NoSiegelZerosAt` |
+| `Salt.SW.pi_BV_choice_of_standoff` | Salt/SW/BombieriVinogradovStandoff.lean:51 | sieves | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.SW.estermannPositivity_of_interface` | Salt/SW/Estermann.lean:288 | sieves | `Salt.SW.EstermannInterface` |
 | `Salt.SW.bounded_gaps_of_standoff` | Salt/SW/GapsStandoff.lean:33 | sieves | `Salt.SW.NoSiegelZerosAt` |
 | `Salt.SW.card_system_le_rpow` | Salt/SW/JutilaRatio.lean:347 | sieves, characters | `Salt.SW.WellSpacedAt` |
