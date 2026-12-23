@@ -2,7 +2,7 @@
 # belong to (tier numbers), or the tree it was read at (tier read-at), is PINNED under that sentence and never
 # re-keyed (the helm's XF ruling, 2026-11-05). One TAB-separated row each: page, a phrase that occurs EXACTLY
 # ONCE in the page (whitespace-flattened), scope (page | below | next-block), tier. First list: h2c's sweep.
-# NOT here on purpose: papers/flagship/ERRATA.md names a sha for its statements and is main-keyed.
+# No pin on purpose: papers/flagship/ERRATA.md names a sha for its statements and is main-keyed (its not-a-pin row is below).
 #
 # FOREIGN cites (tier foreign): a cite of ANOTHER PROJECT'S file whose path also parses as a path of this
 # repository. One row each: page, the cite's exact text as rekey_cites prints it, the word `cite`, `foreign`.

@@ -13010,7 +13010,7 @@ exp(−M/e) provenance pinned (the e's cancel exactly; W^{−5/2} exact).
 
 ## THE D2 CROSSING COMPLETES: cloud-verify/day-1 — OVERALL PASS (2026-07-28 10:29 PDT)
 
-The independent cloud verification of HEAD 486bd85 (the jason-account
+The independent cloud verification of HEAD 486bd85 (the main-acct
 run, branch cloud-verify/day-1, final push 72802ed): Stage 1 cache
 8564/8564 PASS; Stage 2 full kernel build 9467/9467 PASS (0 errors);
 Stage 3 external-checker replay (leanchecker, the lean4checker
@@ -15676,7 +15676,7 @@ fire order: re-lift ∥ D3 ∥ Rbd wiring → legs ∥ D2 → assembly); C6 the
 θ₂₉₃ lever RECORDED.  ALSO this morning: **APPROVAL — the
 flagship is cleared for publishing** (the arXiv gate is now endorsement
 only; an endorser pending, shortlist fallback ~Friday).  Quota triple at
-council: jason,2,41,19 (5h window 2%, weekly-all 41%, weekly-fable
+council: main-acct,2,41,19 (5h window 2%, weekly-all 41%, weekly-fable
 19%) — wide open for the wave.
 
 **THE FIRST BANK (five Opus executors, dispatched at this entry):**
@@ -18171,7 +18171,7 @@ morning coffee 7/31, which is the one time-claim that was right.)
 
 ## (2026-07-31 07:27 PDT) COUNCIL 0731 C3 RATIFIED: rulings 1-11 whole ("to the const road!"); Rbd_grade SHELVED-with-intent (discharge in whatever form survives B4-SUPPLY); the ruling-6 erratum acknowledged ("a census of readers is not a census of demands")
 
-## (2026-07-31 07:33 PDT) C4 RATIFIED — THE CHRISTENING: house name "the Pearl"; paper #2 = "THE WITNESS" (subtitle: a machine-checked windowed Chowla bound at witnessed scales); the Steinbeck epigraph at the door; JYH's wife's read pending
+## (2026-07-31 07:33 PDT) C4 RATIFIED — THE CHRISTENING: house name "the Pearl"; paper #2 = "THE WITNESS" (subtitle: a machine-checked windowed Chowla bound at witnessed scales); the Steinbeck epigraph at the door; one read pending
 
 ## (2026-07-31 07:37 PDT) B4-SUPPLY SCOPE 4/4: THE WALL IS UNIQUE (all four directions converge on the ONE budget binder) -- and S1 found THE TWO HOLES: the H83 rescale (kernel-certified, kills WALL-A) and THE J-LEVER (the one knob in the statement, not the proof) -- J-REF fires
 
@@ -19844,7 +19844,7 @@ Vocabulary the exit is stated in (all new, all nameable by N8): `lamBB Lam z sid
 
 ## () COUNCIL v7 CONVENED (salt; docs/exploration/council-0804.md): C1 (e) THE WORD on v6 (the ripe decision, led); C2 the road cadence (N3->N4 today, N6->N7 rolling) for confirmation; C3 the human gates (endorsement day; the copyright-waiver filing re-surfaced); C4 the eps0 stone queue-or-hold; C5 housekeeping. The design-doc discussion follows separately per the Captain's order.
 
-## () ⟦⟦⟦ THE WORD IS GIVEN ⟧⟧⟧ JYH, 2026-08-04 morning, verbatim: "what a glorious day this is, I give the word!" -- (e) COMPLETE. The summit protocol's final human gate, passed: the Captain has read the dossier and given the word on **logChowla2_ineffective_v6** -- the unconditional-ineffective log-Chowla-2 corollary, outer NOTHING, conclusion-side NOTHING, the Siegel obstruction the only named survivor -- and with it the PEARL (the witnessed-scale terminal), the TOLL and the SHAPE-FREE TOLL, the 73-row registry, the 1097/1097 crossing. THE CAMPAIGN ARC 7/06 -> 8/04: twenty-nine days from first commit to the word. The word is the MILESTONE, not the announcement -- anything public remains its own later decision under the protocol, the Captain's alone. UNLOCKED: The Witness's Pearl chapter + §5 finalize against v6 (WITNESS-PEARL fires); the summit sentence held ready. ALSO RULED: C2 the cadence CONFIRMED (N3 fires now, N4 behind, N6->N7 rolling); C4 the eps0 stone QUEUED this week; C5 the triple silicon-acct,5,55,41 + jason,0,0,0 in reserve; C3 the endorsement nudge fits around the other-lane priority (the scheduled meeting tomorrow), the copyright-waiver filing as breath allows, ORCID delivered.
+## () ⟦⟦⟦ THE WORD IS GIVEN ⟧⟧⟧ JYH, 2026-08-04 morning, verbatim: "what a glorious day this is, I give the word!" -- (e) COMPLETE. The summit protocol's final human gate, passed: the Captain has read the dossier and given the word on **logChowla2_ineffective_v6** -- the unconditional-ineffective log-Chowla-2 corollary, outer NOTHING, conclusion-side NOTHING, the Siegel obstruction the only named survivor -- and with it the PEARL (the witnessed-scale terminal), the TOLL and the SHAPE-FREE TOLL, the 73-row registry, the 1097/1097 crossing. THE CAMPAIGN ARC 7/06 -> 8/04: twenty-nine days from first commit to the word. The word is the MILESTONE, not the announcement -- anything public remains its own later decision under the protocol, the Captain's alone. UNLOCKED: The Witness's Pearl chapter + §5 finalize against v6 (WITNESS-PEARL fires); the summit sentence held ready. ALSO RULED: C2 the cadence CONFIRMED (N3 fires now, N4 behind, N6->N7 rolling); C4 the eps0 stone QUEUED this week; C5 the triple silicon-acct,5,55,41 + main-acct,0,0,0 in reserve; C3 the endorsement nudge fits around the other-lane priority (the scheduled meeting tomorrow), the copyright-waiver filing as breath allows, ORCID delivered.
 
 ## () OUTSIDE-CAMPAIGN PHASE A COMPLETE — closed inside its ceiling; the salt lesson is the denominator law: compiled is not accepted, and an admitted goal is not a proof
 
