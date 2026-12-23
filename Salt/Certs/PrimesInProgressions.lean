@@ -39,7 +39,7 @@ the same, with the same constants: `sum_max_iff` below proves it in both directi
 * **The hypothesis of the second is an open conjecture**, and nothing here bears on it. The first
   theorem is weaker than its case `θ = 1/2`, because of the factor `(log x)^B`.
 * **The hypothesis of the third is not proved in the corpus**: the first theorem has the factor
-  `(log x)^B`, and it has none. The conclusion of the third is proved without it, by another road:
+  `(log x)^B`, and it has none. The first theorem is enough for the conclusion of the third:
   `cert_bounded_gaps` (`Salt/Certs/BoundedGaps.lean`).
 * **The fourth saves nothing when `Q ≤ x`**: `x²` is then the larger term, and it is of the order of
   the trivial bound. It is not the Barban–Davenport–Halberstam theorem.

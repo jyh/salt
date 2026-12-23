@@ -18,15 +18,17 @@ away from the line `Re s = 1`, and the smaller that product is, the wider the st
 free.**
 
 Write `Q = q(|Im ρ| + 2)` for a zero `ρ` of `L(s, χ)`, `χ` modulo `q`. The known zero-free region
-is `Re ρ ≤ 1 − c/log Q`. With a real zero `β`, `cert_zeros_pushed_away` puts in the place of `c`
+is `Re ρ ≤ 1 − c₀/log Q`. With a real zero `β`, `cert_zeros_pushed_away` puts in the place of `c₀`
 the number `log(c / ((1 − β)(log Q + 2))) / 680`, which grows without bound as the product
-`(1 − β)(log Q + 2)` goes to `0`. That `β` is near to `1` is not enough: `Q` counts as well.
+`(1 − β)(log Q + 2)` goes to `0`; its `c` is another constant. That `β` is near to `1` is not
+enough: `Q` counts as well.
 
 ## WHAT IT DOES NOT SAY
 * **Nothing when `1 − β` is not small.** If `1 − β ≥ c/(log Q + 2)` the logarithm is `≤ 0` and the
   bound says no more than `Re ρ ≤ 1`. So the content is where `β` is nearer to `1` than that.
 * **No value of `c`**: it is some positive number, and the landed theorem says only that it is at
-  most `1/126848`. The exponent `680` is the proof's; nothing says that it is the best.
+  most `1/126848`. The exponent `680` is not the best: the proof has `215` in the same bound for
+  the zeros with `Re ρ ≤ β` and `Re ρ ≤ 1 − c₀/log Q` (`Salt.SW.dh_repulsion_k1_of_floor`).
 * **Not that such a `β` exists.** None is known.
 * **Nothing about zeros of other characters**, and nothing about zeros with `Re ρ < 16/17`.
 
@@ -48,7 +50,7 @@ primitive character.
 
 namespace Salt.Certs
 
-/-- **The same, as a bound for `β`.** There is a `c > 0` such that, for every real primitive
+/-- **The bound for `β`.** There is a `c > 0` such that, for every real primitive
 character `χ` modulo `q > 1`, every real zero `β > 1/2` of its `L`-function and every other zero `ρ`
 with `Re ρ ≥ 16/17`, the distance `1 − β` is at least `c·Q^(−680(1 − Re ρ)) / (log Q + 2)`, where
 `Q = q(|Im ρ| + 2)`. -/
