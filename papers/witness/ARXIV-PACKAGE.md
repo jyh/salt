@@ -1,6 +1,9 @@
 # arXiv package checklist — The Pearl and the Toll
 ### Prepared 2026-08-05 (Sancho); everything here is draft-for-JYH
 
+*(Dated note, 2026-12-22: a plan of 2026-08-05, kept as a record and shortened. The repository has been public since 2026-08-16. The paper is on Zenodo,
+[10.5281/zenodo.22942698](https://doi.org/10.5281/zenodo.22942698), and its corrections are in [ERRATA.md](ERRATA.md).)*
+
 ## State
 - main.tex compiles clean (two passes, exit 0) INCLUDING the ℓ-sweep
   (λ → ℓ in the width role; Liouville-only λ). Sweep is UNCOMMITTED
@@ -41,24 +44,10 @@ true about sources. Options:
 Recommendation: (a) now; (b) decided properly at the Pi stage
 alongside the show-vs-describe ruling already in the register.
 
-## Endorsement (the blocking item — JYH searching)
-Natural candidate shapes, JYH's choice and JYH's words entirely:
-- The formalization∩analytic-NT overlap — people who would actually
-  want to read this: the PrimeNumberTheorem+ project circle (e.g.
-  A. Kontorovich; T. Tao — whose theorem the toll prices, and the
-  note "your entropy-decrement argument, kernel-checked, with the
-  tower's cost made explicit" is honest and specific).
-- Former Caltech/Cornell colleagues active in math.NT.
-- Mechanics: arXiv → New submission → it names the endorsement
-  requirement and generates the request link/code per category;
-  endorser needs recent math.NT authorship. The ask travels well
-  with the abstract attached — it is genuinely interesting.
-
 ## Sequence to submission
 1. JYH finishes the Witness review (tonight, as planned) → batch
    commit (ℓ-sweep + review notes) → freeze PDF.
-2. JYH sends endorsement ask(s) with the abstract.
-3. Metadata + availability sentence ruled (10 minutes, above).
-4. Endorsement arrives → submit same day. Target: this week.
-5. On posting: update ready-response "SENDABLE TODAY" (the paper
+2. Metadata + availability sentence ruled (10 minutes, above).
+3. Submit. Target: this week.
+4. On posting: update ready-response "SENDABLE TODAY" (the paper
    joins the list) + the Pi submission follows on its own clock.

@@ -89,6 +89,6 @@ seal: audit + leanchecker + the statement-honesty pass + your word.)
   mechanical, in hand this morning). Beneath it, a reviewer questions
   inclusion vs. the formal-conjectures version (length, docstrings);
   you have one reply in. Your call on the response; I hold facts.
-- **arXiv endorsements**: Loeffler (sent 7/29) and Buzzard (sent 7/30)
+- **arXiv endorsements**: two endorsers (asked 7/29 and 7/30),
   both pending. Approval re-surface scheduled ~8/4 if quiet.
 - **Flagship #2** (the campaign paper) queues behind the capstone.

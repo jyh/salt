@@ -14500,7 +14500,7 @@ maestro's hands today (the freeze doc + refuter before any wave);
 SECOND-ROAD-SCOPE dispatched for the input dossier (m4_wave_exit's
 six items byte-exact + the reusable-chain census). Standing at
 JYH's side: the D2 re-run (console), the personal-time record
-(review), the endorser outreach (Loeffler first, post-approval).
+(review), the outreach to an endorser (post-approval).
 
 ---
 
@@ -15675,7 +15675,7 @@ window, the full g-arm form); C5 the wave plan AUTHORIZED (no forks;
 fire order: re-lift ∥ D3 ∥ Rbd wiring → legs ∥ D2 → assembly); C6 the
 θ₂₉₃ lever RECORDED.  ALSO this morning: **APPROVAL — the
 flagship is cleared for publishing** (the arXiv gate is now endorsement
-only; Loeffler pending, shortlist fallback ~Friday).  Quota triple at
+only; an endorser pending, shortlist fallback ~Friday).  Quota triple at
 council: jason,2,41,19 (5h window 2%, weekly-all 41%, weekly-fable
 19%) — wide open for the wave.
 
@@ -18166,7 +18166,7 @@ The board opened at ~17:45 and closed at 23:53 PDT, 7/30.  The
 feedback memory [[clock-check]] is updated; the law now reads: run
 `date` before ANY time-of-day narration, INCLUDING the close-of-board
 prose and memory blocks — the stamps are not enough if the words
-around them lie.  (JYH asleep 21-05; the brief waits for their
+around them lie.  (JYH away; the brief waits for their
 morning coffee 7/31, which is the one time-claim that was right.)
 
 ## (2026-07-31 07:27 PDT) COUNCIL 0731 C3 RATIFIED: rulings 1-11 whole ("to the const road!"); Rbd_grade SHELVED-with-intent (discharge in whatever form survives B4-SUPPLY); the ruling-6 erratum acknowledged ("a census of readers is not a census of demands")
