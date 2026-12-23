@@ -1179,7 +1179,7 @@ structure S13CapGate_L (Cq cs T₀ Kq Ks : ℝ) (M Nd q P Q Mr : ℕ) (m₀ : �
       + (2 * (q.totient : ℝ) * Tann + 7 * (q.totient : ℝ) * (((2 * Nd : ℕ)) : ℝ) / q)
           * s13Mtail M Nd P Q) ≤ s13E Nd Tann EP2
 
-/-- `S13CapGate_L (:248)` at the lever.  Nine fields read the base;
+/-- `S13CapGate_L (:1065)` at the lever.  Nine fields read the base;
 `calH (H1doorL M)` is LEVEL 1 and stays. -/
 structure S13CapGate_L_gk (K : ℕ) (Cq cs T₀ Kq Ks : ℝ) (M Nd q P Q Mr : ℕ) (m₀ : ℕ → ℕ)
     (Tann Rrad Rbd CR EP2 εr : ℝ) : Prop where

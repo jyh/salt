@@ -1903,7 +1903,7 @@ The step has three parts:
 * `∫ dt/(1+|t−t₁|)² ≤ 2` over any interval centred at `t₁` — named, and proved later in this file;
 * `|T₀| ≤ 2(log X)^{1/16}` — the radius, available from `abs_sub_le_of_mem_mrtT0`.
 
-⚠️ When written, only the first was landed; `integral_inv_one_add_abs_sub_sq_le_two` (:2128)
+⚠️ When written, only the first was landed; `integral_inv_one_add_abs_sub_sq_le_two` (:2107)
 now proves the integral. It is elementary (`∫₀^c (1+x)^{−2} = 1 − 1/(1+c) ≤ 1`) but needs
 interval-integral machinery, and I did not claim it by asserting it in prose. -/
 
