@@ -1,4 +1,4 @@
-# Rider-shaped statements at the census of 2026-12-21 (main 26b5458c): path::name, shape, class.
+# Rider-shaped statements at the census of 2026-12-21 (main 26b5458c), and those of the shape `hidden` when it was added: path::name, shape, class.
 # See scripts/check_free_riders.py for the shapes, the classes and the limits. `unread` is not a verdict. The file
 # shrinks when a statement is re-stated or deleted; a new line needs a class.
 # kernel: Salt/MR/DoorOrderWitnesses.lean::cert_log_chowla_door_only_isFree
@@ -63,8 +63,6 @@ Salt/HB/Lemma7L.lean::hb_L1_one_sided	rider	ordinary
 Salt/HB/Lemma7L.lean::neg_re_logDeriv_one_le_mult	rider	ordinary
 # read: an `∃ T₀, …, ∀ T, T₀ ≤ T → …` threshold: the statement has no binders before its `∃`, its only upper bound on `T` (`log T ≤ L`) names a variable bound after `T`, so no `T₀` empties the range of `T`, and `1 ≤ log T` holds at every large `T`; its `cq` stands only in `420·L·L^(3/4)·(log L)^5 ≤ cq·(log ramQbase H P j)^2`, met for any `cq > 0` at a large `ramQbase` (with `log T = 30·log ramQbase`, `L = log T`)
 Salt/MR/CapFreeArm.lean::tL_supply_discharged34_local_nocap	order	ordinary
-# read: an `∃ T₀, …, ∀ T, T₀ ≤ T → …` threshold: the statement has no binders before its `∃`, its only upper bound on `T` (`log T ≤ L`) names a variable bound after `T`, so no `T₀` empties the range of `T`, and `|t| ≤ T` holds at every large `T` for the `t` it names; its `cq` stands only in `420·L·L^(3/4)·(log L)^5 ≤ cq·(log ramQbase H P j)^2`, met for any `cq > 0` at a large `ramQbase` (with `log T = 30·log ramQbase`, `L = log T`)
-Salt/MR/CapFreeArm3.lean::tL_supply_discharged34_local_nocap3	order	ordinary
 # kernel: Salt/MR/RiderWitnessesSteps.lean::cofkL_cofactorSupply_L_gk_flat_isFree
 Salt/MR/CofactorBulk.lean::cofkL_cofactorSupply_L_gk_flat	rider	free
 # kernel: Salt/MR/RiderWitnessesSteps.lean::cofkL_cofactorSupply_L_gk_of_bulk_isFree
@@ -87,6 +85,18 @@ Salt/MR/DoorFloor.lean::budget_head_grade_closed_g	order	ordinary
 Salt/MR/DoorFloor.lean::budget_head_sq_at_mrt_floors	order	free
 # kernel: Salt/MR/DoorOrderWitnesses.lean::budget_head_sq_at_mrt_floors_34_isFree
 Salt/MR/DoorFloor.lean::budget_head_sq_at_mrt_floors_34	order	free
+Salt/MR/M4ArithZero.lean::m4_socket_discharged_bandfree_zero	hidden	unread
+Salt/MR/M4ArithZero.lean::m4_socket_discharged_bandfree_zero_gk	hidden	unread
+Salt/MR/M4ArithZeroLinear.lean::m4_socket_discharged_bandfree_zero_L	hidden	unread
+Salt/MR/M4ArithZeroLinear.lean::m4_socket_discharged_bandfree_zero_L_gk	hidden	unread
+Salt/MR/M4ArithZeroLinear.lean::m4_socket_discharged_bandfree_zero_L_gk_kwide	hidden	unread
+Salt/MR/M4ArithZeroLinear.lean::m4_socket_discharged_fused_L	hidden	unread
+Salt/MR/M4ArithZeroLinear.lean::m4_socket_discharged_fused_L_gk	hidden	unread
+Salt/MR/M4ArithZeroLinear.lean::m4_socket_discharged_fused_L_gk_kwide	hidden	unread
+Salt/MR/M4CapWire.lean::m4_socket_discharged_capwired	hidden	unread
+Salt/MR/M4CapWire.lean::m4_socket_discharged_capwired_gk	hidden	unread
+Salt/MR/M4CapWire.lean::m4_socket_discharged_capwired_perBlock	hidden	unread
+Salt/MR/M4CapWire.lean::m4_socket_discharged_capwired_perBlock_gk	hidden	unread
 # read: `Kfl Qm` stands only in the threshold `40·logloglog X + 32·(… + Kfl Qm + 25) < loglog X` under `∀ X`, which a large `X` meets at every `Qm`; no finite `Kfl` makes it false
 Salt/MR/M4LadderLinear.lean::m4_meansq_per_chi_gen_L	rider	ordinary
 # read: `Kfl Qm` stands only in the threshold `40·logloglog X + 32·(… + Kfl Qm + 25) < loglog X` under `∀ X`, which a large `X` meets at every `Qm`; no finite `Kfl` makes it false
@@ -117,6 +127,21 @@ Salt/MR/M4MeanSqPool.lean::m4_meansq_per_chi_gen_pool_gk	rider	ordinary
 Salt/MR/M4MeanSqPrime.lean::m4_meansq_per_chi_gen_join	rider	ordinary
 # read: `Kfl Qm` stands only in the threshold `40·logloglog X + 32·(… + Kfl Qm + 25) < loglog X` under `∀ X`, which a large `X` meets at every `Qm`; no finite `Kfl` makes it false
 Salt/MR/M4MeanSqPrime.lean::m4_meansq_per_chi_gen_join_gk	rider	ordinary
+Salt/MR/M4SocketDischarge.lean::m4_hband_at_door_slot	hidden	unread
+Salt/MR/M4SocketDischarge.lean::m4_hband_at_door_slot_gk	hidden	unread
+Salt/MR/M4SocketDischarge.lean::m4_socket_discharged_bandfree	hidden	unread
+Salt/MR/M4SocketDischarge.lean::m4_socket_discharged_bandfree_gk	hidden	unread
+Salt/MR/M4SocketFused.lean::m4_socket_discharged_fused	hidden	unread
+Salt/MR/M4SocketFused.lean::m4_socket_discharged_fused_gk	hidden	unread
+Salt/MR/M4SocketLinear.lean::m4_hband_at_door_slot_L	hidden	unread
+Salt/MR/M4SocketLinear.lean::m4_hband_at_door_slot_L_gk	hidden	unread
+Salt/MR/M4SocketLinear.lean::m4_socket_discharged_bandfree_L	hidden	unread
+Salt/MR/M4SocketLinear.lean::m4_socket_discharged_bandfree_L_gk	hidden	unread
+Salt/MR/M4SocketLinear.lean::m4_socket_discharged_bandfree_L_gk_kwide	hidden	unread
+Salt/MR/RamErrWS.lean::m4_socket_discharged_capwired_ws	hidden	unread
+Salt/MR/RamErrWS.lean::m4_socket_discharged_capwired_ws_gk	hidden	unread
+Salt/MR/RamErrWS.lean::m4_socket_discharged_capwired_ws_perBlock	hidden	unread
+Salt/MR/RamErrWS.lean::m4_socket_discharged_capwired_ws_perBlock_gk	hidden	unread
 # kernel: Salt/MR/RiderWitnesses.lean::logChowla2_ineffective_v6_isFree
 Salt/MR/RegisterCompose.lean::logChowla2_ineffective_v6	rider	free
 # kernel: Salt/MR/RiderWitnesses.lean::logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_isFree
@@ -125,6 +150,8 @@ Salt/MR/RegisterCompose.lean::logChowla2_witnessed_scale_flat_L_v2_uniform_win_x
 Salt/MR/RegisterCompose.lean::s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist	rider	free
 # kernel: Salt/MR/RiderWitnesses.lean::cofkR_cofactorSupply_L_gk_isFree
 Salt/MR/RegisterRepair.lean::cofkR_cofactorSupply_L_gk	rider	free
+Salt/MR/S13BandBase.lean::s13_hband_at_door_of_gate	hidden	unread
+Salt/MR/S13BandBase.lean::s13_hband_at_door_of_gate_gk	hidden	unread
 # read: the conjunct `DoorCapErrWS_L_gk … E Mtail` beside the rider proves its antecedent (`m4_capE_at_door_L_gk`), so no `E` makes it false
 Salt/MR/S13CapGateLinear.lean::doorCapBundle_at_workingPoint_perBlock_L_gk	rider	ordinary
 # kernel: Salt/MR/RiderWitnessesSteps.lean::s15_crossing_supplied_LH_gk_ceiling_isFree
@@ -141,9 +168,9 @@ Salt/MR/S13FramesB.lean::doorCapBundle_at_workingPoint_perBlock_gk	rider	ordinar
 Salt/MR/S13FramesB.lean::doorCapBundle_family	rider	ordinary
 # read: the conjunct `DoorCapErrWS_gk … E Mtail` beside the rider proves its antecedent (`m4_capE_at_door_gk`; `SocketBase` gives `0 < q`), so no `E` makes it false
 Salt/MR/S13FramesB.lean::doorCapBundle_family_gk	rider	ordinary
-# read: the conjunct `DoorCapErrWS … E Mtail` beside the rider proves its antecedent (`m4_capE_at_door`, from the `E_ge` field; `SocketBase` gives `0 < q`), so no `E` makes it false
+# read: the conjunct `DoorCapErrWS … E Mtail` beside the rider proves its antecedent (`m4_capE_at_door`, from the `E_ge` field; `SocketBase` gives `0 < q`), so no `E` makes it false. This speaks of `E` only: a large `C` makes the gate `S13CapGatePerBlock… C …` fail at every base and does satisfy the statement (this script does not see it: the gate stands under an `∃`)
 Salt/MR/S13FramesB.lean::doorCapBundle_family_perBlock	rider	ordinary
-# read: the conjunct `DoorCapErrWS_gk … E Mtail` beside the rider proves its antecedent (`m4_capE_at_door_gk`; `SocketBase` gives `0 < q`), so no `E` makes it false
+# read: the conjunct `DoorCapErrWS_gk … E Mtail` beside the rider proves its antecedent (`m4_capE_at_door_gk`; `SocketBase` gives `0 < q`), so no `E` makes it false. This speaks of `E` only: a large `C` makes the gate `S13CapGatePerBlock… C …` fail at every base and does satisfy the statement (this script does not see it: the gate stands under an `∃`)
 Salt/MR/S13FramesB.lean::doorCapBundle_family_perBlock_gk	rider	ordinary
 Salt/MR/S15Compose.lean::logChowla2_conditional	rider	unread
 Salt/MR/S15Compose.lean::logChowla2_conditional_gk	rider	unread
@@ -207,6 +234,7 @@ Salt/MR/S16FlatTerminal.lean::logChowla2_witnessed_scale_flat	rider	free
 Salt/MR/S16FlatTerminalLinear.lean::logChowla2_witnessed_scale_flat_L	rider	free
 # kernel: Salt/MR/RiderWitnessesSteps.lean::logChowla2_witnessed_scale_flat_LH_isFree
 Salt/MR/S16FlatTerminalLinearLH.lean::logChowla2_witnessed_scale_flat_LH	rider	free
+Salt/MR/S16ProducersH.lean::m4_hband_at_door_slotH_L_gk	hidden	unread
 # kernel: Salt/MR/RiderWitnesses.lean::logChowla2_ineffective_isFree
 Salt/MR/S16Uniform.lean::logChowla2_ineffective	rider	free
 # kernel: Salt/MR/RiderWitnesses.lean::logChowla2_ineffective_v2_isFree
@@ -215,6 +243,15 @@ Salt/MR/S16Uniform.lean::logChowla2_ineffective_v2	rider	free
 Salt/MR/S16Uniform.lean::logChowla2_witnessed_scale_flat_L_v2_uniform	rider	free
 # kernel: Salt/MR/RiderWitnessesSteps.lean::logChowla2_witnessed_scale_flat_L_v2_uniform_win_isFree
 Salt/MR/S16Uniform.lean::logChowla2_witnessed_scale_flat_L_v2_uniform_win	rider	free
+Salt/MR/SeamLemma14.lean::seam_row_calibrated_station	hidden	unread
+# read: the statement also says that `t₁` is within 1 of the least distance on its window, and for every `t₁` the bound follows from its two premises: the constant alone does not satisfy it
+Salt/MR/SeamSplit.lean::prop_A3_T1_row_split	hidden	ordinary
+# read: the statement also says that `t₁` is within 1 of the least distance on its window, and for every `t₁` the bound follows from its two premises: the constant alone does not satisfy it
+Salt/MR/SeamSplit.lean::prop_A3_T1_row_split_crude	hidden	ordinary
+Salt/MR/SeamTerminal.lean::seam_terminal_dichotomy	hidden	unread
+Salt/MR/SeamTerminal.lean::seam_terminal_row	hidden	unread
+Salt/MR/SupStation.lean::prop_A3_T1_row_station	hidden	unread
+Salt/MR/SupStation.lean::seam_ball_leg_station_M	hidden	unread
 # read: an `∃ T₀, …, ∀ T, T₀ ≤ T → …` threshold: the statement has no binders before its `∃`, its only upper bound on `T` (`log T ≤ L`) names a variable bound after `T`, so no `T₀` empties the range of `T`, and `1 ≤ log T` holds at every large `T`; its own `C` stands only in `collisionGate Xg 25 C`, `(terms in Xg) + C < 0.0678·loglog Xg` with `Xg` bound after `C`, which a large `Xg` meets for any `C`; its `cq` stands only in `420·L·L^(3/4)·(log L)^5 ≤ cq·(log ramQbase H P j)^2`, met for any `cq > 0` at a large `ramQbase` (with `log T = 30·log ramQbase`, `L = log T`)
 Salt/MR/USetGradedPrice.lean::tL_supply_discharged34_local	order	ordinary
 # read: an `∃ T₀, …, ∀ T, T₀ ≤ T → …` threshold: the statement has no binders before its `∃`, its only upper bound on `T` (`log T ≤ L`) names a variable bound after `T`, so no `T₀` empties the range of `T`, and `1 ≤ log T` holds at every large `T`; its `c` stands only in `420·L·L^(3/4)·(log L)^5 ≤ c·(log ramQbase H P j)^2`, met for any `c > 0` at a large `ramQbase` (with `log T = 30·log ramQbase`, `L = log T`)
@@ -272,10 +309,6 @@ Salt/MR/V7SiegelFree.lean::logChowla2_ineffective_v7_of_standoff	rider	free
 Salt/MR/V7SiegelFree.lean::logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_of_standoff	rider	free
 # kernel: Salt/MR/RiderWitnessesSteps.lean::s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist_csfree_of_standoff_isFree
 Salt/MR/V7SiegelFree.lean::s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist_csfree_of_standoff	rider	free
-# read: a conjunct pins `R.Hlo = s15WitFloor2 = ⌈exp (2^400)⌉`, where `loglog Hlo = 400 log 2 ≥ 50`: the antecedent is a fixed true fact and no `R` makes it false
-Salt/MR/VacuityWitnesses.lean::selRegime2_exists	rider	ordinary
-# read: a conjunct pins `R.Hlo = s15WitFloor = ⌈exp (10^30)⌉`, where `loglog Hlo = 30 log 10 ≥ 50`: the antecedent is a fixed true fact and no `R` makes it false
-Salt/MR/VacuityWitnesses.lean::selRegime_exists	rider	ordinary
 # kernel: Salt/MR/RiderWitnesses.lean::logChowla2_ineffective_v5_isFree
 Salt/MR/XThread.lean::logChowla2_ineffective_v5	rider	free
 # kernel: Salt/MR/RiderWitnessesSteps.lean::logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_khoist_isFree
