@@ -14024,7 +14024,7 @@ dies at the same object. The ∀d line is uniform (single register M).
 **THE DEEP FORM (verified, reproduces 2.04e16·Ccc):** the wall is
 **conjugacy, not bookkeeping** — block-free mass ≍ 1/depth against the
 length floor depth·2^18 ≤ log₂H, with the drift line charging
-≍ log₂H (m4Cmax H = 3(log₂H+1), M4Maximal:693 — the SOLE source of
+≍ log₂H (m4Cmax H = 3(log₂H+1), M4Maximal:693 [2026-12-23: that was the definition when this was written, 2026-07-29; since acdffa2b, later that day, the line reads `def m4Cmax (_H : ℕ) : ℝ := 54 / 5`] — the SOLE source of
 the log₂H that cancels the floor EXACTLY). Re-calibrating calQK to
 depth M² buys 1/M² in the mass and pays it back in the floor — the
 product is invariant. No supply-side re-cut at any depth produces the
