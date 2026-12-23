@@ -3549,6 +3549,16 @@ def _self_test_inner():
         _, rows, _ = census(d, "HEAD~1", "HEAD")
         check("ONE HEAD LINE, ONE BASE LINE: a deleted line does not take the head line its neighbour already has: REPORTED",
               [(r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == "m.md"] == [("S.lean:2", "REPORTED", None), ("S.lean:3", "RE-KEYED", "S.lean:2")])
+    with tempfile.TemporaryDirectory() as d:        # the same in the NESTED pass (paper on salt #1065): W has one line twice in a replaced
+        xb = ln("x", 1, 12)                         # block, a cite of Y between the two; Y's line is mapped by Y's own nested pass, so W's
+        cite_repo(d, {"Salt/X.lean": (xb, ln("n", 1, 4) + xb),     # second pass aligns a longer run and offers the kept head line again
+                      "Salt/Y.lean": ("y1\ny2\nref X.lean:5\ny4\n", "top\ny1\ny2\nref X.lean:9\ny4\n"),
+                      "Salt/W.lean": ("w1\nsee X.lean:5\nmid Y.lean:3\nsee X.lean:5\nw5\n", "w1\nmid Y.lean:4\nsee X.lean:9\nw5\n")},
+                  {"m.md": "W.lean:2 and W.lean:4\n"}, {"m.md": "W.lean:2 and W.lean:4\n"})
+        _, rows, _ = census(d, "HEAD~1", "HEAD")
+        check("ONE HEAD LINE, ONE BASE LINE: ... nor in the nested pass: of two twin lines of which HEAD keeps one, the second is "
+              "not given the first's head line on a later pass: REPORTED",
+              [(r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == "m.md"] == [("W.lean:2", "RE-KEYED", "W.lean:3"), ("W.lean:4", "REPORTED", None)])
     with tempfile.TemporaryDirectory() as d:
         sb = "r1\n/-- `alpha` (:3) -/\nr3\nr4\n" + thm("alpha")
         cite_repo(d, {"Salt/S.lean": (sb, "top\n" + sb.replace("(:3)", "(:6)"))}, {"m.md": "see S.lean:2\n"}, {"m.md": "see S.lean:2 and S.lean:2\n"})
