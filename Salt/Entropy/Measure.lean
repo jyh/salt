@@ -8,7 +8,7 @@ Derivative work notice. This file is adapted from the Polynomial Freiman–Ruzsa
 a177b2e4abe4b31c8024b9afebe646bf6bb8f91b (upstream toolchain
 `leanprover/lean4:v4.33.0-rc1`).
 
-Original authors: Terence Tao and the PFR project contributors.
+Original authors: the 24 of its CITATION.cff; organized by Yaël Dillies and Terence Tao.
 
 Modifications for Salt (ported to mathlib v4.32.0-rc1, toolchain
 `leanprover/lean4:v4.32.0-rc1`):

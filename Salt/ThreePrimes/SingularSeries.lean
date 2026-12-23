@@ -3,11 +3,11 @@ Copyright (c) 2026 Jason Hickey. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 
-Proofs in this file are adapted from gersh/ternary-goldbach-lean,
-commit 27df23af6a712895f22204d0d81102baa74f0ebe,
-Math/Problems/TernaryGoldbach/CircleMethodDecomposition/Core.lean and
-Math/Problems/TernaryGoldbach/Core/Lemmas.lean,
-Copyright (c) 2026 Gershon Bialer, released under Apache 2.0.
+Proofs in this file are adapted from gersh/ternary-goldbach-lean (Apache 2.0), commit
+27df23af6a712895f22204d0d81102baa74f0ebe, Math/Problems/TernaryGoldbach/Core/Lemmas.lean and
+Math/Problems/TernaryGoldbach/CircleMethodDecomposition/Core.lean,
+Copyright (c) 2026 Gershon Bialer. From the NOTICE of that project:
+"Ternary Goldbach in Lean 4 / Copyright 2026 Gershon Bialer".
 -/
 import Mathlib
 import Salt.ThreePrimes.Ramanujan
