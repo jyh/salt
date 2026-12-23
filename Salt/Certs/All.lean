@@ -16,6 +16,12 @@ import Salt.Certs.SiegelWalfisz
 import Salt.Certs.LargeSieve
 import Salt.Certs.ChenGoldbach
 import Salt.Certs.TwinBar
+import Salt.Certs.ChowlaSingleScale
+import Salt.Certs.SignTransfer
+import Salt.Certs.TwistedTwinSum
+import Salt.Certs.PrimesInProgressions
+import Salt.Certs.Standoff
+import Salt.Certs.ParityWall
 
 /-!
 # `Salt/Certs/` — the comprehensibility-certificate layer, roll-call
@@ -116,6 +122,40 @@ its docstring exactly what, if anything, was traded for readability.
   and the bar reads `2/3 ≤ log 2` — **non-vacuous AND near-sharp, a 3.9 % margin.**
   The other two certs are hypothesis-free ⇒ EXEMPT.
 
+The six files below certify headline names of `docs/RESULTS.md` that neither paper pins, so they
+have no row in the anchor table. Each says in its header what its theorem does not say.
+
+* `Salt/Certs/ChowlaSingleScale.lean` — `cert_log_chowla_windows`, `cert_log_chowla_along_sequence`,
+  `cert_log_chowla_rated_iff`, `cert_log_chowla_rated`, certifying
+  `Salt.MR.logChowla2_epsFamily_flatDoor_floor_holds` (the first two: an implication, no `Salt.*`
+  name left) and `Salt.MR.logChowla2_v7_rated` (an equivalence: twelve of its fifteen existential
+  variables say nothing about the sum). The windows are ones that the proof chooses, so this is not
+  Tao's theorem.
+
+* `Salt/Certs/SignTransfer.lean` — `cert_sign_function_iff`, `cert_sign_transfer`,
+  `cert_sign_transfer_liouville`, certifying `Salt.HB.S1_le_S2Gen` and
+  `Salt.HB.LamTildeGen_lamR_eq_vonMangoldt`. Direction: **same statements**, written out.
+  `cert_sign_transfer_strict` is the witness: the inequality can be strict.
+
+* `Salt/Certs/TwistedTwinSum.lean` — `cert_twisted_twin_sum`, certifying
+  `Salt.HB.hb_l2c_master_unconditional` and, on its window, `Salt.HB.S1_le_S2`. Direction: **same
+  inequalities**, with the window, the twisted weight and the sum over primes described in the
+  statement.
+
+* `Salt/Certs/PrimesInProgressions.lean` — `cert_bombieri_vinogradov`, `cert_gaps_le_twelve`,
+  `cert_variance_in_progressions`, certifying `Salt.SW.hasLevel_half`, `Salt.Twelve.gaps_le_twelve`
+  and `Salt.LS.bdh`. The maximum over residues is written as a bound for every choice of one residue
+  to each modulus, which is the same statement; the second rests on an open conjecture and says so.
+
+* `Salt/Certs/Standoff.lean` — `cert_standoff_iff`, `cert_no_siegel_zeros_iff`: what the hypothesis
+  of the `_of_standoff` theorems says. Direction: **equivalences**. It certifies a hypothesis, and
+  nothing in it says that the hypothesis is true.
+
+* `Salt/Certs/ParityWall.lean` — `cert_parity_wall`, `cert_parity_wall_count`, certifying
+  `Salt.TwinBar.parity_wall_unconditional_local` and `Salt.TwinBar.siftedSum_sMinus`. Direction:
+  **implication** for the first (the sifting range, the density and the total mass are fixed), and
+  the same equality for the second. It is the wall for primes, not for twin primes.
+
 ## OWED (target list v1, anchored rows remaining)
 `psiTot_pnt` [parked pending anchor ruling] — and NOTHING ELSE anchored.
 **THE WALL (`twin_bar`/`no_twin_weight`/`least_k_theorem`, anchor = Pi's `neutrality_rate`
@@ -184,4 +224,14 @@ open Salt.Tactic in
   -- the obvious F ≡ 0 satisfies every hypothesis and makes the bound read 0 ≤ 0
   Salt.Certs.cert_twin_bar Salt.Certs.cert_no_twin_weight Salt.Certs.cert_least_k
   Salt.Certs.cert_twin_bar_witness
+  -- headline names of docs/RESULTS.md that neither paper pins (no row in the anchor table)
+  Salt.Certs.cert_log_chowla_windows Salt.Certs.cert_log_chowla_along_sequence
+  Salt.Certs.cert_log_chowla_rated_iff Salt.Certs.cert_log_chowla_rated
+  Salt.Certs.cert_sign_function_iff Salt.Certs.cert_sign_transfer
+  Salt.Certs.cert_sign_transfer_liouville Salt.Certs.cert_sign_transfer_strict
+  Salt.Certs.cert_twisted_twin_sum
+  Salt.Certs.cert_bombieri_vinogradov Salt.Certs.cert_gaps_le_twelve
+  Salt.Certs.cert_variance_in_progressions
+  Salt.Certs.cert_standoff_iff Salt.Certs.cert_no_siegel_zeros_iff
+  Salt.Certs.cert_parity_wall Salt.Certs.cert_parity_wall_count
 
