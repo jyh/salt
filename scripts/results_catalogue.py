@@ -285,8 +285,9 @@ def arrow_parts(t: str) -> list[str]:
 
 
 def heads(t: str) -> list[str]:
-    """Head symbol(s) of a type, walking through ∀/→ to the conclusion and through ∧. An `∃` is the head of all that
-    stands in its scope: `∃ c, 0 < c ∧ P c` has the head `Exists`, not `<` and P."""
+    """Head symbol(s) of a type, walking through ∀/→ to the conclusion and through ∧. An `∃` that opens the
+    type or a conjunct is the head of all in its scope: `∃ c, 0 < c ∧ P c` has the head `Exists`, not `<` and P. One
+    that stands further in is not looked for: `P a ∨ ∃ c, c < 3` and `¬ ∃ c, c < 3` have the head `<`."""
     concl = strip_parens(arrow_parts(t)[-1])
     if concl.startswith("∃"): return ["Exists"]
     conj = split_scoped(concl, "∧")
@@ -1504,7 +1505,7 @@ def check_ends() -> list[str]:
 HEADS_ARM = [
     ("P a ∧ (Q b ∧ R c)", ["P", "Q", "R"]), ("∀ n, A n → P n ∧ Q n", ["P", "Q"]), ("a ≤ b", ["≤"]), ("¬ P a", ["Not"]),
     ("∃ c, 0 < c ∧ P c", ["Exists"]), ("P a ∧ ∃ c, 0 < c ∧ Q c", ["P", "Exists"]), ("∀ n, A n → ∃ c, Q c ∧ R n c", ["Exists"]),
-    ("P a ∧ (∃ c, Q c) ∧ R b", ["P", "Exists", "R"]),
+    ("P a ∧ (∃ c, Q c) ∧ R b", ["P", "Exists", "R"]), ("P a ∨ ∃ c, c < 3", ["<"]), ("¬ ∃ c, c < 3", ["<"]),
 ]
 MUTANTS = [
     ("statement-only arm: SWHyp's `: Prop` removed", "Salt/Fx/Defs.lean",

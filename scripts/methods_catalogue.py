@@ -121,7 +121,7 @@ STRUCTURAL_TEXT = (
     "definition body (def/abbrev body after any `fun … =>`, or a Prop structure's fields joined by ∧) of at most "
     "`max_body_chars` characters; (iii) the body contains none of `forbidden_substrings`; (iv) every ∀/∃ in it is "
     "BOUNDED (its binder text, up to the depth-0 comma, contains one of `quantifier_bounds`); (v) every head symbol of "
-    "every ∀/→-part and ∧-conjunct of the body is in `allowed_heads` or is itself a STRUCTURAL corpus Prop (fixpoint); "
+    "every ∀/→-part and ∧-conjunct of the body, under an `∃` too, is in `allowed_heads` or is itself a STRUCTURAL corpus Prop (fixpoint); "
     "(vi) the body references NO corpus declaration other than a STRUCTURAL corpus Prop (so an estimate on a corpus "
     "function — a count, a weighted sum — is never STRUCTURAL: it is a hypothesis). "
     "DISCHARGED and GUARDED take precedence over STRUCTURAL.")
@@ -404,6 +404,17 @@ def def_body(d, decls):
     return b.strip()
 
 
+def body_heads(t: str) -> list[str]:
+    """Every head symbol of a definition body, for rule (v): of each ∀/→-part, of each side of `∧`, and of what stands
+    under an `∃`, which rule (iv) has bounded. `rc.heads` stops at an `∃`: the head of all in its scope is `Exists`."""
+    t = rc.strip_parens(t)
+    parts = rc.arrow_parts(t)
+    if parts == [t]:
+        q = rc.quantified(t) if t.startswith("∃") else None
+        parts = [q[2]] if q else rc.split_scoped(t, "∧")
+    return rc.heads(t) if parts == [t] else [h for p in parts for h in body_heads(p)]
+
+
 def structural_body_ok(d, decls, props, structural) -> bool:
     R = STRUCTURAL_RULE
     b = def_body(d, decls)
@@ -418,13 +429,11 @@ def structural_body_ok(d, decls, props, structural) -> bool:
         if m.start() and b[m.start() - 1] in ".'_": continue
         r = rc.resolve(m.group(0), d.ns, d.opens, decls)
         if r and r != d.name and not (r in props and r in structural): return False
-    parts = rc.arrow_parts(b)
-    for t in parts:
-        for h in rc.heads(t):
-            if h in R["allowed_heads"]: continue
-            r = rc.resolve(h, d.ns, d.opens, props)
-            if r and r in structural and r != d.name: continue
-            return False
+    for h in body_heads(b):
+        if h in R["allowed_heads"]: continue
+        r = rc.resolve(h, d.ns, d.opens, props)
+        if r and r in structural and r != d.name: continue
+        return False
     return True
 
 
@@ -1094,6 +1103,7 @@ def HBeside (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 15
 def HRefuted (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + y < n
 def HStructG (q : ℕ) (A : Finset ℕ) : Prop :=
   ∀ n ∈ A, n ≠ 1 ∧ Nat.Coprime n q
+def HStructE (n : ℕ) : Prop := n ≠ 1 ∧ ∃ k ∈ Finset.range n, n ≤ 2 * k ∧ Nat.Coprime k n
 end Salt.Fx
 ''',
     "Salt/LS/Fx.lean": '''
@@ -1162,6 +1172,7 @@ theorem hinner_from (k : ℕ) : HInner k ∧ (HOpen → 1 ≤ 2) := ⟨fun x => 
 theorem hstructg_at : HStructG 3 ∅ := by simp [HStructG]
 theorem top_f (h : HStructG 5 ∅) : True := trivial
 theorem top_g (h : HScope 1 2) : True := trivial
+theorem top_h (h : HStructE 5) : True := trivial
 section
 variable (hRH : RiemannHypothesis)
 include hRH
@@ -1183,7 +1194,7 @@ end Salt.Fx
 #audit_axioms Salt.Fx.top_a Salt.Fx.top_b Salt.Fx.top_c Salt.Fx.top_d Salt.Fx.top_e
 #audit_axioms Salt.Entropy.ent_uses_ls Salt.LS.ls_core Salt.Entropy.ent_core Salt.Fx.hdis_holds
 #audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_n Salt.Fx.free_o Salt.LS.free_c
-#audit_axioms Salt.Fx.top_f Salt.Fx.top_g
+#audit_axioms Salt.Fx.top_f Salt.Fx.top_g Salt.Fx.top_h
 ''',
     # O114's free-constant baseline for the fixture (check_fixture takes it out before the corpus is indexed):
     # a marked line on a result without a named hypothesis and on a conditional one, a nested `unread` line, a class that is not
@@ -1231,7 +1242,9 @@ EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HPt": "DISCHARGED",
                  # OPEN: its one theorem refutes `∀ n, 1 ≤ n → HRefuted n`, and shows HRefuted nowhere
                  "Salt.Fx.HRefuted": "OPEN",
                  # GUARDED before STRUCTURAL: HStruct's body, with a producer at one argument
-                 "Salt.Fx.HStructG": "GUARDED"}
+                 "Salt.Fx.HStructG": "GUARDED",
+                 # a bounded `∃` in a conjunct: what stands under it is read, and may stand there
+                 "Salt.Fx.HStructE": "STRUCTURAL"}
 # the payoff table counts the GUARDED and the AT-SOME-PARAMETER Props that hang on an audited result (HStructG by top_f, HScope by top_g)
 EXPECT_GUARDED_HUNG = "and are NOT ranked here: 1 and 1 of them hang on at least one audited conditional result (next table)."
 EXPECT_SOME_PAGE = [
@@ -1372,6 +1385,9 @@ MUTANTS = [
      "end Salt.Fx", "theorem hinh_main : HInh 0 := fun x => ⟨x + 1, by omega⟩\nend Salt.Fx", None),
     ("A ∃ exclusion: witness producer becomes direct", "Salt/Fx/Main.lean",
      "wit : ∃ c : ℕ, 0 ≤ c ∧ HWit c", "wit : HWit 0", None),
+    ("A STRUCTURAL (v): under the ∃, a head that is not allowed", "Salt/Fx/Defs.lean",
+     "n ≤ 2 * k ∧ Nat.Coprime k n", "n ≤ 2 * k ∧ Nat.Weird k", None),
+    ("A STRUCTURAL (iv): the ∃ loses its bound", "Salt/Fx/Defs.lean", "∃ k ∈ Finset.range n, n ≤ 2 * k", "∃ k, n ≤ 2 * k", None),
     ("A STRUCTURAL (vi): body calls a corpus function", "Salt/Fx/Defs.lean",
      "∀ n ∈ A, n ≠ 0", "∀ n ∈ A, fxw n ≠ 0", None),
     ("A STRUCTURAL use rule: its only user removed", "Salt/Fx/Main.lean",
