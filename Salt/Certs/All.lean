@@ -339,5 +339,8 @@ open Salt.Tactic in
   Salt.Certs.cert_variance_in_progressions_witness Salt.Certs.cert_Z_iff_twin_primes_witness
   Salt.Certs.cert_twin_ratio_squeeze_witness Salt.Certs.cert_twisted_twin_sum_witness
   Salt.Certs.cert_flat_tower_applied Salt.Certs.cert_fundamental_lemma_interval_witness
+  Salt.Certs.cert_bombieri_vinogradov_max_witness Salt.Certs.cert_bombieri_vinogradov_psi_witness
+  Salt.Certs.cert_moebius_sum_witness Salt.Certs.cert_moebius_sum_twisted_witness
+  Salt.Certs.cert_hilbert_inequality_applied
   Salt.Certs.cert_linear_sieve_applied Salt.Certs.cert_linear_sieve_functions_witness
 

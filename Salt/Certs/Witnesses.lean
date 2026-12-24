@@ -6,7 +6,9 @@ Authors: Jason Hickey, Claude
 import Salt.Certs.BlindWeights
 import Salt.Certs.FlatTower
 import Salt.Certs.FundamentalLemma
+import Salt.Certs.HilbertInequality
 import Salt.Certs.LinearSieve
+import Salt.Certs.Moebius
 import Salt.Certs.NotPretentious
 import Salt.Certs.ParityWall
 import Salt.Certs.PrimesInProgressions
@@ -24,16 +26,16 @@ once at a point where every hypothesis is met, so the kernel has checked that th
 hold together. The points are chosen to be easy, not to be interesting: read the certificates for
 what the theorems say.
 
-**Not here:** `cert_gaps_le_twelve`, `cert_bounded_gaps_of_half`, `cert_twins_of_asymptotic`,
-`cert_no_siegel_zeros_of_zeros_away` and `cert_dichotomy`. Each assumes a statement that is open, or
-that this library does not have, so it cannot be applied here; `scripts/vacuity/DECLARED-UNUSED.tsv`
-says which statement.
+**Not here:** `cert_gaps_le_twelve`, `cert_gaps_le_twelve_of_level`, `cert_bounded_gaps_of_half`,
+`cert_twins_of_asymptotic`, `cert_no_siegel_zeros_of_zeros_away` and `cert_dichotomy`. Each assumes
+a statement that is open, or that this library does not have, so it cannot be applied here;
+`scripts/vacuity/DECLARED-UNUSED.tsv` says which statement.
 -/
 
 namespace Salt.Certs
 
 open Finset ArithmeticFunction
-open scoped ArithmeticFunction.Moebius
+open scoped ArithmeticFunction.Moebius ComplexConjugate
 
 /-! ## Weights with signs, at Liouville's function -/
 
@@ -134,6 +136,25 @@ theorem cert_bombieri_vinogradov_witness :
         ≤ C * x / Real.log x ^ (1 : ℝ) :=
   cert_bombieri_vinogradov 1 one_pos
 
+/-- `cert_bombieri_vinogradov_max` at `A = 1`. -/
+theorem cert_bombieri_vinogradov_max_witness :
+    ∃ B C : ℝ, 0 ≤ B ∧ 0 ≤ C ∧ ∀ x : ℕ, 2 ≤ x → ∀ y a : ℕ → ℕ,
+      (∀ q, y q ≤ x) → (∀ q, (a q).Coprime q) →
+      ∑ q ∈ Icc 1 ⌊√(x : ℝ) / Real.log x ^ B⌋₊,
+          |(#{p ∈ Icc 1 (y q) | p.Prime ∧ p ≡ a q [MOD q]} : ℝ)
+            - (Nat.primeCounting (y q) : ℝ) / q.totient|
+        ≤ C * x / Real.log x ^ (1 : ℝ) :=
+  cert_bombieri_vinogradov_max 1 one_pos
+
+/-- `cert_bombieri_vinogradov_psi` at `A = 1`. -/
+theorem cert_bombieri_vinogradov_psi_witness :
+    ∃ B C : ℝ, 0 ≤ B ∧ 0 ≤ C ∧ ∀ x : ℕ, 2 ≤ x → ∀ y a : ℕ → ℕ,
+      (∀ q, y q ≤ x) → (∀ q, (a q).Coprime q) →
+      ∑ q ∈ Icc 1 ⌊√(x : ℝ) / Real.log x ^ B⌋₊,
+          |(∑ n ∈ Icc 1 (y q) with n ≡ a q [MOD q], Λ n) - (y q : ℝ) / q.totient|
+        ≤ C * x / Real.log x ^ (1 : ℝ) :=
+  cert_bombieri_vinogradov_psi 1 one_pos
+
 /-- `cert_variance_in_progressions` at `x = Q = N + 2`, for every `N`. -/
 theorem cert_variance_in_progressions_witness (N : ℕ) :
     ∑ q ∈ Icc 1 (N + 2), ∑ a ∈ range q with q.Coprime a,
@@ -203,6 +224,42 @@ theorem cert_twisted_twin_sum_witness :
     (cert_twisted_twin_sum (1 : DirichletCharacter ℂ 1) (one_pow 2) hz hl hzx hW
       (Λ' := fun n => ∑ d ∈ n.divisors, (μ d : ℝ) ^ 2 * ((1 : DirichletCharacter ℂ 1) d).re
         * Real.log ((n / d : ℕ) : ℝ)) (fun _ => rfl) rfl rfl).1⟩
+
+/-! ## Sums of the Möbius function, and Hilbert's inequality -/
+
+/-- `cert_moebius_sum` at `A = 1`. -/
+theorem cert_moebius_sum_witness :
+    ∃ (C : ℝ) (y₀ : ℕ), 0 < C ∧ ∀ y : ℕ, y₀ ≤ y →
+      |∑ n ∈ Icc 1 y, (μ n : ℝ)| ≤ C * y / Real.log y ^ (1 : ℝ) :=
+  cert_moebius_sum 1 one_pos
+
+/-- `cert_moebius_sum_twisted` at `A = 1` and the character modulo `1`, which is `1` everywhere: the
+conditions on `q` and `y` hold from some `y₀` on. -/
+theorem cert_moebius_sum_twisted_witness :
+    ∃ (C : ℝ) (y₀ : ℕ), 0 < C ∧ ∀ y : ℕ, y₀ ≤ y → ∀ t : ℝ, |t| ≤ y →
+      ‖∑ n ∈ Icc 1 y, (μ n : ℂ) * (n : ℂ) ^ (t * Complex.I)‖ ≤ C * y / Real.log y ^ (1 : ℝ) := by
+  obtain ⟨C, y₀, hC, h⟩ := cert_moebius_sum_twisted 1 one_pos
+  refine ⟨C, max y₀ 3, hC, fun y hy t ht => ?_⟩
+  have h3 : (3 : ℝ) ≤ y := by exact_mod_cast (le_max_right _ _).trans hy
+  have hl : (1 : ℝ) ≤ Real.log y := by
+    rw [Real.le_log_iff_exp_le (by linarith)]
+    exact (Real.exp_one_lt_d9.le.trans (by norm_num)).trans h3
+  have hq : ((1 : ℕ) : ℝ) ≤ Real.log y ^ 12 := by
+    rw [Nat.cast_one]
+    exact one_le_pow₀ hl
+  refine (le_of_eq (congrArg norm (sum_congr rfl fun n _ => ?_))).trans
+    (h y ((le_max_left _ _).trans hy) 1 1 hq t ht)
+  rw [MulChar.one_apply (isUnit_of_subsingleton _), mul_one]
+
+/-- `cert_hilbert_inequality` at the integers below `N`, which are `1` apart: Hilbert's own case. -/
+theorem cert_hilbert_inequality_applied (N : ℕ) (x : ℕ → ℂ) :
+    ‖∑ i ∈ range N, ∑ j ∈ range N with j ≠ i, x j * conj (x i) / ((j : ℂ) - i)‖
+      ≤ Real.pi * ∑ i ∈ range N, ‖x i‖ ^ 2 := by
+  have h := cert_hilbert_inequality (range N) (fun i => (i : ℝ)) x one_pos fun i _ j _ hij => by
+    have h1 : (1 : ℤ) ≤ |(i : ℤ) - j| :=
+      Int.one_le_abs (sub_ne_zero.mpr (Nat.cast_injective.ne hij))
+    exact_mod_cast h1
+  simpa only [div_one, Complex.ofReal_natCast] using h
 
 /-! ## The flat tower, from `2^(k + 2048)` -/
 
