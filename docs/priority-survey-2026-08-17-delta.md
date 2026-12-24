@@ -103,3 +103,7 @@ The headline sentence and every derived claim must be reissued. Blocking items, 
 10. **Citation hygiene**: repoint FLDutchmann → amellendijk URLs (item 4a); stamp every absence claim "as of 2026-08-17" and re-run the eval-board surface within days of actual submission.
 
 Baseline document: docs/priority-survey-2026-08-11.md (this repository). Lane working artifacts: the private campaign register.
+
+## 6. Correction of 2026-12-23: the library that this re-run missed
+
+`frenzymath/FormalPantheon` (Lean; folder `BoundedGaps`, commit `972a91d3aa27`, pushed on 2026-08-07 and public by 2026-08-16 at the latest) proves Siegel–Walfisz for nonprincipal characters, Bombieri–Vinogradov for ψ with the maximum over y, and prime gaps of at most 600, all with no hypothesis. The note at the head of this page and F65 of `papers/flagship/ERRATA.md` have the statements, the dates and what we did not check.

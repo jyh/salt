@@ -11,7 +11,7 @@ under the generalized Elliott–Halberstam conjecture. So the project runs two l
 1. **The ladder (formalization spine).** Formalize the known frontier, bottom-up:
    Brun's theorem → Siegel–Walfisz and the large sieve (the two axioms that
    one public Lean formalization, `amellendijk/lean-bombieri-vinogradov`, declared; its
-   large sieve is since proved on a branch) → unconditional B–V → GPY →
+   large sieve now has a proof, on a branch) → unconditional B–V → GPY →
    Maynard–Tao ("gaps ≤ 600", then Polymath8b's 246) → the conditional results
    (EH → 12, GEH → 6) → the parity obstruction itself. Some rungs have public
    formalizations elsewhere (among them `frenzymath/FormalPantheon`, public by 2026-08-16,
