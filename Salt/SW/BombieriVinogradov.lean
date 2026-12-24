@@ -11,14 +11,14 @@ import Salt.SW.Gate
 The chain of `Salt/BV/` proves Bombieri–Vinogradov from Siegel–Walfisz, and
 `siegelWalfisz_holds` (`Gate.lean`) proves Siegel–Walfisz. `bounded_gaps_unconditional` composed
 the two through to bounded gaps, and the theorem in the middle had no name of its own. This module
-names it, in the two forms that `Salt/BV/` has. Each proof is one application.
+names it, in the two forms that the chain has. Each proof is one application.
 
 * `psi_BV`: the `ψ`-form, over `q ≤ √x / (log x)^B`, for each `y ≤ x` with the same `B`, `C`.
 * `hasLevel_half`: the `π`-form, `HasLevel (1/2)`, which the Maynard chain takes.
 
-⛔ What neither says. The classical theorem has a maximum over `y ≤ x` INSIDE the sum over `q`;
-here `y` is fixed before the sum. Nothing is said of a modulus above `√x / (log x)^B`, so this is
-not `EH (1/2)`. And `C` rests on Siegel's theorem, so no value of it can be read off.
+⛔ What neither says. Here `y` is fixed before the sum over `q`; for the maximum over `y ≤ x` INSIDE
+it see `psi_BV_choice` and `pi_BV_choice` (`BombieriVinogradovMax.lean`). No modulus above
+`√x / (log x)^B`, so not `EH (1/2)`. `C` rests on Siegel's theorem: no value of it can be read off.
 -/
 
 namespace Salt.SW

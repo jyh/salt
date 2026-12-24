@@ -202,7 +202,7 @@ socket grades at each tight-major `α`, so summing over the set costs the cardin
 Fourier mass is a single object).  The two `2`s are the `(a+b)² ≤ 2a² + 2b²` split.
 
 ⭐ **`hins` is FREE at this set** — `parseval_insert_budget_door`
-(`M4ParsevalStone.lean:341-343`) quantifies over an ARBITRARY `Xi : Finset (ZMod H)`, so it is
+(`M4ParsevalStone.lean:334-336`) quantifies over an ARBITRARY `Xi : Finset (ZMod H)`, so it is
 instantiated at `Xi := bigXiH h R.eps H` with no re-derivation of the Parseval stone.
 
 ⛔ **`hsock` is at the INFLATED cap and that is load-bearing.**  A per-`α` socket at the landed
@@ -318,7 +318,7 @@ theorem sum_bigXiH_norm_windowExpSum_sq_le_sub (h : ℕ) (R : ChowlaRegime) (a :
     (fun m => by ring) hfloor harc hB0 hsock hXi hins
 
 /-- **N4c** (`sum_bigXiH_norm_windowExpSum_sq_le_parseval`) — N4a at the Parseval stone's own
-spelling, the byte-plug for `parseval_insert_budget_door` (`M4ParsevalStone.lean:341`), whose
+spelling, the byte-plug for `parseval_insert_budget_door` (`M4ParsevalStone.lean:334`), whose
 exit carries the `(1/H²)` OUTSIDE the `ξ`-sum and whose integrand is the *difference of two
 window sums*, not a window sum of a difference sequence.  Clone of
 `sum_bigXi_norm_windowExpSum_sq_le_parseval` (`M4Window.lean:510-557`); the two spellings are

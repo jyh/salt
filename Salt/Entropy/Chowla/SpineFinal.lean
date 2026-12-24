@@ -43,7 +43,7 @@ private lemma mutualInfo_window_comm' (R : ChowlaRegime) (H : ℕ) :
   ring
 
 /-- **The spine contradiction, constants lifted to parameters.**  This is the
-body of `log_chowla_two_conditional` (`SpineClose.lean` lines 62–151) with the
+body of `log_chowla_two_conditional` (`SpineClose.lean` lines 92–181) with the
 four producer chains (`hreduce_holds_final`, `primeWindow_sum_inv_ge`,
 `circle_method_estimate`, `bigXi_bounded`) supplied as hypotheses rather than
 `obtain`-ed internally — so the caller controls the `∃`-ordering of the

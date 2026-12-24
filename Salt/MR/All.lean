@@ -459,6 +459,9 @@ import Salt.MR.FlatDoorSevenEighths
 import Salt.MR.V7SiegelFree
 import Salt.MR.V6SiegelFree
 import Salt.MR.DoorReceiptSiegelFree
+import Salt.MR.V7RatedHSiegelFree
+import Salt.MR.StrideDoorSiegelFree
+import Salt.MR.StrideG12bSiegelFree
 
 /-!
 # The Matomäki–Radziwiłł gate track (`MR`) — aggregate import + axiom audit
@@ -6552,12 +6555,12 @@ supply-side inputs the wires consume in place of the two hardest analytic fields
 (`M4CapWire.m4_capRbd_at_door`, `m4_capKS_at_door`); `E_binder` is the implication's own
 antecedent.
 
-⚠ ⟦THE BAND-WIDTH TENSION, banked in the file's header⟧ the gate is a faithful reduction, NOT
-a satisfiability certificate: `range` + `KS_binder` + `KS_gate` force `log Q ≤ log P +
-O(loglog X)` (the band a POINT in the log scale), while `DoorCapErrWS.E_ge`'s coprime-tail
-row then charges `≍ 7φ(q)/q` against an `E` that `E_row` + `EP2_gate` cap at `o(1)`.  That is
-`M4Band`'s own ⟦POINT-vs-BAND WALL⟧ met from the other side.  `KS_gate` and `E_ge` are the
-pair to adjudicate.
+⚠ ⟦THE BAND-WIDTH TENSION, banked in the file's header⟧ the gate is a faithful reduction, NOT a
+satisfiability certificate: `range`, `m0_two`, `m0_bot`, `Mr_sharp` force `Q ≤ 4P` (the band a POINT
+in the log scale), and `E_ge`'s coprime-tail row then charges `≍ 7φ(q)/q` against an `E` that
+`E_row` + `EP2_gate` cap (`M4Band`'s own ⟦POINT-vs-BAND WALL⟧, met from the other side).  Decided
+at `q = 1` in `S13CapGateKill`: no point when `2·10¹³ ≤ M`, `εr ≤ θ₂₉₃`, `0 ≤ T_ann ≤ X` and
+`H₈₃ ≥ 700` (`s13CapGate_one_kill`).
 
 Additive: no landed declaration is touched. -/
 open Salt.Tactic in
@@ -8532,9 +8535,6 @@ open Salt.Tactic in
   Salt.MR.mrtA4ii_far_centre_cap
   Salt.MR.mrtA7_factor_conj
   Salt.MR.mrtA7_factors_differ
-  Salt.MR.mrtA8_of_mvt
-  Salt.MR.mrtA8_mvt_step
-  Salt.MR.mrtA8
   Salt.MR.mrtG
   Salt.MR.MRTLemmaA5
   Salt.MR.MRTLemmaA5_34
@@ -8617,7 +8617,6 @@ open Salt.Tactic in
   Salt.MR.mertens_block_difference
   Salt.MR.pretDistSq_ge_cos_average
   Salt.MR.integral_abs_cos_pi_unit
-  Salt.MR.mrtA4i_halving
   Salt.MR.mrtA4ii_high_M_sixteenth
   Salt.MR.mrt_exponent_gap
   Salt.MR.mrt_exponent_gap_at_Y
@@ -9105,6 +9104,7 @@ where its `h = 1` twin is.  Purely additive; `M4SievedDoorSqH` (base lane) untou
 -- discredit exactly the theorems the certificate exists to defend.
 #audit_axioms Salt.MR.gates_jointly_satisfiable
   Salt.MR.socket_nonvacuous
+  Salt.MR.halaszPrimesChi_eventually
   Salt.MR.mmuChiRate_instantiated
   Salt.MR.logChowla2_capstone_final_const'_graded_gk_flat
   Salt.MR.logChowla2_capstone_final_const'_graded_gk_pinned_flat
@@ -9187,7 +9187,7 @@ terminal's lane, in `¬ Fails` form, at shift `h`.  Composed from the landed doo
 (`Salt/Entropy/Chowla/HloExportFlatH.lean:211`).
 
 ⭐ THE WAVE'S FINDING, AND IT IS A COUNT THAT WENT DOWN.  The commission priced part (iii) as
-`h`-twins of `HloExportMRFlatRoot.m4_exit_socket_split_sq_arc_flatRoot` (`:72`) and
+`h`-twins of `HloExportMRFlatRoot.m4_exit_socket_split_sq_arc_flatRoot` (`:71`) and
 `S16FlatTerminalLinear.m4_doorL2_close_split_sq_gk_flatRoot_L`.  NEITHER IS NEEDED.
 Those two exist at `h = 1` because the `h = 1` register is built in the SPLIT form
 (`a`/`e`, `Bsieve`/`Binsert`) and must be walked back to a door: the socket UNFOLDS
@@ -10640,8 +10640,8 @@ band LINKED to the threshold by the conjunct `flatDesignBase A ≤ Hhi₀` (v1.1
 without it the `A₀` export was INERT — math's kernel finding, B at `A₀ := 0` re-packing to B at
 every `A₀`).  `affFullRangeAt_band_of_not_fails` (K2) reads that sentence into D12
 (`abs_sum_Icc_le_of_windows`, `TwinParityAtomClasses.lean:678`) and out as `AffFullRangeAt` at
-every `N` under the band's roof; `band_Hhi_unbounded_g12b` (K2′) is the receipt that along
-`A₀ → ∞` the band's `Hhi₀`, hence its roof, is unbounded; and K1′,
+every `N` under the band's roof; `band_roof_unbounded_g12b` (K2″) is the receipt that along
+`A₀ → ∞` the band's `Hhi₀`, hence its roof, is unbounded (K2′ keeps too little to say so); K1′,
 `gradedAffHeadAt_g12b_of_at_regime_crowned`, is S-4's K1 with the landed crown in the binder.
 
 ⚠ LABEL: B and K2′ carry math's OWN construction (the refuter's P6 and P7, transcribed by the
@@ -10650,12 +10650,12 @@ statement was refuted by a non-author, the repair was not.  The binder `a ≤ 23
 composition's (the Captain's granted binder), inherited and not added here.  What this does NOT
 buy: D10's ONE `(ε, A)` over an INFINITE `S` — the `(2ε, 1)`-normalisation inside a band and the
 class-scale placement are the next link.  NO NEW MATHEMATICS (a composition of landed
-proofs); nothing here bears on twin primes.  4 names, 4 landed. -/
+proofs); nothing here bears on twin primes.  5 names, 5 landed. -/
 open Salt.Tactic in
 #audit_axioms Salt.MR.gradedAffHeadAt_g12b_of_at_regime_crowned
   Salt.MR.band_not_logChowlaFailsAff_g12b
   Salt.MR.affFullRangeAt_band_of_not_fails
-  Salt.MR.band_Hhi_unbounded_g12b
+  Salt.MR.band_Hhi_unbounded_g12b Salt.MR.band_roof_unbounded_g12b
 /-! ⟦TIER S — THE LADDER⟧ — S-3's BAND, THROUGH THE ENTROPY-ARROW BRIDGE, TO D10's INFINITE SCALE
 SET (`TierSLadder`, 2026-09-14, h2c — THE LADDER freeze v1.1, fired on the helm's word after math's
 non-author pass NO KILL).  Additive only: no landed statement moves.  The bridge gives, per `A₀`,
@@ -11461,3 +11461,49 @@ open Salt.Tactic in
   Salt.MR.mrtUniformityXiL2_holds_flat_of_standoff Salt.MR.mrtDoorReceipt_v7_form_of_standoff
   Salt.MR.flat_chain_generic_of_standoff Salt.MR.flat_v7_generic_of_standoff
   Salt.MR.flat_kswin_generic_of_standoff Salt.MR.mrtUniformityXi_holds_flat_of_sevenEighths
+
+-- The rated spine at every shift, and the flat door at every grade, under a Siegel standoff
+-- (V7RatedHSiegelFree), by proof terms that do not use Siegel's theorem (O13).
+open Salt.Tactic in
+#audit_axioms Salt.MR.s16_bandLaneWinLH_holdsU_of_standoff
+  Salt.Entropy.Chowla.hbudget_holds_h_bounded_of_standoff
+  Salt.Entropy.Chowla.hreduce_holds_final_h_bounded_of_standoff
+  Salt.MR.flat_head_uniform_xceil_h_of_standoff
+  Salt.MR.m4_second_road_L2_H_gk_flatRoot_L_exit_uniform_xceil_khoist_of_standoff
+  Salt.MR.flat_capstone_uniform_win_xceil_kwide_khoist_h_of_standoff
+  Salt.MR.flat_conditional_uniform_win_xceil_kwide_khoist_h_of_standoff
+  Salt.MR.m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_b9_of_standoff
+  Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_b9_of_standoff
+  Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_b9_of_standoff
+  Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_kswin_h_of_standoff
+  Salt.MR.logChowla2_v7_rated_h_of_standoff Salt.MR.flatDoorAllGradesW_holds_of_standoff
+
+-- The stride door and the stride supply at every grade under a Siegel standoff
+-- (StrideDoorSiegelFree), by proof terms that do not use Siegel's theorem (O13).
+open Salt.Tactic in
+#audit_axioms Salt.MR.flat_v7_generic_h_Z_of_standoff
+  Salt.MR.m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_L_of_standoff
+  Salt.MR.m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_L_of_standoff
+  Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_L_of_standoff
+  Salt.MR.flat_kswin_generic_h_Z_of_standoff Salt.MR.flat_chain_generic_h_Z_of_standoff
+  Salt.MR.strideDoorAllGradesW_holds_of_standoff
+  Salt.MR.strideSupplyAllStridesW_of_arrow_of_standoff
+  Salt.Entropy.Chowla.hbudget_holds_aff_of_standoff
+  Salt.Entropy.Chowla.hreduce_holds_final_aff_of_standoff
+  Salt.Entropy.Chowla.log_chowla_aff_of_door_at_regime_uncapped_of_standoff
+  Salt.MR.s4ArrowUncapped_holds_of_standoff Salt.MR.strideSupplyAllStridesW_holds_of_standoff
+  Salt.MR.twinLogWeight_support_infinite_all_P_of_standoff
+
+-- The odd-`Ω` mass on a residue class under a Siegel standoff
+-- (StrideG12bSiegelFree), by proof terms that do not use Siegel's theorem (O13).
+open Salt.Tactic in
+#audit_axioms Salt.Entropy.Chowla.log_chowla_aff_of_door_K_of_standoff
+  Salt.Entropy.Chowla.log_chowla_aff_of_door_g12b_of_standoff
+  Salt.Entropy.Chowla.log_chowla_aff_of_door_unslotted_g12b_of_standoff
+  Salt.MR.flat_v7_generic_h_g12b_of_standoff Salt.MR.flat_kswin_generic_h_g12b_of_standoff
+  Salt.MR.flat_chain_generic_h_g12b_of_standoff
+  Salt.MR.mrtUniformityXiL2Set_holds_flat_floor_g12b_of_standoff
+  Salt.MR.mrtUniformityXiL2AffSet_holds_flat_floor_g12b_of_standoff
+  Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride_g12b_of_standoff
+  Salt.MR.log_chowla_aff_of_door_crowned_unslotted_g12b_of_standoff
+  Salt.MR.zRough_oddOmega_logMass_class_of_standoff

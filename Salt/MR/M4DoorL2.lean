@@ -23,7 +23,7 @@ file bakes in (§2).
 Bank A landed the three pieces of the `L²` door supply and left the fuse open, because the
 import direction forbade closing it in either supplier's own file:
 
-* `parseval_insert_budget_door` (`M4ParsevalStone.lean:341`) — the insert budget at the
+* `parseval_insert_budget_door` (`M4ParsevalStone.lean:334`) — the insert budget at the
   door's gates, `|Ξ|`-FREE;
 * `sum_bigXi_norm_windowExpSum_sq_le_parseval` / `…_twelve` /
   `mrtUniformityXiL2_of_absWindowSqBound` / `l2_budget_line` (`M4Window` §5) — the
@@ -231,7 +231,7 @@ and the compose FAILS — the freeze's own fallback number arriving as a plumbin
 
 The three landed sites at which the socket's `δ₀` is `∀`-bound, and therefore free to be
 instantiated at `δ_sock` independently of anything the spine does:
-`M4SocketFused.m4_socket_discharged_fused` (`:113`), `M4CapWire` (`:566`),
+`M4SocketFused.m4_socket_discharged_fused` (`:113`), `M4CapWire` (`:560`),
 `RamErrWS.m4_socket_discharged_capwired_ws` (`:613`) — and their hoisted twins in
 `S11Hoist.lean` (`:127`, `:192`).  In each, `δ₀` enters the statement only through
 `0 < δ₀`, through `doorRhoOfDelta δ₀` and through the ceiling conjunct

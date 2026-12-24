@@ -9,12 +9,12 @@ import Mathlib
 # V2.SW-maxy — the `y`-uniform lift for the SW piece (`Salt/BV/SWMaxY.lean`)
 
 Design: `docs/blueprints/bv.md`, node `V2.SW-maxy`. The per-`y` Siegel–Walfisz
-bound `‖ψ(y,χ)‖ ≤ K·y/(log y)^A` (for `y ≥ 2`) needs lifting to a `y`-uniform
-statement at the top scale `x`, for the V3.1 assembly's `max_{y ≤ x}`
-packaging. The catch: `t ↦ t/(log t)^A` is *not* monotone all the way down to
-`t = 2` — it is increasing only once `log t > A`, i.e. `t > exp A` — so the
-max over `2 ≤ y ≤ x` needs an extra additive constant to cover the small-`y`
-regime below the threshold `exp A`.
+bound `‖ψ(y,χ)‖ ≤ K·y/(log y)^A` (for `y ≥ 2`) is lifted to a `y`-uniform
+statement at the top scale `x`. The V3.1 assembly (`Dispersion.lean`) takes each
+fixed `y ≤ x` and does not use the lift. The catch: `t ↦ t/(log t)^A` is *not*
+monotone all the way down to `t = 2` — it is increasing only once `log t > A`,
+i.e. `t > exp A` — so the max over `2 ≤ y ≤ x` needs an extra additive constant
+to cover the small-`y` regime below the threshold `exp A`.
 
 ## Route (two-regime split at `T = exp A`)
 
@@ -102,9 +102,9 @@ private theorem monotoneOn_div_log_rpow {A : ℝ} (hA : 0 < A) :
 
 /-- **V2.SW-maxy.** The `y`-uniform lift: for `A > 0` there is a constant
 `C ≥ 0` (the proof takes `C = exp(A)/(log 2)^A`), depending only on `A`, such that for all
-`2 ≤ y ≤ x` (with `x ≥ 3`), `y/(log y)^A ≤ C + x/(log x)^A`. This is exactly
-the shape the V3.1 assembly needs to turn the per-`y` SW bound into a bound
-at the top scale `x` uniform over `y ≤ x`. Route: split at the threshold
+`2 ≤ y ≤ x` (with `x ≥ 3`), `y/(log y)^A ≤ C + x/(log x)^A`. This is the
+shape that turns the per-`y` SW bound into a bound at the top scale `x`
+uniform over `y ≤ x`; the V3.1 assembly does without it. Route: split at the threshold
 `T = exp A` — below `T`, `y/(log y)^A ≤ T/(log 2)^A = C` since `log y ≥ log 2`
 for `y ≥ 2`; above `T` (where `x ≥ y > T` too), `monotoneOn_div_log_rpow`
 gives `y/(log y)^A ≤ x/(log x)^A` directly. -/

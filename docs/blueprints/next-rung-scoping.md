@@ -17,7 +17,7 @@
 > *(Dated note, 2026-12-22: the same holds of its sentences that nobody, in any assistant, has the large
 > sieve, Vaughan's identity, Siegel–Walfisz, Bombieri–Vinogradov or Maynard–Tao. By their own accounts
 > `kimihiro64/bombieri-vinogradov` and `google-deepmind/formal-papers` prove Siegel–Walfisz and Bombieri–Vinogradov, and
-> `AxiomMath/PrimeGapsLib` proves Maynard–Tao from Bombieri–Vinogradov; `amellendijk/lean-bombieri-vinogradov` has Vaughan's identity and, on a branch, the large sieve. We built only that last one (`docs/priority-survey-2026-08-17-delta.md`, rows 2 and 7).)*
+> `AxiomMath/PrimeGapsLib` proves Maynard–Tao from Bombieri–Vinogradov; `amellendijk/lean-bombieri-vinogradov` has Vaughan's identity and, on a branch, the large sieve. We built only that last one (`docs/priority-survey-2026-08-17-delta.md`, rows 2 and 7). Added 2026-12-23: `frenzymath/FormalPantheon` proves Siegel–Walfisz and Bombieri–Vinogradov too, with no hypothesis (`papers/flagship/ERRATA.md`, F65). Other public repositories have, by their own accounts, Lean proofs of Chen's theorem (dated September 2026) and of the two-point Chowla statement with logarithmic averaging (dated November 2026): section 7 of the same survey page.)*
 
 *Fable, 2026-07-07. Recon: four-agent sweep over the local mathlib pin
 (360da6fa, 2026-06-18), external Lean/Isabelle artifacts, and a full

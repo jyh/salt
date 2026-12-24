@@ -664,7 +664,7 @@ moves. -/
 set_option maxHeartbeats 1000000 in
 -- The eighteen-slot `hcapWS` body re-elaborates against the wire's own family shape (the same
 -- cause as `S11Hoist` §5, from which this block is extracted).
-/-- `m4_fuse_hcap_of_capWS (:122)` at the lever. -/
+/-- `m4_fuse_hcap_of_capWS (:123)` at the lever. -/
 theorem m4_fuse_hcap_of_capWS_gk (K : ℕ) :
     ∃ Cq cs T₀ Kq Ks : ℝ, 0 < Cq ∧ 0 < cs ∧ 3 ≤ T₀ ∧ 0 < Kq ∧ 0 < Ks ∧
       ∀ (R : ChowlaRegime) (M : ℕ) (cU : ℕ → ℂ) (ε : ℕ → ℝ),
@@ -710,7 +710,7 @@ theorem m4_fuse_hcap_of_capWS_gk (K : ℕ) :
 
 /-! ## §2 — THE TWO TERMINAL CONJUNCTS -/
 
-/-- `m4_closure_fuse_zero'_nonneg (:225)` at the lever. -/
+/-- `m4_closure_fuse_zero'_nonneg (:201)` at the lever. -/
 theorem m4_closure_fuse_zero'_nonneg_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Ct : ℝ, 0 < Ct ∧
       ∀ (Cp : ℝ), 0 ≤ Cp →
@@ -771,7 +771,7 @@ theorem m4_closure_fuse_zero'_nonneg_gk (K : ℕ) (hK : K ≤ 170000000) :
 set_option maxHeartbeats 1000000 in
 -- The statement re-elaborates the full residue against the re-cut prefix (as in `S12Compose`
 -- §3/§4).
-/-- `logChowla2_capstone_final' (:318)` at the lever. -/
+/-- `logChowla2_capstone_final' (:292)` at the lever. -/
 theorem logChowla2_capstone_final'_gk (K : ℕ) (hK : K ≤ 170000000)
     (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (Kc δ₀ Ct Cq cs T₀ Kq Ks : ℝ) (x₀ Hcap : ℕ),
@@ -951,7 +951,7 @@ theorem logChowla2_capstone_final'_gk (K : ℕ) (hK : K ≤ 170000000)
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §4.
-/-- `logChowla2_capstone_final_rawcap' (:530)` at the lever. -/
+/-- `logChowla2_capstone_final_rawcap' (:483)` at the lever. -/
 theorem logChowla2_capstone_final_rawcap'_gk (K : ℕ) (hK : K ≤ 170000000)
     (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (Kc δ₀ Ct Cq cs T₀ Kq Ks : ℝ) (x₀ Hcap : ℕ),

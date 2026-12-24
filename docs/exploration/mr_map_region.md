@@ -61,7 +61,7 @@ Matomäki–Radziwiłł gate.
 The terminal surface `log_chowla_two_final`
 (G: Salt/Entropy/Chowla/SpineFinal.lean:261–273) is conditional ONLY on
 `MRTUniformity R δ` (δ ≤ δ₀ = R.eps/(2K)) plus the explicit entropy-decrement
-residuals (t, g, shellError budget). `MRTUniformity R δ`
+residuals (t, g, shellError budget). (2026-12-23: that residual cannot be met at `c₀ = 1`; the theorem's docstring says so since 2026-07-19 and names what to cite instead, `log_chowla_two_door_only`.) `MRTUniformity R δ`
 (G: Salt/Entropy/Chowla/MRTDoor.lean):
 `∀ H ∈ [R.Hlo, R.Hhi], ∀ α : ℝ, ∫ ‖windowExpSum H n α‖ d(logMeasure R.x R.ω) ≤ δ·H`
 — Tao arXiv:1509.05422v2 Prop 2.4, a THEOREM in the literature (from MRT 1503.05121),

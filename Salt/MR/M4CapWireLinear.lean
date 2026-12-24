@@ -38,12 +38,6 @@ open Salt.Entropy.Chowla
 `doorCap_hXN` and `doorCap_hN2` are door-FREE and are the landed lemmas, reused. -/
 
 
-/-- `doorCoeffU` unfolded — the shape `RbdSupply.rbd_binder_of_doorSocket_free` produces. -/
-theorem doorCoeffU_eq_L (M : ℕ) :
-    doorCoeffU_L M
-      = memSCoeff (calP (AdoorL M) (3072 * M)) (calQK (AdoorL M) (3072 * M) M) 2 liouvilleC :=
-  rfl
-
 /-- The untwisted door coefficient is `1`-bounded (`memSCoeff` only deletes terms). -/
 theorem norm_doorCoeffU_le_one_L (M n : ℕ) : ‖doorCoeffU_L M n‖ ≤ 1 :=
   norm_memSCoeff_le_one liouvilleC_norm_le_one _ _ 2 n
@@ -52,10 +46,6 @@ theorem norm_doorCoeffU_le_one_L (M n : ℕ) : ‖doorCoeffU_L M n‖ ≤ 1 :=
 theorem doorRowDatumU_supp0_L (M Nd : ℕ) {n : ℕ} (h : (n : ℝ) ≤ ((Nd : ℕ) : ℝ)) :
     winCutH Nd (doorCoeffU_L M) n = 0 :=
   winCutH_supp0 _ h
-
-/-- The door row datum is `1`-bounded. -/
-theorem norm_doorRowDatumU_le_one_L (M Nd n : ℕ) : ‖winCutH Nd (doorCoeffU_L M) n‖ ≤ 1 :=
-  norm_winCutH_le (norm_doorCoeffU_le_one_L M) n
 
 /-! ## §2 — ⟦THE RESIDUE BUNDLE⟧ `DoorCapBase_L`
 
@@ -573,18 +563,12 @@ theorem m4_hcap_at_door_perBlock_L :
 /-! ## §GK — the `G`-lever twins, at the LINEAR door -/
 
 
-/-- `doorCoeffU_eq` (:117), at the lever. -/
-theorem doorCoeffU_eq_L_gk (K M : ℕ) :
-    doorCoeffU_L_gk K M
-      = memSCoeff (calP (AdoorL M) (s13GK K M)) (calQK (AdoorL M) (s13GK K M) M) 2 liouvilleC :=
-  rfl
-
-/-- `doorRowDatumU_supp0` (:127), at the lever. -/
+/-- `doorRowDatumU_supp0` (:121), at the lever. -/
 theorem doorRowDatumU_supp0_L_gk (K M Nd : ℕ) {n : ℕ} (h : (n : ℝ) ≤ ((Nd : ℕ) : ℝ)) :
     winCutH Nd (doorCoeffU_L_gk K M) n = 0 :=
   winCutH_supp0 _ h
 
-/-- `DoorCapBase` (:179), at the lever.  Seven of the fifty-eight fields read the ladder and
+/-- `DoorCapBase` (:173), at the lever.  Seven of the fifty-eight fields read the ladder and
 move — `P_three`, `PQ`, `QTann`, `kappa30Q`, `VJ_bound`, `budget`, `E_binder`; the other
 fifty-one are VERBATIM (`calH (H1doorL M)` is LEVEL 1). -/
 structure DoorCapBase_L_gk (K : ℕ) (Cq cs T₀ Kq Ks : ℝ) (M Nd q Xd P Q Mr Jb : ℕ)
@@ -747,7 +731,7 @@ structure DoorCapBase_L_gk (K : ℕ) (Cq cs T₀ Kq Ks : ℝ) (M Nd q Xd P Q Mr 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §3: one application of a ~45-binder capstone, whose whole hypothesis list is
 -- re-elaborated against the levered instantiation.
-/-- `m4_hcap_at_door` (:351), at the lever.  The capstone is `(P, Q)`-abstract, so this is one
+/-- `m4_hcap_at_door` (:345), at the lever.  The capstone is `(P, Q)`-abstract, so this is one
 RE-INSTANTIATION at `calP (AdoorL M) (s13GK K M)` / `calQK (AdoorL M) (s13GK K M) M`. -/
 theorem m4_hcap_at_door_L_gk (K : ℕ) :
     ∃ Cq cs T₀ Kq Ks : ℝ, 0 < Cq ∧ 0 < cs ∧ 3 ≤ T₀ ∧ 0 < Kq ∧ 0 < Ks ∧
@@ -804,7 +788,7 @@ theorem m4_hcap_at_door_L_gk (K : ℕ) :
   rw [chiBarCoeff_doorRowDatum_L_gk] at hres
   simpa using hres
 
-/-- `m4_capRbd_at_door` (:423), at the lever — the supplier is `(P, Q)`-abstract, so this is a
+/-- `m4_capRbd_at_door` (:417), at the lever — the supplier is `(P, Q)`-abstract, so this is a
 re-instantiation at the levered K-family. -/
 theorem m4_capRbd_at_door_L_gk (K : ℕ) {q M Nd Xd P Q : ℕ} {Tann Rrad Rbd : ℝ}
     (hs : ∀ (t₁ : ℝ) (χ : DirichletCharacter ℂ q),
@@ -823,7 +807,7 @@ theorem m4_capRbd_at_door_L_gk (K : ℕ) {q M Nd Xd P Q : ℕ} {Tann Rrad Rbd : 
   intro χ j hj t ht
   exact hbind j hj (χ, t) ht
 
-/-- `DoorCapBasePerBlock` (:612), at the lever. -/
+/-- `DoorCapBasePerBlock` (:606), at the lever. -/
 structure DoorCapBasePerBlock_L_gk (K : ℕ) (Cq cs T₀ Kq Ks : ℝ) (M Nd q Xd P Q : ℕ)
     (Mr : ℕ → ℕ) (Jb : ℕ) (b cf : ℕ → ℂ)
     (Tann VJ V Lr η εd εr Rbd CR KS E EP2 : ℝ) : Prop where
@@ -985,7 +969,7 @@ structure DoorCapBasePerBlock_L_gk (K : ℕ) (Cq cs T₀ Kq Ks : ℝ) (M Nd q Xd
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §3: one application of a ~45-binder capstone.
-/-- `m4_hcap_at_door_perBlock` (:811), at the lever. -/
+/-- `m4_hcap_at_door_perBlock` (:805), at the lever. -/
 theorem m4_hcap_at_door_perBlock_L_gk (K : ℕ) :
     ∃ Cq cs T₀ Kq Ks : ℝ, 0 < Cq ∧ 0 < cs ∧ 3 ≤ T₀ ∧ 0 < Kq ∧ 0 < Ks ∧
       ∀ (R : ChowlaRegime) (M : ℕ) (cU : ℕ → ℂ) (ε : ℕ → ℝ),

@@ -123,14 +123,6 @@ lemma rankin_tail_le {m : ℕ} (hm : Squarefree m) {α : ℝ} (hα : 0 ≤ α)
 squarefree `r ≤ z` is exactly a divisor of `z#` that is `≤ z`. The gap `P(z) − H(z)` is the
 `z`-smooth tail, Rankin-bounded by §1. -/
 
-/-- Two distinct primes are relatively prime (the primorial-squarefree ingredient). -/
-lemma isRelPrime_of_primes_ne {p r : ℕ} (hp : p.Prime) (hr : r.Prime) (hpr : p ≠ r) :
-    IsRelPrime p r := by
-  intro d hdp hdr
-  rcases (Nat.dvd_prime hp).mp hdp with rfl | rfl
-  · exact isUnit_one
-  · exact absurd ((Nat.prime_dvd_prime_iff_eq hp hr).mp hdr) hpr
-
 /-- **The support bridge (index sets).** The squarefree naturals `≤ z` are exactly the divisors of
 the primorial `z#` that are `≤ z`: a squarefree `r ≤ z` divides `z#` (its primes are `≤ r ≤ z`), and
 every divisor of the squarefree `z#` is squarefree. -/
