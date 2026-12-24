@@ -15,6 +15,12 @@ name: Reach census
 # none (RESULTS.md or a census script alone), this file's own run walks from main's cache.
 # Red on an owed row (parse rc 1) or on a run that is not clean (rc 2). It is not a required
 # check and blocks no merge. Not on workflow_run: one walk a night, not one per merge.
+# OWED BY NAME (2026-12-23): `OWED_BY_NAME` in the script lists REACHES rows whose twin is owed, each
+# with a date, an owner and a reason. `parse` prints a listed row with its date and does not count it
+# as owed through that day (the UTC day of the run); from the next day the row is red again, and a
+# name that is not listed is red as before. The walk and `gen` do not read the list, so the advisory
+# rule below stands as written; an edit of the list changes a verdict and not `gen`, and its check is
+# the run on that pull request and main's next run.
 # The build cache is RESTORED from main's Lean job and never saved here.
 # TIMEOUT: 360 min on every run, the hosted ceiling (300 until 2026-12-23: run 51320909099, #1074, spent
 # 264 min building 1,079 modules and was cut in its second walk). A pull request that edits low modules misses most of main's
