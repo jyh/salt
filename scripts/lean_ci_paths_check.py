@@ -45,7 +45,7 @@ level are pinned exactly, as written, so a key ADDED beside a pinned value (`she
 workflow's own `env:`, are not read; the annotation is checked against the toolkit's escaping rules as written down here, not read back from the
 check run.
 """
-import argparse, json, os, re, subprocess, sys, tempfile
+import argparse, contextlib, io, json, os, re, subprocess, sys, tempfile
 
 WF = ".github/workflows/lean_action_ci.yml"
 REACH_WF = ".github/workflows/reach_census.yml"
@@ -73,7 +73,9 @@ def load_patterns(path=WF):
     return pats
 
 def load_reach_paths(path=REACH_WF):
-    """The `paths:` list of the reach census's `pull_request:` trigger, read as text: one quoted pattern a line."""
+    """The `paths:` list of the reach census's `pull_request:` trigger, read as text: one single-quoted pattern a line.
+    A line inside the list in any other form that YAML takes (double quotes, no quotes, a comment behind the item) is
+    refused by name: a list cut short there would send a change of the paths behind it to neither road."""
     pats, at = [], None
     with open(path, encoding="utf-8") as f:
         for line in f:
@@ -86,8 +88,11 @@ def load_reach_paths(path=REACH_WF):
             else:
                 if not text or text.startswith("#"): continue
                 m = re.match(r"^      - '([^']+)'$", line.rstrip())
-                if not m: break
-                pats.append(m.group(1))
+                if m: pats.append(m.group(1)); continue
+                if text.startswith("-") or len(line) - len(line.lstrip()) > 4:
+                    raise SystemExit(f"{path}: a line of the pull_request paths that this reader cannot read: {text!r} "
+                                     "(write each as `      - 'pattern'`, a comment on a line of its own)")
+                break
     if not pats:
         raise SystemExit(f"no pull_request paths in {path}")
     return pats
@@ -670,7 +675,42 @@ def self_test(path=WF):
                            'python3 scripts/lean_ci_paths_check.py --decide "$GITHUB_EVENT_NAME" >> "$GITHUB_OUTPUT"'],
         f"inputs' output `run` is the decide step's, and that step runs the self-test and then --decide into $GITHUB_OUTPUT (got {inp['maps'].get('outputs')}, {dec['run']})")
     # --- the reach census on this run's build ------------------------------------------------------------------------
-    reach_pats = load_reach_paths(REACH_WF)
+    try:
+        reach_pats, unread = load_reach_paths(REACH_WF), ""
+    except (SystemExit, OSError, ValueError) as e:
+        reach_pats, unread = [], str(e)
+    arm(not unread, f"the reach census's own path list is read whole (got {unread!r})")
+    with open(REACH_WF, encoding="utf-8") as f:
+        reach_text = f.read()
+    with tempfile.TemporaryDirectory() as d:
+        probe = os.path.join(d, "reach.yml")
+        for form, item in (("double quotes", '      - "Salt.lean"\n'), ("no quotes", "      - Salt.lean\n"),
+                           ("a comment behind the item", "      - 'Salt.lean' # the root\n"), ("an item at the key's own depth", "    - 'Salt.lean'\n")):
+            with open(probe, "w", encoding="utf-8") as f:
+                f.write(reach_text.replace("      - 'Salt.lean'\n", item))
+            try:
+                got = f"{len(load_reach_paths(probe))} paths"
+            except SystemExit as e:
+                got = str(e)
+            arm(reach_text.count("      - 'Salt.lean'\n") == 1 and repr(item.strip()) in got,
+                f"an item of that list in another form ({form}) is refused by name, never the end of the list (got {got!r})")
+    # main() with a list that cannot be read: the Lean run's own answer stands, and the census walks what is built.
+    def unreadable(path=REACH_WF):
+        raise SystemExit("the list cannot be read")
+    kept = {k: globals()[k] for k in ("load_reach_paths", "changed_files")}
+    for event, files, want in (("pull_request", ["Salt.lean"], "run=true\ncensus=true\n"), ("pull_request", ["papers/x.tex"], "run=false\ncensus=false\n"),
+                               ("schedule", [], "run=true\ncensus=false\n")):
+        out, argv = io.StringIO(), sys.argv
+        globals().update(load_reach_paths=unreadable, changed_files=lambda files=files: files)
+        sys.argv = [argv[0], "--decide", event, "--workflow", path]
+        try:
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                main()
+        except SystemExit as e:
+            out.write(f"died: {e}")
+        finally:
+            sys.argv = argv; globals().update(kept)
+        arm(out.getvalue() == want, f"--decide {event} on {files} with an unreadable census list prints {want!r} (got {out.getvalue()!r})")
     for must in ("Salt/**/*.lean", "SaltC1/**/*.lean", "docs/RESULTS.md", "scripts/o13_census.py", REACH_WF):
         arm(must in reach_pats, f"the reach census's own path list holds {must!r}")
     for event, files, want in CENSUS_FIXTURES:
@@ -748,9 +788,14 @@ def main():
         pats = load_patterns(a.workflow)
         files = changed_files() if a.decide == "pull_request" else []
         run = decide_run(a.decide, files, pats)
-        census = decide_census(a.decide, files, pats, load_reach_paths())
-        # stdout is $GITHUB_OUTPUT: two lines, nothing else
+        # stdout is $GITHUB_OUTPUT: two lines, nothing else. `run` goes first and alone: a census list that cannot be
+        # read is the census's trouble, and the census then walks every build that runs.
         print(f"run={'true' if run else 'false'}")
+        try:
+            census = decide_census(a.decide, files, pats, load_reach_paths() if a.decide == "pull_request" else [])
+        except (SystemExit, OSError, ValueError) as e:
+            census = run
+            print(f"decide: the reach census's path list was not read, so it walks if the build runs: {e}", file=sys.stderr)
         print(f"census={'true' if census else 'false'}")
         print(f"decide: {a.decide}, {len(files)} changed path(s), build {'RUNS' if run else 'is SKIPPED'}, "
               f"the reach census {'walks this build' if census else 'does not walk this build by itself'}", file=sys.stderr)
