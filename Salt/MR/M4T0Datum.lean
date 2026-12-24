@@ -120,7 +120,7 @@ in OPPOSITE directions, and both are load-bearing:
   margin `0.00155008…`, which is the whole content of the threshold constant `700`.
 ⚠ `1/32 = 0.03125` is still SHORT of the re-cut gate, by `1.950×`; `T0BandCapFree`'s header says
 so and that sentence is TRUE at head.  The `1/32` was never going to clear it — the discharge
-works on the STRONGER floor landed beside it (`FarL2` §12, "FREE WIN w1"), which is why quoting
+works on the STRONGER floor landed beside it (`FarL2` §10, "FREE WIN w1"), which is why quoting
 the table's `1/32` row against the gate reads as a wall and is not one.
 
 ⛔ THE PARAGRAPH BELOW IS THE PRE-DISCHARGE RECORD, KEPT VERBATIM and NOT a live obstruction:

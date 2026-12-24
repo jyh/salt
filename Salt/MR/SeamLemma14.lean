@@ -25,7 +25,7 @@ Three shape gaps sit between supply and demand; this file closes all three.
 * **The set/interval gap** (`seamAnn_integral_split`, J1).  The annulus is
   `[−Tann, −T₀] ∪ [T₀, Tann]`, and the two arms are DISJOINT exactly when `0 < T₀` —
   i.e. exactly when `1 < X`.  At `X = 1` they meet at `{0}` and the `Disjoint` step (hence
-  `integral_union`) fails; the hypothesis `hT0 : 0 < seamT0 X` is therefore load-bearing,
+  `setIntegral_union`) fails; the hypothesis `hT0 : 0 < seamT0 X` is therefore load-bearing,
   not decorative.
 * **The polynomial gap** (`spoly_eq_dpolyA_filter`, J2).  `spoly N a t` sums over
   `Finset.Icc 1 N`; `dpolyA a s0 t` sums over an abstract `s0` on which `lemma14_contour`
@@ -77,7 +77,7 @@ open scoped BigOperators
 `Ann(T₀,T) = [−T, −T₀] ⊔ [T₀, T]`, so its set integral is the sum of two interval integrals.
 
 The `{0}`-meeting trap: the two arms are disjoint **only** for `0 < T₀ = seamT0 X`; at
-`T₀ = 0` they share `{0}` and `Disjoint` — the hypothesis of `integral_union` — is false.
+`T₀ = 0` they share `{0}` and `Disjoint` — the hypothesis of `setIntegral_union` — is false.
 `0 < seamT0 X` is `1 < X` (`seamT0 X = (log X)^{1/45}`, an `rpow` of `log X`). -/
 theorem seamAnn_integral_split {F : ℝ → ℝ} (hF : Continuous F) {X T : ℝ}
     (hT0 : 0 < seamT0 X) (hT : seamT0 X ≤ T) :

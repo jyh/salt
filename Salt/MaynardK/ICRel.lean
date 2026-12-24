@@ -536,8 +536,8 @@ theorem inner_contract_rel_gen (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m :
       split_ifs with h
       · rfl
       · simp
-    rw [e1, Finset.sum_congr rfl (fun u _ => by rw [eval_expand, list_sum_div]),
-      sum_finset_list_sum]
+    rw [e1, Finset.sum_congr rfl (fun u _ => by rw [eval_expand, jlist_sum_div]),
+      jsum_finset_list_sum]
     apply congrArg List.sum
     apply List.map_congr_left
     intro a _
@@ -621,8 +621,8 @@ theorem inner_contract_rel_gen (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m :
     apply List.map_congr_left
     intro a _
     ring
-  rw [hFull, hTarget, list_sum_map_sub]
-  refine le_trans (list_abs_sum_le P _) ?_
+  rw [hFull, hTarget, jlist_sum_map_sub]
+  refine le_trans (jlist_abs_sum_le P _) ?_
   refine le_trans (list_sum_le_sum P _ _ hpera) ?_
   rw [hbndsum]
   apply le_of_eq

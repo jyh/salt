@@ -214,7 +214,7 @@ theorem center_halasz_supply_Y {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g p
 /-! ## §4 — THE CROWN AT A FREE `Y` -/
 
 /-- **THE `y`-GENERIC CROWN (`ball_sup_supplied_Y`).**  `CenterSupply.ball_sup_supplied`
-(:345) at a FREE split point `Y : ℝ → ℝ`: §3 fed into `BallSup.ball_sup_of_center`, giving
+(:389) at a FREE split point `Y : ℝ → ℝ`: §3 fed into `BallSup.ball_sup_of_center`, giving
 the pointwise weighted ball bound in exactly `SeamBallWeighted.ball_leg_of_sup_weighted`'s
 `hSup′` binder shape,
 

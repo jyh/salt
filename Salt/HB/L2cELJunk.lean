@@ -523,7 +523,7 @@ lemma sum_inv_prime_le (x : ℕ) (hx1 : 1 ≤ x) :
     rw [Finset.mem_filter, Finset.mem_Icc] at hp
     rw [Finset.mem_filter, Finset.mem_range]
     exact ⟨by omega, hp.2⟩
-  have hmert := mertens_log_div_prime_le (N := 2 * x + 2) (by omega)
+  have hmert := Salt.Maynard.sum_log_div_prime_le (N := 2 * x + 2) (by omega)
   have hlog4 : Real.log 4 ≤ 3 := by
     have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 4); linarith
   have hcast : Real.log ((2 * x + 2 : ℕ) : ℝ) = Lwin x := by

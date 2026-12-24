@@ -366,9 +366,9 @@ theorem zero_free_region_primitive_at :
     rw [heq]; linarith [hfinal]
 
 /-- **S3d — the quantitative zero-free region (Davenport §14), primitive complex-character case.**
-There is an explicit constant `c₀ > 0` such that for every primitive Dirichlet character `χ` mod
+There is a constant `c₀ > 0` such that for every primitive Dirichlet character `χ` mod
 `q` with `χ² ≠ 1`, every zero `ρ` of `L(·,χ)` with `Re ρ ≥ 1/2` satisfies
-`Re ρ ≤ 1 − c₀ / log(q(|Im ρ| + 2))`. Here `c₀ = 1/50456`.
+`Re ρ ≤ 1 − c₀ / log(q(|Im ρ| + 2))`. The proof takes `c₀ = 1/50456`.
 
 Route (the 3-4-1 argument made quantitative): at `σ = 1 + δ/L` (`δ = 1/7208`,
 `L = log(q(|γ|+2))`), the positivity `three_four_one_logDeriv` combines the pole bound
@@ -387,10 +387,10 @@ theorem zero_free_region_primitive :
 
 /-- **S3d — the imprimitive corollary.** Dropping primitivity: for every `χ` mod `q` whose
 primitive inducing character is non-real (`χ.primitiveCharacter² ≠ 1`), every zero `ρ` of
-`L(·,χ)` with `Re ρ ≥ 1/2` obeys `Re ρ ≤ 1 − c₀/log(q(|Im ρ|+2))` (same `c₀ = 1/50456`).
-The zero transfers to `L(·, χ.primitiveCharacter)` (`LFunction_eq_zero_iff_primitive`, `Re ρ > 0`),
-`zero_free_region_primitive` gives the sharper region at the conductor `f₁ ≤ q`, and
-`log(f₁(|γ|+2)) ≤ log(q(|γ|+2))` weakens it to modulus `q`. -/
+`L(·,χ)` with `Re ρ ≥ 1/2` obeys `Re ρ ≤ 1 − c₀/log(q(|Im ρ|+2))` for some `c₀ > 0` (proof:
+`c₀ = 1/50456`). The zero transfers to `L(·, χ.primitiveCharacter)`
+(`LFunction_eq_zero_iff_primitive`, `Re ρ > 0`), `zero_free_region_primitive` gives the sharper
+region at the conductor `f₁ ≤ q`, and `log(f₁(|γ|+2)) ≤ log(q(|γ|+2))` weakens it to modulus `q`. -/
 theorem zero_free_region :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),
       χ.primitiveCharacter ^ 2 ≠ 1 → ∀ {ρ : ℂ}, LFunction χ ρ = 0 → 1 / 2 ≤ ρ.re →

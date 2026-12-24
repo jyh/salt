@@ -521,12 +521,12 @@ theorem band_price_rows_at_op :
 `low_rows_at_op` reduces `low_box_hprice_at_2pow_band` at a live-low box (`y < pieceN k`) by
 discharging the band-specific rows (§2: `hNfloor` via `band_kfloor_of_live`, `hDsq` via
 `band_hDsq_of_kfloor`, `2 ≤ X` via `band_two_le_X`, `F ≤ X` via `band_F_le_X`).  The consumer-feed
-examples (`low_price_feeds_consumer`, mirroring the sym one at `PriceTwo`) witness that the per-`k`
+examples (the low one below, mirroring the sym one at `PriceTwo`) witness that the per-`k`
 box prices slot character-for-character into `PloW_low_of_box_disc` / `PloW_sym_of_box_disc`
 (anti-#69). -/
 
 open Classical in
-/-- **§4 — `low_price_feeds_consumer` (anti-#69, the low leg).**  The per-`k` `low_box_price_at_op`
+/-- **§4 — the consumer feed (anti-#69, the low leg).**  The per-`k` `low_box_price_at_op`
 conclusions are EXACTLY the `hdiffK` input `PloW_low_of_box_disc` consumes (`SwitchW2`).  Feeding
 them yields the feeder's `bandLowDiscW`-sum bound — the low analogue of `PriceTwo`'s sym example,
 witnessing the character-for-character slot match. -/

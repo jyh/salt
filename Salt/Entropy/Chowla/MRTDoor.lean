@@ -45,7 +45,7 @@ noncomputable def windowExpSum (H n : ℕ) (α : ℝ) : ℂ :=
 
 /-- **The MRT uniformity door** (Tao arXiv:1509.05422v2, Prop 2.4, p. 12).
 
-THE `∀ α` STAYS OUTSIDE THE INTEGRAL. The sup-inside form is Tao 1509.05422
+THE `∀ α` STAYS OUTSIDE THE INTEGRAL. The sup-inside form is Tao 1509.05422v2
 (4.1), which is OPEN — moving this quantifier silently downgrades a theorem-door
 (Prop 2.4, PROVEN from Matomäki–Radziwiłł–Tao, arXiv:1503.05121) into an open
 conjecture. Any edit must preserve the quantifier position; the kernel cannot
@@ -101,7 +101,7 @@ theorem contradiction_of_mrtDoor (R : ChowlaRegime) {δ c₀ ε K : ℝ} {H : �
 Tao-faithful Ξ_H-restricted surface).
 
 THE `∀ ξ ∈ Ξ_H` STAYS OUTSIDE THE INTEGRAL. The sup-inside form is Tao
-1509.05422 (4.1), which is OPEN — moving this quantifier silently downgrades a
+1509.05422v2 (4.1), which is OPEN — moving this quantifier silently downgrades a
 theorem-door (Prop 2.4, PROVEN from Matomäki–Radziwiłł–Tao, arXiv:1503.05121) into
 an open conjecture. Any edit must preserve the quantifier position; the kernel
 cannot police this. Fires once in the spine, at α := −ξ.val/H (Tao p. 24).
@@ -180,7 +180,7 @@ THE QUANTIFIERS STAY OUTSIDE THE INTEGRAL — the same seam warning as
 `MRTUniformity`/`MRTUniformityXi` (`:48–52`, `:103–107`), re-stated here per the
 REF-L2 mandate R4.  This predicate is a FINITE SUM OF INTEGRALS: the frequency
 quantifier has become a `∑` over `Ξ_H` sitting outside `∫`, and there is no `sup`
-anywhere inside the integral.  The sup-inside form is Tao 1509.05422 (4.1), which
+anywhere inside the integral.  The sup-inside form is Tao 1509.05422v2 (4.1), which
 is OPEN — moving a quantifier inside silently downgrades a theorem-door (Prop
 2.4, PROVEN from Matomäki–Radziwiłł–Tao, arXiv:1503.05121) into an open conjecture.
 Any edit must preserve the quantifier positions; the kernel cannot police this.

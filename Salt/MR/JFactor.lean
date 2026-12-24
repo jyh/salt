@@ -47,7 +47,7 @@ is the convention the `𝒰`-machinery (`Decomp.Tset`/`Uset`, `USetThin`) consum
   prime factor in *every* block (`1 ≤ blockOmega`, `Decomp`'s own predicate).
 * `alt_sum_blockAvoid_dirichlet` (J1) — (A.11)'s first line as a finite-sum identity:
   the `𝒥`-alternating sum of the `g_𝒥`-twisted sums is the `1_𝒮`-twisted sum.
-* `norm_exp_half_sub_sq`, `norm_exp_half_sub_le`, `norm_exp_half_sub_le'` (J2) —
+* `norm_exp_half_sub_sq`, `norm_exp_half_sub_le`, `halasz_cosh_ineq_complex` (J2) —
   MRT (A.12) on the LANDED `halasz_cosh_ineq`: the law-of-cosines expansion
   `‖e^{z/2} - e^{-z/2}‖² = e^{Re z} + e^{-Re z} - 2cos(Im z)` and hence
   `‖e^{z/2} - e^{-z/2}‖ ≤ e^{‖z‖/2}`.
@@ -243,17 +243,6 @@ theorem norm_exp_half_sub_le (α θ : ℝ) :
     _ ≤ Real.sqrt (Real.exp (Real.sqrt (α ^ 2 + θ ^ 2) / 2) ^ 2) := Real.sqrt_le_sqrt hle
     _ = Real.exp (Real.sqrt (α ^ 2 + θ ^ 2) / 2) := Real.sqrt_sq (Real.exp_pos _).le
 
-/-- **J2 (the `z`-form).**  `‖e^{z/2} - e^{-z/2}‖ ≤ e^{‖z‖/2}` for every `z : ℂ`: the
-`√(α²+θ²)` of (A.12) is exactly `‖z‖` at `z = α + iθ`.  This is the form the block
-factor of (A.11) consumes. -/
-theorem norm_exp_half_sub_le' (z : ℂ) :
-    ‖Complex.exp (z / 2) - Complex.exp (-(z / 2))‖ ≤ Real.exp (‖z‖ / 2) := by
-  have hz : ((z.re : ℂ) + (z.im : ℂ) * Complex.I) = z := Complex.re_add_im z
-  have hnorm : ‖z‖ = Real.sqrt (z.re ^ 2 + z.im ^ 2) := Complex.norm_eq_sqrt_sq_add_sq z
-  have h := norm_exp_half_sub_le z.re z.im
-  rw [hz, ← hnorm] at h
-  exact h
-
 /-! ## §3  J3 — the block factor of (A.11) is `≤ 1`
 
 MRT p. 26–27: with `z_j = ∑_{p ∈ block j} f(p)/p^{σ+it}` and `α_j = Re z_j`,
@@ -279,11 +268,6 @@ lemma blockSum_one_eq_primeBlockPoly (f : ℕ → ℂ) (P Q : ℕ) (t : ℝ) :
     blockSum f (jBlock P Q) 1 t = primeBlockPoly f P Q t := by
   simp only [blockSum, jBlock, primeBlockPoly, Complex.ofReal_one]
 
-/-- `0 ≤ blockMass B σ`: a sum of real powers of naturals, each `≥ 0`. No consumer at `main`, in
-this file or outside it. -/
-lemma blockMass_nonneg (B : Finset ℕ) (σ : ℝ) : 0 ≤ blockMass B σ :=
-  Finset.sum_nonneg (fun p _ => Real.rpow_nonneg (Nat.cast_nonneg p) _)
-
 /-- **J3 (the triangle inequality of (A.11)).**  For a `1`-bounded `f`,
 `‖z_B‖ ≤ ∑_{p∈B} p^{-σ}` — MRT's `α_j² + θ_j² ≤ (∑ p^{-σ})²` in norm form. -/
 theorem norm_blockSum_le {f : ℕ → ℂ} (hf : ∀ p, ‖f p‖ ≤ 1) {B : Finset ℕ}
@@ -305,12 +289,12 @@ theorem norm_blockSum_le {f : ℕ → ℂ} (hf : ∀ p, ‖f p‖ ≤ 1) {B : Fi
 /-- **J3 — the block factor of (A.11) is `≤ 1`** (MRT p. 27, the sentence after Lemma
 A.8).  For a `1`-bounded `f` and a finite block `B` of positive integers,
 `|exp(½ z_B) - exp(-½ z_B)| · exp(-½ ∑_{p∈B} p^{-σ}) ≤ 1`.
-Unconditional: (A.12) (`norm_exp_half_sub_le'`) at `z_B`, then `‖z_B‖ ≤ ∑ p^{-σ}`. -/
+Unconditional: (A.12) (`halasz_cosh_ineq_complex`) at `z_B`, then `‖z_B‖ ≤ ∑ p^{-σ}`. -/
 theorem block_factor_le_one {f : ℕ → ℂ} (hf : ∀ p, ‖f p‖ ≤ 1) {B : Finset ℕ}
     (hB : ∀ p ∈ B, 0 < p) (σ t : ℝ) :
     ‖Complex.exp (blockSum f B σ t / 2) - Complex.exp (-(blockSum f B σ t / 2))‖
         * Real.exp (-(blockMass B σ) / 2) ≤ 1 := by
-  have h1 := norm_exp_half_sub_le' (blockSum f B σ t)
+  have h1 := halasz_cosh_ineq_complex (blockSum f B σ t)
   have h2 := norm_blockSum_le hf hB σ t
   have h3 : Real.exp (‖blockSum f B σ t‖ / 2) ≤ Real.exp (blockMass B σ / 2) :=
     Real.exp_le_exp.mpr (by linarith)
@@ -371,7 +355,7 @@ lemma norm_one_sub_inv_exp_le (z : ℂ) :
   calc Real.exp (-(z.re / 2))
         * ‖Complex.exp (z / 2) - Complex.exp (-(z / 2))‖
       ≤ Real.exp (-(z.re / 2)) * Real.exp (‖z‖ / 2) :=
-        mul_le_mul_of_nonneg_left (norm_exp_half_sub_le' z) (Real.exp_pos _).le
+        mul_le_mul_of_nonneg_left (halasz_cosh_ineq_complex z) (Real.exp_pos _).le
     _ = Real.exp ((‖z‖ - z.re) / 2) := by rw [← Real.exp_add]; congr 1; ring
 
 /-- **J3 — (A.11)'s middle step, `hEuler`-conditional.**  Given the Euler factorisation of
@@ -421,13 +405,6 @@ lemma norm_le_sqrt_mul_sqrt {E : ℂ} {W : ℝ} (h : ‖E‖ ≤ W) :
   rw [← Real.sqrt_mul (norm_nonneg E)]
   calc ‖E‖ = Real.sqrt (‖E‖ * ‖E‖) := (Real.sqrt_mul_self (norm_nonneg E)).symm
     _ ≤ Real.sqrt (‖E‖ * W) := Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left h (norm_nonneg E))
-
-/-- `0 ≤ smoothMass y σ`: a product of factors `1 + p ^ (-σ)`, each `≥ 0`. No consumer at
-`main`, in this file or outside it. -/
-lemma smoothMass_nonneg (y : ℕ) (σ : ℝ) : 0 ≤ smoothMass y σ := by
-  refine Finset.prod_nonneg (fun p _ => ?_)
-  have : (0 : ℝ) ≤ (p : ℝ) ^ (-σ) := Real.rpow_nonneg (Nat.cast_nonneg p) _
-  linarith
 
 /-- **J4 — the (A.13) exit.**  Given MRT's (A.11) factorisation `hA11` — the alternating
 `𝒥`-sum bounded by `C · ‖𝒮_∅‖^{1/2} · W^{1/2}` times the product of the block

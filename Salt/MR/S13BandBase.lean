@@ -190,13 +190,6 @@ theorem s13_band_floors {t : ℝ} (ht : 0 < t) (hL : (356600 : ℝ) ≤ Real.log
   · nlinarith [hsqge, hsq, hL]
   · nlinarith [h4ge, hsq4, hL, Real.sqrt_nonneg (Real.sqrt t)]
 
-/-- `log 𝒫₁ = Adoor M · log 2` at the door family (`calE A G 1 = A`). -/
-theorem s13_band_log_calP_one (M : ℕ) :
-    Real.log ((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ) = ((Adoor M : ℕ) : ℝ) * Real.log 2 := by
-  rw [calP, calE_one]
-  push_cast
-  rw [Real.log_pow]
-
 /-- `log 𝒬₂ = 16·A·G·M · log 2` at the door family (`s13_calQK_door_two`). -/
 theorem s13_band_log_calQK_two (M : ℕ) :
     Real.log ((calQK (Adoor M) (3072 * M) M 2 : ℕ) : ℝ)
@@ -249,7 +242,7 @@ theorem s13_band_loglog_calP_one (M : ℕ) :
     rw [show ((2 ^ 36 : ℕ) : ℝ) = (2 : ℝ) ^ (36 : ℕ) by push_cast; ring, Real.log_pow] at h
     push_cast at h
     linarith
-  rw [s13_band_log_calP_one, Real.log_mul (ne_of_gt hApos) (by linarith)]
+  rw [s11_log_calP_door_one, Real.log_mul (ne_of_gt hApos) (by linarith)]
   linarith
 
 /-- **⟦THE `𝒬₂` FLOOR⟧** (`s13_band_log_calQK_two_ge`) — `log 𝒬₂ ≥ 1`, uniformly in `M`,
@@ -375,11 +368,11 @@ theorem s13_band_gWin {Xd P Q : ℕ}
     (hP : (2458 / 100 : ℝ) ≤ Real.log (Real.log ((P : ℕ) : ℝ)))
     (hQ1 : (1 : ℝ) ≤ Real.log ((Q : ℕ) : ℝ))
     (hreg : Real.log ((Q : ℕ) : ℝ) ≤ Real.sqrt (Real.log ((Xd : ℕ) : ℝ))) :
-    ∀ k : ℕ, Xd ≤ k → k ≤ 2 * Xd →
+    ∀ k : ℕ, Xd ≤ k →
       Real.exp (2 * Real.exp 1
           * (Real.log (Real.log ((Q : ℕ) : ℝ)) - Real.log (Real.log ((P : ℕ) : ℝ)) + 25))
         ≤ (Real.log ((k : ℕ) : ℝ)) ^ (3 : ℝ) := by
-  intro k hk1 hk2
+  intro k hk1
   have hXd0 : (0 : ℝ) < ((Xd : ℕ) : ℝ) := by
     rcases Nat.eq_zero_or_pos Xd with hz | hz
     · rw [hz] at hX2; norm_num at hX2
@@ -562,7 +555,7 @@ theorem doorBandBase_family {R : ChowlaRegime} {M x₀ : ℕ} {C' K ρ : ℝ} {C
   · -- ⟦`gWin`⟧
     intro k hk1 hk2
     have h := s13_band_gWin (by linarith) hX2 (s13_band_loglog_calP_one M)
-      (s13_band_log_calQK_two_ge M hM) hreg k hk1 hk2
+      (s13_band_log_calQK_two_ge M hM) hreg k hk1
     simpa only [s13Aexp] using h
   · -- ⟦`grade`⟧ the gate line, transported by the base-floor bridge
     refine le_trans hgate.grade ?_
@@ -799,7 +792,7 @@ theorem doorBandBase_family' {R : ChowlaRegime} {M x₀ : ℕ} {C' K ρ : ℝ} {
   · -- ⟦`gWin`⟧
     intro k hk1 hk2
     have h := s13_band_gWin (by linarith) hX2 (s13_band_loglog_calP_one M)
-      (s13_band_log_calQK_two_ge M hM) hreg k hk1 hk2
+      (s13_band_log_calQK_two_ge M hM) hreg k hk1
     simpa only [s13Aexp] using h
   · -- ⟦`grade`⟧ the gate line, transported by the base-floor bridge
     refine le_trans hgate.grade ?_
@@ -810,21 +803,21 @@ theorem doorBandBase_family' {R : ChowlaRegime} {M x₀ : ℕ} {C' K ρ : ℝ} {
 
 /-! ## §GK — the G-lever twin -/
 
-/-- `s13_band_log_calP_one` (:194) TRANSPORTED to the lever.  LEVEL 1 is K-INVARIANT
+/-- `s11_log_calP_door_one` TRANSPORTED to the lever.  LEVEL 1 is K-INVARIANT
 (`calP_gk_one_eq`), so this is the landed numeral re-read at the levered symbol, not a twin. -/
 theorem s13_band_log_calP_one_gk (K M : ℕ) :
     Real.log ((calP (Adoor M) (s13GK K M) 1 : ℕ) : ℝ) = ((Adoor M : ℕ) : ℝ) * Real.log 2 := by
   rw [calP_gk_one_eq]
-  exact s13_band_log_calP_one M
+  exact s11_log_calP_door_one M
 
-/-- `s13_band_loglog_calP_one` (:239) TRANSPORTED to the lever — the `𝒫₁` floor `24.58` is
+/-- `s13_band_loglog_calP_one` (:232) TRANSPORTED to the lever — the `𝒫₁` floor `24.58` is
 LEVEL 1 and therefore does not move. -/
 theorem s13_band_loglog_calP_one_gk (K M : ℕ) :
     (2458 / 100 : ℝ) ≤ Real.log (Real.log ((calP (Adoor M) (s13GK K M) 1 : ℕ) : ℝ)) := by
   rw [calP_gk_one_eq]
   exact s13_band_loglog_calP_one M
 
-/-- `s13_band_log_calQK_two (:201)` at the lever.  RE-DERIVED: the `16·(A·G·M)`
+/-- `s13_band_log_calQK_two (:194)` at the lever.  RE-DERIVED: the `16·(A·G·M)`
 form now carries the lever's `2^K` inside `G`. -/
 theorem s13_band_log_calQK_two_gk (K : ℕ) (M : ℕ) :
     Real.log ((calQK (Adoor M) (s13GK K M) M 2 : ℕ) : ℝ)
@@ -835,7 +828,7 @@ theorem s13_band_log_calQK_two_gk (K : ℕ) (M : ℕ) :
   push_cast
   ring
 
-/-- `s13_band_log_calQK_two_ge (:257)` at the lever. -/
+/-- `s13_band_log_calQK_two_ge (:250)` at the lever. -/
 theorem s13_band_log_calQK_two_ge_gk (K : ℕ) (M : ℕ) (hM : 1 ≤ M) :
     (1 : ℝ) ≤ Real.log ((calQK (Adoor M) (s13GK K M) M 2 : ℕ) : ℝ) := by
   have hlo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
@@ -858,7 +851,7 @@ theorem s13_band_log_calQK_two_ge_gk (K : ℕ) (M : ℕ) (hM : 1 ≤ M) :
 
 The trio is `M`-uniform at `Aexp = 3` (⟦F1⟧): every hypothesis is a scale floor of §2. -/
 
-/-- `S13BandGate (:481)` at the lever. Only `block` moves (to the levered floor). -/
+/-- `S13BandGate (:474)` at the lever. Only `block` moves (to the levered floor). -/
 structure S13BandGate_gk (K : ℕ) (R : ChowlaRegime) (M x₀ : ℕ) (C' ρ : ℝ) (C₁ : ℕ → ℝ) : Prop where
   /-- ⟦1⟧ the opaque threshold, floored at the socket's own `j`-floor. -/
   x0_le : x₀ ≤ 2 ^ doorRowFloor M
@@ -873,7 +866,7 @@ structure S13BandGate_gk (K : ℕ) (R : ChowlaRegime) (M x₀ : ℕ) (C' ρ : �
   /-- ⟦5⟧ ⟦F3⟧ the block-scale floor at every socket base. -/
   block : ∀ H L q j A s : ℕ, SocketBase R M H L q j A s → s13BlockFloor_gk K M ≤ A + s
 
-/-- `doorBandBase_family (:509)` at the lever. -/
+/-- `doorBandBase_family (:502)` at the lever. -/
 theorem doorBandBase_family_gk (K : ℕ) {R : ChowlaRegime} {M x₀ : ℕ} {C' Kar ρ : ℝ} {C₁ : ℕ → ℝ}
     (hM : 1 ≤ M)
     (harith : ∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
@@ -930,7 +923,7 @@ theorem doorBandBase_family_gk (K : ℕ) {R : ChowlaRegime} {M x₀ : ℕ} {C' K
   · -- ⟦`gWin`⟧
     intro k hk1 hk2
     have h := s13_band_gWin (by linarith) hX2 (s13_band_loglog_calP_one_gk K M)
-      (s13_band_log_calQK_two_ge_gk K M hM) hreg k hk1 hk2
+      (s13_band_log_calQK_two_ge_gk K M hM) hreg k hk1
     simpa only [s13Aexp] using h
   · -- ⟦`grade`⟧ the gate line, transported by the base-floor bridge
     refine le_trans hgate.grade ?_
@@ -942,7 +935,7 @@ theorem doorBandBase_family_gk (K : ℕ) {R : ChowlaRegime} {M x₀ : ℕ} {C' K
     linarith
 
 open MeasureTheory in
-/-- `s13_hband_at_door_of_gate (:585)` at the lever. -/
+/-- `s13_hband_at_door_of_gate (:578)` at the lever. -/
 theorem s13_hband_at_door_of_gate_gk (K : ℕ) (hMmu : MmuChiRate) (R : ChowlaRegime)
     (M : ℕ) (hM : 1 ≤ M)
     (Kar ρ : ℝ) (C₁ : ℕ → ℝ)
@@ -988,7 +981,7 @@ Constants `7000 / 500 / 6600 / 0.9757` are unchanged, and `DoorArithFrameRho` is
 differently: the arm at `H₊` is derived directly from `m4_arith_arm_of_gArmRho`, the frame's
 own supplier lemma, at the socket's own antecedent. -/
 
-/-- `S13BandGate' (:725)` at the lever. -/
+/-- `S13BandGate' (:716)` at the lever. -/
 structure S13BandGate'_gk (K : ℕ) (R : ChowlaRegime) (M x₀ : ℕ) (C' : ℝ) (C₁ : ℕ → ℝ) : Prop where
   /-- ⟦1⟧ the opaque threshold, floored at the socket's own `j`-floor. -/
   x0_le : x₀ ≤ 2 ^ doorRowFloor M
@@ -1000,7 +993,7 @@ structure S13BandGate'_gk (K : ℕ) (R : ChowlaRegime) (M x₀ : ℕ) (C' : ℝ)
   /-- ⟦4⟧ ⟦F3⟧ the block-scale floor at every socket base. -/
   block : ∀ H L q j A s : ℕ, SocketBase R M H L q j A s → s13BlockFloor_gk K M ≤ A + s
 
-/-- `doorBandBase_family' (:745)` at the lever. -/
+/-- `doorBandBase_family' (:736)` at the lever. -/
 theorem doorBandBase_family'_gk (K : ℕ) {R : ChowlaRegime} {M x₀ : ℕ} {C' Kar ρ : ℝ} {C₁ : ℕ → ℝ}
     (hM : 1 ≤ M) (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1) (hC1hi : ∀ n : ℕ, C₁ n ≤ 1)
     (hHreg : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
@@ -1060,7 +1053,7 @@ theorem doorBandBase_family'_gk (K : ℕ) {R : ChowlaRegime} {M x₀ : ℕ} {C' 
   · -- ⟦`gWin`⟧
     intro k hk1 hk2
     have h := s13_band_gWin (by linarith) hX2 (s13_band_loglog_calP_one_gk K M)
-      (s13_band_log_calQK_two_ge_gk K M hM) hreg k hk1 hk2
+      (s13_band_log_calQK_two_ge_gk K M hM) hreg k hk1
     simpa only [s13Aexp] using h
   · -- ⟦`grade`⟧ the gate line, transported by the base-floor bridge
     refine le_trans hgate.grade ?_

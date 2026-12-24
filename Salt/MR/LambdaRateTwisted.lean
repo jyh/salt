@@ -713,7 +713,7 @@ theorem MlambdaChi_rate (hMmu : MmuChiRate) (A : ℝ) (hA : 0 < A) :
   exact ⟨2 * C * (4 : ℝ) ^ A + 1, N, hC'pos, hN⟩
 
 /-- **⟦O3⟧ THE DELIVERABLE — the twisted `μ → λ` bridge.**  The twisted `λχ̄ n^{it}` window
-rate at every saving `A > 0`, CONDITIONAL on the twisted μ-rate slot `MmuChiRate`.
+rate at every `A > 0`, CONDITIONAL on `MmuChiRate` (proved since: `mmuChiRate_holds_gated`).
 
 The twisted twin of `Salt.TwinBar.LambdaSummatory_of_MmuRate` (`LambdaRate.lean:585`).
 Everything in the *bridge* is unconditional; the hypothesis `MmuChiRate` is

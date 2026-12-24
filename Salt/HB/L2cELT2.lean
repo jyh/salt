@@ -418,7 +418,7 @@ lemma t2_wt_sum_le {z x N : ℕ} (hz100 : 100 ^ 16 ≤ z) (hzx : (z : ℝ) ^ 3 �
       subst hu0; simp
   rw [h1, h2]
   have h3 : ∑ u ∈ Finset.Ioc 0 N, Λ u / u ≤ Real.log N + (Real.log 4 + 4) :=
-    mertens_vonMangoldt_div_le hN1
+    Salt.Maynard.sum_vonMangoldt_div_le hN1
   have h4 : Real.log N ≤ Lwin x := by
     rw [Lwin]
     refine Real.log_le_log (by exact_mod_cast hN1) ?_
