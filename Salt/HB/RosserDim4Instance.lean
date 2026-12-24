@@ -13,7 +13,7 @@ import Salt.HB.RosserDim4
 import Salt.HB.RosserDim4FL
 
 /-!
-# The HB instance wiring — the dimension-4 Rosser-sieve service layer (N5 wave 3)
+# The HB instance wiring — the dimension-4 sieve service layer, on block-Brun weights (N5 wave 3)
 
 Waves 1–2 built the *abstract* dimension-4 machinery: the block-Brun level bound
 (`chi_le_rpow_level`), the `A = 4` Mertens package (`hMert_dim4`, `brun_lower_dim4`,
@@ -559,7 +559,7 @@ theorem hb_transfer (P : ℕ) (hP : Squarefree P) {Lam z : ℝ} {side b : ℕ}
 
 /-! ## THE N5 EXIT THEOREM -/
 
-/-- **N5 COMPLETE — THE DIMENSION-4 ROSSER-SIEVE SERVICE LAYER.**
+/-- **N5 COMPLETE — THE DIMENSION-4 SIEVE SERVICE LAYER, ON BLOCK-BRUN WEIGHTS.**
 
 At HB's operating point (`hb_levelRatio_eq`: `D = q^{1/3}`, `z ≤ q^{1/3}`,
 `s = (log D)/(log z) = z₀/3`), with the block depth `b = flB s Λ₄` — the depth for which

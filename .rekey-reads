@@ -5,3 +5,14 @@
 # `python3 scripts/rekey_cites.py BASE HEAD --draft-reads` prints the rows of what is stale, with `?` where a person writes.
 # A row binds only in the pull request that adds it. Once it is on the base branch it is SPENT: a record, which takes nothing.
 rk-o13-regime-01	docs/exploration/mr_map_spine.md	SpineClose.lean:29, :178	SpineClose.lean:59	48508796e996	e814d1b0ecd1	math	paper	2026-12-23
+rk-31066c82-01	Salt/Certs/SiegelWalfisz.lean	Salt/BV/Defs.lean:33	SAME	4597114c10b6	2843616a0b93	math	gemini	2026-12-24
+rk-31066c82-02	docs/exploration/fulcrum-pass2.md	BV/Defs.lean:31-33	SAME	bd199bb9ebad	6e86e7b3dc21	math	gemini	2026-12-24
+rk-31066c82-03	docs/exploration/fulcrum-pass2.md	BV/Defs.lean:31-33	SAME	892d2857f3d1	6e86e7b3dc21	math	gemini	2026-12-24
+rk-31066c82-04	docs/exploration/mr_map_region.md	Salt/Vk/GrowthPow.lean:360–418	SAME	dfe29121ba39	7874dad71ffe	math	gemini	2026-12-24
+rk-31066c82-05	docs/exploration/pass2_e3.md	BV/Defs.lean:31-33	SAME	faf8f8266b3d	6e86e7b3dc21	math	gemini	2026-12-24
+rk-31066c82-06	docs/exploration/pass2_e3.md	BV/Defs.lean:31-33	SAME	aa13d5d4232f	6e86e7b3dc21	math	gemini	2026-12-24
+rk-31066c82-07	papers/flagship/ERRATA.md	Salt/BV/All.lean:39–40	SAME	eea4673c72f5	445f13cd9ef8	math	gemini	2026-12-24
+rk-31066c82-08	papers/flagship/ERRATA.md	Salt/BV/Defs.lean:13–14	SAME	b7254a930c80	653e53ff0a4f	math	gemini	2026-12-24
+rk-31066c82-09	papers/flagship/ERRATA.md	Salt/Vk/GrowthPow.lean:19	SAME	106ff9215fab	4744d33a19f5	math	gemini	2026-12-24
+rk-31066c82-10	papers/flagship/ERRATA.md	Salt/Vk/Littlewood.lean:387	SAME	106ff9215fab	c7899bd71f8a	math	gemini	2026-12-24
+rk-31066c82-11	papers/flagship/ERRATA.md	Salt/Vk/PowRegion.lean:15	SAME	106ff9215fab	7aea00cdf846	math	gemini	2026-12-24
