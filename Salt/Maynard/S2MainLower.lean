@@ -25,7 +25,7 @@ This file assembles the `S₂^{(m)}` diagonal lower bound.  Starting from the
 3. replace `yM u` by its 1-dimensional `m`-coordinate contraction via
    `lemma53`, with an `O(log R / D₀)` per-`u` error (Step 3).
 
-The result `s2main_lower` states, with an `R`-free constant `C`,
+The result `s2main_lower` states, for some `C ≥ 0` bound after `R` and `y`,
 
   `Q_m ≥ ∑_{u:uₘ=1} (∑_{aₘ<R} y_{u;m→aₘ}/φ(aₘ))² / ∏ᵢ φ(uᵢ)
           − (2·C·log R / D₀) · ∑_{u:uₘ=1} |∑_{aₘ<R} y_{u;m→aₘ}/φ(aₘ)| / ∏ᵢ φ(uᵢ)`.
@@ -43,8 +43,8 @@ set_option linter.unusedSectionVars false
 variable [TupleChoice]
 
 /-- **S₂ main lower bound.** The `dₘ = eₘ = 1`-restricted S₂ quadratic form is
-lower-bounded by the `φ`-denominator contraction main term minus an
-`R`-free-constant · `log R` / `D₀` error.  Step 2 (`gMult_le_totient`) is applied
+lower-bounded by the `φ`-denominator contraction main term minus a
+`C·log R / D₀` error, `C` bound after `R` and `y`.  Step 2 (`gMult_le_totient`) is applied
 **pointwise**, so no `∑f²/g`-vs-`A₁` ratio ever appears (no compounding). -/
 theorem s2main_lower (k R : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ)
     (hy1 : ∀ s, |y s| ≤ 1) (hysupp : ∀ s, s ∉ kSieveIndex k R (W k) → y s = 0)

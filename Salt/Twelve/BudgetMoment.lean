@@ -328,7 +328,7 @@ through the whole squarefree `s`, plus the geometric tail
 prerequisite that does not exist in `Salt/`.  Building it is a wave-2 spine
 concern (mirroring `Salt/Maynard/EulerTailL.lean`'s tail machinery), not a
 clean assembly on the currently landed atoms.  The `φ`-version `budget_moment`
-above is the must-have and lands unconditionally; `budget_moment_g` follows
-once the composite marked-sum atom is available. -/
+above is the must-have and lands given `PhiUpperAtom W'`; `budget_moment_g` is in
+`BudgetMomentG.lean` since, with the composite marked-sum atom it needed. -/
 
 end Salt.Twelve

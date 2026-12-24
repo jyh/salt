@@ -604,7 +604,7 @@ private lemma capw_L_of_L_gk {Cq cs T₀ Kq Ks : ℝ} {M Nd q Xd P Q : ℕ} {Mr 
     DoorCapBasePerBlock_L Cq cs T₀ Kq Ks M Nd q Xd P Q Mr Jb (doorCoeffU_L M) cf
       Tann VJ V Lr η εd εr Rbd CR KS E EP2 := by
   have hb : doorCoeffU_L_gk 0 M = doorCoeffU_L M := by
-    unfold doorCoeffU_L_gk doorCoeffU_L; rw [s13GK_zero]
+    unfold doorCoeffU_L_gk doorCoeffU_L doorSievedCoeff_L_gk doorSievedCoeff_L; rw [s13GK_zero]
   rw [hb] at h
   obtain ⟨f01, f02, f03, f04, f05, f06, f07, f08, f09, f10, f11, f12, f13, f14, f15, f16, f17,
     f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, f32, f33, f34, f35,
@@ -665,8 +665,31 @@ theorem doorCapBasePerBlock_L_witness :
   rw [capw_VJ_L] at h
   exact capw_L_of_L_gk h
 
+/-! ## The three gates at the tail band's constant `C = 1` (O114 batch 39) -/
+
+/-- **`S13CapGatePerBlock` holds** at the point with `C = 1` (`capw_gate`). -/
+theorem s13CapGatePerBlock_witness :
+    S13CapGatePerBlock 0 1 0 0 1 1 w474M w474Xd 1 wP wQ w474Xd wX (seamRad wX) wcapRbd wcapCR
+      wcapEP2 wε :=
+  capw_gate one_pos (by rw [Real.log_one]; norm_num)
+
+/-- **`S13CapGatePerBlock_gk` holds** at `K = 0` and the point with `C = 1` (`capw_gate_gk`). -/
+theorem s13CapGatePerBlock_gk_witness :
+    S13CapGatePerBlock_gk 0 0 1 0 0 1 1 w474M w474Xd 1 wP wQ w474Xd wX (seamRad wX) wcapRbd
+      wcapCR wcapEP2 wε :=
+  capw_gate_gk one_pos (by rw [Real.log_one]; norm_num)
+
+/-- **`S13CapGatePerBlock_L_gk` holds** at `K = 0` and the linear point with `C = 1`
+(`capw_gate_L_gk`). -/
+theorem s13CapGatePerBlock_L_gk_witness :
+    S13CapGatePerBlock_L_gk 0 0 1 0 0 1 1 w474LM w474Xd 1 wP wQ w474Xd wX (seamRad wX) wcapRbd
+      wcapCR wcapEP2 wε :=
+  capw_gate_L_gk one_pos (by rw [Real.log_one]; norm_num)
+
 end Salt.MR
 
 #audit_axioms Salt.MR.doorCapBasePerBlock_witness Salt.MR.doorCapBasePerBlock_gk_witness
 #audit_axioms Salt.MR.doorCapBasePerBlock_L_witness Salt.MR.doorCapBasePerBlock_L_gk_witness
 #audit_axioms Salt.MR.capw_ramI_nonempty
+#audit_axioms Salt.MR.s13CapGatePerBlock_witness Salt.MR.s13CapGatePerBlock_gk_witness
+  Salt.MR.s13CapGatePerBlock_L_gk_witness

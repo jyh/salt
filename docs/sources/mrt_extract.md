@@ -285,8 +285,8 @@ in [10, Proof of Lemma 2.3] by splitting `p` into short segments `(y, y(1 + (log
 `= (1 − 2/π)·log(log X/log Y) + O(1)`."
 → ⚠ **THE SPLITTING IS CITED OUT, NOT PROVED IN MRT**: the proof text for this display lives in
 [10, Proof of Lemma 2.3] (= Granville–Soundararajan, "Decay of mean values", per §3.4's [10]);
-MRT's page carries only the segment shape and the value. *(Named open target:
-`MRTShortSegmentSplitting`.)*
+MRT's page carries only the segment shape and the value. *(Named target, proved since:
+`MRTShortSegmentSplitting`, by `mrtShortSegmentSplitting_holds`.)*
 
 **The large range (p.23):** "On the other hand, when `|t−t₁| > (log X)^{20}` and `|t| ≤ X`,
 `(t−t₁)log p/(2π)` is equidistributed (mod 1) by the Erdős-Turán inequality and the

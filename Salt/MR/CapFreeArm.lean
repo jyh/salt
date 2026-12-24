@@ -633,9 +633,9 @@ theorem hUG34_fully_priced_nocap :
   exact prop_A3_T1_row_split_weightedG a N fb Pseq Qseq Hseq αseq Jset X Tann t₁ S _ hL0.le
     (by linarith) hX0 hXN hN2 hsupp hSup hbal
 
-/-! ## §10 (S7) — the unconditional graded exit, SOCKETED, and its door reading -/
+/-! ## §10 (S7) — the graded exit, Case A discharged (collision-socketed), and its door reading -/
 
-/-- **S7a — THE GRADED STATION PRIZE, UNCONDITIONAL, AT THE SOCKET**
+/-- **S7a — THE GRADED STATION PRIZE, GIVEN THE COLLISION SOCKET `PocketSocket`**
 (`hUG34_unconditional_nocap`).  S6 with its CASE-A socket discharged by
 `CaseASocket.caseASocket2_discharged` — **which is already cap-free**, so it re-instantiates
 VERBATIM: the transplant block (`ShortIntervalDatum Cb`, `X₀ ≤ kmin`,

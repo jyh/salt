@@ -122,7 +122,7 @@ The three legs composed.  Read the conclusion as: the annulus integral is at mos
 -/
 
 /-- **THE SEAM TERMINAL** (`seam_terminal_row`).  For `g` 1-bounded at the primes and any seam
-phase `t₀`, there are absolute constants such that for every dyadic scale `X ≤ N ≤ 2X` above
+phase `t₀`, there are constants (after `g`, `t₀`) such that for every scale `X ≤ N ≤ 2X` above
 the threshold, every annulus height `Tann` in MRT's own working range
 `exp(30(log X)^{1/2}) ≤ Tann ≤ X/2` (the ⟦A.3 FAITHFULNESS⟧ MVT guard — MR's own opening move
 reduces to `T ≤ X/2`), every §8.3 pin bundle, and every `M₀` bounding `𝔻²(·;X)` from below on

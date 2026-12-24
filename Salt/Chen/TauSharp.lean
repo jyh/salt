@@ -293,7 +293,7 @@ theorem stepHyp_sharp_of_comparisons (σ : ℕ → ℕ → ℝ) (ε : ℝ) (hε 
     hε (tauSharp_nonneg hε) (fun n => tauSharp_hτrec n) hf hh
 
 /-- **BJS Theorem 6 (5), sharp-τ (upper).**  The explicit upper main-term comparison with the
-ENTIRE numeric τ-layer discharged: `hτrec` (via `tauSharp_hτrec`, inside `stepHyp_sharp`) and
+ENTIRE numeric τ-layer discharged: `hτrec` (`tauSharp_hτrec`, in `stepHyp_sharp_of_comparisons`) and
 `htau` (via `tauSharp_sum_odd_le`, at `C₁ = Csharp ε`).  The remaining inputs are the two sharp
 Stieltjes comparisons `hf`/`hh` (deferred real analysis) and the structural sieve-class inputs
 (`hσ1`/`hσ3`/`h4`; note the operating window `hσ3 : σ ≤ 3` — the real A₁ point `s ≈ 4` needs the

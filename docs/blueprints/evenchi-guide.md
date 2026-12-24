@@ -79,6 +79,14 @@ in the custody brief as the negative-control and refutation record.
 
 ## Frontier
 
+> **Note (2026-12-21):** The port below is complete in tree (see rows 1–10 above):
+> `Salt.MR.exists_int_add_inv_sin_prod` (`Salt/MR/EvenChiEta.lean:603`; hyps `{q} [NeZero q]`,
+> `χ : DirichletCharacter ℝ q`, `χ.IsPrimitive`, `χ (-1) = 1`, `∑ a, χ a = 0`, `e : ℕ → ℤ`,
+> `he : ∀ a, (e a : ℝ) = -χ a`), `Salt.MR.e4a_L1_lower_even` (`Salt/MR/EvenChiEta.lean:743`;
+> same hyps plus `1 < q`), and `Salt.MR.l1LowerEffective_goldenGate`
+> (`Salt/MR/EvenChiDescent.lean:248`; hypotheses: none, consumed in `Salt/MR/BandRated.lean`).
+> No `even_trace_cosh` declaration exists in `Salt/`.
+
 - **Open:** modules 3, 5–9 of the port (№4 landed 16:2x; №3 re-measured at ~29
   algebraic declarations, NOT the bulk — 74 of the 103 remaining have no
   `K`/`𝓞_K` in their cone). Honest cost from the plan: not a single sitting,

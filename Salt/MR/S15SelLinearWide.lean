@@ -22,7 +22,7 @@ transport from the landed acceptance verbatim.  Each of the five is restated her
 charge as a PARAMETER `c` and closed at `c ≤ 417` — the WIDE charge at shift `h`
 (`s16_audit_neglog_rho_le_wide`), which is `11.2×` the narrow `36`.  The margins are
 unaffected: the binding line is still `half`, at `4.1·10^{-4}·e^{3.2A}` of slack against a
-`1209` spend.
+`1251` spend.
 
 ⟦§2 — THE WIDE ACCEPTANCE⟧ `s15_sel''_L_witness_flat_wide` and its levered twin
 `s15_sel''_L_gk_witness_flat_wide` — the register at the flat design point under
@@ -121,9 +121,9 @@ theorem flat_half_line_g14 {A c : ℝ} (hA : 26 ≤ A) (hc : c ≤ 439) :
   rw [hrow, ← hY]
   linarith [hsq, hE2, hc]
 
-/-- ⟦`M`-UPPER 2⟧ **THE WINDOW GATE AT THE FLAT DESIGN POINT**, at ANY charge `c ≤ 403`:
-`0.49959·e^{3.2A} + 1209` against `e^{3.2A}/2`.  THE BINDING LINE — `M` sits at its ceiling
-by design — and still `4.1·10^{-4}·e^{3.2A}` of slack pays the `1209`. -/
+/-- ⟦`M`-UPPER 2⟧ **THE WINDOW GATE AT THE FLAT DESIGN POINT**, at ANY charge `c ≤ 417`:
+`0.49959·e^{3.2A} + 1251` against `e^{3.2A}/2`.  THE BINDING LINE — `M` sits at its ceiling
+by design — and still `4.1·10^{-4}·e^{3.2A}` of slack pays the `1251`. -/
 theorem flat_half_line {A c : ℝ} (hA : 26 ≤ A) (hc : c ≤ 417) :
     (7 / 10 : ℝ) * ((doorRowFloorL (flatDoorM A) : ℕ) : ℝ) + 3 * c
       ≤ Real.exp (3.2 * A) / 2 :=
@@ -155,7 +155,7 @@ theorem flat_gP1_line_g14 {A c Ct Λ : ℝ} (hA : 26 ≤ A) (hc : -439 ≤ c) (h
   linarith
 
 /-- **THE `𝒯`-LEG BUDGET AT THE FLAT DESIGN POINT**, at the WIDE `Ct ≤ 2^23` and ANY charge
-`c ≥ -403`: at the amended `2E` slot (`Λ ≤ 2·e^{1.6A}`) it spends `28·E + 45` against
+`c ≥ -417`: at the amended `2E` slot (`Λ ≤ 2·e^{1.6A}`) it spends `28·E + 45` against
 `1.53·10⁵·E`, `≈5.5·10³×`.  `Ct`'s `8×` widening costs `2.08` on a line with eleven orders
 of slack. -/
 theorem flat_gP1_line {A c Ct Λ : ℝ} (hA : 26 ≤ A) (hc : -417 ≤ c) (hCt : 0 < Ct)
@@ -222,8 +222,8 @@ theorem flat_lvl_line_g14 {A c Λ : ℝ} (hA : 26 ≤ A) (hc : c ≤ 439)
     linarith [hAdlog]
   linarith [hΛ, hc, hlogQ, hlogE, hbud, hE17]
 
-/-- **THE `level1` BUDGET AT THE FLAT DESIGN POINT**, at ANY charge `c ≤ 403`: at the amended
-`2E` slot (`Λ ≤ 2·e^{1.6A}`) it spends `28·E + 429 + ⅔·log E` against `1.279·10⁴·E`,
+/-- **THE `level1` BUDGET AT THE FLAT DESIGN POINT**, at ANY charge `c ≤ 417`: at the amended
+`2E` slot (`Λ ≤ 2·e^{1.6A}`) it spends `28·E + 443 + ⅔·log E` against `1.279·10⁴·E`,
 `457×`. -/
 theorem flat_lvl_line {A c Λ : ℝ} (hA : 26 ≤ A) (hc : c ≤ 417)
     -- amended per REF-FLAT-SAT: the `Λ` slot carries the `Nat.ceil` overshoot factor `2`
@@ -238,7 +238,7 @@ theorem flat_lvl_line {A c Λ : ℝ} (hA : 26 ≤ A) (hc : c ≤ 417)
 
 /-- **⟦THE REGISTER AT THE FLAT DESIGN POINT, CHARGE-GENERIC⟧**
 (`s15_sel''_L_witness_flat_charge`) — `s15_sel''_L_witness_flat` with the clearing charge
-carried as a hypothesis `-log ρ ≤ 403` instead of being computed from narrow `δ₀`/`Kc`
+carried as a hypothesis `-log ρ ≤ 417` instead of being computed from narrow `δ₀`/`Kc`
 ceilings, and with `Ct`'s ceiling at the honest `2^23`.
 
 The six `ρ`-free lines (`hM`, `mfloor`, `bfloor`, `gRows`, `x0M`, `blk`) are the landed

@@ -50,17 +50,6 @@ open Salt.Chen
 
 /-! ## 1. The block-indicator boundary equality (for the one-point y-floor boundary) -/
 
-/-- `2^kp` is not prime for `kp ≥ 2` (it is `2·2^{kp-1}`, a nontrivial factorisation). -/
-theorem k2_two_pow_not_prime {kp : ℕ} (hk : 2 ≤ kp) : ¬ (2 ^ kp : ℕ).Prime := by
-  intro hp
-  have hdvd : (2 : ℕ) ∣ 2 ^ kp := dvd_pow_self 2 (by omega : kp ≠ 0)
-  rcases (Nat.Prime.eq_one_or_self_of_dvd hp 2 hdvd) with h1 | h2
-  · exact absurd h1 (by norm_num)
-  · have : (4 : ℕ) ≤ 2 ^ kp := by
-      calc (4 : ℕ) = 2 ^ 2 := by norm_num
-        _ ≤ 2 ^ kp := Nat.pow_le_pow_right (by norm_num) hk
-    omega
-
 /-- At the y-floor boundary `opY N = 2^{kp}−1`, the sym indicator `blockPrimeInd (2^{kp}−1)`
 equals `blockPrimeInd (2^{kp})` (they differ only at the composite `n = 2^{kp}`, kp ≥ 2). -/
 theorem k2_blockPrimeInd_pred {kp : ℕ} (hk : 2 ≤ kp) :
@@ -75,7 +64,7 @@ theorem k2_blockPrimeInd_pred {kp : ℕ} (hk : 2 ≤ kp) :
       by_contra hle
       have hne : n = 2 ^ kp := by omega
       rw [hne] at hp
-      exact k2_two_pow_not_prime hk hp
+      exact not_prime_two_pow hk hp
     rw [if_pos ⟨h2, hn.2⟩]
   · rw [if_neg hn, if_neg]
     rintro ⟨hlt, hp⟩

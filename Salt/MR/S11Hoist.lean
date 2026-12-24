@@ -573,8 +573,8 @@ theorem s11_one_le_rpow_M (M : ℕ) (hM : 1 ≤ M) : (1 : ℝ) ≤ (M : ℝ) ^ (
 
 /-- **⟦THE `hband` SLOT, SPLIT-HOISTED + GRADED — THE SEPARATION POINT⟧**
 (`m4_hband_at_door_slot_split_graded`) — §5's link 5 with the band constant's `M`-slope
-EXPLICIT: `C' ≤ Cb·M^{2.1}`, `Cb := (C·4^{Aexp}·exp 26.25·49152^{1.05}) + 1` in the top
-constant block beside `x₀`.  The body is §5's byte for byte. -/
+EXPLICIT: `C' ≤ Cb·M^{2.1}`, `Cb > 0` (proof: `(C·4^{Aexp}·exp 26.25·49152^{1.05}) + 1`) in the
+top constant block beside `x₀`.  The body is §5's byte for byte. -/
 theorem m4_hband_at_door_slot_split_graded (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (x₀ : ℕ) (Cb : ℝ), 0 < Cb ∧ ∀ (M : ℕ), 1 ≤ M →
       ∃ C' : ℝ, 0 < C' ∧ C' ≤ Cb * (M : ℝ) ^ (2.1 : ℝ) ∧
@@ -763,8 +763,8 @@ not one exponent, so `S11HoistGrade`'s absorption against `M^{2.501}` survives v
 ⟦LEVEL 1 IS K-INVARIANT — THREE STATEMENTS KEEP THEIR LANDED NAMES⟧ `s11_log_calP_door_one`
 (:492), `s11_calP_door_geR` (:497) and `s11_windowMass_c_le` (:506) read the ladder ONLY at
 level 1, where `calE A G 1 = A` does not see `G`.  They are reused VERBATIM below through the
-transport `GLever.calP_gk_one_eq`; the levered `log 𝒫₁` is `M4ArithZero.log_calP_door_one_gk`,
-already landed.  `s11_one_le_rpow_M` (:569) is `G`-free.
+transport `GLever.calP_gk_one_eq`, which makes the levered `log 𝒫₁` the same number as the
+base's.  `s11_one_le_rpow_M` (:569) is `G`-free.
 
 ⚠ ⟦THE BINDER SHADOW⟧ every terminal on this page binds a REAL `K` — ⟦C3⟧'s margined-floor
 constant inside `DoorArithFrameRho`.  It is ALPHA-RENAMED to `Kar` so the lever's `(K : ℕ)`

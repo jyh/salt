@@ -528,7 +528,7 @@ theorem outer_marg_t3 {g : ℝ → ℝ → ℝ → ℝ}
 
 Each Selberg peel is bounded by `log 3` times the region integral of its weighted
 square, via a doubly-nested `integral_mono_of_nonneg` (the `k = 2` `twin_bar`
-structure, one dimension up): the inner mono uses the per-slice `sliceCS_m3` with the
+structure, one dimension up): the inner mono uses `sliceCS₁₃`–`sliceCS₃₃` with the
 scaled inner-marginal integrability (`marginal_scaled`); the outer mono uses the
 outer-marginal integrability (`outer_marg_*`); the resulting iterated weighted mass
 is identified with the region integral by the Layer-3 reordering. -/

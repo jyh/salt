@@ -30,7 +30,7 @@ Barban–Vehov sum, plus the crude pointwise size bound.
 * **The crude pointwise bound** `abs_innerG_le_crude` — `|innerG z g| ≤ (1 + log(z/g))/g`
   (triangle inequality + `|θ_d| ≤ 1` + the multiples reindex). No `1/log z` decay.
 
-## Named residual (flagged, NOT attempted here)
+## Named residual (flagged here; a sharper form proved since: `BvL.abs_innerG_le_sharp`)
 
 The SHARP pointwise decay `|innerG z g| ≤ C·3^ω(g)/(g·log z)` needs the `g`-coprime Möbius
 decay (coprime-Mertens with an Euler-factor constant), which regenerates coprimality under

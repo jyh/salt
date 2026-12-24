@@ -114,7 +114,7 @@ set_option maxHeartbeats 1000000 in
 -- 200k heartbeats do not cover it.
 /-- **The vertical log bound for `ζ` near the 1-line (node A2a / N1).**  For `σ` in the sharp
 range `1 − 1/log(|t|+2) ≤ σ` (no upper bound — for `σ ≥ 1` the estimate degrades gracefully) and
-`2 ≤ |t|`, `‖ζ(σ+it)‖ ≤ 36·log(|t|+2)`.
+`2 ≤ |t|`, `‖ζ(σ+it)‖ ≤ C·log(|t|+2)` for some constant `C` (the proof takes `C = 36`).
 
 Route (the recon's truncated series):
 `ζ(s) = ∑_{n≤N} n^{−s} + (N+1)^{1−s}/(s−1) + ∑_{m>N} dTerm s m` with `N = ⌊|t|⌋`; the main sum is

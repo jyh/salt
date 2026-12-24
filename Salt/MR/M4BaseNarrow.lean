@@ -84,7 +84,7 @@ Nothing about the pricing moves: the grade emitted at each site is
 `M4CoprimeSupply.m4_coprimeN_supplied`'s, so `M4NonCoprime`'s `d0_ledger` closes the dilated
 branch on the nose with `d₀²` to spare, the `q²` slot stays open, and the drift line of the
 register does not move.  The three class-(a) gates ⟦G1⟧ `arcDen 12 H ^ 2 ≤ MStr H`, ⟦G2⟧
-`12·MSan H + 24 ≤ 4^{j₀}` and ⟦the regime fact⟧ `8·arcDen 12 H ≤ H` are carried exactly as
+`44·MSan H + 87 ≤ (4/3)^{j₀}` and ⟦the regime fact⟧ `8·arcDen 12 H ≤ H` are carried exactly as
 `M4Collapse` carries them.
 
 ## ⟦THE TRAPS RESPECTED⟧
@@ -1136,7 +1136,7 @@ choosable by the spine before any datum is exhibited:
 13. `2·arcDen 12 H ≤ H`;
 14. ⟦the regime fact⟧ `8·arcDen 12 H ≤ H`;
 15. ⟦G1⟧ `arcDen 12 H ^ 2 ≤ MStr H`;
-16. ⟦G2⟧ `12·MSan H + 24 ≤ 4^{j₀}`.
+16. ⟦G2⟧ `44·MSan H + 87 ≤ (4/3)^{j₀}`.
 
 **(b) WITNESSED DATA** — what the spine must exhibit, and check non-vacuous: `C ≥ 0`,
 `U1floor`, `g`, then `δ`, `Braw`, `MS`, `MSan`, `MStr`, `Qm`, `M`, `k`.  `Qm` sits here — not

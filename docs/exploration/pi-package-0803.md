@@ -699,7 +699,7 @@ before entering them). The manuscript currently declares none:
 | Code | MSC 2020 title | Why it fits |
 |---|---|---|
 | **11N05** | Distribution of primes | The targets are prime-distribution statements: `TwinPrimeConjecture` (`Salt/Basic.lean:25`) is the conclusion of Thm 5.1 and one side of Thm 8.3; §8's whole apparatus is a statement about twin counting. |
-| **11N36** | Applications of sieve methods | The machinery that carries the results is sieve-theoretic: the sifted window of §6 (`l2cWindow`, `Salt/HB/L2cCore.lean:159`), Chen at Ω ≤ 3 (`Salt/Fulcrum/ChenCorollary.lean:34`), Ω(n(n+2)) ≤ 20 (`Salt/BrunLower/TwinInstance.lean:771`), the Brun-grade witness of Thm 8.2. |
+| **11N36** | Applications of sieve methods | The machinery that carries the results is sieve-theoretic: the sifted window of §6 (`l2cWindow`, `Salt/HB/L2cCore.lean:159`), Chen at Ω ≤ 3 (`Salt/Fulcrum/ChenCorollary.lean:34`), Ω(n(n+2)) ≤ 20 (`Salt/BrunLower/TwinInstance.lean:745`), the Brun-grade witness of Thm 8.2. |
 
 *Secondary — the four that name the paper's other halves:*
 
@@ -837,7 +837,7 @@ prose asserts about an object the corpus owns.*
 | $b = 680$, $k = 14$ | Thm 3.3 | ✅ both towers' witness is `⟨680, c, 14, …⟩` (`TBalR8:1921`, `TBalTall:2194`) |
 | $c = c_1^8$ | Thm 3.3 | ⛔ **FALSIFIED** by TS-2's per-row Hölder floors — struck today (A1) |
 | $\|Im\ ρ\| \le 1$ | Thm 3.3 | ⛔ **RETIRED** by `dh_repulsion_tall` — hypothesis removed today (A1) |
-| $2^{31}$ | Thm 6.1 | ✅ `noncomputable def L2cCmain : ℝ := 2 ^ 31` (`L2cMaster.lean:356`) |
+| $2^{31}$ | Thm 6.1 | ✅ `noncomputable def L2cCmain : ℝ := 2 ^ 31` (`L2cMaster.lean:350`) |
 | the master's three rows | Thm 6.1 | ✅ shape matches the statement at `L2cMasterUncond.lean:85-92` term for term: $x/z_0$ · $(x/\log x)e^{5z_0}\mathrm{PS}$ · $e^{2z_0}(xz^{-1/8}+x^{9/10})L^3$ |
 | ten parity instances | §8 | ✅ **10** (comment-masked extractor, `Salt/Parity/Instances.lean`) |
 | 59 sign-function declarations | §7 | ⚠️ **the extractor reads 60** — structure 1 / def 11 / lemma 42 / theorem 6. **The file has ZERO commits since the 8/3 verification, so this is an INSTRUMENT delta, not rot.** $60 - 1$ structure $= 59$, which is very likely what the 8/3 count measured. **Flagged, not silently changed:** this document's own rule is that counts come from the comment-masked extractor, so either the number becomes 60 or the sentence names which 59. **A verified claim is not re-verified by a second instrument disagreeing with it once.** |

@@ -43,10 +43,8 @@ Salt/TwinBar/All.lean	Salt/TwinBar/Wall.lean	sum_inv_Icc_le	-1	author	the line i
 Salt/TwinBar/TwinParitySieve.lean	Salt/TwinBar/Wall.lean	sum_inv_Icc_le	-1	author	the line its author cited (commit 0074b2a9, written as :219)
 Salt/TwinBar/TwinParitySieve.lean	Salt/TwinBar/Wall.lean	sum_inv_Icc_le	-1	author	the line its author cited (commit 8dc556f7, written as :219)
 Salt/TwinBar/TwinParitySieveLog.lean	Salt/TwinBar/Wall.lean	sum_inv_Icc_le	-1	author	the line its author cited (commit 07b65dcd, written as :219)
-Salt/MR/M4BridgePhase.lean	Salt/MR/BigXiArc.lean	arcDen_nonneg	*	off-name	written on a line of `nearRatTight_neg` (commit 5f079547)
 Salt/MR/M4BridgeResidue.lean	Salt/MR/M4Window.lean	absWindowSum	*	off-name	written on a line of `windowExpSum_eq_offWindowSum` (commit 5f079547)
 Salt/MR/M4DoorL2.lean	Salt/Entropy/Chowla/Theorem23Shell.lean	log_chowla_two_shell_xi_sq	-1	owed	drift: written on the keyword line (commit 39c0d08b)
-Salt/MR/ZetaLowerAllT.lean	Salt/SW/ZetaInvShallow.lean	Zc_patch_lower	+46	owed	drift: written +51 from the keyword line (commit f211a46d); its line is :109 today
 # LEAF cites, `Leaf.decl` (:N) in its three shapes (the leaf file named by the name's first component), read by
 # check_cite_anchor and re-keyed by rekey_cites from the change that added these rows. Each covers a cite that stood
 # before it: author where the cited line still holds the text its author cited, owed where a re-key is owed.

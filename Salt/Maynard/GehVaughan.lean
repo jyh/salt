@@ -29,8 +29,8 @@ bounded by `C x/(log x)^A`.  It is the Λ-side twin of `HasLevel`.
 Vaughan's identity (`Salt.LS.vaughan`) gives, for `n > V`,
 `Λ n = P₁ n − P₂ n + P₃ n` with each `Pᵢ` a Dirichlet convolution:
 
-* `P₁ = dconv (μ·1_{≤U}) log`      (Type I₁, `vaughanA₁`/`vaughanB₁`);
-* `P₂ = dconv (typeICoeff U V) 1`  (Type I₂, `vaughanA₂`, via `sigma2_inner`);
+* `P₁ = dconv (μ·1_{≤U}) log`      (Type I₁, `vaughanA₁` and `Real.log`, `vP1_eq_dconv`);
+* `P₂ = dconv (typeICoeff U V) 1`  (Type I₂, `Salt.LS.typeICoeff`, via `vP2`);
 * `P₃ = dconv (μ·1_{>U}) (typeIIData V)` (Type II, `vaughanA₃`).
 
 Writing `Ecorr = Λ − P₁ + P₂ − P₃` (supported on `n ≤ V`, since Vaughan kills it
@@ -44,8 +44,8 @@ bound on each of `Ecorr, P₁, P₂, P₃`.
 The headline `lambdaLevel_of_GEH_min` takes `GEH_min (3999/4000)` plus explicit
 named hypotheses bounding the summed discrepancy of the head/Type-I pieces, and
 routes the Type-II piece through `GEH_min`.  Each hypothesis is listed in the
-executor report as its exact Lean statement; D-N2b discharges them from the
-landed `siegelWalfisz_holds`.
+executor report as its exact Lean statement.  `head_obligation` proves the head piece;
+the two Type-I pieces are still hypotheses of `geh_door_of_obligations` (`GehClose`).
 -/
 
 open Finset ArithmeticFunction
@@ -270,8 +270,8 @@ noncomputable def cbrt (x : ℕ) : ℕ := ⌊(x : ℝ) ^ ((1:ℝ)/3)⌋₊
 /-- **A piece obligation** at level `θ` for a family of weights `g x`: the summed
 sequence discrepancy of `g x` over moduli `q ≤ x^θ/(log x)^B` is `≤ C x/(log x)^A`.
 This is the common shape of the four Vaughan-piece obligations (`LambdaLevel` is
-the case `g x = Λ`).  D-N2b discharges the head/Type-I instances from
-`siegelWalfisz_holds`; the Type-II instance is routed through `GEH_min`. -/
+the case `g x = Λ`).  `head_obligation` proves the head instance and the Type-I instances
+are hypotheses; the Type-II instance is routed through `GEH_min`. -/
 def PieceObligation (θ : ℝ) (g : ℕ → ℕ → ℝ) : Prop :=
   ∀ A : ℝ, 0 < A → ∃ B C : ℝ, 0 ≤ B ∧ ∀ x : ℕ, 2 ≤ x →
     (∑ q ∈ Finset.Icc 1 ⌊(x : ℝ) ^ θ / Real.log x ^ B⌋₊, seqDiscrepancy (g x) x q)

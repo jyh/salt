@@ -24,7 +24,7 @@ crush error under the coverage condition (R5f). Checked outside Lean by two refu
 the W=14 retune; audit scripts `scripts/tbal_ledgers/refuter1_*.py`).
 
 Rungs: R5b `selG_ge_partial_geom`, R5c `selHSum_ge_dhA_div_sum`, R5d `crush_pointwise`,
-R5e `dhAbel_inner_ge`, R5f `R5_crush_wing`, R5h `H_lower`; grafts G1 `selHSum_le_primorial`,
+R5e `dhAbel_inner_ge`, R5f `crush_coverage`, R5h `H_lower`; grafts G1 `selHSum_le_primorial`,
 G2 `selHSum_ge_one`.
 -/
 

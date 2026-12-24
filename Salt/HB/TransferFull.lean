@@ -46,8 +46,8 @@ The one estimate this file does NOT discharge is the analytic bound
 `overshootMajorant χ A ≤ (HB (3.3) shape)`.  Its content is HB's (3.4)-(3.5): the
 **fibration** of the `PP`-part by the `χ = −1` prime power `v = n₋`, the inner
 pair-count via `Salt.HB.hb_lemma8'_unconditional` (at `d₁ = v`, `d₂ = 1`), and the
-Mertens-grade `Σ_v Λ(v)/v`-sums producing the `exp(A z₀)·PretenseSum` factor.  That
-is the campaign's remaining WP1 work (then Lemma 4 + the `S⁽³⁾` step).
+Mertens-grade `Σ_v Λ(v)/v`-sums producing the `exp(A z₀)·PretenseSum` factor.  Lemma 2's
+conclusion has landed since by another route: `hb_l2c_master_unconditional`.
 -/
 
 open Finset ArithmeticFunction
