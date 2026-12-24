@@ -1,8 +1,8 @@
 # THE TACTICS CATALOGUE — by machine (O13 item 4)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/tactics_catalogue.py` · staleness gate: `python3 scripts/tactics_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `0f18cb5c` · source digest `a0c097abfcd2c5d7` (the same digest as items 1–3).
-> Receipt: files 1526 · decls 25149 · with_body 25149 · tactic_lines 310154 · runs 36556 · blocks 1166.
+> Base: last commit touching `Salt/` = `f4d9b116` · source digest `52afa0904af2531c` (the same digest as items 1–3).
+> Receipt: files 1526 · decls 25149 · with_body 25149 · tactic_lines 310153 · runs 36556 · blocks 1166.
 
 ## LIMITS (read before any number below)
 
@@ -100,7 +100,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 
 ## 2. Tactic usage (first token of each tactic line)
 
-310154 tactic lines. Top 30:
+310153 tactic lines. Top 30:
 
 | # | tactic | lines | share |
 |---:|---|---:|---:|
@@ -148,7 +148,7 @@ Ledger: `docs/blueprints/tactics.md`. Module claims come from three sources: the
 | character sums / L-functions | 63131 | `have` 26442, `rw` 9945, `exact` 4095, `refine` 3618, `intro` 3370, `obtain` 2429, `linarith` 2137, `calc` 1456 |
 | exponential sums | 8291 | `have` 3158, `rw` 1694, `exact` 503, `intro` 409, `refine` 391, `linarith` 232, `set` 228, `simp` 210 |
 | Mertens / PNT-type | 3305 | `have` 1535, `rw` 558, `exact` 174, `linarith` 148, `intro` 127, `refine` 103, `apply` 93, `simp` 73 |
-| certificates / explicit numerics | 1045 | `have` 302, `rw` 188, `exact` 113, `refine` 88, `obtain` 56, `simp` 42, `linarith` 35, `intro` 30 |
+| certificates / explicit numerics | 1044 | `have` 302, `rw` 188, `exact` 113, `refine` 88, `obtain` 56, `simp` 42, `linarith` 35, `intro` 30 |
 | explog/lognum numeral tactic | 106 | `have` 33, `rw` 20, `exact` 15, `intro` 6, `filter_upwards` 5, `refine` 5, `nlinarith` 4, `calc` 3 |
 | Matomaki-Radziwill / Halasz (short intervals) | 120991 | `have` 54528, `rw` 16611, `exact` 7272, `refine` 6775, `intro` 5927, `linarith` 5493, `obtain` 5438, `calc` 2348 |
 | (no family) | 28848 | `have` 11357, `rw` 5044, `exact` 1757, `intro` 1534, `obtain` 994, `refine` 986, `set` 912, `linarith` 804 |
