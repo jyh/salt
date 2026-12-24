@@ -1420,14 +1420,14 @@ PYEOF
 }
 git -C "$W" checkout -q -b b28 refs/remotes/origin/main
 commit_file clean28.txt "nothing wrong with this line" "b28: nothing forbidden here"
-for one in "scripts/check_pr_descriptions.py|the subject gate RED|subject" "scripts/check_infra_names.py|the infrastructure-name gate RED|infra" \
+for one in "scripts/check_pr_descriptions.py|the subject gate could NOT RUN|subject" "scripts/check_infra_names.py|the infrastructure-name gate could NOT RUN|infra" \
            ".githooks/gate_scan.py|the per-commit scan could NOT RUN|scan"; do
   file=${one%%|*}; rest=${one#*|}; said=${rest%|*}; tag=${rest##*|}
   note "ARM 28  $tag: the gate ends with 2, on a clean push               expect 1"
   stops_with "$file" 2
   run_push 1 "red-28-$tag" origin b28
   expect_out "red-28-$tag" "$said"
-  [ "$tag" = scan ] && expect_no_out red-28-scan "Rewrite those commits"
+  for advice in "Rewrite those commits" "Reword the commit now" "Drop the name"; do expect_no_out "red-28-$tag" "$advice"; done
   cp "$SBX/stand-in.kept" "$W/$file"
 done
 note "ARM 28b the same push with the real gates (control)              expect 0"

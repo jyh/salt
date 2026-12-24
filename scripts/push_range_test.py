@@ -109,7 +109,16 @@ def range_scanners():
 def default_takers():
     """The gates that ask what the default branch has, and can be told its name: read from their own text, as range_scanners() is (row 454)."""
     d = os.path.dirname(os.path.abspath(__file__))
-    return sorted(f for f in range_scanners() + ["../.githooks/gate_scan.py"] if '"--default"' in open(os.path.join(d, f), encoding="utf-8").read())
+    texts = {f: open(os.path.join(d, f), encoding="utf-8").read() for f in range_scanners() + ["../.githooks/gate_scan.py"]}
+    return sorted(f for f, t in texts.items() if '"--default"' in t and "with --history only" not in t)
+
+
+def history_askers():
+    """(gate, arm) of every scan of the whole history that can be told the default branch's name: each believes a list of accepted commits, and
+    only what that branch has (row 745). Read from the gates' own text."""
+    d = os.path.dirname(os.path.abspath(__file__))
+    texts = {f: open(os.path.join(d, f), encoding="utf-8").read() for f in range_scanners()}
+    return sorted((f, arm) for f, t in texts.items() if '"--default"' in t for arm in ("--history", "--messages") if f'add_argument("{arm}"' in t)
 
 
 def scenario(D):
@@ -291,7 +300,13 @@ def scenario(D):
         both = takers == ["check_pr_descriptions.py", "check_private_paths.py", "gate_scan.py"]
         print(f"  {'PASS' if both else 'FAIL'} [{D}] the gates that can be told the default branch's name, read from their own text: {takers}")
         fails += not both
-        print(f"push_range_test [{D}]: {len(cases) + len(moved) + 3 + 3 + 2 - fails} passed, {fails} failed")
+        want_h = history_askers()
+        told_h = sorted((g, a) for g, a, rest in re.findall(r"python scripts/(check_\w+\.py) (--history|--messages)\b(.*)", open(WF, encoding="utf-8").read())
+                        if rest.strip() == '--default "${{ github.event.repository.default_branch }}"')
+        fine = told_h == want_h and len(want_h) >= 4
+        print(f"  {'PASS' if fine else 'FAIL'} [{D}] the workflow tells the default branch's name to each scan of the whole history that asks: {told_h}, of {want_h}")
+        fails += not fine
+        print(f"push_range_test [{D}]: {len(cases) + len(moved) + 3 + 3 + 3 - fails} passed, {fails} failed")
         return 1 if fails else 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
