@@ -26,7 +26,7 @@ Rung-4b level-of-distribution interface — CONDITIONAL on a single named
 
 ## Why this shape (the recon facts that constrain it)
 
-1. **SW exists nowhere in Lean** (mathlib: qualitative `L ≠ 0` on `Re = 1`
+1. **SW exists nowhere in Lean** (as of 2026-07-11; mathlib: qualitative `L ≠ 0` on `Re = 1`
    only — no zero-free regions, no Landau–Page, no Siegel; PNTA:
    zeta-only quantitative machinery, fixed-modulus qualitative PNT-in-AP).
    Proving SW is D-class/multi-quarter. It becomes THE named gate, exactly

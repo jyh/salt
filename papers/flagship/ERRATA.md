@@ -1066,7 +1066,7 @@ the maximum of |ψ(y; q, a) − y/φ(q)| over the reduced residues a and over 2 
 `unconditional_bombieriVinogradov` (every level below 1/2) and `unconditional_boundedGapsStatement`, prime
 gaps of at most 600. `exists_siegelWalfisz_norm_twistedChebyshevSum_le` is Siegel–Walfisz for nonprincipal
 characters; the form for progressions is one term of the sum above. A text scan of the 614 files behind the gaps theorem finds no `sorry` and no declared axiom, and only mathlib and Lean outside them; we did not build it. **The dates:** GitHub logged the push
-at 2026-08-07T07:55:16Z. The repository was public by 2026-08-16T21:06:57Z at the latest, when `plby/lean-proofs`, a public repository, took it as
-a dependency (commit `2ba07289609e`, logged by GitHub at 21:07:06Z; since a rewrite of that history the same change is `97ad13c48601`); from which day before that, we do not know. So the sentence was false on the day that
-it names. The section's opening sentence, that we do not assert that the four theorems were unformalized, stands. Not
+at 2026-08-07T07:55:16Z. The repository was public by 2026-08-16T21:07:06Z at the latest, when GitHub logged a push to `plby/lean-proofs`, a public repository, that takes it as
+a dependency (commit `2ba07289609e`; since a rewrite of that history the same change is `97ad13c48601`); from which day before that, we do not know. So the sentence was false on the day that
+it names. The section's second sentence, that we do not assert that the four theorems were unformalized, stands. Not
 affected: every theorem and every Lean name. The numbers F50 to F64 are kept for entries that are written and not yet here.)
