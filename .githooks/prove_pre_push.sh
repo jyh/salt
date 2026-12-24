@@ -674,22 +674,30 @@ expect_no_out could-not-look-no-baseline "Reword the commit"
 mv "$SBX/subject_debt_baseline.tsv.hidden" "$W/scripts/subject_debt_baseline.tsv"
 git -C "$W" reset -q --hard "$GOOD"; restore_remote
 
-# 15d: the lists of the other gates. A gate reads a list that is not there as an empty one, so the hook looks before it asks any gate.
-note "ARM 15d a list that git tracks is not on disk                  expect 1"
+# 15d: one list of each gate. A gate reads a list that is not there as an empty one, so the hook looks before it asks any gate. In 15b the
+#      list is no file of git's in this sandbox, so the hook does not miss it and the gate itself has to say that it could not look.
+LISTS15="infra_names_baseline private_paths_history_baseline subject_debt_baseline"
+note "ARM 15d a list that git tracks is not on disk, one of each gate  expect 1"
 git -C "$W" checkout -q -b b15d
-printf '# nothing is accepted here\n' > "$W/scripts/infra_names_baseline.tsv"
-git -C "$W" add -f scripts/infra_names_baseline.tsv
-git -C "$W" commit -q --no-verify -m "clean: a list that accepts nothing"
-run_push 0 green-15d-list-there origin b15d
+for list in $LISTS15; do
+  [ -f "$W/scripts/$list.tsv" ] || printf '# nothing is accepted here\n' > "$W/scripts/$list.tsv"
+  git -C "$W" add -f "scripts/$list.tsv"
+done
+git -C "$W" commit -q --no-verify -m "clean: three lists"
+run_push 0 green-15d-lists-there origin b15d
 git -C "$W" commit -q --no-verify --allow-empty -m "clean: nothing forbidden here"
-mv "$W/scripts/infra_names_baseline.tsv" "$SBX/infra_names_baseline.tsv.hidden"
-run_push 1 red-15d-list-gone origin b15d
-expect_out red-15d-list-gone "a list of accepted findings is not on disk: scripts/infra_names_baseline.tsv"
-expect_no_out red-15d-list-gone "Rewrite those commits"
+for list in $LISTS15; do
+  mv "$W/scripts/$list.tsv" "$SBX/$list.tsv.hidden"
+  run_push 1 "red-15d-$list" origin b15d
+  expect_out "red-15d-$list" "a list of accepted findings is not on disk: scripts/$list.tsv"
+  expect_no_out "red-15d-$list" "Rewrite those commits"
+  mv "$SBX/$list.tsv.hidden" "$W/scripts/$list.tsv"
+done
 git -C "$W" checkout -q -f main
 git -C "$W" branch -q -D b15d
 git -C "$REMOTE" update-ref -d refs/heads/b15d
 git -C "$W" reset -q --hard "$GOOD"; restore_remote
+cp "$SUBJECT_BASELINE" "$W/scripts/subject_debt_baseline.tsv"      # the branch tracked it, so leaving the branch took it away
 
 note "ARM 15c the infrastructure gate ends with 3                    expect 1"
 cp "$W/scripts/check_infra_names.py" "$SBX/check_infra_names.py.real"
