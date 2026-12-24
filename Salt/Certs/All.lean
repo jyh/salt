@@ -34,6 +34,7 @@ import Salt.Certs.LinearSieve
 import Salt.Certs.FundamentalLemma
 import Salt.Certs.Moebius
 import Salt.Certs.HilbertInequality
+import Salt.Certs.Witnesses
 
 /-!
 # `Salt/Certs/` — the comprehensibility-certificate layer, roll-call
@@ -330,4 +331,13 @@ open Salt.Tactic in
   Salt.Certs.cert_fundamental_lemma Salt.Certs.cert_fundamental_lemma_interval
   Salt.Certs.cert_moebius_sum Salt.Certs.cert_moebius_sum_twisted
   Salt.Certs.cert_hilbert_inequality Salt.Certs.cert_hilbert_inequality_witness
+  -- each certificate with a hypothesis, applied where its hypotheses hold (Witnesses.lean)
+  Salt.Certs.cert_blind_iff_one_witness Salt.Certs.cert_one_minus_sign_iff_witness
+  Salt.Certs.cert_sign_transfer_witness Salt.Certs.cert_liouville_away_from_twists_rate_witness
+  Salt.Certs.cert_parity_wall_witness Salt.Certs.cert_parity_wall_count_witness
+  Salt.Certs.cert_parity_wall_fixed_level_witness Salt.Certs.cert_bombieri_vinogradov_witness
+  Salt.Certs.cert_variance_in_progressions_witness Salt.Certs.cert_Z_iff_twin_primes_witness
+  Salt.Certs.cert_twin_ratio_squeeze_witness Salt.Certs.cert_twisted_twin_sum_witness
+  Salt.Certs.cert_flat_tower_applied Salt.Certs.cert_fundamental_lemma_interval_witness
+  Salt.Certs.cert_linear_sieve_applied Salt.Certs.cert_linear_sieve_functions_witness
 

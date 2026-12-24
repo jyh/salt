@@ -23,9 +23,9 @@ cannot be computed. The `_of_standoff` form takes the hypothesis at one `c > 0`,
 without Siegel's theorem.
 
 ## WHAT IT DOES NOT SAY
-* **Nothing here says that the hypothesis is true.** Whether it holds at some `c > 0` is an open
-  question. Landau's and Page's theorems allow exceptions, and Siegel's theorem gives a shorter
-  interval, with a constant that cannot be computed.
+* **Nothing here says that the hypothesis is true.** At every `c` with `0 < c ≤ log 5` it is neither
+  proved nor refuted in this repository. Landau's and Page's theorems allow exceptions, and Siegel's
+  theorem gives a shorter interval, with a constant that cannot be computed.
 * **Nothing about zeros off the real line.**
 
 ## DIRECTION (rule 3)

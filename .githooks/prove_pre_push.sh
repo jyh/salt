@@ -18,7 +18,8 @@
 #                  too (desk QA), each after a control shows the two older arms
 #                  passing that range.
 #   FAIL CLOSED -- with the scanner missing, a clean push is refused; so it is
-#                  with the subject gate missing.
+#                  with the subject gate missing, or its baseline. A gate that
+#                  could not look is refused AS THAT, never as a finding.
 #   DELETE arm  -- deleting a ref pushes no objects and must be ALLOWED.
 #   REWIND arm  -- a clean force-push that moves a ref BACKWARDS must be ALLOWED
 #                  (desk ML #6: the range picker tests ancestry, not existence).
@@ -476,7 +477,7 @@ ${shape}
 EOF
   TRAILER_SHA=$(git -C "$W" rev-parse HEAD | cut -c1-10)
   run_push 1 "red-trailer-shape-$i" origin main
-  expect_out "red-trailer-shape-$i" "commit message(s) carry a shape the trailer gate forbids"
+  expect_out "red-trailer-shape-$i" "finding(s) in the commit message(s)"
   expect_out "red-trailer-shape-$i" "$TRAILER_SHA"
   # A CRASHED scanner also exits 1, and the hook reads 1 as a finding: the
   # refusal above cannot tell them apart (desk PX, driven). The trailer gate
@@ -585,7 +586,7 @@ git -C "$W" reset -q --hard "$GOOD"; restore_remote
 #                 else's. The word must never appear in the output.
 older_arms_pass() { # <range>
   ( cd "$W" && "$PY" "$SCAN" push --trailers-gate scripts/check_commit_trailers.py \
-      --paths-gate scripts/check_private_paths.py "$1" ) >/dev/null 2>&1 \
+      --paths-gate scripts/check_private_paths.py --infra-gate scripts/check_infra_names.py "$1" ) >/dev/null 2>&1 \
   && ( cd "$W" && "$PY" scripts/check_private_paths.py --range "$1" ) >/dev/null 2>&1
 }
 subject_arm() { # <arm-no> <label> <message>
@@ -653,6 +654,36 @@ commit_file clean15.txt "nothing wrong with this line" "clean: nothing forbidden
 run_push 1 fail-closed-no-subject-gate origin main
 expect_out fail-closed-no-subject-gate "check_pr_descriptions.py is not in this working tree"
 mv "$SBX/check_pr_descriptions.py.hidden" "$W/scripts/check_pr_descriptions.py"
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+
+# ── ARM 15b, 15c ── a gate that COULD NOT LOOK (exit 3): the push is refused, and
+#              the hook does not say that a commit is to be reworded, because none
+#              was judged. 15b is a sparse worktree without the subject gate's
+#              baseline; in 15c the infrastructure gate ends with 3 when it is run
+#              (whoever imports it still gets the real one).
+note "ARM 15b the subject gate's baseline is not on disk             expect 1"
+mv "$W/scripts/subject_debt_baseline.tsv" "$SBX/subject_debt_baseline.tsv.hidden"
+commit_file clean15b.txt "nothing wrong with this line" "clean: nothing forbidden here"
+run_push 1 could-not-look-no-baseline origin main
+expect_out could-not-look-no-baseline "the subject gate could NOT RUN"
+expect_no_out could-not-look-no-baseline "Reword the commit"
+mv "$SBX/subject_debt_baseline.tsv.hidden" "$W/scripts/subject_debt_baseline.tsv"
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+
+note "ARM 15c the infrastructure gate ends with 3                    expect 1"
+cp "$W/scripts/check_infra_names.py" "$SBX/check_infra_names.py.real"
+"$PY" - "$W/scripts/check_infra_names.py" <<'PYEOF'
+import sys
+t = open(sys.argv[1], encoding="utf-8").read()
+k = t.index("\nimport ")
+stop = '\nif __name__ == "__main__":\n    import sys\n    print("FAIL: git could not read it"); sys.exit(3)\n'
+open(sys.argv[1], "w", encoding="utf-8").write(t[:k] + stop + t[k:])
+PYEOF
+commit_file clean15c.txt "nothing wrong with this line" "clean: nothing forbidden here"
+run_push 1 could-not-look-infra origin main
+expect_out could-not-look-infra "the infrastructure-name gate could NOT RUN"
+expect_no_out could-not-look-infra "Drop the name"
+cp "$SBX/check_infra_names.py.real" "$W/scripts/check_infra_names.py"
 git -C "$W" reset -q --hard "$GOOD"; restore_remote
 
 # ── ARMS 17-21 ── A TAG WHOSE COMMIT ORIGIN ALREADY HAS (the helm's ask, 2026-10-15).
