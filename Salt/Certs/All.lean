@@ -28,6 +28,7 @@ import Salt.Certs.FlatTower
 import Salt.Certs.TwinPrimes
 import Salt.Certs.Dichotomy
 import Salt.Certs.HeathBrownLemma5
+import Salt.Certs.LeastK
 import Salt.Certs.BlindWeights
 import Salt.Certs.Repulsion
 import Salt.Certs.TwinCount
@@ -132,7 +133,7 @@ its docstring exactly what, if anything, was traded for readability.
   than smoothing it:** the three no-gos are about continuous real weights on the real
   simplices, while the `k = 5` conjunct is an exact `ℚ` certificate at one explicit
   polynomial — *"the least `k` is 5"* as plain English claims a single object the theorem
-  does not provide, and the unifying bracket is registered debt.
+  does not provide; `Salt/Certs/LeastK.lean` has the statement with one object.
   ⚠️ **Rule 1 is applied BY DOCSTRING for the `k = 3`/`k = 4` conjuncts** (unfolding them
   yields fifteen nested integrals with no gain); declared in the header, not silent.
   Rule 6: `cert_twin_bar` carries hypotheses ⇒ **NON-DEGENERACY witness**, and the
@@ -141,7 +142,7 @@ its docstring exactly what, if anything, was traded for readability.
   and the bar reads `2/3 ≤ log 2` — **non-vacuous AND near-sharp, a 3.9 % margin.**
   The other two certs are hypothesis-free ⇒ EXEMPT.
 
-The sixteen files below certify headline names of `docs/RESULTS.md` that neither paper pins, so
+The files below certify or open names cited in `docs/RESULTS.md` that neither paper pins by name, so
 they have no row in the anchor table. Each says in its header what its theorem does not say.
 
 * `Salt/Certs/ChowlaSingleScale.lean` — `cert_log_chowla_windows`, `cert_log_chowla_along_sequence`,
@@ -220,6 +221,10 @@ they have no row in the anchor table. Each says in its header what its theorem d
 * `Salt/Certs/HeathBrownLemma5.lean` — `cert_n7_exit_iff`, opening `Salt.HB.N7Exit`, the hypothesis
   of `Salt.HB.heathBrownDichotomy_of_N7`. Direction: **equivalence**. It says what the assumption
   means; the assumption is not proved in this library.
+
+* `Salt/Certs/LeastK.lean` — `cert_least_k_simplex`, certifying `Salt.TwinBar.least_k_simplex`, with
+  the two uses `cert_least_k_simplex_at_five` and `cert_least_k_simplex_at_four`. Direction: **same
+  proposition**.
 
 * `Salt/Certs/BlindWeights.lean` — `cert_sign_weight_iff`, `cert_blind_iff_one`,
   `cert_one_minus_sign_iff`, `cert_liouville_not_blind`, `cert_blind_needs_one_le`, certifying four
@@ -334,6 +339,8 @@ open Salt.Tactic in
   Salt.Certs.cert_Z_iff_twin_primes Salt.Certs.cert_twins_of_asymptotic
   Salt.Certs.cert_fulcrum_iff Salt.Certs.cert_no_siegel_zeros_of_zeros_away
   Salt.Certs.cert_dichotomy_iff Salt.Certs.cert_dichotomy Salt.Certs.cert_n7_exit_iff
+  Salt.Certs.cert_least_k_simplex Salt.Certs.cert_least_k_simplex_at_five
+  Salt.Certs.cert_least_k_simplex_at_four
   Salt.Certs.cert_sign_weight_iff Salt.Certs.cert_blind_iff_one
   Salt.Certs.cert_one_minus_sign_iff Salt.Certs.cert_liouville_not_blind
   Salt.Certs.cert_blind_needs_one_le

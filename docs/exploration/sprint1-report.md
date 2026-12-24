@@ -111,7 +111,7 @@ the kernel).
 | Debt | The exact obligation | Route |
 |---|---|---|
 | MmuRate (Q6a) | The effective local zero-density (Rb-4's statement) | **Sprint-2 Track A — in flight** |
-| The Dirichlet bridge (Q2/A1) | ∫_{Δ₅} = the ℚ DInt identity + the 5-D real assembly | Post-sprint |
+| The Dirichlet bridge (Q2/A1) | ∫_{Δ₅} = the ℚ DInt identity + the 5-D real assembly | Post-sprint (done 2026-12-24: `Salt.TwinBar.least_k_simplex`) |
 | Axis A (Q5b/A2) | The θ-crossover of the razor | Post-sprint |
 | The λ-chain end-to-end (Q6a) | Mlambda_rate unconditional | Track A stretch (A2d) |
 
