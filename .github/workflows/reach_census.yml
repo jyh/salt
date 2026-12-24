@@ -128,18 +128,19 @@ jobs:
       # The scratch imports two SaltC1 modules (MaynardK.Gaps270, MaynardK.SiegelFree), and the Lean
       # job builds only the default target `Salt`, so its cache has no SaltC1 oleans: dispatch
       # 41123063002 restored main's Salt cache by EXACT key and still spent 41 min importing.
-      # The certificate workflow saves the SaltC1 oleans on main; read them here, read only.
-      - name: Restore certificate build cache (prefix, read only)
+      # The certificate workflow saves the certificate's own oleans on main (SaltC1.Cert54, about an
+      # hour to build), under a key that names what they are built from: read them here, read only. The
+      # modules that use it (SaltC1.MaynardK, minutes) are built below.
+      # The `path` list is part of a cache's identity: it must be spelled as in c1_certificates.yml.
+      - name: Restore the certificate's build cache (read only)
         uses: actions/cache/restore@v4
         with:
           path: |
-            .lake/build/lib/lean/SaltC1
-            .lake/build/lib/lean/SaltC1.*
-            .lake/build/ir/SaltC1
-            .lake/build/ir/SaltC1.*
-          key: c1-lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'SaltC1/Cert54/data/**') }}-${{ steps.sha.outputs.sha }}
+            .lake/build/lib/lean/SaltC1/Cert54
+            .lake/build/ir/SaltC1/Cert54
+          key: c1-cert-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'SaltC1/Cert54/data/**') }}-${{ hashFiles('SaltC1/Cert54/**/*.lean') }}
           restore-keys: |
-            c1-lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'SaltC1/Cert54/data/**') }}-
+            c1-cert-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'SaltC1/Cert54/data/**') }}-
       - name: Install elan
         run: |
           curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
