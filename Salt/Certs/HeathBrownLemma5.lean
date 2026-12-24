@@ -25,23 +25,38 @@ the sum of `Λ'(4k+1)·Λ'(4k+3)` over the `k` in `(x, 2x]` for which `d` divide
 **up to an error of at most `Cerr · x · (log q)⁴ · 4^{ω(d)} / (z·d)`.** Here `P` is the product of
 the odd primes `p < z` with `χ(p) = 1`, and `ω(d)` counts the primes that divide `d`. The functions
 `A` and `A'` are additive on the divisors of `P`, with `|A(p)|` at most `CA · log p` and `|A'(p)|`
-at most `CA' · (log q + |L'/L(1, χ)|) · log p`.
+at most `CA' · (log q + |L'/L(1, χ)|) · log p` at the primes `p ∣ P`. The number `C₀` does not
+depend on `d`, and `|C₀| ≤ CC · (log q + |L'/L(1, χ)|) · log q`. The factor `κ` is
+
+    κ = x · L(1, χ)² · (1 − χ(2)/2)² · ∏_{p ∣ q, p ≠ 2} (1 − 2/p) · ∏_{p > 2} w(p),
+
+where `w(p)` is `1 − 1/p²` if `χ(p) = 1`, `(1 − 2/p)(1 + 1/p)²` if `χ(p) = −1`, and `1` if `p ∣ q`.
+The statement takes the real parts of `L(1, χ)` and `L'/L(1, χ)`; both are real, as `χ` is.
+
+The constants `Cerr, CA, CA', CC ≥ 0` are the same for all `q`, `χ`, `z` and `x`. The number `C₀`
+and the functions `A` and `A'` may depend on `q`, `χ`, `z` and `x`.
 
 ## WHAT IT DOES NOT SAY
 * **It is not proved in this library.** The theorem below says what the assumption means, not that
   it holds.
 * It is modelled on Lemma 5 of Heath-Brown's *Prime twins and Siegel zeros* (1983), and it is not
-  word for word that lemma: the paper has a standing assumption, a real zero of `L(s, χ)` very
-  close to `1`, which `N7Exit` leaves out.
+  word for word that lemma. The paper treats two general linear forms; this is the pair `4k + 1`,
+  `4k + 3`. The paper also assumes throughout a real zero `β₀` of `L(s, χ)` with
+  `1 − β₀ ≤ 1/(3 log q)`. `N7Exit` does not, so in this respect it claims more than the printed
+  lemma. By this library's reading notes (`docs/sources/hb1983-notes.md`), the paper's proof of the
+  lemma does not use the zero.
 * It gives no value for the four constants.
 
 ## DIRECTION (rule 3)
-**Equivalent**, with nothing traded. Two conditions of the landed form are dropped because they
-follow from the rest: that `d` is prime to `4`, and that `χ ≠ 1`. The landed form has a split Euler
-product in the place of `L(1, χ)`; the two are equal by `Salt.HB.hbL1_eq_LFunction_one`.
+**Equivalent**, with nothing traded. One condition of the landed form is dropped because it follows
+from the rest: that `d` is prime to `4`, as `P` is a product of odd primes. The landed form also
+repeats `0 ≤ Cerr, CA, CA'` for each character; here they stand once. Its conditions
+`3 log z ≤ log q` and `d³ ≤ e^{log q}` are written `z³ ≤ q` and `d³ ≤ q`. It has a split Euler
+product in the place of `L(1, χ)`; the two are equal by `Salt.HB.hbL1_eq_LFunction_one`, which asks
+for `χ ≠ 1`: that holds because `χ` is primitive and `q ≥ 3`.
 
 ## WITNESS (rule 6)
-The equivalence has no hypothesis. None is given for `N7Exit` itself.
+The equivalence has no hypothesis. No constants that satisfy `N7Exit` are exhibited.
 
 ## AXIOMS
 `[propext, Classical.choice, Quot.sound]` — the standard three.
@@ -187,8 +202,8 @@ private lemma lemma5Eval_iff {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q
 
 open Classical in
 /-- **What `N7Exit Cerr CA CA' CC` says**, in Mathlib's words. The four constants come first: they
-serve every modulus `q`, every character `χ` and every `x`. The number `C₀` and the functions `A`
-and `A'` may depend on `q`, `χ`, `z` and `x`. -/
+serve every `q`, `χ`, `z` and `x`. The number `C₀` and the functions `A` and `A'` may depend on `q`,
+`χ`, `z` and `x`, but not on `d`. -/
 theorem cert_n7_exit_iff (Cerr CA CA' CC : ℝ) :
     N7Exit Cerr CA CA' CC ↔
       (0 ≤ Cerr ∧ 0 ≤ CA ∧ 0 ≤ CA' ∧ 0 ≤ CC) ∧

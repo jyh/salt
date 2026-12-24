@@ -14,19 +14,21 @@ For a Dirichlet character `χ ≠ 1`, the finite products `∏_{p < N} (1 − χ
 `L(1, χ)` (`tendsto_prod_primesBelow_LFunction_one`). Mathlib has the Euler product for
 `1 < Re s` only: its proof needs absolute convergence, which fails at `s = 1`.
 
-For a real `χ` it follows that `hbL1 χ z`, the split Euler value of `Salt/HB/CharTrio.lean`, is
-`L(1, χ)` at every split point `z` (`hbL1_eq_LFunction_one`). That is the part of `hL1` which the
-entry CHAR-TRIO of `docs/blueprints/flags.md` left open.
+For a real `χ ≠ 1` it follows that `hbL1 χ z` (`Salt/HB/CharTrio.lean`) is `L(1, χ)` for every real
+`z` (`hbL1_eq_LFunction_one`). Here `hbL1 χ z` is the product of `(1 − χ(p)/p)⁻¹` over the primes
+`p ≤ z`, times the limit of the same product over the primes `p > z`, taken in increasing order.
+That equality is what the entry CHAR-TRIO of `docs/blueprints/flags.md` left open.
 
 ## The proof
 1. The sums `∑_{n ≤ N} Λ(n) χ(n)/n` are bounded (`exists_norm_sum_vonMangoldt_char_div_le`): write
    `χ log` as the convolution of `χ Λ` and `χ`, and divide by `L(1, χ) ≠ 0`. By Dirichlet's test
-   with the weights `1/log n`, `∑_p χ(p)/p` converges in the order of the primes
-   (`exists_tendsto_primeSum`). Chebyshev's bound is all that is used about the primes: no
-   zero-free region, and not Siegel's theorem.
-2. For real `s > 1`, `L(s, χ)` is the exponential of `∑_p χ(p) p^{−s}` plus an absolutely
-   convergent sum. As `s → 1` the first sum tends to its value at `1` by Abel's limit theorem
-   (`tendsto_tsum_weight_mul`), the second by dominated convergence.
+   with the weights `1/log n`, `∑ Λ(n) χ(n)/(n log n)` converges. The prime powers contribute an
+   absolutely convergent sum to it, so `∑_p χ(p)/p` converges in the order of the primes
+   (`exists_tendsto_primeSum`). About the primes only upper bounds of Chebyshev's kind are used:
+   no zero-free region, and not Siegel's theorem.
+2. For real `s > 1`, `L(s, χ)` is the exponential of a sum of two series: `∑_p χ(p) p^{−s}` and an
+   absolutely convergent one. As `s → 1` the first tends to its value at `1` by Abel's limit
+   theorem (`tendsto_tsum_weight_mul`), the second by dominated convergence.
 3. `L(s, χ)` is continuous at `1`, so `L(1, χ)` is the limit, which is that of the products.
 
 No rate of convergence is given, and no bound on `L(1, χ)`.
