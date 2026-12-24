@@ -130,7 +130,7 @@ theorem three_primes :
 
 ### `Salt.Vk.zeta_zero_free_region_pow`
 
-**The power zero-free region, θ = 3/4** — the first in any public artifact as of 2026-08-11 (see the priority survey): `Re ρ ≤ 1 − c/((log|Im ρ|)^{3/4}(loglog|Im ρ|)³)` for some `c > 0` and `T₀ ≥ 3`, at every zero with `|Im ρ| ≥ T₀`.
+**The power zero-free region, θ = 3/4** (no priority is claimed: see `papers/flagship/ERRATA.md`, F66): `Re ρ ≤ 1 − c/((log|Im ρ|)^{3/4}(loglog|Im ρ|)³)` for some `c > 0` and `T₀ ≥ 3`, at every zero with `|Im ρ| ≥ T₀`.
 
 `Salt/Vk/GrowthPow.lean:424` · commit `ef3fa95d` · 2026-07-18 · ledger `Salt/Vk/All.lean:136`
 
