@@ -83,7 +83,7 @@ Consumes: QUANTITY — unboundedly many moduli q at the FIXED quality η ≥ C^{
   design :947-950) — C^{(1)} stays effective.
 
 ### L4 — WP1: the twist chain (landed surface + one undesigned node)
-Landed (Salt/HB/All.lean:32-64 audit list): Λ̃/Λ* defs + Lemma 1 (TwistChain),
+Landed (the audit list, Salt/HB/All.lean:87; StarStep only through StarWindow's names): Λ̃/Λ* defs + Lemma 1 (TwistChain),
 S-transfers (Transfer/TransferFull — parametric `hb_lemma2` with a PretenseSum
 SLOT), star step + honest window (StarStep/StarWindow:
 `S2_sub_S3_honestWindow`, `hstar_window`; the P-coprimality resolution

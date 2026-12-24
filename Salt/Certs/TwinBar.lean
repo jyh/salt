@@ -57,9 +57,9 @@ most likely to get wrong.** The plain-English sentence *"the least `k` with
   polynomial `F★`, evaluated in `ℚ` bilinear Dirichlet arithmetic, giving
   `M₅ = 191881/95820 ≈ 2.00251`.
 
-**The single-object bracket that would unify them** — a Dirichlet real-integral
-bridge, plus the `2 < M₅ ≤ (5/4)·log 5` upper bracket — **is REGISTERED DEBT and is
-not part of this theorem.** What is certified is exactly the honest asymmetric
+**One statement for both halves is `cert_least_k_simplex`** (`Salt/Certs/LeastK.lean`):
+real integrals of continuous weights at every `k` from 2 to 5. The upper bound `(5/4)·log 5`
+for every weight at `k = 5` is REGISTERED DEBT. What is certified here is exactly the asymmetric
 pair. This certificate states the asymmetry rather than smoothing it, because a
 certificate that read as a single-object claim would be the readable form claiming
 more than the formal one.
@@ -132,8 +132,8 @@ at `k = 2, 3, 4`, and the explicit rational `F★` crosses it at `k = 5`.
 
 ⭐ **THE TWO HALVES LIVE IN DIFFERENT CARRIERS — see the module docstring.** The
 no-gos are about continuous real weights; the `k = 5` conjunct is an exact `ℚ`
-certificate at one explicit polynomial. The unifying single-object bracket is
-registered debt, not part of this statement.
+certificate at one explicit polynomial. One statement for both halves is
+`cert_least_k_simplex` (`Salt/Certs/LeastK.lean`).
 
 Direction: **the same proposition** as `Salt.TwinBar.least_k_theorem`.
 Rule 6: **hypothesis-free ⇒ EXEMPT.** -/
