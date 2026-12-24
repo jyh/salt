@@ -47,7 +47,8 @@ mean squares over all the frequencies with a large sum over primes, for every ra
 `√(1/837782) < 1/915`. The frequency 0 has a large sum by `Salt.MR.crownNV_zero_mem_bigXi`.
 
 ## WITNESS (rule 6)
-There is no hypothesis but `ρ > 0`. The condition on the frequency in the twisted theorem is met
+There is no hypothesis but `ρ > 0`; `cert_liouville_short_windows_mean_square_applied` takes
+`ρ = 1/(k + 1)` and has none. The condition on the frequency in the twisted theorem is met
 at `k = 0` in the regime of the proof, which is what `cert_liouville_short_windows` uses.
 
 ## AXIOMS
@@ -281,6 +282,15 @@ theorem cert_liouville_short_windows_mean_square (ρ : ℝ) (hρ : 0 < ρ) (N : 
   have h3 := sum_of_integral_le hω R.hx h1
   simp only [← abs_sum_eq, sq_abs] at h3
   exact h3
+
+/-- `cert_liouville_short_windows_mean_square` at `ρ = 1/(k + 1)`: no hypothesis is left. -/
+theorem cert_liouville_short_windows_mean_square_applied (k N : ℕ) :
+    ∃ H₀ y x : ℕ, N ≤ H₀ ∧ 4000000 ≤ H₀ ∧ 8 * 16 ^ (H₀ ^ 2 / 250000) ≤ y ∧ 2 * y ≤ x ∧
+      ∀ H ∈ Icc H₀ (H₀ ^ 2),
+        ∑ n ∈ Ioc y x, 1 / (n : ℝ)
+            * (∑ j ∈ Icc 1 H, (ArithmeticFunction.liouville (n + j) : ℝ)) ^ 2
+          ≤ 1 / ((k : ℝ) + 1) * H ^ 2 * ∑ n ∈ Ioc y x, 1 / (n : ℝ) :=
+  cert_liouville_short_windows_mean_square (1 / ((k : ℝ) + 1)) (by positivity) N
 
 /-- **Liouville's function in short windows, twisted.** For every `N` there are `ε` in
 `[1/500, 1/2]`, lengths `H₀ ≥ max(N, 4·10⁶)` and `H₁ ≥ H₀²`, and a range `x/ω < n ≤ x` with

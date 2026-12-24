@@ -42,6 +42,7 @@ import Salt.Certs.SeparatedLargeSieve
 import Salt.Certs.KloostermanSums
 import Salt.Certs.TwinFreeIntegers
 import Salt.Certs.LiouvilleWindows
+import Salt.Certs.TwinConstant
 import Salt.Certs.Witnesses
 
 /-!
@@ -203,6 +204,11 @@ they have no row in the anchor table. Each says in its header what its theorem d
   at the frequency 0, `cert_liouville_short_windows`. Direction: **less** (the header
   names the main conditions that are left out).
 
+* `Salt/Certs/TwinConstant.lean` — `cert_twin_count_constant`, certifying
+  `Salt.HardyLittlewood.Sel.twinCounting_upper_selberg`, and `cert_mertens_twin`, certifying
+  `Salt.Mertens.mertens_twin_density_singularSeries`. Direction: **the same statements**, with
+  the twin prime constant written as its product.
+
 * `Salt/Certs/WeightNoGo.lean` — `cert_no_readable_certificate`, certifying
   `Salt.Chen.no_readable_certificate`. **Same proposition**, with its twelve conditions written out.
 
@@ -329,6 +335,9 @@ open Salt.Tactic in
   Salt.Certs.cert_twin_free_integers Salt.Certs.cert_twin_free_integers_witness
   Salt.Certs.cert_liouville_twisted_windows Salt.Certs.cert_liouville_short_windows
   Salt.Certs.cert_liouville_short_windows_mean_square
+  Salt.Certs.cert_liouville_short_windows_mean_square_applied
+  Salt.Certs.cert_twin_count_constant Salt.Certs.cert_twin_count_constant_applied
+  Salt.Certs.cert_mertens_twin
   -- witnesses NAMED at the maestro's 11:05 ruling: a witness the census cannot see is a
   -- control the census cannot vouch for. The two level-* rows are the Q = 2 MEASUREMENT
   -- (level 1 primitive, level 2 not), which the docstring's thinness claim rests on
