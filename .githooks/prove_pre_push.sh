@@ -51,6 +51,7 @@ SUBJECT_GATE="$REPO/scripts/check_pr_descriptions.py"
 INFRA_GATE="$REPO/scripts/check_infra_names.py"
 CERT_GATE="$REPO/scripts/check_cert_imports.py"
 SUBJECT_BASELINE="$REPO/scripts/subject_debt_baseline.tsv"
+LINE_BASELINE="$REPO/scripts/private_paths_history_baseline.tsv"
 
 fail=0
 note() { printf '%s\n' "$*"; }
@@ -63,6 +64,7 @@ bad()  { printf 'FAIL %s\n' "$*"; fail=$((fail + 1)); }
 [ -f "$SUBJECT_GATE" ] || { note "FAIL: no $SUBJECT_GATE"; exit 2; }
 [ -f "$INFRA_GATE" ] || { note "FAIL: no $INFRA_GATE"; exit 2; }
 [ -f "$SUBJECT_BASELINE" ] || { note "FAIL: no $SUBJECT_BASELINE"; exit 2; }
+[ -f "$LINE_BASELINE" ] || { note "FAIL: no $LINE_BASELINE"; exit 2; }
 
 PY=
 for c in python3 python py; do
@@ -124,6 +126,10 @@ if [ "${1:-}" != --scanned ]; then
   fi
   sh "$0" --scanned > "$OWN/log" 2>&1; crc=$?
   show_scanned "$OWN/log" > "$OWN/log.out"; src=$?
+  # An `exit 0` before the last arm would be green with half the arms never run: the proof's own last word has to be there.
+  if [ "$crc" -eq 0 ] && ! grep -qF "prove_pre_push: PASS -- " "$OWN/log"; then
+    note "FAIL: the proof ended with 0 and never said that it passed: it stopped before its last arm"; exit 2
+  fi
   [ "$src" -eq 3 ] && { note "FAIL: this proof's own output could not be scanned, so it is withheld (the proof's exit was $crc)"; exit 2; }
   # the child's first line goes to STDERR, and it must be in what was scanned: stderr reaches the scan, never the log around it
   if ! grep -qF "own output: the proof's stderr is captured and scanned" "$OWN/log"; then
@@ -292,6 +298,8 @@ cp "$TRAILER_GATE" "$W/scripts/check_commit_trailers.py"
 cp "$SCAN" "$W/.githooks/gate_scan.py"
 cp "$SUBJECT_GATE" "$W/scripts/check_pr_descriptions.py"
 cp "$SUBJECT_BASELINE" "$W/scripts/subject_debt_baseline.tsv"
+# A real push finds the list of accepted lines beside the gate, so the arms do too.
+cp "$LINE_BASELINE" "$W/scripts/private_paths_history_baseline.tsv"
 # ARM 4 of the hook (the infrastructure-name ratchet, council 2026-10-07 ruling 3) needs its gate in the
 # fixture, or the hook refuses every push as "not in this working tree". No baseline is copied: in the
 # fixture every added name is NEW, which is exactly the arm under test.
@@ -1376,6 +1384,101 @@ git -C "$W" checkout -q main
 git -C "$W" remote remove second
 git -C "$W" remote remove old
 
+# ── ARM 28 ── row 745: A ROW ACCEPTS WHAT IS PUBLIC ALREADY, NEVER WHAT THE PUSH PUBLISHES. The lists of accepted findings are read from the
+#   working tree, so a push could hold the very row that accepts its own line or subject. A row counts now in a commit that origin has: 28 and
+#   28d are refused, 28b and 28e are the same commits once a branch of origin holds them. In 28c origin cannot be asked, and no row counts.
+note "ARM 28  a listed line, in a commit that origin does not have      expect 1"
+LINES28="$W/scripts/private_paths_history_baseline.tsv"; SUBJ28="$W/scripts/subject_debt_baseline.tsv"
+cp "$LINES28" "$SBX/lines28.kept"; cp "$SUBJ28" "$SBX/subj28.kept"
+git -C "$W" fetch -q origin
+git -C "$W" checkout -q -b b28 refs/remotes/origin/main
+commit_file leak28.txt "the record is at $PRIVATE_PATH" "b28: a clean message over a dirty line"
+SHA28=$(git -C "$W" rev-parse HEAD)
+git -C "$W" rm -q -- leak28.txt
+git -C "$W" commit -q --no-verify -m "b28: the line is gone"
+ROW28=$(read_const "$PATHS_GATE" '"\t".join(history_key("'"$SHA28"'", "leak28.txt", "the record is at " + _EMPLOYER[0] + "/notes/x.md"))') || ROW28=
+[ -n "$ROW28" ] || bad "ARM 28: the gate gave no row for the planted line"
+printf '%s\n' "$ROW28" >> "$LINES28"
+run_push 1 red-28-own-row origin b28
+expect_out red-28-own-row "$(printf %s "$SHA28" | cut -c1-10) leak28.txt"
+expect_out red-28-own-row "origin does not have the commit"
+[ -z "$(remote_tip b28)" ] || bad "red-28-own-row: THE BRANCH REACHED THE REMOTE"
+note "ARM 28b the same commit, once a branch of origin holds it        expect 0"
+git -C "$W" push -q --no-verify origin "$SHA28:refs/heads/held28" || bad "ARM 28b: the fixture push failed"
+run_push 0 green-28b-public origin b28
+expect_out green-28b-public "1 accepted by the history baseline"
+note "ARM 28c origin is out of reach: no row accepts anything          expect 1"
+git init -q --bare "$SBX/second28.git"; git -C "$W" remote set-url origin "$SBX/nowhere28.git"
+run_push 1 red-28c-no-origin "$SBX/second28.git" b28
+expect_out red-28c-no-origin "origin does not have the commit"
+git -C "$W" remote set-url origin "$REMOTE"
+cp "$SBX/lines28.kept" "$LINES28"
+note "ARM 28d a listed subject, in a commit that origin does not have   expect 1"
+git -C "$W" checkout -q -b b28d refs/remotes/origin/main
+commit_file subj28.txt "nothing wrong with this line" "docs: a note for the $KIN_WORD"
+SHA28=$(git -C "$W" rev-parse HEAD)
+ROW28=$(read_const "$SUBJECT_GATE" '"\t".join(subject_key("'"$SHA28"'", "docs: a note for the " + _KIN[0]))') || ROW28=
+[ -n "$ROW28" ] || bad "ARM 28d: the gate gave no row for the planted subject"
+printf '%s\n' "$ROW28" >> "$SUBJ28"
+run_push 1 red-28d-own-subject origin b28d
+expect_out red-28d-own-subject "the subject gate RED"
+expect_out red-28d-own-subject "origin does not have the commit"
+note "ARM 28e the same subject, once a branch of origin holds it       expect 0"
+git -C "$W" push -q --no-verify origin "$SHA28:refs/heads/held28d" || bad "ARM 28e: the fixture push failed"
+run_push 0 green-28e-public origin b28d
+expect_out green-28e-public "1 accepted-debt"
+cp "$SBX/subj28.kept" "$SUBJ28"
+note "ARM 28f a tip that is an option of git: the scan refuses to look  expect 2"
+printf '^%s\n--all\n' "$GOOD" > "$SBX/tips28.txt"
+( cd "$W" && "$PY" .githooks/gate_scan.py push --trailers-gate scripts/check_commit_trailers.py --paths-gate scripts/check_private_paths.py \
+    --public "$SBX/tips28.txt" refs/remotes/origin/main..b28 ) > "$OUT" 2>&1; rc=$?
+if [ "$rc" = 2 ]; then printf '  ok   %-22s exit=2 (expected 2)\n' red-28f-bad-tip; else bad "red-28f-bad-tip: exit=$rc expected=2"; fi
+expect_out red-28f-bad-tip "cannot tell which commits origin has"
+
+# ── ARM 29 ── A GATE THAT ENDS WITH ANY OTHER CODE REFUSES TOO. ARM 15b and 15c drive exit 3; with `-eq 1` in the place of `-ne 0` both stayed
+#   green, and a gate that ends with 2 let the push through (a non-author read of salt #1084). The stand-in stops only when the gate is RUN
+#   with a range: whoever imports it, or asks it for a ref's name, still gets the real one.
+stops_with() { # <script in $W> <exit code>
+  cp "$W/$1" "$SBX/stand-in.kept"
+  "$PY" - "$W/$1" "$2" <<'PYEOF'
+import sys
+t = open(sys.argv[1], encoding="utf-8").read()
+k = t.index("\nimport ")
+stop = '\nif __name__ == "__main__":\n    import sys\n    if "--range" in sys.argv or "push" in sys.argv: sys.exit(%s)\n' % sys.argv[2]
+open(sys.argv[1], "w", encoding="utf-8").write(t[:k] + stop + t[k:])
+PYEOF
+}
+git -C "$W" checkout -q -b b29 refs/remotes/origin/main
+commit_file clean29.txt "nothing wrong with this line" "b29: nothing forbidden here"
+for one in "scripts/check_pr_descriptions.py|the subject gate RED|subject" "scripts/check_infra_names.py|the infrastructure-name gate RED|infra" \
+           ".githooks/gate_scan.py|the per-commit scan could NOT RUN|scan"; do
+  file=${one%%|*}; rest=${one#*|}; said=${rest%|*}; tag=${rest##*|}
+  note "ARM 29  $tag: the gate ends with 2, on a clean push               expect 1"
+  stops_with "$file" 2
+  run_push 1 "red-29-$tag" origin b29
+  expect_out "red-29-$tag" "$said"
+  [ "$tag" = scan ] && expect_no_out red-29-scan "Rewrite those commits"
+  cp "$SBX/stand-in.kept" "$W/$file"
+done
+note "ARM 29b the same push with the real gates (control)              expect 0"
+run_push 0 green-29b-real origin b29
+
+# ── ARM 30 ── TWO REFS IN ONE PUSH, one clean and one not. The refused one stands first in one push and last in the other, on the command line
+#   and by name alike: a hook that reads only the first, or lets the last decide, passes one of the two.
+for order in "a30 b30" "d30 c30"; do
+  red=${order% *}; clean=${order#* }
+  if [ "$red" = a30 ]; then first=$red; last=$clean; else first=$clean; last=$red; fi
+  note "ARM 30  $red carries a private path, $clean is clean             expect 1"
+  git -C "$W" checkout -q -b "$clean" refs/remotes/origin/main
+  commit_file "$clean.txt" "nothing wrong with this line" "$clean: a clean commit"
+  git -C "$W" checkout -q -b "$red" refs/remotes/origin/main
+  commit_file "$red.txt" "the record is at $PRIVATE_PATH" "$red: a clean message over a dirty line"
+  run_push 1 "red-30-$red" origin "$first" "$last"
+  expect_out "red-30-$red" "$red.txt"
+  [ -z "$(remote_tip "$red")$(remote_tip "$clean")" ] || bad "red-30-$red: A BRANCH OF THE REFUSED PUSH REACHED THE REMOTE"
+done
+git -C "$W" checkout -q main
+
 # ── ARM 27 ── saltbench #541: WHEN THE GATE'S OWN SELF-TEST FAILS, THIS PROOF SAYS WHY. It threw the output away and printed one fixed line, so
 #   a self-test started outside a repository, one that crashed and one with a real finding all read the same. Stand-in gates: one names a
 #   reason and prints a private path (27), one crashes (27b), one passes only from inside this repository (27c), one says nothing
@@ -1435,7 +1538,8 @@ if [ "$fail" -eq 0 ]; then
   note "  or subject gate refuses a clean push; a delete is allowed; and the"
   note "  mutation control lands the same commit with the hook bypassed, so the"
   note "  refusals are the hook's; and a Salt import under SaltC1/Cert54/ is"
-  note "  refused where a Mathlib import passes."
+  note "  refused where a Mathlib import passes; and a row of a list of accepted"
+  note "  findings accepts nothing in a commit that origin does not have."
   exit 0
 fi
 note "prove_pre_push: FAILED ($fail arm(s))"

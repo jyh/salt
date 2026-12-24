@@ -287,7 +287,8 @@ jobs:
             # names and family references) and, forward only, bodies (lane names).
             # The tip-only fallback above can name an OLD commit; there the
             # baseline excuses the subject and never the body -- a stated limit.
-            python scripts/check_pr_descriptions.py --range "$RANGE"
+            # A row of it accepts a subject in a commit that the default branch has, never in one that this push brings.
+            python scripts/check_pr_descriptions.py --range "$RANGE" --default "$DEF"
             # No NEW host or account name in what this push adds (ratchet: a verbatim move of a baselined
             # line is accepted; an edited line that keeps a name is new). Council 2026-10-07 ruling 3.
             python scripts/check_infra_names.py --range "$RANGE"

@@ -32,7 +32,7 @@ removed in the next passes it too. Same population, same fix.
 
 USAGE (the hooks are the callers; the repo root is the working directory)
     gate_scan.py message --trailers-gate T MSGFILE
-    gate_scan.py push --trailers-gate T --paths-gate P [--history-baseline B] RANGE
+    gate_scan.py push --trailers-gate T --paths-gate P [--public TIPS] RANGE
     gate_scan.py tag  --trailers-gate T --paths-gate P --subject-gate S --infra-gate I TAGSHA
 exit 0 clean, 1 finding (named on stderr), 2 could not look (refuse).
 
@@ -100,7 +100,22 @@ def message_mode(trailers, msgfile: str) -> int:
     return 0
 
 
-def push_mode(trailers, paths, baseline_path, rev_range: str) -> int:
+def at_origin(tips):
+    """commit -> did origin have it before this push? `tips` is a file of the caller's, `^<sha>` a line (the hook asks origin). None: does the
+    default branch, main or master, have it, by this clone's copy of that ref? No such ref: no commit is public. A line that is no commit id
+    raises ValueError: `--all` there would make every commit public."""
+    if tips is None:
+        default = ["refs/remotes/origin/main", "refs/remotes/origin/master"]
+        have = [f for f in git("for-each-ref", "--format=%(refname)", *default).split() if f in default]
+    else:
+        with open(tips, encoding="utf-8") as fh:
+            have = [l.strip().removeprefix("^") for l in fh if l.strip()]
+        if not all(re.fullmatch(r"[0-9a-f]{40,64}", h) for h in have):
+            raise ValueError("a line of the --public file is not ^<commit>")
+    return lambda sha: not git("rev-list", "--max-count=1", sha, "--not", *have, "--").strip()
+
+
+def push_mode(trailers, paths, tips, rev_range: str) -> int:
     try:
         commits = [l.split() for l in git("rev-list", "--parents", rev_range).splitlines() if l.strip()]
         # `git log RANGE` walks the same set rev-list just listed; one call reads every message.
@@ -113,8 +128,16 @@ def push_mode(trailers, paths, baseline_path, rev_range: str) -> int:
         print(f"gate_scan: ZERO commits in '{rev_range}' -- refusing to call that clean.", file=sys.stderr)
         return 2
 
-    baseline = paths.load_history_baseline(baseline_path) if baseline_path else paths.load_history_baseline()
-    accepted = baseline or set()
+    # The gate's own list, read from the working tree: a push can bring the row that accepts its own line. So a row accepts a line only in a
+    # commit that origin has already (row 745).
+    baseline = paths.load_history_baseline()
+    listed = baseline or set()
+    try:
+        public = at_origin(tips)
+        public(commits[0][0])
+    except (OSError, ValueError, subprocess.CalledProcessError) as e:
+        print(f"gate_scan: cannot tell which commits origin has: {e}", file=sys.stderr)
+        return 2
     empty = paths.empty_tree_sha()
     bodies = {}
     for chunk in log.split("@@GATESCAN@@"):
@@ -124,7 +147,7 @@ def push_mode(trailers, paths, baseline_path, rev_range: str) -> int:
             bodies[sha.strip()] = body
 
     msg_bad, line_bad = [], []
-    nlines = nbase = 0
+    nlines = nbase = nearly = 0
     for sha, *parents in commits:
         short = sha[:10]
         if sha not in bodies:
@@ -134,9 +157,11 @@ def push_mode(trailers, paths, baseline_path, rev_range: str) -> int:
         rows = paths.commit_introduced(sha, parents, empty)
         nlines += len(rows)
         for f, what, line in paths.scan(rows):
-            if paths.history_key(sha, f, line) in accepted:
+            in_list = paths.history_key(sha, f, line) in listed
+            if in_list and public(sha):
                 nbase += 1
             else:
+                nearly += in_list
                 line_bad.append((f"{short} {f}", what, line))
         line_bad += [(f"{short} {f}", what, line) for f, what, line in trailers.scan(rows)]
 
@@ -148,6 +173,9 @@ def push_mode(trailers, paths, baseline_path, rev_range: str) -> int:
               " forbidden shape.\n  Per commit, so a line a later commit removes still counts:"
               " its blob is pushed either way.", file=sys.stderr)
         show(line_bad, "introduces")
+    if nearly:
+        print(f"{nearly} of these line(s) stand in the history baseline, and origin does not have the commit: a row accepts what is public"
+              " already, never what a push publishes.", file=sys.stderr)
     if msg_bad or line_bad:
         return 1
     print(f"gate_scan OK: {len(commits)} commit(s) one at a time -- messages vs "
@@ -264,7 +292,9 @@ def main(argv) -> int:
     p = sub.add_parser("push")
     p.add_argument("--trailers-gate", required=True)
     p.add_argument("--paths-gate", required=True)
-    p.add_argument("--history-baseline", default=None)
+    p.add_argument("--public", metavar="TIPS", default=None,
+                   help="the tips that origin has now, `^<sha>` a line; the history baseline accepts a line only in a commit that one of them "
+                        "reaches (without it: that this clone's copy of origin's main or master reaches)")
     p.add_argument("range")
     t = sub.add_parser("tag")
     t.add_argument("--trailers-gate", required=True)
@@ -292,7 +322,7 @@ def main(argv) -> int:
             print("gate_scan: the subject or infra-names gate could not be loaded.", file=sys.stderr)
             return 2
         return tag_mode(trailers, paths, subject, infra, args.tagsha)
-    return push_mode(trailers, paths, args.history_baseline, args.range)
+    return push_mode(trailers, paths, args.public, args.range)
 
 
 if __name__ == "__main__":
