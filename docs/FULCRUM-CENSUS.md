@@ -1,7 +1,7 @@
 # THE FULCRUM-SHAPE CENSUS — by machine (O13 item 3, first cut)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/fulcrum_census.py` · staleness gate: `python3 scripts/fulcrum_census.py --check` · self-test: `python3 scripts/fulcrum_census.py --self-test`.
-> Base: last commit touching `Salt/` = `f4d9b116` · source digest `52afa0904af2531c` (item 1's digest: sha256 over every `Salt/**/*.lean`, sorted by path). Built on `scripts/results_catalogue.py` + `scripts/methods_catalogue.py` (imported).
+> Base: last commit touching `Salt/` = `45798c6e` · source digest `a5c2a2a5c3ba3a7e` (item 1's digest: sha256 over every `Salt/**/*.lean`, sorted by path). Built on `scripts/results_catalogue.py` + `scripts/methods_catalogue.py` (imported).
 
 ⚠️ **Nothing here bears on twin primes until it does.** This is a CENSUS of candidates for the fulcrum sweep (QUEUE item 15 lane (a)); the seat prices each by class (A–D) before any Lean. A shape is not a result.
 
@@ -22,7 +22,7 @@
 
 | declarations indexed | corpus Prop-valued names | consumer declarations scanned | audited results | FULCRUM-SHAPED | HALF-SHAPED SOCKETS | HALF-SHAPED FRAMES | neither | disjunction/case-split sites |
 |---|---|---|---|---|---|---|---|---|
-| 25149 | 703 | 24435 | 9309 | 13 | 283 | 40 | 367 | 84 |
+| 25179 | 703 | 24465 | 9334 | 13 | 283 | 40 | 367 | 85 |
 
 Per-polarity totals over the 703 Props: with F-consumers 551 · with ¬F-consumers 21 · with F-producers (any kind) 569 · with ¬F-producers (any kind) 82.
 
@@ -181,9 +181,9 @@ A FRAME is a bundle of order relations over its own parameters; ¬P is 'the para
 | `Salt.MR.SocketBaseLH` | GUARDED | - | 186 | 1/0/0 | `Salt.MR.socketBaseLH_at_zero_false` (Salt/MR/TierSSocket.lean:140) |
 | `Salt.TwinBar.BadHyp` | OPEN | - | 0 | 1/0/0 | `Salt.TwinBar.badHyp_false` (Salt/TwinBar/SiegelTwin.lean:153) |
 
-## DISJUNCTION AND CASE-SPLIT SITES (84; first 84, ordered by path)
+## DISJUNCTION AND CASE-SPLIT SITES (85; first 85, ordered by path)
 
-By kind: case split `by_cases` 81 · prop-def body 2 · theorem conclusion 1.
+By kind: case split `by_cases` 82 · prop-def body 2 · theorem conclusion 1.
 
 | kind | declaration | file:line | P (polarity) |
 |---|---|---|---|
@@ -195,6 +195,7 @@ By kind: case split `by_cases` 81 · prop-def body 2 · theorem conclusion 1.
 | case split `by_cases` | `Salt.BrunLower.peel_term_nonneg` | Salt/BrunLower/Pointwise.lean:116 | `Salt.BrunLower.chi` |
 | case split `by_cases` | `Salt.BrunLower.peel_term_nonneg` | Salt/BrunLower/Pointwise.lean:122 | `Salt.BrunLower.chi` |
 | case split `by_cases` | `Salt.BrunLower.remainder_prod_bound_of_R` | Salt/BrunLower/Remainder.lean:580 | `Salt.BrunLower.chi` |
+| case split `by_cases` | `Salt.Certs.lamStar_eq` | Salt/Certs/HeathBrownLemma5.lean:90 | `Salt.HB.Admissible` |
 | case split `by_cases` | `Salt.Chen.triplePrimeSum_le` | Salt/Chen/Assembly.lean:337 | `Salt.Chen.TripleP` |
 | case split `by_cases` | `Salt.Chen.diagSum_le_bandDiagCount` | Salt/Chen/BandClose.lean:264 | `Salt.Chen.cwin` |
 | case split `by_cases` | `Salt.Chen.symRectCount_eq_card` | Salt/Chen/BandIdent.lean:399 | `Salt.Chen.cwin` |

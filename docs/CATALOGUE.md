@@ -1,15 +1,15 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `f4d9b116` · source digest `52afa0904af2531c` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `45798c6e` · source digest `a5c2a2a5c3ba3a7e` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
 | ledgers read | ledgers with audit commands | names parsed | distinct names | resolved | unresolved | audited in 2+ ledgers | repeat mentions folded |
 |---|---|---|---|---|---|---|---|
-| 27 | 25 | 9366 | 9311 | 9309 | 2 | 0 | 55 |
+| 27 | 25 | 9391 | 9336 | 9334 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 25149 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 25179 · corpus Prop-valued names (the hypothesis universe): 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 47 (no-hypothesis-found 40, conditional 7).
 
@@ -21,12 +21,12 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| no-hypothesis-found | 6890 | 299 | 2121 | 4671 | 415 | 425 | 68 |
+| no-hypothesis-found | 6915 | 299 | 2126 | 4682 | 415 | 427 | 77 |
 | conditional | 1730 | 29 | 227 | 1494 | 101 | 26 | 24 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 477 | 0 | 68 | 367 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| **all** | 9311 | 328 | 2421 | 6731 | 576 | 468 | 93 |
+| **all** | 9336 | 328 | 2426 | 6742 | 576 | 470 | 102 |
 
 **`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: no premise says a proposition of this corpus, or `RiemannHypothesis`, by name. The premises are the binders and whatever the conclusion assumes at any depth (`∃ R, … ∧ (P R → goal)`), and each is read through `∀`, `∃`, `∀ᶠ`, `→` and `∧`. The parser can miss a proposition under `↔` or `∨`, or in an implicit binder. In 58 of these names a premise names a proposition where it is not assumed, or where the parser cannot tell; a section below lists them. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. The names whose premise a reader found open or unproved are marked and listed below; a name with no mark has not been cleared. Read the statement. Earlier versions of this page called this kind `unconditional`.
 
@@ -599,7 +599,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.TwinBar.parity_wall_unconditional` | Salt/TwinBar/WallUnconditional.lean:43 | `Salt.TwinBar.SieveAgree` |
 | `Salt.TwinBar.no_parity_beating_certificate_unconditional` | Salt/TwinBar/WallUnconditional.lean:56 | `Salt.TwinBar.SieveAgree` |
 
-## no-hypothesis-found (6890)
+## no-hypothesis-found (6915)
 
 | name | file:line | objects |
 |---|---|---|
@@ -674,6 +674,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.BrunLower.windowSum_le_log_Wratio` | Salt/BrunLower/WRatio.lean:137 | sieves |
 | `Salt.BrunLower.Wratio_le_exp` | Salt/BrunLower/WRatio.lean:158 | sieves |
 | `Salt.BrunLower.windowSum_le` | Salt/BrunLower/WRatio.lean:175 | sieves |
+| `Salt.Certs.cert_arithmetic_large_sieve` | Salt/Certs/ArithmeticLargeSieve.lean:45 | sieves, exponential sums |
 | `Salt.Certs.cert_sign_weight_iff` | Salt/Certs/BlindWeights.lean:53 | other |
 | `Salt.Certs.cert_blind_iff_one` | Salt/Certs/BlindWeights.lean:73 | other |
 | `Salt.Certs.cert_one_minus_sign_iff` | Salt/Certs/BlindWeights.lean:89 | other |
@@ -702,6 +703,8 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Certs.cert_flat_tower_witness` | Salt/Certs/FlatTower.lean:159 | other |
 | `Salt.Certs.cert_fundamental_lemma` | Salt/Certs/FundamentalLemma.lean:164 | other |
 | `Salt.Certs.cert_fundamental_lemma_interval` | Salt/Certs/FundamentalLemma.lean:212 | other |
+| `Salt.Certs.cert_n7_exit_iff` | Salt/Certs/HeathBrownLemma5.lean:207 | characters |
+| `Salt.Certs.cert_hilbert_inequality` | Salt/Certs/HilbertInequality.lean:46 | other |
 | `Salt.Certs.cert_kloosterman_estermann` | Salt/Certs/Kloosterman.lean:83 | other |
 | `Salt.Certs.cert_weil_bound_prime` | Salt/Certs/Kloosterman.lean:97 | other |
 | `Salt.Certs.cert_weil_bound_prime_witness` | Salt/Certs/Kloosterman.lean:127 | other |
@@ -714,6 +717,8 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Certs.cert_linear_sieve` | Salt/Certs/LinearSieve.lean:199 | sieves |
 | `Salt.Certs.cert_linear_sieve_functions` | Salt/Certs/LinearSieve.lean:254 | sieves |
 | `Salt.Certs.cert_linear_sieve_witness` | Salt/Certs/LinearSieve.lean:326 | sieves |
+| `Salt.Certs.cert_moebius_sum` | Salt/Certs/Moebius.lean:51 | other |
+| `Salt.Certs.cert_moebius_sum_twisted` | Salt/Certs/Moebius.lean:59 | characters |
 | `Salt.Certs.cert_prime_distance` | Salt/Certs/NotPretentious.lean:50 | characters |
 | `Salt.Certs.cert_liouville_away_from_twists` | Salt/Certs/NotPretentious.lean:82 | characters |
 | `Salt.Certs.cert_liouville_away_from_twists_rate` | Salt/Certs/NotPretentious.lean:93 | characters |
@@ -721,10 +726,13 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Certs.cert_parity_wall` | Salt/Certs/ParityWall.lean:109 | characters |
 | `Salt.Certs.cert_parity_wall_count` | Salt/Certs/ParityWall.lean:161 | sieves, characters |
 | `Salt.Certs.cert_parity_wall_fixed_level` | Salt/Certs/ParityWall.lean:178 | sieves, characters |
-| `Salt.Certs.cert_bombieri_vinogradov` | Salt/Certs/PrimesInProgressions.lean:128 | sieves |
-| `Salt.Certs.cert_gaps_le_twelve` | Salt/Certs/PrimesInProgressions.lean:143 | sieves |
-| `Salt.Certs.cert_bounded_gaps_of_half` | Salt/Certs/PrimesInProgressions.lean:164 | sieves |
-| `Salt.Certs.cert_variance_in_progressions` | Salt/Certs/PrimesInProgressions.lean:188 | other |
+| `Salt.Certs.cert_bombieri_vinogradov` | Salt/Certs/PrimesInProgressions.lean:144 | sieves |
+| `Salt.Certs.cert_bombieri_vinogradov_max` | Salt/Certs/PrimesInProgressions.lean:160 | sieves |
+| `Salt.Certs.cert_bombieri_vinogradov_psi` | Salt/Certs/PrimesInProgressions.lean:174 | other |
+| `Salt.Certs.cert_gaps_le_twelve` | Salt/Certs/PrimesInProgressions.lean:185 | sieves |
+| `Salt.Certs.cert_gaps_le_twelve_of_level` | Salt/Certs/PrimesInProgressions.lean:204 | sieves |
+| `Salt.Certs.cert_bounded_gaps_of_half` | Salt/Certs/PrimesInProgressions.lean:225 | sieves |
+| `Salt.Certs.cert_variance_in_progressions` | Salt/Certs/PrimesInProgressions.lean:249 | other |
 | `Salt.Certs.cert_deuring_heilbronn` | Salt/Certs/Repulsion.lean:57 | characters |
 | `Salt.Certs.cert_zeros_pushed_away` | Salt/Certs/Repulsion.lean:114 | characters |
 | `Salt.Certs.cert_siegel_walfisz` | Salt/Certs/SiegelWalfisz.lean:73 | sieves |
@@ -751,22 +759,30 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Certs.cert_vmvt_iff` | Salt/Certs/Vmvt.lean:96 | other |
 | `Salt.Certs.cert_vmvt` | Salt/Certs/Vmvt.lean:145 | other |
 | `Salt.Certs.cert_vmvt_witness` | Salt/Certs/Vmvt.lean:157 | other |
-| `Salt.Certs.cert_blind_iff_one_witness` | Salt/Certs/Witnesses.lean:51 | characters |
-| `Salt.Certs.cert_one_minus_sign_iff_witness` | Salt/Certs/Witnesses.lean:62 | characters |
-| `Salt.Certs.cert_sign_transfer_witness` | Salt/Certs/Witnesses.lean:70 | characters |
-| `Salt.Certs.cert_liouville_away_from_twists_rate_witness` | Salt/Certs/Witnesses.lean:82 | characters |
-| `Salt.Certs.cert_parity_wall_witness` | Salt/Certs/Witnesses.lean:93 | characters |
-| `Salt.Certs.cert_parity_wall_count_witness` | Salt/Certs/Witnesses.lean:109 | sieves, characters |
-| `Salt.Certs.cert_parity_wall_fixed_level_witness` | Salt/Certs/Witnesses.lean:116 | sieves |
-| `Salt.Certs.cert_bombieri_vinogradov_witness` | Salt/Certs/Witnesses.lean:129 | sieves |
-| `Salt.Certs.cert_variance_in_progressions_witness` | Salt/Certs/Witnesses.lean:138 | other |
-| `Salt.Certs.cert_Z_iff_twin_primes_witness` | Salt/Certs/Witnesses.lean:148 | other |
-| `Salt.Certs.cert_twin_ratio_squeeze_witness` | Salt/Certs/Witnesses.lean:154 | other |
-| `Salt.Certs.cert_twisted_twin_sum_witness` | Salt/Certs/Witnesses.lean:184 | characters |
-| `Salt.Certs.cert_flat_tower_applied` | Salt/Certs/Witnesses.lean:232 | other |
-| `Salt.Certs.cert_fundamental_lemma_interval_witness` | Salt/Certs/Witnesses.lean:244 | other |
-| `Salt.Certs.cert_linear_sieve_applied` | Salt/Certs/Witnesses.lean:267 | other |
-| `Salt.Certs.cert_linear_sieve_functions_witness` | Salt/Certs/Witnesses.lean:282 | other |
+| `Salt.Certs.cert_no_readable_certificate` | Salt/Certs/WeightNoGo.lean:48 | other |
+| `Salt.Certs.cert_blind_iff_one_witness` | Salt/Certs/Witnesses.lean:55 | characters |
+| `Salt.Certs.cert_one_minus_sign_iff_witness` | Salt/Certs/Witnesses.lean:66 | characters |
+| `Salt.Certs.cert_sign_transfer_witness` | Salt/Certs/Witnesses.lean:74 | characters |
+| `Salt.Certs.cert_liouville_away_from_twists_rate_witness` | Salt/Certs/Witnesses.lean:86 | characters |
+| `Salt.Certs.cert_parity_wall_witness` | Salt/Certs/Witnesses.lean:97 | characters |
+| `Salt.Certs.cert_parity_wall_count_witness` | Salt/Certs/Witnesses.lean:113 | sieves, characters |
+| `Salt.Certs.cert_parity_wall_fixed_level_witness` | Salt/Certs/Witnesses.lean:120 | sieves |
+| `Salt.Certs.cert_bombieri_vinogradov_witness` | Salt/Certs/Witnesses.lean:133 | sieves |
+| `Salt.Certs.cert_bombieri_vinogradov_max_witness` | Salt/Certs/Witnesses.lean:142 | sieves |
+| `Salt.Certs.cert_bombieri_vinogradov_psi_witness` | Salt/Certs/Witnesses.lean:152 | other |
+| `Salt.Certs.cert_variance_in_progressions_witness` | Salt/Certs/Witnesses.lean:161 | other |
+| `Salt.Certs.cert_Z_iff_twin_primes_witness` | Salt/Certs/Witnesses.lean:171 | other |
+| `Salt.Certs.cert_twin_ratio_squeeze_witness` | Salt/Certs/Witnesses.lean:177 | other |
+| `Salt.Certs.cert_twisted_twin_sum_witness` | Salt/Certs/Witnesses.lean:207 | characters |
+| `Salt.Certs.cert_moebius_sum_witness` | Salt/Certs/Witnesses.lean:233 | other |
+| `Salt.Certs.cert_moebius_sum_twisted_witness` | Salt/Certs/Witnesses.lean:240 | other |
+| `Salt.Certs.cert_hilbert_inequality_applied` | Salt/Certs/Witnesses.lean:257 | other |
+| `Salt.Certs.cert_flat_tower_applied` | Salt/Certs/Witnesses.lean:291 | other |
+| `Salt.Certs.cert_arithmetic_large_sieve_witness` | Salt/Certs/Witnesses.lean:303 | exponential sums |
+| `Salt.Certs.cert_no_readable_certificate_witness` | Salt/Certs/Witnesses.lean:311 | other |
+| `Salt.Certs.cert_fundamental_lemma_interval_witness` | Salt/Certs/Witnesses.lean:320 | other |
+| `Salt.Certs.cert_linear_sieve_applied` | Salt/Certs/Witnesses.lean:343 | other |
+| `Salt.Certs.cert_linear_sieve_functions_witness` | Salt/Certs/Witnesses.lean:358 | other |
 | `Salt.Certs.cert_zeta_zero_free_pow` | Salt/Certs/ZetaPowRegion.lean:70 | zeros |
 | `Salt.Chen.massSum_le_A2_sharp` | Salt/Chen/A2Weighted.lean:114 | sieves |
 | `Salt.Chen.A2grid_sharp_le` | Salt/Chen/A2Weighted.lean:473 | sieves |
@@ -2174,6 +2190,15 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.factorization_two_le_three_of_isPrimitive` | Salt/HB/EstermannRoad.lean:46 | characters |
 | `Salt.HB.norm_kloosterman_estermann_road_of_isPrimitive` | Salt/HB/EstermannRoad.lean:63 | characters |
 | `Salt.HB.two_pow_totient_exceeds_estermann_at_nine` | Salt/HB/EstermannRoad.lean:85 | characters |
+| `Salt.HB.tendsto_tsum_weight_mul` | Salt/HB/EulerAtOne.lean:51 | characters |
+| `Salt.HB.norm_neg_log_one_sub_sub_self_le` | Salt/HB/EulerAtOne.lean:113 | characters |
+| `Salt.HB.norm_char_mul_cpow_neg_le` | Salt/HB/EulerAtOne.lean:127 | characters |
+| `Salt.HB.tendsto_prod_primesBelow_of_primeSum` | Salt/HB/EulerAtOne.lean:140 | characters |
+| `Salt.HB.norm_sum_range_char_le` | Salt/HB/EulerAtOne.lean:299 | characters |
+| `Salt.HB.exists_norm_sum_vonMangoldt_char_div_le` | Salt/HB/EulerAtOne.lean:330 | sieves, characters |
+| `Salt.HB.exists_tendsto_primeSum` | Salt/HB/EulerAtOne.lean:475 | characters |
+| `Salt.HB.tendsto_prod_primesBelow_LFunction_one` | Salt/HB/EulerAtOne.lean:568 | characters |
+| `Salt.HB.hbL1_eq_LFunction_one` | Salt/HB/EulerAtOne.lean:576 | characters |
 | `Salt.HB.sqrt_quad_of_threshold` | Salt/HB/HSigmaComp.lean:67 | characters |
 | `Salt.HB.repulsion_floor_gives_hsigma` | Salt/HB/HSigmaComp.lean:104 | characters |
 | `Salt.HB.hb_L1_one_sided_at_repulsion_floor` ·open-premise | Salt/HB/HSigmaComp.lean:170 | characters |
