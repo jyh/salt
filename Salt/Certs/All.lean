@@ -34,6 +34,8 @@ import Salt.Certs.LinearSieve
 import Salt.Certs.FundamentalLemma
 import Salt.Certs.Moebius
 import Salt.Certs.HilbertInequality
+import Salt.Certs.WeightNoGo
+import Salt.Certs.ArithmeticLargeSieve
 import Salt.Certs.Witnesses
 
 /-!
@@ -174,6 +176,12 @@ they have no row in the anchor table. Each says in its header what its theorem d
 * `Salt/Certs/HilbertInequality.lean` — `cert_hilbert_inequality`, certifying
   `Salt.MR.mvHilbertUniform_holds`. **Same proposition**, with its name unfolded.
 
+* `Salt/Certs/ArithmeticLargeSieve.lean` — `cert_arithmetic_large_sieve`, certifying
+  `Salt.LS.arithmetic_LS`. **Same proposition**, with the exponential sum written out.
+
+* `Salt/Certs/WeightNoGo.lean` — `cert_no_readable_certificate`, certifying
+  `Salt.Chen.no_readable_certificate`. **Same proposition**, with its twelve conditions written out.
+
 * `Salt/Certs/Standoff.lean` — `cert_standoff_iff`, `cert_no_siegel_zeros_iff`: what the hypothesis
   of the `_of_standoff` theorems says. Direction: **equivalences**. It certifies a hypothesis, and
   nothing in it says that the hypothesis is true.
@@ -283,6 +291,7 @@ open Salt.Tactic in
   -- external BV projects took the large sieve as an AXIOM (since fallen), so both certs carry their
   -- CONSTANTS in the statement — δ⁻¹ + 13N and Q² + 13N, explicit, no O(·)
   Salt.Certs.cert_analytic_large_sieve Salt.Certs.cert_char_large_sieve
+  Salt.Certs.cert_arithmetic_large_sieve Salt.Certs.cert_no_readable_certificate
   -- witnesses NAMED at the maestro's 11:05 ruling: a witness the census cannot see is a
   -- control the census cannot vouch for. The two level-* rows are the Q = 2 MEASUREMENT
   -- (level 1 primitive, level 2 not), which the docstring's thinness claim rests on
@@ -341,6 +350,7 @@ open Salt.Tactic in
   Salt.Certs.cert_flat_tower_applied Salt.Certs.cert_fundamental_lemma_interval_witness
   Salt.Certs.cert_bombieri_vinogradov_max_witness Salt.Certs.cert_bombieri_vinogradov_psi_witness
   Salt.Certs.cert_moebius_sum_witness Salt.Certs.cert_moebius_sum_twisted_witness
-  Salt.Certs.cert_hilbert_inequality_applied
+  Salt.Certs.cert_hilbert_inequality_applied Salt.Certs.cert_arithmetic_large_sieve_witness
+  Salt.Certs.cert_no_readable_certificate_witness
   Salt.Certs.cert_linear_sieve_applied Salt.Certs.cert_linear_sieve_functions_witness
 
