@@ -38,6 +38,8 @@ import Salt.Certs.Moebius
 import Salt.Certs.HilbertInequality
 import Salt.Certs.WeightNoGo
 import Salt.Certs.ArithmeticLargeSieve
+import Salt.Certs.SeparatedLargeSieve
+import Salt.Certs.KloostermanSums
 import Salt.Certs.Witnesses
 
 /-!
@@ -181,6 +183,14 @@ they have no row in the anchor table. Each says in its header what its theorem d
 * `Salt/Certs/ArithmeticLargeSieve.lean` — `cert_arithmetic_large_sieve`, certifying
   `Salt.LS.arithmetic_LS`. **Same proposition**, with the exponential sum written out.
 
+* `Salt/Certs/SeparatedLargeSieve.lean` — `cert_large_sieve_separated_points`, certifying
+  `Salt.LS.analytic_LS` with no name of this library left, and its use at equally spaced points,
+  `cert_large_sieve_equally_spaced`. Direction: **a little more** (`δ ≤ 1/2` is not asked for).
+
+* `Salt/Certs/KloostermanSums.lean` — `cert_kloosterman_bound`, certifying
+  `Salt.Weil.norm_kloosterman_estermann_nat_of_v2_le`, and its case at a prime, `cert_weil_bound`.
+  Direction: **same proposition**, with the sum written out.
+
 * `Salt/Certs/WeightNoGo.lean` — `cert_no_readable_certificate`, certifying
   `Salt.Chen.no_readable_certificate`. **Same proposition**, with its twelve conditions written out.
 
@@ -302,6 +312,8 @@ open Salt.Tactic in
   -- CONSTANTS in the statement — δ⁻¹ + 13N and Q² + 13N, explicit, no O(·)
   Salt.Certs.cert_analytic_large_sieve Salt.Certs.cert_char_large_sieve
   Salt.Certs.cert_arithmetic_large_sieve Salt.Certs.cert_no_readable_certificate
+  Salt.Certs.cert_large_sieve_separated_points Salt.Certs.cert_large_sieve_equally_spaced
+  Salt.Certs.cert_kloosterman_bound Salt.Certs.cert_weil_bound Salt.Certs.cert_weil_bound_witness
   -- witnesses NAMED at the maestro's 11:05 ruling: a witness the census cannot see is a
   -- control the census cannot vouch for. The two level-* rows are the Q = 2 MEASUREMENT
   -- (level 1 primitive, level 2 not), which the docstring's thinness claim rests on
