@@ -1437,3 +1437,5 @@ o88-976-13	papers/flagship/floor-chen-seed.tex	a1dc145c39cf	result:docs/priority
 o90-math-2026-12-24-02	Salt/Certs/Dichotomy.lean	2862fba90dfd	Salt/Certs/Dichotomy.lean::cert_no_siegel_zeros_of_zeros_away	d6aad9cc34cc	gemini	paper	2026-12-23
 o90-math-2026-12-24-03	docs/RESULTS.md	a7d583d48d69	Salt/Certs/FundamentalLemma.lean::cert_fundamental_lemma	b15c51368499	paper	gemini	2026-12-24
 o90-math-2026-12-24-04	Salt/Certs/FundamentalLemma.lean	dca001bb1d7d	Salt/Certs/FundamentalLemma.lean::cert_fundamental_lemma	b15c51368499	paper	gemini	2026-12-24
+o88-paper-2026-12-22-1	README.md	e2495bc292f2	result:docs/SALT-METHOD.md#the-creed-three-commitments-the-paper-s-5-form-ratified-8-11	8efdbfc012b7	paper	math	2026-12-22
+o88-paper-2026-12-22-2	README.md	2132feb5fd64	result:docs/SALT-METHOD.md#required-the-method-s-invariants-tool-agnostic	4b0e2568d648	paper	math	2026-12-22
