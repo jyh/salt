@@ -280,7 +280,7 @@ Tiered, against mathlib master as fetched 2026-07-12 (scout F, full audit):
   (2026-07-12), the only BV-shaped chain in any Lean artifact — mathlib has
   **no large sieve, no BV** (GitHub + docs searches, zero hits). No longer
   true: by the 2026-08-17 priority survey (rows 2 and 7) a public Lean
-  Bombieri–Vinogradov modulo a Siegel–Walfisz axiom, and the large sieve, exist. The gate itself (SW) is classical contour-shift
+  Bombieri–Vinogradov modulo a Siegel–Walfisz axiom, and the large sieve, exist; and `frenzymath/FormalPantheon`, which that survey missed, proves Bombieri–Vinogradov with no hypothesis (`papers/flagship/ERRATA.md`, F65). The gate itself (SW) is classical contour-shift
   analysis; the `sw` blueprint's scouts found mathlib readier than folklore
   (Borel–Carathéodory, Jensen, 3-4-1 shape, `LSeries` positivity all present).
   Nothing foundational blocks Tier 0.
