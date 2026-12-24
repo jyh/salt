@@ -1041,3 +1041,32 @@ window bound with no hypothesis (this page's C1). **What the first sentence does
 forces δ ≥ 1/(H₋ + 1), because a window of odd length sums to an odd number of ±1 terms; so a δ₀ below that makes the
 hypothesis false and the sentence holds whatever the bound says. The theorem is true and its proof is not at fault. The
 argument does not apply to the head version. Not affected: every Lean name.)
+
+**F65. :357–361, §sec:banners, the priority clause**. The sentence:
+```text
+As of 2026-08-17 no
+public artifact other than the present corpus proves unconditional
+Bombieri--Vinogradov; Siegel--Walfisz is the wall---a declared axiom on all
+four branches of the canonical repository and in a second project, a
+\texttt{sorry} or a self-described scaffold in the others the survey read.
+```
+
+Corrected:
+```text
+We claim no priority for Bombieri--Vinogradov or for Siegel--Walfisz: the public repository
+\texttt{frenzymath/FormalPantheon}, which neither survey has, proves both. In the projects that the survey did read,
+Siegel--Walfisz was a declared axiom (on all four branches of the canonical repository and in a second project), a
+\texttt{sorry} or a self-described scaffold.
+```
+
+(Read 2026-12-23 at `frenzymath/FormalPantheon` commit `972a91d3aa27`, folder `BoundedGaps`. **What it proves:**
+`unconditional_weightedBombieriVinogradov`, with no hypothesis: for every A > 0 and all large x, the sum over the moduli q up to √x/(log x)^B of
+the maximum of |ψ(y; q, a) − y/φ(q)| over the reduced residues a and over 2 ≤ y ≤ x is at most C·x/(log x)^A. That is stronger than
+`Salt.SW.psi_BV`, which has the same range of moduli at each fixed y. From FormalPantheon's theorem come
+`unconditional_bombieriVinogradov` (every level below 1/2) and `unconditional_boundedGapsStatement`, prime
+gaps of at most 600. `exists_siegelWalfisz_norm_twistedChebyshevSum_le` is Siegel–Walfisz for nonprincipal
+characters; the form for progressions is one term of the sum above. A text scan of the 614 files behind the gaps theorem finds no `sorry` and no declared axiom, and only mathlib and Lean outside them; we did not build it. **The dates:** GitHub logged the push
+at 2026-08-07T07:55:16Z. The repository was public by 2026-08-16T21:07:06Z at the latest, when GitHub logged a push to `plby/lean-proofs`, a public repository, that takes it as
+a dependency (commit `2ba07289609e`; since a rewrite of that history the same change is `97ad13c48601`); from which day before that, we do not know. So the sentence was false on the day that
+it names. The section's second sentence, that we do not assert that the four theorems were unformalized, stands. Not
+affected: every theorem and every Lean name. The numbers F50 to F64 are kept for entries that are written and not yet here.)
