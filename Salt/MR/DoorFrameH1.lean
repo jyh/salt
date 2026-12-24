@@ -468,7 +468,7 @@ So `H1door`, `calP_door_one_ge`, `calP_door_one_rpow_quarter`, `one_le_log_calQK
 `H1door_two`, `H1door_cube`, `H1door_pin`, `H1door_level1_identity`,
 `H1door_level1_certificate` and `level1_term_door_decays` **KEEP THEIR LANDED NAMES** under
 the lever and are used verbatim inside every `_gk` consumer.  What they get is the transport
-equality `H1door_gk_eq` (and `calP_door_one_gk`/`log_calQK_door_one_gk` upstream), not a twin.
+equality `H1door_gk_eq` (and `calP_gk_one_eq`/`calQK_gk_one_eq` upstream), not a twin.
 
 The ONE object that genuinely moves is the frame inhabitant, because `A_gate_logK` and
 `G_gateK` read level `Jb = 2`. -/

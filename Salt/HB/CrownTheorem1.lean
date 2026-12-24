@@ -181,7 +181,7 @@ SAME `c`, or `Classical.choose` forgets the witness and the real arm is unprovab
 (1) `Im ρ ≠ 0` — the landed contract verbatim; (2) ANY zero carrying the ZFR-shaped floor
 `Re ρ ≤ 1 − (1/126848)/log(q(|Im ρ|+2))` — the form the instance actually consumes, which a REAL
 zero `ρ ≠ β₀` reaches through Landau (`dh_repulsion_tall_real`).  Class **A**, cap 60:
-`obtain ⟨c, …⟩ := Salt.SW.dh_repulsion_tall_of_floor (c₀ := 1/126848) (by norm_num) (by norm_num)`
+`obtain ⟨c, …⟩ := Salt.SW.dh_repulsion_k1_of_floor (c₀ := 1/126848) (by norm_num) (by norm_num)`
 (B1a's `k = 1` sibling, `TBalTall.lean`), arm (2) is it with the `b = 215 → dhB = 680`
 exchange (`Real.rpow_le_rpow_of_exponent_le` at `Q ≥ 1`, `1 − Re ρ ≥ 0`) and `(log Q + 2)^dhK`
 collapsed by `Real.rpow_one`, arm (1) is arm (2) with the floor from

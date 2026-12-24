@@ -898,8 +898,8 @@ earlier were all published first and corrected after.  **Fencing is cheap; retra
 
 Walked the gates down: `M4SievedDoorSq_L → M4BlockMeanSq_L → M4RowMeanSq_L`.
 `M4RowMeanSq_L` (`M4RowLinear.lean:963`) has **no producer** — established by reading **all six
-of its mentions**, not by a probe: docstring · def · a cross-ref · the `hrow` binder (`:1366`) ·
-an enumeration entry (`:2840`) · one arrow (`:2855`).
+of its mentions**, not by a probe: docstring · def · a cross-ref · the `hrow` binder (`:1341`) ·
+an enumeration entry (`:2815`) · one arrow (`:2830`).
 
 ⭐ **AND THIS TIME IT IS NOT MY INFERENCE — THE CORPUS SAYS SO AT THE DEFINITION SITE:**
 *"**THE WAVE'S REMAINING INPUT**… This predicate is the wave's ⟦RESIDUE⟧: see the module header
@@ -933,7 +933,7 @@ own standing rule is a trigger to check, not a finding.  **UNTESTED.** -/
 
 /-! ### THE DOOR'S FOUR GATES, MEASURED — TWO OF THREE REDUCE TO NAMED SMALLER THINGS
 
-`M4RowLinear.m4_hbd_of_live_L` (`:2154`) delivers the door's `hbd` from four bundles.  Probed
+`M4RowLinear.m4_hbd_of_live_L` (`:2131`) delivers the door's `hbd` from four bundles.  Probed
 each with the calibrated producer probe (control `MRTUniformityXi` → 6; decoy → 0):
 
 **`M4GradeGate`** (`M4Close.lean:426`) — `m4_gradeGate_direct` (`M4ClassPrice.lean:736`)
@@ -942,7 +942,7 @@ produces it from **two explicit inequalities and NO other gate**:
 *It bottoms out in arithmetic about the delivered grade, not in another Prop socket.*
 
 **`M4SievedDoorSq_L`** (`M4LadderLinear.lean:1625`) — `m4_cover_assembly_L`
-(`M4RowLinear.lean:1486`) produces it from `M4DoorGates_L` + `Bblk ≥ 0` + **`M4BlockMeanSq_L`**.
+(`M4RowLinear.lean:1463`) produces it from `M4DoorGates_L` + `Bblk ≥ 0` + **`M4BlockMeanSq_L`**.
 Its own docstring states the gate bundle is *"the same bundle `m4_hbd_of_live_L` reads, so the
 join needs no new hypothesis"* — so this reduction is free at the seam.  ⇒ **it reduces to the
 BLOCK MEAN SQUARE**, which is what `M4Maximal.m4_chiBlockMeanSq_of_shiftBlock` produces.
@@ -999,7 +999,7 @@ Last of the four sweep rows.  Measured: **57 landed `absWindowSum` theorems acro
 files.**  Opening the two that matter:
 
 ```
-  integral_logMeasure_absWindowSum_le_thresh   M4Dyadic.lean:684
+  integral_logMeasure_absWindowSum_le_thresh   M4Dyadic.lean:680
       (∫ n, ‖absWindowSum a H' n α‖ ∂(logMeasure x ω)) ≤ thr      from (H' : ℝ) ≤ thr
 ```
 This is the door's `hbd` shape **exactly** — and its own docstring calls it *"THE TRIVIAL
@@ -1903,7 +1903,7 @@ The step has three parts:
 * `∫ dt/(1+|t−t₁|)² ≤ 2` over any interval centred at `t₁` — named, and proved later in this file;
 * `|T₀| ≤ 2(log X)^{1/16}` — the radius, available from `abs_sub_le_of_mem_mrtT0`.
 
-⚠️ When written, only the first was landed; `integral_inv_one_add_abs_sub_sq_le_two` (:2128)
+⚠️ When written, only the first was landed; `integral_inv_one_add_abs_sub_sq_le_two` (:2107)
 now proves the integral. It is elementary (`∫₀^c (1+x)^{−2} = 1 − 1/(1+c) ≤ 1`) but needs
 interval-integral machinery, and I did not claim it by asserting it in prose. -/
 

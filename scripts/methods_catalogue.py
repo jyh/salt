@@ -110,7 +110,8 @@ FAMILY_NAMES = [f for f, _ in FAMILIES]
 STRUCTURAL_RULE = dict(
     max_body_chars=600,
     allowed_heads=list(rc.RELATIONS) + ["∨", "Not", "Nat.Coprime", "Coprime", "IsCoprime", "Squarefree",
-                                        "Nat.Prime", "Prime", "Even", "Odd", "Disjoint", "True", "False"],
+                                        "Nat.Prime", "Prime", "Even", "Odd", "Disjoint", "True", "False",
+                                        "Fin"],   # the type of a bound `(k : Fin n)`, which (iv) allows
     forbidden_substrings=["Tendsto", "atTop", "=O[", "=o[", "∫", "∑'", "tsum", "limsup", "liminf", "Summable",
                           "HasSum", "deriv", "Filter", "∀ᶠ", "∃ᶠ", "volume", "Measure", "Real.exp", "Real.log",
                           "∑", "∏"],
@@ -121,7 +122,7 @@ STRUCTURAL_TEXT = (
     "definition body (def/abbrev body after any `fun … =>`, or a Prop structure's fields joined by ∧) of at most "
     "`max_body_chars` characters; (iii) the body contains none of `forbidden_substrings`; (iv) every ∀/∃ in it is "
     "BOUNDED (its binder text, up to the depth-0 comma, contains one of `quantifier_bounds`); (v) every head symbol of "
-    "every ∀/→-part and ∧-conjunct of the body is in `allowed_heads` or is itself a STRUCTURAL corpus Prop (fixpoint); "
+    "every ∀/→-part and ∧-conjunct of the body, under an `∃` too, is in `allowed_heads` or is itself a STRUCTURAL corpus Prop (fixpoint); "
     "(vi) the body references NO corpus declaration other than a STRUCTURAL corpus Prop (so an estimate on a corpus "
     "function — a count, a weighted sum — is never STRUCTURAL: it is a hypothesis). "
     "DISCHARGED and GUARDED take precedence over STRUCTURAL.")
@@ -304,6 +305,7 @@ def _arrows(t: str, d, props) -> list:
     q = rc.quantified(t)
     if q and q[0] == "∀":
         return [typ for _, _, typ in rc.parse_binders(q[1])[0] if typ and _premise_like(typ, d, props)] + _arrows(q[2], d, props)
+    if len(rc.split_scoped(t, "↔")) > 1: return [t]         # `A ↔ B → P` is `A ↔ (B → P)`: it shows P under no premise
     parts = rc.split_scoped(t, "→")
     return parts[:-1] + _arrows(parts[-1], d, props) if len(parts) > 1 else [t]
 
@@ -386,7 +388,17 @@ INHABITANT_FILES = ("Salt/MR/VacuityWitnesses.lean", "Salt/MR/DoorFailsWitnesses
                     "Salt/MR/MRTPropA3Vacuity.lean", "Salt/MR/JointWitnesses.lean",
                     "Salt/MR/JointWitnessesSide.lean", "Salt/MR/JointWitnessesTower.lean",
                     "Salt/MR/JointWitnessesField.lean",
-                    "Salt/MR/StandaloneWitnessesB37.lean")
+                    "Salt/MR/StandaloneWitnessesB37.lean",
+                    "Salt/MR/StandaloneWitnesses.lean",
+                    "Salt/MR/StandaloneWitnessesB36.lean",
+                    "Salt/MR/StandaloneWitnessesB38.lean",
+                    "Salt/MR/StandaloneWitnessesB39.lean",
+                    "Salt/MR/A2Frame3W.lean",
+                    "Salt/MR/StandaloneWitnessesB40.lean",
+                    "Salt/MR/StandaloneWitnessesB41.lean",
+                    "Salt/MR/StandaloneWitnessesB42.lean",
+                    "Salt/MR/StandaloneWitnessesB43.lean",
+                    "Salt/MR/StandaloneWitnessesB44.lean")
 
 
 def def_body(d, decls):
@@ -403,6 +415,17 @@ def def_body(d, decls):
     return b.strip()
 
 
+def body_heads(t: str) -> list[str]:
+    """Every head symbol of a definition body, for rule (v): of each ∀/→-part, of each side of `∧`, and of what stands
+    under an `∃`, which rule (iv) has bounded. `rc.heads` stops at an `∃`: the head of all in its scope is `Exists`."""
+    t = rc.strip_parens(t)
+    parts = rc.arrow_parts(t)
+    if parts == [t]:
+        q = rc.quantified(t) if t.startswith("∃") else None
+        parts = [q[2]] if q else rc.split_scoped(t, "∧")
+    return rc.heads(t) if parts == [t] else [h for p in parts for h in body_heads(p)]
+
+
 def structural_body_ok(d, decls, props, structural) -> bool:
     R = STRUCTURAL_RULE
     b = def_body(d, decls)
@@ -417,13 +440,11 @@ def structural_body_ok(d, decls, props, structural) -> bool:
         if m.start() and b[m.start() - 1] in ".'_": continue
         r = rc.resolve(m.group(0), d.ns, d.opens, decls)
         if r and r != d.name and not (r in props and r in structural): return False
-    parts = rc.arrow_parts(b)
-    for t in parts:
-        for h in rc.heads(t):
-            if h in R["allowed_heads"]: continue
-            r = rc.resolve(h, d.ns, d.opens, props)
-            if r and r in structural and r != d.name: continue
-            return False
+    for h in body_heads(b):
+        if h in R["allowed_heads"]: continue
+        r = rc.resolve(h, d.ns, d.opens, props)
+        if r and r in structural and r != d.name: continue
+        return False
     return True
 
 
@@ -684,7 +705,7 @@ def build(files: dict, ledgers: list, families=None, baseline=None, riders=None)
                                dependents=bin(dep).count("1"), external=bin(dep & ~own).count("1"),
                                top=[(names[v], bin(anc[v]).count("1")) for v in top]))
         receipt = dict(decls=len(decls), props=len(props), audited=len(audited),
-                       edges=sum(len(s) for s in succ), with_body=sum(1 for d in decls.values() if d.proof.strip()))
+                       shadows=rc.shadowed(decls, props), edges=sum(len(s) for s in succ), with_body=sum(1 for d in decls.values() if d.proof.strip()))
         return dict(decls=decls, props=props, status=status, frame=frame, producers=producers, condp=condp, hang=hang, witness=witness, supply=supply, csome=csome,
                     results=results, fstats=fstats, receipt=receipt, audited=audited, families=list(FAMILIES),
                     free=free, free_unmatched=free_unmatched,
@@ -785,6 +806,7 @@ def render(B, base: str, digest: str) -> tuple[str, str]:
     L.append("")
     L.append("- **Everything item 1's LIMITS say applies** (source-level parse, no elaboration; macros/`alias`/"
              "`to_additive`/`simps` invisible; implicit binders not walked; the Prop-valued set is itself heuristic).")
+    L.append(rc.shadow_line(B["receipt"]["shadows"]))
     L.append("- **DISCHARGED is a SOURCE-LEVEL head match.** A producer's conclusion head (after ∀/→, ONE level "
              "of top-level ∧ and a leading `∀ᶠ`) must resolve to P; a producer under `∀ᶠ` shows P for large values only and is "
              "marked GUARDED; a conclusion with a top-level `↔`, `∨` or `if … then … else` produces "
@@ -1092,6 +1114,7 @@ def HBeside (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x < y + n + 15
 def HRefuted (n : ℕ) : Prop := ∀ x : ℕ, ∃ y, x + y < n
 def HStructG (q : ℕ) (A : Finset ℕ) : Prop :=
   ∀ n ∈ A, n ≠ 1 ∧ Nat.Coprime n q
+def HStructE (n : ℕ) : Prop := n ≠ 1 ∧ ∃ k ∈ Finset.range n, n ≤ 2 * k ∧ Nat.Coprime k n ∧ ∀ (j : Fin n), j.1 ≤ n
 end Salt.Fx
 ''',
     "Salt/LS/Fx.lean": '''
@@ -1138,6 +1161,7 @@ theorem scope_ex : ∃ c : ℕ, ∀ n, 1 ≤ n → HScope c n := ⟨0, fun n _ x
 theorem condex_ex (h : HOpen) : ∃ c : ℕ, HCondEx c := ⟨0, fun x => ⟨x + 1, by omega⟩⟩
 theorem condex_at (h : HOpen) : HCondEx 0 := fun x => ⟨x + 1, by omega⟩
 theorem rhex_ex (hRH : RiemannHypothesis) : ∃ c : ℕ, HRHEx c := ⟨0, fun x => ⟨x + 1, by omega⟩⟩
+theorem loose_iffarr (n : ℕ) : n = n ↔ 1 ≤ 2 → HLoose n := by simp
 theorem loose_neg (n : ℕ) : n = n ∧ ¬ ∃ y, y < n ∧ HLoose y := ⟨rfl, fun ⟨y, h, _⟩ => by omega⟩
 theorem refutes_all : ¬ ∀ n, 1 ≤ n → HRefuted n := fun h => by obtain ⟨y, hy⟩ := h 1 le_rfl 1; omega
 theorem eqconj_holds (n : ℕ) : fxw n = n ∧ HEqConj n := ⟨rfl, fun x => ⟨x + 1, by omega⟩⟩
@@ -1159,6 +1183,7 @@ theorem hinner_from (k : ℕ) : HInner k ∧ (HOpen → 1 ≤ 2) := ⟨fun x => 
 theorem hstructg_at : HStructG 3 ∅ := by simp [HStructG]
 theorem top_f (h : HStructG 5 ∅) : True := trivial
 theorem top_g (h : HScope 1 2) : True := trivial
+theorem top_h (h : HStructE 5) : True := trivial
 section
 variable (hRH : RiemannHypothesis)
 include hRH
@@ -1180,7 +1205,7 @@ end Salt.Fx
 #audit_axioms Salt.Fx.top_a Salt.Fx.top_b Salt.Fx.top_c Salt.Fx.top_d Salt.Fx.top_e
 #audit_axioms Salt.Entropy.ent_uses_ls Salt.LS.ls_core Salt.Entropy.ent_core Salt.Fx.hdis_holds
 #audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_n Salt.Fx.free_o Salt.LS.free_c
-#audit_axioms Salt.Fx.top_f Salt.Fx.top_g
+#audit_axioms Salt.Fx.top_f Salt.Fx.top_g Salt.Fx.top_h
 ''',
     # O114's free-constant baseline for the fixture (check_fixture takes it out before the corpus is indexed):
     # a marked line on a result without a named hypothesis and on a conditional one, a nested `unread` line, a class that is not
@@ -1228,7 +1253,9 @@ EXPECT_STATUS = {"Salt.Fx.HDis": "DISCHARGED", "Salt.Fx.HPt": "DISCHARGED",
                  # OPEN: its one theorem refutes `∀ n, 1 ≤ n → HRefuted n`, and shows HRefuted nowhere
                  "Salt.Fx.HRefuted": "OPEN",
                  # GUARDED before STRUCTURAL: HStruct's body, with a producer at one argument
-                 "Salt.Fx.HStructG": "GUARDED"}
+                 "Salt.Fx.HStructG": "GUARDED",
+                 # a bounded `∃` in a conjunct: what stands under it is read, and may stand there, a `∀` over `Fin n` too
+                 "Salt.Fx.HStructE": "STRUCTURAL"}
 # the payoff table counts the GUARDED and the AT-SOME-PARAMETER Props that hang on an audited result (HStructG by top_f, HScope by top_g)
 EXPECT_GUARDED_HUNG = "and are NOT ranked here: 1 and 1 of them hang on at least one audited conditional result (next table)."
 EXPECT_SOME_PAGE = [
@@ -1369,6 +1396,9 @@ MUTANTS = [
      "end Salt.Fx", "theorem hinh_main : HInh 0 := fun x => ⟨x + 1, by omega⟩\nend Salt.Fx", None),
     ("A ∃ exclusion: witness producer becomes direct", "Salt/Fx/Main.lean",
      "wit : ∃ c : ℕ, 0 ≤ c ∧ HWit c", "wit : HWit 0", None),
+    ("A STRUCTURAL (v): under the ∃, a head that is not allowed", "Salt/Fx/Defs.lean",
+     "n ≤ 2 * k ∧ Nat.Coprime k n", "n ≤ 2 * k ∧ Nat.Weird k", None),
+    ("A STRUCTURAL (iv): the ∃ loses its bound", "Salt/Fx/Defs.lean", "∃ k ∈ Finset.range n, n ≤ 2 * k", "∃ k, n ≤ 2 * k", None),
     ("A STRUCTURAL (vi): body calls a corpus function", "Salt/Fx/Defs.lean",
      "∀ n ∈ A, n ≠ 0", "∀ n ∈ A, fxw n ≠ 0", None),
     ("A STRUCTURAL use rule: its only user removed", "Salt/Fx/Main.lean",
@@ -1424,6 +1454,8 @@ MUTANTS = [
      "end Salt.Fx", "theorem hinh_exm : ∃ c : ℕ, HInh c := ⟨0, fun x => ⟨x + 1, by omega⟩⟩\nend Salt.Fx", None),
     ("A ∃ supply under ↔: the iff made its right side", "Salt/Fx/Main.lean",
      "loose_iff (n : ℕ) : n = n ↔ True ∧ HLoose n", "loose_iff (n : ℕ) : ∃ y, y = n ∧ HLoose y", None),
+    ("A arrow under a ↔: the iff made a premise", "Salt/Fx/Main.lean", "loose_iffarr (n : ℕ) : n = n ↔ 1 ≤ 2 → HLoose n",
+     "loose_iffarr (n : ℕ) : (n = n ↔ 1 ≤ 2) → HLoose n", None),
     ("A ∃ supply under ¬: the ¬ dropped", "Salt/Fx/Main.lean", "n = n ∧ ¬ ∃ y, y < n ∧ HLoose y", "n = n ∧ ∃ y, y < n ∧ HLoose y", None),
     ("A ∃ supply: the disjunction under it made its left side", "Salt/Fx/Main.lean", "∃ y, HLoose y ∨ y = n", "∃ y, HLoose y", None),
     ("A ∃ supply: the ↔ under it made a ∧", "Salt/Fx/Main.lean", "∃ y : ℕ, y = n + 1 ↔ y = 0 ∧ HLoose y", "∃ y : ℕ, y = 0 ∧ HLoose y", None),
