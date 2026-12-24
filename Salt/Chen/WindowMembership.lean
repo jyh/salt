@@ -45,7 +45,7 @@ namespace Salt.Chen
 `Nat.floor` of `(x : ℝ) ^ γ` is at least `10⁶`, and its log is squeezed within `1/999999` of the
 un-floored `γ · log x`.  The `10⁶` lower bound comes from `x^γ ≥ x^{1/8} ≥ (10⁴⁸)^{1/8} = 10⁶`;
 the log squeeze from `t − 1 < ⌊t⌋ ≤ t` and `Real.log_le_sub_one_of_pos`. -/
-private lemma window_floor_bounds (x : ℕ) (hx : (10 : ℝ) ^ 48 ≤ (x : ℝ)) {γ : ℝ}
+lemma window_floor_bounds (x : ℕ) (hx : (10 : ℝ) ^ 48 ≤ (x : ℝ)) {γ : ℝ}
     (hγ : (1 / 8 : ℝ) ≤ γ) :
     (10 : ℝ) ^ 6 ≤ (⌊(x : ℝ) ^ γ⌋₊ : ℝ)
       ∧ Real.log (⌊(x : ℝ) ^ γ⌋₊ : ℝ) ≤ γ * Real.log (x : ℝ)
@@ -98,7 +98,7 @@ private lemma window_floor_bounds (x : ℕ) (hx : (10 : ℝ) ^ 48 ≤ (x : ℝ))
   exact ⟨hfloor_ge, hlog_le, hlog_ge⟩
 
 /-- `log 10 ≥ 2`, hence `log(x) ≥ 96` for `x ≥ 10⁴⁸`. -/
-private lemma log_ge_96 (x : ℕ) (hx : (10 : ℝ) ^ 48 ≤ (x : ℝ)) : (96 : ℝ) ≤ Real.log (x : ℝ) := by
+lemma log_ge_96 (x : ℕ) (hx : (10 : ℝ) ^ 48 ≤ (x : ℝ)) : (96 : ℝ) ≤ Real.log (x : ℝ) := by
   have hlog10 : (2 : ℝ) ≤ Real.log 10 := by
     exact_mod_cast Salt.Tactic.nat_le_log_of_pow_le 2 (by norm_num) (by norm_num)
   have hmono : Real.log ((10 : ℝ) ^ 48) ≤ Real.log (x : ℝ) := Real.log_le_log (by positivity) hx

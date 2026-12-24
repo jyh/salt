@@ -162,8 +162,8 @@ theorem seamCoefWS_witness :
   memSCoeff_seamCoefWS_band_gen 1 (fun _ => 1) (fun _ => 2) 1 10 3 5 _
     (fun _ _ => by norm_num) (fun _ _ _ => rfl)
 
-/-- `JointIntegrableAt` holds: `jointIntegrableAt_pin_free` with `g = 1`, `t₀' = M = 0`, at
-`k = ⌈e^64⌉`. -/
+/-- `JointIntegrableAt` holds at some data (proof: `jointIntegrableAt_pin_free` with `g = 1`,
+`t₀' = M = 0`, `k = ⌈e^64⌉`). -/
 theorem jointIntegrableAt_witness :
     ∃ (d : ℕ → ℂ) (t₀' M k L c₀ y η h : ℝ), JointIntegrableAt d t₀' M k L c₀ y η h :=
   ⟨_, _, _, _, _, _, _, _, _,
@@ -249,8 +249,8 @@ theorem chi_witness_at :
 theorem lambdaSummatory_witness : Salt.TwinBar.LambdaSummatory 1 :=
   Salt.TwinBar.lambdaSummatory_holds 1 one_pos
 
-/-- `JointIntegrableAtC` holds: `jointIntegrableAtC_pin_free` with `g = 1`, `c = 1`,
-`t₀' = M = 0`, at `k = ⌈e^64⌉`. -/
+/-- `JointIntegrableAtC` holds at some data (proof: `jointIntegrableAtC_pin_free` with `g = 1`,
+`c = 1`, `t₀' = M = 0`, `k = ⌈e^64⌉`). -/
 theorem jointIntegrableAtC_witness :
     ∃ (c : ℝ) (d : ℕ → ℂ) (t₀' M k L c₀ y η h : ℝ), JointIntegrableAtC c d t₀' M k L c₀ y η h :=
   ⟨_, _, _, _, _, _, _, _, _, _,

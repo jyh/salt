@@ -182,8 +182,8 @@ lemma L1LowerEffective_half_iff (c : ℝ) :
 
 /-! ## §2 — the absorption arithmetic (law #253: gates in-statement) -/
 
-/-- **The absorption kernel.**  A debit `K₁ + K₂·log q` at `q ≤ Y^w` is `≤ ε·Y` past an
-EXPLICIT gate `G` on `Y` (law #253: `G` is produced, and the gate `G ≤ Y` is a hypothesis of
+/-- **The absorption kernel.**  A debit `K₁ + K₂·log q` at `q ≤ Y^w` is `≤ ε·Y` past some
+gate `G > 0` on `Y` (law #253: `G` is produced, and the gate `G ≤ Y` is a hypothesis of
 the conclusion, not an "eventually").  The mechanism: `log q ≤ w·log Y ≤ 2w·√Y = o(Y)`. -/
 theorem logq_absorbed {K₁ K₂ w ε : ℝ} (hK₂ : 0 ≤ K₂) (hw : 0 ≤ w) (hε : 0 < ε) :
     ∃ G : ℝ, 0 < G ∧ ∀ (Y : ℝ) (q : ℕ), 1 ≤ q → G ≤ Y → (q : ℝ) ≤ Y ^ w →
@@ -232,7 +232,7 @@ theorem logq_absorbed {K₁ K₂ w ε : ℝ} (hK₂ : 0 ≤ K₂) (hw : 0 ≤ w)
 
 /-- **The door's absorption, polynomial grade.**  At the door's pin `q ≤ (loglog X)⁵`, a slot
 value `L₁ = c·q^{−A}` costs `log(1/L₁) = A·log q + log(1/c) ≤ 5A·logloglog X + log(1/c)`,
-which is below `ε·loglog X` past an explicit gate `G` on `loglog X`.
+which is below `ε·loglog X` past some gate `G > 0` on `loglog X`.
 
 So **any** polynomial grade discharges the door — `A = 1/2` (Landau/class number),
 `A = 3/2` (Gauss sum, odd `χ`), anything.  This is the precise sense in which the ineffective
@@ -360,7 +360,7 @@ lemma debit_le_affine_log {c A Z : ℝ} (hc : 0 < c) (hZ : 1 ≤ Z)
 
 /-- **The door's absorption for the FULL `chi_floor_real_of_L1` debit.**  At the door's pin
 `q ≤ (loglog X)⁵` and a polynomial slot `L₁ = c·q^{−A}`, the entire bracket the ROUTE-A floor
-subtracts is `≤ ε·loglog X` past an explicit gate.  The floor's `H2` branch is therefore
+subtracts is `≤ ε·loglog X` past some gate `G > 0`.  The floor's `H2` branch is therefore
 `loglog X − (3/4)log(1+log X) − o(loglog X) − CH2`, i.e. the `(1/4)loglog X(1−o(1))` shape
 the door consumes.  (Law #253: the gate `G ≤ loglog X` is in-statement.) -/
 theorem door_L1_debit_absorbed {c A Z ε : ℝ} (hc : 0 < c) (hA : 0 ≤ A) (hZ : 1 ≤ Z)
@@ -418,7 +418,7 @@ theorem chi_floor_real_uniform {c A : ℝ} (hc : 0 < c) (hc1 : c ≤ 1) (hA : 0 
     (by rw [div_le_one hpow0]; linarith) (hL q χ hχ1 hsq) hgate
 
 /-- **The door's shape, debit absorbed.**  `chi_floor_real_uniform` composed with
-`door_L1_debit_absorbed`: at the door's pin `q ≤ (loglog X)⁵` and past an explicit gate `G` on
+`door_L1_debit_absorbed`: at the door's pin `q ≤ (loglog X)⁵` and past some gate `G > 0` on
 `loglog X`, the ROUTE-A floor's bounded-band branch reads
 
   `loglog X − (3/4)·log(1 + log X) − ε·loglog X − CH2`,

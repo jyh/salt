@@ -155,7 +155,7 @@ lemma dvd_of_coprime_factor {d a' b' v : ℕ} (hd : 0 < d)
 
 /-- The kernel of `μ_h : ZMod H → ZMod H`, `x ↦ (h : ZMod H) * x`, consists of the
 multiples of `H / gcd(h,H)`: if `h·z = 0` in `ZMod H` then `H/gcd(h,H) ∣ z.val`. -/
-private lemma val_dvd_of_mul_eq_zero {H : ℕ} [NeZero H] (h : ℕ) {z : ZMod H}
+lemma val_dvd_of_mul_eq_zero {H : ℕ} [NeZero H] (h : ℕ) {z : ZMod H}
     (hz : (h : ZMod H) * z = 0) : H / Nat.gcd h H ∣ z.val := by
   have hHne : H ≠ 0 := NeZero.ne H
   have hdpos : 0 < Nat.gcd h H :=
@@ -293,7 +293,7 @@ that was FALSE — `docs/blueprints/flags.md`, the W-F2 row of 2026-08-15.)*
 
 **THE PRODUCER STORY, HONESTLY.**  `MRTUniformity` is NEVER PRODUCED anywhere in
 this corpus: every occurrence of it is a hypothesis binder, and the `∀ α`-shaped
-terminal is DERIVED FROM the `Ξ`-restricted door (`SpineFinal.lean:950`), not the
+terminal is DERIVED FROM the `Ξ`-restricted door (`SpineFinal.lean:939`), not the
 reverse.  So `MRTUniformityXiH h` is the `h`-family's OPEN HYPOTHESIS, as
 `MRTUniformityXi` was for `h = 1` until `mrtUniformityXi_holds_flat`
 (`Salt/MR/DoorReceipt.lean`, 2026-09-02) produced it at flat regimes (`∃ R`,

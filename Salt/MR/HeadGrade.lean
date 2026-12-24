@@ -1344,8 +1344,8 @@ the ramp-free grade.
 
 **The head socket `Hbound` was the last plumbing** (since: `head_integral_discharged`, by masses):
 the plan here threads (i) `mixed_weight_cs` on the RESTRICTED band `|τ| ≤ T₀` (the `L²` sockets
-`k4Poly_sqInt` on the head-indicator-restricted legs — the measure-theoretic plumbing), (ii) the
-change of variables `t ↦ t−t₀`, and (iii) `head_second_moment_grade` at the two lines `c₀∓β`.
+`k4Poly_sq_integrable` on the head-indicator-restricted legs — the measure-theoretic plumbing), (ii)
+the change of variables `t ↦ t−t₀`, and (iii) `head_second_moment_grade` at the two lines `c₀∓β`.
 The LOW leg `c₀−β < 1` (for `β > 1/L`) violates `head_second_moment_grade`'s / `offdiag_widthA_
 final`'s `1 ≤ c` — the named `c ≥ 1`-relaxation route (a monotonicity shift `‖b_n‖/n^{c₀−β} ≤
 ‖b_n‖/n^{max(c₀−β,1)}·(X/y)^{(1−c₀+β)₊}` on the window `n < X/y`, absorbing the excess into the

@@ -131,24 +131,11 @@ namespace Salt.MR
 
 open MeasureTheory
 
-/-! ## §0 — the twist-algebra copy
+/-! ## §0 — the twist-algebra identity
 
-`GrandComp.dist_triv_left_eq` (:277) is `private` to its file; the identity is re-derived here
-byte-for-byte (no statement change, Iron rule 1), exactly as `SupF` re-derives the `HalaszHead`
-twist lemmas it cannot reach. -/
-
-/-- Local copy of `GrandComp.dist_triv_left_eq` (`private` there): the trivial-left-datum
-distance `𝔻²(1, f·costwist(−t); X)` equals `𝔻²(f, costwist t; X)`. -/
-lemma dist_triv_left_eq_local (f : ℕ → ℂ) (t X : ℝ) :
-    pretDistSq (fun _ => 1) (fun n => f n * costwist (-t) n) X
-      = pretDistSq f (costwist t) X := by
-  unfold pretDistSq
-  refine Finset.sum_congr rfl (fun p _ => ?_)
-  have hre : ((fun _ => (1 : ℂ)) p
-        * (starRingEnd ℂ) ((fun n => f n * costwist (-t) n) p)).re
-      = (f p * (starRingEnd ℂ) (costwist t p)).re := by
-    simp only [one_mul, Complex.conj_re, costwist_conj]
-  rw [hre]
+`dist_triv_left_eq` (the trivial-left-datum distance identity
+`𝔻²(1, f·costwist(−t); X) = 𝔻²(f, costwist t; X)`) is read from `GrandComp`, where it is
+public; this file once carried a byte-equal copy of it. -/
 
 /-! ## §1 (D1) — the general-`c` pointwise window decay
 
@@ -165,7 +152,7 @@ frequency `t` in the `M_range` window,
 
 The `c`-freed clone of `GrandComp.window_sup_decay` (:299).  Proof: `head_sigma_bound` at the
 seam datum, its distance rewritten to the bare `ℓ`-datum shifted-center form
-(`dist_triv_left_eq_local` + `seamCoeff_trivial_dist_eq`), then the exponent chain
+(`dist_triv_left_eq` + `seamCoeff_trivial_dist_eq`), then the exponent chain
 `c·(M − 2log(σL) − 48) ≤ c·𝔻² ≤ (1/e)·𝔻²` — the first step by the floor
 (`scale_floor_Mrange_seam`, `c > 0`), the second by `𝔻² ≥ 0` and `c ≤ 1/e`. -/
 theorem window_sup_decay_gen {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1)
@@ -186,7 +173,7 @@ theorem window_sup_decay_gen {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g p�
       pretDistSq (fun _ => 1)
           (fun n => seamCoeff (ellLin g) (fun _ => 1) t₀ n * costwist (-t) n) (Real.exp (1 / σ))
         = pretDistSq (ellLin g) (costwist (t + t₀)) (Real.exp (1 / σ)) :=
-    (dist_triv_left_eq_local (seamCoeff (ellLin g) (fun _ => 1) t₀) t (Real.exp (1 / σ))).trans
+    (dist_triv_left_eq (seamCoeff (ellLin g) (fun _ => 1) t₀) t (Real.exp (1 / σ))).trans
       (seamCoeff_trivial_dist_eq t₀ t (Real.exp (1 / σ)))
   rw [hdist_eq] at hHead
   refine hHead.trans ?_
@@ -206,7 +193,7 @@ theorem window_sup_decay_gen {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g p�
   linarith
 
 /-- ⭐⭐ **A6 wave, node 8 — THE WINDOW DECAY AT A FREE `θ`** (`window_sup_decay_theta`).  The
-`θ`-freed clone of `window_sup_decay_gen` (:171): for `0 < c ≤ e^{−θ}`, `0 < σ ≤ θ ≤ 1` and
+`θ`-freed clone of `window_sup_decay_gen` (:158): for `0 < c ≤ e^{−θ}`, `0 < σ ≤ θ ≤ 1` and
 `e^{θ/σ} ≤ X`,
 
   `‖F_seam(1+σ+it)‖ ≤ C_F·(1/σ)·exp(−c·(M_range − 2·log(σ·(logX/θ)) − 48))` .
@@ -257,7 +244,7 @@ theorem window_sup_decay_theta {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g p
       pretDistSq (fun _ => 1)
           (fun n => seamCoeff (ellLin g) (fun _ => 1) t₀ n * costwist (-t) n) (Real.exp (θ / σ))
         = pretDistSq (ellLin g) (costwist (t + t₀)) (Real.exp (θ / σ)) :=
-    (dist_triv_left_eq_local (seamCoeff (ellLin g) (fun _ => 1) t₀) t (Real.exp (θ / σ))).trans
+    (dist_triv_left_eq (seamCoeff (ellLin g) (fun _ => 1) t₀) t (Real.exp (θ / σ))).trans
       (seamCoeff_trivial_dist_eq t₀ t (Real.exp (θ / σ)))
   rw [hdist_eq] at hHead
   refine hHead.trans ?_

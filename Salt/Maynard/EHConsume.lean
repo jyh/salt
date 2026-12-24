@@ -91,7 +91,7 @@ theorem maxDiscrepancy_le_trivial (N q : ℕ) :
 /-- **N5.2 — EH consumption.** Under `EH (1/2)`, the `(3k)^{ω(q)}`-weighted
 sum of maximal prime-count discrepancies over squarefree moduli
 `q < ⌊N^{1/2}⌋₊ + 1` is `≤ C · N / (log N)^2` for `N` large — small enough to
-be absorbed by the main term.  `C = √(2·CA·C₁^{9k²})` with `C₁` the Rankin
+be absorbed by the main term.  Proof: `C = √(2·CA·C₁^{9k²})`, `C₁` the Rankin
 constant at `L = 9k²` and `CA` the `EH` constant at level `A = 9k² + 4`. -/
 theorem eh_error_small (k : ℕ) (hEH : EH (1 / 2)) :
     ∃ (C : ℝ) (N₀ : ℕ), ∀ N : ℕ, N₀ ≤ N →
@@ -262,7 +262,7 @@ theorem eh_error_small (k : ℕ) (hEH : EH (1 / 2)) :
 `A = 9k² + 2B` instead of `9k² + 4`, giving the `(3k)^{ω(q)}`-weighted
 discrepancy sum `≤ C · N / (log N)^B` for arbitrary `B ≥ 1` (the S₂ error uses
 `B = 2k + 4` to dominate `λ²_max ~ (log N)^{2k+2}`). The Cauchy–Schwarz square
-root halves the EH `2B` back to `B`. `C = √(2·CA·C₁^{9k²})` with `CA` the `EH`
+root halves the EH `2B` back to `B`. Proof: `C = √(2·CA·C₁^{9k²})`, `CA` the `EH`
 constant at level `A = 9k² + 2B`. -/
 theorem eh_error_pow (k B : ℕ) (hB : 1 ≤ B) (hEH : EH (1 / 2)) :
     ∃ (C : ℝ) (N₀ : ℕ), ∀ N : ℕ, N₀ ≤ N →

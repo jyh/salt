@@ -793,9 +793,9 @@ row's own constants `Cs`, `C` exposed for the interface's two grading gates.
 
 The four weighting numerals are proved, by `a3_weight_gates`, from
 `X/h ≤ T`, `X ≤ 4X_d` (the row's `X ≤ N ≤ 4X_d`), `Q₁ ≤ h` (the `[P₁,Q₁] ⊆ [1,h]`
-gate) and `h ≥ 4`.  Nothing is conditional: on this branch the ball leg is VACUOUS
+gate) and `h ≥ 4`.  Nothing else is conditional: on this branch the ball leg is VACUOUS
 (`t₁ := 0`, `S := 0`) inside the landed capstone, so no station, no produced centre, no
-`8S²`. -/
+`8S²`.  No content as stated: the `A2Frame` premise is false (`not_a2Frame_of_thmA2Side`). -/
 theorem a2Rows_of_capfree_L :
     ∃ Cq cq T₀ X₀ Cs C : ℝ, 0 < Cq ∧ 0 < cq ∧ 3 ≤ T₀ ∧ 0 < X₀ ∧ 0 < Cs ∧ 0 < C ∧
       ∀ (g c a b cf : ℕ → ℂ), (∀ p : ℕ, p.Prime → ‖g p‖ ≤ 1) → (∀ n : ℕ, ‖c n‖ ≤ 1) →
@@ -923,7 +923,7 @@ threshold, ⟦AMENDMENT E⟧'s T-NEW-1 break-even), with the collision socket su
 `CapFreeArm.pocketSocket_of_row` (whose constant `Ccol` is exposed, and whose gate
 `collisionGate X 25 Ccol` is carried in-statement).
 
-**CONDITIONAL, in statement, on exactly two named things** (law #253, nothing absorbed):
+**CONDITIONAL, in statement, on the frame and two named things** (law #253, nothing absorbed):
 
 * `hStation` — the ball-leg supply at grade `Sb`, UNIFORMLY over centres in the box
   `|t₁| ≤ X`.  `SPartStation.seam_ball_leg_station_M_gen` is what supplies it at each fixed
@@ -937,7 +937,7 @@ threshold, ⟦AMENDMENT E⟧'s T-NEW-1 break-even), with the collision socket su
 
 Everything else is the cap-free branch's list verbatim: §2's single `CapFreeFloor g X`
 becomes the five binders `800 < loglog X`, `¬ CapFreeFloor g X`, `collisionGate X 25 Ccol`,
-`hStation`, `hCcc` (and the two extra reals `Sb`, `Ccc`); nothing else moves. -/
+`hStation`, `hCcc` (and the reals `Sb`, `Ccc`).  No content: the `A2Frame` premise is false. -/
 theorem a2Rows_of_cap_L :
     ∃ Cq cq T₀ X₀ Cs C Ccol : ℝ, 0 < Cq ∧ 0 < cq ∧ 3 ≤ T₀ ∧ 0 < X₀ ∧ 0 < Cs ∧ 0 < C ∧
       ∀ (g c a b cf : ℕ → ℂ), (∀ p : ℕ, p.Prime → ‖g p‖ ≤ 1) → (∀ n : ℕ, ‖c n‖ ≤ 1) →
@@ -1079,13 +1079,13 @@ set_option maxHeartbeats 1000000 in
   `   + 188133·(log X)^{−1/500} + 304128·ballSupC²·(log X)^{−43/45}·(1+loglog X)²`
   `   + 6315000/h`.
 
-The side conditions are the union of the two branches' lists (§2's = §3's minus three
-binders) with `thm_a2'_of_rows_L`' own, all in-statement.  The two branch constant sets ride
-side by side: `(Cq₁,cq₁,T₀₁,X₀₁,Cs₁,C₁)` from `a2Rows_of_capfree_L`,
-`(Cq₂,cq₂,T₀₂,X₀₂,Cs₂,C₂)` and the collision constant `Ccol` from `a2Rows_of_cap_L`; FIVE
-binders are stated at both (`A2Frame`, `X₀ ≤ kmin`, the `Cq`-gate, and the two grading
-gates `hgP1`/`hgRows`) — the two capstones are separate existentials, so their constants
-cannot be identified by any consumer.
+**No content as stated**: under the side conditions beside them both `A2Frame` premises are false
+(`not_a2Frame_of_thmA2Side`, `A2FrameVacuity`), since `box` at `t = X` asks `X + T*₂ ≤ X`. The
+frame that has a model is `A2Frame3` (box `≤ 3X`), read by `a2Rows_of_capfree3_L`.
+The side conditions are the two branches' lists and `thm_a2'_of_rows_L`' own. The six constants
+`Cq₁ … C₁` come from `a2Rows_of_capfree_L`; `Cq₂ … C₂` and `Ccol` from `a2Rows_of_cap_L`; five
+binders are stated at both sets (`A2Frame`, `X₀ ≤ kmin`, the `Cq`-gate, the gates
+`hgP1`/`hgRows`).
 
 ⚠ CONDITIONAL exactly where §3 is: `hStation` (the ball-leg supply over the box, whose
 per-centre price `a2_station_supply_pointwise` prints, T3 cap included) and `hCcc` (the
@@ -1498,8 +1498,8 @@ The flat-ceiling originals below are their instances at `hK`.
 -/
 
 /-! ### `ThmA2Rows` — `a2Rows_of_capfree_gk` -/
-/-- ⟦WIDE CEILING TWIN⟧ (`a2Rows_of_capfree_L_gk_kwide`) —
-`a2Rows_of_capfree_L_gk` with the flat ceiling moved inside the `∀ M`.
+/-- ⟦WIDE CEILING TWIN⟧ (`a2Rows_of_capfree_L_gk_kwide`), no content as stated (the
+`A2Frame` premise is false) — `a2Rows_of_capfree_L_gk` with the ceiling moved inside `∀ M`.
 The widened antecedent is `K ≤ 170000000 * M`; statement otherwise verbatim, the proof the
 original's former one off the `_kwide` upstream (its original is now its instance). -/
 theorem a2Rows_of_capfree_L_gk_kwide (K : ℕ) :
@@ -1615,8 +1615,8 @@ theorem a2Rows_of_capfree_L_gk_kwide (K : ℕ) :
   · exact a2_term3_weigh hRS0 hg3
   · exact a2_term4_weigh hZ0 hg32
 
-/-- ⟦WIDE CEILING TWIN⟧ (`a2Rows_of_cap_L_gk_kwide`) —
-`a2Rows_of_cap_L_gk` with the flat ceiling moved inside the `∀ M`.
+/-- ⟦WIDE CEILING TWIN⟧ (`a2Rows_of_cap_L_gk_kwide`), no content as stated (the
+`A2Frame` premise is false) — `a2Rows_of_cap_L_gk` with the ceiling moved inside `∀ M`.
 The widened antecedent is `K ≤ 170000000 * M`; statement otherwise verbatim, the proof the
 original's former one off the `_kwide` upstream (its original is now its instance). -/
 theorem a2Rows_of_cap_L_gk_kwide (K : ℕ) :
@@ -1746,8 +1746,8 @@ theorem a2Rows_of_cap_L_gk_kwide (K : ℕ) :
 
 /-- ⟦WIDE CEILING TWIN⟧ (`thm_a2'_L_gk_kwide`) —
 `thm_a2'_L_gk` with the flat ceiling moved inside the `∀ M`.
-The widened antecedent is `K ≤ 170000000 * M`; statement otherwise verbatim, the proof the
-original's former one off the `_kwide` upstream (its original is now its instance). -/
+The widened antecedent is `K ≤ 170000000 * M`; statement otherwise verbatim (the original is now
+its instance). No content as stated either (`not_a2Frame_of_thmA2Side`). -/
 theorem thm_a2'_L_gk_kwide (K : ℕ) :
     ∃ Cq₁ cq₁ T₀₁ X₀₁ Cs₁ C₁ Cq₂ cq₂ T₀₂ X₀₂ Cs₂ C₂ Ccol : ℝ,
       0 < Cq₁ ∧ 0 < cq₁ ∧ 3 ≤ T₀₁ ∧ 0 < X₀₁ ∧ 0 < Cs₁ ∧ 0 < C₁ ∧
@@ -2092,7 +2092,7 @@ multiplicative data `g c a b cf`, the scale page, the window ladder, `CapFreeFlo
 `hK` of its `_kwide` twin (above), whose body runs the route: `seam_row_number_capfree` at
 `Tann = 2T` under `calFrameK_doorH1_at_L_gk`, then `a3_weight_gates` and `a2_row_weigh` with
 `level1_term_door_decays_L_gk`. Consumed by `thm_a2'_L_gk` (its cap-free arm);
-`a2Rows_of_capfree_L_gk_kwide` restates it with the ceiling inside the `∀ M`. -/
+`…_kwide` has the ceiling inside the `∀ M`.  No content: the `A2Frame` premise is false. -/
 theorem a2Rows_of_capfree_L_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Cq cq T₀ X₀ Cs C : ℝ, 0 < Cq ∧ 0 < cq ∧ 3 ≤ T₀ ∧ 0 < X₀ ∧ 0 < Cs ∧ 0 < C ∧
       ∀ (g c a b cf : ℕ → ℂ), (∀ p : ℕ, p.Prime → ‖g p‖ ≤ 1) → (∀ n : ℕ, ‖c n‖ ≤ 1) →
@@ -2172,7 +2172,7 @@ instance at `hK` of its `_kwide` twin (above), whose body runs the route: the ba
 witness `v₀` (`a2_row_cap_of_not_capFreeFloor`) closes a `PocketSocket` (`pocketSocket_of_row`), the
 row `seam_row_number_nocap` is read at `t₁ = v₀`, and `a2_row_weigh_cap` carries the ball leg
 (`a2_term3_ball_weigh`). Consumed by `thm_a2'_L_gk` (its capped arm); `a2Rows_of_cap_L_gk_kwide`
-restates it with the ceiling inside the `∀ M`. -/
+restates it with the ceiling inside the `∀ M`.  No content: the `A2Frame` premise is false. -/
 theorem a2Rows_of_cap_L_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Cq cq T₀ X₀ Cs C Ccol : ℝ, 0 < Cq ∧ 0 < cq ∧ 3 ≤ T₀ ∧ 0 < X₀ ∧ 0 < Cs ∧ 0 < C ∧
       ∀ (g c a b cf : ℕ → ℂ), (∀ p : ℕ, p.Prime → ‖g p‖ ≤ 1) → (∀ n : ℕ, ‖c n‖ ≤ 1) →
@@ -2259,8 +2259,8 @@ written out (`8448·C₁'²·e^{−M₀/e} + 1787702400·a2Level1_L M + 188133·
 `304128·ballSupC²` term `+ 6315000/h`). Proof: the instance at `hK` of its `_kwide` twin (above),
 whose body runs the route: `by_cases` on `CapFreeFloor g X`; each arm feeds `thm_a2'_of_rows_L_gk`
 with `a2Rows_of_capfree_L_gk` resp. `a2Rows_of_cap_L_gk`, the row's `EP₂` gate sharpened to the
-ε-graded one. No proof in `Salt/` applies it; `thm_a2'_L_gk_kwide` restates it with the ceiling
-inside the `∀ M`. -/
+ε-graded one. No content as stated, like `thm_a2'_L` (`not_a2Frame_of_thmA2Side`); no proof in
+`Salt/` applies it; `thm_a2'_L_gk_kwide` restates it with the ceiling inside the `∀ M`. -/
 theorem thm_a2'_L_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Cq₁ cq₁ T₀₁ X₀₁ Cs₁ C₁ Cq₂ cq₂ T₀₂ X₀₂ Cs₂ C₂ Ccol : ℝ,
       0 < Cq₁ ∧ 0 < cq₁ ∧ 3 ≤ T₀₁ ∧ 0 < X₀₁ ∧ 0 < Cs₁ ∧ 0 < C₁ ∧

@@ -47,7 +47,7 @@ of the `∃`-prefix:
 §1–§7 walk the seven-link linear flat road, one additive twin per link, each twin's body the
 landed one with `intro A hA hAge` moved to where the landed proof chose `A`:
 
-* §1 `flat_head_uniform`         ← `HloExportFlat.…_hloCap_pinned_flat` (:227)
+* §1 `flat_head_uniform`         ← `HloExportFlat.…_hloCap_pinned_flat` (:221)
 * §2 `flat_socket_uniform`       ← `HloExportMRFlatRoot.m4_exit_socket_split_sq_arc_flatRoot` (:71)
 * §3 `flat_doorL2_uniform`       ← `S16FlatTerminalLinear.m4_doorL2_close_split_sq_…_L`
 * §4 `flat_road_uniform`         ← `S16FlatTerminalLinear.m4_second_road_L2_gk_flatRoot_L`
@@ -80,11 +80,6 @@ the sanctioned device.  Both bodies below are byte-for-byte the flat file's. -/
 /-- `HloExportMRFlatRoot`'s private `flatRootCap_arc`, re-stated. -/
 private lemma uniformCap_arc (d p b c h : ℕ) :
     max (max d (max (max p b) c)) h ≤ max d (max (max (max p h) b) c) := by
-  omega
-
-/-- `HloExportFlat`'s private `flatCap_shuffle`, re-stated. -/
-private lemma uniformCap_shuffle (a b c d e : ℕ) :
-    max a (max (max b (max d e)) c) ≤ max (max a (max b c)) (max d e) := by
   omega
 
 /-- **The `L²` spine contradiction core** (`spine_False_core_xi_sq_uniform`) —
@@ -304,7 +299,7 @@ theorem flat_head_uniform :
     exact hxi H' (le_trans hxiHlo hlo')
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact uniformCap_shuffle _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   intro ρ _hρpos hρ hdoor hfail
   obtain ⟨H, hlo, hhi, _hdvd, hMI⟩ := entropy_decrementFlat Rf
   have hH4 : 4000000 ≤ H := le_trans Rf.hHlo_floor hlo
@@ -1209,7 +1204,7 @@ theorem s16_bandLaneWinL_of_bandL (K : ℕ) {Awin : ℝ} (hAwin : 93.75 ≤ Awin
 /-- **⟦THE PRIZE, `K`-UNIFORM⟧** (`s16_bandLaneWinL_holds_uniform`) — ⟦CAP-RECUT P1⟧ the
 `∀K ∃Awin` → `∃Awin ∀K` swap.  BAND-K-PROBE's finding: `Cband = Cb/E` is minted `K`-FREE and
 `A`-FREE (the band lane reads `K` only through `s13GK`, and the LEVEL2-PROD per-block reprice of
-7/31 removed the `2^{1.05K}` recoil from the mass witness), so the same `Awin ≳ 35439` serves
+7/31 removed the `2^{1.05K}` recoil from the mass witness), so the same `Awin ≳ 35439` (a lower estimate, witness ERRATA W10) serves
 EVERY `K` — in particular the raised lever `KlevF A`.  Body verbatim off
 `m4_hband_at_door_slot_split_graded_L_gk_uniform`; the per-`K` original
 `s16_bandLaneWinL_holds` (below) is now its instance at `K`. -/

@@ -92,7 +92,7 @@ after the window index — the shape a supplier can actually meet, because
 ⟦the (α) base-cap surgery, JYH-granted 2026-07-30⟧ the socket's fourth base antecedent
 `(A : ℝ) ≤ 2·R.x` is carried here verbatim, so `m4_chiSummedFreeRow_of_big` still meets the
 socket byte for byte and every supplier below serves only the BOUNDED base range — which is
-what makes `M4Assembly.DoorFuseFrame`'s decaying upper caps satisfiable at all. -/
+what bounds `DoorFuseFrame`'s decaying `gP1` (its `gRows` fails there over `loglogFloor50`). -/
 def M4ChiSummedFreeRowBig (R : ChowlaRegime) (M : ℕ) (RSbig : ℕ → ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
     (q : ℝ) ≤ arcDen 12 H → ∀ j ≤ Nat.log 2 L, doorRowFloor M ≤ j → ∀ A : ℕ, 0 < A →

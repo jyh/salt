@@ -286,7 +286,7 @@ corollaries the `B₅ = 12` door reads.  The landed `w = 5` forms are untouched.
 
 /-- **W-4a — `door_L1_absorbed` at a free door width.**  At a door pinned
 `q ≤ (loglog X)^w` and a polynomial slot `L₁ = c·q^{−A}`, the cost `log(1/L₁)` is below
-`ε·loglog X` past an explicit gate `G` (law #253).  `LandauL1.lean:240` is the `w = 5`
+`ε·loglog X` past some gate `G > 0` (law #253).  `LandauL1.lean:240` is the `w = 5`
 instance. -/
 theorem door_L1_absorbed_w {c A ε w : ℝ} (hc : 0 < c) (hA : 0 ≤ A) (hw : 0 ≤ w) (hε : 0 < ε) :
     ∃ G : ℝ, 0 < G ∧ ∀ (X : ℝ) (q : ℕ), 1 ≤ q →
@@ -347,7 +347,7 @@ theorem door_L1_debit_absorbed_12 {c A Z ε : ℝ} (hc : 0 < c) (hA : 0 ≤ A) (
 
 /-- **W-4c — the ROUTE-A floor's door shape at a free door width.**
 `LandauL1.lean` (`chi_floor_real_door`) with its in-statement `q ≤ (loglog X)⁵` lifted to
-`q ≤ (loglog X)^w`: past an explicit gate `G` on `loglog X`, the bounded-band branch reads
+`q ≤ (loglog X)^w`: past some gate `G > 0` on `loglog X`, the bounded-band branch reads
 `loglog X − (3/4)·log(1 + log X) − ε·loglog X − CH2` for ANY prescribed `ε > 0` — the whole
 `L₁`/`q`/`diskConst` debit vanishing into `ε`.  Unconditional GIVEN the interface `hL`. -/
 theorem chi_floor_real_door_w {c A ε w : ℝ} (hc : 0 < c) (hc1 : c ≤ 1) (hA : 0 ≤ A)

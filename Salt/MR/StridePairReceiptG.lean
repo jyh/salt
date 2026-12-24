@@ -79,9 +79,8 @@ import Salt.MR.StridePins
 import Salt.MR.RegimeScaleReads
 import Salt.MR.DesignEightArms
 
--- The same three `open private` lines as `StridePairReceipt.lean`'s head — the door-head and the
+-- The same two `open private` lines as `StridePairReceipt.lean`'s head — the door-head and the
 -- road-exit replay are the same bodies and reach the same private names.
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 
@@ -952,7 +951,7 @@ theorem flat_door_head_xceil_h_g (h : ℕ) (hh : 0 < h) (_hh7 : Real.log (h : �
     hcountR, fun _ => hRwid, ?_, ?_⟩
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact flatCapH_shuffle _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   · -- ⟦THE DOOR, HANDED OUT INSTEAD OF SPENT⟧ with the pin and the count beside it
     intro ρ hρpos hρ hdoor
     exact ⟨by rw [hReps, hεdef], ⟨K, hK, hKb, hcountR⟩, ρ, hρpos,
@@ -1299,7 +1298,7 @@ theorem flat_door_head_xceil_h_g14 (h : ℕ) (hh : 0 < h) (_hh14 : Real.log (h :
     hcountR, fun _ => hRwid, ?_, ?_⟩
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact flatCapH_shuffle _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   · -- ⟦THE DOOR, HANDED OUT INSTEAD OF SPENT⟧ with the pin and the count beside it
     intro ρ hρpos hρ hdoor
     exact ⟨by rw [hReps, hεdef], ⟨K, hK, hKb, hcountR⟩, ρ, hρpos,

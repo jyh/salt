@@ -64,8 +64,8 @@ set_option maxHeartbeats 800000 in
 compiled.  DEAD (`min (opZ N·pieceN k'+1) (N/2+1) ≤ 2^i`): the carrier vanishes
 (`gold_box_price_vanish`), `Price = 0`.  LIVE-HIGH (the wide window `D·L^18 ≤ √(X·M)` holds):
 `gold_box_hprice_op` at level `D` (with `hDge`/`hDsetD` supplied), `Price = boxPriceKerr`.  LIVE-LOW
-(wide fails): `gold_box_price_tail`, `Price = boxPriceKerr + goldBtail ≥ goldBtail`.  `Kc := max Kc₀
-1 ≥ 1` (the `gold_box_hprice_op` constant). -/
+(wide fails): `gold_box_price_tail`, `Price = boxPriceKerr + goldBtail ≥ goldBtail`.  Some `Kc ≥ 1`
+(proof: the `gold_box_hprice_op` constant). -/
 theorem gold_box_hprice_at : ∃ (Kc : ℝ) (x₁ : ℕ), 1 ≤ Kc ∧
     ∀ (N : ℕ), x₁ ≤ N → ∀ (ε₀ : ℝ) (j k' k i K Q a D Ps Dlev : ℕ) (QR : ℝ),
       Nat.Coprime Q Ps → Nat.Coprime Q (N - a) → Nat.Coprime Ps N → 1 ≤ Q →

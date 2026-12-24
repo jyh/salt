@@ -885,9 +885,9 @@ keeps the road's own `g R.Hhi R.ω ≤ R.x` conjunct — which is what §6 needs
 ⟦WHAT IS CARRIED⟧ `S15Sel` (§4) and `S13BandGate` (`S13BandBase.lean:474`) — nine plus five
 explicit inequalities — and `S15CrossingBound`.  Nothing else.
 
-**⟦SUPERSEDED⟧** Superseded by `logChowla2_conditional_graded`. Here `C'` is chosen after `M` and
-stands in the antecedent, and the supply that meets that antecedent at every `C'` is empty
-(`S15Supply_empty`). -/
+**⟦VACUOUS⟧** No `M` meets `S15Sel` at this regime (`s15Sel_doorRho_empty`), here or in the graded
+twin; §9's `logChowla2_conditional_sharp` asks for `S15Sel'` in its place, which is met at
+constants `1` (`s15Sel'_witness_reg`).  The supply over every `C'` is empty (`S15Supply_empty`). -/
 theorem logChowla2_conditional :
     ∃ (ε : ℚ) (Cg K δ₀ Ct : ℝ) (x₀ Hcap : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < K ∧ 0 < δ₀ ∧ 0 < Ct ∧
@@ -1041,12 +1041,12 @@ theorem logChowla2_witnessed_scale_conditional :
 /-! ## §7 — THE INHABITATION CERTIFICATE, GIVEN `S15Sel`
 
 At the compose's own `(R, M)` the socket family is NONEMPTY if `S15Sel` holds there. No `M` meets
-`S15Sel` at such a regime (`s15Sel_doorRho_empty`); §9's `S15Sel'` is met (`s15Sel'_witness_reg`).
+`S15Sel` at such a regime (`s15Sel_doorRho_empty`); §9's `S15Sel'` is met at constants `1`.
 The tuple is `H = L = H₊`, `q = 1`, `j = doorRowFloor M`, `A = 2·x`, `s = 0`, and the ONE side
 condition `2^{doorRowFloor M} ≤ H₊` is FORCED by `S15Sel.half` (the window gate), through
 `s14_window_floor_of_winFit`. -/
 
-/-- **⟦THE SOCKET FAMILY IS INHABITED AT THE COMPOSED TUPLE⟧** (`s15_socketBase_inhabited`). -/
+/-- The composed tuple is a socket base, GIVEN `S15Sel`: empty here (`s15Sel_empty_of_floor`). -/
 theorem s15_socketBase_inhabited {Cg δ₀ Ct ρ : ℝ} {x₀ : ℕ} {R : ChowlaRegime} {M : ℕ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1)
     (hsel : S15Sel Cg δ₀ Ct ρ x₀ R M) :
@@ -1113,8 +1113,8 @@ others:
   the twin delivers it — and so is the `∃ C' : ℝ, 0 < C' ∧ …` wrapper it was stated in;
 * the top block gains `Mfl : ℕ` (`1 ≤ Mfl`) and the `M`-quantifier gains `Mfl ≤ M`.
 
-⟦WHAT IS CARRIED⟧ `S15Sel` (§4), `S15CrossingBound` (§4), and the `M`-floor `Mfl ≤ M`.
-Nothing else. -/
+**⟦VACUOUS⟧** It carries `S15Sel`, `S15CrossingBound` (§4) and `Mfl ≤ M`, and no `M` meets `S15Sel`
+at this regime (`s15Sel_doorRho_empty`); `logChowla2_conditional_sharp` (§9) replaces it. -/
 theorem logChowla2_conditional_graded :
     ∃ (ε : ℚ) (Cg K δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < K ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧
@@ -1977,8 +1977,8 @@ set_option maxHeartbeats 1000000 in
 -- the instantiated prefix.
 /-- `logChowla2_conditional (:891)` at the lever.
 
-**⟦SUPERSEDED⟧** Superseded by `logChowla2_conditional_graded_gk`; the supply that meets its
-antecedent at every `C'` is empty (`S15Supply_gk_empty`). -/
+**⟦VACUOUS⟧** No `M` meets `S15Sel_gk` at this regime (`s15Sel_gk_doorRho_empty`), and the supply
+over every `C'` is empty too (`S15Supply_gk_empty`). -/
 theorem logChowla2_conditional_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧
@@ -2095,7 +2095,7 @@ theorem logChowla2_witnessed_scale_conditional_gk (K : ℕ) (hK : K ≤ 17000000
   obtain ⟨C', hC'pos, hfin⟩ := hM M hsel
   exact ⟨R, hReps, by omega, hRg, hfin (hgate C' hC'pos) hcap⟩
 
-/-- `s15_socketBase_inhabited (:1050)` at the lever. -/
+/-- `s15_socketBase_inhabited (:1050)` at the lever; empty too (`s15Sel_gk_empty_of_floor`). -/
 theorem s15_socketBase_inhabited_gk (K : ℕ) {Cg δ₀ Ct ρ : ℝ} {x₀ : ℕ} {R : ChowlaRegime} {M : ℕ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1)
     (hsel : S15Sel_gk K Cg δ₀ Ct ρ x₀ R M) :
@@ -2132,7 +2132,7 @@ theorem s15_compose_nonvacuous_gk (K : ℕ) (hK : K ≤ 170000000) :
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §5: the twin's residue re-elaborates against the instantiated prefix.
-/-- `logChowla2_conditional_graded (:1118)` at the lever. -/
+/-- `logChowla2_conditional_graded (:1118)` at the lever; VACUOUS (`s15Sel_gk_doorRho_empty`). -/
 theorem logChowla2_conditional_graded_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧
@@ -2615,7 +2615,7 @@ theorem logChowla2_conditional_sharp2_atK_gk (K : ℕ) (hK : K ≤ 170000000) :
     harith
 
 /-- **⟦THE PIN, SHARP2⟧** (`logChowla2_conditional_sharp2_gk`) — the re-cut compose at the
-lever with `K` MOVED INTO THE ∃-PREFIX and instantiated at the working value `K = 500000`
+lever with `K` MOVED INTO THE ∃-PREFIX, without a value; the proof takes `K = 500000`
 (which clears `DoorFrame`'s `A_gate_logK` side condition `K ≤ 1.7·10⁸` by ~340×, discharged
 here by `norm_num`).  The ℝ-valued constant the landed statement calls `K` is written `Kc` so
 the lever's binder is unshadowed. -/

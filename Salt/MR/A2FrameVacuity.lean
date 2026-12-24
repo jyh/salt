@@ -20,8 +20,8 @@ scale (`Tstar2_pos` for `Mt j ≥ 1`; at `Mt j = 0` the rpow conventions give `T
 frame has no inhabitant once `0 ≤ X` and the block window is nonempty
 (`not_a2Frame_of_nonneg`).
 
-The window is nonempty under the side conditions that `thm_a2'`, `thm_a2'_gk`, `thm_a2'_L`,
-`thm_a2'_L_gk` and `thm_a2'_L_gk_kwide` state beside their `A2Frame` premises
+The window is nonempty under the side conditions that `thm_a2'` and its four twins, and the ten
+rows `a2Rows_of_capfree`, `a2Rows_of_cap` and their twins, state beside their `A2Frame` premises
 (`exp 1 ≤ X`, `2 ≤ H₈₃ X θ₂₉₃`, `P₈₃ X θ₂₉₃ ≤ P`, `P ≤ Q`), so under them that premise is false
 (`not_a2Frame_of_thmA2Side`); `not_a2Frame_w474` reads it at the `DoorRowCarried` point, at
 every `h`.
@@ -73,8 +73,8 @@ theorem ramI_nonempty_of_le {H : ℝ} {P Q : ℕ} (hH : 0 ≤ H) (hP : 0 < (P : 
   refine Finset.mem_Icc.mpr ⟨le_rfl, Nat.floor_mono ?_⟩
   exact mul_le_mul_of_nonneg_left (Real.log_le_log hP (by exact_mod_cast hPQ)) hH
 
-/-- `A2Frame` is false under the side conditions `thm_a2'` and its four siblings state beside
-their `A2Frame` premises: `exp 1 ≤ X`, `2 ≤ H₈₃ X θ₂₉₃`, `P₈₃ X θ₂₉₃ ≤ P` and `P ≤ Q`. -/
+/-- `A2Frame` is false under the side conditions that `thm_a2'`, its four siblings and the ten
+rows `a2Rows_of_*` state: `exp 1 ≤ X`, `2 ≤ H₈₃ X θ₂₉₃`, `P₈₃ X θ₂₉₃ ≤ P` and `P ≤ Q`. -/
 theorem not_a2Frame_of_thmA2Side {g cf a : ℕ → ℂ} {N Xd P Q A G M Jb : ℕ} {Ms Mt kk : ℕ → ℕ}
     {H1 X h δ' VJ L η Cb Rrad EP2 cq T₀ : ℝ} (hX : Real.exp 1 ≤ X)
     (hH : 2 ≤ H83 X theta293) (hP : P83 X theta293 ≤ (P : ℝ)) (hPQ : P ≤ Q) :

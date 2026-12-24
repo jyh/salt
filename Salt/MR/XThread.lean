@@ -55,10 +55,10 @@ The `ρ`-cost is bounded once and for all by the register's own constants
 hypothesis and the ceiling conjunct; no landed declaration is touched.
 -/
 
--- The head twin's core and the two cap-shuffle helpers are `private` in `S16Uniform`; they are
+-- The head twin's core and `uniformCap_arc` are `private` in `S16Uniform`; they are
 -- reached by `open private` (Batteries), the corpus's sanctioned device (`S16Compose` §1 does
 -- the same) — no landed file gains a declaration.
-open private spine_False_core_xi_sq_uniform uniformCap_arc uniformCap_shuffle from
+open private spine_False_core_xi_sq_uniform uniformCap_arc from
   Salt.MR.S16Uniform
 
 noncomputable section
@@ -603,7 +603,7 @@ theorem flat_head_uniform_xceil :
     exact hxi H' (le_trans hxiHlo hlo')
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact uniformCap_shuffle _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   intro ρ _hρpos hρ hdoor hfail
   obtain ⟨H, hlo, hhi, _hdvd, hMI⟩ := entropy_decrementFlat Rf
   have hH4 : 4000000 ≤ H := le_trans Rf.hHlo_floor hlo

@@ -121,7 +121,7 @@ lemma expexp_le_two_X {X : ℝ} (hX : Real.exp 1 ≤ X) :
 /-- `logloglog(2X+16) ≥ 0` for `X ≥ e`: `2X+16 ≥ e^e`, so `loglog(2X+16) ≥ 1`,
 so `logloglog(2X+16) ≥ 0`.  Needed so the frozen `−5·logloglog(2X+16)` term
 (and its `(5/2)→5` halving slack) is a genuine downward correction. -/
-private lemma logloglog_two_X_nonneg {X : ℝ} (hX : Real.exp 1 ≤ X) :
+lemma logloglog_two_X_nonneg {X : ℝ} (hX : Real.exp 1 ≤ X) :
     0 ≤ Real.log (Real.log (Real.log (2 * X + 16))) := by
   have hXpos : 0 < X := lt_of_lt_of_le (Real.exp_pos 1) hX
   have hlogpos : 0 < Real.log (2 * X + 16) := Real.log_pos (by linarith)

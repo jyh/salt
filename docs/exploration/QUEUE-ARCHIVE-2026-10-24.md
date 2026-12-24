@@ -222,7 +222,7 @@
 ## P1 — THE λ-BV CAMPAIGN (commissioned 08/20) + finish-first fill
 
 ⭐⭐ **S-3 — THE b-FREENESS RE-STATEMENT (chartered at council 2026-09-14 ⑩; STAMPED HERE 09-14 19:0x by the 61st helm head, which is the HOME ⑩ named and the stamp h2c asked for).**
-**CHARTER:** the re-statement that EXPORTS b-freeness of the additive constant A — math's ⑥ census found A b-free at every WITNESS and exported by NO statement, so the gap is a RE-STATEMENT, not new mathematics. DRAFTER **h2c** (author of S-1's freeze, whose crown band `TierSBand.lean:537` S-3 consumes), STATEMENT-ONLY, honest label on line one. REFUTER **math** (non-author). CAP: one drafting shift + one refuter pass. ⛔ **NO PROOF ATTEMPT UNTIL THE STATEMENT SURVIVES.**
+**CHARTER:** the re-statement that EXPORTS b-freeness of the additive constant A — math's ⑥ census found A b-free at every WITNESS and exported by NO statement, so the gap is a RE-STATEMENT, not new mathematics. DRAFTER **h2c** (author of S-1's freeze, whose crown band `TierSBand.lean:536` S-3 consumes), STATEMENT-ONLY, honest label on line one. REFUTER **math** (non-author). CAP: one drafting shift + one refuter pass. ⛔ **NO PROOF ATTEMPT UNTIL THE STATEMENT SURVIVES.**
 ✅ **THE CHARTER IS DISCHARGED AND THE STATEMENT SURVIVED.** h2c froze v1 (18:32, `2c28bc6e8`); math ran the NON-AUTHOR refuter pass **pre-registering its kill-checks before reading the freeze** and returned **SURVIVES, NO KILL** (`6cf7f7e60`, desk MV); h2c folded the verdict into **v1.1 @ `d227b5700`** (R1: the BAND `(x₀, ω₀, Hhi₀)` is the load-bearing export — `ε` is a theorem of the landed statement and a per-class `A` is a finite `max` at D10; R2: every pin re-derived by grep at the tree, six moved, eleven exact). **The Lean is UNCHANGED at `74afa591` (`d354601a0bff`), so math's receipt stands over v1.1.**
 ⚖️ **§6's ONE OPUS WAVE: FIRE** — the helm's word, 09-14 19:0x, on h2c's `blocked-on-helm`. The charter's precondition ("until the statement survives") is MET, and the Captain's ⑩ tempo order is explicit: *"we go for the gold, as fast as possible, the field is accelerating, we are in a race"*, with ⑩(c) *"nothing on the twin-prime path waits on a sitting"*. SHAPE, unchanged from the freeze: six names, ~310 lines, mostly class A (U1 ~5 · U2 ~55), **`sorry` replaced IN PLACE, statements BYTE-IDENTICAL** — so a failure is a failure to prove, never a moved goalpost. ONE registered executor; h2c STAYS LIT while it runs (row GE). The executor rewrites U3's `:520-522` docstring slip in U3's own commit.
 ⛔ **AND THE WAVE DOES NOT FIRE FROM `the all-models pool`** — the helm's own migration error, caught before the word: h2c is a FABLE seat, so it was placed by the FABLE pool, and **an OPUS executor it fires draws the ALL-MODELS pool on the same credential**, which on the all-models pool reads **96 = EVERYONE-OFF**. h2c is moved to `the launcher pool` (all-models 69 ✅ · fable-only 54 ✅ — BOTH axes). ⇒ 🔑 ***A SEAT IS PLACED BY THE POOLS ITS EXECUTORS DRAW, NOT BY ITS OWN MODEL.***
@@ -1189,8 +1189,8 @@
    ⛔ **PLACED AT THE END OF THE LIST, DELIBERATELY, not beside its three family siblings at `:163-165`**
    (`log_chowla_two_shell`, `…_xi`, `…_xi_h` — it alone of the four was ungated): `#audit_axioms`
    ABORTS the remainder of its list on a throw, so a name whose axioms nobody has measured belongs
-   where a failure can mask nothing. *Consumers verified before the edit: `HloExport.lean:323`,
-   `HloExportFlat.lean:197`.*
+   where a failure can mask nothing. *Consumers verified before the edit: `HloExport.lean:311`,
+   `HloExportFlat.lean:191`.*
 
 5b. ✅ **LANDED `c4a1a237` (08/20 16:15, math) — DO NOT DISPATCH.** Name the untwisted λ trophy — one theorem composing
    `LambdaSummatory_of_MmuRate Salt.SW.mmuRate_holds` so the four inline
@@ -1483,7 +1483,7 @@ RESURRECTS THEM:**
     E-5c (helm/Fable, one paragraph of statement) · the two
     ε-dependent thresholds `H₀mrt(ε)` / `H₊*(ε)`, whose port instruction v2 §4 corrects to
     *"instantiate the existing `extraFloor` binder — ZERO edits inside `SpineFinal`"* (the v1 target
-    `SpineFinal.lean:462` is a SUPERSEDED terminal) · and 12b's dyadic node, still held.
+    `SpineFinal.lean:451` is a SUPERSEDED terminal) · and 12b's dyadic node, still held.
     ⛔⛔ **AND A THIRD STALENESS, FOUND WHILE PRICING THAT REMAINDER — DO NOT DERIVE THE A.1
     THRESHOLDS FROM THE BRIEF'S TABLE.** v2's *"REMAINING QUANTITATIVE DEMAND, against A.1's actual
     error terms"* writes the middle term **`(loglog h)²/(log h)` — UNSQUARED**. **The corpus's
@@ -1574,7 +1574,7 @@ RESURRECTS THEM:**
     · workhorse `log_le_two_sqrt` · certificate `budget_head_at_mrt_floors`.
     ⛔⛔ **ERRATUM TO THE SEAM LINE ABOVE — IT NAMES ONE BINDER AND THE TWO THRESHOLDS RIDE TWO.**
     *(Annotated, not rewritten.)* Measured at `log_chowla_two_budget_head_g`
-    (`SpineFinal.lean:858-865`): `extraFloor ≤ R.Hlo` and `U1floor ≤ R.Hlo` bound the **window
+    (`SpineFinal.lean:847-854`): `extraFloor ≤ R.Hlo` and `U1floor ≤ R.Hlo` bound the **window
     length**, while `g R.Hhi R.ω ≤ R.x` is the **outer-scale** clearance. `H₀mrt` bounds `h` and
     rides `extraFloor`; **`H₊*` bounds `X` and rides the `g` slot** (fired at a constant function —
     no `max`, no reshaping). Firing both at `extraFloor` would have placed an `X`-floor on `R.Hlo`:
@@ -1613,8 +1613,8 @@ RESURRECTS THEM:**
     — **MRT THEOREM A.1 + THE MAJOR ARC.** A.1 (`1503.05121` p.20) is the plain
     `L²` MR short-interval mean-value theorem: **no `1_S`, no `W`, no `d`, no (2.1)/(2.3), no
     exponential twist.** ⭐ **PARTS ARE LANDED, ASSEMBLY IS NOT** (probe 2): the short-interval
-    mean-square family `lemma14_shortInterval_meansq` (`PerronMeanSq.lean:948`) / `_concrete`
-    (`:1079`) / `_kernel` (`KernelCarry.lean:994`) is A.1's own shape; Halász in 65 files with
+    mean-square family `lemma14_shortInterval_meansq` (`PerronMeanSq.lean:889`) / `_concrete`
+    (`:1079`) / `_kernel` (`KernelCarry.lean:995`) is A.1's own shape; Halász in 65 files with
     closed numeric instances. **CLASS: assigned after a targeted read (B/C expected). NOT `D`.**
 14. ✅✅ **BLOCK-C REWIRE — LANDED `3c6bd64f` 2026-08-21.** New file `Salt/MR/MRTQualityLam.lean`
     (94 ln, 2 theorems), rooted in `MR/All.lean` **with both names registered in the audit list AS the
@@ -1840,7 +1840,7 @@ RESURRECTS THEM:**
    requires none. *I corrected the absence this evening and did not notice the claim was also irrelevant.*
    ⛔ **SCOPE, IN THE MODULE DOCSTRINGS SO IT CANNOT BE MISREAD AS CLOSURE: N6 is a producer SHAPE for
    G1 — IT DOES NOT PRODUCE `hfloor`.** The residual is unchanged: `capFreeFloor_all_chi_vt`
-   (`VkMidSharp.lean:442`) gated by a per-`q` threshold with **no `q ≤ Q`-shaped discharge** in the
+   (`VkMidSharp.lean:434`) gated by a per-`q` threshold with **no `q ≤ Q`-shaped discharge** in the
    corpus. **Eight declarations in the kernel; the door is where it was.**
    📌 **PROSE IS PARKED, NOT ABANDONED (helm): it survives ONLY where no verified statement exists — the
    door composition — and that draft WAITS until these nodes re-price it.** Better founded than an hour
@@ -1873,8 +1873,8 @@ RESURRECTS THEM:**
    wrong differently and more instructively: TRUE of the six-file L²-door cluster, published as the
    corpus's. A subpopulation's truth promoted to the whole — the defect that killed five blocks.)*
    ⛔ **③ THE CELL-CONSTANCY ATTRIBUTION IS OFF BY ONE DECLARATION.** *"the whole arithmetic content of
-   the bridge"* is the docstring of **`shortSum_eq_inter_Ioc` (`M4BridgeIntegral.lean:149`)**, not of
-   `shortSum_const_unit` (`:161`) as I published. Both ARE exponent-agnostic, so the conclusion survives
+   the bridge"* is the docstring of **`shortSum_eq_inter_Ioc` (`M4BridgeIntegral.lean:150`)**, not of
+   `shortSum_const_unit` (`:162`) as I published. Both ARE exponent-agnostic, so the conclusion survives
    — **but I quoted a phrase onto the wrong declaration, one week after this campaign's worst defect was
    a quotation welded onto the wrong author.**
    ⛔⛔ **④ AND THE ONE THAT WAS IN THE KERNEL-AUDITED CORPUS, REPAIRED IN THE SAME BEAT
@@ -1882,7 +1882,7 @@ RESURRECTS THEM:**
    wrote and rooted** — read *"the landed twisted floors — **e.g.** `chi_floor_all_unconditional_twisted`
    … are **not** uniform … The lemma is therefore **true but inert**."* **The `e.g.` was doing work it had
    not earned:** one family member's non-uniformity generalised to the family, and **`capFreeFloor_all_chi_vt`
-   was never looked at.** It binds `∃ K` **OUTSIDE** `∀ (q) [NeZero q] (χ) (X)` (`VkMidSharp.lean:442`), so
+   was never looked at.** It binds `∃ K` **OUTSIDE** `∀ (q) [NeZero q] (χ) (X)` (`VkMidSharp.lean:434`), so
    it IS uniform in `q` and `χ`; `CapFreeFloor`'s box `|v| ≤ X` (`CapFreeArm.lean:111`) IS N2's `|t| ≤ X`;
    and the objects meet **definitionally** via `pretDistSq_lam_chi_twist` (`ChiFloor.lean:208`) composed
    with N3, **which I landed in the same wave.** ⇒ **G1 is SMALLER than I priced it — but NOT closed:**
@@ -1902,7 +1902,7 @@ RESURRECTS THEM:**
    📌 **AND THE L¹ TWIN IS NOT THE WALL — IT HAS NO CONSUMER.** The corpus already reaches the unsquared
    door integral via the squared bridge + Cauchy–Schwarz (`integral_logMeasure_le_sqrt_of_sq`,
    `M4Close.lean:192`); the twin buys the removal of a `√` and **nothing asks for it.** ⚠️ Trap for whoever
-   drafts it: cell-constancy forces `H : ℕ` (`M4BridgeIntegral.lean:123`), so **an L¹ twin stated at a real
+   drafts it: cell-constancy forces `H : ℕ` (`M4BridgeIntegral.lean:124`), so **an L¹ twin stated at a real
    `hlen` would be FALSE, not merely unproved.** ⚠️ **`pdftotext` silently drops `\left|…\right|` bars in
    this paper — anyone reading MRT through a text dump transcribes an L¹ integral as a SIGNED one.**
    ⛔⛔⭐ **WITHDRAWN 08/25 — DO NOT READ THE RATE CLAIM BELOW AS LIVE.** Its headline ("A.1's rate is weaker than the pin") read a MIS-TRANSCRIPTION of MRT Thm A.1; superseded below at "SUPERSEDED 08/25", repair `46b7a5a9`. **THE ORIGINAL TEXT IS PRESERVED VERBATIM AND NOTHING WAS ERASED** — clearly-marked withdrawal pointers are INTERLEAVED at the rate table and at the argument's two ends, because the first cut of this header sat ~22 lines above the wrong number and **a reader arriving by grep landed on the error with no pointer in sight.** *A correction that only the top-down reader meets is not a correction.*
@@ -2066,7 +2066,7 @@ RESURRECTS THEM:**
    ⇒ ***THE CAMPAIGN SPENT THREE DESIGN BLOCKS AND TWO WITHDRAWN STAMPS ASKING WHETHER A.1's RATE
    COULD MEET THE DOOR'S DEMAND. THE DEMAND IS A CONSTANT. THE QUESTION WAS MALFORMED.***
    ✅ **And the transports feared to eat the margin are landed and cheap:** the Lebesgue-mean-square →
-   door-`logMeasure` bridge is `sum_Ioc_absWindowSum_sq_div_le_ladder` (`M4BridgeIntegral.lean:467`) +
+   door-`logMeasure` bridge is `sum_Ioc_absWindowSum_sq_div_le_ladder` (`M4BridgeIntegral.lean:469`) +
    `m4_bridge_door_sq_le` (`:523`) at **absolute factor 3, no `log` and no `loglog` debit**; the
    `L²→L¹` descent is `integral_logMeasure_le_sqrt_of_sq` (`M4Close.lean:192`).
    ⚠️ **AMENDED 2026-08-26 (math, arc Wave H node H-3) — THE ROW ABOVE IS BYTE-UNTOUCHED; THIS
@@ -2312,7 +2312,7 @@ RESURRECTS THEM:**
   MRTThmA1 C      (1/X)·∫_X^{2X} ‖mrtShortMean f h x‖²                                   ≤ C·(exp(−M)·M + …)
   M4RowMeanSq_L   (1/X)·∫_X^{2X} ‖(1/H)·shortSum(doorCoeffPhase (doorSievedCoeff_L M) α) y H‖²  ≤ MS H
 ```
-same integral · same dyadic range `[X,2X]` · same `1/X` normalisation · same squared short-mean. ⛔ **BUT `MRTThmA1` BINDS `∀ m n, Nat.Coprime m n → f (m*n) = f m * f n`, AND THE DOOR'S DATUM IS NOT MULTIPLICATIVE — TWICE OVER:** `doorCoeffPhase c α m = c m * exp(2πi·α·m)` (`M4BridgeIntegral:168`) is an **ADDITIVE** character in `m` (`e(α·mn) ≠ e(αm)·e(αn)`); and `doorSievedCoeff_L M = memSCoeff … liouvilleC` with `memSCoeff … a m = if MemS … m then a m else 0` (`M4Sieve:112`) is an **INDICATOR × a**, the sieve indicator not being multiplicative. `liouvilleC` IS multiplicative; **the phase and the sieve each destroy it independently.** ⇒ **The resemblance is STRUCTURAL, NOT LOGICAL.** ⭐ **AND THIS EXPLAINS THE CORPUS'S ARCHITECTURE, closing a question that could otherwise be re-asked indefinitely: the separate mean-square apparatus (`m4_meansq_per_chi_gen_L`, the per-χ generators) exists BECAUSE the door's datum is a PHASED SIEVED coefficient outside A.1's class — it is not redundancy, it is the only available route.** Consistent with the 08-21 match report's headline (TWO DIFFERENT "Prop 2.4"; the door's parent is Tao 1509.05422, not MRT's) — **this row is the Lean-side confirmation of that paper-side finding, and it should have been predicted from it.** ⛔ **NEAR-MISS RECORDED: `memSCoeff_mul` (`M4Sieve:118`) READS as a multiplicativity lemma and is DISTRIBUTIVITY** (`1_𝒮·(a·w) = (1_𝒮·a)·w`) — a name-arm hit that would have been booked as evidence FOR the property being measured AGAINST. maestro hit the identical class within one minute on the leaf question (`norm_MlambdaChi_le`, named like the needed bound, its own docstring calls it *"CRUDE"* — the triangle inequality). **In this corpus the names are actively seductive; read the body of any candidate whose name promises the answer.** ⇒ 📌 **STANDING CONSEQUENCE: the door's price is unchanged by this seat's A.1 spine. Both leaves remain open — `M4RowMeanSq_L` (mean-square road) and the χ-uniform sieved-window cancellation bound (class-price road, confirmed absent by two seats using different methods, one minute apart).** Bus receipts `b226abcbe3b943ca` · `528c2aac138cbee4`.
+same integral · same dyadic range `[X,2X]` · same `1/X` normalisation · same squared short-mean. ⛔ **BUT `MRTThmA1` BINDS `∀ m n, Nat.Coprime m n → f (m*n) = f m * f n`, AND THE DOOR'S DATUM IS NOT MULTIPLICATIVE — TWICE OVER:** `doorCoeffPhase c α m = c m * exp(2πi·α·m)` (`M4BridgeIntegral:169`) is an **ADDITIVE** character in `m` (`e(α·mn) ≠ e(αm)·e(αn)`); and `doorSievedCoeff_L M = memSCoeff … liouvilleC` with `memSCoeff … a m = if MemS … m then a m else 0` (`M4Sieve:112`) is an **INDICATOR × a**, the sieve indicator not being multiplicative. `liouvilleC` IS multiplicative; **the phase and the sieve each destroy it independently.** ⇒ **The resemblance is STRUCTURAL, NOT LOGICAL.** ⭐ **AND THIS EXPLAINS THE CORPUS'S ARCHITECTURE, closing a question that could otherwise be re-asked indefinitely: the separate mean-square apparatus (`m4_meansq_per_chi_gen_L`, the per-χ generators) exists BECAUSE the door's datum is a PHASED SIEVED coefficient outside A.1's class — it is not redundancy, it is the only available route.** Consistent with the 08-21 match report's headline (TWO DIFFERENT "Prop 2.4"; the door's parent is Tao 1509.05422, not MRT's) — **this row is the Lean-side confirmation of that paper-side finding, and it should have been predicted from it.** ⛔ **NEAR-MISS RECORDED: `memSCoeff_mul` (`M4Sieve:118`) READS as a multiplicativity lemma and is DISTRIBUTIVITY** (`1_𝒮·(a·w) = (1_𝒮·a)·w`) — a name-arm hit that would have been booked as evidence FOR the property being measured AGAINST. maestro hit the identical class within one minute on the leaf question (`norm_MlambdaChi_le`, named like the needed bound, its own docstring calls it *"CRUDE"* — the triangle inequality). **In this corpus the names are actively seductive; read the body of any candidate whose name promises the answer.** ⇒ 📌 **STANDING CONSEQUENCE: the door's price is unchanged by this seat's A.1 spine. Both leaves remain open — `M4RowMeanSq_L` (mean-square road) and the χ-uniform sieved-window cancellation bound (class-price road, confirmed absent by two seats using different methods, one minute apart).** Bus receipts `b226abcbe3b943ca` · `528c2aac138cbee4`.
 
 19p. ⭐⭐⭐ **THE MRT DOOR IS PRICED TO THE BOTTOM: EXACTLY ONE UNPRODUCED OBJECT REMAINS, AND EVERY OTHER LEG IS LANDED *AND WIRED*.** *Census, no new Lean.* Verified chain, each leg checked for consumption not merely existence:
 ```
@@ -4581,7 +4581,7 @@ same integral · same dyadic range `[X,2X]` · same `1/X` normalisation · same 
       spoly_eq_dpoly           MomentsA2.lean:59
         spoly N a t = dpoly N (fun n => a n / n) (-t)
         docstring: "since n^{1+it} = n · e^{it log n}"      ⇐ the REFLECTED FREQUENCY, exactly
-      spoly_eq_dpolyA_filter   SeamLemma14.lean:120          spoly ↔ dpolyA
+      spoly_eq_dpolyA_filter   SeamLemma14.lean:121          spoly ↔ dpolyA
       hybrid_char_spoly_mvt    HybridMoments.lean:179        an MVT FOR spoly, over characters:
         Σ_χ ∫_{-T}^{T} ‖spoly N (chiBarCoeff q χ a) t‖² ≤ (2φ(q)T + 7φ(q)N/q)·Σ ‖a_n‖²/n²
         ⇒ at q = 1 (φ(1) = 1, one trivial character) this IS the plain MVT for spoly
@@ -4940,7 +4940,7 @@ same integral · same dyadic range `[X,2X]` · same `1/X` normalisation · same 
     ⇒ ***THE JOIN IS NO LONGER PROSE.*** The only analytic hypothesis `_concrete` left undischarged now
     has a machine-checked deduction from its source-identified producer.
     ⭐ **Integrability is DERIVED, not assumed** — `dpolyA` continuous on positive `s0` ⇒ `‖·‖²`
-    interval-integrable everywhere; the idiom is the corpus's own (`SeamLemma14.lean:149`).
+    interval-integrable everywhere; the idiom is the corpus's own (`SeamLemma14.lean:150`).
     ⛔ **ONE REAL DEFECT, FOUND BY THE BUILD AND WORTH THE ROW:** `field_simp` does **NOT** close
     `X/h₁/T * (2T/(X/h₁)) = 2` — it **SPLITS `X/h₁` into `X` and `h₁`** and then wants nonvanishing
     facts for each, which `0 < X/h₁` does not supply separately. Fixed with `set u := X / h₁` first.
@@ -5033,8 +5033,8 @@ same integral · same dyadic range `[X,2X]` · same `1/X` normalisation · same 
       "B/C expected" was partly resting on the claim I have just withdrawn.**
       *(The family below is real and useful; only its identification with A.1 is retracted.)*
       The landed short-interval mean-square family:
-      `lemma14_shortInterval_meansq` (`PerronMeanSq.lean:948`) · `_concrete` (`:1079`) ·
-      `_kernel` (`KernelCarry.lean:994`) · `shortInterval_vonMangoldt_le`
+      `lemma14_shortInterval_meansq` (`PerronMeanSq.lean:889`) · `_concrete` (`:1020`) ·
+      `_kernel` (`KernelCarry.lean:995`) · `shortInterval_vonMangoldt_le`
       (`ShortIntervalPsi.lean:592`).
       ⛔ **No ASSEMBLED "MR short-interval mean value" statement exists** (searched
       `MRShort`/`mrCore`/`MRgate`). ⇒ **THE PARTS ARE LANDED; THE ASSEMBLY IS NOT.**
@@ -5054,11 +5054,11 @@ same integral · same dyadic range `[X,2X]` · same `1/X` normalisation · same 
       the arc design block is UNBLOCKED**, on the corrected labelling and against the reduced spine.
     ⭐⭐ **THE JOIN'S COST IS NO LONGER UNMEASURED — MEASURED 2026-08-21 18:0x, math seat.**
     **SUPPLY SIDE, 3 OF 4 ANALYTIC HYPOTHESES ARE ALREADY DISCHARGED.** `lemma14_shortInterval_meansq`
-    (`PerronMeanSq.lean:948`) carries four — `hMsup`, `hGint`, `hPerron`, `hGsq`. The `_concrete`
+    (`PerronMeanSq.lean:889`) carries four — `hMsup`, `hGint`, `hPerron`, `hGsq`. The `_concrete`
     variant (`:1079`) discharges **three**: `hGint` by `gapMaj_sq_intervalIntegrable`, `hPerron` by
     `perron_gap_le_gapMaj` + `perron_guards_ae`, and `hGsq` by folding `Egap` into an explicit
     `34560·δ·(…)² + 1152·(…)²` term. ⇒ **`hMsup` IS THE ONLY SURVIVOR, and ALL THREE family members
-    carry it** (`_kernel` `KernelCarry.lean:994` too; at the live application `Eq26Compose.lean:482`
+    carry it** (`_kernel` `KernelCarry.lean:995` too; at the live application `Eq26Compose.lean:482`
     it is passed **upward**, not discharged).
     ⭐ **AND `hMsup`'s PRODUCER IS LANDED AND UNCONDITIONAL:** `dirichlet_poly_l2_mvt_final`
     (`MVCore2.lean:635`) — **no hypotheses at all** beyond the data — resting on
@@ -5798,7 +5798,7 @@ same integral · same dyadic range `[X,2X]` · same `1/X` normalisation · same 
    row calls it *"the fork's full payoff"*, but **a consumer-less socket is a socket** and no
    landing here may be reported as extending the h-family's reach.
    ② **`_sq`'s one-window shape is DELIBERATE, not an accident to be generalised.**
-   `Salt/Entropy/All.lean:364` and `SpineFinal.lean:1096` both record it: *"ONE window `x1` — the
+   `Salt/Entropy/All.lean:364` and `SpineFinal.lean:1085` both record it: *"ONE window `x1` — the
    shell's only instantiation"*. The h-analogue must stay diagonal; taking `_h`'s two-window
    shape instead would produce a different object that the `_sq` lane cannot consume.
    📌 **The second half of this row — `m4_doorL2_supply_500`'s h-analogue (`M4DoorL2.lean:201`) —
@@ -6131,7 +6131,7 @@ same integral · same dyadic range `[X,2X]` · same `1/X` normalisation · same 
    `[3 axioms]`**; audit blocks in `Salt/Entropy/All.lean` AND `Salt/MR/All.lean`; full tree
    `saltbuild EXIT=0` (9,804 jobs), no warnings introduced.
    ⭐ **BLOCK U — THE "REAL DESIGN BLOCK OF H3" IS TWO `intro`s.** The `A₀` pin has exactly ONE
-   origin on the whole `h` lane (`HloExportFlatH:308`); every `obtain` above it is `A`-free —
+   origin on the whole `h` lane (`HloExportFlatH:301`); every `obtain` above it is `A`-free —
    H2a's count hook `bigXiH_bounded_ceiling_of_pin` takes `h` and `ε` only — and `S16ProducersH`,
    `S16FlatTerminalLinearH`, `HDoorSupply` contain **zero** `A₀`. ⭐ **And at `h` the road is ONE
    theorem where `h = 1` needs three:** the door-form register `m4_second_road_L2_H_gk_flatRoot_L`
@@ -6355,7 +6355,7 @@ three days and was carried into a council as an open item before measurement kil
    `linarith`; 82 `maxHeartbeats` overrides in the population; the 24 M site measured 8,034,485 heartbeats.
    **THE CANDIDATE: `explog_num`** (T3's first cut) — closes the four numeral `exp`/`log` forms at integer exponent by
    `exp n = (exp 1)^n` + `exp_one_gt_d9`/`lt_d9` + one `norm_num`; rung (a) is six lemmas (scratch-proven at the three axioms with a
-   planted-sorry control), one line per site. Named proof `s13_smallGradeFits_h_L` (`StrideDoorAllGrades.lean:1453`): lines 175 → 163,
+   planted-sorry control), one line per site. Named proof `s13_smallGradeFits_h_L` (`StrideDoorAllGrades.lean:1450`): lines 175 → 163,
    heartbeats 90,432 → 89,670 (measured at the object). Second candidate, RECORDED for the next pull: `nlinarith?` (certificate
    replay → `linarith [products]`, ~70× per converted call, after unmeasured). Finding that is NOT a tactic: 39 families of copied
    ladder-port proofs, 10,856 redundant lines (30 % of proof lines), bodies byte-identical across sockets — the sibling policy's
@@ -7148,8 +7148,8 @@ numbering is UNVERIFIED.
      mutation control), all `[propext, Classical.choice, Quot.sound]`, `+177/−0`, audit block at
      `Salt/MR/All.lean`. Statements elaborated sorry-bodied BEFORE the executor and byte-identical after.
    * ⛔✅ **S-2 — CLOSED AS SUPPLIED, NOT BUILT.** The form the road consumes is already on `main`:
-     **`mrtUniformityXiL2AffW_holds_flat_stride_g12b` (`Salt/MR/StridePairReceiptG12b.lean:1026`, audited
-     `Salt/MR/All.lean:10521`, landed in `e23b45c5` — β W34 H1).** It carries the `ε` pin, `162 ≤ A ∧ A₀ ≤ A`,
+     **`mrtUniformityXiL2AffW_holds_flat_stride_g12b` (`Salt/MR/StridePairReceiptG12b.lean:1025`, audited
+     `Salt/MR/All.lean:10522`, landed in `e23b45c5` — β W34 H1).** It carries the `ε` pin, `162 ≤ A ∧ A₀ ≤ A`,
      `Ra.a = a`, `Ra.b = b`, the `ρ` cap and the transported grade `a·Zr·ρ + E` with `Zr ≤ 1.02`, `E` bounded.
      ⛔ **The `b`-UNIFORM one-regime form is UNSUPPLIED and UNNEEDED:** every landed supplier is `∀b, ∃R`
      (~~the `A` depends on `b` through the `Hopq` arm~~ — ⛔ **REFUTED AT THE WITNESS 2026-09-14 by the census
@@ -7218,8 +7218,8 @@ numbering is UNVERIFIED.
      (W1 Sonnet 5 · W2 Opus 4 · W3 Sonnet 3 + audit), every name inside budget, **zero flags**.
      ⭐ **THE RESULT WORTH CARRYING OUT OF THIS ROW: the ONE class-C node (hop 3, the tier A → tier B
      estimate) closed in TWO attempts because the freeze's second non-author pass DROVE the estimate
-     rather than judging it** — including the trap that `harm` (`StridePairReceiptG12b.lean:548-550`) is
-     dead at `:626` and must be re-derived at `R`. ⇒ ***a refuter pass that drives an estimate converts a
+     rather than judging it** — including the trap that `harm` (`StridePairReceiptG12b.lean:547-549`) is
+     dead at `:625` and must be re-derived at `R`. ⇒ ***a refuter pass that drives an estimate converts a
      class-C node into a transcription.***
      ⚖️ **STATEMENTS BYTE-IDENTICAL TO THE FREEZE, CHECKED AND NOT ASSERTED:** two independent guards
      (`stmt-guard-removed.py` and `stmt-guard-blocks.py`, in the launcher's own toolkit) — every removed
@@ -7243,11 +7243,11 @@ numbering is UNVERIFIED.
      **The substitution to the only `A` the suppliers have — the DESIGN PARAMETER — is FLAGGED, not made
      quietly: if a third `A` was meant, this census has not found it and the charter returns OPEN.**
    * ⭐⭐ **FOR THAT `A`, THE ANSWER IS YES AT THE WITNESS LEVEL.** It is built at
-     `Salt/MR/StridePairReceiptG12b.lean:758` (`flat_v7_generic_h_g12b`) as a `max` of TEN arms. Nine are
+     `Salt/MR/StridePairReceiptG12b.lean:757` (`flat_v7_generic_h_g12b`) as a `max` of TEN arms. Nine are
      closed in `h`, `A₀` and numerals (`cofkR…_b9 h hh hh9` · `s15_crossing…_b9 hh hh9` ·
      `s16_bandLaneWinLH_holdsU h hh` · the pinned `ε = 1/(500·(a·h))` · `β = cD3·ε/(144·log 4)`, `cD3 = 1/4`).
      **The ONE arm that could carry `b` — `Hopq = H₀xi`, from the count gate — is supplied by a LITERAL in
-     BOTH cap routes:** `Salt/Entropy/Chowla/StrideFork.lean:736` (cap 9) and `:413` (cap 7) close at
+     BOTH cap routes:** `Salt/Entropy/Chowla/StrideFork.lean:716` (cap 9) and `:413` (cap 7) close at
      `:806` and `:438` respectively with
      `refine ⟨32·exp 40·(2^35·(a·h)²)²·(500·(a·h))^10·(a·h), by positivity, ?_, 2, le_rfl, ?_⟩` — **`H₀ = 2`**,
      with `C` closed in `a·h`. ⇒ **`b` does not reach `A` in any landed instantiation.**

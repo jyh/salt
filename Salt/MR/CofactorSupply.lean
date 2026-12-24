@@ -105,11 +105,6 @@ open scoped BigOperators
 ascent from `k` to `X` costs twice the Mertens mass of the gap.  This is the ONLY place a
 floor is allowed to travel upward in scale, and the price is an EXPRESSION. -/
 
-/-- `‖a‖ ≤ 1` in coordinate form (`PretentiousTriangle`'s is `private`). -/
-private lemma sq_re_add_sq_im_le_F {a : ℂ} (ha : ‖a‖ ≤ 1) : a.re ^ 2 + a.im ^ 2 ≤ 1 := by
-  have h : a.re ^ 2 + a.im ^ 2 = ‖a‖ ^ 2 := by rw [Complex.sq_norm, Complex.normSq_apply]; ring
-  rw [h]; nlinarith [norm_nonneg a, ha]
-
 /-- Each summand of `pretDistSq` is at most `2` for 1-bounded data — the twin of
 `PretentiousTriangle.pretDistSq_term_nonneg`. -/
 theorem pretDistSq_term_le_two {a b : ℂ} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) :
@@ -117,7 +112,7 @@ theorem pretDistSq_term_le_two {a b : ℂ} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ �
   have e : (a * (starRingEnd ℂ) b).re = a.re * b.re + a.im * b.im := by
     simp [Complex.mul_re, Complex.conj_re, Complex.conj_im]
   rw [e]
-  nlinarith [sq_re_add_sq_im_le_F ha, sq_re_add_sq_im_le_F hb,
+  nlinarith [sq_re_add_sq_im_le ha, sq_re_add_sq_im_le hb,
     sq_nonneg (a.re + b.re), sq_nonneg (a.im + b.im)]
 
 /-- `SPartial` is monotone (a sum of nonnegative terms over a growing prime set). -/

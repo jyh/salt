@@ -328,7 +328,7 @@ sweep reaches last, because you remember it as settled.*** Text kept verbatim as
 answer is structural, not numerical.
 
 **① `ε` HAS NO LOWER BOUND BUT POSITIVITY.** `Regime.lean:77-78` gives `0 < eps`, `eps ≤ 1/2`;
-`SpineFinal.lean:414` pins `ε ≤ cE/(32·log 4)`. **Both are CEILINGS.** The only constraint pushing
+`SpineFinal.lean:403` pins `ε ≤ cE/(32·log 4)`. **Both are CEILINGS.** The only constraint pushing
 `ε` up is `hcoprime : a ≤ eps²·Hlo/2` (`Regime.lean:91`) — and it is relieved by **inflating
 `Hlo`**, which `chowlaRegime_exists_param` supplies for any threshold (MRT recon #2). ⇒ Choose
 `ε < 1/√h` and take `Hlo` large enough; `ε²h < 1` holds for any `h`. **K1 costs nothing in
@@ -337,9 +337,9 @@ reachability.**
 **② ⛔ BUT IT IS NOT FREE, AND THE PRICE IS PAID IN A DIFFERENT LANE.** Every form of the door
 threshold in the spine is **LINEAR IN `ε`**:
 ```
-  δ₀ = c₀·ε/4                       SpineFinal.lean:1066, :1264   (c₀ = cD3/(16·C))
-  δ₀ = ε/(2K)                       SpineFinal.lean:417, :514
-  δ₀ = (cD3/(16·C))·ε/(2K)          SpineFinal.lean:740
+  δ₀ = c₀·ε/4                       SpineFinal.lean:1055, :1253   (c₀ = cD3/(16·C))
+  δ₀ = ε/(2K)                       SpineFinal.lean:406, :503
+  δ₀ = (cD3/(16·C))·ε/(2K)          SpineFinal.lean:729
 ```
 ⇒ **Shrinking `ε` shrinks `δ₀` proportionally, and a SMALLER `δ₀` is a STRONGER MRT door.**
 With `ε < 1/√h`:
@@ -767,7 +767,7 @@ it is no longer the reason a BINDER is strict.**
 ### 14.3 CHANGES TO §0/K1 AND §2 (the shape edits this forces)
 - **§0/K1:** the sentence *"every object carries `hεh : ε²h < 1`, acquired at `h211_h`"* is
   **SUPERSEDED**. The operative binder is **`hεh' : (ε:ℝ)·h ≤ c/(32·Real.log 4)`**, acquired where
-  `heps_small` is today (`HBudget.lean:434`, `:711`; the spine's `hepsc` at `HloExport.lean:224`).
+  `heps_small` is today (`HBudget.lean:434`, `:711`; the spine's `hepsc` at `HloExport.lean:212`).
   ⛔ **This is the `c`-parameterised gate, so the binder now CARRIES `c` — a node that acquires
   `hεh'` must also name which `c`.** *That is new coupling and it is the price of the correct
   variable.*
@@ -862,7 +862,7 @@ freedom as the cone's.
 2. ⭐⭐ **THE DEMOTION QUIETLY DEFUSES §10's FATAL 3, AND THAT IS THE STRONGEST THING IT BUYS.**
    Fatal 3 was *"K1 acquires `hεh` at `h211_h`, and `h211_h` has ZERO hits"*. **Under §14 the binder
    is a REGIME GATE acquired where `heps_small` already lives (`HBudget.lean:434`/`:711`,
-   `HloExport.lean:224`) — not a producer output.** ⇒ **The missing producer stops being a
+   `HloExport.lean:212`) — not a producer output.** ⇒ **The missing producer stops being a
    contradiction; §11/§12's whole K4-vs-K1 fight is dissolved by changing the variable, not by
    resolving the fight.** *I spent two sections litigating which of K1/K4 was wrong. The answer was
    that the binder they disagreed about was the wrong binder.*

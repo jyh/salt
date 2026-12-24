@@ -289,8 +289,8 @@ theorem gold_hcount_seam_of_SW (hSWall : Salt.BV.SiegelWalfisz)
 
 set_option maxRecDepth 8000 in
 /-- **`gold_hcount_seam` — the Goldbach count seam at `goldTripleSum / φ(opQ)`.**  Past a threshold,
-the Goldbach count line closes against the PNT window mass with leading constant `cbar` and an
-explicit `o(1)` budget `ecountOp C N = C / log(opZ N)`.  The Goldbach mirror of
+the Goldbach count line closes against the PNT window mass with leading constant `cbar` and the
+`o(1)` budget `ecountOp C N = C / log(opZ N)`, some `C ≥ 0`.  The Goldbach mirror of
 `Salt.Chen.hcount_seam` (`x := N`), but with the UNRESTRICTED `goldTripleSum` — no equidistribution
 crumb.  Composes `goldCount_bound_uniformK` + `gold_op_count_rows` (geometry) + `corr_le_at_op`
 (the boundary fold, reused) + `lambda_mass_lower` (the window mass). -/

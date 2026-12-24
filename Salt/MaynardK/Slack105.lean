@@ -489,7 +489,7 @@ theorem winSlackM105_ev (hle : ∀ i : Fin 105, hSeq 105 i ≤ 743) :
     rw [div_le_iff₀ hκpos] at hle
     rw [hXdef]; linarith only [hle]
   have hPASnn : 0 ≤ PAS := by
-    rw [hPASdef]; exact pas_nonneg R W'
+    rw [hPASdef]; exact phiAtomSum_nonneg R W'
   have hPASle : PAS ≤ 4 * X + Cpas := by
     have h := hpasfun R hR2
     rw [← hLRdef] at h

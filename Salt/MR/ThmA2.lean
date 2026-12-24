@@ -702,9 +702,9 @@ Two fields are stated at the window's TOP, `Tann = X`, because they are *anti*-m
   (`A2Frame.ksGate_at`).
 
 The remaining ten are stated per-`Tann` (six are monotone in `Tann` and would follow from
-one endpoint; `thin`, `blocks` and `err` are genuinely per-instance).  `E` is FREE in the
-row, so `err` fixes it at the row's own ceiling and the row's `hErow` binder then holds by
-`le_rfl` — that is the honest way the `E`-pair collapses to one field. -/
+one endpoint; `thin`, `blocks` and `err` are per-instance).  `E` is FREE in the row: `err` fixes
+it at the row's own ceiling, and the row's `hErow` binder holds by `le_rfl`.  ⚠️ NO INSTANCE once
+`0 ≤ X` and a block exists: `box` at `t = X` fails (`not_a2Frame_of_nonneg`). -/
 structure A2Frame (g cf a : ℕ → ℂ) (N Xd P Q A G M Jb : ℕ) (Ms Mt kk : ℕ → ℕ)
     (H1 X h δ' VJ L η Cb Rrad EP2 cq T₀ : ℝ) : Prop where
   /-- MR's contour gate at every admissible height. -/

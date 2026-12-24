@@ -921,8 +921,8 @@ theorem dilated_scale_grade_polylog {g : ℕ → ℂ} (hg : ∀ p, p.Prime → �
 /-! ## §10 — THE TWO EXITS AT ONE POINT -/
 
 /-- **The hypotheses of `joint_cs_trunc_polylog` hold together**, at `g = 1`, `c = 1/10`, `t₀' = 0`,
-`M = 0`, `H = 1`, the cut `P = id`, and `k = ⌈e^64⌉` with the pin's own `L`, `y`, `η`, `c₀` and
-width `h = k/√L`.  The far sup is `far_supF_bound`'s and the joint integrability is
+`M = 0`, `H = 1`, the cut `P = id`, and some `k ≥ e^64` (proof: `⌈e^64⌉`), the pin's own
+`L`, `y`, `η`, `c₀` and width `h = k/√L`.  The far sup is `far_supF_bound`'s and the joint integrability is
 `jointIntegrableAtC_pin_free`'s. -/
 theorem joint_cs_trunc_polylog_witness :
     ∃ k : ℕ, Real.exp 64 ≤ (k : ℝ) ∧
@@ -961,7 +961,7 @@ theorem joint_cs_trunc_polylog_witness :
     (jointIntegrableAtC_pin_free hg (1 / 10) 0 0 hk64)
 
 /-- **The hypotheses of `dilated_scale_grade_polylog` hold together**, at `g = 1`, `c = 1/10`,
-`t₀ = t₁ = 0`, `X = X_d = k`, `M₀ = 0`, `Rad = H = 1`, the cut `P = id`, and `k = ⌈e^64⌉`; the
+`t₀ = t₁ = 0`, `X = X_d = k`, `M₀ = 0`, `Rad = H = 1`, the cut `P = id`, and some `k ≥ e^64`; the
 short-interval constant is the one of `exists_shortIntervalDatum`. -/
 theorem dilated_scale_grade_polylog_witness :
     ∃ (Cb : ℝ) (k : ℕ), 0 ≤ Cb ∧ ShortIntervalDatum Cb ∧ Real.exp 64 ≤ (k : ℝ) ∧

@@ -258,28 +258,8 @@ theorem affOffset_spec {a b h H : ℕ} [NeZero H] (hdvd : a ∣ H) (η : ℕ) :
 
 /-! ## F1-C — the fibre bounds (`ShiftFork` T2 at a translated target) -/
 
-/-- **F1-C0b (class A, a copy).**  `ShiftFork.lean:158-174` `val_dvd_of_mul_eq_zero`, VERBATIM
-(through `ShiftFork`'s `dvd_of_coprime_factor`, public since O13-e batch 2). -/
-private lemma val_dvd_of_mul_eq_zero_aff {H : ℕ} [NeZero H] (h : ℕ) {z : ZMod H}
-    (hz : (h : ZMod H) * z = 0) : H / Nat.gcd h H ∣ z.val := by
-  have hHne : H ≠ 0 := NeZero.ne H
-  have hdpos : 0 < Nat.gcd h H :=
-    Nat.pos_of_ne_zero fun hzero => hHne (Nat.eq_zero_of_gcd_eq_zero_right hzero)
-  have hcast : ((h * z.val : ℕ) : ZMod H) = 0 := by
-    rw [Nat.cast_mul, ZMod.natCast_val, ZMod.cast_id]
-    exact hz
-  have hdvd : H ∣ h * z.val := (ZMod.natCast_eq_zero_iff _ _).mp hcast
-  have hH : Nat.gcd h H * (H / Nat.gcd h H) = H :=
-    Nat.mul_div_cancel' (Nat.gcd_dvd_right h H)
-  have hh : Nat.gcd h H * (h / Nat.gcd h H) = h :=
-    Nat.mul_div_cancel' (Nat.gcd_dvd_left h H)
-  refine dvd_of_coprime_factor (d := Nat.gcd h H) hdpos
-    ((Nat.coprime_div_gcd_div_gcd hdpos).symm) ?_
-  rw [hH, hh]
-  exact hdvd
-
-/-- **F1-C0 (class A, a copy).**  `ShiftFork.lean:179-222` `card_fiber_le`, VERBATIM with the
-helper above (both are `private` to `ShiftFork`; no import edit to the landed file).
+/-- **F1-C0 (class A, a copy).**  `ShiftFork.lean:179-222` `card_fiber_le`, VERBATIM; its two
+helpers are read from `ShiftFork` (`card_fiber_le` itself stays `private` there; no import edit).
 Every fibre of `ξ ↦ (h : ZMod H) * ξ` has at most `gcd(h,H)` elements. -/
 private lemma card_fiber_le_aff {H : ℕ} [NeZero H] (h : ℕ) (t : ZMod H) :
     (Finset.univ.filter (fun x : ZMod H => (h : ZMod H) * x = t)).card
@@ -296,7 +276,7 @@ private lemma card_fiber_le_aff {H : ℕ} [NeZero H] (h : ℕ) (t : ZMod H) :
     have hker : ∀ x ∈ Finset.univ.filter (fun x : ZMod H => (h : ZMod H) * x = t),
         (H / Nat.gcd h H) ∣ (x - x₀).val := by
       intro x hx
-      refine val_dvd_of_mul_eq_zero_aff h ?_
+      refine val_dvd_of_mul_eq_zero h ?_
       have hx' : (h : ZMod H) * x = t := (Finset.mem_filter.mp hx).2
       rw [mul_sub, hx', hx₀', sub_self]
     have hle : (Finset.univ.filter (fun x : ZMod H => (h : ZMod H) * x = t)).card

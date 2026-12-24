@@ -91,13 +91,13 @@ private lemma biQuad_scale (ker : (Fin 5 → ℕ) → (Fin 5 → ℕ) → ℚ) (
   ring
 
 /-- **Scaling identity for `Ical`.** -/
-private lemma Ical_scale (F : Poly) (c : ℚ) :
+lemma Ical_scale (F : Poly) (c : ℚ) :
     Ical (F.map (fun m => (m.1, m.2 * c))) = c ^ 2 * Ical F := by
   rw [Ical_eq_biQuad, Ical_eq_biQuad]
   exact biQuad_scale _ F c
 
 /-- **Scaling identity for `Jcal`.** -/
-private lemma Jcal_scale (m : Fin 5) (F : Poly) (c : ℚ) :
+lemma Jcal_scale (m : Fin 5) (F : Poly) (c : ℚ) :
     Jcal m (F.map (fun n => (n.1, n.2 * c))) = c ^ 2 * Jcal m F := by
   rw [Jcal_eq_biQuad, Jcal_eq_biQuad]
   exact biQuad_scale _ F c
@@ -119,7 +119,7 @@ theorem Qabs_Fstar_pos : 0 < Qabs Fstar := by rw [Qabs_Fstar_eq]; norm_num
 
 /-- `Fstar1` is `Fstar` with every coefficient multiplied by `(Qabs Fstar)⁻¹` — the definition
 with its division written as a product (`div_eq_mul_inv`). -/
-private lemma Fstar1_eq_scale : Fstar1 = Fstar.map (fun m => (m.1, m.2 * (Qabs Fstar)⁻¹)) := by
+lemma Fstar1_eq_scale : Fstar1 = Fstar.map (fun m => (m.1, m.2 * (Qabs Fstar)⁻¹)) := by
   unfold Fstar1
   simp only [div_eq_mul_inv]
 
@@ -154,7 +154,7 @@ theorem M5_cert1 : 2 * Ical Fstar1 < ∑ m : Fin 5, Jcal m Fstar1 := by
 /-! ## `yF_Fstar1_abs_le_one` -/
 
 /-- The `ℚ → ℝ` cast of `Qabs F` as an explicit `ℝ`-valued `List.sum`. -/
-private lemma Qabs_cast (F : Poly) :
+lemma Qabs_cast (F : Poly) :
     ((Qabs F : ℚ) : ℝ) = (F.map (fun m => |(m.2 : ℝ)|)).sum := by
   unfold Qabs
   rw [Rat.cast_list_sum, List.map_map]

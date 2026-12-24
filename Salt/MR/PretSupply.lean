@@ -113,7 +113,7 @@ open Complex MeasureTheory Set
 /-! ## §0 — the local re-derivations
 
 The trivial-left-datum distance identity and the σ-cutoff integrability are read from
-`HalaszDirect` (`dist_triv_left_eq_local`, `sigma_core_intervalIntegrable`, both public);
+`GrandComp` (`dist_triv_left_eq`) and `HalaszDirect` (`sigma_core_intervalIntegrable`), public;
 this file once carried renamed copies of them.  Only the idempotence helper is local. -/
 
 /-- **Idempotence of the squarefree linearization.**  `ℓ(ℓ(g)) = ℓ(g)`: `ellLin` reads its
@@ -265,7 +265,7 @@ numeral is frozen (the M-shape, ⟦AMENDMENT V2⟧ item 4).  The datum is the ba
   `C_F = exp(cpeel + (log 4 + cpeel))`.
 
 Composition: `head_sigma_bound` at the datum `ellLin g` (legal by `ellLin_idem` +
-`ellLin_norm_le_one`), its distance rewritten by `dist_triv_left_eq_local`, then the exponent
+`ellLin_norm_le_one`), its distance rewritten by `dist_triv_left_eq`, then the exponent
 chain `c·(𝔻²(X) − 2log(σL) − 48) ≤ c·𝔻²(e^{1/σ}) ≤ (1/e)·𝔻²(e^{1/σ})` — floor first inside
 the `c`-scaled bracket, `c ≤ 1/e` applied to the ALREADY-floored nonnegative distance (the
 order the HalaszDirect page banks). -/
@@ -279,7 +279,7 @@ theorem head_dist_floor_gen {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g p‖
   have hEllOne : ∀ n : ℕ, ‖ellLin g n‖ ≤ 1 := fun n => ellLin_norm_le_one g hg n
   have hcw : ∀ n : ℕ, ‖costwist u n‖ ≤ 1 := fun n => le_of_eq (costwist_norm u n)
   have hHead := head_sigma_bound (g := ellLin g) hEllOne hσ0 hσ1 u
-  rw [ellLin_idem g, dist_triv_left_eq_local (ellLin g) u (Real.exp (1 / σ))] at hHead
+  rw [ellLin_idem g, dist_triv_left_eq (ellLin g) u (Real.exp (1 / σ))] at hHead
   refine hHead.trans ?_
   refine mul_le_mul_of_nonneg_left ?_
     (mul_nonneg (Real.exp_nonneg _) (div_nonneg zero_le_one hσ0.le))
@@ -424,7 +424,7 @@ theorem supF_pret_majorant_sigma {g : ℕ → ℂ} {y : ℝ} (hg : ∀ p, p.Prim
 
 /-! ## §4 (P3) — the σ-integral: the flat exit
 
-The `halasz_direct_gen` pattern (`HalaszDirect` :321-527), run against the JOINT head's majorant.
+The `halasz_direct_gen` pattern (`HalaszDirect` :308-514), run against the JOINT head's majorant.
 
 **THE DELTA over `halasz_direct_gen` / `halasz_direct_ball`.**  Those exits integrate
 `‖L(ℓ_seam)(1+σ+it)‖/σ` — the BARE L-series at the seam datum, with `M_range` hard-wired into

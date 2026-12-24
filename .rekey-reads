@@ -5,3 +5,17 @@
 # `python3 scripts/rekey_cites.py BASE HEAD --draft-reads` prints the rows of what is stale, with `?` where a person writes.
 # A row binds only in the pull request that adds it. Once it is on the base branch it is SPENT: a record, which takes nothing.
 rk-o13-regime-01	docs/exploration/mr_map_spine.md	SpineClose.lean:29, :178	SpineClose.lean:59	48508796e996	e814d1b0ecd1	math	paper	2026-12-23
+rk-08fec5d1-01	Salt/Entropy/Chowla/GoldbachEnergyKcH.lean	S16Uniform:1782	NONE	fac921294e36	-	math	gemini	2026-12-23
+rk-08fec5d1-02	Salt/Entropy/Chowla/SpineEpsFamily.lean	S16Compose.lean:75	SAME	20105060d6b9	c42688a6f18c	math	reader-gemini	2026-12-23
+rk-08fec5d1-03	Salt/Entropy/Chowla/SpineEpsFamily.lean	S16Compose.lean:75	SAME	23d5574273b4	c42688a6f18c	math	reader-gemini	2026-12-23
+rk-08fec5d1-04	Salt/Entropy/Chowla/SpineEpsFamily.lean	XThread.lean:61	SAME	2d9e4962488c	c42688a6f18c	math	reader-gemini	2026-12-23
+rk-08fec5d1-05	Salt/Entropy/Chowla/SpineEpsFamily.lean	XThread.lean:61	SAME	23d5574273b4	c42688a6f18c	math	reader-gemini	2026-12-23
+rk-08fec5d1-06	Salt/Entropy/Chowla/StridePair.lean	DoorReceipt.lean:71	SAME	df2d6aac6bc5	398cd7a77630	math	reader-gemini	2026-12-23
+rk-08fec5d1-07	Salt/MR/FlatDoorAllGradesBand.lean	FlatDoorEpsRung2.lean:35-36	SAME	7d09d9c5253e	10a42c868858	math	reader-gemini	2026-12-23
+rk-08fec5d1-08	Salt/MR/StridePairReceiptG12b.lean	StridePairReceiptG.lean:84-86	StridePairReceiptG.lean:84-85	e46707a04fc5	9356388b2515	math	reader-gemini	2026-12-23
+rk-08fec5d1-09	Salt/MR/TierSBand.lean	StridePairReceiptG12b.lean:34-36	StridePairReceiptG12b.lean:34-35	7c1bf9fab59a	9356388b2515	math	reader-gemini	2026-12-23
+rk-08fec5d1-22	docs/blueprints/flags.md	RegimeHead:76	SAME	2663770ddd7b	73dcfed4dfba	math	reader-gemini	2026-12-23
+rk-08fec5d1-23	docs/blueprints/flags.md	WinCore.lean:103-106	WinCore.lean:63-66	b1b25ce43f8a	84cb58c32a95	math	reader-gemini	2026-12-23
+rk-08fec5d1-24	docs/exploration/council-0728.md	RegimeHead:76	SAME	825bbab23e7f	73dcfed4dfba	math	reader-gemini	2026-12-23
+rk-08fec5d1-25	docs/exploration/iface-scope-reports-0731.md	SpineFinal.lean:576-579	SpineFinal.lean:565-568	e04df4b4594d	f209dfb86b2d	math	reader-gemini	2026-12-23
+rk-08fec5d1-26	docs/exploration/m4-plan-0728.md	RegimeHead:76	SAME	eba555d66a40	73dcfed4dfba	math	reader-gemini	2026-12-23

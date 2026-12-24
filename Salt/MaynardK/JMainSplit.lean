@@ -150,7 +150,7 @@ private lemma gap_rel_g (n : ℕ) (hn : 1 ≤ n) (W' : ℕ) (hW' : Squarefree W'
   refine le_trans (Finset.sum_le_sum hpertuple) ?_
   -- `∑_{kSieveIndex4} (∑ᵢQ(ρᵢ))/∏g ≤ 8n·2^(n−1) PASⁿ/D`
   set PAS := Salt.Maynard.phiAtomSum R W' with hPAS
-  have hPAS0 : 0 ≤ PAS := pas_nonneg R W'
+  have hPAS0 : 0 ≤ PAS := phiAtomSum_nonneg R W'
   have hDR : (3:ℝ) ≤ (D:ℝ) := by exact_mod_cast hD
   have hDpos : (0:ℝ) < (D:ℝ) := by linarith
   set F_R := (Finset.range R).filter (fun x => Squarefree x ∧ x.Coprime W') with hF_R
@@ -200,7 +200,7 @@ private lemma badpair_rel_g (n : ℕ) (W' : ℕ) (hW' : Squarefree W') (hpos : 0
       ≤ (Salt.Maynard.phiAtomSum R W') ^ n / ((p:ℝ) - 1) ^ 2 := by
   classical
   set PAS : ℝ := Salt.Maynard.phiAtomSum R W' with hPASdef
-  have hPAS0 : 0 ≤ PAS := pas_nonneg R W'
+  have hPAS0 : 0 ≤ PAS := phiAtomSum_nonneg R W'
   set g : Fin n → ℕ := fun k => if k = i ∨ k = j then p else 1 with hg
   have hp2 : 2 ≤ p := hp.two_le
   have hp1R : (0:ℝ) < (p:ℝ) - 1 := by
@@ -285,7 +285,7 @@ private lemma drop_phi_g (n : ℕ) (W' : ℕ) (hW' : Squarefree W') (hpos : 0 < 
       ≤ 2 * (n:ℝ) ^ 2 * (Salt.Maynard.phiAtomSum R W') ^ n / (D : ℝ) := by
   classical
   set PAS : ℝ := Salt.Maynard.phiAtomSum R W' with hPASdef
-  have hPAS0 : 0 ≤ PAS := pas_nonneg R W'
+  have hPAS0 : 0 ≤ PAS := phiAtomSum_nonneg R W'
   set Pairs : Finset (Fin n × Fin n) :=
     (Finset.univ : Finset (Fin n × Fin n)).filter (fun q => q.1 ≠ q.2) with hPairsdef
   set Primes : Finset ℕ :=
@@ -417,7 +417,7 @@ theorem mv_J_main_split_gen (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fi
   set L : ℝ := Real.log R with hLdef
   set X : ℝ := (W'.totient : ℝ) / W' * Real.log R with hXdef
   set PAS : ℝ := Salt.Maynard.phiAtomSum R W' with hPASdef
-  have hPAS0 : 0 ≤ PAS := pas_nonneg R W'
+  have hPAS0 : 0 ≤ PAS := phiAtomSum_nonneg R W'
   have hL1 : 1 ≤ L := hlogR
   have hLpos : 0 < L := by linarith
   have hLne : L ≠ 0 := ne_of_gt hLpos

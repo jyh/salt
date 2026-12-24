@@ -991,7 +991,7 @@ theorem s13_gate8_of_MSelect {Cg δ₀ Λ : ℝ} {R : ChowlaRegime} {M : ℕ} (h
   nlinarith [hΛ, h, hlog2]
 
 /-- `8·(4^m)² = 2^{4m+3}` — the headroom field's exponent, normalised. -/
-private theorem s13_headroom_pow (m : ℕ) : 8 * (4 ^ m) ^ 2 = 2 ^ (4 * m + 3) := by
+theorem s13_headroom_pow (m : ℕ) : 8 * (4 ^ m) ^ 2 = 2 ^ (4 * m + 3) := by
   have h1 : (4 : ℕ) ^ m = 2 ^ (2 * m) := by rw [pow_mul]; norm_num
   have h2 : ((2 : ℕ) ^ (2 * m)) ^ 2 = 2 ^ (4 * m) := by
     rw [← pow_mul]

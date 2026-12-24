@@ -105,13 +105,7 @@ namespace Salt.MR
 open Real
 
 
-/-- `calE A G 2 = 4·(A·G)`: the calibrated exponent `e_j = A·G^{j−1}·(j!)²` at `j = 2`, where
-`(2!)² = 4` — `simp [Nat.factorial]` and `ring`. The §1 shape stone `s16_logP2` and `s16_logQK2`
-unfold. -/
-theorem s16_calE_two (A G : ℕ) : calE A G 2 = 4 * (A * G) := by
-  rw [calE]; simp [Nat.factorial]; ring
-
-/-- `log 𝒫₂ = (4·(A·G))·log 2` for `𝒫₂ = calP A G 2 = 2^{e₂}`: `s16_calE_two` and
+/-- `log 𝒫₂ = (4·(A·G))·log 2` for `𝒫₂ = calP A G 2 = 2^{e₂}`: M4Puncture's `calE_two` and
 `Real.log_pow`. The base log every budget reads — in-file `s16_logQK2`, `s16_budget_field_gk`,
 `s16_budget_field_gk_96`, `s16_logP1_le_logP2`, `s16_recut_logLogP2_ge` and
 `s16_baseScaleCap96_of_baseScaleCap`; across `Salt/` the cap lemmas of `DoorLinear`,
@@ -119,19 +113,19 @@ theorem s16_calE_two (A G : ℕ) : calE A G 2 = 4 * (A * G) := by
 `FlatDoorEpsRung2`. -/
 theorem s16_logP2 (A G : ℕ) :
     Real.log ((calP A G 2 : ℕ) : ℝ) = ((4 * (A * G) : ℕ) : ℝ) * Real.log 2 := by
-  rw [calP, s16_calE_two]
+  rw [calP, calE_two]
   push_cast
   rw [Real.log_pow]
   push_cast
   ring
 
 /-- `log 𝒬K₂ = (4M)·log 𝒫₂` for `𝒬K₂ = calQK A G M 2 = 2^{(2²·M)·e₂}`: unfold, `s16_logP2`,
-`s16_calE_two`, `Real.log_pow`, `ring`. The `hLqval : Lq = 4M·Lp` line of `s16_budget_field_gk`,
+`calE_two`, `Real.log_pow`, `ring`. The `hLqval : Lq = 4M·Lp` line of `s16_budget_field_gk`,
 `s16_budget_field_gk_96` and `S13CapGateLinear.s16_budget_field_L_gk_96`. -/
 theorem s16_logQK2 (A G M : ℕ) :
     Real.log ((calQK A G M 2 : ℕ) : ℝ)
       = ((4 * M : ℕ) : ℝ) * Real.log ((calP A G 2 : ℕ) : ℝ) := by
-  rw [calQK, s16_logP2, s16_calE_two]
+  rw [calQK, s16_logP2, calE_two]
   push_cast
   rw [Real.log_pow]
   push_cast
@@ -982,7 +976,7 @@ FALSE by 6.88× (`s16_audit_Ct_over_pin`) — the FOURTH register vacuity of the
 `Kc` descends (all pass-throughs) `final'` ← … ← `logChowla2_capstone_final_const'_graded_gk_
 pinned` ← `HloExportMR.m4_second_road_L2_hloCap_pinned_gk` (:625) ← `…_close_split_sq_
 hloCap_pinned_gk` (:572) ← `…m4_exit_socket_split_sq_arc_hloCap_pinned` (:255) ←
-`HloExport.log_chowla_two_budget_head_g_sq_count_hloCap_pinned` (:492), where it is minted as
+`HloExport.log_chowla_two_budget_head_g_sq_count_hloCap_pinned` (:452), where it is minted as
 `bigXi_bounded`'s `∃`-constant (`GoldbachEnergyFinal` :502) — the large-spectrum `L²` count.
 `ConstantsExposed.KExpr` (:345) IS that constant's closed form at the same `ε`-pin; the two
 landed numerals about it are `KExpr_le : KExpr ≤ 12·10^{161}` (:362) and
@@ -1002,9 +996,9 @@ still close: `lvl` (the binding one, `3.13·10^{10}` of slack — `s16_audit_lvl
 
 Exported `Hcap = max Hcap_road (max arcFloor36 loglogFloor50)`; the two right arms are
 LANDED-fine (`s15WitFloor2_arc`, `s15WitFloor2_ll`).  `Hcap_road` descends to
-`HloExportMR.m4_exit_socket_split_sq_arc_hloCap_pinned` (:281) as `max Hcap_head H₀arc`, with
+`HloExportMR.m4_exit_socket_split_sq_arc_hloCap_pinned` (:255) as `max Hcap_head H₀arc`, with
 `Hcap_head = max 4000000 (max A (4·⌈1/ε⌉^4))`, `A = max (max (max H₀red H₀D3) H₀xi)
-(budgetFloor …)` (`HloExport` :494).  Leaf by leaf: `H₀xi = 2` (benign);
+(budgetFloor …)` (`HloExport` :482).  Leaf by leaf: `H₀xi = 2` (benign);
 `H₀D3 = H₀red = max (96^8) (⌈e^{64·K_Chen}⌉+1)` with `K_Chen` the Siegel-ineffective PNT
 constant (`Chen.lambda_mass_lower` ← `psiTot_pnt` ← `SW.siegelWalfisz_holds`) — FORMALLY
 UNBOUNDED; `H₀arc`'s own exp-arm is `⌈e^{25^{25}·10^{40}·250001^9}⌉ ≈ e^{3.39·10^{123}}`;
@@ -1022,7 +1016,7 @@ independent of it.
 
 `cs`/`T₀`/`Kq`/`Ks` share a nine-hop pass-through from `m4_fuse_hcap_of_capWS_gk` (:668 of
 `S12FuseCompose`) down to `PortAssembly.halasz_primes_chi_pair_of_gates` (:1468).
-* `cs` — minted at `PortAssembly.halaszPrimesChiGated_of_price_of` (:824) as
+* `cs` — minted at `PortAssembly.halaszPrimesChiGated_of_price_of` (:800) as
   `min (min (c_vk/(2·K₄)) (c₀/(2·Cκ))) (1/10)` at the LITERAL `c_vk = 1/10^8`, so
   `cs ≤ 1.86·10^{-10}`; and `cs ≤ 1/10` is a LANDED LINE OF THAT PROOF (:838).  The rider
   `1 ≤ cs` is FALSE.  The demand side (`S13CapGrid` :721's `gate`) has a `μ`-power margin

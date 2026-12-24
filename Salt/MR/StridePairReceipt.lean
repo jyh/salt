@@ -111,9 +111,6 @@ import Salt.MR.StrideShrinkFacts
 import Salt.MR.RegimeScaleReads
 import Salt.MR.DesignEightArms
 
--- The head reaches `flatCapH_shuffle` (the `h` head's own cap shuffle) by `open private`, the
--- corpus's sanctioned device (`DoorReceipt.lean:71` does the same for `uniformCap_shuffle`).
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 -- v2 (refuter R1): two "body verbatim" replays call `private` lemmas of their source modules —
 -- the multiplier builder (F3-Q2; from 2026-09-27 its cap-9 twin, XY family 11) copies
 -- `chowlaRegimeFlat_exists_param_gen_ceiling`'s body,
@@ -1901,7 +1898,7 @@ theorem flat_door_head_xceil_h_14 (h : ℕ) (hh : 0 < h) (_hh14 : Real.log (h : 
     hcountR, fun _ => hRwid, ?_, ?_⟩
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact flatCapH_shuffle _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   · -- ⟦THE DOOR, HANDED OUT INSTEAD OF SPENT⟧ with the pin and the count beside it
     intro ρ hρpos hρ hdoor
     exact ⟨by rw [hReps, hεdef], ⟨K, hK, hKb, hcountR⟩, ρ, hρpos,
@@ -1918,7 +1915,7 @@ so `δ₀ := cD3/(16·C)·ε/4 = 1/(128000·h²·(1 + 8·log 2))` closes BOTH `1
 family 33); `β := cD3·ε/(144·log 4)`;
 `Hopq := H₀xi`; the hoist `intro A hA26 hAge`; the regime from F3-Q3 (from 2026-09-26 its cap-9
 twin, XY family 10) at `max F (max extraFloor U1floor)` and the caller's `a`, `g`, `hg`; the cap
-by `flatCapH_shuffle`; the `P R` slot
+by `hloCap_shuffle`; the `P R` slot
 (`MRTDoorReceiptSet`, v2) discharged as the triple `⟨hReps ▸ hεdef, ⟨C, hC, hCb, hcountR⟩,
 ρ, hρpos, le_trans hρ hδ₀le, hdoor⟩` — the pin from `hεdef : ε = 1/(500h)` and `R.eps = ε`, the
 count from the head's own count conjunct (`hcountR : ∀ H ∈ [R.Hlo, R.Hhi], |Xi R.eps H| ≤ C`,

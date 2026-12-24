@@ -420,23 +420,23 @@ cap-general length, the modulus range, the dyadic window index, the door's lengt
 three ⟦R-P5⟧ base antecedents with the x-scale one, **the base cap `A ≤ 2·R.x`**, and the
 free shift.
 
-⟦THE BASE CAP FIELD — the (α) base-cap surgery, JYH-granted 2026-07-30⟧ this is the field
-that makes the `hframe` hypothesis SATISFIABLE.  `DoorFuseFrame.gP1` and the `X_d`-dependent
+⟦THE BASE CAP FIELD — the (α) base-cap surgery, JYH-granted 2026-07-30⟧ this field bounds what
+`hframe` asks of `gP1` (`gRows` refutes it still).  `DoorFuseFrame.gP1` and the `X_d`-dependent
 part of `gRows` are UPPER caps on `X_d = A + s` (their right-hand side
 `(log X_d)^{-1/500}` decays), while `SocketBase` used to be closed upward — so
 `∀ base, SocketBase → DoorFuseFrame` was refutable on the up-set (the refuter's kernel kill
 `hframe_unsatisfiable`, `flags.md` 2026-07-30 08:47).  With the cap the quantifier runs over
 a BOUNDED base range and the caps are checked against `log(2·R.x)` at the `g`-arm; see
-`M4SocketDischarge`'s header ⟦THE SATISFIABILITY, AFTER THE CAP⟧ for the arithmetic. -/
+`M4SocketDischarge`'s header ⟦THE SATISFIABILITY OF `gP1`, …⟧ for the arithmetic. -/
 def SocketBase (R : ChowlaRegime) (M H L q j A s : ℕ) : Prop :=
   R.Hlo ≤ H ∧ H ≤ R.Hhi ∧ L ≤ H ∧ 0 < q ∧ (q : ℝ) ≤ arcDen 12 H ∧ j ≤ Nat.log 2 L ∧
     doorRowFloor M ≤ j ∧ 0 < A ∧ 2 ^ j ≤ A ∧ Real.sqrt (H : ℝ) ≤ (A : ℝ) ∧
     (R.x : ℝ) ≤ 16 * (R.ω : ℝ) * arcDen 12 H * (A : ℝ) ∧ (A : ℝ) ≤ 2 * (R.x : ℝ) ∧ s ≤ L
 
 /-- **THE FUSE FRAME AT ONE BASE** (`DoorFuseFrame`) — the CHARACTER-BLIND half of
-`m4_chiFreeRowSq_sum_at_door`'s gate list, field by field.  Nothing is absorbed: each field is
-one of `ThmA2.thm_a2'_of_rows`' own in-statement side conditions, read at `X := X_d`,
-`h := 2^j`. -/
+`m4_chiFreeRowSq_sum_at_door`'s gate list: `ThmA2.thm_a2'_of_rows`' own side conditions, read at
+`X := X_d`, `h := 2^j`.  ⚠️ FALSE at every socket base over `loglogFloor50` with `1 ≤ M`, `0 ≤ Ccc`
+(`doorFuseFrame_gRows_kill`); who assumes it there: `DoorFuseFrameTerminals`. -/
 structure DoorFuseFrame (M Xd j : ℕ) (Cs Ccc ε : ℝ) : Prop where
   /-- `e ≤ X_d` — the frozen interface's lower scale pin. -/
   X_exp : Real.exp 1 ≤ ((Xd : ℕ) : ℝ)
@@ -573,8 +573,8 @@ base rewritten to `s13GK K M`.  `J` stays `2`; `Adoor M` is unchanged.
   abstract datum.  None of the four is twinned.
 
 ⟦THE §2 TRIO IS NOT RE-DECLARED HERE — CROSS-GROUP COLLISION, RESOLVED IN FAVOUR OF THE
-LANDED COPY⟧  `doorCoeffU_gk` (:863), `chiBarCoeff_doorCoeffU_gk` (:868) and
-`chiBarCoeff_doorRowDatum_gk` (:879) are ALREADY LANDED, byte-identically, in
+LANDED COPY⟧  `doorCoeffU_gk` (:864), `chiBarCoeff_doorCoeffU_gk` (:869) and
+`chiBarCoeff_doorRowDatum_gk` (:880) are ALREADY LANDED, byte-identically, in
 `M4RowsChiEnd`'s own `§GK` (whose header now records the ruling below and marks them the
 CANONICAL mints, the ⟦PROVISIONAL⟧ tag discharged).  `M4RowsChiEnd` is a SIBLING of this file,
 not an ancestor, so declaring them a second time makes the two branches unmergeable: the
@@ -651,8 +651,8 @@ theorem m4_chiFreeRowSq_sum_at_door_gk (K : ℕ) {q : ℕ} [NeZero q] {M Xd j : 
   unfold a2DoorGrade_gk
   ring
 
-/-- `DoorFuseFrame` (:440), at the lever.  Two of the eleven fields move: `gP1`'s `𝒫₁` is
-written at the levered base and `gRows` reads `ThmA2.a2RowsSum_gk`. -/
+/-- `DoorFuseFrame` (:440), at the lever (`gP1`'s `𝒫₁` and `gRows` move).  ⚠️ FALSE at every socket
+base over `loglogFloor50` with `1 ≤ M`, `0 ≤ Ccc`: `doorFuseFrame_gk_gRows_kill`. -/
 structure DoorFuseFrame_gk (K : ℕ) (M Xd j : ℕ) (Cs Ccc ε : ℝ) : Prop where
   /-- `e ≤ X_d` — the frozen interface's lower scale pin. -/
   X_exp : Real.exp 1 ≤ ((Xd : ℕ) : ℝ)

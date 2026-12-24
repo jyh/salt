@@ -63,7 +63,7 @@ namespace Salt.Entropy.Chowla
 produces `I[liouvilleWindow : residueWindow]`, while `log_chowla_two_shell`'s
 `hI` binder consumes `I[residueWindow : liouvilleWindow]`.  Mutual information is
 symmetric (`mutualInfo_def` + `entropy_comm` on the pair), so the two coincide. -/
-private lemma mutualInfo_window_comm (R : ChowlaRegime) (H : ℕ) :
+lemma mutualInfo_window_comm (R : ChowlaRegime) (H : ℕ) :
     I[residueWindow R.eps H : liouvilleWindow H ; logMeasure R.x R.ω]
       = I[liouvilleWindow H : residueWindow R.eps H ; logMeasure R.x R.ω] := by
   simp only [mutualInfo_def]

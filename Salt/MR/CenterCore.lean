@@ -101,13 +101,13 @@ open MeasureTheory
 
 /-! ## §0 — the twist-algebra identity
 
-`dist_triv_left_eq_local` (the trivial-left-datum distance identity) is imported from
-`HalaszDirect`, where it is public; it is itself a copy of `GrandComp.dist_triv_left_eq`,
-which is `private` to its file. -/
+`dist_triv_left_eq` (the trivial-left-datum distance identity) is imported from
+`GrandComp`, where it is public; `HalaszDirect` once carried a byte-equal copy of it, from
+when the root was `private` to its file. -/
 
 /-! ## §1 (A-2) — the M-shaped pointwise decay at the centre
 
-The byte-clone of `HalaszDirect.window_sup_decay_gen` (:171) with `hmem` replaced by the cap
+The byte-clone of `HalaszDirect.window_sup_decay_gen` (:158) with `hmem` replaced by the cap
 and the `M_range` floor replaced by the general-`f` `SupF.scale_floor` (:869).  The exponent is
 M-SHAPED: the explicit `pretDistSq` at the seam datum against `costwist t`, at scale `X`. -/
 
@@ -120,7 +120,7 @@ frequency `t` under the plain cap `|t| ≤ X`,
 
 **M-SHAPED** (⟦AMENDMENT V2⟧ #4): the exponent carries the explicit `pretDistSq` term at `t`,
 NOT `M_range`, and no numeral.  Proof: `head_sigma_bound` at the seam datum, its distance
-rewritten by `dist_triv_left_eq_local` ONLY (the `seamCoeff_trivial_dist_eq` transport to the
+rewritten by `dist_triv_left_eq` ONLY (the `seamCoeff_trivial_dist_eq` transport to the
 bare `ℓ`-datum is deliberately NOT taken — that is what would re-introduce the `t₀`-shifted
 window datum), then the exponent chain `c·(𝔻²(X) − 2log(σL) − 48) ≤ c·𝔻²(e^{1/σ}) ≤
 (1/e)·𝔻²(e^{1/σ})` — first step by `SupF.scale_floor` (`c > 0`), second by `𝔻² ≥ 0`, `c ≤ 1/e`.
@@ -146,7 +146,7 @@ theorem window_sup_decay_center {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g 
       pretDistSq (fun _ => 1)
           (fun n => seamCoeff (ellLin g) (fun _ => 1) t₀ n * costwist (-t) n) (Real.exp (1 / σ))
         = pretDistSq (seamCoeff (ellLin g) (fun _ => 1) t₀) (costwist t) (Real.exp (1 / σ)) :=
-    dist_triv_left_eq_local (seamCoeff (ellLin g) (fun _ => 1) t₀) t (Real.exp (1 / σ))
+    dist_triv_left_eq (seamCoeff (ellLin g) (fun _ => 1) t₀) t (Real.exp (1 / σ))
   rw [hdist_eq] at hHead
   refine hHead.trans ?_
   refine mul_le_mul_of_nonneg_left ?_
@@ -176,7 +176,7 @@ theorem window_sup_decay_center {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g 
 
 /-! ## §3 — the shared reduction (M-shaped)
 
-The M-shaped analogue of `HalaszDirect.halasz_direct_reduce` (:321, `private` there): the true
+The M-shaped analogue of `HalaszDirect.halasz_direct_reduce` (:308, `private` there): the true
 integrand `‖F(1+σ+it)‖/σ` is dominated on `[1/logX, b]` by `C_F ×` the σ-cutoff's integrand at
 exponent `c`, with the explicit `pretDistSq` in place of `M_range`.  Each face then finishes by
 citing ITS OWN σ-cutoff instance (the S-3 guard). -/

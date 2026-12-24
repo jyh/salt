@@ -205,8 +205,8 @@ theorem gold_box_price_wide_or_dead_of_SW (hSWall : Salt.BV.SiegelWalfisz)
     exact le_trans hbound (boxPriceKerr_mono (le_max_left _ _) k' i)
 
 /-- **`gold_box_price_wide_or_dead`.**  For the terminal's exact two-cutoff box carrier at op
-(`z = opZ N`, `y = opY N`), the per-box price is `≤ boxPriceKerr Kc k' i` with `Kc := max Kc₀ 1 ≥ 1`
-(`Kc₀` the `gold_box_rows_wide` constant): DEAD (`min (opZ N·pieceN k'+1) (N/2+1) ≤ 2^i`) via
+(`z = opZ N`, `y = opY N`), the per-box price is `≤ boxPriceKerr Kc k' i`, some `Kc ≥ 1`
+(proof: `max Kc₀ 1`, `Kc₀` from `gold_box_rows_wide`): DEAD (`min (opZ N·pieceN k'+1) (N/2+1) ≤ 2^i`) via
 `gold_box_price_dead_kerr`; LIVE via `gold_box_rows_wide` at the assembly-supplied wide level `D`
 (`hDge`/`hDwide`) and `Dset` carrier rows (`hd1`/`hcop2`/`hDsetD`), then `boxPriceKerr_mono`. -/
 theorem gold_box_price_wide_or_dead : ∃ (Kc : ℝ) (x₁ : ℕ), 1 ≤ Kc ∧
@@ -277,7 +277,7 @@ modulus set `Dset := (divisors Ps).filter (·< QR·Dlev) |>.image (Q·)` — the
 `hprice` slot of `gold_hBVblocksW_discharge'` (`PDiag.lean:511`).  The coprimality row `hcop2`
 (`gold_crtClassG_coprime_of_mem`, from `Coprime Q Ps`/`Coprime Q (N−a)`/`Coprime Ps N`) and the
 positivity row `hd1` are discharged internally; only the assembly's wide rows `hDge`/`hDwide` and
-the modulus cap `hDsetD` remain (with `Price := boxPriceKerr Kc k'`, `Kc := max Kc₀ 1 ≥ 1`). -/
+the modulus cap `hDsetD` remain (with `Price := boxPriceKerr Kc k'`, some `Kc ≥ 1`). -/
 theorem gold_box_hprice_op : ∃ (Kc : ℝ) (x₁ : ℕ), 1 ≤ Kc ∧
     ∀ (N : ℕ), x₁ ≤ N → ∀ (ε₀ : ℝ) (j k' k i K Q a D Ps Dlev : ℕ) (QR : ℝ) (ka : ℕ),
       Nat.Coprime Q Ps → Nat.Coprime Q (N - a) → Nat.Coprime Ps N → 1 ≤ Q →

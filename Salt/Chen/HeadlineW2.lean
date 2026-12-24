@@ -328,8 +328,9 @@ theorem opf_QmPr : ∀ x, opW' ≤ opZ x →
     omega
   exact ((Nat.Prime.coprime_iff_not_dvd hprime).mpr hnd).symm
 
-/-! ### Part 6 — the floor-bracket helpers (local copies of `WindowMembership`'s private
-`window_floor_bounds` / `log_ge_96`, with the un-floored `10⁶ ≤ x^γ` component exported too) -/
+/-! ### Part 6 — the floor-bracket helper (a local copy of `WindowMembership`'s
+`window_floor_bounds`, with the un-floored `10⁶ ≤ x^γ` component exported too; `log x ≥ 96` is
+`WindowMembership`'s `log_ge_96`) -/
 
 /-- Floor bracketing for `x ≥ 10⁴⁸`, `γ ≥ 1/8`: `x^γ ≥ 10⁶`, `⌊x^γ⌋ ≥ 10⁶`, and
 `γ·log x − 1/999999 ≤ log⌊x^γ⌋ ≤ γ·log x`. -/
@@ -381,18 +382,6 @@ theorem opf_window_floor_bounds (x : ℕ) (hx : (10 : ℝ) ^ 48 ≤ (x : ℝ)) {
     linarith [hlog_floor_ge, hcorr]
   exact ⟨hApow, hfloor_ge, hlog_le, hlog_ge⟩
 
-/-- `log 10 ≥ 2`, hence `log x ≥ 96` for `x ≥ 10⁴⁸` (local copy). -/
-theorem opf_log_ge_96 (x : ℕ) (hx : (10 : ℝ) ^ 48 ≤ (x : ℝ)) :
-    (96 : ℝ) ≤ Real.log (x : ℝ) := by
-  have hlog10 : (2 : ℝ) ≤ Real.log 10 := by
-    rw [Real.le_log_iff_exp_le (by norm_num)]
-    have he : Real.exp 2 = Real.exp 1 * Real.exp 1 := by rw [← Real.exp_add]; norm_num
-    rw [he]; nlinarith only [Real.exp_one_lt_d9, Real.exp_pos 1]
-  have hmono : Real.log ((10 : ℝ) ^ 48) ≤ Real.log (x : ℝ) := Real.log_le_log (by positivity) hx
-  rw [Real.log_pow] at hmono
-  push_cast at hmono
-  linarith [hmono, hlog10]
-
 /-! ### Part 7 — the tower bundle (deliverable 12)
 
 Threshold `x₁ = max ⌈exp(opW' ^ opW')⌉ 10⁴⁸`: the first branch makes `log x ≥ opW'^opW' ≥ opQ`
@@ -403,13 +392,13 @@ false by a floor hair — is replaced by the pair `x^{496/1000} ≤ opDlev x` (r
 plus the DIRECT window membership `logRatio (opY x) (opDlev x) ∈ [149/100, 151/100]`
 (un-floored value 1.491, floor loss ≤ 10⁻⁶ against margins ≥ 3·10⁻²), so downstream never
 needs the exact-497 lower bound. -/
-/-- **The tower bundle (deliverable 12)** — the seventeen operating-point rows at once, for all
-`x ≥ x₁ := max ⌈exp(w'^{w'})⌉₊ 10⁴⁸` (and `8 ≤ x₁`): `Q ≤ log x` (row 1, `opf_Q_le` under
+/-- **The tower bundle (deliverable 12)** — the seventeen operating-point rows at once, past
+some `x₁ ≥ 8` (proof: `max ⌈exp(w'^{w'})⌉₊ 10⁴⁸`): `Q ≤ log x` (row 1, `opf_Q_le` under
 `log x ≥ w'^{w'}`); the `w0R`/`w'`/`3` floors on `z` (rows 2–4, `opf_w'big` and `exp t ≥ t + 1`
 at `x^{1/8}`); the floor monotonicities `z ≤ D`, `1 ≤ D`, `z ≤ y` (5–7); `y ≤ x/2` and
 `x < (y + 1)³` (8–9, `hyx_at_op`); `2 ≤ logRatio z D`, `1 ≤ logRatio y Dlev` and the window
 `logRatio y Dlev ∈ [149/100, 151/100]` (10, 11, 15: `opf_window_floor_bounds` at `γ = 1/8`,
-`1/2 − 9·10⁻⁵`, `1/3`, `497/1000` with `opf_log_ge_96`); `2 ≤ Dlev`, `D ≤ √x`,
+`1/2 − 9·10⁻⁵`, `1/3`, `497/1000` with `log_ge_96`); `2 ≤ Dlev`, `D ≤ √x`,
 `x^{496/1000} ≤ Dlev ≤ √x` (12–14, 16); `4 ≤ x` (17). The single hypothesis bundle read by
 `CountAtOp`–`CountAtOp3`, `TheHeadline` (`op_floors`), `AggDiag`, `FinA3c`, `FinLed`–`FinLed3`,
 `Headline4`, `PackB` and Goldbach's `Asm3`, `Asm5`, `Asm6`, `Ledger`–`Ledger3`, `Omega`,
@@ -439,7 +428,7 @@ theorem opf_tower : ∃ x₁ : ℕ, 8 ≤ x₁ ∧ ∀ x : ℕ, x₁ ≤ x →
   have hxR : (10 : ℝ) ^ 48 ≤ (x : ℝ) := by exact_mod_cast hx48
   have hxpos : (0 : ℝ) < (x : ℝ) := lt_of_lt_of_le (by positivity) hxR
   have hx1R : (1 : ℝ) ≤ (x : ℝ) := le_trans (by norm_num) hxR
-  have hL96 : (96 : ℝ) ≤ Real.log (x : ℝ) := opf_log_ge_96 x hxR
+  have hL96 : (96 : ℝ) ≤ Real.log (x : ℝ) := log_ge_96 x hxR
   have hxT : Real.exp ((opW' ^ opW' : ℕ) : ℝ) ≤ (x : ℝ) := by
     have h1 : ⌈Real.exp ((opW' ^ opW' : ℕ) : ℝ)⌉₊ ≤ x := le_trans (le_max_left _ _) hx
     calc Real.exp ((opW' ^ opW' : ℕ) : ℝ)

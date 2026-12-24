@@ -77,7 +77,7 @@ the fused base `X_d = A + s` from ABOVE (they are `(log X_d)^{-1/500}`-compariso
 right-hand side DECAYS).  The socket's `∀ A` was unbounded above and closed upward, so
 `M4Assembly.SocketBase` was inhabited arbitrarily far up and every `∀`-base frame hypothesis
 was refutable there (the refuter's kernel kill `hframe_unsatisfiable`, `flags.md` 2026-07-30
-08:47).  The frame was not wrong; its quantifier range was.
+08:47).  The range was one fault; `gRows` fails too over the floor (`doorFuseFrame_gRows_kill`).
 
 ⟦THE REPAIR⟧ the socket's own `∀`-prefix gains `(A : ℝ) ≤ 2·R.x`.  This WEAKENS the socket
 (a supplier serves fewer bases; every consumer must now produce the cap at its read), which

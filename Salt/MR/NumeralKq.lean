@@ -173,7 +173,7 @@ set_option maxHeartbeats 1200000 in
 open Complex MeasureTheory Set ArithmeticFunction DirichletCharacter in
 open scoped LSeries.notation in
 /-- **⟦Kq BOUNDED TWIN⟧** `twisted_rect_zero_free_siegel` + the conjunct `Kq ≤ 126848 / 10 ^ 8`.
-⟦THE RESCALE⟧ `Kq := 1/(10^8·c₀)`, so the leaf LOWER bound becomes the `Kq` CEILING `126848/10^8 = 0.00126848`. -/
+The proof takes `Kq := 1/(10^8·c₀)`: the leaf LOWER bound becomes the `Kq` CEILING `126848/10^8 = 0.00126848`. -/
 theorem twisted_rect_zero_free_siegel_bounded :
     ∃ Kq Ks : ℝ, 0 < Kq ∧ Kq ≤ 126848 / 10 ^ 8 ∧ 0 < Ks ∧
       ∀ (q : ℕ) [NeZero q] (ψ : DirichletCharacter ℂ q), ψ ≠ 1 → ∀ (A T : ℝ), 1 ≤ A →
@@ -675,7 +675,7 @@ set_option maxHeartbeats 1600000 in
 open MeasureTheory in
 open Salt.Entropy.Chowla in
 /-- **⟦Kq BOUNDED TWIN⟧** `m4_fuse_hcap_of_capWS_gk` + the conjunct `Kq ≤ 126848 / 10 ^ 8`.
-⟦THE TOP UNFENCED HOP OF ROUTE 3⟧ — the cap-wire fuse `S16Uniform` :628 opens. -/
+⟦THE TOP UNFENCED HOP OF ROUTE 3⟧ — the cap-wire fuse `S16Uniform` :623 opens. -/
 theorem m4_fuse_hcap_of_capWS_gk_bounded (K : ℕ) :
     ∃ Cq cs T₀ Kq Ks : ℝ, 0 < Cq ∧ 0 < cs ∧ 3 ≤ T₀ ∧ 0 < Kq ∧ Kq ≤ 126848 / 10 ^ 8 ∧ 0 < Ks ∧
       ∀ (R : ChowlaRegime) (M : ℕ) (cU : ℕ → ℂ) (ε : ℕ → ℝ),

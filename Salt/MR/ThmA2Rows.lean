@@ -277,9 +277,9 @@ row's own constants `Cs`, `C` exposed for the interface's two grading gates.
 
 The four weighting numerals are `ThmA2`'s own (`a2Mrow`'s docstring), proved in §1 from
 `X/h ≤ T`, `2T ≤ X`, `X ≤ 4X_d` (the row's `X ≤ N ≤ 4X_d`), `Q₁ ≤ h` (the `[P₁,Q₁] ⊆ [1,h]`
-gate) and `h ≥ 4`.  Nothing is conditional: on this branch the ball leg is VACUOUS
+gate) and `h ≥ 4`.  Nothing else is conditional: on this branch the ball leg is VACUOUS
 (`t₁ := 0`, `S := 0`) inside the landed capstone, so no station, no produced centre, no
-`8S²`. -/
+`8S²`.  No content as stated: the `A2Frame` premise is false (`not_a2Frame_of_thmA2Side`). -/
 theorem a2Rows_of_capfree :
     ∃ Cq cq T₀ X₀ Cs C : ℝ, 0 < Cq ∧ 0 < cq ∧ 3 ≤ T₀ ∧ 0 < X₀ ∧ 0 < Cs ∧ 0 < C ∧
       ∀ (g c a b cf : ℕ → ℂ), (∀ p : ℕ, p.Prime → ‖g p‖ ≤ 1) → (∀ n : ℕ, ‖c n‖ ≤ 1) →
@@ -413,7 +413,7 @@ threshold, ⟦AMENDMENT E⟧'s T-NEW-1 break-even), with the collision socket su
 `CapFreeArm.pocketSocket_of_row` (whose constant `Ccol` is exposed, and whose gate
 `collisionGate X 25 Ccol` is carried in-statement).
 
-**CONDITIONAL, in statement, on exactly two named things** (law #253, nothing absorbed):
+**CONDITIONAL, in statement, on the frame and two named things** (law #253, nothing absorbed):
 
 * `hStation` — the ball-leg supply at grade `Sb`, UNIFORMLY over centres in the box
   `|t₁| ≤ X`.  `SPartStation.seam_ball_leg_station_M_gen` is what supplies it at each fixed
@@ -427,7 +427,7 @@ threshold, ⟦AMENDMENT E⟧'s T-NEW-1 break-even), with the collision socket su
 
 Everything else is the cap-free branch's list verbatim: §2's single `CapFreeFloor g X`
 becomes the five binders `800 < loglog X`, `¬ CapFreeFloor g X`, `collisionGate X 25 Ccol`,
-`hStation`, `hCcc` (and the two extra reals `Sb`, `Ccc`); nothing else moves. -/
+`hStation`, `hCcc` (and the reals `Sb`, `Ccc`).  No content: the `A2Frame` premise is false. -/
 theorem a2Rows_of_cap :
     ∃ Cq cq T₀ X₀ Cs C Ccol : ℝ, 0 < Cq ∧ 0 < cq ∧ 3 ≤ T₀ ∧ 0 < X₀ ∧ 0 < Cs ∧ 0 < C ∧
       ∀ (g c a b cf : ℕ → ℂ), (∀ p : ℕ, p.Prime → ‖g p‖ ≤ 1) → (∀ n : ℕ, ‖c n‖ ≤ 1) →
@@ -578,13 +578,13 @@ set_option maxHeartbeats 1000000 in
   `   + 188133·(log X)^{−1/500} + 304128·ballSupC²·(log X)^{−43/45}·(1+loglog X)²`
   `   + 6315000/h`.
 
-The side conditions are the union of the two branches' lists (§2's = §3's minus three
-binders) with `thm_a2'_of_rows`' own, all in-statement.  The two branch constant sets ride
-side by side: `(Cq₁,cq₁,T₀₁,X₀₁,Cs₁,C₁)` from `a2Rows_of_capfree`,
-`(Cq₂,cq₂,T₀₂,X₀₂,Cs₂,C₂)` and the collision constant `Ccol` from `a2Rows_of_cap`; FIVE
-binders are stated at both (`A2Frame`, `X₀ ≤ kmin`, the `Cq`-gate, and the two grading
-gates `hgP1`/`hgRows`) — the two capstones are separate existentials, so their constants
-cannot be identified by any consumer.
+**No content as stated**: under the side conditions beside them both `A2Frame` premises are false
+(`not_a2Frame_of_thmA2Side`, `A2FrameVacuity`), since `box` at `t = X` asks `X + T*₂ ≤ X`. The
+frame that has a model is `A2Frame3` (box `≤ 3X`), read by `a2Rows_of_capfree3`.
+The side conditions are the two branches' lists and `thm_a2'_of_rows`' own. The six constants
+`Cq₁ … C₁` come from `a2Rows_of_capfree`; `Cq₂ … C₂` and `Ccol` from `a2Rows_of_cap`; five
+binders are stated at both sets (`A2Frame`, `X₀ ≤ kmin`, the `Cq`-gate, the gates
+`hgP1`/`hgRows`).
 
 ⚠ CONDITIONAL exactly where §3 is: `hStation` (the ball-leg supply over the box, whose
 per-centre price `a2_station_supply_pointwise` prints, T3 cap included) and `hCcc` (the
@@ -769,8 +769,8 @@ data alone:
 * `log_le_L` from the TOP endpoint (`log Tann ≤ log X ≤ L`).
 
 `thin`, `blocks` and `err` are genuinely per-instance and stay binders; `box` and `ksGate`
-are single top-instance statements and pass through verbatim.  The two endpoint hypotheses
-`hTann`/`hceil` are `thm_a2'_of_rows`' own binders, so a consumer already holds them. -/
+are single top-instance statements and pass through verbatim, and `box` is false once `0 ≤ X`
+and a block exists (`A2FrameVacuity`).  `hTann`/`hceil` are `thm_a2'_of_rows`' own binders. -/
 theorem a2Frame_satisfiable_partial {g cf a : ℕ → ℂ} {N Xd P Q A G M Jb : ℕ}
     {Ms Mt kk : ℕ → ℕ} {H1 X h δ' VJ L η Cb Rrad EP2 cq T₀ : ℝ}
     (hLX0 : 0 < Real.log X)
@@ -1192,7 +1192,7 @@ family with the door read at `s13GK K M` — for every `T` with `X / h ≤ T`, `
 the gates, `X / h / T` times the integral of `‖spoly N a t‖ ^ 2` over `seamAnn X (2 * T)` is at
 most `a2Mrow_gk K Cs C M Xd X ε`. The landed proof with the lever passed through and
 `a2Level1_nonneg` in place of its inline sign step, closed by the four weighing lemmas. Read
-once in this file (by `thm_a2'_gk`); no consumer outside it. -/
+once here (by `thm_a2'_gk`), nowhere else.  No content: the `A2Frame` premise is false. -/
 theorem a2Rows_of_capfree_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Cq cq T₀ X₀ Cs C : ℝ, 0 < Cq ∧ 0 < cq ∧ 3 ≤ T₀ ∧ 0 < X₀ ∧ 0 < Cs ∧ 0 < C ∧
       ∀ (g c a b cf : ℕ → ℂ), (∀ p : ℕ, p.Prime → ‖g p‖ ≤ 1) → (∀ n : ℕ, ‖c n‖ ≤ 1) →
@@ -1311,7 +1311,7 @@ set_option maxHeartbeats 1000000 in
 `¬ CapFreeFloor` branch with the door read at `s13GK K M`, conditional in statement on the same
 named inputs, with the bound `a2Mrow_gk K Cs Ccc M Xd X ε`. The landed proof with the lever
 passed through and `a2Level1_nonneg` in place of its inline sign step. Read once in this file
-(by `thm_a2'_gk`); no consumer outside it. -/
+(by `thm_a2'_gk`); no consumer outside it.  No content: the `A2Frame` premise is false. -/
 theorem a2Rows_of_cap_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Cq cq T₀ X₀ Cs C Ccol : ℝ, 0 < Cq ∧ 0 < cq ∧ 3 ≤ T₀ ∧ 0 < X₀ ∧ 0 < Cs ∧ 0 < C ∧
       ∀ (g c a b cf : ℕ → ℂ), (∀ p : ℕ, p.Prime → ‖g p‖ ≤ 1) → (∀ n : ℕ, ‖c n‖ ≤ 1) →
@@ -1441,8 +1441,8 @@ set_option maxHeartbeats 1000000 in
 /-- The G-lever twin of `thm_a2'`, at `K ≤ 170000000`: the `by_cases` glue on
 `CapFreeFloor g X`, each branch feeding its row family (`a2Rows_of_capfree_gk`,
 `a2Rows_of_cap_gk`) to `ThmA2.thm_a2'_of_rows_gk`. The conclusion — the five-summand bound on
-the short-interval mean square of `a` over `[X, 2X]` — is that of `thm_a2'` byte for byte. No
-consumer at `main`, in this file or outside it. -/
+the short-interval mean square of `a` over `[X, 2X]` — is that of `thm_a2'` byte for byte. Like
+it, no content as stated (`not_a2Frame_of_thmA2Side`), and no consumer at `main`. -/
 theorem thm_a2'_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Cq₁ cq₁ T₀₁ X₀₁ Cs₁ C₁ Cq₂ cq₂ T₀₂ X₀₂ Cs₂ C₂ Ccol : ℝ,
       0 < Cq₁ ∧ 0 < cq₁ ∧ 3 ≤ T₀₁ ∧ 0 < X₀₁ ∧ 0 < Cs₁ ∧ 0 < C₁ ∧

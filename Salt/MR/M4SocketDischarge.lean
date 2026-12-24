@@ -115,11 +115,11 @@ D5 reconciliation gates' fifth scale).  `DoorBandBase.qfit` reads `q ≤ (log X_
 BASE-side conductor gate, which is NOT `SocketBase`'s `q ≤ arcDen 12 H` (an `H`-side one);
 the two are independent and both are carried.
 
-## ⟦THE SATISFIABILITY, AFTER THE (α) BASE CAP⟧ — **JYH-granted 2026-07-30**
+## ⟦THE SATISFIABILITY OF `gP1`, AFTER THE (α) BASE CAP⟧ — **JYH-granted 2026-07-30**
 
-⟦THE DEFECT THIS SECTION CLOSES⟧ before the surgery, `hframe` was UNSATISFIABLE wherever the
-conclusion had content, and the kill was structural rather than numeric:
-`DoorFuseFrame.gP1` reads
+⚠️ Of `gP1` ALONE, and only down to ONE instance, not met here; `gRows` keeps `hframe` false over
+`loglogFloor50` with `1 ≤ M`, `0 ≤ Ccc` (`doorFuseFrame_gRows_kill`).  ⟦THE DEFECT THIS SECTION
+CLOSES⟧ before the surgery `hframe` was refutable through `gP1` on the up-set: `gP1` reads
 
   `374784·C_s·e³/P₁  ≤  (log X_d)^{−1/500}`
 
@@ -132,7 +132,7 @@ refutable on the up-set at any fixed `M` (the refuter's kernel kill `hframe_unsa
 ⟦WHAT THE CAP BUYS⟧ `SocketBase` now carries `(A : ℝ) ≤ 2·R.x`, so every base the socket
 reaches obeys `X_d = A + s ≤ 2·R.x + H ≤ 3·R.x` (`socketBase_base_le_three_x`, §5 — `s ≤ L ≤
 H` and `H + 1 ≤ R.x` by `M4BridgeCover.regime_window_headroom`).  Since `gP1`'s right-hand
-side is ANTITONE in the base (`gP1_of_le`, §5), the whole `∀`-frame reduces to its TOP
+side is ANTITONE in the base (`gP1_of_le`, §5), the `gP1` line of the `∀`-frame reduces to its TOP
 instance (`gP1_at_socketBase`, §5): `gP1` at `X_d = 3·R.x` implies `gP1` at every base the
 socket reaches.  The `∀` is no longer a demand at infinity — it is one finite inequality.
 
@@ -146,8 +146,8 @@ the left is the register's own `x`-scale (`≈ 7000·loglog H + 1.25·10⁵` at 
 i.e. `≈ 7·10¹⁴` at the register cap `loglog H ≈ 10¹¹`), the right is `≈ 346.6·Adoor M` — the
 `P₁/M`-side, and `M` is chosen AFTER `R` in `m4_second_road`'s quantifier order with **no
 register gate bounding it from above** (every `M`-relative gate — ⟦gate 8⟧,
-`GRowsZeroGate`, ⟦C1⟧'s anchor — is an `M`-LOWER).  So the demand is met by taking `Adoor M`
-large, exactly like ⟦gate 8⟧.
+`GRowsZeroGate`, ⟦C1⟧'s anchor — is an `M`-LOWER).  ⚠️ A large `M` meets it at a fixed `R`, but a
+socket asks `2^{doorRowFloor M} ≤ H`, so `R` grows with `M`: ⟦THE `X_d`-SCALE COLLISION⟧ in `All`.
 
 ⟦HONESTLY FENCED — the demand is NOT implied by ⟦gate 8⟧⟧ ⟦gate 8⟧ gives
 `loglog H < 0.0578·Adoor M`, i.e. `Adoor M > 17.3·loglog H`, which supplies only
@@ -455,12 +455,12 @@ theorem m4_socket_discharged_bandfree (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 
   exact hcomp R M C₁ M₀ ε cU bU t₁ K δ₀ hM hδ₀ hHreg hb1 hc1 hframe hbase hcap
     (hbandslot hbandbase) harith
 
-/-! ## §5 — ⟦THE SATISFIABILITY OF `hframe`, AFTER THE (α) BASE CAP⟧
+/-! ## §5 — ⟦THE SATISFIABILITY OF `gP1`, AFTER THE (α) BASE CAP⟧
 
 **The (α) base-cap surgery, JYH-granted 2026-07-30.**  The header states the finding in
 prose; these three lemmas put it in the kernel.  Nothing below is consumed by §1–§4 — they
-are the checked form of *why* the frame hypotheses are now satisfiable, so the claim is an
-object and not a note. -/
+reduce `gP1` to one instance and do not show that it holds.  The frame as a whole fails, by `gRows`,
+at every socket base over `loglogFloor50` with `1 ≤ M`, `0 ≤ Ccc` (`doorFuseFrame_gRows_kill`). -/
 
 /-- **⟦THE CAPPED RANGE⟧** (`socketBase_base_le_three_x`) — every base
 `M4Assembly.SocketBase` reaches obeys `X_d = A + s ≤ 3·R.x`.
@@ -482,7 +482,7 @@ theorem socketBase_base_le_three_x {R : ChowlaRegime} {M H L q j A s : ℕ}
 `DoorFuseFrame.gP1` at a base `X` follows from `gP1` at ANY larger base `Y`, because
 `(log X)^{−1/500}` DECREASES as the base grows (`Real.rpow_le_rpow_of_nonpos`).
 
-This antitonicity is the whole reason the cap repairs the frame: on a range bounded ABOVE
+This antitonicity is what the cap uses, for `gP1` alone: on a range bounded ABOVE
 the `∀` collapses to its TOP instance, whereas on an up-set it collapses to a demand at
 infinity — i.e. to `False`. -/
 theorem gP1_of_le {M : ℕ} {Cs X Y : ℝ} (hX0 : 0 < X) (hX1 : (1 : ℝ) ≤ Real.log X)
@@ -500,8 +500,8 @@ capped range `X_d = 3·R.x`, gives `DoorFuseFrame.gP1` at EVERY base the socket 
 
 The remaining obligation is therefore finite and `M`-side:
 `loglog(3·R.x) + log(374784·C_s·e³) ≤ 500·(Adoor M)·log 2`.  It is an `M`-LOWER demand and
-`M` is chosen after `R`, so it is met by taking `Adoor M` large — see the module header
-⟦THE SATISFIABILITY, AFTER THE (α) BASE CAP⟧, including the honest fence that ⟦gate 8⟧ alone
+`M` is chosen after `R`; a large `M` meets it, but may leave no socket — see the module header
+⟦THE SATISFIABILITY OF `gP1`, AFTER THE (α) BASE CAP⟧, with its fence that ⟦gate 8⟧ alone
 does **not** imply it (short by `≈ 1.17×` on the same axis). -/
 theorem gP1_at_socketBase {R : ChowlaRegime} {M H L q j A s : ℕ} {Cs : ℝ}
     (hb : SocketBase R M H L q j A s)

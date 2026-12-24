@@ -35,14 +35,13 @@ landed sources. No landed proof is edited.
 namespace Salt.MR
 noncomputable section
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 open private norm_windowExpSum_trivial from Salt.Entropy.Chowla.MRTDoor
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
 set_option exponentiation.threshold 4000
-/-- **⟦STANDOFF TWIN⟧** `flat_v7_generic_h_Z` (`Salt/MR/StrideDoorAllGrades.lean:2397`): its
+/-- **⟦STANDOFF TWIN⟧** `flat_v7_generic_h_Z` (`Salt/MR/StrideDoorAllGrades.lean:2394`): its
 statement under the three standoff binders, its proof verbatim with `s16_bandLaneWinLH_holdsU`
 replaced by its twin. -/
 theorem flat_v7_generic_h_Z_of_standoff {cS : ℝ} (hcS : 0 < cS)
@@ -183,7 +182,6 @@ end Salt.MR
 namespace Salt.MR
 noncomputable section
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 open private norm_windowExpSum_trivial from Salt.Entropy.Chowla.MRTDoor
 open scoped BigOperators
@@ -191,7 +189,7 @@ open MeasureTheory
 open Salt.Entropy.Chowla
 set_option exponentiation.threshold 4000
 /-- **⟦STANDOFF TWIN⟧** `m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_L`
-(`Salt/MR/StrideDoorAllGrades.lean:3674`): its statement under the three standoff binders, its proof
+(`Salt/MR/StrideDoorAllGrades.lean:3671`): its statement under the three standoff binders, its proof
 verbatim with `m4_rowChi_capstone_perBlock_bounded_cs` replaced by its twin. -/
 theorem m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_L_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) {h : ℕ} (_hh : 0 < h)
@@ -259,7 +257,6 @@ end Salt.MR
 namespace Salt.MR
 noncomputable section
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 open private norm_windowExpSum_trivial from Salt.Entropy.Chowla.MRTDoor
 open scoped BigOperators
@@ -267,7 +264,7 @@ open MeasureTheory
 open Salt.Entropy.Chowla
 set_option exponentiation.threshold 4000
 /-- **⟦STANDOFF TWIN⟧** `m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_L`
-(`Salt/MR/StrideDoorAllGrades.lean:3739`): its statement under the three standoff binders, its proof
+(`Salt/MR/StrideDoorAllGrades.lean:3736`): its statement under the three standoff binders, its proof
 verbatim with `m4_hcap_at_door_perBlock_LH_gk_bounded_khoist_cs_L` replaced by its twin. -/
 theorem m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_L_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) {h : ℕ} (hh : 0 < h)
@@ -323,7 +320,6 @@ end Salt.MR
 namespace Salt.MR
 noncomputable section
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 open private norm_windowExpSum_trivial from Salt.Entropy.Chowla.MRTDoor
 open scoped BigOperators
@@ -331,7 +327,7 @@ open MeasureTheory
 open Salt.Entropy.Chowla
 set_option exponentiation.threshold 4000
 /-- **⟦STANDOFF TWIN⟧** `s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_L`
-(`Salt/MR/StrideDoorAllGrades.lean:4416`): its statement under the three standoff binders, its proof
+(`Salt/MR/StrideDoorAllGrades.lean:4413`): its statement under the three standoff binders, its proof
 verbatim with `m4_fuse_hcap_of_capWS_LH_gk_ceiling_khoist_cs_L` replaced by its twin. -/
 theorem s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_L_of_standoff {cS : ℝ}
     (hcS : 0 < cS)
@@ -372,14 +368,13 @@ end Salt.MR
 namespace Salt.MR
 noncomputable section
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 open private norm_windowExpSum_trivial from Salt.Entropy.Chowla.MRTDoor
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
 set_option exponentiation.threshold 4000
-/-- **⟦STANDOFF TWIN⟧** `flat_kswin_generic_h_Z` (`Salt/MR/StrideDoorAllGrades.lean:4467`): its
+/-- **⟦STANDOFF TWIN⟧** `flat_kswin_generic_h_Z` (`Salt/MR/StrideDoorAllGrades.lean:4464`): its
 statement under the three standoff binders, its proof verbatim with
 `s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_L` replaced by its twin. -/
 theorem flat_kswin_generic_h_Z_of_standoff {cS : ℝ} (hcS : 0 < cS)
@@ -546,14 +541,13 @@ end Salt.MR
 namespace Salt.MR
 noncomputable section
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 open private norm_windowExpSum_trivial from Salt.Entropy.Chowla.MRTDoor
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
 set_option exponentiation.threshold 4000
-/-- **⟦STANDOFF TWIN⟧** `flat_chain_generic_h_Z` (`Salt/MR/StrideDoorAllGrades.lean:5179`): its
+/-- **⟦STANDOFF TWIN⟧** `flat_chain_generic_h_Z` (`Salt/MR/StrideDoorAllGrades.lean:5176`): its
 statement under the three standoff binders, its proof verbatim with `flat_v7_generic_h_Z` ·
 `flat_kswin_generic_h_Z` replaced by their twins. -/
 theorem flat_chain_generic_h_Z_of_standoff {cS : ℝ} (hcS : 0 < cS)
@@ -574,14 +568,13 @@ end Salt.MR
 namespace Salt.MR
 noncomputable section
 open private xceil_flat_P xceil_flat_step from Salt.MR.XCeil
-open private flatCapH_shuffle from Salt.Entropy.Chowla.HloExportFlatH
 open private flatRootCapH_arc_k from Salt.MR.S16ComposeLH
 open private norm_windowExpSum_trivial from Salt.Entropy.Chowla.MRTDoor
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
 set_option exponentiation.threshold 4000
-/-- **⟦STANDOFF TWIN⟧** `strideDoorAllGradesW_holds` (`Salt/MR/StrideDoorAllGrades.lean:5233`): its
+/-- **⟦STANDOFF TWIN⟧** `strideDoorAllGradesW_holds` (`Salt/MR/StrideDoorAllGrades.lean:5230`): its
 statement under the three standoff binders, its proof verbatim with `flat_chain_generic_h_Z`
 replaced by its twin. -/
 theorem strideDoorAllGradesW_holds_of_standoff {cS : ℝ} (hcS : 0 < cS)

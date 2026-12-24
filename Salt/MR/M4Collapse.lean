@@ -98,10 +98,10 @@ choosable by the spine before any datum is exhibited:
 **(b) WITNESSED DATA** — what the spine must exhibit, and check non-vacuous: `C ≥ 0`,
 `U1floor`, `g`, then `δ`, `Braw`, `MS`, `MSan`, `MStr`, `M`, `k`.  `R` is NOT witnessed: the
 exit produces it (only `R.eps = ε`, `U1floor ≤ R.Hlo`, `g R.Hhi R.ω ≤ R.x` are visible).
-The anti-vacuity duty sits at line 11: the instances at the BOTTOM ladder rungs and the TOP
-dyadic length are where the scale page's coupling gate `h ≤ X·(log X)^{−1/5}` bites, and
-`hreach` + the `g`-arm are what buy the room (`doorLadder R.x H k ≤ R.x/R.ω` with `R.x`
-chosen against `R.ω·R.Hhi`).
+The anti-vacuity duty sits at line 11 and IS NOT MET: at `Kbox ≥ 0`, `Ccc ≥ 10⁻⁸` the register
+has no instance (`doorRowCarriedT0_empty`), and the proof's `Ccc` is above 1.  (The coupling gate
+`h ≤ X·(log X)^{−1/5}` alone has room: `hreach` + the `g`-arm, `doorLadder R.x H k ≤ R.x/R.ω`
+with `R.x` chosen against `R.ω·R.Hhi`.)  Lines 2, 6 to 8 and 15 collide too (`M4Spine` §3).
 
 **(c) THE ONE ANALYTIC ITEM STILL CARRIED** — `M4ChiFreeRowMeanSq R M MS`.  See ⟦THE WALL⟧.
 
@@ -152,9 +152,9 @@ but DERIVED, through `M4CoprimeSupply.m4_coprimeN_supplied` and
 `M4NonCoprime.m4_nonCoprime_classMeanSq_N`, from the free-base row datum
 `M4ChiFreeRowMeanSq R M MS` at the register's own grade `MS`.
 
-What remains carried is ONE analytic item — that row datum — plus regime arithmetic.  The
-module header enumerates the whole register (⟦THE FINAL REGISTER⟧) and says precisely why
-the row datum is not itself discharged here (⟦THE WALL⟧). -/
+Still carried: that row datum (⟦THE WALL⟧ in the module header says why) and regime arithmetic.
+⚠️ The register that line 11 asks for has no instance at the proof's `Ccc = 2e^{19/log 2} + 1`
+(`doorRowCarriedT0_empty`): it holds only where its `∀` ranges over nothing. -/
 theorem m4_wave_closed_coprime_discharged (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
@@ -250,7 +250,7 @@ set_option maxHeartbeats 1600000 in
 -- under six binders) and elaborates it against §1's; the proof itself is one destructuring
 /-- **THE COLLISION FORM** (`m4_wave_closed_coprime_discharged_False`).  §1's register with
 `logChowla2Fails R.eps R.x R.ω` assumed: the chain closes to `False`.  Byte-for-byte §1 with
-`¬ P` read as `P → False`. -/
+`¬ P` read as `P → False`; §1's warning on line 11 holds here too. -/
 theorem m4_wave_closed_coprime_discharged_False (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
@@ -341,7 +341,7 @@ The only literal this file reads directly is
 
 
 /-- **THE M4 WAVE, BOTH ARMS DISCHARGED, AT THE LEVER** — `m4_wave_closed_coprime_discharged`
-(:158). -/
+(:158).  Its ⚠️ holds here at every `K` (`doorRowCarriedT0_gk_empty`). -/
 theorem m4_wave_closed_coprime_discharged_gk (K : ℕ) (hK : K ≤ 170000000) (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
@@ -428,7 +428,7 @@ theorem m4_wave_closed_coprime_discharged_gk (K : ℕ) (hK : K ≤ 170000000) (Q
   exact hnc H hlo hhi q hq hqQ i hik r hrq
 
 /-- **THE SAME, IN `False` FORM, AT THE LEVER** —
-`m4_wave_closed_coprime_discharged_False` (:254). -/
+`m4_wave_closed_coprime_discharged_False` (:254).  §1's ⚠️ holds here at every `K`. -/
 theorem m4_wave_closed_coprime_discharged_False_gk (K : ℕ) (hK : K ≤ 170000000)
     (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),

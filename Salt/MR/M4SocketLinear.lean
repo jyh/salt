@@ -11,7 +11,7 @@ import Salt.MR.M4ArithRhoLinear
 
 ⟦COMPOSE-FLAT-2⟧'s ladder re-cut, at the FINAL FUSE.  This page carries the `_L` twin family
 of `M4SocketDischarge` (the socket discharged in its honest conditional form, the `T₀`-band
-slot, the (α) base-cap satisfiability lemmas) and of `S11CoefWS` (the untwisted puncture pair
+slot, the (α) base-cap lemmas for `gP1`) and of `S11CoefWS` (the untwisted puncture pair
 law and its witness) at `AdoorL M = 2^36·M`.
 
 PURELY ADDITIVE: no landed declaration moves.
@@ -370,7 +370,7 @@ theorem m4_socket_discharged_bandfree_L (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp 
   exact hcomp R M C₁ M₀ ε cU bU t₁ K δ₀ hM hδ₀ hHreg hb1 hc1 hframe hbase hcap
     (hbandslot hbandbase) harith
 
-/-! ## §5 — ⟦THE SATISFIABILITY OF `hframe`⟧ AT THE LINEAR DOOR
+/-! ## §5 — ⟦`gP1` FROM ONE INSTANCE⟧ AT THE LINEAR DOOR (`gRows`: `doorFuseFrame_L_gRows_kill`)
 
 `socketBase_base_le_three_x` is door-FREE and applies verbatim through
 `ArithPageLinear.socketBase_of_socketBaseL`. -/

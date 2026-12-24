@@ -110,15 +110,6 @@ theorem qdiag_eq_yMsq_sum (R W' : ℕ) (m : Fin 5) (F : Poly) :
 
 /-! ## Steps 2–3: the pointwise contraction and the `|Inn|` bound -/
 
-/-- The cast of `Qabs F` to `ℝ` is the sum of the cast coefficients' absolute values
-(`Rat.cast_list_sum`, `Rat.cast_abs`). -/
-private lemma Qabs_cast_R (F : Poly) :
-    ((Qabs F : ℚ) : ℝ) = (F.map (fun m => |(m.2 : ℝ)|)).sum := by
-  unfold Qabs
-  rw [Rat.cast_list_sum, List.map_map]
-  refine congrArg List.sum (List.map_congr_left fun m _ => ?_)
-  simp only [Function.comp_apply, Rat.cast_abs]
-
 /-- **General `|yF| ≤ Qabs F`** (the `Fstar1`-free version of W4-4's
 `yF_Fstar1_abs_le_one`).  Off the box `yF` vanishes; on the box each coordinate
 `t i = log(s i)/log R ∈ [0,1]`, so the budget-`0` monomial bound gives
@@ -139,7 +130,7 @@ theorem yF_abs_le_Qabs (R W' : ℕ) (F : Poly) (s : Fin 5 → ℕ) :
       rw [div_le_one hLpos]
       exact Real.log_le_log (by exact_mod_cast kSieveIndex_coord_pos hs i)
         (by exact_mod_cast (kSieveIndex_coord_lt hs i).le)
-    rw [eval_ofPoly, Qabs_cast_R]
+    rw [eval_ofPoly, Qabs_cast]
     refine le_trans (jlist_abs_sum_le F _) (list_sum_le_sum F _ _ (fun a _ => ?_))
     have hprod0 : 0 ≤ ∏ i, (Real.log (s i) / Real.log R) ^ a.1 i :=
       Finset.prod_nonneg (fun i _ => pow_nonneg (ht0 i) _)
@@ -150,7 +141,7 @@ theorem yF_abs_le_Qabs (R W' : ℕ) (F : Poly) (s : Fin 5 → ℕ) :
     calc |(a.2 : ℝ)| * ∏ i, (Real.log (s i) / Real.log R) ^ a.1 i
         ≤ |(a.2 : ℝ)| * 1 := mul_le_mul_of_nonneg_left hprod1 (abs_nonneg _)
       _ = |(a.2 : ℝ)| := mul_one _
-  · rw [abs_zero, Qabs_cast_R]
+  · rw [abs_zero, Qabs_cast]
     apply List.sum_nonneg
     intro x hx; rw [List.mem_map] at hx
     obtain ⟨mo, _, rfl⟩ := hx; exact abs_nonneg _
@@ -224,11 +215,6 @@ theorem absInn_le_pas (R W' : ℕ) (m : Fin 5) (F : Poly) (hQ : Qabs F ≤ 1)
     _ = Salt.Maynard.phiAtomSum R W' := by simp
 
 /-! ## Step 4: the crude 4-dim `g`-moment and the summed contraction bound -/
-
-/-- `0 ≤ phiAtomSum z W'`: a sum of nonnegative terms. -/
-lemma pas_nn (z W' : ℕ) : 0 ≤ Salt.Maynard.phiAtomSum z W' := by
-  unfold Salt.Maynard.phiAtomSum
-  exact Finset.sum_nonneg (fun x _ => by positivity)
 
 /-- **Step 4 g-moment (crude, PAS-relative).** The 4-dimensional `1/∏g`-moment
 over the pinned box `uₘ = 1` is `≤ (2·PAS)⁴`: reindex to `kSieveIndex 4`
@@ -329,7 +315,7 @@ theorem qdiag_gap (F : Poly) (m : Fin 5) (hQ : Qabs F ≤ 1)
   have hDpos : (0 : ℝ) < (D : ℝ) := by
     have h : (300 : ℝ) ≤ (D : ℝ) := by exact_mod_cast hD
     linarith
-  have hPAS00 : 0 ≤ Salt.Maynard.phiAtomSum R W' := pas_nn R W'
+  have hPAS00 : 0 ≤ Salt.Maynard.phiAtomSum R W' := phiAtomSum_nonneg R W'
   set c₀ : ℝ := lemma53Const * 5 with hc₀def
   set κinv : ℝ := (W' : ℝ) / W'.totient with hκinvdef
   set X : ℝ := (W'.totient : ℝ) / W' * Real.log R with hXdef

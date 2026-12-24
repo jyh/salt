@@ -223,10 +223,10 @@ here at flat regimes only), the log-Chowla-2 spine's ONE witnessed regime (x, ω
 two-sided sign-mass floor: on the window (x/ω, x], each of the two λ(n)λ(n+1) sign
 classes carries harmonic log-mass at least ((1−ε)·log ω − 1)/2, hence at least
 (1/4)·log ω − 1/2 — and that floor is POSITIVE (≥ 31.75, via the regime's own
-129 ≤ log ω). Log-weighted, fixed-ε, single regime, door-conditional; this is a
-non-degeneracy bound, NOT equidistribution and NOT natural-density Chowla (Tao's
-transport disclaimer, chowla.txt:196-200; the grade-inflation law,
-wall3-d4-ratified.md:401)." -/
+129 ≤ log ω). Log-weighted, fixed-ε, single regime, door-conditional; NOT equidistribution and
+NOT natural-density Chowla (Tao's transport disclaimer, chowla.txt:196-200)." **No content as
+stated** (`Salt.MR.sign_split_door_only_isFree`): `δ₀` may depend on `R`, and at some regime
+the door is false for every small `δ`. -/
 theorem sign_split_door_only :
     ∃ (δ₀ : ℝ) (R : ChowlaRegime), 0 < δ₀ ∧
       ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → MRTUniformityXi R δ →

@@ -31,17 +31,6 @@ open scoped BigOperators
 
 namespace Salt.Entropy.Chowla
 
-/-- Mutual information is symmetric at the window pair (a re-statement of the
-`private` twin in `TowerDischarge.lean`): `entropy_decrement` produces the
-`liouville : residue` order, the shell consumes `residue : liouville`. -/
-private lemma mutualInfo_window_comm' (R : ChowlaRegime) (H : ℕ) :
-    I[residueWindow R.eps H : liouvilleWindow H ; logMeasure R.x R.ω]
-      = I[liouvilleWindow H : residueWindow R.eps H ; logMeasure R.x R.ω] := by
-  simp only [mutualInfo_def]
-  rw [entropy_comm (measurable_residueWindow R.eps H) (measurable_liouvilleWindow H)
-    (logMeasure R.x R.ω)]
-  ring
-
 /-- **The spine contradiction, constants lifted to parameters.**  This is the
 body of `log_chowla_two_conditional` (`SpineClose.lean` lines 92–181) with the
 four producer chains (`hreduce_holds_final`, `primeWindow_sum_inv_ge`,
@@ -477,7 +466,7 @@ theorem log_chowla_two_final :
   intro δ hδpos hδ hdoor t g ht hg hgle hbud1 hfail
   have hI : I[residueWindow R.eps H : liouvilleWindow H ; logMeasure R.x R.ω]
       ≤ (H : ℝ) / (Real.log H * Real.log (Real.log (Real.log H))) := by
-    rw [mutualInfo_window_comm']; exact hMI
+    rw [mutualInfo_window_comm]; exact hMI
   have hbudget2 : K * δ < 1 * (R.eps : ℝ) := by
     have hle : K * δ ≤ K * ((R.eps : ℝ) / (2 * K)) :=
       mul_le_mul_of_nonneg_left hδ (le_of_lt hK)
@@ -575,7 +564,7 @@ theorem log_chowla_two_final_xi :
   have hδnn : (0 : ℝ) ≤ δ := le_of_lt hδpos
   have hI : I[residueWindow R.eps H : liouvilleWindow H ; logMeasure R.x R.ω]
       ≤ (H : ℝ) / (Real.log H * Real.log (Real.log (Real.log H))) := by
-    rw [mutualInfo_window_comm']; exact hMI
+    rw [mutualInfo_window_comm]; exact hMI
   -- δ-threading: K·δ ≤ K·(ε/(2K)) = ε/2 < ε = 1·ε (margin 2; c₀ = 1)
   have hbudget2 : K * δ < 1 * (R.eps : ℝ) := by
     have hle : K * δ ≤ K * ((R.eps : ℝ) / (2 * K)) :=
@@ -781,7 +770,7 @@ theorem log_chowla_two_budget_head :
   haveI : NeZero H := ⟨by omega⟩
   have hI : I[residueWindow R.eps H : liouvilleWindow H ; logMeasure R.x R.ω]
       ≤ (H : ℝ) / (Real.log H * Real.log (Real.log (Real.log H))) := by
-    rw [mutualInfo_window_comm']; exact hMI
+    rw [mutualInfo_window_comm]; exact hMI
   have hxiR : ∀ (H' : ℕ) [NeZero H'], H₀xi ≤ H'
       → ((bigXi R.eps H').card : ℝ) ≤ K := by
     intro H' hne hh
@@ -892,7 +881,7 @@ theorem log_chowla_two_budget_head_g :
   haveI : NeZero H := ⟨by omega⟩
   have hI : I[residueWindow R.eps H : liouvilleWindow H ; logMeasure R.x R.ω]
       ≤ (H : ℝ) / (Real.log H * Real.log (Real.log (Real.log H))) := by
-    rw [mutualInfo_window_comm']; exact hMI
+    rw [mutualInfo_window_comm]; exact hMI
   have hxiR : ∀ (H' : ℕ) [NeZero H'], H₀xi ≤ H'
       → ((bigXi R.eps H').card : ℝ) ≤ K := by
     intro H' hne hh
@@ -926,12 +915,12 @@ theorem log_chowla_two_budget_head_g :
     ht hg hgle hI hbudget1 hbudget2 hfail
 
 /-- **THE Ξ_H door-only terminal (rung R7, T-XI).**  The SPINE-BUDGET head at
-`extraFloor := 0`: there is a witnessed regime `R` and a door threshold `δ₀ > 0`
-at which log-Chowla-2 does NOT fail, conditional ONLY on the Ξ_H-restricted
-Matomäki–Radziwiłł–Tao door `MRTUniformityXi R δ` at any `δ ≤ δ₀`.  Unlike
-`log_chowla_two_final_xi`, there is NO residual `t`/`g`/`hbudget1` block — it is
-discharged inside the head (`hbudget1_witness`).  This is the surface S8's door
-lane should now cite; `log_chowla_two_final_xi` is superseded as citation (F0). -/
+`extraFloor := 0`: some regime `R` and `δ₀ > 0` such that log-Chowla-2 does not fail at `R`, given
+the Ξ_H-restricted door `MRTUniformityXi R δ` at a `δ ≤ δ₀`; no `t`/`g`/`hbudget1` residual.
+**No content as stated** (`Salt.MR.log_chowla_two_door_only_xi_isFree`): `δ₀` may depend on `R`,
+and at a regime with `0 ∈ Ξ_H` at every `H` of its range the door is false for
+`δ < 1/(R.Hlo + 1)` (`Salt.MR.mrtUniformityXi_floor`). The one to cite is
+`log_chowla_two_budget_head`, where `ε` and `δ₀` come before `R`. -/
 theorem log_chowla_two_door_only_xi :
     ∃ (δ₀ : ℝ) (R : ChowlaRegime), 0 < δ₀ ∧
       ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → MRTUniformityXi R δ →
@@ -940,13 +929,13 @@ theorem log_chowla_two_door_only_xi :
   obtain ⟨R, _hReps, _h0Hlo, hδbody⟩ := hbody 0
   exact ⟨δ₀, R, hδ₀pos, hδbody⟩
 
-/-- **THE full door-only terminal (rung R7, T-FULL).**  Identical to
-`log_chowla_two_door_only_xi` but consuming the full `∀ α`-outside door
-`MRTUniformity R δ`, derived from the Ξ_H-restricted terminal via the landed
-kernel-checked implication `mrtUniformity_implies_xi` (MRTDoor).  The full door
-implies its Ξ_H restriction, so this is a strict corollary — no second core
-replay, no statement change.  Both door-only terminals are free of the `t`/`g`/`hbudget1`
-residual; it survives only in the superseded `log_chowla_two_final(_xi)`. -/
+/-- **THE full door-only terminal (rung R7, T-FULL).**  As `log_chowla_two_door_only_xi`, from the
+full `∀ α` door `MRTUniformity R δ`, by `mrtUniformity_implies_xi` (MRTDoor): a corollary.
+**No content as stated** (`Salt.MR.cert_log_chowla_door_only_isFree`): `δ₀` may depend on `R`, and
+the door is false for `δ < 1/(R.Hlo + 1)` (`Salt.MR.mrtUniformity_floor`). The one to cite is
+`log_chowla_two_budget_head`, where `ε` and `δ₀` come before `R`. Both door-only terminals are
+free of the `t`/`g`/`hbudget1` residual; it survives only in the superseded
+`log_chowla_two_final(_xi)`. -/
 theorem log_chowla_two_door_only :
     ∃ (δ₀ : ℝ) (R : ChowlaRegime), 0 < δ₀ ∧
       ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → MRTUniformity R δ →
@@ -1016,7 +1005,7 @@ theorem log_chowla_two_budget_head_g_45 :
   haveI : NeZero H := ⟨by omega⟩
   have hI : I[residueWindow R.eps H : liouvilleWindow H ; logMeasure R.x R.ω]
       ≤ (H : ℝ) / (Real.log H * Real.log (Real.log (Real.log H))) := by
-    rw [mutualInfo_window_comm']; exact hMI
+    rw [mutualInfo_window_comm]; exact hMI
   have hxiR : ∀ (H' : ℕ) [NeZero H'], H₀xi ≤ H'
       → ((bigXi R.eps H').card : ℝ) ≤ K := by
     intro H' hne hh
@@ -1356,7 +1345,7 @@ theorem log_chowla_two_budget_head_g_sq_count :
   haveI : NeZero H := ⟨by omega⟩
   have hI : I[residueWindow R.eps H : liouvilleWindow H ; logMeasure R.x R.ω]
       ≤ (H : ℝ) / (Real.log H * Real.log (Real.log (Real.log H))) := by
-    rw [mutualInfo_window_comm']; exact hMI
+    rw [mutualInfo_window_comm]; exact hMI
   have hepscR : (R.eps : ℝ) ≤ cE / (32 * Real.log 4) := by rw [hReps]; exact hεcE
   have hH₀ : max H₀red H₀D3 ≤ H :=
     le_trans (le_trans (le_trans (le_trans (le_max_left _ _) (le_max_left _ _))

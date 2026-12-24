@@ -322,8 +322,9 @@ CHARACTER-BLIND and ROW-BLIND arithmetic; what moves is only the Lemma-12 summan
 prefactor, `960·3 = 2880` where the three-row chain has `480·3 = 1440`.
 
 The `244` and `3/2` steps are `ThmA2Rows`' own lemmas (`a2_term2_weigh`, `a2_term4_weigh`).
-`M4RowsChi`'s other weighing helpers are `private` to that file (as `ThmA2Rows`' gate lemma is), so
-the rest of the page is re-derived here at its own names, from `(X/h)/X_d ≤ 4/h` and `w ≤ 1`. -/
+The row, level-1 and ball weighs are `M4RowsChi`'s (`m4_row_weigh`, `m4_level1_weigh`,
+`m4_ball_weigh`). Its gate lemma is `private` to that file (as `ThmA2Rows`' is), so the gates and
+the Lemma-12 weigh are re-derived here at their own names, from `(X/h)/X_d ≤ 4/h` and `w ≤ 1`. -/
 
 /-- **THE FOUR NUMERALS** (`d5_weight_gates`) — `M4RowsChi.m4_weight_gates` at its own name
 (that one is `private`).  With `w := (X/h)/T`: `0 ≤ w ≤ 1`, and the four `T`-linear factors
@@ -847,7 +848,7 @@ the ⟦PROVISIONAL⟧ tag below is DISCHARGED: these three are the canonical min
 back into `M4Assembly` is a one-commit maestro decision, not an executor's; nothing
 downstream is missing either way.
 
-⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_end` (:794) was banked BLOCKED on
+⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_end` (:795) was banked BLOCKED on
 `M4Assembly.DoorFuseFrame_gk` and `M4Assembly.m4_chiFreeRowSq_sum_at_door_gk`.  Both exist
 now, and the twin is landed in `§GK.wire` below — one `exact`, as predicted.
 (`DoorFuseFrame` moves ONLY through its `gRows` field, `ThmA2.a2RowsSum M Xd`; its `gP1`
@@ -1070,7 +1071,7 @@ with those names substituted.  `hK : K ≤ 1.7·10⁸` is the slot supplier's fr
 condition, inherited. -/
 
 /-- **⟦ITEM 11⟧ AT THE ASSEMBLY WIRE, AT THE LEVER** —
-`m4_chiSummedFreeRow_of_doorAssembly_end` (:794). -/
+`m4_chiSummedFreeRow_of_doorAssembly_end` (:795). -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_end_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Ct Cp : ℝ, 0 < Ct ∧ 0 < Cp ∧
       ∀ (R : ChowlaRegime) (M : ℕ) (C₁ M₀ ε : ℕ → ℝ) (RSbig : ℕ → ℕ → ℝ)

@@ -273,8 +273,8 @@ its binding order):
     **⟦R-P5, wave P-1⟧ the socket now carries THREE BASE ANTECEDENTS inside its own
     `∀`-prefix** (`2^j ≤ A`, `√H ≤ A`, `R.x ≤ 16·R.ω·arcDen 12 H·A` — see `M4ChiSummed`'s
     header), **and ⟦(α)⟧ a FOURTH, the base cap `A ≤ 2·R.x`** (the (α) base-cap surgery,
-    JYH-granted 2026-07-30; it is what makes the door's `DoorFuseFrame_L` hypotheses
-    satisfiable — see `M4ChiSummed`'s ⟦THE (α) BASE-CAP SURGERY⟧).  All four only WEAKEN the
+    JYH-granted 2026-07-30; it bounds what `DoorFuseFrame_L.gP1` asks, though `gRows` still
+    fails there — see `M4ChiSummed`'s ⟦THE (α) BASE-CAP SURGERY⟧).  All four only WEAKEN the
     socket, so this register line gains NOTHING: no new conjunct, no new gate, no anchor
     movement, and the port adds ZERO `H`-demand.  The cap is discharged INSIDE this
     theorem's proof, at §3's `m4_blockMeanSqBlk2_of_chiSummed_L`, from `doorLadder_le_start`
@@ -1475,7 +1475,7 @@ set_option maxHeartbeats 1600000 in
 /-- **THE ENDPOINT PROJECTION** (`doorRowCarriedT0_endpoint_L`).  Every instance of the
 per-instance register asserts that the door's sieved χ-twisted datum VANISHES at the block
 bottom `X_d`.  Its only discharge route is `X_d ∉ 𝒮`
-(`M4Band.memSCoeff_eq_zero_of_not_memS`). -/
+(`M4Band.memSCoeff_eq_zero_of_not_memS`).  The register is empty at `Kbox ≥ 0`, `Ccc ≥ 10⁻⁸`. -/
 theorem doorRowCarriedT0_endpoint_L {Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ}
     {q : ℕ} {χ : DirichletCharacter ℂ q} {M Xd j : ℕ} {B : ℝ}
     (hreg : DoorRowCarriedT0_L Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail χ M Xd j B) :
@@ -1489,8 +1489,8 @@ line — gate 11, at the `d = 1` instance — forces the sieved χ-twisted datum
 interval of `H + 2` consecutive integers at the bottom of every ladder block, at every window
 length in range.  With `q = 1` (admissible: `1 ≤ arcDen 12 H`) there is no character zero
 available, so the demand is `X_d ∉ 𝒮` for every one of those `H + 2` integers — while `𝒮` is
-the Ramaré sieve, which keeps almost every integer.  The `s`-freedom `M4DoorClose`'s ⟦ENDPOINT
-CONVENTION⟧ points at was spent by `M4Maximal.M4ChiDyadicRowMeanSq`'s own `∀ s`. -/
+the Ramaré sieve, which keeps almost every integer.  The `s`-freedom of `M4DoorClose`'s
+⟦ENDPOINT CONVENTION⟧ is spent. Gate 11's register is empty at `Kbox ≥ 0`, `Ccc ≥ 10⁻⁸`. -/
 theorem m4_register_forces_endpoint_interval_L
     {R : ChowlaRegime} {M k : ℕ} {MS : ℕ → ℕ → ℝ}
     {Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ}
@@ -1515,7 +1515,7 @@ theorem m4_register_forces_endpoint_interval_L
   simpa using hz
 
 /-- **THE REGISTER PINS THE ENDPOINT, AT THE LEVER** — `doorRowCarriedT0_endpoint_L`
-(:1479). -/
+(:1479).  No instance at `Kbox ≥ 0`, `Ccc ≥ 10⁻⁸`: `doorRowCarriedT0_L_gk_empty`. -/
 theorem doorRowCarriedT0_endpoint_L_gk (K : ℕ) {Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ}
     {q : ℕ} {χ : DirichletCharacter ℂ q} {M Xd j : ℕ} {B : ℝ}
     (hreg : DoorRowCarriedT0_L_gk K Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail χ M Xd j B) :
@@ -1525,7 +1525,7 @@ theorem doorRowCarriedT0_endpoint_L_gk (K : ℕ) {Kbox X₀w Cq cq T₀ Xcap Cs 
   repeat (first | exact hc.1 | replace hc := hc.2)
 
 /-- **THE REGISTER FORCES THE WHOLE INTERVAL, AT THE LEVER** —
-`m4_register_forces_endpoint_interval_L` (:1494). -/
+`m4_register_forces_endpoint_interval_L` (:1494); same note on gate 11's register. -/
 theorem m4_register_forces_endpoint_interval_L_gk (K : ℕ)
     {R : ChowlaRegime} {M k : ℕ} {MS : ℕ → ℕ → ℝ}
     {Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ}

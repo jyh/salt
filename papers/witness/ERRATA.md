@@ -83,7 +83,7 @@ band lane, eight numeric riders on constants the theorem itself produces, and tw
 (`logChowla2_witnessed_scale_flat_L_v2` (`Salt/MR/S16FlatFinal.lean:131`), Theorem thm:pearl, takes `A₀` with
 `162 ≤ A₀` and produces one `A` with `A₀ ≤ A`; the manuscript's own :1201–1202 says "the theorem produces, for every
 `A₀`, some `A ≥ A₀`". The hoisted form of §sec:limit, `logChowla2_witnessed_scale_flat_L_v2_uniform`
-(`Salt/MR/S16Uniform.lean:978`), does hold at every `A` with `162 ≤ A` and `budgetAFlat ε β ≤ A`, but
+(`Salt/MR/S16Uniform.lean:973`), does hold at every `A` with `162 ≤ A` and `budgetAFlat ε β ≤ A`, but
 `budgetAFlat ε β = 2304·log 4/(ε⁶β²)` is computed from constants the theorem produces, and only `0 < β` is known of
 `β`, so that floor is not explicit.)
 
@@ -126,11 +126,11 @@ $\delta_0$ & the spine's budget decrement & $\tfrac{1}{838400}\le\delta_0$, true
 
 (`logChowla2_witnessed_scale_flat_L_v2` (`Salt/MR/S16FlatFinal.lean:131`), Theorem thm:pearl, states only the lower
 bound `1/838400 ≤ δ₀`. The witness its proof exports is the head's mint `δ₀ = cD3/(16·C)·ε/4`
-(`Salt/Entropy/Chowla/HloExportFlat.lean:271`) at `cD3 = 1/4` (`Salt/Entropy/Chowla/HeadPinLeaves.lean:74`),
-`C = 1 + 2·(2·log 4) = 1 + 8·log 2 ≈ 6.5452` (`HeadPinLeaves.lean:142`, called at `HloExportFlat.lean:247`) and
+(`Salt/Entropy/Chowla/HloExportFlat.lean:265`) at `cD3 = 1/4` (`Salt/Entropy/Chowla/HeadPinLeaves.lean:74`),
+`C = 1 + 2·(2·log 4) = 1 + 8·log 2 ≈ 6.5452` (`HeadPinLeaves.lean:142`, called at `HloExportFlat.lean:241`) and
 `ε = 1/500`, which is `1/(128000·(1 + 8·log 2)) ≈ 1/837782.7`, above the pin by 0.074 %. The pin is that mint's floor
 at `1/4 ≤ cD3` and the cap `C ≤ 655/100`: `eps500_pin_facts` (`Salt/Entropy/Chowla/HeadPinEps.lean:30`) proves
-`1/838400 ≤ cD3/(16·C)·ε/4` under those bounds. At `h`, `hδ₀le` (`Salt/MR/StridePairReceipt.lean:1865`) bounds the
+`1/838400 ≤ cD3/(16·C)·ε/4` under those bounds. At `h`, `hδ₀le` (`Salt/MR/StridePairReceipt.lean:1862`) bounds the
 same mint above by `1/(837782·h²)`. The $\varepsilon$ row's "attained exactly" holds: `eps500_pin_facts` gives
 `ε = 1/500`. Found by kent's non-author read of salt's O88 records, 2026-11-28.)
 

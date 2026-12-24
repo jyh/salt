@@ -512,8 +512,8 @@ def DoorRowT0Gates (Kbox X₀w : ℝ) (q Ddis : ℕ) (X Xw Dmask : ℝ) : Prop :
     (seamT0 X + Tstar (2 * X) (Real.log (2 * X)) ≤ 3 * X) ∧
     ((Ddis : ℝ) ^ (-(1 / 4 : ℝ)) ≤ Real.log X ^ (-(1009 : ℝ) / 90000))
 
-/-- **THE DOOR ROW'S CARRIED REGISTER, ARM 1 DISCHARGED** (`DoorRowCarriedT0`).  See §4's
-header for the exact diff against `M4DoorClose.DoorRowCarried`. -/
+/-- **THE DOOR ROW'S CARRIED REGISTER, ARM 1 DISCHARGED** (`DoorRowCarriedT0`); the diff is in §4's
+header.  No instance at `Kbox ≥ 0`, `Ccc ≥ 10⁻⁸`: `doorRowCarriedT0_empty` (`T0RegisterEmpty`). -/
 def DoorRowCarriedT0 (Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ)
     {q : ℕ} (χ : DirichletCharacter ℂ q) (M Xd j : ℕ) (B : ℝ) : Prop :=
   ∃ (P Q Ddis : ℕ) (Mt kk Dd : ℕ → ℕ) (Xa : ℕ → ℝ)
@@ -664,8 +664,8 @@ every conjunct transports verbatim, and the ONE that does not — the `T₀`-ban
 supplied by `m4_t0band_discharged` from `DoorRowT0Gates` plus the register's own `(X_d : ℝ) = X`,
 `0 ≤ Cb`, `ShortIntervalDatum Cb` and mask-debit conjuncts.
 
-⟦K6⟧ `Kbox` and `X₀w` are hoisted OUTSIDE every quantifier, exactly as the register's other
-eight opaque constants are. -/
+⟦K6⟧ `Kbox ≥ 0` and `X₀w` are hoisted OUTSIDE every quantifier; the register's other ten constants
+stand under the `∀`.  At `Ccc ≥ 10⁻⁸` the premise has no instance (`doorRowCarriedT0_empty`). -/
 theorem doorRowCarried_of_t0free (Qm : ℕ) :
     ∃ Kbox X₀w : ℝ, 0 ≤ Kbox ∧ 0 < X₀w ∧
       ∀ (Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ) (q : ℕ) [NeZero q]
@@ -704,11 +704,11 @@ theorem doorRowCarried_of_t0free (Qm : ℕ) :
 set_option maxHeartbeats 1600000 in
 -- `m4_wave_structurally_closed`'s own budget: its register mentions `DoorRowCarriedT0`
 -- under six binders, and that is the whole cost
-/-- **THE M4 WAVE, `T₀`-ARM DISCHARGED** (`m4_wave_closed_T0_discharged`).
-`M4DoorClose.m4_wave_structurally_closed` composed with §4's bridge: the register's ARM-1 line
-now reads `DoorRowCarriedT0`, i.e. the `T₀`-band integral is DERIVED, not assumed.  What remains
-carried is ONE analytic arm — the coprime supply `M4CoprimeBlockMeanSq` — plus regime
-arithmetic. -/
+/-- **THE M4 WAVE, `T₀`-ARM DISCHARGED** (`m4_wave_closed_T0_discharged`): §4's bridge applied to
+`M4DoorClose.m4_wave_structurally_closed`.  The ARM-1 line reads `DoorRowCarriedT0`: the `T₀`-band
+integral is DERIVED.  Still carried: the coprime supply `M4CoprimeBlockMeanSq`, regime arithmetic.
+⚠️ The proof takes `Ccc = 2e^{19/log 2} + 1`, where `DoorRowCarriedT0` has no instance
+(`doorRowCarriedT0_empty`): that line holds only where its `∀` ranges over nothing. -/
 theorem m4_wave_closed_T0_discharged (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
@@ -785,9 +785,9 @@ The `T₀`-discharge page at `G := s13GK K M`.
 /-- **THE DOOR ROW'S CARRIED REGISTER, ARM 1 DISCHARGED, AT THE G-LEVER**
 (`DoorRowCarriedT0_gk`) — `DoorRowCarriedT0` (:517) with `(K : ℕ)` first and every
 `3072·M` at `s13GK K M`.  `a2RowsSum M Xd`, `a2Level1 M`, `calH (H1door M)` and
-`doorRowFloor M` are LEVEL 1, hence K-INVARIANT, and keep their landed names — the same
-convention `M4DoorClose.DoorRowCarried_gk` fixes.  `DoorRowT0Gates` is `G`-FREE (it names no
-`M` at all) and is NOT twinned. -/
+`doorRowFloor M` are LEVEL 1, hence K-INVARIANT, and keep their landed names, as in
+`M4DoorClose.DoorRowCarried_gk`.  `DoorRowT0Gates` names no `M` and is NOT twinned.  No instance
+at `Kbox ≥ 0`, `Ccc ≥ 10⁻⁸`, whatever `K` is: `doorRowCarriedT0_gk_empty`. -/
 def DoorRowCarriedT0_gk (K : ℕ) (Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ)
     {q : ℕ} (χ : DirichletCharacter ℂ q) (M Xd j : ℕ) (B : ℝ) : Prop :=
   ∃ (P Q Ddis : ℕ) (Mt kk Dd : ℕ → ℕ) (Xa : ℕ → ℝ)
@@ -1030,8 +1030,8 @@ theorem m4_t0band_discharged_gk (K : ℕ) (Q : ℕ) :
     Dmask t k hq hsq4096 hsqXw hXwX hCb0 hCbound (hdebit 𝒥 h𝒥) hthr hgt hkXw hk2X
 
 set_option maxHeartbeats 4000000 in
-/-- **THE BRIDGE, AT THE G-LEVER** (`doorRowCarried_of_t0free_gk`) — the
-levered `T₀`-free register implies `M4DoorClose.DoorRowCarried_gk`, conjunct by conjunct. -/
+/-- **THE BRIDGE, AT THE G-LEVER**: the levered `T₀`-free register (no instance at `Kbox ≥ 0`,
+`Ccc ≥ 10⁻⁸`: `doorRowCarriedT0_gk_empty`) implies `M4DoorClose.DoorRowCarried_gk`. -/
 theorem doorRowCarried_of_t0free_gk (K : ℕ) (Qm : ℕ) :
     ∃ Kbox X₀w : ℝ, 0 ≤ Kbox ∧ 0 < X₀w ∧
       ∀ (Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ) (q : ℕ) [NeZero q]
@@ -1072,7 +1072,7 @@ set_option maxHeartbeats 1600000 in
 -- `m4_wave_structurally_closed_gk`'s own budget: the register mentions `DoorRowCarriedT0_gk`
 -- under six binders, and that is the whole cost
 /-- **THE M4 WAVE, `T₀`-ARM DISCHARGED, AT THE LEVER** — `m4_wave_closed_T0_discharged`
-(:712). -/
+(:712).  Its ⚠️ holds here at every `K` (`doorRowCarriedT0_gk_empty`). -/
 theorem m4_wave_closed_T0_discharged_gk (K : ℕ) (hK : K ≤ 170000000) (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧

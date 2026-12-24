@@ -9,7 +9,7 @@ import Salt.Entropy.Chowla.HloExport
 # The spine head as an `ε`-FAMILY — the conditional `∀ ε ≤ 1/500` restatement
 (QUEUE P3 item 11, the design block of 2026-09-05; STATEMENT-ONLY at the freeze)
 
-`log_chowla_two_budget_head_g_sq_count_hloCap_pinned` (`HloExport.lean:464`) PINS `ε := 1/500`
+`log_chowla_two_budget_head_g_sq_count_hloCap_pinned` (`HloExport.lean:452`) PINS `ε := 1/500`
 in place of the landed `exists_rat_btwn` choice, so that the door threshold
 `δ₀ = cD3/(16·C)·ε/4` is a numeral (`≥ 1/838400`) and the `MR` lane's register can be met.  The
 four smallness demands on `ε` are all UPPER bounds (`ε ≤ cE/(32·log 4)`, `ε < 1/2`,
@@ -34,10 +34,10 @@ Honest label: no new unconditional theorem: the pinned head at every `ε ≤ 1/5
 door-conditional, whose value is the exported exchange rate.  Nothing bears on twin primes.  STATEMENT-ONLY at the freeze. ⚠ ERRATUM: END OF FILE.
 -/
 
--- The pinned head's core and the two cap helpers are `private` in `HloExport`; they are reached
+-- The pinned head's core is `private` in `HloExport` (the two cap helpers are public); it is read
 -- by `open private` (Batteries), the corpus's sanctioned device (`XThread.lean:61`,
 -- `S16Compose.lean:75`) — no landed file gains a declaration.
-open private spine_False_core_xi_sq_cap mutualInfo_window_comm_cap hloCap_shuffle from
+open private spine_False_core_xi_sq_cap from
   Salt.Entropy.Chowla.HloExport
 
 open MeasureTheory ProbabilityTheory
@@ -54,14 +54,14 @@ the landed leaves give `5/2096` with ZERO slack).  Everything else is the pinned
 item.  ⚠ NO `K` UPPER BOUND IS EXPORTED here (unlike `FlatHeadForm`'s `K ≤ 2^539`): the exchange
 rate is consumable at the L² grade only, so a consumer must not hunt for a `K`-numeral.
 
-Recipe: `log_chowla_two_budget_head_g_sq_count_hloCap_pinned`'s proof VERBATIM, with `hεdef`
-replaced by the hypothesis: `hεcE`, `hε_half_lt`, `hε_D3`, `hε_D3C`, `hε2`, `hεQ1` each by
+Recipe: the proof of `log_chowla_two_budget_head_g_sq_count_hloCap_pinned`, with its pin
+(`eps500_pin_facts`) replaced by the hypothesis: `hεcE`, `hε_half_lt`, `hε_D3`, `hε_D3C`, `hε2`, `hεQ1` each by
 `linarith` (`nlinarith` for `hε2`) from `ε ≤ 1/500` and the pinned-leaf numerals (`hcEge`, `hcD3ge`,
 `hCnum`, `hlog4eq`); the exchange-rate conjunct from `hkey : 5/2096 ≤ cD3/(16·C)` (the landed
-line) by `nlinarith`/`linarith` on `ε ≥ 0`; the three `private` names of `HloExport`
-(`spine_False_core_xi_sq_cap`, `mutualInfo_window_comm_cap`, `hloCap_shuffle`) via
-`open private … from Salt.Entropy.Chowla.HloExport` (the landed idiom, `XThread.lean:61`;
-a second at `S16Compose.lean:75`). -/
+line) by `nlinarith`/`linarith` on `ε ≥ 0`; `HloExport`'s `private` core
+`spine_False_core_xi_sq_cap` via `open private … from Salt.Entropy.Chowla.HloExport` (the landed
+idiom, `XThread.lean:61`; a second at `S16Compose.lean:75`); `mutualInfo_window_comm`
+(`TowerDischarge`) and `hloCap_shuffle` (`HloExport`) are public. -/
 theorem log_chowla_two_budget_head_g_sq_count_hloCap_epsFamily (ε : ℚ) (hε0 : 0 < ε)
     (hε : ε ≤ 1 / 500) :
     ∃ (K δ₀ : ℝ) (Hcap : ℕ), 0 < K ∧ 0 < δ₀ ∧ (ε : ℝ) / 1677 ≤ δ₀ ∧
@@ -141,7 +141,7 @@ theorem log_chowla_two_budget_head_g_sq_count_hloCap_epsFamily (ε : ℚ) (hε0 
   haveI : NeZero H := ⟨by omega⟩
   have hI : I[residueWindow R.eps H : liouvilleWindow H ; logMeasure R.x R.ω]
       ≤ (H : ℝ) / (Real.log H * Real.log (Real.log (Real.log H))) := by
-    rw [mutualInfo_window_comm_cap]; exact hMI
+    rw [mutualInfo_window_comm]; exact hMI
   have hepsc : (R.eps : ℝ) ≤ cE / (32 * Real.log 4) := by rw [hReps]; exact hεcE
   have hH₀ : max H₀red H₀D3 ≤ H :=
     le_trans (le_trans (le_trans (le_trans (le_max_left _ _) (le_max_left _ _))

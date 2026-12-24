@@ -54,7 +54,7 @@ organised by them:
 ⟦THE DECAY-SPECIFIC COST, HONESTLY⟧ against the constant pool (`M4ClosureRepair` §6) the
 four upper caps here are `≈ 1.7×` tighter in the log-exponent (`θ₂₉₃ = 0.003413` against
 `1/500 = 0.002`) — a constant-factor tightening of the same `Adoor M` demand, on the same
-axis, absorbed by the same machinery.  No slot of the decay road jams on the base cap.
+axis.  ⚠️ The `p2` slot fails at every socket over `loglogFloor50` (`S14Compose.s14_gRows_kill`).
 
 ## Contents
 
@@ -665,9 +665,9 @@ remains is exactly three groups, and every member of each is named:
 * ⟦REGISTER⟧ — `hHcap`, `hHreg`, `hg` (the `g`-arm floor: the `∀g ∃R` mechanism), and the
   carried scalars `hM`, `hK`, `hρ0`, `hρ1`, `hanchor`, `hρcap`, `heps`, `hC1`, `hM0`;
 * ⟦`M`-SIDE, FOUR NUMERALS⟧ — the top instances at `X_d = 3·R.x` of `gP1` and of
-  `GRowsZeroGate'''`'s `level1`/`p2`/`dens`.  Each is ONE finite inequality on `Adoor M`, met
-  by taking `M` large (⟦REF-SOCKET-2⟧'s window `[14728, 1.44·10¹¹]` in `log₂M + 1`, at the
-  `1.7×` tighter exponent);
+  `GRowsZeroGate'''`'s `level1`/`p2`/`dens`.  Each is ONE finite inequality on `Adoor M`; ⚠️ a
+  large `M` meets it, but over `loglogFloor50` `p2` then has no socket base left to serve
+  (`S14Compose.s14_gRows_kill`: it fails at every one);
 * ⟦SPINE-WITNESSED⟧ — `hb1`, `hc1`, `hbase` (whose `coefWS` is the strict pair law), `hcap`
   (the A3 capstone family) and `hband` (the `T₀` band).
 
@@ -816,9 +816,9 @@ remains is exactly three groups, and every member of each is named:
 * ⟦REGISTER⟧ — `hHcap`, `hHreg`, `hg` (the `g`-arm floor: the `∀g ∃R` mechanism), and the
   carried scalars `hM`, `hKar`, `hρ0`, `hρ1`, `hanchor`, `hρcap`, `heps`, `hC1`, `hM0`;
 * ⟦`M`-SIDE, FOUR NUMERALS⟧ — the top instances at `X_d = 3·R.x` of `gP1` and of
-  `GRowsZeroGate'''_gk K`'s `level1`/`p2`/`dens`.  Each is ONE finite inequality on `Adoor M`, met
-  by taking `M` large (⟦REF-SOCKET-2⟧'s window `[14728, 1.44·10¹¹]` in `log₂M + 1`, at the
-  `1.7×` tighter exponent);
+  `GRowsZeroGate'''_gk K`'s `level1`/`p2`/`dens`.  Each is ONE finite inequality on `Adoor M`; ⚠️ a
+  large `M` meets it, but over `loglogFloor50` `p2` then has no socket base left to serve
+  (`S14Compose.s14_gRows_kill_gk`: it fails at every one);
 * ⟦SPINE-WITNESSED⟧ — `hb1`, `hc1`, `hbase` (whose `coefWS` is the strict pair law), `hcap`
   (the A3 capstone family) and `hband` (the `T₀` band).
 

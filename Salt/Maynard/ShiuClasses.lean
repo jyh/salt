@@ -67,7 +67,7 @@ namespace Salt.Maynard
 /-! ## Arithmetic helper: the constant τ-bound for rough cofactors -/
 
 /-- `τ(m) ≤ 2^Ω(m)` (reproved locally to avoid an extra `Salt.Brun` import). -/
-private lemma card_div_le_two_pow_Omega {m : ℕ} (hm : m ≠ 0) :
+lemma card_div_le_two_pow_Omega {m : ℕ} (hm : m ≠ 0) :
     m.divisors.card ≤ 2 ^ Ω m := by
   rw [Nat.card_divisors hm, cardFactors_eq_sum_factorization, Finsupp.sum,
     ← Nat.support_factorization]

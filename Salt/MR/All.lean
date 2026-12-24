@@ -3840,7 +3840,7 @@ open Salt.Tactic in
 
 -- ⟦BASE-NARROW — THE COLLAPSE⟧ (`M4BaseNarrow`, 2026-07-28) — ⟦THE WALL⟧ down, and the M4/S9
 -- road at its TERMINAL FORM: `m4_wave_collapsed` carries **regime gates and witnessed data
--- ONLY — zero analytic arms**.  ⟦THE WALL⟧ was the QUANTIFIER, never the arithmetic:
+-- ONLY**, but line 11's register has no instance.  ⟦THE WALL⟧ was the QUANTIFIER:
 -- `M4ChiFreeRowMeanSq` is stated over a FREE base and a register supplies its datum at a
 -- LIST of bases, and a floor cannot turn a list into a half-line.  So the load-bearing
 -- currency here is `M4RowDatumAt` — the row mean square at ONE `(H, L, χ, A)`, quantified
@@ -6225,7 +6225,7 @@ open Salt.Tactic in
 discharged, from the STRICT relativized pair law.
 
 ⟦THE BYTE-PRECISE FINDING⟧  the three-row `HybridMoments.ramErr_meanSq_all_chi` is NOT
-recoverable at `SeamCoefWS`: it spends `hcoef` at `RamareErr.ramErr_moment_split` →
+recoverable at `SeamCoefWS`: it spends `hcoef` at `RamareWindows.ramErr_moment_split` →
 `RamareWindows.ramErr_window_decomp`:392 → `RamareWindows.spoly_ramare_split`:153, whose
 clean term runs over the FULL eq-(16) cofactor range `{m : p·m ∈ [1,N]}` and therefore READS
 the factorization at products BELOW the window (`p·m ≤ X_d`), where the strict law asserts
@@ -7452,7 +7452,7 @@ supplies.  `Kc` rides seven twins (head → socket → door-`L²` → road → w
 windowed conditional → terminal): it enters the head as an UPPER BOUND ON A COUNT and leaves
 the door as a BUDGET COEFFICIENT, so the sign change forbids any short-circuit above the leaf.
 `Ct` enters at the constant-pool fuse.  `Kq` — ⟦THE CORRECTION TO THE WAVE'S CONSUMPTION
-LIST⟧ — is NOT the constant `S16Uniform` :628 opens (that `obtain`'s payload is discarded and
+LIST⟧ — is NOT the constant `S16Uniform` :623 opens (that `obtain`'s payload is discarded and
 its constants are dropped again one hop later): the terminal's `Kq` is minted by
 `s15_crossing_supplied_L_gk` off the LINEAR wire, so §8 re-cuts `m4_hcap_at_door_perBlock_L_gk`
 → `m4_fuse_hcap_of_capWS_L_gk` → `s15_crossing_supplied_L_gk` against the SHARED leaf
@@ -9184,7 +9184,7 @@ here (the twins are audited under ⟦β W1 E2⟧).  2026-10-11: family 49 retire
 `S16FlatTerminalLinear.m4_second_road_L2_gk_flatRoot_L`: the terminal register on the
 terminal's lane, in `¬ Fails` form, at shift `h`.  Composed from the landed door-form register
 (`S16FlatTerminalLinearH.lean:1517`) and the flat head at shift `h`
-(`Salt/Entropy/Chowla/HloExportFlatH.lean:211`).
+(`Salt/Entropy/Chowla/HloExportFlatH.lean:204`).
 
 ⭐ THE WAVE'S FINDING, AND IT IS A COUNT THAT WENT DOWN.  The commission priced part (iii) as
 `h`-twins of `HloExportMRFlatRoot.m4_exit_socket_split_sq_arc_flatRoot` (`:71`) and
@@ -9503,7 +9503,7 @@ no axioms; they are audited anyway so the registry row count matches the declara
 capstones can be ported, and nothing else.
 
 ⭐ **BLOCK U — THE `A`-UNIFORM `h` ROAD IS TWO `intro`s, NOT A DESIGN BLOCK.**  The `A₀` pin has
-exactly ONE origin on the whole `h` lane (`HloExportFlatH:308`), every `obtain` above it is
+exactly ONE origin on the whole `h` lane (`HloExportFlatH:301`), every `obtain` above it is
 `A`-free — wave H2a's count hook takes `h` and `ε` only — and `S16ProducersH`,
 `S16FlatTerminalLinearH` and `HDoorSupply` contain **zero** `A₀`.  `flat_head_uniform_h` is the
 landed head with that line replaced by `intro A hA26 hAge`, exactly as `flat_head_uniform` does
@@ -9515,7 +9515,7 @@ statement at all, so `flat_socket_uniform` and `flat_doorL2_uniform` have nothin
 ⭐ **BLOCK W — AND HERE H2b's PRICE CUT DOES NOT REPEAT, WHICH IS THE POINT.**
 The unwindowed rider was open when wave H2b re-quantified it, so that was free (it is a theorem
 since 2026-12-21, `BandRiderBoundedL.s16BandLaneCBoundedL_holds`).  The WINDOWED riders
-are **theorems** (`s16_bandLaneWinL_holds` S16Uniform:1262, `_holdsU` S16ComposeV4:103), so their
+are **theorems** (`s16_bandLaneWinL_holds` S16Uniform:1257, `_holdsU` S16ComposeV4:103), so their
 `h` twins need a producer PORT — and the `h` lane gets a DISCHARGED rider in exchange for it.
 ⭐ **The port is class A, and a projection census says why.**  The mint
 `m4_hband_at_door_slot_split_graded_L_gk` (S11HoistLinear:909) touches its socket in exactly two
@@ -9574,8 +9574,9 @@ LEADING BINDER.  The hoist is still pure re-bracketing (`Cg` from parseval, `H�
 the head is `HloExportFlatH.flat_head_uniform_h`, and `Salt/Entropy` CANNOT import `Salt/MR`,
 where the whole `xceil` apparatus lives.  So `flat_head_uniform_xceil_h` is built HERE, beside
 its `h = 1` sibling, off a one-line PUBLIC RE-EXPORT appended to `HloExportFlatH` §5 (a new
-declaration — no landed line touched, no `private` lifted).  The 3-line `flatCapH_shuffle` is
-re-proved locally, as `S16UniformLH` re-proves `flatRootCapH_arc` as `flatRootCapH_arc_u`.
+declaration — no landed line touched, no `private` lifted).  Its cap shuffle is
+`HloExport`'s public `hloCap_shuffle`; `S16UniformLH` re-proves `flatRootCapH_arc` as
+`flatRootCapH_arc_u`.
 ⭐ **The arithmetic was already paid:** the only inequality spent in the whole block is the
 conditional's `g`-substitution, and H2a word 4's `xceil_arm_split_h` is exactly the statement
 that the thinned margin `H₊/(250000·h²)` still covers the arm's `log h` and the split's `log 2`.

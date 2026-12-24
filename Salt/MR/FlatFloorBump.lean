@@ -22,7 +22,7 @@ kernelizes them.  The verdicts:
 | demand | value | needs `e^{1.6A} ≥` | least integer `A` |
 |---|---|---|---|
 | `24·Cg/δ₀` | `4.02432·10¹⁹` | `1.2488·10²⁵` | `A ≥ 36.117`, so **37** |
-| `Mfl` | `7.3379·10¹⁰⁶` | `2.2774·10¹¹²` | `A ≥ 161.696`, so **162** |
+| `Mfl` | `7.3392·10¹⁰⁶` | `2.2774·10¹¹²` | `A ≥ 161.696`, so **162** |
 
 So `162 ≤ A` clears both, and the flat terminal chain's design floor is raised from `26` to
 `162` in place (`HloExportMRFlatRoot` §1–§3, `S16FlatTerminal` §5–§7).  `162 ≥ 26`, so
@@ -186,9 +186,9 @@ The accounting, all of it inside `exp` (no numeral `rpow` anywhere): `8·Cb ≤ 
 ≤ e^{1.6A}` — a `10.5×` margin on the leading term.  The ideal (constants unrounded) tolerance
 is `0.64·A − 4.2`; this proof's honest one is `0.64·A − 20`, i.e. **15.8 nats of rounding**.
 
-⟦WHAT IT BUYS⟧ at the design floor `A = 162` the tolerance is `log C ≤ 83.68` (the corpus asks
-`40`); the traced figure `22 661` needs `A ≥ 35 439`, so CMU-HUNT's recommended `A₀ = 36 000`
-clears it by `359` nats.  And `A` is symbolic in the flat terminal, so raising it is free.
+⟦WHAT IT BUYS⟧ at the design floor `A = 162` the tolerance is `log C ≤ 83.68` (the corpus asks `40`); the traced figure
+`22 661`, a lower estimate (witness ERRATA W10), needs `A ≥ 35 439`, so CMU-HUNT's recommended `A₀ = 36 000`
+clears a constant up to `23 020`, the traced figure by `359` nats.  And `A` is symbolic in the flat terminal, so raising it is free.
 `flatDoorM_ge_pow` is the same trade stated in the `2^n` currency the landed pin uses. -/
 
 /-- `e^{15} ≥ 3·10⁶` (true value `3.269·10⁶`) — the window's leading-term floor. -/

@@ -50,60 +50,20 @@ open Salt.Maynard
 `Fstar1` is the ℓ¹-normalisation of `Fstar` (division of every coefficient by
 `Qabs Fstar > 0`); both `Ical` and `Jcal` are degree-2 homogeneous, so the
 certificate transports by the scale factor `(Qabs Fstar)⁻²` (a positive common
-factor).  We replicate the `FstarNorm` scaling lemmas here (they are `private`
-there) rather than re-run the 3136-monomial `norm_num`. -/
+factor).  The scaling lemmas are `FstarNorm`'s (`Fstar1_eq_scale`, `Ical_scale`,
+`Jcal_scale`), so the 3136-monomial `norm_num` is not re-run. -/
 
-/-- The bilinear form `Σ_{p, q ∈ F} p₂ q₂·ker(p₁, q₁)` of a polynomial's coefficient list
-against a kernel on exponent vectors; the local replica of `FstarNorm`'s private `biQuad`. -/
-private abbrev biQuadW (ker : (Fin 5 → ℕ) → (Fin 5 → ℕ) → ℚ) (F : Poly) : ℚ :=
-  biQuad ker F
-
-/-- `Ical F` is `biQuadW` at the kernel `DInt (a + b)` (`rfl`). -/
-private lemma Ical_eq_biQuadW (F : Poly) : Ical F = biQuadW (fun a b => DInt (a + b)) F := rfl
-
-/-- `Jcal m F` is `biQuadW` at the kernel `JD · · m` (`rfl`). -/
-private lemma Jcal_eq_biQuadW (m : Fin 5) (F : Poly) :
-    Jcal m F = biQuadW (fun a b => JD a b m) F := rfl
-
-/-- Scaling every coefficient of `F` by `c` scales the bilinear form by `c²`: both sums pull the
-factor out (`List.sum_map_mul_left`). -/
-private lemma biQuadW_scale (ker : (Fin 5 → ℕ) → (Fin 5 → ℕ) → ℚ) (F : Poly) (c : ℚ) :
-    biQuadW ker (F.map (fun m => (m.1, m.2 * c))) = c ^ 2 * biQuadW ker F := by
-  unfold biQuadW biQuad
-  rw [List.map_map, ← List.sum_map_mul_left]
-  refine congrArg List.sum (List.map_congr_left fun p _ => ?_)
-  dsimp only [Function.comp]
-  rw [List.map_map, ← List.sum_map_mul_left]
-  refine congrArg List.sum (List.map_congr_left fun q _ => ?_)
-  dsimp only [Function.comp]
-  ring
-
-/-- `Ical (c·F) = c²·Ical F` (`Ical_eq_biQuadW`, `biQuadW_scale`). -/
-private lemma Ical_scaleW (F : Poly) (c : ℚ) :
-    Ical (F.map (fun m => (m.1, m.2 * c))) = c ^ 2 * Ical F := by
-  rw [Ical_eq_biQuadW, Ical_eq_biQuadW]; exact biQuadW_scale _ F c
-
-/-- `Jcal m (c·F) = c²·Jcal m F` (`Jcal_eq_biQuadW`, `biQuadW_scale`). -/
-private lemma Jcal_scaleW (m : Fin 5) (F : Poly) (c : ℚ) :
-    Jcal m (F.map (fun n => (n.1, n.2 * c))) = c ^ 2 * Jcal m F := by
-  rw [Jcal_eq_biQuadW, Jcal_eq_biQuadW]; exact biQuadW_scale _ F c
-
-/-- `Fstar1` is `Fstar` with every coefficient multiplied by `(Qabs Fstar)⁻¹` — the definition
-with its division written as a product (`div_eq_mul_inv`). -/
-private lemma Fstar1_eq_scaleW : Fstar1 = Fstar.map (fun m => (m.1, m.2 * (Qabs Fstar)⁻¹)) := by
-  unfold Fstar1; simp [div_eq_mul_inv]
-
-/-- `Ical Fstar1 = (Qabs Fstar)⁻²·Ical Fstar` (`Fstar1_eq_scaleW`, `Ical_scaleW`). -/
+/-- `Ical Fstar1 = (Qabs Fstar)⁻²·Ical Fstar` (`Fstar1_eq_scale`, `Ical_scale`). -/
 private lemma Ical_Fstar1 : Ical Fstar1 = ((Qabs Fstar)⁻¹) ^ 2 * Ical Fstar := by
-  rw [Fstar1_eq_scaleW]; exact Ical_scaleW Fstar _
+  rw [Fstar1_eq_scale]; exact Ical_scale Fstar _
 
-/-- `Σ_m Jcal m Fstar1 = (Qabs Fstar)⁻²·Σ_m Jcal m Fstar` (`Fstar1_eq_scaleW`, `Jcal_scaleW`
+/-- `Σ_m Jcal m Fstar1 = (Qabs Fstar)⁻²·Σ_m Jcal m Fstar` (`Fstar1_eq_scale`, `Jcal_scale`
 termwise). -/
 private lemma Jsum_Fstar1 :
     (∑ m : Fin 5, Jcal m Fstar1) = ((Qabs Fstar)⁻¹) ^ 2 * ∑ m : Fin 5, Jcal m Fstar := by
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl (fun m _ => ?_)
-  rw [Fstar1_eq_scaleW]; exact Jcal_scaleW m Fstar _
+  rw [Fstar1_eq_scale]; exact Jcal_scale m Fstar _
 
 /-- **The θ-ratio certificate** (the load-bearing rational).  With `θ★ = 1999/2000`
 the pigeonhole needs `(θ★/2)·M₅ > 1`, i.e. `θ★·(Σ J)/I > 2`, i.e.

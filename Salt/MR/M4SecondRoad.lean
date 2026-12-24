@@ -703,8 +703,8 @@ its binding order):
     **⟦R-P5, wave P-1⟧ the socket now carries THREE BASE ANTECEDENTS inside its own
     `∀`-prefix** (`2^j ≤ A`, `√H ≤ A`, `R.x ≤ 16·R.ω·arcDen 12 H·A` — see `M4ChiSummed`'s
     header), **and ⟦(α)⟧ a FOURTH, the base cap `A ≤ 2·R.x`** (the (α) base-cap surgery,
-    JYH-granted 2026-07-30; it is what makes the door's `DoorFuseFrame` hypotheses
-    satisfiable — see `M4ChiSummed`'s ⟦THE (α) BASE-CAP SURGERY⟧).  All four only WEAKEN the
+    JYH-granted 2026-07-30; it bounds what `DoorFuseFrame.gP1` asks, though `gRows` still
+    fails there — see `M4ChiSummed`'s ⟦THE (α) BASE-CAP SURGERY⟧).  All four only WEAKEN the
     socket, so this register line gains NOTHING: no new conjunct, no new gate, no anchor
     movement, and the port adds ZERO `H`-demand.  The cap is discharged INSIDE this
     theorem's proof, at §3's `m4_blockMeanSqBlk2_of_chiSummed`, from `doorLadder_le_start`

@@ -44,7 +44,7 @@ Green lint = "not mechanically stale", never "the prose is true".
 
 > **Note (2026-12-21):** The remaining nodes listed in this 2026-07-07 briefing and at
 > the end of this guide are closed on `main`:
-> `Salt.Maynard.bounded_gaps_from_eh_complete` (`Salt/Maynard/Complete.lean:1434`; type
+> `Salt.Maynard.bounded_gaps_from_eh_complete` (`Salt/Maynard/Complete.lean:1272`; type
 > `BoundedGapsFromEH`, outer hypotheses: none), `Salt.Maynard.bounded_gaps_from_level`
 > (`Salt/Maynard/LevelConsume.lean:654`; `HasLevel (1 / 2) → ...`, outer hypotheses:
 > none), and unconditionally `Salt.SW.bounded_gaps_unconditional`
@@ -416,7 +416,7 @@ directly).
 
 > **Note (2026-12-21):** All remaining nodes (M2–M7, including N5.1) are closed on
 > `main`; see `Salt.Maynard.bounded_gaps_from_eh_complete`
-> (`Salt/Maynard/Complete.lean:1434`; type `BoundedGapsFromEH`, outer hypotheses: none).
+> (`Salt/Maynard/Complete.lean:1272`; type `BoundedGapsFromEH`, outer hypotheses: none).
 
 Frozen statements in `docs/blueprints/maynard.md`. Remaining: the
 **diagonalization core** (N2.2 λ-from-y, N2.4 S₁-diag, N2.5 S₂-diag, N3.3

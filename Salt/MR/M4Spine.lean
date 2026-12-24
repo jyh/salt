@@ -559,7 +559,7 @@ set_option maxHeartbeats 1600000 in
 /-- **THE ENDPOINT PROJECTION** (`doorRowCarriedT0_endpoint`).  Every instance of the
 per-instance register asserts that the door's sieved χ-twisted datum VANISHES at the block
 bottom `X_d`.  Its only discharge route is `X_d ∉ 𝒮`
-(`M4Band.memSCoeff_eq_zero_of_not_memS`). -/
+(`M4Band.memSCoeff_eq_zero_of_not_memS`).  The register is empty at `Kbox ≥ 0`, `Ccc ≥ 10⁻⁸`. -/
 theorem doorRowCarriedT0_endpoint {Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ}
     {q : ℕ} {χ : DirichletCharacter ℂ q} {M Xd j : ℕ} {B : ℝ}
     (hreg : DoorRowCarriedT0 Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail χ M Xd j B) :
@@ -573,8 +573,8 @@ line — gate 11, at the `d = 1` instance — forces the sieved χ-twisted datum
 interval of `H + 2` consecutive integers at the bottom of every ladder block, at every window
 length in range.  With `q = 1` (admissible: `1 ≤ arcDen 12 H`) there is no character zero
 available, so the demand is `X_d ∉ 𝒮` for every one of those `H + 2` integers — while `𝒮` is
-the Ramaré sieve, which keeps almost every integer.  The `s`-freedom `M4DoorClose`'s ⟦ENDPOINT
-CONVENTION⟧ points at was spent by `M4Maximal.M4ChiDyadicRowMeanSq`'s own `∀ s`. -/
+the Ramaré sieve, which keeps almost every integer.  The `s`-freedom of `M4DoorClose`'s
+⟦ENDPOINT CONVENTION⟧ is spent. Gate 11's register is empty at `Kbox ≥ 0`, `Ccc ≥ 10⁻⁸`. -/
 theorem m4_register_forces_endpoint_interval
     {R : ChowlaRegime} {M k : ℕ} {MS : ℕ → ℕ → ℝ}
     {Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ}
@@ -612,7 +612,7 @@ stated — and their proofs did transfer byte-for-byte, exactly as this note pre
 
 
 /-- **THE REGISTER PINS THE ENDPOINT, AT THE LEVER** — `doorRowCarriedT0_endpoint`
-(:563). -/
+(:563).  No instance at `Kbox ≥ 0`, `Ccc ≥ 10⁻⁸`: `doorRowCarriedT0_gk_empty`. -/
 theorem doorRowCarriedT0_endpoint_gk (K : ℕ) {Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ}
     {q : ℕ} {χ : DirichletCharacter ℂ q} {M Xd j : ℕ} {B : ℝ}
     (hreg : DoorRowCarriedT0_gk K Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail χ M Xd j B) :
@@ -622,7 +622,7 @@ theorem doorRowCarriedT0_endpoint_gk (K : ℕ) {Kbox X₀w Cq cq T₀ Xcap Cs Cc
   repeat (first | exact hc.1 | replace hc := hc.2)
 
 /-- **THE REGISTER FORCES THE WHOLE INTERVAL, AT THE LEVER** —
-`m4_register_forces_endpoint_interval` (:578). -/
+`m4_register_forces_endpoint_interval` (:578); same note on gate 11's register. -/
 theorem m4_register_forces_endpoint_interval_gk (K : ℕ)
     {R : ChowlaRegime} {M k : ℕ} {MS : ℕ → ℕ → ℝ}
     {Kbox X₀w Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail : ℝ}

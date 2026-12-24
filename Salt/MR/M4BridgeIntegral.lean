@@ -86,8 +86,9 @@ is `M4Close.M4SievedDoorSq`'s: `≤ Braw H · H²` with `Braw H = k·MS/Z + …`
 `M4Door.doorLadder_fit` / `doorLadder_step_le` / `doorLadder_floor`,
 `intervalIntegral.sum_integral_adjacent_intervals_Ico` (the interval additivity the brief
 names).  The measurability/boundedness route for the integrand is `Lemma14`'s own
-(`shortSum_diff_sq_intervalIntegrable`'s), re-derived here at the SINGLE-`shortSum` shape
-because `Lemma14`'s helpers are `private`.
+(`shortSum_diff_sq_intervalIntegrable`'s): its measurability and norm-bound steps are
+re-derived here at the SINGLE-`shortSum` shape because `Lemma14`'s are `private`, and its
+last step is `Lemma14`'s public `bounded_measurable_intervalIntegrable`.
 
 ## Contents
 
@@ -213,9 +214,10 @@ The lightest route, and the corpus's own: the integrand is **measurable** (a fin
 indicators of the intervals `[m − h, m)`) and **uniformly bounded** (by
 `(|1/h|·∑_{m ∈ s₀}‖aₘ‖)²`), and a bounded measurable function is interval-integrable on
 every finite interval.  This is byte-for-byte `Lemma14`'s route for
-`shortSum_diff_sq_intervalIntegrable`, re-derived at the single-`shortSum` shape because
-`Lemma14`'s three helpers are `private`.  **No step-function machinery, no simple functions,
-no new measure theory.** -/
+`shortSum_diff_sq_intervalIntegrable`: its two `private` helpers (the measurability and the
+norm bound) are re-derived at the single-`shortSum` shape, and the third,
+`bounded_measurable_intervalIntegrable`, is read from `Lemma14`.  **No step-function
+machinery, no simple functions, no new measure theory.** -/
 
 /-- The trivial uniform bound `‖shortSum a s₀ x h‖ ≤ ∑_{m ∈ s₀} ‖aₘ‖`. -/
 private lemma shortSum_bound (a : ℕ → ℂ) (s0 : Finset ℕ) (x hlen : ℝ) :
@@ -231,7 +233,7 @@ which is why the piecewise-constant structure never has to be exhibited to `Meas
 theorem shortSum_sq_intervalIntegrable (a : ℕ → ℂ) (s0 : Finset ℕ) (hlen p q : ℝ) :
     IntervalIntegrable
       (fun x : ℝ => ‖((1 / hlen : ℝ) : ℂ) * shortSum a s0 x hlen‖ ^ 2) volume p q := by
-  refine bdd_meas_intervalIntegrable (C := (|1 / hlen| * ∑ m ∈ s0, ‖a m‖) ^ 2) p q
+  refine bounded_measurable_intervalIntegrable (C := (|1 / hlen| * ∑ m ∈ s0, ‖a m‖) ^ 2) p q
     (((shortSum_measurable' a s0 hlen).const_mul _).norm.pow_const 2) (fun x => ?_)
   have hsum0 : (0 : ℝ) ≤ ∑ m ∈ s0, ‖a m‖ :=
     Finset.sum_nonneg (fun m _ => norm_nonneg _)

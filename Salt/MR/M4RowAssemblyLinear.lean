@@ -278,8 +278,8 @@ theorem m4_chiFreeRowSq_sum_at_door_L_gk (K : ℕ) {q : ℕ} [NeZero q] {M Xd j 
   unfold a2DoorGrade_L_gk
   ring
 
-/-- `DoorFuseFrame_L` (:171), at the lever.  Two of the eleven fields move: `gP1`'s `𝒫₁` is
-written at the levered base and `gRows` reads `ThmA2.a2RowsSum_gk`. -/
+/-- `DoorFuseFrame_L` (:171), at the lever (`gP1`'s `𝒫₁` and `gRows` move).  ⚠️ FALSE at every
+`SocketBaseL` over `loglogFloor50` with `1 ≤ M`, `0 ≤ Ccc`: `doorFuseFrame_L_gk_gRows_kill`. -/
 structure DoorFuseFrame_L_gk (K : ℕ) (M Xd j : ℕ) (Cs Ccc ε : ℝ) : Prop where
   /-- `e ≤ X_d` — the frozen interface's lower scale pin. -/
   X_exp : Real.exp 1 ≤ ((Xd : ℕ) : ℝ)
@@ -419,9 +419,9 @@ but DERIVED, through `M4CoprimeSupply.m4_coprimeN_supplied` and
 `M4NonCoprime.m4_nonCoprime_classMeanSq_N`, from the free-base row datum
 `M4ChiFreeRowMeanSq_L R M MS` at the register's own grade `MS`.
 
-What remains carried is ONE analytic item — that row datum — plus regime arithmetic.  The
-module header enumerates the whole register (⟦THE FINAL REGISTER⟧) and says precisely why
-the row datum is not itself discharged here (⟦THE WALL⟧). -/
+Still carried: that row datum (⟦THE WALL⟧ in `M4Collapse`'s header says why), regime arithmetic.
+⚠️ Its `T₀`-free register has no instance at the proof's `Ccc = 2e^{19/log 2} + 1`
+(`doorRowCarriedT0_L_empty`): that line holds only where its `∀` ranges over nothing. -/
 theorem m4_wave_closed_coprime_discharged_L (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
@@ -512,7 +512,7 @@ set_option maxHeartbeats 1600000 in
 -- under six binders) and elaborates it against §1's; the proof itself is one destructuring
 /-- **THE COLLISION FORM** (`m4_wave_closed_coprime_discharged_False_L`).  §1's register with
 `logChowla2Fails R.eps R.x R.ω` assumed: the chain closes to `False`.  Byte-for-byte §1 with
-`¬ P` read as `P → False`. -/
+`¬ P` read as `P → False`; the ⚠️ of `m4_wave_closed_coprime_discharged_L` holds here too. -/
 theorem m4_wave_closed_coprime_discharged_False_L (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
@@ -566,8 +566,8 @@ The flat-ceiling originals are their instances at `hK`; each twin sits just abov
 
 /-- ⟦WIDE CEILING TWIN⟧ (`m4_wave_closed_coprime_discharged_L_gk_kwide`) —
 `m4_wave_closed_coprime_discharged_L_gk` with the flat ceiling moved inside the `∀ M`.
-The widened antecedent is `K ≤ 170000000 * M`; statement otherwise verbatim, the proof the
-original's former one off the `_kwide` upstream (its original is now its instance). -/
+The widened antecedent is `K ≤ 170000000 * M`; statement otherwise verbatim (its original is now
+its instance).  At the proof's `Ccc` its register is empty (`doorRowCarriedT0_L_gk_empty`). -/
 theorem m4_wave_closed_coprime_discharged_L_gk_kwide (K : ℕ) (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
@@ -655,8 +655,8 @@ theorem m4_wave_closed_coprime_discharged_L_gk_kwide (K : ℕ) (Qm : ℕ) :
 
 /-- ⟦WIDE CEILING TWIN⟧ (`m4_wave_closed_coprime_discharged_False_L_gk_kwide`) —
 `m4_wave_closed_coprime_discharged_False_L_gk` with the flat ceiling moved inside the `∀ M`.
-The widened antecedent is `K ≤ 170000000 * M`; statement otherwise verbatim, the proof the
-original's former one off the `_kwide` upstream (its original is now its instance). -/
+The widened antecedent is `K ≤ 170000000 * M`; statement otherwise verbatim (its original is now
+its instance).  At the proof's `Ccc` its register is empty (`doorRowCarriedT0_L_gk_empty`). -/
 theorem m4_wave_closed_coprime_discharged_False_L_gk_kwide (K : ℕ)
     (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
@@ -702,7 +702,7 @@ theorem m4_wave_closed_coprime_discharged_False_L_gk_kwide (K : ℕ)
     hK0, hX₀0, hmain⟩
 
 /-- **THE M4 WAVE, BOTH ARMS DISCHARGED, AT THE LEVER** — `m4_wave_closed_coprime_discharged_L`
-(:425). -/
+(:425).  Its ⚠️ holds here at every `K` (`doorRowCarriedT0_L_gk_empty`). -/
 theorem m4_wave_closed_coprime_discharged_L_gk (K : ℕ) (hK : K ≤ 170000000) (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
@@ -756,7 +756,7 @@ theorem m4_wave_closed_coprime_discharged_L_gk (K : ℕ) (hK : K ≤ 170000000) 
   exact hw δ Braw MS MSan MStr M k e2 hM (by omega)
 
 /-- **THE SAME, IN `False` FORM, AT THE LEVER** —
-`m4_wave_closed_coprime_discharged_False_L` (:516). -/
+`m4_wave_closed_coprime_discharged_False_L` (:516).  Its ⚠️ holds here at every `K`. -/
 theorem m4_wave_closed_coprime_discharged_False_L_gk (K : ℕ) (hK : K ≤ 170000000)
     (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
@@ -3419,9 +3419,9 @@ set_option maxHeartbeats 1600000 in
 -- the same cause as `M4DoorClose` §4: the `∀d` register mentions `DoorRowCarriedT0_L` under
 -- seven binders and is elaborated against `DoorRowCarried_L`'s ~85 conjuncts through the
 -- bridge; no tactic search happens below
-/-- **THE ROW DATA AT THE LADDER AND ITS DILATIONS** (`m4_rowDatum_dilated_L`), from ⟦W5⟧'s
-`∀d` per-instance register.  The three outputs are exactly what
-`m4_wave_closed_of_dyadicRow_L` and §5 consume. -/
+/-- **THE ROW DATA AT THE LADDER AND ITS DILATIONS** (`m4_rowDatum_dilated_L`), from ⟦W5⟧'s `∀d`
+register: what `m4_wave_closed_of_dyadicRow_L` and §5 consume.  ⚠️ At the proof's `Ccc` (above 1)
+the register has no instance (`doorRowCarriedT0_L_empty`): it holds only at an empty range. -/
 theorem m4_rowDatum_dilated_L :
     ∃ (Cq cq T₀ Xcap Cs Ccc : ℝ) (Kfl : ℕ → ℝ) (Xsk : ℝ) (Kcf : ℕ → ℝ) (Ctail : ℝ)
         (Kbox X₀w : ℕ → ℝ),
@@ -3525,7 +3525,7 @@ set_option maxHeartbeats 1600000 in
 -- the register mentions `DoorRowCarriedT0_L` under seven binders and is elaborated against
 -- `m4_wave_closed_of_dyadicRow_L`'s own list; no tactic search happens below
 /-- **THE M4 WAVE, COLLAPSED** (`m4_wave_collapsed_L`) — ⟦THE FINAL REGISTER⟧, regime and
-witnessed data ONLY, with **no analytic arm at all**, closes the M4/S9 road:
+witnessed data ONLY, closes the M4/S9 road (⚠️ but line 11's register has no instance: see (b)):
 
   (the regime gates) + (the witnessed data) → `¬ logChowla2Fails R.eps R.x R.ω`.
 
@@ -3580,11 +3580,11 @@ CHOICE FUNCTIONS of it (`ℕ → ℝ`), Skolemised out of their suppliers; that 
 9 and 12 be read against the regime and the door instead of against numerals.  `R` is NOT
 witnessed: the exit produces it (only `R.eps = ε`, `U1floor ≤ R.Hlo`, `g R.Hhi R.ω ≤ R.x` are
 visible).
-The anti-vacuity duty sits at line 11, at the BOTTOM ladder rungs, the TOP dyadic length and
-the LARGEST dilation `d ≍ arcDen 12 H`, where the scale page's coupling gate
-`h ≤ X·(log X)^{−1/5}` bites; `hreach` and the `g`-arm are what buy the room, through
-`M4Collapse.doorLadder_pow_lower` (`R.x/2^{i} ≤ X_i`) and `hcount` (`2^k ≤ 4R.ω`):
-`⌊X_{i+1}/d⌋ − 1 ≥ R.x/(4·R.ω·arcDen 12 H) − 2`.
+The anti-vacuity duty sits at line 11 and IS NOT MET: the proof takes `Ccc = 2e^{19/log 2} + 1`
+(`typical_density_le`'s constant), and at `Kbox ≥ 0`, `Ccc ≥ 10⁻⁸` the register has no instance
+(`doorRowCarriedT0_L_empty`): line 11 holds only where its `∀` ranges over nothing.  (The coupling
+gate `h ≤ X·(log X)^{−1/5}` alone has room, by `hreach`, the `g`-arm, `hcount` and
+`M4Collapse.doorLadder_pow_lower`: `⌊X_{i+1}/d⌋ − 1 ≥ R.x/(4·R.ω·arcDen 12 H) − 2`.)
 
 **(c) ANALYTIC ARMS** — none. -/
 theorem m4_wave_collapsed_L :
@@ -3662,7 +3662,7 @@ set_option maxHeartbeats 1600000 in
 -- proof itself is one destructuring
 /-- **THE COLLISION FORM** (`m4_wave_collapsed_False_L`).  `m4_wave_collapsed_L`'s register with
 `logChowla2Fails R.eps R.x R.ω` assumed: the chain closes to `False`.  Byte-for-byte the
-theorem above with `¬ P` read as `P → False`. -/
+theorem above with `¬ P` read as `P → False`; its warning on line 11 holds here too. -/
 theorem m4_wave_collapsed_False_L :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc : ℝ) (Kfl : ℕ → ℝ) (Xsk : ℝ)
         (Kcf : ℕ → ℝ) (Ctail : ℝ) (Kbox X₀w : ℕ → ℝ),
@@ -3818,8 +3818,8 @@ def M4ChiFreeRowMeanSqN_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (MS : ℕ �
 
 /-- ⟦WIDE CEILING TWIN⟧ (`m4_rowDatum_dilated_L_gk_kwide`) —
 `m4_rowDatum_dilated_L_gk` with the flat ceiling moved inside the `∀ M`.
-The widened antecedent is `K ≤ 170000000 * M`; statement otherwise verbatim, the proof the
-original's former one off the `_kwide` upstream (its original is now its instance). -/
+The widened antecedent is `K ≤ 170000000 * M`; statement otherwise verbatim (its original is now
+its instance).  At the proof's `Ccc` its register is empty (`doorRowCarriedT0_L_gk_empty`). -/
 theorem m4_rowDatum_dilated_L_gk_kwide (K : ℕ) :
     ∃ (Cq cq T₀ Xcap Cs Ccc : ℝ) (Kfl : ℕ → ℝ) (Xsk : ℝ) (Kcf : ℕ → ℝ) (Ctail : ℝ)
         (Kbox X₀w : ℕ → ℝ),
@@ -3920,7 +3920,7 @@ theorem m4_rowDatum_dilated_L_gk_kwide (K : ℕ) :
       (by omega) hdA s hsL
 
 /-- **THE ROW DATUM AT EVERY DILATED BASE, AT THE LEVER** — `m4_rowDatum_dilated_L`
-(:3425). -/
+(:3425).  Its ⚠️ holds here at every `K` (`doorRowCarriedT0_L_gk_empty`). -/
 theorem m4_rowDatum_dilated_L_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (Cq cq T₀ Xcap Cs Ccc : ℝ) (Kfl : ℕ → ℝ) (Xsk : ℝ) (Kcf : ℕ → ℝ) (Ctail : ℝ)
         (Kbox X₀w : ℕ → ℝ),

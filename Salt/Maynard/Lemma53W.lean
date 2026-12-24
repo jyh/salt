@@ -20,10 +20,9 @@ STEPS are the strict-prime fact (`D_lt_of_prime_dvd_coordW`, collision
 convention `D < p`) and the Euler tail (`euler_tail_LW`).
 
 The landed `*` lemmas are left byte-identical; these are PARALLEL `*W` names.
-The landed modules' helpers `moebius_sq_one'`, `gr_ratio_mem'` (public in `Lemma53Tight`)
-and `g_factor_prod`, `inv_sq_tele53`, `abs_prod_one_sub_le` (public in `Lemma53`) are
-imported, and so are `inv_sq_tele` (public in `HOmit`) and
-`prod_one_add_le` (public in `EulerTailL`).
+The landed modules' helpers `moebius_sq_one`, `g_factor_prod`, `gr_ratio_mem`,
+`inv_sq_tele53` and `abs_prod_one_sub_le` (public in `Lemma53`) are imported, and so
+are `inv_sq_tele` (public in `HOmit`) and `prod_one_add_le` (public in `EulerTailL`).
 -/
 
 open Finset
@@ -188,7 +187,7 @@ theorem phiSq_tail_tightW (M D : ℕ) (hD : 4 ≤ D) :
   obtain ⟨-, -, hcsq, -⟩ := hc
   have hrhs : (∏ p ∈ c.primeFactors, (((p : ℝ) - 1)⁻¹) ^ 2) = ((Nat.totient c : ℝ) ^ 2)⁻¹ := by
     rw [Finset.prod_pow, Finset.prod_inv_distrib, ← totient_squarefree_cast hcsq, inv_pow]
-  rw [one_pow, one_mul, hrhs, moebius_sq_one' hcsq, one_div]
+  rw [one_pow, one_mul, hrhs, moebius_sq_one hcsq, one_div]
 
 omit [Salt.Maynard.TupleChoice] in
 /-- **`phiSq_dvd_ne_tightW`.** Free-`D` form of `phiSq_dvd_ne_tight`. -/
@@ -256,7 +255,7 @@ theorem phiSq_dvd_ne_tightW (R D : ℕ) (hD : 4 ≤ D)
         congr 1
         refine Finset.sum_congr rfl (fun c hc => ?_)
         rw [hTdef, Finset.mem_erase, Finset.mem_filter] at hc
-        rw [moebius_sq_one' hc.2.2.1]
+        rw [moebius_sq_one hc.2.2.1]
     _ ≤ (1 / (Nat.totient ρ : ℝ) ^ 2) * (4 / (D : ℝ)) := by
         apply mul_le_mul_of_nonneg_left _ (by positivity)
         rw [hTdef]
@@ -502,7 +501,7 @@ theorem htail_tightW (k R W' D : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ)
       calc ((gMult (r j) : ℝ) * (r j : ℝ) / (Nat.totient (r j) : ℝ) ^ 2)
               * (4 / (D : ℝ))
           ≤ 1 * (4 / (D : ℝ)) :=
-            mul_le_mul_of_nonneg_right (gr_ratio_mem' (hsq j) (hodd j)).2 (by positivity)
+            mul_le_mul_of_nonneg_right (gr_ratio_mem (hsq j) (hodd j)).2 (by positivity)
         _ = 4 / (D : ℝ) := one_mul _
     have hrestfac : ∏ i ∈ (Finset.univ.erase m).erase j, ((gMult (r i) : ℝ) * U i)
         ≤ Real.exp 4 := by
@@ -530,7 +529,7 @@ theorem htail_tightW (k R W' D : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ)
                     * ((1 / (Nat.totient (r i) : ℝ) ^ 2) * (1 + 4 / (D : ℝ))))
                     = ((gMult (r i) : ℝ) * (r i : ℝ) / (Nat.totient (r i) : ℝ) ^ 2)
                       * (1 + 4 / (D : ℝ)) from by ring]
-              have hge := (gr_ratio_mem' (hsq i) (hodd i)).2
+              have hge := (gr_ratio_mem (hsq i) (hodd i)).2
               nlinarith only [hge, (by positivity : (0 : ℝ) ≤ 1 + 4 / (D : ℝ))]
         _ = (1 + 4 / (D : ℝ)) ^ ((Finset.univ.erase m).erase j).card := by
             rw [Finset.prod_const]
@@ -794,7 +793,7 @@ theorem stepB_identityW (k R W' : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ)
             ((gMult (r i) : ℝ) * (r i : ℝ) / (Nat.totient (r i) : ℝ) ^ 2) := by
       rw [← Finset.prod_mul_distrib, ← Finset.prod_div_distrib]
       refine Finset.prod_congr rfl (fun i _ => ?_)
-      have hmu2 := moebius_sq_one' (hsq i)
+      have hmu2 := moebius_sq_one (hsq i)
       have h1 : (((μ (r i) : ℤ) : ℝ) * (gMult (r i) : ℝ))
             * (((μ (r i) : ℤ) : ℝ) * ((r i : ℝ) / (Nat.totient (r i) : ℝ)))
             / (Nat.totient (r i) : ℝ)

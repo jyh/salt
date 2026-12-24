@@ -155,12 +155,12 @@ docstring, verbatim:
 
 /-! ## §5 — the ε line at shift `h` (wave H2a word 2 — a LINE, not a name) -/
 
-/-- **⟦THE ε LINE AT SHIFT `h`⟧** — the ten `by norm_num` sites that derive
-`(1:ℚ)/2^9 ≤ R.eps` from the head's `1/500 ≤ ε` (S16Compose:1163, XThread:1308, V7Ks:359,
-S16ComposeV4:823, S16Uniform:1782/:1036, V7B:861, RegisterCompose:278,
-S16FlatTerminalLinear · flat_L_width_priced, S16FlatFinal:185) are a **PASS-THROUGH at `h`**: both sides scale by
-exactly `h`, and `512 > 500`.  This `example` is the check that the line elaborates at a SYMBOLIC
-`h`.
+/-- **⟦THE ε LINE AT SHIFT `h`⟧** — the step `(1:ℚ)/2^9 ≤ R.eps` from the head's `1/500 ≤ ε`.
+Nine of the ten `by norm_num` sites that derived it are now calls of
+`Salt.MR.regime_flat_head_facts` (`Salt/MR/RegimeHeadFacts.lean`); the tenth is in
+`logChowla2_witnessed_scale_flat_L`, whose file that one imports.  At shift `h` the step is a
+**PASS-THROUGH**: both sides scale by exactly `h`, and `512 > 500`.  This `example` is the check
+that the line elaborates at a SYMBOLIC `h`.
 
 ⚠️ **THE NAME IS MINTED AFTER ALL, AND THAT IS A FORK I AM NAMING.** The helm's 20:27 bus line
 withdrew `eps_line_h` ("the same one-liner at each `h`-twin site, NOT a new lemma"); the

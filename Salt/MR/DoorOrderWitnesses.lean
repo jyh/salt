@@ -90,8 +90,8 @@ theorem exists_regime_zero_mem_bigXi :
   rw [hReps]
   norm_num
 
-/-- If a door `D` forces `1 ≤ δ·(N + 1)`, then with `δ₀ = 1/(2(N + 1))` every implication from the
-door at `δ ≤ δ₀` holds, whatever its conclusion. -/
+/-- If a door `D` forces `1 ≤ δ·(N + 1)`, then for some `δ₀ > 0` (proof: `1/(2(N + 1))`) every
+implication from the door at `δ ≤ δ₀` holds, whatever its conclusion. -/
 theorem door_only_any_free {D : ℝ → Prop} {N : ℕ}
     (hfloor : ∀ δ : ℝ, D δ → 1 ≤ δ * ((N : ℝ) + 1)) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, δ ≤ δ₀ → ¬ D δ := by

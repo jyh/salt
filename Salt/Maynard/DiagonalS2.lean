@@ -40,23 +40,6 @@ variable [TupleChoice]
 
 /-! ## Small reindexing helpers (copied from the S₁ file; `private` there) -/
 
-/-- Move the outer pair of four nested sums (over one common set) to the back. -/
-private theorem sum_move4' {α δ : Type*} [AddCommMonoid δ] (A : Finset α)
-    (F : α → α → α → α → δ) :
-    (∑ d ∈ A, ∑ e ∈ A, ∑ r ∈ A, ∑ s ∈ A, F d e r s)
-      = ∑ r ∈ A, ∑ s ∈ A, ∑ d ∈ A, ∑ e ∈ A, F d e r s := by
-  calc (∑ d ∈ A, ∑ e ∈ A, ∑ r ∈ A, ∑ s ∈ A, F d e r s)
-      = ∑ p ∈ A ×ˢ A, ∑ q ∈ A ×ˢ A, F p.1 p.2 q.1 q.2 := by
-        rw [← Finset.sum_product']
-        apply Finset.sum_congr rfl; intro p _
-        rw [← Finset.sum_product']
-    _ = ∑ q ∈ A ×ˢ A, ∑ p ∈ A ×ˢ A, F p.1 p.2 q.1 q.2 := Finset.sum_comm
-    _ = ∑ r ∈ A, ∑ s ∈ A, ∑ d ∈ A, ∑ e ∈ A, F d e r s := by
-        rw [Finset.sum_product' A A (fun a b => ∑ p ∈ A ×ˢ A, F p.1 p.2 a b)]
-        apply Finset.sum_congr rfl; intro r _
-        apply Finset.sum_congr rfl; intro s _
-        exact Finset.sum_product' A A (fun d e => F d e r s)
-
 /-! ## The key g-identity: `∑_{u ∣ n} g(u) = φ(n)` on squarefree `n` -/
 
 omit [TupleChoice] in
@@ -424,7 +407,7 @@ theorem s2_diagonalisation (k R W : ℕ) (y : (Fin k → ℕ) → ℝ)
             * (if r = s then ∏ i, (gMult (r i) : ℝ) else 0) := by
             rw [kernelKG hrsq hssq]; ring
   -- Assemble: swap `(d,e)` with `(r,s)`, collapse the delta.
-  rw [hL, hExpand, sum_move4']
+  rw [hL, hExpand, sum_move4]
   have hRS : (∑ r ∈ kSieveIndex k R W, ∑ s ∈ kSieveIndex k R W,
         ∑ d ∈ kSieveIndex k R W, ∑ e ∈ kSieveIndex k R W,
           (if ∀ i, d i ∣ r i then y r / ∏ i, (gMult (r i) : ℝ) else 0)

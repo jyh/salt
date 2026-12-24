@@ -56,7 +56,7 @@ private lemma inner_sum_estimate_brel (W' : ℕ) (hW' : Squarefree W') (hpos : 0
   obtain ⟨hC00, hm0spec⟩ := (marked_sqf_phi W' hW' hpos 0).choose_spec
   set Catom := (budget_moment W' hW' hpos hUpper c d).choose with hCatomdef
   set PAS : ℝ := Salt.Maynard.phiAtomSum R W' with hPASdef
-  have hPAS0 : 0 ≤ PAS := pas_nonneg R W'
+  have hPAS0 : 0 ≤ PAS := phiAtomSum_nonneg R W'
   set C0 := (marked_sqf_phi W' hW' hpos 0).choose with hC0def
   set β : ℝ := (c.factorial * d.factorial : ℝ) / (c + d + 1).factorial with hβdef
   have hβ0 : 0 ≤ β := by rw [hβdef]; positivity
@@ -243,7 +243,7 @@ private lemma inner_sum_estimate_brel (W' : ℕ) (hW' : Squarefree W') (hpos : 0
       have : (2:ℝ) ≤ p := by exact_mod_cast hpge2
       linarith
     have hPASz : Salt.Maynard.phiAtomSum z W' ≤ PAS := pas_mono hzR
-    have hPASz0 : 0 ≤ Salt.Maynard.phiAtomSum z W' := pas_nonneg z W'
+    have hPASz0 : 0 ≤ Salt.Maynard.phiAtomSum z W' := phiAtomSum_nonneg z W'
     have hzc : (Real.log z) ^ c ≤ (Real.log R) ^ c := pow_le_pow_left₀ hzlog0 hzR' c
     calc (1 / (Real.log R) ^ c)
           * ∑ u ∈ (Finset.range z).filter (fun u => Squarefree u ∧ u.Coprime W' ∧ p ∣ u),

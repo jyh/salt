@@ -259,7 +259,7 @@ of §1 and the band floors of §4 have been discharged.
 
 `Cq` is the predicate's own co-factor constant, `Xsk` the supplier's opaque wide threshold,
 `Cb` the short-interval datum's constant; `Xd = A+s` is the block scale and `T` the socket's
-height. -/
+height.  ⚠️ False past a `Cb`-gate, and the terminal's sockets are past it (`RegisterInhabit`). -/
 def CofactorBulkL (Cq Xsk Cb : ℝ) (Xd : ℕ) (T : ℝ) : Prop :=
   ∃ S Rbar0 : ℝ,
     -- ⟦the §8.3 band: nonempty, under the height, and the `h`-ceiling charge⟧
@@ -341,8 +341,8 @@ Everything the theorem consumes beyond the register is the terminal's OWN export
 this consumer's own `cq`), the head `c = c_g = 1/e`, `θ = θ₂₉₃`, `Rrad = seamRad X`, and the
 per-piece cap-free floor (arm 1's `cofkL_capFreeFloor_at_socket`, the only anchor- and
 character-reading binder).
-
-⟦WHAT IS CARRIED⟧ `CofactorBulkL`'s seventeen. -/
+⟦WHAT IS CARRIED⟧ `CofactorBulkL`'s seventeen; false past a `Cb`-gate (`cofkL_bulk_infeasible`),
+and at the floor `518 ≤ loglog H₋` every socket is past it, by `RegisterInhabit`'s header. -/
 theorem cofkL_cofactorSupply_L_gk_of_bulk :
     ∃ (Xsk : ℝ) (Kvt : ℕ → ℕ → ℝ) (Cb : ℝ),
       0 < Xsk ∧ (∀ K Qm : ℕ, 0 ≤ Kvt K Qm) ∧ 0 ≤ Cb ∧
@@ -598,8 +598,8 @@ theorem cofkL_cofactorSupply_L_gk_of_bulk :
 specialized to the terminal's own numerals: the lever `K = 32000000`, the anchor
 `M = flatDoorM A` at `162 ≤ A`, and the regime exports `1/500 ≤ ε`, `3.2·A ≤ loglog H₋`.
 The design floor `518 ≤ loglog H₋` is `3.2·162 = 518.4`, read off `A ≥ 162`.
-
-This is the shape `S13CapGateLinear.s16_capGate_supply_L_gk`'s `hcof` slot demands. -/
+This is the shape `S13CapGateLinear.s16_capGate_supply_L_gk`'s `hcof` slot demands.  The carried
+`CofactorBulkL` is false past a `Cb`-gate (`cofkL_bulk_false_at_socket`), passed here (header). -/
 theorem cofkL_cofactorSupply_L_gk_flat :
     ∃ (Xsk : ℝ) (Kvt : ℕ → ℕ → ℝ) (Cb : ℝ),
       0 < Xsk ∧ (∀ K Qm : ℕ, 0 ≤ Kvt K Qm) ∧ 0 ≤ Cb ∧

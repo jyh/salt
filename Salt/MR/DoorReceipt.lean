@@ -66,9 +66,9 @@ Nothing here bears on twin primes: the door is one input of the log-Chowla-2 spi
 grades (`MRTDoorAllGrades`), so that arm is priced at the door, not on the spine.
 -/
 
--- The head reaches `uniformCap_shuffle` (and the socket `uniformCap_arc`) by `open private`, the
+-- The head reaches the socket `uniformCap_arc` by `open private` (`hloCap_shuffle` is public), the
 -- corpus's sanctioned device (`XThread` §0 does the same); no landed file gains a declaration.
-open private uniformCap_arc uniformCap_shuffle from Salt.MR.S16Uniform
+open private uniformCap_arc from Salt.MR.S16Uniform
 
 noncomputable section
 
@@ -904,7 +904,7 @@ theorem flat_door_head_xceil : FlatHeadForm MRTDoorReceipt := by
     exact hxi H' (le_trans hxiHlo hlo')
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact uniformCap_shuffle _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   · -- ⟦THE DOOR, HANDED OUT INSTEAD OF SPENT⟧
     intro ρ hρpos hρ hdoor
     exact ⟨ρ, hρpos, le_trans hρ hδ₀le, hdoor⟩

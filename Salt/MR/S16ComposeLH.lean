@@ -1428,11 +1428,6 @@ arm's `H₊/10^20`, and the `log 2 + log h` is bought from `50 ≤ loglog H₊` 
 demand of `2.31·10^12` at `h = 1096`.  Nothing in this section re-opens it.
 -/
 
-/-- `HloExportFlatH.flatCapH_shuffle`, re-proved (the landed lemma is `private`). -/
-private lemma flatCapH_shuffle_x (a b c d e : ℕ) :
-    max a (max (max b (max d e)) c) ≤ max (max a (max b c)) (max d e) := by
-  omega
-
 set_option maxHeartbeats 1000000 in
 -- Same cause as the landed head: the `∃`-prefix and the regime witness re-elaborate, here
 -- against a prefix carrying the rider and the exported ceiling.
@@ -1555,7 +1550,7 @@ theorem flat_head_uniform_xceil_h (h : ℕ) (hh : 0 < h) (hh7 : Real.log (h : �
     exact hxi H' (le_trans hxiHlo hlo')
   · -- ⟦THE CAP⟧ the flat base equation, shuffled onto the consumer's floors
     rw [_hRcapEq]
-    exact flatCapH_shuffle_x _ _ _ _ _
+    exact hloCap_shuffle _ _ _ _ _
   intro ρ _hρpos hρ hdoor hfail
   obtain ⟨H, hlo, hhi, _hdvd, hMI⟩ := entropy_decrementFlat Rf
   have hH4 : 4000000 ≤ H := le_trans Rf.hHlo_floor hlo

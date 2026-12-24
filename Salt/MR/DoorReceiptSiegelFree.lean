@@ -41,7 +41,7 @@ generated from the landed sources by script. No landed proof is edited; the ledg
 
 namespace Salt.MR
 noncomputable section
-open private uniformCap_arc uniformCap_shuffle from Salt.MR.S16Uniform
+open private uniformCap_arc from Salt.MR.S16Uniform
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
@@ -112,7 +112,7 @@ end Salt.MR
 
 namespace Salt.MR
 noncomputable section
-open private uniformCap_arc uniformCap_shuffle from Salt.MR.S16Uniform
+open private uniformCap_arc from Salt.MR.S16Uniform
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
@@ -173,7 +173,7 @@ end Salt.MR
 
 namespace Salt.MR
 noncomputable section
-open private uniformCap_arc uniformCap_shuffle from Salt.MR.S16Uniform
+open private uniformCap_arc from Salt.MR.S16Uniform
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
@@ -192,7 +192,7 @@ end Salt.MR
 
 namespace Salt.MR
 noncomputable section
-open private uniformCap_arc uniformCap_shuffle from Salt.MR.S16Uniform
+open private uniformCap_arc from Salt.MR.S16Uniform
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
@@ -207,7 +207,7 @@ end Salt.MR
 
 namespace Salt.MR
 noncomputable section
-open private uniformCap_arc uniformCap_shuffle from Salt.MR.S16Uniform
+open private uniformCap_arc from Salt.MR.S16Uniform
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
@@ -229,7 +229,7 @@ end Salt.MR
 
 namespace Salt.MR
 noncomputable section
-open private uniformCap_arc uniformCap_shuffle from Salt.MR.S16Uniform
+open private uniformCap_arc from Salt.MR.S16Uniform
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla

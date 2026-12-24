@@ -398,12 +398,12 @@ scale as the factor `M` that A.3's own `exp(−M)·M` already carries.** -/
 
 ⛔⛔ **WHICH FACE EACH CONSUMER TAKES — STATED BECAUSE THIS LEMMA MUST NOT BE SUBSTITUTED INTO
 EITHER EXISTING ARM.**  The family is already partitioned by a live guard (freeze v2, verbatim at
-`HalaszDirect.lean:396`): *"L3's arm cites `sigma_cutoff_pretentious_of_gen` (c = 1/e); the ball's
+`HalaszDirect.lean:383`): *"L3's arm cites `sigma_cutoff_pretentious_of_gen` (c = 1/e); the ball's
 arm cites `_half` (c = 1/(2e)); a citation of `_half` in any §8.3 consumer is a STOP."*  Measured
 by APPLICATION (not by prose citation):
 ```
-  _of_gen  c = 1/e      HalaszDirect:422 (§8.3/L3 arm) · CenterCore:358
-  _half    c = 1/(2e)   HalaszDirect:487 (ball arm)    · CenterCore:294
+  _of_gen  c = 1/e      HalaszDirect:409 (§8.3/L3 arm) · CenterCore:358
+  _half    c = 1/(2e)   HalaszDirect:474 (ball arm)    · CenterCore:294
   _gen     parametric   PretSupply:474 (caller's own c) · SeamBallWeighted:447, :470
   _crit    c = 1/2      ⛔ NO CONSUMERS. New, and deliberately unwired.
 ```

@@ -73,7 +73,7 @@ def FlatDoorUniformW : Prop :=
     ∃ H₀ : ℕ, ∀ R : ChowlaRegime, FlatClassW ε R → H₀ ≤ R.Hlo →
       MRTUniformityXiL2 R ρ
 
-/-- the charge, as `flatDoorEpsFamilyW_holds` picks it: `c := ⌈1/(500·ε)⌉₊`. -/
+/-- some charge `c ≥ 1` has `1/(500·c) ≤ ε`; `flatDoorEpsFamilyW_holds` picks `⌈1/(500·ε)⌉₊`. -/
 theorem charge_exists (ε : ℚ) (hε0 : 0 < ε) :
     ∃ c : ℕ, 1 ≤ c ∧ (1 : ℚ) / (500 * (c : ℚ)) ≤ ε := by
   have hεQ0 : (0 : ℚ) < 500 * ε := by linarith

@@ -36,10 +36,10 @@ manuscript's framing of F(C) as a live hypothesis is what the claim, if it holds
 
 ## The five corrected statements (what the Lean proves)
 
-**C1, log-Chowla.** `log_chowla_two_door_only` (Salt/Entropy/Chowla/SpineFinal.lean:950) proves: there are δ₀ > 0
+**C1, log-Chowla.** `log_chowla_two_door_only` (Salt/Entropy/Chowla/SpineFinal.lean:939) proves: there are δ₀ > 0
 and one regime R (one x, one ω, one ε) such that, if `MRTUniformity R δ` holds for some 0 < δ ≤ δ₀, then
 |Σ_{x/ω < n ≤ x} λ(n)λ(n+1)/n| ≤ ε·log ω (that inequality is `¬ logChowla2Fails`, ChowlaFailure.lean:59).
-`log_chowla_two_budget_head` (SpineFinal.lean:751) gives, at one fixed ε, such a regime above every floor on
+`log_chowla_two_budget_head` (SpineFinal.lean:740) gives, at one fixed ε, such a regime above every floor on
 `R.Hlo`, under the weaker hypothesis `MRTUniformityXi` (`mrtUniformity_implies_xi`, MRTDoor.lean:121). Neither
 states the logarithmic two-point Chowla statement (the limit as x → ∞, which is Tao's theorem), and the hypothesis
 is assumed at the constructed regime, not proved.
@@ -739,8 +739,8 @@ large, each depending on ε and the ones before (his a, b, h are 1, 0, 1 here), 
 constant. `Salt/Entropy/Chowla/MRTDoor.lean:7–10` says that the proposition is Tao's, proven from [MRT] (citing v2,
 p. 12); it records neither the assumptions nor the constant. `MRTUniformity` (`MRTDoor.lean:53`) and `MRTUniformityXi`
 (`MRTDoor.lean:114`) are statements about one regime's x and ω and every H in its range, and
-`log_chowla_two_door_only` (`Salt/Entropy/Chowla/SpineFinal.lean:950`) and `log_chowla_two_budget_head`
-(`SpineFinal.lean:751`) take them as hypotheses. Not affected: the display above the sentence and every Lean name.
+`log_chowla_two_door_only` (`Salt/Entropy/Chowla/SpineFinal.lean:939`) and `log_chowla_two_budget_head`
+(`SpineFinal.lean:740`) take them as hypotheses. Not affected: the display above the sentence and every Lean name.
 Copies: `docs/exploration/pi-package-0803.md:172`, a citation map in a dated design record, carries the attribution
 "Matomäki–Radziwiłł–Tao's Proposition 2.4" and is left as written. The header at `MRTDoor.lean:5` reads
 "Prop 2.4 = Matomäki–Radziwiłł–Tao" beside "Tao 1509.05422"; the lines under it (:7–10) give the proposition to Tao,
@@ -994,7 +994,7 @@ docstring of `log_chowla_two_of_door` (`TowerDischarge.lean:97`).
 Ledger entry \#249 (`docs/blueprints/flags.md:11540`) gives the argument: the residual of `log_chowla_two_final` and
 `log_chowla_two_final_xi` fixes c₀ = 1, and at the landed witnesses the first term alone exceeds the margin. It
 records the finding as "Confirmed independently by both panel refuters and by judge witness-extraction". "Proven"
-reads as a kernel-checked result, as F36's "provably" did. `log_chowla_two_budget_head` (`SpineFinal.lean:751`) is
+reads as a kernel-checked result, as F36's "provably" did. `log_chowla_two_budget_head` (`SpineFinal.lean:740`) is
 the corrected budget, so "proven through" stands. Not affected: Theorem thm:spine and every Lean name. Copies: :925
 lists "one unsatisfiable recorded interface" among faults "caught by the layers below the kernel", which matches the
 ledger, and is not changed. The freeze record `docs/exploration/spine-budget-freeze.md` (:54, :66), a dated record
@@ -1034,10 +1034,10 @@ margin $\varepsilon$ at which $\mathrm{MRTUniformityXi}\,R\,\delta$, for any $0 
 $\bigl|\sum_{x/\omega < n \le x} \lambda(n)\lambda(n+1)/n\bigr| \le \varepsilon\log\omega$.
 ```
 
-(Read 2026-12-18 at salt main `6aeaa349`. **What is proved:** `log_chowla_two_budget_head` (SpineFinal.lean:751), the head version
+(Read 2026-12-18 at salt main `6aeaa349`. **What is proved:** `log_chowla_two_budget_head` (SpineFinal.lean:740), the head version
 above, where ε and δ₀ are fixed before the floor and the regime; and, since 2026-08-30, `logChowla2_v7_rated`, the same
 window bound with no hypothesis (this page's C1). **What the first sentence does not carry:** it is
-`log_chowla_two_door_only` (SpineFinal.lean:950), which chooses δ₀ together with R. At every regime the uniformity at δ
+`log_chowla_two_door_only` (SpineFinal.lean:939), which chooses δ₀ together with R. At every regime the uniformity at δ
 forces δ ≥ 1/(H₋ + 1), because a window of odd length sums to an odd number of ±1 terms; so a δ₀ below that makes the
 hypothesis false and the sentence holds whatever the bound says. The theorem is true and its proof is not at fault. The
 argument does not apply to the head version. Not affected: every Lean name.)
@@ -1071,7 +1071,7 @@ at 2026-08-07T07:55:16Z. The repository was public by 2026-08-16T21:07:06Z at th
 a dependency (commit `2ba07289609e`; since a rewrite of that history the same change is `97ad13c48601`); from which day before that, we do not know. So the sentence was false on the day that
 it names. The section's second sentence, that we do not assert that the four theorems were unformalized, stands. Comments in this repository still have claims of priority or absence on 2026-12-23: `Salt/BV/All.lean:39–40` ("the first
 Bombieri–Vinogradov chain consumed by a downstream theorem, in any public artifact as of 2026-08-11"), and `Salt/BV/Defs.lean:13–14` and `:32–33` (Siegel–Walfisz "absent from every Lean artifact as of 2026-07"); they are
-withdrawn here, and the comments change with the next change of the Lean files. Not
+withdrawn here, and the comments change in a pull request of their own. Not
 affected: every theorem and every Lean name. The numbers F50 to F64 are kept for entries that are written and not yet here.)
 
 **F66. :206–209 (abstract), :256–259 (overview), :377–381 and :389–391 (§sec:banners), the two zero-free regions**. The sentences:
@@ -1121,4 +1121,4 @@ no declared axiom, and only mathlib and Batteries outside them; we did not build
 The repository was created on 2026-06-19; from which day it was public, we do not know. Our own two regions are of 2026-07-18 by our commits, in a repository that was private until 2026-08-16. So we can not show that the
 sentences were true on the day that they name, nor that they were false, and we take them back. Since 2026-10-03 (commit `6ec40efa437c`) the same repository has a region with the exponent 2/3 and the
 factor (loglog t)^(−5/3), which is wider than ours. The footnote is deleted with its sentence; its sentences on the dates of this repository are added after the first corrected paragraph of §sec:banners. In the sentence
-after the third place, "so that the claim is checkable" becomes "so that the comparison is checkable". The search is in `docs/priority-survey-2026-08-17-delta.md`, section 7. Comments in this repository still call our regions the first on 2026-12-23 (`Salt/Vk/Littlewood.lean:387`, `Salt/Vk/PowRegion.lean:15`, `Salt/Vk/GrowthPow.lean:19` and `:418`); they are withdrawn here and change with the next change of the Lean files. Not affected: every theorem and every Lean name.)
+after the third place, "so that the claim is checkable" becomes "so that the comparison is checkable". The search is in `docs/priority-survey-2026-08-17-delta.md`, section 7. Comments in this repository still call our regions the first on 2026-12-23 (`Salt/Vk/Littlewood.lean:387`, `Salt/Vk/PowRegion.lean:15`, `Salt/Vk/GrowthPow.lean:19` and `:418`); they are withdrawn here and change in a pull request of their own. Not affected: every theorem and every Lean name.)

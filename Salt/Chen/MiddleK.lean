@@ -415,7 +415,7 @@ theorem middle_k_price (z y Ps Q a : ℕ) (hQ1 : 1 ≤ Q) (hPspos : 0 < Ps)
   have hNM : (y : ℝ) ≤ (pieceM k : ℝ) := by exact_mod_cast le_of_lt hmidhi
   -- the log window + `hL2`.
   obtain ⟨hLlo, hLub⟩ := xm_log_bounds hx2 hXMlo hXMhi
-  have hL96 : (96 : ℝ) ≤ Real.log x := opf_log_ge_96 x hxR
+  have hL96 : (96 : ℝ) ≤ Real.log x := log_ge_96 x hxR
   have hL2 : 2 ≤ Real.log ((X : ℝ) * (pieceM k : ℝ)) := by linarith [hLlo]
   have hLbb : Real.log ((X : ℝ) * (pieceM k : ℝ)) ≤ Real.log x + 3 := by linarith [hLub]
   have hLb0 : (0 : ℝ) ≤ Real.log x + 3 := by linarith

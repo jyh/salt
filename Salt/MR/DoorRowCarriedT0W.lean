@@ -31,8 +31,8 @@ term is half of its bound. The gate list is one lemma, `doorRowT0Gates_of_scale`
 `X`; only `Dmask` differs between the points. `π₀` is the max of the left sides it bounds and `B`
 is the envelope's own left side, so nothing here bounds the size of either.
 
-salt #957's lemma (on main) shows `DoorRowCarriedT0` empty at `Kbox ≥ 0` and `Ccc ≥ 10⁻⁸`. The
-`Ccc` of both points here is far below that line: by hand arithmetic
+`DoorRowCarriedT0` and its `_gk`, `_L`, `_L_gk` twins are empty at `Kbox ≥ 0` and `Ccc ≥ 10⁻⁸`
+(`T0RegisterEmpty`, `T0RegisterTwinsEmpty`). The `Ccc` of both points is far below that: by hand,
 `M·(log X)^(−1/500) < e^(−10^42)` at both (`Λ/500 ≥ 1.8·10^42`, `log M ≤ 2^115·log 2`).
 -/
 

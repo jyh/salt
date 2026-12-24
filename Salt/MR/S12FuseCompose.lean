@@ -283,12 +283,12 @@ decay pool:
 4. the pool's `𝒰`-leg pin `∀ A, epsrf A ≤ 0`;
 5. the corrected band threshold `4096 ≤ (log X_d)^{1−1/500−θ₂₉₃}`.
 
-`epsf` survives in the binder list (prefix byte-compatibility, written `_epsf` to keep the
-linter quiet) but is now INERT: ⟦B1⟧ was its only consumer.
+`_epsf` survives in the binder list but is INERT: ⟦B1⟧ was its only consumer.
 
-⚠ See the file header for the `epsrf` collision: item 4 above and ⟦B2⟧'s `0 ≤ epsrf` pin
-`epsrf ≡ 0` at every base the socket reaches, where ⟦B4⟧'s `DoorCapBasePerBlock.abs8640`
-reads `8640 ≤ 1`. -/
+**⟦VACUOUS⟧** At the regime this proof builds (`loglogFloor50 ≤ R.Hlo`) A5 gives a socket base
+(`capstone_fit_pow_le_Hlo`, `s14_socketBase_witness`) and there item 3 is false (`s14_gRows_kill`).
+The file header has a second collision, in `epsrf`: item 4 and ⟦B2⟧ pin `epsrf ≡ 0`, where
+⟦B4⟧'s `DoorCapBasePerBlock.abs8640` reads `8640 ≤ 1`. -/
 theorem logChowla2_capstone_final' (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (K δ₀ Ct Cq cs T₀ Kq Ks : ℝ) (x₀ Hcap : ℕ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < K ∧ 0 < δ₀ ∧
@@ -477,9 +477,9 @@ EDGE-5 payload conjunct), the eleven constants and the conclusion are §4's, byt
 ⟦WHY IT EXISTS⟧ the fuse feeds ONE exponent to its `hcap` binder and to the pool's `𝒰`-leg
 field, and the pool pins that exponent `≤ 0`.  Routed through the cap bundle (§4) this
 collides with `DoorCapBasePerBlock`'s `epsr_nonneg`/`abs8640` pair; carried raw it does not
-— at `epsrf ≡ 0` the binder is exactly the analytic statement the closure examiner's `ε := 0`
-probe intended.  `Cq`, `cs`, `T₀`, `Kq`, `Ks` are still the cap wire's own constants, so a
-later wave that re-attaches a cap route inherits them unchanged. -/
+(there the binder is the closure examiner's `ε := 0` statement).  `Cq`, `cs`, `T₀`, `Kq`, `Ks`
+are the cap wire's own constants.  **⟦VACUOUS⟧** all the same, as §4's twin is: A5 gives a socket
+base, and `s14_gRows_kill` refutes the decay-pool gate there. -/
 theorem logChowla2_capstone_final_rawcap' (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (K δ₀ Ct Cq cs T₀ Kq Ks : ℝ) (x₀ Hcap : ℕ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < K ∧ 0 < δ₀ ∧
@@ -771,7 +771,7 @@ theorem m4_closure_fuse_zero'_nonneg_gk (K : ℕ) (hK : K ≤ 170000000) :
 set_option maxHeartbeats 1000000 in
 -- The statement re-elaborates the full residue against the re-cut prefix (as in `S12Compose`
 -- §3/§4).
-/-- `logChowla2_capstone_final' (:292)` at the lever. -/
+/-- `logChowla2_capstone_final' (:292)` at the lever; VACUOUS (`s14_gRows_kill_gk`). -/
 theorem logChowla2_capstone_final'_gk (K : ℕ) (hK : K ≤ 170000000)
     (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (Kc δ₀ Ct Cq cs T₀ Kq Ks : ℝ) (x₀ Hcap : ℕ),
@@ -951,7 +951,7 @@ theorem logChowla2_capstone_final'_gk (K : ℕ) (hK : K ≤ 170000000)
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §4.
-/-- `logChowla2_capstone_final_rawcap' (:483)` at the lever. -/
+/-- `logChowla2_capstone_final_rawcap' (:483)` at the lever; VACUOUS (`s14_gRows_kill_gk`). -/
 theorem logChowla2_capstone_final_rawcap'_gk (K : ℕ) (hK : K ≤ 170000000)
     (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (Kc δ₀ Ct Cq cs T₀ Kq Ks : ℝ) (x₀ Hcap : ℕ),

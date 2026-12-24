@@ -15,7 +15,7 @@ import Salt.MR.FreeBlockTail
 block bottom — and named ⟦THE WALL⟧: no register discharges a free base, because at
 `A ≍ 2^j` the row mean square is `≍ 1` while the grade `MS j H` above the floor is a saving,
 and the capstone is silent there anyway (its coupling gate `h ≤ X(log X)^{−1/5}` fails at
-`X ≍ h`).  This file performs the ruled repair and closes the M4/S9 road:
+`X ≍ h`).  This file performs the ruled repair (the road stays open: see (b)):
 
 * the row datum is read AT ONE BASE (`M4RowDatumAt`), which is the currency the per-instance
   register actually speaks;
@@ -23,7 +23,7 @@ and the capstone is silent there anyway (its coupling gate `h ≤ X(log X)^{−1
   the SAME `A` it concludes at, so the thread is mechanical and the base rides through;
 * `M4NonCoprime.m4_nonCoprime_classMeanSq_N`'s two consumption sites are met from the
   register's ladder bases and their DILATIONS (⟦W5⟧'s ruled `∀d` quantifier);
-* the result is `m4_wave_collapsed` — **regime + witnessed only, ZERO analytic arms**.
+* the result is `m4_wave_collapsed`: no analytic arm, but its register of line 11 has no instance.
 
 ## ⟦WHY THE BASE IS FIXED AND NOT NARROWED BY AN INEQUALITY⟧
 
@@ -950,9 +950,9 @@ set_option maxHeartbeats 1600000 in
 -- the same cause as `M4DoorClose` §4: the `∀d` register mentions `DoorRowCarriedT0` under
 -- seven binders and is elaborated against `DoorRowCarried`'s ~85 conjuncts through the
 -- bridge; no tactic search happens below
-/-- **THE ROW DATA AT THE LADDER AND ITS DILATIONS** (`m4_rowDatum_dilated`), from ⟦W5⟧'s
-`∀d` per-instance register.  The three outputs are exactly what
-`m4_wave_closed_of_dyadicRow` and §5 consume. -/
+/-- **THE ROW DATA AT THE LADDER AND ITS DILATIONS** (`m4_rowDatum_dilated`), from ⟦W5⟧'s `∀d`
+register: what `m4_wave_closed_of_dyadicRow` and §5 consume.  ⚠️ At the proof's `Ccc` (above 1),
+`Kbox ≥ 0` it has no instance (`doorRowCarriedT0_empty`): only an empty range meets it. -/
 theorem m4_rowDatum_dilated :
     ∃ (Cq cq T₀ Xcap Cs Ccc : ℝ) (Kfl : ℕ → ℝ) (Xsk : ℝ) (Kcf : ℕ → ℝ) (Ctail : ℝ)
         (Kbox X₀w : ℕ → ℝ),
@@ -1090,7 +1090,7 @@ set_option maxHeartbeats 1600000 in
 -- the register mentions `DoorRowCarriedT0` under seven binders and is elaborated against
 -- `m4_wave_closed_of_dyadicRow`'s own list; no tactic search happens below
 /-- **THE M4 WAVE, COLLAPSED** (`m4_wave_collapsed`) — ⟦THE FINAL REGISTER⟧, regime and
-witnessed data ONLY, with **no analytic arm at all**, closes the M4/S9 road:
+witnessed data ONLY, closes the M4/S9 road (⚠️ but line 11's register has no instance: see (b)):
 
   (the regime gates) + (the witnessed data) → `¬ logChowla2Fails R.eps R.x R.ω`.
 
@@ -1145,11 +1145,11 @@ CHOICE FUNCTIONS of it (`ℕ → ℝ`), Skolemised out of their suppliers; that 
 9 and 12 be read against the regime and the door instead of against numerals.  `R` is NOT
 witnessed: the exit produces it (only `R.eps = ε`, `U1floor ≤ R.Hlo`, `g R.Hhi R.ω ≤ R.x` are
 visible).
-The anti-vacuity duty sits at line 11, at the BOTTOM ladder rungs, the TOP dyadic length and
-the LARGEST dilation `d ≍ arcDen 12 H`, where the scale page's coupling gate
-`h ≤ X·(log X)^{−1/5}` bites; `hreach` and the `g`-arm are what buy the room, through
-`M4Collapse.doorLadder_pow_lower` (`R.x/2^{i} ≤ X_i`) and `hcount` (`2^k ≤ 4R.ω`):
-`⌊X_{i+1}/d⌋ − 1 ≥ R.x/(4·R.ω·arcDen 12 H) − 2`.
+The anti-vacuity duty sits at line 11 and IS NOT MET: the proof takes `Ccc = 2e^{19/log 2} + 1`
+(`typical_density_le`'s constant), and at `Kbox ≥ 0`, `Ccc ≥ 10⁻⁸` the register has no instance
+(`doorRowCarriedT0_empty`): line 11 holds only where its `∀` ranges over nothing.  Lines 2, 6 to 8
+and 15 collide at the proof's `R` too (`M4Spine.m4_spine_budget_collision_at_Hlo`).  (The coupling
+gate alone has room, by `hreach`, the `g`-arm, `hcount` and `M4Collapse.doorLadder_pow_lower`.)
 
 **(c) ANALYTIC ARMS** — none. -/
 theorem m4_wave_collapsed :
@@ -1227,7 +1227,7 @@ set_option maxHeartbeats 1600000 in
 -- proof itself is one destructuring
 /-- **THE COLLISION FORM** (`m4_wave_collapsed_False`).  `m4_wave_collapsed`'s register with
 `logChowla2Fails R.eps R.x R.ω` assumed: the chain closes to `False`.  Byte-for-byte the
-theorem above with `¬ P` read as `P → False`. -/
+theorem above with `¬ P` read as `P → False`; its warning on line 11 holds here too. -/
 theorem m4_wave_collapsed_False :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc : ℝ) (Kfl : ℕ → ℝ) (Xsk : ℝ)
         (Kcf : ℕ → ℝ) (Ctail : ℝ) (Kbox X₀w : ℕ → ℝ),
@@ -1444,7 +1444,7 @@ The twin below is the landed proof with `DoorRowCarriedT0_gk` / `DoorRowCarried_
 `m4_meansq_per_chi_gen_gk`'s frame side condition, inherited. -/
 
 /-- **THE ROW DATUM AT EVERY DILATED BASE, AT THE LEVER** — `m4_rowDatum_dilated`
-(:956). -/
+(:956).  Its ⚠️ holds here at every `K` (`doorRowCarriedT0_gk_empty`). -/
 theorem m4_rowDatum_dilated_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (Cq cq T₀ Xcap Cs Ccc : ℝ) (Kfl : ℕ → ℝ) (Xsk : ℝ) (Kcf : ℕ → ℝ) (Ctail : ℝ)
         (Kbox X₀w : ℕ → ℝ),

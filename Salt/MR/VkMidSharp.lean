@@ -290,14 +290,6 @@ lemma vkMidDebitSharp_nonneg (q : ℕ) [NeZero q] : 0 ≤ vkMidDebitSharp q := b
   have := Real.log_nonneg harg
   unfold vkMidDebitSharp; linarith
 
-/-- `VkTwistClose.vk_log_one_add_log_le` is `private`; the same three lines. -/
-private lemma vt_log_one_add_log_le {X : ℝ} (hX : Real.exp 1 ≤ X) :
-    Real.log (1 + Real.log X) ≤ Real.log 2 + Real.log (Real.log X) := by
-  have hlogX1 : (1 : ℝ) ≤ Real.log X := le_log_of_exp_le hX
-  calc Real.log (1 + Real.log X) ≤ Real.log (2 * Real.log X) :=
-        Real.log_le_log (by linarith) (by linarith)
-    _ = Real.log 2 + Real.log (Real.log X) := Real.log_mul (by norm_num) (by linarith)
-
 /-- **VT-6's POINTWISE FLOOR, SHARP** (`chi_floor_vk_pointwise_sharp`).
 `VkTwistClose.chi_floor_vk_pointwise` with the mid branch re-supplied: `vkMidDebit q` becomes
 `vkMidDebitSharp q`.  The VK branch is the landed proof verbatim (`vk_debit_le`). -/
@@ -342,7 +334,7 @@ theorem chi_floor_vk_pointwise_sharp :
     have hfl := hK q χ X v (2 * Real.log 4 + (3 / 4) * Real.log (1 + Real.log X)
         + (1 / 4) * Real.log (7 / 2 + Real.log 2 + Real.log q
             + Real.log (2 * Real.exp (Real.exp 100) + 2))) hXe hlow
-    have hone := vt_log_one_add_log_le hXe
+    have hone := vk_log_one_add_log_le hXe
     have hmid : 2 * Real.log 4 + (3 / 4) * Real.log (1 + Real.log X)
         + (1 / 4) * Real.log (7 / 2 + Real.log 2 + Real.log q
             + Real.log (2 * Real.exp (Real.exp 100) + 2))

@@ -115,7 +115,7 @@ lemma onelinepow_block_le {σ t : ℝ} {M x' : ℕ}
 
 /-- `((2^J)^{−Θ/2}) = (2^{−Θ/2})^J` — bridges the dyadic block base `M = 2^J` to the geometric
 ratio `r = 2^{−Θ/2}`. -/
-private lemma pow2_rpow_eq (Θ : ℝ) (J : ℕ) :
+lemma pow2_rpow_eq (Θ : ℝ) (J : ℕ) :
     ((2 ^ J : ℕ) : ℝ) ^ (-(Θ / 2)) = ((2 : ℝ) ^ (-(Θ / 2))) ^ J := by
   rw [show ((2 ^ J : ℕ) : ℝ) = (2 : ℝ) ^ J from by push_cast; ring,
     ← Real.rpow_natCast ((2 : ℝ) ^ (-(Θ / 2))) J, ← Real.rpow_natCast (2 : ℝ) J,
@@ -186,7 +186,7 @@ private lemma onelinepow_ladder {s : ℂ} {N : ℕ} {Θ : ℝ} (hΘ0 : 0 < Θ) (
 
 /-- **The geometric tail, evaluated.**  `1348/(1 − 2^{−Θ/2}) ≤ 8·10⁶·(log t)^{3/4}(loglog t)²`,
 using `1/Θ = 1000·(log t)^{3/4}(loglog t)²` and `1 − 2^{−Θ/2} ≥ Θ·log 2/4`. -/
-private lemma tail_geom_bound {t : ℝ} (hL1 : 1 ≤ Real.log t)
+lemma tail_geom_bound {t : ℝ} (hL1 : 1 ≤ Real.log t)
     (hℓ1 : 1 ≤ Real.log (Real.log t)) :
     1348 * (1 - (2 : ℝ) ^ (-(vkTheta t / 2)))⁻¹
       ≤ 8000000 * ((Real.log t) ^ ((3 : ℝ) / 4) * (Real.log (Real.log t)) ^ (2 : ℕ)) := by

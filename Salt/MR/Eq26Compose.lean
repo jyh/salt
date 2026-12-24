@@ -180,7 +180,7 @@ theorem shortSum_sub_const_sq_intervalIntegrable (a : ℕ → ℂ) (s0 : Finset 
       (fun x : ℝ => ‖((1 / h : ℝ) : ℂ) * shortSum a s0 x h - c‖ ^ 2) volume p q := by
   have hm : Measurable (fun x : ℝ => ‖((1 / h : ℝ) : ℂ) * shortSum a s0 x h - c‖ ^ 2) :=
     ((((shortSum_measurable' a s0 h).const_mul _).sub measurable_const).norm).pow_const 2
-  refine bdd_meas_intervalIntegrable (C := (1 / h * ∑ m ∈ s0, ‖a m‖ + ‖c‖) ^ 2) p q hm
+  refine bounded_measurable_intervalIntegrable (C := (1 / h * ∑ m ∈ s0, ‖a m‖ + ‖c‖) ^ 2) p q hm
     (fun x => ?_)
   have hc1 : ‖((1 / h : ℝ) : ℂ)‖ = 1 / h := by
     rw [Complex.norm_real, Real.norm_of_nonneg (by positivity : (0 : ℝ) ≤ 1 / h)]
@@ -416,13 +416,13 @@ Feeding the landed lemma in therefore leaves exactly two side conditions that ar
 not already binders of E26-6; both are discharged here, once and for all. -/
 
 /-- **Obligation 1** — the landed Step-1 binder `h₂ ≤ X(log X)^{−1/5}`
-(`KernelCarry` :997) at `h₂ := hTwo X`: it holds with EQUALITY, `hTwo` being that
+(`KernelCarry` :998) at `h₂ := hTwo X`: it holds with EQUALITY, `hTwo` being that
 number in quotient form (`Eq26Bridge.hTwo_eq_mul_rpow_neg`). -/
 theorem hTwo_meets_kernel_binder {X : ℝ} (hX : Real.exp 1 ≤ X) :
     hTwo X ≤ X * Real.log X ^ (-(1 / 5 : ℝ)) :=
   le_of_eq (hTwo_eq_mul_rpow_neg (le_trans zero_le_one (one_le_log_of_exp_le hX)))
 
-/-- **Obligation 2** — the landed Step-1 binder `hrange` (`KernelCarry` :1000) at
+/-- **Obligation 2** — the landed Step-1 binder `hrange` (`KernelCarry` :1001) at
 the eq-(26) carrier: `[⌈X⌉₊, ⌊4X⌋₊] ∩ 𝒮` lies in `[X, 4X]` by construction, so the
 carrier the window bridge needs is exactly the carrier the kernel accepts. -/
 theorem eq26_carrier_hrange (Pseq Qseq : ℕ → ℕ) (J : ℕ) {X : ℝ} (hX0 : 0 ≤ X) :
@@ -436,7 +436,7 @@ theorem eq26_carrier_hrange (Pseq Qseq : ℕ → ℕ) (J : ℕ) {X : ℝ} (hX0 :
   · exact le_trans (by exact_mod_cast hhi) (Nat.floor_le (by linarith))
 
 /-- **THE COMPOSITION, CERTIFIED.**  E26-6 fed by the landed Step 1 itself:
-`KernelCarry.lemma14_shortInterval_meansq_kernel` (:994) at `a := ↑f`,
+`KernelCarry.lemma14_shortInterval_meansq_kernel` (:995) at `a := ↑f`,
 `s0 := [⌈X⌉₊,⌊4X⌋₊] ∩ 𝒮`, `h₂ := hTwo X`, with its two extra side conditions
 discharged by `hTwo_meets_kernel_binder` and `eq26_carrier_hrange`.
 

@@ -37,7 +37,7 @@ namespace Salt.MR
 open scoped BigOperators
 
 /-- `‖a‖ ≤ 1` in coordinate form: `a.re² + a.im² ≤ 1`. -/
-private lemma sq_re_add_sq_im_le {a : ℂ} (ha : ‖a‖ ≤ 1) : a.re ^ 2 + a.im ^ 2 ≤ 1 := by
+lemma sq_re_add_sq_im_le {a : ℂ} (ha : ‖a‖ ≤ 1) : a.re ^ 2 + a.im ^ 2 ≤ 1 := by
   have h : a.re ^ 2 + a.im ^ 2 = ‖a‖ ^ 2 := by rw [Complex.sq_norm, Complex.normSq_apply]; ring
   rw [h]; nlinarith only [ha, norm_nonneg a]
 

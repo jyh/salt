@@ -313,7 +313,7 @@ theorem low_price_at_op (Ps : ℕ) (hPspos : 0 < Ps) (hQPs : Nat.Coprime opQ Ps)
       have hX2 : 2 ≤ 2 ^ (i + 1) - 1 := band_two_le_X hi rfl hzy2
       obtain ⟨hXMlo, hXMhi⟩ := boundary_XM_raw hi
       obtain ⟨hLlo, hLub⟩ := boundary_log_bounds hx2 hi
-      have hL96 : (96 : ℝ) ≤ Real.log x := opf_log_ge_96 x hxR
+      have hL96 : (96 : ℝ) ≤ Real.log x := log_ge_96 x hxR
       have hL2 : 2 ≤ Real.log (((2 ^ (i + 1) - 1 : ℕ) : ℝ) * (pieceM k : ℝ)) := by linarith [hLlo]
       have hLbb : Real.log (((2 ^ (i + 1) - 1 : ℕ) : ℝ) * (pieceM k : ℝ)) ≤ Real.log x + 3 := by
         linarith [hLub]
@@ -565,7 +565,7 @@ theorem sym_price_at_op (Ps : ℕ) (hPspos : 0 < Ps) (hQPs : Nat.Coprime opQ Ps)
         have hFX : (opZ x * opY x : ℕ) ≤ 2 ^ (i + 1) - 1 := band_F_le_X hi rfl
         have hX2 : 2 ≤ 2 ^ (i + 1) - 1 := band_two_le_X hi rfl hzy2
         obtain ⟨hLlo, hLub⟩ := xm_log_bounds hx2 hXMlo hXMhi
-        have hL96 : (96 : ℝ) ≤ Real.log x := opf_log_ge_96 x hxR
+        have hL96 : (96 : ℝ) ≤ Real.log x := log_ge_96 x hxR
         have hL2 : 2 ≤ Real.log (((2 ^ (i + 1) - 1 : ℕ) : ℝ) * (pieceM k : ℝ)) := by linarith [hLlo]
         have hLbb : Real.log (((2 ^ (i + 1) - 1 : ℕ) : ℝ) * (pieceM k : ℝ)) ≤ Real.log x + 3 := by
           linarith [hLub]
@@ -655,7 +655,7 @@ theorem sym_price_at_op (Ps : ℕ) (hPspos : 0 < Ps) (hQPs : Nat.Coprime opQ Ps)
         have hX2 : 2 ≤ 2 ^ (i + 1) - 1 := band_two_le_X hi rfl hzy2'
         obtain ⟨hXMlo, hXMhi⟩ := boundary_XM_raw hi
         obtain ⟨hLlo, hLub⟩ := boundary_log_bounds hx2 hi
-        have hL96 : (96 : ℝ) ≤ Real.log x := opf_log_ge_96 x hxR
+        have hL96 : (96 : ℝ) ≤ Real.log x := log_ge_96 x hxR
         have hL2 : 2 ≤ Real.log (((2 ^ (i + 1) - 1 : ℕ) : ℝ) * (pieceM k : ℝ)) := by linarith [hLlo]
         have hLbb : Real.log (((2 ^ (i + 1) - 1 : ℕ) : ℝ) * (pieceM k : ℝ)) ≤ Real.log x + 3 := by
           linarith [hLub]

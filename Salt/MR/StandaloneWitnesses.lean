@@ -65,7 +65,7 @@ the named point.
 | `WinFrontierMW` | `D = D₀` of `winSlackM_ev` | `winFrontierMW_of` |
 | `SiegelModulusUnbounded` | (no parameters) | `siegel_zeros_isolated_below`, contrapositive |
 | `shiuClassII` | `(w, W, n) = (4, 2, 8)` | direct computation |
-| `VkSpaced` | `k = 19`, `js = 2`, `ρbl = 1/(16 k r)`, `P = ⌈exp B⌉` | `vkSpaced_of_box_b34` |
+| `VkSpaced` | `k = 19`, `js = 2`, `ρbl = 1/(16 k r)`, `P = ⌈exp B⌉` | `vkSpaced_of_box_b34` (this file) |
 -/
 
 namespace Salt.MR
