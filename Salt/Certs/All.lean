@@ -27,6 +27,7 @@ import Salt.Certs.NotPretentious
 import Salt.Certs.FlatTower
 import Salt.Certs.TwinPrimes
 import Salt.Certs.Dichotomy
+import Salt.Certs.HeathBrownLemma5
 import Salt.Certs.BlindWeights
 import Salt.Certs.Repulsion
 import Salt.Certs.TwinCount
@@ -216,6 +217,10 @@ they have no row in the anchor table. Each says in its header what its theorem d
   `Salt.Fulcrum.not_fulcrum_implies_noSiegelZeros`. Direction: **same implications**. The hypothesis
   of `cert_dichotomy` is not proved in this library.
 
+* `Salt/Certs/HeathBrownLemma5.lean` — `cert_n7_exit_iff`, opening `Salt.HB.N7Exit`, the hypothesis
+  of `Salt.HB.heathBrownDichotomy_of_N7`. Direction: **equivalence**. It says what the assumption
+  means; the assumption is not proved in this library.
+
 * `Salt/Certs/BlindWeights.lean` — `cert_sign_weight_iff`, `cert_blind_iff_one`,
   `cert_one_minus_sign_iff`, `cert_liouville_not_blind`, `cert_blind_needs_one_le`, certifying four
   names of `Salt/Entropy/Chowla/PinDichotomy.lean`. Direction: **equivalences** for the first three,
@@ -328,7 +333,7 @@ open Salt.Tactic in
   Salt.Certs.cert_twin_prime_conjecture_iff Salt.Certs.cert_Z_written_out
   Salt.Certs.cert_Z_iff_twin_primes Salt.Certs.cert_twins_of_asymptotic
   Salt.Certs.cert_fulcrum_iff Salt.Certs.cert_no_siegel_zeros_of_zeros_away
-  Salt.Certs.cert_dichotomy_iff Salt.Certs.cert_dichotomy
+  Salt.Certs.cert_dichotomy_iff Salt.Certs.cert_dichotomy Salt.Certs.cert_n7_exit_iff
   Salt.Certs.cert_sign_weight_iff Salt.Certs.cert_blind_iff_one
   Salt.Certs.cert_one_minus_sign_iff Salt.Certs.cert_liouville_not_blind
   Salt.Certs.cert_blind_needs_one_le

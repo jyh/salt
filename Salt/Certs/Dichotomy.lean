@@ -33,7 +33,7 @@ zeros near `1`; there are finitely many such characters, and `L(1, χ) ≠ 0` fo
 ## WHAT IT DOES NOT SAY
 * **The hypothesis of `cert_dichotomy` is not proved here.** The corpus proves it, at one `C`, from
   a further statement that is not proved: `N7Exit`, an evaluation of the main term of Heath-Brown's
-  Lemma 5 with uniform constants. This file does not open `N7Exit`.
+  Lemma 5 with uniform constants. `Salt/Certs/HeathBrownLemma5.lean` opens `N7Exit`.
 * **Not which of the two holds**, and no value of `c`.
 * **No route to twin primes.** If there are no Siegel zeros, it says nothing about twin primes.
 
