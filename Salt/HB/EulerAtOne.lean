@@ -22,10 +22,10 @@ That equality is what the entry CHAR-TRIO of `docs/blueprints/flags.md` left ope
 ## The proof
 1. The sums `∑_{n ≤ N} Λ(n) χ(n)/n` are bounded (`exists_norm_sum_vonMangoldt_char_div_le`): write
    `χ log` as the convolution of `χ Λ` and `χ`, and divide by `L(1, χ) ≠ 0`. By Dirichlet's test
-   with the weights `1/log n`, `∑ Λ(n) χ(n)/(n log n)` converges. The prime powers contribute an
-   absolutely convergent sum to it, so `∑_p χ(p)/p` converges in the order of the primes
-   (`exists_tendsto_primeSum`). About the primes only upper bounds of Chebyshev's kind are used:
-   no zero-free region, and not Siegel's theorem.
+   with the weights `1/log n`, `∑ Λ(n) χ(n)/(n log n)` converges. The powers `p^k` with
+   `k ≥ 2` contribute an absolutely convergent sum to it, so `∑_p χ(p)/p` converges in the order
+   of the primes (`exists_tendsto_primeSum`). About the primes only upper bounds of Chebyshev's
+   kind are used: no zero-free region, and not Siegel's theorem.
 2. For real `s > 1`, `L(s, χ)` is the exponential of a sum of two series: `∑_p χ(p) p^{−s}` and an
    absolutely convergent one. As `s → 1` the first tends to its value at `1` by Abel's limit
    theorem (`tendsto_tsum_weight_mul`), the second by dominated convergence.
