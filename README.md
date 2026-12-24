@@ -100,6 +100,11 @@ other people's projects, and each says so in its header:
   Copyright 2026 Gershon Bialer
   ```
 
+Two more files, `Salt/TwinBar/SevenEighthsClaim.lean` and `RealZeroGapClaim.lean`, restate one statement each of
+[openai/math](https://github.com/openai/math) (Apache 2.0) as a hypothesis; the proofs of these statements are not in this repository.
+`Salt/BrunLower/LowerMoebius.lean` follows the proofs of two theorems of mathlib's `Mathlib/NumberTheory/SelbergSieve.lean`
+(Arend Mellendijk, Apache 2.0), with the inequality reversed.
+
 ## Development
 
 ```sh
