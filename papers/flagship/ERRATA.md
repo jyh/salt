@@ -1118,7 +1118,7 @@ at 2026-08-07T07:55:16Z. The repository was public by 2026-08-16T21:07:06Z at th
 a dependency (commit `2ba07289609e`; since a rewrite of that history the same change is `97ad13c48601`); from which day before that, we do not know. So the sentence was false on the day that
 it names. The section's second sentence, that we do not assert that the four theorems were unformalized, stands. Comments in this repository still have claims of priority or absence on 2026-12-23: `Salt/BV/All.lean:39–40` ("the first
 Bombieri–Vinogradov chain consumed by a downstream theorem, in any public artifact as of 2026-08-11"), and `Salt/BV/Defs.lean:13–14` and `:32–33` (Siegel–Walfisz "absent from every Lean artifact as of 2026-07"); they are
-withdrawn here, and the comments change with the next change of the Lean files. Not
+withdrawn here, and the comments change in a pull request of their own. Not
 affected: every theorem and every Lean name. The numbers F50 to F64 are kept for entries that are written and not yet here.)
 
 **F66. :206–209 (abstract), :256–259 (overview), :377–381 and :389–391 (§sec:banners), the two zero-free regions**. The sentences:
@@ -1168,4 +1168,4 @@ no declared axiom, and only mathlib and Batteries outside them; we did not build
 The repository was created on 2026-06-19; from which day it was public, we do not know. Our own two regions are of 2026-07-18 by our commits, in a repository that was private until 2026-08-16. So we can not show that the
 sentences were true on the day that they name, nor that they were false, and we take them back. Since 2026-10-03 (commit `6ec40efa437c`) the same repository has a region with the exponent 2/3 and the
 factor (loglog t)^(−5/3), which is wider than ours. The footnote is deleted with its sentence; its sentences on the dates of this repository are added after the first corrected paragraph of §sec:banners. In the sentence
-after the third place, "so that the claim is checkable" becomes "so that the comparison is checkable". The search is in `docs/priority-survey-2026-08-17-delta.md`, section 7. Comments in this repository still call our regions the first on 2026-12-23 (`Salt/Vk/Littlewood.lean:387`, `Salt/Vk/PowRegion.lean:15`, `Salt/Vk/GrowthPow.lean:19` and `:418`); they are withdrawn here and change with the next change of the Lean files. Not affected: every theorem and every Lean name.)
+after the third place, "so that the claim is checkable" becomes "so that the comparison is checkable". The search is in `docs/priority-survey-2026-08-17-delta.md`, section 7. Comments in this repository still call our regions the first on 2026-12-23 (`Salt/Vk/Littlewood.lean:387`, `Salt/Vk/PowRegion.lean:15`, `Salt/Vk/GrowthPow.lean:19` and `:418`); they are withdrawn here and change in a pull request of their own. Not affected: every theorem and every Lean name.)

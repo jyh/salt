@@ -10,8 +10,8 @@ import Salt.LS.PsiDefs
 # The BV rung (`bv`) — V0 named gate: `SiegelWalfisz` + trivia
 
 Design: `docs/blueprints/bv.md`, node V0.1. The Siegel–Walfisz hypothesis is
-the single named analytic gate of the rung (absent from every Lean artifact
-as of 2026-07): `ψ(x; q, a) = x/φ(q) + O_A(x/(log x)^A)` uniformly for
+the single named analytic gate of the rung (proved since as `siegelWalfisz_holds`,
+`Salt/SW/Gate.lean`): `ψ(x; q, a) = x/φ(q) + O_A(x/(log x)^A)` uniformly for
 `q ≤ (log x)^C`. Statement FROZEN by Fable; landed here verbatim (module
 cast/packaging) plus consumer-facing trivia:
 
@@ -29,8 +29,8 @@ open Salt.LS
 namespace Salt.BV
 
 /-- Siegel–Walfisz: ψ(x; q, a) = x/φ(q) + O_A(x/(log x)^A) uniformly for
-q ≤ (log x)^C. The single analytic input this rung assumed (absent from
-every Lean artifact as of 2026-07; proved since as `siegelWalfisz_holds`,
+q ≤ (log x)^C. The single analytic input this rung assumed when it
+was written (2026-07; proved since as `siegelWalfisz_holds`,
 `Salt/SW/Gate.lean`). ψ-form, in this repo's carriers. -/
 def SiegelWalfisz : Prop :=
   ∀ A C : ℝ, 0 < A → 0 < C → ∃ K : ℝ, 0 ≤ K ∧ ∀ x q a : ℕ, 2 ≤ x →

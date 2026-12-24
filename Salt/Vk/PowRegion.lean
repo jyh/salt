@@ -12,7 +12,7 @@ THE POWER REGION.  The Vinogradov–Korobov strip growth `zeta_growth_pow`
 (`‖ζ(σ+it)‖ ≤ K·log t` on `σ ≥ 1 − vkTheta t`, `vkTheta t = (1/1000)/((log t)^{3/4}(log log t)^2)`),
 fed through the growth-to-region bridge `region_of_uniform_growth` at `Θ = vkTheta(3γ)`, produces a
 zero-free region of power shape `θ = 3/4 < 1` — strictly wider than de la Vallée Poussin's `1/log t`
-AND than the Littlewood `log log t/log t`, and (crucially) the first region with the **power** shape
+AND than the Littlewood `log log t/log t`, and (crucially) a region with the **power** shape
 the Matomäki–Radziwiłł (MR) gate consumes.
 
 This file is the *emission*: given `zeta_growth_pow` (R6, produced from the machine-checked

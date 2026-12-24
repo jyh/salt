@@ -2870,7 +2870,7 @@ theorem renormalise_hyx_of_mrtT0 {M t₁ X T t : ℝ} (ht : t ∈ mrtT0 M t₁ X
 /-! ### ⛔ A.7's RENORMALISATION IS LANDED — AND THIS CORRECTS MY OWN LAST BEAT
 
 I have been calling A.7's residue *"re-target the RHS from `∑ mobDatum f d/d` to the `t₁`-twisted
-sum."*  **That re-target is already done.**  `Renormalise.renormalise` (`:1029`) states
+sum."*  **That re-target is already done.**  `Renormalise.renormalise` (`:1028`) states
 
 ```
   ‖(∑_{n≤x} f n · eIu α n) − eIu α x/(1 + Iα) · (∑_{n≤x} f n)‖
@@ -2949,7 +2949,7 @@ theorem gJ_f_costwist_mul {f : ℕ → ℂ}
   ring
 
 /-- **A.7'S SUMMAND, IN `renormalise`'S OWN HYPOTHESIS FORM** — coprime multiplicativity, which
-is what `Renormalise.renormalise` (`:1029`) actually asks for (`hfmul : ∀ a b, Nat.Coprime a b →
+is what `Renormalise.renormalise` (`:1028`) actually asks for (`hfmul : ∀ a b, Nat.Coprime a b →
 …`), not the complete form.
 
 The degenerate coprime pairs are the whole content: `Nat.Coprime 0 b` forces `b = 1` and
