@@ -301,7 +301,7 @@ Tiered, against mathlib master as fetched 2026-07-12 (scout F, full audit):
   ζ/Dirichlet-L continuation, functional equation, and non-vanishing on
   `Re s ≥ 1` (Loeffler–Stoll), plus an abstract Selberg sieve — no
   fundamental lemma, no concrete sieve applications, no GPY/Maynard–Tao
-  anywhere in Lean. Honest estimate (scout F): BV 1–3 dedicated years;
+  anywhere in Lean then (2026-07-12). Honest estimate (scout F): BV 1–3 dedicated years;
   Deligne-free beyond-1/2 (Stepanov/Weil-for-curves + dispersion) 3–7 years;
   full BFI/Zhang stack (Weil II) decade-scale at human pace — "comparable to
   building a second mathlib-scale theory."
