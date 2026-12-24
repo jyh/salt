@@ -18,10 +18,18 @@ the author and Claude". Part of the Lean under the theorems is other people's wo
   `a177b2e4abe4b31c8024b9afebe646bf6bb8f91b`; Apache 2.0, the text in `Salt/Entropy/LICENSE-PFR-Apache-2.0`). Shannon
   entropy, conditional entropy, the chain rule and submodularity in `Salt/Entropy/Basic.lean` are that project's
   definitions and proofs, unchanged but for one notation (its pair `⟨X, Y⟩` is written out as a function). The entropy
-  decrement under `log_chowla_two_door_only` uses them.
+  decrement under `log_chowla_two_door_only` and `log_chowla_two_budget_head` uses them.
 - **The Selberg sieve**: `Salt/Brun/SelbergPort.lean` is adapted from Arend Mellendijk's SelbergSieve project
-  (`github.com/amellendijk/selberg-sieve4`, `Selberg.lean` and `AuxResults.lean`; Apache 2.0). The same theorem uses
-  its upper bound for sifted sets.
+  (`github.com/amellendijk/selberg-sieve4`, `Selberg.lean`, `AuxResults.lean` and `SieveLemmas.lean`; Apache 2.0). The
+  same two theorems use its upper bound for sifted sets. So do the master estimate (`hb_l2c_master_unconditional`, through
+  the pair sieve, and `glue_master`, which applies it), the gap theorem (`sufficient_true_not_parityInv`), and two entries
+  of the parity census: Brun's theorem (`parityInv_N6_2`) and the upper bound for the number of twin primes
+  (`parityInv_N5_3`).
+- **A sieve file of mathlib**: `Salt/BrunLower/LowerMoebius.lean` follows the proofs of two theorems of mathlib's
+  `Mathlib/NumberTheory/SelbergSieve.lean` (Arend Mellendijk, Apache 2.0), with the inequality reversed.
+  `LowerMoebius.lean` is used by `twin_almost_prime`, by `chen_omega_prod_le_three`, and by three entries of the parity
+  census: the twin almost-prime bound (`parityInv_twin_almost_prime`) and Chen's two theorems
+  (`parityInv_chen_headline`, `parityInv_chen_second`).
 
 Corrected, the last sentence of the Acknowledgments (:1017–1018):
 ```text
@@ -38,8 +46,12 @@ Acknowledgments---is joint work of the author and Claude (Anthropic's Fable~5 an
 author's direction and ratification; the commit ledger records the collaboration line by line.
 ```
 
-(The file headers have carried these notices since the files were added, 2026-07-07 and 2026-07-16; the manuscript never
-repeated them. "Under the theorems" is read from the names that the Lean text uses, not from Lean's own list of dependencies.
+(The header of `SelbergPort.lean` has named its project since 2026-07-07, and the headers of the 15 entropy files theirs
+since 2026-07-16, the days they were added. `AuxResults.lean`, `SieveLemmas.lean` and the credit to the 24 authors of the
+PFR project came into them on 2026-12-22. The manuscript never repeated the notices. Which theorem uses which file was
+asked on 2026-12-24 of the proof terms of two later builds (December 2026), and each use was found again in the Lean text
+at the commit of the manuscript's last change (`514fd3c5`, 2026-08-18). In those builds, no other declaration
+that the manuscript names uses either library or `LowerMoebius.lean`.
 The Zenodo record 10.5281/zenodo.23106948 does not name the two projects either.)
 
 ## A claim dated after submission: the 7/8 claim (2026-10-22)
