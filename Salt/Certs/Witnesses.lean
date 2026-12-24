@@ -182,7 +182,7 @@ private theorem twistedTwinSum_sizes :
 /-- `cert_twisted_twin_sum` at the trivial character modulo `1`: there are `z` and `x` of the sizes
 that it asks, and the set `W` that it describes. -/
 theorem cert_twisted_twin_sum_witness :
-    ∃ (z x : ℕ) (W : Finset ℕ), 100 ^ 16 ≤ z ∧ (z : ℝ) ^ 3 ≤ x ∧
+    ∃ (z x : ℕ) (W : Finset ℕ), 100 ^ 16 ≤ z ∧ Real.log (2 * x + 2) ^ 8 ≤ z ∧ (z : ℝ) ^ 3 ≤ x ∧
       (∀ n, n ∈ W ↔ (x < n ∧ n ≤ 2 * x) ∧ (n * (n + 2)).Coprime 1 ∧
         ∀ p : ℕ, p.Prime → p < z → ((1 : DirichletCharacter ℂ 1) p).re ≠ -1 →
           ¬ p ∣ n * (n + 2)) ∧
@@ -199,7 +199,7 @@ theorem cert_twisted_twin_sum_witness :
         ∀ p : ℕ, p.Prime → p < z → ((1 : DirichletCharacter ℂ 1) p).re ≠ -1 →
           ¬ p ∣ n * (n + 2) := fun n => by
     rw [Finset.mem_filter, Finset.mem_Ioc]
-  exact ⟨z, x, _, hz, hzx, hW,
+  exact ⟨z, x, _, hz, hl, hzx, hW,
     (cert_twisted_twin_sum (1 : DirichletCharacter ℂ 1) (one_pow 2) hz hl hzx hW
       (Λ' := fun n => ∑ d ∈ n.divisors, (μ d : ℝ) ^ 2 * ((1 : DirichletCharacter ℂ 1) d).re
         * Real.log ((n / d : ℕ) : ℝ)) (fun _ => rfl) rfl rfl).1⟩
@@ -263,9 +263,9 @@ private theorem recipFn_isMultiplicative : recipFn.IsMultiplicative :=
       rw [one_div_mul_one_div, Nat.cast_mul]⟩
 
 /-- `cert_linear_sieve` at `ε = 10⁻⁸`, for the integers up to `N`, `g(d) = 1/d` and the `k` primes
-of `cert_linear_sieve_witness`: its upper half. -/
-theorem cert_linear_sieve_applied (N D k : ℕ) :
-    ∃ P z : ℕ, Squarefree P ∧ P.primeFactors.card = k ∧
+of `cert_linear_sieve_witness`: its upper half, at every level `D`. -/
+theorem cert_linear_sieve_applied (N k : ℕ) :
+    ∃ P z : ℕ, Squarefree P ∧ P.primeFactors.card = k ∧ ∀ D : ℕ,
       (1 ≤ Real.log D / Real.log z → Real.log D / Real.log z ≤ 3 →
         ∑ n ∈ Icc 1 N with n.Coprime P, (1 : ℝ)
           ≤ (268 / (75 * (Real.log D / Real.log z)) + 140000 * (1 / 100000000)) * N
@@ -273,22 +273,22 @@ theorem cert_linear_sieve_applied (N D k : ℕ) :
             + ∑ d ∈ P.divisors with d < D,
                 |∑ n ∈ Icc 1 N with d ∣ n, (1 : ℝ) - 1 / (d : ℝ) * N|) := by
   obtain ⟨P, z, hP, hc, hp⟩ := cert_linear_sieve_witness (1 / 100000000) k
-  exact ⟨P, z, hP, hc, (cert_linear_sieve (ε := 1 / 100000000) (by norm_num) (by norm_num) (Icc 1 N)
-    (a := fun _ => 1) (fun _ => zero_le_one) hP recipFn_isMultiplicative (Nat.cast_nonneg N) hp
-    rfl rfl rfl).1⟩
+  exact ⟨P, z, hP, hc, fun _ => (cert_linear_sieve (ε := 1 / 100000000) (by norm_num) (by norm_num)
+    (Icc 1 N) (a := fun _ => 1) (fun _ => zero_le_one) hP recipFn_isMultiplicative
+    (Nat.cast_nonneg N) hp rfl rfl rfl).1⟩
 
 /-- `cert_linear_sieve_functions` at the functions of the library, `Salt.Chen.fseq`, which meet its
 three recursions; the rest as in `cert_linear_sieve_applied`: its lower half. -/
-theorem cert_linear_sieve_functions_witness (N D k : ℕ) :
-    ∃ (φ : ℕ → ℝ → ℝ) (P z : ℕ), Squarefree P ∧ P.primeFactors.card = k ∧
-      (∀ s, φ 1 s = if 1 ≤ s ∧ s ≤ 3 then (3 - s) / s else 0) ∧
+theorem cert_linear_sieve_functions_witness (N k : ℕ) :
+    ∃ P z : ℕ, Squarefree P ∧ P.primeFactors.card = k ∧ ∀ D : ℕ,
       (2 ≤ Real.log D / Real.log z →
-        (1 - ∑ n ∈ Icc 1 P.primeFactors.card with Even n, φ n (Real.log D / Real.log z)
+        (1 - ∑ n ∈ Icc 1 P.primeFactors.card with Even n,
+              Salt.Chen.fseq n (Real.log D / Real.log z)
             - 140000 * (1 / 100000000)) * N * ∏ p ∈ P.primeFactors, (1 - 1 / (p : ℝ))
           - ∑ d ∈ P.divisors with d < D, |∑ n ∈ Icc 1 N with d ∣ n, (1 : ℝ) - 1 / (d : ℝ) * N|
         ≤ ∑ n ∈ Icc 1 N with n.Coprime P, (1 : ℝ)) := by
   obtain ⟨P, z, hP, hc, hp⟩ := cert_linear_sieve_witness (1 / 100000000) k
-  refine ⟨Salt.Chen.fseq, P, z, hP, hc, Salt.Chen.fseq_one_eq,
+  refine ⟨P, z, hP, hc, fun _ =>
     (cert_linear_sieve_functions (φ := Salt.Chen.fseq) Salt.Chen.fseq_one_eq
       (fun n ho s => ?_) (fun n hn he s => ?_) (ε := 1 / 100000000) (by norm_num) (by norm_num)
       (Icc 1 N) (a := fun _ => 1) (fun _ => zero_le_one) hP recipFn_isMultiplicative
