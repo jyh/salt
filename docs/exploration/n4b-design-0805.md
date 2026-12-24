@@ -102,17 +102,17 @@ For the (4.11)-analog on Σ_{u<n≤v} χ(n)Λ(n)/n, v ≥ u ≥ x ≥ q^{250}:
 
 | supply | where (byte-checked by R2) | role |
 |---|---|---|
-| `dh_repulsion_tall` | TBalTall.lean:705 | the height-free contract |
-| `boxZeros_re_le_of_repulsion` (general T) / `_at_efHeight` | TauExt.lean:259 / TBalTall.lean:823 | the ceiling; the ∃-obtain-then-feed composition is WAVE WORK, stated in briefs |
-| `efZeroSumM_spend_le` (general T) / `_at_efHeight` | DensityCrude.lean:371 / :403 | the spend (N2's deliverable, NOT EFSharp's) |
-| `zeroCountM_efHeight_le` / `efZeroSumM_norm_le` (Z-general) | DensityCrude.lean:289 / :352 | the counts |
+| `dh_repulsion_tall` | TBalTall.lean:1348 | the height-free contract |
+| `boxZeros_re_le_of_repulsion` (general T) / `_at_efHeight` | TauExt.lean:259 / TBalTall.lean:1751 | the ceiling; the ∃-obtain-then-feed composition is WAVE WORK, stated in briefs |
+| `efZeroSumM_spend_le` (general T) / `_at_efHeight` | DensityCrude.lean:599 / :631 | the spend (N2's deliverable, NOT EFSharp's) |
+| `zeroCountM_efHeight_le` / `efZeroSumM_norm_le` (Z-general) | DensityCrude.lean:478 / :541 | the counts |
 | `psi_explicit_sharpM` (T, h free) + `psi_explicit_sharpM_of_riesz_residues` (σ free) + `psi1_contour_shift_finsetM` outputs | EFSharpMult.lean:1033 / (σ-general variant) / contour stack | the EF; the packaged `psi_sharp_at_efHeightM` is NOT used (vacuous — R1-U1/R4-U1) |
 | `pretenseSum_le_differenced` | TwistedMertens.lean:761 | the χ(p)=1 kill for (4.7) — NOT the S2−S1 packaging |
-| `hbCoreRate_at_hb_optimum_absorbed` | Lemma3Uncond.lean:116 | the absorbed rate feeding the composite (W0-v) |
+| `hbCoreRate_at_hb_optimum_absorbed` | Lemma3Uncond.lean:165 | the absorbed rate feeding the composite (W0-v) |
 | `LFunction_partialFraction` / `_remainder_diff` | PartialFractions.lean:245 / BCSup.lean:229 (admits 1 ≤ σ) | W1's s = 1 machinery |
 | `mertens_third` via EulerLink | Salt/Mertens/Third.lean:733 / SW/EulerLink.lean:62 | (4.6); ∃C existential + ℕ-indexed — W4 owes the re-indexing |
 | `mertens_second_sharp` (+′) / `mertensB` | Mertens/Second.lean:216 / Third.lean:669 / PrimePower.lean:148 | W3's (4.7) bridging (the "Mertens handles the rest" identity) |
-| `zero_free_region_all` | (used at TBalTall.lean:717) | Range B's fallback ceiling |
+| `zero_free_region_all` | (used at TBalTall.lean:1360) | Range B's fallback ceiling |
 
 ## 4. The waves
 
@@ -239,7 +239,7 @@ the ledger closes with ∫_x^∞ (log t)^{−2}-grade margin.
 - the tail grade stated with its constant: ≈ 1.27e5·L^{−19}-grade
   (the freeze's own explicit-constant discipline);
 - `zero_free_region_all` (decl ZeroFreeReal.lean:611; obtained at
-  TBalTall.lean:713) covers ONLY complex zeros (side condition
+  TBalTall.lean:1356) covers ONLY complex zeros (side condition
   χ² ≠ 1 ∨ Im ρ ≠ 0; our χ is real) — hreal′ is carried height-free
   at the repulsion ceiling (the stronger of the two), one binder
   suffices.
@@ -314,8 +314,8 @@ off the DH floor) — NOT in W0.
 
 Base heights: the box is (T+2) so the ceiling base is q(T(u)+4) —
 briefs say +4, never +2. `boxZeros_re_le_at_efHeight` (exact name).
-`psi_explicit_sharpM_of_riesz_residues` at :914 (σ-general — but see
-D1: not the route). `zeroCountM_le` (DensityCrude.lean:188) added as
+`psi_explicit_sharpM_of_riesz_residues` at :979 (σ-general — but see
+D1: not the route). `zeroCountM_le` (DensityCrude.lean:377) added as
 the general-T count row. EulerLink decl at :57. The w/left-edge
 budget rows added: w ≲ 1/(count) forced by hsep's σ-half, B ≍ L₄/w,
 and the left-edge term forces σ₀ = 1 − Θ(log L/L) — checked

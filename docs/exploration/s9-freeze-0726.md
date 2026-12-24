@@ -17,7 +17,7 @@ U1 design block. Sections below marked ✗ are retracted in place.
 
 Source: S9DESIGN-SCOPE (read-only, MRT `1503.05121v3` pp. 10–16 + 22–28 rendered;
 GS `math/9911246` p. 22; chowla.txt :743–750; the landed corpus). Maestro-verified
-cites: `Renormalise.lean` (:1003/:749, 0 sorries, All.lean :79, consumed
+cites: `Renormalise.lean` (:1028/:768, 0 sorries, All.lean :79, consumed
 `BallSup.lean` :88/:142), the census row `hsup-design.md` :1017–1019, `mr-freeze.md`
 :19/:49, `s8-freeze.md` :61, `BigXiArc.lean` :137–178 (the NearRat exit — P-1 real).
 Refuter pass: COMPLETE 2026-07-26 19:16 PDT — 2 CONFIRMED-FATALs; STATUS HOLD; see ⟦REFUTER VERDICTS⟧.
