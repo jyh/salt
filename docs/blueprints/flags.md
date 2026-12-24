@@ -20581,6 +20581,11 @@ with `hchi01`/`hchi0` replaced by the single `χ ^ 2 = 1`.  `hb_L2_at_split_poin
 (`:247`) — **no character binders at all**, the L-value entering as `hbL1 χ z`.  This is the
 shape the N5/N6 wiring should plug into.
 
+**✅ PAID 2026-12-24 in `Salt/HB/EulerAtOne.lean`** (`hbL1_eq_LFunction_one`, for every real `χ ≠ 1`
+and every `z`; the complex form `tendsto_prod_primesBelow_LFunction_one` for every `χ ≠ 1`), by the
+route below, with another step 1: the sums of `Λ(n) χ(n)/n` are bounded because `L(1, χ) ≠ 0`, so
+neither Siegel's theorem nor a zero-free region enters. The text below is the record.
+
 **⛔ THE ONE REMAINING RIDER, PRICED.**  What is *not* paid is the arithmetic identification
 
     hbL1 χ z = (DirichletCharacter.LFunction χ 1).re          (χ ≠ 1, χ ² = 1).
