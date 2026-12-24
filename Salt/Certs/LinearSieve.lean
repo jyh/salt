@@ -34,7 +34,7 @@ and Starichkova (their Theorem 6).
 * **The constants are not the best ones.** The best upper function on `1 ≤ s ≤ 3` is
   `2e^γ/s = 3.5621…/s`, and the best lower one at `s = 4` is `e^γ·(log 3)/2 = 0.9783…`; neither is
   proved here. `cert_linear_sieve_functions` has the functions of the sieve themselves, cut off
-  after as many steps as there are primes, for every `s`.
+  after as many steps as there are primes: above for every `s ≥ 1`, below for every `s ≥ 2`.
 * **Nothing between `s = 3` and `s = 4` in the first theorem.** The second one covers it.
 * **Nothing about the errors `R`.** To bound them is the work of whoever uses the sieve.
 
@@ -242,12 +242,12 @@ theorem cert_linear_sieve {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 1000)
       _ ≤ X * (V * (fchain P.primeFactors.card s - 140000 * ε)) :=
           mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (by linarith) hV0) hX
 
-/-- **The same at every `s`, with the two functions of the linear sieve.** They are given by a
-sequence of functions `φ_1, φ_2, …`:
+/-- **The same for every `s ≥ 1` above and every `s ≥ 2` below, with the two functions of the linear
+sieve.** They are given by a sequence of functions `φ_1, φ_2, …`:
 * `φ_1(s) = (3 − s)/s` for `1 ≤ s ≤ 3`, and `0` elsewhere;
 * for even `n`, `s·φ_n(s)` is the integral of `φ_{n−1}(t − 1)` over `t` from `s` to `n + 2`, for
-  `s ≥ 2`;
-* for odd `n ≥ 3`, `s·φ_n(s)` is the same integral from `max(s, 3)`, for `s ≥ 1`.
+  `s ≥ 2`, and `φ_n(s) = 0` below;
+* for odd `n ≥ 3`, `s·φ_n(s)` is the same integral from `max(s, 3)`, for `s ≥ 1`, and `0` below.
 
 The upper function is `1 + φ_1 + φ_3 + …`, the lower one is `1 − φ_2 − φ_4 − …`, and both sums stop
 at the number of primes that divide `P`. The rest is as in `cert_linear_sieve`. -/

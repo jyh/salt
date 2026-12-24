@@ -35,7 +35,8 @@ Halberstam and Richert gave them, at sieve dimension 4.
 
 ## DIRECTION (rule 3)
 **A composition.** The landed pair holds for any weight parameter `0 < λ` with `λ·e^{1+λ} < 1`, with
-the constant `C(λ)·λ^s`, and assumes the two facts named above; here `λ = 1/4`, both facts are
+the error `C(λ, Λ)·λ^s` for `s ≥ levelE Λ`, `Λ` the scale of Brun's ladder, and assumes the two
+facts named above; here `λ = 1/4`, both facts are
 proved, and `14·e^{31} ≤ 4^{25}` stands in the place of the constant. The upper side of the landed
 theorem is four times better than the lower one; here both have the larger error.
 

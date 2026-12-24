@@ -22,8 +22,8 @@ every step, a step of size `m` brings `1/m`, and the argument ends when more tha
 collected. Since `log m = log(2A) + log log H` and `log(2A) > 0`, `log log H` grows by at least the
 same factor as `log m`, and by much more when `log(2A)` is large against `log log H_0`.
 
-`cert_tower_any_schedule` says that another choice of steps does not help: with
-`m_j = 2·φ_j·log H_j` and any `φ_j ≥ A`, the growth is at least by `4^{(20/21)A}`.
+`cert_tower_any_schedule` says that larger steps do not help: with `m_j = 2·φ_j·log H_j` and any
+`φ_j ≥ A`, `log(2A·log H_j)` has to grow by a factor of at least `4^{(20/21)A}`.
 
 ## WHAT IT DOES NOT SAY
 * **Nothing about `λ` or about entropy.** It is a statement about one sequence of integers.
