@@ -36,6 +36,7 @@ the same, with the same constants: `sum_max_iff` below proves it in both directi
 ## WHAT THEY DO NOT SAY
 * **No value of `C` in the first.** It rests on Siegel's theorem, whose constant cannot be computed.
 * **Not the classical theorem's maximum over `y ≤ x`**: the first is a statement about `x` alone.
+  `Salt.SW.pi_BV_choice` (`Salt/SW/BombieriVinogradovMax.lean`) has the maximum.
 * **The hypothesis of the second is an open conjecture**, and nothing here bears on it. The first
   theorem is weaker than its case `θ = 1/2`, because of the factor `(log x)^B`.
 * **The hypothesis of the third is not proved in the corpus**: the first theorem has the factor
