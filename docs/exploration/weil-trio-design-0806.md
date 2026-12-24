@@ -18,7 +18,7 @@
    delta-ii mis-scope is dead); "q cube-free" is replaced everywhere
    by the structure lemma q = 2^a·m, a ∈ {0,2,3}, m odd squarefree
    (the fulcrum-pass1.md:57 ruling; raw cube-freeness is FALSE at
-   q = 8); the p.217 prime case is LANDED at QuadCharSum.lean:137 in
+   q = 8); the p.217 prime case is LANDED at QuadCharSum.lean:143 in
    the corrected form — quote the Lean, never the audit doc.
 4. **W4-c carries 2^{ω(q)} explicitly** — HB's ≪ hides d(q); our
    statement does not (the dossier's refuter target #2 checks the
@@ -187,7 +187,7 @@ W1-d), θ = 0 on the odd part. Docstring carries the N7 rider:
   machinery: norm_quadExpSum :167 is a 55-line equality.
 - W3 CONSUMES: norm_kloosterman_prime_pow_gcd (odd branch), P6 (the
   2-part, ≤ 2^{v₂(k)} trivial — carried explicitly per D3), C1+C4
-  (Composite.lean:107 / CompositeTail.lean:94, unit CRT twists),
+  (Composite.lean:107 / CompositeTail.lean:97, unit CRT twists),
   W1-d's factorization_two_kloosterman_modulus for the road's v₂
   discharge.
 
