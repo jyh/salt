@@ -18,8 +18,8 @@ under the generalized Elliott–Halberstam conjecture. So the project runs two l
    for Siegel–Walfisz, Bombieri–Vinogradov and gaps ≤ 600; AxiomMath's PrimeGapsLib for Maynard–Tao, from Bombieri–Vinogradov),
    so the README makes no priority claim for the ladder. Dated, per-rung priority
    statements are in `docs/priority-survey-2026-08-11.md` and its 2026-08-17
-   re-run, `docs/priority-survey-2026-08-17-delta.md`; neither has been re-run
-   since. The corpus is meant to be useful even if the summit is never reached.
+   re-run, `docs/priority-survey-2026-08-17-delta.md`, whose sections 6 and 7 correct
+   them as of 2026-12-23. The corpus is meant to be useful even if the summit is never reached.
 2. **The hunt (research layer).** A barrier atlas (precise statements of why each
    known approach fails), a reduction DAG of candidate statements, and systematic
    <!-- claim-check: not-a-claim: a published human proof in the literature, not a machine-verification claim -->
