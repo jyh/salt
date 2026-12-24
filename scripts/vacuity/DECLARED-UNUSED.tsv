@@ -6,6 +6,11 @@
 #            read again (the 99 `_isFree` rows state another theorem's type, so theirs moves with it)
 #   reason   why no use is wanted. "Nobody uses it yet" is none: delete the theorem, or use it at a point
 theorem	tyHash	reason	date
+Salt.Certs.cert_bounded_gaps_of_half	3624448190	it assumes the Bombieri-Vinogradov bound for all moduli up to the square root of x, with no power of log x lost, which is open; no proof here can meet it	2026-12-24
+Salt.Certs.cert_dichotomy	3203579926	it assumes that zeros close to 1 for infinitely many moduli would give infinitely many twin primes; that implication is not proved in this library	2026-12-24
+Salt.Certs.cert_gaps_le_twelve	2951522411	it assumes the Elliott-Halberstam conjecture, which is open; no proof here can meet it	2026-12-24
+Salt.Certs.cert_no_siegel_zeros_of_zeros_away	235339802	it assumes that zeros close to 1 stop at some modulus, which is open	2026-12-24
+Salt.Certs.cert_twins_of_asymptotic	1718947027	it assumes the Hardy-Littlewood asymptotic for twin primes, which is open	2026-12-24
 Salt.Chen.Plo_low_of_box_disc	3793591090	it lost its last use in the O13 batches of 2026-12 and stays, because a page or a comment names it as a step	2026-12-23
 Salt.Chen.Plo_sym_of_box_disc	2685922014	it lost its last use in the O13 batches of 2026-12 and stays, because a page or a comment names it as a step	2026-12-23
 Salt.Chen.hNum_at_op	2548309502	it lost its last use in the O13 batches of 2026-12 and stays, because a page or a comment names it as a step	2026-12-23
