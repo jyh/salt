@@ -5,51 +5,6 @@ This manuscript (`main.tex` beside this file; *The Pearl and the Toll*, publishe
 No Lean statement is wrong. Each place is corrected by the statement shown, which names the declaration it
 paraphrases. The manuscript itself is kept as published. Line numbers are `main.tex`'s.
 
-## Credit that the manuscript leaves out (2026-12-22)
-
-The Acknowledgments thank `mathlib` alone, and the introduction calls the proofs and their formalization "joint work of
-the author and Claude". Part of the Lean under the theorems is other people's work:
-
-- **The entropy library**: 15 files under `Salt/Entropy/` (`Basic.lean`, `Measure.lean`, `FiniteRange.lean`, `Kernel/`,
-  `Mathlib/`) are adapted from the Polynomial Freiman–Ruzsa (PFR) project, organized by Yaël Dillies and Terence Tao
-  (its 24 authors are listed in the `CITATION.cff` of `github.com/teorth/pfr`; upstream commit
-  `a177b2e4abe4b31c8024b9afebe646bf6bb8f91b`; Apache 2.0, the text in `Salt/Entropy/LICENSE-PFR-Apache-2.0`). Shannon
-  entropy, conditional entropy, the chain rule and submodularity in `Salt/Entropy/Basic.lean` are that project's
-  definitions and proofs, unchanged but for one notation (its pair `⟨X, Y⟩` is written out as a function). The entropy
-  decrement under the witnessed-scale theorem (`logChowla2_witnessed_scale_flat_L_v2`), under its recut form in Theorem
-  thm:pearl-recut (`logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist`), and under the six theorems
-  `logChowla2_ineffective` to `logChowla2_ineffective_v6` uses them; the two bounds of the width law
-  (`towerFlat_width_ge`, `towerFlat_width_le`) do not.
-- **The Selberg sieve**: `Salt/Brun/SelbergPort.lean` is adapted from Arend Mellendijk's SelbergSieve project
-  (`github.com/amellendijk/selberg-sieve4`, `Selberg.lean`, `AuxResults.lean` and `SieveLemmas.lean`; Apache 2.0). The
-  same eight theorems use its upper bound for sifted sets.
-- **Other declarations that the manuscript names**: the seven theorems of the hoist in §sec:limit (the six
-  `flat_*_uniform` and `logChowla2_witnessed_scale_flat_L_v2_uniform`) use both libraries, `cofkR_cofactorSupply_L_gk`
-  the sieve, and `entropy_per_symbol_le`, `entropy_nonneg_per_symbol` and `tower_telescopeFlat` the entropy library.
-
-Corrected, the last sentence of the Acknowledgments (:1581–1582):
-```text
-The formalization builds on \textsf{mathlib}, on the entropy library of the Polynomial Freiman--Ruzsa project
-(organized by Ya\"el Dillies and Terence Tao; its 24 authors are listed in the \texttt{CITATION.cff} of
-\texttt{github.com/teorth/pfr}), which was ported for it, and on Arend Mellendijk's Lean formalization of the
-Selberg sieve, which was adapted for it; this work stands on the shoulders of these communities.
-```
-
-Corrected, the sentence at :101–105:
-```text
-The mathematics---the designs, the proofs, and their formalization, apart from the parts credited in the
-Acknowledgments---is joint work of the author and Claude (Anthropic's Fable~5 and Opus models), carried out under the
-author's direction and ratification; the commit ledger records the collaboration line by line.
-```
-
-(The header of `SelbergPort.lean` has named its project since 2026-07-07, and the headers of the 15 entropy files theirs
-since 2026-07-16, the days they were added. `AuxResults.lean`, `SieveLemmas.lean` and the credit to the 24 authors of the
-PFR project came into them on 2026-12-22. The manuscript never repeated the notices. Which theorem uses which file was
-asked on 2026-12-24 of the proof terms of two later builds (December 2026), and each use was found again in the Lean text
-at the commit of the manuscript's last change (`37839339`, 2026-08-06). In those builds, no other declaration
-that the manuscript names uses either library.
-The Zenodo records 10.5281/zenodo.22942698 and 10.5281/zenodo.21828638 do not name the two projects either.)
-
 ## The entries
 
 **W1. :571–574, §sec:toll, "What the toll means"**. The sentence:

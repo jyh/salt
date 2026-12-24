@@ -43,18 +43,18 @@ to `hbL1 χ z` (`tendsto_hbEulerProdBelow_hbL1`).  Two corollaries fall out: the
 immaterial (`hbL1_split_indep`), and `hbL1 χ z` is pinned by any identification of that limit
 (`hbL1_eq_of_tendsto`).
 
-**Flagged.**  What is *not* landed is the arithmetic identification of that limit with mathlib's
-`DirichletCharacter.LFunction χ 1`, i.e.
+**Landed since, in `Salt/HB/EulerAtOne.lean`** (`hbL1_eq_LFunction_one`): the arithmetic
+identification of that limit with mathlib's `DirichletCharacter.LFunction χ 1`, i.e.
 
     hbL1 χ z = (DirichletCharacter.LFunction χ 1).re      (χ ≠ 1, χ ^ 2 = 1)
 
 `s = 1` is the boundary: mathlib's Euler-product machinery
 (`DirichletCharacter.LSeries_eulerProduct_hasProd`, `eulerProduct_completely_multiplicative`)
 is stated for `1 < s.re` and rests on `Summable (‖·‖)`, which fails at `s = 1`; and mathlib has
-no Mertens-type theorem for `∑_p χ(p)/p`.  Forcing an unconditional statement here would either
-be false or would quietly assume the convergence it is supposed to prove.  The route is priced
-in `docs/blueprints/flags.md` under `CHAR-TRIO`.  Everything downstream of the capstone is
-already independent of that identification: it is needed only where a *lower bound* on the
+no Mertens-type theorem for `∑_p χ(p)/p`.  That file proves the convergence of `∑_p χ(p)/p`
+first, then passes to `s = 1` by Abel's limit theorem.  The route was priced in
+`docs/blueprints/flags.md` under `CHAR-TRIO`.  Everything downstream of the capstone is
+independent of that identification: it is needed only where a *lower bound* on the
 L-value enters (Siegel, `Salt/SW/Siegel.lean`).
 -/
 
@@ -114,8 +114,8 @@ theorem hb_hchi01 {q : ℕ} (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) :
 /-! ## §3 — `hL1`: the split Euler value as an object, and its ordered-product identity -/
 
 /-- **The split-at-`z` Euler value** `(∏_{p ≤ ⌊z⌋}(1 − χ(p)/p))^{−1} · F` — the right-hand side
-of the capstone's `hL1` binder, named.  HB writes it `L(1,χ)`; that identification is the one
-piece of the rider this file does not pay (see the module docstring and the `CHAR-TRIO` flag). -/
+of the capstone's `hL1` binder, named.  HB writes it `L(1,χ)`; for a real `χ ≠ 1` the two are
+equal (`hbL1_eq_LFunction_one`, `Salt/HB/EulerAtOne.lean`; see the module docstring). -/
 noncomputable def hbL1 {q : ℕ} (χ : DirichletCharacter ℂ q) (z : ℝ) : ℝ :=
   (∏ p ∈ Pz z, (1 - Salt.TwinBar.chiRe χ p / (p : ℝ)))⁻¹ * hbF χ z
 
@@ -243,8 +243,8 @@ theorem hb_L2_at_split_point_char {q : ℕ} [NeZero q] (χ : DirichletCharacter 
 /-- **`(L2)` at the split point, no character-value binder (`hsq` stays)** — `hchi01`, `hchi0` and
 `hL1` all gone, the L-value entering as the corpus's own `hbL1 χ z` (the ordered Euler product,
 by `tendsto_hbEulerProdBelow_hbL1`).  This is the shape the N5/N6 consumer wiring should plug
-into; identifying `hbL1 χ z` with `(LFunction χ 1).re` is the one character item left
-(flag `CHAR-TRIO`), and it is needed only where a *lower bound* on the L-value enters. -/
+into; `hbL1 χ z` is `(LFunction χ 1).re` by `hbL1_eq_LFunction_one` (`Salt/HB/EulerAtOne.lean`),
+which is needed only where a *lower bound* on the L-value enters. -/
 theorem hb_L2_at_split_point_charTrio {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     (hsq : χ ^ 2 = 1)
     {α : ℕ} {β₀ L η z x X Ecorr Eseg Etail EP : ℝ} {Stail : ℂ}

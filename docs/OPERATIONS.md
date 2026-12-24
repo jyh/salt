@@ -51,9 +51,7 @@ triples habit, never by pre-approval), Zeno / give-up-loudly, and —
 load-bearing — **never silently alter a frozen statement or merge to
 main without JYH**. The maestro rules house-tier inline and surfaces
 only genuinely JYH-tier calls: merge-to-main, a blueprint statement
-change, anything public or irreversible. *(Note, 2026-12-22: since the
-end of August 2026 a merge to main no longer waits for JYH each time;
-agents merge pull requests under standing orders.)*
+change, anything public or irreversible.
 
 ## The four properties this document guarantees
 

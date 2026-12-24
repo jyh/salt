@@ -52,6 +52,7 @@ import Salt.HB.Lemma7
 import Salt.HB.Lemma7Kappa
 import Salt.HB.HSigmaComp
 import Salt.HB.CharTrio
+import Salt.HB.EulerAtOne
 import Salt.HB.MOne
 import Salt.Tactic.AuditAxioms
 import Salt.HB.Lemma10
@@ -280,6 +281,11 @@ open Salt.Tactic in
   Salt.HB.Pz_eq_union_windowPrimes Salt.HB.Pz_disjoint_windowPrimes
   Salt.HB.hbEulerProdBelow_split Salt.HB.tendsto_hbEulerProdBelow_hbL1
   Salt.HB.hbL1_eq_of_tendsto Salt.HB.hbL1_split_indep
+  Salt.HB.tendsto_tsum_weight_mul Salt.HB.norm_neg_log_one_sub_sub_self_le
+  Salt.HB.norm_char_mul_cpow_neg_le Salt.HB.tendsto_prod_primesBelow_of_primeSum
+  Salt.HB.norm_sum_range_char_le Salt.HB.exists_norm_sum_vonMangoldt_char_div_le
+  Salt.HB.exists_tendsto_primeSum Salt.HB.tendsto_prod_primesBelow_LFunction_one
+  Salt.HB.hbL1_eq_LFunction_one
   Salt.HB.hb_L2_at_split_point_char Salt.HB.hb_L2_at_split_point_charTrio
   Salt.HB.quadraticChar_sum_two_forms_eq Salt.HB.quadraticChar_sum_two_forms_bound_one
   Salt.HB.legendre_sum_two_forms_bound_one
