@@ -136,7 +136,7 @@ lemma t3f_summand_cap (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x n 
           * T2Wt x (nMinus χ (n + 2)) := by
   have hleft := t3f_left_le χ hsq hn hP hM
   have hright := t2_right_cap χ hsq hz2 hn
-  have hLt0 : 0 ≤ LamTilde χ (n + 2) := lamTilde_nonneg χ hsq (n + 2)
+  have hLt0 : 0 ≤ LamTilde χ (n + 2) := LamTilde_nonneg χ hsq (n + 2)
   have h2L0 : (0 : ℝ) ≤ 2 * Lwin x := by have := Lwin_nonneg x; linarith
   calc (LamTilde χ n - Λ n) * LamTilde χ (n + 2)
       ≤ (2 * Lwin x) * LamTilde χ (n + 2) := mul_le_mul_of_nonneg_right hleft hLt0

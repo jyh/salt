@@ -25,7 +25,7 @@ Wave 3 (`Salt.HB.L2cMaster`).
 
 The genuinely-provable structural spine that the family analysis plugs into:
 
-* `EL` and its nonnegativity (`EL_nonneg`, `lamTilde_nonneg`) — both factors are `≥ 0`
+* `EL` and its nonnegativity (`EL_nonneg`, from `LamTilde_nonneg`) — both factors are `≥ 0`
   by Lemma 1(b) (`vonMangoldt_le_LamTilde`).
 * The **window-hypothesis extractors** (`l2cWindow_ne_zero`, `_coprime`,
   `_coprime_add_two`, `_le`, `_add_two_le`, `_rough`, `_rough_add_two`): from
@@ -53,11 +53,6 @@ variable {q : ℕ}
 
 /-! ## §0 — the left family sum and its nonnegativity -/
 
-/-- `Λ̃(n) ≥ 0` (Lemma 1(b): `Λ(n) ≤ Λ̃(n)` and `Λ(n) ≥ 0`). -/
-lemma lamTilde_nonneg (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) (n : ℕ) :
-    0 ≤ LamTilde χ n :=
-  le_trans vonMangoldt_nonneg (vonMangoldt_le_LamTilde χ hsq n)
-
 /-- `(Λ̃−Λ)(n) ≥ 0` (Lemma 1(b)). -/
 lemma lamTilde_sub_nonneg (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) (n : ℕ) :
     0 ≤ LamTilde χ n - Λ n :=
@@ -71,7 +66,7 @@ noncomputable def EL (χ : DirichletCharacter ℂ q) (z x : ℕ) : ℝ :=
 /-- Each left summand is `≥ 0` (both factors `≥ 0` by Lemma 1(b)). -/
 lemma EL_summand_nonneg (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) (n : ℕ) :
     0 ≤ (LamTilde χ n - Λ n) * LamTilde χ (n + 2) :=
-  mul_nonneg (lamTilde_sub_nonneg χ hsq n) (lamTilde_nonneg χ hsq (n + 2))
+  mul_nonneg (lamTilde_sub_nonneg χ hsq n) (LamTilde_nonneg χ hsq (n + 2))
 
 /-- `E_L ≥ 0`. -/
 lemma EL_nonneg (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) (z x : ℕ) : 0 ≤ EL χ z x :=

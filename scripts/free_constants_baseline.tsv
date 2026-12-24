@@ -177,3 +177,5 @@ Salt/Maynard/S2MainLowerRel.lean::s2main_lower_rel	last	free
 Salt/SW/DHBal.lean::zfr_harvest	last	positivity
 Salt/SW/DensityCrude.lean::psi_explicit_sharpM_perZero_unsep	last	ordinary
 Salt/SW/StandoffGate.lean::not_fulcrum_siegelFree_SW	last	ordinary
+# the standoff twin of S16UniformLH's `s16_bandLaneWinLH_holdsU`, in its class
+Salt/MR/V7RatedHSiegelFree.lean::s16_bandLaneWinLH_holdsU_of_standoff	last	ordinary
