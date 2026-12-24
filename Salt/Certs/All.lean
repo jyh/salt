@@ -197,9 +197,11 @@ they have no row in the anchor table. Each says in its header what its theorem d
   `Salt.Parity.twinFree_mem`, the step that carries the gap theorem. **Same proposition**, with
   the two sums and the weight written out.
 
-* `Salt/Certs/LiouvilleWindows.lean` — `cert_liouville_twisted_windows`, certifying
-  `Salt.MR.mrtUniformityXi_holds_flat`, and its case at the frequency 0,
-  `cert_liouville_short_windows`. Direction: **a little less** (the header says what is left out).
+* `Salt/Certs/LiouvilleWindows.lean` — `cert_liouville_short_windows_mean_square`, certifying
+  `Salt.MR.flatDoorAllGradesW_holds` at the frequency 0 and `ε = 1/500`;
+  `cert_liouville_twisted_windows`, certifying `Salt.MR.mrtUniformityXi_holds_flat`, and its case
+  at the frequency 0, `cert_liouville_short_windows`. Direction: **less** (the header
+  names the main conditions that are left out).
 
 * `Salt/Certs/WeightNoGo.lean` — `cert_no_readable_certificate`, certifying
   `Salt.Chen.no_readable_certificate`. **Same proposition**, with its twelve conditions written out.
@@ -326,6 +328,7 @@ open Salt.Tactic in
   Salt.Certs.cert_kloosterman_bound Salt.Certs.cert_weil_bound Salt.Certs.cert_weil_bound_witness
   Salt.Certs.cert_twin_free_integers Salt.Certs.cert_twin_free_integers_witness
   Salt.Certs.cert_liouville_twisted_windows Salt.Certs.cert_liouville_short_windows
+  Salt.Certs.cert_liouville_short_windows_mean_square
   -- witnesses NAMED at the maestro's 11:05 ruling: a witness the census cannot see is a
   -- control the census cannot vouch for. The two level-* rows are the Q = 2 MEASUREMENT
   -- (level 1 primitive, level 2 not), which the docstring's thinness claim rests on
