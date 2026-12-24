@@ -53,8 +53,8 @@ equivalent, proved from it. **No generality is traded.**
 ## WHAT THIS CERTIFICATE DOES NOT CLAIM
 * **Not a claim that `c` and `T₀` are small or optimal.** `t₀ = exp(exp 100)` is enormous;
   the theorem is qualitative in reach, effective in principle.
-* **Not a priority claim.** Priority statements about this result live in the Pi flagship under
-  the surveyed as-of form; this file asserts none.
+* **Not a priority claim.** The flagship's priority statement about this result is taken back
+  (`papers/flagship/ERRATA.md`, F66); this file asserts none.
 
 ## AXIOMS
 `[propext, Classical.choice, Quot.sound]` — the standard three; verified at landing.
