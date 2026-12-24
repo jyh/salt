@@ -22,7 +22,7 @@ no generality is traded                           # BoundedGaps.lean:93 -- quote
 one paper phrase, several declarations            # Chen.lean:14, ChowlaSpine.lean:20 -- fleet-coined hazard name
 ONE PAPER PHRASE, SEVERAL DECLARATIONS            # ChenGoldbach.lean:28 -- same hazard name
 it only takes a natural number                    # ChenGoldbach.lean:110 -- scare-quote of the judgement rule 6 replaces
-floor above any threshold                         # ChowlaSpine.lean:96 -- NAMES a clause ("this is the X clause"), not an attribution
+floor above any threshold                         # ChowlaSpine.lean:103 -- NAMES a clause ("this is the X clause"), not an attribution
 are exactly one                                   # Kloosterman.lean:37 -- quotes this file's own earlier draft, self-corrected
 all three declarations                            # Kloosterman.lean:61 -- quotes this file's own earlier line, self-corrected
 obviously satisfiable                             # LargeSieve.lean:107 -- scare-quote of the judgement rule 6 replaces
