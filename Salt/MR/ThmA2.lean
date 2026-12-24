@@ -8,9 +8,7 @@ import Salt.MR.T0Band
 import Salt.MR.CapFreeArm
 import Salt.MR.DoorFrameH1
 import Salt.MR.SPartStation
-import Salt.MR.MWindowBridge
 import Salt.MR.SeamRowWindowed
-import Salt.MR.ThmA2Open
 import Salt.MR.SieveGlue
 
 /-!

@@ -83,7 +83,6 @@ whenever the F-bridge integral is `(1/4)·SP·H·ε`-close to the intended main 
 import Salt.Entropy.Chowla.DilationStability
 import Salt.Entropy.Chowla.ShiftCorr
 import Salt.Entropy.Chowla.Prop26
-import Salt.Entropy.Chowla.HReduce
 import Salt.Entropy.Chowla.WindowMertensLower
 import Mathlib
 

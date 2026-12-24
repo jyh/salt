@@ -714,7 +714,7 @@ theorem center_halasz_supply_B_uniform {g : ℕ → ℂ} (hg : ∀ p, p.Prime �
   linarith
 /-- **W4-6 face — the `CenterSupply` binder shape** (`center_halasz_supply_B`).
 `center_halasz_supply_B_uniform` at a fixed centre: `CenterSupply.center_halasz_supply`
-(:164) byte-for-byte with the grade factor abstracted to `B`. -/
+(:266) byte-for-byte with the grade factor abstracted to `B`. -/
 theorem center_halasz_supply_B {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1) (t₀ t₁ : ℝ) :
     ∃ X₀ : ℝ, 0 < X₀ ∧
       ∀ (X : ℝ) (N : ℕ) (B : ℝ), X₀ ≤ X → X ≤ (N : ℝ) → (N : ℝ) ≤ 2 * X → 0 ≤ B →

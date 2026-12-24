@@ -836,10 +836,10 @@ theorem m4_chiBlock_fixed_of_chiRow {R : ChowlaRegime} {M k : ℕ} {MS : ℕ →
 
 /-- **⟦R1⟧, STATED** (`M4ChiMaximalStep`).  The one inequality between §6's fixed-length
 block bound and §3's input: the sub-window sup's block mean square against the fixed-length
-one, at a grade factor `Cmax`.  A dyadic decomposition of the partial sums gives
-`Cmax ≈ (log H)²`, which the exponent gap absorbs; the trivial route
-`sup² ≤ ∑_{K ≤ H}` gives `Cmax = H + 1` and is fatal.  Named here so the S11 spine's
-consumption list carries it explicitly rather than by implication. -/
+one, at a grade factor `Cmax`.  The dyadic `Cmax ≈ (log H)²` and the trivial `H + 1` bound the sup
+by SUB-window sums, not these FULL-length ones: with other data for `liouChi`, whose length-`H`
+window sums all vanish but a shorter one does not (unsieved: `H`-periodic, mean zero), it fails at
+every `Cmax`.  Named here so the S11 spine's consumption list carries it explicitly. -/
 def M4ChiMaximalStep (R : ChowlaRegime) (M k : ℕ) (Cmax : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H →
     ∀ i < k, ∀ χ : DirichletCharacter ℂ q,

@@ -6,7 +6,6 @@ Authors: Jason Hickey, Claude
 import Salt.MR.M4RowLinear
 import Salt.MR.M4Assembly
 import Salt.MR.M4Collapse
-import Salt.MR.M4DoorClosePool
 import Salt.MR.M4AssemblyPool
 import Salt.MR.M4BaseNarrow
 import Salt.MR.M4RowsChiEnd
@@ -236,7 +235,7 @@ theorem a2DoorGrade_nonneg_L_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) {X h C₁ M�
     (hh : 0 < h) : 0 ≤ a2DoorGrade_L_gk K M X h C₁ M₀ :=
   a2DoorGrade_L_nonneg hM hX hh
 
-/-- `m4_chiFreeRowSq_sum_at_door_L` (:289), at the lever. -/
+/-- `m4_chiFreeRowSq_sum_at_door_L` (:126), at the lever. -/
 theorem m4_chiFreeRowSq_sum_at_door_L_gk (K : ℕ) {q : ℕ} [NeZero q] {M Xd j : ℕ}
     {Cs Ccc C₁ M₀ ε : ℝ}
     (hM : 1 ≤ M)
@@ -279,7 +278,7 @@ theorem m4_chiFreeRowSq_sum_at_door_L_gk (K : ℕ) {q : ℕ} [NeZero q] {M Xd j 
   unfold a2DoorGrade_L_gk
   ring
 
-/-- `DoorFuseFrame_L` (:440), at the lever.  Two of the eleven fields move: `gP1`'s `𝒫₁` is
+/-- `DoorFuseFrame_L` (:171), at the lever.  Two of the eleven fields move: `gP1`'s `𝒫₁` is
 written at the levered base and `gRows` reads `ThmA2.a2RowsSum_gk`. -/
 structure DoorFuseFrame_L_gk (K : ℕ) (M Xd j : ℕ) (Cs Ccc ε : ℝ) : Prop where
   /-- `e ≤ X_d` — the frozen interface's lower scale pin. -/
@@ -308,7 +307,7 @@ structure DoorFuseFrame_L_gk (K : ℕ) (M Xd j : ℕ) (Cs Ccc ε : ℝ) : Prop w
   /-- The third GRADING gate. -/
   L4096 : 4096 ≤ (Real.log ((Xd : ℕ) : ℝ)) ^ (1 - (1 : ℝ) / 250)
 
-/-- `m4_chiSummedFreeRowBig_of_doorGrade_L` (:80), at the lever. -/
+/-- `m4_chiSummedFreeRowBig_of_doorGrade_L` (:79), at the lever. -/
 theorem m4_chiSummedFreeRowBig_of_doorGrade_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M) {C₁ M₀ : ℕ → ℝ} {RSbig : ℕ → ℕ → ℝ}
     (hgrade : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
@@ -338,7 +337,7 @@ theorem m4_chiSummedFreeRowBig_of_doorGrade_L_gk (K : ℕ) {R : ChowlaRegime} {M
   refine le_trans (mul_le_mul_of_nonneg_right hφarc hG0) ?_
   exact henv H j A s hjfl
 
-/-- `m4_chiSummedFreeRow_of_doorGrade_L` (:118), at the lever. -/
+/-- `m4_chiSummedFreeRow_of_doorGrade_L` (:117), at the lever. -/
 theorem m4_chiSummedFreeRow_of_doorGrade_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} (hM : 1 ≤ M)
     {C₁ M₀ : ℕ → ℝ} {RSbig : ℕ → ℕ → ℝ}
     (hgrade : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
@@ -358,7 +357,7 @@ theorem m4_chiSummedFreeRow_of_doorGrade_L_gk (K : ℕ) {R : ChowlaRegime} {M : 
   m4_chiSummedFreeRow_of_big_L_gk K
     (m4_chiSummedFreeRowBig_of_doorGrade_L_gk K hM hgrade henv)
 
-/-- `m4_chiSummedFreeRow_of_doorAssembly_L` (:162), at the lever. -/
+/-- `m4_chiSummedFreeRow_of_doorAssembly_L` (:161), at the lever. -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
     {Cs Ccc C₁ M₀ ε : ℕ → ℝ} {RSbig : ℕ → ℕ → ℝ}
     (hM : 1 ≤ M)
@@ -393,7 +392,7 @@ theorem m4_chiSummedFreeRow_of_doorAssembly_L_gk (K : ℕ) {R : ChowlaRegime} {M
     hF.ceil5 (hrows H L q j A s hb) (hband H L q j A s hb) hF.gP1 hF.gRows
     ⟨hF.eps_lo, hF.eps_hi⟩ hF.L4096
 
-/-- `doorRows_global_hcoef_kills_block_L` (:208), at the lever. -/
+/-- `doorRows_global_hcoef_kills_block_L` (:207), at the lever. -/
 theorem doorRows_global_hcoef_kills_block_L_gk (K : ℕ) {a b c : ℕ → ℂ} {M Xd j : ℕ}
     (hasupp : ∀ n : ℕ, a n ≠ 0 → Xd ≤ n ∧ n ≤ 2 * Xd)
     (hcoef : ∀ p m : ℕ, p.Prime → calP (AdoorL M) (s13GK K M) j ≤ p →
@@ -703,7 +702,7 @@ theorem m4_wave_closed_coprime_discharged_False_L_gk_kwide (K : ℕ)
     hK0, hX₀0, hmain⟩
 
 /-- **THE M4 WAVE, BOTH ARMS DISCHARGED, AT THE LEVER** — `m4_wave_closed_coprime_discharged_L`
-(:426). -/
+(:425). -/
 theorem m4_wave_closed_coprime_discharged_L_gk (K : ℕ) (hK : K ≤ 170000000) (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
       1 ≤ Cg ∧ 0 < ε ∧ 0 < δ₀ ∧
@@ -757,7 +756,7 @@ theorem m4_wave_closed_coprime_discharged_L_gk (K : ℕ) (hK : K ≤ 170000000) 
   exact hw δ Braw MS MSan MStr M k e2 hM (by omega)
 
 /-- **THE SAME, IN `False` FORM, AT THE LEVER** —
-`m4_wave_closed_coprime_discharged_False_L` (:517). -/
+`m4_wave_closed_coprime_discharged_False_L` (:516). -/
 theorem m4_wave_closed_coprime_discharged_False_L_gk (K : ℕ) (hK : K ≤ 170000000)
     (Qm : ℕ) :
     ∃ (Cg : ℝ) (ε : ℚ) (δ₀ Cq cq T₀ Xcap Cs Ccc Kfl Xsk Kcf Ctail Kbox X₀w : ℝ),
@@ -3127,7 +3126,7 @@ theorem a2DoorGrade_pool_nonneg_L_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) {X h C�
     (hh : 0 < h) (hπ : 0 ≤ π₀) : 0 ≤ a2DoorGrade_pool_L_gk K M X h C₁ M₀ π₀ :=
   a2DoorGrade_pool_L_nonneg hM hX hh hπ
 
-/-- `m4_chiFreeRowSq_sum_at_door_pool_L` (:2916), at the lever. -/
+/-- `m4_chiFreeRowSq_sum_at_door_pool_L` (:2915), at the lever. -/
 theorem m4_chiFreeRowSq_sum_at_door_pool_L_gk (K : ℕ) {q : ℕ} [NeZero q] {M Xd j : ℕ}
     {Cs Ccc C₁ M₀ ε π₀ : ℝ}
     (hM : 1 ≤ M)
@@ -3177,7 +3176,7 @@ theorem m4_chiFreeRowSq_sum_at_door_pool_L_gk (K : ℕ) {q : ℕ} [NeZero q] {M 
   unfold a2DoorGrade_pool_L_gk
   ring
 
-/-- `DoorFuseFrame_pool_L` (:2972), at the lever.  Two of the ten fields move: `gP1`'s `𝒫₁` is
+/-- `DoorFuseFrame_pool_L` (:2971), at the lever.  Two of the ten fields move: `gP1`'s `𝒫₁` is
 written at the levered base and `gRows` reads `ThmA2.a2RowsSum_gk`. -/
 structure DoorFuseFrame_pool_L_gk (K : ℕ) (M Xd j : ℕ) (Cs Ccc ε π₀ : ℝ) : Prop where
   /-- `e ≤ X_d` — the frozen interface's lower scale pin. -/
@@ -3202,7 +3201,7 @@ structure DoorFuseFrame_pool_L_gk (K : ℕ) (M Xd j : ℕ) (Cs Ccc ε π₀ : �
   /-- **THE BAND ABSORPTION, POOLED** — replacing `L4096`. -/
   band_pool : 4096 * (Real.log ((Xd : ℕ) : ℝ)) ^ (-(1 : ℝ) + 1 / 500) ≤ π₀
 
-/-- `m4_chiSummedFreeRowBig_of_doorGrade_pool_L` (:3016), at the lever. -/
+/-- `m4_chiSummedFreeRowBig_of_doorGrade_pool_L` (:3015), at the lever. -/
 theorem m4_chiSummedFreeRowBig_of_doorGrade_pool_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M)
     {C₁ M₀ π₀ : ℕ → ℝ} {RSbig : ℕ → ℕ → ℝ}
@@ -3235,7 +3234,7 @@ theorem m4_chiSummedFreeRowBig_of_doorGrade_pool_L_gk (K : ℕ) {R : ChowlaRegim
   refine le_trans (mul_le_mul_of_nonneg_right hφarc hG0) ?_
   exact henv H j A s hjfl
 
-/-- `m4_chiSummedFreeRow_of_doorGrade_pool_L` (:3050), at the lever. -/
+/-- `m4_chiSummedFreeRow_of_doorGrade_pool_L` (:3049), at the lever. -/
 theorem m4_chiSummedFreeRow_of_doorGrade_pool_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M) {C₁ M₀ π₀ : ℕ → ℝ} {RSbig : ℕ → ℕ → ℝ}
     (hpool : ∀ A : ℕ, 0 ≤ π₀ A)
@@ -3256,7 +3255,7 @@ theorem m4_chiSummedFreeRow_of_doorGrade_pool_L_gk (K : ℕ) {R : ChowlaRegime} 
   m4_chiSummedFreeRow_of_big_L_gk K
     (m4_chiSummedFreeRowBig_of_doorGrade_pool_L_gk K hM hpool hgrade henv)
 
-/-- `m4_chiSummedFreeRow_of_doorAssembly_pool_L` (:3077), at the lever. -/
+/-- `m4_chiSummedFreeRow_of_doorAssembly_pool_L` (:3076), at the lever. -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_pool_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
     {Cs Ccc C₁ M₀ ε π₀ : ℕ → ℝ} {RSbig : ℕ → ℕ → ℝ}
     (hM : 1 ≤ M)
@@ -3710,7 +3709,7 @@ theorem m4_wave_collapsed_False_L :
     hCg, hε, hδ₀, hCq, hcq, hT₀, hXcap, hCs, hCcc, hKfl, hXsk0, hKcf0, hCtail0,
     hK0, hX₀0, hmain⟩
 
-/-- `M4RowDatumAt_L` (:3300), at the lever. -/
+/-- `M4RowDatumAt_L` (:3299), at the lever. -/
 def M4RowDatumAt_L_gk (K : ℕ) (M : ℕ) (MS : ℕ → ℕ → ℝ) (H L : ℕ) {q : ℕ}
     (χ : DirichletCharacter ℂ q) (A : ℕ) : Prop :=
   ∀ j ≤ Nat.log 2 L, ∀ s ≤ L,
@@ -3721,7 +3720,7 @@ def M4RowDatumAt_L_gk (K : ℕ) (M : ℕ) (MS : ℕ → ℕ → ℝ) (H L : ℕ)
                     (seamS0 (2 * (A + s)) ((A + s : ℕ) : ℝ)) y ((2 ^ j : ℕ) : ℝ)‖ ^ 2)
       ≤ MS j H
 
-/-- `m4_freeShiftBlock_at_L` (:3314), at the lever. -/
+/-- `m4_freeShiftBlock_at_L` (:3313), at the lever. -/
 theorem m4_freeShiftBlock_at_L_gk (K : ℕ) {M H L q : ℕ} {χ : DirichletCharacter ℂ q}
     {MS : ℕ → ℕ → ℝ}
     {A B : ℕ} (hA : 0 < A) (hL4 : 4 ≤ L) (hfit : B + L ≤ 2 * A + 4)
@@ -3733,7 +3732,7 @@ theorem m4_freeShiftBlock_at_L_gk (K : ℕ) {M H L q : ℕ} {χ : DirichletChara
           + (2 * (2 * MS j H) + 8) * ((2 ^ j : ℕ) : ℝ) ^ 2 :=
   m4_freeShiftBlock_at_AZ (AdoorL M) (s13GK K M) hA hL4 hfit hrow
 
-/-- `m4_chiBlock_at_L` (:3327), at the lever. -/
+/-- `m4_chiBlock_at_L` (:3326), at the lever. -/
 theorem m4_chiBlock_at_L_gk (K : ℕ) {R : ChowlaRegime} {M H L q : ℕ} {χ : DirichletCharacter ℂ q}
     {F : ℕ → ℕ → ℝ} {Fan Ftr : ℕ → ℝ} (j₀ : ℕ) {A B : ℕ}
     (hlo : R.Hlo ≤ H) (hnar : (H : ℝ) ≤ arcDen 12 H * (L : ℝ))
@@ -3754,7 +3753,7 @@ theorem m4_chiBlock_at_L_gk (K : ℕ) {R : ChowlaRegime} {M H L q : ℕ} {χ : D
   m4_chiBlock_at_AZ (AdoorL M) (s13GK K M)
     j₀ hlo hnar hA hfit hFan0 hFtr0 han hG1 hG2 harc8 hfix hLH
 
-/-- `m4_classBlock_at_L` (:3349), at the lever. -/
+/-- `m4_classBlock_at_L` (:3348), at the lever. -/
 theorem m4_classBlock_at_L_gk (K : ℕ) {M L q : ℕ} (hq : 0 < q) {r : ℕ} (hcop : Nat.Coprime q r)
     {A B : ℕ} {Bc : ℝ}
     (hchi : ∀ χ : DirichletCharacter ℂ q,
@@ -3763,7 +3762,7 @@ theorem m4_classBlock_at_L_gk (K : ℕ) {M L q : ℕ} (hq : 0 < q) {r : ℕ} (hc
       ≤ Bc * (L : ℝ) ^ 2 * (A : ℝ) :=
   m4_classBlock_at_AZ (AdoorL M) (s13GK K M) hq hcop hchi
 
-/-- `m4_coprimeBlock_at_L` (:3361), at the lever. -/
+/-- `m4_coprimeBlock_at_L` (:3360), at the lever. -/
 theorem m4_coprimeBlock_at_L_gk (K : ℕ) {R : ChowlaRegime} {M H L q r A B : ℕ} {MS : ℕ → ℕ → ℝ}
     {MSan MStr : ℕ → ℝ}
     (hlo : R.Hlo ≤ H) (hLH : L ≤ H) (hnar : (H : ℝ) ≤ arcDen 12 H * (L : ℝ))
@@ -3780,7 +3779,7 @@ theorem m4_coprimeBlock_at_L_gk (K : ℕ) {R : ChowlaRegime} {M H L q r A B : �
   m4_coprimeBlock_at_AZ (AdoorL M) (s13GK K M) (R := R) hlo hLH hnar hq hcop hA hfit
     hMSan0 hMStr0 han hG1 hG2 harc8 hrow
 
-/-- `m4_classBlockMeanSq_of_rowDatum_L` (:3381), at the lever. -/
+/-- `m4_classBlockMeanSq_of_rowDatum_L` (:3380), at the lever. -/
 theorem m4_classBlockMeanSq_of_rowDatum_L_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} {MS : ℕ → ℕ → ℝ}
     {MSan MStr : ℕ → ℝ}
     (hM : 1 ≤ M) (hMSan0 : ∀ H : ℕ, 0 ≤ MSan H) (hMStr0 : ∀ H : ℕ, 0 ≤ MStr H)
@@ -3804,7 +3803,7 @@ theorem m4_classBlockMeanSq_of_rowDatum_L_gk (K : ℕ) {R : ChowlaRegime} {M k :
     (fun H hlo hhi _ _ _ hq hqQ => classSup_le_dilate_L_gk K hM hq hqQ (hgate H hlo hhi))
     harc hrow1 hrowd
 
-/-- `M4ChiFreeRowMeanSqN_L` (:3408), at the lever. -/
+/-- `M4ChiFreeRowMeanSqN_L` (:3407), at the lever. -/
 def M4ChiFreeRowMeanSqN_L_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (MS : ℕ → ℕ → ℝ)
     (Φ : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → ∀ q : ℕ, 0 < q →
@@ -3921,7 +3920,7 @@ theorem m4_rowDatum_dilated_L_gk_kwide (K : ℕ) :
       (by omega) hdA s hsL
 
 /-- **THE ROW DATUM AT EVERY DILATED BASE, AT THE LEVER** — `m4_rowDatum_dilated_L`
-(:3426). -/
+(:3425). -/
 theorem m4_rowDatum_dilated_L_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ (Cq cq T₀ Xcap Cs Ccc : ℝ) (Kfl : ℕ → ℝ) (Xsk : ℝ) (Kcf : ℕ → ℝ) (Ctail : ℝ)
         (Kbox X₀w : ℕ → ℝ),
@@ -4404,7 +4403,7 @@ theorem m4_hrowsSlot_at_door_end_L_gk (K : ℕ) (hK : K ≤ 170000000) :
   exact hw R M ε cU bU t₁ hM (by omega)
 
 /-- **⟦ITEM 11⟧ AT THE ASSEMBLY WIRE, AT THE LEVER** —
-`m4_chiSummedFreeRow_of_doorAssembly_end_L` (:4037). -/
+`m4_chiSummedFreeRow_of_doorAssembly_end_L` (:4036). -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_end_L_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Ct Cp : ℝ, 0 < Ct ∧ 0 < Cp ∧
       ∀ (R : ChowlaRegime) (M : ℕ) (C₁ M₀ ε : ℕ → ℝ) (RSbig : ℕ → ℕ → ℝ)

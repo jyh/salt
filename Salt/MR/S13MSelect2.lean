@@ -579,7 +579,7 @@ theorem s13_gate8_of_MSelect'_gk (K : ℕ) {Cg δ₀ Λ ρ : ℝ} {R : ChowlaReg
   have h := hS.gRows
   nlinarith [hΛ, h, hlog2]
 
-/-- `s13_g2_jfloor_of_MSelect' (:602)` at the lever. -/
+/-- `s13_g2_jfloor_of_MSelect' (:598)` at the lever. -/
 theorem s13_g2_jfloor_of_MSelect'_gk (K : ℕ) {Cg δ₀ Λ ρ : ℝ} {R : ChowlaRegime} {M : ℕ} (hM : 1 ≤ M)
     (hΛ : 1 ≤ Λ) (hS : MSelect'_gk K Cg δ₀ Λ ρ R M) :
     4 * Real.log 263 + 48 * Λ ≤ ((doorRowFloor M : ℕ) : ℝ) := by
@@ -629,7 +629,7 @@ At the certified point `(7/10)·j₀ = 1.43·10³²` against `½·log H₋ = 9.5
 clears with 665× slack, and the `G`-side charge is `6.5·10³`.  Nothing here reads a numeral
 the tables do not carry. -/
 
-/-- `s13_MSelect'_of_headroom (:492)` at the lever. -/
+/-- `s13_MSelect'_of_headroom (:501)` at the lever. -/
 theorem s13_MSelect'_of_headroom_gk (K : ℕ) {Cg δ₀ Λ ρ : ℝ} {R : ChowlaRegime} {M : ℕ}
     (hbf : 24 * Cg / δ₀ ≤ (M : ℝ))
     (hgr : 242 * Λ ≤ (Adoor M : ℝ))
@@ -656,7 +656,7 @@ theorem s13_MSelect'_of_headroom_gk (K : ℕ) {Cg δ₀ Λ ρ : ℝ} {R : Chowla
     nlinarith [hcast, hfield, hω0]
   exact_mod_cast hchain
 
-/-- `s13_MSelect'_of_halfWindow (:522)` at the lever. -/
+/-- `s13_MSelect'_of_halfWindow (:531)` at the lever. -/
 theorem s13_MSelect'_of_halfWindow_gk (K : ℕ) {Cg δ₀ Λ ρ : ℝ} {R : ChowlaRegime} {M : ℕ}
     (hfl : loglogFloor50 ≤ R.Hlo)
     (hbf : 24 * Cg / δ₀ ≤ (M : ℝ))
