@@ -127,7 +127,7 @@ lemma tsw_summand_le (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : �
     lamTilde_single_block_le χ hsq z x hz2 (by omega) (l2cWindow_coprime_add_two χ hn)
       (l2cWindow_add_two_le χ hn)
       (fun p hp hpd hchi => l2cWindow_rough_add_two χ hn hp hpd hchi) htsw.2.2.2.2.1
-  have hLt2_nonneg : 0 ≤ LamTilde χ (n + 2) := lamTilde_nonneg χ hsq (n + 2)
+  have hLt2_nonneg : 0 ≤ LamTilde χ (n + 2) := LamTilde_nonneg χ hsq (n + 2)
   have hΛv_nonneg : 0 ≤ Λ (nMinus χ n) := vonMangoldt_nonneg
   have hΛw_nonneg : 0 ≤ Λ (nMinus χ (n + 2)) := vonMangoldt_nonneg
   have hEv_nonneg : 0 ≤ E * Λ (nMinus χ n) := mul_nonneg hE0 hΛv_nonneg

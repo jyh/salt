@@ -413,15 +413,6 @@ theorem s16BaseScaleCap96_gk_witness :
 theorem arcDen_nonneg_b38 (H : ℕ) : (0 : ℝ) ≤ arcDen 12 H :=
   Real.rpow_nonneg (Real.log_natCast_nonneg H) _
 
-/-- `arcDen 12` is monotone on a regime's window range. -/
-theorem arcDen_le_hi_b38 {R : ChowlaRegime} {H : ℕ} (hlo : R.Hlo ≤ H) (hhi : H ≤ R.Hhi) :
-    arcDen 12 H ≤ arcDen 12 R.Hhi := by
-  have hH0 : 0 < H := lt_of_lt_of_le (by have := R.hHlo_floor; omega) hlo
-  have hH : (0 : ℝ) < (H : ℝ) := by exact_mod_cast hH0
-  unfold arcDen
-  exact Real.rpow_le_rpow (Real.log_natCast_nonneg H)
-    (Real.log_le_log hH (by exact_mod_cast hhi)) (by norm_num)
-
 /-- A regime at `ε = 1/2` with `H₋ ≥ arcFloor36`, and a rung `j₀` with
 `(4/3)^{j₀} ≥ 260·arcDen 12 H₊`: `chowlaRegime_exists_param_tower_45`, `pow_unbounded_of_one_lt`. -/
 theorem regime_arc_b38 :
@@ -454,7 +445,7 @@ theorem chiSummedNH_b38 {R : ChowlaRegime} (hfl : arcFloor36 ≤ R.Hlo) {j₀ : 
     linarith
   · intro H hlo hhi
     have h0 := arcDen_nonneg_b38 H
-    have hm := arcDen_le_hi_b38 hlo hhi
+    have hm := arcDen_le_arcDen_Hhi R hlo hhi
     simp only [Nat.cast_one, one_mul]
     linarith
   · intro H hlo hhi
@@ -493,7 +484,7 @@ theorem m4BlockMeanSqBlk2H_L_gk_trivial_witness :
       simp only [Nat.cast_one, one_mul]
       linarith
   · intro H hlo hhi
-    have hm := arcDen_le_hi_b38 hlo hhi
+    have hm := arcDen_le_arcDen_Hhi R hlo hhi
     have hcalP : calP (AdoorL R.Hhi) (s13GK 0 R.Hhi) 1 = 2 ^ AdoorL R.Hhi := by
       simp only [calP, calE, Nat.sub_self, pow_zero, mul_one, Nat.factorial_one, one_pow]
     have hH0 : (0 : ℝ) < ((R.Hhi : ℕ) : ℝ) := by exact_mod_cast hM
@@ -711,7 +702,7 @@ end Salt.MR
   Salt.MR.mSelect_of_pow_b38 Salt.MR.mSelect_witness Salt.MR.mSelect_gk_witness
   Salt.MR.mSelect_L_of_pow_b38 Salt.MR.mSelect_L_witness Salt.MR.mSelect_L_gk_witness
   Salt.MR.s16BaseScaleCap_gk_of_xceil_b38 Salt.MR.s16BaseScaleCap_gk_witness
-  Salt.MR.s16BaseScaleCap96_gk_witness Salt.MR.arcDen_nonneg_b38 Salt.MR.arcDen_le_hi_b38
+  Salt.MR.s16BaseScaleCap96_gk_witness Salt.MR.arcDen_nonneg_b38
   Salt.MR.regime_arc_b38 Salt.MR.chiSummedNH_b38
   Salt.MR.m4ChiSummedBlockMeanSqNH_L_gk_trivial_witness
   Salt.MR.m4BlockMeanSqBlk2H_L_gk_trivial_witness Salt.MR.m4SievedDoorSqBlk2H_L_gk_trivial_witness

@@ -570,7 +570,7 @@ lemma T1_edge_fiber_sum_le (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z
       have hle : ((n : ℕ) : ℝ) ≤ 2 * x := by exact_mod_cast l2cWindow_le χ hnw
       push_cast
       linarith
-    exact mul_le_mul hsub h2 (lamTilde_nonneg χ hsq (n + 2))
+    exact mul_le_mul hsub h2 (LamTilde_nonneg χ hsq (n + 2))
       (mul_nonneg (by norm_num) vonMangoldt_nonneg)
   have hsum := Finset.sum_le_card_nsmul S _ _ hterm
   rw [nsmul_eq_mul] at hsum
