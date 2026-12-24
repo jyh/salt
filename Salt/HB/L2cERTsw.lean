@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 -/
 import Salt.HB.L2cER
+import Salt.HB.L2cELT2
 import Salt.Tactic.ExpLogNum
 
 /-!
@@ -65,8 +66,7 @@ variable {q : ℕ}
     block* when `m = p^e` with `p` prime, `p ≤ Zz z`, `e ≥ 2`, and `z^{1/4} < m` — the
     small-base squarefull corner that cannot fit the `J2` row and belongs to the junk row
     (`ER_wJunk_bound`).  Family-prefixed local predicate (single-writer name law). -/
-def ERTswJunkBlock (z m : ℕ) : Prop :=
-  ∃ p e : ℕ, p.Prime ∧ p ≤ Zz z ∧ 2 ≤ e ∧ m = p ^ e ∧ (z : ℝ) ^ ((1 : ℝ) / 4) < (m : ℝ)
+abbrev ERTswJunkBlock (z m : ℕ) : Prop := T2JunkBlock z m
 
 /-- **The `E_R` T-sw' (swap) family predicate.**  On a window element `n`: `n` is prime
     (the `E_R` prime part), the `χ=−1` block `w := (n+2)₋` is a prime power with `w < z`
@@ -402,7 +402,7 @@ theorem ER_Tsw'_bound_of_count (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1
     _ = Ccount * ((x : ℝ) / Lwin x) * Real.exp (5 * z0 z x)
           * PretenseSum χ (2 * x + 2) := by ring
 
-/-! ## §7 — NOTES: the T-sw' engine gap (LOUD; Wave-3 / count-engine consumption)
+/-! ## §7 — NOTES: the T-sw' engine gap (`J2` row open; `ER_Tsw'_bound_unconditional` is `J1`)
 
 **The frozen unconditional row `ER_Tsw'_bound` is ENGINE-BLOCKED, not merely unfinished.**
 The roles-swap inverts the freeze §S4 T-sw modulus law.  In `E_L` T-sw the big block

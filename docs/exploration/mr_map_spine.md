@@ -112,7 +112,7 @@ Plancherel height range is UNRESOLVED — do not assume (s3-a3-design.md:962-968
 ### 2d. Full consumer enumeration (grep MRTUniformity, Salt/**/*.lean)
 
 - Theorem23Shell.lean:159 (`log_chowla_two_shell`, hdoor + hbudget2)
-- SpineClose.lean:29, :178 (`log_chowla_two_conditional`, `_regime`)
+- SpineClose.lean:59 (`log_chowla_two_conditional`)
 - TowerDischarge.lean:95-96 (`log_chowla_two_of_door` — δ₀ = ε/(2K) form)
 - SpineFinal.lean:48, :204, :264 (`spine_False_core`, `_hoisted`, `_final`)
 - MRTDoor.lean:59, :117, :129 (seam, weakening, Xi seam)

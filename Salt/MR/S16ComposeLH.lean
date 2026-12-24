@@ -827,7 +827,7 @@ list (`S16FlatTerminalLinearLH` §5) substituted for the `h = 1` one.
 
 ⭐ **`S13BandGate'_L_gk` DISSOLVES RATHER THAN PORTING.**  At `h = 1` the band register is
 assembled into that structure (whose field ⟦4⟧ is socket-quantified) and handed to
-`doorBandBase_family'_L_gk`.  Wave P's `doorBandBase_family'H_L_gk` takes the four components
+`doorBandBase_family'_L_gk`.  Wave P's `doorBandBase_family'H_L_gk_b9` takes the four components
 directly, so the `h` lane never builds the structure — one socket-framed object that the row
 table would have priced as a port costs nothing at all.
 
@@ -1441,7 +1441,7 @@ set_option maxHeartbeats 1000000 in
 outer-scale ceiling as an exported conjunct.  **The only proof edit is the builder hop**:
 `chowlaRegimeFlat_exists_param_head_xceil` in place of `chowlaRegimeFlat_exists_param_head` —
 exactly the edit `XThread.flat_head_uniform_xceil` makes at `h = 1`.  The `h` pins ride out
-unchanged (`ε = 1/(500·h)`, `δ₀ ≥ 1/(838400·h²)`, `K ≤ 2^539`). -/
+unchanged (`ε ≥ 1/(500·h)` with proof `= 1/(500·h)`, `δ₀ ≥ 1/(838400·h²)`, `K ≤ 2^539`). -/
 theorem flat_head_uniform_xceil_h (h : ℕ) (hh : 0 < h) (hh7 : Real.log (h : ℝ) ≤ 7) :
     ∃ (ε : ℚ) (K δ₀ β : ℝ) (Hopq : ℕ), 0 < ε ∧ 0 < K ∧ K ≤ 2 ^ 539 ∧ 0 < δ₀ ∧
       1 / (500 * (h : ℚ)) ≤ ε ∧ 1 / (838400 * (h : ℝ) ^ 2) ≤ δ₀ ∧ 0 < β ∧
@@ -2043,7 +2043,7 @@ Everything this hop needs at `h` was landed by an earlier wave: the conditional 
 crossing supplier is H2c's `s15_crossing_supplied_LH_gk_ceiling`, the witness floor is H2a's
 `flat_witFloor_eq_designBase_h`, the selector is H1's shift-scaled
 `s15_sel''_L_gk_witness_flat_bumped_win_h` at `c := h`, and the block floor is wave P's
-`s15_block_at_socketH_L_gk`.  ⭐ **The `ε`-floor the selector asks for is `1/(2^9·h) ≤ R.eps`,
+`s15_block_at_socketH_L_gk_b9`.  ⭐ **The `ε`-floor the selector asks for is `1/(2^9·h) ≤ R.eps`,
 and the head pins `ε = 1/(500·h)` — so the shift cancels and the margin is the landed
 `500 < 512`, unchanged at every `h`.**  That is the whole reason H1 threaded a scale `c` through
 the selector layer instead of building four `h`-twins.
@@ -2141,7 +2141,7 @@ theorem logChowla2_witnessed_scale_flat_L_v2_uniform_win_ceiling_h (h : ℕ) (hh
 
 Hop 5 asks the crossing supplier for `T₀ ≤ exp(√H₋/2)` **inside** the `∀ R`, where H2c's LH chain
 exports the flat `T₀ ≤ exp(exp 100)` outside it.  ⭐ **H2c already landed the only piece that is
-not bookkeeping** — `capfloor_T0_Tann_sharp_LH` — so the three names here are that chain with one
+not bookkeeping** — `capfloor_T0_Tann_sharp_LH_b9` — so the three names here are that chain with one
 discharger swapped and one binder moved.  Bodies otherwise verbatim (until 2026-09-28: family 19
 of the XY debt lane re-pointed six of the assembler's seven supplier calls to cap-9 twins, one
 `have` added; the capfloor bundle's call stays at the cap 7; 2026-09-28: family 20 re-pointed six of
@@ -2539,15 +2539,15 @@ edit is the `floor4` entry.** -/
 
 /-! ### THE `Ks`-WINDOWED ASSEMBLER AT `log h ≤ 7` — RETIRED INTO ITS CAP-9 TWIN
 
-⟦XY debt lane, family 13 (2026-09-27)⟧
-`s16_capGate_supply_LH_gk_sharpT0_kswin {h : ℕ} (hh : 0 < h) (hh7 : Real.log (h : ℝ) ≤ 7)
-(K : ℕ) … : ∀ H L q j A s : ℕ, SocketBaseLH h R M H L q j A s → …` stood here, under
-`set_option maxHeartbeats 1000000 in`.  It is `s16_capGate_supply_LH_gk_sharpT0_kswin_b9` (in the
-⟦β W2 F3⟧ section below) with the hypothesis strengthened: the two statements differ in that ONE
-binder, `log h ≤ 7` against `log h ≤ 9`, and are token-identical elsewhere, so the twin implies
-it by `linarith` — kernel-checked from the retired statement's own bytes before the 89 lines
-were removed.  The twin's body is this page's with SEVEN lines changed: the seven calls of the
-six suppliers that take the cap, each swapped for its own `_b9` twin.  At this retirement the
+⟦XY debt lane, family 13 (2026-09-27)⟧ `s16_capGate_supply_LH_gk_sharpT0_kswin {h : ℕ} (hh : 0 < h)
+(hh7 : Real.log (h : ℝ) ≤ 7) (K : ℕ) … : ∀ H L q j A s : ℕ, SocketBaseLH h R M H L q j A s → …`
+stood here, under `set_option maxHeartbeats 1000000 in`. It is
+`s16_capGate_supply_LH_gk_sharpT0_kswin_b9` (in the ⟦β W2 F3⟧ section below) with the hypothesis
+strengthened: the two statements differed in that ONE binder, `log h ≤ 7` against `log h ≤ 9`, so
+the twin implies it by `linarith` — kernel-checked from the retired statement's own bytes before
+the 89 lines were removed. (The twin has since dropped `5 ≤ log (log (2T))`, which no proof used,
+and implies it still.) The twin's body was this page's with SEVEN lines changed: the seven calls of
+the six suppliers that take the cap, each swapped for its own `_b9` twin. At this retirement the
 page had NO call site: its one caller, §11.4's crossing supplier at `log h ≤ 7`, was retired by
 family 12 (its note stands under §11.4, below).
 
@@ -3078,11 +3078,10 @@ theorem s16_capGate_supply_LH_gk_sharpT0_kswin_b9 {h : ℕ} (hh : 0 < h) (hh9 : 
     ∀ H L q j A s : ℕ, SocketBaseLH h R M H L q j A s →
       ∀ T : ℝ, (((A + s : ℕ)) : ℝ) / ((2 ^ j : ℕ) : ℝ) ≤ T →
         2 * T ≤ (((A + s : ℕ)) : ℝ) → TannGate (((A + s : ℕ)) : ℝ) (2 * T) →
-        5 ≤ Real.log (Real.log (2 * T)) →
         ∃ (P Q : ℕ) (Rrad Rbd CR EP2 : ℝ),
           S13CapGatePerBlock_L_gk K Cq cs T₀ Kq Ks C M (A + s) q P Q (A + s) (2 * T)
             Rrad Rbd CR EP2 (epsf (A + s)) := by
-  intro H L q j A s hb T hTlo hThi hTgate hTll
+  intro H L q j A s hb T hTlo hThi hTgate
   obtain ⟨Rrad, Rbd, CR, hRbd0, hRbdg, hCqg, hRsock⟩ := hcof H L q j A s hb T hTlo hThi
   -- the grid wave, at the linear door
   obtain ⟨g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, g15, -, g17, g18⟩ :=
@@ -3182,7 +3181,7 @@ theorem s15_crossing_supplied_LH_gk_ceiling_sharpT0_khoist_csfree_kswin_b9 {h : 
     (fun _ => le_rfl) hcap hcof
   refine hwire K R M liouvilleC (fun _ => theta293 - 1 / 500) liouvilleC_norm_le_one ?_
   intro H L q j A s hsb T hTlo hThi hTgate hTll
-  obtain ⟨P, Q, Rrad, Rbd, CR, EP2, hg⟩ := hgate H L q j A s hsb T hTlo hThi hTgate hTll
+  obtain ⟨P, Q, Rrad, Rbd, CR, EP2, hg⟩ := hgate H L q j A s hsb T hTlo hThi hTgate
   obtain ⟨hq, hA, hNd, hlogX0, hpow, hexp⟩ := socketLogFrame_facts s hsb hg.logX_eight
   have hgate2 : Real.exp (30 * (Real.log (((A + s : ℕ)) : ℝ)) ^ ((1 : ℝ) / 2)) ≤ 2 * T := hTgate
   have hT1 : (1 : ℝ) < 2 * T := by linarith

@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 -/
 import Salt.MR.SPartCore
-import Salt.MR.SupplyGeneric
 import Salt.MR.SupStation
 import Salt.MR.GradeWindowC
 import Salt.MR.CenterGrade

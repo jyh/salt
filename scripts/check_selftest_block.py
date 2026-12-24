@@ -80,6 +80,9 @@ EXEMPT = {
     "scripts/push_range_test.py":
         "saltbench's copy, kept byte-equal: it drops every GIT_* name before its first case and proves it itself, on a "
         "repository planted under GIT_DIR and GIT_INDEX_FILE",
+    "scripts/push_shapes_test.py":
+        "one file in every repository with the three gates, kept byte-equal: it drops every GIT_* name before its first case and "
+        "proves it itself (alone_names_of_the_caller), on a repository planted under GIT_DIR and GIT_INDEX_FILE",
 }
 
 _G = "gi" + "t"                                     # this file must not read as a writer to itself

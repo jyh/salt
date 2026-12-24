@@ -25,7 +25,7 @@ collapses):
   `Ξ_H = {ξ ∈ ℤ/Hℤ : ε²/log H ≤ ‖S_H(−ξ/H)‖}`,
   `S_H(α) = ∑_{p ∈ 𝒫_H} (1/p) e(αp)`,  `𝒫_H = {p prime : ε²H/2 < p ≤ ε²H}`.
 
-Tao's Lemma 3.5 (p. 25) bounds `|Ξ_H| = O_{a,h,ε}(1)` through a restriction
+Tao's Lemma 3.5 (p. 24) bounds `|Ξ_H| = O_{a,h,ε}(1)` through a restriction
 theorem.  **Remark 3.6 (p. 25) is the S7 statement**: in the Liouville case
 `g₁ = g₂ = λ` one has `c_p = 1`, so `S_H(α)` is a genuine (weighted) exponential
 sum over primes, handled by *Vinogradov's estimates* (Iwaniec–Kowalski §13.5);
@@ -80,10 +80,10 @@ the definition), `ε` is universally quantified outermost, and the threshold
   denominator *exceeds* `(log H)^{B₅}`, which is precisely the hypothesis
   Vinogradov's estimate consumes.  The second is the same statement at the arc
   datum, with the order `⌈H/(log H)^{B₅}⌉` chosen so the radius matches.
-* `mem_bigXi_iff`, `not_mem_bigXi_of_norm_lt`, `norm_expSum_le_sum`,
-  `threshold_le_sum_inv_of_mem` — the `Ξ_H` interface.  The first and third are
-  verbatim transplants of `Salt/Entropy/Chowla/CircleMethod.lean:381-391` and
-  `:371-375`, which are `private` there and hence unusable from here.
+* `not_mem_bigXi_of_norm_lt`, `norm_expSum_le_sum`, `threshold_le_sum_inv_of_mem` — the
+  `Ξ_H` interface, with membership read through `CircleMethod`'s `mem_bigXi` (public since
+  O13-e batch 2).  The second is a verbatim transplant of `CircleMethod`'s
+  `expSum_norm_le_sum`, which is `private` there and hence unusable from here.
 * `primeWindow_bounds`, `inv_p_le_of_mem`, `le_inv_p_of_mem`,
   `norm_expSum_le_card` — the dyadic weight normalisation `1/p ≍ 1/(ε²H)`, the
   frame ladder rung L1 needs to strip the `1/p` weight.
@@ -99,9 +99,9 @@ into `Salt/MR/All.lean` at first landing: `BigXiArc` had no consumer until S9
 (the major-arc reduction) existed.  See also the Stone-7 amendment section
 below (2026-07-26): the tight q-dependent radius is now the primary export.
 
-## The remaining ladder (enumerated for the morning)
+## The ladder that was left (climbed since at `B₅ = 12`: `minorArcBoundTight_twelve`)
 
-The obligation `MinorArcBound B₅` is all that is left, and it splits:
+The obligation `MinorArcBound B₅` was all that was left, and it split:
 
 * **L1 `expSum_partial_summation`** [B, ~200] — strip the `1/p` weight: Abel
   summation turns `S_H(α) = ∑_{p ∈ 𝒫_H} (1/p) e(αp)` into
@@ -171,8 +171,8 @@ def BigXiArc (B₅ : ℝ) : Prop :=
     ∀ ξ ∈ bigXi eps H,
       NearRat (arcDen B₅ H) (arcRadius B₅ H) ((ξ.val : ℝ) / (H : ℝ))
 
-/-- **The minor-arc obligation** — the single analytic input of S7, and after
-`bigXiArc_of_minorArc` the *only* thing between the corpus and `BigXiArc`.
+/-- **The minor-arc obligation** — the single analytic input of S7, all that
+`bigXiArc_of_minorArc` asks (at `B₅ = 12` it follows from `minorArcBoundTight_twelve`).
 This is the "contrapositive Vinogradov" of the frozen row: off the major arcs
 the weighted prime exponential sum drops below the `Ξ_H` threshold.  Its proof
 is the ladder L1–L7 enumerated in the module header. -/
@@ -536,8 +536,8 @@ of the flat ones.  Hence:
   frequencies.
 
 The converses are unavailable in both cases, and are not expected: the flat forms
-are strictly weaker.  Concretely, the L-ladder L1–L7 must now discharge
-`MinorArcBoundTight`, not `MinorArcBound` — the extra frequencies it must cover
+are strictly weaker.  Concretely, the L-ladder L1–L7 had to discharge
+`MinorArcBoundTight`, not `MinorArcBound` — the extra frequencies it had to cover
 are exactly those that are flat-major but tight-minor, which is where MRT's
 `q`-uniform quality lives.
 
@@ -648,7 +648,7 @@ def BigXiArcTight (B₅ : ℝ) : Prop :=
       NearRatTight (arcDen B₅ H) H ((ξ.val : ℝ) / (H : ℝ))
 
 /-- **The amended minor-arc obligation** — the single analytic input of the
-amended S7, and the one the ladder L1–L7 must now discharge.  It is *strictly
+amended S7, proved at `B₅ = 12` (`ExitClose.minorArcBoundTight_twelve`).  It is *strictly
 stronger* than `MinorArcBound`: the hypothesis `¬ NearRatTight` holds on a larger
 set of frequencies than `¬ NearRat`, namely the flat-major/tight-minor ones. -/
 def MinorArcBoundTight (B₅ : ℝ) : Prop :=

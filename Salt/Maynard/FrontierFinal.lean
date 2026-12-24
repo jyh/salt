@@ -621,7 +621,7 @@ lemma S1_conj_of (k K₀ N R ν₀ : ℕ) (T : ℝ) (C0 : ℝ)
     _ = 2 * ((K₀ - 1) * N / (W k) : ℝ) * (A1 k R (W k) T) ^ k
         + 2 ^ (k + 1) * C0 * (R : ℝ) ^ 2 * (1 + Real.log R) ^ (4 * k + 2) := by ring
 
-/-! ## Port-blocker (Part A): the compat main-term lower bound
+/-! ## Port-blocker (Part A): compat main-term lower bound (closed since: `compatFrontier_holds`)
 
 Discharging the compat diagonal conjunct requires an `R`-uniform bound on the
 `s2main_lower_rel`/`lemma53` constant `C` (so that `32·C·log R ≤ B₁·D₀` holds in
@@ -641,9 +641,9 @@ def CompatFrontier (k₀ : ℕ) (T : ℝ) : Prop :=
 
 /-! ## The analytic frontier (with the sharp `k₀` floor) -/
 
-/-- **The analytic frontier**, proved for a tuple width with the honest floor
-`300 ≤ log k₀` (the sharp regime needs it; the `3072` floor of `AnalyticFrontier`
-is too low — see the report).  Modulo the Part-A port-blocker `CompatFrontier`. -/
+/-- **The analytic frontier** from `EH (1 / 2)`, at a tuple width with `300 ≤ log k₀`, which the
+proof uses (`3072 ≤ k₀` alone does not give it; `_hdom` and `hckey` do, once a Chebyshev bound
+caps `c` below 178, unproved here).  Modulo the Part-A port-blocker `CompatFrontier`. -/
 theorem analyticFrontier_holds' (k₀ : ℕ) (c : ℝ) (Nc : ℕ) (hEH : EH (1 / 2))
     (hk3072 : 3072 ≤ k₀) (hlogk : 300 ≤ Real.log k₀) (hc0 : 0 < c)
     (_hdom : (282175488 : ℝ) ≤ c * Real.log k₀)
@@ -779,7 +779,7 @@ theorem analyticFrontier_holds' (k₀ : ℕ) (c : ℝ) (Nc : ℕ) (hEH : EH (1 /
   · -- herr2
     exact herr2'
 
-/-! ## The capstone `EH (1/2) → bounded gaps`, modulo the Part-A port-blocker `hCompat` -/
+/-! ## Capstone modulo `hCompat` (closed modulo `EH`: `Complete.bounded_gaps_from_eh_complete`) -/
 
 /-- **M7 — bounded gaps from Elliott–Halberstam.**  Assembled from
 `analyticFrontier_holds'` via `bounded_gaps_reduces` + `win_core`, choosing the

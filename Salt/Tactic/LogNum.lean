@@ -14,9 +14,9 @@ Nothing here bears on twin primes: this is proof-engineering debt, a toolkit mod
 The O15 pull-3 census of 2026-09-25 (math; seat record `ac00ad4a9`) counted the corpus's
 `Real.log`-at-a-numeral shapes: the identity `log 4 = 2 * log 2` (and its `log 8`, `log 16`,
 `log 9` siblings) and the decimal bounds `(1.3862 : ℝ) ≤ Real.log 4`, `(2.0794 : ℝ) ≤ Real.log 8`,
-each re-proved by the same three-to-four-line dance — `rw [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num,
-Real.log_pow]; push_cast; ring`, then `linarith [Real.log_two_gt_d9]` — at ~190 sites (183–197 by
-needle variant; the count is spelling-sensitive).
+each re-proved by the same dance — `rw [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, Real.log_pow];
+push_cast; ring`, the bounds adding `linarith [Real.log_two_gt_d9]` — at ~190 sites (183–197 by
+needle variant; spelling-sensitive), most identities in two lines and most bounds in three to four.
 
 This module complements `Salt.Tactic.ExpLogNum` (T3 first cut), whose REFUSAL 3 names
 `2.0794 ≤ log 8` as "the `log 2` route, a later cut": this is that cut.  Five LEMMAS and no

@@ -1,6 +1,6 @@
-# THE BAND WAVE + THE NIGHT CAMPAIGN — the jason-seat handoff (2026-07-28 evening)
+# THE BAND WAVE + THE NIGHT CAMPAIGN — the main-acct seat handoff (2026-07-28 evening)
 
-*Written at the silicon-acct→jason changeover. The fresh session's FIRST
+*Written at the silicon-acct→main-acct changeover. The fresh session's FIRST
 ACT: dispatch the BAND-WAVE executor below (Opus, general-purpose,
 verbatim), then run the night sequence. Base at freeze: 1bab8e3 + this
 doc's commit. BAND-SCOPE's full census is the session record; its

@@ -26,6 +26,17 @@ ledgers `Salt/*/All.lean` -- resolves each to its declaration site, and classifi
   imported, not forked) carries a suffix after its name on the page. DISPLAY ONLY: the KIND and
   every count are unchanged. The matcher lives here; item 2 (methods_catalogue) uses this one.
 
+  THE FREE-RIDER MARK (O114): the same, for a line of class `free` or `unread` in
+  scripts/free_riders_baseline.tsv (read through check_free_riders.load_baseline, parse only): `free`, a choice
+  of the statement's OWN constants proves it; `unread`, it has that shape and no reader has read it. A name can
+  carry all three marks.
+
+  THE PREMISE MARK (O88): a name whose `path::name` is a line of scripts/open_premises.tsv carries a
+  suffix too: `open-premise` (a premise written out in the statement is an open problem) or
+  `unproved-premise` (it is a theorem elsewhere, and no proof in this corpus supplies it). A READER's
+  list, not this parser's: each line holds a hash of the statement that was read, and a statement that
+  has moved since, or a line that names no declaration, stops the generation. DISPLAY ONLY, as above.
+
 Pure Python 3 stdlib. Source-level parse only -- NO Lean elaboration -- so every limit of
 that is printed on the page beside the counts.
 
@@ -50,6 +61,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_free_constants as fc  # noqa: E402  (O114: the free-constant baseline's reader, reused, not forked)
+import check_free_riders as fr  # noqa: E402  (O114: the free-rider baseline's reader, reused, not forked)
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join("docs", "CATALOGUE.md")
@@ -253,7 +265,8 @@ def parse_binders(s: str):
 
 
 def arrow_parts(t: str) -> list[str]:
-    """Walk leading ∀-binders and → premises: return [premise..., conclusion]."""
+    """Walk leading ∀-binders and → premises: return [premise..., conclusion]. An arrow below a quantifier stays in its
+    scope: `A ↔ ∀ m, B m → C m` is one part. `→` binds tighter than `↔`: `A → B ↔ C` is `(A → B) ↔ C`, one part too."""
     t = strip_parens(t)
     if t.startswith("∀") and not t.startswith("∀ᶠ"):
         c = find_top(t, lambda s, i: s[i] == ",")
@@ -264,23 +277,27 @@ def arrow_parts(t: str) -> list[str]:
             for op, names, typ in bs:
                 if typ: prem.append(typ)
             return prem + arrow_parts(t[c + 1:])
-    parts = [p.strip() for p in split_top(t, "→")]
+    if len(split_scoped(t, "↔")) > 1: return [t]
+    parts = split_scoped(t, "→")
     if len(parts) > 1:
         return parts[:-1] + arrow_parts(parts[-1])
     return [t]
 
 
 def heads(t: str) -> list[str]:
-    """Head symbol(s) of a type, walking through ∀/→ to the conclusion and through ∧."""
+    """Head symbol(s) of a type, walking through ∀/→ to the conclusion and through ∧. An `∃` that opens the
+    type or a conjunct is the head of all in its scope: `∃ c, 0 < c ∧ P c` has the head `Exists`, not `<` and P. One
+    that stands further in is not looked for: `P a ∨ ∃ c, c < 3` and `¬ ∃ c, c < 3` have the head `<`."""
     concl = strip_parens(arrow_parts(t)[-1])
-    conj = split_top(concl, "∧")
+    if concl.startswith("∃"): return ["Exists"]
+    conj = split_scoped(concl, "∧")
     if len(conj) > 1:
         out = []
         for c in conj: out += heads(c)
         return out
-    for rel in RELATIONS + ("∨", "¬", "∃"):
-        if rel in ("¬", "∃"):
-            if concl.startswith(rel): return [{"¬": "Not", "∃": "Exists"}[rel]]
+    for rel in RELATIONS + ("∨", "¬"):
+        if rel == "¬":
+            if concl.startswith(rel): return ["Not"]
         elif find_top(concl, lambda s, i, r=rel: s.startswith(r, i)) >= 0:
             return [rel]
     s = concl.lstrip("@").strip()
@@ -364,19 +381,28 @@ def ns_of(stack):
     return [p for sc in stack for p in sc.parts]
 
 
+LOCAL_DEF_RE = re.compile(r"(?<![\w'.])(?:let|have)I?(?![\w'.])")
+
+
 def statement_end(text: str, start: int) -> int:
-    """Index where the declaration's statement ends: depth-0 `:=`, ` where`, `|` at the
-    start of a line, or the next column-0 command line."""
-    depth, i, n = 0, start, len(text)
+    """Index where the declaration's statement ends: depth-0 `:=` (not the one of a `let`, `letI`, `have` or `haveI` in it),
+    ` where`, a match arm or a constructor (`| ` at the start of a line), or the next column-0 command line.
+    `|` with no space after it opens an absolute value (mathlib's `|a|` allows none there), so it ends nothing.
+    LIMIT: an arm written tight, `|0 => …`, is read on as statement; an arm INSIDE a statement (of a `match`, or of a local
+    definition by cases, with no brackets round it) ends it. No declaration under Salt/ had either on 2026-12-22."""
+    depth, i, n, bound = 0, start, len(text), 0            # bound: those whose `:=` is still to come
     while i < n:
         ch = text[i]
         if ch in OPEN_BR: depth += 1
         elif ch in CLOSE_BR: depth -= 1
         elif depth <= 0:
-            if text.startswith(":=", i): return i
+            if text.startswith(":=", i):
+                if not bound: return i
+                bound -= 1
+            if LOCAL_DEF_RE.match(text, i): bound += 1
             if text.startswith("where", i) and not re.match(r"[\w']", text[i - 1]) \
                     and not re.match(r"[\w']", text[i + 5:i + 6] or " "): return i
-            if ch == "|" and text[text.rfind("\n", 0, i) + 1:i].strip() == "": return i
+            if ch == "|" and text[i + 1:i + 2].isspace() and text[text.rfind("\n", 0, i) + 1:i].strip() == "": return i
             if ch == "\n" and i + 1 < n and text[i + 1] not in " \t\n" and i > start + 1:
                 nxt = IDENT_RE.match(text, i + 1)
                 if (nxt and nxt.group(0) in KEYWORDS) or text[i + 1] in "@#":
@@ -574,6 +600,34 @@ def named_prop(ident: str, d, propdefs):
     return resolve(ident, d.ns, d.opens, propdefs) or (last if last in OPEN_CONSTS else None)
 
 
+BINDER_RE = re.compile(r"(?:∀ᶠ|∃ᶠ|∀ᵐ|∃!|∀|∃|\bfun\b|λ|\blet\b|[∑∏⋃⋂⨆⨅∫Σ])\s*([^,=↦]*)")
+SET_RE = re.compile(r"\{\s*([\w']+)\s*(?:[:∈<≤][^|{}/]*)?(?:\||//)")      # `{x | …}`, `{x : T | …}`, `{x : T // …}`
+
+
+def shadowed(decls, propdefs) -> list:
+    """(declaration, bound name) for each name that a statement or a section variable binds and that, where it stands, is
+    also the name of a proposition: this parser reads such a name as the proposition. A name is found where it is BOUND."""
+    short = {p.rsplit(".", 1)[-1] for p in propdefs} | set(OPEN_CONSTS)
+    out = []
+    for name in sorted(decls):
+        d = decls[name]
+        bound = [x for _, ns, _ in parse_binders(d.stmt)[0] for x in ns] + [x for b in d.vars for x in b[1]]
+        for m in BINDER_RE.finditer(d.stmt):
+            bs, rest = parse_binders(m.group(1))
+            bound += [x for _, ns, _ in bs for x in ns] + re.split(r"[:∈≤≥<>]|\bin\b", rest)[0].split()
+        bound += SET_RE.findall(d.stmt)
+        out += [(name, x) for x in dict.fromkeys(bound) if x in short and named_prop(x, d, propdefs)]
+    return out
+
+
+def shadow_line(shadows) -> str:
+    """The LIMITS sentence of both pages about such names, with what stands in the corpus now."""
+    return ("- **A bound name is not told from a proposition of the same name.** `∃ P : ℕ → Prop, P 3` would read as a statement "
+            "about a corpus proposition called `P`. Looked at: the binders of the statement and of the section variables it stands under, "
+            "quantifiers, `fun`, `let`, sums, products, unions and integrals, and `{x | …}`. Declarations that bind such a name now: %s."
+            % (", ".join("`%s` (`%s`)" % s for s in shadows) or "none"))
+
+
 def premise_types(d) -> list[str]:
     """The binder walk: the types of the explicit and instance binders, of the section variables that the statement uses,
     and of the premises that the conclusion assumes."""
@@ -692,15 +746,21 @@ def git(*args):
 # are not marked: by their reader's class those statements say more than "a witness exists".
 FREE_MARKS = {"free": "free-constant", "unread": "free-constant-unread"}
 FREE_SEP = "·"
+# the sibling baseline's (scripts/free_riders_baseline.tsv); its class `ordinary` is not marked: a reader noted why the
+# constant alone does not satisfy the statement
+RIDER_MARKS = {"free": "free-rider", "unread": "free-rider-unread"}
 
 
 class AmbiguousBaselineKey(Exception):
-    """A baseline key of a marked class names more than one indexed declaration."""
+    """A baseline key of a marked class names more than one indexed declaration. `source`: that baseline's path."""
+    def __init__(self, text, source):
+        super().__init__(text)
+        self.source = source
 
 
-def free_marks(decls, rows):
+def free_marks(decls, rows, marks=FREE_MARKS, source=fc.BASELINE):
     """(full name -> baseline class, baseline keys of a marked class that match no indexed declaration).
-    `rows` is check_free_constants.load_baseline's dict. A key is `<path>::<name as written>`: a declaration
+    `rows` is check_free_constants.load_baseline's dict, or check_free_riders' with `marks` RIDER_MARKS. A key is `<path>::<name as written>`: a declaration
     matches by its path AND that name, never by the name alone. A marked key that names MORE than one
     declaration (one short name in two namespaces of one file) raises AmbiguousBaselineKey: the key cannot say
     which of them the reader classed, and marking both would mark a statement nobody read."""
@@ -709,44 +769,128 @@ def free_marks(decls, rows):
     marked, unmatched, twice = {}, [], []
     for key in sorted(rows):
         cls = rows[key][1]
-        if cls not in FREE_MARKS: continue
+        if cls not in marks: continue
         if key not in by_key: unmatched.append(key)
         elif len(by_key[key]) > 1: twice.append("%s is %s" % (key, " and ".join(sorted(by_key[key]))))
         for n in by_key.get(key, ()): marked[n] = cls
-    if twice: raise AmbiguousBaselineKey("; ".join(twice))
+    if twice: raise AmbiguousBaselineKey("; ".join(twice), source)
     return marked, unmatched
 
 
-def baseline_rows(text: str):
-    """check_free_constants.load_baseline on a baseline given as TEXT (a fixture's): (rows, bad lines)."""
+def parse_riders(root):
+    """check_free_riders.load_baseline without its `# kernel:` lookup, which is that gate's own check."""
+    return fr.load_baseline(root, kernels=False)
+
+
+def baseline_rows(text: str, source=fc.BASELINE, load=fc.load_baseline):
+    """A baseline's own reader on a baseline given as TEXT (a fixture's): (rows, bad lines)."""
     scratch = tempfile.mkdtemp(prefix="catalogue-baseline-")
     try:
-        p = os.path.join(scratch, fc.BASELINE)
+        p = os.path.join(scratch, source)
         os.makedirs(os.path.dirname(p))
         with open(p, "w", encoding="utf-8") as fh: fh.write(text)
-        return fc.load_baseline(scratch)
+        return load(scratch)
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
 
 
-def load_free_baseline(who: str = "results_catalogue"):
-    """The repository's free-constant baseline. A file that is missing or does not parse stops the generation:
+def load_marked_baseline(who: str, source: str, load):
+    """A baseline of the repository. A file that is missing or does not parse stops the generation:
     a page marked from half a baseline would read as a page with fewer marks."""
-    rows, bad = fc.load_baseline(REPO)
+    rows, bad = load(REPO)
     if bad:
         print("%s: %s line %d: %s — the page is not generated from a baseline that does not parse"
-              % (who, fc.BASELINE, bad[0][0], bad[0][1]), file=sys.stderr)
+              % (who, source, bad[0][0], bad[0][1]), file=sys.stderr)
         sys.exit(2)
     return rows
 
 
-def build(files: dict[str, str], ledgers: list[str], baseline=None):
-    """`baseline`: check_free_constants.load_baseline's rows (None: nothing is marked)."""
+# ---------------------------------------------------------------- PREMISE MARK (DATA -- a reader's, O88)
+PREMISES = "scripts/open_premises.tsv"
+# class -> the suffix a marked name carries
+PREMISE_MARKS = {"open": "open-premise", "unproved": "unproved-premise"}
+CLOSER = {"(": ")", "{": "}", "[": "]", "⦃": "⦄"}
+
+
+class StalePremiseLine(Exception):
+    """A line of the premise list that no longer names the one statement its reader read."""
+
+
+def statement_hash(d) -> str:
+    """12 hex digits of sha256 over the statement as this parser reads it, white space folded, after the section
+    variables it uses (a moved `variable` moves the statement): those it names, through a dot too (`χ.LFunction`), and
+    those that the type of a used one names, to the end of the chain. An instance counts as used, with a name or without
+    one, when its type names a used variable: Lean takes it into the theorem then."""
+    def names(text): return {x for t in IDENT_RE.findall(text) for x in (t, t.split(".")[0])}
+    toks, used, more = names(d.stmt) | d.includes, [], True
+    while more:
+        now = [b for b in d.vars if any(n in toks for n in b[1]) or b[0] == "[" and toks & names(" ".join(IDENT_RE.findall(b[2])[1:]))]
+        more, used = len(now) > len(used), now
+        for b in used: toks |= names(b[2])
+    text = " ".join([b[0] + (" ".join(b[1]) + " : " if b[1] else "") + b[2] + CLOSER.get(b[0], b[0]) for b in used] + [d.stmt])
+    return hashlib.sha256(" ".join(text.split()).encode("utf-8")).hexdigest()[:12]
+
+
+def premise_rows(text: str):
+    """(key -> (class, statement hash, reason), [(line, what is wrong)]) of a premise list given as text."""
+    rows, bad = {}, []
+    for i, ln in enumerate(text.split("\n"), 1):
+        if not ln.strip() or ln.startswith("#"): continue
+        f = ln.split("\t")
+        if len(f) != 4 or not all(x.strip() for x in f): bad.append((i, "want 4 columns: path::name, class, statement hash, premise"))
+        elif f[1] not in PREMISE_MARKS: bad.append((i, "unknown class `%s`" % f[1]))
+        elif f[0] in rows: bad.append((i, "`%s` is listed twice" % f[0]))
+        else: rows[f[0]] = (f[1], f[2], f[3].strip())
+    return rows, bad
+
+
+def premise_marks(decls, rows):
+    """full name -> (class, reason). A key that names no declaration, or more than one, or whose statement is not the
+    one that was read, raises StalePremiseLine with every such line: a mark on a statement nobody read is worse than none."""
+    by_key = defaultdict(list)
+    for n, d in decls.items(): by_key["%s::%s" % (d.path, d.short)].append(n)
+    marked, stale = {}, []
+    for key in sorted(rows):
+        cls, h, why = rows[key]; ns = sorted(by_key.get(key, ()))
+        if len(ns) != 1: stale.append("%s names %s" % (key, " and ".join(ns) or "no declaration")); continue
+        now = statement_hash(decls[ns[0]])
+        if now != h: stale.append("%s: the statement moved (read at %s, now %s)" % (key, h, now)); continue
+        marked[ns[0]] = (cls, why)
+    if stale: raise StalePremiseLine("; ".join(stale))
+    return marked
+
+
+def load_premises(who: str = "results_catalogue"):
+    """The repository's premise list. Missing, or not parsing, it stops the generation."""
+    try:
+        with open(os.path.join(REPO, PREMISES), encoding="utf-8") as fh: rows, bad = premise_rows(fh.read())
+    except OSError as e:
+        rows, bad = {}, [(0, "cannot be read: %s" % e)]
+    if bad:
+        print("%s: %s line %d: %s — the page is not generated from a list that does not parse"
+              % (who, PREMISES, bad[0][0], bad[0][1]), file=sys.stderr)
+        sys.exit(2)
+    return rows
+
+
+def load_free_baseline(who: str = "results_catalogue"):
+    return load_marked_baseline(who, fc.BASELINE, fc.load_baseline)
+
+
+def load_rider_baseline(who: str = "results_catalogue"):
+    return load_marked_baseline(who, fr.BASELINE, parse_riders)
+
+
+def build(files: dict[str, str], ledgers: list[str], baseline=None, premises=None, riders=None):
+    """`baseline`, `riders`: the rows of the free-constant and the free-rider baseline; `premises`: premise_rows' (None: nothing
+    is marked)."""
     decls: dict = {}
     for p in sorted(files):
         index_file(p, files[p], decls, {})
     propdefs = build_propdefs(decls)
     free, free_unmatched = free_marks(decls, baseline or {})
+    prem = premise_marks(decls, premises or {})
+    rider, rider_unmatched = free_marks(decls, riders or {}, RIDER_MARKS, fr.BASELINE)
     audited = {}  # name -> (first ledger, line) ; plus ledgers list
     raw_count, per_ledger = 0, {}
     unresolved_ctx = {}
@@ -767,12 +911,12 @@ def build(files: dict[str, str], ledgers: list[str], baseline=None):
         a = audited[name]
         if not a["resolved"]:
             lp, ln = unresolved_ctx[name]
-            rows.append(dict(name=name, kind="unresolved", free=None, path=lp, line=ln, hyps=[], elsewhere=[],
+            rows.append(dict(name=name, kind="unresolved", free=None, premise=None, rider=None, path=lp, line=ln, hyps=[], elsewhere=[],
                              objects=objects_for(lp, "")))
             continue
         d = decls[name]
         kind, hyps = classify(d, propdefs)
-        rows.append(dict(name=name, kind=kind, free=free.get(name), path=d.path, line=d.line, hyps=hyps,
+        rows.append(dict(name=name, kind=kind, free=free.get(name), premise=prem.get(name), rider=rider.get(name), path=d.path, line=d.line, hyps=hyps,
                          elsewhere=named_elsewhere(d, propdefs) if kind == PLAIN else [],
                          objects=objects_for(d.path, d.stmt)))
     receipt = dict(ledgers=len(ledgers), with_commands=sum(1 for v in per_ledger.values() if v),
@@ -784,13 +928,30 @@ def build(files: dict[str, str], ledgers: list[str], baseline=None):
                    decls=len(decls), propdefs=len(propdefs),
                    free_lines=sum(1 for r in (baseline or {}).values() if r[1] in FREE_MARKS),
                    free_matched=len(free), free_unmatched=len(free_unmatched),
-                   free_audited=sum(1 for r in rows if r["free"]))
+                   free_audited=sum(1 for r in rows if r["free"]),
+                   premise_lines=len(premises or {}), premise_audited=sum(1 for r in rows if r["premise"]),
+                   shadows=shadowed(decls, propdefs),
+                   rider_lines=sum(1 for r in (riders or {}).values() if r[1] in RIDER_MARKS),
+                   rider_matched=len(rider), rider_unmatched=len(rider_unmatched),
+                   rider_audited=sum(1 for r in rows if r["rider"]))
     return rows, receipt
 
 
 def free_suffix(x) -> str:
-    """The suffix a marked row's name carries on the page (empty for an unmarked row)."""
-    return " %s%s" % (FREE_SEP, FREE_MARKS[x["free"]]) if x.get("free") else ""
+    """The suffixes a marked row's name carries on the page (empty for an unmarked row)."""
+    return "".join(" %s%s" % (FREE_SEP, marks[x[k]]) for k, marks in (("free", FREE_MARKS), ("rider", RIDER_MARKS))
+                   if x.get(k))
+
+
+def by_kind(marked) -> str:
+    """`no-hypothesis-found 3, conditional 1` for a list of rows, or `none`."""
+    return ", ".join("%s %d" % (k, sum(1 for x in marked if x["kind"] == k)) for k in KINDS
+                     if any(x["kind"] == k for x in marked)) or "none"
+
+
+def premise_suffix(x) -> str:
+    """The suffix of a row whose written-out premise a reader classed (empty for any other row)."""
+    return " %s%s" % (FREE_SEP, PREMISE_MARKS[x["premise"][0]]) if x.get("premise") else ""
 
 
 def md_escape(s: str) -> str:
@@ -821,9 +982,18 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
     L.append("Free-constant baseline (`%s`, O114): %d lines of a marked class (%s) · declarations matched: %d · lines "
              "matching no indexed declaration: %d · audited names carrying the mark below: %d (%s)."
              % (fc.BASELINE, r["free_lines"], ", ".join("`%s`" % c for c in FREE_MARKS), r["free_matched"],
-                r["free_unmatched"], len(marked),
-                ", ".join("%s %d" % (k, sum(1 for x in marked if x["kind"] == k)) for k in KINDS
-                          if any(x["kind"] == k for x in marked)) or "none"))
+                r["free_unmatched"], len(marked), by_kind(marked)))
+    L.append("")
+    ridden = [x for x in rows if x.get("rider")]
+    L.append("Free-rider baseline (`%s`, O114): %d lines of a marked class (%s) · declarations matched: %d · lines "
+             "matching no indexed declaration: %d · audited names carrying the mark below: %d (%s)."
+             % (fr.BASELINE, r["rider_lines"], ", ".join("`%s`" % c for c in RIDER_MARKS), r["rider_matched"],
+                r["rider_unmatched"], len(ridden), by_kind(ridden)))
+    L.append("")
+    withp = sorted((x for x in rows if x.get("premise")), key=lambda x: (list(PREMISE_MARKS).index(x["premise"][0]), x["path"], x["line"]))
+    L.append("Written-out premises (`%s`, O88): %d lines, read one by one · audited names carrying the mark below: %d (%s)."
+             % (PREMISES, r["premise_lines"], len(withp),
+                ", ".join("%s %d" % (c, sum(1 for x in withp if x["premise"][0] == c)) for c in PREMISE_MARKS)))
     L.append("")
     L.append("## KIND × OBJECT (counts; a name with several objects counts once in each object column)")
     L.append("")
@@ -842,7 +1012,8 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
              "is not assumed, or where the parser cannot tell; a section below lists them. "
              "A premise written out in full does not count either, and it can be the whole difficulty: "
              "`Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at "
-             "arbitrarily large `x`, an open problem. Read the statement. Earlier versions of "
+             "arbitrarily large `x`, an open problem. The names whose premise a reader found open or unproved are marked "
+             "and listed below; a name with no mark has not been cleared. Read the statement. Earlier versions of "
              "this page called this kind `unconditional`." % (PLAIN, len(named)))
     L.append("")
     L.append("**`conditional` does not mean open.** It says that a premise has a name. The premise can be a side condition that "
@@ -871,6 +1042,7 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
              "ascriptions, structures/classes all of whose fields look Prop-shaped, and untyped defs whose body is "
              "`∀`/`∃`/relational, except a `∀` whose codomain is headed by a type former (`Finset`, `Set`, `ℕ`, … on "
              "the script's `TYPE_FORMERS` list): that is a family of data, not a Prop.")
+    L.append(shadow_line(r["shadows"]))
     L.append("- **Mixed data+Prop bundles are DATA.** A corpus structure carrying both data and Prop fields "
              "(e.g. `ChowlaRegime`, `HBForms`, `TruncSieve`) is not Prop-valued, so a binder of that type does "
              "NOT make a result conditional — the constraints inside a regime bundle are invisible to this column.")
@@ -889,6 +1061,24 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
              % (FREE_SEP, FREE_MARKS["free"], fc.BASELINE,
                 ", ".join("`%s`: `%s%s`" % (c, FREE_SEP, s) for c, s in FREE_MARKS.items()),
                 ", ".join("`%s`" % c for c in fc.CLASSES if c not in FREE_MARKS)))
+    L.append("- **A `%s%s` suffix after a name is the same kind of mark, from `%s`** (%s). Class "
+             "`free`: a choice of the statement's own `∃` constants proves it, for example one that makes an antecedent "
+             "of its own false; the line above the name in that file cites the lemma that does so. Class `unread`: the "
+             "statement has a shape that can allow this, and no reader has read it; not a verdict. So `no-hypothesis-found` "
+             "says that no hypothesis bundle was found and does NOT say its bound has content. The mark is about the "
+             "STATEMENT: the theorem is true, and its proof may build a better constant than the statement exports. "
+             "`scripts/check_free_riders.py` reads the statements and refuses a line gone stale; the class `ordinary` "
+             "is not marked. DISPLAY ONLY, as above."
+             % (FREE_SEP, RIDER_MARKS["free"], fr.BASELINE,
+                ", ".join("`%s`: `%s%s`" % (c, FREE_SEP, s) for c, s in RIDER_MARKS.items())))
+    L.append("- **A `%s%s` or `%s%s` suffix is a READER's, from `%s`.** `open`: a premise written out in the statement is an "
+             "open problem for a general value of the parameters, or gives one. `unproved`: it is a theorem in the "
+             "literature, or true by a known argument, and no proof in this corpus supplies it. The list holds what a reader "
+             "found among the quantified premises on 2026-12-22, and it is not a proof that no other name belongs on it. "
+             "Each line carries a hash of the statement that was read: this script refuses to write the page when the "
+             "statement has moved. It cannot see that a premise was proved since: the pull request that proves one "
+             "deletes its line. Nor can it see that a definition moved which the statement names: the hash covers the name. DISPLAY ONLY: no KIND and no count changes."
+             % (FREE_SEP, PREMISE_MARKS["open"], FREE_SEP, PREMISE_MARKS["unproved"], PREMISES))
     L.append("- **The object map is a CHOICE**, reproduced verbatim below. `characters` includes multiplicative "
              "twists (`liouville`, `moebius`); symbol tags are plain substrings of the statement.")
     L.append("")
@@ -913,6 +1103,13 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
     for h, ns in sorted(hyp_count.items(), key=lambda kv: (-len(kv[1]), kv[0])):
         L.append("| `%s` | %d |" % (h, len(ns)))
     L.append("")
+    L.append("## Written-out premises that are open or unproved (%d)" % len(withp))
+    L.append("")
+    if withp:
+        L.append("| name | file:line | class | the premise |"); L.append("|---|---|---|---|")
+        for x in withp: L.append("| `%s` | %s:%d | %s | %s |" % (md_escape(x["name"]), x["path"], x["line"], x["premise"][0], md_escape(x["premise"][1])))
+    else: L.append("(none)")
+    L.append("")
     L.append("## `%s`, but a premise names a proposition somewhere (%d)" % (PLAIN, len(named)))
     L.append("")
     L.append("In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (`S.filter P`), or under `↔` or `∨`.")
@@ -935,7 +1132,7 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
         for x in ks:
             loc = "%s:%d" % (x["path"], x["line"])
             if k == "unresolved": loc = "(audited at) " + loc
-            row = "| `%s`%s | %s | %s |" % (md_escape(x["name"]), free_suffix(x), loc, ", ".join(x["objects"]))
+            row = "| `%s`%s%s | %s | %s |" % (md_escape(x["name"]), free_suffix(x), premise_suffix(x), loc, ", ".join(x["objects"]))
             if k == "conditional": row += " %s |" % ", ".join("`%s`" % h for h in x["hyps"])
             L.append(row)
         L.append("")
@@ -957,7 +1154,7 @@ def load_repo():
 
 def generate():
     files, ledgers, digest = load_repo()
-    rows, receipt = build(files, ledgers, load_free_baseline())
+    rows, receipt = build(files, ledgers, load_free_baseline(), load_premises(), load_rider_baseline())
     base = git("log", "-1", "--abbrev=8", "--format=%h", "--", "Salt") or "unknown"
     return render(rows, receipt, base, digest), rows, receipt
 
@@ -1008,6 +1205,10 @@ theorem cond_exists (h : ∃ n ∈ Finset.range 3, SWHyp n) : True := trivial
 theorem cond_exists_and (h : ∃ n : ℕ, n ≤ 5 ∧ ¬ SWHyp n) : True := trivial
 theorem cond_scope : 1 ≤ 2 → ∀ g : ℕ → ℕ, SWHyp (g 1) → True := fun _ _ _ => trivial
 theorem cond_named_binder : ∃ n : ℕ, ∀ h : SWHyp n, n ≤ 5 := ⟨0, fun _ => by omega⟩
+theorem cond_absline (t : ℝ) : ∃ C : ℝ, ∀ n : ℕ,
+    |t| ≤ C →
+    SWHyp n → True := sorry
+theorem iff_scope (n : ℕ) : n ∈ Good ↔ ∀ m : ℕ, m ≤ n → 1 ≤ m := Iff.rfl
 theorem supplies : ∃ n : ℕ, SWHyp n ∧ ∀ m : ℕ, m ≤ n → m ≤ 7 := sorry
 theorem supplies_binder : ∃ (n : ℕ) (_h : SWHyp n), n ≤ 7 := sorry
 theorem refutes : ∃ n : ℕ, n ≤ 5 ∧ (1 ≤ n → SWHyp n → False) := sorry
@@ -1019,6 +1220,19 @@ theorem free_c (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat
 theorem free_k (h : SWHyp 2) (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C := ⟨n, Nat.cast_nonneg n, le_rfl⟩
 theorem free_o (n : ℕ) : ∃ c : ℝ, 0 < c ∧ c * 0 ≤ (n : ℝ) := ⟨1, one_pos, by simp⟩
 theorem free_u (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ (n : ℝ) ≤ C + 1 := ⟨n, Nat.cast_nonneg n, by linarith⟩
+theorem prem_open (h : ∀ N : ℕ, ∃ x : ℕ,
+    N ≤ x ∧ x ≤ 3) : True := trivial
+theorem prem_unp (h : ∀ x : ℝ, x ≤ 1) : True := trivial
+theorem prem_bare (h : ∀ x : ℕ, x ≤ 7) : True := trivial
+section
+variable (m : ℕ) (unused : ℝ)
+theorem prem_var (h : ∀ x : ℕ, x ≤ m) : True := trivial
+end
+section
+variable {r : ℕ} [NeZero r] (chi : Fin r → ℕ) (tag : Nat.Prime 3) [Fact (r ≤ 9)] [hr : Fact (2 ≤ r)] [Fact r.Prime]
+include tag
+theorem prem_dot (h : ∀ x : ℕ, chi.toFun x ≤ 1) : True := trivial
+end
 end Salt.Fx
 ''',
     "Salt/Fx/All.lean": '''
@@ -1039,6 +1253,8 @@ import Salt.Fx.Main
 #audit_axioms Salt.Fx.cond_named_binder Salt.Fx.supplies Salt.Fx.refutes Salt.Fx.refutes_all Salt.Fx.antecedent
 #audit_axioms Salt.Fx.unseen_iff Salt.Fx.unseen_or Salt.Fx.supplies_binder
 #audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_o
+#audit_axioms Salt.Fx.cond_absline Salt.Fx.iff_scope
+#audit_axioms Salt.Fx.prem_open Salt.Fx.prem_unp Salt.Fx.prem_var Salt.Fx.prem_dot
 namespace Salt.Fx
 #print axioms cond_simple
 end Salt.Fx
@@ -1053,11 +1269,36 @@ end Salt.Fx
         "Salt/Fx/Main.lean::free_o\tlast\tpositivity",
         "Salt/Fx/Main.lean::free_u\tlast\tfree",
         "Salt/Fx/Gone.lean::free_gone\tlast\tfree")),
+    # O88's premise list for the fixture (taken out the same way). The hashes were computed outside this script
+    # (shasum -a 256 over the statement on one line); prem_bare is listed and not audited.
+    PREMISES: "".join(ln + "\n" for ln in (
+        "# fixture",
+        "Salt/Fx/Main.lean::prem_open\topen\t23a521a41036\tan | open one",
+        "Salt/Fx/Main.lean::prem_unp\tunproved\t7fc359afd6f4\tan unproved one",
+        "Salt/Fx/Main.lean::prem_var\topen\tf49899d5a7d9\tone over a section variable",
+        "Salt/Fx/Main.lean::prem_dot\topen\tcfa5799a49b2\tone over variables that it uses through a dot, a type, an instance and an include",
+        "Salt/Fx/Main.lean::free_c\topen\t4423df3c11b9\tbeside both other marks",
+        "Salt/Fx/Main.lean::prem_bare\topen\tba90185cf539\tnot audited")),
+    # and its free-rider baseline (the matcher reads path, name and class, so the shapes need not be the statements'):
+    # a `free` line on a name with no hypothesis found and on one the other baseline marks too, an `unread` line on a
+    # conditional one, a class that is not marked, and a line whose declaration is not in the corpus.
+    fr.BASELINE: "".join(ln + "\n" for ln in (
+        "# kernel: Salt/Fx/W.lean::uncond_plain_isFree",
+        "Salt/Fx/Main.lean::uncond_plain\trider\tfree",
+        "# kernel: Salt/Fx/W.lean::free_c_isFree",
+        "Salt/Fx/Main.lean::free_c\torder\tfree",
+        "Salt/Fx/Main.lean::cond_simple\trider\tunread",
+        "# read: the constant alone does not satisfy it",
+        "Salt/Fx/Main.lean::cond_neg\trider\tordinary",
+        "# kernel: Salt/Fx/W.lean::ride_gone_isFree",
+        "Salt/Fx/Gone.lean::ride_gone\trider\tfree")),
 }
 EXPECT = {
     "Salt.Fx.SWHyp": "statement-only", "Salt.Fx.PairHyp": "statement-only", "Salt.Fx.Bundle": "statement-only",
     "Salt.Fx.Data": "infrastructure", "Salt.Fx.weight": "infrastructure", "Salt.Fx.weight_eq": "infrastructure",
     "Salt.Fx.ident_rfl": "infrastructure",
+    # an unfolding whose right side has an arrow under its own `∀`
+    "Salt.Fx.iff_scope": "infrastructure",
     "Salt.Fx.cond_simple": "conditional", "Salt.Fx.cond_forall": "conditional",
     "Salt.Fx.cond_bundle": "conditional", "Salt.Fx.cond_premise": "conditional",
     "Salt.Fx.uncond_named": PLAIN, "Salt.Fx.uncond_plain": PLAIN,
@@ -1075,19 +1316,40 @@ EXPECT = {
     # a premise that the conclusion assumes below its top, and a hypothesis under `∀ᶠ` or `∃`
     "Salt.Fx.cond_inner": "conditional", "Salt.Fx.cond_eventually": "conditional", "Salt.Fx.cond_exists": "conditional",
     "Salt.Fx.cond_exists_and": "conditional", "Salt.Fx.cond_scope": "conditional", "Salt.Fx.cond_named_binder": "conditional",
+    # a premise written after a line that opens with an absolute value
+    "Salt.Fx.cond_absline": "conditional",
     # what is not assumed: a proposition that the conclusion supplies or refutes, and the antecedent of a premise
     "Salt.Fx.supplies": PLAIN, "Salt.Fx.supplies_binder": PLAIN, "Salt.Fx.refutes": PLAIN, "Salt.Fx.refutes_all": PLAIN, "Salt.Fx.antecedent": PLAIN,
     # a DISCLOSED LIMIT, pinned: a named hypothesis under `↔` or `∨` is not found
     "Salt.Fx.unseen_iff": PLAIN, "Salt.Fx.unseen_or": PLAIN,
+    # the premise mark changes no KIND: a premise written out names no hypothesis
+    "Salt.Fx.prem_open": PLAIN, "Salt.Fx.prem_unp": PLAIN, "Salt.Fx.prem_var": PLAIN, "Salt.Fx.prem_dot": PLAIN,
 }
 # the free-constant mark (O114): audited name -> baseline class, for the marked classes only
 EXPECT_FREE = {"Salt.Fx.free_c": "free", "Salt.Fx.free_k": "unread"}
+# the free-rider mark (O114): the same, from the other baseline
+EXPECT_RIDER = {"Salt.Fx.uncond_plain": "free", "Salt.Fx.free_c": "free", "Salt.Fx.cond_simple": "unread"}
 EXPECT_FREE_PAGE = [
-    "| `Salt.Fx.free_c` ·free-constant | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.free_c` ·free-constant ·free-rider ·open-premise | Salt/Fx/Main.lean:",      # a line of each list: all three marks
+    "| `Salt.Fx.uncond_plain` ·free-rider | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.cond_simple` ·free-rider-unread | Salt/Fx/Main.lean:",
+    "| `Salt.Fx.cond_neg` | Salt/Fx/Main.lean:",                   # the class `ordinary`: the bare name
+    "Free-rider baseline (`%s`, O114): 4 lines of a marked class (`free`, `unread`) · declarations matched: 3 · lines "
+    "matching no indexed declaration: 1 · audited names carrying the mark below: 3 (no-hypothesis-found 2, conditional 1)."
+    % fr.BASELINE,
     "| `Salt.Fx.free_k` ·free-constant-unread | Salt/Fx/Main.lean:",
     "| `Salt.Fx.free_o` | Salt/Fx/Main.lean:",                     # a class that is not marked: the bare name
     "4 lines of a marked class (`free`, `unread`) · declarations matched: 3 · lines matching no indexed declaration: 1 · "
     "audited names carrying the mark below: 2 (no-hypothesis-found 1, conditional 1).",
+]
+# the premise mark (O88): audited name -> class
+EXPECT_PREMISE = {"Salt.Fx.prem_open": "open", "Salt.Fx.prem_unp": "unproved", "Salt.Fx.prem_var": "open", "Salt.Fx.prem_dot": "open",
+                  "Salt.Fx.free_c": "open"}
+EXPECT_PREMISE_PAGE = [
+    "| `Salt.Fx.prem_open` ·open-premise | Salt/Fx/Main.lean:", "| `Salt.Fx.prem_unp` ·unproved-premise | Salt/Fx/Main.lean:",
+    "6 lines, read one by one · audited names carrying the mark below: 5 (open 4, unproved 1).",
+    "## Written-out premises that are open or unproved (5)", " | open | an \\| open one |", " | unproved | an unproved one |",
+    "| `Salt.Fx.uncond_named` | Salt/Fx/Main.lean:",               # a name that is not listed: bare
 ]
 EXPECT_HYPS = {"Salt.Fx.cond_simple": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_forall": ["Salt.Fx.SWHyp"],
                "Salt.Fx.cond_bundle": ["Salt.Fx.Bundle"], "Salt.Fx.cond_premise": ["Salt.Fx.PairHyp"],
@@ -1097,6 +1359,7 @@ EXPECT_HYPS = {"Salt.Fx.cond_simple": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_forall": 
                "Salt.Fx.cond_inner": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_eventually": ["Salt.Fx.SWHyp"],
                "Salt.Fx.cond_exists": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_exists_and": ["¬Salt.Fx.SWHyp"],
                "Salt.Fx.cond_scope": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_named_binder": ["Salt.Fx.SWHyp"],
+               "Salt.Fx.cond_absline": ["Salt.Fx.SWHyp"],
                "Salt.Fx.cond_rh": ["RiemannHypothesis"], "Salt.Fx.cond_notrh": ["¬RiemannHypothesis"]}
 
 # names with no hypothesis found whose premise names a proposition somewhere: the page's own list of them
@@ -1108,17 +1371,30 @@ EXPECT_ELSEWHERE_PAGE = ["In 3 of these names a premise names a proposition", "b
 def check_fixture(fx) -> list[str]:
     fx = dict(fx)
     base, bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    prem, pbad = premise_rows(fx.pop(PREMISES, ""))
+    ride, rbad = baseline_rows(fx.pop(fr.BASELINE, ""), fr.BASELINE, parse_riders)
     ledgers = sorted(p for p in fx if p.endswith("All.lean"))
-    rows, rc = build(fx, ledgers, base)
+    try:
+        rows, rc = build(fx, ledgers, base, prem, ride)
+    except StalePremiseLine as e:
+        return ["premise list: %s" % e]
     got = {r["name"]: r for r in rows}
-    errs = ["baseline line %d: %s" % b for b in bad]
+    errs = ["baseline line %d: %s" % b for b in bad + rbad] + ["premise line %d: %s" % b for b in pbad]
+    marks = {n: r["premise"][0] for n, r in got.items() if r["premise"]}
+    if marks != EXPECT_PREMISE: errs.append("premise marks %s" % sorted(marks.items()))
     named = sorted(n for n, r in got.items() if r["elsewhere"])
     if named != EXPECT_ELSEWHERE: errs.append("named elsewhere %s" % named)
+    rider = {n: r["rider"] for n, r in got.items() if r["rider"]}
+    if rider != EXPECT_RIDER: errs.append("rider marks %s" % sorted(rider.items()))
     free = {n: r["free"] for n, r in got.items() if r["free"]}
     if free != EXPECT_FREE: errs.append("free marks %s" % sorted(free.items()))
     page = render(rows, rc, "fixture", "fixture")
-    for want in EXPECT_FREE_PAGE + EXPECT_ELSEWHERE_PAGE:
+    for want in EXPECT_FREE_PAGE + EXPECT_PREMISE_PAGE + EXPECT_ELSEWHERE_PAGE:
         if want not in page: errs.append("the page lacks: %s" % want[:70])
+    # "the same kind of mark" is said of the bullet above it: the free-constant one, not the premise one
+    bl = [ln for ln in page.split("\n") if ln.startswith("- **A `") and " suffix" in ln[:90]]
+    if [("O114's baseline" in ln, "the same kind of mark" in ln, "a READER's" in ln) for ln in bl] != [(True, False, False), (False, True, False), (False, False, True)]:
+        errs.append("the bullets of the three marks are out of order: %s" % [ln[:60] for ln in bl])
     for n, k in EXPECT.items():
         if n not in got: errs.append("missing %s" % n); continue
         if got[n]["kind"] != k: errs.append("%s: kind %s, want %s" % (n, got[n]["kind"], k))
@@ -1126,14 +1402,111 @@ def check_fixture(fx) -> list[str]:
         if n in got and got[n]["hyps"] != hs: errs.append("%s: hyps %s, want %s" % (n, got[n]["hyps"], hs))
     extra = set(got) - set(EXPECT)
     if extra: errs.append("unexpected names %s" % sorted(extra))
-    if rc["parsed"] != 41 or rc["distinct"] != 40 or rc["repeats"] != 1:
+    if rc["parsed"] != 47 or rc["distinct"] != 46 or rc["repeats"] != 1:
         errs.append("receipt %s" % {k: rc[k] for k in ("parsed", "distinct", "repeats")})
     if got.get("Salt.Fx.cond_simple", {}).get("line") != 6: errs.append("cond_simple line %s" %
                                                                          got.get("Salt.Fx.cond_simple", {}).get("line"))
     return errs
 
 
+# where a statement ends: (source after the declaration's name, the last characters of the statement that must be kept)
+STATEMENT_ENDS = [
+    (" (x y : ℝ) (h : x ≤ y) :\n    |x| ≤ y := by simp", "|x| ≤ y "),                         # an absolute value opens the line
+    (" : a = b ∧\n    |x - y|\n      ≤ |x| + |y| := foo", "|x| + |y| "),                    # one that fills the line
+    (" : ℕ → ℕ\n  | 0 => 1\n  | n + 1 => 2\n", " : ℕ → ℕ\n  "),                              # match arms
+    (" : ∀ x : ℝ,\n    |x| = |x|\n  | _ => rfl\n", "|x| = |x|\n  "),                         # both
+    (" (α : Type)\n  | nil : T α\n  | cons : T α\n", " (α : Type)\n  "),                     # constructors
+    (" :\n    let k := 3\n    k ≤ 5 := by decide", "k ≤ 5 "),                                # the `:=` of a `let` is not the end
+    (" :\n    let k := 3; let m := k\n    m ≤ 5 := by decide", "m ≤ 5 "),
+    (" (d : ℕ) (hd : d ≠ 0) :\n    haveI : NeZero d := ⟨hd⟩\n    |x| ≤ d := by simp", "|x| ≤ d "),   # nor the one of a `letI` or a `haveI`
+    (" (outlet : ℕ) : outlet = letter := rfl", "outlet = letter "),                         # `let` inside a name is not one
+]
+
+
+# where a type is cut at its arrows: (type, its parts). `→` binds tighter than `↔`
+ARROW_PARTS = [
+    ("A → B → C", ["A", "B", "C"]),
+    ("A → B ↔ C", ["A → B ↔ C"]),                                                             # (A → B) ↔ C
+    ("A ↔ B → C", ["A ↔ B → C"]),                                                             # A ↔ (B → C)
+    ("∀ (n : ℕ), A n → B n ↔ C n", ["ℕ", "A n → B n ↔ C n"]),
+    ("A → ∀ n, B n ↔ C n", ["A", "B n ↔ C n"]),                                               # the ↔ is inside the ∀
+    ("(A ↔ B) → C", ["(A ↔ B)", "C"]),                                                        # the ↔ is inside the premise
+]
+
+
+def check_arrows(cut=None) -> list[str]:
+    cut = cut or arrow_parts
+    return ["%r is cut into %r, want %r" % (t, cut(t), want) for t, want in ARROW_PARTS if cut(t) != want]
+
+
+# declarations that bind a name of a corpus proposition: (source, the bound names that must be reported)
+SHADOWS = [
+    ("theorem s (SWHyp : ℕ → Prop) (h : SWHyp 3) : True := trivial", ["SWHyp"]),
+    ("theorem s : ∃ (n : ℕ) (SWHyp : ℕ → Prop), SWHyp n := sorry", ["SWHyp"]),
+    ("theorem s : ∃ n : ℕ, ∀ SWHyp : ℕ → Prop, SWHyp n → True := sorry", ["SWHyp"]),
+    ("theorem s (n : ℕ) (f : ℕ → ℕ) : ∃ g : ℕ → ℕ, g n = f n := sorry", []),
+    ("theorem s (h : ∀ n : ℕ, SWHyp n) : ∃ m, SWHyp m := sorry", []),                          # named, not bound
+    ("variable (SWHyp : ℕ → Prop)\ntheorem s (h : SWHyp 3) : True := trivial", ["SWHyp"]),
+    ("theorem s : ∃ f : ℕ → Prop, f = fun n ↦ SWHyp n := sorry", []),
+    ("theorem s : ∃ f : ℕ → Prop, f = fun SWHyp ↦ SWHyp = 3 := sorry", ["SWHyp"]),
+    ("theorem s : {SWHyp : ℕ → Prop | SWHyp 3}.Nonempty := sorry", ["SWHyp"]),
+    ("theorem s : {n : ℕ | SWHyp n}.Nonempty := sorry", []),
+    ("theorem s : Nonempty {SWHyp : ℕ → Prop // SWHyp 3} := sorry", ["SWHyp"]),
+    ("theorem s : (let SWHyp := fun n : ℕ => n = n; SWHyp 3) := sorry", ["SWHyp"]),
+    ("theorem s : ∑ SWHyp ∈ Finset.range 3, SWHyp = 3 := sorry", ["SWHyp"]),
+    ("theorem s : (Σ SWHyp : ℕ, Fin SWHyp) = PUnit := sorry", ["SWHyp"]),
+    ("theorem s : ∀ᶠ n in SWHyp 3, n = n := sorry", []),                                      # the filter is named, not bound
+]
+
+
+def check_shadows() -> list[str]:
+    out = []
+    for src, want in SHADOWS:
+        decls: dict = {}
+        index_file("Salt/Fx/Defs.lean", FIXTURE["Salt/Fx/Defs.lean"], decls, {})
+        index_file("Salt/Fx/S.lean", "namespace Salt.Fx\n%s\nend Salt.Fx\n" % src, decls, {})
+        got = [x for _, x in shadowed(decls, build_propdefs(decls))]
+        if got != want: out.append("%r: bound names %r, want %r" % (src[:40], got, want))
+    return out
+
+
+def premise_list_stops() -> list[str]:
+    """The real `load_premises` on a list that is missing, and on one that does not parse: it must leave with rc 2 and
+    name the list. A page made after either one would carry no marks, and would read as a page that needs none."""
+    global REPO
+    out, saved = [], REPO
+    for what, text in (("missing", None), ("does not parse", "Salt/A.lean::x\topen\n")):
+        scratch = tempfile.mkdtemp(prefix="catalogue-premises-")
+        try:
+            os.makedirs(os.path.join(scratch, os.path.dirname(PREMISES)))
+            if text is not None:
+                with open(os.path.join(scratch, PREMISES), "w", encoding="utf-8") as fh: fh.write(text)
+            REPO, err, code = scratch, io.StringIO(), "went on"
+            try:
+                with contextlib.redirect_stderr(err): load_premises()
+            except SystemExit as e: code = e.code
+            if code != 2 or PREMISES not in err.getvalue(): out.append("a premise list that %s: rc %s" % ("is " + what if text is None else what, code))
+        finally:
+            REPO = saved
+            shutil.rmtree(scratch, ignore_errors=True)
+    return out
+
+
+def check_ends() -> list[str]:
+    out = []
+    for src, tail in STATEMENT_ENDS:
+        got = src[:statement_end(src, 0)]
+        if not got.endswith(tail): out.append("statement %r ends in %r, want %r" % (src[:30], got[-24:], tail))
+    return out
+
+
 # one mutant per arm: each must make the fixture check FAIL (the arm is shown able to fail)
+# a type -> its head symbols (`heads`): no page of the corpus turns on these, so they are pinned here (row 689)
+HEADS_ARM = [
+    ("P a ∧ (Q b ∧ R c)", ["P", "Q", "R"]), ("∀ n, A n → P n ∧ Q n", ["P", "Q"]), ("a ≤ b", ["≤"]), ("¬ P a", ["Not"]),
+    ("∃ c, 0 < c ∧ P c", ["Exists"]), ("P a ∧ ∃ c, 0 < c ∧ Q c", ["P", "Exists"]), ("∀ n, A n → ∃ c, Q c ∧ R n c", ["Exists"]),
+    ("P a ∧ (∃ c, Q c) ∧ R b", ["P", "Exists", "R"]), ("P a ∨ ∃ c, c < 3", ["<"]), ("¬ ∃ c, c < 3", ["<"]),
+]
 MUTANTS = [
     ("statement-only arm: SWHyp's `: Prop` removed", "Salt/Fx/Defs.lean",
      "def SWHyp (q : ℕ) : Prop := ∀ a, a ≤ q", "def SWHyp (q : ℕ) : ℕ := q"),
@@ -1164,6 +1537,8 @@ MUTANTS = [
     ("∀ᶠ arm: cond_eventually's body made infix", "Salt/Fx/Main.lean", "∀ᶠ n in atTop, SWHyp n", "∀ᶠ n in atTop, n ≤ n"),
     ("∃ arm: cond_exists says its proposition in the antecedent", "Salt/Fx/Main.lean", "range 3, SWHyp n", "range 3, SWHyp n → n ≤ 5"),
     ("∃ and ¬: cond_exists_and loses its negation", "Salt/Fx/Main.lean", "n ≤ 5 ∧ ¬ SWHyp n", "n ≤ 5 ∧ SWHyp n"),
+    ("a premise after `|t| ≤ C`: made infix", "Salt/Fx/Main.lean", "|t| ≤ C →\n    SWHyp n → True", "|t| ≤ C →\n    1 ≤ n → True"),
+    ("infrastructure heuristic: iff_scope is an implication, not an unfolding", "Salt/Fx/Main.lean", "n ∈ Good ↔ ∀ m : ℕ, m ≤ n", "n ∈ Good → ∀ m : ℕ, m ≤ n"),
     ("scope: cond_scope's premise moves into the conclusion", "Salt/Fx/Main.lean", "SWHyp (g 1) → True", "True → SWHyp (g 1)"),
     ("a `∀ h : P` with no brackets: its type made infix", "Salt/Fx/Main.lean", "∀ h : SWHyp n, n ≤ 5", "∀ h : 1 ≤ n, n ≤ 5"),
     ("supplied: the proposition becomes a premise", "Salt/Fx/Main.lean", "SWHyp n ∧ ∀ m : ℕ, m ≤ n → m ≤ 7", "∀ m : ℕ, SWHyp n → m ≤ 7"),
@@ -1202,11 +1577,46 @@ MUTANTS = [
      "# fixture\n", "# fixture\nSalt/Fx/Main.lean::cond_simple\tlast\n"),
     ("FREE changes no KIND: the marked conditional name loses its binder", "Salt/Fx/Main.lean",
      "free_k (h : SWHyp 2) (n : ℕ)", "free_k (n : ℕ)"),
+    ("PREMISE mark: a listed line removed", PREMISES,
+     "Salt/Fx/Main.lean::prem_open\topen\t23a521a41036\tan | open one\n", ""),
+    ("PREMISE class: the `unproved` line made `open`", PREMISES, "prem_unp\tunproved", "prem_unp\topen"),
+    ("PREMISE class: a class that is not one", PREMISES, "prem_unp\tunproved", "prem_unp\tproved"),
+    ("PREMISE list: a line with three columns", PREMISES, "# fixture\n", "# fixture\nSalt/Fx/Main.lean::cond_simple\topen\tba90185cf539\n"),
+    ("PREMISE list: a key listed twice", PREMISES, "# fixture\n", "# fixture\nSalt/Fx/Main.lean::prem_bare\topen\tba90185cf539\tagain\n"),
+    ("PREMISE receipt: the line that is not audited removed", PREMISES,
+     "Salt/Fx/Main.lean::prem_bare\topen\tba90185cf539\tnot audited\n", ""),
+    ("PREMISE stale: the statement moved", "Salt/Fx/Main.lean", "N ≤ x ∧ x ≤ 3", "N ≤ x ∧ x ≤ 4"),
+    ("PREMISE stale: a listed statement that is not audited moved", "Salt/Fx/Main.lean", "x ≤ 7", "x ≤ 8"),
+    ("PREMISE stale: the section variable it uses moved", "Salt/Fx/Main.lean", "variable (m : ℕ)", "variable (m : ℤ)"),
+    ("PREMISE stale: the variable it uses through a dot moved", "Salt/Fx/Main.lean", "(chi : Fin r → ℕ)", "(chi : Fin r → ℤ)"),
+    ("PREMISE stale: a variable that only another one's type uses", "Salt/Fx/Main.lean", "variable {r : ℕ}", "variable {r : ℤ}"),
+    ("PREMISE stale: an instance over that variable", "Salt/Fx/Main.lean", "[NeZero r]", "[NeOne r]"),
+    ("PREMISE stale: an instance that names it through a dot", "Salt/Fx/Main.lean", "[Fact r.Prime]", "[Fact r.Even]"),
+    ("PREMISE stale: a NAMED instance over that variable", "Salt/Fx/Main.lean", "[hr : Fact (2 ≤ r)]", "[hr : Fact (3 ≤ r)]"),
+    ("PREMISE stale: an included variable that nothing names", "Salt/Fx/Main.lean", "(tag : Nat.Prime 3)", "(tag : Nat.Prime 5)"),
+    ("PREMISE list: a blank column, on a line that is right otherwise", PREMISES, "ba90185cf539\tnot audited\n", "ba90185cf539\t \n"),
+    ("PREMISE stale: the declaration renamed", "Salt/Fx/Main.lean", "theorem prem_bare", "theorem prem_bald"),
+    ("PREMISE stale: a second declaration of the listed name", "Salt/Fx/Main.lean", "end Salt.Fx\n",
+     "end Salt.Fx\nnamespace Salt.Fy\ntheorem prem_unp (h : ∀ x : ℝ, x ≤ 1) : True := trivial\nend Salt.Fy\n"),
+    ("RIDER mark: a marked line removed from the baseline", fr.BASELINE,
+     "# kernel: Salt/Fx/W.lean::uncond_plain_isFree\nSalt/Fx/Main.lean::uncond_plain\trider\tfree\n", ""),
+    ("RIDER classes: the `ordinary` line made `unread`", fr.BASELINE, "cond_neg\trider\tordinary",
+     "cond_neg\trider\tunread"),
+    ("RIDER suffix by class: the `unread` line made `ordinary`", fr.BASELINE,
+     "Salt/Fx/Main.lean::cond_simple\trider\tunread", "# read: x\nSalt/Fx/Main.lean::cond_simple\trider\tordinary"),
+    ("RIDER both marks: free_c's line leaves the FREE baseline only", fc.BASELINE,
+     "Salt/Fx/Main.lean::free_c\tlast\tfree\n", ""),
+    ("RIDER both marks: free_c's line leaves the RIDER baseline only", fr.BASELINE,
+     "# kernel: Salt/Fx/W.lean::free_c_isFree\nSalt/Fx/Main.lean::free_c\torder\tfree\n", ""),
+    ("RIDER receipt: the line with no declaration removed", fr.BASELINE,
+     "# kernel: Salt/Fx/W.lean::ride_gone_isFree\nSalt/Fx/Gone.lean::ride_gone\trider\tfree\n", ""),
+    ("RIDER baseline: a `free` line without its comment (no mark changes)", fr.BASELINE,
+     "# kernel: Salt/Fx/W.lean::uncond_plain_isFree\n", ""),
 ]
 
 
 def self_test() -> int:
-    errs = check_fixture(dict(FIXTURE))
+    errs = check_fixture(dict(FIXTURE)) + check_ends() + check_arrows() + check_shadows() + premise_list_stops()
     if errs:
         print("SELF-TEST FAIL (clean fixture):"); [print("  " + e) for e in errs]; return 1
     print("clean fixture: %d names, every KIND arm landed as expected" % len(EXPECT))
@@ -1222,7 +1632,8 @@ def self_test() -> int:
     # the twin arm: a marked key whose short name is declared twice in its file (two namespaces) refuses the build
     fx = dict(FIXTURE)
     fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_c : True := trivial\nend Salt.Fy\n"
-    base, _bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); fx.pop(PREMISES)
+    del fx[fr.BASELINE]
     try:
         build(fx, sorted(q for q in fx if q.endswith("All.lean")), base)
         twin = "NOT REFUSED"
@@ -1234,7 +1645,8 @@ def self_test() -> int:
     # so only this arm reaches that class (kent's read of #946: a refusal kept to `free` survived every other arm)
     fx = dict(FIXTURE)
     fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_k : True := trivial\nend Salt.Fy\n"
-    base, _bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); fx.pop(PREMISES)
+    del fx[fr.BASELINE]
     try:
         build(fx, sorted(q for q in fx if q.endswith("All.lean")), base)
         twin = "NOT REFUSED"
@@ -1244,6 +1656,8 @@ def self_test() -> int:
     print("twin arm, the `unread` class: %s" % ("ok" if utwin_ok else "FAIL (%s)" % twin))
     main_ok, why = main_refuses_twin(main, sys.modules[__name__], "results_catalogue")
     print("main arm (--check on a twin): %s" % ("ok" if main_ok else "FAIL (%s)" % why))
+    ride_ok, why = main_refuses_twin(main, sys.modules[__name__], "results_catalogue", fr.BASELINE)
+    print("main arm (--check on a twin of a rider line): %s" % ("ok" if ride_ok else "FAIL (%s)" % why))
     # an UNMARKED class may name two declarations: nothing is marked from it, so nothing is refused
     fx = dict(FIXTURE)
     fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_o : True := trivial\nend Salt.Fy\n"
@@ -1255,6 +1669,13 @@ def self_test() -> int:
     # the short sha has ONE length whatever git would pick (git picks it from the object count: 8 below 65,536, 9 from there)
     sha_ok, why = short_sha_is_pinned()
     print("short-sha arm: %s" % ("ok" if sha_ok else "FAIL (%s)" % why))
+    # the premise list: what must NOT make a line stale (a re-flowed statement, a moved section variable it does not use)
+    fx = dict(FIXTURE)
+    fx["Salt/Fx/Main.lean"] = fx["Salt/Fx/Main.lean"].replace("∃ x : ℕ,\n    N ≤ x", "∃ x : ℕ, N ≤ x").replace("(unused : ℝ)", "(unused : ℕ)")
+    flow_errs = check_fixture(fx) if fx != FIXTURE else ["the fixture did not change"]
+    print("premise arm, a re-flowed statement is the same statement: %s" % ("ok" if not flow_errs else "FAIL (%s)" % flow_errs[0]))
+    stale_ok, why = main_refuses_stale_premise()
+    print("main arm (--check on a moved premise): %s" % ("ok" if stale_ok else "FAIL (%s)" % why))
     # object arm
     oerrs = []
     if objects_for("Salt/Entropy/X.lean", "") != ["entropy"]: oerrs.append("path entropy")
@@ -1262,8 +1683,12 @@ def self_test() -> int:
     if objects_for("Salt/Fx/X.lean", "x ≤ y") != ["other"]: oerrs.append("fallback other")
     if "zeros" in objects_for("Salt/Fx/X.lean", "x ≤ y"): oerrs.append("object mutant: zeros from nothing")
     print("object arm: %s" % ("ok" if not oerrs else oerrs))
+    # head arm: the head of a type is read in its own scope, and what stands under an `∃` is no head
+    herrs = ["heads(%s) = %s, want %s" % (t, heads(t), w) for t, w in HEADS_ARM if heads(t) != w]
+    print("head arm: %s" % ("ok (%d types)" % len(HEADS_ARM) if not herrs else "FAIL (%s)" % "; ".join(herrs)))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
-    return 0 if killed == len(MUTANTS) and not oerrs and twin_ok and untwin_ok and utwin_ok and main_ok and sha_ok else 1
+    return 0 if killed == len(MUTANTS) and not oerrs and twin_ok and untwin_ok and utwin_ok and main_ok \
+        and sha_ok and not flow_errs and stale_ok and ride_ok and not herrs else 1
 
 
 def short_sha_is_pinned():
@@ -1282,19 +1707,22 @@ def short_sha_is_pinned():
     return len(got) == 8, "the short sha has %d digits, want 8" % len(got)
 
 
-def main_refuses_twin(main_fn, mod, who: str):
+def main_refuses_twin(main_fn, mod, who: str, source=fc.BASELINE):
     """The generator's OWN `main(["--check"])` on the fixture with a twin of a marked key: (ok, why). `mod` is the
-    module whose `load_repo` and `load_free_baseline` that generator's `generate` calls; both are stubbed to the
-    fixture for the call and restored after it. `--check` writes nothing, so a mutant here cannot touch the tree.
+    module whose `load_repo`, `load_free_baseline`, `load_premises` and `load_rider_baseline` that generator's `generate` calls;
+    all are stubbed for the call and restored after it, the baseline named by `source` to the fixture's, the others to none. `--check` writes nothing, so a mutant here cannot touch the tree.
     ok = rc 2 and the refusal names the key: a `main` that lets the exception out, or a refusal that returns 0,
     fails this arm (both survived every command CI ran before it)."""
     fx = dict(FIXTURE)
     fx["Salt/Fx/Main.lean"] += "namespace Salt.Fy\ntheorem free_c : True := trivial\nend Salt.Fy\n"
-    base, _bad = baseline_rows(fx.pop(fc.BASELINE, ""))
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); fx.pop(PREMISES)
+    ride, _bad = baseline_rows(fx.pop(fr.BASELINE, ""), fr.BASELINE, parse_riders)
     ledgers = sorted(q for q in fx if q.endswith("All.lean"))
-    saved = mod.load_repo, mod.load_free_baseline
+    saved = mod.load_repo, mod.load_free_baseline, mod.load_premises, mod.load_rider_baseline
     mod.load_repo = lambda: (dict(fx), list(ledgers), "fixture")
-    mod.load_free_baseline = lambda *a, **k: base
+    mod.load_free_baseline = lambda *a, **k: base if source == fc.BASELINE else {}
+    mod.load_premises = lambda *a, **k: {}
+    mod.load_rider_baseline = lambda *a, **k: ride if source == fr.BASELINE else {}
     err = io.StringIO()
     try:
         with contextlib.redirect_stderr(err):
@@ -1302,16 +1730,39 @@ def main_refuses_twin(main_fn, mod, who: str):
     except AmbiguousBaselineKey as e:
         return False, "the exception left main: %s" % e
     finally:
-        mod.load_repo, mod.load_free_baseline = saved
+        mod.load_repo, mod.load_free_baseline, mod.load_premises, mod.load_rider_baseline = saved
     if code != 2: return False, "rc %s, want 2" % code
-    if "%s: " % who not in err.getvalue() or "Salt/Fx/Main.lean::free_c" not in err.getvalue():
-        return False, "the refusal does not name %s and the key: %r" % (who, err.getvalue()[:120])
+    if "%s: %s: " % (who, source) not in err.getvalue() or "Salt/Fx/Main.lean::free_c" not in err.getvalue():
+        return False, "the refusal does not name %s, %s and the key: %r" % (who, source, err.getvalue()[:120])
+    return True, ""
+
+
+def main_refuses_stale_premise():
+    """This generator's OWN `main(["--check"])` on the fixture with one listed statement moved: (ok, why). rc 2, and the
+    refusal names the list and the key. The loaders are stubbed as in main_refuses_twin, and restored."""
+    global load_repo, load_free_baseline, load_premises, load_rider_baseline
+    fx = dict(FIXTURE)
+    fx["Salt/Fx/Main.lean"] = fx["Salt/Fx/Main.lean"].replace("x ≤ 7", "x ≤ 8")
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); prem, _pbad = premise_rows(fx.pop(PREMISES)); del fx[fr.BASELINE]
+    saved = load_repo, load_free_baseline, load_premises, load_rider_baseline
+    load_repo = lambda: (dict(fx), sorted(q for q in fx if q.endswith("All.lean")), "fixture")
+    load_free_baseline, load_premises, load_rider_baseline = (lambda *a, **k: base), (lambda *a, **k: prem), (lambda *a, **k: {})
+    err = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(err): code = main(["--check"])
+    except StalePremiseLine as e:
+        return False, "the exception left main: %s" % e
+    finally:
+        load_repo, load_free_baseline, load_premises, load_rider_baseline = saved
+    if code != 2: return False, "rc %s, want 2" % code
+    if PREMISES not in err.getvalue() or "Salt/Fx/Main.lean::prem_bare" not in err.getvalue():
+        return False, "the refusal does not name the list and the key: %r" % err.getvalue()[:120]
     return True, ""
 
 
 def refuse_ambiguous(who: str, e) -> int:
     print("%s: %s: a line of a marked class names more than one declaration (%s) — the page is not generated: "
-          "the key `path::name` cannot tell them apart" % (who, fc.BASELINE, e), file=sys.stderr)
+          "the key `path::name` cannot tell them apart" % (who, e.source, e), file=sys.stderr)
     return 2
 
 
@@ -1321,6 +1772,10 @@ def main(argv):
         page, rows, rc = generate()
     except AmbiguousBaselineKey as e:
         return refuse_ambiguous("results_catalogue", e)
+    except StalePremiseLine as e:
+        print("results_catalogue: %s: %s — the page is not generated: read the statement again, then re-key the line or "
+              "delete it" % (PREMISES, e), file=sys.stderr)
+        return 2
     if "--check" in argv:
         try:
             cur = open(os.path.join(REPO, PAGE), encoding="utf-8").read()

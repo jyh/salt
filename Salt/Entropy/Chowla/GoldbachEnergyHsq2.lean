@@ -212,8 +212,8 @@ private lemma prod_L2_le_exp {P : Finset ℕ} (hP : ∀ p ∈ P, 3 ≤ p) :
 
 /-- **GB-14b — the doubled Euler-product majorant.**  The double sum over odd
 squarefree `d₁, d₂ ≤ X` of `hFac2 d₁ · hFac2 d₂ / lcm(d₁,d₂)` is bounded by an
-absolute constant `K = exp(24·ζ(2))`, uniformly in `X`.  This is the re-frozen
-`hsq` long pole: the squared-main-term Fubini of the binary-Goldbach upper sieve
+absolute constant `K > 0` (the proof takes `K = exp(24·ζ(2))`), uniformly in `X`.  This is the
+re-frozen `hsq` long pole: the squared-main-term Fubini of the binary-Goldbach upper sieve
 (at the GB-6 coprime-restriction weight) converges. -/
 theorem hFac2_lcm_sum_le :
     ∃ K : ℝ, 0 < K ∧ ∀ (X : ℕ),
@@ -322,8 +322,8 @@ lemma sTrunc2_eq_sTruncW (n : ℕ) : sTrunc2 n = sTruncW hFac2 n := rfl
 
 /-- **The `hsq` keystone at `h = hFac2`** (the GB-6 re-frozen weight).  Discharges
 the `hsq` hypothesis of `W3_AE_d_of_sieve` at the re-frozen GB-0 `rbound`
-(`if Even n then C₁·(ε²H/log²H)·sTrunc2 n else 0`), via `hFac2_lcm_sum_le`
-(`K = exp(24·ζ(2))`).  `C = 2·exp(24·ζ(2))·C₁²·ε⁶`, `H₀ = 2`.  This makes the
+(`if Even n then C₁·(ε²H/log²H)·sTrunc2 n else 0`), via `hFac2_lcm_sum_le`:
+there are `C > 0`, `H₀ ≥ 2` (the proof takes `C = 2·exp(24·ζ(2))·C₁²·ε⁶`, `H₀ = 2`).  This makes the
 re-frozen `hsq` residual REAL. -/
 theorem hsq_holds2 (eps : ℚ) (heps : 0 < eps) (C₁ : ℝ) (hC₁ : 0 < C₁) :
     ∃ C : ℝ, 0 < C ∧ ∃ H₀ : ℕ, 2 ≤ H₀ ∧ ∀ H : ℕ, H₀ ≤ H →

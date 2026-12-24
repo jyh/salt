@@ -348,7 +348,7 @@ lemma window_row_eq {Xd H : ℝ} (hXd : 0 < Xd) (hH : 0 < H) :
 `(5/2)e²·a2Level1 M + (2e+2)/Xd + 16·log₂(2Xd)·(1/P₁ + 1/P₂)`. The two rows `j = 1, 2` of the
 Lemma-12 sum are unfolded (`calH` at `H₁` and `4H₁`, `window_row_eq`) and `1/H1door M` is read
 as `a2Level1 M` (`one_div_H1door_eq_a2Level1`), with `H1door_two` for `0 < H₁`. Read once in
-this file; no consumer outside it. -/
+this file, and outside it. -/
 theorem a2RowsSum_door_decomp {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd) :
     a2RowsSum M Xd
       = 5 / 2 * Real.exp 1 ^ 2 * a2Level1 M
@@ -807,13 +807,6 @@ all fire `M4ArithPage.m4_chiSummedFreeRowBig_of_doorGradeGated` and `m4_arith_he
 landed, so the three twins are the mechanical rewire — landed in `§GK.1–2` below, no numeral
 in question.  ⚠ Their statements bind an inner `K : ℝ` (`DoorArithFrame`'s constant); the
 lever's binder is therefore threaded past that shadow as `Klev`. -/
-
-/-- `log_calP_door_one` (:307), at the lever.  Same numeral: `𝒫₁ = 2^{Adoor M}` is LEVEL 1. -/
-lemma log_calP_door_one_gk (K M : ℕ) :
-    Real.log ((calP (Adoor M) (s13GK K M) 1 : ℕ) : ℝ) = (Adoor M : ℝ) * Real.log 2 := by
-  rw [calP, calE_gk_one]
-  push_cast
-  rw [Real.log_pow]
 
 /-- `calP_door_one_le_two` (:314), at the lever.  `e₂ = 4·A·G ≥ A = e₁` needs `0 < G`, which
 `GLever.s13GK_pos` supplies. -/

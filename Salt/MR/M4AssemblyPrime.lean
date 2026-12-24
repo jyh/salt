@@ -112,7 +112,7 @@ theorem pool_nonneg (h : DoorFuseFrame_pool' M Xd j Cs Ccc ε π₀) : 0 ≤ π�
   have := h.band_pool
   linarith
 
-/-- **THE FIDELITY DIRECTION** (`toPool_of_le`): a primed frame is implied by the landed
+/-- **THE FIDELITY DIRECTION** (`of_pool`): a primed frame is implied by the landed
 pooled frame at `2 ≤ X_d` — `a2RowsSum' ≤ a2RowsSum` makes `gRows` weaker, and the nine other
 fields are shared.  ⚠ ONLY this direction exists: a `DoorFuseFrame_pool` cannot be built from
 a `DoorFuseFrame_pool'`. -/

@@ -1319,39 +1319,23 @@ theorem integral_jutilaIntegrand_shift [NeZero q] {χ : DirichletCharacter ℂ q
 
 /-! ## (v) The two integrals on the shifted line, and the bound at a zero -/
 
-/-- `∫_ℝ (m² + t²)⁻¹ dt = π/m` for `0 < m` (`hm`): the substitution `t = m·u` against
-`∫ (1 + u²)⁻¹ = π` (`integral_univ_inv_one_add_sq`). -/
-theorem integral_inv_sq_add_sq {m : ℝ} (hm : 0 < m) :
-    ∫ t : ℝ, (m ^ 2 + t ^ 2)⁻¹ = Real.pi / m := by
-  have hm0 : m ≠ 0 := hm.ne'
-  have hfun : (fun t : ℝ => (m ^ 2 + t ^ 2)⁻¹)
-      = fun t : ℝ => (m ^ 2)⁻¹ * (1 + (m⁻¹ * t) ^ 2)⁻¹ := by
-    funext t
-    have hS : (m ^ 2 + t ^ 2) ≠ 0 :=
-      (add_pos_of_pos_of_nonneg (pow_pos hm 2) (sq_nonneg t)).ne'
-    field_simp
-  rw [hfun, MeasureTheory.integral_const_mul,
-    MeasureTheory.Measure.integral_comp_mul_left (fun u : ℝ => (1 + u ^ 2)⁻¹) m⁻¹,
-    integral_univ_inv_one_add_sq, inv_inv, smul_eq_mul, abs_of_pos hm]
-  field_simp
-
 /-- `∫_ℝ (m² + t²)^{−3/2} dt ≤ π/m²` for `0 < m` (`hm`): `rpow_three_half_dom` under the
-integral (`MeasureTheory.integral_mono`) and `integral_inv_sq_add_sq`. -/
+integral (`MeasureTheory.integral_mono`) and `integral_inv_sq_add`. -/
 theorem integral_inv_sq_add_sq_rpow_le {m : ℝ} (hm : 0 < m) :
     ∫ t : ℝ, ((m ^ 2 + t ^ 2) ^ (3 / 2 : ℝ))⁻¹ ≤ Real.pi / m ^ 2 := by
   have hmono := MeasureTheory.integral_mono (integrable_inv_sq_add_sq_rpow hm)
     ((integrable_inv_c_sq_add_sq hm).const_mul m⁻¹) (fun t => rpow_three_half_dom hm t)
-  rw [MeasureTheory.integral_const_mul, integral_inv_sq_add_sq hm] at hmono
+  rw [MeasureTheory.integral_const_mul, integral_inv_sq_add hm] at hmono
   refine hmono.trans (le_of_eq ?_)
   field_simp
 
 /-- `∫_ℝ |t|(m² + t²)^{−3/2} dt ≤ π/m` for `0 < m` (`hm`): `abs_mul_rpow_three_half_dom` under
-the integral and `integral_inv_sq_add_sq`. -/
+the integral and `integral_inv_sq_add`. -/
 theorem integral_abs_mul_inv_sq_add_sq_rpow_le {m : ℝ} (hm : 0 < m) :
     ∫ t : ℝ, |t| * ((m ^ 2 + t ^ 2) ^ (3 / 2 : ℝ))⁻¹ ≤ Real.pi / m := by
   have hmono := MeasureTheory.integral_mono (integrable_abs_mul_inv_sq_add_sq_rpow hm)
     (integrable_inv_c_sq_add_sq hm) (fun t => abs_mul_rpow_three_half_dom hm t)
-  rw [integral_inv_sq_add_sq hm] at hmono
+  rw [integral_inv_sq_add hm] at hmono
   exact hmono
 
 /-- **The full sum at a zero is small.** At a zero `ρ` (`h0`) with `119/120 ≤ Re ρ < 1` (`hβ`,

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 -/
 import Salt.HB.L2cER
+import Salt.HB.L2cELT2
 
 /-!
 # HB-L2c — the `E_R` T3′ family budget (node HB-L2c-M-T3, the mirror campaign)
@@ -56,8 +57,7 @@ variable {q : ℕ}
     `Zz`-sift (their base prime is inside the sieve) and are owned by the junk row
     `ER_wJunk_bound`, not the `J2` budget.  Family-prefixed local predicate (the
     single-writer law extends to names; W3 reconciles via iff-lemmas). -/
-def ERT3'JunkBlock (z w : ℕ) : Prop :=
-  ∃ p e : ℕ, p.Prime ∧ p ≤ Zz z ∧ 2 ≤ e ∧ w = p ^ e ∧ (z : ℝ) ^ ((1 : ℝ) / 4) < (w : ℝ)
+abbrev ERT3'JunkBlock (z w : ℕ) : Prop := T2JunkBlock z w
 
 /-- **The `E_R` T3′ family predicate** (freeze §S4, roles swapped; L2cER §5 NOTES):
     `n` prime, the shifted partner `n+2` single-block with prime all-plus part
@@ -117,35 +117,6 @@ lemma ERT3'_log_Zz_le {z : ℕ} (hz100 : 100 ^ 16 ≤ z) : Real.log (Zz z) ≤ R
   have hlt := ERT3'_Zz_lt_z hz100
   exact Real.log_le_log (by exact_mod_cast (by omega : 0 < Zz z))
     (by exact_mod_cast hlt.le)
-
-/-- **The floor-log lower bound** `log Zz ≥ (log z)/32`: from `z^{1/16} < 2·Zz` and
-    `log 2 ≤ (log z)/32` (as `z ≥ 2^32`). -/
-lemma ERT3'_log_Zz_ge {z : ℕ} (hz100 : 100 ^ 16 ≤ z) :
-    Real.log z / 32 ≤ Real.log (Zz z) := by
-  have hZ100 : 100 ≤ Zz z := Zz_ge_100 hz100
-  have hz0R : (0 : ℝ) < z := by
-    have h1 : 1 ≤ z := le_trans (by norm_num) hz100
-    exact_mod_cast (by omega : 0 < z)
-  have hZzR : (1 : ℝ) ≤ (Zz z : ℝ) := by exact_mod_cast (by omega : 1 ≤ Zz z)
-  have hfl : (z : ℝ) ^ ((1 : ℝ) / 16) < 2 * (Zz z : ℝ) := by
-    have h1 : (z : ℝ) ^ ((1 : ℝ) / 16) < (Zz z : ℝ) + 1 := by
-      rw [Zz]; exact Nat.lt_floor_add_one _
-    linarith
-  have hlog1 : 1 / 16 * Real.log z ≤ Real.log (2 * (Zz z : ℝ)) := by
-    rw [← Real.log_rpow hz0R]
-    exact Real.log_le_log (Real.rpow_pos_of_pos hz0R _) hfl.le
-  have hlog2 : Real.log (2 * (Zz z : ℝ)) = Real.log 2 + Real.log (Zz z) :=
-    Real.log_mul (by norm_num) (by linarith)
-  have h232 : (2 : ℝ) ^ (32 : ℕ) ≤ (z : ℝ) := by
-    have hn : (2 : ℕ) ^ 32 ≤ z := le_trans (by norm_num) hz100
-    exact_mod_cast hn
-  have hlog3 : Real.log 2 ≤ Real.log z / 32 := by
-    have h := Real.log_le_log (by positivity) h232
-    rw [Real.log_pow] at h
-    push_cast at h
-    linarith
-  rw [hlog2] at hlog1
-  linarith
 
 /-- **The legality scale bound** `(log z)² ≤ 8·z^{1/2}` at `z ≥ 100^16` (via
     `log z ≤ 8·z^{1/8}` and `8 ≤ z^{1/4}`). -/
@@ -507,7 +478,7 @@ theorem ER_T3'_bound (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : �
       (mul_nonneg hE0.le (sq_nonneg (Lwin x))))
   -- Step 3: the floor-log conversion `(log Zz)² ≥ (log z)²/1024`
   have hLZsq : Real.log z ^ 2 / 1024 ≤ Real.log (Zz z) ^ 2 := by
-    have h := pow_le_pow_left₀ (by positivity) (ERT3'_log_Zz_ge hz100) 2
+    have h := pow_le_pow_left₀ (by positivity) (log_Zz_ge hz100) 2
     calc Real.log z ^ 2 / 1024 = (Real.log z / 32) ^ 2 := by ring
       _ ≤ Real.log (Zz z) ^ 2 := h
   have hA : 512 * (x : ℝ) / Real.log (Zz z) ^ 2 ≤ 524288 * (x : ℝ) / Real.log z ^ 2 := by

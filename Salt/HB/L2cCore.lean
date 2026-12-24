@@ -437,15 +437,4 @@ lemma chebyshev_chi_count (χ : DirichletCharacter ℂ q) {a b N : ℕ} (ha : 1 
           rw [Finset.mem_filter] at hp
           exact div_nonneg (Real.log_nonneg (by exact_mod_cast hp.2.1.one_le)) (by positivity)
 
-/-- Re-export: Mertens' first theorem (von Mangoldt form). -/
-lemma mertens_vonMangoldt_div_le {N : ℕ} (hN : 1 ≤ N) :
-    ∑ d ∈ Finset.Ioc 0 N, Λ d / d ≤ Real.log N + (Real.log 4 + 4) :=
-  Salt.Maynard.sum_vonMangoldt_div_le hN
-
-/-- Re-export: Mertens' first theorem (prime form). -/
-lemma mertens_log_div_prime_le {N : ℕ} (hN : 1 ≤ N) :
-    ∑ p ∈ (Finset.range (N + 1)).filter Nat.Prime, Real.log p / p
-      ≤ Real.log N + (Real.log 4 + 4) :=
-  Salt.Maynard.sum_log_div_prime_le hN
-
 end Salt.HB

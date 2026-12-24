@@ -17,7 +17,7 @@ the missing y-uniform strengthening `LambdaLevelU θ` (the summed von Mangoldt
 sequence discrepancy at *every* prefix `y ≤ x`, over the fixed x-scaled modulus
 range).  This file discharges the bridge from that supply:
 
-`piLevel_of_lambdaLevelU : LambdaLevelU θ → PiLevel θ`.
+`piLevel_of_lambdaLevelU_of_pp : LambdaLevelU θ → PpLevel θ → PiLevel θ`.
 
 ## The transform
 

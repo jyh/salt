@@ -41,7 +41,7 @@ positivity lemma abstracted as `Salt.SW.EstermannPositivity` in `Siegel.lean`):
   per-input construction of `(a, B)` with the Cauchy bound and the ψ-series identity — is
   discharged. The compiler enforces the conclusion shape.
 
-## What is ABSTRACTED (`EstermannInterface`, the deferred analytic plumbing)
+## What is ABSTRACTED (`EstermannInterface`; closed since: `EstermannInterface.estermannInterface`)
 
 The one deferred input is the construction, for each admissible `f`, of the pole-subtracted Taylor
 data: the coefficients `a k = ∑ r(n)(log n)^k/(k! n²)` and their nonnegativity/`a 0 ≥ 1` (mathlib's
