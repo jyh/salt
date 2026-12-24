@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# PORTED (row 280's siblings; brought to the current copy 2026-12-22) from saltbench a3a977dd598b423d8cc9bf4fc4fefaa680bf5d2f, scripts/push_range_test.py. Every line after
+# PORTED (row 280's siblings; brought to the current copy 2026-12-24) from saltbench 0e5b9d9e95b0126cde004ecc68bc9321dc098e3c, scripts/push_range_test.py. Every line after
 #   these four is byte-equal to that file's lines 2 on, so each #NNN below is a saltbench pull request; the workflow it reads is this repo's.
-#   Check: tail -n +6 scripts/push_range_test.py | cmp - <(git -C <saltbench> show a3a977dd598b423d8cc9bf4fc4fefaa680bf5d2f:scripts/push_range_test.py | tail -n +2)
+#   Check: tail -n +6 scripts/push_range_test.py | cmp - <(git -C <saltbench> show 0e5b9d9e95b0126cde004ecc68bc9321dc098e3c:scripts/push_range_test.py | tail -n +2)
 #
 """push_range_test.py -- drive the "scan the pushed delta" steps of .github/workflows/scrub.yml on scratch repos.
 
@@ -106,9 +106,15 @@ def range_scanners():
     return sorted(f for f in os.listdir(d) if re.fullmatch(r"check_\w+\.py", f) and '"--range"' in open(os.path.join(d, f), encoding="utf-8").read())
 
 
+def default_takers():
+    """The gates that ask what the default branch has, and can be told its name: read from their own text, as range_scanners() is (row 454)."""
+    d = os.path.dirname(os.path.abspath(__file__))
+    return sorted(f for f in range_scanners() + ["../.githooks/gate_scan.py"] if '"--default"' in open(os.path.join(d, f), encoding="utf-8").read())
+
+
 def scenario(D):
     """Every case below, with the default branch named D (row 300: kent's MED on row 295 and his LOW on #534, no case drove master)."""
-    bs = blocks(WF, D=D)
+    bs, takers = blocks(WF, D=D), sorted(os.path.basename(f) for f in default_takers())
     if len(bs) < 2:
         print(f"FAIL: found {len(bs)} 'scan the pushed delta' run block(s) in {WF}; want the two (trailers, private paths)")
         return 2
@@ -188,7 +194,7 @@ def scenario(D):
         def run(label, head, before, want, decoy, ref="refs/heads/feat"):
             git(w, "checkout", "-q", "--detach", head)
             if decoy: git(w, decoy[0], f"origin/{D}", decoy[1])
-            got, names, called = [], [], []
+            got, names, called, told = [], [], [], []
             short = (ref or "refs/heads/feat")[len("refs/heads/"):]
             for n, b in enumerate(bs):
                 log = os.path.join(td, f"py-{n}.log")
@@ -203,14 +209,18 @@ def scenario(D):
                 calls = open(log).read() if os.path.exists(log) else ""
                 rs = sorted(set(re.findall(r"--range (\S+)", calls))); names += re.findall(r"--ref (\S+)", calls)
                 called += re.findall(r"scripts/(\S+) --range ", calls)
+                told += [f"{os.path.basename(c.split()[0])} {' '.join(re.findall(r'--default (.*?)(?: |$)', c)) or '-'}" for c in calls.splitlines()
+                         if os.path.basename(c.split()[0]) in takers and (" --range " in c or " push " in c)]
                 got.append(f"rc{r.returncode}:{','.join(rs) or '-'}")
             if decoy: git(w, decoy[0], "-d" if decoy[0] == T else "-D", f"origin/{D}")
             want_s = {"-": "rc1:-", "none": "rc0:-"}.get(want, f"rc0:{want}")
             want_n = [] if want == "-" else [short]   # row 329: the branch's name is asked whatever the range is; one step asks it
             want_c = [] if want in ("-", "none") else scanners   # row 346: each scanner once, over the two steps
-            ok = all(g == want_s for g in got) and names == want_n and sorted(called) == want_c
+            want_t = [] if want in ("-", "none") else [f"{f} {D}" for f in takers]   # row 454: with no word, a branch under the other usual name counts too
+            ok = all(g == want_s for g in got) and names == want_n and sorted(called) == want_c and sorted(told) == want_t
             print(f"  {'PASS' if ok else 'FAIL'} [{D}] {label}: want [{want_s}] got {got}" + ("" if names == want_n else f"; the name asked: {names}, want {want_n}")
-                  + ("" if sorted(called) == want_c else f"; the scanners given a range: {sorted(called)}, want {want_c}"))
+                  + ("" if sorted(called) == want_c else f"; the scanners given a range: {sorted(called)}, want {want_c}")
+                  + ("" if sorted(told) == want_t else f"; the default branch named to: {sorted(told)}, want {want_t}"))
             return not ok
 
         def fixture(tip, phase):
@@ -278,7 +288,10 @@ def scenario(D):
         fine = "check_private_paths.py" in scanners and "check_commit_trailers.py" in scanners   # row 346: a known member of each step
         print(f"  {'PASS' if fine else 'FAIL'} [{D}] the scanners that take a range, read from scripts/: {scanners}")
         fails += not fine
-        print(f"push_range_test [{D}]: {len(cases) + len(moved) + 3 + 3 + 1 - fails} passed, {fails} failed")
+        both = takers == ["check_pr_descriptions.py", "check_private_paths.py", "gate_scan.py"]
+        print(f"  {'PASS' if both else 'FAIL'} [{D}] the gates that can be told the default branch's name, read from their own text: {takers}")
+        fails += not both
+        print(f"push_range_test [{D}]: {len(cases) + len(moved) + 3 + 3 + 2 - fails} passed, {fails} failed")
         return 1 if fails else 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
