@@ -26,7 +26,7 @@ passed through unchanged to the rider.
 
 1. SW/ZetaZeroFree.lean:180 — ε₀ = infDist to the zeta zeros via
    `IsCompact.exists_isMinOn` (feeds c₃ = min(1/75712, ε₀·log2)).
-2. SW/ZetaInvShallow.lean:53 — δ = ‖Zc z₀‖ via the same compactness
+2. SW/ZetaInvShallow.lean:58 — δ = ‖Zc z₀‖ via the same compactness
    (feeds C = max(1/c, 4/(δ·log2⁷), ...)).
 
 Neither is Siegel. Both are non-binding but blocking: floors

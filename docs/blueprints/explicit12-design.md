@@ -1377,7 +1377,7 @@ real weight), it just needs a new estimate.
    sole source of the `(p−1)⁻²` Euler-tail decay. `yF`'s monomials are divisor-
    INCREASING, so the landed route fails, `|y|≤1` fails, per-monomial fails,
    Cauchy–Schwarz gives a true-but-divergent bound. The tensor dependency bottoms
-   out in ONE atom (`inner_abs_le`, `CollisionQuant.lean:1098`). Node B discharges
+   out in ONE atom (`inner_abs_le`, `CollisionQuant.lean:1120`). Node B discharges
    it via a Lipschitz-smoothness argument — a C/D node needing its OWN design pass.
 5. **ZERO-SLACK on the SHARP constant** (margin `7.6×10⁻⁴`): the factor-2 MUST be
    killed (crude-2 S1 ⟹ ratio `0.50 < 1`, fatal). All errors VANISH (in `N`,
@@ -1412,7 +1412,7 @@ def S1InnerBound (k R W' : ℕ) (y : (Fin k → ℕ) → ℝ) : Prop :=
           * (∏ p ∈ s.primeFactors, ((p:ℝ)-1)⁻¹^2)
           * ∑ r ∈ kSieveIndex k R W', (y r)^2 / ∏ i, (Nat.totient (r i):ℝ)
 ```
-(the EXACT conclusion of `inner_abs_le`, `CollisionQuant.lean:1105–1114` — READ
+(the EXACT conclusion of `inner_abs_le`, `CollisionQuant.lean:1127–1136` — READ
 it and transcribe verbatim). Then land `collision_lower_orderW_of` : the current
 `collision_lower_orderW` (`:2310`) with `hf01`/`hfmono`/`hy` REPLACED by
 `(hInner : S1InnerBound k R W' y)` and `hy0` (off-support). Body UNCHANGED except
@@ -1435,12 +1435,12 @@ exponent split — landed `1/5=1/6+1/30` becomes `1999/4000 = ρ + rest` with `2
 threshold — pick it once and thread. PB floor: none (literal swaps + one split).
 
 ### W5-3 `Salt/Maynard/S2CompatEHW.lean` (Cluster 2: herr at W'/yF/θ★) — Opus, B (one B/C)
-Free-`W'` mirrors: `abs_S2mW_sub_compatMainW_le` (mirror `S2CompatEH.lean:84`),
+Free-`W'` mirrors: `abs_S2mW_sub_compatMainW_le` (mirror `S2CompatEH.lean:88`),
 `abs_S2mW_sub_compatMainW_le_disc_R_uniform` (mirror `S2CompatEHFinal.lean:52`,
 reuse free-`W` `lam_abs_le_sharp_uniform` + landed `s2PrimeCountW_approx'`),
-**`compat_pair_fiber_leW`** (mirror `S2FiberCount.lean:415` — the free-`W'` CRT
+**`compat_pair_fiber_leW`** (mirror `S2FiberCount.lean:418` — the free-`W'` CRT
 `(3k)^{ω(q)}`-multiplicity fiber count, the ONE intricate atom),
-`S2mW_ge_compatMain_theta_uniform` (mirror `:289`/`LevelConsume.lean:326`,
+`S2mW_ge_compatMain_theta_uniform` (mirror `:289`/`LevelConsume.lean:331`,
 consuming `lod_error_pow_theta` at level θ₊). `S2mW_lower` itself is already free
 and needs no change. λ-bound discharge via `yF_Fstar1_abs_le_one`. PB floor:
 `compat_pair_fiber_leW` may need care (CRT bookkeeping); flag if it fights.
