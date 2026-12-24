@@ -52,11 +52,11 @@ namespace Salt.MR
 
 open scoped BigOperators
 
-/-! ## §0 — the private rpow/arith stones, re-cut
+/-! ## §0 — the rpow/arith stones
 
-`DoorFrameH1.rpow_pow_eq` is `private`, hence invisible across modules; it is re-declared
-here verbatim (it is door-free, so no `_L` is warranted in its name). `DoorFrameH1`'s other
-helper stones are read from there. -/
+`DoorFrameH1`'s helper stones are read from there, `rpow_pow_eq` among them
+(public since O13-e batch 2). It is door-free, so no `_L` form of it is
+warranted. -/
 
 /-! ## §1 — `DoorFrameH1` at the linear anchor -/
 

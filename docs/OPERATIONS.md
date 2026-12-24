@@ -8,19 +8,14 @@
 
 ## THE DAILY RHYTHM (steady-state, ratified 2026-07-20)
 
-JYH's normal workday: **sleep 21:00–05:00** · possible downtime
-05:00–07:00 (commute/morning; DRAIN ONLY IF ANNOUNCED that day) ·
-office hours inattentive w/ periodic check-ins · possible afternoon
-downtime ~14:00–17:00 (timing varies; DRAIN ONLY IF ANNOUNCED) ·
-**family 19:00–21:00** (inattentive).
+The planning discussion is once a day, at a time that JYH picks. Between two discussions the
+fleet works from the queue.
 
-- **The daily planning discussion** happens somewhere in 07:00–19:00
-  (JYH's timing); the maestro keeps a standing agenda ready: the
+- **The daily planning discussion**: the maestro keeps a standing agenda ready: the
   night's tape, the day's queue, any PENDING-JYH items, panel-firing
   decisions (timed together, per the quota strategy).
-- **Night runs continue through sleep** unless JYH announces
-  drain-by-05:00 BEFORE the night run starts. No announcement =
-  keep the forge burning through 05:00.
+- **Night runs continue** unless JYH announces a drain BEFORE the night run
+  starts. No announcement = keep the forge burning.
 - Drain periods are ANNOUNCED DAILY by JYH — never assumed. The
   drain playbook: dispatch cutoff ~90 min before the deadline,
   ceremony everything landed, tree clean, close-of-board posted,
@@ -34,8 +29,8 @@ downtime ~14:00–17:00 (timing varies; DRAIN ONLY IF ANNOUNCED) ·
 - **THE HYBRID SEAT (ratified 2026-07-20): local = the cockpit**
   (whenever JYH is at the machine: interactivity, filesystem,
   account rotation, the warm build cache, mid-flight surgery);
-  **cloud = the continuity layer** (nights, announced drains,
-  travel) via scheduled routines that boot from the repo's own
+  **cloud = the continuity layer** (nights, announced drains)
+  via scheduled routines that boot from the repo's own
   book and push night branches for the morning merge. Not
   cloud-by-default. Trial: salt-night-shift-trial-1
   (trig_01UW6ieMmZp3tCU8Tvtovzbx, fires 2026-07-21 21:30 PT).

@@ -240,7 +240,7 @@ theorem budget_head_sq_at_mrt_floors_34_isFree : type_of% @budget_head_sq_at_mrt
     fun X hXu => mrt_tail_le_of_HplusStar70 hε (le_trans (by exact_mod_cast hX) hXu),
     fun ρ _ hle hd => absurd (mrtUniformityXiL2_floor R h0R hd) (by linarith)⟩
 
-/-! ## Each floor used at a point (the vacuity gate's Tier B) -/
+/-! ## Two of the three floors used at a point (Tier B; `mrtUniformityXiL2_floor` has no `_at`) -/
 
 /-- `mrtUniformity_floor` USED: the door holds at `δ = 1` (`mrtUniformity_one`), so its hypothesis
 is met at a regime. -/

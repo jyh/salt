@@ -119,7 +119,7 @@ lemma primeProdBelow_pos {z : ℝ} : 0 < primeProdBelow z := by
 
     |log ∏_{p ≤ z}(1 − 1/p) + log log z + γ₀|  ≤  C / log z    for `z ≥ 3`,
 
-with `C = 2C₀ + 1` where `C₀ = 14` is `Salt.Mertens.mertens_third_log`'s constant. -/
+for some `C ≥ 0` (the proof takes `C = 2C₀ + 1` from `Salt.Mertens.mertens_third_log`'s `C₀`). -/
 theorem hb_mertens_third_real :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ z : ℝ, 3 ≤ z →
       |Real.log (primeProdBelow z) + Real.log (Real.log z) + Real.eulerMascheroniConstant|

@@ -16,7 +16,7 @@ This file closes the `N-SHIU-CORE` rung.  All analytic stones landed in earlier
 waves (`ShiuTuned`, `ShiuClasses`, `ShiuGraded`, `ShiuSieve`, `ShiuBlocks`); this
 file is the **composition**.
 
-## W4-1 — the r-sum convergence stone (`rsum_tuned_summable` / `rsum_tuned_le`)
+## W4-1 — the r-sum convergence stone (`rsumTerm_summable` / `rsum_tuned_le`)
 
 The per-bin class-IV product carries the tuned-Rankin decay
 `exp(−(1/8)·r·log r + r^{1/4}·(log r/2 + C₀))` (from NEW-1), multiplied by an

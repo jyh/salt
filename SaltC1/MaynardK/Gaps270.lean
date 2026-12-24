@@ -39,8 +39,8 @@ theorem maynard_54_tuple270 : ∀ N : ℕ, ∃ n : ℕ, N < n ∧
   simpa only [hSeq_polymath_54] using h
 
 /-- **Bounded gaps between primes: gap at most 270.** H₁ ≤ 270 via DHL[54, 2]: Polymath 8b
-(arXiv:1407.4897v4) Thm 3.9(vii) (M₅₄ > 4.00238, p. 14) with the Bombieri–Vinogradov theorem
-(p. 14), and H(54) = 270 (Figure 3, p. 75). -/
+(arXiv:1407.4897v4) Thm 3.9(vii) (source M₅₄ > 4.00238, p. 14; kernel M₅₄ > 4.0015,
+`ratio_cert_54`), Bombieri–Vinogradov (p. 14), and H(54) = 270 (Figure 3, p. 75). -/
 theorem gaps_le_270 : ∀ N : ℕ, ∃ p q : ℕ, N < p ∧ N < q ∧ p ≠ q ∧ p.Prime ∧ q.Prime ∧
     (q : ℤ) - (p : ℤ) ∈ Set.Icc (-270 : ℤ) 270 :=
   @gaps_le_of_slack polymath54Tuple (@winSlackM54_ev polymath54Tuple hSeq_polymath_le_270)

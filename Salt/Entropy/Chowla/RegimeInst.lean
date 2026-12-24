@@ -25,7 +25,7 @@ side-condition (`hx … hcoprime`, `hfit`, `hheadroom`, `hheadroom'`,
 `log H₊ ≤ H₊`), `hPHheadroom` (`8·P²·ω ≤ K·ω`), `hxbig` (`ω·H₊ + 864·ω ≤ K·ω`),
 and `hωbig` (`40·log(H₊+2) ≥ 32·log(H₊/4) + 129`, using `H₊ ≥ 2^21`).
 
-## The barely-divergent series (the ONE remaining input)
+## The barely-divergent series (closed since: `Diverge.dropSum_exceeds_log_two`)
 
 The sole non-arithmetic field is `hJcon : log 2 < towerDropSum 2 1 4·10⁶ J`,
 the telescoped decrement `Σ_{j<J} 1/(2 log H_j · logloglog H_j)`.  With the

@@ -43,7 +43,7 @@ private lemma mutualInfo_window_comm' (R : ChowlaRegime) (H : ℕ) :
   ring
 
 /-- **The spine contradiction, constants lifted to parameters.**  This is the
-body of `log_chowla_two_conditional` (`SpineClose.lean` lines 62–151) with the
+body of `log_chowla_two_conditional` (`SpineClose.lean` lines 92–181) with the
 four producer chains (`hreduce_holds_final`, `primeWindow_sum_inv_ge`,
 `circle_method_estimate`, `bigXi_bounded`) supplied as hypotheses rather than
 `obtain`-ed internally — so the caller controls the `∃`-ordering of the
@@ -510,9 +510,9 @@ SPINE-BUDGET AM–GM balance carried by `log_chowla_two_final`; this rewire touc
 neither them nor the witnessed constants.  Additive — `log_chowla_two_final`
 stays landed beside this.
 
-**δ-threading numeric sanity (flags #163, off-trivial).**  The door threshold is
-`δ₀ = R.eps/(2K)` (unchanged from the full-door terminal).  The seam's smallness
-obligation `hbudget2 : K·δ < c₀·R.eps` fires at `c₀ = 1`: for any `δ ≤ δ₀`,
+**δ-threading numeric sanity (flags #163, off-trivial).**  The proof takes door threshold
+`δ₀ = R.eps/(2K)` (unchanged from the full-door terminal; statement exports `0 < δ₀`).  The seam's
+smallness obligation `hbudget2 : K·δ < c₀·R.eps` fires at `c₀ = 1`: for any `δ ≤ δ₀`,
 `K·δ ≤ K·(R.eps/(2K)) = R.eps/2 < R.eps = 1·R.eps` — a strict margin of factor 2,
 identical arithmetic to `log_chowla_two_final` (the Ξ_H restriction alters the
 door PREDICATE, never the δ-budget).  The one obligation the weakened door adds,

@@ -309,7 +309,7 @@ theorem a2Mrow_L_gk_le (K : ℕ) (Cs C : ℝ) (M Xd : ℕ) (X ε : ℝ) :
 `3.9·10⁹·M`.  Everything else is the landed text: the arm, the `M₀` window, the `j`-floor and
 the four positivity fields never mention the anchor. -/
 
-/-- **⟦THE LINEAR ANCHOR IS WEAKER⟧** (`p6_linear_weaker`) — `3.9·10⁹·(⌊log₂M⌋+1) ≤ 3.9·10⁹·M`
+/-- **⟦THE LINEAR ANCHOR IS WEAKER⟧** (`anchorL_of_anchor`) — `3.9·10⁹·(⌊log₂M⌋+1) ≤ 3.9·10⁹·M`
 for every `M ≥ 1` (`Nat.log_lt_self`, with `M = 1` the boundary case). -/
 theorem anchorL_of_anchor {M : ℕ} (hM : 1 ≤ M) :
     (39 * 10 ^ 8 : ℝ) * ((Nat.log 2 M + 1 : ℕ) : ℝ) ≤ 39 * 10 ^ 8 * (M : ℝ) := by

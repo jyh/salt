@@ -224,11 +224,6 @@ file; no consumer outside it. -/
 lemma ramI_self_mem (H : ℝ) (P : ℕ) : ⌊H * Real.log (P : ℝ)⌋₊ ∈ ramI H P P := by
   rw [ramI_self]; exact Finset.mem_singleton_self _
 
-/-- `(ramI H P P).Nonempty`, witnessed by `ramI_self_mem`. No consumer at `main`, in this file
-or outside it. -/
-lemma ramI_self_nonempty (H : ℝ) (P : ℕ) : (ramI H P P).Nonempty :=
-  ⟨_, ramI_self_mem H P⟩
-
 /-- **THE BLOCK BASE COLLAPSES TO `P`** (`ramQbase_at_pin`).  `ramQbase H P j = max P
 ⌈e^{j/H}⌉₊`, and at the singleton's index `j = ⌊H log P⌋₊ ≤ H log P` the second argument is
 `≤ P`.  This is what makes C2–C6 read at `P` itself. -/

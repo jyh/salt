@@ -16,7 +16,7 @@ LANDED state (flags.md:11039–11207 + grep): `dh_master_ray` (TBalR8.lean:98), 
 caps + `ray_pow_bound` engine (TBalR8.lean:300–987), guard discharges `tbal_hscale/
 tbal_hguard/tbal_hcov` (TBalR8.lean:991–1337), `dh_balance` (TBalR7.lean:100), `H_lower`
 (CrushH.lean:65), `L1_lower_siegel` (DHCore.lean:808), extractions (DHExtractW.lean:1163,
-TBalCompose.lean:617), `zfr_harvest` (DHBal.lean:62), `selberg_opt_eq` (SelOpt.lean:440),
+TBalCompose.lean:617), `zfr_harvest` (DHBal.lean:62), `selberg_opt_eq` (SelOpt.lean:432),
 `tail_shift_to_beta0` (SelWeight.lean:383). The ONLY unlanded producer piece: the R8c
 final assembly (trivial split + by_contra inversion into the contract ∃-shape) —
 dispatched per flags/git (cf2f0c0), no `theorem dh_repulsion_ordered` in Lean yet.

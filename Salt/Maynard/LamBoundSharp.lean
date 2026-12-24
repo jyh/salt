@@ -20,8 +20,8 @@ factor: `|λ(d)| ≤ R·(C log R)^k ≫ N`. This file records the *sharp* bound
 
     `|λ(d)| ≤ C·(1 + log R)^(k+1)`
 
-with `C` **explicit and independent of `R`** (it depends only on `k`,
-through the power, and on the two absolute Mertens/Rankin constants). The
+with `C` **independent of `R`** in `lam_abs_le_sharp_uniform` (bound after `k, W` and before `R, y`;
+proof `C = C₃·C₁^k`, while `lam_abs_le_sharp` binds `R, W, y` before `∃ C`). The
 gain comes from *keeping* the divisibility guard: the per-coordinate sum
 over `{s < R : dᵢ ∣ s, squarefree}` reindexes (via `s = dᵢ·t`) to
 `(1/φ(dᵢ))·Σ_{t<R sqfree} 1/φ(t) ≤ (1/φ(dᵢ))·C₁ log R`, so that
@@ -33,7 +33,7 @@ Constant: `C = C₃ · C₁^k`, where
 * `C₃ = max (exp C₂) 1`, `C₂` the Mertens constant of
   `sum_inv_prime_sub_one_le`.
 
-Both are absolute — no dependence on `R`.
+In the proof both constants are `R`-free (`lam_abs_le_sharp_uniform` hoists `∃ C` before `R, y`).
 -/
 
 open Finset
@@ -87,7 +87,7 @@ theorem squarefree_prod_coprime {ι : Type*} (s : Finset ι) (d : ι → ℕ)
 
 omit [TupleChoice] in
 /-- **The Mertens ratio bound.** For any squarefree `D < R` (`R ≥ 2`),
-`D/φ(D) ≤ C₃·(1 + log R)` with `C₃ = max (exp C₂) 1` an absolute constant.
+`D/φ(D) ≤ C₃·(1 + log R)` for an absolute constant `C₃ ≥ 1` (the proof takes `C₃ = max (exp C₂) 1`).
 The estimate `D/φ(D) = ∏_{p∣D}(1 + 1/(p−1)) ≤ exp(Σ_{p≤D} 1/(p−1))
 ≤ exp(loglog D + C₂) = exp(C₂)·log D ≤ C₃(1 + log R)`. -/
 theorem phi_ratio_le :
@@ -383,9 +383,9 @@ theorem lam_abs_le_sharp_uniform (k W : ℕ) :
 
 omit [TupleChoice] in
 /-- **Sharp per-tuple bound on the Selberg weight `λ`.** With `|y| ≤ 1`,
-`|λ(d)| ≤ C·(1 + log R)^(k+1)` for all `d ∈ 𝒟`, where `C = C₃·C₁^k` is an
-*explicit constant independent of `R`* (it depends only on `k` and on the
-absolute Rankin/Mertens constants `C₁, C₃`). -/
+`|λ(d)| ≤ C·(1 + log R)^(k+1)` for all `d ∈ 𝒟` for some `C ≥ 1` (the proof
+takes `C = C₃·C₁^k`, depending only on `k` and the Rankin/Mertens constants
+`C₁, C₃`; the statement quantifies `R` before `C`). -/
 theorem lam_abs_le_sharp (k R W : ℕ) (y : (Fin k → ℕ) → ℝ)
     (hy1 : ∀ r, |y r| ≤ 1) (hR : 2 ≤ R) (_hW : W ≠ 0) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ d ∈ kSieveIndex k R W,

@@ -62,6 +62,13 @@ when a tidy-up is the worst possible act.
     automatically would re-arm the risk it was made to answer — but it is a
     DELIBERATE permanent occupant of ~8.7% of the cap, retired by a hand once
     main is reliably warm, not by this rule.
+  ⛔ AND A SECOND, ON PURPOSE: `c1_certificates.yml` writes the certificate's build products (~22 MB)
+    under `c1-cert-<os>-<hashFiles>-<hashFiles>`, two 64-hex content hashes and no commit. Those files
+    do not change from one merge to the next, so "the newest sha's" is the wrong question for them.
+    While the key ended in the commit (`c1-lake-…-<sha>`), this rule deleted the entry at every merge,
+    just before the next certificate run would have read it, and that run built the certificate again
+    for an hour. An entry whose inputs have changed is read by nobody, and GitHub drops it after seven
+    days.
 · It has no notion of "old". Age is not the criterion; membership in the newest
   sha's group is. An entry created a minute ago for a superseded sha is dead
   weight, and an entry created yesterday for the newest sha is the one thing
@@ -389,6 +396,18 @@ def self_test():
           all("-seed-" not in e["key"] for e in delete))
     check("a seed entry does not disturb the sha verdict",
           newest == NEW and len(delete) == 2, str(newest))
+
+    # 6c — the certificate's entry is named by content. The first key is the family the workflow writes
+    #      now, made of the two hashes of a real one's shape; the second is the family it wrote before,
+    #      verbatim from the store on 2026-12-23, and it IS deleted: the pair shows the arm can fail.
+    H = "008f5dc6f2f8913f42100727bc302846bb2b77f569ca189e6ad3b4275088d4af"
+    cert = {"createdAt": "2026-09-01T18:00:00Z", "id": 2, "ref": MAIN, "sizeInBytes": 22000000,
+            "key": "c1-cert-Linux-%s-%s" % (H, H[::-1])}
+    bysha = dict(cert, id=3, key="c1-lake-Linux-%s-d0c43a249f1203807158f385f25e535695b7e07d" % H)
+    keep, delete, newest, refusal = plan(REAL + [cert, bysha], MAIN)
+    check("the certificate's entry, named by content, is never deleted",
+          all(e["id"] != 2 for e in delete) and refusal is None, str(refusal))
+    check("the same entry named by an older commit is deleted", any(e["id"] == 3 for e in delete))
 
     # 7 — the empty store answers NOTHING TO CHECK, distinctly from "minimal".
     keep, delete, newest, refusal = plan([], MAIN)

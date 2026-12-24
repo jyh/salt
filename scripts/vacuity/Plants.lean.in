@@ -28,6 +28,35 @@ def VacBunOpen (n : Nat) : Prop := n < 0
 theorem vacBun_useOpen (n : Nat) (h : VacBunOpen n) : n = 7 := absurd h (Nat.not_lt_zero n)
 def VacBunDeclared (n : Nat) : Prop := n < 0
 theorem vacBun_useDeclared (n : Nat) (h : VacBunDeclared n) : n = 9 := absurd h (Nat.not_lt_zero n)
+-- a declared body is read THROUGH what it names: `plants` runs a second time with other bodies for the first three of
+-- these four lines and another name for the last. The own hash of the four bundles below stays. The deep hash must move
+-- for three: one names `vacDeepLeaf` by definitions, one by a structure, and one names two definitions that trade their
+-- bodies. It must stay for the fourth, `VacBunLent`: `vacBorrower` takes over the small proof inside `vacLender`, and
+-- the name of the lender is not part of what the borrower says.
+def vacDeepLeaf : Nat := 1
+def vacTradeA : Nat := 1
+def vacTradeB : Nat := 2
+def vacLender : Fin 77 := ⟨5, by omega⟩
+def vacDeepMid (n : Nat) : Nat := n + vacDeepLeaf
+def VacBunDeep (n : Nat) : Prop := vacDeepMid n < 0
+theorem vacBun_useDeep (n : Nat) (h : VacBunDeep n) : n = 19 := absurd h (Nat.not_lt_zero _)
+structure VacDeepBox where
+  val : Fin (vacDeepLeaf + 1)
+def VacBunDeepS (n : Nat) : Prop := VacDeepBox → n < 0
+theorem vacBun_useDeepS (n : Nat) (h : VacBunDeepS n) : n = 20 :=
+  absurd (h ⟨⟨0, Nat.succ_pos _⟩⟩) (Nat.not_lt_zero n)
+def VacBunTrade (n : Nat) : Prop := n + vacTradeA < vacTradeB
+theorem vacBun_useTrade (n : Nat) (_ : VacBunTrade n) : n + 0 = n := rfl
+def vacBorrower : Fin 77 := ⟨5, by omega⟩
+def VacBunLent (n : Nat) : Prop := vacBorrower.val + n < 0
+theorem vacBun_useLent (n : Nat) (h : VacBunLent n) : n = 24 := absurd h (Nat.not_lt_zero _)
+-- without the loan the plant tests nothing: the borrower must name a theorem of the lender, under either of its names
+#eval show Lean.CoreM Unit from do
+  let env ← Lean.getEnv
+  let some ci := env.find? `vacBorrower | throwError "no vacBorrower"
+  let lent := (ci.value?.getD ci.type).getUsedConstants.filter fun c =>
+    (env.find? c matches some (.thmInfo _)) && [`vacLender, `vacLenderNew].any (·.isPrefixOf c)
+  if lent.isEmpty then throwError "vacBorrower has borrowed no proof of vacLender: VacBunLent tests nothing"
 def VacBunOld (n : Nat) : Prop := n < 0
 theorem vacBun_useOld (n : Nat) (h : VacBunOld n) : n = 10 := absurd h (Nat.not_lt_zero n)
 def VacBunRef (n : Nat) : Prop := n < 0
@@ -197,3 +226,12 @@ theorem vacPlant_conclArith : ∃ c : Nat, ∀ x : Nat, x < 0 → x = c :=
 -- Its sibling (math's read of #996, NOTE 2): the SAME premise at the head of the statement, after the colon. Tier B's
 -- telescope opens it, so it is a hypothesis: RED B, class H, hidden 0. The pair shows the boundary exactly.
 theorem vacPlant_conclArithTop : ∀ x : Nat, x < 0 → x = 0 := fun x h => absurd h (Nat.not_lt_zero x)
+-- THE UNREAD COUNT (report-only, O114 row 529): a Prop binder that carries its own premise (a `Prop` binder after
+-- its leading data binders) or whose head is `∃`, `∧`, `∨` or `↔` is read whole by no tier, and `nUnread` counts it.
+-- A bare relation (`x < 0`, `¬ a = 0`, `a ≠ 1`) and a bundle head are NOT counted (vacPlant_orphan, vacBun_useSat,
+-- vacPlant_unreadNeg). `nUnreadGated` counts the ones whose bundle the gated arm reads (vacPlant_gatedBin above).
+theorem vacPlant_unreadPrem (f : Nat → Nat) (h : ∀ n : Nat, 0 < n → f n = n) : f 1 = 1 := h 1 (by decide)
+theorem vacPlant_unreadConn (a b : Nat) (h₁ : a ≤ b ∨ b ≤ a) (h₂ : ∃ c : Nat, a + c = b) (h₃ : a ≤ b ∧ b ≤ a)
+    (h₄ : a = b ↔ b = a) : a + b = b + a := Nat.add_comm a b
+theorem vacPlant_unreadNeg (a : Nat) (h : ¬ a = 0) (h' : a ≠ 1) : 0 < a := Nat.pos_of_ne_zero h
+theorem vacPlant_unreadDeep (h : ∀ n : Nat, ∀ m : Nat, n ≤ m → n ≤ m + 1) : (1 : Nat) = 1 := rfl

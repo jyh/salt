@@ -34,7 +34,7 @@ the whole `1/ζ` apparatus transports with the single change `ζ(s) ⇝ L(s − 
 | Dirichlet series | `LSeries_moebius_eq_zeta_inv` | `LSeries_muChiTw_eq_LFunction_inv` | §2 HERE |
 | Riesz mean + Perron | `Salt.SW.mmu1_eq_integral` | `mmu1Chi_eq_integral` | §3 HERE |
 | `c`-line inverse bd | `norm_zeta_inv_cline_le` | `norm_muChiTw_LSeries_cline_le` | §4 HERE |
-| box non-vanishing | `zeta_zero_free_region` | `LFunction_no_zero_shifted_box` | §5 HERE |
+| box non-vanishing | `zeta_zero_free_region` | `LFunction_no_zero_in_shifted_box` | §5 HERE |
 | box EDGE bound | `zeta_inv_shallow` | — | **§7 RESIDUE** |
 | contour shift | `Salt.SW.mmu1_contour_shift` | mechanical mirror | §7 |
 | budget, de-smoothing | `mmu1_shift_decay` etc. | mechanical mirror | §7 (§6 arith) |
@@ -622,9 +622,9 @@ theorem LFunction_no_zero_in_shifted_box {q : ℕ} [NeZero q] {χ : DirichletCha
 
 /-! ## §6 — THE RESIDUE, STATED: the χ-VK shallow inverse bound
 
-What is left of O4+O5 after §§1–5 is ONE analytic statement, and it is the exact `L(·,χ)`
+What was left of O4+O5 after §§1–5 is ONE analytic statement, and it is the exact `L(·,χ)`
 analogue of the landed `Salt.SW.zeta_inv_shallow` — moved from the classical width
-`c₄/log⁹(|t|+2)` to the VK width.  Stated below as `LFunctionInvShallowVk`.
+`c₄/log⁹(|t|+2)` to the VK width.  Its provable form has landed: `lFunctionInvShallowVkSharp_holds`.
 
 ## THE ROUTE THAT CLOSES IT (the classical Landau page, with the arithmetic checked)
 
@@ -755,13 +755,13 @@ def LFunctionInvShallowVk : Prop :=
 
 /-- **The residue, in one line.**  `LFunctionInvShallowVk` plus the mechanical mirror of the
 `q = 1` contour/budget/de-smoothing chain yields the ⟦D1⟧-amended `MmuChiRate` with the ξ₁
-carve-out.  Recorded as a `Prop`-level statement of the remaining obligation so that the
-closing wave has a single target and the corpus census can see it.
+carve-out.  Recorded as a `Prop`-level statement of the obligation that remained, so that the
+closing wave had a single target and the corpus census could see it.
 
-NOT a theorem: the mirror is ~800 lines of `Salt.SW.MobiusRateClose` re-run, and this wave
-stopped at the analytic boundary rather than at the mechanical one (the ruling: a STOP on a
-deliverable is first-class).  §6 records both the route and the arithmetic that the mirror
-needs; nothing in it is open except the stone. -/
+CLOSED SINCE (2026-07-30): `PortClose.mmuChiRate_holds_gated` is `MmuChiRate` with no hypothesis, so
+this implication holds.  This file does not prove it: the mirror is ~800 lines of
+`Salt.SW.MobiusRateClose` re-run, and this wave stopped at the analytic boundary.  §6 records both
+the route and the arithmetic that the mirror needs. -/
 def MmuChiRate_residue : Prop :=
   LFunctionInvShallowVk →
     (∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →

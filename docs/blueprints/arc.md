@@ -184,7 +184,7 @@ side** — taken only at the Captain's word or after D-1's pricing report (§7).
   `chi_floor_band_uniform` → **`chi_Llower_band_uniform`, a bare induction-max over the characters of
   every modulus `q ≤ Q`** (`SiegelBand.lean`: *"it has no known growth rate in `Q`"*). The cushion's
   own docstring already says it: *"`K_vt` … has no effective bound anywhere in the corpus"*
-  (`RegisterSupply.lean:575`). **Kvk and Kbulk ARE effective** — Wave K's two numeral stones
+  (`RegisterSupply.lean:568`). **Kvk and Kbulk ARE effective** — Wave K's two numeral stones
   (`cpeel_le_two`, `primeTailConst_le_27`, salt `aa66b675`) bottom them out. **The band arm is the
   whole blocker.**
   ⛔⛔ **AND THE RE-ROUTE I TESTED BEFORE PROPOSING IT IS REFUTED — recorded because it is the
@@ -286,7 +286,7 @@ side** — taken only at the Captain's word or after D-1's pricing report (§7).
 - **F-4 [D] GAP A.1 — the primary's producer. PRECONDITION: H-1 (the A-appendix
   fidelity-and-truth pass) resolves first — F-4's target statement is currently FALSE as
   transcribed (see H-1).** The corpus's named chain (`MRTParsevalConstantMatch` at 𝒥 = ∅ →
-  `MRTThmA2` at 𝒥 = ∅ → `MRTThmA1`, `MRTPropA3.lean:3703-3704, :3787-3790`) is a
+  `MRTThmA2` at 𝒥 = ∅ → `MRTThmA1`, `MRTPropA3.lean:3570-3571, :3654-3657`) is a
   **definitional RESTATEMENT, not a reduction**: at 𝒥 = ∅, `gJ = 1` and A.2's RHS is
   byte-identical to A.1's, so the antecedent is equivalent to `MRTThmA1Statement`. **The
   route with content is the source decomposition** A.1 = A.2 + MR-Thm-3 + density Lemma 2.2
@@ -295,7 +295,7 @@ side** — taken only at the Captain's word or after D-1's pricing report (§7).
   θ=3/4) bars copying quantitative exponents (extract:326-329); the PUBLISHED Prop A.3
   proof is incorrect for slowly-growing M — only the arXiv-v3 corrected proof ports
   (extract:212-217, re-verified at the PDF); A.1's file already holds proof-route
-  arithmetic (`MRTThmA1.lean:191-205`). **F-4 is NOT on the seal's chain** (frozen brief
+  arithmetic (`MRTThmA1.lean`, its section on the `j`-union). **F-4 is NOT on the seal's chain** (frozen brief
   :255 — A.1 cannot serve the phased arc datum): it is a separate campaign against the
   ratified primary, not the next link.
 - **F-5 [B/C] GAP X — the investigation node.** The register measured the mechanism (the
@@ -396,6 +396,13 @@ whole ⇒ `¬ logChowla2Fails` at the ∃-chosen regime with GAP X the remaining
 chain; F-4 proceeds as its own campaign against the now-true primary. **Kill shape:** if
 R-1 stalls at D-with-no-progress, report with the record — (b)/(c) reopen at one fetch,
 lane A still frozen.
+
+> **Note (2026-12-21):** All five items in the `**Now:**` line above are completed (see
+> §4–§5 and the 2026-08-30 stamp): R-1 by `Salt.MR.logChowla2_v7_rated`
+> (`Salt/MR/V7Rated.lean:896`; hyp `(A₀ : ℝ)`, proves `∃`-chosen regime with GAP X still
+> open); F-5 bounded probe completed (`Salt.MR.m4_exit_socket_split_sq_trivial_forallX`,
+> `Salt/MR/XGapThread.lean:173`; trades the scale quantifier to the input door, GAP X
+> remains open); H-2/H-3/H-4 doc/queue tasks completed 2026-08-26 per §5 above.
 
 ### v2's sequencing (history)
 

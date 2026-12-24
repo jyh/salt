@@ -75,8 +75,8 @@ Re-verified by name (line numbers current at HEAD, 2026-08-06):
 | `boxZeros_re_le_unit_box` | `Salt/SW/TauExt.lean:340` | **NONE.** `Salt/SW/All.lean:342` roll-call; the two `Salt/HB/` hits are PROSE |
 | `efZeroSumM_spend_at_repulsion` | `Salt/SW/TauExt.lean:306` | **NONE.** `Salt/SW/All.lean:341` roll-call only |
 | `exists_repulsion_ceiling_of_ne` | `Salt/HB/Lemma7EF.lean:696` | applied at `:774` only — USE, one hop |
-| `psiDefect_norm_le_rangeA` | `Salt/HB/Lemma7EF.lean:748` | **NONE.** `Salt/HB/All.lean:212` roll-call only |
-| `one_sub_ceiling_le_dist_one` | `Salt/HB/PretenseSumProof.lean:312` | **NONE.** `Salt/HB/All.lean:179` roll-call only; `:73`, `:338`, `:377`, `TwistedMertens.lean:115`, `:792` are all PROSE |
+| `psiDefect_norm_le_rangeA` | `Salt/HB/Lemma7EF.lean:748` | **NONE.** `Salt/HB/All.lean:213` roll-call only |
+| `one_sub_ceiling_le_dist_one` | `Salt/HB/PretenseSumProof.lean:312` | **NONE.** `Salt/HB/All.lean:180` roll-call only; `:73`, `:338`, `:377`, `TwistedMertens.lean:115`, `:792` are all PROSE |
 
 And the end-to-end (4.12) theorem closes **without** any of it. `Salt/HB/Lemma7EF.lean:2376-2379`
 (docstring of `logChiSum_tendsto_zfr`, PROSE but describing a machine-checked type):

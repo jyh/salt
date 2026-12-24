@@ -664,8 +664,8 @@ theorem mertensM_eq_sub :
     ring
   exact tendsto_nhds_unique hD2 hD1
 
-/-- **The sharp Mertens second theorem, with the explicit constant.**  The Meissel–Mertens
-constant is `γ − B`: `|∑_{p≤n} 1/p − (log log n + (γ − B))| ≤ 12 / log n` for `n ≥ 2`. -/
+/-- **The sharp Mertens second theorem, with `M = γ − B` in the statement.**  There is `C ≥ 0`
+with `|∑_{p≤n} 1/p − (log log n + (γ − B))| ≤ C / log n` for `n ≥ 2` (the proof takes `C = 12`). -/
 theorem mertens_second_sharp' :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 2 ≤ n →
       |(∑ p ∈ (Finset.range (n + 1)).filter Nat.Prime, (1 : ℝ) / p)
@@ -681,8 +681,8 @@ theorem mertens_second_sharp' :
 
 /-! ## Part F — Mertens' third theorem (MERT-4) -/
 
-/-- **Mertens' third theorem (log form).**  For `n ≥ 3`,
-`|log ∏_{p≤n} (1 − 1/p) + log log n + γ| ≤ 14 / log n`. -/
+/-- **Mertens' third theorem (log form).**  There is `C ≥ 0` such that for `n ≥ 3`,
+`|log ∏_{p≤n} (1 − 1/p) + log log n + γ| ≤ C / log n` (the proof takes `C = 14`). -/
 theorem mertens_third_log :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 3 ≤ n →
       |Real.log (∏ p ∈ (Finset.range (n + 1)).filter Nat.Prime, (1 - 1 / (p : ℝ)))

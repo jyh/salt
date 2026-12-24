@@ -418,7 +418,7 @@ theorem zeta_growth_pow : ZetaGrowthPow := by
 /-! ## THE COMPOSE — the first power zero-free region -/
 
 /-- **THE POWER ZERO-FREE REGION.**  `zeta_zero_free_region_pow_of_growth` applied to the
-machine-checked strip growth `zeta_growth_pow`: an explicit `c > 0`, `T₀` with every ζ-zero `ρ`
+machine-checked strip growth `zeta_growth_pow`: some `c > 0` and `T₀` with every ζ-zero `ρ`
 of height `|Im ρ| ≥ T₀` obeying `Re ρ ≤ 1 − c/((log|Im ρ|)^{3/4}(log log|Im ρ|)³)` — the **power**
 shape `θ = 3/4 < 1`. -/
 theorem zeta_zero_free_region_pow :
