@@ -60,7 +60,7 @@ open Complex DirichletCharacter Salt.SW
 
 /-! ## §1 — the golden `L₁`, as a named function of `q` -/
 
-/-- **The effective `L(1,χ)` floor as a function of the modulus** — `goldenGate`'s value at `q`.
+/-- **The effective `L(1,χ)` floor in `q`** — `l1LowerEffective_goldenGate`'s value at `q`.
 `c/q^{5/2}` with `c = log((3+√5)/2) = 2·log φ`, the constant `EvenChiDescent` lands at both
 parities.  Named so the rate is readable at every call site rather than inlined. -/
 noncomputable def goldenL1 (q : ℕ) : ℝ :=
@@ -96,7 +96,7 @@ lemma goldenL1_le_one (q : ℕ) [NeZero q] : goldenL1 q ≤ 1 := by
   rw [goldenL1, div_le_one (by linarith : (0:ℝ) < (q : ℝ) ^ (5 / 2 : ℝ))]
   linarith [log_golden_le_one]
 
-/-- **`goldenGate`, unfolded at `goldenL1`** — the hypothesis `chi_Llower_real_of_L1` asks for. -/
+/-- **`l1LowerEffective_goldenGate` at `goldenL1`** — the input `chi_Llower_real_of_L1` asks. -/
 lemma goldenL1_le_LFunction_one {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     (hne : χ ≠ 1) (hsq : χ ^ 2 = 1) :
     goldenL1 q ≤ (DirichletCharacter.LFunction χ 1).re :=

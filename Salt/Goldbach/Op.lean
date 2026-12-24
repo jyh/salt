@@ -25,7 +25,7 @@ op-point substitutions the terminal assembly node `G-ASM` composes.
 Reuse note: the scales `z = ⌊N^{1/8}⌋`, `y = ⌊N^{1/3}⌋`, `D`, and the modulus
 `Q = opQ` are **shared byte-for-byte with the twin operating point**
 (`Salt.Chen.HeadlineW2`), so the twin's scale/threshold lemmas
-(`a12_zyD`, `a12_log_ge`, `opf_*`, `a12_eps_*`, `a12_hw0`, `a12_primeInv_le`)
+(`opf_*`, `a12_eps_*`)
 are reused directly at `x := N`.  The only Goldbach-specific pieces are the
 punctured modulus `goldPs`, the reflected residue witness, and the gold sieve
 carriers.
@@ -69,7 +69,7 @@ theorem goldOpY_eq (N : ℕ) : goldOpY N = opY N := rfl
 theorem gold_opQ_squarefree : Squarefree opQ := by
   have h : opQ = ∏ p ∈ (Finset.range opW').filter Nat.Prime, p := rfl
   rw [h]
-  exact opf_prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2
+  exact Salt.Maynard.prod_primes_squarefree fun p hp => (Finset.mem_filter.mp hp).2
 
 /-- `opQ` is even (`2 < opW'`, so `2 ∣ opQ`). -/
 theorem gold_opQ_even : Even opQ := by
@@ -317,7 +317,7 @@ theorem gold_a12_hA1 : ∃ x₁ : ℕ, ∀ N : ℕ, x₁ ≤ N →
         if n % opQ = opA % opQ ∧ Nat.Coprime (goldOpP N) (N - n) then vonMangoldt n else 0 := by
   obtain ⟨B, C, hB, hC, hbvfun⟩ := gold_a12_hBV_A1
   obtain ⟨x₂, hlev⟩ := a12_level B hB
-  obtain ⟨x₃, hcl⟩ := a12_close C hC
+  obtain ⟨x₃, hcl⟩ := a12_close C
   obtain ⟨xt, -, htower⟩ := opf_tower
   refine ⟨max (max (max x₂ x₃) xt) 4, fun N hN => ?_⟩
   have hx4 : 4 ≤ N := by omega
@@ -331,11 +331,11 @@ theorem gold_a12_hA1 : ∃ x₁ : ℕ, ∀ N : ℕ, x₁ ≤ N →
   have hlevel := hlev N (by omega) hQlog
   have hclose := hcl N (by omega) hQlog
   have hBV := hbvfun opQ opA N (opZ N) (opD N) (goldOpP N) opEps ((opQ : ℝ))
-    (goldOpP_squarefree N) (goldOpP_odd N) hPz hPlow hx4 opf_eps_pos a12_hw0 hwz
+    (goldOpP_squarefree N) (goldOpP_odd N) hPz hPlow hx4 opf_eps_pos opf_w0R3 hwz
     hQ1 (gold_opQ_coprime_P N) opf_Qma (goldOpP_coprime_N N) hQlevR hD1 hlevel hclose
   have hsup := gold_A1_lower_B_W opQ opA N (opZ N) (opD N) (goldOpP N) opEps (1 + opEps)
     ((opQ : ℝ)) (goldOpP_squarefree N) (goldOpP_odd N) hPz hPlow hz2 hzD hD1 hStop
-    opf_eps_pos a12_hw0 (le_refl _) a12_eps_lt_249
+    opf_eps_pos opf_w0R3 (le_refl _) a12_eps_lt_249
     (stepHypWPC_sharpB opEps opf_eps_pos.le a12_eps_le_1000)
     (h4_cond_of_base opEps (1 + opEps) opf_eps_pos.le (le_refl _)) hQlevR hBV
   exact hsup

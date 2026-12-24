@@ -22,7 +22,7 @@ kernelizes them.  The verdicts:
 | demand | value | needs `e^{1.6A} ≥` | least integer `A` |
 |---|---|---|---|
 | `24·Cg/δ₀` | `4.02432·10¹⁹` | `1.2488·10²⁵` | `A ≥ 36.117`, so **37** |
-| `Mfl` | `7.3379·10¹⁰⁶` | `2.2770·10¹¹²` | `A ≥ 161.696`, so **162** |
+| `Mfl` | `7.3379·10¹⁰⁶` | `2.2774·10¹¹²` | `A ≥ 161.696`, so **162** |
 
 So `162 ≤ A` clears both, and the flat terminal chain's design floor is raised from `26` to
 `162` in place (`HloExportMRFlatRoot` §1–§3, `S16FlatTerminal` §5–§7).  `162 ≥ 26`, so
@@ -33,7 +33,7 @@ for, and the terminal's own export `162 ≤ A` is what the re-fire reads.
 ⟦THE EXPONENTIAL LADDER⟧ the bumps are `Nat.le_floor` against `flatDoorM`'s definition, so
 the whole cost is one lower bound on `Real.exp`.  At `A = 37` the crude `2.7 < e` suffices
 (`2.7^59 ≈ 2.85·10²⁵` against `1.2488·10²⁵`); at `A = 162` it does NOT — `2.7^259 ≈ 5.3·10¹¹¹`
-falls short of `2.2770·10¹¹²` by a factor `4.3`, because `(e/2.7)^259 = 5.7`.  So the second
+falls short of `2.2774·10¹¹²` by a factor `4.3`, because `(e/2.7)^259 = 5.7`.  So the second
 bump is routed through `e^4 ≥ 54.598` (`Real.exp_one_gt_d9` to the fourth power, exact to
 `5·10⁻⁵`), giving `e^259 ≥ 54.598^64·2.718^3 ≈ 3.03·10¹¹²` — a `1.33×` margin, and numerals
 of ~300 digits rather than ~2850.
@@ -107,7 +107,7 @@ theorem flatDoorM_ge_bfloorConst {A : ℝ} (hA : 37 ≤ A) :
 /-! ## §2 — ⟦BUMP 2⟧ the `Mfl` floor at the terminal's `2^355` -/
 
 set_option exponentiation.threshold 4000 in
-/-- **THE DOOR MODULUS CLEARS `2^355` AT `A ≥ 162`** — `310301·(2^355+1) ≈ 2.2770·10¹¹²`
+/-- **THE DOOR MODULUS CLEARS `2^355` AT `A ≥ 162`** — `310301·(2^355+1) ≈ 2.2774·10¹¹²`
 against `e^{259.2} ≥ e^{259} ≥ 3·10¹¹²`, a `1.32×` margin.  `A ≥ 161.696` is the exact
 threshold, so `162` is the least integer that works. -/
 theorem flatDoorM_ge_pow355 {A : ℝ} (hA : 162 ≤ A) : (2 : ℕ) ^ 355 ≤ flatDoorM A := by
@@ -122,8 +122,8 @@ theorem flatDoorM_ge_pow355 {A : ℝ} (hA : 162 ≤ A) : (2 : ℕ) ^ 355 ≤ fla
 
 set_option exponentiation.threshold 4000 in
 /-- **⟦BUMP 1, AT THE TERMINAL'S OWN PINS⟧** — `s15_sel''_L_gk_witness_flat_wide`'s `hbfl`
-slot, discharged from `Cg ≤ 2·10¹²` and `1/838400 ≤ δ₀` at any `A ≥ 37`.  The two sides meet
-EXACTLY at the pins (`24·2·10¹²·838400 = 4.02432·10¹⁹`), so no numeral here is slack. -/
+slot, from `Cg ≤ 2·10¹²` and `1/(838400·c²) ≤ δ₀` with `1 ≤ c ≤ 1096`, at any `A ≥ 162`.  The
+demand is at most `4.02432·10¹⁹·c² ≤ 4.84·10²⁵`; `flatDoorM_ge_pow355` supplies `2^355`. -/
 theorem flatDoorM_bfloor_bump {A Cg δ₀ : ℝ} {c : ℕ} (hc1 : 1 ≤ c) (hcb : c ≤ 1096)
     (hA : 162 ≤ A) (hδ : 0 < δ₀)
     (hδb : 1 / (838400 * (c : ℝ) ^ 2) ≤ δ₀) (hCg : Cg ≤ 2 * 10 ^ 12) :
@@ -171,7 +171,7 @@ theorem flat162_ge_26 {A : ℝ} (hA : 162 ≤ A) : (26 : ℝ) ≤ A := by linari
 the graded twin's `Mfl` floor — and that pin is itself the image of the band-lane rider
 `log Cband ≤ 40` under `S11HoistGrade.s11_grade_floor_hoistCb_prod_le`.  CMU-HUNT traced the
 constant the corpus's own chain produces (`log Cband ≳ 22 661`, witness ERRATA W10, dominated by
-`PowRegion`'s literal double-exponential `T₀`), so the `40` is unsatisfiable AT `40` while the
+`PowRegion`'s literal double-exponential `T₀`), so the `40` fails AT THAT CONSTANT while the
 door modulus `flatDoorM A = ⌊e^{1.6A}/310301⌋₊` grows without bound in `A`.  This section
 prices the trade: **how large a band constant does a given design constant `A` tolerate?**
 

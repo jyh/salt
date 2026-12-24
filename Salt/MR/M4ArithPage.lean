@@ -194,7 +194,7 @@ Meissel–Mertens numeral `RbdSupply.mertensM_le_two_thirds`. -/
 /-- `renormaliseConst ≤ e¹⁷`: the exit constant `28·(1 + 2(log 4 + 36))·e⁸`
 (`Renormalise.renormaliseConst`) has coefficient `≤ 2123` once `log 4 ≤ 1.4`
 (`Real.log_two_lt_d9`), and `2123 ≤ e⁹` (`Salt.Tactic.le_exp_nat_of_le_pow`), so the whole is
-`≤ e⁹·e⁸`. Read once in this file; no consumer outside it. -/
+`≤ e⁹·e⁸`. Read once in this file, and outside it. -/
 theorem renormaliseConst_le_exp17 : renormaliseConst ≤ Real.exp 17 := by
   have hlog4 : Real.log 4 ≤ 1.4 := by
     have h : Real.log 4 = 2 * Real.log 2 := by
@@ -1007,9 +1007,9 @@ theorem m4_arith_door_exit {R : ChowlaRegime} {M : ℕ}
 ⟦THE ARITHMETIC OF THIS PAGE IS K-INVARIANT.⟧  Run the transitive K-invariance test on each
 statement:
 
-* `calP_door_one`, `calQK_door_one` — LEVEL 1, hence `G`-blind (`GLever.calE_gk_one`).  They
-  are re-read at the lever below (`calP_door_one_at_lever`, `calQK_door_one_at_lever`) and
-  the values are **the same numerals**, `2^{A}` and `2^{M·A}`.
+* `calP_door_one`, `calQK_door_one` — LEVEL 1, hence `G`-blind (`GLever.calE_gk_one`).  At
+  the lever (`GLever.calP_gk_one_eq`, `calQK_gk_one_eq`) the values are **the same
+  numerals**, `2^{A}` and `2^{M·A}`.
 * `a2Level1 M` — level 1, so `M4Assembly.a2DoorGrade` is `G`-FREE outright: none of its five
   summands reads the ladder above level 1.  Therefore
   `doorGrade_summand1..5_priced`, `a2DoorGrade_priced`, `m4_arith_gate4`,
@@ -1036,16 +1036,6 @@ other files (`doorChiCoeff_gk`, `chiFreeRowSq_gk`, `M4ChiSummedFreeRow{,Big}_gk`
 three twins are landed below in `§GK.socket` — one-line rewires, exactly as predicted.  Their
 proofs are otherwise the landed ones verbatim; `ThmA2.a2Mrow_gk` is the only moved object
 they read here. -/
-
-/-- **`P₁` AT THE LEVER IS THE SAME NUMERAL** — `calP_door_one` re-read at `s13GK K M`. -/
-theorem calP_door_one_at_lever (K M : ℕ) : calP (Adoor M) (s13GK K M) 1 = 2 ^ Adoor M := by
-  rw [calP, calE_gk_one]
-
-/-- **`Q₁` AT THE LEVER IS THE SAME NUMERAL** — `calQK_door_one` re-read at `s13GK K M`. -/
-theorem calQK_door_one_at_lever (K M : ℕ) :
-    calQK (Adoor M) (s13GK K M) M 1 = 2 ^ (M * Adoor M) := by
-  rw [calQK, calE_gk_one]
-  norm_num
 
 /-! ### §GK.socket — THE THREE MOVED WIRES, LANDED
 

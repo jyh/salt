@@ -45,8 +45,8 @@ explicit small constant needs this; the interface makes it honest and
 dischargeable. (The landed `BoundedGapsFromEH` escaped this because
 crude weights let `M → ∞`, absorbing any fixed Chebyshev loss.)
 
-**Why `EHall`, not `EH (1/2)`.** `M₅ ≈ 2.001`, so the level must satisfy
-`θ > 2/M₅ ≈ 0.9995`. Under `EH (1/2)` the threshold is `M > 4`, needing
+**Why `EHall`, not `EH (1/2)`.** `M₅ ≥ 2.0025` (`M5_cert`), so a level
+`θ > 0.9988 ≥ 2/M₅` is enough. Under `EH (1/2)` the threshold is `M > 4`, needing
 `k = 105` (Maynard) and gaps ≤ 600 — that variant ("Option A") reuses every
 pillar below with a bigger certificate and tuple; deferred as a follow-on.
 
@@ -174,7 +174,7 @@ exponent vectors `α β : Fin 5 → ℕ` and `Nat.factorial`:
 **Route:** (1) implement the `ℚ` defs; (2) OFF-LINE (python/scratch):
 optimize the generalized eigenproblem over the symmetric basis
 `{1, P₁, P₂, P₁², P₁P₂, P₁³, P₃, ...}` (expanded to monomials), degree ≤ 3–4
-— literature says the optimum is `M₅ ≈ 2.001`; (3) round the optimal
+— literature says the optimum is `M₅ ≈ 2.001` (we certify 2.0025); (3) round the optimal
 coefficients to small rationals, re-evaluate EXACTLY in `ℚ`, keep
 `> 2 + δ★` with `δ★ ≥ 5·10⁻⁴` if achievable (report the certified δ★ —
 it drives the whole budget sheet); (4) certify in Lean by
@@ -1476,8 +1476,8 @@ PB floor: none.
 
 ### W5-6 `Salt/Twelve/WinCore.lean` (the ratio assembly + `gaps_le_twelve`) — Opus, C
 The capstone assembly. Depends on ALL of W5-1..W5-5, `mv_I_split`, `qdiag_bridge`,
-`M5_cert1`, `FstarNorm`, and Node B (via the W5-1 `S1InnerBound` discharged for
-`yF Fstar1`). Structure: (1) `deltaPiW_lower` — feed `WindowPNT` into
+`M5_cert1`, `FstarNorm`, and Node B (via W5-1; what was proved for `yF Fstar1` is the
+corrected atom `S1InnerBoundM`). Structure: (1) `deltaPiW_lower` — feed `WindowPNT` into
 `deltaPi_lower_of` (`c := 63−ε`, shift `≤ 12`). (2) `sharp_S1_upper` — `S1 ≤
 (63N/W')·X⁵·Ical + [errors]` from `mv_I_split` + W5-1 (collision, needs Node B)
 + S1 truncation. (3) `sharp_S2m_lower` — `S2mW ≥ (Δπ/φW')·X⁶·Jcal_m − [errors]`
@@ -1633,7 +1633,7 @@ if the partition balloons past ~500 lines, land `box_marked_moment` +
 ## Card NC-2 `Salt/Twelve/InnerS2.lean` — the S2 discharge — Opus, C+
 ```lean
 def S2InnerBoundQC (k R W' : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ) (CF : ℝ) : Prop :=
-  -- LHS verbatim from S2InnerBoundQ (S2Collision.lean:796); RHS gains the CF slot:
+  -- LHS verbatim from S2InnerBoundQ (S2Collision.lean:785); RHS gains the CF slot:
   ∀ {s : ℕ}, Squarefree s → ∀ α ∈ assignments k s,
     |/- S2 inner form -/| ≤ 3 ^ s.primeFactors.card
       * (∏ p ∈ s.primeFactors, (((p:ℝ)-2)⁻¹)^2) * CF * Qdiag_gv k R W' m y
@@ -1792,7 +1792,7 @@ it via the landed `phiUpperAtom_final` (W4-0, UNCONDITIONAL) so `yside_ge_cM` is
 hypothesis-free at `Fstar1`. PB floor: none.
 
 ### NB-3 `Salt/Twelve/CollisionYF.lean` — S2 twin `collision_yF_le_S2` — Opus, C
-The S2-side analog: `s2_collision_le_QdiagW` (`S2Collision.lean:819`, `y`-generic
+The S2-side analog: `s2_collision_le_QdiagW` (`S2Collision.lean:808`, `y`-generic
 modulo `S2InnerBoundQ`) — discharge `S2InnerBoundQ (yF)` by the SAME ONE-tensor
 domination (`s2_inner_bound_N`'s `fTilde`-antitone step replaced by the `f₀≡1`
 instance), giving `|Qdiag_mW − s2CompatFormM| ≤ (c₂k²/D)·M ≤ (c₂k²/(cD))·yside`.
@@ -1837,7 +1837,7 @@ wave-5 design under-scoped the S2 side as an "audit"; the W5-7 discharge showed
 it is a full atom of the same shape as the S1 one:
 - **S1 side — `S1InnerBound k R W' (yF R W' Fstar1)`** (Node A `collision_lower_orderW_of`,
   W5-1): the sharp S1 factor-2 kill.
-- **S2 side — `S2InnerBoundQ`-for-`yF` / `s2_collision_le_QdiagW`** (`S2Collision.lean:796/809`):
+- **S2 side — `S2InnerBoundQ`-for-`yF` / `s2_collision_le_QdiagW`** (`S2Collision.lean:785/798`):
   the `s2CompatFormM ↔ Qdiag_mW` passage (`Qdiag − s2CompatForm = s2CollisionForm`,
   needed to connect `S2mW_lower`'s compat-pairs bound to `qdiag_bridge`'s sharp
   `X⁶·Jcal`). Its landed discharge `s2_inner_bound_N` uses `fTilde`-antitonicity

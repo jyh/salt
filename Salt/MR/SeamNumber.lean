@@ -251,7 +251,7 @@ theorem seam_row_number :
 /-! ## §2 — the Basel upgrade: MR's own re-pin scale `M = 4/δ` -/
 
 /-- `Σ_{j=1}^{Jb} j^{−2} ≤ π²/6`, uniformly in the cutoff — mathlib's `hasSum_zeta_two`
-against the finite partial sum.  `SeamCalibrationK.sum_invsq_Icc_le_two` pays `2` here
+against the finite partial sum.  `Salt.TwinBar.sum_inv_sq_Icc_le` pays `2` here
 (`Analysis.PSeries`' telescoping bound); this is the sharp constant. -/
 private lemma sum_invsq_Icc_le_pi_sq (Jb : ℕ) :
     ∑ j ∈ Finset.Icc 1 Jb, ((j : ℝ) ^ 2)⁻¹ ≤ Real.pi ^ 2 / 6 := by

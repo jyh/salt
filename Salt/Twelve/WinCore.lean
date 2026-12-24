@@ -55,8 +55,8 @@ there) rather than re-run the 3136-monomial `norm_num`. -/
 
 /-- The bilinear form `Σ_{p, q ∈ F} p₂ q₂·ker(p₁, q₁)` of a polynomial's coefficient list
 against a kernel on exponent vectors; the local replica of `FstarNorm`'s private `biQuad`. -/
-private def biQuadW (ker : (Fin 5 → ℕ) → (Fin 5 → ℕ) → ℚ) (F : Poly) : ℚ :=
-  (F.map (fun p => (F.map (fun q => p.2 * q.2 * ker p.1 q.1)).sum)).sum
+private abbrev biQuadW (ker : (Fin 5 → ℕ) → (Fin 5 → ℕ) → ℚ) (F : Poly) : ℚ :=
+  biQuad ker F
 
 /-- `Ical F` is `biQuadW` at the kernel `DInt (a + b)` (`rfl`). -/
 private lemma Ical_eq_biQuadW (F : Poly) : Ical F = biQuadW (fun a b => DInt (a + b)) F := rfl
@@ -69,7 +69,7 @@ private lemma Jcal_eq_biQuadW (m : Fin 5) (F : Poly) :
 factor out (`List.sum_map_mul_left`). -/
 private lemma biQuadW_scale (ker : (Fin 5 → ℕ) → (Fin 5 → ℕ) → ℚ) (F : Poly) (c : ℚ) :
     biQuadW ker (F.map (fun m => (m.1, m.2 * c))) = c ^ 2 * biQuadW ker F := by
-  unfold biQuadW
+  unfold biQuadW biQuad
   rw [List.map_map, ← List.sum_map_mul_left]
   refine congrArg List.sum (List.map_congr_left fun p _ => ?_)
   dsimp only [Function.comp]
@@ -498,20 +498,11 @@ and `qdiag_bridge`, and with `300/Dstar ≤ 10⁻⁵` so the sharp-`S₁` collis
 `win_ratio_core`'s `eps` budget. -/
 def Dstar : ℕ := 30000000
 
-/-- A product of distinct primes (`hs`) is square-free: Mathlib's
-`Finset.squarefree_prod_of_pairwise_isCoprime`, distinct primes being coprime. -/
-private lemma prod_primes_squarefreeW {s : Finset ℕ} (hs : ∀ p ∈ s, p.Prime) :
-    Squarefree (∏ p ∈ s, p) :=
-  Finset.squarefree_prod_of_pairwise_isCoprime
-    (fun p hp q hq hpq => Nat.coprime_iff_isRelPrime.mp
-      ((Nat.coprime_primes (hs p hp) (hs q hq)).mpr hpq))
-    (fun p hp => (hs p hp).squarefree)
-
 /-- `primorial D` is square-free: the product of the primes `≤ D`
-(`prod_primes_squarefreeW`). -/
+(`prod_primes_squarefree`). -/
 private lemma primorial_squarefreeW (D : ℕ) : Squarefree (primorial D) := by
   unfold primorial
-  exact prod_primes_squarefreeW (fun p hp => (Finset.mem_filter.mp hp).2)
+  exact prod_primes_squarefree (fun p hp => (Finset.mem_filter.mp hp).2)
 
 /-- Each of the five shifts `h_i ≤ 19` is below `Dstar = 3·10⁷` (`hSeq_five_zero` …
 `hSeq_five_four`, by cases on `i`). -/

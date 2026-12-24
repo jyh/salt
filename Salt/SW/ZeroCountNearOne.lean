@@ -92,7 +92,7 @@ open scoped LSeries.notation in
 /-- **The radius-resolved Prachar count near `s = 1`.** For a primitive Dirichlet character `χ`
 mod `q ≥ 2` and `0 < r < 1/2`, the zeros of `L(·,χ)` in `closedBall (1 : ℂ) r`, counted with
 multiplicity (the `MeromorphicOn.divisor` finsum, exactly the `LFunction_zero_count_le` idiom),
-number `≤ C·(1 + r·log (q + 2))` for the absolute constant `C = 7200`.
+number `≤ C·(1 + r·log (q + 2))` for an absolute constant `C` (the proof takes `7200`).
 
 Route: the Landau partial-fraction argument at `σ = 1 + r` (see the module docstring). -/
 theorem LFunction_zero_count_near_one :
@@ -282,7 +282,7 @@ Jutila 1977, p.51, Lemma 8 (Prachar p.331): the zeros of `L(s,χ)` in `α ≤ σ
 `|t − T| ≤ (1 − α)/2` number `≪ (1 − α)·log(q(T + 1)) + 1`. The corpus form is the
 radius-resolved count of §2 moved to the centre `1 + it₀`: for a primitive `χ` mod `q ≥ 2`,
 every real `t₀` and `0 < r < 1/2`, the zeros in `closedBall (1 + t₀·I) r` (with multiplicity)
-number `≤ 7200·(1 + r·log(q + |t₀| + 2))` (`LFunction_zero_count_near_one_at_height`). The
+number `≤ C·(1 + r·log(q + |t₀| + 2))` (`LFunction_zero_count_near_one_at_height`). The
 route is §2's Landau argument VERBATIM at the point `σ = 1 + r + t₀·I`: the Blaschke numeric
 `LFunction_norm_logDeriv_sub_sum'` is already stated at an arbitrary centre `2 + t₀·I` with
 `M₀ = 5(4 + |t₀|)√q(1 + log q)`; the per-zero geometry is translation-invariant
@@ -410,8 +410,8 @@ open scoped LSeries.notation in
 /-- **Jutila's Lemma 8 (Linnik's density lemma) at height.** For a primitive Dirichlet
 character `χ` mod `q ≥ 2`, every real `t₀` and `0 < r < 1/2`, the zeros of `L(·,χ)` in
 `closedBall (1 + t₀·I) r`, counted with multiplicity (the `MeromorphicOn.divisor` finsum, the
-`LFunction_zero_count_near_one` idiom), number `≤ C·(1 + r·log(q + |t₀| + 2))` for the absolute
-constant `C = 7200` — §2's constant, so that `t₀ = 0` recovers `:98` verbatim.
+`LFunction_zero_count_near_one` idiom), number `≤ C·(1 + r·log(q + |t₀| + 2))` for an absolute
+constant `C > 0` (the proof takes `7200`, §2's witness, so `t₀ = 0` recovers `:98` verbatim).
 
 Route: §2's Landau partial-fraction argument at `σ = 1 + r + t₀·I` inside the Blaschke disk
 `ball (2 + t₀·I) (3/2)` of `LFunction_norm_logDeriv_sub_sum' χ hχ hq t₀`. -/

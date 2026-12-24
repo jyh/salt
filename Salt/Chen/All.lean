@@ -157,10 +157,10 @@ import Salt.Tactic.AuditAxioms
 /-!
 # The Chen rung (`chen`) — aggregate import
 
-Design: `docs/blueprints/chen.md`. Target: **`chen_of_siegelWalfisz`**
-(`p + 2 = P₂` infinitely often, modulo the SW gate) — the same gate the
-SW arc is discharging, so the day it lands both bounded gaps AND Chen
-become unconditional. Route: Tao 254A Supp. 5 (native twin form) with
+Design: `docs/blueprints/chen.md`. Landed target: **`chen_headline`**
+(`p + 2 = P₂` infinitely often; designed modulo the SW gate) — the gate that the
+SW arc has discharged (`siegelWalfisz_holds`), so `bounded_gaps_unconditional`
+and `chen_headline` carry no hypothesis. Route: Tao 254A Supp. 5 (native twin form) with
 the BJS explicit linear sieve (arXiv:2207.09452v6) as the constants
 backbone; margin `M = 2log3 − log6 − c̄ ≈ 0.0424` at assembly
 normalization (catch #20), governed by the frozen C0 budget ledger
@@ -454,7 +454,7 @@ open Salt.Tactic in
   Salt.Chen.two_sqrt_primes_not_both_dvd Salt.Chen.efold_beta_le_single
   Salt.Chen.card_conductor_not_dvd_le Salt.Chen.general_BV_cutoff_sqrtD
   Salt.Chen.d0_window_nonempty
-  Salt.Chen.medium_survivor_price_sqrtD Salt.Chen.hNum_at_op_sqrtD
+  Salt.Chen.medium_survivor_price_sqrtD
   Salt.Chen.apDiscBilinCutoff_transpose Salt.Chen.medium_smallconductor_prime_side
   Salt.Chen.medium_band_price Salt.Chen.subblocked_box_price_reduced
   Salt.Chen.apDiscBilinCutoff_sum_alpha Salt.Chen.apDiscBilinCutoff_eq_zero_of_over

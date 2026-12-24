@@ -471,7 +471,7 @@ notes depends on it.
 ### 5a. `dh_repulsion_ordered` ↔ Jutila Theorem 2
 
 **Which Jutila object we realize.** `dh_repulsion_ordered` (`Salt/SW/TBalR8.lean:1784`,
-landed 2026-07-18 at `f1b92ca`, axiom-clean, registered `Salt/SW/All.lean:305`) realizes
+landed 2026-07-18 at `f1b92ca`, axiom-clean, registered `Salt/SW/All.lean:310`) realizes
 **(1.10) restricted to Jutila's diagonal case `χ = χ₁`** (both zeros belonging to the same real
 character), with the δ-dependent exponent `(2+ε)/(1−6δ)` replaced by the **uniform constant
 `b = 680`** on a narrower window, and the single `log D` replaced by `(log Q + 2)^{14}`. The

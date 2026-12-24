@@ -68,7 +68,7 @@ AND in `A` — and `A` indexes the cushion through `KlevF A` and `flatDoorM A`, 
 coupled, not independent.
 
 **PURELY ADDITIVE.** `logChowla2_ineffective_v7_ksarm`, `V7E.logChowla2_ineffective_v7`,
-`…_v6`, `…_v6_csarm`, `…_v6_T0arm` and every parent are byte-untouched and remain citable.  The
+`…_v6`, `…_v6_csarm`, `…_v6_T0arm` and every parent are byte-untouched.  The
 hub import (`Salt/MR/All.lean`) IS taken, with the roll-call stanza and the `#audit_axioms` line.
 -/
 
@@ -140,7 +140,7 @@ ineffectivity sits in `K_vt` AND in `A`, which indexes the cushion through `Klev
 * nothing here bears on twin primes — the transport wall is untouched at this rung.
 
 `logChowla2_ineffective_v7_ksarm`, `logChowla2_ineffective_v7`, `…_v6`, `…_v6_csarm` and
-`…_v6_T0arm` are byte-untouched and remain citable. -/
+`…_v6_T0arm` are byte-untouched. -/
 theorem logChowla2_ineffective_v7_ksarm_g0 (A₀ : ℝ) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ) (Kvt : ℕ → ℕ → ℝ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧
