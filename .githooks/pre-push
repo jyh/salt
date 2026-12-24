@@ -377,10 +377,10 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   fi
 
   # ---- ARM 3: lane names and family references in what the push adds ------
-  # Exit 3 is "could not look" (a sparse worktree without the gate's baseline, a range git cannot read): still
+  # Any exit above 1 is "could not look" (a sparse worktree without the gate's baseline, a range git cannot read): still
   # a refusal, but no commit was judged, so the advice to reword one would be wrong.
   arm_rc=0; ( cd "$ROOT" && "$PY" "$SUBJECT_GATE" --range "$RANGE" --public "$LISTS" ) < /dev/null || arm_rc=$?
-  if [ "$arm_rc" -eq 3 ]; then
+  if [ "$arm_rc" -gt 1 ]; then
     could_not_run "the subject gate" "$RANGE" "$arm_rc"; bad=1
   elif [ "$arm_rc" -ne 0 ]; then
     echo "pre-push REFUSED: the subject gate RED on ${RANGE} (${local_ref:-<ref>} -> ${remote_ref:-<ref>})." >&2
@@ -393,7 +393,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   # The ratchet form: an added line byte-identical to a baselined line of the same file passes
   # (a verbatim move); an edited line that keeps a name is NEW. CI runs the same arm.
   arm_rc=0; ( cd "$ROOT" && "$PY" "$INFRA_GATE" --range "$RANGE" ) < /dev/null || arm_rc=$?
-  if [ "$arm_rc" -eq 3 ]; then
+  if [ "$arm_rc" -gt 1 ]; then
     could_not_run "the infrastructure-name gate" "$RANGE" "$arm_rc"; bad=1
   elif [ "$arm_rc" -ne 0 ]; then
     echo "pre-push REFUSED: the infrastructure-name gate RED on ${RANGE} (${local_ref:-<ref>} -> ${remote_ref:-<ref>})." >&2

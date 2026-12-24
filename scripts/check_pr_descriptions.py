@@ -443,7 +443,7 @@ def range_mode(rev: str, cwd=None, baseline_path=None, tips=None, name=None) -> 
     return 0
 
 
-def history_mode(cwd=None, baseline_path=None) -> int:
+def history_mode(cwd=None, baseline_path=None, name=None) -> int:
     """Every subject reachable from HEAD against the accepted-debt baseline,
     in both directions: new debt reds, and so does an entry no longer found
     (a vocabulary that lost a word, or a history that was rewritten)."""
@@ -456,19 +456,24 @@ def history_mode(cwd=None, baseline_path=None) -> int:
             return COULD_NOT_LOOK
         baseline = load_subject_baseline(path)
         new, stale, refound, n = history_verdict(baseline, cwd)
+        fresh = gate.not_landed(name, cwd)
     except FileNotFoundError:
         print(f"FAIL {tag}: no baseline at {os.path.basename(path)}. A missing "
               "baseline is no statement; one holding only comments says that "
               "nothing is accepted.")
         return COULD_NOT_LOOK
-    except (OSError, ValueError, RuntimeError) as e:
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as e:
         print(f"FAIL {tag}: --history could not run: {e}")
         return COULD_NOT_LOOK
+    early = [k for k in refound if k[0] in (fresh or ())]
+    new, refound = sorted(new + early), [k for k in refound if k not in early]
+    if gate.landed_words(len(early), fresh):
+        print(gate.landed_words(len(early), fresh))
     # No `n == 0` guard: a HEAD that resolves has at least one commit, and a
     # repository with none fails in `git log` above (the self-test drives it).
     if new:
         print(f"FAIL {tag}: {len(new)} commit subject(s) carry a refused word "
-              "and are NOT in the accepted-debt baseline:\n")
+              "and the accepted-debt baseline does not accept them:\n")
         for sha, digest in new:
             print(f"  {sha}\t{digest}")
         print("\nOnly the owner accepts debt. If accepted, the lines above are the")
@@ -1028,6 +1033,9 @@ def _subject_arms() -> list[str]:
             ("an unreadable range", range_mode, ("no-such-rev..HEAD", d, b_empty), COULD_NOT_LOOK),
             ("history, all debt baselined", history_mode, (d, b_debt), 0),
             ("history, no debt baselined", history_mode, (d, b_empty), 1),
+            ("history, all debt baselined, the default branch holds it", history_mode, (d, b_debt, "main"), 0),
+            ("history, all debt baselined, the default branch does not hold it", history_mode, (d, b_debt, "master"), 1),
+            ("history, all debt baselined, no such default branch", history_mode, (d, b_debt, "gone"), 1),
             ("history, half the debt baselined", history_mode, (d, b_k4), 1),
             ("history, a stale entry", history_mode, (d, b_stale), 1),
             ("history, a malformed baseline line", history_mode, (d, b_bad), COULD_NOT_LOOK),
@@ -1113,6 +1121,8 @@ def _subject_arms() -> list[str]:
             ("--range --baseline <all debt> --public <old>", ["--range", r_kin, "--baseline", b_debt, "--public", t_old], 1),
             ("--public beside --history", ["--history", "--baseline", b_debt, "--public", t_all], 2),
             ("--default beside --ref", ["--ref", "refs/heads/main", "--default", "main"], 2),
+            ("--history --baseline <all debt> --default main", ["--history", "--baseline", b_debt, "--default", "main"], 0),
+            ("--history --baseline <all debt> --default master", ["--history", "--baseline", b_debt, "--default", "master"], 1),
             ("--msg-file <clean>", ["--msg-file", m_clean], 0),
             ("--baseline beside --open", ["--open", "--baseline", b_debt], 2),
             ("two modes at once", ["--history", "--msg-file", m_clean], 2),
@@ -1617,15 +1627,15 @@ def main() -> int:
     ap.add_argument("--public", metavar="FILE",
                     help="with --range: the tips that origin has now, `^<sha>` a line; a baselined subject is accepted in a commit "
                          "that one of them reaches (without it: that this clone's copy of origin's default branch reaches)")
-    ap.add_argument("--default", metavar="NAME", help="with --range: the name of origin's default branch (without it: main or master)")
+    ap.add_argument("--default", metavar="NAME", help="with --range and --history: the name of origin's default branch (without it: main or master)")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""),
                     help="owner/name for --open; defaults to GITHUB_REPOSITORY")
     args = ap.parse_args()
     if args.baseline is not None and not (args.range is not None or args.history):
         # A flag accepted and ignored runs a different check than the one asked.
         ap.error("--baseline applies only to --range and --history")
-    if (args.public is not None or args.default is not None) and args.range is None:
-        ap.error("--public and --default apply only to --range")
+    if args.range is None and (args.public is not None or (args.default is not None and not args.history)):
+        ap.error("--public applies only to --range, --default only to --range and --history")
     if args.self_test:
         return self_test()
     # `is not None`: an EMPTY value was asked for, and must reach the mode that
@@ -1633,7 +1643,7 @@ def main() -> int:
     if args.range is not None:
         return range_mode(args.range, None, args.baseline, args.public, args.default)
     if args.history:
-        return history_mode(None, args.baseline)
+        return history_mode(None, args.baseline, args.default)
     if args.msg_file is not None:
         return msg_file_mode(args.msg_file)
     if args.body_file is not None:

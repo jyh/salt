@@ -326,12 +326,12 @@ jobs:
           # reachable from HEAD against scripts/private_paths_message_baseline.tsv
           # (sha + shape only -- never the line, which would trip the tree ratchet).
           # Anything NEW reds, on every push, on every branch.
-          python scripts/check_private_paths.py --messages
+          python scripts/check_private_paths.py --messages --default "${{ github.event.repository.default_branch }}"
 
       - name: every commit subject against the accepted-debt baseline (desk QA)
         # Red in both directions: a subject carrying a refused word that the
         # owner has not accepted, and a baseline row history no longer carries.
-        run: python scripts/check_pr_descriptions.py --history
+        run: python scripts/check_pr_descriptions.py --history --default "${{ github.event.repository.default_branch }}"
       - name: History ratchet (what each commit INTRODUCED -- the arm --range cannot be)
         run: |
           # ⭐⭐⭐ PORTED FROM x86lean 2026-09-10 ON THE HELM'S RULING (FLEET.md 48491666).
@@ -348,10 +348,10 @@ jobs:
           # seen by any gate.
           # ⚠️ `fetch-depth: 0` is load-bearing -- the arm REFUSES a shallow clone by
           # name rather than walking a truncated history and reporting success.
-          python scripts/check_private_paths.py --history
+          python scripts/check_private_paths.py --history --default "${{ github.event.repository.default_branch }}"
           # The same population for infrastructure names (saltbench's arm, ported with the gate): what each
           # commit INTRODUCED, against scripts/infra_names_history_baseline.tsv; refuses a shallow clone.
-          python scripts/check_infra_names.py --history
+          python scripts/check_infra_names.py --history --default "${{ github.event.repository.default_branch }}"
 
   pr-descriptions:
     name: no private-record path in PR titles/bodies (the forge-side prose)
