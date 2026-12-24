@@ -89,6 +89,12 @@ for need in "$ROOT/$GATE" "$ROOT/$TRAILER_GATE" "$ROOT/$SUBJECT_GATE" "$ROOT/$IN
     exit 1
   fi
 done
+# could_not_run <gate> <range>: a gate's exit 3. It names no finding, because there is none.
+could_not_run() {
+  echo "pre-push REFUSED: $1 could NOT RUN on $2 (exit 3). Its line above says what it could not read." >&2
+  echo "  No commit was judged: do not reword one. In a sparse worktree the gate's data" >&2
+  echo "  files may not be on disk: git sparse-checkout add '/scripts/'" >&2
+}
 BASELINE_ARG=
 [ -f "$ROOT/$HISTORY_BASELINE" ] && BASELINE_ARG="$ROOT/$HISTORY_BASELINE"
 
@@ -364,7 +370,12 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   fi
 
   # ---- ARM 3: lane names and family references in what the push adds ------
-  if ! ( cd "$ROOT" && "$PY" "$SUBJECT_GATE" --range "$RANGE" ) < /dev/null; then
+  # Exit 3 is "could not look" (a sparse worktree without the gate's baseline, a range git cannot read): still
+  # a refusal, but no commit was judged, so the advice to reword one would be wrong.
+  arm_rc=0; ( cd "$ROOT" && "$PY" "$SUBJECT_GATE" --range "$RANGE" ) < /dev/null || arm_rc=$?
+  if [ "$arm_rc" -eq 3 ]; then
+    could_not_run "the subject gate" "$RANGE"; bad=1
+  elif [ "$arm_rc" -ne 0 ]; then
     echo "pre-push REFUSED: the subject gate RED on ${RANGE} (${local_ref:-<ref>} -> ${remote_ref:-<ref>})." >&2
     echo "  The findings above name the commit and the surface, never the word." >&2
     echo "  Reword the commit now (amend or rebase): a pushed subject stays in" >&2
@@ -374,7 +385,10 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   # ---- ARM 4: no NEW host or account name in what the push adds (ruling 3, 2026-10-07) ----
   # The ratchet form: an added line byte-identical to a baselined line of the same file passes
   # (a verbatim move); an edited line that keeps a name is NEW. CI runs the same arm.
-  if ! ( cd "$ROOT" && "$PY" "$INFRA_GATE" --range "$RANGE" ) < /dev/null; then
+  arm_rc=0; ( cd "$ROOT" && "$PY" "$INFRA_GATE" --range "$RANGE" ) < /dev/null || arm_rc=$?
+  if [ "$arm_rc" -eq 3 ]; then
+    could_not_run "the infrastructure-name gate" "$RANGE"; bad=1
+  elif [ "$arm_rc" -ne 0 ]; then
     echo "pre-push REFUSED: the infrastructure-name gate RED on ${RANGE} (${local_ref:-<ref>} -> ${remote_ref:-<ref>})." >&2
     echo "  The findings above name file:line, never the name. Drop the name from the" >&2
     echo "  line (a role word, a pool number); the baseline grows only by a reviewed act." >&2
