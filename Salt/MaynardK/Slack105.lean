@@ -50,12 +50,6 @@ lemma simplexInt_one105_nonneg : (0 : ℝ) ≤ ((simplexInt one105 : ℚ) : ℝ)
     positivity
   exact_mod_cast h
 
-omit [Salt.Maynard.TupleChoice] in
-/-- `phiAtomSum` is a sum of nonnegative terms. -/
-lemma pas_nonneg105 (z W' : ℕ) : 0 ≤ Salt.Maynard.phiAtomSum z W' := by
-  unfold Salt.Maynard.phiAtomSum
-  exact Finset.sum_nonneg fun r _ => by positivity
-
 /-! ## The scalar closure over real atoms -/
 
 set_option maxHeartbeats 4000000 in
@@ -404,7 +398,7 @@ theorem winSlackM105_ev (hle : ∀ i : Fin 105, hSeq 105 i ≤ 743) :
   -- === modulus facts at `W' = primorial D` ===
   set W' : ℕ := primorial D with hW'def
   have hW'sqf : Squarefree W' := primorial_sqf' D
-  have hW'pos : 0 < W' := primorial_pos'' D
+  have hW'pos : 0 < W' := primorial_pos D
   have hW'r : (0 : ℝ) < (W' : ℝ) := by exact_mod_cast hW'pos
   have hφW'pos : (0 : ℝ) < (W'.totient : ℝ) := by
     exact_mod_cast Nat.totient_pos.mpr hW'pos
@@ -495,7 +489,7 @@ theorem winSlackM105_ev (hle : ∀ i : Fin 105, hSeq 105 i ≤ 743) :
     rw [div_le_iff₀ hκpos] at hle
     rw [hXdef]; linarith only [hle]
   have hPASnn : 0 ≤ PAS := by
-    rw [hPASdef]; exact pas_nonneg105 R W'
+    rw [hPASdef]; exact pas_nonneg R W'
   have hPASle : PAS ≤ 4 * X + Cpas := by
     have h := hpasfun R hR2
     rw [← hLRdef] at h

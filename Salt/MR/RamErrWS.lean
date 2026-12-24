@@ -455,7 +455,7 @@ structure DoorCapErrWS (M Nd q Xd P Q : ℕ) (b cf : ℕ → ℂ) (Tann E Mtail 
       + (2 * (q.totient : ℝ) * Tann
             + 7 * (q.totient : ℝ) * (((2 * Nd : ℕ)) : ℝ) / q) * Mtail) ≤ E
 
-/-- **⟦THE `E_binder` WIRE — UNCONDITIONAL⟧** (`m4_capE_at_door`).
+/-- **⟦THE `E_binder` WIRE — FROM `DoorCapErrWS`⟧** (`m4_capE_at_door`).
 `M4CapWire.DoorCapBase.E_binder` at the door datum, from `DoorCapErrWS` alone.
 
 This is `m4_capE_at_door_of_hcoef` with its fatal hypothesis GONE: where that theorem asks

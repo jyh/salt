@@ -31,7 +31,7 @@ def BrunStatement : Prop :=
 
 Infinitely many `n` with `Ω(n(n+2)) ≤ 20` — the corpus's first lower-bound sieve.
 
-`Salt/BrunLower/TwinInstance.lean:789` · commit `d11e3a02` · 2026-07-12 · ledger `Salt/BrunLower/All.lean:86`
+`Salt/BrunLower/TwinInstance.lean:763` · commit `d11e3a02` · 2026-07-12 · ledger `Salt/BrunLower/All.lean:86`
 
 ```lean
 theorem twin_almost_prime :
@@ -65,7 +65,7 @@ theorem chen_goldbach : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N →
 
 **Siegel–Walfisz, unconditional**: for every `A > 0` and `C > 0` there is a `K` such that, at every `x ≥ 2`, `|ψ(x;q,a) − x/φ(q)| ≤ K·x/(log x)^A` uniformly for `1 ≤ q ≤ (log x)^C`, `a` reduced.
 
-`Salt/SW/Gate.lean:150` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:254`
+`Salt/SW/Gate.lean:150` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:257`
 
 ```lean
 theorem siegelWalfisz_holds : Salt.BV.SiegelWalfisz
@@ -84,7 +84,7 @@ def SiegelWalfisz : Prop :=
 
 **Bounded prime gaps, unconditionally**: `∃ C`, infinitely many prime pairs within `C`. The gate composed with the BV+Maynard chain.
 
-`Salt/SW/Gate.lean:376` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:254`
+`Salt/SW/Gate.lean:376` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:257`
 
 ```lean
 theorem bounded_gaps_unconditional :
@@ -116,7 +116,7 @@ theorem gaps_le_270 : ∀ N : ℕ, ∃ p q : ℕ, N < p ∧ N < q ∧ p ≠ q �
 
 ### `Salt.ThreePrimes.three_primes`
 
-**Vinogradov's three-primes theorem** in Lean 4: every sufficiently large odd number is a sum of three primes.
+**Vinogradov's three-primes theorem** in Lean 4: every sufficiently large odd number is a sum of three primes. Declared with `sorry` on 2026-10-16 (`ffd517c`, the date and commit cells, by law 2) and proved the same day (`37324439`).
 
 `Salt/ThreePrimes/Assembly.lean:800` · commit `ffd517c4` · 2026-10-16 · ledger `Salt/ThreePrimes/All.lean:30`
 
@@ -130,7 +130,7 @@ theorem three_primes :
 
 ### `Salt.Vk.zeta_zero_free_region_pow`
 
-**The power zero-free region, θ = 3/4** — the first in any public artifact as of 2026-08-11 (see the priority survey): `Re ρ ≤ 1 − c/((log|Im ρ|)^{3/4}(loglog|Im ρ|)³)` for some `c > 0` and `T₀ ≥ 3`, at every zero with `|Im ρ| ≥ T₀`.
+**The power zero-free region, θ = 3/4** (no priority is claimed: see `papers/flagship/ERRATA.md`, F66): `Re ρ ≤ 1 − c/((log|Im ρ|)^{3/4}(loglog|Im ρ|)³)` for some `c > 0` and `T₀ ≥ 3`, at every zero with `|Im ρ| ≥ T₀`.
 
 `Salt/Vk/GrowthPow.lean:424` · commit `ef3fa95d` · 2026-07-18 · ledger `Salt/Vk/All.lean:136`
 
@@ -160,7 +160,7 @@ def VmvtBound (k r x : ℕ) : Prop :=
 
 ### `Salt.Weil.norm_kloosterman_le_two_sqrt`
 
-**The Weil bound** for Kloosterman sums: `‖S(a,b;p)‖ ≤ 2√p` for odd `p` and `a, b ≠ 0`.
+**The Weil bound** for Kloosterman sums: `‖S(a,b;p)‖ ≤ 2√p` for odd `p` and `a, b ≠ 0`. `norm_kloosterman_prime_unit` (Salt/Weil/CompositeFull.lean) has it at `p = 2` too, and for every `b` when `a ≠ 0`.
 
 `Salt/Weil/Descent.lean:210` · commit `6557fc2b` · 2026-07-17 · ledger `Salt/Weil/All.lean:53`
 
@@ -176,7 +176,7 @@ theorem norm_kloosterman_le_two_sqrt {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
 
 **λ-non-pretentiousness, unconditional**: for every `Q ≥ 1` there are `x₀` and `C` such that, for `x ≥ x₀` and `|t| ≤ Q·x`, `(1/4)·loglog x − 4·logloglog(|t|+16) − C ≤ 𝔻(λ, n^{it}; x)²` — the campaign's oldest open hypothesis, closed.
 
-`Salt/MR/NonPretClose.lean:49` · commit `ca846938` · 2026-07-19 · ledger `Salt/MR/All.lean:571`
+`Salt/MR/NonPretClose.lean:49` · commit `ca846938` · 2026-07-19 · ledger `Salt/MR/All.lean:574`
 
 ```lean
 theorem lambda_nonpret :

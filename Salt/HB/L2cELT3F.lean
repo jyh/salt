@@ -64,8 +64,7 @@ variable {q : ℕ}
 /-- **The T3 junk-block guard** (family-local per catch #245, verbatim shape): the small-base
     squarefull corner `m = p^e`, `p` prime `≤ Zz z`, `e ≥ 2`, `z^{1/4} < m`.  Excluded from the
     T3 slice — the junk row owns them (`J2` cannot absorb them). -/
-def T3FJunkBlock (z m : ℕ) : Prop :=
-  ∃ p e : ℕ, p.Prime ∧ p ≤ Zz z ∧ 2 ≤ e ∧ m = p ^ e ∧ (z : ℝ) ^ ((1 : ℝ) / 4) < (m : ℝ)
+abbrev T3FJunkBlock (z m : ℕ) : Prop := T2JunkBlock z m
 
 open Classical in
 /-- **The guarded T3 slice** — the biprime support (`n₊`, `n₋` both prime, `z ≤ n₋`) with the
@@ -137,7 +136,7 @@ lemma t3f_summand_cap (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x n 
           * T2Wt x (nMinus χ (n + 2)) := by
   have hleft := t3f_left_le χ hsq hn hP hM
   have hright := t2_right_cap χ hsq hz2 hn
-  have hLt0 : 0 ≤ LamTilde χ (n + 2) := lamTilde_nonneg χ hsq (n + 2)
+  have hLt0 : 0 ≤ LamTilde χ (n + 2) := LamTilde_nonneg χ hsq (n + 2)
   have h2L0 : (0 : ℝ) ≤ 2 * Lwin x := by have := Lwin_nonneg x; linarith
   calc (LamTilde χ n - Λ n) * LamTilde χ (n + 2)
       ≤ (2 * Lwin x) * LamTilde χ (n + 2) := mul_le_mul_of_nonneg_right hleft hLt0

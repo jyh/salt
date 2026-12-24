@@ -42,9 +42,9 @@ means a caller who picks a huge `g` picks a huge outer scale, and no export can 
 
 ⟦THE HONEST COEFFICIENT⟧  The builder's own outer scale is
 `log x ≤ (30/ε)·log H₊ + 2·log(P+1)`, and at the flat instantiation `P = 4^⌊ε²H₊⌋` the
-`P`-term dominates: `log x ≈ 2·log 4·ε²·H₊ = 1.386·ε²·H₊`.  The rider's budget is
-`31·H₊/ε`.  The ratio of admissible to constructed is therefore `31/(1.386·ε³) = 22.4/ε³`,
-which at the terminal's `ε ≤ 1/500` is `≥ 2.8·10^9` — **nine orders in the coefficient**, not
+`P`-term dominates: `log x ≈ 2·log 4·ε²·H₊ = 2.773·ε²·H₊`.  The rider's budget is
+`31·H₊/ε`.  The ratio of admissible to constructed is therefore `31/(2.773·ε³) = 11.2/ε³`,
+which at the terminal's `ε ≤ 1/500` is `≥ 1.39·10^9` — **nine orders in the coefficient**, not
 four.  (The `4`-orders reading in the 0802 dossier addendum was a coefficient-only estimate; the
 byte-read of `xceil_flat_P`/`xceil_flat_step` gives the figure above.)  Either way the builder's
 own `x` sits far inside the rider, so the rider costs the terminal nothing it does not already
@@ -101,7 +101,7 @@ the `max` and gets the clean endpoint-only ceiling — the hypothesis
 `XCeil.s16_baseScaleCap96_L_of_xceil` and `KLever.s16_baseScaleCapEnd_L_of_xceil` read.
 
 The rider is a constraint on the CALLER, not on the builder: the builder's own `x` satisfies
-`log x ≈ 1.386·ε²·H₊`, some `22.4/ε³ ≥ 2.8·10^9` times inside the rider's budget at
+`log x ≈ 2.773·ε²·H₊`, some `11.2/ε³ ≥ 1.39·10^9` times inside the rider's budget at
 `ε ≤ 1/500`. -/
 theorem chowlaRegimeFlat_exists_param_head_gceil (A : ℝ) (hA : 26 ≤ A) (eps : ℚ)
     (heps : 0 < eps) (heps1 : eps ≤ 1 / 2) (Hlo₀ : ℕ) (g : ℕ → ℕ → ℕ)
@@ -422,8 +422,8 @@ under the `g`-rider; and the endpoint ceiling `loglog H₊ ≤ 2·e^{1.6A}` the 
 gives), plus the terminal's own `ε ≥ 1/500`, the base-scale cap holds at `K = KlevF A`.
 
 This is what CAP-SCOPE's verdict asked for: the cap is FALSE at `K = 32000000` and TRUE at
-`K = KlevF A`, and the two are separated by exactly the coefficient comparison
-`2 < kcap·log 2`. -/
+`K = KlevF A`, where the coefficient comparison `2 < kcap·log 2` is what the raised lever
+needs. -/
 theorem s16_baseScaleCap96_L_at_klevF {A : ℝ} (hA : 26 ≤ A) {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M) (heps500 : (1 : ℚ) / 500 ≤ R.eps)
     (hx : Real.log ((R.x : ℕ) : ℝ) ≤ 31 / (R.eps : ℝ) * ((R.Hhi : ℕ) : ℝ))

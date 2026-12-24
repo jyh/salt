@@ -334,7 +334,7 @@ UNIFORM in `q`, `χ`, `X` and `t`, with
 The χ-analogue of the `NonPretClose.lean` glue: the `λ·χ̄` Liouville split
 (`pretDistSq_lamChi_split`) plus the sharp real Mertens-2
 (`S(X) ≥ loglog X + M − 12/log X`, and `12/log X ≤ 12` for `X ≥ e`) plus the `≥`-side of
-the χ-Euler bridge.  `K = 12 + K₀ − M` with `K₀` the bridge constant and `M` the
+the χ-Euler bridge.  The proof takes `K = 12 + K₀ − M` with `K₀` the bridge constant and `M` the
 Meissel–Mertens constant.  This is the input the H2 leg feeds to the zero-free-region
 lower bound on `log‖L‖` (NOT proved here — that is the next stone). -/
 theorem chi_dist_bridge :

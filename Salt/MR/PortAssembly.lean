@@ -26,9 +26,9 @@ The KMT port's closing wave.  Two deliverables:
   `q`-vs-`T` gates and nothing else in front of the socket's conclusion.
 
 **NOT built here (the wave's honest STOP):** A3 (the 𝒰-exit compose) and A4
-(`M4ChiSummedFreeRow`).  §7's docstring states why the rate chain's own `hxi` is still open —
-it is stated in a shape (`Re < 1/2`) that no Siegel fold reaches, and the repair is a
-statement change in landed files, i.e. Fable/human tier.
+(`M4ChiSummedFreeRow`).  §7's docstring states why the rate chain's own `hxi` was open at this
+wave: it was stated in a shape (`Re < 1/2`) that no Siegel fold reaches.  The restatement landed
+since, and `PortClose.mmuChiRate_holds_gated` discharges it.
 
 ## THE FINDING that shapes A1 (why the `φ(q)` disappears)
 
@@ -1140,7 +1140,7 @@ theorem halaszPrimesChiGated_of_price_of {c_vk C₁ C₂ C₃ T₀e : ℝ}
 price (`per_pair_contour`).  This is stone C's residue discharged: the socket's diagonal term
 is `P`, not `φ(q)·P`.
 
-The decay constant is `c = min(c_vk/(2K₄), c₀/(2Cκ), 1/10)`: the first two match the two
+The proof's decay constant is `c = min(c_vk/(2K₄), c₀/(2Cκ), 1/10)`: the first two match the two
 prices' contour depths against the socket's `D₄(qT)` (via `D4_5T1_le_D4` and `D3_5T1_le`,
 then `logDn_mono` for `D₄(T) ≤ D₄(qT)`), the third is what makes `1/T ≤ exp(−c log P/D₄(qT))`
 at `P ≤ T^10`.  The `(log qT)²` factor absorbs `D₅(5T+1)` and `D₄(5T+1)` (`D5_5T1_le`,
@@ -1162,7 +1162,7 @@ theorem halaszPrimesChiGated_of_price {c_vk C₁ C₂ C₃ T₀e : ℝ}
 ⟦THE FINDING, stated before the theorem because it is the wave's main adjudication.⟧
 
 The rate chain's named hypothesis (`mmuChiRate_of_carve`, `lambdaChiSummatory_of_carve`,
-`carve_of_half`, and the landed `twisted_rect_zero_free_split`'s `hcarve`) is the STRONG form
+`carve_of_half`, and the landed `twisted_rect_zero_free_split`'s `hcarve`) was then the STRONG form
 
   `∀ q, ∀ χ ≠ 1, ∀ ρ, L(ρ,χ) = 0 → Im ρ = 0 → Re ρ < 1/2`.
 
@@ -1186,12 +1186,12 @@ So the honest deliverable is `siegel_real_carve` below: the real-zero carve at A
 obeying the single gate `q^{1/16}·W ≤ K`, `K > 0` ineffective.  §8 consumes it to discharge
 the region hypothesis of §6's socket outright.
 
-⟦THE RESIDUAL, named exactly⟧ the rate chain's `hxi` is stated at `Re < 1/2` and therefore
-still open; the repair is a ONE-LINE hypothesis weakening in the landed files (state `hxi` at
+⟦THE RESIDUAL AT THIS WAVE, CLOSED SINCE⟧ the rate chain's `hxi` was stated at `Re < 1/2` and so
+was open; the repair was a ONE-LINE hypothesis weakening in the landed files (state `hxi` at
 `ρ.re ≤ 1 − vkShallowWidth (1/10^6) q H` instead of `ρ.re < 1/2`, which is what
 `mmuChiRate_nonprincipal` already consumes through `carve_of_half`), plus the `q ≤ (log x)^{12}`
-gate that `MmuChiRate` already carries.  That is a statement change in landed files —
-Fable/human tier, iron rule 5 — so this wave does not make it; it names it.
+gate that `MmuChiRate` already carries.  It landed as `XiCarveWidth`, and
+`PortClose.mmuChiRate_holds_gated` is the rate with no hypothesis left.
 
 The two arms of the fold: non-real characters need NO Siegel (the effective classical region
 `zero_free_region_all'` fires, its carve-out satisfied by the left disjunct), and real

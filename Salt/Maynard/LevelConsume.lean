@@ -19,7 +19,7 @@ analog under the BV-shaped `HasLevel (1/2)`: identical Cauchy–Schwarz +
 Rankin + level bound, with the modulus range shrunk from `⌊√N⌋` to the haircut
 range `⌊√N/(log N)^B'⌋` that `HasLevel` controls.  The sieve's real moduli
 (`W·R² ≈ N^{2/5}`) sit well inside this shrunk range, so the downstream
-consumer (`S2m_ge_compatMain_lod`) is unaffected.
+consumer (`S2m_ge_compatMain_lod_uniform`) is unaffected.
 -/
 
 open Finset Filter

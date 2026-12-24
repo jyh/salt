@@ -119,12 +119,12 @@ theorem twinSingularSeries_lt_two : twinSingularSeries < 2 := by
 
 /-! ## HL-3a — the order-sharp upper bound (wrapper) -/
 
-/-- **Order-sharp upper bound.**  There is a constant `C > 0` (here `C = 25700`)
+/-- **Order-sharp upper bound.**  There is a constant `C > 0` (the proof takes `C = 25700`)
 with `twinPrimeCounting N ≤ C·N/(log N)²` for all large `N` — the landed Selberg
 sieve `Salt.M5BigO.nat_absorb`, packaged as an eventual bound.  The sharp constant
 `𝔖 = 2·Π₂ ≈ 1.32` is the Hardy–Littlewood prediction; the sharp `(4+ε)·𝔖`
 order bound is the registered HL-3b arc gated on Mertens' third theorem.
-⟦ERRATUM 2026-09-24: HL-3b landed at `C = 90` (`twinCounting_upper_sharp`); the
+⟦ERRATUM 2026-09-24: HL-3b landed with `C ≤ 100` (proof `C = 90`, `twinCounting_upper_sharp`); the
 `(4+ε)·𝔖` bound is HL-3c, never fired, and its Mertens gate landed 2026-07-17.⟧
 ⟦ERRATUM 2026-09-25: HL-3c is `(8+ε)·𝔖 = (16+ε)·Π₂` (`Sel.twinCounting_upper_selberg`);
 `(4+ε)·𝔖` is Bombieri–Davenport, not built.⟧ -/

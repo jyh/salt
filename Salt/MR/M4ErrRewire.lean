@@ -51,9 +51,9 @@ row repair needs the stone strictly upstream of the seam row.  Its route is unch
 
 The product is `16·log₂(2X)/(X·P)` — `ramP2mass_direct`'s grade verbatim, with `hwin` gone.
 
-Three of `SmallStones`' helpers on the `Σ` side (`card_ramP2_cofactors_le`,
-`ramP2_inner_row_le`, `ramP2_dom_sum_le`) are `private` there, so they are re-derived here
-verbatim; this is `SeamCalibrationK`'s own precedent for `TypicalPrice`'s privates.
+Of `SmallStones`' helpers on the `Σ` side `card_ramP2_cofactors_le` is public; the two that are
+`private` there (`ramP2_inner_row_le`, `ramP2_dom_sum_le`) are re-derived in `M4P2MR`, not here;
+this is `SeamCalibrationK`'s own precedent for `TypicalPrice`'s privates.
 
 ## §2's grade arithmetic (the refuter's page)
 

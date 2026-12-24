@@ -64,7 +64,7 @@ terminal theorem's `M ≤ 2·N`.  Resolution: apply the terminal theorem at `N' 
 `n = 2^k`, which is not prime (`2^k` even, `> 2`).  For `k ≤ 1` the pieces `(0,1]`, `(1,3]` are
 `O(1)` and fall under the crude/empty fallback.
 
-### ★ THE OPERATING-POINT BUDGET GAP (catch — see the closing flag) ★
+### ★ THE OPERATING-POINT BUDGET GAP (target `hA3_bundle` proved since in `FinA3c`) ★
 
 The task's premise "`X_box·M_piece ~ x` per box" does **NOT** hold on the WINDOW route as landed,
 because the `m`-range is priced in ONE shot (not dyadically sub-blocked in `m`, unlike the SW3
@@ -94,8 +94,8 @@ lands the per-box thresholds honestly (`cutoff_BV_at_op`, the `M ≤ 2N` re-inde
 2. `cutoff_BV_at_op` — `general_BV_cutoff_unconditional` with the `herr_div` slot discharged via
    `DivisorBound.hdiv_discharge` (the operating relations `D ≤ √x`, `√x ≤ 4X`, `X·M ≤ x²`), the
    rest exposed as the structural operating-point bundle (item A / FLOOR).
-3. `cutoff_BV_at_piece` — item 2 re-indexed to the dyadic piece (`N := 2^k`), transporting the
-   price to `blockPrimeInd (pieceN k)`; the direct `hprice_hi`/`hprice_lo` supplier.
+3. `sum_norm_apDiscBilinCutoff_pieceN` — the piece transport: the price at `N := 2^k` is the
+   price at `blockPrimeInd (pieceN k)`; with item 2, the `hprice_hi`/`hprice_lo` supplier.
 -/
 
 namespace Salt.Chen

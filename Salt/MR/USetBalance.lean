@@ -578,7 +578,7 @@ that §7's exit byte-fits the row's `hU` slot — the set
 `(seamAnn X Tann ∖ seamBall X t₁) ∩ Uset fb Pseq Qseq δ Jset`, the integrand
 `‖spoly N a t‖^2`, and the direction of the inequality are the row's, verbatim.
 
-The plug-point is `prop_A3_T1_row_split_weighted` (`SeamBallWeighted`:248) rather than
+The plug-point is `prop_A3_T1_row_split_weighted` (`SeamBallWeighted`:245) rather than
 `prop_A3_T1_row_station` (`SupStation`:414): the station's extra content is a PRODUCED `t₁`
 (a near-minimiser it manufactures), whereas §7's exit needs `t₁` as a FREE parameter (the
 far-leg radius `Rrad ≤ |t − t₁|` and the ball datum `pretDistSq … (costwist t₁)` are stated
@@ -618,7 +618,7 @@ theorem hU_discharged :
           cofactorRbd cg Cb X θ ((kk j : ℕ) : ℝ) ((Mt j : ℕ) : ℝ) (Dmax + 1) Rrad ≤ Rbar) →
         2 ≤ ⌊H * Real.log (P : ℝ)⌋₊ →
         (∫ t in (-Tann)..Tann, ‖ramErr H N Xd P Q a (ellLin g) cf t‖ ^ 2) ≤ E →
-        -- the row's own frame (`SeamBallWeighted`:248), `hU` ABSENT
+        -- the row's own frame (`SeamBallWeighted`:245), `hU` ABSENT
         X ≤ (N : ℝ) → (N : ℝ) ≤ 2 * X → (∀ n : ℕ, (n : ℝ) ≤ X → a n = 0) →
         (∀ t : ℝ, seamT0 X ≤ |t| → |t| ≤ Tann → |t - t₁| ≤ seamRad X →
           ∀ m : ℕ, m ≤ N → ‖spolyA a t m‖ ≤ S * m / (1 + |t - t₁|)) →

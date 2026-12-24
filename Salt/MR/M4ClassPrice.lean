@@ -226,7 +226,7 @@ refutation collapsed it: **one** dilation already lands a coprime class, because
 single step, and the dilated frequency `d₀·0 = 0` needs no second split.  So the recursion
 has depth `1` and is a plain `by_cases`. -/
 
-/-- **THE NON-COPRIME BRANCH AT THE LEVER** — `norm_sum_windowClass_memS_dilate` (:256). -/
+/-- **THE NON-COPRIME BRANCH AT THE LEVER** — `norm_sum_windowClass_memS_dilate` (:258). -/
 theorem norm_sum_windowClass_memS_dilate_gk (K : ℕ) {M J q r H n : ℕ} {W : ℝ} (hM : 1 ≤ M)
     (hq : 0 < q) (hqW : (q : ℝ) ≤ W)
     (hW : W < ((calP (Adoor M) (s13GK K M) 1 : ℕ) : ℝ)) :
@@ -574,19 +574,14 @@ fact, still carried symbolically), and the same free-`A,B` block lemma
 `M4BridgeIntegral.sum_Ioc_absWindowSum_sq_div_le` underneath.  Only the endpoint constant is
 `4` in place of `3`. -/
 
-/-- `drop_arith` at slack `4`: from `u + v ≤ 2 * w + 4` and `4 ≤ u`, both `(u - 4) + v ≤ 2 * w`
-and `u ≤ (u - 4) + 4` (`omega`). Private; read once in this file. -/
-private lemma drop_arith_four {u v w : ℕ} (h : u + v ≤ 2 * w + 4) (h4 : 4 ≤ u) :
-    (u - 4) + v ≤ 2 * w ∧ u ≤ (u - 4) + 4 := by omega
-
 /-- **A SLACK-`4` BLOCK IS FITTED AFTER THE DROP** — the slack-`4` sibling of
 `dilBlock_fitted`, stated at the slack itself rather than at §5's `dilLen`, because ⟦R2⟧'s
 block and window are BOTH uniform.  `M4NonCoprime.dilBlock_reindex_fit` is exactly this
 lemma's `hslack`, at `B := ⌊B/d₀⌋`, `L := ⌊H/d₀⌋ + 1`, `A := ⌊A/d₀⌋ − 1`: discarding the top
 `4` indices restores the TIGHT fit `B' + L ≤ 2A`, and the discarded range is `≤ 4` wide. -/
 theorem slack4_fitted {B L A : ℕ} (hslack : B + L ≤ 2 * A + 4) (h4 : 4 ≤ B) :
-    (B - 4) + L ≤ 2 * A ∧ B ≤ (B - 4) + 4 :=
-  drop_arith_four hslack h4
+    (B - 4) + L ≤ 2 * A ∧ B ≤ (B - 4) + 4 := by
+  omega
 
 /-- **THE DROP LEMMA AT SLACK `4`** — `sum_Ioc_drop_top` with one more index peeled.  Peeling
 the top `≤ 4` indices off a block costs `4` times the per-index trivial bound and nothing
@@ -774,7 +769,7 @@ theorem m4_gradeGate_direct_of_sq {R : ChowlaRegime} {C δ : ℝ} {Braw : ℕ �
         Real.sqrt_le_sqrt (hdel H hlo hhi)
     _ = mrtDeliveredGrade (C / 2) H := Real.sqrt_sq hG0
 
-/-- **⟦U3, SPLIT⟧ `m4_gradeGate_direct_split`** — the twin of `m4_gradeGate_direct` (:736) at
+/-- **⟦U3, SPLIT⟧ `m4_gradeGate_direct_split`** — the twin of `m4_gradeGate_direct` (:731) at
 the head's constant grade (second-road freeze v2, wave ①; the family's contract is
 `M4Exit` §7).  **This is the critical-path step of the split road**: it is the discharge every
 register above the block level routes its budget line through.
@@ -1037,33 +1032,7 @@ theorem m4_blockMeanSqSupQ_of_classPrice_gk (K : ℕ) {R : ChowlaRegime} {M k : 
   have hQB : (0 : ℝ) ≤ (q : ℝ) ^ 2 * B H ^ 2 := by positivity
   exact mul_le_mul_of_nonneg_right hc hQB
 
-/-- **THE RE-CUT ROW INPUT AT THE LEVER** — `M4RowMeanSqUnphased` (:895). -/
-def M4RowMeanSqUnphased_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ) (MS : ℕ → ℝ) : Prop :=
-  ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ i < k,
-    1 / (doorLadder R.x H (i + 1) : ℝ)
-        * (∫ y in (doorLadder R.x H (i + 1) : ℝ)..(2 * (doorLadder R.x H (i + 1) : ℝ)),
-            ‖((1 / (H : ℝ) : ℝ) : ℂ)
-                * shortSum (doorSievedCoeff_gk K M)
-                    (seamS0 (2 * doorLadder R.x H (i + 1))
-                      (doorLadder R.x H (i + 1) : ℝ)) y (H : ℝ)‖ ^ 2)
-      ≤ MS H
-
-/-- **THE ORDER PIN AT THE LEVER** — `m4_rowMeanSqUnphased_eq_phased_zero` (:915). -/
-theorem m4_rowMeanSqUnphased_eq_phased_zero_gk (K : ℕ) (R : ChowlaRegime) (M k : ℕ)
-    (MS : ℕ → ℝ) :
-    M4RowMeanSqUnphased_gk K R M k MS
-      = ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ i < k,
-          1 / (doorLadder R.x H (i + 1) : ℝ)
-              * (∫ y in (doorLadder R.x H (i + 1) : ℝ)..(2 * (doorLadder R.x H (i + 1) : ℝ)),
-                  ‖((1 / (H : ℝ) : ℝ) : ℂ)
-                      * shortSum (doorCoeffPhase (doorSievedCoeff_gk K M) 0)
-                          (seamS0 (2 * doorLadder R.x H (i + 1))
-                            (doorLadder R.x H (i + 1) : ℝ)) y (H : ℝ)‖ ^ 2)
-            ≤ MS H := by
-  rw [doorCoeffPhase_zero]
-  rfl
-
-/-- **THE COMPOSE'S SHAPE AT THE LEVER** — `m4_sievedDoorSq_of_classPrice` (:940), with the
+/-- **THE COMPOSE'S SHAPE AT THE LEVER** — `m4_sievedDoorSq_of_classPrice` (:935), with the
 sub-window binder α-renamed `K ↦ Kw`. -/
 theorem m4_sievedDoorSq_of_classPrice_gk (K : ℕ) {Cg : ℝ} {R : ChowlaRegime} {M k : ℕ}
     {δ : ℝ} {B : ℕ → ℝ} {Braw : ℕ → ℝ}

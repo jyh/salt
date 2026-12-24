@@ -282,7 +282,7 @@ theorem twinRem_sum_le (hPsq : Squarefree P) {lvl : ℝ} (hlvl : 1 ≤ lvl) :
 
 /-- **B3 — the assembly.**  The twisted Rosser remainder is at most `Btwin lvl + B`, for any
 `B` the named arithmetic input `LiouvilleTwinDisp` supplies.  Term-by-term through the landed
-`rem_split` (`:131`) and the triangle inequality, then `Finset.sum_le_sum` — the two sums pair
+`rem_split` (`:133`) and the triangle inequality, then `Finset.sum_le_sum` — the two sums pair
 because `LiouvilleTwinDisp` was given `rosserRemainder`'s shape verbatim (an `ite` over the
 FULL divisor index, not a `filter`).  The idiom is `goldBVSum_le_split`
 (`Salt/Goldbach/A1.lean:290`, body from `:293`); the second landed instance is
@@ -312,8 +312,8 @@ theorem twinParitySieve_rosserRemainder_le {lvl B : ℝ} (hlvl : 1 ≤ lvl)
 /-! ## λ-BV wave 1, node B4 — the level's floor and the terminal -/
 
 /-- **B4 (the glue)** — the DANGLING INTERFACE between the two green halves, which no
-build reports: B3's consumer `twinParitySieve_rosserRemainder_le` (`:292`) demands
-`1 ≤ lvl`, and B2's producer `twinParitySieve_brun_lower_ell1` (`:206`) carries the level
+build reports: B3's consumer `twinParitySieve_rosserRemainder_le` (`:293`) demands
+`1 ≤ lvl`, and B2's producer `twinParitySieve_brun_lower_ell1` (`:207`) carries the level
 `Q · (exp(…·log z) · 2^(2r−1))` — nothing in the tree supplied `1 ≤` that product.
 
 Each of the three factors is `≥ 1` on its own, so no size input is needed and `minLevel`'s
@@ -388,7 +388,7 @@ the log-rebase at all.
 
 Both lemmas below are the SAME three landed pieces composed — `twinParitySieve_brun_lower_ell1`
 (the door, `:206`), `twinParitySieve_rosserRemainder_le` (the ℓ¹ split, `:292`) and
-`one_le_ell1_level` (`:323`) — with no `le_or_gt` and nothing discarded.  ⛔ **The landed terminal
+`one_le_ell1_level` (`:324`) — with no `le_or_gt` and nothing discarded.  ⛔ **The landed terminal
 is NOT edited and NOT replaced**; this is a strengthening beside it.
 -/
 
@@ -536,7 +536,7 @@ what turns `m + 1` into `2m` — at `m = 0` the left comparison fails outright (
 residue system mod `d`, and `m` starts at 1.*
 
 ⛔ **SCOPE — this is an INGREDIENT, not a wiring.**  It is pure arithmetic on the weights; it
-mentions no Liouville sum, no atom and no consumer, and **nothing in the corpus consumes it yet**.
+mentions no Liouville sum, no atom and no consumer; `logWeight_affine_le_div` below uses it.
 Like the other two verdict-4 repairs it is route-independent — but it earns its place by being the
 constant the log-rebase pricing needs, not by being connected. -/
 
@@ -594,8 +594,8 @@ consumes; in the flat world the corresponding divergence is what the campaign is
 *The rebase does not make this lemma easier — it makes its HYPOTHESIS available.*
 
 ⛔ **SCOPE.**  This is the abstract step ONLY.  It takes the divergence as a hypothesis and
-supplies nothing toward it; **no landing here produces a survivor, and nothing in the corpus
-consumes it yet.**
+supplies nothing toward it; **no landing here produces a survivor.**  Used since in
+`TwinParityCount.lean` and `TwinParityAtomClasses.lean`.
 -/
 
 /-- **The tail-mass infinitude step.**  A nonnegative weight whose partial sums over `range N` are
@@ -706,12 +706,12 @@ the shape the stone needs.  ⇒ *Same identity, different variable, and the diff
 step that fails.*  What DOES transport is the pointwise Möbius collapse, reused below from
 `Salt.SW.sum_divisors_moebius_real` rather than re-derived.
 
-⛔ **SCOPE — bookkeeping, and nothing consumes it yet.**  It is `w`-generic and says nothing about
-Liouville, about `z`, or about any estimate; the ATOMS on its right-hand side are the open object
-(the Tao Theorem 1.2 campaign, §7's disposition, Captain-gated).  **Landing this does not advance
-the prize; it removes the only non-Tao Lean prerequisite §7 named.** ⚠️ On today's own census this
-name would read as a dead branch until an atom supplier arrives — recorded here so the reading is
-not a surprise. -/
+⛔ **SCOPE — bookkeeping (used in `TwinParityAtomClasses.lean`).**  It is `w`-generic and says
+nothing about Liouville, about `z`, or about any estimate; the ATOMS on its right-hand side are the
+open object (the Tao Theorem 1.2 campaign, §7's disposition, Captain-gated).  **Landing this does
+not advance the prize; it removes the only non-Tao Lean prerequisite §7 named.** ⚠️ On the census
+of the day it landed, this name read as a dead branch, for want of an atom supplier — recorded here
+so that the reading was not a surprise. -/
 
 /-- **The twin-value Möbius unfolding.**  For squarefree `P` and any weight `w`, the sum over
 `n ∈ [1,N]` whose twin value `n(n+2)` is coprime to `P` unfolds exactly over the divisors of `P`:
@@ -1027,8 +1027,8 @@ sieve-free route still produces the sieve's density constant, and it is worth ha
 equation rather than as a step inside a longer proof.
 
 Both halves are landed in `BrunLower/Lemma3.lean` and only needed composing:
-`sum_divisors_eq_sum_powerset` (`:107`, squarefree divisors ↔ prime-set powerset) and
-`sum_powerset_prod_neg_nu` (`:151`, the leading Euler term `Σ_{S⊆P} ∏_{q∈S}(−ν q) = W`), with
+`sum_divisors_eq_sum_powerset` (`:108`, squarefree divisors ↔ prime-set powerset) and
+`sum_powerset_prod_neg_nu` (`:154`, the leading Euler term `Σ_{S⊆P} ∏_{q∈S}(−ν q) = W`), with
 `moebius_nu_prod_eq` (`:144`) folding `μ`'s sign into the density product at each set.
 
 ⭐ **This is the fact that makes §7's verdict 2 quantitative.** It said the direct route needs no

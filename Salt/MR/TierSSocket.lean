@@ -43,12 +43,6 @@ open Salt.Entropy.Chowla
 
 /-! ## §1 — the shared scale facts -/
 
-/-- `H + 1 ≤ x` at every admissible window — the landed headroom chain
-`H ≤ H₊ ≤ x/ω ≤ x/2` (`RegimeHeadroom.lean:25-30`) plus `2 ≤ x`. -/
-theorem tierS_succ_le_x_of_le_Hhi {R : ChowlaRegime} {H : ℕ} (hHhi : H ≤ R.Hhi) :
-    H + 1 ≤ R.x :=
-  R.add_one_le_x H hHhi
-
 /-- `2 ^ j ≤ 2·x` — the dyadic floor at the anchor.  **The `L = 0` branch is separate**:
 `Nat.pow_log_le_self` needs `L ≠ 0`, and at `L = 0` the bound comes from `j = 0` instead. -/
 theorem tierS_two_pow_le_twice_x {R : ChowlaRegime} {H L j : ℕ}
@@ -62,13 +56,13 @@ theorem tierS_two_pow_le_twice_x {R : ChowlaRegime} {H L j : ℕ}
     simpa using (by omega : 1 ≤ 2 * R.x)
   · have hpl : 2 ^ Nat.log 2 L ≤ L := Nat.pow_log_le_self 2 hLpos.ne'
     have hmono : 2 ^ j ≤ 2 ^ Nat.log 2 L := Nat.pow_le_pow_right (by norm_num) hjL
-    have hHx : H + 1 ≤ R.x := tierS_succ_le_x_of_le_Hhi (R := R) hHhi
+    have hHx : H + 1 ≤ R.x := regime_window_headroom R hHhi
     omega
 
 /-- `√H ≤ 2·x` — the same chain, read in `ℝ`. -/
 theorem tierS_sqrt_le_twice_x {R : ChowlaRegime} {H : ℕ} (hHhi : H ≤ R.Hhi) :
     Real.sqrt (H : ℝ) ≤ ((2 * R.x : ℕ) : ℝ) := by
-  have hHx : H + 1 ≤ R.x := tierS_succ_le_x_of_le_Hhi (R := R) hHhi
+  have hHx : H + 1 ≤ R.x := regime_window_headroom R hHhi
   have hHxn : H ≤ R.x := by omega
   have hHxR : (H : ℝ) ≤ (R.x : ℝ) := by exact_mod_cast hHxn
   have hxR : (2 : ℝ) ≤ (R.x : ℝ) := by exact_mod_cast R.hx

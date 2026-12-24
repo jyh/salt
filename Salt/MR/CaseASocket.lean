@@ -800,7 +800,7 @@ k₀` is the R2 family gate (`USetGradedPrice.pin2Gate_le_ballQuarterThreshold` 
 from the consumer's `ballQuarterThreshold ≤ k₀`, so no NEW gate reaches
 `cofactor_Rbd34_local`); `k₀ ≤ M ≤ 2k₀` is the dyadic window the co-factor geometry already
 gives; `0 ≤ cofactorMfl X θ k₀` is `cofactor_Rbd34_local`'s own floor-value binder; and the
-`c`-contract is the three `caseAS2` gates.
+`c`-contract is the three `caseAS2` gates; `exists_shortIntervalDatum` proves the datum at a `Cb`.
 
 With this, `USetGradedPrice.hUG34_fully_priced`'s CASE-A condition
 `∀ j ∈ ramI …, ∀ t, CaseASocket2 g P Q (1/e) Cb X θ₂₉₃ (kk j) (Mt j) t` is dischargeable at

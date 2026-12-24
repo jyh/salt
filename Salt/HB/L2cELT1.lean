@@ -295,7 +295,7 @@ lemma T1_mertens_le {z : ℕ} (hz100 : 100 ^ 16 ≤ z) :
   have h1 : ∑ v ∈ Finset.Ioo 1 z, Λ v / v ≤ ∑ d ∈ Finset.Ioc 0 z, Λ d / d :=
     Finset.sum_le_sum_of_subset_of_nonneg hsub
       (fun i _ _ => div_nonneg vonMangoldt_nonneg (Nat.cast_nonneg i))
-  have h2 := mertens_vonMangoldt_div_le (N := z) (by omega : 1 ≤ z)
+  have h2 := Salt.Maynard.sum_vonMangoldt_div_le (N := z) (by omega : 1 ≤ z)
   have hlog4 : Real.log 4 ≤ 2 := by
     exact_mod_cast Salt.Tactic.log_le_nat_of_le_pow 2 (by norm_num) (by norm_num)
   linarith
@@ -570,7 +570,7 @@ lemma T1_edge_fiber_sum_le (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z
       have hle : ((n : ℕ) : ℝ) ≤ 2 * x := by exact_mod_cast l2cWindow_le χ hnw
       push_cast
       linarith
-    exact mul_le_mul hsub h2 (lamTilde_nonneg χ hsq (n + 2))
+    exact mul_le_mul hsub h2 (LamTilde_nonneg χ hsq (n + 2))
       (mul_nonneg (by norm_num) vonMangoldt_nonneg)
   have hsum := Finset.sum_le_card_nsmul S _ _ hterm
   rw [nsmul_eq_mul] at hsum

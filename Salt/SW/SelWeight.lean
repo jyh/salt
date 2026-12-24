@@ -339,7 +339,7 @@ inverted form makes `selberg_opt_eq` and `selweight_abs_le_one` FALSE (V = 0.514
 0.308; max|θ| = 1.1217) and the corrected form exact to 3.3e-16 over 200 random (z, χ).
 A weight def is not validated by its value at 1.
 
-A DEF (properties `selweight_one`/`selweight_abs_le_one`/optimality are R4). -/
+A DEF (properties `selWeight_apply_one`/`selweight_abs_le_one`/optimality are R4). -/
 def selWeight {q : ℕ} (χ : DirichletCharacter ℂ q) (z d : ℕ) : ℝ :=
   if d ≤ z ∧ Squarefree d then
     (moebius d : ℝ) * ((d : ℝ) / selHmul χ d) * selGmul χ d / selHSum χ z

@@ -714,7 +714,7 @@ the datum is `doorSievedCoeff_gk K M` (`M4BridgeCover`), and the transport engin
 `M4ClassPrice.norm_sum_windowClass_memS_dilate_gk`.  `one_le_arcDen_of_regime` reads no door
 object at all, so it keeps its landed name here. -/
 
-/-- **THE POINTWISE TRANSPORT AT THE LEVER** — `classSup_le_dilate` (:304). -/
+/-- **THE POINTWISE TRANSPORT AT THE LEVER** — `classSup_le_dilate` (:311). -/
 theorem classSup_le_dilate_gk (K : ℕ) {M H q r n : ℕ} {W : ℝ} (hM : 1 ≤ M) (hq : 0 < q)
     (hqW : (q : ℝ) ≤ W) (hW : W < ((calP (Adoor M) (s13GK K M) 1 : ℕ) : ℝ)) :
     classSup (doorSievedCoeff_gk K M) H n q r
@@ -730,7 +730,7 @@ theorem classSup_le_dilate_gk (K : ℕ) {M H q r n : ℕ} {W : ℝ} (hM : 1 ≤ 
   rw [heq]
   exact le_classSup _ _ _ _ _ hlen
 
-/-- **THE COPRIME FAMILY AT THE LEVER** — `M4CoprimeBlockMeanSq` (:339). -/
+/-- **THE COPRIME FAMILY AT THE LEVER** — `M4CoprimeBlockMeanSq` (:346). -/
 def M4CoprimeBlockMeanSq_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H →
     ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H → ∀ r, r < q → Nat.Coprime q r →
@@ -761,7 +761,7 @@ theorem m4_coprimeBlockMeanSq_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) 
   have hL0 : (0 : ℝ) ≤ (L : ℝ) ^ 2 := sq_nonneg _
   nlinarith
 
-/-- **⟦R2⟧ AT THE LEVER** — `m4_nonCoprime_classMeanSq` (:384). -/
+/-- **⟦R2⟧ AT THE LEVER** — `m4_nonCoprime_classMeanSq` (:496). -/
 theorem m4_nonCoprime_classMeanSq_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} {Bcl : ℕ → ℝ}
     (hM : 1 ≤ M) (hBcl0 : ∀ H : ℕ, 0 ≤ Bcl H)
     (hgate : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →
@@ -772,7 +772,7 @@ theorem m4_nonCoprime_classMeanSq_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} {B
   m4_nonCoprime_classMeanSq_AZ (Adoor M) (s13GK K M) hBcl0
     (fun H hlo hhi _ _ _ hq hqQ => classSup_le_dilate_gk K hM hq hqQ (hgate H hlo hhi)) harc hcp
 
-/-- **THE NARROWED COPRIME FAMILY AT THE LEVER** — `M4CoprimeBlockMeanSqN` (:510). -/
+/-- **THE NARROWED COPRIME FAMILY AT THE LEVER** — `M4CoprimeBlockMeanSqN` (:534). -/
 def M4CoprimeBlockMeanSqN_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ) (Bcl : ℕ → ℝ) : Prop :=
   ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ L : ℕ, L ≤ H → (H : ℝ) ≤ arcDen 12 H * (L : ℝ) →
     ∀ q : ℕ, 0 < q → (q : ℝ) ≤ arcDen 12 H → ∀ r, r < q → Nat.Coprime q r →
@@ -793,7 +793,7 @@ theorem m4_coprimeBlockMeanSqN_trivial_gk (K : ℕ) (R : ChowlaRegime) (M : ℕ)
     M4CoprimeBlockMeanSqN_gk K R M (fun _ => 5) :=
   m4_coprimeBlockMeanSqN_of_full_gk K (m4_coprimeBlockMeanSq_trivial_gk K R M)
 
-/-- **⟦R2⟧, AT THE NARROWED TWIN, AT THE LEVER** — `m4_nonCoprime_classMeanSq_N` (:551). -/
+/-- **⟦R2⟧, AT THE NARROWED TWIN, AT THE LEVER** — `m4_nonCoprime_classMeanSq_N` (:698). -/
 theorem m4_nonCoprime_classMeanSq_N_gk (K : ℕ) {R : ChowlaRegime} {M k : ℕ} {Bcl : ℕ → ℝ}
     (hM : 1 ≤ M) (hBcl0 : ∀ H : ℕ, 0 ≤ Bcl H)
     (hgate : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →

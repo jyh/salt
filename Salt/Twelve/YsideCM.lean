@@ -101,11 +101,11 @@ lemma mvIErr_bound (W' : ℕ) (hW' : Squarefree W') (hpos : 0 < W')
 omit [Salt.Maynard.TupleChoice] in
 /-- **NB-2.** The `yside`-relative lower bound on the crude collision moment `M`.
 For a polynomial `F` with `0 < Ical F` there is a positive constant
-`c = 60·Ical F` with `c·M ≤ yside` for all large `R`, where
+`c > 0` (the proof takes `c = 60·Ical F`) with `c·M ≤ yside` for all large `R`, where
 `M = ∑_r 1/∏φ(rᵢ)` and `yside = ∑_r yF(r)²/∏φ(rᵢ)`.
 
 Two added hypotheses beyond the frozen card:
-* `hIcal : 0 < Ical F` — makes `c = 60·Ical F > 0`;
+* `hIcal : 0 < Ical F` — makes the proof's `c = 60·Ical F > 0`;
 * `hD0` — `D` beats the `mv_I` error witnesses (a fixed `1/D` fraction of the
   main term must be dominated by the `Ical F/4` head-room). -/
 theorem yside_ge_cM (F : Poly) (hIcal : 0 < Ical F) :

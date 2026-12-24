@@ -32,7 +32,7 @@ Correspondingly `PretenseSumGen_lamR_eq_zero` records that `λ`'s pretense sum i
 `λ(p) = -1 ≠ 1` at every prime, so no prime contributes to the `f = 1` pretense — `λ` is the
 "perfect pretense" against which every other sign function's positive overshoot is measured.
 
-Single-writer file; it touches no landed file and is not yet in the `Salt.HB.All` manifest.
+Single-writer file; it touches no landed file; the `Salt.HB.All` manifest imports it since.
 It builds standalone via `Salt.HB.SignChain`.
 -/
 

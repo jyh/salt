@@ -96,7 +96,7 @@ requires the retuned base — that extra tuning is what buys the delimitation.
   constant weight-sum `w_sum_three`, and the numeric `(3/2)·log 3 < 2` — is
   landed below, kernel-checked and axiom-clean.
 
-## Status of the final assembly (`three_bar`) — see the OPEN note at the end
+## Status of the final assembly (`three_bar`, proved since: `ThreeBarAsm.tripleBar_holds`)
 
 The per-slice sharp bound holds on every slice with constant `3/2`; assembling
 `three_bar : J₁₃ + J₂₃ + J₃₃ ≤ (3/2)·log 3 · I₃` from the three slice bounds needs
@@ -105,7 +105,7 @@ the `k = 3` analogue of the landed `simplex_swap` (`Salt/TwinBar/Tonelli.lean`) 
 Fubini/Tonelli reconciliation of the three marginal-innermost weighted masses into
 a common order. The target is stated as the citable `def TripleBar`, and the no-go
 `no_triple_weight_of_tripleBar` (the exact `k = 3` analogue of `no_twin_weight`) is
-proved *modulo* `TripleBar` — exhibiting that the `3`-D assembly is the ONLY missing
+proved *modulo* `TripleBar` — exhibiting that the `3`-D assembly was the ONLY missing
 input to `M₃ < 2`. See the `-- OPEN:` section for the precise remaining step.
 
 ## Budget / stopping-rule note (pilot calibration — P-C's primary datum)
@@ -414,7 +414,7 @@ Fubini/Tonelli assembly — the same bookkeeping the landed `k = 2` proof perfor
 (`marginal₁_integrableOn` + `simplex_swap`), one dimension up:
 
 1. **Outer integration of each slice bound** (`J_{m,3} ≤ log 3 · W_m`, where
-   `W_m := ∭ w_m·F²` with `t_m` innermost): integrate `sliceCS_m3` over the outer
+   `W_m := ∭ w_m·F²` with `t_m` innermost): integrate `sliceCS₁₃`–`sliceCS₃₃` over the outer
    `2`-simplex with `integral_mono_of_nonneg`, whose dominating side needs the
    `k = 3` marginal-integrability lemma — the `3`-D analogue of the landed private
    `marginal₁_integrableOn`: a `2`-fold-nested marginal of the compact-simplex
@@ -433,15 +433,15 @@ turnkey "iterated interval-integral over the standard `k`-simplex = region
 integral" (`regionBetween` is `2`-D area-under-a-graph only), so both (1) and (2)
 must be hand-built as in `Salt/TwinBar/{Impossibility,Tonelli}.lean`. This is a
 ~300–500-line `3`-D measure-theory port with genuine mathlib-API friction, NOT a
-pilot-sized task — see the calibration note in the module docstring. It is
-deferred, not attempted, and no step is `sorry`'d. The scalar endgame below shows
-this port is the ONLY missing input to the `k = 3` no-go. -/
+pilot-sized task — see the calibration note in the module docstring. It is not
+attempted here, and no step is `sorry`'d. The scalar endgame below shows it was the ONLY
+missing input to the `k = 3` no-go; it landed since, in `ThreeBarAsm` (`tripleBar_holds`). -/
 
 /-- **The `k = 3` bound as a citable target** (`three_bar`). Stated as a `Prop`
 (a `def`, mirroring P-A's `density_bridge_question`), NOT proved here: the sharp
 `M₃ ≤ (3/2)·log 3` for every continuous weight on `R₃`. The per-slice content
-(`sliceCS₁₃`/`sliceCS₂₃`/`sliceCS₃₃`, `w_sum_three`) is complete; only the `3`-D
-Fubini assembly above is outstanding. -/
+(`sliceCS₁₃`/`sliceCS₂₃`/`sliceCS₃₃`, `w_sum_three`) is complete here; the `3`-D
+Fubini assembly above is `ThreeBarAsm.tripleBar_holds`. -/
 def TripleBar : Prop :=
   ∀ F : ℝ → ℝ → ℝ → ℝ, ContinuousOn (fun p : ℝ × ℝ × ℝ => F p.1 p.2.1 p.2.2) R₃ →
     J₁₃ F + J₂₃ F + J₃₃ F ≤ (3 / 2) * Real.log 3 * I₃ F
@@ -452,7 +452,7 @@ GIVEN `TripleBar` (the `3`-D-Fubini assembly of the landed per-slice content), t
 `L²`-mass has `2·I₃ F < J₁₃ F + J₂₃ F + J₃₃ F`. The proof is the exact `k = 3`
 analogue of the landed `no_twin_weight` — the sharp constant is sub-gate,
 `(3/2)·log 3 < 2` (`three_halves_log_three_lt_two`), and `0 < I₃ F`. This exhibits
-that once the assembly lands, `M₃ < 2`: `k = 3` is provably too small for the
+that `M₃ < 2` (assembly proved since: `ThreeBarAsm.tripleBar_holds`): `k = 3` is too small for the
 unmodified Maynard sieve to force two primes (the atlas's second delimitation,
 matching Polymath8b's `M_k ≤ (k/(k−1))·log k`). -/
 theorem no_triple_weight_of_tripleBar (h : TripleBar) :

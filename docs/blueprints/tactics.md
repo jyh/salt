@@ -149,6 +149,9 @@ self-tests incl. a negative on `Lean.ofReduceBool`; adopted in
 `Salt/BV/All.lean` — remaining tracks' `All.lean` adoption queued for the
 next close-out sweep).
 
+> **Note (2026-12-21):** `#audit_axioms` now stands in 26 of the 27 `Salt/*/All.lean`
+> files (`Salt/Brun/All.lean` has none).
+
 ### T6 — Finset-reindexing helper library (+ aesop set) — class B, library-not-tactic
 The `sum_nbij'`/`sum_sigma`/`sum_comm'`/fiberwise patterns, packaged.
 **Evidence:** `ArithmeticLS`'s `sum_expSum_sq_le_of_spaced` engine,
@@ -249,6 +252,14 @@ NON-dyadic (excluded).
   probed in parallel anytime; T3 step-one lemma file cheap; T6/T7 wait
   for more evidence.
 
+> **Note (2026-12-21):** T1 (`Salt/Tactic/CertEval.lean`), T2 (`Salt/Tactic/EventuallyBudget.lean`),
+> T5 (`Salt/Tactic/AuditAxioms.lean`), T3 step-one (`Salt/Tactic/ExpLogNum.lean`,
+> `LogNum.lean`) and its second cut (`NlinarithSuggest.lean`), BV
+> (`Salt.BV.hasLevel_half_of_siegelWalfisz`, `Salt/BV/AbelCore.lean:753`; hyp
+> `hSW : SiegelWalfisz`), and the `k = 105` certificate rung
+> (`Salt.MaynardK.gaps_le_600`, `Salt/MaynardK/Gaps600.lean:41`; hypotheses: none) have
+> since landed.
+
 ## T10 (candidate, 2026-07-12): `interval_log_exp` — certified log/exp interval arithmetic
 
 **Status (2026-10-27, read at the object): NOT-YET.** No `interval_log_exp` in `Salt/`. Consumer 1 is closed
@@ -262,6 +273,10 @@ friction, not speculation). Three consumers already waiting:
    `Salt/Chen/CbarCert.lean` by a generated 600-panel certificate, 2026-07-13.)*
 2. The κ₃ ≤ 0.98 sharpening (chen C1c⁵/C1c⁶ flags) — certified
    exp-integral panel bounds.
+
+> **Note (2026-12-21):** Consumer 2 is no longer waiting on T10: Chen's theorem landed
+> unconditionally via `Salt.Chen.chen_headline` (`Salt/Chen/ChenTheorem.lean:38`;
+> hypotheses: none).
 3. The recurring hand-rolled rational bounds on e^x across ~6 nodes
    (`exp_pade_upper`, `exp_one_lt_d9` gymnastics, `pow99_2048`
    repeated squaring).
