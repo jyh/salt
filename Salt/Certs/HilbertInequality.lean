@@ -28,7 +28,8 @@ however many points there are.** For `λ_i = i` and `δ = 1` this is Hilbert's i
 is written as the sum over `j ≠ i`.
 
 ## WITNESS (rule 6)
-`cert_hilbert_inequality_witness`: the points `0` and `1` are `1` apart.
+`cert_hilbert_inequality_applied` (`Salt/Certs/Witnesses.lean`): the integers below `N`, which are
+`1` apart.
 
 ## AXIOMS
 `[propext, Classical.choice, Quot.sound]` — the standard three.
@@ -48,13 +49,5 @@ theorem cert_hilbert_inequality (s : Finset ℕ) (l : ℕ → ℝ) (x : ℕ → 
       ≤ Real.pi / δ * ∑ i ∈ s, ‖x i‖ ^ 2 := by
   simp only [filter_ne']
   exact Salt.MR.mvHilbertUniform_holds s l x δ hδ hl
-
-/-- The conditions of `cert_hilbert_inequality` can be met with a pair to test: two points at
-distance `1`. -/
-theorem cert_hilbert_inequality_witness :
-    ∀ i ∈ ({0, 1} : Finset ℕ), ∀ j ∈ ({0, 1} : Finset ℕ), i ≠ j → (1 : ℝ) ≤ |(i : ℝ) - j| := by
-  intro i hi j hj hij
-  simp only [mem_insert, mem_singleton] at hi hj
-  rcases hi with rfl | rfl <;> rcases hj with rfl | rfl <;> simp_all
 
 end Salt.Certs
