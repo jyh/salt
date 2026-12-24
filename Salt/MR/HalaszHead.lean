@@ -245,12 +245,6 @@ theorem head_prep_utail {Lx X Csup : ℝ} (hL : 1 < Lx) (hX : 0 ≤ X) (hC : 0 �
       show -(1 / 2 : ℝ) = -(1 : ℝ) / 2 by norm_num]
   rw [hbridge]
 
-/-- **`hsplit` bookkeeping (`head_prep_split`).**  The ball contribution `U` is,
-by construction, the sum of its head and tail parts (the S1′ representation's
-head/tail split of `U`).  Vacuous algebra — recorded so the assembly's three
-binders are all named. -/
-theorem head_prep_split (Uhead Utail : ℝ) : Uhead + Utail = Uhead + Utail := rfl
-
 /-- **The fgJ-instantiated ball decay (`hhead_supplier_fgJ`).**  `halasz_ball_decay`
 applied at `f`-slot `= fgJ f t₀ y Y` (1-bounded via `norm_fgJ_le`) and `g`-slot `=
 costwist t` (1-bounded via `norm_costwist_le`), with `M = 𝔻(fgJ, costwist t; X)²`.

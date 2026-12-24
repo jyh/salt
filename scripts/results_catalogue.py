@@ -266,7 +266,7 @@ def parse_binders(s: str):
 
 def arrow_parts(t: str) -> list[str]:
     """Walk leading ∀-binders and → premises: return [premise..., conclusion]. An arrow below a quantifier stays in its
-    scope: `A ↔ ∀ m, B m → C m` is one part."""
+    scope: `A ↔ ∀ m, B m → C m` is one part. `→` binds tighter than `↔`: `A → B ↔ C` is `(A → B) ↔ C`, one part too."""
     t = strip_parens(t)
     if t.startswith("∀") and not t.startswith("∀ᶠ"):
         c = find_top(t, lambda s, i: s[i] == ",")
@@ -277,6 +277,7 @@ def arrow_parts(t: str) -> list[str]:
             for op, names, typ in bs:
                 if typ: prem.append(typ)
             return prem + arrow_parts(t[c + 1:])
+    if len(split_scoped(t, "↔")) > 1: return [t]
     parts = split_scoped(t, "→")
     if len(parts) > 1:
         return parts[:-1] + arrow_parts(parts[-1])
@@ -284,16 +285,19 @@ def arrow_parts(t: str) -> list[str]:
 
 
 def heads(t: str) -> list[str]:
-    """Head symbol(s) of a type, walking through ∀/→ to the conclusion and through ∧."""
+    """Head symbol(s) of a type, walking through ∀/→ to the conclusion and through ∧. An `∃` that opens the
+    type or a conjunct is the head of all in its scope: `∃ c, 0 < c ∧ P c` has the head `Exists`, not `<` and P. One
+    that stands further in is not looked for: `P a ∨ ∃ c, c < 3` and `¬ ∃ c, c < 3` have the head `<`."""
     concl = strip_parens(arrow_parts(t)[-1])
-    conj = split_top(concl, "∧")
+    if concl.startswith("∃"): return ["Exists"]
+    conj = split_scoped(concl, "∧")
     if len(conj) > 1:
         out = []
         for c in conj: out += heads(c)
         return out
-    for rel in RELATIONS + ("∨", "¬", "∃"):
-        if rel in ("¬", "∃"):
-            if concl.startswith(rel): return [{"¬": "Not", "∃": "Exists"}[rel]]
+    for rel in RELATIONS + ("∨", "¬"):
+        if rel == "¬":
+            if concl.startswith(rel): return ["Not"]
         elif find_top(concl, lambda s, i, r=rel: s.startswith(r, i)) >= 0:
             return [rel]
     s = concl.lstrip("@").strip()
@@ -384,7 +388,8 @@ def statement_end(text: str, start: int) -> int:
     """Index where the declaration's statement ends: depth-0 `:=` (not the one of a `let`, `letI`, `have` or `haveI` in it),
     ` where`, a match arm or a constructor (`| ` at the start of a line), or the next column-0 command line.
     `|` with no space after it opens an absolute value (mathlib's `|a|` allows none there), so it ends nothing.
-    LIMIT: an arm written tight, `|0 => …`, is read on as statement; no declaration under Salt/ has one."""
+    LIMIT: an arm written tight, `|0 => …`, is read on as statement; an arm INSIDE a statement (of a `match`, or of a local
+    definition by cases, with no brackets round it) ends it. No declaration under Salt/ had either on 2026-12-22."""
     depth, i, n, bound = 0, start, len(text), 0            # bound: those whose `:=` is still to come
     while i < n:
         ch = text[i]
@@ -595,6 +600,34 @@ def named_prop(ident: str, d, propdefs):
     return resolve(ident, d.ns, d.opens, propdefs) or (last if last in OPEN_CONSTS else None)
 
 
+BINDER_RE = re.compile(r"(?:∀ᶠ|∃ᶠ|∀ᵐ|∃!|∀|∃|\bfun\b|λ|\blet\b|[∑∏⋃⋂⨆⨅∫Σ])\s*([^,=↦]*)")
+SET_RE = re.compile(r"\{\s*([\w']+)\s*(?:[:∈<≤][^|{}/]*)?(?:\||//)")      # `{x | …}`, `{x : T | …}`, `{x : T // …}`
+
+
+def shadowed(decls, propdefs) -> list:
+    """(declaration, bound name) for each name that a statement or a section variable binds and that, where it stands, is
+    also the name of a proposition: this parser reads such a name as the proposition. A name is found where it is BOUND."""
+    short = {p.rsplit(".", 1)[-1] for p in propdefs} | set(OPEN_CONSTS)
+    out = []
+    for name in sorted(decls):
+        d = decls[name]
+        bound = [x for _, ns, _ in parse_binders(d.stmt)[0] for x in ns] + [x for b in d.vars for x in b[1]]
+        for m in BINDER_RE.finditer(d.stmt):
+            bs, rest = parse_binders(m.group(1))
+            bound += [x for _, ns, _ in bs for x in ns] + re.split(r"[:∈≤≥<>]|\bin\b", rest)[0].split()
+        bound += SET_RE.findall(d.stmt)
+        out += [(name, x) for x in dict.fromkeys(bound) if x in short and named_prop(x, d, propdefs)]
+    return out
+
+
+def shadow_line(shadows) -> str:
+    """The LIMITS sentence of both pages about such names, with what stands in the corpus now."""
+    return ("- **A bound name is not told from a proposition of the same name.** `∃ P : ℕ → Prop, P 3` would read as a statement "
+            "about a corpus proposition called `P`. Looked at: the binders of the statement and of the section variables it stands under, "
+            "quantifiers, `fun`, `let`, sums, products, unions and integrals, and `{x | …}`. Declarations that bind such a name now: %s."
+            % (", ".join("`%s` (`%s`)" % s for s in shadows) or "none"))
+
+
 def premise_types(d) -> list[str]:
     """The binder walk: the types of the explicit and instance binders, of the section variables that the statement uses,
     and of the premises that the conclusion assumes."""
@@ -785,9 +818,15 @@ class StalePremiseLine(Exception):
 
 def statement_hash(d) -> str:
     """12 hex digits of sha256 over the statement as this parser reads it, white space folded, after the section
-    variables it uses (a moved `variable` moves the statement)."""
-    toks = set(IDENT_RE.findall(d.stmt)) | d.includes
-    used = [b for b in d.vars if (any(n in toks for n in b[1]) if b[1] else b[0] == "[" and toks & set(IDENT_RE.findall(b[2])[1:]))]
+    variables it uses (a moved `variable` moves the statement): those it names, through a dot too (`χ.LFunction`), and
+    those that the type of a used one names, to the end of the chain. An instance counts as used, with a name or without
+    one, when its type names a used variable: Lean takes it into the theorem then."""
+    def names(text): return {x for t in IDENT_RE.findall(text) for x in (t, t.split(".")[0])}
+    toks, used, more = names(d.stmt) | d.includes, [], True
+    while more:
+        now = [b for b in d.vars if any(n in toks for n in b[1]) or b[0] == "[" and toks & names(" ".join(IDENT_RE.findall(b[2])[1:]))]
+        more, used = len(now) > len(used), now
+        for b in used: toks |= names(b[2])
     text = " ".join([b[0] + (" ".join(b[1]) + " : " if b[1] else "") + b[2] + CLOSER.get(b[0], b[0]) for b in used] + [d.stmt])
     return hashlib.sha256(" ".join(text.split()).encode("utf-8")).hexdigest()[:12]
 
@@ -891,6 +930,7 @@ def build(files: dict[str, str], ledgers: list[str], baseline=None, premises=Non
                    free_matched=len(free), free_unmatched=len(free_unmatched),
                    free_audited=sum(1 for r in rows if r["free"]),
                    premise_lines=len(premises or {}), premise_audited=sum(1 for r in rows if r["premise"]),
+                   shadows=shadowed(decls, propdefs),
                    rider_lines=sum(1 for r in (riders or {}).values() if r[1] in RIDER_MARKS),
                    rider_matched=len(rider), rider_unmatched=len(rider_unmatched),
                    rider_audited=sum(1 for r in rows if r["rider"]))
@@ -1002,6 +1042,7 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
              "ascriptions, structures/classes all of whose fields look Prop-shaped, and untyped defs whose body is "
              "`∀`/`∃`/relational, except a `∀` whose codomain is headed by a type former (`Finset`, `Set`, `ℕ`, … on "
              "the script's `TYPE_FORMERS` list): that is a family of data, not a Prop.")
+    L.append(shadow_line(r["shadows"]))
     L.append("- **Mixed data+Prop bundles are DATA.** A corpus structure carrying both data and Prop fields "
              "(e.g. `ChowlaRegime`, `HBForms`, `TruncSieve`) is not Prop-valued, so a binder of that type does "
              "NOT make a result conditional — the constraints inside a regime bundle are invisible to this column.")
@@ -1036,7 +1077,7 @@ def render(rows, receipt, base_sha: str, digest: str) -> str:
              "found among the quantified premises on 2026-12-22, and it is not a proof that no other name belongs on it. "
              "Each line carries a hash of the statement that was read: this script refuses to write the page when the "
              "statement has moved. It cannot see that a premise was proved since: the pull request that proves one "
-             "deletes its line. DISPLAY ONLY: no KIND and no count changes."
+             "deletes its line. Nor can it see that a definition moved which the statement names: the hash covers the name. DISPLAY ONLY: no KIND and no count changes."
              % (FREE_SEP, PREMISE_MARKS["open"], FREE_SEP, PREMISE_MARKS["unproved"], PREMISES))
     L.append("- **The object map is a CHOICE**, reproduced verbatim below. `characters` includes multiplicative "
              "twists (`liouville`, `moebius`); symbol tags are plain substrings of the statement.")
@@ -1187,6 +1228,11 @@ section
 variable (m : ℕ) (unused : ℝ)
 theorem prem_var (h : ∀ x : ℕ, x ≤ m) : True := trivial
 end
+section
+variable {r : ℕ} [NeZero r] (chi : Fin r → ℕ) (tag : Nat.Prime 3) [Fact (r ≤ 9)] [hr : Fact (2 ≤ r)] [Fact r.Prime]
+include tag
+theorem prem_dot (h : ∀ x : ℕ, chi.toFun x ≤ 1) : True := trivial
+end
 end Salt.Fx
 ''',
     "Salt/Fx/All.lean": '''
@@ -1208,7 +1254,7 @@ import Salt.Fx.Main
 #audit_axioms Salt.Fx.unseen_iff Salt.Fx.unseen_or Salt.Fx.supplies_binder
 #audit_axioms Salt.Fx.free_c Salt.Fx.free_k Salt.Fx.free_o
 #audit_axioms Salt.Fx.cond_absline Salt.Fx.iff_scope
-#audit_axioms Salt.Fx.prem_open Salt.Fx.prem_unp Salt.Fx.prem_var
+#audit_axioms Salt.Fx.prem_open Salt.Fx.prem_unp Salt.Fx.prem_var Salt.Fx.prem_dot
 namespace Salt.Fx
 #print axioms cond_simple
 end Salt.Fx
@@ -1230,6 +1276,7 @@ end Salt.Fx
         "Salt/Fx/Main.lean::prem_open\topen\t23a521a41036\tan | open one",
         "Salt/Fx/Main.lean::prem_unp\tunproved\t7fc359afd6f4\tan unproved one",
         "Salt/Fx/Main.lean::prem_var\topen\tf49899d5a7d9\tone over a section variable",
+        "Salt/Fx/Main.lean::prem_dot\topen\tcfa5799a49b2\tone over variables that it uses through a dot, a type, an instance and an include",
         "Salt/Fx/Main.lean::free_c\topen\t4423df3c11b9\tbeside both other marks",
         "Salt/Fx/Main.lean::prem_bare\topen\tba90185cf539\tnot audited")),
     # and its free-rider baseline (the matcher reads path, name and class, so the shapes need not be the statements'):
@@ -1276,7 +1323,7 @@ EXPECT = {
     # a DISCLOSED LIMIT, pinned: a named hypothesis under `↔` or `∨` is not found
     "Salt.Fx.unseen_iff": PLAIN, "Salt.Fx.unseen_or": PLAIN,
     # the premise mark changes no KIND: a premise written out names no hypothesis
-    "Salt.Fx.prem_open": PLAIN, "Salt.Fx.prem_unp": PLAIN, "Salt.Fx.prem_var": PLAIN,
+    "Salt.Fx.prem_open": PLAIN, "Salt.Fx.prem_unp": PLAIN, "Salt.Fx.prem_var": PLAIN, "Salt.Fx.prem_dot": PLAIN,
 }
 # the free-constant mark (O114): audited name -> baseline class, for the marked classes only
 EXPECT_FREE = {"Salt.Fx.free_c": "free", "Salt.Fx.free_k": "unread"}
@@ -1296,11 +1343,12 @@ EXPECT_FREE_PAGE = [
     "audited names carrying the mark below: 2 (no-hypothesis-found 1, conditional 1).",
 ]
 # the premise mark (O88): audited name -> class
-EXPECT_PREMISE = {"Salt.Fx.prem_open": "open", "Salt.Fx.prem_unp": "unproved", "Salt.Fx.prem_var": "open", "Salt.Fx.free_c": "open"}
+EXPECT_PREMISE = {"Salt.Fx.prem_open": "open", "Salt.Fx.prem_unp": "unproved", "Salt.Fx.prem_var": "open", "Salt.Fx.prem_dot": "open",
+                  "Salt.Fx.free_c": "open"}
 EXPECT_PREMISE_PAGE = [
     "| `Salt.Fx.prem_open` ·open-premise | Salt/Fx/Main.lean:", "| `Salt.Fx.prem_unp` ·unproved-premise | Salt/Fx/Main.lean:",
-    "5 lines, read one by one · audited names carrying the mark below: 4 (open 3, unproved 1).",
-    "## Written-out premises that are open or unproved (4)", " | open | an \\| open one |", " | unproved | an unproved one |",
+    "6 lines, read one by one · audited names carrying the mark below: 5 (open 4, unproved 1).",
+    "## Written-out premises that are open or unproved (5)", " | open | an \\| open one |", " | unproved | an unproved one |",
     "| `Salt.Fx.uncond_named` | Salt/Fx/Main.lean:",               # a name that is not listed: bare
 ]
 EXPECT_HYPS = {"Salt.Fx.cond_simple": ["Salt.Fx.SWHyp"], "Salt.Fx.cond_forall": ["Salt.Fx.SWHyp"],
@@ -1354,7 +1402,7 @@ def check_fixture(fx) -> list[str]:
         if n in got and got[n]["hyps"] != hs: errs.append("%s: hyps %s, want %s" % (n, got[n]["hyps"], hs))
     extra = set(got) - set(EXPECT)
     if extra: errs.append("unexpected names %s" % sorted(extra))
-    if rc["parsed"] != 46 or rc["distinct"] != 45 or rc["repeats"] != 1:
+    if rc["parsed"] != 47 or rc["distinct"] != 46 or rc["repeats"] != 1:
         errs.append("receipt %s" % {k: rc[k] for k in ("parsed", "distinct", "repeats")})
     if got.get("Salt.Fx.cond_simple", {}).get("line") != 6: errs.append("cond_simple line %s" %
                                                                          got.get("Salt.Fx.cond_simple", {}).get("line"))
@@ -1375,6 +1423,75 @@ STATEMENT_ENDS = [
 ]
 
 
+# where a type is cut at its arrows: (type, its parts). `→` binds tighter than `↔`
+ARROW_PARTS = [
+    ("A → B → C", ["A", "B", "C"]),
+    ("A → B ↔ C", ["A → B ↔ C"]),                                                             # (A → B) ↔ C
+    ("A ↔ B → C", ["A ↔ B → C"]),                                                             # A ↔ (B → C)
+    ("∀ (n : ℕ), A n → B n ↔ C n", ["ℕ", "A n → B n ↔ C n"]),
+    ("A → ∀ n, B n ↔ C n", ["A", "B n ↔ C n"]),                                               # the ↔ is inside the ∀
+    ("(A ↔ B) → C", ["(A ↔ B)", "C"]),                                                        # the ↔ is inside the premise
+]
+
+
+def check_arrows(cut=None) -> list[str]:
+    cut = cut or arrow_parts
+    return ["%r is cut into %r, want %r" % (t, cut(t), want) for t, want in ARROW_PARTS if cut(t) != want]
+
+
+# declarations that bind a name of a corpus proposition: (source, the bound names that must be reported)
+SHADOWS = [
+    ("theorem s (SWHyp : ℕ → Prop) (h : SWHyp 3) : True := trivial", ["SWHyp"]),
+    ("theorem s : ∃ (n : ℕ) (SWHyp : ℕ → Prop), SWHyp n := sorry", ["SWHyp"]),
+    ("theorem s : ∃ n : ℕ, ∀ SWHyp : ℕ → Prop, SWHyp n → True := sorry", ["SWHyp"]),
+    ("theorem s (n : ℕ) (f : ℕ → ℕ) : ∃ g : ℕ → ℕ, g n = f n := sorry", []),
+    ("theorem s (h : ∀ n : ℕ, SWHyp n) : ∃ m, SWHyp m := sorry", []),                          # named, not bound
+    ("variable (SWHyp : ℕ → Prop)\ntheorem s (h : SWHyp 3) : True := trivial", ["SWHyp"]),
+    ("theorem s : ∃ f : ℕ → Prop, f = fun n ↦ SWHyp n := sorry", []),
+    ("theorem s : ∃ f : ℕ → Prop, f = fun SWHyp ↦ SWHyp = 3 := sorry", ["SWHyp"]),
+    ("theorem s : {SWHyp : ℕ → Prop | SWHyp 3}.Nonempty := sorry", ["SWHyp"]),
+    ("theorem s : {n : ℕ | SWHyp n}.Nonempty := sorry", []),
+    ("theorem s : Nonempty {SWHyp : ℕ → Prop // SWHyp 3} := sorry", ["SWHyp"]),
+    ("theorem s : (let SWHyp := fun n : ℕ => n = n; SWHyp 3) := sorry", ["SWHyp"]),
+    ("theorem s : ∑ SWHyp ∈ Finset.range 3, SWHyp = 3 := sorry", ["SWHyp"]),
+    ("theorem s : (Σ SWHyp : ℕ, Fin SWHyp) = PUnit := sorry", ["SWHyp"]),
+    ("theorem s : ∀ᶠ n in SWHyp 3, n = n := sorry", []),                                      # the filter is named, not bound
+]
+
+
+def check_shadows() -> list[str]:
+    out = []
+    for src, want in SHADOWS:
+        decls: dict = {}
+        index_file("Salt/Fx/Defs.lean", FIXTURE["Salt/Fx/Defs.lean"], decls, {})
+        index_file("Salt/Fx/S.lean", "namespace Salt.Fx\n%s\nend Salt.Fx\n" % src, decls, {})
+        got = [x for _, x in shadowed(decls, build_propdefs(decls))]
+        if got != want: out.append("%r: bound names %r, want %r" % (src[:40], got, want))
+    return out
+
+
+def premise_list_stops() -> list[str]:
+    """The real `load_premises` on a list that is missing, and on one that does not parse: it must leave with rc 2 and
+    name the list. A page made after either one would carry no marks, and would read as a page that needs none."""
+    global REPO
+    out, saved = [], REPO
+    for what, text in (("missing", None), ("does not parse", "Salt/A.lean::x\topen\n")):
+        scratch = tempfile.mkdtemp(prefix="catalogue-premises-")
+        try:
+            os.makedirs(os.path.join(scratch, os.path.dirname(PREMISES)))
+            if text is not None:
+                with open(os.path.join(scratch, PREMISES), "w", encoding="utf-8") as fh: fh.write(text)
+            REPO, err, code = scratch, io.StringIO(), "went on"
+            try:
+                with contextlib.redirect_stderr(err): load_premises()
+            except SystemExit as e: code = e.code
+            if code != 2 or PREMISES not in err.getvalue(): out.append("a premise list that %s: rc %s" % ("is " + what if text is None else what, code))
+        finally:
+            REPO = saved
+            shutil.rmtree(scratch, ignore_errors=True)
+    return out
+
+
 def check_ends() -> list[str]:
     out = []
     for src, tail in STATEMENT_ENDS:
@@ -1384,6 +1501,12 @@ def check_ends() -> list[str]:
 
 
 # one mutant per arm: each must make the fixture check FAIL (the arm is shown able to fail)
+# a type -> its head symbols (`heads`): no page of the corpus turns on these, so they are pinned here (row 689)
+HEADS_ARM = [
+    ("P a ∧ (Q b ∧ R c)", ["P", "Q", "R"]), ("∀ n, A n → P n ∧ Q n", ["P", "Q"]), ("a ≤ b", ["≤"]), ("¬ P a", ["Not"]),
+    ("∃ c, 0 < c ∧ P c", ["Exists"]), ("P a ∧ ∃ c, 0 < c ∧ Q c", ["P", "Exists"]), ("∀ n, A n → ∃ c, Q c ∧ R n c", ["Exists"]),
+    ("P a ∧ (∃ c, Q c) ∧ R b", ["P", "Exists", "R"]), ("P a ∨ ∃ c, c < 3", ["<"]), ("¬ ∃ c, c < 3", ["<"]),
+]
 MUTANTS = [
     ("statement-only arm: SWHyp's `: Prop` removed", "Salt/Fx/Defs.lean",
      "def SWHyp (q : ℕ) : Prop := ∀ a, a ≤ q", "def SWHyp (q : ℕ) : ℕ := q"),
@@ -1465,6 +1588,13 @@ MUTANTS = [
     ("PREMISE stale: the statement moved", "Salt/Fx/Main.lean", "N ≤ x ∧ x ≤ 3", "N ≤ x ∧ x ≤ 4"),
     ("PREMISE stale: a listed statement that is not audited moved", "Salt/Fx/Main.lean", "x ≤ 7", "x ≤ 8"),
     ("PREMISE stale: the section variable it uses moved", "Salt/Fx/Main.lean", "variable (m : ℕ)", "variable (m : ℤ)"),
+    ("PREMISE stale: the variable it uses through a dot moved", "Salt/Fx/Main.lean", "(chi : Fin r → ℕ)", "(chi : Fin r → ℤ)"),
+    ("PREMISE stale: a variable that only another one's type uses", "Salt/Fx/Main.lean", "variable {r : ℕ}", "variable {r : ℤ}"),
+    ("PREMISE stale: an instance over that variable", "Salt/Fx/Main.lean", "[NeZero r]", "[NeOne r]"),
+    ("PREMISE stale: an instance that names it through a dot", "Salt/Fx/Main.lean", "[Fact r.Prime]", "[Fact r.Even]"),
+    ("PREMISE stale: a NAMED instance over that variable", "Salt/Fx/Main.lean", "[hr : Fact (2 ≤ r)]", "[hr : Fact (3 ≤ r)]"),
+    ("PREMISE stale: an included variable that nothing names", "Salt/Fx/Main.lean", "(tag : Nat.Prime 3)", "(tag : Nat.Prime 5)"),
+    ("PREMISE list: a blank column, on a line that is right otherwise", PREMISES, "ba90185cf539\tnot audited\n", "ba90185cf539\t \n"),
     ("PREMISE stale: the declaration renamed", "Salt/Fx/Main.lean", "theorem prem_bare", "theorem prem_bald"),
     ("PREMISE stale: a second declaration of the listed name", "Salt/Fx/Main.lean", "end Salt.Fx\n",
      "end Salt.Fx\nnamespace Salt.Fy\ntheorem prem_unp (h : ∀ x : ℝ, x ≤ 1) : True := trivial\nend Salt.Fy\n"),
@@ -1486,7 +1616,7 @@ MUTANTS = [
 
 
 def self_test() -> int:
-    errs = check_fixture(dict(FIXTURE)) + check_ends()
+    errs = check_fixture(dict(FIXTURE)) + check_ends() + check_arrows() + check_shadows() + premise_list_stops()
     if errs:
         print("SELF-TEST FAIL (clean fixture):"); [print("  " + e) for e in errs]; return 1
     print("clean fixture: %d names, every KIND arm landed as expected" % len(EXPECT))
@@ -1553,9 +1683,12 @@ def self_test() -> int:
     if objects_for("Salt/Fx/X.lean", "x ≤ y") != ["other"]: oerrs.append("fallback other")
     if "zeros" in objects_for("Salt/Fx/X.lean", "x ≤ y"): oerrs.append("object mutant: zeros from nothing")
     print("object arm: %s" % ("ok" if not oerrs else oerrs))
+    # head arm: the head of a type is read in its own scope, and what stands under an `∃` is no head
+    herrs = ["heads(%s) = %s, want %s" % (t, heads(t), w) for t, w in HEADS_ARM if heads(t) != w]
+    print("head arm: %s" % ("ok (%d types)" % len(HEADS_ARM) if not herrs else "FAIL (%s)" % "; ".join(herrs)))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
     return 0 if killed == len(MUTANTS) and not oerrs and twin_ok and untwin_ok and utwin_ok and main_ok \
-        and sha_ok and not flow_errs and stale_ok and ride_ok else 1
+        and sha_ok and not flow_errs and stale_ok and ride_ok and not herrs else 1
 
 
 def short_sha_is_pinned():

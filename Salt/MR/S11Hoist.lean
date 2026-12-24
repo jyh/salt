@@ -763,8 +763,8 @@ not one exponent, so `S11HoistGrade`'s absorption against `M^{2.501}` survives v
 ⟦LEVEL 1 IS K-INVARIANT — THREE STATEMENTS KEEP THEIR LANDED NAMES⟧ `s11_log_calP_door_one`
 (:492), `s11_calP_door_geR` (:497) and `s11_windowMass_c_le` (:506) read the ladder ONLY at
 level 1, where `calE A G 1 = A` does not see `G`.  They are reused VERBATIM below through the
-transport `GLever.calP_gk_one_eq`; the levered `log 𝒫₁` is `M4ArithZero.log_calP_door_one_gk`,
-already landed.  `s11_one_le_rpow_M` (:569) is `G`-free.
+transport `GLever.calP_gk_one_eq`, which makes the levered `log 𝒫₁` the same number as the
+base's.  `s11_one_le_rpow_M` (:569) is `G`-free.
 
 ⚠ ⟦THE BINDER SHADOW⟧ every terminal on this page binds a REAL `K` — ⟦C3⟧'s margined-floor
 constant inside `DoorArithFrameRho`.  It is ALPHA-RENAMED to `Kar` so the lever's `(K : ℕ)`

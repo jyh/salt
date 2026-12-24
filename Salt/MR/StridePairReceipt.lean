@@ -21,7 +21,7 @@ replays, the door-head, the chain, the receipt) ported to the `h` lane's compose
   Δ1 THE SET IS A PARAMETER.  Every form takes `Xi : XiFamily` in place of `bigXiH h`: the road's
      door-L2 supply (`m4_doorL2_supply_H_L_gk_khoist`, S16ComposeLH) reads the set only
      through the arc bridge `harc`, the count `hXi` and the fused insert budget `hins` —
-     `parseval_insert_budget_door` (M4ParsevalStone:341) takes `Xi` as a binder — so the road is
+     `parseval_insert_budget_door` (M4ParsevalStone:334) takes `Xi` as a binder — so the road is
      replayed ONCE at `Xi` with the bridge as a HYPOTHESIS
      (`m4_second_road_L2_Set_gk_flatRoot_L_khoist`).
      At `Xi := bigXiH h` the bridge is `nearRatTight_of_bigXiArcTight_H` and the receipt is the

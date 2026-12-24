@@ -571,13 +571,6 @@ def CaseASocketGen (b : ℕ → ℂ) (P Q : ℕ) (X θ : ℝ) (k₀ M : ℕ) (t 
 CASE-A arm's constant free.  At `S := caseAS2 c Cb (cofactorMfl X θ W) W` the two agree. -/
 def cofactorRbdGen (S W Y Rmax R : ℝ) : ℝ := 3 * max (2 * S) (farSupS34 W Y Rmax R)
 
-/-- `cofactorRbdGen` at `S := caseAS2 c Cb (cofactorMfl X θ W) W` is
-`cofactorRbd34loc c Cb X θ W Y` `Rmax R`, by `rfl`. No consumer at `main`, in this file or
-outside it. -/
-lemma cofactorRbdGen_eq_loc (c Cb X θ W Y Rmax R : ℝ) :
-    cofactorRbdGen (caseAS2 c Cb (cofactorMfl X θ W) W) W Y Rmax R
-      = cofactorRbd34loc c Cb X θ W Y Rmax R := rfl
-
 /-- `0 ≤ cofactorRbdGen S W Y Rmax R` at `0 ≤ S`: the `max` is at least `2 * S`. Read by
 `S13CapRbd`; not read in this file. -/
 lemma cofactorRbdGen_nonneg {S W Y Rmax R : ℝ} (hS0 : 0 ≤ S) :

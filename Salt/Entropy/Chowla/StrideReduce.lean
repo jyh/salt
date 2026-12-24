@@ -6,7 +6,7 @@ License, Version 2.0; see `Salt/Entropy/LICENSE-PFR-Apache-2.0`.
 
 The main-term extraction (Tao arXiv:1509.05422 Prop 2.6's reduction, spine node HREDUCE) at the
 affine forms: the twins of `HBudget.hbudget_holds_h` (`HBudget.lean:1495`) and
-`HMainAssembly.hreduce_holds_h` (`HMainAssembly.lean:165`) at the affine F-function
+`HMainAssembly.hreduce_holds_h` (`HMainAssembly.lean:164`) at the affine F-function
 `fBridgeF_aff eps H a b h` (`StrideBridge.lean:96`) under the stride measure `logMeasureAff a x
 ω`, discharging the hypothesis `hreduce` of `fBridge_of_singleCorr_aff` (F2-C1,
 `StrideBridge.lean:588-601`):
@@ -38,7 +38,7 @@ costs `Σ_p (1/p)·|X_aff| ≤ SP` and is a FOURTH slice; (vi) the boundary coun
 `1/8 + 1/16 + 1/32 + 1/64 + 1/64 = 1/4` — dilation+swap · shift · boundary · the `±1` count
 (`64·a ≤ ε·H`, a stated binder the head pays from `hcoprime : a ≤ ε²·Hlo/2` at `ε ≤ 1/32`) · the
 `+1` leftovers of the first two slices (`12·a ≤ H`, implied by the same binder).  The
-`hreduce_holds_h` arithmetic is index-blind (`HMainAssembly.lean:151-154`) and twins by
+`hreduce_holds_h` arithmetic is index-blind (`HMainAssembly.lean:150-153`) and twins by
 `H ↦ H/a`.  `HBudget`'s `private` substrate (`window_Z_pos :94`, `window_sum_inv_sq :162`,
 `boundary_card_le :428`) is re-proved here (`HBudget.lean:878-885`'s own precedent).
 
@@ -1235,7 +1235,7 @@ theorem hbudget_holds_aff :
 
 /-! ## F4-R6 — the reduction closes -/
 
-/-- **F4-R6a (class B) — `hreduce_holds_h` (`HMainAssembly.lean:165`) at the affine forms.**
+/-- **F4-R6a (class B) — `hreduce_holds_h` (`HMainAssembly.lean:164`) at the affine forms.**
 Index-blind arithmetic: `set SP`, `set Xs := X_aff`, `set IF`, `set MAIN := Σ_p ((H/a)/p)·Xs`;
 `hSPH : Σ_p ((H/a)/p) = SP·(H/a)` (`Finset.sum_mul`, `one_div_mul_eq_div`);
 `|MAIN| = SP·(H/a)·|Xs|`;
@@ -1366,7 +1366,7 @@ theorem hreduce_holds_final_aff :
 /-- **F4-R6e (class B) — the `(1, 0)` compat of the reduction, RESTATED v1.1 (verdict A2(b)) so
 that it can fail.**  The hypotheses are `hreduce_holds_aff`'s at `(a, b) = (1, 0)` VERBATIM (the
 affine vocabulary: `logMeasureAff 1 x ω`, `liouville (m + 0)`, `fBridgeF_aff eps H 1 0 h`,
-`(H : ℝ) / ((1 : ℕ) : ℝ)`); the conclusion is `hreduce_holds_h`'s (`HMainAssembly.lean:165`)
+`(H : ℝ) / ((1 : ℕ) : ℝ)`); the conclusion is `hreduce_holds_h`'s (`HMainAssembly.lean:164`)
 VERBATIM (`logMeasure x ω`, `fBridgeF_h eps H h`, `(H : ℝ)`).  Discharge: `have := hreduce_holds_aff
 1 0 h eps H hseed hbudget`, then the bridges ON THE CONCLUSION — `logMeasureAff_one`,
 `fBridgeF_aff_one_zero` under the integral binders (`simp only`, not `rw`), `add_zero`,

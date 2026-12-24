@@ -817,7 +817,7 @@ theorem s13_band_loglog_calP_one_gk (K M : ℕ) :
   rw [calP_gk_one_eq]
   exact s13_band_loglog_calP_one M
 
-/-- `s13_band_log_calQK_two (:201)` at the lever.  RE-DERIVED: the `16·(A·G·M)`
+/-- `s13_band_log_calQK_two (:194)` at the lever.  RE-DERIVED: the `16·(A·G·M)`
 form now carries the lever's `2^K` inside `G`. -/
 theorem s13_band_log_calQK_two_gk (K : ℕ) (M : ℕ) :
     Real.log ((calQK (Adoor M) (s13GK K M) M 2 : ℕ) : ℝ)
@@ -828,7 +828,7 @@ theorem s13_band_log_calQK_two_gk (K : ℕ) (M : ℕ) :
   push_cast
   ring
 
-/-- `s13_band_log_calQK_two_ge (:257)` at the lever. -/
+/-- `s13_band_log_calQK_two_ge (:250)` at the lever. -/
 theorem s13_band_log_calQK_two_ge_gk (K : ℕ) (M : ℕ) (hM : 1 ≤ M) :
     (1 : ℝ) ≤ Real.log ((calQK (Adoor M) (s13GK K M) M 2 : ℕ) : ℝ) := by
   have hlo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
@@ -851,7 +851,7 @@ theorem s13_band_log_calQK_two_ge_gk (K : ℕ) (M : ℕ) (hM : 1 ≤ M) :
 
 The trio is `M`-uniform at `Aexp = 3` (⟦F1⟧): every hypothesis is a scale floor of §2. -/
 
-/-- `S13BandGate (:481)` at the lever. Only `block` moves (to the levered floor). -/
+/-- `S13BandGate (:474)` at the lever. Only `block` moves (to the levered floor). -/
 structure S13BandGate_gk (K : ℕ) (R : ChowlaRegime) (M x₀ : ℕ) (C' ρ : ℝ) (C₁ : ℕ → ℝ) : Prop where
   /-- ⟦1⟧ the opaque threshold, floored at the socket's own `j`-floor. -/
   x0_le : x₀ ≤ 2 ^ doorRowFloor M
@@ -866,7 +866,7 @@ structure S13BandGate_gk (K : ℕ) (R : ChowlaRegime) (M x₀ : ℕ) (C' ρ : �
   /-- ⟦5⟧ ⟦F3⟧ the block-scale floor at every socket base. -/
   block : ∀ H L q j A s : ℕ, SocketBase R M H L q j A s → s13BlockFloor_gk K M ≤ A + s
 
-/-- `doorBandBase_family (:509)` at the lever. -/
+/-- `doorBandBase_family (:502)` at the lever. -/
 theorem doorBandBase_family_gk (K : ℕ) {R : ChowlaRegime} {M x₀ : ℕ} {C' Kar ρ : ℝ} {C₁ : ℕ → ℝ}
     (hM : 1 ≤ M)
     (harith : ∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
@@ -935,7 +935,7 @@ theorem doorBandBase_family_gk (K : ℕ) {R : ChowlaRegime} {M x₀ : ℕ} {C' K
     linarith
 
 open MeasureTheory in
-/-- `s13_hband_at_door_of_gate (:585)` at the lever. -/
+/-- `s13_hband_at_door_of_gate (:578)` at the lever. -/
 theorem s13_hband_at_door_of_gate_gk (K : ℕ) (hMmu : MmuChiRate) (R : ChowlaRegime)
     (M : ℕ) (hM : 1 ≤ M)
     (Kar ρ : ℝ) (C₁ : ℕ → ℝ)
@@ -981,7 +981,7 @@ Constants `7000 / 500 / 6600 / 0.9757` are unchanged, and `DoorArithFrameRho` is
 differently: the arm at `H₊` is derived directly from `m4_arith_arm_of_gArmRho`, the frame's
 own supplier lemma, at the socket's own antecedent. -/
 
-/-- `S13BandGate' (:725)` at the lever. -/
+/-- `S13BandGate' (:716)` at the lever. -/
 structure S13BandGate'_gk (K : ℕ) (R : ChowlaRegime) (M x₀ : ℕ) (C' : ℝ) (C₁ : ℕ → ℝ) : Prop where
   /-- ⟦1⟧ the opaque threshold, floored at the socket's own `j`-floor. -/
   x0_le : x₀ ≤ 2 ^ doorRowFloor M
@@ -993,7 +993,7 @@ structure S13BandGate'_gk (K : ℕ) (R : ChowlaRegime) (M x₀ : ℕ) (C' : ℝ)
   /-- ⟦4⟧ ⟦F3⟧ the block-scale floor at every socket base. -/
   block : ∀ H L q j A s : ℕ, SocketBase R M H L q j A s → s13BlockFloor_gk K M ≤ A + s
 
-/-- `doorBandBase_family' (:745)` at the lever. -/
+/-- `doorBandBase_family' (:736)` at the lever. -/
 theorem doorBandBase_family'_gk (K : ℕ) {R : ChowlaRegime} {M x₀ : ℕ} {C' Kar ρ : ℝ} {C₁ : ℕ → ℝ}
     (hM : 1 ≤ M) (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1) (hC1hi : ∀ n : ℕ, C₁ n ≤ 1)
     (hHreg : ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi →

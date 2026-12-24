@@ -1020,7 +1020,7 @@ independent of it.
 
 ### ⟦THE FIVE CONSTANT RIDERS⟧ (`S16Budget` §4's supply)
 
-`cs`/`T₀`/`Kq`/`Ks` share a nine-hop pass-through from `m4_fuse_hcap_of_capWS_gk` (:754 of
+`cs`/`T₀`/`Kq`/`Ks` share a nine-hop pass-through from `m4_fuse_hcap_of_capWS_gk` (:668 of
 `S12FuseCompose`) down to `PortAssembly.halasz_primes_chi_pair_of_gates` (:1468).
 * `cs` — minted at `PortAssembly.halaszPrimesChiGated_of_price_of` (:824) as
   `min (min (c_vk/(2·K₄)) (c₀/(2·Cκ))) (1/10)` at the LITERAL `c_vk = 1/10^8`, so
@@ -1871,7 +1871,7 @@ set_option exponentiation.threshold 4000 in
 logChowla2_conditional_sharp2_nonvacuous_gk'` (:1858) reading HOP 4's twin.  This is the hop
 where the discharge is SPENT: `Mfl ≤ 2^355` arrives as a prefix conjunct and is handed
 straight to `s15_sel''_witness_gk'`, so the inner implication no longer asks for it.  ⚠
-`hx0win` rides as before: `x₀` is Siegel-ineffective and NO theorem discharges it. -/
+`hx0win` rides: NO theorem discharges it. As stated, `Kc = 2^21` satisfies this (`…_isFree`). -/
 theorem logChowla2_conditional_sharp2_nonvacuous_gk'_Mfl (Klev : ℕ)
     (hKle : Klev ≤ 170000000) (hband : S16BandLaneCBounded Klev) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),
@@ -2413,7 +2413,7 @@ set_option exponentiation.threshold 4000 in
 /-- **⟦ITEM 1, HOP 5⟧** (`logChowla2_conditional_sharp2_nonvacuous_gk'_Mfl_wide`) —
 `logChowla2_conditional_sharp2_nonvacuous_gk'_Mfl` (§6.5) reading `s15_sel''_witness_wide`,
 so the two constant-pool riders arrive at their HONEST ceilings `Kc ≤ 2^539`, `Ct ≤ 2^23`.
-The body is the landed one, byte-for-byte, except that one call. -/
+The body is the landed one, except that one call. `Ct = 2^24` satisfies this (`…_isFree`). -/
 theorem logChowla2_conditional_sharp2_nonvacuous_gk'_Mfl_wide (Klev : ℕ)
     (hKle : Klev ≤ 170000000) (hband : S16BandLaneCBounded Klev) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct : ℝ) (x₀ Hcap Mfl : ℕ),

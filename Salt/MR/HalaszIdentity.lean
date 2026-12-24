@@ -71,12 +71,6 @@ concrete GHS window decomposition `fgJ f t₀ y Y` (`HalaszSeam`).  The audit de
 its exact factorization into the `g`-built carriers, starting from
 `fgJ_factorization` (the L3' split) and `smoothPart` (`HalaszLambda`). -/
 
-/-- **H-0 (a) — the seam coefficient IS `fgJ`.**  Definitional: the seam Dirichlet
-coefficient integrated by `prop21_contour_leg` is exactly the concrete window
-decomposition `fgJ` of `HalaszSeam`. -/
-lemma seamCoeff_windowIndicator_eq_fgJ (f : ℕ → ℂ) (t₀ y Y : ℝ) :
-    seamCoeff f (windowIndicator y Y) t₀ = fgJ f t₀ y Y := rfl
-
 /-- **H-0 (b) — the LARGE carrier is shared exactly (ANY `f`).**  The seam
 coefficient factors as `sPart_f ⍟ ℓ_above`, where the large factor
 `ℓ_above = ellLin (restrictAbove y g)` is built purely from the prime datum `g`
@@ -87,13 +81,6 @@ lemma seam_carrier_factorization (f g : ℕ → ℂ) (t₀ y Y : ℝ) :
     fgJ f t₀ y Y
       = smoothPart y g (fgJ f t₀ y Y) ⍟ ellLin (restrictAbove y g) :=
   (fgJ_factorization f g t₀ y Y).symm
-
-/-- **H-0 (c) — the smooth carrier, explicit.**  The seam's smooth part is the
-seam coefficient deconvolved by the large-part Dirichlet inverse.  Definitional
-(`smoothPart y g fg = fg ⍟ ℓ⁻¹_above`). -/
-lemma seam_smoothCarrier_eq (f g : ℕ → ℂ) (t₀ y Y : ℝ) :
-    smoothPart y g (fgJ f t₀ y Y)
-      = fgJ f t₀ y Y ⍟ ellLinInv (restrictAbove y g) := rfl
 
 /-- **H-0 (d) — the windowed-vs-full coefficient decomposition.**  The seam
 coefficient is the `{0,1}` window times the un-windowed twisted `f`.  (The

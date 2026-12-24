@@ -7,7 +7,6 @@ import Salt.Chen.TheHeadline
 import Salt.Chen.PackA
 import Salt.Chen.PackB
 import Salt.Chen.CountAtOp3
-import Salt.Chen.A2Window
 import Salt.Chen.AssembleA3b
 import Salt.Chen.AggSum
 import Salt.Chen.AggCE
