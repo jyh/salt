@@ -7,6 +7,7 @@ import Salt.Certs.BlindWeights
 import Salt.Certs.FlatTower
 import Salt.Certs.FundamentalLemma
 import Salt.Certs.HilbertInequality
+import Salt.Certs.LargeSieve
 import Salt.Certs.LinearSieve
 import Salt.Certs.Moebius
 import Salt.Certs.NotPretentious
@@ -16,6 +17,7 @@ import Salt.Certs.SignTransfer
 import Salt.Certs.TwinPrimes
 import Salt.Certs.TwinRatio
 import Salt.Certs.TwistedTwinSum
+import Salt.Certs.WeightNoGo
 
 /-!
 # Witnesses — the readable forms applied at points where their hypotheses hold
@@ -296,6 +298,23 @@ theorem cert_flat_tower_applied (k : ℕ) :
   towerFrom_point _ h.1 h.2
 
 /-! ## Sieves -/
+
+/-- `cert_arithmetic_large_sieve` at `Q = 2`: the fractions are `0/1` and `1/2`. -/
+theorem cert_arithmetic_large_sieve_witness (N : ℕ) (c : ℕ → ℂ) :
+    ∑ q ∈ Icc 1 2, ∑ a ∈ range q with a.Coprime q,
+        ‖∑ n ∈ range N, c n * Complex.exp (2 * Real.pi * Complex.I * (n * a / q))‖ ^ 2
+      ≤ (((2 : ℕ) : ℝ) ^ 2 + 13 * N) * ∑ n ∈ range N, ‖c n‖ ^ 2 :=
+  cert_arithmetic_large_sieve le_rfl c
+
+/-- `cert_no_readable_certificate` at the function `0`, which is at most `p` because `p ≥ 0`, and at
+a point where the twelve conditions hold: `a = 1`, `a₂ = a₃ = s = 199/300`, `p = 0`, `r = 1/200`. -/
+theorem cert_no_readable_certificate_witness :
+    (fun _ _ _ _ => 0 : ℝ → ℝ → ℝ → ℝ → ℝ) 1 (199 / 300) (199 / 300) (199 / 300) ≤ 0 :=
+  cert_no_readable_certificate (L := 1) (H := 21 / 20) (H₂ := 1) (H₃ := 1) (H₄ := 1)
+    (fun _ _ _ _ => 0) (fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ hp _ _ _ => hp)
+    1 (199 / 300) (199 / 300) (199 / 300) 0 (1 / 200) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
 
 /-- `cert_fundamental_lemma_interval` with one prime, `P = 3`, at the smallest `z` and `s`. -/
 theorem cert_fundamental_lemma_interval_witness (N : ℕ) :

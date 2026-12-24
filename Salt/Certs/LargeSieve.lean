@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 -/
 import Salt.LS.AnalyticLS
+import Salt.LS.ArithmeticLS
 import Salt.LS.CharLS
 
 /-!
-# COMPREHENSIBILITY CERTIFICATE — the large sieve, analytic and character forms
+# COMPREHENSIBILITY CERTIFICATE — the large sieve: analytic, arithmetic and character forms
 
 **Anchor (row 8 of `docs/CERT-ANCHORS-0811.md`), Nature draft
 `${SEAT_DIR}/briefs/2026-08-11-nature-draft-v0.md`** — named by path per M0, and pinned by
@@ -18,7 +19,8 @@ PHRASE because line numbers into that file have rotted once already:
 * `:205` — the adversary sentence: *"the two live external Bombieri–Vinogradov
   formalization projects **take Siegel–Walfisz and the large sieve as axioms**"* (fallen, row 7)
 
-**Landed declarations certified:** `Salt.LS.analytic_LS` (`Salt/LS/AnalyticLS.lean:58`)
+**Landed declarations certified:** `Salt.LS.analytic_LS` (`Salt/LS/AnalyticLS.lean:58`),
+`Salt.LS.arithmetic_LS` (`Salt/LS/ArithmeticLS.lean:92`)
 and `Salt.LS.char_LS` (`Salt/LS/CharLS.lean:277`).
 
 ## What the second anchor makes this certificate about
@@ -29,7 +31,7 @@ or refute it, and none here tries.** The second gave this file its job: the adve
 certifying is not that a large-sieve-shaped statement exists here, but that it is PROVED,
 with the constants written down.**
 
-🔑 ***BOTH CERTIFICATES THEREFORE CARRY THEIR CONSTANTS IN THE STATEMENT — `δ⁻¹ + 13N`
+🔑 ***ALL THREE CERTIFICATES THEREFORE CARRY THEIR CONSTANTS IN THE STATEMENT — `δ⁻¹ + 13N`
 and `Q² + 13N`, explicit numerals, no `O(·)` and no named constant.*** *An axiom can be
 stated with any constant one likes; a proof cannot. The `13` is where the difference
 between assuming and proving becomes visible to a reader.*
@@ -38,7 +40,8 @@ between assuming and proving becomes visible to a reader.*
 
 **Direction: SAME PROPOSITION** — `analytic_LS`'s `expSum` and `Spaced` are unfolded to
 the exponential sum and the circle-separation condition they abbreviate, so only mathlib
-primitives and the LS atoms `e`, `dist₁` remain; `char_LS` is restated verbatim.
+primitives and the LS atoms `e`, `dist₁` remain; `arithmetic_LS` is unfolded down to
+`Complex.exp`; `char_LS` is restated verbatim.
 Nothing is strengthened.
 
 ⚠️ **NOT CLAIMED.** These are the *inequalities*. Bombieri–Vinogradov itself is a
@@ -85,6 +88,22 @@ theorem cert_analytic_large_sieve_witness :
   refine ⟨1/2, ![0, 1/2], by norm_num, le_refl _, ?_⟩
   intro r s hrs
   fin_cases r <;> fin_cases s <;> simp_all [dist₁, round_eq] <;> norm_num
+
+/-- **The large sieve at the fractions `a/q`.** The points are the fractions `a/q` with `q ≤ Q`,
+`0 ≤ a < q` and `a` prime to `q`:
+`∑_{q ≤ Q} ∑_{a} |∑_{n < N} c_n · e^{2πi·n·a/q}|² ≤ (Q² + 13N) · ∑_{n < N} |c_n|²`. -/
+theorem cert_arithmetic_large_sieve {N Q : ℕ} (hQ : 2 ≤ Q) (c : ℕ → ℂ) :
+    ∑ q ∈ Finset.Icc 1 Q, ∑ a ∈ Finset.range q with a.Coprime q,
+        ‖∑ n ∈ Finset.range N, c n * Complex.exp (2 * Real.pi * Complex.I * (n * a / q))‖ ^ 2
+      ≤ ((Q : ℝ) ^ 2 + 13 * N) * ∑ n ∈ Finset.range N, ‖c n‖ ^ 2 := by
+  refine le_trans (le_of_eq ?_) (arithmetic_LS hQ c)
+  refine Finset.sum_congr rfl fun q _ => ?_
+  refine Finset.sum_congr (Finset.filter_congr fun a _ => Nat.coprime_comm) fun a _ => ?_
+  refine congrArg (fun z : ℂ => ‖z‖ ^ 2) (Finset.sum_congr rfl fun n _ => ?_)
+  have h : (((n : ℝ) * ((a : ℝ) / q) : ℝ) : ℂ) = (n : ℂ) * a / q := by
+    push_cast
+    ring
+  rw [e, h]
 
 open Classical in
 /-- ⭐ **THE CHARACTER LARGE SIEVE.** Summing over moduli `q ≤ Q` and primitive characters
@@ -162,6 +181,7 @@ theorem cert_char_large_sieve_level_two_not_primitive (χ : DirichletCharacter �
   exact absurd h (by norm_num)
 
 #print axioms cert_analytic_large_sieve
+#print axioms cert_arithmetic_large_sieve
 #print axioms cert_char_large_sieve
 #print axioms cert_analytic_large_sieve_witness
 #print axioms cert_char_large_sieve_witness
