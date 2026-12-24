@@ -4,8 +4,8 @@
 **`bounded_gaps_of_siegelWalfisz (hSW : SiegelWalfisz) : ∃ C : ℕ, ∀ N,
 ∃ p q, N < p ∧ N < q ∧ p ≠ q ∧ p.Prime ∧ q.Prime ∧ (q:ℤ)−(p:ℤ) ∈
 Icc (−C) C`** — bounded prime gaps from ONE named classical
-hypothesis (proved since: `Salt.SW.siegelWalfisz_holds`), no `sorry` (`Salt/BV/`, 15 modules; the
-first Bombieri–Vinogradov chain consumed by a downstream theorem, in any public artifact as of 2026-08-11 (priority survey row 2) —
+hypothesis (proved since: `Salt.SW.siegelWalfisz_holds`), no `sorry` (`Salt/BV/`, 15 modules; a
+Bombieri–Vinogradov chain consumed by a downstream theorem; no priority is claimed, see the note of 2026-12-23 at the head of the priority survey —
 via `psi_BV_of_siegelWalfisz'` (ψ-BV) → `psiToPiTransfer_holds` (the
 Abel bridge) → `hasLevel_half_of_siegelWalfisz : HasLevel (1/2)` → the
 Rung-4b consumer `bounded_gaps_from_level`, exactly as designed). SEVEN
@@ -26,7 +26,7 @@ Rung-4b level-of-distribution interface — CONDITIONAL on a single named
 
 ## Why this shape (the recon facts that constrain it)
 
-1. **SW exists nowhere in Lean** (mathlib: qualitative `L ≠ 0` on `Re = 1`
+1. **SW exists nowhere in Lean** (as of 2026-07-11; mathlib: qualitative `L ≠ 0` on `Re = 1`
    only — no zero-free regions, no Landau–Page, no Siegel; PNTA:
    zeta-only quantitative machinery, fixed-modulus qualitative PNT-in-AP).
    Proving SW is D-class/multi-quarter. It becomes THE named gate, exactly

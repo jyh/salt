@@ -18,7 +18,7 @@
 > the bound 246 (with `AxiomMath/PrimeGapsLib`) is recorded as passing the `lean-eval` comparator
 > in `leanprover/lean-eval-submissions` issue #1971 (closed 2026-10-05). So any sentence here that
 > Siegel–Walfisz or unconditional Bombieri–Vinogradov is unproved in Lean, or that SW is the single
-> remaining wall, is false as of those dates and must not be cited.
+> remaining wall, is false as of those dates and must not be cited. **Correction, 2026-12-23: this survey missed a public proof.** `frenzymath/FormalPantheon` (Lean; its folder `BoundedGaps` was pushed on 2026-08-07, commit `972a91d3aa27`) proves Bombieri–Vinogradov for ψ with the maximum over y (`unconditional_weightedBombieriVinogradov`: moduli up to √x/(log x)^B; stronger than `Salt.SW.psi_BV`, which has the same range at each fixed y), Siegel–Walfisz for nonprincipal characters, and prime gaps of at most 600, all with no hypothesis. We read the statements, and a text scan of the 614 files behind the gaps theorem finds no `sorry` and no declared axiom (the folder's two `Challenge.lean` files hold deliberate `sorry` stubs, outside the proof); we did not build it. It was public by 2026-08-16 at the latest; from which day before that, we do not know. So every sentence here that says that Bombieri–Vinogradov or Siegel–Walfisz has no public proof (rows 1 and 2, section 2, the wording in section 3) was false on 2026-08-17 itself and must not be cited, not even with that date. The details are in `papers/flagship/ERRATA.md`, F65.
 
 # PRIORITY AUDIT — DELTA VERDICT (state as of 2026-08-17; baseline: docs/priority-survey-2026-08-11.md)
 
@@ -103,3 +103,7 @@ The headline sentence and every derived claim must be reissued. Blocking items, 
 10. **Citation hygiene**: repoint FLDutchmann → amellendijk URLs (item 4a); stamp every absence claim "as of 2026-08-17" and re-run the eval-board surface within days of actual submission.
 
 Baseline document: docs/priority-survey-2026-08-11.md (this repository). Lane working artifacts: the private campaign register.
+
+## 6. Correction of 2026-12-23: the library that this re-run missed
+
+`frenzymath/FormalPantheon` (Lean; folder `BoundedGaps`, commit `972a91d3aa27`, pushed on 2026-08-07 and public by 2026-08-16 at the latest) proves Siegel–Walfisz for nonprincipal characters, Bombieri–Vinogradov for ψ with the maximum over y, and prime gaps of at most 600, all with no hypothesis. The note at the head of this page and F65 of `papers/flagship/ERRATA.md` have the statements, the dates and what we did not check.
