@@ -1,15 +1,15 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `d22f3de2` · source digest `9732a5abec52d05d` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `0f18cb5c` · source digest `a0c097abfcd2c5d7` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
 | ledgers read | ledgers with audit commands | names parsed | distinct names | resolved | unresolved | audited in 2+ ledgers | repeat mentions folded |
 |---|---|---|---|---|---|---|---|
-| 27 | 25 | 9350 | 9295 | 9293 | 2 | 0 | 55 |
+| 27 | 25 | 9366 | 9311 | 9309 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 25126 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 25149 · corpus Prop-valued names (the hypothesis universe): 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 47 (no-hypothesis-found 40, conditional 7).
 
@@ -21,12 +21,12 @@ Written-out premises (`scripts/open_premises.tsv`, O88): 16 lines, read one by o
 
 | kind | total | zeros | sieves | characters | entropy | exponential sums | other |
 |---|---|---|---|---|---|---|---|
-| no-hypothesis-found | 6874 | 299 | 2118 | 4664 | 415 | 425 | 61 |
+| no-hypothesis-found | 6890 | 299 | 2121 | 4671 | 415 | 425 | 68 |
 | conditional | 1730 | 29 | 227 | 1494 | 101 | 26 | 24 |
 | statement-only | 212 | 0 | 5 | 198 | 10 | 0 | 0 |
 | infrastructure | 477 | 0 | 68 | 367 | 49 | 17 | 1 |
 | unresolved | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| **all** | 9295 | 328 | 2418 | 6724 | 576 | 468 | 86 |
+| **all** | 9311 | 328 | 2421 | 6731 | 576 | 468 | 93 |
 
 **`no-hypothesis-found` does not mean unconditional.** It is a word about the parser: no premise says a proposition of this corpus, or `RiemannHypothesis`, by name. The premises are the binders and whatever the conclusion assumes at any depth (`∃ R, … ∧ (P R → goal)`), and each is read through `∀`, `∃`, `∀ᶠ`, `→` and `∧`. The parser can miss a proposition under `↔` or `∨`, or in an implicit binder. In 58 of these names a premise names a proposition where it is not assumed, or where the parser cannot tell; a section below lists them. A premise written out in full does not count either, and it can be the whole difficulty: `Salt.HB.twinPrimeConjecture_of_frequently_pos` assumes that a sum over twin primes is positive at arbitrarily large `x`, an open problem. The names whose premise a reader found open or unproved are marked and listed below; a name with no mark has not been cleared. Read the statement. Earlier versions of this page called this kind `unconditional`.
 
@@ -599,7 +599,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.TwinBar.parity_wall_unconditional` | Salt/TwinBar/WallUnconditional.lean:43 | `Salt.TwinBar.SieveAgree` |
 | `Salt.TwinBar.no_parity_beating_certificate_unconditional` | Salt/TwinBar/WallUnconditional.lean:56 | `Salt.TwinBar.SieveAgree` |
 
-## no-hypothesis-found (6874)
+## no-hypothesis-found (6890)
 
 | name | file:line | objects |
 |---|---|---|
@@ -751,6 +751,22 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Certs.cert_vmvt_iff` | Salt/Certs/Vmvt.lean:96 | other |
 | `Salt.Certs.cert_vmvt` | Salt/Certs/Vmvt.lean:145 | other |
 | `Salt.Certs.cert_vmvt_witness` | Salt/Certs/Vmvt.lean:157 | other |
+| `Salt.Certs.cert_blind_iff_one_witness` | Salt/Certs/Witnesses.lean:51 | characters |
+| `Salt.Certs.cert_one_minus_sign_iff_witness` | Salt/Certs/Witnesses.lean:62 | characters |
+| `Salt.Certs.cert_sign_transfer_witness` | Salt/Certs/Witnesses.lean:70 | characters |
+| `Salt.Certs.cert_liouville_away_from_twists_rate_witness` | Salt/Certs/Witnesses.lean:82 | characters |
+| `Salt.Certs.cert_parity_wall_witness` | Salt/Certs/Witnesses.lean:93 | characters |
+| `Salt.Certs.cert_parity_wall_count_witness` | Salt/Certs/Witnesses.lean:109 | sieves, characters |
+| `Salt.Certs.cert_parity_wall_fixed_level_witness` | Salt/Certs/Witnesses.lean:116 | sieves |
+| `Salt.Certs.cert_bombieri_vinogradov_witness` | Salt/Certs/Witnesses.lean:129 | sieves |
+| `Salt.Certs.cert_variance_in_progressions_witness` | Salt/Certs/Witnesses.lean:138 | other |
+| `Salt.Certs.cert_Z_iff_twin_primes_witness` | Salt/Certs/Witnesses.lean:148 | other |
+| `Salt.Certs.cert_twin_ratio_squeeze_witness` | Salt/Certs/Witnesses.lean:154 | other |
+| `Salt.Certs.cert_twisted_twin_sum_witness` | Salt/Certs/Witnesses.lean:184 | characters |
+| `Salt.Certs.cert_flat_tower_applied` | Salt/Certs/Witnesses.lean:232 | other |
+| `Salt.Certs.cert_fundamental_lemma_interval_witness` | Salt/Certs/Witnesses.lean:244 | other |
+| `Salt.Certs.cert_linear_sieve_applied` | Salt/Certs/Witnesses.lean:267 | other |
+| `Salt.Certs.cert_linear_sieve_functions_witness` | Salt/Certs/Witnesses.lean:282 | other |
 | `Salt.Certs.cert_zeta_zero_free_pow` | Salt/Certs/ZetaPowRegion.lean:70 | zeros |
 | `Salt.Chen.massSum_le_A2_sharp` | Salt/Chen/A2Weighted.lean:114 | sieves |
 | `Salt.Chen.A2grid_sharp_le` | Salt/Chen/A2Weighted.lean:473 | sieves |
