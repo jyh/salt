@@ -15,8 +15,8 @@ gap `δ` for all the points.
 ## WHAT IT SAYS
 Take finitely many real numbers `λ_i`, any two of them at least `δ` apart, and a complex number
 `x_i` for each. In the double sum of `x_j · conj(x_i)/(λ_j − λ_i)` over the pairs `i ≠ j` the terms
-near the diagonal are large and have both signs. **The sum is at most `π/δ` times `∑ |x_i|²`,
-however many points there are.** For `λ_i = i` and `δ = 1` this is Hilbert's inequality.
+near the diagonal are large and have both signs. **The absolute value of the sum is at most `π/δ`
+times `∑ |x_i|²`, however many points there are.** At `λ_i = i`, `δ = 1` it is Hilbert's inequality.
 
 ## WHAT IT DOES NOT SAY
 * It takes one gap for all the points. Montgomery and Vaughan also have a form in which each point

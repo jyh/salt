@@ -15,7 +15,7 @@ Campaign: the certificate layer (`Salt/Certs/All.lean`). Landed theorems certifi
 
 ## WHAT THEY SAY
 `μ(n)` is `1` or `−1` when `n` is a product of distinct primes, by the parity of their number, and
-`0` when a square divides `n`.
+`0` when the square of a prime divides `n`.
 1. **The signs cancel.** The sum of `μ(n)` over `n ≤ y` is smaller than `y` by any power of
    `log y`. The trivial bound is `y`.
 2. **They still cancel after a twist**: the same bound holds for the sum of `μ(n) χ(n) n^{it}`,

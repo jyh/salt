@@ -12,9 +12,9 @@ Campaign: the certificate layer (`Salt/Certs/All.lean`). Landed theorem certifie
 `Salt.Chen.no_readable_certificate`.
 
 ## WHAT IT SAYS
-Six real numbers `a, a₂, a₃, s, p, r` satisfy twelve linear conditions. A function `Φ` of the first
-four only is known to be at most `p` whenever the conditions hold. **Then `Φ` is at most `0`
-whenever they hold**: it never shows that `p` is positive.
+Six real numbers `a, a₂, a₃, s, p, r` satisfy twelve linear conditions, in which five bounds are
+fixed first. A function `Φ` of `a, a₂, a₃, s` only (it may depend on the bounds) is at most `p`
+whenever they hold. **Then `Φ` is at most `0` whenever they hold**: it never shows that `p > 0`.
 
 The reason is one line. The conditions see `p` and `r` through their sum and through `p ≥ 0` and
 `r ≥ 0` only, so `(p, r)` may be replaced by `(0, p + r)`.
