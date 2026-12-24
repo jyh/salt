@@ -16,8 +16,8 @@ Campaign: the certificate layer (`Salt/Certs/All.lean`). Landed theorem certifie
 Take any complex numbers `c_0, …, c_{N−1}` and form the sum of `c_n · e^{2πi·n·x}`. At one point `x`
 the square of its absolute value can be as large as `N · ∑ |c_n|²`. **Added over all reduced
 fractions `x = a/q` in `[0, 1)` with `q ≤ Q`, these squares come to at most
-`(Q² + 13N) · ∑ |c_n|²`.** For `N ≥ Q²` that is at most 14 times the largest value at one point,
-and there are about `0.3 · Q²` fractions.
+`(Q² + 13N) · ∑ |c_n|²`.** For `N ≥ Q²` that is at most `14N · ∑ |c_n|²`: 14 times what one point
+can give for suitable `c_n`, and there are about `0.3 · Q²` fractions.
 
 ## WHAT IT DOES NOT SAY
 * It does not say that `13` is the best constant.
