@@ -32,6 +32,8 @@ import Salt.Certs.Repulsion
 import Salt.Certs.TwinCount
 import Salt.Certs.LinearSieve
 import Salt.Certs.FundamentalLemma
+import Salt.Certs.Moebius
+import Salt.Certs.HilbertInequality
 
 /-!
 # `Salt/Certs/` — the comprehensibility-certificate layer, roll-call
@@ -155,12 +157,21 @@ they have no row in the anchor table. Each says in its header what its theorem d
   inequalities**, with the window, the twisted weight and the sum over primes described in the
   statement.
 
-* `Salt/Certs/PrimesInProgressions.lean` — `cert_bombieri_vinogradov`, `cert_gaps_le_twelve`,
-  `cert_bounded_gaps_of_half`, `cert_variance_in_progressions`, certifying `Salt.SW.hasLevel_half`,
-  `Salt.Twelve.gaps_le_twelve`, `Salt.Maynard.bounded_gaps_from_eh_complete` and `Salt.LS.bdh`. The
-  maximum over residues is written as a bound for every choice of one residue to each modulus, which
-  is the same statement; the second and the third rest on hypotheses that are not proved and say
-  so.
+* `Salt/Certs/PrimesInProgressions.lean` — `cert_bombieri_vinogradov`,
+  `cert_bombieri_vinogradov_max`, `cert_bombieri_vinogradov_psi`, `cert_gaps_le_twelve`,
+  `cert_gaps_le_twelve_of_level`, `cert_bounded_gaps_of_half`, `cert_variance_in_progressions`,
+  certifying `Salt.SW.hasLevel_half`, `Salt.SW.pi_BV_choice`, `Salt.SW.psi_BV_choice`,
+  `Salt.Twelve.gaps_le_twelve`, `Salt.Twelve.gaps_le_twelve_of_hasLevel`,
+  `Salt.Maynard.bounded_gaps_from_eh_complete` and `Salt.LS.bdh`. The maximum over residues is
+  written as a bound for every choice of one residue to each modulus, which is the same statement;
+  the theorems on gaps rest on hypotheses that are not proved and say so.
+
+* `Salt/Certs/Moebius.lean` — `cert_moebius_sum`, `cert_moebius_sum_twisted`, certifying
+  `Salt.SW.mmuRate_holds` and `Salt.MR.mmuChiRate_holds_gated`: the sum of `μ(n)`, alone and with a
+  character and a factor `n^{it}`, saves any power of `log y`. **Same propositions.**
+
+* `Salt/Certs/HilbertInequality.lean` — `cert_hilbert_inequality`, certifying
+  `Salt.MR.mvHilbertUniform_holds`. **Same proposition**, with its name unfolded.
 
 * `Salt/Certs/Standoff.lean` — `cert_standoff_iff`, `cert_no_siegel_zeros_iff`: what the hypothesis
   of the `_of_standoff` theorems says. Direction: **equivalences**. It certifies a hypothesis, and
@@ -294,8 +305,9 @@ open Salt.Tactic in
   Salt.Certs.cert_sign_function_iff Salt.Certs.cert_sign_transfer
   Salt.Certs.cert_sign_transfer_liouville Salt.Certs.cert_sign_transfer_strict
   Salt.Certs.cert_twisted_twin_sum
-  Salt.Certs.cert_bombieri_vinogradov Salt.Certs.cert_gaps_le_twelve
-  Salt.Certs.cert_variance_in_progressions
+  Salt.Certs.cert_bombieri_vinogradov Salt.Certs.cert_bombieri_vinogradov_max
+  Salt.Certs.cert_bombieri_vinogradov_psi Salt.Certs.cert_gaps_le_twelve
+  Salt.Certs.cert_gaps_le_twelve_of_level Salt.Certs.cert_variance_in_progressions
   Salt.Certs.cert_standoff_iff Salt.Certs.cert_no_siegel_zeros_iff
   Salt.Certs.cert_parity_wall Salt.Certs.cert_parity_wall_count
   Salt.Certs.cert_twin_ratio_squeeze
@@ -316,4 +328,6 @@ open Salt.Tactic in
   Salt.Certs.cert_linear_sieve Salt.Certs.cert_linear_sieve_functions
   Salt.Certs.cert_linear_sieve_witness
   Salt.Certs.cert_fundamental_lemma Salt.Certs.cert_fundamental_lemma_interval
+  Salt.Certs.cert_moebius_sum Salt.Certs.cert_moebius_sum_twisted
+  Salt.Certs.cert_hilbert_inequality Salt.Certs.cert_hilbert_inequality_witness
 
