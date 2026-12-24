@@ -345,8 +345,11 @@ def show(root, rev, path):
         if other:                                    # a tree or a commit: its bytes follow and must be read past
             p.stdout.read(int(other.group(1)) + 1)
         return None
-    raw = p.stdout.read(int(m.group(1)) + 1)[:-1]
-    return raw.decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "\n")
+    n = int(m.group(1))
+    raw = p.stdout.read(n + 1)
+    if len(raw) != n + 1:                            # a damaged object: git prints the header, then dies in its bytes
+        raise RuntimeError(f"git cat-file --batch ended in {root} within {rev}:{path}: {len(raw)} of {n} bytes")
+    return raw[:-1].decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "\n")
 
 
 MOVE_MIN = 16           # a moved line maps only if its stripped text is at least this long
@@ -2185,6 +2188,21 @@ def _reader_self_test(check):
         check("READER: ... by the same process", _READER[1].pid == kept)
         _READER[1].kill(); _READER[1].wait()
         check("READER: a process that died is started again", show(d, "HEAD", "plain.md") == "moved\n")
+        with open(os.path.join(d, "long.md"), "wb") as fh:
+            fh.write("".join(hashlib.sha256(b"%d" % i).hexdigest() + "\n" for i in range(6000)).encode())
+        git(d, "add", "-A"); git(d, "commit", "-q", "-m", "a long file")
+        check("READER: a long file is read to its end", show(d, "HEAD", "long.md") == plain(d, "HEAD", "long.md") is not None)
+        blob = git(d, "rev-parse", "HEAD:long.md").strip()
+        at = os.path.join(d, ".git", "objects", blob[:2], blob[2:])
+        os.chmod(at, 0o644)
+        os.truncate(at, os.path.getsize(at) // 2)
+        try:
+            said = f"a text of {len(show(d, 'HEAD', 'long.md') or '')} letters"
+        except RuntimeError as x:
+            said = str(x)
+        check("READER: a damaged file raises, and is never a page cut short", "cat-file --batch ended" in said)
+        _READER[1].wait(timeout=30)
+        check("READER: ... and the next read is right", show(d, "HEAD", "plain.md") == "moved\n")
 
 
 def _reads_self_test(check):
