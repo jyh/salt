@@ -459,7 +459,7 @@ lemma cpair_summand_sharp (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z 
     have h := l2cWindow_le χ hnw
     have hnr : (n : ℝ) ≤ 2 * x := by exact_mod_cast h
     push_cast; linarith
-  have hRnn : 0 ≤ LamTilde χ (n + 2) := lamTilde_nonneg χ hsq (n + 2)
+  have hRnn : 0 ≤ LamTilde χ (n + 2) := LamTilde_nonneg χ hsq (n + 2)
   have hLnle : LamTilde χ n - Λ n ≤ 2 * Λ (nMinus χ n) := by
     rw [hLn]; linarith [vonMangoldt_nonneg (n := n)]
   calc (LamTilde χ n - Λ n) * LamTilde χ (n + 2)

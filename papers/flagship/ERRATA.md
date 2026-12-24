@@ -886,7 +886,7 @@ $\tfrac12 \le \mathrm{Re}\,\rho < 1$; it lies in the exceptional position of Sie
 (Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`. The
 theorem is stated with no hypothesis, but `fulcrum_zero_real` (`Salt/Fulcrum/Basic.lean:93`) takes the zero-free
 region as the hypothesis `hZFR`, with 0 < c₀ ≤ 1 and 2 ≤ C·c₀, and requires 3 ≤ q; it concludes Im ρ = 0 ∧
-1/2 ≤ Re ρ ∧ Re ρ < 1. `fulcrum_zero_real_numeral` (`Salt/Fulcrum/CZeroNumeral.lean:425`) discharges the region at
+1/2 ≤ Re ρ ∧ Re ρ < 1. `fulcrum_zero_real_numeral` (`Salt/Fulcrum/CZeroNumeral.lean:88`) discharges the region at
 c₀ = 1/126848 through `zero_free_region_all_numeral` and asks C ≥ 253696, the 2/c₀ arm of C⋆, so it holds at C⋆;
 it keeps 3 ≤ q, which a witness at a modulus q > Q meets once Q ≥ 2. Definition def:fulcrum (:504–507) already names
 it. "The exceptional position" is not a Lean conjunct; it restates that the zero lies within 1/(C⋆ log q) of 1,
@@ -906,7 +906,7 @@ coprime to $q$ with $\chi(p) = -1$ for each prime $p \mid n$; over a finite wind
 
 (Read 2026-12-08 at salt main `64b13c7a`, where `main.tex` is byte-identical to the submitted `514fd3c5`. `LamTilde`
 (`Salt/HB/TwistChain.lean:98`) is the display's formula. For χ² = 1, `vonMangoldt_le_LamTilde`
-(`Salt/HB/TwistChain.lean:377`) proves Λ ≤ Λ̃ at every n and `lamTilde_nonneg` (`Salt/HB/L2cEL.lean:57`) proves
+(`Salt/HB/TwistChain.lean:377`) proves Λ ≤ Λ̃ at every n and `LamTilde_nonneg` (`Salt/HB/Transfer.lean:114`) proves
 0 ≤ Λ̃, so Λ̃ is a nonnegative majorant and "with sign" names no property it has; "λ-like" is not defined in the
 manuscript. The agreements the Lean proves: `lamTilde_sub_vonMangoldt_eq_zero_of_prime` (`Salt/HB/L2cCore.lean:92`) at
 every prime, `lamTilde_sub_vonMangoldt_eq_zero_of_one` (`L2cCore.lean:101`) at 1,
@@ -1069,7 +1069,7 @@ gaps of at most 600. `exists_siegelWalfisz_norm_twistedChebyshevSum_le` is Siege
 characters; the form for progressions is one term of the sum above. The files of these four names, under `BoundedGaps/BoundedGaps` there and in this order: `BombieriVinogradov/Proof/WeightedMainTheorem.lean`, `BombieriVinogradov/Proof/MainTheorem.lean`, `Proof/MainTheorem.lean`, `BombieriVinogradov/Analytic/SiegelWalfisz.lean`. A text scan of the 614 files behind the gaps theorem finds no `sorry` and no declared axiom, and only mathlib and Lean outside them; we did not build it. **The dates:** GitHub logged the push
 at 2026-08-07T07:55:16Z. The repository was public by 2026-08-16T21:07:06Z at the latest, when GitHub logged a push to `plby/lean-proofs`, a public repository, that takes it as
 a dependency (commit `2ba07289609e`; since a rewrite of that history the same change is `97ad13c48601`); from which day before that, we do not know. So the sentence was false on the day that
-it names. The section's second sentence, that we do not assert that the four theorems were unformalized, stands. Comments in this repository still have claims of priority or absence on 2026-12-23: `Salt/BV/All.lean:37–38` ("the first
+it names. The section's second sentence, that we do not assert that the four theorems were unformalized, stands. Comments in this repository still have claims of priority or absence on 2026-12-23: `Salt/BV/All.lean:39–40` ("the first
 Bombieri–Vinogradov chain consumed by a downstream theorem, in any public artifact as of 2026-08-11"), and `Salt/BV/Defs.lean:13–14` and `:32–33` (Siegel–Walfisz "absent from every Lean artifact as of 2026-07"); they are
 withdrawn here, and the comments change with the next change of the Lean files. Not
 affected: every theorem and every Lean name. The numbers F50 to F64 are kept for entries that are written and not yet here.)
