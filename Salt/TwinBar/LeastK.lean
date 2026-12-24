@@ -14,8 +14,8 @@ import Salt.Twelve.Certificate
 **Exploration sprint work item** (`docs/exploration/preregistration.md`, amendment
 **A1** 2026-07-15; pilot ledger Q2bc-recon ~11:20). This file is PACKAGING only: it
 gathers the four already-landed keystones under uniform, paper-facing names and
-assembles the sprint headline. It adds NO new mathematics — every proof below is a
-one-line re-export of a landed theorem. Sorry-free, `native_decide`-free, axiom-clean
+assembles the sprint headline. It adds NO new mathematics — every proof below re-exports
+landed theorems in one or two lines. Sorry-free, `native_decide`-free, axiom-clean
 (`[propext, Classical.choice, Quot.sound]`).
 
 ## The A1-ratified statement (read the carrier asymmetry BEFORE quoting)
@@ -23,7 +23,7 @@ one-line re-export of a landed theorem. Sorry-free, `native_decide`-free, axiom-
 > **In the unmodified Maynard–Selberg class, the least `k` with `M_k > 2` is `5`.**
 
 This is landed in the **honest asymmetric form** deliberately — the two halves live in
-DIFFERENT carriers and are NOT bridged into a single object:
+DIFFERENT carriers and are NOT bridged into a single object in this file:
 
 * **The `k ∈ {2, 3, 4} no-gos** are *real-integral / continuous-`F`* statements. For each
   such `k`, NO continuous weight `F` on the `k`-simplex with positive `L²`-mass crosses the
@@ -34,11 +34,11 @@ DIFFERENT carriers and are NOT bridged into a single object:
   the explicit degree-3 symmetric polynomial witness `F★` satisfies `2·I(F★) < Σ_m J(F★)`
   in exact Dirichlet arithmetic, i.e. `M₅ = 191881/95820 ≈ 2.00251 > 2`.
 
-**The single-object bracket is registered debt.** Reconciling the two carriers — a
-Dirichlet real-integral bridge that would place the `k = 5` witness in the same
-real-integral functional as the no-gos (and the `2 < M₅ ≤ (5/4)·log 5` upper bracket) —
-does NOT exist in the corpus and is recorded as debt (A1 point 3), NOT sprint work. What is
-proved here is exactly the asymmetric pair: continuous no-gos below `5`, `ℚ` witness `> 2`
+**One statement for both halves: `least_k_simplex`** (`Salt/TwinBar/LeastKSimplex.lean`,
+2026-12-24). It places the `k = 5` witness in the same real-integral functional as the
+no-gos, by Dirichlet's integral over the simplex. The upper bound `(5/4)·log 5` for the ratio
+of every continuous weight at `k = 5` stays debt (A1 point 3). What is proved in this file is
+exactly the asymmetric pair: continuous no-gos below `5`, `ℚ` witness `> 2`
 at `5`.
 
 ## The numeric atlas (the `c_k` capping constants and `M₅`)
@@ -120,9 +120,9 @@ rational witness `F★` DOES cross it at `k = 5` (`maynard_open_at_five`, `M₅ 
 NOT a single-object claim. The three no-gos delimit the *continuous-weight* class over the
 real simplices (each capped by `c_k = (k/(k−1))·log k < 2`). The `k = 5` achievement is the
 *exact rational certificate* in `ℚ` bilinear Dirichlet arithmetic. The two halves live in
-different carriers; the single-object bracket that would unify them (a Dirichlet
-real-integral bridge, plus the `2 < M₅ ≤ (5/4)·log 5` upper bracket) is **registered debt**,
-not part of this theorem. What is certified is exactly the honest asymmetric pair. See the
+different carriers here; `least_k_simplex` (`Salt/TwinBar/LeastKSimplex.lean`) states both
+in real integrals. The upper bound `(5/4)·log 5` for every continuous weight at `k = 5` is
+**registered debt**, in neither theorem. Certified here is exactly the asymmetric pair. See the
 module docstring for the numeric atlas and the `H₁ ≤ 12` / `≤ 6`-open companions. -/
 theorem least_k_theorem :
     (¬ ∃ F : ℝ → ℝ → ℝ, ContinuousOn (Function.uncurry F) R₂ ∧

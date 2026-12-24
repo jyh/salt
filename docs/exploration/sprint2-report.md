@@ -113,7 +113,7 @@ reaffirmed. The executors' process-defect count: zero.
 |---|---|---|
 | The GEH full close | the n-dyadic re-plumb + PpLevel + SmallQTypeII 2–4 (~0.65–1.05M) | **Revival queue #1** (JYH: decide at sprint-3 termination) |
 | The B3-original fallbacks | GAP-U options (b)/(c) | queue #2/#3 |
-| The Dirichlet bridge (Q2/A1) | carried from sprint 1 | unchanged |
+| The Dirichlet bridge (Q2/A1) | carried from sprint 1 | unchanged (done 2026-12-24: `Salt.TwinBar.least_k_simplex`) |
 | Axis A θ-crossover (Q5b) | carried from sprint 1 | unchanged |
 
 ## 6. Compliance statement

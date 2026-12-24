@@ -5,3 +5,4 @@
 # `python3 scripts/rekey_cites.py BASE HEAD --draft-reads` prints the rows of what is stale, with `?` where a person writes.
 # A row binds only in the pull request that adds it. Once it is on the base branch it is SPENT: a record, which takes nothing.
 rk-o13-regime-01	docs/exploration/mr_map_spine.md	SpineClose.lean:29, :178	SpineClose.lean:59	48508796e996	e814d1b0ecd1	math	paper	2026-12-23
+rk-o90-748-01	docs/exploration/fulcrum_audit_glue.md	Salt/HB/All.lean:32-64	Salt/HB/All.lean:87	4cbc3ec3db39	533fb946e87c	math	o90-748-reader	2026-12-24
