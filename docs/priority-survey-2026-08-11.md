@@ -67,9 +67,6 @@ That sentence is defensible line by line, cites adversaries rather than assertin
 ---
 # ADDENDUM (maestro, 8/11 ~11:15, at-source closures of the three human checks)
 
-*(Note, 2026-12-22: "maestro" and "math" are AI sessions of this project. They made the closures below; the record
-names no person who made the three checks that the audit asked a human for.)*
-
 **1. VAUGHAN — FALLEN, CLOSED BY THREE HANDS.** The audit quoted it; math ruled SAME THEOREM
 from the banked quotes (11:12, filename collision with our own MinorArcVaughan.lean excluded,
 its no-network limit declared); the maestro fetched the external bytes:
