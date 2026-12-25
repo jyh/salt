@@ -76,21 +76,21 @@ different regimes and must not be quoted together.
 ## 1. K1 — `htriv`, and S1's real scope
 
 **The guard claim: UNFOUNDED (the freeze is right).**
-The split is `by_cases htriv : 1 / (40 * L₂) ≤ u` at `TBalTall.lean:355`; the
-deep bullet opens at `:1074` and `rw [not_le] at htriv` (`:1075`) gives exactly
+The split is `by_cases htriv : 1 / (40 * L₂) ≤ u` at `TBalTall.lean:538`; the
+deep bullet opens at `:543` and `rw [not_le] at htriv` (`:544`) gives exactly
 `htriv : u < 1/(40·L₂)`. The deep branch is one contiguous tactic block
-`:1075–1402` with no `clear`/`clear_value`, so htriv is live at `:1109` and at
-every later use of the ray. Twin identical at `TBalR8.lean:1452/:1462`.
+`:544–894` with no `clear`/`clear_value`, so htriv is live at `:578` and at
+every later use of the ray. Twin identical at `TBalR8.lean:2195/:2201`.
 The kill-check's premise ("needs `L₂² ≥ 40/18`") was a **mis-derivation by the
 conductor**: from `u < 1/(40 L₂)` and `L₂ > 0`, multiply by `L₂` — `u·L₂ < 1/40
 < 1/18`. No `L₂²` occurs anywhere, and no lower bound on `L₂` is needed (though
-`hL₂ge2 : 2 ≤ L₂` is in scope at `TBalTall:345` / `TBalR8:1446` regardless).
+`hL₂ge2 : 2 ≤ L₂` is in scope at `TBalTall:528` / `TBalR8:2189` regardless).
 
 **Consumer enumeration.** `hc_t9` is used at exactly two sites —
-`TBalTall:399`, `TBalR8:1495` — both `le_trans huL2c hc_t9`, both inside the
-deep bullet. `huL2g` at exactly two — `TBalTall:588`, `TBalR8:1683-1684` —
+`TBalTall:578`, `TBalR8:2234` — both `le_trans huL2c hc_t9`, both inside the
+deep bullet. `huL2g` at exactly two — `TBalTall:773`, `TBalR8:2422-2423` —
 both feeding `tbal_hscale`, whose hypothesis is literally `u·L₂ ≤ 1/18`
-(`TBalR8:1035`), discharged by the stronger `1/40`. **So `hc_t9 : c ≤ 1/18` is
+(`TBalR8:1778`), discharged by the stronger `1/40`. **So `hc_t9 : c ≤ 1/18` is
 genuinely redundant today in BOTH assemblies.**
 *Caveat worth banking:* the 1/18 arm was never binding — the same min already
 carries `1/576` (log 576 = 6.36 > log 18 = 2.89) — so deleting `hc_t9` buys
@@ -104,9 +104,9 @@ hypothesis on `c` — the literal `2^{−250}` is hard-wired in the STATEMENT
 needs only `40·c·Q^{−680w} ≤ 8192` given `hL13` (`:58-63`). Honest hypothesis
 set: `(hc0 : 0 ≤ c) (hc1 : c ≤ 1)`. The freeze's "c ≤ 204.8 suffices" is
 byte-accurate, and `hc1 : c ≤ 1` is already derived independently of the deleted
-arm (`le_trans hc_t5 …`, `TBalTall:781` / `TBalR8:1866`), so S1 orphans nothing.
+arm (`le_trans hc_t5 …`, `TBalTall:1447` / `TBalR8:2661`), so S1 orphans nothing.
 Nothing outside the deep branch consumes the smallness of `c`: after
-`clear_value c` the witness is existential (`TBalTall:786` / `TBalR8:1868`) and
+`clear_value c` the witness is existential (`TBalTall:1452` / `TBalR8:2663`) and
 every downstream consumer takes `c` abstractly with only `0 < c` and `hN`, which
 is **monotone-easier as c grows**. Enlarging `c` is safe in every direction.
 
@@ -115,28 +115,28 @@ is **monotone-easier as c grows**. Enlarging `c` is safe in every direction.
 Freeze §2.4 says `hc_t1` is "consumed at EXACTLY ONE site: the trivial branch,
 `TBalTall.lean:360-363`". **FALSE at the bytes.** There is a second, identical
 site at **`TBalR8.lean:1457-1460`** (`exact mul_le_mul_of_nonneg_right hc_t1
-hbase_nn` at `:1427`), inside `dh_repulsion_inst` (`TBalR8:1405`), the body of
-the **LANDED `dh_repulsion_ordered`** (`TBalR8:1784`) — which is consumed
+hbase_nn` at `:1427`), inside `dh_repulsion_inst` (`TBalR8:2148`), the body of
+the **LANDED `dh_repulsion_ordered`** (`TBalR8:2555`) — which is consumed
 downstream at `TauExt.lean:353` (`boxZeros_re_le_unit_box`) and audited in
-`Salt/SW/All.lean:318`.
+`Salt/SW/All.lean:344`.
 
-S1's edit list names only `TBalTall:314, :733, :748` and the `:1070-1073`
+S1's edit list names only `TBalTall:497, :1399, :1414` and the `:1070-1073`
 block. **An executor following S1 literally restates `tbal_tau_le_split` and
-leaves `TBalR8:1454` applied at the old arity: `lake build` fails and a landed
+leaves `TBalR8:2197` applied at the old arity: `lake build` fails and a landed
 theorem with live consumers goes red.**
 
 **S2 REPEATS THE SAME OMISSION.** Four of the five row caps are shared verbatim
 by both assemblies — `row_rho_main_cap`, `row_A_cap`, `row_1x_cap`,
-`row_Eβ_cap` are applied at `TBalR8:1741, :1755, :1758, :1762` AND at
-`TBalTall:645, :659, :662, :666`; only the Eρ row is forked
-(`row_Eρ_cap` vs `row_Eρ_cap_tall`, `TBalTall:200`). S2 restates the `hg` of
+`row_Eβ_cap` are applied at `TBalR8:2482, :2503, :2515, :2521` AND at
+`TBalTall:832, :853, :865, :871`; only the Eρ row is forked
+(`row_Eρ_cap` vs `row_Eρ_cap_tall`, `TBalTall:209`). S2 restates the `hg` of
 exactly these shared caps and then says "the assembly needs only new `pinv`
-numerals" — *singular*. It is **two** assemblies: TBalR8's hg-block `:1660-1707`
-with its **11-fold** min at `:1776-1833`, and TBalTall's `:1313-1354` /
-**10-fold** min at `:2105-2156`. §5 is internally inconsistent about this: S3
+numerals" — *singular*. It is **two** assemblies: TBalR8's hg-block `:2431-2480`
+with its **11-fold** min at `:2603-2660`, and TBalTall's `:782-825` /
+**10-fold** min at `:1395-1446`. §5 is internally inconsistent about this: S3
 does price the twin (freeze:338); S1 and S2 do not.
 Note further: TBalR8's KEβ/KEρ arms carry the **free variable `Z₀`**
-(`TBalR8:1419-1420`), so the freeze's §3 arm table — computed at the tall
+(`TBalR8:2162-2163`), so the freeze's §3 arm table — computed at the tall
 numerals (`Z₀ ⇝ 5`, `636`) — **does not price the TBalR8 tower at all**.
 
 **S1 RE-PRICED.** Class A: accurate (every edit is numeral/projection
@@ -150,8 +150,8 @@ deep). Ledger: TBalTall ≈ 52 changed lines, TBalR8 ≈ 71 — **≈ 123 lines,
 
 **THE PREFERRED REPAIR (adopted for TS-1): do NOT delete the head arm.**
 Replace the head numeral `2^(-(250:ℝ))` by `1/40` in both towers
-(`TBalTall:729`, `TBalR8:1808`), replace `hp1` by `by norm_num`
-(`TBalTall:733`, `TBalR8:1812`), and restate `tbal_tau_le_split` once,
+(`TBalTall:1395`, `TBalR8:2603`), replace `hp1` by `by norm_num`
+(`TBalTall:1399`, `TBalR8:2607`), and restate `tbal_tau_le_split` once,
 generalised in `c` (and `b`, `k`):
 
 ```lean
@@ -171,10 +171,10 @@ by the surviving `1/576` arm at 6.36), so the **full 173.29 is still realised**;
 
 **THE MECHANISM SURVIVES; THE NUMERALS DO NOT.**
 
-`ray_pow_bound` (`TBalR8:400-404`) is
+`ray_pow_bound` (`TBalR8:393-397`) is
 `… (hα : α ≤ 680*w*γ) (hε : ε ≤ 14*γ) : Q^α · u^γ · L₂^ε ≤ c^γ` — **`b = 680`
 and `k = 14` are HARDCODED numerals in the statement**, not parameters; the proof
-needs exactly `Q^(α − 680wγ) ≤ 1` (`:386`) and `L₂^(ε − 14γ) ≤ 1` (`:388`).
+needs exactly `Q^(α − 680wγ) ≤ 1` (`:415`) and `L₂^(ε − 14γ) ≤ 1` (`:417`).
 
 For the ρ-main row the shortfall `ε − kγ = m·w` at k=1 really is ∝ w, so after
 `L₂^{mw} ≤ C^{mw}·Q^{δ'mw}` the hα demand is `w·(a + δ'm − bγ) ≤ 0`, which
@@ -198,7 +198,7 @@ pricing, not the calibration.
 
 S4 move (iii) converts the WHOLE `L₂^{10}/L₂^{11}` to `Q^{10δ'}/Q^{11δ'}` — which
 adds exactly the **constant Q-power** that catch R8b-B (`flags.md:11253-11256`)
-forbids. Exact rows (`TBalR8:823-826` Eβ; `TBalTall:229-232` Eρ-tall):
+forbids. Exact rows (`TBalR8:1347-1350` Eβ; `TBalTall:249-252` Eρ-tall):
 `α = (1/2 or 5/2) + 12 + a(1/2−σ)`, so the w-free part is
 `(1/2 or 5/2) + g − a/2 + εδ'` while RHS `= b·w·γ → 0` as `w → 0+`. Hence a
 ceiling **independent of b**:
@@ -213,7 +213,7 @@ verified: worst margin −32.008 at w→0+; at w = 1/17, lhs = −26.5 vs rhs = 
 **BUT S3 (a: 104 → 51) collapses the ceiling to `δ' ≤ 1.000` (Eρ) / `1.300` (Eβ)**,
 and at `δ' = 1` the Eρ w-free part is **exactly zero** (saved only by `w > 0`) —
 a knife edge that any future re-cut of `g = 12` or of the tall `+2`
-(`TBalTall:195`) breaks.
+(`TBalTall:199`) breaks.
 
 **S3 AND S4 ARE ANTI-SYNERGISTIC**, not merely co-dependent as §6 says: S3 cuts
 `γ_Eβ` from 2.0865 to 1.1141, **tripling** the per-unit cost of the conversion.
@@ -242,7 +242,7 @@ multiplier is `680/210.12 = 3.24` and **θ = 0.595, not 0.72**.
 
 ### S4 RE-PRICED — class C, 600–900 ln jointly with S3
 
-Missing breakage site: `row_A_cap`'s `hulogY` guard (`TBalR8:531-542`) calls
+Missing breakage site: `row_A_cap`'s `hulogY` guard (`TBalR8:604-616`) calls
 `ray_pow_bound` at `(α,γ,ε) = (0, 49/50, 1)`; at k=1 hε reads `1 ≤ 49/50` —
 FALSE — and the shortfall `1/50 = δ_A` is a **constant**, not ∝ w. Repairable
 (a second piece-split inside the same lemma) but **not on S4's four-move list**.
@@ -294,7 +294,7 @@ sources, both byte-grounded.
    `efEnvelope_le_ledger_sharp` (`Lemma7EF.lean:2684-2692`) prices the Range-A
    erased-spend row as `10^3·M^3·N·u^{bceil−1}`, `M = log(qu)+2`,
    `N = log q + 11·log M`, against the consumer's target grade `(m+255)/log u`
-   (`:2969-2970`) inside the byte-fixed window `250·log q ≤ log u` (`:2906`).
+   (`:2967-2968`) inside the byte-fixed window `250·log q ≤ log u` (`:2904`).
    That forces `𝒩 ≥ (b/250)·(5·log L + 29)` — a demand that **grows like log L**
    and is **entirely k-independent**. Hence
    `log η ≥ log(1/c) + [(k−1) + 5b/s]·log L + O(1)`.
@@ -317,7 +317,7 @@ unreachable in this skeleton by ANY (b, c, k).**
 consumers, three in the road's own file — `Lemma7EF.lean:673`
 (`re_le_repulsionCeiling_of_ne`), `:708` (`exists_repulsion_ceiling_of_ne`, which
 `obtain`s `dh_repulsion_tall` at `:721`), `:760` (`psiDefect_norm_le_rangeA`) —
-plus `TBalTall.lean:823` (`boxZeros_re_le_at_efHeight`). The freeze also names
+plus `TBalTall.lean:1751` (`boxZeros_re_le_at_efHeight`). The freeze also names
 the **wrong prefactor** as the risk: `efZeroSumM_spend_at_repulsion`'s
 `4110·(log q+2)^5` (`TauExt:320`) is the count-form route **retired by design D4**
 (`n4b-design-0805.md:236-238`); the operative prefactor is `10^3·M^3·N`
@@ -354,9 +354,9 @@ WRONG WAY.** (Independently reproduced by this seat before K4 reported.)
 
 | row | exact γ(σ) | infimum (at σ = 16/17) | freeze claims | admissible? |
 |---|---|---|---|---|
-| Eρ (`TBalTall:274`) | `14σ − 1009/100` | **5247/1700 = 3.0864705…** | 3.0865 | **NO** (−2.941e−5) |
-| Eβ (`TBalR8:848`) | `14σ − 1109/100` | **3547/1700 = 2.0864705…** | 2.0865 | **NO** (−2.941e−5) |
-| A (`TBalR8:574`) | `49/50 − 14(w−u)` | **133/850 = 0.1564705…** | 0.15647 | yes (+5.9e−7) |
+| Eρ (`TBalTall:304`) | `14σ − 1009/100` | **5247/1700 = 3.0864705…** | 3.0865 | **NO** (−2.941e−5) |
+| Eβ (`TBalR8:1380`) | `14σ − 1109/100` | **3547/1700 = 2.0864705…** | 2.0865 | **NO** (−2.941e−5) |
+| A (`TBalR8:656`) | `49/50 − 14(w−u)` | **133/850 = 0.1564705…** | 0.15647 | yes (+5.9e−7) |
 
 Each γ is a function of σ **alone** for Eρ/Eβ (no w, u, m, L₂ dependence — w
 enters only via `ray_pow_bound`'s hα), strictly increasing in σ, so the infimum
@@ -381,13 +381,13 @@ direction (`1/8 ≤ γ_row`). Substituting `γ₀` keeps the direction and the s
 `hcollapse`, which needs only `pinv·p = 1`.
 
 **UNIFORMITY TRAP: UNFOUNDED — no trap.** `hσlo` is a top-level hypothesis of all
-three row lemmas (`TBalTall:202`, `TBalR8:771`, `TBalR8:480`), and each collapse
+three row lemmas (`TBalTall:211`, `TBalR8:1286`, `TBalR8:541`), and each collapse
 site already discharges its side goal with the window in hand. The window is
 **already load-bearing** at these exact lines for `hγpos` and for
 `ray_pow_bound`'s hα/hε. Nothing new enters scope.
 
 **ARM ARITHMETIC: UNFOUNDED — all ten arms reproduce.** `c₀ = 1/126848` confirmed
-(`ZeroFreeReal.lean:602/:611`; `TBalTall:714` takes `min c₀' 1`),
+(`ZeroFreeReal.lean:602/:611`; `TBalTall:1357` takes `min c₀' 1`),
 `log(1/c₀) = 11.7507`. As `log(1/arm)`: `2^{−250}` 173.2868 · `(c₀/32)^{17/3}`
 **86.2267** · `(1/805)^{50/49}` 6.8274 · `(1/(8·1610·e))^8` 83.7074 · `1/2`
 0.6931 · `(1/KEβ)^8` 536.6658 · `(c₀/KEρ)^8` **631.5764** · `1/(3A₀)` 4.8527 ·
@@ -402,13 +402,13 @@ which **five** are ≤ 6.9.
 **TS-1 and TS-2 FIRE**, with these binding amendments:
 
 1. **Both towers, always.** Every S1/S2 edit is mirrored in `dh_repulsion_inst` /
-   `dh_repulsion_ordered` (`TBalR8:1405, :1692-1739, :1784-1880`, 11-fold min at
-   `:1776-1833`) as well as the tall twin. This is the difference between a green
+   `dh_repulsion_ordered` (`TBalR8:2148, :2431-2480, :2555-2675`, 11-fold min at
+   `:2603-2660`) as well as the tall twin. This is the difference between a green
    build and a landed theorem going red.
 2. **S1 by numeral replacement, not arm deletion** (`2^(-250)` → `1/40`), keeping
    every min-projection chain index-stable. ~20 ln instead of ~123.
 3. **γ-floors as exact rationals** `5247/1700`, `3547/1700`, `133/850`.
-4. **The shared `c`-min block is `TBalR8:1808-1865` AND `TBalTall:729-780`** —
+4. **The shared `c`-min block is `TBalR8:2603-2660` AND `TBalTall:1395-1446`** —
    this, not TBalTall alone, is what forces TS-1 strictly before TS-2 (the
    writer-slot law).
 

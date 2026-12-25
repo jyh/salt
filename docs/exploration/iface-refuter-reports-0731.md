@@ -22,7 +22,7 @@ S1's "2.2·10³¹-genre, height 1" is exact. λ₋ is a **logarithm** of the dem
 
 | face | source | forces |
 |---|---|---|
-| budget (post-D1) | `BudgetCore.lean:223` | λ₋ ≥ 72.17 |
+| budget (post-D1) | `BudgetCore.lean:228` | λ₋ ≥ 72.17 |
 | **x₀ rider** | `S15Sel''_gk.x0M` (`S15Compose.lean:2489`) + the chain's pinned `x₀ ≥ exp(exp 100)` (`S15Witness.lean:~795`, `mmu1Chi_rate_of_pinned`) | **λ₋ ≥ 100.9** (`p9_x0_rider_lambda`: ≥ 100) |
 | **b-floor** | `S15Sel''_gk.bfloor` + the road's own `24·Cg/δ₀ = 1.68·10¹⁸¹ = 2^602.02` (`ConstantsExposed.lean:416`, docstring `:67`) + `half` | **λ₋ ≥ 448.98** (`p4_bfloor_lambda`: ≥ 448) |
 
@@ -101,7 +101,7 @@ The bridge variable is `X_p = fBridgeG eps H v p (residueProj p ω)` (`fBridgeG`
 
 **Those products are freely prescribable per chain, and the chains are disjoint.** Setting `v` constant along even-indexed chains and alternating along odd-indexed chains makes every product `+1` resp. `−1`, so `G_p(r) = ±(m−1)`:
 - kernel (`P1.lean:39-43`, `decide`): at `p=5, H=100` the five class values are `19, −19, 19, −19, 19`; `vadv` is `±1`-valued (`P1.lean:33`, an admissible `hv : ∀ i, |v i| ≤ 1` pattern).
-- `σ² = 19² − (19/5)² = 346.56` vs the Hoeffding half-width `(H/p+1)² = 441` (`fBridge_varTerm`, `FBridge.lean:207-215`): **78.6 % of the range-square** (`P1.lean:46,53`). General form `(m−1)²(1−1/p²)` → `(m+1)²` as `m→∞`; kernel: `≥ (m+1)²/2` for `m ≥ 11, p ≥ 2` (`P1.lean:62`).
+- `σ² = 19² − (19/5)² = 346.56` vs the Hoeffding half-width `(H/p+1)² = 441` (`fBridge_varTerm`, `FBridge.lean:229-237`): **78.6 % of the range-square** (`P1.lean:46,53`). General form `(m−1)²(1−1/p²)` → `(m+1)²` as `m→∞`; kernel: `≥ (m+1)²/2` for `m ≥ 11, p ≥ 2` (`P1.lean:62`).
 
 ⟹ **any uniform-in-`v` variance bound below the range-square is FALSE.** For the worst-case admissible pattern Bennett *is* Hoeffding, gain `O(1)`.
 
@@ -109,7 +109,7 @@ The most that survives is the **first-moment (averaging) floor**, which is a *lo
 
 **S1's `σ_p² ≈ H²/p³` (scope report (5), "honest hazard") is the whole error.** On the window (`ε²H/2 < p ≤ ε²H`, `PrimeWindow.lean:26`) `H²/p³ ≤ 8/(ε⁶H)`, i.e. it is below the honest floor by the factor `ε⁴H/32` — kernel (`P3.lean:66`). `log(ε⁴H/32) ≍ log H`: S1 bought its `log H` cancellation with exactly that missing factor.
 
-**Corpus supply: NONE.** `grep -i variance Salt/Entropy/` returns only "invariance". The corpus has the first moment (`fBridgeG_mean`, `FBridge.lean:346`) and the box bound (`fBridgeG_abs_le`, `FBridge.lean:169`) and nothing else on `G_p`. The `MeanSq` pages are `Salt/MR/*` (M4 rows/door, a different object).
+**Corpus supply: NONE.** `grep -i variance Salt/Entropy/` returns only "invariance". The corpus has the first moment (`fBridgeG_mean`, `FBridge.lean:368`) and the box bound (`fBridgeG_abs_le`, `FBridge.lean:169`) and nothing else on `G_p`. The `MeanSq` pages are `Salt/MR/*` (M4 rows/door, a different object).
 
 ## (2) MATHLIB — nothing, and the sibling must be built
 
@@ -123,7 +123,7 @@ Kernel, `P2.lean`:
 - `poisson_regime_absent` (`:100`): S1's mechanism dies at the argument itself — `Rδ/V ≤ 32(2+ε²) ≤ 72`, a pure constant. S1 claims `Rδ/(Nσ²) ∼ ε³H`. `log(1+72) < 4.3`, not `log H`.
 - `poisson_log_bounded_at_max_delta` (`:134`): **the "raise δ" rebuttal is dead too** — at the maximal admissible `δ ≤ (cD3/16)εH/log H` (S1 (4)'s slice), `Rδ/V ≤ 4/ε + 2ε ≤ 2001` at `ε = 1/500` (`:172`), Poisson log `< 7.7`, against `log H ≥ 2.2·10³¹`.
 - `log_cancellation_impossible` (`:187`): if `g ≥ ε⁴H` (the freeze's "gains a full `log H`"), then `log H ≤ 32`. The budget's own height-1 demand is `log H ≥ 2.2·10³¹` (S1 P7). **Incompatible by 30 orders.**
-- `height3_invariant` (`:71`): frozen fact (iv) (`BudgetCore.lean:138-145`) with `gcap ≤ c·ε⁴H/log H` still forces `logloglog H ≥ 16/(c ε⁴β²)`. **The κ/gcap cancellation is untouched by the ε-power; budgetFloor stays `⌈exp exp exp X⌉`.**
+- `height3_invariant` (`:71`): frozen fact (iv) (`BudgetCore.lean:143-150`) with `gcap ≤ c·ε⁴H/log H` still forces `logloglog H ≥ 16/(c ε⁴β²)`. **The κ/gcap cancellation is untouched by the ε-power; budgetFloor stays `⌈exp exp exp X⌉`.**
 - Numerals at the fired point (`ε = 1/500`, `β = cD3ε/(144 log4) = ε/(576 log4) ≤ ε/798.5`, `SpineFinal.lean:622`): landed demand `≥ 1.9·10³⁰` (`:178`, matches S1 P3c); **post-D1 best case `≥ 4.9·10²¹`** (`:174`); gain `4·10⁸`; deficit vs S3's honest `9.906` ceiling **`≥ 4.9·10²⁰`** (`:182`).
 
 **CLAIM 1 is REFUTED**: `λ₋ ≈ 72–110` presumes `budgetFloor` collapsing to height 1, which presumes the `κ`-summand's death, which presumes the `log H` cancellation. Post-D1 `λ₋ = loglog H ≥ e^{4.9·10²¹}` vs the register's `λ₋ ≤ 20048` (S3). CLAIM 2's branch choice and CLAIM 3's `λ₋ ≈ 73` working point are moot — they are downstream of a premise that does not hold.
@@ -132,7 +132,7 @@ Kernel, `P2.lean`:
 
 If flown anyway: (a) `HasBennettMGF` + Finset sum + Chernoff, 500-900 ln, class C, riskiest step the `(e^u−1−u)/u²` monotonicity; (b) **the variance INPUT — no est, because the needed statement is false**: uniform in `v` it must be `σ_p² ≲ R²/p`, contradicted by `P1` at ratio 0.786; restricted to Liouville windows it is a 4-point-correlation equidistribution statement across residue classes, strictly stronger than the two-point cancellation the spine is trying to prove — class D/open, plausibly false. Even granted, the payoff is `ε²`.
 
-Blast radius (re-derive on any change to the tail): `FBridge.lean` `fBridge_varTerm:198`, `fBridge_var_le:217`, `fBridge_var_le_sharp:375`, `fBridge_concentration_raw:262`, `fBridge_concentration:274`, `fBridge_concentration_sharp:405`, `fBridge_concentration_decoupled_sharp:459`; `Concentration.lean:167,196,218` (a Bennett sibling of all three); `Decoupled.lean:53`; `Transport.lean:244` `badSet_transport` + `:274` `badSet_transport_at_calibration` (the `ε⁶/18C₀` calibration line `:141`); `OuterCombine.lean:238`; `SpineFinal.lean:631` `gcap`; and `BudgetCore.lean:138-145` fact (iv) + `:21` `budgetX` are **statement-tier** (Captain's fence, per the freeze's §D). ~2,000 ln touched, 4 frozen statements re-opened, for a `4·10⁸` gain against a `10²¹` gap.
+Blast radius (re-derive on any change to the tail): `FBridge.lean` `fBridge_varTerm:198`, `fBridge_var_le:217`, `fBridge_var_le_sharp:375`, `fBridge_concentration_raw:262`, `fBridge_concentration:274`, `fBridge_concentration_sharp:405`, `fBridge_concentration_decoupled_sharp:459`; `Concentration.lean:167,196,218` (a Bennett sibling of all three); `Decoupled.lean:53`; `Transport.lean:244` `badSet_transport` + `:274` `badSet_transport_at_calibration` (the `ε⁶/18C₀` calibration line `:287`); `OuterCombine.lean:299`; `SpineFinal.lean:631` `gcap`; and `BudgetCore.lean:143-150` fact (iv) + `:26` `budgetX` are **statement-tier** (Captain's fence, per the freeze's §D). ~2,000 ln touched, 4 frozen statements re-opened, for a `4·10⁸` gain against a `10²¹` gap.
 
 **RECOMMENDATION TO THE FREEZE**: strike D1 from §B. The height-3 wall is not the Hoeffding range-square; it is the identity `κ ≍ gcap ≍ H/log H`, and the variance floor `σ_p² ≥ 1/(4ε²)` proves *no* concentration re-proof can move `gcap` off `H/log H`. What must move is `κ`'s `H`-order (D2) or the register's `H`-coupling — not the tail.
 
@@ -182,7 +182,7 @@ The frame gate is not in the way at branch (a): `r3_frame_ok_at_branchA` is the 
 
 *(i) THE CAP'S DISCHARGE, not its satisfaction.* `S16BaseScaleCap_gk` is CARRIED and never discharged — it is on the terminal's survivor list (`S16Budget.lean:97`) and stands as an antecedent of `logChowla2_witnessed_scale_final'` (`S16Budget.lean:912`). Post-D1 the obligation is to *prove* `loglog(A+s) ≤ log 𝒫₂/24`, i.e. to bound `Λ` from ABOVE. That is available: the builder's `x` is already at its floor — `RegimeParam.lean:260` returns `x = K·ω` with `K = 8H₊³ + 8P² + Ce` — so `log x ≈ 2·log4·ε²H₊` and `Λ ≈ e^{λ₊} + log(2.77ε²) = e^{λ₊} − 11.4`, within `O(1)` of the floor the probes are priced against; the only other x-inflator, the register's arm `s13GArm_gk`/`s13BlockExp_gk` (`S13FramesA.lean:1304`, `Salt/MR/S13FramesA.lean:1117`), contributes `Λ ≈ 400` at `K = 0` and `≈ 9.4·10^7` at `K = 6.8e7` — both far under. **Class C plumbing (monotone upper-bound chain on objects the floor already uses), not D-tier.**
 
-*(ii) WHAT PINS `λ₋` POST-D1 IS NOT THE BUDGET — it is the M-LOWER ledger against `half`, and post-D1 that is FREE.* The budget only imposes a FLOOR (`λ₋ ≥ 72.8`). The register's `x0M` line, at the chain's own effective `x₀ ≥ 2^{1.55·10^44}` (`flags.md:18313`, X0MFL-TRACE — CARRIED, I did not re-derive it), forces **`λ₋ ≥ 101`** (kernel: `r3_x0_forces_lambda`), and the Mfl overflow (honest `Mfl ≥ 2^158`, `S16Budget.lean:797`) forces **`λ₋ ≥ 134`** (kernel: `r3_Mfl_forces_lambda`). Both were walls only because the budget's tower pinned `λ₋` from ABOVE; D1 deletes that ceiling, so both become free — and both *help* my face (larger `log₂M` = more cap ceiling). ⟹ **the freeze's post-D1 working point `λ₋ ≈ 73` is not admissible** (at `λ₋ = 73`, `half` permits `doorRowFloor ≤ 3.6e31` against `x₀`'s `1.55e44` demand — short by 12 orders). R1's joint should be re-run at `λ₋ ≥ 101`, and the natural point is the LANDED witness `λ₋ = 400·log 2 = 277.2589` (`S15Witness.lean:806`), where I certify branch (b) at `K = 0`. The one genuinely irreducible residue here is the Siegel-ineffective `x₀` itself — research-tier, untouched by anything on this face.
+*(ii) WHAT PINS `λ₋` POST-D1 IS NOT THE BUDGET — it is the M-LOWER ledger against `half`, and post-D1 that is FREE.* The budget only imposes a FLOOR (`λ₋ ≥ 72.8`). The register's `x0M` line, at the chain's own effective `x₀ ≥ 2^{1.55·10^44}` (`flags.md:18313`, X0MFL-TRACE — CARRIED, I did not re-derive it), forces **`λ₋ ≥ 101`** (kernel: `r3_x0_forces_lambda`), and the Mfl overflow (honest `Mfl ≥ 2^158`, `S16Budget.lean:788`) forces **`λ₋ ≥ 134`** (kernel: `r3_Mfl_forces_lambda`). Both were walls only because the budget's tower pinned `λ₋` from ABOVE; D1 deletes that ceiling, so both become free — and both *help* my face (larger `log₂M` = more cap ceiling). ⟹ **the freeze's post-D1 working point `λ₋ ≈ 73` is not admissible** (at `λ₋ = 73`, `half` permits `doorRowFloor ≤ 3.6e31` against `x₀`'s `1.55e44` demand — short by 12 orders). R1's joint should be re-run at `λ₋ ≥ 101`, and the natural point is the LANDED witness `λ₋ = 400·log 2 = 277.2589` (`S15Witness.lean:806`), where I certify branch (b) at `K = 0`. The one genuinely irreducible residue here is the Siegel-ineffective `x₀` itself — research-tier, untouched by anything on this face.
 
 ## 4. RECOMMENDATION
 

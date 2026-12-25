@@ -87,8 +87,8 @@ landed: infinitely many p prime with p+2 prime or a product of two primes
 - `siegelWalfisz_psiTot ... (A = 1)` — PNT-grade: Salt/Chen/TripleCount.lean:67.
 - `Salt.SW.siegelWalfisz_holds A C` generic: Salt/Chen/BetaSW.lean:223.
 - Windowed bilinear BV terminals: `general_BV_cutoff_sqrtD`
-  (Chen/SqrtDFold.lean:821, √D structural level) and
-  `general_BV_cutoff_unconditional` (Chen/WindowSmallChi.lean:458), packaged at
+  (Chen/SqrtDFold.lean:982, √D structural level) and
+  `general_BV_cutoff_unconditional` (Chen/WindowSmallChi.lean:515), packaged at
   Chen/WindowedBVStatement.lean:110/:163.
 So Chen's whole distributional demand = polylog-saving BV at level ≤ 1/2-minus-
 haircut — ALREADY supplied by the unconditional gate.
@@ -112,7 +112,7 @@ infinite, unconditional. Input profile (TwinInstance.lean:20-40): both-sided Bru
 sieve `brun_lower` at (b,λ,A) = (2, 1/4, 2) + windowed Mertens (PM1/PM2). It
 consumes NO character, NO L-function, NO AP-distribution input — Brun's remainder is
 trivial per-modulus counting. **¬F has no entry point into this artifact**: the 20
-comes from the level exponent 10.3 and z^{21} sizing (TwinInstance.lean:33-38),
+comes from the level exponent 10.3 and z^{21} sizing (TwinInstance.lean:34-39),
 sieve-combinatorial, zero-insensitive.
 
 Sharper honest point: the corpus has already superseded the headline number —

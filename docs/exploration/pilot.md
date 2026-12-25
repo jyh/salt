@@ -1346,7 +1346,7 @@ decisions per question.
   ec ≪ 0.01 inside the razor's 1/100. THE FLAG (deliverable 1,
   honest and precise): the twin's survivor-price bodies HARD-WIRE
   crtClassW across five files (FinA3/FinA3b/AggSum/PriceOne/
-  PriceClose — verified FinA3.lean:259) and carry a single
+  PriceClose — verified FinA3.lean:372) and carry a single
   T-difference (no annulus axis); no Goldbach crtClassG box-price
   supplier exists; reproducing that + the Σ_k annulus budget in one
   file was correctly out of scope. **G-PRICE COMMISSIONED** (the
@@ -1804,7 +1804,7 @@ decisions per question.
   MediumFloor:144/183), spanning (5/24)·log₂N dyadic scales ABOVE
   the box engine's hlive gate — live-but-unpriceable; the twin's
   band route is LIVENESS-FREE (medium_box_price_at_op_band via
-  d0_window_of_XM_band from a piece floor, ChenFinal2:184; the
+  d0_window_of_XM_band from a piece floor, ChenFinal2:214; the
   Y-variant boxPriceKerrY at AssembleA3b:634). TWO construction
   nodes needed: (1) the liveness-free annulus band pricer (the
   d0_window_of_XM_band analog at X·M ≤ 4·goldCut(k+1) feeding the
@@ -1965,7 +1965,7 @@ decisions per question.
   provably could not supply hz_ratio; the engine made PARAMETRIC in
   abstract y so KerrY's hlo-proofs carry verbatim), gold_kerrY2_geoN
   (cr = 4, the weakened middle floor absorbed at 4× margin),
-  **gold_hmid_discharge** (byte-exact vs Close:138-148). THE TWO
+  **gold_hmid_discharge** (byte-exact vs Close:159-169). THE TWO
   IN-FLIGHT CATCHES: (1) the one-point boundary (pieceM = 2·opY+1
   breaks M ≤ 2N) resolved by blockPrimeInd(2^k'−1) =
   blockPrimeInd(2^k') — a prime power is not prime, k' ≥ 3 from
@@ -7397,7 +7397,7 @@ decisions per question.
   grounded). **HB-L2c re-classed: UNDESIGNED (C+), queues for
   its own design block after T-BAL** — no executor burn on it
   tonight. (2) The Maynard side is grounded composition:
-  `hshiu` (GehAnchor.lean:445) is shape-identical to
+  `hshiu` (GehAnchor.lean:519) is shape-identical to
   `shiu_for_blocks_of_core`'s conclusion (ShiuBlocks.lean:314),
   θ = 3999/4000 matching ppLevel_holds; the block-alignment
   (α/β vs muBlock/tiiBlock) is the one risk. **N-HDOM
@@ -7690,7 +7690,7 @@ decisions per question.
   per-turn output cap; the synthesis ran vacuous.** The maps'
   yield beyond the banked file: (1) T-BAL has NO hypothesis
   slot — it must STATE dh_repulsion itself (prose spec
-  DHRepulsion.lean:277–286; M4 waits to consume the Λ-bound);
+  DHRepulsion.lean:282–291; M4 waits to consume the Λ-bound);
   (2) the Benli 2410.06082 chain is fully explicit AND
   numerically re-verified by the reader, with a PORT TRAP
   caught: the paper's printed rounded J-constant 1.6e8
@@ -11179,7 +11179,7 @@ decisions per question.
 
 - 2026-07-24 21:40 PDT: **THE RE-PIN RATIFIED + THE SEAM FREEZE BANKED + THREE ALOFT** (JYH: "Let's do the re-pin now and keep working"): **seam-freeze-0724.md** -- the ball re-pin recorded (the head object: annHead -> the ball leg of the annulus mean square via the partial-summation bridge; annHead + polyT chain stay as heritage/shelf; _of_floor do-not-wire); the Z0-Z6 ladder (the <=-weakened rows; the annulus ball/far split; THE BRIDGE w/ its sup-over-u fail-fast; the ball grade; the partition machinery w/ the Tset-delta question DEFERRED to the 8.3 block; the far moment leg; the seam row w/ hU as the ONE remaining named binder). **REFUTER PASS ALOFT** (BRIDGE-REF + GEOM-REF, the house workflow -- note: the named-workflow args plumbing dropped args twice; dodged by inlining into the script; harness bug noted). **CHI-ARM ALOFT in parallel** (Route A's H1: the k-fold pretentious-triangle iterate + the character-power identity + the p|q correction + chi_floor_of_order -- all inputs landed; the last-D-risk retirement begins). The wave fires on the verdicts.
 
-- 2026-07-24 22:10 PDT: **THE 11th WINDMILL — THE CAMPAIGN'S ONLY "BLOCKED" ITEM WAS A GHOST** (EULER-SCOPE, Opus 5, 112k, read-only, build-audited): the lambda-Euler bridge CLOSED 2026-07-19 — euler_osc_bridge_unconditional (PrimeTail:407, uniform in t, K ~= 33; the oscillating main term Re/cos-NATIVE via euler_osc_truncation at arbitrary 1-bounded g) + **lambda_nonpret UNCONDITIONAL** (NonPretClose.lean, commit 60537ef) — the flags "BLOCKED" entry (7/18) was superseded IN-FILE next day (:11566/:11595) and the append-only convention kept the stale text greppable; both "missing" estimates landed (mertens_first_upper, sigma_shift, prime_tail_shift — the tail via dyadic Mertens, never needing prime-density); the t=0 seam MOOT (no split exists). SECOND DIVIDEND: Route A's H2 chi-Euler bridge re-prices from "shared blocked debt" to **~165-230 ln all-B** (mathlib HAS the chi log-Euler form: DirichletCharacter.LSeries_eulerProduct_exp_log; the truncation already general-g; dist_identification already performs the specialization). Supersession pointer banked in flags; chi-check + door-road corrected; the Lean docstring hygiene (All/NonPret/Dist stale RESIDUAL notes) queued for a quiet write slot (CHI-ARM is reading those files now). **THE BOARD: NOTHING IS BLOCKED — zero items.** Aloft: the seam refuters, CHI-ARM, R1-LIMIT.
+- 2026-07-24 22:10 PDT: **THE 11th WINDMILL — THE CAMPAIGN'S ONLY "BLOCKED" ITEM WAS A GHOST** (EULER-SCOPE, Opus 5, 112k, read-only, build-audited): the lambda-Euler bridge CLOSED 2026-07-19 — euler_osc_bridge_unconditional (PrimeTail:433, uniform in t, K ~= 33; the oscillating main term Re/cos-NATIVE via euler_osc_truncation at arbitrary 1-bounded g) + **lambda_nonpret UNCONDITIONAL** (NonPretClose.lean, commit 60537ef) — the flags "BLOCKED" entry (7/18) was superseded IN-FILE next day (:11566/:11595) and the append-only convention kept the stale text greppable; both "missing" estimates landed (mertens_first_upper, sigma_shift, prime_tail_shift — the tail via dyadic Mertens, never needing prime-density); the t=0 seam MOOT (no split exists). SECOND DIVIDEND: Route A's H2 chi-Euler bridge re-prices from "shared blocked debt" to **~165-230 ln all-B** (mathlib HAS the chi log-Euler form: DirichletCharacter.LSeries_eulerProduct_exp_log; the truncation already general-g; dist_identification already performs the specialization). Supersession pointer banked in flags; chi-check + door-road corrected; the Lean docstring hygiene (All/NonPret/Dist stale RESIDUAL notes) queued for a quiet write slot (CHI-ARM is reading those files now). **THE BOARD: NOTHING IS BLOCKED — zero items.** Aloft: the seam refuters, CHI-ARM, R1-LIMIT.
 
 - 2026-07-24 23:10 PDT: **THREE BELLS + THE REFUTERS EARN THEIR KEEP** (all Opus 5). **CHI-ARM LANDS H1 WHOLE** (170k, ChiFloor.lean NEW 390 ln, 14 decls, 3-axiom, zero messages): **chi_floor_of_order(+_div/_orderOf/_twisted)** -- the chi-twisted quality floor via the k-th-power route, C literally dist_one_floor_pow's constant, no inflation; THE DESIGN FINDING: pretDist_triangle CANNOT be iterated for vanishing data (the lamChi datum vanishes at p|q -- every ordering hits the wall); the fix is the DIRECT pointwise algebra 1 - Re(z^k) <= k^2(1 - Re z) at ||z|| <= 1 (sharp in k) => **pretDistSq_pow_le/pretDist_pow_le at full 1-bounded generality** (~90 ln vs the 250 budgeted); C3's constant is 1 not 2 (exact per-prime algebra; primeDivSum carried in-statement); the corpus's DirichletCharacter conventions matched exactly, zero refactor. Route A's H1 = DONE; H2 (~200 all-B post-EULER-SCOPE) remains. **R1-LIMIT LANDS 13 EXITS** (167k, PerronLimit.lean NEW 679 ln, 3-axiom, zero warnings): **A3a-R4 DISCHARGED WHOLE** -- the x <= 2X hypothesis was NEVER load-bearing (audited use-by-use; the wide form pays only 6/4 on two constants, log 3X unchanged) => Aperron_short_interval_collapsed_wide (NO top-edge caveat) => **lemma14_shortInterval_concrete: hPerron DISCHARGED INTERNALLY** (the frozen S-form with every hypothesis discharged, Eper explicit ~= h1 log X -- structurally complete, quantitatively A3a-R1's job); **the zone T-decay VERDICT: the zones DO decay** in the decay branch (1/T uniformly off-support) => Aperron_error_le_of_T + **Aperron_tendsto** (the classical Perron limit, kernel-checked) + perron_gap_tendsto (per-x Eper -> 0); THE HONEST RESIDUAL: the x-UNIFORM limit (sup_x C(x) = infinity at support integers) w/ the banked TRAP: the naive mean-square route DIVERGES (C(x)^2 non-integrable at the diagonal) -- the true A3a-R1 exit keeps the min-device inside the x-integral (crossover-measure splitting). Audit +14 total, All green 9369. **THE REFUTER RULING (V2 amendment banked)**: BRIDGE-REF HOLD (R-3 FATAL: halasz_ball_decay is a scalar shuffle NOT a landed sum bound -- MY conflation of socket with supply, the same error class as the annHead finding, caught before ONE executor token burned; R-4: the X-power page CLEAN); GEOM-REF REPAIR-THEN-FIRE (the DATUM CONFLATION catch: dyadic a degenerates pretDistSq -- Z6 needs TWO data; the J-factor trap; integral_biUnion_finset naming; the T-hypotheses). THE WAVE REFIRES AT REDUCED TRUE SCOPE (Z0/Z1/Z2a-Abel/Z2b-hSup-named/Z3/Z4/Z5-collapsed/Z6-two-data) -- STAGED, awaiting the meter check (the ratified ~85 switch line; the last triple 34/82/60 predates ~800k of night spend). The morning block: hSup's supply (pointwise vs L2-tent, scope BOTH).
 
