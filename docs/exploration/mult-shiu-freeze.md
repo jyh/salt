@@ -222,7 +222,7 @@ MS-B's exponent bookkeeping: does Σ_{p≤y}p^{α-1} ≤ loglog y + c really hol
 for ALL α ∈ [0, η] with the e·α·log y ≤ e device (Mertens-first dependence),
 and is the smooth-side exponent shift 1-α (not 1-α-β or 1) correct against
 GHS's display? R-4: does MS-EXIT's shape actually plug into hfactor's E
-(read HalaszRepAsm:401 and the HalaszFactor resistance list — is the
+(read HalaszRepAsm:471 and the HalaszFactor resistance list — is the
 window-truncation defect EXACTLY MS-A+MS-B, or is there an uncounted third
 term)? R-5: asymptotic corners — any regime (y, x, η joint) where a stone's
 constant silently depends on a growing quantity (#253)?

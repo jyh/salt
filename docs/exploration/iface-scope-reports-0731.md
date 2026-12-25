@@ -15,8 +15,8 @@ Probes: `/private/tmp/claude-501/-Users-jyh-projects-claude-salt/ea81b992-0821-4
 
 ## THE CHAIN, BYTE BY BYTE
 
-**The demand's two halves** (`Salt/Entropy/Chowla/BudgetCore.lean:138-146`):
-- `κ := H/(log H · logloglog H)` — produced by `entropy_decrement` (`Decrement.lean:49-56`), consumed at `SpineFinal.lean:633` and threaded into fact (iv) at `SpineFinal.lean:576-579, 626`.
+**The demand's two halves** (`Salt/Entropy/Chowla/BudgetCore.lean:143-151`):
+- `κ := H/(log H · logloglog H)` — produced by `entropy_decrement` (`Decrement.lean:49-56`), consumed at `SpineFinal.lean:633` and threaded into fact (iv) at `SpineFinal.lean:577-580, 627`.
 - `gcap := ε⁶H/(18·(2·log 4)·log H) − log 2` — the concentration exponent, born at `Transport.lean:257` as `E = δ²·log H/(2·C₀·ε²H·(2/ε²+1)²)` and specialized at `Transport.lean:181-199` to `δ := ε²H/log H`, giving `ε⁶H/(18·C₀·log H)`; `C₀ = 2·log 4` from `circle_method_estimate` (the theorem in `CircleMethod.lean` and the first line of its proof, witness `C = 1+2C₀`).
 
 **The cancellation (P1, kernel):** `(H/(L·L3)) / (ε⁶H/(18·(2·log4)·L)) = 36·log 4/(ε⁶·L3)` — identically, for all `H, L, L3, ε > 0`. Both sides are `(H/log H) × scalar`. This is the crux: the demand is not "H large", it is a **pure constant inequality on `logloglog H`**.
@@ -47,9 +47,9 @@ Three candidate births; I checked all three at the bytes.
 
 **`ε⁶` — all of it from the concentration side, and it is a Hoeffding artifact in one factor.** `Transport.lean:257`: `E = δ²·log H/(2·C₀·ε²H·(2/ε²+1)²)`. Decomposition at `δ = ε²H/log H`:
 - `δ² → ε⁴`,
-- `÷ |P_H| ≤ C₀ε²H/log H → ×ε^{-2}` (PNT-sharp; `fBridge_var_le_sharp`, `FBridge.lean:384-395`),
+- `÷ |P_H| ≤ C₀ε²H/log H → ×ε^{-2}` (PNT-sharp; `fBridge_var_le_sharp`, `FBridge.lean:406-417`),
 - `÷ R² = (H/p+1)² ≤ (2/ε²+1)² → ×ε⁴`.
-Net `ε⁶`. **`R` is a RANGE, not a variance**: `fBridge_varTerm` (`FBridge.lean:207-215`) literally computes the Hoeffding half-width `((hi−lo)/2)² = (H/p+1)²`. The file's "sharp" refers only to the *cardinality* upgrade (`FBridge.lean:381-383`), never the tail.
+Net `ε⁶`. **`R` is a RANGE, not a variance**: `fBridge_varTerm` (`FBridge.lean:229-237`) literally computes the Hoeffding half-width `((hi−lo)/2)² = (H/p+1)²`. The file's "sharp" refers only to the *cardinality* upgrade (`FBridge.lean:403-405`), never the tail.
 
 **`β²` — the mass-slice bookkeeping.** `β := cD3·ε/(144·log 4)` (`SpineFinal.lean:622`). It is **not the door grade** — that is `c₀ = cD3/(16C)`, `δ₀ = c₀ε/(2K)` (`ConstantsExposed.lean:26-33`). `β` occurs ONLY as `budgetFloor`'s second argument and inside `hbudget1_witness`. It is `(S4 mass slice)/(2·boxGrade)`: `2·boxGrade·bracket ≤ (cD3/16)(εH/log H)` with `boxGrade = 2·log4·(2+ε²)·(H/log H)` (`OuterCombine.lean:42-43`), and `(2+ε²) ≤ 9/4` gives the 144. `β` enters squared because `bracket_close` (`BudgetCore.lean:83-113`) is an **AM–GM square root**: `2√(κ/g) + 2log2/g ≤ β`.
 
@@ -86,7 +86,7 @@ Kernel-probed at candidate floors:
 
 **The flags entry's pre-analysis is wrong on this point** (`flags.md:18658-18659`, "beta (IS the door grade, small by design)"). `β` is the bracket budget, not the door grade. Grep of `144 * Real.log 4` returns only `budgetFloor` call sites and `SpineFinal.lean:622`.
 
-Can the budget run at its own larger `β`? **No, and the reason is structural, not plumbing.** `β` is pinned by the mass ledger: the total correlation mass is `c₁·εH/log H` with `c₁ = cD3/4` (exact: `(1/2)·Σ_p 1/p ·H·|X|` with `Σ ≥ cD3/log H` and seed `|X| ≥ ε/2`, `HBudget.lean:685`), and the four errors (S1 door, S2 circle-method `ε²`, S3 good-event `δ`, S4 bracket) must fit under it. `β` = S4's share ÷ `2·boxGrade`. The only enlargements are the slice share (≤ 4×) and `(2+ε²) → 2` (≤ 1.125×) — a combined ≤ 20× in `β²`, already counted above. Decoupling `β` from the door is free (they were never coupled) and buys **nothing**.
+Can the budget run at its own larger `β`? **No, and the reason is structural, not plumbing.** `β` is pinned by the mass ledger: the total correlation mass is `c₁·εH/log H` with `c₁ = cD3/4` (exact: `(1/2)·Σ_p 1/p ·H·|X|` with `Σ ≥ cD3/log H` and seed `|X| ≥ ε/2`, `HBudget.lean:734`), and the four errors (S1 door, S2 circle-method `ε²`, S3 good-event `δ`, S4 bracket) must fit under it. `β` = S4's share ÷ `2·boxGrade`. The only enlargements are the slice share (≤ 4×) and `(2+ε²) → 2` (≤ 1.125×) — a combined ≤ 20× in `β²`, already counted above. Decoupling `β` from the door is free (they were never coupled) and buys **nothing**.
 
 One genuine, uncounted slack: `δ` is *calibrated* to `ε²H/log H` (`Transport.lean:274`) but is only *required* to be ≤ its slice `(cD3/16)·εH/log H`. At the ε-cap the headroom is exactly `C = 6.545`, and `g ∝ δ²`, so raising `δ` to its slice buys `C² ≈ 43×`. Real, small, class B–C.
 
@@ -95,7 +95,7 @@ One genuine, uncounted slack: `δ` is *calibrated* to `ε²H/log H` (`Transport.
 ## (5) REPAIR DIRECTIONS, WITH HONEST PRICES
 
 **D1 — BENNETT/BERNSTEIN TAIL FOR THE F-BRIDGE. [D-tier. THE ONLY DIRECTION THAT CHANGES THE HEIGHT.]**
-Replace `hoeffding_residueProj` (`Concentration.lean:218`) / `fBridge_varTerm` (`FBridge.lean:207`) — which charge the full range `(H/p+1)²` — by a Bennett bound using the true variance. The `residueProj` components across distinct window primes are CRT-independent, so the hypothesis is in place. Mechanism: at `δ = ρεH/log H` the deviation is deep in the Poisson regime (`Rδ/(Nσ²) ∼ ε³H`), where the Bennett exponent is `≈ (δ/R)·log(Rδ/Nσ²) ≈ (ρε³H/(2log H))·log H = ρε³H/2` — **the `log H` cancels**, so `g` gains a full `log H` and `κ/g ∝ 1/(log H·logloglog H)`. The demand moves to the SINGLE log, where the register has `10^{223}` of room. Price: a Bennett/Bernstein inequality for independent bounded variables — not in mathlib (`Mathlib/Probability/Moments/` has `SubGaussian` only); salt's own Hoeffding kernel would need a sibling. Then `Transport.lean`, `FBridge.lean`, `BudgetCore.lean`, `SpineFinal.lean`'s witness all re-derive. **UNVERIFIED — my heuristic, flagged as such; the exponent computation is the thing a refuter must kill first.** (Honest hazard: the variance bound must be uniform over the adversarial Liouville pattern `v`; the worst-case pattern gives `σ_p² ≈ H²/p³`, a factor `p ≈ ε²H/2` below `R²` — enough to enter the Poisson regime, which is where the `log H` cancellation lives.)
+Replace `hoeffding_residueProj` (`Concentration.lean:218`) / `fBridge_varTerm` (`FBridge.lean:229`) — which charge the full range `(H/p+1)²` — by a Bennett bound using the true variance. The `residueProj` components across distinct window primes are CRT-independent, so the hypothesis is in place. Mechanism: at `δ = ρεH/log H` the deviation is deep in the Poisson regime (`Rδ/(Nσ²) ∼ ε³H`), where the Bennett exponent is `≈ (δ/R)·log(Rδ/Nσ²) ≈ (ρε³H/(2log H))·log H = ρε³H/2` — **the `log H` cancels**, so `g` gains a full `log H` and `κ/g ∝ 1/(log H·logloglog H)`. The demand moves to the SINGLE log, where the register has `10^{223}` of room. Price: a Bennett/Bernstein inequality for independent bounded variables — not in mathlib (`Mathlib/Probability/Moments/` has `SubGaussian` only); salt's own Hoeffding kernel would need a sibling. Then `Transport.lean`, `FBridge.lean`, `BudgetCore.lean`, `SpineFinal.lean`'s witness all re-derive. **UNVERIFIED — my heuristic, flagged as such; the exponent computation is the thing a refuter must kill first.** (Honest hazard: the variance bound must be uniform over the adversarial Liouville pattern `v`; the worst-case pattern gives `σ_p² ≈ H²/p³`, a factor `p ≈ ε²H/2` below `R²` — enough to enter the Poisson regime, which is where the `log H` cancellation lives.)
 
 **D2 — DECOUPLE `κ` FROM `H/log H`. [D-tier, the tower scoper's face.]** The cancellation is exact because `κ` and `gcap` are both `(H/log H) × scalar`. Anything that gives `κ` a smaller `H`-order kills the tower. Blocked from the entropy side by the drop-sum divergence (question 1). Only live if the MI budget is consumed at a *different* scale from the mass — i.e. the `S16BaseScaleCap` decoupling named in `flags.md:18667-18669`.
 
@@ -156,7 +156,7 @@ for **every** `k ≥ 1`. Its ONLY `k`-dependence is the error `ε²log4/k`. `tow
 
 **(c) And it is then killed by S1's floor, on the SAME line.** Two independent kills:
 
-*Kill 1 — the ε-axis (the shallow road's own price).* The `k=2` step needs `ε² ≲ 1/(2·log4·log H·logloglog H)`, i.e. `ε ≲ e^{−λ₋/2}` (at `λ₋ = 277`, `ε ≤ e^{−139}`). `budgetX` (`BudgetCore.lean:26`) carries `1/ε⁶`, and its β is `cD3·ε/(144·log 4)` (`HloExport.lean:394,424`; `SpineFinal.lean:605`), making it `ε^{−8}`. KERNEL (`P3.lean:19 probe_shallow_budget_kill`): no `(λ,ε,β)` satisfies both, at **every** `λ ≥ 1` — the `ε^{−6}` alone suffices, `β` never used. KERNEL (`P3.lean:67 probe_shallow_budget_price`): the induced `budgetX ≥ 24000·e^{3λ}`, so the floor then demands `λ ≥ exp(24000·e^{3λ})`. **No fixed point, by an exponential, at every λ.**
+*Kill 1 — the ε-axis (the shallow road's own price).* The `k=2` step needs `ε² ≲ 1/(2·log4·log H·logloglog H)`, i.e. `ε ≲ e^{−λ₋/2}` (at `λ₋ = 277`, `ε ≤ e^{−139}`). `budgetX` (`BudgetCore.lean:26`) carries `1/ε⁶`, and its β is `cD3·ε/(144·log 4)` (`HloExport.lean:378,409`; `SpineFinal.lean:605`), making it `ε^{−8}`. KERNEL (`P3.lean:19 probe_shallow_budget_kill`): no `(λ,ε,β)` satisfies both, at **every** `λ ≥ 1` — the `ε^{−6}` alone suffices, `β` never used. KERNEL (`P3.lean:67 probe_shallow_budget_price`): the induced `budgetX ≥ 24000·e^{3λ}`, so the floor then demands `λ ≥ exp(24000·e^{3λ})`. **No fixed point, by an exponential, at every λ.**
 
 *Kill 2 — the design-independent one (this is the giant).* Forget `ε`. Any tower has multiplier `≥ 2` per level (`step_ineq_3_11` needs the `k`-fold block structure; `k=1` is a no-op in the telescope), and every level pays at most the landed summand `1/(2 L_j v_j)`. KERNEL (`P4.lean:49 probe_window_floor`): then
 > **`λ₊ − λ₋ ≥ (15/8)·(log 2)²·logloglog H₋ = 0.90085 · logloglog H₋`**
@@ -165,7 +165,7 @@ stated on abstract sequences — it holds for EVERY tower design, not just `chow
 
 **THE ONE LINE:** the tower converts the register's window budget into a ceiling on `logloglog H`; the budget floor is a floor on the same `logloglog H`. `7.94` vs `270270` — **34043×**, definitional. At the fired `ε = 1/500`: `budgetX ≥ 6.5·10¹⁹`, window floor `5.9·10¹⁹`, deficit `8.2·10¹⁸×`.
 
-**Structural note (analysis, NOT kernel — flagged):** `budget_facts` fact 4 (`BudgetCore.lean:138`, the `(β/4)²` line) has numerator `H/(log H·logloglog H)` — *literally the headline threshold* — over the D3 energy `ε⁶H/(36 log4·log H)`. So the floor's real content is `g ≥ 576·log4/(ε⁶β²)` where `g` is the headline's THIRD FACTOR; and the tower floor is `λ₊−λ₋ ≥ 0.45·g`. **The third factor cancels**: `λ₊ − λ₋ ≥ 259/(ε⁶β²)`, a window floor mentioning only `ε` and `β`. Weakening or strengthening the headline's `logloglog H` moves both sides identically. This is why no reshaping of the threshold (the obvious next idea) can help — verify before spending on it.
+**Structural note (analysis, NOT kernel — flagged):** `budget_facts` fact 4 (`BudgetCore.lean:143`, the `(β/4)²` line) has numerator `H/(log H·logloglog H)` — *literally the headline threshold* — over the D3 energy `ε⁶H/(36 log4·log H)`. So the floor's real content is `g ≥ 576·log4/(ε⁶β²)` where `g` is the headline's THIRD FACTOR; and the tower floor is `λ₊−λ₋ ≥ 0.45·g`. **The third factor cancels**: `λ₊ − λ₋ ≥ 259/(ε⁶β²)`, a window floor mentioning only `ε` and `β`. Weakening or strengthening the headline's `logloglog H` moves both sides identically. This is why no reshaping of the threshold (the obvious next idea) can help — verify before spending on it.
 
 ## (4) THE MINIMAL TOWER — THE BUILDER DOES NOT OVERSHOOT
 
@@ -179,7 +179,7 @@ stated on abstract sequences — it holds for EVERY tower design, not just `chow
 4. **Sharpen the exported `K` (5 → 9/2 → 4.42).** Class A/B, ~30 ln. **DO NOT FLY** (1.8% of exponent).
 5. **IMPOSSIBLE AT THIS DESIGN — name it as such.** Any road that keeps (i) `step_ineq_3_11`'s `ε²·log4/k` error shape, (ii) the `log 2` entropy ceiling, and (iii) `budgetFloor` in the `H₋` floor, has `λ₊ − λ₋ ≥ 243243` as a THEOREM (`P5.lean probe_the_one_line`). No tower redesign, no `C₀`, no `a`, no `J`, no multiplier schedule, no exponent re-export touches it. The register must supply a window of `≥ 243243` in `loglog H`, or one of (i)/(ii)/(iii) must go.
 
-**CARRIED, NOT KERNEL (check before consuming):** the `7.1448 = log(1280·log2/0.7)` width ceiling is LAMBDA-RECON prose (`flags.md:17972-17982`, docstring at `Salt/MR/S15Compose.lean:63,784`) — my floor law `P4.lean:49` is stated parametrically in `W`, so any register width plugs in. The `K ≤ 0.55·λ₋ − 41` M-window line is prose (`S16Budget.lean:792`), and that file itself marks the `Mfl` read `⟦NOT KERNEL-CERTIFIED⟧` (opaque band constant `C`).
+**CARRIED, NOT KERNEL (check before consuming):** the `7.1448 = log(1280·log2/0.7)` width ceiling is LAMBDA-RECON prose (`flags.md:17972-17982`, docstring at `Salt/MR/S15Compose.lean:63,784`) — my floor law `P4.lean:49` is stated parametrically in `W`, so any register width plugs in. The `K ≤ 0.55·λ₋ − 41` M-window line is prose (`S16Budget.lean:783`), and that file itself marks the `Mfl` read `⟦NOT KERNEL-CERTIFIED⟧` (opaque band constant `C`).
 
 ---
 
@@ -193,7 +193,7 @@ stated on abstract sequences — it holds for EVERY tower design, not just `chow
 
 `λ₋ = log log R.Hlo`, `λ₊ = log log R.Hhi`, `Adoor M = 2^36·(L+1)` (`Salt/MR/DoorFrame.lean:84`, cast at `:96`), `doorRowFloor M = M·Adoor M` (`Salt/MR/M4DoorRow.lean:472`), `s13GK K M = 3072·2^K·M` (`Salt/MR/GLever.lean:59`).
 
-The register is `S15Sel''_gk` (`Salt/MR/S15Compose.lean:2478`), the live one on the final object (`Salt/MR/S16Budget.lean:744`).
+The register is `S15Sel''_gk` (`Salt/MR/S15Compose.lean:2478`), the live one on the final object (`Salt/MR/S16Budget.lean:735`).
 
 | face | file:line | exact inequality | what it caps | probe |
 |---|---|---|---|---|
@@ -219,7 +219,7 @@ i.e. `(48L + 880 + 16K)·log2 ≤ (1/24)(2^36(L+1)log2 − 1)` — the RHS carri
 - `p1b_Agate_sharp`: **fails** at `K = 1.79e8·(L+1)` ✅ (so 1.7896e8 is sharp to 4 digits)
 - `p1c_calFrameK_satisfiable_door_gk_scaled`: the **full `CalFrameK` inhabitant**, byte-for-byte `calFrameK_satisfiable_door_gk` with only `hK` weakened to `K ≤ 178900000 * (Nat.log 2 M + 1)` — **GREEN** ✅
 
-So `K ≤ 170000000` is a *selection numeral read at `M = 1`*, not a structural ceiling. This is why `s16_audit_hcap_wall` (`S16Budget.lean:1140`, `492 ≤ λ ⇒ (K+413)log2 < λ³` for `K ≤ 1.7e8`) is true as stated but must not be read as the register's ceiling.
+So `K ≤ 170000000` is a *selection numeral read at `M = 1`*, not a structural ceiling. This is why `s16_audit_hcap_wall` (`S16Budget.lean:1195`, `492 ≤ λ ⇒ (K+413)log2 < λ³` for `K ≤ 1.7e8`) is true as stated but must not be read as the register's ceiling.
 
 ## 3. The joint ceiling, kernel-probed
 
@@ -372,11 +372,11 @@ With `log 𝒫₂ = 4·Adoor M·s13GK K M·log 2 = 1.043·2^{K+413}·log 2` (exa
 | 3.2·10⁷ (§6 re-pin) | 2.218·10⁷ | 16.92 |
 | 1.7·10⁸ (frame ceiling) | 1.178·10⁸ | **18.58** |
 
-Budget demand: `logloglog H ≥ budgetX(1/500, cD3·ε/(144 log 4)) = 1.036·10³¹` (`BudgetCore.lean:26`; `S16Budget.lean:1022` reads the same numeral). **The gap at my face is 1.04·10³¹ vs 18.58 in the triple log** (the flags' "≤ 6.24" is the anchor face, `S15Witness.lean:48`, not this one).
+Budget demand: `logloglog H ≥ budgetX(1/500, cD3·ε/(144 log 4)) = 1.036·10³¹` (`BudgetCore.lean:26`; `S16Budget.lean:1013` reads the same numeral). **The gap at my face is 1.04·10³¹ vs 18.58 in the triple log** (the flags' "≤ 6.24" is the anchor face, `S15Witness.lean:48`, not this one).
 
 **Two corrections to the banked pre-analysis, both kernel-backed:**
-1. **The demand on K is `1.44·e^{budgetX}`, not `1.5·10³¹`.** `1.5e31 = budgetX/log 2` is the demand one gets from `λ₊ ≤ (K+413)log2` **only if the socket floor is `Λ ≥ λ₊`** — i.e. *after* the full decoupling. At the design as it stands the floor is `Λ ≥ e^{λ₊}` and the demand is `(K+414)log 2 ≥ e^{budgetX}` (probe F). The flags' number is the post-repair price; the pre-repair price is one exponential worse. Symmetrically, `S16Budget.lean:1138`'s "`budgetFloor` forces `λ₋ ≥ e^{e^{1.04·10³¹}}`" is one exponential too *many*: `budget_tower` gives `logloglog H ≥ budgetX`, i.e. `λ₋ ≥ e^{1.04·10³¹}`.
-2. **The tower is not load-bearing at this face.** `s16_audit_hcap_wall` (`S16Budget.lean:1141`) routes through `λ₋³ ≤ (K+413)log 2`. `probe_wall_core` needs only `Hlo ≤ Hhi` and `log` monotone. The maestro's "both cubic collisions trace to ONE root [the tower]" is false for S16BaseScaleCap: this collision is a **monotone** one, and it survives the deletion of `hJcon` entirely (which the register never reads).
+1. **The demand on K is `1.44·e^{budgetX}`, not `1.5·10³¹`.** `1.5e31 = budgetX/log 2` is the demand one gets from `λ₊ ≤ (K+413)log2` **only if the socket floor is `Λ ≥ λ₊`** — i.e. *after* the full decoupling. At the design as it stands the floor is `Λ ≥ e^{λ₊}` and the demand is `(K+414)log 2 ≥ e^{budgetX}` (probe F). The flags' number is the post-repair price; the pre-repair price is one exponential worse. Symmetrically, `S16Budget.lean:1193`'s "`budgetFloor` forces `λ₋ ≥ e^{e^{1.04·10³¹}}`" is one exponential too *many*: `budget_tower` gives `logloglog H ≥ budgetX`, i.e. `λ₋ ≥ e^{1.04·10³¹}`.
+2. **The tower is not load-bearing at this face.** `s16_audit_hcap_wall` (`S16Budget.lean:1196`) routes through `λ₋³ ≤ (K+413)log 2`. `probe_wall_core` needs only `Hlo ≤ Hhi` and `log` monotone. The maestro's "both cubic collisions trace to ONE root [the tower]" is false for S16BaseScaleCap: this collision is a **monotone** one, and it survives the deletion of `hJcon` entirely (which the register never reads).
 
 **One caveat I did not close** (flagging, not hiding): at a *moving* `M` the cap ceiling is `≈ 354.8·Adoor M·M·2^K`, and `half` (`S15Witness.lean:48`) lets `M ≲ log H₋`. Working that through gives `λ₊ ≤ λ₋ + K·log 2 + 5.5` — so with `M` free the collision reduces to the tower after all (`K ≳ 1.44·λ₋³`), still dead at `λ₋ ≥ e^{1.036·10³¹}`. The register's `M = 2^355` pin is itself downstream of the anchor's λ₋-ceiling: `λ₋^{4.5} ≤ 2.7857·10⁸·(log₂M+1)` with `log₂M ≤ 1.4427·λ₋` gives `λ₋^{3.5} ≤ 4.03·10⁸`, i.e. **λ₋ ≤ 288** (the corpus's 277.7, `S15Witness.lean:780-786`); under the spine's own `λ₊ ≥ λ₋³` the same line gives `λ₋ ≤ 2.0·10⁴` — which is the maestro's "~1e4-genre", independently confirmed on a second route. That ceiling belongs to the anchor scoper's face; I did not audit `gP1`/`lvl`/`Mfl` at a moving M.
 

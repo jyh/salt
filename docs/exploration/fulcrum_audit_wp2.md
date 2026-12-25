@@ -12,7 +12,7 @@ contingent on the σ-budget analysis; ordering `ρ.re ≤ β₀` = T-BAL-UNORDER
     χ real primitive mod q ≥ 2, L(β₀)=0, 1/2 < β₀ < 1;  L(ρ)=0, ρ.im ≠ 0, |ρ.im| ≤ 1,
     16/17 ≤ ρ.re < 1, ρ.re ≤ β₀  ⟹  1−β₀ ≥ c·(q(|Im ρ|+2))^{−b(1−ρ.re)}/(log(qT)+2)^k
 
-LANDED state (flags.md:11039–11207 + grep): `dh_master_ray` (TBalR8.lean:98), ALL 5 row
+LANDED state (flags.md:11039–11207 + grep): `dh_master_ray` (TBalR8.lean:254), ALL 5 row
 caps + `ray_pow_bound` engine (TBalR8.lean:300–987), guard discharges `tbal_hscale/
 tbal_hguard/tbal_hcov` (TBalR8.lean:991–1337), `dh_balance` (TBalR7.lean:100), `H_lower`
 (CrushH.lean:65), `L1_lower_siegel` (DHCore.lean:808), extractions (DHExtractW.lean:1163,
@@ -22,14 +22,14 @@ final assembly (trivial split + by_contra inversion into the contract ∃-shape)
 dispatched per flags/git (cf2f0c0), no `theorem dh_repulsion_ordered` in Lean yet.
 **[STALE — corrected 2026-08-02 by HB-CENSUS: this line was written at cf2f0c0,
 one commit before the landing. `dh_repulsion_ordered` LANDED at f1b92ca
-(2026-07-18, TBalR8.lean:1784, 3 axioms, audit-registered All.lean:305). The
+(2026-07-18, TBalR8.lean:2555, 3 axioms, audit-registered All.lean:305). The
 §3 T-BAL-BUDGET demand-side audit below remains the lane's one genuine open
 item, gated on the consuming node.]**
 
 ## 1. WHAT THE REPULSION SIDE DEMANDS OF THE ZERO (link by link)
 
 ### 1a. Of the REAL zero β₀ (the Siegel zero itself)
-- `dh_master_ray` (TBalR8.lean:98–104): `L(β₀)=0`, `1/2 ≤ β₀ < 1`. NOTHING else — no
+- `dh_master_ray` (TBalR8.lean:254–260): `L(β₀)=0`, `1/2 ≤ β₀ < 1`. NOTHING else — no
   rate, no 1−β₀ smallness hypothesis on the zero itself. The deep-regime guards
   (`hscale : N^{1−β₀} ≤ e`, `hguard`, `hcov`) are SCALE choices discharged on the
   contradiction ray by tbal_hscale/hguard/hcov (TBalR8.lean:991–1337); in the trivial

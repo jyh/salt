@@ -46,7 +46,7 @@ Matomäki–Radziwiłł gate.
    ρ.re ≤ 1 − c₃/log(|ρ.im| + 2)`, `c₃ = min(1/75712, ε₀·log 2)` with ε₀ the
   existential fixed-strip constant. **NO height threshold — covers ALL t
   including t = 0.**
-- **Littlewood region** (G: Salt/Vk/Littlewood.lean:393): width
+- **Littlewood region** (G: Salt/Vk/Littlewood.lean:395): width
   `c·loglog/log`, `c = 1/88214`, own T₀ = exp(exp(log C + 400))-grade
   (flags.md:9641–9644). Strictly between dlVP and pow; for MR purposes
   superseded by pow above T₀ and by dlVP below (it buys nothing extra in the
@@ -59,7 +59,7 @@ Matomäki–Radziwiłł gate.
 ## 2. What MR-shaped consumption the corpus DEMANDS (the demand side, landed)
 
 The terminal surface `log_chowla_two_final`
-(G: Salt/Entropy/Chowla/SpineFinal.lean:261–273) is conditional ONLY on
+(G: Salt/Entropy/Chowla/SpineFinal.lean:426–438) is conditional ONLY on
 `MRTUniformity R δ` (δ ≤ δ₀ = R.eps/(2K)) plus the explicit entropy-decrement
 residuals (t, g, shellError budget). (2026-12-23: that residual cannot be met at `c₀ = 1`; the theorem's docstring says so since 2026-07-19 and names what to cite instead, `log_chowla_two_door_only`.) `MRTUniformity R δ`
 (G: Salt/Entropy/Chowla/MRTDoor.lean):
@@ -74,7 +74,7 @@ Scales at the door (G): `logMeasure x ω` supported on `(x/ω, x]`
 (LogMeasure.lean:79), probability measure for x, ω ≥ 2 (LogMeasure.lean:70);
 regime has `Hlo ≥ 4·10⁶` (Regime.lean:85), `Hhi ≤ x/ω` (Regime.lean:88), and the
 builder `chowlaRegime_exists_param` takes an arbitrary floor — x can be pushed
-arbitrarily large (SpineFinal.lean:296–298).
+arbitrarily large (SpineFinal.lean:461–463).
 
 **So the MR campaign's obligation is: prove `MRTUniformity R δ` for one
 sufficiently-large built regime.** That is where the region gets consumed.
@@ -116,7 +116,7 @@ polynomials of length ~x, Parseval over frequencies |t| up to x-grade
 - **Does T₀ = exp(exp ~1251) hurt?** For any ASYMPTOTIC consumer: NO. The
   T₀-split costs one additive constant ≈ loglog T₀ ≈ 1251 in the 𝔻² lower
   bound, absorbed once loglog x ≫ 1251, i.e. x ≥ exp(exp(~5000))-grade — and
-  the spine's regime builder places no upper cap on x (G: SpineFinal.lean:296,
+  the spine's regime builder places no upper cap on x (G: SpineFinal.lean:461,
   Regime.lean floors are one-sided). The pow region's export being existential
   in (c, T₀) is exactly the right interface for this: consumers destruct and
   split.
@@ -128,7 +128,7 @@ polynomials of length ~x, Parseval over frequencies |t| up to x-grade
 - **Small-t coverage need**: the door's α near rationals ↔ ζ-input near t = 0.
   Covered WITHOUT the pow region: (i) at t = 0, 𝔻(λ, 1; x)² = Σ 2/p =
   2 loglog x needs only prime reciprocal sums (corpus: `primeWindow_sum_inv_ge`,
-  G: SpineFinal.lean:276); (ii) compact |t| < 2 is `zeta_inv_shallow`'s
+  G: SpineFinal.lean:441); (ii) compact |t| < 2 is `zeta_inv_shallow`'s
   pole-patch branch (G: ZetaInvShallow.lean:115). No consumer starves below T₀.
 - Shape crossover sanity: pow beats dlVP width iff (llt)³ ≤ (log t)^{1/4}·(c/c₃)
   ⟺ roughly loglog t ≥ 12·logloglog t + O(1); at loglog t = 1251,
@@ -146,7 +146,7 @@ polynomials of length ~x, Parseval over frequencies |t| up to x-grade
   `MobiusRateClose` (trophy `MmuRate`, G: MobiusRateClose.lean:1057) — the
   contour/absorption pattern a pow-grade analogue would copy.
 - Borel–Carathéodory/Landau partial fractions: `entire_norm_logDeriv_sub_sum_scaled`
-  (G: Vk/Landau.lean:11–12, exported Vk/All.lean:93) + the SW DH* stack.
+  (G: Vk/Landau.lean:11–12, exported Vk/All.lean:96) + the SW DH* stack.
 - Large-sieve stack Salt/LS/ (Gallagher pointwise = Sobolev lemma,
   G: LS/Gallagher.lean:38; BDH, CharLS, Conductor) — ingredients for mean
   values, character-flavored.

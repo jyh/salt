@@ -328,7 +328,7 @@ Prop 2.4, major-arc case `q ≤ W` (Section 4). By Dirichlet approximation (p.11
    major-arc reduction produces. Then Cauchy–Schwarz + dyadic-X assembly → (4.1) `≪ HX/(dW^{1/4})`.
 
 **For Route M (S9):** ride this reduction at `g = λ`. Preserve the `∀α`-OUTSIDE-integral form
-(MRTDoor.lean:98–102) — the door is `sup_α ∫`, Tao's (4.1) sup-inside is OPEN, do not adopt it. The dyadic-X
+(MRTDoor.lean:103–107) — the door is `sup_α ∫`, Tao's (4.1) sup-inside is OPEN, do not adopt it. The dyadic-X
 average → log-measure glue is Tao's Prop 2.4 averaging (chowla.txt:633–640) vs `logMeasure R.x R.ω`.
 
 ---
