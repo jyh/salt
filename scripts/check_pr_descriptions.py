@@ -307,8 +307,14 @@ def commits(rev: str, cwd=None) -> list[tuple[str, str, str]]:
     """(sha, subject, body) for every commit `git log <rev>` lists, merges
     included: a merge subject quotes the branch name."""
     # NUL between the fields: git prints it in no message, and any other mark can stand in one (scripts/push_shapes_test.py, alone_*)
-    toks = _git(["log", "--no-show-signature", "--format=%H%x00%s%x00%b%x00", rev], cwd).split("\0")
-    return [(sha.strip(), subject, body.strip("\n")) for sha, subject, body in zip(toks[0::3], toks[1::3], toks[2::3])]
+    toks = _git(["log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%e%x00%s%x00%b%x00", rev], cwd).split("\0")
+    # A commit made under i18n.commitEncoding names its encoding, and git turns the text to UTF-8 by that name before any gate reads it:
+    #   ASCII words come out as others, and a word of the list passed here and through the hook (gemini, 2026-12-25). No commit here names one.
+    odd = [sha.strip()[:12] for sha, enc in zip(toks[0::4], toks[1::4]) if enc.lower() not in ("", "utf-8", "utf8")]
+    if odd:
+        raise RuntimeError(f"{len(odd)} commit(s) name an encoding of their own, so their text cannot be judged: {' '.join(odd[:5])}. "
+                           "Unset i18n.commitEncoding and write each one again (git commit --amend, or git rebase with reword).")
+    return [(sha.strip(), subject, body.strip("\n")) for sha, subject, body in zip(toks[0::4], toks[2::4], toks[3::4])]
 
 
 def commit_rows(recs, baseline=frozenset()) -> list[tuple[str, str, str]]:
@@ -1075,12 +1081,17 @@ def _subject_arms() -> list[str]:
         _git(["init", "-q"], e)
         if _quiet(history_mode, e, b_empty)[0] != COULD_NOT_LOOK:
             failures.append("history of a repository with NO commits must fail, not pass empty")
-        # A caller's log.showSignature prints a word on a signed commit before its sha.
+        # A caller's log.showSignature prints a word on a signed commit before its sha; i18n.logOutputEncoding prints both in another encoding.
         _git(["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false",
               "commit", "-q", "--no-verify", "--allow-empty", "-m", "clean"], e)
         tip = trailers._sign_tip(e)
         if [c[0] for c in commits("HEAD", e)] != [tip]:
-            failures.append("commits() must name a signed commit by its sha under log.showSignature")
+            failures.append("commits() must name a signed commit by its sha under log.showSignature and in UTF-16")
+        _git(["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "-c", "i18n.commitEncoding=IBM037",
+              "commit", "-q", "--no-verify", "--allow-empty", "-m", "tidy " + w0], e)
+        rc, out = _quiet(history_mode, e, b_empty)
+        if rc != COULD_NOT_LOOK or "name an encoding" not in out:
+            failures.append(f"history over a commit that names an encoding of its own must say so and end with {COULD_NOT_LOOK}, got {rc}")
         # The shallow clone sees ONLY the last commit, and b_k4 accepts exactly
         # it: without the shallow refusal this would read OK.
         s = tempfile.mkdtemp(prefix="pr-gate-selftest-shallow-")
@@ -1148,6 +1159,11 @@ def _subject_arms() -> list[str]:
                 failures.append(f"CLI case '{label}' must exit {want_rc}, got {r.returncode}")
             if "Traceback" in r.stdout + r.stderr:
                 failures.append(f"CLI case '{label}' crashed instead of answering")
+        # `git replace` shows a clean commit in place of the one that carries the word; a push sends the word.
+        _git(["replace", shas[1], shas[2]], d)
+        rc = subprocess.run([sys.executable, me, "--range", r_subj, "--baseline", b_empty], cwd=d, capture_output=True).returncode
+        if rc != 1:
+            failures.append(f"CLI case '--range, a commit that git replace hides' must exit 1, got {rc}")
     except (OSError, RuntimeError) as err:
         failures.append(f"the scratch-repository arms could not run: {err}")
     finally:
@@ -1604,6 +1620,7 @@ def _self_test_inner() -> int:
 
 
 def main() -> int:
+    os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"        # `git replace` would show this reader another object than the one that a push sends
     ap = argparse.ArgumentParser(
         description="forge-side prose gate (row I(a)) and commit-subject gate (desk QA)")
     mode = ap.add_mutually_exclusive_group()
