@@ -700,6 +700,7 @@ def _self_test_paths(failures: list) -> str:
             _self_test_git_rc(failures, pathlib.Path(tmp), contextlib, io)
             _self_test_git(failures, pathlib.Path(tmp), p_bad, d_bad, p_ren, d_ren, leaks, contextlib, io)
             _self_test_write_merge(failures, pathlib.Path(tmp), contextlib, io)
+            _self_test_hidden_lines(failures, pathlib.Path(tmp))
             _self_test_messages(failures, pathlib.Path(tmp), contextlib, io)
     except _FixtureError as e:
         failures.append(f"the scratch-repo fixture FAILED at {e} -- the path arms did NOT run (never a pass)")
@@ -984,7 +985,7 @@ def _self_test_git(failures, tmp, p_bad, d_bad, p_ren, d_ren, leaks, contextlib,
     drive(history_mode, True, cwd=str(repo), baseline=str(w5h))
     p_bin = "img/" + FORBIDDEN[3] + ".bin"
     (repo / "img").mkdir()
-    (repo / p_bin).write_bytes(b"\x00\x01\x02")
+    (repo / p_bin).write_bytes(b"")
     c6 = commit("c6")
     if added_rows(c5, c6, str(repo)):
         failures.append("CONTROL (i): a binary add must contribute NO added line, or this arm tests nothing new")
@@ -992,6 +993,42 @@ def _self_test_git(failures, tmp, p_bad, d_bad, p_ren, d_ren, leaks, contextlib,
         rc, out = drive(fn, *a, **kw)
         if rc != 1 or leaks(out) or path_digest(p_bin) not in out:
             failures.append(f"(i) a BINARY file at a name-bearing path must be refused under {label}, by digest")
+
+
+def _self_test_hidden_lines(failures, tmp) -> None:
+    """AN ADDED LINE THAT git, OR THE READER OF ITS DIFF, HIDES IS STILL AN ADDED LINE (gemini and math-gemini, 2026-12-24;
+    check_private_paths.py has the same arm). One commit adds a name to each file below, every one in a shape that added_rows
+    read as nothing; each must be charged to its own file, whatever the configuration of the reader's git says."""
+    repo = tmp / "hidden"
+    repo.mkdir()
+    bad = "a line with " + FORBIDDEN[0]
+    shapes = {"plain.md": bad, "attr.md": bad, "binary.md": bad, "driver.md": bad, "conv.md": bad, "nul.md": "\0\n" + bad, "a blank.md": bad,
+              "\u0142.md": bad, "cr.md": "fine\r" + bad, "ff.md": "fine\f" + bad, "ls.md": "fine\u2028" + bad, "plus.md": "++ " + bad, "plusb.md": "++ b/x " + bad}
+    attributes = "attr.md -diff\nbinary.md binary\ndriver.md diff=hide\nconv.md diff=conv\n"
+    settings = [("diff.hide.command", "true"), ("diff.conv.textconv", "true"), ("diff.external", "true"), ("diff.dstPrefix", "x/"),
+                ("diff.noprefix", "true"), ("core.quotePath", "true"), ("diff.relative", "true")]      # they add up, and noprefix beats dstPrefix: so it comes after
+
+    def git(*args) -> str:
+        return _fixture_git(repo, tmp / "no-hooks-hidden", *args)
+
+    git("init", "-q")
+    (repo / "clean.md").write_bytes(b"no name\n")
+    git("add", "-A"), git("commit", "-q", "--no-verify", "-m", "base")
+    base = git("rev-parse", "HEAD")
+    (repo / ".gitattributes").write_bytes(attributes.encode("utf-8"))
+    for name, text in shapes.items():
+        (repo / name).write_bytes((text + "\n").encode("utf-8"))
+    git("add", "-A"), git("commit", "-q", "--no-verify", "-m", "hidden")
+    tip = git("rev-parse", "HEAD")
+    for key, value in [("", "")] + settings:
+        if key:
+            git("config", key, value)
+        at = repo / "below" if key == "diff.relative" else repo           # git then shows the folder that it stands in, alone
+        at.mkdir(exist_ok=True)
+        seen = {f for f, _, _ in scan(added_rows(base, tip, cwd=str(at)))}
+        if seen != set(shapes):
+            failures.append(f"added_rows must charge each hidden line to its own file (after {key or 'no setting'}): "
+                            f"missed {sorted(set(shapes) - seen)}, charged {sorted(seen - set(shapes))} for nothing")
 
 
 def _self_test_write_merge(failures, tmp, contextlib, io) -> None:
@@ -1082,6 +1119,15 @@ def _self_test_write_merge(failures, tmp, contextlib, io) -> None:
                             f"write rc {rc}, then the verdict rc {rc2})")
         if step == "once" and "dropped (paid)" not in buf.getvalue():
             failures.append("--tree --write-baseline must NAME the row it drops when a copy goes")
+    # --shrink-baseline DROPS THE PAID ROW AND TAKES NOTHING IN: a finding with no row is refused, and the file keeps its bytes.
+    paid, live = "gone.md\t0000000000000000\ta paid row\n", bm.read_text(encoding="utf-8")
+    bs = tmp / "wm-shrink.tsv"
+    for text, want in ((live.replace("a.md\t", "x.md\t") + paid, 1), (live + paid, 0)):
+        bs.write_bytes(text.encode("utf-8"))
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = tree_mode(False, baseline=str(bs), root=str(repo), shrink=True)
+        if rc != want or bs.read_text(encoding="utf-8") != (text if want else live):
+            failures.append(f"--tree --shrink-baseline {'with a NEW finding must refuse and write nothing' if want else 'must drop the paid row alone'} (rc {rc})")
     # ...and the DELTA's half (kent's LOW on saltbench #521): --range's one allowance is a verbatim MOVE or RE-ADD of a baselined line; a COPY
     #   beside the kept original is neither. The pre-push hook runs --range, so with no count there a copy reached the forge before
     #   CI's tree arm refused it. The baseline (bm) holds ONE a.md row here.
@@ -1293,7 +1339,7 @@ def line_sha(line: str) -> str:
 
 _TREE_HEADER = ("# infra_names_baseline.tsv -- ACCEPTED residue for the tree ratchet (check_infra_names.py --tree).\n"
                 "# file<TAB>line-sha16<TAB>what. NEVER the line and NEVER the name. Shrink it after a repair with\n"
-                "# --tree --write-baseline; a growth is a reviewed diff (council 2026-10-07 ruling 3: ratchet only).\n")
+                "# --tree --shrink-baseline; a growth is a reviewed diff (council 2026-10-07 ruling 3: ratchet only).\n")
 
 
 def load_tree_baseline(path=None):
@@ -1414,7 +1460,9 @@ def _row_key(line: str) -> tuple:
     return tuple(parts[:2])
 
 
-def tree_mode(write: bool, root=None, baseline=None) -> int:
+def tree_mode(write: bool, root=None, baseline=None, shrink: bool = False) -> int:
+    if shrink:           # the plain run first: a NEW finding is refused as it is there, and nothing is written
+        return tree_mode(False, root, baseline) or tree_mode(True, root, baseline)
     baseline = baseline or TREE_BASELINE
     rows = tracked_files(root)
     if _is_empty_scan_fatal(rows):
@@ -1470,7 +1518,7 @@ def tree_mode(write: bool, root=None, baseline=None) -> int:
     print(f"check_infra_names --tree: OK ({len(found)} accepted residue line(s) in "
           f"{len({r for r, _, _ in found})} file(s), all in the baseline; {len(paid_lines)} baseline entr"
           f"{'y' if len(paid_lines) == 1 else 'ies'} no longer present"
-          + (" -- debt paid; shrink the baseline with --tree --write-baseline" if paid_lines else "") + "). 0 NEW."
+          + (" -- debt paid; shrink the baseline with --tree --shrink-baseline" if paid_lines else "") + "). 0 NEW."
           + f" PATH ARM: {len(paths)} tracked path(s) read, {len(path_found)} carry a name, all accepted by digest"
           + (f"; {len(paid_paths)} path row(s) no longer present -- debt paid" if paid_paths else "") + ".")
     return 0
@@ -1543,32 +1591,41 @@ def hist_verdict(per, path_per, base_set) -> tuple:
             [k for k in sorted(path_per) if not _hist_path_accepted(base_set, k[0], k[1])])
 
 
+# The words of every diff that a verdict reads: check_private_paths.py says beside its own ADDED_DIFF what each of them is for.
+ADDED_DIFF = ["-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/", "--unified=0", "--no-color", "--no-relative"]
+
+
 def added_rows(base: str, sha: str, cwd=None, keep=None) -> list:
     """(path, added text) for what this commit ADDS. A deletion is never a finding. With `keep`, only the rows
     keep() accepts are held.
 
     ⛔ THE DIFF IS STREAMED, NEVER HELD WHOLE (STATUS-systems row 159). Read into one string, split, and
     listed, it cost about nine copies of the diff: 18 GB on jyh/vir's two 1.92 GB merges, and the runner hung.
-    Lines split exactly as the whole text's splitlines() did (newline='' leaves each physical line
-    untranslated), and a nonzero git exit raises GitReadError as `_git` does, after the stream is drained."""
+    A `+` line is a line of the FILE only behind its `@@` (a text that begins with "++" prints as "+++"), and it is split
+    again at every other line-break character, so what stands behind a carriage return is read too. A nonzero git exit
+    raises GitReadError as `_git` does, after the stream is drained."""
     import io
     import tempfile
-    argv = ["diff", "--unified=0", "--no-color", base, sha, "--"]
+    argv = [*ADDED_DIFF, base, sha, "--"]
     rows, path = [], "?"
     with tempfile.TemporaryFile() as err:
         p = subprocess.Popen(["git"] + argv, cwd=cwd, stdout=subprocess.PIPE, stderr=err)
-        with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="") as out:
+        with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="\n") as out:
+            hunk = False
             for physical in out:
-                for line in physical.splitlines():
-                    if line.startswith("+++ b/"):
-                        path = line[6:]
-                    elif line.startswith("+") and not line.startswith("+++"):
-                        row = (path, line[1:])
+                line = physical.rstrip("\n")
+                if line.startswith(("diff --git ", "@@")):
+                    hunk = line.startswith("@@")
+                elif not hunk and line.startswith("+++ "):
+                    path = line[4:].removesuffix("\t").removeprefix("b/")   # git ends a name that holds a blank with a tab
+                elif hunk and line.startswith("+"):
+                    for part in line[1:].splitlines() or [""]:
+                        row = (path, part)
                         if keep is None or keep(row):
                             rows.append(row)
         rc = p.wait()
     if rc != 0:
-        raise GitReadError(f"`git {argv[0]}` exited {rc}")
+        raise GitReadError(f"`git diff` exited {rc}")
     return rows
 
 
@@ -1818,11 +1875,15 @@ def main() -> int:
                     help="ratchet: every tracked text file vs scripts/infra_names_baseline.tsv (the default)")
     ap.add_argument("--write-baseline", action="store_true",
                     help="with --history or --tree: write that arm's accepted baseline")
+    ap.add_argument("--shrink-baseline", action="store_true",
+                    help="with --tree: drop the baseline's paid rows; a NEW finding is refused and nothing is written")
     ap.add_argument("--default", default=None, metavar="NAME",
                     help="with --history only: the name of origin's default branch (without it: main or master)")
     a = ap.parse_args()
     if a.default is not None and not a.history and not a.self_test:
         ap.error("--default applies only to --history")
+    if a.shrink_baseline and (a.write_baseline or a.history or a.range is not None):
+        ap.error("--shrink-baseline goes with --tree alone: the history list is append-only")
     if a.self_test:
         return self_test()
     # `is not None`, never truthiness: an EMPTY --range (an unset variable in a caller) used to fall through to the
@@ -1835,12 +1896,12 @@ def main() -> int:
               f"(reconciled {DECLARED_RECONCILED}) -- a set that has shrunk is a gate that has been "
               f"quietly narrowed; refusing to scan.")
         return 1
-    wb = " --write-baseline" if a.write_baseline else ""
+    wb = " --write-baseline" if a.write_baseline else " --shrink-baseline" if a.shrink_baseline else ""
     if a.history:
         return run_arm("--history" + wb, history_mode, a.write_baseline, name=a.default)
     if a.range is not None:
         return run_arm(f"--range {a.range}", range_mode, a.range)
-    return run_arm("--tree" + wb, tree_mode, a.write_baseline)
+    return run_arm("--tree" + wb, tree_mode, a.write_baseline, shrink=a.shrink_baseline)
     rows = tracked_files()  # unreachable in salt: the bare run IS the tree ratchet (kept so the source diff vs saltbench stays small)
     if _is_empty_scan_fatal(rows):
         print("FAIL: zero tracked text files -- refusing to call an empty scan clean")

@@ -5,7 +5,7 @@
 # METHOD: added lines only (^+), decl keywords, name = first token after keyword.
 #         audit names = every token on an added #audit_axioms line.
 C=$1
-D=$(git show "$C" -- '*.lean')
+D=$(git show --text --no-ext-diff --no-textconv "$C" -- '*.lean')
 # ⛔ WIDENED 2026-08-28 (math), on the helm's five driven arms at 15:37.
 # THE BLIND SPOT WAS A PREFIX ON THE DECLARATION LINE ITSELF: the old regex
 # required the keyword IMMEDIATELY after `+`, so `+private theorem`,

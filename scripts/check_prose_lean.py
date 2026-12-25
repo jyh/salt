@@ -408,7 +408,7 @@ _IDENT = re.compile(r"[^\W\d][\w'.]*")
 
 
 def _git(root, *args):
-    r = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+    r = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
     return r.stdout if r.returncode == 0 else None
 
 
@@ -495,7 +495,7 @@ def drift_report(root, limit=20):
     introduced the record's current line differs from the hash now."""
     if (_git(root, "rev-parse", "--is-shallow-repository") or "").strip() == "true":
         return ["  DRIFT REPORT (not a gate): UNMEASURED: a shallow clone holds no minting history (CI needs fetch-depth: 0)"]
-    log = _git(root, "log", "--reverse", "--format=commit %H", "-p", "--unified=0", "--", READS_FILE)
+    log = _git(root, "log", "--reverse", "--format=commit %H", "-p", "--text", "--no-ext-diff", "--no-textconv", "--unified=0", "--", READS_FILE)
     if not log:
         return ["  DRIFT REPORT (not a gate): UNMEASURED: no git history for " + READS_FILE + " here"]
     mint, cur = {}, None
@@ -535,10 +535,10 @@ def drift_report(root, limit=20):
     # one batched object lookup for every (mint commit, file) the pairs need, and one for the files as they are now
     keys = sorted({(c, rel) for _, _, c, rel, _ in todo})
     r = subprocess.run(["git", "-C", root, "cat-file", "--batch-check=%(objectname)"], input="".join(f"{c}:{rel}\n" for c, rel in keys),
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
     then = dict(zip(keys, (ln.split()[0] if ln and not ln.endswith("missing") else "" for ln in r.stdout.split("\n"))))
     rels = sorted({rel for _, _, _, rel, _ in todo})
-    r = subprocess.run(["git", "-C", root, "hash-object", "--", *rels], capture_output=True, text=True) if rels else None
+    r = subprocess.run(["git", "-C", root, "hash-object", "--", *rels], capture_output=True, text=True, encoding="utf-8", errors="replace") if rels else None
     now = dict(zip(rels, r.stdout.split())) if r and r.returncode == 0 else {}
     rows, cache, absent, same = [], {}, 0, 0
     for rid, decl, c, rel, nm in todo:
@@ -1227,7 +1227,7 @@ def tree_root(given, who):
     this gate read that folder only and said OK (math-gemini, 2026-12-24)."""
     if given is not None:
         return given
-    r = subprocess.run(["git", "rev-parse", "--show-prefix"], capture_output=True, text=True)
+    r = subprocess.run(["git", "rev-parse", "--show-prefix"], capture_output=True, text=True, encoding="utf-8", errors="replace")
     folder = r.stdout.strip()
     if r.returncode or folder:
         print(f"{who}: FAIL: " + (f"started inside {folder}, it would read that folder only" if folder else "this is no git work tree")
@@ -2169,6 +2169,12 @@ def _self_test(scratch):
     arms += 1
     if not any("d1: Salt/Dr.lean::uses_D names Salt/Dr.lean::Dweak," in x for x in rep):
         fails.append(f"DRIFT a planted body change to a NAMED definition must be reported: {rep[:2]}")
+    with open(os.path.join(dd, ".git", "info", "attributes"), "w", encoding="utf-8") as fh:      # git then prints no line of the ledger
+        fh.write(READS_FILE + " -diff\n")
+    _MASKED.clear()
+    arms += 1
+    if drift_report(dd) != rep:
+        fails.append(f"DRIFT an attribute that hides the ledger's lines must not change the report: {drift_report(dd)[:2]}")
     arms += 1
     f_after, _, _, _ = scan(dd)
     if f_after:
