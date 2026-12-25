@@ -35,6 +35,7 @@ import Salt.SW.Psi1Transfer
 import Salt.SW.CharDispatch
 import Salt.SW.Fold
 import Salt.SW.BombieriVinogradov
+import Salt.SW.BombieriVinogradovMax
 import Salt.SW.BoxCount
 import Salt.SW.BoxFold
 import Salt.SW.ZetaLogBound
@@ -110,6 +111,8 @@ import Salt.SW.PseudoCharEuler
 import Salt.SW.JutilaDetector
 import Salt.SW.StandoffCert
 import Salt.SW.GapsStandoff
+import Salt.SW.BombieriVinogradovStandoff
+import Salt.SW.StandoffRange
 import Salt.Tactic.AuditAxioms
 
 /-!
@@ -259,6 +262,8 @@ open Salt.Tactic in
   Salt.SW.zeta_log_bound Salt.SW.tail_psum_le
   Salt.SW.zeta_full_box_count Salt.SW.zeta_local_density
   Salt.SW.zeta_local_density_card Salt.SW.psi_BV_at_one Salt.SW.hasLevel_half_at_one
+  Salt.SW.psi_BV_max Salt.SW.psi_BV_choice Salt.SW.psi_BV_max_at_one Salt.SW.psi_BV_choice_at_one
+  Salt.SW.pi_BV_choice Salt.SW.pi_BV_choice_at_one
   Salt.SW.zeta_norm_le_zc Salt.SW.zeta_real_upper
   Salt.SW.zeta_anchor Salt.SW.zeta_deriv_bound
   Salt.SW.zeta_lower_shallow
@@ -940,6 +945,16 @@ open Salt.Tactic in
 -- theorem (O13).
 open Salt.Tactic in
 #audit_axioms Salt.SW.bounded_gaps_of_standoff
+
+-- Bombieri–Vinogradov from a Siegel standoff (BombieriVinogradovStandoff), certified there likewise.
+open Salt.Tactic in
+#audit_axioms Salt.SW.hasLevel_half_of_standoff Salt.SW.psi_BV_choice_of_standoff
+  Salt.SW.pi_BV_choice_of_standoff
+
+-- The range of the standoff constant (StandoffRange): `NoSiegelZerosAt c` is false for `c > log 5`.
+open Salt.Tactic in
+#audit_axioms Salt.SW.LFunction_zero_of_even Salt.SW.NoSiegelZerosAt.le_log_of_even
+  Salt.SW.not_noSiegelZerosAt_of_log_five_lt Salt.SW.not_noSiegelZerosAt_two
 
 -- O88 batch 28/29 DH rows: the "axiom-clean" headers of DHFinal, DHMollified and DHTrunc name
 -- these declarations (DHTrunc's eight more on math's #521 observation); audited here so the

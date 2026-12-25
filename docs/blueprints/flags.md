@@ -18935,7 +18935,7 @@ Build: full `lake build` **EXIT 0** taken from `$?` through redirection (NEVER a
 
 **THE FINDING — EIGHT ROWS ARE `⚠ unaudited`.** Building the Axioms column meant mapping each name to the `#audit_axioms` block that certifies it (nearest preceding block in each `Salt/*/All.lean`, plus `blueprint_lint.py`'s HEADLINERS for phase-3 and the brun-guide cards for phase-1). Eight headline theorems are named by **no ledger and no known audited dependent**: `Salt.Maynard.bounded_gaps_from_eh_complete` (**`Salt/Maynard/All.lean` has no `#audit_axioms` block at all**), `Salt.Entropy.Chowla.log_chowla_two_budget_head` and `…log_chowla_two_door_only` (the Entropy ledger carries only the `_g` / `_g_45` / `_xi`-adjacent variants, not these two), and all five tower laws (`towerDropSumFlat_ge_log_ratio`, `…_le_log_ratio_mul`, `towerFlat_width_ge`, `towerFlat_width_le`, `towerShape_width_ge` — consistent with the TowerShape entry above, which recorded that no ledger row was added). Their consumers `budget_head_at_H0door` / `budget_head_grade_closed` (`Salt/MR/DoorFloor.lean`) are not in the MR ledger either, so there is no transitive cover. These are sorry-free and were scratch-verified at 3 axioms when they landed; what is missing is the STANDING certification. Recorded as a standing chore at the foot of RESULTS.md rather than papered over — the registry's first job is to make gaps visible.
 
-⟦**CLOSED 08/15 at the sitting — STALE-ON-ARRIVAL**⟧ The standing certification this entry demands was added THE SAME DAY it was written. At the bytes: the `⟦AUDIT-ROWS 0802⟧` blocks at `Salt/Entropy/All.lean:403-418` (both spine terminals + the five tower laws), `Salt/Maynard/All.lean:106-133` (the capstone — **the "`Salt/Maynard/All.lean` has no `#audit_axioms` block at all" claim above NO LONGER HOLDS**), and `Salt/MR/All.lean:1563-1565` (all three consumers: `budget_head_at_H0door`, `budget_head_grade_closed`, `budget_head_grade_closed_g` — so the "no transitive cover" reading is retired too). **FRESH RE-VERIFICATION 08/15**, not a replayed ledger line: `lake env lean` through the wrapper's AUDIT arm (the green-exit-≠-verification law honoured — the audit EXECUTED on these bytes) — **ALL TWELVE declarations at `[propext, Classical.choice, Quot.sound]`**. Receipt in `.saltbuild-audit.log`: `2026-08-15 11:27:03 | audit | /Users/jyh/projects/claude/salt | sha256=5a7fcbafb580 | HEAD=82fedba | EXIT=0`, `saltbuild EXIT=0`. THE ONE COSMETIC RESIDUAL, closed in THIS SAME COMMIT: `Salt.Entropy.Chowla.log_chowla_two_door_only_xi` — the Ξ_H-restricted door-only terminal that `log_chowla_two_door_only` (Pi's `thm:spine` surface, certified at `Salt/Certs/ChowlaSpine.lean:14`) is derived from — was covered only TRANSITIVELY; it now carries its own ledger row in the Entropy block. Nothing mathematical moved; this entry's finding was a bookkeeping lag, and the lag is the thing that was real.
+⟦**CLOSED 08/15 at the sitting — STALE-ON-ARRIVAL**⟧ The standing certification this entry demands was added THE SAME DAY it was written. At the bytes: the `⟦AUDIT-ROWS 0802⟧` blocks at `Salt/Entropy/All.lean:403-418` (both spine terminals + the five tower laws), `Salt/Maynard/All.lean:106-133` (the capstone — **the "`Salt/Maynard/All.lean` has no `#audit_axioms` block at all" claim above NO LONGER HOLDS**), and `Salt/MR/All.lean:1566-1568` (all three consumers: `budget_head_at_H0door`, `budget_head_grade_closed`, `budget_head_grade_closed_g` — so the "no transitive cover" reading is retired too). **FRESH RE-VERIFICATION 08/15**, not a replayed ledger line: `lake env lean` through the wrapper's AUDIT arm (the green-exit-≠-verification law honoured — the audit EXECUTED on these bytes) — **ALL TWELVE declarations at `[propext, Classical.choice, Quot.sound]`**. Receipt in `.saltbuild-audit.log`: `2026-08-15 11:27:03 | audit | /Users/jyh/projects/claude/salt | sha256=5a7fcbafb580 | HEAD=82fedba | EXIT=0`, `saltbuild EXIT=0`. THE ONE COSMETIC RESIDUAL, closed in THIS SAME COMMIT: `Salt.Entropy.Chowla.log_chowla_two_door_only_xi` — the Ξ_H-restricted door-only terminal that `log_chowla_two_door_only` (Pi's `thm:spine` surface, certified at `Salt/Certs/ChowlaSpine.lean:14`) is derived from — was covered only TRANSITIVELY; it now carries its own ledger row in the Entropy block. Nothing mathematical moved; this entry's finding was a bookkeeping lag, and the lag is the thing that was real.
 
 **ALSO.** `docs/CAMPAIGNS.md` gained one pointer line under its header (append-only, no restructure): *Headline registry: docs/RESULTS.md (lint: scripts/results_lint.py) — read before asserting absence.* No Lean file touched.
 
@@ -19601,7 +19601,7 @@ hypothesis this wave refutes).
 
 **⟦THE TRIM-PATCH FINDING — a mis-bucketed council line, propagated twice⟧** There is **no flagship trim patch and there never was one**. "The trim patch" is `docs/exploration/jacobian-trim-preview.patch` (101 ln, created `387f330` 7/31 08:00, refreshed `55e825c` 7/31 08:35) — a **mathlib-PR docstring trim** targeting `Counterexamples/JacobianConjecture.lean`, in the Jacobian lane, with zero relation to `papers/flagship/main.tex`. The ledger banked it correctly (`flags.md:18247`: "the PR module-fix pushed + the trim PREPARED-unpushed"); `council-0801.md:69` then filed it under the **Fulcrum** bullet ("trim patch standing by"), and from there it reached this executor's brief as a flagship item. Nothing was owed on length either: **Pi states no page limit and no word limit** (PREP-PI, `pi-prep-0731.md:204-207`); the paper is 10 pages.
 
-**WHAT WAS APPLIED INSTEAD (the dossier's own G16, the only trim-genre item; 793 → 820 ln).** (1) **THE ONE CUT** — `\bibitem{companion}` ("J. Hickey, *The Salt method*, in preparation") deleted: Pi's IFC bars not-yet-submitted work from the reference list, and it was **uncited** (mechanically confirmed); the prose mention at `main.tex:703-705` survives, which is exactly Pi's prescribed handling. (2) **REORDER** — the 9 remaining `\bibitem`s alphabetized by first-author surname per Pi (keys unchanged, every `\cite` still resolves, `amsart` renumbers). (3) **THE C⋆ NOTE** — a new `remark` in §4 after the existing one, FULCRUM-ROAD's flagged item (`fleet-meeting-0803-brief.md:50`): only the `2/c₀ = 253696` arm of `C⋆ = max(C⁽¹⁾, 2/c₀)` is a numeral; `C⁽¹⁾ = exp exp{2A/(𝔖C(α))}` is a double exponential (inner exponent 10 already gives ≈ e^22026 against 2.5×10⁵), so the paper's numeral is the **reality floor** and not any engine's operating threshold — and **no statement depends on the gap**, because `fulcrum_dichotomy` (`Dichotomy.lean:102`) is stated `{C : ℝ} (hC : 0 < C)` and consumes `hEngine` at that same `C`. Every clause grounded before writing (`fulcrum_audit_source.md:33-36`, `pass3_t4.md:79-92`, `CZeroNumeral.lean:411/:425`, `Basic.lean:93`). Voice laws held (no "honest"/"load-bearing"; both strong adjectives paid by numbers).
+**WHAT WAS APPLIED INSTEAD (the dossier's own G16, the only trim-genre item; 793 → 820 ln).** (1) **THE ONE CUT** — `\bibitem{companion}` ("J. Hickey, *The Salt method*, in preparation") deleted: Pi's IFC bars not-yet-submitted work from the reference list, and it was **uncited** (mechanically confirmed); the prose mention at `main.tex:703-705` survives, which is exactly Pi's prescribed handling. (2) **REORDER** — the 9 remaining `\bibitem`s alphabetized by first-author surname per Pi (keys unchanged, every `\cite` still resolves, `amsart` renumbers). (3) **THE C⋆ NOTE** — a new `remark` in §4 after the existing one, FULCRUM-ROAD's flagged item (`fleet-meeting-0803-brief.md:50`): only the `2/c₀ = 253696` arm of `C⋆ = max(C⁽¹⁾, 2/c₀)` is a numeral; `C⁽¹⁾ = exp exp{2A/(𝔖C(α))}` is a double exponential (inner exponent 10 already gives ≈ e^22026 against 2.5×10⁵), so the paper's numeral is the **reality floor** and not any engine's operating threshold — and **no statement depends on the gap**, because `fulcrum_dichotomy` (`Dichotomy.lean:102`) is stated `{C : ℝ} (hC : 0 < C)` and consumes `hEngine` at that same `C`. Every clause grounded before writing (`fulcrum_audit_source.md:33-36`, `pass3_t4.md:79-92`, `CZeroNumeral.lean:74/:88`, `Basic.lean:93`). Voice laws held (no "honest"/"load-bearing"; both strong adjectives paid by numbers).
 
 **VERIFICATION (no LaTeX toolchain on this machine — by script and inspection).** LaTeX balance **CLEAN**: environments nest and close; 404 unescaped `$` = 202 pairs with no pair spanning a blank line; `\[`/`\]` 14/14; brace depth returns to 0; **no dangling `\ref`, no dangling `\cite`**. `\leanname` inventory: **32/32 declaration names verified in the tree** by declaration-keyword regex — not a spot check (e.g. `dh_repulsion_ordered` `SW/TBalR8.lean:2555`; `fulcrum_dichotomy` `Fulcrum/Dichotomy.lean:102`; `hb_l2c_master_unconditional` `HB/L2cMasterUncond.lean:85`; `sufficient_true_not_parityInv` `Parity/Z.lean:681`; `log_chowla_two_door_only` `Entropy/Chowla/SpineFinal.lean:950`). The paper's two count-claims re-verified exact (59 sign-function decls; 10 census decls). **The λ(n)λ(n+1) shift-display fix CONFIRMED AT THE BYTES** — `main.tex:635` against `logChowla2Fails` (`ChowlaFailure.lean:59`, shift +1); the von Mangoldt twin sums at `:398-399` correctly stay `n+2`. `\thanks` (`:32-34`) and Acknowledgments (`:745-758`) **intact and byte-unchanged**, all five components present.
 
@@ -20690,7 +20690,7 @@ obligation the repulsion ceiling discharges that `efZfrCeil` cannot. (It cannot 
 1. **THE DOSSIER'S S1/S2 EDIT LISTS OMIT THE ENTIRE TWIN.** §2.4 says `hc_t1` is "consumed at
    EXACTLY ONE site". FALSE: there is a second, identical site at **`TBalR8.lean:1457-1460`**,
    inside `dh_repulsion_inst` (`:1373`), the body of the **LANDED `dh_repulsion_ordered`**
-   (`:1752`) — consumed at `TauExt.lean:353`, audited in `Salt/SW/All.lean:339`. Four of the five
+   (`:1752`) — consumed at `TauExt.lean:353`, audited in `Salt/SW/All.lean:344`. Four of the five
    row caps are SHARED verbatim by both assemblies (`row_rho_main_cap`, `row_A_cap`, `row_1x_cap`,
    `row_Eβ_cap`); only the Eρ row is forked. There are **two** `c`-min towers, an **11-fold** at
    `TBalR8:2603-2660` and a **10-fold** at `TBalTall:1395-1446`, and TBalR8's KEβ/KEρ arms carry a
@@ -21008,7 +21008,7 @@ odd_cofactors`, `GcdBranch.lean:355`) whose numeric collapse is gated elsewhere.
 congruence-restricted completion `Σ_{n∈I₀, q∣n−b} e(−sn/k) ≪ Min(E, ‖sq/k‖^{−1})` (`hb1983-notes:
 776`) — is recorded as "nothing serving" in both `n6-scout-dossier-0805.md:410-413` and D5. That
 looks too pessimistic: `Salt.MR.geom_phase_bound` (`Salt/MR/MinorArcVaughan.lean:298`, landed AND
-audited at `Salt/MR/All.lean:1732`) is Montgomery p.40 eq.(2) with the `‖0‖` case carried honestly
+audited at `Salt/MR/All.lean:1735`) is Montgomery p.40 eq.(2) with the `‖0‖` case carried honestly
 by `minTerm` (`:271`), and `dist₁` (`Salt/LS/Dist.lean:34`) is literally HB §7's `‖·‖`. The
 restricted sum reindexes as `n = b + qm` ⟹ `e(−sb/k)·Σ_m e((−sq/k)·m)`, i.e. **exactly
 `geom_phase_bound` at `θ = −sq/k`**. Also landed: the exact sawtooth Fourier series
@@ -21361,7 +21361,7 @@ else, no statement outside these two towers.
   gives `log y ≤ y/e`; then `Real.log_rpow` + `le_div_iff₀`; `Real.exp_one_gt_d9` turns `600/e`
   into the numeral `221`, so `logz_factor_le`'s constant is `3 + 24 + 221 = 248`, **was `627`**.
   Propagated through `logz_factor_pow9_le` (`248^9`) into `row_Eβ_cap`, `row_Eρ_cap`,
-  `row_Eρ_cap_tall`, and both `KEβ`/`KEρ`. Roll-call row added at `Salt/SW/All.lean:331`.
+  `row_Eρ_cap_tall`, and both `KEβ`/`KEρ`. Roll-call row added at `Salt/SW/All.lean:336`.
 - **S6 — `C2Rho_le_tall` `636 → 570`** (`TBalTall:93`). Its own `hfold2` always proved
   `102 + 108 + 162 + 198 = 570`; the `636` was slack the assembly never read.
   `hfold2`/`hfold2r`/`hfinaleq` are numeral-agnostic, so the retirement cost **zero** proof steps.
@@ -21887,7 +21887,7 @@ TS-0 predicted `680` at ~63 sites and `(14 : ℝ)` at ~101. Measured (lines, `gr
 3. The corpus's **190** warnings are unchanged and **none** is in `Salt/SW/TBalR8.lean`,
    `Salt/SW/TBalTall.lean` or `Salt/SW/All.lean` (grepped by filename on the full build log).
 4. `#print axioms` on all **nine** touched/delivered declarations = `[propext, Classical.choice,
-   Quot.sound]`, via `saltbuild.sh ScratchTS3P.lean` (**not committed**); `Salt/SW/All.lean:152`'s
+   Quot.sound]`, via `saltbuild.sh ScratchTS3P.lean` (**not committed**); `Salt/SW/All.lean:155`'s
    roll-call independently reports `✓ … [3 axioms]` for every one in the full build. (The two
    per-instance bodies are `private`, so they are audited transitively through the contracts.)
 5. **Neither arm table moved by one digit.** `TBalR8:2588`/`TBalTall:1379` still read
@@ -23104,7 +23104,7 @@ drafted. Rung 1a's law binds every row in this sweep: **the rider count LEADS.**
 
 **THE SENTENCE OF RECORD**, now the `RESULTS.md` §8 row for
 `Salt.MR.logChowla2_ineffective_v7` (`Salt/MR/V7E.lean:76`, landed `8548842`, ledger
-`Salt/MR/All.lean:7901`):
+`Salt/MR/All.lean:7904`):
 
 > A machine-checked, witnessed-scale instance of the logarithmically averaged two-point
 > Chowla bound, carrying **three named inner riders** (`e^{-100} ≤ Ks`; the caller-side
@@ -23143,8 +23143,8 @@ sitting**. Two rows added to `RESULTS.md` §8, both dated by pickaxe rather than
 ceremony that followed them:
 
 ```
-logChowla2_ineffective_v6_T0arm   Salt/MR/V7C.lean:179    2026-08-14  8b0bd31  ledger MR/All.lean:7973
-logChowla2_ineffective_v6_csarm   Salt/MR/V7B.lean:886   2026-08-14  8b03281  ledger MR/All.lean:8008
+logChowla2_ineffective_v6_T0arm   Salt/MR/V7C.lean:179    2026-08-14  8b0bd31  ledger MR/All.lean:7976
+logChowla2_ineffective_v6_csarm   Salt/MR/V7B.lean:886   2026-08-14  8b03281  ledger MR/All.lean:8011
 ```
 
 **FOUR NAMED INNER RIDERS EACH, outer hypotheses none.** `_csarm` (V7-B): the
@@ -23587,7 +23587,7 @@ and no statement was authored.**
   name grep for *A2*        finds only the S8 ladder (thm_a2', a2Level1, a2RowsSum, thm_a2_spine)
                             and ThmA2Open.lean — ⚠️ A DIFFERENT A2, the corpus's own S8 node
   A.2's distinctive term    (log h)^{1/3}/P₁^{1/6−η} appears only inside A.3's OWN statement
-                            (`MRTPropA3.lean:2725`, `:12`), never as an A.2 def
+                            (`MRTPropA3.lean:2643`, `:12`), never as an A.2 def
   the η binder              only in A.3's def (`:96`) — A.1 has none, and no third def carries it
   CONTROL                   `MRTThmA1` (`MRTThmA1.lean:120`) and `MRTPropA3` (`:92`) both resolve,
                             so the probe can find a stated spine node when one exists
@@ -23625,7 +23625,7 @@ E-5c condition stands."*  **Both conditions fire on A4ii and A5, and they fire t
 
 ### ⛔ ① THE MACHINERY IS ABSENT — A4ii's OPEN HALF NEEDS TWO THINGS THE CORPUS LACKS
 A4ii's hypothesis is a disjunction and **its first branch is already PROVED**: `mrtA4ii_high_M` and
-`mrtA4ii_high_M_target` (`MRTPropA3.lean:522`, `:536`) discharge `M ≥ ⅛loglog X` from the landed
+`mrtA4ii_high_M_target` (`MRTPropA3.lean:524`, `:543`) discharge `M ≥ ⅛loglog X` from the landed
 part (i).  The open half is `M < ⅛loglog X` **and** `|t−t₁| > (log X)^{1/16}/2`, and MRT prove it in
 two sub-cases (`mrt_extract.md:228-232`, source p.23, eq A.5/A.6):
 ```
@@ -23702,7 +23702,7 @@ FORM, AND IN ALL THREE CASES THE STATEMENT TYPECHECKS ANYWAY.***
 ⚖️ *Zero proof attempts spent on any of the three blocked lemmas — all priced by reading.*
 
 ### ⛔⛔⛔ CORRECTION 03:1x — **I FILED A4ii AS "CONSTANT-BLOCKED". IT IS WORSE: `MRTLemmaA4ii` IS REFUTED IN THE KERNEL.**
-`not_mrtLemmaA4ii : ¬ MRTLemmaA4ii` (`MRTPropA3.lean:1480`) — **a landed theorem**, witness `f ≡ 1`
+`not_mrtLemmaA4ii : ¬ MRTLemmaA4ii` (`MRTPropA3.lean:1482`) — **a landed theorem**, witness `f ≡ 1`
 with `t₁ = (log X)^{1/16}/2 + 1`, where `mrtM f X = 0` is attained at `s = 0` while
 `pretDistSq f (costwist t₁) X > 0`, **so that `t₁` is not a minimiser and `t₁` floats free.**
 The live object is **`MRTLemmaA4iiFixed`** (`:…`), which pins `t₁`:
@@ -24225,9 +24225,9 @@ that summand may have a different supplier, and **this seat has not censused its
 Stated so the design tier checks exactly one thing: **which term supplies the `1/50`.**
 
 ### ⚖️ AND THE HELM'S THREE ITEMS, MEASURED AT THE OBJECTS RATHER THAN QUOTED FROM MY BANK
-① `¬MRTLemmaA7` + `MRTLemmaA7Fixed` — ✅ **LANDED**: `not_mrtLemmaA7Statement` (`MRTPropA3:4064`,
-audited `Salt/MR/All.lean:8690`), `MRTLemmaA7Fixed`/`…Statement` (`:4142`/`:4152`).
-② A5 at `θ = 3/4` — ✅ **LANDED**: five constants `MRTPropA3:4193–4224`, audited `All.lean:8566–8570`.
+① `¬MRTLemmaA7` + `MRTLemmaA7Fixed` — ✅ **LANDED**: `not_mrtLemmaA7Statement` (`MRTPropA3:3931`,
+audited `Salt/MR/All.lean:8689`), `MRTLemmaA7Fixed`/`…Statement` (`Salt/MR/MRTPropA3.lean:3886`/`:3896`).
+② A5 at `θ = 3/4` — ✅ **LANDED**: five constants `MRTPropA3:4060–4091`, audited `Salt/MR/All.lean:8566–8570`.
 ③ W1-E3 port track — ✅ **WAVE B COMPLETE 08/25** (`45da8f7f`, five nodes, one attempt each). Its
 named residue is `GAP α`, `GAP A.1`, `GAP X`, the `6·MS H ≤ c` pricing line and `M4RowMeanSq_L` —
 **all class D or design-tier by the queue's own rows**, none at executor tier.
@@ -24500,7 +24500,7 @@ lands beside it. The def is not improvised; the conditional is flagged here for 
 ### 📥 09-01 — `zeta_neg_re_logDeriv_ge` is a STANDALONE DEPOSIT: true, kernel-clean, consumed by nothing
 DESK row AX, the PR #5/#6 review's second finding, recorded rather than wired — and the choice is
 the finding, not a shrug. `Salt.MR.zeta_neg_re_logDeriv_ge` (`ZetaNegLogDerivLower.lean:53`) is
-landed and audited (`Salt/MR/All.lean:8641`, `[3 axioms]`); its ONLY appearances in the corpus are
+landed and audited (`Salt/MR/All.lean:8640`, `[3 axioms]`); its ONLY appearances in the corpus are
 its own declaration and that registry row — **zero consumers, zero docs mentions** (three search
 shapes, re-run at the bytes 09-01: the fully-qualified name, the `logDeriv_ge` substring, and
 `ZetaNegLogDerivLower` as an import). ⚠️ **The import shape is not silent and the count matters:**

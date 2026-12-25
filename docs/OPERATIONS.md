@@ -51,14 +51,17 @@ triples habit, never by pre-approval), Zeno / give-up-loudly, and —
 load-bearing — **never silently alter a frozen statement or merge to
 main without JYH**. The maestro rules house-tier inline and surfaces
 only genuinely JYH-tier calls: merge-to-main, a blueprint statement
-change, anything public or irreversible.
+change, anything public or irreversible. *(Note, 2026-12-22: since the
+end of August 2026 a merge to main no longer waits for JYH each time;
+agents merge pull requests under standing orders.)*
 
 ## The four properties this document guarantees
 
 **P1 — WHERE WE ARE is always in the repo, never in a head.** The
 state lives in: `docs/exploration/pilot.md` (the ledger — every
 landing, every catch, appended same-hour), `git log` (the pulse),
-`docs/exploration/roadmap.md` (the roads), the freeze docs (the
+`docs/QUEUE.md` (the live routing; `docs/exploration/roadmap.md`
+holds the roads as they stood in July 2026), the freeze docs (the
 law), `docs/blueprints/flags.md` (the catch authority). Sessions
 are disposable; the repo is not. This survived, today alone: one
 context compaction, three account switches, one quota clip, one
@@ -67,7 +70,7 @@ ToS outage.
 **P2 — WHAT'S NEXT is deterministic.** Every queued item has a
 class, a route, a gate, and usually a banked brief (the freezes'
 executor notes). The conductor never invents work; it dispatches
-the next ungated item from the roadmap's roads.
+the next ungated item of `docs/QUEUE.md`.
 
 **P3 — THE FORGE IS HOT, verifiably.** The conductor's boot ritual
 (below) runs every session; JYH's independent 60-second check runs
@@ -107,7 +110,7 @@ triggers are enumerated and each has a tape-proven precedent:
 
 ## The conductor's boot ritual (every session, first acts)
 1. Read MEMORY.md → project_gold_window → this file → the pilot
-   tail (~100 lines) → the roadmap.
+   tail (~100 lines) → `docs/QUEUE.md`.
 2. Check in-flight work: any dispatched-but-unlanded item in the
    pilot tail = investigate (orphans are visible because DISPATCH
    is ledgered, not just landings).

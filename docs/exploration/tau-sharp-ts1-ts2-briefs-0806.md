@@ -66,7 +66,7 @@ The dossier's edit lists name only the TALL assembly. **They are wrong.** Two pa
 assemblies; four of five row caps SHARED verbatim (`row_rho_main_cap`, `row_A_cap`, `row_1x_cap`,
 `row_Eβ_cap`); only Eρ is forked.
 - `dh_repulsion_inst` (`TBalR8:2148`) → **LANDED `dh_repulsion_ordered` (`:2555`)**, **11-fold**
-  `c`-min at `TBalR8:2603-2660`. Consumed at `TauExt.lean:353`, audited in `Salt/SW/All.lean:313`.
+  `c`-min at `TBalR8:2603-2660`. Consumed at `TauExt.lean:353`, audited in `Salt/SW/All.lean:318`.
 - `dh_repulsion_inst_tall` (`TBalTall:486`) → `dh_repulsion_tall` (`:1348`), **10-fold** `c`-min
   at `TBalTall:1395-1446`.
 

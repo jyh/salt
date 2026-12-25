@@ -736,9 +736,21 @@ def parse_ledger(raw: str):
 
 
 # ---------------------------------------------------------------- the build
-def git(*args):
+class Unread(RuntimeError):
+    """Git failed, or listed no Lean file: nothing was read, and a page made of it would be a nearly empty one."""
+
+
+# what makes git read another repository than REPO, whatever `-C` says; git hands these to every hook. (GIT_CONFIG_* stays.)
+ELSEWHERE = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY", "GIT_PREFIX")
+
+
+def git(*args, ok=(0,)):
+    """Git's output, or Unread when its exit code is not in `ok` (`git grep` answers 1 for "no line")."""
     # core.abbrev=8: `%h` has one length in every clone; git's own choice grows with the object count
-    return subprocess.run(["git", "-c", "core.abbrev=8", "-C", REPO] + list(args), capture_output=True, text=True).stdout.strip()
+    r = subprocess.run(["git", "-c", "core.abbrev=8", "-C", REPO] + list(args), capture_output=True, text=True,
+                       env={k: v for k, v in os.environ.items() if k not in ELSEWHERE})
+    if r.returncode not in ok: raise Unread("git %s: rc %d: %s" % (args[0], r.returncode, r.stderr.strip()[:200]))
+    return r.stdout.strip()
 
 
 # ---------------------------------------------------------------- FREE-CONSTANT MARK (DATA -- A CHOICE, O114)
@@ -1148,6 +1160,7 @@ def load_repo():
             b = f.read()
         h.update(p.encode() + b"\0" + b)
         files[p] = b.decode("utf-8", "replace")
+    if not files: raise Unread("git ls-files: no .lean file under Salt/ is tracked in %s" % REPO)
     ledgers = sorted(p for p in paths if re.search(r"(^|/)All\.lean$", p))
     return files, ledgers, h.hexdigest()[:16]
 
@@ -1687,7 +1700,11 @@ def self_test() -> int:
     herrs = ["heads(%s) = %s, want %s" % (t, heads(t), w) for t, w in HEADS_ARM if heads(t) != w]
     print("head arm: %s" % ("ok (%d types)" % len(HEADS_ARM) if not herrs else "FAIL (%s)" % "; ".join(herrs)))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
-    return 0 if killed == len(MUTANTS) and not oerrs and twin_ok and untwin_ok and utwin_ok and main_ok \
+    unread_ok, why = main_refuses_unread(main, sys.modules[__name__], "results_catalogue")
+    print("main arm (unknown argument, --help, git failing, nothing listed, control): %s" % ("ok" if unread_ok else "FAIL (%s)" % why))
+    here_ok, why = git_reads_this_repository()
+    print("git arm (GIT_DIR names no repository): %s" % ("ok" if here_ok else "FAIL (%s)" % why))
+    return 0 if killed == len(MUTANTS) and not oerrs and unread_ok and here_ok and twin_ok and untwin_ok and utwin_ok and main_ok \
         and sha_ok and not flow_errs and stale_ok and ride_ok and not herrs else 1
 
 
@@ -1741,12 +1758,9 @@ def main_refuses_stale_premise():
     """This generator's OWN `main(["--check"])` on the fixture with one listed statement moved: (ok, why). rc 2, and the
     refusal names the list and the key. The loaders are stubbed as in main_refuses_twin, and restored."""
     global load_repo, load_free_baseline, load_premises, load_rider_baseline
-    fx = dict(FIXTURE)
-    fx["Salt/Fx/Main.lean"] = fx["Salt/Fx/Main.lean"].replace("x ≤ 7", "x ≤ 8")
-    base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); prem, _pbad = premise_rows(fx.pop(PREMISES)); del fx[fr.BASELINE]
     saved = load_repo, load_free_baseline, load_premises, load_rider_baseline
-    load_repo = lambda: (dict(fx), sorted(q for q in fx if q.endswith("All.lean")), "fixture")
-    load_free_baseline, load_premises, load_rider_baseline = (lambda *a, **k: base), (lambda *a, **k: prem), (lambda *a, **k: {})
+    load_repo, load_free_baseline, load_premises, load_rider_baseline = fixture_loaders(
+        lambda fx: fx.update({"Salt/Fx/Main.lean": fx["Salt/Fx/Main.lean"].replace("x ≤ 7", "x ≤ 8")}))
     err = io.StringIO()
     try:
         with contextlib.redirect_stderr(err): code = main(["--check"])
@@ -1760,6 +1774,100 @@ def main_refuses_stale_premise():
     return True, ""
 
 
+def fixture_loaders(edit=lambda fx: None):
+    """The four loaders of `generate`, over the fixture (`edit` changes it first)."""
+    fx = dict(FIXTURE); edit(fx)
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); prem, _pbad = premise_rows(fx.pop(PREMISES)); del fx[fr.BASELINE]
+    return (lambda: (dict(fx), sorted(q for q in fx if q.endswith("All.lean")), "fixture"), lambda *a, **k: base, lambda *a, **k: prem, lambda *a, **k: {})
+
+
+def main_refuses_unread(main_fn, mod, who: str, names=("PAGE",)):
+    """The generator's OWN `main`, writing to a scratch directory: (ok, why). An unknown argument is rc 2 and `--help` rc 0, git
+    failing (REPO is no repository) and git listing no Lean file are rc 2, each says why, and none of the four writes a page.
+    The fifth case is the control: a call that is not refused does write (to the scratch), so the arm can see a write.
+    NOT SEEN: a page that is not in `names`; the control would write it into the tree."""
+    global REPO, git, load_repo, load_free_baseline, load_premises, load_rider_baseline
+    saved, real = (REPO, git), {n: getattr(mod, n) for n in names}
+    wrong = []
+    # one file is enough to see a write; the headlines need the files of their names, and this generator, whose premise list
+    # names its statements, gets the fixture
+    one = None if who in ("results_catalogue", "headline_theorems") else "Salt/Brun/N6.lean"
+    loaders = load_repo, load_free_baseline, load_premises, load_rider_baseline
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            for n in names: setattr(mod, n, os.path.join(d, n + ".out"))      # an absolute path: os.path.join(REPO, it) is the path
+            for label, argv, repo, listing, want, needle in (
+                    ("an unknown argument", ["--chek"], saved[0], None, 2, "--chek"),
+                    ("--help", ["--help"], saved[0], None, 0, "--check"),
+                    ("git fails", [], d, None, 2, "rc 128"),
+                    ("git lists no Lean file", [], saved[0], "", 2, "no .lean file"),
+                    ("control", [], saved[0], one, 0, "wrote ")):
+                if listing == "" and who == "headline_theorems": continue     # it lists no files: its names are its own
+                REPO, git = repo, saved[1] if listing is None else (lambda *a, **k: listing)
+                if label == "control" and who == "results_catalogue": load_repo, load_free_baseline, load_premises, load_rider_baseline = fixture_loaders()
+                said = io.StringIO()
+                try:
+                    with contextlib.redirect_stderr(said), contextlib.redirect_stdout(said): code = main_fn(argv)
+                except SystemExit as e:
+                    code = "sys.exit(%s)" % e.code
+                except Exception as e:
+                    code = "%s left main" % type(e).__name__
+                wrote = [n for n in names if os.path.exists(os.path.join(d, n + ".out"))]
+                if code != want or needle not in said.getvalue() or bool(wrote) != (label == "control"):
+                    wrong.append("%s: rc %s, want %s; wrote %s; it said %r" % (label, code, want, wrote, said.getvalue()[-90:]))
+                for n in wrote: os.remove(os.path.join(d, n + ".out"))
+        finally:
+            REPO, git = saved
+            load_repo, load_free_baseline, load_premises, load_rider_baseline = loaders
+            for n in names: setattr(mod, n, real[n])
+    return not wrong, " | ".join(wrong)
+
+
+def git_reads_this_repository():
+    """(ok, why): a caller's GIT_DIR (git hands one to every hook) does not turn `git` to another repository."""
+    was, os.environ["GIT_DIR"] = os.environ.get("GIT_DIR"), os.path.join(tempfile.gettempdir(), "no-such-repository")
+    try:
+        n = len(git("ls-files", "--", "scripts").split("\n"))
+    except Exception as e:
+        return False, "%s: %s" % (type(e).__name__, e)
+    finally:
+        os.environ.pop("GIT_DIR") if was is None else os.environ.__setitem__("GIT_DIR", was)
+    return n > 10, "%d files listed under scripts/" % n
+
+
+FLAGS = {"--self-test": 0, "--check": 0, "--stdout": 0}     # what a page generator takes -> how many words follow it
+
+
+def refuse_args(who: str, argv, doc, takes=FLAGS, along={}):
+    """None when every argument is known, else the exit code: 0 after --help, 2 for a word that `who` does not take. Asked before
+    anything is read: such a word was dropped, and the page was written (`--chek`, and `--help` too). Every flag is a mode of its own
+    and stands alone, but for those in `along`, which go with the flag named there: of two modes one was dropped."""
+    if "--help" in argv or "-h" in argv:
+        print((doc or "").strip()); return 0
+    i = 0
+    while i < len(argv):
+        n = takes.get(argv[i], -1)
+        rest = argv[i + 1:i + 1 + max(n, 0)]
+        if n < 0 or len(rest) < n or any(w.startswith("--") for w in rest):
+            print("%s: %s: %s — nothing is read or written; --help says what it takes"
+                  % (who, argv[i], "unknown argument" if n < 0 else "%d word(s) must follow" % n), file=sys.stderr)
+            return 2
+        i += 1 + n
+    seen = [a for a in argv if a in takes]
+    modes = [a for a in seen if a not in along]
+    lost = [a for a in seen if a in along and along[a] not in seen]
+    if len(modes) > 1 or lost:
+        print("%s: %s — nothing is read or written" % (who, "one of %s at a time" % ", ".join(modes) if len(modes) > 1
+                                                       else "%s goes with %s only" % (lost[0], along[lost[0]])), file=sys.stderr)
+        return 2
+    return None
+
+
+def refuse_unread(who: str, e) -> int:
+    print("%s: %s — the page is not generated: nothing was read" % (who, e), file=sys.stderr)
+    return 2
+
+
 def refuse_ambiguous(who: str, e) -> int:
     print("%s: %s: a line of a marked class names more than one declaration (%s) — the page is not generated: "
           "the key `path::name` cannot tell them apart" % (who, e.source, e), file=sys.stderr)
@@ -1767,11 +1875,15 @@ def refuse_ambiguous(who: str, e) -> int:
 
 
 def main(argv):
+    stop = refuse_args("results_catalogue", argv, __doc__)
+    if stop is not None: return stop
     if "--self-test" in argv: return self_test()
     try:
         page, rows, rc = generate()
     except AmbiguousBaselineKey as e:
         return refuse_ambiguous("results_catalogue", e)
+    except Unread as e:
+        return refuse_unread("results_catalogue", e)
     except StalePremiseLine as e:
         print("results_catalogue: %s: %s — the page is not generated: read the statement again, then re-key the line or "
               "delete it" % (PREMISES, e), file=sys.stderr)

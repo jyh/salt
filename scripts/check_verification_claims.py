@@ -78,8 +78,11 @@ Usage:  check_verification_claims.py [--root DIR] [--verbose]
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -246,12 +249,15 @@ def md_blocks(text):
 
     for i, line in enumerate(lines, 1):
         s = line.strip()
+        # GitHub's rule: a fence closes on a run of its own character at least as long, with nothing behind it; and a line
+        # that opens with ```x``` is a code span, not a fence (it hid every later claim of the file).
+        m = re.match(r"(`{3,}|~{3,})(.*)$", s)
         if fence:
-            if s.startswith(fence):
+            if m and m[1].startswith(fence) and not m[2].strip():
                 fence = None
             continue
-        if s.startswith("```") or s.startswith("~~~"):
-            flush(); fence = s[:3]; continue
+        if m and not (m[1][0] == "`" and "`" in m[2]):
+            flush(); fence = m[1]; continue
         if not s:
             flush(); continue
         if s.startswith("#"):
@@ -437,6 +443,20 @@ def limits_lines(stats, waivers, fences):
     ]
 
 
+def tree_root(given, who):
+    """The tree to read: `given`, or the top of the work tree that we stand in; None is a refusal. Started inside a folder without --root
+    this gate read that folder only and said OK (math-gemini, 2026-12-24)."""
+    if given is not None:
+        return given
+    r = subprocess.run(["git", "rev-parse", "--show-prefix"], capture_output=True, text=True)
+    folder = r.stdout.strip()
+    if r.returncode or folder:
+        print(f"{who}: FAIL: " + (f"started inside {folder}, it would read that folder only" if folder else "this is no git work tree")
+              + ". Start it at the top of the tree, or give --root.")
+        return None
+    return "."
+
+
 def main(argv=None):
     # A verdict that prints prose from the tree must not depend on the console's codec: on Windows a
     # redirected stdout is cp1252, an em-dash there exits 0 with a mangled line and a character outside
@@ -445,13 +465,16 @@ def main(argv=None):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="a public verification claim names its check")
-    ap.add_argument("--root", default=".")
+    ap.add_argument("--root", default=None, help="the tree to read (the work tree that we stand at the top of)")
     ap.add_argument("--verbose", action="store_true")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
     if a.self_test:
         return self_test()
-    findings, waivers, stats, fences = scan(a.root)
+    root = tree_root(a.root, "check_verification_claims")
+    if root is None:
+        return 2
+    findings, waivers, stats, fences = scan(root)
     for rel, line, cls, msg in findings:
         print(f"{rel}:{line}: {cls}: {msg}")
     if a.verbose:
@@ -634,6 +657,10 @@ def _self_test(scratch):
            {"README.md": "An unverified agent wrote it.\n"}, [])
     expect("a fenced code block is not prose",
            {"README.md": "Build it.\n\n```\nverified\n```\n"}, [])
+    expect("a line that opens with a code span of three backticks opens no fence: the claim after it is read",
+           {"README.md": "```x``` is a name.\n\nIt is verified.\n"}, ["UNCITED"])
+    expect("a fence of four backticks is not closed by three: the claim after it is read",
+           {"README.md": "````\n```\nx\n````\n\nIt is verified.\n"}, ["UNCITED"])
     expect("an inline code span is quoted output, not prose (`a1 proven 9/15`)",
            {"README.md": "THE READ: `a1 proven 9/15` at the gate.\n"}, [])
     expect("an HTML comment is not prose",
@@ -740,6 +767,24 @@ def _self_test(scratch):
     f, w, st, fe = scan(d)
     if f or st["files"] != 0:
         fails.append(f"empty population: want 0 files 0 findings, got {st['files']} / {len(f)}")
+    # started inside a folder, or where no work tree is, the gate does not speak for the tree (it read that folder and said OK)
+    place, was = tempfile.mkdtemp(), os.getcwd()
+    try:
+        os.makedirs(os.path.join(place, "top", "sub")); os.makedirs(os.path.join(place, "none"))
+        subprocess.run(["git", "-C", os.path.join(place, "top"), "init", "-q"], check=True)
+        got = []
+        for where, argv in (("top/sub", []), ("none", []), ("top/sub", ["--root", os.path.join(place, "top")]), ("top", [])):
+            os.chdir(os.path.join(place, where))
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    got.append(main(argv))
+            except SystemExit as e:
+                got.append(f"left by exit: {str(e)[:40]}")
+    finally:
+        os.chdir(was)
+        shutil.rmtree(place, ignore_errors=True)
+    if got != [2, 2, 0, 0]:
+        fails.append(f"--root: in a folder, outside a work tree, with --root, at the top: rc {got}, want [2, 2, 0, 0]")
     for m in fails:
         print("SELF-TEST FAIL:", m)
     print(f"check_verification_claims --self-test: {arms - len(fails)}/{arms} arms "
