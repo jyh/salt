@@ -143,9 +143,10 @@ of the allowed file set.)
   (uses `leanprover/lean-action`, then runs the blueprint lint) already builds
   on every push/PR. The new `ci.yml` is the requested hand-rolled,
   explicit-step equivalent. Running both on `main` double-builds. Consolidate —
-  see decision list. (The other two existing workflows, `create-release.yml`
-  and `update.yml`, are the standard mathlib template automations and are
-  orthogonal — leave them.)
+  see decision list. (Of the other two workflows of the mathlib template,
+  `update.yml` runs by hand only and is orthogonal: leave it.
+  `create-release.yml` was removed on 2026-12-24: a release of this repository
+  is made by a person, and that workflow made one by itself.)
 - **`claude.sh` runs `claude --dangerously-skip-permissions`.** Fine for the
   maintainer's unattended loop, but a first-time cloner should understand that
   flag before running it. A one-line comment in the script or README would help.
