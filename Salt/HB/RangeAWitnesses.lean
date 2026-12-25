@@ -22,8 +22,8 @@ proof never names the landed theorem, `dh_repulsion_tall`, or an L-function fact
 Its producer has the same shape. `exists_repulsion_ceiling_of_ne` (same file; the lemma the landed
 proof calls) states `∃ b c k : ℝ, 0 < b ∧ 0 < c ∧ 0 ≤ k ∧ ∀ T, … →
 0 ≤ log (1/(1 - β₀)) - log (1/c) - k · log (log (q (T + 2)) + 2) → …`, and the same witness makes
-that antecedent false at every `T` (`exists_repulsion_ceiling_of_ne_isFree`). Neither text gate
-reads this shape, an antecedent under a `∀` inside the `∃`, so the producer has no baseline line.
+that antecedent false at every `T` (`exists_repulsion_ceiling_of_ne_isFree`). The rider gate reads
+this shape, an antecedent under a `∀` inside the `∃`, as `later`; its list names both witnesses.
 
 What this does not say: the landed proofs are not wrong. No theorem consumes
 `psiDefect_norm_le_rangeA` (`Salt/HB/All.lean` names it in its roll-call only), and it is the only
