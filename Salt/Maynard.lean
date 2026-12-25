@@ -11,10 +11,10 @@ import Mathlib
 Statements for the Maynard track (`docs/blueprints/maynard.md`). Per repo
 policy `main` carries no `sorry`; this file states the targets as `def`s
 (`Prop`s) and the elementary counting facts (`N0.1`, `N0.2`) as theorems.
-The load-bearing hypothesis `EH` (`N0.3`, a Bombieri–Vinogradov-shaped
-level-of-distribution statement, unformalized in any current Lean
-library) and the conditional target `BoundedGapsFromEH` are stated here;
-they become unconditional theorems as later blueprint milestones land.
+The hypothesis `EH` (`N0.3`, a Bombieri–Vinogradov-shaped level-of-distribution
+statement) and the conditional target `BoundedGapsFromEH` are stated here. The target
+has landed since (`bounded_gaps_from_eh_complete`); `EH` stays a hypothesis: `Salt/BV`
+lands `HasLevel (1 / 2)`, whose range of moduli is shorter by a power of `log x`.
 -/
 
 open Filter Asymptotics
@@ -112,8 +112,8 @@ open Filter Asymptotics in
 /-- **N0.3**: **Level of distribution `θ`**: for every `A > 0`, the maximal
 discrepancy between `π(x;q,a)` and its expected value `π(x)/φ(q)`, summed
 over moduli `q ≤ x^θ` and maximized over reduced residues `a`, is
-`O(x / (log x)^A)`. A Bombieri–Vinogradov-shaped hypothesis, taken here as
-a HYPOTHESIS (unformalized in any current Lean library). -/
+`O(x / (log x)^A)`. A Bombieri–Vinogradov-shaped statement, taken here as
+a HYPOTHESIS (`Salt/BV` lands `HasLevel (1 / 2)`, not `EH (1 / 2)`). -/
 def EH (θ : ℝ) : Prop :=
   ∀ A : ℝ, 0 < A → ∃ C : ℝ, ∀ x : ℕ, 2 ≤ x →
     (∑ q ∈ Finset.Icc 1 ⌊(x : ℝ) ^ θ⌋₊, maxDiscrepancy x q)

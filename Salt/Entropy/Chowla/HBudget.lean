@@ -137,26 +137,6 @@ private theorem absX_le_one {x ω : ℕ} (hx : 2 ≤ x) (hω : 2 ≤ ω) :
     mul_le_mul_of_nonneg_left hbound (by positivity)
   rwa [inv_mul_cancel₀ hZpos.ne'] at hfin
 
-/-- **Crude window Mertens.**  `∑_{p∈𝒫_H} log p / p ≤ log(ε²H)·SP` since every window
-prime satisfies `p ≤ ε²H`, hence `log p ≤ log(ε²H)`. -/
-private theorem window_sum_log_div (eps : ℚ) (H : ℕ) :
-    ∑ p ∈ primeWindow eps H, Real.log p / (p : ℝ)
-      ≤ Real.log ((eps : ℝ) ^ 2 * (H : ℝ)) * ∑ p ∈ primeWindow eps H, (1 / (p : ℝ)) := by
-  rw [Finset.mul_sum]
-  apply Finset.sum_le_sum
-  intro p hp
-  have hp1 : 1 ≤ p := (prime_of_mem_primeWindow hp).one_lt.le
-  have hpR : (0 : ℝ) < (p : ℝ) := by exact_mod_cast (by omega : 0 < p)
-  have hple : (p : ℝ) ≤ (eps : ℝ) ^ 2 * (H : ℝ) := by
-    have hmem := mem_primeWindow.mp hp
-    have h3 : (p : ℚ) ≤ eps ^ 2 * (H : ℚ) :=
-      le_trans (by exact_mod_cast hmem.1) (Nat.floor_le (by positivity))
-    exact_mod_cast h3
-  have hlogp : Real.log p ≤ Real.log ((eps : ℝ) ^ 2 * (H : ℝ)) :=
-    Real.log_le_log hpR hple
-  rw [div_eq_mul_inv, one_div]
-  exact mul_le_mul_of_nonneg_right hlogp (inv_nonneg.mpr hpR.le)
-
 /-- **The `SP₂` bound.**  `∑_{p∈𝒫_H} 1/p² ≤ (2/(ε²H))·SP` from the window lower bound
 `ε²H/2 < p`, i.e. `1/p ≤ 2/(ε²H)`. -/
 private theorem window_sum_inv_sq (eps : ℚ) (H : ℕ) :

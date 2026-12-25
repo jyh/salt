@@ -88,7 +88,7 @@ The V9c law forbids letting `norm_num`/`positivity`/`ring` anywhere near
 ONCE on abstract reals, where the arithmetic side goal carries no door symbol at all. -/
 
 /-- `(x^a)^n = x^b` whenever `a·n = b` — the rpow-gate idiom, on an abstract base. -/
-private lemma rpow_pow_eq {x : ℝ} (hx : 0 ≤ x) {a b : ℝ} (n : ℕ) (h : a * (n : ℝ) = b) :
+lemma rpow_pow_eq {x : ℝ} (hx : 0 ≤ x) {a b : ℝ} (n : ℕ) (h : a * (n : ℝ) = b) :
     (x ^ a) ^ n = x ^ b := by
   rw [← Real.rpow_natCast (x ^ a) n, ← Real.rpow_mul hx, h]
 
@@ -202,7 +202,7 @@ lemma H1door_two {M : ℕ} (hM : 1 ≤ M) : 2 ≤ H1door M := by
   have hw3 : (((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 12)) ^ (3 : ℕ)
       = ((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ) ^ ((1 : ℝ) / 4) :=
     rpow_pow_eq hP0.le 3 (by norm_num)
-  -- the arithmetic side: `8 log Q₁ ≤ 2^{2L+23} ≤ 2^{K(M)}`
+  -- the arithmetic side: `8 log Q₁ ≤ 2^{2L+41} ≤ 2^{K(M)}`
   have hMAR : (8 : ℝ) * ((M : ℝ) * ((Adoor M : ℕ) : ℝ))
       ≤ (2 : ℝ) ^ (2 * Nat.log 2 M + 41) := by
     exact_mod_cast door_MA_bound M
@@ -468,7 +468,7 @@ So `H1door`, `calP_door_one_ge`, `calP_door_one_rpow_quarter`, `one_le_log_calQK
 `H1door_two`, `H1door_cube`, `H1door_pin`, `H1door_level1_identity`,
 `H1door_level1_certificate` and `level1_term_door_decays` **KEEP THEIR LANDED NAMES** under
 the lever and are used verbatim inside every `_gk` consumer.  What they get is the transport
-equality `H1door_gk_eq` (and `calP_door_one_gk`/`log_calQK_door_one_gk` upstream), not a twin.
+equality `H1door_gk_eq` (and `calP_gk_one_eq`/`calQK_gk_one_eq` upstream), not a twin.
 
 The ONE object that genuinely moves is the frame inhabitant, because `A_gate_logK` and
 `G_gateK` read level `Jb = 2`. -/

@@ -67,7 +67,7 @@ private lemma sumFTilde_le_B1 (k R : ℕ) (T : ℝ) (hR : 2 ≤ R) :
 /-- Pointwise: `yTensor(update u m a) ≤ fTilde(a) · ∏_{i≠m} fTilde(uᵢ)` — the
 `m`-coordinate contributes `fTilde(a)`, the `i≠m` coordinates `fTilde(uᵢ)`, and
 dropping the `𝒟` indicator only loses (nonnegative) mass. -/
-private lemma yTensor_update_le (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
+lemma yTensor_update_le (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
     (u : Fin k → ℕ) (am : ℕ) :
     yTensor k R T (Function.update u m am)
       ≤ fTilde k R T am * ∏ i ∈ Finset.univ.erase m, fTilde k R T (u i) := by
@@ -86,7 +86,7 @@ private lemma yTensor_update_le (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
       (Finset.prod_nonneg (fun i _ => fTilde_nonneg k R T _ hR))
 
 /-- The contraction `∑_{a<R} yTensor(update u m a)/φ(a)` is nonnegative. -/
-private lemma contraction_nonneg (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
+lemma contraction_nonneg (k R : ℕ) (T : ℝ) (m : Fin k) (hR : 2 ≤ R)
     (u : Fin k → ℕ) :
     0 ≤ ∑ am ∈ Finset.range R,
         yTensor k R T (Function.update u m am) / (Nat.totient am : ℝ) := by

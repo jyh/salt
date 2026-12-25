@@ -16,7 +16,7 @@ import Salt.HardyLittlewood.Sharp
 # The DH balance capstone (`T-BAL`) — the mollified main-term balance
 
 This module assembles WP2's analytic-core balance, closing the shifted-detector
-repulsion `dh_repulsion` (contract at `DHRepulsion.lean:278`). The design is the
+repulsion `dh_repulsion_ordered` (contract in `DHRepulsion.lean`). The design is the
 JYH-ratified "T-BAL FREEZE" (`docs/exploration/s3-hb3-design.md`), the survivor
 of a 3-angle adversarial panel with the refuters' repairs applied.
 
@@ -36,7 +36,7 @@ recorded in `docs/blueprints/flags.md` (node `T-BAL`).
 
 ## Honesty (HB-ENGINE, R4)
 
-NO twin claim. `dh_repulsion` is one input to WP2, itself gated behind R4
+NO twin claim. `dh_repulsion_ordered` is one input to WP2, itself gated behind R4
 (beyond-level-½ / Kloosterman — the documented death rung).
 -/
 
@@ -52,7 +52,7 @@ open Finset
 
 /-- **R6 — the ZFR harvest.** For a real primitive character `χ ≠ 1` mod `q` and a
 non-real zero `ρ` of `L(·,χ)` with `9/10 ≤ Re ρ < 1`, the landed
-`zero_free_region_all` (`c₀ = 1/126848`) harvests the balance's three geometric
+`zero_free_region_all` (whose proof takes `c₀ = 1/126848`) harvests the balance's three geometric
 facts at one constant `c₀`:
 * the width lower bound `c₀/log(q(|Im ρ|+2)) ≤ 1 − Re ρ` (the `x^{1−ρ.re}` damping's
   ZFR floor — poison for `‖1−ρ‖`);

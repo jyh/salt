@@ -24,18 +24,6 @@ is placed at `D = Nat.sqrt (z · min ⌈1/(1−β₀)⌉₊ z) ~ √(z/(1−β�
 Euler–Maclaurin error `~ D·z^{−β₀}` against the e-side+corner `~ M·z^{1−β₀}/((1−β₀)D)`.
 -/
 
-/-- `{e ∈ [1,N] : k·e ≤ N} = [1, N/k]` for `k > 0` (the inner hyperbola block). -/
-private lemma Icc_filter_mul_le' (k N : ℕ) (hk : 0 < k) :
-    (Finset.Icc 1 N).filter (fun x => k * x ≤ N) = Finset.Icc 1 (N / k) := by
-  ext x
-  simp only [Finset.mem_filter, Finset.mem_Icc]
-  constructor
-  · rintro ⟨⟨hx1, _⟩, hkx⟩
-    exact ⟨hx1, (Nat.le_div_iff_mul_le hk).mpr (by rwa [Nat.mul_comm] at hkx)⟩
-  · rintro ⟨hx1, hxd⟩
-    refine ⟨⟨hx1, le_trans hxd (Nat.div_le_self N k)⟩, ?_⟩
-    rw [Nat.mul_comm]; exact (Nat.le_div_iff_mul_le hk).mp hxd
-
 /-- **The asymmetric Dirichlet hyperbola.** For any `a b : ℕ → A` (`A` a commutative ring)
 and cuts `D, C` tiling `[1,N]²` (`D·C ≤ N < (D+1)(C+1)`, `D,C ≤ N`), the convolution sum
 splits into a `D`-short d-leg, a `C`-short e-leg, and the doubly-counted corner block.
@@ -103,7 +91,7 @@ theorem sum_divisors_eq_hyperbola_asymm {A : Type*} [CommRing A] (a b : ℕ → 
       intro d hd
       rw [Finset.mem_Icc] at hd
       simp only [hd.2, and_true]
-      rw [← Finset.sum_filter, Icc_filter_mul_le' d N hd.1, Finset.mul_sum]
+      rw [← Finset.sum_filter, Icc_filter_mul_le d N hd.1, Finset.mul_sum]
     · rw [Finset.mem_Icc] at hdN
       rw [Finset.mem_Icc] at hdr
       apply Finset.sum_eq_zero

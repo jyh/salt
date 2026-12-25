@@ -16,7 +16,7 @@ its length-`⌈t²⌉` Dirichlet tail up to an absolute `4`) with the mid-band w
 promoted here to a **prefix** form `vk_window_mid_prefix` for the Abel weighting) and the landed
 sub-Weyl trichotomy (`zeta_block_dispatch`) into the Vinogradov–Korobov strip growth
 `‖ζ(σ+it)‖ ≤ K·log t` on `σ ≥ 1 − vkTheta t`, then composes with the emission
-`zeta_zero_free_region_pow_of_growth` to produce **the first power zero-free region** (θ = 3/4).
+`zeta_zero_free_region_pow_of_growth` to produce **the power zero-free region** (θ = 3/4).
 
 ## Route
 
@@ -415,10 +415,10 @@ theorem zeta_growth_pow : ZetaGrowthPow := by
         ≤ 4050 * (1 + Real.log t) + 4 := hcombine
       _ ≤ 8104 * Real.log t := by linarith only [hlogt1]
 
-/-! ## THE COMPOSE — the first power zero-free region -/
+/-! ## THE COMPOSE — the power zero-free region -/
 
 /-- **THE POWER ZERO-FREE REGION.**  `zeta_zero_free_region_pow_of_growth` applied to the
-machine-checked strip growth `zeta_growth_pow`: an explicit `c > 0`, `T₀` with every ζ-zero `ρ`
+machine-checked strip growth `zeta_growth_pow`: some `c > 0` and `T₀` with every ζ-zero `ρ`
 of height `|Im ρ| ≥ T₀` obeying `Re ρ ≤ 1 − c/((log|Im ρ|)^{3/4}(log log|Im ρ|)³)` — the **power**
 shape `θ = 3/4 < 1`. -/
 theorem zeta_zero_free_region_pow :

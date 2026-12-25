@@ -29,7 +29,7 @@ seqDiscrepancy (g_d)`.  For a *fixed* `d`:
 * **`(d, q) > 1`** — every multiple of `d` shares the factor `gcd(d,q) > 1` with
   `q`, so it lies in no reduced residue class and is not coprime to `q`; both the
   residue sum and the coprime mean vanish, so `seqDiscrepancy (g_d) y q = 0`.
-* **`(d, q) = 1`** — reindex `n = d·m` (`single_div_residue_eq`): the residue
+* **`(d, q) = 1`** — reindex `n = d·m` (`single_div_residueSum`): the residue
   class `n ≡ a (q), d ∣ n` becomes `m` with `(d m) ≡ a (q)`, a single residue
   class `s(a)` mod `q` (the twisted map `s ↦ d s % q` is a bijection of
   `range q`, `twisted_fiber_card`).  The coprime mean is the average of the

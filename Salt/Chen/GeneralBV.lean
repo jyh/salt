@@ -46,7 +46,7 @@ pipeline, in the frozen shape the A₃ switch consumes:
    through named dyadic-glue hypotheses (the conductor descent + dyadic
    reassembly, deferred to C3b/C3c — see the flag below).
 
-## FLAG (Iron Rule 1, the weight mismatch) — recorded in `docs/blueprints/flags.md`
+## FLAG (Iron Rule 1, weight mismatch; `hLargeDisc` from two named sums: `bilinear_hLargeDisc`)
 
 `bilinear_LS_shell` carries the `(q/φq)` weight; the discrepancy's character
 reduction carries `(1/φd)`.  After the conductor fold these differ by a factor of
@@ -218,7 +218,7 @@ theorem norm_apDiscBilin_le {d : ℕ} [NeZero d] (α β : ℕ → ℂ) (X Y N₀
 
 /-- With the cutoff taken at `X·Y` the sharp-cutoff bilinear character sum is
 vacuously unrestricted and equals the split product `A(χ)·B(χ)`. -/
-private lemma bilin_cutoff_eq {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
+lemma bilin_cutoff_eq {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     (α β : ℕ → ℂ) (X Y : ℕ) :
     (∑ m ∈ Finset.Icc 1 X, ∑ n ∈ (Finset.Icc 1 Y).filter (fun n => m * n ≤ X * Y),
         α m * β n * χ ((m * n : ℕ) : ZMod q))
@@ -310,7 +310,7 @@ theorem bilinTwist_energy_le {X Y Q : ℕ} (hQ : 2 ≤ Q) (hY : 0 < Y) (α β : 
 /-! ## 3. The headline `general_BV_weak` -/
 
 /-- The crude twisted-sum bound `‖A(χ)‖ ≤ X` (from `‖α‖ ≤ 1`, `‖χ‖ ≤ 1`). -/
-private lemma bilinTwist_norm_le {d : ℕ} (α : ℕ → ℂ) (X : ℕ) (χ : DirichletCharacter ℂ d)
+lemma bilinTwist_norm_le {d : ℕ} (α : ℕ → ℂ) (X : ℕ) (χ : DirichletCharacter ℂ d)
     (hα : ∀ m, ‖α m‖ ≤ 1) : ‖bilinTwist α X d χ‖ ≤ (X : ℝ) := by
   unfold bilinTwist
   refine (norm_sum_le _ _).trans ?_

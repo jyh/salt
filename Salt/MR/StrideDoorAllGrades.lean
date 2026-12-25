@@ -1332,22 +1332,8 @@ theorem s13_socketBase_loglogA_LH_L {h : ℕ} (hh : 0 < h) {Lc : ℝ} (hL0 : 0 �
   exact ⟨le_trans hu2000 hmain,
     by have := s13_socketBase_loglogA_sharp_L hh hL0 hhL hfl hb hflL; linarith⟩
 
-/-- `s14_loglogX_ge_of_socket_LH_b9` at the charge (`s14_loglogX_ge_of_socket_LH_L`) —
-SUPPLIER-SWAP (`s13_socketBase_loglogA_sharp_L`, `s13_socketBase_loglogA_LH_L`).  BODY: the
-source's. -/
-theorem s14_loglogX_ge_of_socket_LH_L {h : ℕ} (hh : 0 < h) {Lc : ℝ} (hL0 : 0 ≤ Lc)
-    (hhL : Real.log (h : ℝ) ≤ Lc) {R : ChowlaRegime} {M H L q j A s : ℕ}
-    (hfl : loglogFloor50 ≤ R.Hlo) (hb : SocketBaseLH h R M H L q j A s)
-    (hflL : (50 : ℝ) + Lc ≤ Real.log (Real.log (R.Hlo : ℝ))) :
-    Real.log (H : ℝ) / 2 ≤ Real.log (Real.log (((A + s : ℕ)) : ℝ)) := by
-  have hsharp := s13_socketBase_loglogA_sharp_L hh hL0 hhL hfl hb hflL
-  obtain ⟨h2000, -⟩ := s13_socketBase_loglogA_LH_L hh hL0 hhL hfl hb hflL
-  have hmono : Real.log (A : ℝ) ≤ Real.log (((A + s : ℕ)) : ℝ) := log_le_log_natCast_add (s := s) (by norm_num) h2000
-  have h := Real.log_le_log (by linarith : (0 : ℝ) < Real.log (A : ℝ)) hmono
-  linarith
-
 /-- `s12c_llX_ge_LH_b9` at the charge (`s12c_llX_ge_LH_L`) — SUPPLIER-SWAP
-(`s14_loglogX_ge_of_socket_LH_L`).  BODY: the source's. -/
+(`s13CapGrid_Lambda_sharp_L`).  BODY: the source's. -/
 theorem s12c_llX_ge_LH_L {h : ℕ} (hh : 0 < h) {Lc : ℝ} (hL0 : 0 ≤ Lc)
     (hhL : Real.log (h : ℝ) ≤ Lc) {R : ChowlaRegime} {M H L q j A s : ℕ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hb : SocketBaseLH h R M H L q j A s)
@@ -1361,7 +1347,7 @@ theorem s12c_llX_ge_LH_L {h : ℕ} (hh : 0 < h) {Lc : ℝ} (hL0 : 0 ≤ Lc)
   have hcast : ((R.Hlo : ℕ) : ℝ) ≤ (H : ℝ) := by exact_mod_cast hlo
   have hmono : Real.log ((R.Hlo : ℕ) : ℝ) ≤ Real.log (H : ℝ) :=
     Real.log_le_log (by linarith) hcast
-  have hsharp := s14_loglogX_ge_of_socket_LH_L hh hL0 hhL hfl hb hflL
+  have hsharp := s13CapGrid_Lambda_sharp_L hh hL0 hhL hfl hb hflL
   rw [Real.exp_log hlogHlopos]
   linarith
 
@@ -1935,7 +1921,7 @@ theorem doorBandBase_family'H_L_gk_L (K : ℕ) {h : ℕ} (hh : 0 < h) {Lc : ℝ}
     linarith
   · intro k hk1 hk2
     have h := s13_band_gWin (by linarith) hX2 (s13_band_loglog_calP_one_L_gk K hM)
-      (s13_band_log_calQK_two_ge_L_gk K hM) hreg k hk1 hk2
+      (s13_band_log_calQK_two_ge_L_gk K hM) hreg k hk1
     simpa only [s13Aexp] using h
   · refine le_trans hgrade ?_
     refine Real.rpow_le_rpow (by positivity) (s13_band_baseFloor_LH hbL) ?_
@@ -2700,7 +2686,7 @@ theorem capeps_bigexp_L {u μ t Lc : ℝ} (hu : (10 : ℝ) ^ (21 : ℕ) ≤ u) (
   have hmas := capeps_master_L hu hΛ hL0 hLu ht
   have hlogΛ : 0 ≤ Real.log (Real.log μ) := Real.log_nonneg (by linarith)
   have hsq : (Real.log μ) ^ 2 / 4 ≤ μ := by
-    have h := capeps_sq_le_exp hΛ0.le
+    have h := sq_div_four_le_exp hΛ0.le
     rwa [Real.exp_log hμ0] at h
   have h3Λ : 3 * Real.log μ ≤ μ := by nlinarith [hsq, hΛbig, hΛ0]
   have hμ2 : μ ^ 2 = Real.exp (2 * Real.log μ) := by
@@ -2736,7 +2722,7 @@ theorem capeps_Pbig_h_L {u μ Lc : ℝ} (hu : (10 : ℝ) ^ (21 : ℕ) ≤ u) (h�
     rw [hrw]
     exact Real.exp_le_exp.mpr (by nlinarith)
   have hsq : (Real.log μ / 2) ^ 2 / 4 ≤ Real.exp (Real.log μ / 2) :=
-    capeps_sq_le_exp (by linarith)
+    sq_div_four_le_exp (by linarith)
   have hbig : 2 * Real.log μ ≤ μ ^ (1 - theta293) := by nlinarith [hsq, hhalf, hΛbig, hΛ0]
   have h500 : μ ^ ((1 : ℝ) / 500) = Real.exp (Real.log μ / 500) := by
     rw [Real.rpow_def_of_pos hμ0]; ring_nf
@@ -2747,7 +2733,7 @@ theorem capeps_Pbig_h_L {u μ Lc : ℝ} (hu : (10 : ℝ) ^ (21 : ℕ) ≤ u) (h�
   rw [← hlhs]
   exact Real.exp_le_exp.mpr (le_trans (by linarith) hbig)
 
-/-! ## §M — THE CROSSING CLOSURE AT THE CHARGE: THE 44 TWINS (the freeze's cell 17)
+/-! ## §M — THE CROSSING CLOSURE AT THE CHARGE: THE 43 TWINS (the freeze's cell 17)
 
 The closure of the crossing spine head, in dependency order (leaves first).  Each twin is its
 source at `log h ≤ 9` (or the raised-cap row) with the cap binder replaced by the charge
@@ -3859,7 +3845,7 @@ theorem s13CapEps_pin_floors_LH_L {h : ℕ} (hh : 0 < h) {Lc : ℝ} (hL0 : 0 ≤
     linarith
   · rw [Q83, Real.log_exp, le_div_iff₀ hΛ0]
     have hsq : (Real.log μ) ^ 2 / 4 ≤ μ := by
-      have hz := capeps_sq_le_exp hΛ0.le
+      have hz := sq_div_four_le_exp hΛ0.le
       rwa [Real.exp_log hμ0] at hz
     nlinarith [hsq, hΛbig, hΛ0]
 
@@ -4644,7 +4630,7 @@ replace each such site by a binder or by the design base, and are the sources' b
 elsewhere.  These lifts did not touch the landed `StridePair.lean`. -/
 
 /-- **⟦F3-P19 AT THE CHARGE⟧** (`loglog_mul_flatDesignBase_le_L`) —
-`loglog_mul_flatDesignBase_le_b9` (`StridePair.lean:746`) with `ha9 : log a ≤ 9` REPLACED by
+`loglog_mul_flatDesignBase_le_b9` (`StridePair.lean:726`) with `ha9 : log a ≤ 9` REPLACED by
 `haL : log a ≤ L` and `hLA : L ≤ A`.  The cap was read only in `hub`
 (`log a + log 2 + E ≤ 2E`); at the charge it closes from
 `hE519' : A + 1 ≤ exp (3.2·A)` (`Real.add_one_le_exp` and `A ≤ 3.2·A`):
@@ -4692,7 +4678,7 @@ theorem loglog_mul_flatDesignBase_le_L {A : ℝ} (hA : 162 ≤ A) {a : ℕ} (ha 
         rw [Real.log_mul (by norm_num) (Real.exp_ne_zero _), Real.log_exp]; ring
 
 /-- **⟦F3-P20 AT THE CHARGE⟧** (`flatDesignBase_clears_stride_floors_L`) —
-`flatDesignBase_clears_stride_floors_b9` (`StridePair.lean:852`) with the pin floor
+`flatDesignBase_clears_stride_floors_b9` (`StridePair.lean:832`) with the pin floor
 `1/4051500 = 1/(500·8103)` REPLACED by the form's own pin at the MULTIPLIER `k`,
 `1/(500·k) ≤ eps`, and `k` bounded through the charge (`log k ≤ L ≤ A`), plus the third floor
 `500000·k³ ≤ flatDesignBase A` that pays the shrink's `hcop` and `hHlo` at the terminal.  DERIVED:
@@ -4700,7 +4686,7 @@ theorem loglog_mul_flatDesignBase_le_L {A : ℝ} (hA : 162 ≤ A) {a : ℕ} (ha 
 `500 ≤ exp 7` and `500000 ≤ exp 14` (from `e > 2.7182818283`: `2.7182818283^7 = 1096.63…`,
 `2.7182818283^14 = 1202604.2…`); `4 ≤ exp 3` (`1 + 3`); so
 `4·(500·k)^4 ≤ exp (31 + 4·A)` and `500000·k³ ≤ exp (14 + 3·A)`; each exponent is
-`≤ 2.56·A² ≤ exp (3.2·A)` (`capeps_sq_le_exp`: `y²/4 ≤ exp y`), room at `A = 162`:
+`≤ 2.56·A² ≤ exp (3.2·A)` (`sq_div_four_le_exp`: `y²/4 ≤ exp y`), room at `A = 162`:
 `2.56·162² = 67184.64` against `31 + 4·162 = 679`; and `exp (exp (3.2·A)) ≤ flatDesignBase A`.
 `4000000 ≤ 4·500^4 ≤ 4·(500·k)^4`. -/
 theorem flatDesignBase_clears_stride_floors_L {A : ℝ} (hA : 162 ≤ A) {k : ℕ} (hk : 1 ≤ k)
@@ -4735,7 +4721,7 @@ theorem flatDesignBase_clears_stride_floors_L {A : ℝ} (hA : 162 ≤ A) {k : �
   -- ⟦THE TOWER⟧ `exp (exp (3.2·A)) ≤ flatDesignBase A`, and `2.56·A² ≤ exp (3.2·A)`
   have hge : Real.exp (Real.exp (3.2 * A)) ≤ ((flatDesignBase A : ℕ) : ℝ) := by
     rw [flatDesignBase]; exact Nat.le_ceil _
-  have hsq : (3.2 * A) ^ 2 / 4 ≤ Real.exp (3.2 * A) := capeps_sq_le_exp (by linarith)
+  have hsq : (3.2 * A) ^ 2 / 4 ≤ Real.exp (3.2 * A) := sq_div_four_le_exp (by linarith)
   have hlin1 : 31 + 4 * A ≤ Real.exp (3.2 * A) := by nlinarith
   have hlin2 : 14 + 3 * A ≤ Real.exp (3.2 * A) := by nlinarith
   -- ⟦FLOOR 1⟧ `4·(500·k)^4 ≤ exp (31 + 4·A) ≤ flatDesignBase A`
@@ -4769,7 +4755,7 @@ theorem flatDesignBase_clears_stride_floors_L {A : ℝ} (hA : 162 ≤ A) {k : �
   exact Nat.mul_le_mul (le_refl 4) (Nat.pow_le_pow_left hceil 4)
 
 /-- **⟦F3-P3 AT THE CHARGE⟧ (def)** (`regimeShrinkX_stride_L`) — `regimeShrinkX_stride_b9`
-(`StridePair.lean:884`) with the stride cap `ha8103 : a ≤ 8103` GONE.  The source read it at exactly
+(`StridePair.lean:864`) with the stride cap `ha8103 : a ≤ 8103` GONE.  The source read it at exactly
 two sites, and BOTH are now HYPOTHESES of the def, paid by the caller at the terminal
 (`strideDoorAllGradesW_holds`, from `flatDesignBase_clears_stride_floors_L`'s third floor
 `500000·k³ ≤ flatDesignBase A` and the multiplier pin `1/(500·k) ≤ ε`): `hcop`
@@ -4922,7 +4908,7 @@ theorem regimeShrinkX_stride_J_L (R : ChowlaRegime) (a : ℕ) (ha : 1 ≤ a)
     (regimeShrinkX_stride_L R a ha heps500 hs hdiv hlo4 hloM hcop hHlo).J = R.J := by
   rfl
 
-/-- **⟦F3-P6 AT THE CHARGE⟧** — `regimeShrinkX_stride_x_mul_b9` (`StridePair.lean:1025`) at the
+/-- **⟦F3-P6 AT THE CHARGE⟧** — `regimeShrinkX_stride_x_mul_b9` (`StridePair.lean:1005`) at the
 lift, read through `regimeShrinkX_stride_x_L`. -/
 theorem regimeShrinkX_stride_x_mul_L (R : ChowlaRegime) (a : ℕ) (ha : 1 ≤ a)
     (heps500 : R.eps ≤ 1 / 500) (hs : StrideScale a R) (hdiv : a ∣ R.a * R.Hlo)
@@ -4934,7 +4920,7 @@ theorem regimeShrinkX_stride_x_mul_L (R : ChowlaRegime) (a : ℕ) (ha : 1 ≤ a)
   exact Nat.div_mul_cancel hs.1
 
 /-- **⟦F3-P16 AT THE CHARGE⟧** (`mrtUniformityXiL2AffW_of_set_L`) —
-`mrtUniformityXiL2AffW_of_set_b9` (`StridePair.lean:1043`), which reads its stride cap ONLY inside
+`mrtUniformityXiL2AffW_of_set_b9` (`StridePair.lean:1023`), which reads its stride cap ONLY inside
 the regime terms (its `omega` for `hω2` does not spend it): the binder list is the def's
 (`hcop hHlo` where the source has `ha8103`), `regimeShrinkX_stride_b9 ↦ regimeShrinkX_stride_L` in
 `hb` and in the conclusion's regime.  BODY: the source's, verbatim. -/
@@ -5205,7 +5191,7 @@ theorem flat_chain_generic_h_Z (h : ℕ) (hh : 0 < h) (ε : ℚ) (c : ℕ) (L : 
 (`flat_door_head_xceil_h_Z`, §E) at the grid-restricted affine family and the multiplier `a·h`:
 the cap-free leaf `bigXi_bounded_ceiling_eps` (`FlatDoorEpsRung2.lean:2222`, `C ≤ 2^283·c^20`)
 through `bigXiAffD_card_le` (`StridePair.lean:318`) and `bigXiAff_card_le_mul`
-(`StrideFork.lean:379`) with the constant `(a·h)·C ≤ 2^283·c^20·(a·h)`.  G12b's
+(`StrideFork.lean:372`) with the constant `(a·h)·C ≤ 2^283·c^20·(a·h)`.  G12b's
 `mrtUniformityXiL2AffSet_holds_flat_floor_g12b` `hcount` block (`:1010–1015`) with its capped pin
 leaf replaced by the cap-free one (the freeze's row K). -/
 theorem zCount_affine (a b h : ℕ) (ha : 0 < a) (hh : 0 < h) (ε : ℚ) (hε0 : 0 < ε)

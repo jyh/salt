@@ -7,7 +7,7 @@ License, Version 2.0; see `Salt/Entropy/LICENSE-PFR-Apache-2.0`.
 `lemma14_shortInterval_meansq` (`PerronMeanSq.lean:948`) carries four analytic
 hypotheses; three are discharged by its `_concrete` variant and **`hMsup` is the
 only survivor**, carried by every member of the family and passed upward at the
-live application (`Eq26Compose.lean:493`).
+live application (`Eq26Compose.lean:482`).
 
 Read from `docs/sources/1503.05121v3.pdf`, Appendix A: **`hMsup`'s producer in
 MRT's own hand is Proposition A.3**, whose conclusion is

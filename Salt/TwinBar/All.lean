@@ -173,7 +173,7 @@ respect to the widened relation is a weaker hypothesis on `Φ` (since `SieveAgre
 → SieveAgree`), and `parity_wall_corr` delivers the per-`x` cap at `s₋ x`.  The
 eventual form `parity_wall_corr_stable` quantifies over every `B₂`, which makes its
 hypothesis equivalent to `SieveAgree`-tolerance, so it is a restatement of
-`parity_wall_unconditional` (corrected 2026-10-25).
+`parity_wall_unconditional` (corrected 2026-10-25); both have only `Φ ≤ 0` in scope: `WallLocal`.
 
 The content is the core identity `corr2_witness_diff_Mlambda`: at the Selberg witness
 pair the `λλ` cross-term CANCELS — `(1 ± λ(n))(1 ± λ(n+2))` carries it with the same
@@ -192,6 +192,7 @@ open Salt.Tactic in
   Salt.TwinBar.phiLowerR_tolerant_corr
   Salt.TwinBar.parity_wall_corr
   Salt.TwinBar.parity_wall_corr_stable
+  Salt.TwinBar.tolerant_corr_of_tolerant
 
 /-! ⟦λ-BV WAVE 1 — B0⟧ (`TwinParitySieve`, 2026-08-20).
 
@@ -385,7 +386,7 @@ carries, and the leftover is bounded by 2 uniformly.
 constant exists), and `1 ≤ m` is what turns `m + 1` into `2m`.  The residue-class decomposition
 supplies both.
 ⛔ **SCOPE — an INGREDIENT, not a wiring.** Pure arithmetic on the weights: it names no Liouville
-sum, no atom and no consumer, and **nothing in the corpus consumes it yet.** -/
+sum, no atom and no consumer; it is used in `TwinParitySieve.lean` only. -/
 open Salt.Tactic in
 #audit_axioms Salt.TwinBar.logWeight_affine_le
   Salt.TwinBar.logWeight_affine_le_div
@@ -408,7 +409,7 @@ available.*
 `f N ≤ ∑_{n<N} w n` rather than raw unboundedness.
 
 ⛔ **SCOPE — the abstract step ONLY.** It takes the divergence as a hypothesis, supplies nothing
-toward it, **produces no survivor, and nothing in the corpus consumes it yet.** -/
+toward it, and **produces no survivor.** Used since in `TwinParityCount.lean`. -/
 open Salt.Tactic in
 #audit_axioms Salt.TwinBar.support_infinite_of_partialSums_unbounded
   Salt.TwinBar.support_infinite_of_lower_unbounded
@@ -503,7 +504,7 @@ decomposition alone, with no asymptotics and no claim about either piece:
 the corpus HAS and what the Tao campaign must SUPPLY on the page, in the kernel, as an equation.**
 The head is `sum_inv_Icc_le`'s object; the tail is the Tao atom and nothing else.
 ⛔ **SCOPE: an IDENTITY** — no estimate, no asymptotic, no `o(1)`, neither piece bounded.
-⚠️ Nothing consumes it yet; 12c's census reads it as a dead branch until the atom arrives. -/
+⚠️ Used only inside its own file; 12c's census reads it as a dead branch until the atom arrives. -/
 open Salt.Tactic in
 #audit_axioms Salt.TwinBar.liouville_twinProd_mul
   Salt.TwinBar.sum_logTwin_split
@@ -568,7 +569,7 @@ it is what `∑ μν` equals. ⇒ ***A ROUTE CAN SHED A MACHINE AND KEEP THE MAC
 one named equation rather than a step buried in a longer proof.
 
 Both halves were landed in `BrunLower/Lemma3.lean` and only needed composing:
-`sum_divisors_eq_sum_powerset` (`:107`) with `sum_powerset_prod_neg_nu` (`:151`, the leading Euler
+`sum_divisors_eq_sum_powerset` (`:108`) with `sum_powerset_prod_neg_nu` (`:154`, the leading Euler
 term), `moebius_nu_prod_eq` (`:144`) folding `μ`'s sign into the density product setwise.
 `…_twinNu_eq_W` spells it at `twinParitySieve`, where `ν` is the landed twin density
 definitionally. -/

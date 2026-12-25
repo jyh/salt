@@ -10,7 +10,7 @@ import Salt.MR.HDoorSupply
 import Salt.MR.TierSSocket
 
 /-!
-# Joint points for three side-hypothesis theorems that no regime on hand carried (O114 row 540)
+# Joint points for three side-hypothesis theorems, at one tower-floor regime (O114 row 540)
 
 `cofkL_bulk_false_at_socket` needs `518 ≤ log log H₋`. Neither regime `JointWitnessesSide` uses
 reaches that, because each fixes its floor: the frame regime's is `H₋ = 2^{2^75}`

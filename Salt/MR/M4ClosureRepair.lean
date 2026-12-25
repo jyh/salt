@@ -249,7 +249,7 @@ theorem doorFuseFrame_pool'_of_gates_decay {M Xd j : ℕ} {Cs ε : ℝ}
 /-! ## §2 — ⟦D3⟧ THE FOUR-SLOT RE-SPLIT
 
 `GRowsZeroGate''` splits the pool three ways and pins `C_p = 0`.  Both R4 exits
-(`M4RowsChiEndPrime.m4_chiSummedFreeRow_of_doorAssembly_pool_end'` and
+(`M4RowsChiEndPrime.m4_chiSummedFreeRow_of_doorAssembly_pool_end'_gk` and
 `M4RowsChiZeroPrime.m4_chiSummedFreeRow_of_doorAssembly_pool_zero'`) hand out a POSITIVE
 `Cp` and demand `DoorFuseFrame_pool' M (A+s) j Ct Cp …`, whose `gRows` field carries the
 density debit `5760·Cp·(2/M)`.  The re-split below adds that debit as a FOURTH slot and
@@ -483,8 +483,8 @@ theorem m4_chiSummedFreeRow_of_doorAssembly_pool'_gated {R : ChowlaRegime} {M : 
     hF.band_pool
 
 /-- **⟦D4 — ITEM 11 AT THE `end'` CHAIN, GATED⟧**
-(`m4_chiSummedFreeRow_of_doorAssembly_pool_end'_gated`) — the twin of
-`M4RowsChiEndPrime.m4_chiSummedFreeRow_of_doorAssembly_pool_end'` whose `henv` binder is
+(`m4_chiSummedFreeRow_of_doorAssembly_pool_end'_gated`) — the `end'` JOIN fuse
+(cf. `M4RowsChiEndPrime.m4_chiSummedFreeRow_of_doorAssembly_pool_end'_gk`) whose `henv` is
 `SocketBase`-gated, so that `M4ArithPool.m4_arith_henv_rho_pool` can fill it.  Every other
 binder is that exit's VERBATIM. -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_pool_end'_gated :

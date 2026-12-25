@@ -21,7 +21,7 @@ replays, the door-head, the chain, the receipt) ported to the `h` lane's compose
   Δ1 THE SET IS A PARAMETER.  Every form takes `Xi : XiFamily` in place of `bigXiH h`: the road's
      door-L2 supply (`m4_doorL2_supply_H_L_gk_khoist`, S16ComposeLH) reads the set only
      through the arc bridge `harc`, the count `hXi` and the fused insert budget `hins` —
-     `parseval_insert_budget_door` (M4ParsevalStone:341) takes `Xi` as a binder — so the road is
+     `parseval_insert_budget_door` (M4ParsevalStone:334) takes `Xi` as a binder — so the road is
      replayed ONCE at `Xi` with the bridge as a HYPOTHESIS
      (`m4_second_road_L2_Set_gk_flatRoot_L_khoist`).
      At `Xi := bigXiH h` the bridge is `nearRatTight_of_bigXiArcTight_H` and the receipt is the
@@ -532,7 +532,7 @@ cap `(a·h)·arcDen B₅ H`, on the grid `a ∣ H`.  The twin of `nearRatTight_o
 division by `h` (`HDoorArc.lean:140`'s own script: the shift `k = (h·ξ.val)/H` stripped by
 `Nat.div_add_mod`, THE CAST SEAM ADDITIVE, never subtractive) puts `−ξ.val/H` within
 `(a·h)·arcDen/(q'·H)` of a rational with denominator `q' ≤ a·h·arcDen`.  ⛔ The B/C half is the
-denominator bookkeeping through `NearRatTight`'s tight radius `Q/(q·H)` (BigXiArc:566): the witness
+denominator bookkeeping through `NearRatTight`'s tight radius `Q/(q·H)` (BigXiArc:558): the witness
 denominator after the two scalings is `q·a·h`, and the radius must be shown `≤ (ahQ)/((qah)·H)
 = Q/(qH)` — EQUAL, so the tight form survives both scalings with no loss; the executor writes it
 as one `refine ⟨_, q * a * h, _, _, _⟩` with `abs_sub_le` chains.  M2's measurement: the claim

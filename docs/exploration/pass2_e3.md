@@ -93,8 +93,8 @@ ZFR. All pricing below uses only the real-zero standoff.
 
 ## D5 — dh_repulsion_ordered (T-BAL R8) under ¬F: window does NOT empty; conclusion SUBSUMED
 
-Landed contract (GROUNDED TBalR8.lean:1784-1791): b = 680, k = 14, c an explicit
-min-tower with c ≤ 2^(−250) (hc_t1, TBalR8.lean:1828; witnesses supplied at :1836);
+Landed contract (GROUNDED TBalR8.lean:2555-2562): b = 680, k = 14, c an explicit
+min-tower with c ≤ 2^(−250) (hc_t1, TBalR8.lean:2623; witnesses supplied at :2663) [2026-12-23: as written 2026-07-19; since 899d8f18 (2026-08-06) that line reads `have hc_t1 : c ≤ 1 / 40`];
 hypotheses: primitive quadratic χ, q ≥ 2, real zero β₀ ∈ (1/2, 1), complex zero ρ with
 Im ρ ≠ 0, |Im ρ| ≤ 1, 16/17 ≤ Re ρ < 1, Re ρ ≤ β₀; conclusion
 1−β₀ ≥ c·(q(|Im ρ|+2))^(−680(1−Re ρ))/(log(q(|Im ρ|+2))+2)^14.
@@ -118,7 +118,7 @@ artillery (repelling zeros NEAR a deep β₀ that F supplies); it cannot amplify
 The landed SW chain's only flagged ineffectivity is Siegel (GROUNDED All.lean:118
 "Siegel's intrinsic ineffective constant"; the ineffective choice: Siegel.lean:220-224
 exceptional-branch dichotomy; consumer slot: Fold.lean:167 `siegel_theorem ε`).
-Statement (GROUNDED SiegelClose.lean:848-851): ∀ε>0 ∃C>0, primitive quadratic real
+Statement (GROUNDED SiegelClose.lean:835-838): ∀ε>0 ∃C>0, primitive quadratic real
 zeros obey β ≤ 1 − C/q^ε.
 Under ¬F, D1's standoff β ≤ 1 − c₁/log q implies this with **effective**
 C(ε) = c₁·inf_{q≥3}(q^ε/log q) > 0 (inf attained, explicit in ε and c₁) — for large q,
@@ -211,7 +211,7 @@ uniformly for q > Q₀.
 | ¬F ball | 1/(C⋆ log q), C⋆ ≈ 253696 = 2/c₀ | explicit given calibration; numeral extraction owed (Basic.lean:169) |
 | ZFR | c₀ = 1/126848 | ∃-shaped; numeral in docstring only (ZeroFreeReal.lean:610) |
 | gadget below Q₀ | c_iso(Q₀) | nonconstructive (eventually_ne), finite min |
-| repulsion | b=680, k=14, c ≤ 2^(−250) | fully explicit min-tower (TBalR8.lean:1808-1828) |
+| repulsion | b=680, k=14, c ≤ 2^(−250) | fully explicit min-tower (TBalR8.lean:2603-2623) [2026-12-23: as written 2026-07-19; since 899d8f18 (2026-08-06) the tower's first arm is `1 / 40` and `hc_t1` reads `c ≤ 1 / 40`] |
 | zeta_lower_all_t | c'' | ∃-shaped; compact-min nonconstructive arm (ZetaLowerAllT.lean:44) |
 | siegel_theorem | C(ε) ineffective | becomes effective under ¬F: C(ε)=c₁·inf_q(q^ε/log q) |
 

@@ -116,7 +116,7 @@ lemma calE_door_two (M : ℕ) :
 
 /-- `x ≤ 2^k → log x ≤ k log 2`.  Every size fact below is routed through a base-2 exponent,
 so no logarithm of a door-scale number is ever estimated numerically. -/
-private lemma log_le_pow_two {x : ℝ} {k : ℕ} (hx : 0 < x) (h : x ≤ (2 : ℝ) ^ k) :
+lemma log_le_pow_two {x : ℝ} {k : ℕ} (hx : 0 < x) (h : x ≤ (2 : ℝ) ^ k) :
     Real.log x ≤ (k : ℝ) * Real.log 2 := by
   calc Real.log x ≤ Real.log ((2 : ℝ) ^ k) := Real.log_le_log hx h
     _ = (k : ℝ) * Real.log 2 := by rw [Real.log_pow]
@@ -287,14 +287,6 @@ on `G`, so it survives the lever a fortiori (`le_s13GK`).
 
 `log_calQK_door_one` is LEVEL 1 and therefore **K-INVARIANT**: `calQK_gk_one_eq` transports
 it, and it gets NO twin.  Same for every level-1 read downstream. -/
-
-/-- **THE LEVEL-1 TRANSPORT AT THE DOOR** — `log Q₁` does not move under the lever, so
-`log_calQK_door_one` is reused verbatim inside every `_gk` consumer. -/
-lemma log_calQK_door_one_gk (K M : ℕ) :
-    Real.log ((calQK (Adoor M) (s13GK K M) M 1 : ℕ) : ℝ)
-      = (M : ℝ) * ((Adoor M : ℕ) : ℝ) * Real.log 2 := by
-  rw [calQK_gk_one_eq]
-  exact log_calQK_door_one M
 
 /-- **THE LEVEL-1 `𝒫` TRANSPORT AT THE DOOR** — `P₁` does not move under the lever. -/
 lemma calP_door_one_gk (K M : ℕ) :

@@ -34,7 +34,8 @@ import Salt.SW.ShiftTrivChar
 import Salt.SW.Psi1Transfer
 import Salt.SW.CharDispatch
 import Salt.SW.Fold
-import Salt.SW.Gate
+import Salt.SW.BombieriVinogradov
+import Salt.SW.BombieriVinogradovMax
 import Salt.SW.BoxCount
 import Salt.SW.BoxFold
 import Salt.SW.ZetaLogBound
@@ -110,14 +111,16 @@ import Salt.SW.PseudoCharEuler
 import Salt.SW.JutilaDetector
 import Salt.SW.StandoffCert
 import Salt.SW.GapsStandoff
+import Salt.SW.BombieriVinogradovStandoff
+import Salt.SW.StandoffRange
 import Salt.Tactic.AuditAxioms
 
 /-!
 # The SW rung (`sw`) — aggregate import
 
-Design: `docs/blueprints/sw.md`. THE project's remaining gate: discharge
+Design: `docs/blueprints/sw.md`. The gate it discharged (`siegelWalfisz_holds`):
 `Salt.BV.SiegelWalfisz` (`Salt/BV/Defs.lean`), turning
-`Salt.BV.bounded_gaps_of_siegelWalfisz` into UNCONDITIONAL bounded prime gaps.
+`Salt.BV.bounded_gaps_of_siegelWalfisz` into `bounded_gaps_unconditional`.
 The route is the Fable Riesz amendment (smooth `ψ₁` carrier, absolutely
 convergent Mellin kernel) with error-#14's orthogonality-first de-smoothing.
 Wired into `Salt.lean` from the first commit; extended as waves S1–S6 land.
@@ -252,13 +255,15 @@ open Salt.Tactic in
   Salt.SW.psi1_char_bound Salt.SW.psi1_trivchar_bound
   Salt.SW.psi1AP_main_bound
   Salt.SW.siegelWalfisz_holds Salt.SW.bounded_gaps_unconditional
-  Salt.SW.zeta_box_divisor_le Salt.SW.zeta_box_count_half
+  Salt.SW.zeta_box_divisor_le Salt.SW.zeta_box_count_half Salt.SW.psi_BV Salt.SW.hasLevel_half
   Salt.SW.Zc_sphere_bound_wide
   Salt.SW.zeta_analyticOrderAt_one_sub Salt.SW.zeta_zero_one_sub_iff
   Salt.SW.zeta_fe_factor_ne_zero Salt.SW.zeta_box_count_full
   Salt.SW.zeta_log_bound Salt.SW.tail_psum_le
   Salt.SW.zeta_full_box_count Salt.SW.zeta_local_density
-  Salt.SW.zeta_local_density_card
+  Salt.SW.zeta_local_density_card Salt.SW.psi_BV_at_one Salt.SW.hasLevel_half_at_one
+  Salt.SW.psi_BV_max Salt.SW.psi_BV_choice Salt.SW.psi_BV_max_at_one Salt.SW.psi_BV_choice_at_one
+  Salt.SW.pi_BV_choice Salt.SW.pi_BV_choice_at_one
   Salt.SW.zeta_norm_le_zc Salt.SW.zeta_real_upper
   Salt.SW.zeta_anchor Salt.SW.zeta_deriv_bound
   Salt.SW.zeta_lower_shallow
@@ -299,7 +304,7 @@ open Salt.Tactic in
   Salt.SW.one_add_selG_eq_local_inv Salt.SW.selHblock_divisors_eq
   Salt.SW.dhExtractionW_regroup
   Salt.SW.sqfree_rpow_prod Salt.SW.alpha_weighted_divprod Salt.SW.rankin_tail_le
-  Salt.SW.squarefree_primorial Salt.SW.sqfree_le_eq_primorial_divisors
+  Salt.SW.sqfree_le_eq_primorial_divisors
   Salt.SW.selHSum_eq_primorial_le Salt.SW.selHFull_eq_zetaL Salt.SW.selHFull_eq_add_tail
   Salt.SW.selHSum_ge_full_sub_rankin Salt.SW.selHSum_ge_zetaL_sub_rankin
   Salt.SW.primorial_primeFactors Salt.SW.selHFull_eq_zeta_mul_L
@@ -666,7 +671,6 @@ open Salt.Tactic in
   Salt.SW.integrable_abs_mul_inv_sq_add_sq_rpow
   Salt.SW.integrable_jutilaIntegrand_line
   Salt.SW.integral_jutilaIntegrand_shift
-  Salt.SW.integral_inv_sq_add_sq
   Salt.SW.integral_inv_sq_add_sq_rpow_le
   Salt.SW.integral_abs_mul_inv_sq_add_sq_rpow_le
   Salt.SW.norm_jutilaFull_le
@@ -718,7 +722,7 @@ open Salt.Tactic in
 -- ⟦B2 W1 0905⟧ `Salt/SW/ZeroCountNearOne.lean` — Jutila's LEMMA 8 (Linnik's density lemma) AT
 -- HEIGHT: §2's radius-resolved count moved to the centre `1 + it₀`. For a primitive `χ` mod
 -- `q ≥ 2`, every real `t₀` and `0 < r < 1/2`, the zeros of `L(·,χ)` in `closedBall (1 + t₀·I) r`
--- (with multiplicity, the `MeromorphicOn.divisor` finsum) number `≤ 7200·(1 + r·log(q+|t₀|+2))`,
+-- (with multiplicity, the `MeromorphicOn.divisor` finsum) number `≤ C·(1 + r·log(q+|t₀|+2))`,
 -- and in the regime `r ≥ 1/log(q+|t₀|+2)` the `1 +` is absorbed. The route is §2's Landau
 -- partial-fraction argument at `σ = 1 + r + t₀·I` inside the Blaschke disk `ball (2 + t₀·I) (3/2)`:
 -- the numeric `LFunction_norm_logDeriv_sub_sum'` is already stated at an arbitrary centre, the
@@ -941,6 +945,16 @@ open Salt.Tactic in
 -- theorem (O13).
 open Salt.Tactic in
 #audit_axioms Salt.SW.bounded_gaps_of_standoff
+
+-- Bombieri–Vinogradov from a Siegel standoff (BombieriVinogradovStandoff), certified there likewise.
+open Salt.Tactic in
+#audit_axioms Salt.SW.hasLevel_half_of_standoff Salt.SW.psi_BV_choice_of_standoff
+  Salt.SW.pi_BV_choice_of_standoff
+
+-- The range of the standoff constant (StandoffRange): `NoSiegelZerosAt c` is false for `c > log 5`.
+open Salt.Tactic in
+#audit_axioms Salt.SW.LFunction_zero_of_even Salt.SW.NoSiegelZerosAt.le_log_of_even
+  Salt.SW.not_noSiegelZerosAt_of_log_five_lt Salt.SW.not_noSiegelZerosAt_two
 
 -- O88 batch 28/29 DH rows: the "axiom-clean" headers of DHFinal, DHMollified and DHTrunc name
 -- these declarations (DHTrunc's eight more on math's #521 observation); audited here so the

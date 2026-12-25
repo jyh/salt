@@ -55,7 +55,7 @@ satisfiable, and nothing more.
 | `renormalise_error_logpower_stronger` | `X = exp 1` |
 | `m4DecayGrade_le_debit` | `X = exp 1`, `C₁ = K = 0`, `q = 0` |
 | `h_le_exp_seven` | `h = 1` |
-| `band_Hhi_unbounded_g12b` | `a = h = 1`, `M = 0` |
+| `band_Hhi_unbounded_g12b`, `band_roof_unbounded_g12b` | `a = h = 1`, `M = 0` |
 | `log_le_of_Jdef` | `X = 0`, `Q = 1` |
 | `offdiag_int_bound` | `θ = 1`, `T = 0` |
 | `caseAS2_absorbs_E_slot` | `W = exp 32768`, `c = C_b = M = C_E = 0` |
@@ -68,7 +68,7 @@ satisfiable, and nothing more.
 | `hreg_of_small_h` | `Q = c = h_w = 1`, `X = exp (100²)` |
 | `parseval_a3_join` | `X = exp 1`, `h = Q₁ = 1`, `T = X/h`, every other datum `0` |
 | `capeps_Pbig_h` | `u = 10^21`, `μ = exp (u/2)` |
-| `mrtA5_epsilon_ceiling`, `_34` | `ε = 1/10⁴`, with `π > 3.14` |
+| `mrtA5_epsilon_ceiling`, `mrtA5_epsilon_ceiling34` | `ε = 1/10⁴`, with `π > 3.14` |
 | `socketBlock_strip` | `U = 1`, `u = 1` (`1 ≤ 27π`) |
 | `doorGrade_summand3_priced_rho_pool_of_decay` | `H = 0`, `X = exp (exp 6600)`, `π₀ = 0`, `ρ = 1` |
 | `m4_fuse_ceil_at_sock` | `δ₀ = K = 1`, `H = H₋` of `frameRegime` |
@@ -134,6 +134,11 @@ theorem h_le_exp_seven_at :
 theorem band_Hhi_unbounded_g12b_at :
     type_of% (band_Hhi_unbounded_g12b 1 1 one_pos one_pos (by norm_num) (by norm_num) 0) :=
   band_Hhi_unbounded_g12b 1 1 one_pos one_pos (by norm_num) (by norm_num) 0
+
+/-- `band_roof_unbounded_g12b` USED at `a = h = 1`, `M = 0`. -/
+theorem band_roof_unbounded_g12b_at :
+    type_of% (band_roof_unbounded_g12b 1 1 one_pos one_pos (by norm_num) (by norm_num) 0) :=
+  band_roof_unbounded_g12b 1 1 one_pos one_pos (by norm_num) (by norm_num) 0
 
 /-- `log_le_of_Jdef` USED at `X = 0`, `Q = 1`. -/
 theorem log_le_of_Jdef_at :
@@ -402,6 +407,7 @@ end Salt.MR
   Salt.MR.cfb_floor_clears_gate_at Salt.MR.mrt_exponent_gap_at_Y_at
   Salt.MR.renormalise_error_logpower_stronger_at Salt.MR.m4DecayGrade_le_debit_at
   Salt.MR.h_le_exp_seven_at Salt.MR.band_Hhi_unbounded_g12b_at Salt.MR.log_le_of_Jdef_at
+  Salt.MR.band_roof_unbounded_g12b_at
 
 #audit_axioms Salt.MR.plog_floor_clears_gate_at Salt.MR.offdiag_int_bound_at
   Salt.MR.caseAS2_absorbs_E_slot_at Salt.MR.W_first_arm_at Salt.MR.W_second_arm_of_scale_at

@@ -348,8 +348,8 @@ theorem s2_tail_ledger {Lx X Csup : ℝ} (hL : 1 < Lx) (hX : 0 ≤ X) (hC : 0 �
         field_simp
 
 /-- **S2' head composition** (`contour_A13_A14`, GHS §2.3 (2.7)→(2.8), hat-kernel
-analog), CONDITIONAL on the K4' Plancherel leg (`dirichlet_plancherel` — the
-NAMED RESIDUAL of wave I-1; mathlib-absent contour, route in `HalaszKernel`'s
+analog), CONDITIONAL on the K4' Plancherel leg (`dirichlet_plancherel`, once the
+NAMED RESIDUAL of wave I-1, proved since in `HalaszContour`; route in `HalaszKernel`'s
 docstring).  Given the weighted Cauchy–Schwarz bound of the cross integral by the
 two Plancherel factors (`hCS`, consuming K4'), and the diagonal domination of each
 Plancherel factor by a Λ-window sum (`hDiagA`/`hDiagB`, via `lambdaLin_window_bound`),
@@ -407,7 +407,7 @@ lemma k4Poly_eq (F : Finset ℕ) (b : ℕ → ℂ) (c t : ℝ) :
 
 /-- `k4Poly F b c` is continuous in `t` (a finite sum of continuous terms; each base
 `(n:ℂ)^(c+it)` is nonzero for `n ≥ 1`). -/
-private lemma k4Poly_continuous (F : Finset ℕ) (b : ℕ → ℂ) {c : ℝ}
+lemma k4Poly_continuous (F : Finset ℕ) (b : ℕ → ℂ) {c : ℝ}
     (hF : ∀ n ∈ F, 1 ≤ n) : Continuous (fun t : ℝ => k4Poly F b c t) := by
   simp only [k4Poly_eq]
   refine continuous_finsetSum _ (fun n hn => ?_)
@@ -424,7 +424,7 @@ private lemma k4Poly_continuous (F : Finset ℕ) (b : ℕ → ℂ) {c : ℝ}
 
 /-- Pointwise: the Dirichlet polynomial is bounded by its coefficient mass (each
 `n^{-c} ≤ 1` for `n ≥ 1`, `c ≥ 0`). -/
-private lemma k4Poly_norm_le {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc : 0 ≤ c)
+lemma k4Poly_norm_le {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc : 0 ≤ c)
     (hF : ∀ n ∈ F, 1 ≤ n) (t : ℝ) :
     ‖k4Poly F b c t‖ ≤ ∑ n ∈ F, ‖b n‖ := by
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum (fun n hn => ?_))

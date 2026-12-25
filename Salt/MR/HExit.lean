@@ -9,7 +9,7 @@ import Salt.MR.ShortIntervalPsi
 import Salt.MR.HalaszHead
 
 /-!
-# H-EXIT (unconditional) — the ramp-sliver bridge (`HExit`)
+# H-EXIT (no `hsliver`) — the ramp-sliver bridge (`HExit`)
 
 The campaign-closing stone of the H-5 v5 wave.  `HalaszIdentity.prop21_unconditional`
 carries a single hypothesis `hsliver : ‖rampTerm g_{t₀} X h y η‖ ≤ E_ramp` — the ramp
@@ -17,7 +17,7 @@ residue of the window un-truncation, defined (`HalaszIdentity.rampTerm`) as the
 `2•∫∫` of the hat-smoothed coefficient difference `alignedCoeffFull − alignedCoeff`.
 
 This module discharges `hsliver` and lands **`prop21_unconditional_final`**, the S1′
-representation with NO conditional hypotheses.  The bridge (`ramp_norm_le_sliverMass`)
+representation; its one named gate is `hreg`.  The bridge (`ramp_norm_le_sliverMass`)
 is the ⟦R⟧ block of the design (`docs/exploration/h5-v5-design.md`, stone V5-5): the
 joint-squeeze support reduction of the four-factor coefficient difference to the
 two-index `rampSliverMass`, priced unconditionally by `rampSliverMass_bound_unconditional`
@@ -36,7 +36,7 @@ the hat support `N ≤ X+h`:
   supported on `j > X` (`window_pair_untrunc`) and `w · j ≤ X+h < 2X` forces the
   spectator index `w = 1` (`W 1 = 1`).  So `D(N) = D₂(N)`, the pure window-pair
   difference `(Λ_ℓ⍟Λ_ℓ − winCoeff⍟winCoeff)(N)`.
-* **Squeeze support** (`sliver_termwise_le` + `refold`): a nonzero window-pair
+* **Squeeze support** (`defect_partner_in_squeeze`): a nonzero window-pair
   difference at `k·l ∈ (X, X+h]` forces `k` or `l` into the squeeze
   `(⌊y⌋, ⌊y+y·h/X⌋]`; its partner then lands in `(⌊X/·⌋, ⌊(X+h)/·⌋]` — exactly the
   `rampSliverMass` index structure.
@@ -595,11 +595,11 @@ lemma ramp_norm_le_sliverMass (y : ℝ) (g : ℕ → ℂ)
         have hηη : η * η ≤ 1 := by nlinarith [hη0, hη1]
         nlinarith [mul_le_mul_of_nonneg_left hηη hRnn]
 
-/-! ## H-EXIT (unconditional) — `prop21_unconditional_final` -/
+/-! ## H-EXIT (no `hsliver`; `hreg` stays) — `prop21_unconditional_final` -/
 
 /-- **H-EXIT — `prop21_unconditional_final`.  THE S1′ REPRESENTATION STANDS
 UNCONDITIONALLY.**  With every regime hypothesis of the H-5 v5 assembly discharged, the
-S1′ representation holds with NO conditional hypothesis: under route (i) (`f = ellLin g`),
+S1′ representation holds given `hreg`, its one named gate: under route (i) (`f = ellLin g`),
 `h = X / √(log X)`, `η = 1/log y`, and the gates `√(log X) ≤ y ≤ √X`, `10 ≤ y`, the twisted
 hat-smoothed sum equals the frozen `prop21RHS` up to an error of the E-grade shape
 
@@ -895,7 +895,7 @@ now PLACED:
 regime, a bound on `‖prop21RHS‖` at the twisted datum by `C₁ * X * exp (-(1 / e) * M_range …)`
 passes to the `hatK`-weighted sum of `seamCoeff (ellLin g) 1 t₀`, at the cost of two `log y`
 error terms (`prop21_unconditional_clean`, then the triangle inequality). Read once in this
-file; no consumer outside it. -/
+file, and in `FreeWitnessesNested.lean`. -/
 theorem T1_head_wire (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1) (t₀ T : ℝ) :
     ∃ X₀ : ℝ, ∀ {X h c₀ y η C₁ : ℝ}, X₀ ≤ X →
         h = X / Real.sqrt (Real.log X) → 1 < c₀ → η = 1 / Real.log y →
@@ -1458,7 +1458,7 @@ is main-term-sized when `log y ≍ log X`, only its ball-`L²` mass is tail-grad
 
 **Remaining hypothesis set (the honest frontier).**  Modulo `T1_decay_trivial`'s standard
 binders, the SOLE joint-route residuals are: `supF`'s pretentious socket (`hpret` in
-`sigma_wiring`, SupF's general-`g` distance split — PENDING at `σ > 1/L`), the mixed-line
+`sigma_wiring`; `PretSupply` has since another bound, at `c ≤ 1/e`), the mixed-line
 Plancherel bridge (`hbridge` in `sigma_wiring` — the flagged medium risk, a genuinely new
 three-line variant), and the grade socket (`hgrade` — the `Tsplit`-sharp kernel mass `≍ X`,
 the `arcsinh` refinement flagged in `kernel_mass_ledger`).  Everything else is landed. -/

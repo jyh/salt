@@ -79,7 +79,7 @@ against the landed LinearSieve assets, verdict in hours. **Counsel:
 ## C5 — HOUSEKEEPING
 
 The tank after the greatest single day (~4M+ subagent tokens across
-~20 dispatches); jason resets on its cycle today — plenty for the
+~20 dispatches); main-acct resets on its cycle today — plenty for the
 week. Queued hygiene: the CAMPAIGNS.md refresh + the stale-doc sweep
 (MRT-ROAD's list), the SEARCH --full embed, the flagship's C⋆-vs-C⁽¹⁾
 narrative note (before HB lands). The in-flight coordination lessons

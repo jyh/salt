@@ -553,19 +553,6 @@ theorem norm_LFunction_one_imprim_le {N : ℕ} [NeZero N] (ψ : DirichletCharact
   rw [hsplit, norm_mul]
   exact mul_le_mul hgprim' hcorr (norm_nonneg _) h5eNnn
 
-/-- `changeLevel` of a nontrivial primitive character is nontrivial (re-derivation of the private
-`SiegelFinal.changeLevel_ne_one`). -/
-private lemma changeLevel_ne_one' {q N : ℕ} [NeZero q] [NeZero N] (hqN : q ∣ N)
-    {χ : DirichletCharacter ℂ q} (hprim : χ.IsPrimitive) (hχ1 : χ ≠ 1) :
-    changeLevel hqN χ ≠ 1 := by
-  intro he
-  have hc : (changeLevel hqN χ).conductor = χ.conductor := conductor_changeLevel χ hqN
-  rw [he, conductor_one, (hprim : χ.conductor = q)] at hc
-  have hq2 : 2 ≤ q := by
-    have hc1 : χ.conductor ≠ 1 := fun h => hχ1 (eq_one_iff_conductor_eq_one.mpr h)
-    rw [(hprim : χ.conductor = q)] at hc1; have := NeZero.ne q; omega
-  omega
-
 /-- The improved one-point bound constant `B(N) = 5e(1+log N)·eulerC(1+log N)` (log-power). -/
 noncomputable def oneB (N : ℕ) : ℝ :=
   5 * Real.exp 1 * (1 + Real.log N) * (eulerC * (1 + Real.log N))
@@ -611,8 +598,8 @@ theorem siegel_L_one_lower_near {q₁ q : ℕ} [NeZero q₁] [NeZero q]
   set χ' : DirichletCharacter ℂ N := changeLevel hdvd χ with hχ'
   have hsq1' : χ₁' ^ 2 = 1 := changeLevel_quadratic h₁dvd hsq₁
   have hsq2' : χ' ^ 2 = 1 := changeLevel_quadratic hdvd hsqχ
-  have h1 : χ₁' ≠ 1 := changeLevel_ne_one' h₁dvd hp₁ hχ₁1
-  have h2 : χ' ≠ 1 := changeLevel_ne_one' hdvd hpχ hχ1
+  have h1 : χ₁' ≠ 1 := changeLevel_ne_one h₁dvd hp₁ hχ₁1
+  have h2 : χ' ≠ 1 := changeLevel_ne_one hdvd hpχ hχ1
   have hp' : χ₁' * χ' ≠ 1 := product_ne_one h₁dvd hdvd hp₁ hpχ hsqχ hdist
   have hzero' : LFunction χ₁' (β₁ : ℂ) = 0 := by
     rw [hχ₁', LFunction_changeLevel h₁dvd χ₁ (Or.inl hχ₁1), hz₁, zero_mul]

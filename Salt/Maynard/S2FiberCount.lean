@@ -49,7 +49,7 @@ private theorem lcm_dvd_mul (a b : ℕ) : Nat.lcm a b ∣ a * b :=
   ⟨Nat.gcd a b, by rw [← Nat.gcd_mul_lcm]; ring⟩
 
 /-- The lcm of two squarefrees is squarefree. -/
-private theorem lcm_squarefree {a b : ℕ} (ha : Squarefree a) (hb : Squarefree b) :
+theorem lcm_squarefree {a b : ℕ} (ha : Squarefree a) (hb : Squarefree b) :
     Squarefree (Nat.lcm a b) := by
   apply Nat.squarefree_of_factorization_le_one (Nat.lcm_ne_zero ha.ne_zero hb.ne_zero)
   intro p

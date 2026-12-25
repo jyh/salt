@@ -31,7 +31,7 @@ def BrunStatement : Prop :=
 
 Infinitely many `n` with `Ω(n(n+2)) ≤ 20` — the corpus's first lower-bound sieve.
 
-`Salt/BrunLower/TwinInstance.lean:789` · commit `d11e3a02` · 2026-07-12 · ledger `Salt/BrunLower/All.lean:86`
+`Salt/BrunLower/TwinInstance.lean:763` · commit `d11e3a02` · 2026-07-12 · ledger `Salt/BrunLower/All.lean:86`
 
 ```lean
 theorem twin_almost_prime :
@@ -63,9 +63,9 @@ theorem chen_goldbach : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N →
 
 ### `Salt.SW.siegelWalfisz_holds`
 
-**Siegel–Walfisz, unconditional**: `|ψ(x;q,a) − x/φ(q)| ≤ K·x/(log x)^A` uniformly for `q ≤ (log x)^C`, `a` reduced.
+**Siegel–Walfisz, unconditional**: for every `A > 0` and `C > 0` there is a `K` such that, at every `x ≥ 2`, `|ψ(x;q,a) − x/φ(q)| ≤ K·x/(log x)^A` uniformly for `1 ≤ q ≤ (log x)^C`, `a` reduced.
 
-`Salt/SW/Gate.lean:150` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:254`
+`Salt/SW/Gate.lean:150` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:257`
 
 ```lean
 theorem siegelWalfisz_holds : Salt.BV.SiegelWalfisz
@@ -84,7 +84,7 @@ def SiegelWalfisz : Prop :=
 
 **Bounded prime gaps, unconditionally**: `∃ C`, infinitely many prime pairs within `C`. The gate composed with the BV+Maynard chain.
 
-`Salt/SW/Gate.lean:376` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:254`
+`Salt/SW/Gate.lean:376` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:257`
 
 ```lean
 theorem bounded_gaps_unconditional :
@@ -116,7 +116,7 @@ theorem gaps_le_270 : ∀ N : ℕ, ∃ p q : ℕ, N < p ∧ N < q ∧ p ≠ q �
 
 ### `Salt.ThreePrimes.three_primes`
 
-**Vinogradov's three-primes theorem** in Lean 4: every sufficiently large odd number is a sum of three primes.
+**Vinogradov's three-primes theorem** in Lean 4: every sufficiently large odd number is a sum of three primes. Declared with `sorry` on 2026-10-16 (`ffd517c`, the date and commit cells, by law 2) and proved the same day (`37324439`).
 
 `Salt/ThreePrimes/Assembly.lean:800` · commit `ffd517c4` · 2026-10-16 · ledger `Salt/ThreePrimes/All.lean:30`
 
@@ -130,7 +130,7 @@ theorem three_primes :
 
 ### `Salt.Vk.zeta_zero_free_region_pow`
 
-**The power zero-free region, θ = 3/4** — the first in any public artifact as of 2026-08-11 (see the priority survey): `Re ρ ≤ 1 − c/((log|Im ρ|)^{3/4}(loglog|Im ρ|)³)`.
+**The power zero-free region, θ = 3/4** (no priority is claimed: see `papers/flagship/ERRATA.md`, F66): `Re ρ ≤ 1 − c/((log|Im ρ|)^{3/4}(loglog|Im ρ|)³)` for some `c > 0` and `T₀ ≥ 3`, at every zero with `|Im ρ| ≥ T₀`.
 
 `Salt/Vk/GrowthPow.lean:424` · commit `ef3fa95d` · 2026-07-18 · ledger `Salt/Vk/All.lean:136`
 
@@ -143,7 +143,7 @@ theorem zeta_zero_free_region_pow :
 
 ### `Salt.Vmvt.vmvt`
 
-**The Vinogradov Mean Value Theorem** (Theorem 24.5): for `k ≥ 2`, `J_k(x, kr) ≤ D(k,r)·x^{E(k,r)}` with the exponent source-EXACT.
+**The Vinogradov Mean Value Theorem** (Theorem 24.5): for `k ≥ 2` and `r, x ≥ 1`, `J_k(x, kr) ≤ D(k,r)·x^{E(k,r)}` with the exponent source-EXACT.
 
 `Salt/Vmvt/Summit2.lean:151` · commit `b505127d` · 2026-07-18 · ledger `Salt/Vmvt/All.lean:111`
 
@@ -160,7 +160,7 @@ def VmvtBound (k r x : ℕ) : Prop :=
 
 ### `Salt.Weil.norm_kloosterman_le_two_sqrt`
 
-**The Weil bound** for Kloosterman sums: `‖S(a,b;p)‖ ≤ 2√p` for odd `p` and `a, b ≠ 0`.
+**The Weil bound** for Kloosterman sums: `‖S(a,b;p)‖ ≤ 2√p` for odd `p` and `a, b ≠ 0`. `norm_kloosterman_prime_unit` (Salt/Weil/CompositeFull.lean) has it at `p = 2` too, and for every `b` when `a ≠ 0`.
 
 `Salt/Weil/Descent.lean:210` · commit `6557fc2b` · 2026-07-17 · ledger `Salt/Weil/All.lean:53`
 
@@ -174,9 +174,9 @@ theorem norm_kloosterman_le_two_sqrt {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
 
 ### `Salt.MR.lambda_nonpret`
 
-**λ-non-pretentiousness, unconditional**: `(1/4)·loglog x − 4·logloglog(|t|+16) − C ≤ 𝔻(λ, n^{it}; x)²` — the campaign's oldest open hypothesis, closed.
+**λ-non-pretentiousness, unconditional**: for every `Q ≥ 1` there are `x₀` and `C` such that, for `x ≥ x₀` and `|t| ≤ Q·x`, `(1/4)·loglog x − 4·logloglog(|t|+16) − C ≤ 𝔻(λ, n^{it}; x)²` — the campaign's oldest open hypothesis, closed. In Mathlib's words: `Salt.Certs.cert_liouville_away_from_twists` (Salt/Certs/NotPretentious.lean).
 
-`Salt/MR/NonPretClose.lean:49` · commit `ca846938` · 2026-07-19 · ledger `Salt/MR/All.lean:571`
+`Salt/MR/NonPretClose.lean:49` · commit `ca846938` · 2026-07-19 · ledger `Salt/MR/All.lean:574`
 
 ```lean
 theorem lambda_nonpret :
@@ -188,7 +188,7 @@ theorem lambda_nonpret :
 
 ### `Salt.TwinBar.M₂_squeeze`
 
-**The two-sided squeeze** `1.383 ≤ M₂ ≤ 2·log 2 < 2`: an explicit rational witness below, `twin_bar` above.
+**The two-sided squeeze** `1.383 ≤ M₂ ≤ 2·log 2 < 2`: an explicit rational witness below, `twin_bar` above. In Mathlib's words: `Salt.Certs.cert_twin_ratio_squeeze` (Salt/Certs/TwinRatio.lean).
 
 `Salt/TwinBar/Witness.lean:253` · commit `60c7f851` · 2026-07-12 · ledger `Salt/TwinBar/All.lean:107`
 
@@ -200,18 +200,19 @@ theorem M₂_squeeze :
         J₁ F + J₂ F ≤ 2 * Real.log 2 * I₂ F)
 ```
 
-### `Salt.TwinBar.parity_wall_unconditional`
+### `Salt.TwinBar.parity_wall_unconditional_local`
 
-The parity wall's eventual form, under a tolerance hypothesis too strong to carry it: if `Φ s ≤ s.siftedSum` for every `s` and `Φ` is `SieveAgree`-tolerant at EVERY level `D` and budget `B`, then for each `A > 0` there is a `C > 0` with `Φ (sMinus x) ≤ 2 + 2·(⌊√x⌋ + C·x·(1 + log x)/(log x)^A)` past a threshold. Tolerance at level `0` already forces `Φ s ≤ 0` at every `s` (the Rosser remainder is an empty sum there, and `s` with its weights set to zero keeps the three main-term fields), so as stated the bound needs no Möbius input and says nothing about parity. The wall's content is the per-`x` theorem `parity_wall`, which asks for tolerance at one level and budget.
+**The parity wall, with tolerance asked at one level.** For each `A > 0` there are `C > 0` and `x₀`, chosen before the certificate, such that for `x ≥ x₀` every `Φ` with `Φ s ≤ s.siftedSum` for every `s` that is `SieveAgree`-tolerant at level `⌊√x⌋` and budget `B = ⌊√x⌋ + C·x·(1 + log x)/(log x)^A` satisfies `Φ (sMinus x) ≤ 2 + 2B`; no analytic hypothesis is left. Unlike the form above, this class is not emptied: `exists_local_certificate_pos_at_sMinus` gives a member equal to `min((sMinus x).siftedSum, 2B) > 0` at `sMinus x`; where `2B` is at most that sifted sum (for `A > 2`, at every large `x`) it is `2B`, so the cap is attained within `2`. Cite it with `A > 2`, where `B` is of lower order than `x/log x` and so, for large `x`, than the sifted sum `2(π(x) − π(⌊√x⌋))` at `sMinus x`. It is not a statement about twin primes. In Mathlib's words: `Salt.Certs.cert_parity_wall` (Salt/Certs/ParityWall.lean).
 
-`Salt/TwinBar/WallUnconditional.lean:43` · commit `fd504be3` · 2026-07-16 · ledger `Salt/TwinBar/All.lean:93`
+`Salt/TwinBar/WallLocal.lean:132` · commit `ede791fe` · 2026-12-18 · ledger `Salt/TwinBar/WallLocal.lean:357`
 
 ```lean
-theorem parity_wall_unconditional (A : ℝ) (hA : 0 < A)
-    (Φ : BoundingSieve → ℝ)
-    (htol : ∀ (D : ℕ) (B : ℝ), ∀ s t, SieveAgree s t D B → |Φ s - Φ t| ≤ 2 * B)
-    (hcert : ∀ s, Φ s ≤ s.siftedSum) :
-    ∃ (C : ℝ) (x₀ : ℕ), 0 < C ∧ ∀ x : ℕ, x₀ ≤ x →
+theorem parity_wall_unconditional_local (A : ℝ) (hA : 0 < A) :
+    ∃ (C : ℝ) (x₀ : ℕ), 0 < C ∧ ∀ x : ℕ, x₀ ≤ x → ∀ Φ : BoundingSieve → ℝ,
+      (∀ s t, SieveAgree s t (Nat.sqrt x)
+          ((Nat.sqrt x : ℝ) + C * x * (1 + Real.log x) / (Real.log x) ^ A) →
+        |Φ s - Φ t| ≤ 2 * ((Nat.sqrt x : ℝ) + C * x * (1 + Real.log x) / (Real.log x) ^ A)) →
+      (∀ s, Φ s ≤ s.siftedSum) →
       Φ (sMinus x)
         ≤ 2 + 2 * ((Nat.sqrt x : ℝ) + C * x * (1 + Real.log x) / (Real.log x) ^ A)
 ```
@@ -231,7 +232,7 @@ theorem jacobian_conjecture_counterexample :
 
 ## Receipt
 
-Built at commit `bacf898591` on 2026-11-23; audit log sha256 `3adf79676d0efc69`, build log sha256 `101f2d8c7a47b0a1`.
+Built at commit `8302c16e67` on 2026-12-20; audit log sha256 `961eb56b49a9d5d4`, build log sha256 `e4a63cf3c7004614`.
 
 - build line (the 15 defining modules, rebuilt before the audit): `saltbuild EXIT=0` · tagged errors 0 · files git status lists 0->0
 - audit log: `saltbuild EXIT=0` · tagged errors 0 · files git status lists 0->0

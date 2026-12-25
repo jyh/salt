@@ -51,9 +51,9 @@ honest `0.363084`).
   by the c̄-weighted double sum `weightedPairSum` plus the `|pairSet|/log L₀`
   remainder.  This is the exact input the two Abel passes consume.
 
-The remaining analytic core — the two BJS-Lemma-20 Abel passes (steps 3–5) and the
+The analytic core left here — the two BJS-Lemma-20 Abel passes (steps 3–5) and the
 `t = N^τ` change of variables evaluating the double integral to `c̄/log N`
-(step 6) — is flagged (see `docs/blueprints/flags.md`, CNT2).
+(step 6) — landed since for the sharp sum: `weightedPairSum'_le_cbar` (`CountFinal`).
 
 No `sorry`, no `native_decide`, no new axioms.
 
@@ -68,14 +68,6 @@ open Salt.LS ArithmeticFunction
 open scoped BigOperators
 
 namespace Salt.Chen
-
-/-- Nat division is antitone in the denominator (local copy of the landed private
-`TripleCount.nat_div_le_div_denom`). -/
-private lemma nat_div_le_div_denom' {k a b : ℕ} (hab : a ≤ b) (ha : 0 < a) :
-    k / b ≤ k / a := by
-  refine (Nat.le_div_iff_mul_le ha).mpr ?_
-  calc (k / b) * a ≤ (k / b) * b := Nat.mul_le_mul (le_refl _) hab
-    _ ≤ k := Nat.div_mul_le_self k b
 
 /-- `x/m > (x:ℝ)/m − 1` for `0 < m` (local copy of the landed private
 `TripleCount.cast_div_ge`). -/
@@ -167,7 +159,7 @@ theorem per_pair_weighted_le {K : ℝ} (hK0 : 0 ≤ K)
   have hL3 : 3 ≤ Lfun x q := le_trans (by omega) hLvalL
   have hLU : Lfun x q ≤ Ufun x q := by
     rw [Lfun, Ufun]
-    refine nat_div_le_div_denom' ?_ hm
+    refine nat_div_le_div_denom ?_ hm
     calc q.1 * q.2 ≤ 2 * (q.1 * q.2) := by omega
       _ = 2 * q.1 * q.2 := by ring
   -- logs: L₀ ≤ log L ≤ log U
@@ -370,8 +362,8 @@ integral `∫_{1/8}^{1/3} (1/β)·I(β) dβ / log x` with (after `u = N^β`, `v 
 so `weightedPairSum·log x → c̄`.  This section evaluates the inner integral in
 closed form and identifies the resulting single integral with `cbar`
 (`Salt.Chen.cbar`) — the analytic HEART of the c̄ evaluation, landed here to
-de-risk the WALL.  What remains for step 6 is only the `(t,s) → (β,σ)` change of
-variables that produces this double integral from the Abel-pass output. -/
+de-risk the WALL.  What was left for step 6, the change of variables from the Abel-pass output,
+has landed since for the SHARP sum only: `weightedPairSum'_le_cbar` (`CountFinal.lean`). -/
 
 /-- **Step 6 core — the inner integral.**  For `β ∈ [1/8, 1/3]`, the partial-
 fraction integral evaluates in closed form:

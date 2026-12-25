@@ -197,7 +197,7 @@ lemma LFunction_dirichlet_re_le {q : ℕ} [NeZero q] (χ : DirichletCharacter �
 
 /-- Standing facts at any point of the half-plane `Re s > 1`: it is `≠ 1` (so `L(·,χ)` is
 differentiable there even for `χ = χ₀`), and `L(s,χ) ≠ 0`. -/
-private lemma pt_facts {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {s : ℂ}
+lemma pt_facts {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {s : ℂ}
     (hs : 1 < s.re) :
     (s ≠ 1) ∧ DifferentiableAt ℂ (LFunction χ) s ∧ LFunction χ s ≠ 0 := by
   have hne1 : s ≠ 1 := by

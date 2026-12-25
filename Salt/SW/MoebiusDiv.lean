@@ -262,10 +262,10 @@ theorem sum_Icc_zero_moebius (n : ℕ) :
     have hx0 : x = 0 := by omega
     subst hx0; simp
 
-/-! ## Phase 1 — the weighted partial sum converges (Abel summation against `mmuRate`) -/
+/-! ## Phase 1 — the weighted partial sum converges (Abel summation via `mmuRate_holds`) -/
 
-/-- The Abel-summand `bigO` domination `deriv(t⁻¹)·M_μ(⌊t⌋) = O(1/(t log²t))` (from `mmuRate` at
-`A=2`), feeding the Abel-summation limit theorem. -/
+/-- The Abel-summand `bigO` domination `deriv(t⁻¹)·M_μ(⌊t⌋) = O(1/(t log²t))` (from
+`mmuRate_holds` at `A=2`), feeding the Abel-summation limit theorem. -/
 theorem abelSummand_isBigO :
     (fun t : ℝ => deriv (fun x : ℝ => x⁻¹) t *
         ∑ k ∈ Finset.Icc 0 ⌊t⌋₊, ((moebius k : ℤ) : ℝ))

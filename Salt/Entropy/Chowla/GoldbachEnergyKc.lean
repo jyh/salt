@@ -45,7 +45,7 @@ import Salt.Entropy.Chowla.GoldbachEnergyN0
 open Finset
 open scoped BigOperators Pointwise
 
-open private u2 v2 G2 doubleSum2_eq_prod prod_L2_le_exp G2_nonneg cast_lcm_eq_prod2
+open private u2 v2 G2 doubleSum2_eq_prod prod_L2_le_exp G2_nonneg
   from Salt.Entropy.Chowla.GoldbachEnergyHsq2
 
 -- ⟦BYTE-FAITHFUL REPLAY⟧ every proof body below is the landed proof, copied verbatim so
@@ -114,7 +114,7 @@ theorem hFac2_lcm_sum_le_exp40 : ∀ (X : ℕ),
     have e2 : hFac2 d₂ = ∏ p ∈ d₂.primeFactors, u2 p := rfl
     have hlcm : (Nat.lcm d₁ d₂ : ℝ)
         = ∏ p ∈ d₁.primeFactors ∪ d₂.primeFactors, (p : ℝ) :=
-      cast_lcm_eq_prod2 hsq1 hsq2
+      Salt.Entropy.Chowla.cast_lcm_eq_prod hsq1 hsq2
     have hvvprod : (∏ p ∈ d₁.primeFactors ∪ d₂.primeFactors, v2 p)
         = 1 / (Nat.lcm d₁ d₂ : ℝ) := by
       simp only [v2, one_div]

@@ -166,7 +166,7 @@ lemma le_rpow_half_of_sq_le {x y : ℝ} (hx : 0 ≤ x) (h : x ^ 2 ≤ y) :
     _ = y ^ ((1 : ℝ) / 2) := (rpow_half_eq_sqrt y).symm
 
 /-- The block bottoms, from `24 ≤ e`. -/
-private lemma calE_floor_bounds {E : ℝ} (h : (24 : ℝ) ≤ E) :
+lemma calE_floor_bounds {E : ℝ} (h : (24 : ℝ) ≤ E) :
     (16 : ℝ) ≤ 2 * E * Real.log 2 ∧ (2 : ℝ) ≤ E * Real.log 2 := by
   have h1 : (24 : ℝ) * 0.6931471803 ≤ E * Real.log 2 :=
     mul_le_mul h Real.log_two_gt_d9.le (by norm_num) (by linarith)

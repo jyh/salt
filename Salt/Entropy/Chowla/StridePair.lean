@@ -29,7 +29,7 @@ slack term — every factor EXPLICIT in `mrtUniformityXiL2AffW_of_set`.
 THE STATEMENT ACT (Fable tier, freeze §3): the affine door at TAO'S OWN RANGE —
 `MRTUniformityXiL2AffW`, quantified over `H` with `R.a ∣ H` and `R.a·R.Hlo ≤ H`.  F1-D2's
 `R.Hlo ≤ H` was copied from the `h`-door and is WIDER than the affine windows (which start at
-`a·Hlo`, `Regime.lean:38`); and the affine arc bridge (`StridePairReceipt.nearRatTight_of_bigXiAff`)
+`a·Hlo`, `Regime.lean:38`); and the affine arc bridge (`nearRatTight_of_bigXiAffArcTight`)
 needs the `1/H` grid to carry `(b+h)η/a` EXACTLY, which is `a ∣ H` (Tao textdump:1296-1300,
 "H ≡ 0 (mod a)").  F1-D2 is untouched (iron rule 1); the wide door implies the windowed one
 (`mrtUniformityXiL2AffW_of_aff`), and the seam is cloned at the new range
@@ -117,7 +117,7 @@ R.a * R.Hlo / a`, `a := a`, every other field VERBATIM.  Field by field:
 new fields do — no cast lemma needed); `hω`, `heps`, `heps1`, `hC0`, `hHlohi`-free fields copy.
 `ha := ha`.  `hHlo : a ≤ R.a*R.Hlo/a` from `hloM` and `ha1096` (`omega`).  `hHlo_floor := hloM`.
 `hcoprime : (a : ℚ) ≤ eps²·(R.a*R.Hlo/a)/2` — from `hlo4` cast to `ℚ`: `4·⌈1/ε⌉₊⁴ ≤ Hlo'` gives
-`4 ≤ ε²·Hlo'·ε²·⌈1/ε⌉₊²/…`; the builders' shared script (`RegimeParam.lean:323-330`, `h4le :
+`4 ≤ ε²·Hlo'·ε²·⌈1/ε⌉₊²/…`; the builders' shared script (`RegimeParam.lean:312-319`, `h4le :
 4 ≤ eps²·Hlo`) yields `2 ≤ eps²·Hlo'/2 · (1/ε²)`… — simplest: from `hlo4`, `(1/ε)⁴ ≤ ⌈1/ε⌉₊⁴ ≤
 Hlo'/4`, so `ε²·Hlo'/2 ≥ 2/ε² ≥ 2·500² = 500000 ≥ 1096 ≥ a` using `heps500` (`nlinarith` after
 `one_div_le` at `ε ≤ 1/500`).  `hPNTwindow : √Hlo' ≤ ε²·Hlo'/2` — `regime_eps_window_facts`'s second
@@ -326,7 +326,7 @@ theorem bigXiAffD_card_le (a b h : ℕ) (eps : ℚ) (H : ℕ) [NeZero H] :
 
 /-- **F3-P8 (def).**  The Ξ-summed `L²` MRT door at a PLAIN regime over an ARBITRARY frequency-set
 family `Xi : (eps : ℚ) → (H : ℕ) → [NeZero H] → Finset (ZMod H)`: `MRTUniformityXiL2H h`
-(`ShiftFork.lean:538`) with `bigXiH h` replaced by `Xi`.  The road's door-L2 supply is generic in
+(`ShiftFork.lean`) with `bigXiH h` replaced by `Xi`.  The road's door-L2 supply is generic in
 the set (`parseval_insert_budget_door` takes `Xi` as a binder; the adapter reads the set only
 through `harc`, `hXi`, `hins`), so the road can be replayed once at `Xi` (MR side).  At `Xi :=
 bigXiH h` it is the landed door (`mrtUniformityXiL2Set_bigXiH_eq`, the anti-drift receipt); at
@@ -433,26 +433,6 @@ theorem mrtUniformityXiL2AffW_one_zero_eq (h : ℕ) (R : ChowlaRegime) (hR1 : R.
 
 /-! ## F3-P13–P16 — the measure transport: plain door over the affine set ⇒ affine door -/
 
-/-- **F3-P13 (class A, a private copy).**  `ChowlaFailure.lean:40`'s `logMeasure_integral_eq`,
-which is `private` to its module and was copied verbatim as `logMeasure_integral_eq_aff` in
-`StrideFork.lean:112` — ALSO private there.  Copy the 12-line body a third time (its proof is
-`f`-generic: `logMeasure` is a scaled finite sum of Dirac masses). -/
-private theorem logMeasure_integral_eq_pair (f : ℕ → ℝ) (x ω : ℕ) :
-    ∫ n, f n ∂(logMeasure x ω)
-      = (∑ n ∈ Finset.Ioc (x / ω) x, (n : ℝ)⁻¹)⁻¹
-          * ∑ n ∈ Finset.Ioc (x / ω) x, f n * (n : ℝ)⁻¹ := by
-  have hf : ∀ n ∈ Finset.Ioc (x / ω) x,
-      Integrable f ((n : ENNReal)⁻¹ • Measure.dirac n) := fun n hn =>
-    (integrable_dirac (by simp)).smul_measure
-      (ENNReal.inv_ne_top.mpr (by exact_mod_cast Nat.one_le_iff_ne_zero.mp (window_one_le hn)))
-  unfold logMeasure
-  rw [integral_smul_measure, integral_finsetSum_measure hf]
-  simp only [integral_smul_measure, integral_dirac, smul_eq_mul, ENNReal.toReal_inv,
-    ENNReal.toReal_natCast]
-  rw [norm_toReal]
-  congr 1
-  exact Finset.sum_congr rfl (fun n _ => mul_comm _ _)
-
 /-- **F3-P14 (class A — v2, was B) — the image window sits INSIDE the scaled window.**
 For `0 ≤ f ≤ M` and `x = a * x'`: the image `{a·n : x'/ω < n ≤ x'}` (F1-S1's window) is a
 SUBSET of the plain window `(a·x'/ω, a·x']` at `(a·x', ω)`, unconditionally: writing `x' = qω + r`
@@ -464,8 +444,8 @@ freeze §2 price; no number moves.)  Route: `Finset.sum_le_sum_of_subset_of_nonn
 inclusion (`Finset.mem_image`, `Finset.mem_Ioc`; the inequality `a * x' / ω < a * (q + 1)` by
 `Nat.div_lt_iff_lt_mul` at `0 < ω` — case-split `rcases Nat.eq_zero_or_pos ω`, at `ω = 0` both
 Nat floors are `0` and the image sits in `Ioc 0 (a·x')` — then `Nat.lt_of_div_lt_div`-free
-arithmetic: `a * x' < a * (q+1) * ω` from `x' < (q+1)·ω`, `Nat.lt_div_add_one_mul_self`… or
-`Nat.div_add_mod x' ω` + `Nat.mod_lt` + `nlinarith`), then `le_add_of_nonneg_right` with
+arithmetic: `a * x' < a * (q+1) * ω` from `x' < (q+1)·ω`, itself from
+`Nat.lt_succ_self` by `Nat.div_lt_iff_lt_mul`), then `le_add_of_nonneg_right` with
 `0 ≤ M/(…)` from `0 ≤ M` (`le_trans (hf0 0) (hfM 0)`) and a positive denominator.  At `a = 1`
 the image is the window. -/
 theorem sum_window_image_le (a x' ω : ℕ) (ha : 0 < a) (f : ℕ → ℝ) (M : ℝ)
@@ -501,7 +481,7 @@ theorem sum_window_image_le (a x' ω : ℕ) (ha : 0 < a) (f : ℕ → ℝ) (M : 
 For `0 ≤ f ≤ M`, with `Z(x, ω) := Σ_{n ∈ Ioc (x/ω) x} 1/n`:
 `∫ f dμ_aff(a, x', ω) ≤ a·(Z(a x', ω)/Z(x', ω))·∫ f dμ(a x', ω) + a·M/((a·(x'/ω)+1)·Z(x', ω))`.
 Proof: `integral_logMeasureAff` (F1-M3) turns the left side into `∫ f(a n) dμ(x', ω)`;
-`logMeasure_integral_eq_pair` writes both integrals as normalised sums; `sum_window_aff_eq`
+`integral_logMeasure_eq` writes both integrals as normalised sums; `sum_window_aff_eq`
 (F1-S1, with `f m / m` spelled as `f m * m⁻¹` — `div_eq_mul_inv`) reindexes the left sum to the
 image; `sum_window_image_le` bounds the image sum; multiply through by `Z(x', ω)⁻¹ > 0`
 (`harmonic_window_bounds` gives `Z ≥ log ω − 1 > 0` at `log ω ≥ 2`, i.e. `hω : 8 ≤ ω`).  Every
@@ -547,7 +527,7 @@ theorem integral_logMeasureAff_le_plain (a x' ω : ℕ) (ha : 0 < a) (hx : 2 ≤
     refine mul_le_mul_of_nonneg_left ?_ (le_of_lt (inv_pos.mpr hZp'))
     rw [← mul_add]
     exact mul_le_mul_of_nonneg_left hSi hAv
-  rw [integral_logMeasureAff, logMeasure_integral_eq_pair, logMeasure_integral_eq_pair]
+  rw [integral_logMeasureAff, integral_logMeasure_eq, integral_logMeasure_eq]
   have hre : ∑ n ∈ Finset.Ioc (x' / ω) x', f (a * n) * (n : ℝ)⁻¹
       = (a : ℝ) * ∑ m ∈ (Finset.Ioc (x' / ω) x').image (fun n => a * n), f m / (m : ℝ) := by
     rw [← sum_window_aff_eq a x' ω ha f]

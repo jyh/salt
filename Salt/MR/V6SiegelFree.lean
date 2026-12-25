@@ -447,7 +447,7 @@ open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
 open private flatRootCap_arc from Salt.MR.HloExportMRFlatRoot
-/-- **⟦STANDOFF TWIN⟧** `m4_exit_socket_split_sq_arc_flatRoot` (`Salt/MR/HloExportMRFlatRoot.lean:72`): its statement under the three standoff
+/-- **⟦STANDOFF TWIN⟧** `m4_exit_socket_split_sq_arc_flatRoot` (`Salt/MR/HloExportMRFlatRoot.lean:71`): its statement under the three standoff
 binders, its proof verbatim with `log_chowla_two_budget_head_g_sq_count_hloCap_pinned_flat` replaced by their twins. -/
 theorem m4_exit_socket_split_sq_arc_flatRoot_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) (A₀ : ℝ) (hA₀ : 162 ≤ A₀) :
@@ -946,7 +946,7 @@ noncomputable section
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
-/-- **⟦STANDOFF TWIN⟧** `m4_hcap_at_door_perBlock_gk` (`Salt/MR/M4CapWire.lean:1503`): its statement under the three standoff
+/-- **⟦STANDOFF TWIN⟧** `m4_hcap_at_door_perBlock_gk` (`Salt/MR/M4CapWire.lean:1491`): its statement under the three standoff
 binders, its proof verbatim with `m4_rowChi_capstone_perBlock` replaced by their twins. -/
 theorem m4_hcap_at_door_perBlock_gk_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) (K : ℕ) :
@@ -1012,7 +1012,7 @@ noncomputable section
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
-/-- **⟦STANDOFF TWIN⟧** `m4_fuse_hcap_of_capWS_gk` (`Salt/MR/S12FuseCompose.lean:711`): its statement under the three standoff
+/-- **⟦STANDOFF TWIN⟧** `m4_fuse_hcap_of_capWS_gk` (`Salt/MR/S12FuseCompose.lean:668`): its statement under the three standoff
 binders, its proof verbatim with `m4_hcap_at_door_perBlock_gk` replaced by their twins. -/
 theorem m4_fuse_hcap_of_capWS_gk_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) (K : ℕ) :
@@ -2143,7 +2143,7 @@ noncomputable section
 open scoped BigOperators
 open MeasureTheory
 open Salt.Entropy.Chowla
-/-- **⟦STANDOFF TWIN⟧** `m4_hcap_at_door_perBlock_L_gk` (`Salt/MR/M4CapWireLinear.lean:998`): its statement under the three standoff
+/-- **⟦STANDOFF TWIN⟧** `m4_hcap_at_door_perBlock_L_gk` (`Salt/MR/M4CapWireLinear.lean:973`): its statement under the three standoff
 binders, its proof verbatim with `m4_rowChi_capstone_perBlock` replaced by their twins. -/
 theorem m4_hcap_at_door_perBlock_L_gk_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) (K : ℕ) :
@@ -2211,7 +2211,7 @@ open MeasureTheory
 open Salt.Entropy.Chowla
 set_option maxHeartbeats 1000000 in
 -- The twin re-elaborates the landed proof, so it keeps the landed declaration's heartbeat room.
-/-- **⟦STANDOFF TWIN⟧** `m4_fuse_hcap_of_capWS_L_gk` (`Salt/MR/S16FlatTerminalLinear.lean:2043`): its statement under the three standoff
+/-- **⟦STANDOFF TWIN⟧** `m4_fuse_hcap_of_capWS_L_gk` (`Salt/MR/S16FlatTerminalLinear.lean:2035`): its statement under the three standoff
 binders, its proof verbatim with `m4_hcap_at_door_perBlock_L_gk` replaced by their twins. -/
 theorem m4_fuse_hcap_of_capWS_L_gk_of_standoff {cS : ℝ} (hcS : 0 < cS)
     (hSieg : Salt.SW.NoSiegelZerosAt cS) (K : ℕ) :

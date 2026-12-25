@@ -9,13 +9,17 @@ semantics: a pattern matches the WHOLE path; `*` matches any run of characters e
 including `/`, and a leading `**/` also matches zero directories; `?` matches one character that is not `/`.
 The list is READ FROM THE WORKFLOW FILE, never typed here.
 
+DOES THE REACH CENSUS WALK WHAT THIS RUN BUILT (the workflow's `census` job). On a pull_request, iff `build` runs and a
+changed path matches the `paths:` list of `.github/workflows/reach_census.yml`, which is read from that file. The run that
+file's own trigger starts asks the same `--decide`, and stops when it reads run=true: one census a pull request.
+
 DOES THE VACUITY CHECK PASS (the workflow's `vacuity` job). On positive evidence only: the gate's own step
 wrote verdict=GREEN, or a successful decision said no input changed and `build` was skipped. A red gate, an
 unmeasured one, a failed or cancelled build, a failed decision: each fails.
 
   python3 scripts/lean_ci_paths_check.py --files docs/RESULTS.md papers/x.tex   -> SKIP  (rc 1)
   python3 scripts/lean_ci_paths_check.py --files Salt/Foo.lean docs/RESULTS.md  -> RUN   (rc 0)
-  python3 scripts/lean_ci_paths_check.py --decide pull_request                  -> run=true|false  (rc 0)
+  python3 scripts/lean_ci_paths_check.py --decide pull_request                  -> run=true|false, census=true|false  (rc 0)
   python3 scripts/lean_ci_paths_check.py --context        (reads INPUTS_RESULT RUN BUILD_RESULT VERDICT; rc 0 | 1)
       on a FAIL it also prints `::error title=no census verdict: <step> failed::<why>` and appends the same words to
       $GITHUB_STEP_SUMMARY; <step> is the first step of the `build` job that stopped, read from $JOBS_JSON
@@ -41,13 +45,15 @@ level are pinned exactly, as written, so a key ADDED beside a pinned value (`she
 workflow's own `env:`, are not read; the annotation is checked against the toolkit's escaping rules as written down here, not read back from the
 check run.
 """
-import argparse, json, os, re, subprocess, sys, tempfile
+import argparse, contextlib, io, json, os, re, subprocess, sys, tempfile
 
 WF = ".github/workflows/lean_action_ci.yml"
+REACH_WF = ".github/workflows/reach_census.yml"
 LIMITS = ("LIMITS: documented path semantics reproduced, GitHub not called; the workflow's job wiring is not run here, only "
           "its binding lines are pinned as live text (a comment does not count; the shell's semantics are not read), and the "
           "key sets of the census step, the verdict step, the vacuity job, the build job and the workflow's top level are "
-          "pinned exactly, so an added key fails in any spelling; keys inside the other steps and jobs are not read; "
+          "pinned exactly, so an added key fails in any spelling; keys inside the other steps and jobs, and the contents "
+          "of the workflow's own `env:` (a `BASH_ENV` there passes), are not read; "
           "the annotation is pinned to the toolkit's escaping rules as documented, not read back from a check run")
 
 def load_patterns(path=WF):
@@ -64,6 +70,31 @@ def load_patterns(path=WF):
             pats.append(line.strip())
     if not pats:
         raise SystemExit(f"no LEAN_CI_PATHS block in {path}")
+    return pats
+
+def load_reach_paths(path=REACH_WF):
+    """The `paths:` list of the reach census's `pull_request:` trigger, read as text: one single-quoted pattern a line.
+    A line inside the list in any other form that YAML takes (double quotes, no quotes, a comment behind the item) is
+    refused by name: a list cut short there would send a change of the paths behind it to neither road."""
+    pats, at = [], None
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            text = line.strip()
+            if at is None:
+                if line.rstrip() == "  pull_request:": at = "trigger"
+            elif at == "trigger":
+                if line.rstrip() == "    paths:": at = "paths"
+                elif text and not text.startswith("#"): break
+            else:
+                if not text or text.startswith("#"): continue
+                m = re.match(r"^      - '([^']+)'$", line.rstrip())
+                if m: pats.append(m.group(1)); continue
+                if text.startswith("-") or len(line) - len(line.lstrip()) > 4:
+                    raise SystemExit(f"{path}: a line of the pull_request paths that this reader cannot read: {text!r} "
+                                     "(write each as `      - 'pattern'`, a comment on a line of its own)")
+                break
+    if not pats:
+        raise SystemExit(f"no pull_request paths in {path}")
     return pats
 
 def to_regex(pat):
@@ -86,6 +117,13 @@ def decide_run(event, files, pats):
     if event != "pull_request" or not files:
         return True
     return decide(files, pats)[0] == "RUN"
+
+def decide_census(event, files, pats, reach_pats):
+    """Does this run's `census` job walk the build? A pull_request's does when `build` runs and a changed path is one
+    of the census's own. Any other event answers False here: a dispatch asks by its input, and main has its nightly."""
+    if event != "pull_request" or not decide_run(event, files, pats):
+        return False
+    return not files or decide(files, reach_pats)[0] == "RUN"
 
 def changed_files(base="HEAD^1", head="HEAD", cwd="."):
     """Every path that differs, a rename as BOTH its names, unquoted (-z)."""
@@ -214,6 +252,15 @@ RUN_FIXTURES = [  # (event, changed files, build runs?)
     ("pull_request", ["scripts/vacuity/baseline-bundles.tsv"], True),
     ("pull_request", [], True),                       # no change list is not "nothing changed"
 ] + [(event, ["docs/RESULTS.md"], True) for event in ALWAYS_BUILD]  # main builds on every one of its events, as before
+
+CENSUS_FIXTURES = [  # (event, changed files, the census job walks this run's build?)
+    ("pull_request", ["Salt/MR/X.lean"], True),
+    ("pull_request", ["docs/RESULTS.md", "SaltC1/MaynardK/X.lean"], True),
+    ("pull_request", ["docs/RESULTS.md"], False),                      # no build here: the census file's own run walks
+    ("pull_request", ["scripts/vacuity/baseline-bundles.tsv"], False),  # a build, and nothing that the census reads
+    ("pull_request", ["scripts/vacuity_census.py", "docs/RESULTS.md"], True),
+    ("pull_request", [], True),                                        # no change list is not "nothing changed"
+] + [(event, ["Salt/MR/X.lean"], False) for event in ALWAYS_BUILD]
 
 CONTEXT_FIXTURES = [  # (inputs result, run, build result, verdict output, passes?, label)
     ("success", "true", "success", "GREEN", True, "the gate ran green"),
@@ -401,6 +448,8 @@ def job_shape(path, job):
             shape["maps"][section][key.strip()] = val.strip()
     return shape
 
+HANDED = "salt-build-${{ github.sha }}"        # the artifact's name, on both sides of the hand-over
+WANTS_CENSUS = "${{ github.event_name == 'pull_request' || inputs.census }}"
 VACUITY_JOB = "vacuity"
 VACUITY_CONTEXT = "the vacuity gate is green, or no Lean input changed"   # a required context is matched by this name
 
@@ -625,6 +674,83 @@ def self_test(path=WF):
         and dec["run"] == ["set -euo pipefail", "python3 scripts/lean_ci_paths_check.py --self-test",
                            'python3 scripts/lean_ci_paths_check.py --decide "$GITHUB_EVENT_NAME" >> "$GITHUB_OUTPUT"'],
         f"inputs' output `run` is the decide step's, and that step runs the self-test and then --decide into $GITHUB_OUTPUT (got {inp['maps'].get('outputs')}, {dec['run']})")
+    # --- the reach census on this run's build ------------------------------------------------------------------------
+    try:
+        reach_pats, unread = load_reach_paths(REACH_WF), ""
+    except (SystemExit, OSError, ValueError) as e:
+        reach_pats, unread = [], str(e)
+    arm(not unread, f"the reach census's own path list is read whole (got {unread!r})")
+    with open(REACH_WF, encoding="utf-8") as f:
+        reach_text = f.read()
+    with tempfile.TemporaryDirectory() as d:
+        probe = os.path.join(d, "reach.yml")
+        for form, item in (("double quotes", '      - "Salt.lean"\n'), ("no quotes", "      - Salt.lean\n"),
+                           ("a comment behind the item", "      - 'Salt.lean' # the root\n"), ("an item at the key's own depth", "    - 'Salt.lean'\n")):
+            with open(probe, "w", encoding="utf-8") as f:
+                f.write(reach_text.replace("      - 'Salt.lean'\n", item))
+            try:
+                got = f"{len(load_reach_paths(probe))} paths"
+            except SystemExit as e:
+                got = str(e)
+            arm(reach_text.count("      - 'Salt.lean'\n") == 1 and repr(item.strip()) in got,
+                f"an item of that list in another form ({form}) is refused by name, never the end of the list (got {got!r})")
+    # main() with a list that cannot be read: the Lean run's own answer stands, and the census walks what is built.
+    def unreadable(path=REACH_WF):
+        raise SystemExit("the list cannot be read")
+    kept = {k: globals()[k] for k in ("load_reach_paths", "changed_files")}
+    for event, files, want in (("pull_request", ["Salt.lean"], "run=true\ncensus=true\n"), ("pull_request", ["papers/x.tex"], "run=false\ncensus=false\n"),
+                               ("schedule", [], "run=true\ncensus=false\n")):
+        out, argv = io.StringIO(), sys.argv
+        globals().update(load_reach_paths=unreadable, changed_files=lambda files=files: files)
+        sys.argv = [argv[0], "--decide", event, "--workflow", path]
+        try:
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                main()
+        except SystemExit as e:
+            out.write(f"died: {e}")
+        finally:
+            sys.argv = argv; globals().update(kept)
+        arm(out.getvalue() == want, f"--decide {event} on {files} with an unreadable census list prints {want!r} (got {out.getvalue()!r})")
+    for must in ("Salt/**/*.lean", "SaltC1/**/*.lean", "docs/RESULTS.md", "scripts/o13_census.py", REACH_WF):
+        arm(must in reach_pats, f"the reach census's own path list holds {must!r}")
+    for event, files, want in CENSUS_FIXTURES:
+        got = decide_census(event, files, load_patterns(path), reach_pats)
+        arm(got is want, f"census on {event} {files}: want {want}, got {got}")
+    cns = job_shape(path, "census")
+    arm(key_set(cns) == ["if", "name", "needs", "permissions", "uses", "with"] and cns["keys"].get("uses") == "./" + REACH_WF
+        and cns["keys"].get("needs") == "[inputs, build]" and cns["maps"].get("permissions") == {"contents": "read"},
+        f"the census job calls {REACH_WF} after inputs and build, reads contents and nothing more (got {cns['keys']}, {cns['maps'].get('permissions')})")
+    arm(cns["keys"].get("if") == "${{ !cancelled() && needs.build.result == 'success' && ((github.event_name == 'pull_request' && "
+        "needs.inputs.outputs.census != 'false') || inputs.census) }}",
+        f"the census job runs on a build that succeeded, on a pull_request unless the decision said false, or when a dispatch asks (got {cns['keys'].get('if')!r})")
+    pack, hand = step_of(bld, "Pack the build for the reach census"), step_of(bld, "Hand the build over to the reach census")
+    up = hand["maps"].get("with", {})
+    arm(up.get("name") == HANDED and cns["maps"].get("with") == {"handed": HANDED},
+        f"the artifact is uploaded and asked for under ONE name, which carries the commit (got {up.get('name')!r}, {cns['maps'].get('with')})")
+    arm(up.get("retention-days") == "1" and up.get("if-no-files-found") == "error" and up.get("path") == "${{ runner.temp }}/salt-build.tar.zst",
+        f"the artifact is the packed build, kept for one day, and an empty one is an error (got {up})")
+    arm(all(x["keys"].get("if") == WANTS_CENSUS and x["keys"].get("continue-on-error") == "true" for x in (pack, hand)),
+        "the two hand-over steps run where the census will, and a failed one does not fail build")
+    names = [x["keys"].get("name") for x in bld["steps"]]
+    arm(pack["keys"].get("name") in names and names.index(pack["keys"]["name"]) < names.index(hand["keys"].get("name")) < names.index(CENSUS_STEP),
+        f"the build is packed, then handed over, before the vacuity census (a runner lost there costs the census nothing it had) (got {names})")
+    arm(inp["maps"].get("outputs", {}).get("census") == "${{ steps.decide.outputs.census }}", "inputs' output `census` is the decide step's")
+    road, walk = job_shape(REACH_WF, "road"), job_shape(REACH_WF, "census")
+    ask = step_of(road, "Does the Lean workflow hand its build to a census of its own")
+    arm(road["maps"].get("outputs") == {"walk": "${{ steps.road.outputs.walk }}"} and ask["keys"].get("id") == "road"
+        and 'python3 scripts/lean_ci_paths_check.py --decide "$GITHUB_EVENT_NAME" > road.txt' in ask["run"]
+        and "if grep -qx 'run=true' road.txt; then" in ask["run"] and checkout_depths(road) == ["2"],
+        "the census file's first job asks this script whether the Lean workflow builds, at depth 2")
+    arm(walk["keys"].get("needs") == "road" and walk["keys"].get("if") == "${{ !cancelled() && needs.road.outputs.walk != 'false' }}",
+        f"the walk is left out only on an explicit `false` (a failed decision still walks) (got {walk['keys'].get('if')!r})")
+    take, fall = step_of(walk, "Take the build that this run hands over"), step_of(walk, "Restore salt build cache (prefix, read only)")
+    arm(take["keys"].get("continue-on-error") == "true" and take["maps"].get("with", {}).get("name") == "${{ inputs.handed }}"
+        and fall["keys"].get("if") == "${{ steps.handed.outputs.ok != 'true' }}",
+        "a hand-over that fails falls back to main's cache, and one that works does not restore over it")
+    with open(REACH_WF, encoding="utf-8") as f:
+        groups = [cut_comment(ln.strip()) for ln in f if ln.startswith("  group:")]
+    arm(groups == ["group: reach-census-${{ inputs.handed && 'handed-' || '' }}${{ github.ref }}"],
+        f"the two roads of one pull request are in two concurrency groups, or they would cancel each other (got {groups})")
     # changed_files' argv: without --no-renames a PR that renames its only Lean input to a non-input path lists one name, the new one, and reads SKIP.
     # The program is replaced by a recorder, so nothing here touches a repository.
     asked, real_run = [], subprocess.run
@@ -662,9 +788,17 @@ def main():
         pats = load_patterns(a.workflow)
         files = changed_files() if a.decide == "pull_request" else []
         run = decide_run(a.decide, files, pats)
-        # stdout is $GITHUB_OUTPUT: one line, nothing else
+        # stdout is $GITHUB_OUTPUT: two lines, nothing else. `run` goes first and alone: a census list that cannot be
+        # read is the census's trouble, and the census then walks every build that runs.
         print(f"run={'true' if run else 'false'}")
-        print(f"decide: {a.decide}, {len(files)} changed path(s), build {'RUNS' if run else 'is SKIPPED'}", file=sys.stderr)
+        try:
+            census = decide_census(a.decide, files, pats, load_reach_paths() if a.decide == "pull_request" else [])
+        except (SystemExit, OSError, ValueError) as e:
+            census = run
+            print(f"decide: the reach census's path list was not read, so it walks if the build runs: {e}", file=sys.stderr)
+        print(f"census={'true' if census else 'false'}")
+        print(f"decide: {a.decide}, {len(files)} changed path(s), build {'RUNS' if run else 'is SKIPPED'}, "
+              f"the reach census {'walks this build' if census else 'does not walk this build by itself'}", file=sys.stderr)
         return 0
     if a.files is None: ap.error("give --files, --decide, --context or --self-test")
     verdict, hits = decide(a.files, load_patterns(a.workflow))

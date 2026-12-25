@@ -39,9 +39,9 @@ For `χ` REAL (`χ² = 1`) one has `χ⁻¹ = χ`, and `L(1,χ)` is a positive r
 
 The corresponding non-vanishing `L(0,χ) ≠ 0` (`LFunction_apply_zero_ne_zero_odd`) is
 unconditional: it transports mathlib's `LFunction_apply_one_ne_zero` across the same identity.
-So the *qualitative* half of the mission's `O-1` is landed; only the *quantitative* floor is not.
+So the *qualitative* half of the mission's `O-1` is here; the *quantitative* floor needs one value.
 
-## THE ZENO (exact) — one missing mathlib value
+## THE ZENO (exact) — one missing mathlib value (proved since: `sawtoothOdd`, `Sawtooth.lean`)
 
 The floor `1/N ≤ ‖L(0,χ)‖` is the classical rationality
 `L(0,χ) = −(1/N)·Σ_{a} a·χ(a) ∈ (1/N)·ℤ \ {0}`.  Everything about it is landed here EXCEPT one
@@ -215,8 +215,8 @@ theorem rpow_three_halves {x : ℝ} (hx : 0 ≤ x) : x ^ (3 / 2 : ℝ) = x * Rea
 the floor `1/N ≤ ‖L(0,χ)‖` upgrades to the effective grade `π·N^{−3/2} ≤ (L(1,χ)).re`.
 
 Every ingredient is landed: the functional equation, `‖W(χ)‖ = 1`, `Gammaℝ 1 = 1`,
-`Gammaℝ 2 = 1/π`, and the positivity of `L(1,χ)`.  Only the hypothesis `hfloor` is open — see
-§5. -/
+`Gammaℝ 2 = 1/π`, and the positivity of `L(1,χ)`.  `hfloor` is §5's, granted `SawtoothOdd`,
+which `sawtoothOdd` (`Sawtooth.lean`) proves. -/
 theorem L1_lower_odd_of_L0_floor {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}
     (hprim : χ.IsPrimitive) (hodd : χ.Odd) (hsq : χ ^ 2 = 1) (hχ1 : χ ≠ 1)
     (hfloor : 1 / (N : ℝ) ≤ ‖LFunction χ 0‖) :
@@ -231,7 +231,7 @@ theorem L1_lower_odd_of_L0_floor {N : ℕ} [NeZero N] {χ : DirichletCharacter �
         field_simp
     _ ≤ Real.pi * ‖LFunction χ 0‖ * ((N : ℝ) * Real.sqrt N) := by gcongr
 
-/-! ## §5 — the one open input: the sawtooth value of `hurwitzZetaOdd` at `s = 0` -/
+/-! ## §5 — the one input: the sawtooth value of `hurwitzZetaOdd` at `s = 0` (`Sawtooth.lean`) -/
 
 /-- **THE ZENO, as a named `Prop`.**  `hurwitzZetaOdd x 0 = 1/2 − x` for `x ∈ (0,1)` — the `k = 0`
 case of `HurwitzZeta.hurwitzZeta_neg_nat`, which mathlib states only for `k ≠ 0` (see the module

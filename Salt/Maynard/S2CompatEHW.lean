@@ -108,14 +108,6 @@ theorem abs_S2mW_sub_compatMainW_le (k K₀ N R ν₀ W' D : ℕ) (m : Fin k)
 /-! ## Fiber-count helpers, free-`W'` (mirrors of `S2FiberCount.lean`'s
 private chain, which is file-local and thus reproduced here). -/
 
-/-- The lcm of two squarefrees is squarefree. -/
-private theorem lcmSquarefreeW {a b : ℕ} (ha : Squarefree a) (hb : Squarefree b) :
-    Squarefree (Nat.lcm a b) := by
-  apply Nat.squarefree_of_factorization_le_one (Nat.lcm_ne_zero ha.ne_zero hb.ne_zero)
-  intro p
-  rw [Nat.factorization_lcm ha.ne_zero hb.ne_zero, Finsupp.sup_apply]
-  exact sup_le (ha.natFactorization_le_one p) (hb.natFactorization_le_one p)
-
 /-- Each combined lcm coordinate is coprime to `W'` (both `dᵢ, eᵢ` are). -/
 private theorem lcmCoprimeWW {k R W' : ℕ} {d e : Fin k → ℕ}
     (hd : d ∈ kSieveIndex k R W') (he : e ∈ kSieveIndex k R W') (i : Fin k) :
@@ -157,7 +149,7 @@ private theorem qModWSquarefreeW {k R W' : ℕ} (hW' : Squarefree W') {d e : Fin
   have hdsq := ((mem_kSieveIndex_iff d).mp hd).1
   have hesq := ((mem_kSieveIndex_iff e).mp he).1
   have hprodsq : Squarefree (∏ i, Nat.lcm (d i) (e i)) :=
-    squarefree_prod_coprime _ _ (fun i _ => lcmSquarefreeW (hdsq i) (hesq i))
+    squarefree_prod_coprime _ _ (fun i _ => lcm_squarefree (hdsq i) (hesq i))
       (fun i _ j _ hij => lcmPairwiseCoprimeW hd he hcompat hij)
   have hcopW : Nat.Coprime W' (∏ i, Nat.lcm (d i) (e i)) :=
     Nat.Coprime.prod_right (fun i _ => lcmCoprimeWW hd he i)

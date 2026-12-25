@@ -17,8 +17,8 @@ obstruction).  This file is the house wiring pass: the two conditional
 headlines of `Salt/TwinBar/Wall.lean` restated with the hypothesis GONE.
 
 No proof content here — pure composition through
-`LambdaSummatory_of_MmuRate`.  The wall's mathematics is unchanged; its
-conditionality is over.
+`LambdaSummatory_of_MmuRate`.  The effective wall asks a valid `Φ` for tolerance at EVERY level,
+which forces `Φ ≤ 0`; the form with tolerance at one level is in `Salt/TwinBar/WallLocal.lean`.
 -/
 
 namespace Salt.TwinBar
@@ -37,9 +37,9 @@ can cite.  QUEUE.md P1 fill 5b. -/
 theorem lambdaSummatory_holds (A : ℝ) (hA : 0 < A) : LambdaSummatory A :=
   LambdaSummatory_of_MmuRate Salt.SW.mmuRate_holds A hA
 
-/-- **The effective parity wall, UNCONDITIONAL.**  `parity_wall_effective`
-with the `LambdaSummatory` slot discharged by the landed
-`Salt.SW.mmuRate_holds`. -/
+/-- **The effective parity wall, tolerance at every level**: `parity_wall_effective` with its
+`LambdaSummatory` slot discharged.  `htol` and `hcert` force `Φ ≤ 0` everywhere (WallLocal.lean,
+`tolerant_every_level_nonpos`): the form to cite is `parity_wall_unconditional_local`. -/
 theorem parity_wall_unconditional (A : ℝ) (hA : 0 < A)
     (Φ : BoundingSieve → ℝ)
     (htol : ∀ (D : ℕ) (B : ℝ), ∀ s t, SieveAgree s t D B → |Φ s - Φ t| ≤ 2 * B)
@@ -50,9 +50,9 @@ theorem parity_wall_unconditional (A : ℝ) (hA : 0 < A)
   parity_wall_effective A hA
     (lambdaSummatory_holds A hA) Φ htol hcert
 
-/-- **No parity-beating certificate, UNCONDITIONAL.**  The Q6a headline with
-its last hypothesis discharged: no tolerant certificate lower-bounds a
-positive fraction of the sifted sum, full stop. -/
+/-- **No parity-beating certificate (given `hcert`).**  The Q6a headline with
+`LambdaSummatory` discharged: no tolerant `Φ` with `hcert : ∀ s, Φ s ≤ s.siftedSum`
+lower-bounds a positive fraction of the sifted sum. -/
 theorem no_parity_beating_certificate_unconditional (A : ℝ) (hA : 2 < A)
     (D : ℕ) (hD : 2 ≤ D) (Φ : BoundingSieve → ℝ)
     (htol : ∀ s t (B : ℝ), SieveAgree s t D B → |Φ s - Φ t| ≤ 2 * B)

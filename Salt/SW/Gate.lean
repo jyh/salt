@@ -55,7 +55,7 @@ set_option maxHeartbeats 1200000 in
 data `N = h·P`, `Q ≤ P`, `1 ≤ P`, the discrepancy `|S − N/φ|` is `≤ Km·N/Q` with
 `Km = 1/2 + K₀·(1+D)`. Pure real arithmetic: the substitution `h·N/P = h²`
 collapses both jaws to `h²`-scaled inequalities. -/
-private lemma gate_arith (N h P Q φ K₀ D S pp p0 pm Km : ℝ)
+lemma gate_arith (N h P Q φ K₀ D S pp p0 pm Km : ℝ)
     (hh : 0 < h) (hP : 0 < P) (hQ : 0 < Q) (hφ : 1 ≤ φ)
     (hK₀ : 0 < K₀) (hD : (16 : ℝ) ≤ D)
     (hPQ : Q ≤ P) (hP1 : 1 ≤ P)
@@ -371,7 +371,7 @@ theorem siegelWalfisz_holds : Salt.BV.SiegelWalfisz := by
 
 /-- **Bounded prime gaps, unconditionally.** The one-line composition of the
 just-landed gate with the already-landed `Salt.BV.bounded_gaps_of_siegelWalfisz`
-(the full Bombieri–Vinogradov + Maynard chain). This is the headline the whole
+(the whole chain, Bombieri–Vinogradov + Maynard). This is the headline the whole
 project builds toward: infinitely many pairs of primes within a bounded gap. -/
 theorem bounded_gaps_unconditional :
     ∃ C : ℕ, ∀ N : ℕ, ∃ p q : ℕ, N < p ∧ N < q ∧ p ≠ q ∧ p.Prime ∧ q.Prime ∧

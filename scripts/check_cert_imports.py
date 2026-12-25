@@ -163,11 +163,24 @@ def self_test(root):
             rc = report(tree_files(tmp), "a copy with %r planted at the %s" % (planted, where))
             target.write_text(orig, encoding="utf-8")
             results.append((planted, where, want, rc))
-    ok = clean == 0 and all(rc == want for _, _, want, rc in results)
+        cli_dir = Path(tmp) / "scripts"
+        cli_dir.mkdir(exist_ok=True)
+        cli = cli_dir / "check_cert_imports.py"
+        shutil.copyfile(Path(__file__).resolve(), cli)
+        c_ok = subprocess.run([sys.executable, str(cli)], capture_output=True, text=True).returncode
+        target = dst / "Data.lean"
+        orig = target.read_text(encoding="utf-8")
+        target.write_text(PLANTS[0][0] + orig, encoding="utf-8")
+        c_bad = subprocess.run([sys.executable, str(cli)], capture_output=True, text=True).returncode
+        target.write_text(orig, encoding="utf-8")
+    cli_ok = (c_ok, c_bad) == (0, 1)
+    ok = clean == 0 and cli_ok and all(rc == want for _, _, want, rc in results)
     for planted, where, want, rc in results:
         print("self-test: planted %r at the %s -> exit %d (must be %d)%s"
               % (planted, where, rc, want, "" if rc == want else "  <-- WRONG"))
     print("self-test: clean copy -> exit %d (must be 0)" % clean)
+    print("self-test: CLI verdict clean -> %d, planted -> %d (must be 0, 1)%s"
+          % (c_ok, c_bad, "" if cli_ok else "  <-- WRONG"))
     print("self-test %s" % ("PASSED" if ok else "FAILED"))
     return 0 if ok else 1
 

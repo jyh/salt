@@ -27,11 +27,11 @@ the geometric tail `∑ e^{−i} ≤ 1/(1 − e^{−1}) ≤ 2`.
 
 ## The `σb`-free continuity re-cut
 
-`Lemma7EF`'s continuity chain is `private`, so §"Continuity helpers" re-cuts the pieces the B3
-envelope needs. The one deliberate difference is recorded there: that chain's
-`0 < σb + 1` hypothesis is used only to discharge `ContinuousOn.rpow_const`'s side goal by
-`Or.inr`, and on `[3,∞)` the base is `≥ 3 ≠ 0`, so `Or.inl` discharges it with NO hypothesis on
-`σb` — which is what `continuousOn_efEnvelopeB3_ceilFun`'s frozen binder list allows.
+`Lemma7EF`'s continuity chain is `private` but for `cont_log_comp`, so §"Continuity helpers"
+re-cuts the other pieces the B3 envelope needs. The one deliberate difference is recorded there:
+that chain's `0 < σb + 1` hypothesis is used only to discharge `ContinuousOn.rpow_const`'s side
+goal by `Or.inr`, and on `[3,∞)` the base is `≥ 3 ≠ 0`, so `Or.inl` discharges it with NO
+hypothesis on `σb` — which is what `continuousOn_efEnvelopeB3_ceilFun`'s frozen binder list allows.
 -/
 
 open Complex DirichletCharacter ArithmeticFunction Filter Set MeasureTheory

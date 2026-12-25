@@ -51,9 +51,9 @@ implies the relativized one, so every model of the landed contract is a model of
 `TypicalPriceK.sum_lemma12Rows_priced_calibratedK2` takes `hwin`.  At the leaves:
 
 * `hwin` (1) `RamareErr.ramWindowErr_eq_seamPoly`:201, through `seam_sum_identity`:107;
-* `hwin` (2) `TypicalPrice.ramP2_term_norm_le_win`:245, through `ramP2mass_direct`
-  (`SeamCalibrationK`:720) into `TypicalPriceK.lemma12Rows_pricedK`:84;
-* `hcoef` (3) `RamareWindows.spoly_ramare_split`, through `RamareErr.ramErr_moment_split`:667;
+* `hwin` (2) `TypicalPrice.ramP2_term_norm_le_win`:234, through `ramP2mass_direct`
+  (`SeamCalibrationK`:659) into `TypicalPriceK.lemma12Rows_pricedK`:84;
+* `hcoef` (3) `RamareWindows.spoly_ramare_split`, through `RamareWindows.ramErr_moment_split`:471;
 * row 3 of `lemma12Rows` (`TypicalDensity.blockfree_sum_le`) uses `hasupp`/`‖a‖ ≤ 1` only —
   contract-free.
 
@@ -71,7 +71,7 @@ goes `3 → 4`.  **The second-window price the freeze asked for is therefore alr
 
 What `RamareMR` did NOT do is relativize `hcoef`: `lemma12_meansq_mr` still takes it globally,
 so it is still unsatisfiable at the S8 datum.  Its single use is
-`spoly_ramare_split_mr`:598 — inside a `Finset.sum_congr` over `ramHonMR N X p`, i.e. **only
+`spoly_ramare_split_mr`:553 — inside a `Finset.sum_congr` over `ramHonMR N X p`, i.e. **only
 at cofactors with `X ≤ pm ≤ 2X`**.  §3 below is exactly that: the split, the four-row
 `ramErr` identity, and the three mean-square exits, re-cut at `SeamCoefW`.  The one changed
 line is the congr binder (`fun m _` → `fun m hm`, reading the window out of `hm`).
@@ -94,7 +94,7 @@ a single safe cover for both: **multiply `seam_row_number`'s
 `480·(T_ann/X_d + 1)·(Σ_j … + C·(2/M))` summand by `4`**.  Nothing else in the row moves —
 the `hSup`, `𝒰`-side and level-1 terms never see the contract.
 
-W-4 (`CapFreeArm.seam_row_number_capfree`:1154) carries the identical binder pair through the
+W-4 (`CapFreeArm.seam_row_number_capfree`:1176) carries the identical binder pair through the
 identical ladder, so it inherits this file's §1/§2 verbatim and the same rewire residual; no
 separate design is needed.
 

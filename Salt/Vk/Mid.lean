@@ -35,7 +35,7 @@ open scoped BigOperators
 `A ≤ k ≤ (11/10)A`, `r ≤ (6/10)kℓ`, `log k ≤ (28/100)ℓ`, `A ≥ 26`, `ℓ ≥ 100`, the degree cost
 `8·lnD = 8(k·log 16k + 24k²r·log k)` is `≤ 52·A³·ℓ²` (worst-case coefficient `5.9 + 0.4 < 6.5`,
 times 8). -/
-private lemma vk_lnD_budget {k r : ℕ} {A ℓ : ℝ}
+lemma vk_lnD_budget {k r : ℕ} {A ℓ : ℝ}
     (hkR_lo : A ≤ (k : ℝ)) (hkR_ub : (k : ℝ) ≤ 11 / 10 * A) (hr_ub : (r : ℝ) ≤ 6 / 10 * (k : ℝ) * ℓ)
     (hlnk_ub : Real.log k ≤ 28 / 100 * ℓ) (hlnk0 : 0 ≤ Real.log k) (hr0R : (0 : ℝ) < (r : ℝ))
     (hk0R : (0 : ℝ) < (k : ℝ)) (hl21 : Real.log 2 ≤ 1) (hA26 : (26 : ℝ) ≤ A) (hℓ100 : (100 : ℝ) ≤ ℓ)
@@ -66,7 +66,7 @@ private lemma vk_lnD_budget {k r : ℕ} {A ℓ : ℝ}
   linarith [hT1, hT2, hAℓ]
 
 /-- `A·ℓ ≤ A³·ℓ²` on the schedule floor `A ≥ 26`, `ℓ ≥ 100` (via `A²ℓ ≥ 1`). -/
-private lemma vk_Aℓ_cube {A ℓ : ℝ} (hA26 : (26 : ℝ) ≤ A) (hℓ100 : (100 : ℝ) ≤ ℓ)
+lemma vk_Aℓ_cube {A ℓ : ℝ} (hA26 : (26 : ℝ) ≤ A) (hℓ100 : (100 : ℝ) ≤ ℓ)
     (hA0 : (0 : ℝ) < A) (hℓ0 : (0 : ℝ) < ℓ) : A * ℓ ≤ A ^ 3 * ℓ ^ 2 := by
   have hA2 : (676 : ℝ) ≤ A ^ 2 := by nlinarith only [hA26]
   have h1 : (1 : ℝ) ≤ A ^ 2 * ℓ := by nlinarith only [hℓ100, hA2, sq_nonneg A]
@@ -74,7 +74,7 @@ private lemma vk_Aℓ_cube {A ℓ : ℝ} (hA26 : (26 : ℝ) ≤ A) (hℓ100 : (1
 
 /-- The `P^{−ρ} → exp(−Θj)` saving, extracted: with `ρ ≥ 1/(12A²ℓ)`, `log P ≥ j/2`, the width
 `Θ = 1/(1000·A³ℓ²)` obeys `Θ·j ≤ ρ·log P` (the `A²ℓ ≫ 1` slack, `~5·10⁴ℓ³`). -/
-private lemma vk_theta_saving {A ℓ j ρ LP : ℝ} (hA26 : (26 : ℝ) ≤ A) (hℓ100 : (100 : ℝ) ≤ ℓ)
+lemma vk_theta_saving {A ℓ j ρ LP : ℝ} (hA26 : (26 : ℝ) ≤ A) (hℓ100 : (100 : ℝ) ≤ ℓ)
     (hj0 : (0 : ℝ) < j) (hρpos : (0 : ℝ) < ρ)
     (hρlo : 1 / (12 * A ^ 2 * ℓ) ≤ ρ) (hLP : j / 2 ≤ LP) :
     (1 / 1000 / (A ^ 3 * ℓ ^ 2)) * j ≤ ρ * LP := by

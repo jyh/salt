@@ -20,10 +20,10 @@ H2 (bounded-band) branch is only a CONSTANT at a REAL nonprincipal `χ`
 The question was whether the SW rung's Siegel family supplies the `L(1,χ)` lower bound that a
 real-χ region transport needs.  It does NOT, and the reason is structural:
 
-* `Salt.SW.siegel_theorem` (`SiegelClose.lean:848`) is UNCONDITIONAL and ε-quantified, but it
+* `Salt.SW.siegel_theorem` (`SiegelClose.lean:835`) is UNCONDITIONAL and ε-quantified, but it
   is the ZERO-FREE form `β ≤ 1 − C/q^ε`; it says nothing about `‖L(s,χ)‖` anywhere.
 * `Salt.SW.siegel_L_one_exceptional` (`SiegelFinal.lean:327`) and its sharpened sibling
-  `Salt.SW.siegel_L_one_lower_near` (`SiegelClose.lean:589`) ARE `L(1,χ)`-lower bounds, but
+  `Salt.SW.siegel_L_one_lower_near` (`SiegelClose.lean:576`) ARE `L(1,χ)`-lower bounds, but
   both carry the *fixed exceptional data* `(q₁, χ₁, β₁)` as hypotheses and require the target
   `χ` to be DISTINCT from `χ₁` — they live strictly inside the exceptional branch of
   `Salt.SW.siegel_dichotomy`.
@@ -31,9 +31,9 @@ real-χ region transport needs.  It does NOT, and the reason is structural:
   `L(·,χ)` ITSELF together with the deep-regime guard `N^{1−β₀} ≤ e` — it bites only when `χ`
   already has a Siegel zero.
 
-So the composition FAILS in the no-exceptional-zero branch: there the corpus has no `L(1,χ)`
-lower bound at all.  An unconditional uniform-in-`q` `L(1,χ) ≫_ε q^{−ε}` is a genuine port
-(Landau's hyperbola argument, or the class-number bound `L(1,χ) ≫ q^{−1/2}`), in neither
+So the composition FAILS in the no-exceptional-zero branch: there the corpus had no `L(1,χ)`
+lower bound at all (since: `l1LowerEffective_goldenGate`, `≫ q^{−5/2}`).  `L(1,χ) ≫_ε q^{−ε}`,
+uniform in `q`, is a genuine port (Landau's hyperbola, or the class-number `≫ q^{−1/2}`), in neither
 mathlib nor Salt.  **That port is NOT what the growing floor needs, however** — see below.
 
 ## What the growing floor actually needs (and what is landed here)
@@ -237,8 +237,8 @@ lemma eulerFactor_prod_lower (q : ℕ) [NeZero q] {s : ℂ} (hs : 1 ≤ s.re) :
 `d ∈ (0,1]` and `|t| ≤ 1`, `δ/q ≤ ‖L((1+d) − it, χ₀)‖` with `δ` the absolute constant of
 `Salt.MR.zeta_lower_small_t`.  The pole of `ζ` only helps: `L(s,χ₀) = ∏_{p|q}(1−p^{−s})·ζ(s)`,
 the ζ-factor is bounded below by `δ` on the whole box (`zeta_lower_small_t`, height `≤ 3`), and
-the Euler product costs at most `q` (`eulerFactor_prod_lower`).  Unlike S-2a this constant is
-uniform in `q` up to the explicit `1/q`. -/
+the Euler product costs at most `q` (`eulerFactor_prod_lower`).  This statement binds `q`
+first; `LFunction_band_lower_principal_uniform` (`BandRated`) has one `δ` for every `q`. -/
 theorem LFunction_band_lower_principal (q : ℕ) [NeZero q] :
     ∃ m : ℝ, 0 < m ∧ ∀ d t : ℝ, 0 < d → d ≤ 1 → |t| ≤ 1 →
       m / (q : ℝ) ≤ ‖LFunction (1 : DirichletCharacter ℂ q)
@@ -623,7 +623,7 @@ the only `X`-growing term is `(3/4)log(1+log X)`.  The two branches meet at
 `δ = L₁/(32·diskConst q)`: below it the excursion from `s = 1` (`LFunction_lower_of_L1`),
 above it the pole-distance 3-4-1 (`chi_Llower_real_far`).  Feed this to
 `chi_floor_all_of_Llower` and Siegel's `L(1,χ) ≫_ε q^{−ε}` turns it into a floor uniform over
-`q ≤ W`; that `L(1,χ)` bound is the ONLY missing input. -/
+`q ≤ W`; an effective `L(1,χ)` bound has landed since, `l1LowerEffective_goldenGate`. -/
 theorem chi_Llower_real_of_L1 :
     ∃ Z : ℝ, 1 ≤ Z ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 → χ ^ 2 = 1 →
       ∀ X t L₁ : ℝ, Real.exp 1 ≤ X → |t| ≤ 1 / 2 → 0 < L₁ → L₁ ≤ 1 →

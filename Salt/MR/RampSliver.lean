@@ -116,7 +116,7 @@ theorem rampSliverMass_eq_zero_of_gap (g : ℕ → ℂ) {X h y : ℝ}
 /-- **The l-side elementary count.**  The number of window partners
 `l ∈ (⌊y⌋, ⌊y+y·h/X⌋]` is `≤ y·h/X + 1` (the interval has real length `y·h/X`,
 `= y·L^{-1/2}` in the regime). -/
-private lemma rampSliver_lcard_le {X h y : ℝ} (hy : (0 : ℝ) ≤ y) (hh : (0 : ℝ) ≤ h)
+lemma rampSliver_lcard_le {X h y : ℝ} (hy : (0 : ℝ) ≤ y) (hh : (0 : ℝ) ≤ h)
     (hX : (0 : ℝ) < X) :
     ((Finset.Ioc ⌊y⌋₊ ⌊y + y * h / X⌋₊).card : ℝ) ≤ y * h / X + 1 := by
   have hnn : (0 : ℝ) ≤ y + y * h / X := by positivity
@@ -134,7 +134,7 @@ k-side short-interval Chebyshev bound `Σ_{k∈(X/l,(X+h)/l]} Λ(k) ≤ C_cheb·
 the sole hypothesis (`hgrain`, THE GRAIN — the stone's named residual, see the module
 docstring); everything else — the l-count `≤ y·L^{-1/2}+1`, the partner mass
 `Λ_ℓ(l) ≤ log(2y)`, and the geometric assembly `(y·h/X+1)·(h/y) ≤ 2X/log X` — is
-elementary.  Concretely `C = 4·C_cheb`. -/
+elementary.  The proof takes `C = 4·C_cheb` (the statement binds `C` last, after `X`, `h`, `y`). -/
 theorem ramp_sliver_bound (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1)
     {X h y : ℝ} (hX : Real.exp 1 ≤ X) (hh : h = X / Real.sqrt (Real.log X))
     (hy10 : (10 : ℝ) ≤ y) (hygate : Real.sqrt (Real.log X) ≤ y)
