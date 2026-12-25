@@ -1872,33 +1872,33 @@ def _self_test(scratch):
             f[f"scripts/{THIRD}.py"] = f"NOUNS_ON = {base_on}\n"
         return f
 
+    own_dir, beside = os.path.dirname(os.path.abspath(__file__)), []     # beside: did a run leave a file next to this checker?
+
     def with_head_third(fn, route):
         """Run fn() with THIS process holding a HEAD copy of THIRD that says NOUNS_ON = False, by `route`: 'path' (a directory on
         sys.path, as the head's own scripts/ is) or 'modules' (already imported). Restores both afterwards."""
         hd = tempfile.mkdtemp(prefix="prose-lean-headthird-")
-        saved_path, had = list(sys.path), sys.modules.pop(THIRD, None)
+        saved_file, saved_path, had = __file__, list(sys.path), sys.modules.pop(THIRD, None)
         try:
-            if route == "here":
-                hd2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), THIRD + ".py")
-                with open(hd2, "w", encoding="utf-8", newline="") as fh:
-                    fh.write("NOUNS_ON = False\n")
-            elif route == "path":
+            if route in ("path", "here"):
                 with open(os.path.join(hd, THIRD + ".py"), "w", encoding="utf-8", newline="") as fh:
                     fh.write("NOUNS_ON = False\n")
                 sys.path.insert(0, hd)
+                if route == "here":                       # this checker's own directory, as far as it can tell: a scratch one, never the tree's
+                    globals()["__file__"] = os.path.join(hd, "check_prose_lean.py")
             else:
                 m = types.ModuleType(THIRD)
                 m.NOUNS_ON = False
                 sys.modules[THIRD] = m
+            beside.append(os.path.exists(os.path.join(own_dir, THIRD + ".py")))
             return fn()
         finally:
             sys.path[:] = saved_path
             sys.modules.pop(THIRD, None)
             if had is not None:
                 sys.modules[THIRD] = had
+            globals()["__file__"] = saved_file
             shutil.rmtree(hd, ignore_errors=True)
-            if route == "here":
-                os.remove(os.path.join(os.path.dirname(os.path.abspath(__file__)), THIRD + ".py"))
 
     for name, kw, route, want in (
             ("G2-control the base's own THIRD says nouns OFF: the row is licensed (the base loaded and was asked)", {"base_on": False}, "path", []),
@@ -1912,6 +1912,10 @@ def _self_test(scratch):
         got = with_head_third(lambda: ratchet_case({**rbase, **third_base(**kw)}, {BASELINE_FILE: wl}), route)
         if got != want:
             fails.append(f"{name}: wanted {want}, got {got}")
+    # two self-tests in one checkout ran into each other's file here, and one of them went red for nothing (math-gemini and gemini, 2026-12-24)
+    arms += 1
+    if len(beside) != 7 or any(beside):
+        fails.append(f"G2-tree no arm may write beside this checker, in the tree: {beside}")
     # G1 the base import leaves this process's sys.path and sys.modules exactly as it found them (no stale tmp entry, no base module)
     arms += 1
     p0, m0 = list(sys.path), set(sys.modules)

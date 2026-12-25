@@ -67,6 +67,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "scripts"))
@@ -605,6 +606,22 @@ def self_test() -> int:
                                  ["x"], ["--scratch", "S.lean"], ["--check", "--audit-file", "F"], ["--check", "--receipt", "b.log", "a.log"], ["--check"])]
     check(f"a flag has its words behind it, --scratch its --receipt, and there is one mode, or the call is refused ({got})",
           got == [None, 2, 2, 2, 2, 2, 2, None])
+    # a receipt that its own judge refuses is not written over the one that stands
+    global RECEIPT
+    kept = RECEIPT
+    with tempfile.TemporaryDirectory() as td:
+        RECEIPT, log = os.path.join(td, "receipt.json"), os.path.join(td, "empty.log")
+        open(log, "w").close()
+        with open(RECEIPT, "w") as f:
+            f.write("kept")
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = main(["--receipt", log, log])
+            with open(RECEIPT) as f:
+                left = f.read()
+        finally:
+            RECEIPT = kept
+    check(f"--receipt over two empty logs refuses and leaves the receipt as it was (rc {code})", code == 1 and left == "kept")
     ok, why = rcat.main_refuses_unread(main, sys.modules[__name__], "headline_theorems")
     check("an unknown argument, --help and a failing git write no page, each with its own code" + ("" if ok else f" ({why})"), ok)
     print(f"self-test: {'OK' if fails == 0 else f'{fails} FAILED'}")
@@ -665,11 +682,12 @@ def run(argv: list[str]) -> int:
                    "digests": {e["name"]: e["digest"] for e in entries}})
         rc["axioms"] = {k: v for k, v in rc["axioms"].items()
                         if k in {e["name"] for e in entries} | {CONTROL}}
-        with open(os.path.join(REPO, RECEIPT), "w", encoding="utf-8") as f:
-            json.dump(rc, f, indent=1, sort_keys=True, ensure_ascii=False)
-            f.write("\n")
         rp = receipt_problems(entries, rc)
-        print(f"wrote {RECEIPT}: EXIT={rc['exit']} tagged={rc['tagged_errors']} "
+        if not rp:
+            with open(os.path.join(REPO, RECEIPT), "w", encoding="utf-8") as f:
+                json.dump(rc, f, indent=1, sort_keys=True, ensure_ascii=False)
+                f.write("\n")
+        print(f"{'NOT written' if rp else 'wrote'} {RECEIPT}: EXIT={rc['exit']} tagged={rc['tagged_errors']} "
               f"axioms lines={len(rc['axioms'])}; problems={len(rp)}")
         for x in rp:
             print("  " + x)
