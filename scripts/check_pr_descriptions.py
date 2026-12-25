@@ -588,14 +588,21 @@ def ref_mode(name: str) -> int:
               "nothing is not a clean check.")
         return 1
     bad = subject_scan([("the ref name", name, "subject")])
-    if bad:
-        print(f"REFUSED {tag}: branch/ref name carries a forbidden internal word ({bad[0][1]}; name withheld).")
+    lines = subject_finding_lines(bad)
+    # A host or account name too: the infra-name gate reads files and messages, and a branch/tag ref name is neither until merged.
+    if infra is not None and infra.scan([("the ref name", name)]):
+        lines.append("  the ref name: " + getattr(infra, "_FINDING_LABEL", "an infrastructure name"))
+    if lines:
+        why = bad[0][1] if bad else getattr(infra, "_FINDING_LABEL", "an infrastructure name")
+        print(f"REFUSED {tag}: branch/ref name carries a forbidden internal word ({why}; name withheld).")
         print("Next step: push this branch under a neutral name (`git push origin HEAD:refs/heads/<neutral-name>`) "
               "because merge subjects quote the branch name where no hook runs.")
-        print("\n".join(subject_finding_lines(bad)))
+        print("\n".join(lines))
         return 1
+    infra_note = ("infra-name arm: OK." if infra is not None
+                  else "infra-name arm: NOT COVERED here (no check_infra_names.py; declared, not skipped).")
     print(f"check_pr_descriptions --ref {tag}: OK -- the ref name carries no "
-          f"refused word. {_vocab_id()}.")
+          f"refused word. {_vocab_id()}. {infra_note}")
     return 0
 
 
@@ -1147,6 +1154,7 @@ def _subject_arms() -> list[str]:
             ("two modes at once", ["--history", "--msg-file", m_clean], 2),
             ("--ref <clean>", ["--ref", "refs/heads/main"], 0),
             ("--ref <family word>", ["--ref", "tidy-" + k0], 1),
+            *([("--ref <infra name>", ["--ref", "refs/heads/fix-" + infra.FORBIDDEN[0] + "-lane"], 1)] if infra is not None else []),
             ("--ref <empty>", ["--ref", ""], 1),
             ("--range <empty>", ["--range", ""], COULD_NOT_LOOK),
             ("--msg-file <empty>", ["--msg-file", ""], 1),
@@ -1620,7 +1628,8 @@ def _self_test_inner() -> int:
 
 
 def main() -> int:
-    os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"        # `git replace` would show this reader another object than the one that a push sends
+    # `git replace` and .git/info/grafts would show this reader another object, or other parents, than a push sends (a path that can not be there: git hints at every file it can open)
+    os.environ.update(GIT_NO_REPLACE_OBJECTS="1", GIT_GRAFT_FILE=os.path.join(os.devnull, "none"))
     ap = argparse.ArgumentParser(
         description="forge-side prose gate (row I(a)) and commit-subject gate (desk QA)")
     mode = ap.add_mutually_exclusive_group()

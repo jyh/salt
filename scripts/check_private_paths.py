@@ -821,7 +821,7 @@ def only_new(hits: list, trees: list) -> list:
     if not want or not trees:
         return hits
     p = subprocess.run(["git", "grep", "-a", "-h", "--no-line-number", "--no-column", "--no-color", "-F", "-f", "-", *trees, "--", ":/"],
-                       input="\n".join(want) + "\n", capture_output=True, text=True, encoding="utf-8", errors="replace")
+                       input="\n".join(max(re.split("[\0\ufffd]", l), key=len) for l in want) + "\n", capture_output=True, text=True, encoding="utf-8", errors="replace")
     if p.returncode > 1:                # 1 is "no match"; anything else is "could not look"
         raise subprocess.CalledProcessError(p.returncode, p.args, stderr=p.stderr)
     held = {l.strip() for l in p.stdout.splitlines()}
@@ -977,6 +977,13 @@ def _self_test_inner() -> int:
                     failures.append(f"{what1b}: {' and '.join(f'{t:.2f}' for t in t1b)} CPU seconds on a line of 32,000 characters and of twice as many "
                                     f"({unit1b.replace(root1b, '<root>')!r} again and again); a push waits for it")
                     break
+    for pat1b, what1b in NEW_ONLY:
+        t1b = []
+        for n1b in (4000, 8000):
+            t1b.append(-time.process_time()); pat1b.search(_LIST + "a" + "_" * n1b); t1b[-1] += time.process_time()
+            if t1b[-1] > 0.5 or (n1b > 4000 and t1b[1] > max(0.05, 3 * t1b[0])):
+                failures.append(f"{what1b}: {' and '.join(f'{t:.2f}' for t in t1b)} CPU seconds on 4,000 and 8,000 underscores behind the list's name")
+                break
     # 1c. THE LINE THAT A FINDING NAMES is the one the match stands in. The matched text can stand in a clean line above it.
     if [h[2] for h in scan([("x", f"docs: x\n\nsee a/b/{root1b}s here\nand a/b/{root1b}\n")])] != [f"and a/b/{root1b}"]:
         failures.append("scan() must name the line that holds the finding, not a clean one above it that holds the matched text too")
@@ -2102,6 +2109,26 @@ def _self_test_inner() -> int:
             if key:
                 subprocess.run(["git", "config", "--unset", key], check=True)
         subprocess.run(["git", "reset", "-q", "--hard", "HEAD~1"], check=True)
+        # an old line that carries a NUL or an invalid UTF-8 byte is held too, and a new line beside it is still left
+        with open(os.path.join(tmp17, "raw17"), "wb") as fh17:
+            fh17.write(b"\0 see " + q17.encode() + b" row 7\n" + b"\xff see " + q17.encode() + b" row 7\n")
+        subprocess.run(["git", "add", "raw17"], check=True)
+        subprocess.run(g17 + ["commit", "-q", "-m", "raw17"], check=True)
+        raw17_want = [f"q\0 see {q17} row 7", f"\ufffd but see {q17} row 7"]
+        raw17_in = [f"\0 see {q17} row 7", f"\ufffd see {q17} row 7", *raw17_want]
+        try:
+            raw17_left = [h[2] for h in only_new([("x", "w", l) for l in raw17_in], ["HEAD"])]
+            if raw17_left != raw17_want:
+                failures.append(f"only_new must hold old NUL/non-UTF-8 lines and leave new ones beside them: got {len(raw17_left)} left, not 2")
+        except subprocess.CalledProcessError:
+            failures.append("only_new must not fail git grep when a line carries a NUL byte")
+        with open(os.path.join(tmp17, "raw17_copy"), "wb") as fh17:
+            fh17.write(b"one\n\xff see " + q17.encode() + b" row 7\n")
+        subprocess.run(["git", "add", "raw17_copy"], check=True)
+        subprocess.run(g17 + ["commit", "-q", "-m", "raw17_copy"], check=True)
+        if range17("HEAD~1..HEAD")[0] != 0:
+            failures.append("--range over a copied old line with a non-UTF-8 byte must exit 0")
+        subprocess.run(["git", "reset", "-q", "--hard", "HEAD~2"], check=True)
         # what the default branch has already is not charged to a branch that takes it in; and the default branch's own push is asked
         commit17("branch work", c="c")
         subprocess.run(["git", "checkout", "-q", "-b", "side", "HEAD~1"], check=True)
@@ -2320,6 +2347,10 @@ def _hidden_lines_arm(failures: list) -> None:
                     if seen != set(shapes):
                         failures.append(f"{arm} must charge each hidden line to its own file (after {key or 'no setting'}): "
                                         f"missed {sorted(set(shapes) - seen)}, charged {sorted(seen - set(shapes))} for nothing")
+            os.chdir(repo)
+            tree_seen = {f for f, _, _ in scan(tree_rows(exclude_self=False))}
+            if not {"utf16.md", "nul.md"}.issubset(tree_seen):
+                failures.append(f"tree_rows (--tree) must scan UTF-16 and NUL-bearing files: missed {sorted({'utf16.md', 'nul.md'} - tree_seen)}")
             tip = _sign_tip(repo)
             try:
                 said = {s for s, _, _, _ in history_findings()} - {base}, [s for s, _ in commit_messages(f"{base}..HEAD")]
@@ -2398,7 +2429,8 @@ BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 
 
 def tree_rows(exclude_self: bool = True) -> list[tuple[str, str]]:
-    """(path, line) for every line of every tracked text file."""
+    """(path, line) for every line of every tracked file, one that git calls binary too: a file with a NUL in it is read as it is and
+    without its NULs, which stand between the letters of UTF-16."""
     out = subprocess.run(["git", "ls-files", "-z"], capture_output=True,
                          check=True).stdout.decode("utf-8", "replace")
     rows: list[tuple[str, str]] = []
@@ -2417,10 +2449,15 @@ def tree_rows(exclude_self: bool = True) -> list[tuple[str, str]]:
                 blob = fh.read()
         except (IsADirectoryError, FileNotFoundError):
             continue
-        if b"\0" in blob[:8192]:
-            continue  # binary
-        for line in blob.decode("utf-8", "replace").splitlines():
+        raw_text = blob.decode("utf-8", "replace")
+        raw_lines = raw_text.splitlines()
+        for line in raw_lines:
             rows.append((path, line))
+        if b"\0" in blob:
+            seen = set(raw_lines)
+            for line in raw_text.replace("\0", "").splitlines():
+                if line not in seen:
+                    rows.append((path, line))
     return rows
 
 
@@ -2938,7 +2975,8 @@ COULD_NOT_LOOK = 3
 
 
 def main() -> int:
-    os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"        # `git replace` would show this reader another object than the one that a push sends
+    # `git replace` and .git/info/grafts would show this reader another object, or other parents, than a push sends (a path that can not be there: git hints at every file it can open)
+    os.environ.update(GIT_NO_REPLACE_OBJECTS="1", GIT_GRAFT_FILE=os.path.join(os.devnull, "none"))
     ap = argparse.ArgumentParser(description="council 5b firewall gate")
     ap.add_argument("--range", default=None,
                     help="git revision range to scan (messages + added lines)")
