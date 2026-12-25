@@ -722,7 +722,7 @@ def finding_lines(rows) -> list[str]:
 def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     """(sha, message) for every commit in `rev_range`, newest first."""
     out = subprocess.run(
-        ["git", "log", "--format=%H%x00%B%x00", rev_range],
+        ["git", "log", "--no-show-signature", "--format=%H%x00%B%x00", rev_range],
         capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
     ).stdout
     # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
@@ -1963,6 +1963,7 @@ def _self_test_inner() -> int:
 
     mem_receipt = _history_memory_arm(failures)
     _hidden_lines_arm(failures)
+    _could_not_look_arm(failures)
     # 17. NEW TEXT ONLY: the pointer to a row of a private work list. First the shape, then `--range` for real over a scratch repository.
     #     The pushes (a line taken out again, a merge, a move) are scripts/push_shapes_test.py's cases, pointer_* and clean_pointer_*.
     q17 = _LIST + "gate"
@@ -2197,6 +2198,24 @@ def _history_memory_arm(failures: list) -> str:
             f"walk peak {peaks['walk'] // 1024} KiB, idle peak {peaks['idle'] // 1024} KiB)")
 
 
+def _sign_tip(repo) -> str:
+    """Self-test: give the last commit of `repo` a signature, and that repository a git that says what it thinks of one before each commit
+    it prints (log.showSignature). Returns the commit's new sha."""
+    def git(*a, **k):
+        return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, **k).stdout
+    head, message = git("cat-file", "commit", "HEAD").split(b"\n\n", 1)
+    signature = b"\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n x\n -----END PGP SIGNATURE-----\n\n"
+    sha = git("hash-object", "-t", "commit", "-w", "--stdin", input=head + signature + message).decode().strip()
+    git("update-ref", "HEAD", sha)
+    stub = os.path.join(str(repo), ".git", "says")
+    with open(stub, "w", encoding="utf-8") as fh:
+        fh.write("#!/bin/sh\necho 'gpg: a word on this signature' >&2\nexit 1\n")
+    os.chmod(stub, 0o755)
+    for key, value in (("gpg.format", "openpgp"), ("gpg.program", stub), ("log.showSignature", "true")):
+        git("config", key, value)
+    return sha
+
+
 def _hidden_lines_arm(failures: list) -> None:
     """AN ADDED LINE THAT git, OR THE READER OF ITS DIFF, HIDES IS STILL AN ADDED LINE (gemini and math-gemini, 2026-12-24).
 
@@ -2207,7 +2226,9 @@ def _hidden_lines_arm(failures: list) -> None:
     shapes = {"plain.md": bad, "attr.md": bad, "binary.md": bad, "driver.md": bad, "conv.md": bad, "nul.md": "\0\n" + bad, "a blank.md": bad,
               "\u0142.md": bad, "cr.md": "fine\r" + bad, "ff.md": "fine\f" + bad, "ls.md": "fine\u2028" + bad, "plus.md": "++ " + bad, "plusb.md": "++ b/x " + bad}
     attributes = "attr.md -diff\nbinary.md binary\ndriver.md diff=hide\nconv.md diff=conv\n"
-    settings = [("diff.hide.command", "true"), ("diff.conv.textconv", "true"), ("diff.external", "true"), ("diff.dstPrefix", "x/"),
+    accepted = "one\ntwo\nthree\n" + bad                      # stands in source.md before the commit, which edits that file and adds a copy of its old text
+    shapes["copy.md"] = accepted
+    settings = [("diff.renames", "copies"), ("diff.hide.command", "true"), ("diff.conv.textconv", "true"), ("diff.external", "true"), ("diff.dstPrefix", "x/"),
                 ("diff.noprefix", "true"), ("core.quotePath", "true"), ("diff.relative", "true")]      # they add up, and noprefix beats dstPrefix: so it comes after
     here = os.getcwd()
     with tempfile.TemporaryDirectory() as repo:
@@ -2220,11 +2241,13 @@ def _hidden_lines_arm(failures: list) -> None:
                 fh.write(text + "\n")
         git("init", "-q", "-b", "trunk")
         put("clean.md", "nothing private")
+        put("source.md", accepted)
         git("add", "-A"), git("commit", "-q", "-m", "base")
         base = git("rev-parse", "HEAD")
         put(".gitattributes", attributes)
         for name, text in shapes.items():
             put(name, text)
+        put("source.md", accepted + "\nfour")
         git("add", "-A"), git("commit", "-q", "-m", "hidden")
         try:
             os.chdir(repo)
@@ -2233,12 +2256,43 @@ def _hidden_lines_arm(failures: list) -> None:
                     git("config", key, value)
                 if key == "diff.relative":           # git then shows the folder that it stands in, alone
                     os.mkdir("below"), os.chdir("below")
-                for arm, seen in (("--range", {f for f, _, _ in scan(added_lines(f"{base}..HEAD"))}), ("--history", {f for _, f, _, _ in history_findings()})):
+                for arm, seen in (("--range", {f for f, _, _ in scan(added_lines(f"{base}..HEAD"))}), ("--history", {f for _, f, _, _ in history_findings()} - {"source.md"})):
                     if seen != set(shapes):
                         failures.append(f"{arm} must charge each hidden line to its own file (after {key or 'no setting'}): "
                                         f"missed {sorted(set(shapes) - seen)}, charged {sorted(seen - set(shapes))} for nothing")
+            tip = _sign_tip(repo)
+            try:
+                said = {s for s, _, _, _ in history_findings()} - {base}, [s for s, _ in commit_messages(f"{base}..HEAD")]
+            except (subprocess.CalledProcessError, ValueError) as e:
+                said = type(e).__name__
+            if said != ({tip}, [tip]):
+                failures.append(f"a signed commit under log.showSignature must keep its name in --history and in the messages: {said}")
         finally:
             os.chdir(here)
+
+
+def _could_not_look_arm(failures: list) -> None:
+    """--range over what it cannot read ends with COULD_NOT_LOOK, never with a finding's 1; a clean range that it can read ends with 0."""
+    here, argv = os.getcwd(), sys.argv
+    with tempfile.TemporaryDirectory() as tmp:
+        full, cut = os.path.join(tmp, "full"), os.path.join(tmp, "cut")
+        g = ["git", "-C", full, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]
+        subprocess.run(["git", "init", "-q", "-b", "main", full], check=True, capture_output=True)
+        for n in ("one", "two", "three"):
+            subprocess.run(g + ["commit", "-q", "--allow-empty", "-m", n], check=True, capture_output=True)
+        subprocess.run(["git", "clone", "-q", "--depth", "2", "file://" + full, cut], check=True, capture_output=True)
+        try:
+            for what, at, rng, want in (("a range that is there", full, "HEAD~1..HEAD", 0), ("a range that is not there", full, "no-such-commit..HEAD", 3),
+                                        ("a range with no commit in it", full, "HEAD..HEAD", 3), ("a shallow clone", cut, "HEAD~1..HEAD", 3)):
+                os.chdir(at)
+                sys.argv = ["check_private_paths.py", "--range", rng]
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc = main()
+                if rc != want:
+                    failures.append(f"--range over {what} must end with {want} (rc {rc})")
+        finally:
+            os.chdir(here)
+            sys.argv = argv
 
 
 # ---------------------------------------------------------------------------
@@ -2422,11 +2476,11 @@ def tree_mode(write: bool, shrink: bool = False) -> int:
     new = [f for f in found if (f[0], line_sha(f[2])) not in base]
     paid = base - keys
     if new:
-        print(f"FAIL [gate {self_id()}] TREE RATCHET: {len(new)} private-record path(s) "
-              f"in the tree that the baseline does not accept.\n")
-        print("A delta gate fired on these (or would have) and the tree still carries")
-        print("them. Rewrite as ROLE wording or a bare filename; do not add to the")
-        print("baseline unless the council preserved the site.\n")
+        f0, w0, _ = new[0]
+        print(f"FAIL [gate {self_id()}] TREE RATCHET: {len(new)} private-record path(s) in tracked tree "
+              f"— first: {f0} ({w0}; text withheld).")
+        print("Next step: replace each path with plain role wording or a bare filename, and amend/rebase the introducing "
+              "commit so `--history` stays green (do not grow the baseline).")
         print("\n".join(finding_lines(new)))
         return 1
     print(f"check_private_paths --tree [gate {self_id()}]: OK ({len(found)} accepted residue "
@@ -2548,13 +2602,11 @@ def messages_mode(write: bool, name=None) -> int:
         print(landed_words(len(early), fresh))
     new, absent = msg_ratchet_verdict(list(per_sha), (base or set()) - early)
     if new:
-        print(f"FAIL [gate {self_id()}] MESSAGE RATCHET: {len(new)} commit message(s) "
-              f"citing the private record that the baseline does not accept.\n")
-        print("The delta gate charges a push once; this arm makes sure a fired-and-")
-        print("unrepaired message cannot launder into the next scan's base. A pushed")
-        print("message cannot be edited without a force-push — which is why the ONLY")
-        print("acceptable fix is catching it BEFORE the push, and why growing the")
-        print("baseline needs a council word, not a green build.\n")
+        s0 = new[0]
+        print(f"FAIL [gate {self_id()}] MESSAGE RATCHET: commit {s0[:12]} message carries a private-record path "
+              f"({per_sha[s0][0]}; text withheld; {len(new)} commit(s) total).")
+        print(f"Next step: inspect with `git show -s {s0[:12]}` and reword before pushing "
+              "(`git commit --amend` or `git rebase -i <base>` with `reword`).")
         print("\n".join(finding_lines(
             [(sha, per_sha[sha][0], per_sha[sha][1]) for sha in new])))
         return 1
@@ -2607,9 +2659,10 @@ def empty_tree_sha() -> str:
 # EVERY DIFF THAT A VERDICT READS (gemini and math-gemini, 2026-12-24). git prints "Binary files differ" in place of the lines when an
 # attribute says so (a .gitattributes in the pushed tree itself, `*.md -diff`), when a NUL byte stands in the file, or under a driver;
 # diff.noprefix and diff.dstPrefix take the "b/" away from the name, git quotes a name that holds a letter outside ASCII, and
-# diff.relative shows only the folder that git stands in. --text and the options beside it leave none of these to the repository or to
+# diff.relative shows only the folder that git stands in; diff.renames=copies prints no line of a file that is a copy of another one
+# (--find-renames asks for git's own default: a rename alone adds nothing). --text and the options beside it leave none of these to the repository or to
 # the reader's own configuration. (A name with a tab, a quotation mark or a backslash is still printed in git's quotes; its lines are read.)
-ADDED_DIFF = ["git", "-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/", "--unified=0", "--no-color", "--no-relative"]
+ADDED_DIFF = ["git", "-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/", "--unified=0", "--no-color", "--no-relative", "--find-renames"]
 
 
 def _stream_added(argv: list[str]):
@@ -2650,7 +2703,7 @@ def _added_rows_between(base: str, sha: str, keep=None) -> list[tuple[str, str]]
 def _added_line_count(base: str, sha: str) -> int:
     """Lines the diff base..sha adds, from --numstat (a binary file's `-` counts 0): the ORDER key for a
     merge's parents, never a verdict."""
-    out = subprocess.run(["git", "diff", "--numstat", "--no-color", base, sha],
+    out = subprocess.run(["git", "diff", "--numstat", "--no-color", "--no-relative", "--find-renames", base, sha],
                          capture_output=True, text=True, encoding="utf-8", errors="replace",
                          check=True).stdout
     return sum(int(f) for f in (l.split("\t", 1)[0] for l in out.splitlines()) if f.isdigit())
@@ -2696,7 +2749,7 @@ def commit_introduced(sha: str, parents: list[str], empty: str, keep=None) -> li
 def history_findings() -> list[tuple[str, str, str, str]]:
     """(sha, file, what, line) for every commit reachable from HEAD."""
     empty = empty_tree_sha()
-    out = subprocess.run(["git", "log", "--format=%H %P", "HEAD"],
+    out = subprocess.run(["git", "log", "--no-show-signature", "--format=%H %P", "HEAD"],
                          capture_output=True, text=True, encoding="utf-8", errors="replace",
                          check=True).stdout
     found: list[tuple[str, str, str, str]] = []
@@ -2790,11 +2843,11 @@ def history_mode(write: bool, path: str | None = None, name=None) -> int:
     new = [x for x in found if history_key(x[0], x[1], x[3]) not in base]
     absent = sorted(base - keys)
     if new:
-        print(f"FAIL [gate {self_id()}] HISTORY RATCHET: {len(new)} private-record "
-              f"path(s) introduced by a commit the baseline does not accept.\n")
-        print("⛔ A TREE REPAIR DOES NOT ANSWER THIS ARM. The blob is in the history")
-        print("every clone receives. Either the commit is not yet pushed and should be")
-        print("amended, or the debt is accepted by a ruling and recorded here.\n")
+        s0, f0, w0, _ = new[0]
+        print(f"FAIL [gate {self_id()}] HISTORY RATCHET: commit {s0[:8]} {f0}: private-record path in git history "
+              f"({w0}; text withheld; {len(new)} finding(s) total).")
+        print("Next step: amend or rebase the introducing commit(s) (`git commit --amend` or `git rebase -i <base>`) — "
+              "a fix-forward commit leaves the blob in history and stays red.")
         print("\n".join(_history_lines(new)))
         return 1
     print(f"check_private_paths --history [gate {self_id()}]: OK ({len(found)} accepted "
@@ -2803,6 +2856,11 @@ def history_mode(write: bool, path: str | None = None, name=None) -> int:
           f"history (a branch may predate them -- membership, never existence)). "
           f"0 NEW historical findings.")
     return 0
+
+
+# --range could not look: a shallow clone, a range that git could not read, or one with no commit in it. No commit was judged, so the push hook must not send anybody to
+# reword one. The same 3 as in the two sibling gates (gemini, 2026-12-25).
+COULD_NOT_LOOK = 3
 
 
 def main() -> int:
@@ -2860,7 +2918,7 @@ def main() -> int:
         print("FAIL: this is a SHALLOW clone. A delta gate on a one-commit "
               "checkout scans one commit and reports success.\n"
               "      CI must check out with `fetch-depth: 0` for this job.")
-        return 1
+        return COULD_NOT_LOOK
 
     file_arm = range_is_two_dot(args.range)
     try:
@@ -2872,14 +2930,14 @@ def main() -> int:
             fresh += only_new(scan(lines, NEW_ONLY), public)
     except subprocess.CalledProcessError as e:
         print(f"FAIL: could not read '{args.range}': {e}")
-        return 1
+        return COULD_NOT_LOOK
 
     # FAIL CLOSED: nothing scanned is not the same as nothing wrong. A push that
     # genuinely adds no commit does not reach this gate at all.
     if _is_empty_scan_fatal(msgs):
         print(f"FAIL: scanned ZERO commits for '{args.range}'. An empty scan is "
               f"not a clean scan — this gate refuses to report success on it.")
-        return 1
+        return COULD_NOT_LOOK
 
     exempt = active_exemptions()
     bad, exempted = partition(scan(msgs) + scan(lines), exempt)
@@ -2900,21 +2958,12 @@ def main() -> int:
         return 1
 
     if bad:
-        print(f"FAIL [gate {self_id()}]: {len(bad)} private-record path(s) "
-              f"entering a PUBLIC repo.\n")
-        print("Council 2026-08-25 ruled the firewall line at PATHS: paths into")
-        print("the private record are forbidden on public repos. Bare filenames")
-        print("are softened; role-wording is the standard. Rewrite the reference")
-        print("as a ROLE ('the helm's brief') or a bare filename, not a path.\n")
+        id0, w0, _ = bad[0]
+        print(f"FAIL [gate {self_id()}]: {str(id0)[:40]}: private-record path in public push "
+              f"({w0}; text withheld; {len(bad)} finding(s) total).")
+        print("Next step: replace each path with plain role wording or a bare filename (assemble examples from parts), "
+              "then amend/rebase (`git commit --amend` or `git rebase -i <base>`) — a fix-forward commit fails `--history`.")
         print("\n".join(finding_lines(bad)))
-        print("\nIF YOU ARE DEMONSTRATING A FORBIDDEN FORM rather than citing one:")
-        print("assemble it from parts or describe it in words. A literal example")
-        print("is still an instance -- this gate tripped ITSELF three times that")
-        print("way on its first run, and the paragraph explaining how to avoid it")
-        print("sits in this script, which is the one file nobody opens while")
-        print("fixing a commit the tool just refused. (compiler seat, 08/25.)")
-        print("\nA commit message already pushed cannot be edited without a")
-        print("force-push; fix it BEFORE the push, which is why this runs here.")
         return 1
 
     if exempted:

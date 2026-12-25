@@ -671,7 +671,10 @@ def _self_test_inner():
                 "Salt/Fx.lean::premise_conj\tlast\tfree",
                 "Salt/Fx.lean::nested_premise\tnested\tfree", "Salt/Fx.lean::nested_free\tnested\tunread"]
         arm("G1 the baseline that lists exactly what is read: clean", run(good), [])
+        cli_ok = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", scratch], capture_output=True, text=True).returncode
         arm("G2 a free-shaped statement with no line: NEW-FREE-SHAPED", run(good[:-1]), ["NEW-FREE-SHAPED"])
+        cli_bad = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", scratch], capture_output=True, text=True).returncode
+        arm("G9 CLI verdict: clean -> rc 0, new free-shaped -> rc 1", (cli_ok, cli_bad), (0, 1))
         arm("G3 a line whose statement is not free-shaped: STALE-BASELINE", run(good + ["Salt/Fx.lean::outside\tlast\tfree"]), ["STALE-BASELINE"])
         arm("G4 a line listed `last` that reads `nested`: BAD-BASELINE", run(good[:-1] + ["Salt/Fx.lean::nested_free\tlast\tfree"]), ["BAD-BASELINE"])
         arm("G5 an unknown class, two columns, a key twice: BAD-BASELINE each",

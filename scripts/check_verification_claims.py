@@ -475,8 +475,13 @@ def main(argv=None):
     if root is None:
         return 2
     findings, waivers, stats, fences = scan(root)
-    for rel, line, cls, msg in findings:
-        print(f"{rel}:{line}: {cls}: {msg}")
+    if findings:
+        r0, l0, c0, m0 = findings[0]
+        print(f"{r0}:{l0}: {c0}: {m0}")
+        print("Next step: cite the verifying script or Lean theorem in the same paragraph "
+              "(e.g. `([proof](path/to/File.lean))` or backticked theorem/test name), or reword the claim.")
+        for rel, line, cls, msg in findings[1:]:
+            print(f"{rel}:{line}: {cls}: {msg}")
     if a.verbose:
         for rel, line, why in waivers:
             print(f"{rel}:{line}: WAIVED: {why}")
@@ -785,6 +790,13 @@ def _self_test(scratch):
         shutil.rmtree(place, ignore_errors=True)
     if got != [2, 2, 0, 0]:
         fails.append(f"--root: in a folder, outside a work tree, with --root, at the top: rc {got}, want [2, 2, 0, 0]")
+    cli_dir = repo_with({"README.md": "Plain note.\n"})
+    r_ok = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", cli_dir], capture_output=True, text=True).returncode
+    cli_bad_dir = repo_with({"README.md": specimen})
+    r_bad = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", cli_bad_dir], capture_output=True, text=True).returncode
+    arms += 1
+    if (r_ok, r_bad) != (0, 1):
+        fails.append(f"CLI verdict: clean -> rc {r_ok}, uncited claim -> rc {r_bad}, want (0, 1)")
     for m in fails:
         print("SELF-TEST FAIL:", m)
     print(f"check_verification_claims --self-test: {arms - len(fails)}/{arms} arms "

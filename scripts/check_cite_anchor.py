@@ -779,8 +779,18 @@ def run(root, pins_text, base_text=False, verbose=False, listing=False, out=prin
         return 0
     for e in errs:
         out("MALFORMED " + e)
-    for r in off:
-        out("OFF     " + fmt(r))
+    if off:
+        def _off_line(r):
+            line = "OFF     " + fmt(r)
+            if r[7] and "  (offset " in line:
+                tgt = ", ".join(f":{r[4] - o}" for o in r[7])
+                head, tail = line.split("  (offset ", 1)
+                return f"{head} [cite points to :{r[4]}, declaration at {tgt}]  (offset {tail}"
+            return line
+        out(_off_line(off[0]))
+        out("Next step: update each cited line number to its declaration line, or run `python3 scripts/check_cite_anchor.py --mend`.")
+        for r in off[1:]:
+            out(_off_line(r))
     if verbose:
         for r, o in pinned:
             out("PINNED  " + fmt(r) + f"  [pin {o if o == '*' else format(o, '+d')}]")

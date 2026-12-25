@@ -133,6 +133,18 @@ def flat(s):
     return " ".join(s.split())
 
 
+def line_of(text, sentence):
+    """The line of `text` on which `sentence` (flattened, as the splitters hand it over) starts, or 0 when its words do not stand there
+    one after the other: the splitters drop markup, and a line that is a guess would send the reader to the wrong place."""
+    want = sentence.split()[:8]
+    words = [(w, i) for i, ln in enumerate(text.split("\n"), 1) for w in ln.split()]
+    for k in range(len(words) - len(want) + 1) if want else ():
+        if all(words[k + d][0].endswith(w) if d == 0 else words[k + d][0].startswith(w) if d == len(want) - 1 else words[k + d][0] == w
+               for d, w in enumerate(want)):
+            return words[k][1]
+    return 0
+
+
 def is_headline(rel, epoch=None):
     """A headline carrier: a paper (.tex) or a README (and, from epoch 2, a RESULTS.md). Elsewhere only a census SHAPE
     makes a claim -- a bare 'proved' in a working doc is the AAN arm's business (README/abstract) and would swamp this one."""
@@ -1089,7 +1101,8 @@ def scan(root):
         if (path, csha) in read_keys or (path, csha) in base_keys:
             continue
         why = "+".join(shapes + words) or "claim"
-        findings.append((path, 0, "UNREAD", f"[{csha}] ({why}) no record names its Lean statement and a non-author reader: {sn[:150]}"))
+        findings.append((path, line_of(aan.read(repo.root, path), sn), "UNREAD",
+                         f"prose claim ({why}) has no review record in {READS_FILE} [{csha}]: {sn[:150]}"))
     return findings, claims, stats, ledgers
 
 
@@ -1260,8 +1273,14 @@ def main(argv=None):
             tier = stats["tiers"].get((path, csha), "prose")
             print(f"{csha}\t{path}\t{tier}:{'+'.join(shapes + words)}\t{sn[:200]}")
         return 0
-    for rel, line, cls, msg in findings:
-        print(f"{rel}:{line}: {cls}: {msg}")
+    if findings:
+        rel0, line0, cls0, msg0 = findings[0]
+        print(f"{rel0}:{line0}: {cls0}: {msg0}")
+        if any(f[2] == "UNREAD" for f in findings):
+            print(f"Next step: reword each UNREAD sentence, or have a non-author check it against the Lean declaration and add a row "
+                  f"to `{READS_FILE}` (`python3 scripts/check_prose_lean.py --list-claims` prints the ids).")
+        for rel, line, cls, msg in findings[1:]:
+            print(f"{rel}:{line}: {cls}: {msg}")
     oc = stats.get("over_cover", [])
     print(f"check_prose_lean: {'FAIL' if findings else 'OK'} ({len(findings)} finding(s)); OVER-COVER {len(oc)} "
           f"({sum(1 for o in oc if o[0] == 'record')} record(s), {sum(1 for o in oc if o[0] == 'baseline')} baseline line(s) over a sentence that "
@@ -2303,6 +2322,18 @@ def _self_test(scratch):
     arms += 1
     if got != [2, 2, 0, 0]:
         fails.append(f"--root: in a folder, outside a work tree, with --root, at the top: rc {got}, want [2, 2, 0, 0]")
+    cli_dir = build({"docs/RESULTS.md": "# Results\n\nPlain note.\n"})
+    r_ok = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", cli_dir], capture_output=True, text=True).returncode
+    cli_bad_dir = build({"docs/RESULTS.md": md})
+    r_bad = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", cli_bad_dir], capture_output=True, text=True).returncode
+    arms += 1
+    if (r_ok, r_bad) != (0, 1):
+        fails.append(f"CLI verdict: clean -> rc {r_ok}, uncited claim -> rc {r_bad}, want (0, 1)")
+    wrapped = "The gate reads a page.\n\n(The proof of\n  the bound) is here.\n"
+    got = [line_of(wrapped, x) for x in ("The gate reads a page.", "The proof of the bound) is here.", "The proof of the bounds", "")]
+    arms += 1
+    if got != [1, 3, 0, 0]:
+        fails.append(f"line_of: at the top, over a line break after a bracket, not there, empty: {got}, want [1, 3, 0, 0]")
     if fails:
         print("check_prose_lean --self-test: FAIL")
         print("\n".join("  " + x for x in fails))

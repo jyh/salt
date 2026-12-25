@@ -680,7 +680,10 @@ def self_test() -> int:
     print("open-in arm: %d line(s) read otherwise than the plain pattern, %.4f s over 2,000 blanks: %s" % (differ, slow, "ok" if open_ok else "FAIL"))
     unread_ok, why = rc.main_refuses_unread(main, sys.modules[__name__], "tactics_catalogue")
     print("main arm (unknown argument, --help, git failing, nothing listed, control): %s" % ("ok" if unread_ok else "FAIL (%s)" % why))
-    return 0 if killed == len(MUTANTS) and unread_ok and open_ok else 1
+    verdict_ok, why = rc.main_refuses_stale(main, sys.modules[__name__], "tactics_catalogue",
+                                            relax=(("CONTROLS_AT_BASE", ()), ("AUDIT_FLOOR", 0)))
+    print("main arm (--check current -> 0, stale -> 1): %s" % ("ok" if verdict_ok else "FAIL (%s)" % why))
+    return 0 if killed == len(MUTANTS) and unread_ok and open_ok and verdict_ok else 1
 
 
 def main(argv):

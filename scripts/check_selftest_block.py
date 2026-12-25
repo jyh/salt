@@ -242,8 +242,13 @@ def report(root: str) -> int:
     if facts["py"] + facts["sh"] == 0:
         print("check_selftest_block: FAIL — scanned ZERO files; an empty scan is never a pass")
         return 2
-    for kind, rel, detail in findings:
-        print(f"FAIL {kind} {rel}: {detail}")
+    if findings:
+        k0, r0, d0 = findings[0]
+        print(f"FAIL {k0} {r0}: {d0} ({len(findings)} finding(s) total)")
+        print("Next step: copy `_git_free_self_test` verbatim from `scripts/check_private_paths.py` and route `self_test()` "
+              "through it (or add `drop_git_env` with victim/outer checks for shell tests).")
+        for kind, rel, detail in findings[1:]:
+            print(f"FAIL {kind} {rel}: {detail}")
     for rel, why in sorted(EXEMPT.items()):
         print(f"  EXEMPT {rel}: {why}")
     print("  LIMITS: a TEXT test (a quoted writing verb beside a quoted git; a verb built at run time, a call in another "
@@ -405,6 +410,18 @@ def self_test() -> int:
         failures.append("this repository has NO file carrying the block: the tree arm would pass vacuously")
     expect("every writer in this repository is a carrier", sorted(set(facts["writers"]) - set(facts["carriers"])), [])
     expect("this file reads as a writer to itself", "scripts/check_selftest_block.py" in facts["writers"], False)
+    import shutil, subprocess
+    d = tree({"scripts/check_selftest_block.py": _read(ROOT, "scripts/check_selftest_block.py"),
+              "scripts/a.py": call + flag + wired})
+    try:
+        cli = os.path.join(d, "scripts", "check_selftest_block.py")
+        c_ok = subprocess.run([sys.executable, cli], capture_output=True, text=True).returncode
+        with open(os.path.join(d, "scripts", "u.sh"), "w", encoding="utf-8") as fh:
+            fh.write("#!/bin/sh\n" + _G + " clone x y\n")
+        c_bad = subprocess.run([sys.executable, cli], capture_output=True, text=True).returncode
+        expect("CLI verdict: clean -> rc 0, uncovered writer -> rc 1", (c_ok, c_bad), (0, 1))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
 
     if failures:
         for x in failures:

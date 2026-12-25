@@ -1515,7 +1515,9 @@ def self_test() -> int:
     print("main arm (--check on a twin of a rider line): %s" % ("ok" if ride_ok else "FAIL (%s)" % why))
     unread_ok, why = rc.main_refuses_unread(main, sys.modules[__name__], "methods_catalogue", ("PAGE", "TSV"))
     print("main arm (unknown argument, --help, git failing, nothing listed, control): %s" % ("ok" if unread_ok else "FAIL (%s)" % why))
-    return 0 if killed == len(MUTANTS) and main_ok and ride_ok and unread_ok else 1
+    verdict_ok, why = rc.main_refuses_stale(main, sys.modules[__name__], "methods_catalogue", ("PAGE", "TSV"), (("CONTROLS", ()),))
+    print("main arm (--check current -> 0, stale -> 1): %s" % ("ok" if verdict_ok else "FAIL (%s)" % why))
+    return 0 if killed == len(MUTANTS) and main_ok and ride_ok and unread_ok and verdict_ok else 1
 
 
 def main(argv):

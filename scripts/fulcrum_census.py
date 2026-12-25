@@ -679,7 +679,9 @@ def self_test() -> int:
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
     unread_ok, why = rc.main_refuses_unread(main, sys.modules[__name__], "fulcrum_census")
     print("main arm (unknown argument, --help, git failing, nothing listed, control): %s" % ("ok" if unread_ok else "FAIL (%s)" % why))
-    return 0 if killed == len(MUTANTS) and unread_ok else 1
+    verdict_ok, why = rc.main_refuses_stale(main, sys.modules[__name__], "fulcrum_census")
+    print("main arm (--check current -> 0, stale -> 1): %s" % ("ok" if verdict_ok else "FAIL (%s)" % why))
+    return 0 if killed == len(MUTANTS) and unread_ok and verdict_ok else 1
 
 
 def main(argv):
