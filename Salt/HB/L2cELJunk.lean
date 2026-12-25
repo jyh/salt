@@ -289,7 +289,7 @@ lemma left_summand_cap (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x n
   have hc2 := lamTilde_cap_window_add_two χ hsq hz2 hn
   have ha : LamTilde χ n - Λ n ≤ Real.exp (Real.log 2 * z0 z x) * Lwin x :=
     le_trans (sub_le_self _ vonMangoldt_nonneg) hc1
-  have hb0 : 0 ≤ LamTilde χ (n + 2) := lamTilde_nonneg χ hsq (n + 2)
+  have hb0 : 0 ≤ LamTilde χ (n + 2) := LamTilde_nonneg χ hsq (n + 2)
   have hcap0 : (0 : ℝ) ≤ Real.exp (Real.log 2 * z0 z x) * Lwin x :=
     mul_nonneg (Real.exp_pos _).le (Lwin_nonneg x)
   have hz00 : 0 ≤ z0 z x := z0_nonneg hz2

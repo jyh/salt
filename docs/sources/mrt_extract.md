@@ -260,7 +260,7 @@ following lemma whose proof is in the spirit of works of Granville and Soundarar
 **Proof of (i) (p.22), the three-sum display:**
 `2𝔻(fg_𝒥,p^{it};X)² = Σ_{p≤X}(1 − ℜf(p)g_𝒥(p)p^{−it})/p + Σ_{p≤X}(1 − ℜf(p)p^{−it})/p`
 `+ Σ_{p≤X} ℜf(p)p^{−it}(1 − g_𝒥(p))/p ≥ Σ_{p≤X}(1 − g_𝒥(p))/p + Σ_{p≤X}(1 − ℜf(p)p^{−it})/p`
-`− Σ_{p≤X}(1 − g_𝒥(p))/p ≥ 𝔻(f, p^{it}; X)²`. *(Landed: `mrtA4i_halving`, loss-free.)*
+`− Σ_{p≤X}(1 − g_𝒥(p))/p ≥ 𝔻(f, p^{it}; X)²`. *(Landed: `mrtA4i_holds`, loss-free.)*
 
 **Proof of (ii), the branch split (p.22, last paragraph):** "Let us now turn to (ii). Notice first
 that when `M(f;X) ≥ (1/8) log log X`, part (i) implies that, whenever `|t| ≤ X`, we have

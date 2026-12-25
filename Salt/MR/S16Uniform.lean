@@ -1209,7 +1209,7 @@ theorem s16_bandLaneWinL_of_bandL (K : ℕ) {Awin : ℝ} (hAwin : 93.75 ≤ Awin
 /-- **⟦THE PRIZE, `K`-UNIFORM⟧** (`s16_bandLaneWinL_holds_uniform`) — ⟦CAP-RECUT P1⟧ the
 `∀K ∃Awin` → `∃Awin ∀K` swap.  BAND-K-PROBE's finding: `Cband = Cb/E` is minted `K`-FREE and
 `A`-FREE (the band lane reads `K` only through `s13GK`, and the LEVEL2-PROD per-block reprice of
-7/31 removed the `2^{1.05K}` recoil from the mass witness), so the same `Awin ≳ 35439` serves
+7/31 removed the `2^{1.05K}` recoil from the mass witness), so the same `Awin ≳ 35439` (a lower estimate, witness ERRATA W10) serves
 EVERY `K` — in particular the raised lever `KlevF A`.  Body verbatim off
 `m4_hband_at_door_slot_split_graded_L_gk_uniform`; the per-`K` original
 `s16_bandLaneWinL_holds` (below) is now its instance at `K`. -/

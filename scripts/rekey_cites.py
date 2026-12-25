@@ -38,7 +38,8 @@ cite is classed:
   KEPT       its line(s) map to the same number
   RE-KEYED   its line(s) map to other numbers (rewritten with --apply)
   DONE       re-keyed already at HEAD (decided per group of re-keys sharing a cite text, so a hand fix
-             beside a stale cite in the same file still reads DONE)
+             beside a stale cite in the same file still reads DONE; when a new line carries the new number too,
+             the counts do not fit, and each line that carried the old one is looked up instead)
   REPORTED   a cited line has no head line (edited or deleted), a range lost its interior
              contiguity, the target was RENAMED, or a list RUNS ON in a form not otherwise read
              (`:N,K` / `:N/:K`) and a member moved, read or unread: NEVER rewritten, read by hand
@@ -308,10 +309,47 @@ def git(root, *a):
     return r.stdout
 
 
+BLOB = re.compile(rb"[0-9a-f]{40,64} blob ([0-9]+)\n")     # the header `git cat-file --batch` prints before a file's bytes
+_READER = []            # [root, process]: the one `git cat-file --batch` that `show` keeps, for the repository it read last
+
+
+def _reader(root):
+    """The running `git cat-file --batch` of `root`. One process answers every `show` of a repository: with one `git show`
+    a file, a census of this tree started about 1,800 processes, and the self-test 6,801 (60 of its 76 s, 2026-12-23)."""
+    if _READER and (_READER[0] != root or _READER[1].poll() is not None):
+        _READER[1].stdin.close()
+        _READER[1].stdout.close()
+        _READER[1].wait()
+        _READER.clear()
+    if not _READER:
+        _READER[:] = [root, subprocess.Popen(["git", "-C", root, "cat-file", "--batch"], stdin=subprocess.PIPE,
+                                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)]
+    return _READER[1]
+
+
 def show(root, rev, path):
-    r = subprocess.run(["git", "-C", root, "show", f"{rev}:{path}"], capture_output=True,
-                       text=True, encoding="utf-8", errors="replace")
-    return r.stdout if r.returncode == 0 else None
+    """The text of the file `path` at `rev`, or None if `rev` holds no such file (a directory is none). The process looks a
+    ref up at each question, so a commit made between two calls is seen. Line ends are read as `git show` in text mode read
+    them: CRLF and a lone CR are one newline."""
+    if "\n" in f"{rev}{path}":
+        return None                                  # one question a line: `git ls-tree` quotes such a name in any case
+    p = _reader(root)
+    p.stdin.write(f"{rev}:{path}\n".encode("utf-8", "surrogateescape"))
+    p.stdin.flush()
+    head = p.stdout.readline()
+    if not head:
+        raise RuntimeError(f"git cat-file --batch ended in {root} at {rev}:{path}")
+    m = BLOB.fullmatch(head)
+    if not m:
+        other = re.fullmatch(rb"[0-9a-f]{40,64} [a-z]+ ([0-9]+)\n", head)
+        if other:                                    # a tree or a commit: its bytes follow and must be read past
+            p.stdout.read(int(other.group(1)) + 1)
+        return None
+    n = int(m.group(1))
+    raw = p.stdout.read(n + 1)
+    if len(raw) != n + 1:                            # a damaged object: git prints the header, then dies in its bytes
+        raise RuntimeError(f"git cat-file --batch ended in {root} within {rev}:{path}: {len(raw)} of {n} bytes")
+    return raw[:-1].decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "\n")
 
 
 MOVE_MIN = 16           # a moved line maps only if its stripped text is at least this long
@@ -1055,6 +1093,20 @@ def cite_res(leaf):
     return (cite_re(leaf), short_re(leaf), paren_re(leaf))
 
 
+def cites_in(leaf, text):
+    """Every match in `text` of the three forms of `cite_res`, form by form. A form is searched only if a literal that each of
+    its matches holds stands in the text: a search walks the whole page, and most pages carry a leaf's stem and no cite of it
+    (47 of the 56 s of one census of this tree, 2026-12-23)."""
+    stem = leaf[:-len(".lean")]
+    full, short, paren = cite_res(leaf)
+    if leaf + ":" in text:
+        yield from full.finditer(text)
+    if any(stem + c in text for c in (":", "`:", "` :")):
+        yield from short.finditer(text)
+    if "`" + stem in text:
+        yield from paren.finditer(text)
+
+
 def span_class(m, nb, lo, hi, ranged):
     """(class, new numbers) for ONE line or range `lo`(–`hi`) of a file with line map `m` and `nb` base lines."""
     nums = [lo] + ([hi] if ranged else [])
@@ -1285,7 +1337,7 @@ def census(root, base, head, published=PUBLISHED):
                 leaf = f.rsplit("/", 1)[-1]
                 if leaf[:-len(".lean")] not in text:      # each form of `cite_res` carries the stem as written
                     continue
-                for mt in (m for pat in cite_res(leaf) for m in pat.finditer(text)):
+                for mt in cites_in(leaf, text):
                     if not mt.group(1) or f.endswith(mt.group(1) + leaf):
                         yield f, mt, None
             if src in kws:                                # SELF cites, after the forms above have filled `seen`: a
@@ -1505,7 +1557,7 @@ def mark_hand(root, base, head, rows, cls):
 def target_cites(text, f):
     """Every cite text in `text` that names the target `f`, as `census` reads them (same patterns, same prefix rule)."""
     leaf = f.rsplit("/", 1)[-1]
-    return [m.group(0) for pat in cite_res(leaf) for m in pat.finditer(text)
+    return [m.group(0) for m in cites_in(leaf, text)
             if not (m.group(1) and not f.endswith(m.group(1) + leaf))]
 
 
@@ -1523,7 +1575,9 @@ def mark_gone(root, base, head, rows, cls, renamed=()):
           checked. A number this tool only WOULD write is fresh too: the re-key of an AMBIGUOUS row (printed, never
           rewritten), the re-key a RE-KEYED row is still owed (under --apply the run would exit 0 over a tree its own
           next census reads stale), a range image HEAD carries more often than one hand re-key explains (a non-author
-          re-read of salt #831).
+          re-read of salt #831), and the re-key of a row read DONE line by line (`by_line`: HEAD carries that number
+          more often than the re-keys explain, and one of the extra ones may be this cite mended wrong; evidence's
+          read of a122cffe; so a cite that is truly gone stays REPORTED beside such a group, the safe side).
     Then, per citing file, (3): no bare member of a cleared cite's sentence (a later `:N`, as BARE reads it) whose
     line this edit moved or edited still stands. A cleared cite's sentence is not read again, so the cite dropped
     and the member kept would leave a moved number unread. Decided by counts, like (1): if HEAD carries the
@@ -1560,7 +1614,7 @@ def mark_gone(root, base, head, rows, cls, renamed=()):
         allowed = set(target_cites(b, f))
         for r in rows:
             if r["src"] == src and r.get("target") == f:
-                allowed |= {x for x in ((r.get("new") if r["cls"] == "DONE" else None),
+                allowed |= {x for x in ((r.get("new") if r["cls"] == "DONE" and not r.get("by_line") else None),
                                         (r.get("img") if r["cls"] == "HAND" else None)) if x}
         if any(t not in allowed for t in target_cites(h, f)):
             continue
@@ -1613,6 +1667,56 @@ def mark_gone(root, base, head, rows, cls, renamed=()):
                                  nested=False, runon=False))
 
 
+def line_key(line):
+    """What a line of BASE is found again by at HEAD: the first cell of a table row, else its text, flattened, with every
+    `:N` masked."""
+    cells = line.strip().split("|")
+    return "| " + flat(cells[1]) if cells[0] == "" and len(cells) > 2 else MASK.sub(":#", flat(line))
+
+
+def stands_moved(b, h, kinds, alone, targets, moves):
+    """Line by line: every line of BASE that carries an old cite of the group is one line there and one line at HEAD
+    (line_key), carries each new cite where the old one stood, and no other cite of the `targets` that it lacked at BASE,
+    but for the re-keys of its other cites (`moves`, every re-key of the citing file): a cite mended wrong beside a fresh
+    right one, or left in another spelling, answers False. `kinds` counts the re-keys (old, new) of the group; a cite that
+    the lines do not account for (one wrapped over two lines) answers False. So does a line whose cites of the group stand as
+    they stood at BASE, the same numbers in the same order: nobody mended it, though two cites that trade numbers make it look so.
+    LIMITS: a row renamed with a wrong number, while a new row takes its old name, passes. A SWAP passes: two cites that
+    moved and carry each other's new number, in one line that somebody changed or in two of which a new row makes up the
+    count, because numbers are compared and not which cite carries which (the counts of `mark_done` have the same limit). Stale though right (the safe
+    side): a cite in a table row's own first cell; a new row that cites the middle number of a chain; a row that cites an
+    EDITED line too, mended by hand to a number that BASE's row lacks; a line whose two cites traded numbers and were mended,
+    and whose sentence was then turned round, so that the numbers stand in their old order."""
+    at_b, at_h = {}, {}
+    for text, at in ((b, at_b), (h, at_h)):
+        for line in text.split("\n"):
+            at.setdefault(line_key(line), []).append(line)
+    n = lambda k, line: len(occ_re(k, k in alone).findall(line))
+    met, olds = Counter(), {old for old, _ in kinds}
+    texts = {k for kind in kinds for k in kind}
+    order = lambda line: [k for _, k in sorted((m.start(), k) for k in texts for m in occ_re(k, k in alone).finditer(line))]
+    for key, lines in at_b.items():
+        want = Counter()
+        for old, new in kinds:
+            c = sum(n(old, line) for line in lines)
+            if c:
+                want[new] += c
+                met[old, new] += c
+        if not want:
+            continue
+        there = at_h.get(key, [])
+        if len(lines) != 1 or len(there) != 1:
+            return False
+        if order(lines[0]) == order(there[0]):
+            return False
+        if any(n(new, there[0]) < c + (0 if new in olds else n(new, lines[0])) for new, c in want.items()):
+            return False
+        own = {new for old, new in moves if occ_re(old).search(lines[0])}
+        if any(set(target_cites(there[0], f)) - set(target_cites(lines[0], f)) - own for f in targets):
+            return False
+    return met == kinds
+
+
 def mark_done(root, base, head, rows, cls):
     """A RE-KEYED cite is DONE when HEAD already carries its re-key. Decided per GROUP of re-keys that share a
     cite text (old or new) inside one citing file, never per file (paper's follow-up on salt #626: per file, one
@@ -1621,7 +1725,12 @@ def mark_done(root, base, head, rows, cls):
     the re-keys in S applied) equal HEAD's counts of every text in the group, counted per distinct re-key (seven
     copies of one re-key are one choice of 0..7, not 128 subsets); a CHAIN (one cite's new number is another's
     old) is why counts are compared, not "is the old cite gone?". If two count vectors of that size fit, none is
-    DONE; past SEARCH_MAX vectors, the group is DONE only when all of it fits (the old rule)."""
+    DONE; past SEARCH_MAX vectors, the group is DONE only when all of it fits (the old rule).
+    A NEW LINE MAY CARRY THE NEW NUMBER (2026-12-23: two new rows of RESULTS.md cite the audit block that nine moved rows
+    cite; eleven for nine fits no vector). Then the whole group is DONE when the old cites are gone as predicted and
+    every line that carried one stands at HEAD with the new one (`stands_moved`).
+    LIMIT of the counts: they do not say WHICH line carries a number. Where they fit, one moved line mended by hand to a
+    wrong number is not seen if exactly one new line carries the right one."""
     by = {}
     for r in rows:
         if r["cls"] == "RE-KEYED":
@@ -1656,12 +1765,21 @@ def mark_done(root, base, head, rows, cls):
                 vec = best[0] if len(best) == 1 else None
             else:
                 vec = tuple(kinds[k] for k in ks) if fits(tuple(kinds[k] for k in ks)) else None
+            by_line = False
+            if vec is None:
+                olds, want = {old for old, _ in ks}, dict(nb)
+                for (old, nw), c in kinds.items():
+                    want[old] -= c
+                    want[nw] += c
+                if (all(nh[k] == want[k] if k in olds else nh[k] >= want[k] for k in keys)
+                        and stands_moved(b, h, kinds, alone, {r["target"] for r in grp}, {(r["cite"], r["new"]) for r in rs})):
+                    vec, by_line = tuple(kinds[k] for k in ks), True
             take = dict(zip(ks, vec)) if vec else {}
             for r in grp:
                 k = (r["cite"], r["new"])
                 if take.get(k, 0) > 0:
                     take[k] -= 1
-                    r["cls"] = "DONE"
+                    r["cls"], r["by_line"] = "DONE", by_line
                     cls["RE-KEYED"] -= 1
                     cls["DONE"] += 1
 
@@ -2019,6 +2137,78 @@ def _repaired_count(cite_repo):
     sh = "top\n" + sb.replace("(:3)", "(:6)")
     return [_two_files(cite_repo, sb, sh, "o\n", "o\n", pg + "see S.lean:2\n")[2]["REPAIRED"]
             for pg in ("HEAD = `abc1234`\n", "")]
+
+
+def _forms_self_test(check):
+    """`cites_in` against the plain search of each form, on every written shape alone on its page (so that no other shape's
+    literal lets the search run) and on a page that names the stem and cites nothing."""
+    shapes = ("Salt/A/Foo.lean:3", "Foo.lean:3-5", "Foo:3", "`Foo`:3", "`Foo` :3", "`Foo.decl` (:3)", "`Foo.lean` (:3)", "`Foo` (:3)",
+              "`Foo.decl` (`:3`)", "`Foo.decl (:3)`")
+    got = {x: [m.group(0) for m in cites_in("Foo.lean", f"see {x}, and on\n")] for x in shapes}
+    want = {x: [m.group(0) for pat in cite_res("Foo.lean") for m in pat.finditer(f"see {x}, and on\n")] for x in shapes}
+    for x in shapes:
+        check(f"FORMS: {x} is found as the plain search finds it", got[x] == want[x] and len(got[x]) == 1)
+    page = "see " + ", ".join(reversed(shapes)) + "\n"
+    check("FORMS: all on one page, in the order of the forms", [m.start() for m in cites_in("Foo.lean", page)]
+          == [m.start() for pat in cite_res("Foo.lean") for m in pat.finditer(page)])
+    check("FORMS: a page that names the stem and cites nothing gives none", not list(cites_in("Foo.lean", "Foo and Foo.lean, 3\n")))
+
+
+def _reader_self_test(check):
+    """`show` against `git show` in text mode, the form it replaced, file by file and across what can move under the process."""
+    import tempfile
+
+    def plain(root, rev, path):
+        r = subprocess.run(["git", "-C", root, "show", f"{rev}:{path}"], capture_output=True, text=True, encoding="utf-8",
+                           errors="replace")
+        return r.stdout if r.returncode == 0 else None
+    odd = {"plain.md": b"one\ntwo\n", "no end.md": b"a name with a space, no last newline", "empty.md": b"",
+           "crlf.md": b"a\r\nb\rc\n", "bytes.md": b"\xff\xfe then \xc3\xa9\n", "header.md": b"0" * 40 + b" blob 3\nabc\n",
+           "d/deep.md": "a name: caf\u00e9\n".encode()}
+    with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as e:
+        for x, files in ((d, odd), (e, {"plain.md": b"another repository\n"})):
+            git(x, "init", "-q"); git(x, "config", "user.email", "t@t"); git(x, "config", "user.name", "t")
+            git(x, "config", "core.autocrlf", "false")
+            for f, raw in files.items():
+                os.makedirs(os.path.dirname(os.path.join(x, f)), exist_ok=True)
+                with open(os.path.join(x, f), "wb") as fh:
+                    fh.write(raw)
+            git(x, "add", "-A"); git(x, "commit", "-q", "-m", "base")
+        for f in odd:
+            check(f"READER: `{f}` reads as `git show` reads it", show(d, "HEAD", f) == plain(d, "HEAD", f) is not None)
+        check("READER: two reads in a row are not run together",
+              [show(d, "HEAD", f) for f in ("no end.md", "empty.md", "plain.md")][1:] == ["", "one\ntwo\n"])
+        check("READER: a file that is not there is None, and the next read is right",
+              show(d, "HEAD", "no.md") is None and show(d, "HEAD", "plain.md") == "one\ntwo\n")
+        check("READER: a rev that is not there is None", show(d, "no-such-rev", "plain.md") is None)
+        check("READER: a directory is None, and the next read is right",
+              show(d, "HEAD", "d") is None and show(d, "HEAD", "plain.md") == "one\ntwo\n")
+        check("READER: another repository is read from itself", show(e, "HEAD", "plain.md") == "another repository\n"
+              and show(d, "HEAD", "plain.md") == "one\ntwo\n")
+        kept = _READER[1].pid
+        with open(os.path.join(d, "plain.md"), "wb") as fh:
+            fh.write(b"moved\n")
+        git(d, "commit", "-q", "-am", "head")
+        check("READER: a commit made after the process started is seen, at HEAD and at HEAD~1",
+              (show(d, "HEAD", "plain.md"), show(d, "HEAD~1", "plain.md")) == ("moved\n", "one\ntwo\n"))
+        check("READER: ... by the same process", _READER[1].pid == kept)
+        _READER[1].kill(); _READER[1].wait()
+        check("READER: a process that died is started again", show(d, "HEAD", "plain.md") == "moved\n")
+        with open(os.path.join(d, "long.md"), "wb") as fh:
+            fh.write("".join(hashlib.sha256(b"%d" % i).hexdigest() + "\n" for i in range(6000)).encode())
+        git(d, "add", "-A"); git(d, "commit", "-q", "-m", "a long file")
+        check("READER: a long file is read to its end", show(d, "HEAD", "long.md") == plain(d, "HEAD", "long.md") is not None)
+        blob = git(d, "rev-parse", "HEAD:long.md").strip()
+        at = os.path.join(d, ".git", "objects", blob[:2], blob[2:])
+        os.chmod(at, 0o644)
+        os.truncate(at, os.path.getsize(at) // 2)
+        try:
+            said = f"a text of {len(show(d, 'HEAD', 'long.md') or '')} letters"
+        except RuntimeError as x:
+            said = str(x)
+        check("READER: a damaged file raises, and is never a page cut short", "cat-file --batch ended" in said)
+        _READER[1].wait(timeout=30)
+        check("READER: ... and the next read is right", show(d, "HEAD", "plain.md") == "moved\n")
 
 
 def _reads_self_test(check):
@@ -2431,6 +2621,98 @@ def _self_test_inner():
             _, _, cls9 = census(d, "HEAD~2", "HEAD")
             check(f"... and after the commit every link of the chain ({direction}) reads DONE",
                   cls9["DONE"] == 3 and cls9["RE-KEYED"] == 0 and cls9["REPORTED"] == 0)
+    # A NEW ROW BESIDE MOVED ONES may carry the number that they moved to; each moved row is then looked up by itself
+    moved = "| a | T.lean:5 |\n| b | T.lean:5 |\n"
+    for label, page, done, stale in (
+            ("a new row cites the line that two moved rows cite: both read DONE",
+             "| a | T.lean:7 |\n| new | T.lean:7 |\n| b | T.lean:7 |\n", 2, 0),
+            ("... and with a moved row reworded beside its cite",
+             "| a | T.lean:7, other words |\n| new | T.lean:7 |\n| b | T.lean:7 |\n", 2, 0),
+            ("... a new row written with the OLD number: the two do not read DONE",
+             "| a | T.lean:7 |\n| new | T.lean:5 |\n| new2 | T.lean:7 |\n| b | T.lean:7 |\n", 0, 2),
+            ("... a moved row mended to a WRONG number is not hidden by two new rows with the right one",
+             "| a | T.lean:7 |\n| new | T.lean:7 |\n| new2 | T.lean:7 |\n| b | T.lean:9 |\n", 0, 2),
+            ("... a moved row that is gone is not made up for by new rows",
+             "| a | T.lean:7 |\n| new | T.lean:7 |\n| new2 | T.lean:7 |\n", 0, 2),
+            ("... nor is one that stands and has dropped its cite",
+             "| a | T.lean:7 |\n| new | T.lean:7 |\n| new2 | T.lean:7 |\n| b | no cite |\n", 0, 2),
+            ("... a moved row that stands twice at HEAD is not looked up: neither reads DONE",
+             "| a | T.lean:7 |\n| a | T.lean:9 |\n| new | T.lean:7 |\n| b | T.lean:7 |\n", 0, 2)):
+        with tempfile.TemporaryDirectory() as d:
+            g = lambda *a: git(d, *a)
+            g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+            os.makedirs(os.path.join(d, "Salt"))
+            ten = "".join(f"line {i}\n" for i in range(1, 11))
+            open(os.path.join(d, "Salt/T.lean"), "w").write(ten)
+            open(os.path.join(d, "t.md"), "w").write(moved)
+            g("add", "-A"); g("commit", "-q", "-m", "base")
+            open(os.path.join(d, "Salt/T.lean"), "w").write("x\ny\n" + ten)
+            open(os.path.join(d, "t.md"), "w").write(page)
+            g("commit", "-q", "-am", "head")
+            _, _, c10 = census(d, "HEAD~1", "HEAD")
+            check(f"{label} (DONE {c10['DONE']}, RE-KEYED {c10['RE-KEYED']})", c10["DONE"] == done and c10["RE-KEYED"] == stale)
+    # ... and what that rule must not hide (evidence's read of a122cffe, 2026-12-23): line 5 moves to 7, a new row has 7 too, and
+    # another cite of the same file is mended by hand to a wrong number
+    one, two = "| a | T.lean:5 |\n", "| a | T.lean:5 |\n| c | T.lean:3 |\n"
+    for label, base, page, edited, want in (
+            ("a cite of an EDITED line mended to the moved row's number stays REPORTED",
+             two, "| a | T.lean:7 |\n| c | T.lean:7 |\n", True, (1, 0, 1, 0)),
+            ("... and beside two moved rows",
+             moved + "| c | T.lean:3 |\n", "| a | T.lean:7 |\n| b | T.lean:7 |\n| c | T.lean:7 |\n", True, (2, 0, 1, 0)),
+            ("a moved cite mended wrong beside a fresh right one, in one row, does not read DONE",
+             one, "| a | T.lean:9, and T.lean:7 |\n| new | T.lean:7 |\n", False, (0, 1, 0, 0)),
+            ("... nor with the old number left in another spelling",
+             one, "| a | T.lean:7, Salt/T.lean:5 |\n| new | T.lean:7 |\n", False, (0, 1, 0, 0)),
+            ("a row that cites two moved lines, both re-keyed, and a new row with one of the numbers: both read DONE",
+             "| a | T.lean:5 and T.lean:1 |\n", "| a | T.lean:7 and T.lean:3 |\n| new | T.lean:7 |\n", False, (2, 0, 0, 0)),
+            ("... and with the second one mended wrong: neither",
+             "| a | T.lean:5 and T.lean:1 |\n", "| a | T.lean:7 and T.lean:9 |\n| new | T.lean:7 |\n", False, (0, 2, 0, 0)),
+            ("... a moved row that also got ANOTHER moved row's new number: it does not read DONE, the other one does",
+             "| a | T.lean:5 |\n| b | T.lean:1 |\n", "| a | T.lean:7, T.lean:3 |\n| b | T.lean:3 |\n| new | T.lean:7 |\n", False, (1, 1, 0, 0)),
+            ("... a cite of the edited line that is really gone, and no new row: still GONE",
+             two, "| a | T.lean:7 |\n| c | no cite |\n", True, (1, 0, 0, 1)),
+            ("a row with a moved cite and one of a line that did not move (two lines go in above line 3), and a new row",
+             "| a | T.lean:5 and T.lean:1 |\n", "| a | T.lean:7 and T.lean:1 |\n| new | T.lean:7 |\n", None, (1, 0, 0, 0))):
+        with tempfile.TemporaryDirectory() as d:
+            g = lambda *a: git(d, *a)
+            g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+            os.makedirs(os.path.join(d, "Salt"))
+            ten = "".join(f"line {i} of the file, long enough\n" for i in range(1, 11))
+            open(os.path.join(d, "Salt/T.lean"), "w").write(ten)
+            open(os.path.join(d, "t.md"), "w").write(base)
+            g("add", "-A"); g("commit", "-q", "-m", "base")
+            there = ten.replace("line 3 of the file, long enough", "line three, written anew") if edited else ten
+            cut = there.index("line 3 ") if edited is None else 0
+            open(os.path.join(d, "Salt/T.lean"), "w").write(there[:cut] + "x\ny\n" + there[cut:])
+            open(os.path.join(d, "t.md"), "w").write(page)
+            g("commit", "-q", "-am", "head")
+            _, _, c11 = census(d, "HEAD~1", "HEAD")
+            got = tuple(c11[k] for k in ("DONE", "RE-KEYED", "REPORTED", "GONE"))
+            check(f"{label} (DONE, RE-KEYED, REPORTED, GONE = {got})", got == want)
+    # ... nor may it take a line that nobody mended for a mended one. Two cites of W trade numbers here (h2c's scenario, salt
+    # #1073: Y's line is mapped in Y's own nested pass), so the untouched line carries both new numbers already
+    for label, base, page, want in (
+            ("a page that nobody touched, whose two cites trade numbers, does not read DONE",
+             "W.lean:2, then W.lean:3\n", "W.lean:2, then W.lean:3\n", (0, 2)),
+            ("... nor with a word of its line changed and the cites left as they were",
+             "| a | W.lean:2, then W.lean:3 |\n", "| a | W.lean:2, and then W.lean:3 |\n", (0, 2)),
+            ("... and with the two numbers traded by hand it does",
+             "| a | W.lean:2, then W.lean:3 |\n", "| a | W.lean:3, then W.lean:2 |\n", (2, 0))):
+        with tempfile.TemporaryDirectory() as d:
+            g = lambda *a: git(d, *a)
+            g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+            os.makedirs(os.path.join(d, "Salt"))
+            xb = "".join(f"x{i}\n" for i in range(1, 13))
+            for tree in ({"Salt/X.lean": xb, "Salt/Y.lean": "y1\ny2\nref X.lean:5\ny4\n",
+                          "Salt/W.lean": "w1\nsee X.lean:5\nmid Y.lean:3\nsee X.lean:5\nw5\n", "m.md": base},
+                         {"Salt/X.lean": "n1\nn2\nn3\nn4\n" + xb, "Salt/Y.lean": "top\ny1\ny2\nref X.lean:9\ny4\n",
+                          "Salt/W.lean": "w1\nmid Y.lean:4\nsee X.lean:9\nw5\n", "m.md": page}):
+                for f, text in tree.items():
+                    open(os.path.join(d, f), "w").write(text)
+                g("add", "-A"); g("commit", "-q", "-m", "c")
+            _, rows12, _ = census(d, "HEAD~1", "HEAD")
+            got = tuple(sum(r["src"] == "m.md" and r["cls"] == k for r in rows12) for k in ("DONE", "RE-KEYED"))
+            check(f"{label} (DONE, RE-KEYED = {got})", got == want)
     # RECORDS: a re-key inside a read sentence re-hashes its record (paper's root, 10-27: three PRs went red on it)
     cpl = _cpl()
     with tempfile.TemporaryDirectory() as d:
@@ -4068,6 +4350,22 @@ def _self_test_inner():
         _, rows, _ = census(d, "HEAD~1", "HEAD")
         check("ONE HEAD LINE, ONE BASE LINE: a deleted line does not take the head line its neighbour already has: REPORTED",
               [(r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == "m.md"] == [("S.lean:2", "REPORTED", None), ("S.lean:3", "RE-KEYED", "S.lean:2")])
+    by_name = {}
+    for y in ("Y", "A"):                            # the same in the NESTED pass (paper on salt #1065): W has one line twice in a replaced
+        with tempfile.TemporaryDirectory() as d:    # block, a cite of Y between the two; Y's line is mapped by Y's own nested pass, so W's
+            xb = ln("x", 1, 12)                     # second pass aligns a longer run and offers the kept head line again. WHICH twin has it
+            cite_repo(d, {"Salt/X.lean": (xb, ln("n", 1, 4) + xb),        # by then turns on the order the files are read in (named A, Y
+                          f"Salt/{y}.lean": ("y1\ny2\nref X.lean:5\ny4\n", "top\ny1\ny2\nref X.lean:9\ny4\n"),    # is read before W)
+                          "Salt/W.lean": (f"w1\nsee X.lean:5\nmid {y}.lean:3\nsee X.lean:5\nw5\n", f"w1\nmid {y}.lean:4\nsee X.lean:9\nw5\n")},
+                      {"m.md": "W.lean:2, then W.lean:3, then W.lean:4\n"}, {"m.md": "W.lean:2, then W.lean:3, then W.lean:4\n"})
+            _, rows, _ = census(d, "HEAD~1", "HEAD")
+            by_name[y] = sorted(((r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == "m.md"), key=str)
+    between = ("W.lean:3", "RE-KEYED", "W.lean:2")
+    one_twin = ([("W.lean:2", "RE-KEYED", "W.lean:3"), between, ("W.lean:4", "REPORTED", None)],
+                [("W.lean:2", "REPORTED", None), between, ("W.lean:4", "RE-KEYED", "W.lean:3")])
+    check("ONE HEAD LINE, ONE BASE LINE: ... nor in the nested pass: the line between two twin lines is RE-KEYED, and of the twins, of "
+          "which HEAD keeps one, exactly one is given its head line and the other is REPORTED, whichever file is read first",
+          all(by_name[y] in one_twin for y in ("Y", "A")))
     with tempfile.TemporaryDirectory() as d:
         sb = "r1\n/-- `alpha` (:3) -/\nr3\nr4\n" + thm("alpha")
         cite_repo(d, {"Salt/S.lean": (sb, "top\n" + sb.replace("(:3)", "(:6)"))}, {"m.md": "see S.lean:2\n"}, {"m.md": "see S.lean:2 and S.lean:2\n"})
@@ -4180,6 +4478,8 @@ def _self_test_inner():
           "whatever file the sentence means" not in LIMITS and "at another number more often" in LIMITS)
 
     _reads_self_test(check)
+    _reader_self_test(check)
+    _forms_self_test(check)
 
     print("rekey_cites self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1

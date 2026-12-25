@@ -151,6 +151,7 @@ jobs:
           python3 scripts/check_cert_imports.py
           python3 scripts/c1/pin_cert54_data.py --self-test
           python3 scripts/c1/pin_cert54_data.py --check
+          python3 scripts/c1/check_axioms.py --self-test
       # ONE thread, so ONE module at a time: each certificate theorem is sized to <= 3 GB of kernel
       # memory (measured one theorem per process), and the theorem files elaborate synchronously
       # (`Elab.async false`), so a module's peak is its largest theorem's. Several modules at once

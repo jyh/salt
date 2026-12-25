@@ -667,12 +667,19 @@ def self_test() -> int:
         print("  [%-8s] mutant %-52s %s%s" % (arm, label[:52], "KILLED" if e else "SURVIVED",
                                              (" (" + e[0][:60] + ")") if e else ""))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
-    return 0 if killed == len(MUTANTS) else 1
+    unread_ok, why = rc.main_refuses_unread(main, sys.modules[__name__], "tactics_catalogue")
+    print("main arm (unknown argument, --help, git failing, nothing listed, control): %s" % ("ok" if unread_ok else "FAIL (%s)" % why))
+    return 0 if killed == len(MUTANTS) and unread_ok else 1
 
 
 def main(argv):
+    stop = rc.refuse_args("tactics_catalogue", argv, __doc__)
+    if stop is not None: return stop
     if "--self-test" in argv: return self_test()
-    page, B = generate()
+    try:
+        page, B = generate()
+    except rc.Unread as e:
+        return rc.refuse_unread("tactics_catalogue", e)
     if "--check" in argv:
         bad = []
         for n, _ in CONTROLS_AT_BASE:

@@ -81,7 +81,6 @@ tyHash	name
 1728070805	Salt.BV.polya_vinogradov_sup'
 1637559123	Salt.BV.psiToPiTransfer_of_core
 1005571051	Salt.BV.siegelWalfisz_mono
-84994125	Salt.BV.sup_div_log_pow_le
 1525260816	Salt.BV.sw_align
 2051294143	Salt.BV.typeII_disc_reduce
 3348339271	Salt.BrunLower.chi_imp_windowed
@@ -101,7 +100,6 @@ tyHash	name
 174686866	Salt.Chen.A2weight_top_eq
 3806178357	Salt.Chen.Fchain_A2_final
 1439884704	Salt.Chen.Fchain_close
-1984583779	Salt.Chen.Fchain_mono_depth
 3472581866	Salt.Chen.Fchain_upper_of_oddSum_le
 3791251702	Salt.Chen.Plo_discharge_priced
 1241255653	Salt.Chen.S2set_subset_primesInWindow
@@ -116,8 +114,6 @@ tyHash	name
 4258708815	Salt.Chen.bjs_theorem6_lower
 1551408743	Salt.Chen.bjs_theorem6_lower_sifted
 3426708805	Salt.Chen.bjs_theorem6_lower_sifted'
-2787884137	Salt.Chen.bjs_theorem6_sharpB_final_lower
-1820791107	Salt.Chen.bjs_theorem6_sharpB_final_upper
 2618059701	Salt.Chen.bjs_theorem6_sharp_lower
 1381990410	Salt.Chen.bjs_theorem6_sharp_upper
 3564232881	Salt.Chen.bjs_theorem6_upper
@@ -330,13 +326,11 @@ tyHash	name
 3537381900	Salt.Entropy.Chowla.perPair_dilation
 2663295945	Salt.Entropy.Chowla.pinned_door
 4174405603	Salt.Entropy.Chowla.sign_split_fifth
-2720293696	Salt.Entropy.Chowla.slots_iff_completelyMult
 2908773464	Salt.Entropy.Chowla.spine_eps_constant_floor
 387763539	Salt.Entropy.Chowla.spine_eps_constant_floor_of_sevenEighths
 2547885583	Salt.Entropy.Chowla.stdAddChar_lift_of_dvd
 2164233930	Salt.Entropy.Chowla.towerJmin_eq_find
 2048688168	Salt.Entropy.Chowla.towerShape_flat_le
-2584903688	Salt.Entropy.Chowla.towerShape_width_ge
 2068445655	Salt.Entropy.Chowla.windowVal_prod_eq_zero_of_not_lt
 554083707	Salt.ExpSum.dk_add_affine_fun
 639648816	Salt.ExpSum.dk_add_linear_fun
@@ -397,7 +391,6 @@ tyHash	name
 3055180880	Salt.Goldbach.gold_mainA3_at_op
 3953846302	Salt.Goldbach.gold_prod_isUnit_of_residue_N
 2303391088	Salt.Goldbach.gold_switch_siftedSum_eq_sum_blocks
-2745428621	Salt.Goldbach.stripSum_le
 2381842468	Salt.Goldbach.window_two_thirds_lt
 401194381	Salt.HB.EL_T2_nonneg
 3352074128	Salt.HB.EL_T3_le_capped
@@ -477,7 +470,6 @@ tyHash	name
 327132100	Salt.HB.tsw_cop_vU
 3145567002	Salt.HB.twinPrimeConjecture_of_frequently_pos
 527376208	Salt.HardyLittlewood.Sel.twinCounting_upper_selberg
-2270260664	Salt.LS.bdh
 189483430	Salt.MR.Ah_containment
 3456625233	Salt.MR.Ah_containment_L
 2906730944	Salt.MR.Ah_one_sided
@@ -892,7 +884,6 @@ tyHash	name
 3277280863	Salt.MR.logChowla2_capstone_final_rawcap'
 1812952180	Salt.MR.logChowla2_capstone_final_rawcap'_gk
 377710973	Salt.MR.logChowla2_conditional_sharp2_atK_gk_pinned_Mfl_flat
-1165888738	Salt.MR.logChowla2_epsFamily_flatDoor_floor_holds
 1117892283	Salt.MR.logChowla2_epsFamily_flatDoor_floor_of_sevenEighths
 3417062585	Salt.MR.logChowla2_epsFamily_flatDoor_holds
 3184765361	Salt.MR.logChowla2_epsFamily_of_allGrades
@@ -1158,7 +1149,6 @@ tyHash	name
 180355441	Salt.MR.mrtA4ii_far_mid_unconditional
 3825447520	Salt.MR.mrtA4ii_far_of_cos_average
 3287281979	Salt.MR.mrtA4ii_high_M_sixteenth
-2681956811	Salt.MR.mrtA8
 1951204479	Salt.MR.mrtBandP_one
 615022233	Salt.MR.mrtBandQ_one
 7504746	Salt.MR.mrtBands_A1_binds_at_Pseq_one_three
@@ -1466,7 +1456,6 @@ tyHash	name
 1153797562	Salt.Maynard.apSieve_prodPrimes
 3569508240	Salt.Maynard.blockCount2_le
 2367488953	Salt.Maynard.bounded_gaps_from_eh'
-2367488953	Salt.Maynard.bounded_gaps_from_eh_complete
 4237784179	Salt.Maynard.card_sq_eq_units_le_of_odd
 99933564	Salt.Maynard.crossCollisionControlled_holds
 2814362349	Salt.Maynard.crossCollisionControlled_holdsW
@@ -1544,8 +1533,6 @@ tyHash	name
 168584559	Salt.N7.lem10_m1_bound_road
 1554592343	Salt.N7.majorant_tail_summable
 3640382414	Salt.N7.var_inv
-3149482706	Salt.Parity.TPC_implies_Z
-3284990652	Salt.Parity.Z_implies_TPC
 3948376984	Salt.Parity.Z_trivial_of_not_completion
 3380072756	Salt.RH.cramerGap_three_of_RH
 1087645607	Salt.RH.deterministicMRLog_six_of_GRH
@@ -1684,7 +1671,6 @@ tyHash	name
 2036539807	Salt.TwinBar.logWeight_inv_le
 258379899	Salt.TwinBar.logWeight_inv_nonneg
 1769363188	Salt.TwinBar.noSiegelZeros_of_realZeroGap
-3202745465	Salt.TwinBar.no_parity_beating_certificate_unconditional
 3241812563	Salt.TwinBar.parity_wall_corr_stable
 1603163878	Salt.TwinBar.parity_wall_unconditional
 933944475	Salt.TwinBar.phiLowerR_certificate

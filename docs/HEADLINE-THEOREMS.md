@@ -65,7 +65,7 @@ theorem chen_goldbach : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N →
 
 **Siegel–Walfisz, unconditional**: for every `A > 0` and `C > 0` there is a `K` such that, at every `x ≥ 2`, `|ψ(x;q,a) − x/φ(q)| ≤ K·x/(log x)^A` uniformly for `1 ≤ q ≤ (log x)^C`, `a` reduced.
 
-`Salt/SW/Gate.lean:150` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:254`
+`Salt/SW/Gate.lean:150` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:257`
 
 ```lean
 theorem siegelWalfisz_holds : Salt.BV.SiegelWalfisz
@@ -84,7 +84,7 @@ def SiegelWalfisz : Prop :=
 
 **Bounded prime gaps, unconditionally**: `∃ C`, infinitely many prime pairs within `C`. The gate composed with the BV+Maynard chain.
 
-`Salt/SW/Gate.lean:376` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:254`
+`Salt/SW/Gate.lean:376` · commit `3dc6105d` · 2026-07-13 · ledger `Salt/SW/All.lean:257`
 
 ```lean
 theorem bounded_gaps_unconditional :
@@ -116,7 +116,7 @@ theorem gaps_le_270 : ∀ N : ℕ, ∃ p q : ℕ, N < p ∧ N < q ∧ p ≠ q �
 
 ### `Salt.ThreePrimes.three_primes`
 
-**Vinogradov's three-primes theorem** in Lean 4: every sufficiently large odd number is a sum of three primes.
+**Vinogradov's three-primes theorem** in Lean 4: every sufficiently large odd number is a sum of three primes. Declared with `sorry` on 2026-10-16 (`ffd517c`, the date and commit cells, by law 2) and proved the same day (`37324439`).
 
 `Salt/ThreePrimes/Assembly.lean:800` · commit `ffd517c4` · 2026-10-16 · ledger `Salt/ThreePrimes/All.lean:30`
 
@@ -160,7 +160,7 @@ def VmvtBound (k r x : ℕ) : Prop :=
 
 ### `Salt.Weil.norm_kloosterman_le_two_sqrt`
 
-**The Weil bound** for Kloosterman sums: `‖S(a,b;p)‖ ≤ 2√p` for odd `p` and `a, b ≠ 0`.
+**The Weil bound** for Kloosterman sums: `‖S(a,b;p)‖ ≤ 2√p` for odd `p` and `a, b ≠ 0`. `norm_kloosterman_prime_unit` (Salt/Weil/CompositeFull.lean) has it at `p = 2` too, and for every `b` when `a ≠ 0`.
 
 `Salt/Weil/Descent.lean:210` · commit `6557fc2b` · 2026-07-17 · ledger `Salt/Weil/All.lean:53`
 
@@ -174,9 +174,9 @@ theorem norm_kloosterman_le_two_sqrt {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
 
 ### `Salt.MR.lambda_nonpret`
 
-**λ-non-pretentiousness, unconditional**: for every `Q ≥ 1` there are `x₀` and `C` such that, for `x ≥ x₀` and `|t| ≤ Q·x`, `(1/4)·loglog x − 4·logloglog(|t|+16) − C ≤ 𝔻(λ, n^{it}; x)²` — the campaign's oldest open hypothesis, closed.
+**λ-non-pretentiousness, unconditional**: for every `Q ≥ 1` there are `x₀` and `C` such that, for `x ≥ x₀` and `|t| ≤ Q·x`, `(1/4)·loglog x − 4·logloglog(|t|+16) − C ≤ 𝔻(λ, n^{it}; x)²` — the campaign's oldest open hypothesis, closed. In Mathlib's words: `Salt.Certs.cert_liouville_away_from_twists` (Salt/Certs/NotPretentious.lean).
 
-`Salt/MR/NonPretClose.lean:49` · commit `ca846938` · 2026-07-19 · ledger `Salt/MR/All.lean:571`
+`Salt/MR/NonPretClose.lean:49` · commit `ca846938` · 2026-07-19 · ledger `Salt/MR/All.lean:574`
 
 ```lean
 theorem lambda_nonpret :
@@ -188,7 +188,7 @@ theorem lambda_nonpret :
 
 ### `Salt.TwinBar.M₂_squeeze`
 
-**The two-sided squeeze** `1.383 ≤ M₂ ≤ 2·log 2 < 2`: an explicit rational witness below, `twin_bar` above.
+**The two-sided squeeze** `1.383 ≤ M₂ ≤ 2·log 2 < 2`: an explicit rational witness below, `twin_bar` above. In Mathlib's words: `Salt.Certs.cert_twin_ratio_squeeze` (Salt/Certs/TwinRatio.lean).
 
 `Salt/TwinBar/Witness.lean:253` · commit `60c7f851` · 2026-07-12 · ledger `Salt/TwinBar/All.lean:107`
 
@@ -202,7 +202,7 @@ theorem M₂_squeeze :
 
 ### `Salt.TwinBar.parity_wall_unconditional_local`
 
-**The parity wall, with tolerance asked at one level.** For each `A > 0` there are `C > 0` and `x₀`, chosen before the certificate, such that for `x ≥ x₀` every `Φ` with `Φ s ≤ s.siftedSum` for every `s` that is `SieveAgree`-tolerant at level `⌊√x⌋` and budget `B = ⌊√x⌋ + C·x·(1 + log x)/(log x)^A` satisfies `Φ (sMinus x) ≤ 2 + 2B`; no analytic hypothesis is left. Unlike the form above, this class is not emptied: `exists_local_certificate_pos_at_sMinus` gives a member equal to `min((sMinus x).siftedSum, 2B) > 0` at `sMinus x`; where `2B` is at most that sifted sum (for `A > 2`, at every large `x`) it is `2B`, so the cap is attained within `2`. Cite it with `A > 2`, where `B` is of lower order than `x/log x` and so, for large `x`, than the sifted sum `2(π(x) − π(⌊√x⌋))` at `sMinus x`. It is not a statement about twin primes.
+**The parity wall, with tolerance asked at one level.** For each `A > 0` there are `C > 0` and `x₀`, chosen before the certificate, such that for `x ≥ x₀` every `Φ` with `Φ s ≤ s.siftedSum` for every `s` that is `SieveAgree`-tolerant at level `⌊√x⌋` and budget `B = ⌊√x⌋ + C·x·(1 + log x)/(log x)^A` satisfies `Φ (sMinus x) ≤ 2 + 2B`; no analytic hypothesis is left. Unlike the form above, this class is not emptied: `exists_local_certificate_pos_at_sMinus` gives a member equal to `min((sMinus x).siftedSum, 2B) > 0` at `sMinus x`; where `2B` is at most that sifted sum (for `A > 2`, at every large `x`) it is `2B`, so the cap is attained within `2`. Cite it with `A > 2`, where `B` is of lower order than `x/log x` and so, for large `x`, than the sifted sum `2(π(x) − π(⌊√x⌋))` at `sMinus x`. It is not a statement about twin primes. In Mathlib's words: `Salt.Certs.cert_parity_wall` (Salt/Certs/ParityWall.lean).
 
 `Salt/TwinBar/WallLocal.lean:132` · commit `ede791fe` · 2026-12-18 · ledger `Salt/TwinBar/WallLocal.lean:357`
 

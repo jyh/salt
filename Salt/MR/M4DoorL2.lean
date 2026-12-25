@@ -231,8 +231,8 @@ and the compose FAILS — the freeze's own fallback number arriving as a plumbin
 
 The three landed sites at which the socket's `δ₀` is `∀`-bound, and therefore free to be
 instantiated at `δ_sock` independently of anything the spine does:
-`M4SocketFused.m4_socket_discharged_fused` (`:113`), `M4CapWire` (`:560`),
-`RamErrWS.m4_socket_discharged_capwired_ws` (`:613`) — and their hoisted twins in
+`M4SocketFused.m4_socket_discharged_fused` (`:79`), `M4CapWire` (`:534`),
+`RamErrWS.m4_socket_discharged_capwired_ws` (`:581`) — and their hoisted twins in
 `S11Hoist.lean` (`:127`, `:192`).  In each, `δ₀` enters the statement only through
 `0 < δ₀`, through `doorRhoOfDelta δ₀` and through the ceiling conjunct
 `96(1+2π)²·strataResidual H²·(108/5·RSanDoorRho (doorRhoOfDelta δ₀) H) ≤ δ₀²`.  Nothing ties
