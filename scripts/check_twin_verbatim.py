@@ -149,14 +149,14 @@ def check(files: dict[str, list[str]]) -> tuple[int, int, int, list[str]]:
             b = toks(body_of(decl_text(L, k)), swaps)
             if not a or not b:
                 bad += 1
-                report.append(f'FINDING {f}:{k + 1} {tname} vs {sf}:{sk + 1} {sname}: an empty body '
-                              f'(no `:=` read) on the {"source" if not a else "twin"} side; not compared')
+                report.append(f'FINDING {f}:{k + 1}: standoff twin `{tname}` claims verbatim of `{sname}` ({sf}:{sk + 1}) '
+                              f'but has an empty body (no `:=`) on the {"source" if not a else "twin"} side')
                 continue
             d = [x for x in difflib.ndiff(a, b) if x[:1] in '+-']
             if d:
                 bad += 1
-                report.append(f'FINDING {f}:{k + 1} {tname} vs {sf}:{sk + 1} {sname}: {len(d)} token(s) differ: '
-                              + ' '.join(d[:12]))
+                report.append(f'FINDING {f}:{k + 1}: standoff twin `{tname}` claims verbatim of `{sname}` ({sf}:{sk + 1}) '
+                              f'but {len(d)} proof token(s) differ: ' + ' '.join(d[:12]))
     return twins, claims, bad, report
 
 
@@ -245,8 +245,11 @@ def main(argv: list[str]) -> int:
         return 2
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     twins, claims, bad, report = check(load(root))
-    for r in report:
-        print(r)
+    if report:
+        print(report[0])
+        print("Next step: make each standoff twin proof match its source proof token-for-token, or drop `verbatim` from its docstring.")
+        for r in report[1:]:
+            print(r)
     print(f'check_twin_verbatim: {twins} STANDOFF TWIN docstring(s), {claims} claim `verbatim`, '
           f'{bad} finding(s)')
     print(LIMITS)

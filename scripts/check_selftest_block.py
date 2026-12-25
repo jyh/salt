@@ -242,8 +242,13 @@ def report(root: str) -> int:
     if facts["py"] + facts["sh"] == 0:
         print("check_selftest_block: FAIL — scanned ZERO files; an empty scan is never a pass")
         return 2
-    for kind, rel, detail in findings:
-        print(f"FAIL {kind} {rel}: {detail}")
+    if findings:
+        k0, r0, d0 = findings[0]
+        print(f"FAIL {k0} {r0}: {d0} ({len(findings)} finding(s) total)")
+        print("Next step: copy `_git_free_self_test` verbatim from `scripts/check_private_paths.py` and route `self_test()` "
+              "through it (or add `drop_git_env` with victim/outer checks for shell tests).")
+        for kind, rel, detail in findings[1:]:
+            print(f"FAIL {kind} {rel}: {detail}")
     for rel, why in sorted(EXEMPT.items()):
         print(f"  EXEMPT {rel}: {why}")
     print("  LIMITS: a TEXT test (a quoted writing verb beside a quoted git; a verb built at run time, a call in another "

@@ -2447,11 +2447,11 @@ def tree_mode(write: bool, shrink: bool = False) -> int:
     new = [f for f in found if (f[0], line_sha(f[2])) not in base]
     paid = base - keys
     if new:
-        print(f"FAIL [gate {self_id()}] TREE RATCHET: {len(new)} private-record path(s) "
-              f"in the tree that the baseline does not accept.\n")
-        print("A delta gate fired on these (or would have) and the tree still carries")
-        print("them. Rewrite as ROLE wording or a bare filename; do not add to the")
-        print("baseline unless the council preserved the site.\n")
+        f0, w0, _ = new[0]
+        print(f"FAIL [gate {self_id()}] TREE RATCHET: {len(new)} private-record path(s) in tracked tree "
+              f"— first: {f0} ({w0}; text withheld).")
+        print("Next step: replace each path with plain role wording or a bare filename, and amend/rebase the introducing "
+              "commit so `--history` stays green (do not grow the baseline).")
         print("\n".join(finding_lines(new)))
         return 1
     print(f"check_private_paths --tree [gate {self_id()}]: OK ({len(found)} accepted residue "
@@ -2573,13 +2573,11 @@ def messages_mode(write: bool, name=None) -> int:
         print(landed_words(len(early), fresh))
     new, absent = msg_ratchet_verdict(list(per_sha), (base or set()) - early)
     if new:
-        print(f"FAIL [gate {self_id()}] MESSAGE RATCHET: {len(new)} commit message(s) "
-              f"citing the private record that the baseline does not accept.\n")
-        print("The delta gate charges a push once; this arm makes sure a fired-and-")
-        print("unrepaired message cannot launder into the next scan's base. A pushed")
-        print("message cannot be edited without a force-push — which is why the ONLY")
-        print("acceptable fix is catching it BEFORE the push, and why growing the")
-        print("baseline needs a council word, not a green build.\n")
+        s0 = new[0]
+        print(f"FAIL [gate {self_id()}] MESSAGE RATCHET: commit {s0[:12]} message carries a private-record path "
+              f"({per_sha[s0][0]}; text withheld; {len(new)} commit(s) total).")
+        print(f"Next step: inspect with `git show -s {s0[:12]}` and reword before pushing "
+              "(`git commit --amend` or `git rebase -i <base>` with `reword`).")
         print("\n".join(finding_lines(
             [(sha, per_sha[sha][0], per_sha[sha][1]) for sha in new])))
         return 1
@@ -2815,11 +2813,11 @@ def history_mode(write: bool, path: str | None = None, name=None) -> int:
     new = [x for x in found if history_key(x[0], x[1], x[3]) not in base]
     absent = sorted(base - keys)
     if new:
-        print(f"FAIL [gate {self_id()}] HISTORY RATCHET: {len(new)} private-record "
-              f"path(s) introduced by a commit the baseline does not accept.\n")
-        print("⛔ A TREE REPAIR DOES NOT ANSWER THIS ARM. The blob is in the history")
-        print("every clone receives. Either the commit is not yet pushed and should be")
-        print("amended, or the debt is accepted by a ruling and recorded here.\n")
+        s0, f0, w0, _ = new[0]
+        print(f"FAIL [gate {self_id()}] HISTORY RATCHET: commit {s0[:8]} {f0}: private-record path in git history "
+              f"({w0}; text withheld; {len(new)} finding(s) total).")
+        print("Next step: amend or rebase the introducing commit(s) (`git commit --amend` or `git rebase -i <base>`) — "
+              "a fix-forward commit leaves the blob in history and stays red.")
         print("\n".join(_history_lines(new)))
         return 1
     print(f"check_private_paths --history [gate {self_id()}]: OK ({len(found)} accepted "
@@ -2930,21 +2928,12 @@ def main() -> int:
         return 1
 
     if bad:
-        print(f"FAIL [gate {self_id()}]: {len(bad)} private-record path(s) "
-              f"entering a PUBLIC repo.\n")
-        print("Council 2026-08-25 ruled the firewall line at PATHS: paths into")
-        print("the private record are forbidden on public repos. Bare filenames")
-        print("are softened; role-wording is the standard. Rewrite the reference")
-        print("as a ROLE ('the helm's brief') or a bare filename, not a path.\n")
+        id0, w0, _ = bad[0]
+        print(f"FAIL [gate {self_id()}]: {str(id0)[:40]}: private-record path in public push "
+              f"({w0}; text withheld; {len(bad)} finding(s) total).")
+        print("Next step: replace each path with plain role wording or a bare filename (assemble examples from parts), "
+              "then amend/rebase (`git commit --amend` or `git rebase -i <base>`) — a fix-forward commit fails `--history`.")
         print("\n".join(finding_lines(bad)))
-        print("\nIF YOU ARE DEMONSTRATING A FORBIDDEN FORM rather than citing one:")
-        print("assemble it from parts or describe it in words. A literal example")
-        print("is still an instance -- this gate tripped ITSELF three times that")
-        print("way on its first run, and the paragraph explaining how to avoid it")
-        print("sits in this script, which is the one file nobody opens while")
-        print("fixing a commit the tool just refused. (compiler seat, 08/25.)")
-        print("\nA commit message already pushed cannot be edited without a")
-        print("force-push; fix it BEFORE the push, which is why this runs here.")
         return 1
 
     if exempted:

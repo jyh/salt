@@ -1505,16 +1505,17 @@ def tree_mode(write: bool, root=None, baseline=None, shrink: bool = False) -> in
     new_lines = [f for f in new if f[2] is not None]
     new_paths = [f[0] for f in new if f[2] is None]
     if new_lines:
-        print(f"FAIL TREE RATCHET: {len(new_lines)} infrastructure-name line(s) in the tree that "
-              f"{os.path.basename(baseline)} does not accept (NEW, an accepted line EDITED, or one "
-              f"COPY more than the list has rows: search the file for the same line). "
-              f"Drop the name from the line; do not grow the baseline for it.")
+        r0, i0, _ = new_lines[0]
+        print(f"FAIL TREE RATCHET: {file_field(r0)}:{i0}: internal host or account name in tracked tree "
+              f"(text withheld; {len(new_lines)} line(s) not in {os.path.basename(baseline)}).")
+        print("Next step: remove or replace the name in each listed file:line and amend/rebase the introducing commit "
+              "(do not grow the baseline; run `--tree --shrink-baseline` only after paying existing debt).")
         for rel, i, _line in new_lines:
             print(finding_line(rel, i))
     if new_paths:
-        print(f"FAIL TREE PATH ARM: {len(new_paths)} tracked path(s) carry an infrastructure name that "
-              f"{os.path.basename(baseline)} does not accept by digest (named by digest below). "
-              f"Rename the file; do not grow the baseline for it.")
+        print(f"FAIL TREE PATH ARM: path digest {path_digest(new_paths[0])}: tracked path carries an internal host or account name "
+              f"(name withheld; {len(new_paths)} path(s) not in {os.path.basename(baseline)}).")
+        print("Next step: rename each flagged file and amend/rebase the introducing commit (do not grow the baseline).")
         for p in new_paths:
             print(path_finding_line(p))
     if new:
@@ -1743,13 +1744,18 @@ def history_mode(write: bool, cwd=None, baseline=None, name=None) -> int:
     n_path_rows = sum(1 for k in base_set if len(k) == 3)
     new, new_paths = hist_verdict(per, path_per, base_set)
     if new:
-        print(f"FAIL: {len(new)} NEW infrastructure-name finding(s) in history, not in "
-              f"{os.path.basename(baseline)} ({len(shas)} commits scanned):")
+        s0, r0 = new[0]
+        print(f"FAIL: commit {s0} {file_field(r0)}: internal host or account name in git history "
+              f"(text withheld; {len(new)} finding(s) not in {os.path.basename(baseline)} across {len(shas)} commits).")
+        print(f"Next step: inspect with `git show {s0} -- {file_field(r0)}` and amend/rebase the introducing commit(s) "
+              "(`git commit --amend` or `git rebase -i <base>`) — a fix-forward commit stays red.")
         for sha, rel in new[:20]:
             print(f"  {sha}  {file_field(rel)}")
     if new_paths:
-        print(f"FAIL HISTORY PATH ARM: {len(new_paths)} commit(s) ADD or RENAME TO a path carrying an infrastructure "
-              f"name that {os.path.basename(baseline)} does not accept by digest ({len(shas)} commits scanned):")
+        s0, p0 = new_paths[0]
+        print(f"FAIL HISTORY PATH ARM: commit {s0} path digest {path_digest(p0)}: added/renamed path carries an internal "
+              f"host or account name ({len(new_paths)} path(s) across {len(shas)} commits).")
+        print("Next step: rename the file by amending/rebasing the introducing commit(s) — a fix-forward commit stays red.")
         for sha, p in new_paths[:20]:
             print(f"  {sha}  {path_digest(p)}  ({PATH_LABEL})")
     if new or new_paths:

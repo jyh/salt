@@ -1968,6 +1968,26 @@ def main_rc(root, args, applied=False, published=PUBLISHED):
                                                          "NESTED": sum(bool(r.get("nested")) for r in rows),
                                                          "REPAIRED": sum(bool(r.get("repaired")) for r in rows)})
         recs = LAST["recs"] = rehash_records(root, base, log)
+    stale = cls["REPORTED"] + (0 if applied else cls["RE-KEYED"])   # PRE-STALE is printed, not counted
+    if recs is not None:
+        stale += len(recs[1]) + len(recs[2])
+    if stale:
+        stale_rows = [r for r in rows if r["cls"] == "REPORTED" or (not applied and r["cls"] == "RE-KEYED")]
+        if stale_rows:
+            r0 = stale_rows[0]
+            tgt0 = r0["new"] or "(edited line: check by hand)"
+            print(f"FAIL {r0['src']}: stale Lean line cite {r0['cite']} -> {tgt0} "
+                  f"({stale} stale cite(s) total: {cls['RE-KEYED']} auto-rekeyable, {cls['REPORTED']} edited).")
+        else:
+            print(f"FAIL: {stale} stale read/baseline record(s) after re-keying in {base}..{head}.")
+        steps = []
+        if not applied and cls["RE-KEYED"]:
+            steps.append(f"run `python3 scripts/rekey_cites.py --apply {base} {head}` to update shifted line numbers")
+        if cls["REPORTED"]:
+            steps.append(f"check each REPORTED cite by hand or add a non-author row via `--draft-reads {base} {head}` to {READS_FILE}")
+        if recs is not None and (recs[1] or recs[2]):
+            steps.append(f"update the RECORD-STALE/BASELINE-HIT rows listed below")
+        print("Next step: " + "; ".join(steps) + ".")
     report(edited, rows, cls, applied)
     if recs is not None:
         rh, st, bh = recs
@@ -1976,9 +1996,6 @@ def main_rc(root, args, applied=False, published=PUBLISHED):
         for tag, xs in (("RE-HASHED", rh), ("RECORD-STALE", st), ("BASELINE-HIT", bh)):
             for k, p, why in xs:
                 print(f"  {tag:12s} {p}: {k} {why}")
-    stale = cls["REPORTED"] + (0 if applied else cls["RE-KEYED"])   # PRE-STALE is printed, not counted
-    if recs is not None:
-        stale += len(recs[1]) + len(recs[2])
     LAST["stale"], LAST["cls"], LAST["rows"] = stale, cls, rows
     if stale:
         print(f"  A cite that is right although it is listed above: have somebody else read it, and add its row to {READS_FILE} "

@@ -472,12 +472,14 @@ def history_mode(cwd=None, baseline_path=None, name=None) -> int:
     # No `n == 0` guard: a HEAD that resolves has at least one commit, and a
     # repository with none fails in `git log` above (the self-test drives it).
     if new:
-        print(f"FAIL {tag}: {len(new)} commit subject(s) carry a refused word "
-              "and the accepted-debt baseline does not accept them:\n")
+        s0, d0 = new[0]
+        print(f"FAIL {tag}: commit {s0[:12]} subject carries a forbidden internal name "
+              f"(digest {d0}; text withheld; {len(new)} commit(s) not in baseline):")
+        print(f"Next step: inspect with `git show -s --format=%s {s0[:12]}` and reword "
+              "(`git commit --amend` or `git rebase -i <base>` with `reword`) before merging.")
         for sha, digest in new:
             print(f"  {sha}\t{digest}")
-        print("\nOnly the owner accepts debt. If accepted, the lines above are the")
-        print("baseline rows; otherwise the commit must not reach a public branch.")
+        print("Only the owner accepts debt; if accepted, the lines above are the baseline rows.")
     if stale:
         print(f"FAIL {tag}: {len(stale)} baseline row(s) are NO LONGER FOUND in "
               "history -- the vocabulary lost a word, or history was rewritten:\n")
@@ -581,10 +583,10 @@ def ref_mode(name: str) -> int:
         return 1
     bad = subject_scan([("the ref name", name, "subject")])
     if bad:
-        print(f"REFUSED {tag}: the ref name carries a refused word (withheld).\n")
+        print(f"REFUSED {tag}: branch/ref name carries a forbidden internal word ({bad[0][1]}; name withheld).")
+        print("Next step: push this branch under a neutral name (`git push origin HEAD:refs/heads/<neutral-name>`) "
+              "because merge subjects quote the branch name where no hook runs.")
         print("\n".join(subject_finding_lines(bad)))
-        print("\nA merge commit's subject will quote this name, and the forge writes")
-        print("that subject where no hook runs. Push the work under a neutral name.")
         return 1
     print(f"check_pr_descriptions --ref {tag}: OK -- the ref name carries no "
           f"refused word. {_vocab_id()}.")

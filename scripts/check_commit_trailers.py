@@ -515,18 +515,14 @@ def main() -> int:
 
     bad = scan(rows)
     if bad:
-        print(f"FAIL [gate {self_id()}]: {len(bad)} commit message(s) carry a forbidden trailer.\n")
-        print("This repository's public history was rewritten on 2026-07-22 to")
-        print("remove exactly this. A commit that reaches a published branch")
-        print("cannot be edited without breaking every clone, so this must be")
-        print("fixed BEFORE the merge, by rewriting the offending messages.\n")
+        s0, w0, ln0 = bad[0]
+        print(f"FAIL [gate {self_id()}]: commit {s0[:12]} line {ln0}: forbidden {w0} in commit message "
+              f"({WITHHELD}; {len(bad)} finding(s) total).")
+        print("Next step: run `git rebase -i <base>`, mark each commit below `reword`, and delete the forbidden line "
+              "before merging (force-push the feature branch if already pushed).")
         # The site and the line, never the text (desk PX).
         for sha, what, lineno in bad:
             print(f"  {sha[:12]}  {what}  (line {lineno}; {WITHHELD})")
-        print("\nTo repair an unpushed range:  git rebase -i <base>, mark each commit named above `reword`, "
-              "and delete the line from its message.")
-        print("For a pushed feature branch, rewrite and force-push THAT branch "
-              "before merging — never after.")
         return 1
 
     # SECOND SUBJECT, added 2026-08-05: the FILE CONTENTS. A forbidden string
@@ -541,9 +537,9 @@ def main() -> int:
         return 1
     bad_files = scan(files)
     if bad_files:
-        print(f"FAIL [gate {self_id()}]: {len(bad_files)} tracked file(s) carry a forbidden string.\n")
-        print("Unlike a commit message this is trivially fixable — edit the file")
-        print("— but only BEFORE it is pushed. This repository is public.\n")
+        p0, w0, ln0 = bad_files[0]
+        print(f"FAIL [gate {self_id()}]: {p0}:{ln0}: forbidden {w0} in tracked file ({WITHHELD}; {len(bad_files)} finding(s) total).")
+        print("Next step: remove the forbidden line from each listed file and amend/rebase before pushing.")
         for path, what, lineno in bad_files:
             print(f"  {path}  {what}  (line {lineno}; {WITHHELD})")
         return 1

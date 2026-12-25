@@ -475,8 +475,13 @@ def main(argv=None):
     if root is None:
         return 2
     findings, waivers, stats, fences = scan(root)
-    for rel, line, cls, msg in findings:
-        print(f"{rel}:{line}: {cls}: {msg}")
+    if findings:
+        r0, l0, c0, m0 = findings[0]
+        print(f"{r0}:{l0}: {c0}: {m0}")
+        print("Next step: cite the verifying script or Lean theorem in the same paragraph "
+              "(e.g. `([proof](path/to/File.lean))` or backticked theorem/test name), or reword the claim.")
+        for rel, line, cls, msg in findings[1:]:
+            print(f"{rel}:{line}: {cls}: {msg}")
     if a.verbose:
         for rel, line, why in waivers:
             print(f"{rel}:{line}: WAIVED: {why}")
