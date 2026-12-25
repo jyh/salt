@@ -177,8 +177,10 @@ Salt/MR/S13FramesB.lean::doorCapBundle_family_gk	rider	ordinary
 Salt/MR/S13FramesB.lean::doorCapBundle_family_perBlock	rider	ordinary
 # read: the conjunct `DoorCapErrWS_gk … E Mtail` beside the rider proves its antecedent (`m4_capE_at_door_gk`; `SocketBase` gives `0 < q`), so no `E` makes it false. This speaks of `E` only: a large `C` makes the gate `S13CapGatePerBlock… C …` fail at every base and does satisfy the statement (this script does not see it: the gate stands under an `∃`)
 Salt/MR/S13FramesB.lean::doorCapBundle_family_perBlock_gk	rider	ordinary
-Salt/MR/S15Compose.lean::logChowla2_conditional	rider	unread
-Salt/MR/S15Compose.lean::logChowla2_conditional_gk	rider	unread
+# kernel: Salt/MR/ConditionalWitnesses.lean::logChowla2_conditional_isFree
+Salt/MR/S15Compose.lean::logChowla2_conditional	rider	free
+# kernel: Salt/MR/ConditionalWitnesses.lean::logChowla2_conditional_gk_isFree
+Salt/MR/S15Compose.lean::logChowla2_conditional_gk	rider	free
 # kernel: Salt/MR/RiderWitnessesSteps.lean::logChowla2_conditional_sharp2_nonvacuous_isFree
 Salt/MR/S15Witness.lean::logChowla2_conditional_sharp2_nonvacuous	rider	free
 # kernel: Salt/MR/RiderWitnessesSteps.lean::logChowla2_conditional_sharp2_nonvacuous_gk_isFree
@@ -294,11 +296,14 @@ Salt/MR/V7C.lean::logChowla2_ineffective_v6_T0arm	rider	free
 Salt/MR/V7E.lean::logChowla2_ineffective_v7	rider	free
 # kernel: Salt/MR/RiderWitnesses.lean::logChowla2_ineffective_v7_g0_isFree
 Salt/MR/V7E.lean::logChowla2_ineffective_v7_g0	rider	free
-Salt/MR/V7Headline.lean::logChowla2_ineffective_v7_ksarm_g0	rider	unread
-Salt/MR/V7Ks.lean::logChowla2_ineffective_v7_ksarm	rider	unread
+# kernel: Salt/MR/KsArmWitnesses.lean::logChowla2_ineffective_v7_ksarm_g0_isFree
+Salt/MR/V7Headline.lean::logChowla2_ineffective_v7_ksarm_g0	rider	free
+# kernel: Salt/MR/KsArmWitnesses.lean::logChowla2_ineffective_v7_ksarm_isFree
+Salt/MR/V7Ks.lean::logChowla2_ineffective_v7_ksarm	rider	free
 # kernel: Salt/MR/RiderWitnessesSteps.lean::logChowla2_ineffective_v7_of_ksarm_isFree
 Salt/MR/V7Ks.lean::logChowla2_ineffective_v7_of_ksarm	rider	free
-Salt/MR/V7Rated.lean::logChowla2_ineffective_v7_ksarm_g0_of_rated	rider	unread
+# kernel: Salt/MR/KsArmWitnesses.lean::logChowla2_ineffective_v7_ksarm_g0_of_rated_isFree
+Salt/MR/V7Rated.lean::logChowla2_ineffective_v7_ksarm_g0_of_rated	rider	free
 # kernel: Salt/MR/RiderWitnesses.lean::logChowla2_ineffective_v6_csarm_of_sevenEighths_isFree
 Salt/MR/V7SiegelFree.lean::logChowla2_ineffective_v6_csarm_of_sevenEighths	rider	free
 # kernel: Salt/MR/RiderWitnesses.lean::logChowla2_ineffective_v6_csarm_of_standoff_isFree
