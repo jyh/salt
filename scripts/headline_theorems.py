@@ -53,11 +53,15 @@ Usage (from anywhere):
   python3 scripts/headline_theorems.py --audit-file F    write the scratch audit file F
   python3 scripts/headline_theorems.py --build-targets   print the defining modules (term 1's args)
   python3 scripts/headline_theorems.py --receipt BUILDLOG AUDITLOG   check the triple, write the receipt
+                                       --scratch F   with --receipt: the scratch file that the audit ran on
+                                                     (ScratchHeadlineAudit.lean when it is not given)
   python3 scripts/headline_theorems.py --self-test   run the parser fixtures and mutants
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
 import json
 import os
 import re
@@ -65,6 +69,9 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, "scripts"))
+import results_catalogue as rcat  # noqa: E402  (its git, its argument check and its refusals are reused, not forked)
+
 PAGE = os.path.join("docs", "HEADLINE-THEOREMS.md")
 RESULTS = os.path.join("docs", "RESULTS.md")
 RECEIPT = os.path.join("scripts", "headline_receipt.json")
@@ -161,10 +168,9 @@ def conclusion_ident(sig: str) -> str | None:
 
 def find_def(ident: str) -> tuple[str, int, str] | None:
     """Locate `def|abbrev <ident>` in Salt*/ and return (path, line, text up to its body end)."""
-    r = subprocess.run(["git", "-C", REPO, "grep", "-n", "-E",
-                        r"^" + r"(noncomputable )?(def|abbrev) " + re.escape(short(ident)) + r"( |$|:)",
-                        "--", "Salt*"], capture_output=True, text=True)
-    hits = [h for h in r.stdout.splitlines() if h]
+    r = rcat.git("grep", "-n", "-E", r"^" + r"(noncomputable )?(def|abbrev) " + re.escape(short(ident)) + r"( |$|:)",
+                 "--", "Salt*", ok=(0, 1))
+    hits = [h for h in r.splitlines() if h]
     if len(hits) != 1:
         return None
     path, line, _ = hits[0].split(":", 2)
@@ -185,9 +191,7 @@ def ledger_line(name: str) -> str | None:
     for k, x in enumerate(bl):
         if x.strip() == f'"{name}",':
             return f"scripts/blueprint_lint.py:{k + 1} (HEADLINERS)"
-    r = subprocess.run(["git", "-C", REPO, "grep", "-n", "-F", name, "--", "Salt*"],
-                       capture_output=True, text=True)
-    for hit in r.stdout.splitlines():
+    for hit in rcat.git("grep", "-n", "-F", name, "--", "Salt*", ok=(0, 1)).splitlines():
         path, line, body = hit.split(":", 2)
         toks = body.split()
         if name not in toks:
@@ -206,10 +210,8 @@ def ledger_line(name: str) -> str | None:
 
 def first_commit(path: str, name: str) -> tuple[str, str] | None:
     """(short sha, author date) of the first commit adding `theorem <short>` to `path`."""
-    r = subprocess.run(["git", "-C", REPO, "log", "--reverse", "--abbrev=8", "--format=%h %as",
-                        "-S", "theorem " + short(name), "--", path],
-                       capture_output=True, text=True)
-    rows = [x for x in r.stdout.splitlines() if x.strip()]
+    r = rcat.git("log", "--reverse", "--abbrev=8", "--format=%h %as", "-S", "theorem " + short(name), "--", path)
+    rows = [x for x in r.splitlines() if x.strip()]
     if not rows:
         return None
     sha, date = rows[0].split()
@@ -597,14 +599,33 @@ def self_test() -> int:
     # the control: a caller's own `git -c core.abbrev=8` outranks the environment, and the next check would then pass with no pin at all
     check(f"the short-sha arm reaches its case: git itself prints 12 digits here (it printed {len(plain)})", len(plain) == 12)
     check("first_commit prints an 8-digit sha where git would print 12 (needs the full history)", row is not None and len(row[0]) == 8)
+    with contextlib.redirect_stderr(io.StringIO()):
+        got = [rcat.refuse_args("x", a, "", FLAGS) for a in (["--receipt", "b.log", "a.log", "--scratch", "S.lean"], ["--receipt", "b.log"],
+                                                             ["--audit-file", "--check"], ["x"])]
+    check(f"a flag has its words behind it, or the call is refused ({got})", got == [None, 2, 2, 2])
+    ok, why = rcat.main_refuses_unread(main, sys.modules[__name__], "headline_theorems")
+    check("an unknown argument, --help and a failing git write no page, each with its own code" + ("" if ok else f" ({why})"), ok)
     print(f"self-test: {'OK' if fails == 0 else f'{fails} FAILED'}")
     return 1 if fails else 0
 
 
 # ---------------------------------------------------------------- main
+FLAGS = {"--self-test": 0, "--check": 0, "--audit-file": 1, "--build-targets": 0, "--receipt": 2, "--scratch": 1}
+
+
 def main(argv: list[str]) -> int:
+    stop = rcat.refuse_args("headline_theorems", argv, __doc__, FLAGS)
+    if stop is not None:
+        return stop
     if "--self-test" in argv:
         return self_test()
+    try:
+        return run(argv)
+    except rcat.Unread as e:
+        return rcat.refuse_unread("headline_theorems", e)
+
+
+def run(argv: list[str]) -> int:
     if "--audit-file" in argv:
         out = argv[argv.index("--audit-file") + 1]
         with open(out, "w", encoding="utf-8") as f:
@@ -635,8 +656,7 @@ def main(argv: list[str]) -> int:
         rc["build"] = {"exit": bl["exit"], "tagged_errors": bl["tagged_errors"],
                        "log_sha256": hashlib.sha256(braw).hexdigest()[:16], "record": brec}
         rc["audit_record"] = arec
-        head = subprocess.run(["git", "-C", REPO, "rev-parse", "--short=10", "HEAD"],
-                              capture_output=True, text=True).stdout.strip()
+        head = rcat.git("rev-parse", "--short=10", "HEAD")
         date = subprocess.run(["date", "+%Y-%m-%d"], capture_output=True, text=True).stdout.strip()
         rc.update({"built_at": head, "date": date, "log_sha256": hashlib.sha256(raw).hexdigest()[:16],
                    "digests": {e["name"]: e["digest"] for e in entries}})
