@@ -1499,6 +1499,22 @@ run_push 1 red-29d-dated-early origin early29
 dated_merge clean29 "nothing wrong with this line" 2026-01-01T00:00:00Z
 run_push 0 green-29d-clean origin clean29
 
+# ── ARM 30 ── THE WAY OUT THAT A REFUSAL PRINTS IS ONE THAT WORKS (math-gemini and gemini, 2026-12-24). It printed a rebase with an --exec that changes
+#   no message: the push stayed refused. The printed words are followed here: a message is reworded, a file is edited, and the push goes through.
+note "ARM 30  the repair that the refusal prints, followed word for word  expect 1, then 0"
+git -C "$W" checkout -q -b way30 refs/remotes/origin/main
+commit_file way30.txt "nothing wrong with this line" "way30: first
+
+$SHAPE_1"
+commit_file way30b.txt "nothing wrong with this line" "way30: a clean one on top"
+run_push 1 red-30-refused origin way30
+expect_out red-30-refused "git rebase -i <base>"
+expect_no_out red-30-refused "--exec"
+if GIT_SEQUENCE_EDITOR="sed -i.bak 's/^pick/reword/'" GIT_EDITOR="sed -i.bak '/$TRAILER_KEY/d'" git -C "$W" rebase -q -i refs/remotes/origin/main > "$OUT" 2>&1; then
+  run_push 0 green-30-repaired origin way30
+else bad "ARM 30: the rebase itself failed"; sed 's/^/         | /' "$OUT"; git -C "$W" rebase --abort 2>/dev/null; fi
+git -C "$W" checkout -q main
+
 # ── ARM 27 ── saltbench #541: WHEN THE GATE'S OWN SELF-TEST FAILS, THIS PROOF SAYS WHY. It threw the output away and printed one fixed line, so
 #   a self-test started outside a repository, one that crashed and one with a real finding all read the same. Stand-in gates: one names a
 #   reason and prints a private path (27), one crashes (27b), one passes only from inside this repository (27c), one says nothing
