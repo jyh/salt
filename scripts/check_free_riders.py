@@ -102,7 +102,7 @@ DECLARED LIMITS (printed beside every verdict):
     shape it is listed with.
 
 Exit: 0 clean, 1 findings, 2 usage or an input that cannot be read.
-Usage: check_free_riders.py [--root DIR] [--list] [--explain] [--self-test]
+Usage: python3 scripts/check_free_riders.py [--root DIR] [--list] [--explain] [--self-test]
   --list     print the rider-shaped statements read, in the baseline's first two columns
   --explain  the same, with the constant and the antecedent that make each one rider-shaped
 """

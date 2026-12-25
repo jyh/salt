@@ -19,7 +19,7 @@ ONE FILE FOR EVERY REPOSITORY THAT HAS THE THREE GATES, as .githooks/gate_scan.p
 
 THE FORBIDDEN SHAPES ARE READ OUT OF THE GATES, never typed, and are never printed: a CI log on a public repository is public.
 
-usage: python scripts/push_shapes_test.py [--tree DIR] [CASE ...]     DIR: another checkout whose hook and gates are driven
+usage: python3 scripts/push_shapes_test.py [--tree DIR] [CASE ...]     DIR: another checkout whose hook and gates are driven
 exit 0 when every case reads as stated, 1 when one does not, 2 when the test itself could not run.
 """
 import concurrent.futures

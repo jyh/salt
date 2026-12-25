@@ -695,7 +695,7 @@ def finding_lines(rows) -> list[str]:
     the verdict carries its scope or it carries nothing."""
     out = []
     for ident, what, line in rows:
-        out.append(f"  {str(ident)[:40]}  {what}")
+        out.append(f"  {ident}  {what}")
         if line:
             # ⛔ THE MATCHED TEXT IS NEVER PRINTED — council 2026-09-17 ⑲, desk PX.
             #    These verdicts land in PUBLIC CI logs. Until this landed the line
@@ -722,7 +722,7 @@ def finding_lines(rows) -> list[str]:
 def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     """(sha, message) for every commit in `rev_range`, newest first."""
     out = subprocess.run(
-        ["git", "log", "--no-show-signature", "--format=%H%x00%B%x00", rev_range],
+        ["git", "log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%B%x00", rev_range],
         capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
     ).stdout
     # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
@@ -2200,7 +2200,7 @@ def _history_memory_arm(failures: list) -> str:
 
 def _sign_tip(repo) -> str:
     """Self-test: give the last commit of `repo` a signature, and that repository a git that says what it thinks of one before each commit
-    it prints (log.showSignature). Returns the commit's new sha."""
+    it prints (log.showSignature), and prints commits in UTF-16. Returns the commit's new sha."""
     def git(*a, **k):
         return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, **k).stdout
     head, message = git("cat-file", "commit", "HEAD").split(b"\n\n", 1)
@@ -2211,7 +2211,7 @@ def _sign_tip(repo) -> str:
     with open(stub, "w", encoding="utf-8") as fh:
         fh.write("#!/bin/sh\necho 'gpg: a word on this signature' >&2\nexit 1\n")
     os.chmod(stub, 0o755)
-    for key, value in (("gpg.format", "openpgp"), ("gpg.program", stub), ("log.showSignature", "true")):
+    for key, value in (("gpg.format", "openpgp"), ("gpg.program", stub), ("log.showSignature", "true"), ("i18n.logOutputEncoding", "UTF-16")):
         git("config", key, value)
     return sha
 
@@ -2224,7 +2224,7 @@ def _hidden_lines_arm(failures: list) -> None:
     charge every file, by its own name, whatever the configuration of the reader's git says."""
     bad = "cited at " + _SEAT + "/briefs/hidden.md"
     shapes = {"plain.md": bad, "attr.md": bad, "binary.md": bad, "driver.md": bad, "conv.md": bad, "nul.md": "\0\n" + bad, "a blank.md": bad,
-              "\u0142.md": bad, "cr.md": "fine\r" + bad, "ff.md": "fine\f" + bad, "ls.md": "fine\u2028" + bad, "plus.md": "++ " + bad, "plusb.md": "++ b/x " + bad}
+              "\u0142.md": bad, "cr.md": "fine\r" + bad, "ff.md": "fine\f" + bad, "ls.md": "fine\u2028" + bad, "plus.md": "++ " + bad, "plusb.md": "++ b/x " + bad, "utf16.md": bad}
     attributes = "attr.md -diff\nbinary.md binary\ndriver.md diff=hide\nconv.md diff=conv\n"
     accepted = "one\ntwo\nthree\n" + bad                      # stands in source.md before the commit, which edits that file and adds a copy of its old text
     shapes["copy.md"] = accepted
@@ -2237,7 +2237,7 @@ def _hidden_lines_arm(failures: list) -> None:
                                   check=True, capture_output=True, text=True, encoding="utf-8").stdout.strip()
 
         def put(name, text):
-            with open(os.path.join(repo, name), "w", encoding="utf-8", newline="") as fh:
+            with open(os.path.join(repo, name), "w", encoding="utf-16" if name == "utf16.md" else "utf-8", newline="") as fh:
                 fh.write(text + "\n")
         git("init", "-q", "-b", "trunk")
         put("clean.md", "nothing private")
@@ -2266,7 +2266,7 @@ def _hidden_lines_arm(failures: list) -> None:
             except (subprocess.CalledProcessError, ValueError) as e:
                 said = type(e).__name__
             if said != ({tip}, [tip]):
-                failures.append(f"a signed commit under log.showSignature must keep its name in --history and in the messages: {said}")
+                failures.append(f"a signed commit under log.showSignature, printed in UTF-16, must keep its name in --history and in the messages: {said}")
         finally:
             os.chdir(here)
 
@@ -2275,21 +2275,34 @@ def _could_not_look_arm(failures: list) -> None:
     """--range over what it cannot read ends with COULD_NOT_LOOK, never with a finding's 1; a clean range that it can read ends with 0."""
     here, argv = os.getcwd(), sys.argv
     with tempfile.TemporaryDirectory() as tmp:
-        full, cut = os.path.join(tmp, "full"), os.path.join(tmp, "cut")
+        full, cut, swap = (os.path.join(tmp, n) for n in ("full", "cut", "swap"))
         g = ["git", "-C", full, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]
         subprocess.run(["git", "init", "-q", "-b", "main", full], check=True, capture_output=True)
         for n in ("one", "two", "three"):
             subprocess.run(g + ["commit", "-q", "--allow-empty", "-m", n], check=True, capture_output=True)
         subprocess.run(["git", "clone", "-q", "--depth", "2", "file://" + full, cut], check=True, capture_output=True)
+        # A leak in a file with a long name, and a `git replace` that shows a clean text in its place: a push sends the leak.
+        subprocess.run(["git", "clone", "-q", "file://" + full, swap], check=True, capture_output=True)
+        long = "a-name-of-more-than-forty-characters-is-printed-whole.md"
+        with open(os.path.join(swap, long), "w", encoding="utf-8") as fh:
+            fh.write("cited at " + _SEAT + "/briefs/hidden.md\n")
+        for a in (["add", "-A"], ["commit", "-q", "-m", "four"]):
+            subprocess.run(["git", "-C", swap, *g[3:], *a], check=True, capture_output=True)
+        clean = subprocess.run(["git", "-C", swap, "hash-object", "-w", "--stdin"], input=b"clean\n", check=True, capture_output=True).stdout.decode().strip()
+        subprocess.run(["git", "-C", swap, "replace", "HEAD:" + long, clean], check=True, capture_output=True)
         try:
             for what, at, rng, want in (("a range that is there", full, "HEAD~1..HEAD", 0), ("a range that is not there", full, "no-such-commit..HEAD", 3),
-                                        ("a range with no commit in it", full, "HEAD..HEAD", 3), ("a shallow clone", cut, "HEAD~1..HEAD", 3)):
+                                        ("a range with no commit in it", full, "HEAD..HEAD", 3), ("a shallow clone", cut, "HEAD~1..HEAD", 3),
+                                        ("a leak that git replace hides", swap, "HEAD~1..HEAD", 1)):
                 os.chdir(at)
                 sys.argv = ["check_private_paths.py", "--range", rng]
-                with contextlib.redirect_stdout(io.StringIO()):
+                said = io.StringIO()
+                with contextlib.redirect_stdout(said):
                     rc = main()
                 if rc != want:
                     failures.append(f"--range over {what} must end with {want} (rc {rc})")
+                if at == swap and rc == 1 and said.getvalue().count(long) != 2:
+                    failures.append("--range must print the whole name of a file, in its first line and in the list")
         finally:
             os.chdir(here)
             sys.argv = argv
@@ -2681,7 +2694,7 @@ def _stream_added(argv: list[str]):
         with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="\n") as out:
             hunk = False
             for physical in out:
-                line = physical.rstrip("\n")
+                line = physical.rstrip("\n").replace("\0", "")        # what stands between the letters of a file in UTF-16 (gate_scan.py does the same)
                 if line.startswith(("diff --git ", "@@")):
                     hunk = line.startswith("@@")
                 elif not hunk and line.startswith("+++ "):
@@ -2749,7 +2762,7 @@ def commit_introduced(sha: str, parents: list[str], empty: str, keep=None) -> li
 def history_findings() -> list[tuple[str, str, str, str]]:
     """(sha, file, what, line) for every commit reachable from HEAD."""
     empty = empty_tree_sha()
-    out = subprocess.run(["git", "log", "--no-show-signature", "--format=%H %P", "HEAD"],
+    out = subprocess.run(["git", "log", "--no-show-signature", "--encoding=UTF-8", "--format=%H %P", "HEAD"],
                          capture_output=True, text=True, encoding="utf-8", errors="replace",
                          check=True).stdout
     found: list[tuple[str, str, str, str]] = []
@@ -2864,6 +2877,7 @@ COULD_NOT_LOOK = 3
 
 
 def main() -> int:
+    os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"        # `git replace` would show this reader another object than the one that a push sends
     ap = argparse.ArgumentParser(description="council 5b firewall gate")
     ap.add_argument("--range", default=None,
                     help="git revision range to scan (messages + added lines)")
@@ -2959,7 +2973,7 @@ def main() -> int:
 
     if bad:
         id0, w0, _ = bad[0]
-        print(f"FAIL [gate {self_id()}]: {str(id0)[:40]}: private-record path in public push "
+        print(f"FAIL [gate {self_id()}]: {id0}: private-record path in public push "
               f"({w0}; text withheld; {len(bad)} finding(s) total).")
         print("Next step: replace each path with plain role wording or a bare filename (assemble examples from parts), "
               "then amend/rebase (`git commit --amend` or `git rebase -i <base>`) — a fix-forward commit fails `--history`.")

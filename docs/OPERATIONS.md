@@ -131,8 +131,8 @@ triggers are enumerated and each has a tape-proven precedent:
   STOP/PENDING-JYH or cite a ratification — a silent Opus ruling
   on a statement is THE red flag.
 - pilot.md: every dispatch has a landing or an investigation.
-- The audit blocks: `../saltbuild.sh Salt.<track>.All` green = no
-  axiom drift, mechanically.
+- The audit blocks: `../saltbuild.sh Salt.<track>.All` (on public clones:
+  `lake build Salt.<track>.All`) green = no axiom drift, mechanically.
 - Ask any session "board" — a correct board from cold proves P1.
 
 The kernel remains the referee; the ledger remains the memory; the

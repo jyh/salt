@@ -997,7 +997,7 @@ def _self_test_git(failures, tmp, p_bad, d_bad, p_ren, d_ren, leaks, contextlib,
 
 def _sign_tip(repo) -> str:
     """Self-test: give the last commit of `repo` a signature, and that repository a git that says what it thinks of one before each commit
-    it prints (log.showSignature). Returns the commit's new sha."""
+    it prints (log.showSignature), and prints commits in UTF-16. Returns the commit's new sha."""
     def git(*a, **k):
         return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, **k).stdout
     head, message = git("cat-file", "commit", "HEAD").split(b"\n\n", 1)
@@ -1008,7 +1008,7 @@ def _sign_tip(repo) -> str:
     with open(stub, "w", encoding="utf-8") as fh:
         fh.write("#!/bin/sh\necho 'gpg: a word on this signature' >&2\nexit 1\n")
     os.chmod(stub, 0o755)
-    for key, value in (("gpg.format", "openpgp"), ("gpg.program", stub), ("log.showSignature", "true")):
+    for key, value in (("gpg.format", "openpgp"), ("gpg.program", stub), ("log.showSignature", "true"), ("i18n.logOutputEncoding", "UTF-16")):
         git("config", key, value)
     return sha
 
@@ -1021,7 +1021,7 @@ def _self_test_hidden_lines(failures, tmp) -> None:
     repo.mkdir()
     bad = "a line with " + FORBIDDEN[0]
     shapes = {"plain.md": bad, "attr.md": bad, "binary.md": bad, "driver.md": bad, "conv.md": bad, "nul.md": "\0\n" + bad, "a blank.md": bad,
-              "\u0142.md": bad, "cr.md": "fine\r" + bad, "ff.md": "fine\f" + bad, "ls.md": "fine\u2028" + bad, "plus.md": "++ " + bad, "plusb.md": "++ b/x " + bad}
+              "\u0142.md": bad, "cr.md": "fine\r" + bad, "ff.md": "fine\f" + bad, "ls.md": "fine\u2028" + bad, "plus.md": "++ " + bad, "plusb.md": "++ b/x " + bad, "utf16.md": bad}
     attributes = "attr.md -diff\nbinary.md binary\ndriver.md diff=hide\nconv.md diff=conv\n"
     accepted = "one\ntwo\nthree\n" + bad                      # stands in source.md before the commit, which edits that file and adds a copy of its old text
     shapes["copy.md"] = accepted
@@ -1038,7 +1038,7 @@ def _self_test_hidden_lines(failures, tmp) -> None:
     base = git("rev-parse", "HEAD")
     (repo / ".gitattributes").write_bytes(attributes.encode("utf-8"))
     for name, text in shapes.items():
-        (repo / name).write_bytes((text + "\n").encode("utf-8"))
+        (repo / name).write_bytes((text + "\n").encode("utf-16" if name == "utf16.md" else "utf-8"))
     (repo / "source.md").write_bytes((accepted + "\nfour\n").encode("utf-8"))
     named = {"notes/" + FORBIDDEN[1] + ".md", "notes/" + FORBIDDEN[1] + "-tree"}       # the PATH arm's half: a file, and a gitlink
     (repo / "notes").mkdir()
@@ -1059,7 +1059,7 @@ def _self_test_hidden_lines(failures, tmp) -> None:
             failures.append(f"added_paths must report a file and a gitlink whose own names hold a name (after {key or 'no setting'})")
     tip = _sign_tip(repo)
     if [s for s, _ in range_messages(base, tip, str(repo))] != [tip]:
-        failures.append("range_messages must name a signed commit by its sha under log.showSignature")
+        failures.append("range_messages must name a signed commit by its sha under log.showSignature and in UTF-16")
 
 
 def _self_test_write_merge(failures, tmp, contextlib, io) -> None:
@@ -1273,6 +1273,14 @@ def _self_test_git_rc(failures, tmp, contextlib, io) -> None:
     rc, out = cli(["--range", f"{c2}..{c2}"], repo)
     if rc != 0 or ok_mark not in out:
         failures.append(f"(b) the CLI must pass an EMPTY but valid range, got exit {rc}")
+    # ... and through the CLI: a name in a blob that `git replace` shows as a clean one is still what a push sends.
+    put("swapped.md", "a line with " + FORBIDDEN[0] + "\n")
+    swapped = commit("rc-swapped")
+    git("replace", f"{swapped}:swapped.md", f"{c2}:b.md")
+    rc, out = cli(["--range", f"{c2}..{swapped}"], repo)
+    if rc != 1:
+        failures.append(f"(b) the CLI must read the blob that git replace hides, got exit {rc}")
+    git("replace", "-d", git("rev-parse", f"{swapped}:swapped.md")), git("reset", "-q", "--hard", c2)
 
     # 14. (c) A SHALLOW CLONE under --history still refuses BY NAME with exit 1 (not 3, never OK), and the write
     #     arm writes nothing there.
@@ -1645,7 +1653,7 @@ def added_rows(base: str, sha: str, cwd=None, keep=None) -> list:
         with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="\n") as out:
             hunk = False
             for physical in out:
-                line = physical.rstrip("\n")
+                line = physical.rstrip("\n").replace("\0", "")        # what stands between the letters of a file in UTF-16 (gate_scan.py does the same)
                 if line.startswith(("diff --git ", "@@")):
                     hunk = line.startswith("@@")
                 elif not hunk and line.startswith("+++ "):
@@ -1807,7 +1815,7 @@ def range_messages(lo: str, hi: str, cwd=None) -> list:
     # `-z`: records end in NUL, which no commit message can hold (kent's LOW 1, 2026-12-04: a reader that split on 0x1e
     #   never scanned the text after a 0x1e byte a message carried). The sha and the message split at the FIRST 0x1f, after
     #   the 40 hex, so a 0x1f inside a message stays in the message.
-    out = _git(["log", "-z", "--no-show-signature", "--reverse", "--format=%H%x1f%B", "--end-of-options"] + revs + ["--"], cwd, raw=True)
+    out = _git(["log", "-z", "--no-show-signature", "--encoding=UTF-8", "--reverse", "--format=%H%x1f%B", "--end-of-options"] + revs + ["--"], cwd, raw=True)
     rows = []
     for rec in out.decode("utf-8", "replace").split("\x00"):
         rec = rec.lstrip("\n")
@@ -1902,6 +1910,7 @@ def run_arm(label: str, fn, *a, **kw) -> int:
 
 
 def main() -> int:
+    os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"        # `git replace` would show this reader another object than the one that a push sends
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--history", action="store_true",

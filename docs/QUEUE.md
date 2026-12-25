@@ -52,8 +52,8 @@ today"*). ⚠️ **Nothing in the lanes below bears on twin primes**; the caveat
 - **PRE-AUTH**: pull at your seam without asking; one line at start, one at landing. A landed result is REGISTERED where
   readers look (`docs/RESULTS.md`, `docs/CAMPAIGNS.md`) in the landing act or the next pull — a result in a PR body alone is
   not of record. One write-pen per seat; read/refute/probe work floats free.
-- **Statement changes are design-tier acts**, never an executor's (iron rule 1). **Build law**: `../saltbuild.sh`, never bare
-  `lake`/`lean`, never piped; judge on the printed `saltbuild EXIT=N` line. **Audit law**: ≤ `[propext, Classical.choice,
+- **Statement changes are design-tier acts**, never an executor's (iron rule 1). **Build law**: `../saltbuild.sh` (on public clones without the wrapper:
+  `lake build`), never bare `lake`/`lean` on shared fleet hosts, never piped; judge on the printed `saltbuild EXIT=N` line. **Audit law**: ≤ `[propext, Classical.choice,
   Quot.sound]` on every public landing, the receipt a PAIR from one log.
 - **The limit rides beside every verdict**; a conditional result names its hypothesis in its own row. Dead ends go to
   `docs/blueprints/flags.md` (O43). **SEARCH LAW** (archive line :7488): bare name first, `grep -i`, never `| head` or

@@ -461,6 +461,18 @@ jobs:
             fi
             echo "OK   $f is $mode"
           done
+      - name: git prints every tracked name as it is
+        # Eight gates read git's list of files line by line. git puts a name with a quotation mark, a backslash, a control character or a
+        #   letter outside ASCII into quotes, and such a file went unread there (math-gemini, 2026-12-25; no file has such a name).
+        run: |
+          git -c core.quotePath=true ls-files > "$RUNNER_TEMP/names.txt"
+          [ -s "$RUNNER_TEMP/names.txt" ] || { echo "FAIL git lists no tracked file: this step read nothing"; exit 1; }
+          if grep '^"' "$RUNNER_TEMP/names.txt"; then
+            echo "FAIL the names above are printed in quotes, and the gates that read git's list line by line pass them by."
+            echo "Next step: rename each file with plain letters, digits, '.', '_' and '-'."
+            exit 1
+          fi
+          echo "OK   $(wc -l < "$RUNNER_TEMP/names.txt") names, none in quotes"
       # The provers above and the scripts' self-tests build scratch repositories behind a block that
       # drops the caller's GIT_* variables; the block is DUPLICATED, one copy per file. This gate
       # reads the copies as text: every copy equal, every writer covered. Its self-test runs first,

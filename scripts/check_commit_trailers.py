@@ -102,7 +102,7 @@ def here() -> dict[str, str]:
 def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     """(sha, message) for every commit in `rev_range`, newest first."""
     out = subprocess.run(
-        ["git", "log", "--no-show-signature", "--format=%H%x00%B%x00", rev_range], cwd=ROOT, env=here(),
+        ["git", "log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%B%x00", rev_range], cwd=ROOT, env=here(),
         capture_output=True, text=True, encoding="utf-8", check=True,
     ).stdout
     # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
@@ -114,7 +114,8 @@ def commit_messages(rev_range: str) -> list[tuple[str, str]]:
 def tracked_files() -> list[tuple[str, str]]:
     """Every tracked file, as (path, contents). A byte that is not UTF-8 is read as U+FFFD and the file is scanned: one such byte
     beside a forbidden string used to pass the whole file by as "binary", without a word (math-gemini, 2026-12-24).
-    NOT SEEN: a string in a file of another encoding that puts bytes between its letters (UTF-16), or in a compressed one.
+    NUL is dropped, so a string in a file in UTF-16 or UTF-32 is whole again (gemini, 2026-12-25; the two name gates do the same).
+    NOT SEEN: a string in a compressed file, or in an encoding whose letters are other bytes than ASCII's (EBCDIC).
 
     WHY THIS EXISTS. The trailer gate scanned commit MESSAGES only, and said so
     proudly — it is a history gate. But on 2026-08-05 the windows seat found a
@@ -143,7 +144,7 @@ def tracked_files() -> list[tuple[str, str]]:
             continue
         path = ROOT / rel
         try:
-            text = path.read_text(encoding="utf-8", errors="replace")
+            text = path.read_text(encoding="utf-8", errors="replace").replace("\0", "")
         except IsADirectoryError:
             continue  # a submodule directory
         except FileNotFoundError:
@@ -385,7 +386,7 @@ def _self_test_inner() -> int:
 
 def _sign_tip(repo) -> str:
     """Self-test: give the last commit of `repo` a signature, and that repository a git that says what it thinks of one before each commit
-    it prints (log.showSignature). Returns the commit's new sha."""
+    it prints (log.showSignature), and prints commits in UTF-16. Returns the commit's new sha."""
     def git(*a, **k):
         return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, **k).stdout
     head, message = git("cat-file", "commit", "HEAD").split(b"\n\n", 1)
@@ -396,7 +397,7 @@ def _sign_tip(repo) -> str:
     with open(stub, "w", encoding="utf-8") as fh:
         fh.write("#!/bin/sh\necho 'gpg: a word on this signature' >&2\nexit 1\n")
     os.chmod(stub, 0o755)
-    for key, value in (("gpg.format", "openpgp"), ("gpg.program", stub), ("log.showSignature", "true")):
+    for key, value in (("gpg.format", "openpgp"), ("gpg.program", stub), ("log.showSignature", "true"), ("i18n.logOutputEncoding", "UTF-16")):
         git("config", key, value)
     return sha
 
@@ -431,11 +432,13 @@ def _withholds_arm() -> list[str]:
 
     cases = [  # (name, files, message, site, line)
         ("a trailer in a message", {"a.txt": "clean\n"}, trailer, None, 3),
-        ("a trailer in the message of a signed commit, under log.showSignature", {"a.txt": "clean\n"}, trailer, None, 3),
+        ("a trailer in the message of a commit that git replace hides", {"a.txt": "clean\n"}, trailer, None, 3),
+        ("a trailer in the message of a signed commit, under log.showSignature and in UTF-16", {"a.txt": "clean\n"}, trailer, None, 3),
         # The path is nested and longer than twelve characters, so a print
         # that shortened it (to the sha's width, or to its basename) is caught.
         ("a URL in a file that is not UTF-8", {"latin.txt": b"caf\xe9\n" + url.encode() + b"\n"}, "clean", "latin.txt", 2),
         ("a URL in a file with a NUL byte", {"nul.txt": "a\0b\n" + url + "\n"}, "clean", "nul.txt", 2),
+        ("a URL in a file in UTF-16", {"utf16.txt": ("clean\n" + url + "\n").encode("utf-16")}, "clean", "utf16.txt", 2),
         ("a URL in a file, while GIT_DIR names no repository", {"else.txt": url + "\n"}, "clean", "else.txt", 1),
         ("a URL in a file", {"sub/planted-path-longer-than-twelve.txt": url + "\n"}, "clean", "sub/planted-path-longer-than-twelve.txt", 1),
     ]
@@ -455,6 +458,10 @@ def _withholds_arm() -> list[str]:
                                 "-m", message], cwd=repo, check=True)
                 if "signed" in name:
                     _sign_tip(repo)
+                if "replace" in name:
+                    tidy = subprocess.run(["git", "-c", "user.email=self@test", "-c", "user.name=self", "commit-tree", "-m", "clean", "HEAD^{tree}"],
+                                          cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+                    subprocess.run(["git", "replace", "HEAD", tidy], cwd=repo, check=True)
                 head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo,
                                       capture_output=True, text=True, encoding="utf-8",
                                       check=True).stdout.strip()
@@ -505,6 +512,7 @@ def is_shallow() -> bool:
 
 
 def main() -> int:
+    os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"        # `git replace` would show this reader another object than the one that a push sends
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--range", default="HEAD",
                     help="git revision range to scan (default: all of HEAD)")

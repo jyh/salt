@@ -67,7 +67,7 @@ OVER-COVER (counted beside the verdict, never a finding): a record or baseline l
   that stops claiming (an edit, or a detection change such as the \\src strip) is over-cover, not "the prose moved".
 
 Exit: 0 clean, 1 findings, 2 usage or a broken file.
-Usage: check_prose_lean.py [--root DIR] [--verbose] [--list-claims] [--self-test]
+Usage: python3 scripts/check_prose_lean.py [--root DIR] [--base REF] [--verbose] [--list-claims] [--self-test]
 """
 from __future__ import annotations
 
