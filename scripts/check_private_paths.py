@@ -1829,6 +1829,17 @@ def _self_test_inner() -> int:
                 fh.write(text + "\n")
             subprocess.run(["git", "add", f"f{i}.md"], check=True)
             subprocess.run(g12 + ["commit", "-q", "-m", f"c{i} " + text], check=True)
+        # ... NOR IS A LISTING OF ONE FOLDER THE TREE: git lists the folder that it stands in, and the planted lines are above it
+        os.makedirs(os.path.join(r12, "sub"))
+        os.chdir(os.path.join(r12, "sub"))
+        globals()["BASELINE"] = os.path.join(tmp12, "no-list.tsv")
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            rc_sub = tree_mode(False)
+        if rc_sub != 1 or "inside sub/" not in said.getvalue():
+            failures.append(f"--tree started inside a folder must red and name the folder (rc {rc_sub})")
+        globals()["BASELINE"] = saved12["BASELINE"]
+        os.chdir(r12)
         tf12 = tree_findings()
         hf12 = history_findings()
         mf12 = scan(commit_messages("HEAD"))
@@ -2239,9 +2250,13 @@ def tree_rows(exclude_self: bool = True) -> list[tuple[str, str]]:
     return rows
 
 
-def _no_tracked_file() -> bool:
-    """True when git lists nothing here: `--tree` would then say OK about nothing."""
-    return _is_empty_scan_fatal(subprocess.run(["git", "ls-files", "-z"], capture_output=True, check=True).stdout)
+def _not_the_tree() -> str:
+    """Why `--tree` can not speak for the whole tree from here, or "": git lists the folder that it stands in, and may list nothing."""
+    ask = lambda *a: subprocess.run(["git", *a], capture_output=True, check=True).stdout
+    folder = ask("rev-parse", "--show-prefix").decode("utf-8", "replace").strip()
+    if folder:
+        return f"was started inside {folder} and would read that folder only. Start it at the top of the tree."
+    return "scanned ZERO tracked files. An empty scan is not a clean scan." if _is_empty_scan_fatal(ask("ls-files", "-z")) else ""
 
 
 def load_baseline():
@@ -2321,8 +2336,9 @@ def tree_findings() -> list[tuple[str, str, str]]:
 
 
 def tree_mode(write: bool) -> int:
-    if _no_tracked_file():
-        print(f"FAIL [gate {self_id()}]: --tree scanned ZERO tracked files. An empty scan is not a clean scan.")
+    why = _not_the_tree()
+    if why:
+        print(f"FAIL [gate {self_id()}]: --tree {why}")
         return 1
     found = tree_findings()
     keys = {(f, line_sha(line)) for f, _, line in found}
