@@ -72,11 +72,38 @@ binder (`N7Exit` itself stays open), and says nothing about twin primes.
   certificates (e.g. Maynard-type variational bounds) are ordinary
   kernel-checked proofs, keeping the trusted base at the kernel. One is the `k = 54` certificate
   `cert54` (`SaltC1/Cert54/Forms.lean`), whose axioms `.github/workflows/c1_certificates.yml` audits.
-- Statements are reviewed by humans; proofs are reviewed by the kernel. This is
-  what makes large-scale AI-generated proof work safe to accept.
+- Proofs are checked by the kernel. It cannot check that a statement means what we say it means: that is left to
+  structured opposition, agents set to refute a design before it is built, and to the author, whose attention goes to
+  statements, designs and rulings ([the method](docs/SALT-METHOD.md)). By rule, no statement is weakened to admit a proof.
+  The record does not show that a person read each statement.
 - A sha cited as `seat` or `seat record` (in a docstring or a doc) names an object in
   the sessions' private record repository, which is not public. It is a provenance
   pointer: no Lean statement depends on it.
+
+## Whose Lean this is
+
+Most of the Lean here was written by Claude models of Anthropic under the author's direction; the co-author lines of the
+commits name them. It is built on [mathlib](https://github.com/leanprover-community/mathlib4). Eighteen files are adapted from
+other people's projects, and each says so in its header:
+
+- `Salt/Entropy/`: 15 files (`Basic.lean`, `Measure.lean`, `FiniteRange.lean`, `Kernel/`, `Mathlib/`) from the
+  [Polynomial Freiman–Ruzsa project](https://github.com/teorth/pfr), organized by Yaël Dillies and Terence Tao; its 24
+  authors are listed in its [CITATION.cff](https://github.com/teorth/pfr/blob/a177b2e4abe4b31c8024b9afebe646bf6bb8f91b/CITATION.cff)
+  (Apache 2.0, `Salt/Entropy/LICENSE-PFR-Apache-2.0`).
+- `Salt/Brun/SelbergPort.lean` from Arend Mellendijk's
+  [SelbergSieve](https://github.com/amellendijk/selberg-sieve4) (Apache 2.0).
+- `Salt/ThreePrimes/Ramanujan.lean` and `SingularSeries.lean`, in part, from Gershon Bialer's
+  [ternary-goldbach-lean](https://github.com/gersh/ternary-goldbach-lean) (Apache 2.0). From its NOTICE file:
+
+  ```text
+  Ternary Goldbach in Lean 4
+  Copyright 2026 Gershon Bialer
+  ```
+
+Two more files, `Salt/TwinBar/SevenEighthsClaim.lean` and `RealZeroGapClaim.lean`, restate one statement each of
+[openai/math](https://github.com/openai/math) (Apache 2.0) as a hypothesis; the proofs of these statements are not in this repository.
+`Salt/BrunLower/LowerMoebius.lean` follows the proofs of two theorems of mathlib's `Mathlib/NumberTheory/SelbergSieve.lean`
+(Arend Mellendijk, Apache 2.0), with the inequality reversed.
 
 ## Development
 

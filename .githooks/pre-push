@@ -16,14 +16,15 @@
 #   the same two questions one step earlier, where the answer is still free.
 #
 # WHAT IT CHECKS, per ref being pushed, over the commits that ref ADDS:
-#   1. .githooks/gate_scan.py push -- ONE COMMIT AT A TIME: every message
-#      against scripts/check_commit_trailers.py's own patterns, and every line
-#      each commit INTRODUCES against both gates' patterns. commit-msg sees one
-#      message at a time and only at the moment it is written; a rebase, a
-#      cherry-pick, an --amend --no-verify, or a branch made before the hook was
-#      armed all reach a push with messages commit-msg never saw. And a line one
-#      commit adds and the next removes is in no net diff, yet both blobs are
-#      pushed: census D #3, the population only CI's --history arm could see.
+#   1. .githooks/gate_scan.py push -- ONE COMMIT AT A TIME, read from git's
+#      objects and not from a diff: the commit's message, the lines its files
+#      have and no parent's have, and its new file names, against the patterns
+#      of all three gates below. commit-msg sees one message at a time and only
+#      at the moment it is written; a rebase, a cherry-pick, an --amend
+#      --no-verify, or a branch made before the hook was armed all reach a push
+#      with messages commit-msg never saw. And the arms below read ONE net diff:
+#      a line added and then removed, and a line that `git diff` does not print
+#      as added, are pushed and are not in it (scripts/push_shapes_test.py).
 #   2. scripts/check_private_paths.py --range -- the ruled firewall line at
 #      PATHS, over the net delta (messages, added lines, and the pin audit).
 #   5. scripts/check_cert_imports.py --rev -- SaltC1/Cert54/ imports Mathlib
@@ -62,8 +63,9 @@ TRAILER_GATE=scripts/check_commit_trailers.py
 SUBJECT_GATE=scripts/check_pr_descriptions.py
 INFRA_GATE=scripts/check_infra_names.py
 CERT_GATE=scripts/check_cert_imports.py
-HISTORY_BASELINE=scripts/private_paths_history_baseline.tsv
 SCAN="$(cd "$(dirname "$0")" && pwd)/gate_scan.py"
+# a local `git replace` shows every command below another object than the one that is pushed
+export GIT_NO_REPLACE_OBJECTS=1
 
 # Interpreter chosen by EXECUTION, never by `command -v` -- on Windows the Store
 # ships an app-execution-alias stub named `python3` that is on PATH, answers the
@@ -89,8 +91,22 @@ for need in "$ROOT/$GATE" "$ROOT/$TRAILER_GATE" "$ROOT/$SUBJECT_GATE" "$ROOT/$IN
     exit 1
   fi
 done
-BASELINE_ARG=
-[ -f "$ROOT/$HISTORY_BASELINE" ] && BASELINE_ARG="$ROOT/$HISTORY_BASELINE"
+# could_not_run <gate> <range> <exit>: a gate that could not look. It names no finding, because there is none.
+could_not_run() {
+  echo "pre-push REFUSED: $1 could NOT RUN on $2 (exit $3). Its line above says what it could not read." >&2
+  echo "  No commit was judged: do not reword one. In a sparse worktree the gate's data" >&2
+  echo "  files may not be on disk: git sparse-checkout add '/scripts/'" >&2
+}
+# THE LISTS OF ACCEPTED FINDINGS HAVE TO BE ON DISK. A gate takes a list that is not there for an empty one and calls a line that stands
+#   accepted a finding, with the advice to rewrite the commit. git knows which lists this tree has: one that it tracks and that is not on disk
+#   is a sparse worktree without them.
+NOLIST=$(git -C "$ROOT" ls-files -- 'scripts/private_paths_*.tsv' 'scripts/infra_names_*.tsv' 'scripts/subject_debt_*.tsv' |
+         while read -r list; do [ -f "$ROOT/$list" ] || printf ' %s' "$list"; done)
+if [ -n "$NOLIST" ]; then
+  echo "pre-push REFUSED: a list of accepted findings is not on disk:$NOLIST" >&2
+  echo "  No commit was judged: do not reword one. In a sparse worktree: git sparse-checkout add '/scripts/'" >&2
+  exit 1
+fi
 
 # EVERY PUSH IS JUDGED BY ORIGIN's REFS, whichever remote it goes to. origin is the public forge, so a commit it has is public already, and
 #   sending it to another remote discloses nothing new. A push elsewhere says so in its receipt (prove_pre_push.sh ARM 26). $1, the remote's
@@ -133,6 +149,9 @@ cat > "$TMPIN"
 TIPS=$(mktemp) && PUBLIC=$(mktemp) || { echo "pre-push REFUSED: mktemp failed." >&2; exit 1; }
 STALE=
 DEF=$(default_remote_branch) || DEF=
+# What the gates' lists of accepted findings go by: a row accepts a finding in a commit that origin has. When origin could not be asked they are
+#   given nothing, so that no row accepts anything: a commit that a purge took back still stands in this clone's copy of origin's refs (row 745).
+LISTS=$PUBLIC
 if git ls-remote --heads origin < /dev/null > "$TIPS" 2>/dev/null; then
   if [ -n "$DEF" ]; then
     DEFREF=refs/heads/${DEF#refs/remotes/origin/}
@@ -147,7 +166,8 @@ if git ls-remote --heads origin < /dev/null > "$TIPS" 2>/dev/null; then
   fi
 elif [ -n "$BRNOTE" ]; then
   git for-each-ref --format='%(objectname)%09%(refname)' refs/remotes/origin/ > "$TIPS"
-  BRNOTE="$BRNOTE [origin could not be asked what it has now: this clone's copy of its refs was believed]"
+  BRNOTE="$BRNOTE [origin could not be asked what it has now: this clone's copy of its refs was believed, and no list accepted a finding]"
+  LISTS=/dev/null
 else
   STALE="origin could not be asked what it has now"
 fi
@@ -319,7 +339,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
         # contains it. Stated, never hidden: on a one-dot range the --range
         # gate's file arm cannot run (`git diff <one-dot>` compares the WORKING
         # TREE, not a delta), so arm 2 scans BY MESSAGE ONLY. Arm 1 is not
-        # limited that way: it diffs a root commit against the empty tree.
+        # limited that way: it reads each commit's own files.
         RANGE="$local_sha"
         WHY="ROOT COMMIT in the delta -- one-dot range, --range gate MESSAGE ARM ONLY; arm 1 still reads every commit's content"
       fi
@@ -332,19 +352,12 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   # gate_scan.py exits 0 clean, 1 on a finding, 2 when it could not look. Both
   # non-zero codes refuse: a scan that could not run is not a clean scan.
   scan_rc=0
-  if [ -n "$BASELINE_ARG" ]; then
-    ( cd "$ROOT" && "$PY" "$SCAN" push --trailers-gate "$ROOT/$TRAILER_GATE" \
-        --paths-gate "$ROOT/$GATE" --history-baseline "$BASELINE_ARG" "$RANGE" ) < /dev/null || scan_rc=$?
-  else
-    ( cd "$ROOT" && "$PY" "$SCAN" push --trailers-gate "$ROOT/$TRAILER_GATE" \
-        --paths-gate "$ROOT/$GATE" "$RANGE" ) < /dev/null || scan_rc=$?
-  fi
-  if [ "$scan_rc" -ne 0 ]; then
-    if [ "$scan_rc" -eq 1 ]; then
-      echo "pre-push REFUSED: a commit in ${RANGE} carries a forbidden shape (named above)." >&2
-    else
-      echo "pre-push REFUSED: the per-commit scan could NOT RUN on ${RANGE} (exit ${scan_rc})." >&2
-    fi
+  ( cd "$ROOT" && "$PY" "$SCAN" push --trailers-gate "$ROOT/$TRAILER_GATE" --paths-gate "$ROOT/$GATE" \
+      --infra-gate "$ROOT/$INFRA_GATE" --public "$LISTS" "$RANGE" ) < /dev/null || scan_rc=$?
+  if [ "$scan_rc" -gt 1 ]; then
+    could_not_run "the per-commit scan" "$RANGE" "$scan_rc"; bad=1
+  elif [ "$scan_rc" -ne 0 ]; then
+    echo "pre-push REFUSED: a commit in ${RANGE} carries a forbidden shape (named above)." >&2
     echo "  This repository is PUBLIC; the 2026-08-16 purge's scope is standing law." >&2
     echo "  Rewrite those commits BEFORE the push -- amend or rebase them, never fix" >&2
     echo "  forward: a later commit that removes a line leaves the blob in the one" >&2
@@ -364,7 +377,12 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   fi
 
   # ---- ARM 3: lane names and family references in what the push adds ------
-  if ! ( cd "$ROOT" && "$PY" "$SUBJECT_GATE" --range "$RANGE" ) < /dev/null; then
+  # Any exit above 1 is "could not look" (a sparse worktree without the gate's baseline, a range git cannot read): still
+  # a refusal, but no commit was judged, so the advice to reword one would be wrong.
+  arm_rc=0; ( cd "$ROOT" && "$PY" "$SUBJECT_GATE" --range "$RANGE" --public "$LISTS" ) < /dev/null || arm_rc=$?
+  if [ "$arm_rc" -gt 1 ]; then
+    could_not_run "the subject gate" "$RANGE" "$arm_rc"; bad=1
+  elif [ "$arm_rc" -ne 0 ]; then
     echo "pre-push REFUSED: the subject gate RED on ${RANGE} (${local_ref:-<ref>} -> ${remote_ref:-<ref>})." >&2
     echo "  The findings above name the commit and the surface, never the word." >&2
     echo "  Reword the commit now (amend or rebase): a pushed subject stays in" >&2
@@ -374,7 +392,10 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   # ---- ARM 4: no NEW host or account name in what the push adds (ruling 3, 2026-10-07) ----
   # The ratchet form: an added line byte-identical to a baselined line of the same file passes
   # (a verbatim move); an edited line that keeps a name is NEW. CI runs the same arm.
-  if ! ( cd "$ROOT" && "$PY" "$INFRA_GATE" --range "$RANGE" ) < /dev/null; then
+  arm_rc=0; ( cd "$ROOT" && "$PY" "$INFRA_GATE" --range "$RANGE" ) < /dev/null || arm_rc=$?
+  if [ "$arm_rc" -gt 1 ]; then
+    could_not_run "the infrastructure-name gate" "$RANGE" "$arm_rc"; bad=1
+  elif [ "$arm_rc" -ne 0 ]; then
     echo "pre-push REFUSED: the infrastructure-name gate RED on ${RANGE} (${local_ref:-<ref>} -> ${remote_ref:-<ref>})." >&2
     echo "  The findings above name file:line, never the name. Drop the name from the" >&2
     echo "  line (a role word, a pool number); the baseline grows only by a reviewed act." >&2
@@ -402,7 +423,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   fi
 
   n=$(git rev-list --count "$RANGE" 2>/dev/null) || n="?"
-  echo "pre-push OK [per-commit trailer+paths + private-paths --range + subject gate --range + infra-names --range + ${CERT_NOTE}${TAGNOTE}]: ${local_ref:-<ref>} -> ${remote_ref:-<ref>}, range ${RANGE} (${WHY}), ${n} commit(s) scanned.${BRNOTE}"
+  echo "pre-push OK [per-commit trailers+paths+names + private-paths --range + subject gate --range + infra-names --range + ${CERT_NOTE}${TAGNOTE}]: ${local_ref:-<ref>} -> ${remote_ref:-<ref>}, range ${RANGE} (${WHY}), ${n} commit(s) scanned.${BRNOTE}"
 done < "$TMPIN"
 
 if [ "$seen" -eq 0 ]; then

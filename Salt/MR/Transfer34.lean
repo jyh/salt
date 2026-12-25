@@ -10,7 +10,7 @@ import Salt.MR.USetResiduals
 
 `docs/exploration/hsup-design.md`, ⟦V6b⟧: the GS-7.1 transfer as built converts the CASE-B
 pocket's own cap to the CRUDE Mertens-mass convention `𝔻² ≤ P(x)/8`
-(`CofactorSupply.pocket_transport`:320 via `SmallStones.sixteenth_loglog_le_SPartial_div_eight`),
+(`CofactorSupply.pocket_transport`:296 via `SmallStones.sixteenth_loglog_le_SPartial_div_eight`),
 and the resulting certificate `√(2P)·√(P/8) = P/2` (`BallSup.budget_le_half`) prices the
 transfer error at a `√(log x)` denominator, `q = 1/2`.  **The pocket's real cap is
 `(1/32 − θ)·loglog X`, and it is thrown away as-built.**  This file restores it.
