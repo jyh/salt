@@ -4350,6 +4350,22 @@ def _self_test_inner():
         _, rows, _ = census(d, "HEAD~1", "HEAD")
         check("ONE HEAD LINE, ONE BASE LINE: a deleted line does not take the head line its neighbour already has: REPORTED",
               [(r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == "m.md"] == [("S.lean:2", "REPORTED", None), ("S.lean:3", "RE-KEYED", "S.lean:2")])
+    by_name = {}
+    for y in ("Y", "A"):                            # the same in the NESTED pass (paper on salt #1065): W has one line twice in a replaced
+        with tempfile.TemporaryDirectory() as d:    # block, a cite of Y between the two; Y's line is mapped by Y's own nested pass, so W's
+            xb = ln("x", 1, 12)                     # second pass aligns a longer run and offers the kept head line again. WHICH twin has it
+            cite_repo(d, {"Salt/X.lean": (xb, ln("n", 1, 4) + xb),        # by then turns on the order the files are read in (named A, Y
+                          f"Salt/{y}.lean": ("y1\ny2\nref X.lean:5\ny4\n", "top\ny1\ny2\nref X.lean:9\ny4\n"),    # is read before W)
+                          "Salt/W.lean": (f"w1\nsee X.lean:5\nmid {y}.lean:3\nsee X.lean:5\nw5\n", f"w1\nmid {y}.lean:4\nsee X.lean:9\nw5\n")},
+                      {"m.md": "W.lean:2, then W.lean:3, then W.lean:4\n"}, {"m.md": "W.lean:2, then W.lean:3, then W.lean:4\n"})
+            _, rows, _ = census(d, "HEAD~1", "HEAD")
+            by_name[y] = sorted(((r["cite"], r["cls"], r["new"]) for r in rows if r["src"] == "m.md"), key=str)
+    between = ("W.lean:3", "RE-KEYED", "W.lean:2")
+    one_twin = ([("W.lean:2", "RE-KEYED", "W.lean:3"), between, ("W.lean:4", "REPORTED", None)],
+                [("W.lean:2", "REPORTED", None), between, ("W.lean:4", "RE-KEYED", "W.lean:3")])
+    check("ONE HEAD LINE, ONE BASE LINE: ... nor in the nested pass: the line between two twin lines is RE-KEYED, and of the twins, of "
+          "which HEAD keeps one, exactly one is given its head line and the other is REPORTED, whichever file is read first",
+          all(by_name[y] in one_twin for y in ("Y", "A")))
     with tempfile.TemporaryDirectory() as d:
         sb = "r1\n/-- `alpha` (:3) -/\nr3\nr4\n" + thm("alpha")
         cite_repo(d, {"Salt/S.lean": (sb, "top\n" + sb.replace("(:3)", "(:6)"))}, {"m.md": "see S.lean:2\n"}, {"m.md": "see S.lean:2 and S.lean:2\n"})
