@@ -1,35 +1,43 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `3085c13c` · source digest `f99928b8155f554a` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `74a582c8` · source digest `a17555b28644dc26` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 24921 · with a proof/definition body: 24921 · direct corpus references (edges): 92020 · audited results: 9164 · corpus Prop-valued names: 704.
+Declarations indexed: 25164 · with a proof/definition body: 25164 · direct corpus references (edges): 93096 · audited results: 9309 · corpus Prop-valued names: 703.
 
-Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 71 lines of a marked class (`free`, `unread`) · declarations matched: 71 · lines matching no indexed declaration: 0 · audited results carrying the mark: 46 (no-hypothesis-found 39, conditional 7) · marked names in a producers list: 0.
+Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited results carrying the mark: 47 (no-hypothesis-found 40, conditional 7) · marked names in a producers list: 0.
+
+Free-rider baseline (`scripts/free_riders_baseline.tsv`, O114): 140 lines of a marked class (`free`, `unread`) · declarations matched: 140 · lines matching no indexed declaration: 0 · audited results carrying the mark: 107 (no-hypothesis-found 22, conditional 85) · marked names in a producers list: 0.
 
 ## Hypothesis status (Deliverable A)
 
 | status | corpus Props | hung on >= 1 audited conditional result | audited conditional results hanging on them |
 |---|---|---|---|
-| DISCHARGED | 43 | 27 | 128 |
-| GUARDED | 190 | 132 | 1019 |
+| DISCHARGED | 43 | 27 | 132 |
+| GUARDED | 190 | 134 | 1049 |
 | STRUCTURAL | 4 | 4 | 97 |
-| FRAME | 48 | 24 | 164 |
-| OPEN | 419 | 188 | 724 |
-| **all** | 704 | 375 | 1653 |
+| FRAME | 47 | 23 | 152 |
+| AT-SOME-PARAMETER | 15 | 11 | 151 |
+| OPEN | 404 | 176 | 650 |
+| **all** | 703 | 375 | 1700 |
 
 **GUARDED does not mean proved.** Every producer of a GUARDED Prop carries non-corpus Prop premises (`2 ≤ q → P q`) or shows P at specific arguments only. The premise can be as strong as P or stronger: `TwinPrimeConjecture` is GUARDED because two theorems derive it from premises that are themselves open. Until pull request #1048 this page counted these Props as DISCHARGED.
 
-FRAME overlap (the FRAME rule is evaluated on EVERY corpus Prop, status-blind; precedence then assigns one status): 77 Props pass the FRAME rule — 0 are DISCHARGED, 26 are GUARDED, 3 are STRUCTURAL (STRUCTURAL kept, not re-labelled), 48 carry status FRAME. STRUCTURAL Props that FAIL the FRAME rule: 1.
+**AT-SOME-PARAMETER does not mean proved either.** A theorem in which the parser found no named hypothesis gives the Prop under an `∃`: P holds at a parameter that the theorem picks (`∃ C, 0 < C ∧ P C`) or past a bound that it picks (`∃ N₀, ∀ N, N₀ ≤ N → P N`), perhaps under a premise that has no name. Whether that serves a result which assumes P depends on the parameter that the result asks for: read the two together. The tables below name the theorem with the shortest statement.
+
+**OPEN is a word about this parser.** It found no theorem that gives the Prop, at its own arguments or under an `∃`, outside the INHABITANT files (LIMITS). It does not say that the Prop is false, or that nothing is known. It does not put a reduction together with a proved premise: `WinFrontierMW` reads OPEN, and `gaps_le_twelve` obtains it at one large cutoff from `winSlackM_ev` and `winFrontierMW_of`. And 229 of the 404 OPEN Props have a witness in the tables below, most of them O114's inhabitants.
+
+FRAME overlap (the FRAME rule is evaluated on EVERY corpus Prop, status-blind; precedence then assigns one status): 77 Props pass the FRAME rule — 0 are DISCHARGED, 27 are GUARDED, 3 are STRUCTURAL (STRUCTURAL kept, not re-labelled), 47 carry status FRAME. STRUCTURAL Props that FAIL the FRAME rule: 1.
 
 ## LIMITS — read these beside every count above
 
 - **Everything item 1's LIMITS say applies** (source-level parse, no elaboration; macros/`alias`/`to_additive`/`simps` invisible; implicit binders not walked; the Prop-valued set is itself heuristic).
-- **DISCHARGED is a SOURCE-LEVEL head match.** A producer's conclusion head (after ∀/→, ONE level of top-level ∧ and a leading `∀ᶠ`) must resolve to P; a producer under `∀ᶠ` shows P for large values only and is marked GUARDED; a conclusion with a top-level `↔`, `∨` or `if … then … else` produces nothing, since each binds looser than `∧`, and a conjunct that starts with `∃`, `∀` or `fun` runs to the end of the conclusion, with or without a `¬` before it (`a ∧ ∃ y, b ∧ P y` produces nothing). `↔`, definitional unfolding, `.mp`/`.1` projections, anonymous `instance : P`, and producers generated by macros are NOT seen — so OPEN may over-count. `P args` counts: a producer at SPECIFIC arguments (`theorem : P 3`) or under side conditions is marked GUARDED, and a Prop with no other kind of producer has status GUARDED — read the producer before relying on it. A Prop is DISCHARGED when at least one producer is not GUARDED. A premise is a binder that item 1 reads as Prop-shaped, or whose head is `RiemannHypothesis`, or ends in a predicate on the script's `PREMISE_PREDS` list (`Prime`, `IsPrimitive`, `Finite`, `Coprime`, …): a CHOICE, so another Prop constant or predicate written as a binder is missed. The specific-argument mark reads source text: a bound name under a type ascription (`P (x : ℝ)`), passed as a named argument (`P (q := k)`), or bound by a section `variable` reads as specific, and so does a bound name written twice (`P n n`). A premise bound by a section `variable` is read when the statement or an `include` names it. An argument fixed by elaboration and not written (an inferred type or instance) is not read.
-- **An `∃`-headed conclusion never discharges** (its head is `∃`); `∃ w, … ∧ P w` is reported as an ∃-WITNESS producer beside the OPEN row instead. Whether it discharges a given consumer depends on how the consumer quantifies P's parameters — a question this parser does not answer.
-- **A declaration in an INHABITANT file never discharges** (`Salt/MR/VacuityWitnesses.lean`, `Salt/MR/DoorFailsWitnesses.lean`, `Salt/MR/GatedWitnesses.lean`, `Salt/MR/DoorRowCarriedWitness.lean`, `Salt/MR/SievedDoorSqLW.lean`, `Salt/MR/DoorRowCarriedW/Point.lean`, `Salt/MR/DoorRowCarriedW/Floors.lean`, `Salt/MR/DoorRowCarriedW/Band.lean`, `Salt/MR/DoorRowCarriedW/Door.lean`, `Salt/MR/DoorRowCarriedW/Window.lean`, `Salt/MR/DoorRowCarriedW/Exit.lean`, `Salt/MR/DoorRowCarriedSiblings.lean`, `Salt/MR/DoorRowCarriedPoolW.lean`, `Salt/MR/DoorRowCarriedLW.lean`, `Salt/MR/DoorRowCarriedT0W.lean`, `Salt/MR/DoorBandBaseW.lean`, `Salt/MR/DoorCapBasePerBlockW.lean`, `Salt/MR/MRTPropA3Vacuity.lean`, `Salt/MR/JointWitnesses.lean`, `Salt/MR/JointWitnessesSide.lean`, `Salt/MR/JointWitnessesTower.lean`, `Salt/MR/JointWitnessesField.lean`, a CHOICE: O114's vacuity witnesses). It shows P satisfiable at a point chosen for that purpose, not at any consumer's arguments, so it is listed as a WITNESS of P (the same column as the `∃`-witness producers) and P keeps the status its other producers give it. A file is matched by its path; a witness moved to another file discharges again.
+- **A bound name is not told from a proposition of the same name.** `∃ P : ℕ → Prop, P 3` would read as a statement about a corpus proposition called `P`. Looked at: the binders of the statement and of the section variables it stands under, quantifiers, `fun`, `let`, sums, products, unions and integrals, and `{x | …}`. Declarations that bind such a name now: none.
+- **DISCHARGED is a SOURCE-LEVEL head match.** A producer's conclusion head (after ∀/→, ONE level of top-level ∧ and a leading `∀ᶠ`) must resolve to P; a producer under `∀ᶠ` shows P for large values only and is marked GUARDED; a conclusion with a top-level `↔`, `∨` or `if … then … else` produces nothing, since each binds looser than `∧`, and a conjunct that starts with `∃`, `∀` or `fun` runs to the end of the conclusion, with or without a `¬` before it (`a ∧ ∃ y, b ∧ P y` gives P at some parameter only). `↔`, definitional unfolding, `.mp`/`.1` projections, anonymous `instance : P`, and producers generated by macros are NOT seen — so OPEN may over-count. `P args` counts: a producer at SPECIFIC arguments (`theorem : P 3`) or under side conditions is marked GUARDED, and a Prop with no other kind of producer has status GUARDED — read the producer before relying on it. A Prop is DISCHARGED when at least one producer is not GUARDED. A premise is a binder that item 1 reads as Prop-shaped, or whose head is `RiemannHypothesis`, or ends in a predicate on the script's `PREMISE_PREDS` list (`Prime`, `IsPrimitive`, `Finite`, `Coprime`, …): a CHOICE, so another Prop constant or predicate written as a binder is missed. The specific-argument mark reads source text: a bound name under a type ascription (`P (x : ℝ)`), passed as a named argument (`P (q := k)`), or bound by a section `variable` reads as specific, and so does a bound name written twice (`P n n`). A premise bound by a section `variable` is read when the statement or an `include` names it. An argument fixed by elaboration and not written (an inferred type or instance) is not read.
+- **A Prop under an `∃` is never discharged by that theorem.** `∃ w, … ∧ P w` gives the status AT-SOME-PARAMETER, after GUARDED, STRUCTURAL and FRAME; a GUARDED Prop may have such a theorem too, and its row does not say so. Whether it serves a given consumer depends on how the consumer quantifies P's parameters — a question this parser does not answer. An arrow is read inside the scope of its quantifier, so `∃ C, ∀ x, A x → P C x` gives P under the `∃` and is no GUARDED producer. Not read: whether P's arguments depend on the names that the `∃` binds. The word follows the text: `∀ᶠ N in atTop, P N` reads GUARDED, and `∃ N₀, ∀ N, N₀ ≤ N → P N`, which says the same, does not.
+- **A declaration in an INHABITANT file never discharges** (`Salt/MR/VacuityWitnesses.lean`, `Salt/MR/DoorFailsWitnesses.lean`, `Salt/MR/GatedWitnesses.lean`, `Salt/MR/DoorRowCarriedWitness.lean`, `Salt/MR/SievedDoorSqLW.lean`, `Salt/MR/DoorRowCarriedW/Point.lean`, `Salt/MR/DoorRowCarriedW/Floors.lean`, `Salt/MR/DoorRowCarriedW/Band.lean`, `Salt/MR/DoorRowCarriedW/Door.lean`, `Salt/MR/DoorRowCarriedW/Window.lean`, `Salt/MR/DoorRowCarriedW/Exit.lean`, `Salt/MR/DoorRowCarriedSiblings.lean`, `Salt/MR/DoorRowCarriedPoolW.lean`, `Salt/MR/DoorRowCarriedLW.lean`, `Salt/MR/DoorRowCarriedT0W.lean`, `Salt/MR/DoorBandBaseW.lean`, `Salt/MR/DoorCapBasePerBlockW.lean`, `Salt/MR/MRTPropA3Vacuity.lean`, `Salt/MR/JointWitnesses.lean`, `Salt/MR/JointWitnessesSide.lean`, `Salt/MR/JointWitnessesTower.lean`, `Salt/MR/JointWitnessesField.lean`, `Salt/MR/StandaloneWitnessesB37.lean`, `Salt/MR/StandaloneWitnesses.lean`, `Salt/MR/StandaloneWitnessesB36.lean`, `Salt/MR/StandaloneWitnessesB38.lean`, `Salt/MR/StandaloneWitnessesB39.lean`, `Salt/MR/A2Frame3W.lean`, `Salt/MR/StandaloneWitnessesB40.lean`, `Salt/MR/StandaloneWitnessesB41.lean`, `Salt/MR/StandaloneWitnessesB42.lean`, `Salt/MR/StandaloneWitnessesB43.lean`, `Salt/MR/StandaloneWitnessesB44.lean`, a CHOICE: O114's vacuity witnesses). It shows P satisfiable at a point chosen for that purpose, not at any consumer's arguments, so it is listed as a WITNESS of P and P keeps the status that the other theorems give it, `∃` or no `∃`. A file is matched by its path; a witness moved to another file discharges again.
 - **A producer's own KIND is item 1's classifier:** a theorem with a corpus-Prop binder, or whose conclusion assumes a corpus Prop at any depth, is conditional and does NOT discharge (it is listed as a conditional producer: a REDUCTION, not a proof).
 - **STRUCTURAL is a HEURISTIC** (rule below, as data). It only separates benign predicates (bounded arithmetic / membership conditions) from unproved hypotheses; a STRUCTURAL name is not proved anywhere, its instances are expected to be produced by a proof step at the use site.
 - **FRAME is a HEURISTIC** (rule below, as data): a bundle of order relations over the Prop's own parameters, built only from mathlib functions and a WRITTEN allow-list of corpus arithmetic helpers. It is not proved anywhere; it is separated from OPEN because its negation is 'the parameters are out of range', never a fulcrum horn. A frame that references a corpus helper NOT on the allow-list stays OPEN (the rule errs toward OPEN); a local variable sharing a corpus name also keeps a Prop OPEN. A projection of a PARAMETER (`R.Hlo` for `R : ChowlaRegime`) is not a corpus token, so a range condition on a regime's fields can be FRAME even though the regime's type is a corpus structure.
@@ -37,14 +45,15 @@ FRAME overlap (the FRAME rule is evaluated on EVERY corpus Prop, status-blind; p
 - **References are TOKENS in the proof body** that resolve in item 1's name index with item 1's namespace/`open` resolution. Dot/field notation (`h.foo`, `(x).bar`), notation, `simp` sets named by attribute, instance resolution and elaboration-time references are INVISIBLE; a local variable that shares a corpus declaration's name is a FALSE edge. mathlib is outside the graph.
 - **Transitive closure is STRICT** (a result's own family is reported separately as `own`) and within the corpus only. The family map is a CHOICE (below); a declaration may sit in several families or none. Transitive in-degree = number of AUDITED results whose strict closure contains the declaration.
 - **A `·free-constant` suffix on a KIND is O114's baseline, read as data, not this parser's reading.** A result whose path and written name are a line of `scripts/free_constants_baseline.tsv` carries the suffix of its class (`free`: `·free-constant`, `unread`: `·free-constant-unread`): its real constant is chosen after its variables, so a KIND of `no-hypothesis-found` says that no hypothesis bundle was found and does NOT say its bound has content. The class is a reader's, assigned in that file; `scripts/check_free_constants.py` reads the statements and refuses a line gone stale. The baseline's other classes (`positivity`, `probe`, `ordinary`) are not marked. The mark is DISPLAY ONLY: every count on this page uses item 1's KIND (Families × KIND counts a marked `no-hypothesis-found` result as such), and no status reads it; the Receipt prints how many marked names stand in a producers list. A line is matched by path AND name, so a name declared twice in one file (two namespaces) is marked at both. A baselined theorem that is not an audited result has no result row; the section `Free-constant statements` lists every marked line, audited or not.
+- **A `·free-rider` suffix on a KIND is the same kind of mark, from `scripts/free_riders_baseline.tsv`** (`free`: `·free-rider`, `unread`: `·free-rider-unread`): class `free`, a choice of the statement's own constants proves it; class `unread`, it has a shape that can allow this and no reader has read it. Item 1's LIMITS say what that does and does not mean. DISPLAY ONLY, as above. This page has no section for these lines: that file lists them, and for the class `free` it cites the lemma beside each.
 - **Per-result rows on this page are CAPPED at 300** (the most depended-upon audited results); every audited result is in `docs/methods-catalogue.tsv` (direct references listed up to 8 per row, the count always full).
 
 <details><summary>STRUCTURAL rule (data in the script)</summary>
 
-P is STRUCTURAL iff (i) P is a binder head of >= 1 audited conditional result; (ii) P has a readable definition body (def/abbrev body after any `fun … =>`, or a Prop structure's fields joined by ∧) of at most `max_body_chars` characters; (iii) the body contains none of `forbidden_substrings`; (iv) every ∀/∃ in it is BOUNDED (its binder text, up to the depth-0 comma, contains one of `quantifier_bounds`); (v) every head symbol of every ∀/→-part and ∧-conjunct of the body is in `allowed_heads` or is itself a STRUCTURAL corpus Prop (fixpoint); (vi) the body references NO corpus declaration other than a STRUCTURAL corpus Prop (so an estimate on a corpus function — a count, a weighted sum — is never STRUCTURAL: it is a hypothesis). DISCHARGED and GUARDED take precedence over STRUCTURAL.
+P is STRUCTURAL iff (i) P is a binder head of >= 1 audited conditional result; (ii) P has a readable definition body (def/abbrev body after any `fun … =>`, or a Prop structure's fields joined by ∧) of at most `max_body_chars` characters; (iii) the body contains none of `forbidden_substrings`; (iv) every ∀/∃ in it is BOUNDED (its binder text, up to the depth-0 comma, contains one of `quantifier_bounds`); (v) every head symbol of every ∀/→-part and ∧-conjunct of the body, under an `∃` too, is in `allowed_heads` or is itself a STRUCTURAL corpus Prop (fixpoint); (vi) the body references NO corpus declaration other than a STRUCTURAL corpus Prop (so an estimate on a corpus function — a count, a weighted sum — is never STRUCTURAL: it is a hypothesis). DISCHARGED and GUARDED take precedence over STRUCTURAL.
 
 - `max_body_chars`: 600
-- `allowed_heads`: `=`, `≠`, `≤`, `<`, `≥`, `>`, `↔`, `∣`, `∈`, `∉`, `⊆`, `⊂`, `=O[`, `=o[`, `=ᶠ[`, `≤ᶠ[`, `~[`, `∨`, `Not`, `Nat.Coprime`, `Coprime`, `IsCoprime`, `Squarefree`, `Nat.Prime`, `Prime`, `Even`, `Odd`, `Disjoint`, `True`, `False`
+- `allowed_heads`: `=`, `≠`, `≤`, `<`, `≥`, `>`, `↔`, `∣`, `∈`, `∉`, `⊆`, `⊂`, `=O[`, `=o[`, `=ᶠ[`, `≤ᶠ[`, `~[`, `∨`, `Not`, `Nat.Coprime`, `Coprime`, `IsCoprime`, `Squarefree`, `Nat.Prime`, `Prime`, `Even`, `Odd`, `Disjoint`, `True`, `False`, `Fin`
 - `forbidden_substrings`: `Tendsto`, `atTop`, `=O[`, `=o[`, `∫`, `∑'`, `tsum`, `limsup`, `liminf`, `Summable`, `HasSum`, `deriv`, `Filter`, `∀ᶠ`, `∃ᶠ`, `volume`, `Measure`, `Real.exp`, `Real.log`, `∑`, `∏`
 - `quantifier_bounds`: `∈`, `<`, `≤`, `⊆`, `∣`, `: Fin `
 
@@ -82,295 +91,287 @@ P is FRAME iff its readable definition body (def/abbrev body after any `fun … 
 
 ## Positive controls
 
-- `Salt.MR.FlatDoorAllGradesW`: **DISCHARGED** (expected DISCHARGED) · producers: `Salt.MR.flatDoorAllGradesW_holds`, `Salt.MR.flatDoorAllGradesW_of_uniform` · conditional producers: 2 · hang count: 3
+- `Salt.MR.FlatDoorAllGradesW`: **DISCHARGED** (expected DISCHARGED) · producers: `Salt.MR.flatDoorAllGradesW_holds`, `Salt.MR.flatDoorAllGradesW_of_uniform` · conditional producers: 3 · hang count: 3
 - `Salt.MR.MRTDoorAllGrades`: **OPEN** (expected OPEN) · producers: none · conditional producers: 0 · hang count: 2
 - `TwinPrimeConjecture`: **GUARDED** (expected GUARDED) · producers: `Salt.HB.twinPrimeConjecture_of_frequently_pos`, `Salt.HB.twinPrimeConjecture_of_frequently_S1` · conditional producers: 5 · hang count: 3
 - `Salt.MR.MmuChiRate`: **DISCHARGED** (expected DISCHARGED) · producers: `Salt.MR.mmuChiRate_holds_gated` · conditional producers: 6 · hang count: 51
-- `Salt.MR.DoorBaseFrame`: **FRAME** (expected FRAME) · producers: none · conditional producers: 3 · hang count: 43
-- `Salt.MR.DoorArithFrameRho_L`: **FRAME** (expected FRAME) · producers: none · conditional producers: 5 · hang count: 72
-- `Salt.MR.CofactorSocket`: **OPEN** (expected OPEN) · producers: none · conditional producers: 20 · hang count: 47
+- `Salt.MR.DoorBaseFrame`: **FRAME** (expected FRAME) · producers: none · conditional producers: 3 · hang count: 44
+- `Salt.MR.DoorArithFrameRho_L`: **FRAME** (expected FRAME) · producers: none · conditional producers: 5 · hang count: 73
+- `Salt.MR.CofactorSocket`: **OPEN** (expected OPEN) · producers: none · conditional producers: 19 · hang count: 47
 - `Salt.Fulcrum.FulcrumQualityMin`: **OPEN** (expected OPEN) · producers: none · conditional producers: 2 · hang count: 2
+- `Salt.MR.ShortIntervalDatum`: **GUARDED** (expected GUARDED) · producers: `Salt.MR.shortIntervalDatum_of_le` · conditional producers: 0 · hang count: 98
+- `Salt.MR.S16CofactorSupply_L_gk`: **AT-SOME-PARAMETER** (expected AT-SOME-PARAMETER) · producers: none · conditional producers: 3 · hang count: 34
 
 ## THE O2 PAYOFF TABLE — OPEN hypotheses ranked by hang-count
 
-Which single unproved Prop, if proved, unlocks the most audited results. `cond. producers` = corpus theorems that REDUCE it to other hypotheses. `witnesses (∃ / inhabitant)` = theorems in which the parser found no named hypothesis (or `RiemannHypothesis` alone) and whose conclusion reaches `∃ w, … P w …`, or an inhabitant `P args` declared in an INHABITANT file. A witness shows P at some parameter, perhaps under a premise that has no name, and is not a discharge — read it before ranking P as unproved. GUARDED Props are unproved as stated too and are NOT ranked here: 132 of them hang on at least one audited conditional result (next table).
+Which single unproved Prop, if proved, unlocks the most audited results. `cond. producers` = corpus theorems that REDUCE it to other hypotheses (`k ∃`: k of them give it under an `∃` only). `witnesses (∃ / inhabitant)` = theorems with no named hypothesis found, declared in an INHABITANT file, that conclude `P args` or `∃ w, … P w …`, and theorems anywhere that give `∃ w, … P w …` from `RiemannHypothesis` alone. A witness shows P at some parameter, perhaps under a premise that has no name, and is not a discharge — read it before ranking P as unproved. GUARDED and AT-SOME-PARAMETER Props are unproved as stated too and are NOT ranked here: 134 and 11 of them hang on at least one audited conditional result (next table).
 
 | rank | hypothesis | hang count | cond. producers | witnesses (∃ / inhabitant) | defined at |
 |---|---|---|---|---|---|
-| 1 | `Salt.MR.ShortIntervalDatum` | 98 | 0 | `Salt.MR.w474_c47`, `Salt.MR.dilated_scale_grade_polylog_witness` +1 | Salt/MR/GradeConst.lean:53 |
-| 2 | `Salt.SW.NoSiegelZerosAt` | 90 | 1 | — | Salt/SW/StandoffGate.lean:88 |
-| 3 | `Salt.MR.CofactorSocket` | 47 | 20 | `Salt.MR.capw_socket`, `Salt.MR.cofactorSocket_trivial` | Salt/MR/CapFreeArm3.lean:258 |
-| 4 | `Salt.MR.DoorRowZeroBase_L_gk` | 35 | 0 | `Salt.MR.doorRowZeroBase_L_gk_witness` | Salt/MR/M4RowSpineLinear.lean:1193 |
-| 5 | `Salt.MR.DoorCapBasePerBlock_L_gk` | 22 | 1 | `Salt.MR.doorCapBasePerBlock_L_gk_witness` | Salt/MR/M4CapWireLinear.lean:836 |
-| 6 | `Salt.MR.S16BandLaneCBoundedLH_winU` | 22 | 0 | `Salt.MR.winUAwin_spec`, `Salt.MR.s16_bandLaneWinLH_holdsU` | Salt/MR/S16UniformLH.lean:142 |
-| 7 | `Salt.MR.DoorFuseFrame` | 21 | 1 | — | Salt/MR/M4Assembly.lean:440 |
-| 8 | `Salt.TwinBar.DirichletSevenEighths` | 21 | 1 | — | Salt/TwinBar/SevenEighthsClaim.lean:37 |
-| 9 | `Salt.HB.N9Regime` | 19 | 0 | — | Salt/HB/CrownTheorem1.lean:442 |
-| 10 | `Salt.MR.S16BandLaneCBoundedL_winU` | 19 | 0 | `Salt.MR.s16_bandLaneWinL_holdsU` | Salt/MR/S16ComposeV4.lean:84 |
-| 11 | `Salt.MR.DoorFuseFrame_L_gk` | 18 | 1 | `Salt.MR.doorFuseFrame_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:284 |
-| 12 | `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` | 17 | 5 | `Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride`, `Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride_g` +4 | Salt/Entropy/Chowla/StridePair.lean:359 |
-| 13 | `Salt.MR.A2Frame3` | 15 | 3 | — | Salt/MR/CapFreeArm3.lean:1416 |
-| 14 | `Salt.MR.DoorRowEndBase_L_gk` | 13 | 0 | `Salt.MR.doorRowEndBase_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:4443 |
-| 15 | `Salt.MR.S15CrossingBound_L_gk` | 13 | 0 | — | Salt/MR/S16FlatTerminalLinear.lean:1067 |
-| 16 | `Salt.Entropy.Chowla.MRTUniformity` | 12 | 0 | `Salt.MR.mrtUniformity_one` | Salt/Entropy/Chowla/MRTDoor.lean:53 |
-| 17 | `Salt.MR.DoorRowZeroBase` | 12 | 3 | `Salt.MR.doorRowZeroBase_witness` | Salt/MR/M4RowsChiZero.lean:698 |
-| 18 | `Salt.MR.CaseASocket2` | 11 | 1 | — | Salt/MR/USetGradedPrice.lean:122 |
-| 19 | `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk` | 11 | 1 | — | Salt/MR/M4RowLinear.lean:805 |
-| 20 | `Salt.MR.S16BandLaneCBoundedL_win` | 10 | 1 | `Salt.MR.capWinAwin_spec`, `Salt.MR.s16_bandLaneWinL_holds_uniform` +1 | Salt/MR/S16Uniform.lean:1182 |
-| 21 | `Salt.RH.GRHDirichlet` | 10 | 0 | — | Salt/RH/Targets.lean:39 |
-| 22 | `Salt.HB.N7Exit` | 9 | 0 | — | Salt/HB/CrownTheorem1.lean:512 |
-| 23 | `Salt.MR.A2Frame` | 9 | 1 | — | Salt/MR/ThmA2.lean:710 |
-| 24 | `Salt.MR.DoorRowCarriedT0` | 9 | 0 | `Salt.MR.doorRowCarriedT0_witness` | Salt/MR/M4T0Discharge.lean:517 |
-| 25 | `Salt.HB.IsAdditiveOn` | 8 | 0 | `Salt.MR.isAdditiveOn_witness` | Salt/HB/CrownAssembly.lean:175 |
-| 26 | `Salt.MR.DoorFuseFrame_L` | 8 | 0 | `Salt.MR.doorFuseFrame_L_pow`, `Salt.MR.doorFuseFrame_L_witness` | Salt/MR/M4RowLinear.lean:172 |
-| 27 | `Salt.MR.M4DoorGates_L` | 8 | 0 | `Salt.MR.m4DoorGates_L_of_arm`, `Salt.MR.m4DoorGates_L_witness` | Salt/MR/M4LadderLinear.lean:1792 |
-| 28 | `Salt.MR.PocketSocket` | 8 | 2 | — | Salt/MR/CapFreeArm.lean:195 |
-| 29 | `Salt.MR.DoorFuseFrame_pool'_L_gk` | 7 | 7 | `Salt.MR.doorFuseFrame_pool'_L_gk_witness`, `Salt.MR.doorFuseFrame_pool'_of_gates_decay_L_gk_at` | Salt/MR/M4RowSpineLinear.lean:910 |
-| 30 | `Salt.MR.DoorRowZeroBase_L` | 7 | 0 | `Salt.MR.doorRowZeroBase_L_witness` | Salt/MR/M4RowLinear.lean:357 |
-| 31 | `Salt.MR.M4SievedDoorSq_L_gk` | 7 | 8 | `Salt.MR.m4_sievedDoorSq_trivial_L_gk`, `Salt.MR.m4_sievedDoorSq_trivial_L_gk_witness` | Salt/MR/M4LadderLinear.lean:1814 |
-| 32 | `Salt.MR.TwistedWindowPriceGated` | 7 | 0 | `Salt.MR.twisted_window_price_gated_holds` | Salt/MR/TwistedEdge.lean:1070 |
-| 33 | `Salt.Entropy.Chowla.MRTUniformityXiL2H` | 6 | 12 | `Salt.MR.mrtUniformityXiL2H_holds_flat`, `Salt.MR.mrtUniformityXiL2H_holds_flat_g` | Salt/Entropy/Chowla/ShiftFork.lean:545 |
-| 34 | `Salt.MR.DoorCapErrWS` | 6 | 2 | — | Salt/MR/RamErrWS.lean:424 |
-| 35 | `Salt.MR.DoorRowCarriedT0_L` | 6 | 0 | `Salt.MR.doorRowCarriedT0_L_witness` | Salt/MR/M4RowLinear.lean:7166 |
-| 36 | `Salt.MR.S15CrossingBound_LH_gk` | 6 | 0 | — | Salt/MR/S16FlatTerminalLinearLH.lean:110 |
-| 37 | `Salt.MR.TLBlockGates` | 6 | 0 | `Salt.MR.tlBlockGates_witness` | Salt/MR/USetBalance.lean:258 |
-| 38 | `Salt.Entropy.Chowla.MRTUniformityXiL2Set` | 5 | 4 | — | Salt/Entropy/Chowla/StridePair.lean:335 |
-| 39 | `Salt.MR.DoorCapBase` | 5 | 1 | — | Salt/MR/M4CapWire.lean:179 |
-| 40 | `Salt.MR.DoorRowCarriedT0_L_gk` | 5 | 0 | `Salt.MR.doorRowCarriedT0_L_gk_witness` | Salt/MR/M4RowLinear.lean:7419 |
-| 41 | `Salt.MR.DoorRowCarried_L_gk` | 5 | 1 | `Salt.MR.doorRowCarried_L_gk_witness` | Salt/MR/M4RowLinear.lean:4349 |
-| 42 | `Salt.MR.DoorRowEndBase` | 5 | 2 | — | Salt/MR/M4RowsChiEnd.lean:692 |
-| 43 | `Salt.MR.DoorRowEndBase_L` | 5 | 0 | `Salt.MR.doorRowEndBase_L_witness` | Salt/MR/M4RowLinear.lean:310 |
-| 44 | `Salt.MR.Lemma4Comparison` | 5 | 0 | — | Salt/MR/Sec9Glue.lean:357 |
-| 45 | `Salt.MR.M4SievedDoorSqH_L_gk` | 5 | 1 | — | Salt/MR/S16FlatTerminalLinearH.lean:419 |
-| 46 | `Salt.MR.S16BandLaneCBoundedLH_win` | 5 | 0 | `Salt.MR.winLHAwin_spec`, `Salt.MR.s16_bandLaneWinLH_holds` | Salt/MR/S16UniformLH.lean:124 |
-| 47 | `Salt.TwinBar.AffFullRangeAt` | 5 | 2 | `Salt.MR.ladder_affFullRange_g12b`, `Salt.MR.affFullRangeAt_witness` +1 | Salt/TwinBar/TwinParityAtomClasses.lean:494 |
-| 48 | `Salt.Entropy.Chowla.logChowlaFailsAff` | 4 | 0 | — | Salt/Entropy/Chowla/AffineFork.lean:69 |
-| 49 | `Salt.MR.DoorCapBasePerBlock_gk` | 4 | 1 | `Salt.MR.doorCapBasePerBlock_gk_witness` | Salt/MR/M4CapWire.lean:1312 |
-| 50 | `Salt.MR.DoorFuseFrame_pool` | 4 | 0 | — | Salt/MR/M4AssemblyPool.lean:175 |
-| 51 | `Salt.MR.M4ChiDyadicRowMeanSq` | 4 | 3 | `Salt.MR.m4ChiDyadicRowMeanSq_four` | Salt/MR/M4Maximal.lean:1091 |
-| 52 | `Salt.MR.M4ChiFreeRowMeanSq` | 4 | 0 | `Salt.MR.m4ChiFreeRowMeanSq_four` | Salt/MR/M4CoprimeSupply.lean:246 |
-| 53 | `Salt.MR.M4CoprimeBlockMeanSq_L_gk` | 4 | 0 | — | Salt/MR/M4WaveLinear.lean:410 |
-| 54 | `Salt.MR.M4RowMeanSq` | 4 | 0 | `Salt.MR.m4RowMeanSq_four` | Salt/MR/M4Join.lean:337 |
-| 55 | `Salt.MR.S13CapGate` | 4 | 0 | — | Salt/MR/S13FramesB.lean:248 |
-| 56 | `EHall` | 3 | 0 | — | Salt/Twelve/Params.lean:33 |
-| 57 | `Salt.Entropy.Chowla.logChowla2Fails` | 3 | 0 | `Salt.MR.logChowla2Fails_witness` | Salt/Entropy/Chowla/ChowlaFailure.lean:59 |
-| 58 | `Salt.HB.FulcrumQualityPoly` | 3 | 0 | — | Salt/HB/CrownTheorem1.lean:6327 |
-| 59 | `Salt.HB.Lemma5Eval` | 3 | 0 | — | Salt/HB/CrownAssembly.lean:1191 |
-| 60 | `Salt.MR.CofactorBulkL` | 3 | 0 | — | Salt/MR/CofactorBulk.lean:263 |
-| 61 | `Salt.MR.DoorCapErrWS_gk` | 3 | 2 | — | Salt/MR/RamErrWS.lean:733 |
-| 62 | `Salt.MR.DoorFuseFrame_pool'_L` | 3 | 6 | `Salt.MR.doorFuseFrame_pool'_L_witness`, `Salt.MR.doorFuseFrame_pool'_of_gates_decay_L_at` | Salt/MR/M4RowSpineLinear.lean:774 |
-| 63 | `Salt.MR.DoorRowCarried` | 3 | 1 | `Salt.MR.doorRowCarried_witness` | Salt/MR/M4DoorClose.lean:147 |
-| 64 | `Salt.MR.HalaszIntegersChi` | 3 | 0 | — | Salt/MR/USetChiTS.lean:124 |
-| 65 | `Salt.MR.M4ChiBlockMeanSq` | 3 | 3 | — | Salt/MR/M4WaveClosed.lean:428 |
-| 66 | `Salt.MR.M4ChiRowMeanSq` | 3 | 0 | `Salt.MR.m4ChiRowMeanSq_four` | Salt/MR/M4WaveClosed.lean:778 |
-| 67 | `Salt.MR.M4RowDatumAt` | 3 | 2 | `Salt.MR.m4RowDatumAt_four` | Salt/MR/M4BaseNarrow.lean:126 |
-| 68 | `Salt.MR.M4RowMeanSqLam` | 3 | 0 | — | Salt/MR/MRTPortRowLam.lean:49 |
-| 69 | `Salt.MR.PocketSocket3Gen` | 3 | 1 | — | Salt/MR/CofactorSupplier.lean:512 |
-| 70 | `Salt.MR.S13CapGatePerBlock_L_gk` | 3 | 0 | `Salt.MR.capw_gate_L_gk` | Salt/MR/S13CapGateLinear.lean:92 |
-| 71 | `Salt.MR.TLBlockGatesLoc` | 3 | 0 | `Salt.MR.tlBlockGatesLoc_witness` | Salt/MR/USetGradedBalance.lean:335 |
-| 72 | `Salt.TwinBar.LiouvilleTwinDispLog` | 3 | 0 | — | Salt/TwinBar/TwinParitySieveLog.lean:142 |
-| 73 | `Salt.TwinBar.SiegelSequence` | 3 | 0 | — | Salt/TwinBar/SiegelCorr.lean:54 |
-| 74 | `GEH_min` | 2 | 1 | `Salt.MR.GEH_min_zero` | Salt/Maynard/GehDoor.lean:160 |
-| 75 | `Salt.Entropy.Chowla.MRTUniformityXiH` | 2 | 1 | — | Salt/Entropy/Chowla/ShiftFork.lean:303 |
-| 76 | `Salt.Entropy.Chowla.MRTUniformityXiL2Aff` | 2 | 0 | — | Salt/Entropy/Chowla/StrideFork.lean:578 |
-| 77 | `Salt.Fulcrum.FulcrumQualityMin` | 2 | 2 | — | Salt/Fulcrum/Basic.lean:61 |
-| 78 | `Salt.MR.DoorCapBasePerBlock` | 2 | 1 | `Salt.MR.doorCapBasePerBlock_witness` | Salt/MR/M4CapWire.lean:612 |
-| 79 | `Salt.MR.DoorFuseFrame_pool'` | 2 | 7 | `Salt.MR.doorFuseFrame_pool'_of_gates_decay_at` | Salt/MR/M4AssemblyPrime.lean:75 |
-| 80 | `Salt.MR.DoorFuseFrame_pool_L` | 2 | 0 | — | Salt/MR/M4RowAssemblyLinear.lean:3167 |
-| 81 | `Salt.MR.DoorRowCarriedJoin_L_gk` | 2 | 1 | `Salt.MR.doorRowCarriedJoin_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:2581 |
-| 82 | `Salt.MR.DoorRowCarriedPool_L_gk` | 2 | 1 | `Salt.MR.doorRowCarriedPool_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:2060 |
-| 83 | `Salt.MR.DoorRowCarried_L` | 2 | 1 | `Salt.MR.doorRowCarried_L_witness` | Salt/MR/M4RowLinear.lean:3896 |
-| 84 | `Salt.MR.FlatCapstoneFormHG_g12b_band` | 2 | 1 | `Salt.MR.flatCapstoneFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:177 |
-| 85 | `Salt.MR.FlatConditionalForm` | 2 | 1 | `Salt.MR.flatConditionalForm_witness` | Salt/MR/DoorReceipt.lean:517 |
-| 86 | `Salt.MR.FlatConditionalFormEpsW` | 2 | 1 | `Salt.MR.flatConditionalFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4609 |
-| 87 | `Salt.MR.FlatConditionalFormHG_g12b_band` | 2 | 1 | `Salt.MR.flatConditionalFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:285 |
-| 88 | `Salt.MR.FlatKswinForm` | 2 | 2 | `Salt.MR.flatKswinForm_witness` | Salt/MR/DoorReceipt.lean:661 |
-| 89 | `Salt.MR.FlatKswinFormEpsW` | 2 | 2 | `Salt.MR.flatKswinFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4634 |
-| 90 | `Salt.MR.FlatKswinFormHG_g12b_band` | 2 | 1 | `Salt.MR.flatKswinFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:315 |
-| 91 | `Salt.MR.FlatRoadExitFormH` | 2 | 2 | `Salt.MR.flatRoadExitFormH_witness` | Salt/MR/StridePairReceipt.lean:943 |
-| 92 | `Salt.MR.FlatRoadExitFormHG_g12b_band` | 2 | 1 | `Salt.MR.flatRoadExitFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:133 |
-| 93 | `Salt.MR.M4ChiFreeRowMeanSqN` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSqN_four` | Salt/MR/M4BaseNarrow.lean:860 |
-| 94 | `Salt.MR.M4ChiFreeRowMeanSq_L` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSq_L_four` | Salt/MR/M4RowLinear.lean:3364 |
-| 95 | `Salt.MR.M4ChiFreeRowMeanSq_L_gk` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSq_L_gk_four` | Salt/MR/M4RowLinear.lean:3503 |
-| 96 | `Salt.MR.M4ChiMaximalStep` | 2 | 0 | — | Salt/MR/M4WaveClosed.lean:843 |
-| 97 | `Salt.MR.M4ChiSummedBlockMeanSqNH_L_gk` | 2 | 3 | — | Salt/MR/S16FlatTerminalLinearH.lean:382 |
-| 98 | `Salt.MR.M4CoprimeBlockMeanSq_L` | 2 | 0 | — | Salt/MR/M4WaveLinear.lean:330 |
-| 99 | `Salt.MR.M4DoorL2HeadDemand` | 2 | 0 | `Salt.MR.m4DoorL2HeadDemand_witness` | Salt/MR/M4DoorL2.lean:427 |
-| 100 | `Salt.MR.MRTBandCount` | 2 | 0 | `Salt.MR.a3v_bandCount`, `Salt.MR.mrtBandCount_witness` | Salt/MR/MRTPropA3.lean:69 |
-| 101 | `Salt.MR.MRTDoorAllGrades` | 2 | 0 | — | Salt/MR/DoorReceipt.lean:1053 |
-| 102 | `Salt.MR.MRTLargeRangeEquidistributionFixed` | 2 | 0 | — | Salt/MR/MRTPropA3.lean:4672 |
-| 103 | `Salt.MR.MRTThmA1` | 2 | 1 | — | Salt/MR/MRTThmA1.lean:120 |
-| 104 | `Salt.MR.PocketSocket3` | 2 | 1 | — | Salt/MR/CapFreeArm3.lean:143 |
-| 105 | `Salt.Parity.TwinSufficient` | 2 | 0 | — | Salt/Parity/Z.lean:77 |
-| 106 | `Salt.Twelve.PiAsymp` | 2 | 0 | `Salt.MR.piAsymp_witness` | Salt/Twelve/WindowPNTDischarge.lean:40 |
-| 107 | `Salt.TwinBar.InfinitelyManySiegelZeros` | 2 | 1 | — | Salt/TwinBar/SiegelTwin.lean:85 |
-| 108 | `Salt.TwinBar.TwinB_min` | 2 | 0 | — | Salt/TwinBar/TwinDoor.lean:195 |
-| 109 | `HasLevel` | 1 | 7 | `Salt.MR.hasLevel_witness` | Salt/Maynard/Level.lean:28 |
-| 110 | `Salt.Chen.TripleP` | 1 | 0 | `Salt.MR.tripleP_witness` | Salt/Chen/WeightTrivia.lean:281 |
-| 111 | `Salt.Entropy.Chowla.MRTUniformityXiAff` | 1 | 0 | — | Salt/Entropy/Chowla/StrideFork.lean:570 |
-| 112 | `Salt.Entropy.Chowla.logChowlaFails` | 1 | 0 | `Salt.MR.logChowlaFails_one_witness` | Salt/Entropy/Chowla/ShiftFork.lean:62 |
-| 113 | `Salt.Fulcrum.SiegelModulusUnbounded` | 1 | 0 | — | Salt/Fulcrum/Basic.lean:73 |
-| 114 | `Salt.HB.NoSiegelZerosPoly` | 1 | 2 | — | Salt/HB/CrownTheorem1.lean:6337 |
-| 115 | `Salt.LS.Spaced` | 1 | 0 | `Salt.MR.spaced_witness` | Salt/LS/Spacing.lean:35 |
-| 116 | `Salt.MR.BigXiArc` | 1 | 3 | — | Salt/MR/BigXiArc.lean:169 |
-| 117 | `Salt.MR.DoorCapBasePerBlock_L` | 1 | 1 | `Salt.MR.doorCapBasePerBlock_L_witness` | Salt/MR/M4CapWireLinear.lean:350 |
-| 118 | `Salt.MR.DoorCapBase_L` | 1 | 0 | — | Salt/MR/M4CapWireLinear.lean:93 |
-| 119 | `Salt.MR.DoorCapBase_L_gk` | 1 | 0 | — | Salt/MR/M4CapWireLinear.lean:599 |
-| 120 | `Salt.MR.FlatCapstoneForm` | 1 | 1 | `Salt.MR.flatCapstoneForm_witness` | Salt/MR/DoorReceipt.lean:318 |
-| 121 | `Salt.MR.FlatCapstoneFormEps` | 1 | 1 | `Salt.MR.flatCapstoneFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:245 |
-| 122 | `Salt.MR.FlatCapstoneFormEpsW` | 1 | 1 | `Salt.MR.flatCapstoneFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4515 |
-| 123 | `Salt.MR.FlatCapstoneFormEpsW_band` | 1 | 1 | `Salt.MR.flatCapstoneFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:286 |
-| 124 | `Salt.MR.FlatCapstoneFormH` | 1 | 2 | `Salt.MR.flatCapstoneFormH_witness` | Salt/MR/StridePairReceipt.lean:983 |
-| 125 | `Salt.MR.FlatCapstoneFormHG` | 1 | 1 | `Salt.MR.flatCapstoneFormHG_witness` | Salt/MR/StridePairReceiptG.lean:169 |
-| 126 | `Salt.MR.FlatCapstoneFormHG_Z` | 1 | 1 | `Salt.MR.flatCapstoneFormHG_Z_witness` | Salt/MR/StrideDoorAllGrades.lean:155 |
-| 127 | `Salt.MR.FlatCapstoneFormHG_g12b` | 1 | 2 | `Salt.MR.flatCapstoneFormHG_g12b_witness` | Salt/MR/StridePairReceiptG12b.lean:117 |
-| 128 | `Salt.MR.FlatCapstoneFormU` | 1 | 1 | `Salt.MR.flatCapstoneFormU_witness` | Salt/MR/FlatDoorUniform.lean:409 |
-| 129 | `Salt.MR.FlatConditionalFormEps` | 1 | 1 | `Salt.MR.flatConditionalFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:338 |
-| 130 | `Salt.MR.FlatConditionalFormEpsW_band` | 1 | 1 | `Salt.MR.flatConditionalFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:391 |
-| 131 | `Salt.MR.FlatConditionalFormH` | 1 | 1 | `Salt.MR.flatConditionalFormH_witness` | Salt/MR/StridePairReceipt.lean:1083 |
-| 132 | `Salt.MR.FlatConditionalFormHG` | 1 | 1 | `Salt.MR.flatConditionalFormHG_witness` | Salt/MR/StridePairReceiptG.lean:270 |
-| 133 | `Salt.MR.FlatConditionalFormHG_Z` | 1 | 1 | `Salt.MR.flatConditionalFormHG_Z_witness` | Salt/MR/StrideDoorAllGrades.lean:261 |
-| 134 | `Salt.MR.FlatConditionalFormHG_g12b` | 1 | 2 | `Salt.MR.flatConditionalFormHG_g12b_witness` | Salt/MR/StridePairReceiptG12b.lean:218 |
-| 135 | `Salt.MR.FlatConditionalFormU` | 1 | 1 | `Salt.MR.flatConditionalFormU_witness` | Salt/MR/FlatDoorUniform.lean:507 |
-| 136 | `Salt.MR.FlatDoorL2Form` | 1 | 1 | `Salt.MR.flatDoorL2Form_witness` | Salt/MR/DoorReceipt.lean:175 |
-| 137 | `Salt.MR.FlatDoorL2FormEps` | 1 | 1 | `Salt.MR.flatDoorL2FormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:188 |
-| 138 | `Salt.MR.FlatDoorL2FormEpsW` | 1 | 1 | `Salt.MR.flatDoorL2FormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4454 |
-| 139 | `Salt.MR.FlatDoorL2FormEpsW_band` | 1 | 1 | `Salt.MR.flatDoorL2FormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:211 |
-| 140 | `Salt.MR.FlatDoorL2FormU` | 1 | 1 | `Salt.MR.flatDoorL2FormU_witness` | Salt/MR/FlatDoorUniform.lean:346 |
-| 141 | `Salt.MR.FlatDoorPayload` | 1 | 0 | `Salt.MR.flatDoorPayload_witness` | Salt/MR/FlatDoorEpsFamily.lean:299 |
-| 142 | `Salt.MR.FlatKswinFormEps` | 1 | 1 | `Salt.MR.flatKswinFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:362 |
-| 143 | `Salt.MR.FlatKswinFormEpsW_band` | 1 | 1 | `Salt.MR.flatKswinFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:421 |
-| 144 | `Salt.MR.FlatKswinFormH` | 1 | 1 | — | Salt/MR/StridePairReceipt.lean:1112 |
-| 145 | `Salt.MR.FlatKswinFormHG` | 1 | 1 | — | Salt/MR/StridePairReceiptG.lean:296 |
-| 146 | `Salt.MR.FlatKswinFormHG_Z` | 1 | 1 | — | Salt/MR/StrideDoorAllGrades.lean:293 |
-| 147 | `Salt.MR.FlatKswinFormHG_g12b` | 1 | 2 | — | Salt/MR/StridePairReceiptG12b.lean:244 |
-| 148 | `Salt.MR.FlatKswinFormU` | 1 | 1 | `Salt.MR.flatKswinFormU_witness` | Salt/MR/FlatDoorUniform.lean:537 |
-| 149 | `Salt.MR.FlatRoadExitFormHG` | 1 | 2 | `Salt.MR.flatRoadExitFormHG_witness` | Salt/MR/StridePairReceiptG.lean:127 |
-| 150 | `Salt.MR.FlatRoadExitFormHG_Z` | 1 | 1 | `Salt.MR.flatRoadExitFormHG_Z_witness` | Salt/MR/StrideDoorAllGrades.lean:112 |
-| 151 | `Salt.MR.FlatRoadExitFormHG_g12b` | 1 | 2 | `Salt.MR.flatRoadExitFormHG_g12b_witness` | Salt/MR/StridePairReceiptG12b.lean:77 |
-| 152 | `Salt.MR.FlatRoadForm` | 1 | 1 | `Salt.MR.flatRoadForm_witness` | Salt/MR/DoorReceipt.lean:239 |
-| 153 | `Salt.MR.FlatRoadFormEps` | 1 | 1 | `Salt.MR.flatRoadFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:211 |
-| 154 | `Salt.MR.FlatRoadFormEpsW` | 1 | 1 | `Salt.MR.flatRoadFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4479 |
-| 155 | `Salt.MR.FlatRoadFormEpsW_band` | 1 | 1 | `Salt.MR.flatRoadFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:242 |
-| 156 | `Salt.MR.FlatRoadFormU` | 1 | 1 | `Salt.MR.flatRoadFormU_witness` | Salt/MR/FlatDoorUniform.lean:372 |
-| 157 | `Salt.MR.FlatSocketForm` | 1 | 1 | `Salt.MR.flatSocketForm_witness` | Salt/MR/DoorReceipt.lean:120 |
-| 158 | `Salt.MR.FlatSocketFormEps` | 1 | 1 | `Salt.MR.flatSocketFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:159 |
-| 159 | `Salt.MR.FlatSocketFormEpsW` | 1 | 1 | `Salt.MR.flatSocketFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4424 |
-| 160 | `Salt.MR.FlatSocketFormEpsW_band` | 1 | 1 | `Salt.MR.flatSocketFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:172 |
-| 161 | `Salt.MR.FlatSocketFormU` | 1 | 1 | `Salt.MR.flatSocketFormU_witness` | Salt/MR/FlatDoorUniform.lean:315 |
-| 162 | `Salt.MR.L2KernelUniform` | 1 | 0 | — | Salt/MR/MVCore.lean:123 |
-| 163 | `Salt.MR.M4BlockMeanSqBlk2` | 1 | 1 | — | Salt/MR/M4SecondRoad.lean:383 |
-| 164 | `Salt.MR.M4BlockMeanSqBlk2H_L_gk` | 1 | 1 | — | Salt/MR/S16FlatTerminalLinearH.lean:393 |
-| 165 | `Salt.MR.M4ChiSummedBlockMeanSqN_L` | 1 | 2 | — | Salt/MR/M4RowLinear.lean:5955 |
-| 166 | `Salt.MR.M4ChiSummedBlockMeanSqN_L_gk` | 1 | 2 | — | Salt/MR/M4RowLinear.lean:6096 |
-| 167 | `Salt.MR.M4ChiSummedFreeShiftBlockH_L_gk` | 1 | 1 | — | Salt/MR/S16FlatTerminalLinearH.lean:368 |
-| 168 | `Salt.MR.M4CoprimeBlockMeanSqN_L` | 1 | 2 | — | Salt/MR/M4WaveLinear.lean:365 |
-| 169 | `Salt.MR.M4SievedDoorSqBlk2` | 1 | 1 | — | Salt/MR/M4SecondRoad.lean:324 |
-| 170 | `Salt.MR.M4SievedDoorSqBlk2H_L_gk` | 1 | 1 | — | Salt/MR/S16FlatTerminalLinearH.lean:405 |
-| 171 | `Salt.MR.MRTLemmaA4iiFixed34T` | 1 | 1 | — | Salt/MR/A4FThreshold.lean:62 |
-| 172 | `Salt.MR.MRTParsevalConstantMatch` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:3982 |
-| 173 | `Salt.MR.MRTParsevalConstantMatch_34` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:4495 |
-| 174 | `Salt.MR.MRTThmA1GJ` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:3890 |
-| 175 | `Salt.MR.MRTThmA1GJ_34` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:4475 |
-| 176 | `Salt.MR.MinorArcBound` | 1 | 1 | — | Salt/MR/BigXiArc.lean:179 |
-| 177 | `Salt.MR.S13BandGate'_L_gk` | 1 | 3 | — | Salt/MR/S16FlatTerminalLinear.lean:850 |
-| 178 | `Salt.MR.S15CrossingBound_gk` | 1 | 0 | — | Salt/MR/S15Compose.lean:1956 |
-| 179 | `Salt.MR.S16CofactorSupply_gk` | 1 | 0 | — | Salt/MR/S16Budget.lean:574 |
-| 180 | `Salt.MR.V7RatedFormHG_g12b_band` | 1 | 2 | `Salt.MR.v7RatedFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:351 |
-| 181 | `Salt.Parity.Z` | 1 | 2 | — | Salt/Parity/Z.lean:105 |
-| 182 | `Salt.RH.SmallNonMember` | 1 | 0 | — | Salt/RH/Targets.lean:104 |
-| 183 | `Salt.Twelve.WinFrontierM` | 1 | 1 | — | Salt/Twelve/GapsFinal.lean:262 |
-| 184 | `Salt.TwinBar.Admissible` | 1 | 0 | `Salt.MR.twinBarAdmissible_witness` | Salt/TwinBar/Constrained.lean:179 |
-| 185 | `Salt.TwinBar.DirichletRealZeroGap` | 1 | 0 | — | Salt/TwinBar/RealZeroGapClaim.lean:51 |
-| 186 | `Salt.TwinBar.SieveAgreeCorr` | 1 | 0 | — | Salt/TwinBar/WallCorr.lean:87 |
-| 187 | `Salt.TwinBar.TwinTypeII` | 1 | 0 | — | Salt/TwinBar/TwinDoor.lean:189 |
-| 188 | `Salt.Vmvt.PairEqFracBound` | 1 | 0 | — | Salt/Vmvt/Holder.lean:199 |
+| 1 | `Salt.SW.NoSiegelZerosAt` | 132 | 2 (1 ∃) | — | Salt/SW/StandoffGate.lean:88 |
+| 2 | `Salt.MR.CofactorSocket` | 47 | 19 (3 ∃) | `Salt.MR.cofactorSocket_trivial`, `Salt.MR.capw_socket` | Salt/MR/CapFreeArm3.lean:258 |
+| 3 | `Salt.MR.DoorRowZeroBase_L_gk` | 35 | 0 | `Salt.MR.doorRowZeroBase_L_gk_witness` | Salt/MR/M4RowSpineLinear.lean:1170 |
+| 4 | `Salt.MR.DoorCapBasePerBlock_L_gk` | 26 | 2 (1 ∃) | `Salt.MR.doorCapBasePerBlock_L_gk_witness` | Salt/MR/M4CapWireLinear.lean:811 |
+| 5 | `Salt.MR.DoorFuseFrame` | 21 | 1 | — | Salt/MR/M4Assembly.lean:440 |
+| 6 | `Salt.TwinBar.DirichletSevenEighths` | 21 | 1 | — | Salt/TwinBar/SevenEighthsClaim.lean:37 |
+| 7 | `Salt.HB.N9Regime` | 19 | 0 | — | Salt/HB/CrownTheorem1.lean:442 |
+| 8 | `Salt.MR.DoorFuseFrame_L_gk` | 18 | 1 | `Salt.MR.doorFuseFrame_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:283 |
+| 9 | `Salt.MR.A2Frame3` | 15 | 3 | `Salt.MR.a2Frame3_w474_witness` | Salt/MR/CapFreeArm3.lean:1416 |
+| 10 | `Salt.MR.DoorRowEndBase_L_gk` | 13 | 0 | `Salt.MR.doorRowEndBase_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:4248 |
+| 11 | `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk` | 13 | 2 (1 ∃) | `Salt.MR.doorCapErrWS_L_gk_w474_freeSlot_witness` | Salt/MR/M4RowLinear.lean:803 |
+| 12 | `Salt.MR.S15CrossingBound_L_gk` | 13 | 10 (10 ∃) | — | Salt/MR/S16FlatTerminalLinear.lean:1067 |
+| 13 | `Salt.MR.DoorRowZeroBase` | 12 | 3 | `Salt.MR.doorRowZeroBase_witness` | Salt/MR/M4RowsChiZero.lean:698 |
+| 14 | `Salt.Entropy.Chowla.MRTUniformity` | 11 | 0 | `Salt.MR.mrtUniformity_one` | Salt/Entropy/Chowla/MRTDoor.lean:53 |
+| 15 | `Salt.RH.GRHDirichlet` | 10 | 0 | — | Salt/RH/Targets.lean:39 |
+| 16 | `Salt.HB.N7Exit` | 9 | 0 | — | Salt/HB/CrownTheorem1.lean:512 |
+| 17 | `Salt.MR.A2Frame` | 9 | 1 | — | Salt/MR/ThmA2.lean:708 |
+| 18 | `Salt.MR.DoorRowCarriedT0` | 9 | 0 | `Salt.MR.doorRowCarriedT0_witness` | Salt/MR/M4T0Discharge.lean:517 |
+| 19 | `Salt.HB.IsAdditiveOn` | 8 | 0 | `Salt.MR.isAdditiveOn_witness` | Salt/HB/CrownAssembly.lean:175 |
+| 20 | `Salt.MR.DoorFuseFrame_L` | 8 | 0 | `Salt.MR.doorFuseFrame_L_witness`, `Salt.MR.doorFuseFrame_L_pow` | Salt/MR/M4RowLinear.lean:171 |
+| 21 | `Salt.MR.M4DoorGates_L` | 8 | 0 | `Salt.MR.m4DoorGates_L_witness`, `Salt.MR.m4DoorGates_L_of_arm` | Salt/MR/M4LadderLinear.lean:1643 |
+| 22 | `Salt.MR.PocketSocket` | 8 | 2 (1 ∃) | `Salt.MR.pocketSocket_witness` | Salt/MR/CapFreeArm.lean:195 |
+| 23 | `Salt.MR.DoorFuseFrame_pool'_L_gk` | 7 | 7 | `Salt.MR.doorFuseFrame_pool'_L_gk_witness`, `Salt.MR.doorFuseFrame_pool'_of_gates_decay_L_gk_at` | Salt/MR/M4RowSpineLinear.lean:887 |
+| 24 | `Salt.MR.DoorRowZeroBase_L` | 7 | 0 | `Salt.MR.doorRowZeroBase_L_witness` | Salt/MR/M4RowLinear.lean:355 |
+| 25 | `Salt.MR.M4SievedDoorSq_L_gk` | 7 | 8 | `Salt.MR.m4_sievedDoorSq_trivial_L_gk_witness`, `Salt.MR.m4_sievedDoorSq_trivial_L_gk` | Salt/MR/M4LadderLinear.lean:1665 |
+| 26 | `Salt.MR.S15CrossingBound_LH_gk` | 7 | 6 (6 ∃) | — | Salt/MR/S16FlatTerminalLinearLH.lean:110 |
+| 27 | `Salt.MR.DoorCapErrWS` | 6 | 6 (4 ∃) | `Salt.MR.doorCapErrWS_w474_freeSlot_witness` | Salt/MR/RamErrWS.lean:424 |
+| 28 | `Salt.MR.DoorRowCarriedT0_L` | 6 | 0 | `Salt.MR.doorRowCarriedT0_L_witness` | Salt/MR/M4RowLinear.lean:6997 |
+| 29 | `Salt.MR.TLBlockGates` | 6 | 0 | `Salt.MR.tlBlockGates_witness` | Salt/MR/USetBalance.lean:258 |
+| 30 | `Salt.Entropy.Chowla.MRTUniformityXiL2Set` | 5 | 15 (13 ∃) | `Salt.MR.mrtUniformityXiL2Set_witness` | Salt/Entropy/Chowla/StridePair.lean:335 |
+| 31 | `Salt.MR.DoorCapBase` | 5 | 3 (2 ∃) | — | Salt/MR/M4CapWire.lean:173 |
+| 32 | `Salt.MR.DoorRowCarriedT0_L_gk` | 5 | 0 | `Salt.MR.doorRowCarriedT0_L_gk_witness` | Salt/MR/M4RowLinear.lean:7250 |
+| 33 | `Salt.MR.DoorRowCarried_L_gk` | 5 | 1 (1 ∃) | `Salt.MR.doorRowCarried_L_gk_witness` | Salt/MR/M4RowLinear.lean:4319 |
+| 34 | `Salt.MR.DoorRowEndBase` | 5 | 2 | `Salt.MR.doorRowEndBase_witness` | Salt/MR/M4RowsChiEnd.lean:692 |
+| 35 | `Salt.MR.DoorRowEndBase_L` | 5 | 0 | `Salt.MR.doorRowEndBase_L_witness` | Salt/MR/M4RowLinear.lean:309 |
+| 36 | `Salt.MR.Lemma4Comparison` | 5 | 0 | — | Salt/MR/Sec9Glue.lean:357 |
+| 37 | `Salt.MR.M4SievedDoorSqH_L_gk` | 5 | 1 | `Salt.MR.m4SievedDoorSqH_L_gk_trivial_witness` | Salt/MR/S16FlatTerminalLinearH.lean:419 |
+| 38 | `Salt.Entropy.Chowla.logChowlaFailsAff` | 4 | 0 | `Salt.MR.logChowlaFailsAff_witness` | Salt/Entropy/Chowla/AffineFork.lean:69 |
+| 39 | `Salt.MR.DoorCapBasePerBlock_gk` | 4 | 3 (2 ∃) | `Salt.MR.doorCapBasePerBlock_gk_witness` | Salt/MR/M4CapWire.lean:1300 |
+| 40 | `Salt.MR.DoorFuseFrame_pool` | 4 | 0 | `Salt.MR.doorFuseFrame_pool_freeSlot_witness` | Salt/MR/M4AssemblyPool.lean:175 |
+| 41 | `Salt.MR.M4ChiDyadicRowMeanSq` | 4 | 3 (3 ∃) | `Salt.MR.m4ChiDyadicRowMeanSq_four` | Salt/MR/M4Maximal.lean:1091 |
+| 42 | `Salt.MR.M4ChiFreeRowMeanSq` | 4 | 0 | `Salt.MR.m4ChiFreeRowMeanSq_four` | Salt/MR/M4CoprimeSupply.lean:246 |
+| 43 | `Salt.MR.M4CoprimeBlockMeanSq_L_gk` | 4 | 0 | `Salt.MR.m4CoprimeBlockMeanSq_L_gk_trivial_witness` | Salt/MR/M4WaveLinear.lean:410 |
+| 44 | `Salt.MR.M4RowMeanSq` | 4 | 0 | `Salt.MR.m4RowMeanSq_four` | Salt/MR/M4Join.lean:337 |
+| 45 | `Salt.MR.S13CapGate` | 4 | 0 | — | Salt/MR/S13FramesB.lean:248 |
+| 46 | `EHall` | 3 | 0 | — | Salt/Twelve/Params.lean:33 |
+| 47 | `Salt.Entropy.Chowla.logChowla2Fails` | 3 | 0 | `Salt.MR.logChowla2Fails_witness` | Salt/Entropy/Chowla/ChowlaFailure.lean:59 |
+| 48 | `Salt.HB.FulcrumQualityPoly` | 3 | 0 | — | Salt/HB/CrownTheorem1.lean:6307 |
+| 49 | `Salt.HB.Lemma5Eval` | 3 | 0 | — | Salt/HB/CrownAssembly.lean:1191 |
+| 50 | `Salt.MR.CofactorBulkL` | 3 | 0 | — | Salt/MR/CofactorBulk.lean:263 |
+| 51 | `Salt.MR.DoorCapErrWS_gk` | 3 | 6 (4 ∃) | `Salt.MR.doorCapErrWS_gk_w474_freeSlot_witness` | Salt/MR/RamErrWS.lean:733 |
+| 52 | `Salt.MR.DoorFuseFrame_pool'_L` | 3 | 6 | `Salt.MR.doorFuseFrame_pool'_L_witness`, `Salt.MR.doorFuseFrame_pool'_of_gates_decay_L_at` | Salt/MR/M4RowSpineLinear.lean:751 |
+| 53 | `Salt.MR.DoorRowCarried` | 3 | 1 (1 ∃) | `Salt.MR.doorRowCarried_witness` | Salt/MR/M4DoorClose.lean:147 |
+| 54 | `Salt.MR.HalaszIntegersChi` | 3 | 0 | — | Salt/MR/USetChiTS.lean:124 |
+| 55 | `Salt.MR.M4ChiBlockMeanSq` | 3 | 3 | `Salt.MR.m4ChiBlockMeanSq_trivial_witness` | Salt/MR/M4WaveClosed.lean:428 |
+| 56 | `Salt.MR.M4ChiRowMeanSq` | 3 | 0 | `Salt.MR.m4ChiRowMeanSq_four` | Salt/MR/M4WaveClosed.lean:778 |
+| 57 | `Salt.MR.M4RowDatumAt` | 3 | 2 (1 ∃) | `Salt.MR.m4RowDatumAt_four` | Salt/MR/M4BaseNarrow.lean:126 |
+| 58 | `Salt.MR.M4RowMeanSqLam` | 3 | 0 | `Salt.MR.m4RowMeanSqLam_trivial_witness` | Salt/MR/MRTPortRowLam.lean:49 |
+| 59 | `Salt.MR.PocketSocket3Gen` | 3 | 1 | `Salt.MR.pocketSocket3Gen_witness` | Salt/MR/CofactorSupplier.lean:512 |
+| 60 | `Salt.MR.S13CapGatePerBlock_L_gk` | 3 | 9 (9 ∃) | `Salt.MR.s13CapGatePerBlock_L_gk_witness`, `Salt.MR.capw_gate_L_gk` | Salt/MR/S13CapGateLinear.lean:87 |
+| 61 | `Salt.MR.TLBlockGatesLoc` | 3 | 0 | `Salt.MR.tlBlockGatesLoc_witness` | Salt/MR/USetGradedBalance.lean:335 |
+| 62 | `Salt.TwinBar.LiouvilleTwinDispLog` | 3 | 0 | — | Salt/TwinBar/TwinParitySieveLog.lean:142 |
+| 63 | `Salt.TwinBar.SiegelSequence` | 3 | 0 | — | Salt/TwinBar/SiegelCorr.lean:54 |
+| 64 | `GEH_min` | 2 | 1 | `Salt.MR.GEH_min_zero` | Salt/Maynard/GehDoor.lean:160 |
+| 65 | `Salt.Entropy.Chowla.MRTUniformityXiH` | 2 | 1 | — | Salt/Entropy/Chowla/ShiftFork.lean:303 |
+| 66 | `Salt.Entropy.Chowla.MRTUniformityXiL2Aff` | 2 | 0 | `Salt.MR.mrtUniformityXiL2Aff_witness` | Salt/Entropy/Chowla/StrideFork.lean:578 |
+| 67 | `Salt.Fulcrum.FulcrumQualityMin` | 2 | 2 | — | Salt/Fulcrum/Basic.lean:61 |
+| 68 | `Salt.MR.DoorCapBasePerBlock` | 2 | 3 (2 ∃) | `Salt.MR.doorCapBasePerBlock_witness` | Salt/MR/M4CapWire.lean:606 |
+| 69 | `Salt.MR.DoorFuseFrame_pool'` | 2 | 7 | `Salt.MR.doorFuseFrame_pool'_witness`, `Salt.MR.doorFuseFrame_pool'_of_gates_decay_at` | Salt/MR/M4AssemblyPrime.lean:75 |
+| 70 | `Salt.MR.DoorFuseFrame_pool_L` | 2 | 1 | `Salt.MR.doorFuseFrame_pool_L_freeSlot_witness` | Salt/MR/M4RowAssemblyLinear.lean:2971 |
+| 71 | `Salt.MR.DoorRowCarriedJoin_L_gk` | 2 | 0 | `Salt.MR.doorRowCarriedJoin_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:2416 |
+| 72 | `Salt.MR.DoorRowCarriedPool_L_gk` | 2 | 0 | `Salt.MR.doorRowCarriedPool_L_gk_witness` | Salt/MR/M4RowAssemblyLinear.lean:1927 |
+| 73 | `Salt.MR.DoorRowCarried_L` | 2 | 1 (1 ∃) | `Salt.MR.doorRowCarried_L_witness` | Salt/MR/M4RowLinear.lean:3866 |
+| 74 | `Salt.MR.FlatCapstoneFormHG_g12b_band` | 2 | 1 | `Salt.MR.flatCapstoneFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:177 |
+| 75 | `Salt.MR.FlatConditionalForm` | 2 | 1 | `Salt.MR.flatConditionalForm_witness` | Salt/MR/DoorReceipt.lean:517 |
+| 76 | `Salt.MR.FlatConditionalFormEpsW` | 2 | 1 | `Salt.MR.flatConditionalFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4609 |
+| 77 | `Salt.MR.FlatConditionalFormHG_Z` | 2 | 1 | `Salt.MR.flatConditionalFormHG_Z_witness` | Salt/MR/StrideDoorAllGrades.lean:261 |
+| 78 | `Salt.MR.FlatConditionalFormHG_g12b` | 2 | 2 | `Salt.MR.flatConditionalFormHG_g12b_witness` | Salt/MR/StridePairReceiptG12b.lean:218 |
+| 79 | `Salt.MR.FlatConditionalFormHG_g12b_band` | 2 | 1 | `Salt.MR.flatConditionalFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:285 |
+| 80 | `Salt.MR.FlatKswinForm` | 2 | 2 | `Salt.MR.flatKswinForm_witness` | Salt/MR/DoorReceipt.lean:661 |
+| 81 | `Salt.MR.FlatKswinFormEpsW` | 2 | 2 | `Salt.MR.flatKswinFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4634 |
+| 82 | `Salt.MR.FlatKswinFormHG_Z` | 2 | 2 | — | Salt/MR/StrideDoorAllGrades.lean:293 |
+| 83 | `Salt.MR.FlatKswinFormHG_g12b` | 2 | 3 | — | Salt/MR/StridePairReceiptG12b.lean:244 |
+| 84 | `Salt.MR.FlatKswinFormHG_g12b_band` | 2 | 1 | `Salt.MR.flatKswinFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:315 |
+| 85 | `Salt.MR.FlatRoadExitFormH` | 2 | 2 | `Salt.MR.flatRoadExitFormH_witness` | Salt/MR/StridePairReceipt.lean:943 |
+| 86 | `Salt.MR.FlatRoadExitFormHG_g12b_band` | 2 | 1 | `Salt.MR.flatRoadExitFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:133 |
+| 87 | `Salt.MR.M4ChiFreeRowMeanSqN` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSqN_four` | Salt/MR/M4BaseNarrow.lean:860 |
+| 88 | `Salt.MR.M4ChiFreeRowMeanSq_L` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSq_L_four` | Salt/MR/M4RowLinear.lean:3334 |
+| 89 | `Salt.MR.M4ChiFreeRowMeanSq_L_gk` | 2 | 0 | `Salt.MR.m4ChiFreeRowMeanSq_L_gk_four` | Salt/MR/M4RowLinear.lean:3473 |
+| 90 | `Salt.MR.M4ChiMaximalStep` | 2 | 0 | — | Salt/MR/M4WaveClosed.lean:843 |
+| 91 | `Salt.MR.M4ChiSummedBlockMeanSqNH_L_gk` | 2 | 3 | `Salt.MR.m4ChiSummedBlockMeanSqNH_L_gk_trivial_witness`, `Salt.MR.chiSummedNH_b38` | Salt/MR/S16FlatTerminalLinearH.lean:382 |
+| 92 | `Salt.MR.M4CoprimeBlockMeanSq_L` | 2 | 0 | `Salt.MR.m4CoprimeBlockMeanSq_L_trivial_witness` | Salt/MR/M4WaveLinear.lean:330 |
+| 93 | `Salt.MR.M4DoorL2HeadDemand` | 2 | 0 | `Salt.MR.m4DoorL2HeadDemand_witness` | Salt/MR/M4DoorL2.lean:427 |
+| 94 | `Salt.MR.MRTBandCount` | 2 | 0 | `Salt.MR.mrtBandCount_witness`, `Salt.MR.a3v_bandCount` | Salt/MR/MRTPropA3.lean:69 |
+| 95 | `Salt.MR.MRTDoorAllGrades` | 2 | 0 | — | Salt/MR/DoorReceipt.lean:1053 |
+| 96 | `Salt.MR.MRTLargeRangeEquidistributionFixed` | 2 | 0 | — | Salt/MR/MRTPropA3.lean:4539 |
+| 97 | `Salt.MR.MRTThmA1` | 2 | 1 | — | Salt/MR/MRTThmA1.lean:120 |
+| 98 | `Salt.MR.PocketSocket3` | 2 | 1 | `Salt.MR.pocketSocket3_witness` | Salt/MR/CapFreeArm3.lean:143 |
+| 99 | `Salt.Parity.TwinSufficient` | 2 | 0 | — | Salt/Parity/Z.lean:77 |
+| 100 | `Salt.Twelve.PiAsymp` | 2 | 0 | `Salt.MR.piAsymp_witness` | Salt/Twelve/WindowPNTDischarge.lean:40 |
+| 101 | `Salt.TwinBar.InfinitelyManySiegelZeros` | 2 | 1 | — | Salt/TwinBar/SiegelTwin.lean:85 |
+| 102 | `Salt.TwinBar.SieveAgreeCorr` | 2 | 0 | `Salt.MR.sieveAgreeCorr_pair_freeSlot_witness` | Salt/TwinBar/WallCorr.lean:87 |
+| 103 | `Salt.TwinBar.TwinB_min` | 2 | 0 | — | Salt/TwinBar/TwinDoor.lean:195 |
+| 104 | `Salt.Chen.TripleP` | 1 | 0 | `Salt.MR.tripleP_witness` | Salt/Chen/WeightTrivia.lean:281 |
+| 105 | `Salt.Entropy.Chowla.MRTUniformityXiAff` | 1 | 0 | — | Salt/Entropy/Chowla/StrideFork.lean:570 |
+| 106 | `Salt.Entropy.Chowla.logChowlaFails` | 1 | 0 | `Salt.MR.logChowlaFails_one_witness` | Salt/Entropy/Chowla/ShiftFork.lean:62 |
+| 107 | `Salt.Fulcrum.SiegelModulusUnbounded` | 1 | 0 | `Salt.MR.siegelModulusUnbounded_witness` | Salt/Fulcrum/Basic.lean:73 |
+| 108 | `Salt.HB.NoSiegelZerosPoly` | 1 | 2 | — | Salt/HB/CrownTheorem1.lean:6317 |
+| 109 | `Salt.LS.Spaced` | 1 | 0 | `Salt.MR.spaced_witness` | Salt/LS/Spacing.lean:35 |
+| 110 | `Salt.MR.BigXiArc` | 1 | 3 | `Salt.MR.bigXiArc_witness` | Salt/MR/BigXiArc.lean:169 |
+| 111 | `Salt.MR.DoorCapBasePerBlock_L` | 1 | 1 | `Salt.MR.doorCapBasePerBlock_L_witness` | Salt/MR/M4CapWireLinear.lean:340 |
+| 112 | `Salt.MR.DoorCapBase_L` | 1 | 0 | — | Salt/MR/M4CapWireLinear.lean:83 |
+| 113 | `Salt.MR.DoorCapBase_L_gk` | 1 | 0 | — | Salt/MR/M4CapWireLinear.lean:574 |
+| 114 | `Salt.MR.FlatCapstoneForm` | 1 | 1 | `Salt.MR.flatCapstoneForm_witness` | Salt/MR/DoorReceipt.lean:318 |
+| 115 | `Salt.MR.FlatCapstoneFormEps` | 1 | 1 | `Salt.MR.flatCapstoneFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:245 |
+| 116 | `Salt.MR.FlatCapstoneFormEpsW` | 1 | 1 | `Salt.MR.flatCapstoneFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4515 |
+| 117 | `Salt.MR.FlatCapstoneFormEpsW_band` | 1 | 1 | `Salt.MR.flatCapstoneFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:286 |
+| 118 | `Salt.MR.FlatCapstoneFormH` | 1 | 2 | `Salt.MR.flatCapstoneFormH_witness` | Salt/MR/StridePairReceipt.lean:983 |
+| 119 | `Salt.MR.FlatCapstoneFormHG` | 1 | 1 | `Salt.MR.flatCapstoneFormHG_witness` | Salt/MR/StridePairReceiptG.lean:169 |
+| 120 | `Salt.MR.FlatCapstoneFormHG_Z` | 1 | 1 | `Salt.MR.flatCapstoneFormHG_Z_witness` | Salt/MR/StrideDoorAllGrades.lean:155 |
+| 121 | `Salt.MR.FlatCapstoneFormHG_g12b` | 1 | 2 | `Salt.MR.flatCapstoneFormHG_g12b_witness` | Salt/MR/StridePairReceiptG12b.lean:117 |
+| 122 | `Salt.MR.FlatCapstoneFormU` | 1 | 1 | `Salt.MR.flatCapstoneFormU_witness` | Salt/MR/FlatDoorUniform.lean:378 |
+| 123 | `Salt.MR.FlatConditionalFormEps` | 1 | 1 | `Salt.MR.flatConditionalFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:338 |
+| 124 | `Salt.MR.FlatConditionalFormEpsW_band` | 1 | 1 | `Salt.MR.flatConditionalFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:391 |
+| 125 | `Salt.MR.FlatConditionalFormH` | 1 | 1 | `Salt.MR.flatConditionalFormH_witness` | Salt/MR/StridePairReceipt.lean:1083 |
+| 126 | `Salt.MR.FlatConditionalFormHG` | 1 | 1 | `Salt.MR.flatConditionalFormHG_witness` | Salt/MR/StridePairReceiptG.lean:270 |
+| 127 | `Salt.MR.FlatConditionalFormU` | 1 | 1 | `Salt.MR.flatConditionalFormU_witness` | Salt/MR/FlatDoorUniform.lean:476 |
+| 128 | `Salt.MR.FlatDoorL2Form` | 1 | 1 | `Salt.MR.flatDoorL2Form_witness` | Salt/MR/DoorReceipt.lean:175 |
+| 129 | `Salt.MR.FlatDoorL2FormEps` | 1 | 1 | `Salt.MR.flatDoorL2FormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:188 |
+| 130 | `Salt.MR.FlatDoorL2FormEpsW` | 1 | 1 | `Salt.MR.flatDoorL2FormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4454 |
+| 131 | `Salt.MR.FlatDoorL2FormEpsW_band` | 1 | 1 | `Salt.MR.flatDoorL2FormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:211 |
+| 132 | `Salt.MR.FlatDoorL2FormU` | 1 | 1 | `Salt.MR.flatDoorL2FormU_witness` | Salt/MR/FlatDoorUniform.lean:315 |
+| 133 | `Salt.MR.FlatDoorPayload` | 1 | 0 | `Salt.MR.flatDoorPayload_witness` | Salt/MR/FlatDoorEpsFamily.lean:299 |
+| 134 | `Salt.MR.FlatKswinFormEps` | 1 | 1 | `Salt.MR.flatKswinFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:362 |
+| 135 | `Salt.MR.FlatKswinFormEpsW_band` | 1 | 1 | `Salt.MR.flatKswinFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:421 |
+| 136 | `Salt.MR.FlatKswinFormH` | 1 | 1 | — | Salt/MR/StridePairReceipt.lean:1112 |
+| 137 | `Salt.MR.FlatKswinFormHG` | 1 | 1 | — | Salt/MR/StridePairReceiptG.lean:296 |
+| 138 | `Salt.MR.FlatKswinFormU` | 1 | 1 | `Salt.MR.flatKswinFormU_witness` | Salt/MR/FlatDoorUniform.lean:506 |
+| 139 | `Salt.MR.FlatRoadExitFormHG` | 1 | 2 | `Salt.MR.flatRoadExitFormHG_witness` | Salt/MR/StridePairReceiptG.lean:127 |
+| 140 | `Salt.MR.FlatRoadExitFormHG_Z` | 1 | 1 | `Salt.MR.flatRoadExitFormHG_Z_witness` | Salt/MR/StrideDoorAllGrades.lean:112 |
+| 141 | `Salt.MR.FlatRoadExitFormHG_g12b` | 1 | 2 | `Salt.MR.flatRoadExitFormHG_g12b_witness` | Salt/MR/StridePairReceiptG12b.lean:77 |
+| 142 | `Salt.MR.FlatRoadForm` | 1 | 1 | `Salt.MR.flatRoadForm_witness` | Salt/MR/DoorReceipt.lean:239 |
+| 143 | `Salt.MR.FlatRoadFormEps` | 1 | 1 | `Salt.MR.flatRoadFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:211 |
+| 144 | `Salt.MR.FlatRoadFormEpsW` | 1 | 1 | `Salt.MR.flatRoadFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4479 |
+| 145 | `Salt.MR.FlatRoadFormEpsW_band` | 1 | 1 | `Salt.MR.flatRoadFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:242 |
+| 146 | `Salt.MR.FlatRoadFormU` | 1 | 1 | `Salt.MR.flatRoadFormU_witness` | Salt/MR/FlatDoorUniform.lean:341 |
+| 147 | `Salt.MR.FlatSocketForm` | 1 | 1 | `Salt.MR.flatSocketForm_witness` | Salt/MR/DoorReceipt.lean:120 |
+| 148 | `Salt.MR.FlatSocketFormEps` | 1 | 1 | `Salt.MR.flatSocketFormEps_witness` | Salt/MR/FlatDoorEpsChain.lean:159 |
+| 149 | `Salt.MR.FlatSocketFormEpsW` | 1 | 1 | `Salt.MR.flatSocketFormEpsW_witness` | Salt/MR/FlatDoorEpsRung2.lean:4424 |
+| 150 | `Salt.MR.FlatSocketFormEpsW_band` | 1 | 1 | `Salt.MR.flatSocketFormEpsW_band_witness` | Salt/MR/FlatDoorAllGradesBand.lean:172 |
+| 151 | `Salt.MR.FlatSocketFormU` | 1 | 1 | `Salt.MR.flatSocketFormU_witness` | Salt/MR/FlatDoorUniform.lean:284 |
+| 152 | `Salt.MR.L2KernelUniform` | 1 | 0 | — | Salt/MR/MVCore.lean:123 |
+| 153 | `Salt.MR.M4BlockMeanSqBlk2` | 1 | 1 | `Salt.MR.m4BlockMeanSqBlk2_trivial_witness` | Salt/MR/M4SecondRoad.lean:383 |
+| 154 | `Salt.MR.M4BlockMeanSqBlk2H_L_gk` | 1 | 1 | `Salt.MR.m4BlockMeanSqBlk2H_L_gk_trivial_witness` | Salt/MR/S16FlatTerminalLinearH.lean:393 |
+| 155 | `Salt.MR.M4ChiSummedBlockMeanSqN_L` | 1 | 2 | `Salt.MR.m4ChiSummedBlockMeanSqN_L_trivial_witness` | Salt/MR/M4RowLinear.lean:5888 |
+| 156 | `Salt.MR.M4ChiSummedBlockMeanSqN_L_gk` | 1 | 2 | `Salt.MR.m4ChiSummedBlockMeanSqN_L_gk_trivial_witness` | Salt/MR/M4RowLinear.lean:6029 |
+| 157 | `Salt.MR.M4ChiSummedFreeShiftBlockH_L_gk` | 1 | 1 | `Salt.MR.m4ChiSummedFreeShiftBlockH_L_gk_trivial_witness` | Salt/MR/S16FlatTerminalLinearH.lean:368 |
+| 158 | `Salt.MR.M4CoprimeBlockMeanSqN_L` | 1 | 2 | `Salt.MR.m4CoprimeBlockMeanSqN_L_trivial_witness` | Salt/MR/M4WaveLinear.lean:365 |
+| 159 | `Salt.MR.M4SievedDoorSqBlk2` | 1 | 1 | `Salt.MR.m4SievedDoorSqBlk2_trivial_witness` | Salt/MR/M4SecondRoad.lean:324 |
+| 160 | `Salt.MR.M4SievedDoorSqBlk2H_L_gk` | 1 | 1 | `Salt.MR.m4SievedDoorSqBlk2H_L_gk_trivial_witness` | Salt/MR/S16FlatTerminalLinearH.lean:405 |
+| 161 | `Salt.MR.MRTLemmaA4iiFixed34T` | 1 | 1 | — | Salt/MR/A4FThreshold.lean:62 |
+| 162 | `Salt.MR.MRTParsevalConstantMatch` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:3849 |
+| 163 | `Salt.MR.MRTParsevalConstantMatch_34` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:4362 |
+| 164 | `Salt.MR.MRTThmA1GJ` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:3757 |
+| 165 | `Salt.MR.MRTThmA1GJ_34` | 1 | 0 | — | Salt/MR/MRTPropA3.lean:4342 |
+| 166 | `Salt.MR.MinorArcBound` | 1 | 1 | `Salt.MR.minorArcBound_witness` | Salt/MR/BigXiArc.lean:179 |
+| 167 | `Salt.MR.S13BandGate'_L_gk` | 1 | 3 | `Salt.MR.s13BandGate'_L_gk_witness` | Salt/MR/S16FlatTerminalLinear.lean:850 |
+| 168 | `Salt.MR.S15CrossingBound_gk` | 1 | 3 (3 ∃) | — | Salt/MR/S15Compose.lean:1956 |
+| 169 | `Salt.MR.S16CofactorSupply_gk` | 1 | 0 | `Salt.MR.s16CofactorSupply_gk_witness` | Salt/MR/S16Budget.lean:565 |
+| 170 | `Salt.MR.V7RatedFormHG_g12b_band` | 1 | 2 | `Salt.MR.v7RatedFormHG_g12b_band_witness` | Salt/MR/TierSBand.lean:351 |
+| 171 | `Salt.Parity.Z` | 1 | 2 | — | Salt/Parity/Z.lean:105 |
+| 172 | `Salt.RH.SmallNonMember` | 1 | 0 | — | Salt/RH/Targets.lean:104 |
+| 173 | `Salt.Twelve.WinFrontierM` | 1 | 1 | — | Salt/Twelve/GapsFinal.lean:241 |
+| 174 | `Salt.TwinBar.DirichletRealZeroGap` | 1 | 0 | — | Salt/TwinBar/RealZeroGapClaim.lean:51 |
+| 175 | `Salt.TwinBar.TwinTypeII` | 1 | 0 | — | Salt/TwinBar/TwinDoor.lean:189 |
+| 176 | `Salt.Vmvt.PairEqFracBound` | 1 | 0 | — | Salt/Vmvt/Holder.lean:199 |
 
 ## Item 1's payoff table, re-ranked by status
 
 | hypothesis | status | hang count | producer(s) |
 |---|---|---|---|
 | `Salt.MR.MmuChiRate` | DISCHARGED | 51 | `Salt.MR.mmuChiRate_holds_gated` ✓audited (Salt/MR/PortClose.lean:157) |
-| `Salt.MR.S16BandLaneCBoundedL` | DISCHARGED | 17 | `Salt.MR.s16BandLaneCBoundedL_holds` (Salt/MR/BandRiderBoundedL.lean:396) |
-| `Salt.BV.SiegelWalfisz` | DISCHARGED | 9 | `Salt.SW.siegelWalfisz_holds` ✓audited (Salt/SW/Gate.lean:150) |
+| `Salt.MR.S16BandLaneCBoundedL` | DISCHARGED | 17 | `Salt.MR.s16BandLaneCBoundedL_holds` (Salt/MR/BandRiderBoundedL.lean:350) |
+| `Salt.BV.SiegelWalfisz` | DISCHARGED | 12 | `Salt.SW.siegelWalfisz_holds` ✓audited (Salt/SW/Gate.lean:150) |
 | `Salt.MR.SawtoothOdd` | DISCHARGED | 6 | `Salt.MR.sawtoothOdd` ✓audited (Salt/MR/Sawtooth.lean:842) |
 | `Salt.MR.FlatDoorEpsFamilyW` | DISCHARGED | 4 | `Salt.MR.flatDoorEpsFamilyW_holds` ✓audited (Salt/MR/FlatDoorEpsRung2.lean:5500) |
 | `WindowPNT` | DISCHARGED | 4 | `Salt.Maynard.windowPNT_holds` ✓audited (Salt/Maynard/GehWindowPnt.lean:271) |
-| `Salt.MR.FlatDoorAllGradesW` | DISCHARGED | 3 | `Salt.MR.flatDoorAllGradesW_holds` ✓audited (Salt/MR/FlatDoorAllGrades.lean:107) · `Salt.MR.flatDoorAllGradesW_of_uniform` ✓audited (Salt/MR/FlatDoorUniform.lean:1521) |
+| `Salt.MR.FlatDoorAllGradesW` | DISCHARGED | 3 | `Salt.MR.flatDoorAllGradesW_holds` ✓audited (Salt/MR/FlatDoorAllGrades.lean:107) · `Salt.MR.flatDoorAllGradesW_of_uniform` ✓audited (Salt/MR/FlatDoorUniform.lean:1490) |
 | `Salt.MR.MVHilbertUniform` | DISCHARGED | 3 | `Salt.MR.mvHilbertUniform_holds` ✓audited (Salt/MR/MVCore2.lean:590) |
 | `Salt.MR.MmuChiRatePrincipal` | DISCHARGED | 3 | `Salt.MR.mmuChiRatePrincipal_holds` ✓audited (Salt/MR/ZetaInvShallow.lean:877) |
 | `Salt.MR.PrimeTailShiftBounded` | DISCHARGED | 3 | `Salt.MR.prime_tail_shift` ✓audited (Salt/MR/PrimeTail.lean:380) |
 | `Salt.MR.S16BandLaneCBounded` | DISCHARGED | 3 | `Salt.MR.s16BandLaneCBounded_holds` (Salt/MR/BandRiderBounded.lean:557) |
-| `Salt.MR.S16BandLaneCBoundedLH` | DISCHARGED | 3 | `Salt.MR.s16BandLaneCBoundedLH_holds` (Salt/MR/BandRiderBoundedL.lean:402) |
+| `Salt.MR.S16BandLaneCBoundedLH` | DISCHARGED | 3 | `Salt.MR.s16BandLaneCBoundedLH_holds` (Salt/MR/BandRiderBoundedL.lean:356) |
 | `Salt.MR.ZetaInvShallowVk` | DISCHARGED | 3 | `Salt.MR.zetaInvShallowVk_holds` ✓audited (Salt/MR/ZetaInvShallow.lean:627) |
 | `Salt.BV.PsiToPiTransfer` | DISCHARGED | 2 | `Salt.BV.psiToPiTransfer_holds` ✓audited (Salt/BV/AbelCore.lean:750) |
-| `Salt.MR.StrideDoorAllGradesW` | DISCHARGED | 2 | `Salt.MR.strideDoorAllGradesW_holds` ✓audited (Salt/MR/StrideDoorAllGrades.lean:5247) |
+| `Salt.MR.S4ArrowUncapped` | DISCHARGED | 2 | `Salt.MR.s4ArrowUncapped_holds` ✓audited (Salt/MR/StrideSupplyAllStrides.lean:323) |
+| `Salt.MR.StrideDoorAllGradesW` | DISCHARGED | 2 | `Salt.MR.strideDoorAllGradesW_holds` ✓audited (Salt/MR/StrideDoorAllGrades.lean:5233) |
 | `Salt.SW.EstermannPositivity` | DISCHARGED | 2 | `Salt.SW.estermannPositivity` ✓audited (Salt/SW/EstermannInterface.lean:473) |
 | `Salt.TwinBar.MmuRate` | DISCHARGED | 2 | `Salt.SW.mmuRate_of_smoothed` GUARDED (Salt/SW/MobiusRateClose.lean:927) · `Salt.SW.mmuRate_holds` ✓audited (Salt/SW/MobiusRateClose.lean:1062) |
 | `Salt.BV.PsiToPiCore` | DISCHARGED | 1 | `Salt.BV.psiToPiCore_holds` (Salt/BV/PsiToPiCoreHolds.lean:316) |
 | `Salt.MR.FlatDoorAllGradesBandW` | DISCHARGED | 1 | `Salt.MR.flatDoorAllGradesBandW_holds` ✓audited (Salt/MR/FlatDoorAllGradesBand.lean:1550) |
-| `Salt.MR.FlatDoorUniformW` | DISCHARGED | 1 | `Salt.MR.flatDoorUniformW_holds` ✓audited (Salt/MR/FlatDoorUniform.lean:1508) |
+| `Salt.MR.FlatDoorUniformW` | DISCHARGED | 1 | `Salt.MR.flatDoorUniformW_holds` ✓audited (Salt/MR/FlatDoorUniform.lean:1477) |
 | `Salt.MR.MRTShortSegmentSplitting` | DISCHARGED | 1 | `Salt.MR.mrtShortSegmentSplitting_holds` ✓audited (Salt/MR/A4FMidRange.lean:410) |
-| `Salt.MR.S4ArrowUncapped` | DISCHARGED | 1 | `Salt.MR.s4ArrowUncapped_holds` ✓audited (Salt/MR/StrideSupplyAllStrides.lean:323) |
 | `Salt.MR.StrideSupplyAllStridesW` | DISCHARGED | 1 | `Salt.MR.strideSupplyAllStridesW_holds` ✓audited (Salt/MR/StrideSupplyAllStrides.lean:327) |
 | `Salt.SW.EstermannInterface` | DISCHARGED | 1 | `Salt.SW.estermannInterface` ✓audited (Salt/SW/EstermannInterface.lean:468) |
 | `Salt.TwinBar.FourBar` | DISCHARGED | 1 | `Salt.TwinBar.fourBar_holds` ✓audited (Salt/TwinBar/FourBarAsm.lean:494) |
 | `Salt.TwinBar.TripleBar` | DISCHARGED | 1 | `Salt.TwinBar.tripleBar_holds` ✓audited (Salt/TwinBar/ThreeBarAsm.lean:743) |
 | `Salt.Vk.ZetaGrowthPow` | DISCHARGED | 1 | `Salt.Vk.zeta_growth_pow` ✓audited (Salt/Vk/GrowthPow.lean:358) |
-| `Salt.MR.TannGate` | GUARDED | 169 | `Salt.MR.TannGate_of_row_height` ✓audited GUARDED (Salt/MR/USetPins.lean:345) |
-| `Salt.MR.SocketBaseLH` | GUARDED | 164 | `Salt.MR.socketBaseLH_inhabited_at_twice_x` ✓audited GUARDED (Salt/MR/TierSSocket.lean:120) |
+| `Salt.MR.TannGate` | GUARDED | 173 | `Salt.MR.capGate_half_height` GUARDED (Salt/MR/S13CapGateKill.lean:621) · `Salt.MR.TannGate_of_row_height` ✓audited GUARDED (Salt/MR/USetPins.lean:345) |
+| `Salt.MR.SocketBaseLH` | GUARDED | 167 | `Salt.MR.socketBaseLH_inhabited_at_twice_x` ✓audited GUARDED (Salt/MR/TierSSocket.lean:114) |
+| `Salt.MR.ShortIntervalDatum` | GUARDED | 98 | `Salt.MR.shortIntervalDatum_of_le` ✓audited GUARDED (Salt/MR/GradeConst.lean:63) |
 | `Salt.MR.M4DoorGates` | GUARDED | 55 | `Salt.MR.s13_doorGates_of_arm` ✓audited GUARDED (Salt/MR/S13FramesA.lean:379) · `Salt.MR.s13_doorGates_of_arm'` ✓audited GUARDED (Salt/MR/S13FramesA.lean:861) |
-| `Salt.MR.SocketBaseL` | GUARDED | 55 | `Salt.MR.chowlaRegime_socketBaseL_of_floor` GUARDED (Salt/MR/DoorFuseFrameReach.lean:190) · `Salt.MR.socketBaseL_inhabited_at_twice_x` ✓audited GUARDED (Salt/MR/TierSSocket.lean:99) |
-| `Salt.MR.M4DoorGates_L_gk` | GUARDED | 50 | `Salt.MR.s13_doorGates_of_arm'_L_gk` ✓audited GUARDED (Salt/MR/S16FlatTerminalLinear.lean:941) |
-| `Salt.MR.NearRatTight` | GUARDED | 44 | `Salt.MR.nearRatTight_zero` ✓audited GUARDED (Salt/MR/BigXiArc.lean:626) · `Salt.MR.nearRatTight_arc_zero` ✓audited GUARDED (Salt/MR/BigXiArc.lean:765) |
-| `Salt.Entropy.Chowla.XCeilRiderStrict` | GUARDED | 37 | `Salt.MR.xceilRiderStrict_zero` ✓audited GUARDED (Salt/MR/XThread.lean:1236) |
-| `Salt.MR.TLBlockGates34` | GUARDED | 37 | `Salt.MR.tlBlockGates34_at_witness` ✓audited GUARDED (Salt/MR/FrameWitness.lean:421) · `Salt.MR.blocks_at_witness` ✓audited GUARDED (Salt/MR/FrameWitness.lean:526) |
-| `Salt.MR.S16CofactorSupply_L_gk` | GUARDED | 34 | `Salt.MR.cofkR_cofactorSupply_L_gk` ✓audited GUARDED (Salt/MR/RegisterRepair.lean:480) · `Salt.MR.cofkR_cofactorSupply_L_gk_rated` ✓audited GUARDED (Salt/MR/V7Rated.lean:164) |
-| `Salt.MR.GRowsZeroGate'''_L_gk` | GUARDED | 33 | `Salt.MR.gRowsZeroGate'''_L_gk_of_budget` ✓audited GUARDED (Salt/MR/S16FlatTerminalLinear.lean:1009) |
+| `Salt.MR.SocketBaseL` | GUARDED | 55 | `Salt.MR.chowlaRegime_socketBaseL_of_floor` GUARDED (Salt/MR/DoorFuseFrameReach.lean:190) · `Salt.MR.socketBaseL_inhabited_at_twice_x` ✓audited GUARDED (Salt/MR/TierSSocket.lean:93) |
+| `Salt.MR.M4DoorGates_L_gk` | GUARDED | 52 | `Salt.MR.s13_doorGates_of_arm'_L_gk` ✓audited GUARDED (Salt/MR/S16FlatTerminalLinear.lean:941) |
+| `Salt.MR.NearRatTight` | GUARDED | 47 | `Salt.MR.nearRatTight_zero` ✓audited GUARDED (Salt/MR/BigXiArc.lean:626) · `Salt.MR.nearRatTight_arc_zero` ✓audited GUARDED (Salt/MR/BigXiArc.lean:765) |
+| `Salt.Entropy.Chowla.XCeilRiderStrict` | GUARDED | 41 | `Salt.MR.xceilRiderStrict_zero` ✓audited GUARDED (Salt/MR/XThread.lean:1236) |
+| `Salt.MR.TLBlockGates34` | GUARDED | 37 | `Salt.MR.tlBlockGates34_at_witness` ✓audited GUARDED (Salt/MR/FrameWitness.lean:416) · `Salt.MR.blocks_at_witness` ✓audited GUARDED (Salt/MR/FrameWitness.lean:521) |
+| `Salt.MR.GRowsZeroGate'''_L_gk` | GUARDED | 34 | `Salt.MR.gRowsZeroGate'''_L_gk_of_budget` ✓audited GUARDED (Salt/MR/S16FlatTerminalLinear.lean:1009) |
+| `Salt.MR.collisionGate` | GUARDED | 33 | `Salt.MR.collisionGate_of_five` ✓audited GUARDED (Salt/MR/CofactorDist.lean:605) |
 | `Salt.MR.SocketBase` | GUARDED | 32 | `Salt.MR.chowlaRegime_socketBase_of_floor` GUARDED (Salt/MR/DoorFuseFrameReach.lean:184) · `Salt.MR.s14_socketBase_witness` GUARDED (Salt/MR/S14Compose.lean:295) |
 | `Salt.MR.SeamCoefW` | GUARDED | 31 | `Salt.MR.memSCoeff_seamCoefW_band` ✓audited GUARDED (Salt/MR/M4Band.lean:138) · `Salt.MR.doorChiCoeff_seamCoefW_band` ✓audited GUARDED (Salt/MR/M4Band.lean:169) · `Salt.MR.memSCoeff_seamCoefW_band_gen` ✓audited GUARDED (Salt/MR/M4Band.lean:235) · +26 |
 | `Salt.MR.S16BaseScaleCap96_L_gk` | GUARDED | 30 | `Salt.MR.s16_baseScaleCap96_L_at_klevF` ✓audited GUARDED (Salt/MR/KLever.lean:427) · `Salt.MR.s16_baseScaleCap96_L_of_xwindow` ✓audited GUARDED (Salt/MR/RegisterSupply.lean:139) · `Salt.MR.s16_baseScaleCap96_L_of_x_small` ✓audited GUARDED (Salt/MR/RegisterSupply.lean:183) · +2 |
-| `Salt.MR.collisionGate` | GUARDED | 29 | `Salt.MR.collisionGate_discharged` ✓audited GUARDED (Salt/MR/CofactorBall.lean:674) · `Salt.MR.collisionGate_of_five` ✓audited GUARDED (Salt/MR/CofactorDist.lean:605) |
+| `Salt.MR.S16BandLaneCBoundedLH_winU` | GUARDED | 27 | `Salt.MR.s16BandLaneCBoundedLH_winU_holds` GUARDED (Salt/MR/SuppliedSockets.lean:82) |
 | `Salt.MR.SeamCoefWS` | GUARDED | 26 | `Salt.MR.memSCoeff_seamCoefWS_band_gen` ✓audited GUARDED (Salt/MR/M4Band.lean:284) · `Salt.MR.memSCoeff_seamCoefWS_band_H` ✓audited GUARDED (Salt/MR/M4Band.lean:307) · `Salt.MR.doorChiCoeff_seamCoefWS_band_H` ✓audited GUARDED (Salt/MR/M4Band.lean:314) · +27 |
-| `Salt.Entropy.Chowla.MRTUniformityXiL2` | GUARDED | 24 | `Salt.MR.crownK6_Wdelta_regime_moves` ✓audited GUARDED (Salt/MR/FlatDoorParityFloor.lean:210) |
-| `Salt.Entropy.Chowla.MRTUniformityXi` | GUARDED | 23 | `Salt.MR.mrtUniformityXi_of_absWindowBound_twelve` ✓audited GUARDED (Salt/MR/M4Window.lean:268) |
-| `Salt.MR.m4SmallGradeFits` | GUARDED | 23 | `Salt.MR.door_smallGrade_fits` ✓audited GUARDED (Salt/MR/M4DoorRow.lean:504) · `Salt.MR.m4SmallGradeFits_of_threshold` ✓audited GUARDED (Salt/MR/M4Maximal.lean:765) · `Salt.MR.G2Scaffold.door_smallGrade_fits_L` GUARDED (Salt/MR/M4RowLinear.lean:1329) · +5 |
-| `Salt.MR.CalFrameK` | GUARDED | 22 | `Salt.MR.calFrameK_satisfiable_door` ✓audited GUARDED (Salt/MR/DoorFrame.lean:194) · `Salt.MR.calFrameK_satisfiable_door_gk` GUARDED (Salt/MR/DoorFrame.lean:356) · `Salt.MR.calFrameK_satisfiable_doorH1` ✓audited GUARDED (Salt/MR/DoorFrameH1.lean:275) · +18 |
+| `Salt.MR.m4SmallGradeFits` | GUARDED | 24 | `Salt.MR.door_smallGrade_fits` ✓audited GUARDED (Salt/MR/M4DoorRow.lean:504) · `Salt.MR.m4SmallGradeFits_of_threshold` ✓audited GUARDED (Salt/MR/M4Maximal.lean:765) · `Salt.MR.G2Scaffold.door_smallGrade_fits_L` GUARDED (Salt/MR/M4RowLinear.lean:1327) · +5 |
+| `Salt.MR.CalFrameK` | GUARDED | 22 | `Salt.MR.calFrameK_satisfiable_door` ✓audited GUARDED (Salt/MR/DoorFrame.lean:194) · `Salt.MR.calFrameK_satisfiable_door_gk` GUARDED (Salt/MR/DoorFrame.lean:348) · `Salt.MR.calFrameK_satisfiable_doorH1` ✓audited GUARDED (Salt/MR/DoorFrameH1.lean:275) · +18 |
+| `Salt.MR.S15Sel''_L_gk` | GUARDED | 22 | `Salt.MR.s15_sel''_L_gk_witness_flat_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:3510) · `Salt.MR.s15_sel''_L_gk_witness_flat_bumped_win` ✓audited GUARDED (Salt/MR/FlatFloorBump.lean:353) · `Salt.MR.s15_sel''_L_gk_witness_flat_bumped` ✓audited GUARDED (Salt/MR/FlatFloorBump.lean:382) · +8 |
 | `Salt.MR.JointIntegrableAt` | GUARDED | 21 | `Salt.MR.jointIntegrableAt_of_gates` ✓audited GUARDED (Salt/MR/JointPlumb.lean:513) · `Salt.MR.jointIntegrableAt_discharged` ✓audited GUARDED (Salt/MR/JointPlumb.lean:533) · `Salt.MR.jointIntegrableAt_pin` ✓audited GUARDED (Salt/MR/JointPlumb.lean:565) · +1 |
-| `Salt.MR.S15Sel''_L_gk` | GUARDED | 21 | `Salt.MR.s15_sel''_L_gk_witness_flat_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:3510) · `Salt.MR.s15_sel''_L_gk_witness_flat_bumped_win` ✓audited GUARDED (Salt/MR/FlatFloorBump.lean:353) · `Salt.MR.s15_sel''_L_gk_witness_flat_bumped` ✓audited GUARDED (Salt/MR/FlatFloorBump.lean:382) · +8 |
+| `Salt.Entropy.Chowla.XCeilRider` | GUARDED | 19 | `Salt.MR.xceilRider_zero` GUARDED (Salt/MR/KsArmWitnesses.lean:65) |
+| `Salt.MR.S16BandLaneCBoundedL_winU` | GUARDED | 19 | `Salt.MR.s16BandLaneCBoundedL_winU_holds` GUARDED (Salt/MR/SuppliedSockets.lean:74) · `Salt.MR.s16_bandWindows_at_floor` GUARDED (Salt/MR/SuppliedSockets.lean:102) |
+| `Salt.MR.S16BaseScaleCap96_LH_gk` | GUARDED | 16 | `Salt.MR.s16_baseScaleCap96_LH_at_klevF_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:178) · `Salt.MR.s16_baseScaleCap96_LH_at_klevF_b9` ✓audited GUARDED (Salt/MR/V7RatedH.lean:1168) |
 | `Salt.Chen.StepHypWPC` | GUARDED | 14 | `Salt.Chen.stepHypWPC_sharpB` ✓audited GUARDED (Salt/Chen/SharpClose.lean:125) · `Salt.Chen.stepHypWPC_const` ✓audited GUARDED (Salt/Chen/WindowedStepC.lean:79) |
-| `Salt.MR.CapFreeFloor3` | GUARDED | 14 | `Salt.MR.capFreeFloor3_pieceDatum_vt_rated` ✓audited GUARDED (Salt/MR/BandRatedAssembly.lean:271) · `Salt.MR.capFreeFloor3_pieceDatum_arcDen_rated` ✓audited GUARDED (Salt/MR/BandRatedAssembly.lean:343) · `Salt.MR.capFreeFloor3_of_row_floor` ✓audited GUARDED (Salt/MR/CapFreeArm3.lean:89) · +19 |
-| `Salt.MR.S16BaseScaleCap96_LH_gk` | GUARDED | 13 | `Salt.MR.s16_baseScaleCap96_LH_at_klevF_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:178) · `Salt.MR.s16_baseScaleCap96_LH_at_klevF_b9` ✓audited GUARDED (Salt/MR/V7RatedH.lean:1168) |
-| `Salt.MR.S16CofactorSupply_LH_gk` | GUARDED | 13 | `Salt.MR.cofkR_cofactorSupply_L_gk_rated_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:1485) · `Salt.MR.cofkR_cofactorSupply_L_gk_rated_h_b9` ✓audited GUARDED (Salt/MR/V7RatedH.lean:478) |
-| `Salt.MR.M4GradeGateSplit` | GUARDED | 12 | `Salt.MR.m4_gradeGate_of_block_pricing_split` ✓audited GUARDED (Salt/MR/M4BridgeCover.lean:522) · `Salt.MR.m4_gradeGate_direct_split` ✓audited GUARDED (Salt/MR/M4ClassPrice.lean:792) · `Salt.MR.m4_gradeGate_of_pricing_split` ✓audited GUARDED (Salt/MR/M4Close.lean:683) · +1 |
+| `Salt.MR.CapFreeFloor3` | GUARDED | 14 | `Salt.MR.capFreeFloor3_of_row_floor` ✓audited GUARDED (Salt/MR/CapFreeArm3.lean:89) · `Salt.MR.cffK_spec` ✓audited GUARDED (Salt/MR/CapFreeAssembly.lean:436) · `Salt.MR.cffKSharp_spec` ✓audited GUARDED (Salt/MR/CapFreeSharp.lean:285) · +2 |
+| `Salt.MR.M4GradeGateSplit` | GUARDED | 12 | `Salt.MR.m4_gradeGate_of_block_pricing_split` ✓audited GUARDED (Salt/MR/M4BridgeCover.lean:522) · `Salt.MR.m4_gradeGate_direct_split` ✓audited GUARDED (Salt/MR/M4ClassPrice.lean:787) · `Salt.MR.m4_gradeGate_of_pricing_split` ✓audited GUARDED (Salt/MR/M4Close.lean:683) · +1 |
 | `Salt.MR.M4SievedDoorSq` | GUARDED | 12 | `Salt.MR.m4_sievedDoorSq_trivial` ✓audited GUARDED (Salt/MR/M4Close.lean:385) |
-| `Salt.MR.LevelGates` | GUARDED | 11 | `Salt.MR.levelGates_calibrated_door` ✓audited GUARDED (Salt/MR/DoorFrame.lean:245) · `Salt.MR.levelGates_calibrated_door_gk` GUARDED (Salt/MR/DoorFrame.lean:415) · `Salt.MR.levelGates_calibrated_doorH1` ✓audited GUARDED (Salt/MR/DoorFrameH1.lean:299) · +7 |
-| `Salt.MR.M4ChiSummedFreeRowH_L_gk` | GUARDED | 10 | `Salt.MR.m4_chiSummedFreeRow_trivialH_L_gk` ✓audited GUARDED (Salt/MR/S16FlatTerminalLinearH.lean:439) |
-| `Salt.Twelve.PhiUpperAtom` | GUARDED | 10 | `Salt.Twelve.phiUpperAtom_holds` GUARDED (Salt/Twelve/PhiUpper.lean:531) · `Salt.Twelve.phiUpperAtom_final` ✓audited GUARDED (Salt/Twelve/PhiUpperReindex.lean:499) |
+| `Salt.MR.LevelGates` | GUARDED | 11 | `Salt.MR.levelGates_calibrated_door` ✓audited GUARDED (Salt/MR/DoorFrame.lean:245) · `Salt.MR.levelGates_calibrated_door_gk` GUARDED (Salt/MR/DoorFrame.lean:407) · `Salt.MR.levelGates_calibrated_doorH1` ✓audited GUARDED (Salt/MR/DoorFrameH1.lean:299) · +7 |
+| `Salt.MR.M4ChiSummedFreeRowH_L_gk` | GUARDED | 11 | `Salt.MR.m4_chiSummedFreeRow_trivialH_L_gk` ✓audited GUARDED (Salt/MR/S16FlatTerminalLinearH.lean:439) |
+| `Salt.MR.S16BandLaneCBoundedL_win` | GUARDED | 10 | `Salt.MR.s16BandLaneCBoundedL_win_holds` GUARDED (Salt/MR/SuppliedSockets.lean:90) · `Salt.MR.s16_bandWindows_at_floor` GUARDED (Salt/MR/SuppliedSockets.lean:102) |
+| `Salt.Twelve.PhiUpperAtom` | GUARDED | 10 | `Salt.Twelve.phiUpperAtom_holds` GUARDED (Salt/Twelve/PhiUpper.lean:525) · `Salt.Twelve.phiUpperAtom_final` ✓audited GUARDED (Salt/Twelve/PhiUpperReindex.lean:499) |
 | `Salt.BrunLower.chi` | GUARDED | 8 | `Salt.BrunLower.chi_one` ✓audited GUARDED (Salt/BrunLower/Defs.lean:191) · `Salt.BrunLower.chi_prime` ✓audited GUARDED (Salt/BrunLower/Defs.lean:218) |
 | `Salt.Chen.StepHypWP` | GUARDED | 8 | `Salt.Chen.stepHypWP_const` ✓audited GUARDED (Salt/Chen/WindowedStepP.lean:78) |
-| `Salt.MR.M4ChiSummedFreeRow_L_gk` | GUARDED | 8 | `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_L_gk` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:342) · `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_pool_L_gk` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:3434) · `Salt.MR.m4_chiSummedFreeRow_trivial_L_gk` GUARDED (Salt/MR/M4RowLinear.lean:6051) |
+| `Salt.MR.M4ChiSummedFreeRow_L_gk` | GUARDED | 8 | `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_L_gk` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:341) · `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_pool_L_gk` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:3238) · `Salt.MR.m4_chiSummedFreeRow_trivial_L_gk` GUARDED (Salt/MR/M4RowLinear.lean:5984) |
 | `FiniteRange` | GUARDED | 7 | `Salt.Entropy.Chowla.instFiniteRangeShift` GUARDED (Salt/Entropy/Chowla/Invariance.lean:54) · `Salt.Entropy.Chowla.instFiniteRangeJointWindow` GUARDED (Salt/Entropy/Chowla/InvarianceHead.lean:61) · `instFiniteRangeLiouvilleWindow` GUARDED (Salt/Entropy/Chowla/Windows.lean:55) · +1 |
 | `Salt.Entropy.Chowla.PmNormalized` | GUARDED | 7 | `Salt.Entropy.Chowla.slack_witness_twinDetecting` ✓audited GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:102) · `Salt.Entropy.Chowla.liouville_pmNormalized` GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:286) · `Salt.Entropy.Chowla.const_satisfies_slots` GUARDED (Salt/Entropy/Chowla/TransportWall.lean:116) |
 | `Salt.HB.CoprimeSupport` | GUARDED | 7 | `Salt.HB.l2cWindow_coprimeSupport` GUARDED (Salt/HB/L2cCore.lean:170) · `Salt.HB.coprimeSupport_window` ✓audited GUARDED (Salt/HB/Transfer.lean:231) |
 | `Salt.MR.BigXiArcTight` | GUARDED | 7 | `Salt.MR.bigXiArcTight_twelve` ✓audited GUARDED (Salt/MR/ExitClose.lean:779) |
 | `Salt.MR.MSelect'_L_gk` | GUARDED | 7 | `Salt.MR.s13_MSelect'_L_of_headroom_gk` ✓audited GUARDED (Salt/MR/S13FramesLinear.lean:632) · `Salt.MR.s13_MSelect'_L_of_halfWindow_gk` ✓audited GUARDED (Salt/MR/S13FramesLinear.lean:673) |
-| `Salt.MR.VkTwistUB` | GUARDED | 7 | `Salt.MR.plog_socket` GUARDED (Salt/MR/FarL2.lean:474) · `Salt.MR.vkTwistUB_of_primitive` ✓audited GUARDED (Salt/MR/VkTwistClose.lean:409) · `Salt.MR.vkTwistUB_holds` ✓audited GUARDED (Salt/MR/VkTwistLadder.lean:765) |
+| `Salt.MR.VkTwistUB` | GUARDED | 7 | `Salt.MR.plog_socket` GUARDED (Salt/MR/FarL2.lean:474) · `Salt.MR.vkTwistUB_of_primitive` ✓audited GUARDED (Salt/MR/VkTwistClose.lean:409) · `Salt.MR.vkTwistUB_holds` ✓audited GUARDED (Salt/MR/VkTwistLadder.lean:748) |
 | `Salt.MR.XiCarveWidth` | GUARDED | 7 | `Salt.MR.xiCarveWidth_of_half` ✓audited GUARDED (Salt/MR/MobiusChiRateClose.lean:1112) |
 | `Salt.Entropy.Chowla.PairCollapse` | GUARDED | 6 | `Salt.Entropy.Chowla.slack_witness_twinDetecting` ✓audited GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:102) · `Salt.Entropy.Chowla.liouville_pairCollapse` GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:300) · `Salt.Entropy.Chowla.delta1w_pairCollapse` ✓audited GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:365) · +2 |
 | `Salt.Entropy.Chowla.StrideScale` | GUARDED | 6 | `Salt.Entropy.Chowla.strideScale_one` ✓audited GUARDED (Salt/Entropy/Chowla/StridePair.lean:84) |
-| `Salt.MR.CapFreeFloor` | GUARDED | 6 | `Salt.MR.capFreeFloor_of_row_floor` ✓audited GUARDED (Salt/MR/CapFreeArm.lean:119) · `Salt.MR.capFreeFloor_all_chi` ✓audited GUARDED (Salt/MR/CapFreeAssembly.lean:408) · `Salt.MR.capFreeFloor_all_chi_sharp` ✓audited GUARDED (Salt/MR/CapFreeSharp.lean:259) · +2 |
-| `Salt.MR.CaseASocketGen` | GUARDED | 6 | `Salt.MR.caseASocketGen_of_inner` ✓audited GUARDED (Salt/MR/CofactorSupplier.lean:993) |
+| `Salt.MR.CapFreeFloor` | GUARDED | 6 | `Salt.MR.capFreeFloor_of_row_floor` ✓audited GUARDED (Salt/MR/CapFreeArm.lean:119) |
+| `Salt.MR.CaseASocketGen` | GUARDED | 6 | `Salt.MR.caseASocketGen_of_inner` ✓audited GUARDED (Salt/MR/CofactorSupplier.lean:986) |
 | `Salt.MR.M4ChiSummedFreeRow` | GUARDED | 6 | `Salt.MR.m4_chiSummedFreeRow_of_doorGrade` ✓audited GUARDED (Salt/MR/M4Assembly.lean:392) · `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_pool` ✓audited GUARDED (Salt/MR/M4AssemblyPool.lean:259) · `Salt.MR.m4_chiSummedFreeRow_trivial` ✓audited GUARDED (Salt/MR/M4ChiSummed.lean:244) |
-| `Salt.MR.M4GradeGate` | GUARDED | 6 | `Salt.MR.m4_gradeGate_of_block_pricing` ✓audited GUARDED (Salt/MR/M4BridgeCover.lean:450) · `Salt.MR.m4_gradeGate_direct` ✓audited GUARDED (Salt/MR/M4ClassPrice.lean:736) · `Salt.MR.m4_gradeGate_direct_of_sq` ✓audited GUARDED (Salt/MR/M4ClassPrice.lean:754) · +2 |
+| `Salt.MR.M4GradeGate` | GUARDED | 6 | `Salt.MR.m4_gradeGate_of_block_pricing` ✓audited GUARDED (Salt/MR/M4BridgeCover.lean:450) · `Salt.MR.m4_gradeGate_direct` ✓audited GUARDED (Salt/MR/M4ClassPrice.lean:731) · `Salt.MR.m4_gradeGate_direct_of_sq` ✓audited GUARDED (Salt/MR/M4ClassPrice.lean:749) · +2 |
 | `Salt.MR.S15Sel''_L` | GUARDED | 6 | `Salt.MR.s15_sel''_L_witness_flat_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:3257) · `Salt.MR.s15_sel''_L_witness_flat_b9` ✓audited GUARDED (Salt/MR/S15SelLinear.lean:326) · `Salt.MR.s15_sel''_L_witness_flat` ✓audited GUARDED (Salt/MR/S15SelLinear.lean:550) · +6 |
 | `Salt.MR.SieveBlockGate` | GUARDED | 6 | `Salt.MR.s13_sieveBlockGate` ✓audited GUARDED (Salt/MR/S13FramesA.lean:149) · `Salt.MR.s13_sieveBlockGate_gk` GUARDED (Salt/MR/S13FramesA.lean:1129) · `Salt.MR.s13_sieveBlockGate_gen` ✓audited GUARDED (Salt/MR/S13FramesLinear.lean:78) · +2 |
 | `ProbabilityTheory.FiniteSupport` | GUARDED | 5 | `Salt.Entropy.Chowla.instFiniteSupport` GUARDED (Salt/Entropy/Chowla/LogMeasure.lean:80) · `Salt.Entropy.Chowla.finiteSupport_logMeasureAff` ✓audited GUARDED (Salt/Entropy/Chowla/StrideDecrement.lean:63) · `ProbabilityTheory.finiteSupport_zero` GUARDED (Salt/Entropy/Measure.lean:145) · +2 |
 | `Salt.MR.GRowsZeroGate'''_L` | GUARDED | 5 | `Salt.MR.gRowsZeroGate'''_L_of_budget` ✓audited GUARDED (Salt/MR/ArithPageLinear.lean:875) |
 | `Salt.MR.JointIntegrableAtC` | GUARDED | 5 | `Salt.MR.jointIntegrableAtC_pin2_free` ✓audited GUARDED (Salt/MR/CaseASocket.lean:353) · `Salt.MR.jointIntegrableAtC_pin_free` ✓audited GUARDED (Salt/MR/GradeWindowC.lean:235) |
-| `Salt.MR.L1LowerEffective` | GUARDED | 5 | `Salt.MR.l1LowerEffective_goldenGate` ✓audited GUARDED (Salt/MR/EvenChiDescent.lean:248) · `Salt.MR.L1LowerEffective_descend` ✓audited GUARDED (Salt/MR/LandauDescent.lean:197) |
+| `Salt.MR.L1LowerEffective` | GUARDED | 5 | `Salt.MR.l1LowerEffective_goldenGate` ✓audited GUARDED (Salt/MR/EvenChiDescent.lean:248) · `Salt.MR.L1LowerEffective_descend` ✓audited GUARDED (Salt/MR/LandauDescent.lean:198) |
 | `Salt.MR.M4ChiBlockMeanSqH` | GUARDED | 5 | `Salt.MR.m4_chiBlockMeanSqH_trivial` ✓audited GUARDED (Salt/MR/HDoorClose.lean:351) |
 | `Salt.MR.M4ClassBlockMeanSq` | GUARDED | 5 | `Salt.MR.m4_classBlockMeanSq_trivial` ✓audited GUARDED (Salt/MR/M4WaveClosed.lean:236) |
+| `Salt.MR.S16BandLaneCBoundedLH_win` | GUARDED | 5 | `Salt.MR.s16BandLaneCBoundedLH_win_holds` GUARDED (Salt/MR/SuppliedSockets.lean:95) · `Salt.MR.s16_bandWindows_at_floor` GUARDED (Salt/MR/SuppliedSockets.lean:102) |
 | `Salt.TwinBar.LambdaSummatory` | GUARDED | 5 | `Salt.TwinBar.lambdaSummatory_holds` ✓audited GUARDED (Salt/TwinBar/WallUnconditional.lean:37) |
 | `Salt.BrunLower.IsLowerMoebius` | GUARDED | 4 | `Salt.BrunLower.isLowerMoebius_moebius_chiTwo` ✓audited GUARDED (Salt/BrunLower/Pointwise.lean:305) · `Salt.Chen.TruncSieve.isLowerMoebius` ✓audited GUARDED (Salt/Chen/LinearSieve.lean:287) · `Salt.Chen.rosserSieve_isLowerMoebius` ✓audited GUARDED (Salt/Chen/LinearSieve.lean:602) · +1 |
 | `Salt.Chen.Feasible` | GUARDED | 4 | `Salt.Chen.corpus_feasible` ✓audited GUARDED (Salt/Chen/WeightNoGo.lean:126) |
@@ -378,10 +379,11 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.Chen.rosserCond` | GUARDED | 4 | `Salt.Chen.rosserCond_one` ✓audited GUARDED (Salt/Chen/LinearSieve.lean:515) |
 | `Salt.MR.CalFrame` | GUARDED | 4 | `Salt.MR.calFrame_satisfiable` ✓audited GUARDED (Salt/MR/SeamCalibration.lean:361) |
 | `Salt.MR.FlatHeadFormEpsW` | GUARDED | 4 | `Salt.MR.flat_head_uniform_xceil_epsW` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:4740) |
-| `Salt.MR.HalaszPrimesChi` | GUARDED | 4 | `Salt.MR.halaszPrimesChi_pointwise_of_gates_bounded` GUARDED (Salt/MR/NumeralKq.lean:290) · `Salt.MR.halaszPrimesChi_pointwise_of_gates` ✓audited GUARDED (Salt/MR/PortClose.lean:230) · `Salt.MR.halaszPrimesChi_pointwise_of_gates_bounded_cs` ✓audited GUARDED (Salt/MR/V7B.lean:284) |
+| `Salt.MR.FlatHeadFormHG_Z` | GUARDED | 4 | `Salt.MR.flat_door_head_xceil_h_Z` ✓audited GUARDED (Salt/MR/StrideDoorAllGrades.lean:673) |
+| `Salt.MR.HalaszPrimesChi` | GUARDED | 4 | `Salt.MR.halaszPrimesChi_three` GUARDED (Salt/MR/SocketFreeWitness.lean:32) |
 | `Salt.MR.M4BlockMeanSq` | GUARDED | 4 | `Salt.MR.m4_blockMeanSq_trivial` ✓audited GUARDED (Salt/MR/M4BridgeCover.lean:421) |
 | `Salt.MR.M4CoprimeBlockMeanSq` | GUARDED | 4 | `Salt.MR.m4_coprimeBlockMeanSq_trivial` ✓audited GUARDED (Salt/MR/M4NonCoprime.lean:366) |
-| `Salt.MR.M4DoorGates_gk` | GUARDED | 4 | `Salt.MR.s13_doorGates_of_arm_gk` GUARDED (Salt/MR/S13FramesA.lean:1308) · `Salt.MR.s13_doorGates_of_arm'_gk` GUARDED (Salt/MR/S13FramesA.lean:1372) |
+| `Salt.MR.M4DoorGates_gk` | GUARDED | 4 | `Salt.MR.s13_doorGates_of_arm_gk` GUARDED (Salt/MR/S13FramesA.lean:1308) · `Salt.MR.s13_doorGates_of_arm'_gk` GUARDED (Salt/MR/S13FramesA.lean:1366) |
 | `Salt.TwinBar.LiouvilleTwinDisp` | GUARDED | 4 | `Salt.TwinBar.liouvilleTwinDisp_of_two_objects` ✓audited GUARDED (Salt/TwinBar/TwinParitySieve.lean:812) |
 | `ProbabilityTheory.Kernel.AEFiniteKernelSupport` | GUARDED | 3 | `ProbabilityTheory.Kernel.aefiniteKernelSupport_zero` GUARDED (Salt/Entropy/Mathlib/KernelDisintegration.lean:714) |
 | `Salt.Entropy.Chowla.LogChowlaAffSupply` | GUARDED | 3 | `Salt.MR.logChowlaAffSupply_one_zero` ✓audited GUARDED (Salt/MR/AffineSupplyH.lean:37) |
@@ -390,11 +392,11 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.FlatHeadFormEpsW_band` | GUARDED | 3 | `Salt.MR.flat_head_uniform_xceil_epsW_band` ✓audited GUARDED (Salt/MR/FlatDoorAllGradesBand.lean:582) |
 | `Salt.MR.FlatHeadFormH` | GUARDED | 3 | `Salt.MR.flat_door_head_xceil_h_14` ✓audited GUARDED (Salt/MR/StridePairReceipt.lean:1840) · `Salt.MR.flat_door_head_xceil_h` ✓audited GUARDED (Salt/MR/StridePairReceipt.lean:1928) |
 | `Salt.MR.FlatHeadFormHG` | GUARDED | 3 | `Salt.MR.flat_door_head_xceil_h_g` ✓audited GUARDED (Salt/MR/StridePairReceiptG.lean:888) · `Salt.MR.flat_door_head_xceil_h_g14` ✓audited GUARDED (Salt/MR/StridePairReceiptG.lean:1235) |
-| `Salt.MR.FlatHeadFormHG_Z` | GUARDED | 3 | `Salt.MR.flat_door_head_xceil_h_Z` ✓audited GUARDED (Salt/MR/StrideDoorAllGrades.lean:673) |
+| `Salt.MR.FlatHeadFormHG_g12b` | GUARDED | 3 | `Salt.MR.flat_door_head_xceil_h_g12b` ✓audited GUARDED (Salt/MR/StridePairReceiptG12b.lean:841) |
 | `Salt.MR.FlatHeadFormHG_g12b_band` | GUARDED | 3 | `Salt.MR.flat_door_head_xceil_h_g12b_band` ✓audited GUARDED (Salt/MR/TierSBand.lean:664) |
-| `Salt.MR.FlatHeadFormU` | GUARDED | 3 | `Salt.MR.flatHeadFormU_trivial` ✓audited GUARDED (Salt/MR/FlatDoorUniform.lean:1106) |
+| `Salt.MR.FlatHeadFormU` | GUARDED | 3 | `Salt.MR.flatHeadFormU_trivial` ✓audited GUARDED (Salt/MR/FlatDoorUniform.lean:1075) |
 | `Salt.MR.M4BlockMeanSqSup` | GUARDED | 3 | `Salt.MR.m4_blockMeanSqSup_trivial` ✓audited GUARDED (Salt/MR/M4Join.lean:274) |
-| `Salt.MR.M4BlockMeanSqSupQH` | GUARDED | 3 | `Salt.MR.m4_blockMeanSqSupQH_of_classPriceH` ✓audited GUARDED (Salt/MR/HDoorSupply.lean:841) · `Salt.MR.m4_blockMeanSqSupQH_trivial` ✓audited GUARDED (Salt/MR/HDoorSupply.lean:890) |
+| `Salt.MR.M4BlockMeanSqSupQH` | GUARDED | 3 | `Salt.MR.m4_blockMeanSqSupQH_of_classPriceH` ✓audited GUARDED (Salt/MR/HDoorSupply.lean:835) · `Salt.MR.m4_blockMeanSqSupQH_trivial` ✓audited GUARDED (Salt/MR/HDoorSupply.lean:884) |
 | `Salt.MR.MSelect` | GUARDED | 3 | `Salt.MR.s13_MSelect_of_headroom` ✓audited GUARDED (Salt/MR/S13FramesA.lean:1018) |
 | `Salt.MR.MSelect'_L` | GUARDED | 3 | `Salt.MR.s13_MSelect'_L_of_headroom` ✓audited GUARDED (Salt/MR/S13FramesLinear.lean:605) · `Salt.MR.s13_MSelect'_L_of_halfWindow` ✓audited GUARDED (Salt/MR/S13FramesLinear.lean:662) |
 | `Salt.MR.S15Sel''_L_gk_T` | GUARDED | 3 | `Salt.MR.s15_sel''_L_gk_witness_flat_wide_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:4261) · `Salt.MR.s15_sel''_L_gk_witness_flat_bumped_win_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:4288) |
@@ -407,25 +409,25 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.Entropy.Chowla.TwinDetecting'` | GUARDED | 2 | `Salt.Entropy.Chowla.liouville_pinned` ✓audited GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:270) · `Salt.Entropy.Chowla.chi4w_detecting'` ✓audited GUARDED (Salt/Entropy/Chowla/PinDichotomy.lean:338) |
 | `Salt.HB.HasTwoFormGcdBound` | GUARDED | 2 | `Salt.HB.hasTwoFormGcdBound_of_modulus_one` ✓audited GUARDED (Salt/HB/RealPrimitive.lean:261) · `Salt.HB.hasTwoFormGcdBound_chi4` ✓audited GUARDED (Salt/HB/RealPrimitive.lean:270) · `Salt.HB.hasTwoFormGcdBound_chi8` ✓audited GUARDED (Salt/HB/RealPrimitive.lean:276) · +3 |
 | `Salt.HB.IsSignFunction` | GUARDED | 2 | `Salt.HB.isSignFunction_lamR` GUARDED (Salt/HB/SignLiouville.lean:55) |
-| `Salt.MR.BlockLive` | GUARDED | 2 | `Salt.MR.blockLive_winCutH_doorCoeffU_L` GUARDED (Salt/MR/M4RowSpineLinear.lean:1026) · `Salt.MR.blockLive_winCutH_doorCoeffU_L_gk` GUARDED (Salt/MR/M4RowSpineLinear.lean:1183) · `Salt.MR.blockLive_memSCoeff` GUARDED (Salt/MR/M4RowsChiZero.lean:121) · +2 |
+| `Salt.MR.BlockLive` | GUARDED | 2 | `Salt.MR.blockLive_winCutH_doorCoeffU_L` GUARDED (Salt/MR/M4RowSpineLinear.lean:1003) · `Salt.MR.blockLive_winCutH_doorCoeffU_L_gk` GUARDED (Salt/MR/M4RowSpineLinear.lean:1160) · `Salt.MR.blockLive_memSCoeff` GUARDED (Salt/MR/M4RowsChiZero.lean:121) · +2 |
 | `Salt.MR.FlatHeadFormEps` | GUARDED | 2 | `Salt.MR.flat_head_uniform_xceil_eps` ✓audited GUARDED (Salt/MR/FlatDoorEpsChain.lean:561) |
-| `Salt.MR.FlatHeadFormHG_g12b` | GUARDED | 2 | `Salt.MR.flat_door_head_xceil_h_g12b` ✓audited GUARDED (Salt/MR/StridePairReceiptG12b.lean:841) |
 | `Salt.MR.M4ChiSummedBlockMeanSqN` | GUARDED | 2 | `Salt.MR.m4_chiSummedBlockN_trivial` ✓audited GUARDED (Salt/MR/M4ChiSummed.lean:577) |
-| `Salt.MR.M4ChiSummedFreeRow_L` | GUARDED | 2 | `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_L` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:118) · `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_pool_L` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:3245) · `Salt.MR.m4_chiSummedFreeRow_trivial_L` GUARDED (Salt/MR/M4RowLinear.lean:5877) |
+| `Salt.MR.M4ChiSummedFreeRow_L` | GUARDED | 2 | `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_L` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:117) · `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_pool_L` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:3049) · `Salt.MR.m4_chiSummedFreeRow_trivial_L` GUARDED (Salt/MR/M4RowLinear.lean:5810) |
 | `Salt.MR.M4ClassBlockMeanSqH` | GUARDED | 2 | `Salt.MR.m4_classBlockMeanSqH_trivial` ✓audited GUARDED (Salt/MR/HDoorClose.lean:323) |
 | `Salt.MR.M4GradeGateL2` | GUARDED | 2 | `Salt.MR.m4_gradeGateL2_of_binder_split` ✓audited GUARDED (Salt/MR/M4DoorL2.lean:382) |
 | `Salt.MR.M4SievedDoorSqH` | GUARDED | 2 | `Salt.MR.m4_sievedDoorSqH_trivial` ✓audited GUARDED (Salt/MR/HDoorArc.lean:464) |
 | `Salt.MR.M4SievedDoorSqSup` | GUARDED | 2 | `Salt.MR.m4_sievedDoorSqSup_trivial` ✓audited GUARDED (Salt/MR/M4BridgePhase.lean:492) |
-| `Salt.MR.M4SievedDoorSqSupH` | GUARDED | 2 | `Salt.MR.m4_sievedDoorSqSupH_trivial` ✓audited GUARDED (Salt/MR/HDoorSupply.lean:749) |
+| `Salt.MR.M4SievedDoorSqSupH` | GUARDED | 2 | `Salt.MR.m4_sievedDoorSqSupH_trivial` ✓audited GUARDED (Salt/MR/HDoorSupply.lean:743) |
 | `Salt.MR.MSelect_L` | GUARDED | 2 | `Salt.MR.s13_MSelect_L_of_headroom` ✓audited GUARDED (Salt/MR/S13FramesLinear.lean:453) |
 | `Salt.MR.MSelect_L_gk` | GUARDED | 2 | `Salt.MR.s13_MSelect_L_of_headroom_gk` ✓audited GUARDED (Salt/MR/S13FramesLinear.lean:478) |
 | `Salt.MR.MaskSmooth` | GUARDED | 2 | `Salt.MR.lamTailWeightMask_support` ✓audited GUARDED (Salt/MR/LambdaChiMask.lean:186) · `Salt.MR.maskSmooth_one` GUARDED (Salt/MR/MobiusChiRamareUnion.lean:128) · `Salt.MR.maskTailWeight_support` ✓audited GUARDED (Salt/MR/MobiusChiRamareUnion.lean:234) |
 | `Salt.MR.MinorArcBoundTight` | GUARDED | 2 | `Salt.MR.minorArcBoundTight_twelve` ✓audited GUARDED (Salt/MR/ExitClose.lean:775) |
 | `Salt.MR.S15Sel''_L_T` | GUARDED | 2 | `Salt.MR.s15_sel''_L_witness_flat_charge_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:4180) · `Salt.MR.s15_sel''_L_witness_flat_wide_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:4238) |
-| `Salt.MR.S15Sel''_gk` | GUARDED | 2 | `Salt.MR.s15_sel''_witness_gk` GUARDED (Salt/MR/S15Witness.lean:1566) · `Salt.MR.s15_sel''_witness_gk'` GUARDED (Salt/MR/S15Witness.lean:1750) · `Salt.MR.s15_sel''_witness_wide` GUARDED (Salt/MR/S16Budget.lean:2313) |
+| `Salt.MR.S15Sel''_gk` | GUARDED | 2 | `Salt.MR.s15_sel''_witness_gk` GUARDED (Salt/MR/S15Witness.lean:1566) · `Salt.MR.s15_sel''_witness_gk'` GUARDED (Salt/MR/S15Witness.lean:1750) · `Salt.MR.s15_sel''_witness_wide` GUARDED (Salt/MR/S16Budget.lean:2302) |
 | `Salt.MR.S16BaseScaleCapEnd_L_gk` | GUARDED | 2 | `Salt.MR.s16_baseScaleCapEnd_L_of_xceil` ✓audited GUARDED (Salt/MR/KLever.lean:215) |
 | `Salt.MR.XCeilRiderStrictAt` | GUARDED | 2 | `Salt.MR.xceilRiderStrictAt_zero` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:4683) |
 | `Salt.SW.WellSpacedAt` | GUARDED | 2 | `Salt.SW.wellSpacedAt_parity_reps` ✓audited GUARDED (Salt/SW/DensityLogfree.lean:389) |
+| `HasLevel` | GUARDED | 1 | `Salt.SW.hasLevel_half` ✓audited GUARDED (Salt/SW/BombieriVinogradov.lean:39) |
 | `PieceObligationU` | GUARDED | 1 | `tail_obligation_vP1` ✓audited GUARDED (Salt/Maynard/GehTail.lean:510) · `head_obligation` GUARDED (Salt/Maynard/GehTypeI.lean:289) |
 | `SWAt` | GUARDED | 1 | `swat_zero_family` GUARDED (Salt/Maynard/GehDoor.lean:256) |
 | `SWAtData` | GUARDED | 1 | `GehAnchor.anchorSW` GUARDED (Salt/Maynard/GehAnchor.lean:263) |
@@ -437,8 +439,8 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.M4BlockMeanSqSupQ` | GUARDED | 1 | `Salt.MR.m4_blockMeanSqSupQ_of_classPrice` ✓audited GUARDED (Salt/MR/M4ClassPrice.lean:401) |
 | `Salt.MR.M4ChiFreeShiftBlockMeanSq` | GUARDED | 1 | `Salt.MR.m4_chiFreeShiftBlock_trivial` ✓audited GUARDED (Salt/MR/M4CoprimeSupply.lean:320) |
 | `Salt.MR.M4ChiShiftBlockMeanSq` | GUARDED | 1 | `Salt.MR.m4_chiShiftBlock_trivial` ✓audited GUARDED (Salt/MR/M4Maximal.lean:821) |
-| `Salt.MR.M4ChiSummedFreeRowBigH_L_gk` | GUARDED | 1 | `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_poolH_L_gk` ✓audited GUARDED (Salt/MR/S16ProducersH.lean:1240) |
-| `Salt.MR.M4ChiSummedFreeRow_gk` | GUARDED | 1 | `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_gk` GUARDED (Salt/MR/M4Assembly.lean:714) · `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_pool_gk` GUARDED (Salt/MR/M4AssemblyPool.lean:478) · `Salt.MR.m4_chiSummedFreeRow_trivial_gk` GUARDED (Salt/MR/M4ChiSummed.lean:1134) |
+| `Salt.MR.M4ChiSummedFreeRowBigH_L_gk` | GUARDED | 1 | `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_poolH_L_gk` ✓audited GUARDED (Salt/MR/S16ProducersH.lean:1217) |
+| `Salt.MR.M4ChiSummedFreeRow_gk` | GUARDED | 1 | `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_gk` GUARDED (Salt/MR/M4Assembly.lean:714) · `Salt.MR.m4_chiSummedFreeRow_of_doorGrade_pool_gk` GUARDED (Salt/MR/M4AssemblyPool.lean:473) · `Salt.MR.m4_chiSummedFreeRow_trivial_gk` GUARDED (Salt/MR/M4ChiSummed.lean:1134) |
 | `Salt.MR.M4ChiSummedFreeShiftBlock` | GUARDED | 1 | `Salt.MR.m4_chiSummedShiftBlock_trivial` ✓audited GUARDED (Salt/MR/M4ChiSummed.lean:425) |
 | `Salt.MR.M4CoprimeBlockMeanSqN` | GUARDED | 1 | `Salt.MR.m4_coprimeBlockMeanSqN_trivial` ✓audited GUARDED (Salt/MR/M4NonCoprime.lean:559) |
 | `Salt.MR.M4CoprimeChiBlockMeanSqN` | GUARDED | 1 | `Salt.MR.m4_coprimeChiBlockMeanSqN_trivial` ✓audited GUARDED (Salt/MR/M4CoprimeSupply.lean:168) |
@@ -446,21 +448,19 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.NearRat` | GUARDED | 1 | `Salt.MR.nearRat_zero` GUARDED (Salt/MR/BigXiArc.lean:217) · `Salt.MR.nearRat_of_pos` ✓audited GUARDED (Salt/MR/BigXiArc.lean:254) · `Salt.MR.nearRat_arc_zero` ✓audited GUARDED (Salt/MR/BigXiArc.lean:486) |
 | `Salt.MR.S16BaseScaleCapEnd_LH_gk` | GUARDED | 1 | `Salt.MR.s16_baseScaleCapEnd_LH_of_xceil` ✓audited GUARDED (Salt/MR/V7RatedH.lean:167) |
 | `Salt.MR.mrtGate` | GUARDED | 1 | `Salt.MR.mrtGate_of_sq_le` ✓audited GUARDED (Salt/MR/M4Exit.lean:173) · `Salt.MR.mrtGate_transfer` ✓audited GUARDED (Salt/MR/M4Exit.lean:212) |
-| `Salt.Twelve.WinSlackM` | GUARDED | 1 | `Salt.Twelve.winSlackM_ev` GUARDED (Salt/Twelve/GapsUncond.lean:460) |
 | `Salt.TwinBar.SieveAgree` | GUARDED | 1 | `Salt.TwinBar.sieveAgree_pair` ✓audited GUARDED (Salt/TwinBar/ParityWall.lean:442) |
 | `Salt.Vmvt.VmvtBound` | GUARDED | 1 | `Salt.Certs.cert_vmvt_witness` ✓audited GUARDED (Salt/Certs/Vmvt.lean:157) · `Salt.Vmvt.vmvt_base` ✓audited GUARDED (Salt/Vmvt/MeanValue.lean:260) · `Salt.Vmvt.vmvt_step_degen_branch` GUARDED (Salt/Vmvt/Step.lean:215) · +2 |
 | `Salt.MR.WellSpaced` | STRUCTURAL | 53 | — · witness `Salt.MR.wellspaced_discretize` (Salt/MR/USetThin.lean:242) +1 |
 | `Salt.MR.FibreWellSpaced` | STRUCTURAL | 40 | — · witness `Salt.MR.fibreWellSpaced_witness` (Salt/MR/VacuityWitnesses.lean:151) |
-| `Salt.Vk.VkSpaced` | STRUCTURAL | 3 | — |
+| `Salt.Vk.VkSpaced` | STRUCTURAL | 3 | — · witness `Salt.MR.vkSpaced_of_box_b34` (Salt/MR/StandaloneWitnesses.lean:218) +1 |
 | `Salt.Chen.windowDisjoint` | STRUCTURAL | 1 | — · witness `Salt.MR.windowDisjoint_witness` (Salt/MR/VacuityWitnesses.lean:2281) |
-| `Salt.MR.DoorArithFrameRho_L` | FRAME | 72 | — · witness `Salt.MR.doorArithFrameRho_L_witness` (Salt/MR/VacuityWitnesses.lean:800) |
-| `Salt.MR.DoorBaseFrame` | FRAME | 43 | — · witness `Salt.MR.doorBaseFrame_pow` (Salt/MR/GatedWitnesses.lean:465) +1 |
-| `Salt.MR.DoorBandBase_L_gk` | FRAME | 31 | — · witness `Salt.MR.doorBandBase_L_gk_witness` (Salt/MR/DoorBandBaseW.lean:341) |
+| `Salt.MR.DoorArithFrameRho_L` | FRAME | 73 | — · witness `Salt.MR.doorArithFrameRho_L_witness` (Salt/MR/VacuityWitnesses.lean:800) |
+| `Salt.MR.DoorBaseFrame` | FRAME | 44 | — · witness `Salt.MR.doorBaseFrame_witness` (Salt/MR/VacuityWitnesses.lean:817) +1 |
+| `Salt.MR.DoorBandBase_L_gk` | FRAME | 32 | — · witness `Salt.MR.doorBandBase_L_gk_witness` (Salt/MR/DoorBandBaseW.lean:341) |
 | `Salt.MR.DoorArithFrame` | FRAME | 26 | — · witness `Salt.MR.doorArithFrame_witness` (Salt/MR/VacuityWitnesses.lean:2186) |
-| `Salt.Entropy.Chowla.XCeilRider` | FRAME | 16 | — · witness `Salt.MR.xceilRider_witness` (Salt/MR/VacuityWitnesses.lean:1766) |
 | `Salt.MR.DoorArithFrameRho` | FRAME | 16 | — · witness `Salt.MR.doorArithFrameRho_witness` (Salt/MR/VacuityWitnesses.lean:807) |
 | `Salt.MR.DoorBandBase` | FRAME | 14 | — · witness `Salt.MR.doorBandBase_witness` (Salt/MR/DoorBandBaseW.lean:304) |
-| `Salt.MR.MRTBands` | FRAME | 7 | — · witness `Salt.MR.a3v_bands` (Salt/MR/MRTPropA3Vacuity.lean:78) +1 |
+| `Salt.MR.MRTBands` | FRAME | 7 | — · witness `Salt.MR.mrtBands_witness` (Salt/MR/MRTPropA3Vacuity.lean:717) +1 |
 | `Salt.MR.DoorBandBase_L` | FRAME | 4 | — · witness `Salt.MR.doorBandBase_L_witness` (Salt/MR/DoorBandBaseW.lean:329) |
 | `Salt.MR.XCeilRiderAt` | FRAME | 4 | — · witness `Salt.MR.xceilRiderAt_witness` (Salt/MR/VacuityWitnesses.lean:1772) |
 | `Salt.MR.DoorBandBase_gk` | FRAME | 3 | — · witness `Salt.MR.doorBandBase_gk_witness` (Salt/MR/DoorBandBaseW.lean:316) |
@@ -468,68 +468,69 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.GRowsZeroGate'''_gk` | FRAME | 3 | — · witness `Salt.MR.gRowsZeroGate'''_gk_witness` (Salt/MR/VacuityWitnesses.lean:1222) |
 | `Salt.TwinBar.CorrWindow` | FRAME | 3 | — · witness `Salt.MR.corrWindow_witness` (Salt/MR/VacuityWitnesses.lean:2531) |
 | `Salt.MR.CellGates` | FRAME | 2 | — · witness `Salt.MR.cellGates_witness` (Salt/MR/VacuityWitnesses.lean:2239) |
-| `Salt.MR.S16BaseScaleCap96_gk` | FRAME | 2 | — |
-| `Salt.MR.GRowsZeroGate` | FRAME | 1 | — |
+| `Salt.MR.S16BaseScaleCap96_gk` | FRAME | 2 | — · witness `Salt.MR.s16BaseScaleCap96_gk_witness` (Salt/MR/StandaloneWitnessesB38.lean:405) |
+| `Salt.MR.GRowsZeroGate` | FRAME | 1 | — · witness `Salt.MR.gRowsZeroGate_witness` (Salt/MR/StandaloneWitnessesB36.lean:151) |
 | `Salt.MR.GRowsZeroGate''_L` | FRAME | 1 | — · witness `Salt.MR.gRowsZeroGate''_L_witness` (Salt/MR/VacuityWitnesses.lean:1258) |
 | `Salt.MR.Lemma4Datum` | FRAME | 1 | — · witness `Salt.MR.lemma4Datum_witness` (Salt/MR/VacuityWitnesses.lean:2459) +1 |
 | `Salt.MR.MRTPropA3Ambient` | FRAME | 1 | — · witness `Salt.MR.mrtPropA3Ambient_witness` (Salt/MR/MRTPropA3Vacuity.lean:726) |
-| `Salt.MR.S16BaseScaleCapL_gk` | FRAME | 1 | — |
-| `Salt.MR.S16BaseScaleCap_gk` | FRAME | 1 | — |
+| `Salt.MR.S16BaseScaleCapL_gk` | FRAME | 1 | — · witness `Salt.MR.s16BaseScaleCapL_gk_witness` (Salt/MR/StandaloneWitnessesB37.lean:444) |
+| `Salt.MR.S16BaseScaleCap_gk` | FRAME | 1 | — · witness `Salt.MR.s16BaseScaleCap_gk_witness` (Salt/MR/StandaloneWitnessesB38.lean:390) +1 |
 | `Salt.MR.XCeilGateAt` | FRAME | 1 | — · witness `Salt.MR.xceilGateAt_witness` (Salt/MR/VacuityWitnesses.lean:1761) |
 | `Salt.TwinBar.CorrWindowStrong` | FRAME | 1 | — |
-| `Salt.MR.ShortIntervalDatum` | OPEN | 98 | — · witness `Salt.MR.w474_c47` (Salt/MR/DoorRowCarriedW/Window.lean:276) +2 |
-| `Salt.SW.NoSiegelZerosAt` | OPEN | 90 | — |
-| `Salt.MR.CofactorSocket` | OPEN | 47 | — · witness `Salt.MR.capw_socket` (Salt/MR/DoorCapBasePerBlockW.lean:313) +1 |
+| `Salt.MR.S16CofactorSupply_L_gk` | AT-SOME-PARAMETER | 34 | under `∃`: `Salt.MR.cofkR_cofactorSupply_L_gk_rated` (Salt/MR/V7Rated.lean:164) +1 |
+| `Salt.Entropy.Chowla.MRTUniformityXiL2` | AT-SOME-PARAMETER | 24 | under `∃`: `Salt.MR.mrtUniformityXiL2_holds_flat` (Salt/MR/DoorReceipt.lean:950) +2 |
+| `Salt.Entropy.Chowla.MRTUniformityXi` | AT-SOME-PARAMETER | 23 | under `∃`: `Salt.MR.mrtUniformityXi_holds_flat` (Salt/MR/DoorReceipt.lean:1013) +1 |
+| `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` | AT-SOME-PARAMETER | 21 | under `∃`: `Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride` (Salt/MR/StridePairReceipt.lean:2088) +5 |
+| `Salt.MR.S16CofactorSupply_LH_gk` | AT-SOME-PARAMETER | 16 | under `∃`: `Salt.MR.cofkR_cofactorSupply_L_gk_rated_h_b9` (Salt/MR/V7RatedH.lean:478) +1 |
+| `Salt.MR.CaseASocket2` | AT-SOME-PARAMETER | 12 | under `∃`: `Salt.MR.exists_caseASocket2` (Salt/MR/SuppliedSockets.lean:115) |
+| `Salt.Entropy.Chowla.MRTUniformityXiL2H` | AT-SOME-PARAMETER | 7 | under `∃`: `Salt.MR.mrtUniformityXiL2H_holds_flat` (Salt/MR/StridePairReceipt.lean:2003) +1 |
+| `Salt.MR.TwistedWindowPriceGated` | AT-SOME-PARAMETER | 7 | under `∃`: `Salt.MR.twisted_window_price_gated_holds` (Salt/MR/TwistedEdge.lean:1108) |
+| `Salt.TwinBar.AffFullRangeAt` | AT-SOME-PARAMETER | 5 | under `∃`: `Salt.MR.ladder_affFullRange_g12b` (Salt/MR/TierSLadder.lean:255) |
+| `Salt.Twelve.WinSlackM` | AT-SOME-PARAMETER | 1 | under `∃`: `Salt.Twelve.winSlackM_ev` (Salt/Twelve/GapsUncond.lean:448) |
+| `Salt.TwinBar.Admissible` | AT-SOME-PARAMETER | 1 | under `∃`: `Salt.TwinBar.admissible_witness` (Salt/TwinBar/Constrained.lean:377) |
+| `Salt.SW.NoSiegelZerosAt` | OPEN | 132 | — |
+| `Salt.MR.CofactorSocket` | OPEN | 47 | — · witness `Salt.MR.cofactorSocket_trivial` (Salt/MR/VacuityWitnesses.lean:847) +1 |
 | `Salt.MR.DoorRowZeroBase_L_gk` | OPEN | 35 | — · witness `Salt.MR.doorRowZeroBase_L_gk_witness` (Salt/MR/GatedWitnesses.lean:119) |
-| `Salt.MR.DoorCapBasePerBlock_L_gk` | OPEN | 22 | — · witness `Salt.MR.doorCapBasePerBlock_L_gk_witness` (Salt/MR/DoorCapBasePerBlockW.lean:647) |
-| `Salt.MR.S16BandLaneCBoundedLH_winU` | OPEN | 22 | — · witness `Salt.MR.winUAwin_spec` (Salt/MR/JointWitnessesSide.lean:286) +1 |
+| `Salt.MR.DoorCapBasePerBlock_L_gk` | OPEN | 26 | — · witness `Salt.MR.doorCapBasePerBlock_L_gk_witness` (Salt/MR/DoorCapBasePerBlockW.lean:647) |
 | `Salt.MR.DoorFuseFrame` | OPEN | 21 | — |
 | `Salt.TwinBar.DirichletSevenEighths` | OPEN | 21 | — |
 | `Salt.HB.N9Regime` | OPEN | 19 | — |
-| `Salt.MR.S16BandLaneCBoundedL_winU` | OPEN | 19 | — · witness `Salt.MR.s16_bandLaneWinL_holdsU` (Salt/MR/S16ComposeV4.lean:103) |
 | `Salt.MR.DoorFuseFrame_L_gk` | OPEN | 18 | — · witness `Salt.MR.doorFuseFrame_L_gk_witness` (Salt/MR/GatedWitnesses.lean:700) |
-| `Salt.Entropy.Chowla.MRTUniformityXiL2AffW` | OPEN | 17 | — · witness `Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride` (Salt/MR/StridePairReceipt.lean:2088) +5 |
-| `Salt.MR.A2Frame3` | OPEN | 15 | — |
+| `Salt.MR.A2Frame3` | OPEN | 15 | — · witness `Salt.MR.a2Frame3_w474_witness` (Salt/MR/A2Frame3W.lean:154) |
 | `Salt.MR.DoorRowEndBase_L_gk` | OPEN | 13 | — · witness `Salt.MR.doorRowEndBase_L_gk_witness` (Salt/MR/GatedWitnesses.lean:326) |
+| `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk` | OPEN | 13 | — · witness `Salt.MR.doorCapErrWS_L_gk_w474_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:183) |
 | `Salt.MR.S15CrossingBound_L_gk` | OPEN | 13 | — |
-| `Salt.Entropy.Chowla.MRTUniformity` | OPEN | 12 | — · witness `Salt.MR.mrtUniformity_one` (Salt/MR/DoorFailsWitnesses.lean:108) |
 | `Salt.MR.DoorRowZeroBase` | OPEN | 12 | — · witness `Salt.MR.doorRowZeroBase_witness` (Salt/MR/GatedWitnesses.lean:87) |
-| `Salt.MR.CaseASocket2` | OPEN | 11 | — |
-| `Salt.MR.G2Scaffold.DoorCapErrWS_L_gk` | OPEN | 11 | — |
-| `Salt.MR.S16BandLaneCBoundedL_win` | OPEN | 10 | — · witness `Salt.MR.capWinAwin_spec` (Salt/MR/JointWitnesses.lean:430) +2 |
+| `Salt.Entropy.Chowla.MRTUniformity` | OPEN | 11 | — · witness `Salt.MR.mrtUniformity_one` (Salt/MR/DoorFailsWitnesses.lean:108) |
 | `Salt.RH.GRHDirichlet` | OPEN | 10 | — |
 | `Salt.HB.N7Exit` | OPEN | 9 | — |
 | `Salt.MR.A2Frame` | OPEN | 9 | — |
 | `Salt.MR.DoorRowCarriedT0` | OPEN | 9 | — · witness `Salt.MR.doorRowCarriedT0_witness` (Salt/MR/DoorRowCarriedT0W.lean:569) |
 | `Salt.HB.IsAdditiveOn` | OPEN | 8 | — · witness `Salt.MR.isAdditiveOn_witness` (Salt/MR/VacuityWitnesses.lean:232) |
-| `Salt.MR.DoorFuseFrame_L` | OPEN | 8 | — · witness `Salt.MR.doorFuseFrame_L_pow` (Salt/MR/GatedWitnesses.lean:527) +1 |
-| `Salt.MR.M4DoorGates_L` | OPEN | 8 | — · witness `Salt.MR.m4DoorGates_L_of_arm` (Salt/MR/VacuityWitnesses.lean:1558) +1 |
-| `Salt.MR.PocketSocket` | OPEN | 8 | — |
+| `Salt.MR.DoorFuseFrame_L` | OPEN | 8 | — · witness `Salt.MR.doorFuseFrame_L_witness` (Salt/MR/GatedWitnesses.lean:677) +1 |
+| `Salt.MR.M4DoorGates_L` | OPEN | 8 | — · witness `Salt.MR.m4DoorGates_L_witness` (Salt/MR/VacuityWitnesses.lean:1634) +1 |
+| `Salt.MR.PocketSocket` | OPEN | 8 | — · witness `Salt.MR.pocketSocket_witness` (Salt/MR/StandaloneWitnessesB37.lean:419) |
 | `Salt.MR.DoorFuseFrame_pool'_L_gk` | OPEN | 7 | — · witness `Salt.MR.doorFuseFrame_pool'_L_gk_witness` (Salt/MR/GatedWitnesses.lean:179) +1 |
 | `Salt.MR.DoorRowZeroBase_L` | OPEN | 7 | — · witness `Salt.MR.doorRowZeroBase_L_witness` (Salt/MR/GatedWitnesses.lean:107) |
-| `Salt.MR.M4SievedDoorSq_L_gk` | OPEN | 7 | — · witness `Salt.MR.m4_sievedDoorSq_trivial_L_gk` (Salt/MR/SievedDoorSqLW.lean:48) +1 |
-| `Salt.MR.TwistedWindowPriceGated` | OPEN | 7 | — · witness `Salt.MR.twisted_window_price_gated_holds` (Salt/MR/TwistedEdge.lean:1108) |
-| `Salt.Entropy.Chowla.MRTUniformityXiL2H` | OPEN | 6 | — · witness `Salt.MR.mrtUniformityXiL2H_holds_flat` (Salt/MR/StridePairReceipt.lean:2003) +1 |
-| `Salt.MR.DoorCapErrWS` | OPEN | 6 | — |
+| `Salt.MR.M4SievedDoorSq_L_gk` | OPEN | 7 | — · witness `Salt.MR.m4_sievedDoorSq_trivial_L_gk_witness` (Salt/MR/SievedDoorSqLW.lean:68) +1 |
+| `Salt.MR.S15CrossingBound_LH_gk` | OPEN | 7 | — |
+| `Salt.MR.DoorCapErrWS` | OPEN | 6 | — · witness `Salt.MR.doorCapErrWS_w474_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:85) |
 | `Salt.MR.DoorRowCarriedT0_L` | OPEN | 6 | — · witness `Salt.MR.doorRowCarriedT0_L_witness` (Salt/MR/DoorRowCarriedT0W.lean:622) |
-| `Salt.MR.S15CrossingBound_LH_gk` | OPEN | 6 | — |
 | `Salt.MR.TLBlockGates` | OPEN | 6 | — · witness `Salt.MR.tlBlockGates_witness` (Salt/MR/GatedWitnesses.lean:738) |
-| `Salt.Entropy.Chowla.MRTUniformityXiL2Set` | OPEN | 5 | — |
+| `Salt.Entropy.Chowla.MRTUniformityXiL2Set` | OPEN | 5 | — · witness `Salt.MR.mrtUniformityXiL2Set_witness` (Salt/MR/StandaloneWitnesses.lean:144) |
 | `Salt.MR.DoorCapBase` | OPEN | 5 | — |
 | `Salt.MR.DoorRowCarriedT0_L_gk` | OPEN | 5 | — · witness `Salt.MR.doorRowCarriedT0_L_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:733) |
 | `Salt.MR.DoorRowCarried_L_gk` | OPEN | 5 | — · witness `Salt.MR.doorRowCarried_L_gk_witness` (Salt/MR/DoorRowCarriedLW.lean:652) |
-| `Salt.MR.DoorRowEndBase` | OPEN | 5 | — |
+| `Salt.MR.DoorRowEndBase` | OPEN | 5 | — · witness `Salt.MR.doorRowEndBase_witness` (Salt/MR/StandaloneWitnesses.lean:329) |
 | `Salt.MR.DoorRowEndBase_L` | OPEN | 5 | — · witness `Salt.MR.doorRowEndBase_L_witness` (Salt/MR/GatedWitnesses.lean:313) |
 | `Salt.MR.Lemma4Comparison` | OPEN | 5 | — |
-| `Salt.MR.M4SievedDoorSqH_L_gk` | OPEN | 5 | — |
-| `Salt.MR.S16BandLaneCBoundedLH_win` | OPEN | 5 | — · witness `Salt.MR.winLHAwin_spec` (Salt/MR/JointWitnessesSide.lean:312) +1 |
-| `Salt.TwinBar.AffFullRangeAt` | OPEN | 5 | — · witness `Salt.MR.ladder_affFullRange_g12b` (Salt/MR/TierSLadder.lean:255) +2 |
-| `Salt.Entropy.Chowla.logChowlaFailsAff` | OPEN | 4 | — |
+| `Salt.MR.M4SievedDoorSqH_L_gk` | OPEN | 5 | — · witness `Salt.MR.m4SievedDoorSqH_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB38.lean:549) |
+| `Salt.Entropy.Chowla.logChowlaFailsAff` | OPEN | 4 | — · witness `Salt.MR.logChowlaFailsAff_witness` (Salt/MR/StandaloneWitnessesB37.lean:169) |
 | `Salt.MR.DoorCapBasePerBlock_gk` | OPEN | 4 | — · witness `Salt.MR.doorCapBasePerBlock_gk_witness` (Salt/MR/DoorCapBasePerBlockW.lean:635) |
-| `Salt.MR.DoorFuseFrame_pool` | OPEN | 4 | — |
+| `Salt.MR.DoorFuseFrame_pool` | OPEN | 4 | — · witness `Salt.MR.doorFuseFrame_pool_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:227) |
 | `Salt.MR.M4ChiDyadicRowMeanSq` | OPEN | 4 | — · witness `Salt.MR.m4ChiDyadicRowMeanSq_four` (Salt/MR/VacuityWitnesses.lean:2002) |
 | `Salt.MR.M4ChiFreeRowMeanSq` | OPEN | 4 | — · witness `Salt.MR.m4ChiFreeRowMeanSq_four` (Salt/MR/VacuityWitnesses.lean:392) |
-| `Salt.MR.M4CoprimeBlockMeanSq_L_gk` | OPEN | 4 | — |
+| `Salt.MR.M4CoprimeBlockMeanSq_L_gk` | OPEN | 4 | — · witness `Salt.MR.m4CoprimeBlockMeanSq_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:301) |
 | `Salt.MR.M4RowMeanSq` | OPEN | 4 | — · witness `Salt.MR.m4RowMeanSq_four` (Salt/MR/VacuityWitnesses.lean:419) |
 | `Salt.MR.S13CapGate` | OPEN | 4 | — |
 | `EHall` | OPEN | 3 | — |
@@ -537,35 +538,39 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.HB.FulcrumQualityPoly` | OPEN | 3 | — |
 | `Salt.HB.Lemma5Eval` | OPEN | 3 | — |
 | `Salt.MR.CofactorBulkL` | OPEN | 3 | — |
-| `Salt.MR.DoorCapErrWS_gk` | OPEN | 3 | — |
+| `Salt.MR.DoorCapErrWS_gk` | OPEN | 3 | — · witness `Salt.MR.doorCapErrWS_gk_w474_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:121) |
 | `Salt.MR.DoorFuseFrame_pool'_L` | OPEN | 3 | — · witness `Salt.MR.doorFuseFrame_pool'_L_witness` (Salt/MR/GatedWitnesses.lean:173) +1 |
 | `Salt.MR.DoorRowCarried` | OPEN | 3 | — · witness `Salt.MR.doorRowCarried_witness` (Salt/MR/DoorRowCarriedWitness.lean:30) |
 | `Salt.MR.HalaszIntegersChi` | OPEN | 3 | — |
-| `Salt.MR.M4ChiBlockMeanSq` | OPEN | 3 | — |
+| `Salt.MR.M4ChiBlockMeanSq` | OPEN | 3 | — · witness `Salt.MR.m4ChiBlockMeanSq_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:436) |
 | `Salt.MR.M4ChiRowMeanSq` | OPEN | 3 | — · witness `Salt.MR.m4ChiRowMeanSq_four` (Salt/MR/VacuityWitnesses.lean:1945) |
 | `Salt.MR.M4RowDatumAt` | OPEN | 3 | — · witness `Salt.MR.m4RowDatumAt_four` (Salt/MR/VacuityWitnesses.lean:2090) |
-| `Salt.MR.M4RowMeanSqLam` | OPEN | 3 | — |
-| `Salt.MR.PocketSocket3Gen` | OPEN | 3 | — |
-| `Salt.MR.S13CapGatePerBlock_L_gk` | OPEN | 3 | — · witness `Salt.MR.capw_gate_L_gk` (Salt/MR/DoorCapBasePerBlockW.lean:554) |
+| `Salt.MR.M4RowMeanSqLam` | OPEN | 3 | — · witness `Salt.MR.m4RowMeanSqLam_trivial_witness` (Salt/MR/StandaloneWitnessesB44.lean:73) |
+| `Salt.MR.PocketSocket3Gen` | OPEN | 3 | — · witness `Salt.MR.pocketSocket3Gen_witness` (Salt/MR/StandaloneWitnessesB37.lean:429) |
+| `Salt.MR.S13CapGatePerBlock_L_gk` | OPEN | 3 | — · witness `Salt.MR.s13CapGatePerBlock_L_gk_witness` (Salt/MR/DoorCapBasePerBlockW.lean:684) +1 |
 | `Salt.MR.TLBlockGatesLoc` | OPEN | 3 | — · witness `Salt.MR.tlBlockGatesLoc_witness` (Salt/MR/GatedWitnesses.lean:827) |
 | `Salt.TwinBar.LiouvilleTwinDispLog` | OPEN | 3 | — |
 | `Salt.TwinBar.SiegelSequence` | OPEN | 3 | — |
 | `GEH_min` | OPEN | 2 | — · witness `Salt.MR.GEH_min_zero` (Salt/MR/JointWitnesses.lean:98) |
 | `Salt.Entropy.Chowla.MRTUniformityXiH` | OPEN | 2 | — |
-| `Salt.Entropy.Chowla.MRTUniformityXiL2Aff` | OPEN | 2 | — |
+| `Salt.Entropy.Chowla.MRTUniformityXiL2Aff` | OPEN | 2 | — · witness `Salt.MR.mrtUniformityXiL2Aff_witness` (Salt/MR/StandaloneWitnessesB36.lean:54) |
 | `Salt.Fulcrum.FulcrumQualityMin` | OPEN | 2 | — |
 | `Salt.MR.DoorCapBasePerBlock` | OPEN | 2 | — · witness `Salt.MR.doorCapBasePerBlock_witness` (Salt/MR/DoorCapBasePerBlockW.lean:624) |
-| `Salt.MR.DoorFuseFrame_pool'` | OPEN | 2 | — · witness `Salt.MR.doorFuseFrame_pool'_of_gates_decay_at` (Salt/MR/JointWitnesses.lean:221) |
-| `Salt.MR.DoorFuseFrame_pool_L` | OPEN | 2 | — |
+| `Salt.MR.DoorFuseFrame_pool'` | OPEN | 2 | — · witness `Salt.MR.doorFuseFrame_pool'_witness` (Salt/MR/StandaloneWitnessesB36.lean:234) +1 |
+| `Salt.MR.DoorFuseFrame_pool_L` | OPEN | 2 | — · witness `Salt.MR.doorFuseFrame_pool_L_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:219) |
 | `Salt.MR.DoorRowCarriedJoin_L_gk` | OPEN | 2 | — · witness `Salt.MR.doorRowCarriedJoin_L_gk_witness` (Salt/MR/DoorRowCarriedLW.lean:679) |
 | `Salt.MR.DoorRowCarriedPool_L_gk` | OPEN | 2 | — · witness `Salt.MR.doorRowCarriedPool_L_gk_witness` (Salt/MR/DoorRowCarriedLW.lean:665) |
 | `Salt.MR.DoorRowCarried_L` | OPEN | 2 | — · witness `Salt.MR.doorRowCarried_L_witness` (Salt/MR/DoorRowCarriedLW.lean:485) |
 | `Salt.MR.FlatCapstoneFormHG_g12b_band` | OPEN | 2 | — · witness `Salt.MR.flatCapstoneFormHG_g12b_band_witness` (Salt/MR/GatedWitnesses.lean:1197) |
 | `Salt.MR.FlatConditionalForm` | OPEN | 2 | — · witness `Salt.MR.flatConditionalForm_witness` (Salt/MR/GatedWitnesses.lean:883) |
 | `Salt.MR.FlatConditionalFormEpsW` | OPEN | 2 | — · witness `Salt.MR.flatConditionalFormEpsW_witness` (Salt/MR/GatedWitnesses.lean:969) |
+| `Salt.MR.FlatConditionalFormHG_Z` | OPEN | 2 | — · witness `Salt.MR.flatConditionalFormHG_Z_witness` (Salt/MR/GatedWitnesses.lean:1258) |
+| `Salt.MR.FlatConditionalFormHG_g12b` | OPEN | 2 | — · witness `Salt.MR.flatConditionalFormHG_g12b_witness` (Salt/MR/GatedWitnesses.lean:1179) |
 | `Salt.MR.FlatConditionalFormHG_g12b_band` | OPEN | 2 | — · witness `Salt.MR.flatConditionalFormHG_g12b_band_witness` (Salt/MR/GatedWitnesses.lean:1206) |
 | `Salt.MR.FlatKswinForm` | OPEN | 2 | — · witness `Salt.MR.flatKswinForm_witness` (Salt/MR/GatedWitnesses.lean:201) |
 | `Salt.MR.FlatKswinFormEpsW` | OPEN | 2 | — · witness `Salt.MR.flatKswinFormEpsW_witness` (Salt/MR/GatedWitnesses.lean:220) |
+| `Salt.MR.FlatKswinFormHG_Z` | OPEN | 2 | — |
+| `Salt.MR.FlatKswinFormHG_g12b` | OPEN | 2 | — |
 | `Salt.MR.FlatKswinFormHG_g12b_band` | OPEN | 2 | — · witness `Salt.MR.flatKswinFormHG_g12b_band_witness` (Salt/MR/GatedWitnesses.lean:1216) |
 | `Salt.MR.FlatRoadExitFormH` | OPEN | 2 | — · witness `Salt.MR.flatRoadExitFormH_witness` (Salt/MR/GatedWitnesses.lean:1109) |
 | `Salt.MR.FlatRoadExitFormHG_g12b_band` | OPEN | 2 | — · witness `Salt.MR.flatRoadExitFormHG_g12b_band_witness` (Salt/MR/GatedWitnesses.lean:1188) |
@@ -573,26 +578,26 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.M4ChiFreeRowMeanSq_L` | OPEN | 2 | — · witness `Salt.MR.m4ChiFreeRowMeanSq_L_four` (Salt/MR/VacuityWitnesses.lean:1910) |
 | `Salt.MR.M4ChiFreeRowMeanSq_L_gk` | OPEN | 2 | — · witness `Salt.MR.m4ChiFreeRowMeanSq_L_gk_four` (Salt/MR/VacuityWitnesses.lean:1927) |
 | `Salt.MR.M4ChiMaximalStep` | OPEN | 2 | — |
-| `Salt.MR.M4ChiSummedBlockMeanSqNH_L_gk` | OPEN | 2 | — |
-| `Salt.MR.M4CoprimeBlockMeanSq_L` | OPEN | 2 | — |
+| `Salt.MR.M4ChiSummedBlockMeanSqNH_L_gk` | OPEN | 2 | — · witness `Salt.MR.m4ChiSummedBlockMeanSqNH_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB38.lean:458) +1 |
+| `Salt.MR.M4CoprimeBlockMeanSq_L` | OPEN | 2 | — · witness `Salt.MR.m4CoprimeBlockMeanSq_L_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:294) |
 | `Salt.MR.M4DoorL2HeadDemand` | OPEN | 2 | — · witness `Salt.MR.m4DoorL2HeadDemand_witness` (Salt/MR/GatedWitnesses.lean:291) |
-| `Salt.MR.MRTBandCount` | OPEN | 2 | — · witness `Salt.MR.a3v_bandCount` (Salt/MR/MRTPropA3Vacuity.lean:170) +1 |
+| `Salt.MR.MRTBandCount` | OPEN | 2 | — · witness `Salt.MR.mrtBandCount_witness` (Salt/MR/MRTPropA3Vacuity.lean:722) +1 |
 | `Salt.MR.MRTDoorAllGrades` | OPEN | 2 | — |
 | `Salt.MR.MRTLargeRangeEquidistributionFixed` | OPEN | 2 | — |
 | `Salt.MR.MRTThmA1` | OPEN | 2 | — |
-| `Salt.MR.PocketSocket3` | OPEN | 2 | — |
+| `Salt.MR.PocketSocket3` | OPEN | 2 | — · witness `Salt.MR.pocketSocket3_witness` (Salt/MR/StandaloneWitnessesB37.lean:369) |
 | `Salt.Parity.TwinSufficient` | OPEN | 2 | — |
 | `Salt.Twelve.PiAsymp` | OPEN | 2 | — · witness `Salt.MR.piAsymp_witness` (Salt/MR/VacuityWitnesses.lean:2701) |
 | `Salt.TwinBar.InfinitelyManySiegelZeros` | OPEN | 2 | — |
+| `Salt.TwinBar.SieveAgreeCorr` | OPEN | 2 | — · witness `Salt.MR.sieveAgreeCorr_pair_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:248) |
 | `Salt.TwinBar.TwinB_min` | OPEN | 2 | — |
-| `HasLevel` | OPEN | 1 | — · witness `Salt.MR.hasLevel_witness` (Salt/MR/VacuityWitnesses.lean:221) |
 | `Salt.Chen.TripleP` | OPEN | 1 | — · witness `Salt.MR.tripleP_witness` (Salt/MR/VacuityWitnesses.lean:2338) |
 | `Salt.Entropy.Chowla.MRTUniformityXiAff` | OPEN | 1 | — |
 | `Salt.Entropy.Chowla.logChowlaFails` | OPEN | 1 | — · witness `Salt.MR.logChowlaFails_one_witness` (Salt/MR/DoorFailsWitnesses.lean:104) |
-| `Salt.Fulcrum.SiegelModulusUnbounded` | OPEN | 1 | — |
+| `Salt.Fulcrum.SiegelModulusUnbounded` | OPEN | 1 | — · witness `Salt.MR.siegelModulusUnbounded_witness` (Salt/MR/StandaloneWitnesses.lean:176) |
 | `Salt.HB.NoSiegelZerosPoly` | OPEN | 1 | — |
 | `Salt.LS.Spaced` | OPEN | 1 | — · witness `Salt.MR.spaced_witness` (Salt/MR/VacuityWitnesses.lean:2300) |
-| `Salt.MR.BigXiArc` | OPEN | 1 | — |
+| `Salt.MR.BigXiArc` | OPEN | 1 | — · witness `Salt.MR.bigXiArc_witness` (Salt/MR/StandaloneWitnesses.lean:305) |
 | `Salt.MR.DoorCapBasePerBlock_L` | OPEN | 1 | — · witness `Salt.MR.doorCapBasePerBlock_L_witness` (Salt/MR/DoorCapBasePerBlockW.lean:659) |
 | `Salt.MR.DoorCapBase_L` | OPEN | 1 | — |
 | `Salt.MR.DoorCapBase_L_gk` | OPEN | 1 | — |
@@ -609,8 +614,6 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.FlatConditionalFormEpsW_band` | OPEN | 1 | — · witness `Salt.MR.flatConditionalFormEpsW_band_witness` (Salt/MR/GatedWitnesses.lean:1025) |
 | `Salt.MR.FlatConditionalFormH` | OPEN | 1 | — · witness `Salt.MR.flatConditionalFormH_witness` (Salt/MR/GatedWitnesses.lean:1126) |
 | `Salt.MR.FlatConditionalFormHG` | OPEN | 1 | — · witness `Salt.MR.flatConditionalFormHG_witness` (Salt/MR/GatedWitnesses.lean:1152) |
-| `Salt.MR.FlatConditionalFormHG_Z` | OPEN | 1 | — · witness `Salt.MR.flatConditionalFormHG_Z_witness` (Salt/MR/GatedWitnesses.lean:1258) |
-| `Salt.MR.FlatConditionalFormHG_g12b` | OPEN | 1 | — · witness `Salt.MR.flatConditionalFormHG_g12b_witness` (Salt/MR/GatedWitnesses.lean:1179) |
 | `Salt.MR.FlatConditionalFormU` | OPEN | 1 | — · witness `Salt.MR.flatConditionalFormU_witness` (Salt/MR/GatedWitnesses.lean:1080) |
 | `Salt.MR.FlatDoorL2Form` | OPEN | 1 | — · witness `Salt.MR.flatDoorL2Form_witness` (Salt/MR/GatedWitnesses.lean:863) |
 | `Salt.MR.FlatDoorL2FormEps` | OPEN | 1 | — · witness `Salt.MR.flatDoorL2FormEps_witness` (Salt/MR/GatedWitnesses.lean:898) |
@@ -622,8 +625,6 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.FlatKswinFormEpsW_band` | OPEN | 1 | — · witness `Salt.MR.flatKswinFormEpsW_band_witness` (Salt/MR/GatedWitnesses.lean:233) |
 | `Salt.MR.FlatKswinFormH` | OPEN | 1 | — |
 | `Salt.MR.FlatKswinFormHG` | OPEN | 1 | — |
-| `Salt.MR.FlatKswinFormHG_Z` | OPEN | 1 | — |
-| `Salt.MR.FlatKswinFormHG_g12b` | OPEN | 1 | — |
 | `Salt.MR.FlatKswinFormU` | OPEN | 1 | — · witness `Salt.MR.flatKswinFormU_witness` (Salt/MR/GatedWitnesses.lean:248) |
 | `Salt.MR.FlatRoadExitFormHG` | OPEN | 1 | — · witness `Salt.MR.flatRoadExitFormHG_witness` (Salt/MR/GatedWitnesses.lean:1135) |
 | `Salt.MR.FlatRoadExitFormHG_Z` | OPEN | 1 | — · witness `Salt.MR.flatRoadExitFormHG_Z_witness` (Salt/MR/GatedWitnesses.lean:1235) |
@@ -639,34 +640,32 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.FlatSocketFormEpsW_band` | OPEN | 1 | — · witness `Salt.MR.flatSocketFormEpsW_band_witness` (Salt/MR/GatedWitnesses.lean:981) |
 | `Salt.MR.FlatSocketFormU` | OPEN | 1 | — · witness `Salt.MR.flatSocketFormU_witness` (Salt/MR/GatedWitnesses.lean:1040) |
 | `Salt.MR.L2KernelUniform` | OPEN | 1 | — |
-| `Salt.MR.M4BlockMeanSqBlk2` | OPEN | 1 | — |
-| `Salt.MR.M4BlockMeanSqBlk2H_L_gk` | OPEN | 1 | — |
-| `Salt.MR.M4ChiSummedBlockMeanSqN_L` | OPEN | 1 | — |
-| `Salt.MR.M4ChiSummedBlockMeanSqN_L_gk` | OPEN | 1 | — |
-| `Salt.MR.M4ChiSummedFreeShiftBlockH_L_gk` | OPEN | 1 | — |
-| `Salt.MR.M4CoprimeBlockMeanSqN_L` | OPEN | 1 | — |
-| `Salt.MR.M4SievedDoorSqBlk2` | OPEN | 1 | — |
-| `Salt.MR.M4SievedDoorSqBlk2H_L_gk` | OPEN | 1 | — |
+| `Salt.MR.M4BlockMeanSqBlk2` | OPEN | 1 | — · witness `Salt.MR.m4BlockMeanSqBlk2_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:101) |
+| `Salt.MR.M4BlockMeanSqBlk2H_L_gk` | OPEN | 1 | — · witness `Salt.MR.m4BlockMeanSqBlk2H_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB38.lean:468) |
+| `Salt.MR.M4ChiSummedBlockMeanSqN_L` | OPEN | 1 | — · witness `Salt.MR.m4ChiSummedBlockMeanSqN_L_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:158) |
+| `Salt.MR.M4ChiSummedBlockMeanSqN_L_gk` | OPEN | 1 | — · witness `Salt.MR.m4ChiSummedBlockMeanSqN_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:165) |
+| `Salt.MR.M4ChiSummedFreeShiftBlockH_L_gk` | OPEN | 1 | — · witness `Salt.MR.m4ChiSummedFreeShiftBlockH_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB42.lean:240) |
+| `Salt.MR.M4CoprimeBlockMeanSqN_L` | OPEN | 1 | — · witness `Salt.MR.m4CoprimeBlockMeanSqN_L_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:308) |
+| `Salt.MR.M4SievedDoorSqBlk2` | OPEN | 1 | — · witness `Salt.MR.m4SievedDoorSqBlk2_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:168) |
+| `Salt.MR.M4SievedDoorSqBlk2H_L_gk` | OPEN | 1 | — · witness `Salt.MR.m4SievedDoorSqBlk2H_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB38.lean:527) |
 | `Salt.MR.MRTLemmaA4iiFixed34T` | OPEN | 1 | — |
 | `Salt.MR.MRTParsevalConstantMatch` | OPEN | 1 | — |
 | `Salt.MR.MRTParsevalConstantMatch_34` | OPEN | 1 | — |
 | `Salt.MR.MRTThmA1GJ` | OPEN | 1 | — |
 | `Salt.MR.MRTThmA1GJ_34` | OPEN | 1 | — |
-| `Salt.MR.MinorArcBound` | OPEN | 1 | — |
-| `Salt.MR.S13BandGate'_L_gk` | OPEN | 1 | — |
+| `Salt.MR.MinorArcBound` | OPEN | 1 | — · witness `Salt.MR.minorArcBound_witness` (Salt/MR/StandaloneWitnesses.lean:310) |
+| `Salt.MR.S13BandGate'_L_gk` | OPEN | 1 | — · witness `Salt.MR.s13BandGate'_L_gk_witness` (Salt/MR/StandaloneWitnesses.lean:388) |
 | `Salt.MR.S15CrossingBound_gk` | OPEN | 1 | — |
-| `Salt.MR.S16CofactorSupply_gk` | OPEN | 1 | — |
+| `Salt.MR.S16CofactorSupply_gk` | OPEN | 1 | — · witness `Salt.MR.s16CofactorSupply_gk_witness` (Salt/MR/StandaloneWitnessesB38.lean:110) |
 | `Salt.MR.V7RatedFormHG_g12b_band` | OPEN | 1 | — · witness `Salt.MR.v7RatedFormHG_g12b_band_witness` (Salt/MR/GatedWitnesses.lean:1226) |
 | `Salt.Parity.Z` | OPEN | 1 | — |
 | `Salt.RH.SmallNonMember` | OPEN | 1 | — |
 | `Salt.Twelve.WinFrontierM` | OPEN | 1 | — |
-| `Salt.TwinBar.Admissible` | OPEN | 1 | — · witness `Salt.MR.twinBarAdmissible_witness` (Salt/MR/VacuityWitnesses.lean:2376) |
 | `Salt.TwinBar.DirichletRealZeroGap` | OPEN | 1 | — |
-| `Salt.TwinBar.SieveAgreeCorr` | OPEN | 1 | — |
 | `Salt.TwinBar.TwinTypeII` | OPEN | 1 | — |
 | `Salt.Vmvt.PairEqFracBound` | OPEN | 1 | — |
 
-## Every corpus Prop not hung on an audited result (329)
+## Every corpus Prop not hung on an audited result (328)
 
 | hypothesis | status | producer(s) |
 |---|---|---|
@@ -676,7 +675,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.LFunctionInvShallowVkSharp` | DISCHARGED | `Salt.MR.lFunctionInvShallowVkSharp_holds` ✓audited (Salt/MR/LFunctionInvShallow.lean:1215) |
 | `Salt.MR.M4BandTransport` | DISCHARGED | `Salt.MR.m4_bandTransport` ✓audited (Salt/MR/M4Close.lean:360) |
 | `Salt.MR.MRTLargeRangeEquidistributionFixedEps` | DISCHARGED | `Salt.MR.mrtLargeRangeEquidistributionFixedEps_holds` ✓audited (Salt/MR/A4FLargeRange.lean:458) |
-| `Salt.MR.MRTLemmaA4i` | DISCHARGED | `Salt.MR.mrtLemmaA4i_holds` ✓audited (Salt/MR/MRTPropA3.lean:473) |
+| `Salt.MR.MRTLemmaA4i` | DISCHARGED | `Salt.MR.mrtLemmaA4i_holds` ✓audited (Salt/MR/MRTPropA3.lean:475) |
 | `Salt.MR.MRTLemmaA4iiFixed34E` | DISCHARGED | `Salt.MR.mrtLemmaA4iiFixed34E_holds` ✓audited (Salt/MR/A4FLargeRange.lean:535) |
 | `Salt.MR.S16BandT0CBounded` | DISCHARGED | `Salt.MR.s16BandT0CBounded_holds` (Salt/MR/BandRiderBounded.lean:532) |
 | `Salt.Maynard.ShiuCore` | DISCHARGED | `Salt.Maynard.sum_tau_in_ap_le` (Salt/Maynard/ShiuS5b.lean:628) |
@@ -694,22 +693,22 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.HB.Admissible` | GUARDED | `Salt.HB.admissible_of_squarefree` GUARDED (Salt/HB/StarStep.lean:78) · `Salt.HB.admissible_one` GUARDED (Salt/HB/TwistChain.lean:164) |
 | `Salt.MR.BlockSmallG` | GUARDED | `Salt.MR.blockSmallG_of_mem_TsetG` ✓audited GUARDED (Salt/MR/TLegPreamble.lean:101) |
 | `Salt.MR.BlockSmooth` | GUARDED | `Salt.MR.blockSmooth_one` GUARDED (Salt/MR/ShiuMoment.lean:73) · `Salt.MR.blockSmooth_blockPart` GUARDED (Salt/MR/ShiuMoment.lean:355) |
-| `Salt.MR.G2Scaffold.M4BlockMeanSqSupQ_L` | GUARDED | `Salt.MR.G2Scaffold.m4_blockMeanSqSupQ_of_classPrice_L` GUARDED (Salt/MR/M4RowLinear.lean:1990) |
+| `Salt.MR.G2Scaffold.M4BlockMeanSqSupQ_L` | GUARDED | `Salt.MR.G2Scaffold.m4_blockMeanSqSupQ_of_classPrice_L` GUARDED (Salt/MR/M4RowLinear.lean:1965) |
 | `Salt.MR.HalaszIntegersChiPhi` | GUARDED | `Salt.MR.halaszIntegersChiPhi_holds` ✓audited GUARDED (Salt/MR/HalaszIntegersChiClose.lean:257) |
-| `Salt.MR.L1LowerEffectiveOdd` | GUARDED | `Salt.MR.L1LowerEffectiveOdd_descend` ✓audited GUARDED (Salt/MR/LandauDescent.lean:268) |
+| `Salt.MR.L1LowerEffectiveOdd` | GUARDED | `Salt.MR.L1LowerEffectiveOdd_descend` ✓audited GUARDED (Salt/MR/LandauDescent.lean:267) |
 | `Salt.MR.L1LowerOddEffective` | GUARDED | `Salt.MR.l1LowerOddEffective_pi` ✓audited GUARDED (Salt/MR/Sawtooth.lean:852) · `Salt.MR.l1LowerOddEffective_one` ✓audited GUARDED (Salt/MR/Sawtooth.lean:856) |
 | `Salt.MR.LambdaChiSummatory` | GUARDED | `Salt.MR.lambdaChiSummatory_holds_gated` ✓audited GUARDED (Salt/MR/PortClose.lean:163) |
 | `Salt.MR.M4BlockMeanSqBlk_gk` | GUARDED | `Salt.MR.m4_blockMeanSqBlk_trivial_gk` GUARDED (Salt/MR/M4BridgeBlock.lean:702) |
-| `Salt.MR.M4BlockMeanSqSupQ_gk` | GUARDED | `Salt.MR.m4_blockMeanSqSupQ_of_classPrice_gk` GUARDED (Salt/MR/M4ClassPrice.lean:1002) |
+| `Salt.MR.M4BlockMeanSqSupQ_gk` | GUARDED | `Salt.MR.m4_blockMeanSqSupQ_of_classPrice_gk` GUARDED (Salt/MR/M4ClassPrice.lean:997) |
 | `Salt.MR.M4BlockMeanSqSup_gk` | GUARDED | `Salt.MR.m4_blockMeanSqSup_trivial_gk` GUARDED (Salt/MR/M4Join.lean:657) |
 | `Salt.MR.M4BlockMeanSq_gk` | GUARDED | `Salt.MR.m4_blockMeanSq_trivial_gk` GUARDED (Salt/MR/M4BridgeCover.lean:606) |
 | `Salt.MR.M4ChiFreeShiftBlockMeanSq_gk` | GUARDED | `Salt.MR.m4_chiFreeShiftBlock_trivial_gk` GUARDED (Salt/MR/M4CoprimeSupply.lean:925) |
 | `Salt.MR.M4ChiShiftBlockMeanSq_gk` | GUARDED | `Salt.MR.m4_chiShiftBlock_trivial_gk` GUARDED (Salt/MR/M4Maximal.lean:1362) |
 | `Salt.MR.M4ChiSummedBlockMeanSqN_gk` | GUARDED | `Salt.MR.m4_chiSummedBlockN_trivial_gk` GUARDED (Salt/MR/M4ChiSummed.lean:1242) |
 | `Salt.MR.M4ChiSummedFreeRowBig` | GUARDED | `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated` ✓audited GUARDED (Salt/MR/M4ArithPage.lean:696) · `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_pool` ✓audited GUARDED (Salt/MR/M4ArithPool.lean:214) · `Salt.MR.m4_chiSummedFreeRowBig_of_doorGrade` ✓audited GUARDED (Salt/MR/M4Assembly.lean:355) · +1 |
-| `Salt.MR.M4ChiSummedFreeRowBig_L` | GUARDED | `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_pool_L` GUARDED (Salt/MR/M4ArithZeroLinear.lean:577) · `Salt.MR.m4_chiSummedFreeRowBig_of_doorGrade_L` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:80) · `Salt.MR.m4_chiSummedFreeRowBig_of_doorGrade_pool_L` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:3211) · +1 |
-| `Salt.MR.M4ChiSummedFreeRowBig_L_gk` | GUARDED | `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_pool_L_gk` GUARDED (Salt/MR/M4ArithZeroLinear.lean:1332) · `Salt.MR.m4_chiSummedFreeRowBig_of_doorGrade_L_gk` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:312) · `Salt.MR.m4_chiSummedFreeRowBig_of_doorGrade_pool_L_gk` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:3401) · +1 |
-| `Salt.MR.M4ChiSummedFreeRowBig_gk` | GUARDED | `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_gk` GUARDED (Salt/MR/M4ArithPage.lean:1068) · `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_pool_gk` GUARDED (Salt/MR/M4ArithPool.lean:335) · `Salt.MR.doorGradeGated_bridge_gk` GUARDED (Salt/MR/M4ArithRho.lean:959) · +2 |
+| `Salt.MR.M4ChiSummedFreeRowBig_L` | GUARDED | `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_pool_L` GUARDED (Salt/MR/M4ArithZeroLinear.lean:560) · `Salt.MR.m4_chiSummedFreeRowBig_of_doorGrade_L` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:79) · `Salt.MR.m4_chiSummedFreeRowBig_of_doorGrade_pool_L` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:3015) · +1 |
+| `Salt.MR.M4ChiSummedFreeRowBig_L_gk` | GUARDED | `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_pool_L_gk` GUARDED (Salt/MR/M4ArithZeroLinear.lean:1308) · `Salt.MR.m4_chiSummedFreeRowBig_of_doorGrade_L_gk` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:311) · `Salt.MR.m4_chiSummedFreeRowBig_of_doorGrade_pool_L_gk` GUARDED (Salt/MR/M4RowAssemblyLinear.lean:3205) · +1 |
+| `Salt.MR.M4ChiSummedFreeRowBig_gk` | GUARDED | `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_gk` GUARDED (Salt/MR/M4ArithPage.lean:1058) · `Salt.MR.m4_chiSummedFreeRowBig_of_doorGradeGated_pool_gk` GUARDED (Salt/MR/M4ArithPool.lean:335) · `Salt.MR.m4_chiSummedFreeRowBig_of_doorGrade_gk` GUARDED (Salt/MR/M4Assembly.lean:684) · +1 |
 | `Salt.MR.M4ChiSummedFreeShiftBlock_gk` | GUARDED | `Salt.MR.m4_chiSummedShiftBlock_trivial_gk` GUARDED (Salt/MR/M4ChiSummed.lean:1190) |
 | `Salt.MR.M4ClassBlockMeanSq_gk` | GUARDED | `Salt.MR.m4_classBlockMeanSq_trivial_gk` GUARDED (Salt/MR/M4WaveClosed.lean:944) |
 | `Salt.MR.M4CoprimeBlockMeanSqN_gk` | GUARDED | `Salt.MR.m4_coprimeBlockMeanSqN_trivial_gk` GUARDED (Salt/MR/M4NonCoprime.lean:792) |
@@ -720,7 +719,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.M4SievedDoorSq_gk` | GUARDED | `Salt.MR.m4_sievedDoorSq_trivial_gk` GUARDED (Salt/MR/M4Close.lean:851) |
 | `Salt.MR.MSelect'` | GUARDED | `Salt.MR.s13_MSelect'_of_headroom` GUARDED (Salt/MR/S13MSelect2.lean:501) · `Salt.MR.s13_MSelect'_of_halfWindow` GUARDED (Salt/MR/S13MSelect2.lean:531) |
 | `Salt.MR.MSelect'_gk` | GUARDED | `Salt.MR.s13_MSelect'_of_headroom_gk` GUARDED (Salt/MR/S13MSelect2.lean:633) · `Salt.MR.s13_MSelect'_of_halfWindow_gk` GUARDED (Salt/MR/S13MSelect2.lean:660) |
-| `Salt.MR.MSelect_gk` | GUARDED | `Salt.MR.s13_MSelect_of_headroom_gk` GUARDED (Salt/MR/S13FramesA.lean:1524) |
+| `Salt.MR.MSelect_gk` | GUARDED | `Salt.MR.s13_MSelect_of_headroom_gk` GUARDED (Salt/MR/S13FramesA.lean:1518) |
 | `Salt.MR.MrtCompMultDatum` | GUARDED | `Salt.MR.mrtCompMultDatum_lamCoeff` ✓audited GUARDED (Salt/MR/MRTPort.lean:301) |
 | `Salt.MR.S15Sel'` | GUARDED | `Salt.MR.s15_sel'_witness` GUARDED (Salt/MR/S15Witness.lean:324) |
 | `Salt.MR.S15Sel''` | GUARDED | `Salt.MR.s15_sel''_witness` GUARDED (Salt/MR/S15Witness.lean:1006) |
@@ -732,8 +731,6 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.Maynard.CrossCollisionControlled` | GUARDED | `Salt.Maynard.crossCollisionControlled_holds` GUARDED (Salt/Maynard/CollisionQuant.lean:2110) · `Salt.Maynard.crossCollisionControlled_holdsW` GUARDED (Salt/Maynard/CollisionQuant.lean:2599) |
 | `Salt.MaynardK.InnerContractRelGen` | GUARDED | `Salt.MaynardK.inner_contract_rel_gen` GUARDED (Salt/MaynardK/ICRel.lean:455) |
 | `Salt.MaynardK.MvJMainSplitGen` | GUARDED | `Salt.MaynardK.mv_J_main_split_gen` GUARDED (Salt/MaynardK/JMainSplit.lean:382) |
-| `Salt.MaynardK.WinFrontierMW105` | GUARDED | `Salt.MaynardK.winFrontierMW105_all` GUARDED (Salt/MaynardK/Slack105.lean:757) |
-| `Salt.MaynardK.WinSlackM105` | GUARDED | `Salt.MaynardK.winSlackM105_ev` ✓audited GUARDED (Salt/MaynardK/Slack105.lean:324) |
 | `Salt.Parity.Completion` | GUARDED | `Salt.Parity.oneWeight_mem` ✓audited GUARDED (Salt/Parity/Z.lean:463) · `Salt.Parity.twinFree_mem` ✓audited GUARDED (Salt/Parity/Z.lean:621) |
 | `Salt.Parity.ParityInv` | GUARDED | `parityInv_S1_le_S2` ✓audited GUARDED (Salt/Parity/Instances.lean:37) · `parityInv_twin_bar` ✓audited GUARDED (Salt/Parity/Instances.lean:45) · `parityInv_twin_gate_fails` ✓audited GUARDED (Salt/Parity/Instances.lean:53) · +8 |
 | `Salt.RH.CramerGap` | GUARDED | `Salt.RH.cramerGap_three_of_RH` ✓audited GUARDED (Salt/RH/Cramer.lean:163) |
@@ -746,36 +743,39 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.Vmvt.DistinctModP` | GUARDED | `Salt.Vmvt.residue_distinctModP` ✓audited GUARDED (Salt/Vmvt/Transversal2.lean:67) |
 | `Salt.BrunLower.capPred` | FRAME | — |
 | `Salt.Entropy.Chowla.XCeilGate` | FRAME | — · witness `Salt.MR.xceilGate_witness` (Salt/MR/VacuityWitnesses.lean:1756) |
-| `Salt.MR.DoorRowT0Gates` | FRAME | — · witness `Salt.MR.doorRowT0Gates_of_scale` (Salt/MR/DoorRowCarriedT0W.lean:252) +3 |
+| `Salt.MR.DoorRowT0Gates` | FRAME | — · witness `Salt.MR.wT0_c93` (Salt/MR/DoorRowCarriedT0W.lean:347) +3 |
 | `Salt.MR.FlatClassW` | FRAME | — · witness `Salt.MR.flatClassW_witness` (Salt/MR/GatedWitnesses.lean:278) |
 | `Salt.MR.G2Scaffold.DoorBandBase_L` | FRAME | — |
 | `Salt.MR.G2Scaffold.DoorBandBase_L_gk` | FRAME | — |
-| `Salt.MR.GRowsZeroGate'` | FRAME | — |
+| `Salt.MR.GRowsZeroGate'` | FRAME | — · witness `Salt.MR.gRowsZeroGate'_witness` (Salt/MR/StandaloneWitnessesB36.lean:158) |
 | `Salt.MR.GRowsZeroGate'''` | FRAME | — · witness `Salt.MR.gRowsZeroGate'''_witness` (Salt/MR/VacuityWitnesses.lean:1172) |
 | `Salt.MR.GRowsZeroGate''_L_gk` | FRAME | — · witness `Salt.MR.gRowsZeroGate''_L_gk_witness` (Salt/MR/VacuityWitnesses.lean:1263) |
 | `Salt.MR.GRowsZeroGate''_gk` | FRAME | — · witness `Salt.MR.gRowsZeroGate''_gk_witness` (Salt/MR/VacuityWitnesses.lean:1253) |
-| `Salt.MR.GRowsZeroGate'_L` | FRAME | — |
-| `Salt.MR.GRowsZeroGate'_L_gk` | FRAME | — |
-| `Salt.MR.GRowsZeroGate'_gk` | FRAME | — |
-| `Salt.MR.GRowsZeroGate_L` | FRAME | — |
-| `Salt.MR.GRowsZeroGate_L_gk` | FRAME | — |
-| `Salt.MR.GRowsZeroGate_gk` | FRAME | — |
+| `Salt.MR.GRowsZeroGate'_L` | FRAME | — · witness `Salt.MR.gRowsZeroGate'_L_witness` (Salt/MR/StandaloneWitnessesB36.lean:186) |
+| `Salt.MR.GRowsZeroGate'_L_gk` | FRAME | — · witness `Salt.MR.gRowsZeroGate'_L_gk_witness` (Salt/MR/StandaloneWitnessesB36.lean:201) |
+| `Salt.MR.GRowsZeroGate'_gk` | FRAME | — · witness `Salt.MR.gRowsZeroGate'_gk_witness` (Salt/MR/StandaloneWitnessesB36.lean:172) |
+| `Salt.MR.GRowsZeroGate_L` | FRAME | — · witness `Salt.MR.gRowsZeroGate_L_witness` (Salt/MR/StandaloneWitnessesB36.lean:177) |
+| `Salt.MR.GRowsZeroGate_L_gk` | FRAME | — · witness `Salt.MR.gRowsZeroGate_L_gk_witness` (Salt/MR/StandaloneWitnessesB36.lean:195) |
+| `Salt.MR.GRowsZeroGate_gk` | FRAME | — · witness `Salt.MR.gRowsZeroGate_gk_witness` (Salt/MR/StandaloneWitnessesB36.lean:166) |
 | `Salt.MR.S13BandGate` | FRAME | — |
-| `Salt.MR.S13BandGate'` | FRAME | — |
-| `Salt.MR.S13BandGate'_gk` | FRAME | — |
+| `Salt.MR.S13BandGate'` | FRAME | — · witness `Salt.MR.s13BandGate'_witness` (Salt/MR/StandaloneWitnesses.lean:360) |
+| `Salt.MR.S13BandGate'_gk` | FRAME | — · witness `Salt.MR.s13BandGate'_gk_witness` (Salt/MR/StandaloneWitnesses.lean:380) |
 | `Salt.MR.S13BandGate_gk` | FRAME | — |
 | `Salt.MR.S15Sel` | FRAME | — |
 | `Salt.MR.S15Sel_gk` | FRAME | — |
 | `Salt.MR.S16BaseScaleCapL96_gk` | FRAME | — |
 | `Salt.RH.RobinInequality` | FRAME | — |
+| `Salt.Chen.IsP2` | AT-SOME-PARAMETER | under `∃`: `Salt.Goldbach.chen_goldbach` (Salt/Goldbach/ChenGoldbach.lean:47) +5 |
+| `Salt.MR.MmuChiRateAt` | AT-SOME-PARAMETER | under `∃`: `Salt.MR.mmuChiRateAt_sat` (Salt/MR/BandRiderBounded.lean:563) |
+| `Salt.MaynardK.WinFrontierMW105` | AT-SOME-PARAMETER | under `∃`: `Salt.MaynardK.winFrontierMW105_all` (Salt/MaynardK/Slack105.lean:751) |
+| `Salt.MaynardK.WinSlackM105` | AT-SOME-PARAMETER | under `∃`: `Salt.MaynardK.winSlackM105_ev` (Salt/MaynardK/Slack105.lean:318) |
 | `EH` | OPEN | — · witness `Salt.MR.EH_zero` (Salt/MR/JointWitnesses.lean:76) |
 | `LambdaLevel` | OPEN | — |
-| `LambdaLevelU` | OPEN | — |
-| `PiLevel` | OPEN | — |
-| `PieceObligation` | OPEN | — |
+| `LambdaLevelU` | OPEN | — · witness `Salt.MR.lambdaLevelU_half_witness` (Salt/MR/StandaloneWitnessesB39.lean:91) |
+| `PiLevel` | OPEN | — · witness `Salt.MR.piLevel_witness` (Salt/MR/StandaloneWitnessesB37.lean:93) |
+| `PieceObligation` | OPEN | — · witness `Salt.MR.pieceObligation_witness` (Salt/MR/StandaloneWitnesses.lean:78) |
 | `ProbabilityTheory.FiniteEntropy` | OPEN | — |
 | `Salt.Chen.IsE2` | OPEN | — · witness `Salt.MR.isE2_witness` (Salt/MR/VacuityWitnesses.lean:2357) |
-| `Salt.Chen.IsP2` | OPEN | — · witness `Salt.Chen.chen_survivor` (Salt/Chen/Assembly.lean:392) +6 |
 | `Salt.Chen.cwin` | OPEN | — |
 | `Salt.Chen.lowPairPred` | OPEN | — |
 | `Salt.Chen.pairPred` | OPEN | — |
@@ -790,9 +790,9 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.HB.ERTswJunkBlock` | OPEN | — |
 | `Salt.HB.HasExcSq` | OPEN | — · witness `Salt.MR.hasExcSq_witness` (Salt/MR/VacuityWitnesses.lean:2526) |
 | `Salt.HB.HeathBrownDichotomyPoly` | OPEN | — |
-| `Salt.HB.IsERT3'` | OPEN | — |
-| `Salt.HB.IsERTsw` | OPEN | — |
-| `Salt.HB.IsTsw` | OPEN | — |
+| `Salt.HB.IsERT3'` | OPEN | — · witness `Salt.MR.isERT3'_witness` (Salt/MR/StandaloneWitnessesB37.lean:237) |
+| `Salt.HB.IsERTsw` | OPEN | — · witness `Salt.MR.isERTsw_witness` (Salt/MR/StandaloneWitnessesB37.lean:253) |
+| `Salt.HB.IsTsw` | OPEN | — · witness `Salt.MR.isTsw_witness` (Salt/MR/StandaloneWitnessesB37.lean:270) |
 | `Salt.HB.T2JunkBlock` | OPEN | — |
 | `Salt.HB.T3FJunkBlock` | OPEN | — |
 | `Salt.HB.TmirrorJunkBlock` | OPEN | — |
@@ -800,12 +800,12 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.HardyLittlewood.HardyLittlewoodTwin` | OPEN | — |
 | `Salt.MR.BlockSmallAt` | OPEN | — |
 | `Salt.MR.DoorCapBase_gk` | OPEN | — |
-| `Salt.MR.DoorCapErrWS'` | OPEN | — |
-| `Salt.MR.DoorCapErrWS'_gk` | OPEN | — |
+| `Salt.MR.DoorCapErrWS'` | OPEN | — · witness `Salt.MR.doorCapErrWS'_w474_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:103) |
+| `Salt.MR.DoorCapErrWS'_gk` | OPEN | — · witness `Salt.MR.doorCapErrWS'_gk_w474_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:140) |
 | `Salt.MR.DoorFuseFrame_gk` | OPEN | — |
-| `Salt.MR.DoorFuseFrame_pool'_gk` | OPEN | — · witness `Salt.MR.doorFuseFrame_pool'_of_gates_decay_gk_at` (Salt/MR/JointWitnesses.lean:235) |
+| `Salt.MR.DoorFuseFrame_pool'_gk` | OPEN | — · witness `Salt.MR.doorFuseFrame_pool'_gk_witness` (Salt/MR/StandaloneWitnessesB36.lean:247) +1 |
 | `Salt.MR.DoorFuseFrame_pool_L_gk` | OPEN | — · witness `Salt.MR.doorFuseFrame_pool_L_gk_witness` (Salt/MR/GatedWitnesses.lean:186) |
-| `Salt.MR.DoorFuseFrame_pool_gk` | OPEN | — |
+| `Salt.MR.DoorFuseFrame_pool_gk` | OPEN | — · witness `Salt.MR.doorFuseFrame_pool_gk_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:236) |
 | `Salt.MR.DoorRowCarriedJoin` | OPEN | — · witness `Salt.MR.doorRowCarriedJoin_witness` (Salt/MR/DoorRowCarriedPoolW.lean:139) |
 | `Salt.MR.DoorRowCarriedJoin_L` | OPEN | — · witness `Salt.MR.doorRowCarriedJoin_L_witness` (Salt/MR/DoorRowCarriedLW.lean:608) |
 | `Salt.MR.DoorRowCarriedJoin_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedJoin_gk_witness` (Salt/MR/DoorRowCarriedPoolW.lean:190) |
@@ -822,88 +822,87 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.DoorRowCarriedT0Pool_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedT0Pool_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:703) |
 | `Salt.MR.DoorRowCarriedT0_gk` | OPEN | — · witness `Salt.MR.doorRowCarriedT0_gk_witness` (Salt/MR/DoorRowCarriedT0W.lean:688) |
 | `Salt.MR.DoorRowCarried_gk` | OPEN | — · witness `Salt.MR.doorRowCarried_gk_witness` (Salt/MR/DoorRowCarriedSiblings.lean:43) |
-| `Salt.MR.DoorRowEndBase_gk` | OPEN | — |
+| `Salt.MR.DoorRowEndBase_gk` | OPEN | — · witness `Salt.MR.doorRowEndBase_gk_witness` (Salt/MR/StandaloneWitnesses.lean:340) |
 | `Salt.MR.DoorRowZeroBase_gk` | OPEN | — · witness `Salt.MR.doorRowZeroBase_gk_witness` (Salt/MR/GatedWitnesses.lean:97) |
 | `Salt.MR.G2Scaffold.DoorCapBase_L` | OPEN | — |
 | `Salt.MR.G2Scaffold.DoorCapBase_L_gk` | OPEN | — |
-| `Salt.MR.G2Scaffold.DoorCapErrWS_L` | OPEN | — |
-| `Salt.MR.G2Scaffold.M4BlockMeanSqBlk_L` | OPEN | — |
-| `Salt.MR.G2Scaffold.M4BlockMeanSqBlk_L_gk` | OPEN | — |
-| `Salt.MR.G2Scaffold.M4BlockMeanSqSupQ_L_gk` | OPEN | — |
-| `Salt.MR.G2Scaffold.M4BlockMeanSqSup_L` | OPEN | — |
+| `Salt.MR.G2Scaffold.DoorCapErrWS_L` | OPEN | — · witness `Salt.MR.doorCapErrWS_L_w474_freeSlot_witness` (Salt/MR/StandaloneWitnessesB43.lean:161) |
+| `Salt.MR.G2Scaffold.M4BlockMeanSqBlk_L` | OPEN | — · witness `Salt.MR.m4BlockMeanSqBlk_L_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:82) |
+| `Salt.MR.G2Scaffold.M4BlockMeanSqBlk_L_gk` | OPEN | — · witness `Salt.MR.m4BlockMeanSqBlk_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:91) |
+| `Salt.MR.G2Scaffold.M4BlockMeanSqSupQ_L_gk` | OPEN | — · witness `Salt.MR.m4BlockMeanSqSupQ_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:307) |
+| `Salt.MR.G2Scaffold.M4BlockMeanSqSup_L` | OPEN | — · witness `Salt.MR.m4BlockMeanSqSup_L_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:283) |
 | `Salt.MR.G2Scaffold.M4BlockMeanSqSup_L_gk` | OPEN | — |
-| `Salt.MR.G2Scaffold.M4BlockMeanSq_L` | OPEN | — |
-| `Salt.MR.G2Scaffold.M4BlockMeanSq_L_gk` | OPEN | — |
-| `Salt.MR.G2Scaffold.M4ChiBlockMeanSq_L` | OPEN | — |
-| `Salt.MR.G2Scaffold.M4ChiBlockMeanSq_L_gk` | OPEN | — |
+| `Salt.MR.G2Scaffold.M4BlockMeanSq_L` | OPEN | — · witness `Salt.MR.m4BlockMeanSq_L_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:235) |
+| `Salt.MR.G2Scaffold.M4BlockMeanSq_L_gk` | OPEN | — · witness `Salt.MR.m4BlockMeanSq_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:244) |
+| `Salt.MR.G2Scaffold.M4ChiBlockMeanSq_L` | OPEN | — · witness `Salt.MR.m4ChiBlockMeanSq_L_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:450) |
+| `Salt.MR.G2Scaffold.M4ChiBlockMeanSq_L_gk` | OPEN | — · witness `Salt.MR.m4ChiBlockMeanSq_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:457) |
 | `Salt.MR.G2Scaffold.M4ChiMaximalStep_L` | OPEN | — |
 | `Salt.MR.G2Scaffold.M4ChiMaximalStep_L_gk` | OPEN | — |
-| `Salt.MR.G2Scaffold.M4ChiShiftBlockMeanSq_L` | OPEN | — |
-| `Salt.MR.G2Scaffold.M4ChiShiftBlockMeanSq_L_gk` | OPEN | — |
+| `Salt.MR.G2Scaffold.M4ChiShiftBlockMeanSq_L` | OPEN | — · witness `Salt.MR.m4ChiShiftBlockMeanSq_L_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:349) |
+| `Salt.MR.G2Scaffold.M4ChiShiftBlockMeanSq_L_gk` | OPEN | — · witness `Salt.MR.m4ChiShiftBlockMeanSq_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:356) |
 | `Salt.MR.G2Scaffold.M4RowMeanSqUnphased_L` | OPEN | — |
 | `Salt.MR.G2Scaffold.M4RowMeanSqUnphased_L_gk` | OPEN | — |
-| `Salt.MR.G2Scaffold.M4RowMeanSq_L` | OPEN | — |
-| `Salt.MR.G2Scaffold.M4RowMeanSq_L_gk` | OPEN | — |
-| `Salt.MR.G2Scaffold.M4SievedDoorSqBlk_L` | OPEN | — |
-| `Salt.MR.G2Scaffold.M4SievedDoorSqBlk_L_gk` | OPEN | — |
+| `Salt.MR.G2Scaffold.M4RowMeanSq_L` | OPEN | — · witness `Salt.MR.m4RowMeanSq_L_trivial_witness` (Salt/MR/StandaloneWitnessesB44.lean:54) |
+| `Salt.MR.G2Scaffold.M4RowMeanSq_L_gk` | OPEN | — · witness `Salt.MR.m4RowMeanSq_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB44.lean:63) |
+| `Salt.MR.G2Scaffold.M4SievedDoorSqBlk_L` | OPEN | — · witness `Salt.MR.m4SievedDoorSqBlk_L_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:148) |
+| `Salt.MR.G2Scaffold.M4SievedDoorSqBlk_L_gk` | OPEN | — · witness `Salt.MR.m4SievedDoorSqBlk_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:158) |
 | `Salt.MR.G2Scaffold.S13CapGate_L` | OPEN | — |
 | `Salt.MR.G2Scaffold.S13CapGate_L_gk` | OPEN | — |
 | `Salt.MR.HalaszPrimesChiGated` | OPEN | — |
 | `Salt.MR.L1_lower_real_effective` | OPEN | — |
 | `Salt.MR.LFunctionInvShallowVk` | OPEN | — |
 | `Salt.MR.LogChowla2WitnessedScale` | OPEN | — |
-| `Salt.MR.M4BlockMeanSqBlk2_L` | OPEN | — |
-| `Salt.MR.M4BlockMeanSqBlk2_L_gk` | OPEN | — |
-| `Salt.MR.M4BlockMeanSqBlk2_gk` | OPEN | — |
+| `Salt.MR.M4BlockMeanSqBlk2_L` | OPEN | — · witness `Salt.MR.m4BlockMeanSqBlk2_L_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:117) |
+| `Salt.MR.M4BlockMeanSqBlk2_L_gk` | OPEN | — · witness `Salt.MR.m4BlockMeanSqBlk2_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:126) |
+| `Salt.MR.M4BlockMeanSqBlk2_gk` | OPEN | — · witness `Salt.MR.m4BlockMeanSqBlk2_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:109) |
 | `Salt.MR.M4BlockMeanSqSupQAZ` | OPEN | — |
-| `Salt.MR.M4ChiBlockMeanSqAZ` | OPEN | — |
-| `Salt.MR.M4ChiBlockMeanSq_gk` | OPEN | — |
+| `Salt.MR.M4ChiBlockMeanSqAZ` | OPEN | — · witness `Salt.MR.m4_chiBlockAZ_trivial_b40` (Salt/MR/StandaloneWitnessesB40.lean:401) |
+| `Salt.MR.M4ChiBlockMeanSq_gk` | OPEN | — · witness `Salt.MR.m4ChiBlockMeanSq_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:443) |
 | `Salt.MR.M4ChiDyadicRowMeanSq_L` | OPEN | — · witness `Salt.MR.m4ChiDyadicRowMeanSq_L_four` (Salt/MR/VacuityWitnesses.lean:2046) |
 | `Salt.MR.M4ChiDyadicRowMeanSq_L_gk` | OPEN | — · witness `Salt.MR.m4ChiDyadicRowMeanSq_L_gk_four` (Salt/MR/VacuityWitnesses.lean:2068) |
 | `Salt.MR.M4ChiDyadicRowMeanSq_gk` | OPEN | — · witness `Salt.MR.m4ChiDyadicRowMeanSq_gk_four` (Salt/MR/VacuityWitnesses.lean:2024) |
-| `Salt.MR.M4ChiFreeRowMeanSqAZ` | OPEN | — |
+| `Salt.MR.M4ChiFreeRowMeanSqAZ` | OPEN | — · witness `Salt.MR.m4ChiFreeRowMeanSqAZ_trivial_witness` (Salt/MR/StandaloneWitnessesB44.lean:44) |
 | `Salt.MR.M4ChiFreeRowMeanSqN_L` | OPEN | — |
 | `Salt.MR.M4ChiFreeRowMeanSqN_L_gk` | OPEN | — |
 | `Salt.MR.M4ChiFreeRowMeanSqN_gk` | OPEN | — · witness `Salt.MR.m4ChiFreeRowMeanSqN_gk_four` (Salt/MR/VacuityWitnesses.lean:412) |
 | `Salt.MR.M4ChiFreeRowMeanSq_gk` | OPEN | — · witness `Salt.MR.m4ChiFreeRowMeanSq_gk_four` (Salt/MR/VacuityWitnesses.lean:398) |
-| `Salt.MR.M4ChiFreeShiftBlockMeanSqAZ` | OPEN | — |
-| `Salt.MR.M4ChiFreeShiftBlockMeanSq_L` | OPEN | — |
-| `Salt.MR.M4ChiFreeShiftBlockMeanSq_L_gk` | OPEN | — |
+| `Salt.MR.M4ChiFreeShiftBlockMeanSqAZ` | OPEN | — · witness `Salt.MR.m4_chiFreeShiftBlockAZ_trivial_b40` (Salt/MR/StandaloneWitnessesB40.lean:365) |
+| `Salt.MR.M4ChiFreeShiftBlockMeanSq_L` | OPEN | — · witness `Salt.MR.m4ChiFreeShiftBlockMeanSq_L_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:385) |
+| `Salt.MR.M4ChiFreeShiftBlockMeanSq_L_gk` | OPEN | — · witness `Salt.MR.m4ChiFreeShiftBlockMeanSq_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:392) |
 | `Salt.MR.M4ChiMaximalStep_gk` | OPEN | — |
 | `Salt.MR.M4ChiRowMeanSq_L` | OPEN | — · witness `Salt.MR.m4ChiRowMeanSq_L_four` (Salt/MR/VacuityWitnesses.lean:1983) |
 | `Salt.MR.M4ChiRowMeanSq_L_gk` | OPEN | — |
 | `Salt.MR.M4ChiRowMeanSq_gk` | OPEN | — · witness `Salt.MR.m4ChiRowMeanSq_gk_four` (Salt/MR/VacuityWitnesses.lean:1964) |
-| `Salt.MR.M4ChiShiftBlockMeanSqAZ` | OPEN | — |
-| `Salt.MR.M4ChiSummedBlockMeanSqNAZ` | OPEN | — |
-| `Salt.MR.M4ChiSummedFreeRowAZ` | OPEN | — |
-| `Salt.MR.M4ChiSummedFreeShiftBlockAZ` | OPEN | — |
-| `Salt.MR.M4ChiSummedFreeShiftBlock_L` | OPEN | — |
-| `Salt.MR.M4ChiSummedFreeShiftBlock_L_gk` | OPEN | — |
-| `Salt.MR.M4ClassBlockMeanSqAZ` | OPEN | — |
-| `Salt.MR.M4ClassBlockMeanSq_L` | OPEN | — |
-| `Salt.MR.M4ClassBlockMeanSq_L_gk` | OPEN | — |
-| `Salt.MR.M4CoprimeBlockMeanSqAZ` | OPEN | — |
-| `Salt.MR.M4CoprimeBlockMeanSqNAZ` | OPEN | — |
+| `Salt.MR.M4ChiShiftBlockMeanSqAZ` | OPEN | — · witness `Salt.MR.m4ChiShiftBlockMeanSqAZ_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:324) |
+| `Salt.MR.M4ChiSummedBlockMeanSqNAZ` | OPEN | — · witness `Salt.MR.m4_chiSummedBlockNAZ_trivial_b41` (Salt/MR/StandaloneWitnessesB41.lean:122) |
+| `Salt.MR.M4ChiSummedFreeRowAZ` | OPEN | — · witness `Salt.MR.m4ChiSummedFreeRowAZ_trivial_witness` (Salt/MR/StandaloneWitnessesB42.lean:136) |
+| `Salt.MR.M4ChiSummedFreeShiftBlockAZ` | OPEN | — · witness `Salt.MR.m4_chiSummedShiftBlockAZ_trivial_b41` (Salt/MR/StandaloneWitnessesB41.lean:57) |
+| `Salt.MR.M4ChiSummedFreeShiftBlock_L` | OPEN | — · witness `Salt.MR.m4ChiSummedFreeShiftBlock_L_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:93) |
+| `Salt.MR.M4ChiSummedFreeShiftBlock_L_gk` | OPEN | — · witness `Salt.MR.m4ChiSummedFreeShiftBlock_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:100) |
+| `Salt.MR.M4ClassBlockMeanSqAZ` | OPEN | — · witness `Salt.MR.m4ClassBlockMeanSqAZ_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:199) |
+| `Salt.MR.M4ClassBlockMeanSq_L` | OPEN | — · witness `Salt.MR.m4ClassBlockMeanSq_L_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:225) |
+| `Salt.MR.M4ClassBlockMeanSq_L_gk` | OPEN | — · witness `Salt.MR.m4ClassBlockMeanSq_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:232) |
+| `Salt.MR.M4CoprimeBlockMeanSqAZ` | OPEN | — · witness `Salt.MR.m4CoprimeBlockMeanSqAZ_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:241) |
+| `Salt.MR.M4CoprimeBlockMeanSqNAZ` | OPEN | — · witness `Salt.MR.m4CoprimeBlockMeanSqNAZ_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:264) |
 | `Salt.MR.M4CoprimeBlockMeanSqNN` | OPEN | — |
 | `Salt.MR.M4CoprimeBlockMeanSqNN_gk` | OPEN | — |
-| `Salt.MR.M4CoprimeBlockMeanSqN_L_gk` | OPEN | — |
-| `Salt.MR.M4CoprimeChiBlockMeanSqNAZ` | OPEN | — |
-| `Salt.MR.M4CoprimeChiBlockMeanSqN_L` | OPEN | — |
-| `Salt.MR.M4CoprimeChiBlockMeanSqN_L_gk` | OPEN | — |
+| `Salt.MR.M4CoprimeBlockMeanSqN_L_gk` | OPEN | — · witness `Salt.MR.m4CoprimeBlockMeanSqN_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:315) |
+| `Salt.MR.M4CoprimeChiBlockMeanSqNAZ` | OPEN | — · witness `Salt.MR.m4_coprimeChiBlockMeanSqNAZ_trivial_b41` (Salt/MR/StandaloneWitnessesB41.lean:272) |
+| `Salt.MR.M4CoprimeChiBlockMeanSqN_L` | OPEN | — · witness `Salt.MR.m4CoprimeChiBlockMeanSqN_L_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:322) |
+| `Salt.MR.M4CoprimeChiBlockMeanSqN_L_gk` | OPEN | — · witness `Salt.MR.m4CoprimeChiBlockMeanSqN_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB41.lean:329) |
 | `Salt.MR.M4DoorL2HeadDemand_gk` | OPEN | — · witness `Salt.MR.m4DoorL2HeadDemand_gk_witness` (Salt/MR/GatedWitnesses.lean:298) |
-| `Salt.MR.M4LiveAgree` | OPEN | — |
+| `Salt.MR.M4LiveAgree` | OPEN | — · witness `Salt.MR.m4LiveAgree_witness` (Salt/MR/StandaloneWitnesses.lean:315) |
 | `Salt.MR.M4RowDatumAtAZ` | OPEN | — · witness `Salt.MR.m4RowDatumAtAZ_four` (Salt/MR/VacuityWitnesses.lean:2158) |
 | `Salt.MR.M4RowDatumAt_L` | OPEN | — · witness `Salt.MR.m4RowDatumAt_L_four` (Salt/MR/VacuityWitnesses.lean:2124) |
 | `Salt.MR.M4RowDatumAt_L_gk` | OPEN | — · witness `Salt.MR.m4RowDatumAt_L_gk_four` (Salt/MR/VacuityWitnesses.lean:2141) |
 | `Salt.MR.M4RowDatumAt_gk` | OPEN | — · witness `Salt.MR.m4RowDatumAt_gk_four` (Salt/MR/VacuityWitnesses.lean:2107) |
 | `Salt.MR.M4RowMeanSqUnphased` | OPEN | — |
-| `Salt.MR.M4RowMeanSqUnphased_gk` | OPEN | — |
 | `Salt.MR.M4RowMeanSq_gk` | OPEN | — · witness `Salt.MR.m4RowMeanSq_gk_four` (Salt/MR/VacuityWitnesses.lean:425) |
-| `Salt.MR.M4SievedDoorSqBlk2_L` | OPEN | — |
-| `Salt.MR.M4SievedDoorSqBlk2_L_gk` | OPEN | — |
-| `Salt.MR.M4SievedDoorSqBlk2_gk` | OPEN | — |
-| `Salt.MR.M4SievedDoorSqSup_L` | OPEN | — |
-| `Salt.MR.M4SievedDoorSqSup_L_gk` | OPEN | — |
+| `Salt.MR.M4SievedDoorSqBlk2_L` | OPEN | — · witness `Salt.MR.m4SievedDoorSqBlk2_L_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:186) |
+| `Salt.MR.M4SievedDoorSqBlk2_L_gk` | OPEN | — · witness `Salt.MR.m4SievedDoorSqBlk2_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:196) |
+| `Salt.MR.M4SievedDoorSqBlk2_gk` | OPEN | — · witness `Salt.MR.m4SievedDoorSqBlk2_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB40.lean:177) |
+| `Salt.MR.M4SievedDoorSqSup_L` | OPEN | — · witness `Salt.MR.m4SievedDoorSqSup_L_trivial_witness` (Salt/MR/StandaloneWitnessesB42.lean:216) |
+| `Salt.MR.M4SievedDoorSqSup_L_gk` | OPEN | — · witness `Salt.MR.m4SievedDoorSqSup_L_gk_trivial_witness` (Salt/MR/StandaloneWitnessesB42.lean:227) |
 | `Salt.MR.M4SievedDoorSq_L` | OPEN | — · witness `Salt.MR.m4_sievedDoorSq_trivial_L` (Salt/MR/SievedDoorSqLW.lean:35) +1 |
 | `Salt.MR.MRTDoorReceipt` | OPEN | — |
 | `Salt.MR.MRTDoorReceiptSet` | OPEN | — |
@@ -937,11 +936,10 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.MRTThmA2_34` | OPEN | — |
 | `Salt.MR.MemS` | OPEN | — · witness `Salt.MR.memS_witness` (Salt/MR/VacuityWitnesses.lean:2497) |
 | `Salt.MR.MemSPunct` | OPEN | — · witness `Salt.MR.memS_witness_at` (Salt/MR/VacuityWitnesses.lean:2504) |
-| `Salt.MR.MmuChiRateAt` | OPEN | — · witness `Salt.MR.mmuChiRateAt_sat` (Salt/MR/BandRiderBounded.lean:563) +1 |
 | `Salt.MR.MmuChiRate_residue` | OPEN | — |
 | `Salt.MR.MmuChiRate_residue_sharp` | OPEN | — |
-| `Salt.MR.S13CapGatePerBlock` | OPEN | — · witness `Salt.MR.capw_gate` (Salt/MR/DoorCapBasePerBlockW.lean:463) |
-| `Salt.MR.S13CapGatePerBlock_gk` | OPEN | — · witness `Salt.MR.capw_gate_gk` (Salt/MR/DoorCapBasePerBlockW.lean:508) |
+| `Salt.MR.S13CapGatePerBlock` | OPEN | — · witness `Salt.MR.s13CapGatePerBlock_witness` (Salt/MR/DoorCapBasePerBlockW.lean:671) +1 |
+| `Salt.MR.S13CapGatePerBlock_gk` | OPEN | — · witness `Salt.MR.s13CapGatePerBlock_gk_witness` (Salt/MR/DoorCapBasePerBlockW.lean:677) +1 |
 | `Salt.MR.S13CapGate_gk` | OPEN | — |
 | `Salt.MR.S15CrossingBound` | OPEN | — |
 | `Salt.MR.S15Supply` | OPEN | — |
@@ -960,9 +958,9 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.V7RatedFormHG_Z` | OPEN | — |
 | `Salt.MR.V7RatedFormHG_g12b` | OPEN | — |
 | `Salt.MR.V7RatedFormU` | OPEN | — |
-| `Salt.Maynard.AnalyticFrontier` | OPEN | — |
+| `Salt.Maynard.AnalyticFrontier` | OPEN | — · witness `Salt.MR.analyticFrontier_witness` (Salt/MR/StandaloneWitnessesB37.lean:354) |
 | `Salt.Maynard.IsCollisionPair` | OPEN | — |
-| `Salt.Maynard.S1InnerBound` | OPEN | — |
+| `Salt.Maynard.S1InnerBound` | OPEN | — · witness `Salt.MR.s1InnerBound_witness` (Salt/MR/StandaloneWitnessesB36.lean:68) |
 | `Salt.Maynard.S2InnerBoundQ` | OPEN | — |
 | `Salt.Maynard.S2InnerControlled` | OPEN | — |
 | `Salt.Maynard.SmallQTypeII` | OPEN | — · witness `Salt.MR.smallQTypeII_vanishing` (Salt/MR/VacuityWitnesses.lean:510) |
@@ -971,11 +969,11 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.Maynard.isPrimeSq` | OPEN | — |
 | `Salt.Maynard.shiuClassDeg` | OPEN | — |
 | `Salt.Maynard.shiuClassI` | OPEN | — |
-| `Salt.Maynard.shiuClassII` | OPEN | — |
+| `Salt.Maynard.shiuClassII` | OPEN | — · witness `Salt.MR.shiuClassII_witness` (Salt/MR/StandaloneWitnesses.lean:197) |
 | `Salt.Maynard.shiuClassIII` | OPEN | — |
 | `Salt.Maynard.shiuClassIIIIV` | OPEN | — |
 | `Salt.Maynard.shiuClassIV` | OPEN | — |
-| `Salt.MaynardK.SlackEv105` | OPEN | — |
+| `Salt.MaynardK.SlackEv105` | OPEN | — · witness `Salt.MR.slackEv105_witness` (Salt/MR/StandaloneWitnesses.lean:90) |
 | `Salt.Parity.ParityBarrier` | OPEN | — |
 | `Salt.RH.DeterministicMR` | OPEN | — |
 | `Salt.RH.DeterministicMRLog` | OPEN | — |
@@ -985,7 +983,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.RH.StrongProbablePrime` | OPEN | — |
 | `Salt.SW.dhLSeries_target` | OPEN | — |
 | `Salt.Twelve.WinFrontier` | OPEN | — |
-| `Salt.Twelve.WinFrontierMW` | OPEN | — |
+| `Salt.Twelve.WinFrontierMW` | OPEN | — · witness `Salt.MR.winFrontierMW_witness` (Salt/MR/StandaloneWitnesses.lean:169) |
 | `Salt.Twelve.WinFrontierMWL` | OPEN | — |
 | `Salt.Twelve.WinSlack` | OPEN | — |
 | `Salt.TwinBar.BadHyp` | OPEN | — |
@@ -1004,212 +1002,212 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 
 | family | decls in family | audited in family | no-hypothesis-found | conditional | statement-only | infrastructure | unresolved | audited dependents | external dependents |
 |---|---|---|---|---|---|---|---|---|---|
-| circle method / Fourier | 185 | 84 | 539 | 674 | 22 | 11 | 0 | 1246 | 1181 |
-| entropy decrement | 1412 | 535 | 524 | 481 | 78 | 39 | 0 | 1122 | 666 |
-| large sieve | 136 | 18 | 699 | 622 | 1 | 22 | 0 | 1344 | 1330 |
-| Selberg/Brun sieve | 5712 | 952 | 3751 | 1387 | 65 | 94 | 0 | 5297 | 4430 |
-| Bombieri-Vinogradov / Siegel-Walfisz | 1614 | 748 | 1496 | 756 | 4 | 19 | 0 | 2275 | 1625 |
-| zero-density / zero-free regions | 722 | 295 | 1001 | 786 | 2 | 20 | 0 | 1809 | 1555 |
-| character sums / L-functions | 4428 | 2200 | 1806 | 888 | 81 | 99 | 0 | 2874 | 978 |
-| exponential sums | 593 | 223 | 782 | 646 | 31 | 34 | 0 | 1493 | 1308 |
-| Mertens / PNT-type | 256 | 67 | 865 | 828 | 4 | 16 | 0 | 1713 | 1656 |
-| certificates / explicit numerics | 50 | 32 | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
-| explog/lognum numeral tactic | 53 | 0 | 648 | 798 | 1 | 5 | 0 | 1452 | 1452 |
-| Matomaki-Radziwill / Halasz (short intervals) | 11214 | 5425 | 2955 | 1324 | 168 | 189 | 0 | 4636 | 84 |
+| circle method / Fourier | 179 | 84 | 558 | 716 | 22 | 11 | 0 | 1307 | 1242 |
+| entropy decrement | 1408 | 572 | 598 | 543 | 78 | 39 | 0 | 1258 | 765 |
+| large sieve | 136 | 18 | 722 | 665 | 1 | 22 | 0 | 1410 | 1396 |
+| Selberg/Brun sieve | 5710 | 954 | 3844 | 1433 | 65 | 94 | 0 | 5436 | 4567 |
+| Bombieri-Vinogradov / Siegel-Walfisz | 1643 | 766 | 1504 | 803 | 4 | 19 | 0 | 2330 | 1664 |
+| zero-density / zero-free regions | 717 | 295 | 1025 | 829 | 2 | 20 | 0 | 1876 | 1622 |
+| character sums / L-functions | 4399 | 2215 | 1845 | 932 | 81 | 99 | 0 | 2957 | 1049 |
+| exponential sums | 592 | 223 | 803 | 688 | 31 | 34 | 0 | 1556 | 1371 |
+| Mertens / PNT-type | 254 | 67 | 894 | 868 | 4 | 16 | 0 | 1782 | 1725 |
+| certificates / explicit numerics | 141 | 95 | 52 | 0 | 0 | 0 | 0 | 52 | 0 |
+| explog/lognum numeral tactic | 53 | 0 | 675 | 841 | 1 | 5 | 0 | 1522 | 1522 |
+| Matomaki-Radziwill / Halasz (short intervals) | 11417 | 5457 | 2954 | 1361 | 168 | 189 | 0 | 4672 | 90 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
 ## The load-bearing methods — per family, top 10 audited members by transitive in-degree
 
-### Selberg/Brun sieve — 4430 external dependents
+### Selberg/Brun sieve — 4567 external dependents
 
 | audited member | in-degree | file:line |
 |---|---|---|
-| `Salt.BrunLower.sum_vonMangoldt_div_ge` | 1424 | Salt/BrunLower/MertensWindow.lean:53 |
-| `Salt.BrunLower.abs_Sfun_sub_log_le` | 1423 | Salt/BrunLower/MertensWindow.lean:349 |
-| `Salt.BrunLower.sum_inv_le_of_prime_window` | 670 | Salt/BrunLower/MertensWindow.lean:608 |
-| `Salt.Chen.sum_inv_prime_window_ge` | 437 | Salt/Chen/MertensPNT.lean:159 |
-| `Salt.MR.norm_memSCoeff_le_one` | 432 | Salt/MR/M4Sieve.lean:126 |
-| `Salt.MR.two_le_calP` | 333 | Salt/MR/SieveGlue.lean:315 |
-| `Salt.Entropy.Chowla.nuG_lt_one_of_prime` | 313 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:82 |
-| `Salt.Entropy.Chowla.nuG_mult` | 313 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:57 |
-| `Salt.Chen.twinWindow_mass_eq` | 310 | Salt/Chen/MertensPNT.lean:248 |
-| `Salt.Entropy.Chowla.goldEnergySieve_siftedSum` | 307 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:172 |
+| `Salt.BrunLower.sum_vonMangoldt_div_ge` | 1479 | Salt/BrunLower/MertensWindow.lean:53 |
+| `Salt.BrunLower.abs_Sfun_sub_log_le` | 1478 | Salt/BrunLower/MertensWindow.lean:349 |
+| `Salt.BrunLower.sum_inv_le_of_prime_window` | 713 | Salt/BrunLower/MertensWindow.lean:608 |
+| `Salt.Chen.sum_inv_prime_window_ge` | 462 | Salt/Chen/MertensPNT.lean:159 |
+| `Salt.MR.norm_memSCoeff_le_one` | 459 | Salt/MR/M4Sieve.lean:126 |
+| `Salt.MR.two_le_calP` | 358 | Salt/MR/SieveGlue.lean:315 |
+| `Salt.Chen.twinWindow_mass_eq` | 333 | Salt/Chen/MertensPNT.lean:248 |
+| `Salt.Entropy.Chowla.nuG_lt_one_of_prime` | 330 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:82 |
+| `Salt.Entropy.Chowla.nuG_mult` | 330 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:57 |
+| `Salt.Entropy.Chowla.goldEnergySieve_siftedSum` | 325 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:172 |
 
-### Mertens / PNT-type — 1656 external dependents
-
-| audited member | in-degree | file:line |
-|---|---|---|
-| `Salt.BrunLower.sum_vonMangoldt_div_ge` | 1424 | Salt/BrunLower/MertensWindow.lean:53 |
-| `Salt.BrunLower.abs_Sfun_sub_log_le` | 1423 | Salt/BrunLower/MertensWindow.lean:349 |
-| `Salt.BrunLower.sum_inv_le_of_prime_window` | 670 | Salt/BrunLower/MertensWindow.lean:608 |
-| `Salt.Chen.sum_inv_prime_window_ge` | 437 | Salt/Chen/MertensPNT.lean:159 |
-| `Salt.MR.mertens_first_upper` | 437 | Salt/MR/PrimeSigmaShift.lean:46 |
-| `Salt.Mertens.abel_primeZeta` | 327 | Salt/Mertens/Third.lean:402 |
-| `Salt.Mertens.loglog_integral_asymp` | 327 | Salt/Mertens/GammaIntegral.lean:323 |
-| `Salt.Mertens.mertensM_eq_sub` | 326 | Salt/Mertens/Third.lean:643 |
-| `Salt.Chen.twinWindow_mass_eq` | 310 | Salt/Chen/MertensPNT.lean:248 |
-| `Salt.Mertens.mertensB_nonneg` | 286 | Salt/Mertens/PrimePower.lean:155 |
-
-### Bombieri-Vinogradov / Siegel-Walfisz — 1625 external dependents
+### Mertens / PNT-type — 1725 external dependents
 
 | audited member | in-degree | file:line |
 |---|---|---|
-| `Salt.SW.Zc_growth` | 1052 | Salt/SW/ZetaPartialFractions.lean:860 |
-| `Salt.SW.logDeriv_prod_pow` | 946 | Salt/SW/PartialFractions.lean:80 |
-| `Salt.SW.norm_deriv_le_of_re_le` | 945 | Salt/SW/ZeroCount.lean:230 |
-| `Salt.SW.norm_logDeriv_sub_sum_of_blaschke` | 944 | Salt/SW/BCBound.lean:153 |
-| `Salt.SW.norm_reflectedFactor_eq_on_sphere` | 943 | Salt/SW/MaxModulus.lean:63 |
-| `Salt.SW.LFunction_center_lower` | 936 | Salt/SW/ZeroCount.lean:99 |
-| `Salt.BV.polya_vinogradov` | 913 | Salt/BV/PolyaVinogradov.lean:235 |
-| `Salt.SW.neg_logDeriv_LSeries_eq_LSeries_twist` | 913 | Salt/SW/Defs.lean:279 |
-| `Salt.SW.entire_zero_count_le` | 908 | Salt/SW/ZetaPartialFractions.lean:140 |
-| `Salt.SW.entire_norm_logDeriv_sub_sum'` | 902 | Salt/SW/ZetaPartialFractions.lean:177 |
+| `Salt.BrunLower.sum_vonMangoldt_div_ge` | 1479 | Salt/BrunLower/MertensWindow.lean:53 |
+| `Salt.BrunLower.abs_Sfun_sub_log_le` | 1478 | Salt/BrunLower/MertensWindow.lean:349 |
+| `Salt.BrunLower.sum_inv_le_of_prime_window` | 713 | Salt/BrunLower/MertensWindow.lean:608 |
+| `Salt.Chen.sum_inv_prime_window_ge` | 462 | Salt/Chen/MertensPNT.lean:159 |
+| `Salt.MR.mertens_first_upper` | 459 | Salt/MR/PrimeSigmaShift.lean:46 |
+| `Salt.Mertens.abel_primeZeta` | 349 | Salt/Mertens/Third.lean:402 |
+| `Salt.Mertens.loglog_integral_asymp` | 349 | Salt/Mertens/GammaIntegral.lean:323 |
+| `Salt.Mertens.mertensM_eq_sub` | 348 | Salt/Mertens/Third.lean:643 |
+| `Salt.Chen.twinWindow_mass_eq` | 333 | Salt/Chen/MertensPNT.lean:248 |
+| `Salt.Mertens.mertensB_nonneg` | 308 | Salt/Mertens/PrimePower.lean:155 |
 
-### zero-density / zero-free regions — 1555 external dependents
+### Bombieri-Vinogradov / Siegel-Walfisz — 1664 external dependents
 
 | audited member | in-degree | file:line |
 |---|---|---|
-| `Salt.SW.Zc_growth` | 1052 | Salt/SW/ZetaPartialFractions.lean:860 |
-| `Salt.SW.norm_deriv_le_of_re_le` | 945 | Salt/SW/ZeroCount.lean:230 |
-| `Salt.SW.LFunction_center_lower` | 936 | Salt/SW/ZeroCount.lean:99 |
-| `Salt.SW.entire_zero_count_le` | 908 | Salt/SW/ZetaPartialFractions.lean:140 |
-| `Salt.SW.entire_norm_logDeriv_sub_sum'` | 902 | Salt/SW/ZetaPartialFractions.lean:177 |
-| `Salt.SW.neg_logDeriv_zeta_le` | 777 | Salt/SW/ZetaPole.lean:205 |
-| `Salt.SW.neg_logDeriv_zeta_split` | 729 | Salt/SW/ZetaPartialFractions.lean:104 |
-| `Salt.SW.zeta_neg_re_logDeriv_le` | 725 | Salt/SW/ZetaPartialFractions.lean:952 |
-| `Salt.SW.LFunction_zero_count_le` | 723 | Salt/SW/ZeroCount.lean:179 |
-| `Salt.SW.LFunction_conj` | 720 | Salt/SW/ZeroFreeReal.lean:74 |
+| `Salt.SW.Zc_growth` | 1116 | Salt/SW/ZetaPartialFractions.lean:860 |
+| `Salt.SW.logDeriv_prod_pow` | 1013 | Salt/SW/PartialFractions.lean:80 |
+| `Salt.SW.norm_deriv_le_of_re_le` | 1012 | Salt/SW/ZeroCount.lean:230 |
+| `Salt.SW.norm_logDeriv_sub_sum_of_blaschke` | 1011 | Salt/SW/BCBound.lean:153 |
+| `Salt.SW.norm_reflectedFactor_eq_on_sphere` | 1010 | Salt/SW/MaxModulus.lean:63 |
+| `Salt.SW.LFunction_center_lower` | 1003 | Salt/SW/ZeroCount.lean:99 |
+| `Salt.BV.polya_vinogradov` | 976 | Salt/BV/PolyaVinogradov.lean:235 |
+| `Salt.SW.neg_logDeriv_LSeries_eq_LSeries_twist` | 976 | Salt/SW/Defs.lean:279 |
+| `Salt.SW.entire_zero_count_le` | 975 | Salt/SW/ZetaPartialFractions.lean:140 |
+| `Salt.SW.entire_norm_logDeriv_sub_sum'` | 969 | Salt/SW/ZetaPartialFractions.lean:177 |
 
-### explog/lognum numeral tactic — 1452 external dependents
+### zero-density / zero-free regions — 1622 external dependents
+
+| audited member | in-degree | file:line |
+|---|---|---|
+| `Salt.SW.Zc_growth` | 1116 | Salt/SW/ZetaPartialFractions.lean:860 |
+| `Salt.SW.norm_deriv_le_of_re_le` | 1012 | Salt/SW/ZeroCount.lean:230 |
+| `Salt.SW.LFunction_center_lower` | 1003 | Salt/SW/ZeroCount.lean:99 |
+| `Salt.SW.entire_zero_count_le` | 975 | Salt/SW/ZetaPartialFractions.lean:140 |
+| `Salt.SW.entire_norm_logDeriv_sub_sum'` | 969 | Salt/SW/ZetaPartialFractions.lean:177 |
+| `Salt.SW.neg_logDeriv_zeta_le` | 840 | Salt/SW/ZetaPole.lean:205 |
+| `Salt.SW.neg_logDeriv_zeta_split` | 793 | Salt/SW/ZetaPartialFractions.lean:104 |
+| `Salt.SW.zeta_neg_re_logDeriv_le` | 789 | Salt/SW/ZetaPartialFractions.lean:952 |
+| `Salt.SW.LFunction_zero_count_le` | 783 | Salt/SW/ZeroCount.lean:179 |
+| `Salt.SW.LFunction_conj` | 780 | Salt/SW/ZeroFreeReal.lean:74 |
+
+### explog/lognum numeral tactic — 1522 external dependents
 
 (no audited member)
 
-### large sieve — 1330 external dependents
+### large sieve — 1396 external dependents
 
 | audited member | in-degree | file:line |
 |---|---|---|
-| `Salt.LS.gallagher_pointwise` | 511 | Salt/LS/Gallagher.lean:38 |
-| `Salt.LS.vaughan` | 325 | Salt/LS/Vaughan.lean:93 |
-| `Salt.LS.vaughan_sum` | 321 | Salt/LS/Vaughan.lean:158 |
-| `Salt.LS.parseval` | 137 | Salt/LS/Parseval.lean:76 |
-| `Salt.LS.analytic_LS` | 133 | Salt/LS/AnalyticLS.lean:58 |
-| `Salt.LS.char_LS_perQ` | 131 | Salt/LS/CharLS.lean:74 |
-| `Salt.LS.farey_spacing_core` | 121 | Salt/LS/Farey.lean:36 |
-| `Salt.LS.farey_spacing` | 120 | Salt/LS/Farey.lean:85 |
-| `Salt.LS.arithmetic_LS` | 119 | Salt/LS/ArithmeticLS.lean:92 |
-| `Salt.LS.char_LS` | 118 | Salt/LS/CharLS.lean:277 |
+| `Salt.LS.gallagher_pointwise` | 557 | Salt/LS/Gallagher.lean:38 |
+| `Salt.LS.vaughan` | 361 | Salt/LS/Vaughan.lean:93 |
+| `Salt.LS.vaughan_sum` | 357 | Salt/LS/Vaughan.lean:158 |
+| `Salt.LS.parseval` | 157 | Salt/LS/Parseval.lean:76 |
+| `Salt.LS.analytic_LS` | 153 | Salt/LS/AnalyticLS.lean:58 |
+| `Salt.LS.char_LS_perQ` | 151 | Salt/LS/CharLS.lean:74 |
+| `Salt.LS.farey_spacing_core` | 141 | Salt/LS/Farey.lean:36 |
+| `Salt.LS.farey_spacing` | 140 | Salt/LS/Farey.lean:85 |
+| `Salt.LS.arithmetic_LS` | 139 | Salt/LS/ArithmeticLS.lean:92 |
+| `Salt.LS.char_LS` | 138 | Salt/LS/CharLS.lean:277 |
 
-### exponential sums — 1308 external dependents
-
-| audited member | in-degree | file:line |
-|---|---|---|
-| `Salt.ExpSum.norm_eR` | 857 | Salt/ExpSum/Basic.lean:47 |
-| `Salt.ExpSum.eR_mul_conj` | 734 | Salt/ExpSum/Basic.lean:65 |
-| `Salt.ExpSum.kusmin_landau` | 649 | Salt/ExpSum/Kusmin.lean:198 |
-| `Salt.ExpSum.vdC_second_derivative` | 645 | Salt/ExpSum/VdCorput2.lean:145 |
-| `Salt.ExpSum.vdC_2nd_ZR` | 626 | Salt/ExpSum/DerivTest.lean:63 |
-| `Salt.ExpSum.weyl_vdC_sq` | 621 | Salt/ExpSum/Basic.lean:136 |
-| `Salt.ExpSum.weyl_vdC_expSum` | 620 | Salt/ExpSum/Basic.lean:263 |
-| `Salt.ExpSum.isVdCBound_16` | 612 | Salt/ExpSum/Strip.lean:182 |
-| `Salt.ExpSum.abel_antitone_prefix` | 604 | Salt/ExpSum/Strip.lean:694 |
-| `Salt.ExpSum.cpow_weight_split` | 604 | Salt/ExpSum/Strip.lean:675 |
-
-### circle method / Fourier — 1181 external dependents
+### exponential sums — 1371 external dependents
 
 | audited member | in-degree | file:line |
 |---|---|---|
-| `Salt.Vmvt.integral_eR_unit` | 625 | Salt/Vmvt/Fourier.lean:90 |
-| `Salt.Vmvt.integral_setGen_mul_conj` | 624 | Salt/Vmvt/Fourier.lean:196 |
-| `Salt.Vmvt.integral_norm_pow_eq_Jk` | 618 | Salt/Vmvt/Fourier.lean:259 |
-| `Salt.Vmvt.pairEqBox_Ncount_eq_integral` | 616 | Salt/Vmvt/Fourier.lean:271 |
-| `Salt.MR.char_sum_fourier_le` | 400 | Salt/MR/VkTwistLadder.lean:378 |
-| `Salt.Entropy.Chowla.dft_parseval` | 364 | Salt/Entropy/Chowla/CircleMethod.lean:126 |
-| `Salt.MR.perron_trunc_trivial` | 332 | Salt/MR/ParsevalAsm.lean:118 |
-| `Salt.MR.perron_trunc_min` | 331 | Salt/MR/ParsevalAsm.lean:189 |
-| `Salt.MR.Aperron_representation` | 329 | Salt/MR/ParsevalAsm.lean:296 |
-| `Salt.MR.vtail_single_mean_sq_bound` | 321 | Salt/MR/ParsevalSingle.lean:166 |
+| `Salt.ExpSum.norm_eR` | 893 | Salt/ExpSum/Basic.lean:47 |
+| `Salt.ExpSum.eR_mul_conj` | 770 | Salt/ExpSum/Basic.lean:65 |
+| `Salt.ExpSum.kusmin_landau` | 682 | Salt/ExpSum/Kusmin.lean:198 |
+| `Salt.ExpSum.vdC_second_derivative` | 678 | Salt/ExpSum/VdCorput2.lean:145 |
+| `Salt.ExpSum.vdC_2nd_ZR` | 659 | Salt/ExpSum/DerivTest.lean:63 |
+| `Salt.ExpSum.weyl_vdC_sq` | 654 | Salt/ExpSum/Basic.lean:136 |
+| `Salt.ExpSum.weyl_vdC_expSum` | 653 | Salt/ExpSum/Basic.lean:263 |
+| `Salt.ExpSum.isVdCBound_16` | 645 | Salt/ExpSum/Strip.lean:182 |
+| `Salt.ExpSum.abel_antitone_prefix` | 637 | Salt/ExpSum/Strip.lean:694 |
+| `Salt.ExpSum.cpow_weight_split` | 637 | Salt/ExpSum/Strip.lean:675 |
 
-### character sums / L-functions — 978 external dependents
-
-| audited member | in-degree | file:line |
-|---|---|---|
-| `Salt.SW.LFunction_center_lower` | 936 | Salt/SW/ZeroCount.lean:99 |
-| `Salt.BV.polya_vinogradov` | 913 | Salt/BV/PolyaVinogradov.lean:235 |
-| `Salt.SW.neg_logDeriv_LSeries_eq_LSeries_twist` | 913 | Salt/SW/Defs.lean:279 |
-| `Salt.SW.three_four_one_termwise` | 853 | Salt/SW/ThreeFourOne.lean:76 |
-| `Salt.SW.three_four_one` | 852 | Salt/SW/ThreeFourOne.lean:137 |
-| `Salt.SW.LFunction_growth` | 826 | Salt/SW/Growth.lean:400 |
-| `Salt.SW.three_four_one_logDeriv` | 731 | Salt/SW/ThreeFourOne.lean:180 |
-| `Salt.SW.LFunction_zero_count_le` | 723 | Salt/SW/ZeroCount.lean:179 |
-| `Salt.SW.LFunction_conj` | 720 | Salt/SW/ZeroFreeReal.lean:74 |
-| `Salt.SW.LFunction_growth_sphere` | 709 | Salt/SW/Growth.lean:422 |
-
-### entropy decrement — 666 external dependents
+### circle method / Fourier — 1242 external dependents
 
 | audited member | in-degree | file:line |
 |---|---|---|
-| `Salt.Entropy.Chowla.integral_logMeasure_eq` | 428 | Salt/Entropy/Chowla/ShiftCorr.lean:42 |
-| `Salt.Entropy.Chowla.harmonic_window_bounds` | 397 | Salt/Entropy/Chowla/LogMeasure.lean:115 |
-| `Salt.Entropy.Chowla.dft_parseval` | 364 | Salt/Entropy/Chowla/CircleMethod.lean:126 |
-| `Salt.Entropy.Chowla.not_summable_one_div_nat_loglog` | 318 | Salt/Entropy/Chowla/Diverge.lean:228 |
-| `Salt.Entropy.Chowla.isProbabilityMeasure_logMeasure` | 316 | Salt/Entropy/Chowla/LogMeasure.lean:70 |
-| `Salt.Entropy.Chowla.rhoG_prime_dvd` | 316 | Salt/Entropy/Chowla/GoldbachEnergyM2.lean:95 |
-| `Salt.Entropy.Chowla.rhoG_prime_not_dvd` | 316 | Salt/Entropy/Chowla/GoldbachEnergyM2.lean:104 |
-| `Salt.Entropy.Chowla.dropSum_exceeds_log_two_base` | 315 | Salt/Entropy/Chowla/RegimeParam.lean:140 |
-| `Salt.Entropy.Chowla.rhoG_mul_of_coprime` | 315 | Salt/Entropy/Chowla/GoldbachEnergyM2.lean:180 |
-| `Salt.Entropy.Chowla.nuG_lt_one_of_prime` | 313 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:82 |
+| `Salt.Vmvt.integral_eR_unit` | 658 | Salt/Vmvt/Fourier.lean:90 |
+| `Salt.Vmvt.integral_setGen_mul_conj` | 657 | Salt/Vmvt/Fourier.lean:196 |
+| `Salt.Vmvt.integral_norm_pow_eq_Jk` | 651 | Salt/Vmvt/Fourier.lean:259 |
+| `Salt.Vmvt.pairEqBox_Ncount_eq_integral` | 649 | Salt/Vmvt/Fourier.lean:271 |
+| `Salt.MR.char_sum_fourier_le` | 430 | Salt/MR/VkTwistLadder.lean:370 |
+| `Salt.Entropy.Chowla.dft_parseval` | 388 | Salt/Entropy/Chowla/CircleMethod.lean:126 |
+| `Salt.MR.perron_trunc_trivial` | 352 | Salt/MR/ParsevalAsm.lean:118 |
+| `Salt.MR.perron_trunc_min` | 351 | Salt/MR/ParsevalAsm.lean:189 |
+| `Salt.MR.Aperron_representation` | 349 | Salt/MR/ParsevalAsm.lean:296 |
+| `Salt.MR.vtail_single_mean_sq_bound` | 341 | Salt/MR/ParsevalSingle.lean:166 |
 
-### Matomaki-Radziwill / Halasz (short intervals) — 84 external dependents
+### character sums / L-functions — 1049 external dependents
 
 | audited member | in-degree | file:line |
 |---|---|---|
-| `Salt.MR.liouvilleC` | 872 | Salt/MR/M4Residue.lean:91 |
-| `Salt.MR.AdoorL` | 715 | Salt/MR/DoorLinear.lean:82 |
-| `Salt.MR.calE_one` | 682 | Salt/MR/SeamCalibration.lean:116 |
-| `Salt.MR.sep_inv_sq_sum_le` | 621 | Salt/MR/MVCore.lean:222 |
-| `Salt.MR.mvHilbertUniform_holds` | 620 | Salt/MR/MVCore2.lean:590 |
-| `Salt.MR.liouvilleC_norm` | 573 | Salt/MR/M4Residue.lean:118 |
-| `Salt.MR.liouvilleC_norm_le_one` | 560 | Salt/MR/M4Residue.lean:124 |
-| `Salt.MR.sq_norm_dpoly_eq` | 558 | Salt/MR/L2MVT.lean:55 |
-| `Salt.MR.dirichlet_poly_l2_expand` | 557 | Salt/MR/L2MVT.lean:97 |
-| `Salt.MR.dirichlet_poly_l2_diagonal` | 556 | Salt/MR/L2MVT.lean:127 |
+| `Salt.SW.LFunction_center_lower` | 1003 | Salt/SW/ZeroCount.lean:99 |
+| `Salt.BV.polya_vinogradov` | 976 | Salt/BV/PolyaVinogradov.lean:235 |
+| `Salt.SW.neg_logDeriv_LSeries_eq_LSeries_twist` | 976 | Salt/SW/Defs.lean:279 |
+| `Salt.SW.three_four_one_termwise` | 917 | Salt/SW/ThreeFourOne.lean:76 |
+| `Salt.SW.three_four_one` | 916 | Salt/SW/ThreeFourOne.lean:137 |
+| `Salt.SW.LFunction_growth` | 886 | Salt/SW/Growth.lean:400 |
+| `Salt.SW.three_four_one_logDeriv` | 795 | Salt/SW/ThreeFourOne.lean:180 |
+| `Salt.SW.LFunction_zero_count_le` | 783 | Salt/SW/ZeroCount.lean:179 |
+| `Salt.SW.LFunction_conj` | 780 | Salt/SW/ZeroFreeReal.lean:74 |
+| `Salt.SW.LFunction_growth_sphere` | 769 | Salt/SW/Growth.lean:422 |
+
+### entropy decrement — 765 external dependents
+
+| audited member | in-degree | file:line |
+|---|---|---|
+| `Salt.Entropy.Chowla.integral_logMeasure_eq` | 462 | Salt/Entropy/Chowla/ShiftCorr.lean:42 |
+| `Salt.Entropy.Chowla.harmonic_window_bounds` | 427 | Salt/Entropy/Chowla/LogMeasure.lean:115 |
+| `Salt.Entropy.Chowla.dft_parseval` | 388 | Salt/Entropy/Chowla/CircleMethod.lean:126 |
+| `Salt.Entropy.Chowla.not_summable_one_div_nat_loglog` | 338 | Salt/Entropy/Chowla/Diverge.lean:228 |
+| `Salt.Entropy.Chowla.isProbabilityMeasure_logMeasure` | 336 | Salt/Entropy/Chowla/LogMeasure.lean:70 |
+| `Salt.Entropy.Chowla.dropSum_exceeds_log_two_base` | 335 | Salt/Entropy/Chowla/RegimeParam.lean:140 |
+| `Salt.Entropy.Chowla.rhoG_prime_dvd` | 333 | Salt/Entropy/Chowla/GoldbachEnergyM2.lean:95 |
+| `Salt.Entropy.Chowla.rhoG_prime_not_dvd` | 333 | Salt/Entropy/Chowla/GoldbachEnergyM2.lean:104 |
+| `Salt.Entropy.Chowla.rhoG_mul_of_coprime` | 332 | Salt/Entropy/Chowla/GoldbachEnergyM2.lean:180 |
+| `Salt.Entropy.Chowla.nuG_lt_one_of_prime` | 330 | Salt/Entropy/Chowla/GoldbachEnergySieve.lean:82 |
+
+### Matomaki-Radziwill / Halasz (short intervals) — 90 external dependents
+
+| audited member | in-degree | file:line |
+|---|---|---|
+| `Salt.MR.liouvilleC` | 904 | Salt/MR/M4Residue.lean:91 |
+| `Salt.MR.AdoorL` | 747 | Salt/MR/DoorLinear.lean:82 |
+| `Salt.MR.calE_one` | 709 | Salt/MR/SeamCalibration.lean:116 |
+| `Salt.MR.sep_inv_sq_sum_le` | 649 | Salt/MR/MVCore.lean:222 |
+| `Salt.MR.mvHilbertUniform_holds` | 648 | Salt/MR/MVCore2.lean:590 |
+| `Salt.MR.liouvilleC_norm` | 602 | Salt/MR/M4Residue.lean:118 |
+| `Salt.MR.log_calP` | 590 | Salt/MR/SeamCalibration.lean:145 |
+| `Salt.MR.liouvilleC_norm_le_one` | 589 | Salt/MR/M4Residue.lean:124 |
+| `Salt.MR.sq_norm_dpoly_eq` | 584 | Salt/MR/L2MVT.lean:55 |
+| `Salt.MR.dirichlet_poly_l2_expand` | 583 | Salt/MR/L2MVT.lean:97 |
 
 ### certificates / explicit numerics — 0 external dependents
 
 | audited member | in-degree | file:line |
 |---|---|---|
+| `Salt.Certs.cert_sign_weight_iff` | 6 | Salt/Certs/BlindWeights.lean:53 |
+| `Salt.Certs.cert_prime_distance` | 3 | Salt/Certs/NotPretentious.lean:50 |
+| `Salt.Certs.cert_twin_prime_conjecture_iff` | 3 | Salt/Certs/TwinPrimes.lean:54 |
 | `Salt.Certs.cert_bounded_gaps_iff` | 2 | Salt/Certs/BoundedGaps.lean:94 |
-| `Salt.Certs.cert_bounded_gaps` | 1 | Salt/Certs/BoundedGaps.lean:115 |
-| `Salt.Certs.cert_bounded_gaps_infinitely_many_iff` | 1 | Salt/Certs/BoundedGaps.lean:125 |
-| `Salt.Certs.cert_chen_goldbach_isP2_iff` | 1 | Salt/Certs/ChenGoldbach.lean:73 |
-| `Salt.Certs.cert_parity_gap` | 1 | Salt/Certs/ParityGap.lean:74 |
-| `Salt.Certs.cert_vaughan` | 1 | Salt/Certs/Vaughan.lean:80 |
-| `Salt.Certs.cert_vmvt_iff` | 1 | Salt/Certs/Vmvt.lean:96 |
-| `Salt.Certs.cert_analytic_large_sieve` | 0 | Salt/Certs/LargeSieve.lean:63 |
-| `Salt.Certs.cert_analytic_large_sieve_witness` | 0 | Salt/Certs/LargeSieve.lean:82 |
-| `Salt.Certs.cert_bounded_gaps_infinitely_many` | 0 | Salt/Certs/BoundedGaps.lean:140 |
+| `Salt.Certs.cert_fulcrum_iff` | 2 | Salt/Certs/Dichotomy.lean:59 |
+| `Salt.Certs.cert_fundamental_lemma` | 2 | Salt/Certs/FundamentalLemma.lean:164 |
+| `Salt.Certs.cert_linear_sieve_witness` | 2 | Salt/Certs/LinearSieve.lean:326 |
+| `Salt.Certs.cert_liouville_away_from_twists` | 2 | Salt/Certs/NotPretentious.lean:82 |
+| `Salt.Certs.cert_sign_function_iff` | 2 | Salt/Certs/SignTransfer.lean:67 |
+| `Salt.Certs.cert_standoff_iff` | 2 | Salt/Certs/Standoff.lean:47 |
 
 ## Dormant machinery — families by fewest external dependents (candidates for the fulcrum-broadly item)
 
 | family | external dependents | audited members | decls |
 |---|---|---|---|
-| certificates / explicit numerics | 0 | 32 | 50 |
-| Matomaki-Radziwill / Halasz (short intervals) | 84 | 5425 | 11214 |
-| entropy decrement | 666 | 535 | 1412 |
-| character sums / L-functions | 978 | 2200 | 4428 |
-| circle method / Fourier | 1181 | 84 | 185 |
-| exponential sums | 1308 | 223 | 593 |
-| large sieve | 1330 | 18 | 136 |
-| explog/lognum numeral tactic | 1452 | 0 | 53 |
-| zero-density / zero-free regions | 1555 | 295 | 722 |
-| Bombieri-Vinogradov / Siegel-Walfisz | 1625 | 748 | 1614 |
-| Mertens / PNT-type | 1656 | 67 | 256 |
-| Selberg/Brun sieve | 4430 | 952 | 5712 |
+| certificates / explicit numerics | 0 | 95 | 141 |
+| Matomaki-Radziwill / Halasz (short intervals) | 90 | 5457 | 11417 |
+| entropy decrement | 765 | 572 | 1408 |
+| character sums / L-functions | 1049 | 2215 | 4399 |
+| circle method / Fourier | 1242 | 84 | 179 |
+| exponential sums | 1371 | 223 | 592 |
+| large sieve | 1396 | 18 | 136 |
+| explog/lognum numeral tactic | 1522 | 0 | 53 |
+| zero-density / zero-free regions | 1622 | 295 | 717 |
+| Bombieri-Vinogradov / Siegel-Walfisz | 1664 | 766 | 1643 |
+| Mertens / PNT-type | 1725 | 67 | 254 |
+| Selberg/Brun sieve | 4567 | 954 | 5710 |
 
-## Free-constant statements — O114's baseline, the marked classes (71)
+## Free-constant statements — O114's baseline, the marked classes (72)
 
-Every declaration that a line of `scripts/free_constants_baseline.tsv` of a marked class names, by path and name. Each is a theorem whose real constant is chosen after its variables (class `free`), or one the nested rule lists and no person has read yet (class `unread`). Read the statement before citing one as a bound.
+Every declaration that a line of `scripts/free_constants_baseline.tsv` of a marked class names, by path and name. Each is a theorem whose real constant is chosen after its variables (class `free`), or one the nested rule lists and no reader has read yet (class `unread`). Read the statement before citing one as a bound.
 
 **A baseline line's constant is chosen per point, so it is not a uniform estimate.** Its `∃` stands after the statement's variables, so the witness may be a different number at every point, whatever the name or the docstring says. Read by elaborated type at main 2d50a299 (O114), 87 of the 90 lines are per point (one of them, `hbEulerLog_tendsto`, is a limit, so its witness is determined at each point rather than free); the other three are `last` lines of class `ordinary` whose `∃` mentions none of the variables before it: the two in `Salt/MR/FlatDoorStandoff.lean` and `not_fulcrum_siegelFree_SW`. A per-point statement cannot be consumed as one bound with one constant for every point. A proof that needs one constant takes it from a statement that puts the constant outside the variables or takes it as a hypothesis: the Chen count does this with `Salt.Chen.count_bound_uniformK` (`Salt/Chen/CountAtOp3.lean`), not with `tripleSum_le_weighted_pairSum` or its sharp twin.
 
@@ -1220,25 +1218,25 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.Chen.tripleSum_le_weighted_pairSum` | free | no-hypothesis-found·free-constant | 0 | Salt/Chen/WeightedCount.lean:324 |
 | `Salt.Chen.tripleSum_le_weighted_pairSum'` | free | no-hypothesis-found·free-constant | 2 | Salt/Chen/CountFinal.lean:177 |
 | `Salt.Chen.triple_count_le` | free | no-hypothesis-found·free-constant | 0 | Salt/Chen/TripleCount.lean:521 |
-| `Salt.Chen.twinA1_hBV` | free | no-hypothesis-found·free-constant | 0 | Salt/Chen/BVSum.lean:322 |
-| `Salt.Chen.twinA1_hBV_W` | free | no-hypothesis-found·free-constant | 0 | Salt/Chen/TwinA1W.lean:637 |
-| `Salt.Chen.twinA2_hBVagg_W` | free | no-hypothesis-found·free-constant | 0 | Salt/Chen/TwinA2W.lean:714 |
-| `Salt.Goldbach.goldA2_hBVagg_W` | free | no-hypothesis-found·free-constant | 0 | Salt/Goldbach/A2W.lean:417 |
-| `Salt.Goldbach.goldBVSum` | free | no-hypothesis-found·free-constant | 0 | Salt/Goldbach/A1.lean:318 |
-| `Salt.Goldbach.goldBVSum_W` | free | no-hypothesis-found·free-constant | 0 | Salt/Goldbach/A1W.lean:365 |
+| `Salt.Chen.twinA1_hBV` | free | no-hypothesis-found·free-constant·free-rider | 0 | Salt/Chen/BVSum.lean:322 |
+| `Salt.Chen.twinA1_hBV_W` | free | no-hypothesis-found·free-constant·free-rider | 0 | Salt/Chen/TwinA1W.lean:637 |
+| `Salt.Chen.twinA2_hBVagg_W` | free | no-hypothesis-found·free-constant·free-rider | 0 | Salt/Chen/TwinA2W.lean:714 |
+| `Salt.Goldbach.goldA2_hBVagg_W` | free | no-hypothesis-found·free-constant·free-rider | 0 | Salt/Goldbach/A2W.lean:417 |
+| `Salt.Goldbach.goldBVSum` | free | no-hypothesis-found·free-constant·free-rider | 0 | Salt/Goldbach/A1.lean:318 |
+| `Salt.Goldbach.goldBVSum_W` | free | no-hypothesis-found·free-constant·free-rider | 0 | Salt/Goldbach/A1W.lean:365 |
 | `Salt.Goldbach.goldTripleSum_le_cbar_final` | free | no-hypothesis-found·free-constant | 0 | Salt/Goldbach/CountFinal.lean:152 |
 | `Salt.HB.S2_sub_S3_honestWindow` | free | no-hypothesis-found·free-constant | 0 | Salt/HB/StarWindow.lean:432 |
 | `Salt.HB.S2_sub_S3_window` | free | — (not an audited result) | — | Salt/HB/StarWindow.lean:393 |
 | `Salt.HB.hstar_honestWindow` | free | — (not an audited result) | — | Salt/HB/StarWindow.lean:422 |
 | `Salt.HB.hstar_window` | free | no-hypothesis-found·free-constant | 1 | Salt/HB/StarWindow.lean:288 |
-| `Salt.HB.psiDefect_norm_le_rangeA` | free | no-hypothesis-found·free-constant | 0 | Salt/HB/Lemma7EF.lean:760 |
+| `Salt.HB.psiDefect_norm_le_rangeA` | free | no-hypothesis-found·free-constant·free-rider-unread | 0 | Salt/HB/Lemma7EF.lean:760 |
 | `Salt.MR.T1_head_supplied_joint` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/HExit.lean:1426 |
 | `Salt.MR.T1_head_wire` | free | no-hypothesis-found·free-constant | 1 | Salt/MR/HExit.lean:899 |
 | `Salt.MR.crossKer_grade_decayed` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/HeadGrade.lean:2202 |
 | `Salt.MR.crossKer_width_sigma_bound` | free | no-hypothesis-found·free-constant | 1 | Salt/MR/WidthGrade.lean:1022 |
 | `Salt.MR.crossKer_width_sigma_pin` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/WidthGrade.lean:1262 |
-| `Salt.MR.dist_split_A4_N2_final` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/DistWindow.lean:598 |
-| `Salt.MR.dist_split_A4_N2_windowed` | free | no-hypothesis-found·free-constant | 1 | Salt/MR/DistWindow.lean:359 |
+| `Salt.MR.dist_split_A4_N2_final` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/DistWindow.lean:589 |
+| `Salt.MR.dist_split_A4_N2_windowed` | free | no-hypothesis-found·free-constant | 1 | Salt/MR/DistWindow.lean:350 |
 | `Salt.MR.doorCapBundle_family_perBlock` | unread | — (not an audited result) | — | Salt/MR/S13FramesB.lean:1458 |
 | `Salt.MR.doorCapBundle_family_perBlock_gk` | unread | — (not an audited result) | — | Salt/MR/S13FramesB.lean:2437 |
 | `Salt.MR.head_second_moment_grade` | free | no-hypothesis-found·free-constant | 1 | Salt/MR/HeadGrade.lean:1200 |
@@ -1249,28 +1247,29 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.MR.line_moment_grade_width` | free | no-hypothesis-found·free-constant | 2 | Salt/MR/WidthGrade.lean:893 |
 | `Salt.MR.logChowla2_conditional` | free | — (not an audited result) | — | Salt/MR/S15Compose.lean:891 |
 | `Salt.MR.logChowla2_conditional_gk` | free | — (not an audited result) | — | Salt/MR/S15Compose.lean:1982 |
-| `Salt.MR.lowerTail_le` | free | — (not an audited result) | — | Salt/MR/DistWindow.lean:189 |
+| `Salt.MR.lowerTail_le` | free | — (not an audited result) | — | Salt/MR/DistWindow.lean:180 |
 | `Salt.MR.mrtA4ii_far_mid34_unconditional` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/A4FMidRange.lean:473 |
 | `Salt.MR.mrtA4ii_far_mid_unconditional` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/A4FMidRange.lean:453 |
-| `Salt.MR.mrtA4ii_far_of_named_splitting` | free | conditional·free-constant | 1 | Salt/MR/MRTPropA3.lean:3760 |
+| `Salt.MR.mrtA4ii_far_of_named_splitting` | free | conditional·free-constant | 1 | Salt/MR/MRTPropA3.lean:3627 |
 | `Salt.MR.offdiag_widthA_final` | free | no-hypothesis-found·free-constant | 6 | Salt/MR/HeadGrade.lean:1153 |
 | `Salt.MR.offdiag_widthA_final_low` | free | no-hypothesis-found·free-constant | 6 | Salt/MR/HeadGrade.lean:2015 |
-| `Salt.MR.out_of_window_mass_le` | free | no-hypothesis-found·free-constant | 2 | Salt/MR/DistWindow.lean:270 |
+| `Salt.MR.out_of_window_mass_le` | free | no-hypothesis-found·free-constant | 2 | Salt/MR/DistWindow.lean:261 |
 | `Salt.MR.pretDistSq_principal_eval` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/Dist.lean:95 |
-| `Salt.MR.prop21_unconditional` | free | no-hypothesis-found·free-constant | 4 | Salt/MR/HalaszIdentity.lean:2064 |
+| `Salt.MR.prop21_unconditional` | free | no-hypothesis-found·free-constant | 4 | Salt/MR/HalaszIdentity.lean:2051 |
 | `Salt.MR.prop21_unconditional_clean` | free | no-hypothesis-found·free-constant | 2 | Salt/MR/HExit.lean:736 |
 | `Salt.MR.prop21_unconditional_final` | free | no-hypothesis-found·free-constant | 3 | Salt/MR/HExit.lean:624 |
-| `Salt.MR.rampSliverMass_bound_unconditional` | free | no-hypothesis-found·free-constant | 4 | Salt/MR/ShortIntervalPsi.lean:600 |
+| `Salt.MR.rampSliverMass_bound_unconditional` | free | no-hypothesis-found·free-constant | 4 | Salt/MR/ShortIntervalPsi.lean:606 |
 | `Salt.MR.ramp_sliver_bound` | free | no-hypothesis-found·free-constant | 5 | Salt/MR/RampSliver.lean:138 |
-| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling` | free | conditional·free-constant | 2 | Salt/MR/S13CapGateLinearLH.lean:3234 |
-| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0` | free | conditional·free-constant | 1 | Salt/MR/S16ComposeLH.lean:2298 |
-| `Salt.MR.s15_crossing_supplied_L_gk` | free | conditional·free-constant | 5 | Salt/MR/S16FlatFinal.lean:67 |
-| `Salt.MR.s15_crossing_supplied_L_gk_ceiling` | free | conditional·free-constant | 2 | Salt/MR/S16Compose.lean:1068 |
-| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0` | free | conditional·free-constant | 4 | Salt/MR/S16ComposeV4.lean:724 |
-| `Salt.MR.s15_crossing_supplied_L_gk_of_standoff` | free | conditional·free-constant | 2 | Salt/MR/V6SiegelFree.lean:2267 |
-| `Salt.MR.s15_crossing_supplied_bounded_gk` | free | — (not an audited result) | — | Salt/MR/S16Budget.lean:1372 |
-| `Salt.MR.s15_crossing_supplied_gk` | free | — (not an audited result) | — | Salt/MR/S16Budget.lean:697 |
-| `Salt.MR.s15_crossing_supplied_wide_gk` | free | — (not an audited result) | — | Salt/MR/S16Budget.lean:2279 |
+| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling` | free | conditional·free-constant·free-rider | 2 | Salt/MR/S13CapGateLinearLH.lean:3234 |
+| `Salt.MR.s15_crossing_supplied_LH_gk_ceiling_sharpT0` | free | conditional·free-constant·free-rider | 1 | Salt/MR/S16ComposeLH.lean:2298 |
+| `Salt.MR.s15_crossing_supplied_L_gk` | free | conditional·free-constant·free-rider | 5 | Salt/MR/S16FlatFinal.lean:67 |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling` | free | conditional·free-constant·free-rider | 2 | Salt/MR/S16Compose.lean:1068 |
+| `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0` | free | conditional·free-constant·free-rider | 4 | Salt/MR/S16ComposeV4.lean:724 |
+| `Salt.MR.s15_crossing_supplied_L_gk_of_standoff` | free | conditional·free-constant·free-rider | 2 | Salt/MR/V6SiegelFree.lean:2267 |
+| `Salt.MR.s15_crossing_supplied_bounded_gk` | free | — (not an audited result) | — | Salt/MR/S16Budget.lean:1362 |
+| `Salt.MR.s15_crossing_supplied_gk` | free | — (not an audited result) | — | Salt/MR/S16Budget.lean:687 |
+| `Salt.MR.s15_crossing_supplied_wide_gk` | free | — (not an audited result) | — | Salt/MR/S16Budget.lean:2268 |
+| `Salt.MR.socket_nonvacuous` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/PortNonVacuous.lean:160 |
 | `Salt.Maynard.S1_trivial_error_le'` | free | — (not an audited result) | — | Salt/Maynard/S1Bound.lean:332 |
 | `Salt.Maynard.S1_upper` | free | — (not an audited result) | — | Salt/Maynard/S1Bound.lean:345 |
 | `Salt.Maynard.S1_upperW` | free | — (not an audited result) | — | Salt/Maynard/S1Bound.lean:587 |
@@ -1291,304 +1290,304 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 
 | result | kind | in-degree | direct refs | own family | direct families | transitive families |
 |---|---|---|---|---|---|---|
-| `Salt.BrunLower.sum_vonMangoldt_div_ge` | no-hypothesis-found | 1424 | 3 | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type |
-| `Salt.BrunLower.abs_Sfun_sub_log_le` | no-hypothesis-found | 1423 | 7 | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type |
-| `Salt.SW.Zc_growth` | no-hypothesis-found | 1052 | 3 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.SW.logDeriv_prod_pow` | no-hypothesis-found | 946 | 0 | Bombieri-Vinogradov / Siegel-Walfisz | - | - |
-| `Salt.SW.norm_deriv_le_of_re_le` | no-hypothesis-found | 945 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | - | - |
-| `Salt.SW.norm_logDeriv_sub_sum_of_blaschke` | no-hypothesis-found | 944 | 5 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.SW.norm_reflectedFactor_eq_on_sphere` | no-hypothesis-found | 943 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
-| `Salt.SW.LFunction_center_lower` | no-hypothesis-found | 936 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve | Selberg/Brun sieve |
-| `Salt.BV.polya_vinogradov` | no-hypothesis-found | 913 | 10 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz |
-| `Salt.SW.neg_logDeriv_LSeries_eq_LSeries_twist` | no-hypothesis-found | 913 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | - | - |
-| `Salt.SW.entire_zero_count_le` | no-hypothesis-found | 908 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | - | - |
-| `Salt.SW.entire_norm_logDeriv_sub_sum'` | no-hypothesis-found | 902 | 5 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.SW.log_le_two_sqrt` | no-hypothesis-found | 902 | 0 | Bombieri-Vinogradov / Siegel-Walfisz | - | - |
-| `Salt.MR.liouvilleC` | infrastructure | 872 | 0 | Matomaki-Radziwill / Halasz (short intervals) | - | - |
-| `Salt.SW.kernel_identity` | no-hypothesis-found | 869 | 5 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
-| `Salt.SW.LFunction_eq_growthSum` | no-hypothesis-found | 864 | 4 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.ExpSum.norm_eR` | no-hypothesis-found | 857 | 1 | exponential sums | exponential sums | exponential sums |
-| `Salt.SW.rectBI_dslope_eq_zero` | no-hypothesis-found | 855 | 3 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
-| `Salt.SW.three_four_one_termwise` | no-hypothesis-found | 853 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.three_four_one` | no-hypothesis-found | 852 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.rectBI_inv_eq_two_pi_I` | no-hypothesis-found | 848 | 6 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
-| `Salt.SW.rectBI_cif_eq` | no-hypothesis-found | 847 | 2 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
-| `Salt.SW.rectBI_eq_zero_of_differentiableOn` | no-hypothesis-found | 838 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
-| `Salt.SW.LFunction_growth` | no-hypothesis-found | 826 | 3 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.analyticOrderAt_eq_of_factorization` | no-hypothesis-found | 780 | 0 | Bombieri-Vinogradov / Siegel-Walfisz | - | - |
-| `Salt.SW.neg_logDeriv_zeta_le` | no-hypothesis-found | 777 | 7 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.neg_re_logDeriv_le` | no-hypothesis-found | 758 | 0 | Bombieri-Vinogradov / Siegel-Walfisz | - | - |
-| `Salt.ExpSum.eR_mul_conj` | no-hypothesis-found | 734 | 2 | exponential sums | exponential sums | exponential sums |
-| `Salt.SW.three_four_one_logDeriv` | no-hypothesis-found | 731 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.neg_logDeriv_zeta_split` | no-hypothesis-found | 729 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.SW.zeta_neg_re_logDeriv_le` | no-hypothesis-found | 725 | 12 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.LFunction_zero_count_le` | no-hypothesis-found | 723 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.LFunction_conj` | no-hypothesis-found | 720 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.MR.AdoorL` | infrastructure | 715 | 0 | Matomaki-Radziwill / Halasz (short intervals) | - | - |
-| `Salt.SW.LFunction_growth_sphere` | no-hypothesis-found | 709 | 3 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.LFunction_norm_logDeriv_sub_sum'` | no-hypothesis-found | 706 | 11 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.Vk.eR_lipschitz` | no-hypothesis-found | 704 | 4 | zero-density / zero-free regions | zero-density / zero-free regions; exponential sums | zero-density / zero-free regions; exponential sums |
-| `Salt.SW.LFunction_eq_primitive_mul` | no-hypothesis-found | 695 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | - | - |
-| `Salt.MR.calE_one` | no-hypothesis-found | 682 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.SW.neg_logDeriv_LFunction_trivChar_le` | no-hypothesis-found | 671 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.BrunLower.sum_inv_le_of_prime_window` | no-hypothesis-found | 670 | 3 | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type |
-| `Salt.SW.eulerCorr_ne_zero` | no-hypothesis-found | 659 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.logDeriv_LFunction_eq` | no-hypothesis-found | 657 | 6 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.norm_logDeriv_LFunction_sub_primitive_le` | no-hypothesis-found | 656 | 3 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.neg_re_logDeriv_trivChar_complex_le` | no-hypothesis-found | 655 | 5 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.ExpSum.kusmin_landau` | no-hypothesis-found | 649 | 15 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; exponential sums |
-| `Salt.ExpSum.vdC_second_derivative` | no-hypothesis-found | 645 | 7 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; exponential sums |
-| `Salt.ExpSum.vdC_2nd_ZR` | no-hypothesis-found | 626 | 5 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; exponential sums |
-| `Salt.Vmvt.integral_eR_unit` | no-hypothesis-found | 625 | 3 | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums | circle method / Fourier; zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.integral_setGen_mul_conj` | no-hypothesis-found | 624 | 13 | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.residue_distinctModP` | no-hypothesis-found | 623 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.Jk_image_add` | no-hypothesis-found | 622 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.Jk_image_mul` | no-hypothesis-found | 622 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.linnik_lemma` | no-hypothesis-found | 622 | 5 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.vmvtExp_step_diff` | infrastructure | 622 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.ExpSum.weyl_vdC_sq` | no-hypothesis-found | 621 | 3 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; exponential sums |
-| `Salt.MR.sep_inv_sq_sum_le` | no-hypothesis-found | 621 | 2 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.Vmvt.Jk_image_affine` | no-hypothesis-found | 621 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.Jk_mono` | no-hypothesis-found | 621 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.Ncount_shift_le` | no-hypothesis-found | 621 | 8 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.powerSum_split` | no-hypothesis-found | 621 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.sum_prod_transRestBox` | no-hypothesis-found | 621 | 3 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.ExpSum.weyl_vdC_expSum` | no-hypothesis-found | 620 | 3 | exponential sums | exponential sums | Selberg/Brun sieve; exponential sums |
-| `Salt.MR.mvHilbertUniform_holds` | no-hypothesis-found | 620 | 7 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.Vmvt.Jk_restSet_le` | no-hypothesis-found | 620 | 5 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.ndFibre_card_le` | no-hypothesis-found | 620 | 4 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.powerSumEq_sub_const` | no-hypothesis-found | 620 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.genFun_eq_sum_residue` | no-hypothesis-found | 619 | 3 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.gradedPairs_card_le` | no-hypothesis-found | 619 | 6 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.mixBox_fibre_le` | no-hypothesis-found | 619 | 12 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.proj_mem_gradedPairs` | no-hypothesis-found | 619 | 10 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.setGen_mixBox_factor` | no-hypothesis-found | 619 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.setGen_transBox_factor` | no-hypothesis-found | 619 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.Ncount_union_le` | no-hypothesis-found | 618 | 6 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.integral_norm_pow_eq_Jk` | no-hypothesis-found | 618 | 5 | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.mixBox_Ncount_le` | no-hypothesis-found | 618 | 8 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.transBox_Ncount_le_sum_mixBox` | no-hypothesis-found | 618 | 14 | zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.vmvtExp_ge_k` | no-hypothesis-found | 618 | 6 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.vmvtResid_eq` | infrastructure | 618 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.vmvt_collect_exp` | no-hypothesis-found | 618 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vk.log_series_remainder` | no-hypothesis-found | 617 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.norm_sum_eR_sub_le` | no-hypothesis-found | 617 | 2 | zero-density / zero-free regions | zero-density / zero-free regions; exponential sums | zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.Jk_Icc_eq_JkI` | infrastructure | 617 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.collector_rpow` | no-hypothesis-found | 617 | 4 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.multiset_map_eq_of_powerSum_eq` | no-hypothesis-found | 617 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.one_add_rpow_le_exp` | no-hypothesis-found | 617 | 0 | zero-density / zero-free regions | - | - |
-| `Salt.Vmvt.sum_prod_filter_eq` | no-hypothesis-found | 617 | 0 | zero-density / zero-free regions | - | - |
-| `Salt.Vmvt.transBox_Ncount_le` | no-hypothesis-found | 617 | 9 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.genFun_eq_eR_sum` | no-hypothesis-found | 616 | 2 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.phi_taylor_block` | no-hypothesis-found | 616 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.Jk_le_two_mul_filter_split` | no-hypothesis-found | 616 | 7 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.bracket_le` | no-hypothesis-found | 616 | 7 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.correction_le` | no-hypothesis-found | 616 | 10 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.degenBox_Ncount_le` | no-hypothesis-found | 616 | 4 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.exists_perm_of_powerSum_eq` | no-hypothesis-found | 616 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.holder_step` | no-hypothesis-found | 616 | 10 | zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.old_c0_le` | no-hypothesis-found | 616 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.pairEqBox_Ncount_eq_integral` | no-hypothesis-found | 616 | 2 | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.rpow_self_improve` | no-hypothesis-found | 616 | 0 | zero-density / zero-free regions | - | - |
-| `Salt.Vmvt.setGen_pairEqBox_factor` | no-hypothesis-found | 616 | 8 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.transBox_le_ih` | no-hypothesis-found | 616 | 6 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.transversal_prime_exists` | no-hypothesis-found | 616 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.vkCoef_abs` | no-hypothesis-found | 615 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.JkI_crude` | no-hypothesis-found | 615 | 4 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.JkI_le_two_mul_split` | no-hypothesis-found | 615 | 6 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.Jk_le_of_le` | no-hypothesis-found | 615 | 4 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.distinctBox_le_card_mul_sum` | no-hypothesis-found | 615 | 8 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.le_scale_pow` | no-hypothesis-found | 615 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.n0_bounds` | no-hypothesis-found | 615 | 1 | zero-density / zero-free regions | Selberg/Brun sieve | Selberg/Brun sieve |
-| `Salt.Vmvt.pairEq_Ncount_le_frac` | no-hypothesis-found | 615 | 14 | zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.pow_le_pow_base` | no-hypothesis-found | 615 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.primes_in_Ioc_eff` | no-hypothesis-found | 615 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.Vmvt.transBox_le_const` | no-hypothesis-found | 615 | 7 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.vmvtConst_eq` | infrastructure | 615 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vmvt.vmvtEta_ge` | no-hypothesis-found | 615 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vk.choose_mul_sub_le` | no-hypothesis-found | 614 | 1 | zero-density / zero-free regions | Selberg/Brun sieve | Selberg/Brun sieve |
-| `Salt.Vk.phi_taylor_block_PY` | no-hypothesis-found | 614 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.poly_shift_orbit` | no-hypothesis-found | 614 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.pow_diff_abs_le` | no-hypothesis-found | 614 | 1 | zero-density / zero-free regions | Selberg/Brun sieve | Selberg/Brun sieve |
-| `Salt.Vmvt.b_le_vmvtExp` | no-hypothesis-found | 614 | 5 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.exists_transversal_prime_set'` | no-hypothesis-found | 614 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.Vmvt.nine_ksq_r_pow_le` | no-hypothesis-found | 614 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.vmvt_base` | no-hypothesis-found | 614 | 6 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.vmvt_step_transversal_large` | conditional | 614 | 19 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vmvt.vmvt_trivial_branch` | no-hypothesis-found | 614 | 11 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.block_reduction` | no-hypothesis-found | 613 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.clip_width_ge` | no-hypothesis-found | 613 | 0 | zero-density / zero-free regions | - | - |
-| `Salt.Vk.eR_intCast` | no-hypothesis-found | 613 | 1 | zero-density / zero-free regions | exponential sums | exponential sums |
-| `Salt.Vk.genFun_lipschitz` | no-hypothesis-found | 613 | 3 | zero-density / zero-free regions | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.orbit_tail_geom_le` | no-hypothesis-found | 613 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.orbit_term_bound` | no-hypothesis-found | 613 | 5 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.unitMeasure_Ioc_toReal` | no-hypothesis-found | 613 | 1 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions |
-| `Salt.Vk.vk_shift_genFun_phase` | no-hypothesis-found | 613 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vmvt.vmvt` | no-hypothesis-found | 613 | 14 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums |
-| `Salt.ExpSum.isVdCBound_16` | no-hypothesis-found | 612 | 3 | exponential sums | exponential sums | Selberg/Brun sieve; exponential sums |
-| `Salt.Vk.fract_sub_abs_ge` | no-hypothesis-found | 612 | 1 | zero-density / zero-free regions | Selberg/Brun sieve | Selberg/Brun sieve |
-| `Salt.Vk.genFun_add_int` | no-hypothesis-found | 612 | 4 | zero-density / zero-free regions | zero-density / zero-free regions; exponential sums | circle method / Fourier; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.genFun_box_variation` | no-hypothesis-found | 612 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.norm_vk_shift_sum` | no-hypothesis-found | 612 | 8 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.sum_Ioc_shift_boundary` | no-hypothesis-found | 612 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.vkBox_disjoint` | no-hypothesis-found | 612 | 0 | zero-density / zero-free regions | - | - |
-| `Salt.Vk.vkBox_measurable` | no-hypothesis-found | 612 | 0 | zero-density / zero-free regions | - | - |
-| `Salt.Vk.vkBox_measureReal_ge` | no-hypothesis-found | 612 | 5 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions |
-| `Salt.Vk.vkOrbit_diff_sub_linear_bound` | no-hypothesis-found | 612 | 6 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.vkOrbit_linear_abs` | no-hypothesis-found | 612 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.vk_box_disjoint_avg` | no-hypothesis-found | 612 | 6 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.vk_eta_le` | no-hypothesis-found | 612 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vk.vk_shift_average` | no-hypothesis-found | 612 | 0 | zero-density / zero-free regions | - | - |
-| `Salt.Vk.vk_sum_Ioc_split` | no-hypothesis-found | 612 | 1 | zero-density / zero-free regions | Selberg/Brun sieve | Selberg/Brun sieve |
-| `Salt.SW.zero_free_region_primitive` | no-hypothesis-found | 611 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.Vk.fract_mem_Icc` | no-hypothesis-found | 611 | 0 | zero-density / zero-free regions | - | - |
-| `Salt.Vk.genFun_fract` | no-hypothesis-found | 611 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.vkDelta_prod_inv` | no-hypothesis-found | 611 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.vkDelta_slack_le` | no-hypothesis-found | 611 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.vk_box_disjoint_avg_of_centers` | no-hypothesis-found | 611 | 8 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.vk_const_le` | no-hypothesis-found | 611 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vk.vk_exp_ineq` | no-hypothesis-found | 611 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vk.vk_orbit_fract_sep` | conditional | 611 | 5 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.vk_pow_sum_le` | no-hypothesis-found | 611 | 0 | zero-density / zero-free regions | - | - |
-| `Salt.Vk.vk_shift_to_orbit` | no-hypothesis-found | 611 | 8 | zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.vk_two_Y_le` | no-hypothesis-found | 611 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.SW.zero_free_region_real` | no-hypothesis-found | 610 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.zero_free_region_all` | no-hypothesis-found | 609 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.Vk.vk_hW1_form` | no-hypothesis-found | 605 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vk.vk_hW2a_form` | no-hypothesis-found | 605 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vk.vk_hW2b_form` | no-hypothesis-found | 605 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vk.vk_hW2c_form` | no-hypothesis-found | 605 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vk.vk_logP_ge` | no-hypothesis-found | 605 | 0 | zero-density / zero-free regions | - | - |
-| `Salt.Vk.vk_logP_ub` | no-hypothesis-found | 605 | 0 | zero-density / zero-free regions | - | - |
-| `Salt.ExpSum.abel_antitone_prefix` | no-hypothesis-found | 604 | 1 | exponential sums | Selberg/Brun sieve | Selberg/Brun sieve |
-| `Salt.ExpSum.cpow_weight_split` | no-hypothesis-found | 604 | 2 | exponential sums | zero-density / zero-free regions; exponential sums | zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.vk_ladder_prefix` | no-hypothesis-found | 604 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.ExpSum.zeta_block_window_meet` | no-hypothesis-found | 601 | 1 | exponential sums | Selberg/Brun sieve | Selberg/Brun sieve |
-| `Salt.ExpSum.window_coverage` | no-hypothesis-found | 600 | 2 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; exponential sums |
-| `Salt.Vk.vkTheta_pos` | no-hypothesis-found | 597 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.SW.LFunction_pos_of_one_lt` | no-hypothesis-found | 596 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.LFunction_apply_one_pos` | no-hypothesis-found | 595 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.kernel_sum_swap` | no-hypothesis-found | 595 | 2 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
-| `Salt.ExpSum.zeta_block_vdC_prefix` | no-hypothesis-found | 582 | 7 | exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.vk_block_taylor_reduce` | no-hypothesis-found | 581 | 7 | zero-density / zero-free regions | zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.ExpSum.zeta_block_kusmin_prefix` | no-hypothesis-found | 580 | 8 | exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.ExpSum.zeta_block_prefix_collapse` | no-hypothesis-found | 580 | 3 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.vk_block_core` | conditional | 580 | 31 | zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums |
-| `Salt.ExpSum.zeta_patch_prefix` | no-hypothesis-found | 578 | 1 | exponential sums | exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.ExpSum.zeta_seam_prefix` | no-hypothesis-found | 578 | 2 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.ExpSum.zeta_weighted_block` | no-hypothesis-found | 578 | 5 | exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.ExpSum.zeta_window_prefix` | no-hypothesis-found | 578 | 3 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.ExpSum.zeta_block_dispatch` | no-hypothesis-found | 577 | 9 | exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.vk_window_prefix` | no-hypothesis-found | 577 | 5 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums |
-| `Salt.ExpSum.norm_zeta_sub_approx_le` | no-hypothesis-found | 576 | 2 | zero-density / zero-free regions; exponential sums | zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.vk_window_scale_prefix` | no-hypothesis-found | 576 | 9 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.vk_window_mid_prefix` | no-hypothesis-found | 575 | 8 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions; explog/lognum numeral tactic | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums; explog/lognum numeral tactic |
-| `Salt.MR.liouvilleC_norm` | no-hypothesis-found | 573 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.Vk.vk_dirichlet_block_le` | no-hypothesis-found | 573 | 10 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums; explog/lognum numeral tactic | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums; explog/lognum numeral tactic |
-| `Salt.Vk.zeta_sub_dirichlet_bound` | no-hypothesis-found | 572 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.SW.zeta_neg_re_logDeriv_le_keep` | no-hypothesis-found | 566 | 14 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.zeta_zero_free_strip` | no-hypothesis-found | 564 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | - | - |
-| `Salt.SW.zeta_zero_free_region` | no-hypothesis-found | 563 | 8 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.MR.liouvilleC_norm_le_one` | no-hypothesis-found | 560 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.sq_norm_dpoly_eq` | no-hypothesis-found | 558 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.dirichlet_poly_l2_expand` | no-hypothesis-found | 557 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.dirichlet_poly_l2_diagonal` | no-hypothesis-found | 556 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.Vk.riemannZeta_conj` | no-hypothesis-found | 556 | 0 | zero-density / zero-free regions | - | - |
-| `Salt.MR.dirichlet_poly_l2_mvt` | conditional | 555 | 10 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.dirichlet_poly_l2_mvt_final` | no-hypothesis-found | 554 | 2 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.SW.LFunction_norm_le_near_one` | no-hypothesis-found | 542 | 7 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.MR.log_calP` | no-hypothesis-found | 537 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.SW.LFunction_apply_one_norm_le` | no-hypothesis-found | 537 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.MR.calE_mono` | no-hypothesis-found | 519 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve | Selberg/Brun sieve |
-| `Salt.LS.gallagher_pointwise` | no-hypothesis-found | 511 | 0 | large sieve | - | - |
-| `Salt.MR.calP_le_calQK` | no-hypothesis-found | 504 | 0 | Matomaki-Radziwill / Halasz (short intervals) | - | - |
-| `Salt.MR.hat_mellin_bound` | no-hypothesis-found | 504 | 4 | Matomaki-Radziwill / Halasz (short intervals) | Bombieri-Vinogradov / Siegel-Walfisz; Matomaki-Radziwill / Halasz (short intervals) | Bombieri-Vinogradov / Siegel-Walfisz; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.AdoorL_ge` | no-hypothesis-found | 497 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve | Selberg/Brun sieve |
-| `Salt.MR.moment_core_bound` | no-hypothesis-found | 493 | 4 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.ramR_eq_spoly` | no-hypothesis-found | 489 | 4 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.SW.LSeriesSummable_fourfoldCoeff` | no-hypothesis-found | 489 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.fourfoldCoeff_apply_one` | no-hypothesis-found | 489 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.fourfoldCoeff_nonneg` | no-hypothesis-found | 489 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.landau_truncation` | no-hypothesis-found | 489 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | explog/lognum numeral tactic | explog/lognum numeral tactic |
-| `Salt.SW.zeta_nonpos` | no-hypothesis-found | 489 | 7 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.SW.LSeries_fourfoldCoeff_eq` | no-hypothesis-found | 488 | 4 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.estermannInterface'` | no-hypothesis-found | 488 | 6 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.SW.estermannPositivity_core` | no-hypothesis-found | 488 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; explog/lognum numeral tactic |
-| `Salt.SW.estermannInterface` | no-hypothesis-found | 487 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.SW.estermannPositivity_of_interface` | conditional | 487 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; explog/lognum numeral tactic |
-| `Salt.SW.estermann_fourfold` | conditional | 487 | 5 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.norm_deriv_LFunction_near_one` | no-hypothesis-found | 487 | 3 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.product_ne_one` | no-hypothesis-found | 487 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | - | - |
-| `Salt.SW.siegel_L_one_extract` | no-hypothesis-found | 487 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.LFunction_one_re_le_mvt_sharp` | no-hypothesis-found | 486 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.changeLevel_quadratic` | no-hypothesis-found | 486 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | - | - |
-| `Salt.SW.estermannPositivity` | no-hypothesis-found | 486 | 2 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; explog/lognum numeral tactic |
-| `Salt.SW.fourfold_disk_bound` | no-hypothesis-found | 486 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.goldfeld_L_one_lower` | conditional | 486 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.siegel_dichotomy` | no-hypothesis-found | 485 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | - | - |
-| `Salt.SW.norm_eulerCorr_one_le` | no-hypothesis-found | 484 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions; Mertens / PNT-type |
-| `Salt.SW.siegel_theorem` | no-hypothesis-found | 483 | 9 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions; Mertens / PNT-type; explog/lognum numeral tactic |
-| `Salt.Vk.entire_norm_logDeriv_sub_sum_scaled` | no-hypothesis-found | 480 | 1 | zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.MR.spoly_ram_decomp` | no-hypothesis-found | 475 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.doorRowFloorL` | infrastructure | 465 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.SW.psi1_eq_integral` | no-hypothesis-found | 465 | 8 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.psi1_eq_integral_logDeriv` | no-hypothesis-found | 464 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.kernel_residue` | no-hypothesis-found | 463 | 2 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
-| `Salt.Vk.vkTheta_anti` | no-hypothesis-found | 463 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.SW.norm_logDeriv_le_of_ball_dist` | no-hypothesis-found | 460 | 7 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.rectBI_sub_of_edge_eq` | no-hypothesis-found | 460 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
-| `Salt.SW.landau_neg_logDeriv_re_lower` | no-hypothesis-found | 459 | 4 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.norm_riemannZeta_le` | no-hypothesis-found | 458 | 2 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.Vk.zeta_drop_all_disc` | no-hypothesis-found | 457 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.ExpSum.sum_Icc_rpow_neg_le'` | no-hypothesis-found | 456 | 1 | exponential sums | zero-density / zero-free regions; exponential sums | zero-density / zero-free regions; exponential sums |
-| `Salt.MR.not_blockSmallG_witness` | conditional | 456 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.SW.landau_one_exceptional_at` | no-hypothesis-found | 456 | 10 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions; explog/lognum numeral tactic | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions; explog/lognum numeral tactic |
-| `Salt.Vk.Zc_ratio_sphere_bound` | no-hypothesis-found | 455 | 0 | zero-density / zero-free regions | - | - |
-| `Salt.MR.hat_contour_rep` | no-hypothesis-found | 454 | 9 | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.sum_inv_sq_Icc_le` | no-hypothesis-found | 453 | 2 | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.Vk.vk_dirichlet_sum_le` | no-hypothesis-found | 452 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums; explog/lognum numeral tactic |
-| `Salt.MR.winCutH` | infrastructure | 448 | 0 | Matomaki-Radziwill / Halasz (short intervals) | - | - |
-| `Salt.MR.measurableSet_TsetG` | no-hypothesis-found | 447 | 3 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.ramare_weight_sum` | no-hypothesis-found | 447 | 5 | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.ramare_decomp` | no-hypothesis-found | 444 | 3 | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.ramare_decomp_pm` | no-hypothesis-found | 444 | 2 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.spoly_ramare_eq16` | no-hypothesis-found | 443 | 3 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.log_calP_div_log_calQK` | no-hypothesis-found | 442 | 3 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.log_norm_zeta_eq_re_tsum` | no-hypothesis-found | 442 | 0 | Matomaki-Radziwill / Halasz (short intervals) | - | - |
-| `Salt.MR.chiBarCoeff` | infrastructure | 438 | 0 | character sums / L-functions; Matomaki-Radziwill / Halasz (short intervals) | - | - |
-| `Salt.Vk.zeta_keep_one_disc` | no-hypothesis-found | 438 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.Chen.sum_inv_prime_window_ge` | no-hypothesis-found | 437 | 4 | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type |
-| `Salt.MR.mertens_first_upper` | no-hypothesis-found | 437 | 1 | Mertens / PNT-type; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type |
-| `Salt.Vk.zeta_zero_free_of_disc` | no-hypothesis-found | 437 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.Vk.region_of_uniform_growth` | no-hypothesis-found | 436 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.Vk.pow_uniform_growth` | no-hypothesis-found | 434 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vk.zeta_zero_free_pow_core` | no-hypothesis-found | 433 | 4 | zero-density / zero-free regions | zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
-| `Salt.MR.norm_memSCoeff_le_one` | no-hypothesis-found | 432 | 1 | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.norm_ramRcoeff_le_one` | no-hypothesis-found | 432 | 3 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.MR.window_card_le` | no-hypothesis-found | 432 | 2 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.Vk.zeta_growth_pow` | no-hypothesis-found | 432 | 4 | zero-density / zero-free regions | zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums; explog/lognum numeral tactic |
-| `Salt.SW.sq_le_C_exp` | no-hypothesis-found | 430 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | - | - |
-| `Salt.SW.E_shape_bound` | no-hypothesis-found | 429 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.Entropy.Chowla.integral_logMeasure_eq` | no-hypothesis-found | 428 | 3 | entropy decrement | entropy decrement | entropy decrement; Selberg/Brun sieve |
-| `Salt.SW.psi1_contour_shift_exceptional` | no-hypothesis-found | 428 | 16 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.norm_logDeriv_Zc_le_of_ball_dist` | no-hypothesis-found | 427 | 11 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.norm_logDeriv_eulerCorr_trivChar_le` | no-hypothesis-found | 427 | 4 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.psi1_contour_shift` | no-hypothesis-found | 427 | 13 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.psi1_contour_shift_trivchar` | no-hypothesis-found | 427 | 15 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.psi1Chi_eq_sum_psi1AP` | no-hypothesis-found | 426 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.psi1_char_bound` | no-hypothesis-found | 426 | 9 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions; explog/lognum numeral tactic |
-| `Salt.SW.psi1_contour_shift_trivchar_full` | no-hypothesis-found | 426 | 11 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
-| `Salt.SW.psi1_transfer` | no-hypothesis-found | 426 | 3 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.psi1AP_sandwich` | no-hypothesis-found | 425 | 3 | Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Bombieri-Vinogradov / Siegel-Walfisz |
-| `Salt.SW.psi1_fold` | no-hypothesis-found | 425 | 3 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
-| `Salt.SW.psi1_trivchar_bound` | no-hypothesis-found | 425 | 8 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions; explog/lognum numeral tactic |
-| `Salt.SW.psi1AP_sub_lower` | no-hypothesis-found | 423 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Bombieri-Vinogradov / Siegel-Walfisz |
-| `Salt.SW.psi1AP_sub_upper` | no-hypothesis-found | 423 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Bombieri-Vinogradov / Siegel-Walfisz |
-| `Salt.MR.spoly_abel_sup` | no-hypothesis-found | 422 | 3 | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.ExpSum.dk_eq_zero_of_diff_const` | no-hypothesis-found | 421 | 3 | exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
-| `Salt.Vk.twistCoef_sum_Icc` | no-hypothesis-found | 418 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.Vk.twistCoef_of_two_le` | no-hypothesis-found | 417 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
-| `Salt.Vk.vkOrbit_congr` | no-hypothesis-found | 417 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
-| `Salt.MR.norm_liouChi_le_one` | no-hypothesis-found | 416 | 2 | character sums / L-functions; Matomaki-Radziwill / Halasz (short intervals) | character sums / L-functions; Matomaki-Radziwill / Halasz (short intervals) | character sums / L-functions; Matomaki-Radziwill / Halasz (short intervals) |
-| `Salt.Vk.phi_taylor_block_twist_PY` | no-hypothesis-found | 416 | 4 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.BrunLower.sum_vonMangoldt_div_ge` | no-hypothesis-found | 1479 | 3 | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type |
+| `Salt.BrunLower.abs_Sfun_sub_log_le` | no-hypothesis-found | 1478 | 7 | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type |
+| `Salt.SW.Zc_growth` | no-hypothesis-found | 1116 | 3 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.SW.logDeriv_prod_pow` | no-hypothesis-found | 1013 | 0 | Bombieri-Vinogradov / Siegel-Walfisz | - | - |
+| `Salt.SW.norm_deriv_le_of_re_le` | no-hypothesis-found | 1012 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | - | - |
+| `Salt.SW.norm_logDeriv_sub_sum_of_blaschke` | no-hypothesis-found | 1011 | 5 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.SW.norm_reflectedFactor_eq_on_sphere` | no-hypothesis-found | 1010 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
+| `Salt.SW.LFunction_center_lower` | no-hypothesis-found | 1003 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve | Selberg/Brun sieve |
+| `Salt.BV.polya_vinogradov` | no-hypothesis-found | 976 | 10 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz |
+| `Salt.SW.neg_logDeriv_LSeries_eq_LSeries_twist` | no-hypothesis-found | 976 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | - | - |
+| `Salt.SW.entire_zero_count_le` | no-hypothesis-found | 975 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | - | - |
+| `Salt.SW.entire_norm_logDeriv_sub_sum'` | no-hypothesis-found | 969 | 5 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.SW.log_le_two_sqrt` | no-hypothesis-found | 954 | 0 | Bombieri-Vinogradov / Siegel-Walfisz | - | - |
+| `Salt.SW.kernel_identity` | no-hypothesis-found | 931 | 5 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
+| `Salt.SW.LFunction_eq_growthSum` | no-hypothesis-found | 924 | 4 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.three_four_one_termwise` | no-hypothesis-found | 917 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.three_four_one` | no-hypothesis-found | 916 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.rectBI_dslope_eq_zero` | no-hypothesis-found | 910 | 3 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
+| `Salt.MR.liouvilleC` | infrastructure | 904 | 0 | Matomaki-Radziwill / Halasz (short intervals) | - | - |
+| `Salt.SW.rectBI_inv_eq_two_pi_I` | no-hypothesis-found | 903 | 6 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
+| `Salt.SW.rectBI_cif_eq` | no-hypothesis-found | 902 | 2 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
+| `Salt.SW.rectBI_eq_zero_of_differentiableOn` | no-hypothesis-found | 900 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
+| `Salt.ExpSum.norm_eR` | no-hypothesis-found | 893 | 1 | exponential sums | exponential sums | exponential sums |
+| `Salt.SW.LFunction_growth` | no-hypothesis-found | 886 | 3 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.analyticOrderAt_eq_of_factorization` | no-hypothesis-found | 840 | 0 | Bombieri-Vinogradov / Siegel-Walfisz | - | - |
+| `Salt.SW.neg_logDeriv_zeta_le` | no-hypothesis-found | 840 | 7 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.neg_re_logDeriv_le` | no-hypothesis-found | 822 | 0 | Bombieri-Vinogradov / Siegel-Walfisz | - | - |
+| `Salt.SW.three_four_one_logDeriv` | no-hypothesis-found | 795 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.neg_logDeriv_zeta_split` | no-hypothesis-found | 793 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.SW.zeta_neg_re_logDeriv_le` | no-hypothesis-found | 789 | 12 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.LFunction_zero_count_le` | no-hypothesis-found | 783 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.LFunction_conj` | no-hypothesis-found | 780 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.ExpSum.eR_mul_conj` | no-hypothesis-found | 770 | 2 | exponential sums | exponential sums | exponential sums |
+| `Salt.SW.LFunction_growth_sphere` | no-hypothesis-found | 769 | 3 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.LFunction_norm_logDeriv_sub_sum'` | no-hypothesis-found | 766 | 11 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.LFunction_eq_primitive_mul` | no-hypothesis-found | 755 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | - | - |
+| `Salt.MR.AdoorL` | infrastructure | 747 | 0 | Matomaki-Radziwill / Halasz (short intervals) | - | - |
+| `Salt.Vk.eR_lipschitz` | no-hypothesis-found | 740 | 4 | zero-density / zero-free regions | zero-density / zero-free regions; exponential sums | zero-density / zero-free regions; exponential sums |
+| `Salt.SW.neg_logDeriv_LFunction_trivChar_le` | no-hypothesis-found | 731 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.eulerCorr_ne_zero` | no-hypothesis-found | 719 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.logDeriv_LFunction_eq` | no-hypothesis-found | 717 | 6 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.norm_logDeriv_LFunction_sub_primitive_le` | no-hypothesis-found | 716 | 3 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.neg_re_logDeriv_trivChar_complex_le` | no-hypothesis-found | 715 | 5 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.BrunLower.sum_inv_le_of_prime_window` | no-hypothesis-found | 713 | 3 | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type |
+| `Salt.MR.calE_one` | no-hypothesis-found | 709 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.ExpSum.kusmin_landau` | no-hypothesis-found | 682 | 15 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; exponential sums |
+| `Salt.ExpSum.vdC_second_derivative` | no-hypothesis-found | 678 | 7 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; exponential sums |
+| `Salt.SW.zero_free_region_primitive` | no-hypothesis-found | 669 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.zero_free_region_real` | no-hypothesis-found | 668 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.zero_free_region_all` | no-hypothesis-found | 667 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.ExpSum.vdC_2nd_ZR` | no-hypothesis-found | 659 | 5 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; exponential sums |
+| `Salt.Vmvt.integral_eR_unit` | no-hypothesis-found | 658 | 3 | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums | circle method / Fourier; zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.integral_setGen_mul_conj` | no-hypothesis-found | 657 | 13 | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.residue_distinctModP` | no-hypothesis-found | 656 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.Jk_image_add` | no-hypothesis-found | 655 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.Jk_image_mul` | no-hypothesis-found | 655 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.linnik_lemma` | no-hypothesis-found | 655 | 5 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.vmvtExp_step_diff` | infrastructure | 655 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.ExpSum.weyl_vdC_sq` | no-hypothesis-found | 654 | 3 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; exponential sums |
+| `Salt.Vmvt.Jk_image_affine` | no-hypothesis-found | 654 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.Jk_mono` | no-hypothesis-found | 654 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.Ncount_shift_le` | no-hypothesis-found | 654 | 8 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.powerSum_split` | no-hypothesis-found | 654 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.sum_prod_transRestBox` | no-hypothesis-found | 654 | 3 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.ExpSum.weyl_vdC_expSum` | no-hypothesis-found | 653 | 3 | exponential sums | exponential sums | Selberg/Brun sieve; exponential sums |
+| `Salt.Vmvt.Jk_restSet_le` | no-hypothesis-found | 653 | 5 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.ndFibre_card_le` | no-hypothesis-found | 653 | 4 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.powerSumEq_sub_const` | no-hypothesis-found | 653 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.genFun_eq_sum_residue` | no-hypothesis-found | 652 | 3 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.gradedPairs_card_le` | no-hypothesis-found | 652 | 6 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.mixBox_fibre_le` | no-hypothesis-found | 652 | 12 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.proj_mem_gradedPairs` | no-hypothesis-found | 652 | 10 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.setGen_mixBox_factor` | no-hypothesis-found | 652 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.setGen_transBox_factor` | no-hypothesis-found | 652 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.Ncount_union_le` | no-hypothesis-found | 651 | 6 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.integral_norm_pow_eq_Jk` | no-hypothesis-found | 651 | 5 | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.mixBox_Ncount_le` | no-hypothesis-found | 651 | 8 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.transBox_Ncount_le_sum_mixBox` | no-hypothesis-found | 651 | 14 | zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.vmvtExp_ge_k` | no-hypothesis-found | 651 | 6 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.vmvtResid_eq` | infrastructure | 651 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.vmvt_collect_exp` | no-hypothesis-found | 651 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vk.log_series_remainder` | no-hypothesis-found | 650 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.norm_sum_eR_sub_le` | no-hypothesis-found | 650 | 2 | zero-density / zero-free regions | zero-density / zero-free regions; exponential sums | zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.Jk_Icc_eq_JkI` | infrastructure | 650 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.collector_rpow` | no-hypothesis-found | 650 | 4 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.multiset_map_eq_of_powerSum_eq` | no-hypothesis-found | 650 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.one_add_rpow_le_exp` | no-hypothesis-found | 650 | 0 | zero-density / zero-free regions | - | - |
+| `Salt.Vmvt.sum_prod_filter_eq` | no-hypothesis-found | 650 | 0 | zero-density / zero-free regions | - | - |
+| `Salt.Vmvt.transBox_Ncount_le` | no-hypothesis-found | 650 | 9 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.MR.sep_inv_sq_sum_le` | no-hypothesis-found | 649 | 2 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.Vk.genFun_eq_eR_sum` | no-hypothesis-found | 649 | 2 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.phi_taylor_block` | no-hypothesis-found | 649 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.Jk_le_two_mul_filter_split` | no-hypothesis-found | 649 | 7 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.bracket_le` | no-hypothesis-found | 649 | 7 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.correction_le` | no-hypothesis-found | 649 | 10 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.degenBox_Ncount_le` | no-hypothesis-found | 649 | 4 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.exists_perm_of_powerSum_eq` | no-hypothesis-found | 649 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.holder_step` | no-hypothesis-found | 649 | 10 | zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.old_c0_le` | no-hypothesis-found | 649 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.pairEqBox_Ncount_eq_integral` | no-hypothesis-found | 649 | 2 | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.rpow_self_improve` | no-hypothesis-found | 649 | 0 | zero-density / zero-free regions | - | - |
+| `Salt.Vmvt.setGen_pairEqBox_factor` | no-hypothesis-found | 649 | 8 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.transBox_le_ih` | no-hypothesis-found | 649 | 6 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.transversal_prime_exists` | no-hypothesis-found | 649 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.MR.mvHilbertUniform_holds` | no-hypothesis-found | 648 | 7 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.SW.kernel_sum_swap` | no-hypothesis-found | 648 | 2 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
+| `Salt.Vk.vkCoef_abs` | no-hypothesis-found | 648 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.JkI_crude` | no-hypothesis-found | 648 | 4 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.JkI_le_two_mul_split` | no-hypothesis-found | 648 | 6 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.Jk_le_of_le` | no-hypothesis-found | 648 | 4 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.distinctBox_le_card_mul_sum` | no-hypothesis-found | 648 | 8 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.le_scale_pow` | no-hypothesis-found | 648 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.n0_bounds` | no-hypothesis-found | 648 | 1 | zero-density / zero-free regions | Selberg/Brun sieve | Selberg/Brun sieve |
+| `Salt.Vmvt.pairEq_Ncount_le_frac` | no-hypothesis-found | 648 | 14 | zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.pow_le_pow_base` | no-hypothesis-found | 648 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.primes_in_Ioc_eff` | no-hypothesis-found | 648 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.Vmvt.transBox_le_const` | no-hypothesis-found | 648 | 7 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.vmvtConst_eq` | infrastructure | 648 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vmvt.vmvtEta_ge` | no-hypothesis-found | 648 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vk.choose_mul_sub_le` | no-hypothesis-found | 647 | 1 | zero-density / zero-free regions | Selberg/Brun sieve | Selberg/Brun sieve |
+| `Salt.Vk.eR_intCast` | no-hypothesis-found | 647 | 1 | zero-density / zero-free regions | exponential sums | exponential sums |
+| `Salt.Vk.phi_taylor_block_PY` | no-hypothesis-found | 647 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.poly_shift_orbit` | no-hypothesis-found | 647 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.pow_diff_abs_le` | no-hypothesis-found | 647 | 1 | zero-density / zero-free regions | Selberg/Brun sieve | Selberg/Brun sieve |
+| `Salt.Vmvt.b_le_vmvtExp` | no-hypothesis-found | 647 | 5 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.exists_transversal_prime_set'` | no-hypothesis-found | 647 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.Vmvt.nine_ksq_r_pow_le` | no-hypothesis-found | 647 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.vmvt_base` | no-hypothesis-found | 647 | 6 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.vmvt_step_transversal_large` | conditional | 647 | 19 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.Vmvt.vmvt_trivial_branch` | no-hypothesis-found | 647 | 11 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.block_reduction` | no-hypothesis-found | 646 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.clip_width_ge` | no-hypothesis-found | 646 | 0 | zero-density / zero-free regions | - | - |
+| `Salt.Vk.genFun_lipschitz` | no-hypothesis-found | 646 | 3 | zero-density / zero-free regions | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.orbit_tail_geom_le` | no-hypothesis-found | 646 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.orbit_term_bound` | no-hypothesis-found | 646 | 5 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.unitMeasure_Ioc_toReal` | no-hypothesis-found | 646 | 1 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions |
+| `Salt.Vk.vk_shift_genFun_phase` | no-hypothesis-found | 646 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vmvt.vmvt` | no-hypothesis-found | 646 | 14 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums |
+| `Salt.ExpSum.isVdCBound_16` | no-hypothesis-found | 645 | 3 | exponential sums | exponential sums | Selberg/Brun sieve; exponential sums |
+| `Salt.Vk.fract_sub_abs_ge` | no-hypothesis-found | 645 | 1 | zero-density / zero-free regions | Selberg/Brun sieve | Selberg/Brun sieve |
+| `Salt.Vk.genFun_add_int` | no-hypothesis-found | 645 | 4 | zero-density / zero-free regions | zero-density / zero-free regions; exponential sums | circle method / Fourier; zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.genFun_box_variation` | no-hypothesis-found | 645 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.norm_vk_shift_sum` | no-hypothesis-found | 645 | 8 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.sum_Ioc_shift_boundary` | no-hypothesis-found | 645 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.vkBox_disjoint` | no-hypothesis-found | 645 | 0 | zero-density / zero-free regions | - | - |
+| `Salt.Vk.vkBox_measurable` | no-hypothesis-found | 645 | 0 | zero-density / zero-free regions | - | - |
+| `Salt.Vk.vkBox_measureReal_ge` | no-hypothesis-found | 645 | 5 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions |
+| `Salt.Vk.vkOrbit_diff_sub_linear_bound` | no-hypothesis-found | 645 | 6 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.vkOrbit_linear_abs` | no-hypothesis-found | 645 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.vk_box_disjoint_avg` | no-hypothesis-found | 645 | 6 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.vk_eta_le` | no-hypothesis-found | 645 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vk.vk_shift_average` | no-hypothesis-found | 645 | 0 | zero-density / zero-free regions | - | - |
+| `Salt.Vk.vk_sum_Ioc_split` | no-hypothesis-found | 645 | 1 | zero-density / zero-free regions | Selberg/Brun sieve | Selberg/Brun sieve |
+| `Salt.Vk.fract_mem_Icc` | no-hypothesis-found | 644 | 0 | zero-density / zero-free regions | - | - |
+| `Salt.Vk.genFun_fract` | no-hypothesis-found | 644 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.vkDelta_prod_inv` | no-hypothesis-found | 644 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.vkDelta_slack_le` | no-hypothesis-found | 644 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.vk_box_disjoint_avg_of_centers` | no-hypothesis-found | 644 | 8 | zero-density / zero-free regions | circle method / Fourier; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.vk_const_le` | no-hypothesis-found | 644 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vk.vk_exp_ineq` | no-hypothesis-found | 644 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vk.vk_orbit_fract_sep` | conditional | 644 | 5 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.vk_pow_sum_le` | no-hypothesis-found | 644 | 0 | zero-density / zero-free regions | - | - |
+| `Salt.Vk.vk_shift_to_orbit` | no-hypothesis-found | 644 | 8 | zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.vk_two_Y_le` | no-hypothesis-found | 644 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vk.vk_hW1_form` | no-hypothesis-found | 638 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vk.vk_hW2a_form` | no-hypothesis-found | 638 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vk.vk_hW2b_form` | no-hypothesis-found | 638 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vk.vk_hW2c_form` | no-hypothesis-found | 638 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vk.vk_logP_ge` | no-hypothesis-found | 638 | 0 | zero-density / zero-free regions | - | - |
+| `Salt.Vk.vk_logP_ub` | no-hypothesis-found | 638 | 0 | zero-density / zero-free regions | - | - |
+| `Salt.ExpSum.abel_antitone_prefix` | no-hypothesis-found | 637 | 1 | exponential sums | Selberg/Brun sieve | Selberg/Brun sieve |
+| `Salt.ExpSum.cpow_weight_split` | no-hypothesis-found | 637 | 2 | exponential sums | zero-density / zero-free regions; exponential sums | zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.vk_ladder_prefix` | no-hypothesis-found | 637 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.ExpSum.zeta_block_window_meet` | no-hypothesis-found | 634 | 1 | exponential sums | Selberg/Brun sieve | Selberg/Brun sieve |
+| `Salt.ExpSum.window_coverage` | no-hypothesis-found | 633 | 2 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; exponential sums |
+| `Salt.SW.LFunction_pos_of_one_lt` | no-hypothesis-found | 630 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.Vk.vkTheta_pos` | no-hypothesis-found | 630 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.SW.LFunction_apply_one_pos` | no-hypothesis-found | 629 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.zeta_neg_re_logDeriv_le_keep` | no-hypothesis-found | 619 | 14 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.zeta_zero_free_strip` | no-hypothesis-found | 617 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | - | - |
+| `Salt.SW.zeta_zero_free_region` | no-hypothesis-found | 616 | 8 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.ExpSum.zeta_block_vdC_prefix` | no-hypothesis-found | 615 | 7 | exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.vk_block_taylor_reduce` | no-hypothesis-found | 614 | 7 | zero-density / zero-free regions | zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.ExpSum.zeta_block_kusmin_prefix` | no-hypothesis-found | 613 | 8 | exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.ExpSum.zeta_block_prefix_collapse` | no-hypothesis-found | 613 | 3 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.vk_block_core` | conditional | 613 | 31 | zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums |
+| `Salt.ExpSum.zeta_patch_prefix` | no-hypothesis-found | 611 | 1 | exponential sums | exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.ExpSum.zeta_seam_prefix` | no-hypothesis-found | 611 | 2 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.ExpSum.zeta_weighted_block` | no-hypothesis-found | 611 | 5 | exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.ExpSum.zeta_window_prefix` | no-hypothesis-found | 611 | 3 | exponential sums | Selberg/Brun sieve; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.ExpSum.zeta_block_dispatch` | no-hypothesis-found | 610 | 9 | exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.vk_window_prefix` | no-hypothesis-found | 610 | 5 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums |
+| `Salt.ExpSum.norm_zeta_sub_approx_le` | no-hypothesis-found | 609 | 2 | zero-density / zero-free regions; exponential sums | zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.vk_window_scale_prefix` | no-hypothesis-found | 609 | 9 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.vk_window_mid_prefix` | no-hypothesis-found | 608 | 8 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions; explog/lognum numeral tactic | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums; explog/lognum numeral tactic |
+| `Salt.Vk.vk_dirichlet_block_le` | no-hypothesis-found | 606 | 10 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums; explog/lognum numeral tactic | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums; explog/lognum numeral tactic |
+| `Salt.Vk.zeta_sub_dirichlet_bound` | no-hypothesis-found | 605 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.MR.liouvilleC_norm` | no-hypothesis-found | 602 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.log_calP` | no-hypothesis-found | 590 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.liouvilleC_norm_le_one` | no-hypothesis-found | 589 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.Vk.riemannZeta_conj` | no-hypothesis-found | 589 | 0 | zero-density / zero-free regions | - | - |
+| `Salt.MR.sq_norm_dpoly_eq` | no-hypothesis-found | 584 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.dirichlet_poly_l2_expand` | no-hypothesis-found | 583 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.dirichlet_poly_l2_diagonal` | no-hypothesis-found | 582 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.dirichlet_poly_l2_mvt` | conditional | 581 | 10 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.dirichlet_poly_l2_mvt_final` | no-hypothesis-found | 580 | 2 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.SW.LFunction_norm_le_near_one` | no-hypothesis-found | 561 | 7 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.LS.gallagher_pointwise` | no-hypothesis-found | 557 | 0 | large sieve | - | - |
+| `Salt.SW.LFunction_apply_one_norm_le` | no-hypothesis-found | 556 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.MR.calE_mono` | no-hypothesis-found | 547 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve | Selberg/Brun sieve |
+| `Salt.MR.hat_mellin_bound` | no-hypothesis-found | 533 | 4 | Matomaki-Radziwill / Halasz (short intervals) | Bombieri-Vinogradov / Siegel-Walfisz; Matomaki-Radziwill / Halasz (short intervals) | Bombieri-Vinogradov / Siegel-Walfisz; Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.calP_le_calQK` | no-hypothesis-found | 529 | 0 | Matomaki-Radziwill / Halasz (short intervals) | - | - |
+| `Salt.MR.AdoorL_ge` | no-hypothesis-found | 525 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve | Selberg/Brun sieve |
+| `Salt.MR.moment_core_bound` | no-hypothesis-found | 519 | 4 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.ramR_eq_spoly` | no-hypothesis-found | 517 | 4 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.Vk.entire_norm_logDeriv_sub_sum_scaled` | no-hypothesis-found | 513 | 1 | zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.SW.LSeriesSummable_fourfoldCoeff` | no-hypothesis-found | 506 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.fourfoldCoeff_apply_one` | no-hypothesis-found | 506 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.fourfoldCoeff_nonneg` | no-hypothesis-found | 506 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.landau_truncation` | no-hypothesis-found | 506 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | explog/lognum numeral tactic | explog/lognum numeral tactic |
+| `Salt.SW.zeta_nonpos` | no-hypothesis-found | 506 | 7 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.SW.LSeries_fourfoldCoeff_eq` | no-hypothesis-found | 505 | 4 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.estermannInterface'` | no-hypothesis-found | 505 | 6 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.SW.estermannPositivity_core` | no-hypothesis-found | 505 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; explog/lognum numeral tactic |
+| `Salt.SW.estermannInterface` | no-hypothesis-found | 504 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.SW.estermannPositivity_of_interface` | conditional | 504 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; explog/lognum numeral tactic |
+| `Salt.SW.estermann_fourfold` | conditional | 504 | 5 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.norm_deriv_LFunction_near_one` | no-hypothesis-found | 504 | 3 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.product_ne_one` | no-hypothesis-found | 504 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | - | - |
+| `Salt.SW.psi1_eq_integral` | no-hypothesis-found | 504 | 8 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.siegel_L_one_extract` | no-hypothesis-found | 504 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.MR.spoly_ram_decomp` | no-hypothesis-found | 503 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.SW.LFunction_one_re_le_mvt_sharp` | no-hypothesis-found | 503 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.changeLevel_quadratic` | no-hypothesis-found | 503 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | - | - |
+| `Salt.SW.estermannPositivity` | no-hypothesis-found | 503 | 2 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; explog/lognum numeral tactic |
+| `Salt.SW.fourfold_disk_bound` | no-hypothesis-found | 503 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.goldfeld_L_one_lower` | conditional | 503 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.psi1_eq_integral_logDeriv` | no-hypothesis-found | 503 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.kernel_residue` | no-hypothesis-found | 502 | 2 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
+| `Salt.SW.siegel_dichotomy` | no-hypothesis-found | 502 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | - | - |
+| `Salt.SW.norm_eulerCorr_one_le` | no-hypothesis-found | 501 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions; Mertens / PNT-type |
+| `Salt.SW.landau_neg_logDeriv_re_lower` | no-hypothesis-found | 500 | 4 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.siegel_theorem` | no-hypothesis-found | 500 | 9 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions; Mertens / PNT-type; explog/lognum numeral tactic |
+| `Salt.SW.norm_logDeriv_le_of_ball_dist` | no-hypothesis-found | 499 | 7 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.rectBI_sub_of_edge_eq` | no-hypothesis-found | 499 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
+| `Salt.SW.landau_one_exceptional_at` | no-hypothesis-found | 497 | 10 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions; explog/lognum numeral tactic | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions; explog/lognum numeral tactic |
+| `Salt.Vk.vkTheta_anti` | no-hypothesis-found | 496 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.MR.doorRowFloorL` | infrastructure | 491 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.Vk.zeta_drop_all_disc` | no-hypothesis-found | 490 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.ExpSum.sum_Icc_rpow_neg_le'` | no-hypothesis-found | 489 | 1 | exponential sums | zero-density / zero-free regions; exponential sums | zero-density / zero-free regions; exponential sums |
+| `Salt.Vk.Zc_ratio_sphere_bound` | no-hypothesis-found | 488 | 0 | zero-density / zero-free regions | - | - |
+| `Salt.Vk.vk_dirichlet_sum_le` | no-hypothesis-found | 485 | 3 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums; explog/lognum numeral tactic |
+| `Salt.MR.not_blockSmallG_witness` | conditional | 484 | 1 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.hat_contour_rep` | no-hypothesis-found | 483 | 9 | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.sum_inv_sq_Icc_le` | no-hypothesis-found | 481 | 2 | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.winCutH` | infrastructure | 479 | 0 | Matomaki-Radziwill / Halasz (short intervals) | - | - |
+| `Salt.SW.norm_riemannZeta_le` | no-hypothesis-found | 477 | 2 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.MR.measurableSet_TsetG` | no-hypothesis-found | 475 | 3 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.ramare_weight_sum` | no-hypothesis-found | 473 | 5 | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.Vk.zeta_keep_one_disc` | no-hypothesis-found | 471 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.MR.ramare_decomp` | no-hypothesis-found | 470 | 3 | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.ramare_decomp_pm` | no-hypothesis-found | 470 | 2 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.Vk.zeta_zero_free_of_disc` | no-hypothesis-found | 470 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.MR.spoly_ramare_eq16` | no-hypothesis-found | 469 | 3 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.SW.sq_le_C_exp` | no-hypothesis-found | 469 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | - | - |
+| `Salt.Vk.region_of_uniform_growth` | no-hypothesis-found | 469 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.SW.E_shape_bound` | no-hypothesis-found | 468 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.MR.chiBarCoeff` | infrastructure | 467 | 0 | character sums / L-functions; Matomaki-Radziwill / Halasz (short intervals) | - | - |
+| `Salt.MR.log_calP_div_log_calQK` | no-hypothesis-found | 467 | 3 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.SW.psi1_contour_shift_exceptional` | no-hypothesis-found | 467 | 16 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.Vk.pow_uniform_growth` | no-hypothesis-found | 467 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.SW.norm_logDeriv_Zc_le_of_ball_dist` | no-hypothesis-found | 466 | 11 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.norm_logDeriv_eulerCorr_trivChar_le` | no-hypothesis-found | 466 | 4 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.psi1_contour_shift` | no-hypothesis-found | 466 | 13 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.psi1_contour_shift_trivchar` | no-hypothesis-found | 466 | 15 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.Vk.zeta_zero_free_pow_core` | no-hypothesis-found | 466 | 4 | zero-density / zero-free regions | zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
+| `Salt.SW.psi1Chi_eq_sum_psi1AP` | no-hypothesis-found | 465 | 2 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.psi1_char_bound` | no-hypothesis-found | 465 | 9 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions; explog/lognum numeral tactic |
+| `Salt.SW.psi1_contour_shift_trivchar_full` | no-hypothesis-found | 465 | 11 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions |
+| `Salt.SW.psi1_transfer` | no-hypothesis-found | 465 | 3 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.Vk.zeta_growth_pow` | no-hypothesis-found | 465 | 4 | zero-density / zero-free regions | zero-density / zero-free regions | circle method / Fourier; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; exponential sums; explog/lognum numeral tactic |
+| `Salt.MR.log_norm_zeta_eq_re_tsum` | no-hypothesis-found | 464 | 0 | Matomaki-Radziwill / Halasz (short intervals) | - | - |
+| `Salt.SW.psi1AP_sandwich` | no-hypothesis-found | 464 | 3 | Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Bombieri-Vinogradov / Siegel-Walfisz |
+| `Salt.SW.psi1_fold` | no-hypothesis-found | 464 | 3 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
+| `Salt.SW.psi1_trivchar_bound` | no-hypothesis-found | 464 | 8 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions; explog/lognum numeral tactic |
+| `Salt.Chen.sum_inv_prime_window_ge` | no-hypothesis-found | 462 | 4 | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type |
+| `Salt.Entropy.Chowla.integral_logMeasure_eq` | no-hypothesis-found | 462 | 3 | entropy decrement | entropy decrement | entropy decrement; Selberg/Brun sieve |
+| `Salt.SW.psi1AP_sub_lower` | no-hypothesis-found | 462 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Bombieri-Vinogradov / Siegel-Walfisz |
+| `Salt.SW.psi1AP_sub_upper` | no-hypothesis-found | 462 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Bombieri-Vinogradov / Siegel-Walfisz |
+| `Salt.MR.mertens_first_upper` | no-hypothesis-found | 459 | 1 | Mertens / PNT-type; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Mertens / PNT-type | Selberg/Brun sieve; Mertens / PNT-type |
+| `Salt.MR.norm_memSCoeff_le_one` | no-hypothesis-found | 459 | 1 | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.window_card_le` | no-hypothesis-found | 458 | 2 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.MR.norm_ramRcoeff_le_one` | no-hypothesis-found | 454 | 3 | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) | Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.ExpSum.dk_eq_zero_of_diff_const` | no-hypothesis-found | 451 | 3 | exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums | Selberg/Brun sieve; zero-density / zero-free regions; exponential sums |
+| `Salt.MR.spoly_abel_sup` | no-hypothesis-found | 451 | 3 | Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) | Selberg/Brun sieve; Matomaki-Radziwill / Halasz (short intervals) |
+| `Salt.Vk.twistCoef_sum_Icc` | no-hypothesis-found | 448 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vk.twistCoef_of_two_le` | no-hypothesis-found | 447 | 2 | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.vkOrbit_congr` | no-hypothesis-found | 447 | 1 | zero-density / zero-free regions | zero-density / zero-free regions | zero-density / zero-free regions |
+| `Salt.Vk.phi_taylor_block_twist_PY` | no-hypothesis-found | 446 | 3 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
+| `Salt.Vk.vkOrbit_twistCoef` | no-hypothesis-found | 446 | 2 | zero-density / zero-free regions | zero-density / zero-free regions | Selberg/Brun sieve; zero-density / zero-free regions |
 

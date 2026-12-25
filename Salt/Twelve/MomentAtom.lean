@@ -394,7 +394,7 @@ def PhiUpperAtom (W' : ℕ) : Prop :=
 
 /-- **P1 — the one-dimensional moment atom (card C2).**
 
-Two-sided (note the `|·|`), sharp up to the explicit `(W', a)`-constant `C`
+Two-sided (note the `|·|`), sharp up to a `(W', a)`-constant `C ≥ 0`
 (bound BEFORE `z`, preserving R-uniformity), with density `φW'/W'` (NOT
 `6/π²`-polluted).  Conditional on the narrow a=0 sharp-upper PORT-BLOCKER
 `PhiUpperAtom W'`; discharging that (i.e. `phiAtom_upper`) makes this
@@ -470,8 +470,8 @@ multiplicative `1 + O(1/D)` correction absorbed into `C` (or stated explicitly).
 Two obstructions keep this out of THIS card's scope: (i) `Ag_le_A1_mul` is
 hardwired to `W k`/`D₀ k`, needing the C3 free-`W` generalization sweep first;
 (ii) the exact `(D, W')`-parameterized statement shape is a design decision
-gated on C1's `F★` degree.  Once `moment_atom` is unconditional (i.e.
-`phiAtom_upper` lands), `moment_atom_g` is `moment_atom` composed with the
-transfer atom. -/
+gated on C1's `F★` degree.  Since: `phiUpperAtom_final` supplies the
+`PhiUpperAtom` hypothesis of `moment_atom`, and `budget_moment_g` is in
+`BudgetMomentG.lean`; `moment_atom_g` itself is not in the corpus. -/
 
 end Salt.Twelve

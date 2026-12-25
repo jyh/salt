@@ -48,7 +48,7 @@ of the `∃`-prefix:
 landed one with `intro A hA hAge` moved to where the landed proof chose `A`:
 
 * §1 `flat_head_uniform`         ← `HloExportFlat.…_hloCap_pinned_flat` (:227)
-* §2 `flat_socket_uniform`       ← `HloExportMRFlatRoot.m4_exit_socket_split_sq_arc_flatRoot` (:72)
+* §2 `flat_socket_uniform`       ← `HloExportMRFlatRoot.m4_exit_socket_split_sq_arc_flatRoot` (:71)
 * §3 `flat_doorL2_uniform`       ← `S16FlatTerminalLinear.m4_doorL2_close_split_sq_…_L`
 * §4 `flat_road_uniform`         ← `S16FlatTerminalLinear.m4_second_road_L2_gk_flatRoot_L`
 * §5 `flat_capstone_uniform`     ← `S16FlatTerminalLinear.logChowla2_capstone_…_flatRoot_L`
@@ -58,7 +58,7 @@ landed one with `intro A hA hAge` moved to where the landed proof chose `A`:
 §8 is the point: `logChowla2_ineffective` — the terminal with the TWO SIEGEL RIDERS GONE.  With
 `x₀` and `Hopq` fixed, `A` is chosen above them and both windows close by
 `Real.add_one_le_exp`, twice.  What survives is `hband`, the four numeric constant riders, the
-two socket ceilings and the two carried predicates — no Siegel item of any kind.
+two socket ceilings and the two carried predicates: no Siegel window; the `Ks` rider stays.
 
 **PURELY ADDITIVE.**  No landed declaration is touched.
 -/
@@ -1047,7 +1047,7 @@ set_option exponentiation.threshold 4000 in
 set_option maxHeartbeats 800000 in
 -- the hoisted prefix plus the two window discharges re-elaborate the terminal's conclusion
 /-- **⟦THE INEFFECTIVE LIMIT⟧** (`logChowla2_ineffective`) — the campaign's ORIGINAL target,
-recovered: a Chowla regime at arbitrary depth with **NO SIEGEL HYPOTHESIS OF ANY KIND**.
+recovered: a Chowla regime at arbitrary depth with **NO SIEGEL WINDOW** (the `Ks` rider stays).
 
 ⟦WHAT IS GONE, AND WHY⟧ the landed terminal carries two riders that no proof on this road can
 discharge, both Siegel-ineffective:
@@ -1067,8 +1067,8 @@ arithmetic is two applications of `Real.add_one_le_exp`: `A ≥ 4x₀` closes th
 ⟦WHAT THIS COSTS⟧ effectivity, and only effectivity.  `A` is produced by
 `Classical.choice`-bound constants, so no numeral for the witnessed scale can be read off —
 exactly the price the whole analytic literature pays for Siegel's theorem.  In exchange the
-STATEMENT is unconditional in the Siegel direction: the caller supplies no threshold, no arm
-ceiling, no `x₀`.
+STATEMENT carries neither Siegel WINDOW: the caller supplies no threshold, no arm
+ceiling, no `x₀` (the rider `e^{-100} ≤ Ks`, on a constant this theorem produces, stays).
 
 ⟦THE SURVIVING LIST, EXACT AND COMPLETE⟧ outer: `hband : S16BandLaneCBoundedL 32000000` (the
 band-lane constant, ⟦C_mu⟧, ours to close, not the field's).  Inner: `Kc ≤ 2^539` and
@@ -1076,7 +1076,7 @@ band-lane constant, ⟦C_mu⟧, ours to close, not the field's).  Inner: `Kc ≤
 `6·e^14`, unread from the `∃`-witnesses); `e^{-100} ≤ cs`, `T₀ ≤ e^{e^100}`, `Kq ≤ e^100`,
 `e^{-100} ≤ Ks` (the fuse's four numerals, spent on constants THIS THEOREM PRODUCES).
 Conclusion-side: the two carried predicates `S16CofactorSupply_L_gk` and
-`S16BaseScaleCap96_L_gk`.  **No `x₀`.  No `Hopq`.  No Siegel.**
+`S16BaseScaleCap96_L_gk`.  **No `x₀`.  No `Hopq`.  No Siegel window.**
 
 ⟦THE DEPTH⟧ `A₀` is the caller's: for EVERY `A₀` the theorem returns a regime whose window
 base is `⌈e^{e^{3.2A}}⌉₊` with `A ≥ A₀`.  The regime is therefore arbitrarily deep, and
@@ -1147,8 +1147,8 @@ unconditional `PortClose.mmuChiRate_holds_gated`) is the conjunct `log Cband ≤
 
 CMU-HUNT walked every `∃`-hop that mints that constant and found it EFFECTIVE but far above
 `40`: `Cband = 2·C_mu·4³ + 1` with `log C_mu ≳ 22 656`, dominated by `Vk/PowRegion`'s literal
-double-exponential `T₀`.  So `40` is not a rider anyone can pay — but it is also not what the
-consumer needs.  The `40` is spent at exactly ONE place: `S11HoistGrade.
+double-exponential `T₀`.  So `40` fails AT THAT WITNESS (at `C_mu = 1` it holds, since 2026-12-21:
+`s16BandLaneCBoundedL_holds`), and the consumer needs less.  It is spent ONCE, by `S11HoistGrade.
 s11_grade_floor_hoistCb_prod_le`, to put the graded twin's `Mfl` under the numeral pin `2^355`,
 which `FlatFloorBump.flatDoorM_Mfl_bump` then charges against `flatDoorM A` at `A ≥ 162`.  And
 `flatDoorM A = ⌊e^{1.6A}/310301⌋₊` grows without bound in a constant the terminal quantifies
@@ -1168,7 +1168,7 @@ one more term in the same `max` that already dissolved the two Siegel windows �
 
 ⟦WHAT `logChowla2_ineffective_v2` COSTS⟧ nothing that §8 did not already pay: the same
 ineffectivity (`A` is `Classical.choice`-bound), the same six numeral riders inside, the same
-two carried predicates.  **No band rider.  No Siegel hypothesis.  No hypothesis at all except
+two carried predicates.  **No band rider.  No Siegel window.  No outer hypothesis except
 the caller's depth `A₀`.**
 
 **PURELY ADDITIVE.**  §5–§8 are untouched; §9 is their windowed transcription. -/
@@ -1209,7 +1209,7 @@ theorem s16_bandLaneWinL_of_bandL (K : ℕ) {Awin : ℝ} (hAwin : 93.75 ≤ Awin
 /-- **⟦THE PRIZE, `K`-UNIFORM⟧** (`s16_bandLaneWinL_holds_uniform`) — ⟦CAP-RECUT P1⟧ the
 `∀K ∃Awin` → `∃Awin ∀K` swap.  BAND-K-PROBE's finding: `Cband = Cb/E` is minted `K`-FREE and
 `A`-FREE (the band lane reads `K` only through `s13GK`, and the LEVEL2-PROD per-block reprice of
-7/31 removed the `2^{1.05K}` recoil from the mass witness), so the same `Awin ≳ 35439` serves
+7/31 removed the `2^{1.05K}` recoil from the mass witness), so the same `Awin ≳ 35439` (a lower estimate, witness ERRATA W10) serves
 EVERY `K` — in particular the raised lever `KlevF A`.  Body verbatim off
 `m4_hband_at_door_slot_split_graded_L_gk_uniform`; the per-`K` original
 `s16_bandLaneWinL_holds` (below) is now its instance at `K`. -/
@@ -1255,8 +1255,8 @@ is pure slack.  The window is then satisfied BY CONSTRUCTION at
 `Awin := max 162 ((log Cband + 20)/0.64)` — a real number, because `C_mu` carries no `A`
 (CMU-HUNT §1: every leaf of both rows is a closed form in the corpus's own literals).
 
-⟦WHAT IS INEFFECTIVE HERE⟧ nothing that was not already: `Cb` is a `Classical.choose`, so
-`Awin` is not a numeral — exactly the price §8 pays for `x₀` and `Hopq`.
+⟦WHAT IS INEFFECTIVE HERE⟧ nothing new: `Cb` is a `Classical.choose`, so this `Awin` is no numeral
+(§8 pays the same for `x₀`, `Hopq`).  `s16BandLaneCBoundedL_win_holds` has every `Awin ≥ 93.75`.
 
 Proof: the instance at `K` of `s16_bandLaneWinL_holds_uniform` (§9u, above). -/
 theorem s16_bandLaneWinL_holds (K : ℕ) :
@@ -1795,7 +1795,7 @@ bound in `A`; so `A` is chosen above all three at ONE `max` line and all three b
 `A₀`).  Inner: the six numeral riders `Kc ≤ 2^539`, `Ct ≤ 2^23`, `e^{-100} ≤ cs`,
 `T₀ ≤ e^{e^{100}}`, `Kq ≤ e^{100}`, `e^{-100} ≤ Ks` — all six on constants THIS THEOREM
 produces.  Conclusion-side: the two carried predicates `S16CofactorSupply_L_gk` and
-`S16BaseScaleCap96_L_gk`.  **No band rider.  No `x₀`.  No `Hopq`.  No Siegel hypothesis.**
+`S16BaseScaleCap96_L_gk`.  **No band rider.  No `x₀`.  No `Hopq`.  No Siegel window.**
 
 ⟦WHAT IS EXPORTED IN PLACE OF THE PIN⟧ §8 exported the numeral conjunct `Mfl ≤ 2^355`; here
 the same slot carries `Mfl ≤ flatDoorM A` — the statement the pin existed to produce, now at

@@ -53,9 +53,9 @@ together with the FLAT FLOOR
 
 which is what makes the second-order factors `1/100`-small.  It PROPAGATES up
 the tower (`towerFlat_inv`) because `x ↦ x − 100·(c + log x)` is increasing past
-`x = 100`.  At the flat design's own working point (`A ≈ 2·10³⁰`, so `c ≈ 70`)
-the floor asks only `log B ≳ 8·10³`, astronomically below the design's own
-height-1 floor `log B ≥ 2.2·10³¹` (KAPPA-SCOPE p7).
+`x = 100`.  At the constants the flat head's proof takes (`A ≈ 8·10³⁰`, so `c ≈ 72`)
+the floor asks only `log B ≳ 8·10³`, astronomically below that proof's own
+height-1 floor `log B ≥ 4·10³¹` (`budgetFloorFlat` at `ε = 1/500`, `β = ε/(576·log 4)`).
 -/
 import Salt.Entropy.Chowla.TowerExport
 

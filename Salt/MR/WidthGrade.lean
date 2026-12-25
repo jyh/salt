@@ -126,7 +126,7 @@ The `head_second_moment_grade` page at a Lorentzian width `A` free of the band h
 
   `∫_{|τ|≤T₀} ‖P(c+iτ)‖²/√(cw²+τ²) ≤ (2π T₀²/(A cw))·(diagonal + 4C/(A−c+1)·mass)`,
 
-`C` the absolute constant of `shortInterval_vonMangoldt_le`. -/
+for some `C ≥ 0` (proof: `shortInterval_vonMangoldt_le`'s `250`). -/
 theorem head_second_moment_grade_width {F : Finset ℕ} {b : ℕ → ℂ} {c cw A T₀ : ℝ}
     (hc : 1 ≤ c) (hcw : 0 < cw) (hA4 : 4 ≤ A) (hAT : A ≤ T₀) (hcA : c ≤ A)
     (hF : ∀ n ∈ F, 1 ≤ n) (hb : ∀ n, ‖b n‖ ≤ ArithmeticFunction.vonMangoldt n)
@@ -763,8 +763,8 @@ the bilinear sum collapses to `diagonal + off-diagonal` and both are graded:
 * the DIAGONAL by `diag_le_mass_width`: under the y-gate `2A⁸ ≤ n` and `c ≥ 3/4` every window
   term obeys `‖b_n‖/n^c ≤ 2√n/n^{3/4} = 2/n^{1/4} ≤ 2/A²`, so
   `∑ ‖b_n‖²/n^{2c} ≤ (2/A²)·∑ ‖b_n‖/n^c` — the diagonal is `1/A²`-SMALL, not `O(1)`.
-  This is what makes the closed grade absolute: the head amplitude `4πT₀²/(A·cw)` multiplies
-  `(2/A² + 4C/A)`, i.e. `T₀²/A²` times an absolute constant. -/
+  So the closed grade is `T₀²/A²` times a constant over `cw`: the head amplitude `4πT₀²/(A·cw)`
+  multiplies `(2/A² + 4C/A)`, `C = 250` in the proof (`F, b, c, A` are bound before `∃ Cb`). -/
 
 /-- The bilinear collapse of the Plancherel sum: real parts to norms, then the diagonal
 `m = n` split off (its exponential factor is `1`).  The shared core of the width-`A` grades,
@@ -889,7 +889,7 @@ For `3/4 ≤ c` with `1 ≤ c ≤ A`, `4 ≤ A`, `Λ`-bounded coefficients and t
 
   `∫_ℝ ‖P(c+iτ)‖²/(A²+τ²) ≤ (π/A)·(2/A² + 4C/(A−c+1))·∑_{n∈F} ‖b_n‖/n^c`,
 
-`C` the absolute constant of `shortInterval_vonMangoldt_le`. -/
+for some `C ≥ 0` (proof: `shortInterval_vonMangoldt_le`'s `250`). -/
 theorem line_moment_grade_width {F : Finset ℕ} {b : ℕ → ℂ} {c A : ℝ}
     (hc : 1 ≤ c) (hA4 : 4 ≤ A) (hcA : c ≤ A)
     (hF : ∀ n ∈ F, 1 ≤ n) (hb : ∀ n, ‖b n‖ ≤ ArithmeticFunction.vonMangoldt n)
@@ -945,7 +945,7 @@ theorem line_moment_grade_low_width {F : Finset ℕ} {b : ℕ → ℂ} {c A Q : 
   rw [add_mul]
   exact add_le_add hdiag' le_rfl
 
-/-! ## A-5 — the per-`(α,β)` `1/σ` bound at an ABSOLUTE constant
+/-! ## A-5 — the per-`(α,β)` `1/σ` bound (proof constant `250`, bound after the parameters)
 
 `crossKer_sharp_sigma_bound` (RHSGrade §2) pays `min(L,1/σ)² ≤ L·(1/σ)` because the crude
 face carries the window mass SQUARED.  The width-decoupled face carries it under a square

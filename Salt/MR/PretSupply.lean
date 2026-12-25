@@ -11,7 +11,7 @@ import Salt.MR.HalaszDirect
 # A-4 — the `hpret` supply: the concrete pointwise `supF` majorant
 
 The HCENTER ladder's node **A-4** (`docs/exploration/hsup-design.md`, ⟦THE HCENTER FREEZE⟧
-+ ⟦HCENTER AMENDMENT V2⟧): the discharge of `JointHead.sigma_wiring`'s `hpret` socket with
++ ⟦HCENTER AMENDMENT V2⟧): in place of `JointHead.sigma_wiring`'s `hpret` socket,
 a CONCRETE majorant for the joint head's `𝒮·𝓛` sup object, built from the landed B-ladder.
 
 ## The socket
@@ -424,7 +424,7 @@ theorem supF_pret_majorant_sigma {g : ℕ → ℂ} {y : ℝ} (hg : ∀ p, p.Prim
 
 /-! ## §4 (P3) — the σ-integral: the flat exit
 
-The `halasz_direct` pattern (`HalaszDirect` :321-527), run against the JOINT head's majorant.
+The `halasz_direct_gen` pattern (`HalaszDirect` :321-527), run against the JOINT head's majorant.
 
 **THE DELTA over `halasz_direct_gen` / `halasz_direct_ball`.**  Those exits integrate
 `‖L(ℓ_seam)(1+σ+it)‖/σ` — the BARE L-series at the seam datum, with `M_range` hard-wired into

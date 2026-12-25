@@ -260,7 +260,7 @@ following lemma whose proof is in the spirit of works of Granville and Soundarar
 **Proof of (i) (p.22), the three-sum display:**
 `2𝔻(fg_𝒥,p^{it};X)² = Σ_{p≤X}(1 − ℜf(p)g_𝒥(p)p^{−it})/p + Σ_{p≤X}(1 − ℜf(p)p^{−it})/p`
 `+ Σ_{p≤X} ℜf(p)p^{−it}(1 − g_𝒥(p))/p ≥ Σ_{p≤X}(1 − g_𝒥(p))/p + Σ_{p≤X}(1 − ℜf(p)p^{−it})/p`
-`− Σ_{p≤X}(1 − g_𝒥(p))/p ≥ 𝔻(f, p^{it}; X)²`. *(Landed: `mrtA4i_halving`, loss-free.)*
+`− Σ_{p≤X}(1 − g_𝒥(p))/p ≥ 𝔻(f, p^{it}; X)²`. *(Landed: `mrtA4i_holds`, loss-free.)*
 
 **Proof of (ii), the branch split (p.22, last paragraph):** "Let us now turn to (ii). Notice first
 that when `M(f;X) ≥ (1/8) log log X`, part (i) implies that, whenever `|t| ≤ X`, we have
@@ -285,8 +285,8 @@ in [10, Proof of Lemma 2.3] by splitting `p` into short segments `(y, y(1 + (log
 `= (1 − 2/π)·log(log X/log Y) + O(1)`."
 → ⚠ **THE SPLITTING IS CITED OUT, NOT PROVED IN MRT**: the proof text for this display lives in
 [10, Proof of Lemma 2.3] (= Granville–Soundararajan, "Decay of mean values", per §3.4's [10]);
-MRT's page carries only the segment shape and the value. *(Named open target:
-`MRTShortSegmentSplitting`.)*
+MRT's page carries only the segment shape and the value. *(Named target, proved since:
+`MRTShortSegmentSplitting`, by `mrtShortSegmentSplitting_holds`.)*
 
 **The large range (p.23):** "On the other hand, when `|t−t₁| > (log X)^{20}` and `|t| ≤ X`,
 `(t−t₁)log p/(2π)` is equidistributed (mod 1) by the Erdős-Turán inequality and the
@@ -328,7 +328,7 @@ Prop 2.4, major-arc case `q ≤ W` (Section 4). By Dirichlet approximation (p.11
    major-arc reduction produces. Then Cauchy–Schwarz + dyadic-X assembly → (4.1) `≪ HX/(dW^{1/4})`.
 
 **For Route M (S9):** ride this reduction at `g = λ`. Preserve the `∀α`-OUTSIDE-integral form
-(MRTDoor.lean:98–102) — the door is `sup_α ∫`, Tao's (4.1) sup-inside is OPEN, do not adopt it. The dyadic-X
+(MRTDoor.lean:103–107) — the door is `sup_α ∫`, Tao's (4.1) sup-inside is OPEN, do not adopt it. The dyadic-X
 average → log-measure glue is Tao's Prop 2.4 averaging (chowla.txt:633–640) vs `logMeasure R.x R.ω`.
 
 ---

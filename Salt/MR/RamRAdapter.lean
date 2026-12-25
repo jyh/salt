@@ -19,7 +19,7 @@ of the co-factor's own coefficients becomes a **pointwise** bound `‖ramR‖ �
 
 * **A-1 is discharged UPSTREAM.**  `USetThinTS.ramRcoeff` (`:80`) already IS the explicit
   coefficient `a_R m = 1_{ramRrange}(m) · b m · (ω(m;P,Q)+1)⁻¹`, and
-  `USetThinTS.ramR_eq_spoly` (`:99`) already IS the adapter
+  `USetThinTS.ramR_eq_spoly` (`:98`) already IS the adapter
   `ramR H N X P Q j b t = spoly M (ramRcoeff H N X P Q j b) t` for any `M` with
   `ramRrange H N X j ⊆ Finset.Icc 1 M`.  Both are imported and reused verbatim; nothing
   here restates them.  What §1 adds is the **sharp-`M`** subset (`⟦V4a⟧`'s law: `M ≍ 2X'`,
@@ -75,11 +75,6 @@ open scoped BigOperators
 /-- **The co-factor window bottom** `X_j := X·e^{−j/H}`.  `ramRrange H N X j` is the closed
 window `[X_j, 2X_j]` intersected with `[1,N]` (`RamareWindows.lean:64`). -/
 noncomputable def ramRbot (H : ℝ) (X j : ℕ) : ℝ := (X : ℝ) * Real.exp (-(j : ℝ) / H)
-
-/-- `ramRbot H X j = X * exp (-j / H)`, by `rfl`. No consumer at `main`, in this file or outside
-it. -/
-lemma ramRbot_def (H : ℝ) (X j : ℕ) :
-    ramRbot H X j = (X : ℝ) * Real.exp (-(j : ℝ) / H) := rfl
 
 /-- `0 ≤ ramRbot H X j`: a natural times an exponential. Read by `FrameWitness` and
 `TLegPreamble`; not read in this file. -/

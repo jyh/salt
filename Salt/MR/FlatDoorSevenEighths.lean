@@ -32,19 +32,12 @@ namespace Salt.MR
 
 open Salt.Entropy.Chowla
 
-/-- `0 < log 2 / 8` — `Real.log_pos` at `1 < 2` and `positivity`: the standoff constant
-`cS = (log 2)/8` at which `noSiegelZerosAt_of_sevenEighths` is read. Consumed by
-`logChowla2_epsFamily_flatDoor_floor_of_sevenEighths`; the primed name avoids the same-named
-twins in `SevenEighthsGaps` and `SiegelFree`. -/
-private theorem log_two_div_eight_pos' : 0 < Real.log 2 / 8 := by
-  have := Real.log_pos (by norm_num : (1 : ℝ) < 2); positivity
-
 /-- **Theorem 4.25 from the 7/8 statement, without Siegel's theorem.** -/
 theorem logChowla2_epsFamily_flatDoor_floor_of_sevenEighths
     (h : Salt.TwinBar.DirichletSevenEighths) (ε : ℚ) (hε0 : 0 < ε) (hε : ε ≤ 1 / 500)
     (extraFloor : ℕ) :
     ∃ R : ChowlaRegime, R.eps = ε ∧ extraFloor ≤ R.Hlo ∧ ¬ logChowla2Fails R.eps R.x R.ω :=
-  logChowla2_epsFamily_flatDoor_floor_of_standoff log_two_div_eight_pos'
+  logChowla2_epsFamily_flatDoor_floor_of_standoff Salt.TwinBar.log_two_div_eight_pos
     (Salt.TwinBar.noSiegelZerosAt_of_sevenEighths h) ε hε0 hε extraFloor
 
 end Salt.MR

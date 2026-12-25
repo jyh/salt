@@ -44,13 +44,6 @@ open Salt.Chen
 
 /-! ## 1. The numeric closure at `x := N` (the tower budget mirrors) -/
 
-/-- **`gold_tower_budget`** — the closure core at `x := N`: `m·N/L^{11} ≤ N/L^{10}` for `m ≤ L`,
-`L > 0`.  One power of `L` of tower headroom traded for the aggregate budget factor `m` (the
-`⌊log₂N⌋+1` annulus count × the per-box constant).  Verbatim `Salt.Chen.tower_budget`. -/
-theorem gold_tower_budget {N L m : ℝ} (hN : 0 ≤ N) (hL : 0 < L) (hmL : m ≤ L) :
-    m * N / L ^ 11 ≤ N / L ^ 10 :=
-  tower_budget hN hL hmL
-
 /-- **`gold_hNum_close_of_tower`** — the exact `hNum` slot of `gold_hBVblocksW_discharge'` /
 `gold_hBVswitch_of_generalBV` (`RHD + RCE ≤ N/(log N)^{10}`) from the two aggregate bounds
 `RHD, RCE ≤ Ccon·K·N/(log N)^{11}` and the tower `2·Ccon·K ≤ log N`.
@@ -126,9 +119,9 @@ Goldbach operating witnesses (`N`, `z := opZ N`, `y := opY N`, `Ps := goldOpPs N
 4. the structural keystone rows (`hPy`/`hPlow`/`h4`/`hStop`/…) — the op facts `goldOpPs_py`,
    `opf_*`, and the landed `gold_switch_upper_B` inputs.
 
-The box prices themselves (deliverables 1–2) are LANDED in `Price.lean`; what remains for the full
-`mainA3` close is the per-annulus row discharge (the `L`-scale analytic rows of
-`gold_box_price_engine`) and the block↔switch aggregation — the flagged downstream work. -/
+The box prices themselves (deliverables 1–2) are LANDED in `Price.lean`; what this file left of
+the full `mainA3` close, the per-annulus row discharge (the `L`-scale analytic rows of
+`gold_box_price_engine`) and the block↔switch aggregation, is in `Asm5.gold_hA3_bundle` since. -/
 
 section GAsmByteLock
 
@@ -138,7 +131,6 @@ section GAsmByteLock
 #check @Salt.Goldbach.gold_hBVswitch_of_generalBV
 -- the numeric closure
 #check @Salt.Goldbach.gold_hNum_close_of_tower
-#check @Salt.Goldbach.gold_tower_budget
 -- the block-path terminal the box prices feed (the discharge whose rows the box prices fill)
 #check @Salt.Goldbach.gold_hBVblocksW_discharge'
 -- the box price supplier + the Goldbach bookkeeping row

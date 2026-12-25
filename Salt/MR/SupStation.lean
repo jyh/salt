@@ -118,7 +118,7 @@ theorem jointIntegrableAt_of_zero {d : ℕ → ℂ} {t₀' k L c₀ y η h : ℝ
     rw [hfun]
     exact h3.const_mul _
 
-/-- **The `hInt` bundle, hypothesis-free (`jointIntegrableAt_pin_free`).**
+/-- **The `hInt` bundle, with no distance floor (`jointIntegrableAt_pin_free`).**
 `JointPlumb.jointIntegrableAt_pin` at `M := 0` — where the floor `hMt` is just
 `pretDistSq_nonneg` — transported to an arbitrary `M` by `jointIntegrableAt_of_zero`.
 
@@ -154,8 +154,8 @@ regimes.  The guard enters only in §4, where the exit is re-expressed at MRT's 
 set_option maxHeartbeats 1000000 in
 -- The crown's binder block (eight sockets, five pin expressions each) is instantiated
 -- wholesale, as at `FarStar.ball_sup_closed_star`; the unification exceeds the default budget.
-/-- **AS-1 — THE hSUP STATION (`seam_ball_leg_station`).**  For an absolute constant `C₁` and
-an absolute threshold `X₀`: on the seam row's frame the ball leg has a centre `t₁` — the
+/-- **AS-1 — THE hSUP STATION (`seam_ball_leg_station`).**  For some `C₁ ≥ 0` and `X₀ > 0`,
+bound after `g` and `t₀`: on the seam row's frame the ball leg has a centre `t₁` — the
 minimizer of the pretentious distance over the ENLARGED window `|v| ≤ seamGateRstar X T_ann`
 (⟦TWO-M DIRECTION RATIFIED: OPTION (A)⟧) — at which
 
@@ -211,7 +211,7 @@ theorem seam_ball_leg_station {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g p�
     have h1 : X < (⌊X⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one X
     have h2 : (⌊X⌋₊ : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk1
     linarith
-  -- the four integrability sockets, hypothesis-free (§1)
+  -- the four integrability sockets, with no distance floor (§1)
   have hInt : ∀ k : ℕ, ⌊X⌋₊ ≤ k → k ≤ N →
       JointIntegrableAt (fun q => g q * (q : ℂ) ^ (-((t₀ + t₁ : ℝ) : ℂ) * I)) (t₀ + t₁)
         (pretDistSq (seamCoeff (ellLin g) (fun _ => 1) t₀) (costwist t₁) X) (k : ℝ)

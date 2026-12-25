@@ -997,7 +997,7 @@ theorem hcount_star_at_op_of_SW (hSWall : Salt.BV.SiegelWalfisz) (Kmass : ℝ) (
   linarith only [hLtSWφ, hLtS, hWslack, hcbar_t, h7pw, hesw, h2L2pw, hident, hEml]
 
 /-- **`hcount_star_at_op` — HCOUNT-3, the `(★)` premise at op.**  For every mass constant
-`Kmass ≥ 0` (the `lambda_mass_lower` constant) there is an explicit `C ≥ 0` and a threshold past
+`Kmass ≥ 0` (the `lambda_mass_lower` constant) there are a `C ≥ 0` and a threshold past
 which the count line closes against the PNT lower window mass:
 
   `log x · tripleSumW opQ opA x (opZ x)(opY x)

@@ -54,8 +54,8 @@ hypothesis lists BYTE FOR BYTE.
 * §5 `m4MrowChiEnd'_le_a2Mrow'` and `m4_hrowsSum_chi_door_end'` — the door instance;
 * §6 **THE FUSE**: `m4_hrowsSlot_at_door_end'` meets
   `M4AssemblyPrime.m4_chiSummedFreeRow_of_doorAssembly_pool'`'s `hrows` binder, and
-  `m4_chiSummedFreeRow_of_doorAssembly_pool_end'` is ⟦item 11⟧ at the JOIN with that slot
-  GONE from the residue.
+  `m4_chiSummedFreeRow_of_doorAssembly_pool_end'_gk` is ⟦item 11⟧ at the JOIN (at the lever)
+  with that slot GONE from the residue.
 
 ⟦PURELY ADDITIVE⟧  No landed declaration is touched.  `M4RowsChiEnd.DoorRowEndBase` is REUSED
 unchanged — the per-base gate bundle reads no `p²` numeral.
@@ -627,79 +627,14 @@ theorem m4_hrowsSlot_at_door_end' :
     hT hTX2 hTgate hTll
   simpa only [chiBarCoeff_doorRowDatum] using hslot
 
-/-- **⟦A4 — ITEM 11 AT THE R1×R2 JOIN, WITH THE `hrows` SLOT GONE⟧**
-(`m4_chiSummedFreeRow_of_doorAssembly_pool_end'`) — **THE FUSE**.
-`M4AssemblyPrime.m4_chiSummedFreeRow_of_doorAssembly_pool'` instantiated at §6's supplier:
-`M4ChiSummed.M4ChiSummedFreeRow` — ⟦item 11⟧ of `m4_second_road` — at the JOINED door grade
-`a2DoorGrade_pool`, from the named gates alone, **with `hrows` no longer among them**.
-
-⟦THE RESIDUE, AFTER THE FUSE⟧ (the PORT-AUDIT law)
-* `hM` — `1 ≤ M`;
-* `hb1`, `hc1` — the two `1`-bounds on the door's untwisted Ramaré data;
-* `hframe` — `M4AssemblyPrime.DoorFuseFrame_pool'` at every base (TEN fields), with the
-  base-indexed pool `π₀`; no field caps the base (that module's `μ`-ledger);
-* `hbase` — `M4RowsChiEnd.DoorRowEndBase` at every base: the STRICT pair law plus the
-  `q = 1` chain's own `X_d`-side reconciliation gates and the two weighting-frame numerals.
-  **This is what replaced `hrows`**;
-* `hcap` — the carried A3 capstone family at the door pin `S ≡ 0`; supplier
-  `M4RowsChi.m4_rowChi_capstone`;
-* `hband` — the `T₀`-band per character;
-* `hpool` — `0 ≤ π₀` at every base;
-* `henv` — THE ARITHMETIC, `arcDen 12 H · a2DoorGrade_pool … ≤ RSbig j H`.
-
-Nothing else survives; in particular the assembly's `hrows` binder does not appear. -/
-theorem m4_chiSummedFreeRow_of_doorAssembly_pool_end' :
-    ∃ Ct Cp : ℝ, 0 < Ct ∧ 0 < Cp ∧
-      ∀ (R : ChowlaRegime) (M : ℕ) (C₁ M₀ ε π₀ : ℕ → ℝ) (RSbig : ℕ → ℕ → ℝ)
-        (cU : ℕ → ℂ) (bU : ℕ → ℕ → ℂ) (t₁ : ∀ q : ℕ, DirichletCharacter ℂ q → ℝ),
-        1 ≤ M → (∀ i m : ℕ, ‖bU i m‖ ≤ 1) → (∀ p : ℕ, ‖cU p‖ ≤ 1) →
-        (∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-          DoorFuseFrame_pool' M (A + s) j Ct Cp (ε (A + s)) (π₀ (A + s))) →
-        (∀ H L q j A s : ℕ, SocketBase R M H L q j A s → DoorRowEndBase M (A + s) j cU bU) →
-        (∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-          ∀ χ : DirichletCharacter ℂ q, ∀ T : ℝ,
-            (((A + s : ℕ)) : ℝ) / ((2 ^ j : ℕ) : ℝ) ≤ T → 2 * T ≤ (((A + s : ℕ)) : ℝ) →
-            TannGate (((A + s : ℕ)) : ℝ) (2 * T) → 5 ≤ Real.log (Real.log (2 * T)) →
-            (∫ t in seamAnn (((A + s : ℕ)) : ℝ) (2 * T),
-                ‖spoly (2 * (A + s)) (winCutH (A + s) (doorChiCoeff χ M)) t‖ ^ 2)
-              ≤ 8 * (0 : ℝ) ^ 2
-                + (∫ t in (seamAnn (((A + s : ℕ)) : ℝ) (2 * T)
-                      \ seamBall (((A + s : ℕ)) : ℝ) (t₁ q χ))
-                    ∩ seamTtotG (chiBarCoeff q χ cU) (calP (Adoor M) (3072 * M))
-                        (calQK (Adoor M) (3072 * M) M) (calH (H1door M))
-                        (mrAlpha (1 / 12)) 2,
-                    ‖spoly (2 * (A + s)) (winCutH (A + s) (doorChiCoeff χ M)) t‖ ^ 2)
-                + 2 * ((2 * T / (((A + s : ℕ)) : ℝ) + 1)
-                    * (Real.log (((A + s : ℕ)) : ℝ)) ^ (-theta293 + ε (A + s)))) →
-        (∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-          ∀ χ : DirichletCharacter ℂ q,
-            (∫ t in (-(seamT0 (((A + s : ℕ)) : ℝ)))..(seamT0 (((A + s : ℕ)) : ℝ)),
-              ‖dpolyA (winCutH (A + s) (doorChiCoeff χ M))
-                (seamS0 (2 * (A + s)) (((A + s : ℕ)) : ℝ)) t‖ ^ 2)
-              ≤ t0BandB (((A + s : ℕ)) : ℝ) (cfbC₁ (((A + s : ℕ)) : ℝ) (C₁ (A + s)))
-                  (M₀ (A + s))) →
-        (∀ A : ℕ, 0 ≤ π₀ A) →
-        (∀ H j A s : ℕ, doorRowFloor M ≤ j →
-          arcDen 12 H * a2DoorGrade_pool M (((A + s : ℕ)) : ℝ) ((2 ^ j : ℕ) : ℝ)
-              (C₁ (A + s)) (M₀ (A + s)) (π₀ (A + s))
-            ≤ RSbig j H) →
-        M4ChiSummedFreeRow R M (m4ChiRowGraded M RSbig) := by
-  obtain ⟨Ct, Cp, hCt, hCp, hslot⟩ := m4_hrowsSlot_at_door_end'
-  refine ⟨Ct, Cp, hCt, hCp, ?_⟩
-  intro R M C₁ M₀ ε π₀ RSbig cU bU t₁ hM hb1 hc1 hframe hbase hcap hband hpool henv
-  exact m4_chiSummedFreeRow_of_doorAssembly_pool' (Cs := fun _ => Ct) (Ccc := fun _ => Cp)
-    (C₁ := C₁) (M₀ := M₀) (ε := ε) (π₀ := π₀) hM hframe
-    (hslot R M ε cU bU t₁ hM hb1 hc1 hbase hcap) hband hpool henv
-
 /-! ## §GK — the G-lever twin
 
 ⟦R1⟧'s primed door page at `G := s13GK K M`.  `ThmA2Prime.a2Mrow'_gk` / `ThmA2.a2RowsSum'_gk`
 are the moved objects; `M4RowsChiEnd.DoorRowEndBase_gk` is reused unchanged (the per-base
 bundle reads no `p²` numeral, so R1 stays invisible to it).
 
-⟦THE BLOCK IS CLEARED⟧ `m4_chiSummedFreeRow_of_doorAssembly_pool_end'` (:651) was banked
-BLOCKED on `M4AssemblyPrime.m4_chiSummedFreeRow_of_doorAssembly_pool'_gk`; `M4AssemblyPrime`
-now has its own `§GK` and the twin is landed in `§GK.wire` below — one `exact`. -/
+⟦THE BLOCK IS CLEARED⟧ `M4AssemblyPrime` now has its own `§GK`, and the levered fuse
+`m4_chiSummedFreeRow_of_doorAssembly_pool_end'_gk` is landed in `§GK.wire` below. -/
 
 /-- **THE DOOR BRIDGE AT ⟦R1⟧'s BRACKET, AT THE G-LEVER**
 (`m4MrowChiEnd'_le_a2Mrow'_gk`).  Re-derived, not weakened through `a2Mrow'_le_a2Mrow_gk`. -/
@@ -859,7 +794,7 @@ theorem m4_hrowsSlot_at_door_end'_gk (K : ℕ) (hK : K ≤ 170000000) :
 with those names substituted.  `hK : K ≤ 1.7·10⁸` is the slot supplier's frame side
 condition, inherited. -/
 
-/-- **THE FUSE AT THE LEVER** — `m4_chiSummedFreeRow_of_doorAssembly_pool_end'` (:651). -/
+/-- **THE FUSE AT THE LEVER** — ⟦item 11⟧ at the R1×R2 JOIN (`M4AssemblyPrime` at `§GK`). -/
 theorem m4_chiSummedFreeRow_of_doorAssembly_pool_end'_gk (K : ℕ)
     (hK : K ≤ 170000000) :
     ∃ Ct Cp : ℝ, 0 < Ct ∧ 0 < Cp ∧

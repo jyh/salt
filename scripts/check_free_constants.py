@@ -51,6 +51,8 @@ DECLARED LIMITS (printed beside every verdict):
     brackets before its `:=` is not read; notation that hides an `∃` is not seen; a string literal that holds `--`
     or `/-` is read as a comment.
   * a free constant that is neither the last quantifier nor the innermost `∃` under a `∀` is not seen.
+  * a constant bound AFTER a finite set, with a `∀` over that set after it, is not seen: a maximum over the set
+    satisfies it (`hband_discharge`, `lam_abs_le_sharp`; witnesses in FreeWitnessesFibre.lean, FreeWitnessesRel.lean).
   * "free" assumes the constant's multiplier is positive under the statement's hypotheses. THIS GATE kernel-checks no
     class; a baseline line with a `# kernel:` comment names a lemma whose own build checks that line's class, and this
     gate neither reads nor runs it.
@@ -398,7 +400,8 @@ def load_baseline(root):
 LIMITS = [
     "  LIMITS: text, not elaboration (an untyped witness is not taken for ℝ; a theorem with no colon outside brackets is",
     "    not read; an `example` is not censused); a free constant that is neither the last quantifier nor the innermost",
-    "    `∃` under a `∀` is not seen; `free` assumes the constant's multiplier is positive, and this gate kernel-checks no",
+    "    `∃` under a `∀` is not seen, nor is one bound after a finite set that a later `∀` ranges over (a maximum over the",
+    "    set satisfies it); `free` assumes the constant's multiplier is positive, and this gate kernel-checks no",
     "    class (a baseline `# kernel:` comment names a lemma whose own build does; the gate does not read it);",
     "    a baselined statement edited into another free-shaped statement keeps its line; an equation that names a witness,",
     "    or a bound whose other side names it, is taken for a bound, vacuous or not (only `v = v`, `v ≤ v`, `v ≥ v` are refused).",
@@ -668,7 +671,10 @@ def _self_test_inner():
                 "Salt/Fx.lean::premise_conj\tlast\tfree",
                 "Salt/Fx.lean::nested_premise\tnested\tfree", "Salt/Fx.lean::nested_free\tnested\tunread"]
         arm("G1 the baseline that lists exactly what is read: clean", run(good), [])
+        cli_ok = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", scratch], capture_output=True, text=True).returncode
         arm("G2 a free-shaped statement with no line: NEW-FREE-SHAPED", run(good[:-1]), ["NEW-FREE-SHAPED"])
+        cli_bad = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", scratch], capture_output=True, text=True).returncode
+        arm("G9 CLI verdict: clean -> rc 0, new free-shaped -> rc 1", (cli_ok, cli_bad), (0, 1))
         arm("G3 a line whose statement is not free-shaped: STALE-BASELINE", run(good + ["Salt/Fx.lean::outside\tlast\tfree"]), ["STALE-BASELINE"])
         arm("G4 a line listed `last` that reads `nested`: BAD-BASELINE", run(good[:-1] + ["Salt/Fx.lean::nested_free\tlast\tfree"]), ["BAD-BASELINE"])
         arm("G5 an unknown class, two columns, a key twice: BAD-BASELINE each",

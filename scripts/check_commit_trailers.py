@@ -56,6 +56,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import re
 import pathlib
 import subprocess
@@ -67,10 +68,14 @@ import sys
 _SESSION_KEY = "Claude" + "-Session"
 _HOST = r"claude\.ai"
 
+# Also the key in the middle of a line, when a session's id or address follows it, and the address of a session or a chat without its
+# scheme: both name the session as a trailer does. A sentence that names the key with its colon passes.
 FORBIDDEN = [
-    (re.compile(rf"^\s*{re.escape(_SESSION_KEY)}\s*:", re.I | re.M),
+    (re.compile(rf"^\s*{re.escape(_SESSION_KEY)}\s*:"
+                rf"|{re.escape(_SESSION_KEY)}\s*:\s*(?:https?://|{_HOST}/|[\w-]*session_\w|[0-9a-f][0-9a-f-]{{7}})", re.I | re.M),
      f"a {_SESSION_KEY} trailer"),
-    (re.compile(rf"https?://(?:[\w.-]+\.)?{_HOST}/\S+", re.I),
+    (re.compile(rf"https?://(?:[\w.-]+\.)?{_HOST}/\S+"
+                rf"|(?<![\w.-])(?:[\w-]+\.)*{_HOST}/(?:code/session_|chat/)\w+", re.I),
      "a chat-service session URL"),
 ]
 
@@ -85,27 +90,33 @@ WITHHELD = "matched text withheld: this log is public"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
+# What makes git read another repository than the one it is run in; git hands these to every hook, and `cwd` does not outrank them.
+ELSEWHERE = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY", "GIT_PREFIX")
+
+
+def here() -> dict[str, str]:
+    """The environment for a call that must read ROOT's own repository."""
+    return {k: v for k, v in os.environ.items() if k not in ELSEWHERE}
+
+
 def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     """(sha, message) for every commit in `rev_range`, newest first."""
-    # Sentinels are passed through git's own %x-escapes rather than as literal
-    # argv bytes: a NUL in argv raises ValueError before git is ever reached.
-    sep = "@@JASCOMMIT@@"
     out = subprocess.run(
-        ["git", "log", f"--format=%H%x1f%B{sep}", rev_range], cwd=ROOT,
+        ["git", "log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%B%x00", rev_range], cwd=ROOT, env=here(),
         capture_output=True, text=True, encoding="utf-8", check=True,
     ).stdout
-    rows = []
-    for chunk in out.split(sep):
-        chunk = chunk.strip("\n")
-        if not chunk:
-            continue
-        sha, _, body = chunk.partition("\x1f")
-        rows.append((sha.strip(), body))
-    return rows
+    # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
+    # somebody writes it there, and what followed it was not read (scripts/push_shapes_test.py, alone_*).
+    toks = out.split("\0")
+    return [(sha.strip(), body.strip("\n")) for sha, body in zip(toks[0::2], toks[1::2])]
 
 
 def tracked_files() -> list[tuple[str, str]]:
-    """Every tracked TEXT file, as (path, contents).
+    """Every tracked file, as (path, contents). A byte that is not UTF-8 is read as U+FFFD and the file is scanned: one such byte
+    beside a forbidden string used to pass the whole file by as "binary", without a word (math-gemini, 2026-12-24).
+    A file with a NUL in it is scanned twice, in scan(): without its NULs, so that a string in UTF-16 or UTF-32 is whole again, and as it
+    is, because a URL without its scheme right behind a letter and a NUL is one word with that letter once the NUL is gone.
+    NOT SEEN: a string in a compressed file, or in an encoding whose letters are other bytes than ASCII's (EBCDIC).
 
     WHY THIS EXISTS. The trailer gate scanned commit MESSAGES only, and said so
     proudly — it is a history gate. But on 2026-08-05 the windows seat found a
@@ -124,7 +135,7 @@ def tracked_files() -> list[tuple[str, str]]:
     verified by the self-test, which would otherwise pass vacuously by
     excluding the only interesting file.
     """
-    out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT,
+    out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, env=here(),
                          capture_output=True, text=True, encoding="utf-8",
                          check=True)
     rows: list[tuple[str, str]] = []
@@ -134,9 +145,9 @@ def tracked_files() -> list[tuple[str, str]]:
             continue
         path = ROOT / rel
         try:
-            text = path.read_text(encoding="utf-8")
-        except (UnicodeDecodeError, IsADirectoryError):
-            continue  # binary, or a submodule directory
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except IsADirectoryError:
+            continue  # a submodule directory
         except FileNotFoundError:
             if path.is_symlink():
                 continue  # a symlink pointing nowhere is tracked but unreadable
@@ -159,14 +170,20 @@ def scan(rows: list[tuple[str, str]]) -> list[tuple[str, str, int]]:
     public, and a caller that never receives the text cannot republish it.
     Three fields, because the callers unpack three."""
     bad = []
+    seen = set()
     for sha, body in rows:
-        for pattern, what in FORBIDDEN:
-            m = pattern.search(body)
-            if m:
-                # The trailer pattern's `^\s*` can take the line break before
-                # the key with it; the line is the one the key is on.
-                start = m.start() + len(m.group(0)) - len(m.group(0).lstrip())
-                bad.append((sha, what, body.count("\n", 0, start) + 1))
+        variants = (body, body.replace("\0", "")) if "\0" in body else (body,)
+        for text in variants:
+            for pattern, what in FORBIDDEN:
+                m = pattern.search(text)
+                if m:
+                    # The trailer pattern's `^\s*` can take the line break before
+                    # the key with it; the line is the one the key is on.
+                    start = m.start() + len(m.group(0)) - len(m.group(0).lstrip())
+                    hit = (sha, what, text.count("\n", 0, start) + 1)
+                    if hit not in seen:
+                        seen.add(hit)
+                        bad.append(hit)
     return bad
 
 
@@ -374,6 +391,24 @@ def _self_test_inner() -> int:
     return 0
 
 
+def _sign_tip(repo) -> str:
+    """Self-test: give the last commit of `repo` a signature, and that repository a git that says what it thinks of one before each commit
+    it prints (log.showSignature), and prints commits in UTF-16. Returns the commit's new sha."""
+    def git(*a, **k):
+        return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, **k).stdout
+    head, message = git("cat-file", "commit", "HEAD").split(b"\n\n", 1)
+    signature = b"\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n x\n -----END PGP SIGNATURE-----\n\n"
+    sha = git("hash-object", "-t", "commit", "-w", "--stdin", input=head + signature + message).decode().strip()
+    git("update-ref", "HEAD", sha)
+    stub = os.path.join(str(repo), ".git", "says")
+    with open(stub, "w", encoding="utf-8") as fh:
+        fh.write("#!/bin/sh\necho 'gpg: a word on this signature' >&2\nexit 1\n")
+    os.chmod(stub, 0o755)
+    for key, value in (("gpg.format", "openpgp"), ("gpg.program", stub), ("log.showSignature", "true"), ("i18n.logOutputEncoding", "UTF-16")):
+        git("config", key, value)
+    return sha
+
+
 def _withholds_arm() -> list[str]:
     """Arm 6. The scan first: its third field is a line number and no field
     carries the text. Then main() against two scratch repos, one with a session
@@ -387,6 +422,7 @@ def _withholds_arm() -> list[str]:
     """
     import contextlib
     import io
+    import os
     import tempfile
     global ROOT
     found = []
@@ -403,8 +439,15 @@ def _withholds_arm() -> list[str]:
 
     cases = [  # (name, files, message, site, line)
         ("a trailer in a message", {"a.txt": "clean\n"}, trailer, None, 3),
+        ("a trailer in the message of a commit that git replace hides", {"a.txt": "clean\n"}, trailer, None, 3),
+        ("a trailer in the message of a signed commit, under log.showSignature and in UTF-16", {"a.txt": "clean\n"}, trailer, None, 3),
         # The path is nested and longer than twelve characters, so a print
         # that shortened it (to the sha's width, or to its basename) is caught.
+        ("a URL in a file that is not UTF-8", {"latin.txt": b"caf\xe9\n" + url.encode() + b"\n"}, "clean", "latin.txt", 2),
+        ("a URL in a file with a NUL byte", {"nul.txt": "a\0b\n" + url + "\n"}, "clean", "nul.txt", 2),
+        ("a URL in a file in UTF-16", {"utf16.txt": ("clean\n" + url + "\n").encode("utf-16")}, "clean", "utf16.txt", 2),
+        ("a schemeless URL right behind a letter and a NUL", {"nul_letter.txt": "clean\nx\0" + _HOST.replace(chr(92), "") + "/code/session_" + secret + "\n"}, "clean", "nul_letter.txt", 2),
+        ("a URL in a file, while GIT_DIR names no repository", {"else.txt": url + "\n"}, "clean", "else.txt", 1),
         ("a URL in a file", {"sub/planted-path-longer-than-twelve.txt": url + "\n"}, "clean", "sub/planted-path-longer-than-twelve.txt", 1),
     ]
     saved_root, saved_argv = ROOT, sys.argv
@@ -416,22 +459,33 @@ def _withholds_arm() -> list[str]:
                 subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
                 for rel, text in files.items():
                     (repo / rel).parent.mkdir(parents=True, exist_ok=True)
-                    (repo / rel).write_text(text, encoding="utf-8", newline="\n")
+                    (repo / rel).write_bytes(text if isinstance(text, bytes) else text.encode("utf-8"))
                 subprocess.run(["git", "add", "--", *files], cwd=repo, check=True)
                 subprocess.run(["git", "-c", "user.email=self@test", "-c", "user.name=self",
                                 "-c", "commit.gpgsign=false", "commit", "-q", "--no-verify",
                                 "-m", message], cwd=repo, check=True)
+                if "signed" in name:
+                    _sign_tip(repo)
+                if "replace" in name:
+                    tidy = subprocess.run(["git", "-c", "user.email=self@test", "-c", "user.name=self", "commit-tree", "-m", "clean", "HEAD^{tree}"],
+                                          cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+                    subprocess.run(["git", "replace", "HEAD", tidy], cwd=repo, check=True)
                 head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo,
                                       capture_output=True, text=True, encoding="utf-8",
                                       check=True).stdout.strip()
                 ROOT = repo
                 sys.argv = [saved_argv[0]]
                 said = io.StringIO()
+                if "GIT_DIR" in name:
+                    os.environ["GIT_DIR"] = str(repo / "no-such-repository")
                 with contextlib.redirect_stdout(said):
                     try:
                         rc = main()
                     except SystemExit as e:
                         rc = e.code
+                    except Exception as e:
+                        rc = type(e).__name__
+                os.environ.pop("GIT_DIR", None)
                 out = said.getvalue()
                 if rc != 1:
                     found.append(f"arm 6, {name}: exit {rc}, want 1")
@@ -460,12 +514,14 @@ def is_shallow() -> bool:
     therefore sets `fetch-depth: 0`, and this refuses to run without it rather
     than trusting the workflow to stay correct.
     """
-    out = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT,
+    out = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, env=here(),
                          capture_output=True, text=True, encoding="utf-8")
     return out.stdout.strip() == "true"
 
 
 def main() -> int:
+    # `git replace` and .git/info/grafts would show this reader another object, or other parents, than a push sends (a path that can not be there: git hints at every file it can open)
+    os.environ.update(GIT_NO_REPLACE_OBJECTS="1", GIT_GRAFT_FILE=os.path.join(os.devnull, "none"))
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--range", default="HEAD",
                     help="git revision range to scan (default: all of HEAD)")
@@ -497,18 +553,14 @@ def main() -> int:
 
     bad = scan(rows)
     if bad:
-        print(f"FAIL [gate {self_id()}]: {len(bad)} commit message(s) carry a forbidden trailer.\n")
-        print("This repository's public history was rewritten on 2026-07-22 to")
-        print("remove exactly this. A commit that reaches a published branch")
-        print("cannot be edited without breaking every clone, so this must be")
-        print("fixed BEFORE the merge, by rewriting the offending messages.\n")
+        s0, w0, ln0 = bad[0]
+        print(f"FAIL [gate {self_id()}]: commit {s0[:12]} line {ln0}: forbidden {w0} in commit message "
+              f"({WITHHELD}; {len(bad)} finding(s) total).")
+        print("Next step: run `git rebase -i <base>`, mark each commit below `reword`, and delete the forbidden line "
+              "before merging (force-push the feature branch if already pushed).")
         # The site and the line, never the text (desk PX).
         for sha, what, lineno in bad:
             print(f"  {sha[:12]}  {what}  (line {lineno}; {WITHHELD})")
-        print(f"\nTo repair an unpushed range:  git rebase -i --exec "
-              f"'git commit --amend --no-edit' <base>")
-        print("For a pushed feature branch, rewrite and force-push THAT branch "
-              "before merging — never after.")
         return 1
 
     # SECOND SUBJECT, added 2026-08-05: the FILE CONTENTS. A forbidden string
@@ -523,9 +575,9 @@ def main() -> int:
         return 1
     bad_files = scan(files)
     if bad_files:
-        print(f"FAIL [gate {self_id()}]: {len(bad_files)} tracked file(s) carry a forbidden string.\n")
-        print("Unlike a commit message this is trivially fixable — edit the file")
-        print("— but only BEFORE it is pushed. This repository is public.\n")
+        p0, w0, ln0 = bad_files[0]
+        print(f"FAIL [gate {self_id()}]: {p0}:{ln0}: forbidden {w0} in tracked file ({WITHHELD}; {len(bad_files)} finding(s) total).")
+        print("Next step: remove the forbidden line from each listed file and amend/rebase before pushing.")
         for path, what, lineno in bad_files:
             print(f"  {path}  {what}  (line {lineno}; {WITHHELD})")
         return 1

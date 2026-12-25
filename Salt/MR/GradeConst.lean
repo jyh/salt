@@ -26,11 +26,11 @@ between that and the `hgrade` socket of `RHSGrade.hRHS_discharged` at an ABSOLUT
    `beta_integral_pin_const` → `rhs_grade_at_scale_const` → `hRHS_discharged_const`,
    whose conclusion is `hRHS_discharged`'s byte-for-byte with `C₁` EXHIBITED absolute.
 
-Nothing in `HeadGrade`/`WidthGrade`/`RHSGrade` is touched: the handful of `private` lemmas
-those files keep (`sum_ne_eq_two_lt`, `planch_bilinear_le`, `diag_le_mass_width`,
-`sqrt_mul_sqrt_le`, `width_final_algebra`, `amp_beta_cancel_widthA`) are re-derived here
-verbatim-private (`four_log_le_self`, `continuous_rpow_neg` and the two integrability pages
-were too, until O13-e made `RHSGrade`'s public). `RHSGrade`'s private `pin_basic` (at `exp 3`)
+Nothing in `HeadGrade`/`WidthGrade`/`RHSGrade` is touched: the two lemmas `WidthGrade` keeps
+`private` (`diag_le_mass_width`, `amp_beta_cancel_widthA`) are re-derived here verbatim-private
+(`sum_ne_eq_two_lt`, `planch_bilinear_le`, `sqrt_mul_sqrt_le`, `width_final_algebra`,
+`four_log_le_self`, `continuous_rpow_neg` and the two integrability pages were too, until O13-e
+made the originals public). `RHSGrade`'s private `pin_basic` (at `exp 3`)
 is not: the pin arithmetic here is this file's own public `pin_basic64`.
 -/
 
@@ -54,9 +54,19 @@ def ShortIntervalDatum (Cb : ℝ) : Prop :=
   ∀ u H : ℝ, (65536 : ℝ) ≤ u → u ≤ H * Real.sqrt (Real.sqrt (Real.sqrt u)) → H ≤ u →
     ∑ m ∈ Finset.Ioc ⌊u⌋₊ ⌊u + H⌋₊, ArithmeticFunction.vonMangoldt m ≤ Cb * H
 
-/-- The datum is inhabited (at `Cb = 250`) — `shortInterval_vonMangoldt_le` repackaged. -/
+/-- Some `Cb ≥ 0` inhabits the datum (proof: `250`): `shortInterval_vonMangoldt_le` repackaged. -/
 theorem exists_shortIntervalDatum : ∃ Cb : ℝ, 0 ≤ Cb ∧ ShortIntervalDatum Cb :=
   shortInterval_vonMangoldt_le
+
+/-- **The datum holds at every `Cb ≥ 250`** (`shortIntervalDatum_of_le`): the bound at `250`, and
+`0 ≤ H` in the regime, because `0 < u ≤ H · u^{1/8}`. -/
+theorem shortIntervalDatum_of_le {Cb : ℝ} (hCb : 250 ≤ Cb) : ShortIntervalDatum Cb := by
+  intro u H hu hr hH
+  have hH0 : 0 ≤ H := by
+    by_contra h
+    nlinarith [Real.sqrt_nonneg (Real.sqrt (Real.sqrt u))]
+  exact le_trans (shortInterval_vonMangoldt_le_250 u H hu hr hH)
+    (mul_le_mul_of_nonneg_right hCb hH0)
 
 /-- **The `hband` discharge at a NAMED short-interval constant** — `HeadGrade`'s
 `hband_discharge` with `shortInterval_vonMangoldt_le`'s existential lifted to a parameter.

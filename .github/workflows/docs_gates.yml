@@ -61,8 +61,10 @@ jobs:
           python scripts/check_twin_verbatim.py --self-test
           python scripts/results_lint.py --self-test
           python scripts/check_free_constants.py --self-test
+          python scripts/check_free_riders.py --self-test
           python scripts/check_plain_cites.py --self-test
           python scripts/check_root_closure.py --self-test
+          python scripts/discharged_prose.py --self-test
       # docs/RESULTS.md says "Every row is lint-verified"; this step is what makes that
       # sentence true of every push. Needs the full history checked out above: the lint's
       # fourth arm resolves each row's commit and compares its author date with the row's.
@@ -114,10 +116,22 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         run: python scripts/check_free_constants.py
+      # O114, the sibling shape: a constant the statement's own `∃` binds FIRST and an antecedent of its body then
+      # bounds (`∃ K, 0 < K ∧ (2 ≤ K → P)`), or a `δ₀` chosen together with the regime whose door it bounds. The
+      # witness makes the antecedent false, so the statement holds whatever P says. A bound that stands inside a structure
+      # or a definition of this tree is opened and read too (shape `hidden`). A threshold that a second antecedent
+      # bounds from the other side, or whose later variable another constant switches off at 0, is read as well (shape
+      # `later`). The step above reads only the last quantifier. scripts/free_riders_baseline.tsv is the census at its birth, and of `hidden` and `later` when added. REPORT-ONLY, as the step above.
+      - name: no NEW theorem that a constant of its own satisfies (report-only)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python scripts/check_free_riders.py
       # The helm's fifth condition for an edit to merged proofs: no hand-written
       # `File.lean:N` cite that this PR moves is left pointing at the wrong line, and no
       # published manuscript is edited (rc 3). Measured from the MERGE-BASE, because a diff
       # against the base tip would also count main's newer edits as this PR's.
+      # A cite that is right although its line was reworded goes green by a read: a row of
+      # .rekey-reads that this PR adds (`--draft-reads` prints it), signed by a non-author.
       # PRs only: a push to main has no base to diff against.
       - name: no File.lean:N cite this PR moves is left stale (rekey_cites)
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
@@ -137,15 +151,34 @@ jobs:
           else
             python scripts/check_cite_anchor.py
           fi
-      # REPORT ONLY (continue-on-error): a plain File.lean:N names no declaration, so the step
-      # above cannot read it. This one blames the citing line and asks whether line N still
-      # holds the text it held when the cite was written. It never goes red on a cite: its
-      # receipt is the summary line it prints (counts per class, seconds, LIMITS). It needs
-      # the history this job checks out (fetch-depth 0, above). Its self-test runs in the
-      # self-tests step, which is not continue-on-error: here a failing self-test would stop
-      # the shell and the step would still read success.
-      - name: plain File.lean:N cites, read by the text their line held when written (check_plain_cites, report only)
+      # A plain File.lean:N names no declaration, so the step above cannot read it. This one
+      # blames the citing line and asks whether line N still holds the text it held when the
+      # cite was written. On a pull request it is a DELTA against the merge-base: red only on
+      # a row STALE at the head and not STALE (or absent) at the base, so main's own stale
+      # rows never red a PR; a base it cannot read is rc 3, never green. It prints, never reds
+      # on, every NAME OTHER row on a line the PR wrote (a wrong re-key reads HOLDS). On a push
+      # it is the report, which never reds. It needs the history checked out above
+      # (fetch-depth 0). Its self-test runs in the self-tests step. If a PR reads red on a row
+      # its own diff did not make stale, restore `continue-on-error: true` here.
+      - name: no plain File.lean:N cite does this PR leave stale (check_plain_cites; on a push, a report)
         if: ${{ !cancelled() }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE=$(git merge-base "${{ github.event.pull_request.base.sha }}" HEAD)
+            python scripts/check_plain_cites.py --base "$BASE"
+          else
+            python scripts/check_plain_cites.py
+          fi
+      # REPORT ONLY. A proof that lands makes false every sentence that called its proposition
+      # open, and nothing in the diff shows them, as after #1035. Where this pull
+      # request moves a row of docs/methods-catalogue.tsv from OPEN to DISCHARGED, the step
+      # lists the sentences that still say so. Its first line is always one of three: no status
+      # moved, N lines, or could not run and why, so that a broken run never reads as a clean
+      # one; a merge base that is not found and a script that dies take the third. The script exits 0 in all three,
+      # and its self-test runs in the self-tests step above, which can go red.
+      - name: sentences that still call open what this PR discharges (discharged_prose, report only)
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         continue-on-error: true
         run: |
-          python scripts/check_plain_cites.py
+          BASE=$(git merge-base "${{ github.event.pull_request.base.sha }}" HEAD || echo no-merge-base)
+          { python scripts/discharged_prose.py "$BASE" HEAD || echo "discharged_prose: could not run: the script ended with rc $?"; } | tee -a "$GITHUB_STEP_SUMMARY"
