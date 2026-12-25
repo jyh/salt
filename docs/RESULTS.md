@@ -48,6 +48,58 @@ rule 3). This column cites the certification rather than re-running it:
   No row carries it today; one that does is closed by adding the name to
   the track's `#audit_axioms` block.
 
+### Other people's Lean under the rows below
+
+Eighteen files of this repository are adapted from three other projects; the
+[README](../README.md#whose-lean-this-is) names the projects, their authors
+and their licences. One more file follows two proofs of mathlib. Each row
+named in the four items below uses at least one of these nineteen files. When
+this was written, on 2026-12-24, this page had 160 rows. For 145 of them the
+list was read from the proof terms of two builds made by 2026-12-22. The other
+fifteen were followed through the source, name by name, to declarations that
+were read there. The fifteen are `hasLevel_half`, `psi_BV_choice` and
+`pi_BV_choice` with their standoff forms, which use none of the nineteen files;
+the three rows on `gaps_le_270`; and the six standoff forms of section 10 that
+stand for rows of section 8 and were added on 2026-12-23.
+
+- **Arend Mellendijk's Selberg sieve** (`Salt/Brun/SelbergPort.lean`). Its
+  upper bound for sifted sets is used by `N6_2`, `N5_3`,
+  `twinCounting_upper_order`, `twinCounting_upper_sharp` and
+  `twinCounting_upper_selberg` (section 1),
+  `hb_l2c_master_unconditional` and `heathBrownDichotomy_of_N7` (section 6),
+  `sufficient_true_not_parityInv` (section 7), `thm_a2'`,
+  `cofkR_cofactorSupply_L_gk` and `strideDoorAllGradesW_holds` (section 8),
+  `strideDoorAllGradesW_holds_of_standoff` (section 10), and every row of the
+  next item.
+  The rows on bounded gaps (sections 3 and 10) use two lemmas of that file on
+  sums over divisors, not its sieve bound.
+- **The entropy library of the Polynomial Freiman–Ruzsa project** (15 files
+  under `Salt/Entropy/`). It is used by every row of sections 8 and 10 whose
+  name has `log_chowla`, `logChowla2` or `spine_eps_constant_floor`, and by
+  `flatDoorAllGradesW_holds`, `strideSupplyAllStridesW_holds`,
+  `zRough_oddOmega_logMass_class` and `twinLogWeight_support_infinite_all_P`
+  (section 8) with their standoff forms (section 10).
+  `mrtUniformityXi_holds_flat` and its two conditional forms use only its
+  lemmas on measures with finite support.
+- **Gershon Bialer's ternary-goldbach-lean** (parts of
+  `Salt/ThreePrimes/Ramanujan.lean` and `SingularSeries.lean`). It is used by
+  `three_primes` and its two conditional forms.
+- **`Salt/BrunLower/LowerMoebius.lean`**, which is not one of the eighteen. It
+  follows the proofs of two theorems of mathlib's sieve file
+  (`Mathlib/NumberTheory/SelbergSieve.lean`, by Arend Mellendijk), with the
+  inequality reversed. `LowerMoebius.lean` is used by `twin_almost_prime`
+  (section 1), `linear_sieve_lower_chain` (section 9), and the rows on Chen's
+  theorems in sections 2 and 10 (`chen` in the last part of the name).
+
+On that date no other row used any of these nineteen files of this repository.
+A row that was added later has not been asked. "Uses" means that the statement
+or the proof, followed down through every lemma under it, names a declaration
+of the file; it does not say how much of the proof that is. To check one pair
+of names, import `Salt.SW.StandoffCert` and the modules of both:
+`#assert_reaches A B` gives an error if `A` does not reach `B`, and
+`#assert_not_reaches A B` if it does. Code that was taken without a notice
+would not show here.
+
 ### Related registers
 
 [CAMPAIGNS.md](CAMPAIGNS.md) — one entry per campaign (goal, status, trail).

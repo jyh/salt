@@ -348,6 +348,21 @@ def load_subject_baseline(path: str) -> set[tuple[str, str]]:
     return keys
 
 
+def at_origin(tips=None, name=None, cwd=None):
+    """commit -> did origin have it before this push? gate_scan.py's question of the same name, and its answer: `tips` is a file of the
+    caller's, `^<sha>` a line (the hook asks origin). None: does the default branch have the commit, by this clone's copy of that ref? `name`
+    is that branch's; with no name it is main or master. No such ref: no commit is public. A line that is no commit id raises ValueError."""
+    if tips is None:
+        default = ["refs/remotes/origin/" + n for n in (("main", "master") if name is None else (name,))]
+        have = [f for f in _git(["for-each-ref", "--format=%(refname)", *default], cwd).split() if f in default]
+    else:
+        with open(tips, encoding="utf-8") as fh:
+            have = [l.strip().removeprefix("^") for l in fh if l.strip()]
+        if not all(re.fullmatch(r"[0-9a-f]{40,64}", h) for h in have):
+            raise ValueError("a line of the --public file is not ^<commit>")
+    return lambda sha: not _git(["rev-list", "--max-count=1", sha, "--not", *have, "--"], cwd).strip()
+
+
 def _shallow(cwd=None) -> bool:
     return _git(["rev-parse", "--is-shallow-repository"], cwd).strip() == "true"
 
@@ -389,13 +404,17 @@ def _debt_remedy() -> None:
 COULD_NOT_LOOK = 3
 
 
-def range_mode(rev: str, cwd=None, baseline_path=None) -> int:
+def range_mode(rev: str, cwd=None, baseline_path=None, tips=None, name=None) -> int:
     """Every commit in `git log <rev>`: subjects for both classes, bodies for
-    lane names (forward only). A baselined subject is accepted, not new."""
+    lane names (forward only). A baselined subject is accepted, not new, IF
+    ORIGIN HAS ITS COMMIT (at_origin): the list is read from the working tree, so
+    a push could bring, or merely hold, the row that accepts its own subject."""
     tag = f"[pr-gate {self_id()}]"
     try:
-        baseline = load_subject_baseline(baseline_path or SUBJECT_BASELINE)
+        listed = load_subject_baseline(baseline_path or SUBJECT_BASELINE)
         recs = commits(rev, cwd)
+        public = at_origin(tips, name, cwd)
+        baseline = {k for k in (subject_key(sha, subject) for sha, subject, _ in recs) if k in listed and public(k[0])}
     except (OSError, ValueError, RuntimeError) as e:
         print(f"FAIL {tag}: --range {rev} could not run: {e}\n"
               "      A scan that could not look is not a clean scan, and it is no finding: no commit was judged.")
@@ -411,6 +430,10 @@ def range_mode(rev: str, cwd=None, baseline_path=None) -> int:
         print(f"FAIL {tag}: {len(bad)} finding(s) in {len(recs)} commit(s) of "
               f"{rev} (the word is withheld: this log is public).\n")
         print("\n".join(subject_finding_lines(bad)))
+        early = sum(1 for sha, subject, _ in recs if subject_key(sha, subject) in listed - baseline)
+        if early:
+            print(f"\n{early} subject(s) of this range stand in the accepted-debt baseline, and origin does not have the commit: a row accepts"
+                  "\nwhat is public already, never what a push publishes.")
         _debt_remedy()
         return 1
     print(f"check_pr_descriptions --range {rev} {tag}: OK -- {len(recs)} "
@@ -420,7 +443,7 @@ def range_mode(rev: str, cwd=None, baseline_path=None) -> int:
     return 0
 
 
-def history_mode(cwd=None, baseline_path=None) -> int:
+def history_mode(cwd=None, baseline_path=None, name=None) -> int:
     """Every subject reachable from HEAD against the accepted-debt baseline,
     in both directions: new debt reds, and so does an entry no longer found
     (a vocabulary that lost a word, or a history that was rewritten)."""
@@ -430,22 +453,27 @@ def history_mode(cwd=None, baseline_path=None) -> int:
         if _shallow(cwd):
             print(f"FAIL {tag}: --history on a SHALLOW clone: the commits it "
                   "cannot see are exactly the ones it must. Fetch full depth.")
-            return 1
+            return COULD_NOT_LOOK
         baseline = load_subject_baseline(path)
         new, stale, refound, n = history_verdict(baseline, cwd)
+        fresh = gate.not_landed(name, cwd)
     except FileNotFoundError:
         print(f"FAIL {tag}: no baseline at {os.path.basename(path)}. A missing "
               "baseline is no statement; one holding only comments says that "
               "nothing is accepted.")
-        return 1
-    except (OSError, ValueError, RuntimeError) as e:
+        return COULD_NOT_LOOK
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as e:
         print(f"FAIL {tag}: --history could not run: {e}")
         return COULD_NOT_LOOK
+    early = [k for k in refound if k[0] in (fresh or ())]
+    new, refound = sorted(new + early), [k for k in refound if k not in early]
+    if gate.landed_words(len(early), fresh):
+        print(gate.landed_words(len(early), fresh))
     # No `n == 0` guard: a HEAD that resolves has at least one commit, and a
     # repository with none fails in `git log` above (the self-test drives it).
     if new:
         print(f"FAIL {tag}: {len(new)} commit subject(s) carry a refused word "
-              "and are NOT in the accepted-debt baseline:\n")
+              "and the accepted-debt baseline does not accept them:\n")
         for sha, digest in new:
             print(f"  {sha}\t{digest}")
         print("\nOnly the owner accepts debt. If accepted, the lines above are the")
@@ -975,6 +1003,12 @@ def _subject_arms() -> list[str]:
 
         r0 = shas[0] + ".." + shas[3]
         r_kin = shas[3] + ".." + shas[4]
+        # A row accepts a subject in a commit that origin has. origin's main holds all five commits here, its master the first alone.
+        #   A branch side/x holds them too, and is no default branch named side.
+        for ref_name, at in (("main", shas[4]), ("master", shas[0]), ("side/x", shas[4])):
+            _git(["update-ref", "refs/remotes/origin/" + ref_name, at], d)
+        t_all, t_old = bl("tips-all.txt", f"^{shas[4]}\n"), bl("tips-old.txt", f"^{shas[0]}\n")
+        t_none, t_bad = bl("tips-none.txt", ""), bl("tips-bad.txt", f"^{shas[0]}\n--all\n")
         modes = [
             ("range with a lane plant", range_mode, (r0, d, b_empty), 1),
             ("range with only a body family reference", range_mode,
@@ -986,13 +1020,26 @@ def _subject_arms() -> list[str]:
             ("range with a family-reference subject", range_mode, (r_kin, d, b_empty), 1),
             ("range with that subject baselined", range_mode, (r_kin, d, b_debt), 0),
             ("range with no baseline file", range_mode, (r0, d, b_none), COULD_NOT_LOOK),
+            ("range baselined, the caller's tips hold the commit", range_mode, (r_kin, d, b_debt, t_all), 0),
+            ("range baselined, the caller's tips do not hold it", range_mode, (r_kin, d, b_debt, t_old), 1),
+            ("range baselined, the caller has no tip", range_mode, (r_kin, d, b_debt, t_none), 1),
+            ("range baselined, a tip that is an option of git", range_mode, (r_kin, d, b_debt, t_bad), COULD_NOT_LOOK),
+            ("a clean range, a tip that is an option of git", range_mode, (shas[1] + ".." + shas[2], d, b_debt, t_bad), COULD_NOT_LOOK),
+            ("range baselined, no file of tips", range_mode, (r_kin, d, b_debt, b_none), COULD_NOT_LOOK),
+            ("range baselined, the default branch holds the commit", range_mode, (r_kin, d, b_debt, None, "main"), 0),
+            ("range baselined, the default branch does not hold it", range_mode, (r_kin, d, b_debt, None, "master"), 1),
+            ("range baselined, no such default branch", range_mode, (r_kin, d, b_debt, None, "gone"), 1),
+            ("range baselined, a folder of the default branch's name", range_mode, (r_kin, d, b_debt, None, "side"), 1),
             ("an unreadable range", range_mode, ("no-such-rev..HEAD", d, b_empty), COULD_NOT_LOOK),
             ("history, all debt baselined", history_mode, (d, b_debt), 0),
             ("history, no debt baselined", history_mode, (d, b_empty), 1),
+            ("history, all debt baselined, the default branch holds it", history_mode, (d, b_debt, "main"), 0),
+            ("history, all debt baselined, the default branch does not hold it", history_mode, (d, b_debt, "master"), 1),
+            ("history, all debt baselined, no such default branch", history_mode, (d, b_debt, "gone"), 1),
             ("history, half the debt baselined", history_mode, (d, b_k4), 1),
             ("history, a stale entry", history_mode, (d, b_stale), 1),
             ("history, a malformed baseline line", history_mode, (d, b_bad), COULD_NOT_LOOK),
-            ("history, no baseline file", history_mode, (d, b_none), 1),
+            ("history, no baseline file", history_mode, (d, b_none), COULD_NOT_LOOK),
             ("msg-file, a lane subject", msg_file_mode, (m_lane,), 1),
             ("msg-file, a family-reference subject", msg_file_mode, (m_kin,), 1),
             ("msg-file, a clean message", msg_file_mode, (m_clean,), 0),
@@ -1016,6 +1063,11 @@ def _subject_arms() -> list[str]:
         rc, out = _quiet(range_mode, r0, d, b_empty)
         if shas[1][:12] not in out or shas[3][:12] not in out:
             failures.append("a range finding must name the commit it is in")
+        # The refusal says why a listed subject is refused, and says it of no other: not of one that is not listed, nor of an accepted one.
+        for label, args, want in (("listed, not public", (r_kin, d, b_debt, t_old), True), ("not listed", (r_kin, d, b_empty, t_old), False),
+                                  ("accepted, beside a body", (r0, d, b_debt, t_all), False)):
+            if ("origin does not have the commit" in _quiet(range_mode, *args)[1]) != want:
+                failures.append(f"the refusal of a range ({label}) must {'' if want else 'not '}say that origin does not have the commit")
 
         e = tempfile.mkdtemp(prefix="pr-gate-selftest-empty-")
         _git(["init", "-q"], e)
@@ -1025,7 +1077,7 @@ def _subject_arms() -> list[str]:
         # it: without the shallow refusal this would read OK.
         s = tempfile.mkdtemp(prefix="pr-gate-selftest-shallow-")
         _git(["clone", "-q", "--depth", "1", pathlib.Path(d).as_uri(), s])
-        if _quiet(history_mode, s, b_k4)[0] != 1:
+        if _quiet(history_mode, s, b_k4)[0] != COULD_NOT_LOOK:
             failures.append("history of a SHALLOW clone must refuse")
 
         def forge(prs):
@@ -1063,6 +1115,14 @@ def _subject_arms() -> list[str]:
             ("--range --baseline <all debt>", ["--range", r_subj, "--baseline", b_debt], 0),
             ("--range --baseline <none accepted>", ["--range", r_subj, "--baseline", b_empty], 1),
             ("--msg-file <lane subject>", ["--msg-file", m_lane], 1),
+            ("--range --baseline <all debt> --default main", ["--range", r_kin, "--baseline", b_debt, "--default", "main"], 0),
+            ("--range --baseline <all debt> --default master", ["--range", r_kin, "--baseline", b_debt, "--default", "master"], 1),
+            ("--range --baseline <all debt> --public <all>", ["--range", r_kin, "--baseline", b_debt, "--public", t_all], 0),
+            ("--range --baseline <all debt> --public <old>", ["--range", r_kin, "--baseline", b_debt, "--public", t_old], 1),
+            ("--public beside --history", ["--history", "--baseline", b_debt, "--public", t_all], 2),
+            ("--default beside --ref", ["--ref", "refs/heads/main", "--default", "main"], 2),
+            ("--history --baseline <all debt> --default main", ["--history", "--baseline", b_debt, "--default", "main"], 0),
+            ("--history --baseline <all debt> --default master", ["--history", "--baseline", b_debt, "--default", "master"], 1),
             ("--msg-file <clean>", ["--msg-file", m_clean], 0),
             ("--baseline beside --open", ["--open", "--baseline", b_debt], 2),
             ("two modes at once", ["--history", "--msg-file", m_clean], 2),
@@ -1564,20 +1624,26 @@ def main() -> int:
     ap.add_argument("--baseline", metavar="PATH",
                     help="accepted-debt baseline for --range/--history "
                          "(default: subject_debt_baseline.tsv beside this file)")
+    ap.add_argument("--public", metavar="FILE",
+                    help="with --range: the tips that origin has now, `^<sha>` a line; a baselined subject is accepted in a commit "
+                         "that one of them reaches (without it: that this clone's copy of origin's default branch reaches)")
+    ap.add_argument("--default", metavar="NAME", help="with --range and --history: the name of origin's default branch (without it: main or master)")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""),
                     help="owner/name for --open; defaults to GITHUB_REPOSITORY")
     args = ap.parse_args()
     if args.baseline is not None and not (args.range is not None or args.history):
         # A flag accepted and ignored runs a different check than the one asked.
         ap.error("--baseline applies only to --range and --history")
+    if args.range is None and (args.public is not None or (args.default is not None and not args.history)):
+        ap.error("--public applies only to --range, --default only to --range and --history")
     if args.self_test:
         return self_test()
     # `is not None`: an EMPTY value was asked for, and must reach the mode that
     # refuses it rather than fall through to the help text.
     if args.range is not None:
-        return range_mode(args.range, None, args.baseline)
+        return range_mode(args.range, None, args.baseline, args.public, args.default)
     if args.history:
-        return history_mode(None, args.baseline)
+        return history_mode(None, args.baseline, args.default)
     if args.msg_file is not None:
         return msg_file_mode(args.msg_file)
     if args.body_file is not None:
