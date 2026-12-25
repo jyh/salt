@@ -677,12 +677,19 @@ def self_test() -> int:
         killed += bool(e)
         print("  mutant %-52s %s%s" % (label[:52], "KILLED" if e else "SURVIVED", (" (" + e[0][:70] + ")") if e else ""))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
-    return 0 if killed == len(MUTANTS) else 1
+    unread_ok, why = rc.main_refuses_unread(main, sys.modules[__name__], "fulcrum_census")
+    print("main arm (unknown argument, --help, git failing, nothing listed, control): %s" % ("ok" if unread_ok else "FAIL (%s)" % why))
+    return 0 if killed == len(MUTANTS) and unread_ok else 1
 
 
 def main(argv):
+    stop = rc.refuse_args("fulcrum_census", argv, __doc__)
+    if stop is not None: return stop
     if "--self-test" in argv: return self_test()
-    page, B = generate()
+    try:
+        page, B = generate()
+    except rc.Unread as e:
+        return rc.refuse_unread("fulcrum_census", e)
     if "--check" in argv:
         try:
             cur = open(os.path.join(REPO, PAGE), encoding="utf-8").read()

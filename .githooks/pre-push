@@ -122,10 +122,11 @@ default_remote_branch() {
   d=$(git symbolic-ref --quiet refs/remotes/origin/HEAD 2>/dev/null)
   # an origin/HEAD that names a branch this clone no longer has answers nothing: the loop is asked then (prove_pre_push.sh ARM MIi)
   if [ -n "${d:-}" ] && git rev-parse --verify --quiet "$d" >/dev/null 2>&1; then printf '%s\n' "$d"; return 0; fi
+  # one question for both names, because `rev-parse` answers "no such ref" and "git failed" alike: here none is an empty answer with code 0.
+  #   git takes each name as a folder too (a branch master/x), so a line counts only when it is the name.
+  have=$(git for-each-ref --format='%(refname)' refs/remotes/origin/main refs/remotes/origin/master 2>/dev/null) || return 2
   for b in refs/remotes/origin/main refs/remotes/origin/master; do
-    if git rev-parse --verify --quiet "$b" >/dev/null 2>&1; then
-      printf '%s\n' "$b"; return 0
-    fi
+    if printf '%s\n' "$have" | grep -qxF "$b"; then printf '%s\n' "$b"; return 0; fi
   done
   return 1
 }
@@ -148,7 +149,7 @@ cat > "$TMPIN"
 #   LIMIT: a commit that only a ref outside refs/heads/ holds at origin (a tag, a pull request) is read again, which refuses too much, never too little.
 TIPS=$(mktemp) && PUBLIC=$(mktemp) || { echo "pre-push REFUSED: mktemp failed." >&2; exit 1; }
 STALE=
-DEF=$(default_remote_branch) || DEF=
+DEF=$(default_remote_branch); [ $? -ne 2 ] || STALE="the default branch of origin could not be looked up here"
 # What the gates' lists of accepted findings go by: a row accepts a finding in a commit that origin has. When origin could not be asked they are
 #   given nothing, so that no row accepts anything: a commit that a purge took back still stands in this clone's copy of origin's refs (row 745).
 LISTS=$PUBLIC
@@ -173,7 +174,7 @@ else
 fi
 # "^<sha>" for each of those tips that is a commit of this repository
 cut -f1 "$TIPS" | git cat-file --batch-check='%(objectname) %(objecttype)' | sed -n 's/^\([0-9a-f]*\) commit$/^\1/p' > "$PUBLIC"
-new_to_origin() { { printf '%s\n' "$1"; cat "$PUBLIC"; } | git rev-list --stdin; }   # the commits of $1 that no tip of origin reaches, newest first
+new_to_origin() { { printf '%s\n' "$1"; cat "$PUBLIC"; } | git rev-list --topo-order --stdin; }   # the commits of $1 that no tip of origin reaches, no parent before its child, whatever the dates say
 on_origin() { _new=$(new_to_origin "$1") && [ -z "$_new" ]; }
 
 status=0
@@ -233,7 +234,8 @@ while read -r local_ref local_sha remote_ref remote_sha; do
         continue
       fi
       tnote="LIGHTWEIGHT tag: no tag object, nothing but the ref name is new"
-      if [ "$(git cat-file -t "$local_sha" 2>/dev/null)" = "tag" ]; then
+      # everything but a commit is read as a tag object: an answer that did not come is no answer that there is none
+      if [ "$(git cat-file -t "$local_sha" 2>/dev/null)" != "commit" ]; then
         tnote="annotated tag object scanned"
         TAGNOTE=" + the tag object"
         trc=0

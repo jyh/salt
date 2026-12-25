@@ -56,6 +56,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import re
 import pathlib
 import subprocess
@@ -89,10 +90,19 @@ WITHHELD = "matched text withheld: this log is public"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
+# What makes git read another repository than the one it is run in; git hands these to every hook, and `cwd` does not outrank them.
+ELSEWHERE = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY", "GIT_PREFIX")
+
+
+def here() -> dict[str, str]:
+    """The environment for a call that must read ROOT's own repository."""
+    return {k: v for k, v in os.environ.items() if k not in ELSEWHERE}
+
+
 def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     """(sha, message) for every commit in `rev_range`, newest first."""
     out = subprocess.run(
-        ["git", "log", "--format=%H%x00%B%x00", rev_range], cwd=ROOT,
+        ["git", "log", "--format=%H%x00%B%x00", rev_range], cwd=ROOT, env=here(),
         capture_output=True, text=True, encoding="utf-8", check=True,
     ).stdout
     # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
@@ -102,7 +112,9 @@ def commit_messages(rev_range: str) -> list[tuple[str, str]]:
 
 
 def tracked_files() -> list[tuple[str, str]]:
-    """Every tracked TEXT file, as (path, contents).
+    """Every tracked file, as (path, contents). A byte that is not UTF-8 is read as U+FFFD and the file is scanned: one such byte
+    beside a forbidden string used to pass the whole file by as "binary", without a word (math-gemini, 2026-12-24).
+    NOT SEEN: a string in a file of another encoding that puts bytes between its letters (UTF-16), or in a compressed one.
 
     WHY THIS EXISTS. The trailer gate scanned commit MESSAGES only, and said so
     proudly — it is a history gate. But on 2026-08-05 the windows seat found a
@@ -121,7 +133,7 @@ def tracked_files() -> list[tuple[str, str]]:
     verified by the self-test, which would otherwise pass vacuously by
     excluding the only interesting file.
     """
-    out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT,
+    out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, env=here(),
                          capture_output=True, text=True, encoding="utf-8",
                          check=True)
     rows: list[tuple[str, str]] = []
@@ -131,9 +143,9 @@ def tracked_files() -> list[tuple[str, str]]:
             continue
         path = ROOT / rel
         try:
-            text = path.read_text(encoding="utf-8")
-        except (UnicodeDecodeError, IsADirectoryError):
-            continue  # binary, or a submodule directory
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except IsADirectoryError:
+            continue  # a submodule directory
         except FileNotFoundError:
             if path.is_symlink():
                 continue  # a symlink pointing nowhere is tracked but unreadable
@@ -384,6 +396,7 @@ def _withholds_arm() -> list[str]:
     """
     import contextlib
     import io
+    import os
     import tempfile
     global ROOT
     found = []
@@ -402,6 +415,9 @@ def _withholds_arm() -> list[str]:
         ("a trailer in a message", {"a.txt": "clean\n"}, trailer, None, 3),
         # The path is nested and longer than twelve characters, so a print
         # that shortened it (to the sha's width, or to its basename) is caught.
+        ("a URL in a file that is not UTF-8", {"latin.txt": b"caf\xe9\n" + url.encode() + b"\n"}, "clean", "latin.txt", 2),
+        ("a URL in a file with a NUL byte", {"nul.txt": "a\0b\n" + url + "\n"}, "clean", "nul.txt", 2),
+        ("a URL in a file, while GIT_DIR names no repository", {"else.txt": url + "\n"}, "clean", "else.txt", 1),
         ("a URL in a file", {"sub/planted-path-longer-than-twelve.txt": url + "\n"}, "clean", "sub/planted-path-longer-than-twelve.txt", 1),
     ]
     saved_root, saved_argv = ROOT, sys.argv
@@ -413,7 +429,7 @@ def _withholds_arm() -> list[str]:
                 subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
                 for rel, text in files.items():
                     (repo / rel).parent.mkdir(parents=True, exist_ok=True)
-                    (repo / rel).write_text(text, encoding="utf-8", newline="\n")
+                    (repo / rel).write_bytes(text if isinstance(text, bytes) else text.encode("utf-8"))
                 subprocess.run(["git", "add", "--", *files], cwd=repo, check=True)
                 subprocess.run(["git", "-c", "user.email=self@test", "-c", "user.name=self",
                                 "-c", "commit.gpgsign=false", "commit", "-q", "--no-verify",
@@ -424,11 +440,16 @@ def _withholds_arm() -> list[str]:
                 ROOT = repo
                 sys.argv = [saved_argv[0]]
                 said = io.StringIO()
+                if "GIT_DIR" in name:
+                    os.environ["GIT_DIR"] = str(repo / "no-such-repository")
                 with contextlib.redirect_stdout(said):
                     try:
                         rc = main()
                     except SystemExit as e:
                         rc = e.code
+                    except Exception as e:
+                        rc = type(e).__name__
+                os.environ.pop("GIT_DIR", None)
                 out = said.getvalue()
                 if rc != 1:
                     found.append(f"arm 6, {name}: exit {rc}, want 1")
@@ -457,7 +478,7 @@ def is_shallow() -> bool:
     therefore sets `fetch-depth: 0`, and this refuses to run without it rather
     than trusting the workflow to stay correct.
     """
-    out = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT,
+    out = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, env=here(),
                          capture_output=True, text=True, encoding="utf-8")
     return out.stdout.strip() == "true"
 

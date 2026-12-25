@@ -1513,15 +1513,21 @@ def self_test() -> int:
     print("main arm (--check on a twin): %s" % ("ok" if main_ok else "FAIL (%s)" % why))
     ride_ok, why = rc.main_refuses_twin(main, rc, "methods_catalogue", RIDERS)
     print("main arm (--check on a twin of a rider line): %s" % ("ok" if ride_ok else "FAIL (%s)" % why))
-    return 0 if killed == len(MUTANTS) and main_ok and ride_ok else 1
+    unread_ok, why = rc.main_refuses_unread(main, sys.modules[__name__], "methods_catalogue", ("PAGE", "TSV"))
+    print("main arm (unknown argument, --help, git failing, nothing listed, control): %s" % ("ok" if unread_ok else "FAIL (%s)" % why))
+    return 0 if killed == len(MUTANTS) and main_ok and ride_ok and unread_ok else 1
 
 
 def main(argv):
+    stop = rc.refuse_args("methods_catalogue", argv, __doc__)
+    if stop is not None: return stop
     if "--self-test" in argv: return self_test()
     try:
         page, tsv, B = generate()
     except rc.AmbiguousBaselineKey as e:
         return rc.refuse_ambiguous("methods_catalogue", e)
+    except rc.Unread as e:
+        return rc.refuse_unread("methods_catalogue", e)
     if "--check" in argv:
         bad = []
         for P, want in CONTROLS:

@@ -146,7 +146,7 @@ of the allowed file set.)
   see decision list. (Of the other two workflows of the mathlib template,
   `update.yml` runs by hand only and is orthogonal: leave it.
   `create-release.yml` was removed on 2026-12-24: a release of this repository
-  is made by a person, and that workflow made one by itself.)
+  is made by a person, and that workflow would have made one by itself.)
 - **`claude.sh` runs `claude --dangerously-skip-permissions`.** Fine for the
   maintainer's unattended loop, but a first-time cloner should understand that
   flag before running it. A one-line comment in the script or README would help.

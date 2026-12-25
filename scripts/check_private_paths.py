@@ -1813,6 +1813,15 @@ def _self_test_inner() -> int:
         os.chdir(r12)
         g12 = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
         subprocess.run(["git", "init", "-q"], check=True)
+        # AN EMPTY LISTING IS NOT A CLEAN TREE (math-gemini and gemini, 2026-12-24): this repository tracks nothing yet
+        globals()["BASELINE"] = os.path.join(tmp12, "no-list.tsv")
+        for w in (False, True):
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said):
+                rc_empty = tree_mode(w)
+            if rc_empty != 1 or "ZERO tracked files" not in said.getvalue() or os.path.exists(BASELINE):
+                failures.append(f"--tree{' --write-baseline' if w else ''} where git tracks no file must red and write nothing (rc {rc_empty})")
+        globals()["BASELINE"] = saved12["BASELINE"]
         plant12 = ["see projects/claude/" + "saltbench-sys" + "tems" + "/tasks/a.md",
                    "see projects/claude/" + "saltbench-sys" + "tems" + "/tasks/b.md"]
         for i, text in enumerate(plant12):
@@ -1820,6 +1829,17 @@ def _self_test_inner() -> int:
                 fh.write(text + "\n")
             subprocess.run(["git", "add", f"f{i}.md"], check=True)
             subprocess.run(g12 + ["commit", "-q", "-m", f"c{i} " + text], check=True)
+        # ... NOR IS A LISTING OF ONE FOLDER THE TREE: git lists the folder that it stands in, and the planted lines are above it
+        os.makedirs(os.path.join(r12, "sub"))
+        os.chdir(os.path.join(r12, "sub"))
+        globals()["BASELINE"] = os.path.join(tmp12, "no-list.tsv")
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            rc_sub = tree_mode(False)
+        if rc_sub != 1 or "inside sub/" not in said.getvalue():
+            failures.append(f"--tree started inside a folder must red and name the folder (rc {rc_sub})")
+        globals()["BASELINE"] = saved12["BASELINE"]
+        os.chdir(r12)
         tf12 = tree_findings()
         hf12 = history_findings()
         mf12 = scan(commit_messages("HEAD"))
@@ -2230,6 +2250,15 @@ def tree_rows(exclude_self: bool = True) -> list[tuple[str, str]]:
     return rows
 
 
+def _not_the_tree() -> str:
+    """Why `--tree` can not speak for the whole tree from here, or "": git lists the folder that it stands in, and may list nothing."""
+    ask = lambda *a: subprocess.run(["git", *a], capture_output=True, check=True).stdout
+    folder = ask("rev-parse", "--show-prefix").decode("utf-8", "replace").strip()
+    if folder:
+        return f"was started inside {folder} and would read that folder only. Start it at the top of the tree."
+    return "scanned ZERO tracked files. An empty scan is not a clean scan." if _is_empty_scan_fatal(ask("ls-files", "-z")) else ""
+
+
 def load_baseline():
     """set of accepted (path, line-sha) pairs, or None when no baseline file exists.
 
@@ -2307,6 +2336,10 @@ def tree_findings() -> list[tuple[str, str, str]]:
 
 
 def tree_mode(write: bool) -> int:
+    why = _not_the_tree()
+    if why:
+        print(f"FAIL [gate {self_id()}]: --tree {why}")
+        return 1
     found = tree_findings()
     keys = {(f, line_sha(line)) for f, _, line in found}
     if write:
@@ -2738,7 +2771,7 @@ def main() -> int:
                     help="ratchet: what each commit INTRODUCED (per-commit, not a net diff) "
                          "vs the committed baseline -- the arm --range cannot be")
     ap.add_argument("--write-baseline", action="store_true",
-                    help="with --tree/--messages: (re)write that accepted-residue baseline")
+                    help="with --tree/--messages/--history: (re)write that accepted-residue baseline")
     args = ap.parse_args()
 
     if sum([bool(args.tree), bool(args.messages), bool(args.history)]) > 1:
