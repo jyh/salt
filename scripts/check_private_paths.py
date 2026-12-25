@@ -758,18 +758,7 @@ def added_lines(rev_range: str) -> list[tuple[str, str]]:
 
     A deletion is never a finding: removing a forbidden path is the repair.
     """
-    out = subprocess.run(
-        ["git", "diff", "--unified=0", "--no-color", rev_range],
-        capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
-    ).stdout
-    rows: list[tuple[str, str]] = []
-    path = "?"
-    for line in out.splitlines():
-        if line.startswith("+++ b/"):
-            path = line[6:]
-        elif line.startswith("+") and not line.startswith("+++"):
-            rows.append((path, line[1:]))
-    return rows
+    return list(_stream_added([*ADDED_DIFF, rev_range]))
 
 
 def scan(rows: list[tuple[str, str]], shapes=None) -> list[tuple[str, str, str]]:
@@ -1893,6 +1882,18 @@ def _self_test_inner() -> int:
                 elif not after.startswith(before):
                     failures.append(f"--{kind} --write-baseline must be APPEND-ONLY: the old file must be a byte "
                                     "prefix of the new one (this list does not shrink)")
+        # 12a. --shrink-baseline DROPS THE PAID ROW AND TAKES NOTHING IN: a finding with no row is refused, and the file keeps its bytes.
+        paid12, live12 = "gone.md\t0000000000000000\ta paid row\n", [f"{f}\t{line_sha(l)}\t{w}\n" for f, w, l in sorted(tf12)]
+        globals()["BASELINE"] = os.path.join(tmp12, "shrink.tsv")
+        for rows12, want in ((live12[:1], 1), (live12, 0)):
+            with open(BASELINE, "w", encoding="utf-8", newline="") as fh:
+                fh.write("".join(rows12) + paid12)
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc12 = tree_mode(False, True)
+            if rc12 != want or open(BASELINE, encoding="utf-8").read() != "".join(rows12) + (paid12 if want else ""):
+                failures.append(f"--tree --shrink-baseline over {len(live12) - len(rows12)} new finding(s) and a paid row must end with {want} "
+                                f"and {'write nothing' if want else 'drop the paid row alone'} (rc {rc12})")
+        globals()["BASELINE"] = saved12["BASELINE"]
         # 12b. WHAT A REFUSAL PRINTS MUST NOT DEPEND ON THE TEXT IT REFUSED (2026-12-18): these logs are public. A list of needles was
         #      beaten twice (by the gate's own match, a slice, upper case), so nothing here says what a leak looks like. Every mode runs for
         #      real over TWO repositories whose private lines have one shape and one length and no word in common, and the two reports must
@@ -1961,6 +1962,7 @@ def _self_test_inner() -> int:
         os.path.relpath = _relpath13
 
     mem_receipt = _history_memory_arm(failures)
+    _hidden_lines_arm(failures)
     # 17. NEW TEXT ONLY: the pointer to a row of a private work list. First the shape, then `--range` for real over a scratch repository.
     #     The pushes (a line taken out again, a merge, a move) are scripts/push_shapes_test.py's cases, pointer_* and clean_pointer_*.
     q17 = _LIST + "gate"
@@ -2195,6 +2197,48 @@ def _history_memory_arm(failures: list) -> str:
             f"walk peak {peaks['walk'] // 1024} KiB, idle peak {peaks['idle'] // 1024} KiB)")
 
 
+def _hidden_lines_arm(failures: list) -> None:
+    """AN ADDED LINE THAT git, OR THE READER OF ITS DIFF, HIDES IS STILL AN ADDED LINE (gemini and math-gemini, 2026-12-24).
+
+    One commit adds one forbidden line to each file below, every one in a shape that --range and --history read as nothing:
+    an attribute, a driver, a NUL byte, a line-break character inside the line, a text that begins with "++". Both must
+    charge every file, by its own name, whatever the configuration of the reader's git says."""
+    bad = "cited at " + _SEAT + "/briefs/hidden.md"
+    shapes = {"plain.md": bad, "attr.md": bad, "binary.md": bad, "driver.md": bad, "conv.md": bad, "nul.md": "\0\n" + bad, "a blank.md": bad,
+              "\u0142.md": bad, "cr.md": "fine\r" + bad, "ff.md": "fine\f" + bad, "ls.md": "fine\u2028" + bad, "plus.md": "++ " + bad, "plusb.md": "++ b/x " + bad}
+    attributes = "attr.md -diff\nbinary.md binary\ndriver.md diff=hide\nconv.md diff=conv\n"
+    settings = [("diff.hide.command", "true"), ("diff.conv.textconv", "true"), ("diff.external", "true"), ("diff.dstPrefix", "x/"),
+                ("diff.noprefix", "true"), ("core.quotePath", "true")]      # they add up, and noprefix beats dstPrefix: so it comes after
+    here = os.getcwd()
+    with tempfile.TemporaryDirectory() as repo:
+        def git(*a):
+            return subprocess.run(["git", "-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", *a],
+                                  check=True, capture_output=True, text=True, encoding="utf-8").stdout.strip()
+
+        def put(name, text):
+            with open(os.path.join(repo, name), "w", encoding="utf-8", newline="") as fh:
+                fh.write(text + "\n")
+        git("init", "-q", "-b", "trunk")
+        put("clean.md", "nothing private")
+        git("add", "-A"), git("commit", "-q", "-m", "base")
+        base = git("rev-parse", "HEAD")
+        put(".gitattributes", attributes)
+        for name, text in shapes.items():
+            put(name, text)
+        git("add", "-A"), git("commit", "-q", "-m", "hidden")
+        try:
+            os.chdir(repo)
+            for key, value in [("", "")] + settings:
+                if key:
+                    git("config", key, value)
+                for arm, seen in (("--range", {f for f, _, _ in scan(added_lines(f"{base}..HEAD"))}), ("--history", {f for _, f, _, _ in history_findings()})):
+                    if seen != set(shapes):
+                        failures.append(f"{arm} must charge each hidden line to its own file (after {key or 'no setting'}): "
+                                        f"missed {sorted(set(shapes) - seen)}, charged {sorted(seen - set(shapes))} for nothing")
+        finally:
+            os.chdir(here)
+
+
 # ---------------------------------------------------------------------------
 # THE TREE RATCHET — added 2026-08-29 by the helm on the council's row m.
 #
@@ -2215,7 +2259,7 @@ def _history_memory_arm(failures: list) -> str:
 # finding NOT in the baseline -- new residue, or residue that moved (a moved
 # line hashes the same but its file changed; an edited line hashes anew).
 # Baseline entries no longer present are reported as debt paid, never as a
-# failure. The baseline shrinks by `--write-baseline` after a real repair; it
+# failure. The baseline shrinks by `--shrink-baseline` after a real repair; it
 # grows only by the same explicit act, which is a reviewed diff, not a silent
 # pass. The gate's own source is excluded (it assembles the shapes from parts
 # and is self-tested for that separately).
@@ -2335,7 +2379,9 @@ def tree_findings() -> list[tuple[str, str, str]]:
     return scan(tree_rows())
 
 
-def tree_mode(write: bool) -> int:
+def tree_mode(write: bool, shrink: bool = False) -> int:
+    if shrink:           # the plain run first: a NEW finding is refused as it is there, and nothing is written
+        return tree_mode(False) or tree_mode(True)
     why = _not_the_tree()
     if why:
         print(f"FAIL [gate {self_id()}]: --tree {why}")
@@ -2351,7 +2397,7 @@ def tree_mode(write: bool) -> int:
             BASELINE,
             "# private_paths_baseline.tsv -- ACCEPTED residue for the tree ratchet "
             "(check_private_paths.py --tree).\n# file<TAB>line-sha16<TAB>what. "
-            "Shrink it after a repair with --tree --write-baseline; a growth is a "
+            "Shrink it after a repair with --tree --shrink-baseline; a growth is a "
             "reviewed diff.\n",
             lambda l: tuple(l.split("\t")[:2]),
             [((f, line_sha(line)), f"{f}\t{line_sha(line)}\t{what}") for f, what, line in sorted(found)],
@@ -2384,7 +2430,7 @@ def tree_mode(write: bool) -> int:
     print(f"check_private_paths --tree [gate {self_id()}]: OK ({len(found)} accepted residue "
           f"line(s) in {len({f for f,_,_ in found})} file(s), all in the baseline; "
           f"{len(paid)} baseline entr{'y' if len(paid)==1 else 'ies'} no longer present"
-          + (" -- debt paid; shrink the baseline with --tree --write-baseline" if paid else "")
+          + (" -- debt paid; shrink the baseline with --tree --shrink-baseline" if paid else "")
           + "). 0 NEW residue.")
     return 0
 
@@ -2556,16 +2602,11 @@ def empty_tree_sha() -> str:
                           check=True).stdout.strip()
 
 
-def _parse_added(diff_text: str) -> list[tuple[str, str]]:
-    """(path, added text) for every `+` line of a unified diff."""
-    rows: list[tuple[str, str]] = []
-    path = "?"
-    for line in diff_text.splitlines():
-        if line.startswith("+++ b/"):
-            path = line[6:]
-        elif line.startswith("+") and not line.startswith("+++"):
-            rows.append((path, line[1:]))
-    return rows
+# EVERY DIFF THAT A VERDICT READS (gemini and math-gemini, 2026-12-24). git prints "Binary files differ" in place of the lines when an
+# attribute says so (a .gitattributes in the pushed tree itself, `*.md -diff`), when a NUL byte stands in the file, or under a driver;
+# diff.noprefix and diff.dstPrefix take the "b/" away from the name, and git quotes a name that holds a letter outside ASCII. --text and
+# the options beside it leave none of these to the repository or to the reader's own configuration.
+ADDED_DIFF = ["git", "-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/", "--unified=0", "--no-color"]
 
 
 def _stream_added(argv: list[str]):
@@ -2573,19 +2614,24 @@ def _stream_added(argv: list[str]):
 
     ⛔ THE DIFF IS NEVER HELD WHOLE (STATUS-systems row 159). Reading it into one string, then a line list,
     then a row list cost about nine copies of the diff: 19 GB on jyh/vir's two 1.92 GB merges, and the
-    runner hung. Lines are split exactly as `_parse_added` splits the whole text (str.splitlines on each
-    physical line, which newline='' leaves untranslated), and a nonzero git exit still raises
-    CalledProcessError, after the stream is drained so git can never block on a full pipe."""
+    runner hung. A `+` line is a line of the FILE only behind its `@@`: a line whose own text begins with
+    "++" prints as "+++", which is a header only before it. The text of a `+` line is then split again at every
+    other line-break character (a carriage return, a form feed, U+2028), so what stands behind one is read too.
+    A nonzero git exit still raises CalledProcessError, after the stream is drained so git can never block on a
+    full pipe."""
     with tempfile.TemporaryFile() as err:
         p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=err)
         path = "?"
-        with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="") as out:
+        with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="\n") as out:
+            hunk = False
             for physical in out:
-                for line in physical.splitlines():
-                    if line.startswith("+++ b/"):
-                        path = line[6:]
-                    elif line.startswith("+") and not line.startswith("+++"):
-                        yield (path, line[1:])
+                line = physical.rstrip("\n")
+                if line.startswith(("diff --git ", "@@")):
+                    hunk = line.startswith("@@")
+                elif not hunk and line.startswith("+++ "):
+                    path = line[4:].removesuffix("\t").removeprefix("b/")   # git ends a name that holds a blank with a tab
+                elif hunk and line.startswith("+"):
+                    yield from ((path, part) for part in line[1:].splitlines() or [""])
         rc = p.wait()
     if rc != 0:
         raise subprocess.CalledProcessError(rc, argv)
@@ -2594,7 +2640,7 @@ def _stream_added(argv: list[str]):
 def _added_rows_between(base: str, sha: str, keep=None) -> list[tuple[str, str]]:
     """The added rows from base to sha; with `keep`, only the rows keep() accepts, so memory follows the
     rows kept and not the size of the diff."""
-    rows = _stream_added(["git", "diff", "--unified=0", "--no-color", base, sha])
+    rows = _stream_added([*ADDED_DIFF, base, sha])
     return [r for r in rows if keep is None or keep(r)]
 
 
@@ -2640,7 +2686,7 @@ def commit_introduced(sha: str, parents: list[str], empty: str, keep=None) -> li
     for p in order[1:]:
         if not cand:
             break
-        cand = {r for r in _stream_added(["git", "diff", "--unified=0", "--no-color", p, sha]) if r in cand}
+        cand = {r for r in _stream_added([*ADDED_DIFF, p, sha]) if r in cand}
     return sorted(cand)
 
 
@@ -2772,6 +2818,8 @@ def main() -> int:
                          "vs the committed baseline -- the arm --range cannot be")
     ap.add_argument("--write-baseline", action="store_true",
                     help="with --tree/--messages/--history: (re)write that accepted-residue baseline")
+    ap.add_argument("--shrink-baseline", action="store_true",
+                    help="with --tree: drop the baseline's paid rows; a NEW finding is refused and nothing is written")
     args = ap.parse_args()
 
     if sum([bool(args.tree), bool(args.messages), bool(args.history)]) > 1:
@@ -2779,8 +2827,12 @@ def main() -> int:
               "baselines; run them as separate steps so a red names its arm.")
         return 1
 
+    if args.shrink_baseline and (args.write_baseline or not args.tree):
+        print("FAIL: --shrink-baseline goes with --tree alone: the two other lists are append-only.")
+        return 1
+
     if args.tree:
-        return tree_mode(args.write_baseline)
+        return tree_mode(args.write_baseline, args.shrink_baseline)
 
     if args.messages:
         return messages_mode(args.write_baseline, args.default)

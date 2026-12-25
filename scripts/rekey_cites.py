@@ -843,7 +843,7 @@ def declared_names(root, rev):
     `git grep` of declaration lines (DECL: the keyword at the line's start, after modifiers and one attribute block).
     A name declared inside a `namespace` block is known by its last component only, which is how a member's name is
     matched too. Not read: a declaration whose keyword is not first on its line, `have` names, structure fields."""
-    r = subprocess.run(["git", "-C", root, "grep", "-I", "-z", "-E", "-e", DECL_GREP, rev, "--", "*.lean"],
+    r = subprocess.run(["git", "-C", root, "grep", "-a", "-z", "-E", "-e", DECL_GREP, rev, "--", "*.lean"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode not in (0, 1):                  # 1: no line matched
         raise RuntimeError(f"git grep (declared names): {r.stderr.strip()}")
@@ -2185,6 +2185,14 @@ def _reader_self_test(check):
               show(d, "HEAD", "d") is None and show(d, "HEAD", "plain.md") == "one\ntwo\n")
         check("READER: another repository is read from itself", show(e, "HEAD", "plain.md") == "another repository\n"
               and show(d, "HEAD", "plain.md") == "one\ntwo\n")
+        for name, raw in (("Shown.lean", b"theorem shown : True"), ("Marked.lean", b"theorem marked : True"), ("Nul.lean", b"-- \0\ntheorem behind : True")):
+            with open(os.path.join(e, name), "wb") as fh:
+                fh.write(raw + b"\n")
+        with open(os.path.join(e, ".git", "info", "attributes"), "w") as fh:
+            fh.write("Marked.lean -diff\n")
+        git(e, "add", "-A"); git(e, "commit", "-q", "-m", "three declarations")
+        check("READER: a file that git takes for binary still gives its declarations", declared_names(e, "HEAD")
+              == {"shown": {"Shown.lean"}, "marked": {"Marked.lean"}, "behind": {"Nul.lean"}})
         kept = _READER[1].pid
         with open(os.path.join(d, "plain.md"), "wb") as fh:
             fh.write(b"moved\n")
