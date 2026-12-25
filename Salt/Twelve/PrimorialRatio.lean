@@ -37,20 +37,10 @@ open Finset
 
 /-! ## Squarefreeness and prime factors of `primorial` -/
 
-/-- A finite product of (distinct) primes is squarefree. Local copy of the
-`private` `Salt.Maynard.prod_primes_squarefree` (`Tuple.lean`) — reproved
-here since the source lemma is not importable. -/
-private lemma prod_primes_squarefree {s : Finset ℕ} (hs : ∀ p ∈ s, p.Prime) :
-    Squarefree (∏ p ∈ s, p) :=
-  Finset.squarefree_prod_of_pairwise_isCoprime
-    (fun p hp q hq hpq => Nat.coprime_iff_isRelPrime.mp
-      ((Nat.coprime_primes (hs p hp) (hs q hq)).mpr hpq))
-    (fun p hp => (hs p hp).squarefree)
-
 /-- `primorial D` is squarefree. -/
 private lemma primorial_squarefree (D : ℕ) : Squarefree (primorial D) := by
   unfold primorial
-  exact prod_primes_squarefree (fun p hp => (Finset.mem_filter.mp hp).2)
+  exact Salt.Maynard.prod_primes_squarefree (fun p hp => (Finset.mem_filter.mp hp).2)
 
 /-- The prime-factor set of `primorial D` is exactly the primes `≤ D`. -/
 private lemma primorial_primeFactors (D : ℕ) :

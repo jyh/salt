@@ -147,8 +147,8 @@ lemma sum_sTruncW_sq_le (eps : ℚ) (H : ℕ) (h : ℕ → ℝ)
 nonnegative on odd squarefree moduli, with an lcm-double-sum majorant `K`
 (uniform in the range cap), the squared-main-term second moment of the frozen
 `rbound n = if Even n then C₁·(ε²H/log²H)·(∑_{d∣n, sf, odd} h d) else 0` over the
-prime-window sumset is `≤ C·H³/log⁴H` with `C = 2K·C₁²·ε⁶`, for all `H ≥ 2`.
-This is the `hsq` hypothesis of `W3_AE_d_of_sieve` at the GB-0 rbound. -/
+prime-window sumset is `≤ C·H³/log⁴H` for some `C > 0` and `H₀ ≥ 2` (proof: `C = 2K·C₁²·ε⁶`,
+`H₀ = 2`). This is the `hsq` hypothesis of `W3_AE_d_of_sieve` at the GB-0 rbound. -/
 theorem hsq_holds_gen (eps : ℚ) (heps : 0 < eps) (C₁ : ℝ) (hC₁ : 0 < C₁)
     (h : ℕ → ℝ) (hh : ∀ d, Squarefree d → Odd d → 0 ≤ h d) (K : ℝ) (hKpos : 0 < K)
     (hK : ∀ X : ℕ, ∑ d₁ ∈ (Finset.range (X + 1)).filter (fun d => Squarefree d ∧ Odd d),
@@ -194,8 +194,8 @@ theorem hsq_holds_gen (eps : ℚ) (heps : 0 < eps) (C₁ : ℝ) (hC₁ : 0 < C�
 
 /-- **The `hsq` keystone at `h = hFac`** (the landed GB-11/14 weight).  Discharges
 the `hsq` hypothesis of `W3_AE_d_of_sieve` at the original GB-0 frozen `rbound`
-(`if Even n then C₁·(ε²H/log²H)·sTrunc n else 0`), via `hFac_lcm_sum_le`
-(`K = exp(9·ζ(2))`).  `C = 2·exp(9·ζ(2))·C₁²·ε⁶`, `H₀ = 2`. -/
+(`if Even n then C₁·(ε²H/log²H)·sTrunc n else 0`), via `hFac_lcm_sum_le`:
+there are `C > 0`, `H₀ ≥ 2` (the proof takes `C = 2·exp(9·ζ(2))·C₁²·ε⁶`, `H₀ = 2`). -/
 theorem hsq_holds (eps : ℚ) (heps : 0 < eps) (C₁ : ℝ) (hC₁ : 0 < C₁) :
     ∃ C : ℝ, 0 < C ∧ ∃ H₀ : ℕ, 2 ≤ H₀ ∧ ∀ H : ℕ, H₀ ≤ H →
       ∑ n ∈ primeWindow eps H + primeWindow eps H,

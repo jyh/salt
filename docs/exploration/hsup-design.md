@@ -254,8 +254,8 @@ Both REPAIR-THEN-FIRE. THE REPAIRS (adopted):
    A-5 re-priced 750-1250. The verified landing: Agrade on X·L^{3/2} — the
    ledger's own pre-existing kernel-mass residual, nothing new.
 2. **A-7 TIGHTENED to the datum-hoisted form** [B, 120-180]: the MS witnesses
-   are g- AND t₀-FREE absolute expressions (MultShiu:1438/:2232/:1920;
-   ShortIntervalPsi:426) — hoist past (g, t₀) too; REQUIRED because A-9
+   are g- AND t₀-FREE absolute expressions (MultShiu:1439/:2231/:1919;
+   `shortInterval_vonMangoldt_le`) — hoist past (g, t₀) too; REQUIRED because A-9
    instantiates the twist at t₀+t₁(X) (X-dependent centre) — the t₀-bound
    constant would be circular. Without this the row's constants are not
    X-uniform (SHAPE-REF's teeth).
@@ -638,7 +638,7 @@ The cheaper σ-integral bypass REFUSED (the banked (log X)² deficit — GHS
 2.1's (α,β) device is the only repair; halasz_direct_gen has zero consumers).
 
 **W3 DISSOLVES + THE 1_S LAW (STANDING)**: the landed row's datum
-(SupStation:787) carries NO 1_S restriction ⟹ Lemma 5 + the Q-smooth Rankin
+(SupStation:419) carries NO 1_S restriction ⟹ Lemma 5 + the Q-smooth Rankin
 count NOT NEEDED (that stone was an artifact of MR's proof shape); P-ii is
 decorative. **THE LAW: the S-restriction must NEVER enter this row's
 coefficients** — if it returns, U-7 dies outright (the damped datum loses
@@ -656,8 +656,8 @@ theta83/rhoB4 are DEFS (not frozen) — the amended-pin twins land with U7-C.
 **W4 CORRECTED (my ruling's estimate was low 3×): 1100–1400 ln**, the exact
 list: W4-1 rhsFboundC/rhsSigmaGC defs + identities [A,60]; W4-2
 joint_supF_pinC (RHSGrade:253) [B,120]; W4-3 beta_integral_pin_constC
-(GradeConst:969, cites sigma_cutoff_pretentious_gen at c) [B/C,250]; W4-4
-rhs_grade_at_scale in WINDOW-FLOOR form (GradeConst:1033 + SupClose:264;
+(GradeConst:863, cites sigma_cutoff_pretentious_gen at c) [B/C,250]; W4-4
+rhs_grade_at_scale in WINDOW-FLOOR form (GradeConst:927 + SupClose:264;
 hMwin replaces hmin/hgate) [C,300]; W4-5 JointIntegrableAtC + the JointPlumb
 clone (30 sites; σ^{2c−1} integrable at c > 0) [B,250–350]; W4-6
 center_halasz_supply B-ABSTRACT (CenterSupply:266; the exponent opaque —
@@ -882,7 +882,7 @@ exists, nowhere near enough. q sharpens 1/2 → 3/4 FREE from data CASE B
 already has (the pocket's real cap α = 1/32 was converted to the crude 1/8
 — √(2P)·√(P/32) = P/4; the threshold exp(exp 165) ≪ the collision tower).
 **THE THREE STONES**: R1 [B/C, 200–350] the localized dichotomy
-(CofactorSupply:296–355, CofactorBall:544–617, one binder USetPrice:602;
+(CofactorSupply:296–355, CofactorBall:544–617, one binder USetPrice:615;
 Rmax → Tstar(M, log M)); R3 [B, 250–450] the 3/4-budget twin
 (budget_le_quarter at α = 1/32 + ballErr34/transfer_at_scale_34/farErr34 +
 the exp(exp 165) threshold; new stones only, BallSup:120/144/165/259/316 +

@@ -72,13 +72,6 @@ open scoped BigOperators
 
 /-! ## §0 — shared numeric helpers -/
 
-/-- `exp e ≤ x^c` whenever `e ≤ c·log x` (`x > 0`).  (Local copy; the GlueFinal one is
-`private`.) -/
-private theorem row_exp_le_rpow {x c e : ℝ} (hx : 0 < x) (h : e ≤ c * Real.log x) :
-    Real.exp e ≤ x ^ c := by
-  rw [Real.rpow_def_of_pos hx]
-  exact Real.exp_le_exp.mpr (h.trans_eq (mul_comm c (Real.log x)))
-
 /-- **The tower facts.**  From `exp(10⁹) ≤ x`: `0 < x`, `2 ≤ x`, `1 ≤ log x`, `10⁹ ≤ log x`. -/
 private theorem row_tower {x : ℕ} (hx : Real.exp (10 ^ 9) ≤ (x : ℝ)) :
     (0 : ℝ) < (x : ℝ) ∧ 2 ≤ x ∧ (1 : ℝ) ≤ Real.log x ∧ (10 ^ 9 : ℝ) ≤ Real.log x := by

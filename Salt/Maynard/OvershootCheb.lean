@@ -45,19 +45,6 @@ theorem A1_2_le_Tsq (k R : ℕ) (T : ℝ) (hk : 1 ≤ k) (hR : 2 ≤ R) (_hT : 0
 
 /-! ## Two-coordinate factorizations feeding the second-moment identity -/
 
-/-- On `hmBox`, the off-`m` weight `hmW` equals the full `univ`-product (the
-`m`-fiber `= {1}` contributes `1`).  (Local copy; the `HMainClose` version is
-`private`.) -/
-private lemma hmW_full (k R : ℕ) (m : Fin k) (T : ℝ) {u : Fin k → ℕ}
-    (hu : u ∈ hmBox k R m T) :
-    hmW k R m T u = ∏ j, (fWt k R (u j)) ^ 2 / (Nat.totient (u j) : ℝ) := by
-  have hg1 : (fWt k R 1) ^ 2 / (Nat.totient 1 : ℝ) = 1 := by rw [fWt_one]; simp
-  simp only [hmBox, Fintype.mem_piFinset] at hu
-  have hum : u m = 1 := by have h := hu m; rwa [if_pos rfl, Finset.mem_singleton] at h
-  rw [hmW, ← Finset.mul_prod_erase Finset.univ
-        (fun j => (fWt k R (u j)) ^ 2 / (Nat.totient (u j) : ℝ)) (Finset.mem_univ m),
-      hum, hg1, one_mul]
-
 /-- **Diagonal factorization.**  For `i ≠ m`, weighting the box mass by `uVal(uᵢ)²`
 factors as `A₁⁽²⁾·A₁^{k-2}` (the special coordinate carries `A₁⁽²⁾ = ∑ fWt²·u²/φ`,
 the `m`-fiber contributes `1`, the other `k−2` carry `A₁`). -/
@@ -72,7 +59,7 @@ private lemma hmBox_uSq_diag (k R : ℕ) (m : Fin k) (T : ℝ) (i : Fin k) (hi :
                   uVal k R (u j) ^ 2 * ((fWt k R (u j)) ^ 2 / (Nat.totient (u j) : ℝ))
                 else (fWt k R (u j)) ^ 2 / (Nat.totient (u j) : ℝ)) := by
     intro u hu
-    rw [hmW_full k R m T hu,
+    rw [hmW_prod_univ k R m T hu,
         ← Finset.mul_prod_erase Finset.univ
           (fun j => (fWt k R (u j)) ^ 2 / (Nat.totient (u j) : ℝ)) (Finset.mem_univ i),
         ← Finset.mul_prod_erase Finset.univ
@@ -156,7 +143,7 @@ private lemma hmBox_u_cross (k R : ℕ) (m : Fin k) (T : ℝ)
         · subst h2; rw [if_pos rfl, if_pos rfl]
         · rw [if_neg h2, if_neg h2, one_mul]
     rw [Finset.prod_congr rfl (fun j _ => hsplit j), Finset.prod_mul_distrib,
-        hmW_full k R m T hu]
+        hmW_prod_univ k R m T hu]
     have hindic : (∏ j, (if j = i₀ then uVal k R (u i₀)
                           else if j = j₀ then uVal k R (u j₀) else (1 : ℝ)))
         = uVal k R (u i₀) * uVal k R (u j₀) := by

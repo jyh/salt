@@ -217,18 +217,6 @@ theorem blockfree_sum_le :
 
 /-! ## §3 — the `p²` row: the window transplant of `SmallStones.ramP2mass_le` -/
 
-/-- Squares below the square of the sum, for non-negative terms (`SmallStones`' private
-helper, re-derived: the corpus copy is not exported). -/
-private lemma sum_sq_le_sq_sum' {ι : Type*} {s : Finset ι} {f : ι → ℝ}
-    (hf : ∀ i ∈ s, 0 ≤ f i) : ∑ i ∈ s, f i ^ 2 ≤ (∑ i ∈ s, f i) ^ 2 := by
-  have hS : ∀ i ∈ s, f i ^ 2 ≤ f i * ∑ j ∈ s, f j := by
-    intro i hi
-    rw [sq]
-    exact mul_le_mul_of_nonneg_left (Finset.single_le_sum hf hi) (hf i hi)
-  calc ∑ i ∈ s, f i ^ 2 ≤ ∑ i ∈ s, f i * ∑ j ∈ s, f j := Finset.sum_le_sum hS
-    _ = (∑ i ∈ s, f i) * ∑ j ∈ s, f j := by rw [← Finset.sum_mul]
-    _ = (∑ i ∈ s, f i) ^ 2 := (sq _).symm
-
 /-- **The windowed `p²` term weight**: `2/(pm)` on the window `[X_d, 2X_d]`, `0` off it.
 The `RamareWindows.ramP2dom` domain carries no window (unlike `RamareMR.ramHonMR`), so the
 window arrives from the coefficient support through this indicator. -/
@@ -270,7 +258,7 @@ lemma ramP2_term_norm_le_win {P Q Xd : ℕ} {a b c : ℕ → ℂ}
 /-- **The windowed cofactor count.**  Cofactors `m` with `p ∣ m`, `m ≥ 1` and `pm ≤ 2X_d`
 inject into `[1, 2X_d/p²]` via `m ↦ m/p` (`SmallStones.card_ramP2_cofactors_le`'s page, stated
 for an arbitrary carrier so the `ramP2dom` fiber can be fed in directly). -/
-private lemma card_dvd_window_le {p Xd : ℕ} (hp : 0 < p) (S : Finset ℕ)
+lemma card_dvd_window_le {p Xd : ℕ} (hp : 0 < p) (S : Finset ℕ)
     (hS : ∀ m ∈ S, p ∣ m ∧ 1 ≤ m ∧ p * m ≤ 2 * Xd) :
     (S.card : ℝ) ≤ 2 * (Xd : ℝ) / (p : ℝ) ^ 2 := by
   classical
@@ -431,7 +419,7 @@ theorem ramP2mass_win_le (N P Q Xd : ℕ) (hXd : 1 ≤ Xd) (hP : 1 ≤ P) (a b c
       = ∑ n ∈ Finset.Icc 1 N, (‖ramP2coeff N P Q a b c n‖ / (n : ℝ)) ^ 2 :=
         Finset.sum_congr rfl (fun n _ => (div_pow _ _ _).symm)
     _ ≤ (∑ n ∈ Finset.Icc 1 N, ‖ramP2coeff N P Q a b c n‖ / (n : ℝ)) ^ 2 :=
-        sum_sq_le_sq_sum' (fun n _ => by positivity)
+        sum_sq_le_sq_sum (fun n _ => by positivity)
     _ ≤ (∑ σ ∈ ramP2dom N P Q, winTerm Xd σ.1 σ.2) ^ 2 :=
         pow_le_pow_left₀ (Finset.sum_nonneg (fun n _ => by positivity)) hsum 2
     _ ≤ (8 / (P : ℝ)) ^ 2 :=

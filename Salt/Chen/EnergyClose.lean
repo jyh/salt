@@ -60,7 +60,7 @@ for a single small conductor.  It is satisfiable only for the actual consumer's
 `β = blockPrimeInd N`, whose small-conductor twists have Siegel–Walfisz cancellation — so
 the discharge is honestly gated on the named `hβSW` (exactly `hβSW_of_prime_indicator`).
 
-## FLAG (Iron Rule 1 / STOP-AND-FLAG) — the one remaining core: `hErrSum`
+## FLAG (Iron Rule 1) — the one core left here: `hErrSum` (cutoff form: see the last line)
 
 `hErrSum` (keystone-2 core 2) is **not** discharged here.  The α-side error's crude `L¹`
 bound `‖A_d−A⋆‖ ≤ #{m≤X:(m,d)>1}` makes the naive `d`-sum
@@ -70,8 +70,8 @@ The honest fix is the BDH Möbius `e`-fold
 `X/e` energies, re-run through the `hMainEnergy` machinery, geometric in `e`) — the
 remaining analytic core, recorded in `docs/blueprints/flags.md` (node C3c″).  Its entry
 point (the difference identity) is landed above.  Consequently `general_BV_final`
-(= `general_BV_closed` + `bilinear_hLargeDisc` with both cores) does **not** close: core 1
-(`hMainEnergy_discharge`) is done, core 2 (`hErrSum`) remains.
+(= `general_BV_closed` + `bilinear_hLargeDisc` with both cores) does **not** close: core 2
+(`hErrSum`) remains. The cutoff form, `general_BV_cutoff_unconditional`, needs neither core.
 
 Only `[propext, Classical.choice, Quot.sound]` are used.
 -/
@@ -214,7 +214,7 @@ theorem block_energy_le' {X Y a b : ℕ} (ha : 1 ≤ a) (hb : 2 ≤ b) (hY : 0 <
 per-block engine `block_energy_le'` via the dyadic fibration `f ↦ ⌊log₂ f⌋` (fibers
 land in `Icc k0 K`, each fiber sits in the block `[2^k, 2^{k+1}]`).  This is the
 `f > D0` regime reduced to a real geometric sum with **no** further character theory;
-its evaluation to `XY/(log XY)^A` is the remaining analytic core (see the FLAG). -/
+its evaluation to `XY/(log XY)^A` is `hMainEnergy_discharge`, below. -/
 theorem dyadic_large_reduction {X Y D0 D k0 K : ℕ} (hD0 : D0 = 2 ^ k0)
     (hK : K = Nat.log 2 D) (hY : 0 < Y) (α β : ℕ → ℂ)
     (hα : ∀ m, ‖α m‖ ≤ 1) (hβ : ∀ n, ‖β n‖ ≤ 1) :
@@ -377,21 +377,6 @@ theorem geom_shell_sum_le {X Y k0 K : ℕ} (hY : 0 < Y) :
 
 /-! ## 3. The small-conductor SW consumption -/
 
-/-- The crude twisted-sum bound `‖A(χ)‖ ≤ X` (inlined port of `bilinTwist_norm_le`). -/
-private lemma bilinTwist_norm_le' {d : ℕ} (α : ℕ → ℂ) (X : ℕ) (χ : DirichletCharacter ℂ d)
-    (hα : ∀ m, ‖α m‖ ≤ 1) : ‖bilinTwist α X d χ‖ ≤ (X : ℝ) := by
-  unfold bilinTwist
-  refine (norm_sum_le _ _).trans ?_
-  calc ∑ m ∈ Finset.Icc 1 X, ‖α m * χ (m : ZMod d)‖
-      ≤ ∑ _m ∈ Finset.Icc 1 X, (1 : ℝ) := by
-        refine Finset.sum_le_sum (fun m _ => ?_)
-        rw [norm_mul]
-        calc ‖α m‖ * ‖χ (m : ZMod d)‖ ≤ 1 * 1 :=
-              mul_le_mul (hα m) (DirichletCharacter.norm_le_one χ _) (norm_nonneg _) (by norm_num)
-          _ = 1 := by norm_num
-    _ = (X : ℝ) := by
-        rw [Finset.sum_const, Nat.card_Icc, Nat.add_sub_cancel, nsmul_eq_mul, mul_one]
-
 open Classical in
 /-- **The small-conductor SW consumption (mirrors `Salt.Chen.small_perd`).**  For
 conductors `f ≤ D0 = (log XY)^{C0}`, the SW-regularity of `β` (`hβSW`, in the exact
@@ -436,7 +421,7 @@ theorem smallConductor_energy_le {X Y D0 : ℕ} {A C0 Kβ : ℝ} (α β : ℕ �
         rw [DirichletCharacter.isPrimitive_def] at hψprim
         rw [h, DirichletCharacter.conductor_one] at hψprim
         omega
-      have hA : ‖bilinTwist α X f ψ‖ ≤ (X : ℝ) := bilinTwist_norm_le' α X ψ hα
+      have hA : ‖bilinTwist α X f ψ‖ ≤ (X : ℝ) := bilinTwist_norm_le α X ψ hα
       have hB : ‖bilinTwist β Y f ψ‖ ≤ V := hβSW f hf2 hf.2 ψ hψ1
       exact mul_le_mul hA hB (norm_nonneg _) (by positivity)
     have hcard : ((Finset.univ.filter (fun ψ : DirichletCharacter ℂ f => ψ.IsPrimitive)).card : ℝ)

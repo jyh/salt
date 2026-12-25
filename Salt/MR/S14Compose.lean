@@ -23,7 +23,7 @@ frontier, plus the target statement (§5) written down and named.
 ## ⟦THE COMPOSE LEDGER⟧ — the instantiation table as designed, and its fate
 
 The maestro's table (dispatch of 2026-07-30) instantiated the twin
-(`S12FuseCompose.lean:508`) as follows; the right column is the state at the STOP.
+(`S12FuseCompose.lean:483`) as follows; the right column is the state at the STOP.
 
 | slot | choice | source | fate |
 |---|---|---|---|
@@ -154,7 +154,7 @@ theorem s14_loglogX_ge_of_socket {R : ChowlaRegime} {M H L q j A s : ℕ}
 `GRowsZeroGate'''.p2` at the decay pool is `138240·(1/𝒫₁ + 1/𝒫₂) ≤ ¼·(log X_d)^{−θ₂₉₃}`.
 Dropping the (positive) `𝒫₂` summand and taking logs turns it into ONE linear inequality —
 an UPPER cap on `loglog X_d`, with the pool's exponent as the coefficient and `log 𝒫₁ =
-Adoor M · log 2` (`S13BandBase.s13_band_log_calP_one`) on the right.  No constant of the
+Adoor M · log 2` (`S11Hoist.s11_log_calP_door_one`) on the right.  No constant of the
 compose survives the step: `Cp` never enters `p2`. -/
 
 /-- **⟦THE `p²` CAP, IN LOGS⟧** (`s14_p2_in_logs`) —
@@ -192,7 +192,7 @@ theorem s14_p2_in_logs {M Xd : ℕ} {Cp : ℝ} (hX1 : (1 : ℝ) < Real.log ((Xd 
       ≤ ((calP (Adoor M) (3072 * M) 1 : ℕ) : ℝ) := by linarith
   have hlog := Real.log_le_log (by positivity) hkey
   rw [Real.log_mul (by norm_num) (Real.exp_pos _).ne', Real.log_exp,
-    s13_band_log_calP_one M] at hlog
+    s11_log_calP_door_one M] at hlog
   linarith
 
 /-! ## §3 — ⟦THE KILL⟧
@@ -221,7 +221,7 @@ theorem s14_exp50_ge : (10 : ℝ) ^ 21 ≤ Real.exp 50 := by
 `loglogFloor50` floor, `GRowsZeroGate''' M X_d Cp (decayPool X_d)` is FALSE at every socket
 base, for every `M` and every `Cp`.
 
-This is the compose road's ⟦B1'-3⟧ binder (`S12FuseCompose.lean:538`), refuted.  Nothing
+This is the compose road's ⟦B1'-3⟧ binder (`S12FuseCompose.lean:513`), refuted.  Nothing
 opaque enters: the `p²` slot carries only numerals and `𝒫₁`. -/
 theorem s14_gRows_kill {R : ChowlaRegime} {M H L q j A s : ℕ} {Cp : ℝ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hb : SocketBase R M H L q j A s)
@@ -441,7 +441,7 @@ theorem logChowla2_witnessed_scale_of_fired
 
 /-! ## §GK — the G-lever twin -/
 
-/-- `s14_p2_in_logs (:166)` at the lever. `𝒫₁` is LEVEL 1, so the numeral does not move. -/
+/-- `s14_p2_in_logs (:162)` at the lever. `𝒫₁` is LEVEL 1, so the numeral does not move. -/
 theorem s14_p2_in_logs_gk (K : ℕ) {M Xd : ℕ} {Cp : ℝ} (hX1 : (1 : ℝ) < Real.log ((Xd : ℕ) : ℝ))
     (hg : GRowsZeroGate'''_gk K M Xd Cp (decayPool Xd)) :
     Real.log 552960 + theta293 * Real.log (Real.log ((Xd : ℕ) : ℝ))
@@ -491,7 +491,7 @@ The `p²` cap, read twice against the same socket base, contradicts itself.
 `6.872·10^{11} < 10^{12}`.  The margin is deliberately coarse: the true figures are
 `Adoor M ≥ 1.27·10^{19}` against `Adoor M ≤ 6.87·10^{11}`, seven orders. -/
 
-/-- `s14_gRows_kill (:230)` at the lever. -/
+/-- `s14_gRows_kill (:226)` at the lever. -/
 theorem s14_gRows_kill_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s : ℕ} {Cp : ℝ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hb : SocketBase R M H L q j A s)
     (hg : GRowsZeroGate'''_gk K M (A + s) Cp (decayPool (A + s))) : False := by
@@ -534,7 +534,7 @@ theorem s14_gRows_kill_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s : ℕ} {Cp
   norm_num at hAbig
   linarith
 
-/-- `s14_socket_empty_of_gRows (:288)` at the lever. -/
+/-- `s14_socket_empty_of_gRows (:274)` at the lever. -/
 theorem s14_socket_empty_of_gRows_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {Cp : ℝ}
     (hfl : loglogFloor50 ≤ R.Hlo)
     (hg : ∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
@@ -549,7 +549,7 @@ holds, at the compose's own `(R, M)`.  §4 does, under the ONE side condition
 `2^{doorRowFloor M} ≤ R.Hhi` — and then shows that condition is FORCED by the very gate that
 supplies the twin's ⟦A5⟧ slot, so the vacuity escape of §3's dichotomy is closed. -/
 
-/-- `s14_compose_stops_of_MSelect' (:393)` at the lever. -/
+/-- `s14_compose_stops_of_MSelect' (:379)` at the lever. -/
 theorem s14_compose_stops_of_MSelect'_gk (K : ℕ) {Cg δ₀ Λ ρ : ℝ} {R : ChowlaRegime} {M : ℕ} {Cp : ℝ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1)
     (hS : MSelect'_gk K Cg δ₀ Λ ρ R M)
@@ -561,7 +561,7 @@ theorem s14_compose_stops_of_MSelect'_gk (K : ℕ) {Cg δ₀ Λ ρ : ℝ} {R : C
   exact s14_socket_empty_of_gRows_gk K hfl hg _ _ _ _ _ _
     (s14_socketBase_witness (le_trans hwin R.hHlohi))
 
-/-- `s14_rawcap_forces_empty_window (:412)` at the lever. -/
+/-- `s14_rawcap_forces_empty_window (:398)` at the lever. -/
 theorem s14_rawcap_forces_empty_window_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {Cp : ℝ}
     (hfl : loglogFloor50 ≤ R.Hlo)
     (hg : ∀ H L q j A s : ℕ, SocketBase R M H L q j A s →

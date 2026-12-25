@@ -269,7 +269,7 @@ theorem abs_prod_one_sub_le {ι : Type*} (s : Finset ι) (x : ι → ℝ)
 
 /-- Per-coordinate factorization: for squarefree `r` with every prime factor
 `≥ 3`, `g(r)·r/φ(r)² = ∏_{p∣r}(1 − (p−1)⁻²)`. -/
-private theorem g_factor_prod {r : ℕ} (hr : Squarefree r)
+theorem g_factor_prod {r : ℕ} (hr : Squarefree r)
     (hodd : ∀ p ∈ r.primeFactors, 3 ≤ p) :
     (gMult r : ℝ) * (r : ℝ) / (Nat.totient r : ℝ) ^ 2
       = ∏ p ∈ r.primeFactors, (1 - (((p : ℝ) - 1)⁻¹) ^ 2) := by
@@ -610,7 +610,7 @@ theorem abs_mainSum_le (k R : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ)
 /-! ## D5 — the multi-index tail (Maynard's 5.31), discharging `htail`
 
 The per-coordinate reciprocal-`φ²` sums, the coordinate factorization, and the
-assembly into the `O(log R / D₀)` tail bound.  All constants are `R`-free. -/
+assembly into the `O(log R / D₀)` tail bound.  In the proofs the constants are `R`-free. -/
 
 /-- The per-coordinate index set for the `j`-deviating tail: squarefree `x < R`
 with all prime factors `> D₀ k`, divisible by `r i`, and (only for the deviating
@@ -751,7 +751,7 @@ private theorem phiSq_dvd_bound (k R : ℕ) (hk : 1 ≤ k) (hD : 12 * k ^ 2 ≤ 
 /-- **The coordinate factorization (Step 3).** The divisor-guarded, `j`-deviating
 tail sum over the coupled index set factorizes across coordinates: it is
 dominated by the product of per-coordinate sums over `tailCoordSet`. -/
-private theorem tail_factor_le (k R : ℕ) (j : Fin k) (r : Fin k → ℕ)
+theorem tail_factor_le (k R : ℕ) (j : Fin k) (r : Fin k → ℕ)
     (H : Fin k → ℕ → ℝ) (hH : ∀ i x, 0 ≤ H i x) :
     ∑ a ∈ (kSieveIndex k R (W k)).filter (fun a => (∀ i, r i ∣ a i) ∧ a j ≠ r j),
         ∏ i, H i (a i)
@@ -775,7 +775,7 @@ private theorem tail_factor_le (k R : ℕ) (j : Fin k) (r : Fin k → ℕ)
     exact Finset.prod_nonneg (fun i _ => hH i (a i))
 
 /-- **Maynard's (5.31) multi-index tail bound.** The `∃ i ≠ m, aᵢ ≠ rᵢ` part of
-the contraction is `O(log R / D₀)` with an `R`-free constant `Ctail`.  Signs are
+the contraction is `≤ Ctail·log R / D₀`; the proof's `Ctail` is `R`-free.  Signs are
 stripped (`|y|,|μ| ≤ 1`), the sdiff is covered by the union over which coordinate
 deviates, each `j`-term factorizes across coordinates (`tail_factor_le`), the
 `m`-coordinate gives a `log R` (Rankin), the deviating coordinate `j` gives the
@@ -1095,7 +1095,7 @@ multi-index tail (the `∃ i≠m, aᵢ≠rᵢ` sub-sum) via `htail_bound`
 `m`-coordinate sum `∑_{aₘ<R} y_{r;m→aₘ}/φ(aₘ)` up to an `O(log R / D₀)` error.
 Everything is discharged from `stepB_identity` (exact algebra) + `gProd_bound`
 (Step C, `inv_sq_tele`) + `abs_mainSum_le` (`rankin_bound`) + `htail_bound`
-(Maynard 5.31 multi-index tail). The error constant is `R`-free. -/
+(Maynard 5.31 multi-index tail). The proof's constant is `R`-free; `lemma53_tight` states one. -/
 theorem lemma53 (k R : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ)
     (hy1 : ∀ s, |y s| ≤ 1) (hysupp : ∀ s, s ∉ kSieveIndex k R (W k) → y s = 0)
     (r : Fin k → ℕ) (hrm : r m = 1) (hR : 2 ≤ R) (hrsupp : r ∈ kSieveIndex k R (W k))

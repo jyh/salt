@@ -30,7 +30,8 @@ THE BASELINE  .prose-lean-baseline, one accepted-debt claim per line: claim-sha1
   shrinks the file and cannot be un-shrunk.
 
 THE LEDGERS  .prose-lean-ledgers, one path prefix per line: working logs that are public in the repo.
-  Their claim sentences are COUNTED beside the verdict and NOT gated. Lean docstrings are the same tier.
+  Their claim sentences are COUNTED beside the verdict and NOT gated. Lean docstring claim sentences are
+  GATED (since lexicon epoch 3, below), as a carrier's are.
 
 REFUSALS (each printed with its class):
   UNREAD           a claim sentence with no record and no baseline line
@@ -55,7 +56,7 @@ DECLARED LIMITS (printed beside every verdict):
   * it checks that a statement is NAMED and UNCHANGED since the read, never that it is the RIGHT one;
   * the shape lexicon is fixed and was read off the census it is calibrated on; a claim in other words
     is not seen; a sentence the splitter cuts differently hashes differently;
-  * ledgers and Lean docstrings are counted, not gated;
+  * ledgers are counted, not gated (Lean docstrings are gated since epoch 3);
   * "a machine-checked result" is not decidable from prose; carrier + shape is a proxy;
   * a TeX sentence's own \\src{...} tag and a glued alltt listing are NOT matched for claim words (they cite;
     the hash still includes them), but a \\section, \\paragraph or \\item glued to a sentence IS: its words count
@@ -66,12 +67,13 @@ OVER-COVER (counted beside the verdict, never a finding): a record or baseline l
   that stops claiming (an edit, or a detection change such as the \\src strip) is over-cover, not "the prose moved".
 
 Exit: 0 clean, 1 findings, 2 usage or a broken file.
-Usage: check_prose_lean.py [--root DIR] [--verbose] [--list-claims] [--self-test]
+Usage: python3 scripts/check_prose_lean.py [--root DIR] [--base REF] [--verbose] [--list-claims] [--self-test]
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import os
 import re
 import shutil
@@ -129,6 +131,18 @@ def sha12(s):
 
 def flat(s):
     return " ".join(s.split())
+
+
+def line_of(text, sentence):
+    """The line of `text` on which `sentence` (flattened, as the splitters hand it over) starts, or 0 when its words do not stand there
+    one after the other: the splitters drop markup, and a line that is a guess would send the reader to the wrong place."""
+    want = sentence.split()[:8]
+    words = [(w, i) for i, ln in enumerate(text.split("\n"), 1) for w in ln.split()]
+    for k in range(len(words) - len(want) + 1) if want else ():
+        if all(words[k + d][0].endswith(w) if d == 0 else words[k + d][0].startswith(w) if d == len(want) - 1 else words[k + d][0] == w
+               for d, w in enumerate(want)):
+            return words[k][1]
+    return 0
 
 
 def is_headline(rel, epoch=None):
@@ -406,7 +420,7 @@ _IDENT = re.compile(r"[^\W\d][\w'.]*")
 
 
 def _git(root, *args):
-    r = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+    r = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
     return r.stdout if r.returncode == 0 else None
 
 
@@ -493,7 +507,7 @@ def drift_report(root, limit=20):
     introduced the record's current line differs from the hash now."""
     if (_git(root, "rev-parse", "--is-shallow-repository") or "").strip() == "true":
         return ["  DRIFT REPORT (not a gate): UNMEASURED: a shallow clone holds no minting history (CI needs fetch-depth: 0)"]
-    log = _git(root, "log", "--reverse", "--format=commit %H", "-p", "--unified=0", "--", READS_FILE)
+    log = _git(root, "log", "--reverse", "--format=commit %H", "-p", "--text", "--no-ext-diff", "--no-textconv", "--unified=0", "--", READS_FILE)
     if not log:
         return ["  DRIFT REPORT (not a gate): UNMEASURED: no git history for " + READS_FILE + " here"]
     mint, cur = {}, None
@@ -533,10 +547,10 @@ def drift_report(root, limit=20):
     # one batched object lookup for every (mint commit, file) the pairs need, and one for the files as they are now
     keys = sorted({(c, rel) for _, _, c, rel, _ in todo})
     r = subprocess.run(["git", "-C", root, "cat-file", "--batch-check=%(objectname)"], input="".join(f"{c}:{rel}\n" for c, rel in keys),
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
     then = dict(zip(keys, (ln.split()[0] if ln and not ln.endswith("missing") else "" for ln in r.stdout.split("\n"))))
     rels = sorted({rel for _, _, _, rel, _ in todo})
-    r = subprocess.run(["git", "-C", root, "hash-object", "--", *rels], capture_output=True, text=True) if rels else None
+    r = subprocess.run(["git", "-C", root, "hash-object", "--", *rels], capture_output=True, text=True, encoding="utf-8", errors="replace") if rels else None
     now = dict(zip(rels, r.stdout.split())) if r and r.returncode == 0 else {}
     rows, cache, absent, same = [], {}, 0, 0
     for rid, decl, c, rel, nm in todo:
@@ -895,11 +909,14 @@ def base_module(root, base):
 def base_claim_shas(bm, root, base, path, text):
     """-> the claim hashes the BASE gate sees in this one file: the base module's own scan() over a one-file repo (so a base that
     gates docstrings, or not, decides for itself), with the base's ledger prefixes."""
+    led = git_show(root, base, LEDGERS_FILE)
+    # `d` is a repository of its own: with a caller's GIT_DIR or GIT_INDEX_FILE left in the environment, `init`, `add` and the base's scan()
+    #   below act on the CALLER's (self-test W12). The caller's variables are put back; every other git call here still honours them.
+    caller = {k: os.environ.pop(k) for k in list(os.environ) if k.startswith("GIT_")}
     d = tempfile.mkdtemp(prefix="prose-lean-bview-")
     try:
         subprocess.run(["git", "-C", d, "init", "-q"], check=True, capture_output=True)
         files = {path: text}
-        led = git_show(root, base, LEDGERS_FILE)
         if led is not None:
             files[LEDGERS_FILE] = led
         for rel, txt in files.items():
@@ -913,6 +930,7 @@ def base_claim_shas(bm, root, base, path, text):
         except (Exception, SystemExit):
             return None                          # AEG G3: a crash in the BASE's scan() leaves the row UNLICENSED; it never crashes this checker
     finally:
+        os.environ.update(caller)
         shutil.rmtree(d, ignore_errors=True)
 
 
@@ -1083,7 +1101,8 @@ def scan(root):
         if (path, csha) in read_keys or (path, csha) in base_keys:
             continue
         why = "+".join(shapes + words) or "claim"
-        findings.append((path, 0, "UNREAD", f"[{csha}] ({why}) no record names its Lean statement and a non-author reader: {sn[:150]}"))
+        findings.append((path, line_of(aan.read(repo.root, path), sn), "UNREAD",
+                         f"prose claim ({why}) has no review record in {READS_FILE} [{csha}]: {sn[:150]}"))
     return findings, claims, stats, ledgers
 
 
@@ -1216,12 +1235,26 @@ def limits(stats, ledgers):
     ]
 
 
+def tree_root(given, who):
+    """The tree to read: `given`, or the top of the work tree that we stand in; None is a refusal. Started inside a folder without --root
+    this gate read that folder only and said OK (math-gemini, 2026-12-24)."""
+    if given is not None:
+        return given
+    r = subprocess.run(["git", "rev-parse", "--show-prefix"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    folder = r.stdout.strip()
+    if r.returncode or folder:
+        print(f"{who}: FAIL: " + (f"started inside {folder}, it would read that folder only" if folder else "this is no git work tree")
+              + ". Start it at the top of the tree, or give --root.")
+        return None
+    return "."
+
+
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="a prose claim about a machine-checked result names its Lean statement")
-    ap.add_argument("--root", default=".")
+    ap.add_argument("--root", default=None, help="the tree to read (the work tree that we stand at the top of)")
     ap.add_argument("--verbose", action="store_true")
     ap.add_argument("--base", help="git ref of the pull request's base: refuse an added baseline line or ledger prefix")
     ap.add_argument("--list-claims", action="store_true", help="print every claim sentence with its sha (to build the baseline)")
@@ -1229,16 +1262,25 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return self_test()
-    findings, claims, stats, ledgers = scan(a.root)
+    root = tree_root(a.root, "check_prose_lean")
+    if root is None:
+        return 2
+    findings, claims, stats, ledgers = scan(root)
     if a.base:
-        findings += ratchet(a.root, a.base)
+        findings += ratchet(root, a.base)
     if a.list_claims:
         for (path, csha), (sn, shapes, words) in sorted(claims.items()):
             tier = stats["tiers"].get((path, csha), "prose")
             print(f"{csha}\t{path}\t{tier}:{'+'.join(shapes + words)}\t{sn[:200]}")
         return 0
-    for rel, line, cls, msg in findings:
-        print(f"{rel}:{line}: {cls}: {msg}")
+    if findings:
+        rel0, line0, cls0, msg0 = findings[0]
+        print(f"{rel0}:{line0}: {cls0}: {msg0}")
+        if any(f[2] == "UNREAD" for f in findings):
+            print(f"Next step: reword each UNREAD sentence, or have a non-author check it against the Lean declaration and add a row "
+                  f"to `{READS_FILE}` (`python3 scripts/check_prose_lean.py --list-claims` prints the ids).")
+        for rel, line, cls, msg in findings[1:]:
+            print(f"{rel}:{line}: {cls}: {msg}")
     oc = stats.get("over_cover", [])
     print(f"check_prose_lean: {'FAIL' if findings else 'OK'} ({len(findings)} finding(s)); OVER-COVER {len(oc)} "
           f"({sum(1 for o in oc if o[0] == 'record')} record(s), {sum(1 for o in oc if o[0] == 'baseline')} baseline line(s) over a sentence that "
@@ -1247,7 +1289,7 @@ def main(argv=None):
         for kind, path, csha in oc:
             print(f"  OVER-COVER {kind} {path} {csha}")
     try:
-        print("\n".join(drift_report(a.root)))
+        print("\n".join(drift_report(root)))
     except Exception as e:                                     # never a gate: a crash in the report is printed, not fatal
         print(f"  DRIFT REPORT (not a gate): ERROR {type(e).__name__}: {e}; the verdict above stands")
     print("\n".join(limits(stats, ledgers)))
@@ -1867,33 +1909,33 @@ def _self_test(scratch):
             f[f"scripts/{THIRD}.py"] = f"NOUNS_ON = {base_on}\n"
         return f
 
+    own_dir, beside = os.path.dirname(os.path.abspath(__file__)), []     # beside: did a run leave a file next to this checker?
+
     def with_head_third(fn, route):
         """Run fn() with THIS process holding a HEAD copy of THIRD that says NOUNS_ON = False, by `route`: 'path' (a directory on
         sys.path, as the head's own scripts/ is) or 'modules' (already imported). Restores both afterwards."""
         hd = tempfile.mkdtemp(prefix="prose-lean-headthird-")
-        saved_path, had = list(sys.path), sys.modules.pop(THIRD, None)
+        saved_file, saved_path, had = __file__, list(sys.path), sys.modules.pop(THIRD, None)
         try:
-            if route == "here":
-                hd2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), THIRD + ".py")
-                with open(hd2, "w", encoding="utf-8", newline="") as fh:
-                    fh.write("NOUNS_ON = False\n")
-            elif route == "path":
+            if route in ("path", "here"):
                 with open(os.path.join(hd, THIRD + ".py"), "w", encoding="utf-8", newline="") as fh:
                     fh.write("NOUNS_ON = False\n")
                 sys.path.insert(0, hd)
+                if route == "here":                       # this checker's own directory, as far as it can tell: a scratch one, never the tree's
+                    globals()["__file__"] = os.path.join(hd, "check_prose_lean.py")
             else:
                 m = types.ModuleType(THIRD)
                 m.NOUNS_ON = False
                 sys.modules[THIRD] = m
+            beside.append(os.path.exists(os.path.join(own_dir, THIRD + ".py")))
             return fn()
         finally:
             sys.path[:] = saved_path
             sys.modules.pop(THIRD, None)
             if had is not None:
                 sys.modules[THIRD] = had
+            globals()["__file__"] = saved_file
             shutil.rmtree(hd, ignore_errors=True)
-            if route == "here":
-                os.remove(os.path.join(os.path.dirname(os.path.abspath(__file__)), THIRD + ".py"))
 
     for name, kw, route, want in (
             ("G2-control the base's own THIRD says nouns OFF: the row is licensed (the base loaded and was asked)", {"base_on": False}, "path", []),
@@ -1907,6 +1949,10 @@ def _self_test(scratch):
         got = with_head_third(lambda: ratchet_case({**rbase, **third_base(**kw)}, {BASELINE_FILE: wl}), route)
         if got != want:
             fails.append(f"{name}: wanted {want}, got {got}")
+    # two self-tests in one checkout ran into each other's file here, and one of them went red for nothing (math-gemini and gemini, 2026-12-24)
+    arms += 1
+    if len(beside) != 7 or any(beside):
+        fails.append(f"G2-tree no arm may write beside this checker, in the tree: {beside}")
     # G1 the base import leaves this process's sys.path and sys.modules exactly as it found them (no stale tmp entry, no base module)
     arms += 1
     p0, m0 = list(sys.path), set(sys.modules)
@@ -1930,6 +1976,34 @@ def _self_test(scratch):
     arms += 1
     if not any("WIDENING" in x for x in limits({"carriers": 0, "claims": 0, "read": 0, "baselined": 0, "ledger_files": 0, "ledger_claims": 0, "docstring_claims": 0, "tiers": {}}, [])):
         fails.append("W11 the limits line must declare the widening arm")
+    # W12: the one-file repository of base_claim_shas is made in ITS OWN directory, whatever GIT_DIR and GIT_INDEX_FILE the caller exports
+    #   (a hook's do): its `init` and `add -A` wrote in the caller's repository and left the caller's index naming one scratch file.
+    vic = build(rbase); bare_view = base_claim_shas(sys.modules[__name__], dg, "HEAD", "README.md", rbase["README.md"])
+    look = lambda: [open(os.path.join(vic, ".git", f), "rb").read() for f in ("index", "config", "HEAD")]
+    before, planted = look(), {"GIT_DIR": os.path.join(vic, ".git"), "GIT_INDEX_FILE": os.path.join(vic, ".git", "index")}
+    os.environ.update(planted)
+    try:
+        view = base_claim_shas(sys.modules[__name__], dg, "HEAD", "README.md", rbase["README.md"])
+        kept = {k: os.environ.get(k) for k in planted}
+    finally:
+        for k in planted:
+            os.environ.pop(k, None)
+    arms += 1
+    if not bare_view or view != bare_view or look() != before or kept != planted:
+        fails.append(f"W12 a caller's GIT_DIR: view {view} want {bare_view}, planted repository {'unchanged' if look() == before else 'WRITTEN'}, the caller's variables kept {kept == planted}")
+    # W12b (reader-gemini's LOW on saltbench #557): the ledger list is read BEFORE the caller's variables are put aside, so it is the one of the
+    #   repository they name, as for every other git call here. Only the planted repository holds a list, and it takes README.md out of the claims.
+    vled = build({**rbase, LEDGERS_FILE: "README.md\n"})
+    git(vled, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
+    os.environ.update(GIT_DIR=os.path.join(vled, ".git"), GIT_INDEX_FILE=os.path.join(vled, ".git", "index"))
+    try:
+        view = base_claim_shas(sys.modules[__name__], dg, "HEAD", "README.md", rbase["README.md"])
+    finally:
+        for k in planted:
+            os.environ.pop(k, None)
+    arms += 1
+    if view != set():
+        fails.append(f"W12b the ledger list of the repository a caller's GIT_DIR names is the one that counts: view {view}, want none")
     # ---- AEG G1-G3 + G5 (systems' R2 read, 2026-10-22, seat fab693d3d; desk AEG): the base-module hardening, each arm RED before its fix
     def commit(d):
         git(d, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
@@ -2114,6 +2188,12 @@ def _self_test(scratch):
     arms += 1
     if not any("d1: Salt/Dr.lean::uses_D names Salt/Dr.lean::Dweak," in x for x in rep):
         fails.append(f"DRIFT a planted body change to a NAMED definition must be reported: {rep[:2]}")
+    with open(os.path.join(dd, ".git", "info", "attributes"), "w", encoding="utf-8") as fh:      # git then prints no line of the ledger
+        fh.write(READS_FILE + " -diff\n")
+    _MASKED.clear()
+    arms += 1
+    if drift_report(dd) != rep:
+        fails.append(f"DRIFT an attribute that hides the ledger's lines must not change the report: {drift_report(dd)[:2]}")
     arms += 1
     f_after, _, _, _ = scan(dd)
     if f_after:
@@ -2223,6 +2303,37 @@ def _self_test(scratch):
     expect("O88-R10 a result record names a Markdown file, never a .lean or .tex one",
            {**r_base, "Salt/A.lean": "/-! ## 6.1 The cap sits in the shoulder -/\ntheorem a : True := trivial\n",
             READS_FILE: rrec("r10", spec="result:Salt/A.lean#6-1-the-cap-sits-in-the-shoulder")}, ["NO-STATEMENT", "UNREAD"])
+    # started inside a folder, or where no work tree is, the gate does not speak for the tree (it read that folder and said OK)
+    place, was = tempfile.mkdtemp(), os.getcwd()
+    try:
+        os.makedirs(os.path.join(place, "top", "sub")); os.makedirs(os.path.join(place, "none"))
+        subprocess.run(["git", "-C", os.path.join(place, "top"), "init", "-q"], check=True)
+        got = []
+        for where, argv in (("top/sub", []), ("none", []), ("top/sub", ["--root", os.path.join(place, "top")]), ("top", [])):
+            os.chdir(os.path.join(place, where))
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    got.append(main(argv))
+            except SystemExit as e:
+                got.append(f"left by exit: {str(e)[:40]}")
+    finally:
+        os.chdir(was)
+        shutil.rmtree(place, ignore_errors=True)
+    arms += 1
+    if got != [2, 2, 0, 0]:
+        fails.append(f"--root: in a folder, outside a work tree, with --root, at the top: rc {got}, want [2, 2, 0, 0]")
+    cli_dir = build({"docs/RESULTS.md": "# Results\n\nPlain note.\n"})
+    r_ok = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", cli_dir], capture_output=True, text=True).returncode
+    cli_bad_dir = build({"docs/RESULTS.md": md})
+    r_bad = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", cli_bad_dir], capture_output=True, text=True).returncode
+    arms += 1
+    if (r_ok, r_bad) != (0, 1):
+        fails.append(f"CLI verdict: clean -> rc {r_ok}, uncited claim -> rc {r_bad}, want (0, 1)")
+    wrapped = "The gate reads a page.\n\n(The proof of\n  the bound) is here.\n"
+    got = [line_of(wrapped, x) for x in ("The gate reads a page.", "The proof of the bound) is here.", "The proof of the bounds", "")]
+    arms += 1
+    if got != [1, 3, 0, 0]:
+        fails.append(f"line_of: at the top, over a line break after a bracket, not there, empty: {got}, want [1, 3, 0, 0]")
     if fails:
         print("check_prose_lean --self-test: FAIL")
         print("\n".join("  " + x for x in fails))

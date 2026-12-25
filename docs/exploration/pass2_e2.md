@@ -55,7 +55,7 @@ changes NO truth value anywhere in the chain. Kernel-visible gain of ¬F here: Z
 (`SiegelWalfisz` is a bare-∃K Prop and is already a theorem).
 
 **The single ineffectivity point, located.** The landed discharge routes through
-`siegel_theorem` (Salt/SW/SiegelClose.lean:848-851 — ineffective C(ε), the
+`siegel_theorem` (Salt/SW/SiegelClose.lean:835-838 — ineffective C(ε), the
 Goldfeld-dichotomy exceptional branch fixes an unlocatable (χ₁, β₁)), consumed at
 exactly one call site: `psi1AP_main_bound`, Salt/SW/Fold.lean:167 (ε = 1/(4C));
 Cₛ enters `c5 := min (min cc ct) Cₛ` (Fold.lean:170) and flows into x₀ and K.
@@ -82,13 +82,13 @@ landed: infinitely many p prime with p+2 prime or a product of two primes
 
 **The keystones' exact level/quality demand (grounded call sites).**
 - `psi_BV_of_siegelWalfisz' Salt.SW.siegelWalfisz_holds 11` — polylog saving A = 11
-  at haircut level √x/(log x)^B: Salt/Chen/BVSum.lean:336, HeadlineW2.lean:884 and
+  at haircut level √x/(log x)^B: Salt/Chen/BVSum.lean:336, HeadlineW2.lean:853 and
   :893, TwinA1W.lean:654, TwinA2W.lean:735.
 - `siegelWalfisz_psiTot ... (A = 1)` — PNT-grade: Salt/Chen/TripleCount.lean:67.
 - `Salt.SW.siegelWalfisz_holds A C` generic: Salt/Chen/BetaSW.lean:223.
 - Windowed bilinear BV terminals: `general_BV_cutoff_sqrtD`
-  (Chen/SqrtDFold.lean:821, √D structural level) and
-  `general_BV_cutoff_unconditional` (Chen/WindowSmallChi.lean:458), packaged at
+  (Chen/SqrtDFold.lean:982, √D structural level) and
+  `general_BV_cutoff_unconditional` (Chen/WindowSmallChi.lean:515), packaged at
   Chen/WindowedBVStatement.lean:110/:163.
 So Chen's whole distributional demand = polylog-saving BV at level ≤ 1/2-minus-
 haircut — ALREADY supplied by the unconditional gate.
@@ -107,12 +107,12 @@ engine's fuel).
 
 ## §3 — twin_almost_prime: what would ¬F IMPROVE? Nothing.
 
-`twin_almost_prime` (Salt/BrunLower/TwinInstance.lean:789): {n | Ω(n(n+2)) ≤ 20}
+`twin_almost_prime` (Salt/BrunLower/TwinInstance.lean:763): {n | Ω(n(n+2)) ≤ 20}
 infinite, unconditional. Input profile (TwinInstance.lean:20-40): both-sided Brun
 sieve `brun_lower` at (b,λ,A) = (2, 1/4, 2) + windowed Mertens (PM1/PM2). It
 consumes NO character, NO L-function, NO AP-distribution input — Brun's remainder is
 trivial per-modulus counting. **¬F has no entry point into this artifact**: the 20
-comes from the level exponent 10.3 and z^{21} sizing (TwinInstance.lean:33-38),
+comes from the level exponent 10.3 and z^{21} sizing (TwinInstance.lean:34-39),
 sieve-combinatorial, zero-insensitive.
 
 Sharper honest point: the corpus has already superseded the headline number —

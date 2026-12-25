@@ -639,9 +639,9 @@ theorem caseAS_293 {X W Cb : ℝ} (hX : Real.exp 1 ≤ X) :
 
 /-- **F-4 — THE `Rbd` AT THE PIN** (`cofactor_Rbd_293`).  `cofactor_Rbd` at `c = 1/e` (where
 the `c`-contract's three gates pass) and `θ = θ₂₉₃`, with the collision gate DISCHARGED:
-`collisionGate X 25 C` is replaced by the explicit threshold `X₁ ≤ X`
-(`CofactorBall.collisionGate_discharged`, `X₁ = exp exp(10⁶ + 75·C⁺)` — ⟦V5⟧'s Z-3 tower,
-in the open).  What is left in front of the exit is
+`collisionGate X 25 C` is replaced by a threshold `X₁ ≤ X`
+(`CofactorBall.collisionGate_discharged`; the proof takes `X₁ = exp exp(10⁶ + 75·C⁺)` — ⟦V5⟧'s
+Z-3 tower).  What is left in front of the exit is
 
   `3·max (2·caseAS (1/e) Cb (cofactorMfl X θ₂₉₃ k₀) k₀) (farSupS k₀ M (Dmax+1) R)`,
 

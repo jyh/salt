@@ -36,29 +36,9 @@ open Salt.Entropy.Chowla
 
 /-! ## §0 — THE LADDER-BLIND WORKHORSES
 
-`M4ArithZero`'s `window_row_eq`, `slot_of_log_gate` and `pricing_numerals` are `private` to
-that file and read no door at all; they are re-proved here under `L`-suffixed names so the
-pricing below is the landed text verbatim. -/
-
-/-- `M4ArithZero.window_row_eq` (:341), re-proved (the landed lemma is `private`). -/
-private lemma window_row_eq_L {Xd H : ℝ} (hXd : 0 < Xd) (hH : 0 < H) :
-    Xd * ((2 * Real.exp 1 * Xd / H + 1) * (Real.exp 1 / Xd ^ 2))
-      = 2 * Real.exp 1 ^ 2 / H + Real.exp 1 / Xd := by
-  field_simp
-
-/-- `M4ArithZero.slot_of_log_gate` (:373), re-proved (the landed lemma is `private`). -/
-private lemma slot_of_log_gate_L {v κ L : ℝ} (hv : 0 < v) (hκ : 0 < κ) (hL : 0 < L)
-    (h : Real.log v + Real.log L / 500 ≤ Real.log κ) :
-    v ≤ κ * L ^ (-(1 : ℝ) / 500) := by
-  have hrw : κ * L ^ (-(1 : ℝ) / 500) = Real.exp (Real.log κ - Real.log L / 500) := by
-    rw [Real.rpow_def_of_pos hL]
-    conv_lhs => rw [← Real.exp_log hκ]
-    rw [← Real.exp_add]
-    congr 1
-    ring
-  rw [hrw]
-  conv_lhs => rw [← Real.exp_log hv]
-  exact Real.exp_le_exp.mpr (by linarith)
+`M4ArithZero`'s `pricing_numerals` is `private` to that file and reads no door at all; it is
+re-proved here as `pricing_numerals_L`, so the pricing below is the landed text verbatim. That
+file's other two workhorses, `window_row_eq` and `slot_of_log_gate`, are public and used here. -/
 
 /-- `M4ArithZero.pricing_numerals` (:416), re-proved (the landed lemma is `private`). -/
 private lemma pricing_numerals_L :
@@ -79,23 +59,6 @@ private lemma pricing_numerals_L :
     rw [Real.log_pow] at h; push_cast at h; linarith
 
 /-! ## §1 — THE LINEAR DOOR SCALES THE PRICING READS -/
-
-/-- `M4ArithZero.log_calP_door_one` (:307) at the linear door: `log 𝒫₁ = A_L(M)·log 2`.
-(`DoorLinear.s11_log_calP_doorL_one` is the same fact; this is the `_L`-family name.) -/
-lemma log_calP_door_one_L (M : ℕ) :
-    Real.log ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) = (AdoorL M : ℝ) * Real.log 2 :=
-  s11_log_calP_doorL_one M
-
-/-- `M4ArithZero.calP_door_one_le_two` (:314) at the linear door. -/
-lemma calP_door_one_le_two_L {M : ℕ} (hM : 1 ≤ M) :
-    calP (AdoorL M) (3072 * M) 1 ≤ calP (AdoorL M) (3072 * M) 2 := by
-  refine Nat.pow_le_pow_right (by norm_num) ?_
-  rw [calE_one, calE]
-  have h1 : 1 ≤ (3072 * M) ^ (2 - 1) := Nat.one_le_pow _ _ (by omega)
-  have h2 : 1 ≤ (Nat.factorial 2) ^ 2 := Nat.one_le_pow _ _ (Nat.factorial_pos 2)
-  calc AdoorL M = AdoorL M * 1 * 1 := by ring
-    _ ≤ AdoorL M * (3072 * M) ^ (2 - 1) * (Nat.factorial 2) ^ 2 :=
-        Nat.mul_le_mul (Nat.mul_le_mul_left _ h1) h2
 
 /-- `M4ArithZero.one_div_H1door_eq_a2Level1` (:326) at the linear door — the G6 certificate
 read as a quotient at `AdoorL`. -/
@@ -119,7 +82,7 @@ theorem a2RowsSum_door_decomp_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd) :
   rw [a2RowsSum_L, hIcc, Finset.sum_insert (by decide), Finset.sum_singleton,
     show calH (H1doorL M) 1 = H1doorL M by rw [calH]; norm_num,
     show calH (H1doorL M) 2 = 4 * H1doorL M by rw [calH]; norm_num,
-    window_row_eq_L hXd0 hH0, window_row_eq_L hXd0 (by linarith : (0 : ℝ) < 4 * H1doorL M),
+    window_row_eq hXd0 hH0, window_row_eq hXd0 (by linarith : (0 : ℝ) < 4 * H1doorL M),
     ← one_div_H1doorL_eq_a2Level1_L]
   ring
 
@@ -158,9 +121,9 @@ theorem gRows_zero_of_gate_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
   have hP10 : (0 : ℝ) < ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) := by linarith
   have hP12 : ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ)
       ≤ ((calP (AdoorL M) (3072 * M) 2 : ℕ) : ℝ) := by
-    exact_mod_cast calP_door_one_le_two_L hM
+    exact_mod_cast s15_calP_L_one_le_two hM
   have hP20 : (0 : ℝ) < ((calP (AdoorL M) (3072 * M) 2 : ℕ) : ℝ) := by linarith
-  have hlogP1 := log_calP_door_one_L M
+  have hlogP1 := s11_log_calP_doorL_one M
   have hlog3 : Real.log (1 / 3 : ℝ) = -Real.log 3 := by rw [one_div, Real.log_inv]
   have hq3 : (0 : ℝ)
       < (Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ)) ^ ((1 : ℝ) / 3) :=
@@ -182,7 +145,7 @@ theorem gRows_zero_of_gate_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
     ring
   have hslot1 : 14400 * Real.exp 1 ^ 2 * a2Level1_L M
       ≤ 1 / 3 * (Real.log (Xd : ℝ)) ^ (-(1 : ℝ) / 500) := by
-    refine slot_of_log_gate_L hlvl0 (by norm_num) hLX0 ?_
+    refine slot_of_log_gate hlvl0 (by norm_num) hLX0 ?_
     rw [hlvllog, hlog3]
     have := hg.level1
     linarith
@@ -196,7 +159,7 @@ theorem gRows_zero_of_gate_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
       _ = 43200 / (Xd : ℝ) := by ring
   have hslot2 : 5760 * (2 * Real.exp 1 + 2) / (Xd : ℝ)
       ≤ 1 / 3 * (Real.log (Xd : ℝ)) ^ (-(1 : ℝ) / 500) := by
-    refine hendle.trans (slot_of_log_gate_L (div_pos (by norm_num) hXd0)
+    refine hendle.trans (slot_of_log_gate (div_pos (by norm_num) hXd0)
       (by norm_num) hLX0 ?_)
     rw [Real.log_div (by norm_num) hXd0.ne', hlog3]
     have := hg.endpt
@@ -231,7 +194,7 @@ theorem gRows_zero_of_gate_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
         * (1 / ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ)
           + 1 / ((calP (AdoorL M) (3072 * M) 2 : ℕ) : ℝ))
       ≤ 1 / 3 * (Real.log (Xd : ℝ)) ^ (-(1 : ℝ) / 500) := by
-    refine hp2le.trans (slot_of_log_gate_L
+    refine hp2le.trans (slot_of_log_gate
       (div_pos (mul_pos (by norm_num) hLX0) hP10) (by norm_num) hLX0 ?_)
     rw [Real.log_div (ne_of_gt (mul_pos (by norm_num : (0 : ℝ) < 460800) hLX0)) hP10.ne',
       Real.log_mul (by norm_num) hLX0.ne', hlogP1, hlog3]
@@ -268,7 +231,7 @@ theorem a2RowsSum'_door_decomp_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd) :
   rw [a2RowsSum'_L, hIcc, Finset.sum_insert (by decide), Finset.sum_singleton,
     show calH (H1doorL M) 1 = H1doorL M by rw [calH]; norm_num,
     show calH (H1doorL M) 2 = 4 * H1doorL M by rw [calH]; norm_num,
-    window_row_eq_L hXd0 hH0, window_row_eq_L hXd0 (by linarith : (0 : ℝ) < 4 * H1doorL M),
+    window_row_eq hXd0 hH0, window_row_eq hXd0 (by linarith : (0 : ℝ) < 4 * H1doorL M),
     ← one_div_H1doorL_eq_a2Level1_L]
   ring
 
@@ -307,9 +270,9 @@ theorem gRows_zero_of_gate'_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
   have hP10 : (0 : ℝ) < ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ) := by linarith
   have hP12 : ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ)
       ≤ ((calP (AdoorL M) (3072 * M) 2 : ℕ) : ℝ) := by
-    exact_mod_cast calP_door_one_le_two_L hM
+    exact_mod_cast s15_calP_L_one_le_two hM
   have hP20 : (0 : ℝ) < ((calP (AdoorL M) (3072 * M) 2 : ℕ) : ℝ) := by linarith
-  have hlogP1 := log_calP_door_one_L M
+  have hlogP1 := s11_log_calP_doorL_one M
   have hlog3 : Real.log (1 / 3 : ℝ) = -Real.log 3 := by rw [one_div, Real.log_inv]
   have hq3 : (0 : ℝ)
       < (Real.log ((calQK (AdoorL M) (3072 * M) M 1 : ℕ) : ℝ)) ^ ((1 : ℝ) / 3) :=
@@ -331,7 +294,7 @@ theorem gRows_zero_of_gate'_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
     ring
   have hslot1 : 14400 * Real.exp 1 ^ 2 * a2Level1_L M
       ≤ 1 / 3 * (Real.log (Xd : ℝ)) ^ (-(1 : ℝ) / 500) := by
-    refine slot_of_log_gate_L hlvl0 (by norm_num) hLX0 ?_
+    refine slot_of_log_gate hlvl0 (by norm_num) hLX0 ?_
     rw [hlvllog, hlog3]
     have := hg.level1
     linarith
@@ -345,7 +308,7 @@ theorem gRows_zero_of_gate'_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
       _ = 43200 / (Xd : ℝ) := by ring
   have hslot2 : 5760 * (2 * Real.exp 1 + 2) / (Xd : ℝ)
       ≤ 1 / 3 * (Real.log (Xd : ℝ)) ^ (-(1 : ℝ) / 500) := by
-    refine hendle.trans (slot_of_log_gate_L (div_pos (by norm_num) hXd0)
+    refine hendle.trans (slot_of_log_gate (div_pos (by norm_num) hXd0)
       (by norm_num) hLX0 ?_)
     rw [Real.log_div (by norm_num) hXd0.ne', hlog3]
     have := hg.endpt
@@ -371,7 +334,7 @@ theorem gRows_zero_of_gate'_L {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 1 ≤ Xd)
   have hslot3 : 138240 * (1 / ((calP (AdoorL M) (3072 * M) 1 : ℕ) : ℝ)
         + 1 / ((calP (AdoorL M) (3072 * M) 2 : ℕ) : ℝ))
       ≤ 1 / 3 * (Real.log (Xd : ℝ)) ^ (-(1 : ℝ) / 500) := by
-    refine hp2le.trans (slot_of_log_gate_L (div_pos (by norm_num) hP10)
+    refine hp2le.trans (slot_of_log_gate (div_pos (by norm_num) hP10)
       (by norm_num) hLX0 ?_)
     rw [Real.log_div (by norm_num) hP10.ne', hlogP1, hlog3]
     have := hg.p2
@@ -863,19 +826,12 @@ theorem m4_socket_discharged_fused_L (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0
 /-! ## §GK — the `G`-lever twins, at the LINEAR door
 
 The §1–§7 pages at `G := s13GK K M`.  ⟦WHAT KEEPS ITS `_L` NAME⟧
-`one_div_H1doorL_eq_a2Level1_L`, `H1door_two_L`, `window_row_eq_L`, `slot_of_log_gate_L`,
-`pricing_numerals_L` and `DoorBaseFrame` are LEVEL-1 or ladder-BLIND and are reused verbatim.
+`one_div_H1doorL_eq_a2Level1_L`, `H1door_two_L`, `pricing_numerals_L`, `DoorBaseFrame` and
+`M4ArithZero`'s `window_row_eq`, `slot_of_log_gate` are LEVEL-1 or ladder-BLIND, reused verbatim.
 ⚠ ⟦THE BINDER SHADOW⟧ the socket exits bind an inner `K : ℝ` (`DoorArithFrame`'s ⟦C3⟧
 constant); the lever's binder is threaded past it as `Klev`. -/
 
-/-- `log_calP_door_one_L`, at the lever — `𝒫₁` is LEVEL 1. -/
-lemma log_calP_door_one_L_gk (K M : ℕ) :
-    Real.log ((calP (AdoorL M) (s13GK K M) 1 : ℕ) : ℝ) = (AdoorL M : ℝ) * Real.log 2 := by
-  rw [calP, calE_gk_one]
-  push_cast
-  rw [Real.log_pow]
-
-/-- `calP_door_one_le_two_L`, at the lever. -/
+/-- `s15_calP_L_one_le_two`, at the lever. -/
 lemma calP_door_one_le_two_L_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :
     calP (AdoorL M) (s13GK K M) 1 ≤ calP (AdoorL M) (s13GK K M) 2 := by
   refine Nat.pow_le_pow_right (by norm_num) ?_
@@ -901,7 +857,7 @@ theorem a2RowsSum_door_decomp_L_gk (K : ℕ) {M Xd : ℕ} (hM : 1 ≤ M) (hXd : 
   rw [a2RowsSum_L_gk, hIcc, Finset.sum_insert (by decide), Finset.sum_singleton,
     show calH (H1doorL M) 1 = H1doorL M by rw [calH]; norm_num,
     show calH (H1doorL M) 2 = 4 * H1doorL M by rw [calH]; norm_num,
-    window_row_eq_L hXd0 hH0, window_row_eq_L hXd0 (by linarith : (0 : ℝ) < 4 * H1doorL M),
+    window_row_eq hXd0 hH0, window_row_eq hXd0 (by linarith : (0 : ℝ) < 4 * H1doorL M),
     ← one_div_H1doorL_eq_a2Level1_L]
   ring
 
@@ -950,7 +906,7 @@ theorem a2RowsSum'_door_decomp_L_gk (K : ℕ) {M Xd : ℕ} (hM : 1 ≤ M) (hXd :
   rw [a2RowsSum'_L_gk, hIcc, Finset.sum_insert (by decide), Finset.sum_singleton,
     show calH (H1doorL M) 1 = H1doorL M by rw [calH]; norm_num,
     show calH (H1doorL M) 2 = 4 * H1doorL M by rw [calH]; norm_num,
-    window_row_eq_L hXd0 hH0, window_row_eq_L hXd0 (by linarith : (0 : ℝ) < 4 * H1doorL M),
+    window_row_eq hXd0 hH0, window_row_eq hXd0 (by linarith : (0 : ℝ) < 4 * H1doorL M),
     ← one_div_H1doorL_eq_a2Level1_L]
   ring
 

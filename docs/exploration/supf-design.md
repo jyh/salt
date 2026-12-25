@@ -27,7 +27,7 @@ NIGHT-SIGMA's landed sigma_cutoff (C = 1) + kernel_mass_ledger.*
 
 ## THE TIER ADJUDICATION: C — the D-reading priced the wrong route
 
-The R2.3 fail-fast (HalaszCore:126-129) priced the MRT A.9–A.14
+The R2.3 fail-fast (HalaszCore:127-130) priced the MRT A.9–A.14
 machinery: the Perron/Plancherel representation feeding the ball
 INTEGRAL bound U. That was the old route's need. LEG-II's socket
 changed the requirement: hsupF asks only for the POINTWISE bound

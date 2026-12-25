@@ -267,7 +267,7 @@ theorem zeroCountM_density_logfree_strip :
 /-- **THE LOG-FREE ZERO-DENSITY THEOREM** — B2's deliverable, as the design froze it: on
 `4/5 ≤ σ ≤ 1`, `T ≥ 2`, `N(σ, T, χ) ≤ C·(qT)^{D(1−σ)}` with `D ≤ 150`; the low half
 (`zeroCountM_density_logfree_low`, `1378·(qT)^{150(1−σ)}` on `σ ≤ 119/120`) and the strip lifted
-to the exponent `150` by the glue's monotonicity; `C := max 1378 C_strip`, `D := 150`. -/
+to the exponent `150` by the glue's monotonicity (proof: `C := max 1378 C_strip`, `D := 150`). -/
 theorem zeroCountM_density_logfree :
     ∃ C D : ℝ, 0 < C ∧ 0 < D ∧ D ≤ 150 ∧
     ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ.IsPrimitive → 2 ≤ q →

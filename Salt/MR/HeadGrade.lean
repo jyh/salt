@@ -32,9 +32,9 @@ the Plancherel bilinear form at a Lorentzian width `a` FREE of `c`.
 2. `widthA_plancherel` — **KEYSTONE**: the width-decoupled Plancherel identity.
 3. `band_second_moment` — the dyadic band second moment via Lorentzian domination.
 4. `offdiag_widthA_eval` — **KEYSTONE**: the width-`a` off-diagonal window sum.
-5. `head_band_sum` — the dyadic head assembly (`C·L·amplitude`).
+5. `head_second_moment_grade` — the head second moment, at the one width `T₀` and `c ≥ 1`.
 6. `tail_band_sum` — the tail (RAMP-TAIL's simple route: the exact cancellation).
-7. `crossKer_head_tail_grade` — the composite `crossKer ≤ (X+h)^{…}·C·L`.
+7. `crossKer_head_tail_grade` — `crossKer ≤ Hbound + tail`; `crossKer_grade_final` closes it.
 8. (`ysqrtL_coda`) — the `y = √L` corner concession (`a ≤ n^{1/8}`), flagged only.
 
 The named residual (stone 8): the `y = √L` extreme corner needs `a ≤ n^{1/8}` for the
@@ -128,43 +128,6 @@ private lemma cexp_pois_full_a {a θ : ℝ} (ha : 0 < a) :
     (∫ t : ℝ, Complex.exp (((θ * t : ℝ) : ℂ) * I) / (((a ^ 2 + t ^ 2 : ℝ)) : ℂ)), hre, him]
   push_cast; ring
 
-/-- The per-pair `cpow` decomposition at the coefficient line `c`: `(bₘ/mˢ)·conj(bₙ/nˢ)`
-factors into the constant amplitude `bₘ b̄ₙ (mn)^{-c}` times the unit `e^{i(log n − log m)t}`.
-Re-derivation of `HalaszContour`'s private `pair_cpow` (the line-`c` datum is self-contained). -/
-private lemma pair_cpow_a {c t : ℝ} {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) (bm bn : ℂ) :
-    (bm / (m : ℂ) ^ ((c : ℂ) + (t : ℂ) * I))
-        * starRingEnd ℂ (bn / (n : ℂ) ^ ((c : ℂ) + (t : ℂ) * I))
-      = (bm * starRingEnd ℂ bn) * (((((m : ℝ) * (n : ℝ)) ^ c)⁻¹ : ℝ) : ℂ)
-        * Complex.exp (((Real.log n - Real.log m) * t : ℝ) * I) := by
-  have hm0 : (0:ℝ) < m := by exact_mod_cast hm
-  have hn0 : (0:ℝ) < n := by exact_mod_cast hn
-  have hmC : (m : ℂ) ≠ 0 := by exact_mod_cast hm0.ne'
-  have hnC : (n : ℂ) ≠ 0 := by exact_mod_cast hn0.ne'
-  have em : (m : ℂ) ^ ((c : ℂ) + (t : ℂ) * I)
-      = Complex.exp ((Real.log m : ℂ) * ((c : ℂ) + (t : ℂ) * I)) := by
-    rw [Complex.cpow_def_of_ne_zero hmC, ← Complex.natCast_log]
-  have en : (n : ℂ) ^ ((c : ℂ) + (t : ℂ) * I)
-      = Complex.exp ((Real.log n : ℂ) * ((c : ℂ) + (t : ℂ) * I)) := by
-    rw [Complex.cpow_def_of_ne_zero hnC, ← Complex.natCast_log]
-  have hrpow : (((m : ℝ) * (n : ℝ)) ^ c)⁻¹
-      = Real.exp (-(c * (Real.log m + Real.log n))) := by
-    rw [Real.rpow_def_of_pos (by positivity), Real.log_mul hm0.ne' hn0.ne', ← Real.exp_neg]
-    ring_nf
-  have hexp : Complex.exp (-((Real.log m : ℂ) * ((c : ℂ) + (t : ℂ) * I)
-        + starRingEnd ℂ ((Real.log n : ℂ) * ((c : ℂ) + (t : ℂ) * I))))
-      = (((((m : ℝ) * (n : ℝ)) ^ c)⁻¹ : ℝ) : ℂ)
-        * Complex.exp (((Real.log n - Real.log m) * t : ℝ) * I) := by
-    rw [show ((((((m : ℝ) * (n : ℝ)) ^ c)⁻¹ : ℝ)) : ℂ)
-        = Complex.exp ((-(c * (Real.log m + Real.log n)) : ℝ) : ℂ) by
-      rw [hrpow, Complex.ofReal_exp], ← Complex.exp_add]
-    congr 1
-    simp only [map_mul, map_add, Complex.conj_ofReal, Complex.conj_I]
-    push_cast
-    ring
-  rw [em, en, map_div₀, ← Complex.exp_conj, div_mul_div_comm, div_eq_mul_inv,
-    ← Complex.exp_add, ← Complex.exp_neg, hexp]
-  ring
-
 /-- **Stone 2 — the width-decoupled Plancherel identity (`widthA_plancherel`, KEYSTONE).**
 The Dirichlet-polynomial Plancherel bilinear form against a Lorentzian of width `a` FREE of
 the coefficient line `c`: for a finite window `F` of positive integers and any real `c`,
@@ -192,7 +155,7 @@ theorem widthA_plancherel (F : Finset ℕ) (b : ℕ → ℂ) {c a : ℝ} (ha : 0
       = fun t : ℝ => (b m * starRingEnd ℂ (b n) * (((((m : ℝ) * (n : ℝ)) ^ c)⁻¹ : ℝ) : ℂ))
           * (Complex.exp (((Real.log n - Real.log m) * t : ℝ) * I)
             / (((a ^ 2 + t ^ 2 : ℝ)) : ℂ)) := by
-      funext t; rw [pair_cpow_a (hF m hm) (hF n hn)]; ring
+      funext t; rw [pair_cpow (hF m hm) (hF n hn)]; ring
     rw [hrw]; exact (integrable_unit_pois_a ha).const_mul _
   -- per-pair integral value
   have hpval : ∀ m ∈ F, ∀ n ∈ F,
@@ -206,7 +169,7 @@ theorem widthA_plancherel (F : Finset ℕ) (b : ℕ → ℂ) {c a : ℝ} (ha : 0
       = fun t : ℝ => (b m * starRingEnd ℂ (b n) * (((((m : ℝ) * (n : ℝ)) ^ c)⁻¹ : ℝ) : ℂ))
           * (Complex.exp (((Real.log n - Real.log m) * t : ℝ) * I)
             / (((a ^ 2 + t ^ 2 : ℝ)) : ℂ)) := by
-      funext t; rw [pair_cpow_a (hF m hm) (hF n hn)]; ring
+      funext t; rw [pair_cpow (hF m hm) (hF n hn)]; ring
     rw [hrw, integral_const_mul, cexp_pois_full_a ha]
   -- expand the squared norm as a double sum over F × F
   have hsum_expand : ∀ t : ℝ,
@@ -272,7 +235,7 @@ regardless of the `a`-vs-`c` gap: for `m ≤ n` the width-`a` off-diagonal facto
 
 **RESIDUAL — the sharp `C·L/a` decay (the design's route A′).**  The `a`-independent
 single-mass bound below incurs a `log log X` deficit when summed over the `Θ(log √L)` dyadic
-bands of the head (`head_band_sum`): the band count multiplies the constant `M₁ ≍ L`, giving
+bands of the head (stone 5's plan): the band count multiplies the constant `M₁ ≍ L`, giving
 `C·L·log log X`, not `C·L`.  The design's constant grade needs the SHARP `∑ ≤ diagonal + C·L/a`
 — the off-diagonal part decaying like `1/a` via the short-interval grain
 (`shortInterval_vonMangoldt_le`, `Σ_{m∈band}Λ(m) ≤ C·(band length) ≍ C·n/a`), whose regime
@@ -280,7 +243,7 @@ hypothesis `a ≤ n^{1/8}` is the named `y = √L` corner concession (stone 8). 
 + geometric assembly (the ANALYTIC CORE) is now LANDED as `offdiag_widthA_sharp` below,
 CONDITIONAL on the per-band `Λ`-mass datum `hband`; discharging `hband` from
 `shortInterval_vonMangoldt_le` (with the regime threading + the out-of-regime Chebyshev
-concession) is the remaining research ledge — FLAGGED, not forced, per iron rule 1 / SF-EXIT
+concession) was the remaining research ledge, landed below under a y-gate as `hband_discharge`
 (the exact recipe is in the module-tail residual note).  The crude form here is the honest
 keystone: the width-`a` off-diagonal sum IS controlled by the single mass. -/
 
@@ -290,38 +253,6 @@ keystone: the width-`a` off-diagonal sum IS controlled by the single mass. -/
 private def offdiagKerA (b : ℕ → ℂ) (c a : ℝ) (m n : ℕ) : ℝ :=
   ‖b m‖ * ‖b n‖ / ((m * n : ℕ) : ℝ) ^ c
     * Real.exp (-(a * |Real.log m - Real.log n|))
-
-/-- For a SYMMETRIC nonnegative kernel, the full double sum is at most twice its
-lower-triangular part.  Re-derivation of `JointHead`'s private `sum_sym_le_two_lower`. -/
-private lemma sum_sym_le_two_lower_A {F : Finset ℕ} {T : ℕ → ℕ → ℝ}
-    (hsymm : ∀ m n, T m n = T n m) (hnn : ∀ m n, 0 ≤ T m n) :
-    ∑ m ∈ F, ∑ n ∈ F, T m n
-      ≤ 2 * ∑ m ∈ F, ∑ n ∈ F, (if m ≤ n then T m n else 0) := by
-  have hle : ∀ m ∈ F, ∀ n ∈ F,
-      T m n ≤ (if m ≤ n then T m n else 0) + (if n ≤ m then T n m else 0) := by
-    intro m _ n _
-    by_cases h : m ≤ n
-    · rw [if_pos h]
-      have h0 : (0 : ℝ) ≤ (if n ≤ m then T n m else 0) := by
-        split_ifs with h'
-        · exact hnn n m
-        · exact le_refl 0
-      linarith
-    · have hnm : n ≤ m := (not_le.mp h).le
-      rw [if_neg h, if_pos hnm, hsymm n m]
-      linarith
-  calc ∑ m ∈ F, ∑ n ∈ F, T m n
-      ≤ ∑ m ∈ F, ∑ n ∈ F,
-          ((if m ≤ n then T m n else 0) + (if n ≤ m then T n m else 0)) :=
-        Finset.sum_le_sum (fun m hm => Finset.sum_le_sum (fun n hn => hle m hm n hn))
-    _ = (∑ m ∈ F, ∑ n ∈ F, (if m ≤ n then T m n else 0))
-          + (∑ m ∈ F, ∑ n ∈ F, (if n ≤ m then T n m else 0)) := by
-        simp only [Finset.sum_add_distrib]
-    _ = (∑ m ∈ F, ∑ n ∈ F, (if m ≤ n then T m n else 0))
-          + (∑ m ∈ F, ∑ n ∈ F, (if m ≤ n then T m n else 0)) := by
-        congr 1
-        exact Finset.sum_comm
-    _ = 2 * ∑ m ∈ F, ∑ n ∈ F, (if m ≤ n then T m n else 0) := by ring
 
 /-- **Stone 4 — the width-`a` off-diagonal window evaluation** (`offdiag_widthA_eval`,
 KEYSTONE).  For a line `c ≥ 1`, a width `a ≥ c`, a finite window `F` of positive integers,
@@ -473,7 +404,7 @@ theorem offdiag_widthA_eval {F : Finset ℕ} {b : ℕ → ℂ} {c a : ℝ} (hc :
           * Real.exp (-(a * |Real.log m - Real.log n|)))
       ≤ ∑ m ∈ F, ∑ n ∈ F, offdiagKerA b c a m n := step1
     _ ≤ 2 * ∑ m ∈ F, ∑ n ∈ F, (if m ≤ n then offdiagKerA b c a m n else 0) :=
-        sum_sym_le_two_lower_A hTsymm hTnn
+        sum_sym_le_two_lower hTsymm hTnn
     _ ≤ 2 * ((Real.log 4 + 4) * ∑ n ∈ F, ‖b n‖ / (n : ℝ) ^ c) :=
         mul_le_mul_of_nonneg_left key (by norm_num)
     _ = 2 * (Real.log 4 + 4) * ∑ n ∈ F, ‖b n‖ / (n : ℝ) ^ c := by ring
@@ -481,7 +412,7 @@ theorem offdiag_widthA_eval {F : Finset ℕ} {b : ℕ → ℂ} {c a : ℝ} (hc :
 /-! ## Stone 4-sharp — the width-`a` off-diagonal with the `1/a` decay (`offdiag_widthA_sharp`)
 
 The crude `offdiag_widthA_eval` bounds the width-`a` off-diagonal by an `a`-independent multiple
-of the single window mass; summed over the `Θ(log √L)` dyadic head bands (`head_band_sum`), the
+of the single window mass; summed over the `Θ(log √L)` dyadic head bands (stone 5's plan), the
 band count multiplies the constant, giving the `log log X` deficit.  The sharp form recovers the
 `1/a` decay by KEEPING the `e^{−a·|log m − log n|}` grain per `e`-fold band.
 
@@ -723,7 +654,7 @@ band moment to the width-`a` bilinear form: on the dyadic band `a = 2^{j+1}`, co
 `widthA_plancherel`, it reads `∫_{|τ|≤2^{j+1}} ‖P‖² ≤ 2·2^{j+1}·π·[the width-`a` sum]`. -/
 
 /-- The Dirichlet polynomial `∑ bₙ/n^{c+iτ}` is continuous in `τ`. -/
-private lemma continuous_dirichletPoly (F : Finset ℕ) (b : ℕ → ℂ) (c : ℝ)
+lemma continuous_dirichletPoly (F : Finset ℕ) (b : ℕ → ℂ) (c : ℝ)
     (hF : ∀ n ∈ F, 1 ≤ n) :
     Continuous (fun τ : ℝ => ∑ n ∈ F, b n / (n : ℂ) ^ ((c : ℂ) + (τ : ℂ) * I)) := by
   refine continuous_finsetSum _ (fun n hn => ?_)
@@ -796,7 +727,7 @@ theorem band_second_moment (F : Finset ℕ) (b : ℕ → ℂ) {c a : ℝ} (ha : 
 
 The `crossKer` `t`-integral splits additively at `T₀ := 2(X+h)/h` (the branch crossover of
 `hat_mellin_bound`, `√L`-grade at the pin): the head `|t − t₀| ≤ T₀` (branch-1's `1/|s|`
-weight, `head_band_sum`) and the tail `|t − t₀| > T₀` (branch-2's `1/|s|²` weight, whose
+weight, `head_integral_discharged`) and the tail `|t − t₀| > T₀` (branch-2's `1/|s|²` weight, whose
 tail mass cancels the ramp EXACTLY, `tail_band_sum`).  The integrand is nonneg, continuous
 and integrable (`crossKer_integrand_integrable`), so the split is exact. -/
 
@@ -967,13 +898,13 @@ theorem tail_band_sum {g : ℕ → ℂ} {X h y c₀ t₀ α β : ℝ}
     _ ≤ Mm * Mp * (2 * (X + h) ^ (c₀ - α - β)) :=
         mul_le_mul_of_nonneg_left (kernel_tail_mass hX hh hc) (by positivity)
 
-/-! ## Residual — the `hband` discharge, and stones 5 and 7
+/-! ## Residual, as it stood here — the `hband` discharge, and stones 5 and 7 (landed below)
 
 Landed: the tail page (`head_split_ledger` + `tail_band_sum`, ramp-free at `2(X+h)^{c₀−α−β}`),
 the width-`a` machinery (`widthA_plancherel` + `band_second_moment` + `offdiag_widthA_eval`),
 and — new here — the SHARP `1/a` off-diagonal **analytic core** `offdiag_widthA_sharp`
 (with `inner_sharp`, `geom_partial_le`, `inv_one_sub_exp_neg_le`), conditional on the per-band
-`Λ`-mass datum `hband`.  Three rungs remain, each with its exact blocker:
+`Λ`-mass datum `hband`.  Three rungs remained, each with its exact blocker:
 
 * **The `hband` discharge (stone 8, the `y = √L` concession).**  `offdiag_widthA_sharp`'s
   hypothesis `hband n k` is dischargeable from `shortInterval_vonMangoldt_le` (`Cb = 250`) as
@@ -989,10 +920,10 @@ and — new here — the SHARP `1/a` off-diagonal **analytic core** `offdiag_wid
   per band (no `1/a`), summing to the `Θ(log a) = Θ(log log X)` bounded concession — EMPTY once
   the window floor `y ≥ a^8` (the y-gate: no `n < a^8` in `F`).  So the fully-discharged sharp
   form is `off-diagonal ≤ 4·250/(a−c+1)·(mass) + Cconc·[∃ n ∈ F, n ≤ a^8]`.  Building the
-  regime split (the `√√√` threading + the additive concession restructure of `inner_sharp`) is
-  the last research ledge; FLAGGED per iron rule 1 / SF-EXIT, not forced.
+  regime split (the `√√√` threading + the additive concession restructure of `inner_sharp`) was
+  the last research ledge (since: `hband_discharge`, under the gate `2·a⁸ ≤ n`).
 
-* **Stone 5 (`head_band_sum`)** — the head `∫_{|t−t₀|≤T₀}` via `mixed_weight_cs` at the branch-1
+* **Stone 5** (the plan) — the head `∫_{|t−t₀|≤T₀}` via `mixed_weight_cs` at the branch-1
   weight `(X+h)^{c'}·2/√(c'²+τ²)`, evaluated by the dyadic band decomposition (`τ ~ 2^j`,
   `1/√(c'²+τ²) ≤ 2^{−j}`, `j ≤ J ≍ log₂ T₀`), `band_second_moment` + `widthA_plancherel` per
   band (`a = 2^{j+1}`), the diagonal `Σ_n ‖b_n‖²/n^{2c}`, and `offdiag_widthA_sharp` for the
@@ -1002,8 +933,8 @@ and — new here — the SHARP `1/a` off-diagonal **analytic core** `offdiag_wid
   = O(L)` (the geometric `∑ 2^{−j}`), while `∑_j 4π·diagonal = (J+1)·4π·diagonal` — the band
   count multiplies ONLY the diagonal floor `Σ_n ‖b_n‖²/n^{2c}` (the design's `log y/y`-grade
   datum, small for the window `n > y`).  Exit: `∫_{|τ|≤T₀} ‖P‖²/|s| ≤ C·L·mass + (J+1)·diagonal
-  + concession`.  Blocked on the `hband` discharge (else the crude `offdiag_widthA_eval` leaves
-  `O(J·L) = O(L·log log X)`).
+  + concession`.  Was blocked on the `hband` discharge (else the crude `offdiag_widthA_eval` leaves
+  `O(J·L) = O(L·log log X)`).  Landed at the one width `T₀`: `head_second_moment_grade`, `…_low`.
 
 * **Stone 7 (`crossKer_head_tail_grade`)** — the composite `crossKer ≤ (X+h)^{c₀−α−β}·C·L`
   feeding `JointHead.sigma_wiring`'s `Kα` socket, via `head_split_ledger`
@@ -1011,7 +942,7 @@ and — new here — the SHARP `1/a` off-diagonal **analytic core** `offdiag_wid
   (`hatKernel_branch1`, weight `w = (X+h)^{c'}·2/√(c'²+τ²)`, the two legs `c₀∓β`), and
   `tail_band_sum`.  The low leg `c₀−β < 1` needs the `c ≥ 1` hypothesis of the sharp/crude
   off-diagonal relaxed (the assembly's shift step, per the landed `offdiag_window_eval` note).
-  Blocked on stone 5.
+  Was blocked on stone 5.
 
 Stone 8 (`ysqrtL_coda`) remains a flag — the `siegelWalfisz` PNT-lift alternative to the
 concession is named as future work, not built. -/
@@ -1029,14 +960,14 @@ puts every such interval in `shortInterval_vonMangoldt_le`'s regime (`65536 ≤ 
 bounded — the y-gate makes them the ONLY out-of-regime case (the concession is EMPTY).
 `offdiag_widthA_final` feeds this into `offdiag_widthA_sharp` and symmetrizes to the full
 `m ≠ n` off-diagonal: `≤ 4·C/(a−c+1)·(single mass)`, the sharp `1/a` decay with no `hband`, no
-concession.  `C` is `shortInterval_vonMangoldt_le`'s absolute constant (`= 250`).
+concession.  `F, b, c, a` precede `∃ Cb`; in the proof `C = 250` (`shortInterval_vonMangoldt_le`).
 
 The honest constant: `2 a^8` (not the flag's aspirational `a^8`) is the exact concession
 threshold — the `factor 2` is the slack from `e^{1/a} ≤ 2`; it does not change the grade
 (`1/(a−c+1) ≍ 1/a` decay intact). -/
 
 /-- For a symmetric kernel `T`, the full `m ≠ n` off-diagonal is twice its strict lower part. -/
-private lemma sum_ne_eq_two_lt {F : Finset ℕ} {T : ℕ → ℕ → ℝ}
+lemma sum_ne_eq_two_lt {F : Finset ℕ} {T : ℕ → ℕ → ℝ}
     (hsymm : ∀ m n, T m n = T n m) :
     ∑ m ∈ F, ∑ n ∈ F, (if m ≠ n then T m n else 0)
       = 2 * ∑ m ∈ F, ∑ n ∈ F, (if m < n then T m n else 0) := by
@@ -1062,7 +993,7 @@ private lemma sum_ne_eq_two_lt {F : Finset ℕ} {T : ℕ → ℕ → ℝ}
 
 /-- **Stone D core — the `hband` discharge at the y-gate** (`hband_discharge`).  For `4 ≤ a`,
 `Λ`-bounded coefficients, and the y-gate `2·a^8 ≤ n` on `F`, the per-band `Λ`-mass datum of
-`offdiag_widthA_sharp` holds with the absolute constant `C` of `shortInterval_vonMangoldt_le`:
+`offdiag_widthA_sharp` holds for some `Cb ≥ 0` (proof: `shortInterval_vonMangoldt_le`'s `250`):
 every nonempty fiber is a short interval in regime; empty fibers are trivial. -/
 theorem hband_discharge {F : Finset ℕ} {b : ℕ → ℂ} {a : ℝ} (ha4 : 4 ≤ a)
     (hF : ∀ n ∈ F, 1 ≤ n) (hb : ∀ n, ‖b n‖ ≤ ArithmeticFunction.vonMangoldt n)
@@ -1218,7 +1149,7 @@ theorem hband_discharge {F : Finset ℕ} {b : ℕ → ℂ} {a : ℝ} (ha4 : 4 �
 Under the y-gate `2·a^8 ≤ n`, `1 ≤ c ≤ a`, `4 ≤ a`, and `Λ`-bounded coefficients, the FULL
 off-diagonal (`m ≠ n`) norm sum carries the sharp `1/(a−c+1) ≍ 1/a` decay with NO `hband`, NO
 concession: `∑_{m≠n∈F} ‖b_m‖‖b_n‖/(mn)^c·e^{−a|log m−log n|} ≤ 4·C/(a−c+1)·∑_{n∈F} ‖b_n‖/n^c`,
-`C` the absolute constant of `shortInterval_vonMangoldt_le` (`= 250`). -/
+for some `C ≥ 0` (proof: `shortInterval_vonMangoldt_le`'s `250`). -/
 theorem offdiag_widthA_final {F : Finset ℕ} {b : ℕ → ℂ} {c a : ℝ}
     (hc : 1 ≤ c) (hca : c ≤ a) (ha4 : 4 ≤ a)
     (hF : ∀ n ∈ F, 1 ≤ n) (hb : ∀ n, ‖b n‖ ≤ ArithmeticFunction.vonMangoldt n)
@@ -1257,15 +1188,15 @@ under the y-gate `n ≥ 2 T₀^8 ≍ L^4` (so `y ≳ L^4`), whence even `√L·d
 constant-`X` grade lands either way.  The off-diagonal `1/(a−c+1)` decay (from
 `offdiag_widthA_final`) is what removes the `log log X`; that is what mattered.
 
-Exit: `∫_{|τ|≤T₀} ‖P(c+iτ)‖²/√(cw²+τ²) ≤ (2π T₀/cw)·(diagonal + 4·C/(T₀−c+1)·mass)`, `C` the
-absolute `shortInterval` constant — the shape `stone 7` feeds through `mixed_weight_cs` at the
-branch-1 weight (`cw = c₀−α−β`). -/
+Exit: `∫_{|τ|≤T₀} ‖P(c+iτ)‖²/√(cw²+τ²) ≤ (2π T₀/cw)·(diagonal + 4·Cb/(T₀−c+1)·mass)` for some
+`Cb ≥ 0` (proof: `shortInterval_vonMangoldt_le`'s `250`) — the shape `stone 7` feeds through
+`mixed_weight_cs` at the branch-1 weight (`cw = c₀−α−β`). -/
 /-- **Stone 5**, the head weighted second moment on a line `c ≥ 1`: for coefficients `b`
 dominated by `Λ` on a finite `F` past the gate `2 * T₀ ^ 8`, the integral over `|τ| ≤ T₀` of the
 squared Dirichlet polynomial against `1 / √(cw ^ 2 + τ ^ 2)` is at most `2 * π * T₀ / cw` times
 a diagonal sum plus `4 * Cb / (T₀ - c + 1)` times a mass sum, for some `Cb ≥ 0`. Route:
 `band_second_moment` at width `T₀`, `widthA_plancherel`, `offdiag_widthA_final`. Read once in
-this file; no consumer outside it. -/
+this file, and in `FreeWitnessesMoment.lean`. -/
 theorem head_second_moment_grade {F : Finset ℕ} {b : ℕ → ℂ} {c cw T₀ : ℝ}
     (hc : 1 ≤ c) (hcw : 0 < cw) (hT₀ : 4 ≤ T₀) (hcT : c ≤ T₀)
     (hF : ∀ n ∈ F, 1 ≤ n) (hb : ∀ n, ‖b n‖ ≤ ArithmeticFunction.vonMangoldt n)
@@ -1411,15 +1342,15 @@ second moment to `C·mass` (off-diagonal, the `1/(a−c+1)` decay from `offdiag_
 the tiny window diagonal — NO `√L` ramp.  So `crossKer α β ≤ Hbound + (masses)·2(X+h)^{c₀−α−β}`,
 the ramp-free grade.
 
-**The head socket `Hbound` is the last plumbing** (the honest residual, FLAGGED per iron rule 4):
-its discharge threads (i) `mixed_weight_cs` on the RESTRICTED band `|τ| ≤ T₀` (the `L²` sockets
+**The head socket `Hbound` was the last plumbing** (since: `head_integral_discharged`, by masses):
+the plan here threads (i) `mixed_weight_cs` on the RESTRICTED band `|τ| ≤ T₀` (the `L²` sockets
 `k4Poly_sqInt` on the head-indicator-restricted legs — the measure-theoretic plumbing), (ii) the
 change of variables `t ↦ t−t₀`, and (iii) `head_second_moment_grade` at the two lines `c₀∓β`.
 The LOW leg `c₀−β < 1` (for `β > 1/L`) violates `head_second_moment_grade`'s / `offdiag_widthA_
 final`'s `1 ≤ c` — the named `c ≥ 1`-relaxation route (a monotonicity shift `‖b_n‖/n^{c₀−β} ≤
 ‖b_n‖/n^{max(c₀−β,1)}·(X/y)^{(1−c₀+β)₊}` on the window `n < X/y`, absorbing the excess into the
-`(X/y)^{2β}` the S-ladder already carries).  Building that restricted-CS + low-leg shift is the
-terminal assembly's remaining ledge; the τ-split composition and the ramp-free tail stand here. -/
+`(X/y)^{2β}` the S-ladder already carries).  That restricted-CS + low-leg shift has landed since:
+`head_sharp_socket`, `crossKer_grade_decayed`; the τ-split and the ramp-free tail stand here. -/
 /-- `crossKer g X h y c₀ t₀ α β` is at most a carried head bound `Hbound` plus the tail product
 of the two window masses times `2 * (X + h) ^ (c₀ - α - β)`: `head_split_ledger`, then `hhead`
 and `tail_band_sum`. Read once in this file; no consumer outside it. -/
@@ -2078,8 +2009,8 @@ theorem offdiag_widthA_sharp_low {F : Finset ℕ} {b : ℕ → ℂ} {c a Q : ℝ
 The `0 < c ≤ 1` twin of `offdiag_widthA_final`: under the y-gate `2·a^8 ≤ n`, `4 ≤ a`, `Λ`-bounded
 coefficients, and the window `n ≤ Q`, the FULL off-diagonal (`m ≠ n`) carries the sharp `1/a`
 decay with the window-excess `Q^{1−c}` explicit and NO `hband`, NO concession:
-`∑_{m≠n∈F} ‖b_m‖‖b_n‖/(mn)^c·e^{−a|log m−log n|} ≤ 4·C/a·(Q^{1−c}·∑_{n∈F} ‖b_n‖/n^c)`,
-`C` the absolute constant of `shortInterval_vonMangoldt_le` (`= 250`).  The `Q^{1−c}` factor is the
+`∑_{m≠n∈F} ‖b_m‖‖b_n‖/(mn)^c·e^{−a|log m−log n|} ≤ 4·Cb/a·(Q^{1−c}·∑_{n∈F} ‖b_n‖/n^c)`
+for some `Cb ≥ 0` (proof: `shortInterval_vonMangoldt_le`'s `250`).  The `Q^{1−c}` factor is the
 `(X/y)^{1−c}` the S-ladder's `(X/y)^{2β}` bookkeeping absorbs downstream (STATED, not absorbed). -/
 theorem offdiag_widthA_final_low {F : Finset ℕ} {b : ℕ → ℂ} {c a Q : ℝ}
     (hc0 : 0 < c) (hc1 : c ≤ 1) (hca : c ≤ a) (ha4 : 4 ≤ a)
@@ -2117,8 +2048,8 @@ band domination carry no line constraint).  Exit, on the window `n ≤ Q`:
 `shortInterval` constant — the low-leg feed for the SHARP `crossKer` grade (Stone L3). -/
 /-- **Stone L2**, the `0 < c ≤ 1` twin of `head_second_moment_grade`: the same skeleton with
 `offdiag_widthA_final_low` for the off-diagonal, so the mass term carries `4 * Cb / T₀` and the
-factor `Q ^ (1 - c)` of a ceiling `n ≤ Q` on `F`. Read once in this file; no consumer outside
-it. -/
+factor `Q ^ (1 - c)` of a ceiling `n ≤ Q` on `F`. Read once in this file, and in
+`FreeWitnessesMoment.lean`. -/
 theorem head_second_moment_grade_low {F : Finset ℕ} {b : ℕ → ℂ} {c cw T₀ Q : ℝ}
     (hc0 : 0 < c) (hc1 : c ≤ 1) (hcw : 0 < cw) (hT₀ : 4 ≤ T₀)
     (hF : ∀ n ∈ F, 1 ≤ n) (hb : ∀ n, ‖b n‖ ≤ ArithmeticFunction.vonMangoldt n)

@@ -75,8 +75,8 @@ and `𝒥 = {1,…,J}` is one more instantiation at zero further bytes.
 * **§5** `norm_MlamGrChiMask_le_split` and THE DELIVERABLE `MlamGrChiMask_rate`.
 * **§6** the `blockMask` fidelity bridges.
 
-Explicit constants throughout; no `O(·)` in any statement.  The only hypothesis anywhere is
-the corpus's standing slot `MmuChiRate`.
+Explicit constants throughout; no `O(·)` in any statement.  The only analytic hypothesis is
+the standing slot `MmuChiRate`; the rate also asks two bounds on the sums of `maskTailWeight`.
 -/
 
 open scoped BigOperators
@@ -235,16 +235,6 @@ theorem lamTailWeightMask_prime_pow {mask : ℕ → Bool} {p k : ℕ} (r : ℝ) 
 
 /-! ## §3 — THE CONVOLUTION IDENTITY `λ·g_r = λ ∗ v_r` AT THE MASK -/
 
-/-- `λ(p^j) = (−1)^j` (in `ℝ`) at `p` prime (private): `ArithmeticFunction.liouville_apply` with
-`Ω(p^j) = j` (`cardFactors_apply_prime_pow`) — the local factor the mask Euler product reads.
-Read twice in this file; no consumer outside it. -/
-private lemma liouville_prime_pow_real_mask {p : ℕ} (hp : p.Prime) (j : ℕ) :
-    ((ArithmeticFunction.liouville (p ^ j) : ℤ) : ℝ) = (-1) ^ j := by
-  rw [ArithmeticFunction.liouville_apply (pow_ne_zero j hp.ne_zero),
-    ArithmeticFunction.cardFactors_apply_prime_pow hp]
-  push_cast
-  ring
-
 /-- **THE VERIFICATION OF THE CARRIER**, in the orientation the prime-power check likes:
 
   `v_r ∗ λ = λ·g_r`.
@@ -306,8 +296,8 @@ theorem lamTailWeightMask_mul_liouville (mask : ℕ → Bool) (r : ℝ) :
     (lamTailWeightMask_isMultiplicative mask r).map_one]
   simp only [Nat.sub_zero, Nat.add_sub_cancel]
   rw [lamTailWeightMask_prime_pow r hp one_ne_zero, if_pos rfl, lamGrMask_apply,
-    maskOmega_prime_pow hp (Nat.succ_ne_zero j), liouville_prime_pow_real_mask hp,
-    liouville_prime_pow_real_mask hp]
+    maskOmega_prime_pow hp (Nat.succ_ne_zero j), liouville_prime_pow_real hp,
+    liouville_prime_pow_real hp]
   by_cases hm : mask p = true
   · simp only [if_pos hm]
     ring
@@ -435,7 +425,7 @@ theorem MlamGrChiMask_eq_sum {q : ℕ} (χ : DirichletCharacter ℂ q) (t : ℝ)
 
 /-! ## §5 — the rate transfer -/
 
-/-- **THE TWO-ROW SPLIT (UNCONDITIONAL)** at the mask.  Given
+/-- **THE TWO-ROW SPLIT** at the mask.  Given
 * a per-`b` bound `‖M_{λχ̄}(⌊y/b⌋)‖ ≤ B·y/b` on the SMALL range `b ≤ √y`,
 * the window mass `∑_{b ≤ √y} v_r(b)/b ≤ M`,
 * the tail `∑_{√y < b ≤ y} v_r(b)/b ≤ ε`,

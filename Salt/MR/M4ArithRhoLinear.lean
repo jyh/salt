@@ -49,7 +49,7 @@ theorem m4_arith_gate4_rho_L (M : ℕ) (ρ : ℝ) :
 
 /-- **⟦A4ρ — THE ASSEMBLY, ARITHMETIC INCLUDED, AT THE LINEAR DOOR⟧**
 (`m4_chiSummedFreeRow_of_doorArithRho_L`).  `M4ArithRho.m4_chiSummedFreeRow_of_doorArithRho`
-(:617) at `AdoorL`: ⟦item 11⟧ of `m4_second_road_L` at the spliced grade
+(:651) at `AdoorL`: ⟦item 11⟧ of `m4_second_road_L` at the spliced grade
 `m4ChiRowGraded_L M (fun _ H => RSanDoorRho ρ H)`.
 
 THE COMPLETE HYPOTHESIS LIST — `hM`, `hframe`, `hrows`, `hband` are the linear assembly's own
@@ -182,7 +182,7 @@ theorem m4_arith_henv_rho_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ} {C₁ M₀
         ≤ RSanDoorRho ρ H :=
   m4_arith_henv_rho_L harith
 
-/-- `m4_chiSummedFreeRow_of_doorArithRho_L` (:60), at the lever. -/
+/-- `m4_chiSummedFreeRow_of_doorArithRho_L` (:57), at the lever. -/
 theorem m4_chiSummedFreeRow_of_doorArithRho_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
     {Cs Ccc C₁ M₀ ε : ℕ → ℝ} {Kar ρ : ℝ}
     (hM : 1 ≤ M)
@@ -215,7 +215,7 @@ theorem m4_chiSummedFreeRow_of_doorArithRho_L_gk (K : ℕ) {R : ChowlaRegime} {M
     hF.ceil5 (hrows H L q j A s hb) (hband H L q j A s hb) hF.gP1 hF.gRows
     ⟨hF.eps_lo, hF.eps_hi⟩ hF.L4096
 
-/-- `m4_arith_door_exit_rho_L` (:105), at the lever.  ⟦ii⟧ and ⟦iii⟧ are `G`-FREE. -/
+/-- `m4_arith_door_exit_rho_L` (:94), at the lever.  ⟦ii⟧ and ⟦iii⟧ are `G`-FREE. -/
 theorem m4_arith_door_exit_rho_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
     {Cs Ccc C₁ M₀ ε : ℕ → ℝ} {Kar ρ δ₀ : ℝ}
     (hM : 1 ≤ M) (hρ : 0 < ρ) (hρδ : 110525 * ρ ≤ δ₀ ^ 2)
@@ -251,7 +251,7 @@ theorem m4_arith_door_exit_rho_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
   obtain ⟨hL0, hlam⟩ := hHreg H hlo hhi
   exact m4_arith_rs_ceiling_met_rho hρ hρδ hL0 hlam
 
-/-- `m4_arith_door_exit_of_delta_L` (:148), at the lever. -/
+/-- `m4_arith_door_exit_of_delta_L` (:132), at the lever. -/
 theorem m4_arith_door_exit_of_delta_L_gk (K : ℕ) {R : ChowlaRegime} {M : ℕ}
     {Cs Ccc C₁ M₀ ε : ℕ → ℝ} {Kar δ₀ : ℝ}
     (hM : 1 ≤ M) (hδ₀ : 0 < δ₀)

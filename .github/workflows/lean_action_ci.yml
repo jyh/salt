@@ -21,6 +21,12 @@ on:
   #   job reads LEAN_CI_PATHS below), so a PR that changes no input still costs no Lean build.
   pull_request:
   workflow_dispatch:
+    inputs:
+      census:
+        description: "after the build, run the reach census on what it built (a pull request does this by itself)"
+        type: boolean
+        required: false
+        default: false
   schedule:
     # Nightly backstop build (09:00 UTC) so the badge never goes >24h stale.
     # Routine ceremony pushes carry [skip ci]; rung/campaign-end pushes omit it.
@@ -101,6 +107,7 @@ jobs:
       contents: read
     outputs:
       run: ${{ steps.decide.outputs.run }}
+      census: ${{ steps.decide.outputs.census }} # does a changed path set off the reach census (its own `paths:` list)
     steps:
       - uses: actions/checkout@v5
         with:
@@ -244,6 +251,31 @@ jobs:
         with:
           path: .lake/build
           key: salt-lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+      # THE BUILD IS HANDED OVER to the `census` job below, which walks these oleans. Until 2026-12 the reach census was a
+      # run of its own that started from main's cache and built the same modules a second time: 1,079 of them and 264 of
+      # its 300 minutes on #1074 (run 51320909099). It travels as an ARTIFACT kept for one day, never as a cache entry: a
+      # pull request's entry counts against the same 10 GB as main's and can push main's out. One archive, because the
+      # upload action leaves out a hidden directory (`.lake`) and stores a tree file by file. Main's build is about
+      # 1.1 GB packed. Both steps are continue-on-error: a failed hand-over costs the census its short road, not this job
+      # its verdict (the census then starts from main's cache and says so).
+      - name: Pack the build for the reach census
+        if: ${{ github.event_name == 'pull_request' || inputs.census }}
+        continue-on-error: true
+        run: |
+          df -h /
+          tar -I 'zstd -T0 -3' -cf "$RUNNER_TEMP/salt-build.tar.zst" .lake/build
+          ls -l "$RUNNER_TEMP/salt-build.tar.zst"
+          df -h /
+      - name: Hand the build over to the reach census
+        if: ${{ github.event_name == 'pull_request' || inputs.census }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: salt-build-${{ github.sha }}
+          path: ${{ runner.temp }}/salt-build.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
       # The vacuity census and gate (scripts/vacuity_census.py; design: docs/METHODS.md §III.3 item 3).
       # BINDING THROUGH THE `vacuity` JOB BELOW, NOT THROUGH THIS JOB. `continue-on-error` stays, so a red gate
       # leaves `build`, the cache save and cache-retention as they were; the verdict travels in the step output
@@ -275,14 +307,8 @@ jobs:
           python3 scripts/vacuity_census.py selftest
           python3 scripts/vacuity_census.py plants
           python3 scripts/vacuity_census.py census --out "$P/head"
-          # A census that read nothing (a wrong tree, no rows) must not read as a green gate. The head's table lists the
-          # corpus's theorems that carry a hypothesis and the baseline list is, row for row, a census of main; the baseline
-          # can fall behind (a listed theorem deleted) but not by half. The one-half is TYPED, a sanity floor and not a measurement.
-          H=$(wc -l < "$P/head-theorems.tsv"); B=$(wc -l < scripts/vacuity/baseline-theorems.tsv)
-          if [ "$H" -lt $((B / 2)) ]; then
-            echo "VACUITY CENSUS TOO SMALL: $H theorem rows against a baseline list of $B (a census that read nothing is not a green gate)" | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
+          # A census that read nothing (a wrong tree, no rows) does not read as a green gate: the gate itself ends rc 2 when the
+          # table holds under a third of the theorem names that Salt/*.lean declares.
           python3 scripts/vacuity_census.py gate --head "$P/head" --base-ref HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY"
           echo "verdict=GREEN" >> "$GITHUB_OUTPUT"
       - name: Upload the vacuity census tables
@@ -317,6 +343,18 @@ jobs:
       #    red-check repair. The Pages permissions above are left untouched for it.
 
   # ══ THE CHECK THAT ALWAYS REPORTS ════════════════════════════════════════════
+  # The reach census (reach_census.yml) on what `build` built. It is not a required check, and a red one leaves every
+  # other job of this run as it was. Skipped when `build` did not succeed: a skip is no verdict, never a pass.
+  census:
+    name: reach census
+    needs: [inputs, build]
+    if: ${{ !cancelled() && needs.build.result == 'success' && ((github.event_name == 'pull_request' && needs.inputs.outputs.census != 'false') || inputs.census) }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reach_census.yml
+    with:
+      handed: salt-build-${{ github.sha }}
+
   # `build` cannot be a required check for this: it is skipped on a PR that changes no input, and the census
   # step cannot fail it. This job reports on every run, and passes only on positive evidence: the census step
   # wrote `verdict=GREEN`, or the decision said no input changed and `build` was skipped.

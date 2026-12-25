@@ -345,9 +345,9 @@ theorem landau_one_exceptional_at {q : ℕ} [NeZero q] {χ : DirichletCharacter 
 /-! ## 5. The S4/S5-facing endpoints -/
 
 /-- **S3e — Landau's one-exceptional-zero theorem (per modulus), distinctness half.** There is
-an explicit `c₁ > 0` (`c₁ = 1/5000`) such that for every primitive real (quadratic) Dirichlet
-character `χ ≠ 1` mod `q`, the window `1 − c₁/log(4q) ≤ β` contains at most one real zero of
-`L(·,χ)`: any two such zeros coincide. (`β < 1` is automatic — `L(·,χ)` does not vanish on
+a constant `c₁ > 0` (the proof takes `c₁ = 1/5000`) such that for every primitive real (quadratic)
+Dirichlet character `χ ≠ 1` mod `q`, the window `1 − c₁/log(4q) ≤ β` contains at most one real zero
+of `L(·,χ)`: any two such zeros coincide. (`β < 1` is automatic — `L(·,χ)` does not vanish on
 `Re s ≥ 1` for `χ ≠ 1`.) The cross-modulus Page half is S4-wave material, not here. -/
 theorem landau_one_exceptional :
     ∃ c₁ : ℝ, 0 < c₁ ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),
@@ -358,9 +358,9 @@ theorem landau_one_exceptional :
   intro q hNe χ hχ _hsq hχ1 β₁ β₂ hz₁ hz₂ hw₁ hw₂
   exact (landau_one_exceptional_at hχ hχ1 hz₁ hz₂ hw₁ hw₂).1
 
-/-- **S3e — the multiplicity strengthening: the exceptional zero is simple.** Same constant
-`c₁ = 1/5000`: any real zero of `L(·,χ)` in the window has `analyticOrderAt = 1` — the
-factorization-independent simplicity statement the S5 residue extraction consumes
+/-- **S3e — the multiplicity strengthening: the exceptional zero is simple.** There is `c₁ > 0`
+(the proof takes `c₁ = 1/5000`): any real zero of `L(·,χ)` in the window has `analyticOrderAt = 1` —
+the factorization-independent simplicity statement the S5 residue extraction consumes
 (`analyticOrderAt_eq_of_factorization` converts it back into any S2-endpoint factorization's
 multiplicity `m β = 1`). -/
 theorem landau_one_exceptional_simple :

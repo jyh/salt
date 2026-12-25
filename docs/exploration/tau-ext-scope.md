@@ -6,7 +6,7 @@ packaging + interface landed (`Salt/SW/TauExt.lean`, 366 ln, 9 decls + 1 def, 3-
 
 ## The question
 
-`dh_repulsion_ordered` (`Salt/SW/TBalR8.lean:1784`) — the landed Deuring–Heilbronn repulsion —
+`dh_repulsion_ordered` (`Salt/SW/TBalR8.lean:2555`) — the landed Deuring–Heilbronn repulsion —
 hypothesizes `|Im ρ| ≤ 1`. N2's exit lemma `efZeroSumM_spend_at_efHeight` wants a real-part
 ceiling `β` at the campaign box `|Im ρ| ≤ efHeight q + 2 = (log q + 2)⁴ + 2`. Is the height-1
 restriction *packaging* (a compactness box chosen for convenience) or *analysis* (the engine
@@ -25,7 +25,7 @@ Traced at the bytes. `|ρ.im| ≤ 1` is consumed in the proof at exactly these s
 | `TBalR8.lean:1623` (`C2Rho_le`) | the crude `‖ρ‖ ≤ 2` |
 
 and nowhere else. Every `β₀`-side use of `hZ` is at a **real** point (`hZ (β₀ : ℂ)`,
-`DHCore.lean:352,713`; `DHExtractW.lean:319,1187`; `CrushE.lean:225`) — height 0, already
+`DHCore.lean:352,713`; `DHExtractW.lean:319,1187`; `CrushE.lean:213`) — height 0, already
 height-free. There is no contour at height 1, no strip integral, no compactness box in the
 engine: the detector floor, the R1 shift, the row caps and the exponent balance never see
 `Im ρ` except through `Q = q(|Im ρ| + 2)`, which is the contract's **own** base and is already

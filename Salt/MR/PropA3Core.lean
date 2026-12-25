@@ -106,7 +106,7 @@ theorem dist_split_fgJ_branch_b {f : ℕ → ℂ} (hf : ∀ n, ‖f n‖ ≤ 1) 
 
 /-- The numeric anchor `e^e ≤ 2X + 16` for `X ≥ e`: since `X ≥ e > 2.718`,
 `2X + 16 > 21.4`, while `e^e ≤ e³ = e^1³ < 2.7183³ < 21`. -/
-private lemma expexp_le_two_X {X : ℝ} (hX : Real.exp 1 ≤ X) :
+lemma expexp_le_two_X {X : ℝ} (hX : Real.exp 1 ≤ X) :
     Real.exp (Real.exp 1) ≤ 2 * X + 16 := by
   have he1u : Real.exp 1 < 2.7182818286 := Real.exp_one_lt_d9
   have he1l : (2.7182818283 : ℝ) < Real.exp 1 := Real.exp_one_gt_d9
@@ -133,7 +133,7 @@ private lemma logloglog_two_X_nonneg {X : ℝ} (hX : Real.exp 1 ≤ X) :
 
 /-- Monotonicity of the triple log: `logloglog(b+16) ≤ logloglog(2X+16)` for
 `0 ≤ b ≤ X` (all inner arguments stay `> e`, so each `Real.log` is monotone). -/
-private lemma logloglog_mono_of_le {b X : ℝ} (hb : 0 ≤ b) (hbX : b ≤ X) :
+lemma logloglog_mono_of_le {b X : ℝ} (hb : 0 ≤ b) (hbX : b ≤ X) :
     Real.log (Real.log (Real.log (b + 16)))
       ≤ Real.log (Real.log (Real.log (2 * X + 16))) := by
   have hX0 : 0 ≤ X := le_trans hb hbX

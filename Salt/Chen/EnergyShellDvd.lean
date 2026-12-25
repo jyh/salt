@@ -29,8 +29,8 @@ The frozen shell constant is `shellBoundDvd X Y Q δ := 2(1+log Y)·√(Q²/δ+1
 is NOT defeq to `shellBound` (it carries `Q²/((1:ℕ):ℝ)`, not `Q²`), so a comparison
 lemma `shellBoundDvd_one` is provided; the `δ = 1` `example` recovers `energy_shell`.
 
-The private helper `bilin_cutoff_eq` of `Salt/Chen/GeneralBV.lean` is reproved here
-(identical proof) as it is not exported.
+The helper `bilin_cutoff_eq` is read from `Salt/Chen/GeneralBV.lean`, where it is public since
+O13-e batch 2.
 
 Only `[propext, Classical.choice, Quot.sound]` are used (via `bilinear_LS_shell_dvd`).
 
@@ -45,32 +45,6 @@ open scoped BigOperators
 
 /-! ## 0. The vacuous-cutoff identity (reproof of `GeneralBV`'s private lemma) -/
 
-/-- With the cutoff taken at `X·Y` the sharp-cutoff bilinear character sum is
-vacuously unrestricted and equals the split product `A(χ)·B(χ)`.  Reproof of the
-private `Salt.Chen.bilin_cutoff_eq`. -/
-private lemma bilin_cutoff_eq' {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
-    (α β : ℕ → ℂ) (X Y : ℕ) :
-    (∑ m ∈ Finset.Icc 1 X, ∑ n ∈ (Finset.Icc 1 Y).filter (fun n => m * n ≤ X * Y),
-        α m * β n * χ ((m * n : ℕ) : ZMod q))
-      = bilinTwist α X q χ * bilinTwist β Y q χ := by
-  have hstep : (∑ m ∈ Finset.Icc 1 X, ∑ n ∈ (Finset.Icc 1 Y).filter (fun n => m * n ≤ X * Y),
-        α m * β n * χ ((m * n : ℕ) : ZMod q))
-      = ∑ m ∈ Finset.Icc 1 X, ∑ n ∈ Finset.Icc 1 Y,
-          α m * β n * χ ((m * n : ℕ) : ZMod q) := by
-    refine Finset.sum_congr rfl (fun m hm => ?_)
-    rw [Finset.mem_Icc] at hm
-    refine Finset.sum_congr ?_ (fun _ _ => rfl)
-    apply Finset.filter_true_of_mem
-    intro n hn
-    rw [Finset.mem_Icc] at hn
-    exact Nat.mul_le_mul hm.2 hn.2
-  rw [hstep]
-  unfold bilinTwist
-  rw [Finset.sum_mul_sum]
-  refine Finset.sum_congr rfl (fun m _ => ?_)
-  refine Finset.sum_congr rfl (fun n _ => ?_)
-  rw [Salt.LS.chi_cast_mul]; ring
-
 /-! ## 1. The `bilinTwist`-form δ-shell -/
 
 open Classical in
@@ -82,7 +56,7 @@ For `1 ≤ δ`, restricting the modulus sum to multiples of `δ` sharpens the fr
   ≤ 2(1+log Y)·√(Q²/δ+13(X+1))·√(Q²/δ+13(Y+1))·√X·√Y.
 ```
 Consumes `Salt.BV.bilinear_LS_shell_dvd` at the vacuous cutoff `X·Y` (so the shell's
-bilinear character sum is exactly `A(χ)·B(χ)` by `bilin_cutoff_eq'`), the `L²` masses
+bilinear character sum is exactly `A(χ)·B(χ)` by `bilin_cutoff_eq`), the `L²` masses
 `∑‖α‖², ∑‖β‖²` bounded by `X, Y`. -/
 theorem bilinTwist_energy_le_dvd {X Y Q δ : ℕ} (hδ1 : 1 ≤ δ) (hQ : 2 ≤ Q) (hY : 0 < Y)
     (α β : ℕ → ℂ) (hα : ∀ m, ‖α m‖ ≤ 1) (hβ : ∀ n, ‖β n‖ ≤ 1) :
@@ -108,7 +82,7 @@ theorem bilinTwist_energy_le_dvd {X Y Q δ : ℕ} (hδ1 : 1 ≤ δ) (hQ : 2 ≤ 
     haveI : NeZero q := ⟨by omega⟩
     congr 1
     refine Finset.sum_congr rfl (fun χ _ => ?_)
-    rw [bilin_cutoff_eq' χ α β X Y]
+    rw [bilin_cutoff_eq χ α β X Y]
   rw [hrw]
   refine le_trans (bilinear_LS_shell_dvd hδ1 hQ hY α β (X * Y)) ?_
   -- The `L²` masses are ≤ X, Y.

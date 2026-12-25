@@ -14,8 +14,8 @@ comments (doc comments included), and accepting the optional `module` / `prelude
 `import` written later in a file (or inside a comment) is not an import. The closure is taken from the
 root module over in-tree modules; out-of-tree imports (Mathlib, Lean, Init, Std) end a chain.
 
-Usage: check_root_closure.py [--repo DIR] [--root Salt] [--allow FILE]   rc 0 all reached, 1 a file unreached
-       check_root_closure.py --self-test                                  rc 0 iff every arm holds
+Usage: python3 scripts/check_root_closure.py [--repo DIR] [--root Salt] [--allow FILE]   rc 0 all reached, 1 a file unreached
+       python3 scripts/check_root_closure.py --self-test                                  rc 0 iff every arm holds
        (rc 1 also when the lakefile moves what a bare build builds, or the listing under the root is empty)
 --allow FILE: one module name per line (`#` comments), each a declared exception; an allowed module that IS
 reached, or that names no file, is itself a finding (a stale exception).
@@ -279,6 +279,21 @@ def self_test() -> int:
         open(allow, "w").write("")
         rc, out = conf_run(lake, ["Salt.lean"])
         expect("an empty population reads rc 1", rc == 1 and "an empty population proves nothing" in out)
+        bin_d = os.path.join(d, "stub_bin")
+        os.makedirs(bin_d, exist_ok=True)
+        gstub = os.path.join(bin_d, "git")
+        env = {**os.environ, "PATH": bin_d + os.pathsep + os.environ.get("PATH", "")}
+        w("lakefile.toml", lake)
+        w("Salt.lean", "import Salt.A\n")
+        w("Salt/A.lean", "")
+        w("Salt/Orphan.lean", "")
+        open(gstub, "w").write("#!/bin/sh\nprintf 'Salt.lean\\0Salt/A.lean\\0'\n")
+        os.chmod(gstub, 0o755)
+        c_ok = subprocess.run([sys.executable, os.path.abspath(__file__), "--repo", d], env=env, capture_output=True, text=True).returncode
+        open(gstub, "w").write("#!/bin/sh\nprintf 'Salt.lean\\0Salt/A.lean\\0Salt/Orphan.lean\\0'\n")
+        os.chmod(gstub, 0o755)
+        c_bad = subprocess.run([sys.executable, os.path.abspath(__file__), "--repo", d], env=env, capture_output=True, text=True).returncode
+        expect(f"CLI verdict: clean -> rc 0, unreached orphan -> rc 1 (got {(c_ok, c_bad)})", (c_ok, c_bad) == (0, 1))
     print(f"check_root_closure --self-test: {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 

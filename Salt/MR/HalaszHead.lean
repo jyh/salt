@@ -41,22 +41,22 @@ M-dependence power-count (the `(mn)^{−c}` decay alone kills the `(X/y)²`).
 
 ## T-0 PREPARATION — the fgJ-instantiated ball-decay scaffolding
 
-The T-0 assembly (Lift Step 3) discharges `halasz_ball_decay`'s three binders
+The T-0 assembly (Lift Step 3) was to discharge `halasz_ball_decay`'s three binders
 (`HalaszCore.lean:444-446`) `hsplit`/`hhead`/`htail` at the concrete seam data,
-producing `halasz_ball_decay_unconditional` ⟹ `T1_pointwise_decay` unconditional.
-The `hhead` binder awaits Part 1's `prop21_unconditional` (H-EXIT); it is NOT
-available yet.  This file lands the pieces that consume ONLY landed inputs:
+making `halasz_ball_decay` ⟹ `T1_pointwise_decay` unconditional.
+The `hhead` binder awaited Part 1's H-EXIT (since: `prop21_unconditional_uniform`,
+`Prop21Uniform.lean`).  This file lands the pieces that consume ONLY landed inputs:
 
 * `head_prep_utail` — the `htail` discharge from `s2_tail_ledger` (the tail ledger
   restated in the `(log X)^{−1/2}` rpow shape `halasz_ball_decay` demands).
 * `hhead_supplier_fgJ` — the fgJ-instantiated `halasz_ball_decay`, carrying the
   S1′-produced `hhead` as a NAMED hypothesis (the conditional-assembly house form,
-  awaiting Part 1's H-EXIT).
+  written before Part 1's H-EXIT landed).
 * `T1_decay_fgJ` — the fgJ-instantiated `T1_pointwise_decay`, likewise conditional.
 
-**fgJ-instantiation architecture note (freeze, verified at dispatch).**  `ball_decay`
+**fgJ-instantiation architecture note (freeze, verified at dispatch).**  `halasz_ball_decay`
 is applied with its `f`-slot = `fgJ f t₀ y Y` (the seam's windowed–twisted `f`),
-1-bounded via `norm_fgJ_le` (non-multiplicative — but `ball_decay` needs only
+1-bounded via `norm_fgJ_le` (non-multiplicative — but `halasz_ball_decay` needs only
 1-boundedness, so it type-checks), and its `g`-slot = the center character
 `costwist t` (1-bounded via `norm_costwist_le`).  The squared distance is, since J0,
 `M = M_range (fgJ f t₀ y Y) X T` (was the center value).  The analytic `hhead`/`htail`/`hsplit`
@@ -78,48 +78,19 @@ The Cauchy–Schwarz cross bound (`k4_cross_le_sqrt` in `HalaszSeam`, private th
 is re-derived here as `k4_cross_CS` so `contour_A13_A14_head_sharp` is
 unconditional, a true drop-in for `contour_A13_A14_head_wired`. -/
 
-/-- `k4Poly F b c` is continuous in `t` (re-derivation of `HalaszSeam`'s private
-`k4Poly_continuous`, needed for the CS integrability gate). -/
-private lemma k4Poly_cont (F : Finset ℕ) (b : ℕ → ℂ) {c : ℝ}
-    (hF : ∀ n ∈ F, 1 ≤ n) : Continuous (fun t : ℝ => k4Poly F b c t) := by
-  simp only [k4Poly_eq]
-  refine continuous_finsetSum _ (fun n hn => ?_)
-  have hn1 : 1 ≤ n := hF n hn
-  have hnpos : 0 < n := hn1
-  have hn0 : (n : ℂ) ≠ 0 := by exact_mod_cast Nat.one_le_iff_ne_zero.mp hn1
-  have hbase : Continuous (fun t : ℝ => (n : ℂ) ^ ((c : ℂ) + (t : ℂ) * I)) :=
-    (by fun_prop : Continuous fun t : ℝ => (c : ℂ) + (t : ℂ) * I).const_cpow (Or.inl hn0)
-  refine continuous_const.div hbase (fun t => ?_)
-  have hne : ‖(n : ℂ) ^ ((c : ℂ) + (t : ℂ) * I)‖ ≠ 0 := by
-    rw [Complex.norm_natCast_cpow_of_pos hnpos]
-    exact (Real.rpow_pos_of_pos (by exact_mod_cast hnpos) _).ne'
-  exact fun h => hne (by rw [h, norm_zero])
-
-/-- Pointwise coefficient-mass bound (re-derivation of the private `k4Poly_norm_le`). -/
-private lemma k4Poly_massle {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc : 0 ≤ c)
-    (hF : ∀ n ∈ F, 1 ≤ n) (t : ℝ) :
-    ‖k4Poly F b c t‖ ≤ ∑ n ∈ F, ‖b n‖ := by
-  refine (norm_sum_le _ _).trans (Finset.sum_le_sum (fun n hn => ?_))
-  have hn1 : 1 ≤ n := hF n hn
-  have hnpos : 0 < n := hn1
-  rw [norm_div, Complex.norm_natCast_cpow_of_pos hnpos]
-  have hre : ((c : ℂ) + (t : ℂ) * I).re = c := by simp
-  rw [hre]
-  exact div_le_self (norm_nonneg _) (Real.one_le_rpow (by exact_mod_cast hn1) hc)
-
 /-- Poisson-weighted square integrability (re-derivation of `k4Poly_sq_integrable`). -/
 private lemma k4Poly_sqInt {F : Finset ℕ} {b : ℕ → ℂ} {c : ℝ} (hc : 0 < c)
     (hF : ∀ n ∈ F, 1 ≤ n) :
     Integrable (fun t : ℝ => ‖k4Poly F b c t‖ ^ 2 / (c ^ 2 + t ^ 2)) := by
   have hcont : Continuous (fun t : ℝ => ‖k4Poly F b c t‖ ^ 2 / (c ^ 2 + t ^ 2)) :=
-    (((k4Poly_cont (c := c) F b hF).norm).pow 2).div (by fun_prop)
+    (((k4Poly_continuous (c := c) F b hF).norm).pow 2).div (by fun_prop)
       (fun t => by positivity)
   refine ((Salt.SW.integrable_inv_c_sq_add_sq hc).const_mul ((∑ n ∈ F, ‖b n‖) ^ 2)).mono'
     hcont.aestronglyMeasurable ?_
   filter_upwards with t
   rw [Real.norm_of_nonneg (by positivity), div_eq_mul_inv]
   refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-  exact pow_le_pow_left₀ (norm_nonneg _) (k4Poly_massle hc.le hF t) 2
+  exact pow_le_pow_left₀ (norm_nonneg _) (k4Poly_norm_le hc.le hF t) 2
 
 /-- **CS cross bound** (re-derivation of `HalaszSeam`'s private `k4_cross_le_sqrt`).
 The weighted `L²` Cauchy–Schwarz on the Poisson kernel; EXACT (no log). -/
@@ -144,10 +115,10 @@ private lemma k4_cross_CS {F G : Finset ℕ} {bA bB : ℕ → ℂ} {c : ℝ} (hc
   have hvsq2 : ∀ t : ℝ, v t ^ 2 = ‖k4Poly G bB c t‖ ^ 2 / (c ^ 2 + t ^ 2) := by
     intro t; simp only [hv, div_pow, Real.sq_sqrt (hwpos t).le]
   have hcontu : Continuous u :=
-    (k4Poly_cont (c := c) F bA hF).norm.div hden
+    (k4Poly_continuous (c := c) F bA hF).norm.div hden
       (fun t => (Real.sqrt_pos.mpr (hwpos t)).ne')
   have hcontv : Continuous v :=
-    (k4Poly_cont (c := c) G bB hG).norm.div hden
+    (k4Poly_continuous (c := c) G bB hG).norm.div hden
       (fun t => (Real.sqrt_pos.mpr (hwpos t)).ne')
   have humem : MemLp u 2 volume := by
     rw [memLp_two_iff_integrable_sq hcontu.aestronglyMeasurable]
@@ -256,7 +227,7 @@ theorem contour_A13_A14_head_sharp
 
 Everything below consumes ONLY landed inputs (`s2_tail_ledger`, `halasz_ball_decay`,
 `T1_pointwise_decay`, `norm_fgJ_le`, `norm_costwist_le`).  The `hhead` binder is
-carried as a NAMED hypothesis, awaiting Part 1's `prop21_unconditional` (H-EXIT). -/
+carried as a NAMED hypothesis (written before Part 1's H-EXIT landed). -/
 
 /-- **`htail` discharge (`head_prep_utail`).**  The S2′ tail ledger `s2_tail_ledger`
 restated in the `(log X)^{−1/2}` rpow shape that `halasz_ball_decay`'s `htail` binder
@@ -273,12 +244,6 @@ theorem head_prep_utail {Lx X Csup : ℝ} (hL : 1 < Lx) (hX : 0 ≤ X) (hC : 0 �
     rw [Real.sqrt_eq_rpow, ← Real.rpow_neg hLpos.le,
       show -(1 / 2 : ℝ) = -(1 : ℝ) / 2 by norm_num]
   rw [hbridge]
-
-/-- **`hsplit` bookkeeping (`head_prep_split`).**  The ball contribution `U` is,
-by construction, the sum of its head and tail parts (the S1′ representation's
-head/tail split of `U`).  Vacuous algebra — recorded so the assembly's three
-binders are all named. -/
-theorem head_prep_split (Uhead Utail : ℝ) : Uhead + Utail = Uhead + Utail := rfl
 
 /-- **The fgJ-instantiated ball decay (`hhead_supplier_fgJ`).**  `halasz_ball_decay`
 applied at `f`-slot `= fgJ f t₀ y Y` (1-bounded via `norm_fgJ_le`) and `g`-slot `=
@@ -313,7 +278,7 @@ theorem hhead_supplier_fgJ {f : ℕ → ℂ} (hf : ∀ n, ‖f n‖ ≤ 1) (t₀
 fgJ instantiation, carrying the R3.1 floor `M ≥ (1/32)·loglog X` and the (still
 conditional) `hhead`.  Concludes the `≪ X·(log X)^{−1/(32e)+o(1)}` grade for the
 windowed–twisted seam datum (AMENDMENT B4: `hhead` in the `e^{−cM}` shape, `c = 1/e`).
-Consumes only landed inputs; awaits Part 1 for the `hhead` discharge.
+Consumes only landed inputs; `hhead` stays a hypothesis.
 
 **AMENDMENT J0 (JYH-ratified 2026-07-23).**  `M = M_range (fgJ f t₀ y Y) X T` is GHS
 Lemma 1's range-minimum (was center-M); the floor `hfloor` is now the range-min form,

@@ -34,11 +34,11 @@ derives reality of F-witnesses from the same landed ZFR.
 |---|---|---|
 | `FulcrumQualityMin`, `SiegelModulusUnbounded` (interface, UNPROVEN), `imsz_implies_fulcrum_of_gadget` | `Salt/Fulcrum/Basic.lean:61,73,193` | statement layer |
 | `zero_free_region_all` | `Salt/SW/ZeroFreeReal.lean:611` | complex/non-quadratic ZFR, effective |
-| `siegel_theorem` (ε-quantified, INEFFECTIVE C) | `Salt/SW/SiegelClose.lean:848-851`; ineffective choice at :857 via `siegel_dichotomy` (`Salt/SW/Siegel.lean:227-238`, `Classical.em`) | zero-free, q^{-ε} |
+| `siegel_theorem` (ε-quantified, INEFFECTIVE C) | `Salt/SW/SiegelClose.lean:835-838`; ineffective choice at :844 via `siegel_dichotomy` (`Salt/SW/Siegel.lean:227-238`, `Classical.em`) | zero-free, q^{-ε} |
 | `LFunction_one_re_le_mvt` / `_sharp` | `Salt/SW/SiegelFinal.lean:106-109` (27√f(1+log f)); `Salt/SW/SiegelClose.lean:461-464` ((1−β)·25e(1+log f)²) | zero ⟹ L(1) CAP |
 | `L1_lower_siegel` | `Salt/SW/DHCore.lean:808-816` | deep zero ⟹ L(1) ≥ 0.27(1−β₀)(2−β₀), guard-gated |
 | `LFunction_one_re_ge_partial`, `dh_repulsion_partial` | `Salt/SW/DHClose.lean:105-109,154-160` | unconditional truncation/repulsion |
-| `dh_repulsion_ordered` (effective b,c,k) | `Salt/SW/TBalR8.lean:1784-1791` (constants built :1768-1779) | real zero repels complex zeros |
+| `dh_repulsion_ordered` (effective b,c,k) | `Salt/SW/TBalR8.lean:2555-2562` (constants built :2571-2606) | real zero repels complex zeros |
 | SW chain: `psi1_char_bound` → `psi1AP_main_bound` → `siegelWalfisz_holds` | `Salt/SW/CharDispatch.lean:317-324`, `Salt/SW/Fold.lean:157-174,282-311`, `Salt/SW/Gate.lean:150` | the gate |
 | `NoSiegelZeros`/`IMSZ`/HB defs + equivalences | `Salt/TwinBar/SiegelTwin.lean:76-98,111-131` | dichotomy frame |
 | MV vol. 3 (staged) | `docs/sources/montgomery3.txt` | classical grounding (below) |
@@ -98,7 +98,7 @@ Classical grounding: MV Cor 24.25 + the effectivity remark montgomery3.txt:7612-
 
 **Eat list** (every landed consumer of `siegelWalfisz_holds` upgrades from
 ∃K-ineffective to effective-K): `bounded_gaps_unconditional` (`Gate.lean`, audit
-`SW/All.lean:226`) — effective localization of bounded-gap prime pairs;
+`SW/All.lean:257`) — effective localization of bounded-gap prime pairs;
 `Salt.BV.bounded_gaps_of_siegelWalfisz` (BV chain); Chen (`Salt/Chen/BetaSW.lean:223`);
 Maynard (`Salt/Maynard/GehSW.lean:214`); Goldbach (`Salt/Goldbach/A1.lean:332`,
 `psi_BV_of_siegelWalfisz'` at saving 11); the Chowla spine's PNT input
@@ -139,12 +139,12 @@ effective class-number bounds h(−d) ≫ √d/log d (MEMORY; no corpus consumer
   registered HB-ENGINE campaign and `HeathBrownStatement` (`SiegelTwin.lean:92`) target
   the OTHER arm. Under ¬F, `HeathBrownDichotomy` (`SiegelTwin.lean:97`) resolves to its
   right disjunct (via D2) — with NO twin-prime yield. ¬F buys constants, not twins.
-- Deuring–Heilbronn as leverage: `dh_repulsion_ordered` (TBalR8.lean:1784) and the T-BAL
+- Deuring–Heilbronn as leverage: `dh_repulsion_ordered` (TBalR8.lean:2555) and the T-BAL
   product stay true (unconditional, effective constants) but their intended fuel — a β₀
   of extreme quality boosting the ZFR — has no witnesses above Q₀. Classical mirror:
   Cor 28.15 (montgomery3.txt:21743-21757) becomes vacuous when β₁ doesn't exist.
 - `siegel_theorem` itself is SUPERSEDED, not effectivized: ¬F does not shrink the
-  dichotomy window δ = min(ε/36,1/20) (SiegelClose.lean:853), and zeros in
+  dichotomy window δ = min(ε/36,1/20) (SiegelClose.lean:840), and zeros in
   [1−δ, 1−1/(C⋆ log q)] remain possible at every q — the ε-statement's constant stays
   ineffective under ¬F. Its one load-bearing use (Fold.lean:167) is what D3 replaces.
 

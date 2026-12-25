@@ -34,7 +34,7 @@ socket working point:
 * `log H ≥ e^{50} ≥ 10^{21}` — write `v := log H`;
 * `μ_X := log Nd ≥ √H = e^{v/2}` (`s13_socketBase_logA_ge_sqrt`);
 * the family's OWN lower binder `hTlo : Nd/2^j ≤ T_ann` (the `hcapWS` slot's `T`-binder at
-  `T_ann = 2T`, `S12Compose:328`) plus `2^j ≤ H` (from `SocketBase`'s `j ≤ Nat.log 2 L` and
+  `T_ann = 2T`, `S12Compose:335`) plus `2^j ≤ H` (from `SocketBase`'s `j ≤ Nat.log 2 L` and
   `L ≤ H`) gives `log T_ann ≥ log Nd − log H ≥ ½·log Nd ≥ ½·√H`.
 
 ⟦THE NEAR-KILL, WALKED BACK⟧ **`TannGate` is NOT the binding `T`-floor** — `hTlo` is.  Every
@@ -59,7 +59,7 @@ and `Ks ≥ e^{-3v/16}`; the margins `√H ≥ e^{5·10^{20}}`, `3v/16 ≥ 1.8·
 round `100`s are chosen for legibility, not for tightness.
 
 `Q2_reg` is NOT proved here: it is a genuine `M`-vs-`H` comparison, and it is already supplied
-upstream by the `hcapWS`-adjacent slot (`S12Compose:322-323`).  It enters as a hypothesis and
+upstream by the `hcapWS`-adjacent slot (`S12Compose:329-330`).  It enters as a hypothesis and
 is re-exported by the bundle so the seal gets eight fields from one call.
 
 `PortNonVacuous.gates_jointly_satisfiable:75` is the proof-body MODEL for §3 but is the WRONG
@@ -529,7 +529,7 @@ theorem capfloor_floor4 {R : ChowlaRegime} {M H L q j A s Nd : ℕ} {Ks Tann : �
 /-! ### §4 — the razor pair `QTann` / `kappa30Q` (fields `S13FramesB:999`, `:1001`)
 
 Both read `Q2_reg` (the band gate `log 𝒬K₂ ≤ √(log Nd)`), which is supplied by the
-`hcapWS`-adjacent slot (`S12Compose:322-323`) and enters here as a hypothesis. -/
+`hcapWS`-adjacent slot (`S12Compose:329-330`) and enters here as a hypothesis. -/
 
 /-- `1 < 𝒬K₂` at every `M ≥ 1` — the positivity `kappa30_of_TannGate` asks for. -/
 theorem capfloor_one_lt_QK2 {M : ℕ} (hM : 1 ≤ M) :
@@ -633,8 +633,8 @@ theorem capfloor_kappa30Q {R : ChowlaRegime} {M H L q j A s Nd : ℕ} {Tann : �
 
 ⟦THE SHARED BINDER⟧ `SocketBase R M H L q j A s` + the capstone's absorbed
 `loglogFloor50 ≤ R.Hlo` + `1 ≤ M` + a base `Nd ≥ A` (in the wire `Nd = A + s`) + the family's
-OWN lower height binder `hTlo : Nd/2^j ≤ T_ann` (`S12Compose:328` at `T_ann = 2T`) + `Q2_reg`
-(supplied at `S12Compose:322-323`).
+OWN lower height binder `hTlo : Nd/2^j ≤ T_ann` (`S12Compose:335` at `T_ann = 2T`) + `Q2_reg`
+(supplied at `S12Compose:329-330`).
 
 ⟦THE CONSTANT REGISTER — three lines, stated not buried⟧
 `hT₀ : T₀ ≤ e^{e^{100}}`, `hKq : Kq ≤ e^{100}`, `hKs : e^{-100} ≤ Ks`.  Nothing is assumed
@@ -676,7 +676,7 @@ theorem s13CapFloor_all {R : ChowlaRegime} {M H L q j A s Nd : ℕ} {T₀ Kq Ks 
 
 /-! ## §GK — the G-lever twin -/
 
-/-- `capfloor_one_lt_QK2 (:541)` at the lever. -/
+/-- `capfloor_one_lt_QK2 (:535)` at the lever. -/
 theorem capfloor_one_lt_QK2_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :
     1 < ((calQK (Adoor M) (s13GK K M) M 2 : ℕ) : ℝ) := by
   have hA : 0 < Adoor M := by rw [Adoor]; positivity
@@ -692,7 +692,7 @@ theorem capfloor_one_lt_QK2_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :
     omega
   exact_mod_cast h
 
-/-- `capfloor_QTann (:604)` at the lever.  `Q2_reg` is a HYPOTHESIS, so the `2^K`
+/-- `capfloor_QTann (:598)` at the lever.  `Q2_reg` is a HYPOTHESIS, so the `2^K`
 it gains rides in. -/
 theorem capfloor_QTann_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s Nd : ℕ} {Tann : ℝ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hb : SocketBase R M H L q j A s) (hAN : A ≤ Nd) (hM : 1 ≤ M)
@@ -712,7 +712,7 @@ theorem capfloor_QTann_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s Nd : ℕ} 
         Real.exp_le_exp.mpr (by linarith)
     _ ≤ (q : ℝ) * Tann := hgate
 
-/-- `capfloor_kappa30Q (:624)` at the lever. -/
+/-- `capfloor_kappa30Q (:618)` at the lever. -/
 theorem capfloor_kappa30Q_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s Nd : ℕ} {Tann : ℝ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hb : SocketBase R M H L q j A s) (hAN : A ≤ Nd) (hM : 1 ≤ M)
     (hTlo : ((Nd : ℕ) : ℝ) / ((2 ^ j : ℕ) : ℝ) ≤ Tann)
@@ -726,7 +726,7 @@ theorem capfloor_kappa30Q_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s Nd : �
 
 /-! ### §5 — ⟦THE BUNDLE⟧ the eight fields at the shared binder + the register -/
 
-/-- `s13CapFloor_all (:652)` at the lever. -/
+/-- `s13CapFloor_all (:646)` at the lever. -/
 theorem s13CapFloor_all_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s Nd : ℕ} {T₀ Kq Ks Tann : ℝ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hb : SocketBase R M H L q j A s) (hM : 1 ≤ M) (hAN : A ≤ Nd)
     (hTlo : ((Nd : ℕ) : ℝ) / ((2 ^ j : ℕ) : ℝ) ≤ Tann)

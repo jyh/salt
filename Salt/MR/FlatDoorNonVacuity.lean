@@ -22,7 +22,7 @@ The route is three steps, all about landed objects and all UNCONDITIONAL:
 * `crownNV_expSum_zero` — `S_H(0)` is the real Mertens sum `∑_{p ∈ P} 1/p` over the Chowla prime
   window;
 * `crownNV_zero_mem_bigXi` — the pinned Mertens leaf `primeWindow_sum_inv_ge_bounded` through
-  `mem_bigXi_iff`: above a floor `H₀`, in the leaf's own regime, `0 ∈ Ξ_H`;
+  `CircleMethod`'s `mem_bigXi`: above a floor `H₀`, in the leaf's own regime, `0 ∈ Ξ_H`;
 * `crownNV_above_flat_floor` — once the design constant `A` clears that `H₀` and `(2/ε²)²`, every
   `H ≥ flatDesignBase A` is in the leaf's regime, because `A ≤ exp (exp (3.2·A)) ≤ H`;
 
@@ -72,7 +72,7 @@ theorem crownNV_zero_mem_bigXi :
   have hH2 : (2 : ℝ) ≤ (H : ℝ) := by exact_mod_cast le_trans (le_max_right _ _) hH
   have hlog : 0 < Real.log (H : ℝ) := Real.log_pos (by linarith)
   have hleaf := hD3 eps H hH₀ hreg (by linarith)
-  rw [mem_bigXi_iff]
+  rw [Salt.Entropy.Chowla.mem_bigXi]
   simp only [ZMod.val_zero, Nat.cast_zero, neg_zero, zero_div]
   have hnn : (0 : ℝ) ≤ ∑ p ∈ Salt.Entropy.Chowla.primeWindow eps H, (1 / (p : ℝ)) :=
     Finset.sum_nonneg (fun p _ => by positivity)

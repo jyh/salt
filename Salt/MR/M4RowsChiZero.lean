@@ -190,7 +190,7 @@ re-derived here at their own names — no content is re-proved that could have b
 
 /-- `M4RowMR.four_rows_le_end`'s twin with the fourth row KILLED and the third bracket slot
 gone: `8·(3/2) = 12` still closes tight. -/
-private lemma four_rows_le_zero {pre R1 R2 R3 R4 B1 B2 : ℝ}
+lemma four_rows_le_zero {pre R1 R2 R3 R4 B1 B2 : ℝ}
     (h2 : R2 ≤ 2 * R1) (h1 : 2 * R1 ≤ pre * B1)
     (h3 : R3 ≤ pre * (3 / 2) * B2) (h4 : R4 = 0)
     (_hR1 : 0 ≤ R1) (_hR3 : 0 ≤ R3) :

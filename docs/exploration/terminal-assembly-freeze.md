@@ -15,7 +15,7 @@ verdict. Three parts; Part 1 is lift-first per the ratified ordering.*
 ## PART 1 — HFACTOR-IDENTITY (the S1′ representation assembly)
 ═══════════════════════════════════════════════════════════════════
 
-GOAL: discharge `prop21_analog`'s `hfactor` (HalaszRepAsm:403-407):
+GOAL: discharge `prop21_analog`'s `hfactor` (HalaszRepAsm:473-477):
 `‖(1/2π)•∫ seamDirichlet(f, windowIndicator y (X/y), t₀)(c₀+it)·hatKernel‖
 − prop21RHS g t₀ X h c₀ y η‖ ≤ E` with E = the MS-EXIT budget. The Lift
 Map's verdict: the ERROR BUDGET is supplied (MS-EXIT); what remains is
@@ -52,7 +52,7 @@ APPROXIMATE with every gap accounted in E:
 
 - **H-0** [NEW, C, 250, FIRST] `seam_carrier_audit`: derive the exact
   relation between seamCoeff f (windowIndicator y (X/y)) t₀ and the
-  g-built carriers, starting from `fgJ_factorization` (HalaszSeam:297)
+  g-built carriers, starting from `fgJ_factorization` (HalaszSeam:313)
   and `smoothPart` (HalaszLambda:410). Deliverable: the STATEMENT of
   H-EXIT — either (route i) `prop21_unconditional` carrying the
   hypothesis f = ellLin g (the tools become exact; consumers

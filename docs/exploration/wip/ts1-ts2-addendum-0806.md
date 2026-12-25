@@ -12,7 +12,7 @@ bytes at the cited line, and the verification command is given so the next reade
 ## ⛔ AMENDMENT 1 — THE γ-COLLAPSE CENSUS IS **FOUR** SITES, NOT THREE
 
 The brief's §"USE EXACT RATIONALS" table names three collapse steps. **There are four.**
-`TBalR8:971-972` is **TBalR8's own Eρ row** — the forked twin of `TBalTall:274-275` — and it is
+`TBalR8:1713-1715` is **TBalR8's own Eρ row** — the forked twin of `TBalTall:304-306` — and it is
 absent from the brief entirely.
 
 ```

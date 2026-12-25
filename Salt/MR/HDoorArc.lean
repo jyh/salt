@@ -202,7 +202,7 @@ socket grades at each tight-major `α`, so summing over the set costs the cardin
 Fourier mass is a single object).  The two `2`s are the `(a+b)² ≤ 2a² + 2b²` split.
 
 ⭐ **`hins` is FREE at this set** — `parseval_insert_budget_door`
-(`M4ParsevalStone.lean:341-343`) quantifies over an ARBITRARY `Xi : Finset (ZMod H)`, so it is
+(`M4ParsevalStone.lean:334-336`) quantifies over an ARBITRARY `Xi : Finset (ZMod H)`, so it is
 instantiated at `Xi := bigXiH h R.eps H` with no re-derivation of the Parseval stone.
 
 ⛔ **`hsock` is at the INFLATED cap and that is load-bearing.**  A per-`α` socket at the landed
@@ -318,7 +318,7 @@ theorem sum_bigXiH_norm_windowExpSum_sq_le_sub (h : ℕ) (R : ChowlaRegime) (a :
     (fun m => by ring) hfloor harc hB0 hsock hXi hins
 
 /-- **N4c** (`sum_bigXiH_norm_windowExpSum_sq_le_parseval`) — N4a at the Parseval stone's own
-spelling, the byte-plug for `parseval_insert_budget_door` (`M4ParsevalStone.lean:341`), whose
+spelling, the byte-plug for `parseval_insert_budget_door` (`M4ParsevalStone.lean:334`), whose
 exit carries the `(1/H²)` OUTSIDE the `ξ`-sum and whose integrand is the *difference of two
 window sums*, not a window sum of a difference sequence.  Clone of
 `sum_bigXi_norm_windowExpSum_sq_le_parseval` (`M4Window.lean:510-557`); the two spellings are
@@ -421,13 +421,13 @@ theorem mrtUniformityXiL2H_of_absWindowSqBound (h : ℕ) (R : ChowlaRegime) (a e
 `(h : ℝ) * arcDen 12 H` in the `α`-binder.  Nothing else moves — same coefficient sequence,
 same measure, same grade shape.
 
-⛔⛔ **THIS HAS NO PRODUCER AND NONE CAN BE MANUFACTURED FROM THE LANDED SOCKET.**
-`nearRatTight_mono` (`BigXiArc.lean:604-611`) raises caps ONE WAY, so the `α`-set at
+⛔⛔ **NO PRODUCER OF THIS CAN BE MANUFACTURED FROM THE LANDED SOCKET.**
+`nearRatTight_mono` (`BigXiArc.lean:596-603`) raises caps ONE WAY, so the `α`-set at
 `h · arcDen 12 H` STRICTLY CONTAINS the landed socket's: an inhabitant of `M4SievedDoorSq`
 grades fewer `α` than this asks for, and the implication runs backwards.  Discharging N5's
 `hsock` from the landed socket, directly or through `mono`, is a CORRECTNESS ERROR — not a
-shortcut.  The producer is a W-F3+ wave (the 7 landed producers are all pinned at `arcDen 12`)
-and its first action is a measurement, not a port: whether the `P₁` margin survives
+shortcut.  Its producers are conditional: `HDoorSupply.m4_sievedDoorSqH_of_blockQH`, from the block
+mean square at the inflated cap.  The first measurement was whether the `P₁` margin survives
 `h·(log H)^12 < P₁` at the program's `h`.
 -/
 
@@ -560,14 +560,14 @@ bound) against `bigXi_bounded_500`'s THIRD conjunct — so the exported constant
 
     `KXi = h · 32·K_lcm·(2^35)² / ε^10`  at `ε = 1/500`,
 
-`h`-explicit in the witness and with the constant IN THE STATEMENT.  The `2 ≤ H` side condition
+`h`-explicit in the witness; the statement itself gives only `0 < KXi`.  The `2 ≤ H` side condition
 is free from the regime (`two_le_regime_Hlo`), exactly as at `M4DoorL2.lean:219-221`.
 
 📌 **WHAT THIS DOES AND DOES NOT DO.**  It mints the door; it does not open it.  `hsock` is a
-HYPOTHESIS here, exactly as the landed mint takes its own — and its supplier (N4s) has no
+HYPOTHESIS here, exactly as the landed mint takes its own — and its supplier (N4s) had no
 producer.  ⇒ **the twisted `L²` door is now REACHABLE, NOT DONE**, which is what the D5 fork
-document said all along.  The one open obligation the whole of 7b leaves behind is N4s's
-producer wave. -/
+document said all along.  The one obligation 7b left behind is N4s's producer wave
+(since: `m4_sievedDoorSqH_of_blockQH`, `HDoorSupply`, from the block predicate). -/
 theorem m4_doorL2_supply_500_H (h : ℕ) (hh : 0 < h) :
     ∃ (Cg KXi : ℝ), 1 ≤ Cg ∧ 0 < KXi ∧ ∃ H₀ : ℕ,
       ∀ (R : ChowlaRegime), R.eps = 1 / 500 → H₀ ≤ R.Hlo →

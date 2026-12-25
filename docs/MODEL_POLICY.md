@@ -15,6 +15,15 @@ and taxes the entire grind. Route accordingly.
 | Bulk | Sonnet 5 (`claude-sonnet-5`) | Routine lemma proving, recon/reading agents, docs, test scaffolds |
 | Floor | Haiku 4.5 (`claude-haiku-4-5`) | First attempt on everything, glue lemmas, syntax-repair loops, premise-selection experiments |
 
+## The tier follows the model, not the client (2026-12-20)
+
+A session's tier in `CLAUDE.md` ("Know your tier") is set by the model that answers,
+whatever client runs it: Opus through Claude Code or through Google's Antigravity CLI
+is Opus-tier; Sonnet likewise. A Gemini model works at A and B until a preregistered
+paired trial against Opus on fresh C-class items passes and is ratified; only then
+does it get a C row. The routing table above names model generations as of 2026-07
+and is not updated here.
+
 ## Escalation gates (automated cascade)
 
 ```

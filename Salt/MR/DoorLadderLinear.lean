@@ -52,16 +52,11 @@ namespace Salt.MR
 
 open scoped BigOperators
 
-/-! ## §0 — the private rpow/arith stones, re-cut
+/-! ## §0 — the rpow/arith stones
 
-`DoorFrameH1.rpow_pow_eq` is `private`, hence invisible across modules; it is re-declared
-here verbatim (it is door-free, so no `_L` is warranted in its name). `DoorFrameH1`'s other
-helper stones are read from there. -/
-
-/-- `(x^a)^n = x^b` whenever `a·n = b` — the rpow-gate idiom, on an abstract base. -/
-private lemma rpow_pow_eq {x : ℝ} (hx : 0 ≤ x) {a b : ℝ} (n : ℕ) (h : a * (n : ℝ) = b) :
-    (x ^ a) ^ n = x ^ b := by
-  rw [← Real.rpow_natCast (x ^ a) n, ← Real.rpow_mul hx, h]
+`DoorFrameH1`'s helper stones are read from there, `rpow_pow_eq` among them
+(public since O13-e batch 2). It is door-free, so no `_L` form of it is
+warranted. -/
 
 /-! ## §1 — `DoorFrameH1` at the linear anchor -/
 

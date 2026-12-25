@@ -27,8 +27,8 @@ scales (`k ∈ [⌊X⌋₊, N]`), i.e. the additive restatement
 * the ramp constant `C_R` — `rampSliverMass_bound_unconditional` obtains its `C` from
   `ramp_sliver_bound` (concretely `C = 4·C_cheb`) with `C_cheb` the SHORT-INTERVAL
   Chebyshev constant of `shortInterval_vonMangoldt_le` (concretely `250`), which is
-  obtained BEFORE any `X` is named (`ShortIntervalPsi.lean:422`).  So `C_R = 32·C_cheb`
-  is a numeral-grade absolute constant, `g`-free and `X`-free.
+  obtained BEFORE any `X` is named (`ShortIntervalPsi.lean:592`).  In the proof `C_R = 32·C_cheb`
+  is `g`-free and `X`-free; the statements bind `g, t₀` first (`prop21_uniform_at_scale_absC` last).
 
 The obstruction is purely *statement-shaped*: the landed stones package their constants
 in `∃` under the `X`-binder, so the value is opaque to a caller.  This file re-runs the
@@ -54,20 +54,6 @@ open ArithmeticFunction
 open scoped BigOperators LSeries.notation
 
 /-! ## The ramp leg with the constant explicit -/
-
-/-- **The `l`-side elementary count** (the `RampSliver` private helper, re-stated here so
-the explicit-constant re-run below is self-contained).  The number of window partners
-`l ∈ (⌊y⌋, ⌊y+y·h/X⌋]` is `≤ y·h/X + 1`. -/
-private lemma lcard_le_of_pos {X h y : ℝ} (hy : (0 : ℝ) ≤ y) (hh : (0 : ℝ) ≤ h)
-    (hX : (0 : ℝ) < X) :
-    ((Finset.Ioc ⌊y⌋₊ ⌊y + y * h / X⌋₊).card : ℝ) ≤ y * h / X + 1 := by
-  have hnn : (0 : ℝ) ≤ y + y * h / X := by positivity
-  have hmono : ⌊y⌋₊ ≤ ⌊y + y * h / X⌋₊ :=
-    Nat.floor_mono (by linarith only [div_nonneg (mul_nonneg hy hh) hX.le])
-  rw [Nat.card_Ioc, Nat.cast_sub hmono]
-  have hup : (⌊y + y * h / X⌋₊ : ℝ) ≤ y + y * h / X := Nat.floor_le hnn
-  have hlo : y - 1 < (⌊y⌋₊ : ℝ) := by have := Nat.lt_floor_add_one y; linarith
-  linarith
 
 /-- **The ramp sliver bound with the constant EXPLICIT** — `ramp_sliver_bound` with its
 `∃ C` witness `4·C_cheb` written into the statement.  Same hypotheses, same proof; the
@@ -155,7 +141,7 @@ theorem ramp_sliver_bound_const (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g 
     rw [nsmul_eq_mul]
   refine le_trans hsum_le ?_
   -- (card)·M ≤ (y·h/X + 1)·M ≤ 4·C_cheb·(X/L)·log y
-  have hcard := lcard_le_of_pos (le_of_lt hypos) hhnn hXpos
+  have hcard := rampSliver_lcard_le (le_of_lt hypos) hhnn hXpos
   have hstep1 : ((Finset.Ioc ⌊y⌋₊ ⌊y + y * h / X⌋₊).card : ℝ) * M ≤ (y * h / X + 1) * M :=
     mul_le_mul_of_nonneg_right hcard hM_nn
   refine le_trans hstep1 ?_
@@ -356,7 +342,7 @@ only the binder order changes.  Provenance of the two constants (both `X`-free):
 `C_E = max C_E' 0` with `C_E'` from `mult_shiu_MS_EXIT` (uniform in `x, y` already;
 depends on `g, t₀` only, which are fixed before `X`), and `C_R = 32·C_cheb` with
 `C_cheb` the short-interval Chebyshev constant of `shortInterval_vonMangoldt_le`
-(a numeral: `250`, so `C_R = 8000` — `g`-free and `X`-free). -/
+(in the proof `250`, so `C_R = 8000`, `g`-free and `X`-free; the statement binds `g, t₀` first). -/
 theorem prop21_unconditional_uniform (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1) (t₀ : ℝ) :
     ∃ X₀ C_E C_R : ℝ, 0 ≤ C_E ∧ 0 ≤ C_R ∧
       ∀ {X h c₀ y η : ℝ}, X₀ ≤ X →

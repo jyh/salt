@@ -339,8 +339,8 @@ theorem S1_trivial_error_le' (k R W' : ℕ) (y : (Fin k → ℕ) → ℝ)
 /-! ## The headline S₁ upper bound -/
 
 /-- **N4.3.** The assembled S₁ upper bound: `S₁` is at most the diagonal main
-term `2·((K₀-1)N/W)·yside` plus an explicit trivial error of shape
-`C·R²·(1+log R)^(4k+2)` (which is `o(N)` at `R = ⌊N^{1/5}⌋`). The constant is
+term `2·((K₀-1)N/W)·yside` plus a trivial error of shape
+`C·R²·(1+log R)^(4k+2)` for some `C ≥ 0` (`o(N)` at `R = ⌊N^{1/5}⌋`). The proof takes
 `C = 2^(k+1)·Cl²` with `Cl` the `lam_abs_le_sharp` constant. -/
 theorem S1_upper (k K₀ N R W' ν₀ : ℕ) (y : (Fin k → ℕ) → ℝ) (f₀ : ℕ → ℝ)
     (hf01 : ∀ n, 0 ≤ f₀ n ∧ f₀ n ≤ 1)

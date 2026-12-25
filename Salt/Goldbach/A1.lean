@@ -31,7 +31,7 @@ The key structural differences from the twin (all handled here):
 `nuChen`, `apDiscW`/`apDiscW_le`, `convTerm`/`convSum_le`, `dispDisc_filtered_le_Icc`,
 `sum_inv_totient_le_Winv`, `vratio_prod_le`, `sum_Icc_window`, the linear-sieve keystones
 (`hlevel_w_lower`, `hlevel_wpc_lower`, `linear_sieve_lower_rosser_assembled_final`),
-`twinA1_hnu`/`twinA1_hguard`, and the unconditional BV `psi_BV_of_siegelWalfisz'` are all reused
+`twinA1_hnu`/`twinA1_hguard`, and the BV theorem `psi_BV_of_siegelWalfisz'` are all reused
 verbatim (the sieve engine is support-agnostic; `nu = nuChen` and `totalMass` are the twin's).
 `coprime_mod_of_coprime` (Density) supplies the reduced residue `Coprime d (N mod d)`.
 

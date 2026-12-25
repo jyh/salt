@@ -210,8 +210,8 @@ lemma jointIntegrableAt_iff_C (d : ℕ → ℂ) (t₀' M k L c₀ y η h : ℝ) 
 
 /-- **THE GENERAL EXIT AT A FREE `c`** (`jointIntegrableAtC_of_gates`).  The two majorant
 legs from the five geometric gates (`1 ≤ k`, `0 < h`, `0 < L`, `0 ≤ η`, `0 < c₀ − 2η`); the
-two `prop21RHS` legs taken from the LANDED bundle at `M = 0`, where they are already
-hypothesis-free (`JointPlumb.jointIntegrableAt_pin`).
+two `prop21RHS` legs taken from the LANDED bundle at `M = 0`, where they need no
+distance floor (`JointPlumb.jointIntegrableAt_pin`).
 
 **No `c`-gate.**  On `[0, η]` the σ-slot `β + 1/L` is bounded away from `0`, so the legs are
 continuous whatever the sign of the exponent — `c` is entirely free here. -/
@@ -714,7 +714,7 @@ theorem center_halasz_supply_B_uniform {g : ℕ → ℂ} (hg : ∀ p, p.Prime �
   linarith
 /-- **W4-6 face — the `CenterSupply` binder shape** (`center_halasz_supply_B`).
 `center_halasz_supply_B_uniform` at a fixed centre: `CenterSupply.center_halasz_supply`
-(:164) byte-for-byte with the grade factor abstracted to `B`. -/
+(:266) byte-for-byte with the grade factor abstracted to `B`. -/
 theorem center_halasz_supply_B {g : ℕ → ℂ} (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1) (t₀ t₁ : ℝ) :
     ∃ X₀ : ℝ, 0 < X₀ ∧
       ∀ (X : ℝ) (N : ℕ) (B : ℝ), X₀ ≤ X → X ≤ (N : ℝ) → (N : ℝ) ≤ 2 * X → 0 ≤ B →

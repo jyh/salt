@@ -34,7 +34,7 @@ So `Ks = 10^8 · min(min(Cs, c₀/32), 1/2)` at its two leaves:
   imprimitive region.  **EFFECTIVE**: the bounded twin `NumeralKq.zero_free_region_all'_bounded`
   (:125) pins `1/126848 ≤ c₀`, so this leg gives `c₀/32 ≥ 2.46·10^{-7}`, and `1/2` is a
   literal.  Neither of these two legs can bind the rider.
-* `Cs` — the constant of `Salt.SW.siegel_theorem (1/16)` (`SW/SiegelClose.lean:848`), whose own
+* `Cs` — the constant of `Salt.SW.siegel_theorem (1/16)` (`SW/SiegelClose.lean:835`), whose own
   docstring reads *"there is an (ineffective) `C > 0`"*.  Its `∃`-prefix exports `0 < C` and
   nothing else.
 
@@ -47,7 +47,7 @@ forces `ε = 1/16`, and an effective Page-type `q^{-1/2}` loses by `(log H)^{5.2
 
 ## §B THE RE-SIZING (what the socket actually needs)
 
-The numeral is SPENT at exactly ONE place — `S13CapFloor.capfloor_floor4` (:452), the `floor4`
+The numeral is SPENT at exactly ONE place — `S13CapFloor.capfloor_floor4` (:449), the `floor4`
 field of `S13FramesB.S13CapGatePerBlock`; the two bundles (`s13CapFloor_all` :652,
 `s13CapFloor_all_gk` :736) only pass it through.  And `S13CapFloor`'s own header (:60-62) already
 names the sharp form: `Ks ≥ e^{-3v/16}` with `v = log H ≥ 10^{21}`.
@@ -197,7 +197,7 @@ theorem ks_sharp_of_rider {R : ChowlaRegime} {M H L q j A s Nd : ℕ} {Ks Tann :
   have h533 : (533 : ℝ) ≤ Real.log (H : ℝ) := le_trans (by norm_num) hv
   exact le_trans (Real.exp_le_exp.mpr (by linarith)) hKs
 
-/-- **⟦NO TRADE⟧** `S13CapFloor.capfloor_floor4` (:452) re-derived from the sharp sibling:
+/-- **⟦NO TRADE⟧** `S13CapFloor.capfloor_floor4` (:449) re-derived from the sharp sibling:
 the sharp form subsumes the landed one, so nothing is given up by rethreading it. -/
 theorem capfloor_floor4_of_sharp {R : ChowlaRegime} {M H L q j A s Nd : ℕ} {Ks Tann : ℝ}
     (hfl : loglogFloor50 ≤ R.Hlo) (hb : SocketBase R M H L q j A s) (hAN : A ≤ Nd)

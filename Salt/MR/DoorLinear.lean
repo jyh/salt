@@ -136,13 +136,6 @@ lemma calE_doorL_two_gk (K M : ℕ) :
 
 /-! ## §2 — the `Nat.log`→`Real.log` bridges -/
 
-/-- `x ≤ 2^k → log x ≤ k log 2` (the landed `DoorFrame`'s private helper, re-derived: the
-corpus copy is not exported).  Every size fact below is routed through a base-2 exponent. -/
-private lemma logL_le_pow_two {x : ℝ} {k : ℕ} (hx : 0 < x) (h : x ≤ (2 : ℝ) ^ k) :
-    Real.log x ≤ (k : ℝ) * Real.log 2 := by
-  calc Real.log x ≤ Real.log ((2 : ℝ) ^ k) := Real.log_le_log hx h
-    _ = (k : ℝ) * Real.log 2 := by rw [Real.log_pow]
-
 /-- **`A_gate_logK`'s second logarithm at the linear door**: `log e₂ ≤ (2L + 52) log 2`,
 `L := ⌊log₂ M⌋` — the LANDED bound, unchanged.  The landed proof paid `L + 1 ≤ 2^{L+1}`
 (`Nat.lt_two_pow_self`); this one pays `M ≤ 2^{L+1}` (`Nat.lt_pow_succ_log_self`) in the same
@@ -167,7 +160,7 @@ lemma log_calE_doorL_two {M : ℕ} (hM : 1 ≤ M) :
       rw [calE_doorL_two]
       exact Nat.mul_pos (by norm_num) (Nat.mul_pos hM hM)
     exact_mod_cast hEpos
-  refine le_trans (logL_le_pow_two hpos hNR) (le_of_eq ?_)
+  refine le_trans (log_le_pow_two hpos hNR) (le_of_eq ?_)
   push_cast
   ring
 
@@ -193,7 +186,7 @@ lemma log_calE_doorL_two_gk (K : ℕ) {M : ℕ} (hM : 1 ≤ M) :
       rw [calE_doorL_two_gk]
       exact Nat.mul_pos (Nat.two_pow_pos K) (Nat.mul_pos (by norm_num) (Nat.mul_pos hM hM))
     exact_mod_cast hEpos
-  refine le_trans (logL_le_pow_two hpos hNR) (le_of_eq ?_)
+  refine le_trans (log_le_pow_two hpos hNR) (le_of_eq ?_)
   push_cast
   ring
 

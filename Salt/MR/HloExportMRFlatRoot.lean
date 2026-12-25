@@ -3,7 +3,6 @@ Copyright (c) 2026 Jason Hickey. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 -/
-import Salt.MR.HloExportMRFlat
 import Salt.MR.S15Witness
 import Salt.Entropy.Chowla.HloExportFlat
 import Salt.MR.ArcRegimeWeaken
@@ -24,7 +23,7 @@ so that
   `9/2` law anywhere in the derivation — the shape bridge is gone, not applied;
 * the base cap is the FLAT cap, whose only named arms are `flatDesignFloor A`
   and the HEIGHT-1 `budgetFloorFlat ε β A`;
-* the design constant `A` rides the `∃`-prefix, SYMBOLIC, above a caller-supplied
+* the design constant `A` rides the `∃`-prefix, SYMBOLIC, at least a caller-supplied
   `A₀` (FLAT-REF §4: no numeral is chosen anywhere in the build).
 
 ⟦THE CHAIN⟧ socket (§1) → loop (§2, and §GK at the lever) → second road (§3, and
@@ -304,9 +303,9 @@ theorem m4_second_road_L2_flatRoot (A₀ : ℝ) (hA₀ : 162 ≤ A₀) :
 
 /-- **⟦THE FLAT ROAD'S TERMINAL REGISTER⟧** (`m4_second_road_L2_gk_flatRoot`) —
 §3 at `G := s13GK K M`.  THIS is the surface the flat compose reads: the exact
-statement `HloExportMRFlat.m4_second_road_L2_hloCap_pinned_gk_flat` carries, plus
-the three flat prefix items (`A`, `β`, `Hopq`) and the FLAT cap bound — and,
-unlike that twin, rooted in the flat head, so no triple-exponential `budgetFloor`
+statement `HloExportMR.m4_second_road_L2_hloCap_pinned_gk` carries (with flat width),
+plus the three flat prefix items (`A`, `β`, `Hopq`) and the FLAT cap bound — and,
+unlike the landed root, rooted in the flat head, so no triple-exponential `budgetFloor`
 occurs anywhere beneath it and the threshold spent is `κ = H/(A·log H)`.
 
 ⚠ ⟦ONE HONEST RESIDUE⟧ the `9/2` law has NOT disappeared from the derivation.

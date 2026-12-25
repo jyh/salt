@@ -472,7 +472,7 @@ theorem twistedMainSum_lower {q : ℕ} [NeZero q]
 - **THE COMBINED VERDICT (this pass).** The D-locus is CONFIRMED at (a3) but
   RE-PRECISED. It is **not** that `L(1,χ) ≫ q^{−O(1)}` is unprovable — the corpus
   has landed a Goldfeld-type EFFECTIVE lower bound `siegel_L_one_lower_near`
-  (`SiegelClose.lean:589`), and Dirichlet's `L(1,χ) ≫ q^{−1/2}` is effective and
+  (`SiegelClose.lean:576`), and Dirichlet's `L(1,χ) ≫ q^{−1/2}` is effective and
   suffices for `q^{−O(1)}`. **The genuine D-difficulty is the CONJUNCTION** of:
   (i) `siegel_L_one_lower_near` requires a DISTINCT target character
   (`hdist : χ₁ ≠ χ`, the Goldfeld/Deuring–Heilbronn mechanism) — but HB's χ IS the
@@ -616,7 +616,7 @@ seam holds AT the real API: `twistedMainSum s χ := s.mainSum (lamChi χ)` and
 `twistedErrSum s χ := s.errSum (lamChi χ)` elaborate with `lamChi χ : ℕ → ℝ`
 (ProbeR3c, clean). All §1 defs and the (b.1)/(b.2)/(a1)/(a3) statement SHAPES
 type-check. `errSum` unfolds to `Σ_{d∈divisors P} |w d|·|rem d|`
-(`LinearSieve.lean:318`), so (b.2)'s RHS index (`s.prodPrimes.divisors`) and abs
+(`LinearSieve.lean:321`), so (b.2)'s RHS index (`s.prodPrimes.divisors`) and abs
 structure match; (b.1)+(b.2) are termwise-sound as frozen (and correctly carry NO
 reality hypothesis — see BLOCK-1 for why (b) is right where (a1) is wrong).
 
@@ -645,7 +645,7 @@ Lean theorem. No `∀`-strength inversion is introduced by R3c's own statements
 `LFunction_one_re_le_mvt_sharp` (`SiegelClose.lean:461–464`) is the UPPER bound
 `(LFunction χ 1).re ≤ (1−β)·25e·(1+log f)²` — matches the design's L461 citation.
 The frozen (a3) uses `cLow·(LFunction χ 1).re ≤ twistedMainSum` — the LOWER
-direction. `siegel_L_one_lower_near` (`SiegelClose.lean:589–597`) carries the zero
+direction. `siegel_L_one_lower_near` (`SiegelClose.lean:576–584`) carries the zero
 on `χ₁` (`hz₁`), the lower bound on the DISTINCT target `χ`, and the distinctness
 hypothesis `hdist : ∀ (h : q₁ = q), (h ▸ χ₁) ≠ χ` (L586). So the freeze's
 characterization — "the landed effective lower bound requires a distinct target and
