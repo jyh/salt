@@ -65,7 +65,7 @@ wall-clock and dollars, IS the claim. Nobody else can show it.
   refuter-attacked design first (13 first-attempt landings on 8/5
   came from exactly that). Mitigation: fork for parallel design
   blocks; refuter panels as workflows.
-- **JYH's ratification cycles** — Aug 12 + day job + family.
+- **JYH's ratification cycles** — Aug 12 + other commitments.
   Mitigation: batched rulings with recommendations attached;
   routine forks ruled in flight under the standing order.
 - **The VLSI toolchain unknown** — three scouts pricing now. The

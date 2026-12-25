@@ -106,11 +106,11 @@ to `hchi`, and nothing between reads it.  No loss at all, as at `h = 1`. -/
 theorem m4_classMeanSq_of_chiMeanSqH {h : ℕ} {R : ChowlaRegime} {M k : ℕ} {Bcl : ℕ → ℝ}
     (hchi : M4ChiBlockMeanSqH h R M k Bcl) :
     ∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → ∀ q : ℕ, 0 < q → (q : ℝ) ≤ (h : ℝ) * arcDen 12 H →
-      ∀ i < k, ∀ r, r < q → Nat.Coprime q r →
+      ∀ i < k, ∀ r, Nat.Coprime q r →
         ∑ n ∈ Finset.Ioc (doorLadder R.x H (i + 1)) (doorLadder R.x H i),
             (classSup (doorSievedCoeff M) H n q r) ^ 2
           ≤ Bcl H * (H : ℝ) ^ 2 * (doorLadder R.x H (i + 1) : ℝ) := by
-  intro H hlo hhi q hq hqQ i hik r _ hcop
+  intro H hlo hhi q hq hqQ i hik r hcop
   haveI : NeZero q := ⟨hq.ne'⟩
   have hpt : ∀ n : ℕ, (classSup (doorSievedCoeff M) H n q r) ^ 2
       ≤ (q.totient : ℝ)⁻¹ * ∑ χ : DirichletCharacter ℂ q, (doorChiSup χ M H n) ^ 2 := by
@@ -149,7 +149,7 @@ theorem m4_classBlockMeanSqH_of_chi {h : ℕ} {R : ChowlaRegime} {M k : ℕ} {Bc
     M4ClassBlockMeanSqH h R M k Bcl := by
   intro H hlo hhi q hq hqQ i hik r hr
   by_cases hcop : Nat.Coprime q r
-  · exact m4_classMeanSq_of_chiMeanSqH hchi H hlo hhi q hq hqQ i hik r hr hcop
+  · exact m4_classMeanSq_of_chiMeanSqH hchi H hlo hhi q hq hqQ i hik r hcop
   · exact hnoncop H hlo hhi q hq hqQ i hik r hr hcop
 
 /-- **THE ASSEMBLY AT THE INFLATED CAP** (`m4_blockMeanSqSupQH_of_classMeanSqH`) — the

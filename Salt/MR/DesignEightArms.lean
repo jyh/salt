@@ -11,7 +11,7 @@ import Mathlib
 The Ks-windowed door assemblies mint their design constant in two steps,
 `A' = max s (max T₀ (max (max (max (max A₀ 162) Awin) c) (max b (max (4·x) H))))` and then
 `A = max k A'` (the eighth arm `k = armVt Kvt` outermost), and then read off, each time by hand,
-that `A` lies above each of the ten arguments. This file states those facts once.
+that `A` is at least each of the ten arguments. This file states those facts once.
 
 The ten call sites that took them inline are `DoorReceipt`, `DoorReceiptSiegelFree`,
 `FlatDoorEpsChain`, `StridePairReceipt`, `StridePairReceiptG`, `StridePairReceiptG12b`,
@@ -28,7 +28,7 @@ namespace Salt.MR
 
 /-- **The eight-arm design constant's floors.** For
 `A' = max s (max T₀ (max (max (max (max A₀ 162) Awin) c) (max b (max (4·x) H))))` and
-`A = max k A'`: `A` lies above `k`, `s`, `T₀`, `162`, `A₀`, `Awin`, `c`, `b`, `4·x` and `H`. -/
+`A = max k A'`: `A` is `≥` each of `k`, `s`, `T₀`, `162`, `A₀`, `Awin`, `c`, `b`, `4·x`, `H`. -/
 theorem designEightArms_facts {A A' k s T₀ A₀ Awin c b x H : ℝ}
     (hA'def : A' = max s (max T₀ (max (max (max (max A₀ 162) Awin) c) (max b (max (4 * x) H)))))
     (hAdef : A = max k A') :

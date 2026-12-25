@@ -167,11 +167,13 @@ import io
 import os
 import hashlib
 import pathlib
+import random
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 def self_id() -> str:
     """This file's own content hash, printed in every verdict.
@@ -413,7 +415,12 @@ _END_NAME = r"(?![A-Za-z0-9_-])(?!\.[A-Za-z0-9_-])"
 #   `~/bench-dry/<root>`, `host:~/dir/<root>` and `/srv/<root>` passed. An anchor (`~`, `.`, `..`, `<host>:`) now takes any
 #   number of directories after it, and a LEADING `/` (not preceded by a name character) is an anchor too. `jyh/<root>` and
 #   `dir/<root>` stay names.
-_END_ROOT = (rf"(?:(?:~|\.\.?|{_PSEG}:~?)(?:{_SEP}{_PSEG})*|{_PSEG}{_SEP}{_PSEG}|(?<![A-Za-z0-9_.>~$:-])(?:{_SEP}{_PSEG})+)"
+# EACH PART IS BOUNDED (row 450; paris's form, x86lean ecc40a2f), so the time grows with the line and not with its square: a quick test
+#   before the slow pattern let the slow case through on a line that names a repository. A path with two directories before the root is
+#   the two-segment form whatever stands before them, so an anchor needs no more than ONE directory of its own; a segment begins once in
+#   a run of name characters (_AT), and a leading separator at the first or the second of a run of them.
+_AT = r"(?<![A-Za-z0-9_.$>-])"
+_END_ROOT = (rf"(?:\.|(?:~|{_AT}{_PSEG}:~?)(?:{_SEP}{_PSEG})?|{_AT}{_PSEG}{_SEP}{_PSEG}|(?<![A-Za-z0-9_.>~$:-])(?<![/\\][/\\]){_SEP}{_PSEG})"
              rf"{_SEP}(?:{_ROOT_ALT}){_END_NAME}(?!{_SEP}[A-Za-z0-9_.-])"
              rf"|(?<=[A-Za-z0-9>_-]):(?:{_ROOT_ALT}){_END_NAME}")
 
@@ -435,10 +442,21 @@ _CUT_NAME = (rf"(?<![A-Za-z0-9_])projects(?:{_SEP}claude{_SEP}(?:{_PSEG}{_SEP})*
              rf"(?:{'|'.join(re.escape(p) for p in _CUT_PREFIXES)})" + _CUT_TAIL)
 _CUT_CFG = r"\.claude-(?:ac|acc|acco|accou|accoun|account|acct)-?" + _CUT_TAIL
 
+class _OnlyWhere:
+    """A pattern that is asked only where a shorter one is found, which stands in every match of it. The long one has bounds (_END_ROOT), so
+    no line makes it slow; the short one first shortens a scan of the whole tree. The verdict is the long one's own."""
+
+    def __init__(self, inside: str, pattern: str):
+        self._inside, self._full = re.compile(inside), re.compile(pattern)
+
+    def search(self, text: str):
+        return self._full.search(text) if self._inside.search(text) else None
+
+
 FORBIDDEN = [
     (re.compile(_INTO),
      "a path into a private-record repo"),
-    (re.compile(_END_ROOT),
+    (_OnlyWhere(rf"[/\\:](?:{_ROOT_ALT}){_END_NAME}", _END_ROOT),
      "a path ending AT a private-record root"),
     (re.compile(_CFGDIR),
      "a per-" + _SEAT + " runtime config directory"),
@@ -465,6 +483,36 @@ FORBIDDEN = [
      "a line that ends inside a private tree's name (a cut path)"),
     (re.compile(_CUT_CFG, re.M),
      "a line that ends inside a runtime config directory's name (a cut path)"),
+]
+
+# ---- ASKED OF NEW TEXT ONLY: a pointer that NAMES a private work list and a row of it.
+# The rule is of 2026-11-29: a bare row number may stand in a public repository; a pointer that names the private file is
+# reworded before the push, and what was public by then stays. No gate had the form, and 149 new lines carried it in 23 days.
+# So this list is not part of FORBIDDEN: the tree, message and history arms would refuse the old lines, which the rule keeps.
+# `--range` and .githooks/gate_scan.py (one commit at a time) ask it, each through `only_new`; so does a new tag's message.
+# ACROSS A LINE END (a message, a pull request's text): one end, with quote or comment marks behind it, and never an empty line; and a
+# short number with a dot or a bracket behind it is an item of a numbered list, not a row. A file is read one line at a time.
+# NOT SEEN: the name without a number, which is a bare filename; the name at the end of one line and the row on the next, in
+# a file; the row before the name (`row 9 of <list>`); a word between the two other than `see`; a letter and a number with no noun
+# (`<list>, Q5`, `<list>.md L60`); a link in another form than `[<list>](x)`; an HTML comment, an arrow, an ellipsis or an opening quote mark between them; a hyphen in the row
+# (`row-9`); other private files. The title and body of an OPEN pull request are asked by
+# check_pr_descriptions.py, which imports this list; comments and issues are asked by nothing.
+# REFUSED ALTHOUGH IT IS OLD OR HARMLESS, and cured by one word: a line that only a branch's own old tip held, when that branch is
+# rebased, or that the default branch got and dropped after the fork; a `git revert` that quotes an old subject; a bare filename with a
+# date or a count behind it; a line of a file, or a whole text, that ends in the noun (every one of the 8 real ones was a cut pointer); a
+# line of ANOTHER file named right behind the list's name. TIME: the name joined to itself by hyphens is read once for each start (26 KB: 0.24 s).
+_LIST = "STA" + "TUS-"
+# Each piece begins with a character that the piece before it can not hold: a long run of blanks or stars is read once, not once for each start.
+_SP = r" \t\u00a0\u2002-\u200a\u202f"                       # the blanks inside a line, the no-break space among them
+_GAP = rf"[{_SP},;:(\[#|/\u2013\u2014-]"            # what opens the space between the name and the noun
+_MARK = r"[*`" + _GAP[1:]                             # what may follow in it
+_WRAP = rf"\r?\n[{_SP}/#>]*(?!\d{{1,2}}[.)][{_SP}])"         # one line end and the next line's marks; `1. First change` there is a list of its own
+NEW_ONLY = [
+    (re.compile(rf"(?<![A-Za-z0-9_])(?<![A-Za-z0-9]-){_LIST}[a-z][A-Za-z0-9_-]*(?![A-Za-z0-9_-])(?:\.md)?[`'\")\]*_]*(?:(?<=\])\([^()\s]{{1,200}}\)[*_`]*)?(?:['\u2019]s\b)?"
+                rf"(?:(?:{_GAP}{_MARK}*)?(?:\r?\n(?:{_MARK}|>)*)?(?:[Ss]ee[{_SP}]{_MARK}*)?(?:(?i:rows?|items?|lines?|sections?)|§+|r(?=\d)|(?<=#)L(?=\d))"
+                rf"[{_SP}#:*`=(]*(?:{_WRAP})?(?:[A-Z]{{0,3}}\d|\Z)"
+                rf"|(?:[{_SP}:#(][{_SP}:#(*`]*|,[{_SP}]*#|[{_SP}]*{_WRAP})\d)"),
+     "a pointer that names a private work list and its row (write `row N` alone)"),
 ]
 
 # Named so a future reader does not "tidy" these into the forbidden list.
@@ -673,19 +721,14 @@ def finding_lines(rows) -> list[str]:
 
 def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     """(sha, message) for every commit in `rev_range`, newest first."""
-    sep = "@@PATHCOMMIT@@"
     out = subprocess.run(
-        ["git", "log", f"--format=%H%x1f%B{sep}", rev_range],
+        ["git", "log", "--format=%H%x00%B%x00", rev_range],
         capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
     ).stdout
-    rows = []
-    for chunk in out.split(sep):
-        chunk = chunk.strip("\n")
-        if not chunk:
-            continue
-        sha, _, body = chunk.partition("\x1f")
-        rows.append((sha.strip(), body))
-    return rows
+    # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
+    # somebody writes it there, and what followed it was not read (scripts/push_shapes_test.py, alone_*).
+    toks = out.split("\0")
+    return [(sha.strip(), body.strip("\n")) for sha, body in zip(toks[0::2], toks[1::2])]
 
 
 def range_is_two_dot(rev_range: str) -> bool:
@@ -729,17 +772,67 @@ def added_lines(rev_range: str) -> list[tuple[str, str]]:
     return rows
 
 
-def scan(rows: list[tuple[str, str]]) -> list[tuple[str, str, str]]:
-    """(id, what, line) for every violation found."""
+def scan(rows: list[tuple[str, str]], shapes=None) -> list[tuple[str, str, str]]:
+    """(id, what, line) for every violation found: of FORBIDDEN, or of the shapes given."""
     bad = []
     for ident, body in rows:
-        for pattern, what in FORBIDDEN:
+        for pattern, what in (FORBIDDEN if shapes is None else shapes):
             m = pattern.search(body)
             if m:
-                line = next((l for l in body.splitlines() if m.group(0) in l),
-                            m.group(0))
+                line, at = m.group(0), 0        # a match over two lines is named by its own text
+                for l, whole in zip(body.splitlines(), body.splitlines(keepends=True)):
+                    if at <= m.start() and m.end() <= at + len(l):
+                        line = l
+                        break
+                    at += len(whole)
                 bad.append((ident, what, line.strip()))
     return bad
+
+
+def mainline(rev_range: str, name=None) -> tuple:
+    """What this range did not make public: ([the trees that were public before it], {its commits that the default branch has already}).
+    The default branch is the one the caller names (the workflow knows it). With no name it is main or master, whichever origin has.
+    The trees: every commit outside the range that one of its commits grew from, its start among them, and the default branch's ref. Where
+    there is no such ref, or the range's own tip is on it, the range IS what the default branch received: no ref, and nothing landed."""
+    def git_out(*a):
+        return subprocess.run(["git", *a], capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout.split()
+    default = ["refs/remotes/origin/" + n for n in (("main", "master") if name is None else (name,))]     # git takes each as a folder too: a branch master/x is no default branch
+    refs = [f for f in git_out("for-each-ref", "--format=%(refname)", *default) if f in default]
+    new = git_out("rev-list", rev_range, "--not", *refs) if refs else []
+    trees = [c[1:] for c in git_out("rev-list", "--boundary", rev_range) if c.startswith("-")]
+    return (trees + refs, set(git_out("rev-list", rev_range)) - set(new)) if new else (trees, set())
+
+
+def not_landed(name=None, cwd=None):
+    """HEAD's commits that origin's default branch does not have: a row of an accepted list believes nothing in them. The scan of one push reads
+    a leak once, so with its row on the branch the NEXT push was green (gemini's read of row 745). `name` is that branch's; origin without a
+    branch of that name has none of them. None: no name is given and origin has no main or master here, so nobody was asked."""
+    def git_out(*a):
+        return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout.split()
+    default = ["refs/remotes/origin/" + n for n in (("main", "master") if name is None else (name,))]
+    have = [f for f in git_out("for-each-ref", "--format=%(refname)", *default) if f in default]
+    return set(git_out("rev-list", "HEAD", "--not", *have, "--")) if have or name is not None else None
+
+
+def landed_words(early: int, fresh) -> str:
+    """What a history arm prints about that question: how many rows it did not believe, or that nobody asked."""
+    if fresh is None:
+        return "NOT ASKED: origin has no main or master in this clone, so whether an accepted commit is public is not known."
+    return (f"{early} finding(s) stand in the accepted list, and origin's default branch does not have the commit: "
+            "a row accepts what is public already, never what a branch brings.") if early else ""
+
+
+def only_new(hits: list, trees: list) -> list:
+    """The hits whose line stands in no tracked file of these commits. A line that is moved, or indented anew, was public before."""
+    want = sorted({line for _, _, line in hits})
+    if not want or not trees:
+        return hits
+    p = subprocess.run(["git", "grep", "-a", "-h", "--no-line-number", "--no-column", "--no-color", "-F", "-f", "-", *trees, "--", ":/"],
+                       input="\n".join(want) + "\n", capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if p.returncode > 1:                # 1 is "no match"; anything else is "could not look"
+        raise subprocess.CalledProcessError(p.returncode, p.args, stderr=p.stderr)
+    held = {l.strip() for l in p.stdout.splitlines()}
+    return [h for h in hits if h[2] not in held]
 
 
 def _is_empty_scan_fatal(rows) -> bool:
@@ -861,6 +954,41 @@ def _self_test_inner() -> int:
     # 1. THE EMPTY SET, FIRST. A scan with nothing in it must not read as clean.
     if scan([]) != []:
         failures.append("scan([]) should find nothing to report")
+
+    # 1b. A PATH THAT ENDS AT A ROOT, ITS BOUNDED FORM (row 450). The reference is the form it replaced, without bounds: the same verdict
+    #     on random strings of the pieces such a path is made of. Then every shape on long clean lines, in this process's own CPU seconds
+    #     (a busy machine does not move them): 64,000 characters cost about 0.01 s each, and took the old form seconds. Two lengths are
+    #     compared, for a limit in seconds let one lost bound go (row 454): twice the length is twice the time, and four times without a
+    #     bound. Under a tenth of a second the ratio says nothing. A red line keeps the root to itself: this output is a public CI log.
+    ref1b = re.compile(rf"(?:(?:~|\.\.?|{_PSEG}:~?)(?:{_SEP}{_PSEG})*|{_PSEG}{_SEP}{_PSEG}|(?<![A-Za-z0-9_.>~$:-])(?:{_SEP}{_PSEG})+)"
+                       rf"{_SEP}(?:{_ROOT_ALT}){_END_NAME}(?!{_SEP}[A-Za-z0-9_.-])|(?<=[A-Za-z0-9>_-]):(?:{_ROOT_ALT}){_END_NAME}")
+    new1b, rnd1b = FORBIDDEN[1][0], random.Random(407)      # the entry that a scan asks, with the quick test in front of it
+    root1b = next(r for r in _ROOT_ALT.split("|") if re.fullmatch(r"[a-z0-9-]+", r))
+    bits1b = ["/", "/", "/", "\\", "~", ".", "..", ":", "a", "b1", "$", ">", "-", " ", "(", "_", ",", root1b, "/" + root1b, "/" + root1b]
+    said1b = [0, 0]
+    for _ in range(30000):
+        s1b = "".join(rnd1b.choice(bits1b) for _ in range(rnd1b.randint(1, 12)))
+        want1b = bool(ref1b.search(s1b)); said1b[want1b] += 1
+        if bool(new1b.search(s1b)) != want1b:
+            failures.append(f"the bounded form of a path that ends at a root must say what the unbounded one says ({want1b}) of {s1b.replace(root1b, '<root>')!r}")
+            break
+    if min(said1b) < 3000:
+        failures.append(f"the random strings must hold both verdicts often, or the comparison tests nothing: {said1b}")
+    for unit1b in ("x", "./", "/", "a/", "a:", "~/", ".", "\\", "a-", "a.b-", " ", "jyh/" + root1b + " "):
+        for pat1b, what1b in FORBIDDEN + NEW_ONLY:
+            t1b = []
+            for n1b in (32000, 64000):
+                line1b = unit1b * (n1b // len(unit1b)) + " jyh/" + root1b
+                t1b.append(-time.process_time()); pat1b.search(line1b); t1b[-1] += time.process_time()
+                if t1b[-1] > 2 or (n1b > 32000 and t1b[1] > max(0.1, 3 * t1b[0])):
+                    failures.append(f"{what1b}: {' and '.join(f'{t:.2f}' for t in t1b)} CPU seconds on a line of 32,000 characters and of twice as many "
+                                    f"({unit1b.replace(root1b, '<root>')!r} again and again); a push waits for it")
+                    break
+    # 1c. THE LINE THAT A FINDING NAMES is the one the match stands in. The matched text can stand in a clean line above it.
+    if [h[2] for h in scan([("x", f"docs: x\n\nsee a/b/{root1b}s here\nand a/b/{root1b}\n")])] != [f"and a/b/{root1b}"]:
+        failures.append("scan() must name the line that holds the finding, not a clean one above it that holds the matched text too")
+    if [h[2] for h in scan([("x", "a b\nc d\n")], [(re.compile("b\nc"), "two lines")])] != ["b\nc"]:
+        failures.append("scan() must name a finding over two lines by its own text")
     if not _is_empty_scan_fatal([]):
         failures.append("an empty scan must be FATAL, not green")
 
@@ -1685,6 +1813,15 @@ def _self_test_inner() -> int:
         os.chdir(r12)
         g12 = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
         subprocess.run(["git", "init", "-q"], check=True)
+        # AN EMPTY LISTING IS NOT A CLEAN TREE (math-gemini and gemini, 2026-12-24): this repository tracks nothing yet
+        globals()["BASELINE"] = os.path.join(tmp12, "no-list.tsv")
+        for w in (False, True):
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said):
+                rc_empty = tree_mode(w)
+            if rc_empty != 1 or "ZERO tracked files" not in said.getvalue() or os.path.exists(BASELINE):
+                failures.append(f"--tree{' --write-baseline' if w else ''} where git tracks no file must red and write nothing (rc {rc_empty})")
+        globals()["BASELINE"] = saved12["BASELINE"]
         plant12 = ["see projects/claude/" + "saltbench-sys" + "tems" + "/tasks/a.md",
                    "see projects/claude/" + "saltbench-sys" + "tems" + "/tasks/b.md"]
         for i, text in enumerate(plant12):
@@ -1692,6 +1829,17 @@ def _self_test_inner() -> int:
                 fh.write(text + "\n")
             subprocess.run(["git", "add", f"f{i}.md"], check=True)
             subprocess.run(g12 + ["commit", "-q", "-m", f"c{i} " + text], check=True)
+        # ... NOR IS A LISTING OF ONE FOLDER THE TREE: git lists the folder that it stands in, and the planted lines are above it
+        os.makedirs(os.path.join(r12, "sub"))
+        os.chdir(os.path.join(r12, "sub"))
+        globals()["BASELINE"] = os.path.join(tmp12, "no-list.tsv")
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            rc_sub = tree_mode(False)
+        if rc_sub != 1 or "inside sub/" not in said.getvalue():
+            failures.append(f"--tree started inside a folder must red and name the folder (rc {rc_sub})")
+        globals()["BASELINE"] = saved12["BASELINE"]
+        os.chdir(r12)
         tf12 = tree_findings()
         hf12 = history_findings()
         mf12 = scan(commit_messages("HEAD"))
@@ -1813,6 +1961,170 @@ def _self_test_inner() -> int:
         os.path.relpath = _relpath13
 
     mem_receipt = _history_memory_arm(failures)
+    # 17. NEW TEXT ONLY: the pointer to a row of a private work list. First the shape, then `--range` for real over a scratch repository.
+    #     The pushes (a line taken out again, a merge, a move) are scripts/push_shapes_test.py's cases, pointer_* and clean_pointer_*.
+    q17 = _LIST + "gate"
+    for text, want in ((f"({q17} row 9)", 1), (f"{q17}.md row 9", 1), (f"`{q17}`, rows 9 and 10", 1), (f"{q17} item 9", 1), (f"{q17} 978 (s4)", 1),
+                       (f"{q17}.md:12", 1), (f"see {q17} row", 1), (f"see {q17}\nrow 9", 1), (f"{q17} §9", 1), (f"{q17} section 9", 1), (f"{q17}, lines 9-12", 1),
+                       (f"{q17} Row 9", 1), (f"{q17}: LINES 9-12", 1), (f"**{q17}** **row 9**", 1), (f"`{q17}` `row 9`", 1), (f"{q17} **9**", 1),
+                       (f"{q17}'s row 9", 1), (f"`{q17}`\u2019s row 9", 1), (f"{q17} \u2014 row 9", 1), (f"{q17} - item 9", 1), (f"{q17}/row 9", 1),
+                       (f"| {q17} | row 9 |", 1), (f"{q17} (see row 9)", 1), (f"{q17}, #9", 1), (f"{q17} row=9", 1), (f"{q17} r410", 1),
+                       (f"{q17}.md#L12", 1), (f"{q17}, item Q5", 1), (f"{q17}-ARCHIVE-2026-12-20.md row 9", 1), (f"-{q17} row 9", 1),
+                       (f"see {q17} item\n// 38 (iii)", 1), (f"see {q17}\n1124. A harness", 1), (f"see {q17}\n38). Three arms", 1), (f"see {q17}\n> §9", 1), (f"see {q17} row\r\n9", 1),
+                       (f"{q17} items 9 and 10", 1), (f"{q17} row9", 1), (f"{q17}; row 9", 1), (f"{q17} [row 9]", 1), (f"{q17} \u2013 row 9", 1),
+                       (f"{q17} row #9", 1), (f"{q17} row: 9", 1), (f"{q17} row **9**", 1), (f"{q17} row `9`", 1), (f"{q17} rows (9, 10)", 1),
+                       (f"{q17}#9", 1), (f"{q17}(9)", 1), (f"{q17} (9)", 1), (f"{q17} `9`", 1), (f"({q17}) row 9", 1),
+                       (f"see {q17}\r\nrow 9", 1), (f"see {q17} \n1124", 1), (f"see {q17} row\n> 9", 1), (f"see {q17} row\n#383", 1),
+                       (f"{q17}\u00a0row 9", 1), (f"{q17} row\u00a09", 1), (f"{q17}\u00a09", 1), (f"{q17}. See row 9", 0), (f"{q17} (See row 9)", 1), (f"{q17}: See\u00a0item 9", 1),
+                       (f"{q17} \u00a7\u00a7 9 and 10", 1), (f"[{q17}](x.md) row 9", 1), (f"[`{q17}`](a/b.md#c), item 9", 1), (f"[**{q17}**](x)'s row 9", 1), (f"{q17}(x) row 9", 0),
+                       (f"**[{q17}](x)** row 9", 1), (f"{q17}\trow 9", 1), (f"{q17}\u2009row 9", 1), (f"{q17} row\u202f9", 1), (f"see {q17}\n1.\u00a0First change", 0),
+                       (f"see {q17}\n\nrow 9", 0), (f"see {q17}\r\n\r\nrow 9", 0), (f"see {q17}\n\n978 of them", 0), (f"a {q17} row\n\n978 of them", 0),
+                       (f"never cite a {q17} row\npointer", 0), (f"a bare {q17}.md\n\n1. First change", 0),
+                       (f"a bare {q17}.md\n1. First change", 0), (f"a bare {q17}.md\n12. Next", 0), (f"a bare {q17}.md\n1) First", 0),
+                       (f"the {q17} items:\n1. First change", 0), (f"{q17} rows are private\n9", 0),
+                       (f"| {q17}.md | 360 |", 0), (f"{q17}.md. Row 9 is new", 0), (f"{q17}, linear in 9", 0), (f"{q17}-row-9", 0), (f"see {q17}-rows", 0),
+                       (f"{q17}, L5", 0), (f"{q17}, r = 0.9", 0),
+                       ("HTTP-" + _LIST + "code 404", 0),
+                       ("row 9", 0), (f"its own item ({q17}).", 0), (f"{q17}.md is not here", 0), (f"{q17}, 3 rows of it", 0),
+                       (_LIST + "CORRECTED 9", 0), ("HTTP_" + _LIST + "code 404", 0)):
+        if len(scan([("x", text)], NEW_ONLY)) != want or scan([("x", text)]):
+            failures.append(f"new-text shape: {text.replace(_LIST, '<list>-')!r} must give {want} finding(s) of NEW_ONLY and none of FORBIDDEN")
+    tmp17, here17, argv17 = tempfile.mkdtemp(prefix="ppgate-newtext-"), os.getcwd(), sys.argv
+    try:
+        os.chdir(tmp17)
+        g17 = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+
+        def commit17(msg, **files):
+            for name, text in files.items():
+                with open(name + ".md", "w", encoding="utf-8", newline="") as fh:
+                    fh.write(text + "\n")
+            subprocess.run(["git", "add", "-A"], check=True)
+            subprocess.run(g17 + ["commit", "-q", "--allow-empty", "-m", msg], check=True)
+
+        def range17(rng):
+            buf, sys.argv = io.StringIO(), ["check_private_paths.py", "--range", rng]
+            with contextlib.redirect_stdout(buf):
+                return main(), buf.getvalue()
+        subprocess.run(["git", "init", "-q"], check=True)
+        old17 = f"an old line ({q17} row 7)"
+        commit17("base", a=old17 + "\none\n    " + old17.replace("7", "8"), b="b")
+        for what, want, msg, files in (("a new line", 1, "x", dict(b=f"b\nsee {q17} row 9")),
+                                       ("a message", 1, f"x\n\nfor {q17} row 9", {}),
+                                       ("an old line that is edited", 1, "x", dict(a=old17 + " and more\none")),
+                                       ("an old line, moved and indented", 0, "x", dict(a="one", b="b\n    " + old17)),
+                                       ("an old line that stood indented, moved to the margin", 0, "x", dict(b="b\n" + old17.replace("7", "8"))),
+                                       ("an old line with a new neighbour", 0, "x", dict(a=old17 + "\ntwo")),
+                                       ("the row number alone", 0, "for row 9", dict(b="see row 9"))):
+            commit17(msg, **files)
+            rc17, out17 = range17("HEAD~1..HEAD")
+            if rc17 != want or (want and (NEW_ONLY[0][1] not in out17 or "row 9" in out17)):
+                failures.append(f"--range over {what} must exit {want}, name the shape and withhold the text; it exited {rc17}")
+            subprocess.run(["git", "reset", "-q", "--hard", "HEAD~1"], check=True)
+        try:
+            only_new([("x", "w", old17)], ["0" * 40])
+        except subprocess.CalledProcessError:
+            pass
+        else:
+            failures.append("only_new must RAISE when git can not read a tree it is given: that is no answer about the line")
+        # an old line is found AS IT STANDS: with signs that a pattern language reads, in a file that git calls binary, and whatever the
+        # caller's own configuration does to what `git grep` prints. A new line beside them is still new.
+        signs17 = [f"- [ **{q17} row 7** $1 a\\.b", f"beside a NUL ({q17} row 7)"]
+        commit17("signs", s=signs17[0], n="\0\n" + signs17[1])
+        for key in ("", "grep.lineNumber", "grep.column", "color.ui"):
+            if key:
+                subprocess.run(["git", "config", key, "true" if key != "color.ui" else "always"], check=True)
+            left17 = [h[2] for h in only_new([("x", "w", l) for l in (*signs17, f"new ({q17} row 7)")], ["HEAD"])]
+            if left17 != [f"new ({q17} row 7)"]:
+                failures.append(f"only_new must hold an old line as it stands and leave the new one ({key or 'no setting'}): {len(left17)} left, not 1")
+            if key:
+                subprocess.run(["git", "config", "--unset", key], check=True)
+        subprocess.run(["git", "reset", "-q", "--hard", "HEAD~1"], check=True)
+        # what the default branch has already is not charged to a branch that takes it in; and the default branch's own push is asked
+        commit17("branch work", c="c")
+        subprocess.run(["git", "checkout", "-q", "-b", "side", "HEAD~1"], check=True)
+        commit17(f"on main ({q17} row 9)", b=f"b\nsee {q17} row 9")
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/main", "HEAD"], check=True)
+        rc17 = range17("HEAD~1..HEAD")[0]
+        if rc17 != 1:
+            failures.append(f"--range over what the default branch itself received must be asked (exit 1); it exited {rc17}")
+        subprocess.run(["git", "checkout", "-q", "-"], check=True)
+        subprocess.run(g17 + ["merge", "-q", "--no-edit", "side"], check=True)
+        rc17 = range17("HEAD~1..HEAD")[0]
+        if rc17 != 0:
+            failures.append(f"--range over a merge that brings the default branch in must not charge its lines or messages; it exited {rc17}")
+        # the same where the default branch is called master, as in some of the repositories that carry this text
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/master", "refs/remotes/origin/main"], check=True)
+        subprocess.run(["git", "update-ref", "-d", "refs/remotes/origin/main"], check=True)
+        rc17 = range17("HEAD~1..HEAD")[0]
+        if rc17 != 0:
+            failures.append(f"--range over a merge that brings in a default branch called master must not charge it; it exited {rc17}")
+        subprocess.run(["git", "update-ref", "-d", "refs/remotes/origin/master"], check=True)
+        # the default branch drops a line, a branch from before copies it, the forge merges: it was public where that branch began
+        third17 = f"a third line ({q17} row 5)"
+        commit17("a third line, public", d="one\n" + third17)
+        subprocess.run(["git", "checkout", "-q", "-b", "copy"], check=True)
+        commit17("the copy", e=third17)
+        subprocess.run(["git", "checkout", "-q", "-"], check=True)
+        commit17("dropped", d="one")
+        subprocess.run(g17 + ["merge", "-q", "--no-ff", "--no-edit", "copy"], check=True)
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/main", "HEAD"], check=True)
+        rc17 = range17("HEAD~1..HEAD")[0]
+        if rc17 != 0:
+            failures.append(f"--range over a merge of an older branch that copies a line from where it began must exit 0; it exited {rc17}")
+    finally:
+        sys.argv = argv17
+        os.chdir(here17)
+        shutil.rmtree(tmp17, ignore_errors=True)
+
+    # 18. A ROW BELIEVES NOTHING IN A COMMIT THAT origin's DEFAULT BRANCH DOES NOT HAVE (row 745). The leak and its row are on the branch, and
+    #     a clean commit stands on top: the second push, which the scan of one push does not read. Both ratchets, every answer of the question.
+    tmp18, here18, saved18 = tempfile.mkdtemp(prefix="ppgate-landed-"), os.getcwd(), (MSG_BASELINE, HISTORY_BASELINE, sys.argv)
+    try:
+        os.chdir(tmp18)
+        g18 = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+        subprocess.run(["git", "init", "-q"], check=True)
+        leak18, at18 = "see projects/claude/" + "saltbench-sys" + "tems" + "/tasks/c.md", []
+        for name18, text18, msg18 in (("a", "clean", "c0"), ("b", leak18, "c1 " + leak18), ("c", "clean too", "c2")):
+            with open(name18, "w", encoding="utf-8", newline="") as fh:
+                fh.write(text18 + "\n")
+            subprocess.run(["git", "add", name18], check=True)
+            subprocess.run(g18 + ["commit", "-q", "-m", msg18], check=True)
+            at18.append(subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip())
+        hist18 = os.path.join(tmp18, "history.tsv")
+        globals()["MSG_BASELINE"], globals()["HISTORY_BASELINE"] = os.path.join(tmp18, "messages.tsv"), hist18
+
+        def say18(fn, *a):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = fn(*a)
+            return rc, buf.getvalue()
+        say18(history_mode, True, hist18), say18(messages_mode, True)
+        for refs18, given18, want18, word18 in (
+                ({}, None, 0, "NOT ASKED"), ({}, "main", 1, "does not have the commit"),
+                ({"main": 0}, None, 1, "does not have the commit"), ({"main": 0}, "main", 1, "does not have the commit"),
+                ({"main": 0, "side/x": 2}, "side", 1, "does not have the commit"),
+                ({"main": 1}, "main", 0, None), ({"main": 1}, None, 0, None), ({"master": 2}, None, 0, None),
+                ({"main": 0, "master": 2}, "main", 1, "does not have the commit"), ({"trunk": 2}, "trunk", 0, None)):
+            for ref18 in ("main", "master", "side/x", "trunk"):
+                subprocess.run(["git", "update-ref", *(["refs/remotes/origin/" + ref18, at18[refs18[ref18]]] if ref18 in refs18
+                                                       else ["-d", "refs/remotes/origin/" + ref18])], check=True)
+            for kind18, fn18, a18 in (("--history", history_mode, (False, hist18, given18)), ("--messages", messages_mode, (False, given18))):
+                rc18, out18 = say18(fn18, *a18)
+                said18 = [w for w in ("NOT ASKED", "does not have the commit") if w in out18]
+                if rc18 != want18 or said18 != ([word18] if word18 else []):
+                    failures.append(f"{kind18}, origin has {refs18}, told {given18}: an accepted finding in the second commit of three must give "
+                                    f"rc {want18} and say {word18!r} (got rc {rc18}, {said18})")
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/main", at18[0]], check=True)      # trunk has all three, main the first
+        for kind18 in ("--history", "--messages"):
+            for more18, want18 in (([], 1), (["--default", "main"], 1), (["--default", "trunk"], 0)):
+                sys.argv = ["check_private_paths.py", kind18, *more18]
+                if say18(main)[0] != want18:
+                    failures.append(f"the command line {kind18} {' '.join(more18)} must end with {want18}: the name goes to the scan")
+    finally:
+        os.chdir(here18)
+        globals()["MSG_BASELINE"], globals()["HISTORY_BASELINE"], sys.argv = saved18
+        shutil.rmtree(tmp18, ignore_errors=True)
+
     for f in failures:
         print(f"SELF-TEST FAIL: {f}")
     if failures:
@@ -1938,6 +2250,15 @@ def tree_rows(exclude_self: bool = True) -> list[tuple[str, str]]:
     return rows
 
 
+def _not_the_tree() -> str:
+    """Why `--tree` can not speak for the whole tree from here, or "": git lists the folder that it stands in, and may list nothing."""
+    ask = lambda *a: subprocess.run(["git", *a], capture_output=True, check=True).stdout
+    folder = ask("rev-parse", "--show-prefix").decode("utf-8", "replace").strip()
+    if folder:
+        return f"was started inside {folder} and would read that folder only. Start it at the top of the tree."
+    return "scanned ZERO tracked files. An empty scan is not a clean scan." if _is_empty_scan_fatal(ask("ls-files", "-z")) else ""
+
+
 def load_baseline():
     """set of accepted (path, line-sha) pairs, or None when no baseline file exists.
 
@@ -2015,6 +2336,10 @@ def tree_findings() -> list[tuple[str, str, str]]:
 
 
 def tree_mode(write: bool) -> int:
+    why = _not_the_tree()
+    if why:
+        print(f"FAIL [gate {self_id()}]: --tree {why}")
+        return 1
     found = tree_findings()
     keys = {(f, line_sha(line)) for f, _, line in found}
     if write:
@@ -2122,7 +2447,7 @@ def _msg_unarmed_fatal(baseline, finding_count: int) -> bool:
     return baseline is None and finding_count > 0
 
 
-def messages_mode(write: bool) -> int:
+def messages_mode(write: bool, name=None) -> int:
     if is_shallow():
         print("FAIL: this is a SHALLOW clone. A full-history ratchet on a "
               "truncated history scans the truncation, not the history.\n"
@@ -2169,7 +2494,11 @@ def messages_mode(write: bool) -> int:
         print("\n".join(finding_lines(
             [(sha, per_sha[sha][0], per_sha[sha][1]) for sha in sorted(per_sha)])))
         return 1
-    new, absent = msg_ratchet_verdict(list(per_sha), base or set())
+    fresh = not_landed(name)
+    early = {sha for sha in per_sha if sha in (base or set()) and sha in (fresh or ())}
+    if landed_words(len(early), fresh):
+        print(landed_words(len(early), fresh))
+    new, absent = msg_ratchet_verdict(list(per_sha), (base or set()) - early)
     if new:
         print(f"FAIL [gate {self_id()}] MESSAGE RATCHET: {len(new)} commit message(s) "
               f"citing the private record that the baseline does not accept.\n")
@@ -2373,7 +2702,7 @@ def _history_lines(found) -> list[str]:
     return finding_lines([(f"{sha[:8]} {f}", what, line) for sha, f, what, line in found])
 
 
-def history_mode(write: bool, path: str | None = None) -> int:
+def history_mode(write: bool, path: str | None = None, name=None) -> int:
     target = path or HISTORY_BASELINE
     found = history_findings()
     keys = {history_key(sha, f, line) for sha, f, _, line in found}
@@ -2404,6 +2733,11 @@ def history_mode(write: bool, path: str | None = None) -> int:
         return 1
     if base is None:
         base = set()
+    fresh = not_landed(name)
+    early = {k for k in keys & base if k[0] in (fresh or ())}
+    if landed_words(len(early), fresh):
+        print(landed_words(len(early), fresh))
+    base = base - early
     new = [x for x in found if history_key(x[0], x[1], x[3]) not in base]
     absent = sorted(base - keys)
     if new:
@@ -2426,6 +2760,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="council 5b firewall gate")
     ap.add_argument("--range", default=None,
                     help="git revision range to scan (messages + added lines)")
+    ap.add_argument("--default", default=None, metavar="NAME",
+                    help="with --range, --messages and --history: origin's default branch, where the caller knows it (else main or master, whichever origin has)")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--tree", action="store_true",
                     help="ratchet: whole-tree residue vs the committed baseline")
@@ -2435,7 +2771,7 @@ def main() -> int:
                     help="ratchet: what each commit INTRODUCED (per-commit, not a net diff) "
                          "vs the committed baseline -- the arm --range cannot be")
     ap.add_argument("--write-baseline", action="store_true",
-                    help="with --tree/--messages: (re)write that accepted-residue baseline")
+                    help="with --tree/--messages/--history: (re)write that accepted-residue baseline")
     args = ap.parse_args()
 
     if sum([bool(args.tree), bool(args.messages), bool(args.history)]) > 1:
@@ -2447,7 +2783,7 @@ def main() -> int:
         return tree_mode(args.write_baseline)
 
     if args.messages:
-        return messages_mode(args.write_baseline)
+        return messages_mode(args.write_baseline, args.default)
 
     if args.history:
         if is_shallow():
@@ -2455,7 +2791,7 @@ def main() -> int:
                   "reachable from HEAD and a truncated walk reports success.\n"
                   "      CI must check out with `fetch-depth: 0` for this job.")
             return 1
-        return history_mode(args.write_baseline)
+        return history_mode(args.write_baseline, name=args.default)
 
     if args.self_test:
         return self_test()
@@ -2475,6 +2811,10 @@ def main() -> int:
     try:
         msgs = commit_messages(args.range)
         lines = added_lines(args.range) if file_arm else []
+        public, landed = mainline(args.range, args.default)
+        fresh = scan([m for m in msgs if m[0] not in landed], NEW_ONLY)
+        if file_arm:
+            fresh += only_new(scan(lines, NEW_ONLY), public)
     except subprocess.CalledProcessError as e:
         print(f"FAIL: could not read '{args.range}': {e}")
         return 1
@@ -2488,6 +2828,7 @@ def main() -> int:
 
     exempt = active_exemptions()
     bad, exempted = partition(scan(msgs) + scan(lines), exempt)
+    bad += fresh
 
     # THE PIN AUDIT — the arm a delta scan cannot have. Run before the verdict,
     # because a drifted pin is a failure even on a push that touches nothing.
@@ -2553,6 +2894,7 @@ def main() -> int:
           f"Not scanned, by ruling: {'; '.join(PRESERVED)}.\n"
           f"  WATCHING {len(FORBIDDEN)} shapes: "
           + "; ".join(w for _, w in FORBIDDEN) + ".\n"
+          f"  AND IN NEW TEXT ONLY {len(NEW_ONLY)}: " + "; ".join(w for _, w in NEW_ONLY) + ".\n"
           f"  ROOTS ARE A HAND-COPIED SNAPSHOT of a fleet map that lives OUTSIDE"
           f" these repos and MOVES. ROOT-SET DIGEST {ROOTS_DIGEST} -- DERIVED from the list, so"
           f" two gated repos printing the same digest are PROVABLY reconciled and the date below"

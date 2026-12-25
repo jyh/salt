@@ -2,7 +2,7 @@
 Copyright (c) 2026 The Salt project contributors. Released under the Apache
 License, Version 2.0; see `Salt/Entropy/LICENSE-PFR-Apache-2.0`.
 
-# The circle-method objects (Tao 1509.05422 Lemma 3.4, (3.17)–(3.18)), spine node W3-b-defs
+# The circle-method objects (Tao 1509.05422v1 Lemma 3.4, (3.17)–(3.18)), spine node W3-b-defs
 
 The definitional layer for Tao's Lemma 3.4 at the Liouville model
 instantiation (`a = 1, b = 0, h = 1, c_p = 1`), on the `ZMod.dft` carrier:
@@ -59,7 +59,7 @@ character orthogonality (the exported `AddChar.sum_mulShift`, primitivity of `ZM
 coming packaged as `ZMod.isPrimitive_stdAddChar`). Since `ZMod.dft` is *unnormalized*
 (`ZMod.dft_dft Φ = fun j => (N : ℂ) • Φ (-j)`), Parseval carries the factor `N` on the time
 side: `∑_ξ ‖𝓕Φ ξ‖² = N · ∑_j ‖Φ j‖²`. The Cauchy–Schwarz corollary `dft_l1_bound` is the shape
-Tao's Lemma 3.4 proof (1509.05422 p. 24) actually cites. -/
+Tao's Lemma 3.4 proof (1509.05422v1 p. 24) actually cites. -/
 
 /-- Complex conjugation sends `stdAddChar y` to `stdAddChar (-y)` (the character is unit-modulus:
 `conj z = z⁻¹` on the circle, and `stdAddChar (-y) = (stdAddChar y)⁻¹`). -/
@@ -149,7 +149,7 @@ private lemma dft_normSq_sum_le {N : ℕ} [NeZero N] (Φ : ZMod N → ℂ) (M : 
       ≤ (N : ℝ) * ((N : ℝ) * M ^ 2) := mul_le_mul_of_nonneg_left hbound (Nat.cast_nonneg N)
     _ = (N : ℝ) ^ 2 * M ^ 2 := by ring
 
-/-- **The Cauchy–Schwarz corollary of Parseval that Lemma 3.4 cites** (Tao 1509.05422 p. 24,
+/-- **The Cauchy–Schwarz corollary of Parseval that Lemma 3.4 cites** (Tao 1509.05422v1 p. 24,
 `∑_ξ |G₁(ξ)| |G₂(ξ+s)| ≪ 1`; unnormalized this is `≤ N² M²`). For `M`-bounded windows `Φ, Ψ`
 and any shift `t`, the `ℓ¹` inner product of the Fourier magnitudes is bounded by `N² M²`. -/
 theorem dft_l1_bound {N : ℕ} [NeZero N] (Φ Ψ : ZMod N → ℂ) (M : ℝ)
@@ -201,7 +201,7 @@ example {N : ℕ} [NeZero N] :
 
 /-! ### The Lemma 3.4 circle-method estimate (spine node W3-b-main, v3 re-freeze)
 
-The v3 form of Tao's Lemma 3.4 (1509.05422 (3.18)) at the Liouville model
+The v3 form of Tao's Lemma 3.4 (1509.05422v1 (3.18)) at the Liouville model
 (`a = 1, b = 0, h = 1, c_p = 1`): the truncated prime-window correlation is bounded by the
 `Ξ_H` Fourier mass, with the PNT input `|𝒫_H| ≤ C₀·ε²H/log H` externalised as an explicit
 hypothesis (the v1 uniform freeze was false — see `docs/exploration/s3-a3-design.md`).  The
@@ -699,10 +699,10 @@ private lemma periodization_total {eps : ℚ} {H : ℕ} [NeZero H] {x1 x2 : Fin 
     _ = ((primeWindow eps H).card : ℝ) := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_coe, nsmul_eq_mul, mul_one]
 
-/-- **Tao's Lemma 3.4 (1509.05422 (3.18)) at the Liouville model**
+/-- **Tao's Lemma 3.4 (1509.05422v1 (3.18)) at the Liouville model**
 (`a = 1, b = 0, h = 1, c_p = 1`), the v3 form: for every PNT constant `C₀ > 0` there is
-`C = 1 + 2·C₀` such that, for all `ε, H` and unit-bounded windows `x₁, x₂` with
-`|𝒫_H| ≤ C₀·ε²H/log H`,
+`C > 0` (the proof takes `C = 1 + 2·C₀`) such that, for all `ε, H` and unit-bounded windows `x₁, x₂`
+with `|𝒫_H| ≤ C₀·ε²H/log H`,
 `|Σ_p (1/p)·Σ_j x₁(j)·x₂(j+p)| ≤ C·(H/log H)·(ε² + Σ_{ξ∈Ξ} (1/H)·‖𝓕Φ₁(ξ)‖)`. Route: periodise
 onto `ZMod H` (`periodization_total`, error `≤ |𝒫_H|`), collapse to the Fourier form
 (`T_collapse`), split major/minor (`fourier_split`), assemble; `H = 1` is the degenerate case
@@ -1085,9 +1085,9 @@ theorem circle_method_estimate_sq_at (C₀ : ℝ) (hC₀ : 0 < C₀) :
 the DIAGONAL window `x₁ = x₂` (the shell's only instantiation), with the major arm's second
 Fourier factor KEPT:
 
-`|Σ_p (1/p) Σ_j x_j x_{j+p}| ≤ C·(H/log H)·(ε² + Σ_{ξ∈Ξ}(1/H²)‖𝓕Φ ξ‖²)`,  `C = 1 + 2C₀`.
+`|Σ_p (1/p) Σ_j x_j x_{j+p}| ≤ C·(H/log H)·(ε² + Σ_{ξ∈Ξ}(1/H²)‖𝓕Φ ξ‖²)`,
 
-Same constant as `circle_method_estimate` (the `hbudget1` block downstream is unchanged);
+`C > 0` (proof: `1 + 2C₀`, as in `circle_method_estimate`; the `hbudget1` block is unchanged);
 the only change is `Σ_{ξ∈Ξ}(1/H)‖𝓕Φ ξ‖ ↦ Σ_{ξ∈Ξ}(1/H²)‖𝓕Φ ξ‖²` — the L² socket that the
 Ξ-summed door consumes K-free. -/
 theorem circle_method_estimate_sq (C₀ : ℝ) (hC₀ : 0 < C₀) :
@@ -1218,7 +1218,7 @@ private lemma periodization_total_h {eps : ℚ} {H : ℕ} [NeZero H] (h : ℕ) {
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_coe, nsmul_eq_mul, mul_comm]
 
 /-- **The circle-method estimate at offset `p·h`** — the `h`-family core of Tao's Lemma 3.4
-(1509.05422 (3.18)), stated over the twisted large-spectrum set `bigXiTwistFilter h`.
+(1509.05422v1 (3.18)), stated over the twisted large-spectrum set `bigXiTwistFilter h`.
 
 Everything is as in `circle_method_estimate` except the offset (`p ↦ p·h`) and the
 frequency set: the periodization's per-prime wraparound is now `p·h` places, so the total

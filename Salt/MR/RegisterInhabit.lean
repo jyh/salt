@@ -252,7 +252,7 @@ theorem cofkL_bulk_infeasible_loglog {Cq Xsk Cb : ℝ} {Xd : ℕ} {T : ℝ}
 
 /-! ## §3 — ⟦THE REFUTATION AT THE TERMINAL'S OWN SOCKET⟧ -/
 
-/-- **⟦THE BULK HYPOTHESIS IS FALSE AT EVERY TERMINAL SOCKET⟧**
+/-- **⟦THE BULK HYPOTHESIS IS FALSE AT EVERY TERMINAL SOCKET PAST THE `Cb`-THRESHOLD⟧**
 (`cofkL_bulk_false_at_socket`).  `cofkL_mu_floor` puts `loglog(A+s) ≥ log H₊ − 14` at every
 socket of every regime carrying the terminal's exports; past the `Cb`-threshold the register
 cannot hold, FOR ANY `T`.  Since `cofkL_cofactorSupply_L_gk_of_bulk` consumes the register at

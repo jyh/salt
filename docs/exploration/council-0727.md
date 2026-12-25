@@ -90,7 +90,7 @@ today's sync carries the S7-closed state + this document.
   the flagship skeleton at papers/flagship/main.tex. S7's closure makes the
   minor-arc section writable. SaltBench SILENCE RULE stands.
 - **the copyright-waiver filing sequencing**: jas files only after salt's.
-- **The cloud bridge**: TODAY from the jason seat — environment + firewall
+- **The cloud bridge**: TODAY from the main-acct seat — environment + firewall
   config + re-fire the drafted salt-bridge-lean4checker routine (the full
   prompt drafted 7/24; the GitHub-app grant for jyh/salt is done). The
   lean4checker replay doubles as the D2 pre-arXiv gate.
@@ -137,7 +137,7 @@ today's sync carries the S7-closed state + this document.
    direct dependency. Reply facts for JYH's own words: merged master;
    eval_det works here via eta_fin_three; closes the goal outright;
    removed our maxRecDepth workaround; 4× faster; thanks for the pointer.
-6. **The cloud bridge** — confirm today's jason-seat session and the
+6. **The cloud bridge** — confirm today's main-acct seat session and the
    firewall checklist.
 
 *(Close-of-board: bank rulings inline below each item, sync to the private archive.)*
@@ -289,19 +289,19 @@ the maintainers own the homes question. Both executor judgment calls
 KEPT (the corrected docstring; the honest direct import).
 
 **Item 6 — the cloud bridge: RULED (amended).** The bridge runs on the
-JASON account today: post-reset swap (~4–5pm), the routine fired one-time
+MAIN-ACCT today: post-reset swap (~4–5pm), the routine fired one-time
 for the 5–7pm away window (clone → cache → full build → lean4checker
 replay → axiom spot-checks INCLUDING bigXiArcTight_twelve → report to
 cloud-trial-night-1 only). The silicon-acct cloud config: deferred sine die
 (that account closes Aug 14 — no point).
 
-**THE ACCOUNT MAP (banked).** End state: salt → jason, jas → jasonh (two
+**THE ACCOUNT MAP (banked).** End state: salt and jas on an account each (two
 seats, two accounts, no interference). Bridges: silicon-acct carries salt to
 Aug 14 (HARD; ~2.5 weekly cycles left, resets Thu 6pm — USE-IT-OR-LOSE-IT:
 front-load the S8/M4 executor waves here); math-acct carries jas from ~Wed to
-Aug 18 (jas swaps off jasonh BEFORE Wed 3pm — jasonh at 84% weekly; Stubb
+Aug 18 (jas swaps off its account BEFORE Wed 3pm — it is at 84% weekly; Stubb
 writes a close-of-board handoff to ${SEAT_DIR}/fleet/ first — JYH carries the
-word). compiler-acct reserved for Kat. Salt's post-swap home shares jason with the
+word). compiler-acct reserved for Kat. Salt's post-swap home shares its account with the
 cloud runs (a Thursday-planning fact). The final silicon-acct close-of-board
 gets a twinbar-style handoff memory.
 
@@ -342,7 +342,7 @@ the campaign tail, on silicon-acct's burn-down quota.
   discussion held now ("critical artist interaction" — JYH).
 - **S-6 deferred confirmed.** [REDACTED at the 08/16 flip ruling: held-domain naming-candidate record]
 - **S-7 RATIFIED** (iPad deferred; the transplant constraint binds).
-- **S-8 RATIFIED, accelerated: the jasonh → math-acct swap happens NOW** (not
+- **S-8 RATIFIED, accelerated: the swap of jas to math-acct happens NOW** (not
   Wednesday) — Stubb writes the close-of-board handoff to the commons
   first; JYH carries the word immediately after council.
 
@@ -403,6 +403,6 @@ the first letter to Stubb + the Arc-3 founding doc → the commons; the
 seat mirror synced; then the ratified salt dispatches fire (S8 design
 block scopers ×2, odd-χ FE, the Goldfeld/Siegel-recon scoper, the
 Lemma-4/GS inventory scoper). JYH: jas→math-acct swap now; the reply to
-the maintainer; the jason cloud bridge ~5pm.
+the maintainer; the main-acct cloud bridge ~5pm.
 
 *Note, 2026-10-26: this is a dated working record. Its priority statements ("first …", "never formalized …") are as of its date; the survey-dated forms are in `docs/RESULTS.md` and the priority surveys (`docs/priority-survey-2026-08-11.md`, `docs/priority-survey-2026-08-17-delta.md`), and several of those rows have since fallen (the delta's rows 7–9; the 2026-10-11 note at the head of the 08-11 survey).*

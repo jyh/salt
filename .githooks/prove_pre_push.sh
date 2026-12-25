@@ -18,7 +18,8 @@
 #                  too (desk QA), each after a control shows the two older arms
 #                  passing that range.
 #   FAIL CLOSED -- with the scanner missing, a clean push is refused; so it is
-#                  with the subject gate missing.
+#                  with the subject gate missing, or its baseline. A gate that
+#                  could not look is refused AS THAT, never as a finding.
 #   DELETE arm  -- deleting a ref pushes no objects and must be ALLOWED.
 #   REWIND arm  -- a clean force-push that moves a ref BACKWARDS must be ALLOWED
 #                  (desk ML #6: the range picker tests ancestry, not existence).
@@ -123,6 +124,10 @@ if [ "${1:-}" != --scanned ]; then
   fi
   sh "$0" --scanned > "$OWN/log" 2>&1; crc=$?
   show_scanned "$OWN/log" > "$OWN/log.out"; src=$?
+  # An `exit 0` before the last arm would be green with half the arms never run: the proof's own last word has to be there.
+  if [ "$crc" -eq 0 ] && ! grep -qF "prove_pre_push: PASS -- " "$OWN/log"; then
+    note "FAIL: the proof ended with 0 and never said that it passed: it stopped before its last arm"; exit 2
+  fi
   [ "$src" -eq 3 ] && { note "FAIL: this proof's own output could not be scanned, so it is withheld (the proof's exit was $crc)"; exit 2; }
   # the child's first line goes to STDERR, and it must be in what was scanned: stderr reaches the scan, never the log around it
   if ! grep -qF "own output: the proof's stderr is captured and scanned" "$OWN/log"; then
@@ -476,7 +481,7 @@ ${shape}
 EOF
   TRAILER_SHA=$(git -C "$W" rev-parse HEAD | cut -c1-10)
   run_push 1 "red-trailer-shape-$i" origin main
-  expect_out "red-trailer-shape-$i" "commit message(s) carry a shape the trailer gate forbids"
+  expect_out "red-trailer-shape-$i" "finding(s) in the commit message(s)"
   expect_out "red-trailer-shape-$i" "$TRAILER_SHA"
   # A CRASHED scanner also exits 1, and the hook reads 1 as a finding: the
   # refusal above cannot tell them apart (desk PX, driven). The trailer gate
@@ -585,7 +590,7 @@ git -C "$W" reset -q --hard "$GOOD"; restore_remote
 #                 else's. The word must never appear in the output.
 older_arms_pass() { # <range>
   ( cd "$W" && "$PY" "$SCAN" push --trailers-gate scripts/check_commit_trailers.py \
-      --paths-gate scripts/check_private_paths.py "$1" ) >/dev/null 2>&1 \
+      --paths-gate scripts/check_private_paths.py --infra-gate scripts/check_infra_names.py "$1" ) >/dev/null 2>&1 \
   && ( cd "$W" && "$PY" scripts/check_private_paths.py --range "$1" ) >/dev/null 2>&1
 }
 subject_arm() { # <arm-no> <label> <message>
@@ -653,6 +658,61 @@ commit_file clean15.txt "nothing wrong with this line" "clean: nothing forbidden
 run_push 1 fail-closed-no-subject-gate origin main
 expect_out fail-closed-no-subject-gate "check_pr_descriptions.py is not in this working tree"
 mv "$SBX/check_pr_descriptions.py.hidden" "$W/scripts/check_pr_descriptions.py"
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+
+# ── ARM 15b, 15c, 15d ── a gate that COULD NOT LOOK (exit 3): the push is refused, and
+#              the hook does not say that a commit is to be reworded, because none
+#              was judged. 15b is a sparse worktree without the subject gate's
+#              baseline; in 15c the infrastructure gate ends with 3 when it is run
+#              (whoever imports it still gets the real one).
+note "ARM 15b the subject gate's baseline is not on disk             expect 1"
+mv "$W/scripts/subject_debt_baseline.tsv" "$SBX/subject_debt_baseline.tsv.hidden"
+commit_file clean15b.txt "nothing wrong with this line" "clean: nothing forbidden here"
+run_push 1 could-not-look-no-baseline origin main
+expect_out could-not-look-no-baseline "the subject gate could NOT RUN"
+expect_no_out could-not-look-no-baseline "Reword the commit"
+mv "$SBX/subject_debt_baseline.tsv.hidden" "$W/scripts/subject_debt_baseline.tsv"
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+
+# 15d: one list of each gate. A gate reads a list that is not there as an empty one, so the hook looks before it asks any gate. In 15b the
+#      list is no file of git's in this sandbox, so the hook does not miss it and the gate itself has to say that it could not look.
+LISTS15="infra_names_baseline private_paths_history_baseline subject_debt_baseline"
+note "ARM 15d a list that git tracks is not on disk, one of each gate  expect 1"
+git -C "$W" checkout -q -b b15d
+for list in $LISTS15; do
+  [ -f "$W/scripts/$list.tsv" ] || printf '# nothing is accepted here\n' > "$W/scripts/$list.tsv"
+  git -C "$W" add -f "scripts/$list.tsv"
+done
+git -C "$W" commit -q --no-verify -m "clean: three lists"
+run_push 0 green-15d-lists-there origin b15d
+git -C "$W" commit -q --no-verify --allow-empty -m "clean: nothing forbidden here"
+for list in $LISTS15; do
+  mv "$W/scripts/$list.tsv" "$SBX/$list.tsv.hidden"
+  run_push 1 "red-15d-$list" origin b15d
+  expect_out "red-15d-$list" "a list of accepted findings is not on disk: scripts/$list.tsv"
+  expect_no_out "red-15d-$list" "Rewrite those commits"
+  mv "$SBX/$list.tsv.hidden" "$W/scripts/$list.tsv"
+done
+git -C "$W" checkout -q -f main
+git -C "$W" branch -q -D b15d
+git -C "$REMOTE" update-ref -d refs/heads/b15d
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+cp "$SUBJECT_BASELINE" "$W/scripts/subject_debt_baseline.tsv"      # the branch tracked it, so leaving the branch took it away
+
+note "ARM 15c the infrastructure gate ends with 3                    expect 1"
+cp "$W/scripts/check_infra_names.py" "$SBX/check_infra_names.py.real"
+"$PY" - "$W/scripts/check_infra_names.py" <<'PYEOF'
+import sys
+t = open(sys.argv[1], encoding="utf-8").read()
+k = t.index("\nimport ")
+stop = '\nif __name__ == "__main__":\n    import sys\n    print("FAIL: git could not read it"); sys.exit(3)\n'
+open(sys.argv[1], "w", encoding="utf-8").write(t[:k] + stop + t[k:])
+PYEOF
+commit_file clean15c.txt "nothing wrong with this line" "clean: nothing forbidden here"
+run_push 1 could-not-look-infra origin main
+expect_out could-not-look-infra "the infrastructure-name gate could NOT RUN"
+expect_no_out could-not-look-infra "Drop the name"
+cp "$SBX/check_infra_names.py.real" "$W/scripts/check_infra_names.py"
 git -C "$W" reset -q --hard "$GOOD"; restore_remote
 
 # ── ARMS 17-21 ── A TAG WHOSE COMMIT ORIGIN ALREADY HAS (the helm's ask, 2026-10-15).
@@ -1344,6 +1404,100 @@ expect_out green-26e-other "judged by origin's refs"
 git -C "$W" checkout -q main
 git -C "$W" remote remove second
 git -C "$W" remote remove old
+
+# ── ARM 28 ── A GATE THAT ENDS WITH ANY OTHER CODE REFUSES TOO. ARM 15b and 15c drive exit 3; with `-eq 1` in the place of `-ne 0` both stayed
+#   green, and a gate that ends with 2 let the push through (a non-author read of salt #1084). The stand-in stops only when the gate is RUN
+#   with a range: whoever imports it, or asks it for a ref's name, still gets the real one.
+stops_with() { # <script in $W> <exit code>
+  cp "$W/$1" "$SBX/stand-in.kept"
+  "$PY" - "$W/$1" "$2" <<'PYEOF'
+import sys
+t = open(sys.argv[1], encoding="utf-8").read()
+k = t.index("\nimport ")
+stop = '\nif __name__ == "__main__":\n    import sys\n    if "--range" in sys.argv or "push" in sys.argv: sys.exit(%s)\n' % sys.argv[2]
+open(sys.argv[1], "w", encoding="utf-8").write(t[:k] + stop + t[k:])
+PYEOF
+}
+git -C "$W" checkout -q -b b28 refs/remotes/origin/main
+commit_file clean28.txt "nothing wrong with this line" "b28: nothing forbidden here"
+for one in "scripts/check_pr_descriptions.py|the subject gate could NOT RUN|subject" "scripts/check_infra_names.py|the infrastructure-name gate could NOT RUN|infra" \
+           ".githooks/gate_scan.py|the per-commit scan could NOT RUN|scan"; do
+  file=${one%%|*}; rest=${one#*|}; said=${rest%|*}; tag=${rest##*|}
+  note "ARM 28  $tag: the gate ends with 2, on a clean push               expect 1"
+  stops_with "$file" 2
+  run_push 1 "red-28-$tag" origin b28
+  expect_out "red-28-$tag" "$said"
+  for advice in "Rewrite those commits" "Reword the commit now" "Drop the name"; do expect_no_out "red-28-$tag" "$advice"; done
+  cp "$SBX/stand-in.kept" "$W/$file"
+done
+note "ARM 28b the same push with the real gates (control)              expect 0"
+run_push 0 green-28b-real origin b28
+git -C "$W" checkout -q main
+
+# ── ARM 29 ── ONE CALL OF GIT FAILS, AND THE HOOK TOOK THE SILENCE FOR AN ANSWER (math-gemini and gemini, 2026-12-24). The hook is run by hand
+#   here, with a git before it on PATH that ends with 128 and says nothing at the calls named by a pattern: `git push` puts its own git first.
+mkdir -p "$SBX/shim"
+cat > "$SBX/shim/git" <<EOF
+#!/bin/sh
+case "\$*" in \$FAULT) n=\$(cat "\$FAULT_N"); n=\$((n + 1)); echo "\$n" > "\$FAULT_N"; if [ "\$NTH" = all ] || [ "\$n" = "\$NTH" ]; then exit 128; fi ;; esac
+exec "$(command -v git)" "\$@"
+EOF
+chmod +x "$SBX/shim/git"
+hook_with_fault() { # <expected-exit> <label> <ref line> <the calls that fail, a pattern> <which of them: a number, or all> [<worktree>]
+  echo 0 > "$SBX/fault.n"; printf '%s\n' "$3" > "$SBX/ref-line.txt"
+  ( cd "${6:-$W}" && FAULT=$4 NTH=$5 FAULT_N="$SBX/fault.n" PATH="$SBX/shim:$PATH" sh .githooks/pre-push origin "$REMOTE" < "$SBX/ref-line.txt" ) > "$OUT" 2>&1; rc=$?
+  if [ "$rc" -eq "$1" ]; then printf '  ok   %-22s exit=%s (expected %s), %s call(s) met the pattern\n' "$2" "$rc" "$1" "$(cat "$SBX/fault.n")"
+  else bad "$2: exit=$rc expected=$1"; sed 's/^/         | /' "$OUT"; fi
+}
+NONE29=0000000000000000000000000000000000000000
+PUB29=$(git -C "$W" rev-parse refs/remotes/origin/main)
+git -C "$W" tag -a -m "see $PRIVATE_PATH" bad29 "$PUB29"; git -C "$W" tag -a -m "a clean message" ok29 "$PUB29"
+BAD29="refs/tags/bad29 $(git -C "$W" rev-parse refs/tags/bad29) refs/tags/bad29 $NONE29"
+note "ARM 29  git cannot say what kind of object a dirty tag is        expect 1 each time"
+hook_with_fault 0 green-29-clean-tag "refs/tags/ok29 $(git -C "$W" rev-parse refs/tags/ok29) refs/tags/ok29 $NONE29" "no such call" all
+hook_with_fault 1 red-29-no-fault "$BAD29" "no such call" all
+for n in 1 2 all; do
+  hook_with_fault 1 "red-29-kind-$n" "$BAD29" "cat-file -t *" "$n"
+  [ "$(cat "$SBX/fault.n")" -ge 1 ] || bad "red-29-kind-$n: the hook made no such call, so the arm tests nothing"
+done
+note "ARM 29b git cannot say which branch of origin this clone holds     expect 1"
+git -C "$W" checkout -q main; git -C "$W" reset -q --hard "$PUB29"
+commit_file purge29.txt "nothing wrong with this line" "clean: taken back at origin"
+PURGED29=$(git -C "$W" rev-parse HEAD)
+git -C "$W" push -q --no-verify origin main; git -C "$W" fetch -q origin; git -C "$REMOTE" update-ref refs/heads/main "$PUB29"; mm_nohead
+BACK29="refs/heads/main $PURGED29 refs/heads/main $PUB29"
+hook_with_fault 1 red-29b-no-fault "$BACK29" "no such call" all
+expect_out red-29b-no-fault "is not what this clone last fetched"
+hook_with_fault 1 red-29b-by-name "$BACK29" "rev-parse --verify --quiet refs/remotes/origin/main" all
+hook_with_fault 1 red-29b-by-list "$BACK29" "for-each-ref --format=%(refname) refs/remotes/origin/main*" all
+expect_out red-29b-by-list "could not be looked up here"
+git -C "$W" reset -q --hard "$PUB29"; git -C "$W" fetch -q origin
+note "ARM 29c a clone that holds neither main nor master of origin       expect 0"
+git clone -q --single-branch -b b28 "$REMOTE" "$SBX/one"
+git -C "$SBX/one" symbolic-ref --delete refs/remotes/origin/HEAD 2>/dev/null
+cp -R "$W/.githooks" "$W/scripts" "$SBX/one/"
+[ -z "$(git -C "$SBX/one" for-each-ref refs/remotes/origin/main refs/remotes/origin/master)" ] || bad "ARM 29c fixture: the clone holds main or master"
+OLD29=$(git -C "$SBX/one" rev-parse HEAD)
+git -C "$SBX/one" -c user.name=t -c user.email=t@example.invalid -c commit.gpgsign=false commit -q --no-verify --allow-empty -m "clean: one more"
+hook_with_fault 0 green-29c-one-branch "refs/heads/b28 $(git -C "$SBX/one" rev-parse HEAD) refs/heads/b28 $OLD29" "no such call" all "$SBX/one"
+
+# ── ARM 29d ── THE OLDEST NEW COMMIT IS THE LAST OF THE LIST ONLY WHEN THE LIST FOLLOWS THE PARENTS (gemini, 2026-12-24). With no merge-base the hook takes
+#   the last new commit's parent for the base of the range. P holds the line, A and B stand on P, M merges them: with A dated before P a list in the
+#   order of dates ends with A, P became the base, and no scan read P. Made with commit-tree, so that the dates are what they are said to be.
+dated_merge() { # <branch> <the line P brings> <the date of A>
+  _b=$(printf '%s\n' "$2" | git -C "$W" hash-object -w --stdin); _t=$(printf '100644 blob %s\tp29.txt\n' "$_b" | git -C "$W" mktree)
+  _at() { _d=$1; shift; GIT_AUTHOR_DATE=$_d GIT_COMMITTER_DATE=$_d git -C "$W" commit-tree "$_t" "$@"; }
+  _p=$(_at 2026-01-02T00:00:00Z -m "clean: P"); _a=$(_at "$3" -p "$_p" -m "clean: A"); _c=$(_at 2026-01-03T00:00:00Z -p "$_p" -m "clean: B")
+  git -C "$W" update-ref "refs/heads/$1" "$(_at 2026-01-04T00:00:00Z -p "$_a" -p "$_c" -m "clean: M")"
+}
+note "ARM 29d a merge with no base at origin, one commit dated early     expect 1 with a refused line, 0 without"
+dated_merge late29 "see $PRIVATE_PATH" 2026-01-03T12:00:00Z
+run_push 1 red-29d-dates-in-order origin late29
+dated_merge early29 "see $PRIVATE_PATH" 2026-01-01T00:00:00Z
+run_push 1 red-29d-dated-early origin early29
+[ -z "$(remote_tip early29)" ] || bad "red-29d-dated-early: THE BRANCH LANDED"
+dated_merge clean29 "nothing wrong with this line" 2026-01-01T00:00:00Z
+run_push 0 green-29d-clean origin clean29
 
 # ── ARM 27 ── saltbench #541: WHEN THE GATE'S OWN SELF-TEST FAILS, THIS PROOF SAYS WHY. It threw the output away and printed one fixed line, so
 #   a self-test started outside a repository, one that crashed and one with a real finding all read the same. Stand-in gates: one names a

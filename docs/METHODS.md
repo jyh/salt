@@ -66,6 +66,10 @@ same loop, with the same role split and the same stop conditions.
   outside their file. They report; they never merge their own work.
 - The **human** owns: what to work on, ratification of designs and
   budgets, and every merge to main. Merges are never autonomous.
+  *(Note, 2026-12-22: that was the rule of July 2026. Since the end of
+  August 2026 agents also merge pull requests into `main`, under
+  standing orders of the author. This page states rules in the present
+  tense; it does not report that each was kept every time.)*
 
 **The wave loop:**
 1. The designer freezes the target (statement or question) and gates
@@ -313,7 +317,14 @@ cost visibly dropped and the frontier became two enumerable leaves):
    `scripts/vacuity/DECLARED-OPEN.tsv`. The bundles and statements
    that stood when the gate was introduced are listed in
    `scripts/vacuity/baseline-*.tsv` and exempt; those lists only
-   shrink, and a listed bundle whose body changes is gated again.
+   shrink. A bundle on the declared list or on `baseline-bundles.tsv`
+   whose body changes is gated again, and so is one on the declared
+   list when a definition of `Salt` that its body names changes.
+   A listed theorem is one that had no use then and has none now, so
+   a theorem that loses its last use is gated like a new one. A
+   theorem that is meant to have no use has a row with the reason in
+   `scripts/vacuity/DECLARED-UNUSED.tsv`; a row of any of these lists
+   that exempts nothing is refused.
    Joint inhabitability of several bundles, and non-degeneracy, stay
    with review, and so does a hypothesis whose head is not a bundle
    (a relation on the theorem's own binders, a connective, an
