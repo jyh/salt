@@ -722,7 +722,7 @@ def finding_lines(rows) -> list[str]:
 def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     """(sha, message) for every commit in `rev_range`, newest first."""
     out = subprocess.run(
-        ["git", "log", "--format=%H%x00%B%x00", rev_range],
+        ["git", "log", "--no-show-signature", "--format=%H%x00%B%x00", rev_range],
         capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
     ).stdout
     # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
@@ -2198,6 +2198,24 @@ def _history_memory_arm(failures: list) -> str:
             f"walk peak {peaks['walk'] // 1024} KiB, idle peak {peaks['idle'] // 1024} KiB)")
 
 
+def _sign_tip(repo) -> str:
+    """Self-test: give the last commit of `repo` a signature, and that repository a git that says what it thinks of one before each commit
+    it prints (log.showSignature). Returns the commit's new sha."""
+    def git(*a, **k):
+        return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, **k).stdout
+    head, message = git("cat-file", "commit", "HEAD").split(b"\n\n", 1)
+    signature = b"\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n x\n -----END PGP SIGNATURE-----\n\n"
+    sha = git("hash-object", "-t", "commit", "-w", "--stdin", input=head + signature + message).decode().strip()
+    git("update-ref", "HEAD", sha)
+    stub = os.path.join(str(repo), ".git", "says")
+    with open(stub, "w", encoding="utf-8") as fh:
+        fh.write("#!/bin/sh\necho 'gpg: a word on this signature' >&2\nexit 1\n")
+    os.chmod(stub, 0o755)
+    for key, value in (("gpg.format", "openpgp"), ("gpg.program", stub), ("log.showSignature", "true")):
+        git("config", key, value)
+    return sha
+
+
 def _hidden_lines_arm(failures: list) -> None:
     """AN ADDED LINE THAT git, OR THE READER OF ITS DIFF, HIDES IS STILL AN ADDED LINE (gemini and math-gemini, 2026-12-24).
 
@@ -2208,7 +2226,9 @@ def _hidden_lines_arm(failures: list) -> None:
     shapes = {"plain.md": bad, "attr.md": bad, "binary.md": bad, "driver.md": bad, "conv.md": bad, "nul.md": "\0\n" + bad, "a blank.md": bad,
               "\u0142.md": bad, "cr.md": "fine\r" + bad, "ff.md": "fine\f" + bad, "ls.md": "fine\u2028" + bad, "plus.md": "++ " + bad, "plusb.md": "++ b/x " + bad}
     attributes = "attr.md -diff\nbinary.md binary\ndriver.md diff=hide\nconv.md diff=conv\n"
-    settings = [("diff.hide.command", "true"), ("diff.conv.textconv", "true"), ("diff.external", "true"), ("diff.dstPrefix", "x/"),
+    accepted = "one\ntwo\nthree\n" + bad                      # stands in source.md before the commit, which edits that file and adds a copy of its old text
+    shapes["copy.md"] = accepted
+    settings = [("diff.renames", "copies"), ("diff.hide.command", "true"), ("diff.conv.textconv", "true"), ("diff.external", "true"), ("diff.dstPrefix", "x/"),
                 ("diff.noprefix", "true"), ("core.quotePath", "true"), ("diff.relative", "true")]      # they add up, and noprefix beats dstPrefix: so it comes after
     here = os.getcwd()
     with tempfile.TemporaryDirectory() as repo:
@@ -2221,11 +2241,13 @@ def _hidden_lines_arm(failures: list) -> None:
                 fh.write(text + "\n")
         git("init", "-q", "-b", "trunk")
         put("clean.md", "nothing private")
+        put("source.md", accepted)
         git("add", "-A"), git("commit", "-q", "-m", "base")
         base = git("rev-parse", "HEAD")
         put(".gitattributes", attributes)
         for name, text in shapes.items():
             put(name, text)
+        put("source.md", accepted + "\nfour")
         git("add", "-A"), git("commit", "-q", "-m", "hidden")
         try:
             os.chdir(repo)
@@ -2234,10 +2256,17 @@ def _hidden_lines_arm(failures: list) -> None:
                     git("config", key, value)
                 if key == "diff.relative":           # git then shows the folder that it stands in, alone
                     os.mkdir("below"), os.chdir("below")
-                for arm, seen in (("--range", {f for f, _, _ in scan(added_lines(f"{base}..HEAD"))}), ("--history", {f for _, f, _, _ in history_findings()})):
+                for arm, seen in (("--range", {f for f, _, _ in scan(added_lines(f"{base}..HEAD"))}), ("--history", {f for _, f, _, _ in history_findings()} - {"source.md"})):
                     if seen != set(shapes):
                         failures.append(f"{arm} must charge each hidden line to its own file (after {key or 'no setting'}): "
                                         f"missed {sorted(set(shapes) - seen)}, charged {sorted(seen - set(shapes))} for nothing")
+            tip = _sign_tip(repo)
+            try:
+                said = {s for s, _, _, _ in history_findings()} - {base}, [s for s, _ in commit_messages(f"{base}..HEAD")]
+            except (subprocess.CalledProcessError, ValueError) as e:
+                said = type(e).__name__
+            if said != ({tip}, [tip]):
+                failures.append(f"a signed commit under log.showSignature must keep its name in --history and in the messages: {said}")
         finally:
             os.chdir(here)
 
@@ -2630,9 +2659,10 @@ def empty_tree_sha() -> str:
 # EVERY DIFF THAT A VERDICT READS (gemini and math-gemini, 2026-12-24). git prints "Binary files differ" in place of the lines when an
 # attribute says so (a .gitattributes in the pushed tree itself, `*.md -diff`), when a NUL byte stands in the file, or under a driver;
 # diff.noprefix and diff.dstPrefix take the "b/" away from the name, git quotes a name that holds a letter outside ASCII, and
-# diff.relative shows only the folder that git stands in. --text and the options beside it leave none of these to the repository or to
+# diff.relative shows only the folder that git stands in; diff.renames=copies prints no line of a file that is a copy of another one
+# (--find-renames asks for git's own default: a rename alone adds nothing). --text and the options beside it leave none of these to the repository or to
 # the reader's own configuration. (A name with a tab, a quotation mark or a backslash is still printed in git's quotes; its lines are read.)
-ADDED_DIFF = ["git", "-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/", "--unified=0", "--no-color", "--no-relative"]
+ADDED_DIFF = ["git", "-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/", "--unified=0", "--no-color", "--no-relative", "--find-renames"]
 
 
 def _stream_added(argv: list[str]):
@@ -2673,7 +2703,7 @@ def _added_rows_between(base: str, sha: str, keep=None) -> list[tuple[str, str]]
 def _added_line_count(base: str, sha: str) -> int:
     """Lines the diff base..sha adds, from --numstat (a binary file's `-` counts 0): the ORDER key for a
     merge's parents, never a verdict."""
-    out = subprocess.run(["git", "diff", "--numstat", "--no-color", base, sha],
+    out = subprocess.run(["git", "diff", "--numstat", "--no-color", "--no-relative", "--find-renames", base, sha],
                          capture_output=True, text=True, encoding="utf-8", errors="replace",
                          check=True).stdout
     return sum(int(f) for f in (l.split("\t", 1)[0] for l in out.splitlines()) if f.isdigit())
@@ -2719,7 +2749,7 @@ def commit_introduced(sha: str, parents: list[str], empty: str, keep=None) -> li
 def history_findings() -> list[tuple[str, str, str, str]]:
     """(sha, file, what, line) for every commit reachable from HEAD."""
     empty = empty_tree_sha()
-    out = subprocess.run(["git", "log", "--format=%H %P", "HEAD"],
+    out = subprocess.run(["git", "log", "--no-show-signature", "--format=%H %P", "HEAD"],
                          capture_output=True, text=True, encoding="utf-8", errors="replace",
                          check=True).stdout
     found: list[tuple[str, str, str, str]] = []

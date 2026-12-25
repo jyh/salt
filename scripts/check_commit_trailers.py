@@ -102,7 +102,7 @@ def here() -> dict[str, str]:
 def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     """(sha, message) for every commit in `rev_range`, newest first."""
     out = subprocess.run(
-        ["git", "log", "--format=%H%x00%B%x00", rev_range], cwd=ROOT, env=here(),
+        ["git", "log", "--no-show-signature", "--format=%H%x00%B%x00", rev_range], cwd=ROOT, env=here(),
         capture_output=True, text=True, encoding="utf-8", check=True,
     ).stdout
     # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
@@ -383,6 +383,24 @@ def _self_test_inner() -> int:
     return 0
 
 
+def _sign_tip(repo) -> str:
+    """Self-test: give the last commit of `repo` a signature, and that repository a git that says what it thinks of one before each commit
+    it prints (log.showSignature). Returns the commit's new sha."""
+    def git(*a, **k):
+        return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, **k).stdout
+    head, message = git("cat-file", "commit", "HEAD").split(b"\n\n", 1)
+    signature = b"\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n x\n -----END PGP SIGNATURE-----\n\n"
+    sha = git("hash-object", "-t", "commit", "-w", "--stdin", input=head + signature + message).decode().strip()
+    git("update-ref", "HEAD", sha)
+    stub = os.path.join(str(repo), ".git", "says")
+    with open(stub, "w", encoding="utf-8") as fh:
+        fh.write("#!/bin/sh\necho 'gpg: a word on this signature' >&2\nexit 1\n")
+    os.chmod(stub, 0o755)
+    for key, value in (("gpg.format", "openpgp"), ("gpg.program", stub), ("log.showSignature", "true")):
+        git("config", key, value)
+    return sha
+
+
 def _withholds_arm() -> list[str]:
     """Arm 6. The scan first: its third field is a line number and no field
     carries the text. Then main() against two scratch repos, one with a session
@@ -413,6 +431,7 @@ def _withholds_arm() -> list[str]:
 
     cases = [  # (name, files, message, site, line)
         ("a trailer in a message", {"a.txt": "clean\n"}, trailer, None, 3),
+        ("a trailer in the message of a signed commit, under log.showSignature", {"a.txt": "clean\n"}, trailer, None, 3),
         # The path is nested and longer than twelve characters, so a print
         # that shortened it (to the sha's width, or to its basename) is caught.
         ("a URL in a file that is not UTF-8", {"latin.txt": b"caf\xe9\n" + url.encode() + b"\n"}, "clean", "latin.txt", 2),
@@ -434,6 +453,8 @@ def _withholds_arm() -> list[str]:
                 subprocess.run(["git", "-c", "user.email=self@test", "-c", "user.name=self",
                                 "-c", "commit.gpgsign=false", "commit", "-q", "--no-verify",
                                 "-m", message], cwd=repo, check=True)
+                if "signed" in name:
+                    _sign_tip(repo)
                 head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo,
                                       capture_output=True, text=True, encoding="utf-8",
                                       check=True).stdout.strip()

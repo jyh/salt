@@ -307,7 +307,7 @@ def commits(rev: str, cwd=None) -> list[tuple[str, str, str]]:
     """(sha, subject, body) for every commit `git log <rev>` lists, merges
     included: a merge subject quotes the branch name."""
     # NUL between the fields: git prints it in no message, and any other mark can stand in one (scripts/push_shapes_test.py, alone_*)
-    toks = _git(["log", "--format=%H%x00%s%x00%b%x00", rev], cwd).split("\0")
+    toks = _git(["log", "--no-show-signature", "--format=%H%x00%s%x00%b%x00", rev], cwd).split("\0")
     return [(sha.strip(), subject, body.strip("\n")) for sha, subject, body in zip(toks[0::3], toks[1::3], toks[2::3])]
 
 
@@ -1075,6 +1075,12 @@ def _subject_arms() -> list[str]:
         _git(["init", "-q"], e)
         if _quiet(history_mode, e, b_empty)[0] != COULD_NOT_LOOK:
             failures.append("history of a repository with NO commits must fail, not pass empty")
+        # A caller's log.showSignature prints a word on a signed commit before its sha.
+        _git(["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false",
+              "commit", "-q", "--no-verify", "--allow-empty", "-m", "clean"], e)
+        tip = trailers._sign_tip(e)
+        if [c[0] for c in commits("HEAD", e)] != [tip]:
+            failures.append("commits() must name a signed commit by its sha under log.showSignature")
         # The shallow clone sees ONLY the last commit, and b_k4 accepts exactly
         # it: without the shallow refusal this would read OK.
         s = tempfile.mkdtemp(prefix="pr-gate-selftest-shallow-")

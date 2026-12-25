@@ -995,6 +995,24 @@ def _self_test_git(failures, tmp, p_bad, d_bad, p_ren, d_ren, leaks, contextlib,
             failures.append(f"(i) a BINARY file at a name-bearing path must be refused under {label}, by digest")
 
 
+def _sign_tip(repo) -> str:
+    """Self-test: give the last commit of `repo` a signature, and that repository a git that says what it thinks of one before each commit
+    it prints (log.showSignature). Returns the commit's new sha."""
+    def git(*a, **k):
+        return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, **k).stdout
+    head, message = git("cat-file", "commit", "HEAD").split(b"\n\n", 1)
+    signature = b"\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n x\n -----END PGP SIGNATURE-----\n\n"
+    sha = git("hash-object", "-t", "commit", "-w", "--stdin", input=head + signature + message).decode().strip()
+    git("update-ref", "HEAD", sha)
+    stub = os.path.join(str(repo), ".git", "says")
+    with open(stub, "w", encoding="utf-8") as fh:
+        fh.write("#!/bin/sh\necho 'gpg: a word on this signature' >&2\nexit 1\n")
+    os.chmod(stub, 0o755)
+    for key, value in (("gpg.format", "openpgp"), ("gpg.program", stub), ("log.showSignature", "true")):
+        git("config", key, value)
+    return sha
+
+
 def _self_test_hidden_lines(failures, tmp) -> None:
     """AN ADDED LINE THAT git, OR THE READER OF ITS DIFF, HIDES IS STILL AN ADDED LINE (gemini and math-gemini, 2026-12-24;
     check_private_paths.py has the same arm). One commit adds a name to each file below, every one in a shape that added_rows
@@ -1005,7 +1023,9 @@ def _self_test_hidden_lines(failures, tmp) -> None:
     shapes = {"plain.md": bad, "attr.md": bad, "binary.md": bad, "driver.md": bad, "conv.md": bad, "nul.md": "\0\n" + bad, "a blank.md": bad,
               "\u0142.md": bad, "cr.md": "fine\r" + bad, "ff.md": "fine\f" + bad, "ls.md": "fine\u2028" + bad, "plus.md": "++ " + bad, "plusb.md": "++ b/x " + bad}
     attributes = "attr.md -diff\nbinary.md binary\ndriver.md diff=hide\nconv.md diff=conv\n"
-    settings = [("diff.hide.command", "true"), ("diff.conv.textconv", "true"), ("diff.external", "true"), ("diff.dstPrefix", "x/"),
+    accepted = "one\ntwo\nthree\n" + bad                      # stands in source.md before the commit, which edits that file and adds a copy of its old text
+    shapes["copy.md"] = accepted
+    settings = [("diff.renames", "copies"), ("diff.hide.command", "true"), ("diff.conv.textconv", "true"), ("diff.external", "true"), ("diff.dstPrefix", "x/"),
                 ("diff.noprefix", "true"), ("core.quotePath", "true"), ("diff.ignoreSubmodules", "all"), ("diff.relative", "true")]      # they add up, and noprefix beats dstPrefix: so it comes after
 
     def git(*args) -> str:
@@ -1013,11 +1033,13 @@ def _self_test_hidden_lines(failures, tmp) -> None:
 
     git("init", "-q")
     (repo / "clean.md").write_bytes(b"no name\n")
+    (repo / "source.md").write_bytes((accepted + "\n").encode("utf-8"))
     git("add", "-A"), git("commit", "-q", "--no-verify", "-m", "base")
     base = git("rev-parse", "HEAD")
     (repo / ".gitattributes").write_bytes(attributes.encode("utf-8"))
     for name, text in shapes.items():
         (repo / name).write_bytes((text + "\n").encode("utf-8"))
+    (repo / "source.md").write_bytes((accepted + "\nfour\n").encode("utf-8"))
     named = {"notes/" + FORBIDDEN[1] + ".md", "notes/" + FORBIDDEN[1] + "-tree"}       # the PATH arm's half: a file, and a gitlink
     (repo / "notes").mkdir()
     (repo / ("notes/" + FORBIDDEN[1] + ".md")).write_bytes(b"no name in the text\n")
@@ -1035,6 +1057,9 @@ def _self_test_hidden_lines(failures, tmp) -> None:
                             f"missed {sorted(set(shapes) - seen)}, charged {sorted(seen - set(shapes))} for nothing")
         if set(path_hits(added_paths(base, tip, cwd=str(at)))) != named:
             failures.append(f"added_paths must report a file and a gitlink whose own names hold a name (after {key or 'no setting'})")
+    tip = _sign_tip(repo)
+    if [s for s, _ in range_messages(base, tip, str(repo))] != [tip]:
+        failures.append("range_messages must name a signed commit by its sha under log.showSignature")
 
 
 def _self_test_write_merge(failures, tmp, contextlib, io) -> None:
@@ -1599,7 +1624,7 @@ def hist_verdict(per, path_per, base_set) -> tuple:
 
 
 # The words of every diff that a verdict reads: check_private_paths.py says beside its own ADDED_DIFF what each of them is for.
-ADDED_DIFF = ["-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/", "--unified=0", "--no-color", "--no-relative"]
+ADDED_DIFF = ["-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/", "--unified=0", "--no-color", "--no-relative", "--find-renames"]
 
 
 def added_rows(base: str, sha: str, cwd=None, keep=None) -> list:
@@ -1782,7 +1807,7 @@ def range_messages(lo: str, hi: str, cwd=None) -> list:
     # `-z`: records end in NUL, which no commit message can hold (kent's LOW 1, 2026-12-04: a reader that split on 0x1e
     #   never scanned the text after a 0x1e byte a message carried). The sha and the message split at the FIRST 0x1f, after
     #   the 40 hex, so a 0x1f inside a message stays in the message.
-    out = _git(["log", "-z", "--reverse", "--format=%H%x1f%B", "--end-of-options"] + revs + ["--"], cwd, raw=True)
+    out = _git(["log", "-z", "--no-show-signature", "--reverse", "--format=%H%x1f%B", "--end-of-options"] + revs + ["--"], cwd, raw=True)
     rows = []
     for rec in out.decode("utf-8", "replace").split("\x00"):
         rec = rec.lstrip("\n")
