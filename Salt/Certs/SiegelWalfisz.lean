@@ -13,7 +13,7 @@ by path per M0, because this house has more than one:
 
 * **Nature draft**, `${SEAT_DIR}/briefs/2026-08-11-nature-draft-v0.md:201` — the
   surveyed-strength list: *"no public artifact in any proof assistant proves **the
-  Siegel–Walfisz theorem**, …"* (not current: see the 2026-10-11 note heading the survey)
+  Siegel–Walfisz theorem**, …"* (this claim is withdrawn: flagship errata, F65)
 * **Pi flagship**, `papers/flagship/main.tex:322` — *"Around these sit **an
   unconditional Siegel–Walfisz theorem**, …"* (prose; no `\label`, so quoted by line).
 
@@ -45,11 +45,11 @@ the statement, unconditionally, with no hypothesis of its own.
 `Salt/BV/Defs.lean:31-34`, the docstring of `SiegelWalfisz` itself, read at landing *"The
 single assumed analytic input of this rung (absent from every Lean artifact as of 2026-07;
 **supplied by future formalization or upstream**)"*. The last clause was **stale**: it is
-supplied HERE, in this repo, by `siegelWalfisz_holds`.
-*The rest of that docstring was fine and was not swept: `SiegelWalfisz` legitimately
+supplied in this repo by `siegelWalfisz_holds`; absence is no longer claimed (flagship errata, F65).
+*The predicate's role was fine and was not swept: `SiegelWalfisz` legitimately
 remains a HYPOTHESIS in parameterised consumers (`hSW : SiegelWalfisz` appears across
 `Salt/BV/**`), which is ordinary — a proved proposition may still be quantified over. **The
-defect was one clause about PROVENANCE, not the predicate's role.*** Since repaired at the
+defect was about PROVENANCE, not the predicate's role.*** Since repaired at the
 source (2026-10-24): `Salt/BV/Defs.lean:33` now reads *"proved since as `siegelWalfisz_holds`"*.
 
 ## Axioms

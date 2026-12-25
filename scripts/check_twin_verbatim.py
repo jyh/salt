@@ -149,14 +149,14 @@ def check(files: dict[str, list[str]]) -> tuple[int, int, int, list[str]]:
             b = toks(body_of(decl_text(L, k)), swaps)
             if not a or not b:
                 bad += 1
-                report.append(f'FINDING {f}:{k + 1} {tname} vs {sf}:{sk + 1} {sname}: an empty body '
-                              f'(no `:=` read) on the {"source" if not a else "twin"} side; not compared')
+                report.append(f'FINDING {f}:{k + 1}: standoff twin `{tname}` claims verbatim of `{sname}` ({sf}:{sk + 1}) '
+                              f'but has an empty body (no `:=`) on the {"source" if not a else "twin"} side')
                 continue
             d = [x for x in difflib.ndiff(a, b) if x[:1] in '+-']
             if d:
                 bad += 1
-                report.append(f'FINDING {f}:{k + 1} {tname} vs {sf}:{sk + 1} {sname}: {len(d)} token(s) differ: '
-                              + ' '.join(d[:12]))
+                report.append(f'FINDING {f}:{k + 1}: standoff twin `{tname}` claims verbatim of `{sname}` ({sf}:{sk + 1}) '
+                              f'but {len(d)} proof token(s) differ: ' + ' '.join(d[:12]))
     return twins, claims, bad, report
 
 
@@ -221,6 +221,19 @@ def self_test() -> int:
                    '  | n + 1 => by omega\n')
         arm(f'{label}: an equation-style pair (no `:=`, empty bodies) is a finding',
             check(fx(eq_twin, eq_src))[2] == 1)
+    import shutil, subprocess, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, 'scripts'))
+        os.makedirs(os.path.join(d, 'Salt', 'Fix'))
+        cli = os.path.join(d, 'scripts', 'check_twin_verbatim.py')
+        shutil.copyfile(os.path.abspath(__file__), cli)
+        open(os.path.join(d, 'Salt', 'Fix', 'Src.lean'), 'w', encoding='utf-8').write(FIXTURE_SRC)
+        twin_p = os.path.join(d, 'Salt', 'Fix', 'Twin.lean')
+        open(twin_p, 'w', encoding='utf-8').write(FIXTURE_TWIN_ONELINE)
+        c_ok = subprocess.run([sys.executable, cli], capture_output=True, text=True).returncode
+        open(twin_p, 'w', encoding='utf-8').write(FIXTURE_TWIN_ONELINE.replace('  omega', '  simp; omega'))
+        c_bad = subprocess.run([sys.executable, cli], capture_output=True, text=True).returncode
+        arm(f'CLI verdict: clean -> rc 0, planted mismatch -> rc 1 (got {(c_ok, c_bad)})', (c_ok, c_bad) == (0, 1))
     return 0 if ok else 1
 
 
@@ -232,8 +245,11 @@ def main(argv: list[str]) -> int:
         return 2
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     twins, claims, bad, report = check(load(root))
-    for r in report:
-        print(r)
+    if report:
+        print(report[0])
+        print("Next step: make each standoff twin proof match its source proof token-for-token, or drop `verbatim` from its docstring.")
+        for r in report[1:]:
+            print(r)
     print(f'check_twin_verbatim: {twins} STANDOFF TWIN docstring(s), {claims} claim `verbatim`, '
           f'{bad} finding(s)')
     print(LIMITS)

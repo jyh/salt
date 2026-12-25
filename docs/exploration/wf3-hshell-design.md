@@ -52,8 +52,8 @@ off ALREADY-LANDED compats), plus the `Theorem23Shell` import.
 
 ## A1 — MY KILL-CONDITION WAS A PHANTOM
 J1 asked whether the budget survives the `h·(1+2·C₀)` constant. **The constant is real**
-(`CircleMethod.lean:1248` witnesses `⟨(h:ℝ)*(1+2*C₀), …⟩`) **and INERT**: the shell takes
-`{C : ℝ} (hC : 0 < C)` **universally** (`Theorem23Shell.lean:147, 255`) with `hcirc` as a
+(`CircleMethod.lean:1247` witnesses `⟨(h:ℝ)*(1+2*C₀), …⟩`) **and INERT**: the shell takes
+`{C : ℝ} (hC : 0 < C)` **universally** (`Theorem23Shell.lean:148, 256`) with `hcirc` as a
 hypothesis, so **the h-shell never instantiates `C`** and the budget cannot inherit anything.
 *My J1 was aimed at a step that does not occur in this object. The arithmetic, done anyway for the
 downstream instantiation, does not collapse at `h = 2` either — `h` enters linearly as a divisor
@@ -71,7 +71,7 @@ Machine-checked: the offset-1 and offset-`p·h` correlations are **not defeq**, 
 **precisely the "kernel checks theorems, not that they compose" class this block cites in its own
 J4, walked into by §2.**
 ⇒ **THE FIFTH CHANGE:** h-versions of `fBridgeG`/`fBridgeF`, hence of `outer_combine`
-(`OuterCombine.lean:281`, carries no `h`) and its whole cone — `fBridgeF_abs_le_box*`, `boxGrade`,
+(`OuterCombine.lean:346`, carries no `h`) and its whole cone — `fBridgeF_abs_le_box*`, `boxGrade`,
 `badSet*`, `fBridge_var_le`, `fBridge_concentration*`, `fBridgeG_mean`, `fBridgeF_mean`,
 `fBridge_varTerm` — plus (2.11) restated at shift `h`. **Measured: 19 `fBridge*` declarations and
 `outer_combine`, ZERO carrying an `h` today.** *That is re-deriving Tao §2's bridge at shift `h`.*

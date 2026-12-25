@@ -1,0 +1,61 @@
+name: Axiom walk
+
+# Asks Lean on which axioms EVERY declaration under Salt/ rests, whether or not an audit line or a blueprint card asks for it
+# (scripts/check_axiom_walk.py; the walk itself is scripts/axiom_walk.lean, from github.com/jyh/saltworks).
+#
+# A REPORT, NOT A REQUIRED CHECK, and on purpose a workflow of its own: the walk imports every compiled file of the tree in one
+# process, and the memory that this takes is not yet measured. Inside the build job of lean_action_ci.yml a runner lost to it
+# would take the job's outputs with it, which the required vacuity check reads. Here a lost runner costs this report and nothing else.
+#
+# It runs when asked, and on a pull request that changes the walk, its judge or this file, so that a change to the instrument is run
+# once before it lands. It runs on no other pull request and on no push.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/axiom_walk.yml
+      - scripts/axiom_walk.lean
+      - scripts/check_axiom_walk.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: axiom-walk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  walk:
+    name: what every declaration under Salt/ rests on (a report, not required)
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      # The compiled files of main's last build, as the build job of lean_action_ci.yml saved them. This workflow saves none.
+      - name: Restore salt build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/build
+          key: salt-lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            salt-lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      # Builds what the restored files do not cover, so that every tracked file under Salt/ has a compiled file of this commit.
+      # `use-github-cache: false`: left on, the action saves the whole .lake as a cache of its own after the build (3.4 GB under the
+      # pull request's ref on this workflow's first run), and this report needs none.
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: The walk on planted faults
+        run: |
+          set -eo pipefail
+          python3 scripts/check_axiom_walk.py --self-test
+      - name: The walk over every tracked file under Salt/
+        timeout-minutes: 60
+        run: |
+          # The judge's own rc (1 = RED) must survive the `| tee` (pipefail) and stop the step (-e); both are written here and
+          # not left to the runner's default shell.
+          set -eo pipefail
+          python3 scripts/check_axiom_walk.py | tee -a "$GITHUB_STEP_SUMMARY"

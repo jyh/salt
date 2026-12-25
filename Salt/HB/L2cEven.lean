@@ -302,7 +302,7 @@ lemma evenCorner_survivor_term_le (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 
   -- the four factor bounds
   have ha : LamTilde χ n - Λ n ≤ Real.exp (Real.log 2 * z0 z x) * Real.log 2 :=
     le_trans (sub_le_self _ vonMangoldt_nonneg) h₁
-  have hb0 : 0 ≤ LamTilde χ (n + 2) := lamTilde_nonneg χ hsq (n + 2)
+  have hb0 : 0 ≤ LamTilde χ (n + 2) := LamTilde_nonneg χ hsq (n + 2)
   have hc : Λ n ≤ Real.exp (Real.log 2 * z0 z x) * Real.log 2 :=
     le_trans (vonMangoldt_le_LamTilde χ hsq n) h₁
   have hd : LamTilde χ (n + 2) - Λ (n + 2)

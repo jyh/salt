@@ -355,7 +355,7 @@ lemma t2_summand_cap (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x n :
           * (T2Wt x (nMinus χ n) * T2Wt x (nMinus χ (n + 2))) := by
   have h1 := t2_left_cap χ hsq hz2 hn
   have h2 := t2_right_cap χ hsq hz2 hn
-  have hL : 0 ≤ LamTilde χ (n + 2) := lamTilde_nonneg χ hsq (n + 2)
+  have hL : 0 ≤ LamTilde χ (n + 2) := LamTilde_nonneg χ hsq (n + 2)
   have hR : 0 ≤ Real.exp (Real.log 2 * z0 z x) * T2Wt x (nMinus χ n) :=
     mul_nonneg (Real.exp_pos _).le (T2Wt_nonneg x _)
   calc (LamTilde χ n - Λ n) * LamTilde χ (n + 2)
@@ -418,7 +418,7 @@ lemma t2_wt_sum_le {z x N : ℕ} (hz100 : 100 ^ 16 ≤ z) (hzx : (z : ℝ) ^ 3 �
       subst hu0; simp
   rw [h1, h2]
   have h3 : ∑ u ∈ Finset.Ioc 0 N, Λ u / u ≤ Real.log N + (Real.log 4 + 4) :=
-    mertens_vonMangoldt_div_le hN1
+    Salt.Maynard.sum_vonMangoldt_div_le hN1
   have h4 : Real.log N ≤ Lwin x := by
     rw [Lwin]
     refine Real.log_le_log (by exact_mod_cast hN1) ?_

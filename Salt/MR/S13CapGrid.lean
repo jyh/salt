@@ -89,7 +89,7 @@ theorem capgrid_log_le_sqrt {x : ℝ} (hx : 1 ≤ x) : Real.log x ≤ Real.sqrt 
   have : Real.log x ≤ 4 * w - 4 := by rw [hlr] at hlw; linarith
   nlinarith [hw2, sq_nonneg (w - 2)]
 
-/-- **⟦P1c, PORTED⟧ THE `gate` NUMERIC** (`capgate_gate_numeric`) — the `Λ`-polynomial the
+/-- **⟦P1c, PORTED⟧ THE `gate` NUMERIC** (`capgrid_gate_numeric`) — the `Λ`-polynomial the
 `gate` field carries is swallowed by the margin exponent already at `Λ ≥ 7800`.  Certified
 margin at the floor: `~6600×`; at the socket base `Λ ≥ 2.6·10²¹`. -/
 theorem capgrid_gate_numeric {Λ : ℝ} (hΛ : 7800 ≤ Λ) :
@@ -1023,7 +1023,7 @@ theorem s13CapGrid_all {R : ChowlaRegime} {M H L q j A s : ℕ} {cs T : ℝ}
 
 /-! ## §GK — the G-lever twin -/
 
-/-- `s13CapGrid_Q2_reg (:935)` at the lever.  RE-RUN: `log 𝒬K₂` gains the lever's
+/-- `s13CapGrid_Q2_reg (:929)` at the lever.  RE-RUN: `log 𝒬K₂` gains the lever's
 `2^K`, and the levered block floor pays it —
 the bound is `s13_doorRowZeroBase_five_gk`'s second conjunct, byte for byte. -/
 theorem s13CapGrid_Q2_reg_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s : ℕ} (hM : 1 ≤ M)
@@ -1032,7 +1032,7 @@ theorem s13CapGrid_Q2_reg_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s : ℕ} 
       ≤ Real.sqrt (Real.log (((A + s : ℕ)) : ℝ)) :=
   (s13_doorRowZeroBase_five_gk K hM hblock hb.2.2.2.2.2.2.1).2.1
 
-/-- `s13CapGrid_all (:959)` at the lever. -/
+/-- `s13CapGrid_all (:953)` at the lever. -/
 theorem s13CapGrid_all_gk (K : ℕ) {R : ChowlaRegime} {M H L q j A s : ℕ} {cs T : ℝ}
     (hM : 1 ≤ M) (hcs : 1 ≤ cs) (hfl : loglogFloor50 ≤ R.Hlo)
     (hb : SocketBase R M H L q j A s) (hblock : s13BlockFloor_gk K M ≤ A + s)

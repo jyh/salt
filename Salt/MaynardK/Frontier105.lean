@@ -151,7 +151,7 @@ theorem winFrontierMW105_of (D : ℕ) (hD : 744 ≤ D) (hle : ∀ i : Fin 105, h
   classical
   -- modulus facts
   have hW'sqf : Squarefree (primorial D) := primorial_sqf' D
-  have hW'pos : 0 < primorial D := primorial_pos'' D
+  have hW'pos : 0 < primorial D := primorial_pos D
   have hW'ne : (primorial D) ≠ 0 := hW'pos.ne'
   have hφW'pos : (0 : ℝ) < (Nat.totient (primorial D) : ℝ) := by
     exact_mod_cast Nat.totient_pos.mpr hW'pos

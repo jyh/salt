@@ -21,8 +21,8 @@ The generic chain is the formal footing of the exchange-rate wall; `Salt.HB.Sign
 instantiates it at the Liouville function `λ` (recovering `Λ̃_λ = Λ` exactly), and
 `Salt.HB.SignRate` states the neutrality rate against it.
 
-Single-writer file; it touches no landed file and is not yet in the `Salt.HB.All`
-manifest.  It builds standalone via `Salt.HB.L2cCore`.
+Single-writer file; it touches no landed file; the `Salt.HB.All` manifest imports it
+since.  It builds standalone via `Salt.HB.L2cCore`.
 -/
 
 open Finset ArithmeticFunction

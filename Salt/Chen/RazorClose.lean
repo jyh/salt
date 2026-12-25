@@ -34,10 +34,10 @@ supplies).  Normalising the landed carrier bounds by `X_W`:
   improves the margin), fed through `TwinA2.twin_A2_upper`.  With `log 6 ≤ 17917596/10⁷`
   (`LogToolkit.log_two_le + log_three_le`) this is `≤ 0.800319` (frozen) / `≤ 0.798028` (sharp).
 * **A₃** `½·mainA3/X_W ≤ ½·c̄·(3/8)·(243/100) + (O(1/log z) error)`.
-  The re-gate's `½·(log x · tripleSum/totalMass)·(W_y/W_z)·Fchain_switch`: the count
+  The re-gate's `½·(log x · tripleSum/totalMass)·(W_y/W_z)·Fchain N s`: the count
   `log x · tripleSum/totalMass → c̄` (`CountFinal.tripleSum_le_cbar_final`,
   `CbarCert.cbar_lt : c̄ < 363084/10⁶`), the W-ratio `W_y/W_z = 3/8` (`WRatioSharp.W_ratio_upper`),
-  the switch value `Fchain_switch ≤ 243/100` (`FchainPoint.Fchain_switch_le`), fed through
+  the switch value `Fchain N s ≤ 243/100` (`FchainPoint.Fchain_switch_le`), fed through
   `SwitchSieve.mainA3_of_hBVswitch` / `SwitchBlocks.mainA3_of_block_remainders`.  Value
   `< 0.165430`.
 * **strip** `Real.log x · x/(z−1)/(2 X_W) → 0` (it is `x^{7/8} log x`-scale against the

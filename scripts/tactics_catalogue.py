@@ -28,9 +28,11 @@ Usage:
 """
 from __future__ import annotations
 
+import itertools
 import os
 import re
 import sys
+import time
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -78,7 +80,7 @@ TOKEN_RE = re.compile(r"(?:(?<![\w'!?.])(\d+(?:\.\d+)?)(?![\w.]))|(" + rc.IDENT_
 FIRST_TOK_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_'!?]*")
 SYNTAX_RE = re.compile(r"^(?:macro|syntax|elab)\b[^\"\n]*\"([^\"]+)\"", re.M)
 HYP_RE = re.compile(r"^[hH][A-Za-z0-9_'₀-₉ₐ-ₜ]*$")
-OPEN_IN_RE = re.compile(r"^open\s+(.*?)\s+in\s*$")
+OPEN_IN_RE = re.compile(r"^open(?:\s+(?=\S)|\s+(?=\sin\s*$))((?:\S+(?:[^\S\n]+\S+)*)?)\s+in\s*$")   # linear on a long run of blanks
 KEEP_WORDS = frozenset(rc.KEYWORDS) | TACSET | {"this", "only", "using", "at", "with", "fun", "by", "then",
                                                   "else", "if", "true", "false", "True", "False", "rfl", "ℝ", "ℕ", "ℤ", "ℚ", "ℂ", "_"}
 
@@ -667,12 +669,31 @@ def self_test() -> int:
         print("  [%-8s] mutant %-52s %s%s" % (arm, label[:52], "KILLED" if e else "SURVIVED",
                                              (" (" + e[0][:60] + ")") if e else ""))
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
-    return 0 if killed == len(MUTANTS) else 1
+    # OPEN_IN_RE reads what the plain pattern reads, on every line of up to five of these pieces, and does not stand still on a run of blanks
+    plain, pieces = re.compile(r"^open\s+(.*?)\s+in\s*$"), (" ", "\t", "in", "Nat", "\u00a0", "\n")
+    lines = ("open" + "".join(p) for n in range(6) for p in itertools.product(pieces, repeat=n))
+    differ = sum((a and a.groups()) != (b and b.groups()) for a, b in ((plain.match(l), OPEN_IN_RE.match(l)) for l in lines))
+    t0 = time.perf_counter()
+    OPEN_IN_RE.match("open" + " " * 2000 + "!")
+    slow = time.perf_counter() - t0
+    open_ok = differ == 0 and slow < 1
+    print("open-in arm: %d line(s) read otherwise than the plain pattern, %.4f s over 2,000 blanks: %s" % (differ, slow, "ok" if open_ok else "FAIL"))
+    unread_ok, why = rc.main_refuses_unread(main, sys.modules[__name__], "tactics_catalogue")
+    print("main arm (unknown argument, --help, git failing, nothing listed, control): %s" % ("ok" if unread_ok else "FAIL (%s)" % why))
+    verdict_ok, why = rc.main_refuses_stale(main, sys.modules[__name__], "tactics_catalogue",
+                                            relax=(("CONTROLS_AT_BASE", ()), ("AUDIT_FLOOR", 0)))
+    print("main arm (--check current -> 0, stale -> 1): %s" % ("ok" if verdict_ok else "FAIL (%s)" % why))
+    return 0 if killed == len(MUTANTS) and unread_ok and open_ok and verdict_ok else 1
 
 
 def main(argv):
+    stop = rc.refuse_args("tactics_catalogue", argv, __doc__)
+    if stop is not None: return stop
     if "--self-test" in argv: return self_test()
-    page, B = generate()
+    try:
+        page, B = generate()
+    except rc.Unread as e:
+        return rc.refuse_unread("tactics_catalogue", e)
     if "--check" in argv:
         bad = []
         for n, _ in CONTROLS_AT_BASE:

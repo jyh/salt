@@ -41,7 +41,7 @@ here (the HDIAG node bounds it), taken as a parameter with its own budget row `h
    boxes per piece (`dyadicBoundary_card_le_three`), `(Nat.log 2 x + 1)` pieces, each priced ≤ a
    uniform worst `W`, plus `(1/2)·Pdiag`, closing to `(9·Ccon_box + Ccon_diag/2)·Kc·x/(log x)^{11}`.
 4. **`nat_log2_count_le`** — the piece-count bound `Nat.log 2 x + 1 ≤ 2·log x`.
-5. **`hSum_slot_match`** — a compiled example: `hSum_at_op` closes the verbatim `hSum` slot of
+5. **The slot match** — a compiled `example`: `hSum_at_op` closes the verbatim `hSum` slot of
    `hBVblocksW_discharge'` at `RHD := Ccon'·Kc·x/(log x)^{11}`.
 
 ## ★ CATCH #74 — the honest worst-c constant EXCEEDS `3.5·10²³` (reported, not a blocker) ★

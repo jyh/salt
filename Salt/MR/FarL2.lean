@@ -34,7 +34,7 @@ height at which the χ-floor's coefficient collapses from `1/4` to `1/16`.
   an instance of §7 at `A := 2`) and `boxM0` / `box_floor_M0` (w1: the plain
   `M₀ ≤ 𝔻²` pointwise form on the whole `3X` box at coefficient `1/16`, no threshold margin
   spent — `capFreeFloor3_margin_all_chi` without the `CapFreeFloor3` wrapper).
-* **§11–§13 — THE ℓ²-MASS FAR KERNEL (P2).**  `winL2Coeff` / `windowSum_eq_dpoly` /
+* **§11–§12 — THE ℓ²-MASS FAR KERNEL (P2).**  `winL2Coeff` / `windowSum_eq_dpoly` /
   `winL2Mass` — the window Dirichlet polynomial identified with `L2MVT.dpoly`, so
   `MVCore2.dirichlet_poly_l2_mvt_final` applies to it, together with the far-region
   reduction `crossKerFar_le_weighted_l2` which replaces the two ℓ¹ masses
@@ -68,17 +68,17 @@ forces only
 
   `H ≳ 19·L^{2.76}/log L` — POLY-LOG,
 
-which is the scope's target.  §11–§13 land the unconditional stones that route needs (the
+which is the scope's target.  §11–§12 land the unconditional stones that route needs (the
 `dpoly` identification, the ℓ² mass with NO `k`-power, and the far-region reduction to the
 weighted ℓ² tails); the dyadic-in-`n` split and the `τ`-layer-cake are NOT landed here.
 
 ## Traps observed
 
-* **the FIFTH log scale.**  `(log X)^A` and `(log k)^A` are different glyphs; every lemma
-  below states its height in `Real.log X ^ A` with `X` the SAME `X` the floor is read at.
-  Nothing here speaks `log k`.
-* **`A` is bound BEFORE the `∃K`** in every assembly, so `K` may (and does) depend on `A`;
-  this is the only reason the height debit `log(3A)` can be absorbed.
+* **the FIFTH log scale.**  `(log X)^A` and `(log k)^A` are different glyphs; every poly-log
+  lemma (§1–§9) states its height in `Real.log X ^ A` with the SAME `X` (the band and box floors
+  of §10 and §13 take `2·seamT0 X + 1` or `3X`; §11–§12 have no `A`). No `log k` here.
+* **`A` is bound BEFORE the constant** (`∃ C` in §2, `∃ K` in §4, §7, §9), so the constant may
+  depend on `A`; this is the only reason the height debit `log(3A)` can be absorbed.
 * **the shifted variable** — the floors are stated in the BARE frequency `v`, exactly as
   `T0BandCapFree`'s are; `HalaszHead.seamCoeff_trivial_dist_eq` remains the consumer's
   adapter and is NOT applied here.
@@ -848,6 +848,41 @@ private lemma farL2_recentre (φ : ℝ → ℝ) (t₀ H : ℝ) :
         rw [Set.indicator_of_notMem ht, Set.indicator_of_notMem ht']]
   exact integral_sub_right_eq_self (Set.indicator {τ : ℝ | H < |τ|} φ) t₀
 
+/-- The window polynomial's `τ`-integral is continuous — `FarL2Dyadic`'s §3 input. -/
+lemma continuous_windowSum_sq (g : ℕ → ℂ) (X y σ : ℝ) :
+    Continuous (fun τ : ℝ => ‖windowSum g X y ((σ : ℂ) + (τ : ℝ) * I)‖ ^ 2) := by
+  have hfun : (fun τ : ℝ => ‖windowSum g X y ((σ : ℂ) + (τ : ℝ) * I)‖ ^ 2)
+      = fun τ : ℝ => ‖dpoly ⌈X / y⌉₊ (winL2Coeff g X y σ) (-τ)‖ ^ 2 := by
+    funext τ; rw [windowSum_eq_dpoly]
+  rw [hfun]
+  exact (((continuous_dpoly _ _).comp continuous_neg).norm).pow 2
+
+/-- **The tail's own integrability**: `‖windowSum g X y (σ + τi)‖²/τ²` is integrable over `H < |τ|`,
+for every `H > 0`.  The window sum is finite, so its norm is at most a mass `A` that is free of `τ`
+(`norm_windowSum_le_mass`), and `1/τ² ≤ 2/(H² + τ²)` there.  `crossKerFar_le_weighted_l2` below
+and the tail bounds of `FarL2Dyadic` read it, so none of them has it as a hypothesis. -/
+theorem integrableOn_windowSum_sq_div_sq (g : ℕ → ℂ) (X y σ : ℝ) {H : ℝ} (hH : 0 < H) :
+    IntegrableOn (fun τ : ℝ => ‖windowSum g X y ((σ : ℂ) + (τ : ℝ) * I)‖ ^ 2 / τ ^ 2)
+      {τ : ℝ | H < |τ|} := by
+  obtain ⟨A, hA⟩ : ∃ A : ℝ, ∀ τ : ℝ, ‖windowSum g X y ((σ : ℂ) + (τ : ℝ) * I)‖ ≤ A :=
+    ⟨_, fun τ => norm_windowSum_le_mass g X y σ (by simp)⟩
+  have hdom : Integrable (fun τ : ℝ => A ^ 2 * (2 * (H ^ 2 + τ ^ 2)⁻¹)) :=
+    ((Salt.SW.integrable_inv_c_sq_add_sq hH).const_mul 2).const_mul (A ^ 2)
+  refine hdom.integrableOn.mono' ?_ ?_
+  · exact ((continuous_windowSum_sq g X y σ).measurable.div
+      (measurable_id.pow_const 2)).aestronglyMeasurable
+  · refine (ae_restrict_iff' (measurableSet_lt measurable_const continuous_abs.measurable)).mpr
+      (ae_of_all _ fun τ hτ => ?_)
+    have hsq : H ^ 2 < τ ^ 2 := by
+      rw [← sq_abs τ]
+      exact pow_lt_pow_left₀ hτ hH.le two_ne_zero
+    have hτ2 : 0 < τ ^ 2 := lt_trans (by positivity) hsq
+    have hinv : (τ ^ 2)⁻¹ ≤ 2 * (H ^ 2 + τ ^ 2)⁻¹ := by
+      rw [← one_div, ← div_eq_mul_inv, div_le_div_iff₀ hτ2 (by positivity)]
+      linarith
+    rw [Real.norm_of_nonneg (by positivity), div_eq_mul_inv]
+    exact mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) (hA τ) 2) hinv (by positivity) (sq_nonneg A)
+
 /-- **P2 STONE 3 — THE FAR CROSS-INTEGRAL WITHOUT THE ℓ¹ MASSES**
 (`crossKerFar_le_weighted_l2`).  `TruncFactor.crossKerFar_le_tail`'s replacement:
 
@@ -859,23 +894,16 @@ bound `‖K(τ)‖ ≤ 2(X+h)^{c+1}/(h(c²+τ²)) ≤ 2(X+h)^{c+1}/(hτ²)` on t
 `‖W₋‖·‖W₊‖ ≤ (‖W₋‖² + ‖W₊‖²)/2` (no Cauchy–Schwarz needed — the two legs enter symmetrically),
 and `farL2_recentre`.
 
-The two integrability binders are the house conditional-assembly sockets: they are exactly
-what a mean-value page for the tails discharges, and they are FALSE for no reason of
-principle (the tails converge as soon as any `∫_{|τ|≤R}‖W‖² ≲ R + N` bound is available —
-`windowSum_l2_mvt` is one).  They are stated rather than derived because deriving them is the
-same dyadic work as bounding them, and the ⟦N-TERM REFUTATION⟧ shows that work needs the
-dyadic-in-`n` split this file does not land. -/
+The two tails are integrable by `integrableOn_windowSum_sq_div_sq`, with no mean value: the
+window sum is finite, so it is bounded in `τ`.  How LARGE the tails are is a separate question,
+and that one does need the dyadic-in-`n` split (⟦THE N-TERM REFUTATION⟧; `FarL2Dyadic` §2). -/
 theorem crossKerFar_le_weighted_l2 {g : ℕ → ℂ} {X h y c₀ t₀ α β H : ℝ}
-    (hX : 1 ≤ X) (hh : 0 < h) (hc : 0 < c₀ - α - β) (hH : 0 < H)
-    (hIm : IntegrableOn
-      (fun τ : ℝ => ‖windowSum g X y (((c₀ - β : ℝ) : ℂ) + (τ : ℝ) * I)‖ ^ 2 / τ ^ 2)
-      {τ : ℝ | H < |τ|})
-    (hIp : IntegrableOn
-      (fun τ : ℝ => ‖windowSum g X y (((c₀ + β : ℝ) : ℂ) + (τ : ℝ) * I)‖ ^ 2 / τ ^ 2)
-      {τ : ℝ | H < |τ|}) :
+    (hX : 1 ≤ X) (hh : 0 < h) (hc : 0 < c₀ - α - β) (hH : 0 < H) :
     crossKerFar g X h y c₀ t₀ α β H
       ≤ (X + h) ^ (c₀ - α - β + 1) / h
           * (winL2Tail g X y (c₀ - β) H + winL2Tail g X y (c₀ + β) H) := by
+  have hIm := integrableOn_windowSum_sq_div_sq g X y (c₀ - β) hH
+  have hIp := integrableOn_windowSum_sq_div_sq g X y (c₀ + β) hH
   set c : ℝ := c₀ - α - β with hcdef
   have hXh : (0 : ℝ) < X + h := by linarith
   have hAmp : (0 : ℝ) < (X + h) ^ (c + 1) / h := by
@@ -944,7 +972,7 @@ theorem crossKerFar_le_weighted_l2 {g : ℕ → ℂ} {X h y c₀ t₀ α β H : 
     unfold winL2Tail
     ring
 
-/-! ## §12 — THE BOX FLOOR AT THE MASKED PIECE, AND THE RE-CUT GATE
+/-! ## §13 — THE BOX FLOOR AT THE MASKED PIECE, AND THE RE-CUT GATE
 
 `box_floor_M0` (§10, free win w1) is stated at the ROW datum `λχ̄` on the whole contour box
 `|v| ≤ 3X`.  The re-cut `T₀`-supplier reads it at the MASKED PIECE `λχ̄·g_𝒥`.  The transport

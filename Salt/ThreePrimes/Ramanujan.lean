@@ -3,12 +3,12 @@ Copyright (c) 2026 Jason Hickey. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jason Hickey, Claude
 
-The proof of `ramanujanSum_of_coprime` and its helper lemmas (`geom_sum_root_of_unity`,
-`sum_filter_dvd_reindex`, `moebius_sum_indicator`, `divisors_gcd_eq_filter`,
-`coprime_indicator`, `inner_sum_value`) are adapted from gersh/ternary-goldbach-lean,
-commit 27df23af6a712895f22204d0d81102baa74f0ebe,
-ext/analytic_nt/AnalyticNT/MeanValue/RamanujanSumCoprimeValue.lean,
-Copyright (c) 2026 Gershon Bialer, released under Apache 2.0.
+The proof of `ramanujanSum_of_coprime` and its helper declarations (`om`, `isPrimitiveRoot_om`,
+`eR_eq_om_pow`, `geom_sum_root_of_unity`, `sum_filter_dvd_reindex`, `moebius_sum_indicator`,
+`divisors_gcd_eq_filter`, `coprime_indicator`, `inner_sum_value`) are adapted from commit
+27df23af6a712895f22204d0d81102baa74f0ebe of gersh/ternary-goldbach-lean (Apache 2.0), file
+ext/analytic_nt/AnalyticNT/MeanValue/RamanujanSumCoprimeValue.lean, Copyright (c) 2026
+Gershon Bialer. From its NOTICE: "Ternary Goldbach in Lean 4 / Copyright 2026 Gershon Bialer".
 -/
 import Mathlib
 import Salt.ExpSum.Basic

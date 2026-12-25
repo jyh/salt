@@ -82,7 +82,7 @@ the `−1/4` shape as a free corollary (`pretenseSum_le_quarter_rate`).
   `hb_lemma2` by any upper bound, and `hb_lemma2_at_hb_rate` fires it at Lemma 3's rate:
   the `(3.3)` target with **no `PretenseSum` left in it**.
 
-## The carried hypotheses (what a later wave still owes)
+## The carried hypotheses (since, given `hfloor` and `hSinv`: `pretenseSum_unconditional_absorbed`)
 
 Exactly one analytic statement is carried, in either of two equivalent currencies:
 
@@ -97,7 +97,7 @@ form with no loss.  Its own inputs are: the partial-fraction expansion
 and §4's two lemmas, assembled through a dyadic decomposition of
 `∑_{ρ ≠ β₀, |γ| ≤ 1} |ρ − 1|^{−2}` into the shape `≪ r₀^{−2} + L·r₀^{−1}`.  **That
 dyadic sum is the residue of this wave** — §4 supplies both of its inputs in Finset
-form; the shell bookkeeping is not attempted here.
+form; the shell bookkeeping is `TwistedMertens.invSq_sum_split_le` since.
 
 Side hypotheses of the artillery (`hord`, `hreal`, `hceil`, `hN`, and the Siegel data
 `L(β₀,χ) = 0`, `1/2 < β₀ < 1`) do **not** appear in this file: §4's two lemmas are stated
@@ -185,8 +185,8 @@ lemma vmPair_eq_add (χ : DirichletCharacter ℂ q) (N : ℕ) :
   rw [vmPair, vmPairW, twistedMertens, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun n _ => by ring
 
-/-- **The stone folded against the landed Mertens bound.**  `mertens_vonMangoldt_div_le`
-(`Salt/HB/L2cCore.lean:441`, unconditional) discharges the untwisted half, leaving the
+/-- **The stone folded against the landed Mertens bound.**  `Salt.Maynard.sum_vonMangoldt_div_le`
+(`Salt/Maynard/Mertens.lean:97`, unconditional) discharges the untwisted half, leaving the
 twisted half as the only analytic unknown:
 
     2·PretenseSum χ N ≤ log N + (log 4 + 4) + twistedMertens χ N.
@@ -197,7 +197,7 @@ theorem two_mul_pretenseSum_le_mertens (χ : DirichletCharacter ℂ q) {N : ℕ}
     2 * PretenseSum χ N ≤ Real.log (N : ℝ) + (Real.log 4 + 4) + twistedMertens χ N := by
   have h1 := two_mul_pretenseSum_le_vmPair χ N
   rw [vmPair_eq_add] at h1
-  linarith [mertens_vonMangoldt_div_le (N := N) hN]
+  linarith [Salt.Maynard.sum_vonMangoldt_div_le (N := N) hN]
 
 /-- **The currency conversion `1/n ≤ N^{s−1}·n^{−s}`** (`1 ≤ s`, `0 < n ≤ N`).  This is
 what lets HB read a truncated sum off a Dirichlet series at `s = 1 + L^{−1}`: the loss is
@@ -616,8 +616,8 @@ theorem hb_lemma2_of_pretenseSum_le (χ : DirichletCharacter ℂ q) (hsq : χ ^ 
 
 /-- **THE NODE, ASSEMBLED — HB (3.3) with the Lemma-3 slot filled.**  `hb_lemma2` fired
 at Lemma 3's rate: the transfer target now carries `K·L·(log η)^{−1/2} + (log 4 + 4)/2`
-in place of the symbolic `PretenseSum`, i.e. **no symbolic slot remains**.  The single
-analytic hypothesis is `hchi`, the carried core of §5. -/
+in place of the symbolic `PretenseSum`, i.e. **no symbolic slot remains**.  The analytic
+hypotheses are two: `hres`, N3's resisting sum, and `hchi`, the carried core of §5. -/
 theorem hb_lemma2_at_hb_rate (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1)
     {A : Finset ℕ} (hA : CoprimeSupport q A) (x : ℝ) {N : ℕ} (Cmain z0 Aexp junk : ℝ)
     {Lparam ell K : ℝ} (hN : 1 ≤ N) (hell : 0 < ell)

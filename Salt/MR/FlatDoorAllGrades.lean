@@ -115,9 +115,9 @@ theorem flatDoorAllGradesW_holds : FlatDoorAllGradesW := by
     -, -, -, -, -, -, -, -, hA162, hA₀A, R, hReps, hHlo, -, hdes, -, hdoor⟩ := hV
   exact ⟨A, hA162, hA₀A, R, hReps, hHlo, hdes, hdoor⟩
 
-/-- **⟦ZERO LEVEL 1⟧** (`crownWd_zero_level_landed`) — W-δ at `ε := 1/500`, `ρ := 1/837782` is
-the landed flat door's statement.  Stated from `FlatDoorAllGradesW`, so it reads the STATEMENT
-and not its proof. -/
+/-- **⟦ZERO LEVEL 1⟧** (`crownWd_zero_level_landed`) — W-δ with `ε ≥ 1/500`, `0 < ρ ≤ 1/837782`
+(proof: `1/500`, `1/837782`) is the landed flat door's statement.  Stated from `FlatDoorAllGradesW`,
+so it reads the STATEMENT and not its proof. -/
 theorem crownWd_zero_level_landed (hWd : FlatDoorAllGradesW) (A₀ : ℝ) :
     ∃ (ε : ℚ) (A : ℝ), 0 < ε ∧ 1 / 500 ≤ ε ∧ 162 ≤ A ∧ A₀ ≤ A ∧
       ∃ R : ChowlaRegime, R.eps = ε ∧ R.Hlo = flatDesignBase A ∧

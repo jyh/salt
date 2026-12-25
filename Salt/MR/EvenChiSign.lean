@@ -17,7 +17,7 @@ principal character, and compatible with the fibre swap that the cyclotomic asse
 * `e4a_signOf` and its API — `_one`, `_cast`, `_mul`, `_eq_one_or_neg_one`, `_trichotomy`.
 * `e4a_dirichletReal_values` — the trichotomy `χ a = 1 ∨ χ a = −1 ∨ χ a = 0`, FREE at
   `[NeZero q]`; this is what makes `IsQuadratic` cost nothing for a real character.
-* `e4a_signOf_sum_eq_zero` — `∑ signOf = 0` at `χ ≠ 1`, the integer form of the R1 amendment.
+* `e4a_signOf_sum_eq_zero` — `∑ e4a_signOf = 0` at `χ ≠ 1`, the integer form of R1.
 * `e4a_card_eq_of_sum_zero` — a `{0,±1}`-valued sum vanishing forces the `+1` and `−1` fibres
   to have EQUAL CARDINALITY.  That equality is what cancels the signs in the η product.
 * `e4a_char_vanishes_off_units` / `e4a_prod_restrict_coprime` — the character is supported on
@@ -275,7 +275,7 @@ Ran clause 9 again after grafting the bridge.  It fired twice.
 spine quantifies over `σ : K ≃ₐ[ℚ] K`; **nothing joins them.**  So `e4a_spine`'s `hgal` is
 NOT supplied by KC4 — KC4 talks about `b`, the spine talks about `σ`, and the bridge between
 them (`galEquivZMod`, which I read whole at tick 7 and then never used) is unwritten.
-⇒ NAMED, NOT REPAIRED HERE: it is the last structural link and it deserves its own attempt.
+⇒ NAMED, NOT REPAIRED HERE: it is the last structural link (written since: `e4a_eta_gal`).
 
 **GAP 5 — `hsum` IS ASSUMED FOUR TIMES AND CONCLUDED NEVER.**  `∑ f = 0` — the ratified
 amendment's own hypothesis — appears only in binders, and `MulChar.sum_eq_zero_of_ne_one`,

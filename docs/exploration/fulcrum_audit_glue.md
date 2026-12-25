@@ -83,7 +83,7 @@ Consumes: QUANTITY — unboundedly many moduli q at the FIXED quality η ≥ C^{
   design :947-950) — C^{(1)} stays effective.
 
 ### L4 — WP1: the twist chain (landed surface + one undesigned node)
-Landed (Salt/HB/All.lean:32-64 audit list): Λ̃/Λ* defs + Lemma 1 (TwistChain),
+Landed (Salt/HB/All.lean:86-118 audit list): Λ̃/Λ* defs + Lemma 1 (TwistChain),
 S-transfers (Transfer/TransferFull — parametric `hb_lemma2` with a PretenseSum
 SLOT), star step + honest window (StarStep/StarWindow:
 `S2_sub_S3_honestWindow`, `hstar_window`; the P-coprimality resolution
@@ -99,10 +99,10 @@ gold-window; SHIU-W5 composition, pilot.md:7176-7179).
 - WP3 sieve: Iwaniec Rosser dim 4, D = z³ = q^{1/3} (design :829-835) — import-vs-
   Selberg-re-derivation decision OPEN. Landed adjacent: the pair/mixed sieve counting
   surface `hb_lemma8` family (HB/PairInstance.lean:419, PairSieveMixed, MixedCount —
-  audited HB/All.lean:37-48).
+  audited HB/All.lean:91-102).
 - WP4 Kloosterman completion: Weil toolkit BANKED (norm_kloosterman_le_two_sqrt
   Weil/Descent.lean:210; composite/prime-power assembly Composite.lean:107-190,
-  CompositeTail.lean:65-224; Incomplete.lean). Deltas owed: gcd factor
+  CompositeTail.lean:68-250; Incomplete.lean). Deltas owed: gcd factor
   (k,u,v)^{1/2}, cube-free assembly, Lemma 10's congruence-conditioned interval
   completion (design :806-813). Estermann d(k)√k over-satisfied by Weil.
 - WP5 THE CORE (Lemmas 9,11, §5 congruence elimination): UNSTARTED, ~1.5-3M,
@@ -167,10 +167,10 @@ CONSTRAINTS the designers must respect:
 - `chen_headline` (Chen/ChenTheorem.lean:38, UNCONDITIONAL): assembly-plumbing
   template + parity-wall escape proof-of-life. Cannot substitute for the twin door
   (P₂ ≠ prime).
-- `twin_almost_prime` (BrunLower/TwinInstance.lean:789): Ω(n(n+2)) ≤ 20 i.o.,
+- `twin_almost_prime` (BrunLower/TwinInstance.lean:763): Ω(n(n+2)) ≤ 20 i.o.,
   unconditional — lower-bound sieve exists, but tolerant-grade (no parity break).
 - `bounded_gaps_unconditional` (SW/Gate.lean:376) + the Maynard chain
-  (Maynard/Complete.lean:1424 etc.): the Maynard door is parity-limited to bounded
+  (Maynard/Complete.lean:1434 etc.): the Maynard door is parity-limited to bounded
   gaps at ANY level — never twins (design :739-741). Not a route for F.
 - BV/dispersion stack (Salt/BV/): level ½ exactly, no Kloosterman socket
   (typeII_disc_le closes via large sieve — design :738-740); WP5 must build its own.

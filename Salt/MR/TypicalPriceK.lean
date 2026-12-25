@@ -32,9 +32,9 @@ docstring: "Every hypothesis is `ramP2mass_win_le`'s own"), the density engine
 (`blockfree_sum_le`) is untouched, and `TypicalPrice` itself is not modified (⟦V9b⟧'s
 parallel-family ruling: the landed exits stay landed, at the landed grade).
 
-`TypicalPrice`'s four private helpers (`card_dvd_window_le`, `winTerm_inner_row_le`,
-`winTerm_dom_sum_le`, and the fiber ledger) are **not** needed here: they are already paid
-for inside `SeamCalibrationK`'s own private re-derivations, and `ramP2mass_direct` is public.
+`TypicalPrice`'s helpers (`card_dvd_window_le`, public; `winTerm_inner_row_le` and
+`winTerm_dom_sum_le`, private; the fiber ledger) are **not** needed here: `SeamCalibrationK`
+uses the first and re-derives the others privately, and `ramP2mass_direct` is public.
 The transplant is therefore at the STATEMENT layer only.
 
 ## The exits

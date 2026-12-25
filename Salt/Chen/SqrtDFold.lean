@@ -84,10 +84,10 @@ absorbed by the ONE new named threshold
    `Kerr = 2^{A+5}·Kβ' + 15360 + 1`.
 3. (deliverable 3) **`medium_survivor_price_sqrtD`** (the only feeder that carried
    `D < N`); `hDsq_of_carrier_floor`/`hDsq_at_sym_carrier` (the carrier discharges);
-   the price-abstract feeders re-exported at the `_sqrtD` names
-   (`hHD_of_box_disc_sqrtD`, `Plo_sym_of_box_disc_sqrtD`, `Plo_low_of_box_disc_sqrtD`,
-   `hNum_at_op_sqrtD` — STEP 0 found them `D < N`-free, so they coincide with the landed
-   ones); and the comment-documented `example` #check-chaining `hNum_at_op_sqrtD →
+   the price-abstract feeders (`hHD_of_box_disc`, `Plo_sym_of_box_disc`,
+   `Plo_low_of_box_disc` from `MediumFloor`, plus `hNum_at_op` — STEP 0 found
+   them `D < N`-free); and the comment-documented `example` #check-chaining
+   `hNum_at_op →
    hBlock_of_window_prices → hHDblocks_of_perBlock → hBVblocks_of_generalBV`, conclusion
    character-for-character the `hBVblocks` slot of `mainA3_of_block_remainders`.
 
@@ -1163,87 +1163,11 @@ theorem hDsq_at_sym_carrier {D y N : ℕ} (hDy : D < (y + 1) * (y + 1)) :
     D < (max y N + 1) * (max y N + 1) :=
   hDsq_of_carrier_floor (le_max_left y N) hDy
 
-/-- **`hHD_of_box_disc_sqrtD`** — re-export.  STEP 0: the landed `hHD_of_box_disc` is
-price-abstract and never carried `D < N`; the `_sqrtD` re-thread coincides with it.  (The
-`D`-side hypotheses live entirely in the `hdiff` price, now supplied through
-`medium_survivor_price_sqrtD` + `box_disc_three_way`.) -/
-theorem hHD_of_box_disc_sqrtD {x z y : ℕ} {ε₀ : ℝ} {j N M a b X : ℕ} (Dset : Finset ℕ)
-    {P : ℝ}
-    (hz : 1 ≤ z) (hbX : b ≤ X + 1) (hord : b ≤ z * N + 1) (hxlo : x / 2 + 1 ≤ x)
-    (hdiff : ∑ d ∈ Dset,
-        ‖apDiscBilinCutoff (restrictAlpha (blockAlpha z y ε₀ j) a b)
-            (blockPrimeInd N) X M 2 d x
-          - apDiscBilinCutoff (restrictAlpha (blockAlpha z y ε₀ j) a b)
-            (blockPrimeInd N) X M 2 d (x / 2 + 1)‖ ≤ P) :
-    ∑ d ∈ Dset, |blockBoxHonestDisc x z y ε₀ j N M a b d| ≤ P :=
-  hHD_of_box_disc Dset hz hbX hord hxlo hdiff
-
-/-- **`Plo_sym_of_box_disc_sqrtD`** — re-export (STEP 0: `D < N`-free; see
-`hHD_of_box_disc_sqrtD`).  Note the sym carrier's block floor is `max y (pieceN k) ≥ y`, so
-its per-`k` prices discharge `hDsq` via `hDsq_at_sym_carrier`. -/
-theorem Plo_sym_of_box_disc_sqrtD {x z y : ℕ} {ε₀ : ℝ} {j X : ℕ} (Ps : ℕ) (bound : ℝ)
-    (PsymK : ℕ → ℝ) (hxX : x ≤ X) (hxlo : x / 2 + 1 ≤ x)
-    (hdiffK : ∀ k ∈ Finset.range (Nat.log 2 x + 1),
-        (∑ d ∈ (Nat.divisors Ps).filter (fun d : ℕ => (d : ℝ) < bound),
-            ‖apDiscBilinCutoff (blockAlphaSym z y ε₀ j (pieceN k) (pieceM k))
-                (blockPrimeInd (max y (pieceN k))) X (pieceM k) 2 d x
-              - apDiscBilinCutoff (blockAlphaSym z y ε₀ j (pieceN k) (pieceM k))
-                (blockPrimeInd (max y (pieceN k))) X (pieceM k) 2 d (x / 2 + 1)‖)
-          ≤ PsymK k) :
-    (∑ k ∈ Finset.range (Nat.log 2 x + 1), ∑ d ∈ Nat.divisors Ps,
-        if (d : ℝ) < bound then
-          |bandSymRectDisc x z y ε₀ j (pieceN k) (pieceM k) d| else 0)
-      ≤ ∑ k ∈ Finset.range (Nat.log 2 x + 1), PsymK k :=
-  Plo_sym_of_box_disc Ps bound PsymK hxX hxlo hdiffK
-
-/-- **`Plo_low_of_box_disc_sqrtD`** — re-export (STEP 0: `D < N`-free; see
-`hHD_of_box_disc_sqrtD`). -/
-theorem Plo_low_of_box_disc_sqrtD {x z y : ℕ} {ε₀ : ℝ} {j X : ℕ} (Ps : ℕ) (bound : ℝ)
-    (PlowK : ℕ → ℝ) (hxX : x ≤ X) (hxlo : x / 2 + 1 ≤ x)
-    (hdiffK : ∀ k ∈ Finset.range (Nat.log 2 x + 1),
-        (∑ d ∈ (Nat.divisors Ps).filter (fun d : ℕ => (d : ℝ) < bound),
-            ‖apDiscBilinCutoff (restrictAlpha (blockAlphaLow z y ε₀ j (pieceN k))
-                  (min (z * pieceN k + 1) (x + 1)) (x + 1))
-                (blockPrimeInd (pieceN k)) X (pieceM k) 2 d x
-              - apDiscBilinCutoff (restrictAlpha (blockAlphaLow z y ε₀ j (pieceN k))
-                  (min (z * pieceN k + 1) (x + 1)) (x + 1))
-                (blockPrimeInd (pieceN k)) X (pieceM k) 2 d (x / 2 + 1)‖)
-          ≤ PlowK k) :
-    (∑ k ∈ Finset.range (Nat.log 2 x + 1), ∑ d ∈ Nat.divisors Ps,
-        if (d : ℝ) < bound then
-          |bandLowDisc x z y ε₀ j (pieceN k) (pieceM k)
-            (min (z * pieceN k + 1) (x + 1)) (x + 1) d| else 0)
-      ≤ ∑ k ∈ Finset.range (Nat.log 2 x + 1), PlowK k :=
-  Plo_low_of_box_disc Ps bound PlowK hxX hxlo hdiffK
-
 open Classical in
-/-- **`hNum_at_op_sqrtD`** — re-export (STEP 0: `D < N`-free; see
-`hHD_of_box_disc_sqrtD`).  The `Price i` slots are now dischargeable on the ENTIRE box
-range: each is TWO `medium_survivor_price_sqrtD` applications (`T = x` and `T = x/2+1`,
-same price) at `X := 2^{i+1} − 1`, with `hDsq`/`habs` in place of the failing `D < N`. -/
-theorem hNum_at_op_sqrtD {x z y : ℕ} {ε₀ : ℝ} {j N M a b X : ℕ} (K Ps : ℕ) (bound : ℝ)
-    (Price : ℕ → ℝ)
-    (hz : 1 ≤ z) (hbX : b ≤ X + 1) (hord : b ≤ z * N + 1) (hxlo : x / 2 + 1 ≤ x)
-    (hK : Nat.log 2 X ≤ K)
-    (hiX : ∀ i ∈ dyadicBoundary N M (x / 2 + 1) x (z * y) K, 2 ^ (i + 1) ≤ X + 1)
-    (hprice : ∀ i ∈ dyadicBoundary N M (x / 2 + 1) x (z * y) K,
-        (∑ d ∈ (Nat.divisors Ps).filter (fun d : ℕ => (d : ℝ) < bound),
-            ‖apDiscBilinCutoff (restrictAlpha (restrictAlpha (blockAlpha z y ε₀ j) a b)
-                (2 ^ i) (2 ^ (i + 1))) (blockPrimeInd N) (2 ^ (i + 1) - 1) M 2 d x‖)
-          + (∑ d ∈ (Nat.divisors Ps).filter (fun d : ℕ => (d : ℝ) < bound),
-              ‖apDiscBilinCutoff (restrictAlpha (restrictAlpha (blockAlpha z y ε₀ j) a b)
-                  (2 ^ i) (2 ^ (i + 1))) (blockPrimeInd N) (2 ^ (i + 1) - 1) M 2 d
-                (x / 2 + 1)‖)
-          ≤ Price i) :
-    (∑ d ∈ Nat.divisors Ps,
-        if (d : ℝ) < bound then |blockBoxHonestDisc x z y ε₀ j N M a b d| else 0)
-      ≤ ∑ i ∈ dyadicBoundary N M (x / 2 + 1) x (z * y) K, Price i :=
-  hNum_at_op K Ps bound Price hz hbX hord hxlo hK hiX hprice
-
 /-! ## 11. Composition sanity — the #check-chain into the exact `hBVblocks` shape
 
 The `example` below is the required composition demonstration at the `_sqrtD` feeders:
-per `(j, k)` box, `hNum_at_op_sqrtD` supplies the VERBATIM `Phi k` slot of
+per `(j, k)` box, `hNum_at_op` supplies the VERBATIM `Phi k` slot of
 `hBlock_of_window_prices`; `hHDblocks_of_perBlock` assembles the blocks; and
 `hBVblocks_of_generalBV` emits a conclusion that is character-for-character the
 `hBVblocks` hypothesis of `SwitchBlocks.mainA3_of_block_remainders`.  Each `Price j k i`
@@ -1297,7 +1221,7 @@ example (x z y : ℕ) (ε₀ : ℝ) (Ps : ℕ) (hPs : Squarefree Ps)
         Price j k i)
       (Plo j) ?_ (hLow j)
     intro k _
-    exact hNum_at_op_sqrtD K Ps (Q * Dlev) (Price j k) hz
+    exact hNum_at_op K Ps (Q * Dlev) (Price j k) hz
       (le_trans (min_le_right _ _) (Nat.add_le_add_right hxX 1)) (min_le_left _ _)
       hxlo hK (hiX k) (hprice j k)
   exact hBVblocks_of_generalBV x z y ε₀ Ps hPs hPodd Q Dlev
@@ -1326,10 +1250,10 @@ section CompositionSanity
 #check @Salt.Chen.medium_survivor_price_sqrtD
 #check @Salt.Chen.hDsq_of_carrier_floor
 #check @Salt.Chen.hDsq_at_sym_carrier
-#check @Salt.Chen.hHD_of_box_disc_sqrtD
-#check @Salt.Chen.Plo_sym_of_box_disc_sqrtD
-#check @Salt.Chen.Plo_low_of_box_disc_sqrtD
-#check @Salt.Chen.hNum_at_op_sqrtD
+#check @Salt.Chen.hHD_of_box_disc
+#check @Salt.Chen.Plo_sym_of_box_disc
+#check @Salt.Chen.Plo_low_of_box_disc
+#check @Salt.Chen.hNum_at_op
 -- the landed consumers (the VERBATIM slots)
 #check @Salt.Chen.hBlock_of_window_prices
 #check @Salt.Chen.hHDblocks_of_perBlock

@@ -309,7 +309,7 @@ the whole-annulus head/tail leg obeys the frozen `(log X)^{−1/(32e)}` grade:
 No ball is removed and no `hSup` binder appears — this is MR(T) §A.3's `𝒯₁ = [−T,T]` WHOLE
 treatment of the far branch, in the landed vocabulary.  Route: `cap_fails_floor` (F-1) →
 `Mrange_floor_of_center_floor` (F-2a) → `AnnHead.T1_decay_annular_T_polylog`'s `hfloor`.
-`X₀ = max (the chain's own) farArmThreshold`. -/
+The proof takes `X₀ = max (the chain's own) farArmThreshold`. -/
 theorem far_arm_row (g : ℕ → ℂ) (hg : ∀ p, p.Prime → ‖g p‖ ≤ 1) (t₀ t t₁ : ℝ) :
     ∃ C₁ X₀ : ℝ, 0 ≤ C₁ ∧ ∀ (X ε Utail C₂ T R : ℝ),
       X₀ ≤ X → 0 ≤ ε → 0 ≤ C₂ →

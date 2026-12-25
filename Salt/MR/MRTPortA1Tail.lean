@@ -26,8 +26,8 @@ declarations:
 to the door: GAP α (the major arc) and GAP A.1 (`MRTThmA1` has no producer) remain open
 and are class D.
 
-The ℕ-floor a socket's `U1floor` slot eats is `⌈h₀⌉₊`, the idiom already at
-`MRTPort.lean:110`.
+The ℕ-floor a socket's `U1floor` slot eats is `⌈h₀⌉₊`, the idiom already in the proof of
+`MRTPort.regime_headroom_at_socket`.
 -/
 
 namespace Salt.MR
