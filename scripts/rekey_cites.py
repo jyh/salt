@@ -1679,10 +1679,11 @@ def stands_moved(b, h, kinds, alone, targets, moves):
     (line_key), carries each new cite where the old one stood, and no other cite of the `targets` that it lacked at BASE,
     but for the re-keys of its other cites (`moves`, every re-key of the citing file): a cite mended wrong beside a fresh
     right one, or left in another spelling, answers False. `kinds` counts the re-keys (old, new) of the group; a cite that
-    the lines do not account for (one wrapped over two lines) answers False.
+    the lines do not account for (one wrapped over two lines) answers False. So does a line whose cites of the group stand as
+    they stood at BASE, the same numbers in the same order: nobody mended it, though two cites that trade numbers make it look so.
     LIMITS: a row renamed with a wrong number, while a new row takes its old name, passes. A SWAP passes: two cites that
-    moved and carry each other's new number, in one line or in two of which a new row makes up the count, because numbers
-    are compared and not which cite carries which (the counts of `mark_done` have the same limit). Stale though right (the safe
+    moved and carry each other's new number, in one line that somebody changed or in two of which a new row makes up the
+    count, because numbers are compared and not which cite carries which (the counts of `mark_done` have the same limit). Stale though right (the safe
     side): a cite in a table row's own first cell; a new row that cites the middle number of a chain; a row that cites an
     EDITED line too, mended by hand to a number that BASE's row lacks."""
     at_b, at_h = {}, {}
@@ -1691,6 +1692,8 @@ def stands_moved(b, h, kinds, alone, targets, moves):
             at.setdefault(line_key(line), []).append(line)
     n = lambda k, line: len(occ_re(k, k in alone).findall(line))
     met, olds = Counter(), {old for old, _ in kinds}
+    texts = {k for kind in kinds for k in kind}
+    order = lambda line: [k for _, k in sorted((m.start(), k) for k in texts for m in occ_re(k, k in alone).finditer(line))]
     for key, lines in at_b.items():
         want = Counter()
         for old, new in kinds:
@@ -1702,6 +1705,8 @@ def stands_moved(b, h, kinds, alone, targets, moves):
             continue
         there = at_h.get(key, [])
         if len(lines) != 1 or len(there) != 1:
+            return False
+        if order(lines[0]) == order(there[0]):
             return False
         if any(n(new, there[0]) < c + (0 if new in olds else n(new, lines[0])) for new, c in want.items()):
             return False
@@ -2683,6 +2688,30 @@ def _self_test_inner():
             _, _, c11 = census(d, "HEAD~1", "HEAD")
             got = tuple(c11[k] for k in ("DONE", "RE-KEYED", "REPORTED", "GONE"))
             check(f"{label} (DONE, RE-KEYED, REPORTED, GONE = {got})", got == want)
+    # ... nor may it take a line that nobody mended for a mended one. Two cites of W trade numbers here (h2c's scenario, salt
+    # #1073: Y's line is mapped in Y's own nested pass), so the untouched line carries both new numbers already
+    for label, base, page, want in (
+            ("a page that nobody touched, whose two cites trade numbers, does not read DONE",
+             "W.lean:2, then W.lean:3\n", "W.lean:2, then W.lean:3\n", (0, 2)),
+            ("... nor with a word of its line changed and the cites left as they were",
+             "| a | W.lean:2, then W.lean:3 |\n", "| a | W.lean:2, and then W.lean:3 |\n", (0, 2)),
+            ("... and with the two numbers traded by hand it does",
+             "| a | W.lean:2, then W.lean:3 |\n", "| a | W.lean:3, then W.lean:2 |\n", (2, 0))):
+        with tempfile.TemporaryDirectory() as d:
+            g = lambda *a: git(d, *a)
+            g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+            os.makedirs(os.path.join(d, "Salt"))
+            xb = "".join(f"x{i}\n" for i in range(1, 13))
+            for tree in ({"Salt/X.lean": xb, "Salt/Y.lean": "y1\ny2\nref X.lean:5\ny4\n",
+                          "Salt/W.lean": "w1\nsee X.lean:5\nmid Y.lean:3\nsee X.lean:5\nw5\n", "m.md": base},
+                         {"Salt/X.lean": "n1\nn2\nn3\nn4\n" + xb, "Salt/Y.lean": "top\ny1\ny2\nref X.lean:9\ny4\n",
+                          "Salt/W.lean": "w1\nmid Y.lean:4\nsee X.lean:9\nw5\n", "m.md": page}):
+                for f, text in tree.items():
+                    open(os.path.join(d, f), "w").write(text)
+                g("add", "-A"); g("commit", "-q", "-m", "c")
+            _, rows12, _ = census(d, "HEAD~1", "HEAD")
+            got = tuple(sum(r["src"] == "m.md" and r["cls"] == k for r in rows12) for k in ("DONE", "RE-KEYED"))
+            check(f"{label} (DONE, RE-KEYED = {got})", got == want)
     # RECORDS: a re-key inside a read sentence re-hashes its record (paper's root, 10-27: three PRs went red on it)
     cpl = _cpl()
     with tempfile.TemporaryDirectory() as d:
