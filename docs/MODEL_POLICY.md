@@ -102,8 +102,8 @@ Opus drives; writes agent-dispatch recipes from the sketch cards; runs
 adversarial verification at Opus (it catches defects in Fable-authored
 scaffolding too — never spend Fable on verification); drains every node whose
 card exists; pushes A/B nodes to Sonnet agents. Background Agents for heavy
-dispatch (workflow-parallel stalls on long builds); module-scoped `lake build`
-only.
+dispatch (workflow-parallel stalls on long builds); module-scoped
+`../saltbuild.sh <module>` only.
 
 ### Fable cadence + pre-flight
 Trigger: start of a rung, OR the queue has ≥ 2 entries, OR Opus fully blocked.
