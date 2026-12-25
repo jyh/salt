@@ -9,7 +9,7 @@ Declarations indexed: 25149 · with a proof/definition body: 25149 · direct cor
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited results carrying the mark: 47 (no-hypothesis-found 40, conditional 7) · marked names in a producers list: 0.
 
-Free-rider baseline (`scripts/free_riders_baseline.tsv`, O114): 132 lines of a marked class (`free`, `unread`) · declarations matched: 132 · lines matching no indexed declaration: 0 · audited results carrying the mark: 99 (no-hypothesis-found 15, conditional 84) · marked names in a producers list: 0.
+Free-rider baseline (`scripts/free_riders_baseline.tsv`, O114): 140 lines of a marked class (`free`, `unread`) · declarations matched: 140 · lines matching no indexed declaration: 0 · audited results carrying the mark: 107 (no-hypothesis-found 22, conditional 85) · marked names in a producers list: 0.
 
 ## Hypothesis status (Deliverable A)
 
