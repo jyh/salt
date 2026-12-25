@@ -309,10 +309,47 @@ def git(root, *a):
     return r.stdout
 
 
+BLOB = re.compile(rb"[0-9a-f]{40,64} blob ([0-9]+)\n")     # the header `git cat-file --batch` prints before a file's bytes
+_READER = []            # [root, process]: the one `git cat-file --batch` that `show` keeps, for the repository it read last
+
+
+def _reader(root):
+    """The running `git cat-file --batch` of `root`. One process answers every `show` of a repository: with one `git show`
+    a file, a census of this tree started about 1,800 processes, and the self-test 6,801 (60 of its 76 s, 2026-12-23)."""
+    if _READER and (_READER[0] != root or _READER[1].poll() is not None):
+        _READER[1].stdin.close()
+        _READER[1].stdout.close()
+        _READER[1].wait()
+        _READER.clear()
+    if not _READER:
+        _READER[:] = [root, subprocess.Popen(["git", "-C", root, "cat-file", "--batch"], stdin=subprocess.PIPE,
+                                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)]
+    return _READER[1]
+
+
 def show(root, rev, path):
-    r = subprocess.run(["git", "-C", root, "show", f"{rev}:{path}"], capture_output=True,
-                       text=True, encoding="utf-8", errors="replace")
-    return r.stdout if r.returncode == 0 else None
+    """The text of the file `path` at `rev`, or None if `rev` holds no such file (a directory is none). The process looks a
+    ref up at each question, so a commit made between two calls is seen. Line ends are read as `git show` in text mode read
+    them: CRLF and a lone CR are one newline."""
+    if "\n" in f"{rev}{path}":
+        return None                                  # one question a line: `git ls-tree` quotes such a name in any case
+    p = _reader(root)
+    p.stdin.write(f"{rev}:{path}\n".encode("utf-8", "surrogateescape"))
+    p.stdin.flush()
+    head = p.stdout.readline()
+    if not head:
+        raise RuntimeError(f"git cat-file --batch ended in {root} at {rev}:{path}")
+    m = BLOB.fullmatch(head)
+    if not m:
+        other = re.fullmatch(rb"[0-9a-f]{40,64} [a-z]+ ([0-9]+)\n", head)
+        if other:                                    # a tree or a commit: its bytes follow and must be read past
+            p.stdout.read(int(other.group(1)) + 1)
+        return None
+    n = int(m.group(1))
+    raw = p.stdout.read(n + 1)
+    if len(raw) != n + 1:                            # a damaged object: git prints the header, then dies in its bytes
+        raise RuntimeError(f"git cat-file --batch ended in {root} within {rev}:{path}: {len(raw)} of {n} bytes")
+    return raw[:-1].decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "\n")
 
 
 MOVE_MIN = 16           # a moved line maps only if its stripped text is at least this long
@@ -1056,6 +1093,20 @@ def cite_res(leaf):
     return (cite_re(leaf), short_re(leaf), paren_re(leaf))
 
 
+def cites_in(leaf, text):
+    """Every match in `text` of the three forms of `cite_res`, form by form. A form is searched only if a literal that each of
+    its matches holds stands in the text: a search walks the whole page, and most pages carry a leaf's stem and no cite of it
+    (47 of the 56 s of one census of this tree, 2026-12-23)."""
+    stem = leaf[:-len(".lean")]
+    full, short, paren = cite_res(leaf)
+    if leaf + ":" in text:
+        yield from full.finditer(text)
+    if any(stem + c in text for c in (":", "`:", "` :")):
+        yield from short.finditer(text)
+    if "`" + stem in text:
+        yield from paren.finditer(text)
+
+
 def span_class(m, nb, lo, hi, ranged):
     """(class, new numbers) for ONE line or range `lo`(–`hi`) of a file with line map `m` and `nb` base lines."""
     nums = [lo] + ([hi] if ranged else [])
@@ -1286,7 +1337,7 @@ def census(root, base, head, published=PUBLISHED):
                 leaf = f.rsplit("/", 1)[-1]
                 if leaf[:-len(".lean")] not in text:      # each form of `cite_res` carries the stem as written
                     continue
-                for mt in (m for pat in cite_res(leaf) for m in pat.finditer(text)):
+                for mt in cites_in(leaf, text):
                     if not mt.group(1) or f.endswith(mt.group(1) + leaf):
                         yield f, mt, None
             if src in kws:                                # SELF cites, after the forms above have filled `seen`: a
@@ -1506,7 +1557,7 @@ def mark_hand(root, base, head, rows, cls):
 def target_cites(text, f):
     """Every cite text in `text` that names the target `f`, as `census` reads them (same patterns, same prefix rule)."""
     leaf = f.rsplit("/", 1)[-1]
-    return [m.group(0) for pat in cite_res(leaf) for m in pat.finditer(text)
+    return [m.group(0) for m in cites_in(leaf, text)
             if not (m.group(1) and not f.endswith(m.group(1) + leaf))]
 
 
@@ -1628,18 +1679,22 @@ def stands_moved(b, h, kinds, alone, targets, moves):
     (line_key), carries each new cite where the old one stood, and no other cite of the `targets` that it lacked at BASE,
     but for the re-keys of its other cites (`moves`, every re-key of the citing file): a cite mended wrong beside a fresh
     right one, or left in another spelling, answers False. `kinds` counts the re-keys (old, new) of the group; a cite that
-    the lines do not account for (one wrapped over two lines) answers False.
+    the lines do not account for (one wrapped over two lines) answers False. So does a line whose cites of the group stand as
+    they stood at BASE, the same numbers in the same order: nobody mended it, though two cites that trade numbers make it look so.
     LIMITS: a row renamed with a wrong number, while a new row takes its old name, passes. A SWAP passes: two cites that
-    moved and carry each other's new number, in one line or in two of which a new row makes up the count, because numbers
-    are compared and not which cite carries which (the counts of `mark_done` have the same limit). Stale though right (the safe
+    moved and carry each other's new number, in one line that somebody changed or in two of which a new row makes up the
+    count, because numbers are compared and not which cite carries which (the counts of `mark_done` have the same limit). Stale though right (the safe
     side): a cite in a table row's own first cell; a new row that cites the middle number of a chain; a row that cites an
-    EDITED line too, mended by hand to a number that BASE's row lacks."""
+    EDITED line too, mended by hand to a number that BASE's row lacks; a line whose two cites traded numbers and were mended,
+    and whose sentence was then turned round, so that the numbers stand in their old order."""
     at_b, at_h = {}, {}
     for text, at in ((b, at_b), (h, at_h)):
         for line in text.split("\n"):
             at.setdefault(line_key(line), []).append(line)
     n = lambda k, line: len(occ_re(k, k in alone).findall(line))
     met, olds = Counter(), {old for old, _ in kinds}
+    texts = {k for kind in kinds for k in kind}
+    order = lambda line: [k for _, k in sorted((m.start(), k) for k in texts for m in occ_re(k, k in alone).finditer(line))]
     for key, lines in at_b.items():
         want = Counter()
         for old, new in kinds:
@@ -1651,6 +1706,8 @@ def stands_moved(b, h, kinds, alone, targets, moves):
             continue
         there = at_h.get(key, [])
         if len(lines) != 1 or len(there) != 1:
+            return False
+        if order(lines[0]) == order(there[0]):
             return False
         if any(n(new, there[0]) < c + (0 if new in olds else n(new, lines[0])) for new, c in want.items()):
             return False
@@ -2080,6 +2137,78 @@ def _repaired_count(cite_repo):
     sh = "top\n" + sb.replace("(:3)", "(:6)")
     return [_two_files(cite_repo, sb, sh, "o\n", "o\n", pg + "see S.lean:2\n")[2]["REPAIRED"]
             for pg in ("HEAD = `abc1234`\n", "")]
+
+
+def _forms_self_test(check):
+    """`cites_in` against the plain search of each form, on every written shape alone on its page (so that no other shape's
+    literal lets the search run) and on a page that names the stem and cites nothing."""
+    shapes = ("Salt/A/Foo.lean:3", "Foo.lean:3-5", "Foo:3", "`Foo`:3", "`Foo` :3", "`Foo.decl` (:3)", "`Foo.lean` (:3)", "`Foo` (:3)",
+              "`Foo.decl` (`:3`)", "`Foo.decl (:3)`")
+    got = {x: [m.group(0) for m in cites_in("Foo.lean", f"see {x}, and on\n")] for x in shapes}
+    want = {x: [m.group(0) for pat in cite_res("Foo.lean") for m in pat.finditer(f"see {x}, and on\n")] for x in shapes}
+    for x in shapes:
+        check(f"FORMS: {x} is found as the plain search finds it", got[x] == want[x] and len(got[x]) == 1)
+    page = "see " + ", ".join(reversed(shapes)) + "\n"
+    check("FORMS: all on one page, in the order of the forms", [m.start() for m in cites_in("Foo.lean", page)]
+          == [m.start() for pat in cite_res("Foo.lean") for m in pat.finditer(page)])
+    check("FORMS: a page that names the stem and cites nothing gives none", not list(cites_in("Foo.lean", "Foo and Foo.lean, 3\n")))
+
+
+def _reader_self_test(check):
+    """`show` against `git show` in text mode, the form it replaced, file by file and across what can move under the process."""
+    import tempfile
+
+    def plain(root, rev, path):
+        r = subprocess.run(["git", "-C", root, "show", f"{rev}:{path}"], capture_output=True, text=True, encoding="utf-8",
+                           errors="replace")
+        return r.stdout if r.returncode == 0 else None
+    odd = {"plain.md": b"one\ntwo\n", "no end.md": b"a name with a space, no last newline", "empty.md": b"",
+           "crlf.md": b"a\r\nb\rc\n", "bytes.md": b"\xff\xfe then \xc3\xa9\n", "header.md": b"0" * 40 + b" blob 3\nabc\n",
+           "d/deep.md": "a name: caf\u00e9\n".encode()}
+    with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as e:
+        for x, files in ((d, odd), (e, {"plain.md": b"another repository\n"})):
+            git(x, "init", "-q"); git(x, "config", "user.email", "t@t"); git(x, "config", "user.name", "t")
+            git(x, "config", "core.autocrlf", "false")
+            for f, raw in files.items():
+                os.makedirs(os.path.dirname(os.path.join(x, f)), exist_ok=True)
+                with open(os.path.join(x, f), "wb") as fh:
+                    fh.write(raw)
+            git(x, "add", "-A"); git(x, "commit", "-q", "-m", "base")
+        for f in odd:
+            check(f"READER: `{f}` reads as `git show` reads it", show(d, "HEAD", f) == plain(d, "HEAD", f) is not None)
+        check("READER: two reads in a row are not run together",
+              [show(d, "HEAD", f) for f in ("no end.md", "empty.md", "plain.md")][1:] == ["", "one\ntwo\n"])
+        check("READER: a file that is not there is None, and the next read is right",
+              show(d, "HEAD", "no.md") is None and show(d, "HEAD", "plain.md") == "one\ntwo\n")
+        check("READER: a rev that is not there is None", show(d, "no-such-rev", "plain.md") is None)
+        check("READER: a directory is None, and the next read is right",
+              show(d, "HEAD", "d") is None and show(d, "HEAD", "plain.md") == "one\ntwo\n")
+        check("READER: another repository is read from itself", show(e, "HEAD", "plain.md") == "another repository\n"
+              and show(d, "HEAD", "plain.md") == "one\ntwo\n")
+        kept = _READER[1].pid
+        with open(os.path.join(d, "plain.md"), "wb") as fh:
+            fh.write(b"moved\n")
+        git(d, "commit", "-q", "-am", "head")
+        check("READER: a commit made after the process started is seen, at HEAD and at HEAD~1",
+              (show(d, "HEAD", "plain.md"), show(d, "HEAD~1", "plain.md")) == ("moved\n", "one\ntwo\n"))
+        check("READER: ... by the same process", _READER[1].pid == kept)
+        _READER[1].kill(); _READER[1].wait()
+        check("READER: a process that died is started again", show(d, "HEAD", "plain.md") == "moved\n")
+        with open(os.path.join(d, "long.md"), "wb") as fh:
+            fh.write("".join(hashlib.sha256(b"%d" % i).hexdigest() + "\n" for i in range(6000)).encode())
+        git(d, "add", "-A"); git(d, "commit", "-q", "-m", "a long file")
+        check("READER: a long file is read to its end", show(d, "HEAD", "long.md") == plain(d, "HEAD", "long.md") is not None)
+        blob = git(d, "rev-parse", "HEAD:long.md").strip()
+        at = os.path.join(d, ".git", "objects", blob[:2], blob[2:])
+        os.chmod(at, 0o644)
+        os.truncate(at, os.path.getsize(at) // 2)
+        try:
+            said = f"a text of {len(show(d, 'HEAD', 'long.md') or '')} letters"
+        except RuntimeError as x:
+            said = str(x)
+        check("READER: a damaged file raises, and is never a page cut short", "cat-file --batch ended" in said)
+        _READER[1].wait(timeout=30)
+        check("READER: ... and the next read is right", show(d, "HEAD", "plain.md") == "moved\n")
 
 
 def _reads_self_test(check):
@@ -2560,6 +2689,30 @@ def _self_test_inner():
             _, _, c11 = census(d, "HEAD~1", "HEAD")
             got = tuple(c11[k] for k in ("DONE", "RE-KEYED", "REPORTED", "GONE"))
             check(f"{label} (DONE, RE-KEYED, REPORTED, GONE = {got})", got == want)
+    # ... nor may it take a line that nobody mended for a mended one. Two cites of W trade numbers here (h2c's scenario, salt
+    # #1073: Y's line is mapped in Y's own nested pass), so the untouched line carries both new numbers already
+    for label, base, page, want in (
+            ("a page that nobody touched, whose two cites trade numbers, does not read DONE",
+             "W.lean:2, then W.lean:3\n", "W.lean:2, then W.lean:3\n", (0, 2)),
+            ("... nor with a word of its line changed and the cites left as they were",
+             "| a | W.lean:2, then W.lean:3 |\n", "| a | W.lean:2, and then W.lean:3 |\n", (0, 2)),
+            ("... and with the two numbers traded by hand it does",
+             "| a | W.lean:2, then W.lean:3 |\n", "| a | W.lean:3, then W.lean:2 |\n", (2, 0))):
+        with tempfile.TemporaryDirectory() as d:
+            g = lambda *a: git(d, *a)
+            g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+            os.makedirs(os.path.join(d, "Salt"))
+            xb = "".join(f"x{i}\n" for i in range(1, 13))
+            for tree in ({"Salt/X.lean": xb, "Salt/Y.lean": "y1\ny2\nref X.lean:5\ny4\n",
+                          "Salt/W.lean": "w1\nsee X.lean:5\nmid Y.lean:3\nsee X.lean:5\nw5\n", "m.md": base},
+                         {"Salt/X.lean": "n1\nn2\nn3\nn4\n" + xb, "Salt/Y.lean": "top\ny1\ny2\nref X.lean:9\ny4\n",
+                          "Salt/W.lean": "w1\nmid Y.lean:4\nsee X.lean:9\nw5\n", "m.md": page}):
+                for f, text in tree.items():
+                    open(os.path.join(d, f), "w").write(text)
+                g("add", "-A"); g("commit", "-q", "-m", "c")
+            _, rows12, _ = census(d, "HEAD~1", "HEAD")
+            got = tuple(sum(r["src"] == "m.md" and r["cls"] == k for r in rows12) for k in ("DONE", "RE-KEYED"))
+            check(f"{label} (DONE, RE-KEYED = {got})", got == want)
     # RECORDS: a re-key inside a read sentence re-hashes its record (paper's root, 10-27: three PRs went red on it)
     cpl = _cpl()
     with tempfile.TemporaryDirectory() as d:
@@ -4309,6 +4462,8 @@ def _self_test_inner():
           "whatever file the sentence means" not in LIMITS and "at another number more often" in LIMITS)
 
     _reads_self_test(check)
+    _reader_self_test(check)
+    _forms_self_test(check)
 
     print("rekey_cites self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
