@@ -1,7 +1,7 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `74a582c8` · source digest `a17555b28644dc26` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `537fd66e` · source digest `611106ae8461a6ab` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|---|---|
 | 27 | 25 | 9366 | 9311 | 9309 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 25164 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 25168 · corpus Prop-valued names (the hypothesis universe): 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 47 (no-hypothesis-found 40, conditional 7).
 
@@ -1064,7 +1064,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Chen.lambda_mass_lower` | Salt/Chen/MertensPNT.lean:310 | sieves |
 | `Salt.Chen.lambda_mass_upper` | Salt/Chen/MertensPNT.lean:317 | sieves |
 | `Salt.Chen.middle_medium_box_price_at_y` | Salt/Chen/MiddleK.lean:262 | sieves |
-| `Salt.Chen.middle_k_price` ·free-rider-unread | Salt/Chen/MiddleK.lean:336 | sieves |
+| `Salt.Chen.middle_k_price` ·free-rider | Salt/Chen/MiddleK.lean:336 | sieves |
 | `Salt.Chen.rough_divisor_crumb` | Salt/Chen/PDiag.lean:243 | sieves |
 | `Salt.Chen.nuChen_sum_divisors_le` | Salt/Chen/PDiag.lean:299 | sieves |
 | `Salt.Chen.diagAggW_le_honest` | Salt/Chen/PDiag.lean:344 | sieves |
@@ -2366,9 +2366,9 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.rpow_c_add_one` | Salt/HB/Lemma7EF.lean:508 | characters |
 | `Salt.HB.efShiftError_le_efShiftBound` | Salt/HB/Lemma7EF.lean:542 | characters |
 | `Salt.HB.re_le_repulsionCeiling_of_ne` | Salt/HB/Lemma7EF.lean:673 | characters |
-| `Salt.HB.exists_repulsion_ceiling_of_ne` ·free-rider-unread | Salt/HB/Lemma7EF.lean:708 | characters |
+| `Salt.HB.exists_repulsion_ceiling_of_ne` ·free-rider | Salt/HB/Lemma7EF.lean:708 | characters |
 | `Salt.HB.re_le_of_zeroFree_of_ne` | Salt/HB/Lemma7EF.lean:734 | characters |
-| `Salt.HB.psiDefect_norm_le_rangeA` ·free-constant ·free-rider-unread | Salt/HB/Lemma7EF.lean:760 | characters |
+| `Salt.HB.psiDefect_norm_le_rangeA` ·free-constant ·free-rider | Salt/HB/Lemma7EF.lean:760 | characters |
 | `Salt.HB.two_le_efT0` | Salt/HB/Lemma7EF.lean:813 | characters |
 | `Salt.HB.efH_pos` | Salt/HB/Lemma7EF.lean:826 | characters |
 | `Salt.HB.psiDefect_norm_le_envelope` | Salt/HB/Lemma7EF.lean:854 | characters |

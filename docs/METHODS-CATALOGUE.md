@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `74a582c8` · source digest `a17555b28644dc26` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `537fd66e` · source digest `611106ae8461a6ab` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 25164 · with a proof/definition body: 25164 · direct corpus references (edges): 93096 · audited results: 9309 · corpus Prop-valued names: 703.
+Declarations indexed: 25168 · with a proof/definition body: 25168 · direct corpus references (edges): 93099 · audited results: 9309 · corpus Prop-valued names: 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited results carrying the mark: 47 (no-hypothesis-found 40, conditional 7) · marked names in a producers list: 0.
 
@@ -1005,10 +1005,10 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | circle method / Fourier | 179 | 84 | 558 | 716 | 22 | 11 | 0 | 1307 | 1242 |
 | entropy decrement | 1408 | 572 | 598 | 543 | 78 | 39 | 0 | 1258 | 765 |
 | large sieve | 136 | 18 | 722 | 665 | 1 | 22 | 0 | 1410 | 1396 |
-| Selberg/Brun sieve | 5710 | 954 | 3844 | 1433 | 65 | 94 | 0 | 5436 | 4567 |
+| Selberg/Brun sieve | 5711 | 954 | 3844 | 1433 | 65 | 94 | 0 | 5436 | 4567 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 1643 | 766 | 1504 | 803 | 4 | 19 | 0 | 2330 | 1664 |
 | zero-density / zero-free regions | 717 | 295 | 1025 | 829 | 2 | 20 | 0 | 1876 | 1622 |
-| character sums / L-functions | 4399 | 2215 | 1845 | 932 | 81 | 99 | 0 | 2957 | 1049 |
+| character sums / L-functions | 4402 | 2215 | 1845 | 932 | 81 | 99 | 0 | 2957 | 1049 |
 | exponential sums | 592 | 223 | 803 | 688 | 31 | 34 | 0 | 1556 | 1371 |
 | Mertens / PNT-type | 254 | 67 | 894 | 868 | 4 | 16 | 0 | 1782 | 1725 |
 | certificates / explicit numerics | 141 | 95 | 52 | 0 | 0 | 0 | 0 | 52 | 0 |
@@ -1195,7 +1195,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | certificates / explicit numerics | 0 | 95 | 141 |
 | Matomaki-Radziwill / Halasz (short intervals) | 90 | 5457 | 11417 |
 | entropy decrement | 765 | 572 | 1408 |
-| character sums / L-functions | 1049 | 2215 | 4399 |
+| character sums / L-functions | 1049 | 2215 | 4402 |
 | circle method / Fourier | 1242 | 84 | 179 |
 | exponential sums | 1371 | 223 | 592 |
 | large sieve | 1396 | 18 | 136 |
@@ -1203,7 +1203,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | zero-density / zero-free regions | 1622 | 295 | 717 |
 | Bombieri-Vinogradov / Siegel-Walfisz | 1664 | 766 | 1643 |
 | Mertens / PNT-type | 1725 | 67 | 254 |
-| Selberg/Brun sieve | 4567 | 954 | 5710 |
+| Selberg/Brun sieve | 4567 | 954 | 5711 |
 
 ## Free-constant statements — O114's baseline, the marked classes (72)
 
@@ -1229,7 +1229,7 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.HB.S2_sub_S3_window` | free | — (not an audited result) | — | Salt/HB/StarWindow.lean:393 |
 | `Salt.HB.hstar_honestWindow` | free | — (not an audited result) | — | Salt/HB/StarWindow.lean:422 |
 | `Salt.HB.hstar_window` | free | no-hypothesis-found·free-constant | 1 | Salt/HB/StarWindow.lean:288 |
-| `Salt.HB.psiDefect_norm_le_rangeA` | free | no-hypothesis-found·free-constant·free-rider-unread | 0 | Salt/HB/Lemma7EF.lean:760 |
+| `Salt.HB.psiDefect_norm_le_rangeA` | free | no-hypothesis-found·free-constant·free-rider | 0 | Salt/HB/Lemma7EF.lean:760 |
 | `Salt.MR.T1_head_supplied_joint` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/HExit.lean:1426 |
 | `Salt.MR.T1_head_wire` | free | no-hypothesis-found·free-constant | 1 | Salt/MR/HExit.lean:899 |
 | `Salt.MR.crossKer_grade_decayed` | free | no-hypothesis-found·free-constant | 0 | Salt/MR/HeadGrade.lean:2202 |
