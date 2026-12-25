@@ -163,15 +163,15 @@ jobs:
         run: |
           python scripts/check_plain_cites.py
       # REPORT ONLY. A proof that lands makes false every sentence that called its proposition
-      # open, and nothing in the diff shows them: #1035 left 17 in 8 files. Where this pull
+      # open, and nothing in the diff shows them, as after #1035. Where this pull
       # request moves a row of docs/methods-catalogue.tsv from OPEN to DISCHARGED, the step
       # lists the sentences that still say so. Its first line is always one of three: no status
       # moved, N lines, or could not run and why, so that a broken run never reads as a clean
-      # one; a merge base that is not found takes the third. The script exits 0 in all three,
+      # one; a merge base that is not found and a script that dies take the third. The script exits 0 in all three,
       # and its self-test runs in the self-tests step above, which can go red.
       - name: sentences that still call open what this PR discharges (discharged_prose, report only)
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         continue-on-error: true
         run: |
           BASE=$(git merge-base "${{ github.event.pull_request.base.sha }}" HEAD || echo no-merge-base)
-          python scripts/discharged_prose.py "$BASE" HEAD | tee -a "$GITHUB_STEP_SUMMARY"
+          { python scripts/discharged_prose.py "$BASE" HEAD || echo "discharged_prose: could not run: the script ended with rc $?"; } | tee -a "$GITHUB_STEP_SUMMARY"
