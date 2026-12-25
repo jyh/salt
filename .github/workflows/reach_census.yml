@@ -36,7 +36,7 @@ name: Reach census
 # root cone since that save (#665: 730 modules, 4 h 24 m; walks 20 min each). Neither a longer cap
 # (GitHub's hosted ceiling is 360) nor a split planted job (it pays the build again) fixes that; the
 # hand-over above does, for the modules of `Salt` (those of `SaltC1` are built here, minutes). And a
-# PR whose `gen` is byte-identical to main's rides the advisory road BY DESIGN (rule below), and a
+# PR whose two gens are byte-identical to main's rides the advisory road BY DESIGN (rule below), and a
 # cancelled run parses a finished clean walk in its No-verdict step.
 # WHEN A PULL REQUEST'S RUN IS ADVISORY (census owner's ruling, 2026-10-31): the pull-request trigger
 # keys on PATHS, and a PR most often sets it off only because rekey_cites moved cite digits in
@@ -46,13 +46,15 @@ name: Reach census
 # scripts/free_constants_baseline.tsv, which o13_census reads neither of (gemini's read of #995,
 # 2026-12-18: one baseline line taken out left the O13 scratch byte-identical). So: if BOTH gens at
 # the PR head, `python3 scripts/o13_census.py gen` and `python3 scripts/free_live_reach.py gen`, are
-# byte-identical (cmp, manifests included) to the same at main, this PR's run is ADVISORY and a merge
-# need not wait for it. The two cmps are that PR's receipt. Main's census is then the check of
-# record and MUST RUN after the merge: dispatch this workflow on main (input `sha`), and until its
-# verdict the merge reads "census of record OWED on main at <sha>". A PR that changes proof code moves detection to
-# after the merge this way, which is acceptable only because a revert is cheap and that run happens.
-# If either gen DIFFERS (a row's name or module, a headline or a baseline line changed), the PR's own
-# run is owed as normal.
+# byte-identical (cmp, manifests included) to the same at main, AND the PR changes neither of the two
+# scripts nor this file, this PR's run is ADVISORY and a merge need not wait for it. The two cmps and
+# the PR's file list are its receipt. Main's census is then the check of record and MUST RUN after the
+# merge: dispatch this workflow on main (input `sha`), and until its verdict the merge reads "census of
+# record OWED on main at <sha>". A PR that changes proof code moves detection to after the merge this
+# way, which is acceptable only because a revert is cheap and that run happens. If either gen DIFFERS
+# (a row's name or module, a headline or a baseline line changed), or the PR changes one of those three
+# files, the PR's own run is owed as normal. (The cmps compare what `gen` WRITES: a change to how a
+# script READS a walk, its `parse`, leaves all four files byte-identical. gemini's read of #1031.)
 # STOP RULE: while main's census of record for an earlier advisory merge is still OWED (not yet
 # run, or running) or has come back with a finding, no later PR is merged on an advisory run.
 # Wait for main's verdict, or for the PR's own run. The receipt covers `gen` as this workflow
