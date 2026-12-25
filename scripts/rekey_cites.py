@@ -1685,7 +1685,8 @@ def stands_moved(b, h, kinds, alone, targets, moves):
     moved and carry each other's new number, in one line that somebody changed or in two of which a new row makes up the
     count, because numbers are compared and not which cite carries which (the counts of `mark_done` have the same limit). Stale though right (the safe
     side): a cite in a table row's own first cell; a new row that cites the middle number of a chain; a row that cites an
-    EDITED line too, mended by hand to a number that BASE's row lacks."""
+    EDITED line too, mended by hand to a number that BASE's row lacks; a line whose two cites traded numbers and were mended,
+    and whose sentence was then turned round, so that the numbers stand in their old order."""
     at_b, at_h = {}, {}
     for text, at in ((b, at_b), (h, at_h)):
         for line in text.split("\n"):
