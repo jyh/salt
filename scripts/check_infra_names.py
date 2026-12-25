@@ -1006,7 +1006,7 @@ def _self_test_hidden_lines(failures, tmp) -> None:
               "\u0142.md": bad, "cr.md": "fine\r" + bad, "ff.md": "fine\f" + bad, "ls.md": "fine\u2028" + bad, "plus.md": "++ " + bad, "plusb.md": "++ b/x " + bad}
     attributes = "attr.md -diff\nbinary.md binary\ndriver.md diff=hide\nconv.md diff=conv\n"
     settings = [("diff.hide.command", "true"), ("diff.conv.textconv", "true"), ("diff.external", "true"), ("diff.dstPrefix", "x/"),
-                ("diff.noprefix", "true"), ("core.quotePath", "true"), ("diff.relative", "true")]      # they add up, and noprefix beats dstPrefix: so it comes after
+                ("diff.noprefix", "true"), ("core.quotePath", "true"), ("diff.ignoreSubmodules", "all"), ("diff.relative", "true")]      # they add up, and noprefix beats dstPrefix: so it comes after
 
     def git(*args) -> str:
         return _fixture_git(repo, tmp / "no-hooks-hidden", *args)
@@ -1018,7 +1018,11 @@ def _self_test_hidden_lines(failures, tmp) -> None:
     (repo / ".gitattributes").write_bytes(attributes.encode("utf-8"))
     for name, text in shapes.items():
         (repo / name).write_bytes((text + "\n").encode("utf-8"))
-    git("add", "-A"), git("commit", "-q", "--no-verify", "-m", "hidden")
+    named = {"notes/" + FORBIDDEN[1] + ".md", "notes/" + FORBIDDEN[1] + "-tree"}       # the PATH arm's half: a file, and a gitlink
+    (repo / "notes").mkdir()
+    (repo / ("notes/" + FORBIDDEN[1] + ".md")).write_bytes(b"no name in the text\n")
+    git("add", "-A"), git("update-index", "--add", "--cacheinfo", f"160000,{base},notes/{FORBIDDEN[1]}-tree")
+    git("commit", "-q", "--no-verify", "-m", "hidden")
     tip = git("rev-parse", "HEAD")
     for key, value in [("", "")] + settings:
         if key:
@@ -1029,6 +1033,8 @@ def _self_test_hidden_lines(failures, tmp) -> None:
         if seen != set(shapes):
             failures.append(f"added_rows must charge each hidden line to its own file (after {key or 'no setting'}): "
                             f"missed {sorted(set(shapes) - seen)}, charged {sorted(seen - set(shapes))} for nothing")
+        if set(path_hits(added_paths(base, tip, cwd=str(at)))) != named:
+            failures.append(f"added_paths must report a file and a gitlink whose own names hold a name (after {key or 'no setting'})")
 
 
 def _self_test_write_merge(failures, tmp, contextlib, io) -> None:
@@ -1638,7 +1644,7 @@ def _is_hit(row) -> bool:
 def added_paths(base: str, sha: str, cwd=None) -> list:
     """The paths this range or commit ADDS, COPIES TO or RENAMES TO -- the path arm's population. The same base as
     added_rows. A deletion, a modification and the OLD side of a rename are never findings: leaving is a repair."""
-    out = _git(["diff", "--name-status", "-z", "-M", "--diff-filter=ACR", "--no-color", base, sha, "--"], cwd)
+    out = _git(["diff", "--name-status", "-z", "-M", "--diff-filter=ACR", "--no-color", "--no-relative", "--ignore-submodules=none", base, sha, "--"], cwd)
     toks, paths, i = out.split("\0"), [], 0
     while i < len(toks):
         st = toks[i]

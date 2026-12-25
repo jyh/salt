@@ -1963,6 +1963,7 @@ def _self_test_inner() -> int:
 
     mem_receipt = _history_memory_arm(failures)
     _hidden_lines_arm(failures)
+    _could_not_look_arm(failures)
     # 17. NEW TEXT ONLY: the pointer to a row of a private work list. First the shape, then `--range` for real over a scratch repository.
     #     The pushes (a line taken out again, a merge, a move) are scripts/push_shapes_test.py's cases, pointer_* and clean_pointer_*.
     q17 = _LIST + "gate"
@@ -2239,6 +2240,30 @@ def _hidden_lines_arm(failures: list) -> None:
                                         f"missed {sorted(set(shapes) - seen)}, charged {sorted(seen - set(shapes))} for nothing")
         finally:
             os.chdir(here)
+
+
+def _could_not_look_arm(failures: list) -> None:
+    """--range over what it cannot read ends with COULD_NOT_LOOK, never with a finding's 1; a clean range that it can read ends with 0."""
+    here, argv = os.getcwd(), sys.argv
+    with tempfile.TemporaryDirectory() as tmp:
+        full, cut = os.path.join(tmp, "full"), os.path.join(tmp, "cut")
+        g = ["git", "-C", full, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]
+        subprocess.run(["git", "init", "-q", "-b", "main", full], check=True, capture_output=True)
+        for n in ("one", "two", "three"):
+            subprocess.run(g + ["commit", "-q", "--allow-empty", "-m", n], check=True, capture_output=True)
+        subprocess.run(["git", "clone", "-q", "--depth", "2", "file://" + full, cut], check=True, capture_output=True)
+        try:
+            for what, at, rng, want in (("a range that is there", full, "HEAD~1..HEAD", 0), ("a range that is not there", full, "no-such-commit..HEAD", 3),
+                                        ("a shallow clone", cut, "HEAD~1..HEAD", 3)):
+                os.chdir(at)
+                sys.argv = ["check_private_paths.py", "--range", rng]
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc = main()
+                if rc != want:
+                    failures.append(f"--range over {what} must end with {want} (rc {rc})")
+        finally:
+            os.chdir(here)
+            sys.argv = argv
 
 
 # ---------------------------------------------------------------------------
@@ -2805,6 +2830,11 @@ def history_mode(write: bool, path: str | None = None, name=None) -> int:
     return 0
 
 
+# --range could not look: a shallow clone, or a range that git could not read. No commit was judged, so the push hook must not send anybody to
+# reword one. The same 3 as in the two sibling gates (gemini, 2026-12-25).
+COULD_NOT_LOOK = 3
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="council 5b firewall gate")
     ap.add_argument("--range", default=None,
@@ -2860,7 +2890,7 @@ def main() -> int:
         print("FAIL: this is a SHALLOW clone. A delta gate on a one-commit "
               "checkout scans one commit and reports success.\n"
               "      CI must check out with `fetch-depth: 0` for this job.")
-        return 1
+        return COULD_NOT_LOOK
 
     file_arm = range_is_two_dot(args.range)
     try:
@@ -2872,7 +2902,7 @@ def main() -> int:
             fresh += only_new(scan(lines, NEW_ONLY), public)
     except subprocess.CalledProcessError as e:
         print(f"FAIL: could not read '{args.range}': {e}")
-        return 1
+        return COULD_NOT_LOOK
 
     # FAIL CLOSED: nothing scanned is not the same as nothing wrong. A push that
     # genuinely adds no commit does not reach this gate at all.

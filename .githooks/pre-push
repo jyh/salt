@@ -371,7 +371,10 @@ while read -r local_ref local_sha remote_ref remote_sha; do
 
   # ---- ARM 2: the ruled firewall line at PATHS ------------------------------
   # </dev/null so the gate cannot consume the ref lines still queued above.
-  if ! ( cd "$ROOT" && "$PY" "$GATE" --range "$RANGE" ) < /dev/null; then
+  arm_rc=0; ( cd "$ROOT" && "$PY" "$GATE" --range "$RANGE" ) < /dev/null || arm_rc=$?
+  if [ "$arm_rc" -gt 1 ]; then
+    could_not_run "the private-paths gate" "$RANGE" "$arm_rc"; bad=1
+  elif [ "$arm_rc" -ne 0 ]; then
     echo "pre-push REFUSED: the private-paths gate RED on ${RANGE} (${local_ref:-<ref>} -> ${remote_ref:-<ref>})." >&2
     echo "  The findings above name the commit or the added line. Fix them here," >&2
     echo "  where it is still free: once pushed, the objects are served by sha." >&2
