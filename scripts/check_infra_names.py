@@ -47,10 +47,12 @@ PORTED TO salt 2026-10-07 BY THE HELM (154th head) UNDER COUNCIL 2026-10-07 RULI
 fine": salt's tree carries infrastructure names today (26 lines in 6 files at the port, all documentation and
 Lean comments), so here the TREE ARM IS A RATCHET -- it accepts the residue listed in
 scripts/infra_names_baseline.tsv (file, line-sha16; never the text, never the name) and REDS on anything NEW.
+ONE ROW ACCEPTS ONE LINE, in both arms: a second copy of an accepted line is NEW.
 The push arm (--range) accepts an added line only when it is byte-identical to a baselined line in the same file
-(a verbatim move); an EDITED line that still carries a name is NEW, and the remedy is to drop the name from the
-line, not to grow the baseline. saltbench's copy (the source of this port) has a clean tree and reds on any hit;
-the two files are otherwise kept the same so a fix in one ports to the other.
+and that file, at the range's end, holds no more copies of it than the list has rows (a verbatim move); an EDITED
+line that still carries a name is NEW, and the remedy is to drop the name from the line, not to grow the baseline.
+saltbench's copy (the source of this port) has a clean tree and reds on any hit; the two files are otherwise kept
+the same so a fix in one ports to the other.
 
 THE PATH ARM AND THE DIGEST FILE COLUMN (2026-10-07, found porting this gate to a fourth repo)
 ---------------------------------------------------------------------------------------------
@@ -1450,7 +1452,8 @@ def tree_mode(write: bool, root=None, baseline=None) -> int:
     new_paths = [f[0] for f in new if f[2] is None]
     if new_lines:
         print(f"FAIL TREE RATCHET: {len(new_lines)} infrastructure-name line(s) in the tree that "
-              f"{os.path.basename(baseline)} does not accept (NEW, or an accepted line EDITED). "
+              f"{os.path.basename(baseline)} does not accept (NEW, an accepted line EDITED, or one "
+              f"COPY more than the list has rows: search the file for the same line). "
               f"Drop the name from the line; do not grow the baseline for it.")
         for rel, i, _line in new_lines:
             print(finding_line(rel, i))
@@ -1775,7 +1778,8 @@ def range_mode(rev_range: str, cwd=None, baseline=None) -> int:
         print(message_finding_line(sha, part))
     if found:
         print(f"FAIL: {len(found)} NEW infrastructure-name occurrence(s) added by {rev_range} "
-              f"(ratchet: an edited line that keeps a name is new; drop the name from the line)")
+              f"(ratchet: an edited line that keeps a name is new, and so is one more copy of an accepted line; "
+              f"drop the name from the line)")
     if path_found:
         print(f"FAIL: {len(path_found)} PATH(s) added or renamed to by {rev_range} carry an infrastructure name "
               f"(named by digest above). Rename the file before it is pushed: a path is history once it is.")
