@@ -28,8 +28,8 @@ THE SUMMIT CAMPAIGN (JYH ratified 2026-07-17: "we go for full
 VMVT"): the Vinogradov mean value theorem via the elementary
 Linnik–Karatsuba p-adic route (porting target: Vaughan PSU
 Ch. 24, staged in the session scratchpad), toward a Vinogradov–Korobov-type zero-free region
-(none was found in any public artifact on 2026-08-17, `docs/priority-survey-2026-08-17-delta.md`
-row 5, THREATENED) and, through it, the Matomäki–Radziwiłł gate and unconditional log-Chowla-2.
+(no priority is claimed for ours: `docs/priority-survey-2026-08-17-delta.md`,
+section 7) and, through it, the Matomäki–Radziwiłł gate and unconditional log-Chowla-2.
 Campaign map: VMVT-R0's adjudication in
 `docs/exploration/s3-a3-design.md`. The gate node: Linnik's
 Lemma (VMVT-N3).

@@ -6225,7 +6225,7 @@ open Salt.Tactic in
 discharged, from the STRICT relativized pair law.
 
 ⟦THE BYTE-PRECISE FINDING⟧  the three-row `HybridMoments.ramErr_meanSq_all_chi` is NOT
-recoverable at `SeamCoefWS`: it spends `hcoef` at `RamareErr.ramErr_moment_split` →
+recoverable at `SeamCoefWS`: it spends `hcoef` at `RamareWindows.ramErr_moment_split` →
 `RamareWindows.ramErr_window_decomp`:392 → `RamareWindows.spoly_ramare_split`:153, whose
 clean term runs over the FULL eq-(16) cofactor range `{m : p·m ∈ [1,N]}` and therefore READS
 the factorization at products BELOW the window (`p·m ≤ X_d`), where the strict law asserts

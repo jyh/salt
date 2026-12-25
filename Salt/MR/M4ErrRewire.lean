@@ -57,7 +57,7 @@ this is `SeamCalibrationK`'s own precedent for `TypicalPrice`'s privates.
 
 ## §2's grade arithmetic (the refuter's page)
 
-The windowed split pays `4` where `USetResiduals.ramErr_moment_split` pays `3`, and the two
+The windowed split pays `4` where `RamareWindows.ramErr_moment_split` pays `3`, and the two
 seam rows collapse to `RamareMR.seam_rows_grade`'s `520·(T/X+1)/H` instead of the unwindowed
 `720·(T/X+1)/H`.  Against `A2Frame3.err`'s standing right-hand side:
 

@@ -15,7 +15,7 @@ The exact **lower-bound dual** of mathlib's upper Selberg-sieve plumbing
 A sequence `μ⁻` is *lower Möbius* when `∑_{d∣n} μ⁻(d) ≤ [n = 1]` for all `n`
 (the reversed inequality of `IsUpperMoebius`).  Such coefficients yield a **lower**
 bound on the sifted sum, with the error term entering with a **flipped sign**
-(`≥ mainSum − errSum`).  The proofs mirror the mathlib originals line-by-line, with
+(`≥ mainSum − errSum`).  The proofs mirror the mathlib originals (Copyright (c) 2024 Arend Mellendijk, Apache 2.0) line-by-line, with
 `≤` reversed and `le_abs_self` replaced by `neg_abs_le`.
 
 Stated over `BoundingSieve` exactly as mathlib states its upper counterpart — this
