@@ -73,6 +73,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import os
 import re
 import shutil
@@ -1221,12 +1222,26 @@ def limits(stats, ledgers):
     ]
 
 
+def tree_root(given, who):
+    """The tree to read: `given`, or the top of the work tree that we stand in; None is a refusal. Started inside a folder without --root
+    this gate read that folder only and said OK (math-gemini, 2026-12-24)."""
+    if given is not None:
+        return given
+    r = subprocess.run(["git", "rev-parse", "--show-prefix"], capture_output=True, text=True)
+    folder = r.stdout.strip()
+    if r.returncode or folder:
+        print(f"{who}: FAIL: " + (f"started inside {folder}, it would read that folder only" if folder else "this is no git work tree")
+              + ". Start it at the top of the tree, or give --root.")
+        return None
+    return "."
+
+
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="a prose claim about a machine-checked result names its Lean statement")
-    ap.add_argument("--root", default=".")
+    ap.add_argument("--root", default=None, help="the tree to read (the work tree that we stand at the top of)")
     ap.add_argument("--verbose", action="store_true")
     ap.add_argument("--base", help="git ref of the pull request's base: refuse an added baseline line or ledger prefix")
     ap.add_argument("--list-claims", action="store_true", help="print every claim sentence with its sha (to build the baseline)")
@@ -1234,9 +1249,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return self_test()
-    findings, claims, stats, ledgers = scan(a.root)
+    root = tree_root(a.root, "check_prose_lean")
+    if root is None:
+        return 2
+    findings, claims, stats, ledgers = scan(root)
     if a.base:
-        findings += ratchet(a.root, a.base)
+        findings += ratchet(root, a.base)
     if a.list_claims:
         for (path, csha), (sn, shapes, words) in sorted(claims.items()):
             tier = stats["tiers"].get((path, csha), "prose")
@@ -1252,7 +1270,7 @@ def main(argv=None):
         for kind, path, csha in oc:
             print(f"  OVER-COVER {kind} {path} {csha}")
     try:
-        print("\n".join(drift_report(a.root)))
+        print("\n".join(drift_report(root)))
     except Exception as e:                                     # never a gate: a crash in the report is printed, not fatal
         print(f"  DRIFT REPORT (not a gate): ERROR {type(e).__name__}: {e}; the verdict above stands")
     print("\n".join(limits(stats, ledgers)))
@@ -2260,6 +2278,25 @@ def _self_test(scratch):
     expect("O88-R10 a result record names a Markdown file, never a .lean or .tex one",
            {**r_base, "Salt/A.lean": "/-! ## 6.1 The cap sits in the shoulder -/\ntheorem a : True := trivial\n",
             READS_FILE: rrec("r10", spec="result:Salt/A.lean#6-1-the-cap-sits-in-the-shoulder")}, ["NO-STATEMENT", "UNREAD"])
+    # started inside a folder, or where no work tree is, the gate does not speak for the tree (it read that folder and said OK)
+    place, was = tempfile.mkdtemp(), os.getcwd()
+    try:
+        os.makedirs(os.path.join(place, "top", "sub")); os.makedirs(os.path.join(place, "none"))
+        subprocess.run(["git", "-C", os.path.join(place, "top"), "init", "-q"], check=True)
+        got = []
+        for where, argv in (("top/sub", []), ("none", []), ("top/sub", ["--root", os.path.join(place, "top")]), ("top", [])):
+            os.chdir(os.path.join(place, where))
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    got.append(main(argv))
+            except SystemExit as e:
+                got.append(f"left by exit: {str(e)[:40]}")
+    finally:
+        os.chdir(was)
+        shutil.rmtree(place, ignore_errors=True)
+    arms += 1
+    if got != [2, 2, 0, 0]:
+        fails.append(f"--root: in a folder, outside a work tree, with --root, at the top: rc {got}, want [2, 2, 0, 0]")
     if fails:
         print("check_prose_lean --self-test: FAIL")
         print("\n".join("  " + x for x in fails))

@@ -1434,6 +1434,53 @@ note "ARM 28b the same push with the real gates (control)              expect 0"
 run_push 0 green-28b-real origin b28
 git -C "$W" checkout -q main
 
+# ── ARM 29 ── ONE CALL OF GIT FAILS, AND THE HOOK TOOK THE SILENCE FOR AN ANSWER (math-gemini and gemini, 2026-12-24). The hook is run by hand
+#   here, with a git before it on PATH that ends with 128 and says nothing at the calls named by a pattern: `git push` puts its own git first.
+mkdir -p "$SBX/shim"
+cat > "$SBX/shim/git" <<EOF
+#!/bin/sh
+case "\$*" in \$FAULT) n=\$(cat "\$FAULT_N"); n=\$((n + 1)); echo "\$n" > "\$FAULT_N"; if [ "\$NTH" = all ] || [ "\$n" = "\$NTH" ]; then exit 128; fi ;; esac
+exec "$(command -v git)" "\$@"
+EOF
+chmod +x "$SBX/shim/git"
+hook_with_fault() { # <expected-exit> <label> <ref line> <the calls that fail, a pattern> <which of them: a number, or all> [<worktree>]
+  echo 0 > "$SBX/fault.n"; printf '%s\n' "$3" > "$SBX/ref-line.txt"
+  ( cd "${6:-$W}" && FAULT=$4 NTH=$5 FAULT_N="$SBX/fault.n" PATH="$SBX/shim:$PATH" sh .githooks/pre-push origin "$REMOTE" < "$SBX/ref-line.txt" ) > "$OUT" 2>&1; rc=$?
+  if [ "$rc" -eq "$1" ]; then printf '  ok   %-22s exit=%s (expected %s), %s call(s) met the pattern\n' "$2" "$rc" "$1" "$(cat "$SBX/fault.n")"
+  else bad "$2: exit=$rc expected=$1"; sed 's/^/         | /' "$OUT"; fi
+}
+NONE29=0000000000000000000000000000000000000000
+PUB29=$(git -C "$W" rev-parse refs/remotes/origin/main)
+git -C "$W" tag -a -m "see $PRIVATE_PATH" bad29 "$PUB29"; git -C "$W" tag -a -m "a clean message" ok29 "$PUB29"
+BAD29="refs/tags/bad29 $(git -C "$W" rev-parse refs/tags/bad29) refs/tags/bad29 $NONE29"
+note "ARM 29  git cannot say what kind of object a dirty tag is        expect 1 each time"
+hook_with_fault 0 green-29-clean-tag "refs/tags/ok29 $(git -C "$W" rev-parse refs/tags/ok29) refs/tags/ok29 $NONE29" "no such call" all
+hook_with_fault 1 red-29-no-fault "$BAD29" "no such call" all
+for n in 1 2 all; do
+  hook_with_fault 1 "red-29-kind-$n" "$BAD29" "cat-file -t *" "$n"
+  [ "$(cat "$SBX/fault.n")" -ge 1 ] || bad "red-29-kind-$n: the hook made no such call, so the arm tests nothing"
+done
+note "ARM 29b git cannot say which branch of origin this clone holds     expect 1"
+git -C "$W" checkout -q main; git -C "$W" reset -q --hard "$PUB29"
+commit_file purge29.txt "nothing wrong with this line" "clean: taken back at origin"
+PURGED29=$(git -C "$W" rev-parse HEAD)
+git -C "$W" push -q --no-verify origin main; git -C "$W" fetch -q origin; git -C "$REMOTE" update-ref refs/heads/main "$PUB29"; mm_nohead
+BACK29="refs/heads/main $PURGED29 refs/heads/main $PUB29"
+hook_with_fault 1 red-29b-no-fault "$BACK29" "no such call" all
+expect_out red-29b-no-fault "is not what this clone last fetched"
+hook_with_fault 1 red-29b-by-name "$BACK29" "rev-parse --verify --quiet refs/remotes/origin/main" all
+hook_with_fault 1 red-29b-by-list "$BACK29" "for-each-ref --format=%(refname) refs/remotes/origin/main*" all
+expect_out red-29b-by-list "could not be looked up here"
+git -C "$W" reset -q --hard "$PUB29"; git -C "$W" fetch -q origin
+note "ARM 29c a clone that holds neither main nor master of origin       expect 0"
+git clone -q --single-branch -b b28 "$REMOTE" "$SBX/one"
+git -C "$SBX/one" symbolic-ref --delete refs/remotes/origin/HEAD 2>/dev/null
+cp -R "$W/.githooks" "$W/scripts" "$SBX/one/"
+[ -z "$(git -C "$SBX/one" for-each-ref refs/remotes/origin/main refs/remotes/origin/master)" ] || bad "ARM 29c fixture: the clone holds main or master"
+OLD29=$(git -C "$SBX/one" rev-parse HEAD)
+git -C "$SBX/one" -c user.name=t -c user.email=t@example.invalid -c commit.gpgsign=false commit -q --no-verify --allow-empty -m "clean: one more"
+hook_with_fault 0 green-29c-one-branch "refs/heads/b28 $(git -C "$SBX/one" rev-parse HEAD) refs/heads/b28 $OLD29" "no such call" all "$SBX/one"
+
 # ── ARM 27 ── saltbench #541: WHEN THE GATE'S OWN SELF-TEST FAILS, THIS PROOF SAYS WHY. It threw the output away and printed one fixed line, so
 #   a self-test started outside a repository, one that crashed and one with a real finding all read the same. Stand-in gates: one names a
 #   reason and prints a private path (27), one crashes (27b), one passes only from inside this repository (27c), one says nothing
