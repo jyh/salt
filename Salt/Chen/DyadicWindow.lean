@@ -87,12 +87,12 @@ theorem xm_real_bounds {x X M : ℕ} (hlo : x / 2 + 1 < X * M) (hhi : X * M ≤ 
 
 /-- **`xm_log_bounds_of_le`.** `log x − 1 ≤ log(X·M) ≤ log x + 3` from the raw Nat window
 (`x ≥ 2`). The `−1`/`+3` come from `log 2 ≤ 1` and `log 4 ≤ 3`. -/
-theorem xm_log_bounds_of_le {x X M : ℕ} (hx : 2 ≤ x)
+theorem xm_log_bounds_of_le {x X M : ℕ}
     (hlo : x / 2 + 1 ≤ X * M) (hhi : X * M ≤ 4 * x) :
     Real.log x - 1 ≤ Real.log ((X : ℝ) * (M : ℝ))
       ∧ Real.log ((X : ℝ) * (M : ℝ)) ≤ Real.log x + 3 := by
   obtain ⟨hXMposR, hhalf, hhiR⟩ := xm_real_bounds_of_le hlo hhi
-  have hxpos : (0 : ℝ) < (x : ℝ) := by linarith [show (2 : ℝ) ≤ (x : ℝ) by exact_mod_cast hx]
+  have hxpos : (0 : ℝ) < (x : ℝ) := by linarith
   constructor
   · have hlog : Real.log ((x : ℝ) / 2) ≤ Real.log ((X : ℝ) * (M : ℝ)) :=
       Real.log_le_log (by linarith) hhalf.le
@@ -113,7 +113,7 @@ theorem xm_log_bounds {x X M : ℕ} (hx : 2 ≤ x)
     (hlo : x / 2 + 1 < X * M) (hhi : X * M ≤ 4 * x) :
     Real.log x - 1 ≤ Real.log ((X : ℝ) * (M : ℝ))
       ∧ Real.log ((X : ℝ) * (M : ℝ)) ≤ Real.log x + 3 :=
-  xm_log_bounds_of_le hx hlo.le hhi
+  xm_log_bounds_of_le hlo.le hhi
 
 /-! ## The `D0`-window cores (O13-e rows 285 and 287)
 
@@ -278,7 +278,7 @@ theorem d0_window_core_band {x N M X : ℕ}
   set L := Real.log ((X : ℝ) * (M : ℝ)) with hLdef
   -- ③ `t − 1 ≤ L ≤ t + 3`.
   obtain ⟨hL_lo, hL_up⟩ : Real.log x - 1 ≤ L ∧ L ≤ Real.log x + 3 :=
-    xm_log_bounds_of_le hx2 hXMlo hXM4x
+    xm_log_bounds_of_le hXMlo hXM4x
   -- ④ the block-floor log: `W := (1/3)·t − 7 ≤ log N`  (the band floor).
   set W : ℝ := 1 / 3 * Real.log x - 7 with hWdef
   have hWlogN : W ≤ Real.log N := by
@@ -347,7 +347,7 @@ theorem d0_window_core_lo {x N M X : ℕ}
   set L := Real.log ((X : ℝ) * (M : ℝ)) with hLdef
   -- ③ `t − 1 ≤ L ≤ t + 3`.
   obtain ⟨hL_lo, hL_up⟩ : Real.log x - 1 ≤ L ∧ L ≤ Real.log x + 3 :=
-    xm_log_bounds_of_le hx2 hXMlo hXM4x
+    xm_log_bounds_of_le hXMlo hXM4x
   -- ④ the block-floor log: `W := (7/16)·t − 7 ≤ log N`  (the WEAKENED strip floor).
   set W : ℝ := 7 / 16 * Real.log x - 7 with hWdef
   have hWlogN : W ≤ Real.log N := by

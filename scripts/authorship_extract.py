@@ -24,7 +24,7 @@ reserved to the Captain at freeze. Aggregates printed here are labeled
 CANDIDATES. Marker counts are a LOWER BOUND on script-emitted lines — markers
 are voluntary; absence of a marker proves nothing.
 
-Usage: python3 authorship_extract.py <repo_root> [<repo_root> ...]
+Usage: python3 scripts/authorship_extract.py <repo_root> [<repo_root> ...]
 Read-only: runs `git rev-parse HEAD` and `git ls-files` (queries only), reads
 files. Touches no git state.
 """

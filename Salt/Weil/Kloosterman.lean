@@ -131,10 +131,6 @@ section GaloisFieldPlumbing
 
 variable (p : ℕ) [Fact p.Prime] (n : ℕ)
 
-/-- The Galois field `𝔽_{p^n} = GaloisField p n` has exactly `p ^ n` elements. -/
-theorem galoisField_card (h : n ≠ 0) : Nat.card (GaloisField p n) = p ^ n :=
-  GaloisField.card p n h
-
 /-- **Frobenius fixed field.** Every element of `𝔽_{p^n}` is fixed by the `n`-th iterate of
 Frobenius: `x ^ (p ^ n) = x`. -/
 theorem galoisField_pow_card (h : n ≠ 0) (x : GaloisField p n) : x ^ p ^ n = x := by

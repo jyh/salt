@@ -10,6 +10,7 @@ Salt/Chen/SuperProfile.lean).  No floats in the certificate; requires only `frac
 Verifies:  int Ebar <= 43/75,  int_3^inf Obar <= 11/125,  and all 200 hSE + 220 hSO panel
 domination inequalities (rational quadratics >= 0), plus the power-tail K/x^3 seam/self-domination.
 
+Requires: mpmath (e.g. in a venv: `pip install mpmath`).
 Run:  python3 scripts/ss2_profile.py
 """
 

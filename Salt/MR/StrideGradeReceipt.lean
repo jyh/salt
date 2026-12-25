@@ -12,17 +12,17 @@ F4b-N11b one-liner at the graded names — and its conclusion IS `GradedAffHeadA
 (`StridePrize.lean:166`): the binder F5-C (`log_chowla_aff_composed_of_headG`) composes at.  Then
 `logChowlaAffSupplyW_holds` is F5-S at that discharge — the stride supply at `a ≥ 2` that
 `AffineFork.lean:96` records as held by nobody — and `zRough_oddOmega_infinite_primorial` is the
-prize, UNCONDITIONAL once the 27 land (statement-only at this freeze): for every `z` with
+prize (statement-only at the freeze, in this file since, on its range binders): for every `z` with
 `primorial z ≤ 548` (`z ≤ 10`; `primorial 8 = primorial 9 = primorial 10 = 210` — the gate is on the
 primorial, never on `z`) and every admissible class
 `r < primorial z` with `gcd(r(r+2), primorial z) = 1`, infinitely many `n` with `n(n+2)` `z`-rough
 and `Ω(n(n+2))` odd — Tao Thm 2.3's consequence at one class, NOT almost-primality.
 
 HONEST LABEL.  Three one-line applications and one numeral (`log(2·primorial z) ≤ 7` from
-`primorial z ≤ 548`, since `1096 ≤ e^7 = 1096.63`).  The prize when it lands is `z`-rough + odd
+`primorial z ≤ 548`, since `1096 ≤ e^7 = 1096.63`).  The prize is `z`-rough + odd
 `Ω` at `z ≤ 10`; nothing on the apex; `z ≥ 11` rides on the unproved crown.  Two of the three
 one-liners are LANDED AT THE FREEZE as the kernel's own check that the substituted shapes meet
-(`unfold GradedAffHeadAt; exact …`); the prize is statement-only.  Nothing here bears on twin
+(`unfold GradedAffHeadAt; exact …`); the prize was statement-only then.  Nothing here bears on twin
 primes.
 -/
 import Salt.Entropy.Chowla.StrideShellG

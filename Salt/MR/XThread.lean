@@ -44,7 +44,7 @@ regime's own `hPHheadroom` (`8·(4^⌊ε²H₊⌋)²·ω ≤ x`) read against th
 margin is precisely the `2·log(4^⌊ε²H₊⌋)` the majorant field spends.
 
 ⟦THE ONE GENUINE ESTIMATE⟧ §2's `s15Arm_log_le`: the compose's own arm satisfies
-`log (s15Arm δ₀ ρ H₊ ω) ≤ log ω + H₊/10^6` on the gate.  The arm's binding summand is
+`log (s15Arm δ₀ ρ H₊ ω) ≤ log ω + H₊/10^20` on the gate.  The arm's binding summand is
 `gArmDoorRho`'s `exp(exp(7000·loglog H + 500·log(1/ρ) + 6600))`, i.e. `(log H)^{7000}·ρ^{-500}
 ·e^{6600}` — the arithmetic heart is `7000·λ + C ≤ e^λ` at `λ = loglog H ≥ 50`, where
 `e^{50} ≥ 3.6·10^{21}` against `7000·50 + 2.1·10^5 ≈ 5.6·10^5`: **fifteen orders of margin**.
@@ -508,9 +508,9 @@ theorem s15Arm_log_le_scaled_g14 {c δ₀ Kc : ℝ} (hc1 : 1 ≤ c) (hcb : c ≤
 ⟦THE ARITHMETIC HEART⟧ the binding summand is `gArmDoorRho`'s
 `16·ω·(log H₊)^{12}·exp(exp(7000·loglog H₊ + 500·log(1/ρ) + 6600))`, whose log is
 `log(16ω) + 12·loglog H₊ + (log H₊)^{7000}·ρ^{-500}·e^{6600}`.  With `λ := loglog H₊ ≥ 50` and
-`log(1/ρ) ≤ 403` the exponent obeys `7000·λ + 207600 ≤ e^{λ}/2 = (log H₊)/2`, i.e. the whole
-double exponential is at most `√H₊` — against a budget of `H₊/10^6`.  The margin at the floor is
-`e^{50}/2 = 2.6·10^{21}` against `5.6·10^5`: **fifteen orders**. -/
+`log(1/ρ) ≤ 417` the exponent obeys `7000·λ + 215100 ≤ e^{λ}/2 = (log H₊)/2`, i.e. the whole
+double exponential is at most `√H₊` — against a budget of `H₊/10^20`.  The margin at the floor is
+`e^{50}/2 = 2.6·10^{21}` against `5.7·10^5`: **fifteen orders**. -/
 theorem s15Arm_log_le_scaled {c δ₀ Kc : ℝ} (hc1 : 1 ≤ c) (hcb : c ≤ 1201216)
     (hlogc : Real.log c ≤ 14) (hδ₀ : 0 < δ₀) (hδpin : 1 / (838400 * c) ≤ δ₀)
     (hKc : 0 < Kc) (hKcb : Kc ≤ 2 ^ 539) {Hhi ω : ℕ} (hHhi : 4000000 ≤ Hhi)
@@ -1094,8 +1094,8 @@ theorem xceil_arm_split_h {h : ℕ} (hh : 0 < h) (hh7 : Real.log (h : ℝ) ≤ 7
 
 **THIS IS THE ONLY HOP THAT MOVES `g`**: the compose substitutes
 `g' := fun H₊ ω => s15Arm δ₀ ρ H₊ ω + g H₊ ω`, so it is here that the caller's STRICT rider is
-spent and the builder-side rider re-established.  §2's `s15Arm_log_le` prices the arm at
-`log ω + H₊/10^6`; the gate's own width window supplies `log ω ≤ (31/ε)·H₊ − ε²·H₊`; and
+spent and the builder-side rider re-established.  §2's `s15Arm_log_le` prices the arm
+below `log ω + H₊/10^6`; the gate's own width window supplies `log ω ≤ (31/ε)·H₊ − ε²·H₊`; and
 `ε ≥ 1/500` makes the margin `ε²·H₊ ≥ 4·H₊/10^6` — enough for the arm, the sum split's `log 2`,
 and `3·H₊/10^6 ≥ 12` to spare.  Everything else is the landed body. -/
 theorem flat_conditional_uniform_win_xceil_kwide_khoist (Awin : ℝ)
@@ -1138,7 +1138,7 @@ theorem flat_conditional_uniform_win_xceil_kwide_khoist (Awin : ℝ)
   set δs : ℝ := s12DeltaSock δ₀ Kc with hδsdef
   set ρ : ℝ := doorRhoOfDelta δs with hρdef
   -- ⟦THE ONE GENUINE ESTIMATE, SPENT⟧ the substituted `g' = s15Arm δ₀ ρ + g` still obeys the
-  -- builder-side rider: §2 prices the arm at `log ω + H₊/10^6` and the caller's own `ε²·H₊`
+  -- builder-side rider: §2 prices the arm below `log ω + H₊/10^6` and the caller's own `ε²·H₊`
   -- margin (`≥ 4·H₊/10^6` at `ε ≥ 1/500`) pays for it AND for the sum split's `log 2`
   have hεR : (1 : ℝ) / 500 ≤ (ε : ℝ) := by
     simpa using (Rat.cast_le (K := ℝ)).mpr hεpin
@@ -1352,8 +1352,8 @@ a weakening in disguise: the flat builder ENLARGES its outer scale to `max x (g 
 caller asking for an astronomical `g` really does get an astronomical `x`, and no theorem can
 export a ceiling without constraining it.  The trade is strictly favourable — `v4` asked for a
 property of the regime it PRODUCES (which its consumer cannot check), `v5` asks for a property
-of the function its consumer SUPPLIES.  The budget `(31/ε)·H₊ ≥ 15500·H₊` is enormous: the
-builder's own scale sits at `log x ≈ 1.386·ε²·H₊`, nine orders inside it.
+of the function its consumer SUPPLIES.  The budget `(31/ε)·H₊` is enormous: at `ε = 1/500`
+it is `15500·H₊`, and the builder's own `log x ≈ 2.773·ε²·H₊` sits nine orders inside it.
 
 ⟦THE SURVIVING LIST, EXACT AND COMPLETE⟧ **outer: NOTHING** (the caller supplies only `A₀`).
 Inner: three numeral riders on constants this theorem produces, plus the caller's own `g`-rider —

@@ -23,7 +23,7 @@ file bakes in (§2).
 Bank A landed the three pieces of the `L²` door supply and left the fuse open, because the
 import direction forbade closing it in either supplier's own file:
 
-* `parseval_insert_budget_door` (`M4ParsevalStone.lean:341`) — the insert budget at the
+* `parseval_insert_budget_door` (`M4ParsevalStone.lean:334`) — the insert budget at the
   door's gates, `|Ξ|`-FREE;
 * `sum_bigXi_norm_windowExpSum_sq_le_parseval` / `…_twelve` /
   `mrtUniformityXiL2_of_absWindowSqBound` / `l2_budget_line` (`M4Window` §5) — the
@@ -231,8 +231,8 @@ and the compose FAILS — the freeze's own fallback number arriving as a plumbin
 
 The three landed sites at which the socket's `δ₀` is `∀`-bound, and therefore free to be
 instantiated at `δ_sock` independently of anything the spine does:
-`M4SocketFused.m4_socket_discharged_fused` (`:113`), `M4CapWire` (`:566`),
-`RamErrWS.m4_socket_discharged_capwired_ws` (`:613`) — and their hoisted twins in
+`M4SocketFused.m4_socket_discharged_fused` (`:79`), `M4CapWire` (`:534`),
+`RamErrWS.m4_socket_discharged_capwired_ws` (`:581`) — and their hoisted twins in
 `S11Hoist.lean` (`:127`, `:192`).  In each, `δ₀` enters the statement only through
 `0 < δ₀`, through `doorRhoOfDelta δ₀` and through the ceiling conjunct
 `96(1+2π)²·strataResidual H²·(108/5·RSanDoorRho (doorRhoOfDelta δ₀) H) ≤ δ₀²`.  Nothing ties
@@ -709,33 +709,6 @@ theorem m4_doorL2_supply_gk (K : ℕ) :
   have hmono : 2 * Kc * Braw H ≤ 2 * Kc * Bceil :=
     mul_le_mul_of_nonneg_left (hceil H hlo hhi) (by linarith)
   linarith
-
-/-- **THE `L²` DOOR SUPPLY AT THE IMPROVED COUNT, AT THE LEVER** — `m4_doorL2_supply_500`
-(:201). -/
-theorem m4_doorL2_supply_500_gk (K : ℕ) :
-    ∃ (Cg KXi : ℝ), 1 ≤ Cg ∧ 0 < KXi ∧ ∃ H₀ : ℕ,
-      ∀ (R : ChowlaRegime), R.eps = 1 / 500 → H₀ ≤ R.Hlo →
-        ∀ (Braw : ℕ → ℝ) (Bceil δ : ℝ) (M k : ℕ),
-          M4DoorGates_gk K Cg R M k δ →
-          (∀ H : ℕ, 0 ≤ Braw H) →
-          M4SievedDoorSq_gk K R M Braw →
-          (∀ H : ℕ, R.Hlo ≤ H → H ≤ R.Hhi → Braw H ≤ Bceil) →
-            MRTUniformityXiL2 R (2 * KXi * Bceil + δ / 2 + 8 * 2 ^ k / (R.x : ℝ)) := by
-  obtain ⟨Cg, hCg, hsup⟩ := m4_doorL2_supply_gk K
-  obtain ⟨Klcm, hKlcm, _, hcount⟩ := bigXi_bounded_500
-  obtain ⟨H₀, hH₀⟩ := hsup (1 / 500) (by norm_num)
-  refine ⟨Cg, 32 * Klcm * ((2 : ℝ) ^ 35) ^ 2 / (((1 : ℚ) / 500 : ℚ) : ℝ) ^ 10, hCg,
-    ?_, H₀, ?_⟩
-  · have h500 : (0 : ℝ) < (((1 : ℚ) / 500 : ℚ) : ℝ) ^ 10 := by norm_num
-    positivity
-  intro R hReps hfloor Braw Bceil δ M k hgates hBraw0 hsock hceil
-  refine hH₀ R hReps hfloor Braw _ Bceil δ M k hgates hBraw0 hsock ?_ ?_ hceil
-  · intro H _ hlo _
-    have h2 : 2 ≤ H := le_trans (two_le_regime_Hlo R) hlo
-    have := hcount H h2
-    rwa [hReps]
-  · have h500 : (0 : ℝ) < (((1 : ℚ) / 500 : ℚ) : ℝ) ^ 10 := by norm_num
-    positivity
 
 set_option linter.unusedVariables false in
 /-- **THE HEAD'S DOOR-FACING DEMAND AT THE LEVER** — `M4DoorL2HeadDemand` (:427).  The head's

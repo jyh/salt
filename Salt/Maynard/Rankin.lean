@@ -51,8 +51,8 @@ lemma rankin_term_eq (L : ℕ) {q : ℕ} (hq : Squarefree q) :
   rw [totient_squarefree_cast hq, Finset.prod_div_distrib, Finset.prod_const]
 
 /-- **Rankin's bound.** `Σ_{q < Q, squarefree} L^{ω(q)}/φ(q) ≤ (C log Q)^L`
-for a fixed `L ∈ ℕ`, with `C = exp (max C₀ 0) ≥ 1` where `C₀` is the Mertens
-constant. `ω q = q.primeFactors.card`. -/
+for a fixed `L ∈ ℕ` and some `C ≥ 1` (the proof takes `C = exp (max C₀ 0)`, `C₀` the Mertens
+constant). `ω q = q.primeFactors.card`. -/
 theorem rankin_bound (L : ℕ) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ Q : ℕ, 2 ≤ Q →
       ∑ q ∈ (Finset.range Q).filter Squarefree,

@@ -32,7 +32,7 @@ compose only at the call site:
 
 Likewise `λ₊` is an upper bound on the regime the compose HANDS us; `U1floor` controls only
 `λ₋` from below.  So §4/§5's pages carry the window ceiling as a named hypothesis
-(`s13LamHi`) and derive everything else.
+(`hΛ : loglog H₊ ≤ Λ`, in `s13_g2_jfloor`/`s13_gate8`) and derive everything else.
 
 ⟦THE `g`-ARM⟧  `s13GArm M δ` packs the four `x`-floors the (A) group spends — all `H`-free
 except the one that reads `H₊`, all legal in the capstone's `∀ g` slot because `M` and `δ₀`
@@ -63,7 +63,7 @@ theorem s13Delta0_eq : s13Delta0 = 1 / (128000 * CcmExpr) := by
   ring
 
 /-- `0 < s13Delta0`: the collapsed form `1/(128000·C_cm)` (`s13Delta0_eq`) is positive because
-`C_cm` is (`CcmExpr_pos`, `positivity`). No consumer at `main`, in this file or outside it. -/
+`C_cm` is (`CcmExpr_pos`, `positivity`). Used in `VacuityWitnesses.lean` only. -/
 theorem s13Delta0_pos : 0 < s13Delta0 := by
   have hC := CcmExpr_pos
   rw [s13Delta0_eq]; positivity
@@ -90,7 +90,7 @@ theorem s13M_log : Nat.log 2 s13M + 1 = 66 := by
   omega
 
 /-- `1 ≤ s13M` (`s13M = 4.5·10¹⁹`), by `norm_num` on the numeral: the working modulus is at
-least one, the shape every `M`-floor asks. No consumer at `main`, in this file or outside it. -/
+least one, the shape every `M`-floor asks. Used in `VacuityWitnesses.lean` only. -/
 theorem s13M_pos : 1 ≤ s13M := by rw [s13M]; norm_num
 
 /-- **THE `b`-FLOOR CERTIFICATE AT THE `L²` THRESHOLD** (`s13_b_floor_cert`) —
@@ -1067,7 +1067,7 @@ claim), so this section mints the tightened twin rather than editing the landed 
   landed   `λ₋ ≤ 83.66`   ⟹  `λ₊ ≤ 4.48055·10⁸`  (`s13_loglogHhi_le`)
   tight    `λ₋ ≤ 81.184`  ⟹  `λ₊ ≤ 3.91431·10⁸`  (`s13_loglogHhi_le_tight`, below)
 
-and `g2_jfloor`/`gate8` read `Λ` LINEARLY (`48·Λ`, `12·Λ`), so both ease by exactly that
+and `s13_g2_jfloor`/`s13_gate8` read `Λ` LINEARLY (`48·Λ`, `12·Λ`), so both ease by that
 1.1447×, not by 5.5·10⁶×.  The tightening is still worth minting — it is the honest ceiling —
 but it buys 14%, not seven orders.  The 5.5·10⁶ figure is banked as unreproduced. -/
 
@@ -1362,12 +1362,6 @@ theorem s13_endpoint_of_arm_gk (K : ℕ) {δ : ℝ} {R : ChowlaRegime} {M : ℕ}
     linarith
   linarith
 
-/-- `s13GArm'_le` (:855) at the lever.  `s13GArm'` is `M`- and `G`-free, so only the right
-side moves. -/
-theorem s13GArm'_le_gk (K M : ℕ) (δ : ℝ) (Hhi ω : ℕ) :
-    s13GArm' δ Hhi ω ≤ s13GArm_gk K M δ Hhi ω := by
-  rw [s13GArm', s13GArm_gk]; omega
-
 /-- `s13_doorGates_of_arm'` (:861) at the lever. -/
 theorem s13_doorGates_of_arm'_gk (K : ℕ) {Cg δ : ℝ} {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M) (hδ : 0 < δ) (hMδ : 24 * Cg / δ ≤ (M : ℝ))
@@ -1496,7 +1490,7 @@ theorem s13_gate8_of_MSelect_gk (K : ℕ) {Cg δ₀ Λ : ℝ} {R : ChowlaRegime}
   have h := hS.gRows
   nlinarith [hΛ, h, hlog2]
 
-/-- `s13_g2_jfloor_of_MSelect` (:1516) at the lever. -/
+/-- `s13_g2_jfloor_of_MSelect` (:1510) at the lever. -/
 theorem s13_g2_jfloor_of_MSelect_gk (K : ℕ) {Cg δ₀ Λ : ℝ} {R : ChowlaRegime} {M : ℕ}
     (hM : 1 ≤ M) (hΛ : 1 ≤ Λ) (hS : MSelect_gk K Cg δ₀ Λ R M) :
     4 * Real.log 263 + 48 * Λ ≤ ((doorRowFloor M : ℕ) : ℝ) := by

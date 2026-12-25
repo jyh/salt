@@ -13,6 +13,7 @@ Sum of panel bounds < target.
 
 Cross-checked against mpmath quad.  Emits exact Fraction literals only (no floats in cert).
 
+Requires: mpmath (e.g. in a venv: `pip install mpmath`).
 Usage:  python3 scripts/cbar_cert.py N [--target-actual] > Salt/Chen/CbarCert.lean
   N               number of uniform panels on [1/8,1/3]
   --target-actual make cbar_lt assert `<= (exact panel sum)` instead of `< 363084/1000000`

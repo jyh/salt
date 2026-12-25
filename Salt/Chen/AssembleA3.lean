@@ -40,7 +40,7 @@ per-`x` since the carrier scale is `opZ x`) bounds BOTH branches (vanish: `0 ≤
 
 Only `[propext, Classical.choice, Quot.sound]`; no `native_decide`, no new axioms.
 
-## The still-un-built numeric cores (recorded for fin8c / a re-scope — see the report)
+## Numeric cores left here (target `hA3_bundle` proved since in `FinA3c`, `chen_headline`)
 
 The consumer also needs `hSum` (aggregate the per-box/per-piece prices into `Ccon·K·x/L^{11}`),
 `hCE` (the `blockConvErrW` crumb `≤ Ccon·K·x/L^{11}`) and `hdiag`'s tower crumb

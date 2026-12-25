@@ -12,7 +12,7 @@ import Salt.Fulcrum.Dichotomy
 
 ⛔ **Nothing in this file bears on twin primes.** Siegel–Walfisz (`siegelWalfisz_holds`,
 `Gate.lean:150`) is already an unconditional theorem of this corpus. What this file changes,
-once its wave lands, is the PROOF TERM's dependence on one ineffective input, and nothing else.
+now its wave has landed, is the PROOF TERM's dependence on one ineffective input, and nothing else.
 
 ## Status: PROVED 2026-09-24 (statements frozen at `f8e81b76`, token-identical)
 

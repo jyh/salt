@@ -1,5 +1,12 @@
 # Blueprint: bounded gaps between primes, conditional on level of distribution
 
+> **Note (2026-12-21):** This track is closed and merged on `main`:
+> `Salt.Maynard.bounded_gaps_from_eh_complete` (`Salt/Maynard/Complete.lean:1434`; type
+> `BoundedGapsFromEH`, i.e. `EH (1/2) → ∃ C, ∀ N, ...`, outer hypotheses: none),
+> `Salt.Maynard.bounded_gaps_from_level` (`Salt/Maynard/LevelConsume.lean:654`; type
+> `HasLevel (1 / 2) → ∃ C, ∀ N, ...`, outer hypotheses: none), and unconditionally
+> `Salt.SW.bounded_gaps_unconditional` (`Salt/SW/Gate.lean:376`; hypotheses: none).
+
 **Target** (`Salt/Maynard.lean`, to be created in M0):
 
 ```
@@ -8,11 +15,11 @@ BoundedGapsFromEH : EH (1/2) → ∃ C, ∀ N, ∃ p q, N < p ∧ N < q ∧ p �
 ```
 
 where `EH θ` states the primes have level of distribution θ (a
-Bombieri–Vinogradov-shaped hypothesis; BV itself, unformalized anywhere,
-would instantiate θ = 1/2). Maynard's theorem (arXiv 1311.4600), in
+Bombieri–Vinogradov-shaped hypothesis; BV itself, unformalized when this was written (2026-07) and since landed here as
+`HasLevel (1/2)`, gives θ = 1/2 up to a power of log x). Maynard's theorem (arXiv 1311.4600), in
 load-bearing conditional form. **No load-bearing formalization exists in
-any assistant** (recon 2026-07: the one sorry-free scaffold runs against a
-mock hypothesis interface with no real π(x;q,a) content). Second rung of
+any assistant** (recon 2026-07: the one sorry-free scaffold ran against a
+mock hypothesis interface with no real π(x;q,a) content; no longer so, see row 10 of `docs/priority-survey-2026-08-11.md`). Second rung of
 the ladder; the machinery (multidimensional Selberg sieve) is shared by
 every later rung toward TPC.
 

@@ -7,16 +7,25 @@ This document is the plan for a proof written for a mathematician to read and le
 is its check; the explanation is the artifact. It is written prose-first. Lean names appear only in
 §5, and no Lean is written until a non-author reader has worked through this plan (O83 item 3).
 
+> **Note (2026-12-21):** This plan has been executed and merged on `main`:
+> `Salt.ThreePrimes.three_primes` (`Salt/ThreePrimes/Assembly.lean:800`; hypotheses: none;
+> 3 standard axioms) and the rest of `Salt/ThreePrimes/` have landed.
+
 **Scope.** "Sufficiently large", with N₀ **ineffective**: the major arcs rest on the Siegel–Walfisz
 theorem, whose constant comes from Siegel's theorem and cannot be computed. Nothing here touches
 Helfgott's N₀ = 10²⁷ or the full ternary Goldbach conjecture; that is a different, much larger
 project (explicit estimates at every step) and is out of scope.
 
-**What already exists, and what this plan may claim.** Context, as of 2026-10-16 and only as far as
-our survey reaches: Prove2Me's `ThreePrimes` proves the theorem conditional on Siegel–Walfisz;
-`kimihiro64/bombieri-vinogradov` proves a Siegel–Walfisz theorem; we found no public development that
-joins the two. `gersh/ternary-goldbach-lean` proves the stronger statement for every odd n ≥ 7 under a
-stated trust boundary of 93 named computational and source atoms. **We make no priority claim.** What
+**What already exists, and what this plan may claim.** Context, as of 2026-12-23 and only as far as
+our searches reach: at least two public proofs of the theorem with no hypothesis are older than ours,
+and our survey of 2026-10-16 missed both. `plby/lean-proofs` has one (`VinogradovsTheorem.lean`, pushed
+on 2026-08-21), with three distinct primes; Prove2Me has another, `Davenport.three_primes`, dated
+2026-09-03 and marked there as proved (the proof file needs an account), which applies that site's
+conditional `ThreePrimes` to a proof there of Siegel–Walfisz. `google-deepmind/formal-papers` (first commit 2026-12-04) has one too, by its
+own account. Another public repository has, by its own account, a proof of the full ternary statement,
+every odd n > 5 with no hypothesis, completed in November 2026; we have not examined it. As of 2026-10-16, `gersh/ternary-goldbach-lean` proved the stronger statement for every odd
+n ≥ 7 under a stated trust boundary of 93 named computational and source atoms. Of the ones named here we
+read the statements, and we built none. **We make no priority claim.** What
 this plan says, and what its theorem checks, is a fact about this repository: the theorem of §5 takes
 no hypothesis, and Siegel–Walfisz enters it as a theorem proved here (`Salt.SW.siegelWalfisz_holds`).
 The deliverable is a proof written for human readers.
@@ -309,6 +318,9 @@ consumed lemma's axioms are only `propext`, `Classical.choice` and `Quot.sound`.
 | L11–L13 𝔖(N) | `singularSeries`, `singularSeriesLocalFactor` (`Math/Problems/TernaryGoldbach/Core/Lemmas.lean:108`, `:118`); Euler product `tprod_singularSeriesRamanujanTerm_prime_pow_eq_two_singularSeries` (`Core.lean:985`) | as above | **read the proofs**; port if they reach our 𝔖 without the project's atoms |
 | L8 major arc | `MathExtras/NumberTheory/Vinogradov/MajorArcAP.lean`, `HelfgottMajorArc.lean` | the tree: role lines 0.75 | **write fresh**: it is Helfgott's explicit, smoothed variant, and `HelfgottMajorArc.lean` declares axioms |
 | L10 singular integral | to be read | — | decided at the read |
+
+> **Note (2026-12-21):** L10 (`singular integral`) was written fresh in
+> `Salt/ThreePrimes/SingularIntegral.lean`.
 
 **The work, by size.** Major arcs L5 + L8: the largest. Singular series L11–L13: moderate and
 self-contained, the most pleasant to explain. Minor-arc specialisation L19: small, but it fixes B.

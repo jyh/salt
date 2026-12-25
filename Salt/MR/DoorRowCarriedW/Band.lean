@@ -146,7 +146,7 @@ theorem w474Band_grade {X : ℝ} {Q : ℕ} (hL0 : 0 < Real.log X)
 /-- `2 ^ k` behind a regular def of the towers' own height. Stated through it, the bridges
 `w474M = w474Band_pow (2^115)` and `w474Xd = w474Band_pow (2^(2^150))` are `rfl` without the
 kernel ever reducing a tower (a bare `w474M = 2 ^ 2 ^ 115` sends it into `Nat.pow`). -/
-def w474Band_pow (k : ℕ) : ℕ := 2 ^ k
+abbrev w474Band_pow (k : ℕ) : ℕ := w474_pow k
 
 theorem w474Band_M_eq : w474M = w474Band_pow (2 ^ 115) := rfl
 
@@ -157,7 +157,7 @@ theorem w474Band_Xd_eq : w474Xd = w474Band_pow (2 ^ (2 ^ 150)) := rfl
 theorem w474Band_c14_gen (k n : ℕ) (hkn : 52 + 3 * k ≤ n) :
     calQK (Adoor (w474Band_pow k)) (3072 * w474Band_pow k) (w474Band_pow k) 2
       ≤ w474Band_pow (2 ^ n) := by
-  unfold w474Band_pow
+  unfold w474Band_pow w474_pow
   rw [s13_calQK_door_two]
   apply Nat.pow_le_pow_right (by norm_num)
   have hA : Adoor (2 ^ k) ≤ 2 ^ (36 + k) := by

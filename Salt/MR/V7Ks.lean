@@ -56,7 +56,7 @@ promises exactly what `v7`'s did.  `capfloor_floor4_of_sharp` (V7A:202) is the r
 windowed leaf subsumes the landed one: nothing downstream weakens.
 
 **PURELY ADDITIVE.**  `logChowla2_ineffective_v7`, `logChowla2_ineffective_v6`, `…_v6_csarm`,
-`…_v6_T0arm` and every hop copied from are byte-untouched and remain citable.  A2's name is
+`…_v6_T0arm` and every hop copied from are byte-untouched.  A2's name is
 unchanged: the limit is still `ineffective` — the `K_vt` cushion is the Siegel-genre core
 and this file does not touch it.
 -/
@@ -405,8 +405,8 @@ that follows: `A` indexes the `K_vt` cushion through `KlevF A` and `flatDoorM A`
 relocation touches the cushion's INDEXING even though the cushion's statement is byte-untouched
 — the same situation V7-C created when it put `T₀` into this same `max`.
 
-`logChowla2_ineffective_v7`, `…_v6`, `…_v6_csarm` and `…_v6_T0arm` are byte-untouched and remain
-citable. -/
+`logChowla2_ineffective_v7`, `…_v6`, `…_v6_csarm` and `…_v6_T0arm` are
+byte-untouched. -/
 theorem logChowla2_ineffective_v7_ksarm (A₀ : ℝ) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ) (Kvt : ℕ → ℕ → ℝ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧

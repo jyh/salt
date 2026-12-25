@@ -15,7 +15,7 @@ survivor at the geo grade `Cgeo·Kc·goldCut N (k+1)/(log N)^{12}` (via `gold_ba
 `M := pieceM k'`) fails the engine's `herr_lev` row, so it is priced by the **min-side trivial
 tail**
 instead — Final.lean's machinery (`gold_box_disc_trivial_min`, carrier-generic via
-`apDiscBilinCutoff_symm`, so the min-side leg is free) at the BAND carriers
+`Salt.Chen.apDiscBilinCutoff_transpose`, so the min-side leg is free) at the BAND carriers
 `goldLowSub`/`goldSymSub`.
 
 This file lands (node 3+4):
@@ -277,7 +277,6 @@ section Handoff
 #check @Salt.Goldbach.gold_band_hlow_tail
 #check @Salt.Goldbach.gold_band_hsym_tail
 -- the landed suppliers this composes (min-side symmetry / trivial tail / geo absorb / crumb)
-#check @Salt.Goldbach.apDiscBilinCutoff_symm
 #check @Salt.Goldbach.gold_box_disc_trivial_min
 #check @Salt.Goldbach.gold_box_tail_min
 #check @Salt.Goldbach.min_le_sqrt_mul
