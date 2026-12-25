@@ -1,7 +1,7 @@
 # THE FULCRUM-SHAPE CENSUS — by machine (O13 item 3, first cut)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/fulcrum_census.py` · staleness gate: `python3 scripts/fulcrum_census.py --check` · self-test: `python3 scripts/fulcrum_census.py --self-test`.
-> Base: last commit touching `Salt/` = `49355f2d` · source digest `ac966793e39b8ef5` (item 1's digest: sha256 over every `Salt/**/*.lean`, sorted by path). Built on `scripts/results_catalogue.py` + `scripts/methods_catalogue.py` (imported).
+> Base: last commit touching `Salt/` = `74a582c8` · source digest `a17555b28644dc26` (item 1's digest: sha256 over every `Salt/**/*.lean`, sorted by path). Built on `scripts/results_catalogue.py` + `scripts/methods_catalogue.py` (imported).
 
 ⚠️ **Nothing here bears on twin primes until it does.** This is a CENSUS of candidates for the fulcrum sweep (QUEUE item 15 lane (a)); the seat prices each by class (A–D) before any Lean. A shape is not a result.
 
@@ -22,11 +22,11 @@
 
 | declarations indexed | corpus Prop-valued names | consumer declarations scanned | audited results | FULCRUM-SHAPED | HALF-SHAPED SOCKETS | HALF-SHAPED FRAMES | neither | disjunction/case-split sites |
 |---|---|---|---|---|---|---|---|---|
-| 25149 | 703 | 24435 | 9309 | 13 | 283 | 40 | 367 | 84 |
+| 25164 | 703 | 24450 | 9309 | 13 | 283 | 39 | 368 | 84 |
 
 Per-polarity totals over the 703 Props: with F-consumers 551 · with ¬F-consumers 21 · with F-producers (any kind) 569 · with ¬F-producers (any kind) 82.
 
-`neither` holds 164 GUARDED and 14 AT-SOME-PARAMETER Props with an F-consumer and no ¬F-consumer. Every theorem that gives one of them asks for more, or shows it at chosen arguments or at a parameter that the theorem picks, so they are not proved as stated; HALF-SHAPED asks for status OPEN, and no table on this page lists them.
+`neither` holds 165 GUARDED and 14 AT-SOME-PARAMETER Props with an F-consumer and no ¬F-consumer. Every theorem that gives one of them asks for more, or shows it at chosen arguments or at a parameter that the theorem picks, so they are not proved as stated; HALF-SHAPED asks for status OPEN, and no table on this page lists them.
 
 ## FULCRUM-SHAPED (13) — both polarities consumed
 
@@ -93,11 +93,11 @@ Counts: F-cons = F-consumers (direct/engine) · ¬F-cons = ¬F-consumers (direct
 | 39 | `Salt.MR.PocketSocket` | Salt/MR/CapFreeArm.lean:195 | OPEN | 8 (8/0) | 8 | `Salt.MR.pocketSocket_witness` (Salt/MR/StandaloneWitnessesB37.lean:419) | 2 | 0 | 0 | `Salt.MR.cofactor_Rbd34_local_nocap` (Salt/MR/CapFreeArm.lean:281), `Salt.MR.hUG34_fully_priced_nocap` (Salt/MR/CapFreeArm.lean:517), `Salt.MR.hUG34_supplied_nocap` (Salt/MR/CapFreeArm.lean:413) +5 |
 | 40 | `EH` | Salt/Maynard.lean:117 | OPEN | 7 (7/0) | 0 | `Salt.MR.EH_zero` (Salt/MR/JointWitnesses.lean:76) | 2 | 0 | 0 | `EH_antitone` (Salt/Maynard.lean:124), `EH_hasLevel` (Salt/Maynard/Level.lean:35), `Salt.Maynard.S2m_ge_compatMain_eh` (Salt/Maynard/S2CompatEHFinal.lean:295) +4 |
 
-## HALF-SHAPED FRAMES (40) — status FRAME (item 2's parameter-frame rule), no ¬F-consumer
+## HALF-SHAPED FRAMES (39) — status FRAME (item 2's parameter-frame rule), no ¬F-consumer
 
 A FRAME is a bundle of order relations over its own parameters; ¬P is 'the parameters are out of range', never a fulcrum horn, so these are listed and not ranked. Name (F-consumers):
 
-`Salt.MR.DoorBaseFrame` (100), `Salt.MR.DoorArithFrameRho_L` (94), `Salt.MR.DoorArithFrameRho` (91), `Salt.MR.DoorArithFrame` (45), `Salt.MR.DoorBandBase_L_gk` (41), `Salt.MR.DoorBandBase_gk` (32), `Salt.MR.DoorBandBase` (26), `Salt.MR.GRowsZeroGate'''_gk` (26), `Salt.MR.GRowsZeroGate'''` (20), `Salt.Entropy.Chowla.XCeilRider` (19), `Salt.MR.DoorBandBase_L` (10), `Salt.MR.S16BaseScaleCap_gk` (9), `Salt.MR.CellGates` (7), `Salt.MR.MRTBands` (6), `Salt.MR.S15Sel` (6), `Salt.MR.S15Sel_gk` (6), `Salt.MR.S16BaseScaleCap96_gk` (5), `Salt.MR.GRowsZeroGate''` (4), `Salt.MR.GRowsZeroGate''_L` (4), `Salt.MR.GRowsZeroGate''_L_gk` (4), `Salt.MR.GRowsZeroGate''_gk` (4), `Salt.MR.XCeilRiderAt` (4), `Salt.TwinBar.CorrWindow` (3), `Salt.MR.GRowsZeroGate'_L_gk` (2), `Salt.MR.GRowsZeroGate'_gk` (2), `Salt.MR.GRowsZeroGate_L_gk` (2), `Salt.MR.GRowsZeroGate_gk` (2), `Salt.MR.S13BandGate` (2), `Salt.MR.S13BandGate_gk` (2), `Salt.MR.GRowsZeroGate` (1), `Salt.MR.GRowsZeroGate'` (1), `Salt.MR.GRowsZeroGate'_L` (1), `Salt.MR.GRowsZeroGate_L` (1), `Salt.MR.Lemma4Datum` (1), `Salt.MR.MRTPropA3Ambient` (1), `Salt.MR.S13BandGate'` (1), `Salt.MR.S13BandGate'_gk` (1), `Salt.MR.S16BaseScaleCapL_gk` (1), `Salt.MR.XCeilGateAt` (1), `Salt.TwinBar.CorrWindowStrong` (1)
+`Salt.MR.DoorBaseFrame` (100), `Salt.MR.DoorArithFrameRho_L` (94), `Salt.MR.DoorArithFrameRho` (91), `Salt.MR.DoorArithFrame` (45), `Salt.MR.DoorBandBase_L_gk` (41), `Salt.MR.DoorBandBase_gk` (32), `Salt.MR.DoorBandBase` (26), `Salt.MR.GRowsZeroGate'''_gk` (26), `Salt.MR.GRowsZeroGate'''` (20), `Salt.MR.DoorBandBase_L` (10), `Salt.MR.S16BaseScaleCap_gk` (9), `Salt.MR.CellGates` (7), `Salt.MR.MRTBands` (6), `Salt.MR.S15Sel` (6), `Salt.MR.S15Sel_gk` (6), `Salt.MR.S16BaseScaleCap96_gk` (5), `Salt.MR.GRowsZeroGate''` (4), `Salt.MR.GRowsZeroGate''_L` (4), `Salt.MR.GRowsZeroGate''_L_gk` (4), `Salt.MR.GRowsZeroGate''_gk` (4), `Salt.MR.XCeilRiderAt` (4), `Salt.TwinBar.CorrWindow` (3), `Salt.MR.GRowsZeroGate'_L_gk` (2), `Salt.MR.GRowsZeroGate'_gk` (2), `Salt.MR.GRowsZeroGate_L_gk` (2), `Salt.MR.GRowsZeroGate_gk` (2), `Salt.MR.S13BandGate` (2), `Salt.MR.S13BandGate_gk` (2), `Salt.MR.GRowsZeroGate` (1), `Salt.MR.GRowsZeroGate'` (1), `Salt.MR.GRowsZeroGate'_L` (1), `Salt.MR.GRowsZeroGate_L` (1), `Salt.MR.Lemma4Datum` (1), `Salt.MR.MRTPropA3Ambient` (1), `Salt.MR.S13BandGate'` (1), `Salt.MR.S13BandGate'_gk` (1), `Salt.MR.S16BaseScaleCapL_gk` (1), `Salt.MR.XCeilGateAt` (1), `Salt.TwinBar.CorrWindowStrong` (1)
 
 ## ¬F-PRODUCED, NOT FULCRUM-SHAPED (77; first 77) — a ¬P is proved somewhere but nothing consumes it as a binder
 
