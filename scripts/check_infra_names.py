@@ -1006,7 +1006,7 @@ def _self_test_hidden_lines(failures, tmp) -> None:
               "\u0142.md": bad, "cr.md": "fine\r" + bad, "ff.md": "fine\f" + bad, "ls.md": "fine\u2028" + bad, "plus.md": "++ " + bad, "plusb.md": "++ b/x " + bad}
     attributes = "attr.md -diff\nbinary.md binary\ndriver.md diff=hide\nconv.md diff=conv\n"
     settings = [("diff.hide.command", "true"), ("diff.conv.textconv", "true"), ("diff.external", "true"), ("diff.dstPrefix", "x/"),
-                ("diff.noprefix", "true"), ("core.quotePath", "true")]      # they add up, and noprefix beats dstPrefix: so it comes after
+                ("diff.noprefix", "true"), ("core.quotePath", "true"), ("diff.relative", "true")]      # they add up, and noprefix beats dstPrefix: so it comes after
 
     def git(*args) -> str:
         return _fixture_git(repo, tmp / "no-hooks-hidden", *args)
@@ -1023,7 +1023,9 @@ def _self_test_hidden_lines(failures, tmp) -> None:
     for key, value in [("", "")] + settings:
         if key:
             git("config", key, value)
-        seen = {f for f, _, _ in scan(added_rows(base, tip, cwd=str(repo)))}
+        at = repo / "below" if key == "diff.relative" else repo           # git then shows the folder that it stands in, alone
+        at.mkdir(exist_ok=True)
+        seen = {f for f, _, _ in scan(added_rows(base, tip, cwd=str(at)))}
         if seen != set(shapes):
             failures.append(f"added_rows must charge each hidden line to its own file (after {key or 'no setting'}): "
                             f"missed {sorted(set(shapes) - seen)}, charged {sorted(seen - set(shapes))} for nothing")
@@ -1590,7 +1592,7 @@ def hist_verdict(per, path_per, base_set) -> tuple:
 
 
 # The words of every diff that a verdict reads: check_private_paths.py says beside its own ADDED_DIFF what each of them is for.
-ADDED_DIFF = ["-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/", "--unified=0", "--no-color"]
+ADDED_DIFF = ["-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/", "--unified=0", "--no-color", "--no-relative"]
 
 
 def added_rows(base: str, sha: str, cwd=None, keep=None) -> list:

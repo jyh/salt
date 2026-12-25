@@ -2208,7 +2208,7 @@ def _hidden_lines_arm(failures: list) -> None:
               "\u0142.md": bad, "cr.md": "fine\r" + bad, "ff.md": "fine\f" + bad, "ls.md": "fine\u2028" + bad, "plus.md": "++ " + bad, "plusb.md": "++ b/x " + bad}
     attributes = "attr.md -diff\nbinary.md binary\ndriver.md diff=hide\nconv.md diff=conv\n"
     settings = [("diff.hide.command", "true"), ("diff.conv.textconv", "true"), ("diff.external", "true"), ("diff.dstPrefix", "x/"),
-                ("diff.noprefix", "true"), ("core.quotePath", "true")]      # they add up, and noprefix beats dstPrefix: so it comes after
+                ("diff.noprefix", "true"), ("core.quotePath", "true"), ("diff.relative", "true")]      # they add up, and noprefix beats dstPrefix: so it comes after
     here = os.getcwd()
     with tempfile.TemporaryDirectory() as repo:
         def git(*a):
@@ -2231,6 +2231,8 @@ def _hidden_lines_arm(failures: list) -> None:
             for key, value in [("", "")] + settings:
                 if key:
                     git("config", key, value)
+                if key == "diff.relative":           # git then shows the folder that it stands in, alone
+                    os.mkdir("below"), os.chdir("below")
                 for arm, seen in (("--range", {f for f, _, _ in scan(added_lines(f"{base}..HEAD"))}), ("--history", {f for _, f, _, _ in history_findings()})):
                     if seen != set(shapes):
                         failures.append(f"{arm} must charge each hidden line to its own file (after {key or 'no setting'}): "
@@ -2604,9 +2606,10 @@ def empty_tree_sha() -> str:
 
 # EVERY DIFF THAT A VERDICT READS (gemini and math-gemini, 2026-12-24). git prints "Binary files differ" in place of the lines when an
 # attribute says so (a .gitattributes in the pushed tree itself, `*.md -diff`), when a NUL byte stands in the file, or under a driver;
-# diff.noprefix and diff.dstPrefix take the "b/" away from the name, and git quotes a name that holds a letter outside ASCII. --text and
-# the options beside it leave none of these to the repository or to the reader's own configuration.
-ADDED_DIFF = ["git", "-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/", "--unified=0", "--no-color"]
+# diff.noprefix and diff.dstPrefix take the "b/" away from the name, git quotes a name that holds a letter outside ASCII, and
+# diff.relative shows only the folder that git stands in. --text and the options beside it leave none of these to the repository or to
+# the reader's own configuration. (A name with a tab, a quotation mark or a backslash is still printed in git's quotes; its lines are read.)
+ADDED_DIFF = ["git", "-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/", "--unified=0", "--no-color", "--no-relative"]
 
 
 def _stream_added(argv: list[str]):
