@@ -1175,7 +1175,12 @@ def _self_test_write_merge(failures, tmp, contextlib, io) -> None:
     git("add", "-A")
     git("commit", "-q", "--no-verify", "-m", "c6")
     c6 = git("rev-parse", "HEAD")
-    for rng, want, what in ((f"{c4}..{c5}", 0, "a RE-ADD of a baselined line (one copy over one row) passes --range"),
+    (repo / "a.md").write_bytes(f"first {nm} line\nfirst {nm} line\0\n".encode("utf-8"))
+    git("add", "-A")
+    git("commit", "-q", "--no-verify", "-m", "c7")
+    c7 = git("rev-parse", "HEAD")
+    for rng, want, what in ((f"{c5}..{c7}", 1, "a COPY with a NUL behind it, beside the kept original, is NEW under --range too"),
+                            (f"{c4}..{c5}", 0, "a RE-ADD of a baselined line (one copy over one row) passes --range"),
                             (f"{c5}..{c6}", 1, "a COPY of a baselined line beside the kept original is NEW under --range"),
                             (f"{c4}..{c6}", 1, "...and so are two copies added over one row")):
         buf = io.StringIO()
@@ -1867,7 +1872,7 @@ def range_mode(rev_range: str, cwd=None, baseline=None) -> int:
         if k is not None:
             if (f[0], sha) not in copies:
                 at_hi = _git(["show", "--end-of-options", hi + ":" + f[0]], cwd)
-                copies[(f[0], sha)] = sum(1 for l in at_hi.splitlines() if line_sha(l) == sha)
+                copies[(f[0], sha)] = sum(1 for l in at_hi.replace("\0", "").splitlines() if line_sha(l) == sha)     # as the added lines were read
             if copies[(f[0], sha)] <= base[k]:
                 continue
         kept.append(f)
