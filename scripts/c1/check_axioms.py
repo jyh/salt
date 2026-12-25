@@ -12,7 +12,7 @@ import re
 import sys
 
 OK = {"propext", "Classical.choice", "Quot.sound"}
-REPORT = re.compile(r"'((?:«[^»\n]*»|[^\s\[\]])+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)")
+REPORT = re.compile(r"'((?:«[^»\n]*»|[^\s\[\]«])+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)")
 
 
 def judge(log: str, audit: str) -> tuple[list[str], int]:
