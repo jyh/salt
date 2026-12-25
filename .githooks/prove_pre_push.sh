@@ -247,7 +247,7 @@ trap cleanup EXIT
 # verdict too (GIT_INDEX_FILE is exported only to shadow the caller's index).
 # (This block is the same text in both provers.)
 drop_git_env() {
-  for _gv in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do
+  for _gv in $(env | LC_ALL=C sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do
     case "$_gv" in
       GIT_AUTHOR_NAME|GIT_AUTHOR_EMAIL|GIT_AUTHOR_DATE) ;;
       GIT_COMMITTER_NAME|GIT_COMMITTER_EMAIL|GIT_COMMITTER_DATE) ;;
@@ -268,8 +268,10 @@ outer_sum() {
 }
 OUTER_BEFORE=$(outer_sum)
 GIT_DIR="$OUTER/.git"; GIT_INDEX_FILE="$OUTER/.git/index"
-export GIT_DIR GIT_INDEX_FILE
+GIT_A_BYTE=$(printf '\377')       # no UTF-8: in such a locale sed stops at it on macOS, and what stood behind it stayed set
+export GIT_DIR GIT_INDEX_FILE GIT_A_BYTE
 drop_git_env
+[ -z "${GIT_A_BYTE+x}${GIT_DIR+x}${GIT_INDEX_FILE+x}" ] || { note "FAIL: a GIT_ variable outlived the drop"; exit 2; }
 VICTIM="$SBX/victim"
 # gc.auto / maintenance.auto OFF: a commit otherwise starts `git maintenance run --auto --detach`, whose
 # objects/maintenance.lock can outlive the commit and be read by VICTIM_BEFORE (a false victim red, 2026-12-04).
@@ -1562,6 +1564,33 @@ gate_selftest_as "$SBX/says.py" 1 said-27e
 PATHS_GATE=$SAVEDGATE27; unset SAYS_PATH WANT_CWD
 expect_out said-27e "withheld: the gate cannot be loaded"
 if grep -qF "a planted reason" "$OUT"; then bad "said-27e: an unscanned line was printed"; fi
+
+# ── ARM 30o, 30t ── A REMOTE NAMED `origin/sub` KEEPS ITS BRANCHES BELOW refs/remotes/origin/ TOO.
+#   Taken for origin's when origin is out of reach, a leak fetched from `origin/sub` passed unread to a third remote (30o),
+#   and STILL passed after `git remote remove origin/sub` because git keeps its refs while origin's refspec covers them (30t).
+#   Written into the configuration, and the ref set by hand once the remote is gone: `git remote add` of a newer git refuses such a
+#   name beside `origin` (2.56.1 does, 2.48.1 does not), and a clone that an older one made has it all the same.
+R30SUB="$SBX/r30sub.git"; R30THIRD="$SBX/r30third.git"
+git init -q --bare "$R30SUB" && git init -q --bare "$R30THIRD"
+H30=$(git -C "$W" rev-parse HEAD)
+K30O=$(git -C "$W" commit-tree -m "the record is at $PRIVATE_PATH" "$H30^{tree}")
+git -C "$W" update-ref refs/heads/leak30o "$K30O"
+git -C "$W" config remote.origin/sub.url "$R30SUB"
+git -C "$W" config remote.origin/sub.fetch '+refs/heads/*:refs/remotes/origin/sub/*'
+git -C "$W" push -q --no-verify "$R30SUB" "$K30O:refs/heads/leak" 2>/dev/null && git -C "$W" fetch -q origin/sub \
+  && git -C "$W" rev-parse --verify --quiet refs/remotes/origin/sub/leak >/dev/null || bad "ARM 30o fixture: origin/sub fetch failed"
+git -C "$W" remote set-url origin "$SBX/nowhere30.git"
+note "ARM 30o origin out of reach, leak from origin/sub to a third remote expect 1"
+run_push 1 red-30o-origin-sub "$R30THIRD" refs/heads/leak30o
+expect_out red-30o-origin-sub "carries a forbidden shape"
+note "ARM 30t the same leak after origin/sub is removed, its refs stay    expect 1"
+git -C "$W" remote remove origin/sub 2>/dev/null; git -C "$W" update-ref refs/remotes/origin/sub/leak "$K30O"
+[ -z "$(git -C "$W" remote | grep sub)" ] && git -C "$W" rev-parse --verify --quiet refs/remotes/origin/sub/leak >/dev/null || bad "ARM 30t fixture: a removed remote with its refs still present was wanted"
+run_push 1 red-30t-removed-sub "$R30THIRD" refs/heads/leak30o
+expect_out red-30t-removed-sub "carries a forbidden shape"
+git -C "$W" remote set-url origin "$REMOTE"
+git -C "$W" update-ref -d refs/remotes/origin/sub/leak
+git -C "$W" update-ref -d refs/heads/leak30o
 
 # The victim planted beside the sandbox must be untouched (see "the prover's git environment").
 [ "$(victim_sum)" = "$VICTIM_BEFORE" ] \
