@@ -174,7 +174,7 @@ else
 fi
 # "^<sha>" for each of those tips that is a commit of this repository
 cut -f1 "$TIPS" | git cat-file --batch-check='%(objectname) %(objecttype)' | sed -n 's/^\([0-9a-f]*\) commit$/^\1/p' > "$PUBLIC"
-new_to_origin() { { printf '%s\n' "$1"; cat "$PUBLIC"; } | git rev-list --stdin; }   # the commits of $1 that no tip of origin reaches, newest first
+new_to_origin() { { printf '%s\n' "$1"; cat "$PUBLIC"; } | git rev-list --topo-order --stdin; }   # the commits of $1 that no tip of origin reaches, no parent before its child, whatever the dates say
 on_origin() { _new=$(new_to_origin "$1") && [ -z "$_new" ]; }
 
 status=0

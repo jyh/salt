@@ -1481,6 +1481,24 @@ OLD29=$(git -C "$SBX/one" rev-parse HEAD)
 git -C "$SBX/one" -c user.name=t -c user.email=t@example.invalid -c commit.gpgsign=false commit -q --no-verify --allow-empty -m "clean: one more"
 hook_with_fault 0 green-29c-one-branch "refs/heads/b28 $(git -C "$SBX/one" rev-parse HEAD) refs/heads/b28 $OLD29" "no such call" all "$SBX/one"
 
+# ── ARM 29d ── THE OLDEST NEW COMMIT IS THE LAST OF THE LIST ONLY WHEN THE LIST FOLLOWS THE PARENTS (gemini, 2026-12-24). With no merge-base the hook takes
+#   the last new commit's parent for the base of the range. P holds the line, A and B stand on P, M merges them: with A dated before P a list in the
+#   order of dates ends with A, P became the base, and no scan read P. Made with commit-tree, so that the dates are what they are said to be.
+dated_merge() { # <branch> <the line P brings> <the date of A>
+  _b=$(printf '%s\n' "$2" | git -C "$W" hash-object -w --stdin); _t=$(printf '100644 blob %s\tp29.txt\n' "$_b" | git -C "$W" mktree)
+  _at() { _d=$1; shift; GIT_AUTHOR_DATE=$_d GIT_COMMITTER_DATE=$_d git -C "$W" commit-tree "$_t" "$@"; }
+  _p=$(_at 2026-01-02T00:00:00Z -m "clean: P"); _a=$(_at "$3" -p "$_p" -m "clean: A"); _c=$(_at 2026-01-03T00:00:00Z -p "$_p" -m "clean: B")
+  git -C "$W" update-ref "refs/heads/$1" "$(_at 2026-01-04T00:00:00Z -p "$_a" -p "$_c" -m "clean: M")"
+}
+note "ARM 29d a merge with no base at origin, one commit dated early     expect 1 with a refused line, 0 without"
+dated_merge late29 "see $PRIVATE_PATH" 2026-01-03T12:00:00Z
+run_push 1 red-29d-dates-in-order origin late29
+dated_merge early29 "see $PRIVATE_PATH" 2026-01-01T00:00:00Z
+run_push 1 red-29d-dated-early origin early29
+[ -z "$(remote_tip early29)" ] || bad "red-29d-dated-early: THE BRANCH LANDED"
+dated_merge clean29 "nothing wrong with this line" 2026-01-01T00:00:00Z
+run_push 0 green-29d-clean origin clean29
+
 # ── ARM 27 ── saltbench #541: WHEN THE GATE'S OWN SELF-TEST FAILS, THIS PROOF SAYS WHY. It threw the output away and printed one fixed line, so
 #   a self-test started outside a repository, one that crashed and one with a real finding all read the same. Stand-in gates: one names a
 #   reason and prints a private path (27), one crashes (27b), one passes only from inside this repository (27c), one says nothing
