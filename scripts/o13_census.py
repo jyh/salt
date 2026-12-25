@@ -135,6 +135,7 @@ def owed_list_defects(owed) -> list:
 # The control the item exists for: the twin the name heuristic missed must be found through §10.
 CONTROL_TWIN = ("Salt.SW.siegelWalfisz_holds", "Salt.SW.siegelWalfisz_of_standoff")
 
+NAME = re.compile(r"`([^`]+)`")
 CELL = re.compile(r"(?<!\\)\|")  # a cell boundary; `\|` inside a cell is the table's escaped pipe
 CONCL = re.compile(r"the conclusion of `([^`]+)`")
 PATH = re.compile(r"^((?:Salt|SaltC1|Keller)[A-Za-z0-9_/]*)\.lean:\d+$")
@@ -152,16 +153,25 @@ def parse_results(text: str):
         cells = CELL.split(line)
         if len(cells) < 5:
             continue
-        name, stmt, path = cells[1].split("`")[1], cells[2], cells[3]
+        stmt, path = cells[2], cells[3]
+        names = [n.strip() for n in NAME.findall(cells[1]) if n.strip()]
         pm = PATH.match(path.strip())
-        rows.append({
-            "name": name,
-            "section": section,
-            "superseded": "[SUPERSEDED" in stmt,
-            "module": pm.group(1).replace("/", ".") if pm else None,
-            "statement": stmt,
-        })
+        for name in names[:1] + [qualify(names[0], n) for n in names[1:]]:
+            rows.append({
+                "name": name,
+                "section": section,
+                "superseded": "[SUPERSEDED" in stmt,
+                "module": pm.group(1).replace("/", ".") if pm else None,
+                "statement": stmt,
+            })
     return rows
+
+
+def qualify(first: str, name: str) -> str:
+    """A further name of column 1 in full, as results_lint reads it: a bare one shares the first name's namespace
+    (`Salt.HB.a` / `b` names Salt.HB.b). Every name of column 1 is a root (kent's NOTE 6 on #1011: the second name
+    of `Salt.HB.fl_dim4_lower` / `fl_dim4_upper` was no root)."""
+    return first.rsplit(".", 1)[0] + "." + name if "." in first and "." not in name else name
 
 
 def twin_map(rows):
@@ -573,6 +583,12 @@ def self_test():
         ok = ok and cond
 
     check("four rows parsed", len(rows) == 4)
+    two = parse_results("## 7. HB\n| T | S | F | D | C | A |\n|---|\n"
+                        "| `Salt.HB.lo` / `hi` | Both ends. | Salt/HB/C.lean:4 | d | c | 3 |\n"
+                        "| `Salt.HB.mid` / `Salt.Other.far` | Two. | Salt/HB/C.lean:9 | d | c | 3 |\n")
+    check("every name of column 1 is a root, a bare further name in the first's namespace",
+          [r["name"] for r in two] == ["Salt.HB.lo", "Salt.HB.hi", "Salt.HB.mid", "Salt.Other.far"])
+    check("... each with its row's module and section", all(r["module"] == "Salt.HB.C" and r["section"] == "7" for r in two))
     check("SUPERSEDED read from the statement", rows[1]["superseded"])
     check("module from File:line", rows[0]["module"] == "Salt.SW.A")
     check("an escaped pipe stays inside its cell", rows[2]["module"] == "Salt.SW.B")

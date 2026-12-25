@@ -219,19 +219,23 @@ def first_commit(path: str, name: str) -> tuple[str, str] | None:
     return sha, date
 
 
-def results_rows() -> dict[str, str]:
-    """Lean name -> plain one-line statement, from docs/RESULTS.md."""
+def results_rows(text: str | None = None) -> dict[str, str]:
+    """Lean name -> plain one-line statement, from docs/RESULTS.md. Every backticked name of column 1 maps to its
+    row (`Salt.HB.a` / `b`: a bare further name shares the first name's namespace, as results_lint reads it)."""
     out = {}
-    for line in read(RESULTS).split("\n"):
+    for line in (read(RESULTS) if text is None else text).split("\n"):
         if not line.startswith("| `"):
             continue
         cells = split_row(line)
-        m = re.match(r"`([^`]+)`", cells[0])
-        if m:
+        names = [n.strip() for n in re.findall(r"`([^`]+)`", cells[0]) if n.strip()]
+        if names:
             plain = cells[1].replace("\\|", "|")
             # a sentence that points at the RESULTS table's own layout means nothing here
             plain = " ".join(x for x in re.split(r"(?<=\.) ", plain) if "this table" not in x)
-            out.setdefault(m.group(1), plain)
+            first = names[0]
+            for k, n in enumerate(names):
+                full = first.rsplit(".", 1)[0] + "." + n if k and "." in first and "." not in n else n
+                out.setdefault(full, plain)
     return out
 
 
@@ -521,6 +525,9 @@ def self_test() -> int:
     src = "/-- doc\ntheorem foo : x := y -/\ntheorem foo (a : Nat)\n    (h : a = (1 : Nat)) : a + 0 = a := by\n  simp\n"
     i = find_decl(src, "X.foo")
     check("find_decl skips a signature quoted inside a comment", i == 2)
+    rr = results_rows("| `Salt.HB.lo` / `hi` | Both ends. | f |\n| `Salt.X.a` / `Salt.Y.b` | Two. | f |\n")
+    check("results_rows maps every name of column 1, a bare further one in the first's namespace",
+          sorted(rr) == ["Salt.HB.hi", "Salt.HB.lo", "Salt.X.a", "Salt.Y.b"] and rr["Salt.HB.hi"] == "Both ends.")
     check("signature stops at the depth-0 :=", signature(src, i).endswith(": a + 0 = a"))
     check("signature keeps the := inside parentheses", "(1 : Nat)" in signature(src, i))
     check("conclusion_ident reads a bare named Prop", conclusion_ident("theorem t : Foo.Bar") == "Foo.Bar")
