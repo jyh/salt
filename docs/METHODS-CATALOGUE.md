@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `49355f2d` · source digest `ac966793e39b8ef5` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `74a582c8` · source digest `a17555b28644dc26` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 25149 · with a proof/definition body: 25149 · direct corpus references (edges): 93056 · audited results: 9309 · corpus Prop-valued names: 703.
+Declarations indexed: 25164 · with a proof/definition body: 25164 · direct corpus references (edges): 93096 · audited results: 9309 · corpus Prop-valued names: 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited results carrying the mark: 47 (no-hypothesis-found 40, conditional 7) · marked names in a producers list: 0.
 
@@ -16,9 +16,9 @@ Free-rider baseline (`scripts/free_riders_baseline.tsv`, O114): 140 lines of a m
 | status | corpus Props | hung on >= 1 audited conditional result | audited conditional results hanging on them |
 |---|---|---|---|
 | DISCHARGED | 43 | 27 | 132 |
-| GUARDED | 189 | 133 | 1040 |
+| GUARDED | 190 | 134 | 1049 |
 | STRUCTURAL | 4 | 4 | 97 |
-| FRAME | 48 | 24 | 167 |
+| FRAME | 47 | 23 | 152 |
 | AT-SOME-PARAMETER | 15 | 11 | 151 |
 | OPEN | 404 | 176 | 650 |
 | **all** | 703 | 375 | 1700 |
@@ -29,7 +29,7 @@ Free-rider baseline (`scripts/free_riders_baseline.tsv`, O114): 140 lines of a m
 
 **OPEN is a word about this parser.** It found no theorem that gives the Prop, at its own arguments or under an `∃`, outside the INHABITANT files (LIMITS). It does not say that the Prop is false, or that nothing is known. It does not put a reduction together with a proved premise: `WinFrontierMW` reads OPEN, and `gaps_le_twelve` obtains it at one large cutoff from `winSlackM_ev` and `winFrontierMW_of`. And 229 of the 404 OPEN Props have a witness in the tables below, most of them O114's inhabitants.
 
-FRAME overlap (the FRAME rule is evaluated on EVERY corpus Prop, status-blind; precedence then assigns one status): 77 Props pass the FRAME rule — 0 are DISCHARGED, 26 are GUARDED, 3 are STRUCTURAL (STRUCTURAL kept, not re-labelled), 48 carry status FRAME. STRUCTURAL Props that FAIL the FRAME rule: 1.
+FRAME overlap (the FRAME rule is evaluated on EVERY corpus Prop, status-blind; precedence then assigns one status): 77 Props pass the FRAME rule — 0 are DISCHARGED, 27 are GUARDED, 3 are STRUCTURAL (STRUCTURAL kept, not re-labelled), 47 carry status FRAME. STRUCTURAL Props that FAIL the FRAME rule: 1.
 
 ## LIMITS — read these beside every count above
 
@@ -104,7 +104,7 @@ P is FRAME iff its readable definition body (def/abbrev body after any `fun … 
 
 ## THE O2 PAYOFF TABLE — OPEN hypotheses ranked by hang-count
 
-Which single unproved Prop, if proved, unlocks the most audited results. `cond. producers` = corpus theorems that REDUCE it to other hypotheses (`k ∃`: k of them give it under an `∃` only). `witnesses (∃ / inhabitant)` = theorems with no named hypothesis found, declared in an INHABITANT file, that conclude `P args` or `∃ w, … P w …`, and theorems anywhere that give `∃ w, … P w …` from `RiemannHypothesis` alone. A witness shows P at some parameter, perhaps under a premise that has no name, and is not a discharge — read it before ranking P as unproved. GUARDED and AT-SOME-PARAMETER Props are unproved as stated too and are NOT ranked here: 133 and 11 of them hang on at least one audited conditional result (next table).
+Which single unproved Prop, if proved, unlocks the most audited results. `cond. producers` = corpus theorems that REDUCE it to other hypotheses (`k ∃`: k of them give it under an `∃` only). `witnesses (∃ / inhabitant)` = theorems with no named hypothesis found, declared in an INHABITANT file, that conclude `P args` or `∃ w, … P w …`, and theorems anywhere that give `∃ w, … P w …` from `RiemannHypothesis` alone. A witness shows P at some parameter, perhaps under a premise that has no name, and is not a discharge — read it before ranking P as unproved. GUARDED and AT-SOME-PARAMETER Props are unproved as stated too and are NOT ranked here: 134 and 11 of them hang on at least one audited conditional result (next table).
 
 | rank | hypothesis | hang count | cond. producers | witnesses (∃ / inhabitant) | defined at |
 |---|---|---|---|---|---|
@@ -336,6 +336,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.CalFrameK` | GUARDED | 22 | `Salt.MR.calFrameK_satisfiable_door` ✓audited GUARDED (Salt/MR/DoorFrame.lean:194) · `Salt.MR.calFrameK_satisfiable_door_gk` GUARDED (Salt/MR/DoorFrame.lean:348) · `Salt.MR.calFrameK_satisfiable_doorH1` ✓audited GUARDED (Salt/MR/DoorFrameH1.lean:275) · +18 |
 | `Salt.MR.S15Sel''_L_gk` | GUARDED | 22 | `Salt.MR.s15_sel''_L_gk_witness_flat_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:3510) · `Salt.MR.s15_sel''_L_gk_witness_flat_bumped_win` ✓audited GUARDED (Salt/MR/FlatFloorBump.lean:353) · `Salt.MR.s15_sel''_L_gk_witness_flat_bumped` ✓audited GUARDED (Salt/MR/FlatFloorBump.lean:382) · +8 |
 | `Salt.MR.JointIntegrableAt` | GUARDED | 21 | `Salt.MR.jointIntegrableAt_of_gates` ✓audited GUARDED (Salt/MR/JointPlumb.lean:513) · `Salt.MR.jointIntegrableAt_discharged` ✓audited GUARDED (Salt/MR/JointPlumb.lean:533) · `Salt.MR.jointIntegrableAt_pin` ✓audited GUARDED (Salt/MR/JointPlumb.lean:565) · +1 |
+| `Salt.Entropy.Chowla.XCeilRider` | GUARDED | 19 | `Salt.MR.xceilRider_zero` GUARDED (Salt/MR/KsArmWitnesses.lean:65) |
 | `Salt.MR.S16BandLaneCBoundedL_winU` | GUARDED | 19 | `Salt.MR.s16BandLaneCBoundedL_winU_holds` GUARDED (Salt/MR/SuppliedSockets.lean:74) · `Salt.MR.s16_bandWindows_at_floor` GUARDED (Salt/MR/SuppliedSockets.lean:102) |
 | `Salt.MR.S16BaseScaleCap96_LH_gk` | GUARDED | 16 | `Salt.MR.s16_baseScaleCap96_LH_at_klevF_L` ✓audited GUARDED (Salt/MR/FlatDoorEpsRung2.lean:178) · `Salt.MR.s16_baseScaleCap96_LH_at_klevF_b9` ✓audited GUARDED (Salt/MR/V7RatedH.lean:1168) |
 | `Salt.Chen.StepHypWPC` | GUARDED | 14 | `Salt.Chen.stepHypWPC_sharpB` ✓audited GUARDED (Salt/Chen/SharpClose.lean:125) · `Salt.Chen.stepHypWPC_const` ✓audited GUARDED (Salt/Chen/WindowedStepC.lean:79) |
@@ -457,7 +458,6 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.MR.DoorBaseFrame` | FRAME | 44 | — · witness `Salt.MR.doorBaseFrame_witness` (Salt/MR/VacuityWitnesses.lean:817) +1 |
 | `Salt.MR.DoorBandBase_L_gk` | FRAME | 32 | — · witness `Salt.MR.doorBandBase_L_gk_witness` (Salt/MR/DoorBandBaseW.lean:341) |
 | `Salt.MR.DoorArithFrame` | FRAME | 26 | — · witness `Salt.MR.doorArithFrame_witness` (Salt/MR/VacuityWitnesses.lean:2186) |
-| `Salt.Entropy.Chowla.XCeilRider` | FRAME | 19 | — · witness `Salt.MR.xceilRider_witness` (Salt/MR/VacuityWitnesses.lean:1766) |
 | `Salt.MR.DoorArithFrameRho` | FRAME | 16 | — · witness `Salt.MR.doorArithFrameRho_witness` (Salt/MR/VacuityWitnesses.lean:807) |
 | `Salt.MR.DoorBandBase` | FRAME | 14 | — · witness `Salt.MR.doorBandBase_witness` (Salt/MR/DoorBandBaseW.lean:304) |
 | `Salt.MR.MRTBands` | FRAME | 7 | — · witness `Salt.MR.mrtBands_witness` (Salt/MR/MRTPropA3Vacuity.lean:717) +1 |
@@ -1013,7 +1013,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | Mertens / PNT-type | 254 | 67 | 894 | 868 | 4 | 16 | 0 | 1782 | 1725 |
 | certificates / explicit numerics | 141 | 95 | 52 | 0 | 0 | 0 | 0 | 52 | 0 |
 | explog/lognum numeral tactic | 53 | 0 | 675 | 841 | 1 | 5 | 0 | 1522 | 1522 |
-| Matomaki-Radziwill / Halasz (short intervals) | 11402 | 5457 | 2954 | 1361 | 168 | 189 | 0 | 4672 | 90 |
+| Matomaki-Radziwill / Halasz (short intervals) | 11417 | 5457 | 2954 | 1361 | 168 | 189 | 0 | 4672 | 90 |
 
 `audited dependents` = audited results whose strict closure contains a member of the family; `external` excludes the family's own audited members.
 
@@ -1193,7 +1193,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | family | external dependents | audited members | decls |
 |---|---|---|---|
 | certificates / explicit numerics | 0 | 95 | 141 |
-| Matomaki-Radziwill / Halasz (short intervals) | 90 | 5457 | 11402 |
+| Matomaki-Radziwill / Halasz (short intervals) | 90 | 5457 | 11417 |
 | entropy decrement | 765 | 572 | 1408 |
 | character sums / L-functions | 1049 | 2215 | 4399 |
 | circle method / Fourier | 1242 | 84 | 179 |

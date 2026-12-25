@@ -1,7 +1,7 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `49355f2d` · source digest `ac966793e39b8ef5` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `74a582c8` · source digest `a17555b28644dc26` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|---|---|
 | 27 | 25 | 9366 | 9311 | 9309 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 25149 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 25164 · corpus Prop-valued names (the hypothesis universe): 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 47 (no-hypothesis-found 40, conditional 7).
 
@@ -6087,11 +6087,11 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.t0_arm_le_tolerance` | Salt/MR/V7C.lean:109 | characters |
 | `Salt.MR.t0_arm_four_levels_fails` | Salt/MR/V7C.lean:123 | characters |
 | `Salt.MR.logChowla2_ineffective_v7_g0` ·free-rider | Salt/MR/V7E.lean:203 | characters |
-| `Salt.MR.logChowla2_ineffective_v7_ksarm_g0` ·free-rider-unread | Salt/MR/V7Headline.lean:144 | characters |
+| `Salt.MR.logChowla2_ineffective_v7_ksarm_g0` ·free-rider | Salt/MR/V7Headline.lean:144 | characters |
 | `Salt.MR.cofkR_cushion_of_armVt` | Salt/MR/V7Rated.lean:85 | characters |
 | `Salt.MR.cofkR_cofactorSupply_L_gk_rated` | Salt/MR/V7Rated.lean:164 | characters |
 | `Salt.MR.logChowla2_v7_rated` | Salt/MR/V7Rated.lean:896 | characters |
-| `Salt.MR.logChowla2_ineffective_v7_ksarm_g0_of_rated` ·free-rider-unread | Salt/MR/V7Rated.lean:978 | characters |
+| `Salt.MR.logChowla2_ineffective_v7_ksarm_g0_of_rated` ·free-rider | Salt/MR/V7Rated.lean:978 | characters |
 | `Salt.MR.s16_baseScaleCapEnd_LH_of_xceil` | Salt/MR/V7RatedH.lean:167 | characters |
 | `Salt.MR.klevF_capNumeral_h_b9` | Salt/MR/V7RatedH.lean:369 | characters |
 | `Salt.MR.cofkR_cofactorSupply_L_gk_rated_h_b9` | Salt/MR/V7RatedH.lean:478 | characters |
@@ -9070,7 +9070,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.s16_capGate_supply_L_gk_sharpT0_kswin` | Salt/MR/V7Ks.lean:148 | characters | `Salt.MR.S16BaseScaleCap96_L_gk`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.SocketBaseL`, `Salt.MR.TannGate` |
 | `Salt.MR.s15_crossing_supplied_L_gk_ceiling_sharpT0_khoist_csfree_kswin` | Salt/MR/V7Ks.lean:247 | characters | `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
 | `Salt.MR.logChowla2_witnessed_scale_flat_L_v2_uniform_win_xceil_cqhoist_csfree_kswin` | Salt/MR/V7Ks.lean:290 | characters | `Salt.MR.S16BandLaneCBoundedL_winU`, `Salt.Entropy.Chowla.XCeilRiderStrict`, `Salt.MR.S16CofactorSupply_L_gk`, `Salt.MR.S16BaseScaleCap96_L_gk` |
-| `Salt.MR.logChowla2_ineffective_v7_ksarm` ·free-rider-unread | Salt/MR/V7Ks.lean:410 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict` |
+| `Salt.MR.logChowla2_ineffective_v7_ksarm` ·free-rider | Salt/MR/V7Ks.lean:410 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict` |
 | `Salt.MR.logChowla2_ineffective_v7_of_ksarm` ·free-rider | Salt/MR/V7Ks.lean:521 | characters | `Salt.Entropy.Chowla.XCeilRiderStrict` |
 | `Salt.MR.s16_baseScaleCap96_LH_of_end` | Salt/MR/V7RatedH.lean:256 | characters | `Salt.MR.S16BaseScaleCapEnd_LH_gk` |
 | `Salt.MR.cofkL_socket_floors_h_b9` | Salt/MR/V7RatedH.lean:332 | characters | `Salt.MR.SocketBaseLH` |
