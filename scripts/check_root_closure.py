@@ -279,6 +279,21 @@ def self_test() -> int:
         open(allow, "w").write("")
         rc, out = conf_run(lake, ["Salt.lean"])
         expect("an empty population reads rc 1", rc == 1 and "an empty population proves nothing" in out)
+        bin_d = os.path.join(d, "stub_bin")
+        os.makedirs(bin_d, exist_ok=True)
+        gstub = os.path.join(bin_d, "git")
+        env = {**os.environ, "PATH": bin_d + os.pathsep + os.environ.get("PATH", "")}
+        w("lakefile.toml", lake)
+        w("Salt.lean", "import Salt.A\n")
+        w("Salt/A.lean", "")
+        w("Salt/Orphan.lean", "")
+        open(gstub, "w").write("#!/bin/sh\nprintf 'Salt.lean\\0Salt/A.lean\\0'\n")
+        os.chmod(gstub, 0o755)
+        c_ok = subprocess.run([sys.executable, os.path.abspath(__file__), "--repo", d], env=env, capture_output=True, text=True).returncode
+        open(gstub, "w").write("#!/bin/sh\nprintf 'Salt.lean\\0Salt/A.lean\\0Salt/Orphan.lean\\0'\n")
+        os.chmod(gstub, 0o755)
+        c_bad = subprocess.run([sys.executable, os.path.abspath(__file__), "--repo", d], env=env, capture_output=True, text=True).returncode
+        expect(f"CLI verdict: clean -> rc 0, unreached orphan -> rc 1 (got {(c_ok, c_bad)})", (c_ok, c_bad) == (0, 1))
     print(f"check_root_closure --self-test: {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 

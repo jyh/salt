@@ -405,6 +405,18 @@ def self_test() -> int:
         failures.append("this repository has NO file carrying the block: the tree arm would pass vacuously")
     expect("every writer in this repository is a carrier", sorted(set(facts["writers"]) - set(facts["carriers"])), [])
     expect("this file reads as a writer to itself", "scripts/check_selftest_block.py" in facts["writers"], False)
+    import shutil, subprocess
+    d = tree({"scripts/check_selftest_block.py": _read(ROOT, "scripts/check_selftest_block.py"),
+              "scripts/a.py": call + flag + wired})
+    try:
+        cli = os.path.join(d, "scripts", "check_selftest_block.py")
+        c_ok = subprocess.run([sys.executable, cli], capture_output=True, text=True).returncode
+        with open(os.path.join(d, "scripts", "u.sh"), "w", encoding="utf-8") as fh:
+            fh.write("#!/bin/sh\n" + _G + " clone x y\n")
+        c_bad = subprocess.run([sys.executable, cli], capture_output=True, text=True).returncode
+        expect("CLI verdict: clean -> rc 0, uncovered writer -> rc 1", (c_ok, c_bad), (0, 1))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
 
     if failures:
         for x in failures:

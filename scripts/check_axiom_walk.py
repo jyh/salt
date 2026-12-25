@@ -115,7 +115,25 @@ def self_test():
     ok = len(short) == 4 and short[0].startswith("the walk saw ")
     red += not ok
     print(("ok    " if ok else "FAIL  ") + "a walk that saw one file fewer is a problem" + ("" if ok else f": {short}"))
-    print(f"check_axiom_walk self-test: {len(PLANTS) + 2 - red} of {len(PLANTS) + 2}; {summary}")
+    with tempfile.TemporaryDirectory() as td:
+        bdir = pathlib.Path(td) / "bin"
+        bdir.mkdir()
+        (bdir / "git").write_text("#!/bin/sh\nprintf 'Salt.lean\\0Salt/A.lean\\0'\n", encoding="utf-8")
+        (bdir / "git").chmod(0o755)
+        lstub = bdir / "lake"
+        cenv = {**os.environ, "GITHUB_ACTIONS": "true", "PATH": f"{bdir}{os.pathsep}{os.environ.get('PATH', '')}"}
+        ok_j = json.dumps({"modules": 2, "constants": 1, "walked": 1, "missing": [], "axioms": {}})
+        bad_j = json.dumps({"modules": 2, "constants": 1, "walked": 1, "missing": [], "axioms": {"sorryAx": [["bad", "Salt.A"]]}})
+        lstub.write_text("#!/bin/sh\nprintf '%s\\n' '" + ok_j + "'\n", encoding="utf-8")
+        lstub.chmod(0o755)
+        c_ok = subprocess.run([sys.executable, os.path.abspath(__file__)], env=cenv, capture_output=True, text=True).returncode
+        lstub.write_text("#!/bin/sh\nprintf '%s\\n' '" + bad_j + "'\n", encoding="utf-8")
+        lstub.chmod(0o755)
+        c_bad = subprocess.run([sys.executable, os.path.abspath(__file__)], env=cenv, capture_output=True, text=True).returncode
+    cli_ok = (c_ok, c_bad) == (0, 1)
+    red += not cli_ok
+    print(("ok    " if cli_ok else "FAIL  ") + f"CLI verdict: clean walk -> rc 0, sorryAx walk -> rc 1" + ("" if cli_ok else f": got {(c_ok, c_bad)}"))
+    print(f"check_axiom_walk self-test: {len(PLANTS) + 3 - red} of {len(PLANTS) + 3}; {summary}")
     return 1 if red else 0
 
 

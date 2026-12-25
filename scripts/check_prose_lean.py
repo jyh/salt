@@ -2303,6 +2303,13 @@ def _self_test(scratch):
     arms += 1
     if got != [2, 2, 0, 0]:
         fails.append(f"--root: in a folder, outside a work tree, with --root, at the top: rc {got}, want [2, 2, 0, 0]")
+    cli_dir = build({"docs/RESULTS.md": "# Results\n\nPlain note.\n"})
+    r_ok = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", cli_dir], capture_output=True, text=True).returncode
+    cli_bad_dir = build({"docs/RESULTS.md": md})
+    r_bad = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", cli_bad_dir], capture_output=True, text=True).returncode
+    arms += 1
+    if (r_ok, r_bad) != (0, 1):
+        fails.append(f"CLI verdict: clean -> rc {r_ok}, uncited claim -> rc {r_bad}, want (0, 1)")
     if fails:
         print("check_prose_lean --self-test: FAIL")
         print("\n".join("  " + x for x in fails))

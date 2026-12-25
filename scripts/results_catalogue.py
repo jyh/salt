@@ -1702,9 +1702,11 @@ def self_test() -> int:
     print("mutants killed: %d / %d" % (killed, len(MUTANTS)))
     unread_ok, why = main_refuses_unread(main, sys.modules[__name__], "results_catalogue")
     print("main arm (unknown argument, --help, git failing, nothing listed, control): %s" % ("ok" if unread_ok else "FAIL (%s)" % why))
+    verdict_ok, why = main_refuses_stale(main, sys.modules[__name__], "results_catalogue")
+    print("main arm (--check current -> 0, stale -> 1): %s" % ("ok" if verdict_ok else "FAIL (%s)" % why))
     here_ok, why = git_reads_this_repository()
     print("git arm (GIT_DIR names no repository): %s" % ("ok" if here_ok else "FAIL (%s)" % why))
-    return 0 if killed == len(MUTANTS) and not oerrs and unread_ok and here_ok and twin_ok and untwin_ok and utwin_ok and main_ok \
+    return 0 if killed == len(MUTANTS) and not oerrs and unread_ok and verdict_ok and here_ok and twin_ok and untwin_ok and utwin_ok and main_ok \
         and sha_ok and not flow_errs and stale_ok and ride_ok and not herrs else 1
 
 
@@ -1820,6 +1822,44 @@ def main_refuses_unread(main_fn, mod, who: str, names=("PAGE",)):
             REPO, git = saved
             load_repo, load_free_baseline, load_premises, load_rider_baseline = loaders
             for n in names: setattr(mod, n, real[n])
+    return not wrong, " | ".join(wrong)
+
+
+def main_refuses_stale(main_fn, mod, who: str, names=("PAGE",), relax=()):
+    """The generator's OWN `main(["--check"])` against a scratch page: (ok, why). Freshly generated -> rc 0; mutated to stale -> rc 1."""
+    global REPO, git, load_repo, load_free_baseline, load_premises, load_rider_baseline
+    saved, real = (REPO, git), {n: getattr(mod, n) for n in names}
+    relaxed = {k: getattr(mod, k) for k, _ in relax}
+    one = None if who in ("results_catalogue", "headline_theorems") else "Salt/Brun/N6.lean"
+    loaders = load_repo, load_free_baseline, load_premises, load_rider_baseline
+    wrong = []
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            for n in names: setattr(mod, n, os.path.join(d, n + ".out"))
+            for k, v in relax: setattr(mod, k, v)
+            if one is not None: git = lambda *a, **k: one
+            if who == "results_catalogue": load_repo, load_free_baseline, load_premises, load_rider_baseline = fixture_loaders()
+            with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+                w_rc = main_fn([])
+            if w_rc != 0:
+                wrong.append("write setup: rc %s, want 0" % w_rc)
+            for label, mutate, want in (("current", False, 0), ("stale", True, 1)):
+                if mutate:
+                    with open(os.path.join(d, names[0] + ".out"), "w", encoding="utf-8") as fh: fh.write("# STALE\n")
+                said = io.StringIO()
+                try:
+                    with contextlib.redirect_stderr(said), contextlib.redirect_stdout(said): code = main_fn(["--check"])
+                except SystemExit as e:
+                    code = "sys.exit(%s)" % e.code
+                except Exception as e:
+                    code = "%s left main" % type(e).__name__
+                if code != want or (mutate and "stale" not in said.getvalue().lower()):
+                    wrong.append("%s: rc %s, want %s; it said %r" % (label, code, want, said.getvalue()[-90:]))
+        finally:
+            REPO, git = saved
+            load_repo, load_free_baseline, load_premises, load_rider_baseline = loaders
+            for n in names: setattr(mod, n, real[n])
+            for k, v in relaxed.items(): setattr(mod, k, v)
     return not wrong, " | ".join(wrong)
 
 

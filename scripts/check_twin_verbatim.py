@@ -221,6 +221,19 @@ def self_test() -> int:
                    '  | n + 1 => by omega\n')
         arm(f'{label}: an equation-style pair (no `:=`, empty bodies) is a finding',
             check(fx(eq_twin, eq_src))[2] == 1)
+    import shutil, subprocess, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, 'scripts'))
+        os.makedirs(os.path.join(d, 'Salt', 'Fix'))
+        cli = os.path.join(d, 'scripts', 'check_twin_verbatim.py')
+        shutil.copyfile(os.path.abspath(__file__), cli)
+        open(os.path.join(d, 'Salt', 'Fix', 'Src.lean'), 'w', encoding='utf-8').write(FIXTURE_SRC)
+        twin_p = os.path.join(d, 'Salt', 'Fix', 'Twin.lean')
+        open(twin_p, 'w', encoding='utf-8').write(FIXTURE_TWIN_ONELINE)
+        c_ok = subprocess.run([sys.executable, cli], capture_output=True, text=True).returncode
+        open(twin_p, 'w', encoding='utf-8').write(FIXTURE_TWIN_ONELINE.replace('  omega', '  simp; omega'))
+        c_bad = subprocess.run([sys.executable, cli], capture_output=True, text=True).returncode
+        arm(f'CLI verdict: clean -> rc 0, planted mismatch -> rc 1 (got {(c_ok, c_bad)})', (c_ok, c_bad) == (0, 1))
     return 0 if ok else 1
 
 

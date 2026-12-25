@@ -785,6 +785,13 @@ def _self_test(scratch):
         shutil.rmtree(place, ignore_errors=True)
     if got != [2, 2, 0, 0]:
         fails.append(f"--root: in a folder, outside a work tree, with --root, at the top: rc {got}, want [2, 2, 0, 0]")
+    cli_dir = repo_with({"README.md": "Plain note.\n"})
+    r_ok = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", cli_dir], capture_output=True, text=True).returncode
+    cli_bad_dir = repo_with({"README.md": specimen})
+    r_bad = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", cli_bad_dir], capture_output=True, text=True).returncode
+    arms += 1
+    if (r_ok, r_bad) != (0, 1):
+        fails.append(f"CLI verdict: clean -> rc {r_ok}, uncited claim -> rc {r_bad}, want (0, 1)")
     for m in fails:
         print("SELF-TEST FAIL:", m)
     print(f"check_verification_claims --self-test: {arms - len(fails)}/{arms} arms "

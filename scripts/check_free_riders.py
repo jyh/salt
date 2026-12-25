@@ -1394,6 +1394,10 @@ def _self_test_inner():
             ["BAD-BASELINE", "NEW-RIDER-SHAPED"])
         put(os.path.join(scratch, "Salt", "Untracked.lean"), "theorem t : ∃ K : ℝ, 0 < K ∧ (2 ≤ K → P) := sorry\n")
         arm("G10 an untracked file is not read", run(good), [])
+        cli_ok = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", scratch], capture_output=True, text=True).returncode
+        run(good[:-1])
+        cli_bad = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", scratch], capture_output=True, text=True).returncode
+        arm("G14 CLI verdict: clean -> rc 0, new rider-shaped -> rc 1", (cli_ok, cli_bad), (0, 1))
         put(os.path.join(scratch, "Salt", "Gate.lean"), FIXTURE_DEFS)
         put(os.path.join(scratch, "Salt", "Hid.lean"), "theorem h (R : Reg) : ∃ x₀ : ℕ, 0 < x₀ ∧ (Gate x₀ 1 3 → P) := sorry\n")
         git("add", "Salt/Hid.lean")

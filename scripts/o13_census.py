@@ -749,9 +749,14 @@ def self_test():
                 fh.write(text)
             return os.path.join(td, name)
         lg, mn, day0 = put("c.log", owed), put("m.json", json.dumps(man)), ["--today", "2026-12-23"]
+        import subprocess
+        glg = put("g.log", good)
         check("parse of files: an owed row leaves with 1 and a clean log with 0 (the controls of the refusals below)",
               left_with(parse, [lg, "--manifest", mn] + day0) == ("returned", 1)
-              and left_with(parse, [put("g.log", good), "--manifest", mn] + day0) == ("returned", 0))
+              and left_with(parse, [glg, "--manifest", mn] + day0) == ("returned", 0))
+        c_ok = subprocess.run([sys.executable, os.path.abspath(__file__), "parse", glg, "--manifest", mn] + day0, capture_output=True, text=True).returncode
+        c_bad = subprocess.run([sys.executable, os.path.abspath(__file__), "parse", lg, "--manifest", mn] + day0, capture_output=True, text=True).returncode
+        check(f"CLI verdict: parse clean -> rc 0, owed row -> rc 1 (got {(c_ok, c_bad)})", (c_ok, c_bad) == (0, 1))
         for what, argv in [
             ("a log that is not there", [os.path.join(td, "no.log"), "--manifest", mn]),
             ("a manifest that is not there", [lg, "--manifest", os.path.join(td, "no.json")]),

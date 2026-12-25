@@ -4488,6 +4488,12 @@ def _self_test_inner():
     _reads_self_test(check)
     _reader_self_test(check)
     _forms_self_test(check)
+    with tempfile.TemporaryDirectory() as d_ok, tempfile.TemporaryDirectory() as d_bad:
+        cite_repo(d_ok, {"Salt/A.lean": ("a1\na2\n", "a1\na2\n")}, {"docs/a.md": "Salt/A.lean:1\n"}, {"docs/a.md": "Salt/A.lean:1\n"})
+        cite_repo(d_bad, {"Salt/A.lean": ("a1\na2\n", "top\na1\na2\n")}, {"docs/a.md": "Salt/A.lean:1\n"}, {"docs/a.md": "Salt/A.lean:1\n"})
+        c_ok = subprocess.run([sys.executable, os.path.abspath(__file__), "HEAD~1", "HEAD"], cwd=d_ok, capture_output=True, text=True).returncode
+        c_bad = subprocess.run([sys.executable, os.path.abspath(__file__), "HEAD~1", "HEAD"], cwd=d_bad, capture_output=True, text=True).returncode
+        check(f"CLI verdict: clean -> rc 0, shifted cite -> rc 1 (got {(c_ok, c_bad)})", (c_ok, c_bad) == (0, 1))
 
     print("rekey_cites self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1

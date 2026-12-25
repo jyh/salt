@@ -624,6 +624,10 @@ def self_test() -> int:
     check(f"--receipt over two empty logs refuses and leaves the receipt as it was (rc {code})", code == 1 and left == "kept")
     ok, why = rcat.main_refuses_unread(main, sys.modules[__name__], "headline_theorems")
     check("an unknown argument, --help and a failing git write no page, each with its own code" + ("" if ok else f" ({why})"), ok)
+    vok, vwhy = rcat.main_refuses_stale(main, sys.modules[__name__], "headline_theorems",
+                                        relax=(("collect", lambda _c=collect: (_c()[0], [])),
+                                               ("receipt_problems", lambda e, r: [])))
+    check("main arm (--check current -> 0, stale -> 1)" + ("" if vok else f" ({vwhy})"), vok)
     print(f"self-test: {'OK' if fails == 0 else f'{fails} FAILED'}")
     return 1 if fails else 0
 
