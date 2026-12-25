@@ -114,7 +114,8 @@ def commit_messages(rev_range: str) -> list[tuple[str, str]]:
 def tracked_files() -> list[tuple[str, str]]:
     """Every tracked file, as (path, contents). A byte that is not UTF-8 is read as U+FFFD and the file is scanned: one such byte
     beside a forbidden string used to pass the whole file by as "binary", without a word (math-gemini, 2026-12-24).
-    NOT SEEN: a string in a file of another encoding that puts bytes between its letters (UTF-16), or in a compressed one.
+    NUL is dropped, so a string in a file in UTF-16 or UTF-32 is whole again (gemini, 2026-12-25; the two name gates do the same).
+    NOT SEEN: a string in a compressed file, or in an encoding whose letters are other bytes than ASCII's (EBCDIC).
 
     WHY THIS EXISTS. The trailer gate scanned commit MESSAGES only, and said so
     proudly — it is a history gate. But on 2026-08-05 the windows seat found a
@@ -143,7 +144,7 @@ def tracked_files() -> list[tuple[str, str]]:
             continue
         path = ROOT / rel
         try:
-            text = path.read_text(encoding="utf-8", errors="replace")
+            text = path.read_text(encoding="utf-8", errors="replace").replace("\0", "")
         except IsADirectoryError:
             continue  # a submodule directory
         except FileNotFoundError:
@@ -437,6 +438,7 @@ def _withholds_arm() -> list[str]:
         # that shortened it (to the sha's width, or to its basename) is caught.
         ("a URL in a file that is not UTF-8", {"latin.txt": b"caf\xe9\n" + url.encode() + b"\n"}, "clean", "latin.txt", 2),
         ("a URL in a file with a NUL byte", {"nul.txt": "a\0b\n" + url + "\n"}, "clean", "nul.txt", 2),
+        ("a URL in a file in UTF-16", {"utf16.txt": ("clean\n" + url + "\n").encode("utf-16")}, "clean", "utf16.txt", 2),
         ("a URL in a file, while GIT_DIR names no repository", {"else.txt": url + "\n"}, "clean", "else.txt", 1),
         ("a URL in a file", {"sub/planted-path-longer-than-twelve.txt": url + "\n"}, "clean", "sub/planted-path-longer-than-twelve.txt", 1),
     ]
