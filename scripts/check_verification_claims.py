@@ -72,8 +72,8 @@ DECLARED LIMITS (printed beside every verdict):
     column label and is not read.
 
 Exit: 0 clean, 1 findings, 2 usage or a broken fence file.
-Usage:  check_verification_claims.py [--root DIR] [--verbose]
-        check_verification_claims.py --self-test
+Usage:  python3 scripts/check_verification_claims.py [--root DIR] [--verbose]
+        python3 scripts/check_verification_claims.py --self-test
 """
 from __future__ import annotations
 

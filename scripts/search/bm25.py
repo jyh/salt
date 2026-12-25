@@ -15,9 +15,10 @@ Index shape:
                finds `Radziwiłł` and `Matomaki` finds `Matomäki`
 
 Usage:
-    python3 scripts/search/bm25.py                       # build from chunks.jsonl
+    python3 scripts/search/extract.py                    # prerequisite: build chunks.jsonl
+    python3 scripts/search/bm25.py                       # build lexical.db from chunks.jsonl
     python3 scripts/search/bm25.py --chunks F --db F
-    python3 scripts/search/bm25.py --search "repulsion"  # smoke test
+    python3 scripts/search/bm25.py --search "repulsion"  # smoke test (after building lexical.db)
 """
 
 from __future__ import annotations

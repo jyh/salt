@@ -14,8 +14,8 @@ comments (doc comments included), and accepting the optional `module` / `prelude
 `import` written later in a file (or inside a comment) is not an import. The closure is taken from the
 root module over in-tree modules; out-of-tree imports (Mathlib, Lean, Init, Std) end a chain.
 
-Usage: check_root_closure.py [--repo DIR] [--root Salt] [--allow FILE]   rc 0 all reached, 1 a file unreached
-       check_root_closure.py --self-test                                  rc 0 iff every arm holds
+Usage: python3 scripts/check_root_closure.py [--repo DIR] [--root Salt] [--allow FILE]   rc 0 all reached, 1 a file unreached
+       python3 scripts/check_root_closure.py --self-test                                  rc 0 iff every arm holds
        (rc 1 also when the lakefile moves what a bare build builds, or the listing under the root is empty)
 --allow FILE: one module name per line (`#` comments), each a declared exception; an allowed module that IS
 reached, or that names no file, is itself a finding (a stale exception).

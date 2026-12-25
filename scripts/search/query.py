@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """query.py -- the SEARCH lane's CLI.  Ask the corpus a question in English.
 
+    python3 scripts/search/extract.py && python3 scripts/search/bm25.py   # build the lexical index once
     python3 scripts/search/query.py "did we prove a Heath-Brown repulsion?"
 
 Pipeline:
