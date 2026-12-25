@@ -599,10 +599,12 @@ def self_test() -> int:
     # the control: a caller's own `git -c core.abbrev=8` outranks the environment, and the next check would then pass with no pin at all
     check(f"the short-sha arm reaches its case: git itself prints 12 digits here (it printed {len(plain)})", len(plain) == 12)
     check("first_commit prints an 8-digit sha where git would print 12 (needs the full history)", row is not None and len(row[0]) == 8)
+    asks = lambda a: rcat.refuse_args("x", a, "", FLAGS, ALONG)
     with contextlib.redirect_stderr(io.StringIO()):
-        got = [rcat.refuse_args("x", a, "", FLAGS) for a in (["--receipt", "b.log", "a.log", "--scratch", "S.lean"], ["--receipt", "b.log"],
-                                                             ["--audit-file", "--check"], ["x"])]
-    check(f"a flag has its words behind it, or the call is refused ({got})", got == [None, 2, 2, 2])
+        got = [asks(a) for a in (["--receipt", "b.log", "a.log", "--scratch", "S.lean"], ["--receipt", "b.log"], ["--audit-file", "--chek"],
+                                 ["x"], ["--scratch", "S.lean"], ["--check", "--audit-file", "F"], ["--check", "--receipt", "b.log", "a.log"], ["--check"])]
+    check(f"a flag has its words behind it, --scratch its --receipt, and there is one mode, or the call is refused ({got})",
+          got == [None, 2, 2, 2, 2, 2, 2, None])
     ok, why = rcat.main_refuses_unread(main, sys.modules[__name__], "headline_theorems")
     check("an unknown argument, --help and a failing git write no page, each with its own code" + ("" if ok else f" ({why})"), ok)
     print(f"self-test: {'OK' if fails == 0 else f'{fails} FAILED'}")
@@ -611,10 +613,11 @@ def self_test() -> int:
 
 # ---------------------------------------------------------------- main
 FLAGS = {"--self-test": 0, "--check": 0, "--audit-file": 1, "--build-targets": 0, "--receipt": 2, "--scratch": 1}
+ALONG = {"--scratch": "--receipt"}
 
 
 def main(argv: list[str]) -> int:
-    stop = rcat.refuse_args("headline_theorems", argv, __doc__, FLAGS)
+    stop = rcat.refuse_args("headline_theorems", argv, __doc__, FLAGS, ALONG)
     if stop is not None:
         return stop
     if "--self-test" in argv:

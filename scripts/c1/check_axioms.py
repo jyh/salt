@@ -12,7 +12,7 @@ import re
 import sys
 
 OK = {"propext", "Classical.choice", "Quot.sound"}
-REPORT = re.compile(r"'([^\s\[\]]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)")
+REPORT = re.compile(r"'((?:«[^»\n]*»|[^\s\[\]])+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)")
 
 
 def judge(log: str, audit: str) -> tuple[list[str], int]:
@@ -41,6 +41,7 @@ def self_test() -> int:
             ("... or one with no axiom", dirty + none, one, 1, "AXIOM REFUSED: A.foo"),
             ("... or comes before it", clean + dirty, one, 1, "AXIOM REFUSED: A.foo"),
             ("... and under a name that the audit file does not ask for", clean + dirty.replace("A.foo", "A.other"), one, 1, "A.other"),
+            ("... and under a quoted name with a space or a bracket in it", clean + dirty.replace("A.foo", "A.«x [y]»"), one, 1, "A.«x [y]»"),
             ("the compiler's axiom is refused", clean.replace("propext", "Lean.trustCompiler"), one, 1, "Lean.trustCompiler"),
             ("a name with no report is missing", "", one, 1, "NO AXIOM REPORT for A.foo"),
             ("... and the report of a longer name does not stand for it", clean.replace("A.foo", "B.A.foo"), one, 1, "NO AXIOM REPORT for A.foo"),

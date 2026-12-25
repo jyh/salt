@@ -114,6 +114,7 @@ def commit_messages(rev_range: str) -> list[tuple[str, str]]:
 def tracked_files() -> list[tuple[str, str]]:
     """Every tracked file, as (path, contents). A byte that is not UTF-8 is read as U+FFFD and the file is scanned: one such byte
     beside a forbidden string used to pass the whole file by as "binary", without a word (math-gemini, 2026-12-24).
+    NOT SEEN: a string in a file of another encoding that puts bytes between its letters (UTF-16), or in a compressed one.
 
     WHY THIS EXISTS. The trailer gate scanned commit MESSAGES only, and said so
     proudly — it is a history gate. But on 2026-08-05 the windows seat found a

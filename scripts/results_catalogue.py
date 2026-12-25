@@ -1758,12 +1758,9 @@ def main_refuses_stale_premise():
     """This generator's OWN `main(["--check"])` on the fixture with one listed statement moved: (ok, why). rc 2, and the
     refusal names the list and the key. The loaders are stubbed as in main_refuses_twin, and restored."""
     global load_repo, load_free_baseline, load_premises, load_rider_baseline
-    fx = dict(FIXTURE)
-    fx["Salt/Fx/Main.lean"] = fx["Salt/Fx/Main.lean"].replace("x ≤ 7", "x ≤ 8")
-    base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); prem, _pbad = premise_rows(fx.pop(PREMISES)); del fx[fr.BASELINE]
     saved = load_repo, load_free_baseline, load_premises, load_rider_baseline
-    load_repo = lambda: (dict(fx), sorted(q for q in fx if q.endswith("All.lean")), "fixture")
-    load_free_baseline, load_premises, load_rider_baseline = (lambda *a, **k: base), (lambda *a, **k: prem), (lambda *a, **k: {})
+    load_repo, load_free_baseline, load_premises, load_rider_baseline = fixture_loaders(
+        lambda fx: fx.update({"Salt/Fx/Main.lean": fx["Salt/Fx/Main.lean"].replace("x ≤ 7", "x ≤ 8")}))
     err = io.StringIO()
     try:
         with contextlib.redirect_stderr(err): code = main(["--check"])
@@ -1777,15 +1774,25 @@ def main_refuses_stale_premise():
     return True, ""
 
 
+def fixture_loaders(edit=lambda fx: None):
+    """The four loaders of `generate`, over the fixture (`edit` changes it first)."""
+    fx = dict(FIXTURE); edit(fx)
+    base, _bad = baseline_rows(fx.pop(fc.BASELINE, "")); prem, _pbad = premise_rows(fx.pop(PREMISES)); del fx[fr.BASELINE]
+    return (lambda: (dict(fx), sorted(q for q in fx if q.endswith("All.lean")), "fixture"), lambda *a, **k: base, lambda *a, **k: prem, lambda *a, **k: {})
+
+
 def main_refuses_unread(main_fn, mod, who: str, names=("PAGE",)):
     """The generator's OWN `main`, writing to a scratch directory: (ok, why). An unknown argument is rc 2 and `--help` rc 0, git
     failing (REPO is no repository) and git listing no Lean file are rc 2, each says why, and none of the four writes a page.
-    The fifth case is the control: a call that is not refused does write (to the scratch), so the arm can see a write."""
-    global REPO, git
+    The fifth case is the control: a call that is not refused does write (to the scratch), so the arm can see a write.
+    NOT SEEN: a page that is not in `names`; the control would write it into the tree."""
+    global REPO, git, load_repo, load_free_baseline, load_premises, load_rider_baseline
     saved, real = (REPO, git), {n: getattr(mod, n) for n in names}
     wrong = []
-    # one file is enough to see a write; this generator (its premise list) and the headlines (their names) need the whole tree
+    # one file is enough to see a write; the headlines need the files of their names, and this generator, whose premise list
+    # names its statements, gets the fixture
     one = None if who in ("results_catalogue", "headline_theorems") else "Salt/Brun/N6.lean"
+    loaders = load_repo, load_free_baseline, load_premises, load_rider_baseline
     with tempfile.TemporaryDirectory() as d:
         try:
             for n in names: setattr(mod, n, os.path.join(d, n + ".out"))      # an absolute path: os.path.join(REPO, it) is the path
@@ -1797,6 +1804,7 @@ def main_refuses_unread(main_fn, mod, who: str, names=("PAGE",)):
                     ("control", [], saved[0], one, 0, "wrote ")):
                 if listing == "" and who == "headline_theorems": continue     # it lists no files: its names are its own
                 REPO, git = repo, saved[1] if listing is None else (lambda *a, **k: listing)
+                if label == "control" and who == "results_catalogue": load_repo, load_free_baseline, load_premises, load_rider_baseline = fixture_loaders()
                 said = io.StringIO()
                 try:
                     with contextlib.redirect_stderr(said), contextlib.redirect_stdout(said): code = main_fn(argv)
@@ -1810,6 +1818,7 @@ def main_refuses_unread(main_fn, mod, who: str, names=("PAGE",)):
                 for n in wrote: os.remove(os.path.join(d, n + ".out"))
         finally:
             REPO, git = saved
+            load_repo, load_free_baseline, load_premises, load_rider_baseline = loaders
             for n in names: setattr(mod, n, real[n])
     return not wrong, " | ".join(wrong)
 
@@ -1829,9 +1838,10 @@ def git_reads_this_repository():
 FLAGS = {"--self-test": 0, "--check": 0, "--stdout": 0}     # what a page generator takes -> how many words follow it
 
 
-def refuse_args(who: str, argv, doc, takes=FLAGS):
+def refuse_args(who: str, argv, doc, takes=FLAGS, along={}):
     """None when every argument is known, else the exit code: 0 after --help, 2 for a word that `who` does not take. Asked before
-    anything is read: such a word was dropped, and the page was written (`--chek`, and `--help` too)."""
+    anything is read: such a word was dropped, and the page was written (`--chek`, and `--help` too). Every flag is a mode of its own
+    and stands alone, but for those in `along`, which go with the flag named there: of two modes one was dropped."""
     if "--help" in argv or "-h" in argv:
         print((doc or "").strip()); return 0
     i = 0
@@ -1843,6 +1853,13 @@ def refuse_args(who: str, argv, doc, takes=FLAGS):
                   % (who, argv[i], "unknown argument" if n < 0 else "%d word(s) must follow" % n), file=sys.stderr)
             return 2
         i += 1 + n
+    seen = [a for a in argv if a in takes]
+    modes = [a for a in seen if a not in along]
+    lost = [a for a in seen if a in along and along[a] not in seen]
+    if len(modes) > 1 or lost:
+        print("%s: %s — nothing is read or written" % (who, "one of %s at a time" % ", ".join(modes) if len(modes) > 1
+                                                       else "%s goes with %s only" % (lost[0], along[lost[0]])), file=sys.stderr)
+        return 2
     return None
 
 
