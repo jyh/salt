@@ -2254,7 +2254,7 @@ def _could_not_look_arm(failures: list) -> None:
         subprocess.run(["git", "clone", "-q", "--depth", "2", "file://" + full, cut], check=True, capture_output=True)
         try:
             for what, at, rng, want in (("a range that is there", full, "HEAD~1..HEAD", 0), ("a range that is not there", full, "no-such-commit..HEAD", 3),
-                                        ("a shallow clone", cut, "HEAD~1..HEAD", 3)):
+                                        ("a range with no commit in it", full, "HEAD..HEAD", 3), ("a shallow clone", cut, "HEAD~1..HEAD", 3)):
                 os.chdir(at)
                 sys.argv = ["check_private_paths.py", "--range", rng]
                 with contextlib.redirect_stdout(io.StringIO()):
@@ -2830,7 +2830,7 @@ def history_mode(write: bool, path: str | None = None, name=None) -> int:
     return 0
 
 
-# --range could not look: a shallow clone, or a range that git could not read. No commit was judged, so the push hook must not send anybody to
+# --range could not look: a shallow clone, a range that git could not read, or one with no commit in it. No commit was judged, so the push hook must not send anybody to
 # reword one. The same 3 as in the two sibling gates (gemini, 2026-12-25).
 COULD_NOT_LOOK = 3
 
@@ -2909,7 +2909,7 @@ def main() -> int:
     if _is_empty_scan_fatal(msgs):
         print(f"FAIL: scanned ZERO commits for '{args.range}'. An empty scan is "
               f"not a clean scan — this gate refuses to report success on it.")
-        return 1
+        return COULD_NOT_LOOK
 
     exempt = active_exemptions()
     bad, exempted = partition(scan(msgs) + scan(lines), exempt)
