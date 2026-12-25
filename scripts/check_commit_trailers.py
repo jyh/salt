@@ -114,7 +114,8 @@ def commit_messages(rev_range: str) -> list[tuple[str, str]]:
 def tracked_files() -> list[tuple[str, str]]:
     """Every tracked file, as (path, contents). A byte that is not UTF-8 is read as U+FFFD and the file is scanned: one such byte
     beside a forbidden string used to pass the whole file by as "binary", without a word (math-gemini, 2026-12-24).
-    NUL is dropped, so a string in a file in UTF-16 or UTF-32 is whole again (gemini, 2026-12-25; the two name gates do the same).
+    A file with a NUL in it is scanned twice, in scan(): without its NULs, so that a string in UTF-16 or UTF-32 is whole again, and as it
+    is, because a URL without its scheme right behind a letter and a NUL is one word with that letter once the NUL is gone.
     NOT SEEN: a string in a compressed file, or in an encoding whose letters are other bytes than ASCII's (EBCDIC).
 
     WHY THIS EXISTS. The trailer gate scanned commit MESSAGES only, and said so
@@ -144,7 +145,7 @@ def tracked_files() -> list[tuple[str, str]]:
             continue
         path = ROOT / rel
         try:
-            text = path.read_text(encoding="utf-8", errors="replace").replace("\0", "")
+            text = path.read_text(encoding="utf-8", errors="replace")
         except IsADirectoryError:
             continue  # a submodule directory
         except FileNotFoundError:
@@ -169,14 +170,20 @@ def scan(rows: list[tuple[str, str]]) -> list[tuple[str, str, int]]:
     public, and a caller that never receives the text cannot republish it.
     Three fields, because the callers unpack three."""
     bad = []
+    seen = set()
     for sha, body in rows:
-        for pattern, what in FORBIDDEN:
-            m = pattern.search(body)
-            if m:
-                # The trailer pattern's `^\s*` can take the line break before
-                # the key with it; the line is the one the key is on.
-                start = m.start() + len(m.group(0)) - len(m.group(0).lstrip())
-                bad.append((sha, what, body.count("\n", 0, start) + 1))
+        variants = (body, body.replace("\0", "")) if "\0" in body else (body,)
+        for text in variants:
+            for pattern, what in FORBIDDEN:
+                m = pattern.search(text)
+                if m:
+                    # The trailer pattern's `^\s*` can take the line break before
+                    # the key with it; the line is the one the key is on.
+                    start = m.start() + len(m.group(0)) - len(m.group(0).lstrip())
+                    hit = (sha, what, text.count("\n", 0, start) + 1)
+                    if hit not in seen:
+                        seen.add(hit)
+                        bad.append(hit)
     return bad
 
 
@@ -439,6 +446,7 @@ def _withholds_arm() -> list[str]:
         ("a URL in a file that is not UTF-8", {"latin.txt": b"caf\xe9\n" + url.encode() + b"\n"}, "clean", "latin.txt", 2),
         ("a URL in a file with a NUL byte", {"nul.txt": "a\0b\n" + url + "\n"}, "clean", "nul.txt", 2),
         ("a URL in a file in UTF-16", {"utf16.txt": ("clean\n" + url + "\n").encode("utf-16")}, "clean", "utf16.txt", 2),
+        ("a schemeless URL right behind a letter and a NUL", {"nul_letter.txt": "clean\nx\0" + _HOST.replace(chr(92), "") + "/code/session_" + secret + "\n"}, "clean", "nul_letter.txt", 2),
         ("a URL in a file, while GIT_DIR names no repository", {"else.txt": url + "\n"}, "clean", "else.txt", 1),
         ("a URL in a file", {"sub/planted-path-longer-than-twelve.txt": url + "\n"}, "clean", "sub/planted-path-longer-than-twelve.txt", 1),
     ]
@@ -512,7 +520,8 @@ def is_shallow() -> bool:
 
 
 def main() -> int:
-    os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"        # `git replace` would show this reader another object than the one that a push sends
+    # `git replace` and .git/info/grafts would show this reader another object, or other parents, than a push sends (a path that can not be there: git hints at every file it can open)
+    os.environ.update(GIT_NO_REPLACE_OBJECTS="1", GIT_GRAFT_FILE=os.path.join(os.devnull, "none"))
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--range", default="HEAD",
                     help="git revision range to scan (default: all of HEAD)")

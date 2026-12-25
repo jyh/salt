@@ -215,9 +215,7 @@ def tracked_files(root=None) -> list[tuple[str, str]]:
         p = root / rel
         if not p.is_file():
             continue
-        data = p.read_bytes()
-        if b"\0" in data:
-            continue  # binary
+        data = p.read_bytes().replace(b"\0", b"")      # the NULs stand between the letters of UTF-16; no file is passed by as binary
         rows.append((rel, data.decode("utf-8", errors="replace")))
     return rows
 
@@ -1057,6 +1055,9 @@ def _self_test_hidden_lines(failures, tmp) -> None:
                             f"missed {sorted(set(shapes) - seen)}, charged {sorted(seen - set(shapes))} for nothing")
         if set(path_hits(added_paths(base, tip, cwd=str(at)))) != named:
             failures.append(f"added_paths must report a file and a gitlink whose own names hold a name (after {key or 'no setting'})")
+    tree_seen = {f for f, _, _ in scan(tracked_files(str(repo)))}
+    if not {"utf16.md", "nul.md"}.issubset(tree_seen):
+        failures.append(f"tracked_files (--tree) must scan UTF-16 and NUL-bearing files: missed {sorted({'utf16.md', 'nul.md'} - tree_seen)}")
     tip = _sign_tip(repo)
     if [s for s, _ in range_messages(base, tip, str(repo))] != [tip]:
         failures.append("range_messages must name a signed commit by its sha under log.showSignature and in UTF-16")
@@ -1910,7 +1911,8 @@ def run_arm(label: str, fn, *a, **kw) -> int:
 
 
 def main() -> int:
-    os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"        # `git replace` would show this reader another object than the one that a push sends
+    # `git replace` and .git/info/grafts would show this reader another object, or other parents, than a push sends (a path that can not be there: git hints at every file it can open)
+    os.environ.update(GIT_NO_REPLACE_OBJECTS="1", GIT_GRAFT_FILE=os.path.join(os.devnull, "none"))
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--history", action="store_true",

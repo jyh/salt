@@ -166,7 +166,10 @@ if git ls-remote --heads origin < /dev/null > "$TIPS" 2>/dev/null; then
     fi
   fi
 elif [ -n "$BRNOTE" ]; then
-  git for-each-ref --format='%(objectname)%09%(refname)' refs/remotes/origin/ > "$TIPS"
+  # One level below refs/remotes/origin/ and no further: a remote named `origin/sub` keeps its branches there too, one level down, and git leaves
+  #   them behind after `git remote remove origin/sub`. A branch of origin's own with a slash in its name is passed by with them, so its commits
+  #   are read again, which refuses too much, never too little (prove_pre_push.sh ARM 30o and 30t).
+  git for-each-ref --format='%(objectname)%09%(refname)' 'refs/remotes/origin/*' > "$TIPS"
   BRNOTE="$BRNOTE [origin could not be asked what it has now: this clone's copy of its refs was believed, and no list accepted a finding]"
   LISTS=/dev/null
 else
