@@ -6,7 +6,7 @@ packaging + interface landed (`Salt/SW/TauExt.lean`, 366 ln, 9 decls + 1 def, 3-
 
 ## The question
 
-`dh_repulsion_ordered` (`Salt/SW/TBalR8.lean:1784`) — the landed Deuring–Heilbronn repulsion —
+`dh_repulsion_ordered` (`Salt/SW/TBalR8.lean:2555`) — the landed Deuring–Heilbronn repulsion —
 hypothesizes `|Im ρ| ≤ 1`. N2's exit lemma `efZeroSumM_spend_at_efHeight` wants a real-part
 ceiling `β` at the campaign box `|Im ρ| ≤ efHeight q + 2 = (log q + 2)⁴ + 2`. Is the height-1
 restriction *packaging* (a compactness box chosen for convenience) or *analysis* (the engine

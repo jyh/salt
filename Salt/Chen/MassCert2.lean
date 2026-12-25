@@ -44,7 +44,7 @@ mass recursion `massE (m+1) = cflatI·massE (m−1) + Tail_{m+1}` (`massE_flat_s
    `A(w) = ∫_w^{m+2} fseq (m−1) (t−1) dt` (continuous, `A' = −fseq (m−1) (w−1)`) and
    `B(w) = ∫_3^w log((τ+1)/2)/τ dτ` (`B' = log((w+1)/2)/w`, `B(3)=0`, `Φ v = B (v+1)`); both
    boundary terms vanish (`A(m+2)=0`, `B(3)=0`).
-4. **The `[2,4]` closed evaluation** (`phiMoment_split_at_four`) — on `[2,4]` MR3's
+4. **The `[2,4]` closed evaluation** (constants: `Cphi1_le`, `Cphi2_le`) — on `[2,4]` MR3's
    `fseq_even_eq_masses` makes `fseq (m−1)` an exact scalar, so
 
      `∫_2^4 fseq (m−1) (v)·Φ v dv = massE (m−3)·Cφ1 + massO (m−2)·Cφ2`,

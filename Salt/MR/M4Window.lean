@@ -313,7 +313,7 @@ only thing it owes beyond this adapter is `hρ`, an `H`-uniform ceiling for the
 `H`-dependent right-hand side `K·(2·Bsieve H) + 2·Binsert`.
 
 ⟦THE INSERT SUPPLIER⟧ `Binsert` is supplied by
-`Salt.MR.parseval_insert_budget_door` (`M4ParsevalStone.lean:341`), which is
+`Salt.MR.parseval_insert_budget_door` (`M4ParsevalStone.lean:334`), which is
 DOWNSTREAM of this file (it imports `M4Window`).  So the budget cannot be cited
 here and enters as the named hypothesis `hins`; the composition is stone 7's.
 `…_parseval` below states `hins` in that supplier's exact spelling — `(1/H²)`
@@ -502,7 +502,7 @@ theorem sum_bigXi_norm_windowExpSum_sq_le_sub (R : ChowlaRegime) (a : ℕ → �
     (fun m => by ring) hfloor harc hB0 hsock hXi hins
 
 /-- **The adapter at the Parseval stone's own spelling** — the byte-plug for
-`parseval_insert_budget_door` (`M4ParsevalStone.lean:341`), whose exit carries
+`parseval_insert_budget_door` (`M4ParsevalStone.lean:334`), whose exit carries
 the `(1/H²)` OUTSIDE the `ξ`-sum and whose integrand is the *difference of two
 window sums* `absWindowSum λ − absWindowSum a`, not a window sum of a difference
 sequence.  The two spellings are identified through `absWindowSum_add_coeff` and
@@ -628,7 +628,7 @@ theorem mrtUniformityXiL2_of_absWindowSqBound (R : ChowlaRegime) (a e : ℕ → 
 
 /-- **THE FREEZE'S BUDGET LINE, named** (`l2-restructure-freeze-0730.md:21`).
 At the insert budget `Binsert := δ/4 + 4·2^k/x` — the glue spelling the `L¹`
-road already carries (`M4Close.lean:503`, `M4ClassPrice.lean:740`) — this
+road already carries (`M4Close.lean:503`, `M4ClassPrice.lean:735`) — this
 adapter's right-hand side IS `2·K·Braw + δ/2 + 8·2^k/x`.  The `δ` the summed
 door reads is therefore `K`-FREE, which is the entire content of the
 restructure. -/

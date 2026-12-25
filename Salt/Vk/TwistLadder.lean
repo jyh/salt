@@ -1049,7 +1049,7 @@ lemma vk_weighted_block_twist (σ t β : ℝ) (hσ : 0 < σ) (M x : ℕ) (hM1 : 
   rw [hcong]
   -- Abel weighting (the weight is untouched by the twist)
   have habel := abel_antitone_prefix M x hMx (fun n => (n : ℝ) ^ (-σ))
-    (fun n => eR (phi t (n : ℤ) + β * ((n : ℤ) : ℝ))) B hB
+    (fun n => eR (phi t (n : ℤ) + β * ((n : ℤ) : ℝ))) B
     (fun n _ _ => Real.rpow_nonneg (Nat.cast_nonneg n) _)
     (fun n hn _ => by
       have hn0 : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)

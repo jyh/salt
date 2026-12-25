@@ -20,45 +20,42 @@ open Salt.Entropy.Chowla
 
 /-! ## The tower wrapper
 
-`w474M = 2^(2^115)` and `w474Xd = 2^(2^(2^150))` are reached only through `w474Door_pow k = 2^k`
+`w474M = 2^(2^115)` and `w474Xd = 2^(2^(2^150))` are reached only through `w474_pow k = 2^k`
 at an ABSTRACT `k`: no tactic and no kernel check below ever meets a tower literal. -/
 
-/-- `2 ^ k` behind a name (the door's towers are read only through it). -/
-private def w474Door_pow (k : ℕ) : ℕ := 2 ^ k
+private lemma w474Door_pow_def (k : ℕ) : w474_pow k = 2 ^ k := rfl
 
-private lemma w474Door_pow_def (k : ℕ) : w474Door_pow k = 2 ^ k := rfl
+private lemma w474Door_M_eq : w474M = w474_pow (2 ^ 115) := rfl
 
-private lemma w474Door_M_eq : w474M = w474Door_pow (2 ^ 115) := rfl
+private lemma w474Door_Xd_eq1 : w474Xd = w474_pow (2 ^ (2 ^ 150)) := rfl
 
-private lemma w474Door_Xd_eq1 : w474Xd = w474Door_pow (2 ^ (2 ^ 150)) := rfl
+private lemma w474Door_Xd_eq : w474Xd = w474_pow (w474_pow (2 ^ 150)) :=
+  w474Door_Xd_eq1.trans (congrArg w474_pow (w474Door_pow_def (2 ^ 150)).symm)
 
-private lemma w474Door_Xd_eq : w474Xd = w474Door_pow (w474Door_pow (2 ^ 150)) :=
-  w474Door_Xd_eq1.trans (congrArg w474Door_pow (w474Door_pow_def (2 ^ 150)).symm)
+private lemma w474Door_floor_eq (M : ℕ) : s13BlockFloor M = w474_pow (s13BlockExp M) := rfl
 
-private lemma w474Door_floor_eq (M : ℕ) : s13BlockFloor M = w474Door_pow (s13BlockExp M) := rfl
+private lemma w474Door_pow_pos (k : ℕ) : 0 < w474_pow k := Nat.two_pow_pos k
 
-private lemma w474Door_pow_pos (k : ℕ) : 0 < w474Door_pow k := Nat.two_pow_pos k
-
-private lemma w474Door_pow_mono {a b : ℕ} (h : a ≤ b) : w474Door_pow a ≤ w474Door_pow b :=
+private lemma w474Door_pow_mono {a b : ℕ} (h : a ≤ b) : w474_pow a ≤ w474_pow b :=
   Nat.pow_le_pow_right (by norm_num) h
 
-private lemma w474Door_lt_pow (k : ℕ) : k < w474Door_pow k := Nat.lt_two_pow_self
+private lemma w474Door_lt_pow (k : ℕ) : k < w474_pow k := Nat.lt_two_pow_self
 
-private lemma w474Door_log2 (k : ℕ) : Nat.log 2 (w474Door_pow k) = k :=
+private lemma w474Door_log2 (k : ℕ) : Nat.log 2 (w474_pow k) = k :=
   Nat.log_pow (by norm_num) k
 
 private lemma w474Door_pow_log (k : ℕ) :
-    Real.log ((w474Door_pow k : ℕ) : ℝ) = (k : ℝ) * Real.log 2 := by
+    Real.log ((w474_pow k : ℕ) : ℝ) = (k : ℝ) * Real.log 2 := by
   rw [w474Door_pow_def]
   push_cast
   rw [Real.log_pow]
 
 private lemma w474Door_pow_cast (k : ℕ) :
-    ((w474Door_pow k : ℕ) : ℝ) = Real.exp ((k : ℝ) * Real.log 2) := by
-  have h0 : (0 : ℝ) < ((w474Door_pow k : ℕ) : ℝ) := by exact_mod_cast w474Door_pow_pos k
+    ((w474_pow k : ℕ) : ℝ) = Real.exp ((k : ℝ) * Real.log 2) := by
+  have h0 : (0 : ℝ) < ((w474_pow k : ℕ) : ℝ) := by exact_mod_cast w474Door_pow_pos k
   rw [← w474Door_pow_log, Real.exp_log h0]
 
-attribute [local irreducible] w474M w474Xd w474Door_pow
+attribute [local irreducible] w474M w474Xd w474_pow
 
 /-! ## The door's scale, at the point -/
 
@@ -67,8 +64,8 @@ theorem w474Door_M_pos : 1 ≤ w474M := by
 
 private lemma w474Door_M_ge : 2 ^ 200 ≤ w474M := by
   rw [w474Door_M_eq]
-  calc 2 ^ 200 = w474Door_pow 200 := (w474Door_pow_def 200).symm
-    _ ≤ w474Door_pow (2 ^ 115) := w474Door_pow_mono (by norm_num)
+  calc 2 ^ 200 = w474_pow 200 := (w474Door_pow_def 200).symm
+    _ ≤ w474_pow (2 ^ 115) := w474Door_pow_mono (by norm_num)
 
 theorem w474Door_log2M : Nat.log 2 w474M = 2 ^ 115 := by
   rw [w474Door_M_eq, w474Door_log2]
@@ -93,13 +90,13 @@ theorem w474Door_logM : Real.log (w474M : ℝ) = (2 : ℝ) ^ 115 * Real.log 2 :=
 
 theorem w474Door_Xd_ge : 4 ≤ w474Xd := by
   rw [w474Door_Xd_eq]
-  have h1 : 2 ≤ w474Door_pow (2 ^ 150) := by
+  have h1 : 2 ≤ w474_pow (2 ^ 150) := by
     have h3 := w474Door_lt_pow (2 ^ 150)
     have h2 : (2 : ℕ) ≤ 2 ^ 150 := by norm_num
     exact le_trans h2 h3.le
   calc 4 = 2 ^ 2 := by norm_num
-    _ = w474Door_pow 2 := (w474Door_pow_def 2).symm
-    _ ≤ w474Door_pow (w474Door_pow (2 ^ 150)) := w474Door_pow_mono h1
+    _ = w474_pow 2 := (w474Door_pow_def 2).symm
+    _ ≤ w474_pow (w474_pow (2 ^ 150)) := w474Door_pow_mono h1
 
 theorem w474Door_wX_ge : (4 : ℝ) ≤ wX := by
   change (4 : ℝ) ≤ ((w474Xd : ℕ) : ℝ)
@@ -126,15 +123,15 @@ private lemma w474Door_poly (a A L : ℕ) (ha : 1 ≤ a) (hA : A ≤ 2 ^ 152) (h
   linarith
 
 set_option exponentiation.threshold 400 in
-private lemma w474Door_blockExp_gen (k : ℕ) (hA : Adoor (w474Door_pow k) ≤ 2 ^ 152)
-    (hL : Nat.log 2 (w474Door_pow k) + 1 ≤ 2 ^ 116) :
-    s13BlockExp (w474Door_pow k) ≤ w474Door_pow (338 + 4 * k) := by
+private lemma w474Door_blockExp_gen (k : ℕ) (hA : Adoor (w474_pow k) ≤ 2 ^ 152)
+    (hL : Nat.log 2 (w474_pow k) + 1 ≤ 2 ^ 116) :
+    s13BlockExp (w474_pow k) ≤ w474_pow (338 + 4 * k) := by
   unfold s13BlockExp
-  refine (w474Door_poly (w474Door_pow k) _ _ (w474Door_pow_pos k) hA hL).trans (le_of_eq ?_)
+  refine (w474Door_poly (w474_pow k) _ _ (w474Door_pow_pos k) hA hL).trans (le_of_eq ?_)
   rw [w474Door_pow_def, w474Door_pow_def]
   ring
 
-private lemma w474Door_blockExp_le : s13BlockExp w474M ≤ w474Door_pow (2 ^ 150) := by
+private lemma w474Door_blockExp_le : s13BlockExp w474M ≤ w474_pow (2 ^ 150) := by
   have hA := w474Door_A_le
   have hL : Nat.log 2 w474M + 1 ≤ 2 ^ 116 := by rw [w474Door_log2M]; norm_num
   rw [w474Door_M_eq] at hA hL ⊢
@@ -237,15 +234,15 @@ theorem w474Door_logwQ : Real.log ((wQ : ℕ) : ℝ) ≤ Real.log wX / 100 := by
       exact log_le_of_le_Q83 hpos h1
   exact hQ.trans (div_le_div_of_nonneg_left hL0.le (by norm_num) (by linarith))
 
-private lemma w474Door_n2_gen (k : ℕ) (hA : Adoor (w474Door_pow k) ≤ 2 ^ 152) :
-    (2 ^ 2 * w474Door_pow k) * calE (Adoor (w474Door_pow k)) (3072 * w474Door_pow k) 2
-      ≤ w474Door_pow (170 + 2 * k) := by
+private lemma w474Door_n2_gen (k : ℕ) (hA : Adoor (w474_pow k) ≤ 2 ^ 152) :
+    (2 ^ 2 * w474_pow k) * calE (Adoor (w474_pow k)) (3072 * w474_pow k) 2
+      ≤ w474_pow (170 + 2 * k) := by
   rw [calE_two]
-  calc (2 ^ 2 * w474Door_pow k) * (4 * (Adoor (w474Door_pow k) * (3072 * w474Door_pow k)))
-      ≤ (2 ^ 2 * w474Door_pow k) * (4 * (2 ^ 152 * (3072 * w474Door_pow k))) := by gcongr
-    _ = (2 ^ 2 * 4 * 2 ^ 152 * 3072) * (w474Door_pow k * w474Door_pow k) := by ring
-    _ ≤ 2 ^ 170 * (w474Door_pow k * w474Door_pow k) := Nat.mul_le_mul_right _ (by norm_num)
-    _ = w474Door_pow (170 + 2 * k) := by rw [w474Door_pow_def, w474Door_pow_def]; ring
+  calc (2 ^ 2 * w474_pow k) * (4 * (Adoor (w474_pow k) * (3072 * w474_pow k)))
+      ≤ (2 ^ 2 * w474_pow k) * (4 * (2 ^ 152 * (3072 * w474_pow k))) := by gcongr
+    _ = (2 ^ 2 * 4 * 2 ^ 152 * 3072) * (w474_pow k * w474_pow k) := by ring
+    _ ≤ 2 ^ 170 * (w474_pow k * w474_pow k) := Nat.mul_le_mul_right _ (by norm_num)
+    _ = w474_pow (170 + 2 * k) := by rw [w474Door_pow_def, w474Door_pow_def]; ring
 
 private lemma w474Door_K2_le :
     100 * Real.log ((calQK (Adoor w474M) (3072 * w474M) w474M 2 : ℕ) : ℝ) ≤ Real.log wX := by
@@ -452,7 +449,7 @@ theorem w474_c70 : (40 * Real.log (Real.log (Real.log wX)) + 32 * ((1 / 8) * Rea
 theorem w474_c92 : (doorChiCoeff w474χ w474M w474Xd = 0) := by
   unfold doorChiCoeff
   apply memSCoeff_eq_zero_of_not_memS
-  rw [w474Door_Xd_eq, w474Door_pow_def (w474Door_pow (2 ^ 150))]
+  rw [w474Door_Xd_eq, w474Door_pow_def (w474_pow (2 ^ 150))]
   exact not_memS_two_pow _ _ _ _ (le_trans (by norm_num) (Adoor_ge w474M))
     (w474Door_pow_pos _).ne'
 

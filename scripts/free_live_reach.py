@@ -407,6 +407,12 @@ def self_test():
                 parse_rc([lg, "--manifest"]), parse_rc([lg, "--bogus"]), parse_rc([])]
         check("a missing log, a missing or non-JSON manifest, or a bad argument reads rc 2 NOT A CLEAN RUN, never 1",
               all(o[0] == 2 and "NOT A CLEAN RUN" in o[1] for o in outs))
+        import subprocess
+        lg_bad = os.path.join(td, "live.log")
+        open(lg_bad, "w", encoding="utf-8").write(live)
+        c_ok = subprocess.run([sys.executable, os.path.abspath(__file__), "parse", lg, "--manifest", mf], capture_output=True, text=True).returncode
+        c_bad = subprocess.run([sys.executable, os.path.abspath(__file__), "parse", lg_bad, "--manifest", mf], capture_output=True, text=True).returncode
+        check(f"CLI verdict: parse clean -> rc 0, live per-point -> rc 1 (got {(c_ok, c_bad)})", (c_ok, c_bad) == (0, 1))
     print("free_live_reach self-test: " + ("PASS" if not fails else f"FAIL ({len(fails)})"))
     return 1 if fails else 0
 

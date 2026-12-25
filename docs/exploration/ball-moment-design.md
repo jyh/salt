@@ -3,7 +3,7 @@
 *Maestro design block, 2026-07-23 evening. Status: **ZONES DISSOLVED
 (ZONE-SCOPE ~17:10) — the head was ALWAYS annular.** Q1: the resonant
 core is excised BY CONSTRUCTION (Decomp's U-set starts at
-(logX)^{1/15}; the core's mass is the MOMENT row -- E1_row, landed,
+(logX)^{1/15}; the core's mass is the MOMENT row -- moment_core_bound, landed,
 no decay needed; J0 already declared center-M dead; even a literal
 ball can't reach resonance: 1/16 < 1/15). Q2: the gap floor is
 ALREADY LANDED and STRONGER than requested (dist_one_floor_pow has

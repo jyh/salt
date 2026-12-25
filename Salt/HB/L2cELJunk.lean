@@ -289,7 +289,7 @@ lemma left_summand_cap (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x n
   have hc2 := lamTilde_cap_window_add_two χ hsq hz2 hn
   have ha : LamTilde χ n - Λ n ≤ Real.exp (Real.log 2 * z0 z x) * Lwin x :=
     le_trans (sub_le_self _ vonMangoldt_nonneg) hc1
-  have hb0 : 0 ≤ LamTilde χ (n + 2) := lamTilde_nonneg χ hsq (n + 2)
+  have hb0 : 0 ≤ LamTilde χ (n + 2) := LamTilde_nonneg χ hsq (n + 2)
   have hcap0 : (0 : ℝ) ≤ Real.exp (Real.log 2 * z0 z x) * Lwin x :=
     mul_nonneg (Real.exp_pos _).le (Lwin_nonneg x)
   have hz00 : 0 ≤ z0 z x := z0_nonneg hz2
@@ -523,7 +523,7 @@ lemma sum_inv_prime_le (x : ℕ) (hx1 : 1 ≤ x) :
     rw [Finset.mem_filter, Finset.mem_Icc] at hp
     rw [Finset.mem_filter, Finset.mem_range]
     exact ⟨by omega, hp.2⟩
-  have hmert := mertens_log_div_prime_le (N := 2 * x + 2) (by omega)
+  have hmert := Salt.Maynard.sum_log_div_prime_le (N := 2 * x + 2) (by omega)
   have hlog4 : Real.log 4 ≤ 3 := by
     have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 4); linarith
   have hcast : Real.log ((2 * x + 2 : ℕ) : ℝ) = Lwin x := by

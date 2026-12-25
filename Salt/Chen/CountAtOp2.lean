@@ -53,7 +53,7 @@ This module supplies the three enumerated sub-rows and their composition.
   The honest expansion `a + b + a·b` with `a = 3K/L₀`, `b = 4 log 2/M₀ ≤ 1`, `b ≤ 4 log 2/L₀`
   gives `6K + 4 log 2`.  Still `O(1/L₀)`, still `≪ 0.01` at the tower.
 
-## What remains (the follow-up integration — building blocks now in place)
+## What remained (landed since: `hcount_star_at_op`, `CountAtOp3.lean`)
 
 * **HCOUNT-CORR sum assembly** — bound the whole `CORR` sum `≤ C_CORR/(log x)^2` by combining
   the four lemmas above: the `(21/log zR)·Ifun x yR zR` and `Σ(1/p₁)(21/log yR)·hbjs√` terms are

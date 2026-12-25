@@ -8,7 +8,7 @@ Wave A landed `2095863e`.
 
 **K1 — `ε²·h ≤ 1` IS WRONG AT EQUALITY. THE CONSTRAINT IS STRICT: `ε²·h < 1`.**
 ⛔⛔ **SUPERSEDED 2026-08-21 BY §14 — K1 IS TRUE AND NO LONGER THE OPERATIVE BINDER.** The gate the
-tree actually enforces is **`hεh' : ε·h ≤ c/(32·log 4)`** (`hT3`, `HBudget.lean:606-624`) — LINEAR
+tree actually enforces is **`hεh' : ε·h ≤ c/(32·log 4)`** (`hT3`, `HBudget.lean:586-604`) — LINEAR
 in `ε·h`. With `heps1 : ε ≤ 1/2` the new gate IMPLIES `ε²h < 1`, so **K1 is a CONSEQUENCE, not a
 hypothesis.** *Its strictness witness (`ε²=1/4, H=1996, h=4`, prime `499`, `499·4 = H`) survives and
 changes role: it is why the RAMP is a ramp, not why a BINDER is strict.* **Read §14 before using K1.**
@@ -59,7 +59,7 @@ wave needs it sharp.**
 **K4 — ⛔ SUPERSEDED 2026-08-23 16:4x (Captain-ratified flip, Fable session): THIS PARAGRAPH IS
 THE STALE HALF OF FATAL 3. §11 below resolved it in exactly one direction — K4 IS WRONG, B-5 IS
 RESTORED (and B-5 is LANDED: `h211_of_logChowla2Fails_h`, `ChowlaFailure.lean:254`, registered
-`Entropy/All.lean:1018`). Kept verbatim below as history; do not build on it.**
+`Entropy/All.lean:1042`). Kept verbatim below as history; do not build on it.**
 **K4 (superseded) — THE PRODUCER CHAIN IS VACUOUS, NOT FALSE. B-5 DELETED.**
 v3 claimed `fBridge_of_singleCorr` (`Prop26.lean:160`) is **FALSE** at shift `h` because its
 `∃ c > 0` floor consumes full-window `hmert` while the mass comes from survivors.
@@ -110,7 +110,7 @@ different wave, and it would need `cM'` measured before it could be scoped.**
   `Decoupled`, `Entropy.All` each genuinely `Built`; zero warnings; **diff PURELY ADDITIVE — 318
   insertions, 0 deletions, so every `h = 1` declaration is byte-frozen**).
   ⛔⛔ **MY DISPATCH CENSUS WAS SHORT BY ONE, AND THE TREE HAD ALREADY NAMED THE MISSING OBJECT.**
-  The 8th is **`fBridgeG_sum_over_residues`** (`FBridge.lean:185`) → `fBridgeG_h_sum_over_residues`;
+  The 8th is **`fBridgeG_sum_over_residues`** (`FBridge.lean:207`) → `fBridgeG_h_sum_over_residues`;
   `fBridgeG_h_mean` **cannot be proved without it**. ***It was ALREADY LISTED in wave A's own
   not-yet-ported roster at `All.lean:713`.*** 🔑 *I censused with a NAME filter — `concentration`,
   `mean` — and the 8th matches NEITHER. **A name filter cannot see a conclusion property**, and the
@@ -135,7 +135,7 @@ different wave, and it would need `cM'` measured before it could be scoped.**
   `residueProj_fiber_card`, `fBridge_varTerm`, `window_lb`, `fBridge_var_le`, `fBridge_var_le_sharp`
   — no `_h` port exists or is needed (measured, not assumed).
   ✅ **SITE 2 LANDED byte-identical to wave A's target (`OuterCombine.lean:150`) and to `badSet_h`.
-  SITE 3 (`OuterCombine.lean:363-364`) UNTOUCHED, still `(j + (p : ℕ))` — B-4's.** Byte-copies of the `h = 1` scripts,
+  SITE 3 (`OuterCombine.lean:367-368`) UNTOUCHED, still `(j + (p : ℕ))` — B-4's.** Byte-copies of the `h = 1` scripts,
   built once already by the v2 refuter at `EXIT=0`. ONE executor, Class C. ⛔ **Each acquires
   `hεh' : ε·h ≤ c/(32·log 4)` (§14), NOT `hεh : ε²h < 1`** — and must name which `c`. *The
   `hmertTrunc` rider stays withdrawn.* ✅ **R-3 measured that B-1…B-4 carry NO `1/2` and their box
@@ -154,7 +154,7 @@ different wave, and it would need `cM'` measured before it could be scoped.**
   ⭐⭐ **AND THE WAVE'S CENTRAL FRAMING IS AN UNDERCOUNT — "THREE SYNCHRONIZED SITES" IS FIVE.**
   Two declarations already spelled the offset at shift `h` **before wave A opened**:
   `circle_method_estimate_h` (`ShiftFork.lean:405`) and `circle_method_estimate_h_core`
-  (`CircleMethod.lean:874`), both in the `x1`/`x2` two-pattern family, **both already using the
+  (`CircleMethod.lean:1241`), both in the `x1`/`x2` two-pattern family, **both already using the
   identical literal.** ***"Three sites" counted what the entropy cone had to MOVE, not what must
   AGREE.*** ✅ **Verified by the seat with `grep -F` on the literal `(j + (p : ℕ) * h) : ℝ)` — it is
   byte-identical across SIX FILES** (`OuterCombine`, `Transport`, `FBridge`, `Decoupled`,
@@ -167,8 +167,8 @@ different wave, and it would need `cM'` measured before it could be scoped.**
   required.** *The executor made that its own negative control rather than reporting "one rewrite"
   and moving on.* ⇒ **Counting REWRITE SITES misses a whole axis: the same lemma can be reachable by
   one tactic and unreachable by another, at different occurrences of the same term.**
-  📌 *My brief located site 3 at `:363-364`. That is the **frozen `h = 1`** spelling and is correctly
-  UNTOUCHED; the shifted line is new, at `:638`. **Purely additive means a port ADDS beside the
+  📌 *My brief located site 3 at `:367-368`. That is the **frozen `h = 1`** spelling and is correctly
+  UNTOUCHED; the shifted line is new, at `:642`. **Purely additive means a port ADDS beside the
   frozen statement — it never edits it — so "close site 3" was the right instruction with the wrong
   mental picture.*** v3 priced this "five lines, ordinary once
   B-0 lands"; B-0 is deleted (K3), so **that pricing is withdrawn and B-4 is UNPRICED.** *It is not
@@ -219,7 +219,7 @@ different wave, and it would need `cM'` measured before it could be scoped.**
   `hmert` (node D3) applies verbatim.*
   ⛔⛔ **§12's "ONE CHANGE" IS WITHDRAWN — see §13/§14. The `1/2` is NOT a mass ratio; it is
   `1 − 2·(error budget)`, and putting the ramp factor there leaves ZERO SLACK and fails to reduce to
-  the `h = 1` object (0.9998, not 1/2).** ⭐ **THE ACTUAL JOB: `hT3` (`HBudget.lean:606-624`, the
+  the `h = 1` object (0.9998, not 1/2).** ⭐ **THE ACTUAL JOB: `hT3` (`HBudget.lean:586-604`, the
   boundary slice) RE-PROVED WITH THE FACTOR `h`, under `hεh'`.** The ramp deficit was ALWAYS a line
   item in the landed budget — `card 𝒫_H · h · |X| ≤ (1/16)·SP·H·ε` — and it scales exactly linearly
   in `h`. **NO new constant, NO `hreduce` surgery, the `1/2` untouched.** ⛔⛔ **AND THE SCOPE SENTENCE THAT STOOD HERE IS WITHDRAWN — IT UNDERSTATED B-5 BY ~TWO ORDERS.**
@@ -283,7 +283,7 @@ wrote the block. It is weaker evidence than a peer pass and is labelled as such.
 
 **CITATION LENS — PASS, all four verified against the tree:**
 ```
-  OuterCombine.lean:363-364  →  (windowVal H … j) * (windowVal H … (j + p))     NO `* h`
+  OuterCombine.lean:367-368  →  (windowVal H … j) * (windowVal H … (j + p))     NO `* h`
                                 ⇒ it DOES spell the offset independently: the third
                                   synchronised site is real
   OuterCombine.lean:150      →  (windowVal H v j) * (windowVal H v (j + p * h))  HAS `* h`
@@ -297,8 +297,8 @@ wrote the block. It is weaker evidence than a peer pass and is labelled as such.
 The survivor condition is NOT `p ≤ H/h`. `windowVal H x (j + p*h) = 0` unless `j + p*h < H`,
 i.e. **STRICT**. ⛔ **CITATION CORRECTED 2026-08-21 (independent-gate fatal 1): the anchor is the
 DEFINITION `windowVal` at `FBridge.lean:60`** — `if h : j < H then v ⟨j,h⟩ else 0`, per-index, no
-case hypothesis. *The former anchor `CircleMethod.lean:1257` is a local `have` inside the branch
-the file labels `-- degenerate: H = 1` at `:1410`, where the ramp collapses to the constant 0 and
+case hypothesis. *The former anchor `CircleMethod.lean:1346` is a local `have` inside the branch
+the file labels `-- degenerate: H = 1` at `:1335`, where the ramp collapses to the constant 0 and
 the rule's whole content is invisible. Right rule, wrong line.* ⇒
 - **K1 STANDS, with an exact witness:** at `ε² = 1/4, H = 1996, h = 4` the window is `(249.5, 499]`,
   its top element `499` is prime, and `499·4 = 1996 = H`, so `p·h < H` is **false** — the prime
@@ -367,8 +367,8 @@ with a control that discriminates:
   outer_badMass_eq                 OuterCombine.lean:193  — NO box lemma
   outer_badMass_le                 OuterCombine.lean:242  — NO box lemma
   outer_combine                    OuterCombine.lean:342  — NO box lemma
-  CONTROL fBridge_concentration        FBridge.lean:285   fBridge_varTerm, fBridge_var_le
-  CONTROL fBridge_concentration_sharp  FBridge.lean:421   + fBridge_var_le_sharp
+  CONTROL fBridge_concentration        FBridge.lean:307   fBridge_varTerm, fBridge_var_le
+  CONTROL fBridge_concentration_sharp  FBridge.lean:443   + fBridge_var_le_sharp
 ```
 The box lemmas are consumed by the **B-2/B-3** concentration objects, not by B-4 — which is exactly
 v3's axis-collapse note read correctly: *the looseness is what makes the byte-copies cheap, and
@@ -395,7 +395,7 @@ the error. **It is correct. I have now computed it myself and I confirm it again
 
 **THE DEFECT: THE SURVIVOR RULE IS PER-INDEX, AND I COLLAPSED IT TO A BINARY.**
 `windowVal H x (j + p*h) = 0` unless `j + p*h < H` — I read this correctly at
-`CircleMethod.lean:1257`, wrote *"at j=0 that's `p*h < H`"*, and then computed as if a prime were
+`CircleMethod.lean:1346`, wrote *"at j=0 that's `p*h < H`"*, and then computed as if a prime were
 IN or OUT. **It is neither.** A prime contributes over the `j ∈ range H` with `j + p·h < H`, so its
 effective weight is `(H − p·h)/H = 1 − p·h/H` — a RAMP, not a gate.
 ```
@@ -502,7 +502,7 @@ I wrote "v4 complete" on the bus. **That was wrong.** Of the independent gate's 
 exactly **ONE** is resolved (the withdrawal — voided in §7, closed by §8's reconciliation).
 
 **FATAL 1 — MY HEADLINE ANCHOR IS A LOCAL `have` IN A DEGENERATE BRANCH. CONFIRMED.**
-§7 cited `CircleMethod.lean:1257` for the per-index rule. Measured, that line sits inside:
+§7 cited `CircleMethod.lean:1346` for the per-index rule. Measured, that line sits inside:
 ```
   · -- degenerate: H = 1, where `0 < h` is what makes the correlation vanish
     have hH1 : H = 1 := by have := NeZero.pos H; omega
@@ -670,7 +670,7 @@ Disposition: **B-5 HELD**, B-1…B-4 CLEAR and proceeding.)*
 
 **R-2 CONFIRMED-FATAL, and the kill I could not have argued with:**
 - ⛔ **THE LANDED `1/2` IS NOT A MASS RATIO. It is `1 − 2·(error budget)`** — `hmain` carries mass
-  ratio 1 (`HMainAssembly.lean:119`), `hbudget ≤ (1/4)·SP·H·ε` (`:93`), `hseed ε/2 ≤ |X|` (`:86`),
+  ratio 1 (`HMainAssembly.lean:118`), `hbudget ≤ (1/4)·SP·H·ε` (`:93`), `hseed ε/2 ≤ |X|` (`:86`),
   so `1/2 = 1 − 2·(1/4)`. ***R2 put a mass ratio into a SLACK slot.*** Replacing the `1/2` by the
   ramp factor leaves **zero slack**: the replacement constant IS the deliverable.
 - ⛔ **AND THE ONE-LINE TEST THAT WOULD HAVE CAUGHT IT: R2 DOES NOT REDUCE TO THE `h = 1` OBJECT.**
@@ -678,7 +678,7 @@ Disposition: **B-5 HELD**, B-1…B-4 CLEAR and proceeding.)*
   table showed `0.5` vs `1.0` at `a = 0` and I called it "a looseness". It was a NORMALIZATION
   MISMATCH, and I inherited it into §12 one section later.*
 - ⛔⛔ **THE RAMP WAS ALREADY A LINE ITEM IN THE LANDED BUDGET AND §12 NEVER OPENED THE FILE.**
-  `HBudget.lean:606-624` — **`hT3`, the boundary slice, IS the ramp deficit at `h = 1`**, and it
+  `HBudget.lean:586-604` — **`hT3`, the boundary slice, IS the ramp deficit at `h = 1`**, and it
   scales **exactly linearly in `h`**. The h-analogue needs **NO new constant in `hreduce`**: it
   needs `hT3` re-proved with the factor `h`. ⇒ ***§12's threshold is IN THE WRONG VARIABLE: the
   gate is `ε·h ≤ c/(32·log 4)` — LINEAR in `ε·h`, not `ε²·h`.***
@@ -734,7 +734,7 @@ numbering is UNVERIFIED.
 
 
 ### 14.1 THE h-GATE, DERIVED HERE RATHER THAN TAKEN
-`hT3` (`HBudget.lean:606-624`) is the boundary slice, and its landed chain is fully visible:
+`hT3` (`HBudget.lean:586-604`) is the boundary slice, and its landed chain is fully visible:
 ```
   card 𝒫_H · |X|  ≤  card 𝒫_H                                   (|X| ≤ 1)
                   ≤  (2 log 4)·(ε²H / log H)                     (hcard, the PNT window count)
@@ -767,7 +767,7 @@ it is no longer the reason a BINDER is strict.**
 ### 14.3 CHANGES TO §0/K1 AND §2 (the shape edits this forces)
 - **§0/K1:** the sentence *"every object carries `hεh : ε²h < 1`, acquired at `h211_h`"* is
   **SUPERSEDED**. The operative binder is **`hεh' : (ε:ℝ)·h ≤ c/(32·Real.log 4)`**, acquired where
-  `heps_small` is today (`HBudget.lean:454`, `:711`; the spine's `hepsc` at `HloExport.lean:224`).
+  `heps_small` is today (`HBudget.lean:719`, `:740`; the spine's `hepsc` at `HloExport.lean:224`).
   ⛔ **This is the `c`-parameterised gate, so the binder now CARRIES `c` — a node that acquires
   `hεh'` must also name which `c`.** *That is new coupling and it is the price of the correct
   variable.*
@@ -856,12 +856,12 @@ freedom as the cone's.
 
 ### TWO THINGS §14 SHOULD HAVE SAID
 1. ⛔ **THE 1/16 BUDGET LINE SURVIVES AT EXACTLY ZERO MARGIN:** `1/8 + 1/16 + 1/16 = 1/4`, closed by
-   `linarith` at `HBudget.lean:699`. **There is no slack anywhere in that sum** — which is why the
+   `linarith` at `HBudget.lean:679`. **There is no slack anywhere in that sum** — which is why the
    `hT1`/`hT3` rebalance above is a *reallocation*, not a saving, and why any future term added to
    that ladder breaks it. §14 asserted "no new constant" without ever stating the margin was zero.
 2. ⭐⭐ **THE DEMOTION QUIETLY DEFUSES §10's FATAL 3, AND THAT IS THE STRONGEST THING IT BUYS.**
    Fatal 3 was *"K1 acquires `hεh` at `h211_h`, and `h211_h` has ZERO hits"*. **Under §14 the binder
-   is a REGIME GATE acquired where `heps_small` already lives (`HBudget.lean:454`/`:711`,
+   is a REGIME GATE acquired where `heps_small` already lives (`HBudget.lean:719`/`:740`,
    `HloExport.lean:224`) — not a producer output.** ⇒ **The missing producer stops being a
    contradiction; §11/§12's whole K4-vs-K1 fight is dissolved by changing the variable, not by
    resolving the fight.** *I spent two sections litigating which of K1/K4 was wrong. The answer was

@@ -27,7 +27,7 @@ of the head's proof (leaves first, then the pin, then the regime, then the decre
 witness, the core); its flat threshold is replaced by the plain one.
 
 ⭐ THE CIRCLE-METHOD SLOT (price brief §1, F-2).  The affine circle-method estimate — Tao Lemma
-3.4 at the class filter, over `bigXiAff` — has no producer yet (F4b).  It enters the shell as
+3.4 at the class filter, over `bigXiAff` — is F4b's (`StrideCircle`).  It enters the shell as
 the hypothesis `hcirc` and the head as the hypothesis `hcm` carrying the CAP `C ≤ h·(1 + 2·C₀)`
 (F4b S-1, 2026-09-04 16:1x: the slot's `∀` carries `a ∣ H →` — `bigXiAff`'s grid is ℕ-division,
 every
@@ -39,20 +39,20 @@ the object is undefined)
 `hε_D3C` and `hδ₀ge`'s `hkey` — and nothing else (v1.1, verdict A8(ii)); M1 is ISOLATED in those
 two lines.
 
-⛔ HONEST LABEL.  F4a produces `∀ ρ' ≤ δ₀_aff, MRTUniformityXiL2AffW h Ra ρ' → ¬ logChowlaFailsAff`
-beside the crown's door at grade `a·Zr·ρ + E` — NOT composed: `a·Zr·ρ + E ≤ δ₀_aff` is the `214`
-miss at `(210, 2)` and F5's numeral.  The circle-method slot `hcm` is DISCHARGED by F4b
+⛔ HONEST LABEL. F4a produces `∀ ρ' ≤ δ₀_aff, MRTUniformityXiL2AffW h Ra ρ' → ¬ logChowlaFailsAff`
+beside the crown's door at grade `a·Zr·ρ + E` — NOT composed here: `a·Zr·ρ + E ≤ δ₀_aff` is the
+`214` miss at `(210, 2)`; F5 composes the GRADED pair
+(`StrideGradeReceipt.logChowlaAffSupplyW_holds`). The circle-method slot `hcm` is DISCHARGED by F4b
 (`StrideCircle.lean`: `circle_method_estimate_sq_bounded_aff`, under the producer's binder
-`gcd(b+h, a) ∣ h`; `log_chowla_aff_of_door_unslotted`).  Nothing here proves an estimate or bears
-on twin primes.  LANDED 2026-09-04 (F4a merged to `main` in PR #39: every declaration below
-sorry-free, `[3 axioms]`, audited in `Salt.Entropy.All`).  Import direction:
-`Salt.Entropy`-internal; the crown lives in `Salt.MR`, so
-the head's CONSUMER of the crown is stated here as a hypothesis-free theorem that OBTAINS the
-crown… — ⛔ NO: `Salt.Entropy` cannot import `Salt.MR` (the `xceil` fence, H3's lesson).  The
-head therefore takes the crown's PAYLOAD as a binder (`hcrown`, the crown's own conclusion
-shape at `(a, b, h, A₀)`), and the ONE-LINE consumer that feeds the landed crown into it is an
-`Salt.MR` node (`StridePairReceipt`'s file or a sibling), listed in the freeze as F4-S6 and NOT
-in this file.
+`gcd(b+h, a) ∣ h`; `log_chowla_aff_of_door_unslotted`). Nothing here proves an estimate or bears on
+twin primes. LANDED 2026-09-04 (F4a merged to `main` in PR #39: every declaration below sorry-free,
+`[3 axioms]`, audited in `Salt.Entropy.All`). Import direction: `Salt.Entropy`-internal; the crown
+lives in `Salt.MR`, so the head's CONSUMER of the crown is stated here as a hypothesis-free theorem
+that OBTAINS the crown… — ⛔ NO: `Salt.Entropy` cannot import `Salt.MR` (the `xceil` fence, H3's
+lesson). The head therefore takes the crown's PAYLOAD as a binder (`hcrown`, the crown's own
+conclusion shape at `(a, b, h, A₀)`), and the ONE-LINE consumer that feeds the landed crown into it
+lives in `Salt.MR` (F4-S6: `StrideEntropyReceipt.log_chowla_aff_of_door_crowned` and `_unslotted`),
+not in this file.
 -/
 import Salt.Entropy.Chowla.StrideDecrement
 import Salt.Entropy.Chowla.StrideCombine

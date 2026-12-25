@@ -8,19 +8,14 @@
 
 ## THE DAILY RHYTHM (steady-state, ratified 2026-07-20)
 
-JYH's normal workday: **sleep 21:00–05:00** · possible downtime
-05:00–07:00 (commute/morning; DRAIN ONLY IF ANNOUNCED that day) ·
-office hours inattentive w/ periodic check-ins · possible afternoon
-downtime ~14:00–17:00 (timing varies; DRAIN ONLY IF ANNOUNCED) ·
-**family 19:00–21:00** (inattentive).
+The planning discussion is once a day, at a time that JYH picks. Between two discussions the
+fleet works from the queue.
 
-- **The daily planning discussion** happens somewhere in 07:00–19:00
-  (JYH's timing); the maestro keeps a standing agenda ready: the
+- **The daily planning discussion**: the maestro keeps a standing agenda ready: the
   night's tape, the day's queue, any PENDING-JYH items, panel-firing
   decisions (timed together, per the quota strategy).
-- **Night runs continue through sleep** unless JYH announces
-  drain-by-05:00 BEFORE the night run starts. No announcement =
-  keep the forge burning through 05:00.
+- **Night runs continue** unless JYH announces a drain BEFORE the night run
+  starts. No announcement = keep the forge burning.
 - Drain periods are ANNOUNCED DAILY by JYH — never assumed. The
   drain playbook: dispatch cutoff ~90 min before the deadline,
   ceremony everything landed, tree clean, close-of-board posted,
@@ -34,8 +29,8 @@ downtime ~14:00–17:00 (timing varies; DRAIN ONLY IF ANNOUNCED) ·
 - **THE HYBRID SEAT (ratified 2026-07-20): local = the cockpit**
   (whenever JYH is at the machine: interactivity, filesystem,
   account rotation, the warm build cache, mid-flight surgery);
-  **cloud = the continuity layer** (nights, announced drains,
-  travel) via scheduled routines that boot from the repo's own
+  **cloud = the continuity layer** (nights, announced drains)
+  via scheduled routines that boot from the repo's own
   book and push night branches for the morning merge. Not
   cloud-by-default. Trial: salt-night-shift-trial-1
   (trig_01UW6ieMmZp3tCU8Tvtovzbx, fires 2026-07-21 21:30 PT).
@@ -56,14 +51,17 @@ triples habit, never by pre-approval), Zeno / give-up-loudly, and —
 load-bearing — **never silently alter a frozen statement or merge to
 main without JYH**. The maestro rules house-tier inline and surfaces
 only genuinely JYH-tier calls: merge-to-main, a blueprint statement
-change, anything public or irreversible.
+change, anything public or irreversible. *(Note, 2026-12-22: since the
+end of August 2026 a merge to main no longer waits for JYH each time;
+agents merge pull requests under standing orders.)*
 
 ## The four properties this document guarantees
 
 **P1 — WHERE WE ARE is always in the repo, never in a head.** The
 state lives in: `docs/exploration/pilot.md` (the ledger — every
 landing, every catch, appended same-hour), `git log` (the pulse),
-`docs/exploration/roadmap.md` (the roads), the freeze docs (the
+`docs/QUEUE.md` (the live routing; `docs/exploration/roadmap.md`
+holds the roads as they stood in July 2026), the freeze docs (the
 law), `docs/blueprints/flags.md` (the catch authority). Sessions
 are disposable; the repo is not. This survived, today alone: one
 context compaction, three account switches, one quota clip, one
@@ -72,7 +70,7 @@ ToS outage.
 **P2 — WHAT'S NEXT is deterministic.** Every queued item has a
 class, a route, a gate, and usually a banked brief (the freezes'
 executor notes). The conductor never invents work; it dispatches
-the next ungated item from the roadmap's roads.
+the next ungated item of `docs/QUEUE.md`.
 
 **P3 — THE FORGE IS HOT, verifiably.** The conductor's boot ritual
 (below) runs every session; JYH's independent 60-second check runs
@@ -112,7 +110,7 @@ triggers are enumerated and each has a tape-proven precedent:
 
 ## The conductor's boot ritual (every session, first acts)
 1. Read MEMORY.md → project_gold_window → this file → the pilot
-   tail (~100 lines) → the roadmap.
+   tail (~100 lines) → `docs/QUEUE.md`.
 2. Check in-flight work: any dispatched-but-unlanded item in the
    pilot tail = investigate (orphans are visible because DISPATCH
    is ledgered, not just landings).
@@ -133,8 +131,8 @@ triggers are enumerated and each has a tape-proven precedent:
   STOP/PENDING-JYH or cite a ratification — a silent Opus ruling
   on a statement is THE red flag.
 - pilot.md: every dispatch has a landing or an investigation.
-- The audit blocks: `../saltbuild.sh Salt.<track>.All` green = no
-  axiom drift, mechanically.
+- The audit blocks: `../saltbuild.sh Salt.<track>.All` (on public clones:
+  `lake build Salt.<track>.All`) green = no axiom drift, mechanically.
 - Ask any session "board" — a correct board from cold proves P1.
 
 The kernel remains the referee; the ledger remains the memory; the

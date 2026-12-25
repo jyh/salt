@@ -327,8 +327,7 @@ lemma mem_cJunkSet_right (χ : DirichletCharacter ℂ q) {z x n p e : ℕ}
 
 /-- **The mirror junk-block guard** (class (a), family-local; the `n`-side mirror of
     `T2JunkBlock`): `v = p^e`, `p` prime `≤ Zz z`, `e ≥ 2`, `z^{1/4} < v`. -/
-def TmirrorJunkBlock (z v : ℕ) : Prop :=
-  ∃ p e : ℕ, p.Prime ∧ p ≤ Zz z ∧ 2 ≤ e ∧ v = p ^ e ∧ (z : ℝ) ^ ((1 : ℝ) / 4) < (v : ℝ)
+abbrev TmirrorJunkBlock (z v : ℕ) : Prop := T2JunkBlock z v
 
 open Classical in
 /-- **The T2-mirror slice** (class (a)) — odd window elements with `(n+2)₊` composite,
@@ -685,7 +684,7 @@ lemma cpair_summand_cap (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x 
             (fun p hp hpd hchi => l2cWindow_rough χ hnwin hp hpd hchi) hvpp
   have hR : LamTilde χ (n + 2) ≤ Real.exp (Real.log 2 * z0 z x) * Lwin x :=
     lamTilde_cap_window_add_two χ hsq hz2 hnwin
-  have hLnn : 0 ≤ LamTilde χ (n + 2) := lamTilde_nonneg χ hsq (n + 2)
+  have hLnn : 0 ≤ LamTilde χ (n + 2) := LamTilde_nonneg χ hsq (n + 2)
   have hRnn : 0 ≤ Real.exp (Real.log 2 * z0 z x) * Λ (nMinus χ n) :=
     mul_nonneg (Real.exp_pos _).le vonMangoldt_nonneg
   calc (LamTilde χ n - Λ n) * LamTilde χ (n + 2)
@@ -779,7 +778,7 @@ theorem EL_minusPrimePair_bound (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 
           have hu0 : u = 0 := by omega
           subst hu0; simp
       rw [heq]
-      have h3 := mertens_vonMangoldt_div_le (N := 2 * x + 2) (by omega)
+      have h3 := Salt.Maynard.sum_vonMangoldt_div_le (N := 2 * x + 2) (by omega)
       have hlogeq : Real.log ((2 * x + 2 : ℕ) : ℝ) = Lwin x := by
         rw [Lwin]; push_cast; ring_nf
       have h5 : Real.log 4 + 4 ≤ 7 := by
@@ -973,11 +972,6 @@ lemma TmirrorSet_packet (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x 
   subst hpdef
   exact ⟨c', hpp, hsign, hzp, hzc, hcdvd, hcprod, hmodz⟩
 
-/-- `n₋ ∣ n` (for `n` coprime to `q`). -/
-lemma tm_nMinus_dvd (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {m : ℕ} (hm0 : m ≠ 0)
-    (hcop : Nat.Coprime m q) : nMinus χ m ∣ m :=
-  ⟨nPlus χ m, by rw [mul_comm]; exact eq_nPlus_mul_nMinus χ hsq hm0 hcop⟩
-
 open Classical in
 /-- **Route-A fiber subset** (mirror).  The `(v, w, p'')`-fiber (`v = n₋ ≤ z^{1/4}`) lands
     in the `Zz`-sifted base set at `(d₁, d₂) = (v, w·p'')`: the `n`-cofactor is `n₊`, the
@@ -999,7 +993,7 @@ lemma tm_fiberA_subset (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x :
   have hm0 : m ≠ 0 := l2cWindow_ne_zero χ hwin
   have hcopq : Nat.Coprime m q := l2cWindow_coprime χ hwin
   have hcopq2 : Nat.Coprime (m + 2) q := l2cWindow_coprime_add_two χ hwin
-  have hvdvd : nMinus χ m ∣ m := tm_nMinus_dvd χ hsq hm0 hcopq
+  have hvdvd : nMinus χ m ∣ m := T1_nMinus_dvd χ hsq hm0 hcopq
   have hd₂dvd : nMinus χ (m + 2) * (nPlus χ (m + 2)).minFac ∣ m + 2 :=
     ⟨c', by rw [mul_comm]; exact hcprod.symm⟩
   rw [Finset.mem_filter]
@@ -1057,8 +1051,8 @@ lemma tm_fiberA_card (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : �
     have hcopq : Nat.Coprime n₀ q := l2cWindow_coprime χ hwin
     have hcopq2 : Nat.Coprime (n₀ + 2) q := l2cWindow_coprime_add_two χ hwin
     have hodd2 : ¬ 2 ∣ (n₀ + 2) := by omega
-    have hvdvd : nMinus χ n₀ ∣ n₀ := tm_nMinus_dvd χ hsq hm0 hcopq
-    have hwdvd : nMinus χ (n₀ + 2) ∣ n₀ + 2 := tm_nMinus_dvd χ hsq (by omega) hcopq2
+    have hvdvd : nMinus χ n₀ ∣ n₀ := T1_nMinus_dvd χ hsq hm0 hcopq
+    have hwdvd : nMinus χ (n₀ + 2) ∣ n₀ + 2 := T1_nMinus_dvd χ hsq (by omega) hcopq2
     have hd₂dvd : nMinus χ (n₀ + 2) * (nPlus χ (n₀ + 2)).minFac ∣ n₀ + 2 :=
       ⟨c', by rw [mul_comm]; exact hcprod.symm⟩
     have hp''dvd : (nPlus χ (n₀ + 2)).minFac ∣ n₀ + 2 :=
@@ -1215,7 +1209,7 @@ lemma tm_fiberB_card (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : �
     have hm0 : n₀ ≠ 0 := l2cWindow_ne_zero χ hwin
     have hcopq2 : Nat.Coprime (n₀ + 2) q := l2cWindow_coprime_add_two χ hwin
     have hodd2 : ¬ 2 ∣ (n₀ + 2) := by omega
-    have hwdvd : nMinus χ (n₀ + 2) ∣ n₀ + 2 := tm_nMinus_dvd χ hsq (by omega) hcopq2
+    have hwdvd : nMinus χ (n₀ + 2) ∣ n₀ + 2 := T1_nMinus_dvd χ hsq (by omega) hcopq2
     have hd₂dvd : nMinus χ (n₀ + 2) * (nPlus χ (n₀ + 2)).minFac ∣ n₀ + 2 :=
       ⟨c', by rw [mul_comm]; exact hcprod.symm⟩
     have hp''dvd : (nPlus χ (n₀ + 2)).minFac ∣ n₀ + 2 :=
@@ -1287,9 +1281,9 @@ lemma tm_routeA_sum (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : �
     have hnle : n ≤ 2 * x := l2cWindow_le χ hwin
     have hcopq : Nat.Coprime n q := l2cWindow_coprime χ hwin
     have hcopq2 : Nat.Coprime (n + 2) q := l2cWindow_coprime_add_two χ hwin
-    have hvle : nMinus χ n ≤ n := Nat.le_of_dvd hnpos (tm_nMinus_dvd χ hsq hn0 hcopq)
+    have hvle : nMinus χ n ≤ n := Nat.le_of_dvd hnpos (T1_nMinus_dvd χ hsq hn0 hcopq)
     have hwle : nMinus χ (n + 2) ≤ n + 2 :=
-      Nat.le_of_dvd (by omega) (tm_nMinus_dvd χ hsq (by omega) hcopq2)
+      Nat.le_of_dvd (by omega) (T1_nMinus_dvd χ hsq (by omega) hcopq2)
     have hple : (nPlus χ (n + 2)).minFac ≤ n + 2 :=
       Nat.le_of_dvd (by omega) ((Nat.minFac_dvd _).trans
         ⟨nMinus χ (n + 2), eq_nPlus_mul_nMinus χ hsq (by omega) hcopq2⟩)
@@ -1457,7 +1451,7 @@ lemma tm_routeB_sum (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : �
       rintro h1; exact hB (by rw [h1, Nat.cast_one]; exact hz14)
     have hvle : nMinus χ n ≤ 2 * x :=
       le_trans (Nat.le_of_dvd (Nat.pos_of_ne_zero (l2cWindow_ne_zero χ hwin))
-        (tm_nMinus_dvd χ hsq (l2cWindow_ne_zero χ hwin) hcopq)) (l2cWindow_le χ hwin)
+        (T1_nMinus_dvd χ hsq (l2cWindow_ne_zero χ hwin) hcopq)) (l2cWindow_le χ hwin)
     have hcap : T2Wt x (nMinus χ n) ≤ Lwin x := by
       rw [T2Wt, if_neg hne1]
       calc Λ (nMinus χ n) ≤ Real.log (nMinus χ n) := vonMangoldt_le_log
@@ -1485,7 +1479,7 @@ lemma tm_routeB_sum (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : �
     have hnle : n ≤ 2 * x := l2cWindow_le χ hwin
     have hcopq2 : Nat.Coprime (n + 2) q := l2cWindow_coprime_add_two χ hwin
     have hwle : nMinus χ (n + 2) ≤ n + 2 :=
-      Nat.le_of_dvd (by omega) (tm_nMinus_dvd χ hsq (by omega) hcopq2)
+      Nat.le_of_dvd (by omega) (T1_nMinus_dvd χ hsq (by omega) hcopq2)
     have hple : (nPlus χ (n + 2)).minFac ≤ n + 2 :=
       Nat.le_of_dvd (by omega) ((Nat.minFac_dvd _).trans
         ⟨nMinus χ (n + 2), eq_nPlus_mul_nMinus χ hsq (by omega) hcopq2⟩)

@@ -584,10 +584,10 @@ theorem mv_J_main_split_gen (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fi
           unfold eval
           refine congrArg List.sum (List.map_congr_left (fun mo _ => ?_))
           dsimp only; rw [hbudget ρ]
-        rw [hev, ic_list_sum_div]
+        rw [hev, list_sum_map_div]
         refine congrArg List.sum (List.map_congr_left (fun mo _ => ?_))
         ring
-      rw [hTdφ, Finset.sum_congr rfl hper, ic_sum_finset_list_sum]
+      rw [hTdφ, Finset.sum_congr rfl hper, jsum_finset_list_sum]
       refine congrArg List.sum (List.map_congr_left (fun mo _ => ?_))
       rw [hMSDdef, ← Finset.mul_sum]
     have hMainSum : X ^ n * ((simplexInt Q : ℚ) : ℝ)
@@ -615,12 +615,12 @@ theorem mv_J_main_split_gen (n : ℕ) (hn : 1 ≤ n) (P : BPoly (n + 1)) (m : Fi
           ≤ |(mo.2.2 : ℝ)| * (Cfun mo * (1 + X) ^ (n - 1)) :=
             mul_le_mul_of_nonneg_left (hStage3 mo) (abs_nonneg _)
         _ = |(mo.2.2 : ℝ)| * Cfun mo * (1 + X) ^ (n - 1) := by ring
-    rw [hTdφexp, hMainSum, ic_list_sum_map_sub]
+    rw [hTdφexp, hMainSum, jlist_sum_map_sub]
     calc |(Q.map (fun mo => (mo.2.2 : ℝ) * MSD mo
             - X ^ n * ((mo.2.2 : ℝ) * ((DInt' mo.1 mo.2.1 : ℚ) : ℝ)))).sum|
         ≤ (Q.map (fun mo => |(mo.2.2 : ℝ) * MSD mo
             - X ^ n * ((mo.2.2 : ℝ) * ((DInt' mo.1 mo.2.1 : ℚ) : ℝ))|)).sum :=
-          ic_list_abs_sum_le _ _
+          jlist_abs_sum_le _ _
       _ ≤ (Q.map (fun mo => |(mo.2.2 : ℝ)| * Cfun mo * (1 + X) ^ (n - 1))).sum :=
           list_sum_le_sum _ _ _ hPer
       _ = Cmain * (1 + X) ^ (n - 1) := by

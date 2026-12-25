@@ -2544,7 +2544,7 @@ private lemma dh_repulsion_inst {q : ℕ} [NeZero q] (χ : DirichletCharacter �
     linarith only [hmaster, hrow1, hrow2, hrowA, hrowEβ, hrow1x, hYbig]
 
 /-- **The T-BAL campaign's target: the ordered Deuring–Heilbronn repulsion contract** (the shape
-of `DHRepulsion.lean`). There are `b = 680`, `k = 14` and an explicit `c > 0` such that for
+of `DHRepulsion.lean`). There are `b`, `k` (the proof takes `680`, `14`) and a `c > 0` such that for
 every primitive non-principal quadratic character `χ` (`χ² = 1`) mod `q ≥ 2`, every real zero
 `β₀ ∈ (1/2, 1)` of `L(·,χ)` and every non-real zero `ρ` with `|Im ρ| ≤ 1`, `16/17 ≤ Re ρ < 1`
 and `Re ρ ≤ β₀`, one has `1 − β₀ ≥ c·(q(|Im ρ| + 2))^{−b(1 − Re ρ)}/(log(q(|Im ρ| + 2)) + 2)^k`.

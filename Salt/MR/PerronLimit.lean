@@ -279,7 +279,7 @@ The a.e. quantifier is exactly what carries the boundary guards (`perron_guards_
 only on the finite set `⋃_{m∈s0}{m, m−h₁, m−h₂}`), and the wide collapse is exactly what
 removes the top-edge exclusion `x ∈ [2X−h₂, 2X]`.
 
-**Honest size.**  This closes the `Sⱼ` form *structurally* (every hypothesis discharged, whole
+**Honest size.**  This closes the `Sⱼ` form *structurally* (no Perron hypothesis is left, whole
 interval, absolute constants), but `Eper ≍ h₁·log X` is far larger than the three main terms:
 the instance is quantitatively vacuous until the Perron defect is removed uniformly in `x`
 (the `A3a-R1` residual; `perron_gap_tendsto` below is its per-point half). -/

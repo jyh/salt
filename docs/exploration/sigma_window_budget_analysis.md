@@ -128,7 +128,7 @@ UNAFFECTED.
 MoebiusRateSharp docstrings + All.lean exports). The only landed theorems with a
 9/10 σ-hypothesis in the SW L-function corpus: `zfr_harvest` (C6 — implied by
 16/17) and the Siegel–Walfisz contour stack (ShiftAssembly.lean:57–60,
-ShiftTrivChar.lean:60–65, MobiusRateClose.lean:215, CharDispatch.lean:320,
+ShiftTrivChar.lean:60–65, MobiusRateClose.lean:215, CharDispatch.lean:311,
 EstermannInterface.lean:139) — all pre-dating and independent of dh_repulsion
 (they bound contours/Landau-zero dichotomies, consume zero_free_region, never
 dh_repulsion). Goldbach/Chen/Brun/Maynard 9/10-hits are unrelated numerics.

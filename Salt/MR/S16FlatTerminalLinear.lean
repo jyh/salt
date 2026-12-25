@@ -53,8 +53,8 @@ open Salt.Entropy.Chowla
 /-- **⟦THE BAND-LANE `C` RIDER, AT THE LINEAR LADDER⟧** (`S16BandLaneCBoundedL`) —
 `S16Budget.S16BandLaneCBounded` with its socket family and band base read at
 `AdoorL M = 2^36·M`.  Exactly as at the landed door, everything but `log C ≤ 40` is a theorem
-at this very witness (`S11HoistLinear.m4_hband_at_door_slot_split_graded_L_gk`); the conjunct
-is the honest rider on `MlambdaChi_rate`'s opaque `C_mu`. -/
+at this very witness (`S11HoistLinear.m4_hband_at_door_slot_split_graded_L_gk`); the conjunct is
+the rider on `MlambdaChi_rate`'s `C_mu` (since 2026-12-21, `s16BandLaneCBoundedL_holds`). -/
 def S16BandLaneCBoundedL (K : ℕ) : Prop :=
   ∃ (x₀ : ℕ) (Cband : ℝ), 0 < Cband ∧ Real.log Cband ≤ 40 ∧ ∀ (M : ℕ), 1 ≤ M →
     ∃ C' : ℝ, 0 < C' ∧
@@ -696,7 +696,7 @@ theorem frames_logX_ge_L {M H j : ℕ} {X C₁ M₀ K ρ : ℝ}
     have := Real.exp_le_exp.mpr hmu
     rwa [Real.exp_log (by linarith : (0 : ℝ) < Real.log X)] at this
   have hq : (356600 : ℝ) ^ 2 / 4 ≤ Real.exp (356600 : ℝ) :=
-    frames_quarter_sq_le_exp (by norm_num)
+    sq_div_four_le_exp (by norm_num)
   have : (10 : ℝ) ^ 10 ≤ (356600 : ℝ) ^ 2 / 4 := by norm_num
   linarith
 
@@ -930,7 +930,7 @@ theorem doorBandBase_family'_L_gk (K : ℕ) {R : ChowlaRegime} {M x₀ : ℕ} {C
     linarith
   · intro k hk1 hk2
     have h := s13_band_gWin (by linarith) hX2 (s13_band_loglog_calP_one_L_gk K hM)
-      (s13_band_log_calQK_two_ge_L_gk K hM) hreg k hk1 hk2
+      (s13_band_log_calQK_two_ge_L_gk K hM) hreg k hk1
     simpa only [s13Aexp] using h
   · refine le_trans hgate.grade ?_
     refine Real.rpow_le_rpow (by positivity) (s13_band_baseFloor_L hbL) ?_
@@ -1773,7 +1773,7 @@ design floor `A₀ ≥ 162`.  The inner implication asks for, in order:
    `S13CapGrid`/`S13FramesB` cap lane, which this wave does not re-cut.
 
 ⟦WHAT IS EXPORTED ABOUT THE DESIGN CONSTANT⟧ `0 < β ∧ 162 ≤ A ∧ A₀ ≤ A ∧ budgetAFlat ε β ≤ A`
-— `A` is SYMBOLIC, above the caller's `A₀`, and the head's own budget demand rides the
+— `A` is SYMBOLIC, at least the caller's `A₀`, and the head's own budget demand rides the
 prefix.  Plus the ARM CENSUS itself: `Hopq ≤ flatDesignBase A → flatWitFloor ε β A Hopq =
 flatDesignBase A`, so a caller who discharges the Siegel arm KNOWS the base.
 
@@ -2010,14 +2010,6 @@ theorem flat_L_regime_exists {ε : ℚ} (heps : 0 < ε) (heps1 : ε ≤ 1 / 2) (
       Real.log (Real.log (R.Hhi : ℝ))
         ≤ Real.exp (Real.log (Real.log (R.Hlo : ℝ)) / 2) :=
   flatWitFloor_regime_exists heps heps1 β A (flat162_ge_26 hA) Hopq g
-
-/-- **⟦THE JOINT POINT AT THE BUMPED FLOOR⟧** — ⟦COMPOSE-FLAT-2⟧'s seven simultaneous
-conjuncts (the flat floor, the Fannes ceiling, the width law's own demand, the linear
-`anchor`/`gRows` pair, the `half` window and the height-1 budget floor) hold at every
-`A ≥ 162`, since they hold uniformly at `A ≥ 26`.  So the design floor the two `M`-bumps
-force costs the joint point nothing. -/
-theorem flat_linear_joint_point_at_162 {A : ℝ} (hA : 162 ≤ A) :
-    26 ≤ A := flat162_ge_26 hA
 
 /-! ## §8 — THE CROSSING LANE'S FIRST HOP AT THE LINEAR LADDER
 

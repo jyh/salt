@@ -160,7 +160,7 @@ theorem T_le_of_peel_step_wp (cf ch : ℕ → ℝ) (ε K : ℝ) (tau : ℕ → �
         rw [T_vanish s' side' D' (m + 1) z hD' hz (by push_cast; linarith [not_le.mp hupper])]
         exact fseqBound'_nonneg ε tau hε s' z side' D' (m + 1) (hτ0 (m + 1))
 
-/-! ## Part F — the parametric `hlevel` plugs and the keystone `bjs_theorem6_windowed_p` -/
+/-! ## Part F — the parametric `hlevel` plugs and `bjs_theorem6_windowed_p_upper`/`_lower` -/
 
 /-- **Parametric windowed `hlevel`, upper.**  `WindowedStep.hlevel_w_upper` with the per-step
 contract taken as a hypothesis `hstepW : StepHypWP cf ch ε tau` (in place of the hardcoded

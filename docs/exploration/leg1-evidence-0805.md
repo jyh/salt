@@ -3,6 +3,11 @@
 ### Every number below was MEASURED from the repo at harvest time.
 ### Nothing is quoted from memory or from another doc without saying so.
 
+> **Dated note, 2026-12-22.** Five rows below print or promise a constant that the theorem they name has only under an `∃`:
+> `N5_3` (25700), `twinCounting_upper_sharp` (90), `zero_free_region_all` (`c₀ = 1/126848`),
+> `zeta_zero_free_region_littlewood` (`c = 1/88214`) and `dh_repulsion_ordered` ("explicit `(b,c,k)`"). The numbers stand in
+> the proofs. `docs/RESULTS.md` says what each statement gives and, where a lemma states the number, which one.
+
 **Method rule for this file.** Each row carries the command or `file:line`
 that produced it. Where a number could not be established, the row says
 **UNVERIFIED** rather than carrying a plausible figure. Where a number is
@@ -113,7 +118,7 @@ them (lint has verified that each file exists and declares that name).
 **§1 Sieve / Brun**
 - `Salt.N6.N6_2` — Brun's theorem: the sum of reciprocals of the twin primes converges. `Salt/Brun/N6.lean:231`
 - `Salt.M5BigO.N5_3` — `twinPrimeCounting N` is `O(N/(log N)²)`, explicit constant 25700. `Salt/Brun/M5BigO.lean:295`
-- `Salt.BrunLower.twin_almost_prime` — infinitely many `n` with `Ω(n(n+2)) ≤ 20`. `Salt/BrunLower/TwinInstance.lean:771`
+- `Salt.BrunLower.twin_almost_prime` — infinitely many `n` with `Ω(n(n+2)) ≤ 20`. `Salt/BrunLower/TwinInstance.lean:745`
 - `Salt.HardyLittlewood.twinCounting_upper_order` [tier-2] — `∃ C > 0`, `π₂(N) ≤ C·N/(log N)²`. `Salt/HardyLittlewood/Frame.lean:117`
 - `Salt.HardyLittlewood.twinCounting_upper_sharp` — the same with `C ≤ 100` (here 90). `Salt/HardyLittlewood/Sharp.lean:786`
 
@@ -124,7 +129,7 @@ them (lint has verified that each file exists and declares that name).
 
 **§3 SW / BV / bounded gaps**
 - `Salt.Maynard.bounded_gaps_from_eh_complete` — the Maynard capstone, no residual hypotheses. `Salt/Maynard/Complete.lean:1472`
-- `Salt.Twelve.gaps_le_twelve` — explicit bounded gaps ≤ 12 (standing analytic inputs). `Salt/Twelve/GapsUncond.lean:1061`
+- `Salt.Twelve.gaps_le_twelve` — explicit bounded gaps ≤ 12 (standing analytic inputs). `Salt/Twelve/GapsUncond.lean:1049`
 - `Salt.BV.bounded_gaps_of_siegelWalfisz` — bounded gaps from Siegel–Walfisz. `Salt/BV/AbelCore.lean:757`
 - `Salt.SW.siegelWalfisz_holds` — Siegel–Walfisz, unconditional. `Salt/SW/Gate.lean:150`
 - `Salt.SW.bounded_gaps_unconditional` — bounded prime gaps, unconditionally. `Salt/SW/Gate.lean:376`

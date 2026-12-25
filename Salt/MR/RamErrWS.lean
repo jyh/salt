@@ -35,7 +35,7 @@ identity): re-cut at `SeamRowWindowed.SeamCoefWS`, the STRICT relativized pair l
 asks the factorization only on `X_d < p·m ≤ 2X_d`.
 
 ⟦THE BYTE-PRECISE SPEND SITE⟧  `ramErr_meanSq_all_chi` spends its `hcoef` at exactly one
-place: `RamareErr.ramErr_moment_split` (`HybridMoments`:640), which spends it at
+place: `RamareWindows.ramErr_moment_split` (`HybridMoments`:640), which spends it at
 `RamareWindows.ramErr_window_decomp`:392, which spends it at
 `RamareWindows.spoly_ramare_split`:153.  **That split GENUINELY READS OUT-OF-WINDOW
 PRODUCTS** — its clean term `clean_term` runs over the FULL eq-(16) cofactor range
@@ -455,7 +455,7 @@ structure DoorCapErrWS (M Nd q Xd P Q : ℕ) (b cf : ℕ → ℂ) (Tann E Mtail 
       + (2 * (q.totient : ℝ) * Tann
             + 7 * (q.totient : ℝ) * (((2 * Nd : ℕ)) : ℝ) / q) * Mtail) ≤ E
 
-/-- **⟦THE `E_binder` WIRE — UNCONDITIONAL⟧** (`m4_capE_at_door`).
+/-- **⟦THE `E_binder` WIRE — FROM `DoorCapErrWS`⟧** (`m4_capE_at_door`).
 `M4CapWire.DoorCapBase.E_binder` at the door datum, from `DoorCapErrWS` alone.
 
 This is `m4_capE_at_door_of_hcoef` with its fatal hypothesis GONE: where that theorem asks

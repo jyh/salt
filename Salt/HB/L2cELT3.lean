@@ -29,7 +29,7 @@ reciprocals sum to the `PretenseSum` slot via `sum_inv_plusprime_le_pretense`.
   (retains `Λ(n₋)`, drops the sharp `n+2` block — see the RESIDUAL note for why the frozen
   target requires the sharp cap instead).
 
-## RESIDUAL (LOUD — the frozen `EL_T3_bound` is NOT landed here; see the §NOTES block)
+## RESIDUAL (`EL_T3_bound` is NOT landed; the master bound is, since: `hb_l2c_master_unconditional`)
 
 `EL_T3_bound` (frozen shape `≤ Cmain·(x/Lwin x)·exp(5·z0 z x)·PretenseSum χ (2x+2)`, the `J2`
 row) is recorded as a **named residual**, NOT stubbed (no `sorry`).  It requires the sharp
@@ -119,7 +119,7 @@ lemma EL_T3_le_capped (χ : DirichletCharacter ℂ q) (hsq : χ ^ 2 = 1) {z x : 
     mul_nonneg (by norm_num) vonMangoldt_nonneg
   exact mul_le_mul_of_nonneg_left (lamTilde_cap_window_add_two χ hsq hz2 hnw) hw
 
-/-! ## §NOTES — the residual `EL_T3_bound` (the frozen `J2` row) and its exact gap
+/-! ## §NOTES — `EL_T3_bound` gap (master target proved since: `hb_l2c_master_unconditional`)
 
 The frozen deliverable
 
@@ -134,7 +134,7 @@ remaining step, and the two cover subtleties surfaced at Lean time, are recorded
 `EL_T3_le_capped` reduces `EL_T3 ≤ 2·e^{(log2)z₀}·L'·Σ_{n∈T3} Λ(n₋)`.  Reindexing `n = P·v`
 and bounding `Σ_{n∈T3} Λ(v)` by the `PretenseSum` route (`[Pv ≤ 2x] ≤ 2x/(Pv)`, then
 `Σ_P 1/P ≤ z₀·PS/L'` via `sum_inv_plusprime_le_pretense` and `Σ_v Λ(v)/v ≤ L' + C` via
-`mertens_vonMangoldt_div_le`) yields
+`Salt.Maynard.sum_vonMangoldt_div_le`) yields
 
   `EL_T3 ≤ C·x·z₀·L'·e^{0.7·z₀}·PS`.
 
@@ -161,7 +161,7 @@ fibration:
 4. Weighted summation: the `Λ(v)` weight VARIES within each `d₁ = P` fiber (`v = n/P`), so
    this is a `Λ(v)`-WEIGHTED count, not `count × const`.  Sum `Σ_P 1/P ≤ z₀·PS/L'`
    (`sum_inv_plusprime_le_pretense`) for the `PS/L'` factor; sum `Λ(w)` over the routed `w`
-   via Mertens (`mertens_vonMangoldt_div_le` / `mertens_log_div_prime_le`).  Budget
+   via Mertens (`Salt.Maynard.sum_vonMangoldt_div_le` / `Salt.Maynard.sum_log_div_prime_le`).  Budget
    `≤ C·x·z₀³·e^{0.7 z₀}·PS/L' ≤ C·(x/L')·e^{5 z₀}·PS` (`z₀³·e^{0.7 z₀} ≤ e^{5 z₀}`).
 
 ### Two Lean-time cover subtleties (iron rule 1 — flag, do not improvise)
