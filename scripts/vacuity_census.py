@@ -697,8 +697,15 @@ def cmd_prune(a) -> int:
 
 
 def cmd_baseline(a) -> int:
-    thms, buns = read_census(a.src)
-    unused = read_unused(UNUSED)
+    try:
+        thms, buns = read_census(a.src)
+        unused = read_unused(UNUSED)
+        held, named = coverage(thms, a.root)
+        if not named or held * 3 < named or not buns:
+            raise ValueError(f"the census holds {held} of the {named} theorem names that Salt/*.lean declares, and {len(buns)} bundles")
+    except (OSError, KeyError, ValueError) as e:
+        print(f"vacuity baseline: refused, nothing written: {e}")
+        return 2
     planted = sum(1 for r in thms if r["module"] == "PLANTS") + sum(1 for b in buns if b["module"] == "PLANTS")
     thms = [r for r in thms if r["module"] != "PLANTS"]
     buns = [b for b in buns if b["module"] != "PLANTS"]
@@ -1065,6 +1072,27 @@ def cmd_selftest(_a) -> int:
             f.write("theorem new_orphan : P\n@[simp] private lemma N.old_orphan (h : Q) : P\n  theorem gone: P\ndef new_used := 1\n")
         if coverage([], td) != (0, 3) or coverage(thms, td) != (2, 3):
             fails.append(f"coverage: expected (0, 3) and (2, 3), read {coverage([], td)} and {coverage(thms, td)}")
+        # `baseline` over a census that holds too little refuses and leaves both lists as they are: it emptied them, rc 0
+        global BL_THMS, BL_BUNS
+        lists = BL_THMS, BL_BUNS
+        BL_THMS, BL_BUNS = os.path.join(td, "t.tsv"), os.path.join(td, "b.tsv")
+        try:
+            for what, rows_t, rows_b in (("no rows", [], []), ("no bundle", thms, []), ("no theorem", [], buns)):
+                for p in (BL_THMS, BL_BUNS):
+                    with open(p, "w", encoding="utf-8") as f: f.write("kept\n")
+                for part, rows_x in (("theorems", rows_t), ("bundles", rows_b)):
+                    cols = list((thms if part == "theorems" else buns)[0])
+                    with open(os.path.join(td, f"c-{part}.tsv"), "w", encoding="utf-8") as f:
+                        f.write("\n".join(["\t".join(cols)] + ["\t".join(str(r.get(c, "")) for c in cols) for r in rows_x]) + "\n")
+                try:
+                    rc_b = cmd_baseline(argparse.Namespace(src=os.path.join(td, "c"), commit="x", note=None, root=td))
+                except Exception as e:
+                    rc_b = type(e).__name__
+                kept = [open(p, encoding="utf-8").read() == "kept\n" for p in (BL_THMS, BL_BUNS)]
+                if rc_b != 2 or not all(kept):
+                    fails.append(f"baseline over a census with {what}: rc {rc_b}, want 2; the two lists kept: {kept}")
+        finally:
+            BL_THMS, BL_BUNS = lists
     # the gate's own exits, on tables written to disk: an empty census is UNMEASURED (rc 2), a census of
     # another tree (under a third of the declared names) is UNMEASURED, and an UNREAD row is RED (rc 1)
     import contextlib, io
@@ -1517,6 +1545,7 @@ def main() -> int:
     f.add_argument("--from", dest="src", required=True)
     f.add_argument("--commit", required=True)
     f.add_argument("--note", action="append", help="a header line (repeatable): what the commit is, relative to main")
+    f.add_argument("--root", default=ROOT)
     f.set_defaults(fn=cmd_baseline)
     nb = sp.add_parser("nested-baseline",
                        help="write the nested arm's baseline from a census (every bundle used only nested, "
