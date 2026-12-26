@@ -3,7 +3,7 @@
 # no use, never that the reason is true. A row whose theorem has a use, or is gone, is RED (RED L): delete it.
 #   theorem  the full name; a private theorem with its `_private.<module>.0.` prefix, as the gate prints it
 #   tyHash   the hash of the statement that the reason was written for, from the census: another statement is RED until the row is
-#            read again (the 99 `_isFree` rows state another theorem's type, so theirs moves with it)
+#            read again (an `_isFree` row states another theorem's type, so its hash moves with it)
 #   reason   why no use is wanted. "Nobody uses it yet" is none: delete the theorem, or use it at a point
 theorem	tyHash	reason	date
 Salt.Certs.cert_bounded_gaps_of_half	3624448190	it assumes the Bombieri-Vinogradov bound for all moduli up to the square root of x, with no power of log x lost, which is not proved in this library	2026-12-24
@@ -13,8 +13,13 @@ Salt.Certs.cert_no_siegel_zeros_of_zeros_away	235339802	it assumes that zeros cl
 Salt.Certs.cert_twins_of_asymptotic	1718947027	it assumes the Hardy-Littlewood asymptotic for twin primes, which is open	2026-12-24
 Salt.Chen.Plo_low_of_box_disc	3793591090	it lost its last use in the O13 batches of 2026-12 and stays, because a page or a comment names it as a step	2026-12-23
 Salt.Chen.Plo_sym_of_box_disc	2685922014	it lost its last use in the O13 batches of 2026-12 and stays, because a page or a comment names it as a step	2026-12-23
+Salt.Chen.box_price_at_op_isFree	2926629111	the statement of box_price_at_op itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
 Salt.Chen.hNum_at_op	2548309502	it lost its last use in the O13 batches of 2026-12 and stays, because a page or a comment names it as a step	2026-12-23
+Salt.Chen.low_price_at_op_isFree	740957152	the statement of low_price_at_op itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
+Salt.Chen.low_rows_at_op_isFree	3120411977	the statement of low_rows_at_op itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
 Salt.Chen.middle_k_price_isFree	2603138844	the statement of middle_k_price itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
+Salt.Chen.sym_price_at_op_isFree	2053058673	the statement of sym_price_at_op itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
+Salt.Chen.sym_rows_at_op_isFree	2612534550	the statement of sym_rows_at_op itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
 Salt.Chen.tripleSum_le_cbar_final_W_isFree	1297532664	the statement of tripleSum_le_cbar_final_W itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.Chen.tripleSum_le_cbar_final_isFree	2863178371	the statement of tripleSum_le_cbar_final itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.Chen.triple_count_le_isFree	586686456	the statement of triple_count_le itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23

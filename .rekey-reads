@@ -16,3 +16,4 @@ rk-31066c82-08	papers/flagship/ERRATA.md	Salt/BV/Defs.lean:13–14	SAME	b7254a93
 rk-31066c82-09	papers/flagship/ERRATA.md	Salt/Vk/GrowthPow.lean:19	SAME	106ff9215fab	4744d33a19f5	math	gemini	2026-12-24
 rk-31066c82-10	papers/flagship/ERRATA.md	Salt/Vk/Littlewood.lean:387	SAME	106ff9215fab	c7899bd71f8a	math	gemini	2026-12-24
 rk-31066c82-11	papers/flagship/ERRATA.md	Salt/Vk/PowRegion.lean:15	SAME	106ff9215fab	7aea00cdf846	math	gemini	2026-12-24
+rk-ebe0e194-01	Salt/Weil/Sawtooth.lean	`Salt.MR.abs_sum_shift_mul_le_of_bounded` (`:100	SAME	05db3065b6f8	9c72a3c987d1	h2c	math	2026-12-26
