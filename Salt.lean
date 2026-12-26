@@ -61,6 +61,7 @@ import Salt.Chen.FreeWitnessesW
 import Salt.Maynard.FreeWitnessesS2
 import Salt.Maynard.FreeWitnessesRel
 import Salt.MR.FreeWitnessesFibre
+import Salt.MR.FreeWitnessesCross
 import Salt.MR.T0RegisterEmpty
 import Salt.MR.SievedDoorSqLW
 import Salt.MR.DoorFuseFrameKill
@@ -96,3 +97,6 @@ import Salt.MR.StandaloneWitnessesB43
 import Salt.MR.StandaloneWitnessesB44
 import Salt.HB.RangeAWitnesses
 import Salt.Chen.MiddleKWitnesses
+import Salt.Chen.PriceAtOpWitnesses
+import Salt.Entropy.Chowla.HoistedWitness
+import Salt.MR.BandRoofWitness
