@@ -42,7 +42,7 @@ Salt/Goldbach/A2W.lean::goldA2_hBVagg_W	last	free
 Salt/Goldbach/CountFinal.lean::goldTripleSum_le_cbar_final	last	free
 Salt/HB/CrownTheorem1.lean::hbEulerLog_tendsto	last	ordinary
 Salt/HB/Lemma7EF.lean::psiDefect_norm_le_of_ef	last	ordinary
-# read 2026-12-21: a small c makes the premise `0 ≤ log(1/(1-β₀)) - log(1/c) - …` false
+# kernel: free by its witness alone, Salt/HB/RangeAWitnesses.lean::psiDefect_norm_le_rangeA_isFree
 Salt/HB/Lemma7EF.lean::psiDefect_norm_le_rangeA	last	free
 # kernel: free by its witness alone, Salt/HB/FreeWitnesses.lean::S2_sub_S3_honestWindow_isFree
 Salt/HB/StarWindow.lean::S2_sub_S3_honestWindow	last	free
