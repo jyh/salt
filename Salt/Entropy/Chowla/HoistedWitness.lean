@@ -15,8 +15,8 @@ after `R` and nothing about it is exported, so `H₀ = R.Hhi + 1` leaves no `H` 
 `H₀ ≤ H ≤ R.Hhi`, and the statement holds whatever it concludes.
 
 This is the witness of `log_chowla_two_conditional` (`Salt/MR/RiderWitnessesSteps.lean`), which
-has the same two antecedents. The hoisted form had none: the rider gate reads the unhoisted form
-through its constant `cE`, which here is bound before `R`.
+has the same two antecedents. The hoisted form had none: the rider gate lists the unhoisted form
+by its constant `cE`, which here is bound before `R`, and this one by its floor (`later`).
 
 `log_chowla_two_conditional_hoisted_isFree` has exactly the landed statement's type, and its
 proof names no landed theorem.

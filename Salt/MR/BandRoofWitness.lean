@@ -16,10 +16,10 @@ roof `exp (31 Hhi₀ / ε) / a`, and the statement exports nothing about `x₀`.
 `x₀ = ⌈exp (31 Hhi₀ / ε)⌉₊ + 1` the window is empty, so the statement holds whatever it concludes:
 `ε = 1`, `Hhi₀ = M`, `A₀ = A = 0`.
 
-Its docstring calls it the receipt that the band's export is not inert. The band theorem it reads,
-`band_not_logChowlaFailsAff_g12b`, does export the ceilings on `x₀` that keep the window open
-(`log (a x₀) ≤ 31/ε · Hhi₀` among them); this statement drops them, and with them what it was
-written to show. Carried beside `M ≤ Hhi₀`, they would make the receipt say it.
+Its docstring says as much: it keeps no bound on `ε`, `x₀` or `ω₀`. The receipt that the band is not
+inert is `band_roof_unbounded_g12b` (same file). It keeps what the band theorem exports: the value
+of `ε`, floors for `x₀` and `ω₀`, and three ceilings, `log (a x₀) ≤ 31/ε · Hhi₀` among them. The
+witness below takes `x₀` past that ceiling, so it does not serve there.
 
 `band_Hhi_unbounded_g12b_isFree` has exactly the landed statement's type, and its proof names no
 landed theorem and no Liouville sum.

@@ -33,8 +33,8 @@ statements. This file adds the kernel's word that the five, as stated, say nothi
 What this does not say: no landed proof is wrong. The landed proofs build a threshold that does
 not depend on the arguments; the statements do not export that. No theorem consumes any of the
 five (`Salt/Chen/All.lean` names them in its roll-call only).
-Neither text gate reads this shape: the threshold's antecedent names a variable bound after it,
-which is the ordinary form, and the bound from the other side stands in a second antecedent.
+The rider gate reads this shape as `later`: the threshold's antecedent names a variable bound after
+it, and a second antecedent bounds that variable from the other side (`check_free_riders.py`).
 -/
 
 namespace Salt.Chen
