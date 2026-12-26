@@ -95,3 +95,5 @@ import Salt.MR.StandaloneWitnessesB41
 import Salt.MR.StandaloneWitnessesB42
 import Salt.MR.StandaloneWitnessesB43
 import Salt.MR.StandaloneWitnessesB44
+import Salt.HB.RangeAWitnesses
+import Salt.Chen.MiddleKWitnesses
