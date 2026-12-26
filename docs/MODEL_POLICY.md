@@ -21,8 +21,10 @@ A session's tier in `CLAUDE.md` ("Know your tier") is set by the model that answ
 whatever client runs it: Opus through Claude Code or through Google's Antigravity CLI
 is Opus-tier; Sonnet likewise. A Gemini model works at A and B until a preregistered
 paired trial against Opus on fresh C-class items passes and is ratified; only then
-does it get a C row. The routing table above names model generations as of 2026-07
-and is not updated here.
+does it get a C row. **Gemini 4 Neon has passed that trial and works at C (ratified
+2026-12-25); a Claude session that did not write it reads each of its C items before
+the item merges.** The other Gemini models stay at A and B. The routing table above
+names model generations as of 2026-07 and is not updated here.
 
 ## Escalation gates (automated cascade)
 
