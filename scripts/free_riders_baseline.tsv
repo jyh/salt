@@ -15,7 +15,8 @@ Salt/Chen/BVSum.lean::twinA1_hBV	rider	free
 Salt/Chen/ChenRows2.lean::low_rows_at_op	later	free
 # kernel: Salt/Chen/PriceAtOpWitnesses.lean::sym_rows_at_op_isFree
 Salt/Chen/ChenRows2.lean::sym_rows_at_op	later	free
-Salt/Chen/MiddleK.lean::middle_k_price	rider	unread
+# kernel: Salt/Chen/MiddleKWitnesses.lean::middle_k_price_isFree
+Salt/Chen/MiddleK.lean::middle_k_price	rider	free
 # kernel: Salt/Chen/FreeWitnesses.lean::twinA1_hBV_W_isFree
 Salt/Chen/TwinA1W.lean::twinA1_hBV_W	rider	free
 # kernel: Salt/Chen/FreeWitnesses.lean::twinA2_hBVagg_W_isFree
@@ -62,8 +63,10 @@ Salt/HB/Lemma3Uncond.lean::hb_lemma3_unconditional	rider	ordinary
 Salt/HB/Lemma3Uncond.lean::hb_lemma3_unconditional_absorbed	rider	ordinary
 # read: the `∃` binds a finite set of zeros `Z` with `m ≤ zeroMult`, not a free real; a caller who bounds every zero other than `β₀` (distance `r0` from 1, weighted sum `Sinv`) discharges both riders at whatever `Z` the proof picks
 Salt/HB/Lemma3Uncond.lean::pretenseSum_unconditional_absorbed	rider	ordinary
-Salt/HB/Lemma7EF.lean::exists_repulsion_ceiling_of_ne	later	unread
-Salt/HB/Lemma7EF.lean::psiDefect_norm_le_rangeA	rider	unread
+# kernel: Salt/HB/RangeAWitnesses.lean::exists_repulsion_ceiling_of_ne_isFree
+Salt/HB/Lemma7EF.lean::exists_repulsion_ceiling_of_ne	later	free
+# kernel: Salt/HB/RangeAWitnesses.lean::psiDefect_norm_le_rangeA_isFree
+Salt/HB/Lemma7EF.lean::psiDefect_norm_le_rangeA	rider	free
 # read: the `∃` binds a finite set of zeros `Z` with `m ≤ zeroMult`, not a free real; a caller who bounds every zero other than `β₀` (distance `r0` from 1, weighted sum `Sinv`) discharges both riders at whatever `Z` the proof picks
 Salt/HB/Lemma7F.lean::hb_chiOne_kill_at_window	rider	ordinary
 # read: the `∃` binds a finite set of zeros `Z` with `m ≤ zeroMult`, not a free real; a caller who bounds every zero other than `β₀` (distance `r0` from 1, weighted sum `Sinv`) discharges both riders at whatever `Z` the proof picks

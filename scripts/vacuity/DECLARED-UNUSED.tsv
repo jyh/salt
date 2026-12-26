@@ -17,6 +17,7 @@ Salt.Chen.box_price_at_op_isFree	2926629111	the statement of box_price_at_op its
 Salt.Chen.hNum_at_op	2548309502	it lost its last use in the O13 batches of 2026-12 and stays, because a page or a comment names it as a step	2026-12-23
 Salt.Chen.low_price_at_op_isFree	740957152	the statement of low_price_at_op itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
 Salt.Chen.low_rows_at_op_isFree	3120411977	the statement of low_rows_at_op itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
+Salt.Chen.middle_k_price_isFree	2603138844	the statement of middle_k_price itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
 Salt.Chen.sym_price_at_op_isFree	2053058673	the statement of sym_price_at_op itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
 Salt.Chen.sym_rows_at_op_isFree	2612534550	the statement of sym_rows_at_op itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
 Salt.Chen.tripleSum_le_cbar_final_W_isFree	1297532664	the statement of tripleSum_le_cbar_final_W itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
@@ -31,8 +32,10 @@ Salt.Goldbach.goldBVSum_isFree	2741199879	the statement of goldBVSum itself, by 
 Salt.Goldbach.goldTripleSum_le_cbar_final_isFree	1304510344	the statement of goldTripleSum_le_cbar_final itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.HB.S2_sub_S3_honestWindow_isFree	283740287	the statement of S2_sub_S3_honestWindow itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.HB.S2_sub_S3_window_isFree	1977360074	the statement of S2_sub_S3_window itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
+Salt.HB.exists_repulsion_ceiling_of_ne_isFree	914079756	the statement of exists_repulsion_ceiling_of_ne itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
 Salt.HB.hstar_honestWindow_isFree	2312789788	the statement of hstar_honestWindow itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.HB.hstar_window_isFree	3835255840	the statement of hstar_window itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
+Salt.HB.psiDefect_norm_le_rangeA_isFree	2721262773	the statement of psiDefect_norm_le_rangeA itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
 Salt.MR.T1_head_supplied_joint_isFree	1075328775	the statement of T1_head_supplied_joint itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.MR.T1_head_wire_isFree	2864294518	the statement of T1_head_wire itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.MR.analyticFrontier_witness_at	2367488953	it is the use of analyticFrontier_witness at its consumer; its own premise is EH (1/2), which is open, so it has no point	2026-12-23
@@ -40,6 +43,7 @@ Salt.MR.budget_head_at_mrt_floors_34_isFree	2599602704	the statement of budget_h
 Salt.MR.budget_head_at_mrt_floors_isFree	2041491187	the statement of budget_head_at_mrt_floors itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.MR.budget_head_sq_at_mrt_floors_34_isFree	2283566544	the statement of budget_head_sq_at_mrt_floors_34 itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.MR.budget_head_sq_at_mrt_floors_isFree	2884618578	the statement of budget_head_sq_at_mrt_floors itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
+Salt.MR.crossKer_grade_decayed_isFree	2558012449	the statement of crossKer_grade_decayed itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
 Salt.MR.crossKer_width_sigma_bound_isFree	507757908	the statement of crossKer_width_sigma_bound itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.MR.crossKer_width_sigma_pin_isFree	400346734	the statement of crossKer_width_sigma_pin itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.MR.dist_split_A4_N2_final_isFree	2081833836	the statement of dist_split_A4_N2_final itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23

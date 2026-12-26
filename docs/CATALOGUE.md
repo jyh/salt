@@ -1,7 +1,7 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `425da306` · source digest `0a801ae73ed5a1d3` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `1879c5f7` · source digest `c5c3703328c82637` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|---|---|
 | 27 | 25 | 9366 | 9311 | 9309 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 25177 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 25169 · corpus Prop-valued names (the hypothesis universe): 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 47 (no-hypothesis-found 40, conditional 7).
 
@@ -809,9 +809,9 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Chen.efold_alpha_le` | Salt/Chen/AlphaSide.lean:374 | sieves |
 | `Salt.Chen.efold_small_discharge` | Salt/Chen/AlphaSide.lean:419 | sieves, characters |
 | `Salt.Chen.general_BV_alpha_discharged` | Salt/Chen/AlphaSide.lean:547 | sieves |
-| `Salt.Chen.box_price_at_op` ·free-rider | Salt/Chen/AssembleA3.lean:142 | sieves |
-| `Salt.Chen.low_price_at_op` ·free-rider | Salt/Chen/AssembleA3b.lean:147 | sieves |
-| `Salt.Chen.sym_price_at_op` ·free-rider | Salt/Chen/AssembleA3b.lean:380 | sieves |
+| `Salt.Chen.box_price_at_op` ·free-rider-unread | Salt/Chen/AssembleA3.lean:142 | sieves |
+| `Salt.Chen.low_price_at_op` ·free-rider-unread | Salt/Chen/AssembleA3b.lean:147 | sieves |
+| `Salt.Chen.sym_price_at_op` ·free-rider-unread | Salt/Chen/AssembleA3b.lean:380 | sieves |
 | `Salt.Chen.razor_reduction` | Salt/Chen/Assembly.lean:200 | sieves |
 | `Salt.Chen.triplePrimeSum_le` | Salt/Chen/Assembly.lean:314 | sieves |
 | `Salt.Chen.chen_positivity` | Salt/Chen/Assembly.lean:367 | sieves |
@@ -879,8 +879,8 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Chen.blockAlphaSym_eq_blockAlphaLow_of_le` | Salt/Chen/ChenRows2.lean:112 | sieves |
 | `Salt.Chen.middle_k_band_floor` | Salt/Chen/ChenRows2.lean:136 | sieves |
 | `Salt.Chen.band_price_rows_at_op` | Salt/Chen/ChenRows2.lean:443 | sieves |
-| `Salt.Chen.low_rows_at_op` ·free-rider | Salt/Chen/ChenRows2.lean:563 | sieves |
-| `Salt.Chen.sym_rows_at_op` ·free-rider | Salt/Chen/ChenRows2.lean:676 | sieves |
+| `Salt.Chen.low_rows_at_op` ·free-rider-unread | Salt/Chen/ChenRows2.lean:563 | sieves |
+| `Salt.Chen.sym_rows_at_op` ·free-rider-unread | Salt/Chen/ChenRows2.lean:676 | sieves |
 | `Salt.Chen.chen_headline` | Salt/Chen/ChenTheorem.lean:38 | sieves |
 | `Salt.Chen.bilinTwist_eq_sum_class` | Salt/Chen/ConductorDescent.lean:75 | sieves, characters |
 | `Salt.Chen.bilinTwist_le_of_classDisc` | Salt/Chen/ConductorDescent.lean:98 | sieves, characters |
@@ -1064,7 +1064,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Chen.lambda_mass_lower` | Salt/Chen/MertensPNT.lean:310 | sieves |
 | `Salt.Chen.lambda_mass_upper` | Salt/Chen/MertensPNT.lean:317 | sieves |
 | `Salt.Chen.middle_medium_box_price_at_y` | Salt/Chen/MiddleK.lean:262 | sieves |
-| `Salt.Chen.middle_k_price` ·free-rider-unread | Salt/Chen/MiddleK.lean:336 | sieves |
+| `Salt.Chen.middle_k_price` ·free-rider | Salt/Chen/MiddleK.lean:336 | sieves |
 | `Salt.Chen.rough_divisor_crumb` | Salt/Chen/PDiag.lean:243 | sieves |
 | `Salt.Chen.nuChen_sum_divisors_le` | Salt/Chen/PDiag.lean:299 | sieves |
 | `Salt.Chen.diagAggW_le_honest` | Salt/Chen/PDiag.lean:344 | sieves |
@@ -2366,9 +2366,9 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.rpow_c_add_one` | Salt/HB/Lemma7EF.lean:508 | characters |
 | `Salt.HB.efShiftError_le_efShiftBound` | Salt/HB/Lemma7EF.lean:542 | characters |
 | `Salt.HB.re_le_repulsionCeiling_of_ne` | Salt/HB/Lemma7EF.lean:673 | characters |
-| `Salt.HB.exists_repulsion_ceiling_of_ne` ·free-rider-unread | Salt/HB/Lemma7EF.lean:708 | characters |
+| `Salt.HB.exists_repulsion_ceiling_of_ne` ·free-rider | Salt/HB/Lemma7EF.lean:708 | characters |
 | `Salt.HB.re_le_of_zeroFree_of_ne` | Salt/HB/Lemma7EF.lean:734 | characters |
-| `Salt.HB.psiDefect_norm_le_rangeA` ·free-constant ·free-rider-unread | Salt/HB/Lemma7EF.lean:760 | characters |
+| `Salt.HB.psiDefect_norm_le_rangeA` ·free-constant ·free-rider | Salt/HB/Lemma7EF.lean:760 | characters |
 | `Salt.HB.two_le_efT0` | Salt/HB/Lemma7EF.lean:813 | characters |
 | `Salt.HB.efH_pos` | Salt/HB/Lemma7EF.lean:826 | characters |
 | `Salt.HB.psiDefect_norm_le_envelope` | Salt/HB/Lemma7EF.lean:854 | characters |
@@ -5890,7 +5890,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.MR.bigXiAffU_bounded_ceiling_of_pin_b9` | Salt/MR/TierSBandU.lean:74 | characters |
 | `Salt.MR.mrtUniformityXiL2AffW_holds_flat_stride_g12b_band_bU` | Salt/MR/TierSBandU.lean:248 | characters |
 | `Salt.MR.band_not_logChowlaFailsAff_g12b` | Salt/MR/TierSBridge.lean:94 | characters |
-| `Salt.MR.band_Hhi_unbounded_g12b` ·free-rider | Salt/MR/TierSBridge.lean:173 | characters |
+| `Salt.MR.band_Hhi_unbounded_g12b` ·free-rider-unread | Salt/MR/TierSBridge.lean:173 | characters |
 | `Salt.MR.band_roof_unbounded_g12b` | Salt/MR/TierSBridge.lean:198 | characters |
 | `Salt.MR.class_scale_in_band` | Salt/MR/TierSLadder.lean:73 | characters |
 | `Salt.MR.hah9_of_le_2310` | Salt/MR/TierSLadder.lean:87 | characters |
@@ -7598,7 +7598,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.Entropy.Chowla.log_chowla_two_conditional` ·free-rider | Salt/Entropy/Chowla/SpineClose.lean:58 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformity` |
 | `Salt.Entropy.Chowla.log_chowla_two_budget_head_g_sq_count_hloCap_epsFamily` | Salt/Entropy/Chowla/SpineEpsFamily.lean:65 | entropy | `Salt.Entropy.Chowla.MRTUniformityXiL2` |
 | `Salt.Entropy.Chowla.spine_eps_constant_floor` | Salt/Entropy/Chowla/SpineEpsFence.lean:102 | entropy | `Salt.Entropy.Chowla.MRTUniformityXi` |
-| `Salt.Entropy.Chowla.log_chowla_two_conditional_hoisted` ·free-rider | Salt/Entropy/Chowla/SpineFinal.lean:361 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformity` |
+| `Salt.Entropy.Chowla.log_chowla_two_conditional_hoisted` ·free-rider-unread | Salt/Entropy/Chowla/SpineFinal.lean:361 | characters, entropy | `Salt.Entropy.Chowla.MRTUniformity` |
 | `Salt.Entropy.Chowla.log_chowla_two_final` ·free-rider | Salt/Entropy/Chowla/SpineFinal.lean:426 | entropy | `Salt.Entropy.Chowla.MRTUniformity` |
 | `Salt.Entropy.Chowla.log_chowla_two_final_xi` ·free-rider | Salt/Entropy/Chowla/SpineFinal.lean:522 | entropy | `Salt.Entropy.Chowla.MRTUniformityXi` |
 | `Salt.Entropy.Chowla.log_chowla_two_budget_head` | Salt/Entropy/Chowla/SpineFinal.lean:751 | entropy | `Salt.Entropy.Chowla.MRTUniformityXi` |

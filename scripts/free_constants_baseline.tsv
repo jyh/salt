@@ -42,7 +42,7 @@ Salt/Goldbach/A2W.lean::goldA2_hBVagg_W	last	free
 Salt/Goldbach/CountFinal.lean::goldTripleSum_le_cbar_final	last	free
 Salt/HB/CrownTheorem1.lean::hbEulerLog_tendsto	last	ordinary
 Salt/HB/Lemma7EF.lean::psiDefect_norm_le_of_ef	last	ordinary
-# read 2026-12-21: a small c makes the premise `0 ≤ log(1/(1-β₀)) - log(1/c) - …` false
+# kernel: free by its witness alone, Salt/HB/RangeAWitnesses.lean::psiDefect_norm_le_rangeA_isFree
 Salt/HB/Lemma7EF.lean::psiDefect_norm_le_rangeA	last	free
 # kernel: free by its witness alone, Salt/HB/FreeWitnesses.lean::S2_sub_S3_honestWindow_isFree
 Salt/HB/StarWindow.lean::S2_sub_S3_honestWindow	last	free
@@ -79,6 +79,7 @@ Salt/MR/HExit.lean::prop21_unconditional_clean	nested	free
 Salt/MR/HExit.lean::prop21_unconditional_final	last	free
 # kernel: free by its witness alone, Salt/MR/FreeWitnessesRamp.lean::prop21_unconditional_isFree
 Salt/MR/HalaszIdentity.lean::prop21_unconditional	last	free
+# kernel: free by its witnesses alone (where its multipliers are 0, crossKer is 0 by its own shape), Salt/MR/FreeWitnessesCross.lean::crossKer_grade_decayed_isFree
 Salt/MR/HeadGrade.lean::crossKer_grade_decayed	last	free
 # kernel: free by its witness alone (where its multiplier is 0, the left side is 0 by its own shape), Salt/MR/FreeWitnessesMoment.lean::head_second_moment_grade_isFree
 Salt/MR/HeadGrade.lean::head_second_moment_grade	last	free
