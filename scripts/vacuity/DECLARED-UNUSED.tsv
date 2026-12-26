@@ -3,7 +3,7 @@
 # no use, never that the reason is true. A row whose theorem has a use, or is gone, is RED (RED L): delete it.
 #   theorem  the full name; a private theorem with its `_private.<module>.0.` prefix, as the gate prints it
 #   tyHash   the hash of the statement that the reason was written for, from the census: another statement is RED until the row is
-#            read again (the 99 `_isFree` rows state another theorem's type, so theirs moves with it)
+#            read again (an `_isFree` row states another theorem's type, so its hash moves with it)
 #   reason   why no use is wanted. "Nobody uses it yet" is none: delete the theorem, or use it at a point
 theorem	tyHash	reason	date
 Salt.Certs.cert_bounded_gaps_of_half	3624448190	it assumes the Bombieri-Vinogradov bound for all moduli up to the square root of x, with no power of log x lost, which is not proved in this library	2026-12-24
