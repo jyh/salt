@@ -488,16 +488,6 @@ theorem vtail_meansq_damped {A : ℝ → ℂ} (hA : Continuous A) {X h₁ h₂ �
 
 /-! ## R3-d — the exit: both arms against ONE kernel weight -/
 
-/-- Adjacent frequency segments add (re-derived from `Lemma14`). -/
-private lemma vSeg_add_adj {A : ℝ → ℂ} (hA : Continuous A) {x h : ℝ}
-    (hx : 0 < x) (hxh : 0 < x + h) (p q r : ℝ) :
-    vSeg A x h p q + vSeg A x h q r = vSeg A x h p r := by
-  have hc : Continuous (fun t : ℝ => A t * uKernel x h t) :=
-    hA.mul (uKernel_continuous hx hxh)
-  rw [vSeg, vSeg, vSeg, ← mul_add,
-    intervalIntegral.integral_add_adjacent_intervals (hc.intervalIntegrable _ _)
-      (hc.intervalIntegrable _ _)]
-
 /-- **The per-segment arm.**  On a frequency segment carrying EITHER certificate — the mid-range
 one `1 ≤ (X/h₁)²·k(t)²` (paid by the landed weight-1 separation) or the far one
 `1/(1+t²) ≤ k(t)²` (paid by `vtail_meansq_damped`) — the `x`-averaged mean square is
@@ -582,8 +572,8 @@ private lemma vtail_meansq_glue {A : ℝ → ℂ} (hA : Continuous A) {X h₁ h�
         = (((1 / h₁ : ℝ) : ℂ) * vSeg A x h₁ α m - ((1 / h₂ : ℝ) : ℂ) * vSeg A x h₂ α m)
           + (((1 / h₁ : ℝ) : ℂ) * vSeg A x h₁ m β - ((1 / h₂ : ℝ) : ℂ) * vSeg A x h₂ m β) := by
     intro x hx0
-    rw [← vSeg_add_adj hA hx0 (by linarith : (0 : ℝ) < x + h₁) α m β,
-      ← vSeg_add_adj hA hx0 (by linarith : (0 : ℝ) < x + h₂) α m β]
+    rw [← vSeg_add_adjacent hA hx0 (by linarith : (0 : ℝ) < x + h₁) α m β,
+      ← vSeg_add_adjacent hA hx0 (by linarith : (0 : ℝ) < x + h₂) α m β]
     ring
   have hpt : ∀ x : ℝ, X ≤ x →
       ‖((1 / h₁ : ℝ) : ℂ) * vSeg A x h₁ α β - ((1 / h₂ : ℝ) : ℂ) * vSeg A x h₂ α β‖ ^ 2

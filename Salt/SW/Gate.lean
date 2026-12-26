@@ -371,7 +371,7 @@ theorem siegelWalfisz_holds : Salt.BV.SiegelWalfisz := by
 
 /-- **Bounded prime gaps, unconditionally.** The one-line composition of the
 just-landed gate with the already-landed `Salt.BV.bounded_gaps_of_siegelWalfisz`
-(the full Bombieri–Vinogradov + Maynard chain). This is the headline the whole
+(the whole chain, Bombieri–Vinogradov + Maynard). This is the headline the whole
 project builds toward: infinitely many pairs of primes within a bounded gap. -/
 theorem bounded_gaps_unconditional :
     ∃ C : ℕ, ∀ N : ℕ, ∃ p q : ℕ, N < p ∧ N < q ∧ p ≠ q ∧ p.Prime ∧ q.Prime ∧

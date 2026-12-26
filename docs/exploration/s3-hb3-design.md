@@ -616,7 +616,7 @@ seam holds AT the real API: `twistedMainSum s χ := s.mainSum (lamChi χ)` and
 `twistedErrSum s χ := s.errSum (lamChi χ)` elaborate with `lamChi χ : ℕ → ℝ`
 (ProbeR3c, clean). All §1 defs and the (b.1)/(b.2)/(a1)/(a3) statement SHAPES
 type-check. `errSum` unfolds to `Σ_{d∈divisors P} |w d|·|rem d|`
-(`LinearSieve.lean:318`), so (b.2)'s RHS index (`s.prodPrimes.divisors`) and abs
+(`LinearSieve.lean:321`), so (b.2)'s RHS index (`s.prodPrimes.divisors`) and abs
 structure match; (b.1)+(b.2) are termwise-sound as frozen (and correctly carry NO
 reality hypothesis — see BLOCK-1 for why (b) is right where (a1) is wrong).
 

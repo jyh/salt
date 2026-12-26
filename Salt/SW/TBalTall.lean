@@ -1334,8 +1334,8 @@ private lemma dh_repulsion_inst_tall_k1 {q : ℕ} [NeZero q] (χ : DirichletChar
 
 `dh_repulsion_ordered` with the height binder `|Im ρ| ≤ 1` **removed entirely**: the contract holds
 at every non-real zero of `L(·,χ)` in the window `16/17 ≤ Re ρ < 1`, at that zero's own base
-`Q = q(|Im ρ| + 2)`, with `b = 680` and `k = 14` UNCHANGED and a single constant `c` uniform in
-everything. In particular it holds on the tall box `|Im ρ| ≤ T` for every `T` — the ⟦TAU-EXT-2⟧
+`Q = q(|Im ρ| + 2)`, for some `b, c > 0` and `k ≥ 0` (the proof takes `b = 680`, `k = 14`), uniform
+in everything. In particular it holds on the tall box `|Im ρ| ≤ T` for every `T` — the ⟦TAU-EXT-2⟧
 deliverable, in its strongest form.
 
 Why no `T` survives: the chain reads the height only through the `zetaHol` packaging constant and
@@ -1585,7 +1585,7 @@ Two interface changes, both forced by the re-cut and both honest:
   what `dh_repulsion_tall` derives internally from `zero_free_region_all` (where `ρ.im ≠ 0` is
   exactly the hypothesis that buys the floor), lifted to the interface so that the contract can be
   used at ANY floor a caller has already established — including on the real axis;
-* the constant is bound to that `c₀`: `c ≤ c₀`, with `c` the explicit TWELVE-arm `min` tower below.
+* the constant is bound to that `c₀`: `0 < c ≤ c₀` (the proof's `c` is the TWELVE-arm `min` below).
   The binding arm is arm 2, `(c₀/32)^{17/5}` (the ρ-main row's threshold), at
   `log(1/c) = 51.736` for `c₀ = 1/126848`; every other arm sits below it (the largest competitor is
   arm 6, the Eβ row, at `48.78` — the conversion's constant `1` is what keeps it there).

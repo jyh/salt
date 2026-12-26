@@ -16,14 +16,15 @@
 #   the same two questions one step earlier, where the answer is still free.
 #
 # WHAT IT CHECKS, per ref being pushed, over the commits that ref ADDS:
-#   1. .githooks/gate_scan.py push -- ONE COMMIT AT A TIME: every message
-#      against scripts/check_commit_trailers.py's own patterns, and every line
-#      each commit INTRODUCES against both gates' patterns. commit-msg sees one
-#      message at a time and only at the moment it is written; a rebase, a
-#      cherry-pick, an --amend --no-verify, or a branch made before the hook was
-#      armed all reach a push with messages commit-msg never saw. And a line one
-#      commit adds and the next removes is in no net diff, yet both blobs are
-#      pushed: census D #3, the population only CI's --history arm could see.
+#   1. .githooks/gate_scan.py push -- ONE COMMIT AT A TIME, read from git's
+#      objects and not from a diff: the commit's message, the lines its files
+#      have and no parent's have, and its new file names, against the patterns
+#      of all three gates below. commit-msg sees one message at a time and only
+#      at the moment it is written; a rebase, a cherry-pick, an --amend
+#      --no-verify, or a branch made before the hook was armed all reach a push
+#      with messages commit-msg never saw. And the arms below read ONE net diff:
+#      a line added and then removed, and a line that `git diff` does not print
+#      as added, are pushed and are not in it (scripts/push_shapes_test.py).
 #   2. scripts/check_private_paths.py --range -- the ruled firewall line at
 #      PATHS, over the net delta (messages, added lines, and the pin audit).
 #   5. scripts/check_cert_imports.py --rev -- SaltC1/Cert54/ imports Mathlib
@@ -62,8 +63,9 @@ TRAILER_GATE=scripts/check_commit_trailers.py
 SUBJECT_GATE=scripts/check_pr_descriptions.py
 INFRA_GATE=scripts/check_infra_names.py
 CERT_GATE=scripts/check_cert_imports.py
-HISTORY_BASELINE=scripts/private_paths_history_baseline.tsv
 SCAN="$(cd "$(dirname "$0")" && pwd)/gate_scan.py"
+# a local `git replace` shows every command below another object than the one that is pushed
+export GIT_NO_REPLACE_OBJECTS=1
 
 # Interpreter chosen by EXECUTION, never by `command -v` -- on Windows the Store
 # ships an app-execution-alias stub named `python3` that is on PATH, answers the
@@ -89,28 +91,112 @@ for need in "$ROOT/$GATE" "$ROOT/$TRAILER_GATE" "$ROOT/$SUBJECT_GATE" "$ROOT/$IN
     exit 1
   fi
 done
-BASELINE_ARG=
-[ -f "$ROOT/$HISTORY_BASELINE" ] && BASELINE_ARG="$ROOT/$HISTORY_BASELINE"
+# could_not_run <gate> <range> <exit>: a gate that could not look. It names no finding, because there is none.
+could_not_run() {
+  echo "pre-push REFUSED: $1 could NOT RUN on $2 (exit $3). Its line above says what it could not read." >&2
+  echo "  No commit was judged: do not reword one. In a sparse worktree the gate's data" >&2
+  echo "  files may not be on disk: git sparse-checkout add '/scripts/'" >&2
+}
+# THE LISTS OF ACCEPTED FINDINGS HAVE TO BE ON DISK. A gate takes a list that is not there for an empty one and calls a line that stands
+#   accepted a finding, with the advice to rewrite the commit. git knows which lists this tree has: one that it tracks and that is not on disk
+#   is a sparse worktree without them.
+NOLIST=$(git -C "$ROOT" ls-files -- 'scripts/private_paths_*.tsv' 'scripts/infra_names_*.tsv' 'scripts/subject_debt_*.tsv' |
+         while read -r list; do [ -f "$ROOT/$list" ] || printf ' %s' "$list"; done)
+if [ -n "$NOLIST" ]; then
+  echo "pre-push REFUSED: a list of accepted findings is not on disk:$NOLIST" >&2
+  echo "  No commit was judged: do not reword one. In a sparse worktree: git sparse-checkout add '/scripts/'" >&2
+  exit 1
+fi
+
+# EVERY PUSH IS JUDGED BY ORIGIN's REFS, whichever remote it goes to. origin is the public forge, so a commit it has is public already, and
+#   sending it to another remote discloses nothing new. A push elsewhere says so in its receipt (prove_pre_push.sh ARM 26). $1, the remote's
+#   name, is never printed: it can be a URL. LIMIT: in a clone whose origin is NOT the public remote, what origin has is not read on its way out.
+BRNOTE=
+[ -n "${1:-}" ] && [ "$1" != origin ] && BRNOTE=" [judged by origin's refs: what origin has is public already and was not read again]"
 
 # origin's default branch, for the base of a ref origin does not yet have.
+# row 297 (saltbench #534, kent's F4 on saltbench #533, the class): FULL ref names. The loop named the bare origin/main, which a tag
+#   or local head of that name outranks: the merge-base was then the decoy's commit and it went unscanned (prove_pre_push.sh ARM
+#   FR-loop). `--short` already disambiguated against a tag; the full name needs no such care, and the two arms hand back one spelling.
 default_remote_branch() {
-  d=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null)
-  if [ -n "${d:-}" ]; then printf '%s\n' "$d"; return 0; fi
-  for b in origin/main origin/master; do
-    if git rev-parse --verify --quiet "$b" >/dev/null 2>&1; then
-      printf '%s\n' "$b"; return 0
-    fi
+  d=$(git symbolic-ref --quiet refs/remotes/origin/HEAD 2>/dev/null)
+  # an origin/HEAD that names a branch this clone no longer has answers nothing: the loop is asked then (prove_pre_push.sh ARM MIi)
+  if [ -n "${d:-}" ] && git rev-parse --verify --quiet "$d" >/dev/null 2>&1; then printf '%s\n' "$d"; return 0; fi
+  # one question for both names, because `rev-parse` answers "no such ref" and "git failed" alike: here none is an empty answer with code 0.
+  #   git takes each name as a folder too (a branch master/x), so a line counts only when it is the name.
+  have=$(git for-each-ref --format='%(refname)' refs/remotes/origin/main refs/remotes/origin/master 2>/dev/null) || return 2
+  for b in refs/remotes/origin/main refs/remotes/origin/master; do
+    if printf '%s\n' "$have" | grep -qxF "$b"; then printf '%s\n' "$b"; return 0; fi
   done
   return 1
+}
+
+# Does this push go to origin itself under another spelling (its URL, a second remote)? Then this clone's copy of origin's refs is not believed when origin
+#   can not be asked: it holds what a purge took back. When git can not say where origin is: yes (prove_pre_push.sh ARM 30d to 30u). LIMIT: not taken for
+#   origin are a host alias of ssh, a host with a last dot, `www.`, and `/r/.git` for `/r`.
+place() { sed -E 's,^[a-z+]+://,,; s,^[^/@]*@,,; s,^([^/:]+)(:[0-9]+)?[:/]+,\1/,; s,/+$,,; s,\.git$,,' | tr '[:upper:]' '[:lower:]'; }
+#   A clone without a copy of a ref of origin has nothing to believe: every commit is read. ORIGIN's COPIES STAND ONE LEVEL BELOW refs/remotes/origin/.
+#   Where there is none, a deeper name is a branch of origin's own with a slash in it, or the branch of a remote named `origin/sub`: of the second
+#   alone when no remote `origin` is configured.
+to_origin() {
+  o=$(git for-each-ref --count=1 --format='%(refname)' 'refs/remotes/origin/*' 2>/dev/null) || return 0
+  if [ -z "$o" ]; then
+    o=$(git for-each-ref --count=1 --format='%(refname)' refs/remotes/origin/ 2>/dev/null) || return 0
+    [ -n "$o" ] || return 1
+    git config --get-regexp '^remote\.origin\.' > /dev/null 2>&1; [ $? -ne 1 ] || return 1
+  fi
+  o=$( { git remote get-url --all origin && git remote get-url --push --all origin; } 2>/dev/null ) || return 0
+  printf '%s\n' "$o" | place | grep -qxF -e "$(printf '%s\n' "$1" | place)"
 }
 
 # git feeds the ref lines on stdin. Read them ALL first: the loop below runs
 # commands that inherit this stdin, and a consumer inside the loop would eat the
 # refs it has not read yet -- silently checking fewer refs than were pushed.
 TMPIN=$(mktemp) || { echo "pre-push REFUSED: mktemp failed." >&2; exit 1; }
-cleanup() { [ -n "${TMPIN:-}" ] && rm -f -- "$TMPIN"; }
+TIPS=; PUBLIC=
+cleanup() { for t in "${TMPIN:-}" "${TIPS:-}" "${PUBLIC:-}"; do [ -n "$t" ] && rm -f -- "${t:?}"; done; }
 trap cleanup EXIT
 cat > "$TMPIN"
+
+# WHAT ORIGIN HAS NOW, asked ONCE, before any ref is judged (saltbench #560). Every arm below asks "does origin have this commit already?", and each used to
+#   answer from this clone's refs/remotes/origin/*. After a purge those still name the removed commits, so a clone that had not fetched could push
+#   them back: as main, by URL, as another branch, under one clean commit, under a tag (prove_pre_push.sh ARM MIg to MIw). Now:
+#     a commit is public when a tip that origin has NOW reaches it (on_origin);
+#     when origin's default branch no longer holds this clone's copy of it (rewritten, taken back, gone), nothing is pushed before a fetch.
+#   MOVED ON (somebody else pushed) is not that: the new tip is fetched as an object, no ref of this clone is written, and the push goes on.
+#   LIMIT: a commit that only a ref outside refs/heads/ holds at origin (a tag, a pull request) is read again, which refuses too much, never too little.
+TIPS=$(mktemp) && PUBLIC=$(mktemp) || { echo "pre-push REFUSED: mktemp failed." >&2; exit 1; }
+STALE=
+DEF=$(default_remote_branch); [ $? -ne 2 ] || STALE="the default branch of origin could not be looked up here"
+# What the gates' lists of accepted findings go by: a row accepts a finding in a commit that origin has. When origin could not be asked they are
+#   given nothing, so that no row accepts anything: a commit that a purge took back still stands in this clone's copy of origin's refs (row 745).
+LISTS=$PUBLIC
+if git ls-remote --heads origin < /dev/null > "$TIPS" 2>/dev/null; then
+  if [ -n "$DEF" ]; then
+    DEFREF=refs/heads/${DEF#refs/remotes/origin/}
+    COPY=$(git rev-parse --verify --quiet "$DEF")
+    TIP=$(awk -v r="$DEFREF" '$2 == r { print $1 }' "$TIPS")
+    if [ "$TIP" != "$COPY" ]; then
+      git cat-file -e "$TIP" 2>/dev/null \
+        || git -c gc.auto=0 -c maintenance.auto=false fetch -q --no-tags --no-write-fetch-head --refmap= origin "$DEFREF" < /dev/null > /dev/null 2>&1
+      git merge-base --is-ancestor "$COPY" "$TIP" 2>/dev/null \
+        || STALE="${DEFREF} on origin is not what this clone last fetched, and does not hold it any more (origin has ${TIP:-no such branch})"
+    fi
+  fi
+elif [ -n "$BRNOTE" ] && ! to_origin "${2:-}"; then
+  # One level below refs/remotes/origin/ and no further: a remote named `origin/sub` keeps its branches there too, one level down, and git leaves
+  #   them behind after `git remote remove origin/sub`. A branch of origin's own with a slash in its name is passed by with them, so its commits
+  #   are read again, which refuses too much, never too little (prove_pre_push.sh ARM 30o and 30t).
+  git for-each-ref --format='%(objectname)%09%(refname)' 'refs/remotes/origin/*' > "$TIPS"
+  BRNOTE="$BRNOTE [origin could not be asked what it has now: this clone's copy of its refs was believed, and no list accepted a finding]"
+  LISTS=/dev/null
+else
+  STALE="origin could not be asked what it has now"
+fi
+# "^<sha>" for each of those tips that is a commit of this repository
+cut -f1 "$TIPS" | git cat-file --batch-check='%(objectname) %(objecttype)' | sed -n 's/^\([0-9a-f]*\) commit$/^\1/p' > "$PUBLIC"
+new_to_origin() { { printf '%s\n' "$1"; cat "$PUBLIC"; } | git rev-list --topo-order --stdin; }   # the commits of $1 that no tip of origin reaches, no parent before its child, whatever the dates say
+on_origin() { _new=$(new_to_origin "$1") && [ -z "$_new" ]; }
 
 status=0
 seen=0
@@ -128,61 +214,88 @@ while read -r local_ref local_sha remote_ref remote_sha; do
       ;;
   esac
 
-  # ---- A NEW TAG WHOSE COMMIT ORIGIN ALREADY HAS (the helm's ask, 2026-10-15) ---
-  # `merge-base <default> <tag-object>` peels to the tagged commit, and the guard
-  # below compares that commit with `rev-parse <tag-object>` -- the TAG OBJECT --
-  # so for an annotated tag on a commit that is already public the range is
-  # <commit>..<tag-object>, which lists ZERO commits, and every arm correctly
-  # refuses "an empty scan is not clean". What such a push ADDS is the tag object,
-  # so that is what is scanned: its raw text and message, by gate_scan.py `tag`.
-  # ONLY this shape is let through: a NEW refs/tags/ ref, peelable to a commit that
-  # is an ancestor of the remote's default branch. A tag on an unpushed commit
-  # falls through to the range arms below and scans that commit; a branch with an
-  # empty range is still refused.
-  case "${remote_ref:-}" in
+  if [ -n "$STALE" ]; then
+    echo "pre-push REFUSED: ${STALE}." >&2
+    echo "  ${local_ref:-<ref>} -> ${remote_ref:-<ref>} could publish commits again that were removed there. Run: git fetch --prune origin" >&2
+    echo "  -- then look at what changed, and push: it is read as any other push is." >&2
+    status=1
+    continue
+  fi
+
+  # ---- THE REF's NAME, first and for every ref: a merge subject will quote it. Asked further down, it was never asked of a ref whose
+  #      commits origin already has (prove_pre_push.sh ARM 25i and 25j).
+  refbad=0
+  if ! ( cd "$ROOT" && "$PY" "$SUBJECT_GATE" --ref "${remote_ref:-}" ) < /dev/null; then
+    case "${remote_ref:-}" in
+      refs/tags/*) echo "pre-push REFUSED: the pushed tag name carries a refused word." >&2 ;;
+      *) echo "pre-push REFUSED: the pushed ref name carries a refused word. Push the" >&2
+         echo "  work under a neutral branch name: a merge subject will quote this one." >&2 ;;
+    esac
+    refbad=1
+  fi
+
+  # ---- A TAG: ITS OBJECT IS READ ON EVERY PUSH, new or moved (the helm's ask, 2026-10-15; widened by saltbench #541) ---
+  # The range arms below read COMMITS. An annotated tag is an object of its own, with a message of its own, so gate_scan.py `tag` reads
+  # that first, whatever the tag points at. Then one question decides the rest: does origin already have the tagged commit?
+  #   YES: the push adds no commit, only the tag object. Done here, because a range over it lists ZERO commits and every arm
+  #        correctly refuses "an empty scan is not clean". A tag MOVED to such a commit is the same case.
+  #   NO:  the tag brings commits with it: the range arms below scan them, and a finding in the tag object still refuses the push.
+  # A tag that does not lead to a commit (a blob, a tree) is refused: no arm here can read what it would publish.
+  # A branch with an empty range is still refused.
+  # The OBJECT decides as well as the name (saltbench #541): a tag object, a blob or a tree pushed to a ref outside refs/tags/ comes here too.
+  TAGNOTE=
+  KIND=${remote_ref:-}
+  [ "$(git cat-file -t "$local_sha" 2>/dev/null)" = commit ] || KIND=refs/tags/not-a-commit
+  case "$KIND" in
     refs/tags/*)
-      if [ -z "${remote_sha:-}" ] || [ "$remote_sha" = "$ZERO" ]; then
-        TGT=$(git rev-parse --verify --quiet "${local_sha}^{commit}" 2>/dev/null) || TGT=
-        TDEF=$(default_remote_branch) || TDEF=
-        if [ -n "$TGT" ] && [ -n "$TDEF" ] && git merge-base --is-ancestor "$TGT" "$TDEF" 2>/dev/null; then
-          tbad=0
-          if ! ( cd "$ROOT" && "$PY" "$SUBJECT_GATE" --ref "${remote_ref:-}" ) < /dev/null; then
-            echo "pre-push REFUSED: the pushed tag name carries a refused word." >&2
-            tbad=1
-          fi
-          ttype=$(git cat-file -t "$local_sha" 2>/dev/null) || ttype=
-          if [ "$ttype" = "tag" ]; then
-            trc=0
-            # The infra-name gate is optional: a repository without one scans the rest and says so.
-            TINFRA=
-            [ -n "${INFRA_GATE:-}" ] && [ -f "$ROOT/$INFRA_GATE" ] && TINFRA="--infra-gate $ROOT/$INFRA_GATE"
-            # shellcheck disable=SC2086
-            ( cd "$ROOT" && "$PY" "$SCAN" tag --trailers-gate "$ROOT/$TRAILER_GATE" \
-                --paths-gate "$ROOT/$GATE" --subject-gate "$ROOT/$SUBJECT_GATE" \
-                $TINFRA "$local_sha" ) < /dev/null || trc=$?
-            if [ "$trc" -ne 0 ]; then
-              if [ "$trc" -eq 1 ]; then
-                echo "pre-push REFUSED: the tag object ${local_sha} carries a forbidden shape (named above)." >&2
-              else
-                echo "pre-push REFUSED: the tag-object scan could NOT RUN on ${local_sha} (exit ${trc})." >&2
-              fi
-              tbad=1
-            fi
-            tnote="annotated tag object scanned"
-          elif [ "$ttype" = "commit" ]; then
-            tnote="LIGHTWEIGHT tag: no tag object, nothing but the ref name is new"
-          else
-            echo "pre-push REFUSED: ${local_sha} is a ${ttype:-<unreadable>}, not a tag or a commit." >&2
-            tbad=1
-            tnote=
-          fi
-          if [ "$tbad" -ne 0 ]; then
-            status=1
-          else
-            echo "pre-push OK [tag: ref name + tag object vs trailer, private-paths, subject, infra-names]: ${local_ref:-<ref>} -> ${remote_ref}, NO commit scanned BECAUSE ${TGT} is already an ancestor of ${TDEF} (public); ${tnote}."
-          fi
-          continue
+      TGT=$(git rev-parse --verify --quiet "${local_sha}^{commit}" 2>/dev/null) || TGT=
+      if [ -z "$TGT" ]; then
+        echo "pre-push REFUSED: ${remote_ref} does not lead to a commit, and no arm of this hook can read what it would publish." >&2
+        status=1
+        continue
+      fi
+      tnote="LIGHTWEIGHT tag: no tag object, nothing but the ref name is new"
+      # everything but a commit is read as a tag object: an answer that did not come is no answer that there is none
+      if [ "$(git cat-file -t "$local_sha" 2>/dev/null)" != "commit" ]; then
+        tnote="annotated tag object scanned"
+        TAGNOTE=" + the tag object"
+        trc=0
+        # The infra-name gate is optional: a repository without one scans the rest and says so.
+        TINFRA=
+        [ -n "${INFRA_GATE:-}" ] && [ -f "$ROOT/$INFRA_GATE" ] && TINFRA="$ROOT/$INFRA_GATE"
+        ( cd "$ROOT" || exit 3
+          if [ -n "$TINFRA" ]; then set -- --infra-gate "$TINFRA"; else set --; fi   # one argument, whatever is in the path
+          "$PY" "$SCAN" tag --trailers-gate "$ROOT/$TRAILER_GATE" \
+            --paths-gate "$ROOT/$GATE" --subject-gate "$ROOT/$SUBJECT_GATE" \
+            "$@" "$local_sha" ) < /dev/null || trc=$?
+        if [ "$trc" -eq 1 ]; then
+          echo "pre-push REFUSED: the tag object ${local_sha} carries a forbidden shape (named above)." >&2
+          refbad=1
+        elif [ "$trc" -ne 0 ]; then
+          echo "pre-push REFUSED: the tag-object scan could NOT RUN on ${local_sha} (exit ${trc})." >&2
+          refbad=1
         fi
+      fi
+      THAS=
+      if [ -n "$DEF" ] && git merge-base --is-ancestor "$TGT" "$DEF" 2>/dev/null; then
+        THAS="is already an ancestor of ${DEF} (public)"
+      elif on_origin "$TGT"; then
+        THAS="is already on a branch of origin (public)"
+      elif [ -n "${remote_sha:-}" ] && [ "$remote_sha" != "$ZERO" ] \
+           && RTGT=$(git rev-parse --verify --quiet "${remote_sha}^{commit}" 2>/dev/null) \
+           && git merge-base --is-ancestor "$TGT" "$RTGT" 2>/dev/null; then
+        # the remote pushed to has it under this very ref: a tag re-annotated on a commit that no branch there holds. It need not be
+        #   origin, and its name is not printed (prove_pre_push.sh ARM 26d)
+        THAS="is already under this ref's present target on origin (public)"
+        [ -n "$BRNOTE" ] && THAS="is already under this ref's present target on the remote pushed to"
+      fi
+      if [ -n "$THAS" ]; then
+        if [ "$refbad" -ne 0 ]; then
+          status=1
+        else
+          echo "pre-push OK [tag: ref name + tag object vs trailer, private-paths, subject, infra-names]: ${local_ref:-<ref>} -> ${remote_ref}, NO commit scanned BECAUSE ${TGT} ${THAS}; ${tnote}.${BRNOTE}"
+        fi
+        continue
       fi
       ;;
   esac
@@ -201,8 +314,26 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     # refuses "scanned ZERO commits". prove_pre_push.sh ARM 3b drives it.
     RANGE="${remote_sha}..${local_sha}"
     WHY="delta against the remote tip"
+    # row 297 (saltbench #535, row 298 there: the twin of Scrub's row 280): a push that MERGES the default branch into this one.
+    #   remote..local then holds the mainline's own commits, and a line the mainline carries as residue refused a clean branch push
+    #   (prove_pre_push.sh ARM MI). When the merge-base with the default branch is NOT under the remote tip, this push brought the
+    #   mainline in, and what is new is what the branch adds over it. A push to the default branch itself keeps the remote tip (its
+    #   merge-base IS under it).
+    MB=
+    [ -n "$DEF" ] && MB=$(git merge-base "$DEF" "$local_sha" 2>/dev/null)
+    # The new tip is ON the default branch (a branch fast-forwarded along it): every commit it gains is public already, and scanning
+    #   them again refused the push for the mainline's own residue (prove_pre_push.sh ARM MIe).
+    if [ -n "${MB:-}" ] && [ "$MB" = "$(git rev-parse "$local_sha")" ]; then
+      if [ "$refbad" -ne 0 ]; then status=1; continue; fi
+      echo "pre-push OK: ${local_ref:-<ref>} -> ${remote_ref:-<ref>} adds NO commit that origin does not already have (its tip is on $DEF); nothing to scan.${BRNOTE}"
+      continue
+    fi
+    if [ -n "${MB:-}" ] && [ "$MB" != "$(git rev-parse "$local_sha")" ] \
+       && ! git merge-base --is-ancestor "$MB" "$remote_sha" 2>/dev/null; then
+      RANGE="${MB}..${local_sha}"
+      WHY="this push brought $DEF in ($MB is not under the remote tip): what the branch adds over it"
+    fi
   else
-    DEF=$(default_remote_branch) || DEF=
     MB=
     [ -n "$DEF" ] && MB=$(git merge-base "$DEF" "$local_sha" 2>/dev/null)
     if [ -n "${MB:-}" ] && [ "$MB" != "$(git rev-parse "$local_sha")" ]; then
@@ -211,9 +342,14 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     else
       # The merge-base arm degenerates when the pushed ref IS the default
       # branch's tip, or is an ancestor of it. Bound the new commits directly.
-      NEW=$(git rev-list "$local_sha" --not --remotes=origin 2>/dev/null)
+      if ! NEW=$(new_to_origin "$local_sha"); then
+        echo "pre-push REFUSED: the commits of ${local_ref:-<ref>} that origin lacks could not be listed." >&2
+        status=1
+        continue
+      fi
       if [ -z "${NEW:-}" ]; then
-        echo "pre-push OK: ${local_ref:-<ref>} -> ${remote_ref:-<ref>} adds NO commit that origin does not already have; nothing to scan."
+        if [ "$refbad" -ne 0 ]; then status=1; continue; fi
+        echo "pre-push OK: ${local_ref:-<ref>} -> ${remote_ref:-<ref>} adds NO commit that origin does not already have; nothing to scan.${BRNOTE}"
         continue
       fi
       OLDEST=$(printf '%s\n' "$NEW" | tail -1)
@@ -226,7 +362,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
         # contains it. Stated, never hidden: on a one-dot range the --range
         # gate's file arm cannot run (`git diff <one-dot>` compares the WORKING
         # TREE, not a delta), so arm 2 scans BY MESSAGE ONLY. Arm 1 is not
-        # limited that way: it diffs a root commit against the empty tree.
+        # limited that way: it reads each commit's own files.
         RANGE="$local_sha"
         WHY="ROOT COMMIT in the delta -- one-dot range, --range gate MESSAGE ARM ONLY; arm 1 still reads every commit's content"
       fi
@@ -234,37 +370,32 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   fi
 
   bad=0
-  TAGNOTE=
 
   # ---- ARM 1: per commit, with the gates' own patterns -----------------------
   # gate_scan.py exits 0 clean, 1 on a finding, 2 when it could not look. Both
   # non-zero codes refuse: a scan that could not run is not a clean scan.
   scan_rc=0
-  if [ -n "$BASELINE_ARG" ]; then
-    ( cd "$ROOT" && "$PY" "$SCAN" push --trailers-gate "$ROOT/$TRAILER_GATE" \
-        --paths-gate "$ROOT/$GATE" --history-baseline "$BASELINE_ARG" "$RANGE" ) < /dev/null || scan_rc=$?
-  else
-    ( cd "$ROOT" && "$PY" "$SCAN" push --trailers-gate "$ROOT/$TRAILER_GATE" \
-        --paths-gate "$ROOT/$GATE" "$RANGE" ) < /dev/null || scan_rc=$?
-  fi
-  if [ "$scan_rc" -ne 0 ]; then
-    if [ "$scan_rc" -eq 1 ]; then
-      echo "pre-push REFUSED: a commit in ${RANGE} carries a forbidden shape (named above)." >&2
-    else
-      echo "pre-push REFUSED: the per-commit scan could NOT RUN on ${RANGE} (exit ${scan_rc})." >&2
-    fi
+  ( cd "$ROOT" && "$PY" "$SCAN" push --trailers-gate "$ROOT/$TRAILER_GATE" --paths-gate "$ROOT/$GATE" \
+      --infra-gate "$ROOT/$INFRA_GATE" --public "$LISTS" "$RANGE" ) < /dev/null || scan_rc=$?
+  if [ "$scan_rc" -gt 1 ]; then
+    could_not_run "the per-commit scan" "$RANGE" "$scan_rc"; bad=1
+  elif [ "$scan_rc" -ne 0 ]; then
+    echo "pre-push REFUSED: a commit in ${RANGE} carries a forbidden shape (named above)." >&2
     echo "  This repository is PUBLIC; the 2026-08-16 purge's scope is standing law." >&2
     echo "  Rewrite those commits BEFORE the push -- amend or rebase them, never fix" >&2
     echo "  forward: a later commit that removes a line leaves the blob in the one" >&2
     echo "  that added it, and the old object stays served by sha until the forge" >&2
     echo "  collects it." >&2
-    echo "    git rebase -i --exec 'git commit --amend --no-edit' <base>" >&2
+    echo "    git rebase -i <base>    # mark each commit named above: reword (a message) or edit (a file); take the line out" >&2
     bad=1
   fi
 
   # ---- ARM 2: the ruled firewall line at PATHS ------------------------------
   # </dev/null so the gate cannot consume the ref lines still queued above.
-  if ! ( cd "$ROOT" && "$PY" "$GATE" --range "$RANGE" ) < /dev/null; then
+  arm_rc=0; ( cd "$ROOT" && "$PY" "$GATE" --range "$RANGE" ) < /dev/null || arm_rc=$?
+  if [ "$arm_rc" -gt 1 ]; then
+    could_not_run "the private-paths gate" "$RANGE" "$arm_rc"; bad=1
+  elif [ "$arm_rc" -ne 0 ]; then
     echo "pre-push REFUSED: the private-paths gate RED on ${RANGE} (${local_ref:-<ref>} -> ${remote_ref:-<ref>})." >&2
     echo "  The findings above name the commit or the added line. Fix them here," >&2
     echo "  where it is still free: once pushed, the objects are served by sha." >&2
@@ -272,7 +403,12 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   fi
 
   # ---- ARM 3: lane names and family references in what the push adds ------
-  if ! ( cd "$ROOT" && "$PY" "$SUBJECT_GATE" --range "$RANGE" ) < /dev/null; then
+  # Any exit above 1 is "could not look" (a sparse worktree without the gate's baseline, a range git cannot read): still
+  # a refusal, but no commit was judged, so the advice to reword one would be wrong.
+  arm_rc=0; ( cd "$ROOT" && "$PY" "$SUBJECT_GATE" --range "$RANGE" --public "$LISTS" ) < /dev/null || arm_rc=$?
+  if [ "$arm_rc" -gt 1 ]; then
+    could_not_run "the subject gate" "$RANGE" "$arm_rc"; bad=1
+  elif [ "$arm_rc" -ne 0 ]; then
     echo "pre-push REFUSED: the subject gate RED on ${RANGE} (${local_ref:-<ref>} -> ${remote_ref:-<ref>})." >&2
     echo "  The findings above name the commit and the surface, never the word." >&2
     echo "  Reword the commit now (amend or rebase): a pushed subject stays in" >&2
@@ -282,7 +418,10 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   # ---- ARM 4: no NEW host or account name in what the push adds (ruling 3, 2026-10-07) ----
   # The ratchet form: an added line byte-identical to a baselined line of the same file passes
   # (a verbatim move); an edited line that keeps a name is NEW. CI runs the same arm.
-  if ! ( cd "$ROOT" && "$PY" "$INFRA_GATE" --range "$RANGE" ) < /dev/null; then
+  arm_rc=0; ( cd "$ROOT" && "$PY" "$INFRA_GATE" --range "$RANGE" ) < /dev/null || arm_rc=$?
+  if [ "$arm_rc" -gt 1 ]; then
+    could_not_run "the infrastructure-name gate" "$RANGE" "$arm_rc"; bad=1
+  elif [ "$arm_rc" -ne 0 ]; then
     echo "pre-push REFUSED: the infrastructure-name gate RED on ${RANGE} (${local_ref:-<ref>} -> ${remote_ref:-<ref>})." >&2
     echo "  The findings above name file:line, never the name. Drop the name from the" >&2
     echo "  line (a role word, a pool number); the baseline grows only by a reviewed act." >&2
@@ -302,48 +441,15 @@ while read -r local_ref local_sha remote_ref remote_sha; do
       bad=1
     fi
   fi
-  if ! ( cd "$ROOT" && "$PY" "$SUBJECT_GATE" --ref "${remote_ref:-}" ) < /dev/null; then
-    echo "pre-push REFUSED: the pushed ref name carries a refused word. Push the" >&2
-    echo "  work under a neutral branch name: a merge subject will quote this one." >&2
-    bad=1
-  fi
 
-  # ---- ARM 6: the TAG OBJECT of a tag on a NOT-yet-public commit (x86lean row 221) ----
-  # The tag branch above scans a tag object only when its commit is already public; a tag on an
-  # unpushed commit falls through to the arms above, which read COMMITS and never the tag object, so
-  # its message and tagger were read by no arm, for any gate (driven: a private path in such a tag's
-  # message landed in the prover's scratch remote). The push adds that object too, so the same
-  # `gate_scan.py tag` runs here.
-  case "${remote_ref:-}" in
-    refs/tags/*)
-      if [ "$(git cat-file -t "$local_sha" 2>/dev/null)" = "tag" ]; then
-        TINFRA6=
-        [ -n "${INFRA_GATE:-}" ] && [ -f "$ROOT/$INFRA_GATE" ] && TINFRA6="--infra-gate $ROOT/$INFRA_GATE"
-        trc6=0
-        # shellcheck disable=SC2086
-        ( cd "$ROOT" && "$PY" "$SCAN" tag --trailers-gate "$ROOT/$TRAILER_GATE" \
-            --paths-gate "$ROOT/$GATE" --subject-gate "$ROOT/$SUBJECT_GATE" \
-            $TINFRA6 "$local_sha" ) < /dev/null || trc6=$?
-        if [ "$trc6" -ne 0 ]; then
-          if [ "$trc6" -eq 1 ]; then
-            echo "pre-push REFUSED: the tag object ${local_sha} carries a forbidden shape (named above)." >&2
-          else
-            echo "pre-push REFUSED: the tag-object scan could NOT RUN on ${local_sha} (exit ${trc6})." >&2
-          fi
-          bad=1
-        fi
-        TAGNOTE=" + the tag object"
-      fi
-      ;;
-  esac
-
+  [ "$refbad" -ne 0 ] && bad=1
   if [ "$bad" -ne 0 ]; then
     status=1
     continue
   fi
 
   n=$(git rev-list --count "$RANGE" 2>/dev/null) || n="?"
-  echo "pre-push OK [per-commit trailer+paths + private-paths --range + subject gate --range + infra-names --range + ${CERT_NOTE}${TAGNOTE}]: ${local_ref:-<ref>} -> ${remote_ref:-<ref>}, range ${RANGE} (${WHY}), ${n} commit(s) scanned."
+  echo "pre-push OK [per-commit trailers+paths+names + private-paths --range + subject gate --range + infra-names --range + ${CERT_NOTE}${TAGNOTE}]: ${local_ref:-<ref>} -> ${remote_ref:-<ref>}, range ${RANGE} (${WHY}), ${n} commit(s) scanned.${BRNOTE}"
 done < "$TMPIN"
 
 if [ "$seen" -eq 0 ]; then

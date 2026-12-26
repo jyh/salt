@@ -210,9 +210,9 @@ theorem abs_tail_le {x : ℝ} (hx : 2 ≤ x) :
     _ = 6 * ∫ t in Set.Ioi x, (t * Real.log t ^ 2)⁻¹ := integral_const_mul _ _
     _ = 6 * (Real.log x)⁻¹ := by rw [integral_invtlogsq_Ioi hx]
 
-/-- **The sharp Mertens second theorem.**  There is a constant `M` (the
-Meissel–Mertens constant, identified as `γ − B` only downstream) with
-`|Σ_{p≤n} 1/p − (log log n + M)| ≤ 12 / log n` for all `n ≥ 2`. -/
+/-- **The sharp Mertens second theorem.**  There are a constant `M` (the
+Meissel–Mertens constant, identified as `γ − B` only downstream) and a `C ≥ 0` with
+`|Σ_{p≤n} 1/p − (log log n + M)| ≤ C / log n` for all `n ≥ 2` (the proof takes `C = 12`). -/
 theorem mertens_second_sharp :
     ∃ M : ℝ, ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 2 ≤ n →
       |(∑ p ∈ (Finset.range (n+1)).filter Nat.Prime, (1:ℝ)/p)

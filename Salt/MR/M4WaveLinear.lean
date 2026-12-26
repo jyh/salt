@@ -687,40 +687,7 @@ theorem m4_door_tail_supply_L_gk (K : ℕ) :
     hgate hdom (doorRow_ha1_L_gk K χ M Xd) (fun n hn => doorRow_hasupp_L_gk K χ M Xd n hn) hP83
     hthr habs hgrade hthr2
 
-/-! ### `M4DoorRow` :602 — `m4_door_tail_supply_end_gk` -/
-/-- **THE DOOR ROW'S TAIL TRIPLE, WITH THE ENDPOINT CRUMB, AT THE G-LEVER**
-(`m4_door_tail_supply_end_L_gk`). -/
-theorem m4_door_tail_supply_end_L_gk (K : ℕ) :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ (q : ℕ) (χ : DirichletCharacter ℂ q) (M P Q Xd N : ℕ) (X ε : ℝ),
-        (Xd : ℝ) = X → (N : ℝ) = 2 * X → 0 < X → 256 ≤ Real.log X →
-        2 ≤ P → P ≤ Q → 1 ≤ Xd →
-        100 * Real.log Q ≤ Real.log Xd →
-        ((Nat.sqrt Xd : ℝ) + 1) * ∏ p ∈ primeBand P Q, (1 + 3 / (p : ℝ))
-            ≤ (Xd : ℝ) * (Real.log P / Real.log Q) →
-        P83 X theta293 ≤ (P : ℝ) →
-        10752 * Real.logb 2 (2 * X) ≤ (Real.log X) ^ (2 : ℝ) →
-        8640 ≤ (Real.log X) ^ ε →
-        Real.log (P : ℝ) / Real.log (Q : ℝ)
-          ≤ 2 * (Real.log (Real.log X) * (Real.log X) ^ (-theta293)) →
-        2688 * C * Real.log (Real.log X) ≤ (Real.log X) ^ ε →
-        (∑ n ∈ (Finset.Icc 1 N).filter (fun n => blockOmega P Q n = 0),
-              ‖winCutH Xd (doorChiCoeff_L_gk K χ M) n‖ ^ 2 / (n : ℝ) ^ 2
-            ≤ C * (Real.log P / Real.log Q) / (Xd : ℝ) + 1 / (Xd : ℝ) ^ 2)
-          ∧ 0 ≤ C * (Real.log P / Real.log Q) / (Xd : ℝ) + 1 / (Xd : ℝ) ^ 2
-          ∧ 12 * (witEP2 X N Xd P
-              + 4 / 3 * ((2 * X + 20 * (N : ℝ))
-                * (C * (Real.log P / Real.log Q) / (Xd : ℝ) + 1 / (Xd : ℝ) ^ 2))
-              + 4 / 3 * ((2 * X + 20 * (N : ℝ)) * endMass Xd))
-            ≤ (Real.log X) ^ (-theta293 + ε) := by
-  obtain ⟨C, hC0, hband⟩ := m4_tail_supply_at_band_end
-  refine ⟨C, hC0, ?_⟩
-  intro q χ M P Q Xd N X ε hXd hN hX0 hL hP2 hPQ hXd1 hgate hdom hP83 hthr habs hgrade hthr2
-  exact hband P Q Xd N (winCutH Xd (doorChiCoeff_L_gk K χ M)) X ε hXd hN hX0 hL hP2 hPQ hXd1
-    hgate hdom (doorRow_ha1_L_gk K χ M Xd) (fun n hn => doorRow_hasupp_L_gk K χ M Xd n hn) hP83
-    hthr habs hgrade hthr2
-
-/-! ### `M4DoorRow` :636 — `door_block_one_wide_gk` -/
+/-! ### `M4DoorRow` :604 — `door_block_one_wide_gk` -/
 /-- **THE DOOR'S LEVEL-1 K-BLOCK IS WIDE, AT THE G-LEVER** (`door_block_one_wide_L_gk`) —
 LEVEL 1, hence a transport: both sides are the landed symbols. -/
 theorem door_block_one_wide_L_gk (K : ℕ) {M : ℕ} (hM : 2 ≤ M) :
@@ -728,7 +695,7 @@ theorem door_block_one_wide_L_gk (K : ℕ) {M : ℕ} (hM : 2 ≤ M) :
   rw [calP_gk_one_eq, calQK_gk_one_eq]
   exact door_block_one_wide_L hM
 
-/-! ### `M4DoorRow` :643 — `door_length_gate_gk` -/
+/-! ### `M4DoorRow` :611 — `door_length_gate_gk` -/
 /-- **THE LENGTH GATE, SOLVED, AT THE G-LEVER** (`door_length_gate_L_gk`) — LEVEL 1, hence a
 transport; the floor is the landed `M·AdoorL M`, unmoved. -/
 theorem door_length_gate_L_gk (K : ℕ) {M j : ℕ}
@@ -737,7 +704,7 @@ theorem door_length_gate_L_gk (K : ℕ) {M j : ℕ}
   rw [calQK_gk_one_eq] at h
   exact doorL_length_gate h
 
-/-! ### `M4DoorRow` :651 — `door_length_gate_fails_of_small_gk` -/
+/-! ### `M4DoorRow` :619 — `door_length_gate_fails_of_small_gk` -/
 /-- **THE SMALL-`j` INSTANCES ARE UNREACHABLE, AT THE G-LEVER**
 (`door_length_gate_fails_of_small_L_gk`) — LEVEL 1, hence a transport. -/
 theorem door_length_gate_fails_of_small_L_gk (K : ℕ) {M j : ℕ} (hM : 1 ≤ M) (hj : j < 2 ^ 18) :
@@ -745,7 +712,7 @@ theorem door_length_gate_fails_of_small_L_gk (K : ℕ) {M j : ℕ} (hM : 1 ≤ M
   rw [calQK_gk_one_eq]
   exact door_length_gate_fails_of_small_L hM hj
 
-/-! ### `M4DoorRow` :658 — `door_length_gate_iff_gk` -/
+/-! ### `M4DoorRow` :626 — `door_length_gate_iff_gk` -/
 /-- **THE LENGTH GATE, BOTH WAYS, AT THE G-LEVER** (`door_length_gate_iff_L_gk`) — LEVEL 1,
 hence a transport.  `doorRowFloorL M` is `G`-FREE and is NOT twinned. -/
 theorem door_length_gate_iff_L_gk (K : ℕ) {M j : ℕ} :

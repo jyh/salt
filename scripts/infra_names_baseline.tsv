@@ -1,6 +1,6 @@
 # infra_names_baseline.tsv -- ACCEPTED residue for the tree ratchet (check_infra_names.py --tree).
 # file<TAB>line-sha16<TAB>what. NEVER the line and NEVER the name. Shrink it after a repair with
-# --tree --write-baseline; a growth is a reviewed diff (council 2026-10-07 ruling 3: ratchet only).
+# --tree --shrink-baseline; a growth is a reviewed diff (council 2026-10-07 ruling 3: ratchet only).
 Salt/Entropy/Chowla/StrideCircle.lean	f33e0e5ac1f69807	an infrastructure name (account or host)
 Salt/Entropy/Chowla/StridePrize.lean	c0425bdd3aa4e01e	an infrastructure name (account or host)
 docs/QUEUE.md	05f4d775e8d54635	an infrastructure name (account or host)

@@ -23,8 +23,38 @@ open scoped BigOperators
 
 namespace Salt.Entropy.Chowla
 
-/-- **W3E-FINAL, the terminal glue.**  Composes the landed producer chains and the
-four spine keystones into `log_chowla_two_shell`'s contradiction. -/
+/-- **W3E-FINAL, the terminal glue and the quotable citation surface.**  Composes the landed
+producer chains and the four spine keystones into `log_chowla_two_shell`'s contradiction.
+
+log-Chowla-2 (Tao arXiv:1509.05422v1, the model
+`a=1,b=0,h=1,g₁=g₂=λ` form of Chowla's two-point conjecture) holds
+CONDITIONAL on exactly three families of inputs — this theorem certifies that if
+log-Chowla-2 FAILS on the regime then a contradiction follows, given:
+
+1. **The MRT uniformity theorem** (`hdoor : MRTUniformity R δ`): Tao's
+   Proposition 2.4, which is PROVEN from Matomäki–Radziwiłł–Tao, arXiv:1503.05121
+   ("An averaged form of Chowla's conjecture"); it enters here as an explicit
+   hypothesis (a published theorem-door, the strongest honesty class).
+2. **The tower-budget numerics** (`hbudget1`, `hbudget2` inside the ∀, plus the
+   decrement budgets `ht`/`hg`/`hgle`/`hI` and the coupling `hepsc`): the
+   tower/entropy machinery is expected to discharge these downstream; they stay
+   explicit at this node (the honest scope; the design record is
+   `docs/exploration/s3-a3-design.md`).  The obtained constants `c₁ = cD3/4`, `C`, `K`, `cE` are
+   the opaque outputs of the landed producer chains, so the statement is
+   ∃-quantified over them and the combined regime floor `H₀`.
+3. **The stated regime range** (`R.Hlo ≤ H`, `H ≤ R.Hhi`, `H₀ ≤ H`): the tower's
+   admissible `H`-window with the finitely-many opaque floors folded into `H₀`.
+
+Everything else — the `(2.11)` producer chain (`h211`), Lemma 3.4 (the circle
+method, `hcirc`), Lemma 3.5 (`|Ξ_H| ≤ K`, `hXi`), and the 13-row regime discharge
+of `hreduce_holds_final` — is COMPOSED internally, in the proof below.
+The `∀ α`-outside-the-integral invariant of `MRTUniformity` is what keeps input (1)
+a theorem rather than Tao's open (4.1).
+
+As a statement this says less than its proof does: `H₀` stands after the regime, so
+`H₀ = R.Hhi + 1` satisfies it (`log_chowla_two_conditional_isFree`,
+`Salt/MR/RiderWitnessesSteps.lean`). The `H₀` of the proof is the largest of the floors that
+its lemmas export. -/
 theorem log_chowla_two_conditional (R : ChowlaRegime) {δ : ℝ}
     (hdoor : MRTUniformity R δ) :
     ∃ (c₁ C K cE : ℝ) (H₀ : ℕ), 0 < c₁ ∧ 0 < C ∧ 0 < K ∧ 0 < cE ∧
@@ -149,47 +179,5 @@ theorem log_chowla_two_conditional (R : ChowlaRegime) {δ : ℝ}
   -- fire the shell
   exact log_chowla_two_shell R hlo hhi hH3 hlogH hne hreg hhead ht hg hgle hI
     (by positivity) h211 hC hcirc hXi hdoor hbudget1 hbudget2
-
-/-- **W3E-FINAL, the quotable citation surface.**  log-Chowla-2 (Tao arXiv:1509.05422v1,
-the model `a=1,b=0,h=1,g₁=g₂=λ` form of Chowla's two-point conjecture) holds
-CONDITIONAL on exactly three families of inputs — this theorem certifies that if
-log-Chowla-2 FAILS on the regime then a contradiction follows, given:
-
-1. **The MRT uniformity theorem** (`hdoor : MRTUniformity R δ`): Tao's
-   Proposition 2.4, which is PROVEN from Matomäki–Radziwiłł–Tao, arXiv:1503.05121
-   ("An averaged form of Chowla's conjecture"); it enters here as an explicit
-   hypothesis (a published theorem-door, the strongest honesty class).
-2. **The tower-budget numerics** (`hbudget1`, `hbudget2` inside the ∀, plus the
-   decrement budgets `ht`/`hg`/`hgle`/`hI` and the coupling `hepsc`): the
-   tower/entropy machinery is expected to discharge these downstream; they stay
-   explicit at this node (the honest scope; the design record is
-   `docs/exploration/s3-a3-design.md`).  The obtained constants `c₁ = cD3/4`, `C`, `K`, `cE` are
-   the opaque outputs of the landed producer chains, so the statement is
-   ∃-quantified over them and the combined regime floor `H₀`.
-3. **The stated regime range** (`R.Hlo ≤ H`, `H ≤ R.Hhi`, `H₀ ≤ H`): the tower's
-   admissible `H`-window with the finitely-many opaque floors folded into `H₀`.
-
-Everything else — the `(2.11)` producer chain (`h211`), Lemma 3.4 (the circle
-method, `hcirc`), Lemma 3.5 (`|Ξ_H| ≤ K`, `hXi`), and the 13-row regime discharge
-of `hreduce_holds_final` — is COMPOSED internally (see `log_chowla_two_conditional`).
-The `∀ α`-outside-the-integral invariant of `MRTUniformity` is what keeps input (1)
-a theorem rather than Tao's open (4.1). -/
-theorem log_chowla_two_conditional_regime (R : ChowlaRegime) {δ : ℝ}
-    (hdoor : MRTUniformity R δ) :
-    ∃ (c₁ C K cE : ℝ) (H₀ : ℕ), 0 < c₁ ∧ 0 < C ∧ 0 < K ∧ 0 < cE ∧
-      ∀ (H : ℕ) [NeZero H], R.Hlo ≤ H → H ≤ R.Hhi → H₀ ≤ H →
-        (R.eps : ℝ) ≤ cE / (32 * Real.log 4) →
-        ∀ (t g κ c₀ : ℝ), 0 < t → 0 < g →
-          g ≤ (R.eps : ℝ) ^ 6 * (H : ℝ)
-              / (18 * (2 * Real.log 4) * Real.log (H : ℝ)) - Real.log 2 →
-          I[residueWindow R.eps H : liouvilleWindow H ; logMeasure R.x R.ω] ≤ κ →
-          C * ((H : ℝ) / Real.log (H : ℝ)) * (c₀ * (R.eps : ℝ))
-              + C * ((H : ℝ) / Real.log (H : ℝ)) * (R.eps : ℝ) ^ 2
-              + shellError R H t g κ
-            ≤ c₁ * ((R.eps : ℝ) * (H : ℝ) / Real.log (H : ℝ)) →
-          K * δ < c₀ * (R.eps : ℝ) →
-          logChowla2Fails R.eps R.x R.ω →
-          False :=
-  log_chowla_two_conditional R hdoor
 
 end Salt.Entropy.Chowla

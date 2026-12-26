@@ -285,8 +285,8 @@ centre-free — `X + T*(2X, log 2X) ≤ Rad`, which with `|t₁| ≤ X` gives `_
 `|t₁| + T*(2X, log 2X) ≤ Rad` at every centre of the box.  And `hMcap` — THE T3 GAP —
 stays a binder, now over the box.
 
-**Exactly what remains carried**: `hMcap` over the box (the T3 gap, untouched by the
-hoist); the `M₀` floor on `|v| ≤ Rad` (the D10 defect at `Rad`, `M_window_bridge_seam`
+**What remains carried**, beside `hFm`, `hFb` and the `Rad` gate: `hMcap` over the box (the
+T3 gap, untouched); the `M₀` floor on `|v| ≤ Rad` (the D10 defect at `Rad`, `M_window_bridge_seam`
 gives it on `|v| ≤ X`); the dissection gates `1 ≤ D`, `√X ≤ Xd ≤ X`, `D(Xd+1) ≤ X−1`; the
 scale frame `X₀ ≤ √X`, `X ≤ N ≤ 2X`; `0 ≤ Cb` with `ShortIntervalDatum Cb`; `a`'s two
 coefficient equations; and the grade gate at `Sb`.  What is GONE is the quantifier

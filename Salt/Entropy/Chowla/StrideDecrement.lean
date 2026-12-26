@@ -4,7 +4,7 @@ License, Version 2.0; see `Salt/Entropy/LICENSE-PFR-Apache-2.0`.
 
 # λ-BV wave 2-S, step F4a — THE DECREMENT AT THE STRIDE MEASURE (the D-block)
 
-Tao arXiv:1509.05422 Lemma 3.1 (the entropy decrement along the tower) at the pushforward
+Tao arXiv:1509.05422v1 Lemma 3.1 (the entropy decrement along the tower) at the pushforward
 measure `logMeasureAff a x ω := (logMeasure x ω).map (a * ·)` (`StrideFork.lean:75`): the twins
 of `Step` / `InvarianceHead` / `Tower` / `Endpoints` / `Decrement`, stated at a plain
 `ChowlaRegime` whose stride `R.a` is read INTO THE MEASURE.  The consumer is the affine shell

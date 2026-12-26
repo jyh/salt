@@ -106,7 +106,7 @@ trap cleanup EXIT
 # verdict too (GIT_INDEX_FILE is exported only to shadow the caller's index).
 # (This block is the same text in both provers.)
 drop_git_env() {
-  for _gv in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do
+  for _gv in $(env | LC_ALL=C sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do
     case "$_gv" in
       GIT_AUTHOR_NAME|GIT_AUTHOR_EMAIL|GIT_AUTHOR_DATE) ;;
       GIT_COMMITTER_NAME|GIT_COMMITTER_EMAIL|GIT_COMMITTER_DATE) ;;
@@ -127,8 +127,10 @@ outer_sum() {
 }
 OUTER_BEFORE=$(outer_sum)
 GIT_DIR="$OUTER/.git"; GIT_INDEX_FILE="$OUTER/.git/index"
-export GIT_DIR GIT_INDEX_FILE
+GIT_A_BYTE=$(printf '\377')       # no UTF-8: in such a locale sed stops at it on macOS, and what stood behind it stayed set
+export GIT_DIR GIT_INDEX_FILE GIT_A_BYTE
 drop_git_env
+[ -z "${GIT_A_BYTE+x}${GIT_DIR+x}${GIT_INDEX_FILE+x}" ] || { note "FAIL: a GIT_ variable outlived the drop"; exit 2; }
 VICTIM="$SBX/victim"
 # gc.auto / maintenance.auto OFF: a commit otherwise starts `git maintenance run --auto --detach`, whose
 # objects/maintenance.lock can outlive the commit and be read by VICTIM_BEFORE (a false victim red, 2026-12-04).
@@ -221,6 +223,20 @@ try_commit refused ref-fallback-refuses "docs: shape 1 on a gateless branch
 
 ${SHAPE_1}"
 try_commit made ref-fallback-clean "$CLEAN"
+
+note "ARM 8b a TAG named origin/main holds a gate that forbids nothing  expect refused"
+# saltbench #534's class: `origin/main` is also a tag's name, and git reads the tag first. The gate must come from the remote's branch.
+printf '\nFORBIDDEN = []\ndef scan(*a, **k):\n    return []\n' > "$SBX/open-gate.tail"
+git -C "$W" checkout -q -b decoy8b "$SEED"
+cat "$SBX/open-gate.tail" >> "$W/scripts/check_commit_trailers.py"
+git -C "$W" commit -q --no-verify -am "decoy: a gate that forbids nothing"
+git -C "$W" tag origin/main
+git -C "$W" checkout -q main
+try_commit refused ref-fallback-decoy "docs: shape 1 on a gateless branch
+
+${SHAPE_1}"
+git -C "$W" tag -d origin/main > /dev/null
+git -C "$W" branch -q -D decoy8b
 
 note "ARM 9  gate in no tree and no ref: fail closed                  expect refused"
 git -C "$W" update-ref -d refs/remotes/origin/main

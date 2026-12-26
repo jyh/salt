@@ -15,7 +15,7 @@ M_range(1) is the WRONG M in the strong-cancellation regime; the
 g-datum floor clone is the repair. THE TRUE FRONTIER, now named:
 THREE SHARP STONES — (S-i) the MVT kernel head bound; (S-ii) the
 off-diagonal-KEPT window evaluation on top of the LANDED
-dirichlet_plancherel (the HalaszSeam:110-115 'mathlib-absent' note
+dirichlet_plancherel (the HalaszSeam:118-123 'mathlib-absent' note
 may predate that landing — SHARP-SCOPE verifying); (S-iii) the
 g-datum M_range floor. The refuters' arithmetic says the sharp seam
 route PASSES — the ledger was always built on the sharp forms. THE LAST DESIGN BLOCK OF THE TERMINAL ASSEMBLY: every

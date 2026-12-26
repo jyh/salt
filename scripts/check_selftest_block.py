@@ -24,7 +24,8 @@ WHAT IT CHECKS
           syntax tree, the file has exactly one module-level `self_test`, its body is exactly
           the wire, the inner body is named nowhere else, and neither name is bound a second
           time (an assignment, a nested def, an import). Every such file that has a
-          self-test AND passes a writing verb to git carries the block (UNCOVERED).
+          self-test, or is itself a test by its name (*_test.py), AND passes a writing verb to
+          git carries the block (UNCOVERED).
   shell   every .sh under scripts/ or .githooks/, and every file there with no suffix whose first
           line is a shell `#!` (a hook), that runs `git init` or `git clone` defines
           `drop_git_env`, calls it at least twice with no line that runs git before the first
@@ -76,6 +77,12 @@ WIRE_STMT = WIRE                                    # the one statement self_tes
 EXEMPT = {
     "scripts/replay_openai_seven_eighths.sh":
         "not a test: it clones a public repository into its own scratch directory",
+    "scripts/push_range_test.py":
+        "saltbench's copy, kept byte-equal: it drops every GIT_* name before its first case and proves it itself, on a "
+        "repository planted under GIT_DIR and GIT_INDEX_FILE",
+    "scripts/push_shapes_test.py":
+        "one file in every repository with the three gates, kept byte-equal: it drops every GIT_* name before its first case and "
+        "proves it itself (alone_names_of_the_caller), on a repository planted under GIT_DIR and GIT_INDEX_FILE",
 }
 
 _G = "gi" + "t"                                     # this file must not read as a writer to itself
@@ -117,8 +124,10 @@ def cut_block(text: str):
     return None if b < 0 else text[a:b + len(END)]
 
 
-def writes_through_git(text: str) -> bool:
-    return bool(_HAS_SELF_TEST.search(text) and _QUOTED_GIT.search(text) and _QUOTED_VERB.search(text))
+def writes_through_git(text: str, rel: str = "") -> bool:
+    """A file with a self-test, or one that is itself a test (its name ends in _test.py), that passes a writing verb to git."""
+    is_test = rel.endswith("_test.py") or _HAS_SELF_TEST.search(text)
+    return bool(is_test and _QUOTED_GIT.search(text) and _QUOTED_VERB.search(text))
 
 
 def sh_makes_repo(text: str) -> bool:
@@ -179,7 +188,7 @@ def scan(root: str, exempt=None):
             continue
         text = _read(root, rel)
         has = DEF in text
-        w = writes_through_git(text)
+        w = writes_through_git(text, rel)
         if w:
             writers.append(rel)
         if has:
@@ -233,8 +242,13 @@ def report(root: str) -> int:
     if facts["py"] + facts["sh"] == 0:
         print("check_selftest_block: FAIL — scanned ZERO files; an empty scan is never a pass")
         return 2
-    for kind, rel, detail in findings:
-        print(f"FAIL {kind} {rel}: {detail}")
+    if findings:
+        k0, r0, d0 = findings[0]
+        print(f"FAIL {k0} {r0}: {d0} ({len(findings)} finding(s) total)")
+        print("Next step: copy `_git_free_self_test` verbatim from `scripts/check_private_paths.py` and route `self_test()` "
+              "through it (or add `drop_git_env` with victim/outer checks for shell tests).")
+        for kind, rel, detail in findings[1:]:
+            print(f"FAIL {kind} {rel}: {detail}")
     for rel, why in sorted(EXEMPT.items()):
         print(f"  EXEMPT {rel}: {why}")
     print("  LIMITS: a TEXT test (a quoted writing verb beside a quoted git; a verb built at run time, a call in another "
@@ -314,6 +328,13 @@ def self_test() -> int:
     expect("a writing call in a file with no self-test", k, [])
     k, _ = kinds({"scripts/a.py": call + "def cmd_selftest(_a):\n    return 0\n"})
     expect("a writer whose test is spelled selftest", k, [("UNCOVERED", "scripts/a.py")])
+    # 4b. a file that IS a test (its name ends in _test.py) names no self-test, and writes all the same.
+    k, _ = kinds({"scripts/x_test.py": call})
+    expect("a writer named _test.py, with no self-test spelled in it", k, [("UNCOVERED", "scripts/x_test.py")])
+    k, _ = kinds({"scripts/x_test.py": reader.replace("--self-test", "--verbose")})
+    expect("a _test.py that only reads", k, [])
+    k, _ = kinds({"scripts/x_test_data.py": call})
+    expect("a name that holds _test and does not end in it", k, [])
     # 5. UNWIRED: the block is there and self_test does not go through it.
     k, _ = kinds({"scripts/a.py": call + flag + block + "\n\ndef self_test():\n    return 0\n"})
     expect("the block unwired", k, [("BLOCK-UNWIRED", "scripts/a.py")])
@@ -389,6 +410,18 @@ def self_test() -> int:
         failures.append("this repository has NO file carrying the block: the tree arm would pass vacuously")
     expect("every writer in this repository is a carrier", sorted(set(facts["writers"]) - set(facts["carriers"])), [])
     expect("this file reads as a writer to itself", "scripts/check_selftest_block.py" in facts["writers"], False)
+    import shutil, subprocess
+    d = tree({"scripts/check_selftest_block.py": _read(ROOT, "scripts/check_selftest_block.py"),
+              "scripts/a.py": call + flag + wired})
+    try:
+        cli = os.path.join(d, "scripts", "check_selftest_block.py")
+        c_ok = subprocess.run([sys.executable, cli], capture_output=True, text=True).returncode
+        with open(os.path.join(d, "scripts", "u.sh"), "w", encoding="utf-8") as fh:
+            fh.write("#!/bin/sh\n" + _G + " clone x y\n")
+        c_bad = subprocess.run([sys.executable, cli], capture_output=True, text=True).returncode
+        expect("CLI verdict: clean -> rc 0, uncovered writer -> rc 1", (c_ok, c_bad), (0, 1))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
 
     if failures:
         for x in failures:

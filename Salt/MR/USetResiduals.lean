@@ -819,9 +819,9 @@ theorem P2_route_64_over_Psq_insufficient {X T : ℝ} {N P : ℕ}
 /-! ## §3 — R-3: ⟦V5f⟧'s three numeral gates at explicit `X`-thresholds -/
 
 /-- **R-3 (i) — the `C_q`/`C_R` gate.**  `1728·C_q·C_R² ≤ (log X)^{2θ₂₉₃}`: a numeral against
-a GROWING power, so it is `∃X₀ ∀X ≥ X₀`-shaped, with `X₀ = exp((1728·C_q·C_R²)^{1/(2θ₂₉₃)})`
-EXPLICIT.  `C_q` is `USetBalance.tL_supply_discharged`'s existential constant, so the gate is
-honestly stated with `C_q` universally quantified and `X₀` depending on it. -/
+a GROWING power, so it is `∃ X₀ > 0, ∀ X ≥ X₀`-shaped (the proof takes
+`X₀ = exp((1728·C_q·C_R²)^{1/(2θ₂₉₃)})`).  `C_q` is `USetBalance.tL_supply_discharged`'s
+existential constant, so the gate quantifies `C_q` universally and `X₀` depends on it. -/
 theorem gate_Cq_CR (Cq CR : ℝ) (hCq0 : 0 ≤ Cq) :
     ∃ X₀ : ℝ, 0 < X₀ ∧ ∀ X : ℝ, X₀ ≤ X →
       1728 * Cq * CR ^ 2 ≤ (Real.log X) ^ (2 * theta293) := by
@@ -921,10 +921,10 @@ theorem gate_absorb_8640 {X : ℝ} (hX : Real.exp ((8640 : ℝ) ^ (1000 : ℕ)) 
   rw [Real.log_exp] at h
   rwa [one_div_one_div, show ((1000 : ℝ)) = ((1000 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
 
-/-- **R-3 — THE THREE NUMERAL GATES, DISCHARGED TOGETHER** at ONE explicit threshold
-`X₀ = max (exp((1728C_qC_R²)^{1/2θ})) (exp(8640^1000))`.  All three are ⟦V5f⟧'s verbatim
-residual gates; each is a numeral (or a polylog-level pin) against a growing power of `log X`,
-and none of them is an "`X` large enough" (law #253). -/
+/-- **R-3 — THE THREE NUMERAL GATES, DISCHARGED TOGETHER** past a single threshold `X₀ > 0`
+(the proof takes `X₀ = max (exp((1728C_qC_R²)^{1/2θ})) (exp(8640^1000))`).  All three are ⟦V5f⟧'s
+verbatim residual gates; each is a numeral (or a polylog-level pin) against a growing power of
+`log X`, and none of them is an "`X` large enough" (law #253). -/
 theorem numeral_gates_discharged (Cq CR : ℝ) (hCq0 : 0 ≤ Cq) :
     ∃ X₀ : ℝ, 0 < X₀ ∧ ∀ X Tann δ' : ℝ, X₀ ≤ X → 1 < Tann → Tann ≤ X →
       δ' = (Real.log X) ^ (-(100 : ℝ)) →

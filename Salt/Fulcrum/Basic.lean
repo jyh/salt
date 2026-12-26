@@ -189,7 +189,7 @@ theorem fulcrum_zero_real_zfr (C : ℝ) {q : ℕ} [NeZero q]
 target `C > 0`: run the `∀c∃` witnesses at `c := min (1/C) c_Q`; the ball closes
 because a real `β < 1` at that quality has `(1 − β) · C · log q < 1`, and the
 gadget pushes the modulus past `Q`. Recovers the landed `HeathBrownStatement` as
-a corollary once the gadget lands. -/
+a corollary (without the gadget since: `Gadget.imsz_gives_fulcrum_witnesses`). -/
 theorem imsz_implies_fulcrum_of_gadget
     (C : ℝ) (hCpos : 0 < C) (gadget : SiegelModulusUnbounded)
     (h : Salt.TwinBar.InfinitelyManySiegelZeros) : FulcrumQualityMin C := by
