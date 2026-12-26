@@ -16,8 +16,9 @@ Modifications for Salt (ported to mathlib v4.32.0-rc1, toolchain
   `PFR.ForMathlib.ConditionalIndependence`,
   `PFR.ForMathlib.Entropy.Kernel.MutualInfo`, `PFR.ForMathlib.Uniform`, and
   `PFR.Mathlib.Probability.ConditionalProbability`; and `@[expose] public
-  section`) to a plain `import Mathlib` plus imports of the Salt ports
-  `Salt.Entropy.Kernel.MutualInfo` and `Salt.Entropy.Mathlib.ConditionalProbability`.
+  section`) to a plain `import Mathlib` plus the Salt port
+  `Salt.Entropy.Kernel.MutualInfo` (`Salt.Entropy.Mathlib.ConditionalProbability`
+  is unused here and dropped; `cond_apply` comes from Mathlib).
 - FROZEN-SUBSET port (gate amendment A1). The upstream imports
   `PFR.ForMathlib.ConditionalIndependence` and `PFR.ForMathlib.Uniform` are
   DROPPED (unreachable from the frozen entropy API). This file ports the
@@ -37,7 +38,6 @@ Modifications for Salt (ported to mathlib v4.32.0-rc1, toolchain
 -/
 import Mathlib
 import Salt.Entropy.Kernel.MutualInfo
-import Salt.Entropy.Mathlib.ConditionalProbability
 
 /- FROZEN-SUBSET: skipped upstream declarations that consume the dropped imports
    (`PFR.ForMathlib.Uniform` / `PFR.ForMathlib.ConditionalIndependence`) and are
