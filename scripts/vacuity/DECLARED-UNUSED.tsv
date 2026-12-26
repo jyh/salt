@@ -14,6 +14,7 @@ Salt.Certs.cert_twins_of_asymptotic	1718947027	it assumes the Hardy-Littlewood a
 Salt.Chen.Plo_low_of_box_disc	3793591090	it lost its last use in the O13 batches of 2026-12 and stays, because a page or a comment names it as a step	2026-12-23
 Salt.Chen.Plo_sym_of_box_disc	2685922014	it lost its last use in the O13 batches of 2026-12 and stays, because a page or a comment names it as a step	2026-12-23
 Salt.Chen.hNum_at_op	2548309502	it lost its last use in the O13 batches of 2026-12 and stays, because a page or a comment names it as a step	2026-12-23
+Salt.Chen.middle_k_price_isFree	2603138844	the statement of middle_k_price itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
 Salt.Chen.tripleSum_le_cbar_final_W_isFree	1297532664	the statement of tripleSum_le_cbar_final_W itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.Chen.tripleSum_le_cbar_final_isFree	2863178371	the statement of tripleSum_le_cbar_final itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.Chen.triple_count_le_isFree	586686456	the statement of triple_count_le itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
@@ -26,8 +27,10 @@ Salt.Goldbach.goldBVSum_isFree	2741199879	the statement of goldBVSum itself, by 
 Salt.Goldbach.goldTripleSum_le_cbar_final_isFree	1304510344	the statement of goldTripleSum_le_cbar_final itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.HB.S2_sub_S3_honestWindow_isFree	283740287	the statement of S2_sub_S3_honestWindow itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.HB.S2_sub_S3_window_isFree	1977360074	the statement of S2_sub_S3_window itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
+Salt.HB.exists_repulsion_ceiling_of_ne_isFree	914079756	the statement of exists_repulsion_ceiling_of_ne itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
 Salt.HB.hstar_honestWindow_isFree	2312789788	the statement of hstar_honestWindow itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.HB.hstar_window_isFree	3835255840	the statement of hstar_window itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
+Salt.HB.psiDefect_norm_le_rangeA_isFree	2721262773	the statement of psiDefect_norm_le_rangeA itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
 Salt.MR.T1_head_supplied_joint_isFree	1075328775	the statement of T1_head_supplied_joint itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.MR.T1_head_wire_isFree	2864294518	the statement of T1_head_wire itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.MR.analyticFrontier_witness_at	2367488953	it is the use of analyticFrontier_witness at its consumer; its own premise is EH (1/2), which is open, so it has no point	2026-12-23
