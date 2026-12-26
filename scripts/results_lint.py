@@ -19,6 +19,10 @@ kernel:
                         (2026-12-18: it was dropped silently). No name, first or
                         further, may appear in two rows. LIMIT: a tag is free
                         text, so a name written inside one is not checked.
+                        The row itself begins with a bar, one blank and the first
+                        name's backtick: o13_census.py and headline_theorems.py
+                        read a row by that beginning, and left out any other in
+                        silence (2026-12-25).
   3. date well-formed — the `Date landed` column is an ISO `YYYY-MM-DD`, and the
                         `Commit` column is a hex sha (7-40 chars).
   4. commit resolves  — that sha names a commit in this repository, and the
@@ -227,7 +231,7 @@ def main(argv: list[str] | None = None) -> int:
         if raw.startswith("## "):
             section = raw[3:].strip()
             continue
-        if not raw.startswith("|"):
+        if not raw.lstrip().startswith("|"):
             continue
         if SEP_RE.match(raw.strip()):
             continue
@@ -253,6 +257,12 @@ def main(argv: list[str] | None = None) -> int:
             )
             continue
         full_name = name_match.group(1).strip()
+        if not raw.startswith("| `"):
+            violations.append(
+                f"RESULTS.md:{lineno}  [{section}]  `{full_name}`: a row begins with a bar, one blank and the backticked "
+                f"name, and no other script reads this one (o13_census, headline_theorems): {raw[:40]!r}"
+            )
+            continue
         short_name = full_name.split(".")[-1]
         further = [n.strip() for n in NAME_RE.findall(name_cell)[1:] if n.strip()]
         checked += 1
@@ -599,6 +609,10 @@ def _self_test_inner() -> int:
               run(repo, row().replace("`good_thm`", "`good_thm` `good_two` /", 1), []), 1, "column 1 holds text", 1)
         check("arm 2 CONTROL: a bracketed tag, plain and bold",
               run(repo, row().replace("`good_thm`", "`good_thm` [tier-2] **[THE TAG]**", 1), []), 0, "1 rows", 0)
+        for shape, cell in (("a tag before the name", "| [tier-2] `good_thm`"), ("bold text around the name", "| **`good_thm`**"),
+                            ("no blank after the bar", "|`good_thm`"), ("two blanks after the bar", "|  `good_thm`"),
+                            ("a blank before the bar", " | `good_thm`")):
+            check("arm 2: " + shape, run(repo, row().replace("| `good_thm`", cell, 1), []), 1, "no other script reads", 1)
         check("one row per result: a further name with a row of its own",
               run(repo, row(name=pair) + "\n" + row(name="good_two"), []), 1, "`good_two` already has a row", 1)
         check("arm 5: a further name no Axioms cite names (the cite names the first only)",

@@ -93,7 +93,7 @@ the ratified summit protocol.
 
 ## Standing
 
-* **arXiv (JYH-side):** the pre-flight sweep when you have time; Loeffler
+* **arXiv (JYH-side):** the pre-flight sweep when you have time; an
   endorsement pending; approval pending (re-surface ~8/4);
   v1 ships on approval — ratified.
 * The D2 cloud re-run at a stable HEAD — tonight's HEAD qualifies once

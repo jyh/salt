@@ -168,16 +168,6 @@ theorem vk_twist_strip_sum_le {σ t β : ℝ} {N : ℕ}
   rw [h1n]
   linarith [hmain, hJcount]
 
-/-- Conjugation passes through a positive-integer cpow (the private twin in
-`VkTwistLadder`, re-derived here). -/
-private lemma strip_conj_natCast_cpow {n : ℕ} (hn : 1 ≤ n) (w : ℂ) :
-    (starRingEnd ℂ) ((n : ℂ) ^ w) = (n : ℂ) ^ ((starRingEnd ℂ) w) := by
-  have hn0 : (n : ℂ) ≠ 0 := by exact_mod_cast (by omega : n ≠ 0)
-  have hlog : Complex.log (n : ℂ) = ((Real.log (n : ℝ) : ℝ) : ℂ) := by
-    rw [← Complex.ofReal_natCast, Complex.ofReal_log (Nat.cast_nonneg n)]
-  rw [Complex.cpow_def_of_ne_zero hn0, Complex.cpow_def_of_ne_zero hn0, ← Complex.exp_conj,
-    map_mul, hlog, Complex.conj_ofReal]
-
 /-- **The twisted strip head bound at either sign of the frequency.**  The twist family is closed
 under `β ↦ −β`, so conjugating the whole sum turns `(β, T)` into `(−β, −T)`: the positive branch
 covers both signs. -/
@@ -202,7 +192,7 @@ theorem vk_twist_strip_abs_le {σ T β : ℝ} {N : ℕ}
       rw [map_sum]
       refine Finset.sum_congr rfl (fun n hn => ?_)
       rw [Finset.mem_Icc] at hn
-      rw [map_mul, conj_eR, strip_conj_natCast_cpow hn.1, neg_mul]
+      rw [map_mul, conj_eR, conj_ncast_cpow hn.1, neg_mul]
       congr 1
       congr 1
       simp only [map_neg, map_add, map_mul, Complex.conj_I, Complex.conj_ofReal]

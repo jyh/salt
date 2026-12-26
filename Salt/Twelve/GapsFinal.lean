@@ -56,32 +56,11 @@ def Dfin : ℕ := 10 ^ 18
 
 /-! ## Modulus facts at `primorial Dfin` -/
 
-/-- A product of distinct primes (`hs`) is square-free: induction on the finset, the new prime
-coprime to the product of the rest (`Nat.Coprime.prod_right`, `Nat.squarefree_mul_iff`). -/
-private lemma prod_primes_sqf' {s : Finset ℕ} (hs : ∀ p ∈ s, p.Prime) :
-    Squarefree (∏ p ∈ s, p) := by
-  induction s using Finset.induction with
-  | empty => simp
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha]
-    have hap : a.Prime := hs a (Finset.mem_insert_self a s)
-    have hsp : ∀ p ∈ s, p.Prime := fun p hp => hs p (Finset.mem_insert_of_mem hp)
-    have hcop : a.Coprime (∏ p ∈ s, p) := by
-      apply Nat.Coprime.prod_right
-      intro p hp
-      exact (Nat.coprime_primes hap (hsp p hp)).mpr (by rintro rfl; exact ha hp)
-    rw [Nat.squarefree_mul_iff]
-    exact ⟨hcop, hap.squarefree, ih hsp⟩
-
-/-- `primorial D` is square-free: it is the product of the primes `≤ D` (`prod_primes_sqf'`). -/
+/-- `primorial D` is square-free: it is the product of the primes `≤ D`
+(`prod_primes_squarefree`). -/
 lemma primorial_sqf' (D : ℕ) : Squarefree (primorial D) := by
   unfold primorial
-  exact prod_primes_sqf' (fun p hp => (Finset.mem_filter.mp hp).2)
-
-/-- `0 < primorial D`: a product of primes (`Finset.prod_pos`). -/
-lemma primorial_pos'' (D : ℕ) : 0 < primorial D := by
-  unfold primorial
-  exact Finset.prod_pos (fun p hp => (Finset.mem_filter.mp hp).2.pos)
+  exact prod_primes_squarefree (fun p hp => (Finset.mem_filter.mp hp).2)
 
 /-- Each of the five shifts `h_i ≤ 19` is below `Dfin = 10¹⁸` (`hSeq_five_zero` …
 `hSeq_five_four`, by cases on `i`). -/
@@ -289,7 +268,7 @@ def WinFrontierM : Prop :=
 /-! ## The frontier-conditional capstone `gaps_le_twelve_of_frontierM`
 
 (Renamed from `gaps_le_twelve` when the rung closed: the frozen name now lives
-on the UNCONDITIONAL theorem in `Salt/Twelve/GapsUncond.lean`.)
+on the frontier-free theorem in `Salt/Twelve/GapsUncond.lean`; it keeps `WindowPNT`, `EHall`.)
 The frozen target's conclusion, matched verbatim; the S₁ inner
 atom is discharged (via `collision_yF_M` inside `win_core_M`).  It remains
 CONDITIONAL on the mechanical `WinFrontierM` largeness bundle (PB-floor #2 of the

@@ -126,7 +126,9 @@ count, and treat a count that disagrees with `EXIT≠0` as a broken instrument, 
 know it will OOM the fleet.
 ⛔⛔ **AN AXIOM AUDIT OF AN IMPORTED NAME READS A TABLE WRITTEN INTO ITS OLEAN AT BUILD TIME, NOT THE SOURCE — SO
 `#print axioms` MISLEADS IN THREE DIRECTIONS** (`exportedAxiomsExt`; h2c, 2026-11-23). A scratch run through
-`../saltbuild.sh Scratch.lean` builds NOTHING: (a) STALE DIRTY: a downstream name keeps `sorryAx` until its own module
+`../saltbuild.sh Scratch.lean` builds the scratch's own imports first and does not audit when they fail (since 2026-11-25; (a) and
+(a′) are from before it), but that build covers only what the scratch imports, an audit outside the wrapper builds NOTHING, and no
+axioms line stands without its build line: (a) STALE DIRTY: a downstream name keeps `sorryAx` until its own module
 is rebuilt after the upstream proof lands (2026-09-14); (a′) **STALE CLEAN: a downstream name whose olean predates an
 upstream that has since gained a `sorry` prints `does not depend on any axioms`** (driven 2026-11-23, beside an in-file
 planted sorry printing `sorryAx` in the same log); (b) a declaration that NEVER PARSED still prints a positive-sounding

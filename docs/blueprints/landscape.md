@@ -73,7 +73,7 @@ caveats preserved verbatim in the appendix).*
   `∑_{q=1}^{⌊x^θ⌋} maxDiscrepancy x q ≤ C·x/(log x)^A` for all `x ≥ 2`.
 - `Salt/Twelve/Params.lean:33` — `EHall : ∀ θ, 0 < θ → θ < 1 → EH θ`.
 - Consumers: `gaps_le_twelve (hPNT : WindowPNT) (hEH : EHall)`
-  (`Salt/Twelve/GapsUncond.lean:1090`) and the headline corollary
+  (`Salt/Twelve/GapsUncond.lean:1078`) and the headline corollary
   `gaps_le_twelve_of_piAsymp (hpi : PiAsymp) (hEH : EHall)`
   (`Salt/Twelve/WindowPNTDischarge.lean:130`). Instantiated at a single θ₊ via
   `EHall_hasEH` → `EH_hasLevel`.
@@ -280,7 +280,7 @@ Tiered, against mathlib master as fetched 2026-07-12 (scout F, full audit):
   (2026-07-12), the only BV-shaped chain in any Lean artifact — mathlib has
   **no large sieve, no BV** (GitHub + docs searches, zero hits). No longer
   true: by the 2026-08-17 priority survey (rows 2 and 7) a public Lean
-  Bombieri–Vinogradov modulo a Siegel–Walfisz axiom, and the large sieve, exist. The gate itself (SW) is classical contour-shift
+  Bombieri–Vinogradov modulo a Siegel–Walfisz axiom, and the large sieve, exist; and `frenzymath/FormalPantheon`, which that survey missed, proves Bombieri–Vinogradov with no hypothesis (`papers/flagship/ERRATA.md`, F65). The gate itself (SW) is classical contour-shift
   analysis; the `sw` blueprint's scouts found mathlib readier than folklore
   (Borel–Carathéodory, Jensen, 3-4-1 shape, `LSeries` positivity all present).
   Nothing foundational blocks Tier 0.
@@ -301,7 +301,7 @@ Tiered, against mathlib master as fetched 2026-07-12 (scout F, full audit):
   ζ/Dirichlet-L continuation, functional equation, and non-vanishing on
   `Re s ≥ 1` (Loeffler–Stoll), plus an abstract Selberg sieve — no
   fundamental lemma, no concrete sieve applications, no GPY/Maynard–Tao
-  anywhere in Lean. Honest estimate (scout F): BV 1–3 dedicated years;
+  anywhere in Lean then (2026-07-12). Honest estimate (scout F): BV 1–3 dedicated years;
   Deligne-free beyond-1/2 (Stepanov/Weil-for-curves + dispersion) 3–7 years;
   full BFI/Zhang stack (Weil II) decade-scale at human pace — "comparable to
   building a second mathlib-scale theory."
@@ -570,8 +570,8 @@ A. **No operator with a proof handle** (the Hilbert–Pólya gap): nothing to be
 
 | Hypothesis | Believed? | Any proof route known? | Lean-formalizable? | Corpus role |
 |---|---|---|---|---|
-| `HasLevel (1/2)` (BV) | THEOREM (1965) | — | **yes — our SW-gated chain; done modulo gate** | the unconditional workhorse (k = 105 → 600) |
-| `SiegelWalfisz` | THEOREM (1930s) | classical contour + Siegel | **yes — the `sw` rung; `∃K` ineffective by design** | THE remaining gate |
+| `HasLevel (1/2)` (BV) | THEOREM (1965) | — | **yes — our SW-gated chain; done** (the gate is proved since) | the unconditional workhorse (k = 105 → 600) |
+| `SiegelWalfisz` | THEOREM (1930s) | classical contour + Siegel | **yes — the `sw` rung; `∃K` ineffective by design** | the gate that remained on 2026-07-12 (proved since: `Salt.SW.siegelWalfisz_holds`) |
 | `EH (1/2)` exactly | believed — OPEN, a hair above BV (the `B = 0` haircut) | none (BV techniques cap just below) | no proof exists | `BoundedGapsFromEH` antecedent only; consumers should prefer `HasLevel (1/2)` |
 | `EHall` (θ < 1) | believed; false at every log-power level `x/(log x)^B` (FG 1989) | none unconditional; GRH+pair-correlation ⇒ it (KLM 2026) | **no proof exists to formalize** | luxury hypothesis: 12 vs 600; capped at 12 by `no_twin_weight` |
 | GEH (θ < 1) | believed (= EH credence) | Motohashi below 1/2; none beyond | same as EHall | would buy 6, not 2 — we don't state it |

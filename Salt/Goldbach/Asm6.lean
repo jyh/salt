@@ -88,7 +88,7 @@ theorem gold_hA1_bundle_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ,
     M1G N a ≤ goldA1PrimeSumW opQ a N (goldOpP N) := by
   obtain ⟨B, C, hB, hC, hbvfun⟩ := (gold_a12_hBV_A1_of_SW hSWall)
   obtain ⟨x₂, hlev⟩ := a12_level B hB
-  obtain ⟨x₃, hcl⟩ := a12_close C hC
+  obtain ⟨x₃, hcl⟩ := a12_close C
   obtain ⟨xt, -, htower⟩ := opf_tower
   refine ⟨max (max (max x₂ x₃) xt) 4, fun N hN a hQa => ?_⟩
   have hx4 : 4 ≤ N := by omega
@@ -102,11 +102,11 @@ theorem gold_hA1_bundle_of_SW (hSWall : Salt.BV.SiegelWalfisz) : ∃ x₁ : ℕ,
   have hlevel := hlev N (by omega) hQlog
   have hclose := hcl N (by omega) hQlog
   have hBV := hbvfun opQ a N (opZ N) (opD N) (goldOpP N) opEps ((opQ : ℝ))
-    (goldOpP_squarefree N) (goldOpP_odd N) hPz hPlow hx4 opf_eps_pos a12_hw0 hwz
+    (goldOpP_squarefree N) (goldOpP_odd N) hPz hPlow hx4 opf_eps_pos opf_w0R3 hwz
     hQ1 (gold_opQ_coprime_P N) hQa (goldOpP_coprime_N N) hQlevR hD1 hlevel hclose
   have hsup := gold_A1_lower_B_W opQ a N (opZ N) (opD N) (goldOpP N) opEps (1 + opEps)
     ((opQ : ℝ)) (goldOpP_squarefree N) (goldOpP_odd N) hPz hPlow hz2 hzD hD1 hStop
-    opf_eps_pos a12_hw0 (le_refl _) a12_eps_lt_249
+    opf_eps_pos opf_w0R3 (le_refl _) a12_eps_lt_249
     (stepHypWPC_sharpB opEps opf_eps_pos.le a12_eps_le_1000)
     (h4_cond_of_base opEps (1 + opEps) opf_eps_pos.le (le_refl _)) hQlevR hBV
   have hbridge := goldA1PrimeSumW_bridge opQ a N (goldOpP N) hx4
@@ -170,7 +170,7 @@ theorem chen_goldbach_of_ledger_of_SW (hSWall : Salt.BV.SiegelWalfisz)
     have h2 : opZ N ≤ N / 2 := le_trans hzy hyx2
     omega
   exact ⟨opZ N, goldOpP N, opY N, opQ, a, opW', M1G N a, M2G N a, M3G N,
-    hN2, (by omega : 2 ≤ opZ N), hcube, haN, hzN, opf_Qfull, goldOpP_full' N, hQNa,
+    hN2, (by omega : 2 ≤ opZ N), hcube, haN, hzN, opf_Qfull, goldOpP_pfull N, hQNa,
     h1 N hx1 a hQa, h2 N hx2 a haN hQa hQNa, h3 N hx3 hCTle hEven a haN hQa hQNa,
     hld N hxl hRle hEven a haN hQa hQNa⟩
 

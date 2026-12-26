@@ -140,7 +140,7 @@ L-functions, with zero twin content on its own.
 **Classification of the landed corpus (live greps today):**
 SIEVE-ONLY (Type-I-fed, parity-capped):
 - Brun upper bound track (Salt/Brun/) — upper bounds; parity-immune but twin-lower-bound-empty.
-- `twin_almost_prime : {n | Ω(n(n+2)) ≤ 20}.Infinite` (Salt/BrunLower/TwinInstance.lean:16,771) —
+- `twin_almost_prime : {n | Ω(n(n+2)) ≤ 20}.Infinite` (Salt/BrunLower/TwinInstance.lean:16,745) —
   lower-bound almost-prime sieve; parity caps any refinement strictly above "both prime".
 - `chen_headline` (Salt/Chen/ChenTheorem.lean:38) — capped at P₂ (the parity-exact ceiling).
 - BV+Maynard chain: `bounded_gaps_of_siegelWalfisz` (Salt/BV/AbelCore.lean:757),

@@ -71,13 +71,13 @@ theorem s11_grade_rhs_floor (M : ℕ) (hM : 1 ≤ M) :
 /-! ## §2 — ⟦THE ABSORPTION LEMMA⟧ -/
 
 /-- **⟦THE ABSORPTION⟧** (`s11_grade_absorption`) — given the split-hoist's explicit cap
-`C' ≤ Cb·M^{2.1}`, the band gate's `grade` line holds at every `M` above an EXPLICIT floor:
+`C' ≤ Cb·M^{2.1}`, the band gate's `grade` line holds at every `M` above a floor `M₀ ≥ 1`
 
-  `M₀ := ⌈(max 1 (8·Cb))^{5/2}⌉₊ + 1`.
+  (the proof takes `M₀ := ⌈(max 1 (8·Cb))^{5/2}⌉₊ + 1`).
 
-The floor is honest and it is finite for one reason only: the gate's exponent
+The proof's floor is honest and finite for one reason only: the gate's exponent
 `s13Aexp − 1/2 + 1/1000 = 2.501` exceeds the window's price `2.1`, leaving `M^{0.401}` to
-swallow `8·Cb`.  When `8·Cb ≤ 1` the floor collapses to `M₀ = 2`; otherwise it is the
+swallow `8·Cb`.  When `8·Cb ≤ 1` the proof's floor collapses to `M₀ = 2`; otherwise it is the
 `Cb^{5/2}` form (and `5/2 ≥ 1/0.401 = 2.4938…` is where that exponent comes from). -/
 theorem s11_grade_absorption (Cb : ℝ) (hCb : 0 < Cb) :
     ∃ M₀ : ℕ, 1 ≤ M₀ ∧ ∀ (M : ℕ), M₀ ≤ M → ∀ C' : ℝ,
@@ -139,8 +139,8 @@ theorem s11_grade_absorption (Cb : ℝ) (hCb : 0 < Cb) :
 
   `8·C' ≤ (log 2 · doorRowFloor M)^{s13Aexp − 1/2 + 1/1000}`
 
-now a CONCLUSION rather than a hypothesis, for every `M` above the explicit floor `M₀`.  The
-conclusion's body is `S12FuseCompose.m4_fuse_hband_of_bandBase`'s byte for byte.
+now a CONCLUSION rather than a hypothesis, for every `M` above a floor `M₀ ≥ 1`.  The
+conclusion's body is `S11Hoist.m4_hband_at_door_slot_split`'s, at `Aexp := s13Aexp`.
 
 What this does NOT do: `DoorBandBase` is still a hypothesis (it is a hypothesis everywhere in
 the corpus), and the other four lines of `S13BandGate` (`x0_le`, `C1_one`, `err_res`, `block`)
@@ -161,7 +161,7 @@ theorem s11_hband_slot_grade_discharged (hMmu : MmuChiRate) :
                     (seamS0 (2 * (A + s)) (((A + s : ℕ)) : ℝ)) t‖ ^ 2)
                   ≤ t0BandB (((A + s : ℕ)) : ℝ)
                       (cfbC₁ (((A + s : ℕ)) : ℝ) (C₁ (A + s))) (Mb (A + s))) := by
-  obtain ⟨x₀, Cb, hCb, hband⟩ := m4_fuse_hband_of_bandBase_graded hMmu s13Aexp s13Aexp_pos
+  obtain ⟨x₀, Cb, hCb, hband⟩ := m4_hband_at_door_slot_split_graded hMmu s13Aexp s13Aexp_pos
   obtain ⟨M₀, hM₀, habs⟩ := s11_grade_absorption Cb hCb
   refine ⟨x₀, M₀, hM₀, ?_⟩
   intro M hM
@@ -345,8 +345,8 @@ terminal, and its whole `K`-dependence sits inside the levered band constant
 `s11_grade_absorption` takes `Cb` as a parameter: **the `M`-slope `M^{2.1}` does not move**, so
 the gate's `M^{2.501}` still beats it and the floor `M₀` is merely larger.
 
-⚠ ⟦THE ROUTE⟧ the landed §3 fires `S12FuseCompose.m4_fuse_hband_of_bandBase_graded`, which is
-that file's one-line re-export of `S11Hoist.m4_hband_at_door_slot_split_graded` (`:578`).
+⚠ ⟦THE ROUTE⟧ the landed §3 fires `S11Hoist.m4_hband_at_door_slot_split_graded`, which is
+at `S11Hoist` (`:578`), and the levered twin fires
 `S12FuseCompose` carries no `§GK` and is not this executor's file, so the twin fires
 `S11Hoist.m4_hband_at_door_slot_split_graded_gk` DIRECTLY — the same theorem under the name
 that has a levered sibling.  When `S12FuseCompose` grows its own re-export the call may be

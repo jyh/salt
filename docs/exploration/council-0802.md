@@ -80,6 +80,6 @@ waits on endorsement only; The Witness waits on C2's ruling.
 ## C5 — HOUSEKEEPING
 
 The tank: silicon-acct mid-tank after the night (~2.6M subagent tokens
-spent on LADDER-L alone); jason resets on its weekly cycle. The
+spent on LADDER-L alone); main-acct resets on its weekly cycle. The
 in-flight-file coordination held perfectly across three concurrent
 executors (noted for the method ledger).

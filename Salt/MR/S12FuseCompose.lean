@@ -31,7 +31,7 @@ composites that turn the capstone's residue items into the fuses' raw binders:
 * `m4_fuse_hcap_of_capWS` — `M4CapWire.m4_hcap_at_door_perBlock` composed with
   `RamErrWS.m4_capE_at_door`, i.e. the exact inner block of
   `S11Hoist.m4_socket_discharged_capwired_ws_hoisted_perBlock_split`, extracted;
-* `m4_fuse_hband_of_bandBase` — `S11Hoist.m4_hband_at_door_slot_split`, whose conclusion is
+* `S11Hoist.m4_hband_at_door_slot_split` (consumed directly), whose conclusion is
   ALREADY the fuses' `hband` binder byte for byte.  (`DoorBandBase` itself remains an
   UNSUPPLIED residue item corpus-wide; only its CONSUMPTION is re-routed here.)
 
@@ -86,8 +86,8 @@ between the two conjuncts, which is the two-sided `loglog R.Hlo` band the compos
 ## §5 — THE TWIN AT THE RAW CAP
 
 `logChowla2_capstone_final_rawcap'` is §4's twin with ⟦B4⟧ carried as the RAW analytic
-`hcap` binder instead of the `hcapWS` composite — the shape `M4AssemblyFrames` §9's
-`m4_closure_fuse_zero'_at_socket` also carries ("spine-witnessed; carried").  It is the
+`hcap` binder instead of the `hcapWS` composite — the shape `M4AssemblyFrames` §GK's
+`m4_closure_fuse_zero'_at_socket_gk` also carries ("spine-witnessed; carried").  It is the
 variant with NO exponent collision: at `epsrf ≡ 0` (the pin ⟦B2⟧ and the pool pin jointly
 force, and the instance `M4ClosureRepair` §1's header calls "intended") the raw binder is a
 plain analytic demand, and `abs8640` never enters.  The two twins differ in ONE residue item
@@ -162,31 +162,6 @@ theorem m4_fuse_hcap_of_capWS :
   haveI : NeZero q := ⟨hsb.2.2.2.1.ne'⟩
   exact ⟨Xd, P, Q, Mr, Jb, b, cf, VJ, V, Lr, η, εd, Rbd, CR, KS, E, EP2,
     hrest (m4_capE_at_door hws)⟩
-
-/-- **⟦THE FUSE'S `hband`, FROM THE CAPSTONE'S `DoorBandBase`⟧** (`m4_fuse_hband_of_bandBase`).
-
-`S11Hoist.m4_hband_at_door_slot_split` restated at the fuse's binder: its conclusion IS
-`M4ClosureRepair.m4_closure_fuse_end'`/`_zero'`'s `hband` binder, byte for byte, so the
-re-plumb costs nothing.  The prefix is the split-hoisted one the capstone needs (`x₀` in the
-top constant block, `C'` after `M`, `R` after `C'`).
-
-⚠ `DoorBandBase` is a HYPOTHESIS everywhere and a theorem nowhere in the corpus; this lemma
-re-routes its CONSUMPTION only, and it stays a residue item of the twin exactly as it is a
-residue item of the landed capstone. -/
-theorem m4_fuse_hband_of_bandBase (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0 < Aexp) :
-    ∃ x₀ : ℕ, ∀ (M : ℕ), 1 ≤ M →
-      ∃ C' : ℝ, 0 < C' ∧
-        ∀ (R : ChowlaRegime) (C₁ M₀ : ℕ → ℝ),
-          ((∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-              DoorBandBase x₀ C' Aexp M (A + s) q (C₁ (A + s)) (M₀ (A + s))) →
-            ∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-              ∀ χ : DirichletCharacter ℂ q,
-                (∫ t in (-(seamT0 (((A + s : ℕ)) : ℝ)))..(seamT0 (((A + s : ℕ)) : ℝ)),
-                  ‖dpolyA (winCutH (A + s) (doorChiCoeff χ M))
-                    (seamS0 (2 * (A + s)) (((A + s : ℕ)) : ℝ)) t‖ ^ 2)
-                  ≤ t0BandB (((A + s : ℕ)) : ℝ)
-                      (cfbC₁ (((A + s : ℕ)) : ℝ) (C₁ (A + s))) (M₀ (A + s))) :=
-  m4_hband_at_door_slot_split hMmu Aexp hAexp
 
 /-! ## §2 — THE TWO TERMINAL CONJUNCTS -/
 
@@ -382,7 +357,7 @@ theorem logChowla2_capstone_final' (Aexp : ℝ) (hAexp : 0 < Aexp) :
   obtain ⟨Cg, ε, K, δ₀, Hcap, hCg, hε, hK, hδ₀, hroad⟩ := m4_second_road_L2_hloCap
   obtain ⟨Ct, hCt, hfuse⟩ := m4_closure_fuse_zero'_nonneg
   obtain ⟨Cq, cs, T₀, Kq, Ks, hCq, hcs, hT₀, hKq, hKs, hcapwire⟩ := m4_fuse_hcap_of_capWS
-  obtain ⟨x₀, hbandsplit⟩ := m4_fuse_hband_of_bandBase mmuChiRate_holds_gated Aexp hAexp
+  obtain ⟨x₀, hbandsplit⟩ := m4_hband_at_door_slot_split mmuChiRate_holds_gated Aexp hAexp
   refine ⟨Cg, ε, K, δ₀, Ct, Cq, cs, T₀, Kq, Ks, x₀,
     max Hcap (max arcFloor36 loglogFloor50), hCg, hε, hK, hδ₀, hCt, hCq, hcs, hT₀, hKq,
     hKs, ?_⟩
@@ -579,7 +554,7 @@ theorem logChowla2_capstone_final_rawcap' (Aexp : ℝ) (hAexp : 0 < Aexp) :
   obtain ⟨Cg, ε, K, δ₀, Hcap, hCg, hε, hK, hδ₀, hroad⟩ := m4_second_road_L2_hloCap
   obtain ⟨Ct, hCt, hfuse⟩ := m4_closure_fuse_zero'_nonneg
   obtain ⟨Cq, cs, T₀, Kq, Ks, hCq, hcs, hT₀, hKq, hKs, -⟩ := m4_fuse_hcap_of_capWS
-  obtain ⟨x₀, hbandsplit⟩ := m4_fuse_hband_of_bandBase mmuChiRate_holds_gated Aexp hAexp
+  obtain ⟨x₀, hbandsplit⟩ := m4_hband_at_door_slot_split mmuChiRate_holds_gated Aexp hAexp
   refine ⟨Cg, ε, K, δ₀, Ct, Cq, cs, T₀, Kq, Ks, x₀,
     max Hcap (max arcFloor36 loglogFloor50), hCg, hε, hK, hδ₀, hCt, hCq, hcs, hT₀, hKq,
     hKs, ?_⟩
@@ -677,37 +652,19 @@ theorem logChowla2_capstone_final_rawcap' (Aexp : ℝ) (hAexp : 0 < Aexp) :
 /-! ## §6 — ⟦THE FUSE WIRE, GRADED⟧ (R3, 2026-07-30): THE `M`-SLOPE AT THE FUSE'S BINDER
 
 `S11Hoist` §6 exposes the band constant's shape in `M`: `C' ≤ Cb·M^{2.1}` with `Cb` in the top
-constant block.  This section restates that at the fuse's binder — the same re-plumb §1 does
-for the ungraded split, one conjunct richer — so that a capstone twin can pay
+constant block.  Its `m4_hband_at_door_slot_split_graded` already concludes the fuse's
+binder, so nothing is restated here: a capstone twin that takes it can pay
 `S13BandGate.grade` from `S11HoistGrade.s11_grade_absorption` instead of carrying it.
 
 ⚠ `DoorBandBase` remains a HYPOTHESIS everywhere and a theorem nowhere; only its CONSUMPTION
-is re-routed, exactly as in §1. -/
-
-/-- **⟦THE FUSE'S `hband`, FROM THE CAPSTONE'S `DoorBandBase`, GRADED⟧**
-(`m4_fuse_hband_of_bandBase_graded`) — §1's wire with `S11Hoist`'s explicit `M`-slope conjunct
-`C' ≤ Cb·M^{2.1}` carried through.  Conclusion byte-identical to §1's. -/
-theorem m4_fuse_hband_of_bandBase_graded (hMmu : MmuChiRate) (Aexp : ℝ) (hAexp : 0 < Aexp) :
-    ∃ (x₀ : ℕ) (Cb : ℝ), 0 < Cb ∧ ∀ (M : ℕ), 1 ≤ M →
-      ∃ C' : ℝ, 0 < C' ∧ C' ≤ Cb * (M : ℝ) ^ (2.1 : ℝ) ∧
-        ∀ (R : ChowlaRegime) (C₁ M₀ : ℕ → ℝ),
-          ((∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-              DoorBandBase x₀ C' Aexp M (A + s) q (C₁ (A + s)) (M₀ (A + s))) →
-            ∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-              ∀ χ : DirichletCharacter ℂ q,
-                (∫ t in (-(seamT0 (((A + s : ℕ)) : ℝ)))..(seamT0 (((A + s : ℕ)) : ℝ)),
-                  ‖dpolyA (winCutH (A + s) (doorChiCoeff χ M))
-                    (seamS0 (2 * (A + s)) (((A + s : ℕ)) : ℝ)) t‖ ^ 2)
-                  ≤ t0BandB (((A + s : ℕ)) : ℝ)
-                      (cfbC₁ (((A + s : ℕ)) : ℝ) (C₁ (A + s))) (M₀ (A + s))) :=
-  m4_hband_at_door_slot_split_graded hMmu Aexp hAexp
+moves. -/
 
 /-! ## §GK — the G-lever twin -/
 
 set_option maxHeartbeats 1000000 in
 -- The eighteen-slot `hcapWS` body re-elaborates against the wire's own family shape (the same
 -- cause as `S11Hoist` §5, from which this block is extracted).
-/-- `m4_fuse_hcap_of_capWS (:122)` at the lever. -/
+/-- `m4_fuse_hcap_of_capWS (:123)` at the lever. -/
 theorem m4_fuse_hcap_of_capWS_gk (K : ℕ) :
     ∃ Cq cs T₀ Kq Ks : ℝ, 0 < Cq ∧ 0 < cs ∧ 3 ≤ T₀ ∧ 0 < Kq ∧ 0 < Ks ∧
       ∀ (R : ChowlaRegime) (M : ℕ) (cU : ℕ → ℂ) (ε : ℕ → ℝ),
@@ -751,26 +708,9 @@ theorem m4_fuse_hcap_of_capWS_gk (K : ℕ) :
   exact ⟨Xd, P, Q, Mr, Jb, b, cf, VJ, V, Lr, η, εd, Rbd, CR, KS, E, EP2,
     hrest (m4_capE_at_door_gk K hws)⟩
 
-/-- `m4_fuse_hband_of_bandBase (:175)` at the lever. -/
-theorem m4_fuse_hband_of_bandBase_gk (K : ℕ) (hMmu : MmuChiRate) (Aexp : ℝ)
-    (hAexp : 0 < Aexp) :
-    ∃ x₀ : ℕ, ∀ (M : ℕ), 1 ≤ M →
-      ∃ C' : ℝ, 0 < C' ∧
-        ∀ (R : ChowlaRegime) (C₁ M₀ : ℕ → ℝ),
-          ((∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-              DoorBandBase_gk K x₀ C' Aexp M (A + s) q (C₁ (A + s)) (M₀ (A + s))) →
-            ∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-              ∀ χ : DirichletCharacter ℂ q,
-                (∫ t in (-(seamT0 (((A + s : ℕ)) : ℝ)))..(seamT0 (((A + s : ℕ)) : ℝ)),
-                  ‖dpolyA (winCutH (A + s) (doorChiCoeff_gk K χ M))
-                    (seamS0 (2 * (A + s)) (((A + s : ℕ)) : ℝ)) t‖ ^ 2)
-                  ≤ t0BandB (((A + s : ℕ)) : ℝ)
-                      (cfbC₁ (((A + s : ℕ)) : ℝ) (C₁ (A + s))) (M₀ (A + s))) :=
-  m4_hband_at_door_slot_split_gk K hMmu Aexp hAexp
-
 /-! ## §2 — THE TWO TERMINAL CONJUNCTS -/
 
-/-- `m4_closure_fuse_zero'_nonneg (:225)` at the lever. -/
+/-- `m4_closure_fuse_zero'_nonneg (:201)` at the lever. -/
 theorem m4_closure_fuse_zero'_nonneg_gk (K : ℕ) (hK : K ≤ 170000000) :
     ∃ Ct : ℝ, 0 < Ct ∧
       ∀ (Cp : ℝ), 0 ≤ Cp →
@@ -831,7 +771,7 @@ theorem m4_closure_fuse_zero'_nonneg_gk (K : ℕ) (hK : K ≤ 170000000) :
 set_option maxHeartbeats 1000000 in
 -- The statement re-elaborates the full residue against the re-cut prefix (as in `S12Compose`
 -- §3/§4).
-/-- `logChowla2_capstone_final' (:318)` at the lever. -/
+/-- `logChowla2_capstone_final' (:292)` at the lever. -/
 theorem logChowla2_capstone_final'_gk (K : ℕ) (hK : K ≤ 170000000)
     (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (Kc δ₀ Ct Cq cs T₀ Kq Ks : ℝ) (x₀ Hcap : ℕ),
@@ -901,7 +841,7 @@ theorem logChowla2_capstone_final'_gk (K : ℕ) (hK : K ≤ 170000000)
   obtain ⟨Cg, ε, Kc, δ₀, Hcap, hCg, hε, hKc, hδ₀, hroad⟩ := m4_second_road_L2_hloCap_gk K
   obtain ⟨Ct, hCt, hfuse⟩ := m4_closure_fuse_zero'_nonneg_gk K hK
   obtain ⟨Cq, cs, T₀, Kq, Ks, hCq, hcs, hT₀, hKq, hKs, hcapwire⟩ := m4_fuse_hcap_of_capWS_gk K
-  obtain ⟨x₀, hbandsplit⟩ := m4_fuse_hband_of_bandBase_gk K mmuChiRate_holds_gated Aexp hAexp
+  obtain ⟨x₀, hbandsplit⟩ := m4_hband_at_door_slot_split_gk K mmuChiRate_holds_gated Aexp hAexp
   refine ⟨Cg, ε, Kc, δ₀, Ct, Cq, cs, T₀, Kq, Ks, x₀,
     max Hcap (max arcFloor36 loglogFloor50), hCg, hε, hKc, hδ₀, hCt, hCq, hcs, hT₀, hKq,
     hKs, ?_⟩
@@ -1011,7 +951,7 @@ theorem logChowla2_capstone_final'_gk (K : ℕ) (hK : K ≤ 170000000)
 
 set_option maxHeartbeats 1000000 in
 -- Same cause as §4.
-/-- `logChowla2_capstone_final_rawcap' (:530)` at the lever. -/
+/-- `logChowla2_capstone_final_rawcap' (:483)` at the lever. -/
 theorem logChowla2_capstone_final_rawcap'_gk (K : ℕ) (hK : K ≤ 170000000)
     (Aexp : ℝ) (hAexp : 0 < Aexp) :
     ∃ (Cg : ℝ) (ε : ℚ) (Kc δ₀ Ct Cq cs T₀ Kq Ks : ℝ) (x₀ Hcap : ℕ),
@@ -1087,7 +1027,7 @@ theorem logChowla2_capstone_final_rawcap'_gk (K : ℕ) (hK : K ≤ 170000000)
   obtain ⟨Cg, ε, Kc, δ₀, Hcap, hCg, hε, hKc, hδ₀, hroad⟩ := m4_second_road_L2_hloCap_gk K
   obtain ⟨Ct, hCt, hfuse⟩ := m4_closure_fuse_zero'_nonneg_gk K hK
   obtain ⟨Cq, cs, T₀, Kq, Ks, hCq, hcs, hT₀, hKq, hKs, -⟩ := m4_fuse_hcap_of_capWS_gk K
-  obtain ⟨x₀, hbandsplit⟩ := m4_fuse_hband_of_bandBase_gk K mmuChiRate_holds_gated Aexp hAexp
+  obtain ⟨x₀, hbandsplit⟩ := m4_hband_at_door_slot_split_gk K mmuChiRate_holds_gated Aexp hAexp
   refine ⟨Cg, ε, Kc, δ₀, Ct, Cq, cs, T₀, Kq, Ks, x₀,
     max Hcap (max arcFloor36 loglogFloor50), hCg, hε, hKc, hδ₀, hCt, hCq, hcs, hT₀, hKq,
     hKs, ?_⟩
@@ -1185,29 +1125,12 @@ theorem logChowla2_capstone_final_rawcap'_gk (K : ℕ) (hK : K ≤ 170000000)
 /-! ## §6 — ⟦THE FUSE WIRE, GRADED⟧ (R3, 2026-07-30): THE `M`-SLOPE AT THE FUSE'S BINDER
 
 `S11Hoist` §6 exposes the band constant's shape in `M`: `C' ≤ Cb·M^{2.1}` with `Cb` in the top
-constant block.  This section restates that at the fuse's binder — the same re-plumb §1 does
-for the ungraded split, one conjunct richer — so that a capstone twin can pay
+constant block.  Its `m4_hband_at_door_slot_split_graded_gk` already concludes the fuse's
+binder, so nothing is restated here: a capstone twin that takes it can pay
 `S13BandGate.grade` from `S11HoistGrade.s11_grade_absorption` instead of carrying it.
 
 ⚠ `DoorBandBase_gk K` remains a HYPOTHESIS everywhere and a theorem nowhere; only its CONSUMPTION
-is re-routed, exactly as in §1. -/
-
-/-- `m4_fuse_hband_of_bandBase_graded (:733)` at the lever. -/
-theorem m4_fuse_hband_of_bandBase_graded_gk (K : ℕ) (hMmu : MmuChiRate) (Aexp : ℝ)
-    (hAexp : 0 < Aexp) :
-    ∃ (x₀ : ℕ) (Cb : ℝ), 0 < Cb ∧ ∀ (M : ℕ), 1 ≤ M →
-      ∃ C' : ℝ, 0 < C' ∧ C' ≤ Cb * (M : ℝ) ^ (2.1 : ℝ) ∧
-        ∀ (R : ChowlaRegime) (C₁ M₀ : ℕ → ℝ),
-          ((∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-              DoorBandBase_gk K x₀ C' Aexp M (A + s) q (C₁ (A + s)) (M₀ (A + s))) →
-            ∀ H L q j A s : ℕ, SocketBase R M H L q j A s →
-              ∀ χ : DirichletCharacter ℂ q,
-                (∫ t in (-(seamT0 (((A + s : ℕ)) : ℝ)))..(seamT0 (((A + s : ℕ)) : ℝ)),
-                  ‖dpolyA (winCutH (A + s) (doorChiCoeff_gk K χ M))
-                    (seamS0 (2 * (A + s)) (((A + s : ℕ)) : ℝ)) t‖ ^ 2)
-                  ≤ t0BandB (((A + s : ℕ)) : ℝ)
-                      (cfbC₁ (((A + s : ℕ)) : ℝ) (C₁ (A + s))) (M₀ (A + s))) :=
-  m4_hband_at_door_slot_split_graded_gk K hMmu Aexp hAexp
+moves. -/
 
 -- #audit (temporary)
 

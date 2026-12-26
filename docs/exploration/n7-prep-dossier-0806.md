@@ -213,7 +213,7 @@ Note also D2's own inequality `v₂(k) ≤ v₂(α₂)+3` (`:99-100`) is loose/g
 `kloosterman_zero_right` (`:313`) · `norm_kloosterman_le_tau_sqrt` (`:388`, **needs
 `Squarefree c` AND `IsUnit a`**) · `kloosterman_mul_of_coprime` (`Composite.lean:107`, twisted
 multiplicativity) · `norm_kloosterman_le_mul_of_coprime(_unit)` (`Composite.lean:190` /
-`CompositeTail.lean:224`) · `norm_incomplete_kloosterman_le` (`Incomplete.lean:181`, **prime
+`CompositeTail.lean:250`) · `norm_incomplete_kloosterman_le` (`Incomplete.lean:181`, **prime
 modulus only**).
 
 **W1 rows — `GcdBranch.lean`, committed at `d1a5668`:** `kloosterman_descent` (`:132`,
@@ -225,7 +225,7 @@ loss-neutral gcd descent) · `kloosterman_eq_sum_crit` (`:197`, unit-free locali
 > ### ✅ FINDING #2 — RAISED AND ALREADY RESOLVED, IN FLIGHT, BY THE WEIL-TRIO SEAT.
 > The scout found `GcdBranch.lean` committed at `d1a5668` but **absent from HEAD's roll-call** —
 > `git show HEAD:Salt/Weil/All.lean | grep GcdBranch` → empty at that moment. Since
-> `lakefile.toml` has `defaultTargets = ["Salt"]` and `Salt.lean:14` imports `Salt.Weil.All`, a
+> `lakefile.toml` has `defaultTargets = ["Salt"]` and `Salt.lean:19` imports `Salt.Weil.All`, a
 > clean build would never have reached the file: six W1 declarations, W1-d among them, would have
 > been committed-but-unbuilt.
 > **This seat re-checked before publishing and it is now FIXED**: commit **`4a58e51`**
@@ -263,7 +263,7 @@ HYPOTHESIS** · **`sum_class_eq_zero_of_isPrimitive` (`:413`) — the p.216 exit
 ### 4c. Λ* / Lemma 1 — **already supplied** [KERNEL]
 `Salt.HB.LamStar_nonneg` (`TwistChain.lean:368`, Lemma 1(a)) and
 `Salt.HB.vonMangoldt_le_LamTilde` (`:377`, Lemma 1(b)), both in the committed roll-call
-(`Salt/HB/All.lean:88-89`). **The road table's "N7 also needs Λ* positivity from Lemma 1" is
+(`Salt/HB/All.lean:105-106`). **The road table's "N7 also needs Λ* positivity from Lemma 1" is
 already discharged.**
 
 > ### ⛔ FINDING #3 — THE `Salt/MR/` SAWTOOTH KIT EXISTS AND THE WEIL-TRIO DOSSIER MISSED IT.

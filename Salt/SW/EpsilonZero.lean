@@ -455,7 +455,7 @@ itself at low height, in three additive steps:
    lemmas verbatim; instantiating `M := 66`, `M := 96` gives the numerals used here.
 3. **`zeta_zero_free_strip_sharp`** — the same two-branch route as
    `zeta_zero_free_strip_explicit` (pole dominance below `|γ| = 1/5`, 3-4-1 above it) with
-   `4·120·log 264 + 120·log 384 ≤ 3395.3` in place of `5·1080·log 4 = 7560`, and the near-optimal
+   `4·120·log 264 + 120·log 384 ≤ 3395.3` in place of `5·1080·log 4 ≤ 7560`, and the near-optimal
    `σ = 1 + 1/7700` in place of `1 + 1/15200`. The chain reads `4/(σ−β) ≤ 26521`, incompatible
    with `β > 1 − 2·10⁻⁵`.
 
@@ -699,7 +699,7 @@ set_option maxHeartbeats 1200000 in
 
 Route as in §2, with three changes, all in branch 2: the keep-one and drop-all constants are
 taken un-collapsed off the sharp sphere bounds (`120·log 264 ≤ 669.2` at `s₁`,
-`120·log 384 ≤ 718.6` at `s₂`, against `1080·log 4 = 1512` each); the chain therefore reads
+`120·log 384 ≤ 718.6` at `s₂`, against `1080·log 4 ≤ 1512` each); the chain therefore reads
 `4/(σ−β) ≤ 3·7700 + 3 + 4·5 + 5/2 + 4·669.2 + 718.6 ≤ 26521`; and `σ = 1 + 1/7700` is the
 near-optimal offset for that constant (the maximum of `d(1−Cd)/(3+Cd)` sits at `C·d ≈ 0.464`).
 Branch 1 (pole dominance, `|γ| ≤ 1/5`) is unchanged apart from the numeral: the disk product is

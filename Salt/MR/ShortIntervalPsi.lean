@@ -411,19 +411,17 @@ set_option maxHeartbeats 1600000 in
 -- Heartbeats raised: the final assembly runs linear arithmetic over the (opaque)
 -- nested-`sqrt`/`log`/floor atoms of a long real-analytic optimisation.
 /-- **THE GRAIN, discharged.**  The short-interval von Mangoldt / Chebyshev bound in
-the Brun–Titchmarsh regime: there is an absolute `C` with
-`Σ_{k ∈ (a, a+H]} Λ(k) ≤ C · H` whenever the interval is "not too short" —
+the Brun–Titchmarsh regime, at the constant `250`:
+`Σ_{k ∈ (a, a+H]} Λ(k) ≤ 250 · H` whenever the interval is "not too short" —
 `a^{7/8} ≤ H ≤ a` (equivalently relative length `H/a ≥ a^{-1/8}`) and `a ≥ 2^16`.
 
 The sifting level is `t = ⌊(a+H)^{1/8}⌋`: the main term's `log K` cancels against
 `log t ≥ (1/16) log K`, and the Selberg error `50 t³` plus the small-base prime powers
 `t`, each weighted by `log K ≤ 2√(a+H)`, land at `(a+H)^{7/8} ≤ 2 a^{7/8} ≤ 2H`.
 No ζ-theory, no PNT.  Regime hypothesis stated rpow-free via `√(√(√ ·)) = ·^{1/8}`. -/
-theorem shortInterval_vonMangoldt_le :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ a H : ℝ, (65536 : ℝ) ≤ a →
-        a ≤ H * Real.sqrt (Real.sqrt (Real.sqrt a)) → H ≤ a →
-      ∑ k ∈ Finset.Ioc ⌊a⌋₊ ⌊a + H⌋₊, ArithmeticFunction.vonMangoldt k ≤ C * H := by
-  refine ⟨250, by norm_num, fun a H ha hHr hHa => ?_⟩
+theorem shortInterval_vonMangoldt_le_250 (a H : ℝ) (ha : (65536 : ℝ) ≤ a)
+    (hHr : a ≤ H * Real.sqrt (Real.sqrt (Real.sqrt a))) (hHa : H ≤ a) :
+    ∑ k ∈ Finset.Ioc ⌊a⌋₊ ⌊a + H⌋₊, ArithmeticFunction.vonMangoldt k ≤ 250 * H := by
   -- basic positivity
   have ha0 : (0 : ℝ) < a := by linarith
   have hrpos : 0 < Real.sqrt (Real.sqrt (Real.sqrt a)) :=
@@ -588,6 +586,14 @@ theorem shortInterval_vonMangoldt_le :
     linarith only [h4, h2, hq7]
   refine le_trans (add_le_add (add_le_add hti htii) htiii) ?_
   linarith only [hH1]
+
+/-- **The same with the constant under an `∃`**, the form that the callers open:
+`shortInterval_vonMangoldt_le_250` states the constant. -/
+theorem shortInterval_vonMangoldt_le :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ a H : ℝ, (65536 : ℝ) ≤ a →
+        a ≤ H * Real.sqrt (Real.sqrt (Real.sqrt a)) → H ≤ a →
+      ∑ k ∈ Finset.Ioc ⌊a⌋₊ ⌊a + H⌋₊, ArithmeticFunction.vonMangoldt k ≤ C * H :=
+  ⟨250, by norm_num, shortInterval_vonMangoldt_le_250⟩
 
 /-! ## Discharging RampSliver's `hgrain` -/
 

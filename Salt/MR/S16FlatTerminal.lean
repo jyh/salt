@@ -14,8 +14,8 @@ import Salt.MR.RegimeScaleReads
 # THE FLAT TERMINAL — the third face at HEIGHT 2, and the price of the last step
 
 ⟦WHAT THIS FILE SETTLES⟧  After `S16Budget.logChowla2_witnessed_scale_final'_v3`
-exactly one numeral rider of the terminal was still false at the chain's own
-witness: `Hcap ≤ s15WitFloor2`, the wall's THIRD FACE, whose landed value is the
+one numeral rider of the terminal was known false (`T₀`'s, by `RiderTrace`, came
+later): `Hcap ≤ s15WitFloor2`, the wall's THIRD FACE, whose landed value is the
 HEIGHT-3 tower `budgetFloor ε β = ⌈e^{e^{e^{X}}}⌉₊`.  The ratified flat road
 (FLAT-REF, built by W0–W3) replaces that road's head by
 `HloExportFlat.log_chowla_two_budget_head_g_sq_count_hloCap_pinned_flat`, whose
@@ -56,7 +56,7 @@ law survives the join, so the pinned base is a legal flat base.
 
 ⟦§3 — THE REGISTER, AND WHY IT IS THE NEXT WALL⟧  Pinning at `flatWitFloor`
 costs the S15 register: it reads `λ₋ ≤ 277.2589` (`s15WitFloor2_loglog_le`) and
-the flat base has `λ₋ ≥ 3.2·A`.  `flat_base_breaks_s15_window` is that collision,
+the flat base has `λ₋ ≥ 3.2·A`.  `flat_base_in_s15_window` is that comparison,
 in one line.  So `S15Sel''_gk` cannot be PRODUCED on the flat road at the landed
 frame constants; it is CARRIED by the flat terminal instead, and named.
 
@@ -623,7 +623,7 @@ and the payload then carries three predicates per `M`:
 * `S16BaseScaleCap96_gk 32000000 R M` — ⟦ITEM 3⟧'s base-scale cap at the divisor `9.60000096`.
 
 ⟦WHAT IS EXPORTED ABOUT THE DESIGN CONSTANT⟧ `0 < β ∧ 162 ≤ A ∧ A₀ ≤ A ∧ budgetAFlat ε β ≤ A`
-— `A` is SYMBOLIC (FLAT-REF §4: no numeral anywhere), above the caller's `A₀`, and the head's
+— `A` is SYMBOLIC (FLAT-REF §4: no numeral anywhere), at least the caller's `A₀`, and the head's
 own budget demand is exported so §1's price is readable at the terminal itself. -/
 theorem logChowla2_witnessed_scale_flat (hband : S16BandLaneCBounded 32000000)
     (A₀ : ℝ) (hA₀ : 162 ≤ A₀) :

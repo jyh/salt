@@ -53,7 +53,7 @@ by an absolute multiple of `S²` with NO `r`-factor at all.
 
 ## What is NOT repaired here
 
-The named binder `hSup′` still has no landed supply — that is H-4 (GS[10] Lemma 7.1, the
+Not here: a supply of `hSup′` (since: `ball_sup_closed_star`) — H-4 (GS[10] Lemma 7.1, the
 campaign's one `D`-node, un-retracted by V1's defect #4) plus H-5/H-6/H-7.  `hU` is
 unchanged (the §8.3 interior).  Nothing in this file claims a supply it has not exhibited.
 
@@ -75,9 +75,6 @@ the whole page is two interval integrals over `[0,r]` and `[−r,0]`, each `≤ 
 /-- The Cauchy-type weight `u ↦ (1+|u|)^{−2}` is continuous: its denominator is `≥ 1`. -/
 lemma continuous_ballWeight : Continuous fun u : ℝ => 1 / (1 + |u|) ^ 2 :=
   continuous_const.div ((continuous_const.add continuous_abs).pow 2) fun _ => by positivity
-
-/-- The weight is nonnegative. -/
-lemma ballWeight_nonneg (u : ℝ) : 0 ≤ 1 / (1 + |u|) ^ 2 := by positivity
 
 /-- **The right half** — `∫_0^r (1+|u|)^{−2} du = 1 − (1+r)^{−1} ≤ 1`.  On `[0,r]` the weight
 is `(1+u)^{−2}`; the shift `v = 1+u` (`integral_comp_add_left`) turns it into `∫_1^{1+r}
@@ -244,7 +241,7 @@ hypotheses are supplied free by the integration domain.
 
 The partition machinery is the landed one verbatim — `annulus_ball_far_split` and
 `seam_TU_split` are already stated at a free `t₁` — so this is a re-assembly, not a re-proof.
-`hU` is unchanged (the §8.3 interior); `hSup` remains the open frontier (H-4/H-5/H-6/H-7). -/
+`hU` is unchanged; `hSup`: `ball_sup_closed_star`, at a minimal centre under the A-10 cap. -/
 theorem prop_A3_T1_row_split_weighted
     (a : ℕ → ℂ) (N : ℕ)
     (fb : ℕ → ℂ) (Pseq Qseq : ℕ → ℕ) (δ : ℝ) (Jb : ℕ)
@@ -407,7 +404,7 @@ by APPLICATION (not by prose citation):
 ```
   _of_gen  c = 1/e      HalaszDirect:422 (§8.3/L3 arm) · CenterCore:358
   _half    c = 1/(2e)   HalaszDirect:487 (ball arm)    · CenterCore:294
-  _gen     parametric   PretSupply:474 (caller's own c) · SeamBallWeighted:450, :473
+  _gen     parametric   PretSupply:474 (caller's own c) · SeamBallWeighted:447, :470
   _crit    c = 1/2      ⛔ NO CONSUMERS. New, and deliberately unwired.
 ```
 ⛔ **IT IS NOT A DROP-IN FOR ANY OF THEM, AND NOT A GENERALISATION OF `_gen`.**  `_gen`'s `hc1 :

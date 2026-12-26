@@ -476,8 +476,8 @@ lemma prod_update_split5 (r : Fin 5 → ℕ) (m : Fin 5) (u : ℕ) (RR : ℝ)
   · exact Finset.prod_congr rfl
       (fun i _ => by rw [Function.update_of_ne (Fin.succAbove_ne m i)])
 
-/-- Division distributes into a mapped `List.sum`. -/
-private lemma list_sum_div {γ : Type*} (L : List γ) (g : γ → ℝ) (c : ℝ) :
+/-- Division of a mapped `List` sum by `c` distributes termwise (`List.sum_map_mul_right`). -/
+lemma jlist_sum_div {γ : Type*} (L : List γ) (g : γ → ℝ) (c : ℝ) :
     (L.map g).sum / c = (L.map (fun a => g a / c)).sum := by
   rw [div_eq_mul_inv, ← List.sum_map_mul_right]
   simp only [div_eq_mul_inv]
@@ -587,7 +587,7 @@ theorem inner_contract (W' : ℕ) (hW' : Squarefree W') (hpos : 0 < W')
       split_ifs with h
       · rfl
       · simp
-    rw [e1, Finset.sum_congr rfl (fun u _ => by rw [eval_ofPoly, list_sum_div]),
+    rw [e1, Finset.sum_congr rfl (fun u _ => by rw [eval_ofPoly, jlist_sum_div]),
       jsum_finset_list_sum]
     apply congrArg List.sum
     apply List.map_congr_left
@@ -1235,13 +1235,6 @@ private lemma box4_g_moment (W' : ℕ) (hW' : Squarefree W') (hpos : 0 < W')
       mul_nonneg (mul_nonneg (div_nonneg hc1_0 hκpos.le) (by positivity)) (by positivity)
     linarith [hP1, hP2, hR3, hR4]
   simpa [hMSKdef, hLdef, hXdef, hκdef] using hMSKgoal
-
--- reuse MvJ's existing private list helpers by re-declaring the ones I need here
-/-- Division of a mapped `List` sum by `c` distributes termwise (`List.sum_map_mul_right`);
-re-declares `list_sum_div`. -/
-lemma jlist_sum_div {γ : Type*} (L : List γ) (g : γ → ℝ) (c : ℝ) :
-    (L.map g).sum / c = (L.map (fun a => g a / c)).sum := by
-  rw [div_eq_mul_inv, ← List.sum_map_mul_right]; simp only [div_eq_mul_inv]
 
 -- the transport of the erase-product to a Fin 4 product
 /-- A product over `Fin 5` minus `m` is the product over `Fin 4` through `m.succAbove`

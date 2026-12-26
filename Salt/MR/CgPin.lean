@@ -191,7 +191,7 @@ theorem m4_door_sieve_mass_bounded :
     hbig hreg herr
 
 /-- **Link 7** — `M4ParsevalStone.m4_door_insert_mass_integral`
-(`M4ParsevalStone.lean:281`), verbatim re-emit. -/
+(`M4ParsevalStone.lean:274`), verbatim re-emit. -/
 theorem m4_door_insert_mass_integral_bounded :
     ∃ C : ℝ, 1 ≤ C ∧ C ≤ 2 * 10 ^ 12 ∧ ∀ (A G M J x ω H k : ℕ) (δ : ℝ),
       1 ≤ A → 1 ≤ G → 1 ≤ M → 0 < δ → 24 * C / δ ≤ (M : ℝ) →
@@ -239,7 +239,7 @@ theorem m4_door_insert_mass_integral_bounded :
   linarith
 
 /-- **Link 8, THE TERMINAL** — `M4ParsevalStone.parseval_insert_budget_door`
-(`M4ParsevalStone.lean:341`), verbatim re-emit.  This is the `Cg` the `L²` door
+(`M4ParsevalStone.lean:334`), verbatim re-emit.  This is the `Cg` the `L²` door
 reads (`HloExportMR.lean:127`), so `Cg ≤ 2·10^12` is now citable ON THE ROAD. -/
 theorem parseval_insert_budget_door_bounded :
     ∃ C : ℝ, 1 ≤ C ∧ C ≤ 2 * 10 ^ 12 ∧ ∀ (A G M J x ω H k : ℕ) [NeZero H] (a : ℕ → ℂ) (δ : ℝ)

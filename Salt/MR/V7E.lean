@@ -33,7 +33,7 @@ The mint therefore re-runs that construction once: `V7C`'s `T₀`-armed design c
 to `V7B`'s `_csfree` terminal consumption.
 
 **PURELY ADDITIVE.**  `logChowla2_ineffective_v6`, `…_v6_csarm` and `…_v6_T0arm` are all
-byte-untouched and remain citable.
+byte-untouched.
 -/
 
 noncomputable section
@@ -72,7 +72,7 @@ as a sixth arm and the tolerance clears it by three exponential levels (V7-C).  
 is otherwise `v6`'s, including `3 ≤ T₀` and `0 < cs`.
 
 `logChowla2_ineffective_v6`, `logChowla2_ineffective_v6_csarm` and
-`logChowla2_ineffective_v6_T0arm` are byte-untouched and remain citable. -/
+`logChowla2_ineffective_v6_T0arm` are byte-untouched. -/
 theorem logChowla2_ineffective_v7 (A₀ : ℝ) :
     ∃ (ε : ℚ) (Cg Kc δ₀ Ct A β : ℝ) (Mfl : ℕ) (Cq cs T₀ Kq Ks C : ℝ) (Kvt : ℕ → ℕ → ℝ),
       0 < ε ∧ 1 ≤ Cg ∧ 0 < Kc ∧ 0 < δ₀ ∧ 0 < Ct ∧ 1 ≤ Mfl ∧
@@ -171,7 +171,7 @@ theorem logChowla2_ineffective_v7 (A₀ : ℝ) :
 supplies as its outer-scale request.  A caller who requests nothing supplies `g ≡ 0`, and then
 the rider is met by `Real.log 0 = 0` — the same three-line discharge the corpus already runs
 inside `RegisterCompose` (:244-245), `XThread` (:1286) and `V7B` (:825) to read off the
-`ε`-ceiling.  This section states that instance as its own citable declaration.
+`ε`-ceiling.  This section states that instance as its own declaration.
 
 Additive: `logChowla2_ineffective_v7` is byte-untouched and remains the object of record. -/
 

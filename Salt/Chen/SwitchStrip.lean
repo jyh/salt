@@ -86,7 +86,7 @@ The algebraic + geometric backbone of the sub-split, all FULL:
   is wholly in / below / above the window from its four corner products.  **The geometric core of
   the decided-sub-box vanishing (out) and window-redundancy (in).**
 
-## What remains NAMED (flag `2026-07-13 SW3d`)
+## What stayed NAMED (flag `2026-07-13 SW3d`; since: the cutoff route, `WindowClose.lean`)
 
 The honest window removal needs a Fable-tier interface revision of `box_price_of_apDiscBilin`
 (single-`apDiscBilin` → `Finset.sum` of sub-box `apDiscBilin`s) PLUS the `tripleSet ↔ (m,n)`

@@ -43,16 +43,6 @@ theorem yM_sub_inn_le_gen (k R W' D : ℕ) (hk : 1 ≤ k) (m : Fin k) (y : (Fin 
     husupp hW' hDW hk hDk
   simpa using h
 
-omit [Salt.Maynard.TupleChoice] in
-/-- **Step 3 ingredient at general `k`: `|Inn(u)| ≤ PAS`.**  Since 2026-11-18 this is
-`InnerS2Gen.absInn_le_pas_gen_s2`, whose statement is the same up to binder names. -/
-theorem absInn_le_pas_gen (k R W' : ℕ) (m : Fin k) (y : (Fin k → ℕ) → ℝ)
-    (hy1 : ∀ s, |y s| ≤ 1) (hy0 : ∀ s, s ∉ kSieveIndex k R W' → y s = 0)
-    (hR : 2 ≤ R) (hW' : Squarefree W') (hpos : 0 < W') (u : Fin k → ℕ) :
-    |∑ am ∈ Finset.range R, y (Function.update u m am) / (Nat.totient am : ℝ)|
-      ≤ Salt.Maynard.phiAtomSum R W' :=
-  absInn_le_pas_gen_s2 k R W' m y hy1 hy0 hR hW' hpos u
-
 /-- A product over `Finset.univ.erase m` in `Fin (n + 1)` is the product over `Fin n` through
 `m.succAbove`: `∏_{i ≠ m} F i = ∏_{j : Fin n} F (m.succAbove j)`.
 -/
@@ -189,7 +179,7 @@ theorem qdiag_gap_gen (n : ℕ) (m : Fin (n + 1)) (y : (Fin (n + 1) → ℕ) →
     rw [hfiltdef, Finset.mem_filter] at hu
     obtain ⟨husupp, hum⟩ := hu
     refine habstract _ _ ?_ ?_
-    · rw [hPASdef]; exact absInn_le_pas_gen (n + 1) R W' m y hy1 hy0 hR2 hW' hpos u
+    · rw [hPASdef]; exact absInn_le_pas_gen_s2 (n + 1) R W' m y hy1 hy0 hR2 hW' hpos u
     · rw [hεdef, hc₀def]
       exact yM_sub_inn_le_gen (n + 1) R W' D (by omega) m y hy1 hy0 hR2 hW' hDW hD u hum husupp
   have hdiff : Qdiag_mW (n + 1) R W' m y

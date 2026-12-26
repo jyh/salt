@@ -17,7 +17,7 @@ The `Salt.Chen.Assembly` Parts H–K mirrored at the reflected value `N − n`:
   `N − a` (the reflected residue), so the coprimality row is `Coprime Q (N − a)`;
 * the razor reduction (Tao's Lemma 11 at `m := N − n`, via the generic
   `chen_weight_struct`/`chen_weight_le_indicator`);
-* the prime-power strip bound (the reflected window count `#{n : d ∣ N − n} ≤ N/d`);
+* the prime-power strip bound (`stripSum_le` of WeightWindow, on the reflected window count);
 * the positivity, the survivor (`IsP2 2 (N − n)` via `isP2_mono`), and the headline
   consumer `goldbach_of_hypotheses_W` — the `chen_of_hypotheses_W` mirror in the
   `∃ N₀, ∀ N ≥ N₀, Even N → …` form of the frozen D0 statement.
@@ -166,106 +166,6 @@ theorem gold_razor_reduction_W {N z P y Q a w' : ℕ} (hN2 : 2 ≤ N) (hyx : N <
 
 /-! ## Part D — the prime-power strip bound at the reflected window -/
 
-/-- The reflected per-divisor window count: `#{n ∈ twinWindow N : d ∣ N − n} ≤ N/d`, via the
-injection `n ↦ N − n` into the multiples of `d` in `(0, N]`. -/
-theorem gold_card_window_dvd_le {N d : ℕ} (hN : 2 ≤ N) :
-    (((twinWindow N).filter (fun n => d ∣ (N - n))).card : ℝ) ≤ (N : ℝ) / (d : ℝ) := by
-  have hcard : ((twinWindow N).filter (fun n => d ∣ (N - n))).card
-      ≤ ((Finset.Ioc 0 N).filter (fun m => d ∣ m)).card := by
-    apply Finset.card_le_card_of_injOn (fun n => N - n)
-    · intro n hn
-      rw [Finset.mem_coe, Finset.mem_filter] at hn
-      rw [Finset.mem_coe, Finset.mem_filter]
-      obtain ⟨hnw, hnd⟩ := hn
-      rw [twinWindow, Finset.mem_Icc] at hnw
-      have h1 : 0 < N - n := by omega
-      have h2 : N - n ≤ N := by omega
-      exact ⟨Finset.mem_Ioc.mpr ⟨h1, h2⟩, hnd⟩
-    · intro n hn m hm h
-      rw [Finset.mem_coe, Finset.mem_filter, twinWindow, Finset.mem_Icc] at hn hm
-      simp only at h
-      omega
-  have hdiv : ((Finset.Ioc 0 N).filter (fun m => d ∣ m)).card = N / d :=
-    Nat.Ioc_filter_dvd_card_eq_div N d
-  calc (((twinWindow N).filter (fun n => d ∣ (N - n))).card : ℝ)
-      ≤ (((Finset.Ioc 0 N).filter (fun m => d ∣ m)).card : ℝ) := by exact_mod_cast hcard
-    _ = ((N / d : ℕ) : ℝ) := by rw [hdiv]
-    _ ≤ (N : ℝ) / (d : ℝ) := Nat.cast_div_le
-
-/-- **The reflected prime-power strip bound** (`stripSum_le` mirror). -/
-theorem gold_stripSum_le {N z y : ℕ} (hN : 2 ≤ N) (hz : 2 ≤ z) :
-    ∑ n ∈ twinWindow N, vonMangoldt n * (sqStripZ z y (N - n) : ℝ)
-      ≤ Real.log N * (N : ℝ) / ((z : ℝ) - 1) := by
-  have hlogN : 0 ≤ Real.log N := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ N))
-  have hcount : ∀ n, (sqStripZ z y (N - n) : ℝ)
-      = ∑ p ∈ primeItv z y, (if p ^ 2 ∣ (N - n) then (1 : ℝ) else 0) := by
-    intro n
-    unfold sqStripZ
-    rw [Finset.card_filter]
-    push_cast
-    rfl
-  have hexpand : ∑ n ∈ twinWindow N, vonMangoldt n * (sqStripZ z y (N - n) : ℝ)
-      = ∑ p ∈ primeItv z y,
-          ∑ n ∈ twinWindow N, vonMangoldt n * (if p ^ 2 ∣ (N - n) then (1 : ℝ) else 0) := by
-    have hstep : ∑ n ∈ twinWindow N, vonMangoldt n * (sqStripZ z y (N - n) : ℝ)
-        = ∑ n ∈ twinWindow N,
-            ∑ p ∈ primeItv z y,
-              vonMangoldt n * (if p ^ 2 ∣ (N - n) then (1 : ℝ) else 0) := by
-      apply Finset.sum_congr rfl
-      intro n _
-      rw [hcount n, Finset.mul_sum]
-    rw [hstep, Finset.sum_comm]
-  rw [hexpand]
-  have hper : ∀ p ∈ primeItv z y,
-      ∑ n ∈ twinWindow N, vonMangoldt n * (if p ^ 2 ∣ (N - n) then (1 : ℝ) else 0)
-        ≤ Real.log N * ((N : ℝ) / ((p : ℝ) ^ 2)) := by
-    intro p hp
-    have hstep1 : ∑ n ∈ twinWindow N,
-        vonMangoldt n * (if p ^ 2 ∣ (N - n) then (1 : ℝ) else 0)
-        ≤ ∑ n ∈ twinWindow N, Real.log N * (if p ^ 2 ∣ (N - n) then (1 : ℝ) else 0) := by
-      apply Finset.sum_le_sum
-      intro n hn
-      by_cases hd : p ^ 2 ∣ (N - n)
-      · simp only [hd, if_true, mul_one]
-        rw [twinWindow, Finset.mem_Icc] at hn
-        refine le_trans vonMangoldt_le_log (Real.log_le_log ?_ ?_)
-        · exact_mod_cast (by omega : 1 ≤ n)
-        · exact_mod_cast (by omega : n ≤ N)
-      · simp [hd]
-    have hstep2 : ∑ n ∈ twinWindow N, Real.log N * (if p ^ 2 ∣ (N - n) then (1 : ℝ) else 0)
-        = Real.log N * (((twinWindow N).filter (fun n => p ^ 2 ∣ (N - n))).card : ℝ) := by
-      rw [← Finset.mul_sum]
-      congr 1
-      rw [Finset.card_filter]
-      push_cast
-      rfl
-    have hstep3 : (((twinWindow N).filter (fun n => p ^ 2 ∣ (N - n))).card : ℝ)
-        ≤ (N : ℝ) / ((p : ℝ) ^ 2) := by
-      have h := gold_card_window_dvd_le (N := N) (d := p ^ 2) hN
-      calc (((twinWindow N).filter (fun n => p ^ 2 ∣ (N - n))).card : ℝ)
-          ≤ (N : ℝ) / ((p ^ 2 : ℕ) : ℝ) := h
-        _ = (N : ℝ) / ((p : ℝ) ^ 2) := by push_cast; ring
-    calc ∑ n ∈ twinWindow N, vonMangoldt n * (if p ^ 2 ∣ (N - n) then (1 : ℝ) else 0)
-        ≤ Real.log N * (((twinWindow N).filter (fun n => p ^ 2 ∣ (N - n))).card : ℝ) := by
-          rw [← hstep2]; exact hstep1
-      _ ≤ Real.log N * ((N : ℝ) / ((p : ℝ) ^ 2)) :=
-          mul_le_mul_of_nonneg_left hstep3 hlogN
-  calc ∑ p ∈ primeItv z y,
-          ∑ n ∈ twinWindow N, vonMangoldt n * (if p ^ 2 ∣ (N - n) then (1 : ℝ) else 0)
-      ≤ ∑ p ∈ primeItv z y, Real.log N * ((N : ℝ) / ((p : ℝ) ^ 2)) :=
-        Finset.sum_le_sum hper
-    _ = Real.log N * (N : ℝ) * ∑ p ∈ primeItv z y, (1 : ℝ) / ((p : ℝ) ^ 2) := by
-        rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro p _; ring
-    _ ≤ Real.log N * (N : ℝ) * (1 / ((z : ℝ) - 1)) := by
-        apply mul_le_mul_of_nonneg_left _ (by positivity)
-        have hsub : ∑ p ∈ primeItv z y, (1 : ℝ) / ((p : ℝ) ^ 2)
-            ≤ ∑ m ∈ Finset.Icc z y, (1 : ℝ) / ((m : ℝ) ^ 2) := by
-          apply Finset.sum_le_sum_of_subset_of_nonneg
-          · intro p hp; rw [primeItv, Finset.mem_filter] at hp; exact hp.1
-          · intro _ _ _; positivity
-        exact le_trans hsub (Salt.BrunLower.sum_one_div_sq_le hz)
-    _ = Real.log N * (N : ℝ) / ((z : ℝ) - 1) := by ring
-
 /-- **The Goldbach W strip bound.**  The kept strip carrier is dominated termwise by the
 `z`-restricted strip sum, via the split bridge at kept points. -/
 theorem gold_stripPrimeSumW_le {N z P y Q a w' : ℕ} (hN2 : 2 ≤ N) (hz : 2 ≤ z) (haN : a ≤ N)
@@ -275,7 +175,7 @@ theorem gold_stripPrimeSumW_le {N z P y Q a w' : ℕ} (hN2 : 2 ≤ N) (hz : 2 �
     (hQNa : Nat.Coprime Q (N - a)) :
     goldStripPrimeSumW Q a N P y ≤ Real.log N * (N : ℝ) / ((z : ℝ) - 1) := by
   rw [goldStripPrimeSumW]
-  refine le_trans ?_ (gold_stripSum_le (y := y) hN2 hz)
+  refine le_trans ?_ (Salt.Goldbach.stripSum_le (y := y) hN2 hz)
   apply Finset.sum_le_sum
   intro n hn
   by_cases hk : Nat.Prime n ∧ Nat.Coprime P (N - n) ∧ n % Q = a % Q
