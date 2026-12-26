@@ -700,15 +700,15 @@ def cmd_baseline(a) -> int:
     try:
         thms, buns = read_census(a.src)
         unused = read_unused(UNUSED)
+        rows_read = len(thms) + len(buns)
+        thms, buns = ([r for r in part if r["module"] != "PLANTS"] for part in (thms, buns))
+        planted = rows_read - len(thms) - len(buns)
         held, named = coverage(thms, a.root)
         if not named or held * 3 < named or not buns:
             raise ValueError(f"the census holds {held} of the {named} theorem names that Salt/*.lean declares, and {len(buns)} bundles")
     except (OSError, KeyError, ValueError) as e:
         print(f"vacuity baseline: refused, nothing written: {e}")
         return 2
-    planted = sum(1 for r in thms if r["module"] == "PLANTS") + sum(1 for b in buns if b["module"] == "PLANTS")
-    thms = [r for r in thms if r["module"] != "PLANTS"]
-    buns = [b for b in buns if b["module"] != "PLANTS"]
     if planted:
         print(f"vacuity baseline: {planted} PLANTS rows left out")
     hdr = (f"# O114 baseline list, from the vacuity census at salt {a.commit}. It ONLY SHRINKS:\n"
@@ -1065,6 +1065,7 @@ def cmd_selftest(_a) -> int:
         mb = [dict(b, **{k: val}) if b["bundle"] == "Pt" else b for b in buns]
         if "Pt" in {s[0] for s in evaluate(thms, mb, OLD, reg, bl)["one_point"]}:
             fails.append(f"mutant ONE-POINT ({k} = {val}): Pt stayed on the ONE-POINT list")
+    import contextlib, io
     # coverage: how many of the theorem names that the sources declare a census holds
     with tempfile.TemporaryDirectory() as td:
         os.makedirs(os.path.join(td, "Salt", "A"))
@@ -1072,30 +1073,47 @@ def cmd_selftest(_a) -> int:
             f.write("theorem new_orphan : P\n@[simp] private lemma N.old_orphan (h : Q) : P\n  theorem gone: P\ndef new_used := 1\n")
         if coverage([], td) != (0, 3) or coverage(thms, td) != (2, 3):
             fails.append(f"coverage: expected (0, 3) and (2, 3), read {coverage([], td)} and {coverage(thms, td)}")
-        # `baseline` over a census that holds too little refuses and leaves both lists as they are: it emptied them, rc 0
-        global BL_THMS, BL_BUNS
-        lists = BL_THMS, BL_BUNS
-        BL_THMS, BL_BUNS = os.path.join(td, "t.tsv"), os.path.join(td, "b.tsv")
+        # `baseline` over a census that holds too little refuses and leaves both lists as they are: it emptied them, rc 0.
+        # Two more declared names make five, so that one name held is under a third and the two of `thms` are not
+        with open(os.path.join(td, "Salt", "A", "C.lean"), "w", encoding="utf-8") as f:
+            f.write("theorem c1 : P\ntheorem c2 : P\n")
+        global BL_THMS, BL_BUNS, UNUSED
+        lists = BL_THMS, BL_BUNS, UNUSED
+        BL_THMS, BL_BUNS, UNUSED = (os.path.join(td, f"{n}.tsv") for n in "tbu")
+        with open(UNUSED, "w", encoding="utf-8") as f:
+            f.write("\t".join(UNUSED_COLS) + "\n")
+        plant = lambda rows: [dict(r, module="PLANTS") for r in rows]
+        kept = [["kept"], ["kept"]]
+        written = [["tyHash\tname", "1\tnew_orphan", "2\told_orphan", "6\tstr_orphan", "4\tsub_orphan"],
+                   ["bundle\tkind\tuses\tinhC\tbodyHash"]
+                   + [f"{n}\tDEF\t{k}\t0\t{h}" for n, k, h in (("Decl", 1, 7), ("Grew", 5, 7), ("Moved", 1, 8),
+                                                              ("Old", 1, 7), ("Open", 2, 7), ("Refd", 1, 7))]]
         try:
-            for what, rows_t, rows_b in (("no rows", [], []), ("no bundle", thms, []), ("no theorem", [], buns)):
+            for what, rows_t, rows_b, want_b in (
+                    ("no rows", [], [], (2, kept)), ("no bundle", thms, [], (2, kept)), ("no theorem", [], buns, (2, kept)),
+                    ("one declared name of five", thms[:1], buns, (2, kept)),
+                    ("planted bundles only", thms, plant(buns), (2, kept)),
+                    ("all its rows, and planted ones", thms + plant([T("p", "H", 0, "9")]), buns + plant([B("P", 1, 0, 0)]), (0, written))):
                 for p in (BL_THMS, BL_BUNS):
                     with open(p, "w", encoding="utf-8") as f: f.write("kept\n")
                 for part, rows_x in (("theorems", rows_t), ("bundles", rows_b)):
                     cols = list((thms if part == "theorems" else buns)[0])
                     with open(os.path.join(td, f"c-{part}.tsv"), "w", encoding="utf-8") as f:
                         f.write("\n".join(["\t".join(cols)] + ["\t".join(str(r.get(c, "")) for c in cols) for r in rows_x]) + "\n")
+                said = io.StringIO()
                 try:
-                    rc_b = cmd_baseline(argparse.Namespace(src=os.path.join(td, "c"), commit="x", note=None, root=td))
+                    with contextlib.redirect_stdout(said):
+                        rc_b = cmd_baseline(argparse.Namespace(src=os.path.join(td, "c"), commit="x", note=None, root=td))
                 except Exception as e:
                     rc_b = type(e).__name__
-                kept = [open(p, encoding="utf-8").read() == "kept\n" for p in (BL_THMS, BL_BUNS)]
-                if rc_b != 2 or not all(kept):
-                    fails.append(f"baseline over a census with {what}: rc {rc_b}, want 2; the two lists kept: {kept}")
+                got_b = (rc_b, [[ln for ln in open(p, encoding="utf-8").read().splitlines() if not ln.startswith("#")]
+                                for p in (BL_THMS, BL_BUNS)])
+                if got_b != want_b or rc_b == 2 and "theorem names that Salt" not in said.getvalue():
+                    fails.append(f"baseline over a census with {what}: {got_b}, want {want_b}; it said {said.getvalue().strip()!r}")
         finally:
-            BL_THMS, BL_BUNS = lists
+            BL_THMS, BL_BUNS, UNUSED = lists
     # the gate's own exits, on tables written to disk: an empty census is UNMEASURED (rc 2), a census of
     # another tree (under a third of the declared names) is UNMEASURED, and an UNREAD row is RED (rc 1)
-    import contextlib, io
     THDR = "name\tuser\tmodule\tclass\tnProp\tnSub\tnStr\thidden\tuses\ttyHash\n"
     BHDR = ("bundle\tkind\tmodule\tarity\tuses\tusesClosed\tinhU\tinhC\trefU\talarms\tbodyHash\t"
             "sampleUse\tsampleInh\tsampleRef\tsampleAlarm\tdeepHash\n")
@@ -1506,7 +1524,7 @@ def cmd_selftest(_a) -> int:
                          f"{out.getvalue().strip()[:70]!r}, not UNMEASURED")
     for f in fails:
         print(f"SELFTEST FAIL {f}")
-    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (gated arm: 3 arms + 4 mutants + the absent column; nested arm: 3 arms + 4 mutants + the absent column; 7 arms, 9 mutants, coverage, 19 gate exits, 40 arms of the lists, 2 of prune, the SINGLE line and its closed uses, the ONE-POINT line and 4 mutants, "
+    print(f"vacuity selftest: {'PASS' if not fails else 'FAIL'} (gated arm: 3 arms + 4 mutants + the absent column; nested arm: 3 arms + 4 mutants + the absent column; 7 arms, 9 mutants, coverage, 19 gate exits, 40 arms of the lists, 2 of prune, 6 of baseline, the SINGLE line and its closed uses, the ONE-POINT line and 4 mutants, "
           f"{nratchet} ratchet arms)")
     return 0 if not fails else 1
 
