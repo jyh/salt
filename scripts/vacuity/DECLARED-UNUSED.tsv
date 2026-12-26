@@ -35,6 +35,7 @@ Salt.MR.budget_head_at_mrt_floors_34_isFree	2599602704	the statement of budget_h
 Salt.MR.budget_head_at_mrt_floors_isFree	2041491187	the statement of budget_head_at_mrt_floors itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.MR.budget_head_sq_at_mrt_floors_34_isFree	2283566544	the statement of budget_head_sq_at_mrt_floors_34 itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.MR.budget_head_sq_at_mrt_floors_isFree	2884618578	the statement of budget_head_sq_at_mrt_floors itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
+Salt.MR.crossKer_grade_decayed_isFree	2558012449	the statement of crossKer_grade_decayed itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-26
 Salt.MR.crossKer_width_sigma_bound_isFree	507757908	the statement of crossKer_width_sigma_bound itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.MR.crossKer_width_sigma_pin_isFree	400346734	the statement of crossKer_width_sigma_pin itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
 Salt.MR.dist_split_A4_N2_final_isFree	2081833836	the statement of dist_split_A4_N2_final itself, by a proof that does not use it: it shows that the statement's own constants can satisfy it alone	2026-12-23
