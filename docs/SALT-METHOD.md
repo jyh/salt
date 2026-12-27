@@ -121,8 +121,10 @@ articles. Amendments are Captain-tier.**
   design. Refutation is ADVERSARIAL BY ASSIGNMENT (a seat instructed to kill the
   design) and ITERATES UNTIL DRY. Acceptance criteria are PRE-REGISTERED before the
   artifact exists, so no checker writes its own bar.
+  Refutation was not run every time: the processor core on the submitted chip had
+  no refuter pass.
 - **A5 — Scheduled human interaction.** Human interaction is periodic and scheduled —
-  this program held a daily council with recorded rulings.
+  this program held a regular council with recorded rulings.
 - **A6 — Independent witness.** Every landing is verified by a second agent that did
   not produce it.
 
