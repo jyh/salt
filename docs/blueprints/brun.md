@@ -129,7 +129,7 @@ Hardest cluster. Port/adapt from FLDutchmann if viable, else re-prove
 |---|---|---|---|
 | N6.1 | `IntegrableAtFilter (fun t => 1/(t * (log t)²)) atTop` (antiderivative `−1/log t`) | — | B |
 | N6.2 | **`BrunStatement`** via `summable_mul_of_bigO_atTop` with `c` = twin indicator, `f = 1/·` (template: `Chebyshev.primeCounting_eq_theta_div_log_add_integral`) | N5.3, N6.1 | B |
-| N6.3 | (bonus) `brunConstant := ∑' …` def + positivity | N6.2 | A |
+| N6.3 | (bonus) `brunConstant := ∑' …` def + positivity (the sum of `1/p` over the smaller members only; what is usually called Brun's constant adds `1/(p + 2)` too) | N6.2 | A |
 
 ## Process
 
