@@ -21267,7 +21267,7 @@ bookkeeping — the *bound* never uses it), `‖·‖ ≤ if ‖sq/k‖ = 0 then
 (2‖sq/k‖)⁻¹)`. `C′ = 1/2`. `dist₁_mul_div_eq_zero_iff` names the degenerate locus as `k ∣ sq`,
 which is the shape N7 tests when it splits the `s`-sum of (7.7). The length arm is
 `Finset.card_filter_le`-cheap and needs no reindex; the geometric arm is `Salt.BV.geom_e_bound`
-(`Salt/BV/PolyaVinogradov.lean:81`) at `θ = −sq/k`, i.e. the corpus's PV kernel, not `Salt.MR`'s.
+(`Salt/BV/PolyaVinogradov.lean:102`) at `θ = −sq/k`, i.e. the corpus's PV kernel, not `Salt.MR`'s.
 
 **CONVENTION CHECK (the notation hazard sheet, `hb1983-notes.md:883-903`).** `e` is
 `Salt.LS.e = exp(2πix)` — the *same* character `Salt.BV.sum_e_eq` is built on — and `‖·‖` is

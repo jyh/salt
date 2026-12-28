@@ -12,10 +12,15 @@ import Salt.ThreePrimes.SingularIntegral
 /-!
 # Three primes: the assembly
 
+A page for readers who do not know Lean: `docs/readable/6-threeprimes.md`.
+
 These are lemmas L20 and L21 of the three-primes plan (`docs/plans/three-primes-PLAN.md`, Steps 7
 and 8), and the theorem: **every sufficiently large odd number is a sum of three primes.**
 
-Take `P = ⌊(log N)^{10}⌋` and `δ = P/N`, and write `f(α) = S(α)³ e(−Nα)`.
+The file follows the seven steps below, in this order. Take `P = ⌊(log N)^{10}⌋` and `δ = P/N`.
+Write `S(α) = Σ_{n ≤ N} Λ(n) e(nα)` (`primeExpSum`), `f(α) = S(α)³ e(−Nα)`, and
+`v(β) = Σ_{n ≤ N} e(nβ)` (`expSumOne`). `R(N)` (`weightedCount`) counts the `(n₁, n₂, n₃)` with sum
+`N`, each with the weight `Λ(n₁)Λ(n₂)Λ(n₃)`.
 
 1. **The count is an integral over one period.** `R(N) = ∫₀¹ f`, and `f` has period `1`, so
    `R(N) = ∫ f` over the window `(δ, 1 + δ]` too (`weightedCount_eq_window`).
@@ -46,12 +51,19 @@ Take `P = ⌊(log N)^{10}⌋` and `δ = P/N`, and write `f(α) = S(α)³ e(−N�
 7. **For odd `N`, `𝔖(N) ≥ c₀ > 0`,** so `R(N) ≥ (c₀/8) N²` once `N` is large
    (`weightedCount_lower`). Counting with weights cost at most `C N^{3/2}(log N)³`, far less, so
    `N` is a sum of three primes (`three_primes`).
+
+**Names ending in `_of_SW`.** The Siegel–Walfisz theorem is used once, in step 4. Each theorem that
+rests on it comes first with that statement as a hypothesis (`…_of_SW`), so that the dependence
+can be seen; the theorem without the ending puts in `Salt.SW.siegelWalfisz_holds`.
+Nothing in `three_primes` is conditional.
 -/
 
 namespace Salt.ThreePrimes
 
 open ArithmeticFunction Filter Topology
 open Salt.ExpSum (eR norm_eR)
+
+/-! ## The objects -/
 
 /-- **The arc parameter** `P = ⌊(log N)^{10}⌋`. -/
 noncomputable def arcParam (N : ℕ) : ℕ := ⌊Real.log N ^ (10 : ℕ)⌋₊
@@ -60,12 +72,15 @@ noncomputable def arcParam (N : ℕ) : ℕ := ⌊Real.log N ^ (10 : ℕ)⌋₊
 noncomputable def circleIntegrand (N : ℕ) (α : ℝ) : ℂ :=
   primeExpSum N α ^ 3 * eR (-(N : ℝ) * α)
 
-/-- **The period window** `(P/N, 1 + P/N]`. -/
+/-- **The period window** `(P/N, 1 + P/N]`: one period of `f`, shifted by `P/N` so that no major arc
+is cut in two at an end (over `[0, 1]` the arc at `1` would be). -/
 def arcWindow (N P : ℕ) : Set ℝ := Set.Ioc ((P : ℝ) / N) (1 + (P : ℝ) / N)
 
 /-- **The minor arcs**: the window with the major arcs removed. -/
 def minorArcs (N P : ℕ) : Set ℝ :=
   arcWindow N P \ ⋃ x ∈ arcIndex P, majorArc N P x.1 x.2
+
+/-! ## Step 1: the count is an integral over the window -/
 
 /-- **`S` has period one:** `S(α + 1) = S(α)`, since each phase `e(nα)` has period one. -/
 theorem primeExpSum_add_one (N : ℕ) (α : ℝ) : primeExpSum N (α + 1) = primeExpSum N α := by
@@ -101,36 +116,43 @@ theorem weightedCount_eq_window (N P : ℕ) :
     weightedCount_eq_integral]
   rfl
 
-/-- **Step 2:** the window splits into the disjoint major arcs and the minor arcs. -/
+/-! ## Step 2: major and minor arcs -/
+
+/-- **Step 2:** the window splits into the disjoint major arcs and the minor arcs. Two conditions
+are used: `2P² < N` keeps the arcs inside the window, and `2P³ < N` keeps them apart. -/
 theorem integral_window_split {N P : ℕ} (hP : 1 ≤ P) (hN : 2 * P ^ 3 < N) :
     ∫ α in arcWindow N P, circleIntegrand N α
       = ∑ x ∈ arcIndex P, (∫ α in majorArc N P x.1 x.2, circleIntegrand N α)
         + ∫ α in minorArcs N P, circleIntegrand N α := by
   unfold minorArcs
-  have hP2 : 2 * P ^ 2 < N := by
+  have two_P_sq_lt : 2 * P ^ 2 < N := by
     have : P ^ 2 ≤ P ^ 3 := Nat.pow_le_pow_right hP (by norm_num)
     omega
-  have hsub : (⋃ x ∈ arcIndex P, majorArc N P x.1 x.2) ⊆ arcWindow N P :=
-    Set.iUnion₂_subset fun x hx => majorArc_subset_window hP hP2 hx
-  have hint : ∀ s ⊆ arcWindow N P, MeasureTheory.IntegrableOn (circleIntegrand N) s := by
+  have arcs_in_window : (⋃ x ∈ arcIndex P, majorArc N P x.1 x.2) ⊆ arcWindow N P :=
+    Set.iUnion₂_subset fun x hx => majorArc_subset_window hP two_P_sq_lt hx
+  have integrable : ∀ s ⊆ arcWindow N P, MeasureTheory.IntegrableOn (circleIntegrand N) s := by
     intro s hs
     exact ((continuous_circleIntegrand N).integrableOn_Icc
       (a := (P : ℝ) / N) (b := 1 + (P : ℝ) / N)).mono_set (hs.trans Set.Ioc_subset_Icc_self)
-  have hmeas : MeasurableSet (⋃ x ∈ arcIndex P, majorArc N P x.1 x.2) :=
+  have arcs_measurable : MeasurableSet (⋃ x ∈ arcIndex P, majorArc N P x.1 x.2) :=
     Finset.measurableSet_biUnion _ fun x _ => measurableSet_Icc
-  have hmeas2 : MeasurableSet (arcWindow N P \ ⋃ x ∈ arcIndex P, majorArc N P x.1 x.2) :=
-    measurableSet_Ioc.diff hmeas
-  have hdisj : Disjoint (⋃ x ∈ arcIndex P, majorArc N P x.1 x.2)
+  have minor_measurable : MeasurableSet (arcWindow N P \ ⋃ x ∈ arcIndex P, majorArc N P x.1 x.2) :=
+    measurableSet_Ioc.diff arcs_measurable
+  have arcs_disjoint_minor : Disjoint (⋃ x ∈ arcIndex P, majorArc N P x.1 x.2)
       (arcWindow N P \ ⋃ x ∈ arcIndex P, majorArc N P x.1 x.2) := Set.disjoint_sdiff_right
-  have h1 := MeasureTheory.setIntegral_union hdisj hmeas2 (hint _ hsub) (hint _ Set.sdiff_subset)
-  have h2 := MeasureTheory.integral_biUnion_finset (μ := MeasureTheory.volume)
+  -- The window is the arcs and the rest. The integral over the arcs is the sum over the arcs.
+  have integral_union := MeasureTheory.setIntegral_union arcs_disjoint_minor
+    minor_measurable (integrable _ arcs_in_window) (integrable _ Set.sdiff_subset)
+  have integral_arcs := MeasureTheory.integral_biUnion_finset (μ := MeasureTheory.volume)
     (f := circleIntegrand N) (s := fun x => majorArc N P x.1 x.2) (arcIndex P)
     (fun x _ => measurableSet_Icc) (fun x hx y hy hxy => majorArc_disjoint hN hx hy hxy)
-    (fun x hx => hint _ (majorArc_subset_window hP hP2 hx))
-  have h3 : (⋃ x ∈ arcIndex P, majorArc N P x.1 x.2) ∪
+    (fun x hx => integrable _ (majorArc_subset_window hP two_P_sq_lt hx))
+  have union_eq_window : (⋃ x ∈ arcIndex P, majorArc N P x.1 x.2) ∪
       (arcWindow N P \ ⋃ x ∈ arcIndex P, majorArc N P x.1 x.2) = arcWindow N P :=
-    Set.union_sdiff_cancel hsub
-  rw [← h2, ← h1, h3]
+    Set.union_sdiff_cancel arcs_in_window
+  rw [← integral_arcs, ← integral_union, union_eq_window]
+
+/-! ## Step 3: the minor arcs -/
 
 /-- Reindexing `Σ_{1 ≤ n ≤ N} f(n) = Σ_{0 ≤ n < N} f(n + 1)`. -/
 theorem sum_Icc_one_eq_sum_range_succ {M : Type*} [AddCommMonoid M] (f : ℕ → M) (N : ℕ) :
@@ -166,45 +188,57 @@ theorem setIntegral_window_norm_sq (N P : ℕ) :
   rw [arcWindow, ← intervalIntegral.integral_of_le hle, add_comm (1 : ℝ),
     hper.intervalIntegral_add_eq ((P : ℝ) / N) 0, zero_add, integral_norm_primeExpSum_sq]
 
-/-- **Step 3, the minor arcs:** `|∫_𝔪 f| ≤ sup_𝔪 |S| · ∫ |S|²`, with Parseval and the off-arc
-bound. -/
+/-- **Step 3, the minor arcs:** `|∫_𝔪 f| ≤ sup_𝔪 |S| · ∫ |S|²`. The first factor is Vinogradov's
+bound off the arcs (`norm_primeExpSum_le_off_arcs`), called `B` below. The second is at most
+`(log 4 + 4) N log N`, by Parseval. This takes three copies of `S`: one for the supremum, two for
+Parseval. -/
 theorem norm_integral_minorArcs_le :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ N P : ℕ, 2 ≤ N → 1 ≤ P → 2 * P ^ 2 < N →
       ‖∫ α in minorArcs N P, circleIntegrand N α‖
         ≤ K * (2 * (N : ℝ) / Real.sqrt P + (N : ℝ) ^ ((7 : ℝ) / 8)) * Real.log N ^ 3
             * ((N : ℝ) * Real.log N) := by
-  obtain ⟨K, hK, hoff⟩ := norm_primeExpSum_le_off_arcs
+  obtain ⟨K, hK, off_arcs⟩ := norm_primeExpSum_le_off_arcs
   refine ⟨K * (Real.log 4 + 4), mul_nonneg hK (by positivity), fun N P hN hP hNP => ?_⟩
   set B := K * (2 * (N : ℝ) / Real.sqrt P + (N : ℝ) ^ ((7 : ℝ) / 8)) * Real.log N ^ 3 with hB
   have hB0 : 0 ≤ B := mul_nonneg (mul_nonneg hK (by positivity)) (by positivity)
-  have hmeasm : MeasurableSet (minorArcs N P) :=
+  have minor_measurable : MeasurableSet (minorArcs N P) :=
     measurableSet_Ioc.diff (Finset.measurableSet_biUnion _ fun x _ => measurableSet_Icc)
-  have hcont : Continuous fun α => ‖primeExpSum N α‖ ^ 2 :=
+  have sq_continuous : Continuous fun α => ‖primeExpSum N α‖ ^ 2 :=
     (continuous_primeExpSum N).norm.pow 2
-  have hintW : MeasureTheory.IntegrableOn (fun α => ‖primeExpSum N α‖ ^ 2) (arcWindow N P) :=
-    (hcont.integrableOn_Icc (a := (P : ℝ) / N) (b := 1 + (P : ℝ) / N)).mono_set
+  have integrable_window : MeasureTheory.IntegrableOn (fun α => ‖primeExpSum N α‖ ^ 2)
+      (arcWindow N P) :=
+    (sq_continuous.integrableOn_Icc (a := (P : ℝ) / N) (b := 1 + (P : ℝ) / N)).mono_set
       Set.Ioc_subset_Icc_self
-  have hintm : MeasureTheory.IntegrableOn (fun α => ‖primeExpSum N α‖ ^ 2) (minorArcs N P) :=
-    hintW.mono_set Set.sdiff_subset
-  have hpt : ∀ α ∈ minorArcs N P, ‖circleIntegrand N α‖ ≤ B * ‖primeExpSum N α‖ ^ 2 := by
+  have integrable_minor : MeasureTheory.IntegrableOn (fun α => ‖primeExpSum N α‖ ^ 2)
+      (minorArcs N P) :=
+    integrable_window.mono_set Set.sdiff_subset
+  -- On the minor arcs `|f| = |S|³ ≤ B |S|²`.
+  have pointwise : ∀ α ∈ minorArcs N P, ‖circleIntegrand N α‖ ≤ B * ‖primeExpSum N α‖ ^ 2 := by
     intro α hα
-    have hS := hoff N P α hN hP hNP hα.1 (fun x hx hmem => hα.2 (Set.mem_biUnion hx hmem))
+    have hS := off_arcs N P α hN hP hNP hα.1 (fun x hx hmem => hα.2 (Set.mem_biUnion hx hmem))
     rw [circleIntegrand, norm_mul, norm_eR, mul_one, norm_pow]
     calc ‖primeExpSum N α‖ ^ 3 = ‖primeExpSum N α‖ * ‖primeExpSum N α‖ ^ 2 := by ring
       _ ≤ B * ‖primeExpSum N α‖ ^ 2 := mul_le_mul_of_nonneg_right hS (by positivity)
+  -- Integrate, enlarge the minor arcs to the whole window, and apply Parseval.
   calc ‖∫ α in minorArcs N P, circleIntegrand N α‖
       ≤ ∫ α in minorArcs N P, B * ‖primeExpSum N α‖ ^ 2 :=
-        MeasureTheory.norm_integral_le_of_norm_le (hintm.const_mul B)
-          ((MeasureTheory.ae_restrict_iff' hmeasm).2 (Filter.Eventually.of_forall hpt))
+        MeasureTheory.norm_integral_le_of_norm_le (integrable_minor.const_mul B)
+          ((MeasureTheory.ae_restrict_iff' minor_measurable).2
+            (Filter.Eventually.of_forall pointwise))
     _ = B * ∫ α in minorArcs N P, ‖primeExpSum N α‖ ^ 2 := MeasureTheory.integral_const_mul _ _
     _ ≤ B * ∫ α in arcWindow N P, ‖primeExpSum N α‖ ^ 2 := by
         refine mul_le_mul_of_nonneg_left ?_ hB0
-        exact MeasureTheory.setIntegral_mono_set hintW
+        exact MeasureTheory.setIntegral_mono_set integrable_window
           (Filter.Eventually.of_forall fun _ => sq_nonneg _) Set.sdiff_subset.eventuallyLE
     _ = B * ∑ n ∈ Finset.Icc 1 N, vonMangoldt n ^ 2 := by rw [setIntegral_window_norm_sq]
     _ ≤ B * ((Real.log 4 + 4) * N * Real.log N) :=
         mul_le_mul_of_nonneg_left (Salt.LS.sum_vonMangoldt_sq_le N hN) hB0
     _ = _ := by rw [hB]; ring
+
+/-! ## Step 4: one major arc
+
+On the arc at `a/q`, `S(a/q + β)` is close to `(μ(q)/φ(q)) v(β)`. So `S³` is close to the cube of
+that, and `f` to `(μ(q)/φ(q))³ e(−Na/q) · v(β)³ e(−Nβ)`. -/
 
 /-- **Cubes of close numbers are close:** if `|s − m| ≤ E` and `|s|, |m| ≤ R`, then
 `|s³ − m³| ≤ 3 E R²`. -/
@@ -249,8 +283,16 @@ theorem one_le_log_of_one_le_arcParam {N : ℕ} (h : 1 ≤ arcParam N) : 1 ≤ R
   have h2 : (1 : ℝ) ≤ arcParam N := by exact_mod_cast h
   linarith [arcParam_le_log_pow N]
 
-/-- `norm_majorArc_integral_sub_le` with the Siegel–Walfisz statement as the hypothesis `hSWall`,
-in place of the unconditional gate `Salt.SW.siegelWalfisz_holds`. -/
+/-- There are at most `P²` arcs. -/
+theorem card_arcIndex_le (P : ℕ) : ((arcIndex P).card : ℝ) ≤ (P : ℝ) ^ 2 := by
+  have h : (arcIndex P).card ≤ P ^ 2 := by
+    refine (Finset.card_filter_le _ _).trans ?_
+    rw [Finset.card_product, Nat.card_Icc, Nat.add_sub_cancel, sq]
+  exact_mod_cast h
+
+/-- **Step 4, one major arc,** with the Siegel–Walfisz statement as the hypothesis `hSWall`. This is
+the only place where that statement is used. The error: `|S − (μ/φ)v| ≤ E = K₀N/(log N)^{34}`, so
+the cubes differ by at most `3E(N log N)²`, and the arc has length `2P/N`. -/
 theorem norm_majorArc_integral_sub_le_of_SW (hSWall : Salt.BV.SiegelWalfisz) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ N : ℕ, 2 ≤ N → ∀ x ∈ arcIndex (arcParam N),
       ‖(∫ α in majorArc N (arcParam N) x.1 x.2, circleIntegrand N α)
@@ -258,7 +300,7 @@ theorem norm_majorArc_integral_sub_le_of_SW (hSWall : Salt.BV.SiegelWalfisz) :
             * ∫ β in (-((arcParam N : ℝ) / N))..((arcParam N : ℝ) / N),
                 expSumOne N β ^ 3 * eR (-(N : ℝ) * β)‖
         ≤ K * (arcParam N : ℝ) * (N : ℝ) ^ 2 / Real.log N ^ 32 := by
-  obtain ⟨K₀, hK₀, happ⟩ :=
+  obtain ⟨K₀, hK₀, approx⟩ :=
     majorArc_approx_of_SW hSWall (A := 34) (B := 10) (by norm_num) (by norm_num)
   refine ⟨6 * K₀, by positivity, ?_⟩
   rintro N hN ⟨q, a⟩ hx
@@ -269,15 +311,15 @@ theorem norm_majorArc_integral_sub_le_of_SW (hSWall : Salt.BV.SiegelWalfisz) :
   have hNpos : (0 : ℝ) < N := by linarith
   have hL1 : 1 ≤ Real.log N := one_le_log_of_one_le_arcParam (le_trans hq1 hqP)
   have hLpos : 0 < Real.log N := by linarith
-  have hPle := arcParam_le_log_pow N
+  have P_le := arcParam_le_log_pow N
   have hδ0 : 0 ≤ (arcParam N : ℝ) / N := by positivity
   have hqB : (q : ℝ) ≤ Real.log N ^ (10 : ℝ) := by
     rw [Real.rpow_ofNat]
-    exact le_trans (by exact_mod_cast hqP) hPle
+    exact le_trans (by exact_mod_cast hqP) P_le
   set E := K₀ * N / Real.log N ^ 34 with hE
   set M : ℂ := (moebius q : ℂ) / (q.totient : ℂ) with hM
-  -- pointwise bound on the integrand's difference
-  have hpt : ∀ β ∈ Set.uIoc (-((arcParam N : ℝ) / N)) ((arcParam N : ℝ) / N),
+  -- At each `β` the difference of the cubes is at most `3E(N log N)²`; the phases have size `1`.
+  have pointwise : ∀ β ∈ Set.uIoc (-((arcParam N : ℝ) / N)) ((arcParam N : ℝ) / N),
       ‖eR (-(N : ℝ) * a / q) * eR (-(N : ℝ) * β)
           * (primeExpSum N ((a : ℝ) / q + β) ^ 3 - (M * expSumOne N β) ^ 3)‖
         ≤ 3 * E * ((N : ℝ) * Real.log N) ^ 2 := by
@@ -286,24 +328,26 @@ theorem norm_majorArc_integral_sub_le_of_SW (hSWall : Salt.BV.SiegelWalfisz) :
     have hβ' : |β| ≤ Real.log N ^ (10 : ℝ) / N := by
       rw [Real.rpow_ofNat, abs_le]
       have : (arcParam N : ℝ) / N ≤ Real.log N ^ 10 / N :=
-        div_le_div_of_nonneg_right hPle hNpos.le
+        div_le_div_of_nonneg_right P_le hNpos.le
       constructor <;> linarith [hβ.1, hβ.2]
-    have h1 := happ N q a hN hq1 hqB hcop.symm β hβ'
-    rw [Real.rpow_ofNat] at h1
+    have close := approx N q a hN hq1 hqB hcop.symm β hβ'
+    rw [Real.rpow_ofNat] at close
     rw [norm_mul, norm_mul, norm_eR, norm_eR, one_mul, one_mul]
-    refine norm_cube_sub_cube_le h1 (norm_primeExpSum_le_trivial N _) ?_
+    refine norm_cube_sub_cube_le close (norm_primeExpSum_le_trivial N _) ?_
     rw [norm_mul]
     calc ‖M‖ * ‖expSumOne N β‖ ≤ 1 * N :=
           mul_le_mul (norm_moebius_div_totient_le q) (norm_expSumOne_le N β) (norm_nonneg _)
             (by norm_num)
       _ ≤ (N : ℝ) * Real.log N := by nlinarith
-  have harc : (∫ α in majorArc N (arcParam N) q a, circleIntegrand N α)
+  -- Put `α = a/q + β`, so that the arc becomes `|β| ≤ P/N`.
+  have centre_at_zero : (∫ α in majorArc N (arcParam N) q a, circleIntegrand N α)
       = ∫ β in (-((arcParam N : ℝ) / N))..((arcParam N : ℝ) / N),
           circleIntegrand N ((a : ℝ) / q + β) := by
     rw [majorArc, MeasureTheory.integral_Icc_eq_integral_Ioc,
       ← intervalIntegral.integral_of_le (by linarith), intervalIntegral.integral_comp_add_left,
       sub_eq_add_neg]
-  have hfun : ∀ β, circleIntegrand N ((a : ℝ) / q + β)
+  -- The phase `e(−Nα)` is `e(−Na/q) e(−Nβ)`: the integrand less its main term is what we bounded.
+  have difference_eq : ∀ β, circleIntegrand N ((a : ℝ) / q + β)
       - M ^ 3 * eR (-(N : ℝ) * a / q) * (expSumOne N β ^ 3 * eR (-(N : ℝ) * β))
       = eR (-(N : ℝ) * a / q) * eR (-(N : ℝ) * β)
           * (primeExpSum N ((a : ℝ) / q + β) ^ 3 - (M * expSumOne N β) ^ 3) := by
@@ -311,16 +355,18 @@ theorem norm_majorArc_integral_sub_le_of_SW (hSWall : Salt.BV.SiegelWalfisz) :
     rw [circleIntegrand, show -(N : ℝ) * ((a : ℝ) / q + β) = -(N : ℝ) * a / q + -(N : ℝ) * β by
       ring, Salt.ExpSum.eR_add]
     ring
-  have hc1 : Continuous fun β => circleIntegrand N ((a : ℝ) / q + β) :=
+  have continuous_left : Continuous fun β => circleIntegrand N ((a : ℝ) / q + β) :=
     (continuous_circleIntegrand N).comp (continuous_const.add continuous_id)
-  have hc2 : Continuous fun β => M ^ 3 * eR (-(N : ℝ) * a / q)
+  have continuous_right : Continuous fun β => M ^ 3 * eR (-(N : ℝ) * a / q)
       * (expSumOne N β ^ 3 * eR (-(N : ℝ) * β)) :=
     continuous_const.mul (((continuous_expSumOne N).pow 3).mul
       (Salt.LS.continuous_e.comp (continuous_const.mul continuous_id)))
-  rw [harc, ← intervalIntegral.integral_const_mul,
-    ← intervalIntegral.integral_sub (hc1.intervalIntegrable _ _) (hc2.intervalIntegrable _ _),
-    intervalIntegral.integral_congr (fun β _ => hfun β)]
-  refine (intervalIntegral.norm_integral_le_of_norm_le_const hpt).trans (le_of_eq ?_)
+  rw [centre_at_zero, ← intervalIntegral.integral_const_mul,
+    ← intervalIntegral.integral_sub (continuous_left.intervalIntegrable _ _)
+      (continuous_right.intervalIntegrable _ _),
+    intervalIntegral.integral_congr (fun β _ => difference_eq β)]
+  -- Pointwise bound times the length `2P/N`.
+  refine (intervalIntegral.norm_integral_le_of_norm_le_const pointwise).trans (le_of_eq ?_)
   rw [show (arcParam N : ℝ) / N - -((arcParam N : ℝ) / N) = 2 * ((arcParam N : ℝ) / N) by ring,
     abs_of_nonneg (by positivity), hE]
   field_simp
@@ -337,57 +383,13 @@ theorem norm_majorArc_integral_sub_le :
         ≤ K * (arcParam N : ℝ) * (N : ℝ) ^ 2 / Real.log N ^ 32 :=
   norm_majorArc_integral_sub_le_of_SW Salt.SW.siegelWalfisz_holds
 
+/-! ## Step 5: the phases give Ramanujan sums -/
+
 /-- **`μ(q)³ = μ(q)`**, since the Möbius function takes only the values `−1`, `0`, `1`. -/
 theorem moebius_cube (q : ℕ) : ((moebius q : ℂ)) ^ 3 = moebius q := by
   by_cases h0 : moebius q = 0
   · simp [h0]
   · rcases moebius_ne_zero_iff_eq_or.mp h0 with h | h <;> (simp [h]; try norm_num)
-
-/-- **The majorant** `μ(q)²/φ(q)²` of the singular series' terms. -/
-noncomputable def moebiusSqDivTotientSq (q : ℕ) : ℝ :=
-  ((moebius q : ℝ)) ^ 2 / (Nat.totient q : ℝ) ^ 2
-
-/-- At `N = 0` the Ramanujan sum is `φ(q)`, so the term's size is exactly `μ(q)²/φ(q)²`. -/
-theorem norm_singularTerm_zero (q : ℕ) : ‖singularTerm 0 q‖ = moebiusSqDivTotientSq q := by
-  have hc : ramanujanSum q 0 = (Nat.totient q : ℂ) := by
-    simp only [ramanujanSum, Nat.cast_zero, zero_mul, zero_div]
-    rw [show Salt.ExpSum.eR 0 = 1 by simp [Salt.ExpSum.eR], Finset.sum_const, nsmul_eq_mul,
-      mul_one, card_coprime_filter]
-  have hμ : ‖(moebius q : ℂ)‖ = (moebius q : ℝ) ^ 2 := by
-    rw [Complex.norm_intCast]
-    by_cases h0 : moebius q = 0
-    · simp [h0]
-    · rcases moebius_ne_zero_iff_eq_or.mp h0 with h | h <;> simp [h]
-  rw [singularTerm, hc, norm_mul, norm_div, norm_pow, hμ, Complex.norm_natCast,
-    moebiusSqDivTotientSq]
-  rcases Nat.eq_zero_or_pos (Nat.totient q) with h | h
-  · simp [h]
-  · have : (0 : ℝ) < Nat.totient q := by exact_mod_cast h
-    field_simp
-
-/-- **The majorant series converges:** `Σ_q μ(q)²/φ(q)² < ∞`. -/
-theorem summable_moebiusSqDivTotientSq : Summable moebiusSqDivTotientSq :=
-  (summable_norm_singularTerm 0).congr norm_singularTerm_zero
-
-/-- The majorant is nonnegative. -/
-theorem moebiusSqDivTotientSq_nonneg (q : ℕ) : 0 ≤ moebiusSqDivTotientSq q := by
-  unfold moebiusSqDivTotientSq; positivity
-
-/-- The tail `Σ_{q > P}` of the majorant, written as a shifted series `Σ_k g(k + P + 1)`. -/
-theorem tsum_tail_eq_tsum_nat_add (P : ℕ) :
-    (∑' q : ℕ, if P < q then ((moebius q : ℝ)) ^ 2 / (Nat.totient q : ℝ) ^ 2 else 0)
-      = ∑' k : ℕ, moebiusSqDivTotientSq (k + (P + 1)) := by
-  have hs : Summable (fun q : ℕ => if P < q then moebiusSqDivTotientSq q else 0) :=
-    summable_moebiusSqDivTotientSq.of_nonneg_of_le
-      (fun q => by split_ifs <;> simp [moebiusSqDivTotientSq_nonneg])
-      (fun q => by split_ifs <;> simp [moebiusSqDivTotientSq_nonneg])
-  change (∑' q : ℕ, if P < q then moebiusSqDivTotientSq q else 0) = _
-  rw [← hs.sum_add_tsum_nat_add (P + 1)]
-  rw [Finset.sum_eq_zero (fun i hi => by
-    simp only [Finset.mem_range] at hi; rw [if_neg (by omega)])]
-  rw [zero_add]
-  refine tsum_congr fun k => ?_
-  rw [if_pos (by omega)]
 
 /-- **Step 5, the phases:** `Σ_{1 ≤ a ≤ q, gcd(a, q) = 1} e(−Na/q) = c_q(N)`, through
 `a ↦ q − a`. -/
@@ -435,6 +437,58 @@ theorem sum_arcIndex_main (N P : ℕ) :
   rw [← Finset.mul_sum, sum_phases_eq_ramanujanSum N q hq'.1,
     singularTerm, div_pow, moebius_cube]
 
+/-! ## Step 6: the tail of the singular series
+
+The term at `q` is at most `μ(q)²/φ(q)²` in size. This majorant does not depend on `N` and its
+series converges. So the tail beyond `P` tends to `0` as `P → ∞`, uniformly in `N`. How fast is not
+needed. -/
+
+/-- **The majorant** `μ(q)²/φ(q)²` of the singular series' terms. -/
+noncomputable def moebiusSqDivTotientSq (q : ℕ) : ℝ :=
+  ((moebius q : ℝ)) ^ 2 / (Nat.totient q : ℝ) ^ 2
+
+/-- At `N = 0` the Ramanujan sum is `φ(q)`, so the term's size is exactly `μ(q)²/φ(q)²`. -/
+theorem norm_singularTerm_zero (q : ℕ) : ‖singularTerm 0 q‖ = moebiusSqDivTotientSq q := by
+  have hc : ramanujanSum q 0 = (Nat.totient q : ℂ) := by
+    simp only [ramanujanSum, Nat.cast_zero, zero_mul, zero_div]
+    rw [show Salt.ExpSum.eR 0 = 1 by simp [Salt.ExpSum.eR], Finset.sum_const, nsmul_eq_mul,
+      mul_one, card_coprime_filter]
+  have hμ : ‖(moebius q : ℂ)‖ = (moebius q : ℝ) ^ 2 := by
+    rw [Complex.norm_intCast]
+    by_cases h0 : moebius q = 0
+    · simp [h0]
+    · rcases moebius_ne_zero_iff_eq_or.mp h0 with h | h <;> simp [h]
+  rw [singularTerm, hc, norm_mul, norm_div, norm_pow, hμ, Complex.norm_natCast,
+    moebiusSqDivTotientSq]
+  rcases Nat.eq_zero_or_pos (Nat.totient q) with h | h
+  · simp [h]
+  · have : (0 : ℝ) < Nat.totient q := by exact_mod_cast h
+    field_simp
+
+/-- **The majorant series converges:** `Σ_q μ(q)²/φ(q)² < ∞`. -/
+theorem summable_moebiusSqDivTotientSq : Summable moebiusSqDivTotientSq :=
+  (summable_norm_singularTerm 0).congr norm_singularTerm_zero
+
+/-- The majorant is nonnegative. -/
+theorem moebiusSqDivTotientSq_nonneg (q : ℕ) : 0 ≤ moebiusSqDivTotientSq q := by
+  unfold moebiusSqDivTotientSq; positivity
+
+/-- The tail `Σ_{q > P}` of the majorant, written as a shifted series `Σ_k g(k + P + 1)`. -/
+theorem tsum_tail_eq_tsum_nat_add (P : ℕ) :
+    (∑' q : ℕ, if P < q then ((moebius q : ℝ)) ^ 2 / (Nat.totient q : ℝ) ^ 2 else 0)
+      = ∑' k : ℕ, moebiusSqDivTotientSq (k + (P + 1)) := by
+  have hs : Summable (fun q : ℕ => if P < q then moebiusSqDivTotientSq q else 0) :=
+    summable_moebiusSqDivTotientSq.of_nonneg_of_le
+      (fun q => by split_ifs <;> simp [moebiusSqDivTotientSq_nonneg])
+      (fun q => by split_ifs <;> simp [moebiusSqDivTotientSq_nonneg])
+  change (∑' q : ℕ, if P < q then moebiusSqDivTotientSq q else 0) = _
+  rw [← hs.sum_add_tsum_nat_add (P + 1)]
+  rw [Finset.sum_eq_zero (fun i hi => by
+    simp only [Finset.mem_range] at hi; rw [if_neg (by omega)])]
+  rw [zero_add]
+  refine tsum_congr fun k => ?_
+  rw [if_pos (by omega)]
+
 /-- **Step 6, the tail:** `Σ_{q > P} μ(q)²/φ(q)² → 0` as `P → ∞`. -/
 theorem tendsto_singular_tail :
     Tendsto (fun P : ℕ => ∑' q : ℕ,
@@ -442,13 +496,6 @@ theorem tendsto_singular_tail :
   have h := (tendsto_sum_nat_add moebiusSqDivTotientSq).comp (tendsto_add_atTop_nat 1)
   refine h.congr fun P => ?_
   exact (tsum_tail_eq_tsum_nat_add P).symm
-
-/-- There are at most `P²` arcs. -/
-theorem card_arcIndex_le (P : ℕ) : ((arcIndex P).card : ℝ) ≤ (P : ℝ) ^ 2 := by
-  have h : (arcIndex P).card ≤ P ^ 2 := by
-    refine (Finset.card_filter_le _ _).trans ?_
-    rw [Finset.card_product, Nat.card_Icc, Nat.add_sub_cancel, sq]
-  exact_mod_cast h
 
 /-- **The singular series splits** as its truncation `Σ_{q ≤ P}` plus the shifted tail
 `Σ_k (term at k + P + 1)`. -/
@@ -479,8 +526,16 @@ theorem norm_sum_singularTerm_le (N P : ℕ) :
     (summable_moebiusSqDivTotientSq.sum_le_tsum _
       (fun q _ => moebiusSqDivTotientSq_nonneg q)))
 
-/-- `weightedCount_ge_main_sub_errors` with the Siegel–Walfisz statement as the hypothesis `hSWall`,
-in place of the unconditional gate `Salt.SW.siegelWalfisz_holds`. -/
+/-! ## Steps 1 to 6 together: the main term and four errors -/
+
+/-- **The count around its main term,** with the Siegel–Walfisz statement as the hypothesis
+`hSWall`. Let `𝔖` be the singular series, `T` its part `q ≤ P`, `tail = 𝔖 − T`, `J` the integral of
+`v³ e(−Nβ)` over `|β| ≤ P/N`, and `Cn = C(N−1, 2)`. Then, exactly,
+
+  `R(N) = 𝔖·Cn + (major − T·J) + minor + T·(J − Cn) − tail·Cn`,
+
+and the four terms after the first are the four errors, in the order of the statement: major arcs,
+minor arcs, singular integral cut off, singular series cut off. -/
 theorem weightedCount_ge_main_sub_errors_of_SW (hSWall : Salt.BV.SiegelWalfisz) :
     ∃ K₁ K₂ : ℝ, 0 ≤ K₁ ∧ 0 ≤ K₂ ∧ ∀ N : ℕ, 2 ≤ N → 1 ≤ arcParam N →
       2 * arcParam N ^ 3 < N →
@@ -492,13 +547,13 @@ theorem weightedCount_ge_main_sub_errors_of_SW (hSWall : Salt.BV.SiegelWalfisz) 
           + (∑' q : ℕ, if arcParam N < q then ((moebius q : ℝ)) ^ 2 / (Nat.totient q : ℝ) ^ 2
               else 0) * ((N - 1).choose 2 : ℕ))
         ≤ weightedCount N := by
-  obtain ⟨K₁, hK₁, hmin⟩ := norm_integral_minorArcs_le
-  obtain ⟨K₂, hK₂, hmaj⟩ := norm_majorArc_integral_sub_le_of_SW hSWall
+  obtain ⟨K₁, hK₁, minor_bound⟩ := norm_integral_minorArcs_le
+  obtain ⟨K₂, hK₂, major_bound⟩ := norm_majorArc_integral_sub_le_of_SW hSWall
   refine ⟨K₁, K₂, hK₁, hK₂, fun N hN hP hP3 => ?_⟩
-  have hP2 : 2 * arcParam N ^ 2 < N := by
+  have two_P_sq_lt : 2 * arcParam N ^ 2 < N := by
     have : arcParam N ^ 2 ≤ arcParam N ^ 3 := Nat.pow_le_pow_right hP (by norm_num)
     omega
-  have hPN : 2 * arcParam N ≤ N := by
+  have two_P_le : 2 * arcParam N ≤ N := by
     have : arcParam N ^ 1 ≤ arcParam N ^ 3 := Nat.pow_le_pow_right hP (by norm_num)
     rw [pow_one] at this
     omega
@@ -507,11 +562,12 @@ theorem weightedCount_ge_main_sub_errors_of_SW (hSWall : Salt.BV.SiegelWalfisz) 
   have hδ0 : 0 < (arcParam N : ℝ) / N := div_pos hPpos hNpos
   have hδ2 : (arcParam N : ℝ) / N ≤ 1 / 2 := by
     rw [div_le_iff₀ hNpos]
-    have : (2 * arcParam N : ℝ) ≤ N := by exact_mod_cast hPN
+    have : (2 * arcParam N : ℝ) ≤ N := by exact_mod_cast two_P_le
     linarith
-  have hsplit := (weightedCount_eq_window N (arcParam N)).trans
+  have count_eq := (weightedCount_eq_window N (arcParam N)).trans
     (integral_window_split hP hP3)
-  have hMa : ‖∑ x ∈ arcIndex (arcParam N),
+  -- Error 1. Step 4 on each of the at most `P²` arcs; the main terms add up to `T·J` by step 5.
+  have major_error : ‖∑ x ∈ arcIndex (arcParam N),
         (∫ α in majorArc N (arcParam N) x.1 x.2, circleIntegrand N α)
       - (∑ q ∈ Finset.Icc 1 (arcParam N), singularTerm N q)
         * ∫ β in (-((arcParam N : ℝ) / N))..((arcParam N : ℝ) / N),
@@ -519,49 +575,52 @@ theorem weightedCount_ge_main_sub_errors_of_SW (hSWall : Salt.BV.SiegelWalfisz) 
       ≤ (arcParam N : ℝ) ^ 2 * (K₂ * arcParam N * (N : ℝ) ^ 2 / Real.log N ^ 32) := by
     rw [← sum_arcIndex_main, Finset.sum_mul, ← Finset.sum_sub_distrib]
     refine (norm_sum_le _ _).trans ?_
-    refine (Finset.sum_le_sum fun x hx => hmaj N hN x hx).trans ?_
+    refine (Finset.sum_le_sum fun x hx => major_bound N hN x hx).trans ?_
     rw [Finset.sum_const, nsmul_eq_mul]
     exact mul_le_mul_of_nonneg_right (card_arcIndex_le _)
       (div_nonneg (mul_nonneg (mul_nonneg hK₂ hPpos.le) (by positivity)) (by positivity))
-  have hMi := hmin N (arcParam N) hN hP hP2
-  have hJ := integral_expSumOne_cube_trunc N hδ0 hδ2
-  have hTn := norm_sum_singularTerm_le N (arcParam N)
-  have hser := singularSeries_eq_sum_add_tail N (arcParam N)
-  have htl := norm_singularTail_le N (arcParam N)
-  have hprod := singularSeries_eq_tprod N
+  -- Error 2 is step 3. Errors 3 and 4 are step 6: the integral, and the tail of the series.
+  have minor_error := minor_bound N (arcParam N) hN hP two_P_sq_lt
+  have integral_error := integral_expSumOne_cube_trunc N hδ0 hδ2
+  have T_le := norm_sum_singularTerm_le N (arcParam N)
+  have series_eq := singularSeries_eq_sum_add_tail N (arcParam N)
+  have tail_le := norm_singularTail_le N (arcParam N)
+  have series_eq_product := singularSeries_eq_tprod N
   set J := ∫ β in (-((arcParam N : ℝ) / N))..((arcParam N : ℝ) / N),
     expSumOne N β ^ 3 * eR (-(N : ℝ) * β) with hJdef
   set Cn : ℕ := (N - 1).choose 2 with hCn
   set T := ∑ q ∈ Finset.Icc 1 (arcParam N), singularTerm N q with hT
-  set tl := ∑' k : ℕ, singularTerm N (k + (arcParam N + 1)) with htldef
-  set pr := ∏' p : Nat.Primes, localFactor N p with hpr
-  set Ma := ∑ x ∈ arcIndex (arcParam N),
-    (∫ α in majorArc N (arcParam N) x.1 x.2, circleIntegrand N α) with hMadef
-  set Mi := ∫ α in minorArcs N (arcParam N), circleIntegrand N α with hMidef
-  have key : ((weightedCount N : ℝ) : ℂ)
-      = ((pr * Cn : ℝ) : ℂ) + ((Ma - T * J) + Mi + T * (J - Cn) - tl * Cn) := by
-    rw [hsplit]
+  set tail := ∑' k : ℕ, singularTerm N (k + (arcParam N + 1)) with htail
+  set product := ∏' p : Nat.Primes, localFactor N p with hproduct
+  set major := ∑ x ∈ arcIndex (arcParam N),
+    (∫ α in majorArc N (arcParam N) x.1 x.2, circleIntegrand N α) with hmajor
+  set minor := ∫ α in minorArcs N (arcParam N), circleIntegrand N α with hminor
+  -- The exact identity of the docstring: `R(N) = major + minor`, and `𝔖 = T + tail`.
+  have identity : ((weightedCount N : ℝ) : ℂ)
+      = ((product * Cn : ℝ) : ℂ) + ((major - T * J) + minor + T * (J - Cn) - tail * Cn) := by
+    rw [count_eq]
     push_cast
-    rw [← hprod, hser]
+    rw [← series_eq_product, series_eq]
     ring
-  have hre := congrArg Complex.re key
-  rw [Complex.ofReal_re, Complex.add_re, Complex.ofReal_re] at hre
-  set D := (Ma - T * J) + Mi + T * (J - Cn) - tl * Cn with hD
-  have hDre : -‖D‖ ≤ D.re := by
-    have := Complex.abs_re_le_norm D
-    linarith [neg_abs_le D.re]
+  -- `R(N)` is real, so it is at least the main term less the size of the errors.
+  have real_part := congrArg Complex.re identity
+  rw [Complex.ofReal_re, Complex.add_re, Complex.ofReal_re] at real_part
+  set errors := (major - T * J) + minor + T * (J - Cn) - tail * Cn with herrors
+  have re_ge : -‖errors‖ ≤ errors.re := by
+    have := Complex.abs_re_le_norm errors
+    linarith [neg_abs_le errors.re]
   have hG0 : 0 ≤ ∑' q, moebiusSqDivTotientSq q :=
     tsum_nonneg moebiusSqDivTotientSq_nonneg
-  have hDn : ‖D‖ ≤ ‖Ma - T * J‖ + ‖Mi‖ + ‖T‖ * ‖J - Cn‖ + ‖tl‖ * Cn := by
-    have h1 := norm_sub_le ((Ma - T * J) + Mi + T * (J - Cn)) (tl * Cn)
-    have h2 := norm_add₃_le (a := Ma - T * J) (b := Mi) (c := T * (J - Cn))
+  have norm_errors_le : ‖errors‖ ≤ ‖major - T * J‖ + ‖minor‖ + ‖T‖ * ‖J - Cn‖ + ‖tail‖ * Cn := by
+    have h1 := norm_sub_le ((major - T * J) + minor + T * (J - Cn)) (tail * Cn)
+    have h2 := norm_add₃_le (a := major - T * J) (b := minor) (c := T * (J - Cn))
     rw [norm_mul, Complex.norm_natCast] at h1
     rw [norm_mul] at h2
     linarith
-  have hTJ : ‖T‖ * ‖J - Cn‖
+  have T_mul_error : ‖T‖ * ‖J - Cn‖
       ≤ (∑' q, moebiusSqDivTotientSq q) * (1 / (4 * ((arcParam N : ℝ) / N) ^ 2)) :=
-    mul_le_mul hTn hJ (norm_nonneg _) hG0
-  have htlC := mul_le_mul_of_nonneg_right htl (Nat.cast_nonneg (α := ℝ) Cn)
+    mul_le_mul T_le integral_error (norm_nonneg _) hG0
+  have tail_mul := mul_le_mul_of_nonneg_right tail_le (Nat.cast_nonneg (α := ℝ) Cn)
   linarith
 
 /-- **The count around its main term.** For `N ≥ 2` with `P = arcParam N ≥ 1` and `2P³ < N`,
@@ -579,6 +638,21 @@ theorem weightedCount_ge_main_sub_errors :
               else 0) * ((N - 1).choose 2 : ℕ))
         ≤ weightedCount N :=
   weightedCount_ge_main_sub_errors_of_SW Salt.SW.siegelWalfisz_holds
+
+/-! ## Step 7: for large odd `N` the main term wins
+
+Everything is measured against `N²`. The main term is at least `(7/16) c₀N²`; there are five errors
+(the minor arcs give two), each at most `(1/16) c₀N²`; so `(2/16) c₀N²` is left. With `L = log N`
+and `P ≈ L^{10}`:
+
+| error | size | small because |
+|---|---|---|
+| major arcs | `K₂ P³N²/L^{32}` | `P³ ≤ L^{30}`, so a factor `L²` is left over |
+| minor arcs, first part | `2K₁ N²L⁴/√P` | `√P ≥ L⁵/2`, so a factor `L` is left over |
+| minor arcs, second part | `K₁ N^{15/8}L⁴` | a power of `N` beats every power of `L` |
+| singular integral cut off | `G N²/(4P²)` | `P → ∞` |
+| singular series cut off | `τ N²/2` | the tail `τ → 0`, by step 6 |
+-/
 
 /-- **Powers of `log` are small:** for `s, ε > 0`, eventually `(log N)^r ≤ ε N^s`. -/
 theorem eventually_log_pow_le (r : ℕ) {s ε : ℝ} (hs : 0 < s) (hε : 0 < ε) :
@@ -611,8 +685,10 @@ theorem log_pow_five_div_two_le_sqrt_arcParam {N : ℕ} (hL : 2 ≤ Real.log N) 
         (Real.sqrt_sq (by positivity)).symm
     _ ≤ Real.sqrt (arcParam N) := Real.sqrt_le_sqrt hsq
 
-/-- **The final inequality, in real numbers:** with the main term at least `c₀ C(N−1,2)` and
-each error at most `(c₀/16) N²`, the count is at least `(c₀/8) N²`. -/
+/-- **The final inequality, in real numbers.** Here `n = N`, `L = log N`, `pr = 𝔖(N) ≥ c₀`,
+`Cn = C(N−1, 2)`, `G` is the majorant's total, `τ` its tail and `W` the count. The main term is at
+least `c₀Cn ≥ (1/2 − 1/16) c₀n²`, each of the five errors is at most `(1/16) c₀n²`, and
+`7/16 − 5/16 = 1/8`. -/
 theorem count_lower_of_bounds {c₀ G K₁ K₂ τ n L P pr Cn W : ℝ}
     (hc₀ : 0 < c₀) (_hK₁ : 0 ≤ K₁) (_hK₂ : 0 ≤ K₂) (hn : 32 ≤ n) (hP1 : 1 ≤ P)
     (hPL : P ≤ L ^ 10) (hL1 : 1 ≤ L) (hpr : c₀ ≤ pr) (hClo : n ^ 2 / 2 - 2 * n ≤ Cn)
@@ -629,7 +705,8 @@ theorem count_lower_of_bounds {c₀ G K₁ K₂ τ n L P pr Cn W : ℝ}
   have hsP : 0 < Real.sqrt P := Real.sqrt_pos.2 hP0
   have hC0 : 0 ≤ Cn := by nlinarith
   have hc16 : 0 ≤ c₀ / 16 * L ^ 2 := by positivity
-  have t1 : P ^ 2 * (K₂ * P * n ^ 2 / L ^ 32) ≤ c₀ / 16 * n ^ 2 := by
+  -- The five errors, each at most `(c₀/16) n²`.
+  have major_arcs_small : P ^ 2 * (K₂ * P * n ^ 2 / L ^ 32) ≤ c₀ / 16 * n ^ 2 := by
     have hP3 : P ^ 3 ≤ L ^ 30 := by
       calc P ^ 3 ≤ (L ^ 10) ^ 3 := pow_le_pow_left₀ hP0.le hPL 3
         _ = L ^ 30 := by ring
@@ -639,34 +716,35 @@ theorem count_lower_of_bounds {c₀ G K₁ K₂ τ n L P pr Cn W : ℝ}
           mul_le_mul_of_nonneg_right (mul_le_mul hK₂L hP3 (by positivity) hc16)
             (by positivity)
       _ = c₀ / 16 * n ^ 2 * L ^ 32 := by ring
-  have t2 : K₁ * (2 * n / Real.sqrt P) * L ^ 3 * (n * L) ≤ c₀ / 16 * n ^ 2 := by
+  have minor_arcs_first_small : K₁ * (2 * n / Real.sqrt P) * L ^ 3 * (n * L) ≤ c₀ / 16 * n ^ 2 := by
     have e : K₁ * (2 * n / Real.sqrt P) * L ^ 3 * (n * L)
         = (2 * K₁ * L ^ 4) / Real.sqrt P * n ^ 2 := by
       field_simp
     rw [e]
     have : (2 * K₁ * L ^ 4) / Real.sqrt P ≤ c₀ / 16 := by rw [div_le_iff₀ hsP]; linarith
     exact mul_le_mul_of_nonneg_right this (by positivity)
-  have t3 : K₁ * n ^ ((7 : ℝ) / 8) * L ^ 3 * (n * L) ≤ c₀ / 16 * n ^ 2 := by
+  have minor_arcs_second_small : K₁ * n ^ ((7 : ℝ) / 8) * L ^ 3 * (n * L) ≤ c₀ / 16 * n ^ 2 := by
     have e : K₁ * n ^ ((7 : ℝ) / 8) * L ^ 3 * (n * L)
         = (K₁ * L ^ 4 * n ^ ((7 : ℝ) / 8)) * n := by ring
     rw [e]
     calc _ ≤ c₀ / 16 * n * n := mul_le_mul_of_nonneg_right hrp hn0.le
       _ = _ := by ring
-  have t4 : G * (1 / (4 * (P / n) ^ 2)) ≤ c₀ / 16 * n ^ 2 := by
+  have integral_cut_small : G * (1 / (4 * (P / n) ^ 2)) ≤ c₀ / 16 * n ^ 2 := by
     have e : G * (1 / (4 * (P / n) ^ 2)) = G / (4 * P ^ 2) * n ^ 2 := by
       field_simp
     rw [e]
     have : G / (4 * P ^ 2) ≤ c₀ / 16 := by rw [div_le_iff₀ (by positivity)]; linarith
     exact mul_le_mul_of_nonneg_right this (by positivity)
-  have t5 : τ * Cn ≤ c₀ / 16 * n ^ 2 := by
+  have series_cut_small : τ * Cn ≤ c₀ / 16 * n ^ 2 := by
     calc τ * Cn ≤ c₀ / 8 * (n ^ 2 / 2) := mul_le_mul hτ hChi hC0 (by positivity)
       _ = _ := by ring
-  have t0 : c₀ * Cn ≤ pr * Cn := mul_le_mul_of_nonneg_right hpr hC0
-  have hmain : c₀ / 2 * n ^ 2 - c₀ / 16 * n ^ 2 ≤ c₀ * Cn := by
+  -- The main term.
+  have series_ge : c₀ * Cn ≤ pr * Cn := mul_le_mul_of_nonneg_right hpr hC0
+  have main_term_large : c₀ / 2 * n ^ 2 - c₀ / 16 * n ^ 2 ≤ c₀ * Cn := by
     have h2n : 2 * n ≤ n ^ 2 / 16 := by nlinarith
     have := mul_le_mul_of_nonneg_left hClo hc₀.le
     nlinarith
-  have esplit : K₁ * (2 * n / Real.sqrt P + n ^ ((7 : ℝ) / 8)) * L ^ 3 * (n * L)
+  have minor_arcs_split : K₁ * (2 * n / Real.sqrt P + n ^ ((7 : ℝ) / 8)) * L ^ 3 * (n * L)
       = K₁ * (2 * n / Real.sqrt P) * L ^ 3 * (n * L)
         + K₁ * n ^ ((7 : ℝ) / 8) * L ^ 3 * (n * L) := by ring
   linarith
@@ -679,22 +757,27 @@ theorem choose_two_bounds {N : ℕ} (hN : 1 ≤ N) :
   have : (1 : ℝ) ≤ N := by exact_mod_cast hN
   constructor <;> nlinarith
 
-/-- `weightedCount_lower` with the Siegel–Walfisz statement as the hypothesis `hSWall`, in place of
-the unconditional gate `Salt.SW.siegelWalfisz_holds`. -/
+/-- **Step 7,** with the Siegel–Walfisz statement as the hypothesis `hSWall`: for large odd `N`,
+`R(N) ≥ (c₀/8) N²`. That `N` is odd is used only for `𝔖(N) ≥ c₀`: for even `N` the factor of the
+singular series at the prime `2` is `0`, and there is no main term. The rest of the proof collects
+what "large" has to mean, so that `count_lower_of_bounds` applies. -/
 theorem weightedCount_lower_of_SW (hSWall : Salt.BV.SiegelWalfisz) :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ N : ℕ in atTop, Odd N → c * (N : ℝ) ^ 2 ≤ weightedCount N := by
-  obtain ⟨c₀, hc₀, hlow⟩ := singularSeries_lower_bound
-  obtain ⟨K₁, K₂, hK₁, hK₂, hdec⟩ := weightedCount_ge_main_sub_errors_of_SW hSWall
+  obtain ⟨c₀, hc₀, series_lower⟩ := singularSeries_lower_bound
+  obtain ⟨K₁, K₂, hK₁, hK₂, count_ge_main⟩ := weightedCount_ge_main_sub_errors_of_SW hSWall
   refine ⟨c₀ / 8, by positivity, ?_⟩
-  have hτ := (tendsto_singular_tail.comp tendsto_arcParam).eventually
+  -- "Large" means these five things (and `N ≥ 32`); each holds from some `N` on.
+  have tail_eventually := (tendsto_singular_tail.comp tendsto_arcParam).eventually
     (Iic_mem_nhds (by positivity : (0 : ℝ) < c₀ / 8))
-  have hPM := tendsto_arcParam.eventually_ge_atTop
+  have P_eventually := tendsto_arcParam.eventually_ge_atTop
     (⌈4 * (∑' q, moebiusSqDivTotientSq q) / c₀⌉₊ + 1)
-  have hL := eventually_le_log (2 + 64 * K₁ / c₀ + 16 * K₂ / c₀)
-  have h30 := eventually_log_pow_le 30 (s := 1) one_pos (by norm_num : (0 : ℝ) < 1 / 4)
-  have h4 := eventually_log_pow_le 4 (s := 1 / 8) (by norm_num)
+  have log_eventually := eventually_le_log (2 + 64 * K₁ / c₀ + 16 * K₂ / c₀)
+  have log30_eventually := eventually_log_pow_le 30 (s := 1) one_pos (by norm_num : (0 : ℝ) < 1 / 4)
+  have log4_eventually := eventually_log_pow_le 4 (s := 1 / 8) (by norm_num)
     (ε := c₀ / (16 * (K₁ + 1))) (by positivity)
-  filter_upwards [hτ, hPM, hL, h30, h4, eventually_ge_atTop 32] with N hτN hPMN hLN h30N h4N hN
+  filter_upwards [tail_eventually, P_eventually, log_eventually, log30_eventually, log4_eventually,
+    eventually_ge_atTop 32] with N tail_le P_large log_large log30_le log4_le hN
+  -- From here on `N` is one large odd number.
   intro hodd
   have hNR : (32 : ℝ) ≤ N := by exact_mod_cast hN
   have hNpos : (0 : ℝ) < N := by linarith
@@ -702,26 +785,26 @@ theorem weightedCount_lower_of_SW (hSWall : Salt.BV.SiegelWalfisz) :
   have hK₂c : 0 ≤ 16 * K₂ / c₀ := by positivity
   have hL2 : 2 ≤ Real.log N := by linarith
   have hL1 : 1 ≤ Real.log N := by linarith
-  have hP1 : 1 ≤ arcParam N := le_trans (Nat.le_add_left 1 _) hPMN
-  have hPL := arcParam_le_log_pow N
+  have hP1 : 1 ≤ arcParam N := le_trans (Nat.le_add_left 1 _) P_large
+  have P_le := arcParam_le_log_pow N
   have hP1R : (1 : ℝ) ≤ arcParam N := by exact_mod_cast hP1
-  have hP3 : 2 * arcParam N ^ 3 < N := by
+  have two_P_cube_lt : 2 * arcParam N ^ 3 < N := by
     have h1 : ((arcParam N : ℝ)) ^ 3 ≤ Real.log N ^ 30 := by
       calc ((arcParam N : ℝ)) ^ 3 ≤ (Real.log N ^ 10) ^ 3 :=
-            pow_le_pow_left₀ (by positivity) hPL 3
+            pow_le_pow_left₀ (by positivity) P_le 3
         _ = Real.log N ^ 30 := by ring
-    rw [Real.rpow_one] at h30N
+    rw [Real.rpow_one] at log30_le
     have : (2 * arcParam N ^ 3 : ℝ) < N := by linarith
     exact_mod_cast this
-  have hW := hdec N (by omega) hP1 hP3
+  have count_ge := count_ge_main N (by omega) hP1 two_P_cube_lt
   obtain ⟨hClo, hChi⟩ := choose_two_bounds (N := N) (by omega)
-  refine count_lower_of_bounds hc₀ hK₁ hK₂ hNR hP1R hPL hL1 (hlow N hodd) hClo hChi
-    (tsum_nonneg fun q => by split_ifs <;> positivity) hτN ?_ ?_ ?_ ?_ hW
+  refine count_lower_of_bounds hc₀ hK₁ hK₂ hNR hP1R P_le hL1 (series_lower N hodd) hClo hChi
+    (tsum_nonneg fun q => by split_ifs <;> positivity) tail_le ?_ ?_ ?_ ?_ count_ge
   · -- `G ≤ (c₀/4) P²`
     have hc : 4 * (∑' q, moebiusSqDivTotientSq q) / c₀ ≤ arcParam N := by
       have := Nat.le_ceil (4 * (∑' q, moebiusSqDivTotientSq q) / c₀)
       have h' : ((⌈4 * (∑' q, moebiusSqDivTotientSq q) / c₀⌉₊ + 1 : ℕ) : ℝ) ≤ arcParam N := by
-        exact_mod_cast hPMN
+        exact_mod_cast P_large
       push_cast at h'
       linarith
     rw [div_le_iff₀ hc₀] at hc
@@ -751,7 +834,7 @@ theorem weightedCount_lower_of_SW (hSWall : Salt.BV.SiegelWalfisz) :
       nlinarith
     calc K₁ * Real.log N ^ 4 * (N : ℝ) ^ ((7 : ℝ) / 8)
         ≤ K₁ * (c₀ / (16 * (K₁ + 1)) * (N : ℝ) ^ ((1 : ℝ) / 8)) * (N : ℝ) ^ ((7 : ℝ) / 8) :=
-          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h4N hK₁) hN78
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left log4_le hK₁) hN78
       _ = K₁ * (c₀ / (16 * (K₁ + 1)))
             * ((N : ℝ) ^ ((1 : ℝ) / 8) * (N : ℝ) ^ ((7 : ℝ) / 8)) := by ring
       _ = K₁ * (c₀ / (16 * (K₁ + 1))) * N := by rw [hsplit]
@@ -762,36 +845,39 @@ theorem weightedCount_lower :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ N : ℕ in atTop, Odd N → c * (N : ℝ) ^ 2 ≤ weightedCount N :=
   weightedCount_lower_of_SW Salt.SW.siegelWalfisz_holds
 
-/-- `three_primes` with the Siegel–Walfisz statement as the hypothesis `hSWall`, in place of
-the unconditional gate `Salt.SW.siegelWalfisz_holds`. -/
+/-- **From the weighted count to three primes,** with the Siegel–Walfisz statement as the hypothesis
+`hSWall`. `R(N)` also counts prime powers. If `N` were not a sum of three primes, every triple
+counted in `R(N)` would contain a proper prime power, and those triples weigh at most
+`C N^{3/2}(log N)³` (`weightedCount_le`). For large `N` that is less than `cN² ≤ R(N)`. -/
 theorem three_primes_of_SW (hSWall : Salt.BV.SiegelWalfisz) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ < N → Odd N →
       ∃ p₁ p₂ p₃ : ℕ, p₁.Prime ∧ p₂.Prime ∧ p₃.Prime ∧ p₁ + p₂ + p₃ = N := by
-  obtain ⟨c, hc, hlow⟩ := weightedCount_lower_of_SW hSWall
-  obtain ⟨C, hC, hle⟩ := weightedCount_le
-  have h3 := eventually_log_pow_le 3 (s := 1 / 2) (by norm_num)
+  obtain ⟨c, hc, count_lower⟩ := weightedCount_lower_of_SW hSWall
+  obtain ⟨C, hC, prime_powers_le⟩ := weightedCount_le
+  have log3_eventually := eventually_log_pow_le 3 (s := 1 / 2) (by norm_num)
     (ε := c / (2 * (C + 1))) (by positivity)
-  obtain ⟨N₀, hN₀⟩ := eventually_atTop.1 (hlow.and (h3.and (eventually_ge_atTop 2)))
+  obtain ⟨N₀, hN₀⟩ := eventually_atTop.1
+    (count_lower.and (log3_eventually.and (eventually_ge_atTop 2)))
   refine ⟨N₀, fun N hN hodd => ?_⟩
-  obtain ⟨hl, hlog, h2⟩ := hN₀ N hN.le
-  refine exists_three_primes_of_weightedCount hle h2 (lt_of_lt_of_le ?_ (hl hodd))
+  obtain ⟨count_ge, log3_le, h2⟩ := hN₀ N hN.le
+  refine exists_three_primes_of_weightedCount prime_powers_le h2 (lt_of_lt_of_le ?_ (count_ge hodd))
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
-  have hsplit : (N : ℝ) ^ ((3 : ℝ) / 2) = (N : ℝ) ^ ((1 : ℝ) / 2) * N := by
+  have three_halves : (N : ℝ) ^ ((3 : ℝ) / 2) = (N : ℝ) ^ ((1 : ℝ) / 2) * N := by
     rw [show ((3 : ℝ) / 2) = 1 / 2 + 1 by norm_num, Real.rpow_add hNpos, Real.rpow_one]
   have hNh : 0 < (N : ℝ) ^ ((1 : ℝ) / 2) := Real.rpow_pos_of_pos hNpos _
-  have hsq : (N : ℝ) ^ ((1 : ℝ) / 2) * (N : ℝ) ^ ((1 : ℝ) / 2) = N := by
+  have half_add_half : (N : ℝ) ^ ((1 : ℝ) / 2) * (N : ℝ) ^ ((1 : ℝ) / 2) = N := by
     rw [← Real.rpow_add hNpos]; norm_num
-  have hK : C * (c / (2 * (C + 1))) < c := by
+  have constant_lt : C * (c / (2 * (C + 1))) < c := by
     rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
     nlinarith
   calc C * (N : ℝ) ^ ((3 : ℝ) / 2) * Real.log N ^ 3
       ≤ C * (N : ℝ) ^ ((3 : ℝ) / 2) * (c / (2 * (C + 1)) * (N : ℝ) ^ ((1 : ℝ) / 2)) :=
-        mul_le_mul_of_nonneg_left hlog (mul_nonneg hC (by positivity))
+        mul_le_mul_of_nonneg_left log3_le (mul_nonneg hC (by positivity))
     _ = C * (c / (2 * (C + 1))) * ((N : ℝ) ^ ((1 : ℝ) / 2) * (N : ℝ) ^ ((1 : ℝ) / 2)) * N := by
-        rw [hsplit]; ring
-    _ = C * (c / (2 * (C + 1))) * N * N := by rw [hsq]
+        rw [three_halves]; ring
+    _ = C * (c / (2 * (C + 1))) * N * N := by rw [half_add_half]
     _ < c * N * N := by
-        have := mul_lt_mul_of_pos_right hK (mul_pos hNpos hNpos)
+        have := mul_lt_mul_of_pos_right constant_lt (mul_pos hNpos hNpos)
         linarith
     _ = c * (N : ℝ) ^ 2 := by ring
 

@@ -18,7 +18,7 @@ PHRASE because line numbers into that file have rotted once already:
 * `:205` — the adversary sentence: *"the two live external Bombieri–Vinogradov
   formalization projects **take Siegel–Walfisz and the large sieve as axioms**"* (fallen, row 7)
 
-**Landed declarations certified:** `Salt.LS.analytic_LS` (`Salt/LS/AnalyticLS.lean:58`)
+**Landed declarations certified:** `Salt.LS.analytic_LS` (`Salt/LS/AnalyticLS.lean:119`)
 and `Salt.LS.char_LS` (`Salt/LS/CharLS.lean:277`).
 
 ## What the second anchor makes this certificate about

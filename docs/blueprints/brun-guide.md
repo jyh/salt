@@ -587,8 +587,8 @@ flowchart TB
 **Difficulty.** predicted B, actual B (every hypothesis went through on a structurally-correct first attempt; the riskiest step, `hf_int`'s congruence transport, closed cleanly).
 **Notes.** **This is Brun's theorem, proved and kernel-checked.** No node past this one is required for the track's stated goal; N6.3 is a quotable bonus (the constant's positivity), not a dependency.
 
-#### N6.3 — Brun's constant ✅
-**Statement.** Define brunConstant as the value of the convergent series and prove its positivity.
+#### N6.3 — the value of the series (`brunConstant`) ✅
+**Statement.** Define brunConstant as the value of the convergent series and prove its positivity. (The series has `1/p` for the smaller member `p` of each pair only; what is usually called Brun's constant adds `1/(p + 2)` too, and is larger.)
 **Role.** Bonus; makes the result quotable as a number.
 **Proof idea.** `Summable.tsum_pos N6_2` (nonnegativity of the indicator termwise via `Set.indicator_nonneg`, positivity witnessed by the twin pair `3, 5`, giving `Set.indicator ... 3 = 1/3 > 0`).
 **Lean.** `Salt.N6.brunConstant`, `Salt.N6.brunConstant_pos` (Salt/Brun/N6.lean)
