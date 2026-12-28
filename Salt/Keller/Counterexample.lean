@@ -6,46 +6,40 @@ Authors: Jason Hickey, Claude
 import Mathlib
 
 /-!
-# A kernel-certified counterexample to the Jacobian conjecture
+# A counterexample to the Jacobian conjecture, checked by computation
 
-This file gives a fully kernel-checked verification of the two central algebraic
-claims of the counterexample announced 2026-07-20 by L. Alpöge (crediting
-A. Mathew and the Fable model), preprint *"A counterexample to the Jacobian
-conjecture"*, Theorem 3.1.
+**The conjecture** (in characteristic zero): a polynomial map `F : 𝔸ⁿ → 𝔸ⁿ` whose Jacobian
+determinant is a nonzero constant has a polynomial inverse. A map with an inverse is injective, so
+one map with a nonzero constant Jacobian determinant that sends two points to the same point
+refutes it. This file checks such a map in dimension 3:
 
-The polynomial map `F = (P, Q, R) : 𝔸³ → 𝔸³` is defined over `ℚ` by
 ```
 P = (1 + xy)³·z + y²·(1 + xy)·(4 + 3xy)
 Q = y + 3x·(1 + xy)²·z + 3x·y²·(4 + 3xy)
-R = 2x − 3x²·y − x³·z
+R = 2x − 3x²·y − x³·z                          (x = X 0, y = X 1, z = X 2)
 ```
-where `x = X 0`, `y = X 1`, `z = X 2`.
 
-**What is verified here (both to the Lean kernel, no `native_decide`, no new axioms):**
-* `jacobian_det` : the formal Jacobian determinant `det (pderiv j (F i)) = C (-2)`
-  as an identity of multivariate polynomials over `ℚ` — hence over every field of
-  characteristic zero, since all coefficients are rational.
-* `keller_not_injective` : the induced evaluation map on `ℚ³` is not injective;
-  concretely the three *distinct* rational points `(0,0,-1/4)`, `(1,-3/2,13/2)`,
-  `(-1,3/2,13/2)` all map to `(-1/4,0,0)` (`eval_point0/1/2`, `points_pairwise_distinct`).
-* `keller_not_injective_C` : the same collision over `ℂ` (transfer via `algebraMap ℚ ℂ`).
+**The argument has two halves, and both are finite computations.**
+1. `jacobian_det`: the determinant is `−2`, as an identity of polynomials over `ℚ`. So it holds over
+   every field of characteristic zero, and not only at rational points.
+2. `keller_not_injective`: `F(0, 0, −1/4) = F(1, −3/2, 13/2) = (−1/4, 0, 0)`.
 
-A nonzero constant Jacobian together with a non-injective map is exactly a Keller
-map that is not a polynomial automorphism: a counterexample to the Jacobian
-conjecture in dimension 3.
+The headline `jacobian_conjecture_counterexample` puts the two side by side. The conjecture itself,
+and the step "has an inverse, so is injective", are said here in words and are not stated in Lean.
 
-**What is NOT verified here:** the preprint's global-geometry sections
-(Propositions 4.x, the incidence variety `𝓘`), the properness/behaviour-at-infinity
-analysis (Theorem 2.2, Corollary 2.3), the stabilization to dimensions `n > 3`, and
-any analytic or properness claims. This file certifies precisely the algebraic
-identity of Theorem 3.1 and the rational (hence characteristic-zero) fiber collision.
+**Not checked here:** the rest of the preprint (its global geometry, Propositions 4.x and the
+incidence variety; the behaviour at infinity, Theorem 2.2 and Corollary 2.3; dimensions `n > 3`).
+
+The map was announced on 2026-07-20 by L. Alpöge (crediting A. Mathew and the Fable model), preprint
+*"A counterexample to the Jacobian conjecture"*, Theorem 3.1. The page `docs/readable/1-keller.md`
+explains the proof without Lean.
 -/
 
 open MvPolynomial
 
 namespace Keller
 
-/-! ## Stone 1 — the polynomials `P`, `Q`, `R` over `ℚ` -/
+/-! ## The map -/
 
 /-- First coordinate `P = (1 + xy)³·z + y²·(1 + xy)·(4 + 3xy)`. -/
 noncomputable def P : MvPolynomial (Fin 3) ℚ :=
@@ -62,105 +56,109 @@ noncomputable def R : MvPolynomial (Fin 3) ℚ :=
 /-- The map `F = (P, Q, R)` as a vector of polynomials. -/
 noncomputable def F : Fin 3 → MvPolynomial (Fin 3) ℚ := ![P, Q, R]
 
-/-! ## Stone 2 — the formal Jacobian and `det = -2` -/
+/-! ## First half: the Jacobian determinant is the constant `−2` -/
 
-/-- The formal Jacobian matrix `J i j = ∂ F i / ∂ x_j = pderiv j (F i)`. -/
+/-- The formal Jacobian matrix `J i j = ∂ F i / ∂ x_j`. The derivatives are formal derivatives of
+polynomials (`pderiv`); no limit is taken. -/
 noncomputable def J : Matrix (Fin 3) (Fin 3) (MvPolynomial (Fin 3) ℚ) :=
   fun i j => pderiv j (F i)
 
-/-- A derivation annihilates a numeral `≥ 2`: numerals appear as `OfNat.ofNat n`, not as
-`Nat.cast n`, so `Derivation.map_natCast` needs the `Nat.cast_ofNat` bridge to apply. -/
+/-- The derivative of a numeral `n ≥ 2` is `0`. The general fact is known for the image of a natural
+number; the first line says that a numeral is such an image. -/
 private theorem pderiv_ofNat (i : Fin 3) (n : ℕ) [n.AtLeastTwo] :
     pderiv i (OfNat.ofNat n : MvPolynomial (Fin 3) ℚ) = 0 := by
   rw [← Nat.cast_ofNat (R := MvPolynomial (Fin 3) ℚ) (n := n)]
   exact (pderiv i).map_natCast _
 
--- The `3×3` determinant of cubic entries expands to a large polynomial; the default
--- `maxRecDepth` (512) is exhausted while `simp` distributes `pderiv` over it.
+-- The determinant expands to a large polynomial, and the default recursion depth (512) is too small
+-- for carrying the derivatives through it.
 set_option maxRecDepth 8000 in
-/-- **Theorem 3.1, first identity.** The formal Jacobian determinant of `F` is the
-constant polynomial `-2`. This is an identity in `MvPolynomial (Fin 3) ℚ`, verified
-by expanding the nine partial derivatives and normalizing with `ring`. -/
+/-- **First half.** The Jacobian determinant of `F` is the constant polynomial `−2`: differentiate,
+write out the determinant, and see all other monomials cancel. -/
 theorem jacobian_det : J.det = C (-2) := by
-  have hC : (C (-2 : ℚ) : MvPolynomial (Fin 3) ℚ) = -2 := by
+  -- Step 1. The derivative of one variable with respect to another is 0. We say so for each of the
+  -- six pairs, so that step 3 can use it without having to prove that the two indices differ.
+  have dy_dx : pderiv 0 (X 1 : MvPolynomial (Fin 3) ℚ) = 0 := pderiv_X_of_ne (by decide)
+  have dz_dx : pderiv 0 (X 2 : MvPolynomial (Fin 3) ℚ) = 0 := pderiv_X_of_ne (by decide)
+  have dx_dy : pderiv 1 (X 0 : MvPolynomial (Fin 3) ℚ) = 0 := pderiv_X_of_ne (by decide)
+  have dz_dy : pderiv 1 (X 2 : MvPolynomial (Fin 3) ℚ) = 0 := pderiv_X_of_ne (by decide)
+  have dx_dz : pderiv 2 (X 0 : MvPolynomial (Fin 3) ℚ) = 0 := pderiv_X_of_ne (by decide)
+  have dy_dz : pderiv 2 (X 1 : MvPolynomial (Fin 3) ℚ) = 0 := pderiv_X_of_ne (by decide)
+  -- The coefficients 2, 3 and 4 of P, Q, R are constants, so their derivatives are 0 as well.
+  have d_two : ∀ i : Fin 3, pderiv i (2 : MvPolynomial (Fin 3) ℚ) = 0 := fun i => pderiv_ofNat i 2
+  have d_three : ∀ i : Fin 3, pderiv i (3 : MvPolynomial (Fin 3) ℚ) = 0 := fun i => pderiv_ofNat i 3
+  have d_four : ∀ i : Fin 3, pderiv i (4 : MvPolynomial (Fin 3) ℚ) = 0 := fun i => pderiv_ofNat i 4
+  -- Step 2. Write the 3 × 3 determinant out as its six products, and the constant polynomial −2 as
+  -- the number −2, so that both sides are ordinary expressions.
+  have constant_as_number : (C (-2 : ℚ) : MvPolynomial (Fin 3) ℚ) = -2 := by
     rw [map_neg, _root_.map_ofNat]
-  -- The six off-diagonal partials `∂ x_i / ∂ x_j` (`i ≠ j`) vanish; supplied explicitly
-  -- so `simp` need not discharge the `Fin` inequality side-goals of `pderiv_X_of_ne`.
-  have h01 : pderiv 0 (X 1 : MvPolynomial (Fin 3) ℚ) = 0 := pderiv_X_of_ne (by decide)
-  have h02 : pderiv 0 (X 2 : MvPolynomial (Fin 3) ℚ) = 0 := pderiv_X_of_ne (by decide)
-  have h10 : pderiv 1 (X 0 : MvPolynomial (Fin 3) ℚ) = 0 := pderiv_X_of_ne (by decide)
-  have h12 : pderiv 1 (X 2 : MvPolynomial (Fin 3) ℚ) = 0 := pderiv_X_of_ne (by decide)
-  have h20 : pderiv 2 (X 0 : MvPolynomial (Fin 3) ℚ) = 0 := pderiv_X_of_ne (by decide)
-  have h21 : pderiv 2 (X 1 : MvPolynomial (Fin 3) ℚ) = 0 := pderiv_X_of_ne (by decide)
-  -- The scalar constants `2, 3, 4` occurring in `P, Q, R` also have zero derivative
-  -- (instantiated at the literals so `simp` keys on them, unlike the generic `pderiv_ofNat`).
-  have n2 : ∀ i : Fin 3, pderiv i (2 : MvPolynomial (Fin 3) ℚ) = 0 := fun i => pderiv_ofNat i 2
-  have n3 : ∀ i : Fin 3, pderiv i (3 : MvPolynomial (Fin 3) ℚ) = 0 := fun i => pderiv_ofNat i 3
-  have n4 : ∀ i : Fin 3, pderiv i (4 : MvPolynomial (Fin 3) ℚ) = 0 := fun i => pderiv_ofNat i 4
-  rw [hC, Matrix.det_fin_three]
-  -- Reduce each matrix entry `J i j` to `pderiv j` of the concrete coordinate, then push
-  -- every `pderiv` through the ring structure down to `pderiv _ (X _)`.
+  rw [constant_as_number, Matrix.det_fin_three]
+  -- Step 3. Put in the nine entries ∂Fᵢ/∂xⱼ, and carry each derivative through sums, products and
+  -- powers down to the variables, where step 1 (or ∂xⱼ/∂xⱼ = 1) removes it.
   simp only [J, F, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
     Matrix.cons_val_two, Matrix.tail_cons, P, Q, R,
     map_add, map_sub, pderiv_mul, pderiv_pow, pderiv_one,
-    pderiv_X_self, h01, h02, h10, h12, h20, h21, n2, n3, n4]
+    pderiv_X_self, dy_dx, dz_dx, dx_dy, dz_dy, dx_dz, dy_dz, d_two, d_three, d_four]
+  -- Step 4. No derivative is left: what remains is an identity between two polynomials in x, y, z,
+  -- and multiplying out proves it. There is no idea here; the idea is the choice of P, Q, R.
   ring
 
-/-! ## Stone 3 — the fiber collision over `ℚ` -/
+/-! ## Second half: two points with one image -/
 
-/-- The evaluation map `ℚ³ → ℚ³` induced by `F`. -/
+/-- The map `ℚ³ → ℚ³` that `F` defines, by evaluation. -/
 noncomputable def Fmap (p : Fin 3 → ℚ) : Fin 3 → ℚ := fun i => eval p (F i)
 
-/-- `F(0, 0, -1/4) = (-1/4, 0, 0)`. -/
+/-- `F(0, 0, −1/4) = (−1/4, 0, 0)`: at `x = y = 0` the map is `(z, 0, 0)`. -/
 theorem eval_point0 : Fmap ![0, 0, -1/4] = ![-1/4, 0, 0] := by
   funext i
   fin_cases i <;> simp [Fmap, F, P, Q, R]
 
-/-- `F(1, -3/2, 13/2) = (-1/4, 0, 0)`. -/
+/-- `F(1, −3/2, 13/2) = (−1/4, 0, 0)`. Here `1 + xy = −1/2` and `4 + 3xy = −1/2`, so for instance
+`P = −13/16 + 9/16 = −1/4`. -/
 theorem eval_point1 : Fmap ![1, -3/2, 13/2] = ![-1/4, 0, 0] := by
   funext i
   fin_cases i <;> simp [Fmap, F, P, Q, R] <;> norm_num
 
-/-- `F(-1, 3/2, 13/2) = (-1/4, 0, 0)`. -/
+/-- **Second half.** `F` is not injective on `ℚ³`. -/
+theorem keller_not_injective : ¬ Function.Injective Fmap := by
+  intro injective
+  -- The two points have the same image,
+  have same_image : Fmap ![0, 0, -1/4] = Fmap ![1, -3/2, 13/2] := by
+    rw [eval_point0, eval_point1]
+  -- so injectivity would make them equal,
+  have same_point := injective same_image
+  -- but their first coordinates are 0 and 1.
+  have zero_eq_one := congrFun same_point 0
+  norm_num at zero_eq_one
+
+/-! ## The headline -/
+
+/-- **The counterexample to the Jacobian conjecture (Theorem 3.1).** The Jacobian determinant of `F`
+is the nonzero constant `−2`, and yet `F` is not injective, so it has no inverse of any kind. -/
+theorem jacobian_conjecture_counterexample :
+    J.det = C (-2) ∧ ¬ Function.Injective Fmap :=
+  ⟨jacobian_det, keller_not_injective⟩
+
+/-! ## Besides: a third point
+
+The headline does not use this section. -/
+
+/-- `F(−1, 3/2, 13/2) = (−1/4, 0, 0)`: a third point over the same image. -/
 theorem eval_point2 : Fmap ![-1, 3/2, 13/2] = ![-1/4, 0, 0] := by
   funext i
   fin_cases i <;> simp [Fmap, F, P, Q, R] <;> norm_num
 
-/-- The three witness points are pairwise distinct (they already differ in the
-`x`-coordinate: `0`, `1`, `-1`). -/
+/-- The three points are pairwise distinct: their `x`-coordinates are `0`, `1`, `−1`. -/
 theorem points_pairwise_distinct :
     (![0, 0, -1/4] : Fin 3 → ℚ) ≠ ![1, -3/2, 13/2] ∧
     (![0, 0, -1/4] : Fin 3 → ℚ) ≠ ![-1, 3/2, 13/2] ∧
     (![1, -3/2, 13/2] : Fin 3 → ℚ) ≠ ![-1, 3/2, 13/2] := by
   refine ⟨?_, ?_, ?_⟩ <;> intro h <;> exact absurd (congrFun h 0) (by norm_num)
 
-/-! ## Stone 4 — packaging: not injective, and the headline statement -/
+/-! ## Besides: the collision over `ℂ`
 
-/-- **Theorem 3.1, second identity (consequence).** The map `F` is not injective on
-`ℚ³`: the two distinct points `(0,0,-1/4)` and `(1,-3/2,13/2)` share the image
-`(-1/4,0,0)`. -/
-theorem keller_not_injective : ¬ Function.Injective Fmap := by
-  intro h
-  have hEq : Fmap ![0, 0, -1/4] = Fmap ![1, -3/2, 13/2] := by
-    rw [eval_point0, eval_point1]
-  have hpts := h hEq
-  have := congrFun hpts 0
-  norm_num at this
-
-/-- **The counterexample to the Jacobian conjecture (Theorem 3.1).**
-
-`F` has constant nonzero formal Jacobian determinant (`= C (-2)`) yet is not
-injective as a map `ℚ³ → ℚ³` — hence not a polynomial automorphism. Since all data
-is rational, the same statement holds over every field of characteristic zero.
-
-Announced 2026-07-20 by L. Alpöge (crediting A. Mathew and the Fable model),
-preprint *"A counterexample to the Jacobian conjecture"*, Theorem 3.1. See the
-module docstring for the exact scope of what is and is not machine-verified here. -/
-theorem jacobian_conjecture_counterexample :
-    J.det = C (-2) ∧ ¬ Function.Injective Fmap :=
-  ⟨jacobian_det, keller_not_injective⟩
-
-/-! ## Stone 5 (bonus) — the same counterexample over `ℂ` -/
+Only the collision is proved again here. That the determinant is `−2` over `ℂ` as well follows from
+the identity over `ℚ`, but it is not stated as a theorem. -/
 
 /-- The coordinates of `F` pushed to `ℂ` coefficients via `algebraMap ℚ ℂ` and
 `MvPolynomial.map`. -/
@@ -179,15 +177,12 @@ theorem evalC_point1 : FmapC ![1, -3/2, 13/2] = ![-1/4, 0, 0] := by
   funext i
   fin_cases i <;> simp [FmapC, Fℂ, F, P, Q, R] <;> norm_num
 
-/-- The `ℂ`-map is not injective: the two distinct points `(0,0,-1/4)` and
-`(1,-3/2,13/2)` in `ℂ³` share the image `(-1/4,0,0)`. This transfers the
-characteristic-zero counterexample to the algebraically closed field `ℂ`. -/
+/-- The map `ℂ³ → ℂ³` is not injective either: the same two points, the same argument. -/
 theorem keller_not_injective_C : ¬ Function.Injective FmapC := by
-  intro h
-  have hEq : FmapC ![0, 0, -1/4] = FmapC ![1, -3/2, 13/2] := by
+  intro injective
+  have same_image : FmapC ![0, 0, -1/4] = FmapC ![1, -3/2, 13/2] := by
     rw [evalC_point0, evalC_point1]
-  have hpts := h hEq
-  have := congrFun hpts 0
-  norm_num at this
+  have zero_eq_one := congrFun (injective same_image) 0
+  norm_num at zero_eq_one
 
 end Keller

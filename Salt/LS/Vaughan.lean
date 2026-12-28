@@ -8,38 +8,26 @@ import Mathlib
 /-!
 # L9.1 — Vaughan's identity
 
-Design: `docs/blueprints/largesieve.md`, node `L9.1` and the W6 section.
+Design: `docs/blueprints/largesieve.md`, node `L9.1`. A page for readers who do not know Lean:
+`docs/readable/2-vaughan.md`.
 
-Vaughan's identity, stated as an exact finite-sum identity for the von Mangoldt
-function `Λ = ArithmeticFunction.vonMangoldt`, using the Möbius function
-`μ = ArithmeticFunction.moebius` (ℤ-valued, cast to ℝ). For truncation
-parameters `U, V ≥ 1` and `n > V`:
+`Λ` is the von Mangoldt function, `μ` the Möbius function. For cutoffs `U`, `V` and `n > V`:
 
-  `Λ n = (∑_{d ∣ n, d ≤ U} μ d · log(n/d))`
-       `− (∑_{d ∣ n, d ≤ U} ∑_{c ∣ (n/d), c ≤ V} μ d · Λ c)`
-       `+ (∑_{d ∣ n, d > U} ∑_{c ∣ (n/d), c > V} μ d · Λ c)`.
+  `Λ n = ∑_{d ∣ n, d ≤ U} μ d · log (n/d)`                      (first sum)
+       `− ∑_{d ∣ n, d ≤ U} ∑_{c ∣ n/d, c ≤ V} μ d · Λ c`        (second sum)
+       `+ ∑_{d ∣ n, d > U} ∑_{c ∣ n/d, c > V} μ d · Λ c`.       (third sum)
 
-Representation choice: the middle and right "pairs `(d, c)` with `d·c ∣ n`" are
-rendered as the nested divisor sums `∑_{d ∣ n} ∑_{c ∣ (n/d)}` (equivalent to
-`d·c ∣ n`), which keeps every piece a plain `Finset.sum` over divisor sets and
-matches the base identity `Λ = μ * log` and the log expansion
-`log m = ∑_{c ∣ m} Λ c` on the nose.
+## The argument
 
-Route: **direct double-counting**, not convolution algebra on truncated
-arithmetic functions — with the sole exception of the "degenerate" sum
-`T := ∑_{d ∣ n} μ d · ∑_{c ∣ (n/d), c ≤ V} Λ c`, whose vanishing (the `n > V`
-guard doing its work) is cleanest as the single convolution identity
-`μ * (Λ_{≤V} * ζ) = Λ_{≤V}` evaluated at `n`, where `Λ_{≤V}` is `Λ` truncated to
-`≤ V` (`vmLE`). Everything else is `Finset` filter-splitting.
+Look at all pairs `(d, c)` with `d ∣ n` and `c ∣ n/d`, each with the weight `μ d · Λ c`.
 
-The proof needs only two mathlib inputs: `moebius_mul_log_eq_vonMangoldt`
-(`↑μ * log = Λ`, Dirichlet convolution) and `vonMangoldt_sum`
-(`∑_{c ∣ m} Λ c = log m`), plus `coe_moebius_mul_coe_zeta` (`↑μ * ζ = 1`) for the
-guard term.
+1. Over all pairs the sum is `Λ n`, because `Λ = μ * log` and `log m = ∑_{c ∣ m} Λ c`.
+2. Over the pairs with `c ≤ V` the sum is `0`: it is the value at `n` of `Λ` cut off at `V`, and
+   `n > V`. This is the only step that is more than sorting terms.
+3. So `Λ n` is the sum over the pairs with `c > V`. Those with `d > U` are the third sum. Those
+   with `d ≤ U` are the first sum (all `c`) minus the second (`c ≤ V`).
 
-Also provides `vaughan_sum`, the linear-functional version: the identity summed
-against an arbitrary weight `f : ℕ → ℂ` over `n ∈ Ioc V x`, which the Type I/II
-reduction (L9.2–L9.4) consumes.
+`vaughan_sum` is the same identity summed over `V < n ≤ x` against any weight.
 -/
 
 namespace Salt.LS
@@ -47,49 +35,58 @@ namespace Salt.LS
 open Finset ArithmeticFunction
 open scoped ArithmeticFunction ArithmeticFunction.Moebius ArithmeticFunction.zeta
 
-/-- Split a real sum over a divisor-like set into its `≤ P` and `> P` parts. Used
-both for the inner `c`-split (`P = V`) and the outer `d`-split (`P = U`). -/
-private theorem sum_le_add_lt (P : ℕ) (s : Finset ℕ) (g : ℕ → ℝ) :
+/-- A sum over `s` is its part over the elements `≤ P` plus its part over those `> P`. Used for
+`c` with the cutoff `V`, and for `d` with the cutoff `U`. -/
+private theorem sum_small_add_sum_large (P : ℕ) (s : Finset ℕ) (g : ℕ → ℝ) :
     (∑ c ∈ s.filter (· ≤ P), g c) + (∑ c ∈ s.filter (P < ·), g c) = ∑ c ∈ s, g c := by
   have h : s.filter (P < ·) = s.filter (fun c => ¬ c ≤ P) :=
     Finset.filter_congr (fun c _ => by rw [not_le])
   rw [h, Finset.sum_filter_add_sum_filter_not]
 
-/-- The von Mangoldt function truncated to arguments `≤ V`, bundled as an
-`ArithmeticFunction ℝ` so its convolution with `μ` and `ζ` is available. -/
-private noncomputable def vmLE (V : ℕ) : ArithmeticFunction ℝ :=
+/-! ### Step 2: the pairs with `c ≤ V` cancel
+
+The sum over them is a double Dirichlet convolution. To use the algebra of convolutions, `Λ` cut
+off at `V` has to be an arithmetic function of its own. -/
+
+/-- `Λ` cut off at `V`: the value at `c` is `Λ c` if `c ≤ V`, and `0` if not. -/
+private noncomputable def cutΛ (V : ℕ) : ArithmeticFunction ℝ :=
   ⟨fun c => if c ≤ V then Λ c else 0, by simp⟩
 
-/-- `vmLE V c = if c ≤ V then Λ c else 0` (`rfl`): the truncated von Mangoldt function evaluated
-at `c`. -/
-@[simp] private theorem vmLE_apply (V c : ℕ) : vmLE V c = if c ≤ V then Λ c else 0 := rfl
+/-- The value of `cutΛ`, by definition. -/
+@[simp] private theorem cutΛ_apply (V c : ℕ) : cutΛ V c = if c ≤ V then Λ c else 0 := rfl
 
-/-- Key convolution identity: `μ * (Λ_{≤V} * ζ) = Λ_{≤V}`, since `μ * ζ = 1`. -/
-private theorem mu_mul_vmLE_mul_zeta (V : ℕ) :
-    (μ : ArithmeticFunction ℝ) * (vmLE V * ζ) = vmLE V := by
-  rw [← mul_assoc, mul_comm (μ : ArithmeticFunction ℝ) (vmLE V), mul_assoc,
+/-- Möbius inversion: `μ * (cutΛ * 1) = cutΛ * (μ * 1) = cutΛ`, since `μ * 1` is the unit of
+convolution. (`ζ` is mathlib's name for the constant function `1`.) Any function could stand in
+the place of `cutΛ`. -/
+private theorem moebius_mul_cutΛ_mul_one (V : ℕ) :
+    (μ : ArithmeticFunction ℝ) * (cutΛ V * ζ) = cutΛ V := by
+  rw [← mul_assoc, mul_comm (μ : ArithmeticFunction ℝ) (cutΛ V), mul_assoc,
       coe_moebius_mul_coe_zeta, mul_one]
 
-/-- The guard term vanishes: for `n > V`,
-`∑_{d ∣ n} μ d · ∑_{c ∣ (n/d), c ≤ V} Λ c = 0`. This is `(μ * (Λ_{≤V} * ζ)) n =
-Λ_{≤V} n = 0`, the `n > V` guard killing the truncated `Λ`. -/
-private theorem Tall_eq_zero {n : ℕ} (V : ℕ) (hn : V < n) :
+/-- The pairs with `c ≤ V`, over all `d ∣ n`, sum to `cutΛ V n`; this is `0`, as `n > V`. Here,
+and nowhere else, `n > V` is used. -/
+private theorem sum_small_eq_zero {n : ℕ} (V : ℕ) (hn : V < n) :
     (∑ d ∈ n.divisors, (μ d : ℝ) * ∑ c ∈ (n / d).divisors.filter (· ≤ V), Λ c) = 0 := by
-  have hconv : (∑ d ∈ n.divisors, (μ d : ℝ) * ∑ c ∈ (n / d).divisors.filter (· ≤ V), Λ c)
-      = ((μ : ArithmeticFunction ℝ) * (vmLE V * ζ)) n := by
+  -- The double sum, read as a convolution at `n`.
+  have as_convolution :
+      (∑ d ∈ n.divisors, (μ d : ℝ) * ∑ c ∈ (n / d).divisors.filter (· ≤ V), Λ c)
+        = ((μ : ArithmeticFunction ℝ) * (cutΛ V * ζ)) n := by
     rw [mul_apply,
         Nat.sum_divisorsAntidiagonal
-          (fun a b => (μ : ArithmeticFunction ℝ) a * (vmLE V * ζ) b)]
+          (fun a b => (μ : ArithmeticFunction ℝ) a * (cutΛ V * ζ) b)]
     refine Finset.sum_congr rfl (fun d _ => ?_)
     rw [coe_mul_zeta_apply, intCoe_apply, Finset.sum_filter]
-    simp only [vmLE_apply]
-  rw [hconv, mu_mul_vmLE_mul_zeta, vmLE_apply, if_neg (by omega)]
+    simp only [cutΛ_apply]
+  -- By Möbius inversion this is `cutΛ V n`, and `n > V` is beyond the cutoff.
+  rw [as_convolution, moebius_mul_cutΛ_mul_one, cutΛ_apply, if_neg (by omega)]
 
-/-- **L9.1 — Vaughan's identity** (exact finite-sum form). For truncation
-parameters `U, V ≥ 1` and `n > V`, the von Mangoldt function decomposes into the
-piece-1 divisor sum (a "Type I" term), minus the `≤U × ≤V` piece, plus the
-`>U × >V` piece (the "Type II" bilinear term). The pairs `(d, c)` with `d·c ∣ n`
-are the nested divisor sums `∑_{d ∣ n} ∑_{c ∣ (n/d)}`. -/
+/-! ### The identity -/
+
+/-- **L9.1 — Vaughan's identity** (exact finite-sum form), for `n > V`. The first sum is the
+"Type I" term, the third the bilinear "Type II" term. The pairs `(d, c)` with `d·c ∣ n` are
+written as nested divisor sums, `d ∣ n` and `c ∣ n/d`.
+
+The hypotheses `1 ≤ U` and `1 ≤ V` are not used in the proof (hence the underscores). -/
 theorem vaughan {U V : ℕ} (_hU : 1 ≤ U) (_hV : 1 ≤ V) {n : ℕ} (hn : V < n) :
     Λ n
       = (∑ d ∈ n.divisors.filter (· ≤ U), (μ d : ℝ) * Real.log ((n / d : ℕ) : ℝ))
@@ -97,64 +94,50 @@ theorem vaughan {U V : ℕ} (_hU : 1 ≤ U) (_hV : 1 ≤ V) {n : ℕ} (hn : V < 
             (μ d : ℝ) * Λ c)
       + (∑ d ∈ n.divisors.filter (U < ·), ∑ c ∈ (n / d).divisors.filter (V < ·),
             (μ d : ℝ) * Λ c) := by
-  -- The full double sum `∑_{d ∣ n} μ d · ∑_{c ∣ (n/d)} Λ c` equals `Λ n`
-  -- (base identity `Λ = μ * log`, then `log(n/d) = ∑_{c ∣ (n/d)} Λ c`).
-  have hfull : Λ n = ∑ d ∈ n.divisors, (μ d : ℝ) * ∑ c ∈ (n / d).divisors, Λ c := by
+  -- For a divisor `d` of `n`: the sum of `Λ c` over all `c ∣ n/d`, over the small `c`, the large
+  -- `c`.
+  let all : ℕ → ℝ := fun d => ∑ c ∈ (n / d).divisors, Λ c
+  let small : ℕ → ℝ := fun d => ∑ c ∈ (n / d).divisors.filter (· ≤ V), Λ c
+  let large : ℕ → ℝ := fun d => ∑ c ∈ (n / d).divisors.filter (V < ·), Λ c
+  have all_eq_add (d : ℕ) : all d = small d + large d := (sum_small_add_sum_large V _ _).symm
+  have all_eq_log (d : ℕ) : all d = Real.log ((n / d : ℕ) : ℝ) := ArithmeticFunction.vonMangoldt_sum
+  -- Step 1. Over all pairs the sum is `Λ n`: this is `Λ = μ * log`, with `log (n/d)` written as
+  -- `all d`.
+  have over_all : Λ n = ∑ d ∈ n.divisors, (μ d : ℝ) * all d := by
     conv_lhs => rw [← moebius_mul_log_eq_vonMangoldt, mul_apply]
     rw [Nat.sum_divisorsAntidiagonal
           (fun a b => (μ : ArithmeticFunction ℝ) a * ArithmeticFunction.log b)]
     refine Finset.sum_congr rfl (fun d _ => ?_)
-    rw [intCoe_apply, ArithmeticFunction.log_apply, ← ArithmeticFunction.vonMangoldt_sum]
-  -- The `c ≤ V` guard term vanishes.
-  have hTall : (∑ d ∈ n.divisors, (μ d : ℝ) * ∑ c ∈ (n / d).divisors.filter (· ≤ V), Λ c) = 0 :=
-    Tall_eq_zero V hn
-  -- Piece 1 with each `log(n/d)` expanded to `∑_{c ∣ (n/d)} Λ c`.
-  have hP1 : (∑ d ∈ n.divisors.filter (· ≤ U), (μ d : ℝ) * Real.log ((n / d : ℕ) : ℝ))
-      = ∑ d ∈ n.divisors.filter (· ≤ U), (μ d : ℝ) * ∑ c ∈ (n / d).divisors, Λ c := by
+    rw [intCoe_apply, ArithmeticFunction.log_apply, all_eq_log]
+  -- Step 2. The small `c` contribute nothing, so only the large `c` are left.
+  have over_small : ∑ d ∈ n.divisors, (μ d : ℝ) * small d = 0 := sum_small_eq_zero V hn
+  have over_large : Λ n = ∑ d ∈ n.divisors, (μ d : ℝ) * large d := by
+    rw [over_all]
+    simp only [all_eq_add, mul_add, Finset.sum_add_distrib]
+    rw [over_small, zero_add]
+  -- Step 3. For `d ≤ U`: all `c` (first sum) minus the small `c` (second sum) leaves the large `c`.
+  have first_sub_second :
+      (∑ d ∈ n.divisors.filter (· ≤ U), (μ d : ℝ) * Real.log ((n / d : ℕ) : ℝ))
+        - (∑ d ∈ n.divisors.filter (· ≤ U), ∑ c ∈ (n / d).divisors.filter (· ≤ V), (μ d : ℝ) * Λ c)
+      = ∑ d ∈ n.divisors.filter (· ≤ U), (μ d : ℝ) * large d := by
+    rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl (fun d _ => ?_)
-    rw [← ArithmeticFunction.vonMangoldt_sum]
-  -- Pieces 2 and 3: factor `μ d` out of the inner sum.
-  have hP2 : (∑ d ∈ n.divisors.filter (· ≤ U), ∑ c ∈ (n / d).divisors.filter (· ≤ V),
-              (μ d : ℝ) * Λ c)
-      = ∑ d ∈ n.divisors.filter (· ≤ U),
-          (μ d : ℝ) * ∑ c ∈ (n / d).divisors.filter (· ≤ V), Λ c := by
-    refine Finset.sum_congr rfl (fun d _ => ?_)
-    rw [Finset.mul_sum]
-  have hP3 : (∑ d ∈ n.divisors.filter (U < ·), ∑ c ∈ (n / d).divisors.filter (V < ·),
-              (μ d : ℝ) * Λ c)
-      = ∑ d ∈ n.divisors.filter (U < ·),
-          (μ d : ℝ) * ∑ c ∈ (n / d).divisors.filter (V < ·), Λ c := by
-    refine Finset.sum_congr rfl (fun d _ => ?_)
-    rw [Finset.mul_sum]
-  rw [hP1, hP2, hP3]
-  -- Combine `piece1 − piece2` into `∑_{d ∣ n, d ≤ U} μ d · ∑_{c ∣ (n/d), c > V} Λ c`.
-  have hbody : ∀ d ∈ n.divisors.filter (· ≤ U),
-      (μ d : ℝ) * (∑ c ∈ (n / d).divisors, Λ c)
-        - (μ d : ℝ) * (∑ c ∈ (n / d).divisors.filter (· ≤ V), Λ c)
-      = (μ d : ℝ) * ∑ c ∈ (n / d).divisors.filter (V < ·), Λ c := by
-    intro d _
-    rw [← mul_sub]
-    congr 1
-    rw [← sum_le_add_lt V ((n / d).divisors) (fun c => Λ c)]
+    rw [← Finset.mul_sum, ← all_eq_log, all_eq_add]
     ring
-  rw [← Finset.sum_sub_distrib, Finset.sum_congr rfl hbody,
-      sum_le_add_lt U n.divisors
-        (fun d => (μ d : ℝ) * ∑ c ∈ (n / d).divisors.filter (V < ·), Λ c)]
-  -- Now the goal is `Λ n = ∑_{d ∣ n} μ d · ∑_{c ∣ (n/d), c > V} Λ c`; split the full
-  -- sum into `≤ V` (which is `0` by `hTall`) plus `> V`.
-  rw [hfull]
-  have hsplit : ∀ d ∈ n.divisors,
-      (μ d : ℝ) * ∑ c ∈ (n / d).divisors, Λ c
-      = (μ d : ℝ) * ∑ c ∈ (n / d).divisors.filter (· ≤ V), Λ c
-        + (μ d : ℝ) * ∑ c ∈ (n / d).divisors.filter (V < ·), Λ c := by
-    intro d _
-    rw [← mul_add, sum_le_add_lt V ((n / d).divisors) (fun c => Λ c)]
-  rw [Finset.sum_congr rfl hsplit, Finset.sum_add_distrib, hTall, zero_add]
+  -- For `d > U` the third sum has the large `c` already; only `μ d` is taken out of the inner sum.
+  have third :
+      (∑ d ∈ n.divisors.filter (U < ·), ∑ c ∈ (n / d).divisors.filter (V < ·), (μ d : ℝ) * Λ c)
+      = ∑ d ∈ n.divisors.filter (U < ·), (μ d : ℝ) * large d :=
+    Finset.sum_congr rfl (fun d _ => (Finset.mul_sum _ _ _).symm)
+  -- Together: all `d`, large `c`. By step 2 this is `Λ n`.
+  rw [first_sub_second, third,
+      sum_small_add_sum_large U n.divisors (fun d => (μ d : ℝ) * large d)]
+  exact over_large
 
 /-- **L9.1, summed form.** The linear-functional version: Vaughan's identity
 weighted by an arbitrary `f : ℕ → ℂ` and summed over `n ∈ Ioc V x`. The three
 pieces become three outer sums (Type I term, minus `≤U × ≤V`, plus `>U × >V`),
-ready for the Type I/II reduction. -/
+ready for the Type I/II reduction. The range starts at `V` because the identity needs `n > V`. -/
 theorem vaughan_sum {U V : ℕ} (hU : 1 ≤ U) (hV : 1 ≤ V) (x : ℕ) (f : ℕ → ℂ) :
     (∑ n ∈ Finset.Ioc V x, (Λ n : ℂ) * f n)
       = (∑ n ∈ Finset.Ioc V x,
