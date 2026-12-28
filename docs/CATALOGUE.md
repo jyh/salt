@@ -1,7 +1,7 @@
 # THE RESULTS CATALOGUE — by machine (O13 item 1)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/results_catalogue.py` · staleness gate: `python3 scripts/results_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `01b25197` · source digest `eadbf17d10a32290` (sha256 over every `Salt/**/*.lean`, sorted by path).
+> Base: last commit touching `Salt/` = `b3ab9250` · source digest `ba98efeb2f7bcf95` (sha256 over every `Salt/**/*.lean`, sorted by path).
 
 ## Population receipt
 
@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|---|---|
 | 27 | 25 | 9366 | 9311 | 9309 | 2 | 0 | 55 |
 
-Declarations indexed across the tree: 25182 · corpus Prop-valued names (the hypothesis universe): 703.
+Declarations indexed across the tree: 25189 · corpus Prop-valued names (the hypothesis universe): 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited names carrying the mark below: 47 (no-hypothesis-found 40, conditional 7).
 
@@ -614,7 +614,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.BV.char_LS_max` | Salt/BV/MaxLS.lean:208 | sieves, characters |
 | `Salt.BV.psiAP_discrepancy_le` | Salt/BV/MaxReduction.lean:54 | sieves, characters |
 | `Salt.BV.psiAP_discrepancy_sup'_le` | Salt/BV/MaxReduction.lean:139 | sieves, characters |
-| `Salt.BV.polya_vinogradov` | Salt/BV/PolyaVinogradov.lean:235 | sieves, characters |
+| `Salt.BV.polya_vinogradov` | Salt/BV/PolyaVinogradov.lean:281 | sieves, characters |
 | `Salt.BV.norm_psiChi_one_sub_psiTot_le` | Salt/BV/SWChar.lean:196 | sieves, characters |
 | `Salt.BV.sup_div_log_pow_le` | Salt/BV/SWMaxY.lean:111 | sieves |
 | `Salt.BV.typeI_one_maxdisc_le` | Salt/BV/TypeI.lean:381 | sieves, characters |
@@ -2630,14 +2630,14 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HardyLittlewood.Sel.mainTermSum_lower` | Salt/HardyLittlewood/Selberg16/M5.lean:137 | sieves |
 | `Salt.HardyLittlewood.sum_six_pow_omega_le` | Salt/HardyLittlewood/Sharp.lean:278 | sieves |
 | `Salt.HardyLittlewood.twinCounting_upper_sharp` | Salt/HardyLittlewood/Sharp.lean:806 | sieves |
-| `Keller.jacobian_det` | Salt/Keller/Counterexample.lean:84 | other |
-| `Keller.eval_point0` | Salt/Keller/Counterexample.lean:115 | other |
-| `Keller.eval_point1` | Salt/Keller/Counterexample.lean:120 | other |
-| `Keller.eval_point2` | Salt/Keller/Counterexample.lean:125 | other |
-| `Keller.points_pairwise_distinct` | Salt/Keller/Counterexample.lean:131 | other |
-| `Keller.keller_not_injective` | Salt/Keller/Counterexample.lean:142 | other |
-| `Keller.jacobian_conjecture_counterexample` | Salt/Keller/Counterexample.lean:159 | other |
-| `Keller.keller_not_injective_C` | Salt/Keller/Counterexample.lean:185 | other |
+| `Keller.jacobian_det` | Salt/Keller/Counterexample.lean:78 | other |
+| `Keller.eval_point0` | Salt/Keller/Counterexample.lean:112 | other |
+| `Keller.eval_point1` | Salt/Keller/Counterexample.lean:118 | other |
+| `Keller.keller_not_injective` | Salt/Keller/Counterexample.lean:123 | other |
+| `Keller.jacobian_conjecture_counterexample` | Salt/Keller/Counterexample.lean:138 | other |
+| `Keller.eval_point2` | Salt/Keller/Counterexample.lean:147 | other |
+| `Keller.points_pairwise_distinct` | Salt/Keller/Counterexample.lean:152 | other |
+| `Keller.keller_not_injective_C` | Salt/Keller/Counterexample.lean:181 | other |
 | `Salt.LS.arithmetic_LS` | Salt/LS/ArithmeticLS.lean:92 | sieves, exponential sums |
 | `Salt.LS.arithmetic_LS_one` | Salt/LS/ArithmeticLS.lean:148 | sieves, exponential sums |
 | `Salt.LS.bdh` | Salt/LS/BDH.lean:362 | sieves, characters |
@@ -2647,8 +2647,8 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.LS.farey_spacing` | Salt/LS/Farey.lean:85 | sieves |
 | `Salt.LS.gallagher_pointwise` | Salt/LS/Gallagher.lean:38 | sieves |
 | `Salt.LS.parseval` | Salt/LS/Parseval.lean:76 | sieves, exponential sums |
-| `Salt.LS.vaughan` | Salt/LS/Vaughan.lean:93 | sieves |
-| `Salt.LS.vaughan_sum` | Salt/LS/Vaughan.lean:158 | sieves |
+| `Salt.LS.vaughan` | Salt/LS/Vaughan.lean:90 | sieves |
+| `Salt.LS.vaughan_sum` | Salt/LS/Vaughan.lean:141 | sieves |
 | `Salt.MR.a2wall_gate_general` | Salt/MR/A2Wall.lean:84 | characters |
 | `Salt.MR.a2wall_gate_45` | Salt/MR/A2Wall.lean:107 | characters |
 | `Salt.MR.a2wall_box_clears_45` | Salt/MR/A2Wall.lean:119 | characters |
@@ -6993,7 +6993,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.SW.zeta_neg_re_logDeriv_le_keep` | Salt/SW/ZetaZeroFree.lean:102 | zeros, sieves |
 | `Salt.SW.zeta_zero_free_strip` | Salt/SW/ZetaZeroFree.lean:180 | zeros, sieves |
 | `Salt.SW.zeta_zero_free_region` | Salt/SW/ZetaZeroFree.lean:235 | zeros, sieves |
-| `Salt.ThreePrimes.three_primes` | Salt/ThreePrimes/Assembly.lean:800 | other |
+| `Salt.ThreePrimes.three_primes` | Salt/ThreePrimes/Assembly.lean:886 | other |
 | `Salt.Twelve.M5_cert` | Salt/Twelve/Certificate.lean:272 | sieves |
 | `Salt.Twelve.collision_yF_M` | Salt/Twelve/InnerS1.lean:956 | sieves |
 | `Salt.Twelve.phiUpperAtom_final` | Salt/Twelve/PhiUpperReindex.lean:499 | sieves |
@@ -7719,7 +7719,7 @@ In the antecedent of a premise (`(h : ∀ s t, P s t → …)`), inside a term (
 | `Salt.HB.S2_sub_S1_le` | Salt/HB/Transfer.lean:207 | characters | `Salt.HB.CoprimeSupport` |
 | `Salt.HB.hb_lemma2` | Salt/HB/TransferFull.lean:212 | characters | `Salt.HB.CoprimeSupport` |
 | `Salt.HB.hb_lemma3_final` | Salt/HB/TwistedMertens.lean:799 | characters | `Salt.HB.CoprimeSupport` |
-| `Salt.LS.analytic_LS` | Salt/LS/AnalyticLS.lean:58 | sieves, exponential sums | `Salt.LS.Spaced` |
+| `Salt.LS.analytic_LS` | Salt/LS/AnalyticLS.lean:119 | sieves, exponential sums | `Salt.LS.Spaced` |
 | `Salt.MR.seam_row_number_nocap3_end'` | Salt/MR/A3Middle.lean:165 | characters | `Salt.MR.CalFrameK`, `Salt.MR.TannGate`, `Salt.MR.CofactorSocket`, `Salt.MR.TLBlockGates34` |
 | `Salt.MR.seam_row_number_capfree3_end'` | Salt/MR/A3Middle.lean:293 | characters | `Salt.MR.CalFrameK`, `Salt.MR.TannGate`, `Salt.MR.CofactorSocket`, `Salt.MR.TLBlockGates34` |
 | `Salt.MR.a2Rows_of_capfree3_end'` | Salt/MR/A3Middle.lean:399 | characters | `Salt.MR.A2Frame3`, `Salt.MR.CofactorSocket`, `Salt.MR.TannGate` |

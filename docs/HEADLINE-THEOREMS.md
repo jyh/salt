@@ -14,7 +14,7 @@ The landed top-level results of this repository, one theorem each. Each statemen
 
 **Brun's theorem**: the sum of reciprocals of the twin primes converges.
 
-`Salt/Brun/N6.lean:231` · commit `9091e405` · 2026-07-07 · ledger `scripts/blueprint_lint.py:60 (HEADLINERS)`
+`Salt/Brun/N6.lean:180` · commit `9091e405` · 2026-07-07 · ledger `scripts/blueprint_lint.py:60 (HEADLINERS)`
 
 ```lean
 theorem N6_2 : BrunStatement
@@ -118,7 +118,7 @@ theorem gaps_le_270 : ∀ N : ℕ, ∃ p q : ℕ, N < p ∧ N < q ∧ p ≠ q �
 
 **Vinogradov's three-primes theorem** in Lean 4: every sufficiently large odd number is a sum of three primes. Declared with `sorry` on 2026-10-16 (`ffd517c`, the date and commit cells, by law 2) and proved the same day (`37324439`).
 
-`Salt/ThreePrimes/Assembly.lean:800` · commit `ffd517c4` · 2026-10-16 · ledger `Salt/ThreePrimes/All.lean:30`
+`Salt/ThreePrimes/Assembly.lean:886` · commit `ffd517c4` · 2026-10-16 · ledger `Salt/ThreePrimes/All.lean:30`
 
 ```lean
 theorem three_primes :
@@ -223,7 +223,7 @@ theorem parity_wall_unconditional_local (A : ℝ) (hA : 0 < A) :
 
 **The Alpöge counterexample to the Jacobian conjecture** (Thm 3.1) verified: `J.det = C(−2)` and `F` is not injective on `ℚ³`.
 
-`Salt/Keller/Counterexample.lean:159` · commit `82a50af4` · 2026-07-21 · ledger `Salt/Keller/All.lean:30`
+`Salt/Keller/Counterexample.lean:138` · commit `82a50af4` · 2026-07-21 · ledger `Salt/Keller/All.lean:30`
 
 ```lean
 theorem jacobian_conjecture_counterexample :

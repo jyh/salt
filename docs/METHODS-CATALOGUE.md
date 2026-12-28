@@ -1,11 +1,11 @@
 # THE METHODS CATALOGUE + HYPOTHESIS STATUS — by machine (O13 item 2)
 
 > **GENERATED — do not edit by hand.** Regenerate: `python3 scripts/methods_catalogue.py` · staleness gate: `python3 scripts/methods_catalogue.py --check`.
-> Base: last commit touching `Salt/` = `01b25197` · source digest `eadbf17d10a32290` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
+> Base: last commit touching `Salt/` = `b3ab9250` · source digest `ba98efeb2f7bcf95` (the same digest as item 1's `docs/CATALOGUE.md`). Full per-result data: `docs/methods-catalogue.tsv`.
 
 ## Receipt
 
-Declarations indexed: 25182 · with a proof/definition body: 25182 · direct corpus references (edges): 93113 · audited results: 9309 · corpus Prop-valued names: 703.
+Declarations indexed: 25189 · with a proof/definition body: 25189 · direct corpus references (edges): 93119 · audited results: 9309 · corpus Prop-valued names: 703.
 
 Free-constant baseline (`scripts/free_constants_baseline.tsv`, O114): 72 lines of a marked class (`free`, `unread`) · declarations matched: 72 · lines matching no indexed declaration: 0 · audited results carrying the mark: 47 (no-hypothesis-found 40, conditional 7) · marked names in a producers list: 0.
 
@@ -670,7 +670,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | hypothesis | status | producer(s) |
 |---|---|---|
 | `BoundedGapsFromEH` | DISCHARGED | `Salt.Maynard.bounded_gaps_from_eh_complete` ✓audited (Salt/Maynard/Complete.lean:1434) · `Salt.Maynard.bounded_gaps_from_eh'` (Salt/Maynard/LevelConsume.lean:663) |
-| `BrunStatement` | DISCHARGED | `Salt.N6.N6_2` (Salt/Brun/N6.lean:231) |
+| `BrunStatement` | DISCHARGED | `Salt.N6.N6_2` (Salt/Brun/N6.lean:180) |
 | `Salt.BV.PsiToPiCore'` | DISCHARGED | `Salt.BV.psiToPiCore'_holds` (Salt/BV/AbelCore.lean:448) |
 | `Salt.MR.LFunctionInvShallowVkSharp` | DISCHARGED | `Salt.MR.lFunctionInvShallowVkSharp_holds` ✓audited (Salt/MR/LFunctionInvShallow.lean:1215) |
 | `Salt.MR.M4BandTransport` | DISCHARGED | `Salt.MR.m4_bandTransport` ✓audited (Salt/MR/M4Close.lean:360) |
@@ -1004,11 +1004,11 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 |---|---|---|---|---|---|---|---|---|---|
 | circle method / Fourier | 179 | 84 | 558 | 716 | 22 | 11 | 0 | 1307 | 1242 |
 | entropy decrement | 1409 | 572 | 598 | 543 | 78 | 39 | 0 | 1258 | 765 |
-| large sieve | 136 | 18 | 722 | 665 | 1 | 22 | 0 | 1410 | 1396 |
-| Selberg/Brun sieve | 5720 | 954 | 3844 | 1433 | 65 | 94 | 0 | 5436 | 4567 |
-| Bombieri-Vinogradov / Siegel-Walfisz | 1643 | 766 | 1504 | 803 | 4 | 19 | 0 | 2330 | 1664 |
+| large sieve | 137 | 18 | 722 | 665 | 1 | 22 | 0 | 1410 | 1396 |
+| Selberg/Brun sieve | 5723 | 954 | 3844 | 1433 | 65 | 94 | 0 | 5436 | 4567 |
+| Bombieri-Vinogradov / Siegel-Walfisz | 1646 | 766 | 1504 | 803 | 4 | 19 | 0 | 2330 | 1664 |
 | zero-density / zero-free regions | 717 | 295 | 1025 | 829 | 2 | 20 | 0 | 1876 | 1622 |
-| character sums / L-functions | 4402 | 2215 | 1845 | 932 | 81 | 99 | 0 | 2957 | 1049 |
+| character sums / L-functions | 4405 | 2215 | 1846 | 932 | 81 | 99 | 0 | 2958 | 1049 |
 | exponential sums | 592 | 223 | 803 | 688 | 31 | 34 | 0 | 1556 | 1371 |
 | Mertens / PNT-type | 254 | 67 | 894 | 868 | 4 | 16 | 0 | 1782 | 1725 |
 | certificates / explicit numerics | 141 | 95 | 52 | 0 | 0 | 0 | 0 | 52 | 0 |
@@ -1059,7 +1059,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | `Salt.SW.norm_logDeriv_sub_sum_of_blaschke` | 1011 | Salt/SW/BCBound.lean:153 |
 | `Salt.SW.norm_reflectedFactor_eq_on_sphere` | 1010 | Salt/SW/MaxModulus.lean:63 |
 | `Salt.SW.LFunction_center_lower` | 1003 | Salt/SW/ZeroCount.lean:99 |
-| `Salt.BV.polya_vinogradov` | 976 | Salt/BV/PolyaVinogradov.lean:235 |
+| `Salt.BV.polya_vinogradov` | 976 | Salt/BV/PolyaVinogradov.lean:281 |
 | `Salt.SW.neg_logDeriv_LSeries_eq_LSeries_twist` | 976 | Salt/SW/Defs.lean:279 |
 | `Salt.SW.entire_zero_count_le` | 975 | Salt/SW/ZetaPartialFractions.lean:140 |
 | `Salt.SW.entire_norm_logDeriv_sub_sum'` | 969 | Salt/SW/ZetaPartialFractions.lean:177 |
@@ -1088,10 +1088,10 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | audited member | in-degree | file:line |
 |---|---|---|
 | `Salt.LS.gallagher_pointwise` | 557 | Salt/LS/Gallagher.lean:38 |
-| `Salt.LS.vaughan` | 361 | Salt/LS/Vaughan.lean:93 |
-| `Salt.LS.vaughan_sum` | 357 | Salt/LS/Vaughan.lean:158 |
+| `Salt.LS.vaughan` | 361 | Salt/LS/Vaughan.lean:90 |
+| `Salt.LS.vaughan_sum` | 357 | Salt/LS/Vaughan.lean:141 |
 | `Salt.LS.parseval` | 157 | Salt/LS/Parseval.lean:76 |
-| `Salt.LS.analytic_LS` | 153 | Salt/LS/AnalyticLS.lean:58 |
+| `Salt.LS.analytic_LS` | 153 | Salt/LS/AnalyticLS.lean:119 |
 | `Salt.LS.char_LS_perQ` | 151 | Salt/LS/CharLS.lean:74 |
 | `Salt.LS.farey_spacing_core` | 141 | Salt/LS/Farey.lean:36 |
 | `Salt.LS.farey_spacing` | 140 | Salt/LS/Farey.lean:85 |
@@ -1133,7 +1133,7 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | audited member | in-degree | file:line |
 |---|---|---|
 | `Salt.SW.LFunction_center_lower` | 1003 | Salt/SW/ZeroCount.lean:99 |
-| `Salt.BV.polya_vinogradov` | 976 | Salt/BV/PolyaVinogradov.lean:235 |
+| `Salt.BV.polya_vinogradov` | 976 | Salt/BV/PolyaVinogradov.lean:281 |
 | `Salt.SW.neg_logDeriv_LSeries_eq_LSeries_twist` | 976 | Salt/SW/Defs.lean:279 |
 | `Salt.SW.three_four_one_termwise` | 917 | Salt/SW/ThreeFourOne.lean:76 |
 | `Salt.SW.three_four_one` | 916 | Salt/SW/ThreeFourOne.lean:137 |
@@ -1195,15 +1195,15 @@ Which single unproved Prop, if proved, unlocks the most audited results. `cond. 
 | certificates / explicit numerics | 0 | 95 | 141 |
 | Matomaki-Radziwill / Halasz (short intervals) | 90 | 5457 | 11421 |
 | entropy decrement | 765 | 572 | 1409 |
-| character sums / L-functions | 1049 | 2215 | 4402 |
+| character sums / L-functions | 1049 | 2215 | 4405 |
 | circle method / Fourier | 1242 | 84 | 179 |
 | exponential sums | 1371 | 223 | 592 |
-| large sieve | 1396 | 18 | 136 |
+| large sieve | 1396 | 18 | 137 |
 | explog/lognum numeral tactic | 1522 | 0 | 53 |
 | zero-density / zero-free regions | 1622 | 295 | 717 |
-| Bombieri-Vinogradov / Siegel-Walfisz | 1664 | 766 | 1643 |
+| Bombieri-Vinogradov / Siegel-Walfisz | 1664 | 766 | 1646 |
 | Mertens / PNT-type | 1725 | 67 | 254 |
-| Selberg/Brun sieve | 4567 | 954 | 5720 |
+| Selberg/Brun sieve | 4567 | 954 | 5723 |
 
 ## Free-constant statements — O114's baseline, the marked classes (72)
 
@@ -1298,7 +1298,7 @@ Every declaration that a line of `scripts/free_constants_baseline.tsv` of a mark
 | `Salt.SW.norm_logDeriv_sub_sum_of_blaschke` | no-hypothesis-found | 1011 | 5 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
 | `Salt.SW.norm_reflectedFactor_eq_on_sphere` | no-hypothesis-found | 1010 | 1 | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz | Bombieri-Vinogradov / Siegel-Walfisz |
 | `Salt.SW.LFunction_center_lower` | no-hypothesis-found | 1003 | 1 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions; character sums / L-functions | Selberg/Brun sieve | Selberg/Brun sieve |
-| `Salt.BV.polya_vinogradov` | no-hypothesis-found | 976 | 10 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz |
+| `Salt.BV.polya_vinogradov` | no-hypothesis-found | 976 | 4 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | large sieve; Selberg/Brun sieve; Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions |
 | `Salt.SW.neg_logDeriv_LSeries_eq_LSeries_twist` | no-hypothesis-found | 976 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; character sums / L-functions | - | - |
 | `Salt.SW.entire_zero_count_le` | no-hypothesis-found | 975 | 0 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | - | - |
 | `Salt.SW.entire_norm_logDeriv_sub_sum'` | no-hypothesis-found | 969 | 5 | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions | Bombieri-Vinogradov / Siegel-Walfisz; zero-density / zero-free regions |
