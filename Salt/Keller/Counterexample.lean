@@ -157,7 +157,7 @@ theorem points_pairwise_distinct :
 
 /-! ## Besides: the collision over `ℂ`
 
-Only the collision is proved again here. That the determinant is `−2` over `ℂ` as well follows from
+Only the collision is repeated here. That the determinant is `−2` over `ℂ` as well follows from
 the identity over `ℚ`, but it is not stated as a theorem. -/
 
 /-- The coordinates of `F` pushed to `ℂ` coefficients via `algebraMap ℚ ℂ` and

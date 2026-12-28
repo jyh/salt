@@ -53,8 +53,8 @@ Write `S(α) = Σ_{n ≤ N} Λ(n) e(nα)` (`primeExpSum`), `f(α) = S(α)³ e(�
    `N` is a sum of three primes (`three_primes`).
 
 **Names ending in `_of_SW`.** The Siegel–Walfisz theorem is used once, in step 4. Each theorem that
-rests on it is proved first with that statement as a hypothesis (`…_of_SW`), so that the dependence
-can be seen; the theorem without the ending puts in the proved `Salt.SW.siegelWalfisz_holds`.
+rests on it comes first with that statement as a hypothesis (`…_of_SW`), so that the dependence
+can be seen; the theorem without the ending puts in `Salt.SW.siegelWalfisz_holds`.
 Nothing in `three_primes` is conditional.
 -/
 
